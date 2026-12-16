@@ -483,7 +483,9 @@ test('Want/Avoid toggles update the added list and preview without re-rendering 
 test('CSS splits the area into two columns with independent, matching scroll areas', () => {
   const split = ruleBody('.rb-affix-split');
   assert.match(split, /display:\s*grid/);
-  assert.match(split, /grid-template-columns:\s*minmax\(0,\s*1\.25fr\)\s+minmax\(250px,\s*\.75fr\)/);
+  // Equal columns: both the available list and the added list carry long
+  // quoted regex fragments, so the narrow right column used to truncate them.
+  assert.match(split, /grid-template-columns:\s*minmax\(0,\s*1fr\)\s+minmax\(0,\s*1fr\)/);
   assert.match(split, /gap:\s*10px/);
   assert.match(split, /align-items:\s*start/);
 
@@ -497,7 +499,9 @@ test('CSS splits the area into two columns with independent, matching scroll are
   assert.match(rightPanel, /background:/);
   assert.match(ruleBody('.rb-selected-head'), /justify-content:\s*space-between/);
   assert.match(ruleBody('.rb-selected.is-want .rb-selected-badge'), /--brass-bright|--brass-line/);
-  assert.match(ruleBody('.rb-selected.is-avoid .rb-selected-badge'), /#e7a79f/);
+  // Avoid uses the shared danger token now (theme-aware), not a hard-coded rose.
+  assert.match(ruleBody('.rb-selected.is-avoid .rb-selected-badge'), /color:\s*var\(--danger\)/);
+  assert.match(ruleBody('.rb-selected.is-avoid .rb-selected-badge'), /color-mix\(in srgb, var\(--danger\) 55%, transparent\)/);
   assert.match(ruleBody('.rb-selected-remove'), /width:\s*24px/);
   assert.match(ruleBody('.rb-selected-remove'), /height:\s*24px/);
 

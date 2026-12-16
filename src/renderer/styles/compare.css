@@ -62,14 +62,14 @@ body {
   border: 1px solid transparent;
   background: transparent;
   color: var(--faint);
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
 }
 
 .compare-tools .popup-close:hover {
   color: var(--text);
   border-color: var(--stroke);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--glass-3);
 }
 
 .compare-grid {
@@ -87,7 +87,7 @@ body {
   min-height: 0;
   border: 1px solid var(--stroke);
   border-radius: 8px;
-  background: rgba(255, 255, 255, .018);
+  background: color-mix(in srgb, var(--text) 2%, transparent);
   overflow: hidden;
 }
 
@@ -97,7 +97,7 @@ body {
   gap: 6px;
   padding: 7px 9px;
   border-bottom: 1px solid var(--stroke);
-  background: rgba(0, 0, 0, .16);
+  background: var(--surface-deep);
 }
 
 .slot-label {
@@ -110,8 +110,6 @@ body {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--brass-line) transparent;
   padding: 10px 11px 12px;
   font-size: 13px;
   line-height: 1.45;
@@ -144,7 +142,7 @@ body {
 }
 
 .item-meta .chip {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .stat-grid {
@@ -200,15 +198,13 @@ body {
   padding: 8px 10px;
   border: 1px solid var(--stroke);
   border-radius: 8px;
-  background: rgba(255, 255, 255, .018);
-  scrollbar-width: thin;
-  scrollbar-color: var(--brass-line) transparent;
+  background: color-mix(in srgb, var(--text) 2%, transparent);
 }
 
 .diff-title {
   margin: 0 0 7px;
   color: var(--brass);
-  font: 600 11px var(--font);
+  font: 600 12px var(--font);
   letter-spacing: .12em;
   text-transform: uppercase;
 }
@@ -219,12 +215,12 @@ body {
   gap: 3px 10px;
   font-size: 12.5px;
 }
-.diff-grid .diff-head { color: var(--faint); font: 10.5px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.diff-grid .diff-head { color: var(--faint); font: 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
 .diff-grid .diff-label { color: var(--muted); }
 .diff-grid .diff-value { font-family: var(--mono); color: var(--text); }
 .diff-grid .diff-delta { font-family: var(--mono); text-align: right; }
-.diff-delta.good, .mod-diff.good { color: #8fce86; }
-.diff-delta.bad, .mod-diff.bad { color: #e08b8b; }
+.diff-delta.good, .mod-diff.good { color: var(--good); }
+.diff-delta.bad, .mod-diff.bad { color: var(--danger); }
 .diff-delta.same, .mod-diff.same { color: var(--faint); }
 
 .mod-diffs {
@@ -237,11 +233,11 @@ body {
   font-size: 12.5px;
 }
 .mod-diff { font-family: var(--mono); }
-.mod-diff .mod-tag { margin-right: 5px; font-size: 10px; opacity: .8; }
-.compare-shell .btn.small { font-size: 11.5px; padding: 4px 9px; }
+.mod-diff .mod-tag { margin-right: 5px; font-size: 12px; opacity: .8; }
+.compare-shell .btn.small { font-size: 12px; padding: 4px 9px; }
 
 .compare-foot {
   margin-top: 6px;
   color: var(--faint);
-  font-size: 11px;
+  font-size: 12px;
 }

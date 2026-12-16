@@ -168,3 +168,34 @@ is two independent features:
 - **Verification:** `npm run test:matrix` 194/194, overlay audit 81/81,
   `audit:poe2`, `audit:uniques`, `audit:stats`, `audit-campaign`,
   `audit-source-health`, `validate:data` and the Electron smoke run all green.
+
+## 2026-12-16 follow-up (post-1.0.0b guide pass)
+
+Full sources, evidence labels and rejected/unverified items:
+[GUIDE-RESEARCH-2026-12-16.md](GUIDE-RESEARCH-2026-12-16.md).
+
+- **Official timeline:** 1.0.0b (2026-12-14) plus Hotfixes 1–3 (Dec 14–15); no
+  1.0.0c, 1.0.1 or Hotfix 4 was found by 2026-12-17 00:10 CET. GGG's
+  *What We Are Working On* (2026-12-16) lists changes rolling out over the
+  coming days; press date the next patch to 2026-12-17. No Act 1–6 area,
+  waypoint, route or reward changed.
+- **Campaign data (`1.0-guide-nyxih-5`, updated 2026-12-16):** complete 24
+  Weapon Set point ledger (Act 2 Kabala and Tradition's Toll added); `2 passive
+  points` → `2 Weapon Set points`; Sacrificial Heart drops in Utzaal or Aggorat
+  and needs the Sacrificial Dagger at the Aggorat altar; Venom Crypts values
+  corrected (25% Stun Threshold / 30% Elemental Ailment Threshold / 25% Mana
+  Regeneration Rate); Act 1 Finn reward (Vagrant's Brew +10 max Life,
+  Ruby/Sapphire/Topaz Charm); Act 3 Ignagduk charm choice; Ancient Vows gives
+  +1 Charm Slot plus a Charm Charges/Effect Duration choice; Kaom's/Rakiata's
+  Lesson stats; Lumerius tip adds the Scorching Blast burn, the 2026-12-16
+  Cannon-Fire telegraph announcement and −20% chaos resistance.
+- **Tips (`guide-tips.js`):** new *Passive & weapon set points* group (the 24
+  campaign points convert regular passives; Manifold Master adds Weapon Set III
+  and converts 6 more; 1.0.0b Hotfix 2 fixed WS III passives; Olroth's Boon adds
+  1); Embrace the Night no longer blocks Honour loss (1.0.0b); Lumerius advice
+  says cap Lightning and Fire without a contested order; permanent-choice stats
+  for Ancient Vows, Venom Crypts, Kaom's/Rakiata's and Goddess of Justice.
+- **PoE1:** 3.30.0f + 2026-12-12 hotfix; no campaign, leveling, trial or reward
+  changes found; no PoE1 files edited.
+- **Validation:** `npm run validate:data` (2 files valid, 31 pre-existing PoE1
+  warnings) and the guide/timer/PoE1-companion tests (27/27) pass.

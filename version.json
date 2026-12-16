@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.105.0",
-  "dataVersion": "0.1.0-sample",
-  "released": "2026-12-15",
+  "latestAppVersion": "0.108.4",
+  "dataVersion": "1.0-guide-nyxih-5",
+  "released": "2026-12-17",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.105.0 — PoE2 Tablets now pin their base and filter 'Uses remaining'; Waystones, Logbooks, Relics, Breachstones, Trial Coins, Ultimatums, Pinnacle Keys, Wombgifts, uncut/meta gems and other endgame classes are mapped, with every explicit endgame mod ticked, magic-item defaults, and a clear message instead of a broad fallback for unknown classes.",
+  "notes": "Nyxih 0.108.4 — six dark themes plus a custom colour, rail-footer community links with a neutral close-only topbar, Trade Search stat groups and GGG-style listing cards with Price Check import, regex categories and themed dropdowns, smarter Price Check defaults and hybrid stat summing, a refreshed Act 1–5 guide and updated PoE2 1.0.0b item information, and the Services backend moved to a private repository.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.105.0-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.105.0-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.108.4-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.108.4-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

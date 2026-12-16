@@ -1,10 +1,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const gameDir = path.resolve(process.argv[2] || '.tools/poe2-data-current');
+const gameDir = path.resolve(process.argv[2] || 'data/poe2/game');
 const outFile = path.resolve('data/poe2/db/header-types.json');
-const mods = JSON.parse(fs.readFileSync(path.join(gameDir, 'mods.min.json'), 'utf8'));
-const bases = JSON.parse(fs.readFileSync(path.join(gameDir, 'base_items.min.json'), 'utf8'));
+const readData = (name) => {
+  const min = path.join(gameDir, `${name}.min.json`);
+  const full = path.join(gameDir, `${name}.json`);
+  return JSON.parse(fs.readFileSync(fs.existsSync(min) ? min : full, 'utf8'));
+};
+const mods = readData('mods');
+const bases = readData('base_items');
 
 const itemDomains = new Set([
   'item',
@@ -17,7 +22,9 @@ const itemDomains = new Set([
   'tablet',
   'map_device',
   'expedition_relic',
-  'delve_area'
+  'delve_area',
+  'incursion_limb',
+  'assassin_coin'
 ]);
 const generation = new Set();
 const domains = new Set();
@@ -51,7 +58,7 @@ const headerLabels = [
 
 const report = {
   game: 'poe2',
-  source: path.basename(gameDir),
+  source: path.relative(process.cwd(), gameDir).replace(/\\/g, '/') || path.basename(gameDir),
   counts: { itemMods: itemMods.length },
   generationTypes: [...generation].filter(Boolean).sort(),
   itemDomains: [...domains].filter((domain) => itemDomains.has(domain)).sort(),

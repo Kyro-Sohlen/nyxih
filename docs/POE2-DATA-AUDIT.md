@@ -5,6 +5,16 @@
 **Evidence labels:** **[V]** verified from primary data (client, trade cache, official notes, GitHub, fetched PoE2DB page); **[I]** inference; **[3P]** third-party claim. Companion runtime analysis: [`POE2-PRICE-AUDIT.md`](POE2-PRICE-AUDIT.md).
 **Snapshot:** DB rebuilt by the team during the audit; figures below are the **20:42** snapshot unless marked as the 0.5.5 baseline. Authoritative source counts do not depend on the DB.
 
+> **2026-12-16 audit addendum (current).** A follow-up audit/refresh rebuilt the DB on
+> **PoE2 1.0.0b** (Steam build **27404403**) and the **2026-12-16 14:43 UTC** trade cache,
+> and removed PoE 1 Cluster Jewel rows and 29 `INCOMPLETE` trade placeholders. Current
+> counts: **5,062** bases, **12,988** modifiers, **2,476** gems, **830** unique rows /
+> **528** names, **67/67** expected uniques, **56** with local mods, **0** inverted unique
+> ranges. DB SHA-256 `b1947117c0d5c9b39ff1dd392ad5ba39d3b7081f370c4cbca99e382933147041`.
+> See [POE2-DATA-AUDIT-2026-12-16.md](POE2-DATA-AUDIT-2026-12-16.md). Statements below
+> about pre-1.0/PoB-only sources and the 11 layout gaps remain partly historical; the
+> 11 missing layouts and 6 untraded identities are still open.
+
 > **0.99.0 refresh addendum (2026-12-14).** The current DB was refreshed to
 > PoB-PoE2 v0.26.0 after this audit: **5,062 base items, 13,165 modifiers,
 > 2,476 gems, 858 unique identities, 67/67 expected uniques, 56 with local mods**;

@@ -123,44 +123,44 @@
   --danger: #8d4334;
 }
 
-/* Ivory — matte warm white with black structure and deep red accents. */
-html[data-theme='light'] { color-scheme: light; }
-.theme-light {
-  --bg: #e9e5df;
-  --glass: rgba(249, 247, 243, 0.94);
-  --glass-2: rgba(239, 235, 229, 0.78);
-  --glass-3: rgba(228, 223, 216, 0.70);
-  --surface-input: #ffffff;
-  --surface-panel: #f7f4f0;
-  --surface-solid: #f2eee9;
-  --surface-top: #fdfbf8;
-  --surface-bottom: #e7e2db;
-  --surface-well: #ece8e2;
-  --surface-panel-2: #f4f0eb;
-  --surface-panel-3: #ede8e1;
-  --surface-deep: #e3ded7;
-  --surface-brand-well: #f1e3df;
-  --surface-glow: rgba(165, 52, 44, 0.06);
-  --surface-glow-2: rgba(0, 0, 0, 0.035);
-  --surface-head-rgb: 253 251 248;
-  --surface-tail-rgb: 232 227 220;
-  --surface-side-rgb: 246 242 237;
-  --surface-side-tail-rgb: 226 221 214;
-  --surface-toast-rgb: 250 247 243;
-  --stroke: rgba(28, 24, 21, 0.15);
-  --stroke-strong: rgba(28, 24, 21, 0.28);
-  --text: #26221f;
-  --muted: #5f5953;
-  --faint: #8b837b;
-  --brass: #a5342c;
-  --brass-bright: #c04a3f;
-  --brass-soft: rgba(165, 52, 44, 0.10);
-  --brass-line: rgba(165, 52, 44, 0.32);
-  --good: #3f7a4b;
-  --warn: #94651f;
-  --danger: #b52f28;
-  --shadow: 0 18px 44px rgba(55, 42, 35, 0.16), 0 2px 7px rgba(55, 42, 35, 0.10);
-  --inset-hi: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+/* Amethyst — deep violet dusk with a lilac accent. Replaces the old bright
+   Ivory theme; all themes are dark now. */
+.theme-amethyst {
+  --bg: #08070b;
+  --glass: rgba(19, 16, 26, 0.88);
+  --glass-2: rgba(30, 25, 40, 0.58);
+  --glass-3: rgba(38, 32, 49, 0.44);
+  --surface-input: #0a080e;
+  --surface-panel: #110e17;
+  --surface-solid: #0c0a11;
+  --surface-top: #17131f;
+  --surface-bottom: #09070d;
+  --surface-well: #07060a;
+  --surface-panel-2: #191520;
+  --surface-panel-3: #1f1a2a;
+  --surface-deep: #100d16;
+  --surface-brand-well: #272036;
+  --surface-glow: rgba(164, 134, 224, 0.07);
+  --surface-glow-2: rgba(112, 96, 156, 0.06);
+  --surface-head-rgb: 27 23 36;
+  --surface-tail-rgb: 12 10 17;
+  --surface-side-rgb: 22 18 29;
+  --surface-side-tail-rgb: 9 8 12;
+  --surface-toast-rgb: 19 16 25;
+  --stroke: rgba(213, 196, 255, 0.08);
+  --stroke-strong: rgba(213, 196, 255, 0.16);
+  --text: #d9d4e2;
+  --muted: #a29bae;
+  --faint: #776f85;
+  --brass: #a98fe0;
+  --brass-bright: #c6b1f3;
+  --brass-soft: rgba(169, 143, 224, 0.14);
+  --brass-line: rgba(169, 143, 224, 0.34);
+  --good: #86b892;
+  --warn: #d8b26a;
+  --danger: #d97070;
+  --scroll-thumb: rgba(178, 156, 228, 0.38);
+  --scroll-thumb-hover: rgba(198, 177, 243, 0.62);
 }
 
 /* Graphite — layered neutral greys, cool silver accent. */
@@ -209,4 +209,59 @@ html[data-theme='light'] { color-scheme: light; }
   object-fit: fill;
   opacity: 0.9;
   pointer-events: none;
+}
+
+/* ---------- theme-aware scrollbars ----------
+   Every themed window loads tokens.css, so these cover panels that have no
+   scrollbar rules of their own (the old Windows default scrollbar was white
+   and ignored the theme). Per-theme overrides follow the palette. */
+
+:root {
+  --scroll-thumb: rgba(160, 180, 200, 0.36);
+  --scroll-thumb-hover: rgba(203, 177, 132, 0.58);
+}
+
+.theme-brass {
+  --scroll-thumb: rgba(190, 170, 130, 0.38);
+  --scroll-thumb-hover: rgba(210, 185, 140, 0.6);
+}
+
+.theme-wraeclast {
+  --scroll-thumb: rgba(160, 145, 111, 0.38);
+  --scroll-thumb-hover: rgba(190, 170, 128, 0.62);
+}
+
+.theme-graphite {
+  --scroll-thumb: rgba(175, 188, 200, 0.36);
+  --scroll-thumb-hover: rgba(210, 219, 226, 0.58);
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 2px solid transparent !important;
+  border-radius: 8px !important;
+  background-clip: content-box !important;
+  background-color: var(--scroll-thumb) !important;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scroll-thumb-hover) !important;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent !important;
 }

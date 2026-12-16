@@ -114,7 +114,7 @@ just PoE1. Confirm with a live probe: `type: "Rain of Blades"` on
   EXILE 2` and league `Conquerors of Wraeclast`; typing `rain of blades` showed
   the Gems suggestion; selecting it and pressing Search returned **972** live
   listings with the full gem cards. Capture:
-  [search-rain-of-blades.png](../Documentation/media/search-rain-of-blades.png).
+  [search-card.png](../Documentation/media/search-card.png).
 
 ## Operating note
 

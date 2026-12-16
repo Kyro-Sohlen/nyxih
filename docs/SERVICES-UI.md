@@ -3,10 +3,11 @@
 **Status:** live in **0.108.0** (2026-12-16); identity auto-fields in **0.108.1**
 (2026-12-16); community/support links in **0.108.2** (2026-12-16); SLIM
 community layout in **0.108.3** (2026-12-16). The Services menu, window and
-incoming-request popup run on the main-process bridge to the deployed backend
-(`services.nyxih.com`, Worker v0.1.2; see
+incoming-request popup run on the main-process bridge to the live backend
+(`services.nyxih.com`; backend source/ops are private in
+`Kyro-Sohlen/nyxih-services`; see
 [SERVICES-ONLINE.md](SERVICES-ONLINE.md) and
-[SERVICES-DEPLOYMENT.md](SERVICES-DEPLOYMENT.md)). Sellers, listings, requests,
+[SERVICES-ARCHITECTURE.md](SERVICES-ARCHITECTURE.md)). Sellers, listings, requests,
 reviews, reports and presence are live data; sample sellers/listings and the
 preview strip are gone. The earlier sample-data preview rounds are kept at the
 end of this file as history.
@@ -41,14 +42,14 @@ end of this file as history.
 | Screen | What it shows |
 | --- | --- |
 | Board | Live open listings from the backend (`GET /board`): Available-now sellers by default or all open listings; presence dots; category menu with live counts; search; game/league filter; cards with category-colour accent, seller character/class/level, rating from completed requests, price, structured details, Request / Report / Manage-listing actions. Your own listing is flagged “Your listing” and shows an incoming-request shortcut. Refresh button; error banner with Retry when offline. |
-| Link / identity modal | **Display name** is optional (“optional · defaults to character”; blank links and shows the character name). **Character** and **Level** are read-only fields auto-read from Client.txt (`auto from Client.txt · required`), with a **Refresh from Client.txt** button and live re-sync while the modal is open. If no character/level has been read yet (game not running/logged in, or no level-up line seen), the modal shows an inline explanation and disables Link/Save until you open the game and refresh; Character and Level stay read-only and are submitted from the auto values, never typed. **Contact IGN**, Discord, Region (“used for party play”) and Show level remain editable. The linked modal adds **Unlink this PC** and **Delete Services data**, each behind an explicit confirmation. |
+| Link / identity modal | **Display name** is optional (“optional · defaults to character”; blank links and shows the character name). **Character** and **Level** are read-only fields auto-read from Client.txt (`auto from Client.txt · required`), with a **Refresh from Client.txt** button and live re-sync while the modal is open. If no character/level has been read yet (game not running/logged in, or no level-up line seen), the modal shows an inline explanation and disables Link/Save until you open the game and refresh; Character and Level stay read-only and are submitted from the auto values, never typed. **Contact IGN**, Region (“used for party play”) and Show level remain editable. The linked modal adds **Unlink this PC** and **Delete Services data**, each behind an explicit confirmation. |
 | Post a service | Category cards (Carries, Crafting services, Bulk exchange), subtype pills for carries, **required boss / trial dropdowns** (with Other fallback), **required title and description**, open spots, live card preview, icon-picked bulk item (from the local trade catalog; custom-name fallback when the catalog is unavailable), currency icon, safety rules and publish. Publishing creates a real 48 h listing through `servicesCreateListing` and lands in My listings / on the board. |
 | Requests | Seller-side live incoming cards (Accept / Invite / Decline / Copy reply / Copy `/invite` / Mark done / Open popup) with automatic open-spot sync from Client.txt, and buyer-side outgoing cards with status track, “I got the service”, Cancel, Copy request, and the review prompt (Good / Bad, optional short text, Post review, Skip remembered locally). The desk is the detailed control surface; the popup stays minimal. |
 | My listings | Your live open/paused/expired listings (`GET /me/listings`) with **Edit spots**, Bump, Pause/Resume, delete confirmation, open-spot counts, posting shortcut, linked-identity panel, rating totals, reviews modal and help. |
 | Incoming request popup | A **standalone bottom-centre window** (its own BrowserWindow, 468×188) — not a modal in Services, and it opens even while the big Services window is closed. It shows only: **New request**, the Nyxih divider, one line `@From Astra: Requested to join "T16 Waystone carry — 5 runs" for "30 Chaos"`, then **Invite** and **Decline**. Invite accepts + sends one `/invite Astra`; Decline closes the popup and sends one `/w Astra Your request for "…" was declined.`. No cards, message, code, reply/invite copy blocks or explanatory copy. Copy-fallback and server errors stay inside the popup as a notice. |
 | Request modal | Buyer-side modal showing the server whisper `/w Character requests: …` (no product code), Copy whisper and **Send request** (one click = one game action; copy fallback when direct send fails, never retried). Closing without sending cancels the prepared server request. |
 | Reviews / Report / How it works | Live seller reviews (completed-request-only rule), report reasons/note submitted to moderation, and the safety/flow explanation. |
-| Community & support (SLIM) | Companion topbar: 34px Discord icon button (“Join the Nyxih Discord”) and official Ko-fi white-tile symbol button (`#btn-kofi`, “Tip Nyxih on Ko-fi”), then a 1px divider + 12px gap and the 34px red-hover Hide button; icon-only, no visible text. **Settings → About**: official dark “Support me on Ko-fi” banner (`#about-kofi`, 252×51) followed by Join the Discord and Repository links and “Nyxih is free and GPL-3.0. Tips are optional and unlock nothing.” Companion Services menu footer: one quiet muted line — “Need help or feedback? Join the Nyxih Discord”. The Services window/sidebar has **no** Ko-fi and no community block and zero external links. Tray menu: Join the Nyxih Discord and Tip Nyxih on Ko-fi (unchanged). Explicit clicks only; opened through the main-process https-only `openExternal` gate (`http:`/`javascript:` blocked). Nothing appears in popups, request/identity modals or forms, and nothing opens automatically. |
+| Community & support (rail footer) | Companion **rail footer** (below Settings): 36px Discord icon button (`#rail-discord`, 22px inline SVG, “Join the Nyxih Discord”), a 20×1 `.rail-sep`, then the official Ko-fi cup button (`#rail-kofi`, `kofi-cup-white.png`, “Tip Nyxih on Ko-fi”); icon-only, no visible text. The **topbar** keeps only the 34px close button with a neutral hover (no red/pink, centred glyph). **Settings → About**: official dark “Support me on Ko-fi” banner (`#about-kofi`, 252×51) followed by Join the Discord and Repository links and “Nyxih is free and GPL-3.0. Tips are optional and unlock nothing.” Companion Services menu footer: one quiet muted line — “Need help or feedback? Join the Nyxih Discord”. The Services window/sidebar has **no** Ko-fi and no community block and zero external links. Tray menu: Join the Nyxih Discord and Tip Nyxih on Ko-fi (unchanged). Explicit clicks only; opened through the main-process https-only `openExternal` gate (`http:`/`javascript:` blocked). Nothing appears in popups, request/identity modals or forms, and nothing opens automatically. |
 
 Refreshed live screenshots live in `Documentation/media/`:
 
@@ -65,16 +66,17 @@ Refreshed live screenshots live in `Documentation/media/`:
 - [My listings (bump / pause / spots / delete gate)](../Documentation/media/services-my-listings.png)
 - [Companion Services menu (live “no active request” behaviour; quiet Discord help line sits at the bottom)](../Documentation/media/services-menu.png)
 - [Services menu — quiet muted Discord help link (scrolled)](../Documentation/media/services-menu-help.png)
-- [Companion topbar — 34px Discord icon + official Ko-fi symbol button, divider, red-hover Hide (420 px)](../Documentation/media/companion-topbar.png)
-- [Companion topbar at 360 px — title clear of the 34px actions](../Documentation/media/companion-topbar-360.png)
+- [Companion — rail footer Discord + official Ko-fi cup, close-only topbar with neutral hover (420 px)](../Documentation/media/companion-topbar.png)
+- [Companion at 360 px — rail links and close control stay in view](../Documentation/media/companion-topbar-360.png)
 - [Settings → About — official dark Ko-fi banner, Discord + Repository links, tips note](../Documentation/media/settings-about.png)
 - [Offline banner + Retry](../Documentation/media/services-offline.png)
 - [AFK auto-presence — own listing leaves Available now](../Documentation/media/services-afk.png)
 
 Official Ko-fi assets: `Documentation/media/kofi-badge-dark.png` (README badge)
 and `Documentation/media/kofi-banner-dark.png` (About banner) are kept for docs
-and release notes; the in-app copies are `src/renderer/assets/kofi-symbol.png`
-(topbar button face) and `src/renderer/assets/kofi-banner-dark.png` (About).
+and release notes; the in-app copies are `src/renderer/assets/kofi-cup-white.png`
+(rail button cup, 287×224) and `src/renderer/assets/kofi-banner-dark.png` (About).
+`kofi-symbol.png` and the topbar community buttons were retired in 0.108.4.
 
 ## What is live now
 
@@ -122,12 +124,13 @@ and release notes; the in-app copies are `src/renderer/assets/kofi-symbol.png`
   voting or stars.
 - **Offline/retry:** an error banner with Retry appears when the backend is
   unreachable; cached rows stay visible, and Retry recovers without a restart.
-- **Community & support links (SLIM, 0.108.3):** Discord
-  (`https://discord.gg/CnsBF6vJnN`) and Ko-fi (`https://ko-fi.com/nyxih`) are
-  deliberately light-touch. The Companion topbar has 34px actions: a 22px
-  Discord icon button, the official Ko-fi white-tile symbol button
-  (`#btn-kofi`), a 1px divider with a 12px total gap, then the 34px red-hover
-  Hide button — icon-only, no heart/Tip text button. Settings → About keeps the
+- **Community & support links (rail footer, 0.108.4):** Discord
+  (`https://discord.gg/CnsBF6vJnN`) and Ko-fi (`https://ko-fi.com/nyxih`) live
+  in the Companion rail footer below Settings: a 36px Discord icon button
+  (`#rail-discord`, 22px SVG), a 20×1 separator, then the 36px Ko-fi cup button
+  (`#rail-kofi`, `kofi-cup-white.png`, 22px tall) — icon-only, no heart/Tip
+  text button and no topbar community controls. The topbar keeps only the 34px
+  close X (neutral hover, no red). Settings → About keeps the
   “Community & support” row with the official dark “Support me on Ko-fi” banner
   (`#about-kofi`, 252×51) first, then **Join the Discord** and **Repository**
   links and “Nyxih is free and GPL-3.0. Tips are optional and unlock nothing.”
@@ -138,6 +141,9 @@ and release notes; the in-app copies are `src/renderer/assets/kofi-symbol.png`
   through the main-process https-only `openExternal` gate (`http:`/
   `javascript:`/`file:` blocked), and never appear in popups, request/identity
   modals or forms. Window/menu/focus behaviour is unchanged from 0.108.1.
+  The Contact field is IGN-only; the old Discord contact input was removed
+  (clients still send the legacy empty `contactDiscord` field for backend
+  compatibility).
 - **Readable type scale:** Services text is at least 10.5 px and body copy is
   12.5–13 px.
 
@@ -191,6 +197,13 @@ and release notes; the in-app copies are `src/renderer/assets/kofi-symbol.png`
   community block in the Services window/sidebar; tray unchanged; explicit
   click only, https-only `openExternal`; window/menu/focus behaviour unchanged
   from 0.108.1.
+- **0.108.4 (rail + neutral close):** community buttons moved from the topbar
+  to the rail footer (`#rail-discord` SVG + `#rail-kofi` `kofi-cup-white.png`
+  after Settings and a separator); topbar is close-only with a neutral hover
+  (the red-hover X is gone); Discord contact field removed (IGN only);
+  `kofi-symbol.png` retired. All windows gained the dark theme system
+  (blue/brass/wraeclast/amethyst/graphite/custom, Ivory retired); Trade Search
+  gained stat groups and the GGG-style card redesign.
 
 ## Safety and trust rules (encoded in the live UI and bridge)
 
@@ -260,14 +273,17 @@ and release notes; the in-app copies are `src/renderer/assets/kofi-symbol.png`
   buttons or sample data. `servicesNoDemoOk` and `servicesIsolationOk` are
   reported in `.smoke/report.json`; the 27 Services flags are unchanged from
   0.108.0 and this port adds no panel-activation flags.
-- **Community & support smoke (SLIM)** (same run): `communityLinksOk` asserts
-  the topbar has exactly two icon-only `[data-open-url]` buttons in order
-  `#btn-discord` (22px icon) → `#btn-kofi` (official `kofi-symbol.png`, 321×258,
-  centred with `pointer-events:none`) → 1px `.topbar-divider` → `#btn-close-companion`,
-  with exact titles/aria/URLs, no `#btn-tip`/`i-heart`, 34px action sizes, 6px
-  Discord↔Ko-fi gap, 6+1+5 = 12px Ko-fi↔Close gap, no overlapping hit rects,
-  centre hit-tests landing on the right control, 140px topbar right padding and
-  title clearance at 420px and the 360px minimum width. Settings → About has
+- **Community & support smoke (rail footer)** (same run): `communityLinksOk`
+  asserts the rail footer order is Settings → separator → `#rail-discord`
+  (22px SVG, icon-only, `pointer-events`-safe hit test) → `#rail-kofi`
+  (`kofi-cup-white.png`, 287×224, displayed 22px tall, `pointer-events:none`),
+  with exact titles/aria/URLs, no `i-heart`/tip text, 36×36 rail buttons,
+  20×1 separator, no overlapping hit rects, centre hit-tests landing on the
+  right control, and the rail links inside the viewport at 420px and the 360px
+  minimum width. The topbar keeps only `#btn-close-companion` (34×34,
+  grid-centred glyph, neutral grey colour, transparent background/border; no
+  red hover, no community controls), 52px right padding and title clearance.
+  Settings → About has
   the official dark `kofi-banner-dark.png` banner (980×198 natural, ~252×51,
   `#about-kofi` → Ko-fi URL) plus `#about-discord` and `#about-repository` and
   the exact GPL/tips note, with no `#about-tip` text link; the Services menu
@@ -275,8 +291,8 @@ and release notes; the in-app copies are `src/renderer/assets/kofi-symbol.png`
   `#services-menu-discord`, no Ko-fi, no community block); the Services window
   has zero external links, no sidebar community block, and Stay safe is the
   last sidebar block. Main-process `shell.openExternal` is stubbed to record
-  URLs, so clicking the topbar, About and menu controls verifies the exact
-  https targets without opening a browser (topbar Discord+Ko-fi, About
+  URLs, so clicking the rail, About and menu controls verifies the exact
+  https targets without opening a browser (rail Discord+Ko-fi, About
   Ko-fi+Discord+Repository, menu Discord); `http:`/`javascript:`/`file:`
   requests are blocked and tampered non-https attributes open nothing, and
   nothing opens before the clicks. `communityLinksOk` is in
@@ -286,13 +302,12 @@ and release notes; the in-app copies are `src/renderer/assets/kofi-symbol.png`
   failures on pass) and the smoke asserts popups, request/identity modals,
   Helper, timer, price popup, note, regex palette and the live-search popup
   contain no community links. Tray static checks remain unchanged.
-- `npm run audit:overlay` (125 checks) includes the Services identity contract,
-  the SLIM community/support placements + assets + https-only/no-auto-open/
-  no-minimal-link checks and the tray Discord/Ko-fi check, plus the updated
+- `npm run audit:overlay` includes the Services identity contract, the rail
+  community/support placements + assets + https-only/no-auto-open/no-minimal-
+  link checks and the tray Discord/Ko-fi check, plus the updated
   backend/smoke assertions.
-- Backend: `node --test services/test/services.test.mjs` (10/10) and
-  `node scripts/services-online-check.mjs` (20/20, v0.1.2, custom domain); see
-  [SERVICES-DEPLOYMENT.md](SERVICES-DEPLOYMENT.md).
+- Backend tests and the two-identity online check live in the private
+  `Kyro-Sohlen/nyxih-services` repo.
 - No live GGG or Cloudflare requests are made by the Services smoke; the
-  separate online check is the only script that touches production, and it
+  private online check is the only script that touches production, and it
   deletes both test identities.

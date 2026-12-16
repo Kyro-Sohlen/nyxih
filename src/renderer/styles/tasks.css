@@ -21,7 +21,7 @@ body {
   border: none;
   border-radius: 12px;
   background: var(--surface-solid);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  box-shadow: var(--inset-hi);
 }
 
 .tasks-head {
@@ -49,7 +49,7 @@ body {
 }
 
 .tasks-title-label {
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--brass);
@@ -116,7 +116,7 @@ body {
 .tasks-meta {
   display: block;
   margin-top: 1px;
-  font-size: 9.5px;
+  font-size: 12px;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -124,7 +124,7 @@ body {
 
 .tasks-empty {
   padding: 2px 0;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -138,7 +138,7 @@ body {
   border-radius: 2px;
   background: transparent;
   color: var(--brass-bright);
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1;
   cursor: pointer;
 }
@@ -162,21 +162,21 @@ body {
   padding: 12px 14px 13px;
   border-radius: 14px;
   background:
-    linear-gradient(180deg, rgba(255,255,255,.025), transparent 38%),
+    linear-gradient(180deg, var(--surface-glow), transparent 38%),
     var(--surface-solid);
 }
 .tasks-head { align-items: flex-start; gap: 8px; }
 .tasks-title { gap: 2px; }
 #tasks-zone { font-size: 16px; font-weight: 650; line-height: 1.2; }
 #tasks-zone:empty { display: none; }
-.tasks-act { color: var(--muted); font-size: 11px; line-height: 1.2; }
+.tasks-act { color: var(--muted); font-size: 12px; line-height: 1.2; }
 .tasks-act:empty { display: none; }
-.tasks-title-label { font-size: 9.5px; }
+.tasks-title-label { font-size: 12px; }
 .tasks-count {
   margin-left: auto; margin-top: 3px; padding: 2px 6px;
-  border: 1px solid rgba(126, 184, 122, .4); border-radius: 9px;
-  background: rgba(126, 184, 122, .12); color: #9fd19a;
-  font: 600 10.5px var(--mono);
+  border: 1px solid color-mix(in srgb, var(--good) 40%, transparent); border-radius: 9px;
+  background: color-mix(in srgb, var(--good) 12%, transparent); color: var(--good);
+  font: 600 12px var(--mono);
 }
 .tasks-tools { margin-left: 2px; }
 .tasks-list { gap: 9px; padding-top: 3px; }
@@ -194,16 +194,16 @@ body {
 .tasks-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .tasks-optional {
   padding: 0 4px; border: 1px solid var(--stroke); border-radius: 3px;
-  color: var(--faint); font: 9.5px var(--mono); letter-spacing: .05em; text-transform: uppercase;
+  color: var(--faint); font: 12px var(--mono); letter-spacing: .05em; text-transform: uppercase;
 }
 .tasks-reward {
-  padding: 0 4px; border: 1px solid rgba(126, 184, 122, .28); border-radius: 3px;
-  background: rgba(126, 184, 122, .08); color: #9fd19a;
-  font: 10px var(--mono);
+  padding: 0 4px; border: 1px solid color-mix(in srgb, var(--good) 28%, transparent); border-radius: 3px;
+  background: color-mix(in srgb, var(--good) 8%, transparent); color: var(--good);
+  font: 12px var(--mono);
 }
-.tasks-reward.is-passive { border-color: rgba(176, 148, 96, .45); background: rgba(176, 148, 96, .1); color: var(--brass-bright); }
-.tasks-direction { color: var(--faint); font-size: 10.5px; font-style: italic; }
-.tasks-divider { margin: 5px 0; font-size: 11.5px; }
+.tasks-reward.is-passive { border-color: var(--brass-line); background: var(--brass-soft); color: var(--brass-bright); }
+.tasks-direction { color: var(--faint); font-size: 12px; font-style: italic; }
+.tasks-divider { margin: 5px 0; font-size: 12px; }
 .tasks-empty { font-size: 12.5px; }
 
 /* Translucent pinned guide: the shaped host is transparent, so alpha lets the
@@ -211,10 +211,10 @@ body {
    transparent Electron surface; only in-page backdrops.) */
 .tasks-shell {
   background:
-    radial-gradient(120% 100% at 20% -20%, rgba(255,255,255,.055), transparent 55%),
-    rgba(9, 11, 15, .80);
-  border: 1px solid rgba(255, 255, 255, .075);
-  box-shadow: 0 8px 26px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .05);
+    radial-gradient(120% 100% at 20% -20%, var(--surface-glow), transparent 55%),
+    color-mix(in srgb, var(--surface-solid) 82%, transparent);
+  border: 1px solid var(--stroke);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .32), var(--inset-hi);
 }
 
 /* Reward text is informational, not a priority signal. Keep every reward the
@@ -225,7 +225,7 @@ body {
   border: 0;
   background: none;
   color: var(--muted);
-  font: 10.5px/1.4 var(--mono);
+  font: 12px/1.4 var(--mono);
 }
 .guide-reward,
 .guide-reward.is-passive {
@@ -233,7 +233,7 @@ body {
   border: 0;
   background: none;
   color: var(--muted);
-  font: 10.5px/1.4 var(--mono);
+  font: 12px/1.4 var(--mono);
 }
 
 .tasks-count { display: none !important; }
@@ -257,23 +257,23 @@ body {
   gap: 6px;
   margin-bottom: 8px;
   padding: 9px 10px;
-  border: 1px solid rgba(255, 209, 102, .34);
+  border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent);
   border-radius: 8px;
-  background: rgba(255, 196, 70, .055);
+  background: color-mix(in srgb, var(--warn) 8%, transparent);
 }
 .tasks-reminder-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #ffd166;
-  font: 600 10px var(--font);
+  color: var(--warn);
+  font: 600 12px var(--font);
   letter-spacing: .12em;
   text-transform: uppercase;
 }
 .tasks-reminder p {
   margin: 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.4;
 }
 .tasks-reminder-list {
@@ -289,7 +289,7 @@ body {
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
-  font-size: 11.5px;
+  font-size: 12px;
 }
 .tasks-reminder-copy {
   display: flex;
@@ -302,16 +302,16 @@ body {
   width: 20px;
   height: 20px;
   padding: 0;
-  border: 1px solid rgba(255, 209, 102, .4);
+  border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent);
   border-radius: 50%;
-  background: rgba(255, 209, 102, .06);
-  color: #ffd166;
-  font: 700 11px/1 var(--font);
+  background: color-mix(in srgb, var(--warn) 8%, transparent);
+  color: var(--warn);
+  font: 700 12px/1 var(--font);
   cursor: pointer;
 }
 .tasks-reminder-check:hover {
-  border-color: #ffd166;
-  background: rgba(255, 209, 102, .16);
+  border-color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 18%, transparent);
 }
 .tasks-reminder-zone-name {
   color: var(--text);
@@ -320,7 +320,7 @@ body {
 .tasks-reminder-zone-name em {
   margin-left: 6px;
   color: var(--faint);
-  font: 400 9.5px var(--mono);
+  font: 400 12px var(--mono);
   font-style: normal;
 }
 .tasks-reminder-rewards {
@@ -330,18 +330,18 @@ body {
 }
 .tasks-reminder-more {
   color: var(--faint) !important;
-  font-size: 10px !important;
+  font-size: 12px !important;
 }
 
 /* Readability pass: the pinned guide is read in motion, so keep it legible. */
-.tasks-title-label { font-size: 10.5px; letter-spacing: .13em; }
+.tasks-title-label { font-size: 12px; letter-spacing: .13em; }
 #tasks-zone { font-size: 18px; }
 .tasks-act { font-size: 12px; }
 .tasks-item { font-size: 15px; line-height: 1.45; }
 .tasks-list { gap: 11px; }
 .tasks-optional {
   padding: 1px 6px;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
   letter-spacing: .04em;
 }
@@ -359,4 +359,4 @@ body {
 .tasks-shell { padding: 13px 15px 14px; }
 .tasks-reminder p,
 .tasks-reminder-zone { font-size: 12px; }
-.tasks-reminder-zone-name em { font-size: 10.5px; }
+.tasks-reminder-zone-name em { font-size: 12px; }

@@ -2002,9 +2002,12 @@ function openRegexPalette() {
   const win = ensureRegexPalette();
   const stored = settingsStore.get().regexPalette || {};
   if (!Number.isFinite(stored.x) || !Number.isFinite(stored.y)) positionNearCursor(win, 14);
-  // Size for the actual library; long lists scroll inside the palette.
+  // Size for the actual library and its category rail; long lists scroll
+  // inside the palette instead of stretching it past the screen.
   const regexCount = library.list('regex').length;
-  win.setBounds({ height: Math.min(720, Math.max(360, 90 + regexCount * 38)) });
+  const categoryCount = library.regexCategories().length;
+  const rows = Math.max(regexCount, categoryCount + 2);
+  win.setBounds({ height: Math.min(720, Math.max(360, 90 + rows * 38)) });
   revealWindow(win, { focus: false });
   externalFocusHold = 0;
   overlay.reactivate();
@@ -4849,20 +4852,28 @@ async function runSmoke() {
     await wait(1200);
     await capture(iconWindow, 'icon');
 
-    // SLIM community links (0.108.3): 34px topbar actions — Discord 22px icon,
-    // official Ko-fi white-tile symbol button, 1px divider + 12px gap, red-hover
-    // Close. Both icon-only, exact title/aria/URLs, no heart/Tip text button.
+    // Rail community links (0.108.4): Discord + official Ko-fi cup live in the
+    // rail footer; the topbar keeps only the 34px close button with a neutral
+    // hover. Both social buttons are icon-only, exact title/aria/URLs, and never
+    // open without a click.
     const readTopbarState = () =>
       companionWindow.webContents.executeJavaScript(`(() => {
-        const actions = document.querySelector('.topbar-actions');
         const topbar = document.querySelector('.topbar');
+        const actions = document.querySelector('.topbar-actions');
         const meta = document.querySelector('.topbar-meta');
-        const children = actions ? [...actions.children] : [];
-        const buttons = actions ? [...actions.querySelectorAll('[data-open-url]')] : [];
+        const rail = document.querySelector('.rail');
+        const railFoot = document.querySelector('.rail-foot');
+        const close = actions ? actions.querySelector('#btn-close-companion') : null;
+        const settingsButton = railFoot ? railFoot.querySelector('[data-view="settings"]') : null;
+        const discord = railFoot ? railFoot.querySelector('#rail-discord') : null;
+        const kofi = railFoot ? railFoot.querySelector('#rail-kofi') : null;
+        const separator = railFoot ? railFoot.querySelector('.rail-sep') : null;
+        const communityButtons = railFoot ? [...railFoot.querySelectorAll('[data-open-url]')] : [];
+        const railChildren = railFoot ? [...railFoot.children] : [];
+        const round = (value) => Math.round(value * 10) / 10;
         const rect = (el) => {
           if (!el) return null;
           const r = el.getBoundingClientRect();
-          const round = (value) => Math.round(value * 10) / 10;
           return { left: round(r.left), right: round(r.right), top: round(r.top), bottom: round(r.bottom), width: round(r.width), height: round(r.height), cx: round(r.left + r.width / 2), cy: round(r.top + r.height / 2) };
         };
         const desc = (button) => {
@@ -4891,51 +4902,95 @@ async function runSmoke() {
             inAnchor: button.closest('a') !== null
           };
         };
-        const close = actions?.querySelector('#btn-close-companion');
-        const divider = actions?.querySelector('.topbar-divider');
-        const kofi = actions?.querySelector('#btn-kofi');
-        const discord = actions?.querySelector('#btn-discord');
-        const dRect = rect(discord);
-        const kRect = rect(kofi);
-        const divRect = rect(divider);
-        const cRect = rect(close);
-        const actionsRect = rect(actions);
-        const metaRect = rect(meta);
+        const closeGlyph = (() => {
+          if (!close) return null;
+          const textNode = [...close.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && String(node.textContent || '').trim());
+          if (!textNode) return null;
+          const range = document.createRange();
+          range.selectNodeContents(textNode);
+          const r = range.getBoundingClientRect();
+          return { left: round(r.left), right: round(r.right), top: round(r.top), bottom: round(r.bottom), width: round(r.width), height: round(r.height), cx: round(r.left + r.width / 2), cy: round(r.top + r.height / 2) };
+        })();
+        const closeStyle = close ? getComputedStyle(close) : null;
         const hitAt = (el) => {
+          if (!el) return null;
           const r = el.getBoundingClientRect();
           const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-          return hit ? (hit.closest('button, a')?.id || hit.id || hit.tagName) : null;
+          const button = hit ? hit.closest('button, a') : null;
+          return button ? (button.id || button.dataset.view || 'button') : (hit ? hit.tagName : null);
         };
         const overlap = (a, b) => Boolean(a && b && a.right > b.left + 0.5 && a.left < b.right - 0.5 && a.bottom > b.top + 0.5 && a.top < b.bottom - 0.5);
-        const gap = (a, b) => (a && b ? Math.round((b.left - a.right) * 10) / 10 : null);
+        const gap = (a, b) => (a && b ? round(b.top - a.bottom) : null);
+        const within = (r) => Boolean(r && r.left >= 0 && r.right <= innerWidth + 0.5 && r.top >= 0 && r.bottom <= innerHeight + 0.5);
+        const settingsRect = rect(settingsButton);
+        const separatorRect = rect(separator);
+        const discordRect = rect(discord);
+        const kofiRect = rect(kofi);
+        const closeRect = rect(close);
+        const actionsRect = rect(actions);
+        const metaRect = rect(meta);
+        const railRect = rect(rail);
+        const railFootRect = rect(railFoot);
         return {
+          hasTopbar: !!topbar,
           hasActions: !!actions,
-          hasClose: !!close,
-          hasDivider: !!divider,
-          order: children.map((el) => el.id || (el.classList.contains('topbar-divider') ? 'topbar-divider' : el.tagName.toLowerCase())),
-          buttons: buttons.map(desc),
-          anchors: actions ? actions.querySelectorAll('a[data-open-url]').length : -1,
+          hasRailFoot: !!railFoot,
+          topbarButtons: actions ? actions.querySelectorAll('button').length : -1,
+          topbarCommunityButtons: actions ? actions.querySelectorAll('[data-open-url]').length : -1,
+          railFootOrder: railChildren.map((el) => el.id || (el === settingsButton ? 'settings' : el.classList.contains('rail-sep') ? 'rail-sep' : el.tagName.toLowerCase())),
+          buttons: communityButtons.map(desc),
+          anchors: railFoot ? railFoot.querySelectorAll('a[data-open-url]').length : -1,
           sprites: { discord: Boolean(document.getElementById('i-discord')), heart: Boolean(document.getElementById('i-heart')) },
-          rects: { discord: dRect, kofi: kRect, divider: divRect, close: cRect, actions: actionsRect, meta: metaRect },
-          gaps: { discordToKofi: gap(dRect, kRect), kofiToDivider: gap(kRect, divRect), dividerToClose: gap(divRect, cRect), kofiToClose: gap(kRect, cRect) },
-          overlaps: { discordKofi: overlap(dRect, kRect), kofiClose: overlap(kRect, cRect), discordClose: overlap(dRect, cRect) },
-          centerHits: { kofi: kofi ? hitAt(kofi) : null, close: close ? hitAt(close) : null, discord: discord ? hitAt(discord) : null },
-          titleGap: metaRect && actionsRect ? Math.round((actionsRect.left - metaRect.right) * 10) / 10 : null,
+          rects: { discord: discordRect, kofi: kofiRect, separator: separatorRect, settings: settingsRect, close: closeRect, actions: actionsRect, topbar: rect(topbar), meta: metaRect, rail: railRect, railFoot: railFootRect },
+          close: close ? {
+            id: close.id,
+            title: close.getAttribute('title') || '',
+            aria: close.getAttribute('aria-label') || '',
+            inActions: close.parentElement === actions,
+            display: closeStyle.display,
+            placeItems: closeStyle.placeItems,
+            color: closeStyle.color,
+            background: closeStyle.backgroundColor,
+            border: closeStyle.borderColor,
+            glyph: closeGlyph
+          } : null,
+          gaps: {
+            settingsToSeparator: gap(settingsRect, separatorRect),
+            separatorToDiscord: gap(separatorRect, discordRect),
+            discordToKofi: gap(discordRect, kofiRect)
+          },
+          overlaps: {
+            settingsDiscord: overlap(settingsRect, discordRect),
+            settingsKofi: overlap(settingsRect, kofiRect),
+            discordKofi: overlap(discordRect, kofiRect)
+          },
+          centerHits: { settings: hitAt(settingsButton), discord: hitAt(discord), kofi: hitAt(kofi), close: hitAt(close) },
           topbarPaddingRight: topbar ? getComputedStyle(topbar).paddingRight : '',
-          viewportWidth: innerWidth,
-          closeInViewport: cRect ? cRect.right <= innerWidth - 4 && cRect.left >= 0 : false
+          titleGap: metaRect && closeRect ? round(closeRect.left - metaRect.right) : null,
+          metaOverlapActions: overlap(metaRect, actionsRect),
+          closeInViewport: within(closeRect),
+          railInViewport: within(railFootRect) && within(railRect),
+          railButtonsInViewport: [settingsButton, discord, kofi].every((el) => within(rect(el))),
+          viewport: { width: innerWidth, height: innerHeight }
         };
       })()`);
     const topbarContentOk = (state) => {
       const [discord, kofi] = state.buttons;
       return Boolean(
-        state.hasActions &&
-          state.hasClose &&
-          state.hasDivider &&
-          state.order.join('|') === 'btn-discord|btn-kofi|topbar-divider|btn-close-companion' &&
+        state.hasTopbar &&
+          state.hasActions &&
+          state.hasRailFoot &&
+          state.topbarButtons === 1 &&
+          state.topbarCommunityButtons === 0 &&
+          state.close &&
+          state.close.id === 'btn-close-companion' &&
+          state.close.title === 'Hide Nyxih' &&
+          state.close.aria === 'Hide Nyxih' &&
+          state.close.inActions &&
+          state.railFootOrder.join('|') === 'settings|rail-sep|rail-discord|rail-kofi' &&
           state.buttons.length === 2 &&
           discord &&
-          discord.id === 'btn-discord' &&
+          discord.id === 'rail-discord' &&
           discord.tag === 'BUTTON' &&
           discord.type === 'button' &&
           discord.url === COMMUNITY_DISCORD_URL &&
@@ -4949,7 +5004,7 @@ async function runSmoke() {
           discord.inAnchor === false &&
           discord.autofocus === false &&
           kofi &&
-          kofi.id === 'btn-kofi' &&
+          kofi.id === 'rail-kofi' &&
           kofi.tag === 'BUTTON' &&
           kofi.type === 'button' &&
           kofi.url === COMMUNITY_KOFI_URL &&
@@ -4958,12 +5013,11 @@ async function runSmoke() {
           kofi.visibleText === '' &&
           kofi.innerText === '' &&
           kofi.hasImg &&
-          kofi.imgSrc === './assets/kofi-symbol.png' &&
+          kofi.imgSrc === './assets/kofi-cup-white.png' &&
           kofi.imgAlt === '' &&
           kofi.imgComplete &&
-          kofi.imgNatural.w === 321 &&
-          kofi.imgNatural.h === 258 &&
-          kofi.imgPointerEvents === 'none' &&
+          kofi.imgNatural.w === 287 &&
+          kofi.imgNatural.h === 224 &&
           kofi.hasSvg === false &&
           kofi.iconCount === 1 &&
           kofi.inAnchor === false &&
@@ -4975,51 +5029,65 @@ async function runSmoke() {
     };
     const topbarLayoutOk = (state) => {
       const [discord, kofi] = state.buttons;
-      const divider = state.rects.divider;
-      const sizeIs34 = (r) => Boolean(r && r.width >= 33.5 && r.width <= 34.5 && r.height >= 33.5 && r.height <= 34.5);
+      const separator = state.rects.separator;
+      const close = state.rects.close;
+      const isSize = (r, expected) => Boolean(r && Math.abs(r.width - expected) <= 1 && Math.abs(r.height - expected) <= 1);
+      const centered = (icon, button, tolerance = 2) =>
+        Boolean(icon && button && Math.abs(icon.cx - button.cx) <= tolerance && Math.abs(icon.cy - button.cy) <= tolerance);
       const discordIcon = discord ? discord.iconRect : null;
       const kofiIcon = kofi ? kofi.iconRect : null;
       const kofiButton = kofi ? kofi.rect : null;
-      const centered =
-        Boolean(kofiIcon && kofiButton && Math.abs(kofiIcon.cx - kofiButton.cx) <= 2 && Math.abs(kofiIcon.cy - kofiButton.cy) <= 2);
       return Boolean(
-        sizeIs34(discord ? discord.rect : null) &&
-          sizeIs34(kofiButton) &&
-          sizeIs34(state.rects.close) &&
-          discordIcon &&
-          discordIcon.width >= 20 &&
-          discordIcon.width <= 24 &&
-          Math.abs(discordIcon.width - discordIcon.height) <= 1 &&
-          kofiIcon &&
-          kofiIcon.width >= 30 &&
-          kofiIcon.width <= 34 &&
-          centered &&
-          divider &&
-          Math.abs(divider.width - 1) <= 0.6 &&
-          divider.height >= 16 &&
-          divider.height <= 20 &&
-          state.gaps.discordToKofi !== null &&
-          state.gaps.discordToKofi >= 4 &&
-          state.gaps.discordToKofi <= 8 &&
-          state.gaps.kofiToDivider !== null &&
-          state.gaps.kofiToDivider >= 4 &&
-          state.gaps.kofiToDivider <= 8 &&
-          state.gaps.dividerToClose !== null &&
-          state.gaps.dividerToClose >= 3 &&
-          state.gaps.dividerToClose <= 7 &&
-          state.gaps.kofiToClose !== null &&
-          state.gaps.kofiToClose >= 10 &&
-          state.gaps.kofiToClose <= 14 &&
-          state.overlaps.discordKofi === false &&
-          state.overlaps.kofiClose === false &&
-          state.overlaps.discordClose === false &&
-          state.centerHits.discord === 'btn-discord' &&
-          state.centerHits.kofi === 'btn-kofi' &&
-          state.centerHits.close === 'btn-close-companion' &&
+        state.close &&
+          state.close.display === 'grid' &&
+          state.close.placeItems === 'center' &&
+          state.close.glyph &&
+          close &&
+          close.width >= 33.5 &&
+          close.width <= 34.5 &&
+          close.height >= 33.5 &&
+          close.height <= 34.5 &&
+          Math.abs(close.cx - state.close.glyph.cx) <= 1 &&
+          Math.abs(close.cy - state.close.glyph.cy) <= 1 &&
+          state.close.color === 'rgb(154, 161, 171)' &&
+          state.close.background === 'rgba(0, 0, 0, 0)' &&
+          state.close.border === 'rgba(0, 0, 0, 0)' &&
+          state.topbarPaddingRight === '52px' &&
           state.titleGap !== null &&
           state.titleGap >= 4 &&
-          state.topbarPaddingRight === '140px' &&
-          state.closeInViewport === true
+          state.metaOverlapActions === false &&
+          state.closeInViewport &&
+          state.railInViewport &&
+          state.railButtonsInViewport &&
+          isSize(discord ? discord.rect : null, 36) &&
+          isSize(kofiButton, 36) &&
+          isSize(state.rects.settings, 36) &&
+          discordIcon &&
+          Math.abs(discordIcon.width - 22) <= 1 &&
+          Math.abs(discordIcon.height - 22) <= 1 &&
+          centered(discordIcon, discord.rect) &&
+          kofiIcon &&
+          Math.abs(kofiIcon.height - 22) <= 1 &&
+          kofiIcon.width >= 24 &&
+          kofiIcon.width <= 32 &&
+          centered(kofiIcon, kofiButton, 2.5) &&
+          separator &&
+          Math.abs(separator.width - 20) <= 1 &&
+          Math.abs(separator.height - 1) <= 0.6 &&
+          state.gaps.settingsToSeparator !== null &&
+          state.gaps.settingsToSeparator >= 2 &&
+          state.gaps.separatorToDiscord !== null &&
+          state.gaps.separatorToDiscord >= 2 &&
+          state.gaps.discordToKofi !== null &&
+          state.gaps.discordToKofi >= 2 &&
+          state.gaps.discordToKofi <= 10 &&
+          state.overlaps.settingsDiscord === false &&
+          state.overlaps.settingsKofi === false &&
+          state.overlaps.discordKofi === false &&
+          state.centerHits.settings === 'settings' &&
+          state.centerHits.discord === 'rail-discord' &&
+          state.centerHits.kofi === 'rail-kofi' &&
+          state.centerHits.close === 'btn-close-companion'
       );
     };
     const topbar420 = await readTopbarState();
@@ -5047,12 +5115,12 @@ async function runSmoke() {
       } else {
         topbarCompactOk = true;
       }
-      topbarClicksOk = await communityClick('topbar', companionWindow, ['#btn-discord', '#btn-kofi'], [
+      topbarClicksOk = await communityClick('rail', companionWindow, ['#rail-discord', '#rail-kofi'], [
         COMMUNITY_DISCORD_URL,
         COMMUNITY_KOFI_URL
       ]);
-      topbarTamperOk = await tamperCommunityLink('topbar tamper', companionWindow, {
-        selector: '#btn-kofi',
+      topbarTamperOk = await tamperCommunityLink('rail tamper', companionWindow, {
+        selector: '#rail-kofi',
         attribute: 'data-open-url',
         value: 'http://example.com/tampered',
         restoreTo: COMMUNITY_KOFI_URL
@@ -5078,7 +5146,7 @@ async function runSmoke() {
     community.httpsOnly = blockedOk;
     if (!topbarOk || !topbarCompactOk || !topbarClicksOk || !topbarTamperOk || !blockedOk || !noAutoOpenAtStartup) {
       communityLinkFailures.push({
-        label: 'topbar/https',
+        label: 'rail/https',
         topbar420,
         topbar360,
         contentOk: topbarContentOk(topbar420),
@@ -5092,6 +5160,7 @@ async function runSmoke() {
         shellExternalStubbed
       });
     }
+
     const companionRuleOk = await companionWindow.webContents.executeJavaScript(
       "(() => { const r = document.querySelector('.topbar-rule'); const h = document.querySelector('.topbar'); return !!r && !!h && r.complete && Math.abs(r.getBoundingClientRect().width - h.getBoundingClientRect().width) < 3; })()"
     );
@@ -6110,7 +6179,7 @@ async function runSmoke() {
         };
       })()`
     );
-    const usesRow = tabletState.rows.find((row) => row.text === 'Uses remaining');
+    const usesRow = tabletState.rows.find((row) => row.text === 'Uses remaining' || row.text.startsWith('Uses remaining '));
     priceTabletOk = Boolean(
       usesRow &&
         usesRow.pressed === 'true' &&
@@ -6343,19 +6412,21 @@ async function runSmoke() {
     await wait(200);
 
     // Theme wiring: settings must reach every window live, including Compare,
-    // the campaign guide and the regex palette.
+    // the campaign guide and the regex palette. Current themes are all dark:
+    // blue, brass, wraeclast, amethyst, graphite and custom colour; the old
+    // ivory/light theme was retired.
     setTasksPinned(true);
     openRegexPalette();
     await wait(700);
     await companionWindow.webContents.executeJavaScript(
-      "window.nyxih.updateSettings({ ui: { theme: 'light' } })"
+      "window.nyxih.updateSettings({ ui: { theme: 'amethyst' } })"
     );
     showCompanion();
     await wait(600);
     themeWiringOk = await companionWindow.webContents.executeJavaScript(
-      "document.body.classList.contains('theme-light') && getComputedStyle(document.body).getPropertyValue('--bg').trim() === '#e9e5df'"
+      "document.body.classList.contains('theme-amethyst') && document.documentElement.dataset.theme === 'amethyst' && getComputedStyle(document.body).getPropertyValue('--bg').trim() === '#08070b'"
     );
-    await capture(companionWindow, 'theme-ivory');
+    await capture(companionWindow, 'theme-amethyst');
     compareWindow = ensureCompareWindow();
     compareWindow.showInactive();
     if (compareWindow.webContents.isLoading()) {
@@ -6366,20 +6437,27 @@ async function runSmoke() {
       "(async () => { const shell = document.querySelector('.compare-shell'); let stateTheme = null; let stateError = null; try { stateTheme = (await window.nyxih.getState()).settings.ui.theme; } catch (error) { stateError = error.message; } return { cls: document.body.className, theme: document.documentElement.dataset.theme, stateTheme, stateError, bg: shell ? getComputedStyle(shell).backgroundColor : null, vars: getComputedStyle(document.body).getPropertyValue('--glass').trim() }; })()"
     );
     console.log('COMPARE_THEME_STATE ' + JSON.stringify(compareThemeState));
-    compareThemeOk = String(compareThemeState.bg || '').includes('249');
+    compareThemeOk = Boolean(
+      compareThemeState.theme === 'amethyst' &&
+        /(?:^|\s)theme-amethyst(?:\s|$)/.test(compareThemeState.cls || '') &&
+        compareThemeState.stateTheme === 'amethyst' &&
+        compareThemeState.bg &&
+        compareThemeState.vars
+    );
     compareRuleOk = await compareWindow.webContents.executeJavaScript(
       "(() => { const r = document.querySelector('.brand-rule'); const s = document.querySelector('.compare-shell'); return !!r && !!s && Math.abs(r.getBoundingClientRect().width - (s.getBoundingClientRect().width - 2)) < 4; })()"
     );
-    await capture(compareWindow, 'compare-ivory');
+    await capture(compareWindow, 'compare-amethyst');
     compareWindow.hide();
-    for (const theme of ['wraeclast', 'graphite', 'brass']) {
+    for (const theme of ['wraeclast', 'graphite', 'brass', 'blue', 'custom']) {
+      const patch = theme === 'custom' ? { ui: { theme: 'custom', customColor: '#3b82f6' } } : { ui: { theme } };
       await companionWindow.webContents.executeJavaScript(
-        `window.nyxih.updateSettings({ ui: { theme: '${theme}' } })`
+        `window.nyxih.updateSettings(${JSON.stringify(patch)})`
       );
       showCompanion();
-      await wait(450);
+      await wait(500);
       const applied = await companionWindow.webContents.executeJavaScript(
-        `document.body.classList.contains('theme-${theme}')`
+        `document.body.classList.contains('theme-${theme}') && document.documentElement.dataset.theme === '${theme}'`
       );
       const taskApplied = tasksWindow && !tasksWindow.isDestroyed()
         ? await tasksWindow.webContents.executeJavaScript(
@@ -6391,7 +6469,12 @@ async function runSmoke() {
             `document.body.classList.contains('theme-${theme}')`
           )
         : false;
-      themeVariantsOk = themeVariantsOk && Boolean(applied) && Boolean(taskApplied) && Boolean(regexApplied);
+      const customColorOk = theme !== 'custom'
+        ? true
+        : await companionWindow.webContents.executeJavaScript(
+            "Boolean(getComputedStyle(document.body).getPropertyValue('--brass').trim())"
+          );
+      themeVariantsOk = themeVariantsOk && Boolean(applied) && Boolean(taskApplied) && Boolean(regexApplied) && Boolean(customColorOk);
       await capture(companionWindow, `theme-${theme}`);
     }
     hideCompanion();
@@ -6465,7 +6548,7 @@ async function runSmoke() {
         name,
         typeLine: 'Skinning Knife',
         baseType: 'Skinning Knife',
-        icon: null,
+        icon: './assets/nyxih-logo.png',
         ilvl,
         corrupted: false,
         quality: null,
@@ -7028,7 +7111,7 @@ async function runSmoke() {
           return {
             open: !!modal,
             aria: modal?.getAttribute('aria-label') || '',
-            fields: ['#identity-displayName', '#identity-poeCharacter', '#identity-level', '#identity-contactIgn', '#identity-contactDiscord', '#identity-region', '#identity-showLevel'].filter((id) => !!document.querySelector(id)).length,
+            fields: ['#identity-displayName', '#identity-poeCharacter', '#identity-level', '#identity-contactIgn', '#identity-region', '#identity-showLevel'].filter((id) => !!document.querySelector(id)).length,
             displayValue: display ? display.value : null,
             displayPlaceholder: display ? display.getAttribute('placeholder') || '' : '',
             characterValue: char ? char.value : null,
@@ -7079,7 +7162,7 @@ async function runSmoke() {
     const tokensAfterMissingLink = Object.keys(svcTransportA.snapshot().tokens).length;
     const missingBothOk = Boolean(
       missingBoth.open &&
-        missingBoth.fields === 7 &&
+        missingBoth.fields === 6 &&
         missingBoth.displayValue === '' &&
         /Optional/.test(missingBoth.displayPlaceholder) &&
         missingBoth.characterValue === '' &&
@@ -8718,7 +8801,7 @@ async function runSmoke() {
         regexSplitState.columns.length === 2 &&
         regexSplitState.columns[0] > 180 &&
         regexSplitState.columns[1] > 180 &&
-        (regexSplitState.viewportWidth < 900 || regexSplitState.columns[0] > regexSplitState.columns[1]) &&
+        Math.abs(regexSplitState.columns[0] - regexSplitState.columns[1]) <= 2 &&
         regexSplitState.selected === 2 &&
         regexSplitState.wanted === 1 &&
         regexSplitState.avoided === 1 &&

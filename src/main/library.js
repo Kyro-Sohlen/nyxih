@@ -23,6 +23,7 @@ const KINDS = {
   notes: { dir: 'Notes', extension: '.txt', json: false },
   regex: { dir: 'Regex', extension: '.json', json: true }
 };
+const REGEX_CATEGORIES_FILE = '.nyxih-categories.json';
 
 function config(kind) {
   const entry = KINDS[kind];
@@ -100,6 +101,84 @@ function idFromName(value) {
   return String(value || '').replace(/[\\/]/g, '').trim();
 }
 
+function cleanRegexCategory(value) {
+  return String(value == null ? '' : value)
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 40);
+}
+
+function sameRegexCategory(a, b) {
+  return cleanRegexCategory(a).toLowerCase() === cleanRegexCategory(b).toLowerCase();
+}
+
+function regexCategoryManifestPath() {
+  return path.join(folder('regex'), REGEX_CATEGORIES_FILE);
+}
+
+function readRegexCategoryManifest() {
+  try {
+    const payload = JSON.parse(fs.readFileSync(regexCategoryManifestPath(), 'utf8'));
+    const raw = Array.isArray(payload?.categories) ? payload.categories : [];
+    const categories = [];
+    for (const value of raw) {
+      const name = cleanRegexCategory(value);
+      if (name && !categories.some((entry) => sameRegexCategory(entry, name))) categories.push(name);
+    }
+    return categories;
+  } catch {
+    return [];
+  }
+}
+
+function writeRegexCategoryManifest(categories) {
+  const clean = [];
+  for (const value of categories || []) {
+    const name = cleanRegexCategory(value);
+    if (name && !clean.some((entry) => sameRegexCategory(entry, name))) clean.push(name);
+  }
+  fs.writeFileSync(regexCategoryManifestPath(), JSON.stringify({ version: 1, categories: clean }, null, 2), 'utf8');
+  return clean;
+}
+
+/**
+ * Categories in display order: the saved category order first, then any
+ * category found on a hand-edited regex file that is not in the manifest yet.
+ */
+function regexCategories() {
+  const categories = readRegexCategoryManifest();
+  for (const item of list('regex')) {
+    const name = cleanRegexCategory(item.category);
+    if (name && !categories.some((entry) => sameRegexCategory(entry, name))) categories.push(name);
+  }
+  return categories;
+}
+
+function rewriteRegexFileCategories(matches, nextCategory) {
+  const dir = folder('regex');
+  let changed = 0;
+  for (const file of fs.readdirSync(dir)) {
+    if (file.startsWith('.') || !file.toLowerCase().endsWith('.json')) continue;
+    const full = path.join(dir, file);
+    let payload = null;
+    try {
+      payload = JSON.parse(fs.readFileSync(full, 'utf8'));
+    } catch {
+      continue;
+    }
+    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) continue;
+    if (!matches(cleanRegexCategory(payload.category))) continue;
+    if (nextCategory) payload.category = nextCategory;
+    else delete payload.category;
+    if (typeof payload.name !== 'string' || !payload.name) payload.name = file.replace(/\.json$/i, '');
+    if (typeof payload.code !== 'string') payload.code = String(payload.code ?? '');
+    fs.writeFileSync(full, JSON.stringify(payload, null, 2), 'utf8');
+    changed += 1;
+  }
+  return changed;
+}
+
 function uniquePath(dir, extension, base, ignoreId = null) {
   let candidate = `${base}${extension}`;
   let index = 2;
@@ -126,6 +205,7 @@ function readEntry(kind, dir, file) {
       id: file,
       name: String(payload.name || file.replace(/\.json$/i, '')),
       body: String(payload.code || ''),
+      category: cleanRegexCategory(payload.category),
       updated: stat.mtimeMs
     };
   }
@@ -143,6 +223,7 @@ function list(kind) {
   const dir = folder(kind);
   const items = [];
   for (const file of fs.readdirSync(dir)) {
+    if (file.startsWith('.')) continue;
     if (!file.toLowerCase().endsWith(entry.extension)) continue;
     try {
       const item = readEntry(kind, dir, file);
@@ -166,12 +247,31 @@ function save(kind, payload = {}) {
   const existing = requestedId && fs.existsSync(path.join(dir, requestedId)) ? requestedId : null;
   let target = existing ? uniquePath(dir, entry.extension, base, existing) : uniquePath(dir, entry.extension, base);
 
+  let category = '';
+  if (kind === 'regex') {
+    const requested = cleanRegexCategory(payload.category);
+    if (requested) {
+      const known = regexCategories();
+      const existingCategory = known.find((entry) => sameRegexCategory(entry, requested));
+      category = existingCategory || requested;
+      if (!existingCategory) {
+        const manifest = readRegexCategoryManifest();
+        if (!manifest.some((entry) => sameRegexCategory(entry, category))) {
+          manifest.push(category);
+          writeRegexCategoryManifest(manifest);
+        }
+      }
+    }
+  }
+
   if (existing && target !== existing) {
     fs.renameSync(path.join(dir, existing), path.join(dir, target));
   }
   const full = path.join(dir, target);
   if (entry.json) {
-    fs.writeFileSync(full, JSON.stringify({ name: base, code: body }, null, 2), 'utf8');
+    const record = { name: base, code: body };
+    if (category) record.category = category;
+    fs.writeFileSync(full, JSON.stringify(record, null, 2), 'utf8');
   } else {
     fs.writeFileSync(full, body, 'utf8');
   }
@@ -183,6 +283,7 @@ function remove(kind, id) {
   const entry = config(kind);
   const dir = folder(kind);
   const file = idFromName(id);
+  if (file.startsWith('.')) return false;
   if (!file || !file.toLowerCase().endsWith(entry.extension)) return false;
   const full = path.join(dir, file);
   if (!full.startsWith(dir + path.sep)) return false;
@@ -220,4 +321,63 @@ function watch(kind, onChange) {
   }
 }
 
-module.exports = { list, save, remove, folder, watch, configure, root, stopWatching };
+function saveRegexCategory(payload = {}) {
+  const name = cleanRegexCategory(payload.name);
+  if (!name) throw new Error('Enter a category name.');
+  const oldNameInput = cleanRegexCategory(payload.oldName);
+  const current = regexCategories();
+
+  if (oldNameInput) {
+    const oldName = current.find((entry) => sameRegexCategory(entry, oldNameInput));
+    if (!oldName) throw new Error('That category no longer exists.');
+    const conflict = current.find((entry) => !sameRegexCategory(entry, oldName) && sameRegexCategory(entry, name));
+    if (conflict) throw new Error('A category with that name already exists.');
+    const manifest = readRegexCategoryManifest();
+    const index = manifest.findIndex((entry) => sameRegexCategory(entry, oldName));
+    if (index >= 0) manifest[index] = name;
+    else if (!manifest.some((entry) => sameRegexCategory(entry, name))) manifest.push(name);
+    writeRegexCategoryManifest(manifest);
+    const moved = rewriteRegexFileCategories(
+      (value) => sameRegexCategory(value, oldName),
+      name
+    );
+    return { ok: true, categories: regexCategories(), name, oldName, renamed: moved };
+  }
+
+  const existing = current.find((entry) => sameRegexCategory(entry, name));
+  if (existing) throw new Error('A category with that name already exists.');
+  const manifest = readRegexCategoryManifest();
+  manifest.push(name);
+  writeRegexCategoryManifest(manifest);
+  return { ok: true, categories: regexCategories(), name, created: true };
+}
+
+function deleteRegexCategory(nameInput) {
+  const targetInput = cleanRegexCategory(nameInput);
+  if (!targetInput) return { ok: true, categories: regexCategories(), moved: 0 };
+  const current = regexCategories();
+  const target = current.find((entry) => sameRegexCategory(entry, targetInput));
+  if (!target) return { ok: true, categories: current, moved: 0 };
+
+  const manifest = readRegexCategoryManifest().filter((entry) => !sameRegexCategory(entry, target));
+  writeRegexCategoryManifest(manifest);
+  const moved = rewriteRegexFileCategories(
+    (value) => sameRegexCategory(value, target),
+    ''
+  );
+  return { ok: true, categories: regexCategories(), name: target, moved };
+}
+
+module.exports = {
+  list,
+  save,
+  remove,
+  folder,
+  watch,
+  configure,
+  root,
+  stopWatching,
+  regexCategories,
+  saveRegexCategory,
+  deleteRegexCategory
+};

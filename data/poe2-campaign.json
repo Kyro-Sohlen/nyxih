@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
   "game": "poe2",
-  "dataVersion": "1.0-guide-nyxih-4",
+  "dataVersion": "1.0-guide-nyxih-5",
   "league": null,
   "verified": true,
-  "updated": "2026-12-14",
-  "notes": "Acts 1-3 area guidance follows PoE Overlay II 1.76.0 campaign data, cross-checked against the PoE2 1.0 client. Acts 4-6 were updated from the verified 1.0 research in docs/POE2-ACT4-5-RESEARCH.md (client build 27312575, wiki, PoE2DB, OutputLag, official hotfixes): Act 4 Matiki/weapon-piece gating and optional-island rewards, full Act 5 zone guidance with optional branches, and Act 6 The Beast/Nexus plus The Ziggurat Refuge epilogue and first Waystone. 1.0.0b (2026-12-14) fixed Act 5 supporting fire, Fallen Estates party progression and Paulius respawn plus the Act 6 phase-1 knockback; it added no areas, waypoints or route changes. Informational guidance, not completion tracking.",
+  "updated": "2026-12-16",
+  "notes": "Acts 1-3 area guidance follows PoE Overlay II 1.76.0 campaign data, cross-checked against the PoE2 1.0 client. Acts 4-6 were updated from the verified 1.0 research in docs/POE2-ACT4-5-RESEARCH.md (client build 27312575, wiki, PoE2DB, OutputLag, official hotfixes): Act 4 Matiki/weapon-piece gating and optional-island rewards, full Act 5 zone guidance with optional branches, and Act 6 The Beast/Nexus plus The Ziggurat Refuge epilogue and first Waystone. 1.0.0b (2026-12-14) fixed Act 5 supporting fire, Fallen Estates party progression and Paulius respawn plus the Act 6 phase-1 knockback; it added no areas, waypoints or route changes. 2026-12-16 follow-up (docs/GUIDE-RESEARCH-2026-12-16.md): all 12 Weapon Set point sources are labelled (24 total, including Act 2 Kabala and Tradition's Toll); Sacrificial Heart drop/dagger and Venom Crypts choice values corrected; Act 1 Finn reward (Vagrant's Brew and charm) and Act 3 Ignagduk charm choice added; Lumerius notes carry 1.0.0b Hotfixes 1-3 and GGG's 2026-12-16 post (more Act 5 boss changes including clearer Cannon-Fire telegraphs; no area/waypoint changes). Informational guidance, not completion tracking.",
   "provenance": {
     "source": "PoE Overlay II 1.76.0 campaign guide (app.asar) + GGG PoE2 1.0 world_areas.json",
     "guideSource": "PoE Overlay II 1.76.0 master guide, extracted 2026-12-13",
@@ -14,10 +14,13 @@
     "verifiedIn1_0": true,
     "acts5And6": "Act 5: all 18 zones guided (town first by convention; arrival via Oriath Harbour), optional branches The Grand Arena, Blighted Crypt and Den of Pleasure. Act 6: all 8 campaign zones plus The Ziggurat Refuge epilogue; The Beast is in Nexus of Nightmare and the first Waystone is from Doryani in The Ziggurat Refuge.",
     "wording": "Rewritten and condensed for Nyxih; not a verbatim copy of the source guide.",
-    "tips": "Leveling tips updated from docs/POE2-ACT4-5-RESEARCH.md §5 and 1.0.0b: Act 5 is −40% throughout (no late −50% step), Act 6 −50%, endgame −60%; Matiki in Volcanic Warrens, Den of Pleasure branch, Grand Arena/Den books, Gemcrust Skull, Slums no waypoint, first Waystone from Doryani in The Ziggurat Refuge.",
+    "tips": "Leveling tips updated from docs/POE2-ACT4-5-RESEARCH.md §5, 1.0.0b and docs/GUIDE-RESEARCH-2026-12-16.md: Act 5 is −40% throughout (no late −50% step), Act 6 −50%, endgame −60%; Matiki in Volcanic Warrens, Den of Pleasure branch, Grand Arena/Den books, Gemcrust Skull, Slums no waypoint, first Waystone from Doryani in The Ziggurat Refuge; 2026-12-16: 24 Weapon Set point ledger (Act 2 sources added), Embrace the Night Honour fix, Lumerius Cannon-Fire note, permanent-choice stats and corrected Venom Crypts values.",
     "acts5And6Sources": "docs/POE2-ACT4-5-RESEARCH.md; PoE2DB quest pages (The Search, The Siege of Oriath, Restoring the Supply, Dear Veronica, Pleasure and Pain, The Blighted, Dark Mists, Tribal Medicine, The Runeseeker, Plunder's Point, The Edge of Oblivion, Nexus of Nightmare); wiki Act 4/5/6 + Gemcrust Skull + The Hideaway; OutputLag 1.0 guides; official 1.0.0b post.",
     "acts4To6Research": "docs/POE2-ACT4-5-RESEARCH.md (verified 2026-12-14): 1.0 zone order, waypoints, levels, objectives and permanent rewards for Acts 4-6; 1.0 client build 27312575 + wiki/PoE2DB/OutputLag/official notes.",
     "patch1_0_0b": "1.0.0b (posted 2026-12-14 21:35 CET): Act 5 final-boss supporting fire, Fallen Estates party progression, Paulius respawn, Act 6 final-boss phase-1 knockback; no area, waypoint or route changes.",
+    "patch1_0_0bHotfixes": "1.0.0b Hotfixes 1-3 (2026-12-14/15): Conquerors battle reattempt by respawning, The Mutable Star armour, Eviscerate/Conduit crashes; WS III passives, enemy Vampiric troops, Trialmaster/Arbiter fixes; Burning Monolith completion. No campaign area, waypoint or reward changes.",
+    "postLaunch2026_12_16": "GGG 'Path of Exile 2 Full Release - What We Are Working On' (https://pathofexile2.com/news/11223, posted 2026-12-16 ~05:45 CET): planned over coming days - Conquerors gold/troops/Hunting Grounds, 5 uniques re-enabled (Thunderstep, Zalatl's Ire, Gatecrasher, Graveturn Bell, Grasp of Undeath), Silver Wolves Heirloom pulled, 10 endgame maps + 3 hideouts, Shadow trap/poison and Cyclone buffs, crossbow mana costs, more Act 5 boss changes including clearer Cannon-Fire telegraphs, Runeforging outcomes for reworked/new uniques. Guide-relevant live changes so far: Act 5 Lumerius supporting-fire retarget (1.0.0b), Hotfix 4 phase-2 damage; no area, waypoint or campaign-reward changes.",
+    "guideResearch2026_12_16": "docs/GUIDE-RESEARCH-2026-12-16.md: 1.0 client tables (Quest, QuestRewardType, QuestFlags, BaseItemTypes, WorldAreas, ResistancePenaltyPerAreaLevel, MonsterVarieties) + wiki (Book of Specialisation, Weapon set, Ancient Vows, Ominous Altars, The Slithering Dead/Venom Draught, Sacrificial Heart, Embrace the Night, Lumerius) + OutputLag/Maxroll/Game8/RaidDex; post-1.0.0b changes checked.",
     "subAreas": "Shoreline Hideout (Act 4 claimable hideout, no waypoint) and Deserted Post (Plunder's Point) are sub-areas, not campaign zones; Shoreline Hideout is recorded as an unlock in the Singing Caverns guide."
   },
   "acts": [
@@ -260,7 +263,7 @@
             },
             {
               "title": "Defeat Crowbell",
-              "rewardText": "2 passive points",
+              "rewardText": "2 Weapon Set points",
               "optional": true
             },
             {
@@ -294,10 +297,15 @@
             },
             {
               "title": "Defeat King in the Mists",
-              "rewardText": "+30 Spirit · Uncut spirit gem (level 4)"
+              "rewardText": "Gembloom Skull: +30 Spirit · Uncut Spirit Gem (level 4)"
             },
             {
               "title": "Head back to Hunting Grounds"
+            },
+            {
+              "title": "Return to Finn in Clearfell Encampment for your reward",
+              "direction": "Vagrant's Brew (+10 maximum Life) and a choice of Ruby, Sapphire or Topaz Charm (normal, ilvl 11).",
+              "rewardText": "Vagrant's Brew (+10 max Life) · Ruby/Sapphire/Topaz Charm"
             }
           ]
         },
@@ -307,7 +315,7 @@
           "guide": [
             {
               "title": "Look for Lost Lute",
-              "rewardText": "2 passive points",
+              "rewardText": "2 Weapon Set points",
               "optional": true
             },
             {
@@ -388,7 +396,7 @@
             },
             {
               "title": "Defeat Candlemass on the first floor",
-              "rewardText": "+20 max life",
+              "rewardText": "Candlemass' Essence: +20 maximum Life",
               "optional": true
             },
             {
@@ -531,7 +539,7 @@
           "guide": [
             {
               "title": "Defeat Kabala",
-              "rewardText": "2 passive points",
+              "rewardText": "2 Weapon Set points",
               "optional": true
             },
             {
@@ -660,8 +668,9 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Locate Relic Altar (Kabla/Sun Clan Relics Required)",
-              "rewardText": "+1 charm slot",
+              "title": "Insert both Clan Relics at the Statue of a Titan (Ancient Vows)",
+              "direction": "Kabala Clan Relic and Sun Clan Relic; the charm bonus can be changed at the statue or a respec.",
+              "rewardText": "+1 Charm Slot · choice of +30% Charm Charges gained or +30% Charm Effect Duration",
               "optional": true
             },
             {
@@ -723,7 +732,7 @@
             },
             {
               "title": "Locate Fallen Dekhara",
-              "rewardText": "2 passive points",
+              "rewardText": "2 Weapon Set points",
               "optional": true
             },
             {
@@ -869,7 +878,7 @@
             },
             {
               "title": "Defeat Mighty Silverfist",
-              "rewardText": "2 passive points",
+              "rewardText": "2 Weapon Set points",
               "optional": true
             },
             {
@@ -936,7 +945,8 @@
             },
             {
               "title": "Look for Corpse-snake Venom",
-              "rewardText": "Pick one: · 25% Stun Threshold · 30% Mana Regeneration Rate · 25% Elemental Ailment Threshold",
+              "direction": "Take it to Servi in the Ziggurat Encampment; the Venom Draught choice can be changed at a respec.",
+              "rewardText": "Pick one: +25% Stun Threshold · +30% Elemental Ailment Threshold · +25% Mana Regeneration Rate",
               "optional": true
             },
             {
@@ -1026,7 +1036,8 @@
           "guide": [
             {
               "title": "Defeat Ignagduk",
-              "rewardText": "+30 Spirit · Uncut spirit gem (level 10)",
+              "direction": "Gemrot Skull gives +30 Spirit and a level 10 Uncut Spirit Gem; also choose one of Thawing, Staunching, Antidote, Dousing or Grounding Charm.",
+              "rewardText": "+30 Spirit · Uncut Spirit Gem (level 10) · Charm choice",
               "optional": true
             }
           ]
@@ -1112,7 +1123,8 @@
             },
             {
               "title": "Locate Sacrificial Heart",
-              "rewardText": "2 passive points",
+              "direction": "Drops from Vaal Goliaths in Utzaal or Aggorat; sacrifice it at the Aggorat altar.",
+              "rewardText": "2 Weapon Set points (at the Aggorat altar)",
               "optional": true
             },
             {
@@ -1148,8 +1160,9 @@
               "optional": true
             },
             {
-              "title": "Locate altar, then Place Sacrificial Heart (Utzaal Required)",
-              "rewardText": "2 passive points",
+              "title": "Sacrifice the Sacrificial Heart at the Blood Sacrifice altar",
+              "direction": "Use the Sacrificial Dagger found in front of the altar; the Heart drops in Utzaal or Aggorat.",
+              "rewardText": "2 Weapon Set points",
               "optional": true
             },
             {
@@ -1359,7 +1372,7 @@
             },
             {
               "title": "Turn in the Shark Fin to Kaimana (Kingsmarch or Ngakanu)",
-              "direction": "Choose Kaom's Lesson or Rakiata's Lesson: 30% Armour, Evasion and ES, or 15% Armour vs Ele., Deflection and faster ES.",
+              "direction": "Kaom's Lesson: +30% Armour, Evasion and Energy Shield. Rakiata's Lesson: 15% of Armour also applies to Elemental Damage, Deflection equal to 12% of Evasion, 12% faster ES recharge.",
               "rewardText": "Choice of Kaom's Lesson or Rakiata's Lesson",
               "optional": true
             },
@@ -1595,7 +1608,7 @@
           "guide": [
             {
               "title": "Turn in the Shark Fin to Kaimana",
-              "direction": "Turn in at Ngakanu or Kingsmarch; choose Kaom's Lesson or Rakiata's Lesson.",
+              "direction": "Turn in at Ngakanu or Kingsmarch; Kaom's Lesson gives +30% Armour, Evasion and Energy Shield; Rakiata's Lesson gives 15% of Armour also applies to Elemental Damage, Deflection equal to 12% of Evasion and 12% faster ES recharge.",
               "rewardText": "Choice of Kaom's Lesson or Rakiata's Lesson",
               "optional": true
             },
@@ -1979,7 +1992,7 @@
             {
               "title": "Talk to the Hooded One, then defeat Lumerius, the Saviour",
               "direction": "The finale runs Tiberius → Augustus → Lumerius and ends Act 5. Use the Mysterious Vial, both Books of Specialisation and the Gemcrust Skull before the fight.",
-          "bossTip": "Lumerius: two phases with heavy lightning/fire; physical slams cannot be blocked, and do not stand behind his shoulder. Three-ring slam — stay close for two, step out before the third. Save flasks for phase 2. 1.0.0b fixed supporting-fire targeting; Hotfix 4 cut phase-2 damage."
+              "bossTip": "Lumerius: two phases with heavy lightning/fire; Fire also drives the Scorching Blast burn, and physical slams cannot be blocked. Do not stand behind his shoulder. Three-ring slam — stay close for two, step out before the third. Save flasks for phase 2. 1.0.0b fixed supporting-fire targeting; Hotfix 4 cut phase-2 damage. GGG said on 2026-12-16 that more Act 5 boss changes are rolling out, including a clearer Cannon-Fire telegraph. He has −20% chaos resistance (1.0 client)."
             }
           ]
         }

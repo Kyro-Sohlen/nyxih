@@ -11,6 +11,51 @@ const GROUP_LABELS = {
 };
 const GROUP_ORDER = ['type_filters', 'equipment_filters', 'req_filters', 'map_filters', 'misc_filters', 'trade_filters'];
 
+// GGG trade stat groups. `type` maps to the trade API; `variant` only changes
+// the UI label (WEIGHTED SUM v2 currently uses the same `weight` API group).
+const STAT_GROUP_TYPES = [
+  { type: 'and', label: 'AND', hint: 'Must match every stat filter in this group' },
+  { type: 'not', label: 'NOT', hint: 'Must not match these stat filters' },
+  { type: 'if', label: 'IF', hint: 'Conditional group; optional count/range', hasValue: true },
+  { type: 'count', label: 'COUNT', hint: 'Must match a number of these stat filters', hasValue: true },
+  { type: 'weight', label: 'WEIGHTED SUM', hint: 'Stat values × weights must reach the minimum total', hasValue: true, weighted: true },
+  { type: 'weight', variant: 'v2', label: 'WEIGHTED SUM v2', hint: 'Weighted sum with GGG v2 rules (sent as a weight group)', hasValue: true, weighted: true },
+  { type: 'crucible', label: 'CRUCIBLE PASSIVE TREE PATH', hint: 'Match Crucible passive tree paths (Path of Exile 1)', domain: 'crucible' },
+  { type: 'mercenary', label: 'MERCENARY SKILL GROUP', hint: 'Match mercenary skills and supports (Path of Exile 1)', domain: 'mercenary' }
+];
+const STAT_GROUP_TYPE_IDS = ['and', 'not', 'if', 'count', 'weight', 'crucible', 'mercenary'];
+const STAT_POPULAR_PATTERNS = [
+  /maximum life/i,
+  /maximum energy shield/i,
+  /total elemental resistance/i,
+  /maximum mana/i,
+  /increased movement speed/i,
+  /increased attack speed/i,
+  /increased cast speed/i,
+  /increased spell damage/i,
+  /increased physical damage/i,
+  /all attributes/i,
+  /critical strike chance/i,
+  /increased rarity/i
+];
+// GGG groups the stat picker by domain and does not repeat the "explicit" tag
+// on every normal explicit row; pseudo/implicit/fractured/etc. keep their label.
+const STAT_SECTION_ORDER = [
+  'pseudo',
+  'explicit',
+  'implicit',
+  'fractured',
+  'crafted',
+  'enchant',
+  'desecrated',
+  'augment',
+  'rune',
+  'sanctum',
+  'skill',
+  'mercenary',
+  'crucible'
+];
+
 const filtersPane = document.getElementById('filters-pane');
 const suggestionsEl = document.getElementById('stat-suggestions');
 const statQueryEl = document.getElementById('stat-query');
@@ -186,6 +231,9 @@ const state = {
   league: 'Standard',
   filters: {},
   stats: [],
+  statGroups: [{ id: 'stat-group-1', type: 'and', variant: '', min: '', max: '', filters: [] }],
+  activeGroupId: 'stat-group-1',
+  nextGroupId: 2,
   saved: [],
   lastUrl: null,
   itemKind: null,
@@ -466,6 +514,8 @@ function renderSearchLoading(key) {
 function renderEmptyResults() {
   resultsEl.innerHTML = '<p class="muted small">Choose filters and press Search.</p>';
   resultsCount.textContent = 'No search yet';
+  state.lastUrl = null;
+  updateOpenTradeButton();
 }
 
 function restoreResultsAfterFailure() {
@@ -474,7 +524,16 @@ function restoreResultsAfterFailure() {
 }
 
 function optionValue(value, selected) {
-  return `<option value="${esc(value.id)}" ${value.id === selected ? 'selected' : ''}>${esc(value.text)}</option>`;
+  // GGG's schema uses a null option id for booleans' "No" (e.g. Collapse
+  // Listings by Account) while the trade query uses { option: "false" }. Map
+  // that No option to "false" so No is selectable and imports round-trip.
+  const id =
+    value.id === null || value.id === undefined
+      ? /^no$/i.test(String(value.text || '').trim())
+        ? 'false'
+        : ''
+      : value.id;
+  return `<option value="${esc(id)}" ${id === selected ? 'selected' : ''}>${esc(value.text)}</option>`;
 }
 
 function filterValue(groupId, fieldId) {
@@ -485,6 +544,13 @@ function fieldHtml(group, field) {
   const key = `${group.id}|${field.id}`;
   const value = filterValue(group.id, field.id);
   const label = `<span class="filter-label" title="${esc(field.tip || '')}">${esc(field.text || field.id)}</span>`;
+  // GGG's wide filter pane: Type Filters keeps category/rarity full width and
+  // pairs ilvl/quality; Trade Filters is always full width. Other groups pair
+  // their fields two per row (see the wide media query in search-ggg.css).
+  const fullClass =
+    group.id === 'trade_filters' || (group.id === 'type_filters' && (field.id === 'category' || field.id === 'rarity'))
+      ? ' full'
+      : '';
   if (field.option) {
     const schemaOptions = field.option.options || [];
     const hasAny = schemaOptions.some((option) => /^any$/i.test(String(option.text || '').trim()));
@@ -493,24 +559,24 @@ function fieldHtml(group, field) {
       .map((option) => optionValue(option, value.option))
       .join('');
     if (field.minMax) {
-      return `<div class="filter-row four" data-key="${esc(key)}">${label}
+      return `<div class="filter-row four${fullClass}" data-key="${esc(key)}">${label}
         <select data-filter="${esc(key)}" data-part="option">${anyOption}${options}</select>
         <input type="number" placeholder="MIN" data-filter="${esc(key)}" data-part="min" value="${esc(value.min ?? '')}" />
         <input type="number" placeholder="MAX" data-filter="${esc(key)}" data-part="max" value="${esc(value.max ?? '')}" />
       </div>`;
     }
-    return `<div class="filter-row" data-key="${esc(key)}">${label}
+    return `<div class="filter-row${fullClass}" data-key="${esc(key)}">${label}
       <select class="single" data-filter="${esc(key)}" data-part="option">${anyOption}${options}</select>
     </div>`;
   }
   if (field.minMax) {
-    return `<div class="filter-row" data-key="${esc(key)}">${label}
+    return `<div class="filter-row${fullClass}" data-key="${esc(key)}">${label}
       <input type="number" placeholder="MIN" data-filter="${esc(key)}" data-part="min" value="${esc(value.min ?? '')}" />
       <input type="number" placeholder="MAX" data-filter="${esc(key)}" data-part="max" value="${esc(value.max ?? '')}" />
     </div>`;
   }
   if (field.input) {
-    return `<div class="filter-row three" data-key="${esc(key)}">${label}
+    return `<div class="filter-row three${fullClass}" data-key="${esc(key)}">${label}
       <input class="wide" type="text" placeholder="${esc(field.text || 'Value')}" data-filter="${esc(key)}" data-part="input" value="${esc(value.input ?? '')}" />
     </div>`;
   }
@@ -537,6 +603,9 @@ function enhanceSelect(select) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'nyxih-select-button';
+  const buttonLabel = document.createElement('span');
+  buttonLabel.className = 'nyxih-select-label';
+  button.append(buttonLabel);
   const menu = document.createElement('div');
   menu.className = 'nyxih-select-menu';
   menu.hidden = true;
@@ -574,7 +643,7 @@ function enhanceSelect(select) {
 
   const sync = () => {
     const selected = select.selectedOptions[0];
-    button.textContent = selected ? selected.text : 'Any';
+    buttonLabel.textContent = selected ? selected.text : 'Any';
     renderOptions();
   };
   select._nyxihSync = sync;
@@ -587,7 +656,9 @@ function enhanceSelect(select) {
     closeOpenSelect();
     const rect = button.getBoundingClientRect();
     menu.style.left = `${Math.max(4, rect.left)}px`;
-    menu.style.width = `${Math.max(rect.width, 150)}px`;
+    // Wide enough for the longest Buyout Price currency labels even when the
+    // trigger sits in a narrow four-column filter row.
+    menu.style.width = `${Math.max(rect.width, 190)}px`;
     menu.style.top = `${Math.max(4, Math.min(rect.bottom + 3, window.innerHeight - 4 - 252))}px`;
     menu.style.maxHeight = '248px';
     menu.hidden = false;
@@ -684,45 +755,487 @@ function renderFilters() {
   enhanceSelects(filtersPane);
 }
 
-function renderStats() {
-  selectedStatsEl.innerHTML = state.stats.map((stat, index) => {
-    const type = stat.type || String(stat.id || '').split('.')[0] || 'stat';
-    const isOption = String(stat.id || '').includes('|');
-    return `<div class="stat-row${isOption ? ' is-option' : ''}" data-stat-index="${index}">
-    <span class="stat-row-main"><span class="stat-kind kind-${esc(kindClass(type))}">${esc(String(type).toUpperCase())}</span><span class="stat-row-label" title="${esc(stat.text)}">${esc(stat.text)}</span></span>
-    ${isOption
-      ? '<span class="stat-row-option" title="This stat is a fixed option; no roll value is sent">option</span>'
-      : `<input type="number" placeholder="MIN" data-stat-min="${index}" value="${esc(stat.min ?? '')}" />
-    <input type="number" placeholder="MAX" data-stat-max="${index}" value="${esc(stat.max ?? '')}" />`}
-    <button type="button" data-stat-remove="${index}" title="Remove">×</button>
+function statGroupTypeInfo(type, variant) {
+  const rawType = String(type || 'and').toLowerCase();
+  const rawVariant = String(variant || '');
+  return (
+    STAT_GROUP_TYPES.find((entry) => entry.type === rawType && String(entry.variant || '') === rawVariant) ||
+    STAT_GROUP_TYPES.find((entry) => entry.type === rawType && !entry.variant) ||
+    STAT_GROUP_TYPES[0]
+  );
+}
+
+function statGroupLabel(group) {
+  return statGroupTypeInfo(group?.type, group?.variant).label;
+}
+
+function statGroupSupportsValue(group) {
+  return ['count', 'if', 'weight', 'crucible'].includes(String(group?.type || 'and').toLowerCase());
+}
+
+function statGroupIsWeighted(group) {
+  return String(group?.type || '').toLowerCase() === 'weight';
+}
+
+function statGroupIsDomainGroup(group) {
+  const type = String(group?.type || '').toLowerCase();
+  return type === 'crucible' || type === 'mercenary';
+}
+
+/** Whether GGG exposes this stat domain for the active game. */
+function statGroupDomainAvailable(domain) {
+  const target = String(domain || '').toLowerCase();
+  if (!target || !state.meta?.stats) return false;
+  return state.meta.stats.some((group) => {
+    if (String(group?.id || '').toLowerCase() === target) return true;
+    return (group?.entries || []).some((entry) => String(entry?.type || '').toLowerCase() === target);
+  });
+}
+
+/** Crucible paths / mercenary skill groups only accept their own stat domain. */
+function statGroupPickerEntries(entries, group) {
+  if (!statGroupIsDomainGroup(group)) return entries;
+  const type = String(group.type).toLowerCase();
+  return entries.filter((entry) => String(entry.type || '').toLowerCase() === type);
+}
+
+function nextStatGroupId() {
+  const id = `stat-group-${state.nextGroupId || 1}`;
+  state.nextGroupId = (state.nextGroupId || 1) + 1;
+  return id;
+}
+
+function newStatGroup(type = 'and', variant = '') {
+  const rawType = String(type || 'and').toLowerCase();
+  return {
+    id: nextStatGroupId(),
+    type: STAT_GROUP_TYPE_IDS.includes(rawType) ? rawType : 'and',
+    variant: rawType === 'weight' ? String(variant || '') : '',
+    min: '',
+    max: '',
+    filters: []
+  };
+}
+
+function resetStatGroups() {
+  state.nextGroupId = 1;
+  const group = newStatGroup('and');
+  state.statGroups = [group];
+  state.activeGroupId = group.id;
+  state.stats = [];
+}
+
+function ensureStatGroups() {
+  if (!Array.isArray(state.statGroups) || !state.statGroups.length) {
+    resetStatGroups();
+    return state.statGroups;
+  }
+  for (const group of state.statGroups) {
+    if (!group || typeof group !== 'object') continue;
+    if (!group.id) group.id = nextStatGroupId();
+    const rawType = String(group.type || 'and').toLowerCase();
+    group.type = STAT_GROUP_TYPE_IDS.includes(rawType) ? rawType : 'and';
+    if (group.type !== 'weight') group.variant = '';
+    if (!Array.isArray(group.filters)) group.filters = [];
+    if (group.min === undefined || group.min === null) group.min = '';
+    if (group.max === undefined || group.max === null) group.max = '';
+  }
+  if (!state.statGroups.some((group) => group.id === state.activeGroupId)) {
+    state.activeGroupId = state.statGroups[0].id;
+  }
+  return state.statGroups;
+}
+
+function statGroupById(id) {
+  ensureStatGroups();
+  return state.statGroups.find((group) => group.id === id) || null;
+}
+
+function activeStatGroup() {
+  ensureStatGroups();
+  return state.statGroups.find((group) => group.id === state.activeGroupId) || state.statGroups[0];
+}
+
+function setActiveStatGroup(id) {
+  ensureStatGroups();
+  if (!state.statGroups.some((group) => group.id === id) || state.activeGroupId === id) return;
+  state.activeGroupId = id;
+  selectedStatsEl.querySelectorAll('.stat-group').forEach((element) => {
+    element.classList.toggle('is-active', element.dataset.statGroup === id);
+  });
+}
+
+/** Flat stat list kept for old saved searches, payload consumers and tests. */
+function flattenStatGroups() {
+  const out = [];
+  for (const group of ensureStatGroups()) {
+    for (const stat of group.filters) out.push({ ...stat });
+  }
+  return out;
+}
+
+function syncLegacyStats() {
+  state.stats = flattenStatGroups();
+  return state.stats;
+}
+
+/**
+ * Load either the new statGroups state or a legacy flat stats list.
+ * Legacy searches become a single AND group, preserving every imported row.
+ */
+function normalizeLoadedStatGroups(saved) {
+  state.statGroups = [];
+  state.nextGroupId = 1;
+  const rawGroups = Array.isArray(saved?.statGroups) ? saved.statGroups.filter(Boolean) : [];
+  for (const raw of rawGroups) {
+    if (!raw || typeof raw !== 'object') continue;
+    const rawType = String(raw.type || 'and').toLowerCase();
+    const type = STAT_GROUP_TYPE_IDS.includes(rawType) ? rawType : 'and';
+    const group = newStatGroup(type, raw.variant || '');
+    group.min = raw.min === undefined || raw.min === null ? '' : raw.min;
+    group.max = raw.max === undefined || raw.max === null ? '' : raw.max;
+    group.filters = (Array.isArray(raw.filters) ? raw.filters : [])
+      .filter((stat) => stat && typeof stat.id === 'string')
+      .map((stat) => ({ ...stat }));
+    state.statGroups.push(group);
+  }
+  if (!state.statGroups.length) {
+    const group = newStatGroup('and');
+    group.filters = (Array.isArray(saved?.stats) ? saved.stats : [])
+      .filter((stat) => stat && typeof stat.id === 'string')
+      .map((stat) => ({ ...stat }));
+    state.statGroups = [group];
+  }
+  state.activeGroupId = state.statGroups[0].id;
+  syncLegacyStats();
+}
+
+function statRowHtml(group, stat, index) {
+  const type = stat.type || String(stat.id || '').split('.')[0] || 'stat';
+  const isOption = String(stat.id || '').includes('|');
+  const weighted = statGroupIsWeighted(group) && !isOption;
+  const weightValue = stat.weight === undefined || stat.weight === null || stat.weight === '' ? 1 : stat.weight;
+  const kindBadge = showStatKind(type)
+    ? `<span class="stat-kind kind-${esc(kindClass(type))}">${esc(String(type).toUpperCase())}</span>`
+    : '';
+  const values = isOption
+    ? '<span class="stat-row-option" title="This stat is a fixed option; no roll value is sent">option</span>'
+    : `<input type="number" placeholder="MIN" data-stat-min="${index}" data-stat-group="${esc(group.id)}" aria-label="Minimum ${esc(stat.text || 'stat')}" value="${esc(stat.min ?? '')}" />
+    <input type="number" placeholder="MAX" data-stat-max="${index}" data-stat-group="${esc(group.id)}" aria-label="Maximum ${esc(stat.text || 'stat')}" value="${esc(stat.max ?? '')}" />`;
+  const weight = weighted
+    ? `<input class="stat-weight-input" type="number" step="0.1" min="0.1" max="48" placeholder="WGT" title="Weight" aria-label="Weight for ${esc(stat.text || 'stat')}" data-stat-weight="${index}" data-stat-group="${esc(group.id)}" value="${esc(weightValue)}" />`
+    : '';
+  return `<div class="stat-row${isOption ? ' is-option' : ''}${weighted ? ' is-weighted' : ''}" data-stat-index="${index}" data-stat-group="${esc(group.id)}">
+    <span class="stat-row-main">${kindBadge}<span class="stat-row-label" title="${esc(stat.text)}">${esc(stat.text)}</span></span>
+    ${weight}${values}
+    <button type="button" class="stat-row-remove" data-stat-remove="${index}" data-stat-group="${esc(group.id)}" title="Remove stat filter" aria-label="Remove ${esc(stat.text || 'stat filter')}">×</button>
   </div>`;
-  }).join('');
+}
+
+function statGroupValueHtml(group) {
+  if (!statGroupSupportsValue(group)) return '';
+  const type = String(group.type || '').toLowerCase();
+  const label = type === 'weight' ? 'Total' : type === 'count' ? 'Count' : type === 'crucible' ? 'Match' : 'Range';
+  const minTitle =
+    type === 'weight'
+      ? 'Minimum total weight'
+      : type === 'count'
+        ? 'Minimum matched stat filters'
+        : type === 'crucible'
+          ? 'Minimum matching Crucible tree nodes (optional)'
+          : 'Minimum (optional)';
+  const maxTitle =
+    type === 'weight'
+      ? 'Maximum total weight'
+      : type === 'count'
+        ? 'Maximum matched stat filters'
+        : type === 'crucible'
+          ? 'Maximum matching Crucible tree nodes (optional)'
+          : 'Maximum (optional)';
+  return `<span class="stat-group-value">
+    <span class="stat-group-value-label">${esc(label)}</span>
+    <input type="number" placeholder="MIN" title="${esc(minTitle)}" aria-label="${esc(minTitle)}" data-group-min="${esc(group.id)}" value="${esc(group.min ?? '')}" />
+    <span class="stat-group-value-mark" aria-hidden="true">/</span>
+    <input type="number" placeholder="MAX" title="${esc(maxTitle)}" aria-label="${esc(maxTitle)}" data-group-max="${esc(group.id)}" value="${esc(group.max ?? '')}" />
+  </span>`;
+}
+
+function renderStatGroupHtml(group) {
+  const label = statGroupLabel(group);
+  const rows = group.filters.map((stat, index) => statRowHtml(group, stat, index)).join('');
+  const weightHead =
+    statGroupIsWeighted(group) && group.filters.length
+      ? '<div class="stat-weight-head" aria-hidden="true"><span></span><span>Weight</span><span>Min</span><span>Max</span><span></span></div>'
+      : '';
+  const attributes = [
+    `class="stat-group${group.id === state.activeGroupId ? ' is-active' : ''}"`,
+    `data-stat-group="${esc(group.id)}"`,
+    `data-group-type="${esc(group.type)}"`,
+    group.variant ? `data-group-variant="${esc(group.variant)}"` : '',
+    `aria-label="${esc(label)} stat group"`
+  ].filter(Boolean).join(' ');
+  return `<section ${attributes}>
+    <div class="stat-group-head">
+      <button class="stat-group-type-btn" type="button" data-group-type-menu="${esc(group.id)}" title="Change stat group type" aria-haspopup="menu">${esc(label)}<span class="stat-group-caret" aria-hidden="true">▾</span></button>
+      <div class="stat-group-head-right">
+        ${statGroupValueHtml(group)}
+        <button class="stat-group-remove" type="button" data-group-remove="${esc(group.id)}" title="Remove stat group" aria-label="Remove ${esc(label)} stat group">×</button>
+      </div>
+    </div>
+    <div class="stat-group-filters">
+      ${weightHead}${rows}
+    </div>
+    <div class="stat-group-foot">
+      <button class="stat-group-add" type="button" data-group-add-filter="${esc(group.id)}" title="Add a stat filter to this group"><span>+ Add Stat Filter</span><span class="stat-group-caret" aria-hidden="true">▾</span></button>
+    </div>
+  </section>`;
+}
+
+function renderStats() {
+  ensureStatGroups();
+  // Match GGG's clean empty state: the default empty AND group is not drawn
+  // until it has stats (or another group makes an empty active group useful).
+  const visibleGroups = state.statGroups.filter(
+    (group) => group.filters.length > 0 || (state.statGroups.length > 1 && group.id === state.activeGroupId)
+  );
+  selectedStatsEl.innerHTML = visibleGroups.map(renderStatGroupHtml).join('');
+  syncLegacyStats();
+  const groupById = (id) => state.statGroups.find((group) => group.id === id) || null;
+
   selectedStatsEl.querySelectorAll('[data-stat-min]').forEach((input) => {
     input.addEventListener('input', () => {
-      const stat = state.stats[Number(input.dataset.statMin)];
+      const stat = groupById(input.dataset.statGroup)?.filters[Number(input.dataset.statMin)];
       if (!stat) return;
       if (input.value !== '' && Number.isFinite(Number(input.value))) stat.min = Number(input.value);
       else delete stat.min;
+      syncLegacyStats();
     });
   });
   selectedStatsEl.querySelectorAll('[data-stat-max]').forEach((input) => {
     input.addEventListener('input', () => {
-      const stat = state.stats[Number(input.dataset.statMax)];
+      const stat = groupById(input.dataset.statGroup)?.filters[Number(input.dataset.statMax)];
       if (!stat) return;
       if (input.value !== '' && Number.isFinite(Number(input.value))) stat.max = Number(input.value);
       else delete stat.max;
+      syncLegacyStats();
+    });
+  });
+  selectedStatsEl.querySelectorAll('[data-stat-weight]').forEach((input) => {
+    input.addEventListener('input', () => {
+      const stat = groupById(input.dataset.statGroup)?.filters[Number(input.dataset.statWeight)];
+      if (!stat) return;
+      if (input.value !== '' && Number.isFinite(Number(input.value)) && Number(input.value) > 0) stat.weight = Number(input.value);
+      else delete stat.weight;
+      syncLegacyStats();
+    });
+  });
+  selectedStatsEl.querySelectorAll('[data-group-min]').forEach((input) => {
+    input.addEventListener('input', () => {
+      const group = groupById(input.dataset.groupMin);
+      if (!group) return;
+      if (input.value !== '' && Number.isFinite(Number(input.value))) group.min = Number(input.value);
+      else group.min = '';
+    });
+  });
+  selectedStatsEl.querySelectorAll('[data-group-max]').forEach((input) => {
+    input.addEventListener('input', () => {
+      const group = groupById(input.dataset.groupMax);
+      if (!group) return;
+      if (input.value !== '' && Number.isFinite(Number(input.value))) group.max = Number(input.value);
+      else group.max = '';
     });
   });
   selectedStatsEl.querySelectorAll('[data-stat-remove]').forEach((button) => {
     button.addEventListener('click', () => {
-      state.stats.splice(Number(button.dataset.statRemove), 1);
+      const group = groupById(button.dataset.statGroup);
+      if (!group) return;
+      group.filters.splice(Number(button.dataset.statRemove), 1);
       renderStats();
+      updateDirtyIndicator();
+    });
+  });
+  selectedStatsEl.querySelectorAll('[data-group-remove]').forEach((button) => {
+    button.addEventListener('click', () => {
+      removeStatGroup(button.dataset.groupRemove);
+    });
+  });
+  selectedStatsEl.querySelectorAll('[data-group-type-menu]').forEach((button) => {
+    button.addEventListener('click', () => {
+      openStatGroupMenu(button, { mode: 'change', groupId: button.dataset.groupTypeMenu });
+    });
+  });
+  selectedStatsEl.querySelectorAll('[data-group-add-filter]').forEach((button) => {
+    button.addEventListener('click', () => {
+      openStatPicker(button.dataset.groupAddFilter);
     });
   });
 }
 
+function removeStatGroup(groupId) {
+  ensureStatGroups();
+  if (state.statGroups.length <= 1) {
+    resetStatGroups();
+  } else {
+    state.statGroups = state.statGroups.filter((group) => group.id !== groupId);
+    if (!state.statGroups.some((group) => group.id === state.activeGroupId)) {
+      state.activeGroupId = state.statGroups[0].id;
+    }
+  }
+  renderStats();
+  updateDirtyIndicator();
+}
+
+function setStatGroupType(groupId, type, variant = '') {
+  const group = statGroupById(groupId);
+  if (!group) return;
+  const previousType = group.type;
+  const rawType = String(type || 'and').toLowerCase();
+  group.type = STAT_GROUP_TYPE_IDS.includes(rawType) ? rawType : 'and';
+  group.variant = group.type === 'weight' ? String(variant || '') : '';
+  // COUNT/IF ranges and weighted-sum totals mean different things; clear the
+  // old threshold when switching between those families (weight v1 <-> v2 keeps it).
+  if (
+    (group.type === 'weight') !== (previousType === 'weight') ||
+    (group.type === 'crucible') !== (previousType === 'crucible')
+  ) {
+    group.min = '';
+    group.max = '';
+  }
+  if (!statGroupSupportsValue(group)) {
+    group.min = '';
+    group.max = '';
+  }
+  // Crucible/Mercenary groups only accept their own stat domain; switching
+  // into or out of them drops stats that GGG would reject for that group.
+  if (statGroupIsDomainGroup(group)) {
+    group.filters = group.filters.filter(
+      (stat) => String(stat.type || '').toLowerCase() === String(group.type).toLowerCase()
+    );
+  } else {
+    group.filters = group.filters.filter(
+      (stat) => !['crucible', 'mercenary'].includes(String(stat.type || '').toLowerCase())
+    );
+  }
+  if (group.type === 'weight') {
+    for (const stat of group.filters) {
+      if (String(stat.id || '').includes('|')) continue;
+      if (!(Number(stat.weight) > 0)) stat.weight = 1;
+    }
+  }
+  closeStatGroupMenu();
+  renderStats();
+  updateDirtyIndicator();
+}
+
+function addStatGroup(type = 'and', variant = '') {
+  ensureStatGroups();
+  const group = newStatGroup(type, variant);
+  state.statGroups.push(group);
+  state.activeGroupId = group.id;
+  closeStatGroupMenu();
+  renderStats();
+  updateDirtyIndicator();
+  const element = selectedStatsEl.querySelector(`[data-stat-group="${CSS.escape(group.id)}"]`);
+  element?.scrollIntoView({ block: 'nearest' });
+  return group;
+}
+
+function addStatToGroup(entry, groupId = state.activeGroupId) {
+  ensureStatGroups();
+  const group = statGroupById(groupId) || activeStatGroup();
+  if (!group) return false;
+  if (group.filters.some((stat) => stat.id === entry.id)) return false;
+  if (
+    statGroupIsDomainGroup(group) &&
+    String(entry.type || '').toLowerCase() !== String(group.type).toLowerCase()
+  ) {
+    return false;
+  }
+  const stat = {
+    id: entry.id,
+    text: entry.text,
+    type: entry.type || '',
+    group: entry.group || '',
+    min: '',
+    max: ''
+  };
+  if (statGroupIsWeighted(group) && !String(stat.id).includes('|')) stat.weight = 1;
+  group.filters.push(stat);
+  state.activeGroupId = group.id;
+  renderStats();
+  updateDirtyIndicator();
+  return true;
+}
+
+let statGroupMenuState = null;
+
+function closeStatGroupMenu() {
+  const menu = document.getElementById('stat-group-menu');
+  if (menu) menu.hidden = true;
+  statGroupMenuState = null;
+}
+
+function openStatGroupMenu(anchor, { mode = 'add', groupId = '' } = {}) {
+  const menu = document.getElementById('stat-group-menu');
+  if (!menu || !anchor) return;
+  const current = groupId ? statGroupById(groupId) : null;
+  const items = STAT_GROUP_TYPES.map((entry) => {
+    const selected = Boolean(
+      current &&
+        String(current.type) === entry.type &&
+        String(current.variant || '') === String(entry.variant || '')
+    );
+    const unavailableDomain = Boolean(entry.domain) && !statGroupDomainAvailable(entry.domain);
+    const disabled = Boolean(entry.disabled) || unavailableDomain;
+    const hint = unavailableDomain
+      ? `Path of Exile 1 only — GGG does not expose these filters for ${gameDisplayName(state.game)}`
+      : entry.hint || '';
+    return `<button type="button" class="stat-group-menu-item${disabled ? ' is-disabled' : ''}${selected ? ' is-selected' : ''}" role="menuitem" data-group-type-choice="${esc(entry.type)}" data-group-variant="${esc(entry.variant || '')}"${disabled ? ' disabled aria-disabled="true"' : ''} title="${esc(hint)}">
+      <span class="stat-group-menu-label">${esc(entry.label)}</span>
+      <span class="stat-group-menu-hint">${esc(hint)}</span>
+    </button>`;
+  }).join('');
+  menu.innerHTML = `<div class="stat-group-menu-head">${mode === 'add' ? 'Add stat group' : 'Stat group type'}</div>${items}`;
+  menu.hidden = false;
+  const rect = anchor.getBoundingClientRect();
+  const menuRect = menu.getBoundingClientRect();
+  const left = Math.max(8, Math.min(rect.left, window.innerWidth - menuRect.width - 8));
+  let top = rect.bottom + 4;
+  if (top + menuRect.height > window.innerHeight - 8) {
+    top = Math.max(8, rect.top - menuRect.height - 4);
+  }
+  menu.style.left = `${Math.round(left)}px`;
+  menu.style.top = `${Math.round(top)}px`;
+  statGroupMenuState = { mode, groupId };
+  menu.querySelectorAll('[data-group-type-choice]').forEach((button) => {
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (button.disabled) return;
+      const selected = { ...statGroupMenuState };
+      closeStatGroupMenu();
+      const type = button.dataset.groupTypeChoice;
+      const variant = button.dataset.groupVariant || '';
+      if (selected.mode === 'add') addStatGroup(type, variant);
+      else setStatGroupType(selected.groupId, type, variant);
+    });
+  });
+}
+
+function openStatPicker(groupId = '') {
+  ensureStatGroups();
+  if (groupId) setActiveStatGroup(groupId);
+  closeStatGroupMenu();
+  statQueryEl.value = '';
+  statQueryEl.focus();
+  renderSuggestions({ starter: true });
+}
+
+let statEntriesCache = { meta: null, entries: [] };
+
 function statEntries() {
   if (!state.meta) return [];
+  if (statEntriesCache.meta === state.meta) return statEntriesCache.entries;
   const groups = new Map(state.meta.stats.map((group) => [group.id, group.label || group.id]));
   const out = [];
   for (const group of state.meta.stats) {
@@ -737,6 +1250,7 @@ function statEntries() {
       });
     }
   }
+  statEntriesCache = { meta: state.meta, entries: out };
   return out;
 }
 
@@ -745,37 +1259,100 @@ function kindClass(type) {
   return value || 'stat';
 }
 
-function renderSuggestions() {
+function showStatKind(type) {
+  const value = String(type || '').toLowerCase();
+  return Boolean(value) && value !== 'explicit' && value !== 'stat';
+}
+
+/** Group picker rows by GGG stat domain, with pseudo first and explicit second. */
+function groupedStatEntries(entries) {
+  const groups = new Map();
+  for (const entry of entries) {
+    const type = String(entry.type || 'stat').toLowerCase();
+    if (!groups.has(type)) groups.set(type, []);
+    groups.get(type).push(entry);
+  }
+  const rank = (type) => {
+    const index = STAT_SECTION_ORDER.indexOf(type);
+    return index === -1 ? STAT_SECTION_ORDER.length : index;
+  };
+  return [...groups.entries()].sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b));
+}
+
+function popularStatEntries() {
+  const entries = statEntries();
+  if (!entries.length) return [];
+  const picked = [];
+  const used = new Set();
+  for (const pattern of STAT_POPULAR_PATTERNS) {
+    const match = entries.find((entry) => pattern.test(entry.text || '') && !used.has(entry.id));
+    if (!match) continue;
+    used.add(match.id);
+    picked.push(match);
+    if (picked.length >= 12) break;
+  }
+  for (const entry of entries) {
+    if (picked.length >= 12) break;
+    if (used.has(entry.id)) continue;
+    used.add(entry.id);
+    picked.push(entry);
+  }
+  return picked;
+}
+
+function renderSuggestions(options = {}) {
+  const starter = options && options.starter === true;
   const query = statQueryEl.value.trim().toLowerCase();
-  if (query.length < 2) {
+  if (!query && !starter) {
     suggestionsEl.hidden = true;
     return;
   }
-  const matches = statEntries()
-    .filter((entry) => entry.text.toLowerCase().includes(query) || entry.id.toLowerCase().includes(query))
-    .slice(0, 30);
-  suggestionsEl.innerHTML = matches
-    .map((entry) => `<button class="stat-suggestion" type="button" data-stat-id="${esc(entry.id)}" data-stat-text="${esc(entry.text)}" data-stat-type="${esc(entry.type || '')}" data-stat-group="${esc(entry.group || '')}">
-      <span class="stat-suggestion-main"><span class="stat-kind kind-${esc(kindClass(entry.type))}">${esc(String(entry.type || 'STAT').toUpperCase())}</span><span class="stat-suggestion-text">${esc(entry.text)}</span></span>
-      ${String(entry.group || '').toLowerCase() === String(entry.type || '').toLowerCase() ? '' : `<span class="stat-suggestion-group">${esc(entry.group)}</span>`}
-    </button>`)
-    .join('') || '<p class="muted small" style="padding:7px">No matching stat.</p>';
+  const target = activeStatGroup();
+  const domainGroup = statGroupIsDomainGroup(target);
+  const entries = statGroupPickerEntries(statEntries(), target);
+  const matched = query
+    ? entries.filter((entry) => entry.text.toLowerCase().includes(query) || entry.id.toLowerCase().includes(query))
+    : domainGroup
+      ? entries
+      : popularStatEntries();
+  const matches = matched.slice(0, query ? 40 : 24);
+  // GGG groups the picker under PSEUDO / EXPLICIT / ... headings and prints the
+  // domain tag only on non-explicit rows.
+  const rows = groupedStatEntries(matches)
+    .map(([type, list]) => {
+      const heading = `<div class="stat-suggestion-section" role="presentation">${esc(String(type || 'stat').toUpperCase())}</div>`;
+      const items = list
+        .map((entry) => {
+          const rowType = entry.type || type;
+          const kind = showStatKind(rowType)
+            ? `<span class="stat-kind kind-${esc(kindClass(rowType))}">${esc(String(rowType).toUpperCase())}</span>`
+            : '';
+          return `<button class="stat-suggestion" type="button" data-stat-id="${esc(entry.id)}" data-stat-text="${esc(entry.text)}" data-stat-type="${esc(entry.type || '')}" data-stat-group="${esc(entry.group || '')}">
+            <span class="stat-suggestion-main">${kind}<span class="stat-suggestion-text">${esc(entry.text)}</span></span>
+          </button>`;
+        })
+        .join('');
+      return heading + items;
+    })
+    .join('');
+  const emptyMessage = domainGroup
+    ? `No ${statGroupLabel(target)} filters are exposed by GGG for ${gameDisplayName(state.game)}.`
+    : 'No matching stat.';
+  suggestionsEl.innerHTML = rows || `<p class="muted small" style="padding:8px 10px">${esc(emptyMessage)}</p>`;
   suggestionsEl.hidden = false;
   suggestionsEl.querySelectorAll('[data-stat-id]').forEach((button) => {
     button.addEventListener('click', (event) => {
       event.preventDefault();
       event.stopPropagation();
-      if (!state.stats.some((stat) => stat.id === button.dataset.statId)) {
-        state.stats.push({
+      addStatToGroup(
+        {
           id: button.dataset.statId,
           text: button.dataset.statText,
           type: button.dataset.statType || '',
-          group: button.dataset.statGroup || 'Stat',
-          min: '',
-          max: ''
-        });
-        renderStats();
-      }
+          group: button.dataset.statGroup || 'Stat'
+        },
+        state.activeGroupId
+      );
       statQueryEl.value = '';
       suggestionsEl.hidden = true;
     });
@@ -924,6 +1501,15 @@ async function serverSortByModifier(key) {
   }
 }
 
+/** Keep the pinned "Open on site" button in sync with the current result URL. */
+function updateOpenTradeButton() {
+  const button = document.getElementById('open-trade');
+  if (!button) return;
+  const url = state.lastUrl || state.lastResult?.url || '';
+  button.disabled = !url;
+  button.title = url ? 'Open this search on pathofexile.com' : 'Run a search first';
+}
+
 function renderResults(result) {
   if (result) state.lastResult = result;
   const restoreScroll = result ? 0 : resultsEl.scrollTop;
@@ -955,9 +1541,8 @@ function renderResults(result) {
   }
   const resultLeague = result?.league || state.lastResult?.league || state.league;
   resultsCount.textContent = `${Number(result?.total || state.lastResult?.total || 0).toLocaleString()} found · ${Number(result?.travelReady || state.lastResult?.travelReady || 0)} travel-ready${resultLeague ? ` · ${resultLeague}` : ''}`;
-  const openButton = document.getElementById('open-trade');
-  if (openButton) openButton.disabled = !(result?.url || state.lastResult?.url);
   state.lastUrl = result?.url || state.lastResult?.url || null;
+  updateOpenTradeButton();
   if (!listings.length) {
     resultsEl.innerHTML = state.ignoredAccounts.size
       ? '<p class="muted small">All returned listings are from ignored players.</p>'
@@ -1023,7 +1608,7 @@ function renderResults(result) {
       if (label === 'grant') {
         return `<div class="ggg-mod ggg-grant ${newGroup ? 'ggg-mod-new-group' : ''}" title="${esc(origin)}">
           <span class="ggg-grant-icon">${mod.icon ? `<img src="${esc(mod.icon)}" alt="" loading="lazy" />` : ''}</span>
-          <span class="ggg-mod-text" style="color:${color}">${esc(mod.text)}</span>
+          <span class="ggg-mod-text ggg-mod-kind-${esc(kindClass(label))}" style="color:${color}">${esc(mod.text)}</span>
         </div>`;
       }
       const affixes = modAffixes(mod);
@@ -1050,7 +1635,7 @@ function renderResults(result) {
           <span class="ggg-tier-base">${baseTier}</span>
           ${hoverTier ? `<span class="ggg-tier-hover">${hoverTier}</span>` : ''}
         </span>
-        <span class="ggg-mod-text" style="color:${color}">${esc(mod.text)}${arrow ? `<span class="ggg-mod-arrow">${arrow}</span>` : ''}</span>
+        <span class="ggg-mod-text ggg-mod-kind-${esc(kindClass(label))}" style="color:${color}">${esc(mod.text)}${arrow ? `<span class="ggg-mod-arrow">${arrow}</span>` : ''}</span>
         <span class="ggg-mod-name">${hoverName ? `<span class="ggg-name-hover">${hoverName}</span>` : ''}</span>
       </button>`;
     }).join('');
@@ -1162,7 +1747,7 @@ function renderResults(result) {
         <aside class="ggg-side">
           <div class="ggg-pricebox">
             <div class="ggg-side-label">${esc('Negotiable Price:')}</div>
-            <div class="ggg-price"><strong>${esc(listing.price.amount)}x</strong>${coin}<span class="ggg-currency">${esc(priceCurrency)}</span></div>
+            <div class="ggg-price" title="${esc(`${listing.price.amount}x ${priceCurrency}`)}"><strong>${esc(listing.price.amount)}x</strong>${coin}<span class="ggg-currency">${esc(priceCurrency)}</span></div>
           </div>
           ${Number.isFinite(listing.goldFee)
             ? `<div class="ggg-fee">${esc('Fee:')} <strong>${Number(listing.goldFee).toLocaleString()}</strong> ${esc('gold')}</div>`
@@ -1170,7 +1755,7 @@ function renderResults(result) {
           <div class="ggg-seller">
             <span class="result-account" title="${esc(listing.account || '')}">${esc(listing.account || '')}</span>
           </div>
-          ${listed ? `<div class="ggg-listed">listed ${esc(listed)}</div>` : ''}
+          ${listed ? `<div class="ggg-listed" title="listed ${esc(listed)}">listed ${esc(listed)}</div>` : ''}
           <div class="ggg-actions">${actions}</div>
         </aside>
       </div>
@@ -1302,8 +1887,21 @@ function renderResults(result) {
   }
 }
 
+function serializeStatGroup(group) {
+  return {
+    id: group.id,
+    type: group.type,
+    variant: group.variant || '',
+    min: group.min ?? '',
+    max: group.max ?? '',
+    filters: group.filters.map((stat) => ({ ...stat }))
+  };
+}
+
 function payloadState() {
   const term = queryNameEl.value.trim();
+  ensureStatGroups();
+  syncLegacyStats();
   return {
     game: state.game,
     league: document.getElementById('query-league').value.trim() || 'Standard',
@@ -1311,7 +1909,8 @@ function payloadState() {
     type: state.itemKind === 'base' ? term : '',
     status: document.getElementById('query-status').value,
     filters: state.filters,
-    stats: state.stats
+    stats: state.stats,
+    statGroups: state.statGroups.map(serializeStatGroup)
   };
 }
 
@@ -1361,9 +1960,14 @@ function setFiltersCollapsed(collapsed) {
 
 function applyState(saved) {
   if (!saved) return;
+  state.lastResult = null;
+  state.lastUrl = null;
+  updateOpenTradeButton();
   state.game = saved.game || state.game;
   state.filters = saved.filters || {};
-  state.stats = (saved.stats || []).map((stat) => ({ ...stat }));
+  normalizeLoadedStatGroups(saved);
+  closeStatGroupMenu();
+  suggestionsEl.hidden = true;
   document.getElementById('query-league').value = saved.league || state.league;
   state.itemKind = saved.type ? 'base' : saved.name ? 'unique' : null;
   queryNameEl.value = saved.type || saved.name || '';
@@ -1402,7 +2006,7 @@ function renderSaved() {
         ? `<span class="saved-item-icon"><img src="${esc(item.icon)}" alt="" /></span>`
         : `<span class="saved-item-icon"><span class="saved-item-dot" style="--saved-color:${esc(color)}"></span></span>`;
       return `<div class="saved-item ${state.selectedSavedId === item.id ? 'is-selected' : ''}" style="--saved-color:${esc(color)}">
-        <button class="saved-item-main" data-saved-id="${esc(item.id)}" type="button">${icon}<span class="saved-item-name">${esc(item.name)}</span></button>
+        <button class="saved-item-main" data-saved-id="${esc(item.id)}" type="button" title="${esc(item.name)}">${icon}<span class="saved-item-name" title="${esc(item.name)}">${esc(item.name)}</span></button>
         <button class="saved-item-run" data-saved-run="${esc(item.id)}" type="button" title="Run this search" aria-label="Run ${esc(item.name)}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5 5" /></svg>
         </button>
@@ -2191,11 +2795,40 @@ queryNameEl.addEventListener('input', () => {
     }
   }, 180);
 });
-statQueryEl.addEventListener('input', renderSuggestions);
-statQueryEl.addEventListener('focus', renderSuggestions);
+statQueryEl.addEventListener('input', () => renderSuggestions({ starter: !statQueryEl.value.trim() }));
+statQueryEl.addEventListener('focus', () => renderSuggestions({ starter: true }));
+statQueryEl.addEventListener('click', () => {
+  if (!statQueryEl.value.trim()) renderSuggestions({ starter: true });
+});
+document.getElementById('add-stat-group')?.addEventListener('click', (event) => {
+  openStatGroupMenu(event.currentTarget, { mode: 'add' });
+});
+selectedStatsEl.addEventListener('pointerdown', (event) => {
+  const groupEl = event.target.closest?.('.stat-group');
+  if (groupEl) setActiveStatGroup(groupEl.dataset.statGroup);
+});
+selectedStatsEl.addEventListener('focusin', (event) => {
+  const groupEl = event.target.closest?.('.stat-group');
+  if (groupEl) setActiveStatGroup(groupEl.dataset.statGroup);
+});
+document.addEventListener('mousedown', (event) => {
+  const menu = document.getElementById('stat-group-menu');
+  if (menu && !menu.hidden && !menu.contains(event.target) && !event.target.closest?.('#add-stat-group, [data-group-type-menu]')) {
+    closeStatGroupMenu();
+  }
+}, true);
 document.addEventListener('click', (event) => {
-  if (!event.target.closest('.stat-search')) suggestionsEl.hidden = true;
+  if (!event.target.closest('.stat-search, [data-group-add-filter]')) suggestionsEl.hidden = true;
   if (!event.target.closest('.live-search')) itemSuggestionsEl.hidden = true;
+  const groupMenu = document.getElementById('stat-group-menu');
+  if (
+    groupMenu &&
+    !groupMenu.hidden &&
+    !groupMenu.contains(event.target) &&
+    !event.target.closest?.('#add-stat-group, [data-group-type-menu]')
+  ) {
+    closeStatGroupMenu();
+  }
 });
 
 document.getElementById('save-search').addEventListener('click', () => {
@@ -2414,7 +3047,10 @@ document.getElementById('clear-filters').addEventListener('click', async () => {
   if (state.live.active || state.live.visible) await stopLive({ silent: true });
   state.liveHitIds.clear();
   state.filters = {};
-  state.stats = [];
+  resetStatGroups();
+  closeStatGroupMenu();
+  suggestionsEl.hidden = true;
+  if (statQueryEl) statQueryEl.value = '';
   state.itemKind = null;
   queryNameEl.value = '';
   document.getElementById('query-status').value = 'securable';
@@ -2423,6 +3059,8 @@ document.getElementById('clear-filters').addEventListener('click', async () => {
   resultsEl.innerHTML = '<p class="muted small">Filters cleared.</p>';
   resultsCount.textContent = 'No search yet';
   state.lastResult = null;
+  state.lastUrl = null;
+  updateOpenTradeButton();
   state.lastPayloadKey = '';
   state.importedQuery = null;
   state.lastSearchLabel = '';
@@ -2435,6 +3073,18 @@ document.getElementById('clear-filters').addEventListener('click', async () => {
 });
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
+  if (statGroupMenuState || !document.getElementById('stat-group-menu')?.hidden) {
+    closeStatGroupMenu();
+    return;
+  }
+  if (!suggestionsEl.hidden) {
+    suggestionsEl.hidden = true;
+    return;
+  }
+  if (!itemSuggestionsEl.hidden) {
+    itemSuggestionsEl.hidden = true;
+    return;
+  }
   if (!categoryDialog.hidden) {
     closeCategoryDialog();
     return;
@@ -2458,8 +3108,17 @@ async function runImportedQuery(payload) {
     return;
   }
   if (searchOperationActive()) {
-    note('Wait for the current search to finish.');
-    return;
+    // A second "Open in Trade" can arrive while the first import/search is
+    // still running. Let the active operation settle instead of silently
+    // dropping the new payload; only give up after a few seconds.
+    const deadline = Date.now() + 6000;
+    while (searchOperationActive() && Date.now() < deadline) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    if (searchOperationActive()) {
+      note('Wait for the current search to finish.');
+      return;
+    }
   }
   startSearchActivity('import', activityLabel('import').text);
   renderSearchLoading('import');
@@ -2493,18 +3152,49 @@ async function runImportedQuery(payload) {
       return;
     }
     stopSearchActivity('import');
+    // Show the imported query in the Trade Search UI (filters + selected stat
+    // rows), not just execute it invisibly behind an empty sidebar. Price Check
+    // passes its own labels so the rows read like the popup's stat list.
+    const imported = window.NyxihSearchImport?.buildImportedState?.(queryBody, {
+      meta: state.meta,
+      statLabels: payload.statLabels || {},
+      label: payload.label || ''
+    });
+    if (imported) {
+      state.filters = imported.filters || {};
+      normalizeLoadedStatGroups(imported);
+      closeStatGroupMenu();
+      suggestionsEl.hidden = true;
+      state.openFilterGroups = new Set(['type_filters', ...(imported.openGroups || [])]);
+      state.itemKind = imported.itemKind || null;
+      queryNameEl.value = imported.queryName || '';
+      const importedStatus = imported.status;
+      const importedStatusSelect = document.getElementById('query-status');
+      if (
+        importedStatus &&
+        importedStatusSelect &&
+        [...importedStatusSelect.options].some((option) => option.value === importedStatus)
+      ) {
+        importedStatusSelect.value = importedStatus;
+      }
+      renderFilters();
+      renderStats();
+      syncSelects();
+    }
     state.importedQuery = {
       queryBody,
       league: payload.league || result.league || state.league,
       game: payload.game || result.game || state.game,
       label: payload.label || ''
     };
-    state.lastSearchLabel = payload.label || queryNameEl.value.trim() || state.league;
+    state.lastSearchLabel = payload.label || imported?.queryName || queryNameEl.value.trim() || state.league;
     state.lastPayloadKey = '';
     state.sortKey = '';
     state.sortDir = -1;
     state.sortModKey = '';
-    setFiltersCollapsed(true);
+    // Keep the selected stat rows visible on import (the old behaviour collapsed
+    // them, which made "Open in Trade" look like it dropped every stat).
+    setFiltersCollapsed(false);
     renderResults(result);
     setLiveUi();
     note(payload.label ? `Opened in Trade: ${payload.label}` : 'Search opened from Price Check.');
@@ -2640,7 +3330,9 @@ async function switchSearchGame(next) {
   state.game = next;
   state.league = '';
   state.filters = {};
-  state.stats = [];
+  resetStatGroups();
+  closeStatGroupMenu();
+  suggestionsEl.hidden = true;
   state.itemKind = null;
   state.lastResult = null;
   state.lastUrl = null;
@@ -2663,6 +3355,7 @@ async function switchSearchGame(next) {
 }
 
 let searchInitialized = false;
+let pendingTradeOpen = null;
 async function initializeSearch(payload = null) {
   if (searchInitialized) return;
   searchInitialized = true;
@@ -2685,6 +3378,7 @@ async function initializeSearch(payload = null) {
       '';
     await loadLeagues();
     setFiltersCollapsed(false);
+    renderStats();
     enhanceSelects(document.querySelector('.search-fields'));
     syncSelects();
     try {
@@ -2721,13 +3415,28 @@ async function initializeSearch(payload = null) {
     } else {
       pendingGameSwitch = null;
     }
+    if (pendingTradeOpen) {
+      const queuedOpen = pendingTradeOpen;
+      pendingTradeOpen = null;
+      setTimeout(() => {
+        void handleTradeOpen(queuedOpen);
+      }, 0);
+    }
   }
 }
 
 if (window.nyxih.onTradeSearchOpen) {
   window.nyxih.onTradeSearchOpen((payload) => {
-    if (!searchInitialized) initializeSearch(payload);
-    else handleTradeOpen(payload);
+    if (!searchInitialized) {
+      if (state.searchInitializing) pendingTradeOpen = payload;
+      else initializeSearch(payload);
+    } else if (state.searchInitializing) {
+      // Initialization (or the first import) is still running; apply the
+      // latest payload as soon as it settles instead of dropping it.
+      pendingTradeOpen = payload;
+    } else {
+      handleTradeOpen(payload);
+    }
   });
 }
 // A profile change (automatic game detection, or a manual switch in Settings)

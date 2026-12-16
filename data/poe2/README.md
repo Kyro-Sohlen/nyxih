@@ -3,95 +3,160 @@
 The PoE2 matrix is a separate SQLite database from PoE1. Nothing in this folder
 is read by the PoE1 matrix engine.
 
-- `pob/` — exported Path of Building data, used for unique definitions, gems and
-  hand-maintained modifier trade hashes
+- `pob/` — PoB-PoE2 **v0.26.0** `src/Data` snapshot (converted), used for trade
+  hashes, gems and legacy unique layouts; `Uniques/Special/Generated1_0.json`
+  overlays the 1.0 unique definitions from `unique-definitions-1.0.json`
 - `game/` — normalized actual-game export (`base_items`, `item_classes`,
-  `uniques`, `mods`); this is authoritative for base items and ordinary mods
+  `uniques`, `unique_details`, `mods`, `stats`, `skill_gems`); authoritative for
+  base items and ordinary mods
 - `db/nyxih-poe2.sqlite` — the installed matrix
-- `db/build-manifest.json` — source, counts, data era and database hash
+- `db/build-manifest.json` — source, counts, data era, game-data build + file
+  hashes, trade-cache provenance and database hash
+- `db/header-types.json` — generated advanced-header reference from the game mods
 - `expected/1.0-uniques.json` — the 67 tradable 1.0 unique additions
   (`1.0-untraded.json`: the 6 with no trade/base mapping)
-- `unique-definitions-1.0.json` — generated 1.0 unique definitions for the
-  added uniques; the build copies them into `pob/Uniques/Special/Generated1_0.json`
-  and lets them supersede pre-1.0 definitions
+- `unique-definitions-1.0.json` — 56 generated 1.0 unique definitions (PoE2DB
+  layouts/ranges); the build copies them to `pob/Uniques/Special/Generated1_0.json`
 - `poe2_game_ids` — original game IDs for bases, mods, uniques and stats
 - `poe2_gems` — one row per gem export entry, preserving its game id
+
+Audit/freshness details: [docs/POE2-DATA-AUDIT-2026-12-16.md](../../docs/POE2-DATA-AUDIT-2026-12-16.md).
 
 ## Rebuild
 
 ```powershell
-npm run data:poe2
-npm run test:matrix
+# Inputs already present: data/poe2/game (1.0.0b) and data/poe2/pob (PoB v0.26.0)
+node scripts/build-poe2-matrix-db.mjs
+node scripts/audit-poe2-matrix.mjs
+node scripts/audit-poe2-mod-headers.mjs
+node scripts/compare-poe2-game-data.mjs
+npm run validate:data
 ```
 
 The build writes to `nyxih-poe2.build.sqlite`, verifies integrity and coverage,
 then swaps it over the live database. A failed build leaves the previous
-database untouched.
+database untouched. `audit-poe2-matrix.mjs` exits non-zero on DB/manifest hash
+mismatch, missing classes/bases/text, placeholder (`INCOMPLETE`) uniques, any
+foreign (PoE 1) modifier origin, PoE 2 cluster rules, inverted unique ranges,
+trade mappings to unknown stat ids, unexpected missing game unique identities,
+game-data hash/version mismatches, or missing expected 1.0 uniques.
+
+`npm run data:poe2` is **not** the rebuild path for 1.0: its pull steps point at
+legacy community snapshots. `pull-poe2-data.mjs` now refuses by default (the
+upstream is game-derived, has no 1.0 unique layouts and is not the trade-hash
+source); run `build-poe2-matrix-db.mjs` directly as above.
+
+### Deterministic trade cache
+
+The app's cache (`%APPDATA%\Nyxih\cache`) changes at runtime. For a reproducible
+build, copy `trade-items-poe2.json` and `trade-stats-poe2.json` to a dated folder
+under `.tools/refresh/` and point the build at it. The 2026-12-16 build used the
+16 Dec 14:43 UTC cache pinned at `.tools/refresh/trade-cache-20261216/`:
+
+```powershell
+$env:POE2_TRADE_CACHE_DIR = '.tools\refresh\trade-cache-20261216'
+$env:POE2_GAME_DATA_DIR = 'data\poe2\game'
+node scripts/build-poe2-matrix-db.mjs
+node scripts/audit-poe2-matrix.mjs
+```
+
+The manifest records the cache mode (`cache`/`live`), file, timestamp, SHA-256,
+entry count and group count, plus the game version/build/extractedAt and SHA-256
+of every game input file the build consumed. If the cache is older than 12 h the
+build fetches from the official trade data endpoints (one static metadata GET,
+not a search) and records `live` with no file hash.
 
 `dataEra` is automatic: `1.0` when the game export is 1.0.x (or every expected
 unique is present), `pre-1.0` otherwise. Expected-unique coverage is reported
-separately (`found` by base, `withMods` by local unique modifiers).
+separately (`found` by base, `withMods` by local unique modifiers,
+`missingLayouts` by name).
 
 ## Preload / patch day (actual client data)
 
-The normalized repo export normally catches up after a patch. If it lags, use
-the installed client or the patch CDN:
+The normalized repo export normally catches up after a patch, but a direct
+client export is the authoritative and fastest route:
 
 ```powershell
-# Installed Steam client
-.\scripts\export-poe2-game-data.ps1 -Out .tools\poe2-data-1.0 -GameVersion 1.0.0
-
-# Or read the live patch from the CDN without waiting for the install
-.\scripts\export-poe2-game-data.ps1 -CdnVersion 1.0.0 -Out .tools\poe2-data-1.0 -GameVersion 1.0.0
-
-$env:POE2_GAME_DATA_DIR = ".tools\poe2-data-1.0"
-npm run data:poe2
+# Installed Steam client -> versioned folder (records build + file hashes)
+.\scripts\export-poe2-game-data.ps1 -Out .tools\poe2-data-<build> -GameVersion 1.0.0b `
+  -Tool .tools\refresh\ggpk-explorer-1.17.7.exe
+# Copy/rename the export to data\poe2\game (back up the old folder first), or:
+$env:POE2_GAME_DATA_DIR = '.tools\poe2-data-<build>'
+node scripts/build-poe2-matrix-db.mjs
 ```
 
 `POE2_GAME_DATA_DIR` overrides `data/poe2/game` for the build. The extractor
 writes `base_items.json`, `item_classes.json`, `mods.json`, `uniques.json`,
-`unique_details.json` and their minified copies, plus `export_report.json`.
+`unique_details.json`, `stats.json`, `skill_gems.json` and their minified copies,
+plus `export_report.json`; `version.txt` files it. `scripts/pull-poe2-game-data.mjs`
+is an alternate community-normalized pull (honours an output dir or
+`POE2_GAME_DATA_DIR`, fetches all seven modules and records commit/hashes); it
+does not know the exact client patch label, so prefer the direct export.
 
-## Current build (0.99.0 / PoE2 1.0.0 / PoB-PoE2 v0.26.0)
+## Current build (PoE2 1.0.0b / PoB-PoE2 v0.26.0, rebuilt 2026-12-16)
 
-The installed matrix combines the **PoE2 1.0.0** client export with the
-**PoB-PoE2 v0.26.0** snapshot (commit
-`3d6df1a6600976d50131baa5698e606f31e51db5`; see
-[`docs/POE2-DATA-REFRESH-2026-12-14.md`](../../docs/POE2-DATA-REFRESH-2026-12-14.md)).
-The client export in `data/poe2/game` is 1.0.0 build 27308842; a 1.0.0b client
-re-export is still pending.
-
-- `dataEra: 1.0`, `gameDataVersion: 1.0.0`
-- **5,062** base items, **13,165** modifiers, **2,476** gems, **858** unique identities
-- **Prospero's Coins:** 319 `ModAssassinCoin` modifiers ingested (318 trade-mapped),
-  base `Prospero's Coin` class `Coin`, type-based trade query (no Coin category).
-  Coin-only modifiers are ignored for ordinary equipment in recognition.
+- **Game data:** PoE2 **1.0.0b**, Steam build **27404403** (updated 2026-12-16
+  08:04 UTC), exported 2026-12-16 23:58 CET with ggpk-explorer 1.17.7:
+  **5,921** base rows (5,918 released), **18,697** mods, **30,149** stats,
+  **517** unique identities (509 names), **124** classes. 1.0.0b adds 92 mods and
+  1 stat over 1.0.0 (build 27308842) and fixes IncursionLimb/AssassinCoin
+  domains and ConquerorsBodyArmour spawn weights; cleaned mod text is unchanged.
+- **PoB input:** PoB-PoE2 **v0.26.0** (commit `3d6df1a6600976d50131baa5698e606f31e51db5`,
+  tagged 2026-12-14). PoB dev after v0.26.0 (`732031f`, 2026-12-16) changed only
+  `ModCache.lua` and `Skills/*.lua`, none of this build's inputs.
+- **Matrix:** **5,062** base items, **12,988** modifiers, **2,476** gems,
+  **830** unique identity rows (**528** names, **582** variants), **4,120** unique
+  mod rows, **9,429** trade stat rows / **9,349** ids, **38,239** trade mappings.
+  `dataEra: 1.0`, `gameDataVersion: 1.0.0b`, DB SHA-256
+  `b1947117c0d5c9b39ff1dd392ad5ba39d3b7081f370c4cbca99e382933147041`.
+- **Expected uniques:** **67 / 67** base-mapped, **56** with local modifiers.
+  11 missing layouts use the live trade listing layout at price-check time:
+  `Belmund's Bane`, `Belmund's Bandolier`, `Reins of the Lord`, `Cradle of Blood`,
+  `Penance`, `Sable Edge`, `Makoto`, `Pale Sovereign's Demand`, `Greentusk`,
+  `The Watcher in the Dark`, `Vile Communion`.
+- **Unique identities:** 488 of 528 names have at least one local modifier row.
+  The other 40 are the 11 expected above + 10 unique tablets + 6 unique relics +
+  13 other names (including `Prism of Belief`, `Loreweave`, `Tabula Rasa`,
+  trade-only/legacy uniques); they need a PoE2DB/PoB layout source. Variant rows
+  (`Pre 0.x`/`Current`, `Runemastered`/`Runeforged`) are intentional.
+- **No PoE 1 leak:** PoB carries `ClusterJewels.json`, but PoE 2 1.0 has no
+  Cluster Jewels (no cluster bases; GGG's exporter marks `cluster_jewels` a PoE 1
+  module); the build no longer ingests it. The 29 trade `INCOMPLETE` placeholders
+  are skipped too.
+- **Prospero's Coins:** 319 `ModAssassinCoin` modifiers (318 trade-mapped; the
+  disabled `Blackened Heart` hash is absent from the cache), base `Prospero's Coin`
+  class `Coin`, type-based trade query (no Coin category). Coin-only modifiers are
+  ignored for ordinary equipment in recognition.
 - **Base implicit skills:** `Grants Skill: Parry` / `Raise Shield` / `Shrapnel Trap`
-  retained from PoB base data; **Soul Crystal** added; PoB's removed `Catharsis`
-  key is gone, though the 1.0.0 client base pass still lists a Catharsis gem row.
-- `data/poe2/pob` is now PoB-PoE2 `src/Data` (converted via the build helper), not a
-  ggpk-explorer export; local 1.0 unique layouts and `unique-definitions-1.0.json`
-  remain preserved.
-- **67 / 67** expected tradable 1.0 additions have a base mapping; **56** also
-  carry local unique modifiers. The other 11 use the live trade layout at
-  price-check time: `Belmund's Bane`, `Belmund's Bandolier`, `Reins of the
-  Lord`, `Cradle of Blood`, `Penance`, `Sable Edge`, `Makoto`, `Pale
-  Sovereign's Demand`, `Greentusk`, `The Watcher in the Dark`, `Vile
-  Communion`.
-- Six 1.0 additions have no trade/base mapping and are listed in
-  `expected/1.0-untraded.json`: `Requiem`, `Echo of Kalandra`, `Zalatl's Ire`,
-  `Gatecrasher`, `Graveturn Bell`, `Silver Wolves Heirloom` (Gatecrasher's
-  PoE2DB base is Sturdy Crossbow, but it has no trade listing/mod text in the
-  snapshot).
-- Seven names announced for 1.0 are not present in the 1.0 client export:
-  `Ancestral Commander`, `Blue Tongue`, `Conqueror's Demand`, `Ervig's Ruin`,
-  `Hand of the Lords`, `Reach of Night`, `The River`. They are not in the
-  expected coverage list.
-- All 517 unique identities from the 1.0 game export remain mapped (legacy
-  definitions come from PoB); the 67 tradable 1.0 additions use
-  `data/poe2/unique-definitions-1.0.json` (PoE2DB snapshot, ranges preserved).
+  retained from PoB base data; **Soul Crystal** added. Removed `Catharsis` is still
+  present as a 1.0.0b game base/gem row (client data); PoB's removed key is gone.
+- **6 untraded 1.0 names** (absent from `unique_items`): `Requiem`, `Echo of
+  Kalandra`, `Zalatl's Ire`, `Gatecrasher`, `Graveturn Bell`, `Silver Wolves
+  Heirloom`. The wiki marks five of the six `is_in_game=false` / "not yet found";
+  the `Requiem` page is a Crossbow skill gem and no unique page was found. Known
+  bases from the wiki: Echo of Kalandra → Primordial Blade; Gatecrasher → Sturdy
+  Crossbow; Graveturn Bell → Bone Wand; Zalatl's Ire (Talisman), Silver Wolves
+  Heirloom (One Hand Sword) and Requiem (Sword) have no base line. `Requiem` is
+  also the name of a Crossbow skill gem, so check the page before importing.
+- **Announced names are aliases, not missing items:** `Hand of the Lords` →
+  Dreamer's Benediction and `Reach of Night` → Sable Edge, with Blue Tongue →
+  Bluetongue, Ervig's Ruin → Ervig's Cane, The River → Viper's Pledge,
+  Conqueror's Demand → Pale Sovereign's Demand and Ancestral Commander →
+  Ancestral Arbalest. No announced new unique is unaccounted for.
+- **Trade cache:** 2026-12-16 14:43 UTC (items 4,377 entries / 845 unique
+  entries; stats 9,429 / 9,349 ids). New ids: 57 `+# to Level of all <skill>
+  Skills` options (most likely Prism of Belief; 1.0.0b can roll new skills + Rhoa Mount),
+  Allocates/Forgemark options, and 3 rune + 3 desecrated ids now used by 9
+  additional type-scoped mappings. 98 new ids have no local modifier text yet.
+- **1.0.0b relevant:** Atsak's Sight Current variant has 30–40% crit and still
+  `Critical Hits Poison the enemy`; the Ambushing Hits wording is future. The
+  Mutable Star Hotfix 1 was server-side armour, not an item-text change.
+- **Upcoming (not in 1.0.0b):** Dec 16 "What We Are Working On" announces new
+  **Enriched Crimson Amulet** and **Enriched Bloodstone Amulet** bases (Hunting
+  Grounds) plus Shadow/Duelist/league changes; neither base exists in the current
+  client export. Re-export and rebuild when that patch lands.
 
-### 0.98.6 data-input notes
+### 0.98.6 data-input notes (historical)
 
 - `data/poe2/pob` is a local build input (untracked): merge the 1.0 PoB export
   (`Bases/`, `ModItem*.json`, `Mod*.json`, `Gems.json`, `Skills/`,
@@ -106,7 +171,6 @@ re-export is still pending.
 - Rebuild:
 
 ```powershell
-# game data 1.0.0 from the client/CDN export
 $env:POE2_GAME_DATA_DIR = "data/poe2/game"
 node scripts/build-poe2-matrix-db.mjs
 node scripts/audit-poe2-matrix.mjs
@@ -119,10 +183,11 @@ The audit reports `dataEra: "1.0"`, `expectedUniques.found: 67` and
 
 1. Wait for the 1.0 preload/client or the normalized game export.
 2. Extract game data if the repo export is behind.
-3. Run `npm run data:poe2`.
-4. Confirm the audit reports `dataEra: "1.0"`, `expectedUniques: 67/67`, and no
-   missing released base names.
-5. Run `npm run test:matrix`, build and install the app.
+3. Run `node scripts/build-poe2-matrix-db.mjs` (not `npm run data:poe2`, whose
+   pull steps are legacy/guarded).
+4. Confirm the audit reports `dataEra: "1.0"`, `expectedUniques: 67/67`, no
+   `INCOMPLETE` uniques, no PoE 1 cluster rows, and no missing released base names.
+5. Run the PoE2/matrix tests, build and install the app.
 
 Do not hand-edit the SQLite file. Rebuild from POB + game JSON so the manifest,
 trade mappings, unique signatures and base pools stay consistent.

@@ -6,16 +6,50 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { magnitudeRange, tierClass, modAffixes, modHoverText, listedAgo, artSizeFor } = require('../src/renderer/js/search-card.js');
 
-test('small item art is sized down like GGG (rings, amulets, jewels, flasks, belts)', () => {
-  assert.equal(artSizeFor({ itemClass: 'Rings', baseType: 'Sapphire Ring' }), 'small');
-  assert.equal(artSizeFor({ baseType: 'Buzzing Ruby Ring of Vanquishing' }), 'small');
-  assert.equal(artSizeFor({ itemClass: 'Amulets', baseType: 'Focused Amulet' }), 'small');
-  assert.equal(artSizeFor({ itemClass: 'Jewels', baseType: 'Ruby' }), 'small');
-  assert.equal(artSizeFor({ itemClass: 'Flasks', baseType: 'Life Flask' }), 'small');
-  assert.equal(artSizeFor({ itemClass: 'Skill Gems', baseType: 'Kinetic Blast' }), 'small');
-  assert.equal(artSizeFor({ itemClass: 'Belts', baseType: 'Heavy Belt' }), 'medium');
-  assert.equal(artSizeFor({ itemClass: 'Daggers', baseType: 'Obsidian Dagger' }), '');
-  assert.equal(artSizeFor({ itemClass: 'Body Armours', baseType: 'Astral Plate' }), '');
+test('small item art follows GGG item-class buckets (rings, amulets, jewels, flasks, gems, weapons, armour)', () => {
+  // Accessories and small items get their own compact buckets instead of the
+  // tall weapon frame; rings/amulets/jewels are the smallest art on the card.
+  assert.equal(artSizeFor({ itemClass: 'Rings', baseType: 'Sapphire Ring' }), 'ring');
+  assert.equal(artSizeFor({ baseType: 'Buzzing Ruby Ring of Vanquishing' }), 'ring');
+  assert.equal(artSizeFor({ itemClass: 'Amulets', baseType: 'Focused Amulet' }), 'amulet');
+  assert.equal(artSizeFor({ itemClass: 'Jewels', baseType: 'Ruby' }), 'jewel');
+  assert.equal(artSizeFor({ itemClass: 'Flasks', baseType: 'Life Flask' }), 'flask');
+  assert.equal(artSizeFor({ itemClass: 'Skill Gems', baseType: 'Kinetic Blast' }), 'gem');
+  assert.equal(artSizeFor({ itemClass: 'Belts', baseType: 'Heavy Belt' }), 'belt');
+  assert.equal(artSizeFor({ itemClass: 'Daggers', baseType: 'Obsidian Dagger' }), 'dagger');
+  assert.equal(artSizeFor({ itemClass: 'Body Armours', baseType: 'Astral Plate' }), 'armour');
+  // Weapons: tall weapons share the two-hand bucket, spears are their own,
+  // one-hand weapons sit in the middle bucket.
+  assert.equal(artSizeFor({ itemClass: 'Bows', baseType: 'Crude Bow' }), 'two-hand');
+  assert.equal(artSizeFor({ itemClass: 'Two Hand Swords', baseType: 'Ritual Sword' }), 'two-hand');
+  assert.equal(artSizeFor({ itemClass: 'Spears', baseType: 'Iron Spear' }), 'spear');
+  assert.equal(artSizeFor({ itemClass: 'Wands', baseType: 'Driftwood Wand' }), 'one-hand');
+  assert.equal(artSizeFor({ itemClass: 'Sceptres', baseType: 'Driftwood Sceptre' }), 'one-hand');
+  // Armour slots, shields/foci/quivers and charms.
+  assert.equal(artSizeFor({ itemClass: 'Helmets', baseType: 'Iron Hat' }), 'helmet');
+  assert.equal(artSizeFor({ itemClass: 'Gloves', baseType: 'Rough Gloves' }), 'gloves');
+  assert.equal(artSizeFor({ itemClass: 'Boots', baseType: 'Rawhide Boots' }), 'boots');
+  assert.equal(artSizeFor({ itemClass: 'Shields', baseType: 'Splintered Tower Shield' }), 'shield');
+  assert.equal(artSizeFor({ itemClass: 'Foci', baseType: 'Twig Focus' }), 'focus');
+  assert.equal(artSizeFor({ itemClass: 'Quivers', baseType: 'Fire Arrow Quiver' }), 'quiver');
+  assert.equal(artSizeFor({ itemClass: 'Charms', baseType: 'Ruby Charm' }), 'charm');
+  // Endgame/currency-like icons keep compact buckets; waystones, maps and
+  // logbooks share the map bucket.
+  assert.equal(artSizeFor({ itemClass: 'Tablets', baseType: 'Breach Tablet' }), 'tablet');
+  assert.equal(artSizeFor({ itemClass: 'Waystones', baseType: 'Waystone (Tier 1)' }), 'map');
+  assert.equal(artSizeFor({ itemClass: 'Maps', baseType: 'Strand Map' }), 'map');
+  assert.equal(artSizeFor({ itemClass: 'Expedition Logbooks', baseType: 'Expedition Logbook' }), 'map');
+  assert.equal(artSizeFor({ itemClass: 'Runes', baseType: 'Iron Rune' }), 'rune');
+  assert.equal(artSizeFor({ itemClass: 'Talismans', baseType: 'Beast Talisman' }), 'talisman');
+  assert.equal(artSizeFor({ itemClass: 'Stackable Currency', baseType: 'Chaos Orb' }), 'currency');
+  assert.equal(artSizeFor({ itemClass: 'Divination Cards', baseType: 'The Doctor' }), 'card');
+  assert.equal(artSizeFor({ itemClass: 'Traps', baseType: 'Runic Trap' }), 'trap');
+  // A gem named like a charm still gets the gem bucket; a "Rune Dagger" stays a
+  // dagger and only actual rune bases use the rune bucket.
+  assert.equal(artSizeFor({ itemClass: 'Stackable Currency', baseType: 'Charm Bounty', gem: true }), 'gem');
+  assert.equal(artSizeFor({ itemClass: 'Gems', baseType: 'Charm Bounty' }), 'gem');
+  assert.equal(artSizeFor({ itemClass: 'Daggers', baseType: 'Rune Dagger' }), 'dagger');
+  assert.equal(artSizeFor({ itemClass: 'Stackable Currency', baseType: 'Charm Bounty' }), 'charm');
   assert.equal(artSizeFor({}), '');
 });
 
@@ -116,8 +150,12 @@ test('trade search cards use the three-column GGG layout with hover tiers and na
   assert.match(source, /listedAgo\(listing\.indexed\)/);
   assert.doesNotMatch(source, /class="result-mod is-sortable/);
 
-  // GGG full-listing proportions: art / tooltip / trade panel.
-  assert.match(css, /\.ggg-layout\s*\{[\s\S]*?grid-template-columns:\s*160px minmax\(0, 1fr\) 310px/);
+  // GGG full-listing proportions: unframed art / centred tooltip / trade panel.
+  // The columns stay in GGG's balanced 24 / 52 / 24 ratio at every width, so
+  // widening the window never squeezes the art or price columns or balloons the
+  // middle.
+  assert.match(css, /\.ggg-layout\s*\{[\s\S]*?grid-template-columns:\s*24% minmax\(0, 1fr\) 24%/);
+  assert.match(css, /\.ggg-layout\s*\{[\s\S]*?align-items:\s*stretch;[\s\S]*?min-width:\s*0;/);
   // Tier labels and hover names sit over the tooltip at its edges, so the mod
   // text stays centred across the full tooltip width like GGG's listing.
   assert.match(css, /\.ggg-mod\s*\{[\s\S]*?position:\s*relative;[\s\S]*?padding:\s*0 42px;/);
@@ -131,21 +169,47 @@ test('trade search cards use the three-column GGG layout with hover tiers and na
   assert.match(css, /@container trade-results/);
 
   // Listings get the room to show all three columns, but are capped so a wide
-  // window doesn't stretch the item tooltip across the whole pane.
+  // window doesn't stretch the item tooltip across the whole pane. The filter
+  // pane grows on wide windows and tightens below 1180px.
   assert.match(css, /\.workspace\s*\{\s*grid-template-columns:\s*222px minmax\(0, 1fr\)/);
-  assert.match(css, /\.search-main\s*\{\s*grid-template-columns:\s*minmax\(380px, 1fr\) minmax\(0, 1140px\)/);
+  assert.match(css, /\.search-main\s*\{\s*grid-template-columns:\s*clamp\(390px, 30vw, 440px\) minmax\(0, 1fr\)/);
+  assert.match(css, /@media \(max-width: 1180px\)\s*\{[\s\S]*?\.workspace\s*\{\s*grid-template-columns:\s*200px minmax\(0, 1fr\)/);
+  assert.match(css, /@media \(min-width: 1280px\)\s*\{[\s\S]*?\.workspace\s*\{\s*grid-template-columns:\s*180px minmax\(0, 1fr\)/);
+  assert.match(css, /\.search-main\s*\{\s*grid-template-columns:\s*clamp\(560px, 42vw, 600px\) minmax\(0, 1fr\)/);
   assert.match(css, /max-width:\s*1070px;\s*\n\s*margin:\s*0 auto 8px;/);
   assert.match(css, /\.results-footer\s*\{\s*max-width:\s*1070px/);
+  // Art buckets: tall weapons/armour vs compact rings/amulets/belts. The art is
+  // unframed and fills the card's art slot without stretching its aspect ratio.
+  for (const [bucket, body] of [
+    ['two-hand', /--art-pct:\s*80%;[\s\S]*?--art-min-h:\s*120px;[\s\S]*?--art-max-h:\s*280px;/],
+    ['spear', /--art-pct:\s*80%;[\s\S]*?--art-min-h:\s*120px;[\s\S]*?--art-max-h:\s*280px;/],
+    ['one-hand', /--art-pct:\s*48%;[\s\S]*?--art-min-h:\s*100px;[\s\S]*?--art-max-h:\s*150px;/],
+    ['armour', /--art-pct:\s*56%;[\s\S]*?--art-min-h:\s*112px;[\s\S]*?--art-max-h:\s*180px;/],
+    ['ring', /--art-pct:\s*8%;[\s\S]*?--art-min-h:\s*22px;[\s\S]*?--art-max-h:\s*25px;/],
+    ['amulet', /--art-pct:\s*10%;[\s\S]*?--art-min-h:\s*24px;[\s\S]*?--art-max-h:\s*30px;/],
+    ['belt', /--art-pct:\s*18%;[\s\S]*?--art-min-h:\s*40px;[\s\S]*?--art-max-h:\s*48px;/],
+    ['gem', /--art-pct:\s*24%;[\s\S]*?--art-min-h:\s*56px;[\s\S]*?--art-max-h:\s*72px;/]
+  ]) {
+    assert.match(css, new RegExp(`\\.result-card\\.ggg-card \\.ggg-item\\.art-${bucket} \\{[^}]*${body.source}`), `art-${bucket} bucket proportions`);
+  }
+  assert.match(css, /\.ggg-item \.result-icon-frame \.result-icon\s*\{[\s\S]*?width:\s*100%;[\s\S]*?height:\s*100%;[\s\S]*?max-width:\s*100%;[\s\S]*?max-height:\s*100%;[\s\S]*?object-fit:\s*contain;/);
+  assert.match(css, /\.result-card\.ggg-card \.ggg-item \.result-icon-frame\s*\{[\s\S]*?height:\s*clamp\(var\(--art-min-h\), var\(--art-pct\), var\(--art-max-h\)\);/);
+  // Narrow cards keep three columns and shrink the gutters rather than dropping
+  // the tooltip or price side.
+  assert.match(css, /@container trade-results \(max-width: 560px\)\s*\{[\s\S]*?\.ggg-layout\s*\{\s*grid-template-columns:\s*26% minmax\(0, 1fr\) 26%;/);
 
   // Electron smoke renders realistic cards and verifies hover/tier/sort data.
   assert.match(main, /searchCardOk = await searchWindow\.webContents\.executeJavaScript/);
+  assert.match(main, /searchHoverOk = await searchWindow\.webContents\.executeJavaScript/);
   assert.match(main, /P8\[4-6 to 7-11\]/);
   assert.match(main, /S3\[10-20\]\+P8\[16-20\]/);
   assert.match(main, /listed 28 minutes ago/);
   assert.match(main, /Lesser Storm Rune/);
+  assert.match(main, /capture\(searchWindow, 'search-card'\)/);
+  assert.match(main, /capture\(searchWindow, 'search-card-hover'\)/);
 });
 
-test('Fontin small caps, white/element values, cyan runes, sockets on art and the original glass card', () => {
+test('Fontin small caps, white/element values, cyan runes, sockets on art and the current glass card', () => {
   const css = fs.readFileSync(new URL('../src/renderer/styles/search-ggg.css', import.meta.url), 'utf8');
   const source = fs.readFileSync(new URL('../src/renderer/js/search.js', import.meta.url), 'utf8');
   const html = fs.readFileSync(new URL('../src/renderer/search.html', import.meta.url), 'utf8');
@@ -175,15 +239,26 @@ test('Fontin small caps, white/element values, cyan runes, sockets on art and th
   assert.match(block('.ggg-stat strong'), /var\(--ggg-sc-font\)/);
   assert.match(block('.ggg-side'), /font-family:\s*var\(--ggg-font\)/);
 
-  // Original Nyxih glass card + border restored; the yellow header band is gone.
-  assert.match(card, /background:\s*linear-gradient\(180deg, rgba\(255, 255, 255, \.05\)/);
+  // Glass card on the current dark palette: a subtle text-tinted gradient and a
+  // rarity edge; the old yellow header band and near-black fill are gone.
+  assert.match(card, /background:\s*linear-gradient\(180deg, color-mix\(in srgb, var\(--text\) 5%, transparent\), color-mix\(in srgb, var\(--text\) 2%, transparent\)\)/);
   assert.match(card, /border:\s*1px solid var\(--stroke\)/);
+  assert.match(card, /border-left:\s*2px solid var\(--stroke-strong\)/);
   assert.match(card, /border-radius:\s*8px/);
   assert.doesNotMatch(card, /#030303/);
   assert.match(block('.ggg-head'), /background:\s*transparent/);
   assert.doesNotMatch(block('.ggg-head'), /linear-gradient/);
   assert.match(block('.ggg-item'), /background:\s*transparent/);
-  assert.match(block('.ggg-item .result-icon-frame'), /border:\s*1px solid var\(--stroke\)/);
+  // Art is unframed in the current card: no border, no frame box, fitted by the
+  // item-class bucket.
+  const artFrame = block('.result-card.ggg-card .ggg-item .result-icon-frame');
+  assert.doesNotMatch(artFrame, /border(?:-color|-style|-width)?:/, 'the base card art frame adds no border');
+  // The later bucket rule (after the container queries) fits the art slot and
+  // explicitly removes the old frame border/background.
+  assert.match(
+    css,
+    /\.result-card\.ggg-card \.ggg-item \.result-icon-frame\s*\{[\s\S]*?height:\s*clamp\(var\(--art-min-h\), var\(--art-pct\), var\(--art-max-h\)\);[\s\S]*?overflow:\s*visible;[\s\S]*?border:\s*0;[\s\S]*?border-radius:\s*0;[\s\S]*?background:\s*transparent;/
+  );
   assert.match(block('.ggg-side'), /background:\s*transparent/);
 
   // Rune-sourced mods are cyan; basic implicits and explicit affixes stay blue.
@@ -195,7 +270,14 @@ test('Fontin small caps, white/element values, cyan runes, sockets on art and th
 
   // Socketed runes overlay the item art instead of a text row under requirements.
   assert.match(block('.ggg-sockets'), /position:\s*absolute/);
-  assert.match(css, /\.ggg-socket img\s*\{[^}]*width:\s*29px/);
+  assert.match(block('.ggg-sockets'), /top:\s*50%;/);
+  assert.match(block('.ggg-sockets'), /left:\s*50%;/);
+  assert.match(block('.ggg-sockets'), /flex-direction:\s*column;/);
+  assert.match(block('.ggg-socket'), /border-radius:\s*50%;/);
+  // The card overrides the base socket size so runes sit on the art without
+  // overpowering compact items.
+  assert.match(css, /\.result-card\.ggg-card \.ggg-socket\s*\{[^}]*width:\s*24px;[^}]*height:\s*24px;/);
+  assert.match(css, /\.result-card\.ggg-card \.ggg-socket img\s*\{[^}]*width:\s*21px;[^}]*height:\s*21px;/);
   assert.doesNotMatch(css, /\.ggg-runes/);
   assert.doesNotMatch(css, /\.ggg-mod-kind/);
 
@@ -211,7 +293,7 @@ test('Fontin small caps, white/element values, cyan runes, sockets on art and th
   assert.match(block('.ggg-prop'), /font:\s*13\.5px\/1\.2 var\(--ggg-sc-font\)/);
   assert.match(block('.ggg-mod'), /font:\s*13\.5px\/1\.2 var\(--ggg-sc-font\)/);
   assert.match(block('.ggg-meta-line'), /font:\s*12\.5px\/1\.28 var\(--ggg-sc-font\)/);
-  assert.match(block('.ggg-mod-tier,\n.ggg-mod-name'), /font:\s*400 11\.5px\/1\.2 var\(--ggg-sc-font\)/);
+  assert.match(block('.ggg-mod-tier,\n.ggg-mod-name'), /font:\s*400 12px\/1\.2 var\(--ggg-sc-font\)/);
   assert.doesNotMatch(block('.ggg-mod-tier,\n.ggg-mod-name'), /text-transform:\s*uppercase/);
   assert.match(block('.ggg-title'), /font:\s*400 20px\/1\.12 var\(--ggg-sc-font\)/);
   assert.match(block('.ggg-title'), /color:\s*var\(--ggg-gold-bright\)/);
@@ -225,19 +307,19 @@ test('Fontin small caps, white/element values, cyan runes, sockets on art and th
   assert.match(block('.ggg-meta-line'), /color:\s*var\(--ggg-blue\)/);
   assert.match(block('.ggg-meta-line strong'), /color:\s*var\(--ggg-white\)/);
   // Footer: grey labels, blue values.
-  assert.match(block('.ggg-stat'), /color:\s*#9a9a9a/);
+  assert.match(block('.ggg-stat'), /color:\s*var\(--muted\)/);
   assert.match(block('.ggg-stat strong'), /color:\s*var\(--ggg-blue\)/);
   assert.match(block('.ggg-stat strong'), /font:\s*400 13px\/1\.25 var\(--ggg-sc-font\)/);
-  // Buyout, price box and buttons.
+  // Buyout, borderless trade panel and colour-mixed action buttons.
   assert.match(css, /\.ggg-buyout\s*\{[\s\S]*?color:\s*var\(--ggg-gold\)/);
-  assert.match(css, /\.ggg-pricebox\s*\{[\s\S]*?border:\s*1px solid var\(--brass-line\)/);
-  assert.match(block('.ggg-seller .result-account'), /color:\s*var\(--ggg-gold\)/);
-  assert.match(block('.ggg-listed'), /color:\s*#9a9a9a/);
+  assert.match(css, /\.ggg-pricebox\s*\{[\s\S]*?border:\s*0;/);
+  assert.match(block('.ggg-seller .result-account'), /color:\s*var\(--brass-bright\)/);
+  assert.match(block('.ggg-listed'), /color:\s*var\(--muted\)/);
   assert.match(
     css,
-    /\.ggg-actions \.result-action\[data-travel-index\],\s*\n\.ggg-actions \.result-action\[data-price-travel\]\s*\{[\s\S]*?rgba\(110, 150, 80/
+    /\.ggg-actions \.result-action\[data-travel-index\],\s*\n\.ggg-actions \.result-action\[data-price-travel\]\s*\{[\s\S]*?color-mix\(in srgb, var\(--good\) 55%, transparent\)/
   );
-  assert.match(css, /\.ggg-actions \.result-ignore-icon\s*\{[\s\S]*?rgba\(160, 70, 74/);
+  assert.match(css, /\.ggg-actions \.result-ignore-icon\s*\{[\s\S]*?color-mix\(in srgb, var\(--danger\) 55%, transparent\)/);
   assert.match(css, /\.ggg-mod-new-group\s*\{\s*margin-top:\s*6px/);
   // Fontin attribution link lives in the results footer and opens externally.
   assert.match(source, /data-external="https:\/\/www\.exljbris\.com\/fontin\.html"/);
@@ -278,16 +360,38 @@ test('rarity tinting, centred rune sockets, granted skills, league default and O
   assert.match(css, /\.ggg-sockets\s*\{[\s\S]*?top:\s*50%;[\s\S]*?left:\s*50%;[\s\S]*?flex-direction:\s*column;/);
   assert.match(css, /\.ggg-sockets\s*\{[\s\S]*?background:\s*transparent;/);
   assert.match(css, /\.ggg-socket\s*\{[\s\S]*?width:\s*32px;[\s\S]*?border-radius:\s*50%;/);
-  // Small item art buckets: rings/jewels/flasks/gems/maps use a 68px square
-  // frame instead of the tall 96x164 weapon frame; belts are wide/medium.
-  assert.match(css, /\.ggg-item\.art-small\s*\{[\s\S]*?--art-w:\s*68px;[\s\S]*?--art-h:\s*68px;/);
-  assert.match(css, /\.ggg-item\.art-medium\s*\{[\s\S]*?--art-w:\s*88px;[\s\S]*?--art-h:\s*68px;/);
-  assert.match(css, /\.ggg-item\.art-small\s*\{[\s\S]*?--art-img-w:\s*62px;[\s\S]*?--art-img-h:\s*62px;/);
-  // Listing icons are 47px-wide CDN art; never stretch them up into the frame.
+  // Art uses per-class height buckets (fraction of the row, clamped) instead of
+  // one fixed frame: 2H/spears fill the row, armour is large, helmets/gloves/
+  // boots/flasks sit around a third, rings/amulets/jewels are the smallest and
+  // belts are wide/short. Reference ratios come from GGG's listing cards.
+  for (const [bucket, body] of [
+    ['two-hand', /--art-pct:\s*80%;[\s\S]*?--art-min-h:\s*120px;[\s\S]*?--art-max-h:\s*280px;/],
+    ['spear', /--art-pct:\s*80%;[\s\S]*?--art-min-h:\s*120px;[\s\S]*?--art-max-h:\s*280px;/],
+    ['one-hand', /--art-pct:\s*48%;[\s\S]*?--art-min-h:\s*100px;[\s\S]*?--art-max-h:\s*150px;/],
+    ['armour', /--art-pct:\s*56%;[\s\S]*?--art-min-h:\s*112px;[\s\S]*?--art-max-h:\s*180px;/],
+    ['helmet', /--art-pct:\s*34%;[\s\S]*?--art-min-h:\s*88px;[\s\S]*?--art-max-h:\s*100px;/],
+    ['gloves', /--art-pct:\s*34%;[\s\S]*?--art-min-h:\s*88px;[\s\S]*?--art-max-h:\s*100px;/],
+    ['boots', /--art-pct:\s*34%;[\s\S]*?--art-min-h:\s*88px;[\s\S]*?--art-max-h:\s*100px;/],
+    ['flask', /--art-pct:\s*34%;[\s\S]*?--art-min-h:\s*88px;[\s\S]*?--art-max-h:\s*100px;/],
+    ['shield', /--art-pct:\s*30%;[\s\S]*?--art-min-h:\s*80px;[\s\S]*?--art-max-h:\s*92px;/],
+    ['belt', /--art-pct:\s*18%;[\s\S]*?--art-min-h:\s*40px;[\s\S]*?--art-max-h:\s*48px;/],
+    ['ring', /--art-pct:\s*8%;[\s\S]*?--art-min-h:\s*22px;[\s\S]*?--art-max-h:\s*25px;/],
+    ['amulet', /--art-pct:\s*10%;[\s\S]*?--art-min-h:\s*24px;[\s\S]*?--art-max-h:\s*30px;/],
+    ['jewel', /--art-pct:\s*9%;[\s\S]*?--art-min-h:\s*22px;[\s\S]*?--art-max-h:\s*28px;/],
+    ['gem', /--art-pct:\s*24%;[\s\S]*?--art-min-h:\s*56px;[\s\S]*?--art-max-h:\s*72px;/],
+    ['rune', /--art-pct:\s*16%;[\s\S]*?--art-min-h:\s*40px;[\s\S]*?--art-max-h:\s*47px;/],
+    ['map', /--art-pct:\s*22%;[\s\S]*?--art-min-h:\s*56px;[\s\S]*?--art-max-h:\s*66px;/],
+    ['tablet', /--art-pct:\s*20%;[\s\S]*?--art-min-h:\s*48px;[\s\S]*?--art-max-h:\s*60px;/]
+  ]) {
+    assert.match(css, new RegExp(`\\.result-card\\.ggg-card \\.ggg-item\\.art-${bucket} \\{[^}]*${body.source}`), `art-${bucket} bucket proportions`);
+  }
+  // The frame provides the clamp; the icon fills it with object-fit: contain so
+  // it is never stretched or cropped.
   assert.match(
     css,
-    /\.ggg-item \.result-icon-frame \.result-icon\s*\{[\s\S]*?width:\s*auto;[\s\S]*?height:\s*auto;[\s\S]*?max-width:\s*var\(--art-img-w\);[\s\S]*?max-height:\s*var\(--art-img-h\);/
+    /\.result-card\.ggg-card \.ggg-item \.result-icon-frame \.result-icon\s*\{[\s\S]*?width:\s*100%;[\s\S]*?height:\s*100%;[\s\S]*?max-width:\s*100%;[\s\S]*?max-height:\s*100%;[\s\S]*?object-fit:\s*contain;/
   );
+  assert.match(css, /\.result-card\.ggg-card \.ggg-item \.result-icon-frame\s*\{[\s\S]*?height:\s*clamp\(var\(--art-min-h\), var\(--art-pct\), var\(--art-max-h\)\);/);
   assert.match(source, /artSizeFor\(listing\)/);
   assert.match(source, /art-\$\{artClass\}/);
   assert.match(serviceSrc, /itemClass: listing\.itemClass/);
@@ -353,33 +457,72 @@ test('rarity tinting, centred rune sockets, granted skills, league default and O
   assert.match(source, /state\.importedQuery/);
 });
 
-test('Search controls sit in the results row, filters collapse after search, and saved searches delete inline', () => {
+test('Search controls sit in the bottom footer, filters collapse after search, and saved searches delete inline', () => {
   const html = fs.readFileSync(new URL('../src/renderer/search.html', import.meta.url), 'utf8');
   const css = fs.readFileSync(new URL('../src/renderer/styles/search-ggg.css', import.meta.url), 'utf8');
+  const searchCss = fs.readFileSync(new URL('../src/renderer/styles/search.css', import.meta.url), 'utf8');
   const source = fs.readFileSync(new URL('../src/renderer/js/search.js', import.meta.url), 'utf8');
 
-  // Search/Clear moved from the top bar into the results row (same line as the count).
+  // Search / Clear / Live / Hide filters / Save search sit in the pinned bottom
+  // footer bar, with Open on site on the right; the results row only carries the
+  // Listings label, count and ignored-player chip.
   const resultsHead = html.indexOf('class="results-head"');
+  const footer = html.indexOf('class="trade-footer"');
   const runSearch = html.indexOf('id="run-search"');
   const clearFilters = html.indexOf('id="clear-filters"');
   const toggleFilters = html.indexOf('id="toggle-filters"');
   const saveSearch = html.indexOf('id="save-search"');
-  assert.ok(resultsHead > 0 && runSearch > resultsHead && clearFilters > resultsHead);
-  assert.ok(toggleFilters > resultsHead && saveSearch > resultsHead);
+  const toggleLive = html.indexOf('id="toggle-live"');
+  const openTrade = html.indexOf('id="open-trade"');
+  assert.ok(resultsHead > 0 && footer > resultsHead, 'the results row precedes the footer');
+  for (const [name, at] of [
+    ['run-search', runSearch],
+    ['clear-filters', clearFilters],
+    ['toggle-filters', toggleFilters],
+    ['save-search', saveSearch],
+    ['toggle-live', toggleLive],
+    ['open-trade', openTrade]
+  ]) {
+    assert.ok(at > footer, `${name} lives in the bottom footer`);
+  }
   assert.ok(html.indexOf('id="run-search"') > html.indexOf('</header>'));
   assert.ok(!html.includes('id="delete-search"'));
   assert.ok(!html.includes('id="save-name"'));
+  // The controls are grouped in the footer: actions left, Open on site right.
+  const footerHtml = html.slice(footer, html.indexOf('</footer>', footer));
+  assert.match(footerHtml, /<div class="results-actions">[\s\S]*?id="toggle-live"[\s\S]*?id="run-search"[\s\S]*?id="clear-filters"[\s\S]*?id="toggle-filters"[\s\S]*?id="save-search"/);
+  assert.ok(footerHtml.indexOf('id="open-trade"') > footerHtml.indexOf('id="save-search"'));
+  // The results row no longer contains Search/Clear/filter controls.
+  const resultsHeadHtml = html.slice(resultsHead, html.indexOf('id="search-activity"', resultsHead));
+  assert.doesNotMatch(resultsHeadHtml, /id="(?:run-search|clear-filters|toggle-filters|save-search|toggle-live|open-trade)"/);
+  assert.match(resultsHeadHtml, /id="results-count"/);
+  assert.match(resultsHeadHtml, /id="clear-ignored"/);
+
+  // Footer CSS: actions take the left, Open on site is pushed right; any old
+  // in-row results-actions are hidden, and the footer is pinned below results.
+  assert.match(searchCss, /\.trade-footer\s*\{[\s\S]*?flex:\s*none;[\s\S]*?display:\s*flex;[\s\S]*?justify-content:\s*space-between;/);
+  assert.match(searchCss, /\.trade-footer \.results-actions\s*\{\s*flex:\s*1 1 auto;\s*margin-left:\s*0;\s*\}/);
+  assert.match(searchCss, /\.trade-footer \.open-trade-btn\s*\{\s*margin-left:\s*auto;\s*\}/);
+  assert.match(searchCss, /\.results-head \.results-actions\s*\{\s*display:\s*none;\s*\}/);
+  assert.match(searchCss, /\.results-actions-sep\s*\{/);
+  assert.match(searchCss, /\.results-actions #save-search\s*\{/);
+  assert.match(css, /\.results-head \{ flex-wrap: wrap; max-width: none;/);
 
   // Only the TOP stat controls hide after a successful search; side filters stay.
   assert.doesNotMatch(css, /\.search-main\.filters-collapsed\s*\{[\s\S]*?grid-template-columns:/);
   assert.doesNotMatch(css, /\.search-main\.filters-collapsed \.filters-pane\s*\{\s*display:\s*none/);
   assert.match(css, /\.search-main\.filters-collapsed \.stats-pane > \.stats-head/);
-  assert.match(css, /\.results-actions\s*\{[\s\S]*?margin-left:\s*auto/);
+  assert.match(css, /\.search-main\.filters-collapsed \.stats-pane > \.selected-stats/);
+  assert.match(css, /\.search-main\.filters-collapsed \.stats-pane > \.stat-search/);
+  assert.match(css, /\.search-main\.filters-collapsed \.stats-pane > \.stat-group-add-row/);
+  assert.match(css, /\.search-main\.filters-collapsed \.results-head \{\s*margin-top:\s*0;\s*border-top:\s*0;\s*padding-top:\s*10px;\s*\}/);
   assert.match(source, /function setFiltersCollapsed/);
   assert.match(source, /setFiltersCollapsed\(\(Number\(result\.total\) \|\| 0\) > 0\)/);
-  assert.match(source, /setFiltersCollapsed\(true\)/);
+  // Toggling uses the current collapsed state; resets expand the filters again.
+  assert.match(source, /setFiltersCollapsed\(!main\?\.classList\.contains\('filters-collapsed'\)\)/);
   assert.match(source, /setFiltersCollapsed\(false\)/);
   assert.match(source, /toggle-filters/);
+  assert.match(source, /button\.textContent = collapsed \? 'Show filters' : 'Hide filters'/);
 
   // Saved searches get an inline delete affordance instead of the old footer button.
   assert.match(source, /data-saved-delete/);

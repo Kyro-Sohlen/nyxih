@@ -511,7 +511,6 @@ function ownContactLine() {
   if (!user) return '—';
   const parts = [];
   if (user.contactIgn) parts.push(`IGN ${user.contactIgn}`);
-  if (user.contactDiscord) parts.push(`Discord ${user.contactDiscord}`);
   return parts.length ? parts.join(' · ') : '—';
 }
 
@@ -555,7 +554,8 @@ function ownSeller() {
     afkLabel: effective === 'afk' ? afkLabelFor(presence.afkSince) : '',
     lastSeenLabel: '',
     linked: Boolean(state.linked),
-    contact: { discord: user.contactDiscord || null, ign: user.contactIgn || null },
+    // Discord contact is no longer surfaced in Services; IGN is the only public contact.
+    contact: { ign: user.contactIgn || null },
     rating: { up: 0, down: 0, completed: 0 },
     available: effective === 'available',
     online: effective !== 'offline',
@@ -587,6 +587,7 @@ function mapListing(raw, { own = false } = {}) {
   const sellerId = String(raw.userId || raw.seller?.id || '');
   const isOwn = Boolean(own) || (Boolean(sellerId) && sellerId === ownUser()?.id);
   const rawSeller = raw.seller && typeof raw.seller === 'object' ? raw.seller : {};
+  const rawContact = rawSeller.contact && typeof rawSeller.contact === 'object' ? rawSeller.contact : {};
   const price = raw.price && typeof raw.price === 'object'
     ? raw.price
     : { amount: raw.priceAmount, currency: raw.priceCurrency };
@@ -603,7 +604,8 @@ function mapListing(raw, { own = false } = {}) {
         afkLabel: rawSeller.afk ? afkLabelFor(rawSeller.afkSince) : '',
         lastSeenLabel: rawSeller.lastSeenAt ? relativeTime(rawSeller.lastSeenAt) : '',
         linked: Boolean(sellerId),
-        contact: rawSeller.contact && typeof rawSeller.contact === 'object' ? rawSeller.contact : {},
+        // Never expose a seller's Discord handle in Services; only IGN is public.
+        contact: { ign: rawContact.ign || null },
         rating: ratingFromRevs(raw.reviews),
         available: Boolean(rawSeller.available),
         online: Boolean(rawSeller.online),
@@ -1501,7 +1503,6 @@ function renderBoard() {
   return `<div class="services-page-head">
     <div>
       <span class="services-eyebrow">${state.availableOnly ? 'Available now' : 'Services board'}${activeCategory ? ` · ${esc(activeCategory)}` : ''}</span>
-      <h1 class="services-title">${esc(boardHeading())}</h1>
       <p class="services-sub">${esc(boardSubheading())}</p>
     </div>
     <div class="services-page-actions">
@@ -1735,7 +1736,6 @@ function renderPost() {
   return `<div class="services-page-head">
     <div>
       <span class="services-eyebrow">Post a service</span>
-      <h1 class="services-title">Create a listing</h1>
       <p class="services-sub">Pick a service type, add the details a buyer needs, and publish. The preview shows exactly how your card will look on the board. ${state.linked ? '' : 'You can draft freely — publishing asks you to link an identity first.'}</p>
     </div>
   </div>
@@ -2005,7 +2005,6 @@ function renderRequests() {
   const pageHead = `<div class="services-page-head">
     <div>
       <span class="services-eyebrow">Requests</span>
-      <h1 class="services-title">Request desk</h1>
       <p class="services-sub">Seller side: Accept, Invite, Decline or Mark done. Buyer side: confirm you got the service, then leave a short review. Every game action is one explicit click.</p>
     </div>
     <div class="services-page-actions">
@@ -2099,7 +2098,6 @@ function renderMyListings() {
   const pageHead = `<div class="services-page-head">
     <div>
       <span class="services-eyebrow">My listings</span>
-      <h1 class="services-title">Your services</h1>
       <p class="services-sub">Manage the listings tied to your Services identity. Presence changes on the left affect whether your open listings show under “Available now”.</p>
     </div>
     <div class="services-page-actions">
@@ -2423,7 +2421,7 @@ function renderIdentityModal() {
   const log = state.logStatus || {};
   const regionOptions = REGIONS.map(([key, label]) => `<option value="${key}" ${fields.region === key ? 'selected' : ''}>${key} — ${esc(label)}</option>`).join('');
   const field = (label, control, hint = '') => `<label class="svc-field">
-    <span class="svc-field-label">${esc(label)}${hint ? `<em>${esc(hint)}</em>` : ''}</span>
+    <span class="svc-field-label"><span class="svc-field-name">${esc(label)}</span>${hint ? `<em>${esc(hint)}</em>` : ''}</span>
     ${control}
   </label>`;
   const autoStatusText = state.statusError
@@ -2438,7 +2436,7 @@ function renderIdentityModal() {
     ? 'Character and level are required from Client.txt — open the game and choose Refresh from Client.txt'
     : '';
   return `<div class="svc-modal-backdrop" data-modal-backdrop="1">
-    <div class="svc-modal" role="dialog" aria-modal="true" aria-label="${linked ? 'Services identity' : 'Link Services identity'}">
+    <div class="svc-modal svc-identity-modal" role="dialog" aria-modal="true" aria-label="${linked ? 'Services identity' : 'Link Services identity'}">
       <div class="svc-modal-head">
         <div>
           <span class="svc-modal-kicker">${icon('i-shield')} ${linked ? 'Services identity' : 'Link identity'}</span>
@@ -2473,12 +2471,11 @@ function renderIdentityModal() {
                   <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="identity-confirm-cancel" ${identity.busy ? 'disabled' : ''}>Cancel</button>
                 </div>
               </div>`
-            : `<div class="svc-form-grid">
+            : `<div class="svc-form-grid svc-identity-grid">
                 ${field('Display name', `<input class="svc-input" id="identity-displayName" data-identity-field="displayName" type="text" maxlength="32" value="${esc(fields.displayName)}" placeholder="Optional — defaults to your character name" autocomplete="off" />`, 'optional · defaults to character')}
                 ${field('Character', `<input class="svc-input svc-input-readonly" id="identity-poeCharacter" data-identity-auto="character" data-identity-readonly="1" type="text" value="${esc(fields.poeCharacter)}" placeholder="Read from Client.txt" readonly aria-readonly="true" tabindex="-1" />`, 'auto from Client.txt · required')}
                 ${field('Level', `<input class="svc-input svc-input-readonly" id="identity-level" data-identity-auto="level" data-identity-readonly="1" type="text" inputmode="numeric" value="${esc(fields.level)}" placeholder="Read from Client.txt" readonly aria-readonly="true" tabindex="-1" />`, 'auto from Client.txt')}
                 ${field('Contact IGN', `<input class="svc-input" id="identity-contactIgn" data-identity-field="contactIgn" type="text" maxlength="32" value="${esc(fields.contactIgn)}" placeholder="Contact IGN shown to buyers" autocomplete="off" />`, 'optional · shown to buyers')}
-                ${field('Discord', `<input class="svc-input" id="identity-contactDiscord" data-identity-field="contactDiscord" type="text" maxlength="48" value="${esc(fields.contactDiscord)}" placeholder="Name or handle — no invite links" autocomplete="off" />`, 'optional')}
                 ${field('Region', `<select class="svc-select" id="identity-region" data-identity-field="region">${regionOptions}</select>`, 'used for party play')}
               </div>
               <div class="svc-auto-row ${missing ? 'is-missing' : ''}">
@@ -3131,7 +3128,6 @@ function openIdentityModal({ intent = null } = {}) {
       poeCharacter: auto.character,
       level: auto.level == null ? '' : String(auto.level),
       contactIgn: user.contactIgn || '',
-      contactDiscord: user.contactDiscord || '',
       region: REGIONS.some(([key]) => key === user.region) ? user.region : 'EU',
       showLevel: user.showLevel !== false
     },
@@ -3153,7 +3149,6 @@ function validateIdentityFields() {
     return 'Display name must be 2–32 characters: letters, numbers, spaces, and _ \' . - only — or leave it blank to use your character name.';
   }
   if (String(fields.contactIgn || '').trim().length > 32) return 'Contact IGN must be 32 characters or fewer.';
-  if (String(fields.contactDiscord || '').trim().length > 48) return 'Discord contact must be 48 characters or fewer.';
   return '';
 }
 
@@ -3165,7 +3160,10 @@ function identityPayload() {
     // (and reset the stored display name to the character on update).
     displayName: String(fields.displayName || '').trim(),
     poeCharacter: auto.character,
-    contactDiscord: String(fields.contactDiscord || '').trim(),
+    // Discord contact is no longer collected in Services. Send an empty value so
+    // linking/updating clears any legacy stored handle; the backend still accepts
+    // the field, so older clients and the server stay compatible.
+    contactDiscord: '',
     contactIgn: String(fields.contactIgn || '').trim(),
     region: fields.region || 'EU',
     showLevel: Boolean(fields.showLevel),

@@ -336,7 +336,8 @@ Item Level: 70
   const implicit = result.filters.find((filter) => filter.id === 'implicit.stat_983749596');
   assert.ok(implicit);
   assert.equal(implicit.enabled, true);
-  assert.equal(implicit.min, 9);
+  // The default minimum starts 5% below the roll, never below the band floor.
+  assert.equal(implicit.min, 10);
 });
 
 test('other endgame classes pin their base and resolve without unmatched lines', async () => {
@@ -467,7 +468,7 @@ Item Level: 80
   const tinctureImplicit = tinctureResult.filters.find((filter) => filter.id === 'implicit.stat_503138266');
   assert.ok(tinctureImplicit);
   assert.equal(tinctureImplicit.enabled, true);
-  assert.equal(tinctureImplicit.min, 76);
+  assert.equal(tinctureImplicit.min, 81);
 
   const heistGear = `Item Class: Heist Gear
 Rarity: Normal

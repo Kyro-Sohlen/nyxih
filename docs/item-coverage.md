@@ -24,7 +24,7 @@ This is internal; public release notes stay player-facing.
   (their implicit line is searched in GGG's `rune` group)
 - fixed and variable unique modifiers, including corrupted rolls outside the normal range
 - rare prefixes, suffixes and implicits
-- cluster jewel modifiers with the shared colour rules
+- cluster jewel modifiers with the shared colour rules (PoE 1 only — PoE 2 1.0 has no Cluster Jewels)
 - local defence rolls on uniques
 - corruption enhancements (GGG's `enchant` group)
 - presence-only modifiers such as `Immune to Maim`

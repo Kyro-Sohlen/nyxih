@@ -29,7 +29,9 @@ const GAME_VERSION = (() => {
   }
   return GAME_META.gameVersion || '';
 })();
-const CACHE = path.join(process.env.APPDATA || '', 'Nyxih', 'cache');
+const CACHE = process.env.POE2_TRADE_CACHE_DIR
+  ? path.resolve(process.env.POE2_TRADE_CACHE_DIR)
+  : path.join(process.env.APPDATA || '', 'Nyxih', 'cache');
 const DATA_ERA_OVERRIDE = process.env.POE2_DATA_ERA || '';
 
 if (!fs.existsSync(path.join(GAME_DATA_DIR, 'base_items.json'))) {
@@ -66,12 +68,14 @@ db.exec(`
 db.exec('BEGIN');
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
+const sha256File = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+const isoTime = (value) => (Number.isFinite(Number(value)) ? new Date(Number(value)).toISOString() : value || null);
 
 async function readCacheOrFetch(file, url, maxAge = 12 * 60 * 60 * 1000) {
   try {
     const cached = readJson(file);
     const fetchedAt = cached.fetchedAt || cached.at;
-    if (Number.isFinite(fetchedAt) && Date.now() - fetchedAt < maxAge) return cached;
+    if (Number.isFinite(fetchedAt) && Date.now() - fetchedAt < maxAge) return { data: cached, source: 'cache', file };
   } catch {
     /* fall through to a fresh request */
   }
@@ -79,7 +83,27 @@ async function readCacheOrFetch(file, url, maxAge = 12 * 60 * 60 * 1000) {
     headers: { 'User-Agent': 'Nyxih data build', Accept: 'application/json' }
   });
   if (!response.ok) throw new Error(`${url} returned ${response.status}`);
-  return response.json();
+  // A live response is recorded as such: never attach the stale on-disk hash.
+  return { data: await response.json(), source: 'live', file: null };
+}
+
+// Record enough provenance that a rebuild can be traced to the exact trade
+// cache and game export it consumed (the user cache is refreshed by the app).
+function cacheProvenance(cache, source) {
+  const file = cache.file;
+  const data = cache.data || {};
+  const groups = Array.isArray(data.groups) ? data.groups : Array.isArray(data.result) ? data.result : [];
+  const fetchedAt = data.at ?? data.fetchedAt ?? null;
+  const exists = Boolean(file) && fs.existsSync(file);
+  return {
+    mode: source,
+    file: exists ? path.relative(process.cwd(), file).replace(/\\/g, '/') : null,
+    sha256: exists ? sha256File(file) : null,
+    fetchedAt: fetchedAt ?? null,
+    fetchedAtIso: isoTime(fetchedAt),
+    entries: groups.reduce((count, group) => count + (group.entries?.length || 0), 0),
+    groups: groups.length
+  };
 }
 const insertMeta = db.prepare('INSERT OR REPLACE INTO dataset_meta(key, value) VALUES (?, ?)');
 const insertGame = db.prepare('INSERT OR IGNORE INTO games(id, name) VALUES (?, ?)');
@@ -108,16 +132,17 @@ const insertUnique = db.prepare('INSERT OR IGNORE INTO unique_items(game_id, nam
 const insertVariant = db.prepare('INSERT INTO unique_variants(unique_id, label, definition) VALUES (?, ?, ?)');
 const insertUniqueMod = db.prepare('INSERT INTO unique_mods(unique_id, variant_id, text, normalized, implicit, multi_roll, condition, min_value, max_value, parts_json, variant_tag, variable) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
 const insertSignature = db.prepare('INSERT OR REPLACE INTO unique_signatures(unique_id, normalized, weight) VALUES (?, ?, ?)');
-const insertCluster = db.prepare('INSERT OR REPLACE INTO cluster_rules(game_id, base_name, size, min_passives, max_passives, notables_json, small_passives_json) VALUES (?, ?, ?, ?, ?, ?, ?)');
 const insertGemData = db.prepare('INSERT OR REPLACE INTO poe2_gems(game_id, gem_key, name, base_type, gem_type, tier, game_item_id, data_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
 const insertGameId = db.prepare('INSERT OR REPLACE INTO poe2_game_ids(kind, game_key, name, data_json) VALUES (?, ?, ?, ?)');
 
 // Preserve the game's own IDs for bases, mods, uniques and stats. Display names
 // change between patches; importer and diagnostics use these keys.
+const gameUniqueNames = new Set();
 try {
   const gameUniques = readJson(path.join(GAME_DATA_DIR, 'uniques.json'));
   for (const [id, unique] of Object.entries(gameUniques)) {
     insertGameId.run('unique', id, unique.name || unique.id || id, JSON.stringify(unique));
+    if (unique.name) gameUniqueNames.add(unique.name);
   }
 } catch {
   /* optional */
@@ -300,11 +325,16 @@ for (const [gameId, gem] of Object.entries(gems)) {
 // The trade item index covers everything POB does not model: currency, cards,
 // waystones, tablets, relics and the rest. Add only names POB has not supplied.
 let tradeItemCount = 0;
+let tradePlaceholderUniques = 0;
+let tradeItemsCacheInfo = null;
 try {
-  const trade = await readCacheOrFetch(
-    path.join(CACHE, 'trade-items-poe2.json'),
+  const tradeItemsFile = path.join(CACHE, 'trade-items-poe2.json');
+  const tradeCache = await readCacheOrFetch(
+    tradeItemsFile,
     'https://www.pathofexile.com/api/trade2/data/items'
   );
+  const trade = tradeCache.data;
+  tradeItemsCacheInfo = cacheProvenance(tradeCache, tradeCache.source);
   for (const group of trade.result || []) {
     const className = group.label || group.id || 'Other';
     for (const entry of group.entries || []) {
@@ -322,6 +352,13 @@ try {
     }
     for (const entry of group.entries || []) {
       if (!entry.flags?.unique || !entry.name) continue;
+      // PoE2 1.0's trade index still carries 29 unrevealed unique placeholders
+      // named INCOMPLETE (one per unreleased base). They are not item names;
+      // importing them created 29 junk unique_items rows with no base layout.
+      if (/^INCOMPLETE$/i.test(String(entry.name).trim())) {
+        tradePlaceholderUniques += 1;
+        continue;
+      }
       // Fill in unique names from trade data when POB's unique list is behind.
       const base = baseByName.get(entry.type);
       if (!base) continue;
@@ -476,11 +513,15 @@ try {
 }
 
 const tradeByHash = new Map();
+let tradeStatsCacheInfo = null;
 try {
-  const cache = await readCacheOrFetch(
-    path.join(CACHE, 'trade-stats-poe2.json'),
+  const tradeStatsFile = path.join(CACHE, 'trade-stats-poe2.json');
+  const statsCache = await readCacheOrFetch(
+    tradeStatsFile,
     'https://www.pathofexile.com/api/trade2/data/stats'
   );
+  const cache = statsCache.data;
+  tradeStatsCacheInfo = cacheProvenance(statsCache, statsCache.source);
   for (const group of cache.groups || []) {
     for (const entry of group.entries || []) {
       insertTradeStatText.run(normalizeStat(entry.text), entry.type, entry.id, entry.text);
@@ -768,9 +809,17 @@ function uniqueMods(definition) {
     }
     if (skip.test(line)) continue;
     if (/^(?:The|A|An|When|Where|From)\b/.test(line) && /[.!]$/.test(line) && !/[+(]/.test(line)) continue;
-    const rangePattern = /\(\s*([-+]?\d+(?:\.\d+)?)\s*[-\u2013]\s*([-+]?\d+(?:\.\d+)?)\s*\)/g;
+    // Ranges are printed either ascending `(27-31)`, descending `(10-5)%`
+    // reduced, or negated as `-(20-10)`. Keep bounds as a real min/max pair:
+    // the old unsigned parse stored -(20-10) as 20..10 (38 inverted rows).
+    const rangePattern = /(-?)\s*\(\s*([+-]?\d+(?:\.\d+)?)\s*[-\u2013]\s*([+-]?\d+(?:\.\d+)?)\s*\)/g;
     const ranges = [];
-    for (const match of line.matchAll(rangePattern)) ranges.push({ min: Number(match[1]), max: Number(match[2]) });
+    for (const match of line.matchAll(rangePattern)) {
+      const negative = match[1] === '-';
+      const first = Number(match[2]) * (negative ? -1 : 1);
+      const second = Number(match[3]) * (negative ? -1 : 1);
+      ranges.push({ min: Math.min(first, second), max: Math.max(first, second) });
+    }
     const effect = line.replace(/^[A-Z][a-z]+:\s+/, '');
     const normalized = normalizeStat(effect);
     if (!normalized) continue;
@@ -894,25 +943,12 @@ function walkUnique(dir) {
 }
 walkUnique(path.join(ROOT, 'Uniques'));
 
-const clusters = readJson(path.join(ROOT, 'ClusterJewels.json'));
-for (const [baseName, info] of Object.entries(clusters.jewels || {})) {
-  insertCluster.run('poe2', baseName, info.size || null, info.minNodes ?? null, info.maxNodes ?? null, JSON.stringify(info.notableIndicies || []), JSON.stringify(info.skills || {}));
-  for (const [skillKey, skill] of Object.entries(info.skills || {})) {
-    const texts = [];
-    for (const enchant of skill.enchant || []) texts.push({ text: enchant, domain: 'enchant' });
-    if (skill.name) texts.push({ text: `1 Added Passive Skill is ${skill.name}`, domain: 'unique_explicit' });
-    for (const stat of skill.stats || []) texts.push({ text: stat, domain: 'unique_explicit' });
-    for (const [textIndex, entry] of texts.entries()) {
-      const key = `ClusterJewels:${baseName}:${skillKey}:${textIndex}:${entry.domain}`;
-      insertModifier.run(
-        'poe2', key, entry.domain, 'ClusterJewels', 'Prefix', '', null, 'cluster',
-        null, skillKey, JSON.stringify([]), JSON.stringify({ keys: [], values: [] }), JSON.stringify({}), 0
-      );
-      const modifier = db.prepare('SELECT id FROM modifiers WHERE game_id = ? AND key = ?').get('poe2', key);
-      if (modifier) insertModifierText.run(modifier.id, entry.text, normalizeStat(entry.text), JSON.stringify([]));
-    }
-  }
-}
+// PoE2 1.0 has no Cluster Jewels: GGG's own exporter marks cluster_jewels as a
+// PoE 1 module, the 1.0 passive tree has no cluster sockets, and the game base
+// list contains no cluster jewel bases. PoB-PoE2 still carries the PoE 1
+// ClusterJewels.json file in its snapshot; ingesting it leaked 177 PoE 1
+// modifiers (61 enchant, 116 unique_explicit) and three cluster_rules rows
+// into the PoE 2 database with no base that could ever use them.
 
 db.exec(`
   INSERT OR IGNORE INTO modifier_trade_stats(modifier_id, stat_id, stat_text, stat_type)
@@ -958,6 +994,19 @@ const orphanUniques = db.prepare(
 const missingTexts = db.prepare(
   'SELECT COUNT(*) AS count FROM modifiers m WHERE NOT EXISTS (SELECT 1 FROM modifier_texts t WHERE t.modifier_id = m.id)'
 ).get().count;
+const placeholderUniques = db.prepare(
+  "SELECT COUNT(*) AS count FROM unique_items WHERE upper(trim(name)) = 'INCOMPLETE'"
+).get().count;
+const foreignClusterMods = db.prepare(
+  "SELECT COUNT(*) AS count FROM modifiers WHERE origin = 'ClusterJewels' OR key LIKE 'ClusterJewels:%'"
+).get().count;
+const clusterRules = db.prepare("SELECT COUNT(*) AS count FROM cluster_rules WHERE game_id = 'poe2'").get().count;
+const invertedUniqueRanges = db.prepare(
+  'SELECT COUNT(*) AS count FROM unique_mods WHERE min_value IS NOT NULL AND max_value IS NOT NULL AND min_value > max_value'
+).get().count;
+const missingTradeStatRefs = db.prepare(
+  'SELECT COUNT(*) AS count FROM modifier_trade_stats t WHERE NOT EXISTS (SELECT 1 FROM trade_stat_texts ts WHERE ts.stat_id = t.stat_id)'
+).get().count;
 
 let expectedUniques = [];
 try {
@@ -984,8 +1033,11 @@ const coverage = {
   expected: expectedUniques.length,
   found: expectedUniques.length - missingExpected.length,
   withMods: expectedUniques.filter((name) => knownUniquesWithMods.has(name)).length,
-  missing: missingExpected
+  missing: missingExpected,
+  missingLayouts: expectedUniques.filter((name) => !knownUniquesWithMods.has(name))
 };
+const knownUniqueNames = new Set(db.prepare('SELECT DISTINCT name FROM unique_items').all().map((row) => row.name));
+const gameUniquesMissing = [...gameUniqueNames].filter((name) => !knownUniqueNames.has(name)).sort();
 const DATA_ERA =
   DATA_ERA_OVERRIDE ||
   (/^1\.0(?:\.|$)/.test(GAME_VERSION) || (expectedUniques.length && missingExpected.length === 0)
@@ -995,6 +1047,12 @@ const DATA_ERA =
 if (integrity !== 'ok') throw new Error(`PoE2 database integrity check failed: ${integrity}`);
 if (orphanUniques) throw new Error(`PoE2 database has ${orphanUniques} uniques with no base.`);
 if (missingTexts) throw new Error(`PoE2 database has ${missingTexts} modifiers with no text.`);
+if (placeholderUniques) throw new Error(`PoE2 database has ${placeholderUniques} INCOMPLETE trade placeholders.`);
+if (foreignClusterMods || clusterRules) {
+  throw new Error(`PoE2 database contains PoE 1 Cluster Jewel rows: mods=${foreignClusterMods} cluster_rules=${clusterRules}.`);
+}
+if (invertedUniqueRanges) throw new Error(`PoE2 database has ${invertedUniqueRanges} unique mods with min > max.`);
+if (missingTradeStatRefs) throw new Error(`PoE2 database has ${missingTradeStatRefs} trade mappings to unknown stat ids.`);
 if (actualItemCount < 3000 || actualModCount < 10000 || actualUniqueCount < 500 || actualGemCount < 900) {
   throw new Error(
     `PoE2 database looks incomplete: items=${actualItemCount} mods=${actualModCount} uniques=${actualUniqueCount} gems=${actualGemCount}`
@@ -1012,6 +1070,13 @@ insertMeta.run('count_mods', String(actualModCount));
 insertMeta.run('count_uniques', String(actualUniqueCount));
 insertMeta.run('expected_unique_coverage', JSON.stringify(coverage));
 insertMeta.run('synthetic_bases', JSON.stringify(db.prepare('SELECT name FROM item_bases WHERE is_synthetic = 1 ORDER BY name').all().map((row) => row.name)));
+insertMeta.run('game_data_version', GAME_VERSION || GAME_META.version || '');
+insertMeta.run('game_data_build', GAME_META.build || GAME_META.buildId || '');
+insertMeta.run('game_data_source', GAME_META.source || '');
+insertMeta.run('trade_items_fetched_at', String(tradeItemsCacheInfo?.fetchedAt ?? ''));
+insertMeta.run('trade_items_sha256', String(tradeItemsCacheInfo?.sha256 ?? ''));
+insertMeta.run('trade_stats_fetched_at', String(tradeStatsCacheInfo?.fetchedAt ?? ''));
+insertMeta.run('trade_stats_sha256', String(tradeStatsCacheInfo?.sha256 ?? ''));
 db.exec('COMMIT');
 db.exec('ANALYZE');
 db.close();
@@ -1021,6 +1086,21 @@ db.close();
 fs.rmSync(FINAL_DB, { force: true });
 fs.renameSync(DB_FILE, FINAL_DB);
 const hash = crypto.createHash('sha256').update(fs.readFileSync(FINAL_DB)).digest('hex');
+const gameDataFiles = [
+  'base_items.json', 'item_classes.json', 'mods.json', 'stats.json',
+  'uniques.json', 'skill_gems.json', 'unique_details.json'
+]
+  .map((name) => path.join(GAME_DATA_DIR, name))
+  .filter((file) => fs.existsSync(file))
+  .map((file) => ({ file: path.basename(file), bytes: fs.statSync(file).size, sha256: sha256File(file) }));
+const gameData = {
+  dir: path.relative(process.cwd(), GAME_DATA_DIR).replace(/\\/g, '/') || '.',
+  source: GAME_META.source || null,
+  version: GAME_VERSION || GAME_META.version || null,
+  build: GAME_META.build || GAME_META.buildId || null,
+  extractedAt: GAME_META.extractedAt || GAME_META.downloaded || null,
+  files: gameDataFiles
+};
 const manifest = {
   game: 'poe2',
   schemaVersion: 3,
@@ -1032,6 +1112,11 @@ const manifest = {
     commit: META.commit || '',
     commitDate: META.commitDate || ''
   },
+  gameData,
+  tradeCaches: {
+    items: tradeItemsCacheInfo,
+    stats: tradeStatsCacheInfo
+  },
   counts: {
     items: actualItemCount,
     gems: actualGemCount,
@@ -1040,7 +1125,18 @@ const manifest = {
     tradeItems: tradeItemCount
   },
   expectedUniques: coverage,
+  gameUniques: {
+    game: gameUniqueNames.size,
+    inDatabase: gameUniqueNames.size - gameUniquesMissing.length,
+    missing: gameUniquesMissing
+  },
   databaseSha256: hash
 };
 fs.writeFileSync(MANIFEST_FILE, JSON.stringify(manifest, null, 2) + '\n');
-console.log(JSON.stringify({ db: FINAL_DB, era: DATA_ERA, items: actualItemCount, gems: actualGemCount, tradeItems: tradeItemCount, mods: actualModCount, uniques: actualUniqueCount, expectedUniques: `${coverage.found}/${coverage.expected}` }, null, 2));
+console.log(JSON.stringify({
+  db: FINAL_DB, era: DATA_ERA, gameVersion: GAME_VERSION, gameBuild: gameData.build,
+  items: actualItemCount, gems: actualGemCount, tradeItems: tradeItemCount, mods: actualModCount,
+  uniques: actualUniqueCount, tradePlaceholderUniquesSkipped: tradePlaceholderUniques,
+  expectedUniques: `${coverage.found}/${coverage.expected}`, withMods: coverage.withMods,
+  tradeStats: tradeStatsCacheInfo?.entries ?? null
+}, null, 2));

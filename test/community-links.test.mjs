@@ -5,6 +5,11 @@ import path from 'node:path';
 
 const read = (relative) => fs.readFileSync(new URL(`../${relative}`, import.meta.url), 'utf8');
 const exists = (relative) => fs.existsSync(new URL(`../${relative}`, import.meta.url));
+const pngDimensions = (relative) => {
+  const buffer = fs.readFileSync(new URL(`../${relative}`, import.meta.url));
+  assert.equal(buffer.subarray(1, 4).toString('ascii'), 'PNG', `${relative} is a PNG`);
+  return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
+};
 const rootDir = path.resolve(new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
 
 const DISCORD_URL = 'https://discord.gg/CnsBF6vJnN';
@@ -21,6 +26,9 @@ function listRendererFiles(dir) {
       if (entry.name === 'assets') continue;
       out.push(...listRendererFiles(full));
     } else if (/\.(?:js|html|css)$/.test(entry.name)) {
+      // Generated one-DOM bundle: it embeds source URLs/assets by construction;
+      // placement checks apply to the source files it is built from.
+      if (entry.name === 'overlay-bundles.js') continue;
       out.push(full);
     }
   }
@@ -52,91 +60,136 @@ test('community links: tray menu exposes Discord + Ko-fi through shell.openExter
   assert.deepEqual(eager, []);
 });
 
-test('community links: SLIM topbar has 34px Discord + official Ko-fi symbol buttons, divider and red-hover close wired through one delegated app.js handler', () => {
+test('community links: SLIM rail has Discord + official Ko-fi cup buttons below Settings, a close-only topbar with neutral hover, wired through one delegated app.js handler', () => {
   const index = read('src/renderer/index.html');
   const app = read('src/renderer/js/app.js');
   const baseCss = read('src/renderer/styles/base.css');
 
-  // Exact SLIM topbar markup: Discord icon -> Ko-fi white-tile symbol -> divider -> close.
-  const discordButton = `<button class="btn btn-ghost topbar-icon-btn topbar-community-btn" id="btn-discord" type="button" data-open-url="${DISCORD_URL}" title="${LABEL_DISCORD}" aria-label="${LABEL_DISCORD}"><svg class="icon" aria-hidden="true"><use href="#i-discord" /></svg></button>`;
-  const kofiButton = `<button class="btn topbar-kofi-btn topbar-community-btn" id="btn-kofi" type="button" data-open-url="${KOFI_URL}" title="${LABEL_TIP}" aria-label="${LABEL_TIP}"><img src="./assets/kofi-symbol.png" alt="" draggable="false" decoding="sync" /></button>`;
-  const divider = '<span class="topbar-divider" aria-hidden="true"></span>';
+  // Exact rail markup: Settings -> hairline -> Discord icon -> Ko-fi white cup.
+  const discordButton = `<button class="rail-btn rail-social-btn" id="rail-discord" type="button" data-open-url="${DISCORD_URL}" title="${LABEL_DISCORD}" aria-label="${LABEL_DISCORD}"><svg class="icon" aria-hidden="true"><use href="#i-discord" /></svg></button>`;
+  const kofiButton = `<button class="rail-btn rail-social-btn rail-kofi-btn" id="rail-kofi" type="button" data-open-url="${KOFI_URL}" title="${LABEL_TIP}" aria-label="${LABEL_TIP}"><img class="kofi-cup" src="./assets/kofi-cup-white.png" alt="" draggable="false" decoding="sync" /></button>`;
+  const divider = '<span class="rail-sep" aria-hidden="true"></span>';
   const closeButton = '<button class="btn btn-ghost window-close-inline" id="btn-close-companion" title="Hide Nyxih" aria-label="Hide Nyxih">✕</button>';
-  assert.ok(index.includes(discordButton), 'topbar Discord button must be the 34px icon-only button with exact URL/title/aria');
-  assert.ok(index.includes(kofiButton), 'topbar Ko-fi button must use the official symbol PNG with no text');
-  assert.ok(index.includes(divider), 'topbar must have the 1px divider between Ko-fi and Close');
-  assert.ok(index.includes(closeButton), 'close button stays the 34px red-hover window-close-inline');
+  assert.ok(index.includes(discordButton), 'rail Discord button must be the icon-only rail button with exact URL/title/aria');
+  assert.ok(index.includes(kofiButton), 'rail Ko-fi button must use the official white cup PNG with no text');
+  assert.ok(index.includes(divider), 'rail must have the hairline divider between Settings and the community pair');
+  assert.ok(index.includes(closeButton), 'close button stays the 34px window-close-inline');
   assert.ok(index.includes('<symbol id="i-discord"'), 'index.html keeps the Discord sprite');
   assert.equal(index.includes('i-heart'), false, 'the heart/Tip icon is gone');
   assert.equal(index.includes('btn-tip'), false, 'the old Tip button is gone');
   assert.equal(index.includes('topbar-tip-btn'), false);
   assert.equal(index.includes('kofi-banner-dark.png'), false, 'the About banner belongs to Settings, not the companion shell');
 
+  // The topbar carries ONLY the close control; community links moved into the rail.
   const actionsStart = index.indexOf('<div class="topbar-actions">');
   const actionsEnd = index.indexOf('</div>', actionsStart);
   const actions = index.slice(actionsStart, actionsEnd);
-  assert.equal((actions.match(/data-open-url=/g) || []).length, 2, 'exactly two topbar URL buttons');
-  const order = [
-    actions.indexOf('id="btn-discord"'),
-    actions.indexOf('id="btn-kofi"'),
-    actions.indexOf('class="topbar-divider"'),
-    actions.indexOf('id="btn-close-companion"')
-  ];
-  assert.ok(order.every((at) => at >= 0), 'all four topbar action children must be present');
-  assert.deepEqual([...order].sort((a, b) => a - b), order, 'topbar order must be Discord -> Ko-fi -> divider -> Close');
-  // Icon-only: neither community button has visible text; Ko-fi contains only the <img>.
-  const discordInner = actions.slice(actions.indexOf('>', order[0]) + 1, actions.indexOf('</button>', order[0]));
-  assert.equal(discordInner, '<svg class="icon" aria-hidden="true"><use href="#i-discord" /></svg>');
-  const kofiInner = actions.slice(actions.indexOf('>', order[1]) + 1, actions.indexOf('</button>', order[1]));
-  assert.equal(kofiInner, '<img src="./assets/kofi-symbol.png" alt="" draggable="false" decoding="sync" />');
-  assert.equal(kofiInner.replace(/<[^>]+>/g, '').trim(), '');
-  assert.equal(/\bautofocus\b/.test(actions), false);
+  assert.equal((actions.match(/<button\b/g) || []).length, 1, 'exactly one topbar action (Close)');
+  assert.equal((actions.match(/data-open-url=/g) || []).length, 0, 'no community buttons in the topbar');
+  assert.equal(actions.includes('id="btn-close-companion"'), true, 'close button is the only topbar action');
+  assert.equal(actions.includes('rail-'), false, 'rail buttons are not in the topbar');
   assert.equal(actions.includes('<a '), false, 'topbar actions are buttons, not anchors');
+  assert.equal(actions.includes('btn-discord'), false, 'old topbar Discord button is gone');
+  assert.equal(actions.includes('btn-kofi'), false, 'old topbar Ko-fi button is gone');
+  assert.equal(actions.includes('topbar-divider'), false, 'old topbar divider is gone');
 
-  // Official assets exist and are real PNGs.
-  for (const asset of ['src/renderer/assets/kofi-symbol.png', 'src/renderer/assets/kofi-banner-dark.png']) {
+  // Rail footer: Settings -> divider -> Discord -> Ko-fi (community pair last).
+  const footStart = index.indexOf('<div class="rail-foot">');
+  const footEnd = index.indexOf('</div>', footStart);
+  const foot = index.slice(footStart, footEnd);
+  assert.ok(footStart > 0 && footEnd > footStart, 'rail footer block exists');
+  assert.equal((foot.match(/data-open-url=/g) || []).length, 2, 'exactly two rail URL buttons');
+  const order = [
+    foot.indexOf('data-view="settings"'),
+    foot.indexOf('class="rail-sep"'),
+    foot.indexOf('id="rail-discord"'),
+    foot.indexOf('id="rail-kofi"')
+  ];
+  assert.ok(order.every((at) => at >= 0), 'all four rail footer children must be present');
+  assert.deepEqual([...order].sort((a, b) => a - b), order, 'rail order must be Settings -> divider -> Discord -> Ko-fi');
+  // Icon-only: neither community button has visible text; Ko-fi contains only the <img>.
+  const footButtons = [...foot.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)];
+  const community = footButtons.filter((match) => match[1].includes('data-open-url='));
+  assert.equal(community.length, 2, 'exactly two community rail buttons');
+  const [discord, kofi] = community;
+  assert.match(discord[1], /id="rail-discord"/);
+  assert.match(discord[1], /type="button"/);
+  assert.equal(discord[2], '<svg class="icon" aria-hidden="true"><use href="#i-discord" /></svg>');
+  assert.match(kofi[1], /id="rail-kofi"/);
+  assert.match(kofi[1], /type="button"/);
+  assert.equal(kofi[2], '<img class="kofi-cup" src="./assets/kofi-cup-white.png" alt="" draggable="false" decoding="sync" />');
+  assert.equal(kofi[2].replace(/<[^>]+>/g, '').trim(), '');
+  assert.equal(/\bautofocus\b/.test(foot), false);
+  assert.equal(foot.includes('<a '), false, 'rail community actions are buttons, not anchors');
+  assert.match(discord[1], /class="rail-btn rail-social-btn"/);
+  assert.match(kofi[1], /class="rail-btn rail-social-btn rail-kofi-btn"/);
+  assert.doesNotMatch(index, /data-open-url="http:\/\/|data-open-url="javascript:/i, 'community URLs stay https-only');
+
+  // Official assets exist and are real PNGs (the cup is the transparent rail mark).
+  for (const asset of ['src/renderer/assets/kofi-cup-white.png', 'src/renderer/assets/kofi-banner-dark.png']) {
     assert.ok(exists(asset), `${asset} must be bundled`);
     const bytes = fs.readFileSync(new URL(`../${asset}`, import.meta.url));
     assert.ok(bytes.length > 1000, `${asset} should not be empty`);
     assert.deepEqual([...bytes.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], `${asset} must be a PNG`);
   }
+  assert.deepEqual(pngDimensions('src/renderer/assets/kofi-cup-white.png'), { width: 287, height: 224 }, 'rail uses the official 287x224 white cup');
+  assert.equal(index.includes('kofi-symbol.png'), false, 'the old white-tile symbol is no longer used by the companion');
+  assert.equal((index.match(/kofi-cup-white\.png/g) || []).length, 1, 'the rail Ko-fi button is the only cup user in the shell');
 
   // One delegated click handler in app.js; explicit clicks only, no startup open.
   assert.ok(app.includes("event.target instanceof Element ? event.target.closest('[data-open-url]') : null"));
   assert.ok(app.includes('event.preventDefault();'));
   assert.ok(app.includes('openExternal(trigger.dataset.openUrl);'));
-  assert.equal((app.match(/closest\('\[data-open-url\]'\)/g) || []).length, 1, 'one delegated [data-open-url] handler');
+  assert.equal((app.match(/closest\('\[data-open-url\]'\)/g) || []).length, 1, 'one delegated [data-open-url] handler covers rail + Services menu');
   assert.equal((app.match(/openExternal\(trigger\.dataset\.openUrl\)/g) || []).length, 1);
   assert.equal(/openExternal\(\s*['"`]https:\/\/(discord\.gg|ko-fi\.com)/.test(app), false, 'app.js must not open community URLs directly');
   assert.equal(/openExternal\(\s*(COMMUNITY|DISCORD|KOFI)/i.test(app), false);
-  assert.equal(/btn-(discord|kofi)[^\n]*\.click\(\)/.test(app), false);
+  assert.equal(/rail-(discord|kofi)[^\n]*\.click\(\)/.test(app), false);
   assert.equal(/querySelector\([^)]*data-open-url[^)]*\)[^\n]*click\(\)/.test(app), false);
 
-  // SLIM CSS: 34px actions, 22px Discord icon, white-tile Ko-fi, 1px divider + 12px gap before Close, red hover.
+  // SLIM rail CSS: 36px rail buttons, 22px Discord icon, transparent white cup,
+  // hairline divider; close-only topbar with neutral (not red) hover.
   for (const snippet of [
-    'padding: 16px 140px 10px 16px;',
-    '.topbar-community-btn {',
-    'margin-left: 6px;',
-    'width: 34px;',
-    'height: 34px;',
-    '.topbar-icon-btn .icon {',
+    'padding: 16px 52px 10px 16px;',
+    '.rail-foot {',
+    'margin-top: auto;',
+    'align-items: center;',
+    '.rail-sep {',
+    'width: 20px;',
+    'height: 1px;',
+    'margin: 4px 0;',
+    'background: var(--stroke-strong);',
+    '.rail-social-btn .icon {',
     'width: 22px;',
     'height: 22px;',
-    '.topbar-kofi-btn {',
+    '.rail-kofi-btn img {',
+    'display: block;',
+    'height: 22px;',
+    'width: auto;',
     'object-fit: contain;',
-    'pointer-events: none;',
-    'filter: brightness(1.06);',
-    '.topbar-divider {',
-    'width: 1px;',
-    'height: 18px;',
-    'margin: 0 5px 0 6px;',
-    'rgba(217, 112, 112, 0.5)',
-    'rgba(217, 112, 112, 0.12)',
-    'color: #f0a79b;'
+    '.topbar .window-close-inline {',
+    'display: grid;',
+    'place-items: center;',
+    'width: 34px;',
+    'height: 34px;',
+    'font-size: 18px;',
+    '.topbar .window-close-inline:hover {',
+    'border-color: var(--stroke-strong);',
+    'background: rgba(255, 255, 255, 0.075);',
+    'color: var(--text);',
+    '@media (max-height: 560px)'
   ]) {
-    assert.ok(baseCss.includes(snippet), `SLIM topbar CSS must include ${snippet}`);
+    assert.ok(baseCss.includes(snippet), `SLIM rail CSS must include ${snippet}`);
   }
-  assert.equal(baseCss.includes('.topbar-tip-btn'), false, 'old Tip button CSS must be removed');
+  // Neutral close hover: the old red/rose hover is gone.
+  assert.equal(baseCss.includes('rgba(217, 112, 112'), false, 'the red close hover is gone');
+  assert.equal(baseCss.includes('#f0a79b'), false, 'the rose close glyph colour is gone');
+  const closeHover = baseCss.match(/\.topbar \.window-close-inline:hover \{[\s\S]*?\n\}/)[0];
+  assert.equal(/--danger|#d97070|rgba\(217|#f0a79b|#f0/i.test(closeHover), false, 'close hover is neutral, not red');
+  // Dead 0.108.3 topbar-community CSS is removed, not left shadowing the rail.
+  for (const dead of ['.topbar-community-btn', '.topbar-icon-btn', '.topbar-kofi-btn', '.topbar-divider', '.topbar-tip-btn']) {
+    assert.equal(baseCss.includes(dead), false, `dead SLIM topbar rule ${dead} must be removed`);
+  }
   assert.match(baseCss, /\.topbar-actions,\s*\n?\.topbar-actions \.btn \{[^}]* -webkit-app-region: no-drag;/);
 });
 
@@ -209,21 +262,23 @@ test('community links: Settings About uses the official dark Ko-fi banner + Disc
   assert.equal(/community|discord|ko-fi/i.test(sidebar), false, 'sidebar ends at Stay safe with no community block');
   assert.ok(sidebar.slice(sidebar.indexOf('services-side-safety')).includes('</aside>'), 'Stay safe is the last sidebar block');
 
-  // --- Docs reflect the SLIM placements and the official assets ---
+  // --- Docs describe the rail layout and official assets; obsolete screenshots stay gone ---
   const uiDoc = read('docs/SERVICES-UI.md');
   const designDoc = read('docs/SERVICES.md');
-  assert.ok(uiDoc.includes('0.108.3'));
-  assert.ok(uiDoc.includes('official Ko-fi'));
-  assert.ok(uiDoc.includes('kofi-symbol.png'));
+  assert.ok(uiDoc.includes('0.108.4'));
+  assert.ok(uiDoc.includes('Community & support (rail footer)'));
+  assert.ok(uiDoc.includes('kofi-cup-white.png'));
+  assert.ok(uiDoc.includes('kofi-symbol.png` and the topbar community buttons were retired in 0.108.4'));
   assert.ok(uiDoc.includes('kofi-banner-dark.png'));
   assert.ok(uiDoc.includes('kofi-badge-dark.png'));
   assert.ok(uiDoc.includes(DISCORD_URL));
   assert.ok(uiDoc.includes(KOFI_URL));
   assert.equal(/services-sidebar-community|services-menu-community/.test(uiDoc), false, 'obsolete community screenshots must be removed from SERVICES-UI');
   assert.equal(/Services sidebar.*(community|Ko-fi)|Community & support.*Services sidebar/i.test(uiDoc), false, 'no stale Services sidebar community claims');
-  assert.ok(designDoc.includes('0.108.3'));
-  assert.ok(designDoc.includes('Community & support links (SLIM'));
-  assert.ok(designDoc.includes('kofi-symbol.png'));
+  assert.ok(designDoc.includes('Community & support links (rail footer, 0.108.4)'));
+  assert.ok(designDoc.includes('kofi-cup-white.png'));
+  assert.ok(designDoc.includes('#rail-discord'));
+  assert.ok(designDoc.includes('#rail-kofi'));
   assert.ok(designDoc.includes('kofi-banner-dark.png'));
   assert.ok(designDoc.includes(DISCORD_URL));
   assert.ok(designDoc.includes(KOFI_URL));
@@ -236,7 +291,7 @@ test('community links: Settings About uses the official dark Ko-fi banner + Disc
   assert.equal(exists('Documentation/media/services-sidebar-community.png'), false, 'obsolete services-sidebar-community.png must be removed');
 });
 
-test('community links: minimal overlays, popups and forms stay link-free and only the topbar/About/Services-menu carry community URLs', () => {
+test('community links: minimal overlays, popups and forms stay link-free and only the rail/About/Services-menu carry community URLs', () => {
   const surfaces = [
     'src/renderer/js/incoming-request.js',
     'src/renderer/incoming-request.html',
@@ -275,19 +330,21 @@ test('community links: minimal overlays, popups and forms stay link-free and onl
       `${file} must not carry community/support links`
     );
   }
-  // Renderer-wide placement map: Ko-fi only in index.html + Settings; Discord only
-  // in index.html + Settings + Services menu. Services window, modals and overlays
-  // are therefore link-free by construction.
+  // Renderer-wide placement map: Ko-fi only in the rail (index.html) + Settings;
+  // Discord only in the rail (index.html) + Settings + Services menu. Services
+  // window, modals and overlays are therefore link-free by construction.
   const files = listRendererFiles(path.join(rootDir, 'src', 'renderer'));
   const rel = (file) => path.relative(rootDir, file).replace(/\\/g, '/');
   const kofiFiles = files.filter((file) => fs.readFileSync(file, 'utf8').includes(KOFI_URL)).map(rel).sort();
   const discordFiles = files.filter((file) => fs.readFileSync(file, 'utf8').includes(DISCORD_URL)).map(rel).sort();
   assert.deepEqual(kofiFiles, ['src/renderer/index.html', 'src/renderer/js/views/settings.js'], 'Ko-fi URL placement');
   assert.deepEqual(discordFiles, ['src/renderer/index.html', 'src/renderer/js/views/services.js', 'src/renderer/js/views/settings.js'], 'Discord URL placement');
-  const symbolRefs = files.filter((file) => fs.readFileSync(file, 'utf8').includes('kofi-symbol.png')).map(rel).sort();
+  const cupRefs = files.filter((file) => fs.readFileSync(file, 'utf8').includes('kofi-cup-white.png')).map(rel).sort();
   const bannerRefs = files.filter((file) => fs.readFileSync(file, 'utf8').includes('kofi-banner-dark.png')).map(rel).sort();
-  assert.deepEqual(symbolRefs, ['src/renderer/index.html'], 'kofi-symbol.png is referenced only by the topbar');
+  assert.deepEqual(cupRefs, ['src/renderer/index.html'], 'kofi-cup-white.png is referenced only by the rail');
   assert.deepEqual(bannerRefs, ['src/renderer/js/views/settings.js'], 'kofi-banner-dark.png is referenced only by Settings About');
+  // The old white-tile symbol is no longer wired into any renderer surface.
+  assert.equal(files.some((file) => fs.readFileSync(file, 'utf8').includes('kofi-symbol.png')), false, 'kofi-symbol.png is unused by the current renderer');
 });
 
 test('community links: external navigation stays https-only and nothing opens automatically', () => {

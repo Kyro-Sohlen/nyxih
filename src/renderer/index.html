@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="./styles/base.css" />
     <link rel="stylesheet" href="./styles/components.css" />
     <link rel="stylesheet" href="./styles/views.css" />
+    <link rel="stylesheet" href="./styles/select-menu.css" />
   </head>
   <body class="transparent-window">
     <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -141,6 +142,9 @@
           <button class="rail-btn" data-view="settings" title="Settings" aria-label="Settings">
             <svg class="icon"><use href="#i-settings" /></svg>
           </button>
+          <span class="rail-sep" aria-hidden="true"></span>
+          <button class="rail-btn rail-social-btn" id="rail-discord" type="button" data-open-url="https://discord.gg/CnsBF6vJnN" title="Join the Nyxih Discord" aria-label="Join the Nyxih Discord"><svg class="icon" aria-hidden="true"><use href="#i-discord" /></svg></button>
+          <button class="rail-btn rail-social-btn rail-kofi-btn" id="rail-kofi" type="button" data-open-url="https://ko-fi.com/nyxih" title="Tip Nyxih on Ko-fi" aria-label="Tip Nyxih on Ko-fi"><img class="kofi-cup" src="./assets/kofi-cup-white.png" alt="" draggable="false" decoding="sync" /></button>
         </div>
       </aside>
 
@@ -152,9 +156,6 @@
             <h1 class="title" id="view-title">Companion</h1>
           </div>
           <div class="topbar-actions">
-            <button class="btn btn-ghost topbar-icon-btn topbar-community-btn" id="btn-discord" type="button" data-open-url="https://discord.gg/CnsBF6vJnN" title="Join the Nyxih Discord" aria-label="Join the Nyxih Discord"><svg class="icon" aria-hidden="true"><use href="#i-discord" /></svg></button>
-            <button class="btn topbar-kofi-btn topbar-community-btn" id="btn-kofi" type="button" data-open-url="https://ko-fi.com/nyxih" title="Tip Nyxih on Ko-fi" aria-label="Tip Nyxih on Ko-fi"><img src="./assets/kofi-symbol.png" alt="" draggable="false" decoding="sync" /></button>
-            <span class="topbar-divider" aria-hidden="true"></span>
             <button class="btn btn-ghost window-close-inline" id="btn-close-companion" title="Hide Nyxih" aria-label="Hide Nyxih">✕</button>
           </div>
         </header>

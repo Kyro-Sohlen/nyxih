@@ -665,8 +665,9 @@ test('Services live smoke contract: runSmoke uses the live SMOKE hooks and no pr
     'settings-about',
     'checkNoCommunityLinks',
     'communityLinkFailures',
-    'btn-kofi',
-    'kofi-symbol.png',
+    'rail-discord',
+    'rail-kofi',
+    'kofi-cup-white.png',
     'kofi-banner-dark.png',
     'services-menu-help',
     'services-menu-discord',
@@ -771,19 +772,25 @@ test('Services live smoke contract: runSmoke uses the live SMOKE hooks and no pr
   assert.equal(/window.?focus|non-activating/i.test(uiDoc), false, 'SERVICES-UI.md must not bring back window-focus material');
   assert.equal(/window.?focus|non-activating/i.test(designDoc), false, 'SERVICES.md must not bring back window-focus material');
   assert.equal(fs.existsSync(new URL('../docs/WINDOW-FOCUS-POLICY.md', import.meta.url)), false);
-  // 0.108.3 SLIM community/support links: exact placements + official assets documented.
+  // 0.108.4 rail community/support links: exact placements + official assets documented.
   assert.ok(uiDoc.includes('Community & support'));
   assert.ok(uiDoc.includes('https://discord.gg/CnsBF6vJnN'));
   assert.ok(uiDoc.includes('https://ko-fi.com/nyxih'));
   assert.ok(uiDoc.includes('official Ko-fi'));
-  assert.ok(uiDoc.includes('kofi-symbol.png'));
+  assert.ok(uiDoc.includes('kofi-cup-white.png'));
+  assert.ok(uiDoc.includes('rail footer'));
+  assert.ok(uiDoc.includes('#rail-discord'));
+  assert.ok(uiDoc.includes('#rail-kofi'));
+  assert.ok(uiDoc.includes('0.108.4'));
   assert.ok(uiDoc.includes('kofi-banner-dark.png'));
   assert.ok(uiDoc.includes('kofi-badge-dark.png'));
   assert.ok(uiDoc.includes('0.108.3'));
   assert.equal(uiDoc.includes('services-menu-community'), false);
   assert.equal(uiDoc.includes('services-sidebar-community'), false);
-  assert.ok(designDoc.includes('Community & support links (SLIM, 0.108.3)'));
-  assert.ok(designDoc.includes('kofi-symbol.png'));
+  assert.ok(designDoc.includes('Community & support links (rail footer, 0.108.4)'));
+  assert.ok(designDoc.includes('kofi-cup-white.png'));
+  assert.ok(designDoc.includes('#rail-discord'));
+  assert.ok(designDoc.includes('#rail-kofi'));
   assert.ok(designDoc.includes('kofi-banner-dark.png'));
   assert.ok(designDoc.includes('https://discord.gg/CnsBF6vJnN'));
   assert.ok(designDoc.includes('https://ko-fi.com/nyxih'));
@@ -797,11 +804,11 @@ test('Services live smoke contract: audit encodes the live-wired Services checks
     'Services live request wording, carry pickers, spot editing, title validation and icon pickers are in place',
     'Services AFK and party/area auto-sync run through the live Client.txt bridge without sending game input',
     'Services token and network stay in the main process; renderers never see the token or call the API',
-    'Services live backend, deployment record and two-identity online check are present (v0.1.2: character required, optional display name)',
+    'Cloudflare backend moved to the private nyxih-services repo; public repo keeps only the client bridge and public contract',
     'Services startup smoke runs live-wired on the deterministic SMOKE transport with recorded game sends and no preview-era checks',
     'Services New request is a standalone bottom-centre live popup (not a Services modal), works with Services closed, and records one Invite/Decline game action',
     'Services identity modal auto-reads Client.txt character/level (read-only, required) and keeps display name optional with a character fallback',
-    'Community & support links follow the SLIM layout (34px topbar Discord + official Ko-fi symbol, About dark banner, one quiet Services-menu Discord link, tray unchanged) and never appear in Services/minimal overlays',
+    'Community & support links follow the SLIM rail layout (Discord + official Ko-fi cup below Settings, close-only topbar with neutral hover, About dark banner, one quiet Services-menu Discord link, tray unchanged) and never appear in Services/minimal overlays',
     'Tray exposes Discord and Ko-fi support links through shell.openExternal only on click'
   ]) {
     assert.ok(audit.includes(phrase), `audit should contain the live check: ${phrase}`);

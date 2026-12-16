@@ -25,13 +25,46 @@
    ====================================================================== */
 
 /* Give the card room while keeping the listing from stretching across a wide
-   window; extra width goes to the filter pane. */
+   window; extra width goes to the filter pane. The filter column grows with the
+   larger typography so labels and option values stop truncating at 1400px;
+   below 1180px the saved pane and filter column tighten so results stay usable. */
 .workspace { grid-template-columns: 222px minmax(0, 1fr); }
-.search-main { grid-template-columns: minmax(380px, 1fr) minmax(0, 1140px); }
-.filter-row { grid-template-columns: minmax(118px, 1fr) minmax(78px, 90px) minmax(78px, 90px); }
-.filter-row.three { grid-template-columns: minmax(118px, 1fr) minmax(170px, 1.8fr); }
-.filter-row.four { grid-template-columns: minmax(112px, 1fr) minmax(84px, 1.15fr) 54px 54px; }
+.search-main { grid-template-columns: clamp(390px, 30vw, 440px) minmax(0, 1fr); }
+.filter-row { grid-template-columns: minmax(180px, 1fr) 86px 86px; }
+.filter-row.three { grid-template-columns: minmax(198px, 1fr) minmax(150px, 1.8fr); }
+.filter-row.four { grid-template-columns: minmax(90px, .8fr) minmax(120px, 1.4fr) 68px 68px; }
 .filter-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 1180px) {
+  .workspace { grid-template-columns: 200px minmax(0, 1fr); }
+  .search-main { grid-template-columns: clamp(360px, 36vw, 400px) minmax(0, 1fr); }
+  .filter-row { grid-template-columns: minmax(114px, 1fr) 90px 90px; }
+  .filter-row.three { grid-template-columns: minmax(118px, 1fr) minmax(150px, 1.8fr); }
+  .filter-row.four { grid-template-columns: minmax(78px, .8fr) minmax(82px, 1.2fr) 64px 64px; }
+  /* At the 1000px minimum the side filters stay readable by wrapping long
+     labels instead of ellipsizing them. */
+  .filter-label { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+}
+/* GGG wide layout: dense two-column filter pane, narrower saved searches, and
+   the card/stat panes keep the remaining width. */
+@media (min-width: 1280px) {
+  .workspace { grid-template-columns: 180px minmax(0, 1fr); }
+  .search-main { grid-template-columns: clamp(560px, 42vw, 600px) minmax(0, 1fr); }
+  .filter-group-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    row-gap: 1px;
+    align-items: start;
+    padding: 4px 10px 8px;
+  }
+  .filter-row { min-height: 32px; grid-template-columns: minmax(90px, 1fr) 56px 56px; }
+  .filter-row.full { grid-column: 1 / -1; grid-template-columns: minmax(160px, 1fr) 86px 86px; }
+  .filter-row.three { grid-template-columns: minmax(90px, 1fr) minmax(120px, 1.8fr); }
+  .filter-row.three.full { grid-template-columns: minmax(160px, 220px) minmax(0, 1fr); }
+  .filter-row.four { grid-template-columns: minmax(84px, .8fr) minmax(110px, 1.4fr) 62px 62px; }
+  .filter-row.four.full { grid-template-columns: minmax(90px, 120px) minmax(150px, 1fr) 68px 68px; }
+  .filter-label { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.2; }
+}
 .results { container-type: inline-size; container-name: trade-results; }
 
 .result-card.ggg-card {
@@ -50,9 +83,9 @@
   margin: 0 auto 8px;
   padding: 0;
   border: 1px solid var(--stroke);
-  border-left: 2px solid rgba(255, 255, 255, .08);
+  border-left: 2px solid var(--stroke-strong);
   border-radius: 8px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .018));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--text) 5%, transparent), color-mix(in srgb, var(--text) 2%, transparent));
   color: var(--ggg-blue);
   font-family: var(--ggg-font);
   overflow: hidden;
@@ -107,7 +140,7 @@
 .result-card.ggg-card.rarity-border-normal { border-left-color: rgba(154, 160, 168, .45); }
 
 .results-footer { max-width: 1070px; margin-left: auto; margin-right: auto; }
-.results-credit { color: var(--faint); font-size: 10px; letter-spacing: .02em; }
+.results-credit { color: var(--faint); font-size: 12px; letter-spacing: .02em; }
 .results-credit a { color: var(--muted); text-decoration: none; }
 .results-credit a:hover { color: var(--text); text-decoration: underline; }
 #run-search.is-dirty {
@@ -121,6 +154,7 @@
 .results-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; flex-wrap: wrap; }
 .search-main.filters-collapsed .stats-pane > .stats-head,
 .search-main.filters-collapsed .stats-pane > .stat-search,
+.search-main.filters-collapsed .stats-pane > .stat-group-add-row,
 .search-main.filters-collapsed .stats-pane > .selected-stats { display: none; }
 .search-main.filters-collapsed .results-head { margin-top: 0; border-top: 0; padding-top: 10px; }
 /* Saved-search row delete affordance (replaces the old footer Delete button). */
@@ -128,9 +162,9 @@
 .saved-item-delete {
   display: grid;
   place-items: center;
-  width: 25px;
-  height: 25px;
-  margin-right: 5px;
+  width: 22px;
+  height: 22px;
+  margin-right: 3px;
   padding: 0;
   flex: none;
   border: 1px solid transparent;
@@ -142,8 +176,8 @@
 }
 .saved-item:hover .saved-item-delete,
 .saved-item:focus-within .saved-item-delete { opacity: 1; }
-.saved-item-delete svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.saved-item-delete:hover { color: #e7b3b3; border-color: #6d3f42; background: rgba(120, 50, 53, .16); }
+.saved-item-delete svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.saved-item-delete:hover { color: color-mix(in srgb, var(--danger) 42%, var(--text)); border-color: color-mix(in srgb, var(--danger) 55%, transparent); background: color-mix(in srgb, var(--danger) 14%, transparent); }
 /* Price-checker listing cards reuse the GGG card styles at popup width. */
 /* ---- Price Checker: expanded listing detail in the GGG item-tooltip style ---- */
 .price-detail-ggg {
@@ -184,7 +218,7 @@
 }
 .price-detail-ggg .ggg-title { font-size: 20px; line-height: 1.12; }
 .price-detail-ggg .ggg-subtitle { font-size: 14px; line-height: 1.2; }
-.price-detail-ggg .ggg-corrupt { font-size: 11px; }
+.price-detail-ggg .ggg-corrupt { font-size: 12px; }
 .price-detail-ggg .ggg-prop { font-size: 13.5px; line-height: 1.22; }
 .price-detail-ggg .ggg-meta-line { font-size: 12.5px; line-height: 1.28; }
 .price-detail-ggg .ggg-divider { margin: 4px 8px; }
@@ -198,9 +232,9 @@
 
 .ggg-layout {
   display: grid;
-  /* Listing icons are 47px-wide CDN art (rings 47x47, daggers 47x141); a
-     160px art column keeps them proportionate instead of floating in a hole. */
-  grid-template-columns: 160px minmax(0, 1fr) 310px;
+  /* Keep GGG's balanced 24 / 52 / 24 ratio at every width so widening the
+     window never squeezes the art/price columns or balloons the middle. */
+  grid-template-columns: 24% minmax(0, 1fr) 24%;
   align-items: stretch;
   min-width: 0;
 }
@@ -212,12 +246,11 @@
   --art-img-w: 90px;
   --art-img-h: 158px;
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   min-width: 0;
-  padding: 8px;
-  border-right: 1px solid var(--stroke);
+  min-height: 150px;
+  padding: 0;
+  border: 0;
   background: transparent;
 }
 .ggg-item.art-small {
@@ -232,30 +265,37 @@
   --art-img-w: 82px;
   --art-img-h: 62px;
 }
+.result-card.ggg-card .ggg-item .result-icon-frame {
+  display: block;
+  place-items: normal;
+  overflow: hidden;
+}
 .ggg-item .result-icon-frame {
-  width: var(--art-w);
-  height: var(--art-h);
-  border: 1px solid var(--stroke);
-  border-radius: 6px;
-  background: rgba(0, 0, 0, .3);
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 .ggg-item .result-icon-frame .result-icon {
   display: block;
-  /* Trade listing icons are 47px wide (47x47 rings, 47x141 daggers). Show them
-     at natural size and only ever scale down: stretching them into the frame
-     is what made the art blurry. */
-  width: auto;
-  height: auto;
-  max-width: var(--art-img-w);
-  max-height: var(--art-img-h);
+  /* Fill the card's art column while preserving the art's own aspect ratio:
+     square armour/gloves get large, tall weapons fill the height, narrow
+     flasks stay narrow. No stretched art and no dark frame box. */
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
 }
-.ggg-item .result-icon-empty { width: var(--art-w); height: var(--art-h); }
+.ggg-item .result-icon-empty { width: 100%; height: 100%; }
 .ggg-art {
-  position: relative;
+  position: absolute;
+  inset: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
+  min-width: 0;
 }
 .ggg-item.art-small .ggg-sockets { gap: 5px; }
 .ggg-item.art-small .ggg-socket { width: 20px; height: 20px; }
@@ -315,7 +355,7 @@
   overflow-wrap: anywhere;
 }
 .ggg-subtitle { color: var(--ggg-gold); font: 400 14px/1.2 var(--ggg-sc-font); letter-spacing: .02em; }
-.ggg-corrupt { margin-top: 1px; color: var(--ggg-corrupt); font: 400 11px/1.3 var(--ggg-sc-font); letter-spacing: .02em; }
+.ggg-corrupt { margin-top: 1px; color: var(--ggg-corrupt); font: 400 12px/1.3 var(--ggg-sc-font); letter-spacing: .02em; }
 
 .ggg-props { display: flex; flex-direction: column; align-items: center; gap: 0; margin-top: 2px; }
 .ggg-prop {
@@ -343,14 +383,14 @@
 .ggg-prop .ggg-val-chaos { color: #c58be0; }
 .ggg-prop-sep { color: var(--ggg-white); opacity: .9; }
 .ggg-prop.is-sortable { cursor: pointer; }
-.ggg-prop.is-sortable:hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .04); }
-.ggg-prop.is-sorted { box-shadow: inset 0 0 0 1px rgba(184, 168, 128, .45); background: rgba(184, 168, 128, .08); }
-.ggg-prop.is-sorted strong { color: var(--ggg-gold); }
+.ggg-prop.is-sortable:hover { box-shadow: inset 0 0 0 1px var(--stroke-strong); background: color-mix(in srgb, var(--text) 5%, transparent); }
+.ggg-prop.is-sorted { box-shadow: inset 0 0 0 1px var(--brass-line); background: var(--brass-soft); }
+.ggg-prop.is-sorted strong { color: var(--brass-bright); }
 
 .ggg-divider {
   height: 1px;
   margin: 4px 8px;
-  background: linear-gradient(90deg, transparent, rgba(176, 148, 96, .62), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brass) 62%, transparent), transparent);
 }
 .ggg-divider-props { margin: 4px 8px 3px; }
 
@@ -372,8 +412,8 @@
 }
 .ggg-meta-line strong { color: var(--ggg-white); font-weight: 500; }
 .ggg-meta-line.is-sortable { cursor: pointer; }
-.ggg-meta-line.is-sortable:hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .04); }
-.ggg-meta-line.is-sorted { box-shadow: inset 0 0 0 1px rgba(184, 168, 128, .45); background: rgba(184, 168, 128, .08); color: var(--ggg-gold); }
+.ggg-meta-line.is-sortable:hover { box-shadow: inset 0 0 0 1px var(--stroke-strong); background: color-mix(in srgb, var(--text) 5%, transparent); }
+.ggg-meta-line.is-sorted { box-shadow: inset 0 0 0 1px var(--brass-line); background: var(--brass-soft); color: var(--brass-bright); }
 
 .ggg-mods { display: flex; flex-direction: column; gap: 1px; text-align: center; }
 .ggg-mod {
@@ -394,8 +434,8 @@
 .ggg-mod-new-group { margin-top: 6px; }
 .ggg-mod:hover,
 .ggg-mod:focus-visible,
-.ggg-mod.is-demo-hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09); background: rgba(255, 255, 255, .065); outline: none; }
-.ggg-mod.is-sorted { box-shadow: inset 0 0 0 1px rgba(184, 168, 128, .45); background: rgba(184, 168, 128, .08); }
+.ggg-mod.is-demo-hover { box-shadow: inset 0 0 0 1px var(--stroke-strong); background: color-mix(in srgb, var(--text) 6%, transparent); outline: none; }
+.ggg-mod.is-sorted { box-shadow: inset 0 0 0 1px var(--brass-line); background: var(--brass-soft); }
 /* Abyss / desecrated mods: GGG tints both ends of the stat with a green fade. */
 .ggg-mod.ggg-mod-desecrated {
   background: linear-gradient(
@@ -431,7 +471,7 @@
   top: 50%;
   transform: translateY(-50%);
   z-index: 1;
-  font: 400 11.5px/1.2 var(--ggg-sc-font);
+  font: 400 12px/1.2 var(--ggg-sc-font);
   letter-spacing: .01em;
   white-space: nowrap;
   pointer-events: none;
@@ -475,9 +515,9 @@
   flex: 0 0 auto;
   width: 30px;
   height: 30px;
-  border: 1px solid rgba(255, 255, 255, .1);
+  border: 1px solid var(--stroke);
   border-radius: 4px;
-  background: rgba(0, 0, 0, .35);
+  background: color-mix(in srgb, var(--text) 7%, transparent);
   overflow: hidden;
 }
 .ggg-grant-icon img { width: 28px; height: 28px; object-fit: contain; }
@@ -497,7 +537,7 @@
   gap: 3px 16px;
   margin-top: 7px;
   padding-top: 5px;
-  border-top: 1px solid rgba(255, 255, 255, .07);
+  border-top: 1px solid var(--stroke);
   font-family: var(--ggg-sc-font);
 }
 .ggg-stat {
@@ -508,17 +548,17 @@
   border: 1px solid transparent;
   border-radius: 2px;
   background: transparent;
-  color: #9a9a9a;
-  font: 11.5px/1.35 var(--ggg-sc-font);
+  color: var(--muted);
+  font: 12px/1.35 var(--ggg-sc-font);
   letter-spacing: .01em;
   cursor: pointer;
 }
-.ggg-stat span:first-child { color: #a8a8a8; }
+.ggg-stat span:first-child { color: var(--muted); }
 .ggg-stat strong { color: var(--ggg-blue); font: 400 13px/1.25 var(--ggg-sc-font); }
-.ggg-stat:hover { border-color: rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .04); }
-.ggg-stat.is-sorted { border-color: rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .08); color: #d0d0d0; }
-.ggg-stat.is-sorted strong { color: #b0b0ff; }
-.ggg-stat-arrow { color: #c8c8c8; font-size: 10px; }
+.ggg-stat:hover { border-color: var(--stroke-strong); background: color-mix(in srgb, var(--text) 5%, transparent); }
+.ggg-stat.is-sorted { border-color: var(--brass-line); background: var(--brass-soft); color: var(--text); }
+.ggg-stat.is-sorted strong { color: var(--brass-bright); }
+.ggg-stat-arrow { color: var(--muted); font-size: 12px; }
 
 /* ---- right: trade panel ---- */
 .ggg-side {
@@ -528,21 +568,21 @@
   justify-content: center;
   gap: 4px;
   min-width: 0;
-  padding: 12px 14px;
-  border-left: 1px solid var(--stroke);
+  padding: 12px 12px;
+  border: 0;
   background: transparent;
   font-family: var(--ggg-font);
   text-align: center;
 }
 .ggg-pricebox {
   width: 100%;
-  padding: 5px 6px 6px;
-  border: 1px solid var(--brass-line);
-  border-radius: 4px;
-  background: rgba(0, 0, 0, .2);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 .ggg-side-label {
-  color: var(--ggg-gold);
+  color: var(--brass-bright);
   font: 400 12px/1.35 var(--ggg-font);
   letter-spacing: .02em;
 }
@@ -550,168 +590,201 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 3px;
+  min-width: 0;
+  overflow: hidden;
   margin-top: 2px;
-  padding: 2px 5px;
-  background: rgba(255, 255, 255, .07);
-  border-radius: 2px;
-  color: #f0eae4;
+  padding: 2px 0;
+  background: transparent;
+  border-radius: 0;
+  color: var(--text);
   font: 14.5px/1.25 var(--ggg-font);
   white-space: nowrap;
 }
-.ggg-price strong { font-weight: 400; color: #f4eee8; }
-.ggg-price .coin { width: 20px; height: 20px; }
-.ggg-currency { color: #f4eee8; }
-.ggg-fee { color: #c8a850; font: 11px/1.35 var(--ggg-font); }
-.ggg-fee strong { color: #d8b860; font-weight: 400; }
+.ggg-price strong { flex: none; font-weight: 400; color: var(--text); }
+.ggg-price .coin { flex: none; width: 20px; height: 20px; }
+.ggg-currency {
+  min-width: 0;
+  color: var(--text);
+  /* Very long currency names wrap instead of being cut off in the narrow
+     1400px price column; common names still sit on one line. */
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.ggg-fee { color: var(--warn); font: 12px/1.35 var(--ggg-font); }
+.ggg-fee strong { color: var(--warn); font-weight: 400; }
 .ggg-seller { display: flex; align-items: center; justify-content: center; gap: 4px; max-width: 100%; margin-top: 1px; }
 .ggg-seller .result-account {
-  max-width: 190px;
-  color: var(--ggg-gold);
+  max-width: 100%;
+  color: var(--brass-bright);
   font: 12.5px/1.35 var(--ggg-font);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.ggg-listed { color: #9a9a9a; font: 12px/1.35 var(--ggg-font); }
+.ggg-listed { max-width: 100%; overflow: hidden; color: var(--muted); font: 12px/1.35 var(--ggg-font); text-overflow: ellipsis; white-space: nowrap; }
 .ggg-actions { display: flex; justify-content: center; gap: 6px; margin-top: 4px; }
 .ggg-actions .result-action {
   width: 36px;
   height: 34px;
-  border-color: rgba(184, 168, 128, .32);
-  background: rgba(255, 255, 255, .025);
-  color: #b8b8b8;
+  border-color: var(--stroke);
+  background: color-mix(in srgb, var(--text) 3%, transparent);
+  color: var(--muted);
 }
-.ggg-actions .result-action:hover { color: #fff; border-color: rgba(226, 206, 150, .6); background: rgba(255, 255, 255, .08); }
+.ggg-actions .result-action:hover { color: var(--text); border-color: var(--stroke-strong); background: color-mix(in srgb, var(--text) 8%, transparent); }
 .ggg-actions .result-action[data-travel-index],
-.ggg-actions .result-action[data-price-travel] { border-color: rgba(110, 150, 80, .6); background: rgba(55, 85, 40, .35); color: #b8d890; }
+.ggg-actions .result-action[data-price-travel] { border-color: color-mix(in srgb, var(--good) 55%, transparent); background: color-mix(in srgb, var(--good) 22%, transparent); color: color-mix(in srgb, var(--good) 42%, var(--text)); }
 .ggg-actions .result-action svg { width: 18px; height: 18px; }
 .ggg-actions .result-ignore-icon {
   width: 36px;
   height: 34px;
-  border-color: rgba(160, 70, 74, .65);
-  background: rgba(90, 40, 43, .35);
-  color: #d98c90;
+  border-color: color-mix(in srgb, var(--danger) 55%, transparent);
+  background: color-mix(in srgb, var(--danger) 18%, transparent);
+  color: color-mix(in srgb, var(--danger) 42%, var(--text));
 }
 .ggg-actions .result-ignore-icon svg { width: 18px; height: 18px; }
-.ggg-actions .result-ignore-icon:hover { color: #ffd4d4; border-color: rgba(200, 90, 95, .85); background: rgba(130, 55, 58, .5); }
+.ggg-actions .result-ignore-icon:hover { color: var(--text); border-color: color-mix(in srgb, var(--danger) 80%, transparent); background: color-mix(in srgb, var(--danger) 32%, transparent); }
 
-/* Medium windows: keep GGG's 25 / 48 / 27 column proportions. */
-@container trade-results (max-width: 1080px) {
-  .ggg-layout { grid-template-columns: 17% minmax(0, 1fr) 28.5%; }
-  .ggg-item { --art-w: 82px; --art-h: 138px; --art-img-w: 78px; --art-img-h: 134px; }
-  .ggg-item.art-small { --art-w: 58px; --art-h: 58px; --art-img-w: 52px; --art-img-h: 52px; }
-  .ggg-item.art-medium { --art-w: 76px; --art-h: 58px; --art-img-w: 70px; --art-img-h: 52px; }
-  .ggg-sockets { gap: 8px; }
-  .ggg-socket { width: 28px; height: 28px; }
-  .ggg-socket img { width: 25px; height: 25px; }
-.ggg-head { padding: 0 6px 3px; margin-bottom: 2px; }
-  .ggg-title { font-size: 18px; }
-  .ggg-subtitle { font-size: 13px; }
-  .ggg-prop { font-size: 12.5px; }
-  .ggg-meta-line { font-size: 11.5px; }
-  .ggg-mod { font-size: 12.5px; padding: 0 36px; }
-  .ggg-mod-tier, .ggg-mod-name { font-size: 10.5px; }
-  .ggg-mod-new-group { margin-top: 5px; }
-  .ggg-buyout { font-size: 11.5px; }
-  .ggg-stat { font-size: 10.5px; }
-  .ggg-stat strong { font-size: 12px; }
-  .ggg-side { padding: 10px 10px; }
-  .ggg-side-label { font-size: 11px; }
-  .ggg-price { font-size: 13px; }
-  .ggg-price .coin { width: 18px; height: 18px; }
-  .ggg-fee { font-size: 10.5px; }
-  .ggg-seller .result-account { font-size: 11.5px; max-width: 150px; }
-  .ggg-listed { font-size: 11px; }
-  .ggg-actions .result-action,
-  .ggg-actions .result-ignore-icon { width: 32px; height: 30px; }
-  .ggg-actions .result-action svg,
-  .ggg-actions .result-ignore-icon svg { width: 16px; height: 16px; }
-}
-
-/* Compact windows: drop the hover-name track and keep range labels only. */
-@container trade-results (max-width: 960px) {
-  .ggg-layout { grid-template-columns: 16% minmax(0, 1fr) 27%; }
-  .ggg-item { --art-w: 68px; --art-h: 114px; --art-img-w: 64px; --art-img-h: 110px; }
-  .ggg-item.art-small { --art-w: 48px; --art-h: 48px; --art-img-w: 42px; --art-img-h: 42px; }
-  .ggg-item.art-medium { --art-w: 64px; --art-h: 50px; --art-img-w: 58px; --art-img-h: 44px; }
-  .ggg-sockets { gap: 7px; }
-  .ggg-socket { width: 25px; height: 25px; }
-  .ggg-socket img { width: 22px; height: 22px; }
-  .ggg-title { font-size: 17px; }
-  .ggg-subtitle { font-size: 12.5px; }
-  .ggg-prop { font-size: 12px; }
-  .ggg-meta-line { font-size: 11px; }
-  .ggg-mod { font-size: 12px; padding: 0 30px; }
-  .ggg-mod-tier { font-size: 10px; }
-  .ggg-mod-name { display: none; }
-  .ggg-stat { font-size: 10px; }
-  .ggg-stat strong { font-size: 11.5px; }
-  .ggg-side { padding: 9px 7px; }
-  .ggg-seller .result-account { max-width: 110px; }
-  .ggg-actions .result-action,
-  .ggg-actions .result-ignore-icon { width: 29px; height: 27px; }
-  .ggg-actions .result-action svg,
-  .ggg-actions .result-ignore-icon svg { width: 14px; height: 14px; }
-}
-
+/* Mid-size windows: typography, prices and action buttons stay at the base
+   desktop size; only spacing tightens so text still fits. This keeps resizing
+   from abruptly growing descriptions/buttons (the old 960px tier did that). */
 @container trade-results (max-width: 740px) {
-  .ggg-layout { grid-template-columns: 15% minmax(0, 1fr) 26%; }
-  .ggg-item { --art-w: 56px; --art-h: 94px; --art-img-w: 52px; --art-img-h: 90px; }
-  .ggg-item.art-small { --art-w: 40px; --art-h: 40px; --art-img-w: 34px; --art-img-h: 34px; }
-  .ggg-item.art-medium { --art-w: 52px; --art-h: 42px; --art-img-w: 46px; --art-img-h: 36px; }
-  .ggg-sockets { gap: 6px; }
-  .ggg-socket { width: 22px; height: 22px; }
-  .ggg-socket img { width: 19px; height: 19px; }
-  .ggg-title { font-size: 15.5px; }
-  .ggg-subtitle { font-size: 11.5px; }
-  .ggg-prop { font-size: 11.5px; }
-  .ggg-meta-line { font-size: 10.5px; }
-  .ggg-mod { font-size: 11.5px; padding: 0 26px; }
-  .ggg-mod-tier { font-size: 9.5px; }
-  .ggg-buyout { font-size: 10.5px; }
-  .ggg-stat { font-size: 9.5px; }
-  .ggg-stat strong { font-size: 11px; }
-  .ggg-side { padding: 8px 5px; gap: 3px; }
-  .ggg-side-label { font-size: 10px; }
-  .ggg-price { font-size: 11.5px; }
-  .ggg-price .coin { width: 16px; height: 16px; }
-  .ggg-seller .result-account { max-width: 86px; font-size: 10.5px; }
-  .ggg-actions .result-action,
-  .ggg-actions .result-ignore-icon { width: 26px; height: 25px; }
+  .ggg-mod { padding: 0 26px; }
+  .ggg-mod-name { display: none; }
+  .ggg-side { padding: 8px 3px; gap: 3px; }
+  .ggg-price { gap: 2px; }
+  .ggg-seller .result-account { max-width: 100%; }
 }
 
 @container trade-results (max-width: 560px) {
-  .ggg-layout { grid-template-columns: 14% minmax(0, 1fr) 24%; }
-  .ggg-item { --art-w: 44px; --art-h: 74px; --art-img-w: 40px; --art-img-h: 70px; }
+  .ggg-layout { grid-template-columns: 26% minmax(0, 1fr) 26%; }
+  .ggg-item { padding: 4px; --art-w: 44px; --art-h: 74px; --art-img-w: 40px; --art-img-h: 70px; }
   .ggg-item.art-small { --art-w: 32px; --art-h: 32px; --art-img-w: 27px; --art-img-h: 27px; }
   .ggg-item.art-medium { --art-w: 42px; --art-h: 34px; --art-img-w: 36px; --art-img-h: 28px; }
   .ggg-sockets { gap: 5px; }
   .ggg-socket { width: 18px; height: 18px; }
   .ggg-socket img { width: 15px; height: 15px; }
   .ggg-title { font-size: 14px; }
-  .ggg-subtitle { font-size: 11px; }
-  .ggg-prop { font-size: 11px; }
-  .ggg-meta-line { font-size: 10px; }
-  .ggg-mod { font-size: 11px; padding: 0 22px; }
-  .ggg-mod-tier { font-size: 9px; }
+  .ggg-subtitle { font-size: 12px; }
+  .ggg-prop { font-size: 12px; }
+  .ggg-meta-line { font-size: 12px; }
+  .ggg-mod { font-size: 12px; padding: 0 22px; }
+  .ggg-mod-tier { font-size: 12px; }
   .ggg-side { padding: 6px 4px; }
   .ggg-side-label { display: none; }
-  .ggg-price { font-size: 10.5px; }
+  .ggg-price { gap: 3px; padding: 2px 2px; font-size: 12px; }
   .ggg-price .coin { width: 14px; height: 14px; }
-  .ggg-seller .result-account { max-width: 64px; }
+  .ggg-currency { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ggg-seller .result-account { max-width: 88px; }
+  .ggg-listed { font-size: 12px; }
   .ggg-actions .result-action,
   .ggg-actions .result-ignore-icon { width: 23px; height: 22px; }
   .ggg-actions .result-action svg,
   .ggg-actions .result-ignore-icon svg { width: 12px; height: 12px; }
 }
 
+/* Art column: let the item art fill the card's art slot without a frame; keep
+   a sensible minimum height on narrower cards so the art never collapses. */
+@container trade-results (max-width: 960px) {
+  .ggg-item { min-height: 132px; }
+}
+@container trade-results (max-width: 740px) {
+  .ggg-item { min-height: 112px; }
+}
+@container trade-results (max-width: 560px) {
+  .ggg-item { min-height: 96px; }
+  .ggg-art { inset: 4px; }
+}
+
+/* ---- listing row: full-line rarity background, row-proportional item art ----
+   The rarity background/border stay on the whole row (art, item tooltip and
+   price side). Only the art itself is unframed and sized by item class.
+   Reference ratios: 2H weapons fill most of the row height; gloves / helmets /
+   boots are ~40% of 2H; flasks are boot height; rings fit ~4x into a boot.
+   Heights use clamp(min, % of row, max) so they grow with the card but never
+   become huge or microscopic; width stays the art column and object-fit keeps
+   each image's own aspect ratio. */
+.result-card.ggg-card .ggg-item {
+  --art-pct: 28%;
+  --art-min-h: 64px;
+  --art-max-h: 84px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.result-card.ggg-card .ggg-item.art-two-hand { --art-pct: 80%; --art-min-h: 120px; --art-max-h: 280px; }
+.result-card.ggg-card .ggg-item.art-spear { --art-pct: 80%; --art-min-h: 120px; --art-max-h: 280px; }
+.result-card.ggg-card .ggg-item.art-one-hand { --art-pct: 48%; --art-min-h: 100px; --art-max-h: 150px; }
+.result-card.ggg-card .ggg-item.art-dagger { --art-pct: 40%; --art-min-h: 88px; --art-max-h: 120px; }
+.result-card.ggg-card .ggg-item.art-armour { --art-pct: 56%; --art-min-h: 112px; --art-max-h: 180px; }
+.result-card.ggg-card .ggg-item.art-helmet { --art-pct: 34%; --art-min-h: 88px; --art-max-h: 100px; }
+.result-card.ggg-card .ggg-item.art-gloves { --art-pct: 34%; --art-min-h: 88px; --art-max-h: 100px; }
+.result-card.ggg-card .ggg-item.art-boots { --art-pct: 34%; --art-min-h: 88px; --art-max-h: 100px; }
+.result-card.ggg-card .ggg-item.art-flask { --art-pct: 34%; --art-min-h: 88px; --art-max-h: 100px; }
+.result-card.ggg-card .ggg-item.art-shield { --art-pct: 30%; --art-min-h: 80px; --art-max-h: 92px; }
+.result-card.ggg-card .ggg-item.art-focus { --art-pct: 30%; --art-min-h: 80px; --art-max-h: 92px; }
+.result-card.ggg-card .ggg-item.art-quiver { --art-pct: 36%; --art-min-h: 84px; --art-max-h: 104px; }
+.result-card.ggg-card .ggg-item.art-belt { --art-pct: 18%; --art-min-h: 40px; --art-max-h: 48px; }
+.result-card.ggg-card .ggg-item.art-ring { --art-pct: 8%; --art-min-h: 22px; --art-max-h: 25px; }
+.result-card.ggg-card .ggg-item.art-amulet { --art-pct: 10%; --art-min-h: 24px; --art-max-h: 30px; }
+.result-card.ggg-card .ggg-item.art-jewel { --art-pct: 9%; --art-min-h: 22px; --art-max-h: 28px; }
+.result-card.ggg-card .ggg-item.art-charm { --art-pct: 24%; --art-min-h: 64px; --art-max-h: 76px; }
+.result-card.ggg-card .ggg-item.art-talisman { --art-pct: 34%; --art-min-h: 88px; --art-max-h: 94px; }
+.result-card.ggg-card .ggg-item.art-rune { --art-pct: 16%; --art-min-h: 40px; --art-max-h: 47px; }
+.result-card.ggg-card .ggg-item.art-tablet { --art-pct: 20%; --art-min-h: 48px; --art-max-h: 60px; }
+.result-card.ggg-card .ggg-item.art-map { --art-pct: 22%; --art-min-h: 56px; --art-max-h: 66px; }
+.result-card.ggg-card .ggg-item.art-currency { --art-pct: 14%; --art-min-h: 36px; --art-max-h: 44px; }
+.result-card.ggg-card .ggg-item.art-gem { --art-pct: 24%; --art-min-h: 56px; --art-max-h: 72px; }
+.result-card.ggg-card .ggg-item.art-card { --art-pct: 32%; --art-min-h: 80px; --art-max-h: 96px; }
+.result-card.ggg-card .ggg-item.art-trap { --art-pct: 26%; --art-min-h: 64px; --art-max-h: 76px; }
+
+.result-card.ggg-card .ggg-item .ggg-art {
+  position: absolute;
+  inset: 8px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  min-width: 0;
+}
+.result-card.ggg-card .ggg-item .result-icon-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: clamp(var(--art-min-h), var(--art-pct), var(--art-max-h));
+  max-width: 100%;
+  max-height: 100%;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.result-card.ggg-card .ggg-item .result-icon-frame .result-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.result-card.ggg-card .ggg-item .result-icon-empty { display: none; }
+.result-card.ggg-card .ggg-sockets { gap: 6px; }
+.result-card.ggg-card .ggg-socket { width: 24px; height: 24px; }
+.result-card.ggg-card .ggg-socket img { width: 21px; height: 21px; }
+
 /* ---------- live search ---------- */
 .live-toggle.is-live {
-  border-color: rgba(127, 227, 200, 0.65);
-  color: #c8fff2;
-  background: rgba(80, 180, 160, 0.16);
-  box-shadow: 0 0 0 1px rgba(127, 227, 200, 0.12);
+  border-color: color-mix(in srgb, var(--good) 65%, transparent);
+  color: color-mix(in srgb, var(--good) 38%, var(--text));
+  background: color-mix(in srgb, var(--good) 16%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--good) 14%, transparent);
 }
 .live-toggle.is-live::before {
   content: '';
@@ -720,13 +793,13 @@
   height: 7px;
   margin-right: 5px;
   border-radius: 50%;
-  background: #7fe3c8;
+  background: var(--good);
   vertical-align: 1px;
   animation: live-pulse 1.6s ease-in-out infinite;
 }
 .live-toggle.is-error {
-  border-color: rgba(255, 178, 122, 0.55);
-  color: #ffd2ac;
+  border-color: color-mix(in srgb, var(--warn) 60%, transparent);
+  color: color-mix(in srgb, var(--warn) 45%, var(--text));
 }
 .live-bar {
   display: flex;
@@ -734,11 +807,11 @@
   gap: 8px;
   margin: 0 14px 8px;
   padding: 6px 9px;
-  border: 1px solid rgba(127, 227, 200, 0.26);
+  border: 1px solid color-mix(in srgb, var(--good) 38%, transparent);
   border-radius: 6px;
-  background: rgba(14, 32, 34, 0.72);
-  color: var(--text-2, var(--muted));
-  font-size: 11.5px;
+  background: color-mix(in srgb, var(--surface-panel) 88%, transparent);
+  color: var(--text);
+  font-size: 12px;
   line-height: 1.35;
 }
 .live-bar[hidden] { display: none; }
@@ -747,13 +820,13 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #7fe3c8;
-  box-shadow: 0 0 0 3px rgba(127, 227, 200, 0.12);
+  background: var(--good);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--good) 16%, transparent);
   animation: live-pulse 1.6s ease-in-out infinite;
 }
-.live-bar.is-error { border-color: rgba(255, 178, 122, 0.34); background: rgba(40, 28, 18, 0.72); }
-.live-bar.is-error .live-dot { background: #ffb27a; box-shadow: 0 0 0 3px rgba(255, 178, 122, 0.12); animation: none; }
-.live-bar.is-waiting .live-dot { background: #e8cf98; box-shadow: 0 0 0 3px rgba(232, 207, 152, 0.12); }
+.live-bar.is-error { border-color: color-mix(in srgb, var(--warn) 48%, transparent); background: color-mix(in srgb, var(--surface-panel) 88%, transparent); }
+.live-bar.is-error .live-dot { background: var(--warn); box-shadow: 0 0 0 3px color-mix(in srgb, var(--warn) 16%, transparent); animation: none; }
+.live-bar.is-waiting .live-dot { background: var(--warn); box-shadow: 0 0 0 3px color-mix(in srgb, var(--warn) 16%, transparent); }
 .live-status { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .live-league { color: var(--faint, var(--muted)); white-space: nowrap; }
 .live-league:not(:empty)::before { content: '·'; margin-right: 6px; }
@@ -761,18 +834,18 @@
   flex: 0 0 auto;
   padding: 1px 6px;
   border-radius: 999px;
-  background: rgba(127, 227, 200, 0.14);
-  color: #b6f7e8;
+  background: color-mix(in srgb, var(--good) 18%, transparent);
+  color: color-mix(in srgb, var(--good) 38%, var(--text));
   font-weight: 600;
   white-space: nowrap;
 }
-.live-hits.is-zero { color: var(--muted); background: rgba(255, 255, 255, 0.05); }
+.live-hits.is-zero { color: var(--muted); background: color-mix(in srgb, var(--text) 5%, transparent); }
 .live-spacer { flex: 1 1 auto; }
 .live-bar .btn { flex: 0 0 auto; }
 .live-opt[aria-pressed="true"] {
-  border-color: rgba(127, 227, 200, 0.42);
-  color: #c8fff2;
-  background: rgba(80, 180, 160, 0.12);
+  border-color: color-mix(in srgb, var(--good) 42%, transparent);
+  color: color-mix(in srgb, var(--good) 38%, var(--text));
+  background: color-mix(in srgb, var(--good) 12%, transparent);
 }
 .live-opt[aria-pressed="false"] {
   color: var(--faint, var(--muted));
@@ -783,28 +856,28 @@
   50% { opacity: 1; transform: scale(1); }
 }
 .ggg-card.is-live-new {
-  border-color: rgba(127, 227, 200, 0.42);
-  box-shadow: inset 0 0 0 1px rgba(127, 227, 200, 0.14);
+  border-color: color-mix(in srgb, var(--good) 42%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--good) 14%, transparent);
 }
 .ggg-card.is-live-focus {
-  border-color: rgba(143, 220, 201, 0.9);
+  border-color: color-mix(in srgb, var(--good) 85%, transparent);
   box-shadow:
-    0 0 0 1px rgba(143, 220, 201, 0.55),
-    0 0 22px rgba(80, 180, 160, 0.35);
+    0 0 0 1px color-mix(in srgb, var(--good) 55%, transparent),
+    0 0 22px color-mix(in srgb, var(--good) 30%, transparent);
   animation: live-focus-flash 2.2s ease-out;
 }
 @keyframes live-focus-flash {
-  0% { box-shadow: 0 0 0 2px rgba(143, 220, 201, 0.95), 0 0 28px rgba(80, 180, 160, 0.55); }
-  100% { box-shadow: 0 0 0 1px rgba(143, 220, 201, 0.55), 0 0 22px rgba(80, 180, 160, 0.35); }
+  0% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--good) 85%, transparent), 0 0 28px color-mix(in srgb, var(--good) 45%, transparent); }
+  100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--good) 55%, transparent), 0 0 22px color-mix(in srgb, var(--good) 30%, transparent); }
 }
 .ggg-live-badge {
   display: inline-block;
   margin-left: 6px;
   padding: 1px 5px;
   border-radius: 3px;
-  background: rgba(127, 227, 200, 0.18);
-  color: #a9f5e4;
-  font: 700 8.5px/1.4 var(--font, sans-serif);
+  background: color-mix(in srgb, var(--good) 22%, transparent);
+  color: color-mix(in srgb, var(--good) 38%, var(--text));
+  font: 700 12px/1.4 var(--font, sans-serif);
   letter-spacing: 0.07em;
   vertical-align: 2px;
 }
@@ -835,18 +908,18 @@
   margin: 2px 0 6px;
 }
 .ggg-tag {
-  color: #939bb0;
-  font-size: 10.5px;
+  color: var(--muted);
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.045em;
   line-height: 1.35;
   text-transform: uppercase;
-  border-bottom: 1px solid rgba(147, 155, 176, 0.55);
+  border-bottom: 1px solid color-mix(in srgb, var(--muted) 55%, transparent);
   padding-bottom: 1px;
 }
 .ggg-description {
   margin: 6px 4px 3px;
-  color: #a8b6cf;
+  color: var(--muted);
   font-size: 12px;
   line-height: 1.45;
   text-align: center;

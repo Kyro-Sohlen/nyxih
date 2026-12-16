@@ -8,7 +8,7 @@ body {
 }
 
 .live-popup-body {
-  color: #e8e1d2;
+  color: var(--text);
   font: 12px/1.25 "Segoe UI", "Inter", system-ui, sans-serif;
   user-select: none;
   -webkit-user-select: none;
@@ -22,21 +22,30 @@ body {
   width: 100%;
   height: 100%;
   padding: 6px 7px;
-  border: 1px solid rgba(143, 220, 201, 0.28);
+  border: 1px solid var(--stroke-strong);
   border-radius: 9px;
   background:
-    linear-gradient(180deg, rgba(22, 28, 34, 0.97), rgba(9, 12, 16, 0.97));
+    radial-gradient(120% 100% at 20% -20%, var(--surface-glow), transparent 55%),
+    linear-gradient(180deg, var(--surface-top), var(--surface-bottom));
   box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    var(--shadow),
+    var(--inset-hi);
 }
 
-.live-popup[data-status="error"] {
-  border-color: rgba(255, 178, 122, 0.48);
+/* Live-search state colours ride the palette tokens: active (good), waiting
+   (warn) and error/login (danger) stay distinguishable in every theme. */
+.live-popup[data-status="connecting"],
+.live-popup[data-status="searching"] {
+  border-color: color-mix(in srgb, var(--good) 48%, transparent);
 }
 
 .live-popup[data-status="waiting"] {
-  border-color: rgba(232, 207, 152, 0.42);
+  border-color: color-mix(in srgb, var(--warn) 54%, transparent);
+}
+
+.live-popup[data-status="error"],
+.live-popup[data-status="login-required"] {
+  border-color: color-mix(in srgb, var(--danger) 58%, transparent);
 }
 
 .lp-head {
@@ -46,7 +55,7 @@ body {
   gap: 5px;
   box-sizing: border-box;
   height: 30px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--stroke);
   min-width: 0;
 }
 
@@ -56,7 +65,7 @@ body {
   place-items: center;
   width: 16px;
   height: 30px;
-  color: #6f7a80;
+  color: var(--faint);
   cursor: grab;
   touch-action: none;
 }
@@ -77,32 +86,33 @@ body {
   height: 8px;
   margin: 0 1px 0 0;
   border-radius: 50%;
-  background: #7fe3c8;
-  box-shadow: 0 0 0 2px rgba(127, 227, 200, 0.12);
+  background: var(--good);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--good) 22%, transparent);
   animation: lp-pulse 1.6s ease-in-out infinite;
 }
 
 .live-popup[data-status="connecting"] .lp-dot,
 .live-popup[data-status="searching"] .lp-dot {
-  background: #7fe3c8;
+  background: var(--good);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--good) 22%, transparent);
   animation: lp-pulse 1.6s ease-in-out infinite;
 }
 
 .live-popup[data-status="waiting"] .lp-dot {
-  background: #e8cf98;
-  box-shadow: 0 0 0 2px rgba(232, 207, 152, 0.12);
+  background: var(--warn);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--warn) 22%, transparent);
   animation: lp-pulse 1.2s ease-in-out infinite;
 }
 
 .live-popup[data-status="error"] .lp-dot,
 .live-popup[data-status="login-required"] .lp-dot {
-  background: #ffb27a;
-  box-shadow: 0 0 0 2px rgba(255, 178, 122, 0.12);
+  background: var(--danger);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--danger) 22%, transparent);
   animation: none;
 }
 
 .live-popup[data-status="idle"] .lp-dot {
-  background: #6f7a80;
+  background: var(--faint);
   box-shadow: none;
   animation: none;
 }
@@ -111,7 +121,7 @@ body {
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
-  color: #d8e8e2;
+  color: var(--text);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -132,8 +142,8 @@ body {
   border: 1px solid transparent;
   border-radius: 5px;
   background: transparent;
-  color: #b7c2c4;
-  font: 600 11px/1 "Segoe UI", system-ui, sans-serif;
+  color: var(--muted);
+  font: 600 12px/1 "Segoe UI", system-ui, sans-serif;
   cursor: pointer;
 }
 
@@ -170,24 +180,31 @@ body {
 .lp-text-btn {
   height: 25px;
   padding: 0 7px;
-  color: #b6eddd;
-  border-color: rgba(127, 227, 200, 0.22);
-  background: rgba(80, 180, 160, 0.1);
+  color: var(--brass-bright);
+  border-color: var(--brass-line);
+  background: var(--brass-soft);
 }
 
 .lp-icon:hover,
 .lp-text-btn:hover {
-  color: #f2fbff;
-  background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--text);
+  background: var(--glass-3);
+  border-color: var(--stroke-strong);
+}
+
+.lp-text-btn:hover {
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 20%, transparent);
 }
 
 .lp-icon.is-off {
-  color: #7c8487;
+  color: var(--faint);
 }
 
 .lp-icon#lp-hide:hover {
-  color: #ffd2c2;
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
 }
 
 .lp-expand[hidden],
@@ -221,23 +238,6 @@ body {
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-gutter: stable;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(143, 220, 201, 0.36) transparent;
-}
-
-.live-popup.is-expanded .lp-rows::-webkit-scrollbar {
-  width: 8px;
-}
-
-.live-popup.is-expanded .lp-rows::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.live-popup.is-expanded .lp-rows::-webkit-scrollbar-thumb {
-  background: rgba(143, 220, 201, 0.32);
-  border: 2px solid transparent;
-  border-radius: 8px;
-  background-clip: padding-box;
 }
 
 .lp-row {
@@ -249,7 +249,7 @@ body {
   height: 36px;
   min-width: 0;
   padding: 0 2px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+  border-bottom: 1px solid var(--stroke);
 }
 
 .lp-row:last-child {
@@ -264,7 +264,7 @@ body {
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
-  color: #f2ead8;
+  color: var(--text);
   font-size: 13px;
   font-weight: 500;
   text-overflow: ellipsis;
@@ -278,7 +278,7 @@ body {
   gap: 3px;
   max-width: 108px;
   overflow: hidden;
-  color: #e8cf98;
+  color: var(--brass-bright);
   font-size: 12px;
   font-weight: 600;
   text-overflow: ellipsis;
@@ -296,19 +296,19 @@ body {
   flex: 0 0 auto;
   height: 24px;
   padding: 0 7px;
-  border: 1px solid rgba(143, 220, 201, 0.34);
+  border: 1px solid var(--brass-line);
   border-radius: 5px;
-  background: rgba(80, 180, 160, 0.13);
-  color: #bdf4e5;
-  font: 600 10.5px/1 "Segoe UI", system-ui, sans-serif;
+  background: var(--brass-soft);
+  color: var(--brass-bright);
+  font: 600 12px/1 "Segoe UI", system-ui, sans-serif;
   white-space: nowrap;
   cursor: pointer;
 }
 
 .lp-open:hover {
-  border-color: rgba(143, 220, 201, 0.7);
-  background: rgba(80, 180, 160, 0.24);
-  color: #f2fffb;
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 20%, transparent);
+  color: var(--text);
 }
 
 .lp-open:active {
@@ -317,7 +317,7 @@ body {
 
 .lp-empty {
   justify-content: center;
-  color: #8c9899;
+  color: var(--muted);
   font-size: 12px;
   font-style: italic;
   text-align: center;
@@ -334,12 +334,12 @@ body {
   box-sizing: border-box;
   height: 32px;
   margin-top: 4px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 1px solid var(--stroke);
 }
 
 .lp-foot-count {
-  color: #9fb0b2;
-  font-size: 11.5px;
+  color: var(--muted);
+  font-size: 12px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -349,30 +349,30 @@ body {
   flex: 0 0 auto;
   height: 24px;
   padding: 0 9px;
-  border: 1px solid rgba(143, 220, 201, 0.28);
+  border: 1px solid var(--stroke-strong);
   border-radius: 5px;
-  background: rgba(80, 180, 160, 0.1);
-  color: #c7f3e7;
-  font: 600 11px/1 "Segoe UI", system-ui, sans-serif;
+  background: var(--glass-3);
+  color: var(--muted);
+  font: 600 12px/1 "Segoe UI", system-ui, sans-serif;
   cursor: pointer;
 }
 
 .lp-foot-btn:hover {
-  color: #f2fffb;
-  border-color: rgba(143, 220, 201, 0.62);
-  background: rgba(80, 180, 160, 0.22);
+  color: var(--text);
+  border-color: var(--brass-line);
+  background: var(--brass-soft);
 }
 
 .lp-foot-btn#lp-backtop {
-  border-color: rgba(232, 207, 152, 0.38);
-  background: rgba(232, 207, 152, 0.08);
-  color: #f0dfb7;
+  border-color: var(--brass-line);
+  background: var(--brass-soft);
+  color: var(--brass-bright);
 }
 
 .lp-foot-btn#lp-backtop:hover {
-  border-color: rgba(232, 207, 152, 0.7);
-  background: rgba(232, 207, 152, 0.16);
-  color: #fff3d8;
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 20%, transparent);
+  color: var(--text);
 }
 
 @keyframes lp-pulse {
@@ -381,6 +381,6 @@ body {
 }
 
 @keyframes lp-new-glow {
-  0% { color: #9ff6e0; text-shadow: 0 0 8px rgba(127, 227, 200, 0.65); }
-  100% { color: #f2ead8; text-shadow: none; }
+  0% { color: var(--good); text-shadow: 0 0 8px color-mix(in srgb, var(--good) 60%, transparent); }
+  100% { color: var(--text); text-shadow: none; }
 }

@@ -6,14 +6,14 @@ character fallback); **0.108.2** (2026-12-16) adds Discord/Ko-fi community and
 support links; **0.108.3** (2026-12-16) applies the **SLIM** layout (34px
 topbar Discord + official Ko-fi symbol, About dark banner, one quiet Discord
 link in the Services menu, no Services Ko-fi/sidebar block, tray unchanged).
-The Cloudflare Worker + D1 backend (v0.1.2) is deployed at
-`https://services.nyxih.com` (fallback `nyxih-services.kyro-sohlen.workers.dev`;
-deploy record and 20/20 online check in
-[`SERVICES-DEPLOYMENT.md`](SERVICES-DEPLOYMENT.md)). The main-process live
-bridge (token store, heartbeat/presence, board/listings, requests, incoming
-whisper matching + polling, one-action game sends), the live Services window /
-menu / popup and the offline smoke transport are wired in Nyxih; preview sample
-data and demo controls are gone. Contracts:
+The backend (v0.1.2) runs at `https://services.nyxih.com` (fallback
+`nyxih-services.kyro-sohlen.workers.dev`). Its source, migrations and
+deployment runbook live in the private `Kyro-Sohlen/nyxih-services` repo; the
+public repo keeps the client, the public API contract and client tests. The
+main-process live bridge (token store, heartbeat/presence, board/listings,
+requests, incoming whisper matching + polling, one-action game sends), the live
+Services window / menu / popup and the offline smoke transport are wired in
+Nyxih; preview sample data and demo controls are gone. Contracts:
 [`SERVICES-ONLINE.md`](SERVICES-ONLINE.md); UI: [`SERVICES-UI.md`](SERVICES-UI.md);
 passive Client.txt bridge: [`SERVICES-CLIENT-LOG.md`](SERVICES-CLIENT-LOG.md).
 
@@ -160,7 +160,8 @@ listings inside it. Categories are not user-created.
 
 Common: `game`, `league`, `region` (`EU`/`NA`/`ASIA`/`OCE`/`OTHER`), price
 amount + in-game currency, title (≤ 80), description (≤ 500), contact
-(Discord/IGN), expiry, `details_json` validated per subtype. No links/HTML.
+IGN (legacy `contactDiscord` field accepted but no longer collected by the
+UI), expiry, `details_json` validated per subtype. No links/HTML.
 
 - **Carries** — `target` (required, ≤ 80: boss/encounter, trial, level range,
   map/waystone, challenge, or "Other" label), `lootRule`
@@ -334,108 +335,21 @@ automatically in the game.
   names and the generated listing summary. Arbitrary buyer text is not stored
   in v1; an optional capped note can be added later.
 
-## 7. Data model (D1 / SQLite)
+## 7. Data model (backend)
 
-All times are Unix seconds. Text is plain text, stripped and length-capped
-server-side. No images, chat, payments, PoE tokens, or IP history stored.
-The implemented schema is
-[`services/migrations/0001_init.sql`](../services/migrations/0001_init.sql).
+All times are Unix seconds; text is plain text, stripped and length-capped
+server-side. No images, chat, payments, PoE tokens, or raw IP history are
+stored.
 
-```sql
-users (
-  id TEXT PRIMARY KEY, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL,
-  token_hash TEXT NOT NULL UNIQUE,
-  poe_account TEXT,                 -- PoE 1 account name linked locally, nullable
-  poe_character TEXT,               -- PoE 2 character / IGN, nullable
-  display_name TEXT NOT NULL,       -- character name or chosen display name
-  contact_discord TEXT, contact_ign TEXT, region TEXT,
-  show_level INTEGER NOT NULL DEFAULT 1,
-  banned_at INTEGER, banned_reason TEXT
-);
-
-listings (
-  id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  game TEXT NOT NULL, league TEXT NOT NULL, category TEXT NOT NULL, subtype TEXT NOT NULL,
-  title TEXT NOT NULL, description TEXT NOT NULL,
-  price_amount REAL, price_currency TEXT, region TEXT,
-  status TEXT NOT NULL DEFAULT 'open',   -- open | paused | removed | expired
-  details_json TEXT NOT NULL DEFAULT '{}',
-  created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL,
-  bumped_at INTEGER NOT NULL, expires_at INTEGER NOT NULL, removed_at INTEGER
-);
-CREATE INDEX listings_feed ON listings(status, game, league, category, subtype, expires_at, bumped_at);
-CREATE INDEX listings_user ON listings(user_id, status);
-
-presence (                             -- one row per user, overwritten; no history
-  user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
-  game TEXT, league TEXT, character_name TEXT, class TEXT, level INTEGER,
-  in_game INTEGER NOT NULL DEFAULT 0, afk INTEGER NOT NULL DEFAULT 0,
-  afk_since INTEGER, accepting INTEGER NOT NULL DEFAULT 0,
-  updated_at INTEGER NOT NULL, expires_at INTEGER NOT NULL
-);
-
-requests (                             -- one service request per buyer/listing
-  id TEXT PRIMARY KEY, code TEXT NOT NULL UNIQUE,
-  buyer_user_id TEXT NOT NULL, seller_user_id TEXT NOT NULL,
-  listing_id TEXT NOT NULL,
-  buyer_character TEXT NOT NULL, seller_character TEXT NOT NULL,
-  game TEXT NOT NULL, league TEXT NOT NULL, summary TEXT NOT NULL,
-  status TEXT NOT NULL DEFAULT 'pending', -- pending|seen|accepted|invited|declined|cancelled|completed|expired
-  created_at INTEGER NOT NULL, whispered_at INTEGER, seen_at INTEGER,
-  accepted_at INTEGER, invited_at INTEGER, seller_done_at INTEGER, completed_at INTEGER,
-  closed_at INTEGER, expires_at INTEGER NOT NULL
-);
-CREATE INDEX requests_buyer ON requests(buyer_user_id, created_at);
-CREATE INDEX requests_seller ON requests(seller_user_id, status, created_at);
-
-reviews (                              -- buyer→seller, one per completed request
-  id TEXT PRIMARY KEY,
-  request_id TEXT NOT NULL UNIQUE REFERENCES requests(id) ON DELETE CASCADE,
-  buyer_user_id TEXT NOT NULL, seller_user_id TEXT NOT NULL, listing_id TEXT,
-  value INTEGER NOT NULL CHECK (value IN (-1, 1)),
-  body TEXT NOT NULL DEFAULT '',       -- optional short review, <= 200 chars
-  created_at INTEGER NOT NULL,
-  updated_at INTEGER,
-  removed_at INTEGER, removed_by TEXT, remove_reason TEXT
-);
-CREATE INDEX reviews_seller ON reviews(seller_user_id, removed_at, created_at);
-
-reports (
-  id TEXT PRIMARY KEY, target_type TEXT NOT NULL, target_id TEXT NOT NULL,
-  reporter_user_id TEXT NOT NULL, reason TEXT NOT NULL, note TEXT,
-  created_at INTEGER NOT NULL, resolved_at INTEGER, resolved_by TEXT, action TEXT
-);
-
-mod_actions (
-  id TEXT PRIMARY KEY, mod_id TEXT NOT NULL,
-  target_type TEXT NOT NULL, target_id TEXT NOT NULL, action TEXT NOT NULL,
-  note TEXT, created_at INTEGER NOT NULL
-);
-
-rate_limits (
-  key TEXT PRIMARY KEY, window_start INTEGER NOT NULL, count INTEGER NOT NULL
-);
-```
-
-Notes:
-
-- Presence row is retained for last-seen; `expires_at` is used for freshness,
-  not deletion. No index on `updated_at`/`expires_at` so heartbeat updates are
-  one row write. Cleanup removes old offline presence only after a long grace
-  period (e.g. 7 days).
-- Listings: default expiry 48 h; seller can refresh/bump (rate-limited);
-  archived/removed rows purged after 7–30 days. Reports kept ~90 days; mod
-  actions ~180 days. Closed requests kept ~90–180 days for review/audit
-  integrity; pending/expired requests purged after ~7 days. Account deletion
-  removes listings, presence, requests and reviews (or anonymizes them);
-  reports are anonymized.
-- Review counts and positive percentage are computed with indexed queries; no
-  denormalized counters to keep in sync.
-- D1 Time Travel + a periodic export for backups (no R2/image billing needed
-  for v1).
-- Presence is the only source of `online` / `afk` / `available`; user rows do
-  not store a duplicate accepting flag or last-seen timestamp.
-
+The public contract covers users (identity/profile/token hash), listings
+(game, league, category, subtype, title, description, price, region, details,
+status, expiry/bump timestamps), presence (one heartbeat row per user with a
+short TTL), requests (buyer/seller, state, code, summary, timestamps, review
+window), reviews, reports and moderation actions, plus per-user rate-limit
+rows. The concrete D1 schema, migrations and limits live in the private
+`Kyro-Sohlen/nyxih-services` repo; changing the schema is a private backend
+change and requires updating the public endpoint contract when it affects
+clients.
 ## 8. API surface (deployed v0.1.1, root paths)
 
 All JSON, bearer service token except public board read. Renderer never calls
@@ -502,37 +416,15 @@ Validation/limits:
 - Graceful failure: if the Worker returns an error, the Services tab shows
   offline/retry; the rest of Nyxih works unchanged.
 
-## 9. Free hosting on the existing Cloudflare account
+## 9. Backend hosting (private)
 
-Use the existing Cloudflare account + `nyxih.com`; **no paid plan, no card**:
-
-- Worker: `services.nyxih.com` custom domain (free custom domain + certificate
-  on Workers Free; the domain renewal is already paid).
-- Workers Free: 100,000 requests/day, 10 ms CPU, 5 Cron Triggers; D1 Free:
-  5,000,000 row reads/day, 100,000 row writes/day, 5 GB storage, 10 databases;
-  no egress charges.
-  ([Workers limits](https://developers.cloudflare.com/workers/platform/limits/),
-  [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/))
-- No R2/images in v1 (R2 requires adding a payment method/billing profile even
-  for the free tier). No paid auth, email, or custom domain service. Discord
-  webhook for reports is free. Durable Objects (WebSocket presence) are
-  available on Workers Free if we ever need them.
-  ([R2 pricing](https://developers.cloudflare.com/r2/pricing/),
-  [Durable Objects pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/))
-
-Budget math (60 s heartbeat, 20–30 s board refresh only while tab open):
-
-- 100k Worker requests/day ≈ 100 users online 8 h/day at 60 s heartbeat +
-  60 s refresh (or ~35 online 24/7).
-- 100k D1 row writes/day ≈ 200 users online 8 h/day at 60 s heartbeat.
-- Board reads are cached and indexed; D1 read budget is ample.
-- If growth approaches limits: move presence to a Durable Object/WebSocket,
-  increase cache time, and only then consider a paid tier. Free limits fail
-  hard rather than auto-charging.
-- Local development with `wrangler dev` + local D1 needs no Cloudflare account;
-  deployment later uses the existing account. Never commit Cloudflare tokens
-  or OAuth secrets.
-
+The Worker + D1 backend is hosted on Cloudflare and maintained from the
+private `Kyro-Sohlen/nyxih-services` repo. Exact account/database identities,
+Worker version history, deploy/rollback commands, budgets/limits and the
+two-identity online check live there, not in the public repo. The desktop
+client only needs the public base URLs, the API contract and its local token
+storage; if the backend is unavailable the Services tab shows offline/retry and
+the rest of Nyxih keeps working.
 ## 10. Moderation and bans
 
 - Report reasons: scam/not delivered, banned service (account sharing, RMT,
@@ -549,9 +441,7 @@ Budget math (60 s heartbeat, 20–30 s board refresh only while tab open):
 
 ### Phase 0 — backend scaffolded; preview UI built (closed)
 
-- **Done locally:** D1 migration, domain validation, Worker-compatible API,
-  local Node SQLite server, admin routes and tests in
-  [`services/`](../services/README.md). Category tree: Carries
+- **Done locally:** backend API, validation, local SQLite dev server, admin routes and tests; source now lives in the private `nyxih-services` repo. Category tree: Carries
   (Boss/Trial/Leveling/Map/Challenges/Other), Crafting services, Bulk exchange.
 - **Preview UI rounds (history; sample data removed in 0.108.0):**
   - **0.103.3:** Companion Services menu + tray entry, full Services window
@@ -574,11 +464,7 @@ Budget math (60 s heartbeat, 20–30 s board refresh only while tab open):
   - **0.107.x:** main-process bridge scaffolding (token store, API client,
     incoming matching, deterministic smoke transport) landed behind the
     preview UI.
-- **Closed 2026-12-16:** Cloudflare Worker + D1 deployed (v0.1.1) and verified
-  by the two-identity online check (19/19); main-process live bridge wired to
-  the window, menu and popup; one-action game sends recorded in SMOKE; preview
-  UI/sample data removed. See [`SERVICES-DEPLOYMENT.md`](SERVICES-DEPLOYMENT.md)
-  and [`SERVICES-ONLINE.md`](SERVICES-ONLINE.md).
+- **Closed 2026-12-16:** backend deployed (v0.1.1) and verified; main-process live bridge wired to the window, menu and popup; one-action game sends recorded in SMOKE; preview UI/sample data removed. See [`SERVICES-ONLINE.md`](SERVICES-ONLINE.md); backend ops live privately.
 
 ### Phase 1 — v1 launch (delivered in 0.108.0)
 
@@ -640,19 +526,20 @@ Cloudflare Worker + D1 on the free plan.
    keep working fully local until the spec/UI is approved? (Recommended: local
    `wrangler dev` first, deploy when the UI is ready.)
 
-## 12. Community & support links (SLIM, 0.108.3)
+## 12. Community & support links (rail footer, 0.108.4)
 
 Discord (`https://discord.gg/CnsBF6vJnN`) and Ko-fi (`https://ko-fi.com/nyxih`)
 are the only outbound community/support links; the repository remains
 `https://github.com/Kyro-Sohlen/nyxih`.
 
-- **Companion topbar (34px actions):** 22px inline Discord mark button
-  (`#btn-discord`, “Join the Nyxih Discord”) → official Ko-fi white-tile symbol
-  button (`#btn-kofi`, `kofi-symbol.png`, “Tip Nyxih on Ko-fi”) → 1px
-  `.topbar-divider` with 6px + 1px + 5px = 12px total gap → 34px Hide button
-  with a red hover. Icon-only (no visible text, no heart/Tip text button); the
-  topbar reserves 140px on the right so the title clears the actions at
-  360–420px.
+- **Companion rail footer (below Settings):** 36px Discord icon button
+  (`#rail-discord`, 22px inline SVG, “Join the Nyxih Discord”) → 20×1
+  `.rail-sep` → 36px official Ko-fi cup button (`#rail-kofi`,
+  `kofi-cup-white.png` displayed 22px tall, “Tip Nyxih on Ko-fi”). Icon-only,
+  no visible text, no heart/Tip text button. The **topbar** keeps only the
+  34px close button (`#btn-close-companion`) with a neutral grey hover (no red
+  or pink, centred glyph) and 52px right padding so the title clears it at
+  360–420px. This replaces the 0.108.3 topbar community layout.
 - **Settings → About:** a “Community & support” row with the official dark
   “Support me on Ko-fi” banner first (`#about-kofi`, `kofi-banner-dark.png`,
   ~252×51, linking to Ko-fi), then **Join the Discord** and **Repository** text
@@ -672,13 +559,14 @@ are the only outbound community/support links; the repository remains
 - Tips are optional and unlock nothing; Services stays a listing board only —
   no payments, escrow, chat or account access, and no account-access/automation
   services. Window/menu/focus behaviour is unchanged from 0.108.1.
-- Implementation: `.topbar-actions` (`#btn-discord`, `#btn-kofi`,
-  `.topbar-divider`, `#btn-close-companion` in `src/renderer/index.html` +
+- Implementation: `.rail-foot` (`[data-view="settings"]`, `.rail-sep`,
+  `#rail-discord`, `#rail-kofi`) and `.topbar-actions`
+  (`#btn-close-companion`) in `src/renderer/index.html` +
   `src/renderer/styles/base.css` + delegated handler in
   `src/renderer/js/app.js`), `#about-community` / `#about-kofi`
   (`views/settings.js` + `views.css`), `#services-menu-help` /
   `#services-menu-discord` (`views/services.js` + `views.css`) and
-  `src/main/tray.js`. Official assets: `src/renderer/assets/kofi-symbol.png`
-  (321×258, topbar) and `kofi-banner-dark.png` (980×198, About);
+  `src/main/tray.js`. Official assets: `src/renderer/assets/kofi-cup-white.png`
+  (287×224, rail) and `kofi-banner-dark.png` (980×198, About);
   `Documentation/media/kofi-badge-dark.png` (README badge) and
   `Documentation/media/kofi-banner-dark.png` are kept for docs/release.

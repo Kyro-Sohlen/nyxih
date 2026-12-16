@@ -162,6 +162,36 @@ body.transparent-window {
   color: var(--brass);
 }
 
+/* Community actions sit below Settings, split off by a quiet hairline rule. */
+.rail-sep {
+  width: 20px;
+  height: 1px;
+  margin: 4px 0;
+  background: var(--stroke-strong);
+  flex: none;
+}
+
+.rail-social-btn .icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* Official transparent Ko-fi cup mark; every theme is dark, so always the white cup. */
+.rail-kofi-btn img {
+  display: block;
+  height: 22px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Keep the rail footer inside the 460px minimum window height. */
+@media (max-height: 560px) {
+  .rail { gap: 10px; }
+  .rail-nav,
+  .rail-foot { gap: 4px; }
+  .rail-sep { margin: 2px 0; }
+}
+
 .icon {
   width: 18px;
   height: 18px;
@@ -187,9 +217,9 @@ body.transparent-window {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  /* Room for the three topbar actions (Discord 34 + 6 + Ko-fi 34 + 6 + 1 + 5 + Close 34 = 120px)
-     plus the 8px inset and clearance, so "Custom hotkeys" fits at 360–420px. */
-  padding: 16px 140px 10px 16px;
+  /* Only the 34px close button sits at the right; leave it plus clearance so
+     "Custom hotkeys" still fits at 360px. */
+  padding: 16px 52px 10px 16px;
   -webkit-app-region: drag;
 }
 
@@ -223,83 +253,6 @@ body.transparent-window {
   gap: 0;
 }
 
-/* components.css loads after base.css and defines .btn / .btn .icon / .btn:hover
-   at lower specificity. Scope every topbar rule under .topbar so the 34px
-   buttons, 22px icon, white Ko-fi tile and hover states win the cascade. */
-.topbar .topbar-community-btn {
-  width: 34px;
-  min-width: 34px;
-  height: 34px;
-}
-
-/* Discord ↔ Ko-fi = 6px. */
-.topbar .topbar-community-btn + .topbar-community-btn {
-  margin-left: 6px;
-}
-
-.topbar .topbar-icon-btn {
-  width: 34px;
-  min-width: 34px;
-  height: 34px;
-  padding: 0;
-  justify-content: center;
-  border-radius: 9px;
-  border-color: transparent;
-  color: var(--muted);
-}
-
-.topbar .topbar-icon-btn .icon {
-  width: 22px;
-  height: 22px;
-}
-
-.topbar .topbar-icon-btn:hover {
-  border-color: var(--brass-line);
-  background: var(--brass-soft);
-  color: var(--brass-bright);
-}
-
-/* Official Ko-fi white-tile symbol as the button face. */
-.topbar .topbar-kofi-btn {
-  width: 34px;
-  min-width: 34px;
-  height: 34px;
-  padding: 0;
-  justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  border-radius: 9px;
-  background: #fff;
-  overflow: hidden;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.28);
-}
-
-.topbar .topbar-kofi-btn img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  pointer-events: none;
-}
-
-.topbar .topbar-kofi-btn:hover {
-  border-color: var(--brass-bright);
-  background: #fff;
-  box-shadow: 0 0 0 2px rgba(183, 154, 104, 0.35), 0 1px 0 rgba(0, 0, 0, 0.28);
-}
-
-.topbar .topbar-kofi-btn:hover img {
-  filter: brightness(1.06);
-}
-
-/* 1px rule between Ko-fi and Close: 6px + 1px + 5px = 12px total gap. */
-.topbar .topbar-divider {
-  width: 1px;
-  height: 18px;
-  margin: 0 5px 0 6px;
-  background: rgba(255, 255, 255, 0.16);
-  flex: none;
-}
-
 .topbar-rule {
   position: absolute;
   left: 0;
@@ -314,6 +267,8 @@ body.transparent-window {
 }
 
 .topbar .window-close-inline {
+  display: grid;
+  place-items: center;
   width: 34px;
   min-width: 34px;
   height: 34px;
@@ -326,13 +281,13 @@ body.transparent-window {
 }
 
 .topbar .window-close-inline:hover {
-  border-color: rgba(217, 112, 112, 0.5);
-  background: rgba(217, 112, 112, 0.12);
-  color: #f0a79b;
+  border-color: var(--stroke-strong);
+  background: rgba(255, 255, 255, 0.075);
+  color: var(--text);
 }
 
 .eyebrow {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -362,7 +317,7 @@ body.transparent-window {
   align-items: center;
   gap: 8px;
   padding: 8px 14px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   border-top: 1px solid var(--stroke);
   background: rgba(0, 0, 0, 0.22);
@@ -393,7 +348,7 @@ body.transparent-window {
 .status-version {
   color: var(--faint);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 /* ---------- scrollbars ---------- */

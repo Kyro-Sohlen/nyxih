@@ -114,7 +114,9 @@ test('trade stat resolution is context-aware and understands legacy wording', ()
 test('the rebuilt PoE2 1.0 database keeps trade hashes, unique coverage and no .min duplicates', () => {
   const manifest = JSON.parse(fs.readFileSync(new URL('../data/poe2/db/build-manifest.json', import.meta.url)));
   assert.equal(manifest.dataEra, '1.0');
-  assert.equal(manifest.gameDataVersion, '1.0.0');
+  assert.match(manifest.gameDataVersion, /^1\.0\.0[a-z]?$/);
+  assert.equal(manifest.gameData?.version, manifest.gameDataVersion);
+  assert.ok(manifest.gameData?.build, 'manifest records the game data build');
   assert.ok(manifest.counts.mods >= 10000);
   assert.equal(manifest.expectedUniques.found, manifest.expectedUniques.expected);
   assert.ok(manifest.expectedUniques.withMods >= 56);
@@ -145,6 +147,43 @@ test('the rebuilt PoE2 1.0 database keeps trade hashes, unique coverage and no .
     )
     .get().n;
   assert.ok(aegis >= 4, 'Aegis Aurora has its 1.0 PoE2 unique mods');
+  db.close();
+});
+
+test('the current PoE2 refresh removes placeholders and PoE1 cluster rows, fixes ranges and records provenance', () => {
+  const manifest = JSON.parse(fs.readFileSync(new URL('../data/poe2/db/build-manifest.json', import.meta.url)));
+  const db = new DatabaseSync(POE2_DB, { readOnly: true });
+  const one = (sql) => db.prepare(sql).get().n;
+  // 29 trade "INCOMPLETE" placeholders were imported as unique items before.
+  assert.equal(one("SELECT COUNT(*) AS n FROM unique_items WHERE upper(trim(name)) = 'INCOMPLETE'"), 0);
+  // PoE2 1.0 has no Cluster Jewels; PoB's carried-over PoE 1 file must not leak in.
+  assert.equal(one("SELECT COUNT(*) AS n FROM modifiers WHERE origin = 'ClusterJewels' OR key LIKE 'ClusterJewels:%'"), 0);
+  assert.equal(one("SELECT COUNT(*) AS n FROM cluster_rules WHERE game_id = 'poe2'"), 0);
+  // Negative ranges like -(12-6) are stored as -12..-6; no inverted bounds remain.
+  assert.equal(
+    one('SELECT COUNT(*) AS n FROM unique_mods WHERE min_value IS NOT NULL AND max_value IS NOT NULL AND min_value > max_value'),
+    0
+  );
+  const negative = db
+    .prepare(
+      `SELECT m.text, m.min_value, m.max_value
+       FROM unique_mods m JOIN unique_items u ON u.id = m.unique_id
+       WHERE u.name = ? AND m.text LIKE '%Damage Prevented by Deflection%'`
+    )
+    .get("Atziri's Step");
+  assert.ok(negative, "Atziri's Step has a negative Deflection modifier");
+  assert.ok(negative.min_value < 0 && negative.max_value < 0 && negative.min_value <= negative.max_value, negative.text);
+  // Every trade mapping references a stat id in the current trade cache.
+  assert.equal(
+    one('SELECT COUNT(*) AS n FROM modifier_trade_stats t WHERE NOT EXISTS (SELECT 1 FROM trade_stat_texts ts WHERE ts.stat_id = t.stat_id)'),
+    0
+  );
+  // The 16 Dec trade cache is recorded with hashes and its stats count matches.
+  assert.ok(manifest.tradeCaches?.stats?.sha256);
+  assert.ok(manifest.tradeCaches?.items?.sha256);
+  assert.equal(manifest.tradeCaches.stats.entries, one('SELECT COUNT(*) AS n FROM trade_stat_texts'));
+  assert.equal(manifest.counts.uniques, one('SELECT COUNT(*) AS n FROM unique_items'));
+  assert.equal(manifest.expectedUniques.missingLayouts.length, manifest.expectedUniques.expected - manifest.expectedUniques.withMods);
   db.close();
 });
 

@@ -71,7 +71,7 @@ const ICON_SIZE = 56;
 // First-run mini layout: guide sits bottom-left above the PoE chat, lens above it.
 const MINI_DEFAULT = { guideHeight: 310, chatReserve: 200, gap: 12, x: 12 };
 const PRICE = { width: 520, height: 840, minHeight: 560 };
-const REGEX_PALETTE = { width: 300, height: 390, minWidth: 210, minHeight: 150 };
+const REGEX_PALETTE = { width: 440, height: 440, minWidth: 380, minHeight: 220 };
 const COMPARE = { width: 940, height: 760, minWidth: 760, minHeight: 560 };
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));

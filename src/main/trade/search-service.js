@@ -84,24 +84,66 @@ function cleanValue(field, value) {
   return null;
 }
 
-function statFilter(stat) {
+const STAT_GROUP_TYPES = new Set(['and', 'not', 'if', 'count', 'weight', 'crucible', 'mercenary']);
+
+function finiteNumber(value) {
+  if (value === '' || value === null || value === undefined || typeof value === 'boolean') return null;
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
+}
+
+function statFilter(stat, groupType = 'and') {
   if (!stat || typeof stat.id !== 'string') return null;
   const rawId = stat.id;
-  const pipe = rawId.indexOf('|');
-  const option = pipe > 0 ? Number(rawId.slice(pipe + 1)) : NaN;
-  if (Number.isFinite(option)) {
-    // Option stats carry the base id and value.option; min/max do not apply.
-    return {
-      id: rawId.slice(0, pipe),
-      value: { option },
-      disabled: false,
-      hide: false
-    };
+  if (rawId.includes('|')) {
+    // Option stats use the full option-qualified stat id; GGG rejects the
+    // base-id + value.option form for some stats (e.g. Prism of Belief skill
+    // choices) by returning zero matches.
+    return { id: rawId, disabled: false, hide: false };
   }
   const value = {};
   if (Number.isFinite(Number(stat.min)) && stat.min !== '') value.min = Number(stat.min);
   if (Number.isFinite(Number(stat.max)) && stat.max !== '') value.max = Number(stat.max);
+  if (groupType === 'weight') {
+    // GGG's weighted-sum groups carry the per-stat weight inside that stat's
+    // value object; the group's own `value` is the total weight threshold.
+    const weight = Number(stat.weight);
+    value.weight = Number.isFinite(weight) && weight > 0 ? weight : 1;
+  }
   return { id: rawId, value, disabled: false, hide: false };
+}
+
+function statGroupValue(group, type) {
+  const rawMin = group?.min !== undefined ? group.min : group?.value?.min;
+  const rawMax = group?.max !== undefined ? group.max : group?.value?.max;
+  const value = {};
+  const min = finiteNumber(rawMin);
+  const max = finiteNumber(rawMax);
+  if (min !== null) value.min = min;
+  if (max !== null) value.max = max;
+  // GGG expects a value threshold on COUNT and WEIGHTED SUM groups. Keep the
+  // most useful defaults when the user leaves both fields blank.
+  if (type === 'count' && min === null && max === null) value.min = 1;
+  if (type === 'weight' && min === null && max === null) value.min = 0;
+  return Object.keys(value).length ? value : null;
+}
+
+function buildStatGroup(group) {
+  if (!group || typeof group !== 'object') return null;
+  const rawType = String(group.type || 'and').toLowerCase();
+  const type = STAT_GROUP_TYPES.has(rawType) ? rawType : 'and';
+  const filters = [];
+  for (const stat of Array.isArray(group.filters) ? group.filters : []) {
+    const filter = statFilter(stat, type);
+    if (filter) filters.push(filter);
+  }
+  if (!filters.length) return null;
+  const out = { type, filters };
+  if (type === 'count' || type === 'if' || type === 'weight' || type === 'crucible') {
+    const value = statGroupValue(group, type);
+    if (value) out.value = value;
+  }
+  return out;
 }
 
 function buildBody(payload, meta) {
@@ -110,21 +152,43 @@ function buildBody(payload, meta) {
   }
   const query = {
     status: { option: payload.status || 'securable' },
-    stats: [{ type: 'and', filters: [] }],
     filters: {}
   };
   if (String(payload.name || '').trim()) query.name = String(payload.name).trim();
   if (String(payload.type || '').trim()) query.type = String(payload.type).trim();
 
-  for (const stat of Array.isArray(payload.stats) ? payload.stats : []) {
-    const filter = statFilter(stat);
-    if (filter) query.stats[0].filters.push(filter);
+  // Prefer the structured GGG stat groups. Old saved searches and external
+  // callers that only send a flat `stats` list still become one AND group.
+  const stats = [];
+  const hasStatGroups = Array.isArray(payload.statGroups);
+  if (hasStatGroups) {
+    for (const group of payload.statGroups) {
+      const built = buildStatGroup(group);
+      if (built) stats.push(built);
+    }
+  } else {
+    const andFilters = [];
+    for (const stat of Array.isArray(payload.stats) ? payload.stats : []) {
+      const filter = statFilter(stat, 'and');
+      if (filter) andFilters.push(filter);
+    }
+    for (const stat of Array.isArray(payload.rawStats) ? payload.rawStats : []) {
+      const filter = statFilter(stat, 'and');
+      if (filter) andFilters.push(filter);
+    }
+    if (andFilters.length) stats.push({ type: 'and', filters: andFilters });
   }
-  for (const stat of Array.isArray(payload.rawStats) ? payload.rawStats : []) {
-    const filter = statFilter(stat);
-    if (filter) query.stats[0].filters.push(filter);
+  if (hasStatGroups && Array.isArray(payload.rawStats) && payload.rawStats.length) {
+    let andGroup = stats.find((group) => group.type === 'and');
+    if (!andGroup) {
+      andGroup = { type: 'and', filters: [] };
+      stats.unshift(andGroup);
+    }
+    for (const stat of payload.rawStats) {
+      const filter = statFilter(stat, 'and');
+      if (filter) andGroup.filters.push(filter);
+    }
   }
-  if (!query.stats[0].filters.length) delete query.stats;
 
   for (const [key, value] of Object.entries(payload.filters || {})) {
     const [groupId, fieldId] = key.split('|');
@@ -156,22 +220,33 @@ function buildBody(payload, meta) {
     ? payload.weightStats.filter((id) => typeof id === 'string' && id)
     : [];
   if (weightStats.length) {
-    query.stats = query.stats || [];
-    query.stats.unshift({
+    stats.unshift({
       type: 'weight',
       filters: weightStats.map((id) => ({ id, value: { weight: 1 } }))
     });
-  } else if (query.stats && !query.stats.length) {
-    delete query.stats;
   }
+  // GGG/PoB weighted searches sort by `statgroup.<index>`, and purchase links
+  // and public clients expect the weight group at index 0. Keep the UI order
+  // untouched; only move the first weight group to the front of the payload.
+  const weightIndex = stats.findIndex((group) => group.type === 'weight');
+  if (weightIndex > 0) {
+    const [weightGroup] = stats.splice(weightIndex, 1);
+    stats.unshift(weightGroup);
+  }
+  if (stats.length) query.stats = stats;
+  const hasWeightGroup = stats.some((group) => group.type === 'weight');
+  const explicitSort = Boolean(payload.sortKey);
   const body = { query, sort: { price: 'asc' } };
-  if (payload.sortKey) {
+  if (explicitSort) {
     body.sort = {
       [String(payload.sortKey)]: payload.sortDirection === 'asc' ? 'asc' : 'desc'
     };
   }
-  if (weightStats.length) {
-    body.sort = { 'statgroup.0': 'desc' };
+  if (hasWeightGroup) {
+    // Weighted-sum searches default to GGG's statgroup.0 sort. Explicit client
+    // sorts (e.g. price) are respected, except for the legacy weightStats path
+    // used by deep-sort probes.
+    if (!explicitSort || weightStats.length) body.sort = { 'statgroup.0': 'desc' };
     body.engine = 'new';
   }
   return body;

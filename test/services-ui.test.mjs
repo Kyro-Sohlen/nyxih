@@ -890,7 +890,8 @@ test('Unlinked users can browse; posting, requesting, presence and reporting ope
   assert.match(html, /identity-displayName/);
   assert.match(html, /identity-poeCharacter/);
   assert.match(html, /identity-level/);
-  assert.match(html, /identity-contactDiscord/);
+  // Services collects IGN only; Discord handles are no longer surfaced or collected.
+  assert.doesNotMatch(html, /identity-contactDiscord|Contact Discord|Discord handle/i);
   assert.match(html, /identity-contactIgn/);
   assert.match(html, /identity-region/);
   assert.match(html, /identity-showLevel/);
@@ -1799,7 +1800,9 @@ test('Identity modal requires Character and Level from Client.txt, auto-refreshe
   assert.deepEqual(plain(calls.at(-1)), ['update', {
     displayName: 'TypingName',
     poeCharacter: 'NewChar',
-    contactDiscord: 'me#1234',
+    // Legacy field kept for backend compatibility, always cleared: Discord is
+    // no longer collected in Services (IGN is the only public contact).
+    contactDiscord: '',
     contactIgn: 'MeChar',
     region: 'EU',
     showLevel: true,
@@ -2617,105 +2620,130 @@ function pngSize(relative) {
   return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
 }
 
-test('Companion topbar has 34px Discord and official Ko-fi buttons with a divider and red-hover close', () => {
+test('Companion rail carries Discord and official Ko-fi cup buttons with a divider and a close-only topbar with neutral hover', () => {
   const index = read('src/renderer/index.html');
   // Sprites: Discord mark stays; the generic heart is gone.
   assert.match(index, /<symbol id="i-discord" viewBox="0 0 24 24">/);
   assert.doesNotMatch(index, /id="i-heart"/);
-  assert.doesNotMatch(index, /id="btn-tip"/);
+  assert.doesNotMatch(index, /id="btn-tip"|id="btn-discord"|id="btn-kofi"|topbar-divider|topbar-community-btn/);
 
+  // The topbar carries ONLY the close control; community links live in the rail.
   const actionsMatch = index.match(/<div class="topbar-actions">([\s\S]*?)<\/div>/);
   assert.ok(actionsMatch, 'topbar actions block exists');
   const actions = actionsMatch[1];
-  const buttons = [...actions.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)];
-  const community = buttons.filter((match) => match[1].includes('data-open-url='));
-  assert.equal(community.length, 2, 'exactly two community buttons in the topbar');
-  const [discord, kofi] = community;
-  const close = buttons.find((match) => match[1].includes('id="btn-close-companion"'));
-  assert.ok(close, 'close button stays in the topbar');
+  const topbarButtons = [...actions.matchAll(/<button\b([^>]*)>/g)];
+  assert.equal(topbarButtons.length, 1, 'close is the only topbar action');
+  assert.match(topbarButtons[0][1], /id="btn-close-companion"/);
+  assert.match(topbarButtons[0][1], /class="btn btn-ghost window-close-inline"/);
+  assert.equal(actions.includes('data-open-url'), false, 'no community links in the topbar');
+  assert.equal(actions.includes('rail-'), false, 'rail buttons are not in the topbar');
 
-  // Discord: inline sprite at 22px, icon-only, before Ko-fi.
-  assert.match(discord[1], /id="btn-discord"/);
+  // Rail footer order: Settings -> hairline divider -> Discord -> Ko-fi.
+  const footMatch = index.match(/<div class="rail-foot">([\s\S]*?)<\/div>/);
+  assert.ok(footMatch, 'rail footer exists');
+  const foot = footMatch[1];
+  const buttons = [...foot.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)];
+  const community = buttons.filter((match) => match[1].includes('data-open-url='));
+  assert.equal(community.length, 2, 'exactly two community buttons in the rail');
+  const [discord, kofi] = community;
+  assert.ok(foot.indexOf('data-view="settings"') >= 0, 'Settings stays in the rail footer');
+  assert.ok(foot.indexOf('data-view="settings"') < foot.indexOf('class="rail-sep"'));
+  assert.ok(foot.indexOf('class="rail-sep"') < foot.indexOf('id="rail-discord"'));
+  assert.ok(foot.indexOf('id="rail-discord"') < foot.indexOf('id="rail-kofi"'));
+  assert.match(foot, /<span class="rail-sep" aria-hidden="true"><\/span>/);
+  assert.equal(buttons.at(-1)[0].includes('id="rail-kofi"'), true, 'Ko-fi is the last rail-footer button');
+
+  // Discord: inline sprite, icon-only, before Ko-fi.
+  assert.match(discord[1], /id="rail-discord"/);
   assert.match(discord[1], /type="button"/);
-  assert.match(discord[1], /class="btn btn-ghost topbar-icon-btn topbar-community-btn"/);
+  assert.match(discord[1], /class="rail-btn rail-social-btn"/);
   assert.match(discord[1], /data-open-url="https:\/\/discord\.gg\/CnsBF6vJnN"/);
   assert.match(discord[1], /title="Join the Nyxih Discord"/);
   assert.match(discord[1], /aria-label="Join the Nyxih Discord"/);
   assert.match(discord[2], /<svg\b[^>]*aria-hidden="true"[^>]*>[\s\S]*?<use href="#i-discord"/);
-  assert.equal(discord[2].replace(/<[^>]+>/g, '').trim(), '', 'Discord topbar button has no visible text');
+  assert.equal(discord[2].replace(/<[^>]+>/g, '').trim(), '', 'Discord rail button has no visible text');
 
-  // Ko-fi: official white-tile symbol PNG as the button face (no text, no sprite).
-  assert.match(kofi[1], /id="btn-kofi"/);
+  // Ko-fi: official transparent white cup PNG as the button face (no text, no sprite).
+  assert.match(kofi[1], /id="rail-kofi"/);
   assert.match(kofi[1], /type="button"/);
-  assert.match(kofi[1], /class="btn topbar-kofi-btn topbar-community-btn"/);
+  assert.match(kofi[1], /class="rail-btn rail-social-btn rail-kofi-btn"/);
   assert.match(kofi[1], /data-open-url="https:\/\/ko-fi\.com\/nyxih"/);
   assert.match(kofi[1], /title="Tip Nyxih on Ko-fi"/);
   assert.match(kofi[1], /aria-label="Tip Nyxih on Ko-fi"/);
-  assert.equal(kofi[2].replace(/<[^>]+>/g, '').trim(), '', 'Ko-fi topbar button has no visible text');
-  assert.match(kofi[2], /<img src="\.\/assets\/kofi-symbol\.png" alt="" draggable="false" decoding="sync" \/>/);
+  assert.equal(kofi[2].replace(/<[^>]+>/g, '').trim(), '', 'Ko-fi rail button has no visible text');
+  assert.match(kofi[2], /<img class="kofi-cup" src="\.\/assets\/kofi-cup-white\.png" alt="" draggable="false" decoding="sync" \/>/);
   assert.doesNotMatch(kofi[2], /<svg\b|#i-heart|#i-discord/);
 
-  // Order: Discord -> Ko-fi -> divider -> Close X.
-  assert.ok(actions.indexOf('id="btn-discord"') < actions.indexOf('id="btn-kofi"'));
-  assert.ok(actions.indexOf('id="btn-kofi"') < actions.indexOf('class="topbar-divider"'));
-  assert.ok(actions.indexOf('class="topbar-divider"') < actions.indexOf('id="btn-close-companion"'));
-  assert.match(actions, /<span class="topbar-divider" aria-hidden="true"><\/span>/);
-  assert.equal(buttons.at(-1)[0].includes('id="btn-close-companion"'), true, 'close button stays the last topbar action');
-  assert.match(close[1], /class="btn btn-ghost window-close-inline"/);
-  assert.equal(close[2].trim(), '✕');
-  assert.doesNotMatch(actions, /<a\b/);
+  assert.doesNotMatch(foot, /<a\b/);
   assert.doesNotMatch(index, /data-open-url="http:\/\/|data-open-url="javascript:/i);
-  assert.doesNotMatch(actions, /autofocus/);
-  // No visible label text in the topbar actions (titles/aria-labels only).
-  assert.doesNotMatch(actions.replace(/<button\b[^>]*>/g, ''), /Join the Nyxih Discord|Tip Nyxih on Ko-fi/);
+  assert.doesNotMatch(foot, /autofocus/);
+  // No visible label text in the rail community buttons (titles/aria-labels only).
+  assert.doesNotMatch(foot.replace(/<button\b[^>]*>/g, ''), /Join the Nyxih Discord|Tip Nyxih on Ko-fi/);
 
   // Official assets are present and referenced in the right places.
-  assert.deepEqual(pngSize('src/renderer/assets/kofi-symbol.png'), { width: 321, height: 258 });
+  assert.deepEqual(pngSize('src/renderer/assets/kofi-cup-white.png'), { width: 287, height: 224 });
   assert.deepEqual(pngSize('src/renderer/assets/kofi-banner-dark.png'), { width: 980, height: 198 });
-  assert.equal((index.match(/kofi-symbol\.png/g) || []).length, 1, 'topbar is the only kofi-symbol.png user');
+  assert.equal((index.match(/kofi-cup-white\.png/g) || []).length, 1, 'rail is the only kofi-cup-white.png user');
+  assert.equal(index.includes('kofi-symbol.png'), false, 'the old white-tile symbol is gone from the shell');
   assert.equal((index.match(/kofi-banner-dark\.png/g) || []).length, 0);
 
-  // CSS: 34px actions, 22px Discord icon, 6px Discord<->Ko-fi, 1px divider + 12px total gap, red X hover, topbar clearance.
-  // components.css loads AFTER base.css with .btn / .btn .icon / .btn:hover rules,
-  // so every topbar rule that must beat them is scoped under `.topbar`.
+  // CSS: 36px rail buttons, 22px icons, hairline divider, close-only topbar,
+  // neutral (not red) close hover. components.css loads after base.css, so the
+  // topbar close rules stay scoped under `.topbar`.
   const baseCss = read('src/renderer/styles/base.css');
   assert.ok(index.indexOf('./styles/base.css') < index.indexOf('./styles/components.css'), 'components.css loads after base.css');
-  assert.doesNotMatch(
-    baseCss,
-    /^(?:\.topbar-community-btn|\.topbar-icon-btn|\.topbar-kofi-btn|\.topbar-divider|\.window-close-inline)\b/m,
-    'topbar size/icon/hover rules must be scoped under .topbar (components.css .btn rules load later)'
-  );
-  assert.match(baseCss, /\.topbar-actions,\s*\n\.topbar-actions \.btn \{\s*\n\s*-webkit-app-region: no-drag;/);
   const topbarRule = baseCss.match(/\.topbar \{[\s\S]*?\n\}/)[0];
   const paddingRight = Number((topbarRule.match(/padding:\s*\d+px\s+(\d+)px\s+\d+px\s+\d+px/) || [])[1]);
-  const actionsWidth = 34 + 6 + 34 + 6 + 1 + 5 + 34; // Discord + gap + Ko-fi + gap + divider + gap + Close = 120
-  assert.ok(paddingRight >= actionsWidth + 8 + 8, `topbar padding-right ${paddingRight}px must clear the 120px action group + inset`);
-  assert.equal(paddingRight, 140);
-  assert.match(baseCss, /\.topbar-actions \{[\s\S]*?position: absolute;[\s\S]*?display: flex;[\s\S]*?gap: 0;/);
-  assert.match(baseCss, /\.topbar \.topbar-community-btn \{[\s\S]*?width: 34px;[\s\S]*?min-width: 34px;[\s\S]*?height: 34px;/);
-  assert.match(baseCss, /\.topbar \.topbar-community-btn \+ \.topbar-community-btn \{[\s\S]*?margin-left: 6px;/);
-  assert.match(baseCss, /\.topbar \.topbar-icon-btn \{[\s\S]*?width: 34px;[\s\S]*?min-width: 34px;[\s\S]*?height: 34px;/);
-  assert.match(baseCss, /\.topbar \.topbar-icon-btn \.icon \{[\s\S]*?width: 22px;[\s\S]*?height: 22px;/);
-  assert.match(baseCss, /\.topbar \.topbar-icon-btn:hover \{[\s\S]*?border-color: var\(--brass-line\);[\s\S]*?background: var\(--brass-soft\);[\s\S]*?color: var\(--brass-bright\);/);
-  assert.match(baseCss, /\.topbar \.topbar-kofi-btn \{[\s\S]*?width: 34px;[\s\S]*?height: 34px;[\s\S]*?background: #fff;[\s\S]*?border-radius: 9px;/);
-  assert.match(baseCss, /\.topbar \.topbar-kofi-btn img \{[\s\S]*?width: 100%;[\s\S]*?height: 100%;[\s\S]*?object-fit: contain;/);
-  assert.match(baseCss, /\.topbar \.topbar-kofi-btn:hover \{[\s\S]*?border-color: var\(--brass-bright\);[\s\S]*?box-shadow: 0 0 0 2px rgba\(183, 154, 104, 0\.35\)/);
-  assert.match(baseCss, /\.topbar \.topbar-kofi-btn:hover img \{[\s\S]*?filter: brightness\(1\.06\);/);
-  const dividerRule = baseCss.match(/\.topbar \.topbar-divider \{[\s\S]*?\n\}/)[0];
-  assert.match(dividerRule, /width: 1px;/);
-  const dividerMargin = dividerRule.match(/margin:\s*0\s+(\d+)px\s+0\s+(\d+)px;/);
-  assert.ok(dividerMargin, 'divider margin defines the gap around the 1px rule');
-  assert.equal(Number(dividerMargin[1]) + 1 + Number(dividerMargin[2]), 12, 'Ko-fi -> divider -> Close total gap is 12px');
-  assert.match(baseCss, /\.topbar \.window-close-inline \{[\s\S]*?width: 34px;[\s\S]*?height: 34px;[\s\S]*?font-size: 18px;/);
-  assert.match(baseCss, /\.topbar \.window-close-inline:hover \{[\s\S]*?border-color: rgba\(217, 112, 112, 0\.5\);[\s\S]*?background: rgba\(217, 112, 112, 0\.12\);[\s\S]*?color: #f0a79b;/);
-  assert.doesNotMatch(baseCss, /topbar-tip-btn/);
+  assert.equal(paddingRight, 52, 'close-only topbar clears only the 34px close button + inset');
+  for (const snippet of [
+    '.rail-foot {',
+    'margin-top: auto;',
+    'align-items: center;',
+    '.rail-sep {',
+    'width: 20px;',
+    'height: 1px;',
+    'margin: 4px 0;',
+    'background: var(--stroke-strong);',
+    '.rail-social-btn .icon {',
+    'width: 22px;',
+    'height: 22px;',
+    '.rail-kofi-btn img {',
+    'display: block;',
+    'height: 22px;',
+    'width: auto;',
+    'object-fit: contain;',
+    '.topbar-actions,',
+    '-webkit-app-region: no-drag;',
+    '.topbar .window-close-inline {',
+    'display: grid;',
+    'place-items: center;',
+    'width: 34px;',
+    'min-width: 34px;',
+    'height: 34px;',
+    'font-size: 18px;',
+    '.topbar .window-close-inline:hover {',
+    'border-color: var(--stroke-strong);',
+    'background: rgba(255, 255, 255, 0.075);',
+    'color: var(--text);',
+    '@media (max-height: 560px)'
+  ]) {
+    assert.ok(baseCss.includes(snippet), `rail/topbar CSS must include ${snippet}`);
+  }
+  // Neutral close hover: the old red/rose hover is gone, and dead 0.108.3
+  // topbar-community rules no longer shadow the rail layout.
+  assert.equal(/rgba\(217, 112, 112|#f0a79b/.test(baseCss), false, 'the red close hover is gone');
+  const closeHover = baseCss.match(/\.topbar \.window-close-inline:hover \{[\s\S]*?\n\}/)[0];
+  assert.equal(/--danger|#d97070|rgba\(217|#f0a79b/i.test(closeHover), false, 'close hover is neutral, not red');
+  for (const dead of ['.topbar-community-btn', '.topbar-icon-btn', '.topbar-kofi-btn', '.topbar-divider', '.topbar-tip-btn']) {
+    assert.equal(baseCss.includes(dead), false, `dead SLIM topbar CSS ${dead} is removed`);
+  }
 
   // app.js: one delegated handler; no auto-open at startup.
   const app = read('src/renderer/js/app.js');
   assert.match(app, /document\.addEventListener\('click', \(event\) => \{[\s\S]*?closest\('\[data-open-url\]'\)[\s\S]*?event\.preventDefault\(\);[\s\S]*?openExternal\(trigger\.dataset\.openUrl\);/);
-  assert.equal((app.match(/closest\('\[data-open-url\]'\)/g) || []).length, 1, 'one delegated handler covers topbar + Services menu');
+  assert.equal((app.match(/closest\('\[data-open-url\]'\)/g) || []).length, 1, 'one delegated handler covers rail + Services menu');
   const boot = app.slice(app.indexOf('async function boot()'));
-  assert.doesNotMatch(boot, /openExternal|data-open-url|btn-discord|btn-kofi|\.click\(\)/, 'community links never open automatically at startup');
+  assert.doesNotMatch(boot, /openExternal|data-open-url|rail-discord|rail-kofi|\.click\(\)/, 'community links never open automatically at startup');
   assert.doesNotMatch(app, /data-open-url[^\n]*\.click\(|\.click\(\)[^\n]*data-open-url/);
 });
 
@@ -2874,7 +2902,7 @@ test('Services stays slim: quiet Discord-only footer, zero links in the Services
   svc.closeModal();
   assert.deepEqual(opened, [], 'opening Services modals never opens a URL');
 
-  // --- Renderer-wide placement: Ko-fi only in topbar + About; Discord only in topbar + Services help line ---
+  // --- Renderer-wide placement: Ko-fi only in the rail (index.html) + About; Discord only in the rail (index.html) + About + Services help line ---
   const rendererFiles = [
     'index.html', 'services.html', 'js/app.js', 'js/incoming-request.js',
     'js/views/settings.js', 'js/views/services.js', 'js/services-window.js',

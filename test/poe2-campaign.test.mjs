@@ -73,13 +73,19 @@ test('1.0 area-name corrections are present', () => {
 });
 
 test('PoE2 campaign metadata records the verified Act 4-6 research and 1.0.0b', () => {
-  assert.equal(campaign.dataVersion, '1.0-guide-nyxih-4');
-  assert.equal(campaign.updated, '2026-12-14');
+  assert.equal(campaign.dataVersion, '1.0-guide-nyxih-5');
+  assert.equal(campaign.updated, '2026-12-16');
   assert.match(campaign.notes, /POE2-ACT4-5-RESEARCH\.md/);
   assert.match(campaign.notes, /1\.0\.0b/);
+  assert.match(campaign.notes, /GUIDE-RESEARCH-2026-12-16\.md/);
+  assert.match(campaign.notes, /24 total/);
   assert.match(campaign.provenance.acts4To6Research, /POE2-ACT4-5-RESEARCH\.md/);
   assert.match(campaign.provenance.patch1_0_0b, /1\.0\.0b/);
   assert.match(campaign.provenance.patch1_0_0b, /no area, waypoint or route changes/i);
+  assert.match(campaign.provenance.patch1_0_0bHotfixes, /Hotfixes 1-3/);
+  assert.match(campaign.provenance.postLaunch2026_12_16, /Cannon-Fire/);
+  assert.match(campaign.provenance.postLaunch2026_12_16, /no area, waypoint or campaign-reward changes/i);
+  assert.match(campaign.provenance.guideResearch2026_12_16, /GUIDE-RESEARCH-2026-12-16\.md/);
 });
 
 test('Act 4 gating, rewards and optional islands follow the verified 1.0 route', () => {
@@ -105,6 +111,12 @@ test('Act 4 gating, rewards and optional islands follow the verified 1.0 route',
   assert.match(guideText(isle), /Sulphite Potion \(\+10% Lightning Resistance\)/);
   assert.match(guideText(isle), /Blank Greater Rune/);
   assert.match(guideText(isle), /Level 12 Uncut Skill Gem/);
+
+  const sharkFin = zone('act4', 'Whakapanu Island').guide.find((step) => /Shark Fin/.test(step.title));
+  assert.ok(sharkFin, 'Shark Fin turn-in step exists');
+  assert.match(sharkFin.direction, /Kaom's Lesson: \+30% Armour, Evasion and Energy Shield/);
+  assert.match(sharkFin.direction, /Rakiata's Lesson: 15% of Armour also applies to Elemental Damage, Deflection equal to 12% of Evasion, 12% faster ES recharge/);
+  assert.match(guideText(zone('act4', 'Ngakanu')), /Kaom's Lesson gives \+30% Armour, Evasion and Energy Shield/);
 
   const journey = zone('act4', "Journey's End");
   assert.match(guideText(journey), /Mist-shrouded Tome \(2 Weapon Set points\)/);
@@ -245,6 +257,11 @@ test('Act 5 has a complete guide, correct branch order and verified rewards', ()
   assert.match(guideText(square), /Tiberius/);
   assert.match(guideText(square), /1\.0\.0b/);
   assert.match(square.guide.find((step) => /Lumerius/.test(step.title)).bossTip, /supporting-fire/);
+  const lumeriusTip = square.guide.find((step) => /Lumerius/.test(step.title)).bossTip;
+  assert.match(lumeriusTip, /Scorching Blast burn/);
+  assert.match(lumeriusTip, /Cannon-Fire telegraph/);
+  assert.match(lumeriusTip, /2026-12-16/);
+  assert.match(lumeriusTip, /−20% chaos resistance/);
 
   assert.match(guideText(zone('act5', 'Fallen Estates')), /1\.0\.0b/);
 
@@ -301,5 +318,61 @@ test('Act 6 puts The Beast in the Nexus and the first Waystone in The Ziggurat R
   assert.ok(
     expanse.guide.every((step) => !/first Waystone|\+4 passive points/i.test(step.rewardText || '')),
     'Corrupted Expanse does not claim aggregate rewards'
+  );
+});
+
+test('Act 1-3 permanent rewards, charm choices and Weapon Set points match the 1.0 client and current quest pages', () => {
+  const a1 = act('act1');
+  const crowbell = a1.zones.find((entry) => entry.name === 'Hunting Grounds').guide.find((step) => /Crowbell/.test(step.title));
+  assert.equal(crowbell.rewardText, '2 Weapon Set points');
+  const lute = a1.zones.find((entry) => entry.name === 'Ogham Farmlands').guide.find((step) => /Lost Lute/.test(step.title));
+  assert.equal(lute.rewardText, '2 Weapon Set points');
+  const freythorn = a1.zones.find((entry) => entry.name === 'Freythorn').guide;
+  assert.match(
+    freythorn.find((step) => /King in the Mists/.test(step.title)).rewardText,
+    /Gembloom Skull: \+30 Spirit · Uncut Spirit Gem \(level 4\)/
+  );
+  const finn = freythorn.find((step) => /Finn/.test(step.title));
+  assert.ok(finn, 'Finn reward step exists');
+  assert.match(finn.direction, /Vagrant's Brew \(\+10 maximum Life\)/);
+  assert.match(finn.rewardText, /Vagrant's Brew \(\+10 max Life\) · Ruby\/Sapphire\/Topaz Charm/);
+  const candlemass = a1.zones.find((entry) => entry.name === 'Ogham Manor').guide.find((step) => /Candlemass/.test(step.title));
+  assert.equal(candlemass.rewardText, "Candlemass' Essence: +20 maximum Life");
+
+  const a2 = act('act2');
+  const kabala = a2.zones.find((entry) => entry.name === 'Keth').guide.find((step) => /Kabala/.test(step.title));
+  assert.equal(kabala.rewardText, '2 Weapon Set points');
+  const dekhara = a2.zones.find((entry) => entry.name === 'Deshar').guide.find((step) => /Fallen Dekhara/.test(step.title));
+  assert.equal(dekhara.rewardText, '2 Weapon Set points');
+  const ancientVows = a2.zones.find((entry) => entry.name === 'Valley of the Titans').guide.find((step) => /Ancient Vows/.test(step.title));
+  assert.ok(ancientVows, 'Ancient Vows altar step exists');
+  assert.match(ancientVows.direction, /Kabala Clan Relic and Sun Clan Relic/);
+  assert.match(ancientVows.rewardText, /\+1 Charm Slot · choice of \+30% Charm Charges gained or \+30% Charm Effect Duration/);
+  assert.ok(
+    a2.zones.every((entry) => entry.guide.every((step) => step.rewardText !== '+1 charm slot')),
+    'stale +1 charm slot reward is gone'
+  );
+
+  const a3 = act('act3');
+  const silverfist = a3.zones.find((entry) => entry.name === 'Jungle Ruins').guide.find((step) => /Silverfist/.test(step.title));
+  assert.equal(silverfist.rewardText, '2 Weapon Set points');
+  const utzaal = a3.zones.find((entry) => entry.name === 'Utzaal').guide.find((step) => /Sacrificial Heart/.test(step.title));
+  assert.match(utzaal.direction, /Vaal Goliaths in Utzaal or Aggorat/);
+  assert.equal(utzaal.rewardText, '2 Weapon Set points (at the Aggorat altar)');
+  const aggorat = a3.zones.find((entry) => entry.name === 'Aggorat').guide.find((step) => /Sacrificial Heart/.test(step.title));
+  assert.match(aggorat.title, /Blood Sacrifice altar/);
+  assert.match(aggorat.direction, /Sacrificial Dagger/);
+  assert.equal(aggorat.rewardText, '2 Weapon Set points');
+  const venom = a3.zones.find((entry) => entry.name === 'The Venom Crypts').guide.find((step) => /Corpse-snake Venom/.test(step.title));
+  assert.equal(venom.rewardText, 'Pick one: +25% Stun Threshold · +30% Elemental Ailment Threshold · +25% Mana Regeneration Rate');
+  assert.doesNotMatch(venom.rewardText, /30% Mana Regeneration Rate/);
+  assert.match(venom.direction, /Servi in the Ziggurat Encampment/);
+  const ignagduk = a3.zones.find((entry) => entry.name === 'The Azak Bog').guide.find((step) => /Ignagduk/.test(step.title));
+  assert.match(ignagduk.rewardText, /Charm choice/);
+  assert.match(ignagduk.direction, /Thawing, Staunching, Antidote, Dousing or Grounding Charm/);
+
+  assert.ok(
+    campaign.acts.every((entry) => entry.zones.every((zoneEntry) => zoneEntry.guide.every((step) => step.rewardText !== '2 passive points'))),
+    'ambiguous 2 passive points reward text is gone'
   );
 });

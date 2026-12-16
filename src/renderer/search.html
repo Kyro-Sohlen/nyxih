@@ -66,25 +66,24 @@
         <section class="stats-pane">
           <div class="stats-head">
             <span class="eyebrow">Stat Filters</span>
-            <button class="btn small" id="add-stat-group" type="button" disabled>+ Add Stat Group</button>
           </div>
           <div class="stat-search">
-            <input id="stat-query" placeholder="Search stats, e.g. maximum Life" autocomplete="off" />
-            <div class="stat-suggestions" id="stat-suggestions" hidden></div>
+            <div class="stat-search-field">
+              <span class="stat-search-plus" aria-hidden="true">+</span>
+              <input id="stat-query" placeholder="Search stats, e.g. maximum Life" autocomplete="off" />
+              <div class="stat-suggestions" id="stat-suggestions" hidden></div>
+            </div>
+          </div>
+          <div class="stat-group-add-row">
+            <button class="btn small stat-group-add-top" id="add-stat-group" type="button" title="Add a stat group" disabled>
+              <span>+ Add Stat Group</span><span class="stat-group-caret" aria-hidden="true">▾</span>
+            </button>
           </div>
           <div class="selected-stats" id="selected-stats"></div>
           <div class="results-head">
             <span class="eyebrow">Listings</span>
             <span class="chip" id="results-count">No search yet</span>
             <button class="btn small" id="clear-ignored" type="button" hidden>Ignored: 0</button>
-            <div class="results-actions">
-              <button class="btn small" id="toggle-filters" type="button" title="Hide the top stat filters (side filters stay visible)">Hide filters</button>
-              <button class="btn small" id="save-search" type="button" title="Save this search">Save search</button>
-              <button class="btn small" id="open-trade" type="button" disabled>Open on site</button>
-              <button class="btn small live-toggle" id="toggle-live" type="button" title="Watch this search for new listings" aria-pressed="false" disabled>Live</button>
-              <button class="btn small primary" id="run-search" type="button">Search</button>
-              <button class="btn small" id="clear-filters" type="button">Clear</button>
-            </div>
           </div>
           <div class="search-activity" id="search-activity" role="status" aria-live="polite" hidden>
             <span class="search-activity-spinner" aria-hidden="true"></span>
@@ -107,6 +106,20 @@
           <div class="results" id="results">
             <p class="muted small">Choose filters and press Search.</p>
           </div>
+          <footer class="trade-footer">
+            <div class="results-actions">
+              <button class="btn small live-toggle" id="toggle-live" type="button" title="Watch this search for new listings" aria-pressed="false" disabled>Live</button>
+              <button class="btn small primary" id="run-search" type="button">Search</button>
+              <button class="btn small" id="clear-filters" type="button">Clear</button>
+              <button class="btn small" id="toggle-filters" type="button" title="Hide the top stat filters (side filters stay visible)">Hide filters</button>
+              <span class="results-actions-sep" aria-hidden="true"></span>
+              <button class="btn small" id="save-search" type="button" title="Save this search">Save search</button>
+            </div>
+            <button class="btn small open-trade-btn" id="open-trade" type="button" disabled title="Run a search first">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6" /><path d="M20 4 11 13" /><path d="M18 14v5H5V6h5" /></svg>
+              <span>Open on site</span>
+            </button>
+          </footer>
         </section>
       </main>
     </div>
@@ -170,9 +183,11 @@
         <p class="muted small" style="margin:10px 14px 14px">Renaming a category updates all its saved searches. Deleting it moves those searches to Uncategorized.</p>
       </div>
     </div>
+    <div class="stat-group-menu" id="stat-group-menu" role="menu" hidden></div>
   <script src="./js/search-sort.js"></script>
   <script src="./js/search-card.js"></script>
   <script src="./js/search-activity.js"></script>
+  <script src="./js/search-import.js"></script>
   <script src="./js/search.js"></script>
   </body>
 </html>

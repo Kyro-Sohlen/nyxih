@@ -985,7 +985,7 @@ async function manualUse() {
     ctx.manual.error = '';
     ctx.mode = 'stats';
     ctx.savedStats = null;
-    ctx.enabledIds = result.filters.filter((filter) => filter.enabled).map((filter) => filter.id);
+    ctx.enabledIds = result.filters.filter((filter) => filter.enabled).map((filter) => filter.key || filter.id);
     ctx.mins = {};
     ctx.maxs = {};
     ctx.parts = {};
@@ -1217,11 +1217,11 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
     ctx.dirty = false;
     if (result.ok) ctx.listingLimit = result.listingLimit || ctx.listingLimit || 10;
     if (result.ok && !result.needsUnique && Array.isArray(result.filters)) {
-      ctx.enabledIds = result.filters.filter((filter) => filter.enabled).map((filter) => filter.id);
+      ctx.enabledIds = result.filters.filter((filter) => filter.enabled).map((filter) => filter.key || filter.id);
       if (ctx.mode === 'base') {
         const fractured = result.filters
           .filter((filter) => filter.fractured || /fractured/i.test(`${filter.label || ''} ${filter.display || ''}`))
-          .map((filter) => filter.id);
+          .map((filter) => filter.key || filter.id);
         ctx.enabledIds = [...new Set([...ctx.enabledIds, ...fractured])];
       }
       if (result.item && result.item.rarity === 'unique') {
@@ -1234,12 +1234,12 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
             const values = filter.parts.map((part) =>
               Number.isFinite(part.value) ? part.value : part.min
             );
-            nextParts[filter.id] = values;
-            nextMins[filter.id] = Math.round((values.reduce((sum, value) => sum + value, 0) / values.length) * 100) / 100;
+            nextParts[filter.key || filter.id] = values;
+            nextMins[filter.key || filter.id] = Math.round((values.reduce((sum, value) => sum + value, 0) / values.length) * 100) / 100;
             continue;
           }
-          if (filter.bounds && Number.isFinite(filter.min) && !Number.isFinite(ctx.mins[filter.id])) {
-            nextMins[filter.id] = filter.min;
+          if (filter.bounds && Number.isFinite(filter.min) && !Number.isFinite(ctx.mins[filter.key || filter.id])) {
+            nextMins[filter.key || filter.id] = filter.min;
           }
         }
         ctx.mins = nextMins;
@@ -1307,7 +1307,9 @@ function loadMore() {
 }
 
 function toggleFilter(id) {
-  const enabled = new Set(ctx.enabledIds || []);
+  // A rate-limited preview leaves ctx.enabledIds undefined; start from the
+  // rows the preview actually rendered as enabled instead of an empty set.
+  const enabled = enabledFilterIds();
   if (enabled.has(id)) enabled.delete(id);
   else enabled.add(id);
   ctx.enabledIds = [...enabled];
@@ -1322,7 +1324,7 @@ function toggleSocketFilter() {
 function enabledFilterIds() {
   if (Array.isArray(ctx.enabledIds)) return new Set(ctx.enabledIds);
   return new Set(
-    (ctx.trade?.filters || []).filter((filter) => filter.enabled).map((filter) => filter.id)
+    (ctx.trade?.filters || []).filter((filter) => filter.enabled).map((filter) => filter.key || filter.id)
   );
 }
 
@@ -1373,7 +1375,7 @@ function toggleSkillFilter() {
 }
 
 function isExactPriceFilter(id) {
-  return Boolean((ctx.trade?.filters || []).find((filter) => filter.id === id)?.exact);
+  return Boolean((ctx.trade?.filters || []).find((filter) => (filter.key || filter.id) === id)?.exact);
 }
 
 function setMin(id, value) {
@@ -1424,7 +1426,7 @@ function switchToBase() {
   ctx.mode = 'base';
   const isFractured = (filter) =>
     filter.fractured === true || /fractured/i.test(`${filter.label || ''} ${filter.display || ''}`);
-  ctx.enabledIds = filters.filter(isFractured).map((filter) => filter.id);
+  ctx.enabledIds = filters.filter(isFractured).map((filter) => filter.key || filter.id);
   const existingIlvl = ctx.mins && ctx.mins['misc.ilvl'];
   const itemLevel = ctx.trade && ctx.trade.item && ctx.trade.item.itemLevel;
   const ilvl = Number.isFinite(existingIlvl)
@@ -1489,12 +1491,20 @@ document.getElementById('btn-open-trade-app').addEventListener('click', async ()
   if (!ctx.trade || !ctx.trade.ok) return;
   const item = ctx.trade.item || {};
   const label = [item.name, item.baseType || item.typeLine].filter(Boolean).join(' ') || 'Price check';
+  // Keep the popup's stat labels so imported Trade Search rows read exactly like
+  // the rows the user ticked here (meta names are the fallback).
+  const statLabels = Object.fromEntries(
+    (ctx.trade.filters || [])
+      .filter((filter) => filter && typeof filter.id === 'string' && filter.id)
+      .map((filter) => [filter.id, filter.display || filter.text || filter.id])
+  );
   try {
     const result = await window.nyxih.openInTrade({
       kind: 'item',
       queryBody: ctx.trade.queryBody || null,
       league: ctx.trade.league || ctx.league,
-      label
+      label,
+      statLabels
     });
     if (!result?.ok) toast(result?.message || 'Could not open in Trade Search.', 'error');
   } catch (error) {

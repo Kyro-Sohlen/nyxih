@@ -22,6 +22,17 @@ not treated as evidence for the baseline failures.
 > are excluded from ordinary equipment recognition. The 1.0.0b client data
 > re-export remains pending; see [POE2-DATA-REFRESH-2026-12-14.md](POE2-DATA-REFRESH-2026-12-14.md).
 
+> **2026-12-16 data addendum.** The build/refresh defects in §4.5 were
+> re-checked and the remaining ones fixed: the client export is now **1.0.0b**
+> (build 27404403), the trade cache is the **16 Dec 14:43 UTC** snapshot (9,429
+> stat rows), `INCOMPLETE` placeholders and PoE 1 Cluster Jewel rows are no
+> longer imported, unique ranges are sign-correct, and the audit/compare scripts
+> gate these cases. Current counts: **5,062** bases, **12,988** modifiers,
+> **2,476** gems, **830** unique rows, **67/67** expected, **56** with local mods.
+> See [POE2-DATA-AUDIT-2026-12-16.md](POE2-DATA-AUDIT-2026-12-16.md). The
+> §4.5 table and the "source limitations" bullets above describe the 0.98.5
+> baseline/history, not the current build.
+
 ---
 
 ## Executive summary

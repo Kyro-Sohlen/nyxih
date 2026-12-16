@@ -1,8 +1,60 @@
 # Nyxih — Features
 
-**Status:** current as of 0.108.3 (2026-12-16)
+**Status:** current as of 0.108.4 (2026-12-17)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
+
+---
+
+## 0.108.4 highlights (2026-12-17)
+
+- **Themes & rail community links:** six dark themes — blue, brass, wraeclast,
+  amethyst, graphite, custom colour — applied live to every window (Companion,
+  Trade Search, Services, Compare, Note, Regex builder/palette, timer, tasks,
+  Market, popups); ivory/light retired. Discord + official Ko-fi cup moved to
+  the **rail footer** below Settings; topbar is close-only with a neutral hover
+  (no red). Services contact is IGN-only; legacy empty `contactDiscord` is
+  still accepted by the backend.
+- **Trade Search:** AND / NOT / IF / COUNT / WEIGHTED SUM stat groups (plus
+  PoE1 Crucible and Mercenary domains), stat picker and weighted values; Price
+  Check **Open in Trade** imports the query into the visible editor; GGG-style
+  card redesign (art left, tooltip middle, trade panel right; hover
+  tier/range/name; rarity gradients; small caps; natural art sizing; long
+  currency wrapping); option stats use full `|N` ids.
+- **Regex:** categories with a hidden manifest, Companion category manager
+  (add/rename/two-click delete; regexes move to Uncategorized), Builder
+  "Save to category", two-pane mini palette with remembered category and
+  independent scrolling, and theme-aware custom dropdown menus (Companion
+  category, Builder category, PoE1 socket-links) with keyboard/scroll/viewport
+  handling.
+- **Price Check:** PoE2 same-stat explicit mods combine into one summed
+  pseudo-style row/query filter (e.g. 67% + hybrid 18% inc phys = 85%); unique
+  row keys prevent duplicate-stat input bleed; useful T1–T7 stats default-tick;
+  every extra skill-level stat is always ticked and searched exactly; flat
+  accuracy only defaults at 150+; mana/stun/attributes/low accuracy stay off;
+  rare jewellery stops pinning exact base by default; option-stat layouts
+  (Prism of Belief) are not collapsed; advanced headers without an Item Level
+  line keep their mods; rate-limited preview toggles no longer clear defaults.
+- **Guide + PoE2 data:** 24 Weapon Set point ledger with Act 2 sources, Weapon
+  Set mechanics, Finn/Vagrant's Brew + charm, Candlemass, Sacrificial Heart and
+  Venom Crypts corrections, Ancient Vows, Kaom's/Rakiata's stats, Embrace the
+  Night and Lumerius notes; DB rebuilt from 1.0.0b (build 27404403) + 16 Dec
+  trade cache, removing 29 INCOMPLETE placeholders and 177 PoE1 Cluster mods,
+  fixing 38 inverted ranges, with stronger audits. Open gaps:
+  [POE2-DATA-AUDIT-2026-12-16.md](POE2-DATA-AUDIT-2026-12-16.md).
+- **Services backend private:** Worker/D1 source, migrations, deployment
+  runbook and online smoke moved to the private `Kyro-Sohlen/nyxih-services`
+  repo; public client/contract unchanged. Old public commits still contain the
+  pre-split backend. See [SERVICES-ARCHITECTURE.md](SERVICES-ARCHITECTURE.md).
+
+Screenshots: [rail footer + close-only topbar](../Documentation/media/companion-topbar.png) ·
+[Amethyst theme](../Documentation/media/theme-amethyst.png) ·
+[custom colour](../Documentation/media/theme-custom.png) ·
+[Compare theme](../Documentation/media/compare-amethyst.png) ·
+[Trade Search cards](../Documentation/media/search-card.png) ·
+[card layout mix / long currency names](../Documentation/media/search-card-mix.png) ·
+[Regex categories](../Documentation/media/regex-categories.png) ·
+[hybrid Price Check defaults](../Documentation/media/price-hybrid.png).
 
 ---
 
@@ -72,10 +124,23 @@
 
 - Full Path of Exile 1 & 2 market search in its own window, opened from the
   tray or **Open in Trade** / a price-check query.
+- **Stat groups (0.108.4):** build **AND / NOT / IF / COUNT / WEIGHTED SUM**
+  groups (plus PoE1 Crucible and Mercenary domain groups), add/remove groups
+  and stats, set COUNT/IF thresholds or per-stat weights, and save/load them
+  with a search. Weighted searches sort by `statgroup.0`; legacy flat stats
+  still load as one AND group. Option stats use the full `|N` stat id.
+- **Imported Price Check query (0.108.4):** **Open in Trade** fills the visible
+  Trade Search editor — top filters, selected stats, AND/NOT/IF/COUNT/WEIGHTED
+  groups and weights, option ids, status and labels — instead of running an
+  invisible query behind an empty sidebar.
 - Path of Exile-style listing cards: natural-size item art with rune sockets,
   title/base, properties, item level/requirements, tiered mods with hover
   ranges and names, granted skills, buyout, price/fee/seller/listed age, and
   travel / whisper / ignore actions.
+- **GGG-style card redesign (0.108.4):** icon/frame left, item tooltip middle
+  (tier column, hover range column, hover mod-name column), trade panel right;
+  per-class art sizing, rarity gradients, small-caps typography, clean wrapping
+  for long currency names, compact responsive breakpoints and the active theme.
 - Instant Buyout default, saved searches, stat filters, server-side sorting,
   hide filters, open on site and load more. **Working feedback:** Search,
   Price Check imports, server sorting, Load more and initial filter loading
@@ -132,6 +197,20 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - Automatically picks the current challenge league; remembers a league per game.
 - Parses rare/magic/normal/unique items, maps, gems, currency, fragments, runes, soul cores, essences, omens and similar tradeable items.
 - Auto-selects useful stat filters, respects tiers and roll ranges, and lets every row be toggled or edited.
+- **Hybrid stats + default ticks (0.108.4):** PoE2 explicit mods that resolve
+  to the same stat id are summed into one pseudo-style row and one summed trade
+  filter (pure + hybrid increased Physical Damage = 85%, searched as one
+  filter the trade site sums itself); hybrid accuracy stays separate. Each
+  row has a unique key so duplicate stat ids cannot overwrite each other's
+  input. Defaults tick useful **T1–T7** stats, always tick extra skill-level
+  stats at their **exact** level, tick flat accuracy only at **150+**, and
+  leave mana, stun, attributes and low accuracy off; pseudo totals inherit
+  worth from their T1–T7 contributors. A lone 67% inc-phys roll stays a normal
+  explicit row; PoE1 uses its real total-inc-phys pseudo. Rate-limited preview
+  toggles preserve the other defaults. Rare jewellery no longer pins exact
+  base unless requested; option-stat layouts such as Prism of Belief are not
+  collapsed to one option; advanced headers without an Item Level line keep
+  their mods.
 - **Pseudo total Elemental Resistance** is checked by default for any elemental
   resistance roll (including a single implicit); chaos stays separate.
 - **Exact base only** checkbox and a grey, clickable base implicit row pin or
@@ -139,8 +218,9 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - **Exact +level rolls:** any modifier that grants `+# to Level of …`, socketed
   gem levels, granted/triggered/support skill levels is searched at its exact
   printed value (`+3` searches exactly `+3`, never lowered to `+2`). The min/max
-  fields are read-only for those rows, and widening, unique fallbacks and
-  overrides keep them exact ([details](level-roll-exactness.md)).
+  fields are read-only for those rows, the rows are always ticked by default,
+  and widening, unique fallbacks and overrides keep them exact
+  ([details](level-roll-exactness.md)).
 - **One-click Search + faster first price (0.103.5):** editing a min/max value
   no longer replaces the Search button under the mouse — the first click runs
   the search. Filter toggles (sockets, ilvl, exact base, links, granted skill,
@@ -223,11 +303,12 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
     blank display name; 0.108.0 clients that send a character still work.
   - Window, menu, focus and hotkey behaviour is **unchanged from 0.108.0**;
     the non-activating-window experiment is not part of this release.
-  - Cloudflare setup, auth/limits and open-vs-closed backend notes:
+  - Backend architecture and the private-repo split:
     [SERVICES-ARCHITECTURE.md](SERVICES-ARCHITECTURE.md).
 - **Services is online (0.108.0):**
-  - Cloudflare Worker + D1 deployed at **https://services.nyxih.com**
-    (fallback `nyxih-services.kyro-sohlen.workers.dev`); services 0.1.1 with
+  - Backend live at **https://services.nyxih.com**
+    (fallback `nyxih-services.kyro-sohlen.workers.dev`); backend source and
+    deployment ops are private (`Kyro-Sohlen/nyxih-services`); services 0.1.1 with
     seller pause/resume, code-free initial whispers and reply-code parsing.
   - Live main-process bridge: encrypted service token (Electron safeStorage),
     link/update/unlink/delete identity, presence heartbeat + auto-AFK + manual
@@ -240,11 +321,11 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
     retry/loading states; all sample data, preview labels and demo buttons
     removed. Incoming requests open the standalone bottom-centre popup even
     with Services closed.
-  - Online two-identity check: `npm run services:check` (link, presence,
-    listing, board, pause/resume, request → accept → invite → done → complete,
-    review, report, cleanup).
+  - Online two-identity check (link, presence, listing, board, pause/resume,
+    request → accept → invite → done → complete, review, report, cleanup)
+    lives in the private backend repo.
   - Details: [SERVICES-ONLINE.md](SERVICES-ONLINE.md),
-    [SERVICES-DEPLOYMENT.md](SERVICES-DEPLOYMENT.md),
+    [SERVICES-ARCHITECTURE.md](SERVICES-ARCHITECTURE.md),
     [SERVICES-UI.md](SERVICES-UI.md).
 - **Quiet GGG request-budget warning (0.107.2):**
   - No permanent bar and no numeric values. A compact warning strip appears
@@ -382,19 +463,21 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - **Services is online (0.108.1):** open from the Companion rail or tray.
   Presence-aware listing board for in-game services: boss/trial/map/leveling
   carries, crafting services and bulk exchange, with reviews, reports and
-  moderation. A Cloudflare Worker + D1 backend is live at
-  `https://services.nyxih.com` (fallback `nyxih-services.kyro-sohlen.workers.dev`);
+  moderation. The backend is live at `https://services.nyxih.com` (fallback
+  `nyxih-services.kyro-sohlen.workers.dev`; source/ops private in
+  `Kyro-Sohlen/nyxih-services`);
   the desktop main process talks to it, stores the service token encrypted on
   this PC and never exposes it to a renderer. See
   [SERVICES-ONLINE.md](SERVICES-ONLINE.md) and
-  [SERVICES-DEPLOYMENT.md](SERVICES-DEPLOYMENT.md).
+  [SERVICES-ARCHITECTURE.md](SERVICES-ARCHITECTURE.md).
   - **Browse without linking:** anyone can open the board; linking an identity
     is needed to post, set presence, send/accept requests or report.
     **Character and level are required and auto-read from Client.txt**
     (read-only, with Refresh from Client.txt); **display name is optional**
     (defaults to the character; clearing it resets to the character). Switching
     characters auto-syncs the stored character while a custom display name is
-    kept. Region stays for party play; Contact IGN/Discord are optional. This is
+    kept. Region stays for party play; Contact IGN is optional (IGN-only since
+    0.108.4; the old Discord contact input was removed). This is
     a **linked** identity, not GGG OAuth verification (OAuth registration is
     closed); PoE 1 account name is attached when the local trade login has one.
     Unlink or delete all Services data from the identity dialog.
@@ -469,7 +552,7 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - **Stopwatch:** Companion page for persistent timers, the overlay panel and
   saved runs (no map auto-start).
 - **Price popup:** remembers position; first open appears at the cursor.
-- **Regex palette:** small always-on-top list of saved regex names; remembers position; click a name to paste it into the game search field.
+- **Regex palette:** two-pane always-on-top palette — category rail (All, your categories, Uncategorized) and saved regex names; both scroll independently, the category selection is remembered, and click a name to paste it into the game search field. 440×440 default, min 380×220.
 - **Note editor:** remembers position and size.
 - **Click-through mode:** clicks pass to the game; default hotkey `Ctrl+Shift+Space`.
 - **Show/hide overlay:** `Ctrl+Shift+H`.
@@ -488,6 +571,16 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 
 - **Notes:** free-form notes in the companion; autosaves.
 - **Regex:** reusable regex snippets.
+- **Regex categories (0.108.4):** create/rename/two-click-delete categories in
+  the Companion Regex view; move regexes when adding/editing; grouped list
+  with counts and Uncategorized; the Builder has **Save to category**; the
+  mini palette shows categories on the left with independent scrolling and a
+  remembered selection. Categories live in a hidden
+  `Regex/.nyxih-categories.json` manifest; deleting a category moves its
+  regexes to Uncategorized and never deletes files. Category, Builder and
+  PoE1 socket-links dropdowns use theme-aware custom menus (arrow/Home/End/
+  Enter/Space/Esc/Tab, scroll, above/below placement) instead of the native
+  OS-light popup.
 - **Regex Builder (0.103.7):** the long Modifiers area is split horizontally
   into **Available** (left, searchable Want/Avoid list) and **Added** (right,
   wanted first then avoided, each with a badge and remove button) with
@@ -510,6 +603,9 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - Companion click-away behavior.
 - Hide price popup on blur.
 - Notes & regex save folder.
+- **Themes (0.108.4):** Nyxih blue, Warm brass, Wraeclast, Amethyst, Graphite
+  and Custom colour (picker + hex + reset); every window and popup follows the
+  selected theme live. All themes are dark; ivory/light was retired.
 - Version and data status.
 - Visible GGG disclaimer: Nyxih is not affiliated with or endorsed by Grinding Gear Games.
 
@@ -521,7 +617,22 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - PoE1 data comes from the local GGG/PoB-derived matrix and GGG item data. **PoE1
   unique layouts are POB-sourced** (`data/poe1/pob/Uniques/`), not from the GGG
   client, because the client has no unique→base/mod relation.
-- PoE2 data was re-extracted from the installed 1.0 client (Steam build `27312575`); the item catalog covers all released base names. The PoE2 POB `Uniques/` export exists but is **partial** — e.g. dagger/axe/sword/claw/flail/soulcore have **0 entries** in both our vendored copy and the current POB-PoE2 dev tree. That is why PoE2 unique layouts/base mappings cannot be filled the same way as PoE1.
+- PoE2 data was rebuilt from the installed 1.0.0b client (Steam build `27404403`)
+  and the 16 Dec trade cache (0.108.4): 5,062 bases, 12,988 mods, 2,476 gems,
+  830 unique rows / 528 names, 9,429 trade-stat rows, 67/67 expected 1.0
+  uniques (56 with local mods). The build removes 29 `INCOMPLETE` trade
+  placeholders and 177 PoE1 Cluster Jewel modifiers, fixes 38 inverted unique
+  ranges, and gates those classes of defect in the audit. Open gaps (11
+  expected uniques without local layouts, 40 names without a local layout,
+  2,813 unmapped modifiers) are documented in
+  [POE2-DATA-AUDIT-2026-12-16.md](POE2-DATA-AUDIT-2026-12-16.md); nothing is
+  fabricated to fill them.
+- PoE2 guide additions (0.108.4): 24 Weapon Set points and their Act 2
+  sources, Weapon Set mechanics/III, Finn/Vagrant's Brew and charm rewards,
+  Candlemass, Sacrificial Heart drop/dagger, Venom Crypts values, Ancient Vows,
+  Kaom's/Rakiata's Lesson stats, Embrace the Night and Lumerius/Cannon-Fire
+  notes; research and sources in
+  [GUIDE-RESEARCH-2026-12-16.md](GUIDE-RESEARCH-2026-12-16.md).
 - No fabricated prices, campaign objectives or item layouts. Missing data stays missing.
 - The official trade API and live-search WebSockets are used for price and live search only; Nyxih does not scrape the trade website or mass-crawl it.
 - No game memory, game process reading, or automatic item copying.

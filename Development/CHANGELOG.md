@@ -1,5 +1,189 @@
 # Changelog
 
+## 0.108.4 - 2026-12-17 — Themes, Trade Search groups/cards, Regex categories, smarter Price Check
+
+### Feedback addressed
+
+- **Price Check (hybrid stats):** pure `67% increased Physical Damage` + the
+  `18%` inc-phys half of a hybrid inc-phys/accuracy prefix were shown as two
+  rows sharing one stat id, so both inputs showed the low `18` and the query
+  effectively filtered max `67`. PoE2's trade site sums same-stat explicit mods
+  itself when given one summed filter; the checker now does that.
+- **Price Check (defaults):** useful stats better than T8 were not ticked,
+  `+2 to Level of all Melee Skills` stayed off, and accuracy 18 was handled
+  inconsistently. Extra skill levels are now always ticked/exact; useful
+  T1–T7 stats default-tick; flat accuracy only defaults at 150+; mana, stun,
+  attributes and low accuracy stay off.
+- **Themes / community / close:** OSwindow chrome and the 0.108.3 topbar
+  community layout were superseded by six dark themes + custom colour, rail
+  footer community links, a close-only topbar, and a neutral centred close X.
+- **Trade Search / Regex:** GGG stat groups and imported Price Check queries
+  were missing from the visible editor, cards needed the GGG redesign, and
+  regexes needed categories + themed dropdowns.
+- **Backend split:** the Cloudflare Worker/D1 backend moved out of the public
+  repo so future backend source, infra and anti-abuse thresholds are private.
+
+### Themes, rail community links, neutral close
+
+- **Themes:** `blue`, `brass`, `wraeclast`, `amethyst`, `graphite` and
+  `custom` (colour picker + hex + reset) in Settings. All windows follow live
+  (Companion, Trade Search, Services, Compare, Note, Regex builder/palette,
+  timer, tasks, Market, incoming/live popups); custom colours are derived in
+  preload with neutral-grey handling and coalesced saves. Ivory/light retired;
+  old stored theme values migrate to blue. About/theme tiles, custom row and
+  Compare token usage updated; dead light-theme CSS removed.
+- **Community links (rail):** Discord (22px SVG) and the official Ko-fi cup
+  (`kofi-cup-white.png`, 287×224, 22px tall) sit in `.rail-foot` after Settings
+  and a 20×1 `.rail-sep`. The topbar holds only the 34px close X:
+  grid-centred glyph, neutral grey hover (`--stroke-strong` / white 7.5%), no
+  red. About keeps the dark Ko-fi banner + Discord/Repository/tips note; the
+  Services menu keeps one quiet Discord help line; the Services window and
+  minimal overlays stay link-free; tray unchanged. `kofi-symbol.png`, the
+  topbar community buttons and their CSS were retired.
+- **Contact field:** IGN-only; the Discord contact input was removed. The
+  legacy empty `contactDiscord` field is still sent for backend compatibility.
+- **Smoke/main:** startup smoke now asserts the rail DOM, close geometry and
+  neutral hover, Amethyst/Compare/custom theme rounds, and updated
+  Trade Search cards/tablet rows.
+
+### Trade Search — groups, imported checks, GGG cards
+
+- **Stat groups:** AND / NOT / IF / COUNT / WEIGHTED SUM groups plus PoE1
+  Crucible and Mercenary domains; add/remove groups, per-group thresholds,
+  per-stat weights, group-type menu, stat picker/suggestions and saved-search
+  round-trips (`statGroups`). Legacy flat `stats` still load as one AND group.
+  Weighted groups sort by `statgroup.0`; option stats use full `|N` ids end to
+  end (query, search-service, price/listing paths, import).
+- **Import:** Price Check **Open in Trade** now populates the visible Trade
+  Search editor (filters, stats, group types/weights, options, status, labels)
+  via `search-import.js`; it no longer runs an invisible query behind an empty
+  sidebar. Label metadata flows through IPC; Prism of Belief option layouts
+  are not collapsed to one skill.
+- **Cards:** GGG-style row — unframed class-bucketed art left (2H/spear,
+  one-hand, dagger, armour, helmet/gloves/boots, flask, shield/focus, quiver,
+  belt/ring/amulet/jewel/charm/talisman/rune/tablet/map/currency/gem/card/trap),
+  centred tooltip middle (Fontin SmallCaps titles, tier/name hover columns with
+  no layout shift, rarity gradients/tint, rune sockets on art, granted skills,
+  gem sockets/tags/description, footer credit) and trade panel right
+  (Negotiable Price, fee, seller, listed age, travel/whisper/ignore).
+  Layout is `24% minmax(0,1fr) 24%` with responsive art buckets; long currency
+  names wrap.
+- **Search UI:** stat field/suggestions right-aligned in the stats pane, group
+  controls under the stats list, Search/Clear/Live/Save/Open on site in the
+  results footer, activity strip between Listings and results; light-theme
+  leftovers removed; option stats no longer get MIN/MAX rows.
+- **Option stats/Prism:** price/query/listing paths emit full `|N` ids;
+  local-twin/family logic retained; legacy cluster grants remain pinned by
+  existing tests.
+
+### Regex — categories, palette, themed dropdowns
+
+- **Categories:** `src/main/library.js` supports optional regex `category`
+  and a hidden `Regex/.nyxih-categories.json` manifest; `regexCategories`,
+  `saveRegexCategory` (create/rename, case-insensitive, duplicate create
+  throws, rename moves files) and `deleteRegexCategory` (moves regexes to
+  Uncategorized, never deletes files). IPC/preload/broadcast wired
+  (`nyxih:regex:categories`, `category:save`, `category:delete`).
+- **Companion:** Categories manager (add/inline rename/two-click delete/clean
+  errors/scroll), grouped regex list with counts, Category select in add/edit
+  (Uncategorized / existing / `+ New category…` inline), soft category hints.
+- **Builder:** "Save to category" row with existing categories or `+ New
+  category…` inline; saves category + status; refresh on focus.
+- **Palette:** two-pane category rail (All / user categories incl. empty /
+  Uncategorized) + filtered regex list; both scroll independently; selection
+  in `localStorage` with fallback; live refresh on regex/library changes;
+  window defaults 440×440, min 380×220; open height accounts for categories.
+- **Dropdowns:** `select-menu.js` replaces native OS-light selects in
+  Companion/Builder category and PoE1 socket-links with themed menus (tokens,
+  selected accent, scroll, viewport above/below, Arrow/Home/End/Enter/Space/
+  Esc/Tab); native selects stay hidden in place for state/tests.
+
+### Price Check — hybrid stats, defaults, fixes
+
+- **Hybrid aggregation:** PoE2 explicit mods resolving to the same single-value
+  stat id are grouped into one row with summed roll/band and one summed
+  explicit query filter (e.g. `67(65-84)%` + `18(15-19)%` = `pseudo
+  85(80-103)%`, min 81). Woe Edge live: **5** comparable listings (8 filters
+  applied, no fallback), e.g. Dusk Skewer 5 div with 36% + 89% inc phys;
+  earlier min-81 probe returned `Victory Scratch` with 14+31+59 = 104. Hybrid
+  accuracy remains its own row; PoE1 uses `pseudo_increased_physical_damage`.
+- **Row keys:** `groupKey()`/`filter.key` give duplicate stat ids independent
+  ticks/inputs; `groupMin`, defaults, specs, applied flags, Twice-Corrupted and
+  renderer event keys use keys; unique defaults/relaxation preserved.
+- **Defaults:** useful T1–T7 stats tick; exact `+level` rows always tick and
+  stay read-only/exact through widening; flat accuracy ticks only at 150+
+  (including high T8); mana/attributes/strength/dex/int/stun and low accuracy
+  are excluded; pseudo totals inherit worth from T1–T7 contributors. Woe Edge
+  defaults now include crit damage and `+2 Melee Skills`; accuracy 18 stays
+  off.
+- **Fixes:** first checkbox toggle in a rate-limited preview hydrates from
+  rendered defaults instead of clearing them; rare jewellery no longer pins
+  exact base unless requested; option-stat layouts (Prism) ignored for unique
+  reconstruction; advanced mod headers without an Item Level line preserve
+  mods; option stats use `|N`; default mins consistently start at 5% below the
+  roll / band floor (tests reconciled).
+
+### Guide + PoE2 data
+
+- **Guide (2026-12-16/17 research):** 24 Weapon Set point ledger incl. missing
+  Act 2 sources, Weapon Set mechanics + Weapon Set III, Finn/Vagrant's Brew +
+  charm rewards, Candlemass, Lost Lute, Ignagduk charm, Sacrificial Heart
+  drop/dagger correction, Venom Crypts values, Ancient Vows, Kaom's/Rakiata's
+  Lesson stats, Embrace the Night, Lumerius/Cannon-Fire/chaos-res notes and
+  drop gates; `dataVersion` `1.0-guide-nyxih-5`. Latest official at cutoff:
+  1.0.0b + Hotfixes 1–3 (no 1.0.0c/1.0.1/Hotfix 4); no Act 1–6 route/reward
+  changes. Sources/rejected items: `docs/GUIDE-RESEARCH-2026-12-16.md`.
+- **PoE2 DB:** rebuilt from installed **1.0.0b** client (build 27404403) and
+  the **16 Dec 14:43 UTC** trade cache; removed **29** `INCOMPLETE` trade
+  placeholders from uniques (858→830), **177** PoE1 Cluster Jewel modifiers +
+  3 cluster rules (mods 13,165→12,988), fixed **38** inverted unique ranges;
+  game data + trade-cache SHA-256 provenance in build-manifest; audits now gate
+  placeholders, foreign origins, inverted ranges, unknown stat ids, manifest
+  counts/hashes, expected layouts; `compare:poe2-game` defaults fixed; legacy
+  pull scripts made safe. Final: 5,062 bases, 12,988 mods, 2,476 gems, 9,429
+  trade stats, 67/67 expected uniques (56 with local mods), integrity ok.
+  Open gaps documented: 11 expected uniques without local layouts, 40 names
+  without a layout, 2,813 unmapped modifiers (not fabricated).
+
+### Services backend split / release hygiene
+
+- **Private backend repo:** `Kyro-Sohlen/nyxih-services` (private, fresh
+  history) now holds Worker source, migrations, deployment runbook, backend
+  tests and the two-identity online smoke. Public repo removed `services/**`,
+  deployment doc, online smoke that required backend files, `services:*`
+  scripts and the backend test from `test:matrix`; docs sanitized (no Cloudflare
+  account/D1/Worker version ids); public client bridge, contract docs and client
+  tests remain. Backend 0.1.2, service URL and client contract unchanged; old
+  public commits still contain pre-split backend. Backend tests 10/10 in the
+  private repo; public contract tests pass.
+- **Release cleanup:** resolved 7 stale audit checks (regex split equal
+  columns, pipe option ids, six themes, key-based unique/search ticks, GGG
+  cards, rail community), reconciled 16 stale test expectations (including
+  old 0.95 margins, community/rail/cards/themes/services IGN-only), rebuilt
+  overlay bundles, refreshed media and removed unreferenced/retired images
+  (`kofi-symbol.png`, 16 old captures), updated Services/FEATURES/README docs,
+  added `theme.test.mjs`, included new tests in `test:matrix`.
+
+### Verification (source; installed record added after release)
+
+- Full suite **463/463**; overlay audit **125/125**; `validate:data` 2 files
+  valid, 31 pre-existing PoE1 duplicate-zone warnings; guide tests 27/27;
+  PoE2 DB audits exit 0 (`audit:poe2` failures [], `compare:poe2-game` 0
+  missing, `audit:uniques` ok); PoE2/matrix subset 79/79; private backend
+  10/10.
+- Startup smoke **`SMOKE_OK`** — rail layout/hit tests, neutral close,
+  Amethyst/Compare/custom theme rounds, GGG cards + hover, regex split/Clear,
+  Delirium Tablet, Services identity IGN-only + live transport, 0 renderer
+  errors, 0 hotkey failures.
+- QA: rev15 dropdowns 17/17; rev16 hybrid rows/queries + toggle fix; rev17
+  defaults effective 8/8 (rows/independence/query, exact level, accuracy
+  150+, T1–T7, pseudo life/res, complexity + zero-result + widen states);
+  live Woe Edge total 5 at defaults; GGG-sum evidence (Victory Scratch
+  14+31+59=104; Blood Bane accuracy 118+380=498).
+- Backend split verified: private repo `isPrivate:true`, initial commit
+  pushed; public repo no backend files/scripts; real user Regex untouched
+  (Waystones + Tablets manifest); settings restored after smoke.
+
 ## 0.108.3 - 2026-12-16 - Slim Discord + official Ko-fi buttons
 
 ### Feedback addressed
@@ -119,9 +303,10 @@
 
 ### Backend 0.1.2 (identity rules)
 
-- Deployed Worker version `7c627d8a-dc68-4e27-bcc5-bc9522db6ef0`
-  (2026-12-16T12:13:21Z); rollback target `dd1d22c6` (0.1.1 + Bestiary/unit
-  fix). No schema change; health/meta report 0.1.2.
+- Deployed backend 0.1.2 (identity reapply for 0.108.1; rollback target 0.1.1
+  + Bestiary/unit fix). No schema change; health/meta report 0.1.2. Exact
+  Worker version IDs and the deployment record now live in the private
+  backend repo.
 - `POST /auth/link` requires `poeCharacter` (400 field `poeCharacter` if
   missing/blank/invalid). Display name is optional and falls back to the
   character; an explicit name is honoured; old clients sending both fields
@@ -181,9 +366,9 @@
 - Non-activating windows, focus policy, `window-focus.js` and its docs/tests
   remain only on `experiment/window-focus-0.109.0`; they are not part of
   0.108.1. Window/menu/focus behaviour is exactly 0.108.0.
-- To return to 0.108.0: restore the 0.108.0 backup app + Worker `dd1d22c6` +
-  `stable/0.108.0` source, or simply stay on 0.108.0. The 0.108.1 changes are
-  identity-only and do not touch window code.
+- To return to 0.108.0: restore the 0.108.0 backup app + the previous backend
+  version + `stable/0.108.0` source, or simply stay on 0.108.0. The 0.108.1
+  changes are identity-only and do not touch window code.
 
 ## 0.108.0 - 2026-12-16 - Services is online (live v1)
 
@@ -207,11 +392,11 @@
   `Nyxih #NX-… accepted|declined`; `DELETE /me` cleans per-user rate-limit rows;
   Bestiary `bulkType: "beasts"` + 80-char `details.unit`; lazy expiry,
   request-bound reviews, reports/admin/bans unchanged.
-- `scripts/services-online-check.mjs` / `npm run services:check`: two temporary
-  identities against the live backend — link, presence, listing, board,
-  pause/resume, request → accept → invite → done → complete, review, report,
-  cleanup via `DELETE /me`; 19/19 checks pass and D1 is left clean.
-- Deployment record: [SERVICES-DEPLOYMENT.md](docs/SERVICES-DEPLOYMENT.md).
+- Two-identity online smoke against the live backend — link, presence, listing,
+  board, pause/resume, request → accept → invite → done → complete, review,
+  report, cleanup via `DELETE /me`; 19/19 checks passed and D1 was left clean.
+  The smoke script and deployment record now live in the private backend repo
+  (`Kyro-Sohlen/nyxih-services`), split out in 0.108.4.
 
 ### Desktop bridge (main process)
 
@@ -296,8 +481,9 @@
 - Automated checks: 437/437; overlay audit: 122 checks.
 - Services suites: backend 9/9; bridge 37/37; renderer 27/27; live smoke
   contract 6/6; related app suites green.
-- Live backend: `npm run services:check` 19/19 via custom domain; D1 clean after
-  cleanup (only the intentional link rate-limit row).
+- Live backend: two-identity online check 19/19 via the custom domain; D1 clean
+  after cleanup (only the intentional link rate-limit row). The check script
+  moved to the private backend repo in 0.108.4.
 - Live bridge-to-production check: the real main-process bridge linked a
   temporary identity, created a listing, read it on the board and in My
   listings, paused/resumed it, deleted the identity, and confirmed the board was
@@ -1803,7 +1989,8 @@
   `docs/SERVICES-UI.md`, updated `docs/SERVICES.md`, `docs/FEATURES.md`.
 - **Still not live:** no Cloudflare deploy, no backend connection, no trade
   login link, heartbeat, Client.txt watcher or game input; backend Phase 0 is
-  present under `services/`.
+  present in the private backend repo (originally under `services/`, split out
+  in 0.108.4).
 
 ### Release verification
 
@@ -1949,11 +2136,11 @@
 
 ## Unreleased — Services Phase 0 backend
 
-- Added a local, zero-dependency Services backend under `services/` (Cloudflare
-  Workers + D1 compatible): `migrations/0001_init.sql`, `src/domain.js`,
-  `src/app.js`, Worker entry and a local Node SQLite server (`dev-server.mjs` /
-  `npm run services:dev`). Full design: `docs/SERVICES.md`; runbook:
-  `services/README.md`.
+- Added a local, zero-dependency Services backend (Cloudflare Workers + D1
+  compatible): `migrations/0001_init.sql`, `src/domain.js`, `src/app.js`,
+  Worker entry and a local Node SQLite server. It was originally kept under
+  `services/` in this repo and moved to the private backend repo
+  (`Kyro-Sohlen/nyxih-services`) in 0.108.4. Full design: `docs/SERVICES.md`.
 - Category tree locked to the user's list: **Carries** (Boss carry, Trial carry,
   Leveling carry, Map carry, Challenges, Other), **Crafting services**, **Bulk
   exchange**, with per-subtype structured `details` validation and plain-text /

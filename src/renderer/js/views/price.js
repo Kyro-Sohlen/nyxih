@@ -707,13 +707,16 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
   }
 
   const rowHtml = (filter) => {
+    // Hybrid/pure pairs can share a GGG stat id; the main process gives each
+    // row a unique key so ticks and minimums never bleed between rows.
+    const fid = filter.key || filter.id;
     // While the selection is dirty (changed but not searched), render from the
     // pending state so ticks and values are visible immediately.
     const enabled = Array.isArray(ctx.enabledIds)
-      ? ctx.enabledIds.includes(filter.id)
+      ? ctx.enabledIds.includes(fid)
       : Boolean(filter.enabled);
-    const pendingMin = ctx.mins && Number.isFinite(ctx.mins[filter.id]) ? ctx.mins[filter.id] : null;
-    const pendingMax = ctx.maxs && Number.isFinite(ctx.maxs[filter.id]) ? ctx.maxs[filter.id] : null;
+    const pendingMin = ctx.mins && Number.isFinite(ctx.mins[fid]) ? ctx.mins[fid] : null;
+    const pendingMax = ctx.maxs && Number.isFinite(ctx.maxs[fid]) ? ctx.maxs[fid] : null;
     // Exact +level rolls are read-only: +3 must never search as +2.
     const exact = Boolean(filter.exact);
     const minValue = exact ? filter.min : pendingMin === null ? filter.min : pendingMin;
@@ -725,6 +728,12 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       !filter.presence &&
       (Number.isFinite(minValue) || Number.isFinite(maxValue) || Boolean(filter.bounds));
     const value = Number.isFinite(minValue) ? minValue : '';
+    // Original item roll for property rows (Armour, Evasion, Energy Shield,
+    // Ward, DPS, links, …); shown in parentheses next to the search label.
+    const propertyRollText =
+      filter.property && Number.isFinite(Number(filter.roll))
+        ? filter.rollText || String(filter.roll)
+        : '';
 
     // Typed values may sit outside the affix band; highlight rather than block.
     const outsideBand =
@@ -747,8 +756,8 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
     const sliderDecimals = sliderStep < 1 ? 1 : 0;
     const parts = Array.isArray(filter.parts) ? filter.parts : [];
     const partValues =
-      ctx.parts && Array.isArray(ctx.parts[filter.id])
-        ? ctx.parts[filter.id]
+      ctx.parts && Array.isArray(ctx.parts[fid])
+        ? ctx.parts[fid]
         : parts.map((part) => (Number.isFinite(part.value) ? part.value : part.min));
     const uniqueParts =
       parts.length > 1
@@ -772,24 +781,24 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
         : 0;
     const dualHandleInput = uniqueSlider
       ? `<span class="roll-dual-wrap" data-roll-dual-single="${parts.length <= 1 ? '1' : '0'}">
-           <span class="roll-dual-rail" data-roll-rail="${esc(filter.id)}">
+          <span class="roll-dual-rail" data-roll-rail="${esc(fid)}">
              <span class="roll-dual-fill" style="left:${handlePct(uniqueValues[0])}%;right:${100 - handlePct(uniqueValues[1])}%"></span>
              ${Number.isFinite(filter.bounds.roll) ? `<span class="roll-dual-tick" style="left:${handlePct(filter.bounds.roll)}%" title="Item roll: ${filter.bounds.roll}"></span>` : ''}
-             <button class="roll-dual-handle" data-roll-handle="${esc(filter.id)}" data-roll-handle-index="0"
+            <button class="roll-dual-handle" data-roll-handle="${esc(fid)}" data-roll-handle-index="0"
                style="left:${handlePct(uniqueValues[0])}%" aria-label="Low roll"></button>
-             <button class="roll-dual-handle" data-roll-handle="${esc(filter.id)}" data-roll-handle-index="1"
+            <button class="roll-dual-handle" data-roll-handle="${esc(fid)}" data-roll-handle-index="1"
                style="left:${handlePct(uniqueValues[1])}%" aria-label="High roll"></button>
            </span>
            <span class="roll-readout">
              <input class="stat-number roll-number" type="number" step="${sliderStep}"
                min="${uniqueParts[0].min}" max="${uniqueParts[0].max}"
                value="${Number(uniqueValues[0]).toFixed(sliderDecimals)}"
-               data-roll-dual-value="${esc(filter.id)}" data-roll-dual-index="0" title="Low roll (${uniqueParts[0].min}–${uniqueParts[0].max})" />
+            data-roll-dual-value="${esc(fid)}" data-roll-dual-index="0" title="Low roll (${uniqueParts[0].min}–${uniqueParts[0].max})" />
              <span class="roll-sep">–</span>
              <input class="stat-number roll-number" type="number" step="${sliderStep}"
                min="${uniqueParts[1].min}" max="${uniqueParts[1].max}"
                value="${Number(uniqueValues[1]).toFixed(sliderDecimals)}"
-               data-roll-dual-value="${esc(filter.id)}" data-roll-dual-index="1" title="High roll (${uniqueParts[1].min}–${uniqueParts[1].max})" />
+            data-roll-dual-value="${esc(fid)}" data-roll-dual-index="1" title="High roll (${uniqueParts[1].min}–${uniqueParts[1].max})" />
              <span class="roll-range">${parts.length > 1 ? `low ${uniqueParts[0].min}–${uniqueParts[0].max} · high ${uniqueParts[1].min}–${uniqueParts[1].max}` : `range ${uniqueParts[0].min}–${uniqueParts[1].max}`}</span>
            </span>
          </span>`
@@ -803,13 +812,13 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
           : ''
         : `<span class="stat-range-fields ${filter.minOnly ? 'is-single' : ''}">
              <input class="stat-number ${outsideBand ? 'is-custom' : ''}" type="number" step="${filter.step || 1}" value="${value}"
-               data-min="${esc(filter.id)}" placeholder="min" ${enabled ? '' : 'disabled'} ${exact ? 'readonly aria-readonly="true"' : ''}
-               title="${exact ? `Exact +level roll — search stays at ${esc(String(value))}; never lowered` : outsideBand ? (filter.corrupted ? 'Corrupted roll outside the normal range — the search still uses this value' : 'Outside this affix tier — the search still uses this value') : 'Minimum accepted value'}" />
+               data-min="${esc(fid)}" placeholder="min" ${enabled ? '' : 'disabled'} ${exact ? 'readonly aria-readonly="true"' : ''}
+               title="${exact ? `Exact +level roll — search stays at ${esc(String(value))}; never lowered` : outsideBand ? (filter.corrupted ? 'Corrupted roll outside the normal range — the search still uses this value' : 'Outside this affix tier — the search still uses this value') : propertyRollText ? `Minimum accepted value — item value ${esc(propertyRollText)} (default is at most 5% below it)` : 'Minimum accepted value'}" />
              ${
                filter.minOnly
                  ? ''
                  : `<input class="stat-number" type="number" step="${filter.step || 1}" value="${Number.isFinite(maxValue) ? maxValue : ''}"
-               data-max="${esc(filter.id)}" placeholder="MAX" ${enabled ? '' : 'disabled'} ${exact ? 'readonly aria-readonly="true"' : ''} title="${exact ? `Exact +level roll — matches ${esc(String(maxValue))} only` : 'Maximum accepted value (leave empty for unlimited)'}" />`
+               data-max="${esc(fid)}" placeholder="MAX" ${enabled ? '' : 'disabled'} ${exact ? 'readonly aria-readonly="true"' : ''} title="${exact ? `Exact +level roll — matches ${esc(String(maxValue))} only` : 'Maximum accepted value (leave empty for unlimited)'}" />`
              }
            </span>`
       : '';
@@ -889,11 +898,11 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       .filter(Boolean)
       .join(' ');
 
-    const isBusy = Boolean(busy && (busy.all || busy.id === filter.id));
+    const isBusy = Boolean(busy && (busy.all || busy.id === fid));
     const spinner = isBusy ? '<span class="spinner stat-spinner" title="Updating…"></span>' : '';
     const labelText =
       filter.property && filter.text
-        ? filter.text
+        ? `${filter.text}${propertyRollText ? ` (${propertyRollText})` : ''}`
         : filter.display || filter.mod;
 
     const gameClass = result.item.game === 'poe2' ? 'game-poe2' : 'game-poe1';
@@ -928,7 +937,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       : '';
     return `
       <div class="stat-row ${enabled ? '' : 'is-off'} ${filter.mercenary === 'support' ? 'stat-row-support' : ''} ${gameClass} ${rowLabel ? `stat-row-${esc(rowLabel)}` : ''}">
-        <button class="check ${perfectRoll ? 'is-perfect' : ''}" data-filter="${esc(filter.id)}" aria-pressed="${enabled}" aria-label="Toggle ${esc(labelText)}"${perfectRoll ? ' title="Perfect roll — within 10% of the maximum"' : ''}>
+        <button class="check ${perfectRoll ? 'is-perfect' : ''}" data-filter="${esc(fid)}" aria-pressed="${enabled}" aria-label="Toggle ${esc(labelText)}"${perfectRoll ? ' title="Perfect roll — within 10% of the maximum"' : ''}>
           <svg class="icon"><use href="#i-check" /></svg>
         </button>
         <div class="stat-body ${uniqueSlider ? 'is-multipart' : ''}">

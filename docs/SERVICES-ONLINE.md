@@ -1,32 +1,24 @@
-# Services online — deployment + live bridge contract
+# Services online — live bridge contract
 
 **Status:** backend deployed 2026-12-16 and desktop/client wired live (v1.1,
-0.108.1; backend 0.1.2). Feature spec: [SERVICES.md](SERVICES.md); Cloudflare
-setup and open/closed-source options: [SERVICES-ARCHITECTURE.md](SERVICES-ARCHITECTURE.md);
-preview history:
-[SERVICES-UI.md](SERVICES-UI.md); backend notes: [../services/README.md](../services/README.md).
+0.108.1; backend 0.1.2). Feature spec: [SERVICES.md](SERVICES.md); backend
+architecture and the private-repo split: [SERVICES-ARCHITECTURE.md](SERVICES-ARCHITECTURE.md);
+preview history: [SERVICES-UI.md](SERVICES-UI.md).
 
-## Deployed backend
+## Live backend
 
-- Worker: `nyxih-services` (Cloudflare Workers Free, account
-  `cdcfef15a153296292ad03aee79d8872`).
-- D1: `nyxih-services`, id `e8ec6f3e-e720-4c81-999b-62c904f0b45c`, region EEUR;
-  schema `services/migrations/0001_init.sql` applied remotely.
-- Custom domain: **https://services.nyxih.com** (Worker custom domain on the
-  existing `nyxih.com` zone).
+- Custom domain: **https://services.nyxih.com**
 - Fallback host: **https://nyxih-services.kyro-sohlen.workers.dev**
-  (`kyro-sohlen` workers.dev subdomain registered on the same account).
-- Admin secret: `ADMIN_TOKEN` set on the Worker; the local copy lives outside
-  the repo at `%APPDATA%\Nyxih\services-admin-token.txt`. Never commit it.
 - Health: `GET /health` → `{"ok":true,"service":"nyxih-services",...}`;
   metadata: `GET /meta`.
+- Backend source, migrations, deployment/rollback runbook and admin-token
+  handling live in the private `Kyro-Sohlen/nyxih-services` repo. No secrets
+  live in either repo.
 
-> The custom domain resolved shortly after deployment; during rollout the local
-> resolver briefly returned NXDOMAIN (Cloudflare DoH/authoritative NS already
-> had the Worker IPs). The bridge still tries the custom domain first and falls
-> back to the workers.dev host on DNS/network failure. Tests can override the
-> base URL with `NYXIH_SERVICES_BASE_URL` (for example a local
-> `services/dev-server.mjs` on `http://127.0.0.1:8787`).
+> The bridge tries the custom domain first and falls back to the workers.dev
+> host on DNS/network failure. Tests can override the base URL with
+> `NYXIH_SERVICES_BASE_URL` (for example a private local dev server on
+> `http://127.0.0.1:8787`).
 
 ## Base URL / token rules (main process only)
 
@@ -55,13 +47,17 @@ numeric value can be shown for limits; keep the UI plain text.
 - `servicesStatus()` → `{ok, linked, online, backend, baseUrl, user|null,
   presence, profile, log, lastError|null}`.
   - `user`: backend `/me` user (`id, displayName, poeCharacter, poeAccount,
-    contactDiscord, contactIgn, region, showLevel, banned`).
+    contactDiscord, contactIgn, region, showLevel, banned`). `contactDiscord`
+    is a legacy backend field; the current UI no longer exposes a Discord
+    contact input and sends an empty value.
   - `profile`: `{game, league, character, className, level}` derived from the
     active campaign tracker / settings for presence.
   - `presence`: `{mode:'available'|'afk'|'offline', inGame, afk, accepting,
     character, className, level, game, league, fresh}` or null.
 - `servicesLink(payload)` → `{ok, status}`. Payload:
   `{displayName?, contactDiscord?, contactIgn?, region?, showLevel?}`.
+  `contactDiscord` is accepted for backend compatibility but the current UI
+  sends `''`; only Contact IGN is editable.
   **Character + level are authoritative from Client.txt / the campaign
   tracker, not from the payload:** main force-reads the profile, requires a
   valid character (2–32 letters/numbers/space/' . - _) and integer level 1–100,
@@ -76,9 +72,10 @@ numeric value can be shown for limits; keep the UI plain text.
   non-empty `displayName` + auto `poeCharacter`; blank display name resets to
   the character, omitted keeps the current one; `poeCharacter`/`level` come
   from the current Client.txt profile (fallbacks: existing linked character /
-  stored local level) and cannot be spoofed. `contactDiscord, contactIgn,
-  region, showLevel` are editable. `level` is local only and never sent to the
-  Worker. Also updates `settings.services.profile`.
+  stored local level) and cannot be spoofed. Contact IGN, region and showLevel
+  are editable; `contactDiscord` is legacy/always empty from the current UI.
+  `level` is local only and never sent to the Worker. Also updates
+  `settings.services.profile`.
 - `servicesRefreshProfile()` → `{ok, status}`. Force-reads the Client.txt
   profile (after logging in / leveling / switching character) and emits a fresh
   status; used by the identity modal's **Refresh from Client.txt** control.
@@ -173,7 +170,7 @@ Existing channels stay:
   request.
 
 Live incoming matching:
-- Extend `services/log-bridge.js` to parse `@From <character>: <message>` (and
+- Extend `src/main/services/log-bridge.js` to parse `@From <character>: <message>` (and
   `@To` for diagnostics) as `{type:'whisper', from, message, outgoing:false, at}`
   without treating chat as presence.
 - On `@From Buyer: requests: <summary>` find a matching active incoming request
@@ -217,8 +214,8 @@ Live incoming matching:
   falls back to the linked character/stored level) with a **Refresh from
   Client.txt** control and inline missing-field message + disabled link/save
   when they cannot be read. **Display name is optional** (blank → character;
-  update blank resets to character), Contact IGN/Discord, region (party-play
-  hint), show level. Save → `servicesLink`/`update`; Show unlink + "Delete
+  update blank resets to character), Contact IGN, region (party-play hint),
+  show level. Save → `servicesLink`/`update`; Show unlink + "Delete
   Services data" confirmation.
 - Board refresh: on open + every 25 s while visible + Refresh button; error
   banner with Retry when offline; loading state; empty state.
@@ -233,8 +230,8 @@ Live incoming matching:
 
 ## Smoke / tests
 
-- Backend: `node --test services/test/services.test.mjs` plus online check
-  script (two identities, full request lifecycle, cleanup).
+- Backend tests and the two-identity online smoke live in the private
+  `Kyro-Sohlen/nyxih-services` repo.
 - Bridge: unit tests with a local fake HTTP server or injected fetch
   (link/token, presence, board, listings, prepare/send request, incoming
   matching, accept/invite/decline one-action rules, no retries, offline

@@ -120,7 +120,7 @@ test('Price Check keeps +level rolls exact in the query and ignores lowering ove
   assert.equal(level.exact, true);
 
   const rarity = result.filters.find((filter) => /Rarity of Items found/.test(filter.text || ''));
-  assert.equal(rarity.min, 16, 'other rolls keep their normal tier-floor behaviour');
+  assert.equal(rarity.min, 17, 'other rolls use the 5% roll / band-floor default');
   assert.equal(rarity.exact, false);
 
   const body = buildQuery(result.item, [{ id: level.id, min: level.min, max: level.max }], {

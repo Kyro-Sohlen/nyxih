@@ -6,6 +6,18 @@ const LINKS = {
   support: 'https://ko-fi.com/nyxih'
 };
 
+const THEMES = ['blue', 'brass', 'wraeclast', 'amethyst', 'graphite', 'custom'];
+const CUSTOM_COLOR_DEFAULT = '#b79a68';
+
+function normalizeCustomColor(value) {
+  const text = String(value || '').trim();
+  if (/^#[0-9a-f]{6}$/i.test(text)) return text.toLowerCase();
+  if (/^#[0-9a-f]{3}$/i.test(text)) {
+    return `#${text.slice(1).split('').map((char) => `${char}${char}`).join('')}`.toLowerCase();
+  }
+  return CUSTOM_COLOR_DEFAULT;
+}
+
 const HOTKEY_LABELS = {
   toggleClickThrough: 'Toggle click-through',
   toggleVisibility: 'Show / hide overlay',
@@ -55,6 +67,9 @@ export function render(ctx) {
   const settings = state.settings;
   const failures = state.hotkeyFailures || [];
   const autoProfile = settings.gameProfileAuto !== false;
+  const theme = THEMES.includes(settings.ui?.theme) ? settings.ui.theme : 'blue';
+  const customColor = normalizeCustomColor(settings.ui?.customColor);
+  const customTheme = theme === 'custom';
   const watch = state.gameWatch || {};
   let detectText = 'No Path of Exile client detected.';
   if (watch.running) {
@@ -102,13 +117,20 @@ export function render(ctx) {
       <section class="card">
         <div class="card-head"><span class="eyebrow">Appearance</span></div>
         <div class="segmented theme-grid" role="group" aria-label="Window theme" style="margin-top:10px">
-          <button class="seg" type="button" data-theme="blue" aria-selected="${(settings.ui?.theme || 'blue') === 'blue'}">Nyxih blue</button>
-          <button class="seg" type="button" data-theme="brass" aria-selected="${settings.ui?.theme === 'brass'}">Warm brass</button>
-          <button class="seg" type="button" data-theme="wraeclast" aria-selected="${settings.ui?.theme === 'wraeclast'}">Wraeclast</button>
-          <button class="seg" type="button" data-theme="light" aria-selected="${settings.ui?.theme === 'light'}">Ivory</button>
-          <button class="seg" type="button" data-theme="graphite" aria-selected="${settings.ui?.theme === 'graphite'}">Graphite</button>
+          <button class="seg" type="button" data-theme="blue" aria-selected="${theme === 'blue'}">Nyxih blue</button>
+          <button class="seg" type="button" data-theme="brass" aria-selected="${theme === 'brass'}">Warm brass</button>
+          <button class="seg" type="button" data-theme="wraeclast" aria-selected="${theme === 'wraeclast'}">Wraeclast</button>
+          <button class="seg" type="button" data-theme="amethyst" aria-selected="${theme === 'amethyst'}">Amethyst</button>
+          <button class="seg" type="button" data-theme="graphite" aria-selected="${theme === 'graphite'}">Graphite</button>
+          <button class="seg" type="button" data-theme="custom" aria-selected="${customTheme}">Custom colour</button>
         </div>
-        <p class="muted small" style="margin:8px 0 0">Wraeclast uses the game's near-black stone panels, olive-gold trim, parchment text and blood-red accents. Ivory is off-white with red and black. Graphite is neutral dark grey.</p>
+        <div class="theme-custom-row" id="theme-custom-row"${customTheme ? '' : ' hidden'}>
+          <label class="theme-custom-label" for="theme-custom-color">Colour</label>
+          <input class="theme-custom-swatch" id="theme-custom-color" type="color" value="${esc(customColor)}" aria-label="Custom theme colour" />
+          <span class="theme-custom-hex mono small" id="theme-custom-hex">${esc(customColor)}</span>
+          <button class="btn btn-ghost theme-custom-reset" id="theme-custom-reset" type="button">Reset</button>
+        </div>
+        <p class="muted small" style="margin:8px 0 0">All themes are dark. Wraeclast uses near-black stone panels, olive-gold trim, parchment text and blood-red accents. Amethyst is deep violet dusk with a lilac accent. Graphite is neutral dark grey. Custom colour picks any colour — Nyxih builds a dark palette around it.</p>
       </section>
 
       <section class="card">
@@ -234,18 +256,81 @@ export function bind(panel, ctx) {
     button.addEventListener('click', () => ctx.setGame(button.dataset.game));
   });
 
-  panel.querySelectorAll('[data-theme]').forEach((button) => {
+  // Theme tiles + custom colour. State broadcasts apply the palette via
+  // preload.applyTheme(); selecting custom shows the colour row immediately.
+  const themeOptions = [...panel.querySelectorAll('[data-theme]')];
+  const customRow = panel.querySelector('#theme-custom-row');
+  const customColorInput = panel.querySelector('#theme-custom-color');
+  const customColorHex = panel.querySelector('#theme-custom-hex');
+  const customColorReset = panel.querySelector('#theme-custom-reset');
+
+  const paintTheme = (ui = {}) => {
+    const applied = THEMES.includes(ui.theme) ? ui.theme : 'blue';
+    for (const option of themeOptions) {
+      option.setAttribute('aria-selected', option.dataset.theme === applied ? 'true' : 'false');
+    }
+    if (customRow) customRow.hidden = applied !== 'custom';
+    const color = normalizeCustomColor(ui.customColor);
+    if (customColorInput && customColorInput.value !== color) customColorInput.value = color;
+    if (customColorHex) customColorHex.textContent = color;
+  };
+
+  const saveCustomColor = async (value) => {
+    const color = normalizeCustomColor(value);
+    if (customColorHex) customColorHex.textContent = color;
+    const next = await ctx.save({ ui: { theme: 'custom', customColor: color } });
+    paintTheme(next?.settings?.ui || ctx.state?.settings?.ui || { theme: 'custom', customColor: color });
+  };
+
+  // The native colour picker can fire many input events while dragging. Coalesce
+  // them and send saves one at a time so an older broadcast can never overwrite
+  // the latest colour ("picker doesn't always follow the chosen colour").
+  let colorSaveTimer = null;
+  let pendingColor = null;
+  let colorSaveChain = Promise.resolve();
+  const enqueueCustomColor = (value, immediate = false) => {
+    const color = normalizeCustomColor(value);
+    pendingColor = color;
+    if (customColorHex) customColorHex.textContent = color;
+    clearTimeout(colorSaveTimer);
+    const run = () => {
+      const latest = pendingColor;
+      pendingColor = null;
+      if (!latest) return;
+      colorSaveChain = colorSaveChain
+        .then(() => saveCustomColor(latest))
+        .catch(() => {});
+    };
+    if (immediate) run();
+    else colorSaveTimer = setTimeout(run, 80);
+  };
+
+  themeOptions.forEach((button) => {
     button.addEventListener('click', async () => {
-      const allowed = ['blue', 'brass', 'wraeclast', 'light', 'graphite'];
-      const theme = allowed.includes(button.dataset.theme) ? button.dataset.theme : 'blue';
+      // A queued colour save must never land after a theme switch and pull the
+      // UI back to Custom.
+      clearTimeout(colorSaveTimer);
+      pendingColor = null;
+      await colorSaveChain.catch(() => {});
+      const theme = THEMES.includes(button.dataset.theme) ? button.dataset.theme : 'blue';
       const next = await ctx.save({ ui: { theme } });
-      const savedTheme = next?.settings?.ui?.theme;
-      const applied = allowed.includes(savedTheme) ? savedTheme : 'blue';
-      panel.querySelectorAll('[data-theme]').forEach((option) => {
-        option.setAttribute('aria-selected', option.dataset.theme === applied);
-      });
+      paintTheme(next?.settings?.ui || ctx.state?.settings?.ui || { theme });
     });
   });
+
+  if (customColorInput) {
+    customColorInput.addEventListener('input', () => enqueueCustomColor(customColorInput.value));
+    customColorInput.addEventListener('change', () => enqueueCustomColor(customColorInput.value, true));
+  }
+
+  if (customColorReset) {
+    customColorReset.addEventListener('click', async () => {
+      if (customColorInput) customColorInput.value = CUSTOM_COLOR_DEFAULT;
+      pendingColor = null;
+      clearTimeout(colorSaveTimer);
+      await saveCustomColor(CUSTOM_COLOR_DEFAULT);
+    });
+  }
 
   panel.querySelectorAll('[data-action="open-link"]').forEach((link) => {
     link.addEventListener('click', () => ctx.openExternal(link.dataset.url));

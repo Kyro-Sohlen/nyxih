@@ -98,8 +98,8 @@ from the picker and from the count/search.
   - Bulk type Beasts is PoE1-only and resets on game switch; picking a beast
     auto-selects the type; `bulkType === 'beasts'` filters the open picker;
   - main meta wiring is asserted.
-- `services/test/services.test.mjs` (9/9): PoE1 Bestiary bulk posts accept
-  `bulkType: 'beasts'` and a long (~25-char) unit name under the 80-char cap.
+- Private backend tests: PoE1 Bestiary bulk posts accept `bulkType: 'beasts'`
+  and a long (~25-char) unit name under the 80-char cap.
 - Startup smoke (live-wired, offline SMOKE transport):
   - switches the Services post form to PoE1 and verifies the PoE1 target
     options contain `The Black Barya (Saresh, of the Weeping Black)` and

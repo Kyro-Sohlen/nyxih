@@ -194,7 +194,7 @@ function propertyFilterRows(item, { enabledIds, mins = {}, maxs = {}, ocr = fals
     text,
     value,
     enabledByDefault,
-    { factor = item.rarity === 'unique' ? 1 : 0.9, step = 1, format = (number) => String(number), minValue = null, footer = false, allowZero = false, minOnly = false } = {}
+    { factor = item.rarity === 'unique' ? 1 : 0.95, step = 1, format = (number) => String(number), minValue = null, footer = false, allowZero = false, minOnly = false } = {}
   ) => {
     if (!Number.isFinite(value) || value < 0) return;
     if (value === 0 && !allowZero) return;
@@ -211,6 +211,7 @@ function propertyFilterRows(item, { enabledIds, mins = {}, maxs = {}, ocr = fals
       text,
       display: text,
       roll: value,
+      rollText: format(value),
       enabled,
       min,
       max: Number.isFinite(maxs[id]) ? maxs[id] : null,
@@ -1197,11 +1198,10 @@ function listingQueryFilters(listing, stats, { game = 'poe1', preferLocal = fals
         : averageValue(numbers);
     let id = resolved.id;
     let filterValue = {};
-    const pipe = String(id).indexOf('|');
-    if (pipe > 0) {
-      const option = Number(id.slice(pipe + 1));
-      id = id.slice(0, pipe);
-      if (Number.isFinite(option)) filterValue.option = option;
+    if (String(id).includes('|')) {
+      // Option stats use their full option-qualified id (e.g. Prism of Belief
+      // skill choices); splitting out value.option returns no listings for
+      // those stats on GGG.
     } else if (Number.isFinite(value) && /#/.test(String(resolved.text || ''))) {
       // Only stats with a numeric template can carry a value. "Impales inflicted
       // with this Weapon are Electrified" has no #, so min/max must stay absent.
@@ -1634,9 +1634,33 @@ function defaultRuneAllowed(group) {
   return Boolean(info && DEFAULT_RUNE_TIERS.has(info.tier));
 }
 
+// A rare item's default filters should cover every genuinely useful affix, not
+// just the top-scored handful. Mana, attributes and stun are not price-defining;
+// flat accuracy is only worth constraining once the roll is substantial.
+const DEFAULT_EXCLUDED_STAT = /\b(mana|attributes?|strength|dexterity|intelligence|stun)\b/i;
+const DEFAULT_ACCURACY_MIN = 150;
+
+function isFlatAccuracyGroup(group) {
+  return /\bto Accuracy Rating(?:\s*\(Local\))?$/i.test(String(group?.text || '').trim());
+}
+
+function isUsefulAccuracyGroup(group) {
+  return (
+    isFlatAccuracyGroup(group) &&
+    Number.isFinite(group?.roll) &&
+    group.roll >= DEFAULT_ACCURACY_MIN
+  );
+}
+
+function defaultStatExcluded(group) {
+  if (!group) return false;
+  if (DEFAULT_EXCLUDED_STAT.test(String(group.text || ''))) return true;
+  if (isFlatAccuracyGroup(group) && !isUsefulAccuracyGroup(group)) return true;
+  return false;
+}
+
 function defaultEnabledIds(grouped, item = {}, limit = 4) {
   const archetype = archetypeFor(item);
-  const excluded = /\b(mana|attributes?|strength|dexterity|intelligence|stun)\b/i;
   const scored = grouped
     // Basic rune stats (e.g. a Lesser Storm Rune's Adds 1 to 10 Lightning
     // Damage) are socket fillers, not comparable affixes. High-tier runes,
@@ -1647,11 +1671,11 @@ function defaultEnabledIds(grouped, item = {}, limit = 4) {
     // Map mods can be numberless (chilled ground, charge stealing) and still change
     // what the map is; keep them as presence filters.
     .filter((group) => archetype === 'map' || group.roll > 0 || group.bounds || group.presence)
-    .filter((group) => !excluded.test(String(group.text || '')))
+    .filter((group) => !defaultStatExcluded(group))
     .map((group) => {
       const quality =
         group.bounds && group.bounds.max > 0 ? Math.min(1, group.roll / group.bounds.max) : 0.6;
-      return { id: group.id, archetype, score: statWeight(group.text, archetype) * (0.5 + 0.5 * quality) };
+      return { id: groupKey(group), archetype, score: statWeight(group.text, archetype) * (0.5 + 0.5 * quality) };
     })
     .sort((a, b) => b.score - a.score);
 
@@ -1663,20 +1687,39 @@ function defaultEnabledIds(grouped, item = {}, limit = 4) {
  * the exact selection can be unit-tested without network metadata.
  */
 function selectRareDefaultIds(grouped, item = {}, { isMap = false, limit = 4 } = {}) {
-  const excluded = /\b(mana|attributes?|strength|dexterity|intelligence|stun)\b/i;
   const ids = defaultEnabledIds(grouped, item, isMap ? 2 : limit).filter((id) => {
-    const group = grouped.find((entry) => entry.id === id);
-    return !group || !excluded.test(String(group.text || ''));
+    const group = grouped.find((entry) => groupKey(entry) === id);
+    return !group || !defaultStatExcluded(group);
   });
-  // Every T3-or-better roll is part of what makes the item worth pricing.
-  // Mana and attributes are deliberately left unchecked.
+  // Every useful T1–T7 roll is part of what makes the item worth pricing.
+  // Mana, attributes, stun and low accuracy are deliberately left unchecked.
   const highTier = grouped
     .filter((group) => {
       if (group.tier === null || group.tier === undefined) return false;
       const tier = Number(group.tier);
-      return Number.isFinite(tier) && tier <= 3 && !excluded.test(String(group.text || ''));
+      return Number.isFinite(tier) && tier >= 1 && tier <= 7 && !defaultStatExcluded(group);
     })
-    .map((group) => group.id);
+    .map(groupKey);
+  // Extra skill/level rolls are always worth constraining, regardless of tier:
+  // +1/+2 to a skill is a different product, so the search keeps the exact level.
+  const levelIds = grouped
+    .filter((group) => exactLevelRoll(group) !== null)
+    .map(groupKey);
+  // High flat accuracy is meaningful even when it sits on a T8 hybrid stat;
+  // low accuracy is excluded above.
+  const usefulAccuracy = grouped.filter(isUsefulAccuracyGroup).map(groupKey);
+  // Pseudo totals inherit their worth from the mods they combine (e.g. pure +
+  // hybrid increased Physical Damage with a T6 pure roll). Include them when
+  // at least one contributing mod is useful by tier.
+  const pseudoUseful = grouped
+    .filter((group) => {
+      if (!group.pseudo || defaultStatExcluded(group)) return false;
+      return (group.mods || []).some((mod) => {
+        const tier = Number(mod?.tier);
+        return Number.isFinite(tier) && tier >= 1 && tier <= 7;
+      });
+    })
+    .map(groupKey);
   // Fractured and corruption mods are part of the item identity.
   const identity = grouped
     .filter((group) =>
@@ -1684,7 +1727,7 @@ function selectRareDefaultIds(grouped, item = {}, { isMap = false, limit = 4 } =
         (mod) => mod.sourceType === 'fractured' || /^corrupted/i.test(String(mod.label || ''))
       )
     )
-    .map((group) => group.id);
+    .map(groupKey);
   // High-tier rune / soul-core stats are few and valuable, so keep them even
   // when they fall outside the top-N affix cap.
   const strongRunes = grouped
@@ -1696,7 +1739,7 @@ function selectRareDefaultIds(grouped, item = {}, { isMap = false, limit = 4 } =
       const info = runeInfoForGroup(group);
       return Boolean(info && DEFAULT_RUNE_TIERS.has(info.tier));
     })
-    .map((group) => group.id);
+    .map(groupKey);
   // Total elemental resistance is always worth constraining by default, even
   // when the item's only resistance roll is an implicit (which is otherwise
   // left unticked) or a single explicit roll.
@@ -1709,24 +1752,36 @@ function selectRareDefaultIds(grouped, item = {}, { isMap = false, limit = 4 } =
             group.id === 'pseudo.pseudo_total_elemental_resistance' &&
             (group.roll > 0 || group.bounds)
         )
-        .map((group) => group.id);
+        .map(groupKey);
   // Enchantments (instilled / Enhancement allocations such as Twisted Amulet's
   // two "Allocates ..." lines) are part of the item's identity. They are
   // usually numberless presence filters, so the value-based top-N would drop
   // them; always keep them ticked.
   const enchantIds = grouped
     .filter((group) => (group.mods || []).some((mod) => mod.type === 'enchant'))
-    .map((group) => group.id);
-  return [
+    .map(groupKey);
+  const selected = new Set([
     ...new Set([
       ...enchantIds,
       ...identity,
       ...ids,
       ...highTier,
       ...strongRunes,
-      ...pseudoResistance
+      ...pseudoResistance,
+      ...pseudoUseful,
+      ...usefulAccuracy,
+      ...levelIds
     ])
-  ];
+  ]);
+  const levelSet = new Set(levelIds);
+  for (const id of [...selected]) {
+    // Exact +level rolls override the exclusions: "any kind of extra level
+    // stat" is always checked. Everything else obeys the useful-stat rules.
+    if (levelSet.has(id)) continue;
+    const group = grouped.find((entry) => groupKey(entry) === id);
+    if (group && defaultStatExcluded(group)) selected.delete(id);
+  }
+  return [...selected];
 }
 
 /* ---------------- mercenaries ---------------- */
@@ -1802,11 +1857,46 @@ function mercenaryMods(item, stats) {
 
 /* ---------------- filters ---------------- */
 
+/** Stable row identity: stat ids repeat for hybrid/pure mod pairs, keys do not. */
+function groupKey(group) {
+  return (group && (group.key || group.id)) || '';
+}
+
+/**
+ * PoE2's trade site treats an explicit stat filter as the sum of every mod
+ * contributing that stat (e.g. 67% increased Physical Damage + the 18% part of
+ * a hybrid inc-phys/accuracy prefix = 85%). Hybrid and pure mods therefore
+ * collapse into one filter row whose minimum is the combined roll.
+ *
+ * Only single-number explicit stats are combined here: multi-value stats such
+ * as "Adds # to # Physical Damage" keep their own rows, and PoE1 uses its
+ * pseudo stat ids instead.
+ */
+function canAggregateExplicitStat(mod, stat, { game = 'poe1', isRune = false, usePseudo = false, pseudoGrouping = true } = {}) {
+  if (game !== 'poe2' || isRune || usePseudo || !pseudoGrouping || !mod || !stat) return false;
+  if (String(mod.type || '') !== 'explicit') return false;
+  const id = String(stat.id || '');
+  if (!id.startsWith('explicit.') || id.includes('|')) return false;
+  const text = String(stat.text || '');
+  return (text.match(/#/g) || []).length === 1;
+}
+
+function aggregateExplicitDisplay(group) {
+  const text = String(group.text || '');
+  const hashes = (text.match(/#/g) || []).length;
+  if (hashes === 1 && group.bounds && Number.isFinite(group.bounds.min) && Number.isFinite(group.bounds.max)) {
+    const low = Number.isInteger(group.bounds.min) ? group.bounds.min : Math.round(group.bounds.min * 10) / 10;
+    const high = Number.isInteger(group.bounds.max) ? group.bounds.max : Math.round(group.bounds.max * 10) / 10;
+    return withValue(text, `${group.roll}(${low}-${high})`);
+  }
+  return withValue(text, group.roll);
+}
+
 /**
  * Collapse resolved mods into filter rows. Aggregatable stats become one pseudo
  * filter (sum of every matching roll); everything else stays explicit.
  */
-function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fixedTexts = null } = {}) {
+function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fixedTexts = null, game = 'poe1' } = {}) {
   const groups = new Map();
   let explicitIndex = 0;
 
@@ -1848,7 +1938,16 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
         : null;
     const usePseudo = Boolean(pseudoId);
     const factor = usePseudo ? pseudoRule.factor : 1;
-    const id = usePseudo ? pseudoId : `${stat.id}#${explicitIndex++}`;
+    // PoE2 sums same-stat explicit mods on the trade site (pure + hybrid
+    // increased Physical Damage, etc.); keep them in one group keyed by the
+    // real stat id so one filter minimum describes the combined roll.
+    const aggregateExplicit = canAggregateExplicitStat(mod, stat, {
+      game,
+      isRune,
+      usePseudo,
+      pseudoGrouping: usePseudoGrouping
+    });
+    const id = usePseudo ? pseudoId : aggregateExplicit ? stat.id : `${stat.id}#${explicitIndex++}`;
 
     let group = groups.get(id);
     if (!group) {
@@ -1856,9 +1955,10 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
         id: usePseudo ? pseudoId : stat.id,
         key: id,
         pseudo: usePseudo,
+        aggregatedExplicit: aggregateExplicit,
         text: usePseudo ? stats.byId.get(pseudoId).text : stat.text,
-        display: usePseudo ? null : mod.display || mod.text,
-        tier: usePseudo ? null : mod.tier || null,
+        display: usePseudo || aggregateExplicit ? null : mod.display || mod.text,
+        tier: usePseudo || aggregateExplicit ? null : mod.tier || null,
         mercenary: mod.mercenary || null,
         linkGroup: mod.linkGroup === undefined ? null : mod.linkGroup,
         rolls: [],
@@ -1930,15 +2030,29 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
           }
         : null;
     group.exactRoll = isExactLevelRollText(group.text);
-    if (group.pseudo) group.display = withValue(group.text, group.roll);
+    if (group.aggregatedExplicit) {
+      if (group.mods.length > 1) {
+        // A hybrid/pure pair is presented like a pseudo total but queries the
+        // real explicit stat: PoE2's trade sums the contributing mods itself.
+        group.pseudo = true;
+        group.tier = null;
+        group.display = aggregateExplicitDisplay(group);
+      } else {
+        const only = group.mods[0];
+        group.display = only.display || only.text;
+        group.tier = only.tier ?? null;
+      }
+    } else if (group.pseudo) {
+      group.display = withValue(group.text, group.roll);
+    }
   }
   return list;
 }
 
 /**
  * Minimum accepted value for a filter row.
- * Pseudo totals use a 15% margin (their market is broad); ranged explicit mods
- * start on the item's own roll inside the affix band.
+ * Ranged mods and pseudo totals start at most 5% below the item's own roll and
+ * never below the band floor; user-driven widening uses the larger margins.
  */
 function uniqueDefaultMin(roll, bounds, { corrupted = false } = {}) {
   if (!Number.isFinite(roll)) return null;
@@ -1993,7 +2107,7 @@ function groupMin(group, item, mins, margin, rangeMin) {
   // +3 must search as +3, never +2.
   const exact = exactLevelRoll(group);
   if (exact !== null) return exact;
-  const override = mins && mins[group.id];
+  const override = mins && mins[groupKey(group)];
   if (Number.isFinite(override)) {
     // A negative unique roll cannot be "at least 0". An empty number input
     // serializes as 0; treat that as "use the item's negative roll" instead of
@@ -2015,16 +2129,27 @@ function groupMin(group, item, mins, margin, rangeMin) {
     return uniqueDefaultMin(group.roll, group.bounds, { corrupted: group.corrupted });
   }
 
-  // "This affix band and better": the lowest roll of the tier the item rolled.
-  // Anything worse than the tier's floor is excluded, anything at or above it
-  // (same tier or better tiers) is included.
-  if (group.bounds) return group.bounds.min;
+  // Default: never start more than 5% below the item's own roll, and never
+  // below the tier's floor. Searching far into the tier or lower tiers is an
+  // explicit widen action, not the default.
+  if (group.bounds) {
+    if (rangeMin) return Math.floor(group.bounds.min);
+    const floor = Math.floor(group.bounds.min);
+    if (group.roll < 0) return Math.max(floor, Math.floor(group.roll * 0.95));
+    return Math.max(floor, Math.ceil(group.roll * 0.95));
+  }
   if (rangeMin) return null;
 
-  if (group.pseudo) return Math.max(1, Math.round(group.roll * 0.85));
+  if (group.pseudo) {
+    if (group.roll < 0) return Math.floor(group.roll * 0.95);
+    return Math.max(1, Math.ceil(group.roll * 0.95));
+  }
   // Negative rolls (e.g. "-1 Prefix Modifier allowed", negative resistances)
   // must search at/below the printed value, not clamp up to a positive 1.
   if (group.roll < 0) return Math.floor(group.roll * margin);
+  // The default margin is 5%; larger user-driven widen steps keep their old
+  // rounding (floor) so widening still opens the market noticeably.
+  if (margin >= 0.95) return Math.max(1, Math.ceil(group.roll * margin));
   return Math.max(1, Math.floor(group.roll * margin));
 }
 
@@ -2036,11 +2161,13 @@ function widenSteps(item, active) {
   const exact = active.filter((group) => exactLevelRoll(group) !== null);
   const others = active.filter((group) => exactLevelRoll(group) === null);
   const keep = (count) => {
-    const ids = new Set(others.slice(0, count).map((group) => group.id));
-    return active.filter((group) => exactLevelRoll(group) !== null || ids.has(group.id));
+  const ids = new Set(others.slice(0, count).map(groupKey));
+  return active.filter((group) => exactLevelRoll(group) !== null || ids.has(groupKey(group)));
   };
   const ranged = active.some((group) => group.bounds);
-  const steps = [{ margin: 0.9, mods: active, rangeMin: false }];
+  // First (default) pass: at most 5% below the item's rolls. Later steps are
+  // user-driven widening and can use the wider margins.
+  const steps = [{ margin: 0.95, mods: active, rangeMin: false }];
 
   if (ranged) {
     steps.push({ margin: 0.9, mods: active, rangeMin: true });
@@ -2135,10 +2262,10 @@ function uniqueRelaxationGroups(groups) {
   const seen = new Set();
   const add = (list) => {
     // Exact +level rolls are never dropped or relaxed to presence-only.
-    const ids = new Set([...list, ...exact].map((group) => group.id));
-    // Preserve the item's original reading order in the query.
-    const ordered = groups.filter((group) => ids.has(group.id));
-    const key = ordered.map((group) => group.id).join(',');
+  const ids = new Set([...list, ...exact].map(groupKey));
+  // Preserve the item's original reading order in the query.
+  const ordered = groups.filter((group) => ids.has(groupKey(group)));
+  const key = ordered.map(groupKey).join(',');
     if (seen.has(key)) return;
     seen.add(key);
     candidates.push(ordered);
@@ -2190,7 +2317,7 @@ function cleanBaseForLookup(text) {
 function twiceCorruptedQueryFlag(item, corruptionGroups, enabledIds) {
   if (!item?.twiceCorrupted || !Array.isArray(corruptionGroups) || !corruptionGroups.length) return false;
   const enabled = new Set(enabledIds || []);
-  return corruptionGroups.every((group) => enabled.has(group.id));
+  return corruptionGroups.every((group) => enabled.has(groupKey(group)));
 }
 
 /**
@@ -2203,7 +2330,7 @@ function twiceCorruptedForSpecs(item, corruptionGroups, specs) {
   return twiceCorruptedQueryFlag(
     item,
     corruptionGroups,
-    (specs || []).map((spec) => spec.id)
+    (specs || []).map((spec) => spec.key || spec.id)
   );
 }
 
@@ -2228,13 +2355,14 @@ function filterRelaxationInfo(
   );
   const applied = appliedIds instanceof Set ? appliedIds : new Set(appliedIds || []);
   const enabled = (filters || []).filter((filter) => filter.enabled);
+  const filterKeyOf = (filter) => filter.key || filter.id;
   return {
-    appliedCount: enabled.filter((filter) => applied.has(filter.id)).length,
+    appliedCount: enabled.filter((filter) => applied.has(filterKeyOf(filter))).length,
     relaxedFilters: widened
       ? enabled
-          .filter((filter) => !applied.has(filter.id))
+          .filter((filter) => !applied.has(filterKeyOf(filter)))
           .map((filter) => ({
-            id: filter.id,
+            id: filterKeyOf(filter),
             text: filter.display || filter.text || filter.id
           }))
       : []
@@ -2252,13 +2380,15 @@ function filterRelaxationInfo(
 function applyAppliedFilterValues(filters, appliedSpecs) {
   const list = Array.isArray(filters) ? filters : [];
   const specs = Array.isArray(appliedSpecs) ? appliedSpecs : [];
-  const appliedIds = new Set(specs.map((spec) => spec.id));
+  const specKeyOf = (spec) => spec.key || spec.id;
+  const appliedIds = new Set(specs.map(specKeyOf));
   const usedMins = new Map(
-    specs.filter((spec) => Number.isFinite(spec.min)).map((spec) => [spec.id, spec.min])
+    specs.filter((spec) => Number.isFinite(spec.min)).map((spec) => [specKeyOf(spec), spec.min])
   );
   for (const filter of list) {
-    filter.applied = appliedIds.has(filter.id);
-    if (usedMins.has(filter.id)) filter.min = usedMins.get(filter.id);
+    const key = filter.key || filter.id;
+    filter.applied = appliedIds.has(key);
+    if (usedMins.has(key)) filter.min = usedMins.get(key);
     // Trade filters for affixes and defences are whole numbers. Averaging a
     // two-placeholder stat produced values like 5.5, which the trade site does
     // not use. Weapon speed/DPS keep their legitimate decimals.
@@ -3287,10 +3417,17 @@ async function priceMap(item, { league, cacheDir, onProgress = () => {}, listing
 /* ---------------- price check ---------------- */
 
 /**
- * Bases whose identity cannot be replaced by "any item of this class": jewellery
- * bases carry different implicits/mod pools, flasks and charms carry their own
- * effect, jewels are entirely base-driven, and high-tier normal/magic bases are
- * the crafting item itself.
+ * Bases whose identity cannot be replaced by "any item of this class": flasks
+ * and charms carry their own effect, jewels are entirely base-driven, endgame
+ * bases define their mechanic, special bases carry build-defining implicits,
+ * and high-tier normal/magic bases are the crafting item itself.
+ *
+ * Ordinary rare jewellery and "Expert" base variants are deliberately not
+ * pinned by default: they search their trade category, and the user can still
+ * tick "Exact base only" when they want that specific base. (Rare amulets/rings
+ * previously defaulted to exact base; that made "Open in Trade" searches far
+ * narrower than the equivalent GGG browser search.) Normal/magic jewellery is
+ * still a base item market (white/blue crafting bases), so it stays pinned.
  */
 function isImportantBase(item, game) {
   const itemClass = String(item.itemClass || '');
@@ -3324,12 +3461,10 @@ function isImportantBase(item, game) {
     ) {
       return true;
     }
-    // Matrix class names are plural for jewellery ("Rings", "Amulets",
-    // "Belts"); accept both forms so the exact base (and its implicit) is
-    // pinned for normal/rare jewellery too.
-    if (/^(?:rings?|amulets?|belts?)$/i.test(baseClass)) return true;
+    // White/blue jewellery is a crafting-base market; rare jewellery is left on
+    // the trade category unless the user ticks Exact base.
+    if (/^(?:rings?|amulets?|belts?)$/i.test(baseClass) && /^(normal|magic)$/i.test(item.rarity)) return true;
     if (/grants skill|charm slot/i.test(implicit)) return true;
-    if (/expert/i.test(item.baseType || '')) return true;
     if (/^(normal|magic)$/i.test(item.rarity) && Number(base.req_level) >= 60) return true;
   } catch {
     /* no matrix database */
@@ -3595,6 +3730,9 @@ async function priceCheck({
     const variantSensitive =
       /^Replica\s/i.test(item.name) ||
       /^Watcher'?s Eye$/i.test(item.name) ||
+      // Prism of Belief's only explicit mod is a chosen skill option; a cached
+      // single layout would pin one skill (e.g. Grim Feast) across all copies.
+      /^Prism of Belief$/i.test(item.name) ||
       /foulborn|vestigial|relic/i.test(item.variant || '') ||
       /^(?:Vestigial|Foulborn)\s/i.test(item.baseType || '') ||
       item.mods.some((mod) => /Level of all .*Gems/i.test(mod.text));
@@ -3607,8 +3745,13 @@ async function priceCheck({
         layout = await getUniqueLayout(item, { league, cacheDir, game });
       }
       if (layout) {
-        const originalMods = item.mods;
-        applyLayout(item, layout, originalMods);
+        // A layout that pins a "|option" stat must not be used to fabricate
+        // mods for an unreadable copy, or every copy looks like that option.
+        const optionLayout = (layout.mods || []).some((entry) => String(entry.statId || '').includes('|'));
+        if (!(optionLayout && item.mods.length === 0)) {
+          const originalMods = item.mods;
+          applyLayout(item, layout, originalMods);
+        }
       }
     }
   }
@@ -4064,7 +4207,8 @@ async function priceCheck({
     // total life, etc.). Only uniques are excluded because they are searched by
     // name/roll instead of by comparable rare affixes.
     pseudo: item.rarity !== 'unique',
-    fixedTexts
+    fixedTexts,
+    game
   });
   const heistGroups = blueprintGroups(item);
   grouped.push(...heistGroups);
@@ -4139,7 +4283,7 @@ async function priceCheck({
               (mod) => mod.type === 'implicit' && !isBaseImplicit(mod.text)
             )
           )
-          .map((group) => group.id)
+          .map(groupKey)
       : [];
   // A ranged base implicit (e.g. "(70-100)% increased Elemental Damage with
   // Melee Weapons", Heist equipment, Grafts) is rolled per item even though
@@ -4156,7 +4300,7 @@ async function priceCheck({
               (mod) => mod.type === 'implicit' && isBaseImplicit(mod.text)
             )
           )
-          .map((group) => group.id)
+          .map(groupKey)
       : [];
   // A fresh clipboard read can arrive as an empty selection from an older
   // renderer state. For uniques that means "use the defaults", not "price with
@@ -4187,7 +4331,7 @@ async function priceCheck({
           // corruption implicits all matter. Marking all of them by default is
           // safer than guessing which fixed row is actually a random variant;
           // users can untick rows they don't care about.
-          grouped.map((group) => group.id)
+          grouped.map(groupKey)
         : item.rarity === 'rare' ||
             item.rarity === 'magic' ||
             viscera ||
@@ -4203,7 +4347,7 @@ async function priceCheck({
   if (enabledIds === undefined && endgameItem) {
     const endgameMods = grouped
       .filter((group) => (group.mods || []).some((mod) => mod.type !== 'implicit'))
-      .map((group) => group.id);
+      .map(groupKey);
     defaultIds = [...new Set([...defaultIds, ...endgameMods])];
   }
   // Corruption implicits are part of the item's identity even on magic/rare/map
@@ -4211,7 +4355,7 @@ async function priceCheck({
   if (enabledIds === undefined) {
     const corruptedIds = grouped
       .filter((group) => group.mods.some((mod) => /^corrupted/i.test(String(mod.label || ''))))
-      .map((group) => group.id);
+      .map(groupKey);
     defaultIds = [...new Set([...corruptedIds, ...defaultIds])];
   }
   if (enabledIds === undefined && randomImplicitIds.length) {
@@ -4226,9 +4370,9 @@ async function priceCheck({
   if (enabledIds === undefined && logbookGroups.length) {
     const undergroundIds = grouped
       .filter((group) => group.id === 'implicit.stat_1160596338')
-      .map((group) => group.id);
+      .map(groupKey);
     defaultIds = [
-      ...new Set([...defaultIds, ...logbookGroups.map((group) => group.id), ...undergroundIds])
+      ...new Set([...defaultIds, ...logbookGroups.map(groupKey), ...undergroundIds])
     ];
   }
   // Elemental resistance is a default price dimension for every non-unique
@@ -4241,13 +4385,13 @@ async function priceCheck({
           group.id === 'pseudo.pseudo_total_elemental_resistance' &&
           (group.roll > 0 || group.bounds)
       )
-      .map((group) => group.id);
+      .map(groupKey);
     defaultIds = [...new Set([...defaultIds, ...pseudoResistance])];
   }
   // Support gems follow their skill in the clipboard when it prints links, but the
   // order is not guaranteed; never drop a support from the query because its skill
   // is unticked — the user's ticks are the truth.
-  const active = grouped.filter((group) => defaultIds.includes(group.id));
+  const active = grouped.filter((group) => defaultIds.includes(groupKey(group)));
   // Endgame implicits that GGG does not index as stats (tablet mechanic/uses,
   // logbook biome, Inscribed Ultimatum/Trial Coin/Breachstone level lines) are
   // fixed by the pinned base, not unfilterable modifiers. Keep them out of
@@ -4308,20 +4452,22 @@ async function priceCheck({
   const propertyRows = propertyFilterRows(item, { enabledIds, mins, maxs, ocr: fromOcr, game });
   const groupSpecsFor = (groups, { margin = attempt.margin, rangeMin = attempt.rangeMin } = {}) =>
     groups.map((group) => {
+      const key = groupKey(group);
       const exact = exactLevelRoll(group);
       const min = exact !== null ? exact : groupMin(group, item, mins, margin, rangeMin);
       const max =
         exact !== null
           ? exact
-          : Number.isFinite(maxs[group.id])
-            ? Math.round(maxs[group.id])
+          : Number.isFinite(maxs[key])
+            ? Math.round(maxs[key])
             : null;
       // Timeless jewels are identified by their seed; a range would mix outcomes.
       if (/^explicit\.pseudo_timeless_jewel_/.test(group.id)) {
-        return { id: group.id, min: group.roll, max: group.roll, exact: true };
+        return { id: group.id, key, min: group.roll, max: group.roll, exact: true };
       }
       return {
         id: group.id,
+        key,
         min,
         max,
         negated: Boolean(group.negated),
@@ -4344,11 +4490,12 @@ async function priceCheck({
       .filter((group) =>
         enabledIds === undefined
           ? group.enabledByDefault !== false
-          : enabledIds.includes(group.id)
+          : enabledIds.includes(groupKey(group))
       )
       .map((group) => ({
         id: group.id,
-        min: Number.isFinite(mins[group.id]) ? Math.round(mins[group.id]) : group.roll,
+        key: groupKey(group),
+        min: Number.isFinite(mins[groupKey(group)]) ? Math.round(mins[groupKey(group)]) : group.roll,
         max: null
       })),
     ...propertyRows
@@ -4361,7 +4508,7 @@ async function priceCheck({
   // these base specs instead of dropping to name/base only.
   const modSpecIds = new Set(groupSpecsFor(attempt.mods).map((spec) => spec.id));
   const baseSpecs = specs.filter((spec) => !modSpecIds.has(spec.id));
-  const corruptGroupIds = new Set(corruptImplicitGroups.map((group) => group.id));
+  const corruptGroupIds = new Set(corruptImplicitGroups.map(groupKey));
   // Twice Corrupted depends on which corruption implicits are actually in the
   // query. The 0.98.1 rule: only require twice-corrupted listings when every
   // corruption implicit is being searched. A fallback that drops one of them
@@ -4377,8 +4524,8 @@ async function priceCheck({
     const exactGroups = all.filter((group) => exactLevelRoll(group) !== null);
     const keepExact = (groups) => {
       if (!exactGroups.length) return groups;
-      const ids = new Set([...groups, ...exactGroups].map((group) => group.id));
-      return all.filter((group) => ids.has(group.id));
+      const ids = new Set([...groups, ...exactGroups].map(groupKey));
+      return all.filter((group) => ids.has(groupKey(group)));
     };
     const seen = new Set();
     const out = [];
@@ -4389,6 +4536,7 @@ async function priceCheck({
             const exact = exactLevelRoll(group);
             return {
               id: group.id,
+              key: groupKey(group),
               min: exact,
               max: exact,
               negated: Boolean(group.negated),
@@ -4401,7 +4549,7 @@ async function priceCheck({
         ...(withBase ? baseSpecs : []),
         ...modSpecs
       ];
-      const key = alt.map((spec) => `${spec.id}:${spec.min ?? ''}:${spec.max ?? ''}`).join('|');
+      const key = alt.map((spec) => `${spec.key || spec.id}:${spec.min ?? ''}:${spec.max ?? ''}`).join('|');
       if (seen.has(key)) return;
       seen.add(key);
       out.push({ groups, alt });
@@ -4419,16 +4567,16 @@ async function priceCheck({
     // the full query empty on a twice-corrupted unique. Try keeping the
     // explicit unique mods (with presence-only corruption implicits, then
     // without any) before falling back to name/base.
-    add(all.filter((group) => !corruptGroupIds.has(group.id) || group.presence || (!group.roll && !group.bounds)));
-    add(all.filter((group) => !corruptGroupIds.has(group.id)));
+    add(all.filter((group) => !corruptGroupIds.has(groupKey(group)) || group.presence || (!group.roll && !group.bounds)));
+    add(all.filter((group) => !corruptGroupIds.has(groupKey(group))));
     // Armour/ES/Block properties can be what makes a corrupted unique's exact
     // roll query empty; keep the mod filters but drop the property floors.
-    add(all.filter((group) => !corruptGroupIds.has(group.id)), false);
+    add(all.filter((group) => !corruptGroupIds.has(groupKey(group))), false);
     for (const groups of uniqueRelaxationGroups(all)) {
       add(groups);
-      add(groups.filter((group) => !corruptGroupIds.has(group.id)));
+      add(groups.filter((group) => !corruptGroupIds.has(groupKey(group))));
       add(groups, false);
-      add(groups.filter((group) => !corruptGroupIds.has(group.id)), false);
+      add(groups.filter((group) => !corruptGroupIds.has(groupKey(group))), false);
     }
     add([]);
     return out.slice(0, 10);
@@ -4457,6 +4605,7 @@ async function priceCheck({
           : null;
       return {
         id: group.id,
+        key: groupKey(group),
         text: group.text,
         display: group.display,
         roll,
@@ -4482,18 +4631,18 @@ async function priceCheck({
         enabled: group.heist
           ? enabledIds === undefined
             ? group.enabledByDefault !== false
-            : enabledIds.includes(group.id)
-          : defaultIds.includes(group.id),
+            : enabledIds.includes(groupKey(group))
+          : defaultIds.includes(groupKey(group)),
         min: group.heist
-          ? Number.isFinite(mins[group.id])
-            ? Math.round(mins[group.id])
+          ? Number.isFinite(mins[groupKey(group)])
+            ? Math.round(mins[groupKey(group)])
             : group.roll
           : groupMin(group, item, mins, attempt.margin, attempt.rangeMin),
         max:
           exactRoll !== null
             ? exactRoll
-            : Number.isFinite(maxs[group.id])
-              ? Math.round(maxs[group.id])
+            : Number.isFinite(maxs[groupKey(group)])
+              ? Math.round(maxs[groupKey(group)])
               : null,
         exact: exactRoll !== null,
         bounds
@@ -4669,7 +4818,7 @@ async function priceCheck({
       for (const candidate of uniqueFallbackCandidates()) {
         try {
           onProgress('unique-relax', {
-            kept: candidate.groups.map((group) => group.id),
+            kept: candidate.groups.map(groupKey),
             dropped: attempt.mods.length - candidate.groups.length
           });
           const alt = await runSearch(
@@ -4680,7 +4829,7 @@ async function priceCheck({
             searchOptionsForSpecs(candidate.alt)
           );
           onProgress('unique-relax-result', {
-            kept: candidate.groups.map((group) => group.id),
+            kept: candidate.groups.map(groupKey),
             total: alt.total ?? null
           });
           if ((alt.total || 0) > 0) {
@@ -4827,7 +4976,7 @@ async function priceCheck({
     for (const candidate of uniqueFallbackCandidates()) {
       try {
         onProgress('unique-relax', {
-          kept: candidate.groups.map((group) => group.id),
+          kept: candidate.groups.map(groupKey),
           dropped: attempt.mods.length - candidate.groups.length
         });
         const alt = await runSearch(
@@ -4838,7 +4987,7 @@ async function priceCheck({
           searchOptionsForSpecs(candidate.alt)
         );
         onProgress('unique-relax-result', {
-          kept: candidate.groups.map((group) => group.id),
+          kept: candidate.groups.map(groupKey),
           total: alt.total ?? null
         });
         if ((alt.total || 0) > 0) {
@@ -4903,8 +5052,8 @@ async function priceCheck({
     }
   }
 
-  const usedIds = new Set((chosen.mods || []).map((group) => group.id));
-  const appliedIds = new Set(appliedSpecs.map((spec) => spec.id));
+  const usedIds = new Set((chosen.mods || []).map(groupKey));
+  const appliedIds = new Set(appliedSpecs.map((spec) => spec.key || spec.id));
   const url = tradeUrl(league, search.id, game);
 
   // Only the filters that actually ran stay ticked, and explicit values win.

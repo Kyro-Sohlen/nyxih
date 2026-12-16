@@ -385,3 +385,150 @@ test('influence listing labels only use exclusive stat ids', () => {
   assert.equal(labels.get('implicit.stat_1880071428'), undefined);
   assert.ok(labels.size > 0);
 });
+
+test('PoE2 sums pure and hybrid increased Physical Damage into one explicit stat filter', () => {
+  const incPhys = { id: 'explicit.stat_1509134228', text: '#% increased Physical Damage', type: 'explicit' };
+  const stats = { byId: new Map([[incPhys.id, incPhys]]) };
+  const make = (value, bounds, tier) => ({
+    mod: {
+      text: `${value}% increased Physical Damage`,
+      display: `${value}(${bounds.min}-${bounds.max})% increased Physical Damage`,
+      values: [value],
+      bounds,
+      type: 'explicit',
+      label: 'prefix',
+      tier
+    },
+    stat: incPhys
+  });
+  const groups = groupFilters(
+    [make(67, { min: 65, max: 84 }, 6), make(18, { min: 15, max: 19 }, 8)],
+    stats,
+    { game: 'poe2' }
+  );
+  assert.equal(groups.length, 1);
+  const [group] = groups;
+  assert.equal(group.id, incPhys.id);
+  assert.equal(group.key, incPhys.id);
+  assert.equal(group.pseudo, true);
+  assert.equal(group.mods.length, 2);
+  assert.equal(group.roll, 85);
+  assert.deepEqual(group.bounds, { min: 80, max: 103 });
+  assert.equal(group.display, '85(80-103)% increased Physical Damage');
+  // 5% margin under the combined roll, floored at the combined band minimum.
+  assert.equal(groupMin(group, { rarity: 'rare' }, {}, 0.95, false), 81);
+
+  // The query carries one summed explicit filter; GGG adds pure + hybrid rolls.
+  const body = buildQuery(
+    {
+      rarity: 'rare',
+      name: 'Woe Edge',
+      baseType: 'Ritual Sword',
+      tradeBase: 'Ritual Sword',
+      itemClass: 'Two Hand Swords',
+      mods: []
+    },
+    [{ id: group.id, min: 81, max: null }],
+    { game: 'poe2', category: 'weapon.twosword' }
+  );
+  const statFilters = body.query.stats.flatMap((entry) => entry.filters || []);
+  assert.equal(statFilters.length, 1);
+  assert.equal(statFilters[0].id, incPhys.id);
+  assert.deepEqual(statFilters[0].value, { min: 81 });
+});
+
+test('PoE2 keeps the hybrid accuracy part as its own row with its own roll', () => {
+  const incPhys = { id: 'explicit.stat_1509134228', text: '#% increased Physical Damage', type: 'explicit' };
+  const accuracy = { id: 'explicit.stat_691932474', text: '# to Accuracy Rating', type: 'explicit' };
+  const stats = { byId: new Map([[incPhys.id, incPhys], [accuracy.id, accuracy]]) };
+  const resolutions = [
+    {
+      mod: {
+        text: '67% increased Physical Damage',
+        values: [67],
+        bounds: { min: 65, max: 84 },
+        type: 'explicit',
+        label: 'prefix',
+        tier: 6
+      },
+      stat: incPhys
+    },
+    {
+      mod: {
+        text: '18% increased Physical Damage',
+        values: [18],
+        bounds: { min: 15, max: 19 },
+        type: 'explicit',
+        label: 'prefix',
+        tier: 8
+      },
+      stat: incPhys
+    },
+    {
+      mod: {
+        text: '+18 to Accuracy Rating',
+        values: [18],
+        bounds: { min: 16, max: 20 },
+        type: 'explicit',
+        label: 'prefix',
+        tier: 8
+      },
+      stat: accuracy
+    }
+  ];
+  const groups = groupFilters(resolutions, stats, { game: 'poe2' });
+  assert.equal(groups.length, 2);
+  const phys = groups.find((group) => group.id === incPhys.id);
+  const acc = groups.find((group) => group.id === accuracy.id);
+  assert.equal(phys.roll, 85);
+  assert.equal(acc.pseudo, false);
+  assert.equal(acc.roll, 18);
+  assert.equal(acc.tier, 8);
+  assert.equal(groupMin(acc, { rarity: 'rare' }, {}, 0.95, false), 18);
+});
+
+test('PoE1 uses the total increased Physical Damage pseudo stat for hybrid pairs', () => {
+  const pseudoId = 'pseudo.pseudo_increased_physical_damage';
+  const incPhys = { id: 'explicit.stat_1509134228', text: '#% increased Physical Damage', type: 'explicit' };
+  const stats = {
+    byId: new Map([
+      [incPhys.id, incPhys],
+      [pseudoId, { id: pseudoId, text: '#% total increased Physical Damage' }]
+    ])
+  };
+  const mods = [67, 18].map((value) => ({
+    mod: {
+      text: `${value}% increased Physical Damage`,
+      values: [value],
+      bounds: { min: value - 2, max: value + 2 },
+      type: 'explicit'
+    },
+    stat: incPhys
+  }));
+  const groups = groupFilters(mods, stats, { game: 'poe1' });
+  assert.equal(groups.length, 1);
+  assert.equal(groups[0].id, pseudoId);
+  assert.equal(groups[0].pseudo, true);
+  assert.equal(groups[0].roll, 85);
+  assert.equal(groups[0].display, '85% total increased Physical Damage');
+});
+
+test('duplicate rows that cannot be summed keep unique keys and independent minimums', () => {
+  // Adds # to # Physical Damage is a two-placeholder stat, so rows stay
+  // separate; their keys must still differ so inputs do not overwrite each other.
+  const adds = { id: 'explicit.stat_1940865751', text: 'Adds # to # Physical Damage', type: 'explicit' };
+  const stats = { byId: new Map([[adds.id, adds]]) };
+  const mods = [
+    { text: 'Adds 7 to 14 Physical Damage', values: [7, 14], bounds: { min: 10.5, max: 16 }, type: 'explicit' },
+    { text: 'Adds 8 to 16 Physical Damage', values: [8, 16], bounds: { min: 12, max: 18 }, type: 'explicit' }
+  ];
+  const groups = groupFilters(mods.map((mod) => ({ mod, stat: adds })), stats, { game: 'poe2' });
+  assert.equal(groups.length, 2);
+  assert.equal(groups[0].id, adds.id);
+  assert.equal(groups[1].id, adds.id);
+  assert.notEqual(groups[0].key, groups[1].key);
+  assert.equal(groupMin(groups[0], { rarity: 'rare' }, {}, 0.95, false), 10);
+  assert.equal(groupMin(groups[0], { rarity: 'rare' }, { [groups[0].key]: 12 }, 0.95, false), 12);
+  assert.equal(groupMin(groups[1], { rarity: 'rare' }, { [groups[0].key]: 12 }, 0.95, false), 12);
+  assert.equal(groupMin(groups[1], { rarity: 'rare' }, { [groups[1].key]: 20 }, 0.95, false), 20);
+});

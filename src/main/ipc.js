@@ -383,12 +383,16 @@ function registerIpc(ctx) {
   });
 
   ipcMain.handle('nyxih:library:list', (_event, kind) => library.list(kind));
-  ipcMain.handle('nyxih:library:save', (_event, payload) =>
-    library.save(payload && payload.kind, payload || {})
-  );
-  ipcMain.handle('nyxih:library:delete', (_event, payload) =>
-    library.remove(payload && payload.kind, payload && payload.id)
-  );
+  ipcMain.handle('nyxih:library:save', (_event, payload) => {
+    const result = library.save(payload && payload.kind, payload || {});
+    if (payload && payload.kind === 'regex') broadcastLibrary('regex');
+    return result;
+  });
+  ipcMain.handle('nyxih:library:delete', (_event, payload) => {
+    const result = library.remove(payload && payload.kind, payload && payload.id);
+    if (payload && payload.kind === 'regex' && result) broadcastLibrary('regex');
+    return result;
+  });
   ipcMain.handle('nyxih:library:copy', (_event, text) => {
     clipboard.writeText(String(text || ''));
     return true;
@@ -402,6 +406,17 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:library:root', () => ({ path: library.root() }));
 
   ipcMain.handle('nyxih:regex:list', () => library.list('regex'));
+  ipcMain.handle('nyxih:regex:categories', () => library.regexCategories());
+  ipcMain.handle('nyxih:regex:category:save', (_event, payload) => {
+    const result = library.saveRegexCategory(payload || {});
+    broadcastLibrary('regex');
+    return result;
+  });
+  ipcMain.handle('nyxih:regex:category:delete', (_event, name) => {
+    const result = library.deleteRegexCategory(String(name || ''));
+    broadcastLibrary('regex');
+    return result;
+  });
   ipcMain.handle('nyxih:regex:paste', (_event, id) =>
     ctx.regexPaste ? ctx.regexPaste(String(id || '')) : { ok: false, reason: 'unavailable' }
   );
@@ -790,7 +805,17 @@ function registerIpc(ctx) {
       if (typeof ctx.tradeSearchOpenImported !== 'function') {
         return { ok: false, reason: 'unsupported' };
       }
-      return await ctx.tradeSearchOpenImported({ queryBody, league, game, label });
+      // Optional display labels from the price popup (stat id → label), so the
+      // imported Trade Search rows match the rows the user selected.
+      const statLabels = {};
+      if (payload.statLabels && typeof payload.statLabels === 'object' && !Array.isArray(payload.statLabels)) {
+        for (const [id, text] of Object.entries(payload.statLabels).slice(0, 80)) {
+          if (typeof id !== 'string' || !id || id.length > 120) continue;
+          if (typeof text !== 'string' || !text.trim()) continue;
+          statLabels[id] = text.trim().slice(0, 160);
+        }
+      }
+      return await ctx.tradeSearchOpenImported({ queryBody, league, game, label, statLabels });
     } catch (error) {
       return { ok: false, reason: error.code || 'error', message: error.message };
     }

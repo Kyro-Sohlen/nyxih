@@ -8,21 +8,21 @@
     <link rel="stylesheet" href="./styles/market.css" />
     <style>
       body { background: transparent; }
-      .fav-shell { height: 100%; display: flex; flex-direction: column; border: 1px solid rgba(200,168,96,.42); border-radius: 9px; overflow: hidden; background: linear-gradient(180deg, rgba(16,20,26,.97), rgba(8,10,13,.97)); box-shadow: 0 16px 40px rgba(0,0,0,.6); }
+      .fav-shell { height: 100%; display: flex; flex-direction: column; border: 1px solid var(--brass-line); border-radius: 9px; overflow: hidden; background: linear-gradient(180deg, var(--surface-top), var(--surface-bottom)); box-shadow: var(--shadow); }
       .fav-head { display: flex; align-items: center; gap: 6px; padding: 8px 9px; border-bottom: 1px solid var(--stroke); -webkit-app-region: drag; }
-      .fav-head strong { flex: 1; color: var(--brass-bright); font: 600 11px var(--font-display); letter-spacing: .08em; text-transform: uppercase; }
+      .fav-head strong { flex: 1; color: var(--brass-bright); font: 600 12px var(--font-display); letter-spacing: .08em; text-transform: uppercase; }
       .fav-head button { border: 0; background: transparent; color: var(--muted); font-size: 14px; cursor: pointer; -webkit-app-region: no-drag; }
       .fav-head button:hover { color: var(--text); }
       .fav-list { flex: 1; overflow: auto; padding: 5px; }
-      .fav-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px; padding: 6px 5px; border-bottom: 1px solid rgba(255,255,255,.045); }
+      .fav-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px; padding: 6px 5px; border-bottom: 1px solid var(--stroke); }
       .fav-pair { display: flex; align-items: center; gap: 5px; min-width: 0; }
       .fav-pair img { width: 20px; height: 20px; object-fit: contain; }
       .fav-copy { display: flex; flex-direction: column; min-width: 0; }
-      .fav-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 10.5px var(--font); color: var(--text); }
-      .fav-copy span { font: 9.5px var(--mono); color: var(--faint); }
-      .fav-change { align-self: center; font: 9.5px var(--mono); }
-      .fav-change.is-up { color: #84c98d; } .fav-change.is-down { color: #d38686; }
-      .fav-empty { color: var(--faint); font-size: 10px; padding: 12px; text-align: center; }
+      .fav-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 12px var(--font); color: var(--text); }
+      .fav-copy span { font: 12px var(--mono); color: var(--faint); }
+      .fav-change { align-self: center; font: 12px var(--mono); }
+      .fav-change.is-up { color: var(--good); } .fav-change.is-down { color: var(--danger); }
+      .fav-empty { color: var(--faint); font-size: 12px; padding: 12px; text-align: center; }
     </style>
   </head>
   <body>

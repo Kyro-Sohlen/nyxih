@@ -1,4 +1,5 @@
 import { esc, toast, debounce } from './lib.js';
+import { enhanceSelects } from './select-menu.js';
 import * as feedView from './views/feed.js';
 import * as settingsView from './views/settings.js';
 import * as customHotkeysView from './views/custom-hotkeys.js';
@@ -149,6 +150,7 @@ function renderActive() {
 
   panel.innerHTML = VIEWS[ctx.view].render(ctx);
   VIEWS[ctx.view].bind(panel, ctx);
+  enhanceSelects(panel);
   panel.scrollTop = scrollTop;
 
   if (focusId) {

@@ -84,17 +84,11 @@ function buildQuery(
     );
 
   const makeStatEntry = (filter, id = filter.id) => {
-    const pipe = String(filter.id).indexOf('|');
-    const option = pipe > 0 ? Number(String(filter.id).slice(pipe + 1)) : NaN;
-    if (Number.isFinite(option)) {
-      // Option stats (cluster small-passive grants, radius upgrades, …) use
-      // the base stat id plus value.option; a "|N" id is display-only.
-      return {
-        id: String(id).split('|')[0],
-        value: { option },
-        disabled: false,
-        hide: false
-      };
+    // Option stats carry their option in a "|N" suffix. GGG accepts the full
+    // qualified id, and some stats (e.g. Prism of Belief skill choices) ONLY
+    // match that way; the older base-id + value.option form returned 0 there.
+    if (String(id).includes('|')) {
+      return { id: String(id), disabled: false, hide: false };
     }
     const entry = { id, disabled: false, hide: false };
     const value = {};

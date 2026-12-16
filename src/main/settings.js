@@ -57,7 +57,7 @@ const DEFAULTS = {
   compare: { x: null, y: null, width: 940, height: 760 },
   // Price popup, note editor and regex palette remember their last screen position.
   price: { x: null, y: null },
-  regexPalette: { x: null, y: null, width: 300, height: 390 },
+  regexPalette: { x: null, y: null, width: 440, height: 440 },
   note: { x: null, y: null, width: 680, height: 620 },
   window: { width: 420, height: 780, x: null, y: null },
   // Where the always-visible lens button sits. Per-machine, per-user.
@@ -79,7 +79,7 @@ const DEFAULTS = {
       level: null
     }
   },
-  ui: { notes: '', lastView: 'mini', theme: 'blue', lensPlacement: 1 },
+  ui: { notes: '', lastView: 'mini', theme: 'blue', customColor: '#b79a68', lensPlacement: 1 },
   // Quest ids the player has ticked off, per game. Survives restarts.
   progress: { poe1: {}, poe2: {} },
   trade: {
@@ -93,6 +93,16 @@ const DEFAULTS = {
 };
 
 const GAMES = new Set(['poe1', 'poe2']);
+const THEMES = ['blue', 'brass', 'wraeclast', 'amethyst', 'graphite', 'custom'];
+
+function normalizeThemeColor(value, fallback = '#b79a68') {
+  const text = String(value || '').trim();
+  if (/^#[0-9a-f]{6}$/i.test(text)) return text.toLowerCase();
+  if (/^#[0-9a-f]{3}$/i.test(text)) {
+    return `#${text.slice(1).split('').map((c) => `${c}${c}`).join('')}`.toLowerCase();
+  }
+  return fallback;
+}
 
 /** Paths worth probing per game, in order of likelihood. */
 const LOG_CANDIDATES = {
@@ -252,8 +262,11 @@ function sanitize(patch) {
     if (['feed', 'regex', 'notes', 'mini', 'stopwatch', 'mini-categories', 'mini-runs', 'market', 'custom-hotkeys', 'settings'].includes(patch.ui.lastView)) {
       ui.lastView = patch.ui.lastView;
     }
-    if (['blue', 'brass', 'wraeclast', 'light', 'graphite'].includes(patch.ui.theme)) {
+    if (THEMES.includes(patch.ui.theme)) {
       ui.theme = patch.ui.theme;
+    }
+    if (typeof patch.ui.customColor === 'string') {
+      ui.customColor = normalizeThemeColor(patch.ui.customColor, DEFAULTS.ui.customColor);
     }
     if (Number.isFinite(patch.ui.lensPlacement)) ui.lensPlacement = Math.round(patch.ui.lensPlacement);
     if (Object.keys(ui).length) clean.ui = ui;
@@ -467,6 +480,10 @@ function load() {
     stored = {};
   }
   cache = merge(DEFAULTS, stored);
+  // Ivory was removed in favour of the dark Amethyst theme + custom colour;
+  // migrate any old stored selection instead of leaving the UI with no theme.
+  if (!THEMES.includes(cache.ui?.theme)) cache.ui.theme = 'blue';
+  cache.ui.customColor = normalizeThemeColor(cache.ui?.customColor, DEFAULTS.ui.customColor);
   if (!existed) {
     // A brand-new install used to start on PoE1 even when only the PoE2 client
     // was installed. Pick the only installed game's log instead.

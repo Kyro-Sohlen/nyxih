@@ -119,6 +119,55 @@ test('PoE2 leveling tips carry the corrected Act 4-6 facts', () => {
   assert.match(act6, /first Waystone/i);
 });
 
+test('PoE2 leveling tips carry the 2026-12-16 reward, weapon-set and trial corrections', () => {
+  const allTips = POE2_LEVELING_TIPS.groups.flatMap((group) => group.items).join('\n');
+  assert.match(allTips, /Weapon Set points: the campaign gives 24 \(12 rewards × 2/);
+  assert.match(allTips, /Kabala \(Keth\) \+2 Weapon Set points/);
+  assert.match(allTips, /Fallen Dekhara \/ Tradition's Toll \(Deshar\) \+2 Weapon Set points/);
+  assert.match(allTips, /convert regular passive points/);
+  assert.match(allTips, /keystones\/jewel sockets cannot be weapon-set specific/);
+  assert.match(allTips, /Manifold Master adds Weapon Set III/);
+  assert.match(allTips, /1\.0\.0b Hotfix 2 fixed WS III passives/);
+  assert.match(allTips, /Embrace the Night \(Nightguard\) does not reduce Honour loss/);
+  assert.match(allTips, /Scorching Blast burn/);
+  assert.match(allTips, /Uncut Support Gem tiers L2–L5 start at area levels 16\/33\/45\/55/);
+  assert.match(allTips, /Uncut Skill and Spirit Gems L15\+ start at area level 62/);
+  assert.doesNotMatch(allTips, /cap lightning first and then fire/);
+  assert.match(allTips, /Cannon-Fire telegraphs/);
+
+  // Permanent campaign choice stats and corrected Act 1-3 rewards.
+  assert.match(allTips, /Candlemass \+20 max Life/);
+  assert.match(allTips, /The Lost Lute \(Ogham Farmlands\) \+2 Weapon Set points/);
+  assert.match(allTips, /Vagrant's Brew \(\+10 max Life\)/);
+  assert.match(allTips, /Sacrificial Heart \+2 Weapon Set points \(drops in Utzaal\/Aggorat; sacrifice at the Aggorat altar\)/);
+  assert.match(allTips, /Ancient Vows = \+1 Charm Slot plus \+30% Charm Charges gained or \+30% Charm Effect Duration/);
+  assert.match(allTips, /Venom Crypts \(Servi, Ziggurat Encampment\) = \+25% Stun Threshold, \+30% Elemental Ailment Threshold or \+25% Mana Regeneration Rate/);
+  assert.match(allTips, /Kaom's Lesson = \+30% Armour, Evasion and Energy Shield/);
+  assert.match(allTips, /Rakiata's Lesson = 15% of Armour also applies to Elemental Damage, Deflection equal to 12% of Evasion, 12% faster ES recharge/);
+  assert.match(allTips, /Goddess of Justice = \+30% flask Life or Mana recovery/);
+  assert.doesNotMatch(allTips, /30% Mana Regeneration Rate/);
+  assert.ok(
+    POE2_LEVELING_TIPS.groups.some((group) => group.label === 'Passive & weapon set points'),
+    'weapon-set group is present'
+  );
+
+  const act1 = POE2_ACT_TIPS[1].join(' ');
+  assert.match(act1, /Candlemass \(\+20 max Life\)/);
+  assert.match(act1, /Crowbell \(\+2 Weapon Set points\)/);
+  assert.match(act1, /Finn's \+10 max Life brew and a free charm/);
+  const act2 = POE2_ACT_TIPS[2].join(' ');
+  assert.match(act2, /Kabala \(Keth\) and Fallen Dekhara \(Deshar\) each give \+2 Weapon Set points/);
+  assert.match(act2, /Embrace the Night \(Nightguard\) does not prevent Honour loss/);
+  const act3 = POE2_ACT_TIPS[3].join(' ');
+  assert.match(act3, /Sacrificial Dagger at the Aggorat altar/);
+  assert.match(act3, /30% Elemental Ailment Threshold or 25% Mana Regeneration Rate/);
+  assert.match(POE2_ACT_TIPS[3].join(' '), /Ignagduk \+30 Spirit \+ L10 Uncut Spirit Gem \+ a charm choice/);
+  const act5 = POE2_ACT_TIPS[5].join(' ');
+  assert.match(act5, /Scorching Blast burn/);
+  assert.match(act5, /Cannon-Fire telegraphs on 2026-12-16/);
+  assert.match(act5, /turn Veronica in at The Hideaway/);
+});
+
 test('leveling tips render in campaign and stay hidden in maps', () => {
   const base = {
     ok: true,

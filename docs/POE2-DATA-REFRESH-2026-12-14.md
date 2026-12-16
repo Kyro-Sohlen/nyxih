@@ -13,6 +13,13 @@ replaced.
 `git status` outside the allowed PoE2 scope was left untouched (other agents'
 campaign/timer work is present in the tree).
 
+> **Superseded 2026-12-16.** The game export was refreshed to **1.0.0b** (build 27404403),
+> the trade cache to 16 Dec, and the DB rebuilt again. The 11 missing layouts, 6 untraded
+> uniques and Catharsis note below were re-checked; see
+> [POE2-DATA-AUDIT-2026-12-16.md](POE2-DATA-AUDIT-2026-12-16.md) for the current state
+> (12,988 mods, 830 unique rows, trade stat cache 9,429 rows). This document remains the
+> 14 Dec PoB v0.26.0 refresh record.
+
 ## What was refreshed
 
 ### PoB input (the prior snapshot was not PoB repo data)

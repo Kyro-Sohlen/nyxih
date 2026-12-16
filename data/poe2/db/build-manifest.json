@@ -2,25 +2,114 @@
   "game": "poe2",
   "schemaVersion": 3,
   "dataEra": "1.0",
-  "gameDataVersion": "1.0.0",
-  "builtAt": "2026-12-14T21:46:29.226Z",
+  "gameDataVersion": "1.0.0b",
+  "builtAt": "2026-12-16T23:02:26.521Z",
   "source": {
     "repository": "PathOfBuildingCommunity/PathOfBuilding-PoE2 v0.26.0 src/Data + preserved local unique layouts",
     "commit": "3d6df1a6600976d50131baa5698e606f31e51db5",
     "commitDate": "2026-12-14"
   },
+  "gameData": {
+    "dir": "data/poe2/game",
+    "source": "ggpk-explorer export-data --steam (installed Path of Exile 2 Steam client)",
+    "version": "1.0.0b",
+    "build": "27404403",
+    "extractedAt": "2026-12-16T23:01:26.390Z",
+    "files": [
+      {
+        "file": "base_items.json",
+        "bytes": 9900205,
+        "sha256": "66bcae7f0ee0e4d6c704c6bcbafe919d04abdfbd61d0b67c8c453f306b50b29a"
+      },
+      {
+        "file": "item_classes.json",
+        "bytes": 16809,
+        "sha256": "331bba7a673b19409a93f5ab4ffb553490bfda7cc75dc4feb55fd0e66ad8f8f1"
+      },
+      {
+        "file": "mods.json",
+        "bytes": 15927247,
+        "sha256": "9667887389c74947d5ee4f780bc193892e58c9030f4614f0354c523a72a9ffb1"
+      },
+      {
+        "file": "stats.json",
+        "bytes": 12356263,
+        "sha256": "6787251fd58b0ee1cc3a78a8e4953469d5521ee5dccab0a3fccf12b1b4de8546"
+      },
+      {
+        "file": "uniques.json",
+        "bytes": 197403,
+        "sha256": "9a7ada1dd83c2c86660595890e1dd228c104be95add0a573f134946d33cdaaf3"
+      },
+      {
+        "file": "skill_gems.json",
+        "bytes": 3078099,
+        "sha256": "d6fa4a9df8636ea3630605e918e2443f5fbf28a00bb3e414a061f6536ea381d5"
+      },
+      {
+        "file": "unique_details.json",
+        "bytes": 159788,
+        "sha256": "feb4cc8016b02ea9a1d24d893a32f02795f26f527f57a43fb42c6ec610734477"
+      }
+    ]
+  },
+  "tradeCaches": {
+    "items": {
+      "mode": "cache",
+      "file": ".tools/refresh/trade-cache-20261216/trade-items-poe2.json",
+      "sha256": "2400034475e5f4b3122830b374efa67fe044515b5ef5b0bfa4d02c4e45d75002",
+      "fetchedAt": 1797432215776,
+      "fetchedAtIso": "2026-12-16T14:43:35.776Z",
+      "entries": 4377,
+      "groups": 10
+    },
+    "stats": {
+      "mode": "cache",
+      "file": ".tools/refresh/trade-cache-20261216/trade-stats-poe2.json",
+      "sha256": "15627f3f76c095185109829846ddc3f621f26ed5a0757152eb4a82319253288e",
+      "fetchedAt": 1797432215694,
+      "fetchedAtIso": "2026-12-16T14:43:35.694Z",
+      "entries": 9429,
+      "groups": 10
+    }
+  },
   "counts": {
     "items": 5062,
     "gems": 2476,
-    "mods": 13165,
-    "uniques": 858,
-    "tradeItems": 823
+    "mods": 12988,
+    "uniques": 830,
+    "tradeItems": 824
   },
   "expectedUniques": {
     "expected": 67,
     "found": 67,
     "withMods": 56,
-    "missing": []
+    "missing": [],
+    "missingLayouts": [
+      "Belmund's Bane",
+      "Belmund's Bandolier",
+      "Reins of the Lord",
+      "Cradle of Blood",
+      "Penance",
+      "Sable Edge",
+      "Makoto",
+      "Pale Sovereign's Demand",
+      "Greentusk",
+      "The Watcher in the Dark",
+      "Vile Communion"
+    ]
   },
-  "databaseSha256": "07ffbf14ddac9134e447f9f890d92b4cfbe11d5965ce7c29bf64b125908c10a7"
+  "gameUniques": {
+    "game": 509,
+    "inDatabase": 503,
+    "missing": [
+      "Echo of Kalandra",
+      "Gatecrasher",
+      "Graveturn Bell",
+      "Requiem",
+      "Silver Wolves Heirloom",
+      "Zalatl's Ire"
+    ]
+  },
+  "databaseSha256": "b1947117c0d5c9b39ff1dd392ad5ba39d3b7081f370c4cbca99e382933147041"
 }

@@ -25,6 +25,19 @@ Schema: `src/main/data/matrix/schema.sql` (shared shape, separate files and
 game-scoped rows). See [game-data.md](game-data.md) for the authority and
 separation rules.
 
+### PoE 2 build (current: 1.0.0b / PoB-PoE2 v0.26.0)
+
+The PoE 2 matrix has its own inputs and builder and does not use the PoE 1
+pipeline below: `scripts/build-poe2-matrix-db.mjs` reads `data/poe2/game` (client
+export), `data/poe2/pob` (PoB-PoE2 v0.26.0 snapshot + generated 1.0 unique
+definitions) and the pinned trade cache. Current build: **5,062** bases,
+**12,988** modifiers, **2,476** gems, **830** unique rows / **528** names,
+**67/67** expected 1.0 uniques (56 with local mods). Audit gates and provenance
+are described in [POE2-DATA-AUDIT-2026-12-16.md](POE2-DATA-AUDIT-2026-12-16.md)
+and `data/poe2/README.md`. PoE 2 has **no Cluster Jewels**: the `cluster_rules`
+table and `ClusterJewels:*` modifiers belong to PoE 1 only, and PoB's
+carried-over `ClusterJewels.json` is not ingested into the PoE 2 DB.
+
 | Table | Key | Purpose |
 | --- | --- | --- |
 | `games` | `id` | `poe1` or `poe2`; every query is scoped by it |
@@ -46,7 +59,7 @@ separation rules.
 | `unique_variants` | `unique_id` | Replica/Foulborn/variant definitions |
 | `unique_mods` | `unique_id` | Variant-linked unique modifiers with condition, range parts and fixed/variable flag |
 | `unique_signatures` | `(unique_id, normalized)` | Stat-set matching signatures |
-| `cluster_rules` | `(game_id, base_name)` | Cluster size, notable and grant counts |
+| `cluster_rules` | `(game_id, base_name)` | Cluster size, notable and grant counts (PoE 1 only; empty for PoE 2) |
 | `classification_aliases` | `(normalized, modifier_id)` | Manual/offline fallback aliases |
 
 `base_mod_pools` stores counts per pool/domain, not a row for every base×mod.
@@ -210,12 +223,18 @@ throwaway stat filter.
 - Some legacy, scalability and combined unique modifiers have no 1:1 trade stat.
   Unmapped rows stay in `modifiers` and are counted in the audit; trade IDs are
   never fabricated.
-- Two legacy bases not present in the export are inserted as synthetic rows and
-  flagged `is_synthetic=1`: Maelström Staff and Mycelium Core.
+- Legacy bases not present in the export are inserted as synthetic rows and flagged
+  `is_synthetic=1`: PoE 1 has Maelström Staff and Mycelium Core; PoE 2 has five
+  (`Armoured Cap`, `Armoured Vest`, `Plated Raiment`, `Steeltoe Boots`, `Wyrm
+  Quarterstaff`) for legacy unique definitions.
 - The source contains one malformed unique entry (`Item Class: Jewels`); it is
   skipped during ingestion.
-- PoE 2 data is not ingested yet. The schema is game-scoped; PoE 2 will use a
-  separate `nyxih-poe2.sqlite` with the same tables.
+- PoE 2 ordinary modifiers, bases, classes, stats and gems come from the 1.0.0b
+  client export; PoB v0.26.0 supplies trade hashes and legacy unique layouts; the
+  tracked `unique-definitions-1.0.json` supplies 56 generated 1.0 layouts. 11
+  expected + 29 other unique names still lack local layouts; 6 untraded 1.0
+  identities are intentionally absent from `unique_items`. PoE 2 cluster jewels
+  do not exist in 1.0.
 
 ## Tests
 
@@ -230,3 +249,20 @@ throwaway stat filter.
 
 `npm run data:update` ends with `matrix-db-audit.mjs`, which must report
 `problems 0` before a release.
+
+The PoE 2 matrix is built and audited separately (the PoE 1 pipeline above does
+not touch it):
+
+```powershell
+$env:POE2_GAME_DATA_DIR = 'data\poe2\game'
+$env:POE2_TRADE_CACHE_DIR = '.tools\refresh\trade-cache-20261216'  # optional pin
+node scripts\build-poe2-matrix-db.mjs
+node scripts\audit-poe2-matrix.mjs
+node scripts\compare-poe2-game-data.mjs
+```
+
+`audit-poe2-matrix.mjs` exits non-zero on DB/manifest hash drift, missing
+classes/bases/text, `INCOMPLETE` placeholders, foreign (PoE 1) modifier origins,
+PoE 2 cluster rules, inverted unique ranges, trade mappings to unknown stat ids,
+unexpected missing game unique identities, game-data version/hash mismatches or
+missing expected 1.0 uniques.

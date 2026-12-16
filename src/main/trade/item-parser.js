@@ -522,7 +522,17 @@ function parseItem(raw, { game = 'poe1' } = {}) {
   }
 
   const levelIndex = sections.findIndex((section) => section.some((line) => /^Item Level:/i.test(line.trim())));
-  const modStart = levelIndex >= 0 ? levelIndex + 1 : sections.length - 1;
+  let modStart = levelIndex >= 0 ? levelIndex + 1 : sections.length - 1;
+  if (levelIndex < 0) {
+    // OCR/manual snippets can omit "Item Level:". When advanced mod headers are
+    // present, start at the first header block instead of the last section so
+    // unique modifiers are not silently dropped (and replaced by a cached
+    // layout's variant).
+    const advancedStart = sections.findIndex(
+      (section, index) => index > 0 && section.some((line) => ADVANCED_HEADER.test(line.trim()))
+    );
+    if (advancedStart >= 0) modStart = advancedStart;
+  }
 
   // If advanced descriptions are present, every mod has a label above it. Then
   // only labelled lines are mods — flavour text, flask descriptions and the

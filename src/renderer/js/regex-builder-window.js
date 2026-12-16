@@ -12,6 +12,7 @@ import {
   TABLET_TYPES,
   buildRegex as buildRegexCore
 } from './regex-core.js';
+import { enhanceSelects } from './select-menu.js';
 
 /**
  * PoE stash search is not full regex: each quoted segment is a required match
@@ -49,7 +50,11 @@ const state = {
   affixSearch: '',
   mode: 'any',
   name: '',
-  custom: ''
+  custom: '',
+  categories: [],
+  regexCategory: '',
+  newCategory: false,
+  categoryInput: ''
 };
 
 const nav = document.getElementById('rb-nav');
@@ -253,7 +258,7 @@ function renderMain() {
           ${active.sockets ? `
             <div class="rb-core-field rb-core-sockets"><span>Linked group &amp; colours</span>
               <div class="rb-sockets-row">
-                <select class="rb-input" data-socket="links" aria-label="Linked group size">
+  <select class="rb-input" id="rb-socket-links" data-socket="links" aria-label="Linked group size">
                   ${[0, 2, 3, 4, 5, 6].map((size) => `<option value="${size}" ${Number(state.sockets.links) === size ? 'selected' : ''}>${size === 0 ? 'Any links' : `${size}-link`}</option>`).join('')}
                 </select>
                 ${[['r', 'R'], ['g', 'G'], ['b', 'B']].map(([key, label]) => `<label class="rb-socket-num"><span>${label}</span><input class="rb-input" type="number" min="0" max="6" data-socket="${key}" value="${Number(state.sockets[key]) || 0}" aria-label="${label} sockets" /></label>`).join('')}
@@ -312,6 +317,14 @@ function renderMain() {
           ? ' Current maps print “Map (Tier N)”; Nightmare/T17 maps use the Nightmare preset (uncheck “Require base”). Want highlights matching items; Avoid hides any item carrying that modifier. Search only highlights item text — if the map tab looks stale, click into the map class sub-tab again or search a regular dump tab.'
           : ' Waystone/tablet modifiers come from the game data; Want highlights matching items and Avoid hides any item carrying that modifier. Vendor stats follow Any/All; linked sockets are always an extra term.'
       }</p>
+      <div class="rb-cat-line">
+        <span>Save to category</span>
+        <select class="rb-input rb-cat-select" id="rb-category" aria-label="Regex category">
+          ${categoryOptionsHtml()}
+        </select>
+        <input class="rb-input rb-cat-new" id="rb-cat-new" type="text" maxlength="40"
+          value="${esc(state.categoryInput)}" placeholder="New category name" spellcheck="false" ${state.newCategory ? '' : 'hidden'} />
+      </div>
     </div>
     <div class="rb-actions">
       <input class="rb-input rb-name" id="rb-name" value="${esc(state.name)}" placeholder="${esc(autoName())}" />
@@ -320,12 +333,61 @@ function renderMain() {
       <span class="rb-status" id="rb-status"></span>
     </div>`;
   bindMain();
+  enhanceSelects(main);
   refreshPreview();
 }
 
 function autoName() {
   const labels = category().presets.filter((preset) => preset.id === state.preset).map((preset) => preset.label);
   return [category().label, labels[0]].filter(Boolean).join(' · ').slice(0, 80);
+}
+
+function categoryOptionsHtml() {
+  const names = [...state.categories];
+  if (state.regexCategory && !names.some((name) => name.toLowerCase() === state.regexCategory.toLowerCase())) {
+    names.push(state.regexCategory);
+  }
+  const selected = state.newCategory ? '__new__' : state.regexCategory;
+  return [
+    `<option value="" ${selected ? '' : 'selected'}>Uncategorized</option>`,
+    ...names.map(
+      (name) =>
+        `<option value="${esc(name)}" ${!state.newCategory && selected.toLowerCase() === name.toLowerCase() ? 'selected' : ''}>${esc(name)}</option>`
+    ),
+    `<option value="__new__" ${state.newCategory ? 'selected' : ''}>+ New category…</option>`
+  ].join('');
+}
+
+async function loadCategories() {
+  if (typeof window.nyxih.regexCategories !== 'function') return false;
+  try {
+    const list = await window.nyxih.regexCategories();
+    const next = Array.isArray(list) ? list.filter((name) => typeof name === 'string' && name) : [];
+    const before = JSON.stringify(state.categories);
+    state.categories = next;
+    if (state.regexCategory && !state.newCategory && !next.some((name) => name.toLowerCase() === state.regexCategory.toLowerCase())) {
+      state.regexCategory = '';
+    }
+    return before !== JSON.stringify(next);
+  } catch {
+    return false;
+  }
+}
+
+function syncCategoryControl() {
+  const select = document.getElementById('rb-category');
+  if (select) {
+    select.innerHTML = categoryOptionsHtml();
+    const selected = state.newCategory ? '__new__' : state.regexCategory;
+    const match = [...select.options].find((option) => option.value === selected);
+    select.value = match ? selected : '';
+    select._nyxihSync?.();
+  }
+  const input = document.getElementById('rb-cat-new');
+  if (input) {
+    input.hidden = !state.newCategory;
+    input.value = state.categoryInput;
+  }
 }
 
 function refreshPreview() {
@@ -520,14 +582,35 @@ function bindMain() {
     const regex = buildRegex();
     if (!regex) return note('Nothing to save yet.', 'bad');
     if (regex.length > 250) return note('Search string is over 250 characters.', 'bad');
+    let category = state.regexCategory;
+    if (state.newCategory) {
+      category = state.categoryInput.trim();
+      if (!category) return note('Enter a category name.', 'bad');
+    }
     try {
-      await window.nyxih.librarySave({ kind: 'regex', name: (state.name.trim() || autoName() || 'Regex').slice(0, 80), body: regex });
+      await window.nyxih.librarySave({
+        kind: 'regex',
+        name: (state.name.trim() || autoName() || 'Regex').slice(0, 80),
+        body: regex,
+        category
+      });
+      await loadCategories();
+      const saved = category
+        ? state.categories.find((entry) => entry.toLowerCase() === category.toLowerCase())
+        : '';
+      state.regexCategory = saved || category;
+      state.newCategory = false;
+      state.categoryInput = '';
       state.name = '';
       const nameInput = document.getElementById('rb-name');
       if (nameInput) nameInput.value = '';
-      note('Saved.', 'good');
+      syncCategoryControl();
+      note(category ? `Saved to ${state.regexCategory}.` : 'Saved.', 'good');
     } catch (error) {
-      note(`Save failed: ${error.message}`, 'bad');
+      const message = String(error && error.message ? error.message : error || '')
+        .replace(/^Error invoking remote method '[^']+':\s*(?:Error:\s*)?/i, '')
+        .trim();
+      note(`Save failed: ${message || 'unknown error'}`, 'bad');
     }
   });
   main.querySelector('#rb-affix-search')?.addEventListener('keydown', (event) => {
@@ -535,6 +618,22 @@ function bindMain() {
   });
   document.getElementById('rb-name')?.addEventListener('input', (event) => {
     state.name = event.target.value;
+  });
+  document.getElementById('rb-category')?.addEventListener('change', (event) => {
+    state.newCategory = event.target.value === '__new__';
+    if (!state.newCategory) {
+      state.regexCategory = event.target.value;
+      state.categoryInput = '';
+    }
+    const input = document.getElementById('rb-cat-new');
+    if (input) {
+      input.hidden = !state.newCategory;
+      if (state.newCategory) input.focus();
+      else input.value = '';
+    }
+  });
+  document.getElementById('rb-cat-new')?.addEventListener('input', (event) => {
+    state.categoryInput = event.target.value;
   });
 }
 
@@ -560,6 +659,9 @@ function applyGame(game) {
   state.affixSearch = '';
   state.name = '';
   state.preset = '';
+  state.regexCategory = '';
+  state.newCategory = false;
+  state.categoryInput = '';
   renderAll();
 }
 
@@ -571,6 +673,7 @@ async function boot() {
   } catch {
     /* default to PoE2 when the main process is unavailable */
   }
+  await loadCategories();
   applyGame(game);
   if (typeof window.nyxih.onState === 'function') {
     window.nyxih.onState((snapshot) => {
@@ -578,6 +681,9 @@ async function boot() {
       if (next && next !== gameProfile) applyGame(next);
     });
   }
+  window.addEventListener('focus', async () => {
+    if (await loadCategories()) syncCategoryControl();
+  });
 }
 
 document.getElementById('rb-close').addEventListener('click', () => window.nyxih.closeRegexBuilder());

@@ -1,9 +1,33 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+// LEGACY SOURCE — guarded on purpose.
+//
+// This script pulls repoe-fork/pob-data's `pob-data/poe2` folder, which is now
+// generated from game exports rather than Path of Building's hand-maintained
+// src/Data. It has no 1.0 unique layouts (the 56 expected definitions come from
+// data/poe2/unique-definitions-1.0.json) and its trade hashes are not PoB's
+// authoritative hashes; overwriting data/poe2/pob with it can silently reduce
+// trade-stat coverage. The supported PoB input path is the PoB-PoE2 v0.26.0
+// snapshot conversion described in docs/POE2-DATA-AUDIT-2026-12-16.md.
+const ALLOW = process.env.POE2_ALLOW_REPOE_PULL === '1';
+if (!ALLOW) {
+  console.error(
+    [
+      'pull-poe2-data: refusing to overwrite data/poe2/pob from repoe-fork/pob-data.',
+      'That upstream is a game-derived snapshot, not Path of Building src/Data: it has no 1.0 unique layouts and is not the trade-hash source.',
+      'Use the pinned PoB-PoE2 v0.26.0 snapshot (data/poe2/pob) and rebuild with:',
+      '  node scripts/build-poe2-matrix-db.mjs',
+      '  node scripts/audit-poe2-matrix.mjs',
+      'If you really want the legacy pull, re-run with POE2_ALLOW_REPOE_PULL=1.'
+    ].join('\n')
+  );
+  process.exit(1);
+}
+
 const REPO = 'repoe-fork/pob-data';
 const ROOT = 'pob-data/poe2';
-const OUT = path.resolve('data/poe2/pob');
+const OUT = path.resolve(process.argv[2] || process.env.POE2_POB_DATA_DIR || 'data/poe2/pob');
 
 const treeResponse = await fetch(`https://api.github.com/repos/${REPO}/git/trees/master?recursive=1`, {
   headers: { 'User-Agent': 'Nyxih' }

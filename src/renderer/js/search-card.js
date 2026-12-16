@@ -87,12 +87,14 @@
   }
 
   /**
-   * GGG-sized art buckets. Rings, amulets, jewels, flasks, gems, maps and
-   * currency use small square art; belts are wide. Weapons, armour, boots and
-   * gloves keep the tall art column.
+   * Per-item-class art buckets. GGG does not draw one fixed art size: two-hand
+   * weapons and spears are tall, one-hand weapons and body armour sit in the
+   * middle, gloves/helmets/boots are smaller, shields/foci smaller again, and
+   * belts, flasks, charms, rings and tablets stay close to their natural icon
+   * size. The CSS caps each bucket without ever upscaling the source art.
    */
   function artSizeFor(listing = {}) {
-    const classes = [
+    const source = [
       listing.itemClass,
       listing.preview && listing.preview.itemClass,
       listing.baseType,
@@ -101,15 +103,69 @@
       .filter(Boolean)
       .join(' ')
       .toLowerCase();
-    if (!classes) return '';
+    if (!source) return '';
+    const itemClass = String(listing.itemClass || listing.preview?.itemClass || '').toLowerCase();
+    const typeLine = String(listing.typeLine || '').toLowerCase();
+    const base = String(listing.baseType || listing.typeLine || '').toLowerCase();
+    const all = `${itemClass} ${base}`;
+
+    // Gems can be named "Charm Bounty", "Conductive Runes", etc. — the gem
+    // flag/class must win over the base-name heuristics below.
+    if (listing.gem || (listing.preview && listing.preview.gem) || /\b(?:skill gems?|support gems?|meta gems?|gems?)\b/.test(itemClass)) {
+      return 'gem';
+    }
+    // PoE2 Talismans live in the weapon category; they are not amulets.
+    if (/\btalismans?\b/.test(all)) return 'talisman';
+    // Accessories/jewellery/gems first: base names like "Plate Belt" or
+    // "Ruby Charm" must not be mistaken for armour or a plain jewel.
+    if (/\brings?\b/.test(all)) return 'ring';
+    if (/\bamulets?\b/.test(all)) return 'amulet';
+    if (/\bbelts?\b|\bsashes?\b/.test(all)) return 'belt';
+    if (/\bflasks?\b/.test(all)) return 'flask';
+    if (/\bcharms?\b/.test(all)) return 'charm';
+    if (/\bjewels?\b|\b(?:diamond|emerald|sapphire|ruby|timeless jewel|time-lost)\b/.test(all)) return 'jewel';
+    if (/\btablets?\b/.test(all)) return 'tablet';
+    if (/\b(?:waystones?|maps?|logbooks?)\b/.test(all)) return 'map';
     if (
-      /\b(?:rings?|amulets?|jewels?|flasks?|charms?|tinctures?|currency|gems?|maps?|waystones?|tablets?|relics?|idols?|contracts?|blueprints?|scarabs?|fossils?|essences?|oils?|invitations?|divination)\b/i.test(
-        classes
+      /\bcurrency\b|\bstack\b|\b(?:omens?\s+of|soul cores?|idols?|alloys?|essences?|fossils?|scarabs?|oils?|invitations?|tinctures?|contracts?|blueprints?|fragments?|ribs?|wombgifts?|relics?)\b/.test(
+        all
       )
     ) {
-      return 'small';
+      return 'currency';
     }
-    if (/\bbelts?\b/i.test(classes)) return 'medium';
+    if (/\b(?:skill gems?|support gems?|gems?)\b/.test(all)) return 'gem';
+    if (/\bdivination cards?\b/.test(all)) return 'card';
+    if (/\b(?:bucklers?|shields?|targes?)\b/.test(all)) return 'shield';
+    if (/\b(?:foci|focus(?:es)?)\b/.test(all)) return 'focus';
+    if (/\bquivers?\b/.test(all)) return 'quiver';
+    if (/\b(?:helmets?|greathelms?|helm|mask|hood|crown|circlet|bascinet|burgonet)\b/.test(all)) return 'helmet';
+    if (/\b(?:gloves?|mitts?|gauntlets?|bracers?)\b/.test(all)) return 'gloves';
+    if (/\b(?:boots?|greaves?|shoes?|sandals?)\b/.test(all)) return 'boots';
+    // PoE2 trap weapons are compact devices, not full-size weapons.
+    if (/\btraps?\b|\bkit\b|\bdevice\b|\bsaw blade\b/.test(all)) return 'trap';
+
+    // Weapons: two-hand height first, then one-hand and light weapons.
+    if (/\bspears?\b/.test(all)) return 'spear';
+    if (/\b(?:two[- ]hand(?:ed)?|2h)\b|\bbows?\b|\bcrossbows?\b|\bstaffs?\b|\bstaves?\b|\bquarterstaffs?\b|\bquarterstaves?\b|\bwarstaves?\b|\bgreatclubs?\b|\bgreatmaces?\b|\bmauls?\b|\bgreatswords?\b|\bgreataxes?\b|\bwarhammers?\b|\blongswords?\b|\bclaymores?\b|\bpikes?\b|\bhalberds?\b|\bglaives?\b|\bpoleaxes?\b/.test(all)) {
+      return 'two-hand';
+    }
+    if (/\b(?:daggers?|claws?|knife|knives|stilettos?|needles?|dirks?|kris|poignards?|sais?)\b/.test(all)) return 'dagger';
+    if (/\b(?:one[- ]hand(?:ed)?|1h)\b|\b(?:swords?|shortswords?|broadswords?|kopis|cutlass(?:es)?|scimitars?|falchions?|sabres?|rapiers?|estocs?|axes?|maces?|sceptres?|wands?|flails?)\b/.test(all)) {
+      return 'one-hand';
+    }
+    // Armour slots last (base names like "Pathfinder Coat" don't say armour).
+    if (/\b(?:body armours?|body armour|armours?|chest|cuirass|vest|robe|raiment|mantle|veil|curtain|tunic|garb|coat|brigandine|plate|mail)\b/.test(all)) return 'armour';
+    // Runes are small currency icons (natural art 47x47). Checked after
+    // weapons/armour so "Rune Dagger" stays a dagger; catches ordinary runes,
+    // "Warding Rune of ..." and unique "Legacy of ..." runes (typeLine "Rune").
+    if (
+      /^\s*runes?\s*$/.test(itemClass) ||
+      /(?:^|\s)runes?\b/.test(base) ||
+      /(?:^|\s)runes?\b/.test(typeLine) ||
+      /^legacy of\b/.test(base)
+    ) {
+      return 'rune';
+    }
     return '';
   }
 

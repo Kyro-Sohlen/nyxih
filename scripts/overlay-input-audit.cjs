@@ -15,6 +15,7 @@ const path = require('node:path');
 
 const ROOT = path.dirname(__dirname);
 const read = (relative) => fs.readFileSync(path.join(ROOT, relative), 'utf8');
+const exists = (relative) => fs.existsSync(path.join(ROOT, relative));
 
 const failures = [];
 const checks = [];
@@ -137,13 +138,16 @@ check(
     read('src/renderer/js/regex-builder-window.js').includes('state.affixes.clear();') &&
     read('src/renderer/js/regex-builder-window.js').includes('state.avoid.clear();') &&
     read('src/renderer/js/regex-builder-window.js').includes('renderSelectedList();') &&
-    read('src/renderer/styles/regex-builder.css').includes('grid-template-columns: minmax(0, 1.25fr) minmax(250px, .75fr)') &&
+    read('src/renderer/styles/regex-builder.css').includes('grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)') &&
     read('src/renderer/styles/regex-builder.css').includes('@media (max-width: 900px)') &&
     read('test/regex-builder-ui.test.mjs').includes('Clear all clears wanted and avoided maps only, then syncs both columns') &&
+    read('test/regex-builder-ui.test.mjs').includes('grid-template-columns:\\s*minmax\\(0,\\s*1fr\\)\\s+minmax\\(0,\\s*1fr\\)') &&
     main.includes('regexSplitOk') &&
     main.includes('regexClearOk') &&
-    read('docs/REGEX-BUILDER-SPLIT.md').includes('Clear all'),
-  'long regex modifier lists need the available list on the left, added items on the right, and a working Clear all'
+    read('docs/REGEX-BUILDER-SPLIT.md').includes('Clear all') &&
+    read('docs/REGEX-BUILDER-SPLIT.md').includes('equal two-column grid') &&
+    read('docs/REGEX-BUILDER-SPLIT.md').includes('minmax(0,1fr) minmax(0,1fr)'),
+  'long regex modifier lists need two equal columns (available left, added right) with independent scroll and a working Clear all'
 );
 check(
   'Services PoE1 bosses and all 51 Bestiary Beasts are selectable in bulk exchange',
@@ -158,14 +162,11 @@ check(
     main.includes('meta.bulkItems[game] = mergeBeastBulkItems(game, bulkItems)') &&
     read('src/renderer/assets/beast.svg').includes('beast-brass') &&
     main.includes('servicesPoe1BossesOk') &&
-    read('services/src/domain.js').includes("beasts: 'Beasts'") &&
-    read('services/src/domain.js').includes('max: 80') &&
-    read('services/test/services.test.mjs').includes("bulkType: 'beasts'") &&
-    read('services/test/services.test.mjs').includes('Farric Flame Hellion Alpha') &&
     read('test/services-catalog.test.mjs').includes('The Black Barya') &&
     read('test/services-ui.test.mjs').includes('Show Beasts shortcut filters the open bulk picker to all Bestiary beasts') &&
-    read('docs/SERVICES-BEASTS-BOSSES.md').includes('Beasts'),
-  'The Black Barya/Zorath must be in the PoE1 boss list; PoE1 Bestiary bulk posts use bulkType beasts with the 80-char unit cap (backend-validated), the picker/search is renderer-tested, and SMOKE keeps PoE1 boss coverage'
+    read('docs/SERVICES-BEASTS-BOSSES.md').includes('Beasts') &&
+    read('docs/SERVICES-BEASTS-BOSSES.md').includes('Farric Flame Hellion Alpha'),
+  'The Black Barya/Zorath must be in the PoE1 boss list; PoE1 Bestiary bulk posts use bulkType beasts with the 80-char unit cap (backend validation lives in the private services repo), the picker/search is renderer-tested, and SMOKE keeps PoE1 boss coverage'
 );
 check(
   'live search uses verified PoE1/new PoE2 endpoints, caps watchers and always closes sockets',
@@ -554,12 +555,54 @@ check(
   'listing queries must resolve local twins, keep stat types and omit numberless values'
 );
 check(
-  'option stats use base id + value.option in every search path',
-  read('src/main/trade/query.js').includes('value: { option }') &&
-    read('src/main/trade/search-service.js').includes('function statFilter') &&
-    read('src/main/trade/client.js').includes('filterValue.option = option') &&
-    read('src/renderer/js/search.js').includes('isOption'),
-  'price, Trade Search and listing queries must all convert |N stat ids to value.option'
+  'option stats keep their full |N stat id in every search path (price, Trade Search, listing queries, imports and the editor)',
+  (() => {
+    const query = read('src/main/trade/query.js');
+    const service = read('src/main/trade/search-service.js');
+    const client = read('src/main/trade/client.js');
+    const search = read('src/renderer/js/search.js');
+    const importer = read('src/renderer/js/search-import.js');
+    const listingTest = read('test/listing-trade.test.mjs');
+    const importTest = read('test/search-import.test.mjs');
+    return (
+      // Price Check / Open in trade: makeStatEntry keeps "stat|N" untouched, adds
+      // no numeric roll and never converts to base id + value.option.
+      query.includes('const makeStatEntry = (filter, id = filter.id) => {') &&
+      query.includes("if (String(id).includes('|')) {") &&
+      query.includes('return { id: String(id), disabled: false, hide: false };') &&
+      query.includes('value: { option }') === false &&
+      // Trade Search: statFilter keeps the full option-qualified id, and every
+      // group type (AND/NOT/COUNT/IF/WEIGHTED SUM) goes through it.
+      service.includes("function statFilter(stat, groupType = 'and') {") &&
+      service.includes("if (rawId.includes('|')) {") &&
+      service.includes('return { id: rawId, disabled: false, hide: false };') &&
+      service.includes('function buildStatGroup(group)') &&
+      service.includes('for (const stat of Array.isArray(group.filters) ? group.filters : []) {') &&
+      // Listing queries / Open in trade: full id, empty value object.
+      client.includes("if (String(id).includes('|')) {") &&
+      client.includes('filterValue.option = option') === false &&
+      client.includes('filters.push({ id, disabled: false, hide: false, ...(Object.keys(filterValue).length ? { value: filterValue } : {}) });') &&
+      // Renderer: option rows render as fixed options with no min/max inputs.
+      search.includes("const isOption = String(stat.id || '').includes('|');") &&
+      search.includes('This stat is a fixed option; no roll value is sent') &&
+      search.includes("const values = isOption") &&
+      // Import: legacy base id + value.option is normalised to the full pipe id,
+      // while already-qualified ids round-trip unchanged.
+      importer.includes('const optionId = `${id}|${option}`;') &&
+      importer.includes('stat = { id: optionId,') &&
+      importer.includes("if (raw.option !== undefined && raw.option !== null && raw.option !== '') {") &&
+      // Lead-owned tests pin the real paths: price/listing, Trade Search and import.
+      listingTest.includes('price query keeps option ids as the full GGG stat id') &&
+      listingTest.includes('Open in trade keeps option stats as full ids without min/max values') &&
+      listingTest.includes("assert.equal(filters[0].id, 'explicit.stat_choice|2');") &&
+      listingTest.includes('Trade Search keeps option ids and normal min/max') &&
+      listingTest.includes("id: 'explicit.stat_3891355829|1',") &&
+      importTest.includes("id: 'explicit.stat_opt|2', disabled: false, hide: false") &&
+      importTest.includes('explicit.stat_2891184298|3') &&
+      read('docs/FEATURES.md').includes('option stats use full `|N` ids')
+    );
+  })(),
+  'option stats (explicit.stat_...|N) must keep the full GGG id through price checks, listing queries, Trade Search, imports and the editor; the old base-id + value.option form returned zero listings for stats like Prism of Belief skill choices'
 );
 check(
   'stat-handling audit is documented and reproducible',
@@ -582,32 +625,143 @@ check(
   'stat/mod type labels should look like the trade-site labels'
 );
 check(
-  'all window themes are wired, including Compare',
-  ['wraeclast', 'light', 'graphite'].every((theme) =>
-    read('src/renderer/styles/tokens.css').includes(`.theme-${theme}`)
-  ) &&
-    read('src/main/settings.js').includes("'wraeclast', 'light', 'graphite'") &&
-    read('src/renderer/styles/compare.css').includes('var(--glass)'),
-  'theme tokens, settings validation and Compare token usage must stay in sync'
+  'all window themes are wired, including Amethyst, custom colour and Compare',
+  (() => {
+    const tokens = read('src/renderer/styles/tokens.css');
+    const preload = read('src/preload/preload.js');
+    const settings = read('src/main/settings.js');
+    const settingsView = read('src/renderer/js/views/settings.js');
+    const compareCss = read('src/renderer/styles/compare.css');
+    const themeList = "['blue', 'brass', 'wraeclast', 'amethyst', 'graphite', 'custom']";
+    return (
+      // Blue is the :root default; the other built-ins are token classes.
+      tokens.includes('--brass: #b79a68') &&
+        ['brass', 'wraeclast', 'amethyst', 'graphite'].every((theme) =>
+          tokens.includes(`.theme-${theme}`)
+        ) &&
+        // Ivory/light was removed; every theme is dark now.
+        !tokens.includes('.theme-light') &&
+        !tokens.includes('.theme-ivory') &&
+        !compareCss.includes('.theme-light') &&
+        !compareCss.includes('.theme-ivory') &&
+        // Settings validation, preload application and the Appearance picker
+        // share one list, including Amethyst and the custom colour theme.
+        settings.includes(`const THEMES = ${themeList};`) &&
+        preload.includes(`const THEMES = ${themeList};`) &&
+        settingsView.includes(`const THEMES = ${themeList};`) &&
+        ['blue', 'brass', 'wraeclast', 'amethyst', 'graphite', 'custom'].every(
+          (theme) => settingsView.includes(`data-theme="${theme}"`)
+        ) &&
+        // Old Ivory/light selections migrate to blue instead of an unthemed UI.
+        settings.includes("if (!THEMES.includes(cache.ui?.theme)) cache.ui.theme = 'blue';") &&
+        settingsView.includes('id="theme-custom-row"') &&
+        settingsView.includes('id="theme-custom-color"') &&
+        settingsView.includes('id="theme-custom-reset"') &&
+        settingsView.includes("save({ ui: { theme: 'custom', customColor: color } })") &&
+        // Preload applies the class, data attribute and custom-colour tokens to
+        // every window; custom is a real dark palette, not a light theme.
+        preload.includes('function customThemeVars') &&
+        preload.includes("const CUSTOM_VARS = Object.keys(customThemeVars(CUSTOM_COLOR_DEFAULT))") &&
+        preload.includes('root.dataset.theme = theme') &&
+        preload.includes('document.body.classList.toggle(`theme-${name}`, name === theme)') &&
+        // Compare reads the shared tokens (glass, surfaces, strokes) so it follows
+        // the active theme; no leftover light-only overrides remain.
+        compareCss.includes('var(--glass)') &&
+        compareCss.includes('var(--surface-glow)') &&
+        compareCss.includes('var(--stroke-strong)') &&
+        read('docs/FEATURES.md').includes('Themes (0.108.4)') &&
+        read('docs/FEATURES.md').includes('ivory/light was retired') &&
+        read('docs/FEATURES.md').includes('the **rail footer** below Settings') &&
+        read('docs/FEATURES.md').includes('neutral hover') &&
+        read('docs/SERVICES-UI.md').includes('All windows gained the dark theme system') &&
+        read('test/theme.test.mjs').includes('the six window themes are one list across settings, preload and the Appearance picker') &&
+        read('test/theme.test.mjs').includes('Compare and the other panels consume shared theme tokens and no light-theme CSS remains')
+    );
+  })(),
+  'theme tokens, settings validation, preload application, the Appearance picker (blue/brass/wraeclast/amethyst/graphite/custom) and Compare token usage must stay in sync; Ivory/light is gone'
 );
 check(
-  'theme changes broadcast live to mini windows',
+  'theme changes broadcast live to mini windows and startup smoke verifies every current theme',
   read('src/main/ipc.js').includes('ctx.broadcast?.()') &&
-    read('src/renderer/regex-palette.html').includes('./styles/tokens.css'),
-  'settings save must broadcast state; mini regex palette must use theme tokens'
+    read('src/renderer/regex-palette.html').includes('./styles/tokens.css') &&
+    read('src/main/main.js').includes("ui: { theme: 'amethyst' }") &&
+    read('src/main/main.js').includes("document.body.classList.contains('theme-amethyst')") &&
+    read('src/main/main.js').includes("getPropertyValue('--bg').trim() === '#08070b'") &&
+    read('src/main/main.js').includes("capture(compareWindow, 'compare-amethyst')") &&
+    read('src/main/main.js').includes("for (const theme of ['wraeclast', 'graphite', 'brass', 'blue', 'custom'])") &&
+    read('src/main/main.js').includes("theme === 'custom' ? { ui: { theme: 'custom', customColor: '#3b82f6' } } : { ui: { theme } }") &&
+    read('src/main/main.js').includes('themeWiringOk') &&
+    read('src/main/main.js').includes('compareThemeOk') &&
+    read('src/main/main.js').includes('themeVariantsOk') &&
+    read('src/main/main.js').includes('theme-light') === false &&
+    read('src/main/main.js').includes('theme-ivory') === false &&
+    read('src/main/main.js').includes('compare-ivory') === false &&
+    read('src/main/main.js').includes('#e9e5df') === false,
+  'settings save must broadcast state; mini regex palette must use theme tokens; startup smoke must switch to Amethyst, verify Compare inherits it, and cycle the current dark themes (no light/ivory remnants)'
 );
 check(
   'uniques mark all resolved stats and widen price-aware when a combo is absent',
-  read('src/main/trade/client.js').includes('grouped.map((group) => group.id)') &&
-    !read('src/main/trade/client.js').includes('fixedUnique') &&
-    read('src/main/trade/client.js').includes('function uniqueRelaxationGroups') &&
-    read('src/main/trade/client.js').includes('uniqueStatsRelaxed = true') &&
-    read('src/main/trade/client.js').includes('stableNumeric') &&
-    read('src/main/data/matrix/engine.js').includes('choice: variantCount > 1') &&
-    read('src/main/trade/item-parser.js').includes('unaffected') &&
-    read('src/renderer/js/views/price.js').includes('stats relaxed') &&
-    read('src/renderer/js/views/price.js').includes('stat-tier-choice'),
-  'unique filters must include numberless/choice-pool lines, classify variants and preserve them when widening'
+  (() => {
+    const client = read('src/main/trade/client.js');
+    const priceView = read('src/renderer/js/views/price.js');
+    const modQueryTest = read('test/mod-query.test.mjs');
+    const poe1PricingTest = read('test/poe1-pricing.test.mjs');
+    const priceRelaxTest = read('test/price-relax.test.mjs');
+    return (
+      // Rows are identified by key, not stat id: PoE2 hybrid/pure pairs can share
+      // one stat id. Every resolved unique row — numberless presence lines,
+      // choice-pool rolls, fixed lines and corruption implicits — is ticked by
+      // default rather than guessing which fixed row is a variant.
+      client.includes('function groupKey(group)') &&
+      client.includes("return (group && (group.key || group.id)) || '';") &&
+      client.includes('grouped.map(groupKey)') &&
+      client.includes('grouped.map((group) => group.id)') === false &&
+      client.includes("item.rarity === 'unique'") &&
+      client.includes('Every resolved unique modifier is searchable') &&
+      client.includes('const fixed = () => false;') &&
+      client.includes('fixedUnique') === false &&
+      // PoE2 explicit stats that GGG sums (pure + hybrid increased Physical
+      // Damage) collapse into one pseudo-styled row keyed by the real stat id;
+      // the displayed roll is the sum and the query sends one stat filter.
+      client.includes('function canAggregateExplicitStat(mod, stat') &&
+      client.includes('aggregatedExplicit: aggregateExplicit') &&
+      client.includes('function aggregateExplicitDisplay(group)') &&
+      client.includes('group.pseudo = true;') &&
+      client.includes('aggregateExplicitDisplay(group)') &&
+      client.includes('aggregateExplicit ? stat.id :') &&
+      client.includes('${stat.id}#${explicitIndex++}') &&
+      // Widening: uniqueRelaxationGroups keeps every presence/numberless line and
+      // stable numeric roll, drops random choice-pool numeric rolls, and never
+      // drops exact +level rolls. Fallbacks keep base specs/corruption implicits
+      // and stop forcing Twice Corrupted when a corruption implicit is dropped.
+      client.includes('function uniqueRelaxationGroups(groups)') &&
+      client.includes('const stableNumeric = numeric.filter((group) => !group.choice);') &&
+      client.includes('const exact = groups.filter((group) => exactLevelRoll(group) !== null);') &&
+      client.includes('const ids = new Set([...list, ...exact].map(groupKey));') &&
+      client.includes('uniqueStatsRelaxed = true') &&
+      client.includes('const uniqueFallbackCandidates = () => {') &&
+      client.includes('baseSpecs') &&
+      client.includes('const corruptGroupIds = new Set(corruptImplicitGroups.map(groupKey));') &&
+      client.includes('add(groups.filter((group) => !corruptGroupIds.has(groupKey(group))));') &&
+      // Variant/choice classification and preservation on the UI side.
+      read('src/main/data/matrix/engine.js').includes('choice: variantCount > 1') &&
+      read('src/main/trade/item-parser.js').includes('unaffected') &&
+      priceView.includes('stats relaxed') &&
+      priceView.includes('stat-tier-choice') &&
+      // Tests pin the intent: every unique mod ticked (incl. numberless choice
+      // pool), fallback keeps presence/stable rolls, hybrid aggregation, widened
+      // rows stay visible without a warning paragraph.
+      poe1PricingTest.includes('unique price check marks every resolved mod, including numberless choice-pool lines') &&
+      poe1PricingTest.includes('all six unique mods start enabled') &&
+      poe1PricingTest.includes('unique fallback keeps presence and stable rolls, dropping random choice-pool rolls') &&
+      modQueryTest.includes('PoE2 sums pure and hybrid increased Physical Damage into one explicit stat filter') &&
+      modQueryTest.includes('PoE2 keeps the hybrid accuracy part as its own row with its own roll') &&
+      modQueryTest.includes('PoE1 uses the total increased Physical Damage pseudo stat for hybrid pairs') &&
+      priceRelaxTest.includes('widened unique results keep the ticked row visible without a warning paragraph') &&
+      read('docs/FEATURES.md').includes('Hybrid stats + default ticks (0.108.4)')
+    );
+  })(),
+  'unique filters must include numberless/choice-pool lines, classify variants, aggregate PoE2 pure+hybrid stats by key and preserve presence/stable/exact-level rows when widening'
 );
 check(
   'corruption states are labelled, auto-ticked and queried correctly',
@@ -724,31 +878,70 @@ check(
 );
 check(
   'search keeps user ticks, uses the item context and supersedes automatic checks',
-  read('src/main/trade/client.js').includes('filterRelaxationInfo') &&
-    read('src/main/trade/client.js').includes('filter.applied = appliedIds.has(filter.id)') &&
-    read('src/main/trade/client.js').includes('!exactSelection &&') &&
-    read('src/main/trade/client.js').includes('relaxedFilters') &&
-    read('src/main/trade/client.js').includes('baseSpecs') &&
-    read('src/main/trade/client.js').includes('function applyAppliedFilterValues') &&
-    read('src/main/trade/client.js').includes('uniqueFallbackCandidates') &&
-    read('src/main/trade/client.js').includes('twiceCorruptedForSpecs') &&
-    read('src/main/trade/client.js').includes('searchOptionsForSpecs') &&
-    read('src/main/trade/stats.js').includes('contextualStatHash') &&
-    read('src/main/data/matrix/engine.js').includes('textMatchedStats') &&
-    read('src/main/ipc.js').includes('detectItemGame') === false &&
-    read('src/main/ipc.js').includes('switchGame') === false &&
-    read('src/main/ipc.js').includes('payload.exactSelection') &&
-    read('src/renderer/js/price-window.js').includes('exactSelection: exactSelection === true') &&
-    read('src/renderer/js/price-window.js').includes('runCheck({ exactSelection: true })') &&
-    read('src/renderer/js/price-window.js').includes('!checkInFlight &&') === false &&
-    read('src/renderer/js/price-window.js').includes('checkInFlight && !force && !exactSelection') &&
-    read('src/renderer/js/price-window.js').includes('runCheck({ exactSelection: true, force: true })') &&
-    read('src/renderer/js/views/price.js').includes('relax-note') === false &&
-    read('src/renderer/js/views/price.js').includes('not applied') === false &&
-    read('test/price-relax.test.mjs').includes('without a warning paragraph') &&
-    read('test/poe1-pricing.test.mjs').includes('fallback without one does not force Twice Corrupted') &&
-    read('test/poe2-stats.test.mjs').includes('duplicate "#% more Spell Damage"'),
-  'explicit Search must supersede auto-checks; duplicate stats use item context; corruption fallback keeps Twice Corrupted consistent'
+  (() => {
+    const client = read('src/main/trade/client.js');
+    const priceWindow = read('src/renderer/js/price-window.js');
+    const priceView = read('src/renderer/js/views/price.js');
+    return (
+      // User ticks travel as row keys (hybrid/pure pairs can share a stat id):
+      // filters carry key, specs carry key, and applied flags/values resolve by
+      // spec.key || spec.id then filter.key || filter.id.
+      client.includes('filterRelaxationInfo') &&
+      client.includes('function applyAppliedFilterValues(filters, appliedSpecs)') &&
+      client.includes('const specKeyOf = (spec) => spec.key || spec.id;') &&
+      client.includes('const appliedIds = new Set(specs.map(specKeyOf));') &&
+      client.includes('const filterKeyOf = (filter) => filter.key || filter.id;') &&
+      client.includes('const key = filter.key || filter.id;') &&
+      client.includes('filter.applied = appliedIds.has(key);') &&
+      client.includes('filter.applied = appliedIds.has(filter.id)') === false &&
+      client.includes('id: filterKeyOf(filter),') &&
+      client.includes('key: groupKey(group),') &&
+      client.includes('(specs || []).map((spec) => spec.key || spec.id)') &&
+      client.includes('enabledIds.includes(groupKey(group))') &&
+      // Renderer sends/uses the same keys for enabled rows, mins/maxs and applied
+      // flags, and the trade view resolves the row by key too.
+      priceWindow.includes('filter.key || filter.id') &&
+      priceWindow.includes('ctx.enabledIds = result.filters.filter((filter) => filter.enabled).map((filter) => filter.key || filter.id);') &&
+      priceView.includes('const fid = filter.key || filter.id;') &&
+      priceView.includes('ctx.enabledIds') &&
+      // Explicit Search supersedes automatic checks; a pending auto-check never
+      // swallows the user's Search click.
+      client.includes('!exactSelection &&') &&
+      read('src/main/ipc.js').includes('payload.exactSelection') &&
+      priceWindow.includes('exactSelection: exactSelection === true') &&
+      priceWindow.includes('runCheck({ exactSelection: true })') &&
+      priceWindow.includes('!checkInFlight &&') === false &&
+      priceWindow.includes('checkInFlight && !force && !exactSelection') &&
+      priceWindow.includes('runCheck({ exactSelection: true, force: true })') &&
+      // Widening explains unapplied rows without changing the user's ticks; no
+      // warning paragraph and no "not applied" label.
+      client.includes('relaxedFilters') &&
+      client.includes('baseSpecs') &&
+      client.includes('const uniqueFallbackCandidates = () => {') &&
+      client.includes('twiceCorruptedForSpecs') &&
+      client.includes('searchOptionsForSpecs') &&
+      priceView.includes('relax-note') === false &&
+      priceView.includes('not applied') === false &&
+      read('src/main/trade/stats.js').includes('contextualStatHash') &&
+      read('src/main/data/matrix/engine.js').includes('textMatchedStats') &&
+      read('src/main/ipc.js').includes('detectItemGame') === false &&
+      read('src/main/ipc.js').includes('switchGame') === false &&
+      // Tests pin the intent: user ticks survive widening/unchecking; duplicate
+      // stats use item context; corruption fallback keeps Twice Corrupted honest;
+      // defaults tick useful T1–T7 rolls, exact levels and high accuracy only.
+      read('test/price-relax.test.mjs').includes('widened searches explain unapplied rows without changing ticks') &&
+      read('test/price-relax.test.mjs').includes('without a warning paragraph') &&
+      read('test/corrupted-unique-rolls.test.mjs').includes('These boxes keep the item’s rolled values') &&
+      read('test/corrupted-unique-rolls.test.mjs').includes('assert.deepEqual(filters.map((filter) => filter.applied), [true, true, true])') &&
+      read('test/poe1-pricing.test.mjs').includes('the user can untick a corruption outcome') &&
+      read('test/poe1-pricing.test.mjs').includes('fallback without one does not force Twice Corrupted') &&
+      read('test/poe2-stats.test.mjs').includes('duplicate "#% more Spell Damage"') &&
+      read('test/price-defaults.test.mjs').includes('rare defaults tick useful T1–T7 stats, high accuracy and exact skill levels; skip mana, stun, attributes and low accuracy') &&
+      read('test/price-defaults.test.mjs').includes('pseudo totals inherit default worth from their contributing T1–T7 mods') &&
+      read('docs/FEATURES.md').includes('Defaults tick useful **T1–T7** stats')
+    );
+  })(),
+  'explicit Search must supersede auto-checks; ticks, applied flags and default ticks use row keys (spec.key || spec.id / filter.key || filter.id); duplicate stats use item context; corruption fallback keeps Twice Corrupted consistent'
 );
 check(
   'PoE2 default stats skip basic rune filler and tick Elemental Damage with Attacks',
@@ -779,7 +972,7 @@ check(
   'the missing normalizeStatText/canonicalStatKey helpers caused every stat click to throw before reordering; restore them, sort locally first and send domain-qualified stat sort keys'
 );
 check(
-  'Trade Search cards match GGG: item left, tooltip middle, trade panel right, hover affix tier/ranges',
+  'Trade Search cards match GGG: unframed art left, tooltip middle, trade panel right, hover affix tier/ranges',
   read('src/renderer/search.html').includes('./js/search-card.js') &&
     read('src/renderer/search.html').indexOf('./js/search-sort.js') <
       read('src/renderer/search.html').indexOf('./js/search-card.js') &&
@@ -792,15 +985,23 @@ check(
     read('src/renderer/js/search-card.js').includes('function listedAgo') &&
     read('src/renderer/js/search.js').includes('ggg-card') &&
     read('src/renderer/js/search.js').includes('ggg-layout') &&
+    read('src/renderer/js/search.js').includes('ggg-item') &&
+    read('src/renderer/js/search.js').includes('ggg-info') &&
+    read('src/renderer/js/search.js').includes('ggg-side') &&
     read('src/renderer/js/search.js').includes('ggg-mod-tier') &&
     read('src/renderer/js/search.js').includes('artSizeFor(listing)') &&
     read('src/renderer/js/search.js').includes('art-${artClass}') &&
     read('src/renderer/js/search-card.js').includes('function artSizeFor') &&
     read('src/main/trade/search-service.js').includes('itemClass: listing.itemClass') &&
-    read('src/renderer/styles/search-ggg.css').includes('.ggg-item.art-small') &&
-    read('src/renderer/styles/search-ggg.css').includes('.ggg-item.art-medium') &&
-    read('src/renderer/styles/search-ggg.css').includes('max-width: var(--art-img-w)') &&
-    read('test/search-card.test.mjs').includes('small item art is sized down like GGG') &&
+    // Per-item-class art buckets replace the old fixed frame: tall weapons fill
+    // the row, rings/amulets/jewels are tiny, and the art slot is unframed.
+    read('src/renderer/styles/search-ggg.css').includes('.result-card.ggg-card .ggg-item.art-two-hand { --art-pct: 80%; --art-min-h: 120px; --art-max-h: 280px; }') &&
+    read('src/renderer/styles/search-ggg.css').includes('.result-card.ggg-card .ggg-item.art-armour { --art-pct: 56%; --art-min-h: 112px; --art-max-h: 180px; }') &&
+    read('src/renderer/styles/search-ggg.css').includes('.result-card.ggg-card .ggg-item.art-ring { --art-pct: 8%; --art-min-h: 22px; --art-max-h: 25px; }') &&
+    read('src/renderer/styles/search-ggg.css').includes('.result-card.ggg-card .ggg-item.art-belt { --art-pct: 18%; --art-min-h: 40px; --art-max-h: 48px; }') &&
+    read('src/renderer/styles/search-ggg.css').includes('height: clamp(var(--art-min-h), var(--art-pct), var(--art-max-h))') &&
+    read('src/renderer/styles/search-ggg.css').includes('border: 0;\n  border-radius: 0;\n  background: transparent;') &&
+    read('test/search-card.test.mjs').includes('small item art follows GGG item-class buckets') &&
     read('src/main/main.js').includes('toggleSearchWindow') &&
     read('src/main/main.js').includes('searchWindowExpanded') &&
     read('src/main/main.js').includes('current.width >= 1800') === false &&
@@ -813,24 +1014,42 @@ check(
     read('src/renderer/search.html').includes('./styles/search-ggg.css') &&
     read('src/renderer/styles/search.css').includes('.ggg-layout') === false &&
     read('src/renderer/styles/search-ggg.css').includes('.ggg-layout') &&
+    read('src/renderer/styles/search-ggg.css').includes('grid-template-columns: 24% minmax(0, 1fr) 24%') &&
+    read('src/renderer/styles/search-ggg.css').includes('align-items: stretch;') &&
+    read('src/renderer/styles/search-ggg.css').includes('.ggg-info {') &&
+    read('src/renderer/styles/search-ggg.css').includes('text-align: center;') &&
+    read('src/renderer/styles/search-ggg.css').includes('.ggg-side {') &&
     read('src/renderer/styles/search-ggg.css').includes('.ggg-mod:hover .ggg-tier-hover') &&
+    read('src/renderer/styles/search-ggg.css').includes('.ggg-mod:hover .ggg-name-hover') &&
+    read('src/renderer/styles/search-ggg.css').includes('.ggg-tier-hover,\n.ggg-name-hover { display: none; }') &&
+    read('src/renderer/styles/search-ggg.css').includes('font: 400 12px/1.2 var(--ggg-sc-font)') &&
     read('src/renderer/styles/search-ggg.css').includes('@container trade-results') &&
-    read('src/renderer/styles/search-ggg.css').includes('grid-template-columns: 160px minmax(0, 1fr) 310px') &&
     read('src/renderer/styles/search-ggg.css').includes('max-width: 1070px;') &&
     read('src/renderer/styles/search-ggg.css').includes('grid-template-columns: 222px minmax(0, 1fr)') &&
+    read('src/renderer/styles/search-ggg.css').includes('grid-template-columns: clamp(390px, 30vw, 440px) minmax(0, 1fr)') &&
+    read('src/renderer/styles/search-ggg.css').includes('grid-template-columns: 180px minmax(0, 1fr)') &&
+    read('src/renderer/styles/search-ggg.css').includes('grid-template-columns: clamp(560px, 42vw, 600px) minmax(0, 1fr)') &&
+    read('src/renderer/styles/search-ggg.css').includes('grid-template-columns: 26% minmax(0, 1fr) 26%') &&
     read('src/renderer/styles/search-ggg.css').includes('.ggg-mod.ggg-mod-desecrated') &&
     read('src/renderer/styles/search-ggg.css').includes('.result-card.ggg-card:hover') === false &&
     read('src/renderer/styles/search-ggg.css').includes('.search-main.filters-collapsed .filters-pane') === false &&
     read('src/renderer/js/search.js').includes('ggg-mod-desecrated') &&
-    read('src/renderer/styles/search-ggg.css').includes('minmax(380px, 1fr) minmax(0, 1140px)') &&
     read('src/renderer/styles/search-ggg.css').includes('--ggg-font: "Fontin", "Palatino Linotype"') &&
     read('src/renderer/styles/search-ggg.css').includes('--ggg-blue: #8080ff') &&
     read('src/renderer/styles/search-ggg.css').includes('--ggg-white: #ece8de') &&
     read('src/renderer/styles/search-ggg.css').includes('--ggg-gold: #d8c080') &&
     read('src/renderer/styles/search-ggg.css').includes('--ggg-sc-font: "Fontin SmallCaps"') &&
+    read('src/renderer/styles/search-ggg.css').includes('--ggg-rune: #b0d8e8') &&
+    read('src/renderer/styles/search-ggg.css').includes('--ggg-corrupt: #d20000') &&
     read('src/renderer/styles/search-ggg.css').includes('@font-face') &&
     read('src/renderer/styles/search-ggg.css').includes('font-family: "Fontin SmallCaps"') &&
-    read('src/renderer/styles/search-ggg.css').includes('background: linear-gradient(180deg, rgba(255, 255, 255, .05)') &&
+    read('src/renderer/styles/search-ggg.css').includes('background: linear-gradient(180deg, color-mix(in srgb, var(--text) 5%, transparent), color-mix(in srgb, var(--text) 2%, transparent))') &&
+    read('src/renderer/styles/search-ggg.css').includes('border-left: 2px solid var(--stroke-strong)') &&
+    read('src/renderer/styles/search-ggg.css').includes('.ggg-head {') &&
+    read('src/renderer/styles/search-ggg.css').includes('background: transparent;') &&
+    read('src/renderer/styles/search-ggg.css').includes('.ggg-card.is-live-new') &&
+    read('src/renderer/styles/search-ggg.css').includes('color-mix(in srgb, var(--good) 55%, transparent)') &&
+    read('src/renderer/styles/search-ggg.css').includes('color-mix(in srgb, var(--danger) 55%, transparent)') &&
     read('src/renderer/styles/search-ggg.css').includes('.ggg-sockets') &&
     read('src/renderer/js/search.js').includes("const RUNE_CYAN = '#b0d8e8'") &&
     read('src/renderer/js/search.js').includes('smallCapsText') === false &&
@@ -840,6 +1059,21 @@ check(
     read('src/renderer/js/search.js').includes('function propertyValueClass') &&
     read('src/renderer/js/search.js').includes('ggg-val-fire') &&
     read('src/renderer/js/search.js').includes('ggg-buyout') &&
+    read('src/renderer/js/search.js').includes('ggg-head') &&
+    read('src/renderer/js/search.js').includes('ggg-meta-line') &&
+    read('src/renderer/js/search.js').includes('ggg-stats') &&
+    read('src/renderer/js/search.js').includes('ggg-seller') &&
+    read('src/renderer/js/search.js').includes('ggg-actions') &&
+    read('src/renderer/js/search.js').includes('ggg-gem-sockets') &&
+    read('src/renderer/js/search.js').includes('ggg-tags') &&
+    read('src/renderer/js/search.js').includes('ggg-description') &&
+    read('src/renderer/js/search.js').includes('ggg-live-badge') &&
+    read('src/renderer/js/search.js').includes('ggg-tier-base') &&
+    read('src/renderer/styles/search-ggg.css').includes('.ggg-tier-prefix { color: var(--ggg-prefix); }') &&
+    read('src/renderer/styles/search-ggg.css').includes('.ggg-tier-suffix { color: var(--ggg-suffix); }') &&
+    read('src/renderer/js/search.js').includes('ggg-divider') &&
+    read('src/renderer/js/search.js').includes('results-credit') &&
+    read('src/renderer/js/search.js').includes("class=\"ggg-item${artClass ? ` art-${artClass}` : ''}\"><div class=\"ggg-art\">${icon}${socketsRow}</div></div>") &&
     read('src/renderer/styles/search-ggg.css').includes('.ggg-prop .ggg-val-fire') &&
     read('src/renderer/styles/search-ggg.css').includes('.ggg-pricebox') &&
     read('src/renderer/styles/search-ggg.css').includes('.ggg-buyout') &&
@@ -873,15 +1107,24 @@ check(
     read('src/renderer/js/search.js').includes("saved.status || 'securable'") &&
     read('src/main/trade/search-service.js').includes("payload.status || 'securable'") &&
     read('src/main/main.js').includes('searchCardOk') &&
+    read('docs/FEATURES.md').includes('GGG-style card redesign (0.108.4)') &&
+    read('docs/FEATURES.md').includes('art left, tooltip middle, trade panel right') &&
     read('src/main/main.js').includes('searchHoverOk') &&
     read('src/main/main.js').includes('is-demo-hover') &&
+    // Hover must swap the tier for tier+range and reveal the affix name without
+    // changing the card or row height (no layout shift).
+    read('src/main/main.js').includes("getComputedStyle(tierBase).display === 'none'") &&
+    read('src/main/main.js').includes("getComputedStyle(tierHover).display !== 'none'") &&
+    read('src/main/main.js').includes("getComputedStyle(nameHover).display !== 'none'") &&
+    read('src/main/main.js').includes('Math.abs(card.getBoundingClientRect().height - ${JSON.stringify(beforeHover[0])}) < 0.5') &&
+    read('src/main/main.js').includes('Math.abs(row.getBoundingClientRect().height - ${JSON.stringify(beforeHover[1])}) < 0.5') &&
     read('src/main/main.js').includes('P8[4-6 to 7-11]') &&
     read('test/search-mods.test.mjs').includes("keep GGG order, cleaned text and affix metadata") &&
     read('test/search-mods.test.mjs').includes('socketed runes and soul cores') &&
     read('test/search-card.test.mjs').includes('affix hover data shows tier, roll ranges and mod names like GGG') &&
-    read('test/search-card.test.mjs').includes('Fontin small caps, white/element values, cyan runes, sockets on art') &&
+    read('test/search-card.test.mjs').includes('Fontin small caps, white/element values, cyan runes, sockets on art and the current glass card') &&
     read('test/search-card.test.mjs').includes('rarity tinting, centred rune sockets, granted skills, league default and Open in Trade wiring') &&
-    read('test/search-card.test.mjs').includes('Search controls sit in the results row') &&
+    read('test/search-card.test.mjs').includes('Search controls sit in the bottom footer') &&
     read('test/search-card.test.mjs').includes('PoE2 trade links use the new pathofexile2.com site') &&
     read('test/search-card.test.mjs').includes('Trade Search defaults to Instant Buyout'),
   'trade listings should show icon left, centered item tooltip with left tier/range + right mod-name hover, and price/seller/actions right'
@@ -1091,6 +1334,14 @@ check(
       js.includes('Contact IGN') &&
       js.includes('optional · shown to buyers') &&
       js.includes('used for party play') &&
+      // Services contact is IGN-only; Discord is no longer collected or shown,
+      // and identityPayload always sends the legacy empty contactDiscord.
+      js.includes('// Discord contact is no longer surfaced in Services; IGN is the only public contact.') &&
+      js.includes('// Discord contact is no longer collected in Services. Send an empty value so') &&
+      js.includes("contactDiscord: '',") &&
+      js.includes('identity-contactDiscord') === false &&
+      read('test/services-ui.test.mjs').includes("assert.doesNotMatch(html, /identity-contactDiscord|Contact Discord|Discord handle/i)") &&
+      read('test/services-ui.test.mjs').includes('// Legacy field kept for backend compatibility, always cleared: Discord is') &&
       !js.includes('Display name / IGN') &&
       !js.includes('In-game name (IGN)') &&
       !js.includes('Give a display name or IGN.') &&
@@ -1114,6 +1365,7 @@ check(
       read('test/services-live-smoke.test.mjs').includes('Services identity contract: display name optional, character+level required and auto-read from the game profile') &&
       ui.includes('Character** and **Level** are read-only fields auto-read from Client.txt') &&
       ui.includes('Display name** is optional') &&
+      ui.includes('The Contact field is IGN-only') &&
       design.includes('Display name is optional') &&
       design.includes('Refresh from Client.txt') &&
       design.includes('auto-read from Client.txt')
@@ -1188,46 +1440,27 @@ check(
   'The service token is encrypted with safeStorage/DPAPI in userData and API calls stay in the main bridge; the Services renderer keeps CSP connect-src none and never touches a token'
 );
 check(
-  'Services live backend, deployment record and two-identity online check are present (v0.1.2: character required, optional display name)',
-  read('services/wrangler.toml').includes('name = "nyxih-services"') &&
-    read('services/wrangler.toml').includes('custom_domain = true') &&
-    read('services/wrangler.toml').includes('e8ec6f3e-e720-4c81-999b-62c904f0b45c') &&
-    read('services/migrations/0001_init.sql').includes('CREATE TABLE') &&
-    read('services/src/app.js').includes("SERVICE_VERSION = '0.1.2'") &&
-    read('services/src/app.js').includes('const poeCharacter = cleanCharacter(body.poeCharacter, {') &&
-    read('services/src/app.js').includes("field: 'poeCharacter',") &&
-    read('services/src/app.js').includes("cleanCharacter(body.displayName, { field: 'displayName' }) || poeCharacter") &&
-    read('services/src/app.js').includes('function handleListingPauseResume') &&
-    read('services/src/app.js').includes('(pause|resume)') &&
-    read('services/src/app.js').includes("'/requests/incoming'") &&
-    read('services/src/app.js').includes('DELETE FROM rate_limits WHERE key IN') &&
-    read('services/src/domain.js').includes('REQUEST_CODE_RE') &&
-    read('services/src/domain.js').includes('function parseRequestCode') &&
-    read('services/src/domain.js').includes('function whisperText') &&
-    read('services/test/services.test.mjs').includes('pause and resume: seller-only, board visibility, expiry and removed guards') &&
-    read('services/test/services.test.mjs').includes('auth/link requires a character; display name is optional and falls back to it') &&
-    read('services/README.md').includes('POST /listings/:id/pause') &&
-    read('scripts/services-online-check.mjs').includes("const CUSTOM_DOMAIN = 'https://services.nyxih.com'") &&
-    read('scripts/services-online-check.mjs').includes("const FALLBACK_BASE_URL = 'https://nyxih-services.kyro-sohlen.workers.dev'") &&
-    read('scripts/services-online-check.mjs').includes('link requires poeCharacter (400)') &&
-    read('scripts/services-online-check.mjs').includes('displayName') &&
-    read('scripts/services-online-check.mjs').includes('DELETE /me') &&
-    read('scripts/services-online-check.mjs').includes('Tokens are never printed') &&
-    read('docs/SERVICES-DEPLOYMENT.md').includes('0.1.2') &&
-    read('docs/SERVICES-DEPLOYMENT.md').includes('7c627d8a-dc68-4e27-bcc5-bc9522db6ef0') &&
-    read('docs/SERVICES-DEPLOYMENT.md').includes('identity reapply for 0.108.1') &&
-    read('docs/SERVICES-DEPLOYMENT.md').includes('API changes in 0.1.2') &&
-    read('docs/SERVICES-DEPLOYMENT.md').includes('20/20') &&
-    read('docs/SERVICES-DEPLOYMENT.md').includes('10/10') &&
-    read('docs/SERVICES-DEPLOYMENT.md').includes('0.109.0') === false &&
-    read('docs/SERVICES-DEPLOYMENT.md').includes('services.nyxih.com') &&
-    read('docs/SERVICES-DEPLOYMENT.md').includes('nyxih-services.kyro-sohlen.workers.dev') &&
-    read('docs/SERVICES-DEPLOYMENT.md').includes('Rollback') &&
+  'Cloudflare backend moved to the private nyxih-services repo; public repo keeps only the client bridge and public contract',
+  exists('services') === false &&
+    exists('docs/SERVICES-DEPLOYMENT.md') === false &&
+    exists('scripts/services-online-check.mjs') === false &&
+    read('.gitignore').includes('services/') &&
+    !read('package.json').includes('services:dev') &&
+    !read('package.json').includes('test:services') &&
+    !read('package.json').includes('services:check') &&
+    read('docs/SERVICES-ARCHITECTURE.md').includes('Kyro-Sohlen/nyxih-services') &&
+    read('docs/SERVICES-ARCHITECTURE.md').includes('private') &&
     read('docs/SERVICES-ONLINE.md').includes('deployed 2026-12-16') &&
     read('docs/SERVICES-ONLINE.md').includes('https://services.nyxih.com') &&
-    read('package.json').includes('"services:check": "node scripts/services-online-check.mjs"') &&
-    read('package.json').includes('"test:services": "node --test services/test/services.test.mjs"'),
-  'The Cloudflare Worker/D1 v0.1.2 backend (character-required link + optional display name fallback, pause/resume, code-free whisper, beasts bulk type, rate-limit cleanup), deploy/rollback docs and the two-identity online check must stay in the repo'
+    read('docs/SERVICES-ONLINE.md').includes('Never call the Services API from a renderer') &&
+    read('docs/SERVICES-ONLINE.md').includes('services-token.bin') &&
+    read('src/main/services/api.js').includes("DEFAULT_PRIMARY_BASE_URL = 'https://services.nyxih.com'") &&
+    read('test/services-bridge.test.mjs').includes('service token is stored encrypted (never plaintext) and can be cleared') &&
+    !read('docs/SERVICES-ONLINE.md').includes('cdcfef15a153296292ad03aee79d8872') &&
+    !read('docs/SERVICES-ONLINE.md').includes('e8ec6f3e-e720-4c81-999b-62c904f0b45c') &&
+    !read('docs/SERVICES-ARCHITECTURE.md').includes('cdcfef15a153296292ad03aee79d8872') &&
+    !read('docs/SERVICES-ARCHITECTURE.md').includes('e8ec6f3e-e720-4c81-999b-62c904f0b45c'),
+  'The backend source, D1 ids and deployment record live in the private Kyro-Sohlen/nyxih-services repo; the public repo only ships the client bridge, token isolation and the public contract'
 );
 check(
   'Services startup smoke runs live-wired on the deterministic SMOKE transport with recorded game sends and no preview-era checks',
@@ -1268,11 +1501,25 @@ check(
     read('src/main/main.js').includes('settings-about') &&
     read('src/main/main.js').includes('checkNoCommunityLinks') &&
     read('src/main/main.js').includes('communityLinkFailures') &&
-    read('src/main/main.js').includes('btn-kofi') &&
-    read('src/main/main.js').includes('kofi-symbol.png') &&
+    read('src/main/main.js').includes('readTopbarState') &&
+    read('src/main/main.js').includes('topbarContentOk') &&
+    read('src/main/main.js').includes('topbarLayoutOk') &&
+    read('src/main/main.js').includes('railFootOrder') &&
+    read('src/main/main.js').includes("'settings|rail-sep|rail-discord|rail-kofi'") &&
+    read('src/main/main.js').includes('topbarButtons === 1') &&
+    read('src/main/main.js').includes('topbarCommunityButtons === 0') &&
+    read('src/main/main.js').includes("topbarPaddingRight === '52px'") &&
+    read('src/main/main.js').includes("centerHits.discord === 'rail-discord'") &&
+    read('src/main/main.js').includes("centerHits.kofi === 'rail-kofi'") &&
+    read('src/main/main.js').includes('rail-kofi') &&
+    read('src/main/main.js').includes('kofi-cup-white.png') &&
     read('src/main/main.js').includes('kofi-banner-dark.png') &&
     read('src/main/main.js').includes('services-menu-help') &&
     read('src/main/main.js').includes('services-menu-discord') &&
+    read('src/main/main.js').includes('btn-kofi') === false &&
+    read('src/main/main.js').includes('btn-discord') === false &&
+    read('src/main/main.js').includes('topbar-divider') === false &&
+    read('src/main/main.js').includes('kofi-symbol.png') === false &&
     read('src/main/main.js').includes('#btn-tip') === false &&
     read('src/main/main.js').includes('#about-tip') === false &&
     read('src/main/main.js').includes('services-sidebar-community') === false &&
@@ -1290,7 +1537,7 @@ check(
     read('src/main/services/smoke-transport.js').includes('failSends') &&
     read('test/services-bridge.test.mjs').includes('smoke transport offline switch: board fails offline, recovers online, reset clears it') &&
     read('test/services-live-smoke.test.mjs').includes('Services live smoke contract'),
-  'Startup smoke must exercise the live bridge/UI with the in-process fake transport and recorded game action (one click = one recorded send, no retry), identity auto-fields/missing-field gating, SLIM community/support links (34px topbar Discord + official Ko-fi symbol, About dark banner, quiet Services-menu Discord line, recorded via a shell.openExternal stub, never a real browser), offline/retry, token isolation and no preview-era checks or sample copy'
+  'Startup smoke must exercise the live bridge/UI with the in-process fake transport and recorded game action (one click = one recorded send, no retry), identity auto-fields/missing-field gating, SLIM rail community/support links (Settings -> Discord + official Ko-fi cup in the rail footer, close-only topbar with neutral hover, About dark banner, quiet Services-menu Discord line, recorded via a shell.openExternal stub, never a real browser), offline/retry, token isolation and no preview-era checks or sample copy'
 );
 check(
   'Price Check first Search click works after edits and filter toggles wait for Search',
@@ -1547,7 +1794,11 @@ check(
     const manifest = JSON.parse(read('data/poe2/db/build-manifest.json'));
     return (
       manifest.dataEra === '1.0' &&
-      manifest.gameDataVersion === '1.0.0' &&
+      // Rebuilt from the installed 1.0.0b client (Steam build 27404403); the
+      // DB test accepts 1.0.0 / 1.0.0b, and the manifest now records gameData.
+      /^1\.0\.0[a-z]?$/.test(manifest.gameDataVersion || '') &&
+      manifest.gameData?.version === manifest.gameDataVersion &&
+      manifest.gameData?.build === '27404403' &&
       manifest.expectedUniques.expected === 67 &&
       manifest.expectedUniques.found === 67 &&
       manifest.expectedUniques.withMods >= 56 &&
@@ -2237,7 +2488,7 @@ check(
   'The warning must be absent while the budget is comfortable; near/full must be computed from GGG-reported limits plus safety/refusal state, shown as a thin bar with no numeric values, and verified by smoke'
 );
 check(
-  'Community & support links follow the SLIM layout (34px topbar Discord + official Ko-fi symbol, About dark banner, one quiet Services-menu Discord link, tray unchanged) and never appear in Services/minimal overlays',
+  'Community & support links follow the SLIM rail layout (Discord + official Ko-fi cup below Settings, close-only topbar with neutral hover, About dark banner, one quiet Services-menu Discord link, tray unchanged) and never appear in Services/minimal overlays',
   (() => {
     const index = read('src/renderer/index.html');
     const app = read('src/renderer/js/app.js');
@@ -2251,6 +2502,7 @@ check(
     const tray = read('src/main/tray.js');
     const ipc = read('src/main/ipc.js');
     const preload = read('src/preload/preload.js');
+    const main = read('src/main/main.js');
     const communityTest = read('test/community-links.test.mjs');
     const uiDoc = read('docs/SERVICES-UI.md');
     const designDoc = read('docs/SERVICES.md');
@@ -2263,9 +2515,9 @@ check(
         return false;
       }
     };
-    const discordButton = '<button class="btn btn-ghost topbar-icon-btn topbar-community-btn" id="btn-discord" type="button" data-open-url="https://discord.gg/CnsBF6vJnN" title="Join the Nyxih Discord" aria-label="Join the Nyxih Discord"><svg class="icon" aria-hidden="true"><use href="#i-discord" /></svg></button>';
-    const kofiButton = '<button class="btn topbar-kofi-btn topbar-community-btn" id="btn-kofi" type="button" data-open-url="https://ko-fi.com/nyxih" title="Tip Nyxih on Ko-fi" aria-label="Tip Nyxih on Ko-fi"><img src="./assets/kofi-symbol.png" alt="" draggable="false" decoding="sync" /></button>';
-    const divider = '<span class="topbar-divider" aria-hidden="true"></span>';
+    const discordButton = '<button class="rail-btn rail-social-btn" id="rail-discord" type="button" data-open-url="https://discord.gg/CnsBF6vJnN" title="Join the Nyxih Discord" aria-label="Join the Nyxih Discord"><svg class="icon" aria-hidden="true"><use href="#i-discord" /></svg></button>';
+    const kofiButton = '<button class="rail-btn rail-social-btn rail-kofi-btn" id="rail-kofi" type="button" data-open-url="https://ko-fi.com/nyxih" title="Tip Nyxih on Ko-fi" aria-label="Tip Nyxih on Ko-fi"><img class="kofi-cup" src="./assets/kofi-cup-white.png" alt="" draggable="false" decoding="sync" /></button>';
+    const divider = '<span class="rail-sep" aria-hidden="true"></span>';
     const kofiBanner = '<a id="about-kofi" class="about-kofi" data-action="open-link" data-url="${esc(LINKS.support)}" aria-label="Support me on Ko-fi"><img src="./assets/kofi-banner-dark.png" alt="Support me on Ko-fi" draggable="false" decoding="sync" /></a>';
     const helpLine = '<p class="services-menu-help" id="services-menu-help">Need help or feedback? <button type="button" class="services-menu-help-link" id="services-menu-discord" data-open-url="https://discord.gg/CnsBF6vJnN">Join the Nyxih Discord</button></p>';
     const minimalSurfaces = [
@@ -2287,8 +2539,8 @@ check(
       'src/renderer/js/icon.js',
       'src/renderer/js/overlay-host.js'
     ];
-    // Renderer-wide placement: community URLs live only in the topbar, About and
-    // the one Services-menu Discord line; assets are referenced once each.
+    // Renderer-wide placement: community URLs live only in the rail footer,
+    // About and the one Services-menu Discord line; the cup is used once.
     const rendererFiles = [];
     const walk = (dir) => {
       for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -2296,6 +2548,9 @@ check(
         if (entry.isDirectory()) {
           if (entry.name !== 'assets') walk(full);
         } else if (/\.(?:js|html|css)$/.test(entry.name)) {
+          // Generated one-DOM bundle; source-of-truth checks run on the files it
+          // was built from (it embeds the same URLs/assets by construction).
+          if (entry.name === 'overlay-bundles.js') continue;
           rendererFiles.push(full);
         }
       }
@@ -2303,6 +2558,11 @@ check(
     walk(path.join(ROOT, 'src', 'renderer'));
     const rel = (file) => path.relative(ROOT, file).replace(/\\/g, '/');
     const filesWith = (needle) => rendererFiles.filter((file) => fs.readFileSync(file, 'utf8').includes(needle)).map(rel).sort();
+    const topbarActionsStart = index.indexOf('<div class="topbar-actions">');
+    const topbarActions = topbarActionsStart >= 0 ? index.slice(topbarActionsStart, index.indexOf('</div>', topbarActionsStart)) : '';
+    const railFootStart = index.indexOf('<div class="rail-foot">');
+    const railFoot = railFootStart >= 0 ? index.slice(railFootStart, index.indexOf('</div>', railFootStart)) : '';
+    const closeHover = (baseCss.match(/\.topbar \.window-close-inline:hover \{[\s\S]*?\n\}/) || [''])[0];
     const aboutStart = settings.indexOf('id="about-community"');
     const aboutEnd = settings.indexOf('</div>', settings.indexOf('about-community-note', aboutStart));
     const aboutBlock = aboutStart >= 0 && aboutEnd > aboutStart ? settings.slice(aboutStart, aboutEnd) : '';
@@ -2310,6 +2570,8 @@ check(
     const sidebarEnd = sidebarStart >= 0 ? services.indexOf('\nfunction ', sidebarStart + 10) : -1;
     const sidebar = sidebarStart >= 0 && sidebarEnd > sidebarStart ? services.slice(sidebarStart, sidebarEnd) : '';
     return (
+      // Rail footer markup: Settings -> hairline -> Discord -> Ko-fi; the topbar
+      // holds only the close control now.
       index.includes(discordButton) &&
       index.includes(kofiButton) &&
       index.includes(divider) &&
@@ -2317,34 +2579,54 @@ check(
       index.includes('<symbol id="i-discord"') &&
       index.includes('i-heart') === false &&
       index.includes('btn-tip') === false &&
-      index.indexOf('id="btn-discord"') > 0 &&
-      index.indexOf('id="btn-discord"') < index.indexOf('id="btn-kofi"') &&
-      index.indexOf('id="btn-kofi"') < index.indexOf('class="topbar-divider"') &&
-      index.indexOf('class="topbar-divider"') < index.indexOf('id="btn-close-companion"') &&
-      baseCss.includes('padding: 16px 140px 10px 16px;') &&
-      baseCss.includes('.topbar-community-btn {') &&
-      baseCss.includes('margin-left: 6px;') &&
-      baseCss.includes('width: 34px;') &&
-      baseCss.includes('height: 34px;') &&
-      baseCss.includes('.topbar-icon-btn .icon {') &&
+      index.includes('btn-discord') === false &&
+      index.includes('btn-kofi') === false &&
+      index.includes('topbar-divider') === false &&
+      index.includes('kofi-symbol.png') === false &&
+      index.includes('kofi-banner-dark.png') === false &&
+      topbarActions.includes('id="btn-close-companion"') &&
+      (topbarActions.match(/<button\b/g) || []).length === 1 &&
+      topbarActions.includes('data-open-url') === false &&
+      railFoot.indexOf('data-view="settings"') >= 0 &&
+      railFoot.indexOf('data-view="settings"') < railFoot.indexOf('class="rail-sep"') &&
+      railFoot.indexOf('class="rail-sep"') < railFoot.indexOf('id="rail-discord"') &&
+      railFoot.indexOf('id="rail-discord"') < railFoot.indexOf('id="rail-kofi"') &&
+      (railFoot.match(/data-open-url=/g) || []).length === 2 &&
+      railFoot.includes('<a ') === false &&
+      railFoot.includes('autofocus') === false &&
+      // Rail geometry and close-only topbar with neutral hover (no red).
+      baseCss.includes('padding: 16px 52px 10px 16px;') &&
+      baseCss.includes('.rail-foot {') &&
+      baseCss.includes('.rail-sep {') &&
+      baseCss.includes('width: 20px;') &&
+      baseCss.includes('height: 1px;') &&
+      baseCss.includes('margin: 4px 0;') &&
+      baseCss.includes('background: var(--stroke-strong);') &&
+      baseCss.includes('.rail-social-btn .icon {') &&
       baseCss.includes('width: 22px;') &&
-      baseCss.includes('.topbar-kofi-btn {') &&
+      baseCss.includes('height: 22px;') &&
+      baseCss.includes('.rail-kofi-btn img {') &&
+      baseCss.includes('height: 22px;') &&
+      baseCss.includes('width: auto;') &&
       baseCss.includes('object-fit: contain;') &&
-      baseCss.includes('pointer-events: none;') &&
-      baseCss.includes('filter: brightness(1.06);') &&
-      baseCss.includes('.topbar-divider {') &&
-      baseCss.includes('width: 1px;') &&
-      baseCss.includes('height: 18px;') &&
-      baseCss.includes('margin: 0 5px 0 6px;') &&
-      baseCss.includes('rgba(217, 112, 112, 0.5)') &&
-      baseCss.includes('rgba(217, 112, 112, 0.12)') &&
-      baseCss.includes('color: #f0a79b;') &&
-      baseCss.includes('.topbar-tip-btn') === false &&
+      baseCss.includes('.topbar .window-close-inline {') &&
+      baseCss.includes('place-items: center;') &&
+      baseCss.includes('font-size: 18px;') &&
+      baseCss.includes('@media (max-height: 560px)') &&
+      closeHover.includes('border-color: var(--stroke-strong);') &&
+      closeHover.includes('background: rgba(255, 255, 255, 0.075);') &&
+      closeHover.includes('color: var(--text);') &&
+      !/--danger|#d97070|rgba\(217|#f0a79b/i.test(closeHover) &&
+      baseCss.includes('rgba(217, 112, 112') === false &&
+      baseCss.includes('#f0a79b') === false &&
+      ['.topbar-community-btn', '.topbar-icon-btn', '.topbar-kofi-btn', '.topbar-divider', '.topbar-tip-btn'].every((dead) => !baseCss.includes(dead)) &&
+      // One delegated click handler; explicit clicks only, no startup open.
       app.includes("event.target instanceof Element ? event.target.closest('[data-open-url]') : null") &&
       app.includes('openExternal(trigger.dataset.openUrl);') &&
       app.includes('event.preventDefault();') &&
       (app.match(/closest\('\[data-open-url\]'\)/g) || []).length === 1 &&
       !/openExternal\(\s*['"`]https:\/\/(discord\.gg|ko-fi\.com)/.test(app) &&
+      // About: official dark Ko-fi banner + Discord/Repository text links + note.
       settings.includes("repository: 'https://github.com/Kyro-Sohlen/nyxih'") &&
       settings.includes("discord: 'https://discord.gg/CnsBF6vJnN'") &&
       settings.includes("support: 'https://ko-fi.com/nyxih'") &&
@@ -2363,6 +2645,7 @@ check(
       viewsCss.includes('width: 252px;') &&
       viewsCss.includes('.about-kofi:hover {') &&
       viewsCss.includes('.about a.about-kofi:hover {') &&
+      // Services menu: exactly one quiet Discord help line after the note.
       servicesMenu.includes(helpLine) &&
       servicesMenu.indexOf('services-menu-note') < servicesMenu.indexOf('services-menu-help') &&
       (servicesMenu.match(/data-open-url=/g) || []).length === 1 &&
@@ -2375,6 +2658,7 @@ check(
       viewsCss.includes('.services-menu-help-link {') &&
       viewsCss.includes('color: var(--muted);') &&
       viewsCss.includes('text-decoration: underline;') &&
+      // Services window: slim, no Ko-fi, no sidebar community block, zero links.
       /discord\.gg|ko-fi\.com|data-open-url|data-action="open-url"|open-url|COMMUNITY_LINKS|services-side-community|services-community-link|i-discord|i-heart/i.test(services) === false &&
       /discord\.gg|ko-fi\.com|data-open-url|data-action="open-url"|open-url|services-side-community|services-community-link|i-discord|i-heart/i.test(servicesHtml) === false &&
       /services-side-community|services-community-link|discord|ko-fi/i.test(servicesCss) === false &&
@@ -2382,9 +2666,10 @@ check(
       sidebar.includes('class="services-side-safety"') &&
       sidebar.slice(sidebar.indexOf('services-side-safety')).includes('</aside>') &&
       /community|discord|ko-fi/i.test(sidebar) === false &&
-      exists('src/renderer/assets/kofi-symbol.png') &&
+      // Official assets: transparent white cup for the rail, dark banner for About.
+      exists('src/renderer/assets/kofi-cup-white.png') &&
       exists('src/renderer/assets/kofi-banner-dark.png') &&
-      isPng('src/renderer/assets/kofi-symbol.png') &&
+      isPng('src/renderer/assets/kofi-cup-white.png') &&
       isPng('src/renderer/assets/kofi-banner-dark.png') &&
       exists('Documentation/media/kofi-badge-dark.png') &&
       exists('Documentation/media/kofi-banner-dark.png') &&
@@ -2392,40 +2677,65 @@ check(
       isPng('Documentation/media/kofi-banner-dark.png') &&
       !exists('Documentation/media/services-menu-community.png') &&
       !exists('Documentation/media/services-sidebar-community.png') &&
+      // Tray: unchanged entries, click-only.
       tray.includes("const COMMUNITY_URL = 'https://discord.gg/CnsBF6vJnN'") &&
       tray.includes("const SUPPORT_URL = 'https://ko-fi.com/nyxih'") &&
       tray.includes("{ label: 'Join the Nyxih Discord', click: () => openExternal(COMMUNITY_URL) }") &&
       tray.includes("{ label: 'Tip Nyxih on Ko-fi', click: () => openExternal(SUPPORT_URL) }") &&
       ipc.includes("if (typeof url !== 'string' || !/^https:\\/\\/[^\\s]+$/i.test(url)) return { ok: false, reason: 'blocked' };") &&
       preload.includes("openExternal: (url) => ipcRenderer.invoke('nyxih:open-external', url)") &&
-      minimalSurfaces.every((file) => !/discord\.gg|ko-fi\.com|data-open-url|data-action="open-url"|Community &amp; support|Community & support|kofi-symbol|kofi-banner/.test(read(file))) &&
+      // Placement map and link-free minimal surfaces.
+      minimalSurfaces.every((file) => !/discord\.gg|ko-fi\.com|data-open-url|data-action="open-url"|Community &amp; support|Community & support|kofi-symbol|kofi-banner|kofi-cup/i.test(read(file))) &&
       filesWith('ko-fi.com/nyxih').join('|') === 'src/renderer/index.html|src/renderer/js/views/settings.js' &&
       filesWith('discord.gg/CnsBF6vJnN').join('|') === 'src/renderer/index.html|src/renderer/js/views/services.js|src/renderer/js/views/settings.js' &&
-      filesWith('kofi-symbol.png').join('|') === 'src/renderer/index.html' &&
+      filesWith('kofi-cup-white.png').join('|') === 'src/renderer/index.html' &&
+      filesWith('kofi-symbol.png').length === 0 &&
       filesWith('kofi-banner-dark.png').join('|') === 'src/renderer/js/views/settings.js' &&
-      communityTest.includes('community links: SLIM topbar has 34px Discord + official Ko-fi symbol buttons, divider and red-hover close wired through one delegated app.js handler') &&
+      // Startup smoke exercises the same rail DOM, geometry and click/tamper paths.
+      main.includes('readTopbarState') &&
+      main.includes('topbarContentOk') &&
+      main.includes('topbarLayoutOk') &&
+      main.includes('railFootOrder') &&
+      main.includes("'settings|rail-sep|rail-discord|rail-kofi'") &&
+      main.includes('topbarButtons === 1') &&
+      main.includes('topbarCommunityButtons === 0') &&
+      main.includes("topbarPaddingRight === '52px'") &&
+      main.includes("centerHits.discord === 'rail-discord'") &&
+      main.includes("centerHits.kofi === 'rail-kofi'") &&
+      main.includes("btn-close-companion") &&
+      main.includes('./assets/kofi-cup-white.png') &&
+      main.includes('btn-kofi') === false &&
+      main.includes('btn-discord') === false &&
+      main.includes('topbar-divider') === false &&
+      main.includes('kofi-symbol.png') === false &&
+      // Current test titles pin the rail contract.
+      communityTest.includes('community links: SLIM rail has Discord + official Ko-fi cup buttons below Settings, a close-only topbar with neutral hover, wired through one delegated app.js handler') &&
       communityTest.includes('community links: Settings About uses the official dark Ko-fi banner + Discord/Repository links; Services menu has one quiet Discord link and Services window has no external links') &&
-      communityTest.includes('community links: minimal overlays, popups and forms stay link-free and only the topbar/About/Services-menu carry community URLs') &&
+      communityTest.includes('community links: minimal overlays, popups and forms stay link-free and only the rail/About/Services-menu carry community URLs') &&
       communityTest.includes('community links: external navigation stays https-only and nothing opens automatically') &&
-      uiDoc.includes('0.108.3') &&
-      uiDoc.includes('official Ko-fi') &&
-      uiDoc.includes('kofi-symbol.png') &&
+      // Docs describe the rail layout + official cup and record the topbar
+      // community buttons / white-tile symbol as retired.
+      uiDoc.includes('0.108.4') &&
+      uiDoc.includes('Community & support (rail footer)') &&
+      uiDoc.includes('kofi-cup-white.png') &&
+      uiDoc.includes('kofi-symbol.png` and the topbar community buttons were retired in 0.108.4') &&
       uiDoc.includes('kofi-banner-dark.png') &&
       uiDoc.includes('kofi-badge-dark.png') &&
       uiDoc.includes('https://discord.gg/CnsBF6vJnN') &&
       uiDoc.includes('https://ko-fi.com/nyxih') &&
       uiDoc.includes('services-menu-community') === false &&
       uiDoc.includes('services-sidebar-community') === false &&
-      designDoc.includes('0.108.3') &&
-      designDoc.includes('Community & support links (SLIM') &&
-      designDoc.includes('kofi-symbol.png') &&
+      designDoc.includes('Community & support links (rail footer, 0.108.4)') &&
+      designDoc.includes('kofi-cup-white.png') &&
+      designDoc.includes('#rail-discord') &&
+      designDoc.includes('#rail-kofi') &&
       designDoc.includes('kofi-banner-dark.png') &&
       designDoc.includes('https://discord.gg/CnsBF6vJnN') &&
       designDoc.includes('https://ko-fi.com/nyxih') &&
       /services-side-community|services-menu-community|#about-tip|#btn-tip/i.test(designDoc) === false
     );
   })(),
-  'SLIM layout: 34px topbar Discord icon + official Ko-fi symbol button (divider + 12px gap before red-hover Close; no heart/Tip text button), official dark Ko-fi banner + Discord/Repository + tips note in About, one quiet muted Discord help line in the Services menu footer, no Ko-fi/sidebar community block or external links in the Services window, and unchanged tray entries — all explicit-click https-only and absent from minimal overlays/popups/forms'
+  'SLIM rail: Settings -> hairline -> Discord (22px SVG) -> official Ko-fi white cup in the rail footer, close-only topbar with neutral hover (no red), official dark Ko-fi banner + Discord/Repository + tips note in About, one quiet muted Discord help line in the Services menu footer, no Ko-fi/sidebar community block or external links in the Services window, and unchanged tray entries — all explicit-click https-only, absent from minimal overlays/popups/forms, and verified by the startup smoke'
 );
 check(
   'Tray exposes Discord and Ko-fi support links through shell.openExternal only on click',

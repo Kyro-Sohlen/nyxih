@@ -62,7 +62,7 @@ window widths (viewport ≤ 900 px) the columns stack vertically; the default
   - remove buttons: `data-remove-affix` (and `data-remove-kind`);
   - event handlers for remove and Clear all in `bindMain()`.
 - `src/renderer/styles/regex-builder.css`:
-  - `.rb-affix-split` grid (`minmax(0,1.25fr) minmax(250px,.75fr)`, 10px gap);
+  - `.rb-affix-split` equal two-column grid (`minmax(0,1fr) minmax(0,1fr)`, 10px gap);
   - right panel styling, selected badges/remove buttons, Clear-all states;
   - shared left/right scroll rules and the ≤900 px stacked fallback.
 

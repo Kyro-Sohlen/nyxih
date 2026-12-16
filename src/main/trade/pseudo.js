@@ -23,6 +23,9 @@ const PSEUDO_RULES = [
   { id: 'pseudo.pseudo_total_mana', match: /to maximum Mana$/i, factor: 1 },
   { id: 'pseudo.pseudo_total_energy_shield', match: /to maximum Energy Shield$/i, factor: 1 },
   { id: 'pseudo.pseudo_total_attack_speed', match: /increased Attack Speed$/i, factor: 1 },
+  // PoE1 exposes a total increased Physical Damage pseudo; PoE2 does not, so
+  // PoE2 aggregates matching explicit mods directly in groupFilters().
+  { id: 'pseudo.pseudo_increased_physical_damage', match: /^#% increased Physical Damage$/i, factor: 1 },
   {
     id: 'pseudo.pseudo_total_elemental_resistance',
     match: /to all Elemental Resistances?$/i,

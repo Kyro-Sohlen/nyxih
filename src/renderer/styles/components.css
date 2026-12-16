@@ -37,7 +37,7 @@
 
 .update-status {
   max-width: 100%;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.45;
   overflow-wrap: anywhere;
   word-break: break-word;
@@ -128,7 +128,7 @@
   border: 1px solid var(--stroke);
   background: rgba(255, 255, 255, 0.04);
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.03em;
   white-space: nowrap;
 }
@@ -171,7 +171,7 @@ kbd {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
   font-family: var(--font);
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--text);
 }
 
@@ -253,7 +253,7 @@ kbd {
 }
 
 .check-meta {
-  font-size: 10px;
+  font-size: 12px;
   margin-top: 1px;
   color: var(--faint);
 }
@@ -267,7 +267,7 @@ kbd {
 }
 
 .field-label {
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--faint);
@@ -381,14 +381,27 @@ kbd {
   background: rgba(0, 0, 0, 0.3);
 }
 
+/* Larger type no longer fits three labels in one row: Automatic spans the
+   first row, the two game choices share the second, so no label wraps. */
+.segmented[aria-label="Game profile"] {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.segmented[aria-label="Game profile"] > .seg:first-child {
+  grid-column: 1 / -1;
+}
+
 .seg {
   height: 26px;
+  padding: 0 6px;
   border: 0;
   border-radius: 6px;
   background: transparent;
   color: var(--muted);
   font: inherit;
   font-size: 12px;
+  white-space: nowrap;
   cursor: pointer;
   transition: background 120ms ease, color 120ms ease;
 }
@@ -403,15 +416,59 @@ kbd {
   box-shadow: var(--inset-hi);
 }
 
-.theme-light .seg[aria-selected="true"] {
-  color: #8f2b24;
-  background: linear-gradient(180deg, rgba(165, 52, 44, 0.16), rgba(165, 52, 44, 0.08));
-  box-shadow: inset 0 0 0 1px rgba(165, 52, 44, 0.22);
-}
-
 .theme-grid {
   grid-auto-flow: row;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Custom theme: native colour swatch + hex readout + reset, shown only while
+   the Custom colour tile is selected. */
+.theme-custom-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 7px 8px;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.theme-custom-row[hidden] {
+  display: none;
+}
+
+.theme-custom-label {
+  color: var(--muted);
+}
+
+.theme-custom-swatch {
+  width: 38px;
+  height: 26px;
+  flex: none;
+  padding: 2px;
+  border: 1px solid var(--stroke-strong);
+  border-radius: 6px;
+  background: var(--surface-input);
+  cursor: pointer;
+}
+
+.theme-custom-swatch::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.theme-custom-swatch::-webkit-color-swatch {
+  border: 0;
+  border-radius: 4px;
+}
+
+.theme-custom-hex {
+  color: var(--faint);
+}
+
+.theme-custom-reset {
+  margin-left: auto;
 }
 
 /* ---------- toast ---------- */
@@ -437,7 +494,7 @@ kbd {
   background: rgb(var(--surface-toast-rgb) / .96);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   color: var(--text);
-  font-size: 11.5px;
+  font-size: 12px;
   animation: toast-in 160ms ease-out;
 }
 
@@ -531,7 +588,7 @@ kbd {
 }
 
 .act-count {
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
@@ -581,7 +638,7 @@ kbd {
 }
 
 .hero-meta {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.09em;
@@ -644,7 +701,7 @@ button.hero-status {
 
 .hero-sub {
   margin-top: 2px;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--brass);
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -729,14 +786,14 @@ button.hero-status {
 
 .guide-character {
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: 12px;
 }
 
 .guide-section-label {
   margin: 13px 0 5px;
   color: var(--faint);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -780,7 +837,7 @@ button.hero-status {
 
 .guide-objective-meta {
   color: var(--faint);
-  font-size: 10.5px;
+  font-size: 12px;
   font-family: var(--mono);
 }
 
@@ -824,7 +881,7 @@ button.hero-status {
   margin-bottom: 4px;
   color: var(--faint);
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -839,7 +896,7 @@ button.hero-status {
 .guide-footnote {
   margin: 10px 0 0;
   color: var(--faint);
-  font-size: 10.5px;
+  font-size: 12px;
 }
 
 .guide-checklist-card {
@@ -850,13 +907,13 @@ button.hero-status {
 .guide-optional, .tasks-optional {
   display: inline-block; margin-left: 6px; padding: 0 4px;
   border: 1px solid var(--stroke); border-radius: 3px;
-  color: var(--faint); font: 9px var(--mono); letter-spacing: .04em;
+  color: var(--faint); font: 12px var(--mono); letter-spacing: .04em;
   text-transform: uppercase; vertical-align: 1px;
 }
 .guide-objective.is-optional .guide-objective-text { color: var(--muted); }
 .guide-divider, .tasks-divider {
   display: flex; align-items: center; gap: 8px; margin: 3px 0;
-  color: var(--faint); font-size: 10.5px;
+  color: var(--faint); font-size: 12px;
 }
 .guide-divider span, .tasks-divider span { flex: 1; height: 1px; background: var(--stroke); }
 .guide-divider em, .tasks-divider em { font-style: italic; white-space: nowrap; }
@@ -870,11 +927,11 @@ button.hero-status {
 .guide-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 1px; }
 .guide-reward {
   padding: 0 5px; border: 1px solid rgba(126, 184, 122, .3); border-radius: 3px;
-  background: rgba(126, 184, 122, .08); color: #9fd19a; font: 10.5px var(--mono);
+  background: rgba(126, 184, 122, .08); color: #9fd19a; font: 12px var(--mono);
 }
 .guide-reward.is-passive { border-color: rgba(176, 148, 96, .5); background: rgba(176, 148, 96, .1); color: var(--brass-bright); }
-.guide-direction { color: var(--faint); font-size: 11px; font-style: italic; }
-.guide-divider { margin: 5px 0; font-size: 11.5px; }
+.guide-direction { color: var(--faint); font-size: 12px; font-style: italic; }
+.guide-divider { margin: 5px 0; font-size: 12px; }
 
 /* Guide reward text is neutral; only OPTIONAL is a status badge. */
 .guide-reward,
@@ -883,7 +940,7 @@ button.hero-status {
   border: 0;
   background: none;
   color: var(--muted);
-  font: 10.5px/1.4 var(--mono);
+  font: 12px/1.4 var(--mono);
 }
 
 .mini-map-options {
@@ -900,7 +957,7 @@ button.hero-status {
   justify-content: space-between;
   gap: 12px;
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.35;
 }
 .mini-map-row .switch { flex: none; }

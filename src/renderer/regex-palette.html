@@ -25,7 +25,6 @@
         position: relative;
         display: flex;
         flex-direction: column;
-        gap: 4px;
         height: 100%;
         max-height: 100%;
         padding: 27px 5px 5px;
@@ -35,16 +34,8 @@
           radial-gradient(120% 100% at 20% -20%, var(--surface-glow), transparent 55%),
           var(--glass);
         box-shadow: var(--shadow);
-        overflow-y: auto;
-        scrollbar-width: thin;
-        scrollbar-color: var(--stroke-strong) transparent;
+        overflow: hidden;
         -webkit-app-region: drag;
-      }
-      .palette::-webkit-scrollbar { width: 7px; }
-      .palette::-webkit-scrollbar-track { background: transparent; }
-      .palette::-webkit-scrollbar-thumb {
-        border-radius: 4px;
-        background: var(--stroke-strong);
       }
       .palette-title {
         position: absolute;
@@ -52,7 +43,7 @@
         left: 8px;
         z-index: 4;
         color: var(--muted);
-        font: 9px/1 ui-monospace, Consolas, monospace;
+        font: 12px/1 ui-monospace, Consolas, monospace;
         letter-spacing: 0.14em;
         -webkit-app-region: drag;
       }
@@ -61,6 +52,8 @@
         top: 3px;
         right: 4px;
         z-index: 4;
+        display: grid;
+        place-items: center;
         width: 22px;
         height: 22px;
         padding: 0;
@@ -73,12 +66,92 @@
         -webkit-app-region: no-drag;
       }
       .close:hover { color: var(--text); background: var(--glass-3); }
+      .palette-body {
+        display: flex;
+        flex: 1 1 auto;
+        gap: 5px;
+        min-height: 0;
+        -webkit-app-region: no-drag;
+      }
+      .palette-cats,
+      .palette-regexes {
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: var(--scroll-thumb) transparent;
+        -webkit-app-region: no-drag;
+      }
+      .palette-cats::-webkit-scrollbar,
+      .palette-regexes::-webkit-scrollbar { width: 6px; }
+      .palette-cats::-webkit-scrollbar-track,
+      .palette-regexes::-webkit-scrollbar-track { background: transparent; }
+      .palette-cats::-webkit-scrollbar-thumb,
+      .palette-regexes::-webkit-scrollbar-thumb {
+        border-radius: 4px;
+        background: var(--scroll-thumb);
+      }
+      .palette-cats {
+        flex: 0 0 124px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding-right: 4px;
+        border-right: 1px solid var(--stroke);
+      }
+      .palette-regexes {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding-left: 5px;
+        padding-right: 2px;
+      }
+      .palette-cat {
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 5px;
+        width: 100%;
+        min-height: 27px;
+        padding: 0 6px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--muted);
+        font: 12px/1.2 var(--font);
+        text-align: left;
+        cursor: pointer;
+        -webkit-app-region: no-drag;
+      }
+      .palette-cat:hover { background: var(--glass-2); color: var(--text); }
+      .palette-cat.is-active {
+        border-color: var(--brass-line);
+        background: var(--brass-soft);
+        color: var(--brass-bright);
+      }
+      .palette-cat:focus-visible { outline: 1px solid var(--brass); outline-offset: 1px; }
+      .palette-cat-name {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .palette-cat-count {
+        flex: none;
+        color: var(--faint);
+        font: 12px/1 ui-monospace, Consolas, monospace;
+      }
+      .palette-cat.is-active .palette-cat-count { color: var(--brass-bright); }
       .regex {
         flex: none;
         display: flex;
         align-items: center;
         width: 100%;
-        height: 30px;
+        min-height: 30px;
         padding: 0 9px;
         border: 1px solid var(--stroke);
         border-radius: 7px;
@@ -98,11 +171,30 @@
         outline: none;
       }
       .regex:active { background: var(--glass-2); }
-      .regex:disabled { opacity: 0.5; cursor: wait; }
+      .regex:disabled { opacity: 0.55; cursor: wait; }
+      .regex-name {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .regex-empty {
+        color: var(--faint);
+        font-size: 12px;
+        line-height: 1.45;
+        padding: 8px 9px;
+        border: 1px dashed var(--stroke);
+        border-radius: 7px;
+      }
     </style>
   </head>
   <body>
-    <main class="palette" id="regex-list"></main>
+    <main class="palette" id="palette">
+      <div class="palette-body">
+        <nav class="palette-cats" id="regex-cats" aria-label="Regex categories"></nav>
+        <section class="palette-regexes" id="regex-list" aria-label="Regexes"></section>
+      </div>
+    </main>
     <span class="palette-title">REGEX</span>
     <button class="close" id="regex-close" title="Close" aria-label="Close">×</button>
     <script type="module" src="./js/regex-palette.js"></script>

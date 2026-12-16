@@ -34,8 +34,13 @@ test('Trade Search renders a visible activity strip, loading card and busy Searc
   assert.match(html, /id="search-activity-text"/);
   assert.match(html, /id="search-activity-elapsed"/);
   assert.match(html, /id="search-activity-close"/);
-  assert.ok(html.indexOf('id="search-activity"') > html.indexOf('id="run-search"'));
-  assert.ok(html.indexOf('id="search-activity"') < html.indexOf('id="results"'));
+  // Search now lives in the pinned bottom footer; the activity strip sits in the
+  // listings column between the Listings heading and the results/loading area.
+  const resultsHeadAt = html.indexOf('class="results-head"');
+  const activityAt = html.indexOf('id="search-activity"');
+  assert.ok(resultsHeadAt > 0 && activityAt > resultsHeadAt, 'activity strip follows the Listings heading');
+  assert.ok(activityAt < html.indexOf('id="results"'), 'activity strip precedes the results/loading area');
+  assert.ok(html.indexOf('id="run-search"') > html.indexOf('id="results"'), 'Search sits in the bottom footer after results');
   assert.ok(html.indexOf('js/search-activity.js') > 0);
   assert.ok(html.indexOf('js/search-activity.js') < html.indexOf('js/search.js'));
 

@@ -100,7 +100,7 @@
   border: 1px solid transparent;
   background: transparent;
   color: var(--faint);
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -163,7 +163,7 @@
 
 .popup-foot .btn {
   height: 26px;
-  font-size: 11.5px;
+  font-size: 12px;
 }
 
 .popup-foot .btn[hidden] {
@@ -206,7 +206,7 @@
 .popup-actions #league-chip {
   height: 16px;
   padding: 0 6px;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 /* Quiet GGG request-budget warning: hidden while comfortable; only near/full
@@ -248,7 +248,7 @@
 .rate-budget-note {
   flex: 0 0 auto;
   color: var(--warn);
-  font-size: 9.5px;
+  font-size: 12px;
   line-height: 1.2;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -269,7 +269,7 @@
 
 .popup-actions #league-chip::after {
   margin-left: 3px;
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .popup-actions .chip-btn:disabled {
@@ -280,7 +280,7 @@
 .popup-actions .chip-btn::after {
   content: '▾';
   margin-left: 5px;
-  font-size: 9px;
+  font-size: 12px;
   opacity: 0.7;
 }
 
@@ -392,7 +392,7 @@
 .sibling-head {
   margin: 14px 0 4px;
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
@@ -445,7 +445,7 @@
   flex: 0 0 auto;
   display: inline-block;
   color: var(--faint);
-  font-size: 11px;
+  font-size: 12px;
   transition: transform 0.12s ease;
 }
 
@@ -509,7 +509,7 @@
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 11.5px;
+  font-size: 12px;
   text-align: left;
   cursor: pointer;
 }
@@ -517,7 +517,7 @@
 .info-hint {
   margin-left: auto;
   color: var(--faint);
-  font-size: 10.5px;
+  font-size: 12px;
 }
 
 .bulk-info-detail {
@@ -533,7 +533,7 @@
 
 .info-label {
   color: var(--muted);
-  font-size: 9.5px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -552,7 +552,7 @@
 
 .info-source {
   color: var(--faint);
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.4;
 }
 
@@ -766,7 +766,7 @@
   align-items: center;
   gap: 6px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .mini-active-run {
@@ -786,7 +786,7 @@
 
 .mini-active-run span {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .mini-run-actions {
@@ -843,7 +843,7 @@
   gap: 3px;
   margin-top: 6px;
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -866,7 +866,7 @@
   border: 0;
   background: transparent;
   color: var(--faint);
-  font: 11px/1.3 var(--font);
+  font: 12px/1.3 var(--font);
   letter-spacing: normal;
   text-transform: none;
   cursor: pointer;
@@ -986,7 +986,7 @@
 
 .btn-small {
   padding: 3px 7px;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .mini-save-row {
@@ -1017,7 +1017,7 @@
 
 .mini-summary span {
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -1057,7 +1057,7 @@
 .mini-run-meta {
   grid-column: 1;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .mini-run-row strong {
@@ -1108,7 +1108,7 @@
 
 .mini-timer-title span {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .mini-timer-remove {
@@ -1159,7 +1159,7 @@
   border-radius: 5px;
   background: rgba(255, 255, 255, 0.03);
   color: var(--muted);
-  font: 600 11px/1 var(--font);
+  font: 600 12px/1 var(--font);
   cursor: pointer;
 }
 
@@ -1190,7 +1190,7 @@
   gap: 6px;
   margin-left: auto;
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 12px;
   white-space: nowrap;
 }
 

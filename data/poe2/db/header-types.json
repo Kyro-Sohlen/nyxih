@@ -1,8 +1,8 @@
 {
   "game": "poe2",
-  "source": "poe2-data-current",
+  "source": "data/poe2/game",
   "counts": {
-    "itemMods": 9550
+    "itemMods": 11046
   },
   "generationTypes": [
     "azmeri_empowered_monster",
@@ -28,12 +28,14 @@
     "unique"
   ],
   "itemDomains": [
+    "assassin_coin",
     "crafted",
     "delve_area",
     "desecrated",
     "expedition_relic",
     "flask",
     "heist_trinket",
+    "incursion_limb",
     "item",
     "map_device",
     "sanctum_relic",
@@ -41,8 +43,10 @@
     "veiled"
   ],
   "allDomains": [
+    "<unknown>",
     "affliction_jewel",
     "area",
+    "assassin_coin",
     "atlas",
     "chest",
     "crafted",
@@ -58,9 +62,10 @@
     "item",
     "leaguestone",
     "map_device",
-    "memory_line",
     "misc",
+    "mods_disallowed",
     "monster",
+    "sanctified_relic",
     "sanctum_relic",
     "sentinel",
     "strongbox",
@@ -68,7 +73,6 @@
     "synthesis_bonus",
     "synthesis_globals",
     "tablet",
-    "ultimatum_key",
     "vault_key",
     "veiled"
   ],

@@ -93,6 +93,6 @@ fetch, temporary rate budget):
   the gem and the live search returned **972** listings with real gem cards
   (two sockets, ATTACK/BUFF/TRIGGER/AOE/DURATION, Level 20 (Max), Cost 59 Ward,
   Cooldown Time 10.00s, Requires Level 90, description) — see
-  [search-rain-of-blades.png](../Documentation/media/search-rain-of-blades.png).
+  [search-card.png](../Documentation/media/search-card.png).
   See [TRADE-SEARCH-GAME-PROFILE.md](TRADE-SEARCH-GAME-PROFILE.md).
 - Full suite and overlay audit counts are recorded in the release notes.

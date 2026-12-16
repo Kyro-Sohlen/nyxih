@@ -13,3 +13,6 @@ services/.local/
 data/poe1/game/
 data/poe2/game/
 data/poe2/pob/
+
+# Backend (Cloudflare Worker + D1) moved to the private nyxih-services repo
+services/

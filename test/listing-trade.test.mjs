@@ -7,6 +7,7 @@ const { listingQueryFilters, preferLocalStat, tradeStatRolls, mapListing } = req
 const { buildIndex, resolveMod } = require('../src/main/trade/stats.js');
 const { buildQuery } = require('../src/main/trade/query.js');
 const { buildBody } = require('../src/main/trade/search-service.js');
+const { parseItem } = require('../src/main/trade/item-parser.js');
 
 function statsIndex() {
   return {
@@ -104,7 +105,7 @@ test('Open in trade averages multi-placeholder rolls', () => {
   assert.deepEqual(filters[0].value, { min: 8, max: 8 });
 });
 
-test('Open in trade sends option stats without min/max values', () => {
+test('Open in trade keeps option stats as full ids without min/max values', () => {
   const index = {
     index: buildIndex([
       {
@@ -118,8 +119,8 @@ test('Open in trade sends option stats without min/max values', () => {
     index,
     { game: 'poe2', preferLocal: false }
   );
-  assert.equal(filters[0].id, 'explicit.stat_choice');
-  assert.deepEqual(filters[0].value, { option: 2 });
+  assert.equal(filters[0].id, 'explicit.stat_choice|2');
+  assert.equal(filters[0].value, undefined);
 });
 
 test('listing rows and Open in Trade keep rune/desecrated sources in the right search families', () => {
@@ -191,21 +192,69 @@ test('listing rows and Open in Trade keep rune/desecrated sources in the right s
   assert.ok(ids.includes('explicit.stat_fire'), 'desecrated Fire res uses the normal explicit family');
 });
 
-test('price query converts option ids to base id + value.option', () => {
+test('price query keeps option ids as the full GGG stat id', () => {
   const body = buildQuery(
     { rarity: 'rare', baseType: 'Large Cluster Jewel', itemClass: 'Jewels', game: 'poe1' },
     [{ id: 'enchant.stat_3948993189|2', min: null, max: null }],
     { category: 'jewel', game: 'poe1' }
   );
   assert.deepEqual(body.query.stats[0].filters[0], {
-    id: 'enchant.stat_3948993189',
-    value: { option: 2 },
+    id: 'enchant.stat_3948993189|2',
     disabled: false,
     hide: false
   });
 });
 
-test('Trade Search converts option ids and keeps normal min/max', () => {
+test('Prism of Belief skill option keeps its pipe id so GGG matches listings', () => {
+  const body = buildQuery(
+    {
+      rarity: 'unique',
+      name: 'Prism of Belief',
+      baseType: 'Diamond',
+      itemClass: 'Jewels',
+      game: 'poe2'
+    },
+    [{ id: 'explicit.stat_448592698|116', min: 1, max: 1 }],
+    { category: null, exactBase: true, game: 'poe2' }
+  );
+  assert.deepEqual(body.query.stats[0].filters[0], {
+    id: 'explicit.stat_448592698|116',
+    disabled: false,
+    hide: false
+  });
+});
+
+test('Prism of Belief mods survive a clipboard/OCR copy without an Item Level line', () => {
+  const raw = [
+    'Item Class: Jewels',
+    'Rarity: Unique',
+    'Prism of Belief',
+    'Diamond',
+    '--------',
+    'Limited to: 1',
+    '--------',
+    '{ Unique Modifier }',
+    '+1(1-2) to Level of all Ice Shards Skills',
+    '--------',
+    'Entropy can be reversed.',
+    '--------',
+    'Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket.',
+    '--------',
+    'Corrupted'
+  ].join('\n');
+  const parsed = parseItem(raw, { game: 'poe2' });
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.item.rarity, 'unique');
+  assert.equal(parsed.item.name, 'Prism of Belief');
+  assert.equal(parsed.item.baseType, 'Diamond');
+  assert.deepEqual(
+    parsed.item.mods.map((mod) => mod.text),
+    ['+1 to Level of all Ice Shards Skills']
+  );
+  assert.equal(parsed.item.mods[0].type, 'explicit');
+});
+
+test('Trade Search keeps option ids and normal min/max', () => {
   const body = buildBody(
     {
       stats: [
@@ -217,8 +266,7 @@ test('Trade Search converts option ids and keeps normal min/max', () => {
     { filters: [], stats: [] }
   );
   assert.deepEqual(body.query.stats[0].filters[0], {
-    id: 'explicit.stat_3891355829',
-    value: { option: 1 },
+    id: 'explicit.stat_3891355829|1',
     disabled: false,
     hide: false
   });
