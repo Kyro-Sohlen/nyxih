@@ -16,7 +16,6 @@ const { BrowserWindow, screen } = require('electron');
 const path = require('node:path');
 const { disableWindowAnimations } = require('./dwm');
 const { placeWindow } = require('./window-placement');
-const { focusPolicyFor } = require('./window-focus');
 const {
   WIDTH: LIVE_POPUP_WIDTH,
   CHROME_HEIGHT: LIVE_POPUP_CHROME_HEIGHT,
@@ -29,54 +28,16 @@ const overlay = require('./overlay');
 
 let overlayEnabled = false;
 let overlayAttached = false;
-let windowFocusRegistrar = null;
-
-/**
- * main.js registers the focus controller here, before any window is created.
- * Every native Nyxih window is then attached at construction time with its
- * policy (non-activating panels vs typing-first activating windows).
- */
-function setWindowFocusRegistrar(registrar) {
-  windowFocusRegistrar = typeof registrar === 'function' ? registrar : null;
-}
 
 /**
  * Every stable-UI panel is a normal native window. Mark them so the main
  * process can keep the whole set game-owned (above the game, below other apps)
  * instead of globally topmost.
  */
-function nativeWindow(options, kind = '') {
-  const policy = focusPolicyFor(kind);
-  const webPreferences = { ...(options.webPreferences || {}) };
-  if (policy.nonActivating) {
-    // The preload reads this synchronously so it only arms/activates text
-    // controls for non-activating panels (registered windows also tell it via IPC).
-    const args = Array.isArray(webPreferences.additionalArguments)
-      ? webPreferences.additionalArguments.slice()
-      : [];
-    if (!args.includes('--nyxih-non-activating')) args.push('--nyxih-non-activating');
-    webPreferences.additionalArguments = args;
-  }
+function nativeWindow(options) {
   // Game ownership, not WS_EX_TOPMOST, keeps native panels above the game.
-  // Non-activating panels use WS_EX_NOACTIVATE (`focusable:false`); activating
-  // editors stay focusable as before.
-  const win = new BrowserWindow({
-    ...options,
-    webPreferences,
-    focusable: policy.focusable,
-    alwaysOnTop: false
-  });
+  const win = new BrowserWindow({ ...options, alwaysOnTop: false });
   win.__nyxihGameWindow = true;
-  win.__nyxihWindowKind = kind || null;
-  win.__nyxihFocusPolicy = policy.policy;
-  win.__nyxihNonActivating = policy.nonActivating;
-  if (windowFocusRegistrar) {
-    try {
-      windowFocusRegistrar(win, kind);
-    } catch {
-      /* focus policy must never prevent a window from opening */
-    }
-  }
   return win;
 }
 
@@ -207,7 +168,7 @@ function createCompanionWindow({ preloadPath, settings, onBoundsChange }) {
     show: false,
     title: 'Nyxih — Companion',
     webPreferences: webPreferences(preloadPath)
-  }, 'companion');
+  });
   disableWindowAnimations(win.getNativeWindowHandle());
 
   // 'screen-saver' level keeps the panel above a borderless-fullscreen game; the
@@ -285,7 +246,7 @@ function createIconWindow({ preloadPath, settings, onBoundsChange, autoShow = tr
     show: false,
     title: 'Nyxih',
     webPreferences: webPreferences(preloadPath)
-  }, 'icon');
+  });
   disableWindowAnimations(win.getNativeWindowHandle());
 
   win.setAlwaysOnTop(false);
@@ -382,12 +343,11 @@ function createTasksWindow({ preloadPath, settings, onBoundsChange, anchor }) {
     fullscreenable: false,
     skipTaskbar: true,
     alwaysOnTop: false,
-    // Non-activating panel: clickable without pulling focus from the game.
-    focusable: false,
+    focusable: true,
     show: false,
     title: 'Nyxih — Helper',
     webPreferences: webPreferences(preloadPath)
-  }, 'tasks');
+  });
   disableWindowAnimations(panel.getNativeWindowHandle());
 
   panel.setAlwaysOnTop(false);
@@ -449,15 +409,16 @@ function createTimerWindow({ preloadPath, settings, onBoundsChange, anchor }) {
     fullscreenable: false,
     skipTaskbar: true,
     alwaysOnTop: false,
-    // Non-activating: pause/stop/save must work without activating the window.
-    // If a window manager drops clicks here, window-focus tests + the physical
-    // click probe in docs/WINDOW-FOCUS-POLICY.md are the guard; text controls
-    // (if any) arm focus on demand.
-    focusable: false,
+    // Must accept mouse clicks: a non-focusable native window over the game
+    // showed the timer but its pause/stop/save buttons were not reliably
+    // clickable. showInactive() still avoids stealing focus on auto-open;
+    // clicking the panel focuses it so the buttons work (game focus returns
+    // when the player clicks back into the game).
+    focusable: true,
     show: false,
     title: 'Nyxih — Timer',
     webPreferences: webPreferences(preloadPath)
-  }, 'timer');
+  });
   disableWindowAnimations(win.getNativeWindowHandle());
   win.setAlwaysOnTop(false);
   win.setIgnoreMouseEvents(false);
@@ -504,7 +465,7 @@ function createNoteWindow({ preloadPath, settings = {}, onBoundsChange = null })
     show: false,
     title: 'Nyxih — Note',
     webPreferences: webPreferences(preloadPath)
-  }, 'note');
+  });
   disableWindowAnimations(win.getNativeWindowHandle());
 
   win.loadFile(path.join(__dirname, '..', 'renderer', 'note.html'));
@@ -553,7 +514,7 @@ function createPriceWindow({ preloadPath, settings = {}, onBoundsChange = null }
     show: false,
     title: 'Nyxih — Price check',
     webPreferences: webPreferences(preloadPath)
-  }, 'price');
+  });
   disableWindowAnimations(win.getNativeWindowHandle());
 
   win.setAlwaysOnTop(false);
@@ -617,7 +578,7 @@ function createRegexPaletteWindow({ preloadPath, settings = {}, onBoundsChange =
     show: false,
     title: 'Nyxih — Regex',
     webPreferences: webPreferences(preloadPath)
-  }, 'regexPalette');
+  });
   disableWindowAnimations(win.getNativeWindowHandle());
 
   win.setAlwaysOnTop(false);
@@ -635,14 +596,12 @@ function createRegexPaletteWindow({ preloadPath, settings = {}, onBoundsChange =
  */
 function revealWindow(win, { focus = false } = {}) {
   if (!win || win.isDestroyed()) return;
-  // Non-activating panels must never be activated by a programmatic show/focus.
-  const canActivate = !win.__nyxihNonActivating;
   if (!win.isVisible()) {
-    if (focus && canActivate) win.show();
+    if (focus) win.show();
     // One show transition. Toggling focusable around showInactive makes a
     // transparent window flash on Windows.
     else win.showInactive();
-  } else if (focus && canActivate) {
+  } else if (focus) {
     win.focus();
   }
 }
@@ -729,7 +688,7 @@ function createSearchWindow({ preloadPath, settings = {}, onBoundsChange = null 
     resizable: true,
     title: 'Nyxih — Trade Search',
     webPreferences: webPreferences(preloadPath)
-  }, 'search');
+  });
   win.setAlwaysOnTop(false);
   win.loadFile(path.join(__dirname, '..', 'renderer', 'search.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
@@ -783,7 +742,7 @@ function createLivePopupWindow({ preloadPath, settings = {}, onBoundsChange = nu
     show: false,
     title: 'Nyxih — Live Search',
     webPreferences: webPreferences(preloadPath)
-  }, 'livePopup');
+  });
   disableWindowAnimations(win.getNativeWindowHandle());
   win.setAlwaysOnTop(false);
   win.loadFile(path.join(__dirname, '..', 'renderer', 'live-popup.html'));
@@ -840,7 +799,7 @@ function createMarketWindow({ preloadPath, settings = {}, onBoundsChange = null 
     backgroundColor: '#0b0f14',
     title: 'Nyxih — Market Info',
     webPreferences: webPreferences(preloadPath)
-  }, 'market');
+  });
   win.setAlwaysOnTop(false);
   win.loadFile(path.join(__dirname, '..', 'renderer', 'market.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
@@ -884,7 +843,7 @@ function createServicesWindow({ preloadPath, settings = {}, onBoundsChange = nul
     backgroundColor: '#0b0f14',
     title: 'Nyxih — Services',
     webPreferences: webPreferences(preloadPath)
-  }, 'services');
+  });
   win.setAlwaysOnTop(false);
   win.loadFile(path.join(__dirname, '..', 'renderer', 'services.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
@@ -932,12 +891,13 @@ function createIncomingRequestWindow({ preloadPath }) {
     fullscreenable: false,
     skipTaskbar: true,
     alwaysOnTop: false,
-    // Clickable Invite/Decline without activating the game's foreground.
-    focusable: false,
+    // Clickable buttons, but showInactive() means opening it does not steal
+    // focus from the game until the seller intentionally clicks it.
+    focusable: true,
     show: false,
     title: 'Nyxih — New request',
     webPreferences: webPreferences(preloadPath)
-  }, 'incomingRequest');
+  });
   disableWindowAnimations(win.getNativeWindowHandle());
   win.setAlwaysOnTop(false);
   win.loadFile(path.join(__dirname, '..', 'renderer', 'incoming-request.html'));
@@ -978,7 +938,7 @@ function createMarketFavoritesWindow({ preloadPath, settings = {}, onBoundsChang
     backgroundColor: '#0b0f14',
     title: 'Nyxih — Favourites',
     webPreferences: webPreferences(preloadPath)
-  }, 'marketFavorites');
+  });
   win.setAlwaysOnTop(false);
   win.loadFile(path.join(__dirname, '..', 'renderer', 'market-favorites.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
@@ -1019,7 +979,7 @@ function createRegexBuilderWindow({ preloadPath, settings = {}, onBoundsChange =
     backgroundColor: '#0b0f14',
     title: 'Nyxih — Regex Builder',
     webPreferences: webPreferences(preloadPath)
-  }, 'regexBuilder');
+  });
   win.setAlwaysOnTop(false);
   win.loadFile(path.join(__dirname, '..', 'renderer', 'regex-builder.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
@@ -1064,7 +1024,7 @@ function createCompareWindow({ preloadPath, settings = {}, onBoundsChange = null
     fullscreenable: false,
     title: 'Nyxih — Compare',
     webPreferences: webPreferences(preloadPath)
-  }, 'compare');
+  });
   win.setAlwaysOnTop(false);
   win.loadFile(path.join(__dirname, '..', 'renderer', 'compare.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
@@ -1077,7 +1037,6 @@ function createCompareWindow({ preloadPath, settings = {}, onBoundsChange = null
 }
 
 module.exports = {
-  setWindowFocusRegistrar,
   initOverlay,
   attachOverlay,
   findOverlayTitle,

@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.109.0 (2026-12-16)
+**Status:** current as of 0.108.0 (2026-12-16)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -183,30 +183,6 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   as `-1 Prefix Modifier allowed` keep their sign; when a two-allocation pair
   has no listings the check falls back to one allocation and shows an
   **allocation relaxed** chip. See [ENHANCEMENT-FILTERS.md](ENHANCEMENT-FILTERS.md).
-- **Non-activating windows + Client.txt identity (0.109.0):**
-  - **Window focus:** read/click panels are non-activating (`focusable:false` /
-    Windows `WS_EX_NOACTIVATE`): Companion, Services, incoming request popup,
-    Price Check, Market Info, Compare, Market Favourites, Regex palette,
-    Helper/Tasks and Timer. Clicking buttons, checkboxes, selects or drag
-    regions no longer pulls foreground from the game (no ~30 fps drop and no
-    background mute). Text inputs/selects and keyboard-capture controls take
-    keyboard focus only when clicked, then restore the game's focus when typing
-    ends; programmatic autofocus never activates a panel. Trade Search, Note,
-    Regex Builder and Trade Login stay typing-first activating windows. Full
-    policy, evidence and manual checklist:
-    [WINDOW-FOCUS-POLICY.md](WINDOW-FOCUS-POLICY.md).
-  - **Identity from Client.txt:** Character and Level are mandatory and
-    auto-read from the Client.txt/campaign profile (read-only, auto-refresh,
-    **Refresh from Client.txt**, inline missing-field message, link/save
-    disabled while missing). Display name is optional and defaults to the
-    character; switching characters auto-syncs the stored character (custom
-    display names are preserved). Region stays with a party-play hint; separate
-    Contact IGN/Discord remain optional. Backend 0.1.2 requires `poeCharacter`
-    on `POST /auth/link` and allows a blank display name; old clients that send
-    a character still work.
-  - Verification: 466/466 automated checks, 125 overlay audit checks; backend
-    10/10; online check 20/20; dev + installed smoke `SMOKE_OK` with 27/27
-    Services flags and 5/5 window-focus flags.
 - **Services is online (0.108.0):**
   - Cloudflare Worker + D1 deployed at **https://services.nyxih.com**
     (fallback `nyxih-services.kyro-sohlen.workers.dev`); services 0.1.1 with
@@ -361,7 +337,7 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 
 ## Services
 
-- **Services is online (0.109.0):** open from the Companion rail or tray.
+- **Services is online (0.108.0):** open from the Companion rail or tray.
   Presence-aware listing board for in-game services: boss/trial/map/leveling
   carries, crafting services and bulk exchange, with reviews, reports and
   moderation. A Cloudflare Worker + D1 backend is live at
@@ -371,19 +347,11 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   [SERVICES-ONLINE.md](SERVICES-ONLINE.md) and
   [SERVICES-DEPLOYMENT.md](SERVICES-DEPLOYMENT.md).
   - **Browse without linking:** anyone can open the board; linking an identity
-    is needed to post, set presence, send/accept requests or report. **Character
-    and level are required and auto-read from Client.txt** (read-only, with
-    Refresh from Client.txt); **display name is optional** (defaults to the
-    character). Region stays for party play; Contact IGN/Discord are optional.
-    Switching characters auto-syncs the stored character. This is a **linked**
+    (display name/IGN, character, region, optional Discord and level) is needed
+    to post, set presence, send/accept requests or report. This is a **linked**
     identity, not GGG OAuth verification (OAuth registration is closed); PoE 1
     account name is attached when the local trade login has one. Unlink or
     delete all Services data from the identity dialog.
-  - **Non-activating windows:** Companion, Services, the incoming popup, Price
-    Check, Market, Compare, Favourites, Regex palette, Helper and Timer no
-    longer take the game's foreground when clicked; text/select controls get
-    keyboard focus on demand. See
-    [WINDOW-FOCUS-POLICY.md](WINDOW-FOCUS-POLICY.md).
   - **Presence:** Available / AFK / Offline, with AFK/return auto-sync from
     Client.txt and a 60 s heartbeat while in game; final offline on game exit,
     manual offline or unlink. Available now requires a fresh in-game heartbeat,

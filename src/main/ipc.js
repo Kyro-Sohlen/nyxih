@@ -218,47 +218,6 @@ function registerIpc(ctx) {
     ctx.windowControl?.(String(action || ''));
     return true;
   });
-  // Non-activating panel focus shim: the preload looks up its policy, arms on
-  // hover/pointerdown over text controls, asks to activate on user-driven
-  // focusin, and releases when focus leaves. Main only flips focusable / focus;
-  // it never shows, moves, or re-orders the window here.
-  ipcMain.handle('nyxih:window:focus-policy', (event) => {
-    try {
-      return (
-        ctx.windowFocusPolicy?.(event) || {
-          ok: false,
-          nonActivating: false,
-          policy: null,
-          kind: null,
-          focusable: false
-        }
-      );
-    } catch {
-      return { ok: false, nonActivating: false, policy: null, kind: null, focusable: false };
-    }
-  });
-  ipcMain.on('nyxih:window:arm-input', (event) => {
-    try {
-      ctx.windowFocusArm?.(event);
-    } catch {
-      /* focus arming is best effort */
-    }
-  });
-  ipcMain.handle('nyxih:window:activate-input', (event) => {
-    try {
-      return ctx.windowFocusActivate?.(event) || { ok: false, reason: 'unavailable' };
-    } catch {
-      return { ok: false, reason: 'error' };
-    }
-  });
-  ipcMain.on('nyxih:window:release-input', (event) => {
-    try {
-      const result = ctx.windowFocusRelease?.(event);
-      if (result && typeof result.catch === 'function') result.catch(() => {});
-    } catch {
-      /* focus release is best effort */
-    }
-  });
   ipcMain.handle('nyxih:trade-search:meta', () => ctx.tradeSearchMeta?.() || null);
   ipcMain.handle('nyxih:trade-search:leagues', () => ctx.tradeSearchLeagues?.() || []);
   ipcMain.handle('nyxih:trade-search:travel', (_event, payload) => ctx.tradeSearchTravel?.(payload || {}) || { ok: false });
@@ -305,7 +264,6 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:services:set-presence', (_event, payload) =>
     callServices(ctx.servicesSetPresence, payload || {})
   );
-  ipcMain.handle('nyxih:services:refresh-profile', () => callServices(ctx.servicesRefreshProfile));
   ipcMain.handle('nyxih:services:board', (_event, query) => callServices(ctx.servicesBoard, query || {}));
   ipcMain.handle('nyxih:services:my-listings', () => callServices(ctx.servicesMyListings));
   ipcMain.handle('nyxih:services:create-listing', (_event, payload) =>

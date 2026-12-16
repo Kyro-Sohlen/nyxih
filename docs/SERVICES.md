@@ -1,11 +1,8 @@
 # Nyxih Services — design and v1 launch notes
 
-**Status:** v1 **live in 0.108.0** (2026-12-16); **0.109.0** (2026-12-16) adds
-Client.txt auto-read character/level identity fields (display name optional,
-character fallback) and non-activating Nyxih panels (see
-[WINDOW-FOCUS-POLICY.md](WINDOW-FOCUS-POLICY.md)). The Cloudflare Worker + D1
-backend (v0.1.2) is deployed at `https://services.nyxih.com` (fallback
-`nyxih-services.kyro-sohlen.workers.dev`; deploy record and 20/20 online check
+**Status:** v1 **live in 0.108.0** (2026-12-16). The Cloudflare Worker + D1
+backend (v0.1.1) is deployed at `https://services.nyxih.com` (fallback
+`nyxih-services.kyro-sohlen.workers.dev`; deploy record and 19/19 online check
 in [`SERVICES-DEPLOYMENT.md`](SERVICES-DEPLOYMENT.md)). The main-process live
 bridge (token store, heartbeat/presence, board/listings, requests, incoming
 whisper matching + polling, one-action game sends), the live Services window /
@@ -56,30 +53,13 @@ escrow, chat, account access, or real-money trading.
 ## 2. Identity
 
 - One tiny Services identity per installation, created automatically from the
-  game profile Nyxih already reads from Client.txt (campaign tracker). No
-  separate username/password/signup.
+  existing trade login. No separate username/password/signup.
 - The app stores a random service token locally (OS-protected storage); the
   server stores only its hash. Every Services request uses that bearer token.
-- **Character name + level are auto-read from Client.txt and required
-  (0.109.0).** The most recent level-up line (`<Name> (Class) is now level N`)
-  names the active character and level; the link and update dialogs show both
-  read-only ("auto from Client.txt") and refresh them when the profile changes,
-  with a **Refresh from Client.txt** control. If no character/level has been
-  read yet (the game is not running/logged in, or no level-up line was seen
-  yet), linking/saving is blocked with an instruction to open the game, log in
-  (and level once) and refresh. Character-level values sent by the renderer are
-  ignored — the main process overrides them with the auto-read profile.
-- **Display name is optional (0.109.0).** A blank display name links with the
-  character name as the public name; a custom display name can be set in the
-  update dialog, and clearing it resets back to the character. The backend
-  `POST /auth/link` (v0.1.2) also falls back to `poeCharacter` when
-  `displayName` is omitted, so older clients keep working.
-- PoE 1 account name is still read from the local trade session when available
-  and attached as `poeAccount` (optional, no cookies/passwords ever sent).
-- While linked, a character change read from Client.txt updates the stored
-  character on the server (`PATCH /me {poeCharacter}`); a custom display name is
-  kept, while a display name that still matched the old character follows the
-  new one. Level stays local-only (never sent to the API).
+- Link what we can:
+  - PoE 1 account name from the local trade session.
+  - Character name / IGN (PoE 2: confirm once because the new-site login does
+    not give us the account name; or link a PoE 1 account if present).
 - Show **"Linked via Nyxih login"**, not "verified". A linked session proves
   local possession of a GGG session to the app; it is not a backend-verified
   identity.
@@ -608,10 +588,8 @@ completion, request-bound reviews, code-free initial whisper with whisper
 matching + polling, Services rail page + minimal standalone popup, and a
 Cloudflare Worker + D1 on the free plan.
 
-1. **Identity:** “linked via trade login” for now (OAuth is closed); since
-   0.109.0 the character name + level are auto-read from Client.txt and
-   display name is optional (defaults to character), with the PoE 1 account
-   name still optional from the local trade session.
+1. **Identity:** accept "linked via trade login" for now, with PoE 2 sellers
+   confirming their IGN/character once? (Recommended; OAuth is closed.)
 2. **Category guardrails:** use the tree above; leveling carry = group play
    only; crafting services = in-game trades/collateral only, never account
    access; report/ban account sharing, piloting, RMT and bots. Confirm these
@@ -627,44 +605,12 @@ Cloudflare Worker + D1 on the free plan.
 6. **Reviews:** request-bound buyer→seller 👍/👎 + optional ≤200-char text in
    v1, one per completed request, buyer edit/delete within 24 h, no open voting
    or stars. (Recommended; open votes are too easy to game.)
-7. **Request code flow:** the initial whisper is `/w Character requests: …`
-   with no product name or code; the code stays in replies/UI. Matching uses
-   buyer character + summary, with copy fallback and incoming-request polling
-   (5 s) as a safety net.
+7. **Request code flow:** preview sends `/w Character requests: …` with no
+   product name or code (user request); code stays in replies/UI. Backend
+   matching by buyer character + summary, with copy fallback and
+   incoming-request polling as a safety net, is the remaining piece.
 8. **UI location:** new top-level **Services** rail page + a minimal incoming
    **New request** popup with Invite / Decline. (Recommended.)
 9. **Do we make one Cloudflare Worker + D1 now under the existing account**, or
    keep working fully local until the spec/UI is approved? (Recommended: local
    `wrangler dev` first, deploy when the UI is ready.)
-
-## 12. Window focus behaviour (0.109.0)
-
-Most Nyxih windows are **non-activating** panels: Companion, Services, the
-incoming-request popup, Price, Market Info, Compare, Market Favorites, Regex
-Palette, Helper/Tasks and Timer (the lens and Live Search popup were already
-passive). Clicking them must not take the foreground from the game or push it
-into its background state (the game drops to ~30 fps and mutes while another app
-is active).
-
-- Non-activating windows are created non-focusable (`focusable: false`). Buttons,
-  checkboxes, links and drag regions remain clickable/draggable without
-  activation.
-- Text-like controls (`input` text types, `textarea`, `select`,
-  `[contenteditable]` and `[data-nyxih-keyboard]`) arm keyboard focus on
-  hover/press; the click then activates the window only for that control.
-  Keyboard-only controls (for example hotkey-capture buttons) carry
-  `data-nyxih-keyboard`.
-- Focus is released on focusout / hide / blur / close / select change / capture
-  end and the window becomes non-focusable again; focus returns to the game only
-  when the window still had it and the game is running. Programmatic autofocus
-  on open never activates a panel.
-- **Typing-first windows stay activating:** Trade Search, Note, Regex Builder and
-  Trade Login keep normal focusable behaviour. The Services identity modal opens
-  without stealing focus; its auto-read Character/Level fields are read-only and
-  refreshed from Client.txt, not typed.
-
-Implementation: `src/main/window-focus.js` (pure policy + controller),
-`src/main/window.js` (per-window kind/policy), the preload focus shim
-(`armWindowInputFocus` / `activateWindowInputFocus` / `releaseWindowInputFocus`)
-and main IPC (`nyxih:window:*`). Manual verification steps, physical click/drag
-evidence and known limits: [WINDOW-FOCUS-POLICY.md](WINDOW-FOCUS-POLICY.md).

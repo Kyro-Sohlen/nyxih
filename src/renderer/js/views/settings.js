@@ -44,7 +44,7 @@ function hotkeyRow(action, accelerator, failures, capturing) {
       <span>${esc(HOTKEY_LABELS[action] || action)}${failure ? ` <span class="chip chip-warn">${esc(failure.error)}</span>` : ''}</span>
       <span class="kbd-row">
         ${isCapturing ? `<span class="chip chip-brass">press keys…</span>` : kbdHtml(accelerator)}
-        <button class="btn btn-ghost" data-rebind="${esc(action)}" data-nyxih-keyboard="1" title="Set a new shortcut">Change</button>
+        <button class="btn btn-ghost" data-rebind="${esc(action)}" title="Set a new shortcut">Change</button>
       </span>
     </div>`;
 }

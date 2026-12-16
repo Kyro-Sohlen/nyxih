@@ -1,8 +1,7 @@
 # Services online — deployment + live bridge contract
 
-**Status:** backend deployed 2026-12-16 and desktop/client wired live (v1.1,
-0.109.0; backend 0.1.2). Feature spec: [SERVICES.md](SERVICES.md); window
-focus behaviour: [WINDOW-FOCUS-POLICY.md](WINDOW-FOCUS-POLICY.md); preview history:
+**Status:** backend deployed 2026-12-16 and desktop/client wired live (v1, 0.108.0).
+Feature spec: [SERVICES.md](SERVICES.md); preview history:
 [SERVICES-UI.md](SERVICES-UI.md); backend notes: [../services/README.md](../services/README.md).
 
 ## Deployed backend
@@ -60,31 +59,13 @@ numeric value can be shown for limits; keep the UI plain text.
   - `presence`: `{mode:'available'|'afk'|'offline', inGame, afk, accepting,
     character, className, level, game, league, fresh}` or null.
 - `servicesLink(payload)` → `{ok, status}`. Payload:
-  `{displayName?, contactDiscord?, contactIgn?, region?, showLevel?}`.
-  **Character + level are authoritative from Client.txt / the campaign
-  tracker, not from the payload:** main force-reads the profile, requires a
-  valid character (2–32 letters/numbers/space/' . - _) and integer level 1–100,
-  ignores any client-sent `poeCharacter`/`level`, and fails *before any API
-  call* with `character_required` / `character_invalid` / `level_required`
-  (actionable message + `field`). Blank/omitted display name falls back to the
-  character. Main adds `poeAccount` when available, calls `POST /auth/link`
-  (backend 0.1.2 also requires `poeCharacter` and allows a blank display name),
-  stores the token, saves `settings.services.profile` (character + local
-  level), starts presence/polling and returns the new status.
-- `servicesUpdateProfile(payload)` → `{ok, status}`. PATCH `/me` with a
-  non-empty `displayName` + auto `poeCharacter`; blank display name resets to
-  the character, omitted keeps the current one; `poeCharacter`/`level` come
-  from the current Client.txt profile (fallbacks: existing linked character /
-  stored local level) and cannot be spoofed. `contactDiscord, contactIgn,
-  region, showLevel` are editable. `level` is local only and never sent to the
-  Worker. Also updates `settings.services.profile`.
-- `servicesRefreshProfile()` → `{ok, status}`. Force-reads the Client.txt
-  profile (after logging in / leveling / switching character) and emits a fresh
-  status; used by the identity modal's **Refresh from Client.txt** control.
-- While linked, a Client.txt character change triggers one best-effort
-  `PATCH /me {poeCharacter}` (plus `displayName` only when it still equaled the
-  old character); custom display names are preserved and a failed sync never
-  fails presence.
+  `{displayName, poeCharacter?, contactDiscord?, contactIgn?, region?,
+    showLevel?, level?}`. Main adds `poeAccount` when available, calls
+  `POST /auth/link`, stores token, saves profile in `settings.services.profile`,
+  starts presence/polling and returns the new status.
+- `servicesUpdateProfile(payload)` → `{ok, status}`. PATCH `/me` with
+  `displayName, poeCharacter, contactDiscord, contactIgn, region, showLevel`.
+  Also updates `settings.services.profile` (`level` is local only).
 - `servicesUnlink({deleteRemote?:boolean})` → `{ok, status}`. If
   `deleteRemote`, calls `DELETE /me` first (irreversible Server data delete),
   then clears the token/caches/timers. Without it, local unlink only.
@@ -211,14 +192,9 @@ Live incoming matching:
 - No sample sellers/listings/requests/reviews and no preview strip or demo
   buttons/toasts; unlinked users can browse, while posting/requesting/presence
   prompt the identity link modal.
-- Link/identity modal: **Character + Level are required, read-only and
-  auto-filled from Client.txt** (`status.profile`, then presence; update mode
-  falls back to the linked character/stored level) with a **Refresh from
-  Client.txt** control and inline missing-field message + disabled link/save
-  when they cannot be read. **Display name is optional** (blank → character;
-  update blank resets to character), Contact IGN/Discord, region (party-play
-  hint), show level. Save → `servicesLink`/`update`; Show unlink + "Delete
-  Services data" confirmation.
+- Link/identity modal: display name/IGN, character, level (optional; prefilled
+  from profile), Discord, region, show level. Save → `servicesLink`/`update`;
+  Show unlink + "Delete Services data" confirmation.
 - Board refresh: on open + every 25 s while visible + Refresh button; error
   banner with Retry when offline; loading state; empty state.
 - Requests refresh: every 5 s while visible/linked; incoming popup driven by

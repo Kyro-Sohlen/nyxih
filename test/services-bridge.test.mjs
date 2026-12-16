@@ -488,13 +488,12 @@ test('link stores the token, saves the profile and returns a linked live status'
 
     const result = await h.bridge.link({
       displayName: 'NyxihTester',
-      // Client-supplied character/level must be ignored: the Client.txt profile wins.
-      poeCharacter: 'SpoofedCharacter',
+      poeCharacter: 'NyxihTester',
       contactDiscord: 'nyxihtester',
       contactIgn: 'NyxihTester',
       region: 'EU',
       showLevel: true,
-      level: 12
+      level: 87
     });
     assert.equal(result.ok, true, JSON.stringify(result));
     const status = result.status;
@@ -518,8 +517,6 @@ test('link stores the token, saves the profile and returns a linked live status'
     assert.ok(linkCall);
     assert.equal(linkCall.body.poeAccount, 'NyxihAccount#1234');
     assert.equal(linkCall.body.displayName, 'NyxihTester');
-    assert.equal(linkCall.body.poeCharacter, 'NyxihTester', 'auto character overrides the client value');
-    assert.equal(linkCall.body.level, undefined, 'level is local only and never sent to the server');
     assert.equal(linkCall.headers.Authorization, undefined, 'link must not send a bearer token');
 
     // Token encrypted on disk, never in settings/status/logs.
@@ -568,89 +565,10 @@ test('link fails before any network call when safeStorage is unavailable', async
   }
 });
 
-test('link auto-reads character and level from Client.txt; missing/invalid data returns actionable errors with no API call', async () => {
-  let clientProfile = { ...SMOKE_PROFILE, character: '', level: null };
+test('updateProfile patches /me, updates local level and keeps the token untouched', async () => {
   const h = createHarness({
     seedToken: false,
-    getProfile: () => clientProfile,
     getPoeAccount: async () => ''
-  });
-  try {
-    // No character in Client.txt and nothing stored -> character_required.
-    let result = await h.bridge.link({ displayName: 'NyxihTester', poeCharacter: 'Spoofed', level: 55 });
-    assert.equal(result.ok, false);
-    assert.equal(result.error.code, 'character_required');
-    assert.equal(result.error.field, 'poeCharacter');
-    assert.match(result.error.message, /Client\.txt/);
-    assert.match(result.error.message, /Log in to the game/);
-    assert.equal(result.message, result.error.message);
-    assert.equal(h.requests.length, 0, 'no API call when the character is missing');
-    assert.equal(h.tokenStore.getToken(), '', 'no token is stored on a failed link');
-
-    // Character present, level missing -> level_required.
-    clientProfile = { ...SMOKE_PROFILE, character: 'Astra', level: null };
-    result = await h.bridge.link({ displayName: '', poeCharacter: 'Astra', level: 55 });
-    assert.equal(result.ok, false);
-    assert.equal(result.error.code, 'level_required');
-    assert.equal(result.error.field, 'level');
-    assert.match(result.error.message, /No character level found in Client\.txt/);
-    assert.match(result.error.message, /Astra/);
-    assert.equal(h.requests.length, 0, 'no API call when the level is missing');
-
-    // A character name the Worker would reject -> character_invalid (no API call).
-    clientProfile = { ...SMOKE_PROFILE, character: 'Bad@Name', level: 87 };
-    result = await h.bridge.link({ displayName: 'NyxihTester' });
-    assert.equal(result.ok, false);
-    assert.equal(result.error.code, 'character_invalid');
-    assert.equal(result.error.field, 'poeCharacter');
-    assert.equal(h.requests.length, 0);
-
-    // Blank display name falls back to the auto character; client values are ignored.
-    clientProfile = { ...SMOKE_PROFILE, character: 'AutoChar', level: 88 };
-    result = await h.bridge.link({ displayName: '   ', poeCharacter: 'Spoofed', level: 12, region: 'EU' });
-    assert.equal(result.ok, true, JSON.stringify(result));
-    const linkCall = h.requests.find((entry) => entry.method === 'POST' && entry.path === '/auth/link');
-    assert.equal(linkCall.body.displayName, 'AutoChar');
-    assert.equal(linkCall.body.poeCharacter, 'AutoChar');
-    assert.equal(linkCall.body.level, undefined, 'level is local only and never sent to the server');
-    assert.equal(result.status.user.displayName, 'AutoChar');
-    assert.equal(result.status.user.poeCharacter, 'AutoChar');
-    assert.equal(result.status.profile.character, 'AutoChar');
-    assert.equal(result.status.profile.level, 88);
-    assert.equal(result.status.presence.character, 'AutoChar');
-    assert.equal(result.status.presence.level, 88);
-    const saved = h.settings.state().services.profile;
-    assert.equal(saved.displayName, 'AutoChar');
-    assert.equal(saved.poeCharacter, 'AutoChar');
-    assert.equal(saved.level, 88);
-    const presence = presenceCalls(h)[0];
-    assert.equal(presence.body.character, 'AutoChar');
-    assert.equal(presence.body.level, 88);
-  } finally {
-    h.cleanup();
-  }
-
-  // The default SMOKE profile (NyxihTester / 87) links with a blank display name.
-  const smoke = createHarness({ seedToken: false, getPoeAccount: async () => '' });
-  try {
-    const result = await smoke.bridge.link({});
-    assert.equal(result.ok, true, JSON.stringify(result));
-    const linkCall = smoke.requests.find((entry) => entry.method === 'POST' && entry.path === '/auth/link');
-    assert.equal(linkCall.body.displayName, 'NyxihTester');
-    assert.equal(linkCall.body.poeCharacter, 'NyxihTester');
-    assert.equal(result.status.user.displayName, 'NyxihTester');
-    assert.equal(result.status.presence.level, 87);
-  } finally {
-    smoke.cleanup();
-  }
-});
-
-test('updateProfile patches /me with auto character/level and keeps the token untouched', async () => {
-  let clientProfile = { ...SMOKE_PROFILE };
-  const h = createHarness({
-    seedToken: false,
-    getPoeAccount: async () => '',
-    getProfile: () => clientProfile
   });
   try {
     await h.bridge.link({
@@ -662,344 +580,28 @@ test('updateProfile patches /me with auto character/level and keeps the token un
       level: 80
     });
     const token = h.tokenStore.getToken();
-    assert.equal(
-      h.settings.state().services.profile.level,
-      87,
-      'link saves the profile level, not the client-sent one'
-    );
-    // The profile now reports level 91; the client tries to spoof both values.
-    clientProfile = { ...SMOKE_PROFILE, level: 91 };
     h.requests.length = 0;
     const result = await h.bridge.updateProfile({
       displayName: 'NyxihTester',
-      poeCharacter: 'SpoofedCharacter',
+      poeCharacter: 'NyxihTester',
       contactDiscord: 'new-discord',
       contactIgn: 'IGN',
       region: 'NA',
       showLevel: false,
-      level: 55
+      level: 91
     });
     assert.equal(result.ok, true, JSON.stringify(result));
     assert.equal(result.status.user.contactDiscord, 'new-discord');
     assert.equal(result.status.user.region, 'NA');
     assert.equal(result.status.user.showLevel, false);
-    assert.equal(result.status.user.poeCharacter, 'NyxihTester');
-    assert.equal(result.status.profile.character, 'NyxihTester');
-    assert.equal(result.status.profile.level, 91);
     const patchCall = h.requests.find((entry) => entry.method === 'PATCH' && entry.path === '/me');
     assert.ok(patchCall);
     assert.equal(patchCall.body.contactDiscord, 'new-discord');
-    assert.equal(patchCall.body.displayName, 'NyxihTester');
-    assert.equal(patchCall.body.poeCharacter, 'NyxihTester', 'auto character overrides the client value');
     assert.equal(patchCall.body.level, undefined, 'level is local only and never sent to the server');
-    const savedProfile = h.settings.state().services.profile;
-    assert.equal(savedProfile.level, 91);
-    assert.equal(savedProfile.contactDiscord, 'new-discord');
+    const profile = h.settings.state().services.profile;
+    assert.equal(profile.level, 91);
+    assert.equal(profile.contactDiscord, 'new-discord');
     assert.equal(h.tokenStore.getToken(), token);
-  } finally {
-    h.cleanup();
-  }
-});
-
-test('updateProfile auto-fills character/level, resets blank display names and keeps existing-character fallbacks', async () => {
-  let clientProfile = { ...SMOKE_PROFILE, character: 'AutoChar', level: 90 };
-  const h = createHarness({
-    seedToken: false,
-    getProfile: () => clientProfile,
-    getPoeAccount: async () => ''
-  });
-  try {
-    const linked = await h.bridge.link({ displayName: 'CustomName' });
-    assert.equal(linked.ok, true, JSON.stringify(linked));
-    assert.equal(linked.status.user.displayName, 'CustomName');
-    assert.equal(linked.status.user.poeCharacter, 'AutoChar');
-
-    // Blank display name resets to the auto character; client char/level ignored.
-    h.requests.length = 0;
-    let result = await h.bridge.updateProfile({
-      displayName: '  ',
-      poeCharacter: 'Spoofed',
-      contactDiscord: 'discord#1',
-      level: 44
-    });
-    assert.equal(result.ok, true, JSON.stringify(result));
-    let patch = h.requests.find((entry) => entry.method === 'PATCH' && entry.path === '/me');
-    assert.deepEqual(patch.body, {
-      displayName: 'AutoChar',
-      poeCharacter: 'AutoChar',
-      contactDiscord: 'discord#1'
-    });
-    assert.equal(result.status.user.displayName, 'AutoChar');
-    assert.equal(result.status.user.poeCharacter, 'AutoChar');
-    assert.equal(result.status.profile.character, 'AutoChar');
-    assert.equal(result.status.profile.level, 90);
-    let saved = h.settings.state().services.profile;
-    assert.equal(saved.displayName, 'AutoChar');
-    assert.equal(saved.poeCharacter, 'AutoChar');
-    assert.equal(saved.level, 90);
-
-    // Custom display name is kept; omitted display name does not reset it.
-    h.requests.length = 0;
-    result = await h.bridge.updateProfile({ displayName: 'Renamed', region: 'NA' });
-    assert.equal(result.ok, true);
-    patch = h.requests.find((entry) => entry.method === 'PATCH' && entry.path === '/me');
-    assert.deepEqual(patch.body, { displayName: 'Renamed', poeCharacter: 'AutoChar', region: 'NA' });
-    assert.equal(result.status.user.displayName, 'Renamed');
-    assert.equal(result.status.user.region, 'NA');
-
-    // Client.txt switches character: PATCH follows the profile while the custom
-    // display name stays; an omitted displayName keeps the current one.
-    clientProfile = { ...SMOKE_PROFILE, character: 'SecondChar', level: 91 };
-    h.requests.length = 0;
-    result = await h.bridge.updateProfile({ showLevel: false });
-    assert.equal(result.ok, true, JSON.stringify(result));
-    patch = h.requests.find((entry) => entry.method === 'PATCH' && entry.path === '/me');
-    assert.deepEqual(patch.body, {
-      displayName: 'Renamed',
-      poeCharacter: 'SecondChar',
-      showLevel: false
-    });
-    assert.equal(result.status.user.displayName, 'Renamed');
-    assert.equal(result.status.user.poeCharacter, 'SecondChar');
-    assert.equal(result.status.profile.character, 'SecondChar');
-    assert.equal(result.status.profile.level, 91);
-    saved = h.settings.state().services.profile;
-    assert.equal(saved.poeCharacter, 'SecondChar');
-    assert.equal(saved.level, 91);
-
-    // No usable profile character: keep the linked user's character; level still
-    // comes from the locally stored profile value.
-    clientProfile = { ...SMOKE_PROFILE, character: '', level: null };
-    h.settings.state().services.profile = {
-      ...h.settings.state().services.profile,
-      poeCharacter: '',
-      displayName: ''
-    };
-    h.requests.length = 0;
-    result = await h.bridge.updateProfile({ displayName: 'FallbackName' });
-    assert.equal(result.ok, true, JSON.stringify(result));
-    patch = h.requests.find((entry) => entry.method === 'PATCH' && entry.path === '/me');
-    assert.deepEqual(patch.body, { displayName: 'FallbackName', poeCharacter: 'SecondChar' });
-    assert.equal(result.status.user.poeCharacter, 'SecondChar');
-    assert.equal(result.status.user.displayName, 'FallbackName');
-    assert.equal(result.status.profile.level, 91, 'stored local level is the fallback');
-  } finally {
-    h.cleanup();
-  }
-
-  // Missing character (even with an empty linked user) -> character_required, no PATCH.
-  const emptyUserTransport = createSmokeTransport();
-  const missingChar = createHarness({
-    transport: emptyUserTransport,
-    getProfile: () => ({ ...SMOKE_PROFILE, character: '', level: null }),
-    fetchImpl: async (url, init = {}) => {
-      const res = await emptyUserTransport.fetchImpl(url, init);
-      const pathname = new URL(String(url)).pathname;
-      const method = String(init.method || 'GET').toUpperCase();
-      if (pathname === '/me' && method === 'GET') {
-        const json = JSON.parse(await res.text());
-        if (json.user) {
-          json.user.poeCharacter = null;
-          json.user.displayName = '';
-        }
-        return { ok: true, status: 200, text: async () => JSON.stringify(json) };
-      }
-      return res;
-    }
-  });
-  try {
-    missingChar.bridge.start();
-    await missingChar.bridge.whenIdle();
-    missingChar.requests.length = 0;
-    const result = await missingChar.bridge.updateProfile({ displayName: 'Whatever' });
-    assert.equal(result.ok, false);
-    assert.equal(result.error.code, 'character_required');
-    assert.equal(missingChar.requests.length, 0, 'no PATCH without a character');
-  } finally {
-    missingChar.cleanup();
-  }
-
-  // Character fallback exists but level is missing -> level_required, no PATCH.
-  const noLevelTransport = createSmokeTransport();
-  const missingLevel = createHarness({
-    transport: noLevelTransport,
-    getProfile: () => ({ ...SMOKE_PROFILE, character: '', level: null }),
-    fetchImpl: async (url, init = {}) => {
-      const res = await noLevelTransport.fetchImpl(url, init);
-      const pathname = new URL(String(url)).pathname;
-      const method = String(init.method || 'GET').toUpperCase();
-      if (pathname === '/me' && method === 'GET') {
-        const json = JSON.parse(await res.text());
-        if (json.user) json.user.poeCharacter = 'ExistingChar';
-        return { ok: true, status: 200, text: async () => JSON.stringify(json) };
-      }
-      return res;
-    }
-  });
-  try {
-    missingLevel.bridge.start();
-    await missingLevel.bridge.whenIdle();
-    missingLevel.requests.length = 0;
-    const result = await missingLevel.bridge.updateProfile({ displayName: 'Whatever' });
-    assert.equal(result.ok, false);
-    assert.equal(result.error.code, 'level_required');
-    assert.equal(result.error.field, 'level');
-    assert.match(result.error.message, /ExistingChar/);
-    assert.equal(missingLevel.requests.length, 0, 'no PATCH without a level');
-  } finally {
-    missingLevel.cleanup();
-  }
-});
-
-test('profile changes auto-sync the stored character while linked; custom names are kept; failures never fail presence', async () => {
-  let clientProfile = { ...SMOKE_PROFILE };
-  let failMePatch = false;
-  const transport = createSmokeTransport();
-  const h = createHarness({
-    transport,
-    seedToken: false,
-    getProfile: () => clientProfile,
-    getPoeAccount: async () => '',
-    fetchImpl: (url, init = {}) => {
-      if (
-        failMePatch &&
-        String(init.method || '').toUpperCase() === 'PATCH' &&
-        new URL(String(url)).pathname === '/me'
-      ) {
-        return Promise.resolve({
-          ok: false,
-          status: 500,
-          text: async () => JSON.stringify({ ok: false, error: { code: 'internal_error', message: 'patch failed' } })
-        });
-      }
-      return transport.fetchImpl(url, init);
-    }
-  });
-  try {
-    const linked = await h.bridge.link({ displayName: 'NyxihTester', region: 'EU' });
-    assert.equal(linked.ok, true, JSON.stringify(linked));
-    assert.equal(linked.status.user.displayName, 'NyxihTester');
-    assert.equal(linked.status.user.poeCharacter, 'NyxihTester');
-    h.bridge.start();
-    await h.bridge.whenIdle();
-    h.requests.length = 0;
-
-    // Character changes while displayName still equals the old character -> both follow.
-    clientProfile = { ...SMOKE_PROFILE, character: 'VaalQueen', level: 88 };
-    const first = await h.bridge.handleProfileChange();
-    assert.equal(first.changed, true);
-    const patch1 = h.requests.find((entry) => entry.method === 'PATCH' && entry.path === '/me');
-    assert.ok(patch1, 'profile change PATCHes the stored character while linked');
-    assert.deepEqual(patch1.body, { poeCharacter: 'VaalQueen', displayName: 'VaalQueen' });
-    let status = await h.bridge.getStatus();
-    assert.equal(status.user.poeCharacter, 'VaalQueen');
-    assert.equal(status.user.displayName, 'VaalQueen');
-    assert.equal(status.profile.character, 'VaalQueen');
-    assert.equal(status.profile.level, 88);
-    const presence1 = presenceCalls(h).pop();
-    assert.equal(presence1.body.character, 'VaalQueen');
-    assert.equal(presence1.body.level, 88);
-    let saved = h.settings.state().services.profile;
-    assert.equal(saved.poeCharacter, 'VaalQueen');
-    assert.equal(saved.displayName, 'VaalQueen');
-    assert.equal(saved.level, 88);
-
-    // A custom display name is set explicitly.
-    await h.bridge.updateProfile({ displayName: 'CustomName' });
-
-    // Character changes again: only poeCharacter is PATCHed; the custom name stays.
-    h.requests.length = 0;
-    clientProfile = { ...SMOKE_PROFILE, character: 'ThirdChar', level: 89 };
-    await h.bridge.handleProfileChange();
-    let patches = h.requests.filter((entry) => entry.method === 'PATCH' && entry.path === '/me');
-    assert.equal(patches.length, 1);
-    assert.deepEqual(patches[0].body, { poeCharacter: 'ThirdChar' });
-    status = await h.bridge.getStatus();
-    assert.equal(status.user.poeCharacter, 'ThirdChar');
-    assert.equal(status.user.displayName, 'CustomName');
-    assert.equal(status.profile.character, 'ThirdChar');
-    assert.equal(presenceCalls(h).pop().body.character, 'ThirdChar');
-    saved = h.settings.state().services.profile;
-    assert.equal(saved.poeCharacter, 'ThirdChar');
-    assert.equal(saved.displayName, 'CustomName');
-
-    // Level-only change: no /me PATCH, but the heartbeat and local level follow.
-    h.requests.length = 0;
-    clientProfile = { ...SMOKE_PROFILE, character: 'ThirdChar', level: 90 };
-    await h.bridge.handleProfileChange();
-    assert.equal(h.requests.filter((entry) => entry.method === 'PATCH' && entry.path === '/me').length, 0);
-    assert.equal(presenceCalls(h).pop().body.level, 90);
-    assert.equal(h.settings.state().services.profile.level, 90);
-
-    // Best-effort PATCH failure: presence still heartbeats the new character and
-    // status reports no presence failure; the local profile still follows Client.txt.
-    failMePatch = true;
-    h.requests.length = 0;
-    clientProfile = { ...SMOKE_PROFILE, character: 'FourthChar', level: 91 };
-    await h.bridge.handleProfileChange();
-    assert.equal(
-      h.requests.filter((entry) => entry.method === 'PATCH' && entry.path === '/me').length,
-      1,
-      'sync is attempted'
-    );
-    const presenceFail = presenceCalls(h).pop();
-    assert.equal(presenceFail.body.character, 'FourthChar');
-    assert.equal(presenceFail.body.level, 91);
-    status = await h.bridge.getStatus();
-    assert.equal(status.user.poeCharacter, 'ThirdChar', 'server user is unchanged when the best-effort PATCH failed');
-    assert.equal(status.user.displayName, 'CustomName');
-    assert.equal(status.presence.character, 'FourthChar', 'presence uses the fresh Client.txt profile');
-    assert.equal(status.presence.level, 91);
-    assert.equal(status.lastError, null, 'sync failure must not be reported as a presence failure');
-    assert.equal(
-      h.settings.state().services.profile.poeCharacter,
-      'FourthChar',
-      'local stored character still follows Client.txt'
-    );
-    failMePatch = false;
-  } finally {
-    h.cleanup();
-  }
-
-  // Unlinked: a profile change never PATCHes /me.
-  const unlinked = createHarness({
-    seedToken: false,
-    getProfile: () => ({ ...SMOKE_PROFILE, character: 'Someone' })
-  });
-  try {
-    unlinked.bridge.start();
-    await unlinked.bridge.whenIdle();
-    unlinked.requests.length = 0;
-    const result = await unlinked.bridge.handleProfileChange();
-    assert.equal(result.ok, true);
-    assert.equal(unlinked.requests.length, 0);
-    assert.equal((await unlinked.bridge.getStatus()).profile.character, 'Someone');
-  } finally {
-    unlinked.cleanup();
-  }
-});
-
-test('refreshProfile force-reads Client.txt and emits a fresh status', async () => {
-  let clientProfile = { ...SMOKE_PROFILE };
-  const h = createHarness({
-    seedToken: false,
-    getProfile: () => clientProfile,
-    getPoeAccount: async () => ''
-  });
-  try {
-    const linked = await h.bridge.link({ displayName: 'NyxihTester' });
-    assert.equal(linked.ok, true);
-    clientProfile = { ...SMOKE_PROFILE, character: 'FreshChar', level: 93 };
-    h.statuses.length = 0;
-    const result = await h.bridge.refreshProfile();
-    assert.equal(result.ok, true);
-    assert.equal(result.status.profile.character, 'FreshChar');
-    assert.equal(result.status.profile.level, 93);
-    assert.equal(result.status.user.poeCharacter, 'NyxihTester', 'refresh does not PATCH by itself');
-    assert.ok(
-      h.statuses.some((entry) => entry.profile && entry.profile.character === 'FreshChar'),
-      'refresh emits a fresh services status event'
-    );
   } finally {
     h.cleanup();
   }
@@ -2587,7 +2189,6 @@ test('IPC, preload and main wiring expose the full live Services contract', () =
     'update-profile',
     'unlink',
     'set-presence',
-    'refresh-profile',
     'board',
     'my-listings',
     'create-listing',
@@ -2612,7 +2213,6 @@ test('IPC, preload and main wiring expose the full live Services contract', () =
     'servicesUpdateProfile',
     'servicesUnlink',
     'servicesSetPresence',
-    'servicesRefreshProfile',
     'servicesBoard',
     'servicesMyListings',
     'servicesCreateListing',

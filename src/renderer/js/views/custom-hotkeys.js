@@ -17,7 +17,7 @@ function entryRow(entry, ctx) {
           : entry.accelerator
             ? kbdHtml(entry.accelerator)
             : '<span class="faint small">no hotkey</span>'}
-        <button class="btn btn-ghost" type="button" data-custom-capture="${esc(entry.id)}" data-nyxih-keyboard="1">
+        <button class="btn btn-ghost" type="button" data-custom-capture="${esc(entry.id)}">
           ${entry.accelerator ? 'Change' : 'Set hotkey'}
         </button>
         <button class="btn btn-ghost custom-hotkey-icon-btn" type="button" data-custom-edit="${esc(entry.id)}" title="Edit name and command" aria-label="Edit ${esc(entry.name)}">

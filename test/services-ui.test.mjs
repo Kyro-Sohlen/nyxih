@@ -72,21 +72,6 @@ function unlinkedStatus(overrides = {}) {
   };
 }
 
-function autoProfile(overrides = {}) {
-  return {
-    game: 'poe2',
-    league: 'Conquerors of Wraeclast',
-    character: 'MeChar',
-    className: 'Stormweaver',
-    level: 92,
-    ...overrides
-  };
-}
-
-function autoLog(overrides = {}) {
-  return { watching: true, path: 'C:/games/Client.txt', error: null, afk: false, ...overrides };
-}
-
 function listingRaw(overrides = {}) {
   const base = {
     id: 'lst_other',
@@ -290,8 +275,6 @@ function loadServicesWindow(nyxih = {}) {
       replyTextFor, declineTextFor, reviewStateFor, isListingAvailable, isListingRequestable,
       listingById, ownEffectivePresence, relativeTime, timeLeft,
       postDraftListing, postPayload, validatePostDraft,
-      identityAutoValues, identityAutoIssue, syncIdentityAutoFields, validateIdentityFields,
-      identityPayload, refreshIdentityFromClient, reloadStatusForIdentity,
       renderBoard, renderPost, renderRequests, renderMyListings, renderListingCard,
       renderIncomingCard, renderOutgoingCard, renderReviewBlock, renderRequestModal,
       renderIdentityModal, renderReviewsModal, renderReportModal, renderSpotsModal,
@@ -449,7 +432,6 @@ test('Services window and incoming popup are live-wired with no sample data or p
     'servicesRequestAction',
     'servicesReviews',
     'servicesReport',
-    'servicesRefreshProfile',
     'onServicesStatus',
     'onServicesRequestsChanged',
     'onServicesListingsChanged',
@@ -486,33 +468,6 @@ test('Services window and incoming popup are live-wired with no sample data or p
   assert.match(js, /Link Services identity/);
   assert.match(js, /Unlink this PC/);
   assert.match(js, /Delete Services data/);
-  // Identity contract: display name optional; Character/Level auto-read from
-  // Client.txt (read-only, required), refresh control, missing-field handling.
-  assert.match(js, /function identityAutoValues\(\)/);
-  assert.match(js, /function identityAutoIssue\(\)/);
-  assert.match(js, /function syncIdentityAutoFields\(\)/);
-  assert.match(js, /function refreshIdentityFromClient\(\)/);
-  assert.match(js, /function reloadStatusForIdentity\(\)/);
-  assert.match(js, /window\.nyxih\?\.servicesRefreshProfile/);
-  assert.match(js, /Display name/);
-  assert.match(js, /optional · defaults to character/);
-  assert.match(js, /Optional — defaults to your character name/);
-  assert.match(js, /Contact IGN/);
-  assert.match(js, /optional · shown to buyers/);
-  assert.match(js, /used for party play/);
-  assert.match(js, /auto from Client\.txt · required/);
-  assert.match(js, /auto from Client\.txt/);
-  assert.match(js, /Read from Client\.txt/);
-  assert.match(js, /data-action="identity-refresh"/);
-  assert.match(js, /Refresh from Client\.txt/);
-  assert.match(js, /data-identity-readonly="1"/);
-  assert.match(js, /readonly aria-readonly="true"/);
-  assert.match(js, /not available from Client\.txt yet/);
-  assert.match(js, /character_required|level_required/);
-  assert.match(js, /releaseWindowInputFocus/);
-  assert.doesNotMatch(js, /Display name \/ IGN/);
-  assert.doesNotMatch(js, /In-game name \(IGN\)/);
-  assert.doesNotMatch(js, /Shown on your listings/);
   assert.match(js, /servicesReport/);
   assert.match(js, /targetType: 'listing'/);
   assert.match(js, /Publish listing/);
@@ -562,32 +517,6 @@ test('Services window and incoming popup are live-wired with no sample data or p
   assert.match(js, /Nyxih never auto-accepts, auto-invites or retries/);
   assert.match(js, /No account sharing, piloting, RMT or botting/);
   assert.match(js, /Listing board only/);
-});
-
-test('Keyboard-only hotkey capture controls carry data-nyxih-keyboard and release window input focus', () => {
-  const settings = read('src/renderer/js/views/settings.js');
-  const customHotkeys = read('src/renderer/js/views/custom-hotkeys.js');
-  const app = read('src/renderer/js/app.js');
-  // Only controls that must receive keys without being text inputs are marked;
-  // click-only buttons stay unmarked so they do not activate the window.
-  assert.match(settings, /data-rebind="\$\{esc\(action\)\}"[^>]*data-nyxih-keyboard="1"/);
-  assert.match(customHotkeys, /data-custom-capture="\$\{esc\(entry\.id\)\}"[^>]*data-nyxih-keyboard="1"/);
-  assert.equal((settings.match(/data-nyxih-keyboard/g) || []).length, 1, 'only the built-in capture button is marked');
-  assert.equal((customHotkeys.match(/data-nyxih-keyboard/g) || []).length, 1, 'click-only custom hotkey buttons stay unmarked');
-  // Release the temporary focusable state on every hotkey-capture end path.
-  const releases = app.match(/releaseWindowInputFocus\?\.\(\)/g) || [];
-  assert.ok(releases.length >= 5, `expected release calls in stopCapture, stopCustomCapture, both keydown success paths and onHotkeyCaptured, got ${releases.length}`);
-  assert.match(app, /function stopCapture\(\) \{[\s\S]*?releaseWindowInputFocus/);
-  assert.match(app, /function stopCustomCapture\(\) \{[\s\S]*?releaseWindowInputFocus/);
-  assert.match(app, /window\.nyxih\.onHotkeyCaptured\([\s\S]*?releaseWindowInputFocus/);
-  // Native selects take keyboard focus while open; the Services window releases
-  // the temporary focusable state once a choice is made.
-  const servicesJs = read('src/renderer/js/services-window.js');
-  assert.match(servicesJs, /toUpperCase\(\) === 'SELECT'[\s\S]*?releaseWindowInputFocus/);
-  // Main/preload expose the release hook and arm the marked controls.
-  const preload = read('src/preload/preload.js');
-  assert.match(preload, /releaseWindowInputFocus:/);
-  assert.match(preload, /\[data-nyxih-keyboard\]/);
 });
 
 test('Services typography keeps small labels readable (no sub-10px text)', () => {
@@ -1427,11 +1356,7 @@ test('AFK, area and status log events refresh live state without local demo muta
 test('Identity modal links, updates, unlinks and deletes Services data through IPC with confirmations', async () => {
   const calls = [];
   let linked = false;
-  let linkedDisplayName = 'MeChar';
-  const unlinkedAuto = () => unlinkedStatus({ profile: autoProfile(), log: autoLog() });
-  const statusFor = (value) => (value
-    ? linkedStatus({ user: { ...linkedStatus().user, displayName: linkedDisplayName } })
-    : unlinkedAuto());
+  const statusFor = (value) => (value ? linkedStatus() : unlinkedStatus());
   const svc = loadServicesWindow({
     servicesStatus: async () => statusFor(linked),
     servicesBoard: async () => ({ ok: true, listings: [], total: 0, fetchedAt: Date.now() }),
@@ -1440,75 +1365,41 @@ test('Identity modal links, updates, unlinks and deletes Services data through I
     servicesLink: async (payload) => {
       calls.push(['link', payload]);
       linked = true;
-      linkedDisplayName = String(payload.displayName || '').trim() || String(payload.poeCharacter || 'MeChar');
-      return { ok: true, status: statusFor(true) };
+      return { ok: true, status: linkedStatus() };
     },
     servicesUpdateProfile: async (payload) => {
       calls.push(['update', payload]);
-      linkedDisplayName = String(payload.displayName || '').trim() || String(payload.poeCharacter || 'MeChar');
-      return { ok: true, status: statusFor(true) };
+      return { ok: true, status: linkedStatus({ user: { ...linkedStatus().user, displayName: payload.displayName } }) };
     },
     servicesUnlink: async (payload) => {
       calls.push(['unlink', payload]);
       linked = false;
-      return { ok: true, status: unlinkedAuto() };
+      return { ok: true, status: unlinkedStatus() };
     }
   });
   svc.state.meta = metaFixture();
   svc.state.metaLoaded = true;
   await svc.loadStatus({ silent: true });
 
-  // Link modal: optional Display name; Character/Level are read-only auto values.
-  svc.openIdentityModal();
-  let html = svc.renderIdentityModal();
-  assert.match(html, /Link a Services identity/);
-  assert.match(html, /id="identity-displayName"[^>]*placeholder="Optional — defaults to your character name"/);
-  assert.match(html, /optional · defaults to character/);
-  assert.match(html, /id="identity-poeCharacter"[^>]*readonly aria-readonly="true"/);
-  assert.match(html, /data-identity-auto="character"/);
-  assert.match(html, /data-identity-readonly="1"/);
-  assert.match(html, /auto from Client\.txt · required/);
-  assert.match(html, /id="identity-poeCharacter"[^>]*value="MeChar"/);
-  assert.match(html, /id="identity-level"[^>]*readonly aria-readonly="true"/);
-  assert.match(html, /data-identity-auto="level"/);
-  assert.match(html, /id="identity-level"[^>]*value="92"/);
-  assert.doesNotMatch(html, /data-identity-field="poeCharacter"/);
-  assert.doesNotMatch(html, /data-identity-field="level"/);
-  assert.match(html, /Contact IGN/);
-  assert.match(html, /optional · shown to buyers/);
-  assert.match(html, /used for party play/);
-  assert.match(html, /Character &amp; level come from Client\.txt/);
-  assert.match(html, /Client\.txt connected/);
-  assert.match(html, /data-action="identity-refresh"/);
-  assert.match(html, /Refresh from Client\.txt/);
-  assert.match(html, /Read from Client\.txt:/);
-  assert.match(html, /display name is optional/);
-  assert.match(html, /No PoE passwords or session cookies are sent/);
-  assert.doesNotMatch(html, /required · 2–32 chars/);
-  assert.doesNotMatch(html, /data-action="identity-submit"[^>]*disabled/);
-
-  // Auto fields never take manual input.
-  svc.handleInput({ target: { dataset: { identityField: 'poeCharacter' }, value: 'Hacked', type: 'text' } });
-  svc.handleInput({ target: { dataset: { identityField: 'level' }, value: '1', type: 'text' } });
-  svc.handleChange({ target: { dataset: { identityField: 'level' }, value: '1', tagName: 'INPUT' } });
-  assert.equal(svc.state.identity.fields.poeCharacter, 'MeChar');
-  assert.equal(svc.state.identity.fields.level, '92');
-
   // Link: client validation catches a too-short display name before IPC.
+  svc.openIdentityModal();
   svc.state.identity.fields.displayName = 'x';
   await svc.submitIdentity();
   assert.match(svc.state.identity.error, /2–32 characters/);
   assert.equal(calls.length, 0);
 
-  // Blank display name is allowed: main/server fall back to the auto character.
-  svc.state.identity.fields.displayName = '';
-  svc.state.identity.fields.contactIgn = 'MeChar';
-  svc.state.identity.fields.contactDiscord = 'me#1234';
+  svc.state.identity.fields = {
+    displayName: 'MeChar',
+    poeCharacter: 'MeChar',
+    level: '92',
+    contactIgn: 'MeChar',
+    contactDiscord: 'me#1234',
+    region: 'EU',
+    showLevel: true
+  };
   await svc.submitIdentity();
   const linkPayload = calls.find(([name]) => name === 'link')[1];
   assert.deepEqual(Object.keys(linkPayload).sort(), ['contactDiscord', 'contactIgn', 'displayName', 'level', 'poeCharacter', 'region', 'showLevel']);
-  assert.equal(linkPayload.displayName, '');
-  assert.equal(linkPayload.poeCharacter, 'MeChar');
   assert.equal(linkPayload.level, 92);
   assert.equal('poeAccount' in linkPayload, false, 'PoE account name is added by main from the local trade session');
   assert.equal('token' in linkPayload, false);
@@ -1517,27 +1408,19 @@ test('Identity modal links, updates, unlinks and deletes Services data through I
   assert.equal(svc.state.notice.kind, 'ok');
   assert.match(svc.renderApp(), /MeChar/);
   assert.match(svc.renderApp(), /Linked via Nyxih login/);
-  // The sidebar/topbar show the character fallback right after linking.
-  assert.match(svc.renderSidebar(), /MeChar/);
 
   // Update: linked panel shows real account/source and edit controls.
   svc.openIdentityModal();
-  html = svc.renderIdentityModal();
+  let html = svc.renderIdentityModal();
   assert.match(html, /MeAcc/);
   assert.match(html, /Nyxih login/);
   assert.match(html, /DPAPI/);
   assert.match(html, /Save changes/);
   assert.match(html, /Unlink this PC/);
   assert.match(html, /Delete Services data/);
-  assert.match(html, /id="identity-displayName"[^>]*value="MeChar"/);
-  assert.match(html, /id="identity-poeCharacter"[^>]*value="MeChar"/);
-  assert.match(html, /id="identity-level"[^>]*value="92"/);
   svc.state.identity.fields.displayName = 'MeRenamed';
   svc.state.identity.fields.contactDiscord = '';
   svc.state.identity.fields.showLevel = false;
-  // Manual/tampered auto values are ignored: submit uses the auto values.
-  svc.state.identity.fields.poeCharacter = 'HackedChar';
-  svc.state.identity.fields.level = '5';
   await svc.submitIdentity();
   assert.deepEqual(plain(calls.at(-1)), ['update', {
     displayName: 'MeRenamed',
@@ -1549,19 +1432,6 @@ test('Identity modal links, updates, unlinks and deletes Services data through I
     level: 92
   }]);
   assert.match(svc.state.notice.text, /Identity updated/);
-  assert.match(svc.renderApp(), /MeRenamed/);
-
-  // Blank display name on update resets to the auto character.
-  svc.openIdentityModal();
-  assert.match(svc.renderIdentityModal(), /id="identity-displayName"[^>]*value="MeRenamed"/);
-  svc.state.identity.fields.displayName = '';
-  await svc.submitIdentity();
-  const resetPayload = calls.at(-1)[1];
-  assert.equal(resetPayload.displayName, '');
-  assert.equal(resetPayload.poeCharacter, 'MeChar');
-  assert.equal(resetPayload.level, 92);
-  assert.match(svc.state.notice.text, /Identity updated/);
-  assert.match(svc.renderSidebar(), /MeChar/);
 
   // Unlink requires a confirmation click; nothing is sent before it.
   svc.openIdentityModal();
@@ -1593,7 +1463,6 @@ test('Identity modal links, updates, unlinks and deletes Services data through I
   // Delete requires its own confirmation and calls deleteRemote.
   svc.openIdentityModal();
   linked = true;
-  linkedDisplayName = 'MeChar';
   svc.applyStatusPayload(linkedStatus());
   svc.openIdentityModal();
   const deleteButton = { dataset: { action: 'identity-delete' } };
@@ -1610,7 +1479,7 @@ test('Identity modal links, updates, unlinks and deletes Services data through I
   assert.match(svc.state.notice.text, /Services data deleted/);
 
   // Server error on link stays in the modal and does not pretend success.
-  svc.applyStatusPayload(unlinkedAuto());
+  svc.applyStatusPayload(unlinkedStatus());
   svc.windowRef.nyxih.servicesLink = async () => ({ ok: false, error: { code: 'invalid_request', message: 'displayName has invalid characters', field: 'displayName' } });
   svc.openIdentityModal();
   svc.state.identity.fields.displayName = 'MeChar';
@@ -1619,240 +1488,6 @@ test('Identity modal links, updates, unlinks and deletes Services data through I
   assert.equal(svc.state.modal.type, 'identity');
   assert.match(svc.state.identity.error, /displayName has invalid characters/);
   assert.match(svc.renderIdentityModal(), /displayName has invalid characters/);
-});
-
-test('Identity modal requires Character and Level from Client.txt, auto-refreshes and blocks submit while missing', async () => {
-  const calls = [];
-  const missingStatus = () => unlinkedStatus({
-    profile: { game: 'poe2', league: 'Conquerors of Wraeclast', character: null, className: null, level: null },
-    log: { watching: false, path: null, error: null, afk: false }
-  });
-  const readableStatus = () => unlinkedStatus({ profile: autoProfile(), log: autoLog() });
-  let currentStatus = missingStatus();
-  let profileReadable = false;
-  let isLinked = false;
-  const linkedWithAuto = (character, level) => linkedStatus({
-    profile: autoProfile({ character, level }),
-    presence: {
-      mode: 'available',
-      inGame: true,
-      afk: false,
-      accepting: true,
-      character,
-      className: character ? 'Stormweaver' : null,
-      level,
-      game: 'poe2',
-      league: 'Conquerors of Wraeclast',
-      fresh: true
-    }
-  });
-  const svc = loadServicesWindow({
-    servicesStatus: async () => (isLinked ? linkedStatus() : currentStatus),
-    servicesRefreshProfile: async () => {
-      calls.push(['refreshProfile']);
-      currentStatus = profileReadable ? readableStatus() : missingStatus();
-      return { ok: true, status: currentStatus };
-    },
-    servicesBoard: async () => ({ ok: true, listings: [], total: 0, fetchedAt: Date.now() }),
-    servicesRequests: async () => (isLinked ? { ok: true, requests: [] } : { ok: false, error: { code: 'not_linked', message: 'Link first.' } }),
-    servicesMyListings: async () => (isLinked ? { ok: true, listings: [] } : { ok: false, error: { code: 'not_linked', message: 'Link first.' } }),
-    servicesLink: async (payload) => {
-      calls.push(['link', payload]);
-      isLinked = true;
-      return { ok: true, status: linkedStatus() };
-    },
-    servicesUpdateProfile: async (payload) => {
-      calls.push(['update', payload]);
-      return { ok: true, status: linkedWithAuto('NewChar', 94) };
-    },
-    servicesUnlink: async (payload) => {
-      calls.push(['unlink', payload]);
-      isLinked = false;
-      return { ok: true, status: unlinkedStatus() };
-    }
-  });
-  svc.state.meta = metaFixture();
-  svc.state.metaLoaded = true;
-  await svc.loadStatus({ silent: true });
-
-  // Missing character + level: inline message, submit disabled, no IPC.
-  svc.openIdentityModal();
-  let html = svc.renderIdentityModal();
-  assert.match(html, /Character and level are not available from Client\.txt yet/);
-  assert.match(html, /Open the game, log in and level once \(or enter an area\), then choose Refresh from Client\.txt/);
-  assert.match(html, /Client\.txt is not watched right now/);
-  assert.match(html, /data-identity-missing="character level"/);
-  assert.match(html, /data-action="identity-submit"[^>]*disabled/);
-  assert.match(html, /data-action="identity-refresh"/);
-  svc.state.identity.fields.poeCharacter = 'TypedByHand';
-  svc.state.identity.fields.level = '99';
-  svc.state.identity.fields.displayName = 'MeChar';
-  await svc.submitIdentity();
-  assert.equal(calls.filter(([name]) => name === 'link').length, 0, 'submit is blocked while fields are missing');
-  assert.equal(svc.state.modal.type, 'identity');
-  assert.equal(svc.state.identity.error, '');
-  assert.equal(svc.state.identity.fields.poeCharacter, '', 'auto fields cannot be typed by hand');
-  assert.equal(svc.state.identity.fields.level, '');
-
-  // Refresh from Client.txt (servicesRefreshProfile) fills the read-only fields
-  // and removes the missing state; submit becomes available.
-  profileReadable = true;
-  const refreshButton = { dataset: { action: 'identity-refresh' } };
-  await svc.handleClick({ target: { closest: (selector) => (selector === '[data-action]' ? refreshButton : null) } });
-  await tick();
-  assert.ok(calls.some(([name]) => name === 'refreshProfile'));
-  assert.equal(svc.state.identity.fields.poeCharacter, 'MeChar');
-  assert.equal(svc.state.identity.fields.level, '92');
-  assert.equal(svc.state.identity.refreshing, false);
-  html = svc.renderIdentityModal();
-  assert.doesNotMatch(html, /data-identity-missing/);
-  assert.doesNotMatch(html, /data-action="identity-submit"[^>]*disabled/);
-  assert.match(html, /id="identity-poeCharacter"[^>]*value="MeChar"/);
-  assert.match(html, /id="identity-level"[^>]*value="92"/);
-  assert.match(html, /Client\.txt connected/);
-
-  // Character present, level missing → only the level message; submit blocked.
-  svc.applyStatusPayload(unlinkedStatus({ profile: autoProfile({ level: null }), log: autoLog() }));
-  html = svc.renderIdentityModal();
-  assert.match(html, /Level is not available from Client\.txt yet/);
-  assert.match(html, /data-identity-missing="level"/);
-  assert.match(html, /data-action="identity-submit"[^>]*disabled/);
-  assert.equal(svc.state.identity.fields.poeCharacter, 'MeChar');
-  assert.equal(svc.state.identity.fields.level, '');
-
-  // Character missing, level present → only the character message.
-  svc.applyStatusPayload(unlinkedStatus({ profile: autoProfile({ character: null }), log: autoLog() }));
-  html = svc.renderIdentityModal();
-  assert.match(html, /Character is not available from Client\.txt yet/);
-  assert.match(html, /data-identity-missing="character"/);
-  assert.match(html, /data-action="identity-submit"[^>]*disabled/);
-
-  // Client.txt error is surfaced while fields are missing.
-  svc.applyStatusPayload(unlinkedStatus({
-    profile: autoProfile({ character: null, level: null }),
-    log: { watching: false, path: null, error: 'ENOENT: no Client.txt', afk: false }
-  }));
-  html = svc.renderIdentityModal();
-  assert.match(html, /Client\.txt: ENOENT: no Client\.txt/);
-  assert.match(html, /Client\.txt error — ENOENT: no Client\.txt/);
-
-  // Stale modal: server says character_required → the modal re-reads the profile,
-  // shows the missing state + server message, and never links.
-  currentStatus = readableStatus();
-  svc.applyStatusPayload(currentStatus);
-  profileReadable = false;
-  const goodLink = svc.windowRef.nyxih.servicesLink;
-  svc.windowRef.nyxih.servicesLink = async (payload) => {
-    calls.push(['link', payload]);
-    const message = 'No character found in Client.txt. Log in to the game once so Nyxih can read your character, then try again.';
-    return { ok: false, error: { code: 'character_required', field: 'poeCharacter', message }, message };
-  };
-  await svc.submitIdentity();
-  assert.equal(svc.state.linked, false);
-  assert.equal(svc.state.modal.type, 'identity');
-  assert.match(svc.state.identity.error, /No character found in Client\.txt/);
-  assert.equal(svc.state.identity.fields.poeCharacter, '');
-  assert.equal(svc.state.identity.fields.level, '');
-  html = svc.renderIdentityModal();
-  assert.match(html, /data-identity-missing/);
-  assert.match(html, /data-action="identity-submit"[^>]*disabled/);
-  assert.match(html, /No character found in Client\.txt/);
-  svc.windowRef.nyxih.servicesLink = goodLink;
-
-  // Refresh restores the auto fields; link succeeds with the auto values.
-  profileReadable = true;
-  await svc.refreshIdentityFromClient();
-  assert.equal(svc.state.identity.error, '');
-  assert.equal(svc.state.identity.fields.poeCharacter, 'MeChar');
-  assert.equal(svc.state.identity.fields.level, '92');
-  svc.state.identity.fields.displayName = 'MeChar';
-  await svc.submitIdentity();
-  const linkCalls = calls.filter(([name]) => name === 'link');
-  assert.equal(linkCalls.length, 2);
-  assert.equal(linkCalls.at(-1)[1].poeCharacter, 'MeChar');
-  assert.equal(linkCalls.at(-1)[1].level, 92);
-  assert.equal(svc.state.linked, true);
-  assert.equal(svc.state.modal, null);
-
-  // Linked update: status/profile events auto-refresh the read-only fields while
-  // the modal is open, preserving a display name the user is typing.
-  svc.applyStatusPayload(linkedStatus());
-  svc.openIdentityModal();
-  svc.state.identity.fields.displayName = 'TypingName';
-  svc.handleStatusEvent(linkedWithAuto('NewChar', 93));
-  assert.equal(svc.state.identity.fields.poeCharacter, 'NewChar');
-  assert.equal(svc.state.identity.fields.level, '93');
-  assert.equal(svc.state.identity.fields.displayName, 'TypingName');
-  html = svc.renderIdentityModal();
-  assert.match(html, /id="identity-poeCharacter"[^>]*value="NewChar"/);
-  assert.match(html, /id="identity-level"[^>]*value="93"/);
-  assert.match(html, /id="identity-displayName"[^>]*value="TypingName"/);
-
-  // Level disappears → Level missing, Save blocked, Unlink/Delete/Close usable.
-  svc.handleStatusEvent(linkedWithAuto('NewChar', null));
-  assert.equal(svc.state.identity.fields.poeCharacter, 'NewChar');
-  assert.equal(svc.state.identity.fields.level, '');
-  html = svc.renderIdentityModal();
-  assert.match(html, /Level is not available from Client\.txt yet/);
-  assert.match(html, /data-identity-missing="level"/);
-  assert.match(html, /data-action="identity-submit"[^>]*disabled/);
-  assert.doesNotMatch(html, /data-action="identity-unlink"[^>]*disabled/);
-  assert.doesNotMatch(html, /data-action="identity-delete"[^>]*disabled/);
-  assert.doesNotMatch(html, /data-action="identity-confirm-cancel"[^>]*disabled/);
-  assert.doesNotMatch(html, /data-action="close-modal"[^>]*disabled/);
-  const updatesBefore = calls.filter(([name]) => name === 'update').length;
-  await svc.submitIdentity();
-  assert.equal(calls.filter(([name]) => name === 'update').length, updatesBefore, 'save is blocked while Level is missing');
-  assert.equal(svc.state.modal.type, 'identity');
-  const unlinkBtn = { dataset: { action: 'identity-unlink' } };
-  await svc.handleClick({ target: { closest: (selector) => (selector === '[data-action]' ? unlinkBtn : null) } });
-  assert.equal(svc.state.identity.confirm, 'unlink');
-  assert.match(svc.renderIdentityModal(), /Confirm unlink/);
-  svc.state.identity.confirm = '';
-
-  // Level returns → Save re-enabled, auto values updated, typed name kept.
-  svc.handleStatusEvent(linkedWithAuto('NewChar', 94));
-  assert.equal(svc.state.identity.fields.level, '94');
-  assert.equal(svc.state.identity.fields.displayName, 'TypingName');
-  html = svc.renderIdentityModal();
-  assert.doesNotMatch(html, /data-identity-missing/);
-  assert.doesNotMatch(html, /data-action="identity-submit"[^>]*disabled/);
-  await svc.submitIdentity();
-  assert.deepEqual(plain(calls.at(-1)), ['update', {
-    displayName: 'TypingName',
-    poeCharacter: 'NewChar',
-    contactDiscord: 'me#1234',
-    contactIgn: 'MeChar',
-    region: 'EU',
-    showLevel: true,
-    level: 94
-  }]);
-  assert.equal(svc.state.notice.text, 'Identity updated.');
-
-  // Update fallback: profile has no character, but the linked identity does.
-  svc.applyStatusPayload(linkedWithAuto(null, 92));
-  svc.openIdentityModal();
-  assert.equal(svc.state.identity.fields.poeCharacter, 'MeChar');
-  assert.equal(svc.state.identity.fields.level, '92');
-  assert.doesNotMatch(svc.renderIdentityModal(), /data-identity-missing/);
-
-  // An unusable Client.txt character on update falls back to the linked identity.
-  svc.applyStatusPayload(linkedStatus({
-    profile: autoProfile({ character: '<bad char>', level: 92 }),
-    presence: { mode: 'available', inGame: true, afk: false, accepting: true, character: '<bad char>', className: 'Stormweaver', level: 92, game: 'poe2', league: 'Conquerors of Wraeclast', fresh: true }
-  }));
-  svc.openIdentityModal();
-  assert.equal(svc.state.identity.fields.poeCharacter, 'MeChar');
-  assert.equal(svc.state.identity.fields.level, '92');
-  assert.doesNotMatch(svc.renderIdentityModal(), /data-identity-missing/);
-
-  // Refresh falls back to servicesStatus() when servicesRefreshProfile is absent.
-  delete svc.windowRef.nyxih.servicesRefreshProfile;
-  svc.windowRef.nyxih.servicesStatus = async () => linkedWithAuto('FallbackChar', 95);
-  await svc.refreshIdentityFromClient();
-  assert.equal(svc.state.identity.fields.poeCharacter, 'FallbackChar');
-  assert.equal(svc.state.identity.fields.level, '95');
-  assert.doesNotMatch(svc.renderIdentityModal(), /data-identity-missing/);
 });
 
 /* ---------- posting ---------- */
@@ -2574,7 +2209,7 @@ test('Services main, IPC, preload, tray and overlay wiring are present', () => {
   assert.match(windowSrc, /incoming-request\.html/);
 
   const ipc = read('src/main/ipc.js');
-  for (const channel of ['nyxih:services:open', 'nyxih:services:close', 'nyxih:services:meta', 'nyxih:services:copy', 'nyxih:services:status', 'nyxih:services:board', 'nyxih:services:requests', 'nyxih:services:link', 'nyxih:services:request-action', 'nyxih:services:refresh-profile', 'nyxih:incoming-request:open', 'nyxih:incoming-request:action', 'nyxih:incoming-request:state']) {
+  for (const channel of ['nyxih:services:open', 'nyxih:services:close', 'nyxih:services:meta', 'nyxih:services:copy', 'nyxih:services:status', 'nyxih:services:board', 'nyxih:services:requests', 'nyxih:services:link', 'nyxih:services:request-action', 'nyxih:incoming-request:open', 'nyxih:incoming-request:action', 'nyxih:incoming-request:state']) {
     assert.match(ipc, new RegExp(channel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), `${channel} IPC handler should exist`);
   }
 
@@ -2598,7 +2233,6 @@ test('Services main, IPC, preload, tray and overlay wiring are present', () => {
     'servicesRequestAction',
     'servicesReviews',
     'servicesReport',
-    'servicesRefreshProfile',
     'onServicesStatus',
     'onServicesRequestsChanged',
     'onServicesListingsChanged',
@@ -2613,7 +2247,6 @@ test('Services main, IPC, preload, tray and overlay wiring are present', () => {
   ]) {
     assert.match(preload, new RegExp(`${method}:`), `preload should expose ${method}`);
   }
-  assert.match(preload, /releaseWindowInputFocus:/, 'preload exposes the keyboard focus release hook used by hotkey capture');
 
   const tray = read('src/main/tray.js');
   assert.match(tray, /label: 'Services'/);

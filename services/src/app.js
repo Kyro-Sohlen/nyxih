@@ -38,7 +38,7 @@ import {
   whisperText
 } from './domain.js';
 
-const SERVICE_VERSION = '0.1.2';
+const SERVICE_VERSION = '0.1.1';
 const MAX_ACTIVE_LISTINGS = 5;
 const MAX_BODY_BYTES = 32 * 1024;
 const TOKEN_RE = /^nxs_[a-f0-9]{64}$/;
@@ -557,15 +557,15 @@ export function createApp(env = {}, options = {}) {
     await hitRateLimit(`link:${ipHash}`, 30, 3600);
     const body = await readJson(request);
     const poeAccount = cleanAccount(body.poeAccount, { field: 'poeAccount' }) || null;
-    // The in-game character is the one identity field every client can supply
-    // from Client.txt; it is required. A display name is optional — omitted or
-    // blank falls back to the character. Old clients that send both still work.
-    const poeCharacter = cleanCharacter(body.poeCharacter, {
-      field: 'poeCharacter',
+    const poeCharacter = cleanCharacter(body.poeCharacter, { field: 'poeCharacter' }) || null;
+    const fallbackName =
+      poeCharacter ||
+      (poeAccount ? poeAccount.replace(/#.*$/, '') : '') ||
+      'Nyxih seller';
+    const displayName = cleanCharacter(body.displayName || fallbackName, {
+      field: 'displayName',
       required: true
     });
-    const displayName =
-      cleanCharacter(body.displayName, { field: 'displayName' }) || poeCharacter;
     const contactDiscord = cleanContact(body.contactDiscord, { field: 'contactDiscord' });
     const contactIgn = cleanContact(body.contactIgn, { field: 'contactIgn', max: 32 });
     const region = cleanRegion(body.region, { fallback: null });
@@ -635,8 +635,6 @@ export function createApp(env = {}, options = {}) {
       const updates = [];
       const values = [];
       if ('displayName' in body) {
-        // A supplied display name must stay non-empty; the bridge sends the
-        // character as its fallback when the user clears the display name.
         updates.push('display_name = ?');
         values.push(cleanCharacter(body.displayName, { field: 'displayName', required: true }));
       }
