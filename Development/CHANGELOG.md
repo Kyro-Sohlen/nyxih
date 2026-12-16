@@ -1,5 +1,69 @@
 # Changelog
 
+## 0.106.2 - 2026-12-16 - PoE2 corrupted unique rolls (Vaal above/below range)
+
+### Report
+
+- Vaal-corrupted **Enfolding Dawn** (`110(50-100)%`, `+119(100) to Spirit`,
+  `+19(10-20)% all res`) showed **100/100** for the Armour/ES row and **18/20**
+  for all res in Price Check; the **+119(100) Spirit** row had no editable
+  amount, so the user could not search by Spirit.
+- PoE2 corruption can reroll unique values above/below the printed normal range
+  (including fixed rolls such as `+100` Spirit → `+119`).
+
+### Root causes
+
+1. `augmentUniqueBounds()` ran after the live fetch and rewrote corrupted
+   filters using the uncorrupted listings' stat bands: `110 → 100` (clamped),
+   `19 → 18`, max `100/20`.
+2. When the exact corrupted combination returned 0, the unique fallback ladder
+   sent presence-only specs and `usedMins` overwrote the displayed minimum with
+   `null`. `+119(100)` has no normal range, so the Spirit row lost its value and
+   rendered with no numeric inputs.
+3. The initial query was actually correct (110/119/19), but the post-fetch
+   presentation broke it — the user saw clamped/hidden values.
+
+### Fixes
+
+- Corrupted PoE2 unique groups keep `normalBounds` for display only and a
+  `corrupted` flag; query `bounds` stay null and the minimum is the printed
+  corrupted roll with no max.
+- `applyAppliedFilterValues(filters, appliedSpecs)` extracted: finite applied
+  minima still win; a presence-only fallback has no minimum and therefore keeps
+  the item's (corrupted) value in the editable box instead of blanking it.
+- `augmentUniqueBounds()` skips filters marked `corrupted`; post-fetch
+  unique/property range augmentation is skipped for corrupted uniques. Normal
+  listing bands can never clamp corrupted rolls.
+- Renderer:
+  - keeps editable minima for corrupted rows, including fixed-value
+    `+119(100)` Spirit;
+  - highlights an out-of-band minimum with the tooltip "Corrupted roll outside
+    the normal range — the search still uses this value" (the normal band is
+    kept for context only; the `!` high-roll marker is separate);
+  - `stats relaxed` tooltip and a visible `.corrupted-roll-hint` explain a
+    widened fallback and that the values stay editable;
+  - presence rows (`roll 0`) still render without numeric inputs.
+- Added live fixture `test/fixtures/price-result-corrupted-unique.json`
+  (`total: 1`, exact query, 110/119/19) and startup-smoke check
+  `priceCorruptedOk` + capture `Documentation/media/price-corrupted-unique.png`.
+- `test/corrupted-unique-rolls.test.mjs` (4): preview/query keeps 110/119/19;
+  presence fallback preserves values; post-fetch bounds do not clamp corrupted
+  rows; renderer emits the editable rows + hint and never 100/18.
+- Docs: `docs/CORRUPTED-UNIQUE-ROLLS.md`; README/FEATURES linked.
+
+### Verification
+
+- 361/361 automated checks; 115 overlay audit checks; dev startup smoke
+  `SMOKE_OK` with `priceCorruptedOk` true (editable 110/119/19), post-smoke
+  profile `poe2` / auto `true`.
+- Live probes (temporary budget), corrupted Enfolding Dawn: base 1,140;
+  Spirit ≥ 119 → 27; Armour/ES ≥ 101 → 9, ≥ 105 → 4, ≥ 109 → 0; full
+  110/119/19+presence → 0 at probe time; exact check after fix found the user's
+  matching listing (1). Official trade supports filtering the corrupted fixed
+  Spirit roll ≥ 119.
+- Installed 0.106.2 update/smoke verification recorded below after the release
+  build.
+
 ## 0.106.1 - 2026-12-16 - PoE2 trade profile, Trade Search game following, uncut gems
 
 ### Report

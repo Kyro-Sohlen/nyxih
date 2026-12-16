@@ -1,0 +1,706 @@
+{
+  "ok": true,
+  "item": {
+    "raw": "Item Class: Body Armours\nRarity: Unique\nEnfolding Dawn\nPilgrim Vestments\n--------\nArmour: 52 (augmented)\nEnergy Shield: 34 (augmented)\n--------\nSockets: S S \n--------\nItem Level: 8\n--------\n{ Unique Modifier — Armour, Energy Shield }\n110(50-100)% increased Armour and Energy Shield\n{ Unique Modifier }\n+119(100) to Spirit\n{ Unique Modifier — Elemental, Fire, Cold, Lightning, Resistance }\n+19(10-20)% to all Elemental Resistances\n{ Unique Modifier — Mana }\nGain no inherent bonus from Intelligence — Unscalable Value\n--------\nThe gleam of the night and howling teeth alike could not abate the rising of the sun.\n--------\nCorrupted",
+    "itemClass": "Body Armours",
+    "rarity": "unique",
+    "name": "Enfolding Dawn",
+    "baseType": "Pilgrim Vestments",
+    "typeLine": "Pilgrim Vestments",
+    "itemLevel": 8,
+    "quality": null,
+    "corrupted": true,
+    "mirrored": false,
+    "sockets": [
+      "S",
+      "S"
+    ],
+    "socketGroups": [
+      [
+        "S"
+      ],
+      [
+        "S"
+      ]
+    ],
+    "links": 1,
+    "mods": [
+      {
+        "text": "110% increased Armour and Energy Shield",
+        "display": "110(50-100)% increased Armour and Energy Shield",
+        "condition": null,
+        "type": "explicit",
+        "values": [
+          110
+        ],
+        "bounds": {
+          "min": 50,
+          "max": 100
+        },
+        "unscalable": false,
+        "tier": null,
+        "affix": null,
+        "affixType": null,
+        "affixId": 0,
+        "label": "unique",
+        "layoutSupported": true,
+        "parts": [
+          {
+            "min": 50,
+            "max": 100,
+            "value": 110
+          }
+        ],
+        "statId": "explicit.stat_3321629045",
+        "matrix": {
+          "domain": "explicit_prefix",
+          "origin": "ModItem",
+          "confidence": "exact",
+          "multiRoll": false,
+          "tradeStatId": "explicit.stat_3321629045",
+          "rune": null
+        },
+        "domains": [
+          "explicit_prefix",
+          "ModItem"
+        ],
+        "unique": {
+          "choice": false,
+          "alwaysFixed": false,
+          "variable": true,
+          "appearsInAll": true,
+          "variantCount": 1
+        }
+      },
+      {
+        "text": "+119 to Spirit",
+        "display": "+119(100) to Spirit",
+        "condition": null,
+        "type": "explicit",
+        "values": [
+          119
+        ],
+        "bounds": {
+          "min": 100,
+          "max": 100
+        },
+        "unscalable": false,
+        "tier": null,
+        "affix": null,
+        "affixType": null,
+        "affixId": 1,
+        "label": "unique",
+        "layoutSupported": true,
+        "parts": [
+          {
+            "min": 100,
+            "max": 100,
+            "value": 119
+          }
+        ],
+        "statId": "explicit.stat_3981240776",
+        "matrix": {
+          "domain": "explicit_prefix",
+          "origin": "ModItem",
+          "confidence": "exact",
+          "multiRoll": false,
+          "tradeStatId": "explicit.stat_3981240776",
+          "rune": null
+        },
+        "domains": [
+          "explicit_prefix",
+          "ModItem"
+        ],
+        "unique": {
+          "choice": false,
+          "alwaysFixed": true,
+          "variable": false,
+          "appearsInAll": true,
+          "variantCount": 1
+        }
+      },
+      {
+        "text": "+19% to all Elemental Resistances",
+        "display": "+19(10-20)% to all Elemental Resistances",
+        "condition": null,
+        "type": "explicit",
+        "values": [
+          19
+        ],
+        "bounds": {
+          "min": 10,
+          "max": 20
+        },
+        "unscalable": false,
+        "tier": null,
+        "affix": null,
+        "affixType": null,
+        "affixId": 2,
+        "label": "unique",
+        "layoutSupported": true,
+        "parts": [
+          {
+            "min": 10,
+            "max": 20,
+            "value": 19
+          }
+        ],
+        "statId": "explicit.stat_2901986750",
+        "matrix": {
+          "domain": "explicit_suffix",
+          "origin": "ModItem",
+          "confidence": "exact",
+          "multiRoll": false,
+          "tradeStatId": "explicit.stat_2901986750",
+          "rune": null
+        },
+        "domains": [
+          "explicit_suffix",
+          "ModItem"
+        ],
+        "unique": {
+          "choice": false,
+          "alwaysFixed": false,
+          "variable": true,
+          "appearsInAll": true,
+          "variantCount": 1
+        }
+      },
+      {
+        "text": "Gain no inherent bonus from Intelligence",
+        "display": "Gain no inherent bonus from Intelligence",
+        "condition": null,
+        "type": "explicit",
+        "values": [],
+        "bounds": {
+          "min": 1,
+          "max": 1
+        },
+        "unscalable": true,
+        "tier": null,
+        "affix": null,
+        "affixType": null,
+        "affixId": 3,
+        "label": "unique",
+        "layoutSupported": true,
+        "parts": [
+          {
+            "min": 1,
+            "max": 1
+          }
+        ],
+        "statId": "explicit.stat_4187571952",
+        "matrix": {
+          "domain": "unique_explicit",
+          "origin": "ModItemExclusive",
+          "confidence": "exact",
+          "multiRoll": false,
+          "tradeStatId": "explicit.stat_4187571952",
+          "rune": null
+        },
+        "domains": [
+          "unique_explicit",
+          "ModItemExclusive"
+        ],
+        "unique": {
+          "choice": false,
+          "alwaysFixed": true,
+          "variable": false,
+          "appearsInAll": true,
+          "variantCount": 1
+        }
+      }
+    ],
+    "influences": [],
+    "flags": [],
+    "grantedSkills": [],
+    "blueprint": null,
+    "defences": {
+      "armour": 52,
+      "energyShield": 34
+    },
+    "weapon": null,
+    "fractured": false,
+    "rawText": "Item Class: Body Armours\nRarity: Unique\nEnfolding Dawn\nPilgrim Vestments\n--------\nArmour: 52 (augmented)\nEnergy Shield: 34 (augmented)\n--------\nSockets: S S \n--------\nItem Level: 8\n--------\n{ Unique Modifier — Armour, Energy Shield }\n110(50-100)% increased Armour and Energy Shield\n{ Unique Modifier }\n+119(100) to Spirit\n{ Unique Modifier — Elemental, Fire, Cold, Lightning, Resistance }\n+19(10-20)% to all Elemental Resistances\n{ Unique Modifier — Mana }\nGain no inherent bonus from Intelligence — Unscalable Value\n--------\nThe gleam of the night and howling teeth alike could not abate the rising of the sun.\n--------\nCorrupted",
+    "game": "poe2",
+    "matrixBase": {
+      "name": "Pilgrim Vestments",
+      "class": "Body Armours"
+    },
+    "uniqueLayoutApplied": true
+  },
+  "league": "Conquerors of Wraeclast",
+  "category": null,
+  "corruptedOnly": true,
+  "filters": [
+    {
+      "id": "armour.ar",
+      "text": "Armour",
+      "display": "Armour",
+      "roll": 52,
+      "enabled": true,
+      "min": 52,
+      "max": null,
+      "bounds": null,
+      "tier": null,
+      "pseudo": false,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "property": true,
+      "footer": false,
+      "minOnly": false,
+      "step": 1,
+      "applied": true
+    },
+    {
+      "id": "armour.es",
+      "text": "Energy Shield",
+      "display": "Energy Shield",
+      "roll": 34,
+      "enabled": true,
+      "min": 34,
+      "max": null,
+      "bounds": null,
+      "tier": null,
+      "pseudo": false,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "property": true,
+      "footer": false,
+      "minOnly": false,
+      "step": 1,
+      "applied": true
+    },
+    {
+      "id": "explicit.stat_3321629045",
+      "text": "#% increased Armour and Energy Shield",
+      "display": "110(50-100)% increased Armour and Energy Shield",
+      "roll": 110,
+      "parts": [
+        {
+          "min": 50,
+          "max": 100,
+          "value": 110
+        }
+      ],
+      "tier": null,
+      "label": "unique",
+      "orIds": null,
+      "negated": false,
+      "fuzzy": false,
+      "presence": false,
+      "choice": false,
+      "alwaysFixed": false,
+      "variable": true,
+      "pseudo": false,
+      "corrupted": true,
+      "pseudoCount": 0,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "enabled": true,
+      "min": 110,
+      "max": null,
+      "exact": false,
+      "bounds": {
+        "roll": 110,
+        "min": 50,
+        "max": 100
+      },
+      "applied": true
+    },
+    {
+      "id": "explicit.stat_3981240776",
+      "text": "# to Spirit",
+      "display": "+119(100) to Spirit",
+      "roll": 119,
+      "parts": [
+        {
+          "min": 100,
+          "max": 100,
+          "value": 119
+        }
+      ],
+      "tier": null,
+      "label": "unique",
+      "orIds": null,
+      "negated": false,
+      "fuzzy": false,
+      "presence": false,
+      "choice": false,
+      "alwaysFixed": true,
+      "variable": false,
+      "pseudo": false,
+      "corrupted": true,
+      "pseudoCount": 0,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "enabled": true,
+      "min": 119,
+      "max": null,
+      "exact": false,
+      "bounds": {
+        "roll": 119,
+        "min": 100,
+        "max": 100
+      },
+      "applied": true
+    },
+    {
+      "id": "explicit.stat_2901986750",
+      "text": "#% to all Elemental Resistances",
+      "display": "+19(10-20)% to all Elemental Resistances",
+      "roll": 19,
+      "parts": [
+        {
+          "min": 10,
+          "max": 20,
+          "value": 19
+        }
+      ],
+      "tier": null,
+      "label": "unique",
+      "orIds": null,
+      "negated": false,
+      "fuzzy": false,
+      "presence": false,
+      "choice": false,
+      "alwaysFixed": false,
+      "variable": true,
+      "pseudo": false,
+      "corrupted": true,
+      "pseudoCount": 0,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "enabled": true,
+      "min": 19,
+      "max": null,
+      "exact": false,
+      "bounds": {
+        "roll": 19,
+        "min": 10,
+        "max": 20
+      },
+      "applied": true
+    },
+    {
+      "id": "explicit.stat_4187571952",
+      "text": "Gain no inherent bonus from Intelligence",
+      "display": "Gain no inherent bonus from Intelligence",
+      "roll": 0,
+      "parts": [
+        {
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "tier": null,
+      "label": "unique",
+      "orIds": null,
+      "negated": false,
+      "fuzzy": false,
+      "presence": false,
+      "choice": false,
+      "alwaysFixed": true,
+      "variable": false,
+      "pseudo": false,
+      "corrupted": true,
+      "pseudoCount": 0,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "enabled": true,
+      "min": null,
+      "max": null,
+      "exact": false,
+      "bounds": null,
+      "applied": true
+    }
+  ],
+  "unmatched": [],
+  "total": 1,
+  "url": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA5VSy26DMBD8lWjPKMK8yTm995RLFSEXTLqSMcSPpBHyv9eGClEpqIpPXu_s7OysR1CaaqPgMEI_aOwFHIDeKHL6yRnYYMq79McI-jEwnxUNBNAi10zOCWzcM_seONao976giuOIZFEZJqnDNqg8m0O1lCsWwBc2bAlulBvm-3fomhMSWhs85ywLEiVhnmcvc5ZbnE4iKYssT8NXOTcpE1LkaU7KNPqH0p7tOQBBO-_qm2h73qC47I70Llzlr9vvyC8Su92JKd0x4Vax8n7eSbWKV1dJJerHn8UagVc3g3XS3RSq3qiseynNoL3qVbGWZvoQ-o41q55jprlmfnY1OHjFG02oXLxMI49XSxwn1p8fw8R_ypwCAAA",
+  "queryBody": {
+    "query": {
+      "status": {
+        "option": "available"
+      },
+      "stats": [
+        {
+          "type": "and",
+          "filters": [
+            {
+              "id": "explicit.stat_3321629045",
+              "disabled": false,
+              "hide": false,
+              "value": {
+                "min": 110
+              }
+            },
+            {
+              "id": "explicit.stat_3981240776",
+              "disabled": false,
+              "hide": false,
+              "value": {
+                "min": 119
+              }
+            },
+            {
+              "id": "explicit.stat_2901986750",
+              "disabled": false,
+              "hide": false,
+              "value": {
+                "min": 19
+              }
+            },
+            {
+              "id": "explicit.stat_4187571952",
+              "disabled": false,
+              "hide": false
+            }
+          ]
+        }
+      ],
+      "name": "Enfolding Dawn",
+      "type": "Pilgrim Vestments",
+      "filters": {
+        "type_filters": {
+          "filters": {
+            "rarity": {
+              "option": "unique"
+            }
+          }
+        },
+        "misc_filters": {
+          "filters": {
+            "corrupted": {
+              "option": "true"
+            },
+            "twice_corrupted": {
+              "option": "false"
+            }
+          }
+        },
+        "equipment_filters": {
+          "filters": {
+            "ar": {
+              "min": 52
+            },
+            "es": {
+              "min": 34
+            }
+          }
+        }
+      }
+    },
+    "sort": {
+      "price": "asc"
+    }
+  },
+  "uniqueStatsRelaxed": false,
+  "relaxedFilters": [],
+  "appliedCount": 6,
+  "priceSummary": null,
+  "listingOrder": "official",
+  "listings": [
+    {
+      "id": "d5914755aa65510db274537412b477ca9af6db9f586da8e2f4eafae51f73c538",
+      "price": {
+        "amount": 5,
+        "currency": "divine",
+        "type": "~price",
+        "icon": "nyxih-icon://icons/poe2-divine.png"
+      },
+      "account": "Ichih#2082",
+      "indexed": "2026-12-16T01:28:51Z",
+      "rarity": "unique",
+      "itemClass": "",
+      "gem": false,
+      "name": "Enfolding Dawn",
+      "typeLine": "Pilgrim Vestments",
+      "baseType": "Pilgrim Vestments",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL0VuZm9sZGluZ0Rhd24iLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/161d56efb4/EnfoldingDawn.png",
+      "unidentified": false,
+      "ilvl": 8,
+      "corrupted": true,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": 2,
+      "affixes": null,
+      "mods": [
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "110% increased Armour and Energy Shield",
+          "value": 110,
+          "mine": 110,
+          "delta": 0
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "+119 to Spirit",
+          "value": 119,
+          "mine": 119,
+          "delta": 0
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "+19% to all Elemental Resistances",
+          "value": 19,
+          "mine": 19,
+          "delta": 0
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "Gain no inherent bonus from Intelligence",
+          "value": null,
+          "mine": null,
+          "delta": null
+        }
+      ],
+      "preview": {
+        "itemClass": "Body Armour",
+        "properties": [
+          {
+            "name": "Armour",
+            "values": [
+              "52"
+            ],
+            "key": "armour",
+            "value": 52
+          },
+          {
+            "name": "Energy Shield",
+            "values": [
+              "34"
+            ],
+            "key": "energy-shield",
+            "value": 34
+          }
+        ],
+        "requirements": [],
+        "tags": [],
+        "description": "",
+        "helpText": "",
+        "gem": false,
+        "gemSockets": []
+      },
+      "stats": {
+        "energyShield": 34
+      },
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "110% increased Armour and Energy Shield",
+          "key": "#% increased Armour and Energy Shield",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 50,
+                  "max": 100
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "+119 to Spirit",
+          "key": "+# to Spirit",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 100,
+                  "max": 100
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "+19% to all Elemental Resistances",
+          "key": "+#% to all Elemental Resistances",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 10,
+                  "max": 20
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Gain no inherent bonus from Intelligence",
+          "key": "Gain no inherent bonus from Intelligence",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@Kyro_NX Hi, I would like to buy your Enfolding Dawn Pilgrim Vestments listed for 5 divine in Conquerors of Wraeclast (stash tab \"selll\"; position: left 3, top 1)",
+      "hideoutToken": "",
+      "goldFee": null
+    }
+  ],
+  "icon": "nyxih-icon://base/pilgrim-vestments.png"
+}

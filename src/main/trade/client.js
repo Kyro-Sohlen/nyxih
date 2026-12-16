@@ -921,6 +921,10 @@ function augmentUniqueBounds(filters, entries, mins = {}, maxs = {}) {
   }
 
   for (const filter of filters) {
+    // Corrupted unique rolls can sit outside the normal listing ranges (and
+    // fixed-value mods like +119(100) Spirit have no range at all). Never
+    // overwrite their editable values with the uncorrupted market band.
+    if (filter.corrupted) continue;
     const range = ranges.get(filter.id);
     if (!range || !(range.max > range.min)) continue;
     // The listing's stat version can differ from the item (legacy/modified
@@ -2235,6 +2239,42 @@ function filterRelaxationInfo(
           }))
       : []
   };
+}
+
+/**
+ * Reflect the specs that actually ran back onto the visible filter rows.
+ *
+ * A presence-only unique fallback has no minimum for a numbered row. In that
+ * case keep the item's own (possibly corrupted) value in the editable box
+ * instead of blanking it, so the user can edit, e.g., +119(100) Spirit and
+ * press Search again. Corrupted unique rolls must never be clamped.
+ */
+function applyAppliedFilterValues(filters, appliedSpecs) {
+  const list = Array.isArray(filters) ? filters : [];
+  const specs = Array.isArray(appliedSpecs) ? appliedSpecs : [];
+  const appliedIds = new Set(specs.map((spec) => spec.id));
+  const usedMins = new Map(
+    specs.filter((spec) => Number.isFinite(spec.min)).map((spec) => [spec.id, spec.min])
+  );
+  for (const filter of list) {
+    filter.applied = appliedIds.has(filter.id);
+    if (usedMins.has(filter.id)) filter.min = usedMins.get(filter.id);
+    // Trade filters for affixes and defences are whole numbers. Averaging a
+    // two-placeholder stat produced values like 5.5, which the trade site does
+    // not use. Weapon speed/DPS keep their legitimate decimals.
+    if (!/^weapon\./.test(filter.id)) {
+      if (Number.isFinite(filter.min)) filter.min = Math.floor(filter.min);
+      if (Number.isFinite(filter.max)) filter.max = Math.floor(filter.max);
+      if (filter.bounds) {
+        filter.bounds = {
+          roll: Number.isFinite(filter.bounds.roll) ? Math.floor(filter.bounds.roll) : filter.bounds.roll,
+          min: Math.floor(filter.bounds.min),
+          max: Math.floor(filter.bounds.max)
+        };
+      }
+    }
+  }
+  return list;
 }
 
 /* ---------------- search ---------------- */
@@ -4053,6 +4093,10 @@ async function priceCheck({
   grouped.sort((a, b) => groupRank(a) - groupRank(b));
   if (game === 'poe2' && item.rarity === 'unique' && item.corrupted) {
     for (const group of grouped) {
+      // Keep the normal printed band for display only ("!" outside range); the
+      // query must never clamp a corrupted roll (e.g. 110 on a 50-100 mod) back
+      // into the normal band.
+      group.normalBounds = group.bounds ? { ...group.bounds } : null;
       group.corrupted = true;
       group.bounds = null;
     }
@@ -4402,6 +4446,8 @@ async function priceCheck({
       // still controls the search.
       const bounds = group.bounds
         ? { roll, min: group.bounds.min, max: group.bounds.max }
+        : group.corrupted && group.normalBounds && roll !== 0
+          ? { roll, min: group.normalBounds.min, max: group.normalBounds.max }
         : fromOcr && Number.isFinite(roll) && roll !== 0
           ? {
               roll,
@@ -4425,6 +4471,7 @@ async function priceCheck({
         alwaysFixed: Boolean(group.alwaysFixed),
         variable: Boolean(group.variable),
         pseudo: group.pseudo,
+        corrupted: Boolean(group.corrupted),
         pseudoCount: group.pseudo ? group.mods.length : 0,
         implicit: group.heist ? false : group.mods.every((mod) => mod.type === 'implicit'),
         fractured: group.heist
@@ -4838,7 +4885,6 @@ async function priceCheck({
   const offlineFallback = false;
   // Show the minima that were actually sent (fallbacks may have relaxed rolls
   // to the affix band or dropped a row).
-  const usedMins = new Map(appliedSpecs.map((spec) => [spec.id, spec.min]));
   if (attempt.enchantRelaxed) enchantRelaxed = true;
   const chosen = { search, ...attempt };
 
@@ -4862,29 +4908,10 @@ async function priceCheck({
   const url = tradeUrl(league, search.id, game);
 
   // Only the filters that actually ran stay ticked, and explicit values win.
-  // The first unique OCR pass deliberately searches name/base only; keep those
-  // rows ticked so the player can apply the discovered ranges on the next Search.
-  // Keep the user's ticks exactly as requested. A widened search may apply only
-  // some rows; mark those applied=false and explain them instead of unchecking.
-  for (const filter of filters) {
-    filter.applied = appliedIds.has(filter.id);
-    if (usedMins.has(filter.id)) filter.min = usedMins.get(filter.id);
-
-    // Trade filters for affixes and defences are whole numbers. Averaging a
-    // two-placeholder stat produced values like 5.5, which the trade site does
-    // not use. Weapon speed/DPS keep their legitimate decimals.
-    if (!/^weapon\./.test(filter.id)) {
-      if (Number.isFinite(filter.min)) filter.min = Math.floor(filter.min);
-      if (Number.isFinite(filter.max)) filter.max = Math.floor(filter.max);
-      if (filter.bounds) {
-        filter.bounds = {
-          roll: Number.isFinite(filter.bounds.roll) ? Math.floor(filter.bounds.roll) : filter.bounds.roll,
-          min: Math.floor(filter.bounds.min),
-          max: Math.floor(filter.bounds.max)
-        };
-      }
-    }
-  }
+  // A widened search may apply only some rows; mark those applied=false and
+  // explain them instead of unchecking. Presence-only fallbacks keep the
+  // editable item values (see applyAppliedFilterValues).
+  applyAppliedFilterValues(filters, appliedSpecs);
 
   const limit = clampListingLimit(listingLimit);
   const ids = (search.result || []).slice(0, limit);
@@ -4975,8 +5002,14 @@ async function priceCheck({
 
   const presentation = listingPresentation(listings, item);
   if (String(item.rarity || '').toLowerCase() === 'unique') {
-    augmentUniqueBounds(filters, fetched.entries, mins, maxs);
-    augmentUniquePropertyBounds(filters, fetched.entries, mins, maxs, Number(item.quality) || 0, item);
+    // Corrupted unique rolls (PoE2 Vaal) can exceed the printed normal ranges,
+    // including fixed values such as +100 Spirit becoming +119. Do not trade
+    // the user's editable corrupted values for the uncorrupted market ranges.
+    const corruptedUnique = filters.some((filter) => filter.corrupted);
+    if (!corruptedUnique) {
+      augmentUniqueBounds(filters, fetched.entries, mins, maxs);
+      augmentUniquePropertyBounds(filters, fetched.entries, mins, maxs, Number(item.quality) || 0, item);
+    }
   }
   const icon = await resolveResultIcon(item, presentation, { league, cacheDir, game });
   return {
@@ -5077,6 +5110,8 @@ module.exports = {
   twiceCorruptedQueryFlag,
   twiceCorruptedForSpecs,
   filterRelaxationInfo,
+  applyAppliedFilterValues,
+  augmentUniqueBounds,
   probeScopes,
   LISTING_DEFAULT,
   LISTING_MAX,

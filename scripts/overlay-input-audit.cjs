@@ -726,7 +726,7 @@ check(
     read('src/main/trade/client.js').includes('!exactSelection &&') &&
     read('src/main/trade/client.js').includes('relaxedFilters') &&
     read('src/main/trade/client.js').includes('baseSpecs') &&
-    read('src/main/trade/client.js').includes('const usedMins = new Map(appliedSpecs') &&
+    read('src/main/trade/client.js').includes('function applyAppliedFilterValues') &&
     read('src/main/trade/client.js').includes('uniqueFallbackCandidates') &&
     read('src/main/trade/client.js').includes('twiceCorruptedForSpecs') &&
     read('src/main/trade/client.js').includes('searchOptionsForSpecs') &&
@@ -1748,6 +1748,48 @@ check(
     );
   })(),
   'PoE2 uncut gems must price on the currency path under PoE2, and a PoE1-profile check must explain the game mismatch rather than claiming no market exists'
+);
+check(
+  'Corrupted PoE2 unique rolls (Vaal above/below normal ranges, fixed values like +119(100) Spirit) stay editable and are never clamped back',
+  (() => {
+    const client = read('src/main/trade/client.js');
+    const price = read('src/renderer/js/views/price.js');
+    const css = read('src/renderer/styles/views.css');
+    const main = read('src/main/main.js');
+    const ipc = read('src/main/ipc.js');
+    const tests = read('test/corrupted-unique-rolls.test.mjs');
+    const fixture = JSON.parse(read('test/fixtures/price-result-corrupted-unique.json'));
+    const byId = Object.fromEntries((fixture.filters || []).map((filter) => [filter.id, filter]));
+    return (
+      client.includes('group.normalBounds = group.bounds ? { ...group.bounds } : null') &&
+      client.includes('corrupted: Boolean(group.corrupted)') &&
+      client.includes('if (filter.corrupted) continue;') &&
+      client.includes('function applyAppliedFilterValues') &&
+      client.includes('function augmentUniqueBounds') &&
+      client.includes('if (!corruptedUnique)') &&
+      price.includes('corrupted-roll-hint') &&
+      price.includes('Corrupted roll outside the normal range') &&
+      price.includes('Corrupted unique rolls (including fixed values like +119(100) Spirit)') &&
+      css.includes('.corrupted-roll-hint') &&
+      main.includes('priceCorruptedOk') &&
+      main.includes('SMOKE_FIXTURE=price-result-corrupted-unique.json') &&
+      main.includes('SMOKE_CORRUPTED') &&
+      ipc.includes('price-result-corrupted-unique.json') &&
+      tests.includes('corrupted unique preview keeps Vaal rolls') &&
+      tests.includes('presence-only unique fallback keeps the item values') &&
+      tests.includes('post-fetch unique bounds never clamp corrupted rows') &&
+      tests.includes('renderer shows editable 110/119/19 minimums') &&
+      fixture.ok === true &&
+      byId['explicit.stat_3321629045']?.min === 110 &&
+      byId['explicit.stat_3981240776']?.min === 119 &&
+      byId['explicit.stat_2901986750']?.min === 19 &&
+      byId['explicit.stat_3981240776']?.max === null &&
+      byId['explicit.stat_3981240776']?.corrupted === true &&
+      read('docs/CORRUPTED-UNIQUE-ROLLS.md').includes('+119(100) to Spirit') &&
+      read('docs/FEATURES.md').includes('CORRUPTED-UNIQUE-ROLLS.md')
+    );
+  })(),
+  'Corrupted unique fixed and ranged rolls must stay editable and outside-band (110/119/19), the fallback must not blank them, and post-fetch ranges must not clamp them'
 );
 
 for (const entry of checks) {

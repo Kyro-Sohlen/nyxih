@@ -4343,6 +4343,7 @@ async function runSmoke() {
   let priceInfoOk = false;
   let priceEnhancementOk = false;
   let priceTabletOk = false;
+  let priceCorruptedOk = false;
   let lensHitTestOk = false;
   let lensStaleFocusClickOk = false;
   let livePopupExpandOk = false;
@@ -5161,6 +5162,87 @@ async function runSmoke() {
       console.log('SMOKE_TABLET ' + JSON.stringify(tabletState, null, 2));
     }
     await capture(priceWin, 'price-delirium-tablet');
+    closePrice();
+    await wait(250);
+
+    // PoE2 corrupted unique: Vaal rolls can exceed the printed normal ranges
+    // (110 on 50-100, fixed +100 Spirit becoming +119). They must stay as
+    // editable minimums, never clamped back to 100/18 or hidden.
+    await openPriceCheck({
+      itemText: [
+        'Item Class: Body Armours',
+        'Rarity: Unique',
+        'Enfolding Dawn',
+        'Pilgrim Vestments',
+        '--------',
+        'Armour: 52 (augmented)',
+        'Energy Shield: 34 (augmented)',
+        '--------',
+        'Sockets: S S ',
+        '--------',
+        'Item Level: 8',
+        '--------',
+        '{ Unique Modifier — Armour, Energy Shield }',
+        '110(50-100)% increased Armour and Energy Shield',
+        '{ Unique Modifier }',
+        '+119(100) to Spirit',
+        '{ Unique Modifier — Elemental, Fire, Cold, Lightning, Resistance }',
+        '+19(10-20)% to all Elemental Resistances',
+        '{ Unique Modifier — Mana }',
+        'Gain no inherent bonus from Intelligence — Unscalable Value',
+        '--------',
+        'Corrupted',
+        'SMOKE_FIXTURE=price-result-corrupted-unique.json'
+      ].join('\n')
+    });
+    await wait(1400);
+    const corruptedState = await priceWin.webContents.executeJavaScript(`(() => {
+      const rows = [...document.querySelectorAll('.stat-row')].map((row) => {
+        const minInput = row.querySelector('[data-min]');
+        const maxInput = row.querySelector('[data-max]');
+        return {
+          text: row.querySelector('.stat-text')?.textContent?.trim() || '',
+          min: minInput ? minInput.value : null,
+          max: maxInput ? maxInput.value : null,
+          disabled: minInput ? minInput.disabled : null,
+          title: minInput?.title || ''
+        };
+      });
+      return {
+        rows,
+        listingCards: document.querySelectorAll('.listing, [data-listing-toggle]').length,
+        relaxed: document.body.innerText.includes('stats relaxed'),
+        hint: Boolean(document.querySelector('.corrupted-roll-hint'))
+      };
+    })()`);
+    const corruptArmour = corruptedState.rows.find(
+      (row) => row.text === '110(50-100)% increased Armour and Energy Shield'
+    );
+    const corruptSpirit = corruptedState.rows.find((row) => row.text === '+119(100) to Spirit');
+    const corruptRes = corruptedState.rows.find(
+      (row) => row.text === '+19(10-20)% to all Elemental Resistances'
+    );
+    priceCorruptedOk = Boolean(
+      corruptArmour &&
+        corruptArmour.min === '110' &&
+        corruptArmour.max === '' &&
+        corruptArmour.disabled === false &&
+        corruptSpirit &&
+        corruptSpirit.min === '119' &&
+        corruptSpirit.max === '' &&
+        corruptSpirit.disabled === false &&
+        corruptSpirit.title.includes('Corrupted roll outside the normal range') &&
+        corruptRes &&
+        corruptRes.min === '19' &&
+        corruptRes.max === '' &&
+        corruptRes.disabled === false &&
+        corruptedState.listingCards >= 1 &&
+        !corruptedState.relaxed
+    );
+    if (!priceCorruptedOk) {
+      console.log('SMOKE_CORRUPTED ' + JSON.stringify(corruptedState, null, 2));
+    }
+    await capture(priceWin, 'price-corrupted-unique');
     closePrice();
     await wait(250);
 
@@ -6520,6 +6602,7 @@ async function runSmoke() {
       priceInfoOk,
       priceEnhancementOk,
       priceTabletOk,
+      priceCorruptedOk,
       lensHitTestOk,
       lensStaleFocusClickOk,
       livePopupExpandOk,
@@ -6622,6 +6705,7 @@ async function runSmoke() {
     if (!priceInfoOk) throw new Error('Bulk item details dropdown did not show wiki description/drop info and source link');
     if (!priceEnhancementOk) throw new Error('Twisted Amulet Enhancement allocations were not filterable/ticked with a relaxed-pair fallback');
     if (!priceTabletOk) throw new Error('Delirium Tablet did not pin its base and expose the Uses remaining filter');
+    if (!priceCorruptedOk) throw new Error('Corrupted unique Vaal rolls were clamped or the +119(100) Spirit row was not editable');
     if (!lensHitTestOk) throw new Error('N lens WindowFromPoint did not resolve to the lens');
     if (!lensStaleFocusClickOk) throw new Error('N lens ignored a real click while the focus poll was stale');
     if (!livePopupExpandOk) throw new Error('Live Search minipanel did not expand into a scrollable hit list');

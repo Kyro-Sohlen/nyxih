@@ -2301,6 +2301,12 @@
   color: var(--brass-bright);
   font-size: 11.5px;
 }
+.corrupted-roll-hint {
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+  margin: 10px 0 0;
+}
 
 .manual-error {
   margin: 10px 0 0;

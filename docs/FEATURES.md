@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.106.1 (2026-12-16)
+**Status:** current as of 0.106.2 (2026-12-16)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -154,6 +154,17 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   as `-1 Prefix Modifier allowed` keep their sign; when a two-allocation pair
   has no listings the check falls back to one allocation and shows an
   **allocation relaxed** chip. See [ENHANCEMENT-FILTERS.md](ENHANCEMENT-FILTERS.md).
+- **Corrupted unique rolls (0.106.2):**
+  - PoE2 Vaal rerolls on uniques can push values outside the printed ranges,
+    including fixed-value mods such as `+100` Spirit → `+119`. Corrupted rows
+    keep the printed `110/119/19` as **editable minimums** (no max), never
+    clamped to `100/18`; the **+119(100) Spirit** row now has a numeric input.
+  - Normal ranges stay visible for context (`!` + "Corrupted roll outside the
+    normal range"); a widened fallback keeps the values in the boxes and shows
+    a note to edit minimums / untick rows and Search again.
+  - Post-fetch listing-range adaptation and property-range adaptation are
+    skipped for corrupted uniques; presence fallback no longer blanks numeric
+    rows. See [CORRUPTED-UNIQUE-ROLLS.md](CORRUPTED-UNIQUE-ROLLS.md).
 - **PoE2 trade profile/Trade Search follow-up (0.106.1):**
   - **Trade Search follows the active game profile live** and labels its header
     (`Path of Exile 1` / `Path of Exile 2`); PoE2 uses `/api/trade2/...` and

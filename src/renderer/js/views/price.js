@@ -697,6 +697,11 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       }
       ${commerceHtml(result, ctx)}
       ${result.previewOnly ? '<p class="preview-hint">Preview only — adjust the checked filters and values, then press Search.</p>' : ''}
+      ${
+        result.uniqueStatsRelaxed && (result.filters || []).some((filter) => filter.corrupted)
+          ? '<p class="preview-hint corrupted-roll-hint">Corrupted unique rolls can sit above or below the normal ranges (including fixed values such as +119(100) Spirit). These boxes keep the item’s rolled values — edit the minimums and press Search to narrow the result, or untick rows you do not want to constrain.</p>'
+          : ''
+      }
       ${searchButton}
     </section>`;
   }
@@ -799,7 +804,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
         : `<span class="stat-range-fields ${filter.minOnly ? 'is-single' : ''}">
              <input class="stat-number ${outsideBand ? 'is-custom' : ''}" type="number" step="${filter.step || 1}" value="${value}"
                data-min="${esc(filter.id)}" placeholder="min" ${enabled ? '' : 'disabled'} ${exact ? 'readonly aria-readonly="true"' : ''}
-               title="${exact ? `Exact +level roll — search stays at ${esc(String(value))}; never lowered` : outsideBand ? 'Outside this affix tier — the search still uses this value' : 'Minimum accepted value'}" />
+               title="${exact ? `Exact +level roll — search stays at ${esc(String(value))}; never lowered` : outsideBand ? (filter.corrupted ? 'Corrupted roll outside the normal range — the search still uses this value' : 'Outside this affix tier — the search still uses this value') : 'Minimum accepted value'}" />
              ${
                filter.minOnly
                  ? ''
@@ -1007,7 +1012,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       ? `<span class="chip chip-warn" title="GGG rejects queries with this many filters; this check used ${Number.isFinite(result.appliedCount) ? result.appliedCount : result.filters.filter((filter) => filter.enabled).length} of ${result.reducedFrom}. Your ticks are unchanged.">reduced</span>`
       : '',
     result.uniqueStatsRelaxed
-      ? '<span class="chip chip-warn" title="No listing matched every unique modifier; this check widened to the closest comparable market. Your ticks are unchanged — untick stats to narrow the search.">stats relaxed</span>'
+      ? '<span class="chip chip-warn" title="No listing matched every unique modifier; this check widened to the closest comparable market. Your ticks are unchanged. Corrupted unique rolls (including fixed values like +119(100) Spirit) stay in the editable boxes — edit the minimums and press Search, or untick stats to narrow it.">stats relaxed</span>'
       : '',
     result.enchantRelaxed
       ? '<span class="chip chip-warn" title="No listing matched both Enhancement allocations; this check relaxed one allocation. Your ticks are unchanged — untick a row to narrow the search.">allocation relaxed</span>'
@@ -1042,6 +1047,11 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       }
       ${commerceHtml(result, ctx)}
       ${result.previewOnly ? '<p class="preview-hint">Preview only — adjust the checked filters and values, then press Search.</p>' : ''}
+      ${
+        result.uniqueStatsRelaxed && (result.filters || []).some((filter) => filter.corrupted)
+          ? '<p class="preview-hint corrupted-roll-hint">Corrupted unique rolls can sit above or below the normal ranges (including fixed values such as +119(100) Spirit). These boxes keep the item’s rolled values — edit the minimums and press Search to narrow the result, or untick rows you do not want to constrain.</p>'
+          : ''
+      }
       ${searchButton}
     </section>`;
 }
