@@ -4744,7 +4744,7 @@ async function runSmoke() {
   // smoke mock), proving how many checks a click actually issued.
   const priceStartCount = () => priceCheckCallCount;
 
-  // ---- community & support links (Discord + Ko-fi, 0.108.2) ----
+  // ---- community & support links (SLIM, 0.108.3) ----
   // Never launch a browser in smoke: stub main-process shell.openExternal and
   // record the exact URLs clicked through the real renderer -> preload -> IPC ->
   // https-only handler chain. Also asserts icon-only DOM, placements and that
@@ -4783,9 +4783,7 @@ async function runSmoke() {
     aboutClicks: false,
     menu: false,
     menuClicks: false,
-    sidebar: false,
-    sidebarClicks: false,
-    sidebarTamper: false,
+    services: false,
     httpsOnly: false,
     noAutoOpen: false,
     minimal: true
@@ -4826,9 +4824,9 @@ async function runSmoke() {
     const selectors = [
       `${scope}[data-open-url]`,
       `${scope}[data-action="open-url"]`,
+      `${scope}a[href^="http"]`,
       `${scope}.about-community`,
-      `${scope}.services-menu-community`,
-      `${scope}.services-side-community`
+      `${scope}.services-menu-help`
     ].join(',');
     try {
       const count = await win.webContents.executeJavaScript(
@@ -4851,74 +4849,188 @@ async function runSmoke() {
     await wait(1200);
     await capture(iconWindow, 'icon');
 
-    // Community & support links: topbar Discord + Tip buttons are icon-only,
-    // ordered before Close, and open their exact https URLs through the app.js
-    // delegated handler and the main-process https-only openExternal gate.
-    const topbarState = await companionWindow.webContents.executeJavaScript(`(() => {
-      const actions = document.querySelector('.topbar-actions');
-      const topbar = document.querySelector('.topbar');
-      const meta = document.querySelector('.topbar-meta');
-      const buttons = actions ? [...actions.querySelectorAll('[data-open-url]')] : [];
-      const desc = (button) => ({
-        id: button.id,
-        tag: button.tagName,
-        type: button.getAttribute('type') || '',
-        url: button.getAttribute('data-open-url') || '',
-        title: button.getAttribute('title') || '',
-        aria: button.getAttribute('aria-label') || '',
-        visibleText: (button.textContent || '').trim(),
-        innerText: (button.innerText || '').trim(),
-        icons: [...button.querySelectorAll('svg use')].map((use) => use.getAttribute('href') || use.getAttribute('xlink:href') || ''),
-        autofocus: button.hasAttribute('autofocus')
-      });
-      const metaRect = meta ? meta.getBoundingClientRect() : null;
-      const actionsRect = actions ? actions.getBoundingClientRect() : null;
-      return {
-        hasActions: !!actions,
-        hasClose: !!actions?.querySelector('#btn-close-companion'),
-        order: actions ? [...actions.children].map((el) => el.id || '') : [],
-        buttons: buttons.map(desc),
-        anchors: actions ? actions.querySelectorAll('a[data-open-url]').length : -1,
-        titleGap: metaRect && actionsRect ? Math.round(actionsRect.left - metaRect.right) : null,
-        topbarPaddingRight: topbar ? getComputedStyle(topbar).paddingRight : '',
-        viewportWidth: innerWidth,
-        sprites: ['i-discord', 'i-heart'].map((id) => Boolean(document.getElementById(id)))
-      };
-    })()`);
+    // SLIM community links (0.108.3): 34px topbar actions — Discord 22px icon,
+    // official Ko-fi white-tile symbol button, 1px divider + 12px gap, red-hover
+    // Close. Both icon-only, exact title/aria/URLs, no heart/Tip text button.
+    const readTopbarState = () =>
+      companionWindow.webContents.executeJavaScript(`(() => {
+        const actions = document.querySelector('.topbar-actions');
+        const topbar = document.querySelector('.topbar');
+        const meta = document.querySelector('.topbar-meta');
+        const children = actions ? [...actions.children] : [];
+        const buttons = actions ? [...actions.querySelectorAll('[data-open-url]')] : [];
+        const rect = (el) => {
+          if (!el) return null;
+          const r = el.getBoundingClientRect();
+          const round = (value) => Math.round(value * 10) / 10;
+          return { left: round(r.left), right: round(r.right), top: round(r.top), bottom: round(r.bottom), width: round(r.width), height: round(r.height), cx: round(r.left + r.width / 2), cy: round(r.top + r.height / 2) };
+        };
+        const desc = (button) => {
+          const img = button.querySelector('img');
+          const svg = button.querySelector('svg');
+          return {
+            id: button.id,
+            tag: button.tagName,
+            type: button.getAttribute('type') || '',
+            url: button.getAttribute('data-open-url') || '',
+            title: button.getAttribute('title') || '',
+            aria: button.getAttribute('aria-label') || '',
+            visibleText: (button.textContent || '').trim(),
+            innerText: (button.innerText || '').trim(),
+            hasImg: !!img,
+            imgSrc: img ? img.getAttribute('src') || '' : '',
+            imgAlt: img ? img.getAttribute('alt') : null,
+            imgComplete: img ? Boolean(img.complete && img.naturalWidth > 0) : false,
+            imgNatural: img ? { w: img.naturalWidth, h: img.naturalHeight } : null,
+            imgPointerEvents: img ? getComputedStyle(img).pointerEvents : '',
+            hasSvg: !!svg,
+            iconCount: button.querySelectorAll('svg, img').length,
+            rect: rect(button),
+            iconRect: rect(svg || img),
+            autofocus: button.hasAttribute('autofocus'),
+            inAnchor: button.closest('a') !== null
+          };
+        };
+        const close = actions?.querySelector('#btn-close-companion');
+        const divider = actions?.querySelector('.topbar-divider');
+        const kofi = actions?.querySelector('#btn-kofi');
+        const discord = actions?.querySelector('#btn-discord');
+        const dRect = rect(discord);
+        const kRect = rect(kofi);
+        const divRect = rect(divider);
+        const cRect = rect(close);
+        const actionsRect = rect(actions);
+        const metaRect = rect(meta);
+        const hitAt = (el) => {
+          const r = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          return hit ? (hit.closest('button, a')?.id || hit.id || hit.tagName) : null;
+        };
+        const overlap = (a, b) => Boolean(a && b && a.right > b.left + 0.5 && a.left < b.right - 0.5 && a.bottom > b.top + 0.5 && a.top < b.bottom - 0.5);
+        const gap = (a, b) => (a && b ? Math.round((b.left - a.right) * 10) / 10 : null);
+        return {
+          hasActions: !!actions,
+          hasClose: !!close,
+          hasDivider: !!divider,
+          order: children.map((el) => el.id || (el.classList.contains('topbar-divider') ? 'topbar-divider' : el.tagName.toLowerCase())),
+          buttons: buttons.map(desc),
+          anchors: actions ? actions.querySelectorAll('a[data-open-url]').length : -1,
+          sprites: { discord: Boolean(document.getElementById('i-discord')), heart: Boolean(document.getElementById('i-heart')) },
+          rects: { discord: dRect, kofi: kRect, divider: divRect, close: cRect, actions: actionsRect, meta: metaRect },
+          gaps: { discordToKofi: gap(dRect, kRect), kofiToDivider: gap(kRect, divRect), dividerToClose: gap(divRect, cRect), kofiToClose: gap(kRect, cRect) },
+          overlaps: { discordKofi: overlap(dRect, kRect), kofiClose: overlap(kRect, cRect), discordClose: overlap(dRect, cRect) },
+          centerHits: { kofi: kofi ? hitAt(kofi) : null, close: close ? hitAt(close) : null, discord: discord ? hitAt(discord) : null },
+          titleGap: metaRect && actionsRect ? Math.round((actionsRect.left - metaRect.right) * 10) / 10 : null,
+          topbarPaddingRight: topbar ? getComputedStyle(topbar).paddingRight : '',
+          viewportWidth: innerWidth,
+          closeInViewport: cRect ? cRect.right <= innerWidth - 4 && cRect.left >= 0 : false
+        };
+      })()`);
+    const topbarContentOk = (state) => {
+      const [discord, kofi] = state.buttons;
+      return Boolean(
+        state.hasActions &&
+          state.hasClose &&
+          state.hasDivider &&
+          state.order.join('|') === 'btn-discord|btn-kofi|topbar-divider|btn-close-companion' &&
+          state.buttons.length === 2 &&
+          discord &&
+          discord.id === 'btn-discord' &&
+          discord.tag === 'BUTTON' &&
+          discord.type === 'button' &&
+          discord.url === COMMUNITY_DISCORD_URL &&
+          discord.title === 'Join the Nyxih Discord' &&
+          discord.aria === 'Join the Nyxih Discord' &&
+          discord.visibleText === '' &&
+          discord.innerText === '' &&
+          discord.hasSvg &&
+          discord.hasImg === false &&
+          discord.iconCount === 1 &&
+          discord.inAnchor === false &&
+          discord.autofocus === false &&
+          kofi &&
+          kofi.id === 'btn-kofi' &&
+          kofi.tag === 'BUTTON' &&
+          kofi.type === 'button' &&
+          kofi.url === COMMUNITY_KOFI_URL &&
+          kofi.title === 'Tip Nyxih on Ko-fi' &&
+          kofi.aria === 'Tip Nyxih on Ko-fi' &&
+          kofi.visibleText === '' &&
+          kofi.innerText === '' &&
+          kofi.hasImg &&
+          kofi.imgSrc === './assets/kofi-symbol.png' &&
+          kofi.imgAlt === '' &&
+          kofi.imgComplete &&
+          kofi.imgNatural.w === 321 &&
+          kofi.imgNatural.h === 258 &&
+          kofi.imgPointerEvents === 'none' &&
+          kofi.hasSvg === false &&
+          kofi.iconCount === 1 &&
+          kofi.inAnchor === false &&
+          kofi.autofocus === false &&
+          state.anchors === 0 &&
+          state.sprites.discord === true &&
+          state.sprites.heart === false
+      );
+    };
+    const topbarLayoutOk = (state) => {
+      const [discord, kofi] = state.buttons;
+      const divider = state.rects.divider;
+      const sizeIs34 = (r) => Boolean(r && r.width >= 33.5 && r.width <= 34.5 && r.height >= 33.5 && r.height <= 34.5);
+      const discordIcon = discord ? discord.iconRect : null;
+      const kofiIcon = kofi ? kofi.iconRect : null;
+      const kofiButton = kofi ? kofi.rect : null;
+      const centered =
+        Boolean(kofiIcon && kofiButton && Math.abs(kofiIcon.cx - kofiButton.cx) <= 2 && Math.abs(kofiIcon.cy - kofiButton.cy) <= 2);
+      return Boolean(
+        sizeIs34(discord ? discord.rect : null) &&
+          sizeIs34(kofiButton) &&
+          sizeIs34(state.rects.close) &&
+          discordIcon &&
+          discordIcon.width >= 20 &&
+          discordIcon.width <= 24 &&
+          Math.abs(discordIcon.width - discordIcon.height) <= 1 &&
+          kofiIcon &&
+          kofiIcon.width >= 30 &&
+          kofiIcon.width <= 34 &&
+          centered &&
+          divider &&
+          Math.abs(divider.width - 1) <= 0.6 &&
+          divider.height >= 16 &&
+          divider.height <= 20 &&
+          state.gaps.discordToKofi !== null &&
+          state.gaps.discordToKofi >= 4 &&
+          state.gaps.discordToKofi <= 8 &&
+          state.gaps.kofiToDivider !== null &&
+          state.gaps.kofiToDivider >= 4 &&
+          state.gaps.kofiToDivider <= 8 &&
+          state.gaps.dividerToClose !== null &&
+          state.gaps.dividerToClose >= 3 &&
+          state.gaps.dividerToClose <= 7 &&
+          state.gaps.kofiToClose !== null &&
+          state.gaps.kofiToClose >= 10 &&
+          state.gaps.kofiToClose <= 14 &&
+          state.overlaps.discordKofi === false &&
+          state.overlaps.kofiClose === false &&
+          state.overlaps.discordClose === false &&
+          state.centerHits.discord === 'btn-discord' &&
+          state.centerHits.kofi === 'btn-kofi' &&
+          state.centerHits.close === 'btn-close-companion' &&
+          state.titleGap !== null &&
+          state.titleGap >= 4 &&
+          state.topbarPaddingRight === '140px' &&
+          state.closeInViewport === true
+      );
+    };
+    const topbar420 = await readTopbarState();
+    const topbarOk = Boolean(topbarContentOk(topbar420) && topbarLayoutOk(topbar420));
+    community.topbar = topbarContentOk(topbar420);
     const noAutoOpenAtStartup = communityOpened.length === 0;
-    const topbarOk = Boolean(
-      topbarState.hasActions &&
-        topbarState.hasClose &&
-        topbarState.order.join('|') === 'btn-discord|btn-tip|btn-close-companion' &&
-        topbarState.buttons.length === 2 &&
-        topbarState.buttons[0].id === 'btn-discord' &&
-        topbarState.buttons[0].tag === 'BUTTON' &&
-        topbarState.buttons[0].type === 'button' &&
-        topbarState.buttons[0].url === COMMUNITY_DISCORD_URL &&
-        topbarState.buttons[0].title === 'Join the Nyxih Discord' &&
-        topbarState.buttons[0].aria === 'Join the Nyxih Discord' &&
-        topbarState.buttons[0].icons.join('|') === '#i-discord' &&
-        topbarState.buttons[1].id === 'btn-tip' &&
-        topbarState.buttons[1].tag === 'BUTTON' &&
-        topbarState.buttons[1].type === 'button' &&
-        topbarState.buttons[1].url === COMMUNITY_KOFI_URL &&
-        topbarState.buttons[1].title === 'Tip Nyxih on Ko-fi' &&
-        topbarState.buttons[1].aria === 'Tip Nyxih on Ko-fi' &&
-        topbarState.buttons[1].icons.join('|') === '#i-heart' &&
-        topbarState.buttons.every((b) => b.visibleText === '' && b.innerText === '' && b.autofocus === false) &&
-        topbarState.anchors === 0 &&
-        topbarState.sprites[0] &&
-        topbarState.sprites[1] &&
-        topbarState.titleGap !== null &&
-        topbarState.titleGap >= 4 &&
-        topbarState.topbarPaddingRight === '112px'
-    );
-    community.topbar = topbarOk;
     community.noAutoOpen = noAutoOpenAtStartup;
     if (topbarOk) await capture(companionWindow, 'companion-topbar');
     const companionBoundsBeforeTopbar = companionWindow.getBounds();
     let topbarCompactOk = false;
-    let compactTopbarState = null;
+    let topbar360 = null;
     let topbarClicksOk = false;
     let topbarTamperOk = false;
     let blockedOk = false;
@@ -4927,44 +5039,20 @@ async function runSmoke() {
       if (companionBoundsBeforeTopbar.width !== 360) {
         companionWindow.setBounds({ ...companionBoundsBeforeTopbar, width: 360 });
         await wait(450);
-        compactTopbarState = await companionWindow.webContents.executeJavaScript(`(() => {
-          const actions = document.querySelector('.topbar-actions');
-          const meta = document.querySelector('.topbar-meta');
-          const topbar = document.querySelector('.topbar');
-          const metaRect = meta ? meta.getBoundingClientRect() : null;
-          const actionsRect = actions ? actions.getBoundingClientRect() : null;
-          return {
-            width: innerWidth,
-            order: actions ? [...actions.children].map((el) => el.id || '') : [],
-            buttons: actions ? actions.querySelectorAll('[data-open-url]').length : -1,
-            metaRight: metaRect ? Math.round(metaRect.right) : null,
-            actionsLeft: actionsRect ? Math.round(actionsRect.left) : null,
-            gap: metaRect && actionsRect ? Math.round(actionsRect.left - metaRect.right) : null,
-            paddingRight: topbar ? getComputedStyle(topbar).paddingRight : ''
-          };
-        })()`);
+        topbar360 = await readTopbarState();
         await capture(companionWindow, 'companion-topbar-360');
-        topbarCompactOk = Boolean(
-          compactTopbarState.width === 360 &&
-            compactTopbarState.buttons === 2 &&
-            compactTopbarState.order.join('|') === 'btn-discord|btn-tip|btn-close-companion' &&
-            compactTopbarState.gap !== null &&
-            compactTopbarState.gap >= 4 &&
-            compactTopbarState.paddingRight === '112px' &&
-            compactTopbarState.metaRight !== null &&
-            compactTopbarState.metaRight <= compactTopbarState.actionsLeft
-        );
+        topbarCompactOk = Boolean(topbarContentOk(topbar360) && topbarLayoutOk(topbar360));
         companionWindow.setBounds(companionBoundsBeforeTopbar);
         await wait(400);
       } else {
         topbarCompactOk = true;
       }
-      topbarClicksOk = await communityClick('topbar', companionWindow, ['#btn-discord', '#btn-tip'], [
+      topbarClicksOk = await communityClick('topbar', companionWindow, ['#btn-discord', '#btn-kofi'], [
         COMMUNITY_DISCORD_URL,
         COMMUNITY_KOFI_URL
       ]);
       topbarTamperOk = await tamperCommunityLink('topbar tamper', companionWindow, {
-        selector: '#btn-tip',
+        selector: '#btn-kofi',
         attribute: 'data-open-url',
         value: 'http://example.com/tampered',
         restoreTo: COMMUNITY_KOFI_URL
@@ -4991,8 +5079,11 @@ async function runSmoke() {
     if (!topbarOk || !topbarCompactOk || !topbarClicksOk || !topbarTamperOk || !blockedOk || !noAutoOpenAtStartup) {
       communityLinkFailures.push({
         label: 'topbar/https',
-        topbarState,
-        compactTopbarState,
+        topbar420,
+        topbar360,
+        contentOk: topbarContentOk(topbar420),
+        layoutOk: topbarLayoutOk(topbar420),
+        topbarCompactOk,
         topbarClicksOk,
         topbarTamperOk,
         blockedIpc,
@@ -5233,24 +5324,48 @@ async function runSmoke() {
     await click(companionWindow, '[data-view="settings"]');
     await wait(300);
     await capture(companionWindow, 'settings');
-    // Settings -> About: Community & support row with Discord, Ko-fi and Repository.
+    // Settings -> About (SLIM): official dark Ko-fi banner first, then Discord +
+    // Repository text links and the optional-tips note; no separate Ko-fi text link.
     const aboutState = await companionWindow.webContents.executeJavaScript(`(() => {
       const row = document.getElementById('about-community');
       const links = row ? [...row.querySelectorAll('[data-action="open-link"]')] : [];
+      const kofi = document.getElementById('about-kofi');
+      const banner = kofi?.querySelector('img') || null;
       if (row && typeof row.scrollIntoView === 'function') row.scrollIntoView({ block: 'center' });
+      const rect = (el) => {
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return { width: Math.round(r.width), height: Math.round(r.height) };
+      };
       return {
         exists: !!row,
+        inSettings: !!row?.closest('#view-settings'),
         title: row?.querySelector('.about-community-title')?.textContent.trim() || '',
+        order: links.map((a) => a.id || ''),
         links: links.map((a) => ({
           id: a.id,
           url: a.getAttribute('data-url') || '',
+          aria: a.getAttribute('aria-label') || '',
           text: (a.textContent || '').trim(),
           tag: a.tagName,
-          action: a.getAttribute('data-action') || ''
+          action: a.getAttribute('data-action') || '',
+          rect: rect(a)
         })),
-        order: links.map((a) => a.id || ''),
+        kofiLink: kofi
+          ? { id: kofi.id, url: kofi.getAttribute('data-url') || '', aria: kofi.getAttribute('aria-label') || '', action: kofi.getAttribute('data-action') || '' }
+          : null,
+        banner: banner
+          ? {
+              src: banner.getAttribute('src') || '',
+              alt: banner.getAttribute('alt') || '',
+              complete: Boolean(banner.complete && banner.naturalWidth > 0),
+              natural: { w: banner.naturalWidth, h: banner.naturalHeight },
+              rect: rect(banner)
+            }
+          : null,
         note: row?.querySelector('.about-community-note')?.textContent.trim() || '',
-        inSettings: !!row?.closest('#view-settings')
+        hasTipLink: !!document.getElementById('about-tip'),
+        rowText: row?.innerText || ''
       };
     })()`);
     await wait(450);
@@ -5264,28 +5379,47 @@ async function runSmoke() {
         aboutState.inSettings &&
         aboutState.title === 'Community & support' &&
         aboutState.links.length === 3 &&
-        aboutState.order.join('|') === 'about-discord|about-tip|about-repository' &&
-        aboutState.links[0].url === COMMUNITY_DISCORD_URL &&
-        aboutState.links[0].text === 'Join the Discord' &&
+        aboutState.order.join('|') === 'about-kofi|about-discord|about-repository' &&
+        aboutState.kofiLink &&
+        aboutState.kofiLink.url === COMMUNITY_KOFI_URL &&
+        aboutState.kofiLink.aria === 'Support me on Ko-fi' &&
+        aboutState.kofiLink.action === 'open-link' &&
+        aboutState.banner &&
+        aboutState.banner.src === './assets/kofi-banner-dark.png' &&
+        aboutState.banner.alt === 'Support me on Ko-fi' &&
+        aboutState.banner.complete &&
+        aboutState.banner.natural.w === 980 &&
+        aboutState.banner.natural.h === 198 &&
+        aboutState.banner.rect &&
+        aboutState.banner.rect.width >= 245 &&
+        aboutState.banner.rect.width <= 260 &&
+        aboutState.banner.rect.height >= 48 &&
+        aboutState.banner.rect.height <= 55 &&
+        aboutState.links[0].id === 'about-kofi' &&
         aboutState.links[0].tag === 'A' &&
-        aboutState.links[0].action === 'open-link' &&
-        aboutState.links[1].url === COMMUNITY_KOFI_URL &&
-        aboutState.links[1].text === 'Tip Nyxih on Ko-fi' &&
+        aboutState.links[0].text === '' &&
+        aboutState.links[1].id === 'about-discord' &&
+        aboutState.links[1].url === COMMUNITY_DISCORD_URL &&
+        aboutState.links[1].text === 'Join the Discord' &&
+        aboutState.links[1].tag === 'A' &&
+        aboutState.links[2].id === 'about-repository' &&
         aboutState.links[2].url === COMMUNITY_REPO_URL &&
         aboutState.links[2].text === 'Repository' &&
-        aboutState.note === 'Nyxih is free and GPL-3.0. Tips are optional and unlock nothing.'
+        aboutState.note === 'Nyxih is free and GPL-3.0. Tips are optional and unlock nothing.' &&
+        aboutState.hasTipLink === false &&
+        !/Tip Nyxih on Ko-fi/i.test(aboutState.rowText) &&
+        !/kofi-symbol/i.test(aboutState.banner ? aboutState.banner.src : '')
     );
     const aboutClicksOk = aboutOk && shellExternalStubbed
-      ? await communityClick('about', companionWindow, ['#about-discord', '#about-tip', '#about-repository'], [
-          COMMUNITY_DISCORD_URL,
+      ? await communityClick('about', companionWindow, ['#about-kofi', '#about-discord', '#about-repository'], [
           COMMUNITY_KOFI_URL,
+          COMMUNITY_DISCORD_URL,
           COMMUNITY_REPO_URL
         ])
       : false;
     community.about = aboutOk;
     community.aboutClicks = aboutClicksOk;
     if (!aboutOk || !aboutClicksOk) communityLinkFailures.push({ label: 'about', aboutState, aboutClicksOk });
-
     // A rebind must replace the live global shortcut, not only the saved text.
     const originalHotkey = settingsStore.get().hotkeys.refresh;
     await click(companionWindow, '[data-rebind="refresh"]');
@@ -6802,74 +6936,44 @@ async function runSmoke() {
     await openServicesWindow({ tab: 'board' });
     await svcWaitFor(servicesWindow, "document.querySelectorAll('.svc-card').length >= 3", { label: 'unlinked live board' });
     await wait(300);
-    // Services window sidebar: Community & support block sits below Stay safe,
-    // with both links handled renderer-side (https-only guard) -> openExternal.
-    const sideCommunity = await svcEval(
+    // SLIM Services (0.108.3): NO Ko-fi and NO sidebar community block — the
+    // Services window (sidebar included) carries zero external/community links.
+    const servicesLinks = await svcEval(
       servicesWindow,
       `(() => {
         const side = document.querySelector('.services-side');
         const safety = side?.querySelector('.services-side-safety');
-        const block = document.getElementById('services-side-community');
-        const links = block ? [...block.querySelectorAll('[data-action="open-url"]')] : [];
+        const external = [...document.querySelectorAll('a[href], [data-open-url], [data-action="open-url"]')].map((el) => ({
+          tag: el.tagName,
+          href: el.getAttribute('href') || '',
+          url: el.getAttribute('data-url') || '',
+          openUrl: el.getAttribute('data-open-url') || ''
+        }));
+        const text = document.body.innerText || '';
         return {
-          exists: !!block,
-          inSide: !!block?.closest('.services-side'),
-          title: (block?.querySelector('.services-side-title')?.textContent || '').replace(/\\s+/g, ' ').trim(),
-          afterSafety: !!(safety && block && (safety.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING)),
-          links: links.map((b) => ({
-            id: b.id,
-            url: b.getAttribute('data-url') || '',
-            text: (b.textContent || '').trim(),
-            tag: b.tagName,
-            action: b.getAttribute('data-action') || '',
-            icons: [...b.querySelectorAll('svg use')].map((u) => u.getAttribute('href') || '')
-          })),
-          sprites: ['i-discord', 'i-heart'].map((id) => Boolean(document.getElementById(id))),
-          linkCount: document.querySelectorAll('.services-side [data-action="open-url"]').length
+          hasSideCommunity: !!document.getElementById('services-side-community'),
+          hasSideCommunityClass: !!document.querySelector('.services-side-community'),
+          hasKofiText: /ko-fi|kofi/i.test(text),
+          hasDiscordLinkText: /discord\\.gg|Join the (Nyxih )?Discord/i.test(text),
+          externalLinks: external,
+          externalCount: external.length,
+          safetyIsLast: !!(side && safety && safety.nextElementSibling === null),
+          sideCommunityText: /community & support/i.test(side ? side.innerText : ''),
+          sideText: side ? side.innerText : ''
         };
       })()`
     );
-    const sideOk = Boolean(
-      sideCommunity.exists &&
-        sideCommunity.inSide &&
-        sideCommunity.afterSafety &&
-        sideCommunity.title.includes('Community & support') &&
-        sideCommunity.links.length === 2 &&
-        sideCommunity.linkCount === 2 &&
-        sideCommunity.links[0].id === 'services-side-discord' &&
-        sideCommunity.links[0].url === COMMUNITY_DISCORD_URL &&
-        sideCommunity.links[0].text === 'Join the Discord' &&
-        sideCommunity.links[0].tag === 'BUTTON' &&
-        sideCommunity.links[0].action === 'open-url' &&
-        sideCommunity.links[0].icons.includes('#i-discord') &&
-        sideCommunity.links[1].id === 'services-side-tip' &&
-        sideCommunity.links[1].url === COMMUNITY_KOFI_URL &&
-        sideCommunity.links[1].text === 'Tip Nyxih on Ko-fi' &&
-        sideCommunity.links[1].action === 'open-url' &&
-        sideCommunity.links[1].icons.includes('#i-heart') &&
-        sideCommunity.sprites[0] &&
-        sideCommunity.sprites[1]
+    const servicesCleanOk = Boolean(
+      servicesLinks.hasSideCommunity === false &&
+        servicesLinks.hasSideCommunityClass === false &&
+        servicesLinks.hasKofiText === false &&
+        servicesLinks.hasDiscordLinkText === false &&
+        servicesLinks.externalCount === 0 &&
+        servicesLinks.safetyIsLast === true &&
+        servicesLinks.sideCommunityText === false
     );
-    let sideClicksOk = false;
-    let sideTamperOk = false;
-    if (sideOk && shellExternalStubbed) {
-      sideClicksOk = await communityClick('services sidebar', servicesWindow, ['#services-side-discord', '#services-side-tip'], [
-        COMMUNITY_DISCORD_URL,
-        COMMUNITY_KOFI_URL
-      ]);
-      sideTamperOk = await tamperCommunityLink('services sidebar tamper', servicesWindow, {
-        selector: '#services-side-tip',
-        attribute: 'data-url',
-        value: 'http://example.com/tampered',
-        restoreTo: COMMUNITY_KOFI_URL
-      });
-    }
-    community.sidebar = sideOk;
-    community.sidebarClicks = sideClicksOk;
-    community.sidebarTamper = sideTamperOk;
-    if (!sideOk || !sideClicksOk || !sideTamperOk) {
-      communityLinkFailures.push({ label: 'services sidebar', sideCommunity, sideClicksOk, sideTamperOk });
-    }
+    community.services = servicesCleanOk;
+    if (!servicesCleanOk) communityLinkFailures.push({ label: 'services window links', servicesLinks });
     servicesLogoOk = await svcEval(
       servicesWindow,
       "(() => { const i = document.querySelector('.services-brand-mark img'); return !!i && i.complete && i.naturalWidth > 0; })()"
@@ -7656,79 +7760,80 @@ async function runSmoke() {
     if (!servicesMenuOk) {
       console.log('SMOKE_MENU ' + JSON.stringify({ menuState, menuNote, popupHiddenAfterMenuClick, servicesClosedAtMenu }, null, 2));
     }
-    // Services menu footer: Community & support links via the delegated app.js
-    // [data-open-url] handler (no Services window needed).
+    // SLIM Services menu footer: one quiet muted Discord help link (no Ko-fi, no
+    // community eyebrow/block, no sidebar links).
     const menuCommunity = await svcEval(
       companionWindow,
       `(() => {
         const menu = document.querySelector('.services-menu-view');
         const note = menu?.querySelector('.services-menu-note');
-        const block = document.getElementById('services-menu-community');
-        const links = block ? [...block.querySelectorAll('[data-open-url]')] : [];
+        const help = document.getElementById('services-menu-help');
+        const links = menu ? [...menu.querySelectorAll('[data-open-url]')] : [];
         return {
-          exists: !!block,
-          inMenu: !!block?.closest('.services-menu-view'),
-          afterNote: !!(note && block && (note.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING)),
-          eyebrow: block?.querySelector('.eyebrow')?.textContent.trim() || '',
+          helpExists: !!help,
+          helpInMenu: !!help?.closest('.services-menu-view'),
+          afterNote: !!(note && help && (note.compareDocumentPosition(help) & Node.DOCUMENT_POSITION_FOLLOWING)),
+          helpText: (help?.innerText || '').replace(/\\s+/g, ' ').trim(),
           links: links.map((b) => ({
             id: b.id,
             url: b.getAttribute('data-open-url') || '',
             text: (b.textContent || '').trim(),
             tag: b.tagName,
-            action: b.getAttribute('data-action') || ''
+            fontSize: getComputedStyle(b).fontSize,
+            color: getComputedStyle(b).color,
+            decoration: getComputedStyle(b).textDecorationLine
           })),
-          menuLinkCount: menu ? menu.querySelectorAll('[data-open-url]').length : -1
+          menuLinkCount: links.length,
+          hasCommunityBlock: !!document.getElementById('services-menu-community'),
+          hasTip: !!document.getElementById('services-menu-tip'),
+          hasKofiText: /ko-fi|kofi|Tip Nyxih/i.test(menu ? menu.innerText : ''),
+          menuText: menu ? menu.innerText : ''
         };
       })()`
     );
     const menuCommunityOk = Boolean(
-      menuCommunity.exists &&
-        menuCommunity.inMenu &&
+      menuCommunity.helpExists &&
+        menuCommunity.helpInMenu &&
         menuCommunity.afterNote &&
-        menuCommunity.eyebrow === 'Community & support' &&
-        menuCommunity.links.length === 2 &&
-        menuCommunity.menuLinkCount === 2 &&
+        menuCommunity.helpText === 'Need help or feedback? Join the Nyxih Discord' &&
+        menuCommunity.links.length === 1 &&
+        menuCommunity.menuLinkCount === 1 &&
         menuCommunity.links[0].id === 'services-menu-discord' &&
         menuCommunity.links[0].url === COMMUNITY_DISCORD_URL &&
-        menuCommunity.links[0].text === 'Join the Discord' &&
+        menuCommunity.links[0].text === 'Join the Nyxih Discord' &&
         menuCommunity.links[0].tag === 'BUTTON' &&
-        menuCommunity.links[1].id === 'services-menu-tip' &&
-        menuCommunity.links[1].url === COMMUNITY_KOFI_URL &&
-        menuCommunity.links[1].text === 'Tip Nyxih on Ko-fi'
+        menuCommunity.links[0].fontSize === '12px' &&
+        /underline/.test(menuCommunity.links[0].decoration) &&
+        menuCommunity.hasCommunityBlock === false &&
+        menuCommunity.hasTip === false &&
+        menuCommunity.hasKofiText === false
     );
     await capture(companionWindow, 'services-menu');
-    // Scroll the menu to its Community & support footer for the release shot;
-    // explicit clicks below still go through the delegated handler.
-    const menuFooterScroll = await svcEval(
+    // Scroll the menu to the quiet help link for its release shot.
+    const helpScroll = await svcEval(
       companionWindow,
       `(() => {
         const view = document.querySelector('#view-services');
-        const block = document.getElementById('services-menu-community');
-        if (!view || !block) return null;
+        const help = document.getElementById('services-menu-help');
+        if (!view || !help) return null;
         const prev = view.scrollTop;
-        block.scrollIntoView({ block: 'center' });
-        const rect = block.getBoundingClientRect();
-        return { prev, top: Math.round(rect.top), bottom: Math.round(rect.bottom), visible: rect.top >= 0 && rect.bottom <= innerHeight };
+        help.scrollIntoView({ block: 'center' });
+        const rect = help.getBoundingClientRect();
+        return { prev, visible: rect.top >= 0 && rect.bottom <= innerHeight, top: Math.round(rect.top), bottom: Math.round(rect.bottom) };
       })()`
     );
     await wait(450);
-    await capture(companionWindow, 'services-menu-community');
-    const menuScrollPrev = menuFooterScroll ? Number(menuFooterScroll.prev) || 0 : 0;
-    await svcEval(companionWindow, `(() => { const view = document.querySelector('#view-services'); if (view) view.scrollTop = ${menuScrollPrev}; return true; })()`);
+    await capture(companionWindow, 'services-menu-help');
+    const helpScrollPrev = helpScroll ? Number(helpScroll.prev) || 0 : 0;
+    await svcEval(companionWindow, `(() => { const view = document.querySelector('#view-services'); if (view) view.scrollTop = ${helpScrollPrev}; return true; })()`);
     await wait(260);
-    if (!menuFooterScroll || !menuFooterScroll.visible) {
-      communityLinkFailures.push({ label: 'services menu footer scroll', menuFooterScroll });
-    }
+    if (!helpScroll || !helpScroll.visible) communityLinkFailures.push({ label: 'services menu help scroll', helpScroll });
     const menuClicksOk = menuCommunityOk && shellExternalStubbed
-      ? await communityClick('services menu', companionWindow, ['#services-menu-discord', '#services-menu-tip'], [
-          COMMUNITY_DISCORD_URL,
-          COMMUNITY_KOFI_URL
-        ])
+      ? await communityClick('services menu', companionWindow, ['#services-menu-discord'], [COMMUNITY_DISCORD_URL])
       : false;
     community.menu = menuCommunityOk;
     community.menuClicks = menuClicksOk;
     if (!menuCommunityOk || !menuClicksOk) communityLinkFailures.push({ label: 'services menu', menuCommunity, menuClicksOk });
-
     await svcClick(companionWindow, '#services-open-board');
     for (let attempt = 0; attempt < 60; attempt += 1) {
       if (servicesWindow && !servicesWindow.isDestroyed() && servicesWindow.isVisible()) break;
@@ -7811,28 +7916,6 @@ async function runSmoke() {
     servicesNoDemoOk = servicesNoDemoOk && (await svcNoDemo(servicesWindow));
     await svcCleanCaptures(servicesWindow);
     await capture(servicesWindow, 'services-board');
-    // Scroll the sidebar to its Community & support block for the release shot.
-    const sideFooterScroll = await svcEval(
-      servicesWindow,
-      `(() => {
-        const side = document.querySelector('.services-side');
-        const block = document.getElementById('services-side-community');
-        if (!side || !block) return null;
-        const prev = side.scrollTop;
-        block.scrollIntoView({ block: 'center' });
-        const rect = block.getBoundingClientRect();
-        return { prev, top: Math.round(rect.top), bottom: Math.round(rect.bottom), visible: rect.top >= 0 && rect.bottom <= innerHeight };
-      })()`
-    );
-    await wait(450);
-    await capture(servicesWindow, 'services-sidebar-community');
-    const sideScrollPrev = sideFooterScroll ? Number(sideFooterScroll.prev) || 0 : 0;
-    await svcEval(servicesWindow, `(() => { const side = document.querySelector('.services-side'); if (side) side.scrollTop = ${sideScrollPrev}; return true; })()`);
-    await wait(260);
-    if (!sideFooterScroll || !sideFooterScroll.visible) {
-      communityLinkFailures.push({ label: 'services sidebar community scroll', sideFooterScroll });
-    }
-
     // Request desk: invited/declined states sync from the popup actions; review prompt only for completed.
     await svcClick(servicesWindow, '.services-tab[data-tab="requests"]');
     await svcWaitFor(servicesWindow, "document.querySelectorAll('.svc-req-card').length >= 3", { label: 'request desk cards' });
@@ -8821,8 +8904,9 @@ async function runSmoke() {
     await wait(250);
     sendLivePopupState();
 
-    // Community & support aggregate: every surface verified, clicks recorded the
-    // exact https URLs, non-https was blocked and minimal overlays stayed clean.
+    // Community & support aggregate (SLIM): every surface verified, clicks recorded
+    // the exact https URLs, non-https blocked, Services window/menu slim and
+    // minimal overlays clean.
     const communityStubWorked = shellExternalStubbed;
     restoreShellOpenExternal();
     communityLinksDetails = {
@@ -8835,9 +8919,7 @@ async function runSmoke() {
       aboutClicks: community.aboutClicks,
       menu: community.menu,
       menuClicks: community.menuClicks,
-      sidebar: community.sidebar,
-      sidebarClicks: community.sidebarClicks,
-      sidebarTamper: community.sidebarTamper,
+      services: community.services,
       httpsOnly: community.httpsOnly,
       noAutoOpen: community.noAutoOpen,
       minimal: community.minimal,
@@ -8853,9 +8935,7 @@ async function runSmoke() {
         community.aboutClicks &&
         community.menu &&
         community.menuClicks &&
-        community.sidebar &&
-        community.sidebarClicks &&
-        community.sidebarTamper &&
+        community.services &&
         community.httpsOnly &&
         community.noAutoOpen &&
         community.minimal &&
@@ -9022,7 +9102,7 @@ async function runSmoke() {
     if (!servicesOfflineOk) throw new Error('Services offline banner / retry recovery did not behave');
     if (!servicesIsolationOk) throw new Error('Services smoke touched real user data or left the memory token');
     if (!servicesNoDemoOk) throw new Error('Services live UI still shows preview/demo/sample markers');
-    if (!communityLinksOk) throw new Error('Community/support links (Discord + Ko-fi) are missing, mis-wired, opening without a click or leaking into minimal overlays');
+    if (!communityLinksOk) throw new Error('Community/support links (SLIM) are missing, mis-wired, opening without a click, or Services/minimal surfaces are not link-free');
     if (!priceFirstClickOk) throw new Error('Price Check first Search click after an edit was ignored');
     if (!priceToggleDeferredOk) throw new Error('Price Check filter toggle auto-searched or lost the Search click');
     if (!priceBulkOk) throw new Error('PoE1 bulk Runic Astrolabe check did not show poe.ninja value/trend without listings');

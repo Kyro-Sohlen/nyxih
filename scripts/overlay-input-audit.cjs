@@ -1268,6 +1268,15 @@ check(
     read('src/main/main.js').includes('settings-about') &&
     read('src/main/main.js').includes('checkNoCommunityLinks') &&
     read('src/main/main.js').includes('communityLinkFailures') &&
+    read('src/main/main.js').includes('btn-kofi') &&
+    read('src/main/main.js').includes('kofi-symbol.png') &&
+    read('src/main/main.js').includes('kofi-banner-dark.png') &&
+    read('src/main/main.js').includes('services-menu-help') &&
+    read('src/main/main.js').includes('services-menu-discord') &&
+    read('src/main/main.js').includes('#btn-tip') === false &&
+    read('src/main/main.js').includes('#about-tip') === false &&
+    read('src/main/main.js').includes('services-sidebar-community') === false &&
+    read('src/main/main.js').includes("capture(companionWindow, 'services-menu-community')") === false &&
     read('src/main/main.js').includes("'SMOKE_OK'") &&
     !read('src/main/main.js').includes('new-incoming') &&
     !read('src/main/main.js').includes('Preview incoming') &&
@@ -1281,7 +1290,7 @@ check(
     read('src/main/services/smoke-transport.js').includes('failSends') &&
     read('test/services-bridge.test.mjs').includes('smoke transport offline switch: board fails offline, recovers online, reset clears it') &&
     read('test/services-live-smoke.test.mjs').includes('Services live smoke contract'),
-  'Startup smoke must exercise the live bridge/UI with the in-process fake transport and recorded game action (one click = one recorded send, no retry), identity auto-fields/missing-field gating, community/support links (recorded via a shell.openExternal stub, never a real browser), offline/retry, token isolation and no preview-era checks or sample copy'
+  'Startup smoke must exercise the live bridge/UI with the in-process fake transport and recorded game action (one click = one recorded send, no retry), identity auto-fields/missing-field gating, SLIM community/support links (34px topbar Discord + official Ko-fi symbol, About dark banner, quiet Services-menu Discord line, recorded via a shell.openExternal stub, never a real browser), offline/retry, token isolation and no preview-era checks or sample copy'
 );
 check(
   'Price Check first Search click works after edits and filter toggles wait for Search',
@@ -2228,7 +2237,7 @@ check(
   'The warning must be absent while the budget is comfortable; near/full must be computed from GGG-reported limits plus safety/refusal state, shown as a thin bar with no numeric values, and verified by smoke'
 );
 check(
-  'Community & support links (Discord + Ko-fi) are wired in the topbar, Settings About, Services menu/sidebar and tray only on explicit https clicks, never in minimal overlays',
+  'Community & support links follow the SLIM layout (34px topbar Discord + official Ko-fi symbol, About dark banner, one quiet Services-menu Discord link, tray unchanged) and never appear in Services/minimal overlays',
   (() => {
     const index = read('src/renderer/index.html');
     const app = read('src/renderer/js/app.js');
@@ -2237,14 +2246,28 @@ check(
     const servicesMenu = read('src/renderer/js/views/services.js');
     const services = read('src/renderer/js/services-window.js');
     const servicesHtml = read('src/renderer/services.html');
+    const servicesCss = read('src/renderer/styles/services.css');
+    const viewsCss = read('src/renderer/styles/views.css');
     const tray = read('src/main/tray.js');
     const ipc = read('src/main/ipc.js');
     const preload = read('src/preload/preload.js');
     const communityTest = read('test/community-links.test.mjs');
     const uiDoc = read('docs/SERVICES-UI.md');
     const designDoc = read('docs/SERVICES.md');
-    const discordButton = '<button class="btn btn-ghost topbar-icon-btn" id="btn-discord" type="button" data-open-url="https://discord.gg/CnsBF6vJnN" title="Join the Nyxih Discord" aria-label="Join the Nyxih Discord"><svg class="icon" aria-hidden="true"><use href="#i-discord" /></svg></button>';
-    const tipButton = '<button class="btn btn-ghost topbar-icon-btn topbar-tip-btn" id="btn-tip" type="button" data-open-url="https://ko-fi.com/nyxih" title="Tip Nyxih on Ko-fi" aria-label="Tip Nyxih on Ko-fi"><svg class="icon" aria-hidden="true"><use href="#i-heart" /></svg></button>';
+    const exists = (relative) => fs.existsSync(path.join(ROOT, relative));
+    const isPng = (relative) => {
+      try {
+        const bytes = fs.readFileSync(path.join(ROOT, relative));
+        return bytes.length > 1000 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
+      } catch {
+        return false;
+      }
+    };
+    const discordButton = '<button class="btn btn-ghost topbar-icon-btn topbar-community-btn" id="btn-discord" type="button" data-open-url="https://discord.gg/CnsBF6vJnN" title="Join the Nyxih Discord" aria-label="Join the Nyxih Discord"><svg class="icon" aria-hidden="true"><use href="#i-discord" /></svg></button>';
+    const kofiButton = '<button class="btn topbar-kofi-btn topbar-community-btn" id="btn-kofi" type="button" data-open-url="https://ko-fi.com/nyxih" title="Tip Nyxih on Ko-fi" aria-label="Tip Nyxih on Ko-fi"><img src="./assets/kofi-symbol.png" alt="" draggable="false" decoding="sync" /></button>';
+    const divider = '<span class="topbar-divider" aria-hidden="true"></span>';
+    const kofiBanner = '<a id="about-kofi" class="about-kofi" data-action="open-link" data-url="${esc(LINKS.support)}" aria-label="Support me on Ko-fi"><img src="./assets/kofi-banner-dark.png" alt="Support me on Ko-fi" draggable="false" decoding="sync" /></a>';
+    const helpLine = '<p class="services-menu-help" id="services-menu-help">Need help or feedback? <button type="button" class="services-menu-help-link" id="services-menu-discord" data-open-url="https://discord.gg/CnsBF6vJnN">Join the Nyxih Discord</button></p>';
     const minimalSurfaces = [
       'src/renderer/js/incoming-request.js',
       'src/renderer/live-popup.html',
@@ -2260,20 +2283,63 @@ check(
       'src/renderer/note.html',
       'src/renderer/js/note-window.js',
       'src/renderer/js/regex-palette.js',
+      'src/renderer/js/regex-builder-window.js',
       'src/renderer/js/icon.js',
       'src/renderer/js/overlay-host.js'
     ];
+    // Renderer-wide placement: community URLs live only in the topbar, About and
+    // the one Services-menu Discord line; assets are referenced once each.
+    const rendererFiles = [];
+    const walk = (dir) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          if (entry.name !== 'assets') walk(full);
+        } else if (/\.(?:js|html|css)$/.test(entry.name)) {
+          rendererFiles.push(full);
+        }
+      }
+    };
+    walk(path.join(ROOT, 'src', 'renderer'));
+    const rel = (file) => path.relative(ROOT, file).replace(/\\/g, '/');
+    const filesWith = (needle) => rendererFiles.filter((file) => fs.readFileSync(file, 'utf8').includes(needle)).map(rel).sort();
+    const aboutStart = settings.indexOf('id="about-community"');
+    const aboutEnd = settings.indexOf('</div>', settings.indexOf('about-community-note', aboutStart));
+    const aboutBlock = aboutStart >= 0 && aboutEnd > aboutStart ? settings.slice(aboutStart, aboutEnd) : '';
+    const sidebarStart = services.indexOf('function renderSidebar()');
+    const sidebarEnd = sidebarStart >= 0 ? services.indexOf('\nfunction ', sidebarStart + 10) : -1;
+    const sidebar = sidebarStart >= 0 && sidebarEnd > sidebarStart ? services.slice(sidebarStart, sidebarEnd) : '';
     return (
       index.includes(discordButton) &&
-      index.includes(tipButton) &&
+      index.includes(kofiButton) &&
+      index.includes(divider) &&
+      index.includes('<button class="btn btn-ghost window-close-inline" id="btn-close-companion" title="Hide Nyxih" aria-label="Hide Nyxih">✕</button>') &&
       index.includes('<symbol id="i-discord"') &&
-      index.includes('<symbol id="i-heart"') &&
+      index.includes('i-heart') === false &&
+      index.includes('btn-tip') === false &&
       index.indexOf('id="btn-discord"') > 0 &&
-      index.indexOf('id="btn-discord"') < index.indexOf('id="btn-tip"') &&
-      index.indexOf('id="btn-tip"') < index.indexOf('id="btn-close-companion"') &&
-      baseCss.includes('padding: 16px 112px 10px 16px;') &&
-      baseCss.includes('.topbar-icon-btn {') &&
-      baseCss.includes('width: 30px;') &&
+      index.indexOf('id="btn-discord"') < index.indexOf('id="btn-kofi"') &&
+      index.indexOf('id="btn-kofi"') < index.indexOf('class="topbar-divider"') &&
+      index.indexOf('class="topbar-divider"') < index.indexOf('id="btn-close-companion"') &&
+      baseCss.includes('padding: 16px 140px 10px 16px;') &&
+      baseCss.includes('.topbar-community-btn {') &&
+      baseCss.includes('margin-left: 6px;') &&
+      baseCss.includes('width: 34px;') &&
+      baseCss.includes('height: 34px;') &&
+      baseCss.includes('.topbar-icon-btn .icon {') &&
+      baseCss.includes('width: 22px;') &&
+      baseCss.includes('.topbar-kofi-btn {') &&
+      baseCss.includes('object-fit: contain;') &&
+      baseCss.includes('pointer-events: none;') &&
+      baseCss.includes('filter: brightness(1.06);') &&
+      baseCss.includes('.topbar-divider {') &&
+      baseCss.includes('width: 1px;') &&
+      baseCss.includes('height: 18px;') &&
+      baseCss.includes('margin: 0 5px 0 6px;') &&
+      baseCss.includes('rgba(217, 112, 112, 0.5)') &&
+      baseCss.includes('rgba(217, 112, 112, 0.12)') &&
+      baseCss.includes('color: #f0a79b;') &&
+      baseCss.includes('.topbar-tip-btn') === false &&
       app.includes("event.target instanceof Element ? event.target.closest('[data-open-url]') : null") &&
       app.includes('openExternal(trigger.dataset.openUrl);') &&
       app.includes('event.preventDefault();') &&
@@ -2283,47 +2349,83 @@ check(
       settings.includes("discord: 'https://discord.gg/CnsBF6vJnN'") &&
       settings.includes("support: 'https://ko-fi.com/nyxih'") &&
       settings.includes('id="about-community"') &&
+      settings.includes(kofiBanner) &&
       settings.includes('data-action="open-link" data-url="${esc(LINKS.discord)}" id="about-discord">Join the Discord') &&
-      settings.includes('data-action="open-link" data-url="${esc(LINKS.support)}" id="about-tip">Tip Nyxih on Ko-fi') &&
       settings.includes('data-action="open-link" data-url="${esc(LINKS.repository)}" id="about-repository">Repository') &&
       settings.includes('Nyxih is free and GPL-3.0. Tips are optional and unlock nothing.') &&
+      settings.indexOf('id="about-kofi"') < settings.indexOf('id="about-discord"') &&
+      settings.indexOf('id="about-discord"') < settings.indexOf('id="about-repository"') &&
+      (aboutBlock.match(/data-action="open-link"/g) || []).length === 3 &&
+      settings.includes('about-tip') === false &&
+      settings.includes('Tip Nyxih on Ko-fi') === false &&
       settings.includes('ctx.openExternal(link.dataset.url)') &&
-      servicesMenu.includes('id="services-menu-community"') &&
-      servicesMenu.includes('data-open-url="https://discord.gg/CnsBF6vJnN">Join the Discord</button>') &&
-      servicesMenu.includes('data-open-url="https://ko-fi.com/nyxih">Tip Nyxih on Ko-fi</button>') &&
-      servicesMenu.indexOf('services-menu-note') < servicesMenu.indexOf('services-menu-community') &&
-      services.includes("discord: 'https://discord.gg/CnsBF6vJnN'") &&
-      services.includes("kofi: 'https://ko-fi.com/nyxih'") &&
-      services.includes('id="services-side-community"') &&
-      services.indexOf('class="services-side-safety"') < services.indexOf('id="services-side-community"') &&
-      services.includes('id="services-side-discord"') &&
-      services.includes('id="services-side-tip"') &&
-      (services.match(/data-action="open-url"/g) || []).length === 2 &&
-      services.includes('data-open-url') === false &&
-      services.includes("if (action === 'open-url') {") &&
-      services.includes('if (/^https:\\/\\//i.test(url)) window.nyxih?.openExternal?.(url);') &&
-      servicesHtml.includes('<symbol id="i-discord"') &&
-      servicesHtml.includes('<symbol id="i-heart"') &&
+      viewsCss.includes('.about-kofi {') &&
+      viewsCss.includes('width: 252px;') &&
+      viewsCss.includes('.about-kofi:hover {') &&
+      viewsCss.includes('.about a.about-kofi:hover {') &&
+      servicesMenu.includes(helpLine) &&
+      servicesMenu.indexOf('services-menu-note') < servicesMenu.indexOf('services-menu-help') &&
+      (servicesMenu.match(/data-open-url=/g) || []).length === 1 &&
+      servicesMenu.includes('ko-fi.com') === false &&
+      servicesMenu.includes('services-menu-community') === false &&
+      servicesMenu.includes('services-menu-tip') === false &&
+      servicesMenu.includes('services-menu-link') === false &&
+      viewsCss.includes('.services-menu-help {') &&
+      viewsCss.includes('font-size: 12px;') &&
+      viewsCss.includes('.services-menu-help-link {') &&
+      viewsCss.includes('color: var(--muted);') &&
+      viewsCss.includes('text-decoration: underline;') &&
+      /discord\.gg|ko-fi\.com|data-open-url|data-action="open-url"|open-url|COMMUNITY_LINKS|services-side-community|services-community-link|i-discord|i-heart/i.test(services) === false &&
+      /discord\.gg|ko-fi\.com|data-open-url|data-action="open-url"|open-url|services-side-community|services-community-link|i-discord|i-heart/i.test(servicesHtml) === false &&
+      /services-side-community|services-community-link|discord|ko-fi/i.test(servicesCss) === false &&
+      services.includes('openExternal') === false &&
+      sidebar.includes('class="services-side-safety"') &&
+      sidebar.slice(sidebar.indexOf('services-side-safety')).includes('</aside>') &&
+      /community|discord|ko-fi/i.test(sidebar) === false &&
+      exists('src/renderer/assets/kofi-symbol.png') &&
+      exists('src/renderer/assets/kofi-banner-dark.png') &&
+      isPng('src/renderer/assets/kofi-symbol.png') &&
+      isPng('src/renderer/assets/kofi-banner-dark.png') &&
+      exists('Documentation/media/kofi-badge-dark.png') &&
+      exists('Documentation/media/kofi-banner-dark.png') &&
+      isPng('Documentation/media/kofi-badge-dark.png') &&
+      isPng('Documentation/media/kofi-banner-dark.png') &&
+      !exists('Documentation/media/services-menu-community.png') &&
+      !exists('Documentation/media/services-sidebar-community.png') &&
       tray.includes("const COMMUNITY_URL = 'https://discord.gg/CnsBF6vJnN'") &&
       tray.includes("const SUPPORT_URL = 'https://ko-fi.com/nyxih'") &&
       tray.includes("{ label: 'Join the Nyxih Discord', click: () => openExternal(COMMUNITY_URL) }") &&
       tray.includes("{ label: 'Tip Nyxih on Ko-fi', click: () => openExternal(SUPPORT_URL) }") &&
       ipc.includes("if (typeof url !== 'string' || !/^https:\\/\\/[^\\s]+$/i.test(url)) return { ok: false, reason: 'blocked' };") &&
       preload.includes("openExternal: (url) => ipcRenderer.invoke('nyxih:open-external', url)") &&
-      minimalSurfaces.every((file) => !/discord\.gg|ko-fi\.com|data-open-url|data-action="open-url"|Community &amp; support|Community & support/.test(read(file))) &&
-      communityTest.includes('community links: Companion topbar has icon-only Discord then Tip buttons wired through one delegated app.js click handler') &&
-      communityTest.includes('community links: Settings About, Services menu footer and Services sidebar carry the exact links') &&
-      communityTest.includes('community links: minimal overlays, popups, helper/timer/price/search windows and Services modals carry no community links') &&
+      minimalSurfaces.every((file) => !/discord\.gg|ko-fi\.com|data-open-url|data-action="open-url"|Community &amp; support|Community & support|kofi-symbol|kofi-banner/.test(read(file))) &&
+      filesWith('ko-fi.com/nyxih').join('|') === 'src/renderer/index.html|src/renderer/js/views/settings.js' &&
+      filesWith('discord.gg/CnsBF6vJnN').join('|') === 'src/renderer/index.html|src/renderer/js/views/services.js|src/renderer/js/views/settings.js' &&
+      filesWith('kofi-symbol.png').join('|') === 'src/renderer/index.html' &&
+      filesWith('kofi-banner-dark.png').join('|') === 'src/renderer/js/views/settings.js' &&
+      communityTest.includes('community links: SLIM topbar has 34px Discord + official Ko-fi symbol buttons, divider and red-hover close wired through one delegated app.js handler') &&
+      communityTest.includes('community links: Settings About uses the official dark Ko-fi banner + Discord/Repository links; Services menu has one quiet Discord link and Services window has no external links') &&
+      communityTest.includes('community links: minimal overlays, popups and forms stay link-free and only the topbar/About/Services-menu carry community URLs') &&
       communityTest.includes('community links: external navigation stays https-only and nothing opens automatically') &&
-      uiDoc.includes('Community & support') &&
+      uiDoc.includes('0.108.3') &&
+      uiDoc.includes('official Ko-fi') &&
+      uiDoc.includes('kofi-symbol.png') &&
+      uiDoc.includes('kofi-banner-dark.png') &&
+      uiDoc.includes('kofi-badge-dark.png') &&
       uiDoc.includes('https://discord.gg/CnsBF6vJnN') &&
       uiDoc.includes('https://ko-fi.com/nyxih') &&
-      designDoc.includes('Community & support links (0.108.2)') &&
+      uiDoc.includes('services-menu-community') === false &&
+      uiDoc.includes('services-sidebar-community') === false &&
+      designDoc.includes('0.108.3') &&
+      designDoc.includes('Community & support links (SLIM') &&
+      designDoc.includes('kofi-symbol.png') &&
+      designDoc.includes('kofi-banner-dark.png') &&
       designDoc.includes('https://discord.gg/CnsBF6vJnN') &&
-      designDoc.includes('https://ko-fi.com/nyxih')
+      designDoc.includes('https://ko-fi.com/nyxih') &&
+      /services-side-community|services-menu-community|#about-tip|#btn-tip/i.test(designDoc) === false
     );
   })(),
-  'Discord (https://discord.gg/CnsBF6vJnN) and Ko-fi (https://ko-fi.com/nyxih) must appear as icon-only topbar buttons (Discord then Tip before Hide), Settings About links, Services menu footer and Services sidebar links, and tray entries — opened only by explicit clicks through the https-only openExternal gate, never automatically and never in minimal overlays, popups, request/identity modals or forms'
+  'SLIM layout: 34px topbar Discord icon + official Ko-fi symbol button (divider + 12px gap before red-hover Close; no heart/Tip text button), official dark Ko-fi banner + Discord/Repository + tips note in About, one quiet muted Discord help line in the Services menu footer, no Ko-fi/sidebar community block or external links in the Services window, and unchanged tray entries — all explicit-click https-only and absent from minimal overlays/popups/forms'
 );
 check(
   'Tray exposes Discord and Ko-fi support links through shell.openExternal only on click',

@@ -2609,12 +2609,20 @@ test('Services main, IPC, preload, tray and overlay wiring are present', () => {
   assert.match(host, /\.services-top/);
 });
 
-/* ---------- community & support links ---------- */
+/* ---------- community & support links (slim) ---------- */
 
-test('Companion topbar has icon-only Discord and Tip buttons with the exact community URLs', () => {
+function pngSize(relative) {
+  const buffer = fs.readFileSync(new URL(`../${relative}`, import.meta.url));
+  assert.equal(buffer.subarray(1, 4).toString('ascii'), 'PNG', `${relative} is a PNG`);
+  return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
+}
+
+test('Companion topbar has 34px Discord and official Ko-fi buttons with a divider and red-hover close', () => {
   const index = read('src/renderer/index.html');
+  // Sprites: Discord mark stays; the generic heart is gone.
   assert.match(index, /<symbol id="i-discord" viewBox="0 0 24 24">/);
-  assert.match(index, /<symbol id="i-heart" viewBox="0 0 24 24">/);
+  assert.doesNotMatch(index, /id="i-heart"/);
+  assert.doesNotMatch(index, /id="btn-tip"/);
 
   const actionsMatch = index.match(/<div class="topbar-actions">([\s\S]*?)<\/div>/);
   assert.ok(actionsMatch, 'topbar actions block exists');
@@ -2622,57 +2630,103 @@ test('Companion topbar has icon-only Discord and Tip buttons with the exact comm
   const buttons = [...actions.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)];
   const community = buttons.filter((match) => match[1].includes('data-open-url='));
   assert.equal(community.length, 2, 'exactly two community buttons in the topbar');
-  const [discord, tip] = community;
+  const [discord, kofi] = community;
+  const close = buttons.find((match) => match[1].includes('id="btn-close-companion"'));
+  assert.ok(close, 'close button stays in the topbar');
 
-  // Discord first, Tip second, both before the close button (which stays last).
+  // Discord: inline sprite at 22px, icon-only, before Ko-fi.
   assert.match(discord[1], /id="btn-discord"/);
   assert.match(discord[1], /type="button"/);
+  assert.match(discord[1], /class="btn btn-ghost topbar-icon-btn topbar-community-btn"/);
   assert.match(discord[1], /data-open-url="https:\/\/discord\.gg\/CnsBF6vJnN"/);
   assert.match(discord[1], /title="Join the Nyxih Discord"/);
   assert.match(discord[1], /aria-label="Join the Nyxih Discord"/);
-  assert.match(tip[1], /id="btn-tip"/);
-  assert.match(tip[1], /type="button"/);
-  assert.match(tip[1], /data-open-url="https:\/\/ko-fi\.com\/nyxih"/);
-  assert.match(tip[1], /title="Tip Nyxih on Ko-fi"/);
-  assert.match(tip[1], /aria-label="Tip Nyxih on Ko-fi"/);
-  assert.ok(actions.indexOf('data-open-url="https://discord.gg/CnsBF6vJnN"') < actions.indexOf('data-open-url="https://ko-fi.com/nyxih"'));
-  assert.ok(actions.indexOf('data-open-url="https://ko-fi.com/nyxih"') < actions.indexOf('id="btn-close-companion"'));
-  assert.equal(buttons.at(-1)[0].includes('id="btn-close-companion"'), true, 'close button stays the last topbar action');
+  assert.match(discord[2], /<svg\b[^>]*aria-hidden="true"[^>]*>[\s\S]*?<use href="#i-discord"/);
+  assert.equal(discord[2].replace(/<[^>]+>/g, '').trim(), '', 'Discord topbar button has no visible text');
 
-  // Icon-only: svg/use only, no visible text, no anchors, no autofocus.
-  for (const [attrs, inner, symbol] of [[discord[1], discord[2], 'i-discord'], [tip[1], tip[2], 'i-heart']]) {
-    assert.equal(inner.replace(/<[^>]+>/g, '').trim(), '', 'community topbar button has no visible text');
-    assert.match(inner, new RegExp(`<svg\\b[^>]*aria-hidden="true"[^>]*>[\\s\\S]*?<use href="#${symbol}"`));
-    assert.doesNotMatch(attrs, /autofocus|href=|data-open-tab/);
-  }
+  // Ko-fi: official white-tile symbol PNG as the button face (no text, no sprite).
+  assert.match(kofi[1], /id="btn-kofi"/);
+  assert.match(kofi[1], /type="button"/);
+  assert.match(kofi[1], /class="btn topbar-kofi-btn topbar-community-btn"/);
+  assert.match(kofi[1], /data-open-url="https:\/\/ko-fi\.com\/nyxih"/);
+  assert.match(kofi[1], /title="Tip Nyxih on Ko-fi"/);
+  assert.match(kofi[1], /aria-label="Tip Nyxih on Ko-fi"/);
+  assert.equal(kofi[2].replace(/<[^>]+>/g, '').trim(), '', 'Ko-fi topbar button has no visible text');
+  assert.match(kofi[2], /<img src="\.\/assets\/kofi-symbol\.png" alt="" draggable="false" decoding="sync" \/>/);
+  assert.doesNotMatch(kofi[2], /<svg\b|#i-heart|#i-discord/);
+
+  // Order: Discord -> Ko-fi -> divider -> Close X.
+  assert.ok(actions.indexOf('id="btn-discord"') < actions.indexOf('id="btn-kofi"'));
+  assert.ok(actions.indexOf('id="btn-kofi"') < actions.indexOf('class="topbar-divider"'));
+  assert.ok(actions.indexOf('class="topbar-divider"') < actions.indexOf('id="btn-close-companion"'));
+  assert.match(actions, /<span class="topbar-divider" aria-hidden="true"><\/span>/);
+  assert.equal(buttons.at(-1)[0].includes('id="btn-close-companion"'), true, 'close button stays the last topbar action');
+  assert.match(close[1], /class="btn btn-ghost window-close-inline"/);
+  assert.equal(close[2].trim(), '✕');
   assert.doesNotMatch(actions, /<a\b/);
   assert.doesNotMatch(index, /data-open-url="http:\/\/|data-open-url="javascript:/i);
+  assert.doesNotMatch(actions, /autofocus/);
+  // No visible label text in the topbar actions (titles/aria-labels only).
+  assert.doesNotMatch(actions.replace(/<button\b[^>]*>/g, ''), /Join the Nyxih Discord|Tip Nyxih on Ko-fi/);
 
-  // No-drag + clearance so the title never overlaps the three buttons at 360–420px.
+  // Official assets are present and referenced in the right places.
+  assert.deepEqual(pngSize('src/renderer/assets/kofi-symbol.png'), { width: 321, height: 258 });
+  assert.deepEqual(pngSize('src/renderer/assets/kofi-banner-dark.png'), { width: 980, height: 198 });
+  assert.equal((index.match(/kofi-symbol\.png/g) || []).length, 1, 'topbar is the only kofi-symbol.png user');
+  assert.equal((index.match(/kofi-banner-dark\.png/g) || []).length, 0);
+
+  // CSS: 34px actions, 22px Discord icon, 6px Discord<->Ko-fi, 1px divider + 12px total gap, red X hover, topbar clearance.
+  // components.css loads AFTER base.css with .btn / .btn .icon / .btn:hover rules,
+  // so every topbar rule that must beat them is scoped under `.topbar`.
   const baseCss = read('src/renderer/styles/base.css');
+  assert.ok(index.indexOf('./styles/base.css') < index.indexOf('./styles/components.css'), 'components.css loads after base.css');
+  assert.doesNotMatch(
+    baseCss,
+    /^(?:\.topbar-community-btn|\.topbar-icon-btn|\.topbar-kofi-btn|\.topbar-divider|\.window-close-inline)\b/m,
+    'topbar size/icon/hover rules must be scoped under .topbar (components.css .btn rules load later)'
+  );
   assert.match(baseCss, /\.topbar-actions,\s*\n\.topbar-actions \.btn \{\s*\n\s*-webkit-app-region: no-drag;/);
   const topbarRule = baseCss.match(/\.topbar \{[\s\S]*?\n\}/)[0];
   const paddingRight = Number((topbarRule.match(/padding:\s*\d+px\s+(\d+)px\s+\d+px\s+\d+px/) || [])[1]);
-  const actionsWidth = 3 * 30 + 2 * 2; // 3 buttons, gap 2px
-  assert.ok(paddingRight >= actionsWidth + 8 + 8, `topbar padding-right ${paddingRight}px must clear the 3 buttons (${actionsWidth}px + 8px inset + gap)`);
-  assert.match(baseCss, /\.topbar-actions \{[\s\S]*?position: absolute;[\s\S]*?display: flex;[\s\S]*?gap: 2px;/);
-  assert.match(baseCss, /\.topbar-icon-btn \{[\s\S]*?width: 30px;[\s\S]*?height: 30px;[\s\S]*?border-color: transparent;[\s\S]*?color: var\(--muted\);/);
+  const actionsWidth = 34 + 6 + 34 + 6 + 1 + 5 + 34; // Discord + gap + Ko-fi + gap + divider + gap + Close = 120
+  assert.ok(paddingRight >= actionsWidth + 8 + 8, `topbar padding-right ${paddingRight}px must clear the 120px action group + inset`);
+  assert.equal(paddingRight, 140);
+  assert.match(baseCss, /\.topbar-actions \{[\s\S]*?position: absolute;[\s\S]*?display: flex;[\s\S]*?gap: 0;/);
+  assert.match(baseCss, /\.topbar \.topbar-community-btn \{[\s\S]*?width: 34px;[\s\S]*?min-width: 34px;[\s\S]*?height: 34px;/);
+  assert.match(baseCss, /\.topbar \.topbar-community-btn \+ \.topbar-community-btn \{[\s\S]*?margin-left: 6px;/);
+  assert.match(baseCss, /\.topbar \.topbar-icon-btn \{[\s\S]*?width: 34px;[\s\S]*?min-width: 34px;[\s\S]*?height: 34px;/);
+  assert.match(baseCss, /\.topbar \.topbar-icon-btn \.icon \{[\s\S]*?width: 22px;[\s\S]*?height: 22px;/);
+  assert.match(baseCss, /\.topbar \.topbar-icon-btn:hover \{[\s\S]*?border-color: var\(--brass-line\);[\s\S]*?background: var\(--brass-soft\);[\s\S]*?color: var\(--brass-bright\);/);
+  assert.match(baseCss, /\.topbar \.topbar-kofi-btn \{[\s\S]*?width: 34px;[\s\S]*?height: 34px;[\s\S]*?background: #fff;[\s\S]*?border-radius: 9px;/);
+  assert.match(baseCss, /\.topbar \.topbar-kofi-btn img \{[\s\S]*?width: 100%;[\s\S]*?height: 100%;[\s\S]*?object-fit: contain;/);
+  assert.match(baseCss, /\.topbar \.topbar-kofi-btn:hover \{[\s\S]*?border-color: var\(--brass-bright\);[\s\S]*?box-shadow: 0 0 0 2px rgba\(183, 154, 104, 0\.35\)/);
+  assert.match(baseCss, /\.topbar \.topbar-kofi-btn:hover img \{[\s\S]*?filter: brightness\(1\.06\);/);
+  const dividerRule = baseCss.match(/\.topbar \.topbar-divider \{[\s\S]*?\n\}/)[0];
+  assert.match(dividerRule, /width: 1px;/);
+  const dividerMargin = dividerRule.match(/margin:\s*0\s+(\d+)px\s+0\s+(\d+)px;/);
+  assert.ok(dividerMargin, 'divider margin defines the gap around the 1px rule');
+  assert.equal(Number(dividerMargin[1]) + 1 + Number(dividerMargin[2]), 12, 'Ko-fi -> divider -> Close total gap is 12px');
+  assert.match(baseCss, /\.topbar \.window-close-inline \{[\s\S]*?width: 34px;[\s\S]*?height: 34px;[\s\S]*?font-size: 18px;/);
+  assert.match(baseCss, /\.topbar \.window-close-inline:hover \{[\s\S]*?border-color: rgba\(217, 112, 112, 0\.5\);[\s\S]*?background: rgba\(217, 112, 112, 0\.12\);[\s\S]*?color: #f0a79b;/);
+  assert.doesNotMatch(baseCss, /topbar-tip-btn/);
 
   // app.js: one delegated handler; no auto-open at startup.
   const app = read('src/renderer/js/app.js');
   assert.match(app, /document\.addEventListener\('click', \(event\) => \{[\s\S]*?closest\('\[data-open-url\]'\)[\s\S]*?event\.preventDefault\(\);[\s\S]*?openExternal\(trigger\.dataset\.openUrl\);/);
   assert.equal((app.match(/closest\('\[data-open-url\]'\)/g) || []).length, 1, 'one delegated handler covers topbar + Services menu');
   const boot = app.slice(app.indexOf('async function boot()'));
-  assert.doesNotMatch(boot, /openExternal|data-open-url|btn-discord|btn-tip|\.click\(\)/, 'community links never open automatically at startup');
+  assert.doesNotMatch(boot, /openExternal|data-open-url|btn-discord|btn-kofi|\.click\(\)/, 'community links never open automatically at startup');
   assert.doesNotMatch(app, /data-open-url[^\n]*\.click\(|\.click\(\)[^\n]*data-open-url/);
 });
 
-test('Settings About links the Discord, Ko-fi and Repository with the optional-tips note', () => {
+test('Settings About uses the official Ko-fi banner and keeps Discord and Repository text links', () => {
   const settingsSrc = read('src/renderer/js/views/settings.js');
   assert.match(settingsSrc, /discord: 'https:\/\/discord\.gg\/CnsBF6vJnN'/);
   assert.match(settingsSrc, /support: 'https:\/\/ko-fi\.com\/nyxih'/);
   assert.match(settingsSrc, /repository: 'https:\/\/github\.com\/Kyro-Sohlen\/nyxih'/);
   assert.match(settingsSrc, /querySelectorAll\('\[data-action="open-link"\]'\)[\s\S]{0,140}openExternal\(link\.dataset\.url\)/);
+  assert.equal((settingsSrc.match(/kofi-banner-dark\.png/g) || []).length, 1, 'About is the only kofi-banner-dark.png user');
+  assert.equal((settingsSrc.match(/kofi-symbol\.png/g) || []).length, 0);
 
   const html = renderSettings({
     state: {
@@ -2686,7 +2740,7 @@ test('Settings About links the Discord, Ko-fi and Repository with the optional-t
       },
       hotkeyFailures: [],
       gameWatch: {},
-      version: '0.108.2',
+      version: '0.108.3',
       electron: '35.0.0'
     },
     capturing: null
@@ -2694,98 +2748,100 @@ test('Settings About links the Discord, Ko-fi and Repository with the optional-t
   const block = html.match(/<div class="about-community" id="about-community">[\s\S]*?<\/div>/);
   assert.ok(block, 'Community & support row renders in About');
   assert.match(block[0], /<span class="about-community-title">Community &amp; support<\/span>/);
-  const links = [...block[0].matchAll(/<a\b([^>]*)>([^<]+)<\/a>/g)];
-  assert.deepEqual(links.map((match) => match[2].trim()), ['Join the Discord', 'Tip Nyxih on Ko-fi', 'Repository']);
-  assert.deepEqual(
-    links.map((match) => (match[1].match(/data-url="([^"]+)"/) || [])[1]),
-    [COMMUNITY_DISCORD_URL, COMMUNITY_KOFI_URL, COMMUNITY_REPO_URL]
-  );
-  for (const link of links) assert.match(link[1], /data-action="open-link"/);
-  assert.equal((block[0].match(/data-action="open-link"/g) || []).length, 3);
-  assert.match(block[0], /id="about-discord"/);
-  assert.match(block[0], /id="about-tip"/);
-  assert.match(block[0], /id="about-repository"/);
+
+  // Official dark banner is the Ko-fi link; no text Ko-fi link remains.
+  const kofi = block[0].match(/<a\b([^>]*)>([\s\S]*?)<\/a>/);
+  const anchors = [...block[0].matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
+  const banner = anchors.find((match) => match[1].includes('id="about-kofi"'));
+  assert.ok(banner, 'About has the #about-kofi banner link');
+  assert.match(banner[1], /class="about-kofi"/);
+  assert.match(banner[1], /data-action="open-link"/);
+  assert.match(banner[1], /data-url="https:\/\/ko-fi\.com\/nyxih"/);
+  assert.match(banner[1], /aria-label="Support me on Ko-fi"/);
+  assert.match(banner[2], /<img src="\.\/assets\/kofi-banner-dark\.png" alt="Support me on Ko-fi" draggable="false" decoding="sync" \/>/);
+  assert.equal(banner[2].replace(/<[^>]+>/g, '').trim(), '', 'banner link has no text, only the official image');
+  assert.doesNotMatch(block[0], /id="about-tip"|>Tip Nyxih on Ko-fi</);
+
+  // Discord + Repository stay as text links, in order after the banner.
+  const discord = anchors.find((match) => match[1].includes('id="about-discord"'));
+  const repo = anchors.find((match) => match[1].includes('id="about-repository"'));
+  assert.ok(discord && repo);
+  assert.equal(discord[2].trim(), 'Join the Discord');
+  assert.equal(repo[2].trim(), 'Repository');
+  assert.match(discord[1], /data-action="open-link"/);
+  assert.match(discord[1], /data-url="https:\/\/discord\.gg\/CnsBF6vJnN"/);
+  assert.match(repo[1], /data-action="open-link"/);
+  assert.match(repo[1], /data-url="https:\/\/github\.com\/Kyro-Sohlen\/nyxih"/);
+  assert.equal((block[0].match(/data-action="open-link"/g) || []).length, 3, 'Ko-fi banner + Discord + Repository');
+  assert.ok(block[0].indexOf('id="about-kofi"') < block[0].indexOf('id="about-discord"'));
+  assert.ok(block[0].indexOf('id="about-discord"') < block[0].indexOf('id="about-repository"'));
+  assert.ok(block[0].indexOf('id="about-repository"') < block[0].indexOf('about-community-note'));
   assert.match(block[0], /<span class="about-community-note">Nyxih is free and GPL-3\.0\. Tips are optional and unlock nothing\.<\/span>/);
   assert.doesNotMatch(html, /Buy me a coffee|Repository not published yet/);
+  assert.ok(kofi, 'banner is the first About link');
 
   const viewsCss = read('src/renderer/styles/views.css');
   assert.match(viewsCss, /\.about-community \{/);
   assert.match(viewsCss, /\.about-community-links \{/);
   assert.match(viewsCss, /\.about-community-note \{/);
+  const kofiRule = viewsCss.match(/\.about-kofi \{[\s\S]*?\n\}/)[0];
+  const width = Number((kofiRule.match(/width:\s*(\d+)px;/) || [])[1]);
+  assert.ok(width >= 240 && width <= 260, `About Ko-fi banner width ${width}px should be 240–260px`);
+  assert.match(kofiRule, /display: block;/);
+  assert.match(kofiRule, /max-width: 100%;/);
+  assert.match(kofiRule, /border-radius: 8px;/);
+  assert.match(viewsCss, /\.about-kofi img \{[\s\S]*?display: block;[\s\S]*?width: 100%;[\s\S]*?height: auto;[\s\S]*?border-radius: 8px;/);
+  assert.match(viewsCss, /\.about-kofi:hover \{[\s\S]*?filter: brightness\(1\.08\);[\s\S]*?box-shadow: 0 0 0 1px var\(--brass-line\);/);
 });
 
-test('Services menu and sidebar show community links; requests, modals, forms, popup and overlays stay link-free', async () => {
-  // --- Services menu footer (Companion; app.js delegated [data-open-url]) ---
+test('Services stays slim: quiet Discord-only footer, zero links in the Services window, modals and overlays link-free', async () => {
+  // --- Services menu footer: one quiet muted Discord line ---
   const menu = renderServicesMenu();
-  assert.equal((menu.match(/data-open-url=/g) || []).length, 2);
-  const menuCommunity = menu.match(/<div class="services-menu-community" id="services-menu-community">[\s\S]*?<\/div>/);
-  assert.ok(menuCommunity, 'Services menu community footer renders');
-  assert.match(menuCommunity[0], /<span class="eyebrow">Community &amp; support<\/span>/);
-  const menuLinks = [...menuCommunity[0].matchAll(/<button\b([^>]*)>([^<]+)<\/button>/g)];
-  assert.deepEqual(menuLinks.map((match) => match[2].trim()), ['Join the Discord', 'Tip Nyxih on Ko-fi']);
-  assert.deepEqual(
-    menuLinks.map((match) => (match[1].match(/data-open-url="([^"]+)"/) || [])[1]),
-    [COMMUNITY_DISCORD_URL, COMMUNITY_KOFI_URL]
-  );
-  assert.match(menuLinks[0][1], /id="services-menu-discord"/);
-  assert.match(menuLinks[1][1], /id="services-menu-tip"/);
-  assert.ok(menu.indexOf('services-menu-note') < menu.indexOf('services-menu-community'), 'footer sits after the listing-board note');
-  assert.doesNotMatch(menu.slice(0, menu.indexOf('services-menu-community')), /discord\.gg|ko-fi\.com|data-open-url/, 'community links live only in the menu footer');
+  assert.equal((menu.match(/data-open-url=/g) || []).length, 1, 'Services menu has exactly one community link (Discord)');
+  assert.doesNotMatch(menu, /ko-fi\.com|services-menu-tip|services-menu-community|Community &amp; support/);
+  const help = menu.match(/<p class="services-menu-help" id="services-menu-help">([\s\S]*?)<\/p>/);
+  assert.ok(help, 'quiet help line renders');
+  assert.equal(help[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(), 'Need help or feedback? Join the Nyxih Discord');
+  const helpButton = help[1].match(/<button\b([^>]*)>([^<]+)<\/button>/);
+  assert.ok(helpButton);
+  assert.match(helpButton[1], /id="services-menu-discord"/);
+  assert.match(helpButton[1], /class="services-menu-help-link"/);
+  assert.match(helpButton[1], /type="button"/);
+  assert.match(helpButton[1], /data-open-url="https:\/\/discord\.gg\/CnsBF6vJnN"/);
+  assert.equal(helpButton[2], 'Join the Nyxih Discord');
+  assert.ok(menu.indexOf('services-menu-note') < menu.indexOf('services-menu-help'), 'help line sits after the listing-board note');
   const viewsCss = read('src/renderer/styles/views.css');
-  assert.match(viewsCss, /\.services-menu-community \{/);
-  assert.match(viewsCss, /\.services-menu-link \{/);
+  assert.match(viewsCss, /\.services-menu-help \{[\s\S]*?color: var\(--faint\);[\s\S]*?font-size: 12px;/);
+  assert.match(viewsCss, /\.services-menu-help-link \{[\s\S]*?color: var\(--muted\);/);
+  assert.doesNotMatch(viewsCss, /services-menu-community|services-menu-link\b/);
 
-  // --- Services window sidebar ---
+  // --- Services window: no community block, no external links at all ---
+  const servicesJs = read('src/renderer/js/services-window.js');
+  assert.doesNotMatch(servicesJs, /discord\.gg|ko-fi\.com|data-open-url|data-action="open-url"|open-url|COMMUNITY_LINKS|services-side-community|openExternal/);
+  assert.doesNotMatch(read('src/renderer/services.html'), /discord\.gg|ko-fi\.com|i-discord|i-heart|data-open-url|open-url/);
+  assert.doesNotMatch(read('src/renderer/styles/services.css'), /services-side-community|services-community-link/);
+  assert.match(read('src/renderer/services.html'), /id="i-services"/);
+
   const opened = [];
   const svc = loadServicesWindow({ openExternal: (url) => opened.push(url) });
   svc.state.meta = metaFixture();
   svc.state.metaLoaded = true;
   svc.applyStatusPayload(linkedStatus());
   const sidebar = svc.renderSidebar();
-  assert.ok(sidebar.indexOf('services-side-safety') < sidebar.indexOf('services-side-community'), 'community block sits below Stay safe');
-  const communityBlock = sidebar.slice(sidebar.indexOf('id="services-side-community"'), sidebar.indexOf('</aside>'));
-  assert.match(communityBlock, /services-side-title[^>]*>[\s\S]*?Community &amp; support/);
-  const sideLinks = [...communityBlock.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)];
-  assert.equal(sideLinks.length, 2);
-  assert.match(sideLinks[0][1], /data-action="open-url"/);
-  assert.match(sideLinks[0][1], /data-url="https:\/\/discord\.gg\/CnsBF6vJnN"/);
-  assert.match(sideLinks[0][1], /id="services-side-discord"/);
-  assert.equal(sideLinks[0][2].replace(/<[^>]+>/g, '').trim(), 'Join the Discord');
-  assert.match(sideLinks[1][1], /data-action="open-url"/);
-  assert.match(sideLinks[1][1], /data-url="https:\/\/ko-fi\.com\/nyxih"/);
-  assert.match(sideLinks[1][1], /id="services-side-tip"/);
-  assert.equal(sideLinks[1][2].replace(/<[^>]+>/g, '').trim(), 'Tip Nyxih on Ko-fi');
-  assert.match(read('src/renderer/services.html'), /<symbol id="i-discord"/);
-  assert.match(read('src/renderer/services.html'), /<symbol id="i-heart"/);
-  const servicesCss = read('src/renderer/styles/services.css');
-  assert.match(servicesCss, /\.services-side-community \{/);
-  assert.match(servicesCss, /\.services-community-link \{/);
-  // Both URLs appear once in the whole window render (sidebar only).
+  assert.match(sidebar, /services-side-safety/);
+  assert.doesNotMatch(sidebar, /services-side-community|discord\.gg|ko-fi\.com|data-action="open-url"|data-open-url/);
+  // The sidebar ends with the Stay safe box (no community block below it).
+  assert.ok(sidebar.lastIndexOf('services-side-safety') > sidebar.lastIndexOf('services-side-group'));
   const appHtml = svc.renderApp();
-  assert.equal((appHtml.match(/discord\.gg\/CnsBF6vJnN/g) || []).length, 1);
-  assert.equal((appHtml.match(/ko-fi\.com\/nyxih/g) || []).length, 1);
-  // Nothing was opened just by rendering/opening the window.
+  assert.doesNotMatch(appHtml, /discord\.gg|ko-fi\.com|data-open-url|data-action="open-url"/);
   assert.deepEqual(opened, []);
 
-  // Explicit clicks open the exact URLs; non-https URLs are ignored renderer-side too.
-  const click = async (dataset) => {
-    const target = { dataset, closest: (selector) => (selector === '[data-action]' ? target : null) };
-    await svc.handleClick({ target });
-  };
-  await click({ action: 'open-url', url: COMMUNITY_DISCORD_URL });
-  await click({ action: 'open-url', url: COMMUNITY_KOFI_URL });
-  assert.deepEqual(opened, [COMMUNITY_DISCORD_URL, COMMUNITY_KOFI_URL]);
-  await click({ action: 'open-url', url: 'http://discord.gg/CnsBF6vJnN' });
-  await click({ action: 'open-url', url: 'javascript:alert(1)' });
-  await click({ action: 'open-url', url: '' });
-  assert.deepEqual(opened, [COMMUNITY_DISCORD_URL, COMMUNITY_KOFI_URL], 'only https click targets open');
-  const servicesJs = read('src/renderer/js/services-window.js');
-  assert.equal((servicesJs.match(/https:\/\/discord\.gg\/CnsBF6vJnN/g) || []).length, 1, 'Discord URL hard-coded once');
-  assert.equal((servicesJs.match(/https:\/\/ko-fi\.com\/nyxih/g) || []).length, 1, 'Ko-fi URL hard-coded once');
-  assert.equal((servicesJs.match(/COMMUNITY_LINKS\./g) || []).length, 2, 'community constants used only by the two sidebar links');
-  assert.ok(servicesJs.includes('if (/^https:\\/\\//i.test(url)) window.nyxih?.openExternal?.(url);'));
+  // Services window has no external-link action any more.
+  const target = { dataset: { action: 'open-url', url: COMMUNITY_DISCORD_URL }, closest: (selector) => (selector === '[data-action]' ? target : null) };
+  await svc.handleClick({ target });
+  assert.deepEqual(opened, [], 'open-url is not handled in the Services window');
 
-  // --- Requests, modals, forms and cards in the Services window have no links ---
+  // Requests, modals, forms and cards in the Services window have no links.
   svc.state.listings = [svc.mapListing(listingRaw())];
   svc.state.boardLoaded = true;
   svc.state.myListings = [svc.mapListing(myListingRaw(), { own: true })];
@@ -2793,7 +2849,7 @@ test('Services menu and sidebar show community links; requests, modals, forms, p
   svc.state.requests = [sellerRequestRaw(), buyerRequestRaw()];
   svc.state.requestsLoaded = true;
   const linkFree = (label, html) => {
-    assert.doesNotMatch(html, /discord\.gg|ko-fi\.com|data-open-url|data-action="open-url"/, `${label} must not carry community links`);
+    assert.doesNotMatch(html, /discord\.gg|ko-fi\.com|data-open-url|data-action="open-url"|services-side-community/, `${label} must not carry community links`);
   };
   linkFree('board', svc.renderBoard());
   linkFree('post form', svc.renderPost());
@@ -2816,7 +2872,28 @@ test('Services menu and sidebar show community links; requests, modals, forms, p
   svc.openSpotsModal('lst_own');
   linkFree('spots modal', svc.renderSpotsModal());
   svc.closeModal();
-  assert.deepEqual(opened, [COMMUNITY_DISCORD_URL, COMMUNITY_KOFI_URL], 'opening modals never opens a URL');
+  assert.deepEqual(opened, [], 'opening Services modals never opens a URL');
+
+  // --- Renderer-wide placement: Ko-fi only in topbar + About; Discord only in topbar + Services help line ---
+  const rendererFiles = [
+    'index.html', 'services.html', 'js/app.js', 'js/incoming-request.js',
+    'js/views/settings.js', 'js/views/services.js', 'js/services-window.js',
+    'js/icon.js', 'js/overlay-host.js', 'js/live-popup.js',
+    'styles/base.css', 'styles/views.css', 'styles/services.css', 'styles/incoming-request.css'
+  ];
+  for (const file of rendererFiles) {
+    const source = read(`src/renderer/${file}`);
+    if (/ko-fi\.com/.test(source)) {
+      assert.ok(['index.html', 'js/views/settings.js'].includes(file), `${file} must not carry a Ko-fi URL`);
+    }
+    if (/discord\.gg/.test(source)) {
+      assert.ok(['index.html', 'js/views/settings.js', 'js/views/services.js'].includes(file), `${file} must not carry a Discord URL`);
+    }
+  }
+  assert.equal((read('src/renderer/index.html').match(/ko-fi\.com\/nyxih/g) || []).length, 1);
+  assert.equal((read('src/renderer/js/views/settings.js').match(/ko-fi\.com\/nyxih/g) || []).length, 1);
+  assert.equal((read('src/renderer/js/views/services.js').match(/discord\.gg\/CnsBF6vJnN/g) || []).length, 1);
+  assert.equal((read('src/renderer/index.html').match(/discord\.gg\/CnsBF6vJnN/g) || []).length, 1);
 
   // --- Incoming popup and minimal/overlay surfaces stay link-free ---
   const minimalHtml = [

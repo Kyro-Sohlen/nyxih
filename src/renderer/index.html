@@ -112,9 +112,6 @@
       <symbol id="i-discord" viewBox="0 0 24 24">
         <path fill="currentColor" stroke="none" d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.1 18.058a.082.082 0 0 0 .031.056c2.053 1.508 4.041 2.423 5.993 3.03a.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.042-.106c-.653-.248-1.274-.55-1.872-.892a.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.011c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.01c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.04.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029c1.961-.607 3.95-1.522 6.002-3.03a.077.077 0 0 0 .031-.055c.5-5.177-.838-9.674-3.548-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.955 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z" />
       </symbol>
-      <symbol id="i-heart" viewBox="0 0 24 24">
-        <path d="M12 20.4S4.2 15.4 4.2 9.8a4.4 4.4 0 0 1 7.8-2.8 4.4 4.4 0 0 1 7.8 2.8c0 5.6-7.8 10.6-7.8 10.6Z" />
-      </symbol>
     </svg>
 
     <div class="shell">
@@ -155,8 +152,9 @@
             <h1 class="title" id="view-title">Companion</h1>
           </div>
           <div class="topbar-actions">
-            <button class="btn btn-ghost topbar-icon-btn" id="btn-discord" type="button" data-open-url="https://discord.gg/CnsBF6vJnN" title="Join the Nyxih Discord" aria-label="Join the Nyxih Discord"><svg class="icon" aria-hidden="true"><use href="#i-discord" /></svg></button>
-            <button class="btn btn-ghost topbar-icon-btn topbar-tip-btn" id="btn-tip" type="button" data-open-url="https://ko-fi.com/nyxih" title="Tip Nyxih on Ko-fi" aria-label="Tip Nyxih on Ko-fi"><svg class="icon" aria-hidden="true"><use href="#i-heart" /></svg></button>
+            <button class="btn btn-ghost topbar-icon-btn topbar-community-btn" id="btn-discord" type="button" data-open-url="https://discord.gg/CnsBF6vJnN" title="Join the Nyxih Discord" aria-label="Join the Nyxih Discord"><svg class="icon" aria-hidden="true"><use href="#i-discord" /></svg></button>
+            <button class="btn topbar-kofi-btn topbar-community-btn" id="btn-kofi" type="button" data-open-url="https://ko-fi.com/nyxih" title="Tip Nyxih on Ko-fi" aria-label="Tip Nyxih on Ko-fi"><img src="./assets/kofi-symbol.png" alt="" draggable="false" decoding="sync" /></button>
+            <span class="topbar-divider" aria-hidden="true"></span>
             <button class="btn btn-ghost window-close-inline" id="btn-close-companion" title="Hide Nyxih" aria-label="Hide Nyxih">✕</button>
           </div>
         </header>

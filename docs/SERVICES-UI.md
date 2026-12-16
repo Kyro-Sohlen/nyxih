@@ -1,9 +1,10 @@
 # Services UI — live window (with preview history)
 
 **Status:** live in **0.108.0** (2026-12-16); identity auto-fields in **0.108.1**
-(2026-12-16); community/support links in **0.108.2** (2026-12-16). The Services
-menu, window and incoming-request popup run on the main-process bridge to the
-deployed backend (`services.nyxih.com`, Worker v0.1.2; see
+(2026-12-16); community/support links in **0.108.2** (2026-12-16); SLIM
+community layout in **0.108.3** (2026-12-16). The Services menu, window and
+incoming-request popup run on the main-process bridge to the deployed backend
+(`services.nyxih.com`, Worker v0.1.2; see
 [SERVICES-ONLINE.md](SERVICES-ONLINE.md) and
 [SERVICES-DEPLOYMENT.md](SERVICES-DEPLOYMENT.md)). Sellers, listings, requests,
 reviews, reports and presence are live data; sample sellers/listings and the
@@ -24,11 +25,16 @@ end of this file as history.
 3. Inside the window, the top tabs switch between **Board**, **Post a service**,
    **Requests** and **My listings**. The left menu keeps the category tree and
    your live presence available everywhere.
-4. **Community & support:** Discord (`https://discord.gg/CnsBF6vJnN`) and Ko-fi
-   (`https://ko-fi.com/nyxih`) are one click away from the Companion topbar
-   (icon-only Discord/Tip buttons before Hide), **Settings → About**, the
-   Services menu footer, the Services sidebar and the tray menu. Links open in
-   your browser only on an explicit click; nothing opens automatically.
+4. **Community & support (SLIM, 0.108.3):** the Companion topbar carries a
+   34px Discord icon button and the official Ko-fi white-tile symbol button,
+   separated from the 34px red-hover Hide button by a 1px divider and 12px gap;
+   **Settings → About** has the official dark “Support me on Ko-fi” banner
+   (`#about-kofi`) plus **Join the Discord** and **Repository** links and the
+   optional-tips note. The Services menu footer has one quiet muted Discord
+   help link (`Need help or feedback? Join the Nyxih Discord`); the Services
+   window and its sidebar carry **no** Ko-fi or community block and no external
+   links. The tray menu keeps both entries. Links open in your browser only on
+   an explicit click; nothing opens automatically.
 
 ## Screens (live data)
 
@@ -42,12 +48,11 @@ end of this file as history.
 | Incoming request popup | A **standalone bottom-centre window** (its own BrowserWindow, 468×188) — not a modal in Services, and it opens even while the big Services window is closed. It shows only: **New request**, the Nyxih divider, one line `@From Astra: Requested to join "T16 Waystone carry — 5 runs" for "30 Chaos"`, then **Invite** and **Decline**. Invite accepts + sends one `/invite Astra`; Decline closes the popup and sends one `/w Astra Your request for "…" was declined.`. No cards, message, code, reply/invite copy blocks or explanatory copy. Copy-fallback and server errors stay inside the popup as a notice. |
 | Request modal | Buyer-side modal showing the server whisper `/w Character requests: …` (no product code), Copy whisper and **Send request** (one click = one game action; copy fallback when direct send fails, never retried). Closing without sending cancels the prepared server request. |
 | Reviews / Report / How it works | Live seller reviews (completed-request-only rule), report reasons/note submitted to moderation, and the safety/flow explanation. |
-| Community & support | Companion topbar: two icon-only buttons before Hide — Discord (“Join the Nyxih Discord”) then Tip (“Tip Nyxih on Ko-fi”). **Settings → About**: a “Community & support” row with Join the Discord, Tip Nyxih on Ko-fi and Repository, plus “Nyxih is free and GPL-3.0. Tips are optional and unlock nothing.” Companion Services menu footer and Services sidebar (below Stay safe): “Join the Discord” and “Tip Nyxih on Ko-fi”. Tray menu: the same two entries. Explicit clicks only; opened in the default browser through the main-process https-only `openExternal` gate (`http:`/`javascript:` blocked). None appear in popups, request/identity modals or forms, and nothing opens automatically. |
+| Community & support (SLIM) | Companion topbar: 34px Discord icon button (“Join the Nyxih Discord”) and official Ko-fi white-tile symbol button (`#btn-kofi`, “Tip Nyxih on Ko-fi”), then a 1px divider + 12px gap and the 34px red-hover Hide button; icon-only, no visible text. **Settings → About**: official dark “Support me on Ko-fi” banner (`#about-kofi`, 252×51) followed by Join the Discord and Repository links and “Nyxih is free and GPL-3.0. Tips are optional and unlock nothing.” Companion Services menu footer: one quiet muted line — “Need help or feedback? Join the Nyxih Discord”. The Services window/sidebar has **no** Ko-fi and no community block and zero external links. Tray menu: Join the Nyxih Discord and Tip Nyxih on Ko-fi (unchanged). Explicit clicks only; opened through the main-process https-only `openExternal` gate (`http:`/`javascript:` blocked). Nothing appears in popups, request/identity modals or forms, and nothing opens automatically. |
 
 Refreshed live screenshots live in `Documentation/media/`:
 
 - [Services board](../Documentation/media/services-board.png)
-- [Services sidebar — Stay safe + Community & support links (scrolled)](../Documentation/media/services-sidebar-community.png)
 - [Board while unlinked — browse, link banner, Link identity](../Documentation/media/services-board-unlinked.png)
 - [Link identity modal — auto Character/Level read-only from Client.txt + Refresh from Client.txt](../Documentation/media/services-identity-link.png)
 - [Link identity modal — missing Client.txt character/level: inline explanation + disabled Link](../Documentation/media/services-identity-missing.png)
@@ -58,13 +63,18 @@ Refreshed live screenshots live in `Documentation/media/`:
 - [Post a service + live preview](../Documentation/media/services-post.png)
 - [Board after publishing a bulk listing (live, own listing + 4 cards)](../Documentation/media/services-board-bulk.png)
 - [My listings (bump / pause / spots / delete gate)](../Documentation/media/services-my-listings.png)
-- [Companion Services menu (live “no active request” behaviour + community footer)](../Documentation/media/services-menu.png)
-- [Services menu — Community & support footer](../Documentation/media/services-menu-community.png)
-- [Companion topbar — icon-only Discord + Tip buttons before Hide (420 px)](../Documentation/media/companion-topbar.png)
-- [Companion topbar at 360 px — title clear of the three actions](../Documentation/media/companion-topbar-360.png)
-- [Settings → About — Community & support links + tips note](../Documentation/media/settings-about.png)
+- [Companion Services menu (live “no active request” behaviour; quiet Discord help line sits at the bottom)](../Documentation/media/services-menu.png)
+- [Services menu — quiet muted Discord help link (scrolled)](../Documentation/media/services-menu-help.png)
+- [Companion topbar — 34px Discord icon + official Ko-fi symbol button, divider, red-hover Hide (420 px)](../Documentation/media/companion-topbar.png)
+- [Companion topbar at 360 px — title clear of the 34px actions](../Documentation/media/companion-topbar-360.png)
+- [Settings → About — official dark Ko-fi banner, Discord + Repository links, tips note](../Documentation/media/settings-about.png)
 - [Offline banner + Retry](../Documentation/media/services-offline.png)
 - [AFK auto-presence — own listing leaves Available now](../Documentation/media/services-afk.png)
+
+Official Ko-fi assets: `Documentation/media/kofi-badge-dark.png` (README badge)
+and `Documentation/media/kofi-banner-dark.png` (About banner) are kept for docs
+and release notes; the in-app copies are `src/renderer/assets/kofi-symbol.png`
+(topbar button face) and `src/renderer/assets/kofi-banner-dark.png` (About).
 
 ## What is live now
 
@@ -112,16 +122,22 @@ Refreshed live screenshots live in `Documentation/media/`:
   voting or stars.
 - **Offline/retry:** an error banner with Retry appears when the backend is
   unreachable; cached rows stay visible, and Retry recovers without a restart.
-- **Community & support links (0.108.2):** the Companion topbar (icon-only
-  Discord then Tip buttons before Hide), Settings → About (Join the Discord,
-  Tip Nyxih on Ko-fi, Repository + “Nyxih is free and GPL-3.0. Tips are optional
-  and unlock nothing.”), the Companion Services menu footer and the Services
-  sidebar (below Stay safe) carry the Discord (`https://discord.gg/CnsBF6vJnN`)
-  and Ko-fi (`https://ko-fi.com/nyxih`) links; the tray menu has the same two
-  entries. Links are explicit-click only, open in the default browser through
-  the main-process https-only `openExternal` gate (`http:`/`javascript:`
-  blocked), and never appear in popups, request/identity modals or forms.
-  Window/menu/focus behaviour is unchanged from 0.108.1.
+- **Community & support links (SLIM, 0.108.3):** Discord
+  (`https://discord.gg/CnsBF6vJnN`) and Ko-fi (`https://ko-fi.com/nyxih`) are
+  deliberately light-touch. The Companion topbar has 34px actions: a 22px
+  Discord icon button, the official Ko-fi white-tile symbol button
+  (`#btn-kofi`), a 1px divider with a 12px total gap, then the 34px red-hover
+  Hide button — icon-only, no heart/Tip text button. Settings → About keeps the
+  “Community & support” row with the official dark “Support me on Ko-fi” banner
+  (`#about-kofi`, 252×51) first, then **Join the Discord** and **Repository**
+  links and “Nyxih is free and GPL-3.0. Tips are optional and unlock nothing.”
+  The Services menu footer carries a single quiet muted link — “Need help or
+  feedback? Join the Nyxih Discord” — and the Services window/sidebar has no
+  Ko-fi, no community block and no external links. The tray menu keeps both
+  entries. All links are explicit-click only, open in the default browser
+  through the main-process https-only `openExternal` gate (`http:`/
+  `javascript:`/`file:` blocked), and never appear in popups, request/identity
+  modals or forms. Window/menu/focus behaviour is unchanged from 0.108.1.
 - **Readable type scale:** Services text is at least 10.5 px and body copy is
   12.5–13 px.
 
@@ -163,10 +179,18 @@ Refreshed live screenshots live in `Documentation/media/`:
 - **0.108.1:** identity modal now auto-reads character + level from Client.txt
   (read-only, required, refreshable) and makes display name optional with a
   character fallback.
-- **0.108.2:** Discord and Tip (Ko-fi) links added to the Companion topbar
-  (icon-only, Discord then Tip), Settings → About, the Services menu footer,
-  the Services sidebar and the tray menu; explicit click only, https-only
-  `openExternal`; window/menu behaviour unchanged from 0.108.1.
+- **0.108.2:** initial community/support links (Discord + Ko-fi) in the
+  Companion topbar, Settings → About, Services and tray; explicit click only,
+  https-only `openExternal`; superseded by the SLIM layout below.
+- **0.108.3 (SLIM):** community links trimmed to the light-touch layout: 34px
+  topbar actions (22px Discord icon, official Ko-fi white-tile symbol button
+  `#btn-kofi`, 1px divider + 12px gap, 34px red-hover Hide; heart/Tip text
+  button removed), official dark “Support me on Ko-fi” banner in Settings →
+  About (plus Join the Discord + Repository + tips note), one quiet muted
+  Discord help link in the Services menu footer only, and **no** Ko-fi or
+  community block in the Services window/sidebar; tray unchanged; explicit
+  click only, https-only `openExternal`; window/menu/focus behaviour unchanged
+  from 0.108.1.
 
 ## Safety and trust rules (encoded in the live UI and bridge)
 
@@ -193,17 +217,22 @@ Refreshed live screenshots live in `Documentation/media/`:
 - `test/services-ui.test.mjs` (31 tests) checks the Companion menu, live window
   flows and DOM copy, the identity modal (read-only auto Character/Level,
   optional display name + fallback, Refresh from Client.txt, missing-field
-  gating), the community/support buttons (topbar icon-only Discord/Tip,
-  Services menu footer, Services sidebar, no links in modals/forms/popups),
+  gating), the SLIM community buttons (34px topbar Discord + official Ko-fi
+  symbol + divider + red-hover close, About dark banner + Discord/Repository,
+  quiet Discord-only Services menu line, Services window link-free, no links in
+  modals/forms/popups),
   no-network/no-game-input rule, readable type floor, request wording, icon
   pickers, live mapping, unlinked gating, offline/retry, bulk/beasts picker
   data, and main/IPC/preload/tray/settings/overlay wiring.
-- `test/community-links.test.mjs` (5) pins the exact Discord/Ko-fi/Repository
-  URLs and placements (Companion topbar icon-only order/aria, Settings → About,
-  Services menu footer, Services sidebar, tray), the single delegated
-  `[data-open-url]` handler, the https-only `openExternal` gate, click-only /
-  no-auto-open behaviour, the absence of links in minimal overlays, popups,
-  request/identity modals and forms, and the docs mentions.
+- `test/community-links.test.mjs` (5) pins the SLIM contract: exact
+  Discord/Ko-fi/Repository URLs and placements (topbar 34px Discord + official
+  Ko-fi symbol, order/divider/red-hover CSS, About dark banner + Discord/Repo +
+  note, one quiet Discord-only Services menu line, link-free Services window),
+  the official assets and `Documentation/media` copies, renderer-wide URL
+  placement (Ko-fi only in index.html + Settings; Discord only in index.html +
+  Settings + Services menu), the single delegated `[data-open-url]` handler,
+  the https-only `openExternal` gate, click-only/no-auto-open, the absence of
+  links in minimal overlays/popups/modals/forms, tray unchanged, and docs.
 - `test/services-bridge.test.mjs` (41) covers link/token encryption, the
   Client.txt auto-read identity contract (`character_required` /
   `character_invalid` / `level_required` with no API call, blank display-name
@@ -231,24 +260,36 @@ Refreshed live screenshots live in `Documentation/media/`:
   buttons or sample data. `servicesNoDemoOk` and `servicesIsolationOk` are
   reported in `.smoke/report.json`; the 27 Services flags are unchanged from
   0.108.0 and this port adds no panel-activation flags.
-- **Community & support smoke** (same run): `communityLinksOk` asserts the
-  topbar has exactly two icon-only `[data-open-url]` buttons (Discord then Tip,
-  exact URLs/titles/aria, sprites, 30×30 styling, 112 px topbar padding) before
-  Hide at 420 px and at the 360 px minimum width with the title clear of the
-  three actions; Settings → About carries Join the Discord / Tip Nyxih on
-  Ko-fi / Repository plus the GPL/tips note; the Services menu footer and the
-  Services sidebar (below Stay safe) carry both links; the tray menu has the
-  same two entries. Main-process `shell.openExternal` is stubbed to record
-  URLs, so clicking the topbar, About, menu and sidebar controls verifies the
-  exact https targets without opening a browser; `http:`/`javascript:`/`file:`
-  requests are blocked and tampered non-https attributes open nothing.
-  `communityLinksOk` is in `.smoke/report.json` with `communityLinksDetails`
-  (per-surface flags, recorded opens, failures; empty on pass) and the smoke
-  asserts popups, request/identity modals, Helper, timer, price popup, note,
-  regex palette and the live-search popup contain no community links.
+- **Community & support smoke (SLIM)** (same run): `communityLinksOk` asserts
+  the topbar has exactly two icon-only `[data-open-url]` buttons in order
+  `#btn-discord` (22px icon) → `#btn-kofi` (official `kofi-symbol.png`, 321×258,
+  centred with `pointer-events:none`) → 1px `.topbar-divider` → `#btn-close-companion`,
+  with exact titles/aria/URLs, no `#btn-tip`/`i-heart`, 34px action sizes, 6px
+  Discord↔Ko-fi gap, 6+1+5 = 12px Ko-fi↔Close gap, no overlapping hit rects,
+  centre hit-tests landing on the right control, 140px topbar right padding and
+  title clearance at 420px and the 360px minimum width. Settings → About has
+  the official dark `kofi-banner-dark.png` banner (980×198 natural, ~252×51,
+  `#about-kofi` → Ko-fi URL) plus `#about-discord` and `#about-repository` and
+  the exact GPL/tips note, with no `#about-tip` text link; the Services menu
+  footer has one quiet 12px underlined Discord link (`#services-menu-help` /
+  `#services-menu-discord`, no Ko-fi, no community block); the Services window
+  has zero external links, no sidebar community block, and Stay safe is the
+  last sidebar block. Main-process `shell.openExternal` is stubbed to record
+  URLs, so clicking the topbar, About and menu controls verifies the exact
+  https targets without opening a browser (topbar Discord+Ko-fi, About
+  Ko-fi+Discord+Repository, menu Discord); `http:`/`javascript:`/`file:`
+  requests are blocked and tampered non-https attributes open nothing, and
+  nothing opens before the clicks. `communityLinksOk` is in
+  `.smoke/report.json` with `communityLinksDetails` (stubbed, topbar,
+  topbarCompact, topbarClicks, topbarTamper, about, aboutClicks, menu,
+  menuClicks, services, httpsOnly, noAutoOpen, minimal, opened, failures; empty
+  failures on pass) and the smoke asserts popups, request/identity modals,
+  Helper, timer, price popup, note, regex palette and the live-search popup
+  contain no community links. Tray static checks remain unchanged.
 - `npm run audit:overlay` (125 checks) includes the Services identity contract,
-  the community/support placements + https-only/no-minimal-link checks and the
-  tray Discord/Ko-fi check, plus the updated backend/smoke assertions.
+  the SLIM community/support placements + assets + https-only/no-auto-open/
+  no-minimal-link checks and the tray Discord/Ko-fi check, plus the updated
+  backend/smoke assertions.
 - Backend: `node --test services/test/services.test.mjs` (10/10) and
   `node scripts/services-online-check.mjs` (20/20, v0.1.2, custom domain); see
   [SERVICES-DEPLOYMENT.md](SERVICES-DEPLOYMENT.md).

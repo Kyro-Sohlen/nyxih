@@ -214,6 +214,37 @@
   line-height: 1.45;
 }
 
+.about-kofi {
+  display: block;
+  width: 252px;
+  max-width: 100%;
+  border-radius: 8px;
+  line-height: 0;
+  text-decoration: none;
+  transition: filter 120ms ease, box-shadow 120ms ease;
+}
+
+.about-kofi img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.about-kofi:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 0 0 1px var(--brass-line);
+}
+
+.about-kofi:focus-visible {
+  box-shadow: 0 0 0 2px var(--brass-line);
+  outline: none;
+}
+
+.about a.about-kofi:hover {
+  text-decoration: none;
+}
+
 /* ---------- price results ---------- */
 
 .item-title {
@@ -3134,27 +3165,24 @@
   background: rgba(0,0,0,.18); color: var(--faint); font-size: 12px; line-height: 1.45;
 }
 .services-menu-note strong { color: var(--muted); font-weight: 600; }
-.services-menu-community {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 8px 10px;
-  border: 1px solid var(--stroke);
-  border-radius: 8px;
-  background: rgba(0, 0, 0, 0.14);
+.services-menu-help {
+  margin: 0;
+  padding: 2px 2px 0;
+  color: var(--faint);
+  font-size: 12px;
+  line-height: 1.5;
 }
-.services-menu-community .eyebrow { font-size: 10.5px; }
-.services-menu-links { display: flex; flex-wrap: wrap; gap: 4px 14px; }
-.services-menu-link {
+.services-menu-help-link {
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--brass);
-  font: 600 12px var(--font);
+  color: var(--muted);
+  font: inherit;
   cursor: pointer;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
-.services-menu-link:hover { color: var(--brass-bright); text-decoration: underline; }
+.services-menu-help-link:hover { color: var(--brass-bright); }
 
 /* ---------------- Regex builder ---------------- */
 .regex-builder-card { margin-bottom: 10px; }

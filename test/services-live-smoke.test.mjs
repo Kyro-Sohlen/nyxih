@@ -665,9 +665,24 @@ test('Services live smoke contract: runSmoke uses the live SMOKE hooks and no pr
     'settings-about',
     'checkNoCommunityLinks',
     'communityLinkFailures',
+    'btn-kofi',
+    'kofi-symbol.png',
+    'kofi-banner-dark.png',
+    'services-menu-help',
+    'services-menu-discord',
     "'SMOKE_OK'"
   ]) {
     assert.ok(main.includes(needle), `runSmoke should use ${needle}`);
+  }
+  // Removed 0.108.2 markup/captures must be gone from the SLIM smoke.
+  for (const gone of [
+    '#btn-tip',
+    '#about-tip',
+    'services-sidebar-community',
+    "capture(companionWindow, 'services-menu-community')",
+    "capture(servicesWindow, 'services-sidebar-community')"
+  ]) {
+    assert.equal(main.includes(gone), false, `runSmoke must not use removed 0.108.2 marker ${gone}`);
   }
   // Community links are clicked through the DOM and recorded by a shell.openExternal
   // stub; smoke never calls openExternal directly with a community URL.
@@ -756,15 +771,23 @@ test('Services live smoke contract: runSmoke uses the live SMOKE hooks and no pr
   assert.equal(/window.?focus|non-activating/i.test(uiDoc), false, 'SERVICES-UI.md must not bring back window-focus material');
   assert.equal(/window.?focus|non-activating/i.test(designDoc), false, 'SERVICES.md must not bring back window-focus material');
   assert.equal(fs.existsSync(new URL('../docs/WINDOW-FOCUS-POLICY.md', import.meta.url)), false);
-  // 0.108.2 community/support links: exact placements documented, no focus material added.
+  // 0.108.3 SLIM community/support links: exact placements + official assets documented.
   assert.ok(uiDoc.includes('Community & support'));
   assert.ok(uiDoc.includes('https://discord.gg/CnsBF6vJnN'));
   assert.ok(uiDoc.includes('https://ko-fi.com/nyxih'));
-  assert.ok(uiDoc.includes('0.108.2'));
-  assert.ok(designDoc.includes('Community & support links (0.108.2)'));
+  assert.ok(uiDoc.includes('official Ko-fi'));
+  assert.ok(uiDoc.includes('kofi-symbol.png'));
+  assert.ok(uiDoc.includes('kofi-banner-dark.png'));
+  assert.ok(uiDoc.includes('kofi-badge-dark.png'));
+  assert.ok(uiDoc.includes('0.108.3'));
+  assert.equal(uiDoc.includes('services-menu-community'), false);
+  assert.equal(uiDoc.includes('services-sidebar-community'), false);
+  assert.ok(designDoc.includes('Community & support links (SLIM, 0.108.3)'));
+  assert.ok(designDoc.includes('kofi-symbol.png'));
+  assert.ok(designDoc.includes('kofi-banner-dark.png'));
   assert.ok(designDoc.includes('https://discord.gg/CnsBF6vJnN'));
   assert.ok(designDoc.includes('https://ko-fi.com/nyxih'));
-  assert.ok(designDoc.includes('0.108.2'));
+  assert.ok(designDoc.includes('0.108.3'));
 });
 
 test('Services live smoke contract: audit encodes the live-wired Services checks', () => {
@@ -778,7 +801,7 @@ test('Services live smoke contract: audit encodes the live-wired Services checks
     'Services startup smoke runs live-wired on the deterministic SMOKE transport with recorded game sends and no preview-era checks',
     'Services New request is a standalone bottom-centre live popup (not a Services modal), works with Services closed, and records one Invite/Decline game action',
     'Services identity modal auto-reads Client.txt character/level (read-only, required) and keeps display name optional with a character fallback',
-    'Community & support links (Discord + Ko-fi) are wired in the topbar, Settings About, Services menu/sidebar and tray only on explicit https clicks, never in minimal overlays',
+    'Community & support links follow the SLIM layout (34px topbar Discord + official Ko-fi symbol, About dark banner, one quiet Services-menu Discord link, tray unchanged) and never appear in Services/minimal overlays',
     'Tray exposes Discord and Ko-fi support links through shell.openExternal only on click'
   ]) {
     assert.ok(audit.includes(phrase), `audit should contain the live check: ${phrase}`);

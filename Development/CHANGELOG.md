@@ -1,5 +1,62 @@
 # Changelog
 
+## 0.108.3 - 2026-12-16 - Slim Discord + official Ko-fi buttons
+
+### Feedback addressed
+
+- 0.108.2 put small generic-heart icons close to the close X, and repeated the
+  Ko-fi link across Services, Services sidebar, About and tray. Feedback: icons
+  should fill their buttons, sit further from X to avoid misclicks, use the
+  official Ko-fi branding, and not be spread across so many places. This release
+  is the slim version.
+
+### New layout
+
+- **Companion topbar:** 34×34px buttons; Discord mark now 22px; **Ko-fi is the
+  official white-tile cup symbol** (`src/renderer/assets/kofi-symbol.png`,
+  black cup + orange heart) filling its button face; generic heart removed.
+  A 1px divider plus a 12px total gap separates the community pair from the
+  close X (X is 34px with an 18px glyph and red hover). Discord↔Ko-fi gap 6px;
+  topbar right padding 140px so “Custom hotkeys” still fits at 360px.
+  Icon-only, tooltips/aria “Join the Nyxih Discord” / “Tip Nyxih on Ko-fi”,
+  exact `data-open-url` URLs, no auto-open.
+- **Settings → About:** the official dark **“Support me on Ko-fi” banner**
+  (`src/renderer/assets/kofi-banner-dark.png`, 252px wide) is now the Ko-fi
+  button; **Join the Discord** and **Repository** stay text links, with the
+  “Nyxih is free and GPL-3.0. Tips are optional and unlock nothing.” note.
+  No stacked badge in-app; the official dark stacked badge
+  (`Documentation/media/kofi-badge-dark.png`) is used in the README/docs.
+- **Services (slim):** removed the Ko-fi link, the Community & support footer
+  block and the Services window sidebar block. The Services menu now has one
+  quiet muted line — **“Need help or feedback? Join the Nyxih Discord”** — and
+  the Services window has **zero** external links. Services stays a listing
+  utility, not a support funnel.
+- **Tray:** unchanged — Join the Nyxih Discord / Tip Nyxih on Ko-fi.
+- **Clean surfaces unchanged:** no links in New request/live-search popups,
+  Helper, timer, Price Check, Trade Search, Notes, Regex, Market, Compare,
+  lens, request/identity modals or startup; click-only https external open.
+- **Assets:** official Ko-fi symbol and dark banner copied into
+  `src/renderer/assets/`; official dark badge + banner copied into
+  `Documentation/media/`. No ChatGPT-derived art used.
+- No window, menu, focus, tray-entry or Services-flow behaviour changed.
+
+### Verification
+
+- Automated checks: **452/452**; overlay audit: **125** checks.
+- QA suites: **99/99** (bridge 41, UI 31, log 8, catalog 7, live-smoke 7,
+  community-links 5); backend 10/10; online check 20/20.
+- Dev startup smoke: `SMOKE_OK` — 27/27 Services flags plus updated
+  `communityLinksOk` for the slim layout (official Ko-fi asset/topbar geometry
+  and divider at 420 + 360, About banner link, quiet Services Discord-only
+  link, zero Services-window links, tray entries, https-only/tamper blocking,
+  click-only, no links in minimal overlays), 0 renderer errors, 0 hotkey
+  failures.
+- Installed 0.108.2 auto-updated to 0.108.3; installed startup smoke recorded
+  after the release build.
+- Screenshots refreshed: `companion-topbar.png`, `companion-topbar-360.png`,
+  `settings-about.png`, `services-menu.png`; obsolete
+  `services-menu-community.png` / `services-sidebar-community.png` removed.
+
 ## 0.108.2 - 2026-12-16 - Discord and Tip buttons
 
 ### Added

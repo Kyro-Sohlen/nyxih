@@ -30,7 +30,7 @@ Download the latest `Nyxih-x.y.z-setup.exe` from
 | --- | --- | --- | --- |
 | **Lens** | while Path of Exile is focused | 56×56 | Never hides while the game is focused. Press and drag the N mark to move it anywhere (position is remembered); a click without movement opens the companion. Alt-tab away and the lens hides; the tray icon remains. Opacity slider in Settings. |
 | **Tray** | always | — | Tray icon with **Open Nyxih**, **Services**, **Join the Nyxih Discord**, **Tip Nyxih on Ko-fi** and **Exit Nyxih**; tooltip distinguishes focused / running / not running. |
-| **Companion** | on demand | 443×682 | Opens on **Nyxih Helper** (area guide options) or **Stopwatch** (panel, timers, categories, saved runs); the campaign feed, notes, regex and settings share the same panel. The topbar has icon-only **Discord** and **Tip (Ko-fi)** buttons; full links live in **Settings → About** and the **Services** menu/sidebar. Hidden until you click the lens or press `Ctrl+Shift+H`. Remembers its position. |
+| **Companion** | on demand | 443×682 | Opens on **Nyxih Helper** (area guide options) or **Stopwatch** (panel, timers, categories, saved runs); the campaign feed, notes, regex and settings share the same panel. The topbar has icon-only **Discord** and official **Ko-fi** buttons, spaced away from the close control. The full support links live in **Settings → About**; the Services menu has a single quiet Discord help link. Hidden until you click the lens or press `Ctrl+Shift+H`. Remembers its position. |
 | **Nyxih Helper** | while the current area has guide information | fits content | Compact per-area checklist pinned over the game. Move it from its header/grip. It appears only when the area has guide information (campaign zones, hideouts, towns) and stays hidden in maps or areas with no info. Click-through is controlled from Nyxih Helper. |
 | **Price check** | on `Alt+Q` | 520 wide, fits content | First open appears at the cursor; afterwards it remembers its position. Shows filters and listings. Closes when you click away or press `Esc`. |
 | **Services** | from the Companion rail or tray | 1180×820 | Live online listing board for in-game services (boss/trial/map/leveling carries, crafting services, bulk exchange): browse without linking, then link a lightweight identity to post listings, set presence, send requests and receive the standalone New request popup. Character and level are auto-read from Client.txt (required); display name is optional and defaults to the character. Served by `https://services.nyxih.com` (Cloudflare Worker + D1); AFK/return and accepted-buyer area join/leave are read passively from your Client.txt and update presence/open spots. No payments, escrow, chat or account access; one user click = at most one game action. |
@@ -64,10 +64,26 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.108.2
+## Status: 0.108.3
+
+- **Slim Discord + Ko-fi buttons (0.108.3).** Refines 0.108.2 after feedback
+  that repeating the official Ko-fi button across Services was too intrusive:
+  - **Companion topbar:** 34px icon-only buttons — Discord mark then the
+    **official Ko-fi cup symbol** (white tile, fills the button) — separated
+    from the close X by a divider and a wider gap to avoid misclicks.
+  - **Settings → About:** the **official dark “Support me on Ko-fi” banner**
+    button, plus **Join the Discord** and **Repository** text links and the
+    “free and GPL-3.0; tips optional and unlock nothing” note.
+  - **Services:** no Ko-fi button and no sidebar block — only one quiet
+    “Need help or feedback? Join the Nyxih Discord” text link in the Services
+    menu footer. Services stays a utility, not a support funnel.
+  - **Tray:** Join the Nyxih Discord · Tip Nyxih on Ko-fi (unchanged).
+  - Minimal overlays, popups, request/identity modals and startup remain
+    link-free; links are click-only through the https-only external-open path.
 
 - **Discord + Tip buttons (0.108.2).** Community and optional support links, with
-  no change to window/menu behaviour or the Services flow:
+  no change to window/menu behaviour or the Services flow (layout refined in
+  0.108.3 to the slim placement above):
   - **Companion topbar:** icon-only **Discord** and **Tip** buttons next to the
     close control (tooltips “Join the Nyxih Discord” / “Tip Nyxih on Ko-fi”);
     no visible text, no auto-open.
@@ -623,5 +639,12 @@ guide coverage is still incomplete.
 `version.json` at the repo root is the manifest (data version, download URLs). Data updates
 replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
+
+## Community & support
+
+Join the **[Nyxih Discord](https://discord.gg/CnsBF6vJnN)** for help, feedback
+and updates. Nyxih is free and GPL-3.0; tips are optional and unlock nothing.
+
+<a href="https://ko-fi.com/nyxih"><img src="Documentation/media/kofi-badge-dark.png" height="72" alt="Support me on Ko-fi"></a>
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.

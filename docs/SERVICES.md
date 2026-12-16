@@ -3,8 +3,10 @@
 **Status:** v1 **live in 0.108.0** (2026-12-16); **0.108.1** (2026-12-16) adds
 Client.txt auto-read character/level identity fields (display name optional,
 character fallback); **0.108.2** (2026-12-16) adds Discord/Ko-fi community and
-support links (topbar, Settings → About, Services menu/sidebar, tray; click-only
-https `openExternal`). The Cloudflare Worker + D1 backend (v0.1.2) is deployed at
+support links; **0.108.3** (2026-12-16) applies the **SLIM** layout (34px
+topbar Discord + official Ko-fi symbol, About dark banner, one quiet Discord
+link in the Services menu, no Services Ko-fi/sidebar block, tray unchanged).
+The Cloudflare Worker + D1 backend (v0.1.2) is deployed at
 `https://services.nyxih.com` (fallback `nyxih-services.kyro-sohlen.workers.dev`;
 deploy record and 20/20 online check in
 [`SERVICES-DEPLOYMENT.md`](SERVICES-DEPLOYMENT.md)). The main-process live
@@ -638,33 +640,45 @@ Cloudflare Worker + D1 on the free plan.
    keep working fully local until the spec/UI is approved? (Recommended: local
    `wrangler dev` first, deploy when the UI is ready.)
 
-## 12. Community & support links (0.108.2)
+## 12. Community & support links (SLIM, 0.108.3)
 
 Discord (`https://discord.gg/CnsBF6vJnN`) and Ko-fi (`https://ko-fi.com/nyxih`)
 are the only outbound community/support links; the repository remains
 `https://github.com/Kyro-Sohlen/nyxih`.
 
-- **Companion topbar:** two icon-only buttons before Hide — Discord (“Join the
-  Nyxih Discord”) first, Tip (“Tip Nyxih on Ko-fi”) second. The shared topbar
-  reserves 112 px on the right so the title clears all three actions at the
-  360–420 px widths.
-- **Settings → About:** a “Community & support” row with Join the Discord, Tip
-  Nyxih on Ko-fi and Repository, plus “Nyxih is free and GPL-3.0. Tips are
-  optional and unlock nothing.”
-- **Services menu footer** and **Services sidebar** (below Stay safe): the same
-  two links; **tray menu**: “Join the Nyxih Discord” and “Tip Nyxih on Ko-fi”
+- **Companion topbar (34px actions):** 22px inline Discord mark button
+  (`#btn-discord`, “Join the Nyxih Discord”) → official Ko-fi white-tile symbol
+  button (`#btn-kofi`, `kofi-symbol.png`, “Tip Nyxih on Ko-fi”) → 1px
+  `.topbar-divider` with 6px + 1px + 5px = 12px total gap → 34px Hide button
+  with a red hover. Icon-only (no visible text, no heart/Tip text button); the
+  topbar reserves 140px on the right so the title clears the actions at
+  360–420px.
+- **Settings → About:** a “Community & support” row with the official dark
+  “Support me on Ko-fi” banner first (`#about-kofi`, `kofi-banner-dark.png`,
+  ~252×51, linking to Ko-fi), then **Join the Discord** and **Repository** text
+  links, plus “Nyxih is free and GPL-3.0. Tips are optional and unlock nothing.”
+  There is no separate Tip text link and no stacked badge in-app.
+- **Services (slim):** no Ko-fi and no sidebar community block; the Services
+  window and its sidebar have zero external links (the sidebar ends at Stay
+  safe). The Services menu footer carries one quiet muted line — “Need help or
+  feedback? Join the Nyxih Discord” — and nothing else.
+- **Tray menu (unchanged):** “Join the Nyxih Discord” and “Tip Nyxih on Ko-fi”
   between Services and Exit.
 - All links are explicit clicks only; nothing opens automatically. They go
   through the existing main-process `nyxih:open-external` handler, which accepts
-  only `https://` URLs (`http:`, `javascript:` and `file:` are blocked); the
-  Services sidebar also ignores non-https `data-url` values renderer-side. No
+  only `https://` URLs (`http:`, `javascript:` and `file:` are blocked). No
   community links appear in popups, request/identity/report/review modals,
-  forms or minimal overlays.
+  forms or minimal overlays, and the Services window has no external links.
 - Tips are optional and unlock nothing; Services stays a listing board only —
   no payments, escrow, chat or account access, and no account-access/automation
   services. Window/menu/focus behaviour is unchanged from 0.108.1.
-- Implementation: `.topbar-actions [data-open-url]` (`src/renderer/index.html`
-  + delegated handler in `src/renderer/js/app.js`), `#about-community`
-  (`views/settings.js`), `#services-menu-community` (`views/services.js`),
-  `#services-side-community` (`services-window.js`, `open-url` action with
-  renderer https guard) and `src/main/tray.js`.
+- Implementation: `.topbar-actions` (`#btn-discord`, `#btn-kofi`,
+  `.topbar-divider`, `#btn-close-companion` in `src/renderer/index.html` +
+  `src/renderer/styles/base.css` + delegated handler in
+  `src/renderer/js/app.js`), `#about-community` / `#about-kofi`
+  (`views/settings.js` + `views.css`), `#services-menu-help` /
+  `#services-menu-discord` (`views/services.js` + `views.css`) and
+  `src/main/tray.js`. Official assets: `src/renderer/assets/kofi-symbol.png`
+  (321×258, topbar) and `kofi-banner-dark.png` (980×198, About);
+  `Documentation/media/kofi-badge-dark.png` (README badge) and
+  `Documentation/media/kofi-banner-dark.png` are kept for docs/release.

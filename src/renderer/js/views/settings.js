@@ -71,9 +71,9 @@ export function render(ctx) {
       <span>Nyxih reads Path of Exile's <strong>Client.txt</strong> automatically to track your current area, and your clipboard when you press the hotkey. It never reads game memory or game files, and it never sends input to the game.</span>
       <div class="about-community" id="about-community">
         <span class="about-community-title">Community &amp; support</span>
+        <a id="about-kofi" class="about-kofi" data-action="open-link" data-url="${esc(LINKS.support)}" aria-label="Support me on Ko-fi"><img src="./assets/kofi-banner-dark.png" alt="Support me on Ko-fi" draggable="false" decoding="sync" /></a>
         <span class="about-community-links">
           <a data-action="open-link" data-url="${esc(LINKS.discord)}" id="about-discord">Join the Discord</a>
-          <a data-action="open-link" data-url="${esc(LINKS.support)}" id="about-tip">Tip Nyxih on Ko-fi</a>
           <a data-action="open-link" data-url="${esc(LINKS.repository)}" id="about-repository">Repository</a>
         </span>
         <span class="about-community-note">Nyxih is free and GPL-3.0. Tips are optional and unlock nothing.</span>

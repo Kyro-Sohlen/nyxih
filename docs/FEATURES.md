@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.108.2 (2026-12-16)
+**Status:** current as of 0.108.3 (2026-12-16)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -183,7 +183,22 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   as `-1 Prefix Modifier allowed` keep their sign; when a two-allocation pair
   has no listings the check falls back to one allocation and shows an
   **allocation relaxed** chip. See [ENHANCEMENT-FILTERS.md](ENHANCEMENT-FILTERS.md).
-- **Discord + Tip buttons (0.108.2):**
+- **Slim Discord + Ko-fi buttons (0.108.3):**
+  - **Companion topbar:** 34px icon-only buttons — Discord mark, then the
+    official Ko-fi cup symbol (white tile filling the button) — with a divider
+    and wider gap before the close X so misclicks are unlikely. Tooltips/aria
+    “Join the Nyxih Discord” / “Tip Nyxih on Ko-fi”.
+  - **Settings → About:** official dark **“Support me on Ko-fi”** banner button,
+    plus **Join the Discord** and **Repository** text links and the “free and
+    GPL-3.0; tips optional, unlock nothing” note.
+  - **Services:** deliberately no Ko-fi and no sidebar block — only one quiet
+    “Need help or feedback? Join the Nyxih Discord” text link in the Services
+    menu footer. Services stays a listing utility, not a support funnel.
+  - **Tray:** Join the Nyxih Discord / Tip Nyxih on Ko-fi.
+  - No links in the New request/live-search popups, Helper, timer, Price Check,
+    Trade Search, Notes, Regex, Market, Compare, lens, request/identity modals
+    or startup; click-only https URLs, no auto-open.
+- **Discord + Tip buttons (0.108.2; layout refined in 0.108.3):**
   - Icon-only **Discord** and **Tip (Ko-fi)** buttons in the Companion topbar
     next to the close control; tooltips “Join the Nyxih Discord” / “Tip Nyxih on
     Ko-fi”; no visible text, no auto-open, no nagging.
