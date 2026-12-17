@@ -2,7 +2,7 @@
 
 **Canonical global rules:** `C:\AI\AI_Memory\AGENTS.md` (entry `C:\AI\AGENTS.md`, router `C:\AI\AI_Memory\ROOT_ROUTER.md`).
 **Project root:** `C:\AI\Projects\Nyxih`
-**Current release:** 1.0.2 (2026-12-17/18). Always verify from `package.json`, `version.json`, `git log`, and `Memory/HANDOFF.md` — never from conversation memory.
+**Current release:** 1.0.3 (2026-12-18). Always verify from `package.json`, `version.json`, `git log`, and `Memory/HANDOFF.md` — never from conversation memory.
 
 > **Local Qwen runs through Bionic on this machine.** Bionic may open a different workspace folder, so first run `Get-Location` and `Set-Location 'C:\AI\Projects\Nyxih'`; use absolute paths. Before editing, read **`docs/QWEN-OPERATIONS-HANDBOOK.md` in full** (the complete runbook: architecture, Git/GitHub/release, Cloudflare/backend, testing, adding features/data, landmines). Then read `Memory/HANDOFF.md` and the newest entries in `Memory/LOCAL_MODEL_LOG.md`.
 >
@@ -21,7 +21,7 @@
 
 1. **No game memory, game files, process injection, packets or automated gameplay.** The only game inputs are the game's own `Client.txt` (read-only passive watcher plus explicit refresh), user-initiated clipboard/screen reads, and explicit game actions (one copy/chat/travel/Services/Regex action per user press/click). No loops, macros, auto-retries, movement or clicks.
 2. **`Client.txt` is passive and local.** The campaign tracker and Services log bridge tail it while Nyxih runs (documented in `PRIVACY.md` and `Documentation/TOS-NOTES.md`). Do not add continuous clipboard/screen polling or any new file readers for game information.
-3. **Services identity is intentionally not GGG-OAuth verified.** Characters come from the GGG account list via the user's local trade-login session (or the Client.txt/manual fallback); only the selected character/level and explicit profile fields go to Nyxih Services. GGG session cookies never go to `services.nyxih.com`. No secrets in either repo.
+3. **Services identity is intentionally not GGG-OAuth verified.** Characters come from the GGG account list via the user's local trade-login session (or the Client.txt/manual fallback); only the selected character/level and explicit profile fields go to Nyxih Services. GGG session cookies never go to `services.nyxih.com`. No secrets in either repo. **Realm scope (1.0.3):** the dropdown/login row follow the running game (Post new follows its Game select); GGG is authoritative for a realm when available; Log in/Switch clears that realm's old session first and never silently reuses another account.
 4. **`%APPDATA%\Nyxih` and `%LOCALAPPDATA%\Programs\nyxih` are user/install state.** Settings, caches, tokens and progress live in `%APPDATA%\Nyxih`; never write beside the executable or into `resources\app`. Never edit installed files in place — build and install a setup.
 5. **Legal/notice:** GPL-3.0-only; keep `LICENSE`, `NOTICE.md`, `PRIVACY.md`, `SECURITY.md`; keep the non-affiliation disclaimer visible. Fonts/attribution are settled — do not revisit licence/font decisions unless the user asks.
 6. **Update chain:** do not rename the repo, `main` branch, artifact patterns (`Nyxih-<ver>-setup.exe`, `portable.exe`, blockmap, `latest.yml`), `appId`, or update URLs. `latest.yml` is mandatory for updates. `version.json` and `test/licensing.test.mjs` are version-coupled; keep them in sync on every release.
@@ -32,7 +32,7 @@
 ```powershell
 Set-Location 'C:\AI\Projects\Nyxih'
 $env:ELECTRON_RUN_AS_NODE = $null    # always before Electron/smoke/build
-node --test test/*.test.mjs           # full suite: 534 tests at 1.0.2; there is NO `npm test`
+node --test test/*.test.mjs           # full suite: 535 tests at 1.0.3; there is NO `npm test`
 node scripts/overlay-input-audit.cjs  # 126 checks at 1.0.2
 npm run validate:data                 # 2 files valid, 31 expected duplicate-zone warnings at 1.0.2
 git diff --check
@@ -48,7 +48,7 @@ git diff --check
 - Daily work: small commit on `main` → `git push origin main`. Do not force-push, rewrite history, delete tags/releases, or move published tags.
 - Release: bump `package.json`/lock, `version.json`, `NOTICE.md`, `README.md`, `docs/FEATURES.md`, `test/licensing.test.mjs`, `Development/CHANGELOG.md`; write `.smoke/release-notes-<ver>.md` and run `node scripts/check-release-notes.mjs`; verify; commit `Release Nyxih <ver>`; push; tag `v<ver>`; push tag; watch CI; download/verify assets; publish custom notes with `gh release edit`; record sizes/checksums/CI/URLs in CHANGELOG; commit `Record the <ver> release`.
 - **CI does not run the full test suite** — it runs `validate:data`, `audit:overlay`, builds and attaches assets. Run all tests locally before tagging.
-- Cloudflare: **not in the public repo.** Worker + D1 source and deploy/rollback runbook live in `C:\AI\Projects\nyxih-services` (`docs/SERVICES-DEPLOYMENT.md`). Read its README/runbook before any deploy; use `npx wrangler whoami` → `npx wrangler deploy`; migrations only via new `migrations/000N_*.sql` + `wrangler d1 migrations apply nyxih-services --remote`; never edit an applied migration; never commit tokens, D1/account IDs or Worker version IDs to the public repo. No backend deploy is needed for client-only changes (1.0.2 changed no backend).
+- Cloudflare: **not in the public repo.** Worker + D1 source and deploy/rollback runbook live in `C:\AI\Projects\nyxih-services` (`docs/SERVICES-DEPLOYMENT.md`). Read its README/runbook before any deploy; use `npx wrangler whoami` → `npx wrangler deploy`; migrations only via new `migrations/000N_*.sql` + `wrangler d1 migrations apply nyxih-services --remote`; never edit an applied migration; never commit tokens, D1/account IDs or Worker version IDs to the public repo. No backend deploy is needed for client-only changes (1.0.2 and 1.0.3 changed no backend).
 
 ## Map (current)
 
@@ -64,7 +64,7 @@ git diff --check
 | `src/main/data/` | campaign loader, matrix engine (`matrix/engine.js`, `schema.sql`) |
 | `src/renderer/js/` + `views/` + `styles/` | vanilla ES-module UI; `services-window.js`, `search.js`, `price-window.js` are the big ones; no bundler/build step |
 | `data/` | PoE1/PoE2 campaign/guide JSON + local SQLite matrices; `game/` and `poe2/pob/` are ignored local snapshots |
-| `test/` | 73 `*.test.mjs` files + fixtures; full run is `node --test test/*.test.mjs` |
+| `test/` | 74 `*.test.mjs` files + fixtures; full run is `node --test test/*.test.mjs` |
 | `scripts/` | data builders/audits, release-notes checker, installer, probes |
 | `docs/` | authoritative current specs; see **`docs/QWEN-OPERATIONS-HANDBOOK.md`** |
 | `Memory/` | handoff + changelog journal; older files are historical |
@@ -76,4 +76,4 @@ git diff --check
 
 Read **`Memory/HANDOFF.md`** (current snapshot, release links, verification evidence, open items) and **`Memory/LOCAL_MODEL_LOG.md`** (what happened since). Then `docs/QWEN-OPERATIONS-HANDBOOK.md`, `Development/CHANGELOG.md` (top entries), and the docs for the area you are changing.
 
-Known current follow-ups (details in handbook): both GGG character-list realms are confirmed working (PoE1 live-verified, PoE2 confirmed live by the user on 2026-12-18); `src/main/trade/http.js` User-Agent still says `Nyxih/1.0.0`; a few old docs are historical (banners point to the handbook). Do not guess at gameplay/data facts — check the authoritative docs and tests.
+Known current follow-ups (details in handbook): both GGG character-list realms are confirmed working (PoE1 live-verified, PoE2 confirmed live by the user on 2026-12-18); 1.0.3 fixed realm scoping and fresh GGG login/switch; `src/main/trade/http.js` User-Agent still says `Nyxih/1.0.0`; a few old docs are historical (banners point to the handbook). Do not guess at gameplay/data facts — check the authoritative docs and tests.

@@ -1,7 +1,7 @@
 # Nyxih — Local Model / Bionic Operations Handbook
 
 **Audience:** local Qwen 3.6 35B running through **Bionic** on this PC, and any future AI or human taking over maintenance.
-**Current snapshot:** 2026-12-18, Nyxih **1.0.2**, commit `58918b68` (`Record the 1.0.2 release`), release tag `v1.0.2`.
+**Current snapshot:** 2026-12-18, Nyxih **1.0.3**, release commit `f73abd43` (`Release Nyxih 1.0.3`), release tag `v1.0.3`.
 **Canonical entry instructions:** `AGENTS.md` in the repo root. Global machine rules: `C:\AI\AI_Memory\AGENTS.md` (entry `C:\AI\AGENTS.md`, router `C:\AI\AI_Memory\ROOT_ROUTER.md`).
 **Repo root:** `C:\AI\Projects\Nyxih`
 **Private backend repo:** `C:\AI\Projects\nyxih-services` (Cloudflare Worker + D1; only when the task is explicitly backend/Cloudflare work).
@@ -47,7 +47,7 @@ This handbook is the full runbook: how Nyxih is built, how to fix bugs and add f
 
 ## 2. Machine and repository facts
 
-### This PC (verified at 1.0.2)
+### This PC (verified at 1.0.3)
 
 - Windows 10/11, PowerShell (`pwsh`). Timezone **Europe/Budapest**. Dates in docs usually local; release assets/CI are UTC. Current date at this handoff: **2026-12-18**.
 - Node **v26.13.0**, npm **11.20.0**, Git **2.55.0.windows.3**, GitHub CLI (`gh`) **2.96.0**, Electron **45.6.1** (installed in repo).
@@ -56,7 +56,7 @@ This handbook is the full runbook: how Nyxih is built, how to fix bugs and add f
   $env:ELECTRON_RUN_AS_NODE = $null
   ```
 - Repo: `C:\AI\Projects\Nyxih`, remote `https://github.com/Kyro-Sohlen/nyxih.git`, branch `main`, public, GPL-3.0-only.
-- Installed app: `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe`; packaged app files at `%LOCALAPPDATA%\Programs\nyxih\resources\app` (`asar: false`). Installed version at handoff: **1.0.2** (running).
+- Installed app: `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe`; packaged app files at `%LOCALAPPDATA%\Programs\nyxih\resources\app` (`asar: false`). Installed version at handoff: **1.0.3** (running).
 - User state: `%APPDATA%\Nyxih` (`C:\Users\<user>\AppData\Roaming\Nyxih`) and `%USERPROFILE%\Documents\Nyxih` (notes/regex default library; Configurable in Settings). Never edit these directly except in the controlled backup/restore workflow.
 - Game logs: configured path is `settings.clientLogPath`; read it from `%APPDATA%\Nyxih\settings.json` or the Services/Companion status. On this machine at handoff the active log is the Steam PoE2 log (several MB, game running, file locked for some tools; Node `fs` can read it). Never assume a fixed path in code; auto-detection/probe + Locate Client.txt exist.
 - Git author identity: `Sarn contributors <sarn@users.noreply.github.com>`; `core.autocrlf=true` (LF→CRLF warnings are normal; do not mass-convert line endings).
@@ -76,7 +76,7 @@ C:\AI\Projects\Nyxih
 ├─ src/renderer/              vanilla ES modules + HTML + CSS; no bundler/build step
 ├─ src/shared/themes.js       shared theme definitions used by main + renderer
 ├─ data/                      campaign/guide JSON + local SQLite matrices + ignored snapshots
-├─ test/                      73 `*.test.mjs` files + `fixtures/`
+├─ test/                      74 `*.test.mjs` files + `fixtures/`
 ├─ scripts/                   data builders/audits, release-notes checker, probes, installer
 ├─ docs/                      current documentation (this handbook lives here)
 ├─ Documentation/             older docs + TOS notes + update notes + media (some historical)
@@ -103,7 +103,7 @@ A release version appears in several places and `test/licensing.test.mjs` checks
 - Release notes file `.smoke/release-notes-X.Y.Z.md` (ignored; uploaded to GitHub)
 - GitHub tag `vX.Y.Z` → CI release
 
-Current values: version **1.0.2**, `dataVersion` **1.0-guide-nyxih-7`, release date **2026-12-17**.
+Current values: version **1.0.3**, `dataVersion` **1.0-guide-nyxih-7**, release date **2026-12-18**.
 
 ---
 
@@ -135,17 +135,17 @@ Main process (`src/main/main.js`, huge) owns lifecycle, windows, hotkeys, settin
 | `update.html` | Update splash |
 | `note`: `tradeLoginWindow` is a special remote GGG login BrowserWindow (no preload, host allowlist GGG/Cloudflare) |
 
-### Key current features (1.0.2)
+### Key current features (1.0.2–1.0.3)
 
 - **Campaign companion:** Client.txt watcher (`src/main/game/log-watcher.js` + `campaign-tracker.js` + `service.js`); campaign data in `data/poe1-campaign.json`, `data/poe2-campaign.json`; guide tips in `guide-tips.js` and campaign data. PoE1 uses “You have entered …”; PoE2 uses `[SCENE] Set Source […]`; PoE2 hides hideout/noise. Character identity from level-up lines; manual add/switch in Companion exists.
 - **Price Check:** hotkey `Alt+Q` (or Settings), clipboard read once, parser, matrix recognition, query builder, GGG trade pricing, price cards, bulk/currency via poe.ninja/official exchange, local SQLite matrices. **1.0.1:** first load fetches **20 listings** in two parallel 10-batches and has **no Load more**; fixed 10-row listing viewport scrolls inside; two parallel fetch batches.
 - **Trade Search:** native window, GGG login (PoE1/PoE2), saved searches, filters, sorting, GGG-style listing cards. **1.0.1:** card colours are **fixed** GGG palette independent of app theme; per-zone translucent black backgrounds: middle tooltip `.ggg-info` = `rgba(0,0,0,0.70)` (30% see-through), `.ggg-item` and `.ggg-side` = `rgba(0,0,0,0.50)`; right-side price/seller/listed text uses `#c4ac83` with label `#b79a68`; do not tokenize these to theme vars.
-- **Services:** Cloudflare-backed listing board (optional); trade-login session for GGG character list (1.0.2); character roster + dropdown; first-time manual fallback; Client.txt fallback; Services log bridge (AFK, join/leave, whispers); incoming request popup; one-action game sends; token encrypted via DPAPI; backend contract public docs, backend private. **1.0.1:** popup **Invite** button green. **1.0.2:** GGG account characters loaded via trade login → Character dropdown (identity modal + Post new); login buttons when missing; roster saved; manual first-link; latest-level-up Client.txt fallback beyond 256 KB; non-Steam Probe + Locate Client.txt.
+- **Services:** Cloudflare-backed listing board (optional); trade-login session for GGG character list (1.0.2); character roster + dropdown; first-time manual fallback; Client.txt fallback; Services log bridge (AFK, join/leave, whispers); incoming request popup; one-action game sends; token encrypted via DPAPI; backend contract public docs, backend private. **1.0.1:** popup **Invite** button green. **1.0.2:** GGG account characters loaded via trade login → Character dropdown (identity modal + Post new); login buttons when missing; roster saved; manual first-link; latest-level-up Client.txt fallback beyond 256 KB; non-Steam Probe + Locate Client.txt. **1.0.3:** character list scoped to the running game (Post new follows its Game select); GGG list authoritative per realm; default/active realm-scoped; Log in clears the target realm's old session first; Switch GGG account replaces a stale account and drops its characters immediately.
 - **Regex Builder:** category/affix token data + generated core; offline parity/roundtrip tests; copy sends Ctrl+F/Ctrl+V once on click.
 - **Overlay/lens/input:** `uiohook-napi` global hotkeys, one action per press, custom chat commands, overlay click-through, focus handling.
 - **Updates:** `electron-updater` + GitHub release `latest.yml`; startup auto-update for installed builds; unsigned (SHA-512 is the check); `version.json` manifest; campaign guides bundled (no automatic background JSON download).
 
-### 1.0.2 Services identity flow (the newest area; read before changing)
+### Services identity flow (1.0.2, extended in 1.0.3; read before changing)
 
 1. Services window boot calls `loadGggCharacters({refresh:true})` → IPC `nyxih:services:characters` → main `loadServicesCharacters()`.
 2. Main calls `fetchAccountCharacters({games:['poe1','poe2']})` (`src/main/trade/account-characters.js`):
@@ -157,6 +157,7 @@ Main process (`src/main/main.js`, huge) owns lifecycle, windows, hotkeys, settin
 5. `servicesSelectCharacter` / manual link wrapper: main saves active selection/roster, refreshes bridge profile; linked account gets `PATCH /me` / presence sync through existing bridge. **Bridge still ignores raw renderer character/level**; main resolves from the active roster/profile. `rememberManualCharacter` preserves existing GGG/client metadata.
 6. Fallbacks: first-time manual Character + Level when no auto/GGG character is available (editable fields, validated, saved to roster); `Refresh from Client.txt`; `Locate Client.txt…` dialog (`chooseClientLogPath`). Non-Steam path probes: standalone GGG folders across C–H drives, uninstall registry `InstallLocation`, running executable's `logs/Client.txt`, plus Steam libraries.
 7. **No backend change** was made for 1.0.2; GGG character fetching is local. GGG cookies stay in Electron's session and go only to matching GGG hosts. Services receives only the selected character/level via existing link/update/presence.
+8. **1.0.3 realm/login additions:** `loadServicesCharacters` replaces old GGG/client entries with fresh GGG (manual kept), defaults to the running game's newest GGG character, and scopes active matching; `characterRosterStatus` treats the running game's GGG list as authoritative and skips Client.txt/profile fallback for that realm. Renderer `rosterForGame(game)` filters identity (running game) and Post new (post Game); identity shows only the running game's login row and a **Switch GGG account** action when logged in. Services `loginGgg` calls `tradeSearchLogout({game})` first; main `logoutTradeAccount(game)` clears only that realm's cookies/storage, drops its saved GGG entries, closes any old login window, and (for full Trade Search logout) still clears both. Log in/Switch cannot silently reuse another account.
 
 ### GGG login and sessions
 
@@ -192,8 +193,8 @@ Run targeted tests while iterating, then full suite and audit before finishing:
 
 ```powershell
 node --test test/price-latency.test.mjs        # example targeted test
-node --test test/*.test.mjs                    # full suite (534 pass at 1.0.2)
-node scripts/overlay-input-audit.cjs           # 126 checks at 1.0.2
+node --test test/*.test.mjs                    # full suite (535 pass at 1.0.3)
+node scripts/overlay-input-audit.cjs           # 126 checks at 1.0.3
 npm run validate:data                          # if data changed
 ```
 
@@ -268,9 +269,9 @@ If you back up/restore a different set, include at least the nine state files ab
 
 ### 5.2 Tests / audits / validators
 
-| Command | Baseline at 1.0.2 | Notes |
+| Command | Baseline at 1.0.3 | Notes |
 | --- | --- | --- |
-| `node --test test/*.test.mjs` | **534 pass / 0 fail**, ~5 s | Full suite. There is **no `npm test` script**; use this command. 73 test files. |
+| `node --test test/*.test.mjs` | **535 pass / 0 fail**, ~5 s | Full suite. There is **no `npm test` script**; use this command. 74 test files. |
 | `node scripts/overlay-input-audit.cjs` | **126 checks pass** | Source-contract audit over input/window/theme/docs/identity/listing behaviour. Fails fast if source markup/copy drifts. |
 | `npm run validate:data` | `ok 2 file(s) valid, 31 warning(s)` exit 0 | Warnings include legitimate duplicate zone names (same zone appears in different acts). Do not blindly "fix" warnings; errors exit 1. |
 | `node scripts/check-release-notes.mjs <file>` | `<file>: ok` | Run on release notes before publishing. |
@@ -282,8 +283,8 @@ Targeted test examples: `node --test test/services-ui.test.mjs`, `test/price-lat
 ### 5.3 Source smoke (UI acceptance)
 
 - `npm run smoke` launches `electron . --smoke` using the current source. Requires `$env:ELECTRON_RUN_AS_NODE=$null` and `$env:NYXIH_OCR_DEBUG=$null` (avoid OCR debug logs). Back up user state first (5.1). Close running Nyxih instances first; stray Electron children can cause a cache lock.
-- Source smoke writes `.smoke/report.json` and `.smoke/nyxih-*.png` (85 captures at 1.0.2). Success markers: exit 0, `SMOKE_OK`, `rendererErrors: []`, expected flags (e.g. `searchCardOk`, `searchCardLightOk`, `servicesLinkOk`, Services flags, price checks). It takes roughly 2–5 minutes.
-- Read `.smoke/report.json` and the changed PNGs (use image-viewing tools if available). Current expected baseline at 1.0.2: `SMOKE_OK`, 85 captures, 0 renderer errors, `SMOKE_PRICE_OPEN` ~218 ms first / ~56 ms reopen; `searchCardOk` + `searchCardLightOk` true; Services flags true including `servicesLinkOk`.
+- Source smoke writes `.smoke/report.json` and `.smoke/nyxih-*.png` (85 captures at 1.0.3). Success markers: exit 0, `SMOKE_OK`, `rendererErrors: []`, expected flags (e.g. `searchCardOk`, `searchCardLightOk`, `servicesLinkOk`, Services flags, price checks). It takes roughly 2–5 minutes.
+- Read `.smoke/report.json` and the changed PNGs (use image-viewing tools if available). Current expected baseline at 1.0.3: `SMOKE_OK`, 85 captures, 0 renderer errors, `SMOKE_PRICE_OPEN` ~216 ms first / ~56 ms reopen; `searchCardOk` + `searchCardLightOk` true; Services flags true including `servicesLinkOk` and `servicesIsolationOk`.
 - A startup line `Error occurred in handler for 'nyxih:get-state': [Error: No handler registered for 'nyxih:get-state']` has appeared harmlessly before `SMOKE_OK`; only worry if smoke exit ≠ 0, `SMOKE_FAIL`, a new error, or renderer errors.
 - Smoke may update/read real game logs and user state; it does not use real Services network (deterministic smoke transport; `servicesCharacters` returns `{skipped:true}` in SMOKE to preserve settings isolation). Do not treat the smoke Services flow as a live backend test.
 - After smoke: restore state (5.1), relaunch the installed app if needed, verify Regex.
@@ -312,7 +313,7 @@ Targeted test examples: `node --test test/services-ui.test.mjs`, `test/price-lat
   Select-String '.smoke\installed-smoke-<ver>.out' -Pattern 'SMOKE_PRICE_OPEN|SMOKE_OK|SMOKE_FAIL'
   (Get-Item '.smoke\installed-smoke-<ver>.err').Length
   ```
-  Expect exit 0, `SMOKE_OK`, 0-byte stderr. At 1.0.2: first 261 ms / reopen 65 ms, stderr 0.
+  Expect exit 0, `SMOKE_OK`, 0-byte stderr. At 1.0.3: first 279 ms / reopen 65 ms, stderr 0.
 - Restore state and relaunch installed app after tests. Never edit files under `%LOCALAPPDATA%\Programs\nyxih` directly.
 
 ### 5.5 Known build/verification gotchas
@@ -351,7 +352,7 @@ Targeted test examples: `node --test test/services-ui.test.mjs`, `test/price-lat
 
 ### 6.3 Release checklist (exact, with placeholders)
 
-Use `X.Y.Z` for the new version (current 1.0.2 → next bugfix 1.0.3). Do **not** reuse an existing tag. Work from clean `main`, pull first.
+Use `X.Y.Z` for the new version (current 1.0.3 → next bugfix 1.0.4). Do **not** reuse an existing tag. Work from clean `main`, pull first.
 
 **A. Prepare release commit**
 
@@ -389,8 +390,17 @@ Use `X.Y.Z` for the new version (current 1.0.2 → next bugfix 1.0.3). Do **not*
 13. Append the release record to the CHANGELOG entry: tag/commit, CI URL/run ID, release URL, publish date, asset sizes + setup SHA-512, notes published, URLs 200, installed verification evidence.
 14. Commit `Record the X.Y.Z release`; `git push origin main`. Verify `git status` clean and release/app state.
 
-### 6.4 1.0.2 release reference (what "good" looks like)
+### 6.4 Release references (what "good" looks like)
 
+- **1.0.3 (current):** tag `v1.0.3`, release commit `f73abd43`, CI run
+  `50184437669` success, published 2026-12-17 23:39 UTC (2026-12-18 00:39 CET).
+  Release URL: `https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.3`.
+  Assets: setup 145,505,565 bytes; SHA-512
+  `vuqzVOK3JLj9018OTVD4R0q0fOZAZXMn6mD5yU2plP/5bBPDV8uAVz3g7kFGFGZuxkFyPjmafzqPkn0JTNvNxA==`;
+  portable 129,862,300 bytes MZ; blockmap 152,138; latest.yml 339; URLs 200.
+  Tests 535, audit 126, source smoke `SMOKE_OK` 85 captures 0 errors Price
+  216/56 ms; installed smoke exit 0, stderr empty, Price 279/65 ms; state
+  restored/Regex identical; installed 1.0.3 running.
 - Tag `v1.0.2`, release commit `1c25ef2d`, record commit `58918b68`, CI run `50174215868` success, release published 2026-12-17 22:40 UTC.
 - Release URL: `https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.2`.
 - Assets: setup 145,503,630 bytes; SHA-512 `IqUeSU9KpERQymkKyVMF40GFFw/VNt+PE91Xh1uTqyDwOSTMnaCDjcFgy+9TGs5L0hq3lqKBxyj72owoBb2GpA==`; portable 129,863,231 bytes MZ; blockmap 152,164 bytes; latest.yml 339 bytes.
@@ -422,7 +432,7 @@ Use `X.Y.Z` for the new version (current 1.0.2 → next bugfix 1.0.3). Do **not*
 
 ### When to touch Cloudflare/backend
 
-- Client-only fix/feature (UI, price check, Trade Search, GGG login/character dropdown, Client.txt, roster): **do not deploy backend**. 1.0.2 is an example: the GGG character list is fetched directly from GGG by the desktop; backend contract untouched.
+- Client-only fix/feature (UI, price check, Trade Search, GGG login/character dropdown, Client.txt, roster): **do not deploy backend**. 1.0.2 and 1.0.3 are examples: the GGG character list is fetched directly from GGG by the desktop; backend contract untouched.
 - Backend/API change: only when user explicitly asks for backend/Cloudflare work. Read private repo `README.md`, `docs/SERVICES-DEPLOYMENT.md`, and its architecture doc first. Changes live in the private repo; when the API contract changes, update the public contract docs + client tests in the same effort. Keep backward compatibility or coordinate client + backend releases so existing installed clients don't break (auto-update may lag).
 - Never run Cloudflare dashboard/token operations from the public repo; never commit D1 exports/user data/API tokens/ADMIN_TOKEN; never print the admin token.
 - Verify current contract/version: `GET https://services.nyxih.com/health` and `/meta` should agree (at handoff: backend 0.1.2). Online smoke is available in the private repo; it creates/deletes two temporary identities and should leave the board clean.
@@ -486,7 +496,7 @@ Before any recipe: read the relevant files/tests and search for existing pattern
 
 - Files: `data/poe1-campaign.json`, `data/poe2-campaign.json` (schema `Documentation/DATA-SCHEMA.md`); PoE1 source `data/poe1-act-steps.json` + build via `npm run data:campaign`; PoE2 campaign/guide data is maintained directly in JSON; guide tips may live in `src/renderer/js/guide-tips.js` and related data/tests (`guide-tips.test.mjs`, `guide-timer.test.mjs`, `poe1-companion.test.mjs`, `poe2-campaign.test.mjs`).
 - Rules: `zones[].name` must match the logged area name (PoE1 `You have entered …`; PoE2 `[SCENE] Set Source […]`, excluding hideouts/noise); **quest/objective IDs are permanent save keys** — never rename/delete an ID that users may have ticked; use stable new IDs. Keep `verified` honest (`false` if not checked in game). Keep PoE1/PoE2 separate.
-- Workflow: edit source JSON (or act steps + rebuild for PoE1); run `npm run validate:data` (31 known warnings at 1.0.2), relevant tests, source smoke guide screenshots; bump `version.json` `dataVersion` in the next release; document source/date in `docs/` or `dataVersion`.
+- Workflow: edit source JSON (or act steps + rebuild for PoE1); run `npm run validate:data` (31 known warnings at 1.0.3), relevant tests, source smoke guide screenshots; bump `version.json` `dataVersion` in the next release; document source/date in `docs/` or `dataVersion`.
 - Do not invent rewards/objectives; research sources and record them (existing guide research docs under `docs/`).
 
 ### 8.3 New unique items / layouts / game data (large, ask user)
@@ -555,27 +565,27 @@ This is the highest-risk data area; read `docs/game-data.md`, `docs/matrix-datab
 
 ### What is true now
 
-- **Version 1.0.2** is installed and released: `v1.0.2`, commit `1c25ef2d`; record commit `58918b68`; CI `50174215868` passed; release URL above; assets verified; installed app running (8 processes at handoff); user state restored; `Documents\Nyxih\Regex` byte-identical (2 files).
-- **1.0.2 features:** Services identity loads GGG account characters into Character dropdown + Post-new character picker, login buttons for missing realms, roster saved, first-time manual fallback, latest-level-up Client.txt fallback + non-Steam discovery + Locate Client.txt. Includes 1.0.1 (Price Check 20 up front/no Load more; fixed Trade Search cards with per-zone transparency and fixed right-side text; green New request Invite).
-- **Verification evidence:** full suite 534 pass; audit 126; validate:data 2 valid/31 warnings; source smoke `SMOKE_OK` 85 captures 0 renderer errors, Price 218/56 ms, servicesLink true; installed smoke `SMOKE_OK` stderr empty, Price 261/65 ms; live GGG PoE1 fetch returned real characters (2 names, classes/levels; newest marked latest) while PoE2 login-required path returned as designed; **post-release (2026-12-18) the user confirmed the PoE2 character fetch works live too**; `version.json`/assets checks. Full details in `Development/CHANGELOG.md` 1.0.2 and `Memory/HANDOFF.md`.
-- **Backend:** v0.1.2 deployed, unchanged by 1.0.2. Private repo local at `C:\AI\Projects\nyxih-services` (commit `a5609fc`). Public/private split as section 7.
-- **GGG fetch status:** both realms are confirmed working — PoE1 was live-verified during release, and the user confirmed live PoE2 character fetching on 2026-12-18 (the release-time PoE2 session here was expired, which exercised the login-required path). If a future regression occurs, verify the endpoints/payload shapes in `src/main/trade/account-characters.js` (PoE1 `character-window`; PoE2 `pathofexile2.com/internal-api/my-account/characters?realm=poe2&meta=latestCharacterId` → `{data:[{id,name,level,class|className,league}], meta:{latestCharacterId}}`), keep 401/403 → loginRequired fallback, and update fixtures/tests.
+- **Version 1.0.3** is installed and released: tag `v1.0.3`, release commit `f73abd43`; CI `50184437669` passed; published 2026-12-17 23:39 UTC (2026-12-18 00:39 CET); release URL `https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.3`; assets verified; installed app running (7 processes at handoff); user state restored; `Documents\Nyxih\Regex` byte-identical (2 files). 1.0.2/1.0.1 remain in release history.
+- **1.0.3 fix:** Services character list follows the running game (PoE 2 running → only PoE 2 characters; PoE 1 running → only PoE 1; Post new follows its Game select). Log in clears the target realm's old GGG session first; **Switch GGG account** replaces a stale account and drops its characters immediately; GGG list is authoritative per realm; default/active realm-scoped; Auto labelled newest character. Includes 1.0.2 (GGG account character dropdown, saved roster, manual/Client.txt fallbacks, non-Steam discovery) and 1.0.1 (Price Check 20 upfront/no Load more; fixed Trade Search cards; green Invite).
+- **Verification evidence:** full suite **535 pass**; audit **126**; validate:data 2 valid/31 warnings; source smoke `SMOKE_OK`, 85 captures, 0 renderer errors, Price 216/56 ms, `servicesLinkOk: true`, `servicesIsolationOk: true`; installed 1.0.3 smoke exit 0, `SMOKE_OK`, stderr empty, Price 279/65 ms; installed 1.0.3 running; state restored/Regex identical; CI run `50184437669` success; release assets verified: setup 145,505,565 bytes / SHA-512 matches `latest.yml`, portable 129,862,300 MZ, blockmap 152,138, latest.yml 339, URLs 200. Full details in `Development/CHANGELOG.md` 1.0.3 and `Memory/HANDOFF.md`.
+- **Backend:** v0.1.2 deployed, unchanged by 1.0.2 and 1.0.3. Private repo local at `C:\AI\Projects\nyxih-services` (commit `a5609fc`). Public/private split as section 7.
+- **GGG fetch status:** both realms confirmed working — PoE 1 live-verified during 1.0.2; user confirmed live PoE 2 character fetching on 2026-12-18. Both endpoints/payload shapes documented in `src/main/trade/account-characters.js`; keep 401/403 → loginRequired fallback and update fixtures/tests if GGG changes them.
 - **Current open/remaining items:**
-  1. `src/main/trade/http.js` User-Agent still says `Nyxih/1.0.0` while the app is 1.0.2; consider bumping to the app version on the next release. `version.json` `notes` was refreshed for 1.0.2 during the 2026-12-18 docs pass (version/downloads unchanged). Safe small follow-up.
-  2. Older docs are stale: `Memory/KNOWN_ISSUES.md`, `Memory/PROJECT_MEMORY.md`, `Memory/SESSION_LOG.md`, `Development/TASKS.md`, `Documentation/ARCHITECTURE.md`, `Documentation/UPDATES.md`, `Documentation/DATA-SCHEMA.md` describe earlier eras (M1, 3 windows, old dates). They now carry a historical banner and refer here. `docs/1.0.0.md` is the only packaged historical release doc; 1.0.1/1.0.2 release notes live on GitHub + CHANGELOG.
+  1. `src/main/trade/http.js` User-Agent still says `Nyxih/1.0.0` while the app is 1.0.3; consider bumping to the app version on the next release. Safe small follow-up.
+  2. Older docs are stale: `Memory/KNOWN_ISSUES.md`, `Memory/PROJECT_MEMORY.md`, `Memory/SESSION_LOG.md`, `Memory/DECISIONS.md` (old entries), `Development/TASKS.md`, `Documentation/ARCHITECTURE.md`, `Documentation/UPDATES.md`, `Documentation/DATA-SCHEMA.md` describe earlier eras. They carry historical banners; do not "fix" current code to match them. `docs/1.0.0.md` is the only packaged historical release doc; 1.0.1–1.0.3 release notes live on GitHub + CHANGELOG.
   3. `release-notes-0.80.74.md` at repo root is an old leftover; ignore it for releases.
   4. Test fixture JSON for price results may contain older pagination fields (`listingLimit:10`, `canLoadMore:true`); Price Check no longer uses Load more — tests don't rely on those fields. Don't "fix" fixtures blindly.
-  5. No real unknown/known issue should be invented; check `Memory/HANDOFF.md` and GitHub issues/notes if any. Repo has no open GitHub issue list checked at handoff.
-  6. Cloudflare backend resource IDs/rollback targets live privately; none in public repo.
-- **Installed app at handoff:** 1.0.2 running; user state restored; Regex unchanged. Do not kill/alter unless task needs it, and follow backup/relaunch.
+  5. Cloudflare backend resource IDs/rollback targets live privately; none in public repo.
+  6. If a wrong character list is reported again: confirm app 1.0.3, game realm, whether GGG login succeeded or Client.txt fallback is shown; use Switch GGG account (clears that realm's session) and check the GGG endpoint payload before changing code.
+- **Installed app at handoff:** 1.0.3 running; user state restored; Regex unchanged. Do not kill/alter unless task needs it, and follow backup/relaunch.
 
 ### Next session (taking control back) — 5-minute start
 
 1. Read `Memory/HANDOFF.md`, newest `Memory/LOCAL_MODEL_LOG.md`, top of `Development/CHANGELOG.md`, `git log -5`.
-2. Run `git status` + `git pull --ff-only origin main`; run full tests + audit to confirm baseline (534 / 126 at handoff).
+2. Run `git status` + `git pull --ff-only origin main`; run full tests + audit to confirm baseline (**535 / 126** at handoff).
 3. Check remaining open items above (`http.js` User-Agent cleanup; older docs; see HANDOFF).
 4. Read the specific docs/tests before editing. Follow section 4/5/6; keep the handoff + log current.
-5. If a release is planned, follow section 6 checklist and bump to next version (1.0.3+), update all coupled files and release notes.
+5. If a release is planned, follow section 6 checklist and bump to next version (**1.0.4+**), update all coupled files and release notes.
 
 ---
 
@@ -649,7 +659,7 @@ $env:NYXIH_OCR_DEBUG = $null
 # Read current state
 git status --short
 git log -5 --oneline
-gh release view v1.0.2 --json tagName,name,publishedAt,url,assets
+gh release view v1.0.3 --json tagName,name,publishedAt,url,assets
 
 # Verify
 node --test test/*.test.mjs
@@ -683,7 +693,7 @@ npx wrangler deploy
 - **PoE1 / PoE2:** Path of Exile 1 / Path of Exile 2; separate databases, logs, trade endpoints, character realms. Never mix.
 - **Client.txt:** game log written by the game; source for campaign areas/levels and Services presence/AFK/party/area/whisper events; passive watch. Does **not** record area changes with character name/level (only level-ups do); PoE2 area lines are `[SCENE] Set Source […]`.
 - **GGG:** Grinding Gear Games; trade website/API and account login. Nyxih uses trade-site session login (cookies held locally); no game memory/files.
-- **Trade login / POESESSID:** GGG website session cookie held in Electron's local session; used for trade/live search and (1.0.2) GGG account character list; never sent to Nyxih Services or printed.
+- **Trade login / POESESSID:** GGG website session cookie held in Electron's local session; used for trade/live search and GGG account character list (1.0.2+; realm-scoped, fresh login/Switch in 1.0.3); never sent to Nyxih Services or printed.
 - **Services identity:** lightweight self-asserted Nyxih Services identity/token (stored encrypted locally); distinct from GGG login. Character is selected from GGG list or fallback; token is bearer for Services writes.
 - **Roster:** saved characters in `settings.services.characters` (sources `ggg`, `client`, `manual`) + `activeCharacter` override ('' = Auto).
 - **matrix:** local SQLite item/modifier/unique recognition database (`data/<game>/db/`), built from game data/PoB/trade cache; game-scoped.

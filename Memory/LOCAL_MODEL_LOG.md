@@ -22,6 +22,14 @@
 
 ---
 
+## 2026-12-18 — Release 1.0.3 (character list follows running game; fresh GGG login + switch)
+- **Task / why:** friend logged in via GGG website but Services showed a list that was not his, and running PoE 2 must show only PoE 2 characters. Need a minimal fix so the list belongs to the account/game in use.
+- **Changed:** `src/main/main.js` — GGG roster replaces old GGG/client entries (manual kept), defaults/latest/active scoped to running game, GGG list authoritative per realm (no fallback mixing), `logoutTradeAccount(game)` clears only that realm's cookies/storage and drops its saved GGG entries, ctx passes logout game. `src/renderer/js/services-window.js` — `rosterForGame` filters identity/Post, target-only login row, **Switch GGG account**, login clears target session before opening GGG login, Auto labelled newest character, Post follows its Game select. Tests (41 Services UI; 535 total), SERVICES UI/ONLINE/SERVICES docs, README/FEATURES/NOTICE/version/licensing/CHANGELOG, handbook/AGENTS/HANDOFF.
+- **Verified:** tests 535/535; audit 126; validate:data 2 valid/31 warnings; notes checker ok; source smoke `SMOKE_OK` 85 captures/0 errors/Price 216/56 ms/servicesLink+isolation true; local build + silent install 1.0.3 (packaged main/UI hashes match); installed smoke exit 0, `SMOKE_OK`, stderr empty, Price 279/65 ms; state restored + Regex identical; installed 1.0.3 relaunched; CI `50184437669` passed; release assets verified (setup sha512 matches latest.yml, portable MZ); URLs 200; notes published.
+- **Commit / push:** release `f73abd43`; tag `v1.0.3`; release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.3; record commit follows (`Record the 1.0.3 release`).
+- **Open / next:** `http.js` User-Agent still `Nyxih/1.0.0`; old docs banners; no backend change (v0.1.2). If list still wrong, confirm game realm + use Switch GGG account; inspect GGG payload before changing code.
+- **Notes:** Login/Switch now always clears the target realm's old GGG session first; other realm/manual entries preserved. Full Trade Search logout still clears both realms. Version 1.0.4 is next.
+
 ## 2026-12-18 — PoE2 GGG character fetch confirmed live by user; docs updated
 - **Task / why:** user reported that the PoE2 character fetch works live for them (after release-time local PoE2 session had been expired). Record the confirmation and close the open verification item in the handoff/handbook.
 - **Changed:** `Memory/HANDOFF.md` (evidence + removed open verification item; remaining items renumbered), `docs/QWEN-OPERATIONS-HANDBOOK.md` §9 (both realms confirmed; remaining items), `AGENTS.md` follow-ups, `Development/CHANGELOG.md` 1.0.2 verification note, this log. No code/behaviour change.

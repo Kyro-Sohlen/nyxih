@@ -81,7 +81,19 @@
 
 ### Release record
 
-- Pending: to be filled after tag/CI/assets/install verification.
+- **Tag:** `v1.0.3`; **release commit:** `f73abd43` (`Release Nyxih 1.0.3`).
+  **CI:** run
+  [50184437669](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50184437669)
+  passed. **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.3
+  (published 2026-12-17 23:39 UTC / 2026-12-18 00:39 CET); custom notes
+  published.
+- **Assets verified:** setup **145,505,565 bytes**, SHA-512
+  `vuqzVOK3JLj9018OTVD4R0q0fOZAZXMn6mD5yU2plP/5bBPDV8uAVz3g7kFGFGZuxkFyPjmafzqPkn0JTNvNxA==`
+  (matches `latest.yml`); portable **129,862,300 bytes**, starts with `MZ`;
+  blockmap 152,138 bytes; `latest.yml` 339 bytes. Latest-download setup/portable
+  URLs and raw `version.json` returned HTTP 200.
+- **Installed verification:** installed 1.0.3 running; user state restored;
+  Regex byte-identical. Release notes/CI/assets verified; record commit follows.
 
 ## 1.0.2 - 2026-12-17 — Services identity from GGG account characters + Character dropdown
 
