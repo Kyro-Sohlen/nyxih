@@ -363,3 +363,21 @@ Regression coverage: `test/price-ggg-and-updates.test.mjs` now rebuilds the
 user's magic dagger copy (no base line) and asserts base, implicit, unmatched,
 local crit id and enabled filters. `test/price-latency.test.mjs` pins the capped
 readiness, pending wake-up and 1500 ms fallback. Full suite: 506 pass.
+
+## The preview never reached the window (0.110.8)
+
+0.110.7's timing changes could not help because the preview events themselves
+were never delivered. The price-check IPC handler was declared as
+`async (_event, payload = {})` while `onParsed` used
+`event.sender.send('nyxih:price:parsed', ...)`. That threw
+`ReferenceError: event is not defined`; the client wraps `onParsed` in a
+try/catch, so the error disappeared silently and the window never received an
+item-only or filter preview. It could only open with the final result or the
+loading timeout — matching the 1509–1510 ms `readyAfterBeginMs` /
+`readyByTimer: true` logs at 18:24.
+
+0.110.8 renames the handler parameter to `event`. Real normal-path check with
+the user's dagger text: item-only `preview-sent` at 18:32:44.215, renderer
+received it (`match: true`), `ready-sent` at 44.377, **`readyAfterBeginMs: 286`,
+`readyByTimer: false`**, window shown at 44.434. That is the item/stats preview
+opening before the trade fetch finishes; prices then fill in.

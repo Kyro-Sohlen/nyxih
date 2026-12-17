@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.110.7",
+  "latestAppVersion": "0.110.8",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-17",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.110.7 — magic-item bases resolve before implicit/crit classification: Obsidian Dagger's bleeding implicit is recognised as a base implicit and the weapon uses the local Critical Hit Chance stat. Also removes the first-press loading stall by waking the hidden price renderer early and capping the readiness wait.",
+  "notes": "Nyxih 0.110.8 — the price preview actually reaches the window now: an IPC handler parameter bug made the item/stats preview never arrive, so the window waited for prices or the loading fallback. Also includes the magic dagger base/implicit/local-crit fix.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.7-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.7-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.8-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.8-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

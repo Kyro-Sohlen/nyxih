@@ -1,10 +1,21 @@
 # Nyxih — Features
 
-**Status:** current as of 0.110.7 (2026-12-17)
+**Status:** current as of 0.110.8 (2026-12-17)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 0.110.8 highlights (2026-12-17)
+
+- **Preview delivery fixed:** the IPC price-check handler declared `_event` but
+  the preview callback used `event.sender`, so the early item/stats previews
+  were never sent to the window (the error was swallowed). The window therefore
+  waited for prices or the loading timeout. Renaming the handler parameter to
+  `event` fixes delivery: a real normal-path check opened the window **286 ms**
+  after `price-begin` with the item/stats preview and `readyByTimer: false`, no
+  loading card; prices then filled in. Carries the magic-dagger base, bleeding
+  implicit and local Crit Chance fix from 0.110.7.
 
 ## 0.110.7 highlights (2026-12-17)
 

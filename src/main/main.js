@@ -1922,8 +1922,12 @@ async function openPriceCheck(options = {}) {
   // window never appears empty and then re-draws (that read as "opening twice").
   let readyAt = 0;
   let beginAt = 0;
+  let paintedInfo = null;
   const painted = new Promise((resolve) => {
+    let readyByTimer = false;
+    let timeoutId = null;
     const done = () => {
+      if (timeoutId) clearTimeout(timeoutId);
       if (!readyAt) readyAt = Date.now();
       ipcMain.removeListener('nyxih:price-ready', done);
       resolve();
@@ -1931,7 +1935,11 @@ async function openPriceCheck(options = {}) {
     ipcMain.once('nyxih:price-ready', done);
     // Last-resort reveal if no painted preview/result arrives. Kept generous so
     // a slow first render never flashes the full-height loading card.
-    setTimeout(done, 1500);
+    timeoutId = setTimeout(() => {
+      readyByTimer = true;
+      done();
+    }, 1500);
+    paintedInfo = () => ({ readyByTimer });
   });
 
   // A visible popup still shows the previous item until the renderer paints the
@@ -1974,6 +1982,7 @@ async function openPriceCheck(options = {}) {
     ensureMs,
     copyMs,
     readyAfterBeginMs: readyAt ? readyAt - beginAt : null,
+    readyByTimer: paintedInfo ? paintedInfo().readyByTimer : null,
     ownershipMs,
     showMs: Date.now() - startedAt
   });

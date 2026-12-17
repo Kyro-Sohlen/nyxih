@@ -1,5 +1,73 @@
 # Changelog
 
+## 0.110.8 - 2026-12-17 — make the price preview actually reach the window
+
+### What the user still saw
+
+- Price checking still felt slow after 0.110.7: the full-height loading card
+  ("reading the item…") appeared first, and the item/stats did not show until
+  prices arrived or the timeout fired. `readyAfterBeginMs` was ~1509–1510 ms
+  and `readyByTimer: true` on every press at 18:24.
+
+### Root cause (the real one)
+
+- `ipcMain.handle('nyxih:trade:price-check', async (_event, payload = {}) => {`
+  named the invoke event `_event`, but its `onParsed` callback did
+  `event.sender.send('nyxih:price:parsed', …)`. That threw
+  **`ReferenceError: event is not defined`** on every preview. The client wraps
+  `onParsed(...)` in `try/catch` ("a UI preview failure must not break the
+  search"), so the error was silently swallowed: **no item-only or filter
+  preview event was ever delivered to the real price window.**
+- The window consequently had no painted preview to signal ready; it only
+  appeared when the final result arrived or the last-resort timeout fired. The
+  0.110.5–0.110.7 display work (early preview, capped waits, fallbacks, loading
+  rows) was tested with smoke mocks and a harness that supplied preview events
+  directly, so it never caught the dead IPC path.
+
+### Changes
+
+- Renamed the price-check handler parameter to `event` so
+  `event.sender.send('nyxih:price:parsed', …)` works. Kept a concise
+  `preview-sent` stage in `price-debug.log` and `readyByTimer` in
+  `price-timing`.
+- Carried over 0.110.7's magic-item base resolution, Obsidian Dagger bleeding
+  implicit (base implicit, exact-base pin) and local
+  `explicit.stat_2375316951` Crit Chance fix, plus 0.110.7's pending wake-up,
+  40 ms readiness caps and 1500 ms last-resort timeout.
+- Added a regression test that the price-check handler uses `event.sender` for
+  `nyxih:price:parsed` and that the handler signature names `event`.
+
+### Verification
+
+- **Real normal-path check** (development hook opening the price window with
+  the user's dagger text; no copy): item-only `preview-sent` at 18:32:44.215,
+  renderer received it (`match: true`), fit/signal at 44.324–44.359,
+  `ready-sent` 44.377, **`readyAfterBeginMs: 286`, `readyByTimer: false`**,
+  shown at 44.434. Previously the same path was 1509 ms with the timer winning.
+- `preview-sent` for itemOnly and full filters is now logged; `onParsed` runs.
+- `test/price-ggg-and-updates.test.mjs`: magic dagger regression passes
+  (base, implicit, unmatched `[]`, local crit id). `test/price-latency.test.mjs`:
+  IPC event-sender contract added.
+- Full suite: **507 pass / 0 fail**; release-notes checker and overlay input
+  audit (125) pass.
+- **Source smoke:** `SMOKE_OK`, **85 captures**, 0 renderer errors,
+  `SMOKE_PRICE_OPEN` first **203 ms** / reopen **55 ms**; one transient preload
+  `get-state` stderr line.
+- **Installed verification (2026-12-17 20:00 CET):** built and installed
+  `dist\Nyxih-0.110.8-setup.exe` (145,452,330 bytes) over 0.110.7 (exit 0);
+  installed `Nyxih.exe` is 0.110.8 and packaged `ipc.js`, `main.js`,
+  `client.js`, `price-window.js` match source. Installed smoke: `SMOKE_OK`,
+  **stderr empty**, first **257 ms** / reopen **63 ms**. User state restored;
+  `Documents\Nyxih\Regex` byte-identical (2 files); installed 0.110.8 relaunched.
+- **Release:** pending.
+
+### Files changed
+
+- `src/main/ipc.js` (event parameter fix, preview-sent log),
+  `src/main/main.js` (readyByTimer timing),
+  `src/renderer/js/price-window.js`, `test/price-latency.test.mjs`,
+  README/FEATURES/CHANGELOG/PRICE-CHECK-PERFORMANCE/version.
+
 ## 0.110.7 - 2026-12-17 — magic weapon base/stat fix + no first-press loading card
 
 ### What the user reported

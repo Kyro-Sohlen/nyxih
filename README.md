@@ -66,6 +66,21 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 0.110.8
+
+- **The item/stats preview now actually reaches the window (0.110.8).** The
+  price-check IPC handler was declared as `async (_event, payload)` while its
+  preview callback used `event.sender`; the resulting `ReferenceError` was
+  swallowed by the client's preview try/catch, so **no preview event was ever
+  delivered** to the real price window. That is why the window kept showing
+  "reading the item…" until prices arrived (or the loading timeout) despite the
+  timing changes. The handler now takes `event`, so the item-only and full
+  previews arrive: in a real normal-path check the window was ready **286 ms**
+  after `price-begin` (`readyByTimer: false`) with the item/stats preview, no
+  loading card. With the ~150 ms copy that's ~0.45 s from hotkey to window,
+  before the trade fetch finishes. Includes the 0.110.7 magic-dagger
+  base/implicit/local-crit fix.
+
 ## Status: 0.110.7
 
 - **Magic weapon base, implicit and crit-twin fix (0.110.7).** Magic items

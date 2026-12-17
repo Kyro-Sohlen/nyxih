@@ -172,7 +172,7 @@ test('price window warm-up hides creation cost and ownership overlaps the copy s
   assert.match(open, /event: 'price-timing'/);
   assert.match(open, /readyAfterBeginMs/);
   assert.match(open, /pending: true/, 'the hidden price renderer is woken while copying');
-  assert.match(open, /setTimeout\(done, 1500\)/, 'loading fallback is generous, not a 600 ms flash');
+  assert.match(open, /readyByTimer = true;[\s\S]{0,80}?\}, 1500\)/, 'loading fallback is generous, not a 600 ms flash');
 });
 
 test('price window opens on the item and stats first; prices fill in later', () => {
@@ -200,4 +200,18 @@ test('background exchange warm-up cannot queue in front of search/fetch', () => 
   assert.doesNotMatch(http, /let chain = Promise\.resolve\(\)/);
   const client = fs.readFileSync(new URL('../src/main/trade/client.js', import.meta.url), 'utf8');
   assert.match(client, /setTimeout\(\(\) => \{\s*chaosRates\(options\)/);
+});
+
+test('price preview IPC uses the invoke event sender (previews must not fail silently)', () => {
+  const ipc = fs.readFileSync(new URL('../src/main/ipc.js', import.meta.url), 'utf8');
+  const start = ipc.indexOf("ipcMain.handle('nyxih:trade:price-check'");
+  const end = ipc.indexOf("ipcMain.handle('nyxih:manual:search'", start);
+  assert.ok(start > 0 && end > start, 'price-check handler block exists');
+  const block = ipc.slice(start, end);
+  // Regression: the handler was declared with `_event` while onParsed used
+  // `event.sender`, throwing ReferenceError inside the client's try/catch. The
+  // item/stats preview was never delivered and the window waited for prices or
+  // the loading timeout.
+  assert.match(block, /ipcMain\.handle\('nyxih:trade:price-check', async \(event, payload = \{\}\) =>/);
+  assert.match(block, /onParsed:[\s\S]{0,1200}?event\.sender\.send\('nyxih:price:parsed'/);
 });

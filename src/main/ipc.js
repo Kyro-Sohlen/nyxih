@@ -496,7 +496,7 @@ function registerIpc(ctx) {
     onRendererError?.(payload);
   });
 
-  ipcMain.handle('nyxih:trade:price-check', async (_event, payload = {}) => {
+  ipcMain.handle('nyxih:trade:price-check', async (event, payload = {}) => {
     ctx.onPriceCheck?.(payload);
     const settings = ctx.settings.get();
     const generation = ++priceCheckGeneration;
@@ -625,8 +625,20 @@ function registerIpc(ctx) {
           },
           onParsed: (preview) => {
             if (superseded()) return;
+            priceDebug('preview-sent', {
+              itemOnly: preview.itemOnly === true,
+              filters: preview.filters?.length || 0,
+              requestId: payload.requestId
+            });
             if (event.sender && !event.sender.isDestroyed()) {
-              event.sender.send('nyxih:price:parsed', { ...preview, requestId: payload.requestId });
+              try {
+                event.sender.send('nyxih:price:parsed', { ...preview, requestId: payload.requestId });
+              } catch (error) {
+                priceDebug('preview-send-error', {
+                  message: error.message,
+                  itemOnly: preview.itemOnly === true
+                });
+              }
             }
           }
         }),
