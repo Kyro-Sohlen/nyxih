@@ -648,79 +648,78 @@ check(
   'stat/mod type labels should look like the trade-site labels'
 );
 check(
-  'all window themes are wired, including Amethyst, custom colour and Compare',
+  'all window themes are wired through the shared 15-theme resolver, matte roles and Compare',
   (() => {
     const tokens = read('src/renderer/styles/tokens.css');
+    const shared = read('src/shared/themes.js');
     const preload = read('src/preload/preload.js');
     const settings = read('src/main/settings.js');
     const settingsView = read('src/renderer/js/views/settings.js');
     const compareCss = read('src/renderer/styles/compare.css');
-    const themeList = "['blue', 'brass', 'wraeclast', 'amethyst', 'graphite', 'custom']";
     return (
-      // Blue is the :root default; the other built-ins are token classes.
       tokens.includes('--brass: #b79a68') &&
-        ['brass', 'wraeclast', 'amethyst', 'graphite'].every((theme) =>
-          tokens.includes(`.theme-${theme}`)
+        tokens.includes('--title: #e5e1d8') &&
+        tokens.includes('--button-bg: #a3885c') &&
+        tokens.includes('--poe-mod-explicit: #8c8ce8') &&
+        ['samaritan', 'paper', 'porcelain', 'sage', 'frost', 'blue', 'graphite', 'noir', 'brass', 'wraeclast', 'amethyst', 'ember', 'forest', 'copper', 'wine'].every(
+          (theme) => shared.includes(`id: '${theme}'`)
         ) &&
-        // Ivory/light was removed; every theme is dark now.
-        !tokens.includes('.theme-light') &&
-        !tokens.includes('.theme-ivory') &&
-        !compareCss.includes('.theme-light') &&
-        !compareCss.includes('.theme-ivory') &&
-        // Settings validation, preload application and the Appearance picker
-        // share one list, including Amethyst and the custom colour theme.
-        settings.includes(`const THEMES = ${themeList};`) &&
-        preload.includes(`const THEMES = ${themeList};`) &&
-        settingsView.includes(`const THEMES = ${themeList};`) &&
-        ['blue', 'brass', 'wraeclast', 'amethyst', 'graphite', 'custom'].every(
-          (theme) => settingsView.includes(`data-theme="${theme}"`)
-        ) &&
-        // Old Ivory/light selections migrate to blue instead of an unthemed UI.
-        settings.includes("if (!THEMES.includes(cache.ui?.theme)) cache.ui.theme = 'blue';") &&
-        settingsView.includes('id="theme-custom-row"') &&
-        settingsView.includes('id="theme-custom-color"') &&
-        settingsView.includes('id="theme-custom-reset"') &&
-        settingsView.includes("save({ ui: { theme: 'custom', customColor: color } })") &&
-        // Preload applies the class, data attribute and custom-colour tokens to
-        // every window; custom is a real dark palette, not a light theme.
-        preload.includes('function customThemeVars') &&
-        preload.includes("const CUSTOM_VARS = Object.keys(customThemeVars(CUSTOM_COLOR_DEFAULT))") &&
-        preload.includes('root.dataset.theme = theme') &&
-        preload.includes('document.body.classList.toggle(`theme-${name}`, name === theme)') &&
-        // Compare reads the shared tokens (glass, surfaces, strokes) so it follows
-        // the active theme; no leftover light-only overrides remain.
+        shared.includes('const ROLES = [') &&
+        shared.includes('function resolveTheme(') &&
+        // Settings validation and migration use the shared catalogue.
+        settings.includes("const ThemeKit = require('../shared/themes.js');") &&
+        settings.includes('ThemeKit.THEME_IDS.includes(patch.ui.theme)') &&
+        settings.includes('cache.ui.theme = ThemeKit.migrateThemeId(cache.ui?.theme);') &&
+        settings.includes('cache.ui.themeRoles = ThemeKit.normalizeThemeRoles(cache.ui?.themeRoles, cache.ui.theme);') &&
+        !settings.includes('customColor:') &&
+        // Appearance has 15 cards + four matte role rows, no colour picker.
+        settingsView.includes('const ThemeKit = globalThis.NyxihThemes;') &&
+        settingsView.includes('data-role-color=') &&
+        settingsView.includes('data-role-intensity=') &&
+        settingsView.includes("ctx.save({ ui: { theme: nextTheme, themeRoles: {} } })") &&
+        !settingsView.includes('type="color"') &&
+        !settingsView.includes('customColor') &&
+        // Preload applies resolved vars/classes from the state snapshot.
+        preload.includes('const resolved = state?.theme;') &&
+        preload.includes('root.dataset.theme = resolved.id;') &&
+        preload.includes('root.dataset.mode = resolved.mode;') &&
+        preload.includes('for (const [name, value] of Object.entries(resolved.vars)) root.style.setProperty(name, value);') &&
+        preload.includes("document.body.classList.toggle('theme-light', resolved.mode === 'light');") &&
+        // Compare reads the shared tokens so it follows the active theme.
         compareCss.includes('var(--glass)') &&
         compareCss.includes('var(--surface-glow)') &&
         compareCss.includes('var(--stroke-strong)') &&
-        read('docs/FEATURES.md').includes('Themes (0.108.4)') &&
-        read('docs/FEATURES.md').includes('ivory/light was retired') &&
+        read('docs/FEATURES.md').includes('Themes (0.110.0)') &&
+        read('docs/FEATURES.md').includes('Samaritan') &&
         read('docs/FEATURES.md').includes('the **rail footer** below Settings') &&
         read('docs/FEATURES.md').includes('neutral hover') &&
-        read('docs/SERVICES-UI.md').includes('All windows gained the dark theme system') &&
-        read('test/theme.test.mjs').includes('the six window themes are one list across settings, preload and the Appearance picker') &&
-        read('test/theme.test.mjs').includes('Compare and the other panels consume shared theme tokens and no light-theme CSS remains')
+        read('docs/THEMES.md').includes('15 themes') &&
+        read('test/theme.test.mjs').includes('theme catalogue has 15 premade themes') &&
+        read('test/theme.test.mjs').includes('matte role overrides blend toward selected palette colours')
     );
   })(),
-  'theme tokens, settings validation, preload application, the Appearance picker (blue/brass/wraeclast/amethyst/graphite/custom) and Compare token usage must stay in sync; Ivory/light is gone'
+  'theme tokens, the shared 15-theme resolver, matte role validation, preload application, the Appearance cards/role controls and Compare token usage must stay in sync'
 );
 check(
-  'theme changes broadcast live to mini windows and startup smoke verifies every current theme',
+  'theme changes broadcast live to mini windows and startup smoke verifies every current theme and role override',
   read('src/main/ipc.js').includes('ctx.broadcast?.()') &&
     read('src/renderer/regex-palette.html').includes('./styles/tokens.css') &&
-    read('src/main/main.js').includes("ui: { theme: 'amethyst' }") &&
+    read('src/main/main.js').includes("theme: 'amethyst', themeRoles: {}") &&
     read('src/main/main.js').includes("document.body.classList.contains('theme-amethyst')") &&
     read('src/main/main.js').includes("getPropertyValue('--bg').trim() === '#08070b'") &&
     read('src/main/main.js').includes("capture(compareWindow, 'compare-amethyst')") &&
-    read('src/main/main.js').includes("for (const theme of ['wraeclast', 'graphite', 'brass', 'blue', 'custom'])") &&
-    read('src/main/main.js').includes("theme === 'custom' ? { ui: { theme: 'custom', customColor: '#3b82f6' } } : { ui: { theme } }") &&
+    read('src/main/main.js').includes('for (const theme of ThemeKit.THEME_IDS)') &&
+    read('src/main/main.js').includes("ui: { theme: 'samaritan', themeRoles: roleOverrides }") &&
     read('src/main/main.js').includes('themeWiringOk') &&
     read('src/main/main.js').includes('compareThemeOk') &&
     read('src/main/main.js').includes('themeVariantsOk') &&
-    read('src/main/main.js').includes('theme-light') === false &&
+    read('src/main/main.js').includes('themeRoleOk') &&
+    read('src/main/main.js').includes('appearanceUiOk') &&
+    read('src/main/main.js').includes('themeUiClickOk') &&
     read('src/main/main.js').includes('theme-ivory') === false &&
     read('src/main/main.js').includes('compare-ivory') === false &&
     read('src/main/main.js').includes('#e9e5df') === false,
-  'settings save must broadcast state; mini regex palette must use theme tokens; startup smoke must switch to Amethyst, verify Compare inherits it, and cycle the current dark themes (no light/ivory remnants)'
+  'settings save must broadcast state; mini regex palette must use theme tokens; startup smoke must switch to Amethyst, verify Compare inherits it, cycle all 15 themes, exercise matte role overrides and the Appearance controls'
 );
 check(
   'uniques mark all resolved stats and widen price-aware when a combo is absent',
@@ -1075,12 +1074,12 @@ check(
     read('src/renderer/styles/search-ggg.css').includes('.search-main.filters-collapsed .filters-pane') === false &&
     read('src/renderer/js/search.js').includes('ggg-mod-desecrated') &&
     read('src/renderer/styles/search-ggg.css').includes('--ggg-font: "Fontin", "Palatino Linotype"') &&
-    read('src/renderer/styles/search-ggg.css').includes('--ggg-blue: #8080ff') &&
-    read('src/renderer/styles/search-ggg.css').includes('--ggg-white: #ece8de') &&
-    read('src/renderer/styles/search-ggg.css').includes('--ggg-gold: #d8c080') &&
+    read('src/renderer/styles/search-ggg.css').includes('--ggg-blue: var(--poe-mod-explicit)') &&
+    read('src/renderer/styles/search-ggg.css').includes('--ggg-white: var(--text)') &&
+    read('src/renderer/styles/search-ggg.css').includes('--ggg-gold: var(--poe-mod-fractured)') &&
     read('src/renderer/styles/search-ggg.css').includes('--ggg-sc-font: "Fontin SmallCaps"') &&
-    read('src/renderer/styles/search-ggg.css').includes('--ggg-rune: #b0d8e8') &&
-    read('src/renderer/styles/search-ggg.css').includes('--ggg-corrupt: #d20000') &&
+    read('src/renderer/styles/search-ggg.css').includes('--ggg-rune: var(--poe-mod-rune)') &&
+    read('src/renderer/styles/search-ggg.css').includes('--ggg-corrupt: var(--poe-mod-corrupt)') &&
     read('src/renderer/styles/search-ggg.css').includes('@font-face') &&
     read('src/renderer/styles/search-ggg.css').includes('font-family: "Fontin SmallCaps"') &&
     read('src/renderer/styles/search-ggg.css').includes('background: linear-gradient(180deg, color-mix(in srgb, var(--text) 5%, transparent), color-mix(in srgb, var(--text) 2%, transparent))') &&
@@ -1091,7 +1090,7 @@ check(
     read('src/renderer/styles/search-ggg.css').includes('color-mix(in srgb, var(--good) 55%, transparent)') &&
     read('src/renderer/styles/search-ggg.css').includes('color-mix(in srgb, var(--danger) 55%, transparent)') &&
     read('src/renderer/styles/search-ggg.css').includes('.ggg-sockets') &&
-    read('src/renderer/js/search.js').includes("const RUNE_CYAN = '#b0d8e8'") &&
+    read('src/renderer/js/search.js').includes("const RUNE_CYAN = 'var(--poe-mod-rune)'") &&
     read('src/renderer/js/search.js').includes('smallCapsText') === false &&
     read('src/renderer/search.html').includes("font-src 'self' data:") &&
     read('src/renderer/js/search.js').includes('data-external="https://www.exljbris.com/fontin.html"') &&
@@ -2427,7 +2426,7 @@ check(
     const main = read('src/main/main.js');
     const tests = read('test/corrupted-unique-rolls.test.mjs');
     return (
-      css.includes('--ggg-corrupt: #d20000;') &&
+      css.includes('--ggg-corrupt: var(--poe-mod-corrupt);') &&
       css.includes('color: var(--ggg-corrupt)') &&
       !/\.ggg-corrupt\s*\{[^}]*var\(--ggg-rune\)/.test(css) &&
       read('src/renderer/js/views/price.js').includes('<div class="ggg-corrupt">Corrupted</div>') &&
@@ -2719,7 +2718,7 @@ check(
       baseCss.includes('width: 20px;') &&
       baseCss.includes('height: 1px;') &&
       baseCss.includes('margin: 4px 0;') &&
-      baseCss.includes('background: var(--stroke-strong);') &&
+      baseCss.includes('background: var(--rail-border);') &&
       baseCss.includes('.rail-social-btn .icon {') &&
       baseCss.includes('width: 22px;') &&
       baseCss.includes('height: 22px;') &&
@@ -2732,7 +2731,7 @@ check(
       baseCss.includes('font-size: 18px;') &&
       baseCss.includes('@media (max-height: 560px)') &&
       closeHover.includes('border-color: var(--stroke-strong);') &&
-      closeHover.includes('background: rgba(255, 255, 255, 0.075);') &&
+      closeHover.includes('background: var(--hover-2);') &&
       closeHover.includes('color: var(--text);') &&
       !/--danger|#d97070|rgba\(217|#f0a79b/i.test(closeHover) &&
       baseCss.includes('rgba(217, 112, 112') === false &&

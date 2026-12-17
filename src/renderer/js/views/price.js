@@ -70,30 +70,30 @@ function deltaClass(delta) {
 }
 
 const MOD_COLORS = {
-  explicit: '#8080ff',
-  implicit: '#8080ff',
-  unique: '#8080ff',
-  rune: '#b0d8e8',
-  bonded: '#b0d8e8',
-  corrupted: '#b0d8e8',
-  crafted: '#b4b4ff',
-  enchant: '#b4b4ff',
-  fractured: '#c8a86a',
-  desecrated: '#86c98c',
-  sanctified: '#e5c07b',
-  searing: '#e06a3a',
-  eater: '#5fd3c4',
-  shaper: '#7aa7ff',
-  elder: '#b18cff',
-  crusader: '#e0c26a',
-  redeemer: '#7fd9e8',
-  hunter: '#8fbf6a',
-  warlord: '#e05a5a',
-  synthesised: '#8ab4ff',
-  foulborn: '#c81080',
-  soulcore: '#b0d8e8',
-  augment: '#b0d8e8',
-  perfect: '#e5c07b'
+  explicit: 'var(--poe-mod-explicit)',
+  implicit: 'var(--poe-mod-explicit)',
+  unique: 'var(--poe-mod-explicit)',
+  rune: 'var(--poe-mod-rune)',
+  bonded: 'var(--poe-mod-rune)',
+  corrupted: 'var(--poe-mod-rune)',
+  crafted: 'var(--poe-mod-crafted)',
+  enchant: 'var(--poe-mod-crafted)',
+  fractured: 'var(--poe-mod-fractured)',
+  desecrated: 'var(--poe-mod-desecrated)',
+  sanctified: 'var(--poe-mod-sanctified)',
+  searing: 'var(--poe-mod-searing)',
+  eater: 'var(--poe-mod-eater)',
+  shaper: 'var(--poe-mod-shaper)',
+  elder: 'var(--poe-mod-elder)',
+  crusader: 'var(--poe-mod-crusader)',
+  redeemer: 'var(--poe-mod-redeemer)',
+  hunter: 'var(--poe-mod-hunter)',
+  warlord: 'var(--poe-mod-warlord)',
+  synthesised: 'var(--poe-mod-synthesised)',
+  foulborn: 'var(--poe-mod-foulborn)',
+  soulcore: 'var(--poe-mod-rune)',
+  augment: 'var(--poe-mod-rune)',
+  perfect: 'var(--poe-mod-sanctified)'
 };
 
 function modRowsHtml(listing) {
@@ -384,11 +384,11 @@ function gggPropertyClass(name, index) {
 
 function gggModColor(mod) {
   const label = String(mod.label || mod.type || 'explicit').toLowerCase();
-  if (['rune', 'bonded', 'corrupted', 'enchant'].includes(label)) return '#b0d8e8';
-  if (label === 'desecrated') return '#86c98c';
-  if (label === 'fractured') return '#c8a86a';
-  if (label === 'forgemarked') return '#e0b860';
-  return '#8080ff';
+  if (['rune', 'bonded', 'corrupted', 'enchant'].includes(label)) return 'var(--poe-mod-rune)';
+  if (label === 'desecrated') return 'var(--poe-mod-desecrated)';
+  if (label === 'fractured') return 'var(--poe-mod-fractured)';
+  if (label === 'forgemarked') return 'var(--poe-mod-sanctified)';
+  return 'var(--poe-mod-explicit)';
 }
 
 function gggFormatStat(value) {

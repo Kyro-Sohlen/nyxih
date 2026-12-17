@@ -16,145 +16,29 @@ function listen(channel) {
   };
 }
 
-const THEMES = ['blue', 'brass', 'wraeclast', 'amethyst', 'graphite', 'custom'];
-const CUSTOM_COLOR_DEFAULT = '#b79a68';
-
-function normalizeHex(value, fallback = CUSTOM_COLOR_DEFAULT) {
-  const text = String(value || '').trim();
-  if (/^#[0-9a-f]{6}$/i.test(text)) return text.toLowerCase();
-  if (/^#[0-9a-f]{3}$/i.test(text)) {
-    return `#${text.slice(1).split('').map((c) => `${c}${c}`).join('')}`.toLowerCase();
-  }
-  return fallback;
-}
-
-function hexToRgb(hex) {
-  const n = parseInt(hex.slice(1), 16);
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-}
-
-function rgbToHsl(r, g, b) {
-  const rn = r / 255;
-  const gn = g / 255;
-  const bn = b / 255;
-  const max = Math.max(rn, gn, bn);
-  const min = Math.min(rn, gn, bn);
-  const l = (max + min) / 2;
-  if (max === min) return [0, 0, l];
-  const d = max - min;
-  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-  let h;
-  if (max === rn) h = (gn - bn) / d + (gn < bn ? 6 : 0);
-  else if (max === gn) h = (bn - rn) / d + 2;
-  else h = (rn - gn) / d + 4;
-  return [h * 60, s, l];
-}
-
-function hslToRgb(h, s, l) {
-  const hh = (((h % 360) + 360) % 360) / 360;
-  if (s === 0) {
-    const v = Math.round(l * 255);
-    return [v, v, v];
-  }
-  const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-  const p = 2 * l - q;
-  const channel = (t) => {
-    let x = t;
-    if (x < 0) x += 1;
-    if (x > 1) x -= 1;
-    if (x < 1 / 6) return p + (q - p) * 6 * x;
-    if (x < 1 / 2) return q;
-    if (x < 2 / 3) return p + (q - p) * (2 / 3 - x) * 6;
-    return p;
-  };
-  return [
-    Math.round(channel(hh + 1 / 3) * 255),
-    Math.round(channel(hh) * 255),
-    Math.round(channel(hh - 1 / 3) * 255)
-  ];
-}
-
-function cssHsl(h, s, l, a) {
-  const hh = Math.round(((h % 360) + 360) % 360);
-  const ss = Math.round(Math.max(0, Math.min(1, s)) * 1000) / 10;
-  const ll = Math.round(Math.max(0, Math.min(1, l)) * 1000) / 10;
-  return a === undefined ? `hsl(${hh} ${ss}% ${ll}%)` : `hsla(${hh}, ${ss}%, ${ll}%, ${a})`;
-}
-
-function rgbChannels(h, s, l) {
-  const [r, g, b] = hslToRgb(h, s, l);
-  return `${r} ${g} ${b}`;
-}
-
-/** Builds a full dark palette from one user-picked colour. */
-function customThemeVars(hex) {
-  const [r, g, b] = hexToRgb(normalizeHex(hex));
-  const [h, s, l] = rgbToHsl(r, g, b);
-  // Near-greyscale picks must stay neutral: forcing a minimum saturation+hue
-  // turned black/white/grey picks into red/pink themes. Coloured picks keep
-  // their own hue/saturation, with surfaces tinted toward the chosen colour.
-  const neutral = s < 0.14;
-  const surfSat = neutral ? 0 : Math.min(0.6, s * 0.8);
-  const accentSat = neutral ? s : Math.max(0.3, Math.min(0.94, s));
-  const accentL = neutral
-    ? Math.min(0.84, Math.max(0.6, 0.62 + l * 0.2))
-    : Math.max(0.46, Math.min(0.76, l));
-  const accentBright = Math.min(0.9, accentL + (neutral ? 0.1 : 0.13));
-  return {
-    '--bg': cssHsl(h, surfSat * 0.55, 0.045),
-    '--glass': cssHsl(h, surfSat * 0.6, 0.105, 0.88),
-    '--glass-2': cssHsl(h, surfSat * 0.6, 0.135, 0.58),
-    '--glass-3': cssHsl(h, surfSat * 0.6, 0.17, 0.44),
-    '--surface-input': cssHsl(h, surfSat * 0.65, 0.06),
-    '--surface-panel': cssHsl(h, surfSat * 0.55, 0.09),
-    '--surface-solid': cssHsl(h, surfSat * 0.55, 0.068),
-    '--surface-top': cssHsl(h, surfSat * 0.6, 0.12),
-    '--surface-bottom': cssHsl(h, surfSat * 0.55, 0.052),
-    '--surface-well': cssHsl(h, surfSat * 0.5, 0.042),
-    '--surface-panel-2': cssHsl(h, surfSat * 0.55, 0.105),
-    '--surface-panel-3': cssHsl(h, surfSat * 0.58, 0.135),
-    '--surface-deep': cssHsl(h, surfSat * 0.55, 0.078),
-    '--surface-brand-well': cssHsl(h, surfSat * 0.65, 0.17),
-    '--surface-glow': cssHsl(h, accentSat, accentL, 0.07),
-    '--surface-glow-2': cssHsl(h, surfSat, 0.55, 0.05),
-    '--surface-head-rgb': rgbChannels(h, surfSat * 0.6, 0.12),
-    '--surface-tail-rgb': rgbChannels(h, surfSat * 0.55, 0.052),
-    '--surface-side-rgb': rgbChannels(h, surfSat * 0.55, 0.105),
-    '--surface-side-tail-rgb': rgbChannels(h, surfSat * 0.5, 0.042),
-    '--surface-toast-rgb': rgbChannels(h, surfSat * 0.55, 0.09),
-    '--stroke': cssHsl(h, surfSat * 0.35, 0.85, 0.09),
-    '--stroke-strong': cssHsl(h, surfSat * 0.35, 0.85, 0.17),
-    '--text': cssHsl(h, 0.1, 0.86),
-    '--muted': cssHsl(h, 0.08, 0.64),
-    '--faint': cssHsl(h, 0.08, 0.48),
-    '--brass': cssHsl(h, accentSat, accentL),
-    '--brass-bright': cssHsl(h, accentSat, accentBright),
-    '--brass-soft': cssHsl(h, accentSat, accentL, 0.14),
-    '--brass-line': cssHsl(h, accentSat, accentL, 0.34),
-    '--scroll-thumb': cssHsl(h, accentSat, accentL, 0.38),
-    '--scroll-thumb-hover': cssHsl(h, accentSat, Math.min(0.84, accentL + 0.15), 0.62)
-  };
-}
-
-const CUSTOM_VARS = Object.keys(customThemeVars(CUSTOM_COLOR_DEFAULT));
-
+/**
+ * Resolve the stored theme + matte role overrides to CSS variables and apply
+ * them to every window. The main process resolves the theme into the state
+ * snapshot (preloads are sandboxed and cannot require the shared module).
+ */
 function applyTheme(state) {
-  const requested = state?.settings?.ui?.theme;
-  const theme = THEMES.includes(requested) ? requested : 'blue';
-  const customColor = normalizeHex(state?.settings?.ui?.customColor);
-  const customVars = theme === 'custom' ? customThemeVars(customColor) : null;
+  const resolved = state?.theme;
+  if (!resolved || !resolved.vars || !resolved.id) return;
   const paint = () => {
     const root = document.documentElement;
     if (root) {
-      root.dataset.theme = theme;
-      if (customVars) {
-        for (const [name, value] of Object.entries(customVars)) root.style.setProperty(name, value);
-      } else {
-        for (const name of CUSTOM_VARS) root.style.removeProperty(name);
-      }
+      root.dataset.theme = resolved.id;
+      root.dataset.mode = resolved.mode;
+      root.style.colorScheme = resolved.mode;
+      for (const [name, value] of Object.entries(resolved.vars)) root.style.setProperty(name, value);
     }
     if (!document.body) return;
-    for (const name of THEMES) document.body.classList.toggle(`theme-${name}`, name === theme);
+    for (const name of [...document.body.classList]) {
+      if (name.startsWith('theme-')) document.body.classList.remove(name);
+    }
+    document.body.classList.add(`theme-${resolved.id}`);
+    document.body.classList.toggle('theme-light', resolved.mode === 'light');
+    document.body.classList.toggle('theme-dark', resolved.mode === 'dark');
   };
   paint();
   if (!document.body) window.addEventListener('DOMContentLoaded', paint, { once: true });

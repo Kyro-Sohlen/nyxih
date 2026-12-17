@@ -14,7 +14,7 @@ covering your browser or other apps.
 
 > Nyxih was called **Sarn** through 0.96.x. Releases up to v0.96.9 remain in the repo history under the old name.
 
-**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [Guide research 2026-12-16](docs/GUIDE-RESEARCH-2026-12-16.md) · [PoE2 1.0.0c research](docs/POE2-1.0.0c-RESEARCH.md) · [PoE2 data audit 2026-12-17](docs/POE2-DATA-AUDIT-2026-12-17.md) · [PoE2 data audit 2026-12-16](docs/POE2-DATA-AUDIT-2026-12-16.md) · [PoE2 data refresh](docs/POE2-DATA-REFRESH-2026-12-14.md) · [Area classification](docs/AREA-CLASSIFICATION-AUDIT.md) · [Game detection](docs/GAME-DETECTION.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) · [Exact-base pinning rules](docs/BASE-AUTO-PIN.md) · [Icon cache](docs/ICON-CACHE.md) · [Services UI](docs/SERVICES-UI.md) · [Services online](docs/SERVICES-ONLINE.md) · [Services architecture & private split](docs/SERVICES-ARCHITECTURE.md) · [Services Client.txt sync](docs/SERVICES-CLIENT-LOG.md) · [Services bosses & Beasts](docs/SERVICES-BEASTS-BOSSES.md) · [Bulk item pricing](docs/BULK-PRICING.md) · [Bulk item details](docs/BULK-ITEM-INFO.md) · [Gem tooltips](docs/GEM-TOOLTIP.md) · [Trade Search game profile](docs/TRADE-SEARCH-GAME-PROFILE.md) · [Corrupted unique rolls](docs/CORRUPTED-UNIQUE-ROLLS.md) · [Endgame item support](docs/ENDGAME-ITEM-SUPPORT.md) · [Enhancement filters](docs/ENHANCEMENT-FILTERS.md) · [Price Check performance](docs/PRICE-CHECK-PERFORMANCE.md) · [Price Check refusals](docs/PRICE-CHECK-REFUSALS.md) · [Lens after alt-tab](docs/LENS-ALT-TAB.md) · [Live Search popup](docs/LIVE-SEARCH-POPUP.md) · [Regex Builder split](docs/REGEX-BUILDER-SPLIT.md) · [Exact +level rolls](docs/level-roll-exactness.md) — the authoritative list of what Nyxih does and does not do.
+**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Themes & matte colours](docs/THEMES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [Guide research 2026-12-16](docs/GUIDE-RESEARCH-2026-12-16.md) · [PoE2 1.0.0c research](docs/POE2-1.0.0c-RESEARCH.md) · [PoE2 data audit 2026-12-17](docs/POE2-DATA-AUDIT-2026-12-17.md) · [PoE2 data audit 2026-12-16](docs/POE2-DATA-AUDIT-2026-12-16.md) · [PoE2 data refresh](docs/POE2-DATA-REFRESH-2026-12-14.md) · [Area classification](docs/AREA-CLASSIFICATION-AUDIT.md) · [Game detection](docs/GAME-DETECTION.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) · [Exact-base pinning rules](docs/BASE-AUTO-PIN.md) · [Icon cache](docs/ICON-CACHE.md) · [Services UI](docs/SERVICES-UI.md) · [Services online](docs/SERVICES-ONLINE.md) · [Services architecture & private split](docs/SERVICES-ARCHITECTURE.md) · [Services Client.txt sync](docs/SERVICES-CLIENT-LOG.md) · [Services bosses & Beasts](docs/SERVICES-BEASTS-BOSSES.md) · [Bulk item pricing](docs/BULK-PRICING.md) · [Bulk item details](docs/BULK-ITEM-INFO.md) · [Gem tooltips](docs/GEM-TOOLTIP.md) · [Trade Search game profile](docs/TRADE-SEARCH-GAME-PROFILE.md) · [Corrupted unique rolls](docs/CORRUPTED-UNIQUE-ROLLS.md) · [Endgame item support](docs/ENDGAME-ITEM-SUPPORT.md) · [Enhancement filters](docs/ENHANCEMENT-FILTERS.md) · [Price Check performance](docs/PRICE-CHECK-PERFORMANCE.md) · [Price Check refusals](docs/PRICE-CHECK-REFUSALS.md) · [Lens after alt-tab](docs/LENS-ALT-TAB.md) · [Live Search popup](docs/LIVE-SEARCH-POPUP.md) · [Regex Builder split](docs/REGEX-BUILDER-SPLIT.md) · [Exact +level rolls](docs/level-roll-exactness.md) — the authoritative list of what Nyxih does and does not do.
 
 ## Install on Windows
 
@@ -65,6 +65,32 @@ Updates** also lets you check and install manually at any time.
   corruption implicits resolve as implicits, PoE2 corruption enhancements as enchants.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
+
+## Status: 0.110.0
+
+- **15 premade matte themes + role colour controls (0.110.0).** The old custom
+  colour wheel is gone. **Settings → Appearance** now offers 15 hand-built
+  themes: five light (**Samaritan**, **Paper & Ink**, **Porcelain**, **Sage**,
+  **Frost**) and ten dark (**Nyxih Blue** default, **Graphite**, **Noir**,
+  **Warm Brass**, **Wraeclast**, **Amethyst**, **Ember**, **Forest**, **Copper**,
+  **Wine**). **Samaritan** is the white / charcoal / signal-red reference theme:
+  paper surfaces, ink panels, matte red accents and a dark rail. Every window,
+  popup and the overlay follows the selected theme live. Each theme can be
+  tuned through four roles — **Titles & headings**, **Body text**, **Buttons**
+  and **Highlights** — with a 16-colour premade matte palette and an
+  **Intensity** slider that blends the picked colour toward the theme default.
+  Button labels flip to readable ink automatically; highlights drive accent
+  labels, links, focus, active rail icons, selection and glow. Reset one role or
+  all; switching themes clears role overrides. Old **Custom colour** selections
+  migrate to Nyxih Blue and old light/ivory selections to Samaritan. All
+  surfaces plus the game colour family (item mods, rarity, tiers, elements) are
+  tokenised so light themes stay readable in Price Check, Trade Search,
+  Services, Compare, Regex Builder, Notes, the campaign guide and modals.
+  Full theme table, controls and migration:
+  [docs/THEMES.md](docs/THEMES.md).
+  Screenshots: [Samaritan](Documentation/media/theme-samaritan.png) ·
+  [Appearance](Documentation/media/theme-settings.png) ·
+  [15-theme gallery](Documentation/media/theme-gallery.png).
 
 ## Status: 0.109.0
 
@@ -313,7 +339,7 @@ Screenshots: [budget text under Search](Documentation/media/price-budget-warning
 
 Screenshots: [Companion rail + neutral close](Documentation/media/companion-topbar.png) ·
 [Amethyst theme](Documentation/media/theme-amethyst.png) ·
-[Custom colour](Documentation/media/theme-custom.png) ·
+[15-theme gallery](Documentation/media/theme-gallery.png) ·
 [Compare inherits the theme](Documentation/media/compare-amethyst.png) ·
 [GGG-style Trade Search cards](Documentation/media/search-card.png) ·
 [card layout mix / long currency names](Documentation/media/search-card-mix.png) ·

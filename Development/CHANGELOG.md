@@ -1,5 +1,124 @@
 # Changelog
 
+## 0.110.0 - 2026-12-17 — 15 matte themes + title/text/button/highlight controls
+
+### Theme overhaul
+
+- **Request:** the custom colour picker produced muddy, inconsistent palettes;
+  the user asked for the arbitrary colour wheel to go, for around 15 carefully
+  made matte themes, and for a proper white / charcoal / signal-red theme like
+  the attached references. Title, text, button and highlight colours should
+  stay customisable, but from a curated matte palette with intensity control.
+- **15 premade themes (3 modes):** five light — **Samaritan**, **Paper & Ink**,
+  **Porcelain**, **Sage**, **Frost** — and ten dark — **Nyxih Blue** (default),
+  **Graphite**, **Noir**, **Warm Brass**, **Wraeclast**, **Amethyst**, **Ember**,
+  **Forest**, **Copper**, **Wine**. All colours are desaturated and validated
+  for contrast; Samaritan is paper white (`#dfddd8`), ink panels (`#212225`),
+  matte signal red (`#9e3a34`) and a dark rail. The rail stays dark in every
+  theme so the N mark, rail icons and Ko-fi cup remain crisp.
+- **Matte role customisation:** Settings → Appearance adds four roles — Titles
+  & headings, Body text, Buttons, Highlights. Each has the active mode's
+  16-colour premade matte palette, a Theme-default swatch, an Intensity slider
+  (`mix(themeDefault, picked, intensity/100)`), and per-role Reset. **Reset
+  all** clears every role. Buttons auto-pick readable label ink; text role
+  re-derives muted/faint ink; highlights drive links, focus, active rail,
+  selection, scrollbars and the shell glow. Switching themes clears role
+  overrides because palettes are mode-specific.
+- **Custom colour removed:** the native colour input, hex readout, Custom
+  colour tile, `customColor` setting, and the old dark-palette generator (hsl
+  maths) are gone. Old `custom` migrates to Nyxih Blue; old `light`/`ivory`
+  migrate to Samaritan; brass/wraeclast/amethyst/graphite ids are kept.
+- **Settings UI:** two grouped grids (*Light & paper* 5, *Dark & ink* 10) of
+  swatch cards with descriptions, plus the four role rows. Role swatches
+  toggle off on second click; sliders preview live and saves are coalesced;
+  theme-card switches re-render for the new mode palette.
+
+### Light themes across every window
+
+- **Shared resolver + runtime:** `src/shared/themes.js` is the single source of
+  truth (schemas, palettes, roles, colour maths, contrast, migration,
+  validation, `resolveTheme`). Main's `snapshot()` includes the resolved theme;
+  the sandboxed preload applies all variables inline on `<html>`, sets
+  `data-theme`/`data-mode`/`color-scheme` and body classes. Settings loads the
+  same module as a classic script. Native window backing colours follow
+  `--bg`.
+- **Tokens:** `tokens.css` now carries roles (`--title`, `--text`, `--button-*`,
+  `--highlight*`/`--brass*`), rail tokens, interaction overlays (`--hover-*`,
+  `--well-bg`, `--track-bg`), overlay/menu/slider tokens, guide/info tokens
+  and a PoE game-colour family (`--poe-*`). The old per-theme token blocks were
+  removed; fallback tokens are Nyxih Blue.
+- **Game colours:** `price.js` / `search.js` emit `var(--poe-mod-*)` rather than
+  inline hex; rarity, tier, element, kind chips, mod lines and GGG card
+  locals all use the light/dark game palette. Light values are deepened for
+  paper; dark values keep familiar hues, slightly muted.
+- **CSS pass:** views/windows, search/search-ggg, services, market and compare
+  were tokenised: library rows/modals, price listings/stat sliders/manual
+  builder, campaign guide/reward accents, popups/mini windows, saved searches,
+  GGG cards/sockets, Services status/cards/forms/modals, Market menus. Overlay
+  bundles rebuilt; `overlay-host.js` applies resolved vars to `.nyxih-body`
+  because scoped coverage would otherwise shadow root vars, and
+  `overlay-host.html` loads the theme catalogue for bundled Settings.
+- **Assets:** `.topbar-rule` follows `--brand-rule-filter`; About wordmark and
+  Ko-fi banner sit on deliberate dark plates on light themes; the lens stays an
+  intentional teal-ringed dark game control. No light-theme screenshot is
+  required for those islands.
+
+### Files changed
+
+- `src/shared/themes.js` (new), `src/renderer/styles/tokens.css`,
+  `src/renderer/styles/base.css`, `src/renderer/styles/components.css`,
+  `src/renderer/styles/views.css`, `src/renderer/styles/windows.css`,
+  `src/renderer/styles/search.css`, `src/renderer/styles/search-ggg.css`,
+  `src/renderer/styles/services.css`, `src/renderer/styles/market.css`,
+  `src/renderer/styles/compare.css`, `src/renderer/styles/regex-builder.css`.
+- `src/main/settings.js`, `src/main/main.js`, `src/preload/preload.js`,
+  `src/renderer/js/views/settings.js`, `src/renderer/js/views/price.js`,
+  `src/renderer/js/search.js`, `src/renderer/js/overlay-host.js`,
+  `src/renderer/index.html`, `src/renderer/overlay-host.html`,
+  `src/renderer/js/overlay-bundles.js` (rebuilt).
+- `test/theme.test.mjs` (rewritten), `test/theme-settings.test.mjs` (new),
+  `test/search-card.test.mjs`, `test/corrupted-unique-rolls.test.mjs`,
+  `test/price-ggg-and-updates.test.mjs`, `test/community-links.test.mjs`,
+  `test/services-ui.test.mjs`, `scripts/overlay-input-audit.cjs`.
+- `docs/THEMES.md` (new), `Documentation/media/theme-samaritan.png`,
+  `theme-gallery.png`, `theme-settings.png`, `theme-search.png`,
+  `theme-services.png`, `theme-price.png`; old `theme-custom.png` removed.
+- `README.md`, `docs/FEATURES.md`, `version.json`, `package.json`,
+  `package-lock.json`, `Development/CHANGELOG.md`.
+
+### Verification and release
+
+- `node --test test/*.test.mjs`: **500 pass / 0 fail** (new theme suite: 15
+  themes / 5 light / 10 dark / matte saturation / contrast / role blending /
+  mode-palette rejection / migration / Settings markup / source contracts;
+  settings-store migration, theme-switch clearing and persistence).
+- `npm run validate:data` (2 valid / 31 pre-existing PoE1 warnings),
+  `audit:poe2`, `compare:poe2-game`, `audit:uniques` and the release-notes
+  checker pass. Overlay input audit: **125 checks** after updating the theme
+  checks to the shared resolver, matte roles and PoE tokens.
+- **Source smoke:** `SMOKE_OK`, **84 captures**, 0 renderer errors, 0 hotkey
+  failures; all 15 themes applied in Companion, tasks and regex palette;
+  Compare inheritance; matte role override vars; Appearance renders 15 cards,
+  4 role rows, 64 palette swatches, no colour input; Settings theme-card,
+  title-swatch, Reset all and back-to-blue clicks pass; light captures for
+  Samaritan in Companion, Settings, Trade Search, Services and Price Check.
+- **Installed verification (2026-12-17 16:15 CET):** built
+  `dist\Nyxih-0.110.0-setup.exe` (145,445,924 bytes; 145.4 MB) and installed it
+  silently over 0.109.0 (exit 0). Installed `Nyxih.exe` FileVersion/ProductVersion
+  = 0.110.0. Packaged `src/shared/themes.js`, `main.js`, `settings.js`,
+  `preload.js`, Settings view, `tokens.css` and `overlay-bundles.js` match
+  source byte-for-byte; packaged package version is 0.110.0.
+- **Installed smoke (first run):** `SMOKE_OK`, **84 captures**, stderr empty,
+  0 renderer errors, 0 hotkey failures. All theme flags true — theme wiring,
+  Compare inheritance, all 15 theme variants, matte role vars, Appearance UI
+  (15 cards / 4 role rows / 64 palette swatches / 0 colour inputs), theme-card +
+  title-swatch + Reset all + back-to-blue clicks — plus `priceCorruptedOk`,
+  `searchCardOk`, `searchHoverOk`, `servicesBoardOk`, `communityLinksOk`,
+  `regexEditOk`, `lensStaleFocusClickOk`, `profileRestoredOk` and
+  `miniRestoredOk`. User state restored from the pre-install backup;
+  `Documents\Nyxih\Regex` byte-identical (2 files); installed app relaunched.
+- **Release:** pending.
+
 ## 0.109.0 - 2026-12-17 — reopen saved regexes in the Regex Builder
 
 ### Saved regex → Builder settings

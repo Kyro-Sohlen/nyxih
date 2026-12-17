@@ -1,22 +1,12 @@
 import { esc, kbdHtml } from '../lib.js';
 
+const ThemeKit = globalThis.NyxihThemes;
+
 const LINKS = {
   repository: 'https://github.com/Kyro-Sohlen/nyxih',
   discord: 'https://discord.gg/CnsBF6vJnN',
   support: 'https://ko-fi.com/nyxih'
 };
-
-const THEMES = ['blue', 'brass', 'wraeclast', 'amethyst', 'graphite', 'custom'];
-const CUSTOM_COLOR_DEFAULT = '#b79a68';
-
-function normalizeCustomColor(value) {
-  const text = String(value || '').trim();
-  if (/^#[0-9a-f]{6}$/i.test(text)) return text.toLowerCase();
-  if (/^#[0-9a-f]{3}$/i.test(text)) {
-    return `#${text.slice(1).split('').map((char) => `${char}${char}`).join('')}`.toLowerCase();
-  }
-  return CUSTOM_COLOR_DEFAULT;
-}
 
 const HOTKEY_LABELS = {
   toggleClickThrough: 'Toggle click-through',
@@ -62,14 +52,77 @@ function hotkeyRow(action, accelerator, failures, capturing) {
     </div>`;
 }
 
+function themeCardHtml(theme, selected) {
+  return `
+    <button class="theme-card" type="button" data-theme="${esc(theme.id)}" aria-selected="${selected}" title="${esc(theme.description)}">
+      <span class="theme-card-swatch" aria-hidden="true">${theme.swatch.map((color) => `<i style="background:${esc(color)}"></i>`).join('')}</span>
+      <span class="theme-card-copy"><strong>${esc(theme.label)}</strong><em>${esc(theme.description)}</em></span>
+    </button>`;
+}
+
+function themeGroupHtml(label, themes, selectedId) {
+  return `
+    <div class="theme-group-label">${esc(label)}</div>
+    <div class="theme-grid" role="group" aria-label="${esc(label)} themes">
+      ${themes.map((theme) => themeCardHtml(theme, theme.id === selectedId)).join('')}
+    </div>`;
+}
+
+function themeRoleRowHtml(role, theme, overrides) {
+  const override = overrides[role.key];
+  const defaultColor = theme.roles[role.key];
+  const effective = override
+    ? ThemeKit.mixHex(defaultColor, override.color, override.intensity / 100)
+    : defaultColor;
+  const swatches = ThemeKit.paletteFor(theme.mode)
+    .map((entry) => {
+      const selected = Boolean(override && override.color === entry.hex);
+      return `<button class="theme-swatch-btn${selected ? ' is-selected' : ''}" type="button" data-role-color="${esc(role.key)}" data-color="${esc(entry.hex)}" title="${esc(entry.name)}" aria-label="${esc(entry.name)}" aria-pressed="${selected}"><i style="background:${esc(entry.hex)}"></i></button>`;
+    })
+    .join('');
+  return `
+    <div class="theme-role" data-role="${esc(role.key)}">
+      <div class="theme-role-head">
+        <div class="theme-role-title"><strong>${esc(role.label)}</strong><span class="muted small">${esc(role.hint)}</span></div>
+        <div class="theme-role-actions">
+          <span class="theme-role-chip"><i data-role-effective style="background:${esc(effective)}"></i><span data-role-value>${override ? esc(override.color) : 'Theme default'}</span></span>
+          <button class="btn btn-ghost btn-small" type="button" data-role-reset="${esc(role.key)}" ${override ? '' : 'disabled'}>Reset</button>
+        </div>
+      </div>
+      <div class="theme-role-body">
+        <div class="theme-palette" role="group" aria-label="${esc(role.label)} colour">
+          <button class="theme-swatch-btn theme-default-swatch${override ? '' : ' is-selected'}" type="button" data-role-default="${esc(role.key)}" title="Theme default" aria-label="Theme default colour" aria-pressed="${!override}"><i style="background:${esc(defaultColor)}"></i></button>
+          ${swatches}
+        </div>
+        <label class="theme-intensity"><span>Intensity</span><input type="range" min="0" max="100" step="1" value="${override ? override.intensity : 100}" data-role-intensity="${esc(role.key)}" aria-label="${esc(role.label)} intensity" ${override ? '' : 'disabled'} /><output data-role-output="${esc(role.key)}">${override ? override.intensity : 100}%</output></label>
+      </div>
+    </div>`;
+}
+
+function appearanceHtml(themeId, overrides) {
+  const theme = ThemeKit.THEMES.find((entry) => entry.id === themeId) || ThemeKit.THEMES[0];
+  const overridesCount = Object.keys(overrides || {}).length;
+  return `
+    <div class="card-head"><span class="eyebrow">Appearance</span><span class="chip chip-brass" id="theme-current">${esc(theme.label)}</span></div>
+    <p class="muted small" style="margin:8px 0 0">15 premade matte themes. Pick one, then optionally tune titles, text, buttons and highlights with the matte palette and intensity.</p>
+    ${themeGroupHtml('Light & paper', ThemeKit.THEMES.filter((entry) => entry.mode === 'light'), theme.id)}
+    ${themeGroupHtml('Dark & ink', ThemeKit.THEMES.filter((entry) => entry.mode === 'dark'), theme.id)}
+    <div class="theme-customizer" id="theme-customizer">
+      <div class="theme-customizer-head">
+        <div><strong>Customize this theme</strong><span class="muted small">Matte palette only. Intensity blends toward the theme default; switching themes resets these colours.</span></div>
+        <button class="btn btn-ghost btn-small" id="theme-roles-reset" type="button" ${overridesCount ? '' : 'disabled'}>Reset all</button>
+      </div>
+      ${ThemeKit.ROLES.map((role) => themeRoleRowHtml(role, theme, overrides)).join('')}
+    </div>`;
+}
+
 export function render(ctx) {
   const { state } = ctx;
   const settings = state.settings;
   const failures = state.hotkeyFailures || [];
   const autoProfile = settings.gameProfileAuto !== false;
-  const theme = THEMES.includes(settings.ui?.theme) ? settings.ui.theme : 'blue';
-  const customColor = normalizeCustomColor(settings.ui?.customColor);
-  const customTheme = theme === 'custom';
+  const theme = ThemeKit.normalizeThemeId(settings.ui?.theme);
+  const themeRoles = ThemeKit.normalizeThemeRoles(settings.ui?.themeRoles, theme);
   const watch = state.gameWatch || {};
   let detectText = 'No Path of Exile client detected.';
   if (watch.running) {
@@ -114,23 +167,8 @@ export function render(ctx) {
         </p>
       </section>
 
-      <section class="card">
-        <div class="card-head"><span class="eyebrow">Appearance</span></div>
-        <div class="segmented theme-grid" role="group" aria-label="Window theme" style="margin-top:10px">
-          <button class="seg" type="button" data-theme="blue" aria-selected="${theme === 'blue'}">Nyxih blue</button>
-          <button class="seg" type="button" data-theme="brass" aria-selected="${theme === 'brass'}">Warm brass</button>
-          <button class="seg" type="button" data-theme="wraeclast" aria-selected="${theme === 'wraeclast'}">Wraeclast</button>
-          <button class="seg" type="button" data-theme="amethyst" aria-selected="${theme === 'amethyst'}">Amethyst</button>
-          <button class="seg" type="button" data-theme="graphite" aria-selected="${theme === 'graphite'}">Graphite</button>
-          <button class="seg" type="button" data-theme="custom" aria-selected="${customTheme}">Custom colour</button>
-        </div>
-        <div class="theme-custom-row" id="theme-custom-row"${customTheme ? '' : ' hidden'}>
-          <label class="theme-custom-label" for="theme-custom-color">Colour</label>
-          <input class="theme-custom-swatch" id="theme-custom-color" type="color" value="${esc(customColor)}" aria-label="Custom theme colour" />
-          <span class="theme-custom-hex mono small" id="theme-custom-hex">${esc(customColor)}</span>
-          <button class="btn btn-ghost theme-custom-reset" id="theme-custom-reset" type="button">Reset</button>
-        </div>
-        <p class="muted small" style="margin:8px 0 0">All themes are dark. Wraeclast uses near-black stone panels, olive-gold trim, parchment text and blood-red accents. Amethyst is deep violet dusk with a lilac accent. Graphite is neutral dark grey. Custom colour picks any colour — Nyxih builds a dark palette around it.</p>
+      <section class="card" id="appearance-card">
+        ${appearanceHtml(theme, themeRoles)}
       </section>
 
       <section class="card">
@@ -256,81 +294,155 @@ export function bind(panel, ctx) {
     button.addEventListener('click', () => ctx.setGame(button.dataset.game));
   });
 
-  // Theme tiles + custom colour. State broadcasts apply the palette via
-  // preload.applyTheme(); selecting custom shows the colour row immediately.
-  const themeOptions = [...panel.querySelectorAll('[data-theme]')];
-  const customRow = panel.querySelector('#theme-custom-row');
-  const customColorInput = panel.querySelector('#theme-custom-color');
-  const customColorHex = panel.querySelector('#theme-custom-hex');
-  const customColorReset = panel.querySelector('#theme-custom-reset');
+  // Theme cards + matte role customisation. The preload applies the resolved
+  // variables on every state broadcast; the role controls keep a local draft
+  // so the palette, slider and preview stay in step while saves are coalesced.
+  const activeThemeId = () => ThemeKit.normalizeThemeId(ctx.state?.settings?.ui?.theme);
+  let roleThemeId = activeThemeId();
+  let roleDraft = ThemeKit.normalizeThemeRoles(ctx.state?.settings?.ui?.themeRoles, roleThemeId);
+  let roleSaveTimer = null;
+  let pendingRoles = null;
+  let roleSaveChain = Promise.resolve();
 
-  const paintTheme = (ui = {}) => {
-    const applied = THEMES.includes(ui.theme) ? ui.theme : 'blue';
-    for (const option of themeOptions) {
-      option.setAttribute('aria-selected', option.dataset.theme === applied ? 'true' : 'false');
+  const previewRoles = () => {
+    const theme = ThemeKit.THEMES.find((entry) => entry.id === activeThemeId());
+    if (!theme) return;
+    const resolved = ThemeKit.resolveTheme(theme.id, roleDraft);
+    for (const [name, value] of Object.entries(resolved.vars)) {
+      document.documentElement.style.setProperty(name, value);
     }
-    if (customRow) customRow.hidden = applied !== 'custom';
-    const color = normalizeCustomColor(ui.customColor);
-    if (customColorInput && customColorInput.value !== color) customColorInput.value = color;
-    if (customColorHex) customColorHex.textContent = color;
   };
 
-  const saveCustomColor = async (value) => {
-    const color = normalizeCustomColor(value);
-    if (customColorHex) customColorHex.textContent = color;
-    const next = await ctx.save({ ui: { theme: 'custom', customColor: color } });
-    paintTheme(next?.settings?.ui || ctx.state?.settings?.ui || { theme: 'custom', customColor: color });
+  const updateResetAll = () => {
+    const button = panel.querySelector('#theme-roles-reset');
+    if (button) button.disabled = !Object.keys(roleDraft).length;
   };
 
-  // The native colour picker can fire many input events while dragging. Coalesce
-  // them and send saves one at a time so an older broadcast can never overwrite
-  // the latest colour ("picker doesn't always follow the chosen colour").
-  let colorSaveTimer = null;
-  let pendingColor = null;
-  let colorSaveChain = Promise.resolve();
-  const enqueueCustomColor = (value, immediate = false) => {
-    const color = normalizeCustomColor(value);
-    pendingColor = color;
-    if (customColorHex) customColorHex.textContent = color;
-    clearTimeout(colorSaveTimer);
+  const updateRoleRow = (key) => {
+    const row = panel.querySelector(`.theme-role[data-role="${key}"]`);
+    const theme = ThemeKit.THEMES.find((entry) => entry.id === roleThemeId);
+    if (!row || !theme) return;
+    const override = roleDraft[key];
+    const defaultColor = theme.roles[key];
+    const effective = override
+      ? ThemeKit.mixHex(defaultColor, override.color, override.intensity / 100)
+      : defaultColor;
+    const chip = row.querySelector('[data-role-effective]');
+    if (chip) chip.style.background = effective;
+    const value = row.querySelector('[data-role-value]');
+    if (value) value.textContent = override ? override.color : 'Theme default';
+    const reset = row.querySelector('[data-role-reset]');
+    if (reset) reset.disabled = !override;
+    row.querySelectorAll('[data-role-color]').forEach((button) => {
+      const selected = Boolean(override && override.color === button.dataset.color);
+      button.classList.toggle('is-selected', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+    const defaultButton = row.querySelector('[data-role-default]');
+    if (defaultButton) {
+      defaultButton.classList.toggle('is-selected', !override);
+      defaultButton.setAttribute('aria-pressed', String(!override));
+    }
+    const slider = row.querySelector('[data-role-intensity]');
+    if (slider) {
+      slider.disabled = !override;
+      slider.value = String(override ? override.intensity : 100);
+    }
+    const output = row.querySelector('[data-role-output]');
+    if (output) output.textContent = `${override ? override.intensity : 100}%`;
+  };
+
+  const saveRoles = async (roles) => {
+    await ctx.save({ ui: { themeRoles: roles } });
+  };
+
+  const queueRoleSave = (immediate = false) => {
+    pendingRoles = roleDraft;
+    previewRoles();
+    clearTimeout(roleSaveTimer);
     const run = () => {
-      const latest = pendingColor;
-      pendingColor = null;
+      const latest = pendingRoles;
+      pendingRoles = null;
       if (!latest) return;
-      colorSaveChain = colorSaveChain
-        .then(() => saveCustomColor(latest))
-        .catch(() => {});
+      roleSaveChain = roleSaveChain
+        .then(() => saveRoles(latest))
+        .catch(() => {
+          previewRoles();
+        });
     };
     if (immediate) run();
-    else colorSaveTimer = setTimeout(run, 80);
+    else roleSaveTimer = setTimeout(run, 80);
   };
 
-  themeOptions.forEach((button) => {
+  panel.querySelectorAll('[data-theme]').forEach((button) => {
     button.addEventListener('click', async () => {
-      // A queued colour save must never land after a theme switch and pull the
-      // UI back to Custom.
-      clearTimeout(colorSaveTimer);
-      pendingColor = null;
-      await colorSaveChain.catch(() => {});
-      const theme = THEMES.includes(button.dataset.theme) ? button.dataset.theme : 'blue';
-      const next = await ctx.save({ ui: { theme } });
-      paintTheme(next?.settings?.ui || ctx.state?.settings?.ui || { theme });
+      const nextTheme = ThemeKit.normalizeThemeId(button.dataset.theme);
+      if (nextTheme === activeThemeId()) return;
+      clearTimeout(roleSaveTimer);
+      pendingRoles = null;
+      await roleSaveChain.catch(() => {});
+      await ctx.save({ ui: { theme: nextTheme, themeRoles: {} } });
+      roleThemeId = nextTheme;
+      roleDraft = {};
+      ctx.render?.();
     });
   });
 
-  if (customColorInput) {
-    customColorInput.addEventListener('input', () => enqueueCustomColor(customColorInput.value));
-    customColorInput.addEventListener('change', () => enqueueCustomColor(customColorInput.value, true));
-  }
-
-  if (customColorReset) {
-    customColorReset.addEventListener('click', async () => {
-      if (customColorInput) customColorInput.value = CUSTOM_COLOR_DEFAULT;
-      pendingColor = null;
-      clearTimeout(colorSaveTimer);
-      await saveCustomColor(CUSTOM_COLOR_DEFAULT);
+  panel.querySelectorAll('[data-role-color]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const key = button.dataset.roleColor;
+      const color = button.dataset.color;
+      const current = roleDraft[key];
+      if (current && current.color === color) {
+        delete roleDraft[key];
+      } else {
+        roleDraft = { ...roleDraft, [key]: { color, intensity: current ? current.intensity : 100 } };
+      }
+      updateRoleRow(key);
+      updateResetAll();
+      queueRoleSave(true);
     });
-  }
+  });
+
+  panel.querySelectorAll('[data-role-default]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const key = button.dataset.roleDefault;
+      delete roleDraft[key];
+      updateRoleRow(key);
+      updateResetAll();
+      queueRoleSave(true);
+    });
+  });
+
+  panel.querySelectorAll('[data-role-reset]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const key = button.dataset.roleReset;
+      delete roleDraft[key];
+      updateRoleRow(key);
+      updateResetAll();
+      queueRoleSave(true);
+    });
+  });
+
+  panel.querySelectorAll('[data-role-intensity]').forEach((input) => {
+    input.addEventListener('input', () => {
+      const key = input.dataset.roleIntensity;
+      const current = roleDraft[key];
+      if (!current) return;
+      const intensity = Math.round(Math.max(0, Math.min(100, Number(input.value) || 0)));
+      roleDraft = { ...roleDraft, [key]: { ...current, intensity } };
+      updateRoleRow(key);
+      updateResetAll();
+      queueRoleSave(false);
+    });
+  });
+
+  panel.querySelector('#theme-roles-reset')?.addEventListener('click', () => {
+    roleDraft = {};
+    ThemeKit.ROLES.forEach((role) => updateRoleRow(role.key));
+    updateResetAll();
+    queueRoleSave(true);
+  });
 
   panel.querySelectorAll('[data-action="open-link"]').forEach((link) => {
     link.addEventListener('click', () => ctx.openExternal(link.dataset.url));

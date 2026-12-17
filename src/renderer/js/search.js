@@ -92,9 +92,9 @@ const categoryDialogNew = document.getElementById('category-dialog-new-name');
 const MATTE_COLORS = ['#c9ccd1', '#93a8e0', '#8fbf9f', '#e0b46a', '#d08a4a', '#c98a8a', '#b18ad0', '#7fb7b3'];
 // Explicit and basic implicit mods use PoE item blue. Mods that come from
 // socketed runes / soul cores (and other non-base sources) use the cyan tone
-// GGG gives rune modifiers.
-const ITEM_BLUE = '#8080ff';
-const RUNE_CYAN = '#b0d8e8';
+// GGG gives rune modifiers. Tokenised so both dark and light themes stay legible.
+const ITEM_BLUE = 'var(--poe-mod-explicit)';
+const RUNE_CYAN = 'var(--poe-mod-rune)';
 const MOD_COLORS = {
   explicit: ITEM_BLUE,
   implicit: ITEM_BLUE,
@@ -107,23 +107,23 @@ const MOD_COLORS = {
   corrupted: RUNE_CYAN,
   crafted: ITEM_BLUE,
   enchant: RUNE_CYAN,
-  fractured: '#c8a86a',
-  forgemarked: '#e0b860',
-  desecrated: '#86c98c',
-  sanctified: '#e5c07b',
-  searing: '#e06a3a',
-  eater: '#5fd3c4',
-  shaper: '#7aa7ff',
-  elder: '#b18cff',
-  crusader: '#e0c26a',
-  redeemer: '#7fd9e8',
-  hunter: '#8fbf6a',
-  warlord: '#e05a5a',
-  synthesised: '#8ab4ff',
-  foulborn: '#c81080',
+  fractured: 'var(--poe-mod-fractured)',
+  forgemarked: 'var(--poe-mod-sanctified)',
+  desecrated: 'var(--poe-mod-desecrated)',
+  sanctified: 'var(--poe-mod-sanctified)',
+  searing: 'var(--poe-mod-searing)',
+  eater: 'var(--poe-mod-eater)',
+  shaper: 'var(--poe-mod-shaper)',
+  elder: 'var(--poe-mod-elder)',
+  crusader: 'var(--poe-mod-crusader)',
+  redeemer: 'var(--poe-mod-redeemer)',
+  hunter: 'var(--poe-mod-hunter)',
+  warlord: 'var(--poe-mod-warlord)',
+  synthesised: 'var(--poe-mod-synthesised)',
+  foulborn: 'var(--poe-mod-foulborn)',
   soulcore: RUNE_CYAN,
   augment: RUNE_CYAN,
-  perfect: '#e5c07b'
+  perfect: 'var(--poe-mod-sanctified)'
 };
 
 const STAT_DEFS = [

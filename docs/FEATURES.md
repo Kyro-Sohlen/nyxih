@@ -1,10 +1,30 @@
 # Nyxih — Features
 
-**Status:** current as of 0.109.0 (2026-12-17)
+**Status:** current as of 0.110.0 (2026-12-17)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 0.110.0 highlights (2026-12-17)
+
+- **15 premade matte themes + matte role customisation:** Settings → Appearance
+  replaces the old custom colour wheel with 15 themes — five light (Samaritan,
+  Paper & Ink, Porcelain, Sage, Frost) and ten dark (Nyxih Blue default,
+  Graphite, Noir, Warm Brass, Wraeclast, Amethyst, Ember, Forest, Copper, Wine).
+  Samaritan is the white / charcoal / signal-red reference theme. Every window,
+  popup and the overlay follows the theme live. Four roles — Titles & headings,
+  Body text, Buttons, Highlights — each get a 16-colour premade matte palette
+  plus an Intensity slider blending toward the theme default, with per-role
+  Reset, Reset all and automatic readable button ink. Old custom → Nyxih Blue,
+  old light/ivory → Samaritan; the arbitrary colour picker and `customColor`
+  are gone. Semantic tokens and a light/dark PoE colour family (`--poe-*`) keep
+  Campaign, Price Check, Trade Search, Services, Compare, Regex Builder, Notes,
+  modals and game mod/tier colours readable on paper. Details:
+  [THEMES.md](THEMES.md). Screenshots:
+  [Samaritan](../Documentation/media/theme-samaritan.png) ·
+  [Appearance](../Documentation/media/theme-settings.png) ·
+  [15-theme gallery](../Documentation/media/theme-gallery.png).
 
 ## 0.109.0 highlights (2026-12-17)
 
@@ -234,7 +254,7 @@ market ratio and region handling described below.)*
 
 Screenshots: [rail footer + close-only topbar](../Documentation/media/companion-topbar.png) ·
 [Amethyst theme](../Documentation/media/theme-amethyst.png) ·
-[custom colour](../Documentation/media/theme-custom.png) ·
+[15-theme gallery](../Documentation/media/theme-gallery.png) ·
 [Compare theme](../Documentation/media/compare-amethyst.png) ·
 [Trade Search cards](../Documentation/media/search-card.png) ·
 [card layout mix / long currency names](../Documentation/media/search-card-mix.png) ·
@@ -820,9 +840,14 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - Companion click-away behavior.
 - Hide price popup on blur.
 - Notes & regex save folder.
-- **Themes (0.108.4):** Nyxih blue, Warm brass, Wraeclast, Amethyst, Graphite
-  and Custom colour (picker + hex + reset); every window and popup follows the
-  selected theme live. All themes are dark; ivory/light was retired.
+- **Themes (0.110.0):** 15 premade matte themes — five light (Samaritan, Paper &
+  Ink, Porcelain, Sage, Frost) and ten dark (Nyxih Blue default, Graphite, Noir,
+  Warm Brass, Wraeclast, Amethyst, Ember, Forest, Copper, Wine). Four roles
+  (Titles & headings, Body text, Buttons, Highlights) can be tuned from a
+  16-colour mode-specific matte palette with an Intensity slider and reset;
+  switching themes clears role overrides. Every window, popup and the overlay
+  follows the theme live. Legacy custom/light selections migrate; the old
+  custom colour picker is removed. See [THEMES.md](THEMES.md).
 - Version and data status.
 - Visible GGG disclaimer: Nyxih is not affiliated with or endorsed by Grinding Gear Games.
 

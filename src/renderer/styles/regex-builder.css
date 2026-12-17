@@ -133,11 +133,12 @@ button, input { font-family: var(--font); }
 }
 .rb-input[hidden] { display: none; }
 .btn {
-  height: 31px; padding: 0 11px; border: 1px solid var(--stroke); border-radius: 5px;
-  background: transparent; color: var(--text); font: 12px var(--font); cursor: pointer;
+  height: 31px; padding: 0 11px; border: 1px solid var(--button-line); border-radius: 5px;
+  background: var(--button-soft); color: var(--text); font: 12px var(--font); cursor: pointer;
 }
-.btn:hover { border-color: var(--stroke-strong); background: var(--glass-3); }
-.btn-brass { color: var(--brass-bright); border-color: var(--brass-line); background: var(--brass-soft); }
+.btn:hover { border-color: var(--button-line-strong); background: var(--button-soft-hover); }
+.btn-brass { color: var(--button-fg); border-color: var(--button-line-strong); background: var(--button-bg); }
+.btn-brass:hover { background: var(--button-bg-hover); }
 .rb-status { min-width: 80px; color: var(--faint); font-size: 12px; text-align: right; }
 .rb-status.is-good { color: var(--good); }
 .rb-status.is-bad { color: var(--danger); }

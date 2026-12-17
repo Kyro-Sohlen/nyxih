@@ -1,47 +1,167 @@
-/* Design tokens — one place to change the whole look. */
+/* Design tokens — the preload writes the resolved theme palette (all 15
+   premade themes + matte role overrides) as inline custom properties on
+   <html>. The block below is the Nyxih Blue fallback used before the first
+   state arrives and by tests. */
 
 :root {
   color-scheme: dark;
 
   /* surfaces */
   --bg: #07080a;
-  --glass: rgba(16, 18, 23, 0.86);
-  --glass-2: rgba(26, 29, 36, 0.55);
-  --glass-3: rgba(32, 36, 44, 0.42);
-  --surface-input: #090b0e;
-  --surface-panel: #0d1015;
-  --surface-solid: #0a0c0f;
-  --surface-top: #10141a;
-  --surface-bottom: #080a0d;
-  --surface-well: #06080a;
-  --surface-panel-2: #11141a;
-  --surface-panel-3: #141920;
-  --surface-deep: #0b0f14;
-  --surface-brand-well: #202329;
-  --surface-glow: rgba(135, 155, 185, 0.07);
-  --surface-glow-2: rgba(90, 105, 130, 0.06);
-  --surface-head-rgb: 24 28 35;
-  --surface-tail-rgb: 12 15 20;
-  --surface-side-rgb: 18 21 27;
-  --surface-side-tail-rgb: 8 10 13;
-  --surface-toast-rgb: 14 16 20;
-  --stroke: rgba(255, 255, 255, 0.075);
-  --stroke-strong: rgba(255, 255, 255, 0.145);
+  --glass: rgba(16, 19, 24, 0.88);
+  --glass-2: rgba(18, 22, 27, 0.72);
+  --glass-3: rgba(19, 22, 28, 0.56);
+  --surface-input: #0a0c10;
+  --surface-panel: #101318;
+  --surface-solid: #0c0e11;
+  --surface-top: #171b22;
+  --surface-bottom: #090b0e;
+  --surface-well: #090b0e;
+  --surface-panel-2: #12161c;
+  --surface-panel-3: #14181e;
+  --surface-deep: #0c0f13;
+  --surface-brand-well: #20242b;
+  --surface-glow: rgba(183, 154, 104, 0.08);
+  --surface-glow-2: rgba(92, 112, 146, 0.12);
+  --surface-head-rgb: 23 27 34;
+  --surface-tail-rgb: 9 11 14;
+  --surface-side-rgb: 12 15 19;
+  --surface-side-tail-rgb: 7 8 10;
+  --surface-toast-rgb: 16 19 24;
+  --stroke: rgba(255, 255, 255, 0.08);
+  --stroke-strong: rgba(255, 255, 255, 0.16);
+
+  /* interaction overlays and wells */
+  --hover-1: rgba(255, 255, 255, 0.04);
+  --hover-2: rgba(255, 255, 255, 0.075);
+  --hover-3: rgba(255, 255, 255, 0.11);
+  --well-bg: rgba(0, 0, 0, 0.28);
+  --track-bg: rgba(0, 0, 0, 0.32);
+  --inset-hi: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
 
   /* ink */
-  --text: #d7d3cb;
+  --title: #e5e1d8;
+  --heading: #e5e1d8;
+  --text: #d6d3cc;
   --muted: #9aa1ab;
   --faint: #6f7681;
 
-  /* accent: brass, not gold. Gold reads as a game UI, brass reads as a tool. */
-  --brass: #b79a68;
-  --brass-bright: #cbb184;
-  --brass-soft: rgba(178, 150, 104, 0.13);
-  --brass-line: rgba(178, 150, 104, 0.32);
-
+  /* status */
   --good: #86b892;
-  --warn: #d8b26a;
-  --danger: #d97070;
+  --warn: #d0ac6d;
+  --danger: #c47c7c;
+  --good-soft: rgba(134, 184, 146, 0.12);
+  --warn-soft: rgba(208, 172, 109, 0.12);
+  --danger-soft: rgba(196, 124, 124, 0.12);
+  --good-line: rgba(134, 184, 146, 0.4);
+  --warn-line: rgba(208, 172, 109, 0.4);
+  --danger-line: rgba(196, 124, 124, 0.4);
+  --guide-passive: #e6c37a;
+  --guide-spirit: #7cb8e8;
+  --info: #8db4ff;
+  --info-soft: rgba(141, 180, 255, 0.13);
+  --overlay-backdrop: rgba(0, 0, 0, 0.58);
+  --overlay-panel: #14181e;
+  --shadow-menu: 0 14px 34px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --slider-track: rgba(255, 255, 255, 0.12);
+  --slider-thumb: #cfcbc4;
+  --slider-tick: rgba(255, 255, 255, 0.28);
+
+  /* PoE item / mod / tier colours */
+  --poe-mod-explicit: #8c8ce8;
+  --poe-mod-rune: #a8cad8;
+  --poe-mod-crafted: #b0b0e6;
+  --poe-mod-fractured: #c4a46e;
+  --poe-mod-desecrated: #8cbf92;
+  --poe-mod-sanctified: #d6b67e;
+  --poe-mod-searing: #cf6f48;
+  --poe-mod-eater: #69c2b7;
+  --poe-mod-shaper: #86a9e8;
+  --poe-mod-elder: #ac8fe0;
+  --poe-mod-crusader: #d2b775;
+  --poe-mod-redeemer: #83c8d4;
+  --poe-mod-hunter: #93b878;
+  --poe-mod-warlord: #cc6b61;
+  --poe-mod-synthesised: #8eafe0;
+  --poe-mod-foulborn: #b84e84;
+  --poe-mod-prefix: #e87070;
+  --poe-mod-suffix: #78a8e8;
+  --poe-mod-corrupt: #d20000;
+  --poe-rarity-normal: #c8c8c8;
+  --poe-rarity-magic: #8888ff;
+  --poe-rarity-rare: #ffff77;
+  --poe-rarity-unique: #af6025;
+  --poe-rarity-gem: #1ba29b;
+  --poe-rarity-currency: #aa9e82;
+  --poe-rarity-divination: #0e8faf;
+  --poe-fire: #e06a3a;
+  --poe-cold: #7aa7ff;
+  --poe-lightning: #e5c07b;
+  --poe-chaos: #b18cff;
+  --poe-tier-1: #e8c46a;
+  --poe-tier-2: #d9a65c;
+  --poe-tier-3: #c9b47a;
+  --poe-tier-4: #9fc98d;
+  --poe-tier-5: #7fc9c0;
+  --poe-tier-6: #7fa9d8;
+  --poe-tier-7: #b38ad6;
+  --poe-tier-8: #a0a0a0;
+  --poe-tier-9: #8a8a8a;
+  --poe-tier-prefix: #d98b8b;
+  --poe-tier-suffix: #7fa9d8;
+  --poe-tier-implicit: #a0a0a8;
+  --poe-tier-rune: #b0d8e8;
+  --poe-tier-pseudo: #b0b8e8;
+  --poe-tier-crafted: #b4b4ff;
+  --poe-tier-corrupted: #d98b8b;
+  --poe-tier-explicit: #b8b2a6;
+
+  /* highlight / accent */
+  --highlight: #b79a68;
+  --highlight-bright: #c4ac83;
+  --highlight-soft: rgba(183, 154, 104, 0.14);
+  --highlight-line: rgba(183, 154, 104, 0.34);
+  --brass: #b79a68;
+  --brass-bright: #c4ac83;
+  --brass-soft: rgba(183, 154, 104, 0.14);
+  --brass-line: rgba(183, 154, 104, 0.34);
+  --selection-bg: rgba(183, 154, 104, 0.28);
+  --focus-ring: rgba(183, 154, 104, 0.5);
+
+  /* buttons */
+  --button-bg: #a3885c;
+  --button-bg-hover: #ac946c;
+  --button-bg-active: #89724d;
+  --button-fg: #171614;
+  --button-soft: rgba(163, 136, 92, 0.16);
+  --button-soft-hover: rgba(163, 136, 92, 0.24);
+  --button-line: rgba(163, 136, 92, 0.38);
+  --button-line-strong: rgba(163, 136, 92, 0.58);
+
+  /* rail */
+  --rail-bg: #0c0f13;
+  --rail-text: #dedbd4;
+  --rail-muted: #a19d95;
+  --rail-faint: #7e7a73;
+  --rail-active: #c4ac83;
+  --rail-active-soft: rgba(183, 154, 104, 0.18);
+  --rail-hover: rgba(255, 255, 255, 0.06);
+  --rail-border: rgba(255, 255, 255, 0.08);
+  --rail-brand-bg: #20242b;
+  --rail-brand-border: rgba(255, 255, 255, 0.14);
+
+  /* shell */
+  --shell-bg:
+    radial-gradient(120% 70% at 100% -10%, var(--glow-1), transparent 58%),
+    radial-gradient(90% 60% at -10% 110%, var(--glow-2), transparent 62%),
+    linear-gradient(178deg, var(--surface-panel-3), var(--surface-input));
+  --shell-lip: rgba(255, 255, 255, 0.16);
+  --glow-1: rgba(183, 154, 104, 0.08);
+  --glow-2: rgba(92, 112, 146, 0.12);
+  --scroll-thumb: rgba(183, 154, 104, 0.34);
+  --scroll-thumb-hover: rgba(196, 172, 131, 0.58);
+  --brand-rule-filter: none;
 
   /* shape */
   --radius-lg: 18px;
@@ -50,154 +170,18 @@
 
   /* type */
   --font: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
-  --font-display: "Segoe UI Variable Display", "Segoe UI", Inter, system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
   --mono: "Cascadia Mono", "Consolas", ui-monospace, monospace;
-
-  /* depth */
-  --shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
-  --inset-hi: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
-/* Optional warm palette. Blue (the values above) stays the default. */
-.theme-brass {
-  --bg: #080706;
-  --glass: rgba(22, 20, 16, 0.86);
-  --glass-2: rgba(32, 28, 23, 0.55);
-  --glass-3: rgba(38, 33, 27, 0.42);
-  --surface-input: #0a0907;
-  --surface-panel: #100e0b;
-  --surface-solid: #0b0a08;
-  --surface-top: #14110c;
-  --surface-bottom: #080706;
-  --surface-well: #070605;
-  --surface-panel-2: #15120e;
-  --surface-panel-3: #1b1712;
-  --surface-deep: #0e0c09;
-  --surface-brand-well: #2a251e;
-  --surface-glow: rgba(178, 150, 104, 0.07);
-  --surface-glow-2: rgba(90, 105, 130, 0.06);
-  --surface-head-rgb: 30 27 22;
-  --surface-tail-rgb: 14 12 9;
-  --surface-side-rgb: 28 24 19;
-  --surface-side-tail-rgb: 9 8 6;
-  --surface-toast-rgb: 20 18 14;
-  --text: #ddd7cd;
-  --muted: #a7a099;
-  --faint: #7d766d;
-}
-
-/* Wraeclast — GGG in-game menu palette: soot, leather, old gold, blood red. */
-.theme-wraeclast {
-  --bg: #080807;
-  --glass: rgba(16, 16, 14, 0.92);
-  --glass-2: rgba(27, 26, 22, 0.68);
-  --glass-3: rgba(35, 34, 30, 0.54);
-  --surface-input: #0c0c0b;
-  --surface-panel: #131311;
-  --surface-solid: #0d0d0c;
-  --surface-top: #1d1c18;
-  --surface-bottom: #090908;
-  --surface-well: #060606;
-  --surface-panel-2: #171612;
-  --surface-panel-3: #1c1b17;
-  --surface-deep: #11110f;
-  --surface-brand-well: #232019;
-  --surface-glow: rgba(147, 133, 101, 0.07);
-  --surface-glow-2: rgba(90, 82, 64, 0.06);
-  --surface-head-rgb: 36 34 28;
-  --surface-tail-rgb: 12 12 10;
-  --surface-side-rgb: 24 23 19;
-  --surface-side-tail-rgb: 8 8 7;
-  --surface-toast-rgb: 20 19 16;
-  --stroke: rgba(147, 133, 101, 0.16);
-  --stroke-strong: rgba(160, 145, 111, 0.27);
-  --text: #d0c8b9;
-  --muted: #9c9382;
-  --faint: #6d665a;
-  --brass: #8c7c5b;
-  --brass-bright: #b3a179;
-  --brass-soft: rgba(140, 124, 91, 0.10);
-  --brass-line: rgba(160, 145, 111, 0.28);
-  --good: #75865d;
-  --warn: #b99d64;
-  --danger: #8d4334;
-}
-
-/* Amethyst — deep violet dusk with a lilac accent. Replaces the old bright
-   Ivory theme; all themes are dark now. */
-.theme-amethyst {
-  --bg: #08070b;
-  --glass: rgba(19, 16, 26, 0.88);
-  --glass-2: rgba(30, 25, 40, 0.58);
-  --glass-3: rgba(38, 32, 49, 0.44);
-  --surface-input: #0a080e;
-  --surface-panel: #110e17;
-  --surface-solid: #0c0a11;
-  --surface-top: #17131f;
-  --surface-bottom: #09070d;
-  --surface-well: #07060a;
-  --surface-panel-2: #191520;
-  --surface-panel-3: #1f1a2a;
-  --surface-deep: #100d16;
-  --surface-brand-well: #272036;
-  --surface-glow: rgba(164, 134, 224, 0.07);
-  --surface-glow-2: rgba(112, 96, 156, 0.06);
-  --surface-head-rgb: 27 23 36;
-  --surface-tail-rgb: 12 10 17;
-  --surface-side-rgb: 22 18 29;
-  --surface-side-tail-rgb: 9 8 12;
-  --surface-toast-rgb: 19 16 25;
-  --stroke: rgba(213, 196, 255, 0.08);
-  --stroke-strong: rgba(213, 196, 255, 0.16);
-  --text: #d9d4e2;
-  --muted: #a29bae;
-  --faint: #776f85;
-  --brass: #a98fe0;
-  --brass-bright: #c6b1f3;
-  --brass-soft: rgba(169, 143, 224, 0.14);
-  --brass-line: rgba(169, 143, 224, 0.34);
-  --good: #86b892;
-  --warn: #d8b26a;
-  --danger: #d97070;
-  --scroll-thumb: rgba(178, 156, 228, 0.38);
-  --scroll-thumb-hover: rgba(198, 177, 243, 0.62);
-}
-
-/* Graphite — layered neutral greys, cool silver accent. */
-.theme-graphite {
-  --bg: #0e1011;
-  --glass: rgba(26, 29, 31, 0.90);
-  --glass-2: rgba(36, 40, 43, 0.62);
-  --glass-3: rgba(43, 47, 51, 0.48);
-  --surface-input: #121416;
-  --surface-panel: #191c1f;
-  --surface-solid: #141618;
-  --surface-top: #22262a;
-  --surface-bottom: #101214;
-  --surface-well: #0d0f10;
-  --surface-panel-2: #1d2124;
-  --surface-panel-3: #252a2e;
-  --surface-deep: #141719;
-  --surface-brand-well: #2a2f34;
-  --surface-glow: rgba(180, 192, 203, 0.07);
-  --surface-glow-2: rgba(120, 135, 150, 0.05);
-  --surface-head-rgb: 34 38 42;
-  --surface-tail-rgb: 16 18 20;
-  --surface-side-rgb: 30 34 37;
-  --surface-side-tail-rgb: 12 14 16;
-  --surface-toast-rgb: 24 27 30;
-  --stroke: rgba(255, 255, 255, 0.10);
-  --stroke-strong: rgba(255, 255, 255, 0.18);
-  --text: #d6dadd;
-  --muted: #9da5ac;
-  --faint: #737b82;
-  --brass: #aeb8c1;
-  --brass-bright: #d2dbe2;
-  --brass-soft: rgba(178, 192, 204, 0.12);
-  --brass-line: rgba(178, 192, 204, 0.30);
-  --good: #8ab996;
-  --warn: #d4b273;
-  --danger: #cf7b78;
+/* Titles follow the title role; accent labels keep using the highlight role
+   (their more specific rules override this base). */
+h1,
+h2,
+h3,
+h4,
+.title {
+  color: var(--title);
 }
 
 /* Full-width Nyxih brand rule under window headers. */
@@ -209,33 +193,15 @@
   object-fit: fill;
   opacity: 0.9;
   pointer-events: none;
+  filter: var(--brand-rule-filter, none);
 }
 
-/* ---------- theme-aware scrollbars ----------
-   Every themed window loads tokens.css, so these cover panels that have no
-   scrollbar rules of their own (the old Windows default scrollbar was white
-   and ignored the theme). Per-theme overrides follow the palette. */
-
-:root {
-  --scroll-thumb: rgba(160, 180, 200, 0.36);
-  --scroll-thumb-hover: rgba(203, 177, 132, 0.58);
+.topbar-rule {
+  filter: var(--brand-rule-filter, none);
 }
 
-.theme-brass {
-  --scroll-thumb: rgba(190, 170, 130, 0.38);
-  --scroll-thumb-hover: rgba(210, 185, 140, 0.6);
-}
-
-.theme-wraeclast {
-  --scroll-thumb: rgba(160, 145, 111, 0.38);
-  --scroll-thumb-hover: rgba(190, 170, 128, 0.62);
-}
-
-.theme-graphite {
-  --scroll-thumb: rgba(175, 188, 200, 0.36);
-  --scroll-thumb-hover: rgba(210, 219, 226, 0.58);
-}
-
+/* Theme-aware scrollbars. The preload supplies --scroll-thumb / hover for every
+   theme (including custom highlight roles). */
 *::-webkit-scrollbar {
   width: 10px;
   height: 10px;

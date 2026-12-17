@@ -60,10 +60,7 @@ body.transparent-window {
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 0;
-  background:
-    radial-gradient(120% 70% at 100% -10%, rgba(178, 150, 104, 0.1), transparent 58%),
-    radial-gradient(90% 60% at -10% 110%, rgba(92, 112, 146, 0.12), transparent 62%),
-    linear-gradient(178deg, var(--surface-panel-3), var(--surface-input));
+  background: var(--shell-bg);
   box-shadow: none;
   /* A transparent-window backdrop-filter forces DWM to rebuild the surface on
      every repaint; Nyxih's glass is drawn in CSS, so the blur is not needed. */
@@ -76,7 +73,7 @@ body.transparent-window {
   position: absolute;
   inset: 0 0 auto 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16) 22%, rgba(255, 255, 255, 0.16) 78%, transparent);
+  background: linear-gradient(90deg, transparent, var(--shell-lip) 22%, var(--shell-lip) 78%, transparent);
   pointer-events: none;
 }
 
@@ -88,8 +85,9 @@ body.transparent-window {
   align-items: center;
   padding: 14px 0 12px;
   gap: 18px;
-  border-right: 1px solid var(--stroke);
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.32));
+  border-right: 1px solid var(--rail-border);
+  background: var(--rail-bg);
+  color: var(--rail-text);
 }
 
 .rail-brand {
@@ -98,8 +96,8 @@ body.transparent-window {
   display: grid;
   place-items: center;
   border-radius: 10px;
-  background: linear-gradient(160deg, #1b262b, #0d1215);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--rail-brand-bg);
+  border: 1px solid var(--rail-brand-border);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35), var(--inset-hi);
 }
 .rail-brand img {
@@ -131,19 +129,19 @@ body.transparent-window {
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: var(--faint);
+  color: var(--rail-faint);
   cursor: pointer;
   transition: color 120ms ease, background 120ms ease;
 }
 
 .rail-btn:hover {
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.05);
+  color: var(--rail-text);
+  background: var(--rail-hover);
 }
 
 .rail-btn.is-active {
-  color: var(--brass-bright);
-  background: var(--brass-soft);
+  color: var(--rail-active);
+  background: var(--rail-active-soft);
 }
 
 .rail-btn.is-active::after {
@@ -154,12 +152,12 @@ body.transparent-window {
   bottom: 9px;
   width: 2px;
   border-radius: 2px;
-  background: var(--brass);
-  box-shadow: 0 0 10px rgba(178, 150, 104, 0.5);
+  background: var(--rail-active);
+  box-shadow: 0 0 10px var(--rail-active-soft);
 }
 
 .rail-btn.is-on {
-  color: var(--brass);
+  color: var(--rail-active);
 }
 
 /* Community actions sit below Settings, split off by a quiet hairline rule. */
@@ -167,7 +165,7 @@ body.transparent-window {
   width: 20px;
   height: 1px;
   margin: 4px 0;
-  background: var(--stroke-strong);
+  background: var(--rail-border);
   flex: none;
 }
 
@@ -176,7 +174,8 @@ body.transparent-window {
   height: 22px;
 }
 
-/* Official transparent Ko-fi cup mark; every theme is dark, so always the white cup. */
+/* Official transparent Ko-fi cup mark; the rail is dark in every theme, so the
+   white cup stays legible. */
 .rail-kofi-btn img {
   display: block;
   height: 22px;
@@ -236,6 +235,7 @@ body.transparent-window {
   font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.01em;
+  color: var(--title);
 }
 
 .topbar-actions,
@@ -282,7 +282,7 @@ body.transparent-window {
 
 .topbar .window-close-inline:hover {
   border-color: var(--stroke-strong);
-  background: rgba(255, 255, 255, 0.075);
+  background: var(--hover-2);
   color: var(--text);
 }
 
@@ -320,15 +320,15 @@ body.transparent-window {
   font-size: 12px;
   color: var(--muted);
   border-top: 1px solid var(--stroke);
-  background: rgba(0, 0, 0, 0.22);
+  background: var(--well-bg);
 }
 
 .status-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--brass);
-  box-shadow: 0 0 8px rgba(178, 150, 104, 0.7);
+  background: var(--highlight);
+  box-shadow: 0 0 8px var(--highlight-line);
   flex: none;
 }
 
@@ -351,28 +351,11 @@ body.transparent-window {
   font-size: 12px;
 }
 
-/* ---------- scrollbars ---------- */
-
-::-webkit-scrollbar {
-  width: 9px;
-}
-
-::-webkit-scrollbar-thumb {
-  border: 3px solid transparent;
-  background-clip: content-box;
-  border-radius: 8px;
-  background-color: rgba(255, 255, 255, 0.12);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.2);
-}
-
 ::selection {
-  background: rgba(178, 150, 104, 0.3);
+  background: var(--selection-bg);
 }
 
 :focus-visible {
-  outline: 2px solid var(--brass-line);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }

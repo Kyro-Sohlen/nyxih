@@ -1,11 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 
-const read = (relative) => fs.readFileSync(new URL(`../${relative}`, import.meta.url), 'utf8');
+const require = createRequire(import.meta.url);
+const ThemeKit = require('../src/shared/themes.js');
+globalThis.NyxihThemes = ThemeKit;
 const { render: renderSettings } = await import('../src/renderer/js/views/settings.js');
 
-const THEMES = ['blue', 'brass', 'wraeclast', 'amethyst', 'graphite', 'custom'];
+const read = (relative) => fs.readFileSync(new URL(`../${relative}`, import.meta.url), 'utf8');
+
 const SETTINGS_FIXTURE = {
   state: {
     settings: {
@@ -18,162 +22,264 @@ const SETTINGS_FIXTURE = {
     },
     hotkeyFailures: [],
     gameWatch: {},
-    version: '0.109.0',
+    version: '0.110.0',
     electron: '35.0.0'
   },
   capturing: null
 };
 
-test('the six window themes are one list across settings, preload and the Appearance picker', () => {
+function fixtureWithUi(ui) {
+  return {
+    ...SETTINGS_FIXTURE,
+    state: {
+      ...SETTINGS_FIXTURE.state,
+      settings: { ...SETTINGS_FIXTURE.state.settings, ui }
+    }
+  };
+}
+
+function hslSaturation(hex) {
+  const value = hex.slice(1);
+  const red = Number.parseInt(value.slice(0, 2), 16) / 255;
+  const green = Number.parseInt(value.slice(2, 4), 16) / 255;
+  const blue = Number.parseInt(value.slice(4, 6), 16) / 255;
+  const max = Math.max(red, green, blue);
+  const min = Math.min(red, green, blue);
+  if (max === min) return 0;
+  const lightness = (max + min) / 2;
+  return lightness > 0.5 ? (max - min) / (2 - max - min) : (max - min) / (max + min);
+}
+
+test('theme catalogue has 15 premade themes with five light and ten dark, all matte', () => {
+  assert.equal(ThemeKit.THEMES.length, 15);
+  assert.equal(new Set(ThemeKit.THEMES.map((theme) => theme.id)).size, 15);
+  assert.equal(new Set(ThemeKit.THEMES.map((theme) => theme.label)).size, 15);
+  assert.equal(ThemeKit.THEMES.filter((theme) => theme.mode === 'light').length, 5);
+  assert.equal(ThemeKit.THEMES.filter((theme) => theme.mode === 'dark').length, 10);
+  assert.equal(ThemeKit.DEFAULT_THEME, 'blue');
+  for (const required of ['samaritan', 'paper', 'porcelain', 'sage', 'frost', 'blue', 'graphite', 'noir', 'brass', 'wraeclast', 'amethyst', 'ember', 'forest', 'copper', 'wine']) {
+    assert.ok(ThemeKit.THEME_IDS.includes(required), `${required} theme exists`);
+  }
+  const samaritan = ThemeKit.THEMES.find((theme) => theme.id === 'samaritan');
+  assert.equal(samaritan.mode, 'light');
+  assert.equal(samaritan.label, 'Samaritan');
+  assert.match(samaritan.description, /paper white/i);
+  assert.equal(samaritan.swatch.length, 4);
+  assert.equal(ThemeKit.ROLES.length, 4);
+  assert.deepEqual(ThemeKit.ROLES.map((role) => role.key), ['title', 'text', 'button', 'highlight']);
+  for (const mode of ['light', 'dark']) {
+    assert.equal(ThemeKit.PALETTES[mode].length, 16, `${mode} palette has 16 matte colours`);
+    for (const entry of ThemeKit.PALETTES[mode]) {
+      assert.match(entry.hex, /^#[0-9a-f]{6}$/);
+      assert.ok(hslSaturation(entry.hex) <= 0.56, `${entry.name} (${entry.hex}) is matte`);
+    }
+  }
+  for (const theme of ThemeKit.THEMES) {
+    for (const role of ThemeKit.ROLES) {
+      assert.match(theme.roles[role.key], /^#[0-9a-f]{6}$/);
+      assert.ok(hslSaturation(theme.roles[role.key]) <= 0.6, `${theme.id} ${role.key} is matte`);
+    }
+  }
+});
+
+test('legacy theme selections migrate to the new catalogue', () => {
+  assert.equal(ThemeKit.migrateThemeId('custom'), 'blue');
+  assert.equal(ThemeKit.migrateThemeId('light'), 'samaritan');
+  assert.equal(ThemeKit.migrateThemeId('ivory'), 'samaritan');
+  assert.equal(ThemeKit.migrateThemeId('amethyst'), 'amethyst');
+  assert.equal(ThemeKit.migrateThemeId('nonsense'), 'blue');
+  assert.equal(ThemeKit.normalizeThemeId('nonsense'), 'blue');
+});
+
+test('every resolved theme keeps readable contrast and light themes are genuinely light', () => {
+  const required = [
+    '--bg', '--glass', '--surface-panel', '--surface-input', '--surface-top', '--surface-bottom',
+    '--title', '--text', '--muted', '--faint', '--highlight', '--highlight-bright', '--highlight-soft',
+    '--highlight-line', '--brass', '--brass-bright', '--brass-soft', '--brass-line',
+    '--button-bg', '--button-bg-hover', '--button-fg', '--button-soft', '--button-line',
+    '--rail-bg', '--rail-text', '--rail-active', '--shell-bg', '--shell-lip', '--glow-1', '--glow-2',
+    '--scroll-thumb', '--hover-1', '--hover-2', '--hover-3', '--well-bg', '--track-bg',
+    '--overlay-backdrop', '--overlay-panel', '--shadow-menu', '--slider-track', '--slider-thumb',
+    '--slider-tick', '--guide-passive', '--guide-spirit', '--info', '--info-soft',
+    '--poe-mod-explicit', '--poe-mod-rune', '--poe-rarity-unique', '--poe-tier-1'
+  ];
+  for (const theme of ThemeKit.THEMES) {
+    const resolved = ThemeKit.resolveTheme(theme.id, {});
+    for (const token of required) {
+      assert.ok(resolved.vars[token], `${theme.id} resolves ${token}`);
+    }
+    const vars = resolved.vars;
+    assert.ok(ThemeKit.contrastRatio(resolved.roles.text, vars['--surface-panel']) >= 7, `${theme.id} body text`);
+    assert.ok(ThemeKit.contrastRatio(resolved.roles.title, vars['--surface-panel']) >= 7, `${theme.id} title`);
+    assert.ok(ThemeKit.contrastRatio(vars['--muted'], vars['--surface-panel']) >= 4.5, `${theme.id} muted text`);
+    if (theme.mode === 'light') {
+      assert.ok(ThemeKit.contrastRatio(vars['--faint'], vars['--surface-panel']) >= 4.5, `${theme.id} faint text`);
+      assert.ok(ThemeKit.contrastRatio(vars['--poe-mod-explicit'], vars['--surface-panel']) >= 4.5, `${theme.id} PoE mod colour`);
+    } else {
+      assert.ok(ThemeKit.contrastRatio(vars['--faint'], vars['--surface-panel']) >= 3.2, `${theme.id} faint text`);
+    }
+    assert.ok(ThemeKit.contrastRatio(vars['--button-fg'], vars['--button-bg']) >= 4.5, `${theme.id} button contrast`);
+    assert.ok(ThemeKit.contrastRatio(resolved.roles.highlight, vars['--surface-panel']) >= 4.2, `${theme.id} highlight`);
+    assert.ok(ThemeKit.contrastRatio(vars['--rail-text'], vars['--rail-bg']) >= 7, `${theme.id} rail text`);
+    assert.ok(ThemeKit.contrastRatio(vars['--rail-active'], vars['--rail-bg']) >= 4.5, `${theme.id} rail active`);
+    const bgLuminance = ThemeKit.luminance(vars['--bg']);
+    if (theme.mode === 'light') {
+      assert.ok(bgLuminance > 0.55, `${theme.id} is a light theme (luminance ${bgLuminance})`);
+      assert.match(vars['--shell-lip'], /rgba\(255, 255, 255/);
+    } else {
+      assert.ok(bgLuminance < 0.08, `${theme.id} is a dark theme (luminance ${bgLuminance})`);
+    }
+    assert.match(vars['--shell-bg'], /var\(--glow-1\)/);
+  }
+  // The reported Samaritan palette is a real white / red / grey theme.
+  const samaritan = ThemeKit.resolveTheme('samaritan', {});
+  assert.equal(samaritan.vars['--bg'], '#dfddd8');
+  assert.equal(samaritan.vars['--highlight'], '#9e3a34');
+  assert.equal(samaritan.vars['--button-bg'], '#212225');
+  assert.ok(ThemeKit.luminance(samaritan.vars['--surface-panel']) > 0.8);
+});
+
+test('matte role overrides blend toward selected palette colours and validate by theme mode', () => {
+  // Light palette: Oxblood title, Navy highlight at 50%, Charcoal buttons, Ink text.
+  const light = ThemeKit.resolveTheme('samaritan', {
+    title: { color: '#7d3a35', intensity: 100 },
+    text: { color: '#1b1c1e', intensity: 80 },
+    button: { color: '#2b2c2e', intensity: 100 },
+    highlight: { color: '#3d4d63', intensity: 50 }
+  });
+  assert.equal(light.vars['--title'], '#7d3a35');
+  assert.equal(light.vars['--button-bg'], '#2b2c2e');
+  assert.equal(light.vars['--button-fg'], '#f4f1ea');
+  assert.ok(ThemeKit.contrastRatio(light.vars['--button-fg'], light.vars['--button-bg']) >= 4.5);
+  assert.equal(
+    light.vars['--highlight'],
+    ThemeKit.mixHex('#9e3a34', '#3d4d63', 0.5)
+  );
+  assert.equal(light.vars['--brass'], light.vars['--highlight']);
+  assert.equal(light.vars['--text'], ThemeKit.mixHex('#1c1d1f', '#1b1c1e', 0.8));
+  assert.match(light.vars['--highlight-soft'], /^rgba\(/);
+  assert.match(light.vars['--scroll-thumb'], /^rgba\(/);
+
+  // Dark palette colours are rejected on a light theme, and vice versa.
+  const rejected = ThemeKit.resolveTheme('samaritan', {
+    title: { color: '#d8d2c6', intensity: 100 },
+    highlight: { color: '#b79a68', intensity: 100 }
+  });
+  assert.deepEqual(rejected.overrides, {});
+  assert.equal(rejected.vars['--title'], '#121315');
+  assert.equal(rejected.vars['--highlight'], '#9e3a34');
+
+  // Intensity extremes and malformed input.
+  const low = ThemeKit.resolveTheme('blue', { highlight: { color: '#b06a4e', intensity: 0 } });
+  assert.equal(low.vars['--highlight'], '#b79a68');
+  const high = ThemeKit.resolveTheme('blue', { highlight: { color: '#b06a4e', intensity: 500 } });
+  assert.equal(high.vars['--highlight'], '#b06a4e');
+  assert.deepEqual(ThemeKit.normalizeThemeRoles({ title: { color: 'red', intensity: 100 } }, 'blue'), {});
+  assert.deepEqual(
+    ThemeKit.normalizeThemeRoles({ title: { color: '#B06A4E', intensity: 63.6 } }, 'blue'),
+    { title: { color: '#b06a4e', intensity: 64 } }
+  );
+  assert.equal(ThemeKit.nearestPaletteColor('samaritan', 'highlight').hex, '#9e3a34');
+});
+
+test('Settings renders 15 theme cards and four matte role customisers, with no custom colour picker', () => {
+  const html = renderSettings(SETTINGS_FIXTURE);
+  const cards = [...html.matchAll(/class="theme-card"[^>]*data-theme="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(cards, ThemeKit.THEMES.map((theme) => theme.id));
+  assert.match(html, /Light &amp; paper/);
+  assert.match(html, /Dark &amp; ink/);
+  assert.match(html, /data-theme="blue" aria-selected="true"/);
+  assert.match(html, /data-theme="samaritan" aria-selected="false"/);
+  assert.match(html, /15 premade matte themes/);
+  assert.equal((html.match(/class="theme-role"/g) || []).length, 4);
+  for (const role of ['title', 'text', 'button', 'highlight']) {
+    assert.match(html, new RegExp(`data-role="${role}"`));
+    assert.match(html, new RegExp(`data-role-intensity="${role}"[^>]*disabled`));
+  }
+  assert.match(html, /data-color="#d8d2c6"/, 'dark palette swatches are rendered for the default theme');
+  assert.match(html, /id="theme-roles-reset"[^>]*disabled/);
+  assert.doesNotMatch(html, /type="color"|theme-custom-row|theme-custom-color|Custom colour/);
+
+  const selected = renderSettings(fixtureWithUi({
+    theme: 'samaritan',
+    themeRoles: { title: { color: '#7d3a35', intensity: 100 } }
+  }));
+  assert.match(selected, /data-theme="samaritan" aria-selected="true"/);
+  assert.match(selected, /id="theme-current">Samaritan</);
+  assert.match(selected, /data-color="#1b1c1e"/, 'light palette swatches are rendered for a light theme');
+  assert.match(selected, /data-role="title"[\s\S]*?data-role-color="title" data-color="#7d3a35"[^>]*aria-pressed="true"/);
+  assert.match(selected, /value="100" data-role-intensity="title" aria-label="Titles &amp; headings intensity"/);
+  assert.match(selected, /data-role-value>#7d3a35</);
+  assert.match(selected, /id="theme-roles-reset" type="button" >Reset all</);
+
+  // Legacy custom/light selections fall back safely in the UI too.
+  const legacy = renderSettings(fixtureWithUi({ theme: 'custom', customColor: '#ff0000' }));
+  assert.match(legacy, /data-theme="blue" aria-selected="true"/);
+  const legacyLight = renderSettings(fixtureWithUi({ theme: 'light' }));
+  assert.match(legacyLight, /data-theme="samaritan" aria-selected="true"/);
+});
+
+test('theme source contract: one shared resolver, no custom colour picker, light/dark classes', () => {
   const settings = read('src/main/settings.js');
   const preload = read('src/preload/preload.js');
   const view = read('src/renderer/js/views/settings.js');
+  const index = read('src/renderer/index.html');
   const tokens = read('src/renderer/styles/tokens.css');
+  const overlayHost = read('src/renderer/js/overlay-host.js');
+  const overlayHtml = read('src/renderer/overlay-host.html');
+  const main = read('src/main/main.js');
+  const priceView = read('src/renderer/js/views/price.js');
+  const searchView = read('src/renderer/js/search.js');
 
-  // One canonical list, including Amethyst (replaces Ivory) and the custom
-  // colour theme. It must not drift between main-process validation, preload
-  // application and the Settings UI.
-  const themeList = `const THEMES = ${JSON.stringify(THEMES).replace(/"/g, "'").replace(/,/g, ', ')};`;
-  assert.ok(settings.includes(themeList), 'main settings validation uses the current theme list');
-  assert.ok(preload.includes(themeList), 'preload theme application uses the current theme list');
-  assert.ok(view.includes(themeList), 'Settings Appearance picker uses the current theme list');
-  assert.equal((settings.match(/const THEMES =/g) || []).length, 1, 'settings.js defines THEMES once');
-  assert.equal((preload.match(/const THEMES =/g) || []).length, 1, 'preload.js defines THEMES once');
-  assert.equal((view.match(/const THEMES =/g) || []).length, 1, 'views/settings.js defines THEMES once');
+  assert.match(settings, /const ThemeKit = require\('\.\.\/shared\/themes\.js'\);/);
+  assert.match(settings, /ui: \{ notes: '', lastView: 'mini', theme: ThemeKit\.DEFAULT_THEME, themeRoles: \{\}, lensPlacement: 1 \}/);
+  assert.match(settings, /ThemeKit\.THEME_IDS\.includes\(patch\.ui\.theme\)/);
+  assert.match(settings, /cache\.ui\.theme = ThemeKit\.migrateThemeId\(cache\.ui\?\.theme\);/);
+  assert.match(settings, /cache\.ui\.themeRoles = ThemeKit\.normalizeThemeRoles\(cache\.ui\?\.themeRoles, cache\.ui\.theme\);/);
+  assert.match(settings, /if \(themeChanged && !rolesProvided\) cache\.ui\.themeRoles = \{\};/);
+  assert.match(settings, /delete cache\.ui\.customColor;/);
+  assert.doesNotMatch(settings, /const THEMES =|normalizeThemeColor|customColor: '#/);
 
-  // No removed light/Ivory option survives in any of the three places.
-  assert.doesNotMatch(settings, /'light'|'ivory'/i, 'settings validation no longer accepts light/ivory');
-  assert.doesNotMatch(preload, /'light'|'ivory'/i, 'preload no longer applies light/ivory');
-  assert.doesNotMatch(view, /data-theme="(?:light|ivory)"/i, 'no light/ivory picker button');
-  assert.doesNotMatch(view, />\s*(?:Ivory|Light)\s*</i, 'no Ivory/Light picker label');
-  assert.match(view, /All themes are dark\./, 'Appearance copy says every theme is dark');
+  assert.match(preload, /const resolved = state\?\.theme;/);
+  assert.match(preload, /root\.dataset\.theme = resolved\.id;/);
+  assert.match(preload, /root\.dataset\.mode = resolved\.mode;/);
+  assert.match(preload, /root\.style\.colorScheme = resolved\.mode;/);
+  assert.match(preload, /for \(const \[name, value\] of Object\.entries\(resolved\.vars\)\) root\.style\.setProperty\(name, value\);/);
+  assert.match(preload, /document\.body\.classList\.toggle\('theme-light', resolved\.mode === 'light'\);/);
+  assert.match(preload, /document\.body\.classList\.toggle\('theme-dark', resolved\.mode === 'dark'\);/);
+  assert.match(preload, /ipcRenderer\.on\('nyxih:state', \(_event, state\) => applyTheme\(state\)\);/);
+  assert.doesNotMatch(preload, /customThemeVars|CUSTOM_COLOR_DEFAULT|const THEMES =/);
+  assert.doesNotMatch(preload, /require\('\.\.\/shared\/themes\.js'\)/, 'sandboxed preload receives the resolved theme in state');
 
-  // Default (blue) + validation + Ivory migration + custom colour normalisation.
-  assert.match(settings, /ui: \{ notes: '', lastView: 'mini', theme: 'blue', customColor: '#b79a68', lensPlacement: 1 \}/);
-  assert.match(settings, /if \(THEMES\.includes\(patch\.ui\.theme\)\) \{[\s\S]*?ui\.theme = patch\.ui\.theme;/);
-  assert.match(
-    settings,
-    /if \(!THEMES\.includes\(cache\.ui\?\.theme\)\) cache\.ui\.theme = 'blue';/,
-    'a stored Ivory/light theme migrates to the blue default'
-  );
-  assert.match(settings, /const THEMES = \[[\s\S]*?'custom'\];\r?\n\r?\nfunction normalizeThemeColor/);
-  assert.match(settings, /function normalizeThemeColor\(value, fallback = '#b79a68'\)/);
-  assert.match(settings, /if \(\/\^#\[0-9a-f\]\{6\}\$\/i\.test\(text\)\) return text\.toLowerCase\(\);/);
-  assert.match(settings, /if \(\/\^#\[0-9a-f\]\{3\}\$\/i\.test\(text\)\)/);
-  assert.match(settings, /cache\.ui\.customColor = normalizeThemeColor\(cache\.ui\?\.customColor, DEFAULTS\.ui\.customColor\);/);
+  assert.match(view, /const ThemeKit = globalThis\.NyxihThemes;/);
+  assert.match(view, /ThemeKit\.resolveTheme\(theme\.id, roleDraft\)/);
+  assert.match(view, /ctx\.save\(\{ ui: \{ theme: nextTheme, themeRoles: \{\} \} \}\)/);
+  assert.match(view, /ctx\.save\(\{ ui: \{ themeRoles: roles \} \}\)/);
+  assert.match(view, /data-role-intensity/);
+  assert.match(view, /data-theme/);
+  assert.doesNotMatch(view, /type="color"|customColor|normalizeCustomColor|CUSTOM_COLOR_DEFAULT/);
 
-  // Tokens: blue is the :root default; every other built-in theme is a class.
-  assert.match(tokens, /:root \{[\s\S]*?--brass: #b79a68;[\s\S]*?--danger: #d97070;/);
-  assert.match(tokens, /--bg: #07080a;/, 'the default palette is the dark Nyxih blue');
-  for (const theme of ['brass', 'wraeclast', 'amethyst', 'graphite']) {
-    assert.match(tokens, new RegExp(`\\.theme-${theme} \\{[\\s\\S]*?--bg:`), `.theme-${theme} overrides the dark palette`);
-  }
-  assert.doesNotMatch(tokens, /\.theme-light\b|\.theme-ivory\b|\.theme-blue\b/, 'no light/ivory tokens; blue is :root');
-  assert.match(tokens, /\.theme-amethyst \{[\s\S]*?--bg: #08070b;/, 'Amethyst is the deep-violet dark palette the smoke test asserts');
-  assert.match(tokens, /Amethyst — deep violet dusk with a lilac accent/);
-  assert.match(tokens, /Graphite — layered neutral greys, cool silver accent/);
+  assert.ok(index.indexOf('../shared/themes.js') > 0, 'index loads the shared theme catalogue');
+  assert.ok(index.indexOf('../shared/themes.js') < index.indexOf('./js/app.js'), 'catalogue loads before app');
+  assert.match(tokens, /--title: #e5e1d8;/);
+  assert.match(tokens, /--button-bg: #a3885c;/);
+  assert.match(tokens, /--highlight: #b79a68;/);
+  assert.doesNotMatch(tokens, /\.theme-(?:brass|wraeclast|amethyst|graphite|light|ivory)\b/, 'no dead per-theme token blocks');
+  assert.match(overlayHost, /body\.classList\.add\(`theme-\$\{theme\}`, `theme-\$\{mode\}`\)/);
+  assert.match(overlayHost, /for \(const \[name, value\] of Object\.entries\(resolved\.vars\)\) body\.style\.setProperty\(name, value\);/);
+  assert.match(overlayHtml, /<script src="\.\.\/shared\/themes\.js"><\/script>/);
+  assert.match(main, /theme: \(\(\) => \{[\s\S]*?ThemeKit\.resolveTheme\(ui\.theme, ui\.themeRoles\)/);
+  assert.doesNotMatch(priceView, /#8080ff|#b0d8e8|#c8a86a/);
+  assert.doesNotMatch(searchView, /#8080ff|#b0d8e8|#c8a86a/);
+  assert.match(priceView, /'var\(--poe-mod-explicit\)'/);
+  assert.match(searchView, /const RUNE_CYAN = 'var\(--poe-mod-rune\)';/);
 
-  // Appearance picker: six buttons in order, custom colour row + reset, and
-  // the selected theme (and only custom) is marked/hidden correctly.
-  const html = renderSettings(SETTINGS_FIXTURE);
-  const labels = [...html.matchAll(/data-theme="([^"]+)"[^>]*>([^<]+)</g)].map((match) => [match[1], match[2]]);
-  assert.deepEqual(labels, [
-    ['blue', 'Nyxih blue'],
-    ['brass', 'Warm brass'],
-    ['wraeclast', 'Wraeclast'],
-    ['amethyst', 'Amethyst'],
-    ['graphite', 'Graphite'],
-    ['custom', 'Custom colour']
-  ]);
-  assert.match(html, /id="theme-custom-row" hidden/, 'custom colour row is hidden unless custom is selected');
-  assert.match(html, /id="theme-custom-color"[^>]*value="#b79a68"/, 'custom colour defaults to the brass accent');
-  assert.match(html, /id="theme-custom-reset"/, 'custom colour has a reset control');
-  assert.match(html, /data-theme="blue" aria-selected="true"/, 'blue is selected by default');
-  assert.match(html, /data-theme="amethyst" aria-selected="false"/);
-
-  const customCtx = {
-    ...SETTINGS_FIXTURE,
-    state: { ...SETTINGS_FIXTURE.state, settings: { ...SETTINGS_FIXTURE.state.settings, ui: { theme: 'custom', customColor: '#7C5CFF' } } }
-  };
-  const customHtml = renderSettings(customCtx);
-  assert.match(customHtml, /data-theme="custom" aria-selected="true"/, 'custom is selected when stored');
-  assert.match(customHtml, /id="theme-custom-row">/, 'custom colour row is visible for the custom theme');
-  assert.match(customHtml, /id="theme-custom-color"[^>]*value="#7c5cff"/, 'custom colour is normalised to lowercase hex');
-  assert.match(customHtml, /id="theme-custom-hex">#7c5cff</);
-
-  const amethystHtml = renderSettings({
-    ...SETTINGS_FIXTURE,
-    state: { ...SETTINGS_FIXTURE.state, settings: { ...SETTINGS_FIXTURE.state.settings, ui: { theme: 'amethyst' } } }
-  });
-  assert.match(amethystHtml, /data-theme="amethyst" aria-selected="true"/);
-  assert.match(amethystHtml, /id="theme-custom-row" hidden/);
-
-  // Selecting a theme or the custom colour is persisted through those exact
-  // save payloads; a queued colour save must not pull a theme switch back to custom.
-  assert.match(view, /save\(\{ ui: \{ theme \} \}\)/);
-  assert.match(view, /save\(\{ ui: \{ theme: 'custom', customColor: color \} \}\)/);
-  assert.match(view, /A queued colour save must never land after a theme switch and pull the/);
-  assert.match(view, /ctx\.save\(\{ ui: \{ theme: 'custom', customColor: color \} \}\)|saveCustomColor/);
-  assert.match(view, /aria-selected/);
-  assert.match(view, /customRow\.hidden = applied !== 'custom'/);
-  assert.match(view, /if \(customColorInput && customColorInput\.value !== color\) customColorInput\.value = color/);
-  assert.match(view, /function normalizeCustomColor\(value\) \{/);
-  assert.match(view, /if \(\/\^#\[0-9a-f\]\{3\}\$\/i\.test\(text\)\)/);
-});
-
-test('Compare and the other panels consume shared theme tokens and no light-theme CSS remains', () => {
-  const tokens = read('src/renderer/styles/tokens.css');
-  const compareHtml = read('src/renderer/compare.html');
-  const compareCss = read('src/renderer/styles/compare.css');
-  const preload = read('src/preload/preload.js');
-
-  // Compare loads the shared tokens before its own rules and draws every
-  // surface from them, so it follows blue/brass/wraeclast/amethyst/graphite/custom.
-  assert.ok(compareHtml.indexOf('./styles/tokens.css') > 0);
-  assert.ok(compareHtml.indexOf('./styles/tokens.css') < compareHtml.indexOf('./styles/compare.css'));
-  assert.ok(compareHtml.indexOf('./styles/base.css') > compareHtml.indexOf('./styles/tokens.css'));
-  for (const token of ['var(--glass)', 'var(--surface-glow)', 'var(--stroke-strong)', 'var(--surface-deep)', 'var(--text)', 'var(--muted)', 'var(--brass)', 'var(--good)', 'var(--danger)']) {
-    assert.ok(compareCss.includes(token), `compare.css uses ${token}`);
-  }
-  assert.doesNotMatch(compareCss, /\.theme-(?:light|ivory)\b/, 'Compare has no dead light/ivory overrides');
-
-  // Every themed renderer surface loads tokens.css; only the explicit DOM-host
-  // experiment and the standalone update splash do not.
+  // Every themed renderer surface still loads tokens.css.
   for (const file of [
     'index.html', 'compare.html', 'services.html', 'search.html', 'regex-builder.html',
     'regex-palette.html', 'price.html', 'tasks.html', 'timer.html', 'note.html',
     'market.html', 'market-favorites.html', 'icon.html', 'live-popup.html', 'incoming-request.html'
   ]) {
-    assert.match(read(`src/renderer/${file}`), /styles\/tokens\.css/, `${file} loads the shared theme tokens`);
+    assert.match(read(`src/renderer/${file}`), /styles\/tokens\.css/, `${file} loads shared tokens`);
   }
-
-  // Preload applies the stored theme to every window: body class (used by the
-  // token overrides), html data-theme, and the generated custom-colour palette.
-  assert.match(preload, /function applyTheme\(state\)/);
-  assert.match(preload, /const theme = THEMES\.includes\(requested\) \? requested : 'blue';/);
-  assert.match(preload, /const customVars = theme === 'custom' \? customThemeVars\(customColor\) : null;/);
-  assert.match(preload, /root\.dataset\.theme = theme;/);
-  assert.match(preload, /for \(const name of THEMES\) document\.body\.classList\.toggle\(`theme-\$\{name\}`, name === theme\);/);
-  assert.match(preload, /for \(const name of CUSTOM_VARS\) root\.style\.removeProperty\(name\);/);
-  assert.match(preload, /ipcRenderer\.invoke\('nyxih:get-state'\)\.then\(applyTheme\)\.catch\(\(\) => \{\}\);/);
-  assert.match(preload, /ipcRenderer\.on\('nyxih:state', \(_event, state\) => applyTheme\(state\)\);/);
-  assert.match(preload, /'--glass': cssHsl\(/, 'custom colour builds a dark glass surface from the picked hue');
-  assert.match(preload, /'--brass': cssHsl\(h, accentSat, accentL\)/, 'custom colour drives the accent');
-  assert.match(preload, /'--text': cssHsl\(h, 0\.1, 0\.86\)/, 'custom colour keeps light text on a dark background');
-  // Dark-surface guard: near-black background regardless of the picked colour.
-  assert.match(preload, /'--bg': cssHsl\(h, surfSat \* 0\.55, 0\.045\)/);
-
-  // No source stylesheet carries a dead light-theme block now that Ivory is gone.
-  const stylesDir = new URL('../src/renderer/styles/', import.meta.url);
-  const cssFiles = fs.readdirSync(stylesDir).filter((name) => name.endsWith('.css'));
-  assert.ok(cssFiles.length >= 10, 'style sheets are present');
-  for (const name of cssFiles) {
-    const source = fs.readFileSync(new URL(`../src/renderer/styles/${name}`, import.meta.url), 'utf8');
-    assert.doesNotMatch(source, /\.theme-(?:light|ivory)\b/, `${name} has no dead light/ivory rules`);
-  }
-  // The only mention of "Ivory" in the theme code is the migration comment.
-  const settings = read('src/main/settings.js');
-  const ivoryMentions = [...settings.matchAll(/ivory/gi)];
-  assert.equal(ivoryMentions.length, 1, 'ivory only survives as the migration comment');
-  assert.match(settings, /\/\/ Ivory was removed in favour of the dark Amethyst theme \+ custom colour;/);
 });

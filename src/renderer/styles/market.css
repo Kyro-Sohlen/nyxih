@@ -5,20 +5,20 @@ button, input { font-family: var(--font); }
   display: flex; flex-direction: column; height: 100%; border: 1px solid var(--stroke-strong);
   border-radius: 10px; overflow: hidden;
   background: radial-gradient(120% 90% at 18% -10%, var(--surface-glow), transparent 50%), linear-gradient(180deg, var(--surface-top), var(--surface-bottom));
-  box-shadow: 0 22px 60px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.04);
+  box-shadow: var(--shadow), var(--inset-hi);
 }
 .market-top { display: flex; align-items: center; gap: 12px; height: 58px; padding: 0 12px; flex: none; border-bottom: 0; background: linear-gradient(180deg, rgb(var(--surface-head-rgb) / .96), rgb(var(--surface-tail-rgb) / .96)); -webkit-app-region: drag; }
 .market-head-fields, .market-top button, .window-btns { -webkit-app-region: no-drag; }
 .market-brand { display: flex; align-items: center; gap: 8px; min-width: 130px; }
-.market-brand-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(150, 215, 205, .55); background: radial-gradient(circle at 50% 55%, var(--surface-brand-well), var(--surface-solid) 72%); }
+.market-brand-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--rail-brand-border); background: radial-gradient(circle at 50% 55%, var(--surface-brand-well), var(--rail-bg) 72%); }
 .market-brand-mark img { width: 20px; height: 20px; object-fit: contain; display: block; }
 .market-brand div { display: flex; flex-direction: column; }
 .market-brand strong { font: 600 13px/1.2 var(--font-display); }
 .market-brand span { color: var(--faint); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
 .market-head-fields { display: flex; align-items: center; gap: 6px; flex: 1; justify-content: flex-end; }
 .market-league { color: var(--muted); font-size: 12px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.btn { height: 30px; padding: 0 10px; border: 1px solid var(--stroke); border-radius: 5px; background: transparent; color: var(--text); font-size: 12px; cursor: pointer; }
-.btn:hover { border-color: var(--stroke-strong); background: var(--glass-3); }
+.btn { height: 30px; padding: 0 10px; border: 1px solid var(--button-line); border-radius: 5px; background: var(--button-soft); color: var(--text); font-size: 12px; cursor: pointer; }
+.btn:hover { border-color: var(--button-line-strong); background: var(--button-soft-hover); }
 .window-btns button { width: 28px; height: 28px; border: 0; background: transparent; color: var(--muted); font-size: 16px; cursor: pointer; }
 .window-btns button:hover { color: var(--text); background: var(--glass-3); border-radius: 4px; }
 .market-body { display: grid; grid-template-columns: 230px minmax(0,1fr); flex: 1; min-height: 0; }
@@ -83,7 +83,7 @@ button, input { font-family: var(--font); }
 .market-select-menu {
   position: fixed; z-index: 300; max-height: 250px; overflow: auto; padding: 3px;
   border: 1px solid var(--stroke-strong); border-radius: 6px;
-  background: var(--surface-panel); box-shadow: 0 14px 34px rgba(0,0,0,.66);
+  background: var(--surface-panel); box-shadow: var(--shadow-menu);
 }
 .market-select-menu[hidden] { display: none; }
 .market-select-option {
@@ -105,7 +105,7 @@ button, input { font-family: var(--font); }
 .market-combo-menu {
   position: fixed; z-index: 320; max-height: 250px; overflow: auto; padding: 3px;
   border: 1px solid var(--stroke-strong); border-radius: 6px;
-  background: var(--surface-panel); box-shadow: 0 14px 34px rgba(0,0,0,.66);
+  background: var(--surface-panel); box-shadow: var(--shadow-menu);
 }
 .market-combo-menu[hidden] { display: none; }
 .market-icon-fallback svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
@@ -214,4 +214,4 @@ button, input { font-family: var(--font); }
 .market-fav-icons .market-icon-fallback svg { width: 13px; height: 13px; }
 .market-fav-rate { margin-left: auto; color: var(--brass-bright); font: 12px var(--mono); }
 
-.btn.is-mode-active { color: var(--brass-bright); border-color: var(--brass-line); background: var(--brass-soft); }
+.btn.is-mode-active { color: var(--button-fg); border-color: var(--button-line-strong); background: var(--button-bg); }

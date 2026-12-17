@@ -575,10 +575,10 @@ test('price listings expand into GGG tooltips while the main body stays compact'
   assert.match(viewsCss, /:not\(\.ggg-card\):not\(\.ggg-card \*\)/);
   assert.match(viewsCss, /:not\(\.price-detail-ggg\):not\(\.price-detail-ggg \*\)/);
   assert.match(viewsCss, /\.price-exact-base-row\s*\{/);
-  assert.match(viewsCss, /\.tier-rune\s*\{\s*--tier-color:\s*#b0d8e8;/);
-  assert.match(viewsCss, /\.tier-pseudo\s*\{\s*--tier-color:\s*#b0b8e8;/);
+  assert.match(viewsCss, /\.tier-rune\s*\{\s*--tier-color:\s*var\(--poe-tier-rune/);
+  assert.match(viewsCss, /\.tier-pseudo\s*\{\s*--tier-color:\s*var\(--poe-tier-pseudo/);
   assert.match(viewsCss, /\.stat-row-pseudo \.stat-name\s*\{/);
-  assert.match(viewsCss, /\.price-base-implicit-row \.stat-name\s*\{\s*color:\s*#a7a7ad;/);
+  assert.match(viewsCss, /\.price-base-implicit-row \.stat-name\s*\{\s*color:\s*var\(--poe-tier-implicit/);
   // Special rows must not add horizontal padding, otherwise their checkboxes
   // sit off the column shared by every other stat row.
   assert.doesNotMatch(viewsCss, /\.stat-row\.price-base-implicit-row\s*\{[^}]*padding-left/);
@@ -589,7 +589,7 @@ test('price listings expand into GGG tooltips while the main body stays compact'
   assert.doesNotMatch(viewsCss, /\.stat-row:hover \.stat-overlay/);
   assert.match(gggCss, /\.price-detail-ggg\s*\{[\s\S]*?--ggg-sc-font:/);
   assert.match(gggCss, /\.ggg-mod\.ggg-mod-desecrated\s*\{/);
-  assert.match(viewsCss, /\.stat-row-desecrated\s*\{[\s\S]*?rgba\(74, 132, 62, \.46\)/);
+  assert.match(viewsCss, /\.stat-row-desecrated\s*\{[\s\S]*?color-mix\(in srgb, var\(--poe-mod-desecrated/);
   assert.doesNotMatch(gggCss, /\.price-ggg-list|\.price-item-ggg/);
 
   // The popup keeps its compact width; only the expanded row carries the GGG

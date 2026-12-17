@@ -170,7 +170,7 @@ body {
 }
 
 .mod-list li { color: var(--muted); }
-.mod-list li.is-implicit { color: #b18ad0; }
+.mod-list li.is-implicit { color: var(--poe-mod-explicit); }
 
 .compare-diff {
   flex: 1 1 auto;

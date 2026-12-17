@@ -122,14 +122,25 @@ for (const [name, bundle] of Object.entries(bundles)) {
 }
 
 function applyTheme(state) {
-  const brass = state?.settings?.ui?.theme === 'brass';
+  const resolved = state?.theme || null;
+  const theme = resolved?.id || document.documentElement.dataset.theme || 'blue';
+  const mode = resolved?.mode || document.documentElement.dataset.mode || 'dark';
   for (const host of surfaces.values()) {
-    host.querySelector('.nyxih-body')?.classList.toggle('theme-brass', brass);
+    const body = host.querySelector('.nyxih-body');
+    if (!body) continue;
+    for (const name of [...body.classList]) {
+      if (name.startsWith('theme-')) body.classList.remove(name);
+    }
+    body.classList.add(`theme-${theme}`, `theme-${mode}`);
+    body.style.colorScheme = mode;
+    if (resolved && resolved.vars) {
+      for (const [name, value] of Object.entries(resolved.vars)) body.style.setProperty(name, value);
+    }
   }
 }
 
-window.nyxih.getState?.().then(applyTheme).catch(() => {});
-window.nyxih.onState?.(applyTheme);
+window.nyxih.getState?.().then((state) => setTimeout(() => applyTheme(state), 80)).catch(() => {});
+window.nyxih.onState?.((state) => setTimeout(() => applyTheme(state), 80));
 
 window.nyxih.onOverlaySurface((payload) => {
   if (!payload || !payload.name) return;

@@ -5,9 +5,10 @@ import vm from 'node:vm';
 import { createRequire } from 'node:module';
 
 const read = (relative) => fs.readFileSync(new URL(`../${relative}`, import.meta.url), 'utf8');
+const require = createRequire(import.meta.url);
+globalThis.NyxihThemes = require('../src/shared/themes.js');
 const { render: renderServicesMenu, bind: bindServicesMenu } = await import('../src/renderer/js/views/services.js');
 const { render: renderSettings } = await import('../src/renderer/js/views/settings.js');
-const require = createRequire(import.meta.url);
 const bulkBeasts = require('../src/main/services/bulk-beasts.js');
 
 const tick = () => new Promise((resolve) => setImmediate(resolve));
@@ -2774,7 +2775,7 @@ test('Companion rail carries Discord and official Ko-fi cup buttons with a divid
     'width: 20px;',
     'height: 1px;',
     'margin: 4px 0;',
-    'background: var(--stroke-strong);',
+    'background: var(--rail-border);',
     '.rail-social-btn .icon {',
     'width: 22px;',
     'height: 22px;',
@@ -2794,7 +2795,7 @@ test('Companion rail carries Discord and official Ko-fi cup buttons with a divid
     'font-size: 18px;',
     '.topbar .window-close-inline:hover {',
     'border-color: var(--stroke-strong);',
-    'background: rgba(255, 255, 255, 0.075);',
+    'background: var(--hover-2);',
     'color: var(--text);',
     '@media (max-height: 560px)'
   ]) {

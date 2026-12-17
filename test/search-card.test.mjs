@@ -262,11 +262,11 @@ test('Fontin small caps, white/element values, cyan runes, sockets on art and th
   assert.match(block('.ggg-side'), /background:\s*transparent/);
 
   // Rune-sourced mods are cyan; basic implicits and explicit affixes stay blue.
-  assert.match(source, /const RUNE_CYAN = '#b0d8e8'/);
+  assert.match(source, /const RUNE_CYAN = 'var\(--poe-mod-rune\)'/);
   assert.match(source, /rune:\s*RUNE_CYAN/);
   assert.match(source, /implicit:\s*ITEM_BLUE/);
   assert.match(source, /explicit:\s*ITEM_BLUE/);
-  assert.match(card, /--ggg-rune:\s*#b0d8e8/);
+  assert.match(card, /--ggg-rune:\s*var\(--poe-mod-rune\)/);
 
   // Socketed runes overlay the item art instead of a text row under requirements.
   assert.match(block('.ggg-sockets'), /position:\s*absolute/);
@@ -281,12 +281,12 @@ test('Fontin small caps, white/element values, cyan runes, sockets on art and th
   assert.doesNotMatch(css, /\.ggg-runes/);
   assert.doesNotMatch(css, /\.ggg-mod-kind/);
 
-  assert.match(card, /--ggg-blue:\s*#8080ff/);
-  assert.match(card, /--ggg-white:\s*#ece8de/);
-  assert.match(card, /--ggg-gold:\s*#d8c080/);
-  assert.match(card, /--ggg-gold-bright:\s*#f0d878/);
-  assert.match(card, /--ggg-prefix:\s*#e87070/);
-  assert.match(card, /--ggg-suffix:\s*#78a8e8/);
+  assert.match(card, /--ggg-blue:\s*var\(--poe-mod-explicit\)/);
+  assert.match(card, /--ggg-white:\s*var\(--text\)/);
+  assert.match(card, /--ggg-gold:\s*var\(--poe-mod-fractured\)/);
+  assert.match(card, /--ggg-gold-bright:\s*var\(--poe-mod-sanctified\)/);
+  assert.match(card, /--ggg-prefix:\s*var\(--poe-mod-prefix\)/);
+  assert.match(card, /--ggg-suffix:\s*var\(--poe-mod-suffix\)/);
   assert.match(card, /font-family:\s*var\(--ggg-font\)/);
 
   // Compact GGG text scale: labels blue, values white/element colours.
@@ -300,9 +300,9 @@ test('Fontin small caps, white/element values, cyan runes, sockets on art and th
   assert.match(block('.ggg-stats'), /gap:\s*3px 16px/);
   assert.match(block('.ggg-prop'), /color:\s*var\(--ggg-blue\)/);
   assert.match(css, /\.ggg-prop \.ggg-val\s*\{\s*color:\s*var\(--ggg-white\)/);
-  assert.match(css, /\.ggg-prop \.ggg-val-fire\s*\{\s*color:\s*#e0644a/);
-  assert.match(css, /\.ggg-prop \.ggg-val-cold\s*\{\s*color:\s*#5fa8f0/);
-  assert.match(css, /\.ggg-prop \.ggg-val-lightning\s*\{\s*color:\s*#e6d155/);
+  assert.match(css, /\.ggg-prop \.ggg-val-fire\s*\{\s*color:\s*var\(--poe-fire\)/);
+  assert.match(css, /\.ggg-prop \.ggg-val-cold\s*\{\s*color:\s*var\(--poe-cold\)/);
+  assert.match(css, /\.ggg-prop \.ggg-val-lightning\s*\{\s*color:\s*var\(--poe-lightning\)/);
   assert.match(source, /ggg-prop-sep/);
   assert.match(block('.ggg-meta-line'), /color:\s*var\(--ggg-blue\)/);
   assert.match(block('.ggg-meta-line strong'), /color:\s*var\(--ggg-white\)/);
@@ -341,19 +341,19 @@ test('rarity tinting, centred rune sockets, granted skills, league default and O
 
   // Rarity tints: normal grey, magic blue, rare yellow, unique brown; names follow rarity.
   // Background tints stay subtle; rarity colour lives mostly in the edge and title.
-  assert.match(css, /\.rarity-frame-normal\s*\{[\s\S]*?rgba\(160, 166, 174, \.045\)/);
-  assert.match(css, /\.rarity-frame-magic\s*\{[\s\S]*?rgba\(78, 108, 196, \.075\)/);
-  assert.match(css, /\.rarity-frame-rare\s*\{[\s\S]*?rgba\(196, 172, 88, \.055\)/);
-  assert.match(css, /\.rarity-frame-unique\s*\{[\s\S]*?rgba\(164, 96, 48, \.10\)/);
+  assert.match(css, /\.rarity-frame-normal\s*\{[\s\S]*?color-mix\(in srgb, var\(--poe-rarity-normal\) 6%/);
+  assert.match(css, /\.rarity-frame-magic\s*\{[\s\S]*?color-mix\(in srgb, var\(--poe-rarity-magic\) 9%/);
+  assert.match(css, /\.rarity-frame-rare\s*\{[\s\S]*?color-mix\(in srgb, var\(--poe-rarity-rare\) 7%/);
+  assert.match(css, /\.rarity-frame-unique\s*\{[\s\S]*?color-mix\(in srgb, var\(--poe-rarity-unique\) 11%/);
   // Hover must not overwrite the rarity edge colour.
   assert.doesNotMatch(css, /\.result-card\.ggg-card:hover\s*\{[^}]*border-color/);
   // Abyss/desecrated mods get the green edge fade like the GGG site.
   assert.match(source, /ggg-mod-desecrated/);
-  assert.match(css, /\.ggg-mod\.ggg-mod-desecrated\s*\{[\s\S]*?rgba\(74, 132, 62, \.56\)/);
-  assert.match(css, /\.rarity-frame-normal \.ggg-title\s*\{\s*color:\s*#ecece8/);
-  assert.match(css, /\.rarity-frame-magic \.ggg-title\s*\{\s*color:\s*#93a8ff/);
-  assert.match(css, /\.rarity-frame-rare \.ggg-title\s*\{\s*color:\s*#f0d878/);
-  assert.match(css, /\.rarity-frame-unique \.ggg-title\s*\{\s*color:\s*#d08a4a/);
+  assert.match(css, /\.ggg-mod\.ggg-mod-desecrated\s*\{[\s\S]*?color-mix\(in srgb, var\(--poe-mod-desecrated\) 32%/);
+  assert.match(css, /\.rarity-frame-normal \.ggg-title\s*\{\s*color:\s*var\(--poe-rarity-normal\)/);
+  assert.match(css, /\.rarity-frame-magic \.ggg-title\s*\{\s*color:\s*var\(--poe-rarity-magic\)/);
+  assert.match(css, /\.rarity-frame-rare \.ggg-title\s*\{\s*color:\s*var\(--poe-rarity-rare\)/);
+  assert.match(css, /\.rarity-frame-unique \.ggg-title\s*\{\s*color:\s*var\(--poe-rarity-unique\)/);
 
   // Rune sockets overlay the centre of the item art as individual rune sockets
   // (stacked when there are several), not a pill row at the bottom.
@@ -409,8 +409,8 @@ test('rarity tinting, centred rune sockets, granted skills, league default and O
   assert.match(source, /rune:\s*RUNE_CYAN/);
   assert.match(source, /bonded:\s*RUNE_CYAN/);
   assert.match(source, /implicit:\s*ITEM_BLUE/);
-  assert.match(source, /desecrated:\s*'#86c98c'/);
-  assert.match(source, /fractured:\s*'#c8a86a'/);
+  assert.match(source, /desecrated:\s*'var\(--poe-mod-desecrated\)'/);
+  assert.match(source, /fractured:\s*'var\(--poe-mod-fractured\)'/);
   assert.match(source, /Bonded rune modifier/);
   assert.match(source, /Desecrated \(Abyss\) modifier/);
 

@@ -42,6 +42,7 @@ protocol.registerSchemesAsPrivileged([
 ]);
 
 const settingsStore = require('./settings');
+const ThemeKit = require('../shared/themes.js');
 const mini = require('./mini');
 const library = require('./library');
 const tradeHttp = require('./trade/http');
@@ -314,18 +315,10 @@ function startNativeOwnershipWatch() {
   nativeOwnershipTimer.unref?.();
 }
 
-const NATIVE_THEME_BACKGROUNDS = {
-  blue: '#0b0e13',
-  brass: '#0b0a08',
-  wraeclast: '#0c0906',
-  light: '#ece8e2',
-  graphite: '#111315'
-};
-
 /** Opaque native panels need their window backing colour to follow the theme. */
 function applyNativeThemeBackgrounds() {
-  const theme = settingsStore.get().ui?.theme || 'blue';
-  const background = NATIVE_THEME_BACKGROUNDS[theme] || NATIVE_THEME_BACKGROUNDS.blue;
+  const ui = settingsStore.get().ui || {};
+  const background = ThemeKit.resolveTheme(ui.theme, ui.themeRoles).vars['--bg'] || '#0b0e13';
   const windows = [
     companionWindow, searchWindow, marketWindow, servicesWindow, marketFavoritesWindow,
     regexBuilderWindow, compareWindow, noteWindow, priceWindow,
@@ -381,6 +374,10 @@ function snapshot() {
     overlayHost: overlayHostEnabled,
     platform: process.platform,
     poe2Matrix: POE2_MATRIX,
+    theme: (() => {
+      const ui = settingsStore.get().ui || {};
+      return ThemeKit.resolveTheme(ui.theme, ui.themeRoles);
+    })(),
     gameWatch: {
       running: gameRunning,
       detected: lastDetectedGame || '',
@@ -4684,6 +4681,9 @@ let manualInputFocusOk = false;
   let themeWiringOk = false;
   let compareThemeOk = false;
   let themeVariantsOk = true;
+  let themeRoleOk = false;
+  let appearanceUiOk = false;
+  let themeUiClickOk = false;
   let priceLocked = false;
   let noteLensOk = false;
   let brandLogosOk = false;
@@ -5478,6 +5478,92 @@ let priceTrapOk = false;
     await click(companionWindow, '[data-view="settings"]');
     await wait(300);
     await capture(companionWindow, 'settings');
+    const appearanceUi = await companionWindow.webContents.executeJavaScript(`(() => {
+      const cards = [...document.querySelectorAll('#view-settings .theme-card')];
+      const roles = [...document.querySelectorAll('#view-settings .theme-role')];
+      return {
+        cards: cards.length,
+        lightCards: cards.filter((card) => ['samaritan', 'paper', 'porcelain', 'sage', 'frost'].includes(card.dataset.theme)).length,
+        selected: document.querySelector('#view-settings .theme-card[aria-selected="true"]')?.dataset.theme || '',
+        roles: roles.length,
+        sliders: document.querySelectorAll('#view-settings [data-role-intensity]').length,
+        swatches: document.querySelectorAll('#view-settings [data-role-color]').length,
+        colorInputs: document.querySelectorAll('#view-settings input[type="color"]').length,
+        customRow: Boolean(document.querySelector('#theme-custom-row')),
+        heading: document.querySelector('#theme-current')?.textContent || ''
+      };
+    })()`);
+    appearanceUiOk = Boolean(
+      appearanceUi.cards === 15 &&
+        appearanceUi.lightCards === 5 &&
+        appearanceUi.selected === 'blue' &&
+        appearanceUi.roles === 4 &&
+        appearanceUi.sliders === 4 &&
+        appearanceUi.swatches === 64 &&
+        appearanceUi.colorInputs === 0 &&
+        appearanceUi.customRow === false &&
+        appearanceUi.heading === 'Nyxih Blue'
+    );
+    if (!appearanceUiOk) console.log('SMOKE_APPEARANCE ' + JSON.stringify(appearanceUi, null, 2));
+    await companionWindow.webContents.executeJavaScript(
+      "document.getElementById('appearance-card')?.scrollIntoView({ block: 'start' }); true"
+    );
+    await wait(250);
+    await capture(companionWindow, 'settings-themes');
+    await companionWindow.webContents.executeJavaScript(
+      "document.querySelector('#view-settings .theme-card[data-theme=\"samaritan\"]')?.click(); true"
+    );
+    await wait(750);
+    await companionWindow.webContents.executeJavaScript(
+      "document.querySelector('#view-settings .theme-role[data-role=\"title\"] [data-role-color=\"title\"][data-color=\"#7d3a35\"]')?.click(); true"
+    );
+    await wait(650);
+    const clickedRole = await companionWindow.webContents.executeJavaScript(`(() => ({
+      theme: document.documentElement.dataset.theme,
+      mode: document.documentElement.dataset.mode,
+      title: getComputedStyle(document.body).getPropertyValue('--title').trim(),
+      selectedTitleSwatch: Boolean(document.querySelector('#view-settings .theme-role[data-role="title"] [data-role-color="title"][data-color="#7d3a35"].is-selected')),
+      resetDisabled: Boolean(document.querySelector('#view-settings #theme-roles-reset')?.disabled),
+      cardSelected: document.querySelector('#view-settings .theme-card[aria-selected="true"]')?.dataset.theme || ''
+    }))()`);
+    await companionWindow.webContents.executeJavaScript(
+      "document.getElementById('theme-customizer')?.scrollIntoView({ block: 'start' }); true"
+    );
+    await wait(250);
+    await capture(companionWindow, 'settings-samaritan');
+    await companionWindow.webContents.executeJavaScript(
+      "document.getElementById('theme-roles-reset')?.click(); true"
+    );
+    await wait(550);
+    const afterRoleReset = await companionWindow.webContents.executeJavaScript(`(() => ({
+      title: getComputedStyle(document.body).getPropertyValue('--title').trim(),
+      resetDisabled: Boolean(document.querySelector('#view-settings #theme-roles-reset')?.disabled)
+    }))()`);
+    await companionWindow.webContents.executeJavaScript(
+      "document.querySelector('#view-settings .theme-card[data-theme=\"blue\"]')?.click(); true"
+    );
+    await wait(650);
+    const backToBlue = await companionWindow.webContents.executeJavaScript(`(() => ({
+      theme: document.documentElement.dataset.theme,
+      mode: document.documentElement.dataset.mode,
+      cardSelected: document.querySelector('#view-settings .theme-card[aria-selected="true"]')?.dataset.theme || ''
+    }))()`);
+    themeUiClickOk = Boolean(
+      clickedRole.theme === 'samaritan' &&
+        clickedRole.mode === 'light' &&
+        clickedRole.title === '#7d3a35' &&
+        clickedRole.selectedTitleSwatch &&
+        clickedRole.resetDisabled === false &&
+        clickedRole.cardSelected === 'samaritan' &&
+        afterRoleReset.title === '#121315' &&
+        afterRoleReset.resetDisabled === true &&
+        backToBlue.theme === 'blue' &&
+        backToBlue.mode === 'dark' &&
+        backToBlue.cardSelected === 'blue'
+    );
+    if (!themeUiClickOk) {
+      console.log('SMOKE_THEME_UI ' + JSON.stringify({ clickedRole, afterRoleReset, backToBlue }, null, 2));
+    }
     // Settings -> About (SLIM): official dark Ko-fi banner first, then Discord +
     // Repository text links and the optional-tips note; no separate Ko-fi text link.
     const aboutState = await companionWindow.webContents.executeJavaScript(`(() => {
@@ -6518,6 +6604,15 @@ let priceTrapOk = false;
       );
     }
     await capture(priceWin, 'price-corrupted-unique');
+    await companionWindow.webContents.executeJavaScript(
+      "window.nyxih.updateSettings({ ui: { theme: 'samaritan', themeRoles: {} } })"
+    );
+    await wait(550);
+    await capture(priceWin, 'price-corrupted-unique-samaritan');
+    await companionWindow.webContents.executeJavaScript(
+      "window.nyxih.updateSettings({ ui: { theme: 'blue', themeRoles: {} } })"
+    );
+    await wait(350);
     closePrice();
     await wait(250);
 
@@ -6697,19 +6792,18 @@ let priceTrapOk = false;
     await wait(200);
 
     // Theme wiring: settings must reach every window live, including Compare,
-    // the campaign guide and the regex palette. Current themes are all dark:
-    // blue, brass, wraeclast, amethyst, graphite and custom colour; the old
-    // ivory/light theme was retired.
+    // the campaign guide and the regex palette. Fifteen premade themes (five
+    // light, ten dark) plus matte role overrides.
     setTasksPinned(true);
     openRegexPalette();
     await wait(700);
     await companionWindow.webContents.executeJavaScript(
-      "window.nyxih.updateSettings({ ui: { theme: 'amethyst' } })"
+      "window.nyxih.updateSettings({ ui: { theme: 'amethyst', themeRoles: {} } })"
     );
     showCompanion();
     await wait(600);
     themeWiringOk = await companionWindow.webContents.executeJavaScript(
-      "document.body.classList.contains('theme-amethyst') && document.documentElement.dataset.theme === 'amethyst' && getComputedStyle(document.body).getPropertyValue('--bg').trim() === '#08070b'"
+      "document.body.classList.contains('theme-amethyst') && document.documentElement.dataset.theme === 'amethyst' && document.documentElement.dataset.mode === 'dark' && getComputedStyle(document.body).getPropertyValue('--bg').trim() === '#08070b'"
     );
     await capture(companionWindow, 'theme-amethyst');
     compareWindow = ensureCompareWindow();
@@ -6719,11 +6813,12 @@ let priceTrapOk = false;
     }
     await wait(800);
     const compareThemeState = await compareWindow.webContents.executeJavaScript(
-      "(async () => { const shell = document.querySelector('.compare-shell'); let stateTheme = null; let stateError = null; try { stateTheme = (await window.nyxih.getState()).settings.ui.theme; } catch (error) { stateError = error.message; } return { cls: document.body.className, theme: document.documentElement.dataset.theme, stateTheme, stateError, bg: shell ? getComputedStyle(shell).backgroundColor : null, vars: getComputedStyle(document.body).getPropertyValue('--glass').trim() }; })()"
+      "(async () => { const shell = document.querySelector('.compare-shell'); let stateTheme = null; let stateError = null; try { stateTheme = (await window.nyxih.getState()).settings.ui.theme; } catch (error) { stateError = error.message; } return { cls: document.body.className, theme: document.documentElement.dataset.theme, mode: document.documentElement.dataset.mode, stateTheme, stateError, bg: shell ? getComputedStyle(shell).backgroundColor : null, vars: getComputedStyle(document.body).getPropertyValue('--glass').trim() }; })()"
     );
     console.log('COMPARE_THEME_STATE ' + JSON.stringify(compareThemeState));
     compareThemeOk = Boolean(
       compareThemeState.theme === 'amethyst' &&
+        compareThemeState.mode === 'dark' &&
         /(?:^|\s)theme-amethyst(?:\s|$)/.test(compareThemeState.cls || '') &&
         compareThemeState.stateTheme === 'amethyst' &&
         compareThemeState.bg &&
@@ -6734,37 +6829,96 @@ let priceTrapOk = false;
     );
     await capture(compareWindow, 'compare-amethyst');
     compareWindow.hide();
-    for (const theme of ['wraeclast', 'graphite', 'brass', 'blue', 'custom']) {
-      const patch = theme === 'custom' ? { ui: { theme: 'custom', customColor: '#3b82f6' } } : { ui: { theme } };
+    for (const theme of ThemeKit.THEME_IDS) {
+      const expected = ThemeKit.resolveTheme(theme, {});
+      const classHas = (cls, name) => String(cls || '').split(/\s+/).includes(name);
       await companionWindow.webContents.executeJavaScript(
-        `window.nyxih.updateSettings(${JSON.stringify(patch)})`
+        `window.nyxih.updateSettings(${JSON.stringify({ ui: { theme, themeRoles: {} } })})`
       );
       showCompanion();
-      await wait(500);
-      const applied = await companionWindow.webContents.executeJavaScript(
-        `document.body.classList.contains('theme-${theme}') && document.documentElement.dataset.theme === '${theme}'`
+      await wait(350);
+      const themeState = await companionWindow.webContents.executeJavaScript(
+        `(() => ({
+          cls: document.body.className,
+          theme: document.documentElement.dataset.theme,
+          mode: document.documentElement.dataset.mode,
+          bg: getComputedStyle(document.body).getPropertyValue('--bg').trim(),
+          panel: getComputedStyle(document.body).getPropertyValue('--surface-panel').trim(),
+          title: getComputedStyle(document.body).getPropertyValue('--title').trim()
+        }))()`
       );
-      const taskApplied = tasksWindow && !tasksWindow.isDestroyed()
+      const applied =
+        themeState.theme === theme &&
+        themeState.mode === expected.mode &&
+        themeState.bg === expected.vars['--bg'] &&
+        themeState.panel === expected.vars['--surface-panel'] &&
+        themeState.title === expected.vars['--title'] &&
+        (expected.mode === 'light'
+          ? classHas(themeState.cls, 'theme-light') && !classHas(themeState.cls, 'theme-dark')
+          : classHas(themeState.cls, 'theme-dark') && !classHas(themeState.cls, 'theme-light')) &&
+        classHas(themeState.cls, `theme-${theme}`);
+      const taskState = tasksWindow && !tasksWindow.isDestroyed()
         ? await tasksWindow.webContents.executeJavaScript(
-            `document.body.classList.contains('theme-${theme}')`
+            `({ cls: document.body.className, theme: document.documentElement.dataset.theme, mode: document.documentElement.dataset.mode })`
           )
-        : false;
-      const regexApplied = regexPaletteWindow && !regexPaletteWindow.isDestroyed()
+        : null;
+      const regexState = regexPaletteWindow && !regexPaletteWindow.isDestroyed()
         ? await regexPaletteWindow.webContents.executeJavaScript(
-            `document.body.classList.contains('theme-${theme}')`
+            `({ cls: document.body.className, theme: document.documentElement.dataset.theme, mode: document.documentElement.dataset.mode })`
           )
-        : false;
-      const customColorOk = theme !== 'custom'
-        ? true
-        : await companionWindow.webContents.executeJavaScript(
-            "Boolean(getComputedStyle(document.body).getPropertyValue('--brass').trim())"
-          );
-      themeVariantsOk = themeVariantsOk && Boolean(applied) && Boolean(taskApplied) && Boolean(regexApplied) && Boolean(customColorOk);
+        : null;
+      const taskApplied = Boolean(taskState && classHas(taskState.cls, `theme-${theme}`) && taskState.mode === expected.mode);
+      const regexApplied = Boolean(regexState && classHas(regexState.cls, `theme-${theme}`) && regexState.mode === expected.mode);
+      themeVariantsOk = themeVariantsOk && Boolean(applied) && Boolean(taskApplied) && Boolean(regexApplied);
+      if (!applied || !taskApplied || !regexApplied) {
+        console.log('SMOKE_THEME ' + JSON.stringify({ theme, expected: { mode: expected.mode, bg: expected.vars['--bg'], panel: expected.vars['--surface-panel'], title: expected.vars['--title'] }, actual: themeState, taskState, regexState }, null, 2));
+      }
       await capture(companionWindow, `theme-${theme}`);
     }
+    // Matte role overrides apply through the same resolver.
+    const roleOverrides = {
+      title: { color: '#7d3a35', intensity: 100 },
+      text: { color: '#1b1c1e', intensity: 80 },
+      button: { color: '#2b2c2e', intensity: 100 },
+      highlight: { color: '#3d4d63', intensity: 50 }
+    };
+    const roleExpected = ThemeKit.resolveTheme('samaritan', roleOverrides);
+    await companionWindow.webContents.executeJavaScript(
+      `window.nyxih.updateSettings(${JSON.stringify({ ui: { theme: 'samaritan', themeRoles: roleOverrides } })})`
+    );
+    showCompanion();
+    await wait(550);
+    const roleState = await companionWindow.webContents.executeJavaScript(
+      `(() => ({
+        cls: document.body.className,
+        theme: document.documentElement.dataset.theme,
+        mode: document.documentElement.dataset.mode,
+        title: getComputedStyle(document.body).getPropertyValue('--title').trim(),
+        text: getComputedStyle(document.body).getPropertyValue('--text').trim(),
+        button: getComputedStyle(document.body).getPropertyValue('--button-bg').trim(),
+        buttonFg: getComputedStyle(document.body).getPropertyValue('--button-fg').trim(),
+        highlight: getComputedStyle(document.body).getPropertyValue('--highlight').trim(),
+        brass: getComputedStyle(document.body).getPropertyValue('--brass').trim()
+      }))()`
+    );
+    themeRoleOk = Boolean(
+      roleState.theme === 'samaritan' &&
+        roleState.mode === 'light' &&
+        /(?:^|\s)theme-light(?:\s|$)/.test(roleState.cls) &&
+        roleState.title === roleExpected.vars['--title'] &&
+        roleState.text === roleExpected.vars['--text'] &&
+        roleState.button === roleExpected.vars['--button-bg'] &&
+        roleState.buttonFg === roleExpected.vars['--button-fg'] &&
+        roleState.highlight === roleExpected.vars['--highlight'] &&
+        roleState.brass === roleExpected.vars['--highlight']
+    );
+    if (!themeRoleOk) {
+      console.log('SMOKE_THEME_ROLE ' + JSON.stringify({ expected: { title: roleExpected.vars['--title'], text: roleExpected.vars['--text'], button: roleExpected.vars['--button-bg'], buttonFg: roleExpected.vars['--button-fg'], highlight: roleExpected.vars['--highlight'] }, actual: roleState }, null, 2));
+    }
+    await capture(companionWindow, 'theme-samaritan-custom');
     hideCompanion();
     await companionWindow.webContents.executeJavaScript(
-      "window.nyxih.updateSettings({ ui: { theme: 'blue' } })"
+      "window.nyxih.updateSettings({ ui: { theme: 'blue', themeRoles: {} } })"
     );
     closeRegexPalette();
     setTasksPinned(false);
@@ -6822,6 +6976,19 @@ let priceTrapOk = false;
     searchCardOk = await searchWindow.webContents.executeJavaScript(`(async () => {
       window.serverSortByKey = async () => false;
       window.serverSortByModifier = async () => false;
+      const tokenColor = (name) => {
+        const probe = document.createElement('span');
+        probe.style.color = \`var(\${name})\`;
+        document.body.appendChild(probe);
+        const value = getComputedStyle(probe).color;
+        probe.remove();
+        return value;
+      };
+      const expectedRune = tokenColor('--poe-mod-rune');
+      const expectedDesecrated = tokenColor('--poe-mod-desecrated');
+      const expectedFractured = tokenColor('--poe-mod-fractured');
+      const expectedExplicit = tokenColor('--poe-mod-explicit');
+      const expectedRare = tokenColor('--poe-rarity-rare');
       const listed = new Date(Date.now() - 28 * 60000).toISOString();
       const make = (id, name, ilvl, amount, dps, phys) => ({
         id,
@@ -6920,16 +7087,16 @@ let priceTrapOk = false;
         Math.abs(
           (() => { const f = card.querySelector('.ggg-item .result-icon-frame').getBoundingClientRect(); const s = card.querySelector('.ggg-item .ggg-socket').getBoundingClientRect(); return (s.y + s.height / 2) - (f.y + f.height / 2); })()
         ) < 4 &&
-        card.querySelector('[data-mod-key="Adds # to # Lightning Damage"] .ggg-mod-text')?.style.color === 'rgb(176, 216, 232)' &&
-        card.querySelector('[data-mod-key="Bonded: #% increased Ignite Magnitude"] .ggg-mod-text')?.style.color === 'rgb(176, 216, 232)' &&
-        card.querySelector('[data-mod-key="+#% to Chaos Resistance"] .ggg-mod-text')?.style.color === 'rgb(134, 201, 140)' &&
-        card.querySelector('[data-mod-key="+# to maximum Life"] .ggg-mod-text')?.style.color === 'rgb(200, 168, 106)' &&
+        (() => { const el = card.querySelector('[data-mod-key="Adds # to # Lightning Damage"] .ggg-mod-text'); return el && getComputedStyle(el).color === expectedRune; })() &&
+        (() => { const el = card.querySelector('[data-mod-key="Bonded: #% increased Ignite Magnitude"] .ggg-mod-text'); return el && getComputedStyle(el).color === expectedRune; })() &&
+        (() => { const el = card.querySelector('[data-mod-key="+#% to Chaos Resistance"] .ggg-mod-text'); return el && getComputedStyle(el).color === expectedDesecrated; })() &&
+        (() => { const el = card.querySelector('[data-mod-key="+# to maximum Life"] .ggg-mod-text'); return el && getComputedStyle(el).color === expectedFractured; })() &&
         !!card.querySelector('.ggg-grant .ggg-grant-icon') &&
         (card.querySelector('.ggg-grant')?.textContent || '').includes('Impaling Blade') &&
-        getComputedStyle(card.querySelector('.ggg-grant .ggg-mod-text')).color === 'rgb(128, 128, 255)' &&
+        getComputedStyle(card.querySelector('.ggg-grant .ggg-mod-text')).color === expectedExplicit &&
         card.classList.contains('rarity-frame-rare') &&
-        getComputedStyle(card.querySelector('.ggg-title')).color === 'rgb(240, 216, 120)' &&
-        card.querySelector('[data-mod-key="Gain # Life per enemy killed"] .ggg-mod-text')?.style.color === 'rgb(128, 128, 255)' &&
+        getComputedStyle(card.querySelector('.ggg-title')).color === expectedRare &&
+        (() => { const el = card.querySelector('[data-mod-key="Gain # Life per enemy killed"] .ggg-mod-text'); return el && getComputedStyle(el).color === expectedExplicit; })() &&
         getComputedStyle(card).backgroundImage.includes('linear-gradient') &&
         getComputedStyle(card.querySelector('.ggg-head')).backgroundColor === 'rgba(0, 0, 0, 0)' &&
         getComputedStyle(card.querySelector('.ggg-title')).fontFamily.toLowerCase().includes('fontin smallcaps') &&
@@ -6966,7 +7133,16 @@ let priceTrapOk = false;
           getComputedStyle(tierHover).display !== 'none' &&
           getComputedStyle(nameHover).display !== 'none';
       })()`);
-      await capture(searchWindow, 'search-card-hover');
+    await capture(searchWindow, 'search-card-hover');
+    await companionWindow.webContents.executeJavaScript(
+      "window.nyxih.updateSettings({ ui: { theme: 'samaritan', themeRoles: {} } })"
+    );
+    await wait(550);
+    await capture(searchWindow, 'search-card-samaritan');
+    await companionWindow.webContents.executeJavaScript(
+      "window.nyxih.updateSettings({ ui: { theme: 'blue', themeRoles: {} } })"
+    );
+    await wait(350);
       await searchWindow.webContents.executeJavaScript(`(() => {
         document.querySelectorAll('.is-demo-hover').forEach((el) => el.classList.remove('is-demo-hover'));
       })()`);
@@ -8284,6 +8460,15 @@ let priceTrapOk = false;
     servicesNoDemoOk = servicesNoDemoOk && (await svcNoDemo(servicesWindow));
     await svcCleanCaptures(servicesWindow);
     await capture(servicesWindow, 'services-board');
+    await companionWindow.webContents.executeJavaScript(
+      "window.nyxih.updateSettings({ ui: { theme: 'samaritan', themeRoles: {} } })"
+    );
+    await wait(550);
+    await capture(servicesWindow, 'services-board-samaritan');
+    await companionWindow.webContents.executeJavaScript(
+      "window.nyxih.updateSettings({ ui: { theme: 'blue', themeRoles: {} } })"
+    );
+    await wait(350);
     // Request desk: invited/declined states sync from the popup actions; review prompt only for completed.
     await svcClick(servicesWindow, '.services-tab[data-tab="requests"]');
     await svcWaitFor(servicesWindow, "document.querySelectorAll('.svc-req-card').length >= 3", { label: 'request desk cards' });
@@ -9428,6 +9613,9 @@ let priceTrapOk = false;
       themeWiringOk,
       compareThemeOk,
       themeVariantsOk,
+      themeRoleOk,
+      appearanceUiOk,
+      themeUiClickOk,
       priceLocked,
       priceFirstClickOk,
       priceToggleDeferredOk,
@@ -9593,6 +9781,9 @@ let priceTrapOk = false;
     if (!themeWiringOk) throw new Error('theme setting did not reach the Companion');
     if (!compareThemeOk) throw new Error('Compare window did not inherit the theme');
     if (!themeVariantsOk) throw new Error('theme variant did not apply');
+    if (!themeRoleOk) throw new Error('matte role overrides did not apply');
+    if (!appearanceUiOk) throw new Error('Settings Appearance did not render the 15-theme grid and four role customisers');
+    if (!themeUiClickOk) throw new Error('Settings Appearance theme/role controls did not apply and reset');
     if (!priceLocked) throw new Error('price window should be fixed-size again');
     if (!noteLensOk) throw new Error('lens did not raise the Companion while a note had focus');
     if (!brandLogosOk) throw new Error('a secondary window still shows a missing/wrong brand logo');

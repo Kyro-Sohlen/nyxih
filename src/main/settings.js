@@ -14,6 +14,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { defaultGameProfileForLogs } = require('./game/identity');
+const ThemeKit = require('../shared/themes.js');
 
 const DEFAULTS = {
   gameProfile: 'poe1',
@@ -78,7 +79,7 @@ const DEFAULTS = {
       level: null
     }
   },
-  ui: { notes: '', lastView: 'mini', theme: 'blue', customColor: '#b79a68', lensPlacement: 1 },
+  ui: { notes: '', lastView: 'mini', theme: ThemeKit.DEFAULT_THEME, themeRoles: {}, lensPlacement: 1 },
   // Quest ids the player has ticked off, per game. Survives restarts.
   progress: { poe1: {}, poe2: {} },
   trade: {
@@ -92,16 +93,6 @@ const DEFAULTS = {
 };
 
 const GAMES = new Set(['poe1', 'poe2']);
-const THEMES = ['blue', 'brass', 'wraeclast', 'amethyst', 'graphite', 'custom'];
-
-function normalizeThemeColor(value, fallback = '#b79a68') {
-  const text = String(value || '').trim();
-  if (/^#[0-9a-f]{6}$/i.test(text)) return text.toLowerCase();
-  if (/^#[0-9a-f]{3}$/i.test(text)) {
-    return `#${text.slice(1).split('').map((c) => `${c}${c}`).join('')}`.toLowerCase();
-  }
-  return fallback;
-}
 
 /** Paths worth probing per game, in order of likelihood. */
 const LOG_CANDIDATES = {
@@ -158,6 +149,10 @@ function merge(base, patch) {
             if (field in nextProfile) nextProfile[field] = fieldValue;
           }
           current.profile = nextProfile;
+        } else if (key === 'ui' && k === 'themeRoles') {
+          // Role overrides are replaced wholesale so an empty object clears all
+          // custom role colours instead of leaving stale per-role keys behind.
+          current[k] = v;
         } else {
           current[k] = v;
         }
@@ -266,11 +261,22 @@ function sanitize(patch) {
     if (['feed', 'regex', 'notes', 'mini', 'stopwatch', 'mini-categories', 'mini-runs', 'market', 'custom-hotkeys', 'settings'].includes(patch.ui.lastView)) {
       ui.lastView = patch.ui.lastView;
     }
-    if (THEMES.includes(patch.ui.theme)) {
+    if (ThemeKit.THEME_IDS.includes(patch.ui.theme)) {
       ui.theme = patch.ui.theme;
     }
-    if (typeof patch.ui.customColor === 'string') {
-      ui.customColor = normalizeThemeColor(patch.ui.customColor, DEFAULTS.ui.customColor);
+    if (patch.ui.themeRoles && typeof patch.ui.themeRoles === 'object' && !Array.isArray(patch.ui.themeRoles)) {
+      const roles = {};
+      for (const role of ThemeKit.ROLES) {
+        const entry = patch.ui.themeRoles[role.key];
+        if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
+        const color = String(entry.color || '').trim().toLowerCase();
+        if (!/^#[0-9a-f]{6}$/.test(color)) continue;
+        const intensity = Number.isFinite(Number(entry.intensity))
+          ? Math.round(Math.max(0, Math.min(100, Number(entry.intensity))))
+          : 100;
+        roles[role.key] = { color, intensity };
+      }
+      ui.themeRoles = roles;
     }
     if (Number.isFinite(patch.ui.lensPlacement)) ui.lensPlacement = Math.round(patch.ui.lensPlacement);
     if (Object.keys(ui).length) clean.ui = ui;
@@ -481,10 +487,10 @@ function load() {
     stored = {};
   }
   cache = merge(DEFAULTS, stored);
-  // Ivory was removed in favour of the dark Amethyst theme + custom colour;
-  // migrate any old stored selection instead of leaving the UI with no theme.
-  if (!THEMES.includes(cache.ui?.theme)) cache.ui.theme = 'blue';
-  cache.ui.customColor = normalizeThemeColor(cache.ui?.customColor, DEFAULTS.ui.customColor);
+  // Legacy selections: Ivory/light -> Samaritan, old custom colour -> Nyxih Blue.
+  cache.ui.theme = ThemeKit.migrateThemeId(cache.ui?.theme);
+  cache.ui.themeRoles = ThemeKit.normalizeThemeRoles(cache.ui?.themeRoles, cache.ui.theme);
+  delete cache.ui.customColor;
   if (!existed) {
     // A brand-new install used to start on PoE1 even when only the PoE2 client
     // was installed. Pick the only installed game's log instead.
@@ -522,6 +528,14 @@ function update(patch) {
   const clean = sanitize(patch);
   const previous = load();
   cache = merge(previous, clean);
+
+  // Switching theme resets custom role colours unless the same save supplied
+  // them explicitly; role colours belong to the palette of the active theme.
+  const themeChanged = previous.ui?.theme !== cache.ui?.theme;
+  const rolesProvided = Boolean(patch && patch.ui && Object.prototype.hasOwnProperty.call(patch.ui, 'themeRoles'));
+  if (themeChanged && !rolesProvided) cache.ui.themeRoles = {};
+  cache.ui.theme = ThemeKit.migrateThemeId(cache.ui?.theme);
+  cache.ui.themeRoles = ThemeKit.normalizeThemeRoles(cache.ui?.themeRoles, cache.ui.theme);
 
   // Leagues are per game; never carry a PoE1 league into PoE2 or vice versa.
   if (previous.gameProfile !== cache.gameProfile) cache.trade.league = '';

@@ -56,7 +56,7 @@
   border-radius: 8px;
   color: var(--brass-bright);
   border-color: var(--brass-line);
-  background: linear-gradient(180deg, rgba(178, 150, 104, 0.16), rgba(178, 150, 104, 0.06));
+  background: linear-gradient(180deg, var(--brass-soft), transparent);
 }
 
 .hotkey-plus {
@@ -71,7 +71,7 @@
   padding: 10px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--stroke);
-  background: rgba(0, 0, 0, 0.34);
+  background: var(--well-bg);
   color: var(--muted);
   font-family: var(--mono);
   font-size: 12px;
@@ -112,7 +112,7 @@
   padding: 7px 9px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--stroke);
-  background: rgba(0, 0, 0, 0.28);
+  background: var(--well-bg);
   color: var(--muted);
 }
 
@@ -203,7 +203,7 @@
   padding: 8px 10px;
   border: 1px solid var(--stroke);
   border-radius: 8px;
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--well-bg);
 }
 
 .about-community-title {
@@ -248,6 +248,25 @@
 .about-kofi:hover {
   filter: brightness(1.08);
   box-shadow: 0 0 0 1px var(--brass-line);
+}
+
+/* The Ko-fi pill art and banner wordmark are dark-only assets. On light themes
+   keep the pill as a deliberate dark CTA (ringed, no brightness lift) and put
+   the bright wordmark on the shared dark brand plate so it stays readable. */
+.theme-light .about-kofi {
+  box-shadow: 0 0 0 1px var(--stroke-strong);
+}
+
+.theme-light .about-kofi:hover {
+  filter: none;
+  box-shadow: 0 0 0 1px var(--brass-line);
+}
+
+.theme-light .about-banner {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface-brand-well);
+  box-shadow: 0 0 0 1px var(--rail-brand-border);
 }
 
 .about-kofi:focus-visible {
@@ -313,6 +332,10 @@
   filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
 }
 
+.theme-light .item-thumb {
+  filter: drop-shadow(0 1px 2px rgba(20, 20, 20, 0.25));
+}
+
 .item-median {
   margin-left: auto;
   flex: none;
@@ -346,14 +369,14 @@
   margin-left: 0;
 }
 
-.rarity-rare { color: #e6d08a; }
-.rarity-unique { color: #d08a4a; }
-.rarity-magic { color: #93a8e0; }
-.rarity-normal { color: #c9ccd1; }
+.rarity-rare { color: var(--poe-rarity-rare, #e6d08a); }
+.rarity-unique { color: var(--poe-rarity-unique, #d08a4a); }
+.rarity-magic { color: var(--poe-rarity-magic, #93a8e0); }
+.rarity-normal { color: var(--poe-rarity-normal, #c9ccd1); }
 
 .dust-line {
   margin: 0;
-  color: #d7b06b;
+  color: var(--poe-rarity-currency, #d7b06b);
   font-size: 12.5px;
   letter-spacing: 0.01em;
   text-align: right;
@@ -361,7 +384,7 @@
 }
 
 .dust-line strong {
-  color: #f0cf8f;
+  color: var(--highlight-bright, #f0cf8f);
   font-weight: 600;
 }
 
@@ -450,12 +473,12 @@
 .listing {
   border: 1px solid var(--stroke);
   border-radius: 10px;
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--well-bg);
   overflow: hidden;
 }
 
 .listing.is-open {
-  border-color: rgba(178, 150, 104, 0.28);
+  border-color: var(--brass-line);
 }
 
 .listing-head {
@@ -494,7 +517,7 @@
 }
 
 .listing-head:hover {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--hover-2);
 }
 
 .price {
@@ -574,7 +597,7 @@
 }
 
 .listing-state.is-corrupted {
-  color: #d97070;
+  color: var(--danger);
 }
 
 .listing-ilvl,
@@ -637,7 +660,7 @@
 
 .listing-detail {
   padding: 6px 10px 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid var(--stroke);
 }
 
 .listing-account {
@@ -701,52 +724,52 @@
 .mod-row .mod-text.mod-color-explicit,
 .mod-row .mod-text.mod-color-implicit,
 .mod-row .mod-text.mod-color-unique {
-  color: #8888ff;
+  color: var(--poe-mod-explicit, #8888ff);
 }
 
 .mod-row .mod-text.mod-color-rune,
 .mod-row .mod-text.mod-color-corrupted {
-  color: #b0d8e8;
+  color: var(--poe-mod-rune, #b0d8e8);
 }
 
 .mod-row .mod-text.mod-color-crafted,
 .mod-row .mod-text.mod-color-enchant {
-  color: #b4b4ff;
+  color: var(--poe-mod-crafted, #b4b4ff);
 }
 
 .mod-row .mod-text.mod-color-fractured {
-  color: #a29162;
+  color: var(--poe-mod-fractured, #a29162);
 }
 
 .mod-row .mod-text.mod-color-desecrated {
-  color: #c58be0;
+  color: var(--poe-mod-desecrated, #c58be0);
 }
 
 .mod-row .mod-text.mod-color-sanctified {
-  color: #e5c07b;
+  color: var(--poe-mod-sanctified, #e5c07b);
 }
 
-.mod-row .mod-text.mod-color-searing { color: #e06a3a; }
-.mod-row .mod-text.mod-color-eater { color: #5fd3c4; }
-.mod-row .mod-text.mod-color-shaper { color: #7aa7ff; }
-.mod-row .mod-text.mod-color-elder { color: #b18cff; }
-.mod-row .mod-text.mod-color-crusader { color: #e0c26a; }
-.mod-row .mod-text.mod-color-redeemer { color: #7fd9e8; }
-.mod-row .mod-text.mod-color-hunter { color: #8fbf6a; }
-.mod-row .mod-text.mod-color-warlord { color: #e05a5a; }
+.mod-row .mod-text.mod-color-searing { color: var(--poe-mod-searing, #e06a3a); }
+.mod-row .mod-text.mod-color-eater { color: var(--poe-mod-eater, #5fd3c4); }
+.mod-row .mod-text.mod-color-shaper { color: var(--poe-mod-shaper, #7aa7ff); }
+.mod-row .mod-text.mod-color-elder { color: var(--poe-mod-elder, #b18cff); }
+.mod-row .mod-text.mod-color-crusader { color: var(--poe-mod-crusader, #e0c26a); }
+.mod-row .mod-text.mod-color-redeemer { color: var(--poe-mod-redeemer, #7fd9e8); }
+.mod-row .mod-text.mod-color-hunter { color: var(--poe-mod-hunter, #8fbf6a); }
+.mod-row .mod-text.mod-color-warlord { color: var(--poe-mod-warlord, #e05a5a); }
 
-.mod-row .mod-text.mod-color-synthesised { color: #8ab4ff; }
-.mod-row .mod-text.mod-color-foulborn { color: #c81080; }
-.mod-row .mod-text.mod-color-soulcore { color: #b0d8e8; }
-.mod-row .mod-text.mod-color-augment { color: #b0d8e8; }
-.mod-row .mod-text.mod-color-perfect { color: #e5c07b; }
+.mod-row .mod-text.mod-color-synthesised { color: var(--poe-mod-synthesised, #8ab4ff); }
+.mod-row .mod-text.mod-color-foulborn { color: var(--poe-mod-foulborn, #c81080); }
+.mod-row .mod-text.mod-color-soulcore { color: var(--poe-mod-rune, #b0d8e8); }
+.mod-row .mod-text.mod-color-augment { color: var(--poe-mod-rune, #b0d8e8); }
+.mod-row .mod-text.mod-color-perfect { color: var(--poe-mod-sanctified, #e5c07b); }
 
-.mod-tag-synthesised { color: #8ab4ff; border-color: rgba(138, 180, 255, 0.5); }
-.mod-tag-foulborn { color: #c81080; border-color: rgba(200, 16, 128, 0.5); }
-.mod-tag-cluster { color: #8888ff; border-color: rgba(136, 136, 255, 0.5); }
-.mod-tag-soulcore { color: #b0d8e8; border-color: rgba(176, 216, 232, 0.5); }
-.mod-tag-augment { color: #b0d8e8; border-color: rgba(176, 216, 232, 0.5); }
-.mod-tag-perfect { color: #e5c07b; border-color: rgba(229, 192, 123, 0.5); }
+.mod-tag-synthesised { color: var(--poe-mod-synthesised, #8ab4ff); border-color: color-mix(in srgb, var(--poe-mod-synthesised, #8ab4ff) 50%, transparent); }
+.mod-tag-foulborn { color: var(--poe-mod-foulborn, #c81080); border-color: color-mix(in srgb, var(--poe-mod-foulborn, #c81080) 50%, transparent); }
+.mod-tag-cluster { color: var(--poe-mod-explicit, #8888ff); border-color: color-mix(in srgb, var(--poe-mod-explicit, #8888ff) 50%, transparent); }
+.mod-tag-soulcore { color: var(--poe-mod-rune, #b0d8e8); border-color: color-mix(in srgb, var(--poe-mod-rune, #b0d8e8) 50%, transparent); }
+.mod-tag-augment { color: var(--poe-mod-rune, #b0d8e8); border-color: color-mix(in srgb, var(--poe-mod-rune, #b0d8e8) 50%, transparent); }
+.mod-tag-perfect { color: var(--poe-mod-sanctified, #e5c07b); border-color: color-mix(in srgb, var(--poe-mod-sanctified, #e5c07b) 50%, transparent); }
 
 .mod-tag-searing,
 .mod-tag-eater,
@@ -759,14 +782,14 @@
   text-transform: uppercase;
 }
 
-.mod-tag-searing { color: #e06a3a; border-color: rgba(224, 106, 58, 0.5); }
-.mod-tag-eater { color: #5fd3c4; border-color: rgba(95, 211, 196, 0.5); }
-.mod-tag-shaper { color: #7aa7ff; border-color: rgba(122, 167, 255, 0.5); }
-.mod-tag-elder { color: #b18cff; border-color: rgba(177, 140, 255, 0.5); }
-.mod-tag-crusader { color: #e0c26a; border-color: rgba(224, 194, 106, 0.5); }
-.mod-tag-redeemer { color: #7fd9e8; border-color: rgba(127, 217, 232, 0.5); }
-.mod-tag-hunter { color: #8fbf6a; border-color: rgba(143, 191, 106, 0.5); }
-.mod-tag-warlord { color: #e05a5a; border-color: rgba(224, 90, 90, 0.5); }
+.mod-tag-searing { color: var(--poe-mod-searing, #e06a3a); border-color: color-mix(in srgb, var(--poe-mod-searing, #e06a3a) 50%, transparent); }
+.mod-tag-eater { color: var(--poe-mod-eater, #5fd3c4); border-color: color-mix(in srgb, var(--poe-mod-eater, #5fd3c4) 50%, transparent); }
+.mod-tag-shaper { color: var(--poe-mod-shaper, #7aa7ff); border-color: color-mix(in srgb, var(--poe-mod-shaper, #7aa7ff) 50%, transparent); }
+.mod-tag-elder { color: var(--poe-mod-elder, #b18cff); border-color: color-mix(in srgb, var(--poe-mod-elder, #b18cff) 50%, transparent); }
+.mod-tag-crusader { color: var(--poe-mod-crusader, #e0c26a); border-color: color-mix(in srgb, var(--poe-mod-crusader, #e0c26a) 50%, transparent); }
+.mod-tag-redeemer { color: var(--poe-mod-redeemer, #7fd9e8); border-color: color-mix(in srgb, var(--poe-mod-redeemer, #7fd9e8) 50%, transparent); }
+.mod-tag-hunter { color: var(--poe-mod-hunter, #8fbf6a); border-color: color-mix(in srgb, var(--poe-mod-hunter, #8fbf6a) 50%, transparent); }
+.mod-tag-warlord { color: var(--poe-mod-warlord, #e05a5a); border-color: color-mix(in srgb, var(--poe-mod-warlord, #e05a5a) 50%, transparent); }
 
 .delta {
   font-family: var(--mono);
@@ -775,7 +798,7 @@
 }
 
 .delta.up { color: var(--good); }
-.delta.down { color: #d98a7a; }
+.delta.down { color: var(--danger); }
 .delta.flat { color: var(--faint); }
 
 .filter-list {
@@ -792,7 +815,7 @@
   padding: 4px 8px;
   border-radius: 999px;
   border: 1px solid var(--stroke);
-  background: rgba(0, 0, 0, 0.22);
+  background: var(--well-bg);
   color: var(--muted);
   font: inherit;
   font-size: 12px;
@@ -842,7 +865,7 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.15);
+  border: 2px solid var(--slider-track, rgba(255, 255, 255, 0.15));
   border-top-color: var(--brass);
   animation: spin 700ms linear infinite;
   flex: none;
@@ -913,40 +936,40 @@
   border-radius: 3px;
   background: linear-gradient(
     90deg,
-    rgba(160, 160, 168, .10) 0%,
-    rgba(160, 160, 168, .04) 15%,
-    rgba(160, 160, 168, 0) 38%,
-    rgba(160, 160, 168, 0) 62%,
-    rgba(160, 160, 168, .04) 85%,
-    rgba(160, 160, 168, .10) 100%
+    color-mix(in srgb, var(--poe-tier-implicit, #a0a0a8) 10%, transparent) 0%,
+    color-mix(in srgb, var(--poe-tier-implicit, #a0a0a8) 4%, transparent) 15%,
+    transparent 38%,
+    transparent 62%,
+    color-mix(in srgb, var(--poe-tier-implicit, #a0a0a8) 4%, transparent) 85%,
+    color-mix(in srgb, var(--poe-tier-implicit, #a0a0a8) 10%, transparent) 100%
   );
 }
 .price-base-implicit-row .stat-name {
-  color: #a7a7ad;
+  color: var(--poe-tier-implicit, #a7a7ad);
 }
 .price-base-implicit-row .stat-tier-badge {
-  --tier-color: #a7a7ad;
+  --tier-color: var(--poe-tier-implicit, #a7a7ad);
 }
 .price-exact-base-row {
   border-radius: 3px;
   background: linear-gradient(
     90deg,
-    rgba(184, 168, 128, .10) 0%,
-    rgba(184, 168, 128, .03) 18%,
-    rgba(184, 168, 128, 0) 42%,
-    rgba(184, 168, 128, 0) 58%,
-    rgba(184, 168, 128, .03) 82%,
-    rgba(184, 168, 128, .10) 100%
+    color-mix(in srgb, var(--brass, #b8a880) 10%, transparent) 0%,
+    color-mix(in srgb, var(--brass, #b8a880) 3%, transparent) 18%,
+    transparent 42%,
+    transparent 58%,
+    color-mix(in srgb, var(--brass, #b8a880) 3%, transparent) 82%,
+    color-mix(in srgb, var(--brass, #b8a880) 10%, transparent) 100%
   );
 }
 .price-exact-base-row .stat-name {
-  color: #d6c79e;
+  color: var(--brass-bright, #d6c79e);
 }
 .price-exact-base-sep {
   margin: 4px 2px;
 }
 .stat-row-pseudo .stat-name {
-  color: #b0b8e8;
+  color: var(--poe-tier-pseudo, #b0b8e8);
 }
 .price-base-implicit-sep {
   margin: 5px 2px;
@@ -1092,7 +1115,7 @@
   padding: 0;
   border-radius: 4px;
   border: 1px solid var(--stroke);
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--well-bg);
   color: transparent;
 }
 
@@ -1168,7 +1191,7 @@
 
 .inline-ilvl-input:focus {
   outline: 1px solid var(--brass-line);
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--well-bg);
 }
 
 .property-grid .stat-row.is-off,
@@ -1274,11 +1297,11 @@
 .stat-range::-webkit-slider-runnable-track {
   height: 8px;
   border-radius: 3px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--slider-track, rgba(255, 255, 255, 0.12));
   background: linear-gradient(
     90deg,
     var(--brass) 0 var(--fill, 0%),
-    rgba(255, 255, 255, 0.14) var(--fill, 0%) 100%
+    var(--slider-track, rgba(255, 255, 255, 0.14)) var(--fill, 0%) 100%
   );
 }
 
@@ -1289,8 +1312,8 @@
   height: 18px;
   margin-top: -6px;
   border-radius: 2px;
-  background: #d7dbe2;
-  border: 1px solid rgba(0, 0, 0, 0.65);
+  background: var(--slider-thumb, #d7dbe2);
+  border: 1px solid var(--stroke-strong, rgba(0, 0, 0, 0.65));
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
 
@@ -1316,8 +1339,8 @@
   top: 7px;
   height: 8px;
   border-radius: 3px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--slider-track, rgba(255, 255, 255, 0.12));
+  background: var(--slider-track, rgba(255, 255, 255, 0.14));
 }
 
 .stat-dual-range {
@@ -1355,8 +1378,8 @@
   height: 18px;
   margin-top: 2px;
   border-radius: 2px;
-  background: #d7dbe2;
-  border: 1px solid rgba(0, 0, 0, 0.65);
+  background: var(--slider-thumb, #d7dbe2);
+  border: 1px solid var(--stroke-strong, rgba(0, 0, 0, 0.65));
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
 
@@ -1387,7 +1410,7 @@
   top: 9px;
   height: 3px;
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--slider-track, rgba(255, 255, 255, 0.18));
 }
 
 .roll-dual-fill {
@@ -1404,7 +1427,7 @@
   bottom: 3px;
   width: 2px;
   transform: translateX(-50%);
-  background: rgba(240, 235, 220, 0.9);
+  background: var(--slider-tick, rgba(240, 235, 220, 0.9));
   box-shadow: 0 0 3px rgba(0, 0, 0, 0.8);
   pointer-events: none;
   z-index: 3;
@@ -1419,10 +1442,22 @@
   padding: 0;
   transform: translateX(-50%);
   border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--stroke-strong, rgba(0, 0, 0, 0.55));
   background: var(--brass-bright);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
   cursor: grab;
+}
+
+/* Light themes: the slider thumbs are white and the tracks are dark-alpha, so
+   the heavy black thumb shadows from the dark palette are softened here. */
+.theme-light .stat-range::-webkit-slider-thumb,
+.theme-light .stat-dual-input::-webkit-slider-thumb,
+.theme-light .roll-dual-handle {
+  box-shadow: 0 1px 3px rgba(20, 20, 20, 0.28);
+}
+
+.theme-light .roll-dual-tick {
+  box-shadow: 0 0 2px rgba(20, 20, 20, 0.35);
 }
 
 .roll-dual-handle:active {
@@ -1507,7 +1542,7 @@
   padding: 7px 9px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--stroke);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--well-bg);
   color: var(--muted);
   line-height: 1.5;
   word-break: break-word;
@@ -1522,7 +1557,7 @@
   padding: 2px 4px;
   border-radius: 5px;
   border: 1px solid var(--stroke);
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--well-bg);
   color: var(--brass-bright);
   font-family: var(--mono);
   font-size: 12px;
@@ -1536,6 +1571,10 @@
   font-weight: 800;
   line-height: 1;
   text-shadow: 0 0 5px currentColor;
+}
+
+.theme-light .stat-perfect {
+  text-shadow: none;
 }
 
 .stat-number::-webkit-inner-spin-button {
@@ -1568,12 +1607,12 @@
 
 .stat-tier-warn {
   color: var(--warn, #e0a44c);
-  border-color: rgba(224, 164, 76, 0.4);
+  border-color: var(--warn-line, rgba(224, 164, 76, 0.4));
 }
 
 .stat-tier-choice {
-  color: #e5c07b;
-  border-color: rgba(229, 192, 123, 0.42);
+  color: var(--poe-tier-1, #e5c07b);
+  border-color: color-mix(in srgb, var(--poe-tier-1, #e5c07b) 42%, transparent);
 }
 
 .unique-choice-grid {
@@ -1590,72 +1629,72 @@
 }
 
 .stat-tier-eldritch {
-  color: #e28a6d;
-  border-color: rgba(226, 138, 109, 0.45);
+  color: var(--poe-fire, #e28a6d);
+  border-color: color-mix(in srgb, var(--poe-fire, #e28a6d) 45%, transparent);
 }
 
 .stat-tier-crafted {
-  color: #8db4ff;
-  border-color: rgba(141, 180, 255, 0.4);
+  color: var(--poe-tier-crafted, #8db4ff);
+  border-color: color-mix(in srgb, var(--poe-tier-crafted, #8db4ff) 40%, transparent);
 }
 
 .stat-tier-corrupted {
-  color: #d20000;
-  border-color: rgba(210, 0, 0, 0.5);
+  color: var(--poe-mod-corrupt, #d20000);
+  border-color: color-mix(in srgb, var(--poe-mod-corrupt, #d20000) 50%, transparent);
 }
 
 .stat-tier-fractured {
-  color: #c69a63;
-  border-color: rgba(198, 154, 99, 0.48);
+  color: var(--poe-mod-fractured, #c69a63);
+  border-color: color-mix(in srgb, var(--poe-mod-fractured, #c69a63) 48%, transparent);
 }
 
 .stat-tier-rune {
-  color: #b0d8e8;
-  border-color: rgba(176, 216, 232, 0.5);
+  color: var(--poe-tier-rune, #b0d8e8);
+  border-color: color-mix(in srgb, var(--poe-tier-rune, #b0d8e8) 50%, transparent);
 }
 
 .stat-tier-desecrated {
-  color: #86c98c;
-  border-color: rgba(134, 201, 140, 0.44);
+  color: var(--poe-mod-desecrated, #86c98c);
+  border-color: color-mix(in srgb, var(--poe-mod-desecrated, #86c98c) 44%, transparent);
 }
 
 .stat-tier-sanctified {
-  color: #c58be0;
-  border-color: rgba(197, 139, 224, 0.44);
+  color: var(--poe-mod-sanctified, #c58be0);
+  border-color: color-mix(in srgb, var(--poe-mod-sanctified, #c58be0) 44%, transparent);
 }
 
 .stat-tier-essence {
-  color: #d18aff;
-  border-color: rgba(209, 138, 255, 0.44);
+  color: var(--poe-chaos, #d18aff);
+  border-color: color-mix(in srgb, var(--poe-chaos, #d18aff) 44%, transparent);
 }
 
 .stat-row-corrupted .stat-name {
-  color: #b0d8e8;
+  color: var(--poe-mod-rune, #b0d8e8);
 }
 
 .stat-row-fractured .stat-name {
-  color: #a29162;
+  color: var(--poe-mod-fractured, #a29162);
 }
 
 .stat-row-implicit .stat-name,
 .stat-row-prefix .stat-name,
 .stat-row-suffix .stat-name,
 .stat-row-unique .stat-name {
-  color: #8080ff;
+  color: var(--poe-mod-explicit, #8080ff);
 }
 
 .stat-row-rune .stat-name,
 .stat-row-bonded .stat-name {
-  color: #b0d8e8;
+  color: var(--poe-mod-rune, #b0d8e8);
 }
 
 .stat-row-crafted .stat-name,
 .stat-row-enchant .stat-name {
-  color: #b4b4ff;
+  color: var(--poe-mod-crafted, #b4b4ff);
 }
 
 .stat-row-desecrated .stat-name {
-  color: #86c98c;
+  color: var(--poe-mod-desecrated, #86c98c);
 }
 
 /* Abyss/desecrated mods: green fade at both ends of the stat (GGG style). */
@@ -1663,65 +1702,65 @@
   border-radius: 3px;
   background: linear-gradient(
     90deg,
-    rgba(74, 132, 62, .46) 0%,
-    rgba(74, 132, 62, .22) 13%,
-    rgba(74, 132, 62, .04) 34%,
-    rgba(74, 132, 62, 0) 49%,
-    rgba(74, 132, 62, 0) 51%,
-    rgba(74, 132, 62, .04) 66%,
-    rgba(74, 132, 62, .22) 87%,
-    rgba(74, 132, 62, .46) 100%
+    color-mix(in srgb, var(--poe-mod-desecrated, #4a843e) 46%, transparent) 0%,
+    color-mix(in srgb, var(--poe-mod-desecrated, #4a843e) 22%, transparent) 13%,
+    color-mix(in srgb, var(--poe-mod-desecrated, #4a843e) 4%, transparent) 34%,
+    transparent 49%,
+    transparent 51%,
+    color-mix(in srgb, var(--poe-mod-desecrated, #4a843e) 4%, transparent) 66%,
+    color-mix(in srgb, var(--poe-mod-desecrated, #4a843e) 22%, transparent) 87%,
+    color-mix(in srgb, var(--poe-mod-desecrated, #4a843e) 46%, transparent) 100%
   );
 }
 
 .stat-row-sanctified .stat-name {
-  color: #e5c07b;
+  color: var(--poe-mod-sanctified, #e5c07b);
 }
 
-.stat-row-searing .stat-name { color: #e06a3a; }
-.stat-row-eater .stat-name { color: #5fd3c4; }
-.stat-row-shaper .stat-name { color: #7aa7ff; }
-.stat-row-elder .stat-name { color: #b18cff; }
-.stat-row-crusader .stat-name { color: #e0c26a; }
-.stat-row-redeemer .stat-name { color: #7fd9e8; }
-.stat-row-hunter .stat-name { color: #8fbf6a; }
-.stat-row-warlord .stat-name { color: #e05a5a; }
-.stat-row-synthesised .stat-name { color: #8ab4ff; }
-.stat-row-foulborn .stat-name { color: #c81080; }
-.stat-row-cluster .stat-name { color: #8888ff; }
-.stat-row-soulcore .stat-name { color: #b0d8e8; }
-.stat-row-augment .stat-name { color: #b0d8e8; }
-.stat-row-perfect .stat-name { color: #e5c07b; }
+.stat-row-searing .stat-name { color: var(--poe-mod-searing, #e06a3a); }
+.stat-row-eater .stat-name { color: var(--poe-mod-eater, #5fd3c4); }
+.stat-row-shaper .stat-name { color: var(--poe-mod-shaper, #7aa7ff); }
+.stat-row-elder .stat-name { color: var(--poe-mod-elder, #b18cff); }
+.stat-row-crusader .stat-name { color: var(--poe-mod-crusader, #e0c26a); }
+.stat-row-redeemer .stat-name { color: var(--poe-mod-redeemer, #7fd9e8); }
+.stat-row-hunter .stat-name { color: var(--poe-mod-hunter, #8fbf6a); }
+.stat-row-warlord .stat-name { color: var(--poe-mod-warlord, #e05a5a); }
+.stat-row-synthesised .stat-name { color: var(--poe-mod-synthesised, #8ab4ff); }
+.stat-row-foulborn .stat-name { color: var(--poe-mod-foulborn, #c81080); }
+.stat-row-cluster .stat-name { color: var(--poe-mod-explicit, #8888ff); }
+.stat-row-soulcore .stat-name { color: var(--poe-mod-rune, #b0d8e8); }
+.stat-row-augment .stat-name { color: var(--poe-mod-rune, #b0d8e8); }
+.stat-row-perfect .stat-name { color: var(--poe-mod-sanctified, #e5c07b); }
 
 .mod-tag-corrupted {
-  color: #d20000;
-  border-color: rgba(210, 0, 0, 0.5);
+  color: var(--poe-mod-corrupt, #d20000);
+  border-color: color-mix(in srgb, var(--poe-mod-corrupt, #d20000) 50%, transparent);
 }
 
 /* Must come after the base .mod-tag rule so the red is not overridden. */
 .mod-tag.mod-tag-corrupted {
   margin-right: 0;
   margin-left: 5px;
-  color: #d20000;
-  border-color: rgba(210, 0, 0, 0.5);
+  color: var(--poe-mod-corrupt, #d20000);
+  border-color: color-mix(in srgb, var(--poe-mod-corrupt, #d20000) 50%, transparent);
 }
 
 .stat-tier-enchant {
-  color: #8fd6c0;
-  border-color: rgba(143, 214, 192, 0.4);
+  color: var(--poe-tier-crafted, #8fd6c0);
+  border-color: color-mix(in srgb, var(--poe-tier-crafted, #8fd6c0) 40%, transparent);
 }
 
 .stat-tier-pseudo {
-  color: #b8b8b8;
-  border-color: rgba(184, 184, 184, 0.35);
+  color: var(--poe-tier-pseudo, #b8b8b8);
+  border-color: color-mix(in srgb, var(--poe-tier-pseudo, #b8b8b8) 35%, transparent);
   text-transform: uppercase;
 }
 
 .stat-tier-scourge,
 .stat-tier-veiled,
 .stat-tier-delve {
-  color: #c7a3e0;
-  border-color: rgba(199, 163, 224, 0.4);
+  color: var(--poe-mod-elder, #c7a3e0);
+  border-color: color-mix(in srgb, var(--poe-mod-elder, #c7a3e0) 40%, transparent);
 }
 
 .mod-tag {
@@ -1745,7 +1784,7 @@
 
 .listing-corrupted {
   margin-top: 7px;
-  color: #d20000;
+  color: var(--poe-mod-corrupt, #d20000);
   font-family: var(--font-display);
   font-size: 12px;
   letter-spacing: 0.12em;
@@ -1753,23 +1792,23 @@
 }
 
 .mod-tag-crafted {
-  color: #8db4ff;
-  border-color: rgba(141, 180, 255, 0.4);
+  color: var(--poe-tier-crafted, #8db4ff);
+  border-color: color-mix(in srgb, var(--poe-tier-crafted, #8db4ff) 40%, transparent);
 }
 
 .mod-tag-fractured {
   color: var(--warn, #e0a44c);
-  border-color: rgba(224, 164, 76, 0.4);
+  border-color: var(--warn-line, rgba(224, 164, 76, 0.4));
 }
 
 .mod-tag-enchant {
-  color: #8fd6c0;
-  border-color: rgba(143, 214, 192, 0.4);
+  color: var(--poe-tier-crafted, #8fd6c0);
+  border-color: color-mix(in srgb, var(--poe-tier-crafted, #8fd6c0) 40%, transparent);
 }
 
 .mod-tag-eldritch {
-  color: #e28a6d;
-  border-color: rgba(226, 138, 109, 0.45);
+  color: var(--poe-fire, #e28a6d);
+  border-color: color-mix(in srgb, var(--poe-fire, #e28a6d) 45%, transparent);
 }
 
 .listing-affixes {
@@ -1833,12 +1872,12 @@
   min-height: 32px;
   border: 1px solid var(--stroke);
   border-radius: 8px;
-  background: rgba(0, 0, 0, 0.16);
+  background: var(--well-bg);
   padding-left: 8px;
 }
 
 .library-row:hover {
-  border-color: rgba(178, 150, 104, 0.28);
+  border-color: var(--brass-line);
 }
 
 .library-row-name {
@@ -1878,12 +1917,12 @@
 
 .library-action:hover {
   color: var(--brass-bright);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hover-2);
 }
 
 .library-action.is-danger {
-  color: #d97070;
-  background: rgba(217, 112, 112, 0.1);
+  color: var(--danger);
+  background: var(--danger-soft);
 }
 
 .library-add {
@@ -1891,7 +1930,7 @@
   height: 26px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(178, 150, 104, 0.4);
+  border: 1px solid var(--brass-line);
   border-radius: 7px;
   background: var(--brass-soft);
   color: var(--brass-bright);
@@ -1911,7 +1950,7 @@
   display: grid;
   place-items: center;
   padding: 20px;
-  background: rgba(0, 0, 0, 0.58);
+  background: var(--overlay-backdrop);
 }
 
 .library-modal {
@@ -1923,7 +1962,7 @@
   border: 1px solid var(--stroke);
   border-radius: 12px;
   background: var(--surface-panel);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  box-shadow: var(--shadow-menu);
 }
 
 .library-modal .card-head {
@@ -1948,12 +1987,12 @@
   align-items: stretch;
   border: 1px solid var(--stroke);
   border-radius: 8px;
-  background: rgba(0, 0, 0, 0.16);
+  background: var(--well-bg);
   overflow: hidden;
 }
 
 .library-item.is-active {
-  border-color: rgba(178, 150, 104, 0.45);
+  border-color: var(--brass-line);
   background: var(--brass-soft);
 }
 
@@ -1995,7 +2034,7 @@
   flex: none;
   width: 28px;
   border: 0;
-  border-left: 1px solid rgba(255, 255, 255, 0.05);
+  border-left: 1px solid var(--stroke);
   background: transparent;
   color: var(--faint);
   cursor: pointer;
@@ -2003,7 +2042,7 @@
 
 .library-copy:hover {
   color: var(--brass-bright);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hover-2);
 }
 
 .library-editor {
@@ -2026,7 +2065,7 @@
   width: 100%;
   border: 1px solid var(--stroke);
   border-radius: 7px;
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--well-bg);
   color: var(--text);
   font: inherit;
   padding: 6px 8px;
@@ -2043,7 +2082,7 @@
 .library-name-input:focus,
 .library-body:focus {
   outline: none;
-  border-color: rgba(178, 150, 104, 0.55);
+  border-color: color-mix(in srgb, var(--brass) 55%, transparent);
 }
 
 .library-actions {
@@ -2097,7 +2136,7 @@
   padding: 0 8px;
   border: 1px solid var(--stroke);
   border-radius: 7px;
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--well-bg);
   color: var(--text);
   font: inherit;
   font-size: 12px;
@@ -2105,7 +2144,7 @@
 }
 
 .library-cat-select:focus {
-  border-color: rgba(178, 150, 104, 0.55);
+  border-color: color-mix(in srgb, var(--brass) 55%, transparent);
 }
 
 .regex-cat-modal {
@@ -2156,7 +2195,7 @@
 }
 
 .regex-cat-error {
-  color: #e08a80;
+  color: var(--danger);
   font-size: 12px;
   line-height: 1.35;
 }
@@ -2180,7 +2219,7 @@
 
 .stat-row-support {
   padding-left: 20px;
-  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  border-left: 1px solid var(--stroke);
   margin-left: 9px;
 }
 
@@ -2228,9 +2267,9 @@
 .manual-data-notice {
   margin: 0 0 12px;
   padding: 9px 11px;
-  border: 1px solid rgba(178, 150, 104, 0.28);
+  border: 1px solid var(--brass-line);
   border-radius: 8px;
-  background: rgba(178, 150, 104, 0.06);
+  background: var(--brass-soft);
   color: var(--muted);
   font-size: 12px;
   line-height: 1.45;
@@ -2247,7 +2286,7 @@
 .manual-item-head {
   border: 1px solid var(--stroke);
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--hover-1);
   padding: 12px;
 }
 
@@ -2277,7 +2316,7 @@
   flex: none;
   width: 13px;
   height: 13px;
-  border: 2px solid rgba(176, 148, 96, 0.28);
+  border: 2px solid var(--brass-line);
   border-top-color: var(--brass-bright);
   border-radius: 50%;
   animation: manual-spin 0.7s linear infinite;
@@ -2288,7 +2327,7 @@
 }
 
 .manual-search-card.is-searching .manual-input {
-  border-color: rgba(176, 148, 96, 0.55);
+  border-color: color-mix(in srgb, var(--brass) 55%, transparent);
 }
 
 @keyframes manual-spin {
@@ -2318,7 +2357,7 @@
   padding: 7px 8px;
   border: 1px solid transparent;
   border-radius: 5px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--hover-1);
   color: var(--text);
   font: inherit;
   font-size: 12.5px;
@@ -2328,7 +2367,7 @@
 
 .manual-result:hover {
   border-color: var(--brass);
-  background: rgba(176, 148, 96, 0.08);
+  background: var(--brass-soft);
 }
 
 .manual-result strong {
@@ -2336,7 +2375,7 @@
 }
 
 .manual-result-unique strong {
-  color: #af6025;
+  color: var(--poe-rarity-unique, #af6025);
 }
 
 .manual-result span {
@@ -2429,7 +2468,7 @@
 }
 
 .manual-mod-kind.corrupted {
-  color: #c08adf;
+  color: var(--poe-mod-rune, #c08adf);
 }
 
 .manual-mod-input {
@@ -2452,8 +2491,8 @@
 }
 
 .manual-remove:hover {
-  background: rgba(220, 100, 100, 0.15);
-  color: #e08a8a;
+  background: var(--danger-soft);
+  color: var(--danger);
 }
 
 .manual-add-corrupt {
@@ -2474,7 +2513,7 @@
   padding: 9px;
   border: 1px solid var(--stroke);
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hover-1);
 }
 
 .manual-hint {
@@ -2498,7 +2537,7 @@
 
 .manual-error {
   margin: 10px 0 0;
-  color: #e08a8a;
+  color: var(--danger);
   font-size: 12px;
 }
 
@@ -2529,7 +2568,7 @@
   padding: 3px;
   border: 1px solid var(--stroke);
   border-radius: 6px;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--well-bg);
 }
 
 .manual-tab {
@@ -2545,7 +2584,7 @@
 }
 
 .manual-tab.is-active {
-  background: rgba(176, 148, 96, 0.12);
+  background: var(--brass-soft);
   color: var(--brass-bright);
 }
 
@@ -2582,7 +2621,7 @@
 }
 
 .manual-options:hover {
-  background: rgba(176, 148, 96, 0.12);
+  background: var(--brass-soft);
   color: var(--brass-bright);
 }
 
@@ -2594,7 +2633,7 @@
   padding: 4px;
   border: 1px solid var(--stroke);
   border-radius: 5px;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--well-bg);
 }
 
 .manual-alternative {
@@ -2611,7 +2650,7 @@
 
 .manual-alternative:hover,
 .manual-alternative.is-current {
-  background: rgba(176, 148, 96, 0.1);
+  background: var(--brass-soft);
   color: var(--brass-bright);
 }
 
@@ -2716,6 +2755,10 @@
   cursor: pointer;
 }
 
+.theme-light .mini-icon-btn {
+  filter: drop-shadow(0 1px 0 rgba(20, 20, 20, 0.18));
+}
+
 .mini-action-svg {
   width: 18px;
   height: 18px;
@@ -2755,7 +2798,7 @@
   padding: 9px;
   border: 1px solid var(--stroke);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--hover-1);
 }
 
 .mini-dialog h3 {
@@ -2795,7 +2838,7 @@
   padding: 4px 6px;
   border: 1px solid var(--stroke);
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--hover-1);
 }
 
 .mini-category-name {
@@ -2874,7 +2917,7 @@
   padding: 5px 7px;
   border: 1px solid var(--stroke);
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--hover-1);
   font-size: 12px;
 }
 
@@ -2906,7 +2949,7 @@
   padding: 7px;
   border: 1px solid var(--stroke);
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--hover-1);
 }
 
 .mini-summary span {
@@ -2929,7 +2972,7 @@
   padding: 7px 8px;
   border: 1px solid var(--stroke);
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--hover-1);
   color: var(--text);
   font: inherit;
   text-align: left;
@@ -2938,7 +2981,7 @@
 
 .mini-run-row:hover {
   border-color: var(--stroke-strong);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hover-2);
 }
 
 .mini-run-name {
@@ -2974,7 +3017,7 @@
   padding: 9px;
   border: 1px solid var(--stroke);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--hover-1);
 }
 
 .mini-timer-head {
@@ -3020,8 +3063,8 @@
 }
 
 .mini-timer-remove:hover {
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffb3a6;
+  background: var(--hover-2);
+  color: var(--danger);
 }
 
 .mini-timer-remove .mini-action-svg {
@@ -3051,7 +3094,7 @@
   padding: 0 8px;
   border: 1px solid var(--stroke);
   border-radius: 5px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--hover-1);
   color: var(--muted);
   font: 600 12px/1 var(--font);
   cursor: pointer;
@@ -3173,17 +3216,17 @@
 .market-list-head span:nth-child(2), .market-list-head span:nth-child(3) { text-align: right; }
 .market-list {
   display: flex; flex-direction: column; overflow-y: auto; min-height: 0;
-  border: 1px solid var(--stroke); border-radius: 8px; background: rgba(0,0,0,.16);
+  border: 1px solid var(--stroke); border-radius: 8px; background: var(--well-bg);
 }
-.market-row { padding: 7px 8px; border-bottom: 1px solid rgba(255,255,255,.045); }
+.market-row { padding: 7px 8px; border-bottom: 1px solid var(--stroke); }
 .market-row:last-child { border-bottom: 0; }
-.market-row:hover { background: rgba(255,255,255,.025); }
+.market-row:hover { background: var(--hover-2); }
 .market-pair { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .market-pair-icons { display: flex; align-items: center; gap: 2px; flex: none; }
 .market-pair-icons img { width: 22px; height: 22px; object-fit: contain; }
 .market-icon-fallback {
   display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
-  background: rgba(255,255,255,.06); color: var(--faint); font: 12px var(--mono);
+  background: var(--hover-2); color: var(--faint); font: 12px var(--mono);
 }
 .market-pair-arrow { color: var(--faint); font-size: 12px; }
 .market-pair-copy { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
@@ -3192,12 +3235,12 @@
 .market-trend { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
 .market-spark { width: 78px; height: 20px; overflow: visible; }
 .market-spark path { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
-.market-spark.is-up path { stroke: #84c98d; }
-.market-spark.is-down path { stroke: #d38686; }
+.market-spark.is-up path { stroke: var(--good); }
+.market-spark.is-down path { stroke: var(--danger); }
 .market-no-trend { color: var(--faint); font-size: 12px; }
 .market-change { font: 12px var(--mono); }
-.market-change.is-up { color: #84c98d; }
-.market-change.is-down { color: #d38686; }
+.market-change.is-up { color: var(--good); }
+.market-change.is-down { color: var(--danger); }
 .market-change.is-flat { color: var(--faint); }
 .market-volume { color: var(--muted); font: 12px var(--mono); text-align: right; }
 .market-empty { padding: 14px; color: var(--muted); font-size: 12px; }
@@ -3211,14 +3254,14 @@
 .market-menu-card {
   display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px;
   border: 1px solid var(--stroke); border-radius: 8px;
-  background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.015));
+  background: linear-gradient(180deg, var(--hover-1), transparent);
   color: var(--text); text-align: left; cursor: pointer;
 }
-.market-menu-card:hover { border-color: var(--brass-line); background: linear-gradient(180deg, rgba(176,148,96,.08), rgba(176,148,96,.025)); }
+.market-menu-card:hover { border-color: var(--brass-line); background: linear-gradient(180deg, var(--brass-soft), transparent); }
 .market-menu-icon {
   display: grid; place-items: center; width: 42px; height: 42px; flex: none;
   border: 1px solid var(--stroke-strong); border-radius: 8px;
-  background: rgba(0,0,0,.25); color: var(--brass-bright);
+  background: var(--well-bg); color: var(--brass-bright);
 }
 .market-menu-icon .icon { width: 21px; height: 21px; }
 .market-menu-copy { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
@@ -3235,22 +3278,22 @@
 .services-menu-head p { margin: 0; font-size: 12.5px; line-height: 1.45; }
 .services-menu-live-note {
   margin: 0; padding: 7px 9px; border: 1px solid var(--stroke); border-radius: 8px;
-  background: rgba(0, 0, 0, .2); color: var(--muted); font-size: 12px; line-height: 1.45;
+  background: var(--well-bg); color: var(--muted); font-size: 12px; line-height: 1.45;
 }
-.services-menu-live-note.is-warn { border-color: rgba(216, 178, 106, .32); background: rgba(216, 178, 106, .07); color: #e4c98f; }
+.services-menu-live-note.is-warn { border-color: var(--warn-line); background: var(--warn-soft); color: var(--warn); }
 .services-open-card {
   display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px;
   border: 1px solid var(--brass-line); border-radius: 10px;
   background:
-    radial-gradient(120% 140% at 0% 0%, rgba(183,154,104,.14), transparent 58%),
-    linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+    radial-gradient(120% 140% at 0% 0%, var(--brass-soft), transparent 58%),
+    linear-gradient(180deg, var(--hover-1), transparent);
   color: var(--text); text-align: left; cursor: pointer;
 }
-.services-open-card:hover { border-color: var(--brass-bright); background: linear-gradient(180deg, rgba(183,154,104,.13), rgba(183,154,104,.035)); }
+.services-open-card:hover { border-color: var(--brass-bright); background: linear-gradient(180deg, var(--brass-soft), transparent); }
 .services-open-icon {
   display: grid; place-items: center; width: 44px; height: 44px; flex: none;
   border: 1px solid var(--brass-line); border-radius: 10px;
-  background: rgba(0,0,0,.28); color: var(--brass-bright);
+  background: var(--well-bg); color: var(--brass-bright);
 }
 .services-open-icon .icon { width: 22px; height: 22px; }
 .services-open-copy { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
@@ -3261,17 +3304,17 @@
 .services-menu-card {
   display: flex; align-items: center; gap: 8px; min-height: 64px; padding: 9px 8px;
   border: 1px solid var(--stroke); border-radius: 8px;
-  background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.012));
+  background: linear-gradient(180deg, var(--hover-1), transparent);
   color: var(--text); text-align: left; cursor: pointer; min-width: 0;
 }
-.services-menu-card:hover { border-color: var(--brass-line); background: linear-gradient(180deg, rgba(183,154,104,.08), rgba(183,154,104,.025)); }
+.services-menu-card:hover { border-color: var(--brass-line); background: linear-gradient(180deg, var(--brass-soft), transparent); }
 .services-menu-card-wide { grid-column: 1 / -1; }
 .services-menu-card-icon {
   display: grid; place-items: center; width: 30px; height: 30px; flex: none;
   border: 1px solid var(--stroke-strong); border-radius: 7px;
-  background: rgba(0,0,0,.24); color: var(--brass-bright);
+  background: var(--well-bg); color: var(--brass-bright);
 }
-.services-menu-card-icon.is-live { color: #8edca0; border-color: rgba(118,201,138,.35); background: rgba(118,201,138,.08); }
+.services-menu-card-icon.is-live { color: var(--good); border-color: var(--good-line); background: var(--good-soft); }
 .services-menu-card-icon .icon { width: 16px; height: 16px; }
 .services-menu-card-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
 .services-menu-card-copy strong { font: 600 13.5px var(--font-display); }
@@ -3281,12 +3324,12 @@
 .services-cat-pills { display: flex; flex-wrap: wrap; gap: 5px; }
 .services-cat-pills button {
   padding: 6px 10px; border: 1px solid var(--stroke); border-radius: 999px;
-  background: rgba(255,255,255,.02); color: var(--muted); font-size: 12px; cursor: pointer;
+  background: var(--hover-1); color: var(--muted); font-size: 12px; cursor: pointer;
 }
 .services-cat-pills button:hover { border-color: var(--brass-line); color: var(--brass-bright); background: var(--brass-soft); }
 .services-menu-note {
   padding: 8px 10px; border: 1px solid var(--stroke); border-radius: 8px;
-  background: rgba(0,0,0,.18); color: var(--faint); font-size: 12px; line-height: 1.45;
+  background: var(--well-bg); color: var(--faint); font-size: 12px; line-height: 1.45;
 }
 .services-menu-note strong { color: var(--muted); font-weight: 600; }
 .services-menu-help {
@@ -3314,7 +3357,7 @@
 .regex-builder-categories { display: flex; flex-wrap: wrap; gap: 4px; }
 .regex-builder-cat {
   padding: 5px 8px; border: 1px solid var(--stroke); border-radius: 5px;
-  background: rgba(255,255,255,.02); color: var(--faint);
+  background: var(--hover-1); color: var(--faint);
   font: 12px var(--font); cursor: pointer;
 }
 .regex-builder-cat:hover { color: var(--text); border-color: var(--stroke-strong); }
@@ -3333,8 +3376,8 @@
   display: grid; grid-template-columns: minmax(0,1fr) 50px 50px; gap: 5px; align-items: center;
   padding: 4px 5px; border: 1px solid transparent; border-radius: 5px;
 }
-.regex-builder-stat:hover { border-color: var(--stroke); background: rgba(255,255,255,.025); }
-.regex-builder-stat.is-on { border-color: var(--brass-line); background: rgba(176,148,96,.055); }
+.regex-builder-stat:hover { border-color: var(--stroke); background: var(--hover-1); }
+.regex-builder-stat.is-on { border-color: var(--brass-line); background: var(--brass-soft); }
 .regex-builder-stat .regex-builder-check span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
 .regex-builder-value {
   width: 100%; height: 25px; padding: 0 5px; border: 1px solid var(--stroke); border-radius: 4px;
@@ -3352,9 +3395,9 @@
   display: flex; align-items: flex-start; gap: 6px; min-height: 42px; padding: 7px 8px;
   border: 1px solid var(--stroke); border-radius: 5px; background: var(--surface-well);
 }
-.regex-builder-code { flex: 1; color: #c9d3dc; font: 12px/1.45 var(--mono); word-break: break-all; white-space: pre-wrap; }
+.regex-builder-code { flex: 1; color: var(--text); font: 12px/1.45 var(--mono); word-break: break-all; white-space: pre-wrap; }
 .regex-builder-length { color: var(--faint); font: 12px var(--mono); flex: none; }
-.regex-builder-length.is-over { color: #d38686; }
+.regex-builder-length.is-over { color: var(--danger); }
 .regex-builder-actions { display: flex; align-items: center; gap: 5px; }
 .regex-builder-name { flex: 1; }
 .regex-builder-actions .btn { flex: none; }
@@ -3364,7 +3407,7 @@
 .custom-hotkey-row {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 8px 9px; border: 1px solid var(--stroke); border-radius: 7px;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hover-1);
 }
 .custom-hotkey-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .custom-hotkey-copy strong { font-size: 12px; font-weight: 600; color: var(--text); }
@@ -3398,15 +3441,15 @@
   letter-spacing: .02em;
   vertical-align: 1px;
 }
-.tier-level-1 { --tier-color: #e8c46a; }
-.tier-level-2 { --tier-color: #d9a65c; }
-.tier-level-3 { --tier-color: #c9b47a; }
-.tier-level-4 { --tier-color: #9fc98d; }
-.tier-level-5 { --tier-color: #7fc9c0; }
-.tier-level-6 { --tier-color: #7fa9d8; }
-.tier-level-7 { --tier-color: #b38ad6; }
-.tier-level-8 { --tier-color: #a0a0a0; }
-.tier-level-9 { --tier-color: #8a8a8a; }
+.tier-level-1 { --tier-color: var(--poe-tier-1, #e8c46a); }
+.tier-level-2 { --tier-color: var(--poe-tier-2, #d9a65c); }
+.tier-level-3 { --tier-color: var(--poe-tier-3, #c9b47a); }
+.tier-level-4 { --tier-color: var(--poe-tier-4, #9fc98d); }
+.tier-level-5 { --tier-color: var(--poe-tier-5, #7fc9c0); }
+.tier-level-6 { --tier-color: var(--poe-tier-6, #7fa9d8); }
+.tier-level-7 { --tier-color: var(--poe-tier-7, #b38ad6); }
+.tier-level-8 { --tier-color: var(--poe-tier-8, #a0a0a0); }
+.tier-level-9 { --tier-color: var(--poe-tier-9, #8a8a8a); }
 .stat-label { display: flex; align-items: flex-start; }
 .stat-label .stat-name { flex: 1 1 auto; }
 
@@ -3442,18 +3485,18 @@
   letter-spacing: .01em;
   vertical-align: baseline;
 }
-.tier-prefix { --tier-color: #d98b8b; }
-.tier-suffix { --tier-color: #7fa9d8; }
-.tier-implicit { --tier-color: #a0a0a8; }
-.tier-rune { --tier-color: #b0d8e8; }
-.tier-bonded { --tier-color: #b0d8e8; }
-.tier-pseudo { --tier-color: #b0b8e8; }
-.tier-desecrated { --tier-color: #86c98c; }
-.tier-fractured { --tier-color: #bfa76a; }
-.tier-crafted { --tier-color: #b4b4ff; }
-.tier-enchant { --tier-color: #b4b4ff; }
-.tier-corrupted { --tier-color: #d98b8b; }
-.tier-explicit { --tier-color: #b8b2a6; }
+.tier-prefix { --tier-color: var(--poe-tier-prefix, #d98b8b); }
+.tier-suffix { --tier-color: var(--poe-tier-suffix, #7fa9d8); }
+.tier-implicit { --tier-color: var(--poe-tier-implicit, #a0a0a8); }
+.tier-rune { --tier-color: var(--poe-tier-rune, #b0d8e8); }
+.tier-bonded { --tier-color: var(--poe-tier-rune, #b0d8e8); }
+.tier-pseudo { --tier-color: var(--poe-tier-pseudo, #b0b8e8); }
+.tier-desecrated { --tier-color: var(--poe-mod-desecrated, #86c98c); }
+.tier-fractured { --tier-color: var(--poe-mod-fractured, #bfa76a); }
+.tier-crafted { --tier-color: var(--poe-tier-crafted, #b4b4ff); }
+.tier-enchant { --tier-color: var(--poe-tier-crafted, #b4b4ff); }
+.tier-corrupted { --tier-color: var(--poe-tier-corrupted, #d98b8b); }
+.tier-explicit { --tier-color: var(--poe-tier-explicit, #b8b2a6); }
 
 /* Final readability pass for price stats */
 .stat-tier-badge {
@@ -3644,7 +3687,7 @@
 }
 
 /* Corrupted implicit group is separated and explicitly labelled. */
-.corrupted-section-label { color: #b0d8e8; }
+.corrupted-section-label { color: var(--poe-mod-rune, #b0d8e8); }
 
 /* Companion — collapsible campaign guide below Helper/Stopwatch */
 .companion-guide-card {
@@ -3666,7 +3709,7 @@
   cursor: pointer;
 }
 .companion-guide-bar:hover {
-  background: rgba(255, 255, 255, 0.035);
+  background: var(--hover-1);
 }
 .companion-guide-bar-main {
   display: flex;

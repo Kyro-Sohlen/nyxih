@@ -158,7 +158,7 @@ test('community links: SLIM rail has Discord + official Ko-fi cup buttons below 
     'width: 20px;',
     'height: 1px;',
     'margin: 4px 0;',
-    'background: var(--stroke-strong);',
+    'background: var(--rail-border);',
     '.rail-social-btn .icon {',
     'width: 22px;',
     'height: 22px;',
@@ -175,7 +175,7 @@ test('community links: SLIM rail has Discord + official Ko-fi cup buttons below 
     'font-size: 18px;',
     '.topbar .window-close-inline:hover {',
     'border-color: var(--stroke-strong);',
-    'background: rgba(255, 255, 255, 0.075);',
+    'background: var(--hover-2);',
     'color: var(--text);',
     '@media (max-height: 560px)'
   ]) {
