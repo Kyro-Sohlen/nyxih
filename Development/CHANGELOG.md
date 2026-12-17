@@ -136,6 +136,26 @@
 - Smoke now captures and verifies both leveling-tip cards (`guide-tips-poe2`
   and `guide-tips-poe1`) in addition to the existing companion/feed captures;
   media copied to `Documentation/media/guide-tips-poe{2,1}.png`.
+- **Installed verification (2026-12-17 12:39 CET):** `Nyxih-0.108.8-setup.exe`
+  installed silently over 0.108.7 (exit 0). Installed version 0.108.8; the
+  packaged `src`/data files and the PoE2 DB SHA-256
+  `50b63d9eb3d9a1b36a0689e34e3bf7be9690c02e49c651443d718a4e23bf6f44` match the
+  source build. **Installed smoke** passed (`exit 0`, `SMOKE_OK`): 67 captures,
+  0 renderer errors, 0 hotkey failures, profile/mini restored, and both
+  `guideTipsPoe2Ok`/`guideTipsPoe1Ok` true. User state (settings, mini,
+  rate-limit, campaign progress, tokens) restored from the pre-smoke backup;
+  the real `Documents\Nyxih\Regex` folder was byte-identical before/after
+  (2 files). The installed app was relaunched and confirmed running.
+  Report copy: `.smoke/installed-report-01088.json`.
+- **Release:** CI run
+  [50044290997](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50044290997)
+  passed (`windows` in 5m9s: validate, overlay audit, portable + installer
+  build, updater metadata, attach). Assets:
+  `Nyxih-0.108.8-setup.exe` (145,458,448 bytes; SHA-512 matches `latest.yml`),
+  `Nyxih-0.108.8-portable.exe` (129,821,791 bytes; MZ), setup blockmap and
+  `latest.yml` (version 0.108.8). Release URL:
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.108.8>; custom release
+  notes published with both leveling-tips screenshots (media URLs 200).
 
 ## 0.108.7 - 2026-12-17 — Budget warning fix, trap base scope, icon refresh
 
