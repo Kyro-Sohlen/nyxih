@@ -59,7 +59,16 @@
   errors, first **202 ms** / reopen **56 ms**, **stderr empty**.
 - User state restored; `Documents\Nyxih\Regex` byte-identical (2 files);
   installed 0.110.6 relaunched.
-- **Release:** pending.
+- **Release:** CI run
+  [50120074387](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50120074387)
+  passed (tag `v0.110.6`, commit `0b394f98`). Release URL:
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.110.6. Assets:
+  `Nyxih-0.110.6-setup.exe` (145,463,521 bytes; SHA-512
+  `LgE39UcM/zl4QErYOmpDxnSb/8EQVxFKESjeoWV2BgG4ZmJPovyub31HAZs43tk6etc8/9YMhzwS58kcTZD/2w==`
+  matches `latest.yml`), `Nyxih-0.110.6-portable.exe` (129,834,491 bytes; MZ),
+  `Nyxih-0.110.6-setup.exe.blockmap` (152,074 bytes) and `latest.yml`
+  (version 0.110.6). Custom release notes published; latest-download and docs
+  URLs returned 200.
 
 ### Files changed
 
