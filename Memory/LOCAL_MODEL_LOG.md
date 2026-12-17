@@ -22,6 +22,14 @@
 
 ---
 
+## 2026-12-18 — PoE2 GGG character fetch confirmed live by user; docs updated
+- **Task / why:** user reported that the PoE2 character fetch works live for them (after release-time local PoE2 session had been expired). Record the confirmation and close the open verification item in the handoff/handbook.
+- **Changed:** `Memory/HANDOFF.md` (evidence + removed open verification item; remaining items renumbered), `docs/QWEN-OPERATIONS-HANDBOOK.md` §9 (both realms confirmed; remaining items), `AGENTS.md` follow-ups, `Development/CHANGELOG.md` 1.0.2 verification note, this log. No code/behaviour change.
+- **Verified:** full tests 534/534; overlay audit 126/126; `git diff --check` clean. Docs-only change; user confirmation itself is the evidence for the PoE2 live fetch (the release-time evidence and remaining strict PoE1 live check are recorded in CHANGELOG/HANDOFF).
+- **Commit / push:** docs commit on `main` (hash in `git log -1`); pushed to origin/main.
+- **Open / next:** `http.js` User-Agent still `Nyxih/1.0.0`; old docs banners; no live-fetch verification gap. Next session: read remaining items in `Memory/HANDOFF.md`.
+- **Notes:** user's confirmation resolves the last open verification item from 1.0.2.
+
 ## 2026-12-18 — docs: Bionic/Qwen operations handbook + current handoff
 - **Task / why:** user's credit ran out for the month; local Qwen (Bionic) will handle small fixes/additions until next month. Needed complete, accurate operational docs so it can test, edit, release and document without mistakes, and so I can resume next month.
 - **Changed:** added `docs/QWEN-OPERATIONS-HANDBOOK.md`; rewrote root `AGENTS.md` (current rules, accurate Client.txt/game-input invariants, Bionic notes, map, verification, release/Cloudflare pointers); rewrote `Memory/HANDOFF.md` current; added this log; added historical banners to stale `Memory/*`, `Development/TASKS.md`, `Documentation/ARCHITECTURE.md`, `Documentation/UPDATES.md`, `Documentation/DATA-SCHEMA.md`; added handbook links to README; fixed `version.json` notes wording and `docs/SERVICES-ARCHITECTURE.md` identity/privacy wording; updated `PRIVACY.md` for GGG account character loading; updated older Services UI text/test counts. (No code/behaviour changes, no new release.)

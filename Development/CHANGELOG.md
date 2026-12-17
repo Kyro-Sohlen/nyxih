@@ -103,6 +103,11 @@
   (Elementalist, 75); PoE2 session expired → `loginRequired: true` with no
   missing-session exception (so the modal shows its login button). Live
   Client.txt reader still returns Kyro_SP (Assassin, 39) while PoE2 is running.
+- **Post-release confirmation (2026-12-18):** the user confirmed the live PoE2
+  GGG character fetch works too (PoE1 was live-verified at release; PoE2 had
+  only been verified through fixtures/login-required at release time because the
+  local pathofexile2.com session was expired). Both realms are now confirmed
+  working.
 - **Source smoke:** `SMOKE_OK`, **85 captures**, 0 renderer errors,
   `SMOKE_PRICE_OPEN` first **218 ms** / reopen **56 ms**, `servicesLinkOk:
   true`; identity missing/link/update screenshots refreshed.

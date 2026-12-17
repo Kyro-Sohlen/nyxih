@@ -34,19 +34,18 @@ This release line includes everything from 1.0.1 plus the new Services identity 
 - **Data validation:** `npm run validate:data` → `2 file(s) valid, 31 warning(s)` (duplicate-zone warnings are expected; exit 0).
 - **Source smoke:** `SMOKE_OK`, **85 captures**, 0 renderer errors, `SMOKE_PRICE_OPEN` 218 ms / 56 ms, `servicesLinkOk: true`, `searchCardOk` + `searchCardLightOk` true, 0 hotkey failures at 1.0.2 verification.
 - **Installed 1.0.2 smoke:** `SMOKE_OK`, **stderr 0 bytes**, Price first 261 ms / reopen 65 ms.
-- **Live GGG check:** PoE1 login returned account characters from GGG (2 characters, classes/levels, newest marked latest); PoE2 session was expired → `loginRequired` (correct UI path). **PoE2 character fetch is not yet live-verified end-to-end.**
+- **Live GGG check:** PoE1 login returned account characters from GGG (2 characters, classes/levels, newest marked latest); PoE2 session was expired at release time → `loginRequired` (correct UI path). **Post-release confirmation (2026-12-18): the user confirmed the PoE2 character fetch works live too.** Both realms are now confirmed working; no live-fetch verification is outstanding.
 - **CI:** run `50174215868` passed for tag `v1.0.2`; release assets verified: setup 145,503,630 bytes / SHA-512 matches `latest.yml`; portable 129,863,231 bytes MZ; blockmap 152,164 bytes; latest.yml 339 bytes; URLs 200.
 - **User state:** restored after tests; `Documents\Nyxih\Regex` byte-identical (2 files); installed 1.0.2 relaunched.
 - Details/records: `Development/CHANGELOG.md` 1.0.2, `docs/QWEN-OPERATIONS-HANDBOOK.md` §9, `Memory/LOCAL_MODEL_LOG.md`.
 
 ## Open items / things to verify next session
 
-1. **Verify PoE2 GGG character fetch live** after logging in to `pathofexile2.com` in the trade login: open Link identity; confirm `GET https://pathofexile2.com/internal-api/my-account/characters?realm=poe2&meta=latestCharacterId` returns `{data:[{id,name,level,class|className,league}], meta:{latestCharacterId}}` and the Character dropdown works; if the response shape changed, adapt `src/main/trade/account-characters.js` + tests (keep 401/403 → loginRequired fallback). PoE1 is already live-verified.
-2. **Small stale metadata (safe follow-up):** `src/main/trade/http.js` User-Agent still says `Nyxih/1.0.0` while the app is 1.0.2; consider bumping it to the app version on the next release (don't break tests/licensing). `version.json` `notes` was refreshed for 1.0.2 during the 2026-12-18 docs pass (version/downloads unchanged).
-3. **Older docs remain partly historical** (`Memory/KNOWN_ISSUES.md`, `Memory/PROJECT_MEMORY.md`, `Memory/SESSION_LOG.md`, `Development/TASKS.md`, `Documentation/ARCHITECTURE.md`, `Documentation/UPDATES.md`). They have banners pointing here; do not "correct" the current app to match them.
-4. `release-notes-0.80.74.md` at repo root is an old leftover — ignore it. 1.0.1/1.0.2 release notes live on GitHub + CHANGELOG; `docs/1.0.0.md` is historical and the only packaged release doc.
-5. Old price-result fixtures may still contain `listingLimit:10`/`canLoadMore:true`; Price Check no longer uses Load more and tests don't depend on those fields. Don't edit fixtures blindly.
-6. Cloudflare backend resource IDs/rollback targets live only in private `C:\AI\Projects\nyxih-services\docs\SERVICES-DEPLOYMENT.md`; do not copy them into the public repo. No backend deploy is pending.
+1. **Small stale metadata (safe follow-up):** `src/main/trade/http.js` User-Agent still says `Nyxih/1.0.0` while the app is 1.0.2; consider bumping it to the app version on the next release (don't break tests/licensing). `version.json` `notes` was refreshed for 1.0.2 during the 2026-12-18 docs pass (version/downloads unchanged).
+2. **Older docs remain partly historical** (`Memory/KNOWN_ISSUES.md`, `Memory/PROJECT_MEMORY.md`, `Memory/SESSION_LOG.md`, `Development/TASKS.md`, `Documentation/ARCHITECTURE.md`, `Documentation/UPDATES.md`). They have banners pointing here; do not "correct" the current app to match them.
+3. `release-notes-0.80.74.md` at repo root is an old leftover — ignore it. 1.0.1/1.0.2 release notes live on GitHub + CHANGELOG; `docs/1.0.0.md` is historical and the only packaged release doc.
+4. Old price-result fixtures may still contain `listingLimit:10`/`canLoadMore:true`; Price Check no longer uses Load more and tests don't depend on those fields. Don't edit fixtures blindly.
+5. Cloudflare backend resource IDs/rollback targets live only in private `C:\AI\Projects\nyxih-services\docs\SERVICES-DEPLOYMENT.md`; do not copy them into the public repo. No backend deploy is pending.
 
 ## Next session — safe start
 

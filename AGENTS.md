@@ -76,4 +76,4 @@ git diff --check
 
 Read **`Memory/HANDOFF.md`** (current snapshot, release links, verification evidence, open items) and **`Memory/LOCAL_MODEL_LOG.md`** (what happened since). Then `docs/QWEN-OPERATIONS-HANDBOOK.md`, `Development/CHANGELOG.md` (top entries), and the docs for the area you are changing.
 
-Known current follow-ups (details in handbook): live PoE2 GGG character-list fetch was not end-to-end verified because the local PoE2 web session was expired (PoE1 path verified live; UI shows login button when missing); `src/main/trade/http.js` User-Agent still says `Nyxih/1.0.0`; a few old docs are historical (banners point to the handbook). Do not guess at gameplay/data facts — check the authoritative docs and tests.
+Known current follow-ups (details in handbook): both GGG character-list realms are confirmed working (PoE1 live-verified, PoE2 confirmed live by the user on 2026-12-18); `src/main/trade/http.js` User-Agent still says `Nyxih/1.0.0`; a few old docs are historical (banners point to the handbook). Do not guess at gameplay/data facts — check the authoritative docs and tests.
