@@ -243,3 +243,67 @@ smoke also verifies 85 captures, the full theme/Appearance flow, Search,
 Services, Price and the prior lens checks. Unit coverage adds two contracts in
 `test/price-latency.test.mjs` pinning event-driven readiness, one loading draw,
 immediate result fit, pre-warm and ownership-before-copy.
+
+## Immediate item + stats follow-up (0.110.5)
+
+**Correction to 0.110.4 measurement:** the `164 → 56 ms` number measured the
+popup appearing with a **mocked result** in smoke, not the real loaded
+stats/prices. The user was right that the real check still took 3–4 s to show
+prices.
+
+Real 0.110.4 logs showed why:
+
+| Press (local, 2026-12-17) | Copy | GGG search | GGG fetch | Prices visible |
+| --- | --- | --- | --- | --- |
+| 18:18:28 | 175 ms | 1.85 s | 1.83 s | ~4.1 s |
+| 18:18:42 | 696 ms | 2.00 s | 1.92 s | ~4.8 s |
+| 18:17:33 (Search click) | — | 1.45 s queue + 1.6 s | cached | ~3.2 s |
+
+Direct probes from this machine (simple query, fresh connection): search
+1.2–1.4 s, fetch 0.9–1.2 s. The two GGG round trips are inherent to the trade
+API; APT uses the same search + fetch. Measured app-side problems:
+
+- Renderer `waitForBudget` waited for search/fetch cooldown **before starting
+  local parsing**, so preview could be held behind the budget.
+- Background chaos-rate exchange calls (each ~1.7 s) shared one global request
+  chain with search/fetch; a Search click queued 1.45 s behind them.
+- The parsed preview rendered an empty listings card ("No priced listings came
+  back") while the fetch was still running.
+
+0.110.5 changes:
+
+1. `client.js` emits an **item-only preview** right after parse (`itemOnly`,
+   `fetching`), before trade-stat mapping; live probe: 8 ms. The full filter
+   preview arrived at 61 ms.
+2. `price-window.js` signals first paint on that item-only preview. `price.js`
+   renders the item card + raw copied stats (quality/defences/mods) and
+   "Reading stats and fetching prices…". The full preview replaces it with
+   stat rows, **Searching…** and **Fetching live listings…** until the result.
+3. Removed the renderer pre-parse `waitForBudget()`; budget enforcement stays in
+   the request layer, and the >5 s block rule still returns the rate-limited
+   preview. Local item/stats preview is never held for the network budget.
+4. `http.js` queues are per policy; search, fetch and exchange no longer wait
+   on each other. Exchange warm-up is delayed 900 ms after a result.
+
+Verified with a real-`price.html` renderer harness: raw stats and loading row
+appear in the item-only state and readiness fires once; full preview shows 7
+stat rows + Searching… + loading…; result shows listings and clears loading.
+Live probe: itemOnly 8 ms, full preview 61 ms, total check 1.89 s. Source smoke:
+85 captures, `SMOKE_OK`, `SMOKE_PRICE_OPEN` first 197 ms / reopen 55 ms.
+
+Real 0.110.5 usage in the installed app (18:38 CET):
+
+| Press | Copy | Window shown | Search | Fetch | Prices visible |
+| --- | --- | --- | --- | --- | --- |
+| 18:38:10 | 150 ms | **0.33 s** | 0.66 s | 0.31 s | 1.33 s |
+| 18:38:18 | 151 ms | **0.33 s** | 0.53 s | 0.33 s | 1.20 s |
+
+In both runs the window with the item/stats preview was visible before the fetch
+request started. GGG happened to be fast for those two checks; when its search
+or fetch takes 1.8–2.0 s each, prices still take that long, but the window, item
+and stats no longer wait for them.
+
+Remaining limit: prices still need GGG search + fetch, typically ~2–4 s on this
+connection. The window, item and stats no longer wait for them; any further
+reduction would need a faster price source for specific item classes (for
+example poe.ninja estimates) rather than the official listing flow.

@@ -1,5 +1,114 @@
 # Changelog
 
+## 0.110.5 - 2026-12-17 — show the item + stats immediately; prices load after
+
+### What the user reported
+
+- 0.110.4 still took **3–4 s** until the Price Check window showed the loaded
+  item, stats and prices. The user asked to show the window, item and its stats
+  **immediately** regardless of whether prices are ready, and let prices fill in
+  as they arrive. They also asked whether the previous measurement had checked
+  the real running checker.
+
+### What 0.110.4 actually measured
+
+- The 0.110.4 figure (`164 ms → 56 ms`) measured **popup appearance with a
+  mocked result**, not the real network path. That was the wrong stage to
+  present as "display latency".
+- Real 0.110.4 logs from the running app (`price-debug.log`,
+  `hotkey-debug.log`, `copy-debug.log`) showed the window appeared in
+  **~0.36–0.94 s**, while loaded listings arrived **3.4–4.8 s** after the
+  hotkey:
+  - 18:18:28: copy 175 ms, search 1.85 s, fetch 1.83 s → prices at ~4.1 s.
+  - 18:18:42: copy 696 ms, search 2.0 s, fetch 1.92 s → prices at ~4.8 s.
+  - 18:17:33 (Search click): search queued ~1.45 s behind background exchange
+    requests, then search 1.6 s → ~3.2 s.
+- Some of the wait is GGG: direct probes from this machine measured ~1.2–1.4 s
+  for a search and ~0.9–1.2 s for a fetch even with a trivial query; search +
+  fetch is inherently two round trips. APT also uses search + fetch (we read its
+  source: 20 listings in two fetch batches) and cannot skip the two requests.
+  App-side causes we could remove: the renderer waited for the search budget
+  before even starting local parsing, background exchange warming sat in the
+  same global request queue as search/fetch, and the preview did not distinguish
+  "prices loading" from "no priced listings".
+
+### Changes
+
+- **Early item-only preview (`client.js`):** right after local parsing (live
+  probe: **8 ms**) the parsed item is published with `itemOnly: true` and
+  `fetching: true`, before trade-stat resolution, item lookup, search or fetch.
+  The full filter preview follows when local mapping is ready (live probe:
+  **61 ms**).
+- **Immediate window + raw stats (`price.js`, `views.css`):** the item card now
+  renders the copied raw stats (quality/defences/resists/mods, cleanly filtered)
+  and a "Reading stats and fetching prices…" row. `finishInitialPaint()` fits
+  and signals main on this first local paint, so the window opens before the
+  full filter list or any prices arrive.
+- **Clear loading states:** the full preview shows the interactive filter rows
+  with **Searching…** (disabled Search) and a Listings card reading **Fetching
+  live listings…** with chip **loading…**. It no longer says "No priced
+  listings came back" while the request is still running. The final result
+  replaces this in place.
+- **Local preview never waits for the rate-limit budget:** removed the
+  renderer's pre-parse `waitForBudget()` (which delayed parsing and preview
+  behind search/fetch cooldowns). The request layer still enforces every budget;
+  a >5 s block still produces the rate-limited preview. A 3 s cooldown now
+  delays only the network request while the item/stats are already visible.
+- **Background exchange can no longer block search/fetch (`http.js`,
+  `client.js`):** request queues are now per-policy instead of one global chain,
+  and chaos-rate warming starts 900 ms after a result. The 1.45 s search queue
+  observed in the real logs is removed.
+- Kept from 0.110.4: hidden price-window warm-up, ownership alongside copy,
+  immediate result fit, no unrelated state redraws, and the ghost-busting
+  loading/result timing.
+
+### Verification
+
+- `test/price-latency.test.mjs`: 7 tests pass, including new contracts for
+  early item-only preview before stats, immediate first paint, loading-prices
+  rows, no pre-parse budget wait, per-policy request chains and delayed exchange
+  warm-up.
+- **Renderer harness** (real `price.html` + `price-window.js` with controlled
+  preview/result events): item-only state renders **10 raw stats** + loading row
+  and signals ready once; full preview shows **7 stat rows**, **Searching…**,
+  **loading…** and **Fetching live listings…**; final result shows **2
+  listings** and removes loading rows; no renderer errors; fits 444 → 471 → 582.
+- **Live local probe** (real PoE2 trade fixture): item-only preview at **8 ms**,
+  full filter preview at **61 ms**, search 0.75–1.0 s, fetch 0.8 s, whole check
+  **1.89 s** (network varies; the point is the local preview is instant).
+- **Source smoke:** `SMOKE_OK`, **85 captures**, 0 renderer errors,
+  `SMOKE_PRICE_OPEN` first **197 ms** / reopen **55 ms**. Full data/overlay
+  audits and release-notes checker pass. Full suite: **505 pass / 0 fail**
+  (503 + the two new price-preview/queue contracts).
+- **Installed verification (2026-12-17 18:38 CET):** built and installed
+  `dist\Nyxih-0.110.5-setup.exe` (145,450,753 bytes) over 0.110.4 (exit 0);
+  installed `Nyxih.exe` is 0.110.5 and packaged `client.js`, `http.js`,
+  `price-window.js`, `views/price.js`, `views.css` match source. Installed
+  smoke: `SMOKE_OK`, **85 captures**, first **232 ms** / reopen **62 ms** on the
+  clean run; one run printed the known transient preload `get-state` line, the
+  rerun had empty stderr. `price-warmup` logged 463 ms; the hidden price-window
+  pre-warm path is unchanged from 0.110.4 (verified there at 536×848 with only
+  Helper and lens visible).
+- **Real 0.110.5 usage captured in the running app:** 18:38:10 hotkey → copy
+  150 ms → window shown **0.33 s** after the press → search 0.66 s → fetch
+  0.31 s → prices at **1.33 s**. 18:38:18 → copy 151 ms → shown **0.33 s** →
+  search 0.53 s → fetch 0.33 s → prices at **1.20 s**. In both runs the window
+  and its item/stats preview were visible before the fetch request started;
+  the 3–4 s checks earlier were dominated by slow GGG round trips (1.8–2.0 s
+  each) plus the exchange-queue delay that 0.110.5 removes.
+- User state restored from the pre-install backup; `Documents\Nyxih\Regex`
+  byte-identical (2 files); installed 0.110.5 left running.
+- **Release:** pending.
+
+### Files changed
+
+- `src/main/trade/client.js` (early item preview, fetching flag, delayed
+  exchange warm-up), `src/main/trade/http.js` (per-policy queues),
+  `src/renderer/js/price-window.js` (fetching state, first-paint on item/full
+  preview, no budget wait), `src/renderer/js/views/price.js` (raw item stats,
+  loading price rows), `src/renderer/styles/views.css`,
+  `test/price-latency.test.mjs`, docs/README/CHANGELOG/version.
+
 ## 0.110.4 - 2026-12-17 — faster Price Check display
 
 ### What was reported

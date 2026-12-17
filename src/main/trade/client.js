@@ -2718,9 +2718,15 @@ function warmChaosRates(options) {
   const key = `${options?.game}|${options?.league}`;
   if (chaosWarmInFlight.has(key)) return;
   chaosWarmInFlight.add(key);
-  chaosRates(options)
-    .catch(() => {})
-    .finally(() => chaosWarmInFlight.delete(key));
+  // Let the current result paint and the next Search start before spending
+  // several seconds on background exchange calls. The per-policy request queue
+  // also keeps these out of the search/fetch lane.
+  const timer = setTimeout(() => {
+    chaosRates(options)
+      .catch(() => {})
+      .finally(() => chaosWarmInFlight.delete(key));
+  }, 900);
+  timer.unref?.();
 }
 
 async function orderListingsByChaos(listings, options = {}) {
@@ -3684,6 +3690,29 @@ async function priceCheck({
     item.tradeName = nameVariant[2];
     item.variant = nameVariant[1].toLowerCase();
   }
+
+  // Publish the parsed item itself first: the price window can open with the
+  // item and its raw stats while trade-stat resolution, item lookup, search and
+  // fetch are still running. The full preview below replaces this with the
+  // interactive stat filters; listings/prices arrive after the fetch.
+  try {
+    onParsed({
+      ok: true,
+      item,
+      league,
+      fromOcr,
+      itemOnly: true,
+      fetching: true,
+      filters: [],
+      listings: [],
+      total: null,
+      listingLimit,
+      canLoadMore: false
+    });
+  } catch {
+    /* a UI preview failure must not break the search */
+  }
+
   // Corruption defaults: corrupted uniques/gems search the corrupted market;
   // rares and other gear are not forced into corrupted-only just because this
   // copy is corrupted. An explicit caller choice still wins.
@@ -4944,6 +4973,7 @@ async function priceCheck({
       total: null,
       listingLimit,
       canLoadMore: false,
+      fetching: true,
       fromOcr
     });
   } catch {

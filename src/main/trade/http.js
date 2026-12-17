@@ -76,7 +76,10 @@ const limiter = new RateLimiter({ floorMs: 400, safetyMs: 300 });
 let statePath = process.env.APPDATA
   ? path.join(process.env.APPDATA, 'Nyxih', 'rate-limit.json')
   : null;
-let chain = Promise.resolve();
+// Serialize within one endpoint/policy only. A shared global chain used to let
+// background exchange-rate warm-up (~1.7 s per request) sit in front of the next
+// price search, delaying the result by one or more seconds for no reason.
+const chains = new Map();
 const lastRates = new Map();
 
 /** The most recent rate-limit description a policy returned, for diagnostics. */
@@ -185,11 +188,15 @@ function tradeBudget() {
   return { ...searchBudgetState(detail), policies: detail };
 }
 
-function serialize(task) {
-  const run = chain.then(task, task);
-  chain = run.then(
+function serialize(task, key = 'default') {
+  const previous = chains.get(key) || Promise.resolve();
+  const run = previous.then(task, task);
+  chains.set(
+    key,
+    run.then(
     () => undefined,
     () => undefined
+    )
   );
   return run;
 }
@@ -430,7 +437,7 @@ function requestOnce(url, { method = 'GET', body = null, policy = 'data', parall
     }
     return { json, rate };
   };
-  return parallel ? task() : serialize(task);
+  return parallel ? task() : serialize(task, policy);
 }
 
 /**

@@ -1065,6 +1065,25 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       ${searchButton}
     </section>`;
 }
+function rawStatsHtml(item) {
+  const rawLines = String(item.raw || '')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+  const skipExact = new Set([item.name, item.baseType, item.typeLine].filter(Boolean));
+  const lines = rawLines.filter(
+    (line) =>
+      !/^(?:Item Class|Rarity|Requires|Requirements|Level|Str|Dex|Int|Item Level|Grants Skill|Sockets):/i.test(line) &&
+      !skipExact.has(line) &&
+      !/^-+$/.test(line) &&
+      !/^\{/.test(line)
+  );
+  if (!lines.length) return '';
+  return `<div class="raw-stats" aria-label="Item stats">${lines
+    .map((line) => `<div class="raw-stat">${esc(line)}</div>`)
+    .join('')}</div>`;
+}
+
 function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
   const item = result.item;
 
@@ -1244,6 +1263,7 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
   return `
     <section class="card">
       ${header}
+      ${result.itemOnly ? rawStatsHtml(item) : ''}
       ${Number.isFinite(result.total) && !result.filters.length ? commerceHtml(result) : ''}
     </section>`;
 }
@@ -1359,6 +1379,19 @@ export function render(ctx) {
   }
 
   const summary = summaryHtml(result, Boolean(ctx.compact), ctx, Boolean(result.item) && !result.currency);
+  if (result.itemOnly) {
+    // First local paint: the item and its copied stats are on screen while the
+    // stat mapping and trade search finish. Never hold the window for prices.
+    const itemCard = summaryHtml(result, Boolean(ctx.compact), ctx, false);
+    const statsLoading = `
+      <section class="card">
+        <div class="loading-row"><span class="spinner"></span>
+        <span class="muted small">Reading stats and fetching prices…</span></div>
+      </section>`;
+    return ctx.compact
+      ? layout(itemCard, statsLoading)
+      : layout('', `${head}${itemCard}${statsLoading}`);
+  }
   if (result.needsUnique) {
     return layout(summary, uniqueChooserHtml(result));
   }
@@ -1382,6 +1415,10 @@ export function render(ctx) {
   const listings = result.listings
     .map((listing) => listingHtml(listing, ctx.openListings, result.item?.game || 'poe1'))
     .join('');
+  // The parsed preview has the item + filters before the trade fetch returns.
+  // Show a loading row for prices instead of a misleading "no listings" card.
+  const awaitingPrices =
+    ctx.fetchingPrices === true && result.listings.length === 0 && !result.previewOnly;
 
   // The item and its filters stay pinned (you may be adjusting them while browsing);
   // only the listings scroll.
@@ -1395,14 +1432,20 @@ export function render(ctx) {
           result.listingOrder === 'chaos-value'
             ? 'Ordered by live chaos conversion of each listing'
             : 'Official trade-site order'
-        }">${result.previewOnly ? 'not searched' : `${result.listings.length} shown`}${
-          result.listingOrder === 'chaos-value' ? ' · chaos value' : ''
-        }</span>
+        }">${
+          result.previewOnly
+            ? 'not searched'
+            : awaitingPrices
+              ? 'loading…'
+              : `${result.listings.length} shown`
+        }${result.listingOrder === 'chaos-value' ? ' · chaos value' : ''}</span>
       </div>
       ${
-        result.previewOnly
-          ? '<div class="empty"><span class="small">Press Search to fetch listings for this built item.</span></div>'
-          : `<div class="listing-list">${listings || `<div class="empty"><span class="small">No priced listings came back.</span></div>`}</div>`
+        awaitingPrices
+          ? '<div class="loading-row"><span class="spinner"></span><span class="muted small">Fetching live listings…</span></div>'
+          : result.previewOnly
+            ? '<div class="empty"><span class="small">Press Search to fetch listings for this built item.</span></div>'
+            : `<div class="listing-list">${listings || `<div class="empty"><span class="small">No priced listings came back.</span></div>`}</div>`
       }
       ${
         result.canLoadMore

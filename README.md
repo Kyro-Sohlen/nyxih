@@ -66,6 +66,21 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 0.110.5
+
+- **Item + stats first, prices fill in (0.110.5).** Price Check now opens on the
+  **parsed item itself** as soon as it is copied and read locally: the window,
+  item card and its raw copied stats appear immediately, with a clear loading
+  row for filters/prices. When the local filter preview is ready the stat rows
+  replace the raw list, Search shows **Searching…**, and listings show
+  **Fetching live listings…** until the trade site answers. Local preview no
+  longer waits for the search-budget cooldown, and background chaos-rate
+  exchange lookups run on their own request lane so they cannot sit in front of
+  a search. Prices are still GGG round-trips — search + fetch took 2–4 s in the
+  real logs — but they no longer hold up the window, the item, or its stats.
+  Earlier 0.110.4 measurements covered popup appearance with a mocked result,
+  not the loaded listings; 0.110.5 fixes the experience the user was seeing.
+
 ## Status: 0.110.4
 
 - **Price Check display is snappier (0.110.4).** The popup opens as soon as the
@@ -77,7 +92,8 @@ Updates** also lets you check and install manually at any time.
   or network) the second open dropped from **164 ms to 56 ms** and the first
   open from **301 ms to ~220 ms**; on a real launch the first check also skips
   the hidden window's boot. Search/network behaviour and rate limits are
-  unchanged. Everything from 0.110.3 stays.
+  unchanged. That measurement covered popup appearance, not loaded listings;
+  see 0.110.5 for the immediate item/stats first paint while prices load.
 
 ## Status: 0.110.3
 

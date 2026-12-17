@@ -169,3 +169,30 @@ test('price window warm-up hides creation cost and ownership overlaps the copy s
   assert.match(open, /event: 'price-timing'/);
   assert.match(open, /readyAfterBeginMs/);
 });
+
+test('price window opens on the item and stats first; prices fill in later', () => {
+  const client = fs.readFileSync(new URL('../src/main/trade/client.js', import.meta.url), 'utf8');
+  const itemPreviewAt = client.indexOf('itemOnly: true');
+  assert.ok(itemPreviewAt > 0, 'client publishes an item-only preview');
+  assert.ok(itemPreviewAt < client.indexOf("onProgress('stats')"), 'item preview is emitted before trade stats load');
+  assert.ok(itemPreviewAt < client.indexOf('// Recognition is local and instant'), 'item preview is emitted before the full preview');
+  assert.match(client, /fetching: true/);
+  const renderer = fs.readFileSync(new URL('../src/renderer/js/price-window.js', import.meta.url), 'utf8');
+  assert.match(renderer, /ctx\.fetchingPrices = preview\.fetching === true/);
+  assert.match(renderer, /onPriceParsed[\s\S]{0,600}?void finishInitialPaint\(\)/);
+  assert.doesNotMatch(renderer, /await waitForBudget\(\)/, 'local item/stats preview never waits on the rate-limit budget');
+  const price = fs.readFileSync(new URL('../src/renderer/js/views/price.js', import.meta.url), 'utf8');
+  assert.match(price, /function rawStatsHtml/);
+  assert.match(price, /result\.itemOnly/);
+  assert.match(price, /Fetching live listings/);
+  assert.match(price, /Reading stats and fetching prices/);
+});
+
+test('background exchange warm-up cannot queue in front of search/fetch', () => {
+  const http = fs.readFileSync(new URL('../src/main/trade/http.js', import.meta.url), 'utf8');
+  assert.match(http, /const chains = new Map\(\)/);
+  assert.match(http, /serialize\(task, policy\)/);
+  assert.doesNotMatch(http, /let chain = Promise\.resolve\(\)/);
+  const client = fs.readFileSync(new URL('../src/main/trade/client.js', import.meta.url), 'utf8');
+  assert.match(client, /setTimeout\(\(\) => \{\s*chaosRates\(options\)/);
+});

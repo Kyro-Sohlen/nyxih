@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.110.4",
+  "latestAppVersion": "0.110.5",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-17",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.110.4 — faster Price Check display: the popup opens on the painted item preview/first result with no fixed readiness delay, the window is pre-warmed hidden, ownership runs alongside the copy step, and result resizing is immediate. One clean square window edge and the collapsed Appearance section stay.",
+  "notes": "Nyxih 0.110.5 — Price Check opens with the item and its stats immediately, while prices keep loading and fill in when they arrive. Background exchange-rate lookups no longer queue in front of searches, and local item/stat preview no longer waits for the search-budget cooldown.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.4-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.4-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.5-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.5-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

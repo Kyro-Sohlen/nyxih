@@ -1,10 +1,21 @@
 # Nyxih — Features
 
-**Status:** current as of 0.110.4 (2026-12-17)
+**Status:** current as of 0.110.5 (2026-12-17)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 0.110.5 highlights (2026-12-17)
+
+- **Immediate item and stats; prices load after:** the price window opens on
+  the parsed item as soon as the copy is read locally. The item card and its
+  raw copied stats render at once with a loading row; the interactive stat
+  filters replace them as soon as local mapping finishes, Search shows
+  **Searching…**, and the Listings card shows **Fetching live listings…** until
+  the trade site answers. No fixed wait for prices or the search budget blocks
+  the window. Background chaos-rate exchange calls now use their own request
+  lane, so they can no longer queue ahead of the next search.
 
 ## 0.110.4 highlights (2026-12-17)
 

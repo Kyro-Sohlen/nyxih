@@ -29,6 +29,7 @@ const ctx = {
   tradeStatus: 'idle',
   tradeError: '',
   tradeStep: '',
+  fetchingPrices: false,
   disabledFilters: [],
   enabledIds: [],
   socketEnabled: false,
@@ -1176,26 +1177,6 @@ function markDirtyLight() {
   button.title = 'Filters changed — run the search';
 }
 
-async function waitForBudget() {
-  try {
-    const cooldown = await window.nyxih.tradeCooldown();
-    const wait = Math.max(cooldown.search || 0, cooldown.fetch || 0);
-    if (wait <= 250) return;
-
-    ctx.busy = { all: true };
-    ctx.tradeStep = `waiting ${Math.ceil(wait / 1000)}s for the search budget`;
-    if (!(ctx.trade && ctx.trade.ok)) ctx.tradeStatus = 'loading';
-    draw();
-
-    // Short waits are worth sitting through. A long block is not: the main process
-    // answers with the rate-limited preview (item + filters) without a request.
-    if (wait > 6000) return;
-    await new Promise((resolve) => setTimeout(resolve, Math.min(wait + 120, 6000)));
-  } catch {
-    /* the budget is advisory only */
-  }
-}
-
 async function runCheck({ force = false, exactSelection = false } = {}) {
   // An explicit Search must supersede a still-running automatic check; dropping
   // it left the previous (widened) result and its stale applied flags on screen.
@@ -1212,7 +1193,6 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
   draw();
 
   try {
-    await waitForBudget();
     const requestId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
     ctx.requestId = requestId;
     const result = await Promise.race([
@@ -1311,6 +1291,7 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
     if (generation === checkGeneration) {
       checkInFlight = false;
       ctx.busy = null;
+      ctx.fetchingPrices = false;
       draw();
       if (!readySignaled) {
         // Parsed preview did not arrive first (e.g. a fast mock/cached result or
@@ -1568,14 +1549,24 @@ window.nyxih.onPriceParsed((preview) => {
   ctx.trade = preview;
   ctx.tradeStatus = 'idle';
   ctx.tradeError = null;
+  ctx.fetchingPrices = preview.fetching === true;
   draw();
-  void finishInitialPaint();
+  if (!readySignaled) {
+    // The item itself (or its full filter preview) is painted: open the window
+    // now. Prices are still loading and will fill in when the fetch returns.
+    void finishInitialPaint();
+  } else if (!editingField()) {
+    // The item-only first paint is already visible; grow immediately as the
+    // filter rows arrive instead of waiting for the fit debounce.
+    void requestFit({ immediate: true }).catch(() => {});
+  }
   void refreshRateBudget();
 });
 
 window.nyxih.onPriceBegin((payload) => {
   resetReadyCycle();
   if (payload && payload.pending) {
+    ctx.fetchingPrices = true;
     ctx.trade = null;
     ctx.tradeStatus = 'loading';
     ctx.tradeStep = 'copying the hovered item';
@@ -1603,6 +1594,7 @@ window.nyxih.onPriceBegin((payload) => {
     ctx.manual.error = (payload && payload.errorText) || '';
     ctx.manualOpen = true;
     ctx.manualFallback = true;
+    ctx.fetchingPrices = false;
     draw();
     void finishInitialPaint();
     return;
@@ -1634,6 +1626,7 @@ window.nyxih.onPriceBegin((payload) => {
   ctx.tradeStatus = 'loading';
   ctx.tradeStep = 'reading the new item';
   ctx.tradeError = '';
+  ctx.fetchingPrices = true;
   // priceCheck(immediate) draws the loading card synchronously below, so do
   // not rebuild the DOM twice before the first frame.
   // A new item is not a filter tweak: run immediately and show the full loading
@@ -1684,6 +1677,7 @@ window.nyxih.onPriceReset?.(() => {
   // The popup is closing; release the parsed item and listing objects. The next
   // price check rebuilds everything from its begin event.
   resetReadyCycle();
+  ctx.fetchingPrices = false;
   ctx.trade = null;
   ctx.lastItemText = '';
   ctx.openListings.clear();
