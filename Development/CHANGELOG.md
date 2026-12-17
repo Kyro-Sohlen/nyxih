@@ -113,7 +113,25 @@
   pseudo inc phys `min 81`, and `+2 Melee Skills` as **`{"min":2}` (no max)**;
   `+2` row ticked/editable. Evidence:
   `.smoke/local-preview/01085-live/woe-{live,query}.json`.
-- Installed verification/release record added after the release build below.
+- **Installed verification:** final local `Nyxih-0.108.5-setup.exe` built
+  (145,418,757 bytes; packaged `src` diff 0 and DB SHA-256 equal to the tree),
+  installed over 0.108.4 with `/S` (exit 0; installed exe 0.108.5.0; installed
+  `src` diff 0). Installed startup smoke **`SMOKE_OK`** — rateBudgetOk,
+  regexNarrowOk, priceCorruptedOk (122/122/20), priceTabletOk, servicesLinkOk
+  (region-free, trimmed card), communityLinksOk, themeWiringOk; 0 renderer
+  errors, 0 hotkey failures. Installed app launched normally (6 processes);
+  user settings restored and real Regex untouched.
+- **Release record:** tag `v0.108.5` → commit `fa6e172a` (main); release
+  [v0.108.5](https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.108.5)
+  published 2026-12-17 02:43 UTC with `Nyxih-0.108.5-setup.exe`
+  (145,431,153 bytes), `Nyxih-0.108.5-portable.exe` (129,803,161 bytes, MZ),
+  `Nyxih-0.108.5-setup.exe.blockmap` and `latest.yml`; downloaded setup SHA-512
+  matches `latest.yml`; release body set to the 0.108.5 player notes; all
+  release media/download URLs return 200. CI workflow run
+  [49961113653](https://github.com/Kyro-Sohlen/nyxih/actions/runs/49961113653)
+  passed in 4m32s (install, validate, audit, portable+NSIS build, metadata,
+  attach). Overlay bundles rebuilt; screenshots refreshed, plus new
+  `price-budget-warning.png` and `regex-palette-narrow.png`.
 
 ## 0.108.4 - 2026-12-17 — Themes, Trade Search groups/cards, Regex categories, smarter Price Check
 
