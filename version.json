@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.110.0",
+  "latestAppVersion": "0.110.1",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-17",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.110.0 — 15 premade matte themes (including the white/charcoal/signal-red Samaritan theme), plus matte palette + intensity controls for titles, text, buttons and highlights. The old custom colour picker is gone; light themes now reach every window and game colour.",
+  "notes": "Nyxih 0.110.1 — every theme keeps the original blue-green Nyxih brand divider, and the Appearance colour controls are now tuckable behind a collapsible Customise colours panel (collapsed unless you already have custom role colours).",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.0-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.0-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.1-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.1-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

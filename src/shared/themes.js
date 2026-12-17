@@ -693,8 +693,7 @@
       '--glow-1': glow1,
       '--glow-2': glow2,
       '--scroll-thumb': rgba(highlight, light ? 0.36 : 0.34),
-      '--scroll-thumb-hover': rgba(highlightBright, light ? 0.55 : 0.58),
-      '--brand-rule-filter': light ? 'grayscale(1) brightness(0.55)' : 'none'
+      '--scroll-thumb-hover': rgba(highlightBright, light ? 0.55 : 0.58)
     };
   }
 

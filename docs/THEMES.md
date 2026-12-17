@@ -42,8 +42,10 @@ dark-chrome / paper-page look of the reference artwork.
 ## Appearance in Settings
 
 **Settings → Appearance** shows two groups — *Light & paper* and *Dark & ink* —
-as 15 swatch cards. Below them, the **Customize this theme** panel has one row
-for each role:
+as 15 swatch cards. Right below the intro, a collapsible **Customise colours**
+panel has one row for each role. It starts collapsed when no role overrides are
+stored, so the theme menu stays compact for people who just want a premade
+theme; it opens automatically when the saved settings contain role overrides.
 
 | Role | Controls |
 | --- | --- |
@@ -65,14 +67,18 @@ Each role has the same controls:
 
 Click the selected swatch again, or its Reset button, to return that role to the
 theme default. Switching themes resets all four role overrides, because the
-palettes are mode-specific; the Appearance card says so next to the controls.
+palettes are mode-specific. **Reset all** clears every role and collapses the
+panel again. Click the **Customise colours** row to open or close it at any
+time.
 
 Live preview is immediate: the Settings view resolves the same theme variables
 locally while a slider is dragged, and the saved state broadcasts to every
 window. Theme-card switches re-render the card grid and the palette rows for the
 new mode.
 
-![Settings Appearance with the Samaritan theme](Documentation/media/theme-settings.png)
+![Appearance with the theme menu and the collapsed Customise colours row](Documentation/media/theme-themes.png)
+
+![Appearance with the customiser open on Samaritan](Documentation/media/theme-settings.png)
 
 ![All 15 themes in the Companion](Documentation/media/theme-gallery.png)
 
@@ -120,6 +126,17 @@ at the settings-store level too.
 - **`src/main/main.js`** uses the resolved `--bg` for native window backing
   colours (`applyNativeThemeBackgrounds`), so popups do not flash the wrong
   base colour.
+- **`src/main/window-shape.js`** gives every opaque rounded window a native
+  rounded-rectangle region matching its CSS shell (`18px` Companion, `16px`
+  Price Check, `12px` timer, `10px` Search/Services/Market/Regex Builder/
+  Regex Palette, `9px` Favourites). Without it the rectangular window backing
+  peeks out around the rounded CSS corners — the "double corner" that was
+  obvious when the dark rail met a light theme. The radius is read from the
+  shell CSS after load, while the renderer's outer/inner window metrics align
+  the region with the invisible Windows resize border; it is re-applied on
+  resize and dropped to a full outer rectangle when maximised/full-screen so
+  the window is never clipped. Transparent
+  windows (tasks, Compare, lens, live popup, incoming request) are left alone.
 - **`src/renderer/js/overlay-host.js`** copies the resolved variables and theme
   classes onto each `.nyxih-body` because the generated overlay CSS scopes
   fallback tokens onto its hosts. Overlay bundles are rebuilt whenever shared
@@ -152,18 +169,22 @@ to the active mode's palette, and that the Settings view still renders exactly
   markup, migration and source contracts.
 - `test/theme-settings.test.mjs` — settings-store migration, role validation,
   theme-switch clearing and persistence.
+- `test/window-shape.test.mjs` — rounded-region row geometry, CSS radius read,
+  Windows invisible-border alignment, resize/maximise/full-screen handling,
+  fallback behaviour and coverage of every opaque rounded window.
 - Source smoke — all 15 themes applied in the Companion, tasks window and regex
   palette; Compare inheritance; role overrides; Settings theme-card click,
-  title swatch, Reset all and back to blue; captures for every theme and a
-  customised Samaritan shot.
+  collapsed-by-default customiser, open summary, title swatch, Reset all (which
+  collapses the panel) and back to blue; captures for every theme, the collapsed
+  theme menu and an expanded customised Samaritan shot.
 - Existing search/price/settings checks continue to cover the themed surfaces.
 
 ## Notes on assets
 
 - The N mark and Ko-fi cup remain white/bright on the always-dark rail and
   brand wells.
-- `.brand-rule` and `.topbar-rule` use `--brand-rule-filter`; light themes
-  render the divider as a quiet grey rule.
+- The blue→green `div.png` Nyxih brand divider is used unchanged in every
+  theme, including the light ones. There is no grey/invert filter.
 - The About wordmark and Ko-fi banner are intentionally dark brand plates; they
   sit on a dark inset in the About card rather than being inverted.
 - The lens is a deliberate dark game control; its teal ring is the one

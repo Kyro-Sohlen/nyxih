@@ -1,5 +1,94 @@
 # Changelog
 
+## 0.110.1 - 2026-12-17 — divider on every theme + collapsible colour controls
+
+### Follow-ups from the 0.110.0 theme feedback
+
+- **Request:** keep Nyxih's own brand divider on every theme (the 0.110.0
+  light-theme grey filter changed it), and make the full colour customisation
+  in Settings → Appearance closeable so people who only want a premade theme
+  do not see the four palette/intensity rows.
+- **Brand divider unchanged everywhere:** removed the `--brand-rule-filter`
+  token from `ThemeKit` and the `filter` rules from `.brand-rule`; the original
+  blue→green `div.png` divider now renders unchanged on all 15 themes (the
+  Companion topbar plus Search, Services, Market, Compare, Note, Regex Builder
+  and incoming popup). The `.topbar-rule` and `.brand-rule` geometry/opacity is
+  unchanged.
+- **Collapsible customiser:** the four role rows moved into a native
+  `<details id="theme-customizer">` behind a **Customise colours** summary. It
+  sits right below the intro and starts collapsed when no role overrides exist
+  (the 15-theme menu stays visible), opens automatically when saved overrides
+  exist, and shows the
+  custom-role count in its hint. Clicking the row toggles it; keyboard focus
+  and Enter/Space work through the native disclosure. **Reset all** clears the
+  overrides and collapses it; per-role colour/intensity saves still live-update
+  the summary and preview. The old header copy/Reset all moved into the
+  disclosure body; the summary has a rotating chevron.
+- **Window corners:** the Companion (and every other opaque rounded window)
+  showed a rectangular window backing around its rounded CSS shell — a
+  "double corner", most obvious where the dark rail met a light theme.
+  `src/main/window-shape.js` now gives each such window a native rounded
+  region read from its shell's computed `border-top-left-radius` (Companion
+  18px, Price 16px, timer 12px, Search/Services/Market/Regex Builder/Regex
+  Palette 10px, Favourites 9px), offset to the content area using the
+  renderer's outer/inner metrics (Windows 11's invisible DWM border is 8px on
+  the sides/bottom at 100%). It updates on resize and falls back to a full
+  outer rectangle when maximised/full-screen; transparent windows (tasks, Compare,
+  lens, live popup, incoming) are untouched. Opaque anti-flash behaviour is
+  preserved. Verified with a live shaped/unshaped window: `GetWindowRgn`
+  returns a complex region for shaped windows and none unshaped, and screen
+  capture shows the desktop/game cleanly through the rounded corners.
+- **Docs/media:** updated `docs/THEMES.md` (collapsible flow, divider note),
+  README/FEATURES status, and added a collapsed-Appearance capture
+  (`Documentation/media/theme-themes.png`) alongside the refreshed expanded
+  customiser shot. Release notes for 0.110.1.
+
+### Files changed
+
+- `src/renderer/js/views/settings.js` (details/summary markup above the theme
+  cards, summary count, Reset all collapse), `src/renderer/styles/components.css` (disclosure styling),
+  `src/renderer/styles/tokens.css` (remove divider filter),
+  `src/shared/themes.js` (remove `--brand-rule-filter`),
+  `src/main/window-shape.js` (new rounded-window region helper),
+  `src/main/window.js` (apply it to the nine opaque rounded windows),
+  `src/main/main.js` (smoke: collapsed default, open via summary, summary count,
+  Reset all collapse), `src/renderer/js/overlay-bundles.js` (rebuilt).
+- `test/theme.test.mjs` (collapsed/open markup, divider not filtered, counter
+  and collapse source checks), `test/window-shape.test.mjs` (new region
+  geometry, radius/resize/maximise/fallback behaviour and window coverage),
+  `docs/THEMES.md`, `README.md`,
+  `docs/FEATURES.md`, `Development/CHANGELOG.md`, `version.json`,
+  `package.json`, `package-lock.json`.
+- `Documentation/media/theme-themes.png` (new), refreshed
+  `theme-settings.png`.
+
+### Verification and release
+
+- `node --test test/*.test.mjs`: **505 pass / 0 fail** (theme suite + new
+  `test/window-shape.test.mjs` covering rounded-region geometry, CSS radius,
+  DWM border offsets, resize/maximise/full-screen, fallback and window
+  coverage). Overlay input audit: **125 checks**. Release-notes checker passes.
+- **Source smoke:** `SMOKE_OK`, **84 captures**, 0 renderer errors, 0 hotkey
+  failures; all 15 themes, Compare, role overrides, collapsed customiser
+  (`appearanceUiOk`), open summary, title swatch, Reset all collapse and back
+  to blue (`themeUiClickOk`), Search/Services/Price light captures, plus all
+  prior window checks.
+- **Live corner check:** a shaped test window reports a complex native region
+  (`GetWindowRgn=3`; region box aligned to content `8,0,428,717`) while the
+  unshaped control reports none; screen capture shows the game cleanly through
+  the rounded corners with no second corner or clipped edge.
+- **Installed verification (2026-12-17 16:50 CET):** built
+  `dist\Nyxih-0.110.1-setup.exe` (145,448,758 bytes) and installed it silently
+  over 0.110.0 (exit 0). Installed `Nyxih.exe` FileVersion/ProductVersion =
+  0.110.1; packaged `window-shape.js`, `window.js`, Settings view and rebuilt
+  overlay bundles match source byte-for-byte. Installed smoke: `SMOKE_OK`,
+  **84 captures**, stderr empty, 0 renderer errors, 0 hotkey failures; all
+  theme, Appearance/customiser collapse, Search, Services, Price, community
+  and prior window flags true (`lensStaleFocusClickOk` included). User state
+  restored from the pre-install backup; `Documents\Nyxih\Regex` byte-identical
+  (2 files); installed 0.110.1 relaunched.
+- **Release:** pending.
+
 ## 0.110.0 - 2026-12-17 — 15 matte themes + title/text/button/highlight controls
 
 ### Theme overhaul

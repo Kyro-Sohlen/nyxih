@@ -161,7 +161,6 @@
   --glow-2: rgba(92, 112, 146, 0.12);
   --scroll-thumb: rgba(183, 154, 104, 0.34);
   --scroll-thumb-hover: rgba(196, 172, 131, 0.58);
-  --brand-rule-filter: none;
 
   /* shape */
   --radius-lg: 18px;
@@ -193,11 +192,6 @@ h4,
   object-fit: fill;
   opacity: 0.9;
   pointer-events: none;
-  filter: var(--brand-rule-filter, none);
-}
-
-.topbar-rule {
-  filter: var(--brand-rule-filter, none);
 }
 
 /* Theme-aware scrollbars. The preload supplies --scroll-thumb / hover for every

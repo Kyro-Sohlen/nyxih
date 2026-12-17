@@ -519,7 +519,6 @@ kbd {
 
 .theme-customizer {
   margin-top: 12px;
-  padding: 9px;
   border: 1px solid var(--stroke);
   border-radius: 9px;
   background: var(--well-bg);
@@ -527,22 +526,88 @@ kbd {
 
 .theme-customizer-head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 8px;
+  padding: 9px 10px;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
 }
 
-.theme-customizer-head > div {
+.theme-customizer-head::-webkit-details-marker,
+.theme-customizer-head::marker {
+  display: none;
+  content: '';
+}
+
+.theme-customizer-head:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 9px;
+}
+
+.theme-customizer-head:hover strong {
+  color: var(--highlight-bright);
+}
+
+.theme-customizer-head:hover {
+  background: var(--hover-1);
+}
+
+.theme-customizer-copy {
   display: flex;
   flex-direction: column;
   gap: 1px;
   min-width: 0;
 }
 
-.theme-customizer-head strong {
+.theme-customizer-copy strong {
   color: var(--title);
   font-size: 12.5px;
+}
+
+.theme-customizer-copy .small {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.theme-customizer-chevron {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  color: var(--muted);
+  transition: transform 120ms ease;
+}
+
+.theme-customizer-chevron path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-customizer[open] .theme-customizer-chevron {
+  transform: rotate(180deg);
+}
+
+.theme-customizer-body {
+  padding: 0 10px 8px;
+  border-top: 1px solid var(--stroke);
+}
+
+.theme-customizer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 0 1px;
+}
+
+.theme-customizer-actions .small {
+  font-size: 11px;
+  line-height: 1.35;
 }
 
 .theme-role {

@@ -102,18 +102,30 @@ function themeRoleRowHtml(role, theme, overrides) {
 function appearanceHtml(themeId, overrides) {
   const theme = ThemeKit.THEMES.find((entry) => entry.id === themeId) || ThemeKit.THEMES[0];
   const overridesCount = Object.keys(overrides || {}).length;
+  const summaryText = overridesCount
+    ? `${overridesCount} custom role${overridesCount === 1 ? '' : 's'} · matte palette + intensity`
+    : 'Matte palette + intensity for titles, text, buttons and highlights';
   return `
     <div class="card-head"><span class="eyebrow">Appearance</span><span class="chip chip-brass" id="theme-current">${esc(theme.label)}</span></div>
     <p class="muted small" style="margin:8px 0 0">15 premade matte themes. Pick one, then optionally tune titles, text, buttons and highlights with the matte palette and intensity.</p>
-    ${themeGroupHtml('Light & paper', ThemeKit.THEMES.filter((entry) => entry.mode === 'light'), theme.id)}
-    ${themeGroupHtml('Dark & ink', ThemeKit.THEMES.filter((entry) => entry.mode === 'dark'), theme.id)}
-    <div class="theme-customizer" id="theme-customizer">
-      <div class="theme-customizer-head">
-        <div><strong>Customize this theme</strong><span class="muted small">Matte palette only. Intensity blends toward the theme default; switching themes resets these colours.</span></div>
-        <button class="btn btn-ghost btn-small" id="theme-roles-reset" type="button" ${overridesCount ? '' : 'disabled'}>Reset all</button>
+    <details class="theme-customizer" id="theme-customizer"${overridesCount ? ' open' : ''}>
+      <summary class="theme-customizer-head">
+        <span class="theme-customizer-copy">
+          <strong>Customise colours</strong>
+          <span class="muted small" data-theme-customizer-summary>${esc(summaryText)}</span>
+        </span>
+        <svg class="theme-customizer-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+      </summary>
+      <div class="theme-customizer-body">
+        <div class="theme-customizer-actions">
+          <span class="muted small">Intensity blends toward the theme default; switching themes resets these colours.</span>
+          <button class="btn btn-ghost btn-small" id="theme-roles-reset" type="button" ${overridesCount ? '' : 'disabled'}>Reset all</button>
+        </div>
+        ${ThemeKit.ROLES.map((role) => themeRoleRowHtml(role, theme, overrides)).join('')}
       </div>
-      ${ThemeKit.ROLES.map((role) => themeRoleRowHtml(role, theme, overrides)).join('')}
-    </div>`;
+    </details>
+    ${themeGroupHtml('Light & paper', ThemeKit.THEMES.filter((entry) => entry.mode === 'light'), theme.id)}
+    ${themeGroupHtml('Dark & ink', ThemeKit.THEMES.filter((entry) => entry.mode === 'dark'), theme.id)}`;
 }
 
 export function render(ctx) {
@@ -315,7 +327,14 @@ export function bind(panel, ctx) {
 
   const updateResetAll = () => {
     const button = panel.querySelector('#theme-roles-reset');
-    if (button) button.disabled = !Object.keys(roleDraft).length;
+    const count = Object.keys(roleDraft).length;
+    if (button) button.disabled = !count;
+    const summary = panel.querySelector('[data-theme-customizer-summary]');
+    if (summary) {
+      summary.textContent = count
+        ? `${count} custom role${count === 1 ? '' : 's'} · matte palette + intensity`
+        : 'Matte palette + intensity for titles, text, buttons and highlights';
+    }
   };
 
   const updateRoleRow = (key) => {
@@ -442,6 +461,8 @@ export function bind(panel, ctx) {
     ThemeKit.ROLES.forEach((role) => updateRoleRow(role.key));
     updateResetAll();
     queueRoleSave(true);
+    const customizer = panel.querySelector('#theme-customizer');
+    if (customizer) customizer.open = false;
   });
 
   panel.querySelectorAll('[data-action="open-link"]').forEach((link) => {

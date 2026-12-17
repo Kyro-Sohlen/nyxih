@@ -1,10 +1,28 @@
 # Nyxih — Features
 
-**Status:** current as of 0.110.0 (2026-12-17)
+**Status:** current as of 0.110.1 (2026-12-17)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 0.110.1 highlights (2026-12-17)
+
+- **Brand divider on every theme:** removed the light-theme divider filter so
+  the original blue→green Nyxih `div.png` rule appears unchanged in all 15
+  themes (Companion topbar, Search, Services, Market, Compare, Note, Regex
+  Builder, incoming popup).
+- **Collapsible colour customiser:** Settings → Appearance keeps the four-role
+  palette + intensity controls behind a **Customise colours** disclosure. It
+  is collapsed by default when no role overrides are stored, opens
+  automatically when saved overrides exist, and **Reset all** collapses it
+  again; the summary updates with the number of custom roles. The 15-theme
+  menu remains visible either way. See [THEMES.md](THEMES.md).
+- **Window corners fixed:** opaque rounded windows are shaped to their CSS
+  shell with a native rounded region (`window-shape.js`), removing the
+  rectangular backing that showed as a second corner around the Companion and
+  other panels, especially in light themes. Radius comes from the shell CSS,
+  updates on resize, and drops to a full rectangle when maximised/full-screen.
 
 ## 0.110.0 highlights (2026-12-17)
 
@@ -844,7 +862,8 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   Ink, Porcelain, Sage, Frost) and ten dark (Nyxih Blue default, Graphite, Noir,
   Warm Brass, Wraeclast, Amethyst, Ember, Forest, Copper, Wine). Four roles
   (Titles & headings, Body text, Buttons, Highlights) can be tuned from a
-  16-colour mode-specific matte palette with an Intensity slider and reset;
+  16-colour mode-specific matte palette with an Intensity slider and reset
+  (behind a collapsible Customise colours panel since 0.110.1);
   switching themes clears role overrides. Every window, popup and the overlay
   follows the theme live. Legacy custom/light selections migrate; the old
   custom colour picker is removed. See [THEMES.md](THEMES.md).

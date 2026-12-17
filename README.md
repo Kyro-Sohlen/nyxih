@@ -66,6 +66,21 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 0.110.1
+
+- **Divider kept on every theme; colour controls tuck away (0.110.1).** All 15
+  themes now keep the original blue→green Nyxih `div.png` brand divider
+  unchanged — the light-theme grey filter is removed. **Settings → Appearance**
+  now keeps the four-role colour customiser behind a collapsible
+  **Customise colours** panel: closed by default when no custom role colours
+  are stored, so the 15-theme menu stays compact; it opens automatically when
+  saved overrides exist, and **Reset all** clears the colours and collapses it
+  again. Click the row to open or close it any time. Opaque rounded windows
+  (Companion, Search, Services, Market, Price Check, Regex Builder/Palette,
+  timer, Favourites) now get a native rounded window region matching their CSS
+  shell, so the rectangular window backing no longer peeks out at the corners
+  (the "double corner" visible when the dark rail sat on a light theme).
+
 ## Status: 0.110.0
 
 - **15 premade matte themes + role colour controls (0.110.0).** The old custom

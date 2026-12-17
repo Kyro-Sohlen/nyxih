@@ -198,6 +198,8 @@ test('Settings renders 15 theme cards and four matte role customisers, with no c
   }
   assert.match(html, /data-color="#d8d2c6"/, 'dark palette swatches are rendered for the default theme');
   assert.match(html, /id="theme-roles-reset"[^>]*disabled/);
+  assert.match(html, /<details class="theme-customizer" id="theme-customizer">/, 'colour customiser starts collapsed');
+  assert.match(html, /<summary class="theme-customizer-head">[\s\S]*?Customise colours[\s\S]*?Matte palette \+ intensity for titles, text, buttons and highlights/);
   assert.doesNotMatch(html, /type="color"|theme-custom-row|theme-custom-color|Custom colour/);
 
   const selected = renderSettings(fixtureWithUi({
@@ -211,6 +213,8 @@ test('Settings renders 15 theme cards and four matte role customisers, with no c
   assert.match(selected, /value="100" data-role-intensity="title" aria-label="Titles &amp; headings intensity"/);
   assert.match(selected, /data-role-value>#7d3a35</);
   assert.match(selected, /id="theme-roles-reset" type="button" >Reset all</);
+  assert.match(selected, /<details class="theme-customizer" id="theme-customizer" open>/, 'existing overrides open the customiser');
+  assert.match(selected, /1 custom role · matte palette \+ intensity/);
 
   // Legacy custom/light selections fall back safely in the UI too.
   const legacy = renderSettings(fixtureWithUi({ theme: 'custom', customColor: '#ff0000' }));
@@ -257,6 +261,9 @@ test('theme source contract: one shared resolver, no custom colour picker, light
   assert.match(view, /ctx\.save\(\{ ui: \{ themeRoles: roles \} \}\)/);
   assert.match(view, /data-role-intensity/);
   assert.match(view, /data-theme/);
+  assert.match(view, /<details class="theme-customizer" id="theme-customizer"/);
+  assert.match(view, /data-theme-customizer-summary/);
+  assert.match(view, /if \(customizer\) customizer\.open = false;/);
   assert.doesNotMatch(view, /type="color"|customColor|normalizeCustomColor|CUSTOM_COLOR_DEFAULT/);
 
   assert.ok(index.indexOf('../shared/themes.js') > 0, 'index loads the shared theme catalogue');
@@ -264,6 +271,9 @@ test('theme source contract: one shared resolver, no custom colour picker, light
   assert.match(tokens, /--title: #e5e1d8;/);
   assert.match(tokens, /--button-bg: #a3885c;/);
   assert.match(tokens, /--highlight: #b79a68;/);
+  assert.doesNotMatch(tokens, /brand-rule-filter|filter:\s*grayscale/, 'brand divider is never filtered');
+  assert.doesNotMatch(read('src/shared/themes.js'), /brand-rule-filter/, 'no theme filters the brand divider');
+  assert.match(tokens, /\.brand-rule \{/);
   assert.doesNotMatch(tokens, /\.theme-(?:brass|wraeclast|amethyst|graphite|light|ivory)\b/, 'no dead per-theme token blocks');
   assert.match(overlayHost, /body\.classList\.add\(`theme-\$\{theme\}`, `theme-\$\{mode\}`\)/);
   assert.match(overlayHost, /for \(const \[name, value\] of Object\.entries\(resolved\.vars\)\) body\.style\.setProperty\(name, value\);/);

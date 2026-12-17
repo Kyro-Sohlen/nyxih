@@ -661,6 +661,8 @@ check(
         tokens.includes('--title: #e5e1d8') &&
         tokens.includes('--button-bg: #a3885c') &&
         tokens.includes('--poe-mod-explicit: #8c8ce8') &&
+        !tokens.includes('brand-rule-filter') &&
+        !shared.includes('brand-rule-filter') &&
         ['samaritan', 'paper', 'porcelain', 'sage', 'frost', 'blue', 'graphite', 'noir', 'brass', 'wraeclast', 'amethyst', 'ember', 'forest', 'copper', 'wine'].every(
           (theme) => shared.includes(`id: '${theme}'`)
         ) &&
@@ -676,6 +678,9 @@ check(
         settingsView.includes('const ThemeKit = globalThis.NyxihThemes;') &&
         settingsView.includes('data-role-color=') &&
         settingsView.includes('data-role-intensity=') &&
+        settingsView.includes('<details class="theme-customizer"') &&
+        settingsView.includes('data-theme-customizer-summary') &&
+        settingsView.includes('customizer.open = false') &&
         settingsView.includes("ctx.save({ ui: { theme: nextTheme, themeRoles: {} } })") &&
         !settingsView.includes('type="color"') &&
         !settingsView.includes('customColor') &&
@@ -716,6 +721,8 @@ check(
     read('src/main/main.js').includes('themeRoleOk') &&
     read('src/main/main.js').includes('appearanceUiOk') &&
     read('src/main/main.js').includes('themeUiClickOk') &&
+    read('src/main/main.js').includes('data-theme-customizer-summary') &&
+    read('src/main/main.js').includes('customizerOpen === false') &&
     read('src/main/main.js').includes('theme-ivory') === false &&
     read('src/main/main.js').includes('compare-ivory') === false &&
     read('src/main/main.js').includes('#e9e5df') === false,

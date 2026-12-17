@@ -5490,6 +5490,8 @@ let priceTrapOk = false;
         swatches: document.querySelectorAll('#view-settings [data-role-color]').length,
         colorInputs: document.querySelectorAll('#view-settings input[type="color"]').length,
         customRow: Boolean(document.querySelector('#theme-custom-row')),
+        customizerOpen: Boolean(document.querySelector('#theme-customizer')?.open),
+        summary: document.querySelector('#view-settings [data-theme-customizer-summary]')?.textContent || '',
         heading: document.querySelector('#theme-current')?.textContent || ''
       };
     })()`);
@@ -5502,6 +5504,8 @@ let priceTrapOk = false;
         appearanceUi.swatches === 64 &&
         appearanceUi.colorInputs === 0 &&
         appearanceUi.customRow === false &&
+        appearanceUi.customizerOpen === false &&
+        appearanceUi.summary.includes('Matte palette + intensity') &&
         appearanceUi.heading === 'Nyxih Blue'
     );
     if (!appearanceUiOk) console.log('SMOKE_APPEARANCE ' + JSON.stringify(appearanceUi, null, 2));
@@ -5515,6 +5519,10 @@ let priceTrapOk = false;
     );
     await wait(750);
     await companionWindow.webContents.executeJavaScript(
+      "document.querySelector('#theme-customizer > summary')?.click(); true"
+    );
+    await wait(250);
+    await companionWindow.webContents.executeJavaScript(
       "document.querySelector('#view-settings .theme-role[data-role=\"title\"] [data-role-color=\"title\"][data-color=\"#7d3a35\"]')?.click(); true"
     );
     await wait(650);
@@ -5524,6 +5532,8 @@ let priceTrapOk = false;
       title: getComputedStyle(document.body).getPropertyValue('--title').trim(),
       selectedTitleSwatch: Boolean(document.querySelector('#view-settings .theme-role[data-role="title"] [data-role-color="title"][data-color="#7d3a35"].is-selected')),
       resetDisabled: Boolean(document.querySelector('#view-settings #theme-roles-reset')?.disabled),
+      customizerOpen: Boolean(document.querySelector('#theme-customizer')?.open),
+      summary: document.querySelector('#view-settings [data-theme-customizer-summary]')?.textContent || '',
       cardSelected: document.querySelector('#view-settings .theme-card[aria-selected="true"]')?.dataset.theme || ''
     }))()`);
     await companionWindow.webContents.executeJavaScript(
@@ -5537,7 +5547,9 @@ let priceTrapOk = false;
     await wait(550);
     const afterRoleReset = await companionWindow.webContents.executeJavaScript(`(() => ({
       title: getComputedStyle(document.body).getPropertyValue('--title').trim(),
-      resetDisabled: Boolean(document.querySelector('#view-settings #theme-roles-reset')?.disabled)
+      resetDisabled: Boolean(document.querySelector('#view-settings #theme-roles-reset')?.disabled),
+      customizerOpen: Boolean(document.querySelector('#theme-customizer')?.open),
+      summary: document.querySelector('#view-settings [data-theme-customizer-summary]')?.textContent || ''
     }))()`);
     await companionWindow.webContents.executeJavaScript(
       "document.querySelector('#view-settings .theme-card[data-theme=\"blue\"]')?.click(); true"
@@ -5546,6 +5558,7 @@ let priceTrapOk = false;
     const backToBlue = await companionWindow.webContents.executeJavaScript(`(() => ({
       theme: document.documentElement.dataset.theme,
       mode: document.documentElement.dataset.mode,
+      customizerOpen: Boolean(document.querySelector('#theme-customizer')?.open),
       cardSelected: document.querySelector('#view-settings .theme-card[aria-selected="true"]')?.dataset.theme || ''
     }))()`);
     themeUiClickOk = Boolean(
@@ -5554,11 +5567,16 @@ let priceTrapOk = false;
         clickedRole.title === '#7d3a35' &&
         clickedRole.selectedTitleSwatch &&
         clickedRole.resetDisabled === false &&
+        clickedRole.customizerOpen === true &&
+        clickedRole.summary.includes('1 custom role') &&
         clickedRole.cardSelected === 'samaritan' &&
         afterRoleReset.title === '#121315' &&
         afterRoleReset.resetDisabled === true &&
+        afterRoleReset.customizerOpen === false &&
+        afterRoleReset.summary.includes('Matte palette + intensity') &&
         backToBlue.theme === 'blue' &&
         backToBlue.mode === 'dark' &&
+        backToBlue.customizerOpen === false &&
         backToBlue.cardSelected === 'blue'
     );
     if (!themeUiClickOk) {
