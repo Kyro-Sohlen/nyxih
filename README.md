@@ -66,6 +66,26 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1
+
+- **Price Check: 20 listings up front, no Load more (1.0.1).** The first check
+  now fetches **20 listings** in two parallel ten-listing batches — the familiar
+  Awakened-style first page. There is no Load more button: the fixed ten-row
+  listings area scrolls through all 20, and short results still keep blank
+  space. The popup opens at the same height with or without prices (38px shorter
+  now that the Load more row is gone).
+- **Trade Search: fixed card colours + per-zone translucency (1.0.1).** Listing
+  cards keep their GGG dark-tooltip palette (white text, PoE blue/gold/prefix/
+  suffix/rune/rarity colours, fixed borders and actions) in **every app theme**;
+  light themes no longer darken the card text. The middle item-tooltip column
+  is 30% see-through (`rgba(0, 0, 0, 0.70)`) and the item-art and
+  price/buttons columns are 50% see-through (`rgba(0, 0, 0, 0.50)`), so the
+  Trade Search panel behind tints each zone. On the right, the price, seller and
+  “listed …” text now use the old “Negotiable Price” brown, with the label in a
+  slightly weaker brown; the fee stays a brighter gold.
+- **Services New request popup:** the **Invite** button is now green instead of
+  the Services gold; Decline stays red.
+
 ## Status: 1.0.0
 
 - **Nyxih 1.0.0 — first stable release (2026-12-17).** The campaign companion,
@@ -1090,7 +1110,7 @@ check/download/install controls. See [Documentation/UPDATES.md](Documentation/UP
 
 Nyxih is free and open source under **[GPL-3.0-only](LICENSE)**. The source and
 the corresponding source for release binaries live in this repository
-(`v1.0.0` tag for the 1.0.0 release). There is no warranty; see `LICENSE`.
+(release tags such as `v1.0.1` and `v1.0.0`). There is no warranty; see `LICENSE`.
 
 - **[NOTICE.md](NOTICE.md)** — third-party software, fonts, data sources and
   trademarks, including the Fontin font (by Jos Buivenga / exljbris, used under

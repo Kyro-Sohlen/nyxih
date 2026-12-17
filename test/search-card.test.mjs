@@ -239,10 +239,45 @@ test('Fontin small caps, white/element values, cyan runes, sockets on art and th
   assert.match(block('.ggg-stat strong'), /var\(--ggg-sc-font\)/);
   assert.match(block('.ggg-side'), /font-family:\s*var\(--ggg-font\)/);
 
-  // Listing cards have a black background (like GGG's item tooltip); rarity
-  // stays in the edge/title and the old glass gradient is gone.
-  assert.match(card, /background:\s*#000;/);
+  // The card itself is transparent; the middle item column is 70% opaque black
+  // (30% see-through) and the artwork/trade columns are 50% opaque black
+  // (50% see-through), so the Trade Search panel behind tints both zones.
+  assert.match(card, /background:\s*transparent;/);
   assert.doesNotMatch(card, /background:\s*linear-gradient/);
+  const zoneInfo = css.match(/\.result-card\.ggg-card \.ggg-layout > \.ggg-info\s*\{[\s\S]*?\n\}/);
+  const zoneOutside = css.match(/\.result-card\.ggg-card \.ggg-layout > \.ggg-item,\s*\.result-card\.ggg-card \.ggg-layout > \.ggg-side\s*\{[\s\S]*?\n\}/);
+  assert.ok(zoneInfo, 'middle tooltip column background rule exists');
+  assert.ok(zoneOutside, 'art and trade column background rule exists');
+  assert.match(zoneInfo[0], /background:\s*rgba\(0, 0, 0, 0\.70\);/);
+  assert.match(zoneOutside[0], /background:\s*rgba\(0, 0, 0, 0\.50\);/);
+  // Fixed GGG palette: card-local tokens keep the card identical in dark and
+  // light themes. The --ggg-* aliases resolve to these local values; the
+  // Price Check expanded tooltip keeps its themed --well-bg surface.
+  assert.match(card, /--ggg-blue:\s*var\(--poe-mod-explicit\)/);
+  assert.match(card, /--poe-mod-explicit:\s*#8c8ce8;/);
+  assert.match(card, /--poe-rarity-normal:\s*#c8c8c8;/);
+  assert.match(card, /--poe-rarity-magic:\s*#8888ff;/);
+  assert.match(card, /--poe-rarity-rare:\s*#ffff77;/);
+  assert.match(card, /--poe-rarity-unique:\s*#af6025;/);
+  assert.match(card, /--text:\s*#d6d3cc;/);
+  assert.match(card, /--muted:\s*#9aa1ab;/);
+  assert.match(card, /--stroke:\s*rgba\(255, 255, 255, 0\.08\);/);
+  assert.match(card, /--brass:\s*#b79a68;/);
+  assert.match(card, /--good:\s*#86b892;/);
+  assert.match(card, /--warn:\s*#d0ac6d;/);
+  assert.match(card, /--danger:\s*#c47c7c;/);
+  assert.match(card, /--rail-bg:\s*#0c0f13;/);
+  // Right-side trade panel: the whites/greys adopt the old Negotiable Price
+  // brown; the label itself is a slightly weaker brown.
+  assert.match(card, /--ggg-side-text:\s*#c4ac83;/);
+  assert.match(card, /--ggg-side-label:\s*#b79a68;/);
+  assert.match(block('.ggg-side-label'), /color:\s*var\(--ggg-side-label\)/);
+  assert.match(block('.ggg-price'), /color:\s*var\(--ggg-side-text\)/);
+  assert.match(block('.ggg-price strong'), /color:\s*var\(--ggg-side-text\)/);
+  assert.match(block('.ggg-currency'), /color:\s*var\(--ggg-side-text\)/);
+  assert.match(block('.ggg-listed'), /color:\s*var\(--ggg-side-text\)/);
+  assert.match(block('.ggg-seller .result-account'), /color:\s*var\(--ggg-side-text\)/);
+  assert.match(block('.price-detail-ggg'), /background:\s*var\(--well-bg\)/);
   assert.match(card, /border:\s*1px solid var\(--stroke\)/);
   assert.match(card, /border-left:\s*2px solid var\(--stroke-strong\)/);
   assert.match(card, /border-radius:\s*8px/);
@@ -314,8 +349,8 @@ test('Fontin small caps, white/element values, cyan runes, sockets on art and th
   // Buyout, borderless trade panel and colour-mixed action buttons.
   assert.match(css, /\.ggg-buyout\s*\{[\s\S]*?color:\s*var\(--ggg-gold\)/);
   assert.match(css, /\.ggg-pricebox\s*\{[\s\S]*?border:\s*0;/);
-  assert.match(block('.ggg-seller .result-account'), /color:\s*var\(--brass-bright\)/);
-  assert.match(block('.ggg-listed'), /color:\s*var\(--muted\)/);
+  assert.match(block('.ggg-seller .result-account'), /color:\s*var\(--ggg-side-text\)/);
+  assert.match(block('.ggg-listed'), /color:\s*var\(--ggg-side-text\)/);
   assert.match(
     css,
     /\.ggg-actions \.result-action\[data-travel-index\],\s*\n\.ggg-actions \.result-action\[data-price-travel\]\s*\{[\s\S]*?color-mix\(in srgb, var\(--good\) 55%, transparent\)/
@@ -341,11 +376,12 @@ test('rarity tinting, centred rune sockets, granted skills, league default and O
   const { mapListing } = require('../src/main/trade/client.js');
 
   // Rarity tints: normal grey, magic blue, rare yellow, unique brown; names follow rarity.
-  // Every listing background is black; rarity colour lives in the edge and title.
-  assert.match(css, /\.result-card\.ggg-card\.rarity-frame-normal\s*\{[^}]*border-color:\s*var\(--stroke\);[^}]*background:\s*#000;/);
-  assert.match(css, /\.result-card\.ggg-card\.rarity-frame-magic\s*\{[^}]*border-color:\s*color-mix\(in srgb, var\(--poe-rarity-magic\) 36%, transparent\);[^}]*background:\s*#000;/);
-  assert.match(css, /\.result-card\.ggg-card\.rarity-frame-rare\s*\{[^}]*border-color:\s*color-mix\(in srgb, var\(--poe-rarity-rare\) 34%, transparent\);[^}]*background:\s*#000;/);
-  assert.match(css, /\.result-card\.ggg-card\.rarity-frame-unique\s*\{[^}]*border-color:\s*color-mix\(in srgb, var\(--poe-rarity-unique\) 48%, transparent\);[^}]*background:\s*#000;/);
+  // Rarity frames stay transparent (the three column backgrounds own the
+  // per-area opacity); rarity colour lives in the edge and title.
+  assert.match(css, /\.result-card\.ggg-card\.rarity-frame-normal\s*\{[^}]*border-color:\s*var\(--stroke\);[^}]*background:\s*transparent;/);
+  assert.match(css, /\.result-card\.ggg-card\.rarity-frame-magic\s*\{[^}]*border-color:\s*color-mix\(in srgb, var\(--poe-rarity-magic\) 36%, transparent\);[^}]*background:\s*transparent;/);
+  assert.match(css, /\.result-card\.ggg-card\.rarity-frame-rare\s*\{[^}]*border-color:\s*color-mix\(in srgb, var\(--poe-rarity-rare\) 34%, transparent\);[^}]*background:\s*transparent;/);
+  assert.match(css, /\.result-card\.ggg-card\.rarity-frame-unique\s*\{[^}]*border-color:\s*color-mix\(in srgb, var\(--poe-rarity-unique\) 48%, transparent\);[^}]*background:\s*transparent;/);
   // Hover must not overwrite the rarity edge colour.
   assert.doesNotMatch(css, /\.result-card\.ggg-card:hover\s*\{[^}]*border-color/);
   // Abyss/desecrated mods get the green edge fade like the GGG site.

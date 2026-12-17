@@ -1096,8 +1096,14 @@ check(
     read('src/renderer/styles/search-ggg.css').includes('--ggg-corrupt: var(--poe-mod-corrupt)') &&
     read('src/renderer/styles/search-ggg.css').includes('@font-face') &&
     read('src/renderer/styles/search-ggg.css').includes('font-family: "Fontin SmallCaps"') &&
-      read('src/renderer/styles/search-ggg.css').includes('background: #000;') &&
-      read('src/renderer/styles/search-ggg.css').includes('.result-card.ggg-card.rarity-frame-unique {\n  border-color: color-mix(in srgb, var(--poe-rarity-unique) 48%, transparent);\n  background: #000;\n}') &&
+      read('src/renderer/styles/search-ggg.css').includes('.result-card.ggg-card .ggg-layout > .ggg-info {\n  background: rgba(0, 0, 0, 0.70);\n}') &&
+      read('src/renderer/styles/search-ggg.css').includes('.result-card.ggg-card .ggg-layout > .ggg-item,\n.result-card.ggg-card .ggg-layout > .ggg-side {\n  background: rgba(0, 0, 0, 0.50);\n}') &&
+      read('src/renderer/styles/search-ggg.css').includes('.result-card.ggg-card.rarity-frame-unique {\n  border-color: color-mix(in srgb, var(--poe-rarity-unique) 48%, transparent);\n  background: transparent;\n}') &&
+      read('src/renderer/styles/search-ggg.css').includes('--ggg-side-text: #c4ac83;') &&
+      read('src/renderer/styles/search-ggg.css').includes('--ggg-side-label: #b79a68;') &&
+      read('src/renderer/styles/search-ggg.css').includes('--poe-mod-explicit: #8c8ce8;') &&
+      read('src/renderer/styles/search-ggg.css').includes('--poe-rarity-rare: #ffff77;') &&
+      read('src/renderer/styles/search-ggg.css').includes('--text: #d6d3cc;') &&
     read('src/renderer/styles/search-ggg.css').includes('border-left: 2px solid var(--stroke-strong)') &&
     read('src/renderer/styles/search-ggg.css').includes('.ggg-head {') &&
     read('src/renderer/styles/search-ggg.css').includes('background: transparent;') &&
@@ -1645,16 +1651,16 @@ check(
     read('src/renderer/js/views/price.js').includes('ctx.setMaxLive(input.dataset.max, raw === \'\' ? NaN : Number(raw))') &&
     read('src/main/main.js').includes('priceFirstClickOk') &&
     read('src/main/main.js').includes('priceToggleDeferredOk') &&
-    read('test/price-latency.test.mjs').includes('Price Check first page defaults to one 10-listing fetch batch') &&
+      read('test/price-latency.test.mjs').includes('Price Check fetches 20 listings up front in two parallel ten-listing batches') &&
     read('docs/PRICE-CHECK-PERFORMANCE.md').includes('First Search click lost after editing') &&
     read('docs/PRICE-CHECK-PERFORMANCE.md').includes('Listing payload reuse'),
   'Editing a min/max must not replace the Search button under the mouse, and filter toggles must not silently auto-search'
 );
 check(
-  'Price Check fetches ten listings first, reuses listing payloads and never blocks on chaos rates',
-  read('src/main/trade/client.js').includes('const LISTING_DEFAULT = 10;') &&
-    read('src/renderer/js/price-window.js').includes('listingLimit: 10,') &&
-    read('src/main/ipc.js').includes('Number(payload.listingLimit) || 10') &&
+      'Price Check fetches twenty listings first in two parallel batches, reuses listing payloads and never blocks on chaos rates',
+      read('src/main/trade/client.js').includes('const LISTING_DEFAULT = 20;') &&
+      read('src/renderer/js/price-window.js').includes('listingLimit: 20,') &&
+      read('src/main/ipc.js').includes('Math.min(20, Number(payload.listingLimit) || 20)') &&
     read('src/main/trade/client.js').includes('const listingEntryCache = new TtlCache') &&
     read('src/main/trade/client.js').includes('options.entryCache || listingEntryCache') &&
     read('src/main/trade/client.js').includes("onProgress('fetch-cache-hit'") &&
@@ -1666,7 +1672,7 @@ check(
     read('test/price-latency.test.mjs').includes('mixed-currency ordering never waits for missing bulk-exchange rates') &&
     read('docs/PRICE-CHECK-PERFORMANCE.md').includes('900 ms') &&
     read('src/main/main.js').includes('priceStartCount'),
-  'First price must need one search + one fetch; filter edits must reuse payloads and skip the old 900 ms chaos-rate wait'
+      'First price must need one search + two parallel ten-listing fetch batches; filter edits must reuse payloads and skip the old 900 ms chaos-rate wait'
 );
 check(
   'game databases are selected from the running game profile, never inferred from item text',
@@ -2212,6 +2218,9 @@ check(
       !popup.includes('Astra') &&
       popupHtml.includes('incoming-root') &&
       popupCss.includes('.incoming-popup') &&
+      popupCss.includes('.incoming-actions .svc-btn-primary[data-action="invite"]') &&
+      popupCss.includes('var(--good) 55%, transparent') &&
+      popupCss.includes('var(--good) 16%, transparent') &&
       menu.includes('data-open-incoming-live="1"') &&
       menu.includes('incomingRequestState') &&
       menu.includes('No active request right now') &&

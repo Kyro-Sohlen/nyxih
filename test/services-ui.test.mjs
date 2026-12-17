@@ -563,6 +563,10 @@ test('Services window and incoming popup are live-wired with no sample data or p
   assert.match(incomingCss, /\.incoming-popup/);
   assert.match(incomingCss, /border-radius: 13px/);
   assert.match(incomingCss, /\.incoming-notice/);
+  // Invite is the positive action: green (not the Services gold); Close keeps
+  // the gold primary treatment for non-actionable requests.
+  assert.match(incomingCss, /\.incoming-actions \.svc-btn-primary\[data-action="invite"\]\s*\{[\s\S]*?border-color:\s*color-mix\(in srgb, var\(--good\) 55%, transparent\);[\s\S]*?background:\s*color-mix\(in srgb, var\(--good\) 16%, transparent\);[\s\S]*?color:\s*var\(--good\);/);
+  assert.match(incomingCss, /\.incoming-actions \.svc-btn-primary\[data-action="invite"\]:hover\s*\{[\s\S]*?border-color:\s*var\(--good\);[\s\S]*?background:\s*color-mix\(in srgb, var\(--good\) 26%, transparent\);/);
 
   // Menu and window copy stay accurate about one-action/no-automation safety.
   assert.match(js, /Nyxih never auto-accepts, auto-invites or retries/);

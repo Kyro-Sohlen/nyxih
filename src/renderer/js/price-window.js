@@ -1,9 +1,6 @@
 import {
   render,
   bind,
-  appendLoadedListings,
-  appendListingRows,
-  updateListingsChrome,
   currencyValueFor,
   formatCurrencyValue
 } from './views/price.js';
@@ -48,7 +45,7 @@ const ctx = {
   busy: null,
   maxs: {},
   widenLevel: 0,
-  listingLimit: 10,
+  listingLimit: 20,
   dirty: false,
   mode: 'stats',
   savedStats: null,
@@ -63,7 +60,6 @@ const ctx = {
   priceCheck,
   searchNow,
   widen,
-  loadMore,
   toggleFilter,
   toggleSocketFilter,
   toggleIlvlFilter,
@@ -246,16 +242,6 @@ function draw() {
   }
   const nextScroller = root.querySelector('.price-scroll');
   if (nextScroller) nextScroller.scrollTop = scroll;
-  // If a redraw happens while Load more is still fetching (for example when a
-  // row is expanded), only its button may look busy; keep that state on the
-  // fresh button instead of re-enabling it mid-request.
-  if (
-    activeLoadMore &&
-    activeLoadMore.trade === ctx.trade &&
-    activeLoadMore.generation === checkGeneration
-  ) {
-    setLoadMoreBusy(root.querySelector('.listings-card [data-action="load-more"]'), true);
-  }
   updateFooter();
   requestFit();
   void prefetchBulkItemInfo();
@@ -324,9 +310,9 @@ function fitPriceNow() {
     const inner = scroller ? scroller.firstElementChild : null;
     let scrollHeight = inner ? inner.offsetHeight : scroller ? scroller.scrollHeight : root.scrollHeight;
 
-    // The LISTINGS card itself reserves ten collapsed rows plus the Load more
-    // row (CSS), so its natural height is already the default at any result
-    // count; extra loaded rows scroll inside the list.
+    // The LISTINGS card itself reserves ten collapsed rows (CSS), so its
+    // natural height is already the default at any result count; rows 11-20
+    // scroll inside the list.
 
     const content = (fixed ? fixed.offsetHeight + 8 : 0) + scrollHeight;
     if (!content) return Promise.resolve(false);
@@ -1007,7 +993,7 @@ async function manualUse() {
       league: ctx.league || undefined,
       mins: {},
       maxs: {},
-      listingLimit: ctx.listingLimit || 10
+      listingLimit: ctx.listingLimit || 20
       }),
       new Promise((_resolve, reject) => {
         setTimeout(() => reject(new Error('The trade API did not answer in time. Try again.')), 25_000);
@@ -1129,12 +1115,6 @@ document.addEventListener('click', (event) => {
 
 let checkInFlight = false;
 let checkGeneration = 0;
-// Exactness of the check that produced the rows on screen; Load more repeats the
-// same selection instead of re-running the looser automatic search.
-let lastExactSelection = false;
-// In-flight Load more token: { trade, generation }. Compared by identity so a
-// response from a superseded result, filter edit or new check is ignored.
-let activeLoadMore = null;
 
 function applyOptions(opts) {
   if ('enabledIds' in opts) {
@@ -1151,7 +1131,7 @@ function applyOptions(opts) {
   if ('corruptedOnly' in opts) ctx.corruptedOnly = Boolean(opts.corruptedOnly);
   if ('socketEnabled' in opts) ctx.socketEnabled = Boolean(opts.socketEnabled);
   if ('widenLevel' in opts) ctx.widenLevel = Number(opts.widenLevel) || 0;
-  if ('listingLimit' in opts) ctx.listingLimit = Number(opts.listingLimit) || 10;
+  if ('listingLimit' in opts) ctx.listingLimit = Number(opts.listingLimit) || 20;
   if (typeof opts.itemText === 'string') ctx.lastItemText = opts.itemText;
 }
 
@@ -1207,7 +1187,7 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
         fromOcr: ctx.fromOcr === true,
         mins: ctx.mins,
         maxs: ctx.maxs,
-        listingLimit: ctx.listingLimit || 10,
+        listingLimit: ctx.listingLimit || 20,
         exactBase: ctx.exactBase,
         fracturedOnly: ctx.fracturedOnly,
         corruptedOnly: ctx.corruptedOnly,
@@ -1237,8 +1217,7 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
     ctx.openListings.clear();
     ctx.dirty = false;
     if (result.ok) {
-      lastExactSelection = exactSelection === true;
-      ctx.listingLimit = result.listingLimit || ctx.listingLimit || 10;
+      ctx.listingLimit = result.listingLimit || ctx.listingLimit || 20;
     }
     if (result.ok && !result.needsUnique && Array.isArray(result.filters)) {
       ctx.enabledIds = result.filters.filter((filter) => filter.enabled).map((filter) => filter.key || filter.id);
@@ -1332,146 +1311,6 @@ function widen() {
   const current = (ctx.trade && ctx.trade.widenLevel) || 0;
   ctx.widenLevel = Math.min(4, current + 1);
   void runCheck({ exactSelection: true, force: true });
-}
-
-/* ---------------- in-place Load more ---------------- */
-
-/**
- * Load more is deliberately append-only: it never touches ctx.busy, the
- * tradeStatus, the Search button, the header spinner or the window fit. Only
- * the Load more button itself may show a disabled/aria-busy state while the
- * next page is fetched; the popup must not flicker or rebuild.
- */
-
-// Only the Load more button may look busy. Its label never changes (the button
-// keeps its min-width), so the reserved row cannot resize or reflow.
-function setLoadMoreBusy(button, busy) {
-  if (!button) return;
-  button.disabled = Boolean(busy);
-  if (busy) button.setAttribute('aria-busy', 'true');
-  else button.removeAttribute('aria-busy');
-}
-
-// The response is only allowed to touch the DOM if the exact trade/check that
-// started it is still the one on screen and no filter edit or new check
-// superseded it while the fetch was in flight.
-function loadMoreIsCurrent(token) {
-  return (
-    token.generation === checkGeneration &&
-    ctx.trade === token.trade &&
-    !ctx.dirty &&
-    !ctx.manualOpen &&
-    ctx.tradeStatus !== 'loading' &&
-    !ctx.busy
-  );
-}
-
-async function loadMore() {
-  const trade = ctx.trade;
-  if (!trade || !trade.ok || !trade.canLoadMore || ctx.manualOpen) return;
-  // A running search or filter edit owns the next result: appending rows from
-  // the old query would mix two different searches.
-  if (ctx.tradeStatus === 'loading' || ctx.busy || checkInFlight) return;
-  if (ctx.dirty) {
-    toast('Filters changed — press Search to apply them before loading more.');
-    return;
-  }
-  const generation = checkGeneration;
-  // Rapid double click: one page at a time for this result. A genuinely new
-  // result/check gets a different token and can load immediately.
-  if (activeLoadMore && activeLoadMore.trade === trade && activeLoadMore.generation === generation) {
-    return;
-  }
-  const button = root.querySelector('.listings-card [data-action="load-more"]');
-  if (!button) return;
-  const currentLimit = Number(trade.listingLimit) || Number(ctx.listingLimit) || 10;
-  const step = Number(trade.nextListingCount) > 0 ? Number(trade.nextListingCount) : 10;
-  const targetLimit = Math.min(30, currentLimit + step);
-  if (targetLimit <= currentLimit) return;
-
-  const token = { trade, generation };
-  activeLoadMore = token;
-  setLoadMoreBusy(button, true);
-
-  try {
-    // Deliberately do not update ctx.requestId: the parse previews main sends
-    // while re-running the search for this page carry this requestId and must
-    // be ignored, otherwise they would replace the loaded rows with a loading
-    // card.
-    const result = await Promise.race([
-      window.nyxih.priceCheck({
-        requestId: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-        enabledIds: ctx.enabledIds,
-        widenLevel: ctx.widenLevel || 0,
-        itemText: ctx.lastItemText || undefined,
-        league: ctx.league || undefined,
-        fromOcr: ctx.fromOcr === true,
-        mins: ctx.mins,
-        maxs: ctx.maxs,
-        listingLimit: targetLimit,
-        exactBase: ctx.exactBase,
-        fracturedOnly: ctx.fracturedOnly,
-        corruptedOnly: ctx.corruptedOnly,
-        uniqueName: ctx.uniqueName || undefined,
-        exactSelection: lastExactSelection === true,
-        nonCorruptedOnly: ctx.nonCorruptedOnly === true,
-        socketEnabled: ctx.socketEnabled
-      }),
-      new Promise((_resolve, reject) => {
-        setTimeout(() => reject(new Error('The trade API did not answer in time. Try again.')), 25_000);
-      })
-    ]);
-
-    if (!loadMoreIsCurrent(token)) {
-      // A newer check, filter edit, manual card or item replaced the result.
-      // Leave that newer DOM alone; restore the old button only if it is still
-      // attached (e.g. a filter edit that did not redraw).
-      setLoadMoreBusy(button.isConnected ? button : null, false);
-      return;
-    }
-    if (!result || result.reason === 'superseded') {
-      setLoadMoreBusy(root.querySelector('.listings-card [data-action="load-more"]'), false);
-      return;
-    }
-    if (!result.ok) throw new Error(result.message || 'Could not load more listings.');
-
-    const { added, merged } = appendLoadedListings(trade, result);
-    if (!added.length) {
-      if (!merged.canLoadMore) {
-        // Nothing left to load: drop the button, keep the 38px row reserved.
-        ctx.trade = merged;
-        ctx.listingLimit = merged.listingLimit || ctx.listingLimit;
-        updateListingsChrome(root, {
-          shown: root.querySelectorAll('.listings-card .listing-list .listing').length,
-          listingOrder: merged.listingOrder,
-          canLoadMore: false
-        });
-        return;
-      }
-      throw new Error('No new listings came back. Try again.');
-    }
-
-    const appended = appendListingRows(root, added, ctx);
-    if (!appended) throw new Error('Could not show the new listings. Try again.');
-    // Only now adopt the new page: the DOM, ctx.trade.listings and the row
-    // click handlers (which look listings up in ctx.trade) stay in agreement.
-    ctx.trade = merged;
-    ctx.listingLimit = merged.listingLimit || ctx.listingLimit;
-    updateListingsChrome(root, {
-      shown: root.querySelectorAll('.listings-card .listing-list .listing').length,
-      listingOrder: merged.listingOrder,
-      canLoadMore: merged.canLoadMore
-    });
-  } catch (error) {
-    if (loadMoreIsCurrent(token)) {
-      setLoadMoreBusy(root.querySelector('.listings-card [data-action="load-more"]'), false);
-      toast(error?.message || 'Could not load more listings.', 'error');
-    } else {
-      setLoadMoreBusy(button.isConnected ? button : null, false);
-    }
-  } finally {
-    if (activeLoadMore === token) activeLoadMore = null;
-  }
 }
 
 function toggleFilter(id) {
@@ -1770,7 +1609,7 @@ window.nyxih.onPriceBegin((payload) => {
   // not rebuild the DOM twice before the first frame.
   // A new item is not a filter tweak: run immediately and show the full loading
   // state instead of the debounced background refresh.
-  priceCheck({ itemText: text, enabledIds: undefined, mins: {}, maxs: {}, widenLevel: 0, listingLimit: 10, immediate: true });
+  priceCheck({ itemText: text, enabledIds: undefined, mins: {}, maxs: {}, widenLevel: 0, listingLimit: 20, immediate: true });
   // Readiness is signalled once the parsed preview (or first result) is painted
   // and fitted; see finishInitialPaint(). No loading card is shown first.
   void refreshRateBudget();

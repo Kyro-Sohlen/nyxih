@@ -1,6 +1,6 @@
 # Nyxih — notices, credits and third-party attributions
 
-**Applies to:** Nyxih 1.0.0 for Windows and the source in this repository.
+**Applies to:** Nyxih 1.0.x (current release 1.0.1) for Windows and the source in this repository.
 **Project:** Nyxih — an unofficial, fan-made campaign companion, overlay, Price Check and Trade Search tool for Path of Exile 1 and Path of Exile 2.
 **Repository:** <https://github.com/Kyro-Sohlen/nyxih> · **Licence:** GPL-3.0-only ([LICENSE](LICENSE))
 **Last updated:** 2026-12-17
@@ -16,7 +16,7 @@ and [Documentation/TOS-NOTES.md](Documentation/TOS-NOTES.md).
   version 3 only** (`GPL-3.0-only`). The full licence text is in [LICENSE](LICENSE).
   Copyright (C) 2026 Nyxih contributors.
 - The corresponding source for release binaries is this repository at the matching
-  release tag — `v1.0.0` for the 1.0.0 release. Build instructions are in the
+  release tag — e.g. `v1.0.1` for 1.0.1, `v1.0.0` for 1.0.0. Build instructions are in the
   [README](README.md).
 - Nyxih is provided **without warranty**, including the warranty and liability terms in
   sections 15–17 of the GPL.
@@ -47,7 +47,7 @@ and [Documentation/TOS-NOTES.md](Documentation/TOS-NOTES.md).
 
 ## 3. Third-party software
 
-Nyxih is built with the following software. Versions are those used for the 1.0.0 build;
+Nyxih is built with the following software. Versions are those used for the 1.0.x builds;
 the full licence texts are distributed with the corresponding packages and, for Electron
 and Chromium, with the packaged application.
 

@@ -1,5 +1,129 @@
 # Changelog
 
+## 1.0.1 - 2026-12-17 — 20-listing Price Check + theme-proof Trade Search cards
+
+### What the user asked for
+
+- **Exact APT parity for Price Check:** fetch 20 listings on the first load and
+  remove **Load more**, because a 20-listing first page is what people are used
+  to from Awakened PoE Trade.
+- **Trade Search cards are fixed-coloured:** light themes must not change the
+  GGG-style listing cards' colours.
+- **Translucent card background:** 70% opaque black (`rgba(0, 0, 0, 0.70)`) so
+  the Trade Search panel behind the card shows through slightly in both dark and
+  light styles. (Not transparency to the game — the card background vs. the
+  trade panel.)
+- Follow-up in the same request: the middle item-tooltip column should be **30%
+  see-through** (`rgba(0, 0, 0, 0.70)`), while the outer item-art and
+  price/buttons columns should be **50% see-through** (`rgba(0, 0, 0, 0.50)`).
+- On the right (trade/currency) side, the white/grey values should adopt the
+  “Negotiable Price” colour, while “Negotiable Price” itself becomes a slightly
+  weaker brown.
+- The Services **New request** popup’s **Invite** button should be **green**,
+  not the Services gold.
+- The trailing “plus” in the request was a typo; nothing else was requested.
+
+### Price Check — 20 up front, no Load more
+
+- `src/main/trade/client.js`: `LISTING_DEFAULT` 10 → **20**, `LISTING_MAX` 30 →
+  **20**. `src/main/ipc.js` clamps the incoming limit to 10–20 with a default
+  of 20. The existing `fetchListingResults` already splits ids into
+  `FETCH_BATCH = 10` chunks and runs them with `Promise.allSettled`, so 20 ids
+  become **two parallel ten-listing fetch batches** — the same shape as APT's
+  first page.
+- `src/renderer/js/price-window.js`: every entry path (state default, new item,
+  runCheck, manual-use preview, option parser) now asks for 20. The Load more
+  code (`loadMore`, busy token, stale guards, `lastExactSelection`), append
+  helpers (`appendLoadedListings`, `appendListingRows`, `updateListingsChrome`)
+  and imports were removed.
+- `src/renderer/js/views/price.js` + `views.css`: no Load more button, no
+  reserved row, no load-more binding; the fixed ten-row listings viewport
+  (396 px) remains and scrolls through the 20 fetched rows. Preview and final
+  window heights still match; both are 38 px shorter than 1.0.0 now that the
+  button row is gone.
+- **Why not APT's hidden extra fetches:** APT shows 20 rows but collapses
+  same-seller/same-price duplicates; if fewer than 7 ungrouped / 10 grouped
+  results remain it silently fetches another 10 at a time (up to 100) to fill
+  those 20 rows. Nyxih lists every listing individually, so hidden padding
+  would only spend GGG's rate budget on duplicates. Simple 20 upfront, no
+  grouping, no hidden requests.
+- **Renderer harness** (`price-twenty-harness.cjs`): initial `priceCheck`
+  request carries `listingLimit: 20`; no `.listing-more-row` or load-more button
+  in preview or final; preview/final fit heights identical (2 listings 914/914,
+  0 listings 914/914, 20 listings 960/960); card 450.19 px; list 396 px; 20 rows
+  have client 396 / scroll 796; 0 renderer errors.
+- Tests updated (`test/price-latency.test.mjs`, `test/price-ggg-and-updates.test.mjs`)
+  to pin 20/20 defaults, two parallel 10-batches, no Load more path, 20 rendered
+  rows, and fixed-area height; overlay audit updated from 10/30 to 20/20.
+
+### Trade Search — fixed palette + per-zone translucency
+
+- `src/renderer/styles/search-ggg.css`: the `.result-card.ggg-card` palette is
+  fixed locally (independent of dark/light theme variables): fixed `--text`,
+  `--muted`, `--faint`, `--stroke*`, `--brass*`, `--good/--warn/--danger`,
+  `--poe-mod-*` (explicit/rune/fractured/desecrated/sanctified/prefix/suffix/
+  corrupt and the influence colours), `--poe-rarity-*`, element colours,
+  `--poe-tier-explicit/implicit`, `--rail-bg` and `--surface-brand-well`. The
+  existing `--ggg-*` aliases resolve to those local values, so audit and
+  Price Check `.price-detail-ggg` (left themed) keep working.
+- **Per-zone transparency:** the card base and rarity frames are transparent;
+  `.ggg-layout > .ggg-info` (middle item tooltip) is
+  `rgba(0, 0, 0, 0.70)` (30% see-through) and `.ggg-layout > .ggg-item` /
+  `.ggg-side` (art and price/actions columns) are `rgba(0, 0, 0, 0.50)`
+  (50% see-through). This matches the user's red-line split rather than a
+  uniform fill.
+- **Right-side text:** `--ggg-side-text: #c4ac83` (the former Negotiable Price
+  colour) now colours the price amount/currency, seller and “listed …” line;
+  `--ggg-side-label: #b79a68` makes “Negotiable Price:” a slightly weaker
+  brown. Fee stays the brighter fixed gold (`--warn` #d0ac6d); action buttons
+  keep their green/red/neutral fixed colours.
+- Verified in the real source smoke: dark `nyxih-search-card.png` and light
+  Samaritan `nyxih-search-card-samaritan.png` both show the fixed palette, the
+  darker middle column / lighter outer columns and readable brown side text.
+  The smoke now asserts both themes (`searchCardLightOk`): column backgrounds
+  0.7 / 0.5 / 0.5, rare title `rgb(255, 255, 119)`, explicit mod
+  `rgb(140, 140, 232)`, label `rgb(183, 154, 104)` and price/listed
+  `rgb(196, 172, 131)`.
+
+### Services — green Invite button
+
+- `src/renderer/styles/incoming-request.css`: `.incoming-actions
+  .svc-btn-primary[data-action="invite"]` now uses the green `--good` tokens
+  (55% border, 16% background, green text; 26% hover background). The
+  non-actionable “Close” primary button and the “Decline” danger button keep
+  their previous colours. Verified in `nyxih-services-incoming.png`.
+
+### Verification
+
+- **Full suite: 516 pass / 0 fail**; overlay input audit (125 checks) and
+  release-notes checker pass.
+- **Source smoke:** `SMOKE_OK`, **85 captures**, 0 renderer errors,
+  `SMOKE_PRICE_OPEN` first **224 ms** / reopen **54 ms**, `searchCardOk: true`,
+  `searchCardLightOk: true`; dark/Samaritan trade-card screenshots, the green
+  Invite popup screenshot, and the Price Check 20-listing behaviour reviewed.
+- **Installed verification (22:55 CET):** built and installed
+  `dist\Nyxih-1.0.1-setup.exe` (145,476,241 bytes) over 1.0.0 (exit 0);
+  installed `Nyxih.exe` is 1.0.1 and packaged `search-ggg.css`,
+  `incoming-request.css`, `main.js`, `client.js`, `price-window.js`,
+  `views/price.js`, `views.css` and `NOTICE.md` match source. Installed smoke:
+  `SMOKE_OK`, **stderr empty**, first **232 ms** / reopen **65 ms**. User state
+  restored; `Documents\Nyxih\Regex` byte-identical (2 files); installed 1.0.1
+  relaunched.
+- Release: pending.
+
+### Files changed
+
+- Price Check: `src/main/trade/client.js`, `src/main/ipc.js`,
+  `src/renderer/js/price-window.js`, `src/renderer/js/views/price.js`,
+  `src/renderer/styles/views.css`, `test/price-latency.test.mjs`,
+  `test/price-ggg-and-updates.test.mjs`, `scripts/overlay-input-audit.cjs`.
+- Trade Search/Services: `src/renderer/styles/search-ggg.css`,
+  `src/renderer/styles/incoming-request.css`, `test/search-card.test.mjs`,
+  `test/services-ui.test.mjs`, `src/main/main.js` (dark + light card smoke
+  checks), `scripts/overlay-input-audit.cjs`.
+- Release: `package.json`, `package-lock.json`, `version.json`, README,
+  FEATURES, docs/PRICE-CHECK-PERFORMANCE, this changelog, release notes.
+
 ## 1.0.0 - 2026-12-17 — Nyxih 1.0 (stable release)
 
 ### What the user asked for

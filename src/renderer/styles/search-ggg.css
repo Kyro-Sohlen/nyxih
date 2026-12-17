@@ -82,6 +82,58 @@
   --ggg-suffix: var(--poe-mod-suffix);
   --ggg-rune: var(--poe-mod-rune);
   --ggg-corrupt: var(--poe-mod-corrupt);
+  /* Fixed GGG item-tooltip palette: the card is game UI, not app chrome, so
+     theme changes must never recolour it. These local values win over the
+     theme tokens set on <html>; only the card's own descendants see them. */
+  --text: #d6d3cc;
+  --muted: #9aa1ab;
+  --faint: #6f7681;
+  --stroke: rgba(255, 255, 255, 0.08);
+  --stroke-strong: rgba(255, 255, 255, 0.16);
+  --hover-1: rgba(255, 255, 255, 0.04);
+  --hover-2: rgba(255, 255, 255, 0.075);
+  --well-bg: rgba(0, 0, 0, 0.28);
+  --brass: #b79a68;
+  --brass-bright: #c4ac83;
+  --brass-soft: rgba(183, 154, 104, 0.14);
+  --brass-line: rgba(183, 154, 104, 0.34);
+  --good: #86b892;
+  --warn: #d0ac6d;
+  --danger: #c47c7c;
+  --rail-bg: #0c0f13;
+  --surface-brand-well: #20242b;
+  --poe-mod-explicit: #8c8ce8;
+  --poe-mod-rune: #a8cad8;
+  --poe-mod-fractured: #c4a46e;
+  --poe-mod-desecrated: #8cbf92;
+  --poe-mod-sanctified: #d6b67e;
+  --poe-mod-searing: #cf6f48;
+  --poe-mod-eater: #69c2b7;
+  --poe-mod-shaper: #86a9e8;
+  --poe-mod-elder: #ac8fe0;
+  --poe-mod-crusader: #d2b775;
+  --poe-mod-redeemer: #83c8d4;
+  --poe-mod-hunter: #93b878;
+  --poe-mod-warlord: #cc6b61;
+  --poe-mod-synthesised: #8eafe0;
+  --poe-mod-foulborn: #b84e84;
+  --poe-mod-prefix: #e87070;
+  --poe-mod-suffix: #78a8e8;
+  --poe-mod-corrupt: #d20000;
+  --poe-rarity-normal: #c8c8c8;
+  --poe-rarity-magic: #8888ff;
+  --poe-rarity-rare: #ffff77;
+  --poe-rarity-unique: #af6025;
+  --poe-fire: #e06a3a;
+  --poe-cold: #7aa7ff;
+  --poe-lightning: #e5c07b;
+  --poe-chaos: #b18cff;
+  --poe-tier-explicit: #b8b2a6;
+  --poe-tier-implicit: #a0a0a8;
+  /* Right-side trade panel: the white/grey values adopt the old "Negotiable
+     Price" brown; the label itself is a slightly weaker brown for hierarchy. */
+  --ggg-side-text: #c4ac83;
+  --ggg-side-label: #b79a68;
   display: block;
   max-width: 1070px;
   margin: 0 auto 8px;
@@ -89,7 +141,7 @@
   border: 1px solid var(--stroke);
   border-left: 2px solid var(--stroke-strong);
   border-radius: 8px;
-  background: #000;
+  background: transparent;
   color: var(--ggg-blue);
   font-family: var(--ggg-font);
   overflow: hidden;
@@ -116,19 +168,30 @@
 }
 .result-card.ggg-card.rarity-frame-normal {
   border-color: var(--stroke);
-  background: #000;
+  background: transparent;
 }
 .result-card.ggg-card.rarity-frame-magic {
   border-color: color-mix(in srgb, var(--poe-rarity-magic) 36%, transparent);
-  background: #000;
+  background: transparent;
 }
 .result-card.ggg-card.rarity-frame-rare {
   border-color: color-mix(in srgb, var(--poe-rarity-rare) 34%, transparent);
-  background: #000;
+  background: transparent;
 }
 .result-card.ggg-card.rarity-frame-unique {
   border-color: color-mix(in srgb, var(--poe-rarity-unique) 48%, transparent);
-  background: #000;
+  background: transparent;
+}
+/* Per-area transparency: the middle item tooltip is 30% see-through
+   (rgba 0.70), while the artwork and trade/actions columns are 50% see-through
+   (rgba 0.50), so the Trade Search panel behind tints both zones naturally.
+   Higher specificity beats the transparent item/side rules further down. */
+.result-card.ggg-card .ggg-layout > .ggg-info {
+  background: rgba(0, 0, 0, 0.70);
+}
+.result-card.ggg-card .ggg-layout > .ggg-item,
+.result-card.ggg-card .ggg-layout > .ggg-side {
+  background: rgba(0, 0, 0, 0.50);
 }
 .result-card.ggg-card.rarity-frame-normal .ggg-title { color: var(--poe-rarity-normal); }
 .result-card.ggg-card.rarity-frame-normal .ggg-subtitle { color: color-mix(in srgb, var(--poe-rarity-normal) 80%, var(--muted)); }
@@ -593,7 +656,7 @@
   background: transparent;
 }
 .ggg-side-label {
-  color: var(--brass-bright);
+  color: var(--ggg-side-label);
   font: 400 12px/1.35 var(--ggg-font);
   letter-spacing: .02em;
 }
@@ -608,15 +671,15 @@
   padding: 2px 0;
   background: transparent;
   border-radius: 0;
-  color: var(--text);
+  color: var(--ggg-side-text);
   font: 14.5px/1.25 var(--ggg-font);
   white-space: nowrap;
 }
-.ggg-price strong { flex: none; font-weight: 400; color: var(--text); }
+.ggg-price strong { flex: none; font-weight: 400; color: var(--ggg-side-text); }
 .ggg-price .coin { flex: none; width: 20px; height: 20px; }
 .ggg-currency {
   min-width: 0;
-  color: var(--text);
+  color: var(--ggg-side-text);
   /* Very long currency names wrap instead of being cut off in the narrow
      1400px price column; common names still sit on one line. */
   overflow-wrap: anywhere;
@@ -627,13 +690,13 @@
 .ggg-seller { display: flex; align-items: center; justify-content: center; gap: 4px; max-width: 100%; margin-top: 2px; }
 .ggg-seller .result-account {
   max-width: 100%;
-  color: var(--brass-bright);
+  color: var(--ggg-side-text);
   font: 12.5px/1.35 var(--ggg-font);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.ggg-listed { margin-top: 2px; max-width: 100%; overflow: hidden; color: var(--muted); font: 12px/1.35 var(--ggg-font); text-overflow: ellipsis; white-space: nowrap; }
+.ggg-listed { margin-top: 2px; max-width: 100%; overflow: hidden; color: var(--ggg-side-text); font: 12px/1.35 var(--ggg-font); text-overflow: ellipsis; white-space: nowrap; }
 .ggg-actions { display: flex; justify-content: center; gap: 6px; margin-top: 6px; }
 .ggg-actions .result-action {
   width: 36px;

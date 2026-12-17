@@ -125,12 +125,11 @@ function bundledIcon(kind, name, game = 'poe1') {
 }
 
 const LEAGUES_URL = 'https://www.pathofexile.com/api/trade/data/leagues';const FETCH_BATCH = 10;
-// The price popup fits ten collapsed listings. Fetching ten first means one
-// search + one fetch for the first price (the old default of 20 needed two
-// parallel fetches, so every first check waited for the slower one). "Load 10
-// more" fetches the next batch on demand.
-const LISTING_DEFAULT = 10;
-const LISTING_MAX = 30;
+// The price popup shows 20 listings up front, like the familiar Awakened-style
+// price list: two ten-listing fetch batches run in parallel. There is no Load
+// more; the fixed ten-row viewport scrolls through all 20.
+const LISTING_DEFAULT = 20;
+const LISTING_MAX = 20;
 
 function clampListingLimit(value) {
   const number = Number(value);

@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.0",
+  "latestAppVersion": "1.0.1",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-17",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.0 — the first stable release: campaign companion and overlay for Path of Exile 1 & 2, Price Check, Trade Search, Regex tools and the Services listing board. Includes the simpler Post new forms, seamless Load more and black Trade Search listing cards. Free and open source under GPL-3.0-only.",
+  "notes": "Nyxih 1.0.1 — Price Check fetches 20 listings up front (no Load more) and Trade Search listing cards keep their fixed GGG colours with a translucent black background in every theme.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.0-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.0-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

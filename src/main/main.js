@@ -4753,7 +4753,8 @@ let manualInputFocusOk = false;
   let dividerOk = false;
   let compareRuleOk = false;
   let searchSortOk = false;
-  let searchCardOk = false;
+let searchCardOk = false;
+let searchCardLightOk = false;
   let searchGemCardOk = false;
   let searchHoverOk = false;
   let searchOtherHintOk = false;
@@ -7236,8 +7237,13 @@ let priceTrapOk = false;
         card.classList.contains('rarity-frame-rare') &&
         getComputedStyle(card.querySelector('.ggg-title')).color === expectedRare &&
         (() => { const el = card.querySelector('[data-mod-key="Gain # Life per enemy killed"] .ggg-mod-text'); return el && getComputedStyle(el).color === expectedExplicit; })() &&
-        getComputedStyle(card).backgroundColor === 'rgb(0, 0, 0)' &&
+        getComputedStyle(card.querySelector('.ggg-info')).backgroundColor === 'rgba(0, 0, 0, 0.7)' &&
+        getComputedStyle(card.querySelector('.ggg-item')).backgroundColor === 'rgba(0, 0, 0, 0.5)' &&
+        getComputedStyle(card.querySelector('.ggg-side')).backgroundColor === 'rgba(0, 0, 0, 0.5)' &&
         getComputedStyle(card).backgroundImage === 'none' &&
+        getComputedStyle(card.querySelector('.ggg-side-label')).color === 'rgb(183, 154, 104)' &&
+        getComputedStyle(card.querySelector('.ggg-price')).color === 'rgb(196, 172, 131)' &&
+        getComputedStyle(card.querySelector('.ggg-listed')).color === 'rgb(196, 172, 131)' &&
         getComputedStyle(card.querySelector('.ggg-head')).backgroundColor === 'rgba(0, 0, 0, 0)' &&
         getComputedStyle(card.querySelector('.ggg-title')).fontFamily.toLowerCase().includes('fontin smallcaps') &&
         card.querySelector('.ggg-mod .ggg-tier-base')?.textContent === '' &&
@@ -7278,6 +7284,28 @@ let priceTrapOk = false;
       "window.nyxih.updateSettings({ ui: { theme: 'samaritan', themeRoles: {} } })"
     );
     await wait(550);
+    // Samaritan is a light theme: the listing card is game UI and must keep the
+    // same fixed GGG palette + translucent black fill instead of flipping text
+    // and accents to the light theme's dark variants.
+    searchCardLightOk = await searchWindow.webContents.executeJavaScript(`(() => {
+      const card = document.querySelector('.ggg-card');
+      if (!card) return false;
+      const title = card.querySelector('.ggg-title');
+      const mod = card.querySelector('[data-mod-key="Gain # Life per enemy killed"] .ggg-mod-text') || card.querySelector('.ggg-mod .ggg-mod-text');
+      const price = card.querySelector('.ggg-price');
+      const label = card.querySelector('.ggg-side-label');
+      const listed = card.querySelector('.ggg-listed');
+      const cs = (el) => (el ? getComputedStyle(el) : null);
+      return cs(card.querySelector('.ggg-info'))?.backgroundColor === 'rgba(0, 0, 0, 0.7)' &&
+        cs(card.querySelector('.ggg-item'))?.backgroundColor === 'rgba(0, 0, 0, 0.5)' &&
+        cs(card.querySelector('.ggg-side'))?.backgroundColor === 'rgba(0, 0, 0, 0.5)' &&
+        cs(card).backgroundImage === 'none' &&
+        cs(title)?.color === 'rgb(255, 255, 119)' &&
+        cs(mod)?.color === 'rgb(140, 140, 232)' &&
+        cs(label)?.color === 'rgb(183, 154, 104)' &&
+        cs(price)?.color === 'rgb(196, 172, 131)' &&
+        cs(listed)?.color === 'rgb(196, 172, 131)';
+    })()`);
     await capture(searchWindow, 'search-card-samaritan');
     await companionWindow.webContents.executeJavaScript(
       "window.nyxih.updateSettings({ ui: { theme: 'blue', themeRoles: {} } })"
@@ -9779,6 +9807,7 @@ let priceTrapOk = false;
       dividerOk,
       searchSortOk,
       searchCardOk,
+      searchCardLightOk,
       searchGemCardOk,
       searchHoverOk,
       searchOtherHintOk,
@@ -9855,6 +9884,7 @@ let priceTrapOk = false;
     if (!stopwatchPageOk) throw new Error('Stopwatch sub-view inside Companion did not render');
     if (!searchSortOk) throw new Error('trade search sorting helpers failed to load');
     if (!searchCardOk) throw new Error('trade search listing cards did not render in the GGG-style layout');
+    if (!searchCardLightOk) throw new Error('trade search card colours changed with the light theme');
     if (!searchGemCardOk) throw new Error('gem listing card did not show sockets, tags, description and proper stats');
     if (!searchOtherHintOk) throw new Error('PoE1 item search did not point out that Rain of Blades exists in PoE2');
     if (!searchProfileSwitchOk) throw new Error('Trade Search did not follow the game profile switch to PoE2 and back');

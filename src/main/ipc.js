@@ -582,7 +582,7 @@ function registerIpc(ctx) {
           }
         }
       }
-      const listingLimit = Math.max(10, Math.min(30, Number(payload.listingLimit) || 10));
+  const listingLimit = Math.max(10, Math.min(20, Number(payload.listingLimit) || 20));
       const previewOnly = payload.previewOnly === true;
       // A ceiling below the floor is not a query GGG accepts; treat it as no ceiling.
       for (const id of Object.keys(maxs)) {

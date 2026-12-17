@@ -1,10 +1,27 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.0 (2026-12-17)
+**Status:** current as of 1.0.1 (2026-12-17)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.1 highlights (2026-12-17)
+
+- **Price Check first page = 20 listings, no Load more.** The first check
+  fetches 20 listings up front in two parallel ten-listing batches
+  (Awakened-style). The fixed ten-row listings area scrolls through all 20;
+  there is no Load more button or reserved row. Preview and final window heights
+  still match (38px shorter than 1.0.0).
+- **Trade Search cards use fixed GGG colours and per-zone translucency.**
+  Listing cards keep the dark-tooltip palette (text, PoE mod/rarity colours,
+  borders, actions) in dark and light app themes. The middle item column is
+  30% see-through (`rgba(0, 0, 0, 0.70)`); the art and price/buttons columns are
+  50% see-through (`rgba(0, 0, 0, 0.50)`). The right-side price, seller and
+  “listed …” text use the old Negotiable Price brown; that label is a slightly
+  weaker brown, and the fee stays a brighter gold.
+- **New request Invite is green:** the Services popup’s Invite button now uses
+  the green positive-action tokens; Decline stays red and Close keeps gold.
 
 ## 1.0.0 highlights (2026-12-17)
 

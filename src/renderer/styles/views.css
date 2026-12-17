@@ -498,10 +498,10 @@
   gap: 4px;
 }
 
-/* Normal item results reserve exactly 10 collapsed rows plus the Load more
-   row. The popup opens at this height before prices arrive, short results keep
-   blank space inside the LISTINGS card, and extra loaded rows scroll here
-   without changing the window height. */
+/* Normal item results reserve exactly 10 collapsed rows. The popup opens at
+   this height before prices arrive, short results keep blank space inside the
+   LISTINGS card, and the 20 fetched rows scroll here without changing the
+   window height. */
 .listings-card .listing-list {
   min-height: calc(10 * 36px + 9 * 4px);
   max-height: calc(10 * 36px + 9 * 4px);
@@ -1874,22 +1874,6 @@
   flex-wrap: wrap;
   gap: 4px;
   margin: 3px 0 5px;
-}
-
-.listing-more-row {
-  display: flex;
-  justify-content: center;
-  padding: 8px 0 2px;
-  min-height: 38px;
-  box-sizing: border-box;
-}
-
-.listing-more {
-  /* .btn is inline-flex without centering; the reserved min-width is wider
-     than the "Load more" label, so center the label explicitly. */
-  min-width: 120px;
-  justify-content: center;
-  text-align: center;
 }
 
 /* ---------- notes / regex library ---------- */

@@ -9,7 +9,6 @@ const { buildQuery } = require('../src/main/trade/query.js');
 const { getEngine } = require('../src/main/data/matrix/engine.js');
 const {
   render: renderPrice,
-  appendLoadedListings,
   listingsChipText
 } = await import('../src/renderer/js/views/price.js');
 
@@ -362,7 +361,7 @@ Item Level: 33
   assert.match(html, /stat-row-desecrated/);
 });
 
-test('normal listings reserve 10 rows + Load more height in preview and short results', () => {
+test('normal listings keep a fixed 10-row list with 20 rows and no Load more control', () => {
   const fixtures = JSON.parse(
     fs.readFileSync(new URL('./fixtures/price-result-basket-trap.json', import.meta.url), 'utf8')
   );
@@ -395,18 +394,18 @@ test('normal listings reserve 10 rows + Load more height in preview and short re
     fetchingPrices: true
   };
 
-  // Before prices: the LISTINGS card reserves the full lower area and the
-  // commerce row, with the loading row at the top and a reserved Load more row.
+  // Before prices: the LISTINGS card reserves the fixed ten-row area and the
+  // commerce row, with the loading row at the top and no Load more row.
   const previewHtml = renderPrice({ ...ctx, trade });
   assert.match(previewHtml, /class="card listings-card"/);
   assert.match(previewHtml, /class="listing-list"><div class="loading-row">/);
   assert.match(previewHtml, /Fetching live listings…/);
-  assert.match(previewHtml, /listing-more-row listing-more-reserve/);
   assert.match(previewHtml, /commerce-row-reserve/);
+  assert.doesNotMatch(previewHtml, /listing-more-row/);
   assert.doesNotMatch(previewHtml, /data-action="load-more"/);
 
-  // Two listings with no more pages: same fixed card and reserved button row;
-  // rows sit at the top and empty space remains below.
+  // Two listings: same fixed card; rows sit at the top and empty space remains
+  // below.
   const twoHtml = renderPrice({
     ...ctx,
     fetchingPrices: false,
@@ -419,31 +418,33 @@ test('normal listings reserve 10 rows + Load more height in preview and short re
     }
   });
   assert.match(twoHtml, /class="card listings-card"/);
-  assert.match(twoHtml, /listing-more-row listing-more-reserve/);
+  assert.doesNotMatch(twoHtml, /listing-more-row/);
   assert.doesNotMatch(twoHtml, /data-action="load-more"/);
   assert.match(twoHtml, /2 buyable now · cached/);
+  assert.equal((twoHtml.match(/<article class="listing /g) || []).length, 2);
 
-  // Ten listings with more pages: the real "Load more" button fills the
-  // reserved row; card shape/classes stay identical. The label never mentions
-  // the batch size (the handler appends whatever page comes back).
-  const tenHtml = renderPrice({
+  // Twenty listings are fetched up front (Awakened-style first page). Even if
+  // an older backend result still carries canLoadMore, the UI never renders a
+  // Load more button or row; the fixed ten-row list scrolls through all 20.
+  const twenty = Array.from({ length: 20 }, (_, index) => ({
+    ...fixtures.listings[index % fixtures.listings.length],
+    id: `twenty-${index}`
+  }));
+  const twentyHtml = renderPrice({
     ...ctx,
     fetchingPrices: false,
     trade: {
       ...trade,
       total: 40,
-      listings: fixtures.listings,
+      listings: twenty,
       canLoadMore: true,
       nextListingCount: 10
     }
   });
-  assert.match(tenHtml, /class="card listings-card"/);
-  assert.match(tenHtml, /data-action="load-more">Load more<\/button>/);
-  assert.doesNotMatch(tenHtml, /Load \d+ more/);
-  assert.doesNotMatch(tenHtml, /listing-more-row listing-more-reserve/);
-  assert.match(tenHtml, /class="chip" title="Official trade-site order">10 shown<\/span>/);
-  // The "N shown" chip and the button label follow the same format the in-place
-  // append updates use.
+  assert.match(twentyHtml, /class="card listings-card"/);
+  assert.equal((twentyHtml.match(/<article class="listing /g) || []).length, 20);
+  assert.doesNotMatch(twentyHtml, /data-action="load-more"|listing-more-row|Load more/);
+  assert.match(twentyHtml, /class="chip" title="Official trade-site order">20 shown<\/span>/);
   assert.equal(listingsChipText(10, 'official'), '10 shown');
   assert.equal(listingsChipText(20, 'chaos-value'), '20 shown · chaos value');
 
@@ -454,93 +455,7 @@ test('normal listings reserve 10 rows + Load more height in preview and short re
     trade: { ...trade, previewOnly: true }
   });
   assert.doesNotMatch(manualHtml, /listings-card/);
-  assert.doesNotMatch(manualHtml, /listing-more-reserve/);
-});
-
-test('Load more appends only unseen listings after the existing rows, in place', () => {
-  const fixtures = JSON.parse(
-    fs.readFileSync(new URL('./fixtures/price-result-basket-trap.json', import.meta.url), 'utf8')
-  );
-  const current = {
-    ...fixtures,
-    listings: fixtures.listings.slice(0, 10),
-    listingLimit: 10,
-    canLoadMore: true,
-    nextListingCount: 10,
-    total: 40
-  };
-  const extra = fixtures.listings.map((listing, index) => ({
-    ...listing,
-    id: `next-page-${index}`
-  }));
-  const incoming = {
-    ...fixtures,
-    listings: [...fixtures.listings, ...extra],
-    listingLimit: 20,
-    canLoadMore: true,
-    nextListingCount: 10,
-    total: 40
-  };
-
-  // Normal page: the ten existing rows keep their exact order and identity; the
-  // new page is appended below them, and the pagination fields advance.
-  const first = appendLoadedListings(current, incoming);
-  assert.deepEqual(first.added.map((entry) => entry.id), extra.map((entry) => entry.id));
-  assert.deepEqual(
-    first.merged.listings.slice(0, 10).map((entry) => entry.id),
-    current.listings.map((entry) => entry.id)
-  );
-  assert.deepEqual(
-    first.merged.listings.slice(10).map((entry) => entry.id),
-    extra.map((entry) => entry.id)
-  );
-  assert.equal(first.merged.listingLimit, 20);
-  assert.equal(first.merged.canLoadMore, true);
-  assert.equal(first.merged.nextListingCount, 10);
-  assert.equal(first.merged.listingOrder, current.listingOrder);
-  assert.equal(first.merged.total, 40);
-
-  // A later page can reorder previously shown ids (chaos-value sorting), drop a
-  // sold listing, or repeat an id. Existing rows stay untouched and only unseen
-  // ids are appended once, in server order.
-  const reordered = {
-    ...incoming,
-    listings: [
-      extra[1],
-      fixtures.listings[1],
-      fixtures.listings[2],
-      extra[0],
-      { ...extra[2], id: extra[0].id },
-      extra[3]
-    ],
-    listingLimit: 30,
-    canLoadMore: false,
-    nextListingCount: 0,
-    total: 41
-  };
-  const second = appendLoadedListings(current, reordered);
-  assert.deepEqual(
-    second.added.map((entry) => entry.id),
-    [extra[1].id, extra[0].id, extra[3].id]
-  );
-  assert.equal(second.merged.listings.length, 13);
-  assert.deepEqual(
-    second.merged.listings.slice(0, 10).map((entry) => entry.id),
-    current.listings.map((entry) => entry.id)
-  );
-  assert.equal(second.merged.listingLimit, 30);
-  assert.equal(second.merged.canLoadMore, false);
-  assert.equal(second.merged.nextListingCount, 0);
-  assert.equal(second.merged.total, 41);
-
-  // Missing pagination fields fall back to the current values instead of
-  // corrupting the merged result.
-  const sparse = appendLoadedListings(current, { listings: [extra[0]], canLoadMore: true });
-  assert.deepEqual(sparse.added.map((entry) => entry.id), [extra[0].id]);
-  assert.equal(sparse.merged.listingLimit, 10);
-  assert.equal(sparse.merged.nextListingCount, 10);
-  assert.equal(sparse.merged.total, 40);
-  assert.equal(sparse.merged.canLoadMore, true);
+  assert.doesNotMatch(manualHtml, /listing-more-row|data-action="load-more"/);
 });
 
 test('a cold-resist ring defaults to a checked pseudo total elemental resistance', async () => {

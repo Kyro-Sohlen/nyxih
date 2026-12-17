@@ -113,6 +113,20 @@ body.incoming-body {
   color: var(--text);
 }
 
+/* Invite is the positive action: green, not the Services gold (Close keeps the
+   gold primary treatment when the request is no longer actionable). */
+.incoming-actions .svc-btn-primary[data-action="invite"] {
+  border-color: color-mix(in srgb, var(--good) 55%, transparent);
+  background: color-mix(in srgb, var(--good) 16%, transparent);
+  color: var(--good);
+}
+
+.incoming-actions .svc-btn-primary[data-action="invite"]:hover {
+  border-color: var(--good);
+  background: color-mix(in srgb, var(--good) 26%, transparent);
+  color: var(--text);
+}
+
 .incoming-actions .svc-btn-danger {
   border-color: color-mix(in srgb, var(--danger) 38%, transparent);
   background: color-mix(in srgb, var(--danger) 7%, transparent);

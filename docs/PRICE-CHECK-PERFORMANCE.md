@@ -410,3 +410,26 @@ Regression coverage: `test/price-latency.test.mjs` pins the append-only path
 (no `runCheck`/`draw`/fit/busy/toast, centered **Load more**, reserved row,
 stale-response guards); `test/price-ggg-and-updates.test.mjs` covers the
 append/chrome helpers and markup.
+
+## 20 up front, no Load more (1.0.1)
+
+1.0.1 replaces the 10-plus-Load-more flow with the Awakened-style first page:
+`LISTING_DEFAULT` and `LISTING_MAX` are both **20**, IPC clamps to 10–20 with a
+default of 20, and every renderer entry path requests 20. `fetchListingResults`
+already splits ids into `FETCH_BATCH = 10` chunks and runs them through
+`Promise.allSettled`, so the first check issues two ten-listing fetch batches in
+parallel. The Load more button, reserved row, append helpers and busy/stale
+guards were removed; the fixed ten-row viewport scrolls through the 20 rows.
+Preview and final fit heights remain identical and drop by 38 px (the removed
+Load more row).
+
+APT comparison: APT displays 20 rows and fetches the first two ten-listing
+batches in parallel. It only fetches more than 20 internally when
+seller/price grouping leaves fewer than 7 ungrouped or 10 grouped prices, to
+pad the 20 visible rows (up to 100 fetched). Nyxih lists every listing, so
+hidden padding would only spend GGG's fetch budget on duplicates; 20 upfront
+with no grouping is the simpler equivalent.
+
+Renderer harness (1.0.1): initial request `listingLimit: 20`; no load-more row
+or button; preview/final fit 914/914 (2 listings), 914/914 (0), 960/960 (20);
+card 450.19 px; list 396 px; 20 rows client 396 / scroll 796; 0 errors.
