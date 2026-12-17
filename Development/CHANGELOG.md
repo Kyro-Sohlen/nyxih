@@ -81,7 +81,16 @@
   source. Installed smoke: `SMOKE_OK`, **stderr empty**, first **256 ms** /
   reopen **64 ms**. User state restored; `Documents\Nyxih\Regex` byte-identical
   (2 files); installed 0.110.7 relaunched.
-- **Release:** pending.
+- **Release:** CI run
+  [50124889066](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50124889066)
+  passed (tag `v0.110.7`, commit `6b6f0792`). Release URL:
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.110.7. Assets:
+  `Nyxih-0.110.7-setup.exe` (145,464,542 bytes; SHA-512
+  `TnX82YunTeQMOPz6pnMocAzyV2oxXqPtfN7LRnUXrmaiXZLM0JYlE/PrniZIMmkZ25AOBBu9GuFRsQImA91dFg==`
+  matches `latest.yml`), `Nyxih-0.110.7-portable.exe` (129,837,668 bytes; MZ),
+  `Nyxih-0.110.7-setup.exe.blockmap` (152,092 bytes) and `latest.yml`
+  (version 0.110.7). Custom release notes published; latest-download and docs
+  URLs returned 200.
 
 ### Files changed
 
