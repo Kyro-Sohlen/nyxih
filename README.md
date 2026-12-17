@@ -14,7 +14,7 @@ covering your browser or other apps.
 
 > Nyxih was called **Sarn** through 0.96.x. Releases up to v0.96.9 remain in the repo history under the old name.
 
-**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [Guide research 2026-12-16](docs/GUIDE-RESEARCH-2026-12-16.md) · [PoE2 data audit 2026-12-17](docs/POE2-DATA-AUDIT-2026-12-17.md) · [PoE2 data audit 2026-12-16](docs/POE2-DATA-AUDIT-2026-12-16.md) · [PoE2 data refresh](docs/POE2-DATA-REFRESH-2026-12-14.md) · [Area classification](docs/AREA-CLASSIFICATION-AUDIT.md) · [Game detection](docs/GAME-DETECTION.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) · [Services UI](docs/SERVICES-UI.md) · [Services online](docs/SERVICES-ONLINE.md) · [Services architecture & private split](docs/SERVICES-ARCHITECTURE.md) · [Services Client.txt sync](docs/SERVICES-CLIENT-LOG.md) · [Services bosses & Beasts](docs/SERVICES-BEASTS-BOSSES.md) · [Bulk item pricing](docs/BULK-PRICING.md) · [Bulk item details](docs/BULK-ITEM-INFO.md) · [Gem tooltips](docs/GEM-TOOLTIP.md) · [Trade Search game profile](docs/TRADE-SEARCH-GAME-PROFILE.md) · [Corrupted unique rolls](docs/CORRUPTED-UNIQUE-ROLLS.md) · [Endgame item support](docs/ENDGAME-ITEM-SUPPORT.md) · [Enhancement filters](docs/ENHANCEMENT-FILTERS.md) · [Price Check performance](docs/PRICE-CHECK-PERFORMANCE.md) · [Price Check refusals](docs/PRICE-CHECK-REFUSALS.md) · [Lens after alt-tab](docs/LENS-ALT-TAB.md) · [Live Search popup](docs/LIVE-SEARCH-POPUP.md) · [Regex Builder split](docs/REGEX-BUILDER-SPLIT.md) · [Exact +level rolls](docs/level-roll-exactness.md) — the authoritative list of what Nyxih does and does not do.
+**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [Guide research 2026-12-16](docs/GUIDE-RESEARCH-2026-12-16.md) · [PoE2 data audit 2026-12-17](docs/POE2-DATA-AUDIT-2026-12-17.md) · [PoE2 data audit 2026-12-16](docs/POE2-DATA-AUDIT-2026-12-16.md) · [PoE2 data refresh](docs/POE2-DATA-REFRESH-2026-12-14.md) · [Area classification](docs/AREA-CLASSIFICATION-AUDIT.md) · [Game detection](docs/GAME-DETECTION.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) · [Exact-base pinning rules](docs/BASE-AUTO-PIN.md) · [Icon cache](docs/ICON-CACHE.md) · [Services UI](docs/SERVICES-UI.md) · [Services online](docs/SERVICES-ONLINE.md) · [Services architecture & private split](docs/SERVICES-ARCHITECTURE.md) · [Services Client.txt sync](docs/SERVICES-CLIENT-LOG.md) · [Services bosses & Beasts](docs/SERVICES-BEASTS-BOSSES.md) · [Bulk item pricing](docs/BULK-PRICING.md) · [Bulk item details](docs/BULK-ITEM-INFO.md) · [Gem tooltips](docs/GEM-TOOLTIP.md) · [Trade Search game profile](docs/TRADE-SEARCH-GAME-PROFILE.md) · [Corrupted unique rolls](docs/CORRUPTED-UNIQUE-ROLLS.md) · [Endgame item support](docs/ENDGAME-ITEM-SUPPORT.md) · [Enhancement filters](docs/ENHANCEMENT-FILTERS.md) · [Price Check performance](docs/PRICE-CHECK-PERFORMANCE.md) · [Price Check refusals](docs/PRICE-CHECK-REFUSALS.md) · [Lens after alt-tab](docs/LENS-ALT-TAB.md) · [Live Search popup](docs/LIVE-SEARCH-POPUP.md) · [Regex Builder split](docs/REGEX-BUILDER-SPLIT.md) · [Exact +level rolls](docs/level-roll-exactness.md) — the authoritative list of what Nyxih does and does not do.
 
 ## Install on Windows
 
@@ -64,6 +64,33 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 0.108.7
+
+- **Trap/base auto-pin + GGG budget warning + icons (0.108.7).**
+  - **Budget warning:** now only appears when the **search** budget is genuinely
+    full or searches are paused. The old “one request or fewer” rule fired after
+    two searches — or after the first search when background chaos-rate lookups
+    used two exchange slots — under GGG’s tight Account limits (search/exchange
+    `3 per 5 s`, fetch `6 per 4 s`). Background fetch/exchange activity can no
+    longer trigger it; the “almost full” state is gone.
+  - **Exact base no longer auto-pinned for traps/shared grants:** all 22 Trap
+    bases grant Shrapnel Trap, so Basket Trap now searches the **Trap** category
+    by default (Medallion Trap and other bases included) with the granted skill
+    still shown; `Exact base only` remains an explicit opt-in. The same rule
+    applies to shields (Raise Shield/Parry), spears (Spear Throw), Parry
+    weapons and charm-slot belts. Base-specific grants (Wands/Staves/Sceptres/
+    Amulets, Parrying Dagger, two-hand Parry swords), Vaal/experimental bases
+    and endgame classes still pin. See [docs/BASE-AUTO-PIN.md](docs/BASE-AUTO-PIN.md).
+  - **Icons follow GGG’s image path:** the local icon manifest remembers the
+    source image; when GGG renames/reworks an item and changes the art (the
+    Sanguar currencies), the cached PNG refreshes automatically. Unchanged
+    icons stay local/offline; legacy cache entries refresh once. See
+    [docs/ICON-CACHE.md](docs/ICON-CACHE.md).
+
+Screenshots: [Basket Trap with Exact base unticked + other trap bases](Documentation/media/price-trap-base.png) ·
+[full/paused budget warning](Documentation/media/price-budget-warning.png) ·
+[Sanguar bulk card with the refreshed icons](Documentation/media/price-bulk-sanguar-resin.png).
+
 ## Status: 0.108.6
 
 - **PoE2 1.0.0c refresh + Sanguar currency renames (0.108.6).** The
@@ -87,8 +114,9 @@ Screenshots: [Sanguar Resin bulk card](Documentation/media/price-bulk-sanguar-re
 ## Status: 0.108.5
 
 - **Price Check clarity + smarter defaults (0.108.5).** The GGG budget warning
-  is now one small centered alarm line under the Search button (no bar, same
-  triggers). Extra skill-level rows default **min** to the printed level, leave
+  is now one small centered alarm line under the Search button (no bar; since
+  0.108.7 only when the search budget is full/paused). Extra skill-level rows
+  default **min** to the printed level, leave
   **max blank** and stay editable (edits survive widening). Weapon
   DPS/Atk Speed/Crit defaults start ~7% below the printed roll
   (`117.9→110`, `1.8→1.7`, `10→9.3`), and normal uniques get the same property
@@ -261,17 +289,17 @@ Screenshots: [Companion rail + neutral close](Documentation/media/companion-topb
     [docs/SERVICES-ARCHITECTURE.md](docs/SERVICES-ARCHITECTURE.md),
     [docs/SERVICES-UI.md](docs/SERVICES-UI.md).
 
-- **Quiet GGG request-budget warning (0.107.2).**
+- **Quiet GGG request-budget warning (0.107.2; refined 0.108.7).**
   - Price Check has no permanent rate bar and shows no numeric values. A small
-    centered warning line under Search appears only when **one request or fewer** remains in the
-    tightest GGG-reported window, or when the budget is full/paused; otherwise
-    the popup is left alone.
-  - Near shows amber text `GGG request budget almost full — pause before new
-    requests.`; full shows red text `Budget full — wait a moment before new
-    requests.` It clears as windows drain.
-  - Computed from GGG's adopted IP/account limits, the local safety window and
-    any refusal pause (fullest of search/fetch/exchange); polled locally while
-    the popup is visible. See
+    centered warning line under Search appears **only when the search budget is
+    full/paused**; since 0.108.7 there is no “almost full” state and background
+    fetch/exchange lookups never trigger it. Otherwise the popup is left alone.
+  - Full/paused shows red text `Budget full — wait a moment before new
+    requests.` It clears as the search window drains or a refusal pause ends.
+  - Top-level state comes from the **search** policy only (GGG's adopted
+    IP/account limits, local safety window and 405/403 pause); fetch/exchange
+    remain diagnostics in `policies`; polled locally while the popup is
+    visible. See
     [docs/PRICE-CHECK-REFUSALS.md](docs/PRICE-CHECK-REFUSALS.md#quiet-budget-warning-01072).
 
 - **Price Check: GGG temporary refusals (0.107.1).**

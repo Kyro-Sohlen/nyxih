@@ -1206,7 +1206,7 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
     .map((skill) => `${skill.level ? `Level ${skill.level} ` : ''}${skill.name}`)
     .join(', ');
   const grantedSkillHtml = grantedSkills.length
-    ? `<div class="granted-skill" title="Granted skill — tied to this base; tick Exact base above to pin the base">
+    ? `<div class="granted-skill" title="Granted skill — use Exact base only to pin this base; otherwise other bases with the same skill are included">
          <span class="granted-skill-label">Grants</span>
          <strong>${esc(grantedLabel)}</strong>
        </div>`

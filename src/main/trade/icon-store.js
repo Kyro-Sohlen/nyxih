@@ -7,10 +7,15 @@ const https = require('node:https');
 /**
  * Local icon store.
  *
- * Icons are tiny PNGs that never change for an item, so downloading them once and
+ * Icons are tiny PNGs that are normally stable, so downloading them once and
  * serving them from userData removes a CDN dependency from every popup and keeps
- * working offline. Entries are refreshed monthly; while a download is in flight the
- * caller gets the CDN URL so the first paint is never empty.
+ * working offline. They CAN change when GGG renames or reworks an item (1.0.0c
+ * renamed the Crimson currencies to Sanguar and replaced their art). The
+ * manifest therefore remembers the source image path from GGG's static data and
+ * the cached file is only reused while that path still matches; a changed path
+ * re-downloads the icon, and legacy manifest entries without an image path are
+ * refreshed too. While a download is in flight the caller gets the CDN URL so
+ * the first paint is never empty.
  */
 
 const REMOTE = 'https://web.poecdn.com';
@@ -69,9 +74,12 @@ function fileFor(cacheDir, key) {
   return path.join(iconsDir(cacheDir), `${key}.png`);
 }
 
-function isCached(cacheDir, key) {
+function isCached(cacheDir, key, image) {
   const entry = manifestFor(cacheDir).icons[key];
   if (!entry) return false;
+  // Follow GGG's source image: unchanged icons stay local/offline, while a
+  // rename or rework that changes the image path invalidates the cached PNG.
+  if (image !== undefined && entry.image !== image) return false;
   if (Date.now() - entry.at > TTL_MS) return false;
   try {
     return fs.existsSync(fileFor(cacheDir, key));
@@ -114,13 +122,13 @@ function download(url, destination) {
 async function ensureIcon(id, image, { cacheDir, game } = {}) {
   if (!cacheDir || !id || !image) return false;
   const key = iconKey(id, { game });
-  if (isCached(cacheDir, key)) return true;
+  if (isCached(cacheDir, key, image)) return true;
   if (inFlight.has(`${cacheDir}|${key}`)) return false;
 
   inFlight.add(`${cacheDir}|${key}`);
   try {
     await download(`${REMOTE}${image}`, fileFor(cacheDir, key));
-    manifestFor(cacheDir).icons[key] = { at: Date.now() };
+    manifestFor(cacheDir).icons[key] = { at: Date.now(), image };
     saveManifest(cacheDir);
     return true;
   } catch {
@@ -137,7 +145,7 @@ async function ensureIcon(id, image, { cacheDir, game } = {}) {
 function resolveIcon(id, image, options = {}) {
   if (!image) return null;
   const key = iconKey(id, options);
-  if (isCached(options.cacheDir, key)) return localUrl(key);
+  if (isCached(options.cacheDir, key, image)) return localUrl(key);
   ensureIcon(id, image, options).catch(() => {});
   return `${REMOTE}${image}`;
 }
@@ -151,7 +159,7 @@ function resolveIcon(id, image, options = {}) {
 function resolveIconCached(id, image, options = {}) {
   if (!image) return null;
   const key = iconKey(id, options);
-  if (isCached(options.cacheDir, key)) return localUrl(key);
+  if (isCached(options.cacheDir, key, image)) return localUrl(key);
   return `${REMOTE}${image}`;
 }
 
@@ -159,7 +167,8 @@ function resolveIconCached(id, image, options = {}) {
 async function warmIcons(entries, { cacheDir, concurrency = 3, game } = {}) {
   if (!cacheDir) return 0;
   const queue = entries.filter(
-    (entry) => entry.id && entry.image && !isCached(cacheDir, iconKey(entry.id, { game }))
+    (entry) =>
+      entry.id && entry.image && !isCached(cacheDir, iconKey(entry.id, { game }), entry.image)
   );
   let done = 0;
 

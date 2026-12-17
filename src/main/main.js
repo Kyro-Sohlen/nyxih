@@ -4693,8 +4693,9 @@ let manualClickWorks = false;
   let priceBulkPoe2Ok = false;
   let priceInfoOk = false;
   let priceEnhancementOk = false;
-  let priceTabletOk = false;
-  let priceCorruptedOk = false;
+let priceTabletOk = false;
+let priceCorruptedOk = false;
+let priceTrapOk = false;
   let lensHitTestOk = false;
   let lensStaleFocusClickOk = false;
   let livePopupExpandOk = false;
@@ -5607,7 +5608,8 @@ let manualClickWorks = false;
         background: style ? style.backgroundColor : '',
         fontSize: noteStyle ? noteStyle.fontSize : '',
         used: api ? api.used : null,
-        near: api ? api.near : null,
+        blocked: api ? api.blocked : null,
+        exhausted: api ? api.exhausted : null,
         policies: api && api.policies ? Object.keys(api.policies) : []
       };
     })()`);
@@ -5626,23 +5628,26 @@ let manualClickWorks = false;
         Number.isFinite(budgetState.used) &&
         budgetState.used >= 0 &&
         budgetState.used <= 1 &&
-        ['ok', 'near', 'full'].includes(budgetState.state) &&
+        ['ok', 'full'].includes(budgetState.state) &&
         /budget/i.test(budgetState.tooltip) &&
         /^\D*$/.test(budgetState.visibleText) &&
         (budgetState.hidden ? budgetState.note === '' : budgetState.note.length > 0)
     );
     if (!rateBudgetOk) console.log('SMOKE_RATE_BUDGET ' + JSON.stringify(budgetState, null, 2));
     if (rateBudgetOk) {
-      // Show the near-warning visually once (the real poll restores it within a
-      // second): small centered text under the Search button, no progress bar.
+      // Show the full/paused warning visually once (the real poll restores it
+      // within a second): small centered text under the Search button, no bar.
       const warningVisual = await priceWin.webContents.executeJavaScript(`(() => {
         const row = document.getElementById('rate-budget-row');
         const note = document.getElementById('rate-budget-note');
         const btn = document.querySelector('[data-action="search"]');
         if (!row || !note || !btn) return { ok: false };
+        // Pause the renderer's 1s budget poll while we hold the full/paused
+        // state for the capture; restored in warningReset below.
+        try { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); } catch {}
         row.hidden = false;
-        row.dataset.state = 'near';
-        note.textContent = 'GGG request budget almost full — pause before new requests.';
+        row.dataset.state = 'full';
+        note.textContent = 'Budget full — wait a moment before new requests.';
         const rr = row.getBoundingClientRect();
         const br = btn.getBoundingClientRect();
         const rs = getComputedStyle(row);
@@ -5666,6 +5671,7 @@ let manualClickWorks = false;
       })()`);
       if (warningVisual.shown) await capture(priceWin, 'price-budget-warning');
       const warningReset = await priceWin.webContents.executeJavaScript(`(() => {
+        try { delete document.hidden; } catch {}
         const row = document.getElementById('rate-budget-row');
         const note = document.getElementById('rate-budget-note');
         if (row) { row.hidden = true; row.dataset.state = 'ok'; }
@@ -5682,7 +5688,7 @@ let manualClickWorks = false;
           warningVisual.fontSize === '11px' &&
           warningVisual.textAlign === 'center' &&
           warningVisual.belowSearch === true &&
-          warningVisual.text.includes('almost full') &&
+          warningVisual.text.includes('Budget full') &&
           warningVisual.digits === false &&
           warningVisual.hasBar === false &&
           warningReset
@@ -6409,6 +6415,65 @@ let manualClickWorks = false;
       );
     }
     await capture(priceWin, 'price-corrupted-unique');
+    closePrice();
+    await wait(250);
+
+    // Trap bases all share "Grants Skill: Shrapnel Trap". Basket Trap must search
+    // the Trap category by default (showing Medallion Trap and other bases with
+    // the same skill), with Exact base only unticked; no base-implicit pin row
+    // and no "read but not filterable" line.
+    await openPriceCheck({
+      itemText: [
+        'Item Class: Traps',
+        'Rarity: Rare',
+        'Basket Trap',
+        '--------',
+        'Physical Damage: 6-9',
+        'Critical Hit Chance: 10.00%',
+        'Attacks per Second: 1.56',
+        '--------',
+        'Requires: Level 1',
+        '--------',
+        'Sockets: S S',
+        '--------',
+        'Item Level: 20',
+        '--------',
+        'Grants Skill: Shrapnel Trap',
+        '--------',
+        'Adds 6(5-8) to 14(9-14) Physical Damage',
+        '+17(16-20) to Accuracy Rating',
+        '+2 to Level of all Trap Skills',
+        'Gain 4(4-6) Life per Enemy Killed',
+        'Grants 3 Life per Enemy Hit',
+        'SMOKE_FIXTURE=price-result-basket-trap.json'
+      ].join('\n')
+    });
+    await wait(1400);
+    const trapState = await priceWin.webContents.executeJavaScript(`(() => {
+      const exactRow = document.querySelector('[data-action="exact-base"]');
+      const granted = document.querySelector('.granted-skill');
+      const cards = [...document.querySelectorAll('.listing, [data-listing-toggle]')];
+      return {
+        title: document.querySelector('.item-title')?.textContent?.trim() || '',
+        exactPressed: exactRow?.getAttribute('aria-pressed') || null,
+        exactText: exactRow?.closest('.stat-row')?.innerText?.replace(/\\s+/g, ' ').trim() || '',
+        granted: granted?.innerText?.replace(/\\s+/g, ' ').trim() || '',
+        listings: cards.length,
+        baseImplicitRow: Boolean(document.querySelector('.price-base-implicit-row')),
+        unmatched: Boolean(document.querySelector('.unmatched-block'))
+      };
+    })()`);
+    priceTrapOk = Boolean(
+      trapState.title === 'Basket Trap' &&
+        trapState.exactPressed === 'false' &&
+        trapState.exactText.includes('Exact base only: Basket Trap') &&
+        trapState.granted.includes('Shrapnel Trap') &&
+        trapState.listings >= 1 &&
+        trapState.baseImplicitRow === false &&
+        trapState.unmatched === false
+    );
+    if (!priceTrapOk) console.log('SMOKE_TRAP ' + JSON.stringify(trapState, null, 2));
+    await capture(priceWin, 'price-trap-base');
     closePrice();
     await wait(250);
 
@@ -9185,6 +9250,7 @@ let manualClickWorks = false;
       priceEnhancementOk,
       priceTabletOk,
       priceCorruptedOk,
+      priceTrapOk,
       lensHitTestOk,
       lensStaleFocusClickOk,
       livePopupExpandOk,
@@ -9312,6 +9378,7 @@ let manualClickWorks = false;
     if (!priceEnhancementOk) throw new Error('Twisted Amulet Enhancement allocations were not filterable/ticked with a relaxed-pair fallback');
     if (!priceTabletOk) throw new Error('Delirium Tablet did not pin its base and expose the Uses remaining filter');
     if (!priceCorruptedOk) throw new Error('Corrupted unique Vaal rolls were clamped or the +119(100) Spirit row was not editable');
+    if (!priceTrapOk) throw new Error('Basket Trap auto-pinned its exact base or lost the granted-skill/category search');
     if (!rateBudgetOk) throw new Error('Price Check request-budget warning strip is missing or showing while comfortable');
     if (!lensHitTestOk) throw new Error('N lens WindowFromPoint did not resolve to the lens');
     if (!lensStaleFocusClickOk) throw new Error('N lens ignored a real click while the focus poll was stale');

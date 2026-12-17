@@ -517,11 +517,11 @@ function registerIpc(ctx) {
         // clipboard item can never redirect the normal capture.
         const printed = itemText || '';
         const marker = /SMOKE_FIXTURE=(price-result-[a-z0-9-]+\.json)/i.exec(printed);
-        // Known smoke captures: price-result.json,
-        // price-result-runic-astrolabe.json, price-result-sanguar-resin.json,
-        // price-result-sanguar-thread.json, price-result-soul-core-of-tacati.json,
-        // price-result-twisted-amulet.json, price-result-delirium-tablet.json,
-        // price-result-corrupted-unique.json.
+  // Known smoke captures: price-result.json,
+  // price-result-runic-astrolabe.json, price-result-sanguar-resin.json,
+  // price-result-sanguar-thread.json, price-result-soul-core-of-tacati.json,
+  // price-result-twisted-amulet.json, price-result-delirium-tablet.json,
+  // price-result-corrupted-unique.json, price-result-basket-trap.json.
         const smokeFixtures = new Set([
           'price-result.json',
           'price-result-runic-astrolabe.json',
@@ -529,8 +529,9 @@ function registerIpc(ctx) {
           'price-result-sanguar-thread.json',
           'price-result-soul-core-of-tacati.json',
           'price-result-twisted-amulet.json',
-          'price-result-delirium-tablet.json',
-          'price-result-corrupted-unique.json'
+    'price-result-delirium-tablet.json',
+    'price-result-corrupted-unique.json',
+    'price-result-basket-trap.json'
         ]);
         const fixtureName = marker && smokeFixtures.has(marker[1]) ? marker[1] : 'price-result.json';
         const fixture = path.join(app.getAppPath(), 'test', 'fixtures', fixtureName);
@@ -561,7 +562,6 @@ function registerIpc(ctx) {
       const exactSelection = payload.exactSelection === true;
       const nonCorruptedOnly = payload.nonCorruptedOnly === true;
       const socketEnabled = payload.socketEnabled === true;
-      const skillEnabled = payload.skillEnabled === true;
       const mins = {};
       if (payload.mins && typeof payload.mins === 'object') {
         for (const [id, value] of Object.entries(payload.mins).slice(0, 30)) {
@@ -607,7 +607,6 @@ function registerIpc(ctx) {
           corruptedOnly,
           nonCorruptedOnly,
           socketEnabled,
-          skillEnabled,
           previewOnly,
           onProgress: (stage, extra = {}) => {
             if (superseded()) {

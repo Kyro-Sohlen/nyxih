@@ -379,8 +379,14 @@ check(
 check(
   'trade window allows local and remote item/currency icons',
   read('src/renderer/search.html').includes('nyxih-icon:') &&
-    !read('src/renderer/search.html').includes("img-src 'self' data: https:;"),
-  'search.html CSP must allow nyxih-icon: for PoE2 currency icons'
+    !read('src/renderer/search.html').includes("img-src 'self' data: https:;") &&
+    read('src/main/trade/icon-store.js').includes('entry.image !== image') &&
+    read('src/main/trade/icon-store.js').includes('{ at: Date.now(), image }') &&
+    read('src/main/trade/icon-store.js').includes('isCached(cacheDir, iconKey(entry.id, { game }), entry.image)') &&
+    read('test/icon-cache.test.mjs').includes('icon cache follows GGG image path') &&
+    read('docs/ICON-CACHE.md').includes('SanguarResin.png') &&
+    read('package.json').includes('test/icon-cache.test.mjs'),
+  'search.html CSP must allow nyxih-icon:; cached icons must follow GGG image paths and refresh renamed art'
 );
 check(
   'stat filters show type badges and results load more explicitly',
@@ -1150,6 +1156,31 @@ check(
   'price checker keeps a compact body/rows and expands listings into the GGG item description; base implicit guaranteed; startup updates automatic',
   read('src/main/trade/client.js').includes("matrixBase = getMatrixEngine('poe2').base(lookupBase)") &&
     read('src/main/trade/client.js').includes('unresolvedBaseImplicit') &&
+    read('src/main/trade/client.js').includes('SHARED_BASE_IMPLICIT_SHARE = 0.75') &&
+    read('src/main/trade/client.js').includes('function sharedBaseGrant(engine, baseName, implicitText)') &&
+    read('src/main/trade/client.js').includes('if (grant.has && !grant.shared) return true;') &&
+    read('src/main/trade/client.js').includes('baseGrant.sharedKeys.has(baseImplicitKey(entry.mod.text))') &&
+    read('src/main/trade/client.js').includes('skillEnabled') === false &&
+    read('src/main/data/matrix/engine.js').includes('baseImplicitShare(name, implicitLine)') &&
+    read('test/price-ggg-and-updates.test.mjs').includes('shared base grants (traps, shields, spears, Parry weapons) do not pin the exact base') &&
+    read('docs/BASE-AUTO-PIN.md').includes('Trap category') &&
+    read('docs/BASE-AUTO-PIN.md').includes('Shrapnel Trap') &&
+    read('src/main/ipc.js').includes("'price-result-basket-trap.json'") &&
+    main.includes("capture(priceWin, 'price-trap-base')") &&
+    main.includes('priceTrapOk') &&
+    (() => {
+      const trap = JSON.parse(read('test/fixtures/price-result-basket-trap.json'));
+      return (
+        trap.exactBase === false &&
+        trap.category === 'weapon.trap' &&
+        trap.item?.grantedSkills?.some((skill) => skill.name === 'Shrapnel Trap') &&
+        (trap.listings || []).some((listing) =>
+          /Medallion Trap|Lead Trap|Snare Trap|Conduit Trap|Masterwork Trap|Refined Trap/.test(
+            listing.baseType || listing.typeLine || ''
+          )
+        )
+      );
+    })() &&
     read('src/main/trade/client.js').includes('baseImplicit: item.specialBase') &&
     read('src/main/trade/client.js').includes('listing.displayMods = card.mods') &&
     read('src/main/trade/client.js').includes('async function attachGggCardExtras') &&
@@ -2489,7 +2520,7 @@ check(
   'A 405/403 refusal must become a temporary block with no ladder retries, old price checks must stop when superseded, and search pacing must stay within the conservative IP safety window'
 );
 check(
-  'Price Check shows a quiet GGG request-budget warning as small centered text under Search only when one request or fewer remains or the budget is full/paused, with no numeric values and no progress bar',
+  'Price Check shows a quiet GGG request-budget warning as small centered text under Search only when the search budget is full or searches are paused (background fetch/exchange activity never triggers it), with no numeric values and no progress bar',
   (() => {
     const limiter = read('src/main/trade/limiter.js');
     const http = read('src/main/trade/http.js');
@@ -2509,13 +2540,15 @@ check(
       http.includes('function budgetFor(policy)') &&
       http.includes('function tradeBudget()') &&
       http.includes("const policies = ['search', 'fetch', 'exchange'];") &&
-      http.includes('near: !exhausted && !blocked && remaining <= 1') &&
+      http.includes('function searchBudgetState(policies = {})') &&
+      http.includes('return { ...searchBudgetState(detail), policies: detail };') &&
+      http.includes('near: !exhausted') === false &&
       ipc.includes("ipcMain.handle('nyxih:trade:budget', () => tradeBudget());") &&
       preload.includes("tradeBudget: () => ipcRenderer.invoke('nyxih:trade:budget')") &&
-      helper.includes("export const RATE_BUDGET_NEAR_NOTE = 'GGG request budget almost full — pause before new requests.';") &&
       helper.includes("export const RATE_BUDGET_FULL_NOTE = 'Budget full — wait a moment before new requests.';") &&
-      helper.includes('const near = !full && (Boolean(budget && budget.near) || used >= 0.8);') &&
-      helper.includes('hidden: !full && !near') &&
+      helper.includes('const full = Boolean(budget && (budget.blocked || budget.exhausted)) || used >= 0.995;') &&
+      helper.includes('hidden: !full') &&
+      helper.includes('almost full') === false &&
       html.includes('id="rate-budget-row" data-state="ok" hidden') &&
       html.includes('id="rate-budget-note" aria-live="polite"') &&
       html.includes('role="progressbar"') === false &&
@@ -2542,15 +2575,18 @@ check(
       main.includes('window.nyxih.tradeBudget()') &&
       main.includes('budgetState.hasBar === false') &&
       main.includes('budgetState.justifyContent === \'center\'') &&
+      main.includes("['ok', 'full'].includes(budgetState.state)") &&
       main.includes("if (!rateBudgetOk) throw new Error('Price Check request-budget warning strip is missing or showing while comfortable');") &&
-      tests.includes('budget warning is hidden while comfortable and shows a numeric-free note only when near or full') &&
+      main.includes("warningVisual.text.includes('Budget full')") &&
+      tests.includes('budget warning is hidden while comfortable and shows a numeric-free note only when search is full or paused') &&
       tests.includes('the budget warning is wired through GGG limits, IPC and a hidden-by-default text line under Search') &&
       read('docs/PRICE-CHECK-REFUSALS.md').includes('Quiet budget warning') &&
+      read('docs/PRICE-CHECK-REFUSALS.md').includes('search budget is actually full or paused') &&
       read('docs/FEATURES.md').includes('request-budget warning') &&
       read('README.md').includes('request-budget warning')
     );
   })(),
-  'The warning must be absent while the budget is comfortable; near/full must be computed from GGG-reported limits plus safety/refusal state, shown as small centered text under Search with no bar and no numeric values, and verified by smoke'
+  'The warning must be absent while searches can still run; only a full/paused search budget may show it (never background fetch/exchange near-states), as small centered text under Search with no bar and no numeric values, verified by smoke'
 );
 check(
   'Community & support links follow the SLIM rail layout (Discord + official Ko-fi cup below Settings, close-only topbar with neutral hover, About dark banner, one quiet Services-menu Discord link, tray unchanged) and never appear in Services/minimal overlays',

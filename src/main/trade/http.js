@@ -153,34 +153,36 @@ function budgetFor(policy) {
 }
 
 /**
- * Overall trade-request budget: the fullest of the policies Price Check uses.
- * `used` is 0..1; the UI renders it as a thin bar and shows a wait note only
- * when it is full. GGG's reported limits (Ip/Account scopes) drive the rules;
- * the local IpSafety window and any 405/429 pause are included as well.
+ * Warning summary for the Price Check search budget. The warning is only about
+ * whether the next Search can run: fetch/exchange activity (listing details,
+ * chaos-rate lookups) must never make it appear, and there is no "one request
+ * left" warning. A global 405/403 pause blocks all policies via blockAll(), so
+ * it still shows up on the search policy.
+ */
+function searchBudgetState(policies = {}) {
+  const search = policies.search || {};
+  const used = Number(search.used);
+  const remaining = Number(search.remaining);
+  const cooldownMs = Number(search.cooldownMs);
+  return {
+    used: Number.isFinite(used) ? used : 0,
+    exhausted: Boolean(search.exhausted),
+    blocked: Boolean(search.blocked),
+    remaining: Number.isFinite(remaining) ? remaining : null,
+    cooldownMs: Number.isFinite(cooldownMs) ? Math.ceil(cooldownMs) : 0
+  };
+}
+
+/**
+ * Price Check search budget + per-policy diagnostics. GGG's reported limits
+ * (Ip/Account scopes), the local IpSafety window and any 405/429 pause are
+ * reflected in `policies`; the top-level fields describe only `search`.
  */
 function tradeBudget() {
   const policies = ['search', 'fetch', 'exchange'];
   const detail = {};
   for (const policy of policies) detail[policy] = budgetFor(policy);
-  const exhausted = policies.some((policy) => detail[policy].exhausted);
-  const blocked = policies.some((policy) => detail[policy].blocked);
-  const remaining = Math.min(
-    ...policies.map((policy) =>
-      Number.isFinite(detail[policy].remaining) ? detail[policy].remaining : Infinity
-    )
-  );
-  return {
-    used: Math.max(...policies.map((policy) => detail[policy].used)),
-    exhausted,
-    blocked,
-    // Near = one request or fewer left in the tightest reported window; the
-    // renderer shows a warning only for near/full and stays out of the way
-    // otherwise.
-    near: !exhausted && !blocked && remaining <= 1,
-    remaining: Number.isFinite(remaining) ? remaining : null,
-    cooldownMs: Math.max(...policies.map((policy) => detail[policy].cooldownMs)),
-    policies: detail
-  };
+  return { ...searchBudgetState(detail), policies: detail };
 }
 
 function serialize(task) {
@@ -470,6 +472,7 @@ module.exports = {
   cooldownFor,
   budgetFor,
   tradeBudget,
+  searchBudgetState,
   lastRateFor,
   HttpError,
   USER_AGENT,

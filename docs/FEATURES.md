@@ -6,6 +6,35 @@
 
 ---
 
+## 0.108.7 highlights (2026-12-17)
+
+- **GGG budget warning fixed:** it now appears only when the **search** budget
+  is full or searches are paused. GGG’s Account limits (`search 3/5 s`,
+  `exchange 3/5 s`, `fetch 6/4 s`) made the old “one request or fewer across
+  search/fetch/exchange” rule fire after two searches — or after the first
+  search when two chaos-rate exchange calls ran — so normal use looked like a
+  permanent warning. The “almost full” state is gone; background fetch/exchange
+  lookups cannot trigger it. See
+  [PRICE-CHECK-REFUSALS.md](PRICE-CHECK-REFUSALS.md#quiet-budget-warning-01072-refined-01087).
+- **Exact base no longer auto-pins traps/shared grants:** all 22 Trap bases
+  grant `Grants Skill: Shrapnel Trap`, so Basket Trap now searches the **Trap**
+  category by default — Medallion Trap and other bases with the same skill are
+  included — and `Exact base only` is an explicit opt-in. The same shared-grant
+  rule covers shields (Raise Shield/Parry), spears (Spear Throw), Parry weapons
+  and charm-slot belts. Base-specific grants (Wands/Staves/Sceptres/Amulets,
+  Parrying Dagger, two-hand Parry swords), Vaal/experimental bases, endgame
+  classes and white/blue jewellery keep their pins. See
+  [BASE-AUTO-PIN.md](BASE-AUTO-PIN.md).
+- **Icons follow GGG’s image path:** cached icons now record the source image
+  path from GGG’s item data; when GGG replaces an item’s art (the 1.0.0c
+  Sanguar currencies) the cached PNG is treated as stale and refreshed, while
+  unchanged icons stay cached/offline. Legacy entries without an image path
+  refresh once. See [ICON-CACHE.md](ICON-CACHE.md).
+
+Screenshots: [Basket Trap with Exact base unticked + other trap bases](../Documentation/media/price-trap-base.png) ·
+[full/paused budget warning](../Documentation/media/price-budget-warning.png) ·
+[Sanguar bulk card with refreshed icons](../Documentation/media/price-bulk-sanguar-resin.png).
+
 ## 0.108.6 highlights (2026-12-17)
 
 - **PoE2 1.0.0c refresh + Sanguar renames:** the Conquerors of Wraeclast
@@ -31,8 +60,9 @@ Screenshots: [Sanguar Resin bulk card](../Documentation/media/price-bulk-sanguar
 ## 0.108.5 highlights (2026-12-17)
 
 - **Price Check clarity:** the GGG request-budget warning is now one small
-  centered alarm line **under the Search button** (no progress bar, no box;
-  same near/full triggers and no numbers). Extra skill-level rows default their
+  centered alarm line **under the Search button** (no progress bar, no box,
+  no numbers; 0.108.7 removed the near trigger so it only shows when the
+  search budget is full/paused). Extra skill-level rows default their
   **minimum** to the printed level, leave **max empty**, and are fully
   editable; user edits are honoured through widening/fallbacks. Weapon
   DPS/Atk Speed/Crit defaults start ~7% below the printed roll
@@ -244,13 +274,15 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   **5/10 s, 15/60 s, 30/300 s, 600/6 h** safety window on top of GGG's headers
   (the account rule still applies). See
   [PRICE-CHECK-REFUSALS.md](PRICE-CHECK-REFUSALS.md).
-- **Quiet request-budget warning (0.107.2):** Price Check stays clean while the
-  GGG trade budget is comfortable. Only when one request or fewer remains in
-  the tightest reported window (or the budget is full/paused) does one small
-  centered alarm line appear under the Search button — no progress bar, no box
-  and **no numeric values** (no percentages, counts or seconds). The state is
-  computed from GGG's adopted `Ip`/`Account` limits, the local safety window and
-  refusals, and polls locally only while the popup is visible. See
+- **Quiet request-budget warning (0.107.2; refined 0.108.7):** Price Check stays
+  clean while searches can run. Only when the **search** budget is full or
+  searches are paused does one small centered alarm line appear under the
+  Search button — no progress bar, no box and **no numeric values** (no
+  percentages, counts or seconds). The old “one request or fewer” state was
+  removed in 0.108.7, so background fetch/exchange calls never trigger it. The
+  state is computed from the search policy's adopted `Ip`/`Account` limits, the
+  local safety window and refusals, and polls locally only while the popup is
+  visible. See
   [PRICE-CHECK-REFUSALS.md](PRICE-CHECK-REFUSALS.md#quiet-budget-warning-01072).
 - Automatically picks the current challenge league; remembers a league per game.
 - Parses rare/magic/normal/unique items, maps, gems, currency, fragments, runes, soul cores, essences, omens and similar tradeable items.
@@ -273,7 +305,13 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - **Pseudo total Elemental Resistance** is checked by default for any elemental
   resistance roll (including a single implicit); chaos stays separate.
 - **Exact base only** checkbox and a grey, clickable base implicit row pin or
-  unpin the base together with the selected mods.
+  unpin the base together with the selected mods. Since 0.108.7 a base-granted
+  skill (or Charm Slot) shared by most of the class no longer pins the base:
+  all Trap bases grant Shrapnel Trap, so Basket Trap searches the Trap
+  category by default; the same applies to shields, spears, Parry weapons and
+  rare belts. Base-specific grants (Wands/Staves/Sceptres/Amulets, Parrying
+  Dagger, two-hand Parry swords), Vaal/experimental bases and endgame classes
+  still pin. See [BASE-AUTO-PIN.md](BASE-AUTO-PIN.md).
 - **Exact +level rolls:** any modifier that grants `+# to Level of …`, socketed
   gem levels, granted/triggered/support skill levels defaults its **min** to the
   exact printed value (`+3` starts at 3, never lowered automatically), leaves
@@ -292,12 +330,13 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
     auto max. Sign-safe; user edits win; caps survive widening/fallbacks (see
     [CORRUPTED-UNIQUE-ROLLS.md](CORRUPTED-UNIQUE-ROLLS.md)).
   - `ilvl`, `sockets` and `Links` carry proper small checkboxes again; the
-    granted skill is a small muted info line (base identity is controlled by
-    Exact base); bulk `Value ≈ [coin]` is larger; the first Price Check open
+    granted skill is a small muted info line (base-specific grants still pin
+    Exact base; class-wide grants search the category); bulk `Value ≈ [coin]`
+    is larger; the first Price Check open
     centers on the active display, then remembers position after a move.
 - **One-click Search + faster first price (0.103.5):** editing a min/max value
   no longer replaces the Search button under the mouse — the first click runs
-  the search. Filter toggles (sockets, ilvl, exact base, links, granted skill,
+  the search. Filter toggles (sockets, ilvl, exact base, links,
   corrupted, non-corrupted, stats/base mode) mark the search dirty and wait for
   one Search click instead of silently firing requests. The popup fetches the
   first **10** listings in one request (Load 10 more on demand), reuses listing
@@ -333,7 +372,8 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   ("Allocates Delayed Danger", "Allocates Killer Instinct", …) are classified in
   the Enchant trade family and stay filterable instead of landing under "Read
   but not filterable". Normal bases with Enhancements tick those allocations by
-  default; PoE2 amulets/rings/belts pin their exact base; negative rolls such
+  default; normal/magic jewellery and base-specific enhancement bases pin
+  their exact base (rare jewellery and rare belts search the category); negative rolls such
   as `-1 Prefix Modifier allowed` keep their sign; when a two-allocation pair
   has no listings the check falls back to one allocation and shows an
   **allocation relaxed** chip. See [ENHANCEMENT-FILTERS.md](ENHANCEMENT-FILTERS.md).
@@ -401,17 +441,17 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   - Details: [SERVICES-ONLINE.md](SERVICES-ONLINE.md),
     [SERVICES-ARCHITECTURE.md](SERVICES-ARCHITECTURE.md),
     [SERVICES-UI.md](SERVICES-UI.md).
-- **Quiet GGG request-budget warning (0.107.2):**
+- **Quiet GGG request-budget warning (0.107.2; refined 0.108.7):**
   - No permanent bar and no numeric values. A small centered alarm line under
-    Search appears
-    only when **one request or fewer** is left in the tightest GGG-reported
-    window, or the budget is full/paused; otherwise the popup is unchanged.
-  - Near: amber text `GGG request budget almost full — pause before new
-    requests.` Full: red text `Budget full — wait a moment before new
-    requests.` It clears as the sliding windows drain.
-  - Computed from GGG's adopted `Ip`/`Account` limits, the local safety window
-    and any 405/429 pause (the fullest of search/fetch/exchange); the renderer
-    polls locally while visible and never sends a request for the bar.
+    Search appears only when the **search** budget is full or searches are
+    paused; since 0.108.7 there is no “almost full” state and background
+    fetch/exchange activity never triggers it.
+  - Full/paused: red text `Budget full — wait a moment before new requests.`
+    It clears as the sliding search window drains or a refusal pause ends.
+  - Top-level state is computed from the **search** policy (GGG's adopted
+    `Ip`/`Account` limits, the local safety window and any 405/429 pause);
+    fetch/exchange remain diagnostics in `policies`; the renderer polls locally
+    while visible and never sends a request for the bar.
 - **Price Check survives GGG temporary refusals (0.107.1):**
   - GGG's trade edge can return a plain **405** (or 403) when the IP/account
     trade budget is spent. It is now a clear temporary refusal with a 180 s

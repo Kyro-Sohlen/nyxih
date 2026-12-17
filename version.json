@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.108.6",
+  "latestAppVersion": "0.108.7",
   "dataVersion": "1.0-guide-nyxih-5",
   "released": "2026-12-17",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.108.6 — Path of Exile 2 1.0.0c data refresh. The Conquerors of Wraeclast Reforging currencies are now Sanguar Resin (was Crimson Copper), Sanguar Thread (was Crimson Leather) and Sanguar Oil (was Crimson Silver), with updated item data, trade cache, wiki details, bulk cards and databases. Crimson Iron is unchanged.",
+  "notes": "Nyxih 0.108.7 — fixes the over-eager GGG budget warning (it now shows only when the search budget is genuinely full or paused; background exchange/fetch lookups no longer trigger it), stops auto-pinning the exact base for traps and other class-wide granted skills (Basket Trap now searches all trap bases by default; Exact base only remains opt-in), and makes item icons follow GGG's image path so renamed/reworked art such as the Sanguar currencies refreshes automatically.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.108.6-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.108.6-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.108.7-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.108.7-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

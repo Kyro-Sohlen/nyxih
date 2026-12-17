@@ -1,5 +1,113 @@
 # Changelog
 
+## 0.108.7 - 2026-12-17 — Budget warning fix, trap base scope, icon refresh
+
+### GGG budget warning — why it kept appearing
+
+- **Reported:** the warning ("GGG request budget almost full…") appeared after
+  only a couple of searches, including the first search after a 5-hour break.
+- **Cause found in the live state:** at 08:44:47 UTC the first search of the
+  session ran, and at 08:44:48 two background **exchange** calls ran for
+  chaos-rate conversion. GGG reports tight Account limits (`search 3/5 s`,
+  `exchange 3/5 s`, `fetch 6/4 s`) alongside normal IP limits
+  (`8/10 s, 15/60 s, 60/300 s, 600/10800 s`) with `blocks: {}`. The old rule
+  warned whenever the tightest bucket across **search + fetch + exchange** had
+  ≤1 request left, so two exchange calls after the first search tripped it;
+  two quick searches (2/3) also tripped it. The IP was **not** throttled and no
+  block was active; the warning was our threshold, not GGG lowering the limit
+  because of earlier testing.
+- **Fix:** `tradeBudget()` now returns top-level state from the **search**
+  policy only (`searchBudgetState(detail)`); fetch/exchange activity remains in
+  `policies` for diagnostics and can never trigger the warning. The old `near`
+  state and `GGG request budget almost full…` note were removed; the line
+  appears only when the search budget is exhausted, search is blocked by a 429,
+  or a 405/403 refusal pauses all policies. Two searches in 5 s no longer warn;
+  with the Account 3/5 rule the warning only appears once all three searches in
+  the window are spent (or a request is refused). `budgetDisplay()` is
+  full/paused-only; global 405/403 still blocks search via `blockAll()`.
+- Tests updated (`rate-limit.test.mjs`: search-only summary, background
+  exchange/fetch exhaustion hidden, near-shape hidden, full/paused shown);
+  smoke now verifies the hidden comfortable state and captures the **full**
+  warning (`price-budget-warning.png` updated); audit/docs/README/FEATURES/
+  PRICE-CHECK-REFUSALS updated. Smoke pauses the 1 s budget poll only while
+  holding the full state for the capture.
+
+### Exact base: shared granted skills no longer auto-pin
+
+- **Rule:** `isImportantBase` no longer pins a base merely because its implicit
+  is `Grants Skill` or `Charm Slot`. A base-granted skill/charm implicit that
+  is shared by ≥75% of the same matrix class is class-wide, so Price Check
+  searches the trade category; base-specific grants still pin. New
+  `MatrixEngine.baseImplicitShare(name, line)` computes the share; shared
+  grants are also dropped from the unresolved-base-implicit path (no
+  `specialBase`, no grey base-implicit row, no "read but not filterable"
+  Shrapnel Trap line).
+- **Traps:** all **22** Trap bases share `Grants Skill: Shrapnel Trap`, so
+  Basket Trap now defaults to `category: weapon.trap` with **Exact base only
+  unticked**; Medallion Trap, Lead Trap, Snare Trap, Conduit Trap, Masterwork
+  Trap and Refined Trap appear in the same search. The granted-skill line stays
+  on the card; ticking Exact base only still pins Basket Trap. GGG has no
+  `skill.shrapnel_trap` stat (only 220 item-granted skills in the `Skill`
+  group, none for Shrapnel Trap), so category scope is the only correct way to
+  find other bases with the skill — the earlier “Grants Shrapnel Trap — any
+  trap base” toggle idea was dropped.
+- **Same rule:** Tower Shields 55/57 (Raise Shield), Bucklers 49/49 and Targes
+  43/44 (Parry), Crest Shields 45/45 (Raise Shield), One Hand Swords 23/25
+  (Parry), Spears 37/37 (Spear Throw), rare belts 18/18 (Charm Slot) no longer
+  pin. Wands (13 distinct grants), Staves (17), Sceptres (7), Amulet variants,
+  Parrying Dagger (only dagger with Parry), two-hand Parry swords, and
+  Vaal/experimental bases (Obsidian Dagger) still pin. Normal/magic jewellery
+  (including belts) remains a crafting base.
+- **Cleanup:** dead granted-skill toggle plumbing (`skillEnabled` in client,
+  IPC and price-window) removed; granted-skill tooltip now says to use Exact
+  base only if the specific base is wanted. New docs/BASE-AUTO-PIN.md.
+- **Verification:** new `price-ggg-and-updates` cases preview Basket/Medallion
+  Traps, Tower Shield, Spear, One Hand Sword, Parrying Dagger and Withered Wand
+  and assert the category query (`weapon.trap`, no `type`); live Basket Trap
+  search returned 10,000+ buyable listings across Lead/Conduit/Snare/
+  Masterwork/Medallion/Refined Trap bases, exactBase false, no unmatched rows.
+  New fixture `price-result-basket-trap.json`, smoke `priceTrapOk` + capture
+  `price-trap-base.png`.
+
+### Icons follow GGG's image path
+
+- `icon-store.js` manifest entries now store `{ at, image }` (GGG's static image
+  path). `isCached()` reuses a local PNG only while `entry.image` matches the
+  current GGG image path; changed art falls back to the new CDN URL immediately
+  and re-downloads/overwrites the cached PNG. Legacy entries without `image`
+  are treated as stale once. `ensureIcon`, `resolveIcon`, `resolveIconCached`
+  and `warmIcons` all pass the image path.
+- **Sanguar icons:** GGG kept ids `crimson-copper/leather/silver` but changed
+  the art to `SanguarResin.png`, `SanguarThread.png`, `SanguarOil.png`; the old
+  30-day id-keyed cache kept the Crimson PNGs. Real cache re-warmed: all 1,282
+  entries now carry `image`; the three Sanguar icons (`poe2-crimson-*.png`) are
+  the new art and the refreshed bulk captures show them. Unchanged icons stay
+  local/offline. New docs/ICON-CACHE.md, `test/icon-cache.test.mjs` (image
+  match, changed image fallback, legacy invalidation), audit assertions, and
+  `test:matrix` entry.
+
+### Verification
+
+- Full suite **480/480**; overlay audit **125/125**; `validate:data` 2 files
+  valid (31 pre-existing PoE1 warnings); PoE2 data unchanged (1.0.0c / 17 Dec
+  trade snapshot).
+- Dev startup smoke **`SMOKE_OK`** — `priceTrapOk`, `rateBudgetOk` (full/paused
+  capture), `priceBulkPoe2Ok`, `priceInfoOk`, `priceCorruptedOk`,
+  `priceTabletOk`, `priceEnhancementOk`, `priceBulkOk`, services/theme flags
+  true; 0 renderer errors, 0 hotkey failures.
+- Live checks: Basket Trap category search (10 listings, 10,000+ buyable, bases
+  Lead/Conduit/Snare/Masterwork/Medallion/Refined, exactBase false); rate-limit
+  state at 08:44 showed Account limits and no blocks.
+- **Installed verification:** final local `Nyxih-0.108.7-setup.exe` built
+  (145,429,147 bytes; packaged `src` diff 0 and DB SHA-256 equal to the tree),
+  installed over 0.108.6 with `/S` (exit 0; installed exe 0.108.7.0; installed
+  `src` diff 0). Installed startup smoke **`SMOKE_OK`** — priceTrapOk,
+  rateBudgetOk, priceBulkPoe2Ok, priceInfoOk, priceCorruptedOk, regexNarrowOk,
+  servicesLinkOk, communityLinksOk, themeWiringOk all true; 0 renderer errors,
+  0 hotkey failures. Installed app launched normally (6 processes); user
+  settings/rate-limit state restored and real Regex untouched.
+- Release record added after the tagged build passes.
+
 ## 0.108.6 - 2026-12-17 — PoE2 1.0.0c refresh: Sanguar currency renames
 
 ### What changed in the game

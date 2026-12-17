@@ -3542,6 +3542,48 @@ async function priceMap(item, { league, cacheDir, onProgress = () => {}, listing
 /* ---------------- price check ---------------- */
 
 /**
+ * Normalize a printed implicit line so ranges/variants compare across bases.
+ * Shared with the base-grant heuristic below and the price-check matching.
+ */
+const baseImplicitKey = (text) =>
+  String(text || '')
+    .toLowerCase()
+    .replace(/\(?-?\d+(?:\.\d+)?\s*[-\u2013]\s*-?\d+(?:\.\d+)?\)?/g, '#')
+    .replace(/-?\d+(?:\.\d+)?/g, '#')
+    .replace(/[^a-z#]+/g, ' ')
+    .trim();
+
+// A base implicit granted by at least three quarters of the class (every Trap
+// grants Shrapnel Trap, most shields grant Raise Shield/Parry, every belt has
+// a Charm Slot) is a class-wide property, not a reason to pin one exact base.
+const SHARED_BASE_IMPLICIT_SHARE = 0.75;
+
+/**
+ * Classify a base's granted-skill / charm-slot implicits. `shared` means at
+ * least one of those lines is granted by most bases in the same class; such a
+ * base should search its trade category instead of pinning the exact base.
+ */
+function sharedBaseGrant(engine, baseName, implicitText) {
+  const lines = String(implicitText || '')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => /grants skill|charm slot/i.test(line));
+  const sharedKeys = new Set();
+  for (const line of lines) {
+    let share = null;
+    try {
+      share = engine?.baseImplicitShare?.(baseName, line) || null;
+    } catch {
+      share = null;
+    }
+    if (share && share.total > 0 && share.matching / share.total >= SHARED_BASE_IMPLICIT_SHARE) {
+      sharedKeys.add(baseImplicitKey(line));
+    }
+  }
+  return { has: lines.length > 0, shared: sharedKeys.size > 0, sharedKeys };
+}
+
+/**
  * Bases whose identity cannot be replaced by "any item of this class": flasks
  * and charms carry their own effect, jewels are entirely base-driven, endgame
  * bases define their mechanic, special bases carry build-defining implicits,
@@ -3563,7 +3605,8 @@ function isImportantBase(item, game) {
   if (isEndgameClass(itemClass, game)) return true;
   if (game !== 'poe2') return false;
   try {
-    const base = getMatrixEngine('poe2').base(item.baseType || item.typeLine);
+    const engine = getMatrixEngine('poe2');
+    const base = engine.base(item.baseType || item.typeLine);
     if (!base) return false;
     const baseClass = String(base.class_name || itemClass);
     const tags = base.tags || {};
@@ -3589,7 +3632,13 @@ function isImportantBase(item, game) {
     // White/blue jewellery is a crafting-base market; rare jewellery is left on
     // the trade category unless the user ticks Exact base.
     if (/^(?:rings?|amulets?|belts?)$/i.test(baseClass) && /^(normal|magic)$/i.test(item.rarity)) return true;
-    if (/grants skill|charm slot/i.test(implicit)) return true;
+    // A granted skill or charm slot only makes the base important when that
+    // grant is specific to this base (e.g. Volatile Wand → Volatile Dead).
+    // Traps all grant Shrapnel Trap, shields grant Raise Shield/Parry, etc.;
+    // pinning one of those bases would only hide every other base with the
+    // same skill. The user can still tick Exact base only explicitly.
+    const grant = sharedBaseGrant(engine, base.name, implicit);
+    if (grant.has && !grant.shared) return true;
     if (/^(normal|magic)$/i.test(item.rarity) && Number(base.req_level) >= 60) return true;
   } catch {
     /* no matrix database */
@@ -3613,7 +3662,6 @@ async function priceCheck({
   corruptedOnly,
   nonCorruptedOnly = false,
   socketEnabled = false,
-  skillEnabled = false,
   fromOcr = false,
   previewOnly = false,
   maxs = {},
@@ -3675,13 +3723,24 @@ async function priceCheck({
       matrixBase?.tags?.experimental_base ||
       matrixBase?.tags?.vaal_basetype
   );
-  const baseImplicitKey = (text) =>
-    String(text || '')
-      .toLowerCase()
-      .replace(/\(?-?\d+(?:\.\d+)?\s*[-\u2013]\s*-?\d+(?:\.\d+)?\)?/g, '#')
-      .replace(/-?\d+(?:\.\d+)?/g, '#')
-      .replace(/[^a-z#]+/g, ' ')
-      .trim();
+  const baseGrantEngine =
+    game === 'poe2'
+      ? (() => {
+          try {
+            return getMatrixEngine('poe2');
+          } catch {
+            return null;
+          }
+        })()
+      : null;
+  const baseGrant =
+    game === 'poe2' && baseGrantEngine
+      ? sharedBaseGrant(
+          baseGrantEngine,
+          matrixBase?.name || item.tradeBase || lookupBase,
+          effectiveBaseImplicit
+        )
+      : { has: false, shared: false, sharedKeys: new Set() };
   const baseImplicitText = effectiveBaseImplicit ? baseImplicitKey(effectiveBaseImplicit) : null;
   const baseImplicitLines = [];
   if (effectiveBaseImplicit) baseImplicitLines.push(...effectiveBaseImplicit.split(/\r?\n/));
@@ -4300,10 +4359,29 @@ async function priceCheck({
   // "Ambushing Hits with this weapon inflict Bleeding") is not "unfilterable":
   // it is guaranteed by the base type. Pin that base and report it separately
   // instead of listing it under unmatched mods.
-  const unresolvedBaseImplicit =
-    game === 'poe2'
+  // Grants/charm slots shared by most of the class (every Trap grants Shrapnel
+  // Trap, shields grant Raise Shield/Parry, belts have Charm Slots) are already
+  // represented by the category search and the granted-skill line. They must not
+  // force the exact base, and the unfilterable Shrapnel Trap grant must not show
+  // up as "read but not filterable". Base-specific implicits (Obsidian Dagger,
+  // Volatile Wand, …) keep the old exact-base treatment.
+  const sharedGrantEntries =
+    game === 'poe2' && baseGrant.shared
       ? resolutions.filter(
-          (entry) => !entry.stat && baseImplicitKeys.length && baseImplicitKeys.includes(baseImplicitKey(entry.mod.text))
+          (entry) =>
+            !entry.stat &&
+            baseImplicitKeys.length &&
+            baseGrant.sharedKeys.has(baseImplicitKey(entry.mod.text))
+        )
+      : [];
+  const unresolvedBaseImplicit =
+    game === 'poe2' && !baseGrant.shared
+      ? resolutions.filter(
+          (entry) =>
+            !entry.stat &&
+            baseImplicitKeys.length &&
+            baseImplicitKeys.includes(baseImplicitKey(entry.mod.text)) &&
+            !sharedGrantEntries.includes(entry)
         )
       : [];
   if (unresolvedBaseImplicit.length) {
@@ -4314,7 +4392,11 @@ async function priceCheck({
       (variantImplicit
         ? unresolvedBaseImplicit.map((entry) => entry.mod.text).join('\n')
         : effectiveBaseImplicit || unresolvedBaseImplicit.map((entry) => entry.mod.text).join('\n'));
-    resolutions = resolutions.filter((entry) => !unresolvedBaseImplicit.includes(entry));
+    resolutions = resolutions.filter(
+      (entry) => !unresolvedBaseImplicit.includes(entry) && !sharedGrantEntries.includes(entry)
+    );
+  } else if (sharedGrantEntries.length) {
+    resolutions = resolutions.filter((entry) => !sharedGrantEntries.includes(entry));
   }
 
   if (isWarrant) {
@@ -4553,10 +4635,7 @@ async function priceCheck({
     : exactBase === undefined
       ? importantBase ||
         specialBase ||
-        Boolean(item.specialBase) ||
-        // A granted skill is part of the base identity, but only constrain to
-        // the exact base when the user explicitly enables that search.
-        (game === 'poe2' && skillEnabled && Array.isArray(item.grantedSkills) && item.grantedSkills.length > 0)
+        Boolean(item.specialBase)
       : Boolean(exactBase);
   const category = item.rarity === 'unique' ? null : categoryFor(item.itemClass, item.visceraSlot, game);
   const corruptImplicitGroups = grouped.filter((group) =>

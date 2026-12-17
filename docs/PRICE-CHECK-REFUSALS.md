@@ -65,35 +65,43 @@ the same connection/account.
    IP/account budget.
 3. After the pause, a normal check should return listings again.
 
-## Quiet budget warning (0.107.2)
+## Quiet budget warning (0.107.2; refined 0.108.7)
 
-Price Check keeps a low-key warning for when the shared trade budget is almost
-gone, without a permanent bar, a progress bar, or any numbers. Since 0.108.5 it
-is just one small centered alarm line under the Search button:
+Price Check keeps a low-key warning for when **searches** cannot run, without a
+permanent bar, a progress bar, or any numbers. Since 0.108.5 it is one small
+centered alarm line under the Search button; since 0.108.7 it only appears when
+the search budget is actually full or paused:
 
-- **Hidden while comfortable.** A fresh check (or one or two searches with
-  room to spare) shows nothing extra — no permanent line, no percentage, no
-  request count.
-- **Near (one request or fewer left in the tightest window):** a small amber
-  line appears under Search: **GGG request budget almost full — pause before
-  new requests.**
-  For example, an authenticated account with the reported `3 per 5 s` rule
-  reaches near after two searches; the IP `5 per 10 s` window reaches near
-  after four.
-- **Full / paused:** the line turns red and reads **Budget full — wait a
-  moment before new requests.** This also covers a 405/429 pause.
-- **How it is calculated:** the main process reports `used` as the fullest of
-  the `search`, `fetch` and `exchange` policies across every adopted GGG scope
-  (`Ip`, `Account`) plus the local safety window. Near means the smallest
-  remaining count across those rules is 0 or 1. A blocked policy reads as
-  full. The renderer only polls this local value while the Price Check window
-  is visible; it never sends a trade request to update the warning.
+- **Hidden while searches can still run.** A fresh check, one or two searches,
+  and any normal listing-detail or chaos-rate lookups show nothing extra — no
+  permanent line, no percentage, no request count, no "almost full" state.
+- **Full / paused only:** the line turns red and reads **Budget full — wait a
+  moment before new requests.** It appears when the **search** policy has used
+  every request in an adopted GGG window, when a search receives a 429, or when
+  a 405/403 refusal pauses all trade policies.
+- **Why 0.108.7 changed it:** GGG's reported Account limits are tight (search
+  `3 per 5 s`, exchange `3 per 5 s`, fetch `6 per 4 s`). The old rule warned when
+  any policy had one request or fewer left in any window, so two searches in
+  5 s — or even the first search plus two background exchange calls for chaos
+  rates — triggered "almost full". The warning now reflects only the search
+  policy, so background fetch/exchange activity never triggers it. With the
+  `3 per 5 s` Account rule, the warning only appears once all three searches
+  in the window are used (or a request is refused).
+- **How it is calculated:** the main process keeps per-policy diagnostics
+  (`policies.search`, `.fetch`, `.exchange`) across adopted GGG scopes (`Ip`,
+  `Account`) plus the local safety window, and returns the top-level budget
+  fields from the **search** policy only. `near` is gone; blocked/exhausted
+  search state is what the renderer shows. The renderer only polls this local
+  value while the Price Check window is visible; it never sends a trade request
+  to update the warning.
 - **No numeric values** are rendered in the line (no percentages, counts or
   seconds); the wait countdown remains only in the existing rate-limit/error
   text when a check is already blocked.
 
-The warning clears on its own as the sliding windows drain. A blocked window
-clears when the local pause (180 s after 405/403) ends.
+The warning clears on its own as the sliding search windows drain. A blocked
+window clears when the local pause (180 s after 405/403) ends.
+
+![Full/paused budget line under the Search button](../Documentation/media/price-budget-warning.png)
 
 ## Diagnostics
 

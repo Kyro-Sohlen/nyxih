@@ -73,6 +73,17 @@ function cleanBaseName(name) {
   return String(name || '').replace(/^(?:Vestigial|Foulborn)\s+/i, '').trim();
 }
 
+/** Normalize a base-implicit line for cross-base comparison (ranges → #). */
+function implicitLineKey(text) {
+  return String(text || '')
+    .toLowerCase()
+    .replace(/^\{variant:\d+\}\s*/, '')
+    .replace(/\(?-?\d+(?:\.\d+)?\s*[-\u2013]\s*-?\d+(?:\.\d+)?\)?/g, '#')
+    .replace(/-?\d+(?:\.\d+)?/g, '#')
+    .replace(/[^a-z#]+/g, ' ')
+    .trim();
+}
+
 function chooseDomain(candidates, context = {}) {
   if (!candidates.length) return null;
   const explicitCandidate = () =>
@@ -264,6 +275,36 @@ class MatrixEngine {
           influenceTags: JSON.parse(row.influence_tags_json || '{}')
         }
       : null;
+    this.cache.set(key, value);
+    return value;
+  }
+
+  /**
+   * How many bases in the same class share a base-implicit line. A line shared
+   * by most of the class (e.g. every Trap grants Shrapnel Trap, every Shield
+   * grants Raise Shield) should not pin one exact base in a price search.
+   */
+  baseImplicitShare(name, implicitLine) {
+    const cleaned = cleanBaseName(name);
+    if (!cleaned) return null;
+    const key = `base-implicit-share:${cleaned.toLowerCase()}|${implicitLineKey(implicitLine)}`;
+    if (this.cache.has(key)) return this.cache.get(key);
+    const baseRow = this.base(cleaned);
+    let value = null;
+    if (baseRow) {
+      const wanted = implicitLineKey(implicitLine);
+      if (wanted) {
+        const rows = this.db
+          .prepare('SELECT implicit FROM item_bases WHERE game_id = ? AND class_id = ?')
+          .all(this.game, baseRow.class_id);
+        let matching = 0;
+        for (const row of rows) {
+          const lines = String(row.implicit || '').split(/\r?\n/);
+          if (lines.some((line) => implicitLineKey(line) === wanted)) matching += 1;
+        }
+        value = { total: rows.length, matching };
+      }
+    }
     this.cache.set(key, value);
     return value;
   }

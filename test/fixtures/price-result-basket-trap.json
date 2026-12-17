@@ -1,0 +1,3626 @@
+{
+  "ok": true,
+  "item": {
+    "raw": "Item Class: Traps\nRarity: Rare\nBasket Trap\n--------\nPhysical Damage: 6-9\nCritical Hit Chance: 10.00%\nAttacks per Second: 1.56\n--------\nRequires: Level 1\n--------\nSockets: S S\n--------\nItem Level: 20\n--------\nGrants Skill: Shrapnel Trap\n--------\nAdds 6(5-8) to 14(9-14) Physical Damage\n+17(16-20) to Accuracy Rating\n+2 to Level of all Trap Skills\nGain 4(4-6) Life per Enemy Killed\nGrants 3 Life per Enemy Hit\n",
+    "itemClass": "Traps",
+    "rarity": "rare",
+    "name": "Basket Trap",
+    "baseType": "Basket Trap",
+    "typeLine": "Basket Trap",
+    "itemLevel": 20,
+    "quality": null,
+    "corrupted": false,
+    "mirrored": false,
+    "sockets": [
+      "S",
+      "S"
+    ],
+    "socketGroups": [
+      [
+        "S"
+      ],
+      [
+        "S"
+      ]
+    ],
+    "links": 1,
+    "mods": [
+      {
+        "text": "Grants Skill: Shrapnel Trap",
+        "display": "Grants Skill: Shrapnel Trap",
+        "condition": null,
+        "type": "implicit",
+        "values": [],
+        "bounds": null,
+        "unscalable": false,
+        "tier": null,
+        "affix": null,
+        "affixType": null,
+        "affixId": null,
+        "label": "base_implicit",
+        "matrix": {
+          "domain": "base_implicit",
+          "origin": "BaseImplicit",
+          "confidence": "exact",
+          "multiRoll": false,
+          "tradeStatId": null,
+          "rune": null
+        },
+        "domains": [
+          "base_implicit",
+          "BaseImplicit"
+        ]
+      },
+      {
+        "text": "Adds 6 to 14 Physical Damage",
+        "display": "Adds 6(5-8) to 14(9-14) Physical Damage",
+        "condition": null,
+        "type": "explicit",
+        "values": [
+          6,
+          14
+        ],
+        "bounds": {
+          "min": 7,
+          "max": 11
+        },
+        "unscalable": false,
+        "tier": null,
+        "affix": null,
+        "affixType": null,
+        "affixId": null,
+        "label": null,
+        "matrix": {
+          "domain": "explicit_prefix",
+          "origin": "ModItem",
+          "confidence": "exact",
+          "multiRoll": false,
+          "tradeStatId": "explicit.stat_1940865751",
+          "rune": null
+        },
+        "domains": [
+          "explicit_prefix",
+          "ModItem"
+        ]
+      },
+      {
+        "text": "+17 to Accuracy Rating",
+        "display": "+17(16-20) to Accuracy Rating",
+        "condition": null,
+        "type": "explicit",
+        "values": [
+          17
+        ],
+        "bounds": {
+          "min": 16,
+          "max": 20
+        },
+        "unscalable": false,
+        "tier": null,
+        "affix": null,
+        "affixType": null,
+        "affixId": null,
+        "label": null,
+        "matrix": {
+          "domain": "explicit_prefix",
+          "origin": "ModItem",
+          "confidence": "exact",
+          "multiRoll": true,
+          "tradeStatId": "explicit.stat_1509134228",
+          "rune": null
+        },
+        "domains": [
+          "explicit_prefix",
+          "ModItem"
+        ]
+      },
+      {
+        "text": "+2 to Level of all Trap Skills",
+        "display": "+2 to Level of all Trap Skills",
+        "condition": null,
+        "type": "explicit",
+        "values": [
+          2
+        ],
+        "bounds": null,
+        "unscalable": false,
+        "tier": null,
+        "affix": null,
+        "affixType": null,
+        "affixId": null,
+        "label": null,
+        "matrix": {
+          "domain": "explicit_suffix",
+          "origin": "ModItem",
+          "confidence": "exact",
+          "multiRoll": false,
+          "tradeStatId": "explicit.stat_239953100",
+          "rune": null
+        },
+        "domains": [
+          "explicit_suffix",
+          "ModItem"
+        ]
+      },
+      {
+        "text": "Gain 4 Life per Enemy Killed",
+        "display": "Gain 4(4-6) Life per Enemy Killed",
+        "condition": null,
+        "type": "explicit",
+        "values": [
+          4
+        ],
+        "bounds": {
+          "min": 4,
+          "max": 6
+        },
+        "unscalable": false,
+        "tier": null,
+        "affix": null,
+        "affixType": null,
+        "affixId": null,
+        "label": null,
+        "matrix": {
+          "domain": "explicit_suffix",
+          "origin": "ModItem",
+          "confidence": "exact",
+          "multiRoll": false,
+          "tradeStatId": "explicit.stat_3695891184",
+          "rune": null
+        },
+        "domains": [
+          "explicit_suffix",
+          "ModItem"
+        ]
+      },
+      {
+        "text": "Grants 3 Life per Enemy Hit",
+        "display": "Grants 3 Life per Enemy Hit",
+        "condition": null,
+        "type": "explicit",
+        "values": [
+          3
+        ],
+        "bounds": null,
+        "unscalable": false,
+        "tier": null,
+        "affix": null,
+        "affixType": null,
+        "affixId": null,
+        "label": null,
+        "matrix": {
+          "domain": "explicit_suffix",
+          "origin": "ModItem",
+          "confidence": "exact",
+          "multiRoll": false,
+          "tradeStatId": "explicit.stat_821021828",
+          "rune": null
+        },
+        "domains": [
+          "explicit_suffix",
+          "ModItem"
+        ]
+      }
+    ],
+    "influences": [],
+    "flags": [],
+    "grantedSkills": [
+      {
+        "name": "Shrapnel Trap",
+        "level": null
+      }
+    ],
+    "blueprint": null,
+    "defences": null,
+    "weapon": {
+      "physical": [
+        [
+          6,
+          9
+        ]
+      ],
+      "elemental": [],
+      "chaos": [],
+      "aps": 1.56,
+      "crit": 10,
+      "physicalAugmented": false,
+      "dps": 11.7,
+      "pdps": 11.7,
+      "edps": 0,
+      "cdps": 0
+    },
+    "fractured": false,
+    "rawText": "Item Class: Traps\nRarity: Rare\nBasket Trap\n--------\nPhysical Damage: 6-9\nCritical Hit Chance: 10.00%\nAttacks per Second: 1.56\n--------\nRequires: Level 1\n--------\nSockets: S S\n--------\nItem Level: 20\n--------\nGrants Skill: Shrapnel Trap\n--------\nAdds 6(5-8) to 14(9-14) Physical Damage\n+17(16-20) to Accuracy Rating\n+2 to Level of all Trap Skills\nGain 4(4-6) Life per Enemy Killed\nGrants 3 Life per Enemy Hit\n",
+    "game": "poe2",
+    "matrixBase": {
+      "name": "Basket Trap",
+      "class": "Traps"
+    }
+  },
+  "league": "Conquerors of Wraeclast",
+  "dust": null,
+  "dustUnknown": false,
+  "category": "weapon.trap",
+  "isWarrant": false,
+  "listingLimit": 10,
+  "canLoadMore": true,
+  "nextListingCount": 10,
+  "reducedFrom": null,
+  "statusOption": "available",
+  "offlineFallback": false,
+  "exactBase": false,
+  "importantBase": false,
+  "fractured": false,
+  "fracturedOnly": false,
+  "corruptedOnly": false,
+  "filters": [
+    {
+      "id": "weapon.dps",
+      "text": "Total DPS",
+      "display": "Total DPS",
+      "roll": 11.7,
+      "rollText": "11.7",
+      "enabled": true,
+      "min": 11,
+      "max": null,
+      "bounds": null,
+      "tier": null,
+      "pseudo": false,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "property": true,
+      "footer": false,
+      "minOnly": false,
+      "step": 0.01,
+      "applied": true
+    },
+    {
+      "id": "weapon.pdps",
+      "text": "Phys. DPS",
+      "display": "Phys. DPS",
+      "roll": 11.7,
+      "rollText": "11.7",
+      "enabled": false,
+      "min": 11,
+      "max": null,
+      "bounds": null,
+      "tier": null,
+      "pseudo": false,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "property": true,
+      "footer": false,
+      "minOnly": false,
+      "step": 0.01,
+      "applied": false
+    },
+    {
+      "id": "weapon.aps",
+      "text": "Atk. Speed",
+      "display": "Atk. Speed",
+      "roll": 1.56,
+      "rollText": "1.56",
+      "enabled": true,
+      "min": 1.5,
+      "max": null,
+      "bounds": null,
+      "tier": null,
+      "pseudo": false,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "property": true,
+      "footer": false,
+      "minOnly": false,
+      "step": 0.01,
+      "applied": true
+    },
+    {
+      "id": "weapon.crit",
+      "text": "Crit. Chance",
+      "display": "Crit. Chance",
+      "roll": 10,
+      "rollText": "10%",
+      "enabled": true,
+      "min": 9.3,
+      "max": null,
+      "bounds": null,
+      "tier": null,
+      "pseudo": false,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "property": true,
+      "footer": false,
+      "minOnly": false,
+      "step": 0.01,
+      "applied": true
+    },
+    {
+      "id": "explicit.stat_1940865751",
+      "key": "explicit.stat_1940865751#0",
+      "text": "Adds # to # Physical Damage",
+      "display": "Adds 6(5-8) to 14(9-14) Physical Damage",
+      "roll": 10,
+      "parts": [],
+      "tier": null,
+      "label": "explicit",
+      "orIds": null,
+      "negated": false,
+      "fuzzy": false,
+      "presence": false,
+      "choice": false,
+      "alwaysFixed": false,
+      "variable": false,
+      "pseudo": false,
+      "corrupted": false,
+      "pseudoCount": 0,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "enabled": true,
+      "min": 10,
+      "max": null,
+      "exact": false,
+      "bounds": {
+        "roll": 10,
+        "min": 7,
+        "max": 11
+      },
+      "applied": true
+    },
+    {
+      "id": "explicit.stat_691932474",
+      "key": "explicit.stat_691932474",
+      "text": "# to Accuracy Rating (Local)",
+      "display": "+17(16-20) to Accuracy Rating",
+      "roll": 17,
+      "parts": [],
+      "tier": null,
+      "label": "explicit",
+      "orIds": null,
+      "negated": false,
+      "fuzzy": false,
+      "presence": false,
+      "choice": false,
+      "alwaysFixed": false,
+      "variable": false,
+      "pseudo": false,
+      "corrupted": false,
+      "pseudoCount": 0,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "enabled": false,
+      "min": 17,
+      "max": null,
+      "exact": false,
+      "bounds": {
+        "roll": 17,
+        "min": 16,
+        "max": 20
+      },
+      "applied": false
+    },
+    {
+      "id": "explicit.stat_239953100",
+      "key": "explicit.stat_239953100",
+      "text": "# to Level of all Trap Skills",
+      "display": "+2 to Level of all Trap Skills",
+      "roll": 2,
+      "parts": [],
+      "tier": null,
+      "label": "explicit",
+      "orIds": null,
+      "negated": false,
+      "fuzzy": false,
+      "presence": false,
+      "choice": false,
+      "alwaysFixed": false,
+      "variable": false,
+      "pseudo": false,
+      "corrupted": false,
+      "pseudoCount": 0,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "enabled": true,
+      "min": 2,
+      "max": null,
+      "exact": true,
+      "bounds": null,
+      "applied": true
+    },
+    {
+      "id": "explicit.stat_3695891184",
+      "key": "explicit.stat_3695891184",
+      "text": "Gain # Life per enemy killed",
+      "display": "Gain 4(4-6) Life per Enemy Killed",
+      "roll": 4,
+      "parts": [],
+      "tier": null,
+      "label": "explicit",
+      "orIds": null,
+      "negated": false,
+      "fuzzy": false,
+      "presence": false,
+      "choice": false,
+      "alwaysFixed": false,
+      "variable": false,
+      "pseudo": false,
+      "corrupted": false,
+      "pseudoCount": 0,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "enabled": false,
+      "min": 4,
+      "max": null,
+      "exact": false,
+      "bounds": {
+        "roll": 4,
+        "min": 4,
+        "max": 6
+      },
+      "applied": false
+    },
+    {
+      "id": "explicit.stat_821021828",
+      "key": "explicit.stat_821021828",
+      "text": "Grants # Life per Enemy Hit",
+      "display": "Grants 3 Life per Enemy Hit",
+      "roll": 3,
+      "parts": [],
+      "tier": null,
+      "label": "explicit",
+      "orIds": null,
+      "negated": false,
+      "fuzzy": false,
+      "presence": false,
+      "choice": false,
+      "alwaysFixed": false,
+      "variable": false,
+      "pseudo": false,
+      "corrupted": false,
+      "pseudoCount": 0,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "enabled": false,
+      "min": 3,
+      "max": null,
+      "exact": false,
+      "bounds": null,
+      "applied": false
+    }
+  ],
+  "unmatched": [],
+  "baseImplicit": "",
+  "baseImplicitBase": "",
+  "fromOcr": false,
+  "total": 10000,
+  "url": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA5VQ2w6CMAz9lz4TwkRU_BVjTGVFm0yYrHgJ2b-7SaKY6IN9as9pz2k7gBOU3sF6gNYKtw2sAS_IBveGwCdPPtCbAeRuKbKNhgRqNkLdSLAOMN2s4YoljQM7Vc6z1aJYFir0anZRLXTVaBwlcGRNr-KCpqfof-JgrjLvk6-Ss7wsi1xl2Z-KM--3fjvZeLxkN6knaYVCh7a7fzzkSmjbJpUOLfiwH9C5Z3uiRn6oaOveF6kwgFMgLQJSdSwvqExzH-MB76P22Y8BAAA",
+  "queryBody": {
+    "query": {
+      "status": {
+        "option": "available"
+      },
+      "stats": [
+        {
+          "type": "and",
+          "filters": [
+            {
+              "id": "explicit.stat_1940865751",
+              "disabled": false,
+              "hide": false,
+              "value": {
+                "min": 10
+              }
+            },
+            {
+              "id": "explicit.stat_239953100",
+              "disabled": false,
+              "hide": false,
+              "value": {
+                "min": 2
+              }
+            }
+          ]
+        }
+      ],
+      "filters": {
+        "type_filters": {
+          "filters": {
+            "category": {
+              "option": "weapon.trap"
+            }
+          }
+        },
+        "equipment_filters": {
+          "filters": {
+            "dps": {
+              "min": 11
+            },
+            "aps": {
+              "min": 1.5
+            },
+            "crit": {
+              "min": 9.3
+            }
+          }
+        }
+      }
+    },
+    "sort": {
+      "price": "asc"
+    }
+  },
+  "margin": 0.95,
+  "relaxed": false,
+  "mapRelaxed": false,
+  "mapRollsRelaxed": false,
+  "uniqueStatsRelaxed": false,
+  "enchantRelaxed": false,
+  "appliedCount": 5,
+  "relaxedFilters": [],
+  "widenLevel": 0,
+  "canWiden": true,
+  "statsCount": 9447,
+  "cached": false,
+  "icon": null,
+  "priceSummary": {
+    "currency": "regal",
+    "amount": 1,
+    "median": 1,
+    "count": 9,
+    "rawCount": 10,
+    "sellers": 9,
+    "low": 1,
+    "high": 1,
+    "ignored": 1,
+    "label": "from 1 regal"
+  },
+  "listingOrder": "official",
+  "listings": [
+    {
+      "id": "940ce6e8e2a31e332fa33d862744b596c71d090fb1e7f93a09934d843b4efb71",
+      "price": {
+        "amount": 1,
+        "currency": "regal",
+        "type": "~b/o",
+        "icon": "nyxih-icon://icons/poe2-regal.png"
+      },
+      "account": "daverok#3188",
+      "indexed": "2026-12-16T11:26:54Z",
+      "rarity": "rare",
+      "itemClass": "",
+      "gem": false,
+      "name": "Gloom Apparatus",
+      "typeLine": "Lead Trap",
+      "baseType": "Lead Trap",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9UcmFwcy9UcmFwMTAiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e0fc8fa87b/Trap10.png",
+      "unidentified": false,
+      "ilvl": 49,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": 0,
+      "affixes": {
+        "prefixes": 1,
+        "suffixes": 3,
+        "maxPrefixes": 3,
+        "maxSuffixes": 3,
+        "emptyPrefixes": 2,
+        "emptySuffixes": 0
+      },
+      "mods": [
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "Trap Rearm time is 4 seconds",
+          "value": 4,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "Traps have 100% Surpassing Chance to Rearm",
+          "value": 100,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "Adds 18 to 26 Physical Damage",
+          "value": 22,
+          "mine": 10,
+          "delta": 12
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "10% increased Attack Speed",
+          "value": 10,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "+2 to Level of all Trap Skills",
+          "value": 2,
+          "mine": 2,
+          "delta": 0
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "Gain 11 Mana per enemy killed",
+          "value": 11,
+          "mine": null,
+          "delta": null
+        }
+      ],
+      "preview": {
+        "itemClass": "",
+        "properties": [
+          {
+            "name": "Physical Damage",
+            "values": [
+              "58-87"
+            ],
+            "key": "physical-damage",
+            "value": 72.5
+          },
+          {
+            "name": "Critical Hit Chance",
+            "values": [
+              "10.00%"
+            ],
+            "key": "critical-hit-chance",
+            "value": 10
+          },
+          {
+            "name": "Attacks per Second",
+            "values": [
+              "1.65"
+            ],
+            "key": "attacks-per-second",
+            "value": 1.65
+          }
+        ],
+        "requirements": [
+          {
+            "name": "Level",
+            "values": [
+              "48"
+            ]
+          },
+          {
+            "name": "Dex",
+            "values": [
+              "48"
+            ]
+          },
+          {
+            "name": "Int",
+            "values": [
+              "48"
+            ]
+          }
+        ],
+        "tags": [
+          "Trap"
+        ],
+        "description": "",
+        "helpText": "",
+        "gem": false,
+        "gemSockets": []
+      },
+      "stats": {
+        "dps": 143.55,
+        "pdps": 143.55,
+        "aps": 1.65
+      },
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Grants Skill: Shrapnel Trap",
+          "key": "Grants Skill: Shrapnel Trap",
+          "label": "grant",
+          "type": "grant",
+          "domain": "skill",
+          "affixes": [],
+          "icon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvU2hhZG93U2hyYXBuZWxUcmFwIiwicmVhbG0iOiJwb2UyIn1d/6488c4fcde/ShadowShrapnelTrap.png",
+          "skill": "Shrapnel Trap",
+          "delta": null
+        },
+        {
+          "text": "Trap Rearm time is 4 seconds",
+          "key": "Trap Rearm time is # seconds",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 4,
+                  "max": 4
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Traps have 100% Surpassing Chance to Rearm",
+          "key": "Traps have #% Surpassing Chance to Rearm",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 100,
+                  "max": 100
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Adds 18 to 26 Physical Damage",
+          "key": "Adds # to # Physical Damage",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "Gleaming",
+              "tier": "P5",
+              "level": 46,
+              "magnitudes": [
+                {
+                  "min": 13,
+                  "max": 20
+                },
+                {
+                  "min": 23,
+                  "max": 34
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "10% increased Attack Speed",
+          "key": "#% increased Attack Speed",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of Ease",
+              "tier": "S4",
+              "level": 11,
+              "magnitudes": [
+                {
+                  "min": 8,
+                  "max": 10
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "+2 to Level of all Trap Skills",
+          "key": "+# to Level of all Trap Skills",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of Shrapnel",
+              "tier": "S4",
+              "level": 18,
+              "magnitudes": [
+                {
+                  "min": 2,
+                  "max": 2
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Gain 11 Mana per enemy killed",
+          "key": "Gain # Mana per enemy killed",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of Enveloping",
+              "tier": "S5",
+              "level": 34,
+              "magnitudes": [
+                {
+                  "min": 10,
+                  "max": 14
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@daverok#3188 Hi, I would like to buy your Gloom Apparatus listed for 1 regal in Conquerors of Wraeclast (stash tab \"9\"; position: left 0, top 4).",
+      "hideoutToken": "",
+      "goldFee": 13608
+    },
+    {
+      "id": "23d176e2c82aaaa032fd74ac6c6f36259e6b40f0e0251a86c608eccf9a50a6db",
+      "price": {
+        "amount": 1,
+        "currency": "regal",
+        "type": "~b/o",
+        "icon": "nyxih-icon://icons/poe2-regal.png"
+      },
+      "account": "FlyLikeANyanCat#6909",
+      "indexed": "2026-12-16T05:06:42Z",
+      "rarity": "rare",
+      "itemClass": "",
+      "gem": false,
+      "name": "Tempest Gear",
+      "typeLine": "Conduit Trap",
+      "baseType": "Conduit Trap",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9UcmFwcy9UcmFwMDgiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/badf5ea6ee/Trap08.png",
+      "unidentified": false,
+      "ilvl": 49,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": 0,
+      "affixes": {
+        "prefixes": 2,
+        "suffixes": 3,
+        "maxPrefixes": 3,
+        "maxSuffixes": 3,
+        "emptyPrefixes": 1,
+        "emptySuffixes": 0
+      },
+      "mods": [
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "Adds 11 to 14 Physical Damage",
+          "value": 12.5,
+          "mine": 10,
+          "delta": 2.5
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "+89 to Accuracy Rating",
+          "value": 89,
+          "mine": 17,
+          "delta": 72
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "19% increased Attack Speed",
+          "value": 19,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "+3 to Level of all Trap Skills",
+          "value": 3,
+          "mine": 2,
+          "delta": 1
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "Leeches 5.74% of Physical Damage as Mana",
+          "value": 5.74,
+          "mine": null,
+          "delta": null
+        }
+      ],
+      "preview": {
+        "itemClass": "",
+        "properties": [
+          {
+            "name": "Physical Damage",
+            "values": [
+              "26-58"
+            ],
+            "key": "physical-damage",
+            "value": 42
+          },
+          {
+            "name": "Lightning Damage",
+            "values": [
+              "5-14"
+            ],
+            "key": "lightning-damage",
+            "value": 9.5
+          },
+          {
+            "name": "Critical Hit Chance",
+            "values": [
+              "10.00%"
+            ],
+            "key": "critical-hit-chance",
+            "value": 10
+          },
+          {
+            "name": "Attacks per Second",
+            "values": [
+              "2.09"
+            ],
+            "key": "attacks-per-second",
+            "value": 2.09
+          }
+        ],
+        "requirements": [
+          {
+            "name": "Level",
+            "values": [
+              "38"
+            ]
+          },
+          {
+            "name": "Dex",
+            "values": [
+              "39"
+            ]
+          },
+          {
+            "name": "Int",
+            "values": [
+              "39"
+            ]
+          }
+        ],
+        "tags": [
+          "Trap"
+        ],
+        "description": "",
+        "helpText": "",
+        "gem": false,
+        "gemSockets": []
+      },
+      "stats": {
+        "dps": 125.4,
+        "pdps": 105.54,
+        "edps": 19.85,
+        "aps": 2.09
+      },
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Grants Skill: Shrapnel Trap",
+          "key": "Grants Skill: Shrapnel Trap",
+          "label": "grant",
+          "type": "grant",
+          "domain": "skill",
+          "affixes": [],
+          "icon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvU2hhZG93U2hyYXBuZWxUcmFwIiwicmVhbG0iOiJwb2UyIn1d/6488c4fcde/ShadowShrapnelTrap.png",
+          "skill": "Shrapnel Trap",
+          "delta": null
+        },
+        {
+          "text": "Grants Skill: Level 12 Conduit",
+          "key": "Grants Skill: Level # Conduit",
+          "label": "grant",
+          "type": "grant",
+          "domain": "skill",
+          "affixes": [],
+          "icon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvU2hhZG93VHJhcENvbmR1aXRTa2lsbCIsInJlYWxtIjoicG9lMiJ9XQ/a3ed1341f7/ShadowTrapConduitSkill.png",
+          "skill": "Conduit",
+          "delta": null
+        },
+        {
+          "text": "Adds 11 to 14 Physical Damage",
+          "key": "Adds # to # Physical Damage",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "Polished",
+              "tier": "P7",
+              "level": 16,
+              "magnitudes": [
+                {
+                  "min": 7,
+                  "max": 11
+                },
+                {
+                  "min": 14,
+                  "max": 21
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "+89 to Accuracy Rating",
+          "key": "+# to Accuracy Rating",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "Deliberate",
+              "tier": "P7",
+              "level": 26,
+              "magnitudes": [
+                {
+                  "min": 85,
+                  "max": 123
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "19% increased Attack Speed",
+          "key": "#% increased Attack Speed",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of Acclaim",
+              "tier": "S1",
+              "level": 37,
+              "magnitudes": [
+                {
+                  "min": 17,
+                  "max": 19
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "+3 to Level of all Trap Skills",
+          "key": "+# to Level of all Trap Skills",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of Sabotage",
+              "tier": "S3",
+              "level": 36,
+              "magnitudes": [
+                {
+                  "min": 3,
+                  "max": 3
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Leeches 5.74% of Physical Damage as Mana",
+          "key": "Leeches #% of Physical Damage as Mana",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of the Parched",
+              "tier": "S4",
+              "level": 21,
+              "magnitudes": [
+                {
+                  "min": 5,
+                  "max": 5.9
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@FlyLikeANyanCat#6909 Hi, I would like to buy your Tempest Gear listed for 1 regal in Conquerors of Wraeclast (stash tab \"1\"; position: left 0, top 6).",
+      "hideoutToken": "",
+      "goldFee": 14343
+    },
+    {
+      "id": "892383ee3eb72fb42f430711b6fc48a7c5ac2ea950a7c0dd1cbcf32bf082d111",
+      "price": {
+        "amount": 1,
+        "currency": "regal",
+        "type": "~b/o",
+        "icon": "nyxih-icon://icons/poe2-regal.png"
+      },
+      "account": "Doude#8614",
+      "indexed": "2026-12-16T18:19:26Z",
+      "rarity": "rare",
+      "itemClass": "",
+      "gem": false,
+      "name": "Chimeric Kit",
+      "typeLine": "Lead Trap",
+      "baseType": "Lead Trap",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9UcmFwcy9UcmFwMTAiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e0fc8fa87b/Trap10.png",
+      "unidentified": false,
+      "ilvl": 53,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": 0,
+      "affixes": {
+        "prefixes": 3,
+        "suffixes": 2,
+        "maxPrefixes": 3,
+        "maxSuffixes": 3,
+        "emptyPrefixes": 0,
+        "emptySuffixes": 1
+      },
+      "mods": [
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "Trap Rearm time is 4 seconds",
+          "value": 4,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "Traps have 100% Surpassing Chance to Rearm",
+          "value": 100,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "21% increased Physical Damage",
+          "value": 21,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "Adds 9 to 21 Physical Damage",
+          "value": 15,
+          "mine": 10,
+          "delta": 5
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "Adds 2 to 5 Cold Damage",
+          "value": 3.5,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "+42 to Accuracy Rating",
+          "value": 42,
+          "mine": 17,
+          "delta": 25
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "+2 to Level of all Trap Skills",
+          "value": 2,
+          "mine": 2,
+          "delta": 0
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "+11 to Dexterity",
+          "value": 11,
+          "mine": null,
+          "delta": null
+        }
+      ],
+      "preview": {
+        "itemClass": "",
+        "properties": [
+          {
+            "name": "Physical Damage",
+            "values": [
+              "59-99"
+            ],
+            "key": "physical-damage",
+            "value": 79
+          },
+          {
+            "name": "Cold Damage",
+            "values": [
+              "2-5"
+            ],
+            "key": "cold-damage",
+            "value": 3.5
+          },
+          {
+            "name": "Critical Hit Chance",
+            "values": [
+              "10.00%"
+            ],
+            "key": "critical-hit-chance",
+            "value": 10
+          },
+          {
+            "name": "Attacks per Second",
+            "values": [
+              "1.50"
+            ],
+            "key": "attacks-per-second",
+            "value": 1.5
+          }
+        ],
+        "requirements": [
+          {
+            "name": "Level",
+            "values": [
+              "48"
+            ]
+          },
+          {
+            "name": "Dex",
+            "values": [
+              "48"
+            ]
+          },
+          {
+            "name": "Int",
+            "values": [
+              "48"
+            ]
+          }
+        ],
+        "tags": [
+          "Trap"
+        ],
+        "description": "",
+        "helpText": "",
+        "gem": false,
+        "gemSockets": []
+      },
+      "stats": {
+        "dps": 147.75,
+        "pdps": 142.5,
+        "edps": 5.25,
+        "aps": 1.5
+      },
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Grants Skill: Shrapnel Trap",
+          "key": "Grants Skill: Shrapnel Trap",
+          "label": "grant",
+          "type": "grant",
+          "domain": "skill",
+          "affixes": [],
+          "icon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvU2hhZG93U2hyYXBuZWxUcmFwIiwicmVhbG0iOiJwb2UyIn1d/6488c4fcde/ShadowShrapnelTrap.png",
+          "skill": "Shrapnel Trap",
+          "delta": null
+        },
+        {
+          "text": "Trap Rearm time is 4 seconds",
+          "key": "Trap Rearm time is # seconds",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 4,
+                  "max": 4
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Traps have 100% Surpassing Chance to Rearm",
+          "key": "Traps have #% Surpassing Chance to Rearm",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 100,
+                  "max": 100
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "21% increased Physical Damage",
+          "key": "#% increased Physical Damage",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "Journeyman's",
+              "tier": "P7",
+              "level": 14,
+              "magnitudes": [
+                {
+                  "min": 20,
+                  "max": 24
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Adds 9 to 21 Physical Damage",
+          "key": "Adds # to # Physical Damage",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "Polished",
+              "tier": "P7",
+              "level": 16,
+              "magnitudes": [
+                {
+                  "min": 7,
+                  "max": 11
+                },
+                {
+                  "min": 14,
+                  "max": 21
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Adds 2 to 5 Cold Damage",
+          "key": "Adds # to # Cold Damage",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "Frosted",
+              "tier": "P10",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 2,
+                  "max": 3
+                },
+                {
+                  "min": 4,
+                  "max": 6
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "+42 to Accuracy Rating",
+          "key": "+# to Accuracy Rating",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "Journeyman's",
+              "tier": "P7",
+              "level": 14,
+              "magnitudes": [
+                {
+                  "min": 21,
+                  "max": 46
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "+2 to Level of all Trap Skills",
+          "key": "+# to Level of all Trap Skills",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of Shrapnel",
+              "tier": "S4",
+              "level": 18,
+              "magnitudes": [
+                {
+                  "min": 2,
+                  "max": 2
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "+11 to Dexterity",
+          "key": "+# to Dexterity",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of the Lynx",
+              "tier": "S7",
+              "level": 11,
+              "magnitudes": [
+                {
+                  "min": 9,
+                  "max": 12
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@Doude#8614 Hi, I would like to buy your Chimeric Kit listed for 1 regal in Conquerors of Wraeclast (stash tab \"6\"; position: left 2, top 4).",
+      "hideoutToken": "",
+      "goldFee": 11508
+    },
+    {
+      "id": "fc6e4b7ba0a5ef85c3f4d58fdc9f3bb74d19505810a4e392adfcdac171a8a644",
+      "price": {
+        "amount": 1,
+        "currency": "regal",
+        "type": "~b/o",
+        "icon": "nyxih-icon://icons/poe2-regal.png"
+      },
+      "account": "FlyPig#3213",
+      "indexed": "2026-12-16T10:27:45Z",
+      "rarity": "rare",
+      "itemClass": "",
+      "gem": false,
+      "name": "Corruption Gear",
+      "typeLine": "Snare Trap",
+      "baseType": "Snare Trap",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9UcmFwcy9UcmFwMDkiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/9ed32f4115/Trap09.png",
+      "unidentified": false,
+      "ilvl": 45,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": 0,
+      "affixes": {
+        "prefixes": 2,
+        "suffixes": 2,
+        "maxPrefixes": 3,
+        "maxSuffixes": 3,
+        "emptyPrefixes": 1,
+        "emptySuffixes": 1
+      },
+      "mods": [
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "Snares targets Hit",
+          "value": null,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "fractured",
+          "label": "fractured",
+          "text": "Adds 8 to 13 Physical Damage",
+          "value": 10.5,
+          "mine": 10,
+          "delta": 0.5
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "37% increased Physical Damage",
+          "value": 37,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "+79 to Accuracy Rating",
+          "value": 79,
+          "mine": 17,
+          "delta": 62
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "+2 to Level of all Trap Skills",
+          "value": 2,
+          "mine": 2,
+          "delta": 0
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "37% increased Critical Hit Chance",
+          "value": 37,
+          "mine": null,
+          "delta": null
+        }
+      ],
+      "preview": {
+        "itemClass": "",
+        "properties": [
+          {
+            "name": "Physical Damage",
+            "values": [
+              "49-82"
+            ],
+            "key": "physical-damage",
+            "value": 65.5
+          },
+          {
+            "name": "Critical Hit Chance",
+            "values": [
+              "13.70%"
+            ],
+            "key": "critical-hit-chance",
+            "value": 13.7
+          },
+          {
+            "name": "Attacks per Second",
+            "values": [
+              "1.70"
+            ],
+            "key": "attacks-per-second",
+            "value": 1.7
+          }
+        ],
+        "requirements": [
+          {
+            "name": "Level",
+            "values": [
+              "45"
+            ]
+          },
+          {
+            "name": "Dex",
+            "values": [
+              "45"
+            ]
+          },
+          {
+            "name": "Int",
+            "values": [
+              "45"
+            ]
+          }
+        ],
+        "tags": [
+          "Trap"
+        ],
+        "description": "",
+        "helpText": "",
+        "gem": false,
+        "gemSockets": []
+      },
+      "stats": {
+        "dps": 134.3,
+        "pdps": 134.3,
+        "aps": 1.7
+      },
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Grants Skill: Shrapnel Trap",
+          "key": "Grants Skill: Shrapnel Trap",
+          "label": "grant",
+          "type": "grant",
+          "domain": "skill",
+          "affixes": [],
+          "icon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvU2hhZG93U2hyYXBuZWxUcmFwIiwicmVhbG0iOiJwb2UyIn1d/6488c4fcde/ShadowShrapnelTrap.png",
+          "skill": "Shrapnel Trap",
+          "delta": null
+        },
+        {
+          "text": "Snares targets Hit",
+          "key": "Snares targets Hit",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Adds 8 to 13 Physical Damage",
+          "key": "Adds # to # Physical Damage",
+          "label": "fractured",
+          "type": "fractured",
+          "domain": "fractured",
+          "bonded": false,
+          "flags": {
+            "fractured": true,
+            "forgemarked": true
+          },
+          "affixes": [
+            {
+              "name": "Burnished",
+              "tier": "P8",
+              "level": 8,
+              "magnitudes": [
+                {
+                  "min": 5,
+                  "max": 8
+                },
+                {
+                  "min": 9,
+                  "max": 14
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "37% increased Physical Damage",
+          "key": "#% increased Physical Damage",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "Mercenary's",
+              "tier": "P5",
+              "level": 38,
+              "magnitudes": [
+                {
+                  "min": 35,
+                  "max": 44
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "+79 to Accuracy Rating",
+          "key": "+# to Accuracy Rating",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "Mercenary's",
+              "tier": "P5",
+              "level": 38,
+              "magnitudes": [
+                {
+                  "min": 73,
+                  "max": 97
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "+2 to Level of all Trap Skills",
+          "key": "+# to Level of all Trap Skills",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of Shrapnel",
+              "tier": "S4",
+              "level": 18,
+              "magnitudes": [
+                {
+                  "min": 2,
+                  "max": 2
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "37% increased Critical Hit Chance",
+          "key": "#% increased Critical Hit Chance",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of Calamity",
+              "tier": "S3",
+              "level": 44,
+              "magnitudes": [
+                {
+                  "min": 37,
+                  "max": 46
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@FlyPig#3213 Hi, I would like to buy your Corruption Gear listed for 1 regal in Conquerors of Wraeclast (stash tab \"4\"; position: left 10, top 0).",
+      "hideoutToken": "",
+      "goldFee": 13698
+    },
+    {
+      "id": "1530f8eb46127d683abcdd07f7a0640137d144c256d389da4e8886fca8efce97",
+      "price": {
+        "amount": 1,
+        "currency": "regal",
+        "type": "~b/o",
+        "icon": "nyxih-icon://icons/poe2-regal.png"
+      },
+      "account": "Kyrian62#5643",
+      "indexed": "2026-12-17T08:05:33Z",
+      "rarity": "rare",
+      "itemClass": "",
+      "gem": false,
+      "name": "Glyph Implement",
+      "typeLine": "Masterwork Trap",
+      "baseType": "Masterwork Trap",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9UcmFwcy9UcmFwMTMiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/de7346a2f7/Trap13.png",
+      "unidentified": false,
+      "ilvl": 82,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": 2,
+      "affixes": {
+        "prefixes": 3,
+        "suffixes": 3,
+        "maxPrefixes": 3,
+        "maxSuffixes": 3,
+        "emptyPrefixes": 0,
+        "emptySuffixes": 0
+      },
+      "mods": [
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "+1 to Trap Limit",
+          "value": 1,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "Adds 12 to 26 Physical Damage",
+          "value": 19,
+          "mine": 10,
+          "delta": 9
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "Adds 5 to 164 Lightning Damage",
+          "value": 84.5,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "94% increased Elemental Damage with Attacks",
+          "value": 94,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "+4 to Level of all Trap Skills",
+          "value": 4,
+          "mine": 2,
+          "delta": 2
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "+31 to Intelligence",
+          "value": 31,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "Gain 10 Mana per enemy killed",
+          "value": 10,
+          "mine": null,
+          "delta": null
+        }
+      ],
+      "preview": {
+        "itemClass": "",
+        "properties": [
+          {
+            "name": "Physical Damage",
+            "values": [
+              "55-97"
+            ],
+            "key": "physical-damage",
+            "value": 76
+          },
+          {
+            "name": "Lightning Damage",
+            "values": [
+              "5-164"
+            ],
+            "key": "lightning-damage",
+            "value": 84.5
+          },
+          {
+            "name": "Critical Hit Chance",
+            "values": [
+              "10.00%"
+            ],
+            "key": "critical-hit-chance",
+            "value": 10
+          },
+          {
+            "name": "Attacks per Second",
+            "values": [
+              "1.70"
+            ],
+            "key": "attacks-per-second",
+            "value": 1.7
+          }
+        ],
+        "requirements": [
+          {
+            "name": "Level",
+            "values": [
+              "78"
+            ]
+          },
+          {
+            "name": "Dex",
+            "values": [
+              "86"
+            ]
+          },
+          {
+            "name": "Int",
+            "values": [
+              "100"
+            ]
+          }
+        ],
+        "tags": [
+          "Trap"
+        ],
+        "description": "",
+        "helpText": "",
+        "gem": false,
+        "gemSockets": []
+      },
+      "stats": {
+        "dps": 298.35,
+        "pdps": 154.7,
+        "edps": 143.65,
+        "aps": 1.7
+      },
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Grants Skill: Shrapnel Trap",
+          "key": "Grants Skill: Shrapnel Trap",
+          "label": "grant",
+          "type": "grant",
+          "domain": "skill",
+          "affixes": [],
+          "icon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvU2hhZG93U2hyYXBuZWxUcmFwIiwicmVhbG0iOiJwb2UyIn1d/6488c4fcde/ShadowShrapnelTrap.png",
+          "skill": "Shrapnel Trap",
+          "delta": null
+        },
+        {
+          "text": "+1 to Trap Limit",
+          "key": "+# to Trap Limit",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Adds 12 to 26 Physical Damage",
+          "key": "Adds # to # Physical Damage",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "Honed",
+              "tier": "P6",
+              "level": 33,
+              "magnitudes": [
+                {
+                  "min": 10,
+                  "max": 16
+                },
+                {
+                  "min": 18,
+                  "max": 28
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Adds 5 to 164 Lightning Damage",
+          "key": "Adds # to # Lightning Damage",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "Discharging",
+              "tier": "P3",
+              "level": 65,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 12
+                },
+                {
+                  "min": 154,
+                  "max": 212
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "94% increased Elemental Damage with Attacks",
+          "key": "#% increased Elemental Damage with Attacks",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "Unleashed",
+              "tier": "P3",
+              "level": 46,
+              "magnitudes": [
+                {
+                  "min": 86,
+                  "max": 99
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "+4 to Level of all Trap Skills",
+          "key": "+# to Level of all Trap Skills",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of Detonation",
+              "tier": "S2",
+              "level": 55,
+              "magnitudes": [
+                {
+                  "min": 4,
+                  "max": 4
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "+31 to Intelligence",
+          "key": "+# to Intelligence",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of the Virtuoso",
+              "tier": "S1",
+              "level": 74,
+              "magnitudes": [
+                {
+                  "min": 31,
+                  "max": 33
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Gain 10 Mana per enemy killed",
+          "key": "Gain # Mana per enemy killed",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of Enveloping",
+              "tier": "S5",
+              "level": 34,
+              "magnitudes": [
+                {
+                  "min": 10,
+                  "max": 14
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@Kyriiian Hi, I would like to buy your Glyph Implement Masterwork Trap listed for 1 regal in Conquerors of Wraeclast (stash tab \"8\"; position: left 6, top 5)",
+      "hideoutToken": "",
+      "goldFee": 51429
+    },
+    {
+      "id": "ebfd8f0619fab0322b9c84e31965ab6e87e9878f30e638b04d89acb8d2747fc8",
+      "price": {
+        "amount": 1,
+        "currency": "regal",
+        "type": "~b/o",
+        "icon": "nyxih-icon://icons/poe2-regal.png"
+      },
+      "account": "FlyLikeANyanCat#6909",
+      "indexed": "2026-12-16T14:27:19Z",
+      "rarity": "rare",
+      "itemClass": "",
+      "gem": false,
+      "name": "Onslaught Apparatus",
+      "typeLine": "Medallion Trap",
+      "baseType": "Medallion Trap",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9UcmFwcy9UcmFwMTEiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/9696187bc6/Trap11.png",
+      "unidentified": false,
+      "ilvl": 55,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": 0,
+      "affixes": {
+        "prefixes": 3,
+        "suffixes": 3,
+        "maxPrefixes": 3,
+        "maxSuffixes": 3,
+        "emptyPrefixes": 0,
+        "emptySuffixes": 0
+      },
+      "mods": [
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "41% increased Physical Damage",
+          "value": 41,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "Adds 10 to 21 Physical Damage",
+          "value": 15.5,
+          "mine": 10,
+          "delta": 5.5
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "Adds 11 to 24 Fire Damage",
+          "value": 17.5,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "25% reduced Attribute Requirements",
+          "value": 25,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "+2 to Level of all Trap Skills",
+          "value": 2,
+          "mine": 2,
+          "delta": 0
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "+5 to Intelligence",
+          "value": 5,
+          "mine": null,
+          "delta": null
+        }
+      ],
+      "preview": {
+        "itemClass": "",
+        "properties": [
+          {
+            "name": "Physical Damage",
+            "values": [
+              "62-109"
+            ],
+            "key": "physical-damage",
+            "value": 85.5
+          },
+          {
+            "name": "Fire Damage",
+            "values": [
+              "11-24"
+            ],
+            "key": "fire-damage",
+            "value": 17.5
+          },
+          {
+            "name": "Critical Hit Chance",
+            "values": [
+              "12.00%"
+            ],
+            "key": "critical-hit-chance",
+            "value": 12
+          },
+          {
+            "name": "Attacks per Second",
+            "values": [
+              "1.70"
+            ],
+            "key": "attacks-per-second",
+            "value": 1.7
+          }
+        ],
+        "requirements": [
+          {
+            "name": "Level",
+            "values": [
+              "54"
+            ]
+          },
+          {
+            "name": "Dex",
+            "values": [
+              "39"
+            ]
+          },
+          {
+            "name": "Int",
+            "values": [
+              "39"
+            ]
+          }
+        ],
+        "tags": [
+          "Trap"
+        ],
+        "description": "",
+        "helpText": "",
+        "gem": false,
+        "gemSockets": []
+      },
+      "stats": {
+        "dps": 203.15,
+        "pdps": 173.4,
+        "edps": 29.75,
+        "aps": 1.7
+      },
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Grants Skill: Shrapnel Trap",
+          "key": "Grants Skill: Shrapnel Trap",
+          "label": "grant",
+          "type": "grant",
+          "domain": "skill",
+          "affixes": [],
+          "icon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvU2hhZG93U2hyYXBuZWxUcmFwIiwicmVhbG0iOiJwb2UyIn1d/6488c4fcde/ShadowShrapnelTrap.png",
+          "skill": "Shrapnel Trap",
+          "delta": null
+        },
+        {
+          "text": "41% increased Physical Damage",
+          "key": "#% increased Physical Damage",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "Heavy",
+              "tier": "P8",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 40,
+                  "max": 49
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Adds 10 to 21 Physical Damage",
+          "key": "Adds # to # Physical Damage",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "Polished",
+              "tier": "P7",
+              "level": 16,
+              "magnitudes": [
+                {
+                  "min": 7,
+                  "max": 11
+                },
+                {
+                  "min": 14,
+                  "max": 21
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Adds 11 to 24 Fire Damage",
+          "key": "Adds # to # Fire Damage",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "Smoking",
+              "tier": "P8",
+              "level": 16,
+              "magnitudes": [
+                {
+                  "min": 10,
+                  "max": 16
+                },
+                {
+                  "min": 17,
+                  "max": 26
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "25% reduced Attribute Requirements",
+          "key": "#% reduced Attribute Requirements",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of the Talented",
+              "tier": "S3",
+              "level": 40,
+              "magnitudes": [
+                {
+                  "min": -25,
+                  "max": -25
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "+2 to Level of all Trap Skills",
+          "key": "+# to Level of all Trap Skills",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of Shrapnel",
+              "tier": "S4",
+              "level": 18,
+              "magnitudes": [
+                {
+                  "min": 2,
+                  "max": 2
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "+5 to Intelligence",
+          "key": "+# to Intelligence",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of the Pupil",
+              "tier": "S8",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 5,
+                  "max": 8
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@FlyLikeANyanCat#6909 Hi, I would like to buy your Onslaught Apparatus listed for 1 regal in Conquerors of Wraeclast (stash tab \"1\"; position: left 0, top 0).",
+      "hideoutToken": "",
+      "goldFee": 20492
+    },
+    {
+      "id": "6b92e93d9ee6c5573a87644a0ac7b05413c2d6cebdbae1e6e2b65c0c93657260",
+      "price": {
+        "amount": 1,
+        "currency": "regal",
+        "type": "~b/o",
+        "icon": "nyxih-icon://icons/poe2-regal.png"
+      },
+      "account": "akosijoe#1672",
+      "indexed": "2026-12-17T05:18:11Z",
+      "rarity": "rare",
+      "itemClass": "",
+      "gem": false,
+      "name": "Wrath Instrument",
+      "typeLine": "Lead Trap",
+      "baseType": "Lead Trap",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9UcmFwcy9UcmFwMTAiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e0fc8fa87b/Trap10.png",
+      "unidentified": false,
+      "ilvl": 68,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": 0,
+      "affixes": {
+        "prefixes": 1,
+        "suffixes": 3,
+        "maxPrefixes": 3,
+        "maxSuffixes": 3,
+        "emptyPrefixes": 2,
+        "emptySuffixes": 0
+      },
+      "mods": [
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "Trap Rearm time is 4 seconds",
+          "value": 4,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "Traps have 100% Surpassing Chance to Rearm",
+          "value": 100,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "Adds 11 to 23 Physical Damage",
+          "value": 17,
+          "mine": 10,
+          "delta": 7
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "+2 to Level of all Trap Skills",
+          "value": 2,
+          "mine": 2,
+          "delta": 0
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "Leeches 6.05% of Physical Damage as Mana",
+          "value": 6.05,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "29% increased Critical Hit Chance",
+          "value": 29,
+          "mine": null,
+          "delta": null
+        }
+      ],
+      "preview": {
+        "itemClass": "",
+        "properties": [
+          {
+            "name": "Physical Damage",
+            "values": [
+              "51-84"
+            ],
+            "key": "physical-damage",
+            "value": 67.5
+          },
+          {
+            "name": "Critical Hit Chance",
+            "values": [
+              "12.90%"
+            ],
+            "key": "critical-hit-chance",
+            "value": 12.9
+          },
+          {
+            "name": "Attacks per Second",
+            "values": [
+              "1.50"
+            ],
+            "key": "attacks-per-second",
+            "value": 1.5
+          }
+        ],
+        "requirements": [
+          {
+            "name": "Level",
+            "values": [
+              "48"
+            ]
+          },
+          {
+            "name": "Dex",
+            "values": [
+              "48"
+            ]
+          },
+          {
+            "name": "Int",
+            "values": [
+              "48"
+            ]
+          }
+        ],
+        "tags": [
+          "Trap"
+        ],
+        "description": "",
+        "helpText": "",
+        "gem": false,
+        "gemSockets": []
+      },
+      "stats": {
+        "dps": 121.5,
+        "pdps": 121.5,
+        "aps": 1.5
+      },
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Grants Skill: Shrapnel Trap",
+          "key": "Grants Skill: Shrapnel Trap",
+          "label": "grant",
+          "type": "grant",
+          "domain": "skill",
+          "affixes": [],
+          "icon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvU2hhZG93U2hyYXBuZWxUcmFwIiwicmVhbG0iOiJwb2UyIn1d/6488c4fcde/ShadowShrapnelTrap.png",
+          "skill": "Shrapnel Trap",
+          "delta": null
+        },
+        {
+          "text": "Trap Rearm time is 4 seconds",
+          "key": "Trap Rearm time is # seconds",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 4,
+                  "max": 4
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Traps have 100% Surpassing Chance to Rearm",
+          "key": "Traps have #% Surpassing Chance to Rearm",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 100,
+                  "max": 100
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Adds 11 to 23 Physical Damage",
+          "key": "Adds # to # Physical Damage",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "Honed",
+              "tier": "P6",
+              "level": 33,
+              "magnitudes": [
+                {
+                  "min": 10,
+                  "max": 16
+                },
+                {
+                  "min": 18,
+                  "max": 28
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "+2 to Level of all Trap Skills",
+          "key": "+# to Level of all Trap Skills",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of Shrapnel",
+              "tier": "S4",
+              "level": 18,
+              "magnitudes": [
+                {
+                  "min": 2,
+                  "max": 2
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Leeches 6.05% of Physical Damage as Mana",
+          "key": "Leeches #% of Physical Damage as Mana",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of the Arid",
+              "tier": "S3",
+              "level": 38,
+              "magnitudes": [
+                {
+                  "min": 6,
+                  "max": 6.9
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "29% increased Critical Hit Chance",
+          "key": "#% increased Critical Hit Chance",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of Disaster",
+              "tier": "S4",
+              "level": 30,
+              "magnitudes": [
+                {
+                  "min": 27,
+                  "max": 36
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@akosijoe#1672 Hi, I would like to buy your Wrath Instrument listed for 1 regal in Conquerors of Wraeclast (stash tab \"16\"; position: left 7, top 0).",
+      "hideoutToken": "",
+      "goldFee": 19365
+    },
+    {
+      "id": "20558afc6874aee8405545d33cbe7f70ed96f1a50df719ca9302b3406f3ad2a1",
+      "price": {
+        "amount": 1,
+        "currency": "regal",
+        "type": "~b/o",
+        "icon": "nyxih-icon://icons/poe2-regal.png"
+      },
+      "account": "psychogoth#3923",
+      "indexed": "2026-12-17T07:53:27Z",
+      "rarity": "rare",
+      "itemClass": "",
+      "gem": false,
+      "name": "Bramble Implement",
+      "typeLine": "Conduit Trap",
+      "baseType": "Conduit Trap",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9UcmFwcy9UcmFwMDgiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/badf5ea6ee/Trap08.png",
+      "unidentified": false,
+      "ilvl": 44,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": 0,
+      "affixes": {
+        "prefixes": 3,
+        "suffixes": 2,
+        "maxPrefixes": 3,
+        "maxSuffixes": 3,
+        "emptyPrefixes": 0,
+        "emptySuffixes": 1
+      },
+      "mods": [
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "Adds 7 to 17 Physical Damage",
+          "value": 12,
+          "mine": 10,
+          "delta": 2
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "Adds 3 to 6 Fire Damage",
+          "value": 4.5,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "Adds 3 to 4 Cold Damage",
+          "value": 3.5,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "+2 to Level of all Trap Skills",
+          "value": 2,
+          "mine": 2,
+          "delta": 0
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "Gain 5 Life per enemy killed",
+          "value": 5,
+          "mine": 4,
+          "delta": 1
+        }
+      ],
+      "preview": {
+        "itemClass": "",
+        "properties": [
+          {
+            "name": "Physical Damage",
+            "values": [
+              "22-61"
+            ],
+            "key": "physical-damage",
+            "value": 41.5
+          },
+          {
+            "name": "Elemental Damage",
+            "values": [
+              "3-6",
+              "3-4",
+              "5-14"
+            ],
+            "key": "elemental-damage",
+            "value": 4.5
+          },
+          {
+            "name": "Critical Hit Chance",
+            "values": [
+              "10.00%"
+            ],
+            "key": "critical-hit-chance",
+            "value": 10
+          },
+          {
+            "name": "Attacks per Second",
+            "values": [
+              "1.75"
+            ],
+            "key": "attacks-per-second",
+            "value": 1.75
+          }
+        ],
+        "requirements": [
+          {
+            "name": "Level",
+            "values": [
+              "38"
+            ]
+          },
+          {
+            "name": "Dex",
+            "values": [
+              "39"
+            ]
+          },
+          {
+            "name": "Int",
+            "values": [
+              "39"
+            ]
+          }
+        ],
+        "tags": [
+          "Trap"
+        ],
+        "description": "",
+        "helpText": "",
+        "gem": false,
+        "gemSockets": []
+      },
+      "stats": {
+        "dps": 117.25,
+        "pdps": 86.63,
+        "edps": 30.63,
+        "aps": 1.75
+      },
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Grants Skill: Shrapnel Trap",
+          "key": "Grants Skill: Shrapnel Trap",
+          "label": "grant",
+          "type": "grant",
+          "domain": "skill",
+          "affixes": [],
+          "icon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvU2hhZG93U2hyYXBuZWxUcmFwIiwicmVhbG0iOiJwb2UyIn1d/6488c4fcde/ShadowShrapnelTrap.png",
+          "skill": "Shrapnel Trap",
+          "delta": null
+        },
+        {
+          "text": "Grants Skill: Level 11 Conduit",
+          "key": "Grants Skill: Level # Conduit",
+          "label": "grant",
+          "type": "grant",
+          "domain": "skill",
+          "affixes": [],
+          "icon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvU2hhZG93VHJhcENvbmR1aXRTa2lsbCIsInJlYWxtIjoicG9lMiJ9XQ/a3ed1341f7/ShadowTrapConduitSkill.png",
+          "skill": "Conduit",
+          "delta": null
+        },
+        {
+          "text": "Adds 7 to 17 Physical Damage",
+          "key": "Adds # to # Physical Damage",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "Polished",
+              "tier": "P7",
+              "level": 16,
+              "magnitudes": [
+                {
+                  "min": 7,
+                  "max": 11
+                },
+                {
+                  "min": 14,
+                  "max": 21
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Adds 3 to 6 Fire Damage",
+          "key": "Adds # to # Fire Damage",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "Heated",
+              "tier": "P10",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 2,
+                  "max": 4
+                },
+                {
+                  "min": 5,
+                  "max": 7
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Adds 3 to 4 Cold Damage",
+          "key": "Adds # to # Cold Damage",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "Frosted",
+              "tier": "P10",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 2,
+                  "max": 3
+                },
+                {
+                  "min": 4,
+                  "max": 6
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "+2 to Level of all Trap Skills",
+          "key": "+# to Level of all Trap Skills",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of Shrapnel",
+              "tier": "S4",
+              "level": 18,
+              "magnitudes": [
+                {
+                  "min": 2,
+                  "max": 2
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Gain 5 Life per enemy killed",
+          "key": "Gain # Life per enemy killed",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of Success",
+              "tier": "S8",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 4,
+                  "max": 6
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@MistYBlade Hi, I would like to buy your Bramble Implement Conduit Trap listed for 1 regal in Conquerors of Wraeclast (stash tab \"6\"; position: left 1, top 4)",
+      "hideoutToken": "",
+      "goldFee": 7281
+    },
+    {
+      "id": "8e4565de32dd8c47a30175cbd37535d0275584162503e057555afe194c8e8b28",
+      "price": {
+        "amount": 1,
+        "currency": "regal",
+        "type": "~b/o",
+        "icon": "nyxih-icon://icons/poe2-regal.png"
+      },
+      "account": "godelmetric#7649",
+      "indexed": "2026-12-16T16:12:08Z",
+      "rarity": "magic",
+      "itemClass": "",
+      "gem": false,
+      "name": "",
+      "typeLine": "Polished Refined Trap of Sabotage",
+      "baseType": "Refined Trap",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9UcmFwcy9UcmFwMTMiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/de7346a2f7/Trap13.png",
+      "unidentified": false,
+      "ilvl": 69,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": 0,
+      "affixes": {
+        "prefixes": 1,
+        "suffixes": 1,
+        "maxPrefixes": 1,
+        "maxSuffixes": 1,
+        "emptyPrefixes": 0,
+        "emptySuffixes": 0
+      },
+      "mods": [
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "+1 to Trap Limit",
+          "value": 1,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "Adds 7 to 15 Physical Damage",
+          "value": 11,
+          "mine": 10,
+          "delta": 1
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "+3 to Level of all Trap Skills",
+          "value": 3,
+          "mine": 2,
+          "delta": 1
+        }
+      ],
+      "preview": {
+        "itemClass": "",
+        "properties": [
+          {
+            "name": "Physical Damage",
+            "values": [
+              "43-74"
+            ],
+            "key": "physical-damage",
+            "value": 58.5
+          },
+          {
+            "name": "Critical Hit Chance",
+            "values": [
+              "10.00%"
+            ],
+            "key": "critical-hit-chance",
+            "value": 10
+          },
+          {
+            "name": "Attacks per Second",
+            "values": [
+              "1.70"
+            ],
+            "key": "attacks-per-second",
+            "value": 1.7
+          }
+        ],
+        "requirements": [
+          {
+            "name": "Level",
+            "values": [
+              "61"
+            ]
+          },
+          {
+            "name": "Dex",
+            "values": [
+              "54"
+            ]
+          },
+          {
+            "name": "Int",
+            "values": [
+              "64"
+            ]
+          }
+        ],
+        "tags": [
+          "Trap"
+        ],
+        "description": "",
+        "helpText": "",
+        "gem": false,
+        "gemSockets": []
+      },
+      "stats": {
+        "dps": 119.85,
+        "pdps": 119.85,
+        "aps": 1.7
+      },
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Grants Skill: Shrapnel Trap",
+          "key": "Grants Skill: Shrapnel Trap",
+          "label": "grant",
+          "type": "grant",
+          "domain": "skill",
+          "affixes": [],
+          "icon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvU2hhZG93U2hyYXBuZWxUcmFwIiwicmVhbG0iOiJwb2UyIn1d/6488c4fcde/ShadowShrapnelTrap.png",
+          "skill": "Shrapnel Trap",
+          "delta": null
+        },
+        {
+          "text": "+1 to Trap Limit",
+          "key": "+# to Trap Limit",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Adds 7 to 15 Physical Damage",
+          "key": "Adds # to # Physical Damage",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "Polished",
+              "tier": "P7",
+              "level": 16,
+              "magnitudes": [
+                {
+                  "min": 7,
+                  "max": 11
+                },
+                {
+                  "min": 14,
+                  "max": 21
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "+3 to Level of all Trap Skills",
+          "key": "+# to Level of all Trap Skills",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of Sabotage",
+              "tier": "S3",
+              "level": 36,
+              "magnitudes": [
+                {
+                  "min": 3,
+                  "max": 3
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@godelmetric#7649 Hi, I would like to buy your Polished Refined Trap of Sabotage listed for 1 regal in Conquerors of Wraeclast (stash tab \"47\"; position: left 2, top 10).",
+      "hideoutToken": "",
+      "goldFee": 6936
+    },
+    {
+      "id": "c1bd22ea540cafc248ee0c50b46db999977948a11cd390406a057e0dec7d179b",
+      "price": {
+        "amount": 1,
+        "currency": "regal",
+        "type": "~b/o",
+        "icon": "nyxih-icon://icons/poe2-regal.png"
+      },
+      "account": "mcaduca#6529",
+      "indexed": "2026-12-16T17:30:01Z",
+      "rarity": "rare",
+      "itemClass": "",
+      "gem": false,
+      "name": "Empyrean Apparatus",
+      "typeLine": "Snare Trap",
+      "baseType": "Snare Trap",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9UcmFwcy9UcmFwMDkiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/9ed32f4115/Trap09.png",
+      "unidentified": false,
+      "ilvl": 50,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": 0,
+      "affixes": {
+        "prefixes": 1,
+        "suffixes": 3,
+        "maxPrefixes": 3,
+        "maxSuffixes": 3,
+        "emptyPrefixes": 2,
+        "emptySuffixes": 0
+      },
+      "mods": [
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "Snares targets Hit",
+          "value": null,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "Adds 10 to 20 Physical Damage",
+          "value": 15,
+          "mine": 10,
+          "delta": 5
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "13% increased Attack Speed",
+          "value": 13,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "+3 to Level of all Trap Skills",
+          "value": 3,
+          "mine": 2,
+          "delta": 1
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "Grants 5 Life per Enemy Hit",
+          "value": 5,
+          "mine": 3,
+          "delta": 2
+        }
+      ],
+      "preview": {
+        "itemClass": "",
+        "properties": [
+          {
+            "name": "Physical Damage",
+            "values": [
+              "38-67"
+            ],
+            "key": "physical-damage",
+            "value": 52.5
+          },
+          {
+            "name": "Critical Hit Chance",
+            "values": [
+              "10.00%"
+            ],
+            "key": "critical-hit-chance",
+            "value": 10
+          },
+          {
+            "name": "Attacks per Second",
+            "values": [
+              "1.92"
+            ],
+            "key": "attacks-per-second",
+            "value": 1.92
+          }
+        ],
+        "requirements": [
+          {
+            "name": "Level",
+            "values": [
+              "45"
+            ]
+          },
+          {
+            "name": "Dex",
+            "values": [
+              "45"
+            ]
+          },
+          {
+            "name": "Int",
+            "values": [
+              "45"
+            ]
+          }
+        ],
+        "tags": [
+          "Trap"
+        ],
+        "description": "",
+        "helpText": "",
+        "gem": false,
+        "gemSockets": []
+      },
+      "stats": {
+        "dps": 120.96,
+        "pdps": 120.96,
+        "aps": 1.92
+      },
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Grants Skill: Shrapnel Trap",
+          "key": "Grants Skill: Shrapnel Trap",
+          "label": "grant",
+          "type": "grant",
+          "domain": "skill",
+          "affixes": [],
+          "icon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvU2hhZG93U2hyYXBuZWxUcmFwIiwicmVhbG0iOiJwb2UyIn1d/6488c4fcde/ShadowShrapnelTrap.png",
+          "skill": "Shrapnel Trap",
+          "delta": null
+        },
+        {
+          "text": "Snares targets Hit",
+          "key": "Snares targets Hit",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Adds 10 to 20 Physical Damage",
+          "key": "Adds # to # Physical Damage",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "Polished",
+              "tier": "P7",
+              "level": 16,
+              "magnitudes": [
+                {
+                  "min": 7,
+                  "max": 11
+                },
+                {
+                  "min": 14,
+                  "max": 21
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "13% increased Attack Speed",
+          "key": "#% increased Attack Speed",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of Mastery",
+              "tier": "S3",
+              "level": 22,
+              "magnitudes": [
+                {
+                  "min": 11,
+                  "max": 13
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "+3 to Level of all Trap Skills",
+          "key": "+# to Level of all Trap Skills",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of Sabotage",
+              "tier": "S3",
+              "level": 36,
+              "magnitudes": [
+                {
+                  "min": 3,
+                  "max": 3
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Grants 5 Life per Enemy Hit",
+          "key": "Grants # Life per Enemy Hit",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of Nourishment",
+              "tier": "S1",
+              "level": 40,
+              "magnitudes": [
+                {
+                  "min": 5,
+                  "max": 5
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@mcaduca#6529 Hi, I would like to buy your Empyrean Apparatus listed for 1 regal in Conquerors of Wraeclast (stash tab \"10\"; position: left 3, top 0).",
+      "hideoutToken": "",
+      "goldFee": 14394
+    }
+  ]
+}

@@ -32,7 +32,6 @@ const ctx = {
   disabledFilters: [],
   enabledIds: [],
   socketEnabled: false,
-  skillEnabled: false,
   nonCorruptedOnly: false,
   uniqueName: undefined,
   mins: {},
@@ -110,9 +109,9 @@ function signalPriceReady() {
 
 /**
  * Quiet budget warning: the row stays hidden while there is plenty of room and
- * only appears when one request or fewer is left, or the budget is full /
- * paused. It is one small, centered alarm line under the Search button; no
- * numeric values and no progress bar are rendered.
+ * only appears when the search budget is full or searches are paused. It is one
+ * small, centered alarm line under the Search button; no numeric values and no
+ * progress bar are rendered.
  */
 let budgetPoll = null;
 
@@ -921,7 +920,6 @@ function manualPrice() {
   ctx.savedStats = null;
   ctx.enabledIds = undefined;
   ctx.socketEnabled = false;
-  ctx.skillEnabled = false;
   ctx.nonCorruptedOnly = false;
   ctx.corruptedOnly = undefined;
   ctx.uniqueName = undefined;
@@ -1101,7 +1099,6 @@ function applyOptions(opts) {
   if ('fracturedOnly' in opts) ctx.fracturedOnly = Boolean(opts.fracturedOnly);
   if ('corruptedOnly' in opts) ctx.corruptedOnly = Boolean(opts.corruptedOnly);
   if ('socketEnabled' in opts) ctx.socketEnabled = Boolean(opts.socketEnabled);
-  if ('skillEnabled' in opts) ctx.skillEnabled = Boolean(opts.skillEnabled);
   if ('widenLevel' in opts) ctx.widenLevel = Number(opts.widenLevel) || 0;
   if ('listingLimit' in opts) ctx.listingLimit = Number(opts.listingLimit) || 10;
   if (typeof opts.itemText === 'string') ctx.lastItemText = opts.itemText;
@@ -1187,8 +1184,7 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
         uniqueName: ctx.uniqueName || undefined,
         exactSelection: exactSelection === true,
         nonCorruptedOnly: ctx.nonCorruptedOnly === true,
-        socketEnabled: ctx.socketEnabled,
-        skillEnabled: ctx.skillEnabled
+        socketEnabled: ctx.socketEnabled
       }),
       new Promise((_resolve, reject) => {
         setTimeout(() => reject(new Error('The trade API did not answer in time. Try again.')), 25_000);
@@ -1557,7 +1553,6 @@ window.nyxih.onPriceBegin((payload) => {
   ctx.maxs = {};
   ctx.enabledIds = undefined;
   ctx.socketEnabled = false;
-  ctx.skillEnabled = false;
   ctx.nonCorruptedOnly = false;
   ctx.corruptedOnly = undefined;
   ctx.uniqueName = undefined;

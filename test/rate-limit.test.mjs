@@ -6,13 +6,12 @@ import { render as renderPrice } from '../src/renderer/js/views/price.js';
 import {
   budgetDisplay,
   RATE_BUDGET_TOOLTIP,
-  RATE_BUDGET_NEAR_NOTE,
   RATE_BUDGET_FULL_NOTE
 } from '../src/renderer/js/rate-budget.js';
 
 const require = createRequire(import.meta.url);
 const { RateLimiter, SEARCH_SAFETY_RULES } = require('../src/main/trade/limiter.js');
-const { REFUSAL_BLOCK_MS, refusalError } = require('../src/main/trade/http.js');
+const { REFUSAL_BLOCK_MS, refusalError, searchBudgetState } = require('../src/main/trade/http.js');
 
 const read = (file) => fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 
@@ -147,18 +146,31 @@ test('budget usage fills to the tightest GGG-reported window and drains back dow
   assert.ok(drained.remaining >= 1);
 });
 
-test('budget warning is hidden while comfortable and shows a numeric-free note only when near or full', () => {
-  const ok = budgetDisplay({ used: 0.33, near: false, exhausted: false, blocked: false });
+test('budget warning is hidden while comfortable and shows a numeric-free note only when search is full or paused', () => {
+  const ok = budgetDisplay({ used: 0.33, exhausted: false, blocked: false });
   assert.equal(ok.hidden, true);
   assert.equal(ok.state, 'ok');
   assert.equal(ok.note, '');
   assert.equal(ok.width, 33);
 
-  const near = budgetDisplay({ used: 0.667, near: true, exhausted: false, blocked: false });
-  assert.equal(near.hidden, false);
-  assert.equal(near.state, 'near');
-  assert.equal(near.note, RATE_BUDGET_NEAR_NOTE);
-  assert.equal(near.width, 67);
+  // One request left is still usable; the old "almost full" state is gone, and
+  // background fetch/exchange buckets never trigger the warning.
+  const oneLeft = budgetDisplay({ used: 0.667, near: true, exhausted: false, blocked: false });
+  assert.equal(oneLeft.hidden, true);
+  assert.equal(oneLeft.state, 'ok');
+  assert.equal(oneLeft.note, '');
+  const backgroundOnly = searchBudgetState({
+    search: { used: 0.33, remaining: 2, exhausted: false, blocked: false, cooldownMs: 0 },
+    fetch: { used: 1, remaining: 0, exhausted: true, blocked: false, cooldownMs: 5000 },
+    exchange: { used: 1, remaining: 0, exhausted: true, blocked: true, cooldownMs: 5000 }
+  });
+  assert.equal(backgroundOnly.exhausted, false);
+  assert.equal(backgroundOnly.blocked, false);
+  assert.equal(budgetDisplay(backgroundOnly).hidden, true);
+  const searchNear = searchBudgetState({
+    search: { used: 0.667, remaining: 1, exhausted: false, blocked: false, cooldownMs: 1000 }
+  });
+  assert.equal(budgetDisplay(searchNear).hidden, true);
 
   const full = budgetDisplay({ used: 1, exhausted: true, blocked: false });
   assert.equal(full.hidden, false);
@@ -170,12 +182,18 @@ test('budget warning is hidden while comfortable and shows a numeric-free note o
   assert.equal(blocked.hidden, false);
   assert.equal(blocked.state, 'full');
   assert.equal(blocked.width, 100);
+  const searchFull = searchBudgetState({
+    search: { used: 1, remaining: 0, exhausted: true, blocked: false, cooldownMs: 4000 },
+    fetch: { used: 0, remaining: 6, exhausted: false, blocked: false, cooldownMs: 0 },
+    exchange: { used: 0, remaining: 3, exhausted: false, blocked: false, cooldownMs: 0 }
+  });
+  assert.equal(budgetDisplay(searchFull).hidden, false);
+  assert.equal(budgetDisplay(searchFull).note, RATE_BUDGET_FULL_NOTE);
 
   assert.doesNotMatch(RATE_BUDGET_TOOLTIP, /\d/);
-  assert.doesNotMatch(RATE_BUDGET_NEAR_NOTE, /\d/);
   assert.doesNotMatch(RATE_BUDGET_FULL_NOTE, /\d/);
-  assert.equal(RATE_BUDGET_NEAR_NOTE.includes('%'), false);
   assert.equal(RATE_BUDGET_FULL_NOTE.includes('%'), false);
+  assert.doesNotMatch(RATE_BUDGET_TOOLTIP, /almost full/i);
 });
 
 test('the budget warning is wired through GGG limits, IPC and a hidden-by-default text line under Search', () => {
@@ -191,7 +209,9 @@ test('the budget warning is wired through GGG limits, IPC and a hidden-by-defaul
   assert.match(limiter, /remaining: Number\.isFinite\(remaining\) \? remaining : null/);
   assert.match(http, /function budgetFor\(policy\)/);
   assert.match(http, /function tradeBudget\(\)/);
-  assert.match(http, /near: !exhausted && !blocked && remaining <= 1/);
+  assert.match(http, /function searchBudgetState\(policies = \{\}\)/);
+  assert.match(http, /return \{ \.\.\.searchBudgetState\(detail\), policies: detail \};/);
+  assert.doesNotMatch(http, /near: !exhausted/);
   assert.match(http, /const policies = \['search', 'fetch', 'exchange'\];/);
   assert.match(ipc, /ipcMain\.handle\('nyxih:trade:budget', \(\) => tradeBudget\(\)\);/);
   assert.match(preload, /tradeBudget: \(\) => ipcRenderer\.invoke\('nyxih:trade:budget'\)/);

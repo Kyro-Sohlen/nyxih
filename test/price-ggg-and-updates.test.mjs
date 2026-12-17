@@ -5,6 +5,8 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { priceCheck } = require('../src/main/trade/client.js');
+const { buildQuery } = require('../src/main/trade/query.js');
+const { getEngine } = require('../src/main/data/matrix/engine.js');
 const { render: renderPrice } = await import('../src/renderer/js/views/price.js');
 
 const OBSIDIAN_DAGGER = `Item Class: Daggers
@@ -71,6 +73,114 @@ Adds 10 to 15 Physical Damage
   assert.equal(result.exactBase, true);
   assert.match(result.baseImplicit, /Corrupted Blood/);
   assert.deepEqual(result.unmatched, []);
+});
+
+const RARE_TRAP = (name, implicits = 'Grants Skill: Shrapnel Trap') => `Item Class: Traps
+Rarity: Rare
+${name}
+--------
+Physical Damage: 6-9
+Critical Hit Chance: 10.00%
+Attacks per Second: 1.56
+--------
+Requires: Level 1
+--------
+Item Level: 20
+--------
+${implicits}
+--------
+Adds 6(5-8) to 14(9-14) Physical Damage
++2 to Level of all Trap Skills
+`;
+
+const RARE_WEAPON = (cls, name, implicits) => `Item Class: ${cls}
+Rarity: Rare
+${name}
+--------
+Physical Damage: 10-20
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.20
+--------
+Requires: Level 1
+--------
+Item Level: 20
+--------
+${implicits}
+--------
++10 to maximum Life
+`;
+
+test('shared base grants (traps, shields, spears, Parry weapons) do not pin the exact base', async () => {
+  const cacheDir = process.env.APPDATA ? `${process.env.APPDATA}/Nyxih/cache` : undefined;
+  const preview = (itemText) =>
+    priceCheck({
+      itemText,
+      league: 'Conquerors of Wraeclast',
+      game: 'poe2',
+      previewOnly: true,
+      cacheDir
+    });
+
+  // All 22 Trap bases share "Grants Skill: Shrapnel Trap", so Basket Trap must
+  // search the Trap category and keep the granted skill visible.
+  const basket = await preview(RARE_TRAP('Basket Trap'));
+  assert.equal(basket.ok, true);
+  assert.equal(basket.exactBase, false);
+  assert.equal(basket.category, 'weapon.trap');
+  assert.equal(basket.baseImplicit, '');
+  assert.deepEqual(basket.item.grantedSkills, [{ name: 'Shrapnel Trap', level: null }]);
+  assert.deepEqual(basket.unmatched, []);
+  const body = buildQuery(basket.item, basket.filters, {
+    category: basket.category,
+    exactBase: false,
+    game: 'poe2'
+  });
+  assert.equal(body.query.type, undefined);
+  assert.equal(body.query.filters.type_filters.filters.category.option, 'weapon.trap');
+
+  // The same base still can be pinned explicitly.
+  const pinned = await priceCheck({
+    itemText: RARE_TRAP('Basket Trap'),
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    exactBase: true,
+    cacheDir
+  });
+  assert.equal(pinned.exactBase, true);
+  assert.equal(pinned.category, 'weapon.trap');
+
+  // Other class-wide grants (every shield grants Raise Shield, spears grant
+  // Spear Throw, most one-hand swords grant Parry) behave the same way.
+  const shield = await preview(
+    RARE_WEAPON('Tower Shields', 'Splintered Tower Shield', 'Grants Skill: Raise Shield')
+  );
+  assert.equal(shield.exactBase, false);
+  const spear = await preview(RARE_WEAPON('Spears', 'Hunting Spear', 'Grants Skill: Spear Throw'));
+  assert.equal(spear.exactBase, false);
+  const shortsword = await preview(
+    RARE_WEAPON('One Hand Swords', 'Sanctuary Sword', 'Grants Skill: Parry')
+  );
+  assert.equal(shortsword.exactBase, false);
+
+  // Base-specific grants still pin the base (Parrying Dagger is the only
+  // dagger granting Parry; Withered Wand grants Chaos Bolt).
+  const parrying = await preview(RARE_WEAPON('Daggers', 'Parrying Dagger', 'Grants Skill: Parry'));
+  assert.equal(parrying.exactBase, true);
+  const wand = await preview(
+    RARE_WEAPON('Wands', 'Withered Wand', 'Grants Skill: Level 20 Chaos Bolt')
+  );
+  assert.equal(wand.exactBase, true);
+
+  // Engine data behind the decision: 22/22 traps share the Shrapnel Trap grant.
+  const engine = getEngine('poe2');
+  assert.deepEqual(engine.baseImplicitShare('Basket Trap', 'Grants Skill: Shrapnel Trap'), {
+    total: 22,
+    matching: 22
+  });
+  const wandGrant = engine.baseImplicitShare('Withered Wand', 'Grants Skill: Level (1-20) Chaos Bolt');
+  assert.equal(wandGrant.total, 17);
+  assert.ok(wandGrant.matching > 0 && wandGrant.matching / wandGrant.total < 0.75);
 });
 
 test('price body stays compact with one base-implicit row after the rune mod', () => {
