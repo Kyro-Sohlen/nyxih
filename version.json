@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.108.9",
-  "dataVersion": "1.0-guide-nyxih-6",
+  "latestAppVersion": "0.108.10",
+  "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-17",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.108.9 — fixes the mini price checker's manual search losing focus after the first letter, makes Alt+S screen OCR use the running game's item catalog (so Path of Exile 2 tooltips are read correctly instead of opening an empty search window), and keeps the leveling-tips cards to general advice (patch notes and new-version changes stay in the release notes/area guide).",
+  "notes": "Nyxih 0.108.10 — fixes the 1.0 campaign guide after a reward audit (the stale “league mechanic” gem rewards are gone; Vastiri Outskirts now correctly credits Zarka’s level 5 skill gem, and Conquerors of Wraeclast is described as it actually works in 1.0) and fixes Alt+S OCR for PoE 2 weapon tooltips (item class, lightning damage, Critical Hit Chance and Critical Damage Bonus now read and price correctly).",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.108.9-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.108.9-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.108.10-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.108.10-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

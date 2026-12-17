@@ -3,7 +3,12 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { buildItemText } = require('../src/main/ocr/item-text.js');
+const {
+  buildItemText,
+  extractOcrModLines,
+  mergeOcrModLines
+} = require('../src/main/ocr/item-text.js');
+const { parseItem } = require('../src/main/trade/item-parser.js');
 
 test('chat lines behind a tooltip are not promoted to the item name', () => {
   const bases = new Set(['Eternal Sword']);
@@ -64,4 +69,93 @@ test('PoE2 OCR tooltips resolve bases from the active game catalog, not the PoE1
     () => buildItemText(lines, { bases: new Set(['Eternal Sword']), uniques: new Set(), uniquesByBase: new Map() }),
     /No item tooltip found/
   );
+});
+
+test('PoE2 advanced tooltip keeps Lightning Damage, Critical Hit Chance, item class and crit multi', () => {
+  // Windows OCR lines from a real PoE2 advanced tooltip (Alt+S, 1.0.0c).
+  const lines = [
+    'SOUL RAZOR',
+    'SANCTUARY SWORD',
+    'ONE HAND SWORD: ITEM LEVEL 11',
+    'QUALITY: +20%',
+    'IMPLICIT',
+    'PREFIX',
+    'SUFFIX',
+    'PHYSICAL DAMAGE: 34-62',
+    'LIGHTNING DAMAGE: 1-16',
+    'CRITICAL HIT CHANCE:',
+    '5.00%',
+    'ATTACKS PER SECOND:',
+    '1.45',
+    'REQUIRES: LEVEL 10, 11 STR, 15 DEX',
+    '14% INCREASED PHYSICAL DAMAGE',
+    'PARRIED DEBUFF LASTS FOR AN ADDITIONAL +1 SECOND',
+    '76(65-84)% INCREASED PHYSICAL DAMAGE',
+    'ADDS 5(4-6) TO 10(7-11) PHYSICAL DAMAGE',
+    'ADDS 1 TO 16(13-19) LIGHTNING DAMAGE',
+    '+6(5-8) TO DEXTERITY',
+    'GAIN 2(2-3) MANA PER ENEMY KILLED'
+  ];
+  const text = buildItemText(lines, {
+    bases: new Set(['Sanctuary Sword']),
+    uniques: new Set(),
+    uniquesByBase: new Map(),
+    classOfBase: (name) => (name === 'Sanctuary Sword' ? 'One Hand Swords' : '')
+  });
+  assert.match(text, /^Item Class: One Hand Swords$/m);
+  assert.match(text, /^Item Level: 11$/m);
+  assert.match(text, /^LIGHTNING DAMAGE: 1-16$/m);
+  assert.match(text, /^CRITICAL HIT CHANCE: 5\.00%$/m);
+  assert.match(text, /^ATTACKS PER SECOND: 1\.45$/m);
+
+  const parsed = parseItem(text);
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.item.itemClass, 'One Hand Swords');
+  assert.equal(parsed.item.itemLevel, 11);
+  assert.equal(parsed.item.weapon.crit, 5);
+  assert.equal(parsed.item.weapon.aps, 1.45);
+  assert.equal(parsed.item.weapon.dps, 81.93);
+  assert.equal(parsed.item.weapon.pdps, 69.6);
+  assert.equal(parsed.item.weapon.edps, 12.33);
+});
+
+test('bottom-tooltip OCR crop restores the crit multi line without duplicating mods', () => {
+  const baseText = [
+    'Item Class: One Hand Swords',
+    'Rarity: Rare',
+    'Soul Razor',
+    'Sanctuary Sword',
+    '--------',
+    'Item Level: 11',
+    'QUALITY: +20%',
+    'PHYSICAL DAMAGE: 34-62',
+    'LIGHTNING DAMAGE: 1-16',
+    'CRITICAL HIT CHANCE: 5.00%',
+    'ATTACKS PER SECOND: 1.45',
+    '--------',
+    '14% increased Physical Damage',
+    'Parried debuff lasts for an additional +1 second',
+    '76(65-84)% increased Physical Damage',
+    'Adds 5(4-6) to 10(7-11) Physical Damage',
+    'Adds 1 to 16(13-19) Lightning Damage',
+    '+6(5-8) to Dexterity',
+    'Gain 2(2-3) Mana per Enemy killed'
+  ].join('\n');
+  const extra = extractOcrModLines([
+    '+10(10-11)% TO CRITICAL DAMAGE BON',
+    'ADDS 1 TO LIGHTNING DAMAGE',
+    'GAIN 2(2-3) MANA PER ENEMY KILLED',
+    '4 l-5) iviaina'
+  ]);
+  assert.equal(extra[0], '+10(10-11)% to Critical Damage Bonus');
+  assert.equal(extra.some((line) => /iviaina/i.test(line)), false);
+  const merged = mergeOcrModLines(baseText, extra);
+  assert.match(merged, /\+10\(10-11\)% to Critical Damage Bonus/);
+  assert.equal((merged.match(/Adds 1 to 16\(13-19\) Lightning Damage/g) || []).length, 1);
+  assert.equal((merged.match(/Gain 2\(2-3\) Mana per Enemy killed/g) || []).length, 1);
+  const parsed = parseItem(merged);
+  assert.equal(parsed.ok, true);
+  const crit = parsed.item.mods.find((mod) => /Critical Damage Bonus/i.test(mod.text));
+  assert.equal(crit.text, '+10% to Critical Damage Bonus');
+  assert.deepEqual(crit.bounds, { min: 10, max: 11 });
 });

@@ -1,10 +1,30 @@
 # Nyxih — Features
 
-**Status:** current as of 0.108.9 (2026-12-17)
+**Status:** current as of 0.108.10 (2026-12-17)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 0.108.10 highlights (2026-12-17)
+
+- **1.0 guide reward audit:** removed all 24 stale “league mechanic” rows from
+  Acts 1–4 (0.5 Runes of Aldur values). Vastiri Outskirts no longer claims a
+  level 5 Uncut Spirit Gem; Zarka now carries the level 5 skill gem + 200 gold,
+  and the guide describes 1.0 Conquerors of Wraeclast in Clearfell, the
+  Mausoleum, Vastiri Outskirts, Ziggurat Encampment and Kingsmarch. Also
+  corrected Zarka’s branch turn-ins, Kabala’s skill gem, Rattlecage, Deshar’s
+  Final Letter, Isle of Kin (Blind Beast = Blank Greater Rune; Beast Pen =
+  level 4 support + level 12 skill gem), Harano, Navali’s Rest, Shrouded Falls,
+  Egg Cave and Clawcrunch. `dataVersion` is `1.0-guide-nyxih-7`; details in
+  [POE2-GUIDE-AUDIT-2026-12-17.md](POE2-GUIDE-AUDIT-2026-12-17.md).
+- **Alt+S PoE 2 weapon OCR:** advanced-tooltip class headers, base→class
+  fallback, Lightning Damage, Critical Hit Chance and split property lines are
+  parsed, so rare weapons price under the right trade category with correct
+  Total/Phys/Ele DPS and Crit. Chance. A bottom-roll OCR pass recovers the
+  Critical Damage Bonus line and merges it without duplicates. Verified on the
+  reported *Soul Razor*: 81.93 Total DPS, 69.6 Phys. DPS, 12.33 Ele. DPS,
+  1.45 APS, 5.00% Crit., +10(10–11)% Critical Damage Bonus.
 
 ## 0.108.9 highlights (2026-12-17)
 

@@ -6,7 +6,13 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const ocr = require('./ocr');
-const { padImage, invertedImage } = require('./ocr/preprocess');
+const {
+  padImage,
+  darkPadImage,
+  invertedImage,
+  bottomCropImage,
+  bilinearScale
+} = require('./ocr/preprocess');
 
 /**
  * Electron 45 removed clipboard.readImage(); the async clipboard.read() returns
@@ -84,6 +90,20 @@ async function waitForSnip(beforeHash, timeoutMs = 25000) {
   throw new Error('No screenshot was selected (or Snipping Tool is unavailable).');
 }
 
+/** The bottom-left critical-damage line is frequently dropped by OCR. Crop,
+ * boost it with Electron's 2× resize, then apply the bilinear 1.25× pass that
+ * reliably brings the "+10(10-11)%" roll back. */
+function bottomRollImage(image) {
+  const crop = darkPadImage(bottomCropImage(image, { top: 0.919, left: 0.186, right: 0.256 }));
+  const size = crop.getSize();
+  const twice = crop.resize({
+    width: Math.round(size.width * 2),
+    height: Math.round(size.height * 2),
+    quality: 'best'
+  });
+  return bilinearScale(twice, 1.25);
+}
+
 /**
  * Opens the Windows snipping overlay, waits for the selected image and returns a
  * 2× PNG path so the OCR sees the same enlarged pixels as the auto capture.
@@ -101,17 +121,21 @@ async function captureSnipFiles() {
   const files = [];
   const variants = [
     { image: padImage(image), scale: 2, name: 'padded-2x' },
+    { image: bottomRollImage(image), scale: 1, name: 'bottom-roll-2x' },
     { image: padImage(image), scale: 3, name: 'padded-3x' },
     { image: padImage(image), scale: 1.5, name: 'padded-1.5x' },
     { image: invertedImage(image), scale: 2, name: 'inverted-2x' }
   ];
   for (const variant of variants) {
     const variantSize = variant.image.getSize();
-    const larger = variant.image.resize({
-      width: Math.round(variantSize.width * variant.scale),
-      height: Math.round(variantSize.height * variant.scale),
-      quality: 'best'
-    });
+    const larger =
+      variant.scale === 1
+        ? variant.image
+        : variant.image.resize({
+            width: Math.round(variantSize.width * variant.scale),
+            height: Math.round(variantSize.height * variant.scale),
+            quality: 'best'
+          });
     const file = path.join(
       app.getPath('userData'),
       `ocr-snip-${variant.name}-${Date.now()}-${process.pid}-${Math.random().toString(36).slice(2, 6)}.png`

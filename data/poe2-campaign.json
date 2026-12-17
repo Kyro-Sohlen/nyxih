@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
   "game": "poe2",
-  "dataVersion": "1.0-guide-nyxih-6",
+  "dataVersion": "1.0-guide-nyxih-7",
   "league": null,
   "verified": true,
   "updated": "2026-12-17",
-  "notes": "Acts 1-3 area guidance follows PoE Overlay II 1.76.0 campaign data, cross-checked against the PoE2 1.0 client. Acts 4-6 were updated from the verified 1.0 research in docs/POE2-ACT4-5-RESEARCH.md (client build 27312575, wiki, PoE2DB, OutputLag, official hotfixes): Act 4 Matiki/weapon-piece gating and optional-island rewards, full Act 5 zone guidance with optional branches, and Act 6 The Beast/Nexus plus The Ziggurat Refuge epilogue and first Waystone. 1.0.0b (2026-12-14) fixed Act 5 supporting fire, Fallen Estates party progression and Paulius respawn plus the Act 6 phase-1 knockback; it added no areas, waypoints or route changes. 2026-12-16 follow-up (docs/GUIDE-RESEARCH-2026-12-16.md): all 12 Weapon Set point sources are labelled (24 total, including Act 2 Kabala and Tradition's Toll); Sacrificial Heart drop/dagger and Venom Crypts choice values corrected; Act 1 Finn reward (Vagrant's Brew and charm) and Act 3 Ignagduk charm choice added; Lumerius notes carried the 2026-12-16 Cannon-Fire telegraph announcement. 1.0.0c (2026-12-17) and its two Dec 17 hotfixes changed no campaign area, waypoint, route or reward: Lumerius phase-2 triple-pulse-slam tracking was reduced and recent hotfixes cut Cannon Fire/Beam Barrage tracking and phase-2 damage; The Beast's phases 2-3 were made more challenging with desync/no-cooldown/telegraph fixes. 10 new endgame maps and 3 hideouts were enabled, with Conquerors gold/troop/supply changes. Informational guidance, not completion tracking.",
+  "notes": "Acts 1-3 area guidance began from PoE Overlay II 1.76.0 campaign data and was cross-checked against the PoE2 1.0 client; 2026-12-17 audit removed its stale 0.5 Runes of Aldur league-mechanic rows and corrected 1.0 rewards (docs/POE2-GUIDE-AUDIT-2026-12-17.md). Acts 4-6 were updated from the verified 1.0 research in docs/POE2-ACT4-5-RESEARCH.md (client build 27312575, wiki, PoE2DB, OutputLag, official hotfixes): Act 4 Matiki/weapon-piece gating and optional-island rewards, full Act 5 zone guidance with optional branches, and Act 6 The Beast/Nexus plus The Ziggurat Refuge epilogue and first Waystone. 1.0.0b (2026-12-14) fixed Act 5 supporting fire, Fallen Estates party progression and Paulius respawn plus the Act 6 phase-1 knockback; it added no areas, waypoints or route changes. 2026-12-16 follow-up (docs/GUIDE-RESEARCH-2026-12-16.md): all 12 Weapon Set point sources are labelled (24 total, including Act 2 Kabala and Tradition's Toll); Sacrificial Heart drop/dagger and Venom Crypts choice values corrected; Act 1 Finn reward (Vagrant's Brew and charm) and Act 3 Ignagduk charm choice added; Lumerius notes carried the 2026-12-16 Cannon-Fire telegraph announcement. 1.0.0c (2026-12-17) and its two Dec 17 hotfixes changed no campaign area, waypoint, route or reward: Lumerius phase-2 triple-pulse-slam tracking was reduced and recent hotfixes cut Cannon Fire/Beam Barrage tracking and phase-2 damage; The Beast's phases 2-3 were made more challenging with desync/no-cooldown/telegraph fixes. 10 new endgame maps and 3 hideouts were enabled, with Conquerors gold/troop/supply changes. 2026-12-17 guide audit (docs/POE2-GUIDE-AUDIT-2026-12-17.md): removed all 23 stale 'Run the league mechanic' rows plus Ngakanu's 'Finish the league mechanic encounter' row from Acts 1-4 (24 total) (including Vastiri Outskirts' level 5 Uncut Spirit Gem, which is not a 1.0 reward); added 1.0 Conquerors of Wraeclast supply-cache/mission guidance in Clearfell, the Mausoleum, Vastiri Outskirts, Ziggurat Encampment and Kingsmarch; corrected Vastiri (Zarka pays level 5 skill gem + 200 gold), Halani Gates/Buried Shrines/Bone Pits/Titan Grotto (Zarka quest rewards), Keth Kabala (2 points + level 6-7 skill gem), Rattlecage (spirit gem), Deshar's Final Letter turn-in, Molten Vault's Oswald turn-in, Isle of Kin (Blind Beast = Blank Greater Rune; Beast Pen = level 4 support + level 12 skill gem), Harano, Navali's Rest, Shrouded Falls, Egg Cave and Clawcrunch rewards. Informational guidance, not completion tracking.",
   "provenance": {
     "source": "PoE Overlay II 1.76.0 campaign guide (app.asar) + GGG PoE2 1.0 world_areas.json",
     "guideSource": "PoE Overlay II 1.76.0 master guide, extracted 2026-12-13",
@@ -24,7 +24,8 @@
     "subAreas": "Shoreline Hideout (Act 4 claimable hideout, no waypoint) and Deserted Post (Plunder's Point) are sub-areas, not campaign zones; Shoreline Hideout is recorded as an unlock in the Singing Caverns guide.",
     "patch1_0_0c": "1.0.0c (2026-12-17; wiki patchdate 2026-12-16, client build 27434897): no campaign area, waypoint, route or reward changes. Lumerius phase-2 triple-pulse slam tracking reduced; recent hotfixes adjusted Cannon Fire/Beam Barrage targeting and cut phase-2 damage. Act 6 final boss phases 2-3 rebalanced more challenging; phase-3 invisible-damage desync and a no-cooldown skill fixed; telegraphing improved. 10 endgame maps (Cabaret, Cloister, Colony, Domicile, Ghetto, Mausoleum, Mezzanine, Plaza, Septic, Wharf) and 3 hideouts (Estate, Farmlands, Prison) enabled; rest of new Act 5/6 monsters in Endgame Maps. Conquerors gold/troop/supply/Verisium Alloy changes; Sanguar Resin/Thread/Oil renames; Blood Marked 30%; Atsak's Sight, Igniferis, Warmth/Perfect Draw/Explosive Shots quality and Thunderstep changes. Notes do NOT list Runeforging outcomes; 1.0.0c export adds no new unique/base/Runeforged names (one new unique mod UniqueColdDamageOnWeapon1 + two stats).",
     "guideResearch2026_12_17": "docs/POE2-1.0.0c-RESEARCH.md + .smoke/local-preview/01088/guide-proposal.md + sources.md: 1.0.0c notes + Hotfix/Hotfix 2, PoE2 1.0.0c client export diff, DB checks, PoE1 3.30.0f re-check.",
-    "patch1_0_0cHotfixes": "1.0.0c Hotfix (2026-12-17): fixed an instance crash introduced in 1.0.0c. 1.0.0c Hotfix 2 (2026-12-17): fixed Melting Maelstrom self-damage being blockable, The Vermin Lord being damageable earlier than intended, instance crashes, and an endgame-map crash after league migration. No campaign/area/reward changes."
+    "patch1_0_0cHotfixes": "1.0.0c Hotfix (2026-12-17): fixed an instance crash introduced in 1.0.0c. 1.0.0c Hotfix 2 (2026-12-17): fixed Melting Maelstrom self-damage being blockable, The Vermin Lord being damageable earlier than intended, instance crashes, and an endgame-map crash after league migration. No campaign/area/reward changes.",
+    "guideAudit2026_12_17": "docs/POE2-GUIDE-AUDIT-2026-12-17.md: Onlyfarms 1.0 walkthroughs Acts 1-4 (2026-12-15/16), Mobalytics Act 2 guide and campaign reward lists, Game8 Raided Camp, poe2wiki Gemrot Skull/Sandswept Marsh, ExileData quest/area pages, official 1.0.0/1.0.0b/1.0.0c notes; 24 stale league-mechanic rows removed (23 Run + 1 Finish) and 1.0 Conquerors guidance added."
   },
   "acts": [
     {
@@ -70,13 +71,9 @@
               "optional": true
             },
             {
-              "title": "Clear out Mud Burrow",
-              "rewardText": "Support gem (level 1)",
-              "optional": true
-            },
-            {
-              "title": "Look for Campsite",
-              "rewardText": "Uncut skill gem (level 1)",
+              "title": "Free Varric and start A Call to Arms",
+              "direction": "Optional league content: guarded supply caches in campaign areas fund Varric's battles; bosses and rare enemies unlock recruits.",
+              "rewardText": "Conquerors of Wraeclast league",
               "optional": true
             },
             {
@@ -105,12 +102,14 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Run the league mechanic",
+              "title": "Defeat Brambleghast",
+              "rewardText": "Uncut skill gem (level 1)",
               "optional": true
             },
             {
-              "title": "Defeat Brambleghast",
-              "rewardText": "Uncut skill gem (level 1)",
+              "title": "Defeat Areagne at the Witch Hut",
+              "direction": "Her first defeat pays the support gem; the cauldron gives flasks without fighting her.",
+              "rewardText": "Uncut support gem (level 1)",
               "optional": true
             },
             {
@@ -163,11 +162,6 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Run the league mechanic",
-              "rewardText": "Uncut skill gem (level 3)",
-              "optional": true
-            },
-            {
               "title": "Defeat Ervig",
               "rewardText": "Support gem (level 1)",
               "optional": true
@@ -207,11 +201,13 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Run the league mechanic",
-              "optional": true
+              "title": "Defeat Draven"
             },
             {
-              "title": "Defeat Draven"
+              "title": "Optional: Forged in Blood — defeat the extra enemy, then take a rare weapon from Varric's cache",
+              "direction": "Forged in Blood starts in the Mausoleum and is part of the Conquerors league; the cache weapon is a real upgrade at area level 8.",
+              "rewardText": "Rare weapon",
+              "optional": true
             },
             {
               "title": "Head back to Cemetery of the Eternals"
@@ -227,10 +223,6 @@
           "name": "Tomb of the Consort",
           "objectives": [],
           "guide": [
-            {
-              "title": "Run the league mechanic",
-              "optional": true
-            },
             {
               "title": "Kill the ghost before opening Haunted Treasure",
               "rewardText": "Support gem (level 1)",
@@ -261,10 +253,6 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Run the league mechanic",
-              "optional": true
-            },
-            {
               "title": "Defeat Crowbell",
               "rewardText": "2 Weapon Set points",
               "optional": true
@@ -290,11 +278,6 @@
           "name": "Freythorn",
           "objectives": [],
           "guide": [
-            {
-              "title": "Run the league mechanic",
-              "rewardText": "Support gem (level 1)",
-              "optional": true
-            },
             {
               "title": "Trigger 3 Ritual Altars"
             },
@@ -370,11 +353,6 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Run the league mechanic",
-              "rewardText": "Uncut skill gem (level 5)",
-              "optional": true
-            },
-            {
               "title": "Head back to town and talk to Leitis",
               "rewardText": "Uncut skill gem (level 5)",
               "optional": true
@@ -394,10 +372,6 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Run the league mechanic",
-              "optional": true
-            },
-            {
               "title": "Defeat Candlemass on the first floor",
               "rewardText": "Candlemass' Essence: +20 maximum Life",
               "optional": true
@@ -406,7 +380,8 @@
               "title": "Defeat Count Geonor"
             },
             {
-              "title": "Head back to town and talk to Hooded One"
+              "title": "Head back to town and talk to Hooded One",
+              "rewardText": "Uncut support gem"
             }
           ]
         }
@@ -449,16 +424,17 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Run the league mechanic",
-              "rewardText": "Uncut spirit gem (level 5)",
+              "title": "Collect guarded Conquerors supply caches",
+              "direction": "Optional league content: guarded caches sit in campaign areas; spend the supplies on Varric's battles from the Ardura Caravan.",
+              "rewardText": "Supplies for Varric",
               "optional": true
             },
             {
-              "title": "Defeat Rathbreaker",
-              "rewardText": "Uncut skill gem (level 5)"
+              "title": "Defeat Rathbreaker"
             },
             {
-              "title": "Head back to Camp and talk to Zarka"
+              "title": "Head back to Camp and talk to Zarka",
+              "rewardText": "Uncut skill gem (level 5) · 200 gold"
             },
             {
               "title": "Head into The Ardura Caravan"
@@ -488,10 +464,6 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Run the league mechanic",
-              "optional": true
-            },
-            {
               "title": "Defeat Rudja"
             },
             {
@@ -512,6 +484,12 @@
               "optional": true
             },
             {
+              "title": "Look for the Bell Chest",
+              "direction": "A dead-end chest reported to hold an Uncut Skill Gem.",
+              "rewardText": "Uncut skill gem",
+              "optional": true
+            },
+            {
               "title": "Head to The Halani Gates"
             }
           ]
@@ -521,18 +499,14 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Run the league mechanic",
-              "optional": true
-            },
-            {
               "title": "Escort Asala through three gates"
             },
             {
-              "title": "Fight Jamanra, then take the stairs",
-              "rewardText": "Uncut skill gem (level 7)"
+              "title": "Fight Jamanra, then take the stairs"
             },
             {
-              "title": "Head back to The Ardura Caravan and talk to Zarka and Asala"
+              "title": "Head back to The Ardura Caravan and talk to Zarka and Asala",
+              "rewardText": "Uncut skill gem (level 7)"
             }
           ]
         },
@@ -542,8 +516,9 @@
           "guide": [
             {
               "title": "Defeat Kabala",
-              "rewardText": "2 Weapon Set points",
-              "optional": true
+              "rewardText": "2 Weapon Set points · Uncut skill gem (level 6–7)",
+              "optional": true,
+              "direction": "Kabala drops the skill gem next to her book; reports put it at level 6 at area level 21 and level 7 from 22."
             },
             {
               "title": "Look for Abandoned Prayer",
@@ -561,11 +536,6 @@
           "guide": [
             {
               "title": "Keep clearing until Kabala Clan Relic drops",
-              "optional": true
-            },
-            {
-              "title": "Look for Golden Tomb",
-              "rewardText": "Uncut spirit gem (level 6)",
               "optional": true
             },
             {
@@ -597,15 +567,21 @@
               "optional": true
             },
             {
-              "title": "Defeat Azarian, then talk to Water Goddess",
-              "rewardText": "Support gem (level 2)"
+              "title": "Defeat Azarian, then talk to Water Goddess"
             },
             {
-              "title": "Head back to The Ardura Caravan and talk to Zarka"
+              "title": "Head back to The Ardura Caravan and talk to Zarka",
+              "rewardText": "Uncut support gem (level 2) · 400 gold"
             },
             {
               "title": "Loot the Elemental Shrine chest",
               "rewardText": "Magic resistance ring · lesser rune",
+              "optional": true
+            },
+            {
+              "title": "Loot the Guarded Sarcophagus",
+              "direction": "A trap chest: clay soldiers wake up; reported to hold a level 2 Uncut Support Gem.",
+              "rewardText": "Uncut support gem (level 2)",
               "optional": true
             }
           ]
@@ -615,13 +591,10 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Run the league mechanic",
-              "optional": true
-            },
-            {
-              "title": "Check the edges for Effigy",
-              "rewardText": "Support gem (level 2)",
-              "optional": true
+              "title": "Loot the Shrine of Bones",
+              "rewardText": "Uncut support gem (level 2)",
+              "optional": true,
+              "direction": "Reported to hold a level 2 Uncut Support Gem."
             },
             {
               "title": "Head to The Bone Pits"
@@ -637,11 +610,11 @@
               "optional": true
             },
             {
-              "title": "Defeat Iktab & Ekbab",
-              "rewardText": "Support gem (level 2)"
+              "title": "Defeat Iktab & Ekbab"
             },
             {
-              "title": "Head back to The Ardura Caravan and talk to Zarka"
+              "title": "Head back to The Ardura Caravan and talk to Zarka",
+              "rewardText": "Uncut support gem (level 2) · 400 gold"
             }
           ]
         },
@@ -689,20 +662,15 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Run the league mechanic",
-              "rewardText": "Support gem (level 2)",
-              "optional": true
-            },
-            {
               "title": "Look for Titan's Sword",
               "optional": true
             },
             {
-              "title": "Defeat Zalmarath, then Pick Flame Ruby",
-              "rewardText": "Support gem (level 2)"
+              "title": "Defeat Zalmarath, then Pick Flame Ruby"
             },
             {
-              "title": "Head back to The Ardura Caravan and talk to Zarka"
+              "title": "Head back to The Ardura Caravan and talk to Zarka",
+              "rewardText": "Uncut support gem (level 2) · 400 gold"
             }
           ]
         },
@@ -717,7 +685,9 @@
               "title": "Finish the trial rooms"
             },
             {
-              "title": "Defeat Rattlecage, the Earthbreaker"
+              "title": "Defeat Rattlecage, the Earthbreaker",
+              "rewardText": "Uncut spirit gem",
+              "direction": "The first kill drops an Uncut Spirit Gem."
             },
             {
               "title": "Use the Altar of Ascendancy and choose your Ascendancy",
@@ -734,9 +704,10 @@
               "optional": true
             },
             {
-              "title": "Locate Fallen Dekhara",
-              "rewardText": "2 Weapon Set points",
-              "optional": true
+              "title": "Find the Final Letter on a Fallen Dekhara",
+              "rewardText": "2 Weapon Set points (turn in to Shambrin)",
+              "optional": true,
+              "direction": "Bring the Final Letter to Shambrin in the Ardura Caravan for the quest Tradition's Toll."
             },
             {
               "title": "Head to Path of Mourning"
@@ -816,6 +787,12 @@
               "title": "Talk to NPCs, then head to Jungle Ruins"
             },
             {
+              "title": "Conquerors of Wraeclast: Varric's Act 3 missions",
+              "direction": "Supply caches in campaign areas fund Varric's battles; Act 3 mission areas are Imperilled Encampment (35), Azak Village (38), Menacing Ritual Site (40), Foreboding Village (44) and Apex of Filth (41).",
+              "rewardText": "Supplies · gear",
+              "optional": true
+            },
+            {
               "title": "Once The Matlan Waterways is done",
               "divider": true
             },
@@ -870,11 +847,6 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Run the league mechanic",
-              "rewardText": "Support gem (level 3)",
-              "optional": true
-            },
-            {
               "title": "Locate Troubled Camp",
               "rewardText": "Vendor · rare items",
               "optional": true
@@ -915,11 +887,6 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Run the league mechanic",
-              "rewardText": "Uncut spirit gem (level 10)",
-              "optional": true
-            },
-            {
               "title": "Locate Narag's Hut",
               "rewardText": "A rare weapon",
               "optional": true
@@ -928,8 +895,7 @@
               "title": "Drain the flooded sections"
             },
             {
-              "title": "Clear out The Azak Bog (XP / Gear)",
-              "rewardText": "+30 Spirit · Uncut spirit gem (level 10)",
+              "title": "Clear out The Azak Bog (side area)",
               "optional": true
             },
             {
@@ -941,11 +907,6 @@
           "name": "The Venom Crypts",
           "objectives": [],
           "guide": [
-            {
-              "title": "Run the league mechanic",
-              "rewardText": "Uncut skill gem (level 9)",
-              "optional": true
-            },
             {
               "title": "Look for Corpse-snake Venom",
               "direction": "Take it to Servi in the Ziggurat Encampment; the Venom Draught choice can be changed at a respec.",
@@ -976,10 +937,6 @@
           "name": "Jiquani's Machinarium",
           "objectives": [],
           "guide": [
-            {
-              "title": "Run the league mechanic",
-              "optional": true
-            },
             {
               "title": "Defeat Blackjaw (1 Extra Small Soul Core)",
               "rewardText": "10% fire resistance",
@@ -1051,7 +1008,7 @@
           "guide": [
             {
               "title": "Clear out The Molten Vault",
-              "rewardText": "Uncut skill gem (level 10) · Unlocks Forgemaster's Bench",
+              "rewardText": "Unlocks Forgemaster's Bench",
               "optional": true
             },
             {
@@ -1064,9 +1021,10 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Defeat Mektul",
-              "rewardText": "Uncut skill gem (level 10) · Unlocks Forgemaster's Bench",
-              "optional": true
+              "title": "Defeat Mektul, then turn in the Hammer of Kamasa to Oswald",
+              "rewardText": "1,000 gold · Artificer's Orb · Uncut skill gem (level 10) · Forgemaster's Bench",
+              "optional": true,
+              "direction": "Oswald waits in the Molten Vault; turning in the Hammer unlocks the Forgemaster's Bench."
             },
             {
               "title": "Head back to The Drowned City"
@@ -1094,11 +1052,6 @@
           "name": "Temple of Kopec",
           "objectives": [],
           "guide": [
-            {
-              "title": "Run the league mechanic",
-              "rewardText": "Uncut spirit gem (level 11)",
-              "optional": true
-            },
             {
               "title": "Check the corners for stairs, then Ascend to top floor"
             },
@@ -1152,11 +1105,6 @@
           "name": "Aggorat",
           "objectives": [],
           "guide": [
-            {
-              "title": "Run the league mechanic",
-              "rewardText": "Uncut skill gem (level 11)",
-              "optional": true
-            },
             {
               "title": "Look for Peculiar Fortunes",
               "rewardText": "gold coins",
@@ -1213,6 +1161,12 @@
               "optional": true
             },
             {
+              "title": "Conquerors of Wraeclast: Varric's Act 4 missions",
+              "direction": "Supply caches in campaign areas fund Varric's battles; Act 4 mission areas are level 47 (Lost Men Ritual Site, Kinfolk Bestiary, Embattled Tribe/Raider Village, Blood Basin).",
+              "rewardText": "Supplies · gear",
+              "optional": true
+            },
+            {
               "title": "Travel from Isle of Kin to Volcanic Warrens",
               "optional": true
             },
@@ -1244,18 +1198,16 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Run the league mechanic",
-              "optional": true
-            },
-            {
               "title": "Defeat the Blind Beast",
-              "rewardText": "Sulphite Potion (+10% Lightning Resistance) · Blank Greater Rune (turn in at Dannig) · Level 12 Uncut Skill Gem",
-              "optional": true
+              "rewardText": "Blank Greater Rune",
+              "optional": true,
+              "direction": "Turn the Blank Greater Rune in to Dannig for a Greater Rune."
             },
             {
-              "title": "Locate Beast Pen, then Kill Rare Beast",
-              "rewardText": "Support gem (level 4)",
-              "optional": true
+              "title": "Defeat Mimbok at the Beast Pen",
+              "rewardText": "Uncut support gem (level 4) · Uncut skill gem (level 12)",
+              "optional": true,
+              "direction": "Mimbok guards the Beast Pen and gives both gems."
             },
             {
               "title": "Look for Fossilized Formation",
@@ -1308,11 +1260,6 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Run the league mechanic",
-              "rewardText": "Support gem (level 4)",
-              "optional": true
-            },
-            {
               "title": "Look for Abandoned Ship",
               "optional": true
             },
@@ -1360,9 +1307,10 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Look for Crabshell Cavern, then Kill Rare Crab",
-              "rewardText": "Support gem (level 4)",
-              "optional": true
+              "title": "Defeat Clawcrunch in the Crabshell Cavern",
+              "rewardText": "Uncut support gem (level 4)",
+              "optional": true,
+              "direction": "Clawcrunch is in the Crabshell Cavern."
             },
             {
               "title": "Look for Petrified Pirate",
@@ -1394,6 +1342,12 @@
               "optional": true
             },
             {
+              "title": "Look for the Egg Cave",
+              "direction": "The Egg Cave is a small side room off the Singing Caverns.",
+              "rewardText": "Uncut support gem (level 4)",
+              "optional": true
+            },
+            {
               "title": "Defeat Diamora",
               "rewardText": "Level 12 Uncut Skill Gem"
             },
@@ -1419,10 +1373,6 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Run the league mechanic",
-              "optional": true
-            },
-            {
               "title": "Talk to Matiki and Navali",
               "direction": "Matiki is freed in Volcanic Warrens; without him the Eye chain stays locked.",
               "optional": true
@@ -1433,7 +1383,13 @@
             },
             {
               "title": "Pay your respects at Navali's Rest",
-              "rewardText": "+5% maximum Mana",
+              "rewardText": "+5% maximum Mana · Greater Mind Rune",
+              "optional": true
+            },
+            {
+              "title": "Loot the chest at the Shrouded Falls",
+              "direction": "The chest sits between Maata's and Rakiata's trials.",
+              "rewardText": "Uncut spirit gem (level 12)",
               "optional": true
             },
             {
@@ -1616,16 +1572,13 @@
               "optional": true
             },
             {
-              "title": "Run the league mechanic",
+              "title": "Defeat Harano the Meat Carver",
+              "direction": "On the return visit, once Ngakanu turns hostile.",
+              "rewardText": "Uncut spirit gem (level 13)",
               "optional": true
             },
             {
               "title": "Head to Heart of the Tribe"
-            },
-            {
-              "title": "Finish the league mechanic encounter",
-              "rewardText": "Greater Jeweller’s Orb",
-              "optional": true
             }
           ]
         },

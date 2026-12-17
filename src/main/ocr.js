@@ -4,7 +4,7 @@ const { app, desktopCapturer, nativeImage, screen } = require('electron');
 const { execFile } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
-const { buildItemText } = require('./ocr/item-text');
+const { buildItemText, extractOcrModLines, mergeOcrModLines } = require('./ocr/item-text');
 
 const moduleDir = __dirname.includes('app.asar')
   ? __dirname.replace('app.asar', 'app.asar.unpacked')
@@ -202,7 +202,8 @@ async function buildFromFile(file, catalog) {
     bases: catalog ? catalog.bases : new Set(),
     uniques: catalog ? catalog.uniques : new Set(),
     uniquesByBase: catalog ? catalog.uniquesByBase : new Map(),
-    meta: catalog ? catalog.meta : new Map()
+    meta: catalog ? catalog.meta : new Map(),
+    classOfBase: catalog ? catalog.baseClass : null
   };
   const info = {};
   let text = buildItemText(lines, { ...options, info });
@@ -257,10 +258,24 @@ async function loadCatalog(game = 'poe1') {
     // The OCR rebuilds item text with the base/unique catalog of the game that
     // is actually running. Loading the PoE 1 catalog for a PoE 2 tooltip fails
     // to find PoE 2 bases (e.g. Engraved Knife) and reports "no item tooltip".
-    return await loadItems({
+    const activeGame = game === 'poe2' ? 'poe2' : 'poe1';
+    const items = await loadItems({
       cacheDir: path.join(app.getPath('userData'), 'cache'),
-      game: game === 'poe2' ? 'poe2' : 'poe1'
+      game: activeGame
     });
+    // Base → item class comes from the bundled matrix (the trade item index
+    // has no class column). This lets OCR classify e.g. Sanctuary Sword as
+    // "One Hand Swords" when the advanced tooltip class line is missing or
+    // unreadable.
+    let baseClass = null;
+    try {
+      const { getEngine } = require('./data/matrix/engine');
+      const engine = getEngine(activeGame);
+      baseClass = (name) => engine.base(name)?.class_name || '';
+    } catch {
+      baseClass = null;
+    }
+    return { ...items, baseClass };
   } catch {
     return null;
   }
@@ -278,7 +293,22 @@ async function readImageItemTexts(files, { debugDir = null, game = 'poe1' } = {}
   let best = null;
   let lastError = null;
   const attempts = [];
+  const extraModLines = [];
   for (const file of files) {
+    const baseName = path.basename(file);
+    // The bottom crop has no name/base/header; OCR only its modifier lines and
+    // merge any line the full-tooltip attempts missed near the tooltip's edge.
+    if (/bottom/i.test(baseName)) {
+      try {
+        const detailed = await ocrImageDetailed(path.resolve(file));
+        const lines = extractOcrModLines(detailed.map((line) => line.text));
+        extraModLines.push(...lines);
+        attempts.push({ file: baseName, kind: 'bottom-mods', lines });
+      } catch (error) {
+        attempts.push({ file: baseName, kind: 'bottom-mods', error: error.message });
+      }
+      continue;
+    }
     try {
       const text = await buildFromFile(path.resolve(file), catalog);
       const parsed = parseItem(text);
@@ -301,7 +331,18 @@ async function readImageItemTexts(files, { debugDir = null, game = 'poe1' } = {}
     }
   }
   if (!best) throw lastError || new Error('No item tooltip found in the selection.');
-  return best.text;
+  let text = best.text;
+  if (extraModLines.length) {
+    const merged = mergeOcrModLines(text, extraModLines);
+    if (merged !== text) {
+      try {
+        if (parseItem(merged).ok) text = merged;
+      } catch {
+        /* keep the full-tooltip text when the merge cannot be parsed */
+      }
+    }
+  }
+  return text;
 }
 
 async function readScreenItemText(game = 'poe1') {

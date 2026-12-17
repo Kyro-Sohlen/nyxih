@@ -66,6 +66,31 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 0.108.10
+
+- **1.0 guide reward audit (0.108.10).** Removed all 24 stale “league
+  mechanic” rows inherited from the 0.5 Runes of Aldur era in Acts 1–4,
+  including Vastiri Outskirts’ bogus “Uncut spirit gem (level 5)”. In 1.0 the
+  campaign league is Conquerors of Wraeclast (guarded supplies, recruits and
+  Varric’s battles — no fixed gem rewards). Vastiri now credits **Zarka** for
+  the level 5 skill gem + 200 gold, and the guide adds real 1.0 Conquerors
+  guidance in Clearfell, the Mausoleum, Vastiri Outskirts, Ziggurat Encampment
+  and Kingsmarch. Also fixed: Zarka’s branch-quest turn-ins, Kabala’s level 6–7
+  skill gem, Rattlecage’s spirit gem, Deshar’s Final Letter turn-in, Isle of
+  Kin’s Blind Beast/Beast Pen rewards, Harano, Navali’s Rest, Shrouded Falls,
+  Egg Cave and Clawcrunch. `dataVersion` is `1.0-guide-nyxih-7`; see
+  [POE2-GUIDE-AUDIT-2026-12-17.md](docs/POE2-GUIDE-AUDIT-2026-12-17.md).
+- **Alt+S OCR for PoE 2 weapon tooltips (0.108.10).** PoE 2 advanced tooltips
+  (`ONE HAND SWORD: ITEM LEVEL 11`) now resolve their item class from the
+  header or base lookup, so rare weapons no longer end in “NOT PRICED —
+  unsupported-class”. Lightning Damage, Critical Hit Chance and split
+  label/value property lines are read as weapon properties, so Total DPS
+  includes all damage types and Crit. Chance is a real filter. The
+  bottom-tooltip Critical Damage Bonus line is recovered by a supplementary
+  OCR crop and merged without duplicates. On the reported *Soul Razor*:
+  81.93 Total DPS / 69.6 Phys. DPS / 12.33 Ele. DPS / 1.45 APS / 5.00% Crit.,
+  with `+10(10–11)% to Critical Damage Bonus`.
+
 ## Status: 0.108.9
 
 - **Leveling tips are general advice again (0.108.9).** Removed the 1.0.0c

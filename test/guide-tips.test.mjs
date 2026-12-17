@@ -49,7 +49,8 @@ test('PoE2 Acts 4-6 carry verified 1.0 guidance', () => {
   assert.match(guideText(eye), /Navali's Rest/);
   assert.doesNotMatch(guideText(eye), /Silent Halls/);
   assert.match(guideText(byName.get("act4|Journey's End")), /Mist-shrouded Tome \(2 Weapon Set points\)/);
-  assert.match(guideText(byName.get('act4|Isle of Kin')), /Sulphite Potion \(\+10% Lightning Resistance\)/);
+  assert.match(guideText(byName.get('act4|Isle of Kin')), /Blank Greater Rune/);
+  assert.match(guideText(byName.get('act4|Isle of Kin')), /Uncut support gem \(level 4\) · Uncut skill gem \(level 12\)/);
 
   const act5 = poe2.acts.find((act) => act.id === 'act5');
   const harbour = byName.get('act5|Oriath Harbour');

@@ -73,7 +73,7 @@ test('1.0 area-name corrections are present', () => {
 });
 
 test('PoE2 campaign metadata records the verified Act 4-6 research and 1.0.0b', () => {
-  assert.equal(campaign.dataVersion, '1.0-guide-nyxih-6');
+  assert.equal(campaign.dataVersion, '1.0-guide-nyxih-7');
   assert.equal(campaign.updated, '2026-12-17');
   assert.match(campaign.notes, /POE2-ACT4-5-RESEARCH\.md/);
   assert.match(campaign.notes, /1\.0\.0b/);
@@ -93,6 +93,69 @@ test('PoE2 campaign metadata records the verified Act 4-6 research and 1.0.0b', 
   assert.match(campaign.provenance.patch1_0_0cHotfixes, /Vermin Lord/);
   assert.match(campaign.provenance.postLaunch2026_12_16, /Status 2026-12-17/);
   assert.match(campaign.provenance.guideResearch2026_12_17, /POE2-1\.0\.0c-RESEARCH\.md/);
+  assert.match(campaign.notes, /POE2-GUIDE-AUDIT-2026-12-17\.md/);
+  assert.match(campaign.notes, /removed all 23 stale 'Run the league mechanic' rows plus Ngakanu's 'Finish the league mechanic encounter' row/);
+  assert.match(campaign.provenance.guideAudit2026_12_17, /Onlyfarms 1\.0 walkthroughs Acts 1-4/);
+});
+
+test('1.0 guide audit: no old league-mechanic rewards; Vastiri and Zarka rewards are attributed correctly', () => {
+  for (const entry of campaign.acts) {
+    for (const area of entry.zones) {
+      for (const step of area.guide) {
+        assert.doesNotMatch(
+          step.title,
+          /^(?:Run|Finish) the league mechanic|league mechanic encounter/i,
+          `${entry.id}/${area.name} still has a stale league-mechanic step`
+        );
+      }
+    }
+  }
+
+  const vastiri = zone('act2', 'Vastiri Outskirts');
+  assert.doesNotMatch(guideText(vastiri), /Uncut spirit gem/i, 'Vastiri Outskirts has no spirit-gem reward');
+  assert.equal(vastiri.guide.find((step) => /^Defeat Rathbreaker$/.test(step.title)).rewardText, undefined);
+  assert.equal(
+    vastiri.guide.find((step) => /^Head back to Camp and talk to Zarka$/.test(step.title)).rewardText,
+    'Uncut skill gem (level 5) · 200 gold'
+  );
+  assert.equal(
+    vastiri.guide.find((step) => /Raided Camp/.test(step.title)).rewardText,
+    'Uncut support gem (level 2)'
+  );
+  assert.match(vastiri.guide.find((step) => /Conquerors supply caches/.test(step.title)).title, /Conquerors/);
+
+  const halani = zone('act2', 'The Halani Gates');
+  assert.equal(halani.guide.find((step) => /Fight Jamanra/.test(step.title)).rewardText, undefined);
+  assert.equal(
+    halani.guide.find((step) => /Zarka and Asala/.test(step.title)).rewardText,
+    'Uncut skill gem (level 7)'
+  );
+  for (const [name, boss] of [
+    ['Buried Shrines', /Defeat Azarian/],
+    ['The Bone Pits', /Defeat Iktab & Ekbab/],
+    ['The Titan Grotto', /Defeat Zalmarath/]
+  ]) {
+    const area = zone('act2', name);
+    assert.equal(area.guide.find((step) => boss.test(step.title)).rewardText, undefined, `${name} boss carries no Zarka reward`);
+    const zarka = area.guide.find((step) => /Head back to The Ardura Caravan and talk to Zarka/.test(step.title));
+    assert.equal(zarka.rewardText, 'Uncut support gem (level 2) · 400 gold');
+  }
+
+  const rattlecage = zone('act2', 'Trial of the Sekhemas').guide.find((step) => /Rattlecage/.test(step.title));
+  assert.equal(rattlecage.rewardText, 'Uncut spirit gem');
+
+  const keth = zone('act2', 'Keth');
+  const kabala = keth.guide.find((step) => /Kabala/.test(step.title));
+  assert.match(kabala.rewardText, /2 Weapon Set points · Uncut skill gem \(level 6–7\)/);
+  assert.equal(keth.guide.filter((step) => /Golden Tomb/.test(step.title)).length, 0);
+  const goldenTomb = zone('act2', 'The Lost City').guide.find((step) => /Open the Golden Tomb/.test(step.title));
+  assert.equal(goldenTomb.rewardText, 'Uncut spirit gem (level 6–7)');
+
+  assert.match(guideText(zone('act1', 'Clearfell')), /Free Varric and start A Call to Arms/);
+  assert.match(guideText(zone('act1', 'The Grelwood')), /Defeat Areagne at the Witch Hut/);
+  assert.match(guideText(zone('act1', 'Mausoleum of the Praetor')), /Forged in Blood/);
+  assert.match(guideText(zone('act3', 'Ziggurat Encampment')), /Varric's Act 3 missions/);
+  assert.match(guideText(zone('act4', 'Kingsmarch')), /Varric's Act 4 missions/);
 });
 
 test('Act 4 gating, rewards and optional islands follow the verified 1.0 route', () => {
@@ -115,9 +178,10 @@ test('Act 4 gating, rewards and optional islands follow the verified 1.0 route',
   }
 
   const isle = zone('act4', 'Isle of Kin');
-  assert.match(guideText(isle), /Sulphite Potion \(\+10% Lightning Resistance\)/);
-  assert.match(guideText(isle), /Blank Greater Rune/);
-  assert.match(guideText(isle), /Level 12 Uncut Skill Gem/);
+  assert.doesNotMatch(guideText(isle), /Sulphite Potion/);
+  assert.equal(isle.guide.find((step) => /Blind Beast/.test(step.title)).rewardText, 'Blank Greater Rune');
+  const beastPen = isle.guide.find((step) => /Mimbok/.test(step.title));
+  assert.match(beastPen.rewardText, /Uncut support gem \(level 4\) · Uncut skill gem \(level 12\)/);
 
   const sharkFin = zone('act4', 'Whakapanu Island').guide.find((step) => /Shark Fin/.test(step.title));
   assert.ok(sharkFin, 'Shark Fin turn-in step exists');
@@ -133,6 +197,9 @@ test('Act 4 gating, rewards and optional islands follow the verified 1.0 route',
   const eye = zone('act4', 'Eye of Hinekora');
   assert.match(guideText(eye), /Navali's Rest/);
   assert.match(guideText(eye), /\+5% maximum Mana/);
+  assert.match(guideText(eye), /Greater Mind Rune/);
+  assert.match(guideText(eye), /Shrouded Falls/);
+  assert.match(guideText(eye), /Uncut spirit gem \(level 12\)/);
   assert.doesNotMatch(guideText(eye), /Silent Halls/);
 
   const halls = zone('act4', 'Halls of the Dead');
@@ -142,6 +209,10 @@ test('Act 4 gating, rewards and optional islands follow the verified 1.0 route',
   const trial = zone('act4', 'Trial of the Ancestors');
   assert.match(guideText(trial), /Tattoo of Hinekora: 2 Weapon Set points/);
   assert.match(guideText(trial), /not an Ascendancy trial/);
+  assert.match(guideText(zone('act4', 'Ngakanu')), /Harano the Meat Carver/);
+  assert.match(guideText(zone('act4', 'Ngakanu')), /Uncut spirit gem \(level 13\)/);
+  assert.match(guideText(zone('act4', 'Whakapanu Island')), /Clawcrunch/);
+  assert.match(guideText(zone('act4', 'Singing Caverns')), /Egg Cave/);
 
   const prison = zone('act4', 'Abandoned Prison');
   const goddess = prison.guide.find((step) => /Goddess of Justice/.test(step.title));
@@ -351,9 +422,10 @@ test('Act 1-3 permanent rewards, charm choices and Weapon Set points match the 1
 
   const a2 = act('act2');
   const kabala = a2.zones.find((entry) => entry.name === 'Keth').guide.find((step) => /Kabala/.test(step.title));
-  assert.equal(kabala.rewardText, '2 Weapon Set points');
+  assert.match(kabala.rewardText, /^2 Weapon Set points · Uncut skill gem \(level 6–7\)$/);
   const dekhara = a2.zones.find((entry) => entry.name === 'Deshar').guide.find((step) => /Fallen Dekhara/.test(step.title));
-  assert.equal(dekhara.rewardText, '2 Weapon Set points');
+  assert.match(dekhara.rewardText, /^2 Weapon Set points \(turn in to Shambrin\)$/);
+  assert.match(dekhara.direction, /Shambrin in the Ardura Caravan/);
   const ancientVows = a2.zones.find((entry) => entry.name === 'Valley of the Titans').guide.find((step) => /Ancient Vows/.test(step.title));
   assert.ok(ancientVows, 'Ancient Vows altar step exists');
   assert.match(ancientVows.direction, /Kabala Clan Relic and Sun Clan Relic/);

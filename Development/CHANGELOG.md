@@ -1,5 +1,77 @@
 # Changelog
 
+## 0.108.10 - 2026-12-17 — 1.0 guide reward audit + PoE2 weapon OCR fixes
+
+### Guide audit: stale “league mechanic” rewards removed (1.0.0c)
+
+- **Reported:** Vastiri Outskirts, Act 2 showed “Run the league mechanic →
+  Uncut spirit gem (level 5)”. That is not a 1.0 reward.
+- **Cause:** Acts 1–4 inherited 24 rows from the PoE Overlay II 1.76.0 guide
+  that were **0.5 Runes of Aldur league-mechanic rewards** (23 generic “Run the
+  league mechanic” steps plus Ngakanu’s “Finish the league mechanic encounter →
+  Greater Jeweller’s Orb”). The old values match the 0.5 Runes of Aldur list
+  (e.g. Vastiri Outskirts → Level 5 Uncut Spirit Gem), not 1.0.
+- **1.0 reality:** the campaign league mechanic is **Conquerors of Wraeclast**
+  — guarded supply caches in campaign areas, recruits from bosses/rares and
+  optional battles run by Varric. It has no fixed gem drops. Vastiri Outskirts
+  now shows the real optional supply-cache step; Spirit Gems in Act 2 come from
+  the Golden Tomb in The Lost City and Rattlecage’s first kill in the Trial of
+  the Sekhemas.
+- **Vastiri Outskirts:** removed the league-mechanic reward; Rathbreaker no
+  longer carries reward text; **Zarka** now shows **Uncut skill gem (level 5) ·
+  200 gold**. Raided Camp keeps its Uncut Support Gem (level 2).
+- **Removed all 24 stale rows** from Acts 1–4. Added accurate 1.0 Conquerors
+  guidance in Clearfell, the Mausoleum (Forged in Blood), Vastiri Outskirts,
+  Ziggurat Encampment and Kingsmarch.
+- **Reward attribution fixes:** Zarka’s turn-ins now carry the support/skill
+  gems at Halani Gates (level 7 skill gem), Buried Shrines, The Bone Pits and
+  The Titan Grotto (level 2 support gem + 400 gold each); Kabala shows **2
+  Weapon Set points · Uncut skill gem (level 6–7)**; Rattlecage notes the
+  first-kill spirit gem; Deshar’s Final Letter turn-in names Shambrin.
+- **Other 1.0 corrections:** Areagne’s first-defeat support gem moved to The
+  Grelwood; duplicate Clearfell and Lost City rows removed; Bell Chest, Shrine
+  of Bones and Guarded Sarcophagus added as optional rewards; Molten Vault’s
+  Oswald turn-in now shows 1,000 gold, Artificer’s Orb, level 10 skill gem and
+  the Forgemaster’s Bench; Isle of Kin’s Blind Beast now gives **Blank Greater
+  Rune** only (no Sulphite Potion or level 12 skill gem), and Mimbok at the
+  Beast Pen gives the level 4 support + level 12 skill gem; Harano (level 13
+  spirit gem), Navali’s Rest (Greater Mind Rune), Shrouded Falls chest, Egg
+  Cave and Clawcrunch (level 4 support gem) added.
+- **Data/docs:** `dataVersion` is now `1.0-guide-nyxih-7`; audit write-up in
+  `docs/POE2-GUIDE-AUDIT-2026-12-17.md`; campaign notes/provenance updated;
+  tests lock the removed rows, Vastiri/Zarka attribution, corrected Act 2/4
+  rewards and metadata.
+
+### Alt+S OCR: PoE 2 weapon tooltips read and price correctly
+
+- **Reported:** on a rare PoE 2 sword (*Soul Razor, Sanctuary Sword*), Alt+S
+  showed wrong damage/crit values and missed the Critical Damage Bonus; the
+  price card ended in “NOT PRICED — unsupported-class”.
+- **Causes and fixes:**
+  - PoE 2 advanced tooltips print `ONE HAND SWORD: ITEM LEVEL 11` instead of
+    `Item Class:`; OCR left the class empty and the price card had no trade
+    category. OCR now parses the advanced header (including OCR-mangled
+    `LEvu`/`LEVEl`), and resolves base → class from the bundled matrix when the
+    header is missing or unreadable. The sword resolves to **One Hand Swords →
+    weapon.onesword**.
+  - `LIGHTNING DAMAGE: 1-16`, `CRITICAL HIT CHANCE: 5.00%` and split
+    label/value lines were not recognised as properties. Lightning was dropped
+    (Total DPS read as physical-only) and Critical Hit Chance fell through as an
+    unfilterable mod. Both are now proper weapon properties; Total DPS uses all
+    damage types and Crit. Chance is a real filter row.
+  - The bottom `+10(10-11)% TO CRITICAL DAMAGE BONUS` line was consistently
+    dropped by OCR. A prepared bottom-roll crop (2× + bilinear 1.25×) recovers
+    it, and its mod lines are merged into the chosen tooltip without
+    duplicating existing lines. Garbled `14%`/`140/6` and Critical Damage Bonus
+    spellings are normalised.
+  - Result on the user’s screenshot: item class **One Hand Swords**, item
+    level 11, physical 34–62 + lightning 1–16 → **81.93 Total DPS, 69.6 Phys.
+    DPS, 12.33 Ele. DPS, 1.45 APS, 5.00% Crit.**; mods include **+10(10–11)%
+    to Critical Damage Bonus**. The old “unsupported-class” result is gone.
+- **Tests:** `test/ocr-chat.test.mjs` covers the advanced tooltip header,
+  PoE 2 lightning/crit/APS properties, the DPS math, the bottom-roll merge and
+  duplicate/garbage rejection.
+
 ## 0.108.9 - 2026-12-17 — general tips again, manual search focus, PoE2 Alt+S OCR
 
 ### Leveling tips are general advice again
