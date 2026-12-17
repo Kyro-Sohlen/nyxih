@@ -87,7 +87,17 @@
   and prior window flags true (`lensStaleFocusClickOk` included). User state
   restored from the pre-install backup; `Documents\Nyxih\Regex` byte-identical
   (2 files); installed 0.110.1 relaunched.
-- **Release:** pending.
+- **Release:** CI run
+  [50093932396](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50093932396)
+  passed (release workflow on tag `v0.110.1`, commit `70929c5a`). Release URL:
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.110.1. Assets:
+  `Nyxih-0.110.1-setup.exe` (145,461,321 bytes; SHA-512
+  `OR35ohHTM4cSDFXLIM5cuDd+bmy9RNENfym1R6MYfyr14Pw3ZQURwHbjxuSh68zmjePyFh8mOxIyFnjpssWJKQ==`
+  matches `latest.yml`), `Nyxih-0.110.1-portable.exe` (129,833,713 bytes; MZ),
+  `Nyxih-0.110.1-setup.exe.blockmap` (152,011 bytes) and `latest.yml`
+  (version 0.110.1). Custom release notes published via `gh release edit`;
+  download and docs/media URLs (`theme-themes.png`, `theme-settings.png`,
+  `docs/THEMES.md`) returned 200.
 
 ## 0.110.0 - 2026-12-17 — 15 matte themes + title/text/button/highlight controls
 
