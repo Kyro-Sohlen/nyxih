@@ -117,7 +117,18 @@
   `regexEditOk`, `lensStaleFocusClickOk`, `profileRestoredOk` and
   `miniRestoredOk`. User state restored from the pre-install backup;
   `Documents\Nyxih\Regex` byte-identical (2 files); installed app relaunched.
-- **Release:** pending.
+- **Release:** CI run
+  [50085916008](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50085916008)
+  passed (release workflow on tag `v0.110.0`, commit `fd4dcbab`). Release URL:
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.110.0. Assets:
+  `Nyxih-0.110.0-setup.exe` (145,458,434 bytes; SHA-512
+  `ez2eU7BHnp+7ZsZiGfXcShy3NCBeDP5ND9H0iq6J0m8/50UgWE8X++2/iBvs2mowMnqESrBDYv0BJHy4am9NTQ==`
+  matches `latest.yml`), `Nyxih-0.110.0-portable.exe` (129,831,890 bytes; MZ),
+  `Nyxih-0.110.0-setup.exe.blockmap` (151,977 bytes) and `latest.yml`
+  (version 0.110.0). Custom release notes published via
+  `gh release edit`; released-download and docs/media URLs returned 200
+  (`docs/THEMES.md` §Screenshots: Samaritan, gallery, Settings, Search,
+  Services, Price).
 
 ## 0.109.0 - 2026-12-17 — reopen saved regexes in the Regex Builder
 
