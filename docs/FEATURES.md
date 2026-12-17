@@ -1,10 +1,20 @@
 # Nyxih — Features
 
-**Status:** current as of 0.110.3 (2026-12-17)
+**Status:** current as of 0.110.4 (2026-12-17)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 0.110.4 highlights (2026-12-17)
+
+- **Faster Price Check display:** the popup now opens on the painted parsed
+  preview or first result instead of a fixed 150 ms readiness wait. The hidden
+  price window is pre-warmed after startup warm-up, native ownership starts
+  alongside the copy step, the first result resizes immediately, and unrelated
+  state broadcasts no longer trigger full redraws. Smoke display time fell from
+  164 ms to 56 ms on a reopen and from 301 ms to ~220 ms on first open; the real
+  first check also avoids creating/loading the window on the hotkey.
 
 ## 0.110.3 highlights (2026-12-17)
 

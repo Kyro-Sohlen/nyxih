@@ -135,3 +135,37 @@ test('mixed-currency ordering never waits for missing bulk-exchange rates', asyn
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('price popup shows the painted preview/result without a fixed readiness delay', () => {
+  const source = fs.readFileSync(new URL('../src/renderer/js/price-window.js', import.meta.url), 'utf8');
+  // The old fixed 150 ms timer before priceReady() was the main display delay.
+  assert.doesNotMatch(source, /function signalPriceReady\(\)[\s\S]{0,500}?setTimeout\([\s\S]{0,120}?150\)/);
+  assert.match(source, /function finishInitialPaint\(\)/);
+  assert.match(source, /await requestFit\(\{ immediate: true \}\)/);
+  assert.match(source, /scheduleReadyFallback\(140\)/);
+  const begin = source.slice(source.indexOf('window.nyxih.onPriceBegin'), source.indexOf('function editingField'));
+  // Only the pending and failed-copy branches prepaint; a normal item lets
+  // runCheck's loading draw paint once instead of rebuilding the DOM twice.
+  assert.equal((begin.match(/draw\(\);/g) || []).length, 2);
+  assert.equal((begin.match(/priceCheck\(\{/g) || []).length, 1);
+  const parsed = source.slice(
+    source.indexOf('window.nyxih.onPriceParsed'),
+    source.indexOf('window.nyxih.onPriceBegin')
+  );
+  assert.match(parsed, /void finishInitialPaint\(\)/);
+  const finallyBlock = source.slice(source.indexOf('} finally {', source.indexOf('async function runCheck')));
+  assert.match(finallyBlock, /if \(!readySignaled\) \{[\s\S]*finishInitialPaint\(\)/);
+  assert.match(finallyBlock, /requestFit\(\{ immediate: true \}\)/);
+});
+
+test('price window warm-up hides creation cost and ownership overlaps the copy step', () => {
+  const main = fs.readFileSync(new URL('../src/main/main.js', import.meta.url), 'utf8');
+  assert.match(main, /function schedulePriceWindowWarmup\(delay = 4000\)/);
+  assert.match(main, /schedulePriceWindowWarmup\(4000\)/);
+  const open = main.slice(main.indexOf('async function openPriceCheck'), main.indexOf('async function openSnipCheck'));
+  const ownershipAt = open.indexOf('const ownershipReady');
+  const copyAt = open.indexOf('copyHoveredItem(');
+  assert.ok(ownershipAt > 0 && copyAt > ownershipAt, 'ownership starts before the copy work');
+  assert.match(open, /event: 'price-timing'/);
+  assert.match(open, /readyAfterBeginMs/);
+});

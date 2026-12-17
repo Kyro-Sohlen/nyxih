@@ -66,6 +66,19 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 0.110.4
+
+- **Price Check display is snappier (0.110.4).** The popup opens as soon as the
+  painted item preview (or first result/manual card) is fitted, instead of
+  waiting on a fixed 150 ms readiness timer. The hidden price window is
+  pre-warmed after startup warm-up, window ownership now runs alongside the
+  copy step, result resizing is immediate, and unrelated state broadcasts no
+  longer rebuild the open popup. In the smoke harness (mocked result, no copy
+  or network) the second open dropped from **164 ms to 56 ms** and the first
+  open from **301 ms to ~220 ms**; on a real launch the first check also skips
+  the hidden window's boot. Search/network behaviour and rate limits are
+  unchanged. Everything from 0.110.3 stays.
+
 ## Status: 0.110.3
 
 - **One clean window edge, no duplicates (0.110.3).** Opaque panels —

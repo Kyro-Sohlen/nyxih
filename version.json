@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.110.3",
+  "latestAppVersion": "0.110.4",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-17",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.110.3 — one clean window edge: opaque panels now use square outer corners (no duplicate corner or dark border), while transparent popups keep rounded corners. Appearance stays collapsed by default; the original divider and collapsible colour controls remain.",
+  "notes": "Nyxih 0.110.4 — faster Price Check display: the popup opens on the painted item preview/first result with no fixed readiness delay, the window is pre-warmed hidden, ownership runs alongside the copy step, and result resizing is immediate. One clean square window edge and the collapsed Appearance section stay.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.3-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.3-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.4-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.4-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

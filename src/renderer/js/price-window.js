@@ -92,10 +92,30 @@ const ctx = {
   returnToManual
 };
 
+// First-paint readiness is event-driven: main shows the popup as soon as the
+// parsed preview (or the first result/error/manual card) is painted and fitted,
+// instead of waiting on a fixed ~150 ms timer. A short fallback still reveals
+// the loading card if parsing/network takes longer.
+let readySignaled = false;
+let readyFallbackTimer = null;
+
+function resetReadyCycle() {
+  readySignaled = false;
+  if (readyFallbackTimer) {
+    clearTimeout(readyFallbackTimer);
+    readyFallbackTimer = null;
+  }
+}
+
 function signalPriceReady() {
-  // Let the debounced auto-fit (80 ms) resize the still-hidden window before we
-  // tell main it is ready to show. Otherwise a resizable window shows at the
-  // default height and visibly jumps/vibrates when fit arrives.
+  if (readySignaled) return;
+  readySignaled = true;
+  if (readyFallbackTimer) {
+    clearTimeout(readyFallbackTimer);
+    readyFallbackTimer = null;
+  }
+  // The window is still hidden; one frame after the final fit makes sure the
+  // sized layout is ready to present.
   requestAnimationFrame(() => {
     setTimeout(() => {
       try {
@@ -103,8 +123,26 @@ function signalPriceReady() {
       } catch {
         /* older preload */
       }
-    }, 150);
+    }, 0);
   });
+}
+
+async function finishInitialPaint() {
+  if (readySignaled) return;
+  try {
+    await requestFit({ immediate: true });
+  } catch {
+    /* resizing is cosmetic; still show the painted card */
+  }
+  signalPriceReady();
+}
+
+function scheduleReadyFallback(ms = 140) {
+  if (readyFallbackTimer) clearTimeout(readyFallbackTimer);
+  readyFallbackTimer = setTimeout(() => {
+    readyFallbackTimer = null;
+    signalPriceReady();
+  }, ms);
 }
 
 /**
@@ -218,81 +256,91 @@ let fitTimer = null;
 
 // Grow/shrink the window to the rendered content. Skipped while loading (the
 // loading card is not the final size) and debounced so a burst of renders only
-// asks the main process once.
-function requestFit() {
-  if (!ctx.manualOpen && (ctx.tradeStatus === 'loading' || !ctx.trade)) return;
-  if (fitTimer) clearTimeout(fitTimer);
-  fitTimer = setTimeout(() => {
+// asks the main process once. `immediate` is for first paint and result swaps,
+// where waiting 80 ms only delays the content.
+function requestFit({ immediate = false } = {}) {
+  if (!ctx.manualOpen && (ctx.tradeStatus === 'loading' || !ctx.trade)) return Promise.resolve(false);
+  if (fitTimer) {
+    clearTimeout(fitTimer);
     fitTimer = null;
-    try {
-      const header = document.querySelector('.popup-head');
+  }
+  if (immediate) return fitPriceNow();
+  return new Promise((resolve) => {
+    fitTimer = setTimeout(() => {
+      fitTimer = null;
+      resolve(fitPriceNow());
+    }, 80);
+  });
+}
 
-      // The manual fallback is a compact card that grows only when its own
-      // content needs more room. Measuring .manual-scroll (not the flex-filled
-      // .manual) keeps the window at content height up to the normal maximum.
-      if (ctx.manualOpen) {
-        const manual = root.querySelector('.manual');
-        const manualHeader = manual ? manual.querySelector('.manual-header') : null;
-        const manualScroll = manual ? manual.querySelector('.manual-scroll') : null;
-        const scrollStyle = manualScroll ? getComputedStyle(manualScroll) : null;
-        const scrollPadding = scrollStyle
-          ? (parseFloat(scrollStyle.paddingTop) || 0) + (parseFloat(scrollStyle.paddingBottom) || 0)
-          : 0;
-        const children = manualScroll ? [...manualScroll.children] : [];
-        const content =
-          (manualHeader ? manualHeader.offsetHeight : 0) +
-          scrollPadding +
-          children.reduce((sum, child) => {
-            if (child.hidden || child.offsetParent === null) return sum;
-            const style = getComputedStyle(child);
-            return (
-              sum +
-              child.offsetHeight +
-              (parseFloat(style.marginTop) || 0) +
-              (parseFloat(style.marginBottom) || 0)
-            );
-          }, 0);
-        if (!content) return;
-        const height = Math.ceil((header ? header.offsetHeight : 0) + content + 18);
-        window.nyxih.fitPrice(height, ctx.manualFallback === true);
-        return;
-      }
+function fitPriceNow() {
+  try {
+    const header = document.querySelector('.popup-head');
 
-      const footer = document.querySelector('.popup-foot');
-      const fixed = root.querySelector('.price-fixed');
-      const scroller = root.querySelector('.price-scroll');
-      const inner = scroller ? scroller.firstElementChild : null;
-      let scrollHeight = inner ? inner.offsetHeight : scroller ? scroller.scrollHeight : root.scrollHeight;
-
-      // The window should be tall enough for ten collapsed listings, not the whole
-      // result set. The remaining rows stay inside the listing scroller.
-      const list = scroller ? scroller.querySelector('.listing-list') : null;
-      if (list && inner) {
-        const rows = [...list.querySelectorAll('.listing')].slice(0, 10);
-        if (rows.length === 10) {
-          const card = list.closest('.card');
-          const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
-          const heads = rows
-            .map((row) => row.querySelector('.listing-head') || row)
-            .reduce((sum, head) => sum + head.getBoundingClientRect().height, 0);
-          const visible = heads + gap * 9;
-          const cardPadding = card ? parseFloat(getComputedStyle(card).paddingBottom) || 0 : 0;
-          const desiredCard = list.getBoundingClientRect().top - (card ? card.getBoundingClientRect().top : 0) + visible + cardPadding + 2;
-          scrollHeight = Math.min(scrollHeight, Math.ceil(desiredCard));
-        }
-      }
-
-      const content = (fixed ? fixed.offsetHeight + 8 : 0) + scrollHeight;
-      if (!content) return;
-      // popup-body padding: 2px top + 12px bottom, plus 2px slack against rounding.
-      const height = Math.ceil(
-        (header ? header.offsetHeight : 0) + content + (footer ? footer.offsetHeight : 0) + 16
-      );
-      window.nyxih.fitPrice(height, false);
-    } catch {
-      /* resizing is cosmetic */
+    // The manual fallback is a compact card that grows only when its own
+    // content needs more room. Measuring .manual-scroll (not the flex-filled
+    // .manual) keeps the window at content height up to the normal maximum.
+    if (ctx.manualOpen) {
+      const manual = root.querySelector('.manual');
+      const manualHeader = manual ? manual.querySelector('.manual-header') : null;
+      const manualScroll = manual ? manual.querySelector('.manual-scroll') : null;
+      const scrollStyle = manualScroll ? getComputedStyle(manualScroll) : null;
+      const scrollPadding = scrollStyle
+        ? (parseFloat(scrollStyle.paddingTop) || 0) + (parseFloat(scrollStyle.paddingBottom) || 0)
+        : 0;
+      const children = manualScroll ? [...manualScroll.children] : [];
+      const content =
+        (manualHeader ? manualHeader.offsetHeight : 0) +
+        scrollPadding +
+        children.reduce((sum, child) => {
+          if (child.hidden || child.offsetParent === null) return sum;
+          const style = getComputedStyle(child);
+          return (
+            sum +
+            child.offsetHeight +
+            (parseFloat(style.marginTop) || 0) +
+            (parseFloat(style.marginBottom) || 0)
+          );
+        }, 0);
+      if (!content) return Promise.resolve(false);
+      const height = Math.ceil((header ? header.offsetHeight : 0) + content + 18);
+      return Promise.resolve(window.nyxih.fitPrice(height, ctx.manualFallback === true)).catch(() => false);
     }
-  }, 80);
+
+    const footer = document.querySelector('.popup-foot');
+    const fixed = root.querySelector('.price-fixed');
+    const scroller = root.querySelector('.price-scroll');
+    const inner = scroller ? scroller.firstElementChild : null;
+    let scrollHeight = inner ? inner.offsetHeight : scroller ? scroller.scrollHeight : root.scrollHeight;
+
+    // The window should be tall enough for ten collapsed listings, not the whole
+    // result set. The remaining rows stay inside the listing scroller.
+    const list = scroller ? scroller.querySelector('.listing-list') : null;
+    if (list && inner) {
+      const rows = [...list.querySelectorAll('.listing')].slice(0, 10);
+      if (rows.length === 10) {
+        const card = list.closest('.card');
+        const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
+        const heads = rows
+          .map((row) => row.querySelector('.listing-head') || row)
+          .reduce((sum, head) => sum + head.getBoundingClientRect().height, 0);
+        const visible = heads + gap * 9;
+        const cardPadding = card ? parseFloat(getComputedStyle(card).paddingBottom) || 0 : 0;
+        const desiredCard = list.getBoundingClientRect().top - (card ? card.getBoundingClientRect().top : 0) + visible + cardPadding + 2;
+        scrollHeight = Math.min(scrollHeight, Math.ceil(desiredCard));
+      }
+    }
+
+    const content = (fixed ? fixed.offsetHeight + 8 : 0) + scrollHeight;
+    if (!content) return Promise.resolve(false);
+    // popup-body padding: 2px top + 12px bottom, plus 2px slack against rounding.
+    const height = Math.ceil(
+      (header ? header.offsetHeight : 0) + content + (footer ? footer.offsetHeight : 0) + 16
+    );
+    return Promise.resolve(window.nyxih.fitPrice(height, false)).catch(() => false);
+  } catch {
+    return Promise.resolve(false);
+  }
 }
 
 /* ---------------- bulk item details (community wiki, on demand) ---------------- */
@@ -1264,6 +1312,15 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
       checkInFlight = false;
       ctx.busy = null;
       draw();
+      if (!readySignaled) {
+        // Parsed preview did not arrive first (e.g. a fast mock/cached result or
+        // a parse error): this first card is the one the popup opens with.
+        void finishInitialPaint();
+      } else if (!editingField()) {
+        // The popup is already visible with the preview. Resize immediately for
+        // the result instead of leaving a clipped/empty card for 80 ms.
+        void requestFit({ immediate: true }).catch(() => {});
+      }
       void refreshRateBudget();
     }
   }
@@ -1512,10 +1569,12 @@ window.nyxih.onPriceParsed((preview) => {
   ctx.tradeStatus = 'idle';
   ctx.tradeError = null;
   draw();
+  void finishInitialPaint();
   void refreshRateBudget();
 });
 
 window.nyxih.onPriceBegin((payload) => {
+  resetReadyCycle();
   if (payload && payload.pending) {
     ctx.trade = null;
     ctx.tradeStatus = 'loading';
@@ -1545,7 +1604,7 @@ window.nyxih.onPriceBegin((payload) => {
     ctx.manualOpen = true;
     ctx.manualFallback = true;
     draw();
-    signalPriceReady();
+    void finishInitialPaint();
     return;
   }
 
@@ -1575,13 +1634,15 @@ window.nyxih.onPriceBegin((payload) => {
   ctx.tradeStatus = 'loading';
   ctx.tradeStep = 'reading the new item';
   ctx.tradeError = '';
-  draw();
+  // priceCheck(immediate) draws the loading card synchronously below, so do
+  // not rebuild the DOM twice before the first frame.
   // A new item is not a filter tweak: run immediately and show the full loading
   // state instead of the debounced background refresh.
+  scheduleReadyFallback(140);
   priceCheck({ itemText: text, enabledIds: undefined, mins: {}, maxs: {}, widenLevel: 0, listingLimit: 10, immediate: true });
-  // Tell the main process the first frame is painted so it can show the window
-  // already filled — avoids the empty flash when it appears.
-  signalPriceReady();
+  // Readiness is signalled once the parsed preview (or first result) is painted
+  // and fitted; see finishInitialPaint(). The fallback above shows the loading
+  // card if parsing/network is slow.
   void refreshRateBudget();
 });
 
@@ -1594,6 +1655,10 @@ window.nyxih.onState((state) => {
   const previousGame = ctx.state && ctx.state.settings && ctx.state.settings.gameProfile;
   const nextGame = state && state.settings && state.settings.gameProfile;
   const gameChanged = Boolean(previousGame && nextGame && previousGame !== nextGame);
+  const previousLeague =
+    (ctx.state && ctx.state.settings && ctx.state.settings.trade && ctx.state.settings.trade.league) || '';
+  const nextLeague =
+    (state && state.settings && state.settings.trade && state.settings.trade.league) || '';
   if (previousGame && nextGame && previousGame !== nextGame) {
     leagueListPromise = null;
     ctx.league = '';
@@ -1605,18 +1670,20 @@ window.nyxih.onState((state) => {
     ctx.lastItemText = '';
   }
   ctx.state = state;
-  // A state broadcast arrives on every game-focus/presence/campaign update. A
-  // full redraw replaces the DOM and drops focus/caret from the field being
-  // edited — the manual item search used to lose focus after the first letter.
-  // Keep the current DOM while a field is being edited; unrelated state is only
-  // needed for the next deliberate redraw.
-  if (!gameChanged && editingField()) return;
+  // A state broadcast arrives on every game-focus/presence/campaign update. The
+  // compact price card only renders game profile, league and its own result;
+  // theme changes are applied directly to CSS variables by the preload. Redraw
+  // only when a rendered value changed, and never while a field is focused
+  // (that dropped caret/focus in the manual builder).
+  if (!gameChanged && previousLeague === nextLeague) return;
+  if (editingField()) return;
   draw();
 });
 
 window.nyxih.onPriceReset?.(() => {
   // The popup is closing; release the parsed item and listing objects. The next
   // price check rebuilds everything from its begin event.
+  resetReadyCycle();
   ctx.trade = null;
   ctx.lastItemText = '';
   ctx.openListings.clear();

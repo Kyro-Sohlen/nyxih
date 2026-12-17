@@ -1,5 +1,92 @@
 # Changelog
 
+## 0.110.4 - 2026-12-17 — faster Price Check display
+
+### What was reported
+
+- Price checking itself (parse, stats, items, network) feels fast, but the
+  **display** still feels slower than Awakened PoE Trade. The focus here is the
+  time from hotkey to a usable popup and the time for the result to settle on
+  screen, not the trade request path.
+
+### Causes found
+
+- `signalPriceReady()` waited `requestAnimationFrame` + a fixed **150 ms**
+  before telling main the popup could be shown.
+- `onPriceBegin` drew the loading card, then `runCheck` immediately drew it a
+  second time before the first frame.
+- Preview and result auto-fit were debounced by 80 ms; the result height was
+  fitted only after that delay.
+- The first hotkey created the price window and booted its HTML/JS on the
+  critical path (the earlier warm-up only preloaded trade data, deliberately
+  not the window after a cold-start paint regression).
+- Native ownership was started only after the popup was painted, adding up to
+  ~250 ms after paint in the worst case.
+- Every state broadcast (game-focus/presence/campaign) rebuilt the price DOM
+  even when the compact card's rendered state (game profile/league) had not
+  changed.
+
+### Changes
+
+- **Event-driven readiness (`price-window.js`):** first paint now signals main
+  as soon as the parsed preview (or first result/manual card) is painted and
+  fitted (`finishInitialPaint()`), using immediate fit; a 140 ms fallback still
+  shows the loading card if parsing is slow. Only one readiness signal is sent
+  per check.
+- **No duplicate loading redraw:** a normal item lets `runCheck`'s loading draw
+  paint once. After the preview is visible, the result fit is immediate
+  (unless a field is being edited).
+- **Warm window (`main.js`):** after startup data warm-up plus 4 s, the hidden
+  price window is created and pre-owned. The first Alt+Q no longer pays window
+  creation/HTML boot. Cold Companion paint is untouched (the old 2.5 s
+  pre-create issue).
+- **Ownership in parallel:** game ownership starts before the clipboard copy
+  and is awaited with the first paint, instead of after it.
+- **Fewer redraws:** price-popup state broadcasts only redraw when the game
+  profile or league changed; editing keeps focus/caret.
+- **Diagnostics:** hotkey-debug now records a `price-timing` line (`ensureMs`,
+  `copyMs`, `readyAfterBeginMs`, `ownershipMs`, `showMs`) and keeps 1000 lines.
+  Smoke prints `SMOKE_PRICE_OPEN` for first/second open.
+
+### Measured display latency (source smoke, mocked result, no copy/network)
+
+- First open (includes creating/loading the window in smoke, where pre-warm is
+  skipped): **301 ms → 209–239 ms**.
+- Reopen (window already loaded): **164 ms → 56–57 ms**.
+- Real launches additionally skip the first window boot through the hidden
+  pre-warm; the clipboard copy (~90–200 ms in real logs) and trade network time
+  are unchanged.
+
+### Files changed
+
+- `src/renderer/js/price-window.js` (event-driven first paint, immediate fit,
+  single loading draw, state redraw filter), `src/main/main.js` (early
+  ownership, hidden price-window warm-up, timing logs, debug buffer),
+  `test/price-latency.test.mjs` (2 new contracts), docs/CHANGELOG/version.
+
+### Verification and release
+
+- `node --test test/*.test.mjs`: **503 pass / 0 fail**, including two new
+  `price-latency` contracts pinning event-driven readiness, one loading draw,
+  immediate result fit, hidden-window warm-up and ownership-before-copy.
+  Overlay input audit 125 checks; data audits and release-notes checker pass.
+- **Source smoke:** `SMOKE_PRICE_OPEN` moved from **first 301 ms / reopen 164 ms**
+  to **first 239 ms / reopen 56 ms** (another run 209/57). The first optimized
+  run hit the known lens stale-focus flake; the clean rerun was `SMOKE_OK` with
+  **85 captures**, 0 renderer errors and all flags true.
+- **Installed verification (2026-12-17 18:10 CET):** built and installed
+  `dist\Nyxih-0.110.4-setup.exe` (145,449,579 bytes) over 0.110.3 (exit 0);
+  installed `Nyxih.exe` is 0.110.4 and packaged `main.js`, `price-window.js`,
+  bundles and styles match source. Installed smoke: `SMOKE_OK`, **85 captures**,
+  0 renderer errors, first open **203 ms**, reopen **54 ms**. One installed run
+  printed a transient preload `get-state` handler line on stderr; the clean
+  rerun had **empty stderr**. Real launch check: 11 s after starting installed
+  0.110.4 the hidden `Nyxih — Price check` window (536×848) exists while only
+  Helper and the lens are visible; `price-warmup` logged 455 ms.
+- User state restored from the pre-install backup; `Documents\Nyxih\Regex`
+  byte-identical (2 files); installed 0.110.4 left running.
+- **Release:** pending.
+
 ## 0.110.3 - 2026-12-17 — one clean window edge (remove shaped dark borders)
 
 ### Corrective follow-up

@@ -1405,7 +1405,27 @@ function schedulePriceWarmup(delay = 2500) {
         meta: results[1].status,
         leagues: results[2].status
       });
+      // Create the hidden price window after data warm-up and first paint have
+      // settled. The first Alt+D then opens an already-loaded renderer instead
+      // of paying window creation + HTML/JS boot; scheduling it here (rather
+      // than during the initial 600 ms warm-up) keeps cold Companion paint clear.
+      schedulePriceWindowWarmup(4000);
     });
+  }, delay);
+  timer.unref?.();
+}
+
+let priceWindowWarmupScheduled = false;
+
+function schedulePriceWindowWarmup(delay = 4000) {
+  if (SMOKE || priceWindowWarmupScheduled) return;
+  if (priceWindow && !priceWindow.isDestroyed()) return;
+  priceWindowWarmupScheduled = true;
+  const timer = setTimeout(() => {
+    if (priceWindow && !priceWindow.isDestroyed()) return;
+    void ensurePriceWindow()
+      .then(() => ensureNativeOwnership(priceWindow).catch(() => false))
+      .catch(() => {});
   }, delay);
   timer.unref?.();
 }
@@ -1782,11 +1802,28 @@ function ensurePriceWindow() {
 }
 
 async function openPriceCheck(options = {}) {
+  const startedAt = Date.now();
+  const ensureStartedAt = Date.now();
   const win = await ensurePriceWindow();
+  const ensureMs = Date.now() - ensureStartedAt;
   if (!win || win.isDestroyed()) return;
   // Drop the previous item immediately, before the clipboard/keyboard work.
   // Otherwise the old card stays on screen for the whole copy delay.
   if (win.isVisible()) win.hide();
+
+  // Ownership is independent of copying, parsing and painting. Start it now so
+  // the first visible frame does not wait for another up-to-250 ms ownership
+  // round-trip after the renderer is ready.
+  const ownershipStartedAt = Date.now();
+  let ownershipMs = null;
+  const ownershipReady = Promise.race([
+    ensureNativeOwnership(win),
+    new Promise((resolve) => setTimeout(resolve, 250))
+  ]).then((result) => {
+    ownershipMs = Date.now() - ownershipStartedAt;
+    return result;
+  });
+  let copyMs = null;
 
   const settings = settingsStore.get();
   const fromScreen = Boolean(options.fromScreen);
@@ -1841,6 +1878,7 @@ async function openPriceCheck(options = {}) {
     } catch (error) {
       captured = { ok: false, reason: error.message || 'copy-error', attempts: 0 };
     }
+    copyMs = Date.now() - started;
     if (captured.ok) itemText = captured.text;
     else {
       copyFailed = true;
@@ -1874,8 +1912,11 @@ async function openPriceCheck(options = {}) {
 
   // Send the item first and show only after the renderer has painted it, so the
   // window never appears empty and then re-draws (that read as "opening twice").
+  let readyAt = 0;
+  let beginAt = 0;
   const painted = new Promise((resolve) => {
     const done = () => {
+      if (!readyAt) readyAt = Date.now();
       ipcMain.removeListener('nyxih:price-ready', done);
       resolve();
     };
@@ -1886,12 +1927,7 @@ async function openPriceCheck(options = {}) {
   // A visible popup still shows the previous item until the renderer paints the
   // new one. It was hidden at the top of the hotkey; handing over the new item
   // now keeps the copy/search path unblocked.
-  // Ownership and the first paint are independent waits; run them together so
-  // the popup is not held back by another ~250 ms after painting finishes.
-  const ownershipReady = Promise.race([
-    ensureNativeOwnership(win),
-    new Promise((resolve) => setTimeout(resolve, 250))
-  ]);
+  beginAt = Date.now();
   win.webContents.send('nyxih:price-begin', {
     itemText,
     copyFailed: copyFailed || (fromScreen && !itemText),
@@ -1922,6 +1958,14 @@ async function openPriceCheck(options = {}) {
     focused: win.isFocused(),
     top: win.isAlwaysOnTop(),
     bounds: win.getBounds()
+  });
+  writeHotkeyDebug({
+    event: 'price-timing',
+    ensureMs,
+    copyMs,
+    readyAfterBeginMs: readyAt ? readyAt - beginAt : null,
+    ownershipMs,
+    showMs: Date.now() - startedAt
   });
 }
 
@@ -3238,7 +3282,7 @@ function writeHotkeyDebug(entry) {  if (SMOKE) return;
     const file = path.join(app.getPath('userData'), 'hotkey-debug.log');
     fs.appendFileSync(file, `${JSON.stringify({ at: new Date().toISOString(), ...entry })}\n`, 'utf8');
     const lines = fs.readFileSync(file, 'utf8').trim().split('\n');
-    if (lines.length > 300) fs.writeFileSync(file, `${lines.slice(-300).join('\n')}\n`, 'utf8');
+    if (lines.length > 1000) fs.writeFileSync(file, `${lines.slice(-1000).join('\n')}\n`, 'utf8');
   } catch {
     /* diagnostics must never break the app */
   }
@@ -5804,7 +5848,9 @@ let priceTrapOk = false;
       !/3\.30 vendor|3\.30 item tiers|3\.30 campaign extras|3\.30:/i.test(poe1Tips.fullText);
 
     // Price popup: same code path as the hotkey, mock response in smoke mode.
+    const priceOpenFirstStarted = Date.now();
     await openPriceCheck();
+    const priceOpenFirstMs = Date.now() - priceOpenFirstStarted;
     const priceWin = priceWindow;
 
     // Wait for the check to settle instead of guessing a delay: a live run may
@@ -6124,6 +6170,7 @@ let priceTrapOk = false;
     // from the printed item name.
     closePrice();
     await wait(250);
+    const priceOpenSecondStarted = Date.now();
     await openPriceCheck({
       itemText: [
         'Item Class: Currency Item',
@@ -6136,6 +6183,8 @@ let priceTrapOk = false;
         'SMOKE_FIXTURE=price-result-runic-astrolabe.json'
       ].join('\n')
     });
+    const priceOpenSecondMs = Date.now() - priceOpenSecondStarted;
+    console.log('SMOKE_PRICE_OPEN ' + JSON.stringify({ firstMs: priceOpenFirstMs, secondMs: priceOpenSecondMs }));
     await wait(1200);
     const bulkPriceState = await priceWin.webContents.executeJavaScript(
       `(() => {

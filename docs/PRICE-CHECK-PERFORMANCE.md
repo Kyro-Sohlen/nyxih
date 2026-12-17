@@ -196,3 +196,50 @@ top listings for a changed query, the fetch is skipped entirely.
 - If a filter tweak returns a mostly-new set of listing ids (for example a very
   different roll range), the entry cache cannot help; the check is still one
   search + one fetch.
+
+## Display latency follow-up (0.110.4)
+
+**Reported:** checking itself feels fast, but the popup display still feels
+slower than Awakened PoE Trade.
+
+Real logs from earlier runs showed the local work was fast: copy 90–200 ms,
+parse/stats/items 45–70 ms; the avoidable delay was in the popup's display
+pipeline:
+
+- `signalPriceReady()` held the hidden window for a fixed **150 ms** after a
+  `requestAnimationFrame` before telling main to show it.
+- A normal check drew the loading card twice before first paint.
+- Preview and result height fits were debounced by 80 ms.
+- The first hotkey created and booted the price window on the critical path.
+- Native ownership was requested only after paint, not in parallel with copy.
+- Every state broadcast redrew the compact card even when game/league were
+  unchanged.
+
+0.110.4 changes:
+
+- First paint is event-driven: main is signalled after the parsed preview (or
+  first result/manual card) is painted and fitted, with immediate fit. A 140 ms
+  fallback shows the loading card if parsing is slow.
+- One loading draw per check; result fit is immediate after a shown preview.
+- The hidden price window is pre-warmed 4 s after the startup data warm-up
+  (first paint of the Companion is untouched) and pre-owned.
+- Ownership runs before the copy step and is awaited together with first paint.
+- State broadcasts only redraw when game profile or league changed.
+- `hotkey-debug.log` records `price-timing` (`ensureMs`, `copyMs`,
+  `readyAfterBeginMs`, `ownershipMs`, `showMs`); source smoke prints
+  `SMOKE_PRICE_OPEN`.
+
+Controlled smoke measurement (mocked result, no copy or network; pre-warm is
+skipped in smoke so first open includes window creation):
+
+| Open | Before | After |
+| --- | --- | --- |
+| First open (includes window load) | 301 ms | 209–239 ms |
+| Reopen (window already loaded) | 164 ms | 56–57 ms |
+
+The real first check also saves the window boot through pre-warm. The copy step
+and GGG search/fetch remain unchanged; those are not display latency. Source
+smoke also verifies 85 captures, the full theme/Appearance flow, Search,
+Services, Price and the prior lens checks. Unit coverage adds two contracts in
+`test/price-latency.test.mjs` pinning event-driven readiness, one loading draw,
+immediate result fit, pre-warm and ownership-before-copy.
