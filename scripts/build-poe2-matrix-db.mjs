@@ -780,9 +780,35 @@ try {
     );
     gameModCount += 1;
   }
-  console.log(`game modifiers added: ${gameModCount}`);
+console.log(`game modifiers added: ${gameModCount}`);
 } catch {
   /* normalized game export is optional */
+}
+
+// 1.0.0c item-mod updates that the PoB snapshot cannot carry (changed unique
+// text, new league modifiers). Applied before the trade-stat backfill so the
+// new text maps to the current trade stat ids.
+{
+  const overrideFile = path.resolve('data/poe2/mod-overrides-1.0c.json');
+  if (fs.existsSync(overrideFile)) {
+    const overrides = readJson(overrideFile);
+    for (const update of overrides.updates || []) {
+      const row = db.prepare('SELECT id FROM modifiers WHERE game_id = ? AND key = ?').get('poe2', update.key);
+      if (!row) {
+        console.warn(`modifier override skipped (missing ${update.key})`);
+        continue;
+      }
+      db.prepare('DELETE FROM modifier_texts WHERE modifier_id = ?').run(row.id);
+      db.prepare('DELETE FROM modifier_trade_stats WHERE modifier_id = ?').run(row.id);
+      insertModifierText.run(row.id, update.text, normalizeStat(update.text), JSON.stringify(update.statOrder || []));
+    }
+    for (const addition of overrides.additions || []) {
+      insertMod('GameMods', addition.key, { ...addition, 1: addition.text }, addition.domain || 'explicit_suffix');
+    }
+    console.log(
+      `1.0.0c modifier overrides applied: ${(overrides.updates || []).length} updates, ${(overrides.additions || []).length} additions`
+    );
+  }
 }
 
 for (const [key, count] of poolCounts) {
@@ -794,7 +820,9 @@ function uniqueMods(definition) {
   const lines = String(definition || '').split(/\r?\n/);
   const out = [];
   let implicitRemaining = 0;
-  const skip = /^(?:Variant|Version|Selected Variant|Selected Alt Variant|Has Alt Variant|League|Source|Requires|Level|Str|Dex|Int|Sockets|Quality|Item Level|Limited to|Place into|Right click|Can be exchanged|Note|Radius|Only Soul Cores|Has no Attribute Requirements):?/i;
+  // `Requires: Level N` / `Requires Level N` are tooltip headers, but
+  // "Requires no charge to use" (Cradle of Blood) is a real unique modifier.
+  const skip = /^(?:Variant|Version|Selected Variant|Selected Alt Variant|Has Alt Variant|League|Source|Requires(?:\s+Level|\s*:)|Level|Str|Dex|Int|Sockets|Quality|Item Level|Limited to|Place into|Right click|Can be exchanged|Note|Radius|Only Soul Cores|Has no Attribute Requirements):?/i;
   for (let index = 2; index < lines.length; index += 1) {
     const raw = lines[index];
     const variantTag = /\{variant:([^}]+)\}/i.exec(raw);
@@ -852,7 +880,11 @@ function ensureUniqueBase(baseName, file) {
     tincture: 'Tincture', talisman: 'Talisman', quiver: 'Quiver',
     soulcore: 'SoulCore', incursionlimb: 'Transcendent Limb', traptool: 'TrapTool'
   };
-  const className = classByFile[stem] || 'Other';
+  // Legacy pre-1.0 bases referenced by tracked definitions but absent from the
+  // current client (e.g. Thunderstep's old Steeltoe Boots) still need a real
+  // class so they do not leak an "Other" class into the matrix.
+  const legacyClassByBase = { 'Steeltoe Boots': 'Boots' };
+  const className = classByFile[stem] || legacyClassByBase[baseName] || 'Other';
   return insertBaseRow(
     baseName,
     {

@@ -1,5 +1,22 @@
 # Area classification audit — PoE1/PoE2 area guide vs map timer
 
+> **2026-12-17 1.0.0c update.** The PoE2 area index was rebuilt from the
+> installed 1.0.0c client (`world_areas.json`, build 27434897):
+> `data/area-index/poe2.json` still has **557 classified areas** (199 map, 111
+> hideout, 167 campaign, 63 endgame, 6 town, 11 ignored) and 558 raw world
+> areas, but **18 map area names changed** — including the 10 newly enabled
+> maps (Cabaret, Cloister, Colony, Domicile, Ghetto, Mausoleum, Mezzanine,
+> Plaza, Septic, Wharf) and renamed areas (Kingdom's Edge→Deserted, Divine
+> Heights→Lofty Summit, Precipice→Forge, Trail→Creek, Urban Park→Riverhold,
+> Marooned→Sandspit, Suburb→Necropolis, Overlook→Vaal City,
+> Academy→Epitaph). Estate, Farmlands and Prison hideouts are enabled; their
+> area IDs were already classified as hideouts. PoB `WorldAreas.json` display
+> names are stale (e.g. MapCabaret = "Seepage (Map)"), so the builder now uses
+> it only for `isMap`/`isHideout` flags while names/tags come from the 1.0.0c
+> client. `src/main/game/map-zone.js` adds the 10 new map names plus Necropolis
+> and Vaal City to the map-name fallback. See
+> [POE2-1.0.0c-RESEARCH.md](POE2-1.0.0c-RESEARCH.md).
+
 Read-only audit of local data for the proposed rule: campaign/area-guide zones + hideouts => guide, everything else => map timer.
 No application code or data was changed. Figures are from the local files and the two local `Client.txt` logs at audit time (the PoE2 log is live).
 Repro scripts/outputs: `.tools/research/area/` (`log-analysis.json`, `log-sequences.json`, `poe1-audit.json`, `poe2-audit.json`).

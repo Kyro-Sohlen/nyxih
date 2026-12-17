@@ -16,7 +16,10 @@ import path from 'node:path';
 
 const ROOT = process.cwd();
 const poe1File = process.env.POE1_WORLD_AREAS || '.tools/poe1-data-current/world_areas.json';
-const poe2File = process.env.POE2_WORLD_AREAS || '.tools/poe2-data-27312575/world_areas.json';
+// 1.0.0c client export (Steam build 27434897). 1.0.0c renames/enables the new
+// endgame maps and updates other map area names; PoB WorldAreas is still used
+// only for isMap/isHideout flags because its display names lag the client.
+const poe2File = process.env.POE2_WORLD_AREAS || '.tools/poe2-data-27434897-areas/world_areas.json';
 const poe2PobFile = process.env.POE2_POB_WORLD_AREAS || '.tools/poe2-pob-1.0/WorldAreas.json';
 const OUT_DIR = path.join(ROOT, 'data', 'area-index');
 

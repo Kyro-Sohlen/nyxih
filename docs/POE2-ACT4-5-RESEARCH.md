@@ -1,5 +1,10 @@
 # PoE2 1.0 Acts 4–5 (and 6) — fresh research for Nyxih
 
+> **Superseded for 1.0.0c by [POE2-1.0.0c-RESEARCH.md](POE2-1.0.0c-RESEARCH.md).**
+> Lumerius/Cannon-Fire, The Beast, Runeforging status, 10 new maps and 3
+> hideouts are updated there. This file remains the 2026-12-14 Acts 4–5 record;
+> the "Hotfix 4" wording below refers to 1.0.0 Hotfix 4 (not 1.0.0b).
+
 **Access date:** 2026-12-14. **Version:** Path of Exile 2 1.0.0/1.0.0b (Conquerors of Wraeclast, released 2026-12-11; 1.0.0b posted 2026-12-14 21:35 CET). **Scope:** verified Acts 4–5 zone order, waypoints, levels, objectives and permanent rewards; Act 6 checked because the JSON also has reward/location errors there. No live game/trade API calls; web sources plus the local 1.0 client tables; no application or data files edited.
 
 **Confidence:** `[V]` = verified from the 1.0 client tables and/or a current primary source (official notes/hotfixes, wiki, PoE2DB); `[C]` = community/editorial recommendation, single-source claim, or launch-bug report. Conflicts are called out. Source tags: `W` wiki, `DB` PoE2DB, `C` client tables build 27312575, `OL` OutputLag, `P` official patch notes, `H` hotfixes, `MR` Maxroll, `MO` Mobalytics, `PV` PoE Vault, `G8` Game8, `R` forum reports, `CC` ConquestCapped, `YT` official trailer. Full URLs and dates in §6.

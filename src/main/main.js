@@ -4576,6 +4576,26 @@ async function start() {
 async function runSmoke() {
   const shots = [];
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const captureGuideTips = async (name, expandLabel = '') => {
+    const state = await companionWindow.webContents.executeJavaScript(`((label) => {
+      const card = document.querySelector('#view-mini .guide-tips-card');
+      if (!card) return { ok: false, text: '' };
+      const groups = [...card.querySelectorAll('details.guide-tip-group')];
+      const target = label
+        ? groups.find((group) => group.querySelector('summary')?.textContent.trim() === label)
+        : null;
+      if (target) {
+        target.open = true;
+        target.scrollIntoView({ block: 'start' });
+      } else {
+        card.scrollIntoView({ block: 'start' });
+      }
+      return { ok: true, text: card.innerText, fullText: card.textContent };
+    })(${JSON.stringify(expandLabel)})`);
+    await wait(400);
+    if (state.ok) await capture(companionWindow, name);
+    return state;
+  };
   // Running the startup check must never leave the user locked to a different
   // game profile than the one they had. The profile switches below are part of
   // the check (PoE2 then PoE1), so remember the real profile + trade choice and
@@ -4630,6 +4650,9 @@ async function runSmoke() {
   let priceListings = false;
   let rateBudgetOk = false;
   let homeReady = false;
+  let guideTipsPoe2Ok = false;
+  let guideTipsPoe1Ok = false;
+  let guideTipsDetails = null;
   let companionLayoutOk = false;
   let guideToggleWorks = false;
   let guideHotkeyOk = false;
@@ -5565,10 +5588,46 @@ let priceTrapOk = false;
     await companionWindow.webContents.executeJavaScript('window.nyxih.inspectLog()');
     await wait(900);
     await capture(companionWindow, 'poe2');
+    const poe2Tips = await captureGuideTips('guide-tips-poe2', 'Endgame, maps & Conquerors (1.0.0c)');
+    guideTipsDetails = {
+      poe2: { ok: poe2Tips.ok, text: poe2Tips.text.slice(0, 600), fullTextLength: (poe2Tips.fullText || '').length },
+      poe1: null
+    };
+    guideTipsPoe2Ok =
+      poe2Tips.ok &&
+      /1\.0\.0c campaign reminders/.test(poe2Tips.fullText) &&
+      /Endgame, maps & Conquerors \(1\.0\.0c\)/.test(poe2Tips.fullText) &&
+      /Cabaret, Cloister, Colony, Domicile, Ghetto, Mausoleum, Mezzanine, Plaza, Septic and Wharf/.test(poe2Tips.fullText) &&
+      /Runeforging outcomes for reworked and new uniques/.test(poe2Tips.fullText);
     await click(companionWindow, '[data-view="settings"]');
     await wait(250);
     await click(companionWindow, '[data-game="poe1"]');
     await wait(600);
+    await click(companionWindow, '[data-view="mini"]');
+    await wait(300);
+    await companionWindow.webContents.executeJavaScript('window.nyxih.inspectLog()');
+    await wait(900);
+    let poe1Tips = await captureGuideTips('guide-tips-poe1');
+    if (!poe1Tips.ok) {
+      await click(companionWindow, '#companion-guide-toggle');
+      await wait(350);
+      poe1Tips = await captureGuideTips('guide-tips-poe1');
+    }
+    if (guideTipsDetails) {
+      guideTipsDetails.poe1 = {
+        ok: poe1Tips.ok,
+        text: poe1Tips.text.slice(0, 600),
+        fullTextLength: (poe1Tips.fullText || '').length
+      };
+    }
+    guideTipsPoe1Ok =
+      poe1Tips.ok &&
+      /3\.30\.0f-era reminders/.test(poe1Tips.fullText) &&
+      /Bandits & passive points/.test(poe1Tips.fullText) &&
+      /Weapons, flasks & links/.test(poe1Tips.fullText) &&
+      /Crafting, vendors & loot/.test(poe1Tips.fullText) &&
+      /Act rewards to grab/.test(poe1Tips.fullText) &&
+      /Safe XP rule: full XP while the area is within floor\(3 \+ character level \/ 16\) levels/.test(poe1Tips.fullText);
 
     // Price popup: same code path as the hotkey, mock response in smoke mode.
     await openPriceCheck();
@@ -9224,6 +9283,9 @@ let priceTrapOk = false;
       panelOwnershipModelOk,
       panelStaysInactive,
       homeReady,
+      guideTipsPoe2Ok,
+      guideTipsPoe1Ok,
+      guideTipsDetails,
       companionLayoutOk,
       guideToggleWorks,
       guideHotkeyOk,
@@ -9328,6 +9390,8 @@ let priceTrapOk = false;
     if (!panelReopened) throw new Error('panel did not reopen after Hide overlay');
     if (!panelOwnershipModelOk) throw new Error('native panel is still globally topmost');
     if (!homeReady) throw new Error('companion home did not render');
+    if (!guideTipsPoe2Ok) throw new Error('PoE2 1.0.0c leveling tips card (maps/hideouts/Runeforging) did not render or capture');
+    if (!guideTipsPoe1Ok) throw new Error('PoE1 3.30.0f leveling tips card (7 groups) did not render or capture');
     if (!companionLayoutOk) throw new Error('Companion layout is missing the merged rail/guide bar');
     if (!guideToggleWorks) throw new Error('Companion campaign guide did not expand');
     if (!guideHotkeyOk) throw new Error('Helper/guide hotkey did not toggle the Helper and Companion switch');

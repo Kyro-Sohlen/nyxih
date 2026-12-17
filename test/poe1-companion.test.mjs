@@ -131,6 +131,44 @@ test('PoE2 endgame maps work even when they collide with campaign area names', (
     ),
     false
   );
+  // 1.0.0c map names must trigger the map timer even at a low tracked level;
+  // the three new hideouts must never do so.
+  for (const name of [
+    'Cabaret',
+    'Cloister',
+    'Colony',
+    'Domicile',
+    'Ghetto',
+    'Mausoleum',
+    'Mezzanine',
+    'Plaza',
+    'Septic',
+    'Wharf',
+    'Necropolis',
+    'Vaal City',
+    'Deserted',
+    'Lofty Summit',
+    'Forge',
+    'Creek',
+    'Riverhold',
+    'Sandspit'
+  ]) {
+    assert.equal(
+      isMapZone({ game: 'poe2', zone: { name, known: false }, character: { level: 50 } }, 'poe2'),
+      true,
+      name
+    );
+  }
+  for (const name of ['Estate Hideout', 'Farmlands Hideout', 'Prison Hideout']) {
+    assert.equal(
+      isMapZone(
+        { game: 'poe2', zone: { name, known: false }, character: { level: 80 }, endgameSeen: true },
+        'poe2'
+      ),
+      false,
+      name
+    );
+  }
 });
 
 test('campaign stores are separated per game and migrate the shared legacy store', () => {

@@ -49,6 +49,27 @@ test('area IDs classify maps, hideouts, towns and campaign collisions', () => {
   assert.equal(classifyAreaId('poe2', 'G_Endgame_Town')?.class, 'campaign');
   assert.equal(classifyAreaId('poe2', 'MapLeaguePortal')?.class, 'endgame');
   assert.equal(classifyAreaId('poe2', 'MapAlpineRidge')?.class, 'map');
+  // 1.0.0c: 10 newly enabled maps, renamed map areas and the 3 new hideouts.
+  for (const [id, name] of [
+    ['MapCabaret', 'Cabaret'],
+    ['MapCloister', 'Cloister'],
+    ['MapBirdColony', 'Colony'],
+    ['MapDomicile', 'Domicile'],
+    ['MapGhetto', 'Ghetto'],
+    ['MapMausoleum', 'Mausoleum'],
+    ['MapMezzanine', 'Mezzanine'],
+    ['MapPlaza', 'Plaza'],
+    ['MapSeptic', 'Septic'],
+    ['MapWharf', 'Wharf']
+  ]) {
+    assert.equal(classifyAreaId('poe2', id)?.name, name);
+    assert.equal(classifyAreaId('poe2', id)?.class, 'map');
+  }
+  assert.equal(classifyAreaId('poe2', 'MapKingdomsEdge')?.name, 'Deserted');
+  assert.equal(classifyAreaId('poe2', 'MapAcademy')?.name, 'Epitaph');
+  assert.equal(classifyAreaId('poe2', 'HideoutEstate')?.class, 'hideout');
+  assert.equal(classifyAreaId('poe2', 'HideoutFarmlands')?.class, 'hideout');
+  assert.equal(classifyAreaId('poe2', 'HideoutPrison')?.class, 'hideout');
 });
 
 test('PoE2 tracker resolves map/campaign collisions by area ID and reports helper info', () => {

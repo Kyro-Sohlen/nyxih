@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
   "game": "poe2",
-  "dataVersion": "1.0-guide-nyxih-5",
+  "dataVersion": "1.0-guide-nyxih-6",
   "league": null,
   "verified": true,
-  "updated": "2026-12-16",
-  "notes": "Acts 1-3 area guidance follows PoE Overlay II 1.76.0 campaign data, cross-checked against the PoE2 1.0 client. Acts 4-6 were updated from the verified 1.0 research in docs/POE2-ACT4-5-RESEARCH.md (client build 27312575, wiki, PoE2DB, OutputLag, official hotfixes): Act 4 Matiki/weapon-piece gating and optional-island rewards, full Act 5 zone guidance with optional branches, and Act 6 The Beast/Nexus plus The Ziggurat Refuge epilogue and first Waystone. 1.0.0b (2026-12-14) fixed Act 5 supporting fire, Fallen Estates party progression and Paulius respawn plus the Act 6 phase-1 knockback; it added no areas, waypoints or route changes. 2026-12-16 follow-up (docs/GUIDE-RESEARCH-2026-12-16.md): all 12 Weapon Set point sources are labelled (24 total, including Act 2 Kabala and Tradition's Toll); Sacrificial Heart drop/dagger and Venom Crypts choice values corrected; Act 1 Finn reward (Vagrant's Brew and charm) and Act 3 Ignagduk charm choice added; Lumerius notes carry 1.0.0b Hotfixes 1-3 and GGG's 2026-12-16 post (more Act 5 boss changes including clearer Cannon-Fire telegraphs; no area/waypoint changes). Informational guidance, not completion tracking.",
+  "updated": "2026-12-17",
+  "notes": "Acts 1-3 area guidance follows PoE Overlay II 1.76.0 campaign data, cross-checked against the PoE2 1.0 client. Acts 4-6 were updated from the verified 1.0 research in docs/POE2-ACT4-5-RESEARCH.md (client build 27312575, wiki, PoE2DB, OutputLag, official hotfixes): Act 4 Matiki/weapon-piece gating and optional-island rewards, full Act 5 zone guidance with optional branches, and Act 6 The Beast/Nexus plus The Ziggurat Refuge epilogue and first Waystone. 1.0.0b (2026-12-14) fixed Act 5 supporting fire, Fallen Estates party progression and Paulius respawn plus the Act 6 phase-1 knockback; it added no areas, waypoints or route changes. 2026-12-16 follow-up (docs/GUIDE-RESEARCH-2026-12-16.md): all 12 Weapon Set point sources are labelled (24 total, including Act 2 Kabala and Tradition's Toll); Sacrificial Heart drop/dagger and Venom Crypts choice values corrected; Act 1 Finn reward (Vagrant's Brew and charm) and Act 3 Ignagduk charm choice added; Lumerius notes carried the 2026-12-16 Cannon-Fire telegraph announcement. 1.0.0c (2026-12-17) and its two Dec 17 hotfixes changed no campaign area, waypoint, route or reward: Lumerius phase-2 triple-pulse-slam tracking was reduced and recent hotfixes cut Cannon Fire/Beam Barrage tracking and phase-2 damage; The Beast's phases 2-3 were made more challenging with desync/no-cooldown/telegraph fixes. 10 new endgame maps and 3 hideouts were enabled, with Conquerors gold/troop/supply changes. Informational guidance, not completion tracking.",
   "provenance": {
     "source": "PoE Overlay II 1.76.0 campaign guide (app.asar) + GGG PoE2 1.0 world_areas.json",
     "guideSource": "PoE Overlay II 1.76.0 master guide, extracted 2026-12-13",
@@ -14,14 +14,17 @@
     "verifiedIn1_0": true,
     "acts5And6": "Act 5: all 18 zones guided (town first by convention; arrival via Oriath Harbour), optional branches The Grand Arena, Blighted Crypt and Den of Pleasure. Act 6: all 8 campaign zones plus The Ziggurat Refuge epilogue; The Beast is in Nexus of Nightmare and the first Waystone is from Doryani in The Ziggurat Refuge.",
     "wording": "Rewritten and condensed for Nyxih; not a verbatim copy of the source guide.",
-    "tips": "Leveling tips updated from docs/POE2-ACT4-5-RESEARCH.md §5, 1.0.0b and docs/GUIDE-RESEARCH-2026-12-16.md: Act 5 is −40% throughout (no late −50% step), Act 6 −50%, endgame −60%; Matiki in Volcanic Warrens, Den of Pleasure branch, Grand Arena/Den books, Gemcrust Skull, Slums no waypoint, first Waystone from Doryani in The Ziggurat Refuge; 2026-12-16: 24 Weapon Set point ledger (Act 2 sources added), Embrace the Night Honour fix, Lumerius Cannon-Fire note, permanent-choice stats and corrected Venom Crypts values.",
+    "tips": "Leveling tips updated from docs/POE2-ACT4-5-RESEARCH.md §5, 1.0.0b and docs/GUIDE-RESEARCH-2026-12-16.md: Act 5 is −40% throughout (no late −50% step), Act 6 −50%, endgame −60%; Matiki in Volcanic Warrens, Den of Pleasure branch, Grand Arena/Den books, Gemcrust Skull, Slums no waypoint, first Waystone from Doryani in The Ziggurat Refuge; 2026-12-16: 24 Weapon Set point ledger (Act 2 sources added), Embrace the Night Honour fix, Lumerius Cannon-Fire note, permanent-choice stats and corrected Venom Crypts values. 2026-12-17: 1.0.0c maps/hideouts, Conquerors and item/boss notes added; Runeforging bullet corrected to what is live; PoE1 card updated to 3.30.0f and expanded with weapons/flasks/links, more recipes and act rewards.",
     "acts5And6Sources": "docs/POE2-ACT4-5-RESEARCH.md; PoE2DB quest pages (The Search, The Siege of Oriath, Restoring the Supply, Dear Veronica, Pleasure and Pain, The Blighted, Dark Mists, Tribal Medicine, The Runeseeker, Plunder's Point, The Edge of Oblivion, Nexus of Nightmare); wiki Act 4/5/6 + Gemcrust Skull + The Hideaway; OutputLag 1.0 guides; official 1.0.0b post.",
     "acts4To6Research": "docs/POE2-ACT4-5-RESEARCH.md (verified 2026-12-14): 1.0 zone order, waypoints, levels, objectives and permanent rewards for Acts 4-6; 1.0 client build 27312575 + wiki/PoE2DB/OutputLag/official notes.",
     "patch1_0_0b": "1.0.0b (posted 2026-12-14 21:35 CET): Act 5 final-boss supporting fire, Fallen Estates party progression, Paulius respawn, Act 6 final-boss phase-1 knockback; no area, waypoint or route changes.",
     "patch1_0_0bHotfixes": "1.0.0b Hotfixes 1-3 (2026-12-14/15): Conquerors battle reattempt by respawning, The Mutable Star armour, Eviscerate/Conduit crashes; WS III passives, enemy Vampiric troops, Trialmaster/Arbiter fixes; Burning Monolith completion. No campaign area, waypoint or reward changes.",
-    "postLaunch2026_12_16": "GGG 'Path of Exile 2 Full Release - What We Are Working On' (https://pathofexile2.com/news/11223, posted 2026-12-16 ~05:45 CET): planned over coming days - Conquerors gold/troops/Hunting Grounds, 5 uniques re-enabled (Thunderstep, Zalatl's Ire, Gatecrasher, Graveturn Bell, Grasp of Undeath), Silver Wolves Heirloom pulled, 10 endgame maps + 3 hideouts, Shadow trap/poison and Cyclone buffs, crossbow mana costs, more Act 5 boss changes including clearer Cannon-Fire telegraphs, Runeforging outcomes for reworked/new uniques. Guide-relevant live changes so far: Act 5 Lumerius supporting-fire retarget (1.0.0b), Hotfix 4 phase-2 damage; no area, waypoint or campaign-reward changes.",
+    "postLaunch2026_12_16": "GGG 'Path of Exile 2 Full Release - What We Are Working On' (https://pathofexile2.com/news/11223, posted 2026-12-16 ~05:45 CET): planned over coming days - Conquerors gold/troops/Hunting Grounds, 5 uniques re-enabled (Thunderstep, Zalatl's Ire, Gatecrasher, Graveturn Bell, Grasp of Undeath), Silver Wolves Heirloom pulled, 10 endgame maps + 3 hideouts, Shadow trap/poison and Cyclone buffs, crossbow mana costs, more Act 5 boss changes including clearer Cannon-Fire telegraphs, Runeforging outcomes for reworked/new uniques. Guide-relevant live changes so far: Act 5 Lumerius supporting-fire retarget (1.0.0b), Hotfix 4 phase-2 damage; no area, waypoint or campaign-reward changes. Status 2026-12-17: 10 maps, 3 hideouts, Conquerors gold/cache/Veteran/Elite/supplies/Verisium Alloys/Blood Marked, Thunderstep's drop fix and the Atsak's Sight/Igniferis changes shipped by 1.0.0c; Enriched Crimson/Bloodstone Amulets, Bat Idol, Scattered Fragments, Toxic Residue and Runeforging outcomes are NOT in the 1.0.0c client export or notes.",
     "guideResearch2026_12_16": "docs/GUIDE-RESEARCH-2026-12-16.md: 1.0 client tables (Quest, QuestRewardType, QuestFlags, BaseItemTypes, WorldAreas, ResistancePenaltyPerAreaLevel, MonsterVarieties) + wiki (Book of Specialisation, Weapon set, Ancient Vows, Ominous Altars, The Slithering Dead/Venom Draught, Sacrificial Heart, Embrace the Night, Lumerius) + OutputLag/Maxroll/Game8/RaidDex; post-1.0.0b changes checked.",
-    "subAreas": "Shoreline Hideout (Act 4 claimable hideout, no waypoint) and Deserted Post (Plunder's Point) are sub-areas, not campaign zones; Shoreline Hideout is recorded as an unlock in the Singing Caverns guide."
+    "subAreas": "Shoreline Hideout (Act 4 claimable hideout, no waypoint) and Deserted Post (Plunder's Point) are sub-areas, not campaign zones; Shoreline Hideout is recorded as an unlock in the Singing Caverns guide.",
+    "patch1_0_0c": "1.0.0c (2026-12-17; wiki patchdate 2026-12-16, client build 27434897): no campaign area, waypoint, route or reward changes. Lumerius phase-2 triple-pulse slam tracking reduced; recent hotfixes adjusted Cannon Fire/Beam Barrage targeting and cut phase-2 damage. Act 6 final boss phases 2-3 rebalanced more challenging; phase-3 invisible-damage desync and a no-cooldown skill fixed; telegraphing improved. 10 endgame maps (Cabaret, Cloister, Colony, Domicile, Ghetto, Mausoleum, Mezzanine, Plaza, Septic, Wharf) and 3 hideouts (Estate, Farmlands, Prison) enabled; rest of new Act 5/6 monsters in Endgame Maps. Conquerors gold/troop/supply/Verisium Alloy changes; Sanguar Resin/Thread/Oil renames; Blood Marked 30%; Atsak's Sight, Igniferis, Warmth/Perfect Draw/Explosive Shots quality and Thunderstep changes. Notes do NOT list Runeforging outcomes; 1.0.0c export adds no new unique/base/Runeforged names (one new unique mod UniqueColdDamageOnWeapon1 + two stats).",
+    "guideResearch2026_12_17": "docs/POE2-1.0.0c-RESEARCH.md + .smoke/local-preview/01088/guide-proposal.md + sources.md: 1.0.0c notes + Hotfix/Hotfix 2, PoE2 1.0.0c client export diff, DB checks, PoE1 3.30.0f re-check.",
+    "patch1_0_0cHotfixes": "1.0.0c Hotfix (2026-12-17): fixed an instance crash introduced in 1.0.0c. 1.0.0c Hotfix 2 (2026-12-17): fixed Melting Maelstrom self-damage being blockable, The Vermin Lord being damageable earlier than intended, instance crashes, and an endgame-map crash after league migration. No campaign/area/reward changes."
   },
   "acts": [
     {
@@ -1194,7 +1197,7 @@
           "objectives": [],
           "guide": [
             {
-          "title": "Act 4 — −30% all res; outer islands start at 46 and scale +1 per other island cleared (max +5)",
+              "title": "Act 4 — −30% all res; outer islands start at 46 and scale +1 per other island cleared (max +5)",
               "direction": "Islands are free-order. End-of-route levels: Eye/Halls/Trial 51/52/51, Arastas/Excavation 52, Ngakanu/Heart 53."
             },
             {
@@ -1509,7 +1512,7 @@
           "guide": [
             {
               "title": "Defeat The Prisoner",
-          "rewardText": "Amber, Jade or Lapis Amulet · Level 12 Uncut Skill Gem"
+              "rewardText": "Amber, Jade or Lapis Amulet · Level 12 Uncut Skill Gem"
             },
             {
               "title": "Collect the weapon piece for The Search"
@@ -1691,7 +1694,7 @@
               "direction": "Cedrus (martial weapons), Elwynian (caster weapons, foci, flasks, charms, jewellery; disenchant), Hooded One (identify, gold respec, gem reshape, gamble), Salvage Bench, Forgemaster's Bench and Well."
             },
             {
-          "title": "Turn in the Mysterious Vial to Elwynian",
+              "title": "Turn in the Mysterious Vial to Elwynian",
               "direction": "Requires destroying the Roach Nests at the Cisterns Waterwheel (Restoring the Supply).",
               "rewardText": "+5% maximum Life"
             },
@@ -1719,7 +1722,8 @@
             },
             {
               "title": "Free Cedrus, talk to the Hooded One and Cedrus, then defeat Odyg",
-              "direction": "Optional: Admiral Korvan → Seafarer's Key → The Fair Marylene chest."
+              "direction": "Optional: Admiral Korvan → Seafarer's Key → The Fair Marylene chest.",
+              "bossTip": "Odyg: the initial outward flame wave now deals damage again (1.0.0c fix) — don't stand in it."
             },
             {
               "title": "Head into The Hideaway"
@@ -1746,11 +1750,12 @@
           "guide": [
             {
               "title": "Destroy the Roach Nests at the Waterwheel (Restoring the Supply)",
-          "direction": "Take the Mysterious Vial to Elwynian in The Hideaway for the reward.",
+              "direction": "Take the Mysterious Vial to Elwynian in The Hideaway for the reward.",
               "rewardText": "+5% maximum Life (turn in to Elwynian)"
             },
             {
-              "title": "Defeat The Vermin Lord"
+              "title": "Defeat The Vermin Lord",
+              "bossTip": "The Vermin Lord: 1.0.0c shrank his corpse so it can't trap you in the Cisterns; 1.0.0c Hotfix 2 fixed him taking damage earlier than intended."
             },
             {
               "title": "Exit to the Plaza of Patrons"
@@ -1991,8 +1996,8 @@
           "guide": [
             {
               "title": "Talk to the Hooded One, then defeat Lumerius, the Saviour",
-              "direction": "The finale runs Tiberius → Augustus → Lumerius and ends Act 5. Use the Mysterious Vial, both Books of Specialisation and the Gemcrust Skull before the fight.",
-              "bossTip": "Lumerius: two phases with heavy lightning/fire; Fire also drives the Scorching Blast burn, and physical slams cannot be blocked. Do not stand behind his shoulder. Three-ring slam — stay close for two, step out before the third. Save flasks for phase 2. 1.0.0b fixed supporting-fire targeting; Hotfix 4 cut phase-2 damage. GGG said on 2026-12-16 that more Act 5 boss changes are rolling out, including a clearer Cannon-Fire telegraph. He has −20% chaos resistance (1.0 client)."
+              "direction": "The finale runs Tiberius → Augustus → Lumerius and ends Act 5. Use the Mysterious Vial, any Books of Specialisation and the Gemcrust Skull before the fight.",
+              "bossTip": "Lumerius: two phases with heavy lightning/fire; Fire also drives the Scorching Blast burn, and several slams can't be blocked. Do not stand behind his shoulder. Three-ring slam — stay close for two, step out before the third. Save flasks for phase 2. 1.0.0b fixed supporting-fire targeting; 1.0.0c reduced the phase-2 triple-pulse slam's tracking, and recent hotfixes cut Cannon Fire/Beam Barrage tracking and phase-2 damage. He has −20% chaos resistance (1.0 client)."
             }
           ]
         }
@@ -2085,9 +2090,9 @@
           "objectives": [],
           "guide": [
             {
-          "title": "Defeat The Beast",
+              "title": "Defeat The Beast",
               "rewardText": "Book of Specialisation (2 Weapon Set points)",
-              "bossTip": "Three forms: leave the Retreat Beam line and Orbit Pulse rectangle, dodge elemental beams in phase 2, and roll through Orbital Pounce in phase 3. Open strongboxes first; 1.0.0b fixed the phase-1 knockback."
+              "bossTip": "Three forms: leave the Retreat Beam line and Orbit Pulse rectangle, dodge elemental beams in phase 2, and roll through Orbital Pounce in phase 3. Open strongboxes first; 1.0.0b fixed the phase-1 knockback. 1.0.0c made phases 2–3 more challenging but fixed the phase-3 'invisible damage' desync and a main skill with no cooldown, and improved telegraphing — treat phases 2–3 as the real test."
             },
             {
               "title": "Talk to Doryani, then head to The Ziggurat Refuge"

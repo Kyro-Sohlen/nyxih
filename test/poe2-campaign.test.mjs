@@ -73,8 +73,8 @@ test('1.0 area-name corrections are present', () => {
 });
 
 test('PoE2 campaign metadata records the verified Act 4-6 research and 1.0.0b', () => {
-  assert.equal(campaign.dataVersion, '1.0-guide-nyxih-5');
-  assert.equal(campaign.updated, '2026-12-16');
+  assert.equal(campaign.dataVersion, '1.0-guide-nyxih-6');
+  assert.equal(campaign.updated, '2026-12-17');
   assert.match(campaign.notes, /POE2-ACT4-5-RESEARCH\.md/);
   assert.match(campaign.notes, /1\.0\.0b/);
   assert.match(campaign.notes, /GUIDE-RESEARCH-2026-12-16\.md/);
@@ -86,6 +86,13 @@ test('PoE2 campaign metadata records the verified Act 4-6 research and 1.0.0b', 
   assert.match(campaign.provenance.postLaunch2026_12_16, /Cannon-Fire/);
   assert.match(campaign.provenance.postLaunch2026_12_16, /no area, waypoint or campaign-reward changes/i);
   assert.match(campaign.provenance.guideResearch2026_12_16, /GUIDE-RESEARCH-2026-12-16\.md/);
+  assert.match(campaign.notes, /1\.0\.0c/);
+  assert.match(campaign.provenance.patch1_0_0c, /10 endgame maps/);
+  assert.match(campaign.provenance.patch1_0_0c, /Notes do NOT list Runeforging outcomes/);
+  assert.match(campaign.provenance.patch1_0_0cHotfixes, /Melting Maelstrom self-damage/);
+  assert.match(campaign.provenance.patch1_0_0cHotfixes, /Vermin Lord/);
+  assert.match(campaign.provenance.postLaunch2026_12_16, /Status 2026-12-17/);
+  assert.match(campaign.provenance.guideResearch2026_12_17, /POE2-1\.0\.0c-RESEARCH\.md/);
 });
 
 test('Act 4 gating, rewards and optional islands follow the verified 1.0 route', () => {
@@ -259,8 +266,9 @@ test('Act 5 has a complete guide, correct branch order and verified rewards', ()
   assert.match(square.guide.find((step) => /Lumerius/.test(step.title)).bossTip, /supporting-fire/);
   const lumeriusTip = square.guide.find((step) => /Lumerius/.test(step.title)).bossTip;
   assert.match(lumeriusTip, /Scorching Blast burn/);
-  assert.match(lumeriusTip, /Cannon-Fire telegraph/);
-  assert.match(lumeriusTip, /2026-12-16/);
+  assert.match(lumeriusTip, /1\.0\.0c reduced the phase-2 triple-pulse slam's tracking/);
+  assert.match(lumeriusTip, /recent hotfixes cut Cannon Fire\/Beam Barrage tracking and phase-2 damage/);
+  assert.match(square.guide[0].direction, /any Books of Specialisation/);
   assert.match(lumeriusTip, /−20% chaos resistance/);
 
   assert.match(guideText(zone('act5', 'Fallen Estates')), /1\.0\.0b/);
@@ -300,6 +308,8 @@ test('Act 6 puts The Beast in the Nexus and the first Waystone in The Ziggurat R
   assert.match(beast.rewardText, /Book of Specialisation \(2 Weapon Set points\)/);
   assert.match(beast.bossTip, /Three forms/);
   assert.match(guideText(nexus), /1\.0\.0b/);
+  assert.match(beast.bossTip, /1\.0\.0c made phases 2–3 more challenging/);
+  assert.match(beast.bossTip, /'invisible damage' desync/);
   assert.match(guideText(nexus), /Ziggurat Refuge/);
 
   const ziggurat = zone('act6', 'The Ziggurat Refuge');

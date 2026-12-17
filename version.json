@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.108.7",
-  "dataVersion": "1.0-guide-nyxih-5",
+  "latestAppVersion": "0.108.8",
+  "dataVersion": "1.0-guide-nyxih-6",
   "released": "2026-12-17",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.108.7 — fixes the over-eager GGG budget warning (it now shows only when the search budget is genuinely full or paused; background exchange/fetch lookups no longer trigger it), stops auto-pinning the exact base for traps and other class-wide granted skills (Basket Trap now searches all trap bases by default; Exact base only remains opt-in), and makes item icons follow GGG's image path so renamed/reworked art such as the Sanguar currencies refreshes automatically.",
+  "notes": "Nyxih 0.108.8 — 1.0.0c guide and data update: adds the 10 new endgame maps (Cabaret, Cloister, Colony, Domicile, Ghetto, Mausoleum, Mezzanine, Plaza, Septic, Wharf), Estate/Farmlands/Prison hideouts, accurate Runeforging status, 1.0.0c Conquerors and item/boss changes, and new unique item layouts (Atsak's Sight, Igniferis, Thunderstep, the newly covered uniques and more); the PoE 1 leveling tips are expanded to match PoE 2 with verified 3.30.0f advice.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.108.7-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.108.7-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.108.8-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.108.8-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

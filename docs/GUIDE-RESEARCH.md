@@ -52,9 +52,9 @@ Sources:
 
 ### Highest-value PoE2 tips we integrated
 
-- **Resistance penalties are per area:** Act 1 0%, Act 2 −10%, Act 3 −20%, Act 4 −30%, Act 5 −40% throughout, Act 6 −50%, endgame −60%. Check the in-zone character sheet; at 50% you take twice the damage of 75%.
+- **Resistance penalties are per act/progression:** Act 1 0%, Act 2 −10%, Act 3 −20%, Act 4 −30%, Act 5 −40% throughout, Act 6 −50%, endgame −60%. Check the in-zone character sheet; at 50% you take twice the damage of 75%.
 - **Gem level gates:** 5@14, 7@22, 9@31, 11@41, 12@46, 13@52, 14@58, 15@64.
-- **Weapons/flasks/charms:** upgrade weapon bases around levels 5, 10–11, 16, 33, 46 and again in Act 5; flasks at 4/10/16/23/30/40/50/60; never swap flasks mid-fight (new flask is empty); charms auto-trigger and refill at checkpoints, up to 6 slots in 1.0.
+- **Weapons/flasks/charms:** weapon bases step up around 5, 11, 16, 22, 27, 33, 38–40, 45 and 48–55 (upgrade around 5/11/16/33/45 and again in Act 5); flasks at 4/10/16/23/30/40/50/60; unequipping a flask clears its charges, so never swap mid-fight; charms auto-trigger and refill at checkpoints, up to 6 slots in 1.0.
 - **Spirit:** three skulls give +30/+30/+40 at Freythorn (A1), Azak Bog (A3), Blighted Crypt (A5), each with an Uncut Spirit Gem (Blighted Crypt's is level 14); sceptres have 100 base Spirit.
 - **Trials:** 1–2 points from Sekhemas floor 1 with Balbala's Barya (A2); 3–4 from Act 3 four-round Trial of Chaos or a 2-floor Barya; 5–6 from 3-floor/10-round; 7–8 endgame. Sekhemas Honour = Life + ES (+Ward), 0 ends the run; stack Honour Resistance; avoid purple Affliction rooms first run. On Chaos runs avoid Reduced Resistances, Deadly Monsters, Enraged Bosses, Reduced Recovery, Drought.
 - **Crafting/vendors:** no PoE1 vendor recipes; vendors refresh each level; disenchant/salvage; use transmute/augment/essence/regal/exalt/runes/whetstones while leveling; Forgemaster's Bench 3→1 (including Waystones).
@@ -199,3 +199,36 @@ Full sources, evidence labels and rejected/unverified items:
   changes found; no PoE1 files edited.
 - **Validation:** `npm run validate:data` (2 files valid, 31 pre-existing PoE1
   warnings) and the guide/timer/PoE1-companion tests (27/27) pass.
+
+## 2026-12-17 follow-up (1.0.0c + PoE1 3.30.0f); full detail in [POE2-1.0.0c-RESEARCH.md](POE2-1.0.0c-RESEARCH.md)
+
+- **PoE2 1.0.0c + Hotfix/Hotfix 2 (Dec 17):** no campaign area, waypoint, route
+  or reward changes. Enabled 10 endgame maps (Cabaret, Cloister, Colony,
+  Domicile, Ghetto, Mausoleum, Mezzanine, Plaza, Septic, Wharf — Endgame
+  versions of Act 5 bosses) and 3 hideouts (Estate, Farmlands, Prison); other
+  map areas now use available layouts. Lumerius phase-2 triple-pulse slam
+  tracking reduced; Cannon Fire/Beam Barrage tracking + phase-2 damage cut by
+  recent hotfixes. The Beast phases 2–3 harder, with desync/no-cooldown fixes.
+  Atsak's Sight → Ambushing Hits inflict Poison; Igniferis → 4 Life per 0.5
+  Life Recovery/s every 4s; Warmth/Perfect Draw/Explosive Shots quality
+  changes; Thunderstep drops again; Blood Marked 30% (Divine updates existing).
+  Runeforging outcomes are **not** in the 1.0.0c notes/client export; the Dec 16
+  batch remains pending/partial (PoE2DB: Shiversting has an outcome, several
+  others do not).
+- **PoE2 guide tips:** 7 groups; new *Endgame, maps & Conquerors (1.0.0c)*;
+  corrected weapon-base levels, flask-swap reason, Forgemaster's Bench unlock,
+  Trial point thresholds, Trial of the Ancestors status, Runeforging status.
+- **PoE1 3.30.0f (Dec 11 + hotfix):** no bandit/trial/vendor/recipe/resistance
+  changes. PoE1 card expanded from 4 to **7 groups** (added weapons/flasks/
+  links, crafting/vendors/loot, act rewards) and corrected: safe-zone XP rule
+  (`floor(3 + level/16)` levels of difference), Blood Aqueduct Act 9 area level
+  61 / full XP to 68, socket caps 4/5/6 at ilvl 25/35/50, Kitava −30% includes
+  chaos, Izaro mechanics + Darkshrines, 20 respec points. 3.30 additions in the
+  card: Wisdom 15 gold, Transmutation for Augmentation, 1-Scouring all-white
+  bench sockets, Item Tiers 2–5 from Act 6, Act 7 Wildwood / Act 9 Mirage.
+- **Area index:** rebuilt from 1.0.0c `world_areas`; 18 map names changed,
+  including the 10 new maps; counts unchanged (557 classified / 199 map / 111
+  hideout). See [AREA-CLASSIFICATION-AUDIT.md](AREA-CLASSIFICATION-AUDIT.md).
+- **Caveat:** PoE1 game/item database is still 3.27.0 while live is 3.30.0f;
+  the guide/tips are 3.30-checked, but PoE1 item/mod data refresh is a separate
+  future pass.

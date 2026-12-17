@@ -133,7 +133,7 @@ test('PoE2 leveling tips carry the 2026-12-16 reward, weapon-set and trial corre
   assert.match(allTips, /Uncut Support Gem tiers L2–L5 start at area levels 16\/33\/45\/55/);
   assert.match(allTips, /Uncut Skill and Spirit Gems L15\+ start at area level 62/);
   assert.doesNotMatch(allTips, /cap lightning first and then fire/);
-  assert.match(allTips, /Cannon-Fire telegraphs/);
+  assert.match(allTips, /1\.0\.0c reduced his phase-2 triple-pulse slam tracking and, with recent hotfixes, Cannon Fire\/Beam Barrage tracking/);
 
   // Permanent campaign choice stats and corrected Act 1-3 rewards.
   assert.match(allTips, /Candlemass \+20 max Life/);
@@ -164,8 +164,70 @@ test('PoE2 leveling tips carry the 2026-12-16 reward, weapon-set and trial corre
   assert.match(POE2_ACT_TIPS[3].join(' '), /Ignagduk \+30 Spirit \+ L10 Uncut Spirit Gem \+ a charm choice/);
   const act5 = POE2_ACT_TIPS[5].join(' ');
   assert.match(act5, /Scorching Blast burn/);
-  assert.match(act5, /Cannon-Fire telegraphs on 2026-12-16/);
+  assert.match(act5, /1\.0\.0c reduced the phase-2 triple-pulse slam tracking and \(with recent hotfixes\) Cannon Fire\/Beam Barrage tracking/);
   assert.match(act5, /turn Veronica in at The Hideaway/);
+});
+
+test('PoE2 tips carry the 1.0.0c map, hideout, Runeforging and item changes', () => {
+  const allTips = POE2_LEVELING_TIPS.groups.flatMap((group) => group.items).join('\n');
+  assert.match(POE2_LEVELING_TIPS.subtitle, /1\.0\.0c/);
+  assert.match(allTips, /Cabaret, Cloister, Colony, Domicile, Ghetto, Mausoleum, Mezzanine, Plaza, Septic and Wharf/);
+  assert.match(allTips, /Estate, Farmlands and Prison/);
+  assert.match(allTips, /Endgame versions of Act 5 bosses/);
+  assert.match(allTips, /1\.0\.0c notes don't list them, so check the anvil/);
+  assert.match(allTips, /Runeforging outcomes for reworked and new uniques/);
+  assert.match(allTips, /recruiting and upgrading troops costs half the gold/i);
+  assert.match(allTips, /Veteran \(\+50% Army Power\) and Elite \(\+100%\)/);
+  assert.match(allTips, /gold cache for the Map Owner/);
+  assert.match(allTips, /Verisium Alloys from Maps run with Expedition Tablets/);
+  assert.match(allTips, /Blood Marked amulets now leech 30% of Physical Attack damage on Opening Blow/);
+  assert.match(allTips, /Atsak's Sight grants "Ambushing Hits inflict Poison"/);
+  assert.match(allTips, /Igniferis is back to 4 Life per 0\.5 Life Recovery\/s from Regeneration every 4s/);
+  assert.match(allTips, /Perfect Draw \(Makoto\) quality → 0–20% increased Cooldown Recovery Rate/);
+  assert.match(allTips, /Pathfinder's starting point and the Greatsword passive wheel reset/);
+  assert.match(allTips, /1\.0\.0c \(2026-12-17\) and its two Dec 17 hotfixes changed no campaign area/);
+  assert.match(allTips, /10 new endgame maps are enabled/);
+  assert.match(allTips, /Sanguar Reforging currencies/);
+  assert.ok(
+    POE2_LEVELING_TIPS.groups.some((group) => group.label === 'Endgame, maps & Conquerors (1.0.0c)'),
+    '1.0.0c endgame group is present'
+  );
+  assert.match(
+    POE2_ACT_TIPS[6].join(' '),
+    /1\.0\.0c made The Beast's phases 2–3 more challenging, but fixed the phase-3 invisible-damage desync and a no-cooldown skill/
+  );
+  assert.match(POE2_ACT_TIPS[4].join(' '), /upgrade your weapon around level 45 and again in Act 5 \(48–55\)/);
+  assert.match(allTips, /Weapon bases step up at roughly levels 5, 11, 16, 22, 27, 33, 38–40, 45 and 48–55/);
+});
+
+test('PoE1 tips cover 3.30.0f weapons, recipes and act rewards for parity', () => {
+  const allTips = POE1_LEVELING_TIPS.groups.flatMap((group) => group.items).join('\n');
+  assert.match(POE1_LEVELING_TIPS.subtitle, /3\.30\.0f-era/);
+  for (const label of [
+    'Bandits & passive points',
+    'Trials & Labyrinth',
+    'Resistances & XP pacing',
+    'Vendor recipes & gems',
+    'Weapons, flasks & links',
+    'Crafting, vendors & loot',
+    'Act rewards to grab'
+  ]) {
+    assert.ok(
+      POE1_LEVELING_TIPS.groups.some((group) => group.label === label),
+      `${label} group is present`
+    );
+  }
+  assert.match(allTips, /Safe XP rule: full XP while the area is within floor\(3 \+ character level \/ 16\) levels of you/);
+  assert.match(allTips, /The Blood Aqueduct \(Act 9, area level 61\)/);
+  assert.match(allTips, /4 sockets at ilvl 25, 5 at ilvl 35, 6 at ilvl 50/);
+  assert.match(allTips, /Kitava applies −30% to all resistances \(including chaos\)/);
+  assert.match(allTips, /Izaro: kill Essence golems before they bond with him/);
+  assert.match(allTips, /Darkshrines are always beneficial/);
+  assert.match(allTips, /3\.30 vendor\/currency changes: Scrolls of Wisdom cost 15 gold/);
+  assert.match(allTips, /Item Tier 2–5/);
+  assert.match(allTips, /6-linked item sells for 20 Orbs of Fusing/);
+  assert.match(allTips, /linked red\+green\+blue sockets for 1 Chromatic Orb/);
+  assert.match(allTips, /3\.30 crafting bench: set all sockets on an item to white for 1 Orb of Scouring/);
 });
 
 test('leveling tips render in campaign and stay hidden in maps', () => {
@@ -183,6 +245,9 @@ test('leveling tips render in campaign and stay hidden in maps', () => {
   assert.match(poe1Html, /Bandits &amp; passive points/);
   assert.match(poe1Html, /12 campaign trials/);
   assert.match(poe1Html, /Movement speed boots/);
+  assert.match(poe1Html, /Weapons, flasks &amp; links/);
+  assert.match(poe1Html, /Act rewards to grab/);
+  assert.match(poe1Html, /3\.30\.0f-era reminders/);
   assert.equal(POE1_LEVELING_TIPS.groups.some((group) => group.items.some((item) => /24/.test(item))), true);
 
   const poe2Html = render({
@@ -194,6 +259,8 @@ test('leveling tips render in campaign and stay hidden in maps', () => {
   assert.match(poe2Html, /Trial of the Sekhemas/);
   assert.match(poe2Html, /Forgemaster/);
   assert.match(poe2Html, /Act 5 −40% throughout/);
+  assert.match(poe2Html, /Endgame, maps &amp; Conquerors \(1\.0\.0c\)/);
+  assert.match(poe2Html, /1\.0\.0c campaign reminders/);
   assert.doesNotMatch(poe2Html, /late Act 5|may read −50%/);
   assert.equal(POE2_LEVELING_TIPS.groups.some((group) => group.items.some((item) => /Balbala/.test(item))), true);
 

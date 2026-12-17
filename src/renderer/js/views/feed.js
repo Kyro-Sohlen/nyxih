@@ -175,7 +175,7 @@ function campaignChecklist(tracker, gameProfile) {
   const items =
     game === 'poe2'
       ? [
-          'Campaign passive points collected (4 per act; 24 total)',
+          'Weapon Set points collected (4 per act from 12 rewards = 24 total; regular passives come from level-ups)',
           'Ascendancy points from Sekhemas / Trial of Chaos (up to 8 later)',
           'Spirit from the three skulls (+30/+30/+40 = +100) and other rewards',
           'All three elemental resistances capped at 75% (−60% endgame penalty)',

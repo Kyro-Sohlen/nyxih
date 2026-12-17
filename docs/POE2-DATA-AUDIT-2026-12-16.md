@@ -1,5 +1,12 @@
 # PoE2 data audit and 1.0.0b refresh — 2026-12-16
 
+> **Historical (1.0.0b).** 1.0.0c shipped 2026-12-17 and is covered by
+> [POE2-DATA-AUDIT-2026-12-17.md](POE2-DATA-AUDIT-2026-12-17.md) and
+> [POE2-1.0.0c-RESEARCH.md](POE2-1.0.0c-RESEARCH.md). Atsak's Sight's Ambushing
+> Hits wording and Igniferis's 4 Life / 0.5 Life Recovery line are now live;
+> 10 of the 11 missing expected unique layouts were filled in 0.108.8 (Pale
+> Sovereign's Demand remains runtime-only). This file is the 1.0.0b record.
+
 **Date:** 2026-12-16 23:00–2026-12-17 00:15 CET · **Game:** Path of Exile 2 **1.0.0b**
 (Steam build **27404403**, updated 2026-12-16 08:04 UTC) · **DB:** `data/poe2/db/nyxih-poe2.sqlite`
 **Scope:** PoE2 database/data audit and fixes, freshness check against the live client,

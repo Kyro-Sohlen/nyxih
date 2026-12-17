@@ -1,5 +1,9 @@
 # PoE2 data refresh — PoB-PoE2 v0.26.0 — 2026-12-14
 
+> **Historical (1.0.0/1.0.0b).** The current matrix was rebuilt for 1.0.0c in
+> 0.108.8; see [POE2-DATA-AUDIT-2026-12-17.md](POE2-DATA-AUDIT-2026-12-17.md)
+> and [POE2-1.0.0c-RESEARCH.md](POE2-1.0.0c-RESEARCH.md).
+
 **Date:** 2026-12-14 22:50 CET · **Scope:** refresh the PoB-derived PoE2 inputs to
 PoB-PoE2 **v0.26.0** (commit `3d6df1a6600976d50131baa5698e606f31e51db5`, tag
 `v0.26.0`, committed 2026-12-14 02:12 −06:00), ingest Prospero's Coins / base

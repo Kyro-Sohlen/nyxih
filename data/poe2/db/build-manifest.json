@@ -3,7 +3,7 @@
   "schemaVersion": 3,
   "dataEra": "1.0",
   "gameDataVersion": "1.0.0c",
-  "builtAt": "2026-12-17T02:49:11.171Z",
+  "builtAt": "2026-12-17T11:26:54.105Z",
   "source": {
     "repository": "PathOfBuildingCommunity/PathOfBuilding-PoE2 v0.26.0 src/Data + preserved local unique layouts",
     "commit": "3d6df1a6600976d50131baa5698e606f31e51db5",
@@ -76,27 +76,17 @@
   "counts": {
     "items": 5062,
     "gems": 2476,
-    "mods": 12988,
+    "mods": 12989,
     "uniques": 830,
     "tradeItems": 824
   },
   "expectedUniques": {
     "expected": 67,
     "found": 67,
-    "withMods": 56,
+    "withMods": 66,
     "missing": [],
     "missingLayouts": [
-      "Belmund's Bane",
-      "Belmund's Bandolier",
-      "Reins of the Lord",
-      "Cradle of Blood",
-      "Penance",
-      "Sable Edge",
-      "Makoto",
-      "Pale Sovereign's Demand",
-      "Greentusk",
-      "The Watcher in the Dark",
-      "Vile Communion"
+      "Pale Sovereign's Demand"
     ]
   },
   "gameUniques": {
@@ -111,5 +101,5 @@
       "Zalatl's Ire"
     ]
   },
-  "databaseSha256": "d7131f56e440a6c0935f2ce77efdaa67855926dc81f5dec0b5afc9e269c69dd5"
+  "databaseSha256": "50b63d9eb3d9a1b36a0689e34e3bf7be9690c02e49c651443d718a4e23bf6f44"
 }

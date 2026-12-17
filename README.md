@@ -14,7 +14,7 @@ covering your browser or other apps.
 
 > Nyxih was called **Sarn** through 0.96.x. Releases up to v0.96.9 remain in the repo history under the old name.
 
-**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [Guide research 2026-12-16](docs/GUIDE-RESEARCH-2026-12-16.md) · [PoE2 data audit 2026-12-17](docs/POE2-DATA-AUDIT-2026-12-17.md) · [PoE2 data audit 2026-12-16](docs/POE2-DATA-AUDIT-2026-12-16.md) · [PoE2 data refresh](docs/POE2-DATA-REFRESH-2026-12-14.md) · [Area classification](docs/AREA-CLASSIFICATION-AUDIT.md) · [Game detection](docs/GAME-DETECTION.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) · [Exact-base pinning rules](docs/BASE-AUTO-PIN.md) · [Icon cache](docs/ICON-CACHE.md) · [Services UI](docs/SERVICES-UI.md) · [Services online](docs/SERVICES-ONLINE.md) · [Services architecture & private split](docs/SERVICES-ARCHITECTURE.md) · [Services Client.txt sync](docs/SERVICES-CLIENT-LOG.md) · [Services bosses & Beasts](docs/SERVICES-BEASTS-BOSSES.md) · [Bulk item pricing](docs/BULK-PRICING.md) · [Bulk item details](docs/BULK-ITEM-INFO.md) · [Gem tooltips](docs/GEM-TOOLTIP.md) · [Trade Search game profile](docs/TRADE-SEARCH-GAME-PROFILE.md) · [Corrupted unique rolls](docs/CORRUPTED-UNIQUE-ROLLS.md) · [Endgame item support](docs/ENDGAME-ITEM-SUPPORT.md) · [Enhancement filters](docs/ENHANCEMENT-FILTERS.md) · [Price Check performance](docs/PRICE-CHECK-PERFORMANCE.md) · [Price Check refusals](docs/PRICE-CHECK-REFUSALS.md) · [Lens after alt-tab](docs/LENS-ALT-TAB.md) · [Live Search popup](docs/LIVE-SEARCH-POPUP.md) · [Regex Builder split](docs/REGEX-BUILDER-SPLIT.md) · [Exact +level rolls](docs/level-roll-exactness.md) — the authoritative list of what Nyxih does and does not do.
+**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [Guide research 2026-12-16](docs/GUIDE-RESEARCH-2026-12-16.md) · [PoE2 1.0.0c research](docs/POE2-1.0.0c-RESEARCH.md) · [PoE2 data audit 2026-12-17](docs/POE2-DATA-AUDIT-2026-12-17.md) · [PoE2 data audit 2026-12-16](docs/POE2-DATA-AUDIT-2026-12-16.md) · [PoE2 data refresh](docs/POE2-DATA-REFRESH-2026-12-14.md) · [Area classification](docs/AREA-CLASSIFICATION-AUDIT.md) · [Game detection](docs/GAME-DETECTION.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) · [Exact-base pinning rules](docs/BASE-AUTO-PIN.md) · [Icon cache](docs/ICON-CACHE.md) · [Services UI](docs/SERVICES-UI.md) · [Services online](docs/SERVICES-ONLINE.md) · [Services architecture & private split](docs/SERVICES-ARCHITECTURE.md) · [Services Client.txt sync](docs/SERVICES-CLIENT-LOG.md) · [Services bosses & Beasts](docs/SERVICES-BEASTS-BOSSES.md) · [Bulk item pricing](docs/BULK-PRICING.md) · [Bulk item details](docs/BULK-ITEM-INFO.md) · [Gem tooltips](docs/GEM-TOOLTIP.md) · [Trade Search game profile](docs/TRADE-SEARCH-GAME-PROFILE.md) · [Corrupted unique rolls](docs/CORRUPTED-UNIQUE-ROLLS.md) · [Endgame item support](docs/ENDGAME-ITEM-SUPPORT.md) · [Enhancement filters](docs/ENHANCEMENT-FILTERS.md) · [Price Check performance](docs/PRICE-CHECK-PERFORMANCE.md) · [Price Check refusals](docs/PRICE-CHECK-REFUSALS.md) · [Lens after alt-tab](docs/LENS-ALT-TAB.md) · [Live Search popup](docs/LIVE-SEARCH-POPUP.md) · [Regex Builder split](docs/REGEX-BUILDER-SPLIT.md) · [Exact +level rolls](docs/level-roll-exactness.md) — the authoritative list of what Nyxih does and does not do.
 
 ## Install on Windows
 
@@ -56,13 +56,55 @@ Updates** also lets you check and install manually at any time.
   explicit/implicit/unique blue, rune/corruption cyan, crafted/enchant violet, fractured
   brown, corrupted labels red.
 - GGG game data is authoritative for bases, modifiers, gems and stats. Unique identity
-  also comes from the client; unique → modifier layouts are **unresolved** and are not
-  filled from POB or from a partial trade sample. Game IDs are preserved. PoE1 ordinary
-  modifiers and unique definitions are the remaining transitional POB imports.
+  also comes from the client. PoE2 unique layouts are audited local definitions (499 of
+  528 names; 66 of 67 expected 1.0 uniques) with the live trade listing as the authority
+  for random/option layouts such as Pale Sovereign's Demand's affinity grants. PoE1
+  unique layouts, ordinary modifiers and unique definitions are the remaining
+  transitional POB imports. Game IDs are preserved.
 - Game-specific mechanics are gated: PoE1 socket counts never imply corruption, PoE1
   corruption implicits resolve as implicits, PoE2 corruption enhancements as enchants.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
+
+## Status: 0.108.8
+
+- **1.0.0c guide, maps and unique layouts (0.108.8).**
+  - **Guide and tips:** the PoE2 leveling card now has 7 groups — including
+    *Endgame, maps & Conquerors (1.0.0c)* — covering the 10 new endgame maps
+    (Cabaret, Cloister, Colony, Domicile, Ghetto, Mausoleum, Mezzanine, Plaza,
+    Septic, Wharf), the Estate/Farmlands/Prison hideouts, Conquerors gold/troop/
+    supply changes, Sanguar renames, Blood Marked 30% and the Lumerius/Act 6
+    tuning. The Runeforging bullet now says what is actually live: 1.0.0c's
+    notes do **not** list the promised Runeforging outcomes, so check the anvil
+    before planning around a specific 1.0 unique. **PoE1 tips** are expanded
+    from 4 to 7 groups for parity (weapons/flasks/links, crafting/vendors/loot,
+    act rewards) and corrected against 3.30.0f: safe-zone XP rule, Blood
+    Aqueduct Act 9 area level 61, socket caps, Kitava chaos resistance, Izaro,
+    20 respec points, plus 3.30's Wisdom/Transmutation/bench-white-socket/Item
+    Tier 2–5/Wildwood/Mirage facts. Boss tips updated for the 1.0.0c + Hotfix/
+    Hotfix 2 changes (Lumerius, The Beast, Odyg, The Vermin Lord).
+  - **Maps and area index:** rebuilt from the installed **1.0.0c** client
+    (`world_areas`, build 27434897): 18 map names changed, including the 10
+    newly enabled maps, and hideouts Estate/Farmlands/Prison. Counts stay 557
+    classified / 199 maps; map recognition now uses the 1.0.0c names and the
+    fallback map-name list adds Cabaret…Wharf, Necropolis and Vaal City.
+  - **Unique layouts:** 10 of the 11 missing expected uniques now have local
+    layouts (Belmund's Bane, Belmund's Bandolier, Reins of the Lord, Cradle of
+    Blood, Penance, Sable Edge, Makoto, Greentusk, The Watcher in the Dark,
+    Vile Communion). **Pale Sovereign's Demand** stays on the live listing
+    layout because its printed lines are random affinity grants. Atsak's Sight
+    (Pre 0.1.1 + Current + Runemastered) and Igniferis now carry the 1.0.0c
+    text; stale Thunderstep, Agnar, Solerai's Radiance and Grip of Kulemak
+    layouts were also repaired. The general modifier table and trade mapping
+    pick up Atsak, Igniferis and Blood Marked 30%.
+  - **Numbers:** 5,062 bases, 12,989 modifiers, 2,476 gems, 830 unique rows /
+    528 names, 4,218 unique mod rows, 499 names with local layouts, 67/67
+    expected uniques (66 local + Pale runtime-only), 38,279 trade mappings.
+    `audit:poe2`, `compare:poe2-game`, `audit:uniques`, `audit:overlay` and the
+    full test suite pass.
+
+Screenshots: [PoE2 1.0.0c leveling tips + endgame group](Documentation/media/guide-tips-poe2.png) ·
+[PoE1 3.30.0f leveling tips (7 groups)](Documentation/media/guide-tips-poe1.png).
 
 ## Status: 0.108.7
 
@@ -194,8 +236,11 @@ Screenshots: [budget text under Search](Documentation/media/price-budget-warning
   29 `INCOMPLETE` trade placeholders and 177
   PoE1 Cluster Jewel modifiers were removed from the PoE2 DB, 38 inverted
   unique ranges were fixed, and the audit now gates those classes of defect.
-  Remaining gaps (11 expected uniques without local layouts, unmapped
-  modifiers) are documented in [docs/POE2-DATA-AUDIT-2026-12-16.md](docs/POE2-DATA-AUDIT-2026-12-16.md).
+  Remaining gaps at that time (11 expected uniques without local layouts,
+  unmapped modifiers) are documented in
+  [docs/POE2-DATA-AUDIT-2026-12-16.md](docs/POE2-DATA-AUDIT-2026-12-16.md);
+  the 10 fixed layouts and current remaining gaps are in 0.108.8 above and
+  [docs/POE2-DATA-AUDIT-2026-12-17.md](docs/POE2-DATA-AUDIT-2026-12-17.md).
 - **Services backend now private (0.108.4).** The Cloudflare Worker + D1
   source, migrations, deployment runbook and online smoke moved to the private
   `Kyro-Sohlen/nyxih-services` repo; the public repo keeps the desktop bridge,
@@ -665,7 +710,9 @@ Screenshots: [Companion rail + neutral close](Documentation/media/companion-topb
   Act 6 epilogue hub — 106 zones total). PoE2 data refreshed to 1.0.0c
   (build 27434897) with the 17 Dec trade cache: 5,062 base items, 12,988
   modifiers, 2,476 gems, 830 unique rows / 528 names, 67/67 expected uniques,
-  with Prospero's Coins, base implicit skills and the 1.0 gem changes. See
+  with Prospero's Coins, base implicit skills and the 1.0 gem changes (0.108.8
+  adds the 1.0.0c guide/map/unique-layout pass: 12,989 modifiers, 4,218 unique
+  mod rows, 499 names with local layouts). See
   `docs/POE2-DATA-AUDIT-2026-12-17.md`,
   `docs/POE2-DATA-REFRESH-2026-12-14.md`,
   `docs/POE2-ACT4-5-RESEARCH.md` and `docs/POE2-PATCH-2026-12-14.md`.

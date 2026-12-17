@@ -1,5 +1,142 @@
 # Changelog
 
+## 0.108.8 - 2026-12-17 — 1.0.0c maps, unique layouts, PoE 1 leveling tips
+
+### PoE2 1.0.0c guide, maps and Runeforging
+
+- **New endgame maps + hideouts:** the PoE2 leveling card has a 7th group,
+  **Endgame, maps & Conquerors (1.0.0c)**, listing the ten newly enabled maps
+  (Cabaret, Cloister, Colony, Domicile, Ghetto, Mausoleum, Mezzanine, Plaza,
+  Septic, Wharf; each with an Endgame version of an Act 5 boss), Estate,
+  Farmlands and Prison hideouts, the rest of the new Act 5/6 monsters in
+  Endgame Maps, Conquerors gold/troop/supply/Verisium Alloy changes, Sanguar
+  renames, Blood Marked 30%, Atsak's Sight/Igniferis and the Lumerius/Act 6
+  boss changes. The 1.0.0c + Hotfix/Hotfix 2 (Dec 17) scope is explicit; both
+  hotfixes changed no campaign area/waypoint/reward.
+- **Runeforging truth:** the old bullet promised "GGG is adding Runeforging
+  outcomes for reworked and new uniques". The 1.0.0c notes have **no**
+  Runeforging outcomes (only the Conquerors Reforging-currency rename); the
+  1.0.0c export adds no new unique/base/Runeforged names (Runeforged 536,
+  Runemastered 260 unchanged), only one unknown-owner unique mod
+  (`UniqueColdDamageOnWeapon1`) and two stats. PoE2DB shows a Runeforging
+  outcome for Shiversting and none for Winter's Bite/Taryn's Shiver/Sable Edge,
+  so the Dec 16 batch remains partial/pending. The card now describes the live
+  mechanics and says to check the anvil; docs and research record the diff.
+- **Other corrections from the audit:** weapon-base upgrade bands (45, then
+  48–55 in Act 5; no general "46"), unequipping a flask clears charges (why
+  swapping mid-fight starts empty), Forgemaster's Bench unlock (`Treasures of
+  Utzaal`) and Waystone rules, Trial points 5–8 precision, and Trial of the
+  Ancestors as the announced future third Ascension trial. Lumerius's tip now
+  attributes the triple-pulse slam tracking change to 1.0.0c and the Cannon
+  Fire/Beam Barrage + phase-2 damage cuts to the recent hotfixes (not 1.0.0c or
+  "Hotfix 4" ambiguously). The Beast phases 2–3 are harder with desync/
+  no-cooldown/telegraph fixes; Odyg and The Vermin Lord notes added.
+- **Campaign JSON:** `dataVersion` → `1.0-guide-nyxih-6`, `updated` 2026-12-17;
+  notes/provenance add `patch1_0_0c`, `patch1_0_0cHotfixes`,
+  `guideResearch2026_12_17` and the post-launch status (what shipped vs what
+  is still absent). `version.json` dataVersion matches.
+
+### Maps / area index
+
+- Exported 1.0.0c `world_areas` + `endgame_maps` (build 27434897) and rebuilt
+  `data/area-index/poe2.json`: **557 classified areas** unchanged (199 map /
+  111 hideout / 167 campaign / 63 endgame / 6 town / 11 ignored), but **18 map
+  names changed** — the 10 newly enabled maps plus `MapKingdomsEdge`
+  Kingdom's Edge→Deserted, `MapDivineHeights`→Lofty Summit,
+  `MapPrecipice`→Forge, `MapTrail`→Creek, `MapUrbanPark`→Riverhold,
+  `MapMarooned`→Sandspit, `MapSuburb`→Necropolis, `MapOverlook`→Vaal City,
+  `MapAcademy`→Epitaph. Estate/Farmlands/Prison hideout IDs were already
+  classified as hideouts.
+- `scripts/build-area-index.mjs` now defaults to the 1.0.0c export. PoB
+  `WorldAreas` display names are stale (e.g. MapCabaret="Seepage"), so it is
+  used only for `isMap`/`isHideout` flags; game names/tags win.
+  `src/main/game/map-zone.js` adds Cabaret…Wharf, Necropolis and Vaal City to
+  the fallback map-name set. Tests cover the new maps and hideouts.
+- See `docs/POE2-1.0.0c-RESEARCH.md` and the 1.0.0c addendum in
+  `docs/AREA-CLASSIFICATION-AUDIT.md`.
+
+### Unique layouts and 1.0.0c item text
+
+- **10 of 11 missing expected uniques now have local layouts:**
+  Belmund's Bane (Winged Dagger), Belmund's Bandolier (Loaded Belt), Reins of
+  the Lord (Scarlet Pendant), Cradle of Blood (Anemic Flask), Penance
+  (Conscripted Instrument), Sable Edge (Covetous Blade), Makoto (Cursed Blade),
+  Greentusk (Sanctuary Sword), The Watcher in the Dark (Rotwood Oar), Vile
+  Communion (Lapis Amulet). Definitions include base implicits/always-on
+  grants (PoB-style `Implicits: N`), exact ranges and verified mod text.
+- **Pale Sovereign's Demand** stays runtime-only (`expected 67/67`, `withMods
+  66`): its printed lines are random Lesser/Moderate/Greater Affinity grants
+  (19/59/19 options; Divine rerollable) and the 1.0.0c fixes are to those
+  affinity stats, not fixed item text. Adding a fixed layout would pin one roll
+  or fake a generic line. `missingLayouts` is exactly `["Pale Sovereign's
+  Demand"]`.
+- **Atsak's Sight:** both Veiled Mask variants (Pre 0.1.1 20–40% crit, Current
+  30–40%) now carry "Ambushing Hits inflict Poison"; a separate Runemastered
+  Veiled Mask entry fills the previously 0-mod row. **Igniferis:** Warmth grant
+  + base life-regen implicit + "Recover 4 Life for every 0.5 Life Recovery per
+  second from Regeneration"; drops the stale 1/0.2 text.
+- **Bonus stale-layout repairs:** Thunderstep current Studded Boots (Thunderous
+  Impact grant, 1.0.0 rework) plus legacy Steeltoe Boots variants; Agnar plain
+  and Runemastered bases with the Fangs of Agnar grant; Solerai's Radiance adds
+  Blazing Glare, Charm Slots and base Armour implicit; Grip of Kulemak adds its
+  implicit + two fixed mods.
+- **Builder fixes:** `uniqueMods` skip regex now only treats
+  `Requires Level N` / `Requires:` as a header, so Cradle of Blood's
+  "Requires no charge to use" is kept; legacy synthetic bases (Steeltoe Boots)
+  keep the Boots class instead of leaking `Other` into the matrix classes.
+- **General modifiers + trade mapping:** new
+  `data/poe2/mod-overrides-1.0c.json` is applied by the builder before the
+  trade-stat backfill: updates `UniquePoisonOnCrit1` (→ Ambushing Hits inflict
+  Poison, `explicit.stat_2540310085`), `UniqueRecoverLifeBasedOnRegen1`
+  (→ 4 Life / 0.5 Life Recovery, `explicit.stat_2262081212`), and adds Blood
+  Marked 30% leech (`ConquerorsAmuletOpeningStrikeLeech1`,
+  `explicit.stat_2352969338`). `UniqueColdDamageOnWeapon1` is deliberately not
+  attached to an unknown item.
+- **DB:** 74 unique definitions; 5,062 bases, 12,989 modifiers, 2,476 gems,
+  830 unique rows / 528 names, 582 variants, 4,218 unique mod rows, 499 names
+  with local layouts, 38,279 trade mappings, 9,447 trade-stat rows. DB SHA-256
+  `50b63d9eb3d9a1b36a0689e34e3bf7be9690c02e49c651443d718a4e23bf6f44`.
+  Audit: 0 failures, 0 inverted ranges, 0 missing trade stat refs; compare and
+  unique catalog audits exit 0.
+- Historical docs updated: `POE2-ACT4-5-RESEARCH.md` and
+  `GUIDE-RESEARCH-2026-12-16.md` carry superseded/historical headers;
+  `POE2-DATA-AUDIT-2026-12-17.md`, `data/poe2/README.md`,
+  `GUIDE-RESEARCH.md`, `POE1-OVERLAY-AUDIT.md` carry the current facts.
+
+### PoE1 leveling tips (3.30.0f)
+
+- Expanded from 4 to **7 groups** for parity with PoE2: added **Weapons,
+  flasks & links**, **Crafting, vendors & loot** and **Act rewards to grab**;
+  expanded the bandit/trial/resistance/vendor groups.
+- **Corrections:** safe-zone XP rule is `floor(3 + character level / 16)`
+  *levels of difference* (the old "area level ≈ 3 + level/16" misread it);
+  Blood Aqueduct is Act 9, area level 61, full XP to 68 (not "58–62"); socket
+  caps are 4/5/6 at ilvl 25/35/50 (6 only on body armour/two-handers; not
+  "4-link/5-link"); Kitava's −30% applies
+  to all resistances including chaos; Izaro lists the real add mechanics and
+  always-beneficial Darkshrines; respec points are exactly 20 (10 quests × 2);
+  the 24-point accounting (22 Books = 23 + Eramir = 24) was already right.
+- **3.30 additions:** Scrolls of Wisdom cost 15 gold, Transmutation for
+  Augmentation, 1-Scouring all-white bench sockets, Item Tiers 2–5 from Act 6,
+  Act 7 Viridian Wildwood and Act 9 Mirage. 3.30.0f changed no bandit, trial,
+  gem-vendor, resistance, recipe or act-reward facts.
+- **PoE1 data caveat:** PoE1 game/item DB and campaign remain 3.27.0; the guide
+  and tips are verified against 3.30.0f. A PoE1 item-data refresh is a separate
+  pass. Details/sources: `docs/GUIDE-RESEARCH.md` 2026-12-17 section.
+
+### Verification and release
+
+- `node --test test/*.test.mjs`: **484 pass / 0 fail** (new tests for 1.0.0c
+  tips, PoE1 parity groups, campaign metadata/boss tips, area names, unique
+  layouts and modifier overrides).
+- `npm run validate:data`: 2 valid / 31 pre-existing PoE1 warnings.
+  `audit:poe2` (0 failures), `compare:poe2-game`, `audit:uniques`,
+  `audit-poe2-mod-headers` exit 0; `audit:overlay` 125 checks; release notes
+  checker ok.
+- Smoke now captures and verifies both leveling-tip cards (`guide-tips-poe2`
+  and `guide-tips-poe1`) in addition to the existing companion/feed captures;
+  media copied to `Documentation/media/guide-tips-poe{2,1}.png`.
+
 ## 0.108.7 - 2026-12-17 — Budget warning fix, trap base scope, icon refresh
 
 ### GGG budget warning — why it kept appearing

@@ -281,6 +281,21 @@ Generated PoE1 "Juicy rare maps" preset (CDP-checked):
   penalties, XP pacing, vendor recipes and Siosa/Lilly gem access. Bandit reward
   values, Through Sacred Ground (+1 point +2 respec), Act 10 Ossuary/Merciless
   Lab ordering and Blood Aqueduct pacing were corrected in the step data.
+
+> **PoE1 3.30.0f re-check (2026-12-17).** Current live PoE1 is 3.30.0f
+> (2026-12-11) + its hotfix; 3.30 changed nothing in bandit rewards, quest
+> passive/respec points, the 12 trials, Labyrinth requirements, gem vendors,
+> resistance penalties, vendor recipes or act rewards. The PoE1 card is now
+> expanded from 4 to **7 groups** for parity with PoE2: *Weapons, flasks &
+> links*, *Crafting, vendors & loot* and *Act rewards to grab* were added, and
+> the card now includes 3.30's leveling-relevant changes (Scrolls of Wisdom
+> 15 gold, Orb of Transmutation for an Orb of Augmentation, 1-Scouring
+> all-white bench sockets, Item Tiers 2–5 from Act 6, Act 7 Viridian Wildwood
+> / Act 9 Mirage) plus corrections (safe-zone XP rule, Blood Aqueduct Act 9
+> area level 61 / full XP to 68, socket caps 4/5/6 at ilvl 25/35/50, Kitava
+> includes chaos, Izaro mechanics/Darkshrines, 20 respec points). The PoE1
+> game/item database itself remains 3.27.0 — a separate data-refresh gap; the
+> guide/tips are verified against 3.30.0f.
 - PoE1 after-campaign checklist adds point/lab/trial accounting, resistance/
   chaos/spell-suppression and map regex readiness; the map hint calls out 3.30
   mods (Thorns, no-regen, reduced aura effect) and Atlas Drops.

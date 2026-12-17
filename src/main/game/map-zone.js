@@ -43,9 +43,12 @@ const UNIQUE_MAP_NAMES = new Set(
   ].map(normalizeAreaName)
 );
 
-// PoE2 1.0 map areas (poe2wiki List of maps, Dec 2026). Many do not end in
-// "Map"; some reuse campaign zone names (e.g. Molten Vault), so this list must
-// win over the campaign index. Hideouts and quest areas are excluded.
+// PoE2 1.0.0c map areas (poe2wiki List of maps + 1.0.0c client export). Many do
+// not end in "Map"; some reuse campaign zone names (e.g. Molten Vault), so this
+// list must win over the campaign index. Hideouts and quest areas are excluded.
+// 1.0.0c enabled Cabaret, Cloister, Colony, Domicile, Ghetto, Mausoleum,
+// Mezzanine, Plaza, Septic and Wharf; Necropolis and Vaal City also came in with
+// the renamed map areas.
 const POE2_MAP_NAMES = new Set(
   [
     'Alpine Ridge', 'Arid Plains', 'Augury', 'Azmerian Ranges', 'Backwash',
@@ -72,7 +75,9 @@ const POE2_MAP_NAMES = new Set(
     'The Fractured Lake', 'The Iron Citadel', 'The Jade Isles',
     'The Silent Cave', 'The Stone Citadel', 'Trenches', 'Untainted Paradise',
     'Vaal City', 'Vaults of Kamasa', 'Wayward Isle', 'Wetlands', 'Willow',
-    'Woodland'
+    'Woodland', 'Cabaret', 'Cloister', 'Colony', 'Domicile', 'Ghetto',
+    'Mausoleum', 'Mezzanine', 'Plaza', 'Septic', 'Wharf', 'Necropolis',
+    'Vaal City'
   ].map(normalizeAreaName)
 );
 

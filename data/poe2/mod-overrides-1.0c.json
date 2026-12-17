@@ -1,0 +1,32 @@
+{
+  "patch": "1.0.0c",
+  "gameBuild": "27434897",
+  "updated": "2026-12-17",
+  "notes": "Targeted 1.0.0c item-mod text updates/additions that the PoB unique/mod snapshot does not carry. Solver-side unique layouts live in unique-definitions-1.0.json; this file keeps the general modifiers table (used for mod search and trade-stat mapping) in sync with the live game. UniqueColdDamageOnWeapon1 ((100-140)% increased Cold Damage, unique generation) is intentionally not added: 1.0.0c does not identify its owning item.",
+  "updates": [
+    {
+      "key": "ModItemExclusive:UniquePoisonOnCrit1",
+      "text": "Ambushing Hits inflict Poison",
+      "reason": "1.0.0c Atsak's Sight: Critical Hits Poison the enemy -> Ambushing Hits inflict Poison."
+    },
+    {
+      "key": "ModItemExclusive:UniqueRecoverLifeBasedOnRegen1",
+      "text": "Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Regeneration",
+      "reason": "1.0.0c Igniferis: restores the 4 Life per 0.5 Life Recovery/s line and affects existing items."
+    }
+  ],
+  "additions": [
+    {
+      "key": "ConquerorsAmuletOpeningStrikeLeech1",
+      "domain": "explicit_suffix",
+      "type": "Suffix",
+      "level": 65,
+      "group": "LifeLeech",
+      "text": "Opening Blows Leech 30% of Physical Attack Damage as Life",
+      "statOrder": [
+        "base_life_leech_from_physical_attack_damage_permyriad_on_opening_strike"
+      ],
+      "reason": "1.0.0c Blood Marked modifier (was 1%; existing items can be updated with a Divine Orb). Not present in the PoB snapshot."
+    }
+  ]
+}

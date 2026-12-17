@@ -62,28 +62,42 @@ The currency rename appears in `base_items` (Sanguar Resin/Thread/Oil replace th
 three Crimson names; internal metadata IDs unchanged). `Crimson Iron`, `Crimson
 Amulet` and `Crimson Watchstone` remain.
 
-The 1.0.0c patch notes also list 10 new endgame maps and Runeforging outcomes;
-those are world-area/map-layout changes outside the seven item/mod/stat/gem
-modules exported here. The area index was **not** rebuilt in this pass — if new
-map recognition is needed, export `world_areas` and rebuild `data/area-index`
-separately.
+The 1.0.0c patch notes enable **10 new endgame maps** and **3 hideouts**, but
+they do **not** list any Runeforging outcomes (the only "reforging" line is the
+Conquerors Reforging-currency rename). No new unique names or Runeforged/
+Runemastered base names exist in the export: `base_items` stays 5,921 (Sanguar
+renames only; Runeforged 536 and Runemastered 260 unchanged), `uniques` stays
+517/509, and `mods` gains one unknown-owner unique-generation mod
+(`UniqueColdDamageOnWeapon1`, "(100-140)% increased Cold Damage") plus two
+stats (`poison_on_ambushing_hit`, `recover_4_life_per_30_life_regeneration_per_minute_every_4_seconds`;
+`poison_on_critical_strike` removed). PoE2DB shows a Runeforging outcome for
+Shiversting while several other 1.0 uniques show none, so the Dec 16 batch is
+still pending/partial. World-area changes were exported and the area index was
+rebuilt separately in 0.108.8 — see
+[AREA-CLASSIFICATION-AUDIT.md](AREA-CLASSIFICATION-AUDIT.md) and
+[POE2-1.0.0c-RESEARCH.md](POE2-1.0.0c-RESEARCH.md).
 
 ## Trade cache and DB rebuild
 
 - DB rebuilt with `POE2_TRADE_CACHE_DIR=.tools/refresh/trade-cache-20261217`:
   `dataEra: 1.0`, `gameDataVersion: 1.0.0c`, game data build **27434897**,
   built 2026-12-17 02:49 UTC.
-- **5,062** bases, **12,988** modifiers, **2,476** gems, **830** unique rows /
-  **528** names, **4,120** unique mod rows, **38,278** trade mappings,
-  **9,447** trade-stat rows, **824** trade items, **67/67** expected uniques
-  (**56** with local mods).
-- DB SHA-256 `d7131f56e440a6c0935f2ce77efdaa67855926dc81f5dec0b5afc9e269c69dd5`.
+- **5,062** bases, **12,989** modifiers (after the 1.0.0c override pass below),
+  **2,476** gems, **830** unique rows / **528** names, **4,218** unique mod rows,
+  **582** variants, **38,279** trade mappings, **9,447** trade-stat rows,
+  **824** trade items, **67/67** expected uniques (**66** with local mods;
+  Pale Sovereign's Demand is runtime-only).
+- DB SHA-256 `50b63d9eb3d9a1b36a0689e34e3bf7be9690c02e49c651443d718a4e23bf6f44`
+  (rebuilt 2026-12-17 11:26 UTC).
 - `audit-poe2-matrix` → `failures: []`, integrity `ok`; `compare-poe2-game` →
   0 missing bases/gems/uniques; `audit-unique-catalog` clean.
-- Open gaps are unchanged from 1.0.0b: 11 expected uniques without local
-  layouts, 40 names without a local layout, 6 untraded identities absent and
-  unmapped modifiers documented in
-  [POE2-DATA-AUDIT-2026-12-16.md](POE2-DATA-AUDIT-2026-12-16.md).
+- At the 0.108.6 Sanguar pass the open gaps were the 1.0.0b ones (11 expected
+  uniques without local layouts, 40 names without a local layout, 6 untraded
+  identities absent, unmapped modifiers); the 0.108.8 pass below fills 10 of
+  those expected layouts and repairs the stale Thunderstep/Agnar/Solerai/Grip
+  rows, leaving 29 names without a local layout (Pale Sovereign's Demand + 28
+  non-expected names) and 6 untraded identities absent. The 1.0.0b baseline is
+  in [POE2-DATA-AUDIT-2026-12-16.md](POE2-DATA-AUDIT-2026-12-16.md).
 - `data/poe2/game/meta.json` records build 27434897, appmanifest timestamp,
   tool/schema provenance, file SHA-256s and the 1.0.0c comparison.
 
@@ -118,7 +132,52 @@ overview (evidence `.smoke/local-preview/01086/bulk-sanguar.json`):
   current DB, trade items, static cache, fixtures, source, tests or current docs
   (historical 0.104 changelog entries keep their original wording).
 
-## Files changed
+## 0.108.8 follow-up — 1.0.0c maps, unique layouts and modifier overrides
+
+- **Area index:** rebuilt from the 1.0.0c `world_areas` export. Counts are
+  unchanged (557 classified; 199 map / 111 hideout / 167 campaign / 63 endgame /
+  6 town / 11 ignored), but 18 map names changed, including the 10 newly enabled
+  maps (Cabaret, Cloister, Colony, Domicile, Ghetto, Mausoleum, Mezzanine,
+  Plaza, Septic, Wharf), 3 hideouts (Estate, Farmlands, Prison) and renames
+  such as Kingdom's Edge→Deserted / Academy→Epitaph. PoB `WorldAreas` names are
+  stale, so it is only used for `isMap`/`isHideout` flags.
+- **Unique layouts:** `unique-definitions-1.0.json` now has **74** audited
+  entries. 10 of the 11 missing expected uniques received local layouts
+  (Belmund's Bane, Belmund's Bandolier, Reins of the Lord, Cradle of Blood,
+  Penance, Sable Edge, Makoto, Greentusk, The Watcher in the Dark, Vile
+  Communion). **Pale Sovereign's Demand** stays runtime-only: its printed lines
+  are random Lesser/Moderate/Greater Affinity grants (19/59/19 options) and the
+  1.0.0c fixes are to those affinity stats, not fixed item text. Atsak's Sight
+  (Pre 0.1.1 + Current variants and the Runemastered base) and Igniferis were
+  updated to the 1.0.0c item text; bonus repairs fixed the stale Thunderstep
+  layout (Studded Boots + legacy Steeltoe Boots), Agnar (both bases + Fangs of
+  Agnar), Solerai's Radiance (Blazing Glare/Charm Slots/base implicit) and Grip
+  of Kulemak (fixed 2 mods + implicit; random Volatility removed).
+- **Builder fixes:** `uniqueMods` no longer drops real modifiers that begin
+  with "Requires" (Cradle of Blood's "Requires no charge to use"); legacy
+  synthetic bases (Steeltoe Boots) keep their real class instead of `Other`.
+- **General modifiers / trade mapping:** `mod-overrides-1.0c.json` updates
+  `ModItemExclusive:UniquePoisonOnCrit1` → "Ambushing Hits inflict Poison",
+  `ModItemExclusive:UniqueRecoverLifeBasedOnRegen1` → the 4 Life / 0.5 Life
+  Recovery/s line, and adds the missing Blood Marked modifier
+  (`ConquerorsAmuletOpeningStrikeLeech1`, 30% Opening Blow leech, mapped to
+  `explicit.stat_2352969338`). The unknown-owner `UniqueColdDamageOnWeapon1`
+  is deliberately not attached to any item. `modifiers` grows 12,988→12,989 and
+  trade mappings 38,278→38,279.
+- **Coverage after the pass:** 499 of 528 unique names have local layouts; 29
+  do not (Pale Sovereign's Demand + 28 trade-only/random/layout-less names).
+  `audit:poe2` reports `failures: []`, 0 inverted ranges and 0 missing trade
+  stat refs; `compare:poe2-game` and `audit:uniques` exit 0.
+
+**0.108.8 files:** `data/poe2/unique-definitions-1.0.json`,
+`data/poe2/mod-overrides-1.0c.json`, `data/poe2/db/nyxih-poe2.sqlite`,
+`data/poe2/db/build-manifest.json`, `data/poe2/README.md`,
+`data/area-index/poe2.json`, `scripts/build-poe2-matrix-db.mjs`,
+`scripts/build-area-index.mjs`, `src/main/game/map-zone.js`,
+`src/renderer/js/guide-tips.js`, `src/renderer/js/views/feed.js`,
+`data/poe2-campaign.json`, docs and tests listed in the changelog.
+
+### Files changed (0.108.7 Sanguar pass)
 
 - Data: `data/poe2/game/**`, `data/poe2/db/nyxih-poe2.sqlite`,
   `build-manifest.json`, `header-types.json`, `data/poe2/README.md`.

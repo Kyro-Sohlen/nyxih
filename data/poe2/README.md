@@ -15,8 +15,13 @@ is read by the PoE1 matrix engine.
 - `db/header-types.json` — generated advanced-header reference from the game mods
 - `expected/1.0-uniques.json` — the 67 tradable 1.0 unique additions
   (`1.0-untraded.json`: the 6 with no trade/base mapping)
-- `unique-definitions-1.0.json` — 56 generated 1.0 unique definitions (PoE2DB
-  layouts/ranges); the build copies them to `pob/Uniques/Special/Generated1_0.json`
+- `unique-definitions-1.0.json` — **74** audited 1.0 unique definitions
+  (PoE2DB/wiki + live-listing layouts/ranges; includes base implicits/grants for
+  the newly covered uniques and the 1.0.0c Atsak's Sight/Igniferis text); the
+  build copies them to `pob/Uniques/Special/Generated1_0.json`
+- `mod-overrides-1.0c.json` — targeted 1.0.0c text updates/additions for the
+  general `modifiers` table (Atsak's Sight, Igniferis, Blood Marked 30% leech)
+  where the PoB snapshot is stale
 - `poe2_game_ids` — original game IDs for bases, mods, uniques and stats
 - `poe2_gems` — one row per gem export entry, preserving its game id
 
@@ -109,23 +114,30 @@ does not know the exact client patch label, so prefer the direct export.
 - **PoB input:** PoB-PoE2 **v0.26.0** (commit `3d6df1a6600976d50131baa5698e606f31e51db5`,
   tagged 2026-12-14). PoB dev after v0.26.0 (`732031f`, 2026-12-16) changed only
   `ModCache.lua` and `Skills/*.lua`, none of this build's inputs.
-- **Matrix:** **5,062** base items, **12,988** modifiers, **2,476** gems,
-  **830** unique identity rows (**528** names, **582** variants), **4,120** unique
-  mod rows, **9,447** trade stat rows / **9,367** ids, **38,278** trade mappings.
+- **Matrix:** **5,062** base items, **12,989** modifiers, **2,476** gems,
+  **830** unique identity rows (**528** names, **582** variants), **4,218** unique
+  mod rows, **9,447** trade stat rows / **9,367** ids, **38,279** trade mappings.
   `dataEra: 1.0`, `gameDataVersion: 1.0.0c`, game build `27434897`, DB SHA-256
-  `d7131f56e440a6c0935f2ce77efdaa67855926dc81f5dec0b5afc9e269c69dd5`.
+  `50b63d9eb3d9a1b36a0689e34e3bf7be9690c02e49c651443d718a4e23bf6f44`
+  (rebuilt 2026-12-17 11:26 UTC after the 1.0.0c unique/mod pass).
   Trade cache: **2026-12-17 02:46 UTC** (4,378 items, 9,447 stat entries);
   pinned at `.tools/refresh/trade-cache-20261217/`.
-- **Expected uniques:** **67 / 67** base-mapped, **56** with local modifiers.
-  11 missing layouts use the live trade listing layout at price-check time:
-  `Belmund's Bane`, `Belmund's Bandolier`, `Reins of the Lord`, `Cradle of Blood`,
-  `Penance`, `Sable Edge`, `Makoto`, `Pale Sovereign's Demand`, `Greentusk`,
-  `The Watcher in the Dark`, `Vile Communion`.
-- **Unique identities:** 488 of 528 names have at least one local modifier row.
-  The other 40 are the 11 expected above + 10 unique tablets + 6 unique relics +
-  13 other names (including `Prism of Belief`, `Loreweave`, `Tabula Rasa`,
-  trade-only/legacy uniques); they need a PoE2DB/PoB layout source. Variant rows
-  (`Pre 0.x`/`Current`, `Runemastered`/`Runeforged`) are intentional.
+- **Expected uniques:** **67 / 67** base-mapped, **66** with local modifiers.
+  The one remaining expected layout is **Pale Sovereign's Demand**: its printed
+  lines are random Lesser/Moderate/Greater Affinity grants (19/59/19 options,
+  Divine rerollable), so it stays on the live trade-listing layout / item tooltip
+  instead of a fixed local layout. The other 10 previously missing expected
+  uniques now have local layouts: `Belmund's Bane`, `Belmund's Bandolier`,
+  `Reins of the Lord`, `Cradle of Blood`, `Penance`, `Sable Edge`, `Makoto`,
+  `Greentusk`, `The Watcher in the Dark`, `Vile Communion`.
+- **Unique identities:** **499** of 528 names have at least one local modifier
+  row; **29** do not (Pale Sovereign's Demand + 28 trade-only/random/layout-less
+  names such as `Prism of Belief`, `Loreweave`, `Tabula Rasa`, 10 unique tablets
+  and 6 unique relics). Variant rows (`Pre 0.x`/`Current`,
+  `Runemastered`/`Runeforged`) are intentional. Bonus 1.0.0c layout repairs:
+  Thunderstep (1.0 rework: Studded Boots + legacy Steeltoe Boots), Agnar (both
+  bases + Fangs of Agnar grant), Solerai's Radiance (Blazing Glare/Charm
+  Slots/implicit), Grip of Kulemak (fixed mods; random Volatility removed).
 - **No PoE 1 leak:** PoB carries `ClusterJewels.json`, but PoE 2 1.0 has no
   Cluster Jewels (no cluster bases; GGG's exporter marks `cluster_jewels` a PoE 1
   module); the build no longer ingests it. The 29 trade `INCOMPLETE` placeholders
@@ -160,13 +172,29 @@ does not know the exact client patch label, so prefer the direct export.
   Skills` options (most likely Prism of Belief; 1.0.0b can roll new skills + Rhoa Mount),
   Allocates/Forgemark options, and 3 rune + 3 desecrated ids now used by 9
   additional type-scoped mappings. 98 new ids have no local modifier text yet.
-- **1.0.0b relevant:** Atsak's Sight Current variant has 30–40% crit and still
-  `Critical Hits Poison the enemy`; the Ambushing Hits wording is future. The
-  Mutable Star Hotfix 1 was server-side armour, not an item-text change.
-- **Upcoming (not in 1.0.0b):** Dec 16 "What We Are Working On" announces new
-  **Enriched Crimson Amulet** and **Enriched Bloodstone Amulet** bases (Hunting
-  Grounds) plus Shadow/Duelist/league changes; neither base exists in the current
-  client export. Re-export and rebuild when that patch lands.
+- **1.0.0c relevant:** Atsak's Sight now grants **“Ambushing Hits inflict
+  Poison”** (was Critical Hits); Igniferis restores **Recover 4 Life for every
+  0.5 Life Recovery per second from Regeneration every 4 seconds** (affects
+  existing items) and its Warmth quality is 0–10% increased speed of Recoup
+  Effects; Warmth/Perfect Draw/Explosive Shots quality changes are granted-skill
+  quality, not item modifiers. Blood Marked amulets now leech **30%** of
+  Physical Attack Damage on Opening Blows (was 1%; Divine Orb updates existing
+  items). Thunderstep can drop again (its local layout was stale from the 1.0.0
+  rework and is now fixed); Grip of Kulemak no longer rolls Volatility; Pale
+  Sovereign's Demand sign/negative affinity values and Rage on Hit were fixed.
+  Atsak/Igniferis/Blood Marked are updated in both `unique-definitions-1.0.json`
+  (unique layouts) and `mod-overrides-1.0c.json` (`modifiers` + trade stat
+  mapping). More detail: [docs/POE2-1.0.0c-RESEARCH.md](../../docs/POE2-1.0.0c-RESEARCH.md)
+  and [docs/POE2-DATA-AUDIT-2026-12-17.md](../../docs/POE2-DATA-AUDIT-2026-12-17.md).
+- **Still pending (not in 1.0.0b or 1.0.0c):** Dec 16 "What We Are Working On"
+  announced new **Enriched Crimson Amulet** / **Enriched Bloodstone Amulet**
+  bases (Hunting Grounds), Bat Idol, Scattered Fragments, Toxic Residue and
+  Runeforging outcomes for reworked/new uniques; none are in the 1.0.0c client
+  export or notes. PoE2DB shows a Runeforging outcome for Shiversting, while
+  several other 1.0 uniques show none, so that batch is still partial. The
+  unknown-owner 1.0.0c unique mod `UniqueColdDamageOnWeapon1` ((100–140)%
+  increased Cold Damage) is not attached to any item; re-check when the next
+  patch or PoB unique refresh lands.
 
 ### 0.98.6 data-input notes (historical)
 
@@ -188,8 +216,8 @@ node scripts/build-poe2-matrix-db.mjs
 node scripts/audit-poe2-matrix.mjs
 ```
 
-The audit reports `dataEra: "1.0"`, `expectedUniques.found: 67` and
-`withMods: 56`.
+The audit reports `dataEra: "1.0"`, `expectedUniques.found: 67`,
+`withMods: 66` (Pale Sovereign's Demand is runtime-only) and `failures: []`.
 
 ## 1.0 update checklist (historical)
 

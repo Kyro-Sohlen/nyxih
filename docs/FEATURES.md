@@ -1,10 +1,49 @@
 # Nyxih — Features
 
-**Status:** current as of 0.108.6 (2026-12-17)
+**Status:** current as of 0.108.8 (2026-12-17)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 0.108.8 highlights (2026-12-17)
+
+- **1.0.0c endgame guide and maps:** the PoE2 leveling card now has 7 groups,
+  including **Endgame, maps & Conquerors (1.0.0c)** — the 10 new endgame maps
+  (Cabaret, Cloister, Colony, Domicile, Ghetto, Mausoleum, Mezzanine, Plaza,
+  Septic, Wharf; all with Endgame Act 5 bosses), Estate/Farmlands/Prison
+  hideouts, Conquerors gold/troop/supply changes, Sanguar renames, Blood Marked
+  30%, and the Lumerius/Act 6 boss tuning. **Runeforging** is described as it
+  actually is: 1.0.0c's notes do not list the promised outcomes for reworked/
+  new uniques, so the card says to check the anvil rather than promising them.
+  The area index is rebuilt from 1.0.0c (`world_areas`): 18 map names changed
+  (10 new maps + renames such as Kingdom's Edge→Deserted and Academy→Epitaph);
+  counts stay 557 classified / 199 maps; map detection adds the new names.
+  See [POE2-1.0.0c-RESEARCH.md](POE2-1.0.0c-RESEARCH.md).
+- **PoE1 leveling tips:** expanded from 4 to **7 groups** for parity with PoE2
+  — *Weapons, flasks & links*, *Crafting, vendors & loot* and *Act rewards to
+  grab* added. Audited against PoE **3.30.0f** + hotfix: safe-zone XP formula
+  (`floor(3 + level/16)` levels of difference), Blood Aqueduct Act 9 area level
+  61 / full XP to 68, socket caps 4/5/6 at ilvl 25/35/50, Kitava −30% includes
+  chaos, Izaro mechanics/Darkshrines, exactly 20 respec points, and 3.30's
+  Wisdom 15 gold / Transmutation for Augmentation / 1-Scouring all-white bench
+  sockets / Item Tiers 2–5 from Act 6 / Act 7 Wildwood / Act 9 Mirage.
+- **Unique layouts and 1.0.0c item text:** 10 of 11 missing expected uniques now
+  have local layouts; **Pale Sovereign's Demand** stays runtime-only because
+  its printed lines are random Lesser/Moderate/Greater Affinity grants.
+  Atsak's Sight (Pre 0.1.1 + Current + Runemastered) and Igniferis now carry
+  “Ambushing Hits inflict Poison” / “Recover 4 Life for every 0.5 Life Recovery
+  per second from Regeneration”; stale Thunderstep (1.0 rework: Studded Boots +
+  legacy Steeltoe Boots), Agnar, Solerai's Radiance and Grip of Kulemak layouts
+  were repaired. The general modifier table and trade mapping now carry Atsak,
+  Igniferis and the new Blood Marked 30% leech
+  (`explicit.stat_2352969338`), via `mod-overrides-1.0c.json`. DB: 12,989
+  modifiers, 4,218 unique mod rows, 499/528 names with local layouts, 67/67
+  expected uniques (66 local), 38,279 trade mappings. See
+  [POE2-DATA-AUDIT-2026-12-17.md](POE2-DATA-AUDIT-2026-12-17.md).
+
+Screenshots: [PoE2 1.0.0c leveling tips + endgame group](../Documentation/media/guide-tips-poe2.png) ·
+[PoE1 3.30.0f leveling tips (7 groups)](../Documentation/media/guide-tips-poe1.png).
 
 ## 0.108.7 highlights (2026-12-17)
 
@@ -736,18 +775,22 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   unique layouts are POB-sourced** (`data/poe1/pob/Uniques/`), not from the GGG
   client, because the client has no unique→base/mod relation.
 - PoE2 data was rebuilt from the installed **1.0.0c** client (Steam build
-  `27434897`) and the **2026-12-17 02:46 UTC** trade cache (0.108.6):
-  5,062 bases, 12,988 mods, 2,476 gems, 830 unique rows / 528 names, 38,278
-  trade mappings, 9,447 trade-stat rows, 67/67 expected 1.0 uniques (56 with
-  local mods). 1.0.0c adds 1 mod and 2 stats over 1.0.0b and renames the three
-  Conquerors Reforging currencies to Sanguar Resin/Thread/Oil. The 0.108.4
-  build also removed 29 `INCOMPLETE` trade placeholders and 177 PoE1 Cluster
-  Jewel modifiers, fixed 38 inverted unique ranges, and gates those classes of
-  defect in the audit. Open gaps (11 expected uniques without local layouts,
-  40 names without a local layout, 2,813 unmapped modifiers) are documented in
-  [POE2-DATA-AUDIT-2026-12-16.md](POE2-DATA-AUDIT-2026-12-16.md) and
-  [POE2-DATA-AUDIT-2026-12-17.md](POE2-DATA-AUDIT-2026-12-17.md); nothing is
-  fabricated to fill them.
+  `27434897`) and the **2026-12-17 02:46 UTC** trade cache; 0.108.8 adds the
+  1.0.0c unique/mod pass: **5,062** bases, **12,989** mods, **2,476** gems,
+  **830** unique rows / **528** names, **4,218** unique mod rows, **38,279**
+  trade mappings, **9,447** trade-stat rows, **67/67** expected 1.0 uniques
+  (**66** with local layouts; Pale Sovereign's Demand runtime-only), **499/528**
+  names with local layouts. 1.0.0c adds 1 mod and 2 stats over 1.0.0b, one
+  unknown-owner unique-generation mod (`UniqueColdDamageOnWeapon1`), and
+  renames the three Conquerors Reforging currencies to Sanguar Resin/Thread/Oil.
+  0.108.8 also repairs the stale Thunderstep/Agnar/Solerai/Grip layouts and
+  updates Atsak's Sight, Igniferis and Blood Marked 30% in the general modifier
+  table. Open gaps (Pale Sovereign's Demand's random affinities, 28 non-expected
+  names without local layouts, 6 untraded 1.0 uniques not in the DB, 2,782
+  unmapped modifiers, pending Runeforging outcomes) are documented in
+  [POE2-DATA-AUDIT-2026-12-17.md](POE2-DATA-AUDIT-2026-12-17.md) and
+  [POE2-1.0.0c-RESEARCH.md](POE2-1.0.0c-RESEARCH.md); nothing is fabricated to
+  fill them.
 - PoE2 guide additions (0.108.4): 24 Weapon Set points and their Act 2
   sources, Weapon Set mechanics/III, Finn/Vagrant's Brew and charm rewards,
   Candlemass, Sacrificial Heart drop/dagger, Venom Crypts values, Ancient Vows,
@@ -774,12 +817,30 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 
 ## 7. Known gaps (current)
 
-- **PoE2 unique layouts** are absent from client data; unique pricing falls back to name/base and parsed modifiers. Remediation plan: `docs/poe2-unique-catalog-plan.md`.
-- The legacy manual unique table does not contain **65 GGG-listed 1.0 uniques** whose base mapping is not present in the client export. Do not guess their bases. 22 of them can be mapped from client visual identity; the other 43 need targeted observation.
-- **Acts 5–6 PoE2 guidance** is pending; only area names are verified.
-- Acts 1–4 PoE2 guidance is pre-1.0 community guidance and may differ from live 1.0.
-- Live **Soul Core** pricing still needs verification against the trade API.
-- `npm run validate:data` reports pre-existing PoE1 campaign JSON shape errors (`act9`/`act10`); unrelated to PoE2.
+- **PoE2 unique layouts:** 499/528 names have local layouts; 67/67 expected 1.0
+  uniques are base-mapped and **66** have local layouts. **Pale Sovereign's
+  Demand** is deliberately runtime-only (random affinity grants; a fixed layout
+  would pin one roll or fake a generic line); 28 non-expected names (including
+  `Prism of Belief`, `Loreweave`, `Tabula Rasa`, 10 unique tablets and 6 unique
+  relics) have no local layout and use live listings/parsed mods. Six untraded
+  1.0 uniques (`Echo of Kalandra`, `Gatecrasher`, `Graveturn Bell`, `Requiem`,
+  `Silver Wolves Heirloom`, `Zalatl's Ire`) are not in the DB; bases are not
+  guessed.
+- **1.0.0c still-pending content:** Runeforging outcomes for reworked/new
+  uniques are not in the 1.0.0c notes or client export (PoE2DB shows Shiversting
+  only); Enriched Crimson/Bloodstone Amulets, Bat Idol, Scattered Fragments and
+  Toxic Residue are not live; `UniqueColdDamageOnWeapon1` has no known owner.
+  Pale Sovereign's Demand's 1.0.0c affinity-sign fixes are in the affinity pool
+  (not a fixed layout).
+- **PoE1 data version:** the PoE1 game/item database and campaign steps remain
+  **3.27.0**, while the live game and the guide/tips are verified against
+  **3.30.0f**. A PoE1 item/mod data refresh is a separate pass.
+- **PoE2 guide:** Acts 1–6 and the leveling tips are verified through 1.0.0c +
+  Hotfix/Hotfix 2; boss tactics remain community-sourced (`[C]`), not
+  client-verified. PoE1 Labyrinth readiness numbers are likewise `[C]`.
+- **Other:** live **Soul Core** pricing still needs verification; 2,782
+  modifiers are unmapped; `npm run validate:data` reports pre-existing PoE1
+  campaign JSON shape warnings (`act9`/`act10`).
 
 ---
 

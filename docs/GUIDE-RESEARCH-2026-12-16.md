@@ -5,6 +5,14 @@
 
 This file supplements [GUIDE-RESEARCH.md](GUIDE-RESEARCH.md) and [POE2-ACT4-5-RESEARCH.md](POE2-ACT4-5-RESEARCH.md). It does not rewrite the 2026-12-14 research; it adds post-1.0.0b facts and corrections.
 
+> **Historical as of 2026-12-17.** 1.0.0c shipped (plus Hotfix/Hotfix 2; see
+> [POE2-1.0.0c-RESEARCH.md](POE2-1.0.0c-RESEARCH.md)): 10 maps, 3 hideouts,
+> Conquerors changes, Lumerius/Beast tuning, Atsak's Sight/Igniferis/Blood
+> Marked. 1.0.0c still has no Enriched Crimson/Bloodstone Amulets, Bat Idol,
+> Scattered Fragments, Toxic Residue or Runeforging outcomes in its notes or
+> client export. No campaign area, waypoint or reward changed. The body below
+> is the 2026-12-16 record; the current guide tips are 7 groups per game.
+
 ## TL;DR
 
 - **Latest official patch at cutoff:** **[1.0.0b](https://pathofexile2.com/community/post/8442)** (2026-12-14 21:35 CET) plus **Hotfix 1–3** (2026-12-14/15). **[V]** No 1.0.0c, 1.0.1 or Hotfix 4 was found by ~00:10 CET on 2026-12-17; the wiki [Version 1.0.0b](https://www.poe2wiki.net/wiki/Version_1.0.0b) page (latest revision 2026-12-16 20:27 CET) lists Hotfixes 1–3 only. **[V]**
