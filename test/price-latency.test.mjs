@@ -141,7 +141,8 @@ test('price popup shows the painted preview/result without a fixed readiness del
   // The old fixed 150 ms timer before priceReady() was the main display delay.
   assert.doesNotMatch(source, /function signalPriceReady\(\)[\s\S]{0,500}?setTimeout\([\s\S]{0,120}?150\)/);
   assert.match(source, /function finishInitialPaint\(\)/);
-  assert.match(source, /await requestFit\(\{ immediate: true \}\)/);
+  assert.match(source, /const fit = requestFit\(\{ immediate: true \}\)/);
+  assert.match(source, /setTimeout\(send, 40\)/, 'hidden-window rAF wait is capped');
   // No short fallback: it used to reveal the full-height loading card before
   // the item/stats preview finished fitting.
   assert.doesNotMatch(source, /scheduleReadyFallback|readyFallbackTimer/);
@@ -170,6 +171,8 @@ test('price window warm-up hides creation cost and ownership overlaps the copy s
   assert.ok(ownershipAt > 0 && copyAt > ownershipAt, 'ownership starts before the copy work');
   assert.match(open, /event: 'price-timing'/);
   assert.match(open, /readyAfterBeginMs/);
+  assert.match(open, /pending: true/, 'the hidden price renderer is woken while copying');
+  assert.match(open, /setTimeout\(done, 1500\)/, 'loading fallback is generous, not a 600 ms flash');
 });
 
 test('price window opens on the item and stats first; prices fill in later', () => {

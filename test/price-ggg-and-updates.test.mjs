@@ -45,6 +45,53 @@ test('Obsidian Dagger base implicit is treated as base-guaranteed, not unfiltera
   assert.equal(result.item?.baseImplicit, 'Ambushing Hits with this weapon inflict Bleeding');
 });
 
+test('magic affixed weapon resolves its base before base implicit and local/global crit twins', async () => {
+  // Real magic-item copy shape: the name line is "Wicked Obsidian Dagger of
+  // Menace" with NO separate base-type line. The base must be resolved before
+  // base implicits and identical stat twins are classified.
+  const result = await priceCheck({
+    itemText: `Item Class: Daggers
+Rarity: Magic
+Wicked Obsidian Dagger of Menace
+--------
+Physical Damage: 17-49
+Critical Hit Chance: 18.40%
+Attacks per Second: 1.80
+--------
+Requires: Level 33, 39 Dex, 29 Int
+--------
+Item Level: 37
+--------
+{ Implicit Modifier — Damage, Physical, Attack }
+Ambushing Hits with this Weapon inflict Bleeding
+--------
+{ Prefix Modifier "Wicked" (Tier: 6) — Damage, Physical, Attack }
+69(65-84)% increased Physical Damage
+{ Suffix Modifier "of Menace" (Tier: 6) — Critical }
+15(10-16)% increased Critical Hit Chance
+`,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir: process.env.APPDATA ? `${process.env.APPDATA}/Nyxih/cache` : undefined
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.item?.baseType, 'Obsidian Dagger');
+  assert.equal(result.exactBase, true);
+  assert.equal(result.baseImplicit, 'Ambushing Hits with this weapon inflict Bleeding');
+  assert.deepEqual(result.unmatched, []);
+  const crit = result.filters.find(
+    (filter) => filter.enabled && /increased Critical Hit Chance/i.test(filter.display || '')
+  );
+  assert.ok(crit, 'the 15% increased Critical Hit Chance suffix is an enabled filter');
+  assert.equal(crit.id, 'explicit.stat_2375316951', 'local weapon crit stat, not the global twin');
+  assert.equal(crit.min, 15);
+  const phys = result.filters.find(
+    (filter) => filter.enabled && /increased Physical Damage/i.test(filter.display || '')
+  );
+  assert.equal(phys?.id, 'explicit.stat_1509134228');
+});
+
 test('multi-line Vaal base implicit also pins the base and stays out of unmatched', async () => {
   const result = await priceCheck({
     itemText: `Item Class: Daggers

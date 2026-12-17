@@ -331,3 +331,35 @@ fires once, 10 raw stats render, fit 444; full preview shows filters +
 Searching… + Fetching live listings…; final result shows listings. Source logs
 after the fix should show `shown` with an item-sized window height and no
 preview-less reveal.
+
+## Magic base resolution + first-press stall (0.110.7)
+
+Two separate problems surfaced with a magic dagger:
+
+1. **Base implicit + local/global crit twin.** Real magic copy has only the
+   affixed name line (`Wicked Obsidian Dagger of Menace`) and no separate base
+   line. The parser stored the whole name as `baseType`, so the base was not
+   resolved before base implicits and stat twins were classified: Obsidian
+   Dagger's bleeding implicit was unmatched and the 15% increased Critical Hit
+   Chance suffix picked the global crit stat (`explicit.stat_587431675`) and
+   returned no listings. Resolving the base from GGG's item list immediately
+   after parsing (before implicit/stat classification) fixes both:
+   `baseType = Obsidian Dagger`, `baseImplicit = Ambushing Hits with this
+   weapon inflict Bleeding`, `unmatched = []`, crit id
+   `explicit.stat_2375316951`. A live probe of the dagger returned 10 listings /
+   360 total with the enabled query `weapon.dps=55`, `weapon.aps=1.7`,
+   `weapon.crit=17.1`, `explicit.stat_1509134228=66`,
+   `explicit.stat_2375316951=15`.
+2. **First press still showed the loading card.** At 18:00:22 the first
+   check after idle had `readyAfterBeginMs = 614 ms`, just over the 600 ms
+   loading fallback; the hidden price renderer had deferred its readiness
+   animation frame and the fit round-trip. 0.110.7 wakes the renderer while the
+   copy runs (`price-begin { pending: true }`), starts the fit IPC immediately
+   but caps the wait at 40 ms, caps the readiness frame wait at 40 ms, and moves
+   the last-resort reveal to 1500 ms. The window now shows the painted item/
+   stats without a full-height loading flash.
+
+Regression coverage: `test/price-ggg-and-updates.test.mjs` now rebuilds the
+user's magic dagger copy (no base line) and asserts base, implicit, unmatched,
+local crit id and enabled filters. `test/price-latency.test.mjs` pins the capped
+readiness, pending wake-up and 1500 ms fallback. Full suite: 506 pass.

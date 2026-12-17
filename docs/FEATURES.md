@@ -1,10 +1,23 @@
 # Nyxih — Features
 
-**Status:** current as of 0.110.6 (2026-12-17)
+**Status:** current as of 0.110.7 (2026-12-17)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 0.110.7 highlights (2026-12-17)
+
+- **Magic weapon base and implicit resolution:** a magic item whose copied
+  text has no separate base line (`Wicked Obsidian Dagger of Menace`) resolves
+  its base from GGG's item list before implicits and stat twins are classified.
+  Obsidian Dagger's bleeding implicit becomes a base-implicit row (pins the
+  exact base, no "read but not filterable"), and the weapon's 15% increased
+  Critical Hit Chance uses the local weapon crit stat rather than the
+  identical global twin. Live check: 10 listings, 360 total, no unmatched.
+- **No first-press loading card:** hidden-window wake-up overlaps the copy,
+  readiness is capped at 40 ms instead of waiting for a deferred animation
+  frame, fit does not block showing, and the loading fallback is 1500 ms.
 
 ## 0.110.6 highlights (2026-12-17)
 

@@ -1810,6 +1810,14 @@ async function openPriceCheck(options = {}) {
   // Drop the previous item immediately, before the clipboard/keyboard work.
   // Otherwise the old card stays on screen for the whole copy delay.
   if (win.isVisible()) win.hide();
+  // Wake the hidden renderer while the copy runs. A long-hidden price window can
+  // take a few hundred ms to process its first IPC; pre-drawing the loading state
+  // here means the item/stats preview is not stuck behind that wake-up.
+  try {
+    win.webContents.send('nyxih:price-begin', { pending: true });
+  } catch {
+    /* window closing */
+  }
 
   // Ownership is independent of copying, parsing and painting. Start it now so
   // the first visible frame does not wait for another up-to-250 ms ownership
@@ -1921,7 +1929,9 @@ async function openPriceCheck(options = {}) {
       resolve();
     };
     ipcMain.once('nyxih:price-ready', done);
-    setTimeout(done, 600);
+    // Last-resort reveal if no painted preview/result arrives. Kept generous so
+    // a slow first render never flashes the full-height loading card.
+    setTimeout(done, 1500);
   });
 
   // A visible popup still shows the previous item until the renderer paints the

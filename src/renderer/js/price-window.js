@@ -109,26 +109,32 @@ function resetReadyCycle() {
 function signalPriceReady() {
   if (readySignaled) return;
   readySignaled = true;
-  // The window is still hidden; one frame after the final fit makes sure the
-  // sized layout is ready to present.
+  let sent = false;
+  const send = () => {
+    if (sent) return;
+    sent = true;
+    try {
+      window.nyxih.priceReady();
+    } catch {
+      /* older preload */
+    }
+  };
+  // A hidden window can defer requestAnimationFrame for hundreds of ms after
+  // idle (the old first-press stall). Wait at most one short frame for the
+  // fitted layout, then tell main to show the already-painted DOM.
   requestAnimationFrame(() => {
-    setTimeout(() => {
-      try {
-        window.nyxih.priceReady();
-      } catch {
-        /* older preload */
-      }
-    }, 0);
+    setTimeout(send, 0);
   });
+  setTimeout(send, 40);
 }
 
 async function finishInitialPaint() {
   if (readySignaled) return;
-  try {
-    await requestFit({ immediate: true });
-  } catch {
-    /* resizing is cosmetic; still show the painted card */
-  }
+  // Start the fit (measure + IPC invoke) immediately, but do not hold the window
+  // for its round-trip: main applies the fit before showing, and the item/stats
+  // are already in the DOM.
+  const fit = requestFit({ immediate: true }).catch(() => {});
+  await Promise.race([fit, new Promise((resolve) => setTimeout(resolve, 40))]);
   signalPriceReady();
 }
 

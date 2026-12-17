@@ -3691,6 +3691,26 @@ async function priceCheck({
     item.variant = nameVariant[1].toLowerCase();
   }
 
+  // Magic items copied from the game often have only the affixed name line
+  // ("Wicked Obsidian Dagger of Menace") and no separate base-type line. The
+  // parser cannot know which words are the base, so resolve it from GGG's item
+  // list now — before base implicits and identical stat twins are classified.
+  // Otherwise the whole magic name is treated as the base, Obsidian Dagger's
+  // bleeding implicit becomes "not filterable", and local/global crit twins are
+  // resolved to the wrong GGG stat.
+  if ((item.rarity === 'magic' || item.rarity === 'rare') && (!item.baseType || item.baseType === item.name)) {
+    try {
+      const items = await loadItems({ cacheDir, game });
+      const resolved = baseFromName(item.name, items.bases) || baseFromName(item.baseType, items.bases);
+      if (resolved) {
+        item.baseType = resolved;
+        item.typeLine = resolved;
+      }
+    } catch {
+      /* item index is optional; the later base lookup still tries */
+    }
+  }
+
   // Publish the parsed item itself first: the price window can open with the
   // item and its raw stats while trade-stat resolution, item lookup, search and
   // fetch are still running. The full preview below replaces this with the

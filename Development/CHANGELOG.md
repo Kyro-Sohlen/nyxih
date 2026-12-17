@@ -1,5 +1,96 @@
 # Changelog
 
+## 0.110.7 - 2026-12-17 — magic weapon base/stat fix + no first-press loading card
+
+### What the user reported
+
+- A magic dagger (`Wicked Obsidian Dagger of Menace`, Obsidian Dagger base)
+  showed **"Ambushing Hits with this Weapon inflict Bleeding"** under **READ BUT
+  NOT FILTERABLE**, although the trade site has it as an implicit.
+- The price check found **0 listings** because it selected the wrong
+  `#% increased Critical Hit Chance` stat; GGG has two identical stat names
+  (global vs local weapon crit).
+- Price checking still did not feel faster: a full-height **"reading the
+  item…"** loading screen appeared on the first press.
+
+### Root causes
+
+- **Magic copy has no separate base line.** The parser assumed magic items
+  print `name` + `base type` like rares, so real magic copy
+  (`Wicked Obsidian Dagger of Menace` only) set `baseType` to the full magic
+  name. Base lookup and matrix-base context therefore failed before base
+  implicits and stat twins were classified:
+  - Obsidian Dagger's base implicit was not recognised → unmatched/read-only.
+  - The local/global crit twins could not be disambiguated → matrix picked
+    `explicit.stat_587431675` (global) instead of
+    `explicit.stat_2375316951` (local weapon).
+  - A later, late `items-ready` step corrected `baseType` from the item name,
+    which is why the card title still showed "Obsidian Dagger" while the
+    classification above had already gone wrong.
+- **Hidden price renderer wake-up.** On the first press after idle,
+  `readyAfterBeginMs` was **614 ms** (18:00:22 log) while main's loading
+  timeout was 600 ms, so main revealed the full-height loading card. The
+  readiness path waited on a hidden-window animation frame and on the fit
+  round-trip. Reproduced in the user's screenshot (519×923 "reading the
+  item…").
+
+### Changes
+
+- **Early base resolution (`client.js`):** for magic/rare items with no
+  separate base line (`!baseType || baseType === name`), resolve the base from
+  GGG's item list (`baseFromName`) right after parsing and before base
+  implicit/stat classification. The early item-only preview now also shows the
+  correct base.
+- **Correct implicit + local crit:** with the base resolved,
+  `Obsidian Dagger` is recognised as a special/vaal base; its bleeding implicit
+  becomes `baseImplicit` (excluded from unmatched, exact-base pin), and the
+  local crit twin resolves to `explicit.stat_2375316951`. Live check of the
+  user's dagger text: 10 listings, total 360, unmatched `[]`, enabled query
+  filters `weapon.dps=55`, `weapon.aps=1.7`, `weapon.crit=17.1`,
+  `explicit.stat_1509134228=66`, `explicit.stat_2375316951=15`.
+- **No first-press loading flash:**
+  - main sends a `price-begin { pending: true }` warm-up while the copy runs,
+    waking the hidden price renderer before the real preview;
+  - `finishInitialPaint` starts the fit IPC immediately but races it against
+    40 ms instead of awaiting a hidden round-trip;
+  - `signalPriceReady` races a hidden-window animation frame against a 40 ms
+    cap;
+  - the last-resort loading reveal moved from 600 ms to **1500 ms**.
+- No change to the 0.110.5 early item/stats preview or loading-prices rows.
+
+### Verification
+
+- `test/price-ggg-and-updates.test.mjs`: new regression test for the real magic
+  dagger copy (no base line) asserting base `Obsidian Dagger`, base implicit,
+  unmatched `[]`, local crit id, and enabled prefix/suffix filters.
+- `test/price-latency.test.mjs`: updated for the capped readiness, pending
+  wake-up and 1500 ms last-resort timeout.
+- Full suite: **506 pass / 0 fail**; data audits and overlay input audit (125)
+  pass.
+- Live PoE2 probe of the dagger: preview item-only at ~6 ms, stats/items ready
+  at 49 ms, search/fetch completed in 2.83 s (network-dependent); result
+  **10 listings, total 360**, no unmatched mods.
+- Renderer harness previously confirmed no loading reveal before the item
+  preview and raw stats + loading rows; re-checked after the timing changes.
+- **Source smoke:** first run hit the known trade-search feedback timing flake;
+  the clean rerun was `SMOKE_OK`, **85 captures**, 0 renderer errors,
+  `SMOKE_PRICE_OPEN` first **221 ms** / reopen **60 ms**.
+- **Installed verification (2026-12-17 19:30 CET):** built and installed
+  `dist\Nyxih-0.110.7-setup.exe` (145,452,002 bytes) over 0.110.6 (exit 0);
+  installed `Nyxih.exe` is 0.110.7 and packaged client/main/price files match
+  source. Installed smoke: `SMOKE_OK`, **stderr empty**, first **256 ms** /
+  reopen **64 ms**. User state restored; `Documents\Nyxih\Regex` byte-identical
+  (2 files); installed 0.110.7 relaunched.
+- **Release:** pending.
+
+### Files changed
+
+- `src/main/trade/client.js` (early magic/rare base resolution),
+  `src/main/main.js` (pending warm-up, 1500 ms last-resort reveal),
+  `src/renderer/js/price-window.js` (capped readiness, non-blocking fit),
+  `test/price-ggg-and-updates.test.mjs`, `test/price-latency.test.mjs`,
+  README/FEATURES/CHANGELOG/PRICE-CHECK-PERFORMANCE/version.
+
 ## 0.110.6 - 2026-12-17 — remove the "reading clipboard…" loading flash
 
 ### What the user reported

@@ -66,6 +66,24 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 0.110.7
+
+- **Magic weapon base, implicit and crit-twin fix (0.110.7).** Magic items
+  copied without a separate base line (e.g. `Wicked Obsidian Dagger of Menace`)
+  now resolve their base (`Obsidian Dagger`) before base implicits and stat
+  twins are classified. The Obsidian Dagger bleeding implicit is recognised as
+  a **base implicit** (pins the exact base; no longer listed as "read but not
+  filterable"), and the `15% increased Critical Hit Chance` suffix uses GGG's
+  **local weapon** crit stat (`explicit.stat_2375316951`) instead of the
+  identical global twin. A live check of the user's dagger now returns 10
+  listings / 360 total with no unmatched mods.
+- **First-press loading flash fixed (0.110.7).** The hidden price renderer is
+  woken while the clipboard copy runs, the readiness wait is capped at 40 ms
+  instead of waiting on a hidden-window animation frame, and the window no
+  longer waits for the fit round-trip before showing. The fallback loading
+  reveal moved from 600 ms to 1500 ms (last resort only), so the full-height
+  "reading the item…" card no longer appears before the item and stats.
+
 ## Status: 0.110.6
 
 - **No loading flash before the item (0.110.6).** The 140 ms readiness fallback
