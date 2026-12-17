@@ -178,7 +178,7 @@ test('budget warning is hidden while comfortable and shows a numeric-free note o
   assert.equal(RATE_BUDGET_FULL_NOTE.includes('%'), false);
 });
 
-test('the budget warning is wired through GGG limits, IPC and a hidden-by-default strip', () => {
+test('the budget warning is wired through GGG limits, IPC and a hidden-by-default text line under Search', () => {
   const limiter = read('src/main/trade/limiter.js');
   const http = read('src/main/trade/http.js');
   const ipc = read('src/main/ipc.js');
@@ -196,19 +196,27 @@ test('the budget warning is wired through GGG limits, IPC and a hidden-by-defaul
   assert.match(ipc, /ipcMain\.handle\('nyxih:trade:budget', \(\) => tradeBudget\(\)\);/);
   assert.match(preload, /tradeBudget: \(\) => ipcRenderer\.invoke\('nyxih:trade:budget'\)/);
   assert.match(html, /id="rate-budget-row"[^>]*hidden/);
-  assert.match(html, /role="progressbar"/);
-  assert.match(html, /aria-label="GGG trade request budget"/);
+  assert.match(html, /id="rate-budget-note"[^>]*aria-live="polite"/);
+  assert.doesNotMatch(html, /role="progressbar"|id="rate-budget"|rate-budget-fill/);
+  assert.ok(
+    html.indexOf('id="price-root"') < html.indexOf('id="rate-budget-row"') &&
+      html.indexOf('id="rate-budget-row"') < html.indexOf('</footer>'),
+    'budget warning sits under the price card/Search button and above the footer'
+  );
   // No numeric values inside the warning markup.
-  const row = html.slice(html.indexOf('id="rate-budget-row"'), html.indexOf('id="price-root"'));
-  assert.doesNotMatch(row.replace(/aria-valuenow="0"|aria-valuemin="0"|aria-valuemax="100"/g, ''), /\d/);
+  const row = html.slice(html.indexOf('id="rate-budget-row"'), html.indexOf('</footer>'));
+  assert.doesNotMatch(row, /\d/);
   assert.match(js, /import \{ budgetDisplay, RATE_BUDGET_TOOLTIP \} from '\.\/rate-budget\.js';/);
   assert.match(js, /budgetRow\.hidden = view\.hidden;/);
-  assert.match(js, /budgetFill\.style\.width = `\$\{view\.width\}%`;/);
+  assert.match(js, /budgetRow\.dataset\.state = view\.state;/);
+  assert.doesNotMatch(js, /budgetFill|budgetBar|aria-valuenow/);
   assert.match(js, /window\.nyxih\.tradeBudget\?\.\(\)/);
   assert.match(js, /setInterval\(\(\) => \{\s*\n\s*if \(!document\.hidden\) void refreshRateBudget\(\);\s*\n\s*\}, 1000\);/);
   assert.match(css, /\.rate-budget-row\[hidden\] \{\s*\n\s*display: none;/);
-  assert.match(css, /\.rate-budget \{\s*\n\s*flex: 1 1 auto;\s*\n\s*height: 2px;/);
-  assert.match(css, /\.rate-budget-row\[data-state="full"\] \.rate-budget-fill/);
+  assert.match(css, /\.rate-budget-row \{[\s\S]*?justify-content: center;/);
+  assert.match(css, /\.rate-budget-note \{[\s\S]*?font-size: 11px;/);
+  assert.doesNotMatch(css, /\.rate-budget \{|rate-budget-fill|height: 2px;/);
+  assert.match(css, /\.rate-budget-row\[data-state="full"\] \.rate-budget-note/);
   assert.match(main, /let rateBudgetOk = false;/);
   assert.match(main, /window\.nyxih\.tradeBudget\(\)/);
   assert.match(main, /if \(!rateBudgetOk\) throw new Error/);

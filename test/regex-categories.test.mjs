@@ -100,3 +100,67 @@ test('regex categories: create, assign, rename and delete without losing regexes
   assert.equal(library.list('regex').every((item) => !item.category), true);
   assert.equal(library.list('regex').length, 3);
 });
+
+test('regex palette narrows to a stacked, independently scrolling layout below ~280px', () => {
+  const html = fs.readFileSync(new URL('../src/renderer/regex-palette.html', import.meta.url), 'utf8');
+  const script = fs.readFileSync(new URL('../src/renderer/js/regex-palette.js', import.meta.url), 'utf8');
+
+  // Above 280px the two-pane layout is unchanged: fixed 124px category rail
+  // plus the flexible regex list, both scrolling vertically without sideways
+  // overflow. Body is the query container (full window width) so the break
+  // point lines up with the width the user resizes to in the standalone
+  // window and in the one-DOM overlay host.
+  assert.match(
+    html,
+    /body\s*\{[\s\S]*?overflow:\s*hidden;[\s\S]*?container-type:\s*inline-size;[\s\S]*?container-name:\s*palette;/
+  );
+  assert.match(html, /\.palette\s*\{[\s\S]*?padding:\s*27px 5px 5px;[\s\S]*?overflow:\s*hidden;[\s\S]*?-webkit-app-region:\s*drag;/);
+  assert.match(
+    html,
+    /\.palette-cats,\s*\n\s*\.palette-regexes\s*\{[\s\S]*?min-height:\s*0;[\s\S]*?overflow-y:\s*auto;[\s\S]*?overflow-x:\s*hidden;/
+  );
+  assert.match(html, /\.palette-cats\s*\{[\s\S]*?flex:\s*0 0 124px;/);
+  assert.match(html, /\.palette-regexes\s*\{[\s\S]*?flex:\s*1 1 auto;[\s\S]*?min-width:\s*0;/);
+  assert.match(html, /\.palette-body\s*\{[\s\S]*?min-width:\s*0;/);
+
+  // At 280px and below the category rail stacks above the regex list in one
+  // full-width column. The rail is capped at 42% of the body height, so both
+  // panes keep their own scrollbar at 140px window width.
+  const narrow = html.match(/@container palette \(max-width: 280px\)\s*\{[\s\S]*?\n      \}/);
+  assert.ok(narrow, 'narrow container query must exist');
+  const css = narrow[0];
+  assert.match(css, /\.palette-body\s*\{[\s\S]*?flex-direction:\s*column;[\s\S]*?gap:\s*4px;/);
+  assert.match(
+    css,
+    /\.palette-cats\s*\{[\s\S]*?flex:\s*0 0 auto;[\s\S]*?width:\s*100%;[\s\S]*?max-height:\s*42%;[\s\S]*?border-right:\s*0;[\s\S]*?border-bottom:\s*1px solid var\(--stroke\);/
+  );
+  assert.match(css, /\.palette-regexes\s*\{[\s\S]*?flex:\s*1 1 0;[\s\S]*?width:\s*100%;[\s\S]*?min-height:\s*0;/);
+  assert.match(css, /\.palette-cat\s*\{[\s\S]*?min-height:\s*25px;[\s\S]*?padding:\s*0 5px;/);
+  assert.match(css, /\.regex\s*\{[\s\S]*?min-height:\s*28px;[\s\S]*?padding:\s*0 7px;/);
+
+  // Full-width rows and ellipsis names mean nothing overflows horizontally;
+  // the full category/regex name stays available through title tooltips.
+  assert.match(html, /\.palette-cat\s*\{[\s\S]*?width:\s*100%;/);
+  assert.match(html, /\.regex\s*\{[\s\S]*?width:\s*100%;[\s\S]*?overflow:\s*hidden;[\s\S]*?text-overflow:\s*ellipsis;/);
+  assert.match(html, /\.palette-cat-name\s*\{[\s\S]*?overflow:\s*hidden;[\s\S]*?text-overflow:\s*ellipsis;[\s\S]*?white-space:\s*nowrap;/);
+  assert.match(html, /\.regex-name\s*\{[\s\S]*?overflow:\s*hidden;[\s\S]*?text-overflow:\s*ellipsis;[\s\S]*?white-space:\s*nowrap;/);
+  assert.match(script, /button\.title = label;/);
+  assert.match(script, /button\.title = category \? `\$\{item\.name\} · \$\{category\}` : item\.name;/);
+
+  // The title and close controls stay fixed in the top bar and clickable
+  // (no-drag) at every width.
+  assert.match(html, /<span class="palette-title">REGEX<\/span>/);
+  assert.match(html, /<button class="close" id="regex-close" title="Close" aria-label="Close">×<\/button>/);
+  assert.match(html, /\.close\s*\{[\s\S]*?-webkit-app-region:\s*no-drag;/);
+  assert.match(html, /\.palette-body\s*\{[\s\S]*?-webkit-app-region:\s*no-drag;/);
+  assert.match(script, /document\.getElementById\('regex-close'\)/);
+  assert.match(script, /window\.nyxih\.regexHide\(\)/);
+
+  // The stacked layout is only reachable if the palette window can actually
+  // be narrowed below the 280px breakpoint (window.js owns the minimum; it was
+  // lowered from 380px to 140px for this change).
+  const windowSource = fs.readFileSync(new URL('../src/main/window.js', import.meta.url), 'utf8');
+  const minWidth = Number((windowSource.match(/const REGEX_PALETTE = \{[^}]*?minWidth:\s*(\d+)/) || [])[1]);
+  assert.ok(Number.isFinite(minWidth), 'REGEX_PALETTE.minWidth is defined in window.js');
+  assert.ok(minWidth <= 280, `palette minWidth ${minWidth} must allow the narrow stacked layout`);
+});

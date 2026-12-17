@@ -7,7 +7,9 @@ const require = createRequire(import.meta.url);
 const {
   priceCheck,
   applyAppliedFilterValues,
-  augmentUniqueBounds
+  augmentUniqueBounds,
+  corruptedUniqueDefaultMax,
+  groupMax
 } = require('../src/main/trade/client.js');
 const { buildQuery } = require('../src/main/trade/query.js');
 const { render: renderPrice } = await import('../src/renderer/js/views/price.js');
@@ -58,13 +60,25 @@ test('corrupted unique preview keeps Vaal rolls outside normal ranges as editabl
   assert.equal(byId['explicit.stat_3321629045'].min, 110);
   assert.equal(byId['explicit.stat_3981240776'].min, 119);
   assert.equal(byId['explicit.stat_2901986750'].min, 19);
+  // Smart caps from the original printed bands: 110 on 50-100 and 119 on the
+  // fixed 100 both cap at 122 (the corruption reroll ceiling); 19 caps at 20.
+  assert.equal(byId['explicit.stat_3321629045'].max, 122);
+  assert.equal(byId['explicit.stat_3981240776'].max, 122);
+  assert.equal(byId['explicit.stat_2901986750'].max, 20);
   for (const id of ['explicit.stat_3321629045', 'explicit.stat_3981240776', 'explicit.stat_2901986750']) {
-    assert.equal(byId[id].max, null, `${id} starts open-ended`);
     assert.equal(byId[id].corrupted, true, `${id} is marked corrupted`);
+    assert.ok(byId[id].max >= byId[id].min, `${id} keeps min <= max`);
   }
+  // Corrupted defence properties stay exact as printed (no 5% headroom).
+  assert.equal(byId['armour.ar'].min, 52);
+  assert.equal(byId['armour.es'].min, 34);
   // The +119(100) Spirit row must be a real numeric row, not a hidden presence.
   assert.equal(byId['explicit.stat_3981240776'].roll, 119);
   assert.equal(byId['explicit.stat_3981240776'].presence, false);
+  // The numberless line stays open-ended.
+  assert.equal(byId['explicit.stat_4187571952'].max, null);
+  const spiritKey = byId['explicit.stat_3981240776'].key;
+  const armourKey = byId['explicit.stat_3321629045'].key;
 
   const specs = result.filters
     .filter((filter) => filter.enabled)
@@ -80,6 +94,96 @@ test('corrupted unique preview keeps Vaal rolls outside normal ranges as editabl
   assert.equal(stats['explicit.stat_3321629045'].min, 110);
   assert.equal(stats['explicit.stat_3981240776'].min, 119);
   assert.equal(stats['explicit.stat_2901986750'].min, 19);
+  assert.deepEqual(stats['explicit.stat_3321629045'], { min: 110, max: 122 });
+  assert.deepEqual(stats['explicit.stat_3981240776'], { min: 119, max: 122 });
+  assert.deepEqual(stats['explicit.stat_2901986750'], { min: 19, max: 20 });
+  assert.equal(
+    body.query.stats[0].filters.find((filter) => filter.id === 'explicit.stat_4187571952').value,
+    undefined,
+    'the numberless row sends no min/max'
+  );
+  assert.deepEqual(body.query.filters.equipment_filters.filters.ar, { min: 52 });
+  assert.deepEqual(body.query.filters.equipment_filters.filters.es, { min: 34 });
+
+  // A user-typed maximum overrides the smart cap; lowering the minimum keeps it.
+  const customMax = await priceCheck({
+    itemText: ENFOLDING_DAWN,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir,
+    maxs: { [spiritKey]: 130 }
+  });
+  const customMaxSpirit = customMax.filters.find(
+    (filter) => filter.id === 'explicit.stat_3981240776'
+  );
+  assert.equal(customMaxSpirit.min, 119);
+  assert.equal(customMaxSpirit.max, 130);
+
+  const customMin = await priceCheck({
+    itemText: ENFOLDING_DAWN,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir,
+    mins: { [spiritKey]: 100, [armourKey]: 95 }
+  });
+  const customMinSpirit = customMin.filters.find(
+    (filter) => filter.id === 'explicit.stat_3981240776'
+  );
+  const customMinArmour = customMin.filters.find(
+    (filter) => filter.id === 'explicit.stat_3321629045'
+  );
+  assert.equal(customMinSpirit.min, 100);
+  assert.equal(customMinSpirit.max, 122, 'the smart cap survives a lowered minimum');
+  assert.equal(customMinArmour.min, 95);
+  assert.equal(customMinArmour.max, 122);
+});
+
+test('smart corrupted unique caps follow the printed band and handle signs safely', () => {
+  assert.equal(corruptedUniqueDefaultMax(92, { min: 50, max: 100 }), 100, 'inside band caps at the band max');
+  assert.equal(corruptedUniqueDefaultMax(119, { min: 100, max: 100 }), 122, 'fixed 100 corrupted to 119 caps at 122');
+  assert.equal(corruptedUniqueDefaultMax(110, { min: 50, max: 100 }), 122, '110 on 50-100 caps at 122');
+  assert.equal(corruptedUniqueDefaultMax(19, { min: 10, max: 20 }), 20, '19 on 10-20 caps at 20');
+  assert.equal(corruptedUniqueDefaultMax(130, { min: 100, max: 100 }), 130, 'never below the item roll');
+  assert.equal(corruptedUniqueDefaultMax(80, { min: 50, max: 75 }), 92, '122% of the band maximum, rounded up');
+  assert.equal(corruptedUniqueDefaultMax(0, { min: 10, max: 20 }), null, 'numberless rows have no cap');
+  assert.equal(corruptedUniqueDefaultMax(92, null), null);
+  assert.equal(corruptedUniqueDefaultMax(92, { min: 0, max: null }), null);
+  assert.equal(corruptedUniqueDefaultMax(92, { min: 0, max: Number.NaN }), null);
+  assert.equal(corruptedUniqueDefaultMax(Number.NaN, { min: 10, max: 20 }), null);
+
+  // Signed stats: max must never end up below min.
+  assert.equal(corruptedUniqueDefaultMax(-15, { min: -20, max: -10 }), -10);
+  assert.equal(corruptedUniqueDefaultMax(-8, { min: -20, max: -10 }), -8);
+  assert.equal(corruptedUniqueDefaultMax(-119, { min: -100, max: -50 }), -50);
+  for (const [roll, bounds] of [
+    [-15, { min: -20, max: -10 }],
+    [-25, { min: -20, max: -10 }],
+    [-8, { min: -20, max: -10 }],
+    [5, { min: -20, max: -10 }],
+    [-5, { min: 10, max: 20 }]
+  ]) {
+    const max = corruptedUniqueDefaultMax(roll, bounds);
+    assert.ok(max === null || max >= roll, `${roll} capped at ${max}`);
+  }
+
+  const corrupted = {
+    id: 'explicit.stat_1',
+    key: 'explicit.stat_1',
+    roll: 92,
+    normalBounds: { min: 50, max: 100 },
+    corrupted: true
+  };
+  assert.equal(groupMax(corrupted, {}), 100);
+  assert.equal(groupMax(corrupted, { 'explicit.stat_1': 130 }), 130, 'user max wins');
+  assert.equal(groupMax({ ...corrupted, presence: true }, {}), null);
+  assert.equal(
+    groupMax({ ...corrupted, roll: 3, text: '# to Level of all Melee Skills', exactRoll: true }, {}),
+    null,
+    '+level rows stay min-only even on a corrupted unique'
+  );
+  assert.equal(groupMax({ ...corrupted, corrupted: false }, {}), null);
 });
 
 test('presence-only unique fallback keeps the item values in the boxes instead of blanking them', () => {
@@ -88,7 +192,7 @@ test('presence-only unique fallback keeps the item values in the boxes instead o
       id: 'explicit.stat_3321629045',
       roll: 110,
       min: 110,
-      max: null,
+      max: 122,
       bounds: { roll: 110, min: 50, max: 100 },
       corrupted: true,
       enabled: true
@@ -97,7 +201,7 @@ test('presence-only unique fallback keeps the item values in the boxes instead o
       id: 'explicit.stat_3981240776',
       roll: 119,
       min: 119,
-      max: null,
+      max: 122,
       bounds: { roll: 119, min: 100, max: 100 },
       corrupted: true,
       enabled: true
@@ -106,31 +210,41 @@ test('presence-only unique fallback keeps the item values in the boxes instead o
       id: 'explicit.stat_2901986750',
       roll: 19,
       min: 19,
-      max: null,
+      max: 20,
       bounds: { roll: 19, min: 10, max: 20 },
       corrupted: true,
       enabled: true
     }
   ];
-  // A presence-only fallback sends { min: null } for all three rows.
+  // A presence-only fallback drops each minimum to null but keeps the smart
+  // corrupted cap (the item's normal band still bounds the market).
   applyAppliedFilterValues(filters, [
-    { id: 'explicit.stat_3321629045', min: null, max: null },
-    { id: 'explicit.stat_3981240776', min: null, max: null },
-    { id: 'explicit.stat_2901986750', min: null, max: null }
+    { id: 'explicit.stat_3321629045', min: null, max: 122 },
+    { id: 'explicit.stat_3981240776', min: null, max: 122 },
+    { id: 'explicit.stat_2901986750', min: null, max: 20 }
   ]);
   assert.deepEqual(filters.map((filter) => filter.min), [110, 119, 19]);
-  assert.deepEqual(filters.map((filter) => filter.max), [null, null, null]);
+  assert.deepEqual(filters.map((filter) => filter.max), [122, 122, 20]);
   assert.equal(filters[1].bounds.min, 100);
   assert.equal(filters[1].bounds.max, 100);
   assert.deepEqual(filters.map((filter) => filter.applied), [true, true, true]);
 
-  // User edits Spirit to 100: the applied value wins, the other rows stay intact.
+  // User edits Spirit to 100 with no max: the applied minimum wins, the other
+  // rows stay intact, and the smart cap stays unless the user overrides it.
   applyAppliedFilterValues(filters, [
-    { id: 'explicit.stat_3321629045', min: null, max: null },
+    { id: 'explicit.stat_3321629045', min: null, max: 122 },
     { id: 'explicit.stat_3981240776', min: 100, max: null },
-    { id: 'explicit.stat_2901986750', min: null, max: null }
+    { id: 'explicit.stat_2901986750', min: null, max: 20 }
   ]);
   assert.deepEqual(filters.map((filter) => filter.min), [110, 100, 19]);
+  assert.deepEqual(filters.map((filter) => filter.max), [122, 122, 20]);
+
+  // A user-typed maximum overrides the smart cap in the applied specs.
+  applyAppliedFilterValues(filters, [
+    { id: 'explicit.stat_3981240776', min: 100, max: 130 }
+  ]);
+  assert.equal(filters[1].min, 100);
+  assert.equal(filters[1].max, 130);
 });
 
 test('post-fetch unique bounds never clamp corrupted rows to uncorrupted listing ranges', () => {
@@ -148,7 +262,7 @@ test('post-fetch unique bounds never clamp corrupted rows to uncorrupted listing
       id: 'explicit.stat_3981240776',
       roll: 119,
       min: 119,
-      max: null,
+      max: 122,
       bounds: { roll: 119, min: 100, max: 100 },
       corrupted: true,
       enabled: true
@@ -169,9 +283,10 @@ test('post-fetch unique bounds never clamp corrupted rows to uncorrupted listing
   assert.equal(filters[0].bounds.min, 50);
   assert.equal(filters[0].bounds.max, 100);
   assert.equal(filters[0].max, 100);
-  // Corrupted row is untouched: 119 stays 119, no max, normal band only for the "!".
+  // Corrupted row is untouched: 119 stays 119, its smart cap (122) is not
+  // rewritten to the uncorrupted band max (100), normal band only for the "!".
   assert.equal(filters[1].min, 119);
-  assert.equal(filters[1].max, null);
+  assert.equal(filters[1].max, 122);
   assert.deepEqual(filters[1].bounds, { roll: 119, min: 100, max: 100 });
 });
 
@@ -182,9 +297,9 @@ test('renderer shows editable 110/119/19 minimums and the corrupted-roll hint af
     const filters = [
       { id: 'armour.ar', display: 'Armour', min: 52, max: null, roll: 52, bounds: null, corrupted: false, applied: true, enabled: true, property: true },
       { id: 'armour.es', display: 'Energy Shield', min: 34, max: null, roll: 34, bounds: null, corrupted: false, applied: true, enabled: true, property: true },
-      { id: 'explicit.stat_3321629045', display: '110(50-100)% increased Armour and Energy Shield', min: 110, max: null, roll: 110, bounds: { roll: 110, min: 50, max: 100 }, corrupted: true, applied: true, enabled: true, label: 'unique' },
-      { id: 'explicit.stat_3981240776', display: '+119(100) to Spirit', min: 119, max: null, roll: 119, bounds: { roll: 119, min: 100, max: 100 }, corrupted: true, applied: true, enabled: true, label: 'unique' },
-      { id: 'explicit.stat_2901986750', display: '+19(10-20)% to all Elemental Resistances', min: 19, max: null, roll: 19, bounds: { roll: 19, min: 10, max: 20 }, corrupted: true, applied: true, enabled: true, label: 'unique' },
+      { id: 'explicit.stat_3321629045', display: '110(50-100)% increased Armour and Energy Shield', min: 110, max: 122, roll: 110, bounds: { roll: 110, min: 50, max: 100 }, corrupted: true, applied: true, enabled: true, label: 'unique' },
+      { id: 'explicit.stat_3981240776', display: '+119(100) to Spirit', min: 119, max: 122, roll: 119, bounds: { roll: 119, min: 100, max: 100 }, corrupted: true, applied: true, enabled: true, label: 'unique' },
+      { id: 'explicit.stat_2901986750', display: '+19(10-20)% to all Elemental Resistances', min: 19, max: 20, roll: 19, bounds: { roll: 19, min: 10, max: 20 }, corrupted: true, applied: true, enabled: true, label: 'unique' },
       { id: 'explicit.stat_4187571952', display: 'Gain no inherent bonus from Intelligence', min: null, max: null, roll: 0, bounds: null, corrupted: true, applied: true, enabled: true, label: 'unique' }
     ];
     const html = renderPrice({
@@ -220,6 +335,21 @@ test('renderer shows editable 110/119/19 minimums and the corrupted-roll hint af
     ]) {
       assert.match(html, new RegExp(`value="${value}"\\s+data-min="${id.replace(/\./g, '\\.')}"`), `${id} keeps ${value}`);
     }
+    for (const [id, value] of [
+      ['explicit.stat_3321629045', '122'],
+      ['explicit.stat_3981240776', '122'],
+      ['explicit.stat_2901986750', '20']
+    ]) {
+      assert.match(
+        html,
+        new RegExp(`value="${value}"\\s+data-max="${id.replace(/\./g, '\\.')}"`),
+        `${id} shows the smart capped max ${value}`
+      );
+    }
+    // Corrupted defence properties stay at the printed value with an empty max.
+    assert.match(html, /value="52"\s+data-min="armour\.ar"/);
+    assert.match(html, /value=""\s+data-max="armour\.ar"/);
+    assert.match(html, /value="34"\s+data-min="armour\.es"/);
     assert.match(html, /data-min="explicit\.stat_3981240776"[^>]*title="Corrupted roll outside the normal range/);
     assert.match(html, /corrupted-roll-hint/);
     assert.match(html, /These boxes keep the item’s rolled values/);

@@ -2,7 +2,8 @@
 
 **Status:** live in **0.108.0** (2026-12-16); identity auto-fields in **0.108.1**
 (2026-12-16); community/support links in **0.108.2** (2026-12-16); SLIM
-community layout in **0.108.3** (2026-12-16). The Services menu, window and
+community layout in **0.108.3** (2026-12-16); region-free Services and trimmed
+identity card (2026-12-17). The Services menu, window and
 incoming-request popup run on the main-process bridge to the live backend
 (`services.nyxih.com`; backend source/ops are private in
 `Kyro-Sohlen/nyxih-services`; see
@@ -42,8 +43,9 @@ end of this file as history.
 | Screen | What it shows |
 | --- | --- |
 | Board | Live open listings from the backend (`GET /board`): Available-now sellers by default or all open listings; presence dots; category menu with live counts; search; game/league filter; cards with category-colour accent, seller character/class/level, rating from completed requests, price, structured details, Request / Report / Manage-listing actions. Your own listing is flagged “Your listing” and shows an incoming-request shortcut. Refresh button; error banner with Retry when offline. |
-| Link / identity modal | **Display name** is optional (“optional · defaults to character”; blank links and shows the character name). **Character** and **Level** are read-only fields auto-read from Client.txt (`auto from Client.txt · required`), with a **Refresh from Client.txt** button and live re-sync while the modal is open. If no character/level has been read yet (game not running/logged in, or no level-up line seen), the modal shows an inline explanation and disables Link/Save until you open the game and refresh; Character and Level stay read-only and are submitted from the auto values, never typed. **Contact IGN**, Region (“used for party play”) and Show level remain editable. The linked modal adds **Unlink this PC** and **Delete Services data**, each behind an explicit confirmation. |
-| Post a service | Category cards (Carries, Crafting services, Bulk exchange), subtype pills for carries, **required boss / trial dropdowns** (with Other fallback), **required title and description**, open spots, live card preview, icon-picked bulk item (from the local trade catalog; custom-name fallback when the catalog is unavailable), currency icon, safety rules and publish. Publishing creates a real 48 h listing through `servicesCreateListing` and lands in My listings / on the board. |
+| Link / identity modal | **Display name** is optional (“optional · defaults to character”; blank links and shows the character name). **Character** and **Level** are read-only fields auto-read from Client.txt (`auto from Client.txt · required`), with a **Refresh from Client.txt** button and live re-sync while the modal is open. If no character/level has been read yet (game not running/logged in, or no level-up line seen), the modal shows an inline explanation and disables Link/Save until you open the game and refresh; Character and Level stay read-only and are submitted from the auto values, never typed. **Contact IGN** and Show level remain editable; region is not collected, sent or shown anywhere. The linked modal adds **Unlink this PC** and **Delete Services data**, each behind an explicit confirmation. |
+| Your identity (sidebar & My listings panel) | Your display name and `L<level> · <class>` line, linked chip, the **Source** row (“Nyxih login · service token encrypted on this PC”), auto-AFK chip, presence buttons, **Edit identity / unlink**, and the Client.txt/Services status rows. The old Account, Character and Contact rows are gone: Character is already in the identity line/modal and the account/contact details are not needed on the card. |
+| Post a service | Category cards (Carries, Crafting services, Bulk exchange), subtype pills for carries, **required boss / trial dropdowns** (with Other fallback), **required title and description**, open spots, live card preview, icon-picked bulk item (from the local trade catalog; custom-name fallback when the catalog is unavailable), currency icon, safety rules and publish. Game and league stay in the form; there is no region field. Publishing creates a real 48 h listing through `servicesCreateListing` and lands in My listings / on the board. |
 | Requests | Seller-side live incoming cards (Accept / Invite / Decline / Copy reply / Copy `/invite` / Mark done / Open popup) with automatic open-spot sync from Client.txt, and buyer-side outgoing cards with status track, “I got the service”, Cancel, Copy request, and the review prompt (Good / Bad, optional short text, Post review, Skip remembered locally). The desk is the detailed control surface; the popup stays minimal. |
 | My listings | Your live open/paused/expired listings (`GET /me/listings`) with **Edit spots**, Bump, Pause/Resume, delete confirmation, open-spot counts, posting shortcut, linked-identity panel, rating totals, reviews modal and help. |
 | Incoming request popup | A **standalone bottom-centre window** (its own BrowserWindow, 468×188) — not a modal in Services, and it opens even while the big Services window is closed. It shows only: **New request**, the Nyxih divider, one line `@From Astra: Requested to join "T16 Waystone carry — 5 runs" for "30 Chaos"`, then **Invite** and **Decline**. Invite accepts + sends one `/invite Astra`; Decline closes the popup and sends one `/w Astra Your request for "…" was declined.`. No cards, message, code, reply/invite copy blocks or explanatory copy. Copy-fallback and server errors stay inside the popup as a notice. |
@@ -94,7 +96,11 @@ and release notes; the in-app copies are `src/renderer/assets/kofi-cup-white.png
   `userData/services-token.bin` via Electron `safeStorage` (DPAPI); the renderer
   never sees it and never calls the API. The linked-identity modal keeps Unlink
   and Delete behind explicit confirmations; nothing is sent before the confirm
-  click.
+  click. The **Your identity** card keeps the name + `L<level> · <class>` line,
+  linked chip, **Source** row, auto-AFK/presence controls, Edit/unlink and
+  Client.txt/Services status; the Account, Character and Contact rows were
+  removed. Region is not collected, sent, filtered or displayed anywhere in
+  Services; legacy backend region values are ignored and stripped.
 - **Presence:** Available / AFK / Offline controls call `servicesSetPresence`;
   heartbeats run while in game. **AFK / return** and **party/area joins/leaves**
   are read passively from Client.txt by the main-process log bridge: AFK moves
@@ -143,7 +149,9 @@ and release notes; the in-app copies are `src/renderer/assets/kofi-cup-white.png
   modals or forms. Window/menu/focus behaviour is unchanged from 0.108.1.
   The Contact field is IGN-only; the old Discord contact input was removed
   (clients still send the legacy empty `contactDiscord` field for backend
-  compatibility).
+  compatibility). The old Region field was removed from linking, updating,
+  posting, boards and filters; the desktop client never sends a region and
+  never displays a legacy region returned by the backend.
 - **Readable type scale:** Services text is at least 10.5 px and body copy is
   12.5–13 px.
 
@@ -204,6 +212,11 @@ and release notes; the in-app copies are `src/renderer/assets/kofi-cup-white.png
   `kofi-symbol.png` retired. All windows gained the dark theme system
   (blue/brass/wraeclast/amethyst/graphite/custom, Ivory retired); Trade Search
   gained stat groups and the GGG-style card redesign.
+- **2026-12-17 (privacy trim):** region settings/display removed across the
+  desktop Services experience (identity modal, post form, listings, board,
+  search/query params, settings defaults) and the “Your identity” card trimmed
+  to the meta line, linked chip, Source, presence and status rows (Account,
+  Character and Contact rows removed; identity modal fields otherwise unchanged).
 
 ## Safety and trust rules (encoded in the live UI and bridge)
 
@@ -227,10 +240,11 @@ and release notes; the in-app copies are `src/renderer/assets/kofi-cup-white.png
 
 ## Verification
 
-- `test/services-ui.test.mjs` (31 tests) checks the Companion menu, live window
+- `test/services-ui.test.mjs` (32 tests) checks the Companion menu, live window
   flows and DOM copy, the identity modal (read-only auto Character/Level,
   optional display name + fallback, Refresh from Client.txt, missing-field
-  gating), the SLIM community buttons (34px topbar Discord + official Ko-fi
+  gating), the trimmed identity card and region-free surfaces, the SLIM
+  community buttons (34px topbar Discord + official Ko-fi
   symbol + divider + red-hover close, About dark banner + Discord/Repository,
   quiet Discord-only Services menu line, Services window link-free, no links in
   modals/forms/popups),
@@ -246,10 +260,11 @@ and release notes; the in-app copies are `src/renderer/assets/kofi-cup-white.png
   Settings + Services menu), the single delegated `[data-open-url]` handler,
   the https-only `openExternal` gate, click-only/no-auto-open, the absence of
   links in minimal overlays/popups/modals/forms, tray unchanged, and docs.
-- `test/services-bridge.test.mjs` (41) covers link/token encryption, the
+- `test/services-bridge.test.mjs` (42) covers link/token encryption, the
   Client.txt auto-read identity contract (`character_required` /
   `character_invalid` / `level_required` with no API call, blank display-name
-  fallback, profile-change PATCH semantics, Refresh), presence, board/listing
+  fallback, profile-change PATCH semantics, Refresh), legacy-region stripping
+  and region-free link/update/listing/board payloads, presence, board/listing
   CRUD, request one-action/no-retry rules, copy fallback, incoming
   whisper/poll/popup, party sync, base-URL fallback, error redaction and the
   full IPC/preload/main contract; `test/services-log.test.mjs` (8) and

@@ -193,6 +193,7 @@ test('Services live smoke contract: unlinked browse -> link -> send request (one
       poeCharacter: 'SmokeLinker',
       contactDiscord: '',
       contactIgn: 'SmokeLinker',
+      // Legacy caller field: the bridge must ignore it and never send it.
       region: 'EU',
       showLevel: true,
       level: 90
@@ -200,12 +201,16 @@ test('Services live smoke contract: unlinked browse -> link -> send request (one
     assert.equal(linked.ok, true, JSON.stringify(linked));
     assert.equal(linked.status.linked, true);
     assert.equal(linked.status.user.displayName, 'SmokeLinker');
+    assert.equal('region' in linked.status.user, false, 'legacy region is stripped from status');
+    const linkCall = h.requests.find((entry) => entry.method === 'POST' && entry.path === '/auth/link');
+    assert.equal('region' in linkCall.body, false, 'the client never sends a region');
     assert.equal(h.bridge.tokenSource(), 'memory');
     assert.equal(h.bridge.hasStoredToken(), false, 'the smoke token is never written to disk');
     assert.equal(h.tokenStore.tokenPath, '');
     const linkedSnap = h.transport.snapshot();
     const newUser = Object.values(linkedSnap.users).find((user) => user.displayName === 'SmokeLinker');
     assert.ok(newUser, 'link created the identity in the fake backend');
+    assert.equal(newUser.region, null, 'the fixture has no legacy region because the client sent none');
     assert.equal(Object.keys(linkedSnap.tokens).length, 7);
 
     // Prepare creates the server request but sends no game input yet.
@@ -438,12 +443,17 @@ test('Services live smoke contract: review, report, listings lifecycle, party sy
       description: 'Stack of 100 Exalted Orbs. Trade in game, no account access.',
       priceAmount: 12,
       priceCurrency: 'divine',
+      // Legacy caller field: ignored on the wire and stripped from IPC.
       region: 'EU',
       details: { bulkType: 'currency', quantity: 100, unit: 'Exalted Orb', minQuantity: 10 }
     };
     const createdListing = await h.bridge.createListing(bulk);
     assert.equal(createdListing.ok, true, JSON.stringify(createdListing));
     assert.equal(createdListing.listing.status, 'open');
+    assert.equal('region' in createdListing.listing, false);
+    assert.equal('region' in createdListing.listing.seller, false);
+    const createCall = h.requests.filter((entry) => entry.method === 'POST' && entry.path === '/listings').pop();
+    assert.equal('region' in createCall.body, false, 'listing create never sends region');
     assert.equal(createdListing.listing.details.unit, 'Exalted Orb');
     const myListings = await h.bridge.myListings();
     assert.equal(myListings.listings.length, 2);

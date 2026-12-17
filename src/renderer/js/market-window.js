@@ -18,24 +18,37 @@ function savePair() {
   try { localStorage.setItem(PAIR_KEY, JSON.stringify({ have: state.have, want: state.want })); } catch { /* ignore */ }
 }
 
-function integerRatio(value) {
+// The exchange API reports `rate` as "to per 1 from": 1 from = rate to.
+// The palette shows the pair itself, so the integer ratio is from:to:
+//   1 Divine = 250 Exalted      -> rate 250    -> "1:250"
+//   1 Exalted = 0.0333 Divine   -> rate 0.0333 -> "30:1"
+//   1 Chaos = 900 Verisium      -> rate 900    -> "1:900"
+//   1 Verisium = 0.02 Exalted   -> rate 0.02   -> "50:1"
+// The search caps the "from" side at 500 and keeps the cleanest fit within
+// tolerance, so rounded rates land on the exact ratio (0.0333 -> 30:1) while
+// rates with no clean fit fall back to the numeric rate instead of inventing
+// a huge or zero-denominator ratio.
+// Kept as a pure function: test/market-ratio.test.mjs evaluates this block.
+// --- exchange ratio helpers ---
+function pairRatio(value) {
   const number = Number(value);
   if (!Number.isFinite(number) || number <= 0) return '';
   let best = null;
-  for (let denominator = 1; denominator <= 500; denominator += 1) {
-    const numerator = Math.round(number * denominator);
-    if (numerator < 1) continue;
-    const error = Math.abs(numerator / denominator - number);
-    if (error <= Math.max(0.0004, number * 0.00015)) {
-      best = { numerator, denominator };
-      break;
+  for (let fromAmount = 1; fromAmount <= 500; fromAmount += 1) {
+    const toAmount = Math.round(number * fromAmount);
+    if (toAmount < 1) continue;
+    const error = Math.abs(toAmount / fromAmount - number);
+    if (error > Math.max(0.0004, number * 0.00015)) continue;
+    if (!best || error < best.error - 1e-12) {
+      best = { fromAmount, toAmount, error };
     }
   }
   if (!best) return '';
   const gcd = (a, b) => (b ? gcd(b, a % b) : a);
-  const divisor = gcd(best.numerator, best.denominator);
-  return `${best.numerator / divisor}:${best.denominator / divisor}`;
+  const divisor = gcd(best.fromAmount, best.toAmount);
+  return `${best.fromAmount / divisor}:${best.toAmount / divisor}`;
 }
+// --- /exchange ratio helpers ---
 
 let openSelect = null;
 function closeOpenSelect() {
@@ -118,9 +131,9 @@ function renderFavorites() {
     return;
   }
   box.innerHTML = rows.map((row) => `<div class="market-fav-row" data-fav-id="${esc(row.id)}">
-    <button class="market-fav-pick" type="button" data-fav-have="${esc(row.fromName)}" data-fav-want="${esc(row.toName)}" title="${esc(row.fromName)} → ${esc(row.toName)} · 1 = ${esc(rate(row.rate))} ${esc(row.toName)}">
+    <button class="market-fav-pick" type="button" data-fav-have="${esc(row.fromName)}" data-fav-want="${esc(row.toName)}" title="${esc(row.fromName)} → ${esc(row.toName)} · 1 = ${esc(rate(row.rate))} ${esc(row.toName)}${pairRatio(row.rate) ? ` · ${esc(pairRatio(row.rate))}` : ''}">
       <span class="market-fav-icons">${icon(row.fromIcon, row.fromName)}<span>›</span>${icon(row.toIcon, row.toName)}</span>
-      <span class="market-fav-rate">${esc(integerRatio(row.rate) || rate(row.rate))}</span>
+      <span class="market-fav-rate">${esc(pairRatio(row.rate) || rate(row.rate))}</span>
     </button>
     <button class="market-fav-remove" type="button" data-fav-remove="${esc(row.id)}" title="Remove favourite">×</button>
   </div>`).join('');
@@ -274,7 +287,7 @@ function historyGraph(row) {
       <strong>${esc(row.fromName)} → ${esc(row.toName)}</strong>
       <span>${esc(state.data?.rangeLabel || '12h')}</span>
       <span class="${changeClass}">${change > 0 ? '+' : ''}${change.toFixed(1)}%</span>
-      <span class="market-history-now">1 = ${esc(rate(row.rate))} ${esc(row.toName)} · ${esc(integerRatio(row.rate) || '')}</span>
+      <span class="market-history-now">1 = ${esc(rate(row.rate))} ${esc(row.toName)}${pairRatio(row.rate) ? ` · ${esc(pairRatio(row.rate))}` : ''}</span>
     </div>
     <svg class="market-history-chart ${up ? 'is-up' : 'is-down'}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true">
       <line x1="${pad}" y1="${yFor(max)}" x2="${width - pad}" y2="${yFor(max)}" class="market-history-grid" />
@@ -287,7 +300,7 @@ function historyGraph(row) {
       <span>Low ${esc(rate(min))}</span>
       <span>High ${esc(rate(max))}</span>
       <span>Volume ${Number(row.volume || 0).toLocaleString()}</span>
-      <span>${esc(integerRatio(row.rate) || '')}</span>
+      ${pairRatio(row.rate) ? `<span>${esc(pairRatio(row.rate))}</span>` : ''}
     </div>
   </div>`;
 }
@@ -319,7 +332,7 @@ function renderList() {
     const cls = change > 0.05 ? 'is-up' : change < -0.05 ? 'is-down' : 'is-flat';
     const expanded = state.expandedId === row.id;
     return `<div class="market-row ${expanded ? 'is-expanded' : ''}" data-row="${esc(row.id)}" tabindex="0" role="button">
-      <div class="market-pair"><span class="market-pair-icons">${icon(row.fromIcon, row.fromName)}<span class="market-pair-arrow">›</span>${icon(row.toIcon, row.toName)}</span><div class="market-pair-copy"><strong>${esc(row.fromName)}</strong><span>1 = ${esc(rate(row.rate))} ${esc(row.toName)}${integerRatio(row.rate) ? ` · <b class="market-ratio">${esc(integerRatio(row.rate))}</b>` : ''}</span></div></div>
+      <div class="market-pair"><span class="market-pair-icons">${icon(row.fromIcon, row.fromName)}<span class="market-pair-arrow">›</span>${icon(row.toIcon, row.toName)}</span><div class="market-pair-copy"><strong>${esc(row.fromName)}</strong><span>1 = ${esc(rate(row.rate))} ${esc(row.toName)}${pairRatio(row.rate) ? ` · <b class="market-ratio">${esc(pairRatio(row.rate))}</b>` : ''}</span></div></div>
       <div class="market-trend">${sparkline(row.history)}<span class="market-change ${cls}">${change > 0 ? '+' : ''}${change.toFixed(1)}%</span></div>
       <span class="market-volume">${Number(row.volume || 0).toLocaleString()}</span>
       <button class="market-star ${favs.includes(row.id) ? 'is-fav' : ''}" data-fav="${esc(row.id)}" type="button" title="Favourite pair">${favs.includes(row.id) ? '★' : '☆'}</button>

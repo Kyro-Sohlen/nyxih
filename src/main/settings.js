@@ -74,7 +74,6 @@ const DEFAULTS = {
       poeCharacter: '',
       contactDiscord: '',
       contactIgn: '',
-      region: 'EU',
       showLevel: true,
       level: null
     }
@@ -153,7 +152,12 @@ function merge(base, patch) {
           typeof v === 'object'
         ) {
           // The Services profile is patched field-by-field (e.g. level only).
-          current.profile = { ...current.profile, ...v };
+          // Only known fields survive: removed legacy keys are dropped on load.
+          const nextProfile = { ...current.profile };
+          for (const [field, fieldValue] of Object.entries(v)) {
+            if (field in nextProfile) nextProfile[field] = fieldValue;
+          }
+          current.profile = nextProfile;
         } else {
           current[k] = v;
         }
@@ -366,9 +370,6 @@ function sanitize(patch) {
         profile.contactDiscord = source.contactDiscord.trim().slice(0, 48);
       }
       if (typeof source.contactIgn === 'string') profile.contactIgn = source.contactIgn.trim().slice(0, 32);
-      if (typeof source.region === 'string' && ['EU', 'NA', 'ASIA', 'OCE', 'OTHER'].includes(source.region)) {
-        profile.region = source.region;
-      }
       if (typeof source.showLevel === 'boolean') profile.showLevel = source.showLevel;
       if ('level' in source) {
         if (source.level === null || source.level === undefined || source.level === '') {

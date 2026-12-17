@@ -305,7 +305,7 @@
       "linkGroup": null,
       "enabled": true,
       "min": 110,
-      "max": null,
+      "max": 122,
       "exact": false,
       "bounds": {
         "roll": 110,
@@ -344,7 +344,7 @@
       "linkGroup": null,
       "enabled": true,
       "min": 119,
-      "max": null,
+      "max": 122,
       "exact": false,
       "bounds": {
         "roll": 119,
@@ -383,7 +383,7 @@
       "linkGroup": null,
       "enabled": true,
       "min": 19,
-      "max": null,
+      "max": 20,
       "exact": false,
       "bounds": {
         "roll": 19,
@@ -444,7 +444,8 @@
               "disabled": false,
               "hide": false,
               "value": {
-                "min": 110
+                "min": 110,
+                "max": 122
               }
             },
             {
@@ -452,7 +453,8 @@
               "disabled": false,
               "hide": false,
               "value": {
-                "min": 119
+                "min": 119,
+                "max": 122
               }
             },
             {
@@ -460,7 +462,8 @@
               "disabled": false,
               "hide": false,
               "value": {
-                "min": 19
+                "min": 19,
+                "max": 20
               }
             },
             {

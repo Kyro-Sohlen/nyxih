@@ -71,7 +71,6 @@ const ACTIVE_LISTING_FIELDS = [
   'description',
   'priceAmount',
   'priceCurrency',
-  'region',
   'details'
 ];
 
@@ -150,6 +149,93 @@ function clampSpots(value) {
   return Math.max(0, Math.min(6, Math.trunc(number)));
 }
 
+/**
+ * Allowlist the identity fields the renderer uses. Legacy backend fields that
+ * are no longer part of the desktop experience stay out of IPC payloads.
+ */
+function safeUser(userValue) {
+  const source = userValue && typeof userValue === 'object' ? userValue : {};
+  return {
+    id: source.id ?? '',
+    createdAt: source.createdAt ?? null,
+    updatedAt: source.updatedAt ?? null,
+    displayName: source.displayName ?? '',
+    poeCharacter: source.poeCharacter ?? null,
+    poeAccount: source.poeAccount ?? null,
+    contactDiscord: source.contactDiscord ?? null,
+    contactIgn: source.contactIgn ?? null,
+    showLevel: Boolean(source.showLevel),
+    banned: Boolean(source.banned)
+  };
+}
+
+/** Allowlist seller fields exposed on board/my-listings cards. */
+function safeSeller(sellerValue) {
+  const source = sellerValue && typeof sellerValue === 'object' ? sellerValue : {};
+  const contact = source.contact && typeof source.contact === 'object' ? source.contact : {};
+  return {
+    id: source.id ?? '',
+    displayName: source.displayName ?? '',
+    contact: {
+      discord: contact.discord ?? null,
+      ign: contact.ign ?? null
+    },
+    online: Boolean(source.online),
+    afk: Boolean(source.afk),
+    available: Boolean(source.available),
+    accepting: Boolean(source.accepting),
+    inGame: Boolean(source.inGame),
+    character: source.character ?? null,
+    characterClass: source.characterClass ?? null,
+    level: source.level ?? null,
+    league: source.league ?? null,
+    lastSeenAt: source.lastSeenAt ?? null,
+    afkSince: source.afkSince ?? null
+  };
+}
+
+/** Allowlist listing fields exposed over IPC; legacy backend fields are dropped. */
+function safeListing(listingValue) {
+  if (!listingValue || typeof listingValue !== 'object') return listingValue;
+  const source = listingValue;
+  const out = {
+    id: source.id,
+    userId: source.userId,
+    game: source.game,
+    league: source.league,
+    category: source.category,
+    categoryLabel: source.categoryLabel,
+    subtype: source.subtype,
+    subtypeLabel: source.subtypeLabel,
+    title: source.title,
+    description: source.description,
+    price:
+      source.price && typeof source.price === 'object'
+        ? { amount: source.price.amount, currency: source.price.currency }
+        : source.price,
+    priceLabel: source.priceLabel,
+    priceAmount: source.priceAmount,
+    priceCurrency: source.priceCurrency,
+    details: source.details && typeof source.details === 'object' ? { ...source.details } : {},
+    status: source.status,
+    createdAt: source.createdAt,
+    updatedAt: source.updatedAt,
+    bumpedAt: source.bumpedAt,
+    expiresAt: source.expiresAt
+  };
+  if (source.seller && typeof source.seller === 'object') out.seller = safeSeller(source.seller);
+  if (source.reviews && typeof source.reviews === 'object') {
+    out.reviews = {
+      positive: Number(source.reviews.positive) || 0,
+      negative: Number(source.reviews.negative) || 0,
+      total: Number(source.reviews.total) || 0,
+      positivePct: source.reviews.positivePct ?? null,
+      completedRequests: Number(source.reviews.completedRequests) || 0
+    };
+  }
+  return out;
+}
+
 function pickListingFields(payload) {
   const out = {};
   if (!payload || typeof payload !== 'object') return out;
@@ -174,7 +260,6 @@ function listingPatchPayload(listing, { spots } = {}) {
     priceCurrency: (listing.price && listing.price.currency) || 'free',
     details
   };
-  if (listing.region) payload.region = listing.region;
   return payload;
 }
 
@@ -457,14 +542,13 @@ function createLiveBridge(options = {}) {
 
   function profileFromUser(userValue, level) {
     const stored = settingsProfile();
-    const safeUser = userValue && typeof userValue === 'object' ? userValue : {};
+    const sourceUser = userValue && typeof userValue === 'object' ? userValue : {};
     return {
-      displayName: safeUser.displayName || '',
-      poeCharacter: safeUser.poeCharacter || '',
-      contactDiscord: safeUser.contactDiscord || '',
-      contactIgn: safeUser.contactIgn || '',
-      region: safeUser.region || '',
-      showLevel: Boolean(safeUser.showLevel),
+      displayName: sourceUser.displayName || '',
+      poeCharacter: sourceUser.poeCharacter || '',
+      contactDiscord: sourceUser.contactDiscord || '',
+      contactIgn: sourceUser.contactIgn || '',
+      showLevel: Boolean(sourceUser.showLevel),
       level: level !== undefined ? validLevel(level) : validLevel(stored.level)
     };
   }
@@ -718,7 +802,7 @@ function createLiveBridge(options = {}) {
         return res;
       }
       if (res.data && res.data.user && typeof res.data.user === 'object') {
-        user = res.data.user;
+        user = safeUser(res.data.user);
         clearBackgroundError('identity');
       }
       return { ok: true, user };
@@ -755,7 +839,7 @@ function createLiveBridge(options = {}) {
         error: backendError || null
       },
       baseUrl,
-      user: isLinked && user ? user : null,
+      user: isLinked && user ? safeUser(user) : null,
       presence: isLinked ? presenceModel(safeProfile) : null,
       profile: {
         game: safeProfile.game || null,
@@ -827,7 +911,6 @@ function createLiveBridge(options = {}) {
       poeCharacter: identity.character,
       contactDiscord: typeof input.contactDiscord === 'string' ? input.contactDiscord.trim() : '',
       contactIgn: typeof input.contactIgn === 'string' ? input.contactIgn.trim() : '',
-      region: typeof input.region === 'string' ? input.region.trim() : '',
       showLevel: input.showLevel !== false
     };
     if (poeAccount) body.poeAccount = poeAccount;
@@ -839,7 +922,7 @@ function createLiveBridge(options = {}) {
       // Never keep an unstoreable token in memory or settings.
       return { ok: false, error: stored.error, message: stored.error.message };
     }
-    user = res.data.user && typeof res.data.user === 'object' ? res.data.user : null;
+    user = res.data.user && typeof res.data.user === 'object' ? safeUser(res.data.user) : null;
     clearBackgroundError('all');
     lastHeartbeatAt = 0;
     lastHeartbeatOk = false;
@@ -880,7 +963,7 @@ function createLiveBridge(options = {}) {
   async function updateProfile(payload = {}) {
     if (!linked()) return fail(NOT_LINKED.code, NOT_LINKED.message);
     const input = payload && typeof payload === 'object' ? payload : {};
-    const editableKeys = ['displayName', 'contactDiscord', 'contactIgn', 'region', 'showLevel'];
+    const editableKeys = ['displayName', 'contactDiscord', 'contactIgn', 'showLevel'];
     if (!editableKeys.some((key) => key in input) && !('level' in input)) {
       return fail('empty_update', 'Nothing to update.');
     }
@@ -904,14 +987,14 @@ function createLiveBridge(options = {}) {
       displayName,
       poeCharacter: identity.character
     };
-    for (const key of ['contactDiscord', 'contactIgn', 'region', 'showLevel']) {
+    for (const key of ['contactDiscord', 'contactIgn', 'showLevel']) {
       if (key in input) body[key] = input[key];
     }
     const res = await callApi('PATCH', '/me', { body, timeoutMs: requestTimeoutMs });
     if (!res.ok) return failFrom(res);
     const nextUser = res.data && res.data.user ? res.data.user : user || {};
     user = {
-      ...nextUser,
+      ...safeUser(nextUser),
       displayName: nextUser.displayName || displayName,
       poeCharacter: nextUser.poeCharacter || identity.character
     };
@@ -950,7 +1033,7 @@ function createLiveBridge(options = {}) {
       if (oldDisplayName === oldCharacter) body.displayName = nextCharacter;
       const res = await callApi('PATCH', '/me', { body, timeoutMs: requestTimeoutMs });
       if (res.ok) {
-        user = res.data && res.data.user ? res.data.user : { ...existingUser, ...body };
+        user = res.data && res.data.user ? safeUser(res.data.user) : { ...existingUser, ...body };
         patched = true;
       }
       // A failed PATCH is logged as the last background error only by callApi's
@@ -1619,7 +1702,7 @@ function createLiveBridge(options = {}) {
   function boardParams(query = {}) {
     const input = query && typeof query === 'object' ? query : {};
     const params = {};
-    for (const key of ['game', 'league', 'category', 'subtype', 'region', 'q']) {
+    for (const key of ['game', 'league', 'category', 'subtype', 'q']) {
       if (typeof input[key] === 'string' && input[key].trim()) {
         params[key] = input[key].trim().slice(0, key === 'q' ? 60 : 80);
       }
@@ -1646,7 +1729,7 @@ function createLiveBridge(options = {}) {
     const res = await callApi('GET', '/board', { query: params, auth: false });
     if (!res.ok) return failFrom(res);
     const data = res.data || {};
-    const listings = Array.isArray(data.listings) ? data.listings : [];
+    const listings = Array.isArray(data.listings) ? data.listings.map(safeListing) : [];
     const offset = Number.isFinite(Number(data.offset)) ? Number(data.offset) : params.offset || 0;
     const limit = Number.isFinite(Number(data.limit)) ? Number(data.limit) : params.limit || 30;
     return {
@@ -1662,11 +1745,12 @@ function createLiveBridge(options = {}) {
 
   function replaceOwnListing(listing) {
     if (!listing || typeof listing !== 'object' || !listing.id) return;
-    if (!Array.isArray(ownListings)) ownListings = [listing];
+    const safe = safeListing(listing);
+    if (!Array.isArray(ownListings)) ownListings = [safe];
     else if (ownListings.some((entry) => entry.id === listing.id)) {
-      ownListings = ownListings.map((entry) => (entry.id === listing.id ? listing : entry));
+      ownListings = ownListings.map((entry) => (entry.id === safe.id ? safe : entry));
     } else {
-      ownListings = [listing, ...ownListings];
+      ownListings = [safe, ...ownListings];
     }
     ownListingsAt = now();
   }
@@ -1685,7 +1769,7 @@ function createLiveBridge(options = {}) {
     // listings are not "my listings" any more and must never be editable.
     ownListings =
       res.data && Array.isArray(res.data.listings)
-        ? res.data.listings.filter((entry) => entry && entry.status !== 'removed')
+        ? res.data.listings.filter((entry) => entry && entry.status !== 'removed').map(safeListing)
         : [];
     ownListingsAt = now();
     return { ok: true, listings: ownListings };
@@ -1724,7 +1808,7 @@ function createLiveBridge(options = {}) {
     const body = pickListingFields(payload && typeof payload === 'object' ? payload : {});
     const res = await callApi('POST', '/listings', { body, timeoutMs: requestTimeoutMs });
     if (!res.ok) return failFrom(res);
-    const listing = res.data && res.data.listing ? res.data.listing : null;
+    const listing = res.data && res.data.listing ? safeListing(res.data.listing) : null;
     if (listing) replaceOwnListing(listing);
     await afterListingChange('create', listing);
     return { ok: true, listing };
@@ -1740,7 +1824,7 @@ function createLiveBridge(options = {}) {
       timeoutMs: requestTimeoutMs
     });
     if (!res.ok) return failFrom(res);
-    const listing = res.data && res.data.listing ? res.data.listing : null;
+    const listing = res.data && res.data.listing ? safeListing(res.data.listing) : null;
     if (listing) replaceOwnListing(listing);
     await afterListingChange('update', listing);
     return { ok: true, listing };
@@ -1767,7 +1851,7 @@ function createLiveBridge(options = {}) {
       timeoutMs: requestTimeoutMs
     });
     if (!res.ok) return failFrom(res);
-    const listing = res.data && res.data.listing ? res.data.listing : null;
+    const listing = res.data && res.data.listing ? safeListing(res.data.listing) : null;
     if (listing) replaceOwnListing(listing);
     await afterListingChange('bump', listing);
     return { ok: true, listing };
@@ -1783,7 +1867,7 @@ function createLiveBridge(options = {}) {
       timeoutMs: requestTimeoutMs
     });
     if (!res.ok) return failFrom(res);
-    const listing = res.data && res.data.listing ? res.data.listing : null;
+    const listing = res.data && res.data.listing ? safeListing(res.data.listing) : null;
     if (listing) replaceOwnListing(listing);
     await afterListingChange(pause ? 'pause' : 'resume', listing);
     return { ok: true, listing };
@@ -1803,8 +1887,8 @@ function createLiveBridge(options = {}) {
     }
     const updated =
       res.data && res.data.listing
-        ? res.data.listing
-        : { ...listing, details: { ...(listing.details || {}), spots: clampSpots(spots) } };
+        ? safeListing(res.data.listing)
+        : safeListing({ ...listing, details: { ...(listing.details || {}), spots: clampSpots(spots) } });
     replaceOwnListing(updated);
     await afterListingChange(reason || 'spots', updated);
     return { ok: true, listing: updated };
@@ -1828,8 +1912,8 @@ function createLiveBridge(options = {}) {
     if (!res.ok) return failFrom(res);
     const updated =
       res.data && res.data.listing
-        ? res.data.listing
-        : { ...listing, details: { ...(listing.details || {}), spots } };
+        ? safeListing(res.data.listing)
+        : safeListing({ ...listing, details: { ...(listing.details || {}), spots } });
     replaceOwnListing(updated);
     await afterListingChange('spots', updated);
     return { ok: true, listing: updated };

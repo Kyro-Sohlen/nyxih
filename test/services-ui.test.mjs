@@ -504,7 +504,8 @@ test('Services window and incoming popup are live-wired with no sample data or p
   assert.match(js, /Optional — defaults to your character name/);
   assert.match(js, /Contact IGN/);
   assert.match(js, /optional · shown to buyers/);
-  assert.match(js, /used for party play/);
+  // Region is not collected, sent or displayed anywhere in the Services window.
+  assert.doesNotMatch(js, /region|REGIONS|identity-region|post-region|Europe|North America/i);
   assert.match(js, /auto from Client\.txt · required/);
   assert.match(js, /auto from Client\.txt/);
   assert.match(js, /Read from Client\.txt/);
@@ -663,6 +664,9 @@ test('Backend listing and seller shapes map to the existing board model', () => 
   assert.equal(mapped.seller.className, 'Stormweaver');
   assert.equal(mapped.seller.level, 94);
   assert.equal(mapped.seller.presence, 'available');
+  // Legacy backend region fields never reach the board model or the card.
+  assert.equal('region' in mapped, false);
+  assert.equal('region' in mapped.seller, false);
   assert.deepEqual(plain(mapped.seller.rating), { up: 12, down: 1, completed: 15 });
   assert.equal(mapped.isOwn, false);
   assert.match(mapped.expiresLabel, /left$/);
@@ -674,6 +678,7 @@ test('Backend listing and seller shapes map to the existing board model', () => 
   assert.equal(hidden.seller.className, '');
   const card = svc.renderListingCard(hidden);
   assert.doesNotMatch(card, /Lnull|undefined/);
+  assert.doesNotMatch(card, /\bEU\b|Region/);
 
   // AFK/offline sellers map to the matching presence labels.
   const afk = svc.mapListing(listingRaw({ seller: { available: false, afk: true, afkSince: nowSec() - 240 } }));
@@ -682,6 +687,59 @@ test('Backend listing and seller shapes map to the existing board model', () => 
   const offline = svc.mapListing(listingRaw({ seller: { available: false, online: false, afk: false, lastSeenAt: nowSec() - 7200 } }));
   assert.equal(offline.seller.presence, 'offline');
   assert.match(offline.seller.lastSeenLabel, /h ago/);
+});
+
+test('“Your identity” keeps only Source and region stays out of every Services surface', () => {
+  const svc = loadServicesWindow({});
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  // Legacy backend data still carries a region; the UI must ignore it.
+  svc.applyStatusPayload(linkedStatus({
+    user: { ...linkedStatus().user, poeAccount: 'MeAcc', contactIgn: 'MeChar', region: 'EU' }
+  }));
+  const boardListing = svc.mapListing(listingRaw({ region: 'EU', seller: { region: 'EU' } }));
+  const ownListing = svc.mapListing(myListingRaw({ region: 'EU', seller: { region: 'EU' } }), { own: true });
+  svc.state.listings = [boardListing];
+  svc.state.boardLoaded = true;
+  svc.state.myListings = [ownListing];
+  svc.state.myLoaded = true;
+
+  // Sidebar card: name + L·Class line, linked chip, Source row, presence and
+  // Client.txt/Services status stay; Account/Character/Contact rows are gone.
+  const sidebar = svc.renderSidebar();
+  assert.match(sidebar, /<strong>MeChar<\/strong>/);
+  assert.match(sidebar, /L92 · Stormweaver/);
+  assert.match(sidebar, /Linked via Nyxih login/);
+  assert.match(sidebar, /<b>Source<\/b> Nyxih login · service token encrypted on this PC/);
+  assert.match(sidebar, /data-action="open-identity"/);
+  assert.match(sidebar, /Client\.txt connected/);
+  assert.match(sidebar, /Services online/);
+  assert.doesNotMatch(sidebar, /<b>Account<\/b>|<b>Character<\/b>|<b>Contact<\/b>|IGN MeChar|MeAcc|\bEU\b/);
+
+  // My listings identity panel uses the same trimmed rows.
+  const myHtml = svc.renderMyListings();
+  assert.match(myHtml, /T16 Waystone carry — 5 runs/);
+  assert.match(myHtml, /L92 · Stormweaver/);
+  assert.match(myHtml, /<b>Source<\/b> Nyxih login · service token encrypted on this PC/);
+  assert.doesNotMatch(myHtml, /<b>Account<\/b>|<b>Character<\/b>|<b>Contact<\/b>|IGN MeChar|MeAcc|\bEU\b/);
+  assert.equal('region' in ownListing, false);
+  assert.equal('region' in ownListing.seller, false);
+
+  // Board, post form and identity modal stay region-free with legacy input data.
+  const board = svc.renderBoard();
+  assert.match(board, /Arbiter carry — loot yours/);
+  assert.doesNotMatch(board, /\bEU\b|Region/);
+  assert.equal('region' in boardListing, false);
+  assert.equal('region' in boardListing.seller, false);
+  svc.state.tab = 'post';
+  const post = svc.renderPost();
+  assert.match(post, /Game, price &amp; contact/);
+  assert.doesNotMatch(post, /post-region|data-post-field="region"|>Region<|Europe|\bEU\b/);
+  svc.openIdentityModal();
+  const modal = svc.renderIdentityModal();
+  assert.match(modal, /<b>Account<\/b> MeAcc/);
+  assert.match(modal, /Contact IGN/);
+  assert.doesNotMatch(modal, /identity-region|used for party play|>Region<|Europe|\bEU\b/);
 });
 
 test('Board cards mark own listings and only offer Request for available non-own listings', () => {
@@ -893,7 +951,7 @@ test('Unlinked users can browse; posting, requesting, presence and reporting ope
   // Services collects IGN only; Discord handles are no longer surfaced or collected.
   assert.doesNotMatch(html, /identity-contactDiscord|Contact Discord|Discord handle/i);
   assert.match(html, /identity-contactIgn/);
-  assert.match(html, /identity-region/);
+  assert.doesNotMatch(html, /identity-region|used for party play|>Region<|Europe/);
   assert.match(html, /identity-showLevel/);
   assert.match(html, /No PoE passwords or session cookies are sent/);
   assert.match(html, /Services token on this PC/);
@@ -1455,7 +1513,8 @@ test('Identity modal links, updates, unlinks and deletes Services data through I
   assert.doesNotMatch(html, /data-identity-field="level"/);
   assert.match(html, /Contact IGN/);
   assert.match(html, /optional · shown to buyers/);
-  assert.match(html, /used for party play/);
+  assert.doesNotMatch(html, /identity-region|used for party play|>Region<|Europe|\bEU\b/);
+  assert.equal('region' in svc.state.identity.fields, false);
   assert.match(html, /Character &amp; level come from Client\.txt/);
   assert.match(html, /Client\.txt connected/);
   assert.match(html, /data-action="identity-refresh"/);
@@ -1483,9 +1542,12 @@ test('Identity modal links, updates, unlinks and deletes Services data through I
   svc.state.identity.fields.displayName = '';
   svc.state.identity.fields.contactIgn = 'MeChar';
   svc.state.identity.fields.contactDiscord = 'me#1234';
+  // A legacy in-memory region value is ignored by the payload builder.
+  svc.state.identity.fields.region = 'EU';
   await svc.submitIdentity();
   const linkPayload = calls.find(([name]) => name === 'link')[1];
-  assert.deepEqual(Object.keys(linkPayload).sort(), ['contactDiscord', 'contactIgn', 'displayName', 'level', 'poeCharacter', 'region', 'showLevel']);
+  assert.deepEqual(Object.keys(linkPayload).sort(), ['contactDiscord', 'contactIgn', 'displayName', 'level', 'poeCharacter', 'showLevel']);
+  assert.equal('region' in linkPayload, false);
   assert.equal(linkPayload.displayName, '');
   assert.equal(linkPayload.poeCharacter, 'MeChar');
   assert.equal(linkPayload.level, 92);
@@ -1511,9 +1573,12 @@ test('Identity modal links, updates, unlinks and deletes Services data through I
   assert.match(html, /id="identity-displayName"[^>]*value="MeChar"/);
   assert.match(html, /id="identity-poeCharacter"[^>]*value="MeChar"/);
   assert.match(html, /id="identity-level"[^>]*value="92"/);
+  assert.match(html, /<b>Account<\/b> MeAcc/);
+  assert.doesNotMatch(html, /identity-region|used for party play|>Region<|\bEU\b/);
   svc.state.identity.fields.displayName = 'MeRenamed';
   svc.state.identity.fields.contactDiscord = '';
   svc.state.identity.fields.showLevel = false;
+  svc.state.identity.fields.region = 'NA';
   // Manual/tampered auto values are ignored: submit uses the auto values.
   svc.state.identity.fields.poeCharacter = 'HackedChar';
   svc.state.identity.fields.level = '5';
@@ -1523,10 +1588,10 @@ test('Identity modal links, updates, unlinks and deletes Services data through I
     poeCharacter: 'MeChar',
     contactDiscord: '',
     contactIgn: 'MeChar',
-    region: 'EU',
     showLevel: false,
     level: 92
   }]);
+  assert.equal('region' in calls.at(-1)[1], false);
   assert.match(svc.state.notice.text, /Identity updated/);
   assert.match(svc.renderApp(), /MeRenamed/);
 
@@ -1804,7 +1869,6 @@ test('Identity modal requires Character and Level from Client.txt, auto-refreshe
     // no longer collected in Services (IGN is the only public contact).
     contactDiscord: '',
     contactIgn: 'MeChar',
-    region: 'EU',
     showLevel: true,
     level: 94
   }]);
@@ -1855,6 +1919,11 @@ test('Publishing maps the draft to the backend listing payload and shows server 
   svc.state.metaLoaded = true;
   svc.applyStatusPayload(linkedStatus());
   svc.state.tab = 'post';
+  const postForm = svc.renderPost();
+  assert.match(postForm, /id="post-game"/);
+  assert.match(postForm, /id="post-league"/);
+  assert.doesNotMatch(postForm, /post-region|data-post-field="region"|>Region<|Europe|\bEU\b/);
+  assert.equal('region' in svc.state.postDraft, false);
 
   // Client validation: required title.
   await svc.publishListing();
@@ -1880,16 +1949,18 @@ test('Publishing maps the draft to the backend listing payload and shows server 
 
   // Successful publish sends exactly the validateListingInput payload, resets and lands on My listings.
   createResult = { ok: true, listing: myListingRaw() };
+  // A stale legacy draft value must never reach the payload.
+  svc.state.postDraft.region = 'NA';
   await svc.publishListing();
   const payload = calls.at(-1)[1];
-  assert.deepEqual(Object.keys(payload).sort(), ['category', 'description', 'details', 'game', 'league', 'priceAmount', 'priceCurrency', 'region', 'subtype', 'title']);
+  assert.deepEqual(Object.keys(payload).sort(), ['category', 'description', 'details', 'game', 'league', 'priceAmount', 'priceCurrency', 'subtype', 'title']);
   assert.equal(payload.game, 'poe2');
   assert.equal(payload.league, 'Conquerors of Wraeclast');
   assert.equal(payload.category, 'carries');
   assert.equal(payload.subtype, 'boss');
   assert.equal(payload.priceAmount, 2);
   assert.equal(payload.priceCurrency, 'divine');
-  assert.equal(payload.region, 'EU');
+  assert.equal('region' in payload, false);
   assert.deepEqual(plain(payload.details), { target: 'The Arbiter', lootRule: 'your_loot', spots: 2 });
   assert.equal('contactIgn' in payload, false, 'contact comes from the linked identity');
   assert.equal(svc.state.postDraft.title, '');

@@ -15,8 +15,6 @@ const root = document.getElementById('price-root');
 const leagueChip = document.getElementById('league-chip');
 const manualButton = document.getElementById('btn-manual');
 const budgetRow = document.getElementById('rate-budget-row');
-const budgetBar = document.getElementById('rate-budget');
-const budgetFill = document.getElementById('rate-budget-fill');
 const budgetNote = document.getElementById('rate-budget-note');
 if (budgetRow) budgetRow.title = RATE_BUDGET_TOOLTIP;
 
@@ -63,7 +61,6 @@ const ctx = {
   toggleIlvlFilter,
   toggleExactBase,
   toggleLinksFilter,
-  toggleSkillFilter,
   toggleListing,
   setMin,
   setMinLive,
@@ -114,18 +111,16 @@ function signalPriceReady() {
 /**
  * Quiet budget warning: the row stays hidden while there is plenty of room and
  * only appears when one request or fewer is left, or the budget is full /
- * paused. The bar fills with the most-consumed GGG-reported window; no numeric
- * values are rendered.
+ * paused. It is one small, centered alarm line under the Search button; no
+ * numeric values and no progress bar are rendered.
  */
 let budgetPoll = null;
 
 function applyRateBudget(budget) {
-  if (!budgetRow || !budgetBar || !budgetFill || !budgetNote) return;
+  if (!budgetRow || !budgetNote) return;
   const view = budgetDisplay(budget);
   budgetRow.hidden = view.hidden;
   budgetRow.dataset.state = view.state;
-  budgetFill.style.width = `${view.width}%`;
-  budgetBar.setAttribute('aria-valuenow', String(view.width));
   if (budgetNote.textContent !== view.note) budgetNote.textContent = view.note;
 }
 
@@ -1369,31 +1364,19 @@ function toggleLinksFilter() {
   markDirty();
 }
 
-function toggleSkillFilter() {
-  ctx.skillEnabled = !ctx.skillEnabled;
-  markDirty();
-}
-
-function isExactPriceFilter(id) {
-  return Boolean((ctx.trade?.filters || []).find((filter) => (filter.key || filter.id) === id)?.exact);
-}
-
 function setMin(id, value) {
-  if (isExactPriceFilter(id)) return;
   if (!Number.isFinite(value)) return;
   ctx.mins = { ...ctx.mins, [id]: Math.round(value * 100) / 100 };
   markDirtyLight();
 }
 
 function setMinLive(id, value) {
-  if (isExactPriceFilter(id)) return;
   if (!Number.isFinite(value)) return;
   ctx.mins = { ...ctx.mins, [id]: Math.round(value * 100) / 100 };
   markDirtyLight();
 }
 
 function setMax(id, value) {
-  if (isExactPriceFilter(id)) return;
   const next = { ...ctx.maxs };
   if (Number.isFinite(value)) next[id] = Math.round(value * 100) / 100;
   else delete next[id];
@@ -1402,7 +1385,6 @@ function setMax(id, value) {
 }
 
 function setMaxLive(id, value) {
-  if (isExactPriceFilter(id)) return;
   const next = { ...ctx.maxs };
   if (Number.isFinite(value)) next[id] = Math.round(value * 100) / 100;
   else delete next[id];

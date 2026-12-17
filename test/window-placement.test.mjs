@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { placeWindow } = require('../src/main/window-placement.js');
+const { placeWindow, centeredWindow } = require('../src/main/window-placement.js');
 
 const secondary = { x: -1920, y: 0, width: 1920, height: 1032 };
 
@@ -33,6 +33,20 @@ test('fallback offsets are relative to a negative-x secondary display', () => {
     }),
     { x: -1908, y: 227 }
   );
+});
+
+test('first-use centering lands in the middle of the active work area', () => {
+  const primary = { x: 0, y: 0, width: 1920, height: 1040 };
+  assert.deepEqual(centeredWindow({ width: 520, height: 840, area: primary }), {
+    x: 700,
+    y: 100
+  });
+  assert.deepEqual(centeredWindow({ width: 520, height: 840, area: secondary }), {
+    x: -1920 + 700,
+    y: 96
+  });
+  // A window larger than the work area keeps the work-area origin.
+  assert.deepEqual(centeredWindow({ width: 2400, height: 1200, area: primary }), { x: 0, y: 0 });
 });
 
 test('default offsets and centered fallbacks stay on the target display', () => {
@@ -70,7 +84,7 @@ test('same-display stored coordinates are clamped, not offset again', () => {
 
 test('window fallbacks stay relative to the display work area', () => {
   const windowSrc = fs.readFileSync(new URL('../src/main/window.js', import.meta.url), 'utf8');
-  assert.match(windowSrc, /const \{ placeWindow \} = require\('\.\/window-placement'\);/);
+  assert.match(windowSrc, /const \{ placeWindow, centeredWindow \} = require\('\.\/window-placement'\);/);
   assert.match(windowSrc, /return placeWindow\(\{/);
   assert.doesNotMatch(windowSrc, /(?:x|y):\s*(?:Math\.(?:round|max)\()?area\.[xy]\s*\+/);
 });

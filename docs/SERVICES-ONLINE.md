@@ -1,7 +1,9 @@
 # Services online — live bridge contract
 
 **Status:** backend deployed 2026-12-16 and desktop/client wired live (v1.1,
-0.108.1; backend 0.1.2). Feature spec: [SERVICES.md](SERVICES.md); backend
+0.108.1; backend 0.1.2); desktop region settings/display removed 2026-12-17
+(legacy backend region stays accepted but is never sent, exposed or shown).
+Feature spec: [SERVICES.md](SERVICES.md); backend
 architecture and the private-repo split: [SERVICES-ARCHITECTURE.md](SERVICES-ARCHITECTURE.md);
 preview history: [SERVICES-UI.md](SERVICES-UI.md).
 
@@ -47,17 +49,19 @@ numeric value can be shown for limits; keep the UI plain text.
 - `servicesStatus()` → `{ok, linked, online, backend, baseUrl, user|null,
   presence, profile, log, lastError|null}`.
   - `user`: backend `/me` user (`id, displayName, poeCharacter, poeAccount,
-    contactDiscord, contactIgn, region, showLevel, banned`). `contactDiscord`
-    is a legacy backend field; the current UI no longer exposes a Discord
-    contact input and sends an empty value.
+    contactDiscord, contactIgn, showLevel, banned`). `contactDiscord` is a
+    legacy backend field; the current UI no longer exposes a Discord contact
+    input and sends an empty value. A legacy backend `region` is dropped by
+    the main-process user allowlist and never reaches the renderer.
   - `profile`: `{game, league, character, className, level}` derived from the
     active campaign tracker / settings for presence.
   - `presence`: `{mode:'available'|'afk'|'offline', inGame, afk, accepting,
     character, className, level, game, league, fresh}` or null.
 - `servicesLink(payload)` → `{ok, status}`. Payload:
-  `{displayName?, contactDiscord?, contactIgn?, region?, showLevel?}`.
+  `{displayName?, contactDiscord?, contactIgn?, showLevel?}`.
   `contactDiscord` is accepted for backend compatibility but the current UI
-  sends `''`; only Contact IGN is editable.
+  sends `''`; only Contact IGN is editable. Region is not collected or sent
+  (a legacy `region` key supplied by an old caller is ignored).
   **Character + level are authoritative from Client.txt / the campaign
   tracker, not from the payload:** main force-reads the profile, requires a
   valid character (2–32 letters/numbers/space/' . - _) and integer level 1–100,
@@ -72,10 +76,12 @@ numeric value can be shown for limits; keep the UI plain text.
   non-empty `displayName` + auto `poeCharacter`; blank display name resets to
   the character, omitted keeps the current one; `poeCharacter`/`level` come
   from the current Client.txt profile (fallbacks: existing linked character /
-  stored local level) and cannot be spoofed. Contact IGN, region and showLevel
-  are editable; `contactDiscord` is legacy/always empty from the current UI.
-  `level` is local only and never sent to the Worker. Also updates
-  `settings.services.profile`.
+  stored local level) and cannot be spoofed. Contact IGN and showLevel are
+  editable; `contactDiscord` is legacy/always empty from the current UI.
+  Region is not editable or sent; an update containing only the removed region
+  field fails as `empty_update`. `level` is local only and never sent to the
+  Worker. Also updates `settings.services.profile` (which no longer stores a
+  region; legacy stored values are dropped on load and never re-saved).
 - `servicesRefreshProfile()` → `{ok, status}`. Force-reads the Client.txt
   profile (after logging in / leveling / switching character) and emits a fresh
   status; used by the identity modal's **Refresh from Client.txt** control.
@@ -94,20 +100,23 @@ numeric value can be shown for limits; keep the UI plain text.
 ### Board, listings, meta
 
 - `servicesBoard(query)` → `{ok, listings, total, offset, limit, nextOffset,
-  fetchedAt}` where `listings` are raw backend board items
+  fetchedAt}` where `listings` are allowlisted backend board items
   (`{id,userId,game,league,category,subtype,title,description,price:{amount,
-  currency},priceLabel,region,details,status,createdAt,updatedAt,bumpedAt,
-  expiresAt,seller:{id,displayName,region,contact,online,afk,available,
+  currency},priceLabel,details,status,createdAt,updatedAt,bumpedAt,
+  expiresAt,seller:{id,displayName,contact,online,afk,available,
   accepting,inGame,character,characterClass,level,league,lastSeenAt,afkSince},
   reviews:{positive,negative,total,positivePct,completedRequests}}`).
-  Query: `{game?,league?,category?,subtype?,available?,region?,q?,limit?,
-  offset?}`. Main passes supported params to `GET /board`.
+  Legacy backend `region` fields on listings and sellers are stripped before
+  IPC. Query: `{game?,league?,category?,subtype?,available?,q?,limit?,
+  offset?}`; the client never sends `region`. Main passes supported params to
+  `GET /board`.
 - `servicesMyListings()` → `{ok, listings}` (`GET /me/listings`, same listing
   shape, includes paused listings; own listings never have `seller` presence
   from another user).
 - `servicesCreateListing(payload)` → `{ok, listing}`. Payload matches backend
   `validateListingInput`: `{game,league,category,subtype,title,description,
-  priceAmount,priceCurrency,region,details}`.
+  priceAmount,priceCurrency,details}`. A legacy `region` key is ignored and
+  never forwarded; listing responses also have legacy region fields stripped.
 - `servicesUpdateListing(id, payload)` → `{ok, listing}` (full backend payload).
 - `servicesDeleteListing(id)` → `{ok}` (removes listing).
 - `servicesBumpListing(id)` → `{ok, listing}`.
@@ -214,9 +223,17 @@ Live incoming matching:
   falls back to the linked character/stored level) with a **Refresh from
   Client.txt** control and inline missing-field message + disabled link/save
   when they cannot be read. **Display name is optional** (blank → character;
-  update blank resets to character), Contact IGN, region (party-play hint),
-  show level. Save → `servicesLink`/`update`; Show unlink + "Delete
+  update blank resets to character), Contact IGN, show level. Region is not
+  shown or collected. Save → `servicesLink`/`update`; Show unlink + "Delete
   Services data" confirmation.
+- **Your identity card:** the sidebar and My listings panel show the name +
+  `L<level> · <class>` line, linked chip, **Source** row, auto-AFK chip,
+  presence controls, Edit/unlink and Client.txt/Services status. Account,
+  Character and Contact rows were removed; the identity modal fields/behaviour
+  are otherwise unchanged.
+- **Region-free surfaces:** identity modal, post form, board cards, My
+  listings, search and query params contain no region setting or display, even
+  when legacy backend rows include a region value.
 - Board refresh: on open + every 25 s while visible + Refresh button; error
   banner with Retry when offline; loading state; empty state.
 - Requests refresh: every 5 s while visible/linked; incoming popup driven by
@@ -233,7 +250,8 @@ Live incoming matching:
 - Backend tests and the two-identity online smoke live in the private
   `Kyro-Sohlen/nyxih-services` repo.
 - Bridge: unit tests with a local fake HTTP server or injected fetch
-  (link/token, presence, board, listings, prepare/send request, incoming
+  (link/token, presence, board, listings, region-free link/update/listing/board
+  payloads with legacy-region stripping, prepare/send request, incoming
   matching, accept/invite/decline one-action rules, no retries, offline
   fallback URLs, token never logged).
 - Startup smoke: Services runs in SMOKE with a deterministic in-process transport

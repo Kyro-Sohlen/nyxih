@@ -9,6 +9,7 @@ const {
   isExactLevelRollText,
   exactLevelRoll,
   groupMin,
+  groupMax,
   widenSteps,
   shrinkSpecsForComplexity,
   uniqueRelaxationGroups,
@@ -65,19 +66,43 @@ test('only actual +level-to-gem/skill rolls are treated as exact', () => {
   for (const text of notExact) assert.equal(isExactLevelRollText(text), false, text);
 });
 
-test('exact +level rolls ignore margins, widening, unique softening and user overrides', () => {
+test('level rolls default their minimum to the printed level, widen without changing it, and honor user edits', () => {
   const level = { id: 'explicit.levels', text: '# to Level of all Melee Skills', roll: 3, bounds: null, exactRoll: true };
   assert.equal(exactLevelRoll(level), 3);
+  // The default minimum is the printed level, whatever the margin or widen pass.
   assert.equal(groupMin(level, { rarity: 'rare' }, {}, 0.9, false), 3);
   assert.equal(groupMin(level, { rarity: 'rare' }, {}, 0.7, true), 3);
-  assert.equal(groupMin(level, { rarity: 'unique' }, { 'explicit.levels': 2 }, 0.7, false), 3);
+  assert.equal(groupMin(level, { rarity: 'unique' }, {}, 0.7, true), 3);
+  // No maximum is written automatically; a user-typed maximum is preserved.
+  assert.equal(groupMax(level, {}), null);
+  assert.equal(groupMax(level, { 'explicit.levels': 99 }), 99);
+  // Both fields are editable; a user minimum wins even when it lowers the roll.
+  assert.equal(groupMin(level, { rarity: 'rare' }, { 'explicit.levels': 2 }, 0.7, true), 2);
+  assert.equal(groupMin(level, { rarity: 'unique' }, { 'explicit.levels': 5 }, 0.7, false), 5);
+  assert.equal(groupMax(level, { 'explicit.levels': 4 }), 4);
+  // +level rows stay min-only even on a corrupted unique: the smart corrupted
+  // cap never writes a maximum onto a skill-level row.
+  const corruptedLevel = { ...level, corrupted: true, normalBounds: { min: 1, max: 3 } };
+  assert.equal(groupMax(corruptedLevel, {}), null);
+  assert.equal(groupMax(corruptedLevel, { 'explicit.levels': 4 }), 4);
 
   const other = { id: 'explicit.other', text: '#% increased Rarity', roll: 17, bounds: { min: 16, max: 19 } };
   const steps = widenSteps({ rarity: 'rare' }, [level, other]);
   assert.ok(steps.length > 1);
   for (const step of steps) {
-    assert.ok(step.mods.some((group) => group.id === 'explicit.levels'), 'exact level stays in every widen step');
-    assert.equal(step.baseOnly, undefined, 'widen never falls back to base-only while a level roll is exact');
+    const kept = step.mods.find((group) => group.id === 'explicit.levels');
+    assert.ok(kept, 'level roll stays in every widen step');
+    assert.equal(
+      groupMin(kept, { rarity: 'rare' }, {}, step.margin, step.rangeMin),
+      3,
+      'the default level minimum is not widened away'
+    );
+    assert.equal(
+      groupMin(kept, { rarity: 'rare' }, { 'explicit.levels': 2 }, step.margin, step.rangeMin),
+      2,
+      'a user-edited minimum survives widening'
+    );
+    assert.equal(step.baseOnly, undefined, 'widen never falls back to base-only while a level roll is selected');
   }
 
   const uniqueGroups = uniqueRelaxationGroups([
@@ -87,22 +112,35 @@ test('exact +level rolls ignore margins, widening, unique softening and user ove
   ]);
   assert.ok(uniqueGroups.length > 0);
   for (const groups of uniqueGroups) {
-    assert.ok(groups.some((group) => group.id === 'explicit.levels'), 'unique fallback never drops the exact level roll');
+    const kept = groups.find((group) => group.id === 'explicit.levels');
+    assert.ok(kept, 'unique fallback never drops the level roll');
+    assert.equal(
+      groupMin(kept, { rarity: 'unique' }, { 'explicit.levels': 2 }, 0.9, true),
+      2,
+      'a user-edited minimum survives unique relaxation'
+    );
   }
 
   const specs = [
     { id: 'explicit.other', min: 16 },
-    { id: 'explicit.levels', min: 3, max: 3, exact: true },
+    { id: 'explicit.levels', min: 2, max: 99, exact: true },
     { id: 'explicit.other2', min: 5 }
   ];
   const shrunk = shrinkSpecsForComplexity(specs);
-  assert.ok(shrunk.some((spec) => spec.id === 'explicit.levels' && spec.exact));
+  assert.ok(
+    shrunk.some(
+      (spec) => spec.id === 'explicit.levels' && spec.exact && spec.min === 2 && spec.max === 99
+    ),
+    'complexity reduction keeps the level row and its edited min/max'
+  );
   assert.ok(shrunk.length < specs.length);
-  const exactOnly = shrinkSpecsForComplexity([{ id: 'explicit.levels', min: 3, max: 3, exact: true }]);
-  assert.equal(exactOnly, null);
+  assert.equal(
+    shrinkSpecsForComplexity([{ id: 'explicit.levels', min: 3, max: null, exact: true }]),
+    null
+  );
 });
 
-test('Price Check keeps +level rolls exact in the query and ignores lowering overrides', async () => {
+test('Price Check defaults +level rows to min-only and applies user min/max overrides', async () => {
   const result = await priceCheck({
     itemText: poe2LevelAmulet,
     league: 'Conquerors of Wraeclast',
@@ -116,8 +154,9 @@ test('Price Check keeps +level rolls exact in the query and ignores lowering ove
   assert.equal(level.id, 'explicit.stat_9187492');
   assert.equal(level.roll, 3);
   assert.equal(level.min, 3);
-  assert.equal(level.max, 3);
+  assert.equal(level.max, null, 'the level row starts with an empty maximum');
   assert.equal(level.exact, true);
+  assert.equal(level.enabled, true, 'level rows are still ticked by default');
 
   const rarity = result.filters.find((filter) => /Rarity of Items found/.test(filter.text || ''));
   assert.equal(rarity.min, 17, 'other rolls use the 5% roll / band-floor default');
@@ -128,7 +167,7 @@ test('Price Check keeps +level rolls exact in the query and ignores lowering ove
     game: 'poe2'
   });
   const queryFilter = body.query.stats[0].filters.find((filter) => filter.id === level.id);
-  assert.deepEqual(queryFilter.value, { min: 3, max: 3 });
+  assert.deepEqual(queryFilter.value, { min: 3 }, 'only the minimum is sent unless a max was typed');
 
   const overridden = await priceCheck({
     itemText: poe2LevelAmulet,
@@ -140,11 +179,45 @@ test('Price Check keeps +level rolls exact in the query and ignores lowering ove
     maxs: { 'explicit.stat_9187492': 99 }
   });
   const overriddenLevel = overridden.filters.find((filter) => filter.id === 'explicit.stat_9187492');
-  assert.equal(overriddenLevel.min, 3);
-  assert.equal(overriddenLevel.max, 3);
+  assert.equal(overriddenLevel.min, 2, 'a user minimum may lower the printed level');
+  assert.equal(overriddenLevel.max, 99, 'a user maximum is kept');
+  assert.equal(overriddenLevel.exact, true);
+  const overriddenBody = buildQuery(
+    overridden.item,
+    [{ id: overriddenLevel.id, min: overriddenLevel.min, max: overriddenLevel.max }],
+    { category: 'accessory.amulet', game: 'poe2' }
+  );
+  assert.deepEqual(
+    overriddenBody.query.stats[0].filters.find((filter) => filter.id === level.id).value,
+    { min: 2, max: 99 }
+  );
+
+  const lowered = await priceCheck({
+    itemText: poe2LevelAmulet,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir,
+    mins: { 'explicit.stat_9187492': 2 }
+  });
+  const loweredLevel = lowered.filters.find((filter) => filter.id === 'explicit.stat_9187492');
+  assert.equal(loweredLevel.min, 2);
+  assert.equal(loweredLevel.max, null, 'lowering the minimum does not write a maximum');
+
+  const maxed = await priceCheck({
+    itemText: poe2LevelAmulet,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir,
+    maxs: { 'explicit.stat_9187492': 99 }
+  });
+  const maxedLevel = maxed.filters.find((filter) => filter.id === 'explicit.stat_9187492');
+  assert.equal(maxedLevel.min, 3);
+  assert.equal(maxedLevel.max, 99, 'typing only a maximum keeps the printed-level minimum');
 });
 
-test('PoE1 +level gems modifiers are also exact', async () => {
+test('PoE1 +level gem modifiers default to min-only editable rows', async () => {
   const result = await priceCheck({
     itemText: `Item Class: Body Armours
 Rarity: Rare
@@ -165,8 +238,9 @@ Item Level: 80
   assert.ok(level, 'socketed gem level row exists');
   assert.equal(level.id, 'explicit.stat_2843100721');
   assert.equal(level.min, 1);
-  assert.equal(level.max, 1);
+  assert.equal(level.max, null);
   assert.equal(level.exact, true);
+  assert.equal(level.enabled, true);
 });
 
 test('Open in Trade from a listing already keeps the printed level value exact', () => {
@@ -201,8 +275,8 @@ test('Open in Trade from a listing already keeps the printed level value exact',
   assert.deepEqual(filters[0].value, { min: 3, max: 3 });
 });
 
-test('Price Check renders exact +level fields as read-only and shows the exact value', () => {
-  const html = renderPrice({
+const renderLevelPrice = (ctx = {}) =>
+  renderPrice({
     state: { settings: { hotkeys: { priceCheck: 'Alt+Q' } } },
     compact: false,
     openListings: new Set(),
@@ -234,7 +308,7 @@ test('Price Check renders exact +level fields as read-only and shows the exact v
           text: '# to Level of all Melee Skills',
           roll: 3,
           min: 3,
-          max: 3,
+          max: null,
           exact: true,
           enabled: true,
           tier: 1,
@@ -243,11 +317,33 @@ test('Price Check renders exact +level fields as read-only and shows the exact v
           fractured: false
         }
       ]
-    }
+    },
+    ...ctx
   });
-  const row = html.slice(html.indexOf('explicit.stat_9187492'), html.indexOf('stat-actions'));
-  assert.match(row, /data-min="explicit\.stat_9187492"[^>]*readonly/);
-  assert.match(row, /data-max="explicit\.stat_9187492"[^>]*readonly/);
-  assert.match(row, /value="3"/);
-  assert.match(row, /never lowered/);
+
+test('Price Check renders +level rows as editable min-only inputs', () => {
+  const html = renderLevelPrice();
+  const start = html.indexOf('explicit.stat_9187492');
+  const row = html.slice(start, html.indexOf('stat-actions', start));
+  assert.match(row, /data-min="explicit\.stat_9187492"/);
+  assert.match(row, /data-max="explicit\.stat_9187492"/);
+  assert.doesNotMatch(row, /readonly/, 'the level inputs are no longer read-only');
+  assert.doesNotMatch(row, /never lowered/);
+  assert.match(row, /value="3"\s+data-min="explicit\.stat_9187492"/);
+  assert.match(row, /value=""\s+data-max="explicit\.stat_9187492"/, 'the max input starts empty');
+  assert.match(row, /Level default — starts at \+3; edit it freely/);
+  assert.match(row, /lowering it widens the search/);
+
+  const overridden = renderLevelPrice({
+    mins: { 'explicit.stat_9187492': 2 },
+    maxs: { 'explicit.stat_9187492': 99 }
+  });
+  const overriddenStart = overridden.indexOf('explicit.stat_9187492');
+  const overriddenRow = overridden.slice(
+    overriddenStart,
+    overridden.indexOf('stat-actions', overriddenStart)
+  );
+  assert.match(overriddenRow, /value="2"\s+data-min="explicit\.stat_9187492"/);
+  assert.match(overriddenRow, /value="99"\s+data-max="explicit\.stat_9187492"/);
+  assert.doesNotMatch(overriddenRow, /readonly/);
 });

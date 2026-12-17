@@ -42,23 +42,36 @@ but the post-fetch range pass and the presence fallback erased/clamped it.
 
 ## Fix
 
-- Corrupted unique groups keep `normalBounds` for **display only** and a
-  `corrupted` flag; query bounds stay `null`, and the minimum is the printed
-  corrupted roll (`110`, `119`, `19`) with no maximum.
+- Corrupted unique groups keep `normalBounds` and a `corrupted` flag. The
+  minimum is always the printed corrupted roll (exact, no headroom); the
+  maximum is a **smart cap** derived from the original printed band
+  (`corruptedUniqueDefaultMax`, 0.108.5):
+  - roll **≤ original normal max** → `max = original normal max` (an
+    underroll searches only similar rolls that are still under the original
+    value; e.g. `+92(100)` → **92–100**);
+  - roll **> original normal max** → `max = max(roll, ceil(original max × 1.22))`
+    (overrolls stay limited to the known Vaal corruption ceiling; e.g.
+    `+119(100)` → **119–122**, `110` on 50–100 → **110–122**);
+  - no finite normal band → no automatic max (previous behaviour).
+  - Negative rolls are sign-safe (`max >= min`, otherwise no auto max); a
+    user-typed maximum always wins and replacing the max clears it.
 - `applyAppliedFilterValues(filters, appliedSpecs)`:
   - finite applied minima still overwrite the box (user edits win);
   - a presence-only fallback has no minimum, so the box keeps the item's own
     value instead of being blanked.
 - `augmentUniqueBounds()` skips corrupted rows, and the post-fetch
   unique/property range augmentation is skipped entirely for a corrupted
-  unique. Normal listing ranges can never clamp 110 → 100 or fixed 100 → 100.
+  unique. Normal listing ranges never clamp the minimum (110 never becomes
+  100, fixed 100 never becomes 100), but the printed band still supplies the
+  smart max above.
 - `augmentUniquePropertyBounds()` is skipped for corrupted uniques too; Armour
   52 / Energy Shield 34 stay editable exactly as printed.
 - Renderer:
   - corrupted rows keep their minimum inputs (including the fixed-value
     **+119(100) Spirit** row);
-  - the normal range is still kept for context, but it never constrains the
-    query. An out-of-band minimum is highlighted and carries the tooltip
+  - the normal range is still kept for context; it caps the query through the
+    smart max instead of constraining the minimum. An out-of-band minimum is
+    highlighted and carries the tooltip
     *"Corrupted roll outside the normal range — the search still uses this
     value"* (the existing `!` high-roll marker is separate — it can appear for
     rolls near/above the band maximum);
@@ -66,10 +79,11 @@ but the post-fetch range pass and the presence fallback erased/clamped it.
     rolls can sit above/below normal ranges, the boxes keep the item's rolled
     values, edit the minimums and press Search to narrow (or untick rows).
 - The initial query for the sample sends `min: 110 / 119 / 19` with
-  `corrupted: true` and `twice_corrupted: false`. If no listing matches all of
-  them, the fallback widens, but the boxes retain the corrupted rolls and stay
-  editable; changing Spirit (e.g. to 100) and unticking/lowering other rows
-  applies the new value on the next Search.
+  `max: 122 / 122 / 20` (smart caps) plus `corrupted: true` and
+  `twice_corrupted: false`. If no listing matches all of them, the fallback
+  widens, but the boxes retain the corrupted rolls and caps; changing Spirit
+  (e.g. to 100 or 130) and unticking/lowering other rows applies the new
+  values on the next Search.
 - **Corrupted label color (0.106.3):** the expanded GGG listing preview's
   `CORRUPTED` line now uses the in-game red (`#d20000`, `--ggg-corrupt`) instead
   of the rune blue (`--ggg-rune`). This applies to both Trade Search cards and
@@ -82,15 +96,20 @@ but the post-fetch range pass and the presence fallback erased/clamped it.
 
 - `test/fixtures/price-result-corrupted-unique.json`: live check of the exact
   sample after the fix (`total: 1`, `uniqueStatsRelaxed: false`; rows
-  `110`, `+119`, `19` with normal bands 50–100 / 100–100 / 10–20 and no max).
+  `110`, `+119`, `19` with normal bands 50–100 / 100–100 / 10–20 and smart
+  caps 122 / 122 / 20; the query carries the same maxes).
 - `test/corrupted-unique-rolls.test.mjs`:
-  - preview keeps 110/119/19 as corrupted editable minimums and sends them;
+  - preview keeps 110/119/19 as corrupted editable minimums and sends their
+    smart caps (122/122/20);
+  - smart caps cover `+92(100)` → 92–100, overrolls, fixed values, sign-safe
+    negatives, no-band rows and user max overrides;
   - presence-only fallback keeps the values in the boxes;
   - post-fetch bounds never clamp a corrupted row;
   - renderer emits editable Spirit 119 / Armour 110 / Res 19, the corrupted
     tooltip and the widened-check note, and never 100/18.
 - Startup smoke fixture (`priceCorruptedOk`): renders the real Price Check UI
-  from that fixture, checks the three editable minimums and the Spirit tooltip,
+  from that fixture, checks the three editable minimums/maxes (110–122,
+  119–122, 19–20) and the Spirit tooltip,
   and captures `Documentation/media/price-corrupted-unique.png`.
 - Live probes (temporary rate budget), corrupted Enfolding Dawn, `Conquerors of
   Wraeclast`:

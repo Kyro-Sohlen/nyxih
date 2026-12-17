@@ -7,7 +7,9 @@ const { getEngine } = require('../src/main/data/matrix/engine.js');
 const {
   defaultRuneAllowed,
   defaultEnabledIds,
-  selectRareDefaultIds
+  selectRareDefaultIds,
+  propertyFilterRows,
+  augmentUniquePropertyBounds
 } = require('../src/main/trade/client.js');
 
 const engine = getEngine('poe2');
@@ -243,4 +245,180 @@ test('pseudo total elemental resistance is checked by default even for a single 
   const item = { itemClass: 'Rings', baseType: 'Sapphire Ring', rarity: 'rare' };
   const selected = new Set(selectRareDefaultIds(groups, item));
   assert.equal(selected.has('pseudo.pseudo_total_elemental_resistance'), true);
+});
+
+const byPropertyId = (rows) => Object.fromEntries(rows.map((row) => [row.id, row]));
+
+test('weapon summary properties start 7% below the printed roll with no automatic max', () => {
+  const rows = propertyFilterRows({
+    rarity: 'rare',
+    itemClass: 'Wands',
+    weapon: { dps: 117.9, pdps: 223.04, edps: 45.5, aps: 1.8, crit: 10 }
+  });
+  const byId = byPropertyId(rows);
+  assert.equal(byId['weapon.dps'].min, 110, '117.9 * 0.93 rounds to 110');
+  assert.equal(byId['weapon.pdps'].min, 207, '223.04 * 0.93 rounds to 207');
+  assert.equal(byId['weapon.edps'].min, 42, '45.5 * 0.93 rounds to 42');
+  assert.equal(byId['weapon.aps'].min, 1.7, '1.8 * 0.93 rounds to one decimal');
+  assert.equal(byId['weapon.crit'].min, 9.3, '10 * 0.93 rounds to one decimal');
+  for (const id of ['weapon.dps', 'weapon.pdps', 'weapon.edps', 'weapon.aps', 'weapon.crit']) {
+    assert.equal(byId[id].max, null, `${id} has no automatic maximum`);
+    assert.equal(byId[id].step, 0.01, `${id} keeps its 0.01 step`);
+  }
+
+  const rates = byPropertyId(
+    propertyFilterRows({ rarity: 'rare', itemClass: 'Wands', weapon: { aps: 1.36 } })
+  );
+  assert.equal(rates['weapon.aps'].min, 1.3, '1.36 * 0.93 rounds to 1.3');
+});
+
+test('weapon and defence summary defaults apply to normal uniques too, like rares', () => {
+  const weapon = { dps: 117.9, pdps: 223.04, edps: 45.5, aps: 1.36, crit: 10 };
+  const defences = { armour: 112, evasion: 98, energyShield: 40, ward: 20, block: 30 };
+  const rare = byPropertyId(
+    propertyFilterRows({ rarity: 'rare', itemClass: 'Body Armours', weapon, defences })
+  );
+  const unique = byPropertyId(
+    propertyFilterRows({ rarity: 'unique', itemClass: 'Body Armours', weapon, defences })
+  );
+  for (const id of ['weapon.dps', 'weapon.pdps', 'weapon.edps', 'weapon.aps', 'weapon.crit']) {
+    assert.equal(unique[id].min, rare[id].min, `${id} headroom matches the rare default`);
+    assert.equal(unique[id].max, null, `${id} unique max stays blank`);
+  }
+  for (const id of ['armour.ar', 'armour.ev', 'armour.es', 'armour.ward', 'armour.block']) {
+    assert.equal(unique[id].min, rare[id].min, `${id} unique 5% margin matches the rare default`);
+    assert.equal(unique[id].max, null, `${id} unique max stays blank`);
+  }
+  assert.deepEqual(
+    ['armour.ar', 'armour.ev', 'armour.es', 'armour.ward', 'armour.block'].map((id) => unique[id].min),
+    [106, 93, 38, 19, 29],
+    '112/98/40/20/30 at 5% headroom'
+  );
+});
+
+test('corrupted unique property rows stay at the printed value with no headroom', () => {
+  const weapon = { dps: 117.9, pdps: 223.04, edps: 45.5, aps: 1.8, crit: 10 };
+  const defences = { armour: 112, evasion: 98, energyShield: 40, ward: 20, block: 30 };
+  const corrupted = byPropertyId(
+    propertyFilterRows({
+      rarity: 'unique',
+      corrupted: true,
+      itemClass: 'Body Armours',
+      weapon,
+      defences
+    })
+  );
+  assert.deepEqual(
+    ['armour.ar', 'armour.ev', 'armour.es', 'armour.ward', 'armour.block'].map((id) => corrupted[id].min),
+    [112, 98, 40, 20, 30]
+  );
+  assert.equal(corrupted['weapon.dps'].min, 117.9);
+  assert.equal(corrupted['weapon.pdps'].min, 223.04);
+  assert.equal(corrupted['weapon.edps'].min, 45.5);
+  assert.equal(corrupted['weapon.aps'].min, 1.8);
+  assert.equal(corrupted['weapon.crit'].min, 10);
+  for (const id of ['armour.ar', 'armour.ev', 'weapon.dps', 'weapon.aps']) {
+    assert.equal(corrupted[id].max, null, `${id} has no automatic max`);
+  }
+});
+
+test('user property overrides always win over the headroom defaults', () => {
+  const byId = byPropertyId(
+    propertyFilterRows(
+      {
+        rarity: 'unique',
+        itemClass: 'Body Armours',
+        weapon: { dps: 117.9, aps: 1.8 },
+        defences: { armour: 112 }
+      },
+      {
+        mins: { 'weapon.dps': 115, 'armour.ar': 100 },
+        maxs: { 'weapon.aps': 2.5, 'armour.ar': 130 }
+      }
+    )
+  );
+  assert.equal(byId['weapon.dps'].min, 115);
+  assert.equal(byId['weapon.aps'].min, 1.7, 'untouched rows keep their default');
+  assert.equal(byId['weapon.aps'].max, 2.5);
+  assert.equal(byId['armour.ar'].min, 100);
+  assert.equal(byId['armour.ar'].max, 130);
+});
+
+test('inferred unique property bounds clamp the 5% headroom to [band floor, roll] with no auto max', () => {
+  const item = { rarity: 'unique', itemClass: 'Gloves', mods: [] };
+  const filter = (roll) => [
+    {
+      id: 'armour.ev',
+      text: 'Evasion Rating',
+      property: true,
+      roll,
+      min: Math.round(roll * 0.95),
+      max: null
+    }
+  ];
+  const listings = (values) =>
+    values.map((value) => ({
+      item: { properties: [{ name: 'Evasion Rating', values: [[String(value), 0]] }] }
+    }));
+
+  // Inferred band 97-120: the 5% headroom (95) is clamped up to the band floor (97).
+  let filters = filter(100);
+  augmentUniquePropertyBounds(filters, listings([97, 120]), {}, {}, 0, item);
+  assert.equal(filters[0].min, 97);
+  assert.equal(filters[0].max, null);
+  assert.deepEqual(filters[0].bounds, { roll: 100, min: 97, max: 120 });
+
+  // Inferred band 90-120: the headroom (95) stays inside [90, 100].
+  filters = filter(100);
+  augmentUniquePropertyBounds(filters, listings([90, 120]), {}, {}, 0, item);
+  assert.equal(filters[0].min, 95);
+  assert.equal(filters[0].max, null);
+
+  // User-edited values are never replaced by the inferred band.
+  filters = [{ ...filter(100)[0], min: 99, max: 130 }];
+  augmentUniquePropertyBounds(
+    filters,
+    listings([97, 120]),
+    { 'armour.ev': 99 },
+    { 'armour.ev': 130 },
+    0,
+    item
+  );
+  assert.equal(filters[0].min, 99);
+  assert.equal(filters[0].max, 130);
+
+  // Rares keep the inferred band floor and maximum.
+  filters = filter(100);
+  augmentUniquePropertyBounds(filters, listings([97, 120]), {}, {}, 0, {
+    rarity: 'rare',
+    itemClass: 'Gloves',
+    mods: []
+  });
+  assert.equal(filters[0].min, 97);
+  assert.equal(filters[0].max, 120);
+
+  // A corrupted unique's printed defence stays exact even if this path is reached.
+  filters = [{ ...filter(112)[0], min: 112 }];
+  augmentUniquePropertyBounds(filters, listings([90, 130]), {}, {}, 0, {
+    rarity: 'unique',
+    corrupted: true,
+    itemClass: 'Gloves',
+    mods: []
+  });
+  assert.equal(filters[0].min, 112);
+  assert.equal(filters[0].max, null);
+
+  // Mod-range branch: mod band 50-60 on a 90 total infers 90-100; headroom 86 clamps to 90.
+  const modItem = {
+    rarity: 'unique',
+    itemClass: 'Body Armours',
+    mods: [{ text: '+50 to maximum Energy Shield', values: [50], bounds: { min: 50, max: 60 } }]
+  };
+  filters = [
+    { id: 'armour.es', text: 'Energy Shield', property: true, roll: 90, min: 87, max: null }
+  ];
+  augmentUniquePropertyBounds(filters, [], {}, {}, 0, modItem);
+  assert.equal(filters[0].min, 90);
+  assert.equal(filters[0].max, null);
+  assert.deepEqual(filters[0].bounds, { roll: 90, min: 90, max: 100 });
 });

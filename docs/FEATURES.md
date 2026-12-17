@@ -1,12 +1,46 @@
 # Nyxih — Features
 
-**Status:** current as of 0.108.4 (2026-12-17)
+**Status:** current as of 0.108.5 (2026-12-17)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
 
+## 0.108.5 highlights (2026-12-17)
+
+- **Price Check clarity:** the GGG request-budget warning is now one small
+  centered alarm line **under the Search button** (no progress bar, no box;
+  same near/full triggers and no numbers). Extra skill-level rows default their
+  **minimum** to the printed level, leave **max empty**, and are fully
+  editable; user edits are honoured through widening/fallbacks. Weapon
+  DPS/Atk Speed/Crit defaults start ~7% below the printed roll
+  (`117.9→110`, `1.8→1.7`, `10→9.3`); defences get the rare 5% margin on
+  normal uniques too. Corrupted uniques keep exact minimums and get smart
+  caps from the printed band (`+92(100)` → `92–100`; overrolls up to the 122%
+  Vaal ceiling, e.g. `+119(100)` → `119–122`). `ilvl`/`sockets`/`Links`
+  checkboxes are back; granted skills are a small muted info line; bulk
+  `Value ≈ [coin]` is larger; the first Price Check open is centered on the
+  active display (remembered once moved).
+- **Trade Search & Market Info:** the right-hand price/seller/listed/actions
+  panel has a little more vertical air, granted-skill rows are quieter, and
+  exchange pair ratios are shown from:to (`1 Divine = 250 Exalted` → `1:250`,
+  `1 Exalted = 0.0333 Divine` → `30:1`).
+- **Regex palette:** can be narrowed to **140px**; below 280px the category
+  rail stacks above the regex list instead of squeezing both panes.
+- **Services privacy:** region is no longer collected, sent, filtered or
+  displayed anywhere in Services (legacy backend values are stripped); the
+  **Your identity** card drops the Account, Character and Contact rows,
+  keeping the name/level/class line, linked chip, Source and controls.
+
+Screenshots: [budget text under Search](../Documentation/media/price-budget-warning.png) ·
+[smart Vaal caps + editable rows](../Documentation/media/price-corrupted-unique.png) ·
+[narrow Regex palette, stacked rail](../Documentation/media/regex-palette-narrow.png) ·
+[trimmed identity card, region-free](../Documentation/media/services-identity.png).
+
 ## 0.108.4 highlights (2026-12-17)
+
+*(Historical: 0.108.5 supersedes the +level read-only fields, budget strip,
+market ratio and region handling described below.)*
 
 - **Themes & rail community links:** six dark themes — blue, brass, wraeclast,
   amethyst, graphite, custom colour — applied live to every window (Companion,
@@ -141,6 +175,8 @@ Screenshots: [rail footer + close-only topbar](../Documentation/media/companion-
   (tier column, hover range column, hover mod-name column), trade panel right;
   per-class art sizing, rarity gradients, small-caps typography, clean wrapping
   for long currency names, compact responsive breakpoints and the active theme.
+  0.108.5 adds a little more vertical air to the right-side panel and makes
+  granted-skill rows quieter.
 - Instant Buyout default, saved searches, stat filters, server-side sorting,
   hide filters, open on site and load more. **Working feedback:** Search,
   Price Check imports, server sorting, Load more and initial filter loading
@@ -188,10 +224,10 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   [PRICE-CHECK-REFUSALS.md](PRICE-CHECK-REFUSALS.md).
 - **Quiet request-budget warning (0.107.2):** Price Check stays clean while the
   GGG trade budget is comfortable. Only when one request or fewer remains in
-  the tightest reported window (or the budget is full/paused) does a compact
-  strip show a thin 2 px usage line and a short wait note — no permanent bar and
-  **no numeric values** (no percentages, counts or seconds). The bar is computed
-  from GGG's adopted `Ip`/`Account` limits, the local safety window and
+  the tightest reported window (or the budget is full/paused) does one small
+  centered alarm line appear under the Search button — no progress bar, no box
+  and **no numeric values** (no percentages, counts or seconds). The state is
+  computed from GGG's adopted `Ip`/`Account` limits, the local safety window and
   refusals, and polls locally only while the popup is visible. See
   [PRICE-CHECK-REFUSALS.md](PRICE-CHECK-REFUSALS.md#quiet-budget-warning-01072).
 - Automatically picks the current challenge league; remembers a league per game.
@@ -203,7 +239,8 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   filter the trade site sums itself); hybrid accuracy stays separate. Each
   row has a unique key so duplicate stat ids cannot overwrite each other's
   input. Defaults tick useful **T1–T7** stats, always tick extra skill-level
-  stats at their **exact** level, tick flat accuracy only at **150+**, and
+  stats with an exact **minimum** (no auto max; editable), tick flat accuracy
+  only at **150+**, and
   leave mana, stun, attributes and low accuracy off; pseudo totals inherit
   worth from their T1–T7 contributors. A lone 67% inc-phys roll stays a normal
   explicit row; PoE1 uses its real total-inc-phys pseudo. Rate-limited preview
@@ -216,11 +253,26 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - **Exact base only** checkbox and a grey, clickable base implicit row pin or
   unpin the base together with the selected mods.
 - **Exact +level rolls:** any modifier that grants `+# to Level of …`, socketed
-  gem levels, granted/triggered/support skill levels is searched at its exact
-  printed value (`+3` searches exactly `+3`, never lowered to `+2`). The min/max
-  fields are read-only for those rows, the rows are always ticked by default,
-  and widening, unique fallbacks and overrides keep them exact
+  gem levels, granted/triggered/support skill levels defaults its **min** to the
+  exact printed value (`+3` starts at 3, never lowered automatically), leaves
+  **max empty**, and keeps both fields editable. Rows are always ticked by
+  default; user min/max edits win and survive widening/unique fallbacks
   ([details](level-roll-exactness.md)).
+- **Smarter defaults and corrupted uniques (0.108.5):**
+  - Weapon summary stats get headroom: Total/Phys/Ele DPS `round(roll×0.93)`
+    (`117.9→110`, `223.04→207`), Atk Speed and Crit Chance
+    `round(roll×0.93×10)/10` (`1.8→1.7`, `10→9.3`); max stays blank. Normal
+    uniques use the same property margins (defences 5%, clamp to inferred band
+    floor, never above the roll).
+  - Corrupted unique rows keep exact minimums and get smart caps from the
+    original printed band: roll ≤ normal max → `max = normal max`; roll >
+    normal max → `max = max(roll, ceil(normal max×1.22))`; no finite band → no
+    auto max. Sign-safe; user edits win; caps survive widening/fallbacks (see
+    [CORRUPTED-UNIQUE-ROLLS.md](CORRUPTED-UNIQUE-ROLLS.md)).
+  - `ilvl`, `sockets` and `Links` carry proper small checkboxes again; the
+    granted skill is a small muted info line (base identity is controlled by
+    Exact base); bulk `Value ≈ [coin]` is larger; the first Price Check open
+    centers on the active display, then remembers position after a move.
 - **One-click Search + faster first price (0.103.5):** editing a min/max value
   no longer replaces the Search button under the mouse — the first click runs
   the search. Filter toggles (sockets, ilvl, exact base, links, granted skill,
@@ -297,8 +349,8 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
     Client.txt/campaign profile; **Display name is optional** (blank defaults
     to the character; clearing it resets to the character). Auto-refresh +
     **Refresh from Client.txt**, inline missing-field gating, character-change
-    auto-sync (custom display names preserved), Contact IGN rename and a
-    party-play hint on region.
+    auto-sync (custom display names preserved) and the Contact IGN rename.
+    (The region hint added here was removed again in 0.108.5 for privacy.)
   - Backend 0.1.2 requires `poeCharacter` on `POST /auth/link` and allows a
     blank display name; 0.108.0 clients that send a character still work.
   - Window, menu, focus and hotkey behaviour is **unchanged from 0.108.0**;
@@ -328,12 +380,13 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
     [SERVICES-ARCHITECTURE.md](SERVICES-ARCHITECTURE.md),
     [SERVICES-UI.md](SERVICES-UI.md).
 - **Quiet GGG request-budget warning (0.107.2):**
-  - No permanent bar and no numeric values. A compact warning strip appears
+  - No permanent bar and no numeric values. A small centered alarm line under
+    Search appears
     only when **one request or fewer** is left in the tightest GGG-reported
     window, or the budget is full/paused; otherwise the popup is unchanged.
-  - Near: amber 2 px usage line + `GGG request budget almost full — pause
-    before new requests.` Full: red line + `Budget full — wait a moment before
-    new requests.` It clears as the sliding windows drain.
+  - Near: amber text `GGG request budget almost full — pause before new
+    requests.` Full: red text `Budget full — wait a moment before new
+    requests.` It clears as the sliding windows drain.
   - Computed from GGG's adopted `Ip`/`Account` limits, the local safety window
     and any 405/429 pause (the fullest of search/fetch/exchange); the renderer
     polls locally while visible and never sends a request for the bar.
@@ -476,8 +529,11 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
     (read-only, with Refresh from Client.txt); **display name is optional**
     (defaults to the character; clearing it resets to the character). Switching
     characters auto-syncs the stored character while a custom display name is
-    kept. Region stays for party play; Contact IGN is optional (IGN-only since
-    0.108.4; the old Discord contact input was removed). This is
+    kept. No region is collected, sent, filtered or displayed anywhere in
+    Services (0.108.5 removed it; legacy backend values are stripped), and the
+    identity card no longer lists Account/Character/Contact rows. Contact IGN
+    is optional (IGN-only since 0.108.4; the old Discord contact input was
+    removed). This is
     a **linked** identity, not GGG OAuth verification (OAuth registration is
     closed); PoE 1 account name is attached when the local trade login has one.
     Unlink or delete all Services data from the identity dialog.
@@ -551,8 +607,8 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - **Nyxih Helper:** remembers position; appears only for areas with info.
 - **Stopwatch:** Companion page for persistent timers, the overlay panel and
   saved runs (no map auto-start).
-- **Price popup:** remembers position; first open appears at the cursor.
-- **Regex palette:** two-pane always-on-top palette — category rail (All, your categories, Uncategorized) and saved regex names; both scroll independently, the category selection is remembered, and click a name to paste it into the game search field. 440×440 default, min 380×220.
+- **Price popup:** first open is centered on the active display’s work area; once moved, the remembered position wins.
+- **Regex palette:** two-pane always-on-top palette — category rail (All, your categories, Uncategorized) and saved regex names; both scroll independently, the category selection is remembered, and click a name to paste it into the game search field. 440×440 default, min 140×220; at ≤280px the category rail stacks above the regex list so it stays usable when narrow.
 - **Note editor:** remembers position and size.
 - **Click-through mode:** clicks pass to the game; default hotkey `Ctrl+Shift+Space`.
 - **Show/hide overlay:** `Ctrl+Shift+H`.
@@ -560,7 +616,7 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - **Toggle Helper / area guide:** `Ctrl+Shift+G`.
 - **Start instant timer (default category):** `Alt+T`.
 - **Open in-progress timers (paused too):** `Ctrl+Shift+T`.
-- **Regex palette:** press `Alt+G` (default) for a small list of saved regex names. Click a name to copy it and paste it once into the game's focused search field.
+- **Regex palette:** press `Alt+G` (default) for the two-pane category/regex palette. Click a name to copy it and paste it once into the game's focused search field.
 - **Screen check (OCR):** `Alt+S`.
 - Nyxih hides its windows while the Windows snipping overlay is active, so the S lens and companion do not block screenshots.
 - Companion can close on click-away (setting); Esc hides the current panel.

@@ -37,4 +37,17 @@ function placeWindow({ x, y, width, height, area, fallback = null, sameDisplay =
   };
 }
 
-module.exports = { placeWindow };
+/**
+ * Center a window of `width`×`height` inside a work area, keeping the origin
+ * when the window is larger than the area (never pushes it off-screen).
+ */
+function centeredWindow({ width, height, area }) {
+  const w = Math.min(Number(width) || 0, area.width);
+  const h = Math.min(Number(height) || 0, area.height);
+  return {
+    x: Math.round(area.x + Math.max(0, (area.width - w) / 2)),
+    y: Math.round(area.y + Math.max(0, (area.height - h) / 2))
+  };
+}
+
+module.exports = { placeWindow, centeredWindow };

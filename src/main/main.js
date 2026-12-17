@@ -80,6 +80,7 @@ const {
   createCompareWindow,
   createRegexPaletteWindow,
   positionNearCursor,
+  centerOnDisplay,
   fitPriceWindow,
   placeOnDisplay,
   revealWindow,
@@ -1870,7 +1871,7 @@ async function openPriceCheck(options = {}) {
     const restored = placeOnDisplay({ x: savedPrice.x, y: savedPrice.y, width, height });
     win.setPosition(restored.x, restored.y);
   } else {
-    positionNearCursor(win);
+    centerOnDisplay(win);
   }
 
   // Send the item first and show only after the renderer has painted it, so the
@@ -4641,8 +4642,9 @@ async function runSmoke() {
   let tasksShown = false;
   let taskToggleWorks = false;
   let guideLensOverlapResolved = false;
-  let regexShown = false;
-  let manualClickWorks = false;
+let regexShown = false;
+let regexNarrowOk = false;
+let manualClickWorks = false;
   let themeWiringOk = false;
   let compareThemeOk = false;
   let themeVariantsOk = true;
@@ -5376,7 +5378,52 @@ async function runSmoke() {
     if (regexShown) {
       await capture(regexPaletteWindow, 'regex');
       await checkNoCommunityLinks('regex palette', regexPaletteWindow);
+      const restorePalette = regexPaletteWindow.getBounds();
+      regexPaletteWindow.setSize(140, 320);
+      await wait(500);
+      const narrowPalette = await regexPaletteWindow.webContents.executeJavaScript(`(() => {
+        const body = document.querySelector('.palette-body');
+        const cats = document.getElementById('regex-cats');
+        const list = document.getElementById('regex-list');
+        const close = document.getElementById('regex-close');
+        const r = (el) => (el ? el.getBoundingClientRect() : null);
+        const c = r(cats);
+        const l = r(list);
+        const x = r(close);
+        return {
+          direction: body ? getComputedStyle(body).flexDirection : '',
+          cats: c ? { w: c.width, h: c.height, top: c.top } : null,
+          list: l ? { w: l.width, h: l.height, top: l.top } : null,
+          close: x ? { left: x.left, right: x.right } : null,
+          overflowX: Math.max(
+            document.documentElement.scrollWidth - window.innerWidth,
+            body ? body.scrollWidth - body.clientWidth : 0
+          ),
+          width: window.innerWidth,
+          height: window.innerHeight
+        };
+      })()`);
+      regexNarrowOk = Boolean(
+        narrowPalette.direction === 'column' &&
+          narrowPalette.width === 140 &&
+          narrowPalette.cats &&
+          narrowPalette.cats.w > 100 &&
+          narrowPalette.cats.h > 20 &&
+          narrowPalette.list &&
+          narrowPalette.list.w > 100 &&
+          narrowPalette.list.h > 80 &&
+          narrowPalette.list.top >= narrowPalette.cats.top + narrowPalette.cats.h - 1 &&
+          narrowPalette.overflowX <= 1 &&
+          narrowPalette.close &&
+          narrowPalette.close.left >= 0 &&
+          narrowPalette.close.right <= narrowPalette.width
+      );
+      if (regexNarrowOk) await capture(regexPaletteWindow, 'regex-narrow');
+      if (!regexNarrowOk) console.log('SMOKE_REGEX_NARROW ' + JSON.stringify(narrowPalette, null, 2));
+      regexPaletteWindow.setBounds(restorePalette);
+      await wait(750);
     }
+    if (regexShown && !regexNarrowOk) throw new Error('Regex palette did not stack into one column at 140px');
     closeRegexPalette();
     await wait(150);
 
@@ -5534,24 +5581,31 @@ async function runSmoke() {
     await capture(priceWin, 'price');
     await checkNoCommunityLinks('price popup', priceWin);
     priceLocked = !priceWin.isResizable();
-    // Ambient budget warning is hidden while comfortable; verify the thin bar,
-    // its IPC data and the no-numeric-values rule without triggering a refusal.
+    // Ambient budget warning is hidden while comfortable; verify the small
+    // centered text under Search, its IPC data and the no-numeric-values rule.
     const budgetState = await priceWin.webContents.executeJavaScript(`(async () => {
       const row = document.getElementById('rate-budget-row');
-      const bar = document.getElementById('rate-budget');
-      const fill = document.getElementById('rate-budget-fill');
       const note = document.getElementById('rate-budget-note');
+      const searchBtn = document.querySelector('[data-action="search"]');
       const api = await window.nyxih.tradeBudget();
+      const style = row ? getComputedStyle(row) : null;
+      const noteStyle = note ? getComputedStyle(note) : null;
       return {
-        exists: Boolean(row && bar && fill && note),
+        exists: Boolean(row && note),
+        hasBar: Boolean(document.getElementById('rate-budget') || document.getElementById('rate-budget-fill')),
+        childCount: row ? row.children.length : -1,
+        role: row ? row.getAttribute('role') : '',
+        ariaLive: note ? note.getAttribute('aria-live') : '',
+        btnBeforeRow: Boolean(searchBtn && row && (searchBtn.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING)),
         hidden: row ? row.hidden : null,
         state: row ? row.dataset.state : '',
-        role: bar ? bar.getAttribute('role') : '',
-        label: bar ? bar.getAttribute('aria-label') : '',
-        height: bar ? getComputedStyle(bar).height : '',
         note: note ? note.textContent.trim() : '',
         visibleText: row ? row.innerText.trim() : '',
         tooltip: row ? row.title : '',
+        justifyContent: style ? style.justifyContent : '',
+        borderTop: style ? style.borderTopWidth : '',
+        background: style ? style.backgroundColor : '',
+        fontSize: noteStyle ? noteStyle.fontSize : '',
         used: api ? api.used : null,
         near: api ? api.near : null,
         policies: api && api.policies ? Object.keys(api.policies) : []
@@ -5559,9 +5613,15 @@ async function runSmoke() {
     })()`);
     rateBudgetOk = Boolean(
       budgetState.exists &&
-        budgetState.role === 'progressbar' &&
-        budgetState.label === 'GGG trade request budget' &&
-        budgetState.height === '2px' &&
+        budgetState.hasBar === false &&
+        budgetState.childCount === 1 &&
+        budgetState.role === null &&
+        budgetState.ariaLive === 'polite' &&
+        budgetState.btnBeforeRow === true &&
+        budgetState.justifyContent === 'center' &&
+        budgetState.borderTop === '0px' &&
+        budgetState.background === 'rgba(0, 0, 0, 0)' &&
+        budgetState.fontSize === '11px' &&
         budgetState.policies.includes('search') &&
         Number.isFinite(budgetState.used) &&
         budgetState.used >= 0 &&
@@ -5572,6 +5632,63 @@ async function runSmoke() {
         (budgetState.hidden ? budgetState.note === '' : budgetState.note.length > 0)
     );
     if (!rateBudgetOk) console.log('SMOKE_RATE_BUDGET ' + JSON.stringify(budgetState, null, 2));
+    if (rateBudgetOk) {
+      // Show the near-warning visually once (the real poll restores it within a
+      // second): small centered text under the Search button, no progress bar.
+      const warningVisual = await priceWin.webContents.executeJavaScript(`(() => {
+        const row = document.getElementById('rate-budget-row');
+        const note = document.getElementById('rate-budget-note');
+        const btn = document.querySelector('[data-action="search"]');
+        if (!row || !note || !btn) return { ok: false };
+        row.hidden = false;
+        row.dataset.state = 'near';
+        note.textContent = 'GGG request budget almost full — pause before new requests.';
+        const rr = row.getBoundingClientRect();
+        const br = btn.getBoundingClientRect();
+        const rs = getComputedStyle(row);
+        const ns = getComputedStyle(note);
+        const out = {
+          ok: true,
+          shown: !row.hidden,
+          childCount: row.children.length,
+          role: row.getAttribute('role'),
+          centered: rs.justifyContent,
+          borderTop: rs.borderTopWidth,
+          fontSize: ns.fontSize,
+          color: ns.color,
+          textAlign: ns.textAlign,
+          belowSearch: rr.top >= br.bottom - 2,
+          text: note.textContent,
+          digits: /\\d/.test(note.textContent),
+          hasBar: Boolean(document.getElementById('rate-budget'))
+        };
+        return out;
+      })()`);
+      if (warningVisual.shown) await capture(priceWin, 'price-budget-warning');
+      const warningReset = await priceWin.webContents.executeJavaScript(`(() => {
+        const row = document.getElementById('rate-budget-row');
+        const note = document.getElementById('rate-budget-note');
+        if (row) { row.hidden = true; row.dataset.state = 'ok'; }
+        if (note) note.textContent = '';
+        return Boolean(row && row.hidden);
+      })()`);
+      rateBudgetOk = Boolean(
+        warningVisual.ok &&
+          warningVisual.shown &&
+          warningVisual.childCount === 1 &&
+          warningVisual.role === null &&
+          warningVisual.centered === 'center' &&
+          warningVisual.borderTop === '0px' &&
+          warningVisual.fontSize === '11px' &&
+          warningVisual.textAlign === 'center' &&
+          warningVisual.belowSearch === true &&
+          warningVisual.text.includes('almost full') &&
+          warningVisual.digits === false &&
+          warningVisual.hasBar === false &&
+          warningReset
+      );
+      if (!rateBudgetOk) console.log('SMOKE_RATE_BUDGET_VISUAL ' + JSON.stringify(warningVisual, null, 2));
+    }
 
     // Search click after editing a stat: the old blur/change handler redrew the
     // whole form while the Search button was under the mouse, so the click never
@@ -6270,16 +6387,16 @@ async function runSmoke() {
     priceCorruptedOk = Boolean(
       corruptArmour &&
         corruptArmour.min === '110' &&
-        corruptArmour.max === '' &&
+        corruptArmour.max === '122' &&
         corruptArmour.disabled === false &&
         corruptSpirit &&
         corruptSpirit.min === '119' &&
-        corruptSpirit.max === '' &&
+        corruptSpirit.max === '122' &&
         corruptSpirit.disabled === false &&
         corruptSpirit.title.includes('Corrupted roll outside the normal range') &&
         corruptRes &&
         corruptRes.min === '19' &&
-        corruptRes.max === '' &&
+        corruptRes.max === '20' &&
         corruptRes.disabled === false &&
         corruptedState.listingCards >= 1 &&
         !corruptedState.relaxed &&
@@ -7111,7 +7228,7 @@ async function runSmoke() {
           return {
             open: !!modal,
             aria: modal?.getAttribute('aria-label') || '',
-            fields: ['#identity-displayName', '#identity-poeCharacter', '#identity-level', '#identity-contactIgn', '#identity-region', '#identity-showLevel'].filter((id) => !!document.querySelector(id)).length,
+            fields: ['#identity-displayName', '#identity-poeCharacter', '#identity-level', '#identity-contactIgn', '#identity-showLevel'].filter((id) => !!document.querySelector(id)).length,
             displayValue: display ? display.value : null,
             displayPlaceholder: display ? display.getAttribute('placeholder') || '' : '',
             characterValue: char ? char.value : null,
@@ -7162,7 +7279,7 @@ async function runSmoke() {
     const tokensAfterMissingLink = Object.keys(svcTransportA.snapshot().tokens).length;
     const missingBothOk = Boolean(
       missingBoth.open &&
-        missingBoth.fields === 6 &&
+        missingBoth.fields === 5 &&
         missingBoth.displayValue === '' &&
         /Optional/.test(missingBoth.displayPlaceholder) &&
         missingBoth.characterValue === '' &&
@@ -9052,9 +9169,10 @@ async function runSmoke() {
       stopwatchPageOk,
       tasksShown,
       taskToggleWorks,
-      guideLensOverlapResolved,
-      regexShown,
-      manualClickWorks,
+  guideLensOverlapResolved,
+  regexShown,
+  regexNarrowOk,
+  manualClickWorks,
       themeWiringOk,
       compareThemeOk,
       themeVariantsOk,

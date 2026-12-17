@@ -3,11 +3,11 @@
  *
  * Deliberately quiet: nothing is shown while the budget is comfortable. Only
  * when one request or fewer is left (near) or the budget is full/blocked does a
- * compact warning strip with a thin fill bar appear. No numeric values.
+ * small centered warning line appear. No numeric values, no progress bar.
  */
 
 export const RATE_BUDGET_TOOLTIP =
-  'GGG trade request budget — fills as requests are spent. When full, wait a moment before new requests.';
+  'GGG trade request budget — shown only when it is almost full or paused. When full, wait a moment before new requests.';
 export const RATE_BUDGET_NEAR_NOTE = 'GGG request budget almost full — pause before new requests.';
 export const RATE_BUDGET_FULL_NOTE = 'Budget full — wait a moment before new requests.';
 

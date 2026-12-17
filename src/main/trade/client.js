@@ -33,6 +33,10 @@ const bundledIconManifests = new Map();
 
 const LOCAL_DEFENCE_RE = /Armour|Evasion|Energy Shield|Block chance|Ward/i;
 const NON_LOCAL_ARMOUR_RE = /Attack Speed|Cast Speed|Accuracy Rating|Damage|Leech|Poison/i;
+// Summary property defaults: weapon DPS/speed/crit start 7% below the printed
+// roll, defences 5% below (the same margin rares have always used).
+const PROPERTY_WEAPON_HEADROOM = 0.93;
+const PROPERTY_DEFENCE_HEADROOM = 0.95;
 
 /**
  * Extract the printed numbers that correspond to the trade stat's "#" slots.
@@ -189,12 +193,27 @@ function gameMismatchFor(item, game) {
 /** Defence/weapon properties are trade filters, not stat ids. */
 function propertyFilterRows(item, { enabledIds, mins = {}, maxs = {}, ocr = false, game = 'poe1' } = {}) {
   const rows = [];
+  // PoE2 Vaal corruption rerolls unique values (including defence totals), so a
+  // corrupted unique's property rows stay at the printed value. Normal uniques
+  // get the same headroom as rares.
+  const corruptedUnique = Boolean(
+    item && item.rarity === 'unique' && (item.corrupted || item.twiceCorrupted)
+  );
   const add = (
     id,
     text,
     value,
     enabledByDefault,
-    { factor = item.rarity === 'unique' ? 1 : 0.95, step = 1, format = (number) => String(number), minValue = null, footer = false, allowZero = false, minOnly = false } = {}
+    {
+      factor = corruptedUnique ? 1 : PROPERTY_DEFENCE_HEADROOM,
+      step = 1,
+      format = (number) => String(number),
+      minValue = null,
+      footer = false,
+      allowZero = false,
+      minOnly = false,
+      defaultMin = null
+    } = {}
   ) => {
     if (!Number.isFinite(value) || value < 0) return;
     if (value === 0 && !allowZero) return;
@@ -204,7 +223,9 @@ function propertyFilterRows(item, { enabledIds, mins = {}, maxs = {}, ocr = fals
       ? mins[id]
       : Number.isFinite(minValue)
         ? minValue
-        : Math.round(value * factor * 100) / 100;
+        : typeof defaultMin === 'function'
+          ? defaultMin(value)
+          : Math.round(value * factor * 100) / 100;
     const min = step === 1 ? Math.round(rawMin) : rawMin;
     rows.push({
       id,
@@ -266,18 +287,42 @@ function propertyFilterRows(item, { enabledIds, mins = {}, maxs = {}, ocr = fals
 
   const weapon = item.weapon || {};
   const weaponDefault = !ocr;
-  add('weapon.dps', 'Total DPS', weapon.dps, weaponDefault, { factor: 1, step: 0.01 });
-  add('weapon.pdps', 'Phys. DPS', weapon.pdps, false, { factor: 1, step: 0.01 });
-  add('weapon.edps', 'Ele. DPS', weapon.edps, false, { factor: 1, step: 0.01 });
+  // Weapon summary values start 7% below the printed roll: whole-number DPS,
+  // one-decimal speed/crit. A corrupted unique keeps the printed value.
+  const weaponDpsDefaultMin = (value) =>
+    corruptedUnique
+      ? Math.round(value * 100) / 100
+      : Math.round(value * PROPERTY_WEAPON_HEADROOM);
+  const weaponRateDefaultMin = (value) =>
+    corruptedUnique
+      ? Math.round(value * 100) / 100
+      : Math.round(value * PROPERTY_WEAPON_HEADROOM * 10) / 10;
+  add('weapon.dps', 'Total DPS', weapon.dps, weaponDefault, {
+    factor: 1,
+    step: 0.01,
+    defaultMin: weaponDpsDefaultMin
+  });
+  add('weapon.pdps', 'Phys. DPS', weapon.pdps, false, {
+    factor: 1,
+    step: 0.01,
+    defaultMin: weaponDpsDefaultMin
+  });
+  add('weapon.edps', 'Ele. DPS', weapon.edps, false, {
+    factor: 1,
+    step: 0.01,
+    defaultMin: weaponDpsDefaultMin
+  });
   add('weapon.aps', 'Atk. Speed', weapon.aps, weaponDefault, {
     factor: 1,
     step: 0.01,
-    format: (v) => String(v)
+    format: (v) => String(v),
+    defaultMin: weaponRateDefaultMin
   });
   add('weapon.crit', 'Crit. Chance', weapon.crit, weaponDefault, {
     factor: 1,
     step: 0.01,
-    format: (v) => `${v}%`
+    format: (v) => `${v}%`,
+    defaultMin: weaponRateDefaultMin
   });
 
   const affixes = item.affixes || {};
@@ -995,8 +1040,25 @@ function propertyRangesFromMods(item) {
   return ranges;
 }
 
+/**
+ * Headroom default minimum for a non-corrupted unique defence property once
+ * its band is known from the fetched listings. The 5% margin never drops
+ * below the inferred band floor and never goes above the item's own roll.
+ */
+function uniquePropertyHeadroomMin(roll, min) {
+  if (!Number.isFinite(roll)) return null;
+  const headroom = Math.round(roll * PROPERTY_DEFENCE_HEADROOM);
+  if (!Number.isFinite(min)) return Math.min(roll, headroom);
+  return Math.min(roll, Math.max(min, headroom));
+}
+
 function augmentUniquePropertyBounds(filters, entries, mins = {}, maxs = {}, wantedQuality = 0, item = null) {
   const modRanges = propertyRangesFromMods(item || {});
+  // A corrupted unique's printed defence is the corrupted value; keep it exact
+  // even if this function is reached (PoE2 normally skips it entirely).
+  const corruptedUnique = Boolean(
+    item && item.rarity === 'unique' && (item.corrupted || item.twiceCorrupted)
+  );
   const collected = new Map();
   for (const entry of entries) {
     const listing = entry.item || {};
@@ -1034,7 +1096,9 @@ function augmentUniquePropertyBounds(filters, entries, mins = {}, maxs = {}, wan
         if (!Number.isFinite(mins[filter.id])) {
           filter.min =
             item && item.rarity === 'unique'
-              ? Math.floor(filter.roll)
+              ? corruptedUnique
+                ? Math.round(filter.roll)
+                : uniquePropertyHeadroomMin(filter.roll, min)
               : min;
         }
         if (!Number.isFinite(maxs[filter.id])) {
@@ -1054,7 +1118,9 @@ function augmentUniquePropertyBounds(filters, entries, mins = {}, maxs = {}, wan
     if (!Number.isFinite(mins[filter.id])) {
       filter.min =
         item && item.rarity === 'unique'
-          ? Math.floor(filter.roll)
+          ? corruptedUnique
+            ? Math.round(filter.roll)
+            : uniquePropertyHeadroomMin(filter.roll, min)
           : min;
     }
     if (!Number.isFinite(maxs[filter.id])) {
@@ -1701,7 +1767,7 @@ function selectRareDefaultIds(grouped, item = {}, { isMap = false, limit = 4 } =
     })
     .map(groupKey);
   // Extra skill/level rolls are always worth constraining, regardless of tier:
-  // +1/+2 to a skill is a different product, so the search keeps the exact level.
+  // +1/+2 to a skill is a different product, so they default to the printed level.
   const levelIds = grouped
     .filter((group) => exactLevelRoll(group) !== null)
     .map(groupKey);
@@ -1775,7 +1841,7 @@ function selectRareDefaultIds(grouped, item = {}, { isMap = false, limit = 4 } =
   ]);
   const levelSet = new Set(levelIds);
   for (const id of [...selected]) {
-    // Exact +level rolls override the exclusions: "any kind of extra level
+    // Level rolls override the exclusions: "any kind of extra level
     // stat" is always checked. Everything else obeys the useful-stat rules.
     if (levelSet.has(id)) continue;
     const group = grouped.find((entry) => groupKey(entry) === id);
@@ -2078,9 +2144,45 @@ function uniqueDefaultMin(roll, bounds, { corrupted = false } = {}) {
 }
 
 /**
+ * Smart default maximum for a corrupted unique roll (PoE2 Vaal).
+ *
+ * Corruption rerolls a unique value within 78–122% of its printed roll, so a
+ * corrupted copy can sit above the original band but never above 122% of the
+ * band maximum (nor above its own printed value). A roll still inside the
+ * printed band caps at the band maximum; a roll above the band allows up to
+ * the largest corrupted roll a max-band copy could have reached. Without a
+ * finite normal band there is no honest cap, so the max stays empty.
+ *
+ * Returns the cap, or null when the max should stay empty/invalid.
+ */
+function corruptedUniqueDefaultMax(roll, normalBounds) {
+  const value = Number(roll);
+  const rawBandMax = normalBounds ? normalBounds.max : null;
+  const bandMax =
+    rawBandMax === null || rawBandMax === undefined || rawBandMax === ''
+      ? null
+      : Number(rawBandMax);
+  if (!Number.isFinite(value) || value === 0 || !Number.isFinite(bandMax)) return null;
+  let max;
+  if (value <= bandMax) {
+    max = bandMax;
+  } else {
+    // 1.22 is the top of the corruption reroll band. The epsilon stops float
+    // noise (e.g. 100 * 1.22) from turning a 122 cap into 123.
+    max = Math.max(value, Math.ceil(bandMax * 1.22 - 1e-9));
+  }
+  // Signed rolls: the comparison above is numeric, so a negative roll either
+  // caps at the band maximum or keeps itself, and min <= max holds. Anything
+  // else is invalid and must not emit a bad range.
+  if (!Number.isFinite(max) || max < value) return null;
+  return max;
+}
+
+/**
  * +Level to gems/skills is binary in the market: +2 and +3 are different
- * products, so those rolls are never softened by the usual 90% margin or by
- * widening. Only match stats where the level itself is the roll (#): fixed
+ * products, so those rows default their minimum to the printed level and are
+ * never softened by the usual 90% margin or by widening (the user can still
+ * edit either bound). Only match stats where the level itself is the roll (#): fixed
  * "chance to Trigger Level 20 …" text or non-skill level stats do not qualify.
  */
 function isExactLevelRollText(text) {
@@ -2103,11 +2205,14 @@ function exactLevelRoll(group) {
 }
 
 function groupMin(group, item, mins, margin, rangeMin) {
-  // Exact +level rolls ignore margins, tier floors, widening and user input:
-  // +3 must search as +3, never +2.
-  const exact = exactLevelRoll(group);
-  if (exact !== null) return exact;
   const override = mins && mins[groupKey(group)];
+  // +Level rolls default to the printed level and keep that value through
+  // margins, tier floors, widening and unique fallbacks. Both inputs are
+  // editable now, so a finite user minimum (including a lower one) always wins.
+  const exact = exactLevelRoll(group);
+  if (exact !== null) {
+    return Number.isFinite(override) ? Math.round(override) : exact;
+  }
   if (Number.isFinite(override)) {
     // A negative unique roll cannot be "at least 0". An empty number input
     // serializes as 0; treat that as "use the item's negative roll" instead of
@@ -2151,6 +2256,22 @@ function groupMin(group, item, mins, margin, rangeMin) {
   // rounding (floor) so widening still opens the market noticeably.
   if (margin >= 0.95) return Math.max(1, Math.ceil(group.roll * margin));
   return Math.max(1, Math.floor(group.roll * margin));
+}
+
+/**
+ * Accepted maximum for a filter row.
+ * - A user-typed maximum always wins.
+ * - +Level rolls are min-only: no automatic maximum is ever written.
+ * - Corrupted unique rolls get a smart cap from their original printed band
+ *   (see corruptedUniqueDefaultMax); every other row stays open-ended.
+ */
+function groupMax(group, maxs = {}) {
+  if (!group) return null;
+  const key = groupKey(group);
+  if (maxs && Number.isFinite(maxs[key])) return Math.round(maxs[key]);
+  if (exactLevelRoll(group) !== null) return null;
+  if (!group.corrupted || group.presence) return null;
+  return corruptedUniqueDefaultMax(group.roll, group.normalBounds);
 }
 
 /**
@@ -2385,10 +2506,14 @@ function applyAppliedFilterValues(filters, appliedSpecs) {
   const usedMins = new Map(
     specs.filter((spec) => Number.isFinite(spec.min)).map((spec) => [specKeyOf(spec), spec.min])
   );
+  const usedMaxs = new Map(
+    specs.filter((spec) => Number.isFinite(spec.max)).map((spec) => [specKeyOf(spec), spec.max])
+  );
   for (const filter of list) {
     const key = filter.key || filter.id;
     filter.applied = appliedIds.has(key);
     if (usedMins.has(key)) filter.min = usedMins.get(key);
+    if (usedMaxs.has(key)) filter.max = usedMaxs.get(key);
     // Trade filters for affixes and defences are whole numbers. Averaging a
     // two-placeholder stat produced values like 5.5, which the trade site does
     // not use. Weapon speed/DPS keep their legitimate decimals.
@@ -4454,13 +4579,8 @@ async function priceCheck({
     groups.map((group) => {
       const key = groupKey(group);
       const exact = exactLevelRoll(group);
-      const min = exact !== null ? exact : groupMin(group, item, mins, margin, rangeMin);
-      const max =
-        exact !== null
-          ? exact
-          : Number.isFinite(maxs[key])
-            ? Math.round(maxs[key])
-            : null;
+      const min = groupMin(group, item, mins, margin, rangeMin);
+      const max = groupMax(group, maxs);
       // Timeless jewels are identified by their seed; a range would mix outcomes.
       if (/^explicit\.pseudo_timeless_jewel_/.test(group.id)) {
         return { id: group.id, key, min: group.roll, max: group.roll, exact: true };
@@ -4533,12 +4653,18 @@ async function priceCheck({
       groups = keepExact(groups);
       const modSpecs = presence
         ? groups.map((group) => {
+            const key = groupKey(group);
             const exact = exactLevelRoll(group);
+            // Presence-only relaxes numeric rows to no minimum, but +level rows
+            // keep their default/edited minimum and user max, and a corrupted
+            // unique keeps its smart cap (or user max) so the cap survives the
+            // fallback.
+            const keepMax = exact !== null || group.corrupted;
             return {
               id: group.id,
-              key: groupKey(group),
-              min: exact,
-              max: exact,
+              key,
+              min: exact !== null ? groupMin(group, item, mins, 0.9, true) : null,
+              max: keepMax ? groupMax(group, maxs) : null,
               negated: Boolean(group.negated),
               orIds: group.orIds || null,
               ...(exact !== null ? { exact: true } : {})
@@ -4638,12 +4764,7 @@ async function priceCheck({
             ? Math.round(mins[groupKey(group)])
             : group.roll
           : groupMin(group, item, mins, attempt.margin, attempt.rangeMin),
-        max:
-          exactRoll !== null
-            ? exactRoll
-            : Number.isFinite(maxs[groupKey(group)])
-              ? Math.round(maxs[groupKey(group)])
-              : null,
+        max: groupMax(group, maxs),
         exact: exactRoll !== null,
         bounds
       };
@@ -5270,6 +5391,7 @@ module.exports = {
   readChaosRateCache,
   groupFilters,
   groupMin,
+  groupMax,
   isExactLevelRollText,
   exactLevelRoll,
   shrinkSpecsForComplexity,
@@ -5278,5 +5400,7 @@ module.exports = {
   defaultRuneAllowed,
   selectRareDefaultIds,
   archetypeFor,
-  uniqueDefaultMin
+  uniqueDefaultMin,
+  corruptedUniqueDefaultMax,
+  augmentUniquePropertyBounds
 };

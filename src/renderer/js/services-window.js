@@ -66,14 +66,6 @@ const BULK_TYPES = {
   other: 'Other'
 };
 
-const REGIONS = [
-  ['EU', 'Europe'],
-  ['NA', 'North America'],
-  ['ASIA', 'Asia'],
-  ['OCE', 'OCE'],
-  ['OTHER', 'Other']
-];
-
 const CURRENCIES = [
   ['free', 'Free'],
   ['chaos', 'Chaos'],
@@ -526,8 +518,7 @@ function ownIdentityMeta() {
   if (character && character !== user.displayName) parts.push(character);
   if (level !== null && level !== undefined && level !== '') parts.push(`L${level}`);
   if (className) parts.push(className);
-  if (user.region) parts.push(user.region);
-  return parts.join(' · ') || user.region || 'Linked identity';
+  return parts.join(' · ') || 'Linked identity';
 }
 
 function ratingFromRevs(reviews) {
@@ -549,7 +540,6 @@ function ownSeller() {
     character: user.poeCharacter || presence.character || profile.character || user.displayName || '—',
     className: presence.className || profile.className || '',
     level: presence.level ?? profile.level ?? null,
-    region: user.region || '',
     presence: effective,
     afkLabel: effective === 'afk' ? afkLabelFor(presence.afkSince) : '',
     lastSeenLabel: '',
@@ -599,7 +589,6 @@ function mapListing(raw, { own = false } = {}) {
         character: rawSeller.character || rawSeller.displayName || 'Unknown',
         className: rawSeller.characterClass || '',
         level: rawSeller.level ?? null,
-        region: rawSeller.region || raw.region || '',
         presence: sellerPresenceState(rawSeller),
         afkLabel: rawSeller.afk ? afkLabelFor(rawSeller.afkSince) : '',
         lastSeenLabel: rawSeller.lastSeenAt ? relativeTime(rawSeller.lastSeenAt) : '',
@@ -625,7 +614,6 @@ function mapListing(raw, { own = false } = {}) {
     priceAmount: Number(price.amount) || 0,
     priceCurrency: price.currency || 'free',
     priceLabel: raw.priceLabel || '',
-    region: raw.region || rawSeller.region || '',
     details: raw.details && typeof raw.details === 'object' ? raw.details : {},
     status: raw.status || 'open',
     createdAt: raw.createdAt || null,
@@ -955,7 +943,6 @@ function defaultPostDraft() {
   return {
     game: 'poe2',
     league: 'Conquerors of Wraeclast',
-    region: 'EU',
     category: 'carries',
     subtype: 'boss',
     title: '',
@@ -1034,7 +1021,6 @@ function postDraftListing() {
     description: String(draft.description || '').trim() || 'Describe your service, what the buyer needs to bring, and how you will run it.',
     priceAmount: Number(draft.priceAmount) || 0,
     priceCurrency: draft.priceCurrency || 'chaos',
-    region: draft.region,
     details,
     bumpedLabel: 'just now',
     expiresLabel: '48h left',
@@ -1056,7 +1042,6 @@ function postPayload() {
     description: String(draft.description || '').trim(),
     priceAmount: Number(draft.priceAmount) || 0,
     priceCurrency: draft.priceCurrency || 'chaos',
-    region: draft.region,
     details: preview.details
   };
 }
@@ -1402,9 +1387,6 @@ function renderSidebar() {
             </div>
             <span class="services-linked-chip">${icon('i-shield')} Linked via Nyxih login</span>
             <div class="services-id-rows">
-              <span><b>Account</b> ${esc(user?.poeAccount || '—')}</span>
-              <span><b>Character</b> ${esc(user?.poeCharacter || ownProfile()?.character || '—')}</span>
-              <span><b>Contact</b> ${esc(ownContactLine())}</span>
               <span><b>Source</b> Nyxih login · service token encrypted on this PC</span>
             </div>
             ${ownAutoAfk() ? `<span class="services-auto-chip">${icon('i-clock')} Auto: AFK from game</span>` : ''}
@@ -1732,7 +1714,6 @@ function renderPost() {
   const currencyOptions = currencyList(draft.game).map((entry) => [entry.code, entry.label]);
   const selectedCurrency = currencyEntry(draft.priceCurrency, draft.game);
   const currencyControl = `<div class="svc-currency-control">${postSelect('priceCurrency', currencyOptions, draft.priceCurrency)}${selectedCurrency?.icon ? `<img class="svc-coin svc-currency-preview" src="${esc(selectedCurrency.icon)}" alt="" draggable="false" />` : ''}</div>`;
-  const regionOptions = REGIONS.map(([key, label]) => [key, `${key} — ${label}`]);
   return `<div class="services-page-head">
     <div>
       <span class="services-eyebrow">Post a service</span>
@@ -1788,10 +1769,9 @@ function renderPost() {
 
       <section class="svc-form-card">
         <h2 class="svc-form-title">${icon('i-bulk')} Game, price &amp; contact</h2>
-        <div class="svc-form-grid three">
+        <div class="svc-form-grid">
           ${postField('Game', postSelect('game', gameOptions, draft.game))}
           ${postField('League', postSelect('league', leagueOptions, draft.league))}
-          ${postField('Region', postSelect('region', regionOptions, draft.region))}
         </div>
         <div class="svc-form-grid">
           ${postField('Price', postInput('priceAmount', '0 = free', draft.priceAmount, { type: 'number', extra: 'min="0" step="0.01"' }), 'optional')}
@@ -2184,9 +2164,6 @@ function renderMyListings() {
       </div>
       <span class="services-linked-chip">${icon('i-shield')} Linked via Nyxih login</span>
       <div class="services-id-rows">
-        <span><b>Account</b> ${esc(user.poeAccount || '—')}</span>
-        <span><b>Character</b> ${esc(user.poeCharacter || ownProfile()?.character || '—')}</span>
-        <span><b>Contact</b> ${esc(ownContactLine())}</span>
         <span><b>Source</b> Nyxih login · service token encrypted on this PC</span>
       </div>
       <div class="svc-me-stats">
@@ -2419,7 +2396,6 @@ function renderIdentityModal() {
   const autoIssue = identityAutoIssue();
   const missing = autoIssue.missing.length > 0;
   const log = state.logStatus || {};
-  const regionOptions = REGIONS.map(([key, label]) => `<option value="${key}" ${fields.region === key ? 'selected' : ''}>${key} — ${esc(label)}</option>`).join('');
   const field = (label, control, hint = '') => `<label class="svc-field">
     <span class="svc-field-label"><span class="svc-field-name">${esc(label)}</span>${hint ? `<em>${esc(hint)}</em>` : ''}</span>
     ${control}
@@ -2450,7 +2426,7 @@ function renderIdentityModal() {
       <div class="svc-modal-body">
         ${linked
           ? `<div class="services-id-rows">
-              <span><b>Account</b> ${esc(user.poeAccount || '—')} · <b>Character</b> ${esc(user.poeCharacter || ownProfile()?.character || '—')} · <b>Region</b> ${esc(user.region || '—')}</span>
+              <span><b>Account</b> ${esc(user.poeAccount || '—')} · <b>Character</b> ${esc(user.poeCharacter || ownProfile()?.character || '—')}</span>
               <span><b>Source</b> Linked via Nyxih login on this PC. Service token is stored encrypted with Windows DPAPI; the server stores only its hash.</span>
               <span><b>Service</b> ${state.online ? 'Online' : 'Offline'}${serviceHost() ? ` · ${esc(serviceHost())}` : ''}${user.banned ? ' · Account banned — posting and requests are blocked' : ''}</span>
             </div>`
@@ -2476,7 +2452,6 @@ function renderIdentityModal() {
                 ${field('Character', `<input class="svc-input svc-input-readonly" id="identity-poeCharacter" data-identity-auto="character" data-identity-readonly="1" type="text" value="${esc(fields.poeCharacter)}" placeholder="Read from Client.txt" readonly aria-readonly="true" tabindex="-1" />`, 'auto from Client.txt · required')}
                 ${field('Level', `<input class="svc-input svc-input-readonly" id="identity-level" data-identity-auto="level" data-identity-readonly="1" type="text" inputmode="numeric" value="${esc(fields.level)}" placeholder="Read from Client.txt" readonly aria-readonly="true" tabindex="-1" />`, 'auto from Client.txt')}
                 ${field('Contact IGN', `<input class="svc-input" id="identity-contactIgn" data-identity-field="contactIgn" type="text" maxlength="32" value="${esc(fields.contactIgn)}" placeholder="Contact IGN shown to buyers" autocomplete="off" />`, 'optional · shown to buyers')}
-                ${field('Region', `<select class="svc-select" id="identity-region" data-identity-field="region">${regionOptions}</select>`, 'used for party play')}
               </div>
               <div class="svc-auto-row ${missing ? 'is-missing' : ''}">
                 <div class="svc-auto-copy">
@@ -3128,7 +3103,6 @@ function openIdentityModal({ intent = null } = {}) {
       poeCharacter: auto.character,
       level: auto.level == null ? '' : String(auto.level),
       contactIgn: user.contactIgn || '',
-      region: REGIONS.some(([key]) => key === user.region) ? user.region : 'EU',
       showLevel: user.showLevel !== false
     },
     error: '',
@@ -3165,7 +3139,6 @@ function identityPayload() {
     // the field, so older clients and the server stay compatible.
     contactDiscord: '',
     contactIgn: String(fields.contactIgn || '').trim(),
-    region: fields.region || 'EU',
     showLevel: Boolean(fields.showLevel),
     level: auto.level
   };

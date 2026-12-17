@@ -1,5 +1,120 @@
 # Changelog
 
+## 0.108.5 - 2026-12-17 — Price Check clarity, smart defaults/Vaal caps, privacy pass
+
+### Feedback addressed
+
+- **Budget warning looked ugly/misaligned at the top.** It is now one small
+  centered alarm line under the Search button — no progress bar, no box, no
+  layout shift; same near/full triggers and no numbers.
+- **+level rows were hard-locked min=max and read-only.** They now default
+  **min** to the printed level, leave **max empty**, and stay editable; user
+  min/max edits win and survive widening/fallbacks. (Default is min-only, so
+  +3 matches +3 and higher unless the user types a max.)
+- **Summary stats searched at the exact printed values.** Weapon DPS/APS/Crit
+  defaults now start ~7% below the roll (`117.9→110`, `223.04→207`, `1.8→1.7`,
+  `1.36→1.3`, `10→9.3`, `5→4.7`); normal uniques get the same property headroom
+  (defences 5%, clamped to inferred band floor). Mods already had their
+  band-aware margin.
+- **Corrupted unique underrolls/overrolls.** Exact corrupted minimums are kept,
+  and a smart max from the printed band makes the market search mean the right
+  thing: underrolls cap at the original value (`+92(100)` → `92–100`), overrolls
+  cap at the 122% Vaal ceiling (`+110(50-100)`/`+119(100)` → `[roll, 122]`);
+  sign-safe; no finite band → no auto max; user max overrides win.
+- **Missing checkboxes / big granted-skill box / small bulk value / cursor-open
+  popup.** `ilvl`, `sockets` and `Links` carry proper small checkboxes again;
+  granted skill is a small muted info line; bulk `Value ≈ [coin]` is larger;
+  first Price Check open is centered on the active display.
+- **Trade Search right panel cramped, market ratio inverted, regex too wide,
+  Services too personal.** Airier `.ggg-side`; from:to exchange ratios
+  (`1:250`, `30:1`); Regex palette min 140px with stacked rail ≤280px; region
+  removed everywhere + trimmed identity card.
+
+### Price Check
+
+- **Budget warning:** markup moved from the header to under `#price-root`
+  (between Search and footer), progressbar/fill removed; `applyRateBudget`
+  only toggles hidden/state/note; CSS is borderless centered 11px warn/danger
+  text. Smoke now verifies comfortable hidden state, **and** the near-warning
+  visually (centered, 11px, below Search, no bar, no digits) and captures
+  `price-budget-warning.png`.
+- **+level rows:** `groupMin`/`groupSpecsFor`/`groupMax` use user min/max first;
+  default min = printed level, max `null`; `exact` kept as default-tick marker;
+  widening, unique relaxation/fallback, presence fallback and complexity shrink
+  keep the row and its edited/default min + user max; listing "Open in Trade"
+  remains exact. Renderer: editable min/max, empty MAX, level-default tooltip;
+  `readonly`/`isExactPriceFilter` removed. New `level-roll-exact` tests cover
+  defaults, overrides, widening, fallback, shrink, PoE1 gems and renderer.
+- **Property headroom:** `weapon.dps/pdps/edps = round(roll×0.93)`,
+  `weapon.aps/crit = round(roll×0.93×10)/10`; max blank. Defences use 5% for
+  normal uniques too; `augmentUniquePropertyBounds` clamps unique headroom to
+  `[bounds.min, roll]`; corrupted unique properties stay exact. New
+  `price-defaults`/`mod-query` tests cover rares, uniques, inferred bounds,
+  corrupted properties and overrides.
+- **Smart Vaal caps:** `corruptedUniqueDefaultMax(roll, normalBounds)`:
+  `roll <= max → max`; `roll > max → max(roll, ceil(max×1.22))`; negative-safe;
+  no finite band → null. Carried in preview filters, query bodies, fallback
+  specs and applied values; user max wins. Fixture updated (`110/122`,
+  `119/122`, `19/20`) plus smoke asserts; new `corrupted-unique-rolls` tests
+  cover `+92(100)`, overrolls, signs, no-band, overrides and fallback.
+- **Meta controls:** `.socket-check` checkboxes restored for ilvl/sockets/Links
+  (with check icon, aria labels, editable numbers); granted-skill toggle/box
+  removed, replaced by a small muted `Grants <skill>` line; dead skill-filter
+  handler removed.
+- **Bulk Value:** `.currency-side .item-price` excluded from the universal
+  13px popup rule; label 13px, amount 19px, coin 21px; `You have`/detail/trend
+  unchanged.
+- **First-use position:** `centerOnDisplay(win)` centers the price window on
+  the cursor display's work area when no saved `price` position exists; saved
+  moved positions still win.
+
+### Trade Search / Market Info / Regex
+
+- `.ggg-side`: gap 4→8px, padding 14px 12px, modest extra margins on
+  fee/seller/listed/actions; narrow containers tighten to 6/12px and 5/10px.
+- Granted-skill rows in listing cards: 11.5px, opacity 0.78, icon 22px/img
+  20px, quieter border/bg; hover still zero-layout-shift.
+- Market Info exchange ratios render **from:to** integer pairs: Divine→Exalted
+  250 → `1:250`; Exalted→Divine 0.0333 → `30:1`; Chaos→Verisium 900 → `1:900`;
+  Verisium→Exalted 0.02 → `50:1`; 1 → `1:1`. Applied to rows, favourites and
+  expanded history; no zero-denominator ratios; new `market-ratio.test.mjs`.
+- Regex palette `minWidth` 380→140; new `@container palette (max-width: 280px)`
+  stacks categories above the regex list (independent scroll, full-width
+  ellipsis, no horizontal overflow). Smoke sets the window to 140px, verifies
+  the stack and captures `regex-palette-narrow.png`.
+
+### Services privacy
+
+- **Identity card:** Account, Character and Contact rows removed in both card
+  render paths; kept name + `L·Class` line, linked chip, Source, AFK chip,
+  presence buttons, Edit/unlink and Client.txt/Services status. Identity modal
+  fields/behavior unchanged.
+- **Region removed everywhere:** no `REGIONS`, region field in identity
+  modal/post form, region display/filter/query, draft defaults or payloads;
+  `services-window.js`, `live-bridge.js` and `settings.js` have zero region
+  references. Live bridge strips legacy backend `region` from status/board/
+  listings IPC; old settings profile region is dropped on load/save; smoke
+  transport keeps legacy fixture values only to prove the client ignores them.
+  Backend field stays optional/legacy; no backend deploy.
+- Docs updated (SERVICES-UI/SERVICES/SERVICES-ONLINE/README/FEATURES);
+  Services tests 96/96 incl. new region/identity regressions.
+
+### Verification
+
+- Full suite **477/477**; overlay audit **125/125**; `validate:data` 2 files
+  valid (31 pre-existing PoE1 duplicate-zone warnings); guide tests 27/27;
+  PoE2 DB audits exit 0; private backend 10/10.
+- Dev startup smoke **`SMOKE_OK`** — `rateBudgetOk` (incl. near visual),
+  `regexNarrowOk`, `priceTabletOk`, `priceCorruptedOk` (122/122/20),
+  `servicesLinkOk` (region-free/trimmed), `communityLinksOk`,
+  `themeWiringOk`; 0 renderer errors, 0 hotkey failures.
+- Live Woe Edge check (GGG back): total **14**, 10 listings returned, no
+  reduced/relaxed; query sent `weapon.dps 207`, `aps 1.3`, `crit 4.7`,
+  pseudo inc phys `min 81`, and `+2 Melee Skills` as **`{"min":2}` (no max)**;
+  `+2` row ticked/editable. Evidence:
+  `.smoke/local-preview/01085-live/woe-{live,query}.json`.
+- Installed verification/release record added after the release build below.
+
 ## 0.108.4 - 2026-12-17 — Themes, Trade Search groups/cards, Regex categories, smarter Price Check
 
 ### Feedback addressed

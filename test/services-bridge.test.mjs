@@ -520,6 +520,8 @@ test('link stores the token, saves the profile and returns a linked live status'
     assert.equal(linkCall.body.displayName, 'NyxihTester');
     assert.equal(linkCall.body.poeCharacter, 'NyxihTester', 'auto character overrides the client value');
     assert.equal(linkCall.body.level, undefined, 'level is local only and never sent to the server');
+    assert.equal('region' in linkCall.body, false, 'the client never sends a region');
+    assert.equal('region' in status.user, false, 'legacy backend region fields are stripped from status');
     assert.equal(linkCall.headers.Authorization, undefined, 'link must not send a bearer token');
 
     // Token encrypted on disk, never in settings/status/logs.
@@ -613,8 +615,10 @@ test('link auto-reads character and level from Client.txt; missing/invalid data 
     assert.equal(linkCall.body.displayName, 'AutoChar');
     assert.equal(linkCall.body.poeCharacter, 'AutoChar');
     assert.equal(linkCall.body.level, undefined, 'level is local only and never sent to the server');
+    assert.equal('region' in linkCall.body, false, 'client-sent region is ignored');
     assert.equal(result.status.user.displayName, 'AutoChar');
     assert.equal(result.status.user.poeCharacter, 'AutoChar');
+    assert.equal('region' in result.status.user, false);
     assert.equal(result.status.profile.character, 'AutoChar');
     assert.equal(result.status.profile.level, 88);
     assert.equal(result.status.presence.character, 'AutoChar');
@@ -681,7 +685,7 @@ test('updateProfile patches /me with auto character/level and keeps the token un
     });
     assert.equal(result.ok, true, JSON.stringify(result));
     assert.equal(result.status.user.contactDiscord, 'new-discord');
-    assert.equal(result.status.user.region, 'NA');
+    assert.equal('region' in result.status.user, false, 'legacy region is stripped from status');
     assert.equal(result.status.user.showLevel, false);
     assert.equal(result.status.user.poeCharacter, 'NyxihTester');
     assert.equal(result.status.profile.character, 'NyxihTester');
@@ -692,6 +696,7 @@ test('updateProfile patches /me with auto character/level and keeps the token un
     assert.equal(patchCall.body.displayName, 'NyxihTester');
     assert.equal(patchCall.body.poeCharacter, 'NyxihTester', 'auto character overrides the client value');
     assert.equal(patchCall.body.level, undefined, 'level is local only and never sent to the server');
+    assert.equal('region' in patchCall.body, false, 'client-sent region is ignored on update');
     const savedProfile = h.settings.state().services.profile;
     assert.equal(savedProfile.level, 91);
     assert.equal(savedProfile.contactDiscord, 'new-discord');
@@ -743,9 +748,10 @@ test('updateProfile auto-fills character/level, resets blank display names and k
     result = await h.bridge.updateProfile({ displayName: 'Renamed', region: 'NA' });
     assert.equal(result.ok, true);
     patch = h.requests.find((entry) => entry.method === 'PATCH' && entry.path === '/me');
-    assert.deepEqual(patch.body, { displayName: 'Renamed', poeCharacter: 'AutoChar', region: 'NA' });
+    assert.deepEqual(patch.body, { displayName: 'Renamed', poeCharacter: 'AutoChar' });
+    assert.equal('region' in patch.body, false, 'client-sent region is ignored on update');
     assert.equal(result.status.user.displayName, 'Renamed');
-    assert.equal(result.status.user.region, 'NA');
+    assert.equal('region' in result.status.user, false, 'legacy region is stripped from status');
 
     // Client.txt switches character: PATCH follows the profile while the custom
     // display name stays; an omitted displayName keeps the current one.
@@ -1309,7 +1315,7 @@ test('board passes supported query params and normalises the response', async ()
     h.bridge.start();
     await h.bridge.whenIdle();
     h.requests.length = 0;
-    const result = await h.bridge.board({ available: 0, limit: 50, game: 'poe2', q: 'Boss', unknown: 'ignored' });
+    const result = await h.bridge.board({ available: 0, limit: 50, game: 'poe2', q: 'Boss', region: 'NA', unknown: 'ignored' });
     assert.equal(result.ok, true);
     assert.equal(typeof result.fetchedAt, 'number');
     assert.equal(result.total, result.listings.length);
@@ -1321,7 +1327,14 @@ test('board passes supported query params and normalises the response', async ()
       assert.ok(listing.price && typeof listing.price.amount === 'number');
       assert.ok(listing.seller && typeof listing.seller.available === 'boolean');
       assert.ok(listing.reviews && typeof listing.reviews.positive === 'number');
+      assert.equal('region' in listing, false, 'legacy listing region is stripped from IPC');
+      assert.equal('region' in listing.seller, false, 'legacy seller region is stripped from IPC');
     }
+    assert.equal(JSON.stringify(result).includes('"region"'), false);
+    assert.ok(
+      h.transport.snapshot().listings.some((entry) => entry.region),
+      'fixture still holds legacy backend regions'
+    );
     const call = h.requests.find((entry) => entry.method === 'GET' && entry.path === '/board');
     assert.ok(call);
     assert.match(call.search, /available=0/);
@@ -1329,6 +1342,7 @@ test('board passes supported query params and normalises the response', async ()
     assert.match(call.search, /game=poe2/);
     assert.match(call.search, /q=Boss/);
     assert.equal(call.search.includes('unknown='), false);
+    assert.equal(call.search.includes('region='), false, 'region is never sent as a board query param');
     assert.equal(call.headers.Authorization, undefined, 'board is a public read');
 
     // available:false is serialised as 0 too; limit is clamped to <= 50.
@@ -1340,6 +1354,47 @@ test('board passes supported query params and normalises the response', async ()
     assert.match(second.search, /limit=50/);
     const allTitles = all.listings.map((entry) => entry.title);
     assert.ok(allTitles.includes('Uber Shaper carry — Standard'), 'available=0 includes offline-league listings');
+  } finally {
+    h.cleanup();
+  }
+});
+
+test('legacy backend region is stripped from every IPC surface and never sent', async () => {
+  const h = createHarness();
+  try {
+    h.bridge.start();
+    await h.bridge.whenIdle();
+
+    // The fixture (like older backend rows) still stores a region.
+    const snapshot = h.transport.snapshot();
+    assert.equal(snapshot.users[SMOKE_IDS.user].region, 'EU');
+    assert.ok(snapshot.listings.some((entry) => entry.region));
+
+    const status = await h.bridge.getStatus();
+    assert.equal(status.linked, true);
+    assert.equal('region' in status.user, false, 'safeUser drops the legacy region field');
+    assert.equal(JSON.stringify(status).includes('"region"'), false);
+
+    h.requests.length = 0;
+    const board = await h.bridge.board({ available: 0, limit: 50, region: 'NA' });
+    assert.equal(board.ok, true);
+    const boardCall = h.requests.find((entry) => entry.method === 'GET' && entry.path === '/board');
+    assert.equal(boardCall.search.includes('region='), false, 'board query never sends region');
+    assert.ok(board.listings.length >= 1);
+    assert.equal(JSON.stringify(board).includes('"region"'), false);
+    assert.ok(board.listings.every((listing) => !('region' in listing) && !('region' in listing.seller)));
+
+    const mine = await h.bridge.myListings();
+    assert.equal(mine.ok, true);
+    assert.ok(mine.listings.length >= 1);
+    assert.equal(JSON.stringify(mine).includes('"region"'), false);
+
+    // Region is not an editable identity field any more: no PATCH is attempted.
+    h.requests.length = 0;
+    const onlyRegion = await h.bridge.updateProfile({ region: 'NA' });
+    assert.equal(onlyRegion.ok, false);
+    assert.equal(onlyRegion.error.code, 'empty_update');
+    assert.equal(h.requests.length, 0);
   } finally {
     h.cleanup();
   }
@@ -1373,6 +1428,11 @@ test('listings CRUD, bump, pause/resume and set-spots follow the API contract', 
     assert.ok(createCall);
     assert.equal(createCall.body.ignoredField, undefined);
     assert.equal(createCall.body.details.spots, 2);
+    assert.equal('region' in createCall.body, false, 'listing create never forwards region');
+    assert.equal('region' in created.listing, false, 'legacy listing region is stripped from IPC');
+    assert.equal('region' in created.listing.seller, false, 'legacy seller region is stripped from IPC');
+    const createRow = h.transport.snapshot().listings.find((entry) => entry.id === created.listing.id);
+    assert.equal(createRow.region, 'EU', 'fixture keeps a legacy backend region for the bridge to strip');
     assert.ok(presenceCalls(h).length >= beforePresence + 1, 'listing create sends an immediate heartbeat');
     assert.ok(h.listingsEvents.some((entry) => entry.reason === 'create'));
     assert.ok(h.statuses.length > 0);
@@ -1393,6 +1453,10 @@ test('listings CRUD, bump, pause/resume and set-spots follow the API contract', 
     assert.equal(updated.ok, true);
     assert.equal(updated.listing.title, 'Smoke test carry (edited)');
     assert.equal(updated.listing.price.amount, 2);
+    assert.equal('region' in updated.listing, false);
+    assert.equal('region' in updated.listing.seller, false);
+    const updateCall = callsTo(h, 'PATCH', `/listings/${listingId}`)[0];
+    assert.equal('region' in updateCall.body, false, 'listing update never forwards region');
     assert.equal(callsTo(h, 'PATCH', `/listings/${listingId}`).length, 1);
 
     const bumped = await h.bridge.bumpListing(listingId);
@@ -2543,9 +2607,11 @@ test('real HTTP round-trip: local server link -> encrypted token -> presence -> 
     assert.equal(linked.status.online, true);
     assert.equal(linked.status.linked, true);
     assert.equal(linked.status.presence.fresh, true);
+    assert.equal('region' in linked.status.user, false, 'legacy region from the HTTP response is stripped');
     const linkCall = seen.find((entry) => entry.path === '/auth/link');
     assert.equal(linkCall.method, 'POST');
     assert.equal(linkCall.auth, '');
+    assert.equal('region' in linkCall.body, false, 'the client never sends region');
     assert.equal(tokenStore.getToken(), token);
     const file = path.join(dir, 'services-token.bin');
     assert.equal(fs.readFileSync(file).toString('utf8').includes(token), false);
@@ -2770,8 +2836,12 @@ test('smoke seed: own listing bumps, pause/resume updates snapshots, create hono
     for (let index = 0; index < 4; index += 1) {
       const created = await h.bridge.createListing(payload);
       assert.equal(created.ok, true, JSON.stringify(created));
+      assert.equal('region' in created.listing, false);
       assert.equal(h.transport.snapshot().listings.filter((entry) => entry.userId === SMOKE_IDS.user && entry.status === 'open').length, index + 2);
     }
+    const createCalls = h.requests.filter((entry) => entry.method === 'POST' && entry.path === '/listings');
+    assert.equal(createCalls.length, 4);
+    assert.ok(createCalls.every((entry) => !('region' in (entry.body || {}))), 'listing create payloads never carry region');
     const overLimit = await h.bridge.createListing(payload);
     assert.equal(overLimit.ok, false);
     assert.equal(overLimit.error.code, 'listing_limit');
@@ -2830,7 +2900,12 @@ test('settings store: Services defaults and sanitize keep only safe baseUrl/prof
   try {
     fs.writeFileSync(
       path.join(dir, 'settings.json'),
-      JSON.stringify({ gameProfile: 'poe2', clientLogPath: 'C:/none/Client.txt' }),
+      JSON.stringify({
+        gameProfile: 'poe2',
+        clientLogPath: 'C:/none/Client.txt',
+        // Legacy stored Services profile: the region setting was removed.
+        services: { profile: { region: 'EU', displayName: '' } }
+      }),
       'utf8'
     );
     Module._load = function load(request, parent, isMain) {
@@ -2847,14 +2922,13 @@ test('settings store: Services defaults and sanitize keep only safe baseUrl/prof
       poeCharacter: '',
       contactDiscord: '',
       contactIgn: '',
-      region: 'EU',
       showLevel: true,
       level: null
     });
     assert.equal(settings.DEFAULTS.services.baseUrl, '');
     const state = settings.get();
     assert.equal(state.services.baseUrl, '');
-    assert.equal(state.services.profile.region, 'EU');
+    assert.equal('region' in state.services.profile, false, 'legacy region is dropped on load');
 
     const cleaned = settings.sanitize({
       services: {
@@ -2879,7 +2953,6 @@ test('settings store: Services defaults and sanitize keep only safe baseUrl/prof
       poeCharacter: 'Char',
       contactDiscord: 'discord#1',
       contactIgn: 'IGN',
-      region: 'NA',
       showLevel: false,
       level: 90
     });
@@ -2894,6 +2967,7 @@ test('settings store: Services defaults and sanitize keep only safe baseUrl/prof
       }
     });
     assert.deepEqual(invalid, {});
+    assert.deepEqual(settings.sanitize({ services: { profile: { region: 'NA' } } }), {});
     assert.deepEqual(settings.sanitize({ services: { baseUrl: '' } }), { services: { baseUrl: '' } });
     const local = settings.sanitize({ services: { baseUrl: 'http://127.0.0.1:8787' } });
     assert.equal(local.services.baseUrl, 'http://127.0.0.1:8787');
@@ -2902,19 +2976,21 @@ test('settings store: Services defaults and sanitize keep only safe baseUrl/prof
     settings.update({
       services: {
         baseUrl: 'http://127.0.0.1:8787',
-        profile: { displayName: 'NyxihTester', poeCharacter: 'NyxihTester', level: 87 }
+        profile: { displayName: 'NyxihTester', poeCharacter: 'NyxihTester', level: 87, region: 'NA' }
       }
     });
     settings.update({ services: { profile: { level: 95 } } });
+    settings.update({ services: { profile: { region: 'EU' } } });
     const merged = settings.get();
     assert.equal(merged.services.baseUrl, 'http://127.0.0.1:8787');
     assert.equal(merged.services.profile.displayName, 'NyxihTester');
     assert.equal(merged.services.profile.poeCharacter, 'NyxihTester');
     assert.equal(merged.services.profile.level, 95);
     assert.equal(merged.services.profile.showLevel, true);
-    assert.equal(merged.services.profile.region, 'EU');
+    assert.equal('region' in merged.services.profile, false, 'region is never parsed or persisted');
     const onDisk = JSON.parse(fs.readFileSync(path.join(dir, 'settings.json'), 'utf8'));
     assert.equal(onDisk.services.profile.level, 95);
+    assert.equal('region' in onDisk.services.profile, false, 'saved settings contain no legacy region');
     assert.equal(JSON.stringify(onDisk).includes('token'), false);
   } finally {
     try {

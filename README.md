@@ -32,11 +32,11 @@ Download the latest `Nyxih-x.y.z-setup.exe` from
 | **Tray** | always | — | Tray icon with **Open Nyxih**, **Services**, **Join the Nyxih Discord**, **Tip Nyxih on Ko-fi** and **Exit Nyxih**; tooltip distinguishes focused / running / not running. |
 | **Companion** | on demand | 443×682 | Opens on **Nyxih Helper** (area guide options) or **Stopwatch** (panel, timers, categories, saved runs); the campaign feed, notes, regex and settings share the same panel. The **rail footer** below Settings holds the icon-only **Discord** and official **Ko-fi cup** links; the topbar keeps only a neutral close X. The full support links live in **Settings → About**; the Services menu has a single quiet Discord help link. Hidden until you click the lens or press `Ctrl+Shift+H`. Remembers its position. |
 | **Nyxih Helper** | while the current area has guide information | fits content | Compact per-area checklist pinned over the game. Move it from its header/grip. It appears only when the area has guide information (campaign zones, hideouts, towns) and stays hidden in maps or areas with no info. Click-through is controlled from Nyxih Helper. |
-| **Price check** | on `Alt+Q` | 520 wide, fits content | First open appears at the cursor; afterwards it remembers its position. Shows filters and listings. Closes when you click away or press `Esc`. |
+| **Price check** | on `Alt+Q` | 520 wide, fits content | First open is centered on the active display’s work area; once you move it, the remembered position wins. Shows filters and listings. Closes when you click away or press `Esc`. |
 | **Services** | from the Companion rail or tray | 1180×820 | Live online listing board for in-game services (boss/trial/map/leveling carries, crafting services, bulk exchange): browse without linking, then link a lightweight identity to post listings, set presence, send requests and receive the standalone New request popup. Character and level are auto-read from Client.txt (required); display name is optional and defaults to the character. The hosted backend is at `https://services.nyxih.com` (source/ops private in `Kyro-Sohlen/nyxih-services`); AFK/return and accepted-buyer area join/leave are read passively from your Client.txt and update presence/open spots. No payments, escrow, chat or account access; one user click = at most one game action. |
-| **Trade Search** | from the tray or **Open in Trade** on a price check | 1400×900 default, resizable | Full Path of Exile 1 & 2 market search with GGG-style listing cards (item art left, tooltip middle, trade panel right; hover tiers/ranges/names; rarity tinting), saved searches, Instant Buyout, travel/whisper and server sorting. **Stat groups** support AND / NOT / IF / COUNT / WEIGHTED SUM (plus PoE1 Crucible and Mercenary domains); a Price Check **Open in Trade** imports its filters, selected stats, groups and weights into the visible editor. All windows follow the selected theme. The maximize button toggles between the last windowed size and a large view, and remembers the windowed size. |
+| **Trade Search** | from the tray or **Open in Trade** on a price check | 1400×900 default, resizable | Full Path of Exile 1 & 2 market search with GGG-style listing cards (item art left, tooltip middle, trade panel right; hover tiers/ranges/names; rarity tinting; airier price/seller panel; quiet granted-skill rows), saved searches, Instant Buyout, travel/whisper and server sorting. **Stat groups** support AND / NOT / IF / COUNT / WEIGHTED SUM (plus PoE1 Crucible and Mercenary domains); a Price Check **Open in Trade** imports its filters, selected stats, groups and weights into the visible editor. All windows follow the selected theme. The maximize button toggles between the last windowed size and a large view, and remembers the windowed size. |
 | **Screen check** | on `Alt+S` | same popup | Opens the Windows snipping overlay; drag a box around a tooltip the game will not copy (glass cases, previews) and only that image is OCR'd. |
-| **Regex palette** | on `Alt+G` | 440×440 default (min 380×220) | Two-pane palette: category rail on the left (All, your categories, Uncategorized) and saved regex names on the right; both scroll independently, the selected category is remembered, and both refresh when regexes/categories change. Click a name to copy it and paste it into the game's focused search field. |
+| **Regex palette** | on `Alt+G` | 440×440 default (min 140×220) | Two-pane palette: category rail on the left (All, your categories, Uncategorized) and saved regex names on the right; both scroll independently, the selected category is remembered, and both refresh when regexes/categories change. At 280px or narrower the category rail stacks above the regex list so it stays usable when narrow. Click a name to copy it and paste it into the game's focused search field. |
 
 Every window position is stored per user in `%APPDATA%\Nyxih\settings.json`.
 
@@ -63,6 +63,34 @@ Updates** also lets you check and install manually at any time.
   corruption implicits resolve as implicits, PoE2 corruption enhancements as enchants.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
+
+## Status: 0.108.5
+
+- **Price Check clarity + smarter defaults (0.108.5).** The GGG budget warning
+  is now one small centered alarm line under the Search button (no bar, same
+  triggers). Extra skill-level rows default **min** to the printed level, leave
+  **max blank** and stay editable (edits survive widening). Weapon
+  DPS/Atk Speed/Crit defaults start ~7% below the printed roll
+  (`117.9→110`, `1.8→1.7`, `10→9.3`), and normal uniques get the same property
+  margin (defences 5%). Corrupted uniques keep exact minimums and get smart
+  caps from the printed band (`+92(100)` → `92–100`; overrolls up to 122%,
+  e.g. `+119(100)` → `119–122`). `ilvl`/`sockets`/`Links` checkboxes are back,
+  granted skills are a small muted line, bulk `Value ≈ [coin]` is larger, and
+  the first popup open is centered. See
+  [docs/CORRUPTED-UNIQUE-ROLLS.md](docs/CORRUPTED-UNIQUE-ROLLS.md) and
+  [docs/level-roll-exactness.md](docs/level-roll-exactness.md).
+- **Trade Search / Market Info / Regex (0.108.5).** Airier Trade Search right
+  panel and quieter granted-skill rows; exchange ratios now read from:to
+  (`1:250`, `30:1`); the Regex palette narrows to 140px and stacks its rail
+  above the list at ≤280px.
+- **Services privacy (0.108.5).** No region is collected, sent, filtered or
+  displayed anywhere; the **Your identity** card drops Account, Character and
+  Contact rows (Source remains), and legacy backend region values are stripped.
+
+Screenshots: [budget text under Search](Documentation/media/price-budget-warning.png) ·
+[smart Vaal caps + editable rows](Documentation/media/price-corrupted-unique.png) ·
+[narrow Regex palette with stacked rail](Documentation/media/regex-palette-narrow.png) ·
+[trimmed identity card, region-free](Documentation/media/services-identity.png).
 
 ## Status: 0.108.4
 
@@ -100,7 +128,8 @@ Updates** also lets you check and install manually at any time.
   `pseudo 85(80-103)%`, searched as one filter the trade site sums itself);
   row keys stop duplicate-stat inputs bleeding into each other, while hybrid
   accuracy stays separate. Defaults now tick every useful T1–T7 stat, always
-  tick extra skill-level stats at their exact level (read-only, never widened),
+  tick extra skill-level stats at their exact level (min-only/editable since
+  0.108.5),
   tick flat accuracy only at 150+ (including high T8 rolls), and leave mana,
   stun, attributes and low accuracy off. Rare jewellery no longer pins its
   exact base unless asked; option-stat layouts such as Prism of Belief are not
@@ -177,8 +206,11 @@ Screenshots: [Companion rail + neutral close](Documentation/media/companion-topb
   - **Display name is optional** — blank defaults to the character; clearing it
     on update resets to the character. Switching characters auto-syncs the
     stored character; a custom display name is preserved.
-  - Region stays (party-play hint, default EU); the separate contact field is
-    renamed **Contact IGN** (`optional · shown to buyers`), alongside Discord.
+  - No region is collected, sent, filtered or displayed anywhere in Services
+    (0.108.5 removed the field and stripped legacy backend values). The
+    **"Your identity"** card shows the character line, linked chip, Source and
+    controls only — no Account/Character/Contact rows. The separate contact
+    field is **Contact IGN** (`optional · shown to buyers`).
   - Backend **0.1.2** requires a character on link and accepts an optional
     display name; old 0.108.0 clients that send a character still work.
   - Cloudflare setup, auth/limits and open-vs-closed backend options:
@@ -210,12 +242,12 @@ Screenshots: [Companion rail + neutral close](Documentation/media/companion-topb
 
 - **Quiet GGG request-budget warning (0.107.2).**
   - Price Check has no permanent rate bar and shows no numeric values. A small
-    warning strip appears only when **one request or fewer** remains in the
+    centered warning line under Search appears only when **one request or fewer** remains in the
     tightest GGG-reported window, or when the budget is full/paused; otherwise
     the popup is left alone.
-  - Near shows a thin amber usage line + `GGG request budget almost full —
-    pause before new requests.`; full shows a red line + `Budget full — wait a
-    moment before new requests.` It clears as windows drain.
+  - Near shows amber text `GGG request budget almost full — pause before new
+    requests.`; full shows red text `Budget full — wait a moment before new
+    requests.` It clears as windows drain.
   - Computed from GGG's adopted IP/account limits, the local safety window and
     any refusal pause (fullest of search/fetch/exchange); polled locally while
     the popup is visible. See
@@ -419,9 +451,9 @@ Screenshots: [Companion rail + neutral close](Documentation/media/companion-topb
 
 - **Exact +level rolls (0.103.3).** Any modifier that grants levels to gems or
   skills is now searched at its exact printed value: `+3 to Level of all Melee
-  Skills` searches exactly min 3 / max 3 (never lowered to 2). Min/max fields are
-  read-only for those rows, and widening, unique fallbacks, complexity
-  reduction and overrides keep them exact. Covers `+# to Level of …`, socketed
+  Skills` defaults its **min** to 3 (never auto-lowered to 2), with **max left
+  empty** and both fields editable since 0.108.5; user edits win, and widening,
+  unique fallbacks and complexity reduction keep them. Covers `+# to Level of …`, socketed
   gem levels, granted/triggered/support skill levels for PoE 1 and PoE 2.
   See [docs/level-roll-exactness.md](docs/level-roll-exactness.md).
 

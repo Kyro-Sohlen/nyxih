@@ -210,17 +210,16 @@
 }
 
 /* Quiet GGG request-budget warning: hidden while comfortable; only near/full
-   states show this strip (a thin usage line + one short wait note). */
+   states show one small centered alarm line under the Search button. */
 .rate-budget-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
   flex: 0 0 auto;
   margin: 0 12px 6px;
-  padding: 5px 8px;
-  border: 1px solid rgba(216, 178, 106, 0.26);
-  border-radius: 6px;
-  background: rgba(216, 178, 106, 0.07);
+  padding: 0 8px;
+  border: 0;
+  background: none;
   -webkit-app-region: no-drag;
 }
 
@@ -228,39 +227,13 @@
   display: none;
 }
 
-.rate-budget {
-  flex: 1 1 auto;
-  height: 2px;
-  min-width: 80px;
-  border-radius: 2px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.rate-budget-fill {
-  width: 0%;
-  height: 100%;
-  border-radius: 2px;
-  background: var(--warn);
-  transition: width 0.35s linear;
-}
-
 .rate-budget-note {
-  flex: 0 0 auto;
   color: var(--warn);
-  font-size: 12px;
-  line-height: 1.2;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
-
-.rate-budget-row[data-state="full"] {
-  border-color: rgba(217, 112, 112, 0.34);
-  background: rgba(217, 112, 112, 0.08);
-}
-
-.rate-budget-row[data-state="full"] .rate-budget-fill {
-  background: var(--danger);
+  font-size: 11px;
+  font-weight: 300;
+  line-height: 1.3;
+  letter-spacing: 0.025em;
+  text-align: center;
 }
 
 .rate-budget-row[data-state="full"] .rate-budget-note {

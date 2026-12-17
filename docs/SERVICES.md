@@ -5,7 +5,9 @@ Client.txt auto-read character/level identity fields (display name optional,
 character fallback); **0.108.2** (2026-12-16) adds Discord/Ko-fi community and
 support links; **0.108.3** (2026-12-16) applies the **SLIM** layout (34px
 topbar Discord + official Ko-fi symbol, About dark banner, one quiet Discord
-link in the Services menu, no Services Ko-fi/sidebar block, tray unchanged).
+link in the Services menu, no Services Ko-fi/sidebar block, tray unchanged);
+**2026-12-17** removes region from the desktop Services experience and trims
+the “Your identity” card to its meta, Source, presence and status rows.
 The backend (v0.1.2) runs at `https://services.nyxih.com` (fallback
 `nyxih-services.kyro-sohlen.workers.dev`). Its source, migrations and
 deployment runbook live in the private `Kyro-Sohlen/nyxih-services` repo; the
@@ -77,6 +79,12 @@ escrow, chat, account access, or real-money trading.
   update dialog, and clearing it resets back to the character. The backend
   `POST /auth/link` (v0.1.2) also falls back to `poeCharacter` when
   `displayName` is omitted, so older clients keep working.
+- **No region setting (2026-12-17).** Region is not collected, sent, filtered
+  or displayed by the desktop client. Older backend rows may still contain a
+  legacy `region` value; main strips it before IPC and the UI ignores it. The
+  “Your identity” card keeps the name + L·Class line, linked chip, Source row,
+  presence controls and Client.txt/Services status; the Account, Character and
+  Contact rows were removed.
 - PoE 1 account name is still read from the local trade session when available
   and attached as `poeAccount` (optional, no cookies/passwords ever sent).
 - While linked, a character change read from Client.txt updates the stored
@@ -135,8 +143,10 @@ escrow, chat, account access, or real-money trading.
 ## 4. Categories and structured fields
 
 Game-aware fields (PoE 1 and PoE 2 differ). Common columns: game, league,
-region (`EU`, `NA`, `ASIA`, `OCE`, `OTHER`), price + in-game currency, contact,
-availability, expiry, `details_json` validated per subtype.
+price + in-game currency, contact, availability, expiry, `details_json`
+validated per subtype. The backend still accepts an optional legacy `region`
+column for older data, but the desktop client no longer collects, sends,
+filters or displays it.
 
 The tree below is fixed; each category/subtype has a validated field schema.
 Players create listings inside the tree; users cannot create categories.
@@ -158,10 +168,11 @@ listings inside it. Categories are not user-created.
 
 ### Structured fields
 
-Common: `game`, `league`, `region` (`EU`/`NA`/`ASIA`/`OCE`/`OTHER`), price
-amount + in-game currency, title (≤ 80), description (≤ 500), contact
-IGN (legacy `contactDiscord` field accepted but no longer collected by the
-UI), expiry, `details_json` validated per subtype. No links/HTML.
+Common: `game`, `league`, price amount + in-game currency, title (≤ 80),
+description (≤ 500), contact IGN (legacy `contactDiscord` field accepted but no
+longer collected by the UI), expiry, `details_json` validated per subtype. No
+links/HTML. The legacy optional `region` field is accepted by the backend from
+older clients but is not sent or displayed by the current desktop client.
 
 - **Carries** — `target` (required, ≤ 80: boss/encounter, trial, level range,
   map/waystone, challenge, or "Other" label), `lootRule`
@@ -206,9 +217,9 @@ UI), expiry, `details_json` validated per subtype. No links/HTML.
 ## 5. Trust and scam reduction
 
 - **No account age or challenge verification** is available right now. Show
-  only what we actually have: linked account/character, game, league, level,
-  region, current presence, listing history, request history, and
-  **request-bound votes + short reviews**.
+  only what we actually have: linked identity/character, game, league, level,
+  current presence, listing history, request history, and **request-bound votes
+  + short reviews**.
 - **Votes and reviews are tied to completed requests, not open to everyone.**
   A buyer can vote/review only after a real Nyxih request to that seller was
   **completed**. GGG gives us no delivery signal, so completion is explicit:
@@ -342,8 +353,9 @@ server-side. No images, chat, payments, PoE tokens, or raw IP history are
 stored.
 
 The public contract covers users (identity/profile/token hash), listings
-(game, league, category, subtype, title, description, price, region, details,
-status, expiry/bump timestamps), presence (one heartbeat row per user with a
+(game, league, category, subtype, title, description, price, details, status,
+expiry/bump timestamps; a legacy optional `region` remains accepted from older
+clients but is never sent or shown by the desktop client), presence (one heartbeat row per user with a
 short TTL), requests (buyer/seller, state, code, summary, timestamps, review
 window), reviews, reports and moderation actions, plus per-user rate-limit
 rows. The concrete D1 schema, migrations and limits live in the private
@@ -357,19 +369,22 @@ this directly; the main process does, so no secrets/CSP surface is added to the
 window.
 
 - `POST /auth/link` — create/attach a Services identity from the local trade
-  login; body: linked PoE 1 account (optional), IGN/character, contact, region;
-  returns service token once.
-- `GET /me`, `PATCH /me` (display/character, contact, region, showLevel),
-  `DELETE /me` (delete Services data); `GET /me/listings`.
+  login; body: linked PoE 1 account (optional), IGN/character, contact; the
+  legacy `region` field is not sent by the desktop client; returns service
+  token once.
+- `GET /me`, `PATCH /me` (display/character, contact, showLevel; legacy region
+  ignored by the desktop client), `DELETE /me` (delete Services data);
+  `GET /me/listings`.
 - `POST /presence` — heartbeat/event: `{game, league, character, class, level,
   inGame, afk, afkSince, accepting}`; server sets timestamps/TTL. An
   `inGame:false` heartbeat is the final offline event. The heartbeat does not
   write to the rate-limit table.
-- `GET /board?game=&league=&category=&subtype=&available=1&region=&q=&limit=&offset=` —
+- `GET /board?game=&league=&category=&subtype=&available=1&q=&limit=&offset=` —
   returns open listings + computed presence + review summary/request counts;
   default `available=1`; 10 s public cache. A listing is available only when
   the seller is fresh, in game, not AFK, accepting, and on the same game/league
-  as the listing.
+  as the listing. The desktop client never sends `region`; the backend may
+  still accept it from older clients.
 - `POST /listings` (max 5 active per account), `PATCH /listings/:id`,
   `DELETE /listings/:id`, `POST /listings/:id/bump`.
 - `POST /listings/:id/request` — create a request + code + whisper text;
@@ -401,7 +416,8 @@ window.
 
 Validation/limits:
 
-- Allowlists for game, league, category/subtype, currency, region, report reasons.
+- Allowlists for game, league, category/subtype, currency, report reasons (the
+  legacy optional `region` stays server-side for older clients only).
 - Title ≤ 80, description ≤ 500, preview/details caps; reject HTML, URLs and
   unknown fields; strip/escape on render. Review body ≤ 200 chars, plain text;
   no links/HTML; reject or strip on write.

@@ -499,13 +499,18 @@
 .ggg-tier-other { color: #6b70b8; }
 .ggg-tier-sep { color: #9a9a9a; font-weight: 400; padding: 0 1px; }
 
-/* Granted skills: icon + "Grants Skill: Level N <skill>" like GGG. */
+/* Granted skills: icon + "Grants Skill: Level N <skill>" like GGG, kept
+   quieter than an explicit affix: smaller icon/text and a muted blue row
+   (the row opacity mutes the inline item-blue so it reads as a footnote). */
 .ggg-mod.ggg-grant {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 2px 8px;
+  gap: 6px;
+  padding: 1px 8px;
+  font-size: 11.5px;
+  font-weight: 400;
+  opacity: 0.78;
   cursor: default;
 }
 .ggg-mod.ggg-grant:hover { background: transparent; box-shadow: none; }
@@ -513,14 +518,14 @@
   display: grid;
   place-items: center;
   flex: 0 0 auto;
-  width: 30px;
-  height: 30px;
+  width: 22px;
+  height: 22px;
   border: 1px solid var(--stroke);
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--text) 7%, transparent);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text) 5%, transparent);
   overflow: hidden;
 }
-.ggg-grant-icon img { width: 28px; height: 28px; object-fit: contain; }
+.ggg-grant-icon img { width: 20px; height: 20px; object-fit: contain; }
 
 .ggg-buyout {
   margin-top: 4px;
@@ -566,9 +571,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 8px;
   min-width: 0;
-  padding: 12px 12px;
+  padding: 14px 12px;
   border: 0;
   background: transparent;
   font-family: var(--ggg-font);
@@ -611,9 +616,9 @@
   overflow-wrap: anywhere;
   white-space: normal;
 }
-.ggg-fee { color: var(--warn); font: 12px/1.35 var(--ggg-font); }
+.ggg-fee { margin-top: 2px; color: var(--warn); font: 12px/1.35 var(--ggg-font); }
 .ggg-fee strong { color: var(--warn); font-weight: 400; }
-.ggg-seller { display: flex; align-items: center; justify-content: center; gap: 4px; max-width: 100%; margin-top: 1px; }
+.ggg-seller { display: flex; align-items: center; justify-content: center; gap: 4px; max-width: 100%; margin-top: 2px; }
 .ggg-seller .result-account {
   max-width: 100%;
   color: var(--brass-bright);
@@ -622,8 +627,8 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.ggg-listed { max-width: 100%; overflow: hidden; color: var(--muted); font: 12px/1.35 var(--ggg-font); text-overflow: ellipsis; white-space: nowrap; }
-.ggg-actions { display: flex; justify-content: center; gap: 6px; margin-top: 4px; }
+.ggg-listed { margin-top: 2px; max-width: 100%; overflow: hidden; color: var(--muted); font: 12px/1.35 var(--ggg-font); text-overflow: ellipsis; white-space: nowrap; }
+.ggg-actions { display: flex; justify-content: center; gap: 6px; margin-top: 6px; }
 .ggg-actions .result-action {
   width: 36px;
   height: 34px;
@@ -651,7 +656,11 @@
 @container trade-results (max-width: 740px) {
   .ggg-mod { padding: 0 26px; }
   .ggg-mod-name { display: none; }
-  .ggg-side { padding: 8px 3px; gap: 3px; }
+  .ggg-side { padding: 12px 6px; gap: 6px; }
+  .ggg-fee,
+  .ggg-seller,
+  .ggg-listed { margin-top: 1px; }
+  .ggg-actions { margin-top: 4px; }
   .ggg-price { gap: 2px; }
   .ggg-seller .result-account { max-width: 100%; }
 }
@@ -670,7 +679,7 @@
   .ggg-meta-line { font-size: 12px; }
   .ggg-mod { font-size: 12px; padding: 0 22px; }
   .ggg-mod-tier { font-size: 12px; }
-  .ggg-side { padding: 6px 4px; }
+  .ggg-side { padding: 10px 4px; gap: 5px; }
   .ggg-side-label { display: none; }
   .ggg-price { gap: 3px; padding: 2px 2px; font-size: 12px; }
   .ggg-price .coin { width: 14px; height: 14px; }

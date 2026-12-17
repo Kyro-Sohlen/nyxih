@@ -170,6 +170,7 @@ function createSeed(nowMs) {
     updatedAt: now - 3600,
     contactDiscord: null,
     contactIgn: null,
+    // Legacy backend-only field: the desktop client neither sends nor shows it.
     region: 'EU',
     showLevel: true,
     banned: false,
@@ -273,6 +274,7 @@ function createSeed(nowMs) {
     id,
     userId,
     status: 'open',
+    // Legacy backend-only field, kept in the fixture so region-free UI is tested.
     region: 'EU',
     createdAt: now - 3600,
     updatedAt: now - 300,
@@ -1015,6 +1017,7 @@ function createSmokeTransport({ now = () => Date.now() } = {}) {
         poeAccount: String(body.poeAccount || '').trim() || null,
         contactDiscord: String(body.contactDiscord || '').trim() || null,
         contactIgn: String(body.contactIgn || '').trim() || null,
+        // Older clients may still send this; the current desktop client does not.
         region: String(body.region || '').trim().toUpperCase() || null,
         showLevel: body.showLevel !== false,
         banned: false

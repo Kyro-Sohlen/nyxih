@@ -15,7 +15,7 @@
 const { BrowserWindow, screen } = require('electron');
 const path = require('node:path');
 const { disableWindowAnimations } = require('./dwm');
-const { placeWindow } = require('./window-placement');
+const { placeWindow, centeredWindow } = require('./window-placement');
 const {
   WIDTH: LIVE_POPUP_WIDTH,
   CHROME_HEIGHT: LIVE_POPUP_CHROME_HEIGHT,
@@ -71,7 +71,7 @@ const ICON_SIZE = 56;
 // First-run mini layout: guide sits bottom-left above the PoE chat, lens above it.
 const MINI_DEFAULT = { guideHeight: 310, chatReserve: 200, gap: 12, x: 12 };
 const PRICE = { width: 520, height: 840, minHeight: 560 };
-const REGEX_PALETTE = { width: 440, height: 440, minWidth: 380, minHeight: 220 };
+const REGEX_PALETTE = { width: 440, height: 440, minWidth: 140, minHeight: 220 };
 const COMPARE = { width: 940, height: 760, minWidth: 760, minHeight: 560 };
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -630,6 +630,18 @@ function positionNearCursor(win, margin = 24) {
 }
 
 /**
+ * Center a window on the display the cursor is on. Used for the first open of
+ * the Price Check popup before the user has chosen a position.
+ */
+function centerOnDisplay(win) {
+  const point = screen.getCursorScreenPoint();
+  const { workArea } = screen.getDisplayNearestPoint(point);
+  const [width, height] = win.getSize();
+  const position = centeredWindow({ width, height, area: workArea });
+  win.setPosition(position.x, position.y);
+}
+
+/**
  * Size the popup to the display under the cursor: tall enough for the item, its
  * affixes and a screenful of listings, never taller than the screen allows.
  * Electron sizes are DIPs, so this is already DPI-independent; the only failure
@@ -1056,6 +1068,7 @@ module.exports = {
   createRegexPaletteWindow,
   createTasksWindow,
   positionNearCursor,
+  centerOnDisplay,
   fitPriceWindow,
   placeOnDisplay,
   revealWindow,

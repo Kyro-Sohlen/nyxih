@@ -717,10 +717,11 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       : Boolean(filter.enabled);
     const pendingMin = ctx.mins && Number.isFinite(ctx.mins[fid]) ? ctx.mins[fid] : null;
     const pendingMax = ctx.maxs && Number.isFinite(ctx.maxs[fid]) ? ctx.maxs[fid] : null;
-    // Exact +level rolls are read-only: +3 must never search as +2.
-    const exact = Boolean(filter.exact);
-    const minValue = exact ? filter.min : pendingMin === null ? filter.min : pendingMin;
-    const maxValue = exact ? filter.max : pendingMax === null ? filter.max : pendingMax;
+    // Extra skill-level rows default their minimum to the printed level, but
+    // stay fully editable and never write a max unless the user types one.
+    const levelDefault = Boolean(filter.exact);
+    const minValue = pendingMin === null ? filter.min : pendingMin;
+    const maxValue = pendingMax === null ? filter.max : pendingMax;
 
     // Presence filters (mercenary skills/supports, "Cannot be Frozen") have no
     // value to set — showing min/max boxes full of zeros is noise.
@@ -812,13 +813,13 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
           : ''
         : `<span class="stat-range-fields ${filter.minOnly ? 'is-single' : ''}">
              <input class="stat-number ${outsideBand ? 'is-custom' : ''}" type="number" step="${filter.step || 1}" value="${value}"
-               data-min="${esc(fid)}" placeholder="min" ${enabled ? '' : 'disabled'} ${exact ? 'readonly aria-readonly="true"' : ''}
-               title="${exact ? `Exact +level roll — search stays at ${esc(String(value))}; never lowered` : outsideBand ? (filter.corrupted ? 'Corrupted roll outside the normal range — the search still uses this value' : 'Outside this affix tier — the search still uses this value') : propertyRollText ? `Minimum accepted value — item value ${esc(propertyRollText)} (default is at most 5% below it)` : 'Minimum accepted value'}" />
+               data-min="${esc(fid)}" placeholder="min" ${enabled ? '' : 'disabled'}
+               title="${levelDefault ? `Level default — starts at +${esc(String(value))}; edit it freely (lowering it widens the search)` : outsideBand ? (filter.corrupted ? 'Corrupted roll outside the normal range — the search still uses this value' : 'Outside this affix tier — the search still uses this value') : propertyRollText ? `Minimum accepted value — item value ${esc(propertyRollText)} (default is at most 5% below it)` : 'Minimum accepted value'}" />
              ${
                filter.minOnly
                  ? ''
                  : `<input class="stat-number" type="number" step="${filter.step || 1}" value="${Number.isFinite(maxValue) ? maxValue : ''}"
-               data-max="${esc(fid)}" placeholder="MAX" ${enabled ? '' : 'disabled'} ${exact ? 'readonly aria-readonly="true"' : ''} title="${exact ? `Exact +level roll — matches ${esc(String(maxValue))} only` : 'Maximum accepted value (leave empty for unlimited)'}" />`
+               data-max="${esc(fid)}" placeholder="MAX" ${enabled ? '' : 'disabled'} title="Maximum accepted value (leave empty for unlimited)" />`
              }
            </span>`
       : '';
@@ -1165,7 +1166,10 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
   const ilvlOn = Number.isFinite(ctx.mins?.['misc.ilvl']);
   const ilvlEditor = Number.isFinite(ilvlValue)
     ? `<span class="inline-ilvl ${ilvlOn ? 'is-on' : ''}">
-         <button class="inline-toggle" data-action="ilvl-filter" aria-pressed="${ilvlOn}" title="${ilvlOn ? 'Disable the item-level filter' : 'Enable the item-level filter'}">ilvl</button>
+         <button class="socket-check" data-action="ilvl-filter" aria-pressed="${ilvlOn}" aria-label="Toggle item-level filter" title="${ilvlOn ? 'Disable the item-level filter' : 'Enable the item-level filter'}">
+           <svg class="icon"><use href="#i-check" /></svg>
+         </button>
+         <span>ilvl</span>
          <input class="inline-ilvl-input" type="number" min="1" max="100" step="1" value="${esc(ilvlValue)}" data-min="misc.ilvl" aria-label="Item Level" ${ilvlOn ? '' : 'disabled'} />
        </span>`
     : '';
@@ -1175,7 +1179,10 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
   const socketOn = Boolean(ctx.socketEnabled);
   const socketEditor = item.game === 'poe2' && Number.isFinite(socketValue)
     ? `<span class="inline-socket ${socketOn ? 'is-on' : ''}">
-         <button class="inline-toggle" data-action="socket-filter" aria-pressed="${socketOn}" title="${socketOn ? 'Disable socket filter' : 'Enable socket filter'}">sockets</button>
+         <button class="socket-check" data-action="socket-filter" aria-pressed="${socketOn}" aria-label="Toggle socket filter" title="${socketOn ? 'Disable socket filter' : 'Enable socket filter'}">
+           <svg class="icon"><use href="#i-check" /></svg>
+         </button>
+         <span title="Minimum sockets — higher socket counts are allowed">sockets</span>
          <input class="inline-ilvl-input" type="number" min="0" max="10" step="1" value="${esc(socketValue)}" data-min="socket.count" aria-label="Minimum Socket Count" ${socketOn ? '' : 'disabled'} />
        </span>`
     : '';
@@ -1186,7 +1193,10 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
   const linksEditor =
     item.game === 'poe1' && item.links >= 5
       ? `<span class="inline-links ${linksOn ? 'is-on' : ''}">
-           <button class="inline-toggle" data-action="links-filter" aria-pressed="${linksOn}" title="${linksOn ? 'Disable the links filter' : 'Enable the links filter'}">Links:</button>
+           <button class="socket-check" data-action="links-filter" aria-pressed="${linksOn}" aria-label="Toggle links filter" title="${linksOn ? 'Disable the links filter' : 'Enable the links filter'}">
+             <svg class="icon"><use href="#i-check" /></svg>
+           </button>
+           <span>Links:</span>
            <input class="inline-ilvl-input" type="number" min="1" max="6" step="1" value="${esc(linksValue)}" data-min="socket.links" aria-label="Minimum Links" ${linksOn ? '' : 'disabled'} />
          </span>`
       : '';
@@ -1195,12 +1205,10 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
   const grantedLabel = grantedSkills
     .map((skill) => `${skill.level ? `Level ${skill.level} ` : ''}${skill.name}`)
     .join(', ');
-  const skillOn = Boolean(ctx.skillEnabled);
   const grantedSkillHtml = grantedSkills.length
-    ? `<div class="granted-skill ${skillOn ? 'is-on' : ''}">
-         <button class="inline-toggle granted-check" data-action="skill-filter" aria-pressed="${skillOn}" title="${skillOn ? 'Search only this granted skill' : 'Enable exact granted-skill search'}">Granted skill</button>
+    ? `<div class="granted-skill" title="Granted skill — tied to this base; tick Exact base above to pin the base">
+         <span class="granted-skill-label">Grants</span>
          <strong>${esc(grantedLabel)}</strong>
-         <span class="granted-skill-note">${skillOn ? 'searching exact base' : 'stats only'}</span>
        </div>`
     : '';
   const icon = result.icon
@@ -1428,10 +1436,6 @@ export function bind(panel, ctx) {
 
   panel.querySelectorAll('[data-action="edit-item"]').forEach((button) => {
     button.addEventListener('click', () => ctx.editManual && ctx.editManual());
-  });
-
-  panel.querySelectorAll('[data-action="skill-filter"]').forEach((button) => {
-    button.addEventListener('click', () => ctx.toggleSkillFilter && ctx.toggleSkillFilter());
   });
 
   panel.querySelectorAll('[data-action="manual-return"]').forEach((button) => {

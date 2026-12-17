@@ -146,10 +146,15 @@ check(
     read('test/regex-builder-ui.test.mjs').includes('grid-template-columns:\\s*minmax\\(0,\\s*1fr\\)\\s+minmax\\(0,\\s*1fr\\)') &&
     main.includes('regexSplitOk') &&
     main.includes('regexClearOk') &&
+    main.includes('regexNarrowOk') &&
+    read('src/main/window.js').includes('minWidth: 140') &&
+    read('src/renderer/regex-palette.html').includes('container-type: inline-size') &&
+    read('src/renderer/regex-palette.html').includes('@container palette (max-width: 280px)') &&
+    read('test/regex-categories.test.mjs').includes('regex palette narrows to a stacked, independently scrolling layout below ~280px') &&
     read('docs/REGEX-BUILDER-SPLIT.md').includes('Clear all') &&
     read('docs/REGEX-BUILDER-SPLIT.md').includes('equal two-column grid') &&
     read('docs/REGEX-BUILDER-SPLIT.md').includes('minmax(0,1fr) minmax(0,1fr)'),
-  'long regex modifier lists need two equal columns (available left, added right) with independent scroll and a working Clear all'
+  'long regex modifier lists need two equal columns (available left, added right) with independent scroll and a working Clear all; the mini palette must narrow to 140px and stack below 280px'
 );
 check(
   'Services PoE1 bosses and all 51 Bestiary Beasts are selectable in bulk exchange',
@@ -423,19 +428,29 @@ check(
   'price/currency numbers and MIN/MAX fields must be readable'
 );
 check(
-  'price header wraps without hidden inline icons',
-  !read('src/renderer/js/views/price.js').includes('socket-check') &&
+  'price header keeps editable meta checkboxes (ilvl/sockets/Links) and wraps',
+  read('src/renderer/js/views/price.js').includes('socket-check') &&
+    read('src/renderer/js/views/price.js').includes('data-action="ilvl-filter"') &&
+    read('src/renderer/js/views/price.js').includes('data-action="socket-filter"') &&
+    read('src/renderer/js/views/price.js').includes('data-action="links-filter"') &&
+    read('src/renderer/js/views/price.js').includes('<svg class="icon"><use href="#i-check" /></svg>') &&
+    read('src/renderer/js/views/price.js').includes('inline-toggle') === false &&
+    read('src/renderer/js/views/price.js').includes('granted-check') === false &&
+    read('src/renderer/js/views/price.js').includes('granted-skill-label') &&
     !read('src/renderer/js/views/price.js').includes('filter-top-price') &&
     !read('src/renderer/js/views/price.js').includes('priceSummaryHtml') &&
     read('src/renderer/styles/views.css').includes('text-overflow: clip'),
-  'base/ilvl/socket icons and the header coin were removed; subtitle wraps'
+  'ilvl/sockets/Links carry proper small checkboxes; granted skill is a small muted line; subtitle wraps'
 );
 check(
-  'price popup uses one text size',
+  'price popup uses one base text size with title and bulk Value exceptions',
   read('src/renderer/styles/views.css').includes('--price-text: 13px') &&
     read('src/renderer/styles/views.css').includes('.popup-shell .item-title') &&
-    read('src/renderer/styles/views.css').includes('font-size: 16px !important'),
-  'universal 13px text with only the item title larger'
+    read('src/renderer/styles/views.css').includes('font-size: 16px !important') &&
+    read('src/renderer/styles/views.css').includes('not(.item-price):not(.item-price *)') &&
+    read('src/renderer/styles/views.css').includes('.popup-shell .currency-side .item-price strong') &&
+    read('src/renderer/styles/views.css').includes('font-size: 19px;'),
+  'universal 13px text with the item title and the bulk Value line larger'
 );
 check(
   'price window is fixed-size again',
@@ -1218,18 +1233,22 @@ check(
   'normal rolls must search explicit; runes must search rune; source families must stay separated'
 );
 check(
-  'exact +level rolls stay exact through price checks and search',
+  'extra +level rows default to an exact minimum only, stay editable, and honor user min/max edits',
   read('src/main/trade/client.js').includes('function isExactLevelRollText') &&
     read('src/main/trade/client.js').includes('function exactLevelRoll') &&
     read('src/main/trade/client.js').includes('function shrinkSpecsForComplexity') &&
     read('src/main/trade/client.js').includes('const exact = active.filter((group) => exactLevelRoll(group) !== null)') &&
     read('src/main/trade/client.js').includes('keepExact(groups)') &&
-    read('src/renderer/js/views/price.js').includes('readonly aria-readonly="true"') &&
-    read('src/renderer/js/price-window.js').includes('function isExactPriceFilter') &&
-    read('test/level-roll-exact.test.mjs').includes('ignore margins, widening, unique softening and user overrides') &&
-    read('test/level-roll-exact.test.mjs').includes('Price Check keeps +level rolls exact in the query') &&
-    read('test/level-roll-exact.test.mjs').includes('PoE1 +level gems modifiers are also exact'),
-  'exact +level rolls must survive margins, widening, unique fallbacks, overrides and queries'
+    read('src/main/trade/client.js').includes('function groupMax') &&
+    read('src/main/trade/client.js').includes('function corruptedUniqueDefaultMax') &&
+    read('src/renderer/js/views/price.js').includes('Level default — starts at +') &&
+    read('src/renderer/js/views/price.js').includes('readonly aria-readonly="true"') === false &&
+    read('src/renderer/js/price-window.js').includes('function isExactPriceFilter') === false &&
+    read('test/level-roll-exact.test.mjs').includes('level rolls default their minimum to the printed level, widen without changing it, and honor user edits') &&
+    read('test/level-roll-exact.test.mjs').includes('Price Check defaults +level rows to min-only and applies user min/max overrides') &&
+    read('test/level-roll-exact.test.mjs').includes('PoE1 +level gem modifiers default to min-only editable rows') &&
+    read('test/level-roll-exact.test.mjs').includes('Price Check renders +level rows as editable min-only inputs'),
+  'extra +level rows must default their min to the printed level with no auto max, remain editable, keep user min/max through widening/fallbacks, and never force min=max'
 );
 check(
   'Services live bridge, menu, window, IPC, preload and tray wiring are in place',
@@ -1335,7 +1354,12 @@ check(
       js.includes('Character &amp; level come from Client.txt') &&
       js.includes('Contact IGN') &&
       js.includes('optional · shown to buyers') &&
-      js.includes('used for party play') &&
+      js.includes('REGIONS') === false &&
+      js.includes('identity-region') === false &&
+      js.includes('<b>Contact</b>') === false &&
+      (js.match(/<b>Account<\/b>/g) || []).length === 1 &&
+      (js.match(/<b>Character<\/b>/g) || []).length === 1 &&
+      (js.match(/<b>Source<\/b>/g) || []).length === 3 &&
       // Services contact is IGN-only; Discord is no longer collected or shown,
       // and identityPayload always sends the legacy empty contactDiscord.
       js.includes('// Discord contact is no longer surfaced in Services; IGN is the only public contact.') &&
@@ -1365,6 +1389,11 @@ check(
       read('test/services-ui.test.mjs').includes('data-identity-readonly="1"') &&
       read('test/services-ui.test.mjs').includes('Refresh from Client.txt') &&
       read('test/services-live-smoke.test.mjs').includes('Services identity contract: display name optional, character+level required and auto-read from the game profile') &&
+      read('test/services-ui.test.mjs').includes('“Your identity” keeps only Source and region stays out of every Services surface') &&
+      read('test/services-bridge.test.mjs').includes('legacy backend region is stripped from every IPC surface and never sent') &&
+      !main.includes('#identity-region') &&
+      main.includes('missingBoth.fields === 5') &&
+      bridge.includes('region') === false &&
       ui.includes('Character** and **Level** are read-only fields auto-read from Client.txt') &&
       ui.includes('Display name** is optional') &&
       ui.includes('The Contact field is IGN-only') &&
@@ -2280,7 +2309,7 @@ check(
   'PoE2 uncut gems must price on the currency path under PoE2, and a PoE1-profile check must explain the game mismatch rather than claiming no market exists'
 );
 check(
-  'Corrupted PoE2 unique rolls (Vaal above/below normal ranges, fixed values like +119(100) Spirit) stay editable and are never clamped back',
+  'Corrupted PoE2 unique rolls keep exact editable minimums and get smart caps from the printed band (underrolls capped at normal max, overrolls at 122%)',
   (() => {
     const client = read('src/main/trade/client.js');
     const price = read('src/renderer/js/views/price.js');
@@ -2290,6 +2319,9 @@ check(
     const tests = read('test/corrupted-unique-rolls.test.mjs');
     const fixture = JSON.parse(read('test/fixtures/price-result-corrupted-unique.json'));
     const byId = Object.fromEntries((fixture.filters || []).map((filter) => [filter.id, filter]));
+    const queryFilters = Object.fromEntries(
+      ((fixture.queryBody?.query?.stats || []).find((group) => group.type === 'and')?.filters || []).map((filter) => [filter.id, filter])
+    );
     return (
       client.includes('group.normalBounds = group.bounds ? { ...group.bounds } : null') &&
       client.includes('corrupted: Boolean(group.corrupted)') &&
@@ -2313,13 +2345,19 @@ check(
       byId['explicit.stat_3321629045']?.min === 110 &&
       byId['explicit.stat_3981240776']?.min === 119 &&
       byId['explicit.stat_2901986750']?.min === 19 &&
-      byId['explicit.stat_3981240776']?.max === null &&
+      byId['explicit.stat_3321629045']?.max === 122 &&
+      byId['explicit.stat_3981240776']?.max === 122 &&
+      byId['explicit.stat_2901986750']?.max === 20 &&
+      queryFilters['explicit.stat_3321629045']?.value?.max === 122 &&
+      queryFilters['explicit.stat_3981240776']?.value?.max === 122 &&
+      queryFilters['explicit.stat_2901986750']?.value?.max === 20 &&
       byId['explicit.stat_3981240776']?.corrupted === true &&
+      client.includes('function corruptedUniqueDefaultMax') &&
       read('docs/CORRUPTED-UNIQUE-ROLLS.md').includes('+119(100) to Spirit') &&
       read('docs/FEATURES.md').includes('CORRUPTED-UNIQUE-ROLLS.md')
     );
   })(),
-  'Corrupted unique fixed and ranged rolls must stay editable and outside-band (110/119/19), the fallback must not blank them, and post-fetch ranges must not clamp them'
+  'Corrupted unique fixed and ranged rolls must stay editable and outside-band (110/119/19) with exact mins and smart caps (122/122/20), fallbacks must keep them, and post-fetch ranges must not clamp them back'
 );
 check(
   'Expanded listing CORRUPTED label uses the in-game red, not the rune blue',
@@ -2438,7 +2476,7 @@ check(
   'A 405/403 refusal must become a temporary block with no ladder retries, old price checks must stop when superseded, and search pacing must stay within the conservative IP safety window'
 );
 check(
-  'Price Check shows a quiet GGG request-budget warning only when one request or fewer remains or the budget is full/paused, with no numeric values',
+  'Price Check shows a quiet GGG request-budget warning as small centered text under Search only when one request or fewer remains or the budget is full/paused, with no numeric values and no progress bar',
   (() => {
     const limiter = read('src/main/trade/limiter.js');
     const http = read('src/main/trade/http.js');
@@ -2450,7 +2488,7 @@ check(
     const css = read('src/renderer/styles/windows.css');
     const main = read('src/main/main.js');
     const tests = read('test/rate-limit.test.mjs');
-    const row = html.slice(html.indexOf('id="rate-budget-row"'), html.indexOf('id="price-root"'));
+    const row = html.slice(html.indexOf('id="rate-budget-row"'), html.indexOf('</footer>'));
     return (
       limiter.includes('budgetFor(policy, now = this.clock())') &&
       limiter.includes('remaining = Math.min(remaining, Math.max(0, rule.hits - count));') &&
@@ -2466,28 +2504,40 @@ check(
       helper.includes('const near = !full && (Boolean(budget && budget.near) || used >= 0.8);') &&
       helper.includes('hidden: !full && !near') &&
       html.includes('id="rate-budget-row" data-state="ok" hidden') &&
-      html.includes('role="progressbar"') &&
-      html.includes('aria-label="GGG trade request budget"') &&
-      !/\d/.test(row.replace(/aria-valuenow="0"|aria-valuemin="0"|aria-valuemax="100"/g, '')) &&
+      html.includes('id="rate-budget-note" aria-live="polite"') &&
+      html.includes('role="progressbar"') === false &&
+      html.includes('id="rate-budget"') === false &&
+      html.includes('rate-budget-fill') === false &&
+      html.indexOf('id="price-root"') < html.indexOf('id="rate-budget-row"') &&
+      html.indexOf('id="rate-budget-row"') < html.indexOf('</footer>') &&
+      !/\d/.test(row) &&
       js.includes("import { budgetDisplay, RATE_BUDGET_TOOLTIP } from './rate-budget.js';") &&
       js.includes('budgetRow.hidden = view.hidden;') &&
-      js.includes("budgetFill.style.width = `${view.width}%`;") &&
+      js.includes('budgetRow.dataset.state = view.state;') &&
+      js.includes('budgetFill') === false &&
+      js.includes('budgetBar') === false &&
       js.includes('window.nyxih.tradeBudget?.()') &&
       js.includes('if (!document.hidden) void refreshRateBudget();') &&
       css.includes('.rate-budget-row[hidden] {') &&
-      css.includes('height: 2px;') &&
+      css.includes('justify-content: center;') &&
+      css.includes('.rate-budget-note {') &&
+      css.includes('font-size: 11px;') &&
+      css.includes('.rate-budget {') === false &&
+      css.includes('rate-budget-fill') === false &&
       css.includes('.rate-budget-row[data-state="full"] .rate-budget-note') &&
       main.includes('let rateBudgetOk = false;') &&
       main.includes('window.nyxih.tradeBudget()') &&
+      main.includes('budgetState.hasBar === false') &&
+      main.includes('budgetState.justifyContent === \'center\'') &&
       main.includes("if (!rateBudgetOk) throw new Error('Price Check request-budget warning strip is missing or showing while comfortable');") &&
       tests.includes('budget warning is hidden while comfortable and shows a numeric-free note only when near or full') &&
-      tests.includes('the budget warning is wired through GGG limits, IPC and a hidden-by-default strip') &&
+      tests.includes('the budget warning is wired through GGG limits, IPC and a hidden-by-default text line under Search') &&
       read('docs/PRICE-CHECK-REFUSALS.md').includes('Quiet budget warning') &&
       read('docs/FEATURES.md').includes('request-budget warning') &&
       read('README.md').includes('request-budget warning')
     );
   })(),
-  'The warning must be absent while the budget is comfortable; near/full must be computed from GGG-reported limits plus safety/refusal state, shown as a thin bar with no numeric values, and verified by smoke'
+  'The warning must be absent while the budget is comfortable; near/full must be computed from GGG-reported limits plus safety/refusal state, shown as small centered text under Search with no bar and no numeric values, and verified by smoke'
 );
 check(
   'Community & support links follow the SLIM rail layout (Discord + official Ko-fi cup below Settings, close-only topbar with neutral hover, About dark banner, one quiet Services-menu Discord link, tray unchanged) and never appear in Services/minimal overlays',

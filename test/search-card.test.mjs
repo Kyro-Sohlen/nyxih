@@ -399,7 +399,7 @@ test('rarity tinting, centred rune sockets, granted skills, league default and O
   // Granted skills render as icon + "Grants Skill: Level N ..." rows; the
   // trigger mod that supplies them is hidden by the mapper.
   assert.match(css, /\.ggg-mod\.ggg-grant\s*\{[\s\S]*?display:\s*flex/);
-  assert.match(css, /\.ggg-grant-icon img\s*\{[^}]*width:\s*28px/);
+  assert.match(css, /\.ggg-grant-icon img\s*\{[^}]*width:\s*20px/);
   assert.match(source, /label === 'grant'/);
   assert.match(source, /ggg-grant-icon/);
   assert.match(source, /Granted skill/);
@@ -534,6 +534,62 @@ test('Search controls sit in the bottom footer, filters collapse after search, a
   // Item name is clearly larger than the stat lines.
   assert.match(css, /\.ggg-title\s*\{[\s\S]*?font:\s*400 20px\/1\.12 var\(--ggg-sc-font\)/);
   assert.match(css, /\.ggg-subtitle\s*\{[^}]*font:\s*400 14px\/1\.2 var\(--ggg-sc-font\)/);
+});
+
+test('trade side panel gets more vertical air and granted-skill rows stay quiet', () => {
+  const css = fs.readFileSync(new URL('../src/renderer/styles/search-ggg.css', import.meta.url), 'utf8');
+  const source = fs.readFileSync(new URL('../src/renderer/js/search.js', import.meta.url), 'utf8');
+  const baseCss = css.split('@container')[0];
+  const block = (selector) => {
+    const start = baseCss.lastIndexOf(`${selector} {`);
+    assert.ok(start >= 0, `missing ${selector}`);
+    return baseCss.slice(start, baseCss.indexOf('}', start) + 1);
+  };
+
+  // Right trade panel: more vertical air between price, fee, seller, listed
+  // age and actions so the column reads as separate rows instead of one stack.
+  const side = block('.ggg-side');
+  assert.match(side, /gap:\s*8px;/);
+  assert.match(side, /padding:\s*14px 12px;/);
+  assert.match(block('.ggg-fee'), /margin-top:\s*2px;/);
+  assert.match(block('.ggg-seller'), /margin-top:\s*2px;/);
+  assert.match(block('.ggg-listed'), /margin-top:\s*2px;/);
+  assert.match(block('.ggg-actions'), /margin-top:\s*6px;/);
+
+  // Narrow containers tighten the same spacing so the price column still fits.
+  assert.match(
+    css,
+    /@container trade-results \(max-width: 740px\)\s*\{[\s\S]*?\.ggg-side\s*\{\s*padding:\s*12px 6px;\s*gap:\s*6px;\s*\}/
+  );
+  assert.match(
+    css,
+    /@container trade-results \(max-width: 740px\)\s*\{[\s\S]*?\.ggg-fee,\s*\n\s*\.ggg-seller,\s*\n\s*\.ggg-listed\s*\{\s*margin-top:\s*1px;\s*\}/
+  );
+  assert.match(
+    css,
+    /@container trade-results \(max-width: 740px\)\s*\{[\s\S]*?\.ggg-actions\s*\{\s*margin-top:\s*4px;\s*\}/
+  );
+  assert.match(
+    css,
+    /@container trade-results \(max-width: 560px\)\s*\{[\s\S]*?\.ggg-side\s*\{\s*padding:\s*10px 4px;\s*gap:\s*5px;\s*\}/
+  );
+
+  // Granted skills: smaller icon and text, and a muted blue row. The row
+  // opacity mutes the inline item-blue (kept as `grant: ITEM_BLUE` so the
+  // startup smoke colour check still holds); icon, text and the quiet hover
+  // (no highlight, no box change) are preserved.
+  const grant = block('.ggg-mod.ggg-grant');
+  assert.match(grant, /display:\s*flex;/);
+  assert.match(grant, /gap:\s*6px;/);
+  assert.match(grant, /padding:\s*1px 8px;/);
+  assert.match(grant, /font-size:\s*11\.5px;/);
+  assert.match(grant, /font-weight:\s*400;/);
+  assert.match(grant, /opacity:\s*0\.78;/);
+  assert.match(css, /\.ggg-mod\.ggg-grant:hover\s*\{\s*background:\s*transparent;\s*box-shadow:\s*none;\s*\}/);
+  assert.match(block('.ggg-grant-icon'), /flex:\s*0 0 auto;[\s\S]*?width:\s*22px;[\s\S]*?height:\s*22px;/);
+  assert.match(block('.ggg-grant-icon img'), /width:\s*20px;[\s\S]*?height:\s*20px;[\s\S]*?object-fit:\s*contain;/);
+  assert.match(source, /grant:\s*ITEM_BLUE/);
+  assert.match(source, /ggg-grant-icon/);
 });
 
 test('PoE2 trade links use the new pathofexile2.com site', () => {

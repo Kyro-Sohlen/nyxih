@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.108.4",
+  "latestAppVersion": "0.108.5",
   "dataVersion": "1.0-guide-nyxih-5",
   "released": "2026-12-17",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.108.4 — six dark themes plus a custom colour, rail-footer community links with a neutral close-only topbar, Trade Search stat groups and GGG-style listing cards with Price Check import, regex categories and themed dropdowns, smarter Price Check defaults and hybrid stat summing, a refreshed Act 1–5 guide and updated PoE2 1.0.0b item information, and the Services backend moved to a private repository.",
+  "notes": "Nyxih 0.108.5 — clearer Price Check defaults and controls: the trade-budget warning is a small text line under Search, extra skill-level rows are editable with exact minimums and no auto max, weapon/defence defaults leave sensible headroom, and corrupted uniques get smart caps from their printed band. Trade Search's right panel has more air, exchange ratios read correctly, the Regex palette can narrow to 140px, and Services no longer asks for or shows region (with a trimmed identity card).",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.108.4-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.108.4-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.108.5-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.108.5-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",
