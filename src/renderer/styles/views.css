@@ -347,6 +347,9 @@
   object-fit: contain;
   filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
 }
+.item-thumb-pending {
+  display: block;
+}
 
 .theme-light .item-thumb {
   filter: drop-shadow(0 1px 2px rgba(20, 20, 20, 0.25));
@@ -451,6 +454,9 @@
   gap: 12px;
   margin-top: 8px;
 }
+.commerce-row-reserve {
+  min-height: 18.2px;
+}
 
 .commerce-row .found-line {
   margin: 0;
@@ -484,6 +490,32 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+/* Normal item results reserve exactly 10 collapsed rows plus the Load more
+   row. The popup opens at this height before prices arrive, short results keep
+   blank space inside the LISTINGS card, and extra loaded rows scroll here
+   without changing the window height. */
+.listings-card .listing-list {
+  min-height: calc(10 * 36px + 9 * 4px);
+  max-height: calc(10 * 36px + 9 * 4px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.listings-card .listing {
+  min-height: 36px;
+}
+.listings-card .listing-head {
+  height: 34px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.listings-card .listing-list::-webkit-scrollbar {
+  width: 8px;
+}
+.listings-card .listing-list::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: var(--scroll-thumb);
 }
 
 .listing {
@@ -1838,6 +1870,8 @@
   display: flex;
   justify-content: center;
   padding: 8px 0 2px;
+  min-height: 38px;
+  box-sizing: border-box;
 }
 
 .listing-more {

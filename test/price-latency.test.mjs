@@ -215,3 +215,20 @@ test('price preview IPC uses the invoke event sender (previews must not fail sil
   assert.match(block, /ipcMain\.handle\('nyxih:trade:price-check', async \(event, payload = \{\}\) =>/);
   assert.match(block, /onParsed:[\s\S]{0,1200}?event\.sender\.send\('nyxih:price:parsed'/);
 });
+
+test('normal listings keep a fixed 10-row + Load more lower area', () => {
+  const views = fs.readFileSync(new URL('../src/renderer/styles/views.css', import.meta.url), 'utf8');
+  const listRule = views.match(/\.listings-card \.listing-list \{[\s\S]*?\n\}/);
+  assert.ok(listRule, 'listings card list rule exists');
+  assert.match(listRule[0], /min-height: calc\(10 \* 36px \+ 9 \* 4px\);/);
+  assert.match(listRule[0], /max-height: calc\(10 \* 36px \+ 9 \* 4px\);/);
+  assert.match(listRule[0], /overflow-y: auto;/);
+  assert.match(views, /\.listings-card \.listing \{[\s\S]*?min-height: 36px;/);
+  assert.match(views, /\.listings-card \.listing-head \{[\s\S]*?height: 34px;/);
+  assert.match(views, /\.listing-more-row \{[\s\S]*?min-height: 38px;/);
+  assert.match(views, /\.commerce-row-reserve \{[\s\S]*?min-height: 18\.2px;/);
+  assert.match(views, /\.item-thumb-pending \{[\s\S]*?display: block;/);
+  const priceWindow = fs.readFileSync(new URL('../src/renderer/js/price-window.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(priceWindow, /rows\.length === 10/, 'fit no longer shrinks/re-caps the reserved list');
+  assert.doesNotMatch(priceWindow, /The window should be tall enough for ten collapsed listings/);
+});

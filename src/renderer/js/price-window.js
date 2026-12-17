@@ -306,23 +306,9 @@ function fitPriceNow() {
     const inner = scroller ? scroller.firstElementChild : null;
     let scrollHeight = inner ? inner.offsetHeight : scroller ? scroller.scrollHeight : root.scrollHeight;
 
-    // The window should be tall enough for ten collapsed listings, not the whole
-    // result set. The remaining rows stay inside the listing scroller.
-    const list = scroller ? scroller.querySelector('.listing-list') : null;
-    if (list && inner) {
-      const rows = [...list.querySelectorAll('.listing')].slice(0, 10);
-      if (rows.length === 10) {
-        const card = list.closest('.card');
-        const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
-        const heads = rows
-          .map((row) => row.querySelector('.listing-head') || row)
-          .reduce((sum, head) => sum + head.getBoundingClientRect().height, 0);
-        const visible = heads + gap * 9;
-        const cardPadding = card ? parseFloat(getComputedStyle(card).paddingBottom) || 0 : 0;
-        const desiredCard = list.getBoundingClientRect().top - (card ? card.getBoundingClientRect().top : 0) + visible + cardPadding + 2;
-        scrollHeight = Math.min(scrollHeight, Math.ceil(desiredCard));
-      }
-    }
+    // The LISTINGS card itself reserves ten collapsed rows plus the Load more
+    // row (CSS), so its natural height is already the default at any result
+    // count; extra loaded rows scroll inside the list.
 
     const content = (fixed ? fixed.offsetHeight + 8 : 0) + scrollHeight;
     if (!content) return Promise.resolve(false);

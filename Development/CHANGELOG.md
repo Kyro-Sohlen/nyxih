@@ -1,5 +1,80 @@
 # Changelog
 
+## 0.110.9 - 2026-12-17 — fixed default height for the listings area
+
+### What the user asked for (confirmed before implementing)
+
+- The base item + stats card stays as it is, but the **LISTINGS (prices) part**
+  should keep a default size instead of scaling to the number of listings
+  found:
+  - always reserve room for **10 collapsed listings + the Load 10 more row**,
+    from the first stats preview onward,
+  - keep that same window height when prices arrive,
+  - fewer than 10 listings: rows at the top, **blank space below them** inside
+    the LISTINGS card (no dummy rows),
+  - **Load 10 more**: keep the same window height; new rows scroll inside the
+    fixed list,
+  - scope: normal item results only; manual builder, bulk/currency cards,
+    Compare and other popups keep auto-height.
+
+### Changes
+
+- **Fixed listing viewport:** `.listings-card .listing-list` is a fixed
+  10-row area (`10 × 36px + 9 × 4px = 396px`, `overflow-y: auto`); row height is
+  pinned (`listing-head` 34px + border = 36px) so 10 rows fit exactly. The
+  reserved `.listing-more-row` keeps a 38px height whether or not the Load more
+  button is present.
+- **Preview, empty and short results:** normal results always render the
+  LISTINGS card with `.listing-list`; the "Fetching live listings…" row,
+  "No priced listings came back." empty text, or 1–9 rows sit at the top with
+  blank space below. The card's natural height is therefore the default even
+  before prices arrive or when only a few listings exist.
+- **Load more:** extra rows (e.g. 20) stay inside the fixed list scroller; the
+  window height does not change and the Load 10 more button remains below the
+  list.
+- **No arrival resize from other slots:** reserved the 40px item-icon slot
+  (`item-thumb-pending`) and the ~26px "X buyable now" / non-corrupted commerce
+  row (`commerce-row-reserve`) during preview, so item/stats card height matches
+  the final result and prices do not cause a vertical jump. Preview and final
+  fit heights were identical in harness checks.
+- Removed the old fit-time "cap to ten rows" calculation from `fitPriceNow`;
+  the fixed list viewport now owns the height. Manual preview-only cards keep
+  the old auto-height markup; currency/bulk results never had a listings card.
+
+### Verification
+
+- **Renderer harness** (real `price.html` + `price-window.js`; fixture results):
+  - 2 listings: preview fit **952**, loaded fit **952**; card 488.19, fixed list
+    396, rows 2 at top, more row reserved 38, no button, blank below.
+  - 0 listings: preview **952**, final **952**; empty message at top, same card.
+  - 10 listings + Load 10 more: preview **998**, final **998**; 10 rows, button
+    visible, list client/scroll 396.
+  - 20 listings: final **998**; list client 396 / scroll **796** (internal
+    scroll), window unchanged, Load 10 more still present.
+  - No renderer errors in any case.
+- `test/price-ggg-and-updates.test.mjs`: new render test for preview / 2-listing
+  / 10-listing / manual-preview-only markup. `test/price-latency.test.mjs`:
+  fixed-viewport CSS, reserved rows, icon/commerce slots and removal of the old
+  row cap. Targeted tests pass.
+- Full suite: **509 pass / 0 fail**; release-notes checker and overlay input
+  audit (125) pass.
+- **Source smoke:** `SMOKE_OK`, **85 captures**, 0 renderer errors,
+  `SMOKE_PRICE_OPEN` first **201 ms** / reopen **65 ms**; one transient preload
+  `get-state` stderr line.
+- **Installed verification (2026-12-17 20:40 CET):** built and installed
+  `dist\Nyxih-0.110.9-setup.exe` (145,453,180 bytes) over 0.110.8 (exit 0);
+  installed `Nyxih.exe` is 0.110.9 and packaged `views/price.js`, `views.css`,
+  `price-window.js` match source. Installed smoke: `SMOKE_OK`, **stderr empty**,
+  first **255 ms** / reopen **64 ms**. User state restored;
+  `Documents\Nyxih\Regex` byte-identical (2 files); installed 0.110.9 relaunched.
+- **Release:** pending.
+
+### Files changed
+
+- `src/renderer/js/views/price.js` (fixed listings card markup, reserved rows,
+  icon/commerce slots), `src/renderer/styles/views.css`, `src/renderer/js/price-window.js`
+  (old fit cap removed), tests, docs/version.
+
 ## 0.110.8 - 2026-12-17 — make the price preview actually reach the window
 
 ### What the user still saw

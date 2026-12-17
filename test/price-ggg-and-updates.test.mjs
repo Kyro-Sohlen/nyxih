@@ -358,6 +358,94 @@ Item Level: 33
   assert.match(html, /stat-row-desecrated/);
 });
 
+test('normal listings reserve 10 rows + Load more height in preview and short results', () => {
+  const fixtures = JSON.parse(
+    fs.readFileSync(new URL('./fixtures/price-result-basket-trap.json', import.meta.url), 'utf8')
+  );
+  const item = {
+    game: 'poe2',
+    itemClass: 'Traps',
+    rarity: 'rare',
+    name: 'Basket Trap',
+    baseType: 'Basket Trap',
+    typeLine: 'Basket Trap',
+    itemLevel: 20
+  };
+  const trade = {
+    ok: true,
+    game: 'poe2',
+    league: 'Conquerors of Wraeclast',
+    item,
+    filters: [],
+    unmatched: [],
+    listings: [],
+    total: null,
+    canLoadMore: false,
+    previewOnly: false
+  };
+  const ctx = {
+    state: { settings: { hotkeys: { priceCheck: 'Alt+Q' } } },
+    compact: true,
+    openListings: new Set(),
+    tradeStatus: 'idle',
+    fetchingPrices: true
+  };
+
+  // Before prices: the LISTINGS card reserves the full lower area and the
+  // commerce row, with the loading row at the top and a reserved Load more row.
+  const previewHtml = renderPrice({ ...ctx, trade });
+  assert.match(previewHtml, /class="card listings-card"/);
+  assert.match(previewHtml, /class="listing-list"><div class="loading-row">/);
+  assert.match(previewHtml, /Fetching live listings…/);
+  assert.match(previewHtml, /listing-more-row listing-more-reserve/);
+  assert.match(previewHtml, /commerce-row-reserve/);
+  assert.doesNotMatch(previewHtml, /data-action="load-more"/);
+
+  // Two listings with no more pages: same fixed card and reserved button row;
+  // rows sit at the top and empty space remains below.
+  const twoHtml = renderPrice({
+    ...ctx,
+    fetchingPrices: false,
+    trade: {
+      ...trade,
+      total: 2,
+      listings: fixtures.listings.slice(0, 2),
+      canLoadMore: false,
+      cached: true
+    }
+  });
+  assert.match(twoHtml, /class="card listings-card"/);
+  assert.match(twoHtml, /listing-more-row listing-more-reserve/);
+  assert.doesNotMatch(twoHtml, /data-action="load-more"/);
+  assert.match(twoHtml, /2 buyable now · cached/);
+
+  // Ten listings with more pages: the real Load 10 more button fills the
+  // reserved row; card shape/classes stay identical.
+  const tenHtml = renderPrice({
+    ...ctx,
+    fetchingPrices: false,
+    trade: {
+      ...trade,
+      total: 40,
+      listings: fixtures.listings,
+      canLoadMore: true,
+      nextListingCount: 10
+    }
+  });
+  assert.match(tenHtml, /class="card listings-card"/);
+  assert.match(tenHtml, /data-action="load-more">Load 10 more<\/button>/);
+  assert.doesNotMatch(tenHtml, /listing-more-row listing-more-reserve/);
+
+  // Manual preview-only results stay auto-height (out of scope).
+  const manualHtml = renderPrice({
+    ...ctx,
+    fetchingPrices: false,
+    trade: { ...trade, previewOnly: true }
+  });
+  assert.doesNotMatch(manualHtml, /listings-card/);
+  assert.doesNotMatch(manualHtml, /listing-more-reserve/);
+});
+
 test('a cold-resist ring defaults to a checked pseudo total elemental resistance', async () => {
   const cacheDir = process.env.APPDATA ? `${process.env.APPDATA}/Nyxih/cache` : undefined;
   const ring = (base, implicit) => `Item Class: Rings

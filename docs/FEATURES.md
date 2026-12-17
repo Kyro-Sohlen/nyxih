@@ -1,10 +1,20 @@
 # Nyxih — Features
 
-**Status:** current as of 0.110.8 (2026-12-17)
+**Status:** current as of 0.110.9 (2026-12-17)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 0.110.9 highlights (2026-12-17)
+
+- **Fixed lower height for listings:** normal item results reserve 10 collapsed
+  listing rows plus the Load 10 more row (and the icon + buyable-count slots),
+  so the popup opens at its final height before prices arrive. 0–9 listings
+  show their rows at the top with blank space below inside the LISTINGS card;
+  empty results keep the same height; clicking Load 10 more scrolls extra rows
+  inside the fixed list without resizing the window. Manual/bulk/currency and
+  other popups stay auto-height.
 
 ## 0.110.8 highlights (2026-12-17)
 

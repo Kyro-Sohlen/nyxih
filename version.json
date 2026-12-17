@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.110.8",
+  "latestAppVersion": "0.110.9",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-17",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.110.8 — the price preview actually reaches the window now: an IPC handler parameter bug made the item/stats preview never arrive, so the window waited for prices or the loading fallback. Also includes the magic dagger base/implicit/local-crit fix.",
+  "notes": "Nyxih 0.110.9 — Price Check listings keep a fixed default height: room for 10 collapsed listings plus the Load 10 more row from the first stats preview onward. Short results keep blank space below their rows, prices do not resize the window, and extra loaded rows scroll inside the fixed list.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.8-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.8-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.9-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.9-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

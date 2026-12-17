@@ -53,6 +53,25 @@ function commerceHtml(result, ctx = {}) {
   }${dust}</div>`;
 }
 
+/**
+ * Reserve the commerce line's height during the local preview (before the
+ * trade total is known) so the fixed item/stats card does not grow by ~26 px
+ * when "X buyable now" and the non-corrupted toggle arrive with the result.
+ */
+function commerceBlockHtml(result, ctx = {}) {
+  const content = commerceHtml(result, ctx);
+  if (content) return content;
+  if (
+    !result.previewOnly &&
+    result.item &&
+    !result.currency &&
+    !Number.isFinite(result.total)
+  ) {
+    return '<div class="commerce-row commerce-row-reserve" aria-hidden="true"></div>';
+  }
+  return '';
+}
+
 function priceHtml(price) {
   const amount = typeof price.amount === 'number' ? price.amount : Number(price.amount);
   const rounded = Number.isInteger(amount) ? String(amount) : amount.toFixed(2).replace(/0$/, '');
@@ -695,7 +714,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
              </div>`
           : ''
       }
-      ${commerceHtml(result, ctx)}
+      ${commerceBlockHtml(result, ctx)}
       ${result.previewOnly ? '<p class="preview-hint">Preview only — adjust the checked filters and values, then press Search.</p>' : ''}
       ${
         result.uniqueStatsRelaxed && (result.filters || []).some((filter) => filter.corrupted)
@@ -1055,7 +1074,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
              </div>`
           : ''
       }
-      ${commerceHtml(result, ctx)}
+      ${commerceBlockHtml(result, ctx)}
       ${result.previewOnly ? '<p class="preview-hint">Preview only — adjust the checked filters and values, then press Search.</p>' : ''}
       ${
         result.uniqueStatsRelaxed && (result.filters || []).some((filter) => filter.corrupted)
@@ -1230,9 +1249,13 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
          <strong>${esc(grantedLabel)}</strong>
        </div>`
     : '';
+  // Keep the icon slot reserved on the local preview/first paint so the card
+  // does not grow by ~26 px when the fetched item icon arrives.
   const icon = result.icon
     ? `<img class="item-thumb" src="${esc(result.icon)}" alt="" title="${esc(title)}" />`
-    : '';
+    : !result.currency && !result.previewOnly && result.item
+      ? '<span class="item-thumb item-thumb-pending" aria-hidden="true"></span>'
+      : '';
   const summary = result.priceSummary;
   const stackSize = Number(result.stack?.size || item.stackSize);
   const stackTotal =
@@ -1419,13 +1442,29 @@ export function render(ctx) {
   // Show a loading row for prices instead of a misleading "no listings" card.
   const awaitingPrices =
     ctx.fetchingPrices === true && result.listings.length === 0 && !result.previewOnly;
+  const reserveListings = result.previewOnly !== true;
+  // Normal item results always keep room for 10 collapsed listings plus the
+  // Load 10 more row, so the popup opens at its final height before prices
+  // arrive and does not shrink for short result sets. Manual preview-only cards
+  // stay auto-height.
+  const listingInner = awaitingPrices
+    ? '<div class="loading-row"><span class="spinner"></span><span class="muted small">Fetching live listings…</span></div>'
+    : result.previewOnly
+      ? '<div class="empty"><span class="small">Press Search to fetch listings for this built item.</span></div>'
+      : listings || '<div class="empty"><span class="small">No priced listings came back.</span></div>';
+  const listingBody = reserveListings ? `<div class="listing-list">${listingInner}</div>` : listingInner;
+  const moreRow = result.canLoadMore
+    ? `<div class="listing-more-row"><button class="btn listing-more" data-action="load-more">Load ${result.nextListingCount || 10} more</button></div>`
+    : reserveListings
+      ? '<div class="listing-more-row listing-more-reserve" aria-hidden="true"></div>'
+      : '';
 
   // The item and its filters stay pinned (you may be adjusting them while browsing);
   // only the listings scroll.
   return layout(
     Boolean(result.item) && !result.currency ? filters : `${summary}${filters}`,
     `${searchError}
-    <section class="card">
+    <section class="card${reserveListings ? ' listings-card' : ''}">
       <div class="card-head">
         <span class="eyebrow">Listings</span>
         <span class="chip" title="${
@@ -1440,18 +1479,8 @@ export function render(ctx) {
               : `${result.listings.length} shown`
         }${result.listingOrder === 'chaos-value' ? ' · chaos value' : ''}</span>
       </div>
-      ${
-        awaitingPrices
-          ? '<div class="loading-row"><span class="spinner"></span><span class="muted small">Fetching live listings…</span></div>'
-          : result.previewOnly
-            ? '<div class="empty"><span class="small">Press Search to fetch listings for this built item.</span></div>'
-            : `<div class="listing-list">${listings || `<div class="empty"><span class="small">No priced listings came back.</span></div>`}</div>`
-      }
-      ${
-        result.canLoadMore
-          ? `<div class="listing-more-row"><button class="btn listing-more" data-action="load-more">Load ${result.nextListingCount || 10} more</button></div>`
-          : ''
-      }
+      ${listingBody}
+      ${moreRow}
     </section>`
   );
 }

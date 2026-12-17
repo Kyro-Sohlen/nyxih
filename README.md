@@ -66,6 +66,18 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 0.110.9
+
+- **Price listings keep their default height (0.110.9).** Normal item results
+  now reserve the full lower area — **10 collapsed listing rows + the Load 10
+  more row** — from the first stats preview onward. The window opens at that
+  height, short/empty results keep blank space inside the LISTINGS card below
+  their rows, and prices arriving no longer shrink or grow it (the item icon
+  slot and the "X buyable now" commerce row are reserved too). Clicking **Load
+  10 more** keeps the same window height: bonus rows scroll inside the fixed
+  list while the button stays below it. Manual builder, bulk/currency cards,
+  Compare and other popups keep auto-height.
+
 ## Status: 0.110.8
 
 - **The item/stats preview now actually reaches the window (0.110.8).** The
