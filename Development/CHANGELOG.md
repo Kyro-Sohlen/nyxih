@@ -106,7 +106,16 @@
   servicesLinkOk, communityLinksOk, themeWiringOk all true; 0 renderer errors,
   0 hotkey failures. Installed app launched normally (6 processes); user
   settings/rate-limit state restored and real Regex untouched.
-- Release record added after the tagged build passes.
+- **Release record:** tag `v0.108.7` → commit `971220c4` (main); release
+  [v0.108.7](https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.108.7)
+  published 2026-12-17 09:21 UTC with `Nyxih-0.108.7-setup.exe`
+  (145,441,637 bytes), `Nyxih-0.108.7-portable.exe` (129,808,854 bytes, MZ),
+  `Nyxih-0.108.7-setup.exe.blockmap` and `latest.yml`; downloaded setup SHA-512
+  matches `latest.yml`; portable is a valid MZ; release body set to the 0.108.7
+  player notes; all release media/download URLs return 200. CI workflow run
+  [50018735092](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50018735092)
+  passed in 4m52s (install, validate, audit, portable+NSIS build, metadata,
+  attach). Local installed build app code and DB match the tagged tree.
 
 ## 0.108.6 - 2026-12-17 — PoE2 1.0.0c refresh: Sanguar currency renames
 
