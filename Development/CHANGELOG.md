@@ -1,5 +1,96 @@
 # Changelog
 
+## 0.108.6 - 2026-12-17 — PoE2 1.0.0c refresh: Sanguar currency renames
+
+### What changed in the game
+
+[Path of Exile 2 1.0.0c](https://pathofexile2.com/community/patch-notes/new)
+(2026-12-17) renamed the Conquerors of Wraeclast Reforging currencies to
+distinguish Acts 2/3 behaviour:
+
+| Old name | New name | Internal ID (unchanged) |
+| --- | --- | --- |
+| Crimson Copper | **Sanguar Resin** | `crimson-copper` |
+| Crimson Leather | **Sanguar Thread** | `crimson-leather` |
+| Crimson Silver | **Sanguar Oil** | `crimson-silver` |
+
+**Crimson Iron is not renamed.** GGG trade/static IDs and poe.ninja's current
+IDs/labels still use the `crimson-*` ids and old “Crimson …” names, so display
+names/icons come from GGG static data keyed by the stable ID, and the bulk
+family fallback accepts both old and new names.
+
+### Data refresh (installed 1.0.0c client)
+
+- **Client export:** re-exported the installed client (Steam build **27434897**;
+  appmanifest updated 2026-12-17 01:17 UTC) with ggpk-explorer 1.17.7 into
+  `.tools/poe2-data-27434897`, backed up 1.0.0b first. `data/poe2/game` is now
+  **1.0.0c**: 5,921 base rows, **18,698** mods (+1), **30,151** stats (+2),
+  517 unique identities (509 names), 124 classes; skill-gem data updated.
+  `meta.json` records build, appmanifest/export times, tool/schema hashes and
+  file SHA-256s.
+- **Trade cache:** fetched 2026-12-17 02:46 UTC into
+  `.tools/refresh/trade-cache-20261217` — items **4,378** (+1; Currency now
+  Sanguar Resin/Thread/Oil) and stats **9,447** / **9,367** ids (+18).
+- **DB rebuild:** `dataEra: 1.0`, `gameDataVersion: 1.0.0c`, build `27434897`,
+  **5,062** bases, **12,988** mods, **2,476** gems, **830** unique rows / **528**
+  names, **4,120** unique mod rows, **38,278** trade mappings, **9,447**
+  trade-stat rows, **67/67** expected uniques (56 with mods), 0 inverted ranges.
+  DB SHA-256 `d7131f56e440a6c0935f2ce77efdaa67855926dc81f5dec0b5afc9e269c69dd5`.
+  `audit-poe2-matrix` failures `[]`; `compare-poe2-game-data` 0 missing;
+  `audit-poe2-mod-headers`/unique catalog clean; expected gaps unchanged.
+  DB bases/`poe2_game_ids`/trade items now carry Sanguar names; old names are
+  no longer recognized. New audit doc:
+  [docs/POE2-DATA-AUDIT-2026-12-17.md](docs/POE2-DATA-AUDIT-2026-12-17.md).
+- **Not in this pass:** 1.0.0c also lists 10 new endgame maps and Runeforging
+  outcomes; the seven item/mod/stat/gem modules do not carry world-area/map
+  layouts, and the area index was not rebuilt. Currency/item data is current;
+  update `world_areas`/area index separately if new-map recognition is needed.
+
+### App behavior
+
+- `src/main/trade/ninja.js`: PoE2 family fallback matches
+  `sanguar (resin|thread|oil)` (plus the old `crimson` names); family IDs and
+  index unchanged.
+- `src/main/trade/items-data.js`: `STATIC_CACHE_VERSION = 2` invalidates a
+  cached `trade-static-poe2.json` from before the rename, so the app refetches
+  new `ids`/`names`/icons immediately instead of waiting up to 24 h. Real cache
+  refreshed; `ids["sanguar resin"] = "crimson-copper"` and names map to Sanguar.
+- Bulk cards, sibling rows, hover titles and item details show Sanguar names;
+  Crimson Iron stays “Crimson Iron”. Family totals/sibling selection unchanged.
+- Wiki item details now use the new PoE 2 Wiki pages (Sanguar Resin/Thread/Oil;
+  mechanics “Acts 1-3”); fixture and tests updated (Resin/Thread/Oil + URLs).
+- Smoke fixtures/captures renamed: `price-result-sanguar-resin.json`,
+  `price-result-sanguar-thread.json`; captures `price-bulk-sanguar-resin`,
+  `price-bulk-sanguar-thread`, `price-bulk-sanguar-resin-info`. Media refreshed
+  and old `price-bulk-crimson-*` images removed.
+- Tests, audit, docs, README/FEATURES/BULK docs, data README and current
+  provenance docs updated; historical 0.104 changelog wording preserved.
+
+### Verification
+
+- Full suite **477/477**; overlay audit **125/125**; `validate:data` 2 files
+  valid (31 pre-existing PoE1 duplicate-zone warnings); PoE2 matrix audit
+  `failures: []`; compare 0 missing; unique/mod-header audits clean.
+- **Live bulk check** with refreshed static cache + live poe.ninja Forgemarks
+  overview (evidence `.smoke/local-preview/01086/bulk-sanguar.json`):
+  - Sanguar Resin → recognized, id `crimson-copper`, source poe.ninja, family
+    17, ≈4.39 exalted; siblings include Sanguar Oil, Sanguar Thread, Crimson
+    Iron.
+  - Sanguar Thread → recognized, id `crimson-leather`, source poe.ninja,
+    family 17, ≈0.97 exalted; same sibling list.
+- Dev startup smoke **`SMOKE_OK`**: `priceBulkPoe2Ok`, `priceInfoOk`,
+  `priceBulkOk`, `priceCorruptedOk`, `rateBudgetOk`, `regexNarrowOk` all true;
+  0 renderer errors, 0 hotkey failures. New screenshots reviewed.
+- **Installed verification:** final local `Nyxih-0.108.6-setup.exe` built
+  (145,419,857 bytes; packaged `src` diff 0 and DB SHA-256 equal to the tree),
+  installed over 0.108.5 with `/S` (exit 0; installed exe 0.108.6.0; installed
+  `src` diff 0 and DB equal). Installed startup smoke **`SMOKE_OK`** —
+  priceBulkPoe2Ok, priceInfoOk, priceBulkOk, priceCorruptedOk, rateBudgetOk,
+  regexNarrowOk, servicesLinkOk, communityLinksOk, themeWiringOk all true;
+  0 renderer errors, 0 hotkey failures. Installed app launched normally (6
+  processes); user settings restored and real Regex untouched.
+- Release record added after the tagged build passes.
+
 ## 0.108.5 - 2026-12-17 — Price Check clarity, smart defaults/Vaal caps, privacy pass
 
 ### Feedback addressed

@@ -14,7 +14,7 @@ covering your browser or other apps.
 
 > Nyxih was called **Sarn** through 0.96.x. Releases up to v0.96.9 remain in the repo history under the old name.
 
-**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [Guide research 2026-12-16](docs/GUIDE-RESEARCH-2026-12-16.md) · [PoE2 data audit 2026-12-16](docs/POE2-DATA-AUDIT-2026-12-16.md) · [PoE2 data refresh](docs/POE2-DATA-REFRESH-2026-12-14.md) · [Area classification](docs/AREA-CLASSIFICATION-AUDIT.md) · [Game detection](docs/GAME-DETECTION.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) · [Services UI](docs/SERVICES-UI.md) · [Services online](docs/SERVICES-ONLINE.md) · [Services architecture & private split](docs/SERVICES-ARCHITECTURE.md) · [Services Client.txt sync](docs/SERVICES-CLIENT-LOG.md) · [Services bosses & Beasts](docs/SERVICES-BEASTS-BOSSES.md) · [Bulk item pricing](docs/BULK-PRICING.md) · [Bulk item details](docs/BULK-ITEM-INFO.md) · [Gem tooltips](docs/GEM-TOOLTIP.md) · [Trade Search game profile](docs/TRADE-SEARCH-GAME-PROFILE.md) · [Corrupted unique rolls](docs/CORRUPTED-UNIQUE-ROLLS.md) · [Endgame item support](docs/ENDGAME-ITEM-SUPPORT.md) · [Enhancement filters](docs/ENHANCEMENT-FILTERS.md) · [Price Check performance](docs/PRICE-CHECK-PERFORMANCE.md) · [Price Check refusals](docs/PRICE-CHECK-REFUSALS.md) · [Lens after alt-tab](docs/LENS-ALT-TAB.md) · [Live Search popup](docs/LIVE-SEARCH-POPUP.md) · [Regex Builder split](docs/REGEX-BUILDER-SPLIT.md) · [Exact +level rolls](docs/level-roll-exactness.md) — the authoritative list of what Nyxih does and does not do.
+**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [Guide research 2026-12-16](docs/GUIDE-RESEARCH-2026-12-16.md) · [PoE2 data audit 2026-12-17](docs/POE2-DATA-AUDIT-2026-12-17.md) · [PoE2 data audit 2026-12-16](docs/POE2-DATA-AUDIT-2026-12-16.md) · [PoE2 data refresh](docs/POE2-DATA-REFRESH-2026-12-14.md) · [Area classification](docs/AREA-CLASSIFICATION-AUDIT.md) · [Game detection](docs/GAME-DETECTION.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) · [Services UI](docs/SERVICES-UI.md) · [Services online](docs/SERVICES-ONLINE.md) · [Services architecture & private split](docs/SERVICES-ARCHITECTURE.md) · [Services Client.txt sync](docs/SERVICES-CLIENT-LOG.md) · [Services bosses & Beasts](docs/SERVICES-BEASTS-BOSSES.md) · [Bulk item pricing](docs/BULK-PRICING.md) · [Bulk item details](docs/BULK-ITEM-INFO.md) · [Gem tooltips](docs/GEM-TOOLTIP.md) · [Trade Search game profile](docs/TRADE-SEARCH-GAME-PROFILE.md) · [Corrupted unique rolls](docs/CORRUPTED-UNIQUE-ROLLS.md) · [Endgame item support](docs/ENDGAME-ITEM-SUPPORT.md) · [Enhancement filters](docs/ENHANCEMENT-FILTERS.md) · [Price Check performance](docs/PRICE-CHECK-PERFORMANCE.md) · [Price Check refusals](docs/PRICE-CHECK-REFUSALS.md) · [Lens after alt-tab](docs/LENS-ALT-TAB.md) · [Live Search popup](docs/LIVE-SEARCH-POPUP.md) · [Regex Builder split](docs/REGEX-BUILDER-SPLIT.md) · [Exact +level rolls](docs/level-roll-exactness.md) — the authoritative list of what Nyxih does and does not do.
 
 ## Install on Windows
 
@@ -63,6 +63,26 @@ Updates** also lets you check and install manually at any time.
   corruption implicits resolve as implicits, PoE2 corruption enhancements as enchants.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
+
+## Status: 0.108.6
+
+- **PoE2 1.0.0c refresh + Sanguar currency renames (0.108.6).** The
+  Conquerors of Wraeclast Reforging currencies are now **Sanguar Resin**
+  (was Crimson Copper), **Sanguar Thread** (was Crimson Leather) and
+  **Sanguar Oil** (was Crimson Silver); Crimson Iron is unchanged. Game data
+  was re-exported from the installed **1.0.0c** client (Steam build 27434897)
+  with the 17 Dec trade cache: 5,921 base rows, 18,698 mods (+1), 30,151 stats
+  (+2), 517 unique identities, 124 classes. The rebuilt DB is 5,062 bases,
+  12,988 modifiers, 2,476 gems, 830 unique rows / 528 names, 38,278 trade
+  mappings, 9,447 trade-stat rows, 67/67 expected uniques. Trade/item/static
+  caches, wiki details, fixtures, smoke, tests and docs all use the new names;
+  the old trade IDs stay `crimson-*` (GGG IDs and poe.ninja's current labels are
+  unchanged) and a stale static cache now refreshes immediately. See
+  [docs/POE2-DATA-AUDIT-2026-12-17.md](docs/POE2-DATA-AUDIT-2026-12-17.md).
+
+Screenshots: [Sanguar Resin bulk card](Documentation/media/price-bulk-sanguar-resin.png) ·
+[Sanguar Thread bulk card](Documentation/media/price-bulk-sanguar-thread.png) ·
+[Sanguar Thread wiki details](Documentation/media/price-bulk-sanguar-resin-info.png).
 
 ## Status: 0.108.5
 
@@ -142,7 +162,8 @@ Screenshots: [budget text under Search](Documentation/media/price-budget-warning
   Sacrificial Heart drop/dagger correction, Venom Crypts values, Ancient Vows,
   Kaom's/Rakiata's Lesson stats, Embrace the Night and Lumerius/Cannon-Fire
   notes. The PoE2 data was rebuilt from the live 1.0.0b client (build 27404403)
-  and the 16 Dec trade cache: 29 `INCOMPLETE` trade placeholders and 177
+  and the 16 Dec trade cache (updated to 1.0.0c / build 27434897 in 0.108.6):
+  29 `INCOMPLETE` trade placeholders and 177
   PoE1 Cluster Jewel modifiers were removed from the PoE2 DB, 38 inverted
   unique ranges were fixed, and the audit now gates those classes of defect.
   Remaining gaps (11 expected uniques without local layouts, unmapped
@@ -367,7 +388,7 @@ Screenshots: [Companion rail + neutral close](Documentation/media/companion-topb
 - **Every bulk family, both games (0.103.9).**
   - The sibling family list now works for **all PoE1 and PoE2 bulk-exchange
     families**, not just astrolabes: **Forgemarks & Bloodmarks** (Crimson
-    Copper, Crimson Leather, …), **SoulCores**, **Runes**, **Essences**,
+  Sanguar Resin, Sanguar Thread, …), **SoulCores**, **Runes**, **Essences**,
     **Omens/Ritual**, **Idols**, **Abyss**, **Expedition**, **Delirium**,
     **Breach**, **Verisium**, **Currency**, **Fragments**, and every PoE1
     family (Omen, Tattoo, Thread, Runegraft, Allflame Ember, …).
@@ -376,12 +397,12 @@ Screenshots: [Companion rail + neutral close](Documentation/media/companion-topb
     15 minutes on PoE1 and 60 minutes on PoE2; later items in the family need no
     network request. First-fetch payloads are 5–58 KB and take roughly 30–100 ms
     on our connection. For PoE2 this replaces raw GGG exchange calls.
-  - Small families show everything (Crimson Copper: all 16 other Forgemarks);
+  - Small families show everything (Sanguar Resin: all 16 other Forgemarks);
     large families show the **16 nearest values** (`Other soul cores · nearest
     16 of 52`, `Other runes · nearest 16 of 146`).
   - PoE2 values display in **Exalted** below 1 divine and **Divine** above it,
-    with volume converted to the same unit: Crimson Copper **2.80 exalted**
-    (+272.3% 7d), Crimson Leather **0.60 exalted**, Soul Core of Tacati
+    with volume converted to the same unit: Sanguar Resin **2.80 exalted**
+    (+272.3% 7d), Sanguar Thread **0.60 exalted**, Soul Core of Tacati
     **40.74 exalted** (+523.4% 7d). PoE1 stays chaos/divine.
   - Still no raw exchange listings/offers for bulk items; GGG is only a
     median/sparse fallback. See [docs/BULK-PRICING.md](docs/BULK-PRICING.md).
@@ -613,10 +634,12 @@ Screenshots: [Companion rail + neutral close](Documentation/media/companion-topb
   research (Matiki in Volcanic Warrens, Act 5 Den of Pleasure branch and all 18
   zones guided, −40% elemental resistances throughout Act 5, Beast in Nexus of
   Nightmare, Doryani as first Waystone source, The Ziggurat Refuge added as the
-  Act 6 epilogue hub — 106 zones total). PoE2 data refreshed to PoB-PoE2 v0.26.0:
-  5,062 base items, 13,165 modifiers, 2,476 gems, 858 unique identities,
-  67/67 expected uniques, with Prospero's Coins, base implicit skills and the
-  1.0 gem changes. See `docs/POE2-DATA-REFRESH-2026-12-14.md`,
+  Act 6 epilogue hub — 106 zones total). PoE2 data refreshed to 1.0.0c
+  (build 27434897) with the 17 Dec trade cache: 5,062 base items, 12,988
+  modifiers, 2,476 gems, 830 unique rows / 528 names, 67/67 expected uniques,
+  with Prospero's Coins, base implicit skills and the 1.0 gem changes. See
+  `docs/POE2-DATA-AUDIT-2026-12-17.md`,
+  `docs/POE2-DATA-REFRESH-2026-12-14.md`,
   `docs/POE2-ACT4-5-RESEARCH.md` and `docs/POE2-PATCH-2026-12-14.md`.
 - **Path of Exile 2 1.0 support:** the item/modifier/unique pool and pricing
   rules remain separate from PoE1; see `docs/POE2-DATA-AUDIT.md`,

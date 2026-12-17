@@ -33,6 +33,16 @@ not treated as evidence for the baseline failures.
 > §4.5 table and the "source limitations" bullets above describe the 0.98.5
 > baseline/history, not the current build.
 
+> **2026-12-17 addendum (current).** Client export is now **1.0.0c**
+> (build 27434897) with the **2026-12-17 02:46 UTC** trade cache (4,378 items,
+> 9,447 stat entries). Sanguar Resin/Thread/Oil replace the three Crimson
+> Reforging currency names; internal trade IDs stay `crimson-*` and poe.ninja
+> still uses those IDs/old labels, so bulk cards resolve names/icons from GGG
+> static data and the family fallback accepts Sanguar. Counts: **5,062** bases,
+> **12,988** modifiers, **2,476** gems, **830** unique rows, **38,278** trade
+> mappings, **67/67** expected. See
+> [POE2-DATA-AUDIT-2026-12-17.md](POE2-DATA-AUDIT-2026-12-17.md).
+
 ---
 
 ## Executive summary

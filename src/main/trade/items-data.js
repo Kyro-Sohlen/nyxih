@@ -20,6 +20,10 @@ const STATIC_URL = 'https://www.pathofexile.com/api/trade/data/static';
 const MAX_AGE_MS = 24 * 60 * 60 * 1000;
 const FILE = 'trade-items-poe1.json';
 const STATIC_FILE = 'trade-static-poe1.json';
+// Bump when GGG renames currency/static entries (0.108.6: 1.0.0c Sanguar
+// currencies) so an older cached static file refreshes immediately instead of
+// waiting out its 24h TTL.
+const STATIC_CACHE_VERSION = 2;
 
 const memories = { poe1: null, poe2: null };
 const currencyMemories = { poe1: null, poe2: null };
@@ -174,7 +178,16 @@ async function loadStaticData({ cacheDir, force = false, game = 'poe1' } = {}) {
       const cached = JSON.parse(
         fs.readFileSync(path.join(cacheDir, cacheName(STATIC_FILE, game)), 'utf8')
       );
-      if (cached && cached.icons && cached.images && cached.ids && cached.meta && cached.names && Date.now() - cached.at < MAX_AGE_MS) {
+      if (
+        cached &&
+        cached.cacheVersion === STATIC_CACHE_VERSION &&
+        cached.icons &&
+        cached.images &&
+        cached.ids &&
+        cached.meta &&
+        cached.names &&
+        Date.now() - cached.at < MAX_AGE_MS
+      ) {
         currencyMemories[game] = {
           fetchedAt: cached.at,
           icons: cached.icons,
@@ -220,7 +233,7 @@ async function loadStaticData({ cacheDir, force = false, game = 'poe1' } = {}) {
       fs.mkdirSync(cacheDir, { recursive: true });
       fs.writeFileSync(
         path.join(cacheDir, cacheName(STATIC_FILE, game)),
-        JSON.stringify({ at: Date.now(), icons, images, ids, names, meta }),
+        JSON.stringify({ cacheVersion: STATIC_CACHE_VERSION, at: Date.now(), icons, images, ids, names, meta }),
         'utf8'
       );
     } catch {

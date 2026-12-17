@@ -2,7 +2,7 @@
   "game": "poe2",
   "source": "data/poe2/game",
   "counts": {
-    "itemMods": 11046
+    "itemMods": 11047
   },
   "generationTypes": [
     "azmeri_empowered_monster",

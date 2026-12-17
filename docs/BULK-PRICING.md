@@ -1,5 +1,14 @@
 # Bulk item pricing (PoE1): poe.ninja values, trend, and no website listings
 
+> **1.0.0c update (0.108.6):** the Conquerors of Wraeclast Reforging currencies
+> are **Sanguar Resin** (was Crimson Copper), **Sanguar Thread** (was Crimson
+> Leather) and **Sanguar Oil** (was Crimson Silver). GGG's trade/static IDs and
+> poe.ninja's current IDs/labels remain `crimson-copper/leather/silver` and
+> “Crimson …”; Nyxih resolves display names/icons from GGG static data and the
+> PoE2 family fallback accepts `sanguar (resin|thread|oil)`, so cards and
+> siblings show the new names. `Crimson Iron` is unchanged. See
+> [POE2-DATA-AUDIT-2026-12-17.md](POE2-DATA-AUDIT-2026-12-17.md).
+
 ## The report
 
 For **Runic Astrolabe** (Path of Exile 1, `Currency Item`), Nyxih's price check
@@ -127,10 +136,10 @@ poe.ninja quotes PoE2 in **divine** (`primary: divine`, with `exalted` and
 `chaos` cross-rates in `core.rates`). Nyxih now displays:
 
 - **Exalted** for values below 1 divine (the way PoE2 items are normally quoted):
-  Crimson Copper `2.80 exalted`, Crimson Leather `0.60 exalted`, Soul Core of
+  Sanguar Resin `2.80 exalted`, Sanguar Thread `0.60 exalted`, Soul Core of
   Tacati `40.74 exalted`.
 - **Divine** from 1 divine up: e.g. Omen of Chance `7.5 divine`.
-- Volume follows the chosen unit: Crimson Copper shows `5,125 exalted
+- Volume follows the chosen unit: Sanguar Resin shows `5,125 exalted
   traded/hour`, Soul Core of Tacati `52,219 exalted traded/hour`; at ≥1 divine it
   shows divine/hour.
 - Siblings use the same adaptive unit per row (high-value Forgemarks show divine,
@@ -138,8 +147,8 @@ poe.ninja quotes PoE2 in **divine** (`primary: divine`, with `exalted` and
 
 ### How many siblings are shown
 
-- Families with up to 17 items show **all** the others: a Crimson Copper or
-  Crimson Leather check lists all 16 other Forgemarks under **Other forgemarks**.
+- Families with up to 17 items show **all** the others: a Sanguar Resin or
+  Sanguar Thread check lists all 16 other Forgemarks under **Other forgemarks**.
 - Larger families show the **16 nearest values** around the checked item, so a
   Soul Core or Rune check compares similar options instead of only the top 16.
   The header says so: **OTHER SOUL CORES · NEAREST 16 OF 52**,
@@ -184,12 +193,12 @@ poe.ninja quotes PoE2 in **divine** (`primary: divine`, with `exalted` and
 - `src/renderer/js/views/price.js` — `currencyValueFor` (adaptive chaos/divine or
   exalted/divine), `formatCurrencyValue`, `currencyVolumeFor`, nearest-family
   header, adaptive sibling prices; `price-window.js` toast uses the same helper.
-- `test/fixtures/price-result-crimson-copper.json`,
-  `price-result-crimson-leather.json`, `price-result-soul-core-of-tacati.json` —
+- `test/fixtures/price-result-sanguar-resin.json`,
+  `price-result-sanguar-thread.json`, `price-result-soul-core-of-tacati.json` —
   captured PoE2 family responses for the smoke.
 - `src/main/main.js` — `priceBulkPoe2Ok` smoke checks for both Forgemark items
-  and Soul Core of Tacati, plus captures `price-bulk-crimson-copper`,
-  `price-bulk-crimson-leather`, `price-bulk-soul-core`.
+  and Soul Core of Tacati, plus captures `price-bulk-sanguar-resin`,
+  `price-bulk-sanguar-thread`, `price-bulk-soul-core`.
 
 ## Verified
 
@@ -202,18 +211,20 @@ poe.ninja quotes PoE2 in **divine** (`primary: divine`, with `exalted` and
   sibling astrolabes, `Value ≈`, zero listing cards, no Exchange listings, no
   Live offers, and no "0 buyable now" toast. Screenshot:
   `Documentation/media/price-bulk-runic.png`.
-- PoE2 family checks (controlled, `Conquerors of Wraeclast`, 2026-12-15):
-  - Crimson Copper → Forgemarks, `2.80 exalted` (+272.3% 7d, 5,125 exalted/hr),
-    family 17, all 16 siblings shown (Crimson Leather last at 0.60 ex).
-  - Crimson Leather → Forgemarks, `0.60 exalted` (+44.13% 7d, 777 exalted/hr).
+- PoE2 family checks (controlled, `Conquerors of Wraeclast`, 2026-12-15 fixture
+  values; live 2026-12-17 values were ≈4.39 exalted for Resin and ≈0.97 for
+  Thread, same family/16 siblings):
+  - Sanguar Resin → Forgemarks, `2.80 exalted` (+272.3% 7d, 5,125 exalted/hr),
+    family 17, all 16 siblings shown (Sanguar Thread last at 0.60 ex).
+  - Sanguar Thread → Forgemarks, `0.60 exalted` (+44.13% 7d, 777 exalted/hr).
   - Soul Core of Tacati → SoulCores, `40.74 exalted` (+523.4% 7d, 52,219
     exalted/hr), family 52, nearest 16 of 52.
   - No GGG exchange request was needed for any of these.
 - Startup smoke asserts the same cards (Exalted coin, source, volume, change,
   green sparkline, family header/sibling count, `Value ≈`, zero listing cards or
   offers, no "buyable now" toast) and captures:
-  `Documentation/media/price-bulk-crimson-copper.png`,
-  `Documentation/media/price-bulk-crimson-leather.png`,
+  `Documentation/media/price-bulk-sanguar-resin.png`,
+  `Documentation/media/price-bulk-sanguar-thread.png`,
   `Documentation/media/price-bulk-soul-core.png`.
 - Test/audit counts are recorded in the release entry
   (`Development/CHANGELOG.md`).

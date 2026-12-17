@@ -6,7 +6,10 @@ Final architecture rules for Nyxih's Path of Exile 1 and Path of Exile 2 data.
 
 - **GGG game data is the source of truth** for base items, classes, requirements,
   implicits, ordinary modifiers, stats, gems and trade stat IDs. The PoE2 matrix uses
-  the **1.0.0b** client export (Steam build 27404403).
+  the **1.0.0c** client export (Steam build 27434897, 2026-12-17). The 1.0.0c
+  refresh renamed the Conquerors of Wraeclast Reforging currencies to Sanguar
+  Resin/Thread/Oil (internal IDs unchanged); see
+  [POE2-DATA-AUDIT-2026-12-17.md](POE2-DATA-AUDIT-2026-12-17.md).
 - Unique **identity** comes from the GGG client plus the trade item index base mapping.
   Unique **modifier definitions and ranges** are present in the client, but the client
   has no unique → modifier layout relation. Layouts therefore have explicit provenance:
@@ -72,11 +75,13 @@ leagues), not a separate design.
 ## Current migration status
 
 - PoE2: bases, classes, gems, ordinary modifiers, stats and trade IDs come from GGG game
-  data (1.0.0b); PoB v0.26.0 supplies modifier trade hashes and legacy unique layouts, and
+  data (1.0.0c); PoB v0.26.0 supplies modifier trade hashes and legacy unique layouts, and
   `data/poe2/unique-definitions-1.0.json` supplies 56 generated 1.0 layouts. Unique
   identity comes from the GGG client + trade item index; 6 untraded 1.0 names are
   intentionally absent (see `expected/1.0-untraded.json`). 12,988 modifiers, 5,062 bases,
-  2,476 gems, 830 unique rows / 528 names; 67/67 expected uniques, 56 with local mods.
+  2,476 gems, 830 unique rows / 528 names, 38,278 trade mappings; 67/67 expected
+  uniques, 56 with local mods. Trade cache refreshed 2026-12-17 02:46 UTC
+  (4,378 items, 9,447 stat entries / 9,367 ids).
   **PoE2 1.0 has no Cluster Jewels**; PoB's carried-over `ClusterJewels.json` is not
   ingested. `audit-poe2-matrix.mjs` gates placeholders, foreign origins, range inversion,
   trade-stat references, game-data hashes/version and layout coverage.
@@ -96,10 +101,10 @@ npm run data:poe1
 npm run compare:poe1-game
 
 # PoE2 (direct client export; see data/poe2/README.md for pinned trade caches)
-.\scripts\export-poe2-game-data.ps1 -Out .tools\poe2-data-<build> -GameVersion 1.0.0b `
+.\scripts\export-poe2-game-data.ps1 -Out .tools\poe2-data-<build> -GameVersion 1.0.0c `
   -Tool .tools\refresh\ggpk-explorer-1.17.7.exe
 $env:POE2_GAME_DATA_DIR = "data\poe2\game"        # or the exported folder
-$env:POE2_TRADE_CACHE_DIR = ".tools\refresh\trade-cache-YYYYMMDD"  # optional pin
+$env:POE2_TRADE_CACHE_DIR = ".tools\refresh\trade-cache-20261217"  # optional pin
 node scripts\build-poe2-matrix-db.mjs
 node scripts\audit-poe2-matrix.mjs
 node scripts\compare-poe2-game-data.mjs

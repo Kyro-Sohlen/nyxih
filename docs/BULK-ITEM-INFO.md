@@ -1,5 +1,10 @@
 # Bulk item details: hover summary + click-to-expand wiki info
 
+> **1.0.0c update (0.108.6):** the PoE 2 Wiki moved the Reforging currency
+> pages to **Sanguar Resin**, **Sanguar Thread** and **Sanguar Oil** and now
+> says they are available in “Acts 1-3”. Smoke/audit fixtures use the new
+> pages and names; old Crimson Copper/Leather/Silver pages are gone.
+
 The bulk price card already lists the other items in the same family. Each of
 those rows — and the checked item itself — can now tell you what the item is,
 how it is used, and where it is known to drop.
@@ -30,7 +35,7 @@ linked.
   "Item details" toggle) shows a native tooltip with the effect/description and
   the known drop source.
 - **Click a family row:** it expands like a price-check listing row, showing:
-  - **What it is** — the wiki's short classification (e.g. "Crimson Copper is a
+  - **What it is** — the wiki's short classification (e.g. "Sanguar Resin is a
     currency item that replaces a suffix modifier with an Upgrading
     Forgemark.")
   - **Effect** — the in-game description (e.g. "Apply an Upgrading Forgemark to
@@ -53,7 +58,7 @@ Examples from the current pages:
 
 - **Runic Astrolabe:** adds an Empowered Shaped Region with an Expedition
   Encounter; drops from Atlas bosses after socketing an Originator Voidstone.
-- **Crimson Copper / Crimson Leather:** Upgrading Forgemarks for weapons/quivers
+- **Sanguar Resin / Sanguar Thread:** Upgrading Forgemarks for weapons/quivers
   or armour/belts; obtained from Conquerors of Wraeclast encounters; drop level
   9; mechanics notes they only appear in Acts 1–2 and cannot be used above item
   level 35.
@@ -99,13 +104,15 @@ Examples from the current pages:
   soul core and missing page, API redirect/normalisation resolution, and
   source/UI/IPC contracts.
 - `test/fixtures/item-info.json` — short captures of the wiki info used by the
-  startup smoke (Runic/Timeless Astrolabe, Crimson Copper/Leather, Soul Core of
+  startup smoke (Runic/Timeless Astrolabe, Sanguar Resin/Thread, Soul Core of
   Tacati/Puhuarte).
 - `src/main/main.js` — `priceInfoOk` smoke block: opens the main Runic details,
-  a Crimson Leather family row and the main Soul Core details; asserts effect,
+  a Sanguar Thread family row and the main Soul Core details; asserts effect,
   drop text, wiki source and hover title; captures
-  `price-bulk-runic-info`, `price-bulk-crimson-copper-info`,
+  `price-bulk-runic-info`, `price-bulk-sanguar-resin-info`,
   `price-bulk-soul-core-info`.
+
+Screenshot: [Sanguar Thread details expanded](../Documentation/media/price-bulk-sanguar-resin-info.png).
 
 ## Limits
 

@@ -25,16 +25,20 @@ Schema: `src/main/data/matrix/schema.sql` (shared shape, separate files and
 game-scoped rows). See [game-data.md](game-data.md) for the authority and
 separation rules.
 
-### PoE 2 build (current: 1.0.0b / PoB-PoE2 v0.26.0)
+### PoE 2 build (current: 1.0.0c / PoB-PoE2 v0.26.0)
 
 The PoE 2 matrix has its own inputs and builder and does not use the PoE 1
 pipeline below: `scripts/build-poe2-matrix-db.mjs` reads `data/poe2/game` (client
 export), `data/poe2/pob` (PoB-PoE2 v0.26.0 snapshot + generated 1.0 unique
 definitions) and the pinned trade cache. Current build: **5,062** bases,
 **12,988** modifiers, **2,476** gems, **830** unique rows / **528** names,
-**67/67** expected 1.0 uniques (56 with local mods). Audit gates and provenance
-are described in [POE2-DATA-AUDIT-2026-12-16.md](POE2-DATA-AUDIT-2026-12-16.md)
-and `data/poe2/README.md`. PoE 2 has **no Cluster Jewels**: the `cluster_rules`
+**38,278** trade mappings, **9,447** trade-stat rows, **67/67** expected 1.0
+uniques (56 with local mods). Game data is the installed **1.0.0c** export
+(Steam build 27434897) with the 2026-12-17 02:46 UTC trade cache; audit gates
+and provenance are described in
+[POE2-DATA-AUDIT-2026-12-17.md](POE2-DATA-AUDIT-2026-12-17.md),
+[POE2-DATA-AUDIT-2026-12-16.md](POE2-DATA-AUDIT-2026-12-16.md) and
+`data/poe2/README.md`. PoE 2 has **no Cluster Jewels**: the `cluster_rules`
 table and `ClusterJewels:*` modifiers belong to PoE 1 only, and PoB's
 carried-over `ClusterJewels.json` is not ingested into the PoE 2 DB.
 
@@ -229,7 +233,7 @@ throwaway stat filter.
   Quarterstaff`) for legacy unique definitions.
 - The source contains one malformed unique entry (`Item Class: Jewels`); it is
   skipped during ingestion.
-- PoE 2 ordinary modifiers, bases, classes, stats and gems come from the 1.0.0b
+- PoE 2 ordinary modifiers, bases, classes, stats and gems come from the 1.0.0c
   client export; PoB v0.26.0 supplies trade hashes and legacy unique layouts; the
   tracked `unique-definitions-1.0.json` supplies 56 generated 1.0 layouts. 11
   expected + 29 other unique names still lack local layouts; 6 untraded 1.0

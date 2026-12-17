@@ -15,6 +15,18 @@
 > about pre-1.0/PoB-only sources and the 11 layout gaps remain partly historical; the
 > 11 missing layouts and 6 untraded identities are still open.
 
+> **2026-12-17 audit addendum (current).** The installed client updated to
+> **1.0.0c** (Steam build 27434897). The export and trade cache were refreshed
+> and the DB rebuilt: 1.0.0c renames the Conquerors Reforging currencies to
+> **Sanguar Resin / Sanguar Thread / Sanguar Oil** (internal IDs unchanged),
+> adds 1 mod and 2 stats, and updates skill-gem data. Current counts:
+> **5,062** bases, **12,988** modifiers, **2,476** gems, **830** unique rows /
+> **528** names, **38,278** trade mappings, **9,447** trade-stat rows, **67/67**
+> expected uniques, **56** with local mods, **0** inverted unique ranges. DB
+> SHA-256 `d7131f56e440a6c0935f2ce77efdaa67855926dc81f5dec0b5afc9e269c69dd5`.
+> See [POE2-DATA-AUDIT-2026-12-17.md](POE2-DATA-AUDIT-2026-12-17.md). The
+> 2026-12-16 addendum above is history.
+
 > **0.99.0 refresh addendum (2026-12-14).** The current DB was refreshed to
 > PoB-PoE2 v0.26.0 after this audit: **5,062 base items, 13,165 modifiers,
 > 2,476 gems, 858 unique identities, 67/67 expected uniques, 56 with local mods**;

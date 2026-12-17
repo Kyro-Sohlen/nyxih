@@ -113,7 +113,7 @@ function poe2TypesFor(name, itemClass = '') {
   if (/\bidol\b/i.test(text) || /idols?/i.test(klass)) return ['Idols', 'Currency'];
   if (/jawbone|collarbone|cranium|\brib\b|gaze/i.test(text)) return ['Abyss', 'Currency'];
   if (
-    /forgemark|bloodmark|bloodvial|crimson (?:iron|copper|leather|silver)|auric gold|eternal gold|vermilion gold|sanguine iron|sovereign iron|bloodstone|hide$/i.test(
+    /forgemark|bloodmark|bloodvial|crimson (?:iron|copper|leather|silver)|sanguar (?:resin|thread|oil)|auric gold|eternal gold|vermilion gold|sanguine iron|sovereign iron|bloodstone|hide$/i.test(
       text
     )
   ) {

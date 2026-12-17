@@ -5919,18 +5919,18 @@ let manualClickWorks = false;
     closePrice();
     await wait(250);
 
-    // PoE2 bulk family cards: Forgemark (Crimson Copper / Crimson Leather) and
+    // PoE2 bulk family cards: Forgemark (Sanguar Resin / Sanguar Thread) and
     // Soul Core of Tacati. Each family comes from one poe.ninja overview; the
     // small Forgemark family shows all 16 siblings, SoulCores shows the 16
     // nearest out of 52. Values below 1 divine display in Exalted.
     const poe2BulkCases = [
       {
-        label: 'Crimson Copper',
-        capture: 'price-bulk-crimson-copper',
+        label: 'Sanguar Resin',
+        capture: 'price-bulk-sanguar-resin',
         text: [
           'Item Class: Stackable Currency',
           'Rarity: Currency',
-          'Crimson Copper',
+          'Sanguar Resin',
           '--------',
           'Stack Size: 3/20',
           'Maximum Item Level: 35',
@@ -5939,21 +5939,21 @@ let manualClickWorks = false;
           '--------',
           'Right click this item then left click a weapon or quiver to apply it.',
           'Shift click to unstack.',
-          'SMOKE_FIXTURE=price-result-crimson-copper.json'
+          'SMOKE_FIXTURE=price-result-sanguar-resin.json'
         ].join('\n'),
         value: '2.80',
         volume: '5,125 exalted traded/hour',
         change: '+272.3% 7d',
         header: 'Other forgemarks',
-        sibling: 'Crimson Leather'
+        sibling: 'Sanguar Thread'
       },
       {
-        label: 'Crimson Leather',
-        capture: 'price-bulk-crimson-leather',
+        label: 'Sanguar Thread',
+        capture: 'price-bulk-sanguar-thread',
         text: [
           'Item Class: Stackable Currency',
           'Rarity: Currency',
-          'Crimson Leather',
+          'Sanguar Thread',
           '--------',
           'Stack Size: 5/20',
           'Maximum Item Level: 35',
@@ -5962,13 +5962,13 @@ let manualClickWorks = false;
           '--------',
           'Right click this item then left click an armour or belt to apply it.',
           'Shift click to unstack.',
-          'SMOKE_FIXTURE=price-result-crimson-leather.json'
+          'SMOKE_FIXTURE=price-result-sanguar-thread.json'
         ].join('\n'),
         value: '0.60',
         volume: '777 exalted traded/hour',
         change: '+44.13% 7d',
         header: 'Other forgemarks',
-        sibling: 'Crimson Copper'
+        sibling: 'Sanguar Resin'
       },
       {
         label: 'Soul Core of Tacati',
@@ -6074,14 +6074,14 @@ let manualClickWorks = false;
         wikiUrl: 'https://www.poewiki.net/wiki/Runic_Astrolabe'
       },
       {
-        label: 'Crimson Copper',
-        capture: 'price-bulk-crimson-copper-info',
+        label: 'Sanguar Resin',
+        capture: 'price-bulk-sanguar-resin-info',
         open: 'sibling',
-        sibling: 'Crimson Leather',
+        sibling: 'Sanguar Thread',
         text: [
           'Item Class: Stackable Currency',
           'Rarity: Currency',
-          'Crimson Copper',
+          'Sanguar Resin',
           '--------',
           'Stack Size: 3/20',
           'Maximum Item Level: 35',
@@ -6090,11 +6090,11 @@ let manualClickWorks = false;
           '--------',
           'Right click this item then left click a weapon or quiver to apply it.',
           'Shift click to unstack.',
-          'SMOKE_FIXTURE=price-result-crimson-copper.json'
+          'SMOKE_FIXTURE=price-result-sanguar-resin.json'
         ].join('\n'),
         expects: ['Upgrading Forgemark', 'Reforging Bench', 'Conquerors of Wraeclast', 'PoE 2 Wiki'],
         titleNeedle: 'Upgrading Forgemark',
-        wikiUrl: 'https://www.poe2wiki.net/wiki/Crimson_Leather'
+        wikiUrl: 'https://www.poe2wiki.net/wiki/Sanguar_Thread'
       },
       {
         label: 'Soul Core of Tacati',

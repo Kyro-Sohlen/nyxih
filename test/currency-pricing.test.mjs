@@ -63,15 +63,15 @@ test('PoE2 bulk families resolve from the family index and fallback patterns', (
   assert.equal(familyForId('poe2', 'omen-of-chance'), 'Ritual');
   assert.equal(familyForId('poe1', 'runic-astrolabe'), 'Astrolabe');
 
-  assert.equal(typesFor('Crimson Copper', 'Stackable Currency', 'poe2', 'crimson-copper')[0], 'Forgemarks');
-  assert.equal(typesFor('Crimson Leather', 'Stackable Currency', 'poe2', 'crimson-leather')[0], 'Forgemarks');
+  assert.equal(typesFor('Sanguar Resin', 'Stackable Currency', 'poe2', 'crimson-copper')[0], 'Forgemarks');
+  assert.equal(typesFor('Sanguar Thread', 'Stackable Currency', 'poe2', 'crimson-leather')[0], 'Forgemarks');
   assert.equal(typesFor('Soul Core of Tacati', 'Stackable Currency', 'poe2', 'soul-core-of-tacati')[0], 'SoulCores');
   assert.equal(typesFor('Iron Rune', 'Stackable Currency', 'poe2', 'iron-rune')[0], 'Runes');
   assert.equal(typesFor('Omen of Chance', 'Stackable Currency', 'poe2', 'omen-of-chance')[0], 'Ritual');
   assert.equal(typesFor('Runic Astrolabe', 'Currency Item', 'poe1', 'runic-astrolabe')[0], 'Astrolabe');
 
   // New/renamed items without an index entry still map by name.
-  assert.equal(typesFor('Crimson Copper', 'Stackable Currency', 'poe2')[0], 'Forgemarks');
+  assert.equal(typesFor('Sanguar Resin', 'Stackable Currency', 'poe2')[0], 'Forgemarks');
   assert.equal(typesFor('Soul Core of Tacati', 'Stackable Currency', 'poe2')[0], 'SoulCores');
   assert.equal(typesFor('Iron Rune', 'Stackable Currency', 'poe2')[0], 'Runes');
   assert.equal(typesFor('Omen of Chance', 'Stackable Currency', 'poe2')[0], 'Ritual');
@@ -200,8 +200,8 @@ test('bulk price checks use poe.ninja and never render raw exchange listings or 
   // PoE2 family cards: one poe.ninja overview gives the value, trend and the
   // whole family; small Forgemark family lists all 16 siblings and large
   // SoulCores lists the 16 nearest out of 52. Values under 1 divine are exalted.
-  const copper = JSON.parse(read('test/fixtures/price-result-crimson-copper.json'));
-  const leather = JSON.parse(read('test/fixtures/price-result-crimson-leather.json'));
+  const copper = JSON.parse(read('test/fixtures/price-result-sanguar-resin.json'));
+  const leather = JSON.parse(read('test/fixtures/price-result-sanguar-thread.json'));
   const soulCore = JSON.parse(read('test/fixtures/price-result-soul-core-of-tacati.json'));
   assert.equal(copper.currency.source, 'poe.ninja');
   assert.equal(copper.currency.primary, 'divine');
@@ -212,7 +212,7 @@ test('bulk price checks use poe.ninja and never render raw exchange listings or 
   assert.equal(copper.currency.divine, 0.0142);
   assert.equal(copper.listings.length, 0);
   assert.equal(copper.currency.offers, undefined);
-  assert.ok(copper.currency.siblings.some((entry) => entry.name === 'Crimson Leather'));
+  assert.ok(copper.currency.siblings.some((entry) => entry.name === 'Sanguar Thread'));
   assert.equal(leather.currency.category, 'Forgemarks');
   assert.equal(leather.currency.familyTotal, 17);
   assert.equal(leather.currency.siblings.length, 16);

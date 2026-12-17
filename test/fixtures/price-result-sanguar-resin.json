@@ -1,12 +1,12 @@
 {
   "ok": true,
   "item": {
-    "raw": "Item Class: Stackable Currency\nRarity: Currency\nCrimson Leather\n--------\nStack Size: 5/20\nMaximum Item Level: 35\n--------\nApply an Upgrading Forgemark to a modifier of your choice on an Armour or Belt, allowing you to upgrade the tier of the modifier at the Reforging Bench\n--------\nRight click this item then left click an armour or belt to apply it.\nShift click to unstack.",
+    "raw": "Item Class: Stackable Currency\nRarity: Currency\nSanguar Resin\n--------\nStack Size: 3/20\nMaximum Item Level: 35\n--------\nApply an Upgrading Forgemark to a modifier of your choice on a Weapon or Quiver, allowing you to upgrade the tier of the modifier at the Reforging Bench\n--------\nRight click this item then left click a weapon or quiver to apply it.\nShift click to unstack.",
     "itemClass": "Stackable Currency",
     "rarity": "currency",
     "name": "",
-    "baseType": "Crimson Leather",
-    "typeLine": "Crimson Leather",
+    "baseType": "Sanguar Resin",
+    "typeLine": "Sanguar Resin",
     "itemLevel": null,
     "quality": null,
     "corrupted": false,
@@ -21,13 +21,13 @@
     "blueprint": null,
     "defences": null,
     "weapon": null,
-    "stackSize": 5,
+    "stackSize": 3,
     "stackMax": 20,
     "fractured": false,
-    "rawText": "Item Class: Stackable Currency\nRarity: Currency\nCrimson Leather\n--------\nStack Size: 5/20\nMaximum Item Level: 35\n--------\nApply an Upgrading Forgemark to a modifier of your choice on an Armour or Belt, allowing you to upgrade the tier of the modifier at the Reforging Bench\n--------\nRight click this item then left click an armour or belt to apply it.\nShift click to unstack.",
+    "rawText": "Item Class: Stackable Currency\nRarity: Currency\nSanguar Resin\n--------\nStack Size: 3/20\nMaximum Item Level: 35\n--------\nApply an Upgrading Forgemark to a modifier of your choice on a Weapon or Quiver, allowing you to upgrade the tier of the modifier at the Reforging Bench\n--------\nRight click this item then left click a weapon or quiver to apply it.\nShift click to unstack.",
     "game": "poe2",
     "matrixBase": {
-      "name": "Crimson Leather",
+      "name": "Sanguar Resin",
       "class": "Stackable Currency"
     }
   },
@@ -42,7 +42,7 @@
   "unmatched": [],
   "total": 0,
   "stack": {
-    "size": 5,
+    "size": 3,
     "max": 20
   },
   "url": "https://pathofexile2.com/trade/exchange/poe2/Conquerors%20of%20Wraeclast",
@@ -53,8 +53,8 @@
   "statsCount": 0,
   "listings": [],
   "currency": {
-    "id": "crimson-leather",
-    "name": "Crimson Leather",
+    "id": "crimson-copper",
+    "name": "Sanguar Resin",
     "base": "divine",
     "primary": "divine",
     "secondary": "chaos",
@@ -62,17 +62,17 @@
       "exalted": 197.2,
       "chaos": 30.17
     },
-    "lowest": 0.0031,
-    "highest": 0.0031,
-    "value": 0.0031,
-    "chaos": 0.0922,
-    "divine": 0.0031,
-    "exalted": 0.6024,
-    "volume": 3.94,
-    "change": 44.13,
+    "lowest": 0.0142,
+    "highest": 0.0142,
+    "value": 0.0142,
+    "chaos": 0.429,
+    "divine": 0.0142,
+    "exalted": 2.8042,
+    "volume": 25.99,
+    "change": 272.3,
     "category": "Forgemarks",
     "familyTotal": 17,
-    "icon": "nyxih-icon://icons/poe2-crimson-leather.png",
+    "icon": "nyxih-icon://icons/poe2-crimson-copper.png",
     "chaosIcon": "nyxih-icon://icons/poe2-chaos.png",
     "divineIcon": "nyxih-icon://icons/poe2-divine.png",
     "exaltedIcon": "nyxih-icon://icons/poe2-exalted.png",
@@ -200,7 +200,7 @@
       },
       {
         "id": "crimson-silver",
-        "name": "Crimson Silver",
+        "name": "Sanguar Oil",
         "value": 0.0544,
         "chaos": 1.6422,
         "divine": 0.0544,
@@ -219,17 +219,6 @@
         "volume": 47,
         "change": 341.3,
         "icon": "nyxih-icon://icons/poe2-vermilion-gold.png"
-      },
-      {
-        "id": "crimson-copper",
-        "name": "Crimson Copper",
-        "value": 0.0142,
-        "chaos": 0.429,
-        "divine": 0.0142,
-        "exalted": 2.8042,
-        "volume": 26,
-        "change": 272.3,
-        "icon": "nyxih-icon://icons/poe2-crimson-copper.png"
       },
       {
         "id": "crimson-iron",
@@ -252,14 +241,25 @@
         "volume": 10,
         "change": 51.54,
         "icon": "nyxih-icon://icons/poe2-scarlet-hide.png"
+      },
+      {
+        "id": "crimson-leather",
+        "name": "Sanguar Thread",
+        "value": 0.0031,
+        "chaos": 0.0922,
+        "divine": 0.0031,
+        "exalted": 0.6024,
+        "volume": 4,
+        "change": 44.13,
+        "icon": "nyxih-icon://icons/poe2-crimson-leather.png"
       }
     ],
     "sparkline": [
       0,
-      -33.11,
-      -18.44,
-      20.28,
-      44.13
+      -18.03,
+      58.15,
+      159.1,
+      272.3
     ],
     "source": "poe.ninja"
   }

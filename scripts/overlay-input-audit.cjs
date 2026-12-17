@@ -1825,11 +1825,12 @@ check(
     const manifest = JSON.parse(read('data/poe2/db/build-manifest.json'));
     return (
       manifest.dataEra === '1.0' &&
-      // Rebuilt from the installed 1.0.0b client (Steam build 27404403); the
-      // DB test accepts 1.0.0 / 1.0.0b, and the manifest now records gameData.
+      // Rebuilt from the installed 1.0.0c client (Steam build 27434897); the
+      // DB test accepts 1.0.0 / 1.0.0b / 1.0.0c, and the manifest now records gameData.
       /^1\.0\.0[a-z]?$/.test(manifest.gameDataVersion || '') &&
       manifest.gameData?.version === manifest.gameDataVersion &&
-      manifest.gameData?.build === '27404403' &&
+      manifest.gameData?.build === '27434897' &&
+      read('data/poe2/game/meta.json').includes('"version": "1.0.0c"') &&
       manifest.expectedUniques.expected === 67 &&
       manifest.expectedUniques.found === 67 &&
       manifest.expectedUniques.withMods >= 56 &&
@@ -1840,6 +1841,9 @@ check(
       read('data/poe2/unique-definitions-1.0.json').includes('Aegis Aurora') &&
       read('data/poe2/unique-definitions-1.0.json').includes('Deified Crest Shield') &&
       read('docs/POE2-PRICE-AUDIT.md').includes('duplicate trade stat') &&
+      read('docs/POE2-DATA-AUDIT-2026-12-17.md').includes('Sanguar Resin') &&
+      read('data/poe2/README.md').includes('Sanguar Resin') &&
+      read('src/main/trade/items-data.js').includes('STATIC_CACHE_VERSION = 2') &&
       read('test/poe2-stats.test.mjs').includes('rebuilt PoE2 1.0 database')
     );
   })(),
@@ -1918,8 +1922,8 @@ check(
   'PoE1/PoE2 bulk families come from one poe.ninja family overview (Forgemarks, SoulCores, Runes, ...), with nearest siblings and Exalted/Divine display',
   (() => {
     const index = JSON.parse(read('src/main/trade/bulk-family-index.json'));
-    const copper = JSON.parse(read('test/fixtures/price-result-crimson-copper.json'));
-    const leather = JSON.parse(read('test/fixtures/price-result-crimson-leather.json'));
+    const copper = JSON.parse(read('test/fixtures/price-result-sanguar-resin.json'));
+    const leather = JSON.parse(read('test/fixtures/price-result-sanguar-thread.json'));
     const soulCore = JSON.parse(read('test/fixtures/price-result-soul-core-of-tacati.json'));
     return (
       Object.keys(index.poe1).length >= 19 &&
@@ -1930,6 +1934,7 @@ check(
       index.poe2.SoulCores.includes('soul-core-of-tacati') &&
       index.poe2.Runes.length >= 100 &&
       read('src/main/trade/ninja.js').includes('poe2: 60 * 60 * 1000') &&
+      read('src/main/trade/ninja.js').includes('sanguar (?:resin|thread|oil)') &&
       read('src/main/trade/ninja.js').includes('familyTotal') &&
       read('src/main/trade/client.js').includes("game === 'poe2' ? ['exalted', 'divine', 'chaos']") &&
       read('src/main/trade/client.js').includes('selectFamilySiblings') &&
@@ -1939,10 +1944,14 @@ check(
       read('docs/BULK-PRICING.md').includes('Forgemarks') &&
       read('docs/BULK-PRICING.md').includes('SoulCores') &&
       read('docs/BULK-PRICING.md').includes('no extra') &&
+      read('docs/BULK-PRICING.md').includes('Sanguar Resin') &&
       copper.currency.category === 'Forgemarks' &&
+      copper.currency.name === 'Sanguar Resin' &&
       copper.currency.exalted === 2.8042 &&
       copper.currency.familyTotal === 17 &&
+      copper.currency.siblings.some((entry) => entry.name === 'Sanguar Thread') &&
       leather.currency.category === 'Forgemarks' &&
+      leather.currency.name === 'Sanguar Thread' &&
       soulCore.currency.category === 'SoulCores' &&
       soulCore.currency.familyTotal === 52 &&
       soulCore.currency.siblings.length === 16
@@ -1979,7 +1988,12 @@ check(
       read('docs/BULK-ITEM-INFO.md').includes('dropdown') &&
       fixture.items['Runic Astrolabe'].found === true &&
       fixture.items['Runic Astrolabe'].drop.includes('Originator Voidstone') &&
-      fixture.items['Crimson Copper'].drop.includes('Conquerors of Wraeclast') &&
+      fixture.items['Sanguar Resin'].drop.includes('Conquerors of Wraeclast') &&
+      fixture.items['Sanguar Resin'].url.includes('Sanguar_Resin') &&
+      fixture.items['Sanguar Thread'].mechanics.includes('Acts 1-3') &&
+      fixture.items['Sanguar Oil'].description.includes('Amulet or Ring') &&
+      read('test/fixtures/item-info.json').includes('Crimson Copper') === false &&
+      read('test/fixtures/item-info.json').includes('Crimson Leather') === false &&
       fixture.items['Soul Core of Tacati'].effect.includes('Poison')
     );
   })(),

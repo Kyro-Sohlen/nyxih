@@ -2,8 +2,8 @@
   "game": "poe2",
   "schemaVersion": 3,
   "dataEra": "1.0",
-  "gameDataVersion": "1.0.0b",
-  "builtAt": "2026-12-16T23:02:26.521Z",
+  "gameDataVersion": "1.0.0c",
+  "builtAt": "2026-12-17T02:49:11.171Z",
   "source": {
     "repository": "PathOfBuildingCommunity/PathOfBuilding-PoE2 v0.26.0 src/Data + preserved local unique layouts",
     "commit": "3d6df1a6600976d50131baa5698e606f31e51db5",
@@ -12,14 +12,14 @@
   "gameData": {
     "dir": "data/poe2/game",
     "source": "ggpk-explorer export-data --steam (installed Path of Exile 2 Steam client)",
-    "version": "1.0.0b",
-    "build": "27404403",
-    "extractedAt": "2026-12-16T23:01:26.390Z",
+    "version": "1.0.0c",
+    "build": "27434897",
+    "extractedAt": "2026-12-17T02:48:49.593Z",
     "files": [
       {
         "file": "base_items.json",
-        "bytes": 9900205,
-        "sha256": "66bcae7f0ee0e4d6c704c6bcbafe919d04abdfbd61d0b67c8c453f306b50b29a"
+        "bytes": 9900191,
+        "sha256": "4b030425a8b0e195d56b0699a8c483faea3b6059cf4ef7a3cc98d338d29c856b"
       },
       {
         "file": "item_classes.json",
@@ -28,13 +28,13 @@
       },
       {
         "file": "mods.json",
-        "bytes": 15927247,
-        "sha256": "9667887389c74947d5ee4f780bc193892e58c9030f4614f0354c523a72a9ffb1"
+        "bytes": 15928449,
+        "sha256": "f17ed3c7af67ff51fde57aef8de03fabd142f2e3fd331bc56871d1233ac716d6"
       },
       {
         "file": "stats.json",
-        "bytes": 12356263,
-        "sha256": "6787251fd58b0ee1cc3a78a8e4953469d5521ee5dccab0a3fccf12b1b4de8546"
+        "bytes": 12357062,
+        "sha256": "a0a773a6491183870eeb803ed71632f32cb0802e4e70e9f0a1ea09f90d9a7f48"
       },
       {
         "file": "uniques.json",
@@ -43,33 +43,33 @@
       },
       {
         "file": "skill_gems.json",
-        "bytes": 3078099,
-        "sha256": "d6fa4a9df8636ea3630605e918e2443f5fbf28a00bb3e414a061f6536ea381d5"
+        "bytes": 3087530,
+        "sha256": "75d75082cf7559b0362f98c6d2085502fab9cacbc731782596f597ff6371ac7a"
       },
       {
         "file": "unique_details.json",
-        "bytes": 159788,
-        "sha256": "feb4cc8016b02ea9a1d24d893a32f02795f26f527f57a43fb42c6ec610734477"
+        "bytes": 159815,
+        "sha256": "74e4fe5c1a9e028580a3e6f72ad8fcd1113dad05047f9afa8815c4d0e6f8030d"
       }
     ]
   },
   "tradeCaches": {
     "items": {
       "mode": "cache",
-      "file": ".tools/refresh/trade-cache-20261216/trade-items-poe2.json",
-      "sha256": "2400034475e5f4b3122830b374efa67fe044515b5ef5b0bfa4d02c4e45d75002",
-      "fetchedAt": 1797432215776,
-      "fetchedAtIso": "2026-12-16T14:43:35.776Z",
-      "entries": 4377,
+      "file": ".tools/refresh/trade-cache-20261217/trade-items-poe2.json",
+      "sha256": "ee66df5d0cc72745d7ffb61e1444d3263d3d6ca36d8094d63c7f9a8660285cdd",
+      "fetchedAt": 1797475611752,
+      "fetchedAtIso": "2026-12-17T02:46:51.752Z",
+      "entries": 4378,
       "groups": 10
     },
     "stats": {
       "mode": "cache",
-      "file": ".tools/refresh/trade-cache-20261216/trade-stats-poe2.json",
-      "sha256": "15627f3f76c095185109829846ddc3f621f26ed5a0757152eb4a82319253288e",
-      "fetchedAt": 1797432215694,
-      "fetchedAtIso": "2026-12-16T14:43:35.694Z",
-      "entries": 9429,
+      "file": ".tools/refresh/trade-cache-20261217/trade-stats-poe2.json",
+      "sha256": "58c879d707aec32ea29f5498bf6f2b6eb30755d306b9b6fbccc9678a382dc09b",
+      "fetchedAt": 1797475619498,
+      "fetchedAtIso": "2026-12-17T02:46:59.498Z",
+      "entries": 9447,
       "groups": 10
     }
   },
@@ -111,5 +111,5 @@
       "Zalatl's Ire"
     ]
   },
-  "databaseSha256": "b1947117c0d5c9b39ff1dd392ad5ba39d3b7081f370c4cbca99e382933147041"
+  "databaseSha256": "d7131f56e440a6c0935f2ce77efdaa67855926dc81f5dec0b5afc9e269c69dd5"
 }

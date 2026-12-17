@@ -20,12 +20,15 @@ is read by the PoE1 matrix engine.
 - `poe2_game_ids` — original game IDs for bases, mods, uniques and stats
 - `poe2_gems` — one row per gem export entry, preserving its game id
 
-Audit/freshness details: [docs/POE2-DATA-AUDIT-2026-12-16.md](../../docs/POE2-DATA-AUDIT-2026-12-16.md).
+Audit/freshness details: [docs/POE2-DATA-AUDIT-2026-12-17.md](../../docs/POE2-DATA-AUDIT-2026-12-17.md)
+(1.0.0c / Sanguar renames) and
+[docs/POE2-DATA-AUDIT-2026-12-16.md](../../docs/POE2-DATA-AUDIT-2026-12-16.md)
+(1.0.0b baseline).
 
 ## Rebuild
 
 ```powershell
-# Inputs already present: data/poe2/game (1.0.0b) and data/poe2/pob (PoB v0.26.0)
+# Inputs already present: data/poe2/game (1.0.0c) and data/poe2/pob (PoB v0.26.0)
 node scripts/build-poe2-matrix-db.mjs
 node scripts/audit-poe2-matrix.mjs
 node scripts/audit-poe2-mod-headers.mjs
@@ -78,7 +81,7 @@ client export is the authoritative and fastest route:
 
 ```powershell
 # Installed Steam client -> versioned folder (records build + file hashes)
-.\scripts\export-poe2-game-data.ps1 -Out .tools\poe2-data-<build> -GameVersion 1.0.0b `
+.\scripts\export-poe2-game-data.ps1 -Out .tools\poe2-data-<build> -GameVersion 1.0.0c `
   -Tool .tools\refresh\ggpk-explorer-1.17.7.exe
 # Copy/rename the export to data\poe2\game (back up the old folder first), or:
 $env:POE2_GAME_DATA_DIR = '.tools\poe2-data-<build>'
@@ -93,22 +96,26 @@ is an alternate community-normalized pull (honours an output dir or
 `POE2_GAME_DATA_DIR`, fetches all seven modules and records commit/hashes); it
 does not know the exact client patch label, so prefer the direct export.
 
-## Current build (PoE2 1.0.0b / PoB-PoE2 v0.26.0, rebuilt 2026-12-16)
+## Current build (PoE2 1.0.0c / PoB-PoE2 v0.26.0, rebuilt 2026-12-17)
 
-- **Game data:** PoE2 **1.0.0b**, Steam build **27404403** (updated 2026-12-16
-  08:04 UTC), exported 2026-12-16 23:58 CET with ggpk-explorer 1.17.7:
-  **5,921** base rows (5,918 released), **18,697** mods, **30,149** stats,
-  **517** unique identities (509 names), **124** classes. 1.0.0b adds 92 mods and
-  1 stat over 1.0.0 (build 27308842) and fixes IncursionLimb/AssassinCoin
-  domains and ConquerorsBodyArmour spawn weights; cleaned mod text is unchanged.
+- **Game data:** PoE2 **1.0.0c**, Steam build **27434897** (updated 2026-12-17
+  01:17 UTC; client files 02:14 CET), exported 2026-12-17 02:47 UTC with
+  ggpk-explorer 1.17.7: **5,921** base rows (5,918 released), **18,698** mods,
+  **30,151** stats, **517** unique identities (509 names), **124** classes.
+  1.0.0c adds 1 mod and 2 stats over 1.0.0b (build 27404403), updates skill-gem
+  data, and renames the Conquerors of Wraeclast Reforging currencies:
+  **Crimson Copper → Sanguar Resin**, **Crimson Leather → Sanguar Thread**,
+  **Crimson Silver → Sanguar Oil** (internal IDs unchanged; Crimson Iron stays).
 - **PoB input:** PoB-PoE2 **v0.26.0** (commit `3d6df1a6600976d50131baa5698e606f31e51db5`,
   tagged 2026-12-14). PoB dev after v0.26.0 (`732031f`, 2026-12-16) changed only
   `ModCache.lua` and `Skills/*.lua`, none of this build's inputs.
 - **Matrix:** **5,062** base items, **12,988** modifiers, **2,476** gems,
   **830** unique identity rows (**528** names, **582** variants), **4,120** unique
-  mod rows, **9,429** trade stat rows / **9,349** ids, **38,239** trade mappings.
-  `dataEra: 1.0`, `gameDataVersion: 1.0.0b`, DB SHA-256
-  `b1947117c0d5c9b39ff1dd392ad5ba39d3b7081f370c4cbca99e382933147041`.
+  mod rows, **9,447** trade stat rows / **9,367** ids, **38,278** trade mappings.
+  `dataEra: 1.0`, `gameDataVersion: 1.0.0c`, game build `27434897`, DB SHA-256
+  `d7131f56e440a6c0935f2ce77efdaa67855926dc81f5dec0b5afc9e269c69dd5`.
+  Trade cache: **2026-12-17 02:46 UTC** (4,378 items, 9,447 stat entries);
+  pinned at `.tools/refresh/trade-cache-20261217/`.
 - **Expected uniques:** **67 / 67** base-mapped, **56** with local modifiers.
   11 missing layouts use the live trade listing layout at price-check time:
   `Belmund's Bane`, `Belmund's Bandolier`, `Reins of the Lord`, `Cradle of Blood`,
@@ -129,7 +136,7 @@ does not know the exact client patch label, so prefer the direct export.
   ignored for ordinary equipment in recognition.
 - **Base implicit skills:** `Grants Skill: Parry` / `Raise Shield` / `Shrapnel Trap`
   retained from PoB base data; **Soul Crystal** added. Removed `Catharsis` is still
-  present as a 1.0.0b game base/gem row (client data); PoB's removed key is gone.
+  present as a 1.0.0c game base/gem row (client data); PoB's removed key is gone.
 - **6 untraded 1.0 names** (absent from `unique_items`): `Requiem`, `Echo of
   Kalandra`, `Zalatl's Ire`, `Gatecrasher`, `Graveturn Bell`, `Silver Wolves
   Heirloom`. The wiki marks five of the six `is_in_game=false` / "not yet found";
@@ -143,7 +150,12 @@ does not know the exact client patch label, so prefer the direct export.
   Bluetongue, Ervig's Ruin → Ervig's Cane, The River → Viper's Pledge,
   Conqueror's Demand → Pale Sovereign's Demand and Ancestral Commander →
   Ancestral Arbalest. No announced new unique is unaccounted for.
-- **Trade cache:** 2026-12-16 14:43 UTC (items 4,377 entries / 845 unique
+- **Trade cache (1.0.0c):** 2026-12-17 02:46 UTC (items 4,378 entries; stats
+  9,447 / 9,367 ids; +1 item, +18 stat entries over 1.0.0b). `Sanguar Resin`,
+  `Sanguar Thread` and `Sanguar Oil` replace the three Crimson Reforging names;
+  ids (`crimson-copper/leather/silver`) are unchanged. Pinned at
+  `.tools/refresh/trade-cache-20261217/`.
+- **Trade cache (1.0.0b, historical):** 2026-12-16 14:43 UTC (items 4,377 entries / 845 unique
   entries; stats 9,429 / 9,349 ids). New ids: 57 `+# to Level of all <skill>
   Skills` options (most likely Prism of Belief; 1.0.0b can roll new skills + Rhoa Mount),
   Allocates/Forgemark options, and 3 rune + 3 desecrated ids now used by 9

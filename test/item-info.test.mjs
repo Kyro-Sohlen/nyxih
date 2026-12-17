@@ -31,7 +31,7 @@ test('wiki markup is cleaned into readable item text', () => {
 test('Item template parsing extracts effect, help, drop info, level, mechanics and source URL', () => {
   const wikitext = `{{Item
 |rarity_id = normal
-|name = Crimson Copper
+|name = Sanguar Resin
 |class_id = StackableCurrency
 |drop_level = 9
 |description = Apply an Upgrading Forgemark to a modifier of your choice on a Weapon or Quiver
@@ -41,7 +41,7 @@ test('Item template parsing extracts effect, help, drop info, level, mechanics a
 |release_version = 1.0.0
 }}
 
-'''Crimson Copper''' is a [[currency]] item that replaces a suffix modifier with an Upgrading [[Forgemark]].
+'''Sanguar Resin''' is a [[currency]] item that replaces a suffix modifier with an Upgrading [[Forgemark]].
 
 ==Mechanics==
 Upgrading Forgemarks upgrade the tier of the Forgemarked modifiers by 1 level.
@@ -51,17 +51,17 @@ Upgrading Forgemarks upgrade the tier of the Forgemarked modifiers by 1 level.
 ==Version history==
 {{Version history table row|1.0.0|* Introduced.}}
 `;
-  const info = parseItemWikitext(wikitext, { game: 'poe2', title: 'Crimson Copper' });
+  const info = parseItemWikitext(wikitext, { game: 'poe2', title: 'Sanguar Resin' });
   assert.equal(info.found, true);
   assert.equal(info.game, 'poe2');
   assert.equal(info.wikiLabel, 'PoE 2 Wiki');
-  assert.equal(info.url, 'https://www.poe2wiki.net/wiki/Crimson_Copper');
+  assert.equal(info.url, 'https://www.poe2wiki.net/wiki/Sanguar_Resin');
   assert.equal(info.description, 'Apply an Upgrading Forgemark to a modifier of your choice on a Weapon or Quiver');
   assert.equal(info.help, 'Right click this item then left click a weapon or quiver to apply it.');
   assert.equal(info.drop, 'Obtained from Conquerors of Wraeclast encounters.');
   assert.equal(info.dropLevel, 9);
   assert.equal(info.dropRestricted, true);
-  assert.match(info.summary, /Crimson Copper is a currency item/);
+  assert.match(info.summary, /Sanguar Resin is a currency item/);
   assert.match(info.mechanics, /upgrade the tier/);
   assert.doesNotMatch(info.mechanics, /Introduced|Version history|Item acquisition/);
 });
@@ -155,6 +155,9 @@ test('bulk item details are fetched on demand, shown in dropdowns, and carry wik
   assert.equal(fixture.ok, true);
   assert.equal(fixture.items['Runic Astrolabe'].found, true);
   assert.match(fixture.items['Runic Astrolabe'].drop, /Originator Voidstone/);
-  assert.match(fixture.items['Crimson Copper'].mechanics, /Acts 1 and 2/);
+  assert.match(fixture.items['Sanguar Resin'].mechanics, /Acts 1-3/);
+  assert.match(fixture.items['Sanguar Thread'].summary, /Sanguar Thread is a currency item/);
+  assert.match(fixture.items['Sanguar Oil'].description, /Amulet or Ring/);
+  assert.equal(fixture.items['Sanguar Resin'].url, 'https://www.poe2wiki.net/wiki/Sanguar_Resin');
   assert.match(fixture.items['Soul Core of Tacati'].effect, /Poison/);
 });

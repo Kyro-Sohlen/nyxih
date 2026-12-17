@@ -518,15 +518,15 @@ function registerIpc(ctx) {
         const printed = itemText || '';
         const marker = /SMOKE_FIXTURE=(price-result-[a-z0-9-]+\.json)/i.exec(printed);
         // Known smoke captures: price-result.json,
-        // price-result-runic-astrolabe.json, price-result-crimson-copper.json,
-        // price-result-crimson-leather.json, price-result-soul-core-of-tacati.json,
+        // price-result-runic-astrolabe.json, price-result-sanguar-resin.json,
+        // price-result-sanguar-thread.json, price-result-soul-core-of-tacati.json,
         // price-result-twisted-amulet.json, price-result-delirium-tablet.json,
         // price-result-corrupted-unique.json.
         const smokeFixtures = new Set([
           'price-result.json',
           'price-result-runic-astrolabe.json',
-          'price-result-crimson-copper.json',
-          'price-result-crimson-leather.json',
+          'price-result-sanguar-resin.json',
+          'price-result-sanguar-thread.json',
           'price-result-soul-core-of-tacati.json',
           'price-result-twisted-amulet.json',
           'price-result-delirium-tablet.json',

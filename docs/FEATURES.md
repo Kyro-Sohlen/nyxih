@@ -1,10 +1,32 @@
 # Nyxih — Features
 
-**Status:** current as of 0.108.5 (2026-12-17)
+**Status:** current as of 0.108.6 (2026-12-17)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 0.108.6 highlights (2026-12-17)
+
+- **PoE2 1.0.0c refresh + Sanguar renames:** the Conquerors of Wraeclast
+  Reforging currencies are now **Sanguar Resin** (was Crimson Copper),
+  **Sanguar Thread** (was Crimson Leather) and **Sanguar Oil** (was Crimson
+  Silver); Crimson Iron is unchanged. Game data was re-exported from the
+  installed **1.0.0c** client (Steam build 27434897) with the 17 Dec trade
+  cache: 5,921 base rows, 18,698 mods, 30,151 stats, 517 unique identities,
+  124 classes. DB rebuilt: 5,062 bases, 12,988 modifiers, 2,476 gems, 830
+  unique rows / 528 names, 38,278 trade mappings, 9,447 trade-stat rows,
+  67/67 expected uniques.
+- **Names end to end:** DB bases/trade items/static cache, bulk family
+  fallback, wiki details, smoke fixtures/captures, tests, audit and current
+  docs all use Sanguar names. Internal IDs stay `crimson-copper/leather/silver`
+  (GGG static IDs and poe.ninja's current labels are unchanged); the app maps
+  them to the new display names and refreshes a stale static cache immediately.
+  See [POE2-DATA-AUDIT-2026-12-17.md](POE2-DATA-AUDIT-2026-12-17.md).
+
+Screenshots: [Sanguar Resin bulk card](../Documentation/media/price-bulk-sanguar-resin.png) ·
+[Sanguar Thread bulk card](../Documentation/media/price-bulk-sanguar-thread.png) ·
+[Sanguar Thread wiki details](../Documentation/media/price-bulk-sanguar-resin-info.png).
 
 ## 0.108.5 highlights (2026-12-17)
 
@@ -673,15 +695,18 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - PoE1 data comes from the local GGG/PoB-derived matrix and GGG item data. **PoE1
   unique layouts are POB-sourced** (`data/poe1/pob/Uniques/`), not from the GGG
   client, because the client has no unique→base/mod relation.
-- PoE2 data was rebuilt from the installed 1.0.0b client (Steam build `27404403`)
-  and the 16 Dec trade cache (0.108.4): 5,062 bases, 12,988 mods, 2,476 gems,
-  830 unique rows / 528 names, 9,429 trade-stat rows, 67/67 expected 1.0
-  uniques (56 with local mods). The build removes 29 `INCOMPLETE` trade
-  placeholders and 177 PoE1 Cluster Jewel modifiers, fixes 38 inverted unique
-  ranges, and gates those classes of defect in the audit. Open gaps (11
-  expected uniques without local layouts, 40 names without a local layout,
-  2,813 unmapped modifiers) are documented in
-  [POE2-DATA-AUDIT-2026-12-16.md](POE2-DATA-AUDIT-2026-12-16.md); nothing is
+- PoE2 data was rebuilt from the installed **1.0.0c** client (Steam build
+  `27434897`) and the **2026-12-17 02:46 UTC** trade cache (0.108.6):
+  5,062 bases, 12,988 mods, 2,476 gems, 830 unique rows / 528 names, 38,278
+  trade mappings, 9,447 trade-stat rows, 67/67 expected 1.0 uniques (56 with
+  local mods). 1.0.0c adds 1 mod and 2 stats over 1.0.0b and renames the three
+  Conquerors Reforging currencies to Sanguar Resin/Thread/Oil. The 0.108.4
+  build also removed 29 `INCOMPLETE` trade placeholders and 177 PoE1 Cluster
+  Jewel modifiers, fixed 38 inverted unique ranges, and gates those classes of
+  defect in the audit. Open gaps (11 expected uniques without local layouts,
+  40 names without a local layout, 2,813 unmapped modifiers) are documented in
+  [POE2-DATA-AUDIT-2026-12-16.md](POE2-DATA-AUDIT-2026-12-16.md) and
+  [POE2-DATA-AUDIT-2026-12-17.md](POE2-DATA-AUDIT-2026-12-17.md); nothing is
   fabricated to fill them.
 - PoE2 guide additions (0.108.4): 24 Weapon Set points and their Act 2
   sources, Weapon Set mechanics/III, Finn/Vagrant's Brew and charm rewards,
