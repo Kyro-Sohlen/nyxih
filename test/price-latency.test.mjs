@@ -142,7 +142,9 @@ test('price popup shows the painted preview/result without a fixed readiness del
   assert.doesNotMatch(source, /function signalPriceReady\(\)[\s\S]{0,500}?setTimeout\([\s\S]{0,120}?150\)/);
   assert.match(source, /function finishInitialPaint\(\)/);
   assert.match(source, /await requestFit\(\{ immediate: true \}\)/);
-  assert.match(source, /scheduleReadyFallback\(140\)/);
+  // No short fallback: it used to reveal the full-height loading card before
+  // the item/stats preview finished fitting.
+  assert.doesNotMatch(source, /scheduleReadyFallback|readyFallbackTimer/);
   const begin = source.slice(source.indexOf('window.nyxih.onPriceBegin'), source.indexOf('function editingField'));
   // Only the pending and failed-copy branches prepaint; a normal item lets
   // runCheck's loading draw paint once instead of rebuilding the DOM twice.

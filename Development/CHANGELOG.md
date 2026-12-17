@@ -1,5 +1,72 @@
 # Changelog
 
+## 0.110.6 - 2026-12-17 — remove the "reading clipboard…" loading flash
+
+### What the user reported
+
+- With 0.110.5 the Price Check window still sometimes opened as a full-height
+  card reading **"reading clipboard…"** with no item or stats. The user thought
+  clipboard reading was slow and that was why APT felt faster.
+
+### What was actually happening
+
+- The clipboard copy was **not** slow: real 0.110.5 logs show copy at
+  **95–191 ms**, and the window was shown 0.33–0.48 s after the hotkey.
+- The loading card was caused by our own **140 ms readiness fallback**
+  (`scheduleReadyFallback`): while the item preview was being fitted (DOM
+  measure → `fitPrice` IPC → animation frame → `priceReady`), the 140 ms timer
+  fired and told main to show the window first. Main's pre-begin
+  `fitPriceWindow` had sized it to the full 840 px working height, so the user
+  saw a tall empty window with "reading clipboard…" until the item preview
+  arrived milliseconds later.
+- The label made it worse: main only sends `price-begin` **after** the copy has
+  finished, so "reading clipboard…" was describing work that was already done.
+- `readyAfterBeginMs` in the 18:38 logs was 146–203 ms, close to the 140 ms
+  fallback, confirming the fallback was winning the race.
+
+### Changes
+
+- **Removed the short readiness fallback** from `price-window.js`. First paint
+  is now signalled only by the painted and fitted item-only preview, the full
+  filter preview, the first result/error, or the copy-failed manual card. Main's
+  600 ms painted timeout remains the last-resort safety net.
+- **Honest loading label:** while loading, `tradeStep` is "reading the item"
+  when item text is already available (hotkey path) and only "reading
+  clipboard" when the clipboard is actually being read (manual button path).
+- No change to the 0.110.5 immediate preview, loading-prices row, budget wait
+  removal or per-policy request queues.
+
+### Verification
+
+- Renderer harness with the preview deliberately delayed: 300 ms after
+  `price-begin`, **ready count = 0** (no window reveal, no loading flash),
+  DOM still "reading the item…"; item-only preview then signals ready once,
+  renders 10 raw stats and fit 444; full preview renders 7 stat rows +
+  Searching… + Fetching live listings…; final renders 2 listings; no errors.
+- `test/price-latency.test.mjs`: 7 pass, now asserting no
+  `scheduleReadyFallback`/`readyFallbackTimer` and no fixed early reveal.
+- Full suite: **505 pass / 0 fail**. Release-notes checker and overlay input
+  audit (125 checks) pass.
+- **Source smoke:** `SMOKE_OK`, **85 captures**, 0 renderer errors,
+  `SMOKE_PRICE_OPEN` first **208 ms** / reopen **56 ms**; one transient preload
+  `get-state` stderr line (known).
+- **Installed verification (2026-12-17 18:55 CET):** built and installed
+  `dist\Nyxih-0.110.6-setup.exe` (145,451,008 bytes) over 0.110.5 (exit 0);
+  installed `Nyxih.exe` is 0.110.6 and packaged price/client/http files match
+  source. Installed smoke attempts hit two known simulator timing flakes while
+  the desktop was in active use (lens stale-focus click, manual-result click
+  500 ms wait); the clean rerun was `SMOKE_OK`, **85 captures**, 0 renderer
+  errors, first **202 ms** / reopen **56 ms**, **stderr empty**.
+- User state restored; `Documents\Nyxih\Regex` byte-identical (2 files);
+  installed 0.110.6 relaunched.
+- **Release:** pending.
+
+### Files changed
+
+- `src/renderer/js/price-window.js` (fallback removal, loading label),
+  `test/price-latency.test.mjs`, README/FEATURES/CHANGELOG/PRICE-CHECK-
+  PERFORMANCE/version.
+
 ## 0.110.5 - 2026-12-17 — show the item + stats immediately; prices load after
 
 ### What the user reported

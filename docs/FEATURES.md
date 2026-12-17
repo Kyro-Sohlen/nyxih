@@ -1,10 +1,19 @@
 # Nyxih — Features
 
-**Status:** current as of 0.110.5 (2026-12-17)
+**Status:** current as of 0.110.6 (2026-12-17)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 0.110.6 highlights (2026-12-17)
+
+- **No "reading clipboard…" loading flash:** removed the 140 ms fallback that
+  showed the full-height loading card before the item preview was ready. The
+  price window now opens on the painted and fitted item + stats preview, with
+  prices filling in after; the copy itself was already fast (95–191 ms in real
+  logs). The loading label now says "reading the item" when copying has already
+  happened.
 
 ## 0.110.5 highlights (2026-12-17)
 

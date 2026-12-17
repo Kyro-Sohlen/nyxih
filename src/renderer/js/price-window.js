@@ -94,27 +94,21 @@ const ctx = {
 };
 
 // First-paint readiness is event-driven: main shows the popup as soon as the
-// parsed preview (or the first result/error/manual card) is painted and fitted,
-// instead of waiting on a fixed ~150 ms timer. A short fallback still reveals
-// the loading card if parsing/network takes longer.
+// parsed item/stats preview (or the first result/error/manual card) is painted
+// and fitted. There is deliberately no short fallback timer: a 140 ms fallback
+// revealed the full-height window with "reading clipboard..." before the item
+// preview had finished fitting, so users saw a loading flash even though the
+// local preview was milliseconds away. Main's 600 ms painted timeout remains
+// the last-resort safety net.
 let readySignaled = false;
-let readyFallbackTimer = null;
 
 function resetReadyCycle() {
   readySignaled = false;
-  if (readyFallbackTimer) {
-    clearTimeout(readyFallbackTimer);
-    readyFallbackTimer = null;
-  }
 }
 
 function signalPriceReady() {
   if (readySignaled) return;
   readySignaled = true;
-  if (readyFallbackTimer) {
-    clearTimeout(readyFallbackTimer);
-    readyFallbackTimer = null;
-  }
   // The window is still hidden; one frame after the final fit makes sure the
   // sized layout is ready to present.
   requestAnimationFrame(() => {
@@ -136,14 +130,6 @@ async function finishInitialPaint() {
     /* resizing is cosmetic; still show the painted card */
   }
   signalPriceReady();
-}
-
-function scheduleReadyFallback(ms = 140) {
-  if (readyFallbackTimer) clearTimeout(readyFallbackTimer);
-  readyFallbackTimer = setTimeout(() => {
-    readyFallbackTimer = null;
-    signalPriceReady();
-  }, ms);
 }
 
 /**
@@ -1188,7 +1174,7 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
   ctx.busy = { all: true };
   if (!background) {
     ctx.tradeStatus = 'loading';
-    ctx.tradeStep = 'reading clipboard';
+  ctx.tradeStep = ctx.lastItemText ? 'reading the item' : 'reading clipboard';
   }
   draw();
 
@@ -1631,11 +1617,9 @@ window.nyxih.onPriceBegin((payload) => {
   // not rebuild the DOM twice before the first frame.
   // A new item is not a filter tweak: run immediately and show the full loading
   // state instead of the debounced background refresh.
-  scheduleReadyFallback(140);
   priceCheck({ itemText: text, enabledIds: undefined, mins: {}, maxs: {}, widenLevel: 0, listingLimit: 10, immediate: true });
   // Readiness is signalled once the parsed preview (or first result) is painted
-  // and fitted; see finishInitialPaint(). The fallback above shows the loading
-  // card if parsing/network is slow.
+  // and fitted; see finishInitialPaint(). No loading card is shown first.
   void refreshRateBudget();
 });
 

@@ -66,6 +66,18 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 0.110.6
+
+- **No loading flash before the item (0.110.6).** The 140 ms readiness fallback
+  was revealing the full-height Price Check window with "reading clipboard…"
+  before the item preview had finished fitting. That loading card was the
+  slowness the user saw — the clipboard copy itself is 95–191 ms. The short
+  fallback is removed; the window now appears only once the item and its stats
+  (raw copied stats first, then filters) are painted and fitted. Main's 600 ms
+  timeout remains only as a last-resort safety net, and the loading label no
+  longer says "reading clipboard" for a hotkey copy that has already finished.
+  Prices still fill in when the trade site answers.
+
 ## Status: 0.110.5
 
 - **Item + stats first, prices fill in (0.110.5).** Price Check now opens on the

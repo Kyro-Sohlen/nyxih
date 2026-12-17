@@ -307,3 +307,27 @@ Remaining limit: prices still need GGG search + fetch, typically ~2–4 s on thi
 connection. The window, item and stats no longer wait for them; any further
 reduction would need a faster price source for specific item classes (for
 example poe.ninja estimates) rather than the official listing flow.
+
+## Remove the loading-flash fallback (0.110.6)
+
+The 0.110.5 preview still sometimes opened as a full-height **"reading
+clipboard…"** card with no item. Real logs showed the copy was 95–191 ms and
+`readyAfterBeginMs` was 146–203 ms, right around the **140 ms
+`scheduleReadyFallback`** timer. That fallback fired while the item-only
+preview was still being fitted (DOM measure → fit IPC → animation frame), so
+main revealed the pre-sized 840 px window before the item/stats paint was
+ready. The label was also wrong: `price-begin` is sent only after the copy
+finished.
+
+0.110.6 removes the short fallback completely. First paint now comes only from
+the painted and fitted item/stats preview, full filter preview, first result/
+error, or copy-failed manual card; main's 600 ms timeout is the last-resort
+safety net. Loading text says "reading the item" for the hotkey path and
+"reading clipboard" only for the manual clipboard button.
+
+Harness with a delayed preview: 300 ms after `price-begin` the ready count is
+**0** and no loading window is revealed; once the item preview arrives, ready
+fires once, 10 raw stats render, fit 444; full preview shows filters +
+Searching… + Fetching live listings…; final result shows listings. Source logs
+after the fix should show `shown` with an item-sized window height and no
+preview-less reveal.
