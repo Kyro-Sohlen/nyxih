@@ -59,7 +59,21 @@
   `client.js`, `price-window.js` match source. Installed smoke: `SMOKE_OK`,
   **stderr empty**, first **257 ms** / reopen **63 ms**. User state restored;
   `Documents\Nyxih\Regex` byte-identical (2 files); installed 0.110.8 relaunched.
-- **Release:** pending.
+- **Real 0.110.8 usage (19:41–19:44 CET):** three hotkey checks; copy 103 / 113 /
+  236 ms; `readyAfterBeginMs` **142 / 154 / 228 ms**, `readyByTimer: false` in
+  all three; window shown 291 / 446 / 513 ms after the press; shown bounds
+  **420 / 486 / 486 px** (item/stats preview, not the 840 px loading card);
+  `preview-sent` itemOnly and full preview both logged; prices filled in after.
+- **Release:** CI run
+  [50128873420](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50128873420)
+  passed (tag `v0.110.8`, commit `61bb9f25`). Release URL:
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.110.8. Assets:
+  `Nyxih-0.110.8-setup.exe` (145,464,845 bytes; SHA-512
+  `03wRFGPnuT8+g9wHryqdJ8cg1rLdEs9Ijt8bot0To21bMidILaXMeO8ZCwwOHC9o+eatniGLZNNX6MrYGFNzaw==`
+  matches `latest.yml`), `Nyxih-0.110.8-portable.exe` (129,834,680 bytes; MZ),
+  `Nyxih-0.110.8-setup.exe.blockmap` (152,061 bytes) and `latest.yml`
+  (version 0.110.8). Custom release notes published; latest-download and docs
+  URLs returned 200.
 
 ### Files changed
 
