@@ -307,6 +307,8 @@ function loadServicesWindow(nyxih = {}) {
       applyStatusPayload, loadStatus, loadMeta, loadBoard, loadRequests, loadMyListings,
       handleStatusEvent, handleLogEvent, applyIncomingStateFromMain, applyIncomingActionFromMain,
       openIncomingModal, openIdentityModal, submitIdentity, executeUnlink, executeDelete,
+      loadGggCharacters, loginGgg, selectPostCharacter, syncIdentityRosterSelection,
+      rosterCharacters, rosterLabel, chooseClientLogFile, postCharacterMarkup,
       openRequestModal, sendPreparedRequest, closeModal, setPresence, publishListing,
       bumpListing, togglePauseListing, openSpotsModal, saveSpots, deleteListing,
       openReviews, fetchReviews, openReport, submitReport, requestAction, reviewDraftFor,
@@ -496,7 +498,7 @@ test('Services window and incoming popup are live-wired with no sample data or p
   // Client.txt (read-only, required), refresh control, missing-field handling.
   assert.match(js, /function identityAutoValues\(\)/);
   assert.match(js, /function identityAutoIssue\(\)/);
-  assert.match(js, /function syncIdentityAutoFields\(\)/);
+  assert.match(js, /function syncIdentityAutoFields\(/);
   assert.match(js, /function refreshIdentityFromClient\(\)/);
   assert.match(js, /function reloadStatusForIdentity\(\)/);
   assert.match(js, /window\.nyxih\?\.servicesRefreshProfile/);
@@ -1527,7 +1529,8 @@ test('Identity modal links, updates, unlinks and deletes Services data through I
   assert.match(html, /Client\.txt connected/);
   assert.match(html, /data-action="identity-refresh"/);
   assert.match(html, /Refresh from Client\.txt/);
-  assert.match(html, /Read from Client\.txt:/);
+  assert.match(html, /Your characters:/);
+  assert.match(html, /entering a new area alone does not record them/);
   assert.match(html, /display name is optional/);
   assert.match(html, /No PoE passwords or session cookies are sent/);
   assert.doesNotMatch(html, /required · 2–32 chars/);
@@ -1673,7 +1676,7 @@ test('Identity modal links, updates, unlinks and deletes Services data through I
   assert.match(svc.renderIdentityModal(), /displayName has invalid characters/);
 });
 
-test('Identity modal requires Character and Level from Client.txt, auto-refreshes and blocks submit while missing', async () => {
+test('Identity modal requires Character and Level from Client.txt, auto-refreshes and never links while missing', async () => {
   const calls = [];
   const missingStatus = () => unlinkedStatus({
     profile: { game: 'poe2', league: 'Conquerors of Wraeclast', character: null, className: null, level: null },
@@ -1727,24 +1730,50 @@ test('Identity modal requires Character and Level from Client.txt, auto-refreshe
   svc.state.metaLoaded = true;
   await svc.loadStatus({ silent: true });
 
-  // Missing character + level: inline message, submit disabled, no IPC.
+  // Missing character + level: inline message; Character/Level become editable
+  // for a manual first link, and Link identity still force-reads Client.txt once
+  // when they are left empty.
   svc.openIdentityModal();
   let html = svc.renderIdentityModal();
   assert.match(html, /Character and level are not available from Client\.txt yet/);
-  assert.match(html, /Open the game, log in and level once \(or enter an area\), then choose Refresh from Client\.txt/);
+  assert.match(html, /Type them below once \(Nyxih will save them\), or log in, level up once and choose Refresh from Client\.txt/);
   assert.match(html, /Client\.txt is not watched right now/);
   assert.match(html, /data-identity-missing="character level"/);
-  assert.match(html, /data-action="identity-submit"[^>]*disabled/);
+  assert.doesNotMatch(html, /data-action="identity-submit"[^>]*disabled/);
+  assert.match(html, /title="Reads Client\.txt first; if no level-up is found you can type Character and Level below"/);
   assert.match(html, /data-action="identity-refresh"/);
-  svc.state.identity.fields.poeCharacter = 'TypedByHand';
-  svc.state.identity.fields.level = '99';
-  svc.state.identity.fields.displayName = 'MeChar';
+  assert.match(html, /data-action="choose-client-log"/);
+  assert.match(html, /id="identity-poeCharacter"[^>]*data-identity-field="poeCharacter"[^>]*data-identity-manual="1"/);
+  assert.match(html, /id="identity-level"[^>]*data-identity-field="level"[^>]*data-identity-manual="1"/);
+  assert.doesNotMatch(html, /id="identity-poeCharacter"[^>]*readonly/);
+  assert.doesNotMatch(html, /id="identity-level"[^>]*readonly/);
+  assert.match(html, /No Client\.txt character yet — enter it manually once/);
+
+  // Empty fields + missing Client.txt: clicking Link reads the log once, then
+  // asks for manual entry instead of linking.
+  const refreshBeforeClick = calls.filter(([name]) => name === 'refreshProfile').length;
   await svc.submitIdentity();
-  assert.equal(calls.filter(([name]) => name === 'link').length, 0, 'submit is blocked while fields are missing');
+  assert.equal(calls.filter(([name]) => name === 'refreshProfile').length, refreshBeforeClick + 1, 'Link identity force-reads Client.txt first');
+  assert.equal(calls.filter(([name]) => name === 'link').length, 0, 'no link without character and level');
   assert.equal(svc.state.modal.type, 'identity');
-  assert.equal(svc.state.identity.error, '');
-  assert.equal(svc.state.identity.fields.poeCharacter, '', 'auto fields cannot be typed by hand');
+  assert.equal(svc.state.identity.error, 'Enter your character name.');
+  assert.equal(svc.state.identity.fields.poeCharacter, '');
   assert.equal(svc.state.identity.fields.level, '');
+  assert.equal(svc.state.identity.manual, true);
+
+  // Manual entry is validated before any IPC link; Character/Level stay editable.
+  svc.state.identity.fields.poeCharacter = 'x';
+  svc.state.identity.fields.level = '99';
+  await svc.submitIdentity();
+  assert.equal(calls.filter(([name]) => name === 'link').length, 0);
+  assert.match(svc.state.identity.error, /Character name must be 2–32 characters/);
+  svc.state.identity.fields.poeCharacter = 'TypedByHand';
+  svc.state.identity.fields.level = '0';
+  await svc.submitIdentity();
+  assert.equal(calls.filter(([name]) => name === 'link').length, 0);
+  assert.match(svc.state.identity.error, /Level must be a whole number from 1 to 100/);
+  svc.state.identity.fields.poeCharacter = '';
+  svc.state.identity.fields.level = '';
 
   // Refresh from Client.txt (servicesRefreshProfile) fills the read-only fields
   // and removes the missing state; submit becomes available.
@@ -1768,7 +1797,7 @@ test('Identity modal requires Character and Level from Client.txt, auto-refreshe
   html = svc.renderIdentityModal();
   assert.match(html, /Level is not available from Client\.txt yet/);
   assert.match(html, /data-identity-missing="level"/);
-  assert.match(html, /data-action="identity-submit"[^>]*disabled/);
+  assert.doesNotMatch(html, /data-action="identity-submit"[^>]*disabled/);
   assert.equal(svc.state.identity.fields.poeCharacter, 'MeChar');
   assert.equal(svc.state.identity.fields.level, '');
 
@@ -1777,7 +1806,7 @@ test('Identity modal requires Character and Level from Client.txt, auto-refreshe
   html = svc.renderIdentityModal();
   assert.match(html, /Character is not available from Client\.txt yet/);
   assert.match(html, /data-identity-missing="character"/);
-  assert.match(html, /data-action="identity-submit"[^>]*disabled/);
+  assert.doesNotMatch(html, /data-action="identity-submit"[^>]*disabled/);
 
   // Client.txt error is surfaced while fields are missing.
   svc.applyStatusPayload(unlinkedStatus({
@@ -1807,7 +1836,7 @@ test('Identity modal requires Character and Level from Client.txt, auto-refreshe
   assert.equal(svc.state.identity.fields.level, '');
   html = svc.renderIdentityModal();
   assert.match(html, /data-identity-missing/);
-  assert.match(html, /data-action="identity-submit"[^>]*disabled/);
+  assert.doesNotMatch(html, /data-action="identity-submit"[^>]*disabled/);
   assert.match(html, /No character found in Client\.txt/);
   svc.windowRef.nyxih.servicesLink = goodLink;
 
@@ -1847,13 +1876,17 @@ test('Identity modal requires Character and Level from Client.txt, auto-refreshe
   html = svc.renderIdentityModal();
   assert.match(html, /Level is not available from Client\.txt yet/);
   assert.match(html, /data-identity-missing="level"/);
-  assert.match(html, /data-action="identity-submit"[^>]*disabled/);
+  assert.doesNotMatch(html, /data-action="identity-submit"[^>]*disabled/);
   assert.doesNotMatch(html, /data-action="identity-unlink"[^>]*disabled/);
   assert.doesNotMatch(html, /data-action="identity-delete"[^>]*disabled/);
   assert.doesNotMatch(html, /data-action="identity-confirm-cancel"[^>]*disabled/);
   assert.doesNotMatch(html, /data-action="close-modal"[^>]*disabled/);
   const updatesBefore = calls.filter(([name]) => name === 'update').length;
+  // Even after the automatic Client.txt re-read there is still no level, so no
+  // update is sent; Save never falls back to manually typed/stale values.
+  profileReadable = false;
   await svc.submitIdentity();
+  profileReadable = true;
   assert.equal(calls.filter(([name]) => name === 'update').length, updatesBefore, 'save is blocked while Level is missing');
   assert.equal(svc.state.modal.type, 'identity');
   const unlinkBtn = { dataset: { action: 'identity-unlink' } };
@@ -1906,6 +1939,168 @@ test('Identity modal requires Character and Level from Client.txt, auto-refreshe
   assert.equal(svc.state.identity.fields.poeCharacter, 'FallbackChar');
   assert.equal(svc.state.identity.fields.level, '95');
   assert.doesNotMatch(svc.renderIdentityModal(), /data-identity-missing/);
+});
+
+test('Link identity reads the latest Client.txt character in one click when fields are missing', async () => {
+  const calls = [];
+  let profileReadable = false;
+  let isLinked = false;
+  const missing = unlinkedStatus({
+    profile: autoProfile({ character: null, level: null }),
+    log: autoLog()
+  });
+  const readable = unlinkedStatus({ profile: autoProfile(), log: autoLog() });
+  const svc = loadServicesWindow({
+    servicesStatus: async () => (isLinked ? linkedStatus() : profileReadable ? readable : missing),
+    servicesRefreshProfile: async () => {
+      calls.push(['refreshProfile']);
+      profileReadable = true;
+      return { ok: true, status: readable };
+    },
+    servicesBoard: async () => ({ ok: true, listings: [], total: 0, fetchedAt: Date.now() }),
+    servicesRequests: async () => ({ ok: true, requests: [] }),
+    servicesMyListings: async () => ({ ok: true, listings: [] }),
+    servicesLink: async (payload) => {
+      calls.push(['link', payload]);
+      isLinked = true;
+      return { ok: true, status: linkedStatus() };
+    }
+  });
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  await svc.loadStatus({ silent: true });
+  svc.openIdentityModal();
+  assert.match(svc.renderIdentityModal(), /data-identity-missing="character level"/);
+  // One click on Link identity: force-read Client.txt, fill the auto values and
+  // complete the link without needing a separate Refresh click.
+  await svc.submitIdentity();
+  assert.ok(calls.some(([name]) => name === 'refreshProfile'), 'Link identity refreshed Client.txt first');
+  const link = calls.find(([name]) => name === 'link');
+  assert.ok(link, 'Link identity proceeded once the character was read');
+  assert.equal(link[1].poeCharacter, 'MeChar');
+  assert.equal(link[1].level, 92);
+  assert.equal(svc.state.linked, true);
+  assert.equal(svc.state.modal, null);
+});
+
+test('GGG account characters load into the identity dropdown and link the chosen character', async () => {
+  const calls = [];
+  const roster = [
+    { name: 'PortableChar', level: 50, className: 'Warden', source: 'ggg', game: 'poe1', league: 'Covens', latest: false },
+    { name: 'GGGChar', level: 75, className: 'Elementalist', source: 'ggg', game: 'poe1', league: 'Covens', latest: true }
+  ];
+  const characters = {
+    auto: { character: 'GGGChar', className: 'Elementalist', level: 75 },
+    active: '',
+    roster
+  };
+  const readableStatus = unlinkedStatus({
+    profile: autoProfile({ character: 'GGGChar', className: 'Elementalist', level: 75 }),
+    log: autoLog()
+  });
+  let linked = false;
+  const svc = loadServicesWindow({
+    servicesStatus: async () =>
+      linked
+        ? linkedStatus({ characters, profile: autoProfile({ character: 'GGGChar', className: 'Elementalist', level: 75 }) })
+        : unlinkedStatus({ profile: autoProfile({ character: null, level: null }) }),
+    servicesCharacters: async () => ({
+      ok: true,
+      characters,
+      login: {
+        poe1: { loggedIn: true, loginRequired: false },
+        poe2: { loggedIn: false, loginRequired: true }
+      },
+      account: 'Ichih#2082',
+      status: readableStatus
+    }),
+    servicesLink: async (payload) => {
+      calls.push(['link', payload]);
+      linked = true;
+      return { ok: true, status: linkedStatus({ characters }) };
+    },
+    servicesBoard: async () => ({ ok: true, listings: [], total: 0, fetchedAt: Date.now() }),
+    servicesRequests: async () => ({ ok: true, requests: [] }),
+    servicesMyListings: async () => ({ ok: true, listings: [] })
+  });
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  await svc.loadStatus({ silent: true });
+  svc.openIdentityModal();
+  await tick();
+  await tick();
+  let html = svc.renderIdentityModal();
+  assert.match(html, /GGG account characters/);
+  assert.match(html, /2 characters loaded from your GGG account/);
+  assert.match(html, /data-action="login-ggg" data-game="poe2"/);
+  assert.doesNotMatch(html, /data-action="login-ggg" data-game="poe1"/);
+  assert.match(html, /id="identity-poeCharacter"[^>]*data-identity-character-select="1"/);
+  assert.match(html, /<option value="GGGChar" selected>GGGChar · L75 · Elementalist · PoE1 · GGG<\/option>/);
+  assert.equal(svc.state.identity.fields.poeCharacter, 'GGGChar');
+  assert.equal(svc.state.identity.fields.level, '75');
+  assert.match(html, /id="identity-level"[^>]*value="75"[^>]*readonly/);
+
+  // Choose the other GGG character from the dropdown; level follows it.
+  svc.handleChange({
+    target: { dataset: { identityCharacterSelect: '1' }, value: 'PortableChar', id: '', type: '' }
+  });
+  html = svc.renderIdentityModal();
+  assert.match(html, /<option value="PortableChar" selected>PortableChar · L50 · Warden · PoE1 · GGG<\/option>/);
+  assert.match(html, /id="identity-level"[^>]*value="50"/);
+  assert.equal(svc.state.identity.fields.poeCharacter, 'PortableChar');
+  assert.equal(svc.state.identity.manual, true);
+
+  await svc.submitIdentity();
+  const link = calls.find(([name]) => name === 'link');
+  assert.ok(link);
+  assert.equal(link[1].poeCharacter, 'PortableChar');
+  assert.equal(link[1].level, 50);
+  assert.equal(link[1].manual, true);
+  assert.equal(svc.state.linked, true);
+  assert.equal(svc.state.modal, null);
+});
+
+test('Post new character dropdown lists GGG characters and switches the active character', async () => {
+  const calls = [];
+  const roster = [
+    { name: 'PortableChar', level: 50, className: 'Warden', source: 'ggg', game: 'poe1', league: 'Covens', latest: false },
+    { name: 'GGGChar', level: 75, className: 'Elementalist', source: 'ggg', game: 'poe1', league: 'Covens', latest: true }
+  ];
+  let active = '';
+  const makeStatus = () =>
+    linkedStatus({
+      characters: { auto: { character: 'GGGChar', className: 'Elementalist', level: 75 }, active, roster },
+      user: { ...linkedStatus().user, poeCharacter: active || 'GGGChar', displayName: active || 'GGGChar' },
+      profile: autoProfile({ character: active || 'GGGChar', className: 'Elementalist', level: 75 })
+    });
+  const svc = loadServicesWindow({
+    servicesStatus: async () => makeStatus(),
+    servicesSelectCharacter: async (payload) => {
+      calls.push(payload);
+      active = payload.name === 'auto' ? '' : payload.name;
+      return { ok: true, status: makeStatus() };
+    },
+    servicesBoard: async () => ({ ok: true, listings: [], total: 0, fetchedAt: Date.now() }),
+    servicesRequests: async () => ({ ok: true, requests: [] }),
+    servicesMyListings: async () => ({ ok: true, listings: [] })
+  });
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  await svc.loadStatus({ silent: true });
+  svc.state.tab = 'post';
+  let html = svc.renderPost();
+  assert.match(html, /Character shown to buyers/);
+  assert.match(html, /data-post-character="1"/);
+  assert.match(html, /<option value="" selected>Auto — latest from Client\.txt: GGGChar · L75<\/option>/);
+  assert.match(html, /<option value="PortableChar"[^>]*>PortableChar · L50 · Warden · PoE1 · GGG<\/option>/);
+
+  svc.handleChange({ target: { dataset: { postCharacter: '1' }, value: 'PortableChar', id: '', type: '' } });
+  await tick();
+  await tick();
+  assert.deepEqual(plain(calls.at(-1)), { name: 'PortableChar' });
+  html = svc.renderPost();
+  assert.match(html, /<option value="PortableChar" selected>/);
+  assert.match(html, /character <b>PortableChar<\/b>/);
 });
 
 /* ---------- posting ---------- */

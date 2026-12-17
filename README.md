@@ -66,6 +66,24 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.2
+
+- **Services identity: GGG account characters + Character dropdown (1.0.2).**
+  The identity window loads the characters on the logged-in GGG account and
+  shows them in a **Character dropdown** (name, class, level, realm from GGG's
+  account APIs: PoE1 `character-window`, PoE2 `pathofexile2.com` account API),
+  with **Log in to Path of Exile / Path of Exile 2** buttons when a session is
+  missing. Every recognised character is saved to a local roster, and **Post
+  new → Character shown to buyers** lets you pick which saved character Nyxih
+  uses (or leave it on Auto for the newest one). **Link identity** works in one
+  click once a valid character is selected; it never sends missing/invalid
+  values. Fallbacks remain: the latest Client.txt level-up anywhere in the
+  recent log (scanning beyond the campaign tail; changing areas alone writes no
+  character or level), a first-time manual Character + Level entry saved to the
+  roster, **Refresh from Client.txt**, and **Locate Client.txt…**. Non-Steam
+  installs are also found via standalone GGG folders, other drives, Windows
+  uninstall entries and the running game's own folder.
+
 ## Status: 1.0.1
 
 - **Price Check: 20 listings up front, no Load more (1.0.1).** The first check
@@ -1110,7 +1128,7 @@ check/download/install controls. See [Documentation/UPDATES.md](Documentation/UP
 
 Nyxih is free and open source under **[GPL-3.0-only](LICENSE)**. The source and
 the corresponding source for release binaries live in this repository
-(release tags such as `v1.0.1` and `v1.0.0`). There is no warranty; see `LICENSE`.
+(release tags such as `v1.0.2`, `v1.0.1` and `v1.0.0`). There is no warranty; see `LICENSE`.
 
 - **[NOTICE.md](NOTICE.md)** — third-party software, fonts, data sources and
   trademarks, including the Fontin font (by Jos Buivenga / exljbris, used under

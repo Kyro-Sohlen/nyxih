@@ -8,7 +8,7 @@
  * use. All state lives here; renderers get snapshots.
  */
 
-const { app, Menu, globalShortcut, BrowserWindow, clipboard, ipcMain, net, protocol, safeStorage, screen, session } = require('electron');
+const { app, Menu, globalShortcut, BrowserWindow, clipboard, dialog, ipcMain, net, protocol, safeStorage, screen, session } = require('electron');
 const snip = require('./snip');
 const { focusGame, warmFocus, stopFocus } = require('./focus');
 const { loadStats } = require('./trade/stats');
@@ -97,11 +97,21 @@ const { toggleSearchWindow } = require('./search-window-bounds');
 const { registerIpc } = require('./ipc');
 const searchService = require('./trade/search-service');
 const { warmPriceData, getLeagues, resolveLeague } = require('./trade/client');
+const { fetchAccountCharacters } = require('./trade/account-characters');
 const { parseItem } = require('./trade/item-parser');
 const { getMarketData } = require('./market');
 const fs = require('node:fs');
 const path = require('node:path');
 const { createCampaignService } = require('./game/service');
+const { CHARACTER_RE, createClientLogIdentityReader, pickIdentity } = require('./game/log-identity');
+const {
+  cleanLevel,
+  manualCharacterEntry,
+  mergeCharacterRoster,
+  mergeManualCharacter,
+  normalizeCharacterEntry,
+  sameCharacterName
+} = require('./game/character-roster');
 const { createServicesLogBridge } = require('./services/log-bridge');
 const { createLiveBridge } = require('./services/live-bridge');
 const { createTokenStore: createServicesTokenStore } = require('./services/token-store');
@@ -169,6 +179,7 @@ let wasGameRunning = false;
 let manualProfileGame = null;
 let stopGameWatch = null;
 let campaignService = null;
+let clientLogIdentityReader = null;
 let tasksWindow = null;
 let tasksClickThroughApplied = null;
 let timerWindow = null;
@@ -442,6 +453,23 @@ function ensureGameLogPath(game, gamePath) {
     }
   }
   if (!candidate) {
+    // Running standalone installs may be outside every default folder; their
+    // own exe path still points at the matching logs/Client.txt.
+    try {
+      for (const entry of lastWatchStatus?.candidates || []) {
+        const exe = entry.path || exePathFromCommandLine(entry.commandLine || '');
+        if (!exe) continue;
+        const beside = path.join(path.dirname(String(exe)), 'logs', 'Client.txt');
+        if (fs.existsSync(beside)) {
+          candidate = beside;
+          break;
+        }
+      }
+    } catch {
+      /* fall through to the known-location probe */
+    }
+  }
+  if (!candidate) {
     // The process path can be unreadable under some launch methods/elevated
     // clients. Probe the standard install folders instead of leaving the old
     // game's log wired up.
@@ -484,6 +512,53 @@ function exePathFromCommandLine(value) {
   if (quoted) return quoted[1];
   const bare = /^(\S+?\.exe)\b/i.exec(text);
   return bare ? bare[1] : '';
+}
+
+/**
+ * Let the user point Nyxih at Client.txt directly (non-Steam installs, unusual
+ * folders, or a moved game). The chosen file becomes the watched log for
+ * campaign/Services and the identity reader, then the Services profile is
+ * refreshed immediately.
+ */
+async function chooseClientLogPath() {
+  const current = settingsStore.get().clientLogPath || '';
+  const win = servicesWindow && !servicesWindow.isDestroyed() ? servicesWindow : undefined;
+  let result;
+  try {
+    result = await dialog.showOpenDialog(win, {
+      title: 'Locate Client.txt',
+      defaultPath: current || path.join(app.getPath('documents'), 'Path of Exile 2', 'logs'),
+      properties: ['openFile'],
+      filters: [
+        { name: 'Client.txt', extensions: ['txt'] },
+        { name: 'All files', extensions: ['*'] }
+      ]
+    });
+  } catch {
+    return { ok: false, canceled: true, message: 'Could not open the file picker.' };
+  }
+  if (!result || result.canceled || !Array.isArray(result.filePaths) || !result.filePaths[0]) {
+    return { ok: false, canceled: true };
+  }
+  const chosen = String(result.filePaths[0]);
+  settingsStore.update({ clientLogPath: chosen });
+  clientLogIdentityReader = null;
+  campaignService?.restartIfNeeded();
+  servicesLogBridge?.restartIfNeeded();
+  try {
+    if (servicesBridge && typeof servicesBridge.handleProfileChange === 'function') {
+      await servicesBridge.handleProfileChange();
+    }
+  } catch {
+    /* best effort */
+  }
+  try {
+    resolveClientLogIdentity({ force: true });
+  } catch {
+    /* best effort */
+  }
+  const status = await servicesBridgeCall('getStatus');
+  return { ok: true, path: chosen, status };
 }
 
 /**
@@ -2264,6 +2339,9 @@ function noteTradeLogin(game = 'poe1') {
   if (searchWindow && !searchWindow.isDestroyed() && searchWindow.isVisible()) {
     searchWindow.webContents.send('nyxih:trade-search:login-ok', { game });
   }
+  if (servicesWindow && !servicesWindow.isDestroyed()) {
+    servicesWindow.webContents.send('nyxih:trade-search:login-ok', { game });
+  }
 }
 
 function getLiveSettings() {
@@ -2648,25 +2726,241 @@ async function resolveServicesPresenceLeague(game, settings) {
   return league || '';
 }
 
-/** Local presence profile: campaign tracker first, then the saved Services profile. */
+/**
+ * Latest own-character level-up and all characters found in Client.txt.
+ * The reader scans back beyond the campaign watcher's 256 KB prime and then
+ * follows appends incrementally, so characters who have not levelled in the
+ * last few minutes are still available. Changing areas alone does not write a
+ * character name or level to Client.txt.
+ */
+function resolveClientLogSnapshot({ force = false } = {}) {
+  try {
+    if (!clientLogIdentityReader) clientLogIdentityReader = createClientLogIdentityReader();
+    const logPath = settingsStore.get().clientLogPath || '';
+    if (!logPath) return { identity: null, characters: [] };
+    const identity = clientLogIdentityReader.read(logPath, { force });
+    return { identity, characters: clientLogIdentityReader.roster() };
+  } catch {
+    return { identity: null, characters: [] };
+  }
+}
+
+function resolveClientLogIdentity({ force = false } = {}) {
+  return resolveClientLogSnapshot({ force }).identity;
+}
+
+/**
+ * Build the Services character roster from saved entries and everything newly
+ * recognised in Client.txt (plus the campaign tracker / saved profile as
+ * fallbacks). Returns the auto identity (latest Client.txt level-up), the
+ * saved list and the active selection (manual override, else empty for Auto).
+ */
+function characterRosterStatus() {
+  const settings = settingsStore.get();
+  const services = settings.services || {};
+  const storedProfile = services.profile || {};
+  const storedRoster = Array.isArray(services.characters) ? services.characters : [];
+  const log = resolveClientLogSnapshot();
+  const tracker = campaignService?.state?.() || {};
+  const active = tracker.character || null;
+  const detected = [...(log.characters || [])];
+  if (active && active.name) {
+    detected.push({
+      name: active.name,
+      level: active.level,
+      className: active.className,
+      source: 'client'
+    });
+  }
+  if (storedProfile.poeCharacter) {
+    detected.push({
+      name: storedProfile.poeCharacter,
+      level: storedProfile.level,
+      className: null,
+      source: 'client'
+    });
+  }
+  const roster = mergeCharacterRoster(storedRoster, detected);
+  if (JSON.stringify(roster) !== JSON.stringify(storedRoster)) {
+    try {
+      settingsStore.update({ services: { characters: roster } });
+    } catch {
+      /* roster persistence is best effort */
+    }
+  }
+  const auto = pickIdentity({ logIdentity: log.identity, active, stored: storedProfile });
+  const requested = String(services.activeCharacter || '').trim();
+  const activeEntry = requested
+    ? roster.find((entry) => sameCharacterName(entry.name, requested)) || null
+    : null;
+  const resolved = activeEntry
+    ? { character: activeEntry.name, className: activeEntry.className, level: activeEntry.level }
+    : auto;
+  return { auto, roster, active: activeEntry ? activeEntry.name : '', activeEntry, resolved };
+}
+
+/**
+ * Save a manually entered character + level (first-time linking or an explicit
+ * manual override) and make it the active Services identity. The bridge then
+ * reads it through the normal profile resolver, so no extra server path is
+ * needed.
+ */
+function rememberManualCharacter({ name, level, className } = {}) {
+  const cleanName = String(name ?? '').trim();
+  const numericLevel = cleanLevel(level);
+  if (!CHARACTER_RE.test(cleanName)) {
+    const message = 'Enter the character name as shown in game (2–32 letters, numbers, spaces, or _ \' . -).';
+    return { ok: false, error: { code: 'character_invalid', field: 'poeCharacter', message }, message };
+  }
+  if (numericLevel == null) {
+    const message = 'Enter a character level from 1 to 100.';
+    return { ok: false, error: { code: 'level_invalid', field: 'level', message }, message };
+  }
+  const services = settingsStore.get().services || {};
+  const existing = (Array.isArray(services.characters) ? services.characters : []).find((item) =>
+    sameCharacterName(item.name, cleanName)
+  );
+  // Selecting an existing GGG/client roster character keeps its metadata and
+  // source; a brand-new manually typed character is tagged manual.
+  const entry = existing
+    ? normalizeCharacterEntry({
+        ...existing,
+        name: cleanName,
+        level: numericLevel,
+        className: className || existing.className,
+        source: existing.source || 'manual'
+      })
+    : manualCharacterEntry({ name: cleanName, level: numericLevel, className });
+  if (!entry) {
+    const message = 'Enter a valid character name and level (1–100).';
+    return { ok: false, error: { code: 'character_invalid', field: 'poeCharacter', message }, message };
+  }
+  const characters = mergeManualCharacter(services.characters || [], entry);
+  settingsStore.update({ services: { characters, activeCharacter: entry.name } });
+  return { ok: true, entry };
+}
+
+/**
+ * Pick a saved character (or Auto) as the Services identity. Changing the
+ * selection forces a profile refresh, which syncs the linked account/presence
+ * through the normal bridge path, and returns the fresh status.
+ */
+async function selectServicesCharacter(payload = {}) {
+  const requested = String(payload && payload.name != null ? payload.name : '').trim();
+  let target = '';
+  if (requested && requested.toLowerCase() !== 'auto') {
+    const roster = characterRosterStatus().roster;
+    const entry = roster.find((item) => sameCharacterName(item.name, requested));
+    if (!entry) {
+      const message = 'That character is not in your saved list. Refresh from Client.txt and try again.';
+      return { ok: false, error: { code: 'character_unknown', message }, message };
+    }
+    target = entry.name;
+  }
+  settingsStore.update({ services: { activeCharacter: target } });
+  try {
+    if (servicesBridge && typeof servicesBridge.handleProfileChange === 'function') {
+      await servicesBridge.handleProfileChange();
+    }
+  } catch {
+    /* best effort: status below still reflects the local selection */
+  }
+  const status = await servicesBridgeCall('getStatus');
+  return { ok: true, status };
+}
+
+/**
+ * Load the GGG account's characters for the Services dropdown. Uses the trade
+ * login session (PoE1 profile + character-window; PoE2 pathofexile2.com account
+ * API). Characters are saved into the roster; when the user has not chosen or
+ * linked a character yet, the newest GGG character becomes the active pick.
+ */
+async function loadServicesCharacters() {
+  if (SMOKE) {
+    return {
+      ok: false,
+      skipped: true,
+      // Never scan/merge the real roster in SMOKE: settings isolation is checked.
+      characters: null,
+      login: null,
+      account: '',
+      errors: []
+    };
+  }
+  let result;
+  try {
+    result = await fetchAccountCharacters({ games: ['poe1', 'poe2'] });
+  } catch (error) {
+    return {
+      ok: false,
+      characters: characterRosterStatus(),
+      login: null,
+      account: '',
+      errors: [{ game: 'all', error: String(error?.message || error || 'fetch-failed') }],
+      message: 'Could not load GGG characters.'
+    };
+  }
+  const fetched = Array.isArray(result.characters) ? result.characters : [];
+  const gggEntries = fetched.map((entry) => ({
+    name: entry.name,
+    level: entry.level,
+    className: entry.className,
+    source: 'ggg',
+    game: entry.game,
+    league: entry.league
+  }));
+  const services = settingsStore.get().services || {};
+  const storedRoster = Array.isArray(services.characters) ? services.characters : [];
+  if (gggEntries.length) {
+    const merged = mergeCharacterRoster(storedRoster, gggEntries);
+    settingsStore.update({ services: { characters: merged } });
+  }
+  const latest = fetched.find((entry) => entry.latest) || fetched[0] || null;
+  const activeRequested = String(settingsStore.get().services?.activeCharacter || '').trim();
+  const storedChar = String(settingsStore.get().services?.profile?.poeCharacter || '').trim();
+  const linked = Boolean(servicesBridge?.isLinked?.());
+  let activeChanged = false;
+  if (latest && !activeRequested && (!linked || !storedChar)) {
+    settingsStore.update({ services: { activeCharacter: latest.name } });
+    activeChanged = true;
+  }
+  if (activeChanged) {
+    try {
+      if (servicesBridge && typeof servicesBridge.handleProfileChange === 'function') {
+        await servicesBridge.handleProfileChange();
+      }
+    } catch {
+      /* best effort: status below still reflects the active selection */
+    }
+  }
+  const status = await servicesBridgeCall('getStatus');
+  return {
+    ok: true,
+    characters: characterRosterStatus(),
+    login: result.login || null,
+    account: result.account || '',
+    errors: result.errors || [],
+    status
+  };
+}
+
+/**
+ * Local presence profile: the user's saved character selection first, then the
+ * latest Client.txt level-up line, then the campaign tracker's active
+ * character, then the saved profile.
+ */
 async function resolveServicesPresenceProfile() {
   const settings = settingsStore.get();
   const game = settings.gameProfile === 'poe2' ? 'poe2' : 'poe1';
-  const stored = settings.services?.profile || {};
-  const tracker = campaignService?.state?.() || {};
-  const active = tracker.character || null;
-  const character =
-    (active && typeof active.name === 'string' && active.name.trim()) ||
-    stored.poeCharacter ||
-    stored.displayName ||
-    '';
-  const className = active?.className || null;
-  const rawLevel = active?.level != null ? active.level : stored.level;
-  const numericLevel = Number(rawLevel);
-  const level =
-    Number.isInteger(numericLevel) && numericLevel >= 1 && numericLevel <= 100 ? numericLevel : null;
+  const { resolved } = characterRosterStatus();
   const league = await resolveServicesPresenceLeague(game, settings);
-  return { game, league, character, className, level };
+  return {
+    game,
+    league,
+    character: resolved.character,
+    className: resolved.className,
+    level: resolved.level
+  };
 }
 
 /**
@@ -3034,6 +3328,7 @@ function createServicesRuntime(overrides = {}) {
   const getGameState =
     overrides.getGameState || (() => ({ running: gameRunning, focused: gameFocused }));
   const getLogStatus = overrides.getLogStatus || (() => servicesLogStatusSnapshot());
+  const getCharacters = overrides.getCharacters || (transport ? null : () => characterRosterStatus());
 
   const game =
     smokeGame ||
@@ -3084,6 +3379,7 @@ function createServicesRuntime(overrides = {}) {
     ...(overrides.identityTimeoutMs !== undefined ? { identityTimeoutMs: overrides.identityTimeoutMs } : {}),
     ...(overrides.shutdownTimeoutMs !== undefined ? { shutdownTimeoutMs: overrides.shutdownTimeoutMs } : {}),
     getProfile,
+    getCharacters,
     getGameState,
     getLogStatus,
     getPoeAccount: overrides.getPoeAccount || (smoke ? null : resolvePoeAccountForLink),
@@ -4244,11 +4540,41 @@ async function start() {
     closeServices: () => closeServicesWindow(),
     servicesMeta: () => buildServicesMeta(),
     servicesStatus: () => (servicesBridge ? servicesBridgeCall('getStatus') : Promise.resolve(servicesUnavailableStatus())),
-    servicesLink: (payload) => servicesBridgeCall('link', payload || {}),
-    servicesUpdateProfile: (payload) => servicesBridgeCall('updateProfile', payload || {}),
+    servicesLink: (payload) => {
+      const input = payload && typeof payload === 'object' ? payload : {};
+      if (input.manual) {
+        const saved = rememberManualCharacter({
+          name: input.poeCharacter,
+          level: input.level,
+          className: input.className
+        });
+        if (!saved.ok) return Promise.resolve(saved);
+      }
+      return servicesBridgeCall('link', input);
+    },
+    servicesUpdateProfile: (payload) => {
+      const input = payload && typeof payload === 'object' ? payload : {};
+      if (input.manual) {
+        const saved = rememberManualCharacter({
+          name: input.poeCharacter,
+          level: input.level,
+          className: input.className
+        });
+        if (!saved.ok) return Promise.resolve(saved);
+      }
+      return servicesBridgeCall('updateProfile', input);
+    },
+    servicesSelectCharacter: (payload) => selectServicesCharacter(payload || {}),
+    servicesCharacters: () => loadServicesCharacters(),
+    chooseClientLogPath: () => chooseClientLogPath(),
     servicesUnlink: (payload) => servicesBridgeCall('unlink', payload || {}),
     servicesSetPresence: (payload) => servicesBridgeCall('setPresence', payload || {}),
-    servicesRefreshProfile: () => servicesBridgeCall('refreshProfile'),
+    servicesRefreshProfile: () => {
+      // Refresh from Client.txt always forces a fresh scan of the log's latest
+      // level-up line, not just the bridge's short profile cache.
+      resolveClientLogIdentity({ force: true });
+      return servicesBridgeCall('refreshProfile');
+    },
     servicesBoard: (query) => servicesBridgeCall('board', query || {}),
     servicesMyListings: () => servicesBridgeCall('myListings'),
     servicesCreateListing: (payload) => servicesBridgeCall('createListing', payload || {}),
@@ -7747,6 +8073,10 @@ let priceTrapOk = false;
             levelValue: level ? level.value : null,
             characterReadonly: !!char && char.readOnly === true && char.getAttribute('aria-readonly') === 'true' && char.dataset.identityReadonly === '1',
             levelReadonly: !!level && level.readOnly === true && level.getAttribute('aria-readonly') === 'true' && level.dataset.identityReadonly === '1',
+            characterManual: !!char && char.dataset.identityManual === '1',
+            levelManual: !!level && level.dataset.identityManual === '1',
+            loginGggButton: !!modal?.querySelector('[data-action="login-ggg"]'),
+            locateButton: !!modal?.querySelector('[data-action="choose-client-log"]'),
             refreshButton: !!modal?.querySelector('[data-action="identity-refresh"]'),
             refreshLabel: modal?.querySelector('[data-action="identity-refresh"]')?.textContent.trim() || '',
             submitDisabled: !!submit?.disabled,
@@ -7796,11 +8126,14 @@ let priceTrapOk = false;
         /Optional/.test(missingBoth.displayPlaceholder) &&
         missingBoth.characterValue === '' &&
         missingBoth.levelValue === '' &&
-        missingBoth.characterReadonly &&
-        missingBoth.levelReadonly &&
+        !missingBoth.characterReadonly &&
+        !missingBoth.levelReadonly &&
+        missingBoth.characterManual &&
+        missingBoth.levelManual &&
+        missingBoth.locateButton &&
         missingBoth.refreshButton &&
         /Refresh from Client\.txt/.test(missingBoth.refreshLabel) &&
-        missingBoth.submitDisabled &&
+        !missingBoth.submitDisabled &&
         missingBoth.autoRowMissing &&
         missingBoth.missingAttr.includes('character') &&
         missingBoth.missingAttr.includes('level') &&
@@ -7817,9 +8150,11 @@ let priceTrapOk = false;
     const stillMissing = await readIdentityModal();
     const stillMissingOk = Boolean(
       stillMissing.open &&
-        stillMissing.submitDisabled &&
+        !stillMissing.submitDisabled &&
         stillMissing.characterValue === '' &&
         stillMissing.levelValue === '' &&
+        !stillMissing.characterReadonly &&
+        stillMissing.characterManual &&
         stillMissing.missingAttr.includes('character') &&
         stillMissing.missingAttr.includes('level')
     );
@@ -7833,9 +8168,10 @@ let priceTrapOk = false;
       missingLevel.open &&
         missingLevel.characterValue === 'NyxihTester' &&
         missingLevel.levelValue === '' &&
-        missingLevel.characterReadonly &&
-        missingLevel.levelReadonly &&
-        missingLevel.submitDisabled &&
+        !missingLevel.characterReadonly &&
+        !missingLevel.levelReadonly &&
+        missingLevel.characterManual &&
+        !missingLevel.submitDisabled &&
         missingLevel.missingAttr === 'level' &&
         /Level is not available from Client\.txt yet/.test(missingLevel.missingText) &&
         noLevelBridge.ok === false &&
@@ -7853,8 +8189,9 @@ let priceTrapOk = false;
       badCharacter.open &&
         badCharacter.characterValue === '' &&
         badCharacter.levelValue === '' &&
-        badCharacter.characterReadonly &&
-        badCharacter.submitDisabled &&
+        !badCharacter.characterReadonly &&
+        badCharacter.characterManual &&
+        !badCharacter.submitDisabled &&
         badCharacter.missingAttr.includes('character') &&
         badNameBridge.ok === false &&
         badNameBridge.error.code === 'character_invalid' &&

@@ -75,15 +75,20 @@ escrow, chat, account access, or real-money trading.
   separate username/password/signup.
 - The app stores a random service token locally (OS-protected storage); the
   server stores only its hash. Every Services request uses that bearer token.
-- **Character name + level are auto-read from Client.txt and required
-  (0.108.1).** The most recent level-up line (`<Name> (Class) is now level N`)
-  names the active character and level; the link and update dialogs show both
-  read-only ("auto from Client.txt") and refresh them when the profile changes,
-  with a **Refresh from Client.txt** control. If no character/level has been
-  read yet (the game is not running/logged in, or no level-up line was seen
-  yet), linking/saving is blocked with an instruction to open the game, log in
-  (and level once) and refresh. Character-level values sent by the renderer are
-  ignored — the main process overrides them with the auto-read profile.
+- **Character name + level come from GGG account characters first, with a
+  Client.txt / manual fallback and a dropdown (1.0.2; 0.108.1 fallback).**
+  Logging in with the normal trade-site login lets Nyxih fetch the account's
+  characters per realm (PoE1 character-window; PoE2 pathofexile2.com account
+  API) and show them in the Character dropdown (name · class · level · realm);
+  Level follows the selection. Missing sessions show Log in buttons. Recognised
+  characters are saved to the local roster and can be switched from the Post
+  new **Character shown to buyers** dropdown; that changes the active identity
+  (Auto follows the newest GGG character). Without a GGG login, the most recent
+  level-up line (`<Name> (Class) is now level N`) is auto-read from Client.txt
+  (fallback), with **Refresh from Client.txt** and **Locate Client.txt…**; a
+  first-time manual Character + Level entry is saved to the roster. The main
+  process still resolves and validates the character/level; raw renderer values
+  are not trusted by the bridge.
 - **Display name is optional (0.108.1).** A blank display name links with the
   character name as the public name; a custom display name can be set in the
   update dialog, and clearing it resets back to the character. The backend

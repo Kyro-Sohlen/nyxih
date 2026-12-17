@@ -1,10 +1,26 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1 (2026-12-17)
+**Status:** current as of 1.0.2 (2026-12-17)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.2 highlights (2026-12-17)
+
+- **Services identity uses GGG account characters + a Character dropdown.**
+  Logging in with the normal trade-site login loads the account's characters
+  (PoE1 character-window, PoE2 pathofexile2.com account API) into a Character
+  dropdown with name · class · level · realm; missing sessions show Log in
+  buttons. Recognised characters are saved to a local roster, and **Post new →
+  Character shown to buyers** switches which saved character Nyxih uses (Auto
+  follows the newest GGG character). **Link identity** works once a valid
+  character is selected and never sends missing/invalid/stale values. Fallbacks:
+  latest Client.txt level-up anywhere in the recent log (up to 128 MB; area
+  changes alone write no character/level), **Refresh from Client.txt**, a
+  first-time manual Character + Level entry saved to the roster, and **Locate
+  Client.txt…**. Non-Steam installs are found through standalone GGG folders,
+  other drives, Windows uninstall entries and the running game's own folder.
 
 ## 1.0.1 highlights (2026-12-17)
 

@@ -2,7 +2,9 @@
 
 **Status:** backend deployed 2026-12-16 and desktop/client wired live (v1.1,
 0.108.1; backend 0.1.2); desktop region settings/display removed 2026-12-17
-(legacy backend region stays accepted but is never sent, exposed or shown).
+(legacy backend region stays accepted but is never sent, exposed or shown);
+Services identity reads the **latest level-up line in Client.txt** in 1.0.2
+(full-log scan beyond the campaign tail; Link identity auto-refreshes).
 Feature spec: [SERVICES.md](SERVICES.md); backend
 architecture and the private-repo split: [SERVICES-ARCHITECTURE.md](SERVICES-ARCHITECTURE.md);
 preview history: [SERVICES-UI.md](SERVICES-UI.md).
@@ -62,12 +64,15 @@ numeric value can be shown for limits; keep the UI plain text.
   `contactDiscord` is accepted for backend compatibility but the current UI
   sends `''`; only Contact IGN is editable. Region is not collected or sent
   (a legacy `region` key supplied by an old caller is ignored).
-  **Character + level are authoritative from Client.txt / the campaign
-  tracker, not from the payload:** main force-reads the profile, requires a
-  valid character (2–32 letters/numbers/space/' . - _) and integer level 1–100,
-  ignores any client-sent `poeCharacter`/`level`, and fails *before any API
-  call* with `character_required` / `character_invalid` / `level_required`
-  (actionable message + `field`). Blank/omitted display name falls back to the
+  **Character + level are resolved in main, not trusted raw from the payload:**
+  the renderer selects a GGG account character / saved roster entry (or types a
+  first-time manual entry); main saves that as the active roster character,
+  then the profile resolver supplies it to the bridge. The bridge itself still
+  reads only the resolved profile, requires a valid character (2–32
+  letters/numbers/space/' . - _) and integer level 1–100, ignores raw
+  `poeCharacter`/`level` fields, and fails *before any API call* with
+  `character_required` / `character_invalid` / `level_required` (actionable
+  message + `field`). Blank/omitted display name falls back to the
   character. Main adds `poeAccount` when available, calls `POST /auth/link`
   (backend 0.1.2 also requires `poeCharacter` and allows a blank display name),
   stores the token, saves `settings.services.profile` (character + local
@@ -82,9 +87,28 @@ numeric value can be shown for limits; keep the UI plain text.
   field fails as `empty_update`. `level` is local only and never sent to the
   Worker. Also updates `settings.services.profile` (which no longer stores a
   region; legacy stored values are dropped on load and never re-saved).
-- `servicesRefreshProfile()` → `{ok, status}`. Force-reads the Client.txt
-  profile (after logging in / leveling / switching character) and emits a fresh
-  status; used by the identity modal's **Refresh from Client.txt** control.
+- `servicesRefreshProfile()` → `{ok, status}`. Force-scans Client.txt for the
+  latest level-up line (after logging in / leveling / switching character) and
+  emits a fresh status; used by the identity modal's **Refresh from Client.txt**
+  control and by the one-click Link identity retry. The profile resolver prefers
+  the active roster selection, then the latest log level-up, over the campaign
+  tracker and saved profile; the reader scans up to 128 MB back and then
+  follows appended lines, because changing areas alone writes no character name
+  or level.
+- `servicesCharacters()` → `{ok, characters, login, status, errors?}`. Fetches
+  the GGG account's characters for both realms through the existing trade-login
+  session (`www.pathofexile.com/api/profile` +
+  `/character-window/get-characters?accountName=<encoded>&realm=pc` for PoE1;
+  `pathofexile2.com/internal-api/my-account/characters?realm=poe2` for PoE2),
+  saves them into `settings.services.characters` with source `ggg`, reports
+  per-game `{loggedIn, loginRequired, error}` and, when the user has no chosen
+  or linked character yet, makes the newest GGG character the active pick.
+  Smoke runs return `{skipped:true}` and make no GGG requests.
+- `servicesSelectCharacter({name})` → `{ok, status}`. `'auto'` clears the
+  override; otherwise the name must exist in the roster. Updates
+  `settings.services.activeCharacter`, refreshes the profile, syncs `/me` and
+  presence when linked, and returns fresh status. Used by the **Post new →
+  Character shown to buyers** dropdown.
 - While linked, a Client.txt character change triggers one best-effort
   `PATCH /me {poeCharacter}` (plus `displayName` only when it still equaled the
   old character); custom display names are preserved and a failed sync never
@@ -218,14 +242,26 @@ Live incoming matching:
 - No sample sellers/listings/requests/reviews and no preview strip or demo
   buttons/toasts; unlinked users can browse, while posting/requesting/presence
   prompt the identity link modal.
-- Link/identity modal: **Character + Level are required, read-only and
-  auto-filled from Client.txt** (`status.profile`, then presence; update mode
-  falls back to the linked character/stored level) with a **Refresh from
-  Client.txt** control and inline missing-field message + disabled link/save
-  when they cannot be read. **Display name is optional** (blank → character;
-  update blank resets to character), Contact IGN, show level. Region is not
-  shown or collected. Save → `servicesLink`/`update`; Show unlink + "Delete
-  Services data" confirmation.
+- Link/identity modal: **GGG account characters are the primary Character
+  source.** `servicesCharacters()` fetches both realms through the trade-login
+  session (PoE1 `/api/profile` + `/character-window/get-characters`;
+  PoE2 pathofexile2.com `/internal-api/my-account/characters`), saves them in
+  the local roster and reports per-game login state; missing sessions show
+  **Log in to Path of Exile / Path of Exile 2** buttons that open the normal
+  trade login. The Character dropdown lists the roster (name · class · level ·
+  realm); Level follows the selection. The same roster powers the **Post new →
+  Character shown to buyers** dropdown, which calls `servicesSelectCharacter`
+  to switch the active identity (syncs `/me` character and presence when
+  linked; Auto follows the newest GGG character). Without a GGG login the
+  modal falls back to the **latest Client.txt level-up** (`status.profile`,
+  then presence; update mode falls back to the linked character/stored level),
+  with **Refresh from Client.txt**, **Locate Client.txt…**, and a first-time
+  manual Character + Level entry saved to the roster. Link identity/Save
+  force-reads Client.txt when nothing is selected and never sends a
+  link/update without valid values. **Display name is optional** (blank →
+  character; update blank resets to character), Contact IGN, show level.
+  Region is not shown or collected. Save → `servicesLink`/`update`; Show unlink
+  + "Delete Services data" confirmation.
 - **Your identity card:** the sidebar and My listings panel show the name +
   `L<level> · <class>` line, linked chip, **Source** row, auto-AFK chip,
   presence controls, Edit/unlink and Client.txt/Services status. Account,

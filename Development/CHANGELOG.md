@@ -1,5 +1,121 @@
 # Changelog
 
+## 1.0.2 - 2026-12-17 — Services identity from GGG account characters + Character dropdown
+
+### What the user reported / asked for
+
+- A friend who was already logged into the trade site opened **Link a Services
+  identity** while Services was open; Character and Level stayed empty, the
+  banner said Client.txt connected, and **Refresh from Client.txt** did nothing
+  after changing zones twice. The sender had a service posted; the friend could
+  not link to request it.
+- Then: allow a manual Character + Level entry on first link, save all
+  characters/levels that Nyxih later recognises from Client.txt, and show them
+  in a dropdown when posting so the user can pick which one Nyxih uses; also
+  find Client.txt for non-Steam installs.
+- Final direction (the one implemented as primary): **require the normal GGG
+  login and use the GGG account API to fetch the proper character list, then
+  let the user choose from a dropdown.** The friend was already logged in, so
+  this removes the Client.txt dependency and the non-Steam path problem for
+  identity entirely.
+
+### Root causes
+
+- Client.txt writes no character name or level on area changes; only a
+  level-up line carries the player's own identity (`: Name (Class) is now
+  level N`). Entering two zones therefore adds nothing for identity.
+- Services resolved its profile only from the campaign tracker (which primes
+  just the last 256 KB of Client.txt) and the saved profile. A character whose
+  last level-up was older than that tail left `profile.character` /
+  `profile.level` empty, so the fields, Refresh and Link appeared stuck.
+- There was no GGG character-list fetch, no roster, no manual first-link path,
+  and non-Steam installs in custom folders were not all probed.
+
+### Fix — GGG account characters + dropdown (primary)
+
+- **New `src/main/trade/account-characters.js`:** fetches the logged-in
+  account's characters through the existing trade-login session:
+  - PoE1: `GET /api/profile` (account with #discriminator) then
+    `GET /character-window/get-characters?accountName=<encoded>&realm=pc`
+    (verified live: returns Kyhro_Kinefus L50 Warden and Kyro_IG L75
+    Elementalist; newest `lastLoginTime` is marked `latest`).
+  - PoE2: `GET https://pathofexile2.com/internal-api/my-account/characters?realm=poe2&meta=latestCharacterId`
+    (the website's own API, found in its JS; maps `data[]` + `meta.latestCharacterId`).
+  - 401/403 yields per-game `{loggedIn:false, loginRequired:true}`; one
+    expired realm never hides the other realm's characters; invalid rows are
+    skipped; classes/levels are validated.
+- **Main:** `loadServicesCharacters()` (IPC `nyxih:services:characters`,
+  preload `servicesCharacters`) fetches both realms, merges characters into
+  `settings.services.characters` with source `ggg` (keeping manual/client
+  entries), and when the user has not chosen or linked a character yet makes the
+  newest GGG character active. `servicesSelectCharacter({name})` switches the
+  active character (or Auto), refreshes the profile, and syncs `/me` +
+  presence when linked. `noteTradeLogin` now notifies the Services window too.
+  SMOKE returns `{skipped:true}` before fetching and never touches settings.
+- **Identity modal:** Character is a **dropdown** of the roster (name · class ·
+  level · realm · source); Level follows the selection. Logged-out realms show
+  **Log in to Path of Exile / Path of Exile 2** buttons (opening the normal
+  trade login; the login-ok event + polling reload characters) plus **Refresh
+  characters**. Link/Save sends the selected roster entry; main saves it and
+  makes it active before the bridge links/updates.
+- **Post new:** a **Character shown to buyers** card has the same dropdown
+  (Auto — latest from Client.txt, or any saved character); changing it calls
+  `servicesSelectCharacter` so the identity/listing character follows.
+
+### Fix — fallbacks + roster + non-Steam Client.txt
+
+- **New `src/main/game/log-identity.js`:** scans the last level-up in
+  Client.txt back up to 128 MB and follows appends (partial lines, truncation,
+  path change, forced refresh); it also collects the latest level-up for every
+  character in the log. Live PoE2 log returns Kyro_SP Assassin 39; the latest
+  level-up also survives beyond the 256 KB campaign tail.
+- **New `src/main/game/character-roster.js`:** normalises entries
+  `{name, level, className, source: ggg|client|manual, game?, league?}`,
+  merges higher levels without downgrading a manual entry, and de-duplicates
+  names. `settings.services.characters` + `activeCharacter` persist the
+  roster; `settings.js` sanitises both. `pickIdentity()` prefers the active
+  selection, then latest Client.txt level-up, tracker and saved profile.
+- **Manual first link:** when no GGG character/Client.txt level-up is available,
+  Character and Level become editable; Link identity force-reads Client.txt
+  first, then validates manual name (2–32) + level (1–100), saves a manual
+  roster entry and links in one click. `rememberManualCharacter()` preserves
+  existing GGG/client metadata when a saved character is selected.
+- **Non-Steam discovery:** `settings.js` probes standalone Grinding Gear Games
+  folders and common game folders on C–H drives, Windows uninstall
+  `InstallLocation` entries, and the running game executable's own
+  `logs/Client.txt`; **Locate Client.txt…** in the identity modal opens a file
+  picker, updates the path, restarts the watchers and refreshes the profile.
+  `servicesRefreshProfile` forces a fresh log scan.
+- Docs updated: `docs/SERVICES-UI.md`, `docs/SERVICES-ONLINE.md`,
+  `docs/SERVICES.md`, README and FEATURES; audit now has check 126 for the
+  GGG/roster/non-Steam path. New tests: `account-characters.test.mjs` (5),
+  `character-roster.test.mjs` (3), `log-identity.test.mjs` (6), plus GGG
+  dropdown and Post-new character tests in `services-ui.test.mjs` and updated
+  manual-mode/identity expectations. Smoke was updated for editable fallback
+  fields, Locate Client.txt, and SMOKE isolation.
+
+### Verification
+
+- **Full suite: 534 pass / 0 fail**; overlay input audit **126 checks**;
+  release-notes checker pass.
+- **Live GGG fetch (this PC, existing sessions):** PoE1 logged in → account
+  `Ichih#2082`, characters Kyhro_Kinefus (Warden, 50, latest) and Kyro_IG
+  (Elementalist, 75); PoE2 session expired → `loginRequired: true` with no
+  missing-session exception (so the modal shows its login button). Live
+  Client.txt reader still returns Kyro_SP (Assassin, 39) while PoE2 is running.
+- **Source smoke:** `SMOKE_OK`, **85 captures**, 0 renderer errors,
+  `SMOKE_PRICE_OPEN` first **218 ms** / reopen **56 ms**, `servicesLinkOk:
+  true`; identity missing/link/update screenshots refreshed.
+- **Installed verification:** built and installed
+  `dist\Nyxih-1.0.2-setup.exe` (145,491,035 bytes) over 1.0.1 (exit 0);
+  installed `Nyxih.exe` is 1.0.2 and packaged `account-characters.js`,
+  `log-identity.js`, `character-roster.js`, `main.js`, `settings.js`,
+  `services-window.js`, `live-bridge.js` and `NOTICE.md` match source. Installed
+  smoke: `SMOKE_OK`, **stderr empty**, first **261 ms** / reopen **65 ms**. User
+  state restored; `Documents\Nyxih\Regex` byte-identical (2 files); installed
+  1.0.2 relaunched (8 processes).
+- Release: pending.
+
 ## 1.0.1 - 2026-12-17 — 20-listing Price Check + theme-proof Trade Search cards
 
 ### What the user asked for

@@ -14,6 +14,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { defaultGameProfileForLogs } = require('./game/identity');
+const { normalizeCharacterEntry } = require('./game/character-roster');
 const ThemeKit = require('../shared/themes.js');
 
 const DEFAULTS = {
@@ -70,6 +71,10 @@ const DEFAULTS = {
   // `profile` mirrors the backend user plus the local-only level.
   services: {
     baseUrl: '',
+    // Characters saved from Client.txt level-ups and manual first-link entry.
+    // `activeCharacter` is '' for Auto (latest Client.txt level-up).
+    characters: [],
+    activeCharacter: '',
     profile: {
       displayName: '',
       poeCharacter: '',
@@ -115,6 +120,7 @@ const LOG_CANDIDATES = {
 let cache = null;
 let filePath = null;
 let steamRootsCache = null;
+let standaloneRootsCache = null;
 
 function settingsPath() {
   if (!filePath) filePath = path.join(app.getPath('userData'), 'settings.json');
@@ -387,6 +393,17 @@ function sanitize(patch) {
       }
       if (Object.keys(profile).length) services.profile = profile;
     }
+    if (Array.isArray(patch.services.characters)) {
+      const characters = [];
+      for (const entry of patch.services.characters.slice(0, 100)) {
+        const clean = normalizeCharacterEntry(entry);
+        if (clean) characters.push(clean);
+      }
+      services.characters = characters;
+    }
+    if (typeof patch.services.activeCharacter === 'string') {
+      services.activeCharacter = patch.services.activeCharacter.trim().slice(0, 32);
+    }
     if (Object.keys(services).length) clean.services = services;
   }
 
@@ -416,6 +433,24 @@ function pickNewestFile(candidates) {
 function probeLogPaths(game = 'poe1') {
   const folder = game === 'poe2' ? 'Path of Exile 2' : 'Path of Exile';
   const candidates = new Set(LOG_CANDIDATES[game] || []);
+  // Standalone clients can live on any drive and outside the default GGG
+  // folder. Probe the usual standalone placements on every fixed drive so a
+  // non-Steam install is found even before its window/process is inspected.
+  for (const drive of ['C', 'D', 'E', 'F', 'G', 'H']) {
+    for (const base of [
+      `${drive}:\\Program Files (x86)\\Grinding Gear Games`,
+      `${drive}:\\Program Files\\Grinding Gear Games`,
+      `${drive}:\\Grinding Gear Games`,
+      `${drive}:\\Games\\Grinding Gear Games`,
+      `${drive}:\\Games`
+    ]) {
+      candidates.add(path.join(base, folder, 'logs', 'Client.txt'));
+    }
+  }
+  for (const root of standaloneRoots()) {
+    candidates.add(path.join(root, 'logs', 'Client.txt'));
+    candidates.add(path.join(root, folder, 'logs', 'Client.txt'));
+  }
   // Steam can keep games in libraries outside the default folder. Read them so
   // a second drive/install is found too.
   for (const steamRoot of steamRoots()) {
@@ -433,6 +468,39 @@ function probeLogPaths(game = 'poe1') {
   // the newest Client.txt; the old "first existing path" rule could silently
   // tail a stale log from an unused install.
   return pickNewestFile(candidates);
+}
+
+/**
+ * Install locations Windows knows for a standalone Path of Exile install.
+ * The uninstall registry entries usually carry the install folder; they are
+ * queried once and only used as extra Client.txt candidates.
+ */
+function standaloneRoots() {
+  if (standaloneRootsCache) return standaloneRootsCache;
+  const roots = new Set();
+  if (process.platform === 'win32') {
+    for (const key of [
+      'HKLM\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall',
+      'HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall',
+      'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall'
+    ]) {
+      try {
+        const out = execFileSync('reg', ['query', key, '/s', '/f', 'Path of Exile', '/d'], {
+          encoding: 'utf8',
+          timeout: 2500,
+          windowsHide: true
+        });
+        for (const line of out.split(/\r?\n/)) {
+          const match = /InstallLocation\s+REG_SZ\s+(.+?)\s*$/i.exec(line);
+          if (match && match[1]) roots.add(match[1].trim().replace(/"/g, ''));
+        }
+      } catch {
+        /* missing key, no standalone install, or reg unavailable */
+      }
+    }
+  }
+  standaloneRootsCache = [...roots];
+  return standaloneRootsCache;
 }
 
 /**

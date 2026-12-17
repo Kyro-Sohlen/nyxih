@@ -320,6 +320,7 @@ function createLiveBridge(options = {}) {
       : (fn, ms) => setTimeout(fn, ms);
 
   const getProfile = typeof options.getProfile === 'function' ? options.getProfile : () => ({});
+  const getCharacters = typeof options.getCharacters === 'function' ? options.getCharacters : null;
   const getGameState =
     typeof options.getGameState === 'function'
       ? options.getGameState
@@ -827,8 +828,14 @@ function createLiveBridge(options = {}) {
       error: logStatus.error || null,
       afk: Boolean(logStatus.afk || logAfk)
     };
-    const baseUrl = currentBaseUrl();
-    return {
+  const baseUrl = currentBaseUrl();
+  let characters = null;
+  try {
+    characters = getCharacters ? getCharacters() : null;
+  } catch {
+    characters = null;
+  }
+  return {
       ok: true,
       linked: isLinked,
       online: Boolean(backendOnline),
@@ -841,14 +848,15 @@ function createLiveBridge(options = {}) {
       baseUrl,
       user: isLinked && user ? safeUser(user) : null,
       presence: isLinked ? presenceModel(safeProfile) : null,
-      profile: {
-        game: safeProfile.game || null,
-        league: safeProfile.league || null,
-        character: safeProfile.character || null,
-        className: safeProfile.className || null,
-        level: safeProfile.level == null ? null : safeProfile.level
-      },
-      log: logView,
+    profile: {
+      game: safeProfile.game || null,
+      league: safeProfile.league || null,
+      character: safeProfile.character || null,
+      className: safeProfile.className || null,
+      level: safeProfile.level == null ? null : safeProfile.level
+    },
+    characters,
+    log: logView,
       lastError: lastError ? { code: lastError.code, message: lastError.message } : null
     };
   }

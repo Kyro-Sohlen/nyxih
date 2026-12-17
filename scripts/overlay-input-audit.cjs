@@ -1404,7 +1404,7 @@ check(
     return (
       js.includes('function identityAutoValues()') &&
       js.includes('function identityAutoIssue()') &&
-      js.includes('function syncIdentityAutoFields()') &&
+      js.includes('function syncIdentityAutoFields(') &&
       js.includes('function refreshIdentityFromClient()') &&
       js.includes('function reloadStatusForIdentity()') &&
       js.includes('servicesRefreshProfile') &&
@@ -1462,7 +1462,12 @@ check(
       !main.includes('#identity-region') &&
       main.includes('missingBoth.fields === 5') &&
       bridge.includes('region') === false &&
-      ui.includes('Character** and **Level** are read-only fields auto-read from Client.txt') &&
+      ui.includes('GGG account characters are the primary Character source') &&
+      ui.includes('Character dropdown') &&
+      js.includes('data-identity-character-select="1"') &&
+      js.includes('function loadGggCharacters(') &&
+      js.includes('data-action="login-ggg"') &&
+      js.includes('data-post-character="1"') &&
       ui.includes('Display name** is optional') &&
       ui.includes('The Contact field is IGN-only') &&
       design.includes('Display name is optional') &&
@@ -1470,7 +1475,7 @@ check(
       design.includes('auto-read from Client.txt')
     );
   })(),
-  'The identity modal must read character+level from Client.txt as read-only required fields (with Refresh from Client.txt and missing-field gating), keep display name optional with a character fallback, and let the main bridge reject spoofed/missing values before any API call'
+  'The identity modal must load GGG account characters into a Character dropdown (with login buttons when a session is missing), keep Client.txt/manual fallback + Refresh from Client.txt, keep display name optional with a character fallback, and let main resolve/validate character and level before the bridge calls the API'
 );
 check(
   'Services AFK and party/area auto-sync run through the live Client.txt bridge without sending game input',
@@ -2904,6 +2909,54 @@ check(
     );
   })(),
   'The tray menu must add Join the Nyxih Discord and Tip Nyxih on Ko-fi between Services and Exit, each opening its exact https URL through shell.openExternal only when clicked (never on startup)'
+);
+
+check(
+  'Services uses GGG account characters for the identity/post dropdown (with login buttons), saves recognised characters, falls back to latest Client.txt level-up/manual entry, and finds non-Steam Client.txt',
+  read('src/main/trade/account-characters.js').includes('POE1_PROFILE_URL') &&
+    read('src/main/trade/account-characters.js').includes('POE1_CHARACTERS_URL') &&
+    read('src/main/trade/account-characters.js').includes('POE2_CHARACTERS_URL') &&
+    read('src/main/trade/account-characters.js').includes('function fetchAccountCharacters') &&
+    read('src/main/main.js').includes("const { fetchAccountCharacters } = require('./trade/account-characters')") &&
+    read('src/main/main.js').includes('async function loadServicesCharacters()') &&
+    read('src/main/main.js').includes('servicesCharacters: () => loadServicesCharacters()') &&
+    read('src/main/main.js').includes('servicesSelectCharacter: (payload) => selectServicesCharacter') &&
+    read('src/main/main.js').includes('resolveClientLogIdentity({ force: true })') &&
+    read('src/main/main.js').includes('function rememberManualCharacter(') &&
+    read('src/main/main.js').includes('function characterRosterStatus()') &&
+    read('src/main/main.js').includes('if (input.manual) {') &&
+    read('src/main/main.js').includes('chooseClientLogPath') &&
+    read('src/main/main.js').includes("servicesWindow.webContents.send('nyxih:trade-search:login-ok'") &&
+    read('src/main/ipc.js').includes("ipcMain.handle('nyxih:services:characters'") &&
+    read('src/main/ipc.js').includes("ipcMain.handle('nyxih:services:select-character'") &&
+    read('src/preload/preload.js').includes('servicesCharacters:') &&
+    read('src/preload/preload.js').includes('chooseClientLogPath:') &&
+    read('src/main/settings.js').includes('characters: []') &&
+    read('src/main/settings.js').includes('activeCharacter:') &&
+    read('src/main/settings.js').includes('for (const drive of [') &&
+    read('src/main/settings.js').includes('function standaloneRoots()') &&
+    read('src/renderer/js/services-window.js').includes('async function loadGggCharacters(') &&
+    read('src/renderer/js/services-window.js').includes('async function loginGgg(') &&
+    read('src/renderer/js/services-window.js').includes('data-action="login-ggg"') &&
+    read('src/renderer/js/services-window.js').includes('data-identity-character-select="1"') &&
+    read('src/renderer/js/services-window.js').includes('function postCharacterMarkup()') &&
+    read('src/renderer/js/services-window.js').includes('data-post-character="1"') &&
+    read('src/renderer/js/services-window.js').includes('async function selectPostCharacter(') &&
+    read('src/renderer/js/services-window.js').includes('data-action="choose-client-log"') &&
+    read('src/renderer/js/services-window.js').includes('data-identity-manual="1"') &&
+    read('src/renderer/js/services-window.js').includes('Nyxih will save them') &&
+    read('test/account-characters.test.mjs').includes('PoE1 characters load through the session profile') &&
+    read('test/character-roster.test.mjs').includes('roster keeps every recognised character') &&
+    read('test/log-identity.test.mjs').includes('reader finds the last level-up beyond the 256 KB campaign prime tail') &&
+    read('test/services-ui.test.mjs').includes('GGG account characters load into the identity dropdown') &&
+    read('test/services-ui.test.mjs').includes('Post new character dropdown lists GGG characters') &&
+    read('docs/SERVICES-UI.md').includes('GGG account characters are the primary Character source') &&
+    read('docs/SERVICES-UI.md').includes('Character shown to buyers') &&
+    read('docs/SERVICES-ONLINE.md').includes('servicesCharacters()') &&
+    read('docs/SERVICES-ONLINE.md').includes('servicesSelectCharacter({name})') &&
+    read('docs/SERVICES.md').includes('Character name + level come from GGG account characters first') &&
+    !read('src/renderer/js/services-window.js').includes('no trade-site login is needed'),
+  'Logging in with the normal GGG trade session must load the account characters (PoE1 character-window / PoE2 pathofexile2.com account API) into the identity Character dropdown and Post new character picker; missing sessions must prompt login; recognised characters must be saved; Client.txt latest-level-up/manual first-link fallback and Locate Client.txt must remain; non-Steam install folders must be probed; the old claim that no trade-site login is needed must be gone'
 );
 
 for (const entry of checks) {
