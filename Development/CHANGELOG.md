@@ -114,7 +114,17 @@
   smoke: `SMOKE_OK`, **stderr empty**, first **261 ms** / reopen **65 ms**. User
   state restored; `Documents\Nyxih\Regex` byte-identical (2 files); installed
   1.0.2 relaunched (8 processes).
-- Release: pending.
+- **Release:** CI run
+  [50174215868](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50174215868)
+  passed (tag `v1.0.2`, commit `1c25ef2d`). Release URL:
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.2 (published
+  2026-12-17 22:40 UTC). Assets: `Nyxih-1.0.2-setup.exe` (145,503,630 bytes;
+  SHA-512
+  `IqUeSU9KpERQymkKyVMF40GFFw/VNt+PE91Xh1uTqyDwOSTMnaCDjcFgy+9TGs5L0hq3lqKBxyj72owoBb2GpA==`
+  matches `latest.yml`), `Nyxih-1.0.2-portable.exe` (129,863,231 bytes; MZ),
+  `Nyxih-1.0.2-setup.exe.blockmap` (152,164 bytes) and `latest.yml`
+  (version 1.0.2). Custom 1.0.2 release notes published; latest-download URLs
+  returned 200.
 
 ## 1.0.1 - 2026-12-17 — 20-listing Price Check + theme-proof Trade Search cards
 
