@@ -67,7 +67,16 @@
   `price-window.js` match source. Installed smoke: `SMOKE_OK`, **stderr empty**,
   first **255 ms** / reopen **64 ms**. User state restored;
   `Documents\Nyxih\Regex` byte-identical (2 files); installed 0.110.9 relaunched.
-- **Release:** pending.
+- **Release:** CI run
+  [50133487225](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50133487225)
+  passed (tag `v0.110.9`, commit `3431e440`). Release URL:
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.110.9. Assets:
+  `Nyxih-0.110.9-setup.exe` (145,465,682 bytes; SHA-512
+  `yjVEWe2Yj+emchaUlVKIu6SMjZVN21YfrsRYgZXSAquBmMXoHVuZ3KlnAu9O7nZl3la99FJWIJ2tBd7RD3V4Vg==`
+  matches `latest.yml`), `Nyxih-0.110.9-portable.exe` (129,837,582 bytes; MZ),
+  `Nyxih-0.110.9-setup.exe.blockmap` (152,040 bytes) and `latest.yml`
+  (version 0.110.9). Custom release notes published; latest-download and docs
+  URLs returned 200.
 
 ### Files changed
 
