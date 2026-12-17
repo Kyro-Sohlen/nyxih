@@ -89,7 +89,24 @@ family fallback accepts both old and new names.
   regexNarrowOk, servicesLinkOk, communityLinksOk, themeWiringOk all true;
   0 renderer errors, 0 hotkey failures. Installed app launched normally (6
   processes); user settings restored and real Regex untouched.
-- Release record added after the tagged build passes.
+- **CI portability fix:** the first CI run (49964960474) failed the overlay
+  audit because the new check read `data/poe2/game/meta.json`, which is
+  untracked (the game export stays local; only the DB/manifest/docs are
+  committed). Removed that read and verified the audit against a
+  tracked-files-only checkout (`git archive`); the manifest still carries the
+  game version/build and the docs still assert 1.0.0c.
+- **Release record:** tag `v0.108.6` → commit `2bdd59ec` (main; feature commit
+  `e4c21a38`), release
+  [v0.108.6](https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.108.6)
+  published 2026-12-17 03:13 UTC with `Nyxih-0.108.6-setup.exe`
+  (145,432,274 bytes), `Nyxih-0.108.6-portable.exe` (129,803,686 bytes, MZ),
+  `Nyxih-0.108.6-setup.exe.blockmap` and `latest.yml`; downloaded setup
+  SHA-512 matches `latest.yml`; portable is a valid MZ; release body set to the
+  0.108.6 player notes; all release media/download URLs return 200. CI workflow
+  run [49965150065](https://github.com/Kyro-Sohlen/nyxih/actions/runs/49965150065)
+  passed in 4m56s (install, validate, audit, portable+NSIS build, metadata,
+  attach). The local installed build predates only the one-line audit-script
+  fix; app code and DB are identical.
 
 ## 0.108.5 - 2026-12-17 — Price Check clarity, smart defaults/Vaal caps, privacy pass
 
