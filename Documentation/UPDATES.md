@@ -1,17 +1,18 @@
 # Updates and releases
 
-Two independent things update, and they have different risk profiles. Keeping them
-separate is what lets a new league ship without reinstalling the app.
+Two kinds of files ship with a release: the campaign guide files and the app
+binary. They have different risk profiles; the app binary can update itself,
+while campaign guide files come with a release (or a manual user-data override).
 
-## 1. Campaign data (frequent, safe)
+## 1. Campaign guide files (bundled with releases)
 
-`version.json` at the repo root is the manifest. It carries `dataVersion` and the
-raw URLs for each game's campaign JSON:
+`version.json` at the repo root is the release manifest. It carries
+`latestAppVersion`, download URLs and a `dataVersion` label for reference:
 
 ```json
 {
-  "latestAppVersion": "0.3.0",
-  "dataVersion": "0.1.0-sample",
+  "latestAppVersion": "1.0.0",
+  "dataVersion": "1.0-guide-nyxih-7",
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",
     "poe2": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe2-campaign.json"
@@ -19,26 +20,36 @@ raw URLs for each game's campaign JSON:
 }
 ```
 
-The updater (M5) will:
+Campaign guide files (`data/poe1-campaign.json`, `data/poe2-campaign.json`) are
+built into each release under the app's `data/` folder. At load time Nyxih checks
+`%APPDATA%\Nyxih\data\` first and falls back to the bundled copy, so an advanced
+user can drop a replacement JSON there without touching the app directory. There
+is currently **no automatic background download of campaign JSON**; refresh the
+app (or replace the override file yourself) to pick up new campaign data.
 
-1. `GET https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/version.json`
-2. Compare `dataVersion` with the local `dataVersion` shown in the UI.
-3. If newer, download each campaign file, verify it parses and matches the schema,
-   and write it to `%APPDATA%\Nyxih\data\` — never into the app directory.
-4. Keep the previous copy for rollback; a bad download must not brick the app.
-
-That directory already wins over the bundled `data/` at load time, so no restart
-is strictly required — the next read picks it up.
-
-**League cadence:** curating a new league means editing `data/poe1-campaign.json`,
-bumping `dataVersion`, and pushing. Users get it on their next check.
+**League cadence:** curating a new league means editing `data/poe1-campaign.json`
+and/or `data/poe2-campaign.json`, bumping `dataVersion`, and shipping it in a
+release.
 
 ## 2. The app binary (rare, disruptive)
 
 `latestAppVersion` plus `downloads.portable` / `downloads.installer` point at the
-latest GitHub release assets. Nyxih only *notifies* — it never downloads or executes
-a binary on its own. A self-updating overlay that can push code to a machine is not
-a thing this project should become.
+latest GitHub release assets. Installed builds use Electron's updater against the
+GitHub release (`latest.yml` + installer checksum):
+
+- **On startup (packaged builds):** Nyxih checks for a newer release for up to a few
+  seconds. If one is available it downloads it in the background, shows the short
+  **Updating Nyxih** splash, then installs and relaunches. If there is no update, or
+  the check/download/install fails, the current build starts normally.
+- **Hourly:** a later check only reports that an update is available; it does not
+  silently install.
+- **Settings → Updates:** manual check, download and install/restart controls.
+- `electron-updater` verifies the installer against the SHA-512 in `latest.yml`.
+  Builds are unsigned (see below), so the checksum is the integrity check.
+
+This replaced the earlier notify-only design in 0.99.4; users who do not want
+startup updates can avoid installing newer releases or use the portable build and
+check manually.
 
 ## Cutting a release
 
@@ -68,10 +79,11 @@ how you ship a version that points at itself.
 
 ## Why two channels
 
-- Data errors are recoverable in one click and affect only text shown on screen.
-- Binary errors are not: an overlay that crashes on start leaves the user with a
-  fullscreen game and no UI. Hence notify-only, and hence the bundled fallback copy
-  of every JSON file.
+- Campaign data errors are recoverable by using the bundled file or removing a
+  bad user-data override; they affect only text shown on screen.
+- Binary errors are harder to recover from, so startup auto-update keeps the current
+  build running if the check/download/install fails, and the bundled fallback copy
+  of every JSON file remains available.
 
 ## Signing
 

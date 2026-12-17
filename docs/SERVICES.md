@@ -16,7 +16,8 @@ Leveling/Map/Challenges/Other use Title + Details + spots + price, Crafting
 keeps its fields, Bulk keeps its details plus price with optional
 title/description, Game & League sit in a separate card, and Publish moves
 under the live preview as a matte-green button. See
-[`SERVICES-UI.md`](SERVICES-UI.md).
+[`SERVICES-UI.md`](SERVICES-UI.md). **1.0.0** (2026-12-17) is the first stable
+release of Nyxih, including this Services UI.
 The backend (v0.1.2) runs at `https://services.nyxih.com` (fallback
 `nyxih-services.kyro-sohlen.workers.dev`). Its source, migrations and
 deployment runbook live in the private `Kyro-Sohlen/nyxih-services` repo; the
@@ -568,7 +569,7 @@ are the only outbound community/support links; the repository remains
 - **Settings → About:** a “Community & support” row with the official dark
   “Support me on Ko-fi” banner first (`#about-kofi`, `kofi-banner-dark.png`,
   ~252×51, linking to Ko-fi), then **Join the Discord** and **Repository** text
-  links, plus “Nyxih is free and GPL-3.0. Tips are optional and unlock nothing.”
+  links, plus “Nyxih is free and GPL-3.0-only. Tips are optional and unlock nothing.”
   There is no separate Tip text link and no stacked badge in-app.
 - **Services (slim):** no Ko-fi and no sidebar community block; the Services
   window and its sidebar have zero external links (the sidebar ends at Stay

@@ -1096,7 +1096,8 @@ check(
     read('src/renderer/styles/search-ggg.css').includes('--ggg-corrupt: var(--poe-mod-corrupt)') &&
     read('src/renderer/styles/search-ggg.css').includes('@font-face') &&
     read('src/renderer/styles/search-ggg.css').includes('font-family: "Fontin SmallCaps"') &&
-    read('src/renderer/styles/search-ggg.css').includes('background: linear-gradient(180deg, color-mix(in srgb, var(--text) 5%, transparent), color-mix(in srgb, var(--text) 2%, transparent))') &&
+      read('src/renderer/styles/search-ggg.css').includes('background: #000;') &&
+      read('src/renderer/styles/search-ggg.css').includes('.result-card.ggg-card.rarity-frame-unique {\n  border-color: color-mix(in srgb, var(--poe-rarity-unique) 48%, transparent);\n  background: #000;\n}') &&
     read('src/renderer/styles/search-ggg.css').includes('border-left: 2px solid var(--stroke-strong)') &&
     read('src/renderer/styles/search-ggg.css').includes('.ggg-head {') &&
     read('src/renderer/styles/search-ggg.css').includes('background: transparent;') &&
@@ -2765,7 +2766,7 @@ check(
       settings.includes(kofiBanner) &&
       settings.includes('data-action="open-link" data-url="${esc(LINKS.discord)}" id="about-discord">Join the Discord') &&
       settings.includes('data-action="open-link" data-url="${esc(LINKS.repository)}" id="about-repository">Repository') &&
-      settings.includes('Nyxih is free and GPL-3.0. Tips are optional and unlock nothing.') &&
+      settings.includes('Nyxih is free and GPL-3.0-only. Tips are optional and unlock nothing.') &&
       settings.indexOf('id="about-kofi"') < settings.indexOf('id="about-discord"') &&
       settings.indexOf('id="about-discord"') < settings.indexOf('id="about-repository"') &&
       (aboutBlock.match(/data-action="open-link"/g) || []).length === 3 &&

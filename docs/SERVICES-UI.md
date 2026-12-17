@@ -4,7 +4,7 @@
 (2026-12-16); community/support links in **0.108.2** (2026-12-16); SLIM
 community layout in **0.108.3** (2026-12-16); region-free Services and trimmed
 identity card (2026-12-17); **Post new** form simplification (0.110.10,
-2026-12-17). The Services menu, window and
+2026-12-17); **1.0.0 stable** (2026-12-17). The Services menu, window and
 incoming-request popup run on the main-process bridge to the live backend
 (`services.nyxih.com`; backend source/ops are private in
 `Kyro-Sohlen/nyxih-services`; see
@@ -55,7 +55,7 @@ end of this file as history.
 | Incoming request popup | A **standalone bottom-centre window** (its own BrowserWindow, 468×188) — not a modal in Services, and it opens even while the big Services window is closed. It shows only: **New request**, the Nyxih divider, one line `@From Astra: Requested to join "T16 Waystone carry — 5 runs" for "30 Chaos"`, then **Invite** and **Decline**. Invite accepts + sends one `/invite Astra`; Decline closes the popup and sends one `/w Astra Your request for "…" was declined.`. No cards, message, code, reply/invite copy blocks or explanatory copy. Copy-fallback and server errors stay inside the popup as a notice. |
 | Request modal | Buyer-side modal showing the server whisper `/w Character requests: …` (no product code), Copy whisper and **Send request** (one click = one game action; copy fallback when direct send fails, never retried). Closing without sending cancels the prepared server request. |
 | Reviews / Report / How it works | Live seller reviews (completed-request-only rule), report reasons/note submitted to moderation, and the safety/flow explanation. |
-| Community & support (rail footer) | Companion **rail footer** (below Settings): 36px Discord icon button (`#rail-discord`, 22px inline SVG, “Join the Nyxih Discord”), a 20×1 `.rail-sep`, then the official Ko-fi cup button (`#rail-kofi`, `kofi-cup-white.png`, “Tip Nyxih on Ko-fi”); icon-only, no visible text. The **topbar** keeps only the 34px close button with a neutral hover (no red/pink, centred glyph). **Settings → About**: official dark “Support me on Ko-fi” banner (`#about-kofi`, 252×51) followed by Join the Discord and Repository links and “Nyxih is free and GPL-3.0. Tips are optional and unlock nothing.” Companion Services menu footer: one quiet muted line — “Need help or feedback? Join the Nyxih Discord”. The Services window/sidebar has **no** Ko-fi and no community block and zero external links. Tray menu: Join the Nyxih Discord and Tip Nyxih on Ko-fi (unchanged). Explicit clicks only; opened through the main-process https-only `openExternal` gate (`http:`/`javascript:` blocked). Nothing appears in popups, request/identity modals or forms, and nothing opens automatically. |
+| Community & support (rail footer) | Companion **rail footer** (below Settings): 36px Discord icon button (`#rail-discord`, 22px inline SVG, “Join the Nyxih Discord”), a 20×1 `.rail-sep`, then the official Ko-fi cup button (`#rail-kofi`, `kofi-cup-white.png`, “Tip Nyxih on Ko-fi”); icon-only, no visible text. The **topbar** keeps only the 34px close button with a neutral hover (no red/pink, centred glyph). **Settings → About**: official dark “Support me on Ko-fi” banner (`#about-kofi`, 252×51) followed by Join the Discord and Repository links and “Nyxih is free and GPL-3.0-only. Tips are optional and unlock nothing.”; a legal line below links `NOTICE.md` and `PRIVACY.md`. Companion Services menu footer: one quiet muted line — “Need help or feedback? Join the Nyxih Discord”. The Services window/sidebar has **no** Ko-fi and no community block and zero external links. Tray menu: Join the Nyxih Discord and Tip Nyxih on Ko-fi (unchanged). Explicit clicks only; opened through the main-process https-only `openExternal` gate (`http:`/`javascript:` blocked). Nothing appears in popups, request/identity modals or forms, and nothing opens automatically. |
 
 Refreshed live screenshots live in `Documentation/media/`:
 
@@ -143,7 +143,7 @@ and release notes; the in-app copies are `src/renderer/assets/kofi-cup-white.png
   close X (neutral hover, no red). Settings → About keeps the
   “Community & support” row with the official dark “Support me on Ko-fi” banner
   (`#about-kofi`, 252×51) first, then **Join the Discord** and **Repository**
-  links and “Nyxih is free and GPL-3.0. Tips are optional and unlock nothing.”
+  links and “Nyxih is free and GPL-3.0-only. Tips are optional and unlock nothing.”
   The Services menu footer carries a single quiet muted link — “Need help or
   feedback? Join the Nyxih Discord” — and the Services window/sidebar has no
   Ko-fi, no community block and no external links. The tray menu keeps both

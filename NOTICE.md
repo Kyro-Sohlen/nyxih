@@ -1,0 +1,143 @@
+# Nyxih — notices, credits and third-party attributions
+
+**Applies to:** Nyxih 1.0.0 for Windows and the source in this repository.
+**Project:** Nyxih — an unofficial, fan-made campaign companion, overlay, Price Check and Trade Search tool for Path of Exile 1 and Path of Exile 2.
+**Repository:** <https://github.com/Kyro-Sohlen/nyxih> · **Licence:** GPL-3.0-only ([LICENSE](LICENSE))
+**Last updated:** 2026-12-17
+
+This file records the licence, copyright and attribution information for Nyxih. It is
+informational and does not replace the full licence texts of the components named here.
+See also [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md), [docs/1.0.0.md](docs/1.0.0.md)
+and [Documentation/TOS-NOTES.md](Documentation/TOS-NOTES.md).
+
+## 1. Nyxih licence and copyright
+
+- Nyxih is free and open-source software under the **GNU General Public License,
+  version 3 only** (`GPL-3.0-only`). The full licence text is in [LICENSE](LICENSE).
+  Copyright (C) 2026 Nyxih contributors.
+- The corresponding source for release binaries is this repository at the matching
+  release tag — `v1.0.0` for the 1.0.0 release. Build instructions are in the
+  [README](README.md).
+- Nyxih is provided **without warranty**, including the warranty and liability terms in
+  sections 15–17 of the GPL.
+- Nyxih's original code, user interface, documentation, branding and assets are the work
+  of Nyxih contributors and are licensed under `GPL-3.0-only`, **except** for the
+  third-party software, fonts, data, marks and screenshots identified below, which remain
+  under their own terms and are **not** relicensed by Nyxih's licence.
+- Nyxih was previously published as **Sarn** through 0.96.x; earlier releases remain in
+  the repository history under that name.
+
+## 2. Fan project and Path of Exile
+
+- Nyxih is an **unofficial fan project**. It is **not affiliated with, endorsed by,
+  sponsored by, or approved by Grinding Gear Games** (GGG) in any way.
+- **Path of Exile**, **Path of Exile 2**, and their names, logos, item data, icons,
+  artwork, text and other content and trademarks are the property of Grinding Gear Games
+  and their respective owners. Nothing in Nyxih or its GPL licence grants rights to that
+  material.
+- Nyxih is a separate executable that runs alongside the game. It does not modify game
+  files, read game memory or automate gameplay. It reads the game's own `Client.txt` log,
+  the clipboard and (on explicit request) a user-selected screen region, and it sends a
+  single game input only on an explicit user action — see
+  [Documentation/TOS-NOTES.md](Documentation/TOS-NOTES.md) for the behaviour map.
+- GGG's third-party policy is published at
+  <https://www.pathofexile.com/developer/docs/index#policy>. GGG permits independent
+  executables but does not encourage them, and it can change its policy. This notice
+  states non-affiliation; it is not a claim that GGG reviewed or approved Nyxih.
+
+## 3. Third-party software
+
+Nyxih is built with the following software. Versions are those used for the 1.0.0 build;
+the full licence texts are distributed with the corresponding packages and, for Electron
+and Chromium, with the packaged application.
+
+| Component | Version | Licence | Copyright / notes |
+| --- | --- | --- | --- |
+| Electron | 45.6.1 | MIT | Copyright Electron contributors and GitHub Inc. Packaged builds include `LICENSE.electron.txt`. |
+| Chromium | bundled with Electron 45 | BSD-style and other open-source licences | Third-party licence notices are in `LICENSES.chromium.html`, shipped with packaged builds. |
+| electron-overlay-window | 5.0.1 | MIT | Copyright Alexander Drozdov. |
+| electron-updater | 6.8.11 | MIT | Copyright Loopline Systems and contributors. |
+| uiohook-napi | 1.5.5 | MIT | Copyright Alexander Drozdov. |
+| ws | 8.23.2 | MIT | Copyright Einar Otto Stangvik and contributors. |
+| electron-builder (build-time) | 26.18.0 | MIT | Copyright Vladimir Krivosheev and contributors. |
+| esbuild (build-time) | 0.28.2 | MIT | Copyright esbuild contributors. |
+
+- npm dependencies installed transitively under `node_modules/` keep their own licences;
+  see `package-lock.json` and the `LICENSE`/`NOTICE` files in each package.
+- Electron itself bundles Chromium, Node.js and other components under their own
+  licences; those notices are the ones shipped in `LICENSE.electron.txt` and
+  `LICENSES.chromium.html`. Nothing in this repository re-licenses those components.
+- The names and marks of these projects are used for identification only; no endorsement
+  or sponsorship is implied.
+
+## 4. Fontin typeface
+
+- Nyxih embeds **Fontin** (regular) and **Fontin SmallCaps** webfonts as `@font-face`
+  data in [`src/renderer/styles/search-ggg.css`](src/renderer/styles/search-ggg.css), so
+  item names and stat lines match the game's typography.
+- Fontin is **a font by Jos Buivenga (exljbris) → www.exljbris.com**. The copyright and
+  all other rights in the font remain with Jos Buivenga.
+- Fontin is used under the **exljbris Free Font License Agreement**
+  (<https://www.exljbris.com/eula.html>), not under GPL-3.0-only and not under the SIL
+  Open Font License. **Fontin is not covered by Nyxih's GPL licence.** Its terms include:
+  free for personal and commercial use; embedding in programs and `@font-face` embedding
+  are allowed, with the attribution notice in CSS and/or a link to exljbris; the font may
+  not be sold or distributed (including online or on media) without permission;
+  modification is limited to your own use; it remains Jos Buivenga's intellectual
+  property; and exljbris accepts no liability for its use.
+- The required attribution is present in the CSS header and in the Trade Search results
+  footer: **“Typeface: Fontin by Jos Buivenga”**, linking to
+  <https://www.exljbris.com/fontin.html>.
+- If you fork or redistribute Nyxih, keep the Fontin notice/link and review the EULA
+  yourself; the font is not relicensed by Nyxih's GPL licence.
+
+## 5. Data, APIs and community sources
+
+Nyxih fetches most price and item data **on demand** and caches it locally; it is not a
+mirror of any third-party database. Bundled files under `data/` are derived from publicly
+available game, trade and community sources. Game names, item data, icons, tooltips and
+text remain the property of Grinding Gear Games or their respective owners and are **not**
+relicensed by Nyxih's GPL licence. Provenance, counts and audit notes are recorded in
+[docs/game-data.md](docs/game-data.md), [data/poe1/README.md](data/poe1/README.md),
+[data/poe2/README.md](data/poe2/README.md), [docs/POE2-DATA-AUDIT-2026-12-17.md](docs/POE2-DATA-AUDIT-2026-12-17.md)
+and [docs/POE2-DATA-AUDIT-2026-12-16.md](docs/POE2-DATA-AUDIT-2026-12-16.md).
+
+| Source | Used for | Notes |
+| --- | --- | --- |
+| Grinding Gear Games official trade API and static data (`pathofexile.com`, `pathofexile2.com`, `web.poecdn.com`) | Item/stat/league data, trade search and bulk exchange, currency exchange, item icons | Subject to GGG's terms and third-party policy. Requests identify Nyxih via User-Agent and are rate-limited. No OAuth. |
+| [poe.ninja](https://poe.ninja/) | Economy overview values and trends for currency-type bulk items | Fetched on demand and cached; not redistributed as a dataset in this repository. |
+| [PoE Wiki](https://www.poewiki.net/) and [PoE 2 Wiki](https://www.poe2wiki.net/) | Bulk item details (on-demand, attributed and linked in-app) | Wiki content is **CC BY-NC-SA 3.0**. Item-detail text is fetched on demand and **not bundled**; source links are shown in the app. Some wiki-derived reference data is bundled in `data/` (e.g. `poe1-wiki-rewards.json`, `poe1-quests.json`, canonical zone names), with source URLs recorded in the files; that material remains under its own terms and is not relicensed by GPL-3.0-only. |
+| Path of Building Community (MIT) | PoE1 unique definitions, modifiers, cluster rules and trade hashes (`data/poe1/pob/`, from the `repoe-fork/pob-data` snapshot); PoE2 build inputs from PoB-PoE2 v0.26.0 (local, untracked build input) | PoB Community is Copyright David Gowor and contributors, MIT-licensed. Game data inside those files remains GGG's. |
+| [PoE2DB](https://poe2db.tw/us/) | Reference for 1.0 unique layouts, ranges and Vaal outcomes in `data/poe2/unique-definitions-1.0.json` | Used as a cited reference; provenance is recorded in the PoE2 audit docs. Nyxih claims no ownership of this data; review PoE2DB's terms before reusing it. |
+| [PoEDB](https://poedb.tw/us/Kingsmarch) | Kingsmarch Thaumaturgic Dust value table (`data/poe1-dust.json`) | Used as a cited reference for the disenchant estimate. Nyxih claims no ownership; review PoEDB's terms before reusing it. |
+| Exile Companion act walkthroughs | PoE1 campaign zone routes and steps (`data/poe1-act-steps.json`) | Parsed and adapted; see `scripts/build-campaign-data.mjs`. No affiliation or endorsement is implied. |
+| Community guides and research | Leveling tips, boss notes and campaign review | Sources consulted include PoE Wiki, PoE 2 Wiki, PoE2DB, Maxroll, Mobalytics, Exile-Leveling, OutputLag, RaidDex, ExileData and others; URLs and dates are recorded in [docs/GUIDE-RESEARCH.md](docs/GUIDE-RESEARCH.md), [docs/GUIDE-RESEARCH-2026-12-16.md](docs/GUIDE-RESEARCH-2026-12-16.md), [docs/POE2-1.0.0c-RESEARCH.md](docs/POE2-1.0.0c-RESEARCH.md) and [docs/POE2-ACT4-5-RESEARCH.md](docs/POE2-ACT4-5-RESEARCH.md). |
+| GitHub Releases and release metadata | Application updates (`latest.yml`, installer/portable assets) | See [Documentation/UPDATES.md](Documentation/UPDATES.md). |
+| Nyxih Services (`services.nyxih.com`, fallback `nyxih-services.kyro-sohlen.workers.dev`) | Optional in-game services listing board | Part of Nyxih, not a third-party service. Client/API contract is public in [docs/SERVICES-ONLINE.md](docs/SERVICES-ONLINE.md); backend source and operations are private in `Kyro-Sohlen/nyxih-services`. No secrets are in either repository. |
+
+- Item and currency icons are downloaded from GGG's CDN and cached locally; they remain
+  GGG's or their respective owners' property.
+- If you reuse data from this repository, check the terms of the original source as well as
+  Nyxih's licence. Nothing here grants rights to third-party data or marks.
+
+## 6. Marks, branding, screenshots and support links
+
+- The **Nyxih** name, logo, banner and original UI graphics are Nyxih contributors' work
+  under `GPL-3.0-only`. No registered-trademark claim is made.
+- The **Discord** and **Ko-fi** names, logos and marks belong to their respective owners.
+  They are used only to link to the project's community and support pages. The bundled
+  Ko-fi banner and cup images are used for those links; no endorsement or partnership is
+  implied. Ko-fi tips are optional and unlock nothing.
+- Screenshots in `Documentation/media/` and in the README may show Path of Exile content,
+  including item names, icons and UI. That content remains GGG's (or the respective
+  owner's) property and is shown for illustration; it is not relicensed by GPL-3.0-only.
+- Other product names, logos and trademarks are the property of their respective owners.
+
+## 7. Scope and corrections
+
+This notice is a factual attribution record, not legal advice, and it does not claim that
+any company reviewed or approved Nyxih. If you believe something here is inaccurate or
+missing an attribution, please open an issue at
+<https://github.com/Kyro-Sohlen/nyxih/issues> (or use the private process in
+[SECURITY.md](SECURITY.md) for security matters). For what the app does with your data,
+see [PRIVACY.md](PRIVACY.md); for release details, see [docs/1.0.0.md](docs/1.0.0.md).

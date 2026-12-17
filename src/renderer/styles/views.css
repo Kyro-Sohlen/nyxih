@@ -206,6 +206,12 @@
   background: var(--well-bg);
 }
 
+.about-legal {
+  color: var(--faint);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
 .about-community-title {
   color: var(--brass);
   font-size: 12px;

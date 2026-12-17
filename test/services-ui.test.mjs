@@ -3173,7 +3173,7 @@ test('Settings About uses the official Ko-fi banner and keeps Discord and Reposi
   assert.ok(block[0].indexOf('id="about-kofi"') < block[0].indexOf('id="about-discord"'));
   assert.ok(block[0].indexOf('id="about-discord"') < block[0].indexOf('id="about-repository"'));
   assert.ok(block[0].indexOf('id="about-repository"') < block[0].indexOf('about-community-note'));
-  assert.match(block[0], /<span class="about-community-note">Nyxih is free and GPL-3\.0\. Tips are optional and unlock nothing\.<\/span>/);
+  assert.match(block[0], /<span class="about-community-note">Nyxih is free and GPL-3\.0-only\. Tips are optional and unlock nothing\.<\/span>/);
   assert.doesNotMatch(html, /Buy me a coffee|Repository not published yet/);
   assert.ok(kofi, 'banner is the first About link');
 

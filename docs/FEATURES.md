@@ -1,10 +1,27 @@
 # Nyxih — Features
 
-**Status:** current as of 0.110.10 (2026-12-17)
+**Status:** current as of 1.0.0 (2026-12-17)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.0 highlights (2026-12-17)
+
+- **First stable release.** Nyxih 1.0 covers the campaign companion, overlay,
+  Price Check, Trade Search, Regex tools and the Services listing board.
+- **Trade Search listings: black background.** `.result-card.ggg-card` and all
+  rarity-frame variants use a solid black fill instead of the glass /
+  rarity-tinted gradients. Rarity borders, title/subtitle colours, item art,
+  sockets, stats and the trade panel are unchanged.
+- **Services Post new:** simple per-type forms, left-sidebar preselection, Trial/
+  Boss target-as-title, Details with loot default **Carry keeps loot**, Extra
+  info and price, matte-green Publish under the live preview (see 0.110.10).
+- **Price Check Load more:** appends the next 10 rows in place without a redraw,
+  spinner or window resize (see 0.110.10).
+- **Licence, privacy, security and release docs:** GPL-3.0-only `LICENSE`,
+  `NOTICE.md` (third-party software/data, Fontin, GGG disclaimer), `PRIVACY.md`,
+  `SECURITY.md` and `docs/1.0.0.md`; the packaged app now includes these files.
 
 ## 0.110.10 highlights (2026-12-17)
 
@@ -621,7 +638,7 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
     “Join the Nyxih Discord” / “Tip Nyxih on Ko-fi”.
   - **Settings → About:** official dark **“Support me on Ko-fi”** banner button,
     plus **Join the Discord** and **Repository** text links and the “free and
-    GPL-3.0; tips optional, unlock nothing” note.
+    GPL-3.0-only; tips optional, unlock nothing” note.
   - **Services:** deliberately no Ko-fi and no sidebar block — only one quiet
     “Need help or feedback? Join the Nyxih Discord” text link in the Services
     menu footer. Services stays a listing utility, not a support funnel.
@@ -634,7 +651,7 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
     next to the close control; tooltips “Join the Nyxih Discord” / “Tip Nyxih on
     Ko-fi”; no visible text, no auto-open, no nagging.
   - Full links in **Settings → About** (Join the Discord, Tip Nyxih on Ko-fi,
-    Repository) with “Nyxih is free and GPL-3.0. Tips are optional and unlock
+    Repository) with “Nyxih is free and GPL-3.0-only. Tips are optional and unlock
     nothing.”
   - Both links in the **Services** menu footer and the Services window sidebar
     (Community & support, below Stay safe), kept separate from requests/prices.

@@ -56,7 +56,7 @@ function electronNet() {
   }
 }
 
-const USER_AGENT = 'Nyxih/0.3.0 (PoE1 trade overlay; contact: local)';
+const USER_AGENT = 'Nyxih/1.0.0 (Path of Exile fan tool; +https://github.com/Kyro-Sohlen/nyxih)';
 const TIMEOUT_MS = 20_000;
 const MAX_REDIRECTS = 3;
 

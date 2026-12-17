@@ -1,5 +1,106 @@
 # Changelog
 
+## 1.0.0 - 2026-12-17 — Nyxih 1.0 (stable release)
+
+### What the user asked for
+
+- Publish the app as **1.0** once the recent fixes were in, with **proper
+  documentation and licence info** ("so we are safe and sound").
+- This release also carries the last two requested changes from the 0.x line:
+  black Trade Search listing cards, plus everything from 0.110.10 (simpler
+  Services Post new forms and in-place Price Check Load more).
+
+### Trade Search listing cards — black background
+
+- `src/renderer/styles/search-ggg.css`: `.result-card.ggg-card` changed from the
+  text-tinted glass gradient to solid **#000**; the
+  `rarity-frame-normal / magic / rare / unique` rules keep their rarity border
+  colours and use the same solid black fill.
+- Rarity edges, title/subtitle colours, Fontin typography, item art, sockets,
+  stat rows, price/fee/seller panel and action buttons are untouched. Price
+  Check listing rows and the expanded `.price-detail-ggg` tooltip are unchanged.
+
+### Documentation, licence and credits for 1.0
+
+- **`LICENSE`** remains the full GNU GPL v3 text; the project is consistently
+  declared **GPL-3.0-only** in `package.json`, README, docs, Settings → About and
+  the in-app note.
+- **`NOTICE.md`** (new): project licence/copyright and source availability;
+  third-party software (Electron + Chromium, MIT-licensed npm dependencies);
+  Fontin by Jos Buivenga/exljbris (embedded under the exljbris free-font EULA,
+  attribution required, **not** GPL); data/trademark owners (GGG / Path of
+  Exile, poe.ninja, PoE Wiki/PoE 2 Wiki CC BY-NC-SA 3.0, Ko-fi/Discord marks);
+  unofficial fan-project disclaimer; no warranty.
+- **`PRIVACY.md`** (new): local data locations, clipboard/Client.txt/OCR
+  handling, outbound services (GGG trade API, poe.ninja, wiki item details,
+  GitHub updates, `services.nyxih.com`), DPAPI-encrypted Services token, no
+  telemetry/ads/data sale, how to unlink/delete data.
+- **`SECURITY.md`** (new): supported 1.0.x line, private reporting through
+  GitHub Security Advisories, scope and what never to include.
+- **`docs/1.0.0.md`** (new): concise 1.0 release documentation — what Nyxih is,
+  1.0 highlights, install/upgrade + unsigned-build SmartScreen note, licence &
+  credits, privacy/safety, data sources, known limits, verification summary.
+- **README:** top licence/credits/privacy/security links, 1.0.0 status, and a
+  **Licence, credits & safety** section; GPL wording unified to GPL-3.0-only.
+  FEATURES and Services docs updated to 1.0.0 / GPL-3.0-only.
+- **Settings → About:** version line now says GPL-3.0-only; the note says
+  “Nyxih is free and GPL-3.0-only…”; a new legal line links **Credits &
+  third-party notices** (`NOTICE.md`) and **Privacy** (`PRIVACY.md`) next to the
+  existing Repository/Discord/Ko-fi links. The 1.0.0 release can therefore be
+  traced from the app to the licence, notices, privacy and source.
+- **Packaging:** `package.json` gains `repository`/`homepage`/`bugs` metadata
+  and now includes `NOTICE.md`, `PRIVACY.md`, `SECURITY.md` and `docs/1.0.0.md`
+  in the built app alongside `LICENSE`/`README.md`; Electron's
+  `LICENSE.electron.txt` and Chromium's `LICENSES.chromium.html` remain in
+  `resources/`.
+- **Fontin CSS:** attribution now also names the exljbris Free Font EULA and
+  states that Fontin is not covered by Nyxih's GPL licence.
+
+### Also in 1.0.0 (from 0.110.10/0.110.11 work)
+
+- Services **Post new** form simplification and Sidebar-style selection (see
+  the 0.110.10 entry below). 0.110.11 was never separately released; its black
+  Trade Search cards are part of 1.0.0.
+- Seamless in-place Price Check **Load more** (see 0.110.10 below).
+
+### Verification
+
+- `test/search-card.test.mjs` **10 pass**: base card and every rarity frame
+  require solid `#000`, rarity borders/titles kept; source-smoke GGG-card check
+  requires computed `rgb(0, 0, 0)` with no gradient; overlay audit pins the
+  black backgrounds.
+- New `test/licensing.test.mjs`: 1.0 version metadata/download URLs, packaged
+  legal files, LICENSE/NOTICE/PRIVACY/SECURITY/docs completeness, README/
+  FEATURES/CHANGELOG/About wiring, GPL-3.0-only consistency and Fontin EULA
+  attribution.
+- **Full suite: 518 pass / 0 fail**; `validate:data`, release-notes checker and
+  overlay input audit (125 checks) pass.
+- **Source smoke (22:48 CET):** `SMOKE_OK`, **85 captures**, 0 renderer errors,
+  `SMOKE_PRICE_OPEN` first **226 ms** / reopen **71 ms**, `searchCardOk: true`;
+  `nyxih-settings-about.png` shows v1.0.0, GPL-3.0-only, the accurate
+  Client.txt/input disclosure, the community row and the new
+  Credits/Privacy legal line.
+- **Installed verification (22:52 CET):** built and installed
+  `dist\Nyxih-1.0.0-setup.exe` (145,477,616 bytes) over 0.110.11 (exit 0);
+  installed `Nyxih.exe` is 1.0.0. Packaged `LICENSE`, `README.md`, `NOTICE.md`,
+  `PRIVACY.md`, `SECURITY.md`, `docs/1.0.0.md`, `settings.js`, `search-ggg.css`
+  and `http.js` match source; `LICENSE.electron.txt` and
+  `LICENSES.chromium.html` are present in the install root. Installed smoke:
+  `SMOKE_OK`, **stderr empty**, first **266 ms** / reopen **72 ms**. User state
+  restored; `Documents\Nyxih\Regex` byte-identical (2 files); installed 1.0.0
+  relaunched.
+- Release: pending.
+
+### Files changed
+
+- `src/renderer/styles/search-ggg.css`, `test/search-card.test.mjs`,
+  `src/main/main.js`, `scripts/overlay-input-audit.cjs`,
+  `src/renderer/js/views/settings.js`, `src/renderer/styles/views.css`,
+  `test/community-links.test.mjs`, `test/services-ui.test.mjs`,
+  `package.json`, `package-lock.json`, `version.json`, new `NOTICE.md`,
+  `PRIVACY.md`, `SECURITY.md`, `docs/1.0.0.md`, README/FEATURES/docs,
+  CHANGELOG/release notes.
+
 ## 0.110.10 - 2026-12-17 — Post new form simplification + seamless Load more
 
 ### What the user asked for

@@ -207,7 +207,7 @@ test('community links: Settings About uses the official dark Ko-fi banner + Disc
   assert.ok(settings.includes(aboutRepo), 'About must keep the Repository text link');
   const aboutOrder = [settings.indexOf('id="about-kofi"'), settings.indexOf('id="about-discord"'), settings.indexOf('id="about-repository"')];
   assert.ok(aboutOrder[0] > 0 && aboutOrder[1] > aboutOrder[0] && aboutOrder[2] > aboutOrder[1], 'About order must be Ko-fi banner, Discord, Repository');
-  assert.ok(settings.includes('Nyxih is free and GPL-3.0. Tips are optional and unlock nothing.'));
+  assert.ok(settings.includes('Nyxih is free and GPL-3.0-only. Tips are optional and unlock nothing.'));
   assert.equal(settings.includes('about-tip'), false, 'the old plain-text Ko-fi link is gone');
   assert.equal(settings.includes('Tip Nyxih on Ko-fi'), false, 'About must not add a separate Tip text link');
   assert.equal(settings.includes('kofi-badge-dark'), false, 'no stacked badge in-app');

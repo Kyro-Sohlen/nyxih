@@ -5779,7 +5779,7 @@ let priceTrapOk = false;
         aboutState.links[2].id === 'about-repository' &&
         aboutState.links[2].url === COMMUNITY_REPO_URL &&
         aboutState.links[2].text === 'Repository' &&
-        aboutState.note === 'Nyxih is free and GPL-3.0. Tips are optional and unlock nothing.' &&
+        aboutState.note === 'Nyxih is free and GPL-3.0-only. Tips are optional and unlock nothing.' &&
         aboutState.hasTipLink === false &&
         !/Tip Nyxih on Ko-fi/i.test(aboutState.rowText) &&
         !/kofi-symbol/i.test(aboutState.banner ? aboutState.banner.src : '')
@@ -7236,7 +7236,8 @@ let priceTrapOk = false;
         card.classList.contains('rarity-frame-rare') &&
         getComputedStyle(card.querySelector('.ggg-title')).color === expectedRare &&
         (() => { const el = card.querySelector('[data-mod-key="Gain # Life per enemy killed"] .ggg-mod-text'); return el && getComputedStyle(el).color === expectedExplicit; })() &&
-        getComputedStyle(card).backgroundImage.includes('linear-gradient') &&
+        getComputedStyle(card).backgroundColor === 'rgb(0, 0, 0)' &&
+        getComputedStyle(card).backgroundImage === 'none' &&
         getComputedStyle(card.querySelector('.ggg-head')).backgroundColor === 'rgba(0, 0, 0, 0)' &&
         getComputedStyle(card.querySelector('.ggg-title')).fontFamily.toLowerCase().includes('fontin smallcaps') &&
         card.querySelector('.ggg-mod .ggg-tier-base')?.textContent === '' &&

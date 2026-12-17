@@ -1,0 +1,137 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+const read = (relative) => fs.readFileSync(new URL(`../${relative}`, import.meta.url), 'utf8');
+const exists = (relative) => fs.existsSync(new URL(`../${relative}`, import.meta.url));
+const lower = (value) => value.toLowerCase();
+
+test('Nyxih 1.0 licence, notices, privacy, security and release docs are present and wired', () => {
+  const pkg = JSON.parse(read('package.json'));
+  const version = JSON.parse(read('version.json'));
+
+  assert.equal(pkg.version, '1.0.0');
+  assert.equal(pkg.license, 'GPL-3.0-only');
+  assert.equal(pkg.repository?.url, 'https://github.com/Kyro-Sohlen/nyxih.git');
+  assert.equal(pkg.homepage, 'https://github.com/Kyro-Sohlen/nyxih');
+  assert.match(pkg.bugs?.url || '', /github\.com\/Kyro-Sohlen\/nyxih\/issues/);
+  assert.equal(version.latestAppVersion, '1.0.0');
+  assert.match(version.downloads.installer, /Nyxih-1\.0\.0-setup\.exe$/);
+  assert.match(version.downloads.portable, /Nyxih-1\.0\.0-portable\.exe$/);
+
+  // Packaged builds carry the licence and the 1.0 notices alongside Electron's
+  // own LICENSE.electron.txt / LICENSES.chromium.html.
+  for (const file of ['LICENSE', 'README.md', 'NOTICE.md', 'PRIVACY.md', 'SECURITY.md', 'docs/1.0.0.md']) {
+    assert.ok(exists(file), `${file} exists`);
+    assert.ok(pkg.build.files.includes(file), `${file} is packaged`);
+  }
+
+  const license = read('LICENSE');
+  assert.match(license, /GNU GENERAL PUBLIC LICENSE/);
+  assert.match(license, /Version 3, 29 June 2007/);
+  assert.match(license, /NO WARRANTY|ABSOLUTELY NO WARRANTY/i);
+
+  const notice = lower(read('NOTICE.md'));
+  for (const phrase of [
+    'gpl-3.0-only',
+    'license',
+    'v1.0.0',
+    'grinding gear games',
+    'not affiliated',
+    'electron',
+    'chromium',
+    'electron-overlay-window',
+    'electron-updater',
+    'uiohook-napi',
+    'ws',
+    'jos buivenga',
+    'exljbris',
+    'eula',
+    'not covered',
+    'poe.ninja',
+    'poewiki',
+    'cc by-nc-sa',
+    'ko-fi',
+    'discord'
+  ]) {
+    assert.ok(notice.includes(phrase), `NOTICE.md mentions ${phrase}`);
+  }
+
+  const privacy = lower(read('PRIVACY.md'));
+  for (const phrase of [
+    'client.txt',
+    'clipboard',
+    'ocr',
+    'services.nyxih.com',
+    'poe.ninja',
+    'cookie',
+    'pathofexile',
+    'telemetry',
+    'delete',
+    'github',
+    'update'
+  ]) {
+    assert.ok(privacy.includes(phrase), `PRIVACY.md covers ${phrase}`);
+  }
+  assert.match(read('PRIVACY.md'), /DPAPI|safeStorage|encrypt/i);
+
+  const security = lower(read('SECURITY.md'));
+  assert.match(security, /1\.0\.x/);
+  assert.match(security, /github security advisories|security\/advisories/);
+  assert.match(security, /token/);
+  assert.match(security, /client\.txt/);
+  assert.match(security, /bug bounty/);
+
+  const release = lower(read('docs/1.0.0.md'));
+  for (const phrase of [
+    '1.0.0',
+    'post new',
+    'load more',
+    'black',
+    'gpl-3.0-only',
+    'smartscreen',
+    'grinding gear games',
+    'notice.md',
+    'privacy.md',
+    'security.md',
+    'license',
+    'v1.0.0'
+  ]) {
+    assert.ok(release.includes(phrase), `docs/1.0.0.md mentions ${phrase}`);
+  }
+
+  const readme = read('README.md');
+  assert.match(readme, /^## Status: 1\.0\.0$/m);
+  assert.match(readme, /\[GPL-3\.0-only\]\(LICENSE\)/);
+  assert.match(readme, /\[NOTICE\.md\]\(NOTICE\.md\)/);
+  assert.match(readme, /\[PRIVACY\.md\]\(PRIVACY\.md\)/);
+  assert.match(readme, /\[SECURITY\.md\]\(SECURITY\.md\)/);
+  assert.match(readme, /\[docs\/1\.0\.0\.md\]\(docs\/1\.0\.0\.md\)/);
+  assert.match(readme, /^## Licence, credits & safety$/m);
+  assert.match(readme, /Documentation\/TOS-NOTES\.md/);
+  assert.doesNotMatch(readme, /GPL-3\.0(?!-only)/);
+  assert.doesNotMatch(readme, /binary updates only ever \*notify\*|paste your `POESESSID`/i);
+
+  const features = read('docs/FEATURES.md');
+  assert.match(features, /current as of 1\.0\.0/);
+  assert.match(features, /## 1\.0\.0 highlights/);
+  assert.match(read('Development/CHANGELOG.md'), /^## 1\.0\.0 - /m);
+
+  // In-app About: licence, non-affiliation, legal links, and the existing
+  // community row kept intact.
+  const settings = read('src/renderer/js/views/settings.js');
+  assert.match(settings, /GPL-3\.0-only/);
+  assert.match(settings, /Nyxih is free and GPL-3\.0-only\. Tips are optional and unlock nothing\./);
+  assert.match(settings, /id="about-notices"[^>]*>Credits &amp; third-party notices/);
+  assert.match(settings, /id="about-privacy"[^>]*>Privacy/);
+  assert.match(settings, /NOTICE\.md/);
+  assert.match(settings, /PRIVACY\.md/);
+  assert.match(settings, /Grinding Gear Games/);
+  assert.doesNotMatch(settings, /never sends input to the game/);
+
+  // Fontin remains attributed under its own EULA, separate from the GPL.
+  const gggCss = read('src/renderer/styles/search-ggg.css');
+  assert.match(gggCss, /Fontin by Jos Buivenga \(exljbris\)/);
+  assert.match(gggCss, /exljbris\.com\/eula\.html/);
+  assert.match(gggCss, /not covered by Nyxih's\s+GPL licence/);
+});

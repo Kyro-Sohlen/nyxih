@@ -239,9 +239,10 @@ test('Fontin small caps, white/element values, cyan runes, sockets on art and th
   assert.match(block('.ggg-stat strong'), /var\(--ggg-sc-font\)/);
   assert.match(block('.ggg-side'), /font-family:\s*var\(--ggg-font\)/);
 
-  // Glass card on the current dark palette: a subtle text-tinted gradient and a
-  // rarity edge; the old yellow header band and near-black fill are gone.
-  assert.match(card, /background:\s*linear-gradient\(180deg, color-mix\(in srgb, var\(--text\) 5%, transparent\), color-mix\(in srgb, var\(--text\) 2%, transparent\)\)/);
+  // Listing cards have a black background (like GGG's item tooltip); rarity
+  // stays in the edge/title and the old glass gradient is gone.
+  assert.match(card, /background:\s*#000;/);
+  assert.doesNotMatch(card, /background:\s*linear-gradient/);
   assert.match(card, /border:\s*1px solid var\(--stroke\)/);
   assert.match(card, /border-left:\s*2px solid var\(--stroke-strong\)/);
   assert.match(card, /border-radius:\s*8px/);
@@ -340,11 +341,11 @@ test('rarity tinting, centred rune sockets, granted skills, league default and O
   const { mapListing } = require('../src/main/trade/client.js');
 
   // Rarity tints: normal grey, magic blue, rare yellow, unique brown; names follow rarity.
-  // Background tints stay subtle; rarity colour lives mostly in the edge and title.
-  assert.match(css, /\.rarity-frame-normal\s*\{[\s\S]*?color-mix\(in srgb, var\(--poe-rarity-normal\) 6%/);
-  assert.match(css, /\.rarity-frame-magic\s*\{[\s\S]*?color-mix\(in srgb, var\(--poe-rarity-magic\) 9%/);
-  assert.match(css, /\.rarity-frame-rare\s*\{[\s\S]*?color-mix\(in srgb, var\(--poe-rarity-rare\) 7%/);
-  assert.match(css, /\.rarity-frame-unique\s*\{[\s\S]*?color-mix\(in srgb, var\(--poe-rarity-unique\) 11%/);
+  // Every listing background is black; rarity colour lives in the edge and title.
+  assert.match(css, /\.result-card\.ggg-card\.rarity-frame-normal\s*\{[^}]*border-color:\s*var\(--stroke\);[^}]*background:\s*#000;/);
+  assert.match(css, /\.result-card\.ggg-card\.rarity-frame-magic\s*\{[^}]*border-color:\s*color-mix\(in srgb, var\(--poe-rarity-magic\) 36%, transparent\);[^}]*background:\s*#000;/);
+  assert.match(css, /\.result-card\.ggg-card\.rarity-frame-rare\s*\{[^}]*border-color:\s*color-mix\(in srgb, var\(--poe-rarity-rare\) 34%, transparent\);[^}]*background:\s*#000;/);
+  assert.match(css, /\.result-card\.ggg-card\.rarity-frame-unique\s*\{[^}]*border-color:\s*color-mix\(in srgb, var\(--poe-rarity-unique\) 48%, transparent\);[^}]*background:\s*#000;/);
   // Hover must not overwrite the rarity edge colour.
   assert.doesNotMatch(css, /\.result-card\.ggg-card:hover\s*\{[^}]*border-color/);
   // Abyss/desecrated mods get the green edge fade like the GGG site.

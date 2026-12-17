@@ -8,7 +8,7 @@ service: **https://services.nyxih.com** (workers.dev fallback
 
 ## What is public and what is private
 
-| Public (`Kyro-Sohlen/nyxih`, GPL-3.0) | Private (`Kyro-Sohlen/nyxih-services`) |
+| Public (`Kyro-Sohlen/nyxih`, GPL-3.0-only) | Private (`Kyro-Sohlen/nyxih-services`) |
 | --- | --- |
 | Desktop app, Services UI/bridge, token encryption (DPAPI), client tests | Cloudflare Worker source (`src/app.js`, `src/domain.js`, …) |
 | Public API contract and feature docs (`docs/SERVICES-ONLINE.md`, `docs/SERVICES.md`, `docs/SERVICES-UI.md`) | D1 migrations/schema, deploy/rollback runbook, Worker version history |
@@ -24,7 +24,7 @@ desktop main process. Nothing calls the API from a renderer (`connect-src
 
 ## Why split
 
-The backend was originally written in the public GPL-3.0 repo under
+The backend was originally written in the public GPL-3.0-only repo under
 `services/`. Keeping future backend source, infrastructure details and
 anti-abuse thresholds private makes cloning the Worker less convenient while
 the desktop client stays open. It does **not** make the endpoints secret — the

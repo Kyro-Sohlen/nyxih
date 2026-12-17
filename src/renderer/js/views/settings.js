@@ -160,9 +160,9 @@ export function render(ctx) {
   const about = `
     <div class="about">
       <img class="about-banner" src="./assets/nyxih-banner.png" alt="Nyxih" />
-      <span><strong>Nyxih</strong> v${esc(state.version)} · Electron ${esc(state.electron || '')} · GPL-3.0</span>
+      <span><strong>Nyxih</strong> v${esc(state.version)} · Electron ${esc(state.electron || '')} · GPL-3.0-only</span>
       <span>This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</span>
-      <span>Nyxih reads Path of Exile's <strong>Client.txt</strong> automatically to track your current area, and your clipboard when you press the hotkey. It never reads game memory or game files, and it never sends input to the game.</span>
+      <span>Nyxih reads Path of Exile's <strong>Client.txt</strong> automatically for area, character and Services presence tracking, and your clipboard only when you press the price-check hotkey. Game input is limited to actions you trigger (copy item, custom chat commands, Trade Search travel/whisper, Services commands, Regex Ctrl+F/Ctrl+V); it never reads game memory or modifies game files. See the Privacy and TOS notes for details.</span>
       <div class="about-community" id="about-community">
         <span class="about-community-title">Community &amp; support</span>
         <a id="about-kofi" class="about-kofi" data-action="open-link" data-url="${esc(LINKS.support)}" aria-label="Support me on Ko-fi"><img src="./assets/kofi-banner-dark.png" alt="Support me on Ko-fi" draggable="false" decoding="sync" /></a>
@@ -170,8 +170,9 @@ export function render(ctx) {
           <a data-action="open-link" data-url="${esc(LINKS.discord)}" id="about-discord">Join the Discord</a>
           <a data-action="open-link" data-url="${esc(LINKS.repository)}" id="about-repository">Repository</a>
         </span>
-        <span class="about-community-note">Nyxih is free and GPL-3.0. Tips are optional and unlock nothing.</span>
+        <span class="about-community-note">Nyxih is free and GPL-3.0-only. Tips are optional and unlock nothing.</span>
       </div>
+      <span class="about-legal">Licence: GPL-3.0-only · <a data-action="open-link" data-url="${esc(LINKS.repository)}/blob/main/NOTICE.md" id="about-notices">Credits &amp; third-party notices</a> · <a data-action="open-link" data-url="${esc(LINKS.repository)}/blob/main/PRIVACY.md" id="about-privacy">Privacy</a></span>
     </div>`;
 
   return `

@@ -1,11 +1,19 @@
 {
   "name": "nyxih",
   "productName": "Nyxih",
-  "version": "0.110.10",
+  "version": "1.0.0",
   "private": true,
   "description": "Campaign companion & price lens for Path of Exile 1 & 2",
   "license": "GPL-3.0-only",
   "author": "Nyxih contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kyro-Sohlen/nyxih.git"
+  },
+  "homepage": "https://github.com/Kyro-Sohlen/nyxih",
+  "bugs": {
+    "url": "https://github.com/Kyro-Sohlen/nyxih/issues"
+  },
   "main": "src/main/main.js",
   "scripts": {
     "start": "electron .",
@@ -61,7 +69,11 @@
       "test/fixtures/**/*",
       "package.json",
       "LICENSE",
-      "README.md"
+      "README.md",
+      "NOTICE.md",
+      "PRIVACY.md",
+      "SECURITY.md",
+      "docs/1.0.0.md"
     ],
     "directories": {
       "output": "dist",

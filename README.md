@@ -8,7 +8,7 @@
 above the game in normal window order — so it stays visible on the game monitor without
 covering your browser or other apps.
 
-**Repo:** https://github.com/Kyro-Sohlen/nyxih · **Licence:** GPL-3.0
+**Repo:** https://github.com/Kyro-Sohlen/nyxih · **Licence:** [GPL-3.0-only](LICENSE) · **Credits & notices:** [NOTICE.md](NOTICE.md) · **Privacy:** [PRIVACY.md](PRIVACY.md) · **Security:** [SECURITY.md](SECURITY.md)
 
 **Community:** [Discord](https://discord.gg/CnsBF6vJnN) · **Support Nyxih:** [Ko-fi](https://ko-fi.com/nyxih) — tips are optional and unlock nothing.
 
@@ -65,6 +65,16 @@ Updates** also lets you check and install manually at any time.
   corruption implicits resolve as implicits, PoE2 corruption enhancements as enchants.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
+
+## Status: 1.0.0
+
+- **Nyxih 1.0.0 — first stable release (2026-12-17).** The campaign companion,
+  overlay, Price Check, Trade Search, Regex tools and the Services listing
+  board are out of the 0.x line. 1.0 includes the recent polish: simpler
+  **Post new** Services forms, seamless in-place Price Check **Load more**, and
+  **black Trade Search listing cards**. See [docs/1.0.0.md](docs/1.0.0.md) for
+  the 1.0 documentation, [NOTICE.md](NOTICE.md) for licence/credits,
+  [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md).
 
 ## Status: 0.110.10
 
@@ -498,7 +508,7 @@ Screenshots: [Companion rail + neutral close](Documentation/media/companion-topb
     from the close X by a divider and a wider gap to avoid misclicks.
   - **Settings → About:** the **official dark “Support me on Ko-fi” banner**
     button, plus **Join the Discord** and **Repository** text links and the
-    “free and GPL-3.0; tips optional and unlock nothing” note.
+    “free and GPL-3.0-only; tips optional and unlock nothing” note.
   - **Services:** no Ko-fi button and no sidebar block — only one quiet
     “Need help or feedback? Join the Nyxih Discord” text link in the Services
     menu footer. Services stays a utility, not a support funnel.
@@ -513,7 +523,7 @@ Screenshots: [Companion rail + neutral close](Documentation/media/companion-topb
     close control (tooltips “Join the Nyxih Discord” / “Tip Nyxih on Ko-fi”);
     no visible text, no auto-open.
   - **Settings → About:** full links — **Join the Discord**, **Tip Nyxih on
-    Ko-fi**, **Repository** — plus “Nyxih is free and GPL-3.0. Tips are optional
+    Ko-fi**, **Repository** — plus “Nyxih is free and GPL-3.0-only. Tips are optional
     and unlock nothing.”
   - **Services:** both links in a **Community & support** block in the Services
     menu footer and the Services window sidebar (below Stay safe), kept clearly
@@ -977,7 +987,7 @@ Screenshots: [Companion rail + neutral close](Documentation/media/companion-topb
   per display. **The lens only shows while a PoE client is running**; drag the N mark itself to
   move it (position remembered), click it to open the panel, opacity slider in Settings.
   A tray icon provides **Open Nyxih** / **Exit Nyxih** when the lens is hidden.
-- Companion: zone progress from `Client.txt` (manual refresh only), quest checklist,
+- Companion: zone progress from `Client.txt` (passive local log tail; updates while you play), quest checklist,
   build notes, settings. Opens **without taking focus** from the game; clicking in the
   game closes it again unless *Close when clicking away* is switched off.
 - Price check: hover an item, press `Alt+Q`. Nyxih sends the game's own copy shortcut, reads
@@ -1032,11 +1042,11 @@ Screenshots: [Companion rail + neutral close](Documentation/media/companion-topb
 - Requests are paced by a sliding-window limiter that tracks GGG's published buckets
   (5/10s, 15/60s, 30/300s for search; 12/4s for fetch) and remembers a 429 block across
   restarts, so the tool does not get you rate limited. `npm run rate:test` proves it.
-- **Optional trade session**: paste your `POESESSID` in Settings and GGG applies your
-  account's trade limits instead of the shared per-IP bucket. Encrypted with Windows
-  DPAPI, stored only in your profile, sent only to pathofexile.com, removable in one click.
-  **Not required** — like Awakened, normal use fits inside the IP limits; the limiter and a
-  5-minute result cache keep you out of trouble.
+- **Optional trade login**: Settings → Login opens an in-app login window for
+  `pathofexile.com` (PoE 2: `pathofexile2.com`). Electron's local session stores the
+  site cookies; trade and live-search requests attach them only to the matching GGG
+  host, and Logout clears them. **Not required** — normal use fits inside the shared
+  IP limits; the limiter and a 5-minute result cache keep you out of trouble.
 - Search and fetch results are cached for 5 minutes, so re-checking the same item makes no
   requests at all (second check: 58 ms, `cached: true`).
 - `npm run smoke` boots the real app, drives all three windows, captures screenshots, and
@@ -1069,14 +1079,49 @@ guide coverage is still incomplete.
 
 ## Updates
 
-`version.json` at the repo root is the manifest (data version, download URLs). Data updates
-replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
-[Documentation/UPDATES.md](Documentation/UPDATES.md).
+`version.json` at the repo root is the release manifest (latest app version and download
+URLs). Campaign guide files are shipped with each release; an optional override in
+`%APPDATA%\Nyxih\data\` wins if present. Installed builds check for a newer release on
+startup and may download, install and relaunch automatically (with an “Updating Nyxih”
+splash); an hourly check only reports availability, and Settings → Updates has manual
+check/download/install controls. See [Documentation/UPDATES.md](Documentation/UPDATES.md).
+
+## Licence, credits & safety
+
+Nyxih is free and open source under **[GPL-3.0-only](LICENSE)**. The source and
+the corresponding source for release binaries live in this repository
+(`v1.0.0` tag for the 1.0.0 release). There is no warranty; see `LICENSE`.
+
+- **[NOTICE.md](NOTICE.md)** — third-party software, fonts, data sources and
+  trademarks, including the Fontin font (by Jos Buivenga / exljbris, used under
+  its own free-font EULA and **not** covered by Nyxih's GPL licence), Electron
+  and Chromium, the MIT-licensed npm dependencies, and the Path of Exile
+  material that remains Grinding Gear Games' property.
+- **[PRIVACY.md](PRIVACY.md)** — what Nyxih reads locally (passive local
+  `Client.txt` tail for area/character/Services presence, clipboard on the
+  price-check hotkey, a user-selected screen region for OCR), which third-party
+  services it contacts (GGG trade API, poe.ninja, PoE Wiki / PoE 2 Wiki, GitHub
+  updates, `services.nyxih.com` when you use Services), and how to delete your
+  local/Services data.
+- **[SECURITY.md](SECURITY.md)** — how to report a vulnerability privately.
+- **[docs/1.0.0.md](docs/1.0.0.md)** — Nyxih 1.0 release documentation and
+  verification summary.
+- **[Documentation/TOS-NOTES.md](Documentation/TOS-NOTES.md)** — how Nyxih maps
+  to GGG's third-party policy: local `Client.txt` tailing and on-demand
+  clipboard/screen reads are disclosed in the app; game input is limited to
+  explicit user actions (copy hotkey, custom chat commands, Trade Search
+  travel/whisper, Services request/invite/decline commands, Regex Ctrl+F/Ctrl+V)
+  with no loops or macros; no game memory access or game-file modification.
+
+Nyxih is an unofficial fan project and is not affiliated with or endorsed by
+Grinding Gear Games. Path of Exile, its item data, icons and trademarks remain
+the property of Grinding Gear Games and their respective owners. Support via
+Ko-fi is optional and unlocks nothing.
 
 ## Community & support
 
 Join the **[Nyxih Discord](https://discord.gg/CnsBF6vJnN)** for help, feedback
-and updates. Nyxih is free and GPL-3.0; tips are optional and unlock nothing.
+and updates. Nyxih is free and GPL-3.0-only; tips are optional and unlock nothing.
 
 <a href="https://ko-fi.com/nyxih"><img src="Documentation/media/kofi-badge-dark.png" height="72" alt="Support me on Ko-fi"></a>
 
