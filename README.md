@@ -68,6 +68,19 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.3
+
+- **Services character list follows the running game; fresh GGG login + Switch
+  GGG account (1.0.3).** With Path of Exile 2 running, the Link identity and
+  Post new character dropdowns now show **only PoE 2 characters** (and only
+  PoE 1 characters when PoE 1 is selected). Logging in for GGG characters always
+  starts a fresh GGG login for that game, so an old account's list can no longer
+  be shown; **Switch GGG account** replaces a stale session and clears the old
+  characters immediately. The newest default is chosen from the running game's
+  list, and Client.txt/manual fallback no longer mixes into a realm with a GGG
+  list. Everything from 1.0.2 (GGG character dropdown, saved roster, manual and
+  Client.txt fallbacks, Locate Client.txt) remains.
+
 ## Status: 1.0.2
 
 - **Services identity: GGG account characters + Character dropdown (1.0.2).**
@@ -1130,7 +1143,7 @@ check/download/install controls. See [Documentation/UPDATES.md](Documentation/UP
 
 Nyxih is free and open source under **[GPL-3.0-only](LICENSE)**. The source and
 the corresponding source for release binaries live in this repository
-(release tags such as `v1.0.2`, `v1.0.1` and `v1.0.0`). There is no warranty; see `LICENSE`.
+(release tags such as `v1.0.3`, `v1.0.2`, `v1.0.1` and `v1.0.0`). There is no warranty; see `LICENSE`.
 
 - **[NOTICE.md](NOTICE.md)** — third-party software, fonts, data sources and
   trademarks, including the Fontin font (by Jos Buivenga / exljbris, used under

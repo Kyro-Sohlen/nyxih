@@ -1,10 +1,27 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.2 (2026-12-17)
+**Status:** current as of 1.0.3 (2026-12-18)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.3 highlights (2026-12-18)
+
+- **Services character lists follow the running game.** The Link identity and
+  Post new character dropdowns show only the selected game's characters: while
+  Path of Exile 2 is running, only Path of Exile 2 characters appear (and PoE 1
+  only when PoE 1 is selected). A default character is chosen only from the
+  running game's GGG list, and Client.txt/manual fallback no longer mixes into a
+  realm that already has a GGG list.
+- **Fresh GGG login + Switch GGG account.** Clicking Log in clears that game's
+  previous GGG session and opens a fresh login, so a stale account's list cannot
+  be reused. When a list is already loaded, **Switch GGG account** clears the
+  session and reopens the login for that game; its old characters disappear
+  immediately. Other game realms and existing manual entries are preserved.
+- **Clearer Auto option.** The Post new character picker labels Auto as the
+  newest character (from the selected game's GGG list or Client.txt fallback)
+  instead of implying Client.txt always wins.
 
 ## 1.0.2 highlights (2026-12-17)
 

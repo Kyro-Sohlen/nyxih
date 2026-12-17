@@ -77,6 +77,10 @@ escrow, chat, account access, or real-money trading.
   server stores only its hash. Every Services request uses that bearer token.
 - **Character name + level come from GGG account characters first, with a
   Client.txt / manual fallback and a dropdown (1.0.2; 0.108.1 fallback).**
+  **1.0.3:** the list is scoped to the running game (PoE 2 running shows only
+  PoE 2 characters; Post new follows its Game select), login always clears that
+  game's old GGG session first, and **Switch GGG account** replaces a stale
+  account's list. Defaults/active matching are realm-scoped.
   Logging in with the normal trade-site login lets Nyxih fetch the account's
   characters per realm (PoE1 character-window; PoE2 pathofexile2.com account
   API) and show them in the Character dropdown (name · class · level · realm);

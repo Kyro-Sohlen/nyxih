@@ -1772,14 +1772,15 @@ function postContactMarkup() {
 
 function postCharacterMarkup() {
   const chars = state.characters && typeof state.characters === 'object' ? state.characters : null;
-  const roster = Array.isArray(chars?.roster) ? chars.roster : [];
-  const auto = chars?.auto || null;
+  const game = state.postDraft?.game === 'poe1' ? 'poe1' : 'poe2';
+  const roster = rosterForGame(game);
+  const auto = chars && (!chars.game || chars.game === game) ? chars.auto || null : null;
   const active = chars?.active || '';
   if (!state.linked && !roster.length) return '';
   const autoName = auto?.name || auto?.character || '';
   const autoLabel = autoName
-    ? `Auto — latest from Client.txt: ${autoName}${auto.level != null ? ` · L${auto.level}` : ''}`
-    : 'Auto — latest from Client.txt';
+    ? `Auto — newest character: ${autoName}${auto.level != null ? ` · L${auto.level}` : ''}`
+    : 'Auto — newest character';
   const options = [
     ['', autoLabel],
     ...roster.map((entry) => [entry.name, rosterLabel(entry)])
@@ -1787,8 +1788,8 @@ function postCharacterMarkup() {
   const selected = active && roster.some((entry) => entry.name === active) ? active : '';
   return `<section class="svc-form-card svc-character-card">
     <h2 class="svc-form-title">${icon('i-users')} Character shown to buyers</h2>
-    ${postField('Character', `<select class="svc-select" id="post-character" data-post-character="1" ${state.characterBusy ? 'disabled' : ''}>${options.map(([value, label]) => `<option value="${esc(value)}" ${selected === value ? 'selected' : ''}>${esc(label)}</option>`).join('')}</select>`, state.linked ? 'auto from Client.txt · saved characters' : 'link an identity to choose')}
-    <p class="svc-auto-copy">Nyxih saves every character it recognises from Client.txt. Pick a saved character to override what it uses for your identity and listings, or Auto to follow the latest level-up again.</p>
+  ${postField('Character', `<select class="svc-select" id="post-character" data-post-character="1" ${state.characterBusy ? 'disabled' : ''}>${options.map(([value, label]) => `<option value="${esc(value)}" ${selected === value ? 'selected' : ''}>${esc(label)}</option>`).join('')}</select>`, state.linked ? `characters for ${game === 'poe2' ? 'PoE 2' : 'PoE 1'}` : 'link an identity to choose')}
+  <p class="svc-auto-copy">Only characters for the selected game are listed. Nyxih saves every character it recognises from your GGG account and Client.txt; pick one to override the newest character, or Auto to follow it again.</p>
   </section>`;
 }
 
@@ -2537,7 +2538,8 @@ function renderIdentityModal() {
   const missing = autoIssue.missing.length > 0;
   const manual = Boolean(identity.manual);
   const log = state.logStatus || {};
-  const roster = rosterCharacters();
+  const identityGame = currentGameForIdentity();
+  const roster = rosterForGame(identityGame);
   const useRoster = roster.length > 0;
   const selectedEntry = useRoster
     ? roster.find((entry) => String(entry.name).toLowerCase() === String(fields.poeCharacter || '').toLowerCase()) ||
@@ -2546,19 +2548,21 @@ function renderIdentityModal() {
     : null;
   const effectiveMissing = missing && !useRoster;
   const gggLogin = state.gggLogin;
-  const loginGames = ['poe1', 'poe2'];
+  const loginGames = [identityGame];
   const loggedInGames = loginGames.filter((game) => gggLogin?.[game]?.loggedIn);
   const loginNeededGames = loginGames.filter((game) => gggLogin && !gggLogin[game]?.loggedIn);
   const gggCount = roster.filter((entry) => entry.source === 'ggg').length;
+  const gameLabel = identityGame === 'poe2' ? 'Path of Exile 2' : 'Path of Exile';
   let gggStatusText = '';
   if (state.charactersBusy) gggStatusText = 'Loading characters from your GGG account…';
   else if (state.gggError) gggStatusText = state.gggError;
-  else if (loginNeededGames.length && !loggedInGames.length) gggStatusText = 'Log in to load your characters from your GGG account.';
+  else if (loginNeededGames.length && !loggedInGames.length) gggStatusText = `Log in to load your ${gameLabel} characters from your GGG account.`;
   else if (loggedInGames.length) {
     gggStatusText = gggCount
-      ? `${gggCount} character${gggCount === 1 ? '' : 's'} loaded from your GGG account${loginNeededGames.length ? ' — log in to the other game to load that realm too.' : '.'}`
-      : 'Logged in to GGG, but no usable characters were returned for that realm.';
+      ? `${gggCount} ${gameLabel} character${gggCount === 1 ? '' : 's'} loaded from your GGG account.`
+      : `Logged in to GGG, but no usable ${gameLabel} characters were returned.`;
   }
+  else gggStatusText = `Only ${gameLabel} characters are shown for the running game.`;
   const field = (label, control, hint = '') => `<label class="svc-field">
     <span class="svc-field-label"><span class="svc-field-name">${esc(label)}</span>${hint ? `<em>${esc(hint)}</em>` : ''}</span>
     ${control}
@@ -2580,11 +2584,15 @@ function renderIdentityModal() {
   const gggLoginButtons = loginNeededGames
     .map((game) => `<button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="login-ggg" data-game="${game}" ${state.gggLoginBusy ? 'disabled' : ''}>${icon('i-shield')} ${state.gggLoginBusy === game ? 'Waiting for login…' : `Log in to ${game === 'poe2' ? 'Path of Exile 2' : 'Path of Exile'}`}</button>`)
     .join('');
+  const gggSwitchButton = loggedInGames.length
+    ? `<button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="switch-ggg" data-game="${identityGame}" ${state.gggLoginBusy ? 'disabled' : ''}>${icon('i-shield')} ${state.gggLoginBusy === identityGame ? 'Waiting for login…' : 'Switch GGG account'}</button>`
+    : '';
   const gggRow =
     gggLogin || state.charactersBusy || state.gggError
       ? `<div class="svc-auto-row ggg-row ${loginNeededGames.length && !loggedInGames.length ? 'is-missing' : ''}">
           <div class="svc-auto-copy">${icon('i-users')}<div><strong>GGG account characters</strong><span>${esc(gggStatusText)}</span></div></div>
           ${gggLoginButtons}
+          ${gggSwitchButton}
           <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="refresh-ggg" ${state.charactersBusy ? 'disabled' : ''}>${icon('i-refresh')} ${state.charactersBusy ? 'Loading…' : 'Refresh characters'}</button>
         </div>`
       : '';
@@ -3275,7 +3283,7 @@ function syncIdentityAutoFields({ fromRefresh = false } = {}) {
   if (!state.identity || state.modal?.type !== 'identity') return false;
   // With a saved/GGG character roster the modal uses the Character dropdown;
   // never let a Client.txt auto-read overwrite that selection.
-  if (rosterCharacters().length) return false;
+  if (rosterForGame(currentGameForIdentity()).length) return false;
   const auto = identityAutoValues();
   const complete = Boolean(auto.character) && auto.level != null;
   const nextCharacter = auto.character;
@@ -3357,7 +3365,7 @@ function openIdentityModal({ intent = null } = {}) {
     manualTouched: false
   };
   state.modal = { type: 'identity' };
-  if (rosterCharacters().length) syncIdentityRosterSelection();
+  if (rosterForGame(currentGameForIdentity()).length) syncIdentityRosterSelection();
   render({ keepScroll: true });
   if (!state.gggLogin && !state.charactersBusy) void loadGggCharacters({ refresh: true });
 }
@@ -3393,7 +3401,7 @@ function identityPayload() {
   const manual = Boolean(state.identity.manual);
   const character = manual ? String(fields.poeCharacter || '').trim() : auto.character;
   const level = manual ? Number(fields.level) : auto.level;
-  const roster = Array.isArray(state.characters?.roster) ? state.characters.roster : [];
+  const roster = rosterForGame(currentGameForIdentity());
   const known = manual
     ? roster.find((entry) => String(entry.name || '').toLowerCase() === character.toLowerCase())
     : null;
@@ -3457,6 +3465,25 @@ function rosterCharacters() {
   return Array.isArray(state.characters?.roster) ? state.characters.roster : [];
 }
 
+/** The game the Services window is currently working in. */
+function currentGameForIdentity() {
+  const game = ownProfile()?.game;
+  if (game === 'poe1' || game === 'poe2') return game;
+  if (state.characters?.game === 'poe1' || state.characters?.game === 'poe2') return state.characters.game;
+  return 'poe2';
+}
+
+/**
+ * Only show characters for the selected game. GGG/client entries carry their
+ * game; manual fallback entries without a game stay usable for either game.
+ * This keeps PoE 1 characters (including another account's old PoE 1 list) out
+ * of a PoE 2 player's identity and Post new dropdowns.
+ */
+function rosterForGame(game) {
+  const target = game === 'poe1' ? 'poe1' : 'poe2';
+  return rosterCharacters().filter((entry) => !entry.game || entry.game === target);
+}
+
 function rosterLabel(entry) {
   return `${entry.name} · L${entry.level}${entry.className ? ` · ${entry.className}` : ''}${
     entry.game ? ` · ${entry.game === 'poe2' ? 'PoE2' : 'PoE1'}` : ''
@@ -3471,7 +3498,7 @@ function rosterLabel(entry) {
  */
 function syncIdentityRosterSelection({ prefer = '' } = {}) {
   if (!state.identity || state.modal?.type !== 'identity') return false;
-  const roster = rosterCharacters();
+  const roster = rosterForGame(currentGameForIdentity());
   if (!roster.length) return false;
   const fields = state.identity.fields;
   const requested = String(
@@ -3521,7 +3548,7 @@ async function loadGggCharacters({ refresh = true } = {}) {
     state.gggError = errorMessage(res, 'Could not load GGG characters.');
   }
   if (state.identity && state.modal?.type === 'identity') {
-    if (rosterCharacters().length) syncIdentityRosterSelection();
+    if (rosterForGame(currentGameForIdentity()).length) syncIdentityRosterSelection();
     else syncIdentityAutoFields({ fromRefresh: true });
   }
   render({ keepScroll: true });
@@ -3534,6 +3561,28 @@ async function loginGgg(game) {
   if (state.gggLoginBusy || typeof window.nyxih?.tradeSearchLogin !== 'function') return;
   state.gggLoginBusy = target;
   state.gggError = '';
+  // Always start a fresh login for this game: clear its old GGG session first
+  // so the login window cannot silently authenticate a previously logged-in
+  // account (which showed that account's characters instead of the user's).
+  if (typeof window.nyxih?.tradeSearchLogout === 'function') {
+    try {
+      await window.nyxih.tradeSearchLogout({ game: target });
+    } catch {
+      /* best effort; the login window still opens */
+    }
+  }
+  if (state.characters?.roster) {
+    state.characters = {
+      ...state.characters,
+      roster: state.characters.roster.filter(
+        (entry) => !(entry.source === 'ggg' && entry.game === target)
+      )
+    };
+  }
+  state.gggLogin = {
+    ...(state.gggLogin || {}),
+    [target]: { loggedIn: false, loginRequired: true, error: null }
+  };
   notify(
     `Log in to ${target === 'poe2' ? 'Path of Exile 2' : 'Path of Exile'} in the window that opens; your characters load automatically.`,
     'ok'
@@ -3621,7 +3670,7 @@ async function selectPostCharacter(value) {
 
 async function submitIdentity() {
   if (!state.identity || state.identity.busy || state.identity.refreshing) return;
-  if (rosterCharacters().length) syncIdentityRosterSelection();
+  if (rosterForGame(currentGameForIdentity()).length) syncIdentityRosterSelection();
   const fields = state.identity.fields || {};
   const typedBoth = Boolean(
     String(fields.poeCharacter || '').trim() && String(fields.level || '').trim()
@@ -4570,6 +4619,10 @@ async function handleClick(event) {
     void loginGgg(target?.dataset?.game || ownProfile()?.game || 'poe2');
     return;
   }
+  if (action === 'switch-ggg') {
+    void loginGgg(target?.dataset?.game || currentGameForIdentity());
+    return;
+  }
   if (action === 'refresh-ggg') {
     void loadGggCharacters({ refresh: true });
     return;
@@ -4902,7 +4955,7 @@ function handleChange(event) {
     return;
   }
   if (target.dataset.identityCharacterSelect !== undefined) {
-    const roster = rosterCharacters();
+    const roster = rosterForGame(currentGameForIdentity());
     const entry = roster.find((item) => item.name === target.value);
     if (entry && state.identity?.fields) {
       state.identity.fields.poeCharacter = entry.name;

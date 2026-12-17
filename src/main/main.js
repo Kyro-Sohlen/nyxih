@@ -2184,16 +2184,30 @@ async function hasPoesessid() {
   }
 }
 
-async function logoutTradeAccount() {
+async function logoutTradeAccount(game = '') {
+  const target = game === 'poe1' || game === 'poe2' ? game : '';
+  const domainMatches = (domain) => {
+    if (!/(?:^|\.)pathofexile2?\.com$/i.test(domain)) return false;
+    if (!target) return true;
+    return target === 'poe1'
+      ? /(?:^|\.)pathofexile\.com$/i.test(domain)
+      : /(?:^|\.)pathofexile2\.com$/i.test(domain);
+  };
+  const origins =
+    target === 'poe1'
+      ? ['https://www.pathofexile.com']
+      : target === 'poe2'
+        ? ['https://pathofexile2.com']
+        : ['https://www.pathofexile.com', 'https://pathofexile2.com'];
   try {
     const cookies = await session.defaultSession.cookies.get({});
     for (const cookie of cookies) {
       const domain = String(cookie.domain || '');
-      if (!/(?:^|\.)pathofexile2?\.com$/i.test(domain)) continue;
+      if (!domainMatches(domain)) continue;
       const url = `https://${String(cookie.domain || 'www.pathofexile.com').replace(/^\./, '')}${cookie.path || '/'}`;
       await session.defaultSession.cookies.remove(url, cookie.name);
     }
-    for (const origin of ['https://www.pathofexile.com', 'https://pathofexile2.com']) {
+    for (const origin of origins) {
       await session.defaultSession.clearStorageData({
         origin,
         storages: ['cookies', 'localstorage', 'sessionstorage', 'cachestorage']
@@ -2202,8 +2216,28 @@ async function logoutTradeAccount() {
   } catch {
     /* logout is best effort */
   }
+  // Drop saved GGG characters for the logged-out realm(s) so a later status
+  // poll can never resurrect the previous account's list from settings.
+  try {
+    const roster = Array.isArray(settingsStore.get().services?.characters)
+      ? settingsStore.get().services.characters
+      : [];
+    const keep = roster.filter((entry) =>
+      target
+        ? !(entry.source === 'ggg' && entry.game === target)
+        : entry.source !== 'ggg'
+    );
+    if (JSON.stringify(keep) !== JSON.stringify(roster)) {
+      settingsStore.update({ services: { characters: keep } });
+    }
+  } catch {
+    /* roster cleanup is best effort */
+  }
+  // A fresh login must not reuse an already-open login window from a previous
+  // account; close it so openTradeLogin loads the login page again.
+  closeTradeLogin();
   liveSearch.stopAll();
-  return { loggedIn: false, account: '' };
+  return { loggedIn: false, account: '', game: target };
 }
 
 function closeTradeLogin() {
@@ -2757,28 +2791,38 @@ function resolveClientLogIdentity({ force = false } = {}) {
  */
 function characterRosterStatus() {
   const settings = settingsStore.get();
+  const game = settings.gameProfile === 'poe2' ? 'poe2' : 'poe1';
   const services = settings.services || {};
   const storedProfile = services.profile || {};
   const storedRoster = Array.isArray(services.characters) ? services.characters : [];
   const log = resolveClientLogSnapshot();
   const tracker = campaignService?.state?.() || {};
   const active = tracker.character || null;
-  const detected = [...(log.characters || [])];
-  if (active && active.name) {
-    detected.push({
-      name: active.name,
-      level: active.level,
-      className: active.className,
-      source: 'client'
-    });
-  }
-  if (storedProfile.poeCharacter) {
-    detected.push({
-      name: storedProfile.poeCharacter,
-      level: storedProfile.level,
-      className: null,
-      source: 'client'
-    });
+  // A verified GGG list for the running game is authoritative: never mix in
+  // Client.txt/profile fallback or the other realm's saved entries. Fallback
+  // entries are only added when GGG has no usable list for this game.
+  const gggForGame = storedRoster.filter((entry) => entry.source === 'ggg' && entry.game === game);
+  const detected = [];
+  if (!gggForGame.length) {
+    detected.push(...(log.characters || []).map((entry) => ({ ...entry, game })));
+    if (active && active.name) {
+      detected.push({
+        name: active.name,
+        level: active.level,
+        className: active.className,
+        source: 'client',
+        game
+      });
+    }
+    if (storedProfile.poeCharacter) {
+      detected.push({
+        name: storedProfile.poeCharacter,
+        level: storedProfile.level,
+        className: null,
+        source: 'client',
+        game
+      });
+    }
   }
   const roster = mergeCharacterRoster(storedRoster, detected);
   if (JSON.stringify(roster) !== JSON.stringify(storedRoster)) {
@@ -2788,15 +2832,21 @@ function characterRosterStatus() {
       /* roster persistence is best effort */
     }
   }
-  const auto = pickIdentity({ logIdentity: log.identity, active, stored: storedProfile });
+  const gggAuto = gggForGame.find((entry) => entry.latest) || gggForGame[0] || null;
+  const auto = gggAuto
+    ? { character: gggAuto.name, className: gggAuto.className || null, level: gggAuto.level }
+    : pickIdentity({ logIdentity: log.identity, active, stored: storedProfile });
   const requested = String(services.activeCharacter || '').trim();
   const activeEntry = requested
-    ? roster.find((entry) => sameCharacterName(entry.name, requested)) || null
+    ? roster.find(
+        (entry) =>
+          sameCharacterName(entry.name, requested) && (!entry.game || entry.game === game)
+      ) || null
     : null;
   const resolved = activeEntry
     ? { character: activeEntry.name, className: activeEntry.className, level: activeEntry.level }
     : auto;
-  return { auto, roster, active: activeEntry ? activeEntry.name : '', activeEntry, resolved };
+  return { game, auto, roster, active: activeEntry ? activeEntry.name : '', activeEntry, resolved };
 }
 
 /**
@@ -2822,6 +2872,7 @@ function rememberManualCharacter({ name, level, className } = {}) {
   );
   // Selecting an existing GGG/client roster character keeps its metadata and
   // source; a brand-new manually typed character is tagged manual.
+  const game = settingsStore.get().gameProfile === 'poe2' ? 'poe2' : 'poe1';
   const entry = existing
     ? normalizeCharacterEntry({
         ...existing,
@@ -2830,7 +2881,7 @@ function rememberManualCharacter({ name, level, className } = {}) {
         className: className || existing.className,
         source: existing.source || 'manual'
       })
-    : manualCharacterEntry({ name: cleanName, level: numericLevel, className });
+    : manualCharacterEntry({ name: cleanName, level: numericLevel, className, game });
   if (!entry) {
     const message = 'Enter a valid character name and level (1–100).';
     return { ok: false, error: { code: 'character_invalid', field: 'poeCharacter', message }, message };
@@ -2900,6 +2951,7 @@ async function loadServicesCharacters() {
       message: 'Could not load GGG characters.'
     };
   }
+  const game = settingsStore.get().gameProfile === 'poe2' ? 'poe2' : 'poe1';
   const fetched = Array.isArray(result.characters) ? result.characters : [];
   const gggEntries = fetched.map((entry) => ({
     name: entry.name,
@@ -2911,16 +2963,33 @@ async function loadServicesCharacters() {
   }));
   const services = settingsStore.get().services || {};
   const storedRoster = Array.isArray(services.characters) ? services.characters : [];
-  if (gggEntries.length) {
-    const merged = mergeCharacterRoster(storedRoster, gggEntries);
+  // GGG is authoritative whenever it returned characters: replace the old
+  // roster (including stale GGG entries from another account or realm) instead
+  // of merging it with fallback/other-realm characters. Manual entries stay as
+  // the no-login fallback; Client.txt is re-added by characterRosterStatus only
+  // for a game that has no GGG list.
+  const manual = storedRoster.filter((entry) => entry && entry.source === 'manual');
+  const merged = gggEntries.length
+    ? mergeCharacterRoster(manual, gggEntries)
+    : storedRoster.filter((entry) => entry.source !== 'ggg');
+  if (JSON.stringify(merged) !== JSON.stringify(storedRoster)) {
     settingsStore.update({ services: { characters: merged } });
   }
-  const latest = fetched.find((entry) => entry.latest) || fetched[0] || null;
+  // Default to the newest character for the running game only; a PoE 1
+  // character must never become the default while PoE 2 is selected.
+  const gameFetched = fetched.filter((entry) => entry.game === game);
+  const latest = gameFetched.find((entry) => entry.latest) || gameFetched[0] || null;
   const activeRequested = String(settingsStore.get().services?.activeCharacter || '').trim();
   const storedChar = String(settingsStore.get().services?.profile?.poeCharacter || '').trim();
   const linked = Boolean(servicesBridge?.isLinked?.());
+  const activeValid =
+    activeRequested &&
+    merged.some(
+      (entry) =>
+        sameCharacterName(entry.name, activeRequested) && (!entry.game || entry.game === game)
+    );
   let activeChanged = false;
-  if (latest && !activeRequested && (!linked || !storedChar)) {
+  if (latest && (!activeRequested || (!linked && !activeValid)) && (!linked || !storedChar)) {
     settingsStore.update({ services: { activeCharacter: latest.name } });
     activeChanged = true;
   }
@@ -4502,7 +4571,7 @@ async function start() {
       }
     },
     tradeSearchLogin: (payload = {}) => openTradeLogin(payload?.game || settingsStore.get().gameProfile || 'poe2'),
-    tradeSearchLogout: () => logoutTradeAccount(),
+    tradeSearchLogout: (payload = {}) => logoutTradeAccount(payload?.game || ''),
     tradeSearchLoginStatus: (payload = {}) => liveSearch.liveLoginStatus(payload?.game || settingsStore.get().gameProfile || 'poe2'),
     tradeSearchLiveStart: (payload = {}) => liveSearch.start({
       ...payload,

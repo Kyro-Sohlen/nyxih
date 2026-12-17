@@ -1,5 +1,88 @@
 # Changelog
 
+## 1.0.3 - 2026-12-18 — Services character list follows the running game; fresh GGG login + Switch GGG account
+
+### What the user reported / asked for
+
+- A friend logged in through the GGG website, but Services showed a character
+  list that was **not his**. The running game was Path of Exile 2.
+- Requirement: with PoE 2 selected/running, the character list must show **only
+  PoE 2 characters**; repair the wrong-account/wrong-realm list with a minimal,
+  safe change.
+
+### Root causes
+
+- `loadServicesCharacters` merged both realms' GGG characters into the existing
+  roster without replacing stale entries, and `latest` picked the first latest
+  entry (PoE 1 results came first). While PoE 2 was running, a PoE 1 character
+  could therefore become the default and PoE 1 characters from another
+  session/account could remain in the list.
+- `characterRosterStatus` always merged Client.txt/tracker/profile fallback
+  entries, even when the running game had a verified GGG list, and matched
+  `activeCharacter` across realms.
+- Identity and Post new dropdowns rendered the whole roster (both realms). The
+  Post Auto label also claimed "latest from Client.txt" even when a GGG
+  character was used.
+- GGG login could silently reuse an existing session: the login window/poll
+  accepted a pre-existing cookie, and there was no way to replace a stale GGG
+  account. A different account's list could thus stay loaded after someone
+  logged in via the GGG website.
+
+### Fix
+
+- **Running-game scope in main.** `characterRosterStatus` treats GGG entries
+  for the running game as authoritative, skips Client.txt/profile fallback for
+  that realm, chooses Auto from that realm's newest GGG character, and only
+  matches `activeCharacter` within the running game.
+- **Fresh roster on fetch.** `loadServicesCharacters` keeps manual entries but
+  replaces previous GGG/client entries with the freshly fetched GGG list;
+  defaults to the running game's newest GGG character; only resets an active
+  selection when it is empty or (unlinked) no longer valid for that realm.
+- **Realm-scoped UI.** Identity modal and Post new list only the relevant
+  game's characters (`rosterForGame`); the identity login row targets the
+  running game only; Post new follows its Game select; Auto is labelled "newest
+  character". Added **Switch GGG account** when the target realm is logged in.
+- **Fresh GGG login.** Services `loginGgg` calls the existing `tradeSearchLogout`
+  with `{game}` first. Main `logoutTradeAccount(game)` now clears only that
+  realm's cookies/storage, drops that realm's saved GGG characters, closes any
+  old login window, and still clears both realms for a full Trade Search logout.
+  The old account's characters are removed from the UI immediately; closing the
+  login window cannot resurrect them through a status poll.
+- **Manual fallback.** New manual roster entries record the current game;
+  existing manual entries without a game remain usable as fallback.
+
+### Files
+
+- `src/main/main.js` — scoped character status/roster/default/active logic;
+  realm-scoped `logoutTradeAccount`; ctx logout payload.
+- `src/renderer/js/services-window.js` — realm filtering, fresh login/switch,
+  Post game-scoped roster, updated Auto/copy.
+- `test/services-ui.test.mjs` — realm filtering, Post game switching, fresh
+  login clearing; 41 Services UI tests (535 total).
+- `docs/SERVICES-UI.md`, `docs/SERVICES-ONLINE.md`, `docs/SERVICES.md`,
+  `docs/FEATURES.md`, `README.md`, `NOTICE.md`, `version.json`, release notes,
+  handbook/handoff/log.
+
+### Verification
+
+- Full suite **535 pass / 0 fail**; overlay input audit **126 checks**; data
+  validation `2 file(s) valid, 31 warning(s)`; release-notes checker pass;
+  `git diff --check` clean.
+- Source smoke: `SMOKE_OK`, **85 captures**, 0 renderer errors,
+  `SMOKE_PRICE_OPEN` first **216 ms** / reopen **56 ms**, `servicesLinkOk:
+  true`, `servicesIsolationOk: true`, search cards dark+light OK.
+- Local install: `dist\Nyxih-1.0.3-setup.exe` built with
+  `npx electron-builder --win nsis --publish never`; installed silently
+  (exit 0); installed `Nyxih.exe` is **1.0.3** and packaged `main.js` /
+  `services-window.js` match source hashes. Installed smoke: exit 0,
+  `SMOKE_OK`, **stderr empty**, first **279 ms** / reopen **65 ms**.
+- User state restored after both smoke runs; `Documents\Nyxih\Regex`
+  byte-identical (2 files); installed 1.0.3 relaunched.
+
+### Release record
+
+- Pending: to be filled after tag/CI/assets/install verification.
+
 ## 1.0.2 - 2026-12-17 — Services identity from GGG account characters + Character dropdown
 
 ### What the user reported / asked for

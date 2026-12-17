@@ -1986,10 +1986,12 @@ test('Link identity reads the latest Client.txt character in one click when fiel
 test('GGG account characters load into the identity dropdown and link the chosen character', async () => {
   const calls = [];
   const roster = [
-    { name: 'PortableChar', level: 50, className: 'Warden', source: 'ggg', game: 'poe1', league: 'Covens', latest: false },
-    { name: 'GGGChar', level: 75, className: 'Elementalist', source: 'ggg', game: 'poe1', league: 'Covens', latest: true }
+    { name: 'PortableChar', level: 50, className: 'Warden', source: 'ggg', game: 'poe2', league: 'Covens', latest: false },
+    { name: 'GGGChar', level: 75, className: 'Elementalist', source: 'ggg', game: 'poe2', league: 'Covens', latest: true },
+    { name: 'OtherRealmChar', level: 90, className: 'Deadeye', source: 'ggg', game: 'poe1', league: 'Standard', latest: true }
   ];
   const characters = {
+    game: 'poe2',
     auto: { character: 'GGGChar', className: 'Elementalist', level: 75 },
     active: '',
     roster
@@ -2009,7 +2011,7 @@ test('GGG account characters load into the identity dropdown and link the chosen
       characters,
       login: {
         poe1: { loggedIn: true, loginRequired: false },
-        poe2: { loggedIn: false, loginRequired: true }
+        poe2: { loggedIn: true, loginRequired: false }
       },
       account: 'Ichih#2082',
       status: readableStatus
@@ -2031,11 +2033,13 @@ test('GGG account characters load into the identity dropdown and link the chosen
   await tick();
   let html = svc.renderIdentityModal();
   assert.match(html, /GGG account characters/);
-  assert.match(html, /2 characters loaded from your GGG account/);
-  assert.match(html, /data-action="login-ggg" data-game="poe2"/);
-  assert.doesNotMatch(html, /data-action="login-ggg" data-game="poe1"/);
+  assert.match(html, /2 Path of Exile 2 characters loaded from your GGG account\./);
+  // Running game is PoE 2: never show PoE 1 characters or a PoE 1 login button.
+  assert.doesNotMatch(html, /OtherRealmChar/);
+  assert.doesNotMatch(html, /data-action="login-ggg"/);
+  assert.match(html, /data-action="switch-ggg" data-game="poe2"/);
   assert.match(html, /id="identity-poeCharacter"[^>]*data-identity-character-select="1"/);
-  assert.match(html, /<option value="GGGChar" selected>GGGChar · L75 · Elementalist · PoE1 · GGG<\/option>/);
+  assert.match(html, /<option value="GGGChar" selected>GGGChar · L75 · Elementalist · PoE2 · GGG<\/option>/);
   assert.equal(svc.state.identity.fields.poeCharacter, 'GGGChar');
   assert.equal(svc.state.identity.fields.level, '75');
   assert.match(html, /id="identity-level"[^>]*value="75"[^>]*readonly/);
@@ -2045,7 +2049,7 @@ test('GGG account characters load into the identity dropdown and link the chosen
     target: { dataset: { identityCharacterSelect: '1' }, value: 'PortableChar', id: '', type: '' }
   });
   html = svc.renderIdentityModal();
-  assert.match(html, /<option value="PortableChar" selected>PortableChar · L50 · Warden · PoE1 · GGG<\/option>/);
+  assert.match(html, /<option value="PortableChar" selected>PortableChar · L50 · Warden · PoE2 · GGG<\/option>/);
   assert.match(html, /id="identity-level"[^>]*value="50"/);
   assert.equal(svc.state.identity.fields.poeCharacter, 'PortableChar');
   assert.equal(svc.state.identity.manual, true);
@@ -2063,13 +2067,14 @@ test('GGG account characters load into the identity dropdown and link the chosen
 test('Post new character dropdown lists GGG characters and switches the active character', async () => {
   const calls = [];
   const roster = [
-    { name: 'PortableChar', level: 50, className: 'Warden', source: 'ggg', game: 'poe1', league: 'Covens', latest: false },
-    { name: 'GGGChar', level: 75, className: 'Elementalist', source: 'ggg', game: 'poe1', league: 'Covens', latest: true }
+    { name: 'PortableChar', level: 50, className: 'Warden', source: 'ggg', game: 'poe2', league: 'Covens', latest: false },
+    { name: 'GGGChar', level: 75, className: 'Elementalist', source: 'ggg', game: 'poe2', league: 'Covens', latest: true },
+    { name: 'OtherRealmChar', level: 90, className: 'Deadeye', source: 'ggg', game: 'poe1', league: 'Standard', latest: true }
   ];
   let active = '';
   const makeStatus = () =>
     linkedStatus({
-      characters: { auto: { character: 'GGGChar', className: 'Elementalist', level: 75 }, active, roster },
+      characters: { game: 'poe2', auto: { character: 'GGGChar', className: 'Elementalist', level: 75 }, active, roster },
       user: { ...linkedStatus().user, poeCharacter: active || 'GGGChar', displayName: active || 'GGGChar' },
       profile: autoProfile({ character: active || 'GGGChar', className: 'Elementalist', level: 75 })
     });
@@ -2091,8 +2096,18 @@ test('Post new character dropdown lists GGG characters and switches the active c
   let html = svc.renderPost();
   assert.match(html, /Character shown to buyers/);
   assert.match(html, /data-post-character="1"/);
-  assert.match(html, /<option value="" selected>Auto — latest from Client\.txt: GGGChar · L75<\/option>/);
-  assert.match(html, /<option value="PortableChar"[^>]*>PortableChar · L50 · Warden · PoE1 · GGG<\/option>/);
+  assert.match(html, /<option value="" selected>Auto — newest character: GGGChar · L75<\/option>/);
+  assert.match(html, /<option value="PortableChar"[^>]*>PortableChar · L50 · Warden · PoE2 · GGG<\/option>/);
+  assert.doesNotMatch(html, /OtherRealmChar/);
+  assert.match(html, /characters for PoE 2/);
+
+  // Switching the post game swaps the character list to that game's characters.
+  svc.handleChange({ target: { dataset: { postField: 'game' }, value: 'poe1', id: '', type: '' } });
+  html = svc.renderPost();
+  assert.match(html, /<option value="" selected>Auto — newest character<\/option>/);
+  assert.match(html, /<option value="OtherRealmChar"[^>]*>OtherRealmChar · L90 · Deadeye · PoE1 · GGG<\/option>/);
+  assert.doesNotMatch(html, /PortableChar · L50|GGGChar · L75/);
+  svc.handleChange({ target: { dataset: { postField: 'game' }, value: 'poe2', id: '', type: '' } });
 
   svc.handleChange({ target: { dataset: { postCharacter: '1' }, value: 'PortableChar', id: '', type: '' } });
   await tick();
@@ -2101,6 +2116,46 @@ test('Post new character dropdown lists GGG characters and switches the active c
   html = svc.renderPost();
   assert.match(html, /<option value="PortableChar" selected>/);
   assert.match(html, /character <b>PortableChar<\/b>/);
+});
+
+test('GGG login clears the target realm session before opening a fresh login', async () => {
+  const calls = [];
+  const svc = loadServicesWindow({
+    servicesStatus: async () => unlinkedStatus(),
+    servicesCharacters: async () => ({ ok: true, characters: null, login: null, status: unlinkedStatus() }),
+    tradeSearchLogout: async (payload) => {
+      calls.push(['logout', plain(payload)]);
+      return { loggedIn: false, account: '' };
+    },
+    tradeSearchLogin: async (payload) => {
+      calls.push(['login', plain(payload)]);
+    },
+    servicesBoard: async () => ({ ok: true, listings: [], total: 0, fetchedAt: Date.now() }),
+    servicesRequests: async () => ({ ok: true, requests: [] }),
+    servicesMyListings: async () => ({ ok: true, listings: [] })
+  });
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  svc.state.characters = {
+    game: 'poe2',
+    auto: null,
+    active: '',
+    roster: [
+      { name: 'OldAccountChar', level: 70, className: 'Sorceress', source: 'ggg', game: 'poe2', latest: true },
+      { name: 'OtherGameChar', level: 40, className: 'Warden', source: 'ggg', game: 'poe1', latest: true }
+    ]
+  };
+  void svc.loginGgg('poe2');
+  await tick();
+  await tick();
+  assert.equal(calls[0][0], 'logout');
+  assert.deepEqual(calls[0][1], { game: 'poe2' });
+  assert.equal(calls[1][0], 'login');
+  assert.deepEqual(calls[1][1], { game: 'poe2' });
+  // The old account's PoE 2 characters disappear immediately; other realms stay until refreshed.
+  assert.equal(svc.state.characters.roster.some((entry) => entry.name === 'OldAccountChar'), false);
+  assert.equal(svc.state.characters.roster.some((entry) => entry.name === 'OtherGameChar'), true);
+  assert.equal(svc.state.gggLogin.poe2.loggedIn, false);
 });
 
 /* ---------- posting ---------- */

@@ -100,9 +100,15 @@ numeric value can be shown for limits; keep the UI plain text.
   session (`www.pathofexile.com/api/profile` +
   `/character-window/get-characters?accountName=<encoded>&realm=pc` for PoE1;
   `pathofexile2.com/internal-api/my-account/characters?realm=poe2` for PoE2),
-  saves them into `settings.services.characters` with source `ggg`, reports
-  per-game `{loggedIn, loginRequired, error}` and, when the user has no chosen
-  or linked character yet, makes the newest GGG character the active pick.
+  saves them into `settings.services.characters` with source `ggg`; fresh GGG
+  entries replace previous GGG/client entries (manual entries stay), stale
+  other-account/other-realm entries are dropped, and `characterRosterStatus`
+  treats the running game's GGG list as authoritative (no Client.txt/profile
+  fallback mixed into that realm). Reports per-game `{loggedIn, loginRequired,
+  error}`; when the user has no chosen or linked character yet, the newest GGG
+  character **for the running game** becomes the active pick, and active
+  selection matching is realm-scoped. `characters.game` is the running game;
+  renderers list only that game's characters (Post new uses its selected game).
   Smoke runs return `{skipped:true}` and make no GGG requests.
 - `servicesSelectCharacter({name})` → `{ok, status}`. `'auto'` clears the
   override; otherwise the name must exist in the roster. Updates
@@ -246,13 +252,16 @@ Live incoming matching:
   source.** `servicesCharacters()` fetches both realms through the trade-login
   session (PoE1 `/api/profile` + `/character-window/get-characters`;
   PoE2 pathofexile2.com `/internal-api/my-account/characters`), saves them in
-  the local roster and reports per-game login state; missing sessions show
-  **Log in to Path of Exile / Path of Exile 2** buttons that open the normal
-  trade login. The Character dropdown lists the roster (name · class · level ·
-  realm); Level follows the selection. The same roster powers the **Post new →
-  Character shown to buyers** dropdown, which calls `servicesSelectCharacter`
-  to switch the active identity (syncs `/me` character and presence when
-  linked; Auto follows the newest GGG character). Without a GGG login the
+  the local roster and reports per-game login state. **1.0.3:** the modal only
+  shows the running game's characters and login row; missing sessions show
+  **Log in** (which clears that game's old GGG session before opening the normal
+  trade login); when logged in, **Switch GGG account** clears that realm's
+  session/characters and reopens login. The Character dropdown lists only that
+  game's roster entries (name · class · level · realm); Level follows the
+  selection. The **Post new → Character shown to buyers** dropdown lists only
+  the post's selected game's characters and calls `servicesSelectCharacter` to
+  switch the active identity (syncs `/me` character and presence when linked;
+  Auto follows the newest character for that game). Without a GGG login the
   modal falls back to the **latest Client.txt level-up** (`status.profile`,
   then presence; update mode falls back to the linked character/stored level),
   with **Refresh from Client.txt**, **Locate Client.txt…**, and a first-time
