@@ -85,7 +85,16 @@
   Helper and the lens are visible; `price-warmup` logged 455 ms.
 - User state restored from the pre-install backup; `Documents\Nyxih\Regex`
   byte-identical (2 files); installed 0.110.4 left running.
-- **Release:** pending.
+- **Release:** CI run
+  [50110766144](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50110766144)
+  passed (tag `v0.110.4`, commit `aa4e0821`). Release URL:
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.110.4. Assets:
+  `Nyxih-0.110.4-setup.exe` (145,462,132 bytes; SHA-512
+  `o0gSZZO3Qw1tfOJqwy46Fh7OgmGZSn1CESxwDjlVXvtuRkfIYFeRum3W9Y+xfNoidAbZeVoxJevI8lkbMK+oQQ==`
+  matches `latest.yml`), `Nyxih-0.110.4-portable.exe` (129,832,810 bytes; MZ),
+  `Nyxih-0.110.4-setup.exe.blockmap` (152,077 bytes) and `latest.yml`
+  (version 0.110.4). Custom release notes published; latest-download and docs
+  URLs returned 200.
 
 ## 0.110.3 - 2026-12-17 — one clean window edge (remove shaped dark borders)
 
