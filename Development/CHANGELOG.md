@@ -89,7 +89,19 @@
   `SMOKE_OK`, **stderr empty**, first **266 ms** / reopen **72 ms**. User state
   restored; `Documents\Nyxih\Regex` byte-identical (2 files); installed 1.0.0
   relaunched.
-- Release: pending.
+- **Release:** CI run
+  [50155202746](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50155202746)
+  passed (tag `v1.0.0`, commit `6ee08f92`). Release URL:
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.0 (published
+  2026-12-17 20:58 UTC). Assets: `Nyxih-1.0.0-setup.exe` (145,490,274 bytes;
+  SHA-512
+  `bCnigsyVqEooqWgHgowkt/oZ4H1MXorykX5uReVboWsX2bl3m6z3voF9w5t7K0NfzUDXWN0wac25M1t0s0sOzw==`
+  matches `latest.yml`), `Nyxih-1.0.0-portable.exe` (129,851,852 bytes; MZ),
+  `Nyxih-1.0.0-setup.exe.blockmap` (152,083 bytes) and `latest.yml`
+  (version 1.0.0). Custom 1.0.0 release notes published; latest-download,
+  NOTICE/PRIVACY/SECURITY raw files and the GitHub Security Advisories URL
+  returned 200. Private vulnerability reporting was enabled on the repository so
+  the SECURITY.md reporting link works.
 
 ### Files changed
 
