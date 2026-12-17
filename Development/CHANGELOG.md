@@ -101,6 +101,15 @@
 - **OCR verification:** local Electron run on the saved user snippet with the
   fixed pipeline (`game='poe2'`) → `Rarity: Rare / Dragon Scratch / Engraved
   Knife`; the PoE 1-catalog run still fails with the original message.
+- **Release:** CI run
+  [50048471517](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50048471517)
+  passed (`windows` in 4m42s: validate, overlay audit, portable + installer
+  build, updater metadata, attach). Assets: `Nyxih-0.108.9-setup.exe`
+  (145,457,286 bytes; SHA-512 matches `latest.yml`),
+  `Nyxih-0.108.9-portable.exe` (129,820,600 bytes; MZ), setup blockmap and
+  `latest.yml` (version 0.108.9). Release URL:
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.108.9>; custom release
+  notes published with the refreshed general-tips screenshots (media URLs 200).
 
 ## 0.108.8 - 2026-12-17 — 1.0.0c maps, unique layouts, PoE 1 leveling tips
 
