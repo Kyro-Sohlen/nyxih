@@ -266,6 +266,19 @@ button, input { font-family: var(--font); }
 .rb-selected-empty { padding: 10px 6px; font-size: 12px; line-height: 1.4; }
 .rb-hint { margin: 5px 0 0; color: var(--faint); font-size: 12px; line-height: 1.3; }
 
+.rb-editing-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  margin: 0 0 9px; padding: 7px 9px; border: 1px solid var(--brass-line); border-radius: 6px;
+  background: var(--brass-soft); color: var(--muted); font-size: 12px; line-height: 1.35;
+}
+.rb-editing-bar strong { color: var(--text); font-weight: 600; }
+.rb-notice {
+  margin: 0 0 9px; padding: 7px 9px; border: 1px solid var(--stroke); border-radius: 6px;
+  background: color-mix(in srgb, var(--text) 3%, transparent); color: var(--muted); font-size: 12px; line-height: 1.35;
+}
+.rb-extra-note { margin: 6px 0 0; color: var(--faint); font-size: 12px; line-height: 1.35; overflow-wrap: anywhere; }
+.rb-extra-note code { color: var(--muted); font: 12px var(--mono); }
+
 .rb-affix[hidden] { display: none !important; }
 
 .rb-nav-tools { margin-top: 9px; }

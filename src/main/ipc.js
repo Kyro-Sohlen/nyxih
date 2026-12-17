@@ -313,7 +313,11 @@ function registerIpc(ctx) {
     callServices(ctx.incomingRequestAction, payload || {})
   );
   ipcMain.handle('nyxih:incoming-request:state', () => ctx.incomingRequestState?.() || null);
-  ipcMain.handle('nyxih:regex-builder:open', () => { ctx.openRegexBuilder?.(); return true; });
+  ipcMain.handle('nyxih:regex-builder:open', (_event, payload) => {
+    ctx.openRegexBuilder?.(payload || null);
+    return true;
+  });
+  ipcMain.handle('nyxih:regex-builder:initial', () => ctx.regexBuilderInitial?.() || null);
   ipcMain.handle('nyxih:regex-builder:close', () => { ctx.closeRegexBuilder?.(); return true; });
   ipcMain.handle('nyxih:trader:open', () => {
     ctx.openTrader?.();

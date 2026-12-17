@@ -196,6 +196,7 @@ let incomingRequestState = null;
 let priceCheckCallCount = 0;
 let marketFavoritesWindow = null;
 let regexBuilderWindow = null;
+let regexBuilderInitial = null;
 let compareWindow = null;
 let noteWindow = null;
 let tasksPinned = false;
@@ -3123,8 +3124,10 @@ function closeMarketFavorites() {
   if (marketFavoritesWindow && !marketFavoritesWindow.isDestroyed()) marketFavoritesWindow.hide();
 }
 
-async function openRegexBuilderWindow() {
-  if (!regexBuilderWindow || regexBuilderWindow.isDestroyed()) {
+async function openRegexBuilderWindow(payload = null) {
+  const isNew = !regexBuilderWindow || regexBuilderWindow.isDestroyed();
+  if (isNew) {
+    regexBuilderInitial = payload || null;
     regexBuilderWindow = createRegexBuilderWindow({
       preloadPath: PRELOAD,
       settings: settingsStore.get(),
@@ -3135,6 +3138,13 @@ async function openRegexBuilderWindow() {
     });
   }
   await showNativeGameWindow(regexBuilderWindow);
+  if (!isNew && payload) sendWhenReady(regexBuilderWindow, 'nyxih:regex-builder:load', payload);
+}
+
+function takeRegexBuilderInitial() {
+  const payload = regexBuilderInitial;
+  regexBuilderInitial = null;
+  return payload;
 }
 
 function closeRegexBuilderWindow() {
@@ -4201,7 +4211,8 @@ async function start() {
     openMarketFavorites: () => openMarketFavorites(),
     closeMarket: () => closeMarketWindow(),
     closeMarketFavorites: () => closeMarketFavorites(),
-    openRegexBuilder: () => openRegexBuilderWindow(),
+    openRegexBuilder: (payload = null) => openRegexBuilderWindow(payload),
+    regexBuilderInitial: () => takeRegexBuilderInitial(),
     closeRegexBuilder: () => closeRegexBuilderWindow(),
     openTrader: () => openSearchWindow(),
     tradeSearchRun: async (payload = {}) => {
@@ -4728,6 +4739,7 @@ let priceTrapOk = false;
   let livePopupBackToTopOk = false;
   let regexSplitOk = false;
   let regexClearOk = false;
+  let regexEditOk = false;
   let communityLinksOk = false;
   let communityLinksDetails = {};
   let communityLinkFailures = [];
@@ -9010,8 +9022,88 @@ let priceTrapOk = false;
     stopServicesRuntime();
 
 
-    await openRegexBuilderWindow();
+    const regexEditSample =
+      '"Waystone" "y: r" "m rar.*([6-9][0-9]|5[1-9]|50|[1-9][0-9]{2,})%" "k s.*([3-9][0-9]|2[1-9]|20|[1-9][0-9]{2,})%"';
+    await openRegexBuilderWindow({
+      id: 'Smoke-edit.json',
+      name: 'Waystones Maps · Juicy rare maps',
+      body: regexEditSample,
+      category: 'Tablets'
+    });
     await wait(900);
+    const regexEditState = await regexBuilderWindow.webContents.executeJavaScript(`(() => ({
+      preview: document.getElementById('rb-preview')?.textContent || '',
+      name: document.getElementById('rb-name')?.value || '',
+      saveLabel: document.getElementById('rb-save')?.textContent || '',
+      editingName: document.getElementById('rb-editing-name')?.textContent || '',
+      category: document.getElementById('rb-category')?.value || '',
+      rare: Boolean(document.querySelector('[data-core="rare"]')?.checked),
+      rarityMin: document.querySelector('[data-core="rarityMin"]')?.value || '',
+      packMin: document.querySelector('[data-core="packMin"]')?.value || '',
+      base: document.getElementById('rb-base')?.value || '',
+      baseToggle: Boolean(document.querySelector('[data-core="baseToggle"]')?.checked),
+      notice: document.querySelector('.rb-notice')?.textContent || '',
+      startNew: Boolean(document.getElementById('rb-start-new'))
+    }))()`);
+    await capture(regexBuilderWindow, 'regex-builder-edit');
+    await openRegexBuilderWindow({
+      id: 'Smoke-edit-2.json',
+      name: 'Smoke tablet',
+      body: '"Tablet" "eac"',
+      category: ''
+    });
+    await wait(500);
+    const regexSecondState = await regexBuilderWindow.webContents.executeJavaScript(`(() => ({
+      preview: document.getElementById('rb-preview')?.textContent || '',
+      name: document.getElementById('rb-name')?.value || '',
+      saveLabel: document.getElementById('rb-save')?.textContent || '',
+      editingName: document.getElementById('rb-editing-name')?.textContent || '',
+      base: document.getElementById('rb-base')?.value || '',
+      selectedType: Boolean(document.querySelector('[data-type="breach"]')?.classList.contains('is-active')),
+      startNew: Boolean(document.getElementById('rb-start-new'))
+    }))()`);
+    await regexBuilderWindow.webContents.executeJavaScript(
+      "document.getElementById('rb-start-new')?.click(); true"
+    );
+    await wait(250);
+    const regexNewState = await regexBuilderWindow.webContents.executeJavaScript(`(() => ({
+      preview: document.getElementById('rb-preview')?.textContent || '',
+      name: document.getElementById('rb-name')?.value || '',
+      saveLabel: document.getElementById('rb-save')?.textContent || '',
+      editingBar: Boolean(document.querySelector('.rb-editing-bar')),
+      startNew: Boolean(document.getElementById('rb-start-new'))
+    }))()`);
+    regexEditOk = Boolean(
+      regexEditState.preview === regexEditSample &&
+        regexEditState.name === 'Waystones Maps · Juicy rare maps' &&
+        regexEditState.saveLabel === 'Update regex' &&
+        regexEditState.editingName === 'Waystones Maps · Juicy rare maps' &&
+        regexEditState.category === 'Tablets' &&
+        regexEditState.rare === true &&
+        regexEditState.rarityMin === '50' &&
+        regexEditState.packMin === '20' &&
+        regexEditState.base === 'Waystone' &&
+        regexEditState.baseToggle === true &&
+        !regexEditState.notice &&
+        regexEditState.startNew === true &&
+        regexSecondState.preview === '"Tablet" "eac"' &&
+        regexSecondState.name === 'Smoke tablet' &&
+        regexSecondState.saveLabel === 'Update regex' &&
+        regexSecondState.editingName === 'Smoke tablet' &&
+        regexSecondState.base === 'Tablet' &&
+        regexSecondState.selectedType === true &&
+        regexSecondState.startNew === true &&
+        regexNewState.saveLabel === 'Save regex' &&
+        regexNewState.name === '' &&
+        regexNewState.editingBar === false &&
+        regexNewState.startNew === false
+    );
+    if (!regexEditOk) {
+      console.log(
+        'SMOKE_REGEX_EDIT ' +
+          JSON.stringify({ first: regexEditState, second: regexSecondState, afterStartNew: regexNewState }, null, 2)
+      );
+    }
     const regexLogoOk = await regexBuilderWindow.webContents.executeJavaScript(
       "(() => { const i = document.querySelector('.rb-brand-mark img'); return !!i && i.complete && i.naturalWidth > 0; })()"
     );
@@ -9353,6 +9445,7 @@ let priceTrapOk = false;
       livePopupBackToTopOk,
       regexSplitOk,
       regexClearOk,
+      regexEditOk,
       noteLensOk,
       brandLogosOk,
       dividerOk,
@@ -9484,6 +9577,7 @@ let priceTrapOk = false;
     if (!livePopupBackToTopOk) throw new Error('Live Search minipanel Back to top / collapse did not return to newest hits');
     if (!regexSplitOk) throw new Error('Regex Builder modifiers did not split into available + added columns');
     if (!regexClearOk) throw new Error('Regex Builder remove / Clear all did not update added modifiers and preview');
+    if (!regexEditOk) throw new Error('Regex Builder did not load an existing saved regex or start a new one cleanly');
     if (!servicesMenuOk) throw new Error('Companion Services menu did not render');
     if (!servicesMenuOpenOk) throw new Error('Companion Services menu did not open Services');
     if (!tasksShown) throw new Error('pinned task panel did not show');

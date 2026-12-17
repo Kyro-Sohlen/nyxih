@@ -10,7 +10,9 @@ import {
   POE2_CATEGORIES,
   QUICK_AVOID,
   TABLET_TYPES,
-  buildRegex as buildRegexCore
+  CATEGORY_PROFILES,
+  buildRegex as buildRegexCore,
+  parseSavedRegex
 } from './regex-core.js';
 import { enhanceSelects } from './select-menu.js';
 
@@ -27,6 +29,8 @@ const AFFIX_DATA = new Map(
 );
 
 let gameProfile = 'poe2';
+let appProfile = 'poe2';
+let profileOverride = '';
 let CATEGORIES = POE2_CATEGORIES;
 
 const state = {
@@ -54,7 +58,11 @@ const state = {
   categories: [],
   regexCategory: '',
   newCategory: false,
-  categoryInput: ''
+  categoryInput: '',
+  editingId: '',
+  editingName: '',
+  extraRaw: [],
+  parseNotice: ''
 };
 
 const nav = document.getElementById('rb-nav');
@@ -143,7 +151,7 @@ function renderNav() {
     state.hideT17 = false;
     state.sockets = { links: 0, r: 0, g: 0, b: 0 };
     state.affixSearch = '';
-    state.name = '';
+    if (!state.editingId) state.name = '';
     state.preset = '';
     renderAll();
   }));
@@ -213,6 +221,15 @@ function renderMain() {
   main.innerHTML = `
     <div class="rb-main-head">
       <div class="rb-title-row"><div><h2>${esc(active.label)}</h2><p>${esc(active.description)}</p></div><button class="rb-help" id="rb-help" type="button" title="How this works">?</button></div>
+      ${
+        state.editingId
+          ? `<div class="rb-editing-bar" role="status">
+              <span>Editing saved regex <strong id="rb-editing-name">${esc(state.editingName || state.name || 'Untitled')}</strong> — updates save over this file.</span>
+              <button class="btn btn-ghost btn-small" id="rb-start-new" type="button">Start new</button>
+            </div>`
+          : ''
+      }
+      ${state.parseNotice ? `<div class="rb-notice" role="status">${esc(state.parseNotice)}</div>` : ''}
       ${active.presets.length ? `<div class="rb-presets">${active.presets.map(presetHtml).join('')}</div>` : ''}
       <div class="rb-options">
         <label class="rb-check"><input type="checkbox" data-core="baseToggle" ${state.core.baseToggle !== false ? 'checked' : ''} /> Require base</label>
@@ -307,6 +324,7 @@ function renderMain() {
       <section class="rb-block">
         <h3>Extra text</h3>
         <input class="rb-input" id="rb-custom" value="${esc(state.custom)}" placeholder="Anything else that must appear, e.g. Breach or a faction name" />
+        ${state.extraRaw.length ? `<p class="rb-extra-note">Kept unchanged from the saved regex: <code>${esc(state.extraRaw.join(' '))}</code></p>` : ''}
       </section>
     </div>
     <div class="rb-preview-wrap">
@@ -329,7 +347,7 @@ function renderMain() {
     <div class="rb-actions">
       <input class="rb-input rb-name" id="rb-name" value="${esc(state.name)}" placeholder="${esc(autoName())}" />
       <button class="btn" id="rb-copy" type="button">Copy</button>
-      <button class="btn btn-brass" id="rb-save" type="button">Save regex</button>
+      <button class="btn btn-brass" id="rb-save" type="button">${state.editingId ? 'Update regex' : 'Save regex'}</button>
       <span class="rb-status" id="rb-status"></span>
     </div>`;
   bindMain();
@@ -424,6 +442,7 @@ function note(message, kind = '') {
 }
 
 function bindMain() {
+  main.querySelector('#rb-start-new')?.addEventListener('click', () => startNewRegex());
   main.querySelectorAll('[data-core]').forEach((input) => input.addEventListener('input', () => {
     const key = input.dataset.core;
     if (input.type === 'checkbox') {
@@ -587,25 +606,39 @@ function bindMain() {
       category = state.categoryInput.trim();
       if (!category) return note('Enter a category name.', 'bad');
     }
+    const editing = Boolean(state.editingId);
     try {
-      await window.nyxih.librarySave({
+      const payload = {
         kind: 'regex',
         name: (state.name.trim() || autoName() || 'Regex').slice(0, 80),
         body: regex,
         category
-      });
+      };
+      if (editing) payload.id = state.editingId;
+      const result = await window.nyxih.librarySave(payload);
       await loadCategories();
-      const saved = category
+      const savedCategory = category
         ? state.categories.find((entry) => entry.toLowerCase() === category.toLowerCase())
         : '';
-      state.regexCategory = saved || category;
+      state.regexCategory = (result && result.category) || savedCategory || category;
       state.newCategory = false;
       state.categoryInput = '';
-      state.name = '';
-      const nameInput = document.getElementById('rb-name');
-      if (nameInput) nameInput.value = '';
+      if (editing) {
+        state.editingId = (result && result.id) || state.editingId;
+        state.name = (result && result.name) || state.name;
+        state.editingName = state.name;
+        const nameInput = document.getElementById('rb-name');
+        if (nameInput) nameInput.value = state.name;
+        const editingName = document.getElementById('rb-editing-name');
+        if (editingName) editingName.textContent = state.name || 'Untitled';
+      } else {
+        state.name = '';
+        const nameInput = document.getElementById('rb-name');
+        if (nameInput) nameInput.value = '';
+      }
       syncCategoryControl();
-      note(category ? `Saved to ${state.regexCategory}.` : 'Saved.', 'good');
+      if (editing) note(state.regexCategory ? `Updated in ${state.regexCategory}.` : 'Updated.', 'good');
+      else note(state.regexCategory ? `Saved to ${state.regexCategory}.` : 'Saved.', 'good');
     } catch (error) {
       const message = String(error && error.message ? error.message : error || '')
         .replace(/^Error invoking remote method '[^']+':\s*(?:Error:\s*)?/i, '')
@@ -618,6 +651,8 @@ function bindMain() {
   });
   document.getElementById('rb-name')?.addEventListener('input', (event) => {
     state.name = event.target.value;
+    const editingName = document.getElementById('rb-editing-name');
+    if (editingName) editingName.textContent = state.name || 'Untitled';
   });
   document.getElementById('rb-category')?.addEventListener('change', (event) => {
     state.newCategory = event.target.value === '__new__';
@@ -642,6 +677,81 @@ function renderAll() {
   renderMain();
 }
 
+function startNewRegex() {
+  if (gameProfile !== appProfile) applyGame(appProfile);
+  profileOverride = '';
+  const active = category();
+  state.core = blankCore(active);
+  state.types = new Set();
+  state.affixes = new Map();
+  state.avoid = new Map();
+  state.hideT17 = false;
+  state.sockets = { links: 0, r: 0, g: 0, b: 0 };
+  state.affixSearch = '';
+  state.mode = 'any';
+  state.name = '';
+  state.custom = '';
+  state.extraRaw = [];
+  state.preset = '';
+  state.editingId = '';
+  state.editingName = '';
+  state.parseNotice = '';
+  state.regexCategory = '';
+  state.newCategory = false;
+  state.categoryInput = '';
+  renderAll();
+  note('Started a new regex.');
+}
+
+function applyLoadedRegex(payload) {
+  const body = String(payload && payload.body != null ? payload.body : '');
+  const parsed = parseSavedRegex({
+    regex: body,
+    profiles: CATEGORY_PROFILES,
+    tokensFor: (active) => affixTokensFor(active),
+    preferredProfile: appProfile,
+    preferredCategoryId: state.category
+  });
+  if (!parsed) return false;
+  if (parsed.profile !== gameProfile) applyGame(parsed.profile);
+  profileOverride = parsed.profile !== appProfile ? parsed.profile : '';
+  const active = CATEGORIES.find((entry) => entry.id === parsed.categoryId) || CATEGORIES[0];
+  state.category = active.id;
+  state.core = { ...blankCore(active), ...(parsed.state.core || {}) };
+  state.types = new Set(parsed.state.types || []);
+  state.affixes = new Map(parsed.state.affixes || []);
+  state.avoid = new Map(parsed.state.avoid || []);
+  state.hideT17 = false;
+  state.sockets = { links: 0, r: 0, g: 0, b: 0, ...(parsed.state.sockets || {}) };
+  state.affixSearch = '';
+  state.mode = parsed.state.mode || 'any';
+  state.name = String(payload && payload.name ? payload.name : '');
+  state.custom = String(parsed.state.custom || '');
+  state.extraRaw = Array.isArray(parsed.state.extraRaw) ? parsed.state.extraRaw.slice() : [];
+  state.preset = '';
+  state.regexCategory = String(payload && payload.category ? payload.category : '');
+  state.newCategory = false;
+  state.categoryInput = '';
+  state.editingId = payload && payload.id ? String(payload.id) : '';
+  state.editingName = state.name;
+  if (state.extraRaw.length) {
+    state.parseNotice = "Some terms weren't recognised; they are kept unchanged under Extra text.";
+  } else if (!parsed.exact) {
+    state.parseNotice = 'Settings were reconstructed from the saved string; the rebuilt regex may differ slightly.';
+  } else {
+    state.parseNotice = '';
+  }
+  renderAll();
+  if (state.parseNotice) note('Loaded saved regex — check the note under the header.');
+  else note('Loaded saved regex settings.', 'good');
+  return true;
+}
+
+async function loadSavedRegex(payload) {
+  await loadCategories();
+  applyLoadedRegex(payload);
+}
+
 function applyGame(game) {
   const next = game === 'poe1' ? 'poe1' : 'poe2';
   gameProfile = next;
@@ -659,9 +769,15 @@ function applyGame(game) {
   state.affixSearch = '';
   state.name = '';
   state.preset = '';
+  state.mode = 'any';
+  state.custom = '';
+  state.extraRaw = [];
   state.regexCategory = '';
   state.newCategory = false;
   state.categoryInput = '';
+  state.editingId = '';
+  state.editingName = '';
+  state.parseNotice = '';
   renderAll();
 }
 
@@ -673,13 +789,30 @@ async function boot() {
   } catch {
     /* default to PoE2 when the main process is unavailable */
   }
+  appProfile = game;
   await loadCategories();
   applyGame(game);
   if (typeof window.nyxih.onState === 'function') {
     window.nyxih.onState((snapshot) => {
       const next = snapshot?.settings?.gameProfile;
-      if (next && next !== gameProfile) applyGame(next);
+      if (!next) return;
+      appProfile = next;
+      if (profileOverride) return;
+      if (next !== gameProfile) applyGame(next);
     });
+  }
+  if (typeof window.nyxih.onRegexBuilderLoad === 'function') {
+    window.nyxih.onRegexBuilderLoad((payload) => {
+      if (payload) void loadSavedRegex(payload);
+    });
+  }
+  try {
+    if (typeof window.nyxih.regexBuilderInitial === 'function') {
+      const initial = await window.nyxih.regexBuilderInitial();
+      if (initial) await loadSavedRegex(initial);
+    }
+  } catch {
+    /* no initial saved regex to load */
   }
   window.addEventListener('focus', async () => {
     if (await loadCategories()) syncCategoryControl();

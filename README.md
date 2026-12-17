@@ -66,6 +66,21 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 0.109.0
+
+- **Saved regexes reopen in the Regex Builder (0.109.0).** Click the regex icon
+  on a saved Regex row (or **Edit → Open in Builder**) and the Builder loads
+  the settings it recognises from the saved string: category, base, rarity,
+  tier/revives, thresholds, tablet/logbook options, flags, sockets,
+  wanted/avoided modifiers and custom text. It infers the game profile too, so
+  a PoE 1 map regex opens correctly while the app is on PoE 2. While editing,
+  the header shows **Editing saved regex** and **Update regex** rewrites the
+  same file (renaming/moving it when name/category change); **Start new**
+  resets to the normal Save flow. Unrecognised terms are kept unchanged rather
+  than dropped. Example: *Waystones Maps · Juicy rare maps* opens as Waystone /
+  Rare / rarity 50 / pack 20 and rebuilds byte-for-byte. See
+  [REGEX-BUILDER-ROUNDTRIP.md](docs/REGEX-BUILDER-ROUNDTRIP.md).
+
 ## Status: 0.108.10
 
 - **1.0 guide reward audit (0.108.10).** Removed all 24 stale “league

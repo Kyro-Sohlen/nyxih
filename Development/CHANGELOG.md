@@ -1,5 +1,47 @@
 # Changelog
 
+## 0.109.0 - 2026-12-17 — reopen saved regexes in the Regex Builder
+
+### Saved regex → Builder settings
+
+- **Request:** saved regexes could only be edited as raw text; the Regex
+  Builder could not reopen them. New: **Open in Builder** (row regex-icon
+  action, plus an **Open in Builder** button in the Edit dialog).
+- **Recognition:** `parseSavedRegex` / `parseRegexForCategory` in
+  `src/renderer/js/regex-core.js` invert the builder format — quoted base,
+  rarity, tier/revives, thresholds (exact `minNumberPattern` inverse 0-999),
+  tablet uses/types, logbook factions, flags, linked sockets, wanted/avoided
+  modifiers and custom text. Category and game profile (PoE1/PoE2) are inferred
+  from content; a saved PoE1 map regex opens in the Builder even while the app
+  is on PoE2.
+- **Editing an existing file:** the Builder shows **Editing saved regex ·
+  name — updates save over this file**; the button becomes **Update regex** and
+  passes the file id to `librarySave`, so updating rewrites/renames the same
+  file instead of creating a duplicate. **Start new** clears editing mode and
+  returns to the active profile. A category change moves the file.
+- **Nothing dropped:** a single unrecognised quoted term goes to the editable
+  **Extra text** field; multiple unmatched/raw terms are kept unchanged in a
+  note and appended back to the rebuilt string. Non-exact manual regexes show a
+  notice, load what was recognised and keep the rest. `buildRegex` now supports
+  `state.extraRaw`.
+- **Exact round-trip:** the user's saved `Waystones Maps · Juicy rare maps`
+  regex loads as Waystone / rare / rarity 50 / pack 20 and rebuilds
+  byte-for-byte; all 37 builder presets and the complex modifier/avoid/custom/
+  socket/type/flag fixtures also round-trip exactly.
+- **UI/IPC:** new `openRegexBuilder(payload)` payload path plus
+  `nyxih:regex-builder:initial` and `nyxih:regex-builder:load` for an
+  already-open Builder; `library.js` row action + Edit modal button; CSS for the
+  editing bar, notice and kept-terms note. The profile override keeps an
+  editing PoE1 regex on PoE1 until **Start new**; `onState` no longer resets the
+  editing session.
+- **Bug fixed while touching `applyGame`:** switching game profile now also
+  resets `custom`, mode and the new edit/extra state.
+- **Docs/tests:** `docs/REGEX-BUILDER-ROUNDTRIP.md`;
+  `test/regex-roundtrip.test.mjs` (5 checks); `test/regex-categories.test.mjs`
+  adds update-by-id/rename/no-duplicate coverage; smoke adds `regexEditOk`
+  (initial payload, existing-window load, Start new) and the
+  `regex-builder-edit` capture.
+
 ## 0.108.10 - 2026-12-17 — 1.0 guide reward audit + PoE2 weapon OCR fixes
 
 ### Guide audit: stale “league mechanic” rewards removed (1.0.0c)

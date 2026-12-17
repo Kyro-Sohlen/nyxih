@@ -101,6 +101,39 @@ test('regex categories: create, assign, rename and delete without losing regexes
   assert.equal(library.list('regex').length, 3);
 });
 
+test('saving over an existing regex id updates the file instead of creating a copy', () => {
+  const created = library.save('regex', {
+    name: 'Editable waystones',
+    body: '"Waystone" "y: r"',
+    category: 'Maps'
+  });
+  assert.equal(library.list('regex').length, 4);
+
+  const updated = library.save('regex', {
+    id: created.id,
+    name: 'Editable waystones',
+    body: '"Waystone" "y: r" "m rar.*([6-9][0-9]|5[1-9]|50|[1-9][0-9]{2,})%"',
+    category: 'Endgame'
+  });
+  assert.equal(updated.id, created.id);
+  assert.equal(updated.body, '"Waystone" "y: r" "m rar.*([6-9][0-9]|5[1-9]|50|[1-9][0-9]{2,})%"');
+  assert.equal(updated.category, 'Endgame');
+  assert.equal(library.list('regex').length, 4, 'no duplicate file is created');
+  assert.equal(readFile('Editable waystones.json').category, 'Endgame');
+
+  const renamed = library.save('regex', {
+    id: updated.id,
+    name: 'Editable maps (renamed)',
+    body: updated.body,
+    category: 'Endgame'
+  });
+  assert.equal(renamed.id, 'Editable maps (renamed).json');
+  assert.equal(fs.existsSync(path.join(regexDir, 'Editable waystones.json')), false, 'old file was renamed away');
+  assert.equal(library.list('regex').length, 4, 'rename still does not duplicate');
+  library.remove('regex', renamed.id);
+  assert.equal(library.list('regex').length, 3);
+});
+
 test('regex palette narrows to a stacked, independently scrolling layout below ~280px', () => {
   const html = fs.readFileSync(new URL('../src/renderer/regex-palette.html', import.meta.url), 'utf8');
   const script = fs.readFileSync(new URL('../src/renderer/js/regex-palette.js', import.meta.url), 'utf8');

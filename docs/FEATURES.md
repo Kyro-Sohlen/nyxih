@@ -1,10 +1,24 @@
 # Nyxih — Features
 
-**Status:** current as of 0.108.10 (2026-12-17)
+**Status:** current as of 0.109.0 (2026-12-17)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 0.109.0 highlights (2026-12-17)
+
+- **Saved regex → Regex Builder round-trip:** saved Regex rows now have an
+  **Open in Builder** action (plus an Edit-dialog button). The Builder recognises
+  the saved string and loads category, base, rarity, thresholds, tier/revives,
+  tablet/logbook options, flags, sockets, wanted/avoided modifiers and custom
+  text; it infers PoE 1 vs PoE 2 from the regex. Editing shows an editing bar
+  and **Update regex**, which rewrites the same file (renaming/moving when
+  needed) instead of creating a copy; **Start new** resets. Unknown terms are
+  preserved unchanged. All 37 presets and the reported *Waystones Maps · Juicy
+  rare maps* example rebuild byte-for-byte. Details in
+  [REGEX-BUILDER-ROUNDTRIP.md](REGEX-BUILDER-ROUNDTRIP.md); smoke check
+  `regexEditOk`.
 
 ## 0.108.10 highlights (2026-12-17)
 

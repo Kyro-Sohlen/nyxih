@@ -679,6 +679,586 @@ export function generateAvoidRegex({ state, affixTokens = [] }) {
   return quote(`!${selected.map((token) => token.regex).join('|')}`);
 }
 
+export const CATEGORY_PROFILES = [
+  { profile: 'poe2', categories: POE2_CATEGORIES },
+  { profile: 'poe1', categories: POE1_CATEGORIES }
+];
+
+/* -------------------------------------------------------------------------
+ * Saved-regex recognition (builder inverse)
+ *
+ * The builder emits space-separated quoted terms. This inverse parser
+ * recognises the builder's own output (and close manual variants) so a saved
+ * regex can be reopened with its settings. Anything it cannot map is kept as
+ * an untouched extra term so saving never silently drops part of the regex.
+ * ---------------------------------------------------------------------- */
+
+const FIELD_INDEX_CACHE = new WeakMap();
+let minPatternValues = null;
+
+function normalizeRegexText(value) {
+  return String(value ?? '').trim();
+}
+
+function tokenizeRegexTerms(regex) {
+  const text = String(regex ?? '');
+  const terms = [];
+  let index = 0;
+  while (index < text.length) {
+    while (index < text.length && /\s/.test(text[index])) index += 1;
+    if (index >= text.length) break;
+    if (text[index] === '"') {
+      let cursor = index + 1;
+      let value = '';
+      let closed = false;
+      while (cursor < text.length) {
+        const char = text[cursor];
+        if (char === '\\' && cursor + 1 < text.length) {
+          value += char + text[cursor + 1];
+          cursor += 2;
+          continue;
+        }
+        if (char === '"') {
+          closed = true;
+          cursor += 1;
+          break;
+        }
+        value += char;
+        cursor += 1;
+      }
+      if (closed) {
+        terms.push({ type: 'quoted', raw: text.slice(index, cursor), value });
+        index = cursor;
+        continue;
+      }
+      const raw = text.slice(index).trim();
+      if (raw) terms.push({ type: 'raw', raw });
+      break;
+    }
+    let cursor = index;
+    while (cursor < text.length && !/\s/.test(text[cursor])) cursor += 1;
+    const raw = text.slice(index, cursor);
+    if (raw) terms.push({ type: 'raw', raw });
+    index = cursor;
+  }
+  return terms;
+}
+
+/** Split on `|` only at the top level, leaving groups, classes and escapes. */
+function splitTopLevelAlternation(value) {
+  const parts = [];
+  let current = '';
+  let depth = 0;
+  let inClass = false;
+  for (let index = 0; index < value.length; index += 1) {
+    const char = value[index];
+    if (char === '\\' && index + 1 < value.length) {
+      current += char + value[index + 1];
+      index += 1;
+      continue;
+    }
+    if (char === '[') inClass = true;
+    else if (char === ']') inClass = false;
+    else if (!inClass && char === '(') depth += 1;
+    else if (!inClass && char === ')') depth = Math.max(0, depth - 1);
+    else if (!inClass && depth === 0 && char === '|') {
+      parts.push(current);
+      current = '';
+      continue;
+    }
+    current += char;
+  }
+  parts.push(current);
+  return parts;
+}
+
+function minPatternMap() {
+  if (!minPatternValues) {
+    minPatternValues = new Map();
+    for (let value = 0; value <= 999; value += 1) {
+      const pattern = minNumberPattern(value);
+      if (!minPatternValues.has(pattern)) minPatternValues.set(pattern, value);
+    }
+  }
+  return minPatternValues;
+}
+
+function boundedPatternRange(pattern, low, high) {
+  let matcher;
+  try {
+    matcher = new RegExp(`^(?:${pattern})$`, 'i');
+  } catch {
+    return null;
+  }
+  const matches = [];
+  for (let value = low; value <= high; value += 1) {
+    if (matcher.test(String(value))) matches.push(value);
+  }
+  if (!matches.length || matches.length >= high - low + 1) return null;
+  return { min: matches[0], max: matches[matches.length - 1], count: matches.length };
+}
+
+function fieldCandidateIndex(active) {
+  if (FIELD_INDEX_CACHE.has(active)) return FIELD_INDEX_CACHE.get(active);
+  const index = new Map();
+  for (const field of active.coreFields || []) {
+    const prefix = field.pattern || '';
+    const suffix = field.after || field.suffix || '';
+    for (let value = 0; value <= 999; value += 1) {
+      const term = `${prefix}${minNumberPattern(value)}${suffix}`;
+      if (!index.has(term)) index.set(term, { key: field.key, value });
+    }
+  }
+  FIELD_INDEX_CACHE.set(active, index);
+  return index;
+}
+
+function matchCoreFieldTerm(term, active, core, { allowJoined = false } = {}) {
+  const index = fieldCandidateIndex(active);
+  const direct = index.get(term);
+  if (direct) {
+    core[direct.key] = String(direct.value);
+    return { count: 1, joined: false };
+  }
+  if (!allowJoined) return null;
+  const parts = splitTopLevelAlternation(term);
+  if (parts.length < 2) return null;
+  const matches = parts.map((part) => index.get(part.trim()));
+  if (!matches.every(Boolean)) return null;
+  for (const match of matches) core[match.key] = String(match.value);
+  return { count: parts.length, joined: true };
+}
+
+function matchVendorJoinedTerm(term, active, core) {
+  const parts = splitTopLevelAlternation(term);
+  if (parts.length < 2) return null;
+  const index = fieldCandidateIndex(active);
+  let count = 0;
+  for (const rawPart of parts) {
+    const part = rawPart.trim();
+    const field = index.get(part);
+    if (field) {
+      core[field.key] = String(field.value);
+      count += 1;
+      continue;
+    }
+    const flag = (active.coreFlags || []).find((entry) => entry.pattern === part);
+    if (flag) {
+      core[flag.key] = true;
+      count += 1;
+      continue;
+    }
+    return null;
+  }
+  return count ? { count, joined: true } : null;
+}
+
+function parseRarityTerm(term, core) {
+  let match = /^y:\s*\(?([nmr|]+)\)?$/i.exec(term);
+  if (match) {
+    const letters = match[1].toLowerCase().replace(/\|/g, '');
+    if (!/^[nmr]+$/.test(letters)) return false;
+    core.normal = letters.includes('n');
+    core.magic = letters.includes('m');
+    core.rare = letters.includes('r');
+    return true;
+  }
+  match = /^rarity:\s*(.+)$/i.exec(term);
+  if (match) {
+    const body = match[1].trim().replace(/^\(|\)$/g, '');
+    const words = body.split('|').map((word) => word.trim().toLowerCase());
+    if (!words.length || !words.every((word) => ['normal', 'magic', 'rare'].includes(word))) return false;
+    core.normal = words.includes('normal');
+    core.magic = words.includes('magic');
+    core.rare = words.includes('rare');
+    return true;
+  }
+  return false;
+}
+
+function parseTierTerm(term, active, core) {
+  let pattern = '';
+  if (active.kind === 'waystone') {
+    const match = /^er (.+)\\\)$/.exec(term);
+    if (!match) return false;
+    pattern = match[1];
+  } else if (active.kind === 'map') {
+    const match = /^Map \\\(Tier (.+)\\\)$/.exec(term);
+    if (!match) return false;
+    pattern = match[1];
+  } else {
+    return false;
+  }
+  const range = boundedPatternRange(pattern, 1, 16);
+  if (!range) return false;
+  core.tierMin = String(range.min);
+  core.tierMax = String(range.max);
+  return true;
+}
+
+function parseRevivesTerm(term, active, core) {
+  if (active.kind !== 'waystone') return false;
+  const match = /^le: (.+)$/.exec(term);
+  if (!match) return false;
+  const range = boundedPatternRange(match[1], 0, 6);
+  if (!range) return false;
+  core.revivesMin = String(range.min);
+  core.revivesMax = String(range.max);
+  return true;
+}
+
+function parseTabletTerm(term, active, core, types) {
+  if (active.kind !== 'tablet') return false;
+  if (/\s+us$/.test(term)) {
+    const pattern = term.replace(/\s+us$/, '');
+    const exact = minPatternMap().get(pattern);
+    if (exact !== undefined) {
+      core.usesMin = String(exact);
+      return true;
+    }
+    const range = boundedPatternRange(pattern, 0, 999);
+    if (range) {
+      core.usesMin = String(range.min);
+      return true;
+    }
+    return false;
+  }
+  const raw = term.startsWith('(') && term.endsWith(')') ? term.slice(1, -1) : term;
+  const parts = raw.split('|');
+  const keys = [];
+  for (const part of parts) {
+    const found = TABLET_TYPES.find(([, , pattern]) => pattern === part.trim());
+    if (!found) return false;
+    keys.push(found[0]);
+  }
+  if (!keys.length) return false;
+  for (const key of keys) types.add(key);
+  return true;
+}
+
+function parseLogbookFactionTerm(term, active, types) {
+  if (active.kind !== 'logbook') return false;
+  const raw = term.startsWith('(') && term.endsWith(')') ? term.slice(1, -1) : term;
+  const parts = raw.split('|');
+  const keys = [];
+  for (const part of parts) {
+    const found = LOGBOOK_FACTIONS.find(([, , pattern]) => pattern === part.trim());
+    if (!found) return false;
+    keys.push(found[0]);
+  }
+  if (!keys.length) return false;
+  for (const key of keys) types.add(key);
+  return true;
+}
+
+function parseFlagTerm(term, active, core) {
+  if (term === 'corr') {
+    core.corrupted = true;
+    return true;
+  }
+  if (term === '!corr') {
+    core.uncorrupted = true;
+    return true;
+  }
+  if (term === 'unid') {
+    core.unidentified = true;
+    return true;
+  }
+  if (term === 'blight') {
+    core.blighted = true;
+    return true;
+  }
+  if (term === 'ravaged') {
+    core.ravaged = true;
+    return true;
+  }
+  if (term === 'delir') {
+    core.delirious = true;
+    return true;
+  }
+  if (term === 'Nightmare Map') {
+    core.nightmare = true;
+    return true;
+  }
+  for (const flag of active.coreFlags || []) {
+    if (term === flag.pattern) {
+      core[flag.key] = true;
+      return true;
+    }
+  }
+  return false;
+}
+
+function parseSocketTerm(term, active, sockets) {
+  if (!active.sockets) return false;
+  if (term.startsWith('sockets:.*')) {
+    const colour = term.slice('sockets:.*'.length);
+    if (!/^[rgb]$/.test(colour)) return false;
+    const candidate = { links: 0, r: colour === 'r' ? 1 : 0, g: colour === 'g' ? 1 : 0, b: colour === 'b' ? 1 : 0 };
+    if (socketPattern(candidate) !== term) return false;
+    Object.assign(sockets, candidate);
+    return true;
+  }
+  const parts = term.split('|');
+  const chars = parts[0].split('-');
+  if (chars.length < 2) return false;
+  const allowed = /^(?:\[rgbwa\]|[rgb.])$/;
+  if (!chars.every((char) => allowed.test(char))) return false;
+  if (!parts.every((part) => part.split('-').length === chars.length)) return false;
+  let r = 0;
+  let g = 0;
+  let b = 0;
+  for (const char of chars) {
+    if (char === 'r') r += 1;
+    else if (char === 'g') g += 1;
+    else if (char === 'b') b += 1;
+  }
+  const candidate = { links: chars.length, r, g, b };
+  if (socketPattern(candidate) !== term) return false;
+  Object.assign(sockets, candidate);
+  return true;
+}
+
+function parseAffixTerm(term, affixTokens, state, kind) {
+  if (!affixTokens.length) return null;
+  const byRegex = new Map(affixTokens.map((token) => [token.regex, token]));
+  const body = kind === 'avoid' ? term.slice(1) : term;
+  const parts = body.split('|');
+  const tokens = [];
+  for (const part of parts) {
+    const token = byRegex.get(part);
+    if (!token) return null;
+    tokens.push(token);
+  }
+  if (!tokens.length) return null;
+  for (const token of tokens) {
+    if (kind === 'avoid') {
+      state.avoid.set(token.id, true);
+      state.affixes.delete(token.id);
+    } else {
+      state.affixes.set(token.id, true);
+      state.avoid.delete(token.id);
+    }
+  }
+  return { count: tokens.length, joined: tokens.length > 1 };
+}
+
+function knownBaseValue(value, active, profiles) {
+  if (!value) return false;
+  if (active.base && (value === active.base || value.startsWith(active.base))) return true;
+  for (const entry of profiles || []) {
+    for (const category of entry.categories || []) {
+      if (category.base && (value === category.base || value.startsWith(category.base))) return true;
+    }
+  }
+  return false;
+}
+
+function literalBaseValue(value) {
+  if (!value || value.length > 80) return false;
+  const unescaped = value.replace(/\\./g, '');
+  return Boolean(unescaped) && !/[|*+?[\]()%^$]/.test(unescaped);
+}
+
+export function parseRegexForCategory({
+  regex,
+  active,
+  profiles = CATEGORY_PROFILES,
+  affixTokens = [],
+  gameProfile = 'poe2'
+}) {
+  const terms = tokenizeRegexTerms(regex);
+  const core = {
+    normal: false,
+    magic: false,
+    rare: false,
+    corrupted: false,
+    uncorrupted: false,
+    delirious: false,
+    unidentified: false,
+    blighted: false,
+    ravaged: false,
+    base: active.base,
+    baseToggle: false
+  };
+  const state = {
+    category: active.id,
+    core,
+    types: new Set(),
+    affixes: new Map(),
+    avoid: new Map(),
+    hideT17: false,
+    sockets: { links: 0, r: 0, g: 0, b: 0 },
+    affixSearch: '',
+    mode: 'any',
+    custom: '',
+    extraRaw: []
+  };
+  let recognized = 0;
+  let baseParsed = false;
+  let baseKnown = false;
+  let baseMatchesActive = false;
+  let wantedTerms = 0;
+  let wantedJoined = false;
+  let fieldTerms = 0;
+  let flagTerms = 0;
+  let joinedFieldTerms = false;
+  const unmatched = [];
+  let quotedIndex = 0;
+
+  for (const term of terms) {
+    if (term.type !== 'quoted') {
+      unmatched.push(term.raw);
+      continue;
+    }
+    const value = term.value;
+    const isFirstQuoted = quotedIndex === 0;
+    quotedIndex += 1;
+    let matched = false;
+
+    if (isFirstQuoted && knownBaseValue(value, active, profiles)) {
+      core.base = value;
+      core.baseToggle = true;
+      baseParsed = true;
+      baseKnown = true;
+      baseMatchesActive = Boolean(active.base && (value === active.base || value.startsWith(active.base)));
+      matched = true;
+    } else if (parseFlagTerm(value, active, core)) {
+      matched = true;
+      if (active.kind === 'vendor') flagTerms += 1;
+    } else if (parseRarityTerm(value, core)) {
+      matched = true;
+    } else if (parseTierTerm(value, active, core)) {
+      matched = true;
+    } else if (parseRevivesTerm(value, active, core)) {
+      matched = true;
+    } else if (parseTabletTerm(value, active, core, state.types)) {
+      matched = true;
+    } else if (parseLogbookFactionTerm(value, active, state.types)) {
+      matched = true;
+    } else {
+      const field = matchCoreFieldTerm(value, active, core, { allowJoined: active.kind === 'vendor' });
+      if (field) {
+        matched = true;
+        fieldTerms += field.count;
+        if (field.joined) joinedFieldTerms = true;
+      }
+    }
+    if (!matched && active.kind === 'vendor') {
+      const joined = matchVendorJoinedTerm(value, active, core);
+      if (joined) {
+        matched = true;
+        fieldTerms += joined.count;
+        joinedFieldTerms = true;
+      }
+    }
+    if (!matched && parseSocketTerm(value, active, state.sockets)) matched = true;
+    if (!matched && value.startsWith('!')) {
+      const avoid = parseAffixTerm(value, affixTokens, state, 'avoid');
+      if (avoid) matched = true;
+    }
+    if (!matched) {
+      const wanted = parseAffixTerm(value, affixTokens, state, 'want');
+      if (wanted) {
+        matched = true;
+        wantedTerms += 1;
+        if (wanted.joined) wantedJoined = true;
+      }
+    }
+    if (!matched && isFirstQuoted && !baseParsed && literalBaseValue(value)) {
+      core.base = value;
+      core.baseToggle = true;
+      baseParsed = true;
+      baseMatchesActive = Boolean(active.base && (value === active.base || value.startsWith(active.base)));
+      matched = true;
+    }
+    if (matched) {
+      recognized += 1;
+    } else {
+      unmatched.push(term.raw);
+    }
+  }
+
+  if (active.kind === 'vendor') {
+    if (joinedFieldTerms) state.mode = 'any';
+    else if (fieldTerms + flagTerms >= 2) state.mode = 'all';
+    else state.mode = 'any';
+  } else if (wantedJoined) {
+    state.mode = 'any';
+  } else if (wantedTerms >= 2) {
+    state.mode = 'all';
+  } else {
+    state.mode = 'any';
+  }
+
+  if (unmatched.length === 1 && /^"/.test(unmatched[0])) {
+    const inner = unmatched[0].slice(1, -1);
+    if (!inner.includes('"')) {
+      state.custom = inner;
+      unmatched.length = 0;
+    }
+  }
+  state.extraRaw = unmatched.slice();
+
+  const rebuilt = buildRegex({
+    active,
+    state,
+    affixTokens,
+    gameProfile
+  });
+  const exact = normalizeRegexText(rebuilt) === normalizeRegexText(regex);
+  return {
+    categoryId: active.id,
+    state,
+    exact,
+    recognized,
+    baseParsed,
+    baseKnown,
+    baseMatchesActive,
+    termCount: terms.length,
+    extraRaw: state.extraRaw
+  };
+}
+
+export function parseSavedRegex({
+  regex,
+  profiles = CATEGORY_PROFILES,
+  tokensFor,
+  preferredProfile = '',
+  preferredCategoryId = ''
+} = {}) {
+  const source = normalizeRegexText(regex);
+  let best = null;
+  for (const entry of profiles) {
+    for (const active of entry.categories) {
+      const affixTokens = typeof tokensFor === 'function' ? tokensFor(active) : [];
+      const parsed = parseRegexForCategory({
+        regex: source,
+        active,
+        profiles,
+        affixTokens,
+        gameProfile: entry.profile
+      });
+      const score =
+        (parsed.exact ? 10000 : 0) +
+        parsed.recognized * 20 -
+        parsed.extraRaw.length * 5 +
+        (parsed.baseMatchesActive ? 30 : parsed.baseKnown ? 5 : 0) +
+        (entry.profile === preferredProfile ? 20 : 0) +
+        (active.id === preferredCategoryId ? 10 : 0) +
+        (parsed.state.custom ? -15 : 0);
+      if (!best || score > best.score) {
+        best = {
+          ...parsed,
+          profile: entry.profile,
+          score
+        };
+      }
+    }
+  }
+  return best;
+}
+
 export function buildRegex({
   active,
   state,
@@ -695,5 +1275,11 @@ export function buildRegex({
   const avoid = generateAvoidRegex({ state, affixTokens });
   if (avoid) parts.push(avoid);
   if (state.custom.trim()) parts.push(quote(state.custom.trim()));
+  if (Array.isArray(state.extraRaw)) {
+    for (const term of state.extraRaw) {
+      const raw = String(term ?? '').trim();
+      if (raw) parts.push(raw);
+    }
+  }
   return parts.filter(Boolean).join(' ');
 }

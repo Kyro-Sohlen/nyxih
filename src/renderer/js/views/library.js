@@ -256,6 +256,9 @@ function createLibraryView({ kind, title, singular, placeholder, folderLabel, ex
       <div class="library-row">
         <button class="library-row-name" data-edit="${esc(item.id)}" title="${esc(item.name)}">${esc(item.name)}</button>
         <div class="library-row-actions">
+          ${kind === 'regex' ? `<button class="library-action" data-builder="${esc(item.id)}" title="Open in Builder" aria-label="Open in Builder">
+            <svg class="icon"><use href="#i-regex" /></svg>
+          </button>` : ''}
           <button class="library-action" data-copy="${esc(item.id)}" title="Copy ${kind === 'regex' ? 'regex' : 'note'}" aria-label="Copy">
             <svg class="icon"><use href="#i-copy" /></svg>
           </button>
@@ -359,6 +362,11 @@ function createLibraryView({ kind, title, singular, placeholder, folderLabel, ex
           <textarea class="library-body" id="library-modal-body" spellcheck="false" placeholder="${esc(placeholder)}">${esc(state.body)}</textarea>
         </label>
         <div class="library-actions">
+          ${
+            kind === 'regex' && (state.editingId || state.body.trim())
+              ? '<button class="btn btn-ghost btn-small" data-action="library-builder" type="button" title="Open this regex in the Builder to edit its settings">Open in Builder</button>'
+              : ''
+          }
           <button class="btn btn-small" data-action="library-save" ${state.busy ? 'disabled' : ''}>Save</button>
           <button class="btn btn-ghost btn-small" data-modal-close>Cancel</button>
         </div>
@@ -446,6 +454,12 @@ function createLibraryView({ kind, title, singular, placeholder, folderLabel, ex
     panel.querySelector('[data-action="regex-builder"]')?.addEventListener('click', () => {
       window.nyxih.openRegexBuilder();
     });
+    panel.querySelectorAll('[data-builder]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const item = state.items.find((entry) => entry.id === button.dataset.builder);
+        if (item) void window.nyxih.openRegexBuilder({ id: item.id, name: item.name, body: item.body, category: item.category || '' });
+      });
+    });
     panel.querySelector('[data-action="library-folder"]')?.addEventListener('click', async () => {
       const result = await window.nyxih.libraryFolder(kind);
       toast(result.ok ? `Opened ${folderLabel}` : result.error || 'Could not open folder.', result.ok ? 'info' : 'error');
@@ -520,6 +534,17 @@ function createLibraryView({ kind, title, singular, placeholder, folderLabel, ex
 
     if (!state.modalOpen) return;
 
+    panel.querySelector('[data-action="library-builder"]')?.addEventListener('click', () => {
+      const payload = {
+        id: state.editingId || null,
+        name: state.name,
+        body: state.body,
+        category: state.newCategory ? state.newCategoryInput.trim() : state.category
+      };
+      closeModal();
+      ctx.render();
+      void window.nyxih.openRegexBuilder(payload);
+    });
     panel.querySelector('[data-action="library-save"]')?.addEventListener('click', () => void save(ctx));
     panel.querySelectorAll('[data-modal-close]').forEach((element) => {
       element.addEventListener('click', (event) => {
