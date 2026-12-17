@@ -72,6 +72,47 @@
   PoE 2 lightning/crit/APS properties, the DPS math, the bottom-roll merge and
   duplicate/garbage rejection.
 
+### Files changed
+
+- Guide: `data/poe2-campaign.json` (`1.0-guide-nyxih-7`), `version.json`,
+  `docs/POE2-GUIDE-AUDIT-2026-12-17.md`, `test/poe2-campaign.test.mjs`,
+  `test/guide-tips.test.mjs`.
+- OCR: `src/main/ocr.js`, `src/main/ocr/item-text.js`,
+  `src/main/ocr/preprocess.js`, `src/main/snip.js`,
+  `test/ocr-chat.test.mjs`.
+- Release/version/docs: `package.json`, `package-lock.json`, `version.json`,
+  `README.md`, `docs/FEATURES.md`, `Development/CHANGELOG.md`.
+
+### Verification and release
+
+- `node --test test/*.test.mjs`: **488 pass / 0 fail** (3 new checks: guide
+  audit/Vastiri attribution, PoE 2 advanced-tooltip OCR, bottom-roll merge).
+- `npm run validate:data` (2 valid / 31 pre-existing PoE1 warnings),
+  `audit:overlay` (125 checks), `audit:poe2` / `compare:poe2-game` /
+  `audit:uniques` (exit 0) and the release-notes checker pass.
+- **OCR verification:** local Electron run of the new bottom-roll pipeline on
+  the user's *Soul Razor* screenshot → item class **One Hand Swords**, ilvl 11,
+  weapon **81.93 / 69.6 / 12.33 DPS, 1.45 APS, 5% Crit.**, mods incl.
+  **+10(10-11)% to Critical Damage Bonus**; earlier the same OCR path produced
+  no class and dropped Lightning/Crit/Multi.
+- **Source smoke:** `SMOKE_OK`, 67 captures, 0 renderer errors, 0 hotkey
+  failures; `manualInputFocusOk: true`, both tips checks true.
+- **Installed verification (2026-12-17 13:48 CET):** silent install of the
+  local `Nyxih-0.108.10-setup.exe` over 0.108.9 (exit 0), installed version
+  0.108.10; packaged campaign JSON, OCR/snip sources and main process match
+  source. Installed smoke passed (`exit 0`, `SMOKE_OK`): 67 captures, 0
+  renderer errors, 0 hotkey failures, `manualInputFocusOk: true`, both tips
+  checks true, profile/mini restored. User state restored from the pre-install
+  backup; `Documents\Nyxih\Regex` byte-identical before/after (2 files); the
+  installed app was relaunched.
+- **Release:** CI run
+  [50056655980](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50056655980)
+  passed. Assets: `Nyxih-0.108.10-setup.exe` (145,462,598 bytes; SHA-512
+  matches `latest.yml`), `Nyxih-0.108.10-portable.exe` (129,824,684 bytes; MZ),
+  setup blockmap and `latest.yml` (version 0.108.10). Release URL:
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.108.10>; custom release
+  notes published (audit doc and guide/data URLs return 200).
+
 ## 0.108.9 - 2026-12-17 — general tips again, manual search focus, PoE2 Alt+S OCR
 
 ### Leveling tips are general advice again
