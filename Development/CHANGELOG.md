@@ -42,6 +42,55 @@
   (initial payload, existing-window load, Start new) and the
   `regex-builder-edit` capture.
 
+### Files changed
+
+- `src/renderer/js/regex-core.js` — inverse parser (`parseSavedRegex`,
+  `parseRegexForCategory`), category/profile inference, `extraRaw` in
+  `buildRegex`, `CATEGORY_PROFILES`.
+- `src/renderer/js/regex-builder-window.js` — load/apply saved regex, editing
+  bar, **Update regex**, **Start new**, kept-terms note, profile override.
+- `src/renderer/js/views/library.js` — **Open in Builder** row action and
+  Edit-dialog button.
+- `src/preload/preload.js`, `src/main/ipc.js`, `src/main/main.js` — payload
+  handoff (`openRegexBuilder(payload)`, `regex-builder:initial`,
+  `regex-builder:load`) and smoke checks (`regexEditOk`, 68th capture).
+- `src/renderer/styles/regex-builder.css` — editing bar / notice / kept-terms.
+- `test/regex-roundtrip.test.mjs`, `test/regex-categories.test.mjs`,
+  `docs/REGEX-BUILDER-ROUNDTRIP.md`,
+  `Documentation/media/regex-builder-edit.png`.
+- `README.md`, `docs/FEATURES.md`, `version.json`, `package.json`,
+  `package-lock.json`, `Development/CHANGELOG.md`.
+
+### Verification and release
+
+- `node --test test/*.test.mjs`: **494 pass / 0 fail** (new: 5 round-trip checks
+  — user example, all 37 presets, modifiers/avoids/custom/sockets/types/flags,
+  category/profile inference, unknown-term preservation — plus update-by-id,
+  rename and no-duplicate coverage).
+- `npm run validate:data` (2 valid / 31 pre-existing PoE1 warnings),
+  `audit:overlay` (125 checks), `audit:poe2` / `compare:poe2-game` /
+  `audit:uniques` (exit 0) and the release-notes checker pass.
+- **Source smoke:** `SMOKE_OK`, 68 captures, 0 renderer errors, 0 hotkey
+  failures; `regexEditOk: true` (initial payload, existing-window load, Start
+  new), `regexSplitOk: true`, `regexClearOk: true`.
+- **Installed verification (2026-12-17 15:05 CET):** silent install of the
+  local `Nyxih-0.109.0-setup.exe` over 0.108.10 (exit 0), installed version
+  0.109.0; packaged regex-core/builder/library/main match source. First
+  installed smoke hit the pre-existing N-lens stale-focus timing check
+  (`lensStaleFocusClickOk: false`); a rerun immediately after passed
+  (`SMOKE_OK`, 68 captures, 0 renderer errors, 0 hotkey failures,
+  `regexEditOk: true`, `regexSplitOk: true`, `regexClearOk: true`,
+  `lensStaleFocusClickOk: true`, profile/mini restored). User state restored
+  from the pre-install backup; `Documents\Nyxih\Regex` byte-identical
+  before/after (2 files); installed app relaunched.
+- **Release:** CI run
+  [50071204079](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50071204079)
+  passed. Assets: `Nyxih-0.109.0-setup.exe` (145,468,608 bytes; SHA-512 matches
+  `latest.yml`), `Nyxih-0.109.0-portable.exe` (129,832,464 bytes; MZ), setup
+  blockmap and `latest.yml` (version 0.109.0). Release URL:
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.109.0>; custom release
+  notes published with the new Builder screenshot (media/doc URLs return 200).
+
 ## 0.108.10 - 2026-12-17 — 1.0 guide reward audit + PoE2 weapon OCR fixes
 
 ### Guide audit: stale “league mechanic” rewards removed (1.0.0c)
