@@ -215,16 +215,19 @@ Full sources, evidence labels and rejected/unverified items:
   Runeforging outcomes are **not** in the 1.0.0c notes/client export; the Dec 16
   batch remains pending/partial (PoE2DB: Shiversting has an outcome, several
   others do not).
-- **PoE2 guide tips:** 7 groups; new *Endgame, maps & Conquerors (1.0.0c)*;
-  corrected weapon-base levels, flask-swap reason, Forgemaster's Bench unlock,
-  Trial point thresholds, Trial of the Ancestors status, Runeforging status.
+- **PoE2 guide tips:** kept as **general advice (6 groups)**; 0.108.8 briefly
+  added an *Endgame, maps & Conquerors (1.0.0c)* patch-notes group and 0.108.9
+  removed it (1.0.0c changes belong in the area guide boss steps, release notes
+  and docs). General corrections: weapon-base levels, flask-swap reason,
+  Forgemaster's Bench unlock, Trial point thresholds, Trial of the Ancestors
+  status, Runeforging caveat.
 - **PoE1 3.30.0f (Dec 11 + hotfix):** no bandit/trial/vendor/recipe/resistance
-  changes. PoE1 card expanded from 4 to **7 groups** (added weapons/flasks/
+  changes. PoE1 card expanded from 4 to **7 general groups** (added weapons/flasks/
   links, crafting/vendors/loot, act rewards) and corrected: safe-zone XP rule
   (`floor(3 + level/16)` levels of difference), Blood Aqueduct Act 9 area level
   61 / full XP to 68, socket caps 4/5/6 at ilvl 25/35/50, Kitava −30% includes
   chaos, Izaro mechanics + Darkshrines, 20 respec points. 3.30 additions in the
-  card: Wisdom 15 gold, Transmutation for Augmentation, 1-Scouring all-white
+  card as evergreen facts: Wisdom/Transmutation vendors, 1-Scouring all-white
   bench sockets, Item Tiers 2–5 from Act 6, Act 7 Wildwood / Act 9 Mirage.
 - **Area index:** rebuilt from 1.0.0c `world_areas`; 18 map names changed,
   including the 10 new maps; counts unchanged (557 classified / 199 map / 111

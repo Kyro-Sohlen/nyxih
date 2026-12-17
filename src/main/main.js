@@ -1929,12 +1929,13 @@ async function openPriceCheck(options = {}) {
 
 async function openSnipCheck() {
   writeHotkeyDebug({ event: 'fired', action: 'screenCheck' });
+  const game = settingsStore.get().gameProfile === 'poe2' ? 'poe2' : 'poe1';
   let itemText = null;
   let errorText = null;
   try {
     // Alt+S is strictly the selected-area path. Never fall back to a full-screen
     // capture: that would read chat/UI outside the user's selection.
-    itemText = await snip.readSnipItemText();
+    itemText = await snip.readSnipItemText(game);
     writeHotkeyDebug({ event: 'snip-selected', chars: itemText ? itemText.length : 0 });
   } catch (snipError) {
     writeHotkeyDebug({ event: 'snip-error', error: snipError.message });
@@ -1942,7 +1943,7 @@ async function openSnipCheck() {
       `Selected area could not be read: ${snipError.message}. ` +
       'Select the item name, base type and modifiers together.';
   }
-  await focusGame(settingsStore.get().gameProfile).catch(() => {});
+  await focusGame(game).catch(() => {});
   await openPriceCheck({ itemText: itemText || '', errorText, fromScreen: true });
 }
 
@@ -4668,6 +4669,7 @@ async function runSmoke() {
 let regexShown = false;
 let regexNarrowOk = false;
 let manualClickWorks = false;
+let manualInputFocusOk = false;
   let themeWiringOk = false;
   let compareThemeOk = false;
   let themeVariantsOk = true;
@@ -5588,17 +5590,19 @@ let priceTrapOk = false;
     await companionWindow.webContents.executeJavaScript('window.nyxih.inspectLog()');
     await wait(900);
     await capture(companionWindow, 'poe2');
-    const poe2Tips = await captureGuideTips('guide-tips-poe2', 'Endgame, maps & Conquerors (1.0.0c)');
+    const poe2Tips = await captureGuideTips('guide-tips-poe2');
     guideTipsDetails = {
       poe2: { ok: poe2Tips.ok, text: poe2Tips.text.slice(0, 600), fullTextLength: (poe2Tips.fullText || '').length },
       poe1: null
     };
     guideTipsPoe2Ok =
       poe2Tips.ok &&
-      /1\.0\.0c campaign reminders/.test(poe2Tips.fullText) &&
-      /Endgame, maps & Conquerors \(1\.0\.0c\)/.test(poe2Tips.fullText) &&
-      /Cabaret, Cloister, Colony, Domicile, Ghetto, Mausoleum, Mezzanine, Plaza, Septic and Wharf/.test(poe2Tips.fullText) &&
-      /Runeforging outcomes for reworked and new uniques/.test(poe2Tips.fullText);
+      /1\.0 campaign reminders/.test(poe2Tips.fullText) &&
+      /Resistances & level gates/.test(poe2Tips.fullText) &&
+      /Trial of the Sekhemas/.test(poe2Tips.fullText) &&
+      /Runeforging at the Verisium Anvil/.test(poe2Tips.fullText) &&
+      /Not every unique has a Runeforging outcome yet/.test(poe2Tips.fullText) &&
+      !/1\.0\.0[a-z]|hotfix|Endgame, maps|Blood Marked|Sanguar/i.test(poe2Tips.fullText);
     await click(companionWindow, '[data-view="settings"]');
     await wait(250);
     await click(companionWindow, '[data-game="poe1"]');
@@ -5622,12 +5626,13 @@ let priceTrapOk = false;
     }
     guideTipsPoe1Ok =
       poe1Tips.ok &&
-      /3\.30\.0f-era reminders/.test(poe1Tips.fullText) &&
+      /3\.30-era reminders/.test(poe1Tips.fullText) &&
       /Bandits & passive points/.test(poe1Tips.fullText) &&
       /Weapons, flasks & links/.test(poe1Tips.fullText) &&
       /Crafting, vendors & loot/.test(poe1Tips.fullText) &&
       /Act rewards to grab/.test(poe1Tips.fullText) &&
-      /Safe XP rule: full XP while the area is within floor\(3 \+ character level \/ 16\) levels/.test(poe1Tips.fullText);
+      /Safe XP rule: full XP while the area is within floor\(3 \+ character level \/ 16\) levels/.test(poe1Tips.fullText) &&
+      !/3\.30 vendor|3\.30 item tiers|3\.30 campaign extras|3\.30:/i.test(poe1Tips.fullText);
 
     // Price popup: same code path as the hotkey, mock response in smoke mode.
     await openPriceCheck();
@@ -5849,14 +5854,41 @@ let priceTrapOk = false;
     // list here looks like an unresponsive popup to the player.
     await click(priceWin, '#btn-manual');
     await wait(300);
-    await priceWin.webContents.executeJavaScript(`(() => {
+    const manualFocusStart = await priceWin.webContents.executeJavaScript(`(() => {
       const input = document.querySelector('[data-manual-query]');
       if (!input) return false;
+      input.focus();
+      input.value = 'h';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      return document.activeElement === input;
+    })()`);
+    // A state broadcast (game focus/presence/campaign updates fire constantly)
+    // must not redraw the popup and drop focus/caret from the search field.
+    broadcast();
+    await wait(250);
+    const manualFocusAfterState = await priceWin.webContents.executeJavaScript(`(() => {
+      const input = document.querySelector('[data-manual-query]');
+      return { focused: Boolean(input) && document.activeElement === input, value: input ? input.value : '' };
+    })()`);
+    const manualFocusAfterResults = await priceWin.webContents.executeJavaScript(`(() => {
+      const input = document.querySelector('[data-manual-query]');
+      if (!input) return { focused: false, value: '' };
+      input.focus();
       input.value = 'head';
       input.dispatchEvent(new Event('input', { bubbles: true }));
-      return true;
+      return { focused: document.activeElement === input, value: input.value };
     })()`);
     await wait(900);
+    const manualStillFocused = await priceWin.webContents.executeJavaScript(`(() => {
+      const input = document.querySelector('[data-manual-query]');
+      return Boolean(input) && document.activeElement === input && input.value === 'head';
+    })()`);
+    manualInputFocusOk =
+      manualFocusStart === true &&
+      manualFocusAfterState.focused &&
+      manualFocusAfterState.value === 'h' &&
+      manualFocusAfterResults.focused &&
+      manualStillFocused;
     const manualResult = await priceWin.webContents.executeJavaScript(
       "Boolean(document.querySelector('.manual-result'))"
     );
@@ -9298,8 +9330,9 @@ let priceTrapOk = false;
       taskToggleWorks,
   guideLensOverlapResolved,
   regexShown,
-  regexNarrowOk,
-  manualClickWorks,
+      regexNarrowOk,
+      manualClickWorks,
+      manualInputFocusOk,
       themeWiringOk,
       compareThemeOk,
       themeVariantsOk,
@@ -9458,6 +9491,9 @@ let priceTrapOk = false;
     if (!guideLensOverlapResolved) throw new Error('mini guide and S overlap');
     if (!regexShown) throw new Error('regex palette did not show');
     if (!manualClickWorks) throw new Error('manual result click did not open the editor');
+    if (!manualInputFocusOk) {
+      throw new Error('manual item search lost focus/caret when a state update arrived or results repainted');
+    }
     if (!iconMovedPersisted) throw new Error('lens position was not persisted');
     if (!moveIconWorks) throw new Error('moveIcon did not move the lens');
     if (!themeWiringOk) throw new Error('theme setting did not reach the Companion');

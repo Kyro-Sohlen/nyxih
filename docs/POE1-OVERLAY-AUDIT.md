@@ -288,10 +288,10 @@ Generated PoE1 "Juicy rare maps" preset (CDP-checked):
 > resistance penalties, vendor recipes or act rewards. The PoE1 card is now
 > expanded from 4 to **7 groups** for parity with PoE2: *Weapons, flasks &
 > links*, *Crafting, vendors & loot* and *Act rewards to grab* were added, and
-> the card now includes 3.30's leveling-relevant changes (Scrolls of Wisdom
-> 15 gold, Orb of Transmutation for an Orb of Augmentation, 1-Scouring
-> all-white bench sockets, Item Tiers 2–5 from Act 6, Act 7 Viridian Wildwood
-> / Act 9 Mirage) plus corrections (safe-zone XP rule, Blood Aqueduct Act 9
+> the card states 3.30-accurate general facts (Scrolls of Wisdom for gold, Orb
+> of Transmutation for an Orb of Augmentation, 1-Scouring all-white bench
+> sockets, Item Tiers 2–5 from Act 6, Act 7 Viridian Wildwood / Act 9 Mirage)
+> plus corrections (safe-zone XP rule, Blood Aqueduct Act 9
 > area level 61 / full XP to 68, socket caps 4/5/6 at ilvl 25/35/50, Kitava
 > includes chaos, Izaro mechanics/Darkshrines, 20 respec points). The PoE1
 > game/item database itself remains 3.27.0 — a separate data-refresh gap; the

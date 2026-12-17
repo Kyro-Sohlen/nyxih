@@ -251,24 +251,30 @@ async function buildFromFile(file, catalog) {
   return text;
 }
 
-async function loadCatalog() {
+async function loadCatalog(game = 'poe1') {
   try {
     const { loadItems } = require('./trade/items-data');
-    return await loadItems({ cacheDir: path.join(app.getPath('userData'), 'cache') });
+    // The OCR rebuilds item text with the base/unique catalog of the game that
+    // is actually running. Loading the PoE 1 catalog for a PoE 2 tooltip fails
+    // to find PoE 2 bases (e.g. Engraved Knife) and reports "no item tooltip".
+    return await loadItems({
+      cacheDir: path.join(app.getPath('userData'), 'cache'),
+      game: game === 'poe2' ? 'poe2' : 'poe1'
+    });
   } catch {
     return null;
   }
 }
 
-async function readImageItemText(file) {
-  const catalog = await loadCatalog();
+async function readImageItemText(file, game = 'poe1') {
+  const catalog = await loadCatalog(game);
   return buildFromFile(path.resolve(file), catalog);
 }
 
 /** OCR several encodings of the same tooltip and keep the most complete parse. */
-async function readImageItemTexts(files, { debugDir = null } = {}) {
+async function readImageItemTexts(files, { debugDir = null, game = 'poe1' } = {}) {
   const { parseItem } = require('./trade/item-parser');
-  const catalog = await loadCatalog();
+  const catalog = await loadCatalog(game);
   let best = null;
   let lastError = null;
   const attempts = [];
@@ -298,7 +304,7 @@ async function readImageItemTexts(files, { debugDir = null } = {}) {
   return best.text;
 }
 
-async function readScreenItemText() {
+async function readScreenItemText(game = 'poe1') {
   const { parseItem } = require('./trade/item-parser');
   const attempts = [
     { crop: 'wide', scale: 1.5, name: 'ocr-wide.png' },
@@ -313,7 +319,7 @@ async function readScreenItemText() {
     for (const options of attempts) {
       files.push({ options, file: await captureScreen(options) });
     }
-    const catalog = await loadCatalog();
+    const catalog = await loadCatalog(game);
 
     let best = null;
     let error = null;

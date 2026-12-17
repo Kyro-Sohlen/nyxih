@@ -161,12 +161,12 @@ function copyDebugFiles(files, debugDir) {
   }
 }
 
-async function readSnipItemText() {
+async function readSnipItemText(game = 'poe1') {
   const files = await captureSnipFiles();
   const debugDir = path.join(debugRoot(), new Date().toISOString().replace(/[:.]/g, '-'));
   const keepDebug = process.env.NYXIH_OCR_DEBUG === '1';
   try {
-    const text = await ocr.readImageItemTexts(files, { debugDir });
+    const text = await ocr.readImageItemTexts(files, { debugDir, game });
     if (keepDebug) {
       copyDebugFiles(files, debugDir);
       fs.writeFileSync(path.join(debugDir, 'result.txt'), text, 'utf8');
@@ -198,4 +198,3 @@ async function readSnipItemText() {
 }
 
 module.exports = { captureSnip, captureSnipFiles, readSnipItemText, readClipboardImage };
-

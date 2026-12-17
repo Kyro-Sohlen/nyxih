@@ -11,7 +11,8 @@ This file supplements [GUIDE-RESEARCH.md](GUIDE-RESEARCH.md) and [POE2-ACT4-5-RE
 > Marked. 1.0.0c still has no Enriched Crimson/Bloodstone Amulets, Bat Idol,
 > Scattered Fragments, Toxic Residue or Runeforging outcomes in its notes or
 > client export. No campaign area, waypoint or reward changed. The body below
-> is the 2026-12-16 record; the current guide tips are 7 groups per game.
+> is the 2026-12-16 record; the current guide tips are general advice (PoE2 6
+> groups, PoE1 7 groups).
 
 ## TL;DR
 

@@ -841,23 +841,26 @@ check(
     read('src/renderer/js/views/feed.js').includes('+30/+30/+40') &&
     read('src/renderer/js/guide-tips.js').includes('Trial of the Sekhemas') &&
     read('src/renderer/js/guide-tips.js').includes('Alira +15% all res') &&
-    read('src/renderer/js/guide-tips.js').includes('1.0.0c campaign reminders') &&
-    read('src/renderer/js/guide-tips.js').includes('Endgame, maps & Conquerors (1.0.0c)') &&
-    read('src/renderer/js/guide-tips.js').includes('Cabaret, Cloister, Colony, Domicile, Ghetto, Mausoleum, Mezzanine, Plaza, Septic and Wharf') &&
-    read('src/renderer/js/guide-tips.js').includes('Runeforging outcomes for reworked and new uniques') &&
-    read('src/renderer/js/guide-tips.js').includes('so check the anvil') &&
-    read('src/renderer/js/guide-tips.js').includes('3.30.0f-era reminders') &&
+    read('src/renderer/js/guide-tips.js').includes('1.0 campaign reminders') &&
+    read('src/renderer/js/guide-tips.js').includes('Resistances & level gates') &&
+    read('src/renderer/js/guide-tips.js').includes('Runeforging at the Verisium Anvil') &&
+    read('src/renderer/js/guide-tips.js').includes('Not every unique has a Runeforging outcome yet') &&
+    !read('src/renderer/js/guide-tips.js').includes('Endgame, maps & Conquerors') &&
+    !read('src/renderer/js/guide-tips.js').includes('Blood Marked') &&
+    read('src/renderer/js/guide-tips.js').includes('3.30-era reminders') &&
     read('src/renderer/js/guide-tips.js').includes('Weapons, flasks & links') &&
     read('src/renderer/js/guide-tips.js').includes('Crafting, vendors & loot') &&
     read('src/renderer/js/guide-tips.js').includes('Safe XP rule: full XP while the area is within floor(3 + character level / 16) levels') &&
+    read('src/renderer/js/guide-tips.js').includes('Town vendors sell Scrolls of Wisdom for gold') &&
+    !read('src/renderer/js/guide-tips.js').includes('3.30 vendor/currency changes') &&
     read('src/renderer/js/guide-tips.js').includes('Act rewards to grab') &&
     read('data/poe1-act-steps.json').includes('Plan your bandit choice') &&
     read('data/poe1-act-steps.json').includes('Run the Labyrinth when ready') &&
     read('data/poe2-campaign.json').includes('Defeat The Beast') &&
     read('data/poe2-campaign.json').includes('"patch1_0_0c"') &&
     read('docs/POE2-1.0.0c-RESEARCH.md').includes('Runeforging outcomes') &&
-    read('test/guide-tips.test.mjs').includes('PoE2 tips carry the 1.0.0c map, hideout, Runeforging and item changes') &&
-    read('test/guide-tips.test.mjs').includes('PoE1 tips cover 3.30.0f weapons, recipes and act rewards for parity') &&
+    read('test/guide-tips.test.mjs').includes('PoE2 leveling tips stay general and do not carry patch-note/endgame change bullets') &&
+    read('test/guide-tips.test.mjs').includes('PoE1 tips cover general weapons, recipes and act rewards for parity') &&
     read('test/guide-tips.test.mjs').includes('PoE2 Acts 4-6 carry verified 1.0 guidance'),
   'PoE1 bandit/trial/points tips and PoE2 campaign tips + Act 5-6 steps must render'
 );

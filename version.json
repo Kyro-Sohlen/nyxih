@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.108.8",
+  "latestAppVersion": "0.108.9",
   "dataVersion": "1.0-guide-nyxih-6",
   "released": "2026-12-17",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.108.8 — 1.0.0c guide and data update: adds the 10 new endgame maps (Cabaret, Cloister, Colony, Domicile, Ghetto, Mausoleum, Mezzanine, Plaza, Septic, Wharf), Estate/Farmlands/Prison hideouts, accurate Runeforging status, 1.0.0c Conquerors and item/boss changes, and new unique item layouts (Atsak's Sight, Igniferis, Thunderstep, the newly covered uniques and more); the PoE 1 leveling tips are expanded to match PoE 2 with verified 3.30.0f advice.",
+  "notes": "Nyxih 0.108.9 — fixes the mini price checker's manual search losing focus after the first letter, makes Alt+S screen OCR use the running game's item catalog (so Path of Exile 2 tooltips are read correctly instead of opening an empty search window), and keeps the leveling-tips cards to general advice (patch notes and new-version changes stay in the release notes/area guide).",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.108.8-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.108.8-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.108.9-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.108.9-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

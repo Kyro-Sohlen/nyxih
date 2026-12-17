@@ -1,25 +1,51 @@
 # Nyxih — Features
 
-**Status:** current as of 0.108.8 (2026-12-17)
+**Status:** current as of 0.108.9 (2026-12-17)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
 
+## 0.108.9 highlights (2026-12-17)
+
+- **Leveling tips are general advice again:** the 1.0.0c patch-notes/endgame
+  group was removed from the PoE2 leveling card, and the new PoE1 bullets were
+  rewritten as evergreen tips (no “3.30 vendor/currency changes” framing). The
+  card is back to general reminders; version changes, hotfixes and item
+  rebalances live in release notes, area-guide boss tips, docs and CHANGELOG.
+  PoE2: 6 groups; PoE1: 7 groups.
+- **Manual “Search any item” focus fixed:** typing in the fallback mini Price
+  Check lost focus/caret after the first letter because every state broadcast
+  (game focus/presence/campaign updates) redrew the popup and replaced the
+  input. `onState` now keeps the DOM while an input/textarea/select is focused,
+  and the result repaint/refit no longer steals focus. Search input focus is
+  asserted in smoke (`manualInputFocusOk`).
+- **Alt+S screen OCR works in PoE2:** OCR rebuilt item text with the PoE1
+  catalog even while PoE2 was running, so a readable PoE2 tooltip could not
+  resolve its base and fell back to the empty manual search. The active game is
+  now passed through (`readSnipItemText(game)` → `readImageItemTexts(..., {
+  game })` → the matching trade-items catalog), and the fallback shows the OCR
+  error instead of opening silently. Verified on the saved user snippet:
+  PoE2 now parses `Dragon Scratch / Engraved Knife` as a Rare item, while the
+  old PoE1-catalog path reproduces the exact “No item tooltip found” failure.
+
+Screenshots: [PoE2 general leveling tips](../Documentation/media/guide-tips-poe2.png) ·
+[PoE1 general leveling tips (7 groups)](../Documentation/media/guide-tips-poe1.png).
+
 ## 0.108.8 highlights (2026-12-17)
 
-- **1.0.0c endgame guide and maps:** the PoE2 leveling card now has 7 groups,
-  including **Endgame, maps & Conquerors (1.0.0c)** — the 10 new endgame maps
-  (Cabaret, Cloister, Colony, Domicile, Ghetto, Mausoleum, Mezzanine, Plaza,
-  Septic, Wharf; all with Endgame Act 5 bosses), Estate/Farmlands/Prison
-  hideouts, Conquerors gold/troop/supply changes, Sanguar renames, Blood Marked
-  30%, and the Lumerius/Act 6 boss tuning. **Runeforging** is described as it
-  actually is: 1.0.0c's notes do not list the promised outcomes for reworked/
-  new uniques, so the card says to check the anvil rather than promising them.
-  The area index is rebuilt from 1.0.0c (`world_areas`): 18 map names changed
-  (10 new maps + renames such as Kingdom's Edge→Deserted and Academy→Epitaph);
-  counts stay 557 classified / 199 maps; map detection adds the new names.
-  See [POE2-1.0.0c-RESEARCH.md](POE2-1.0.0c-RESEARCH.md).
+- **1.0.0c endgame guide and maps:** the 10 new endgame maps (Cabaret, Cloister,
+  Colony, Domicile, Ghetto, Mausoleum, Mezzanine, Plaza, Septic, Wharf; all with
+  Endgame Act 5 bosses), Estate/Farmlands/Prison hideouts, Conquerors gold/
+  troop/supply changes, Sanguar renames and Blood Marked 30% are documented in
+  the area guide, research docs and release notes. **Runeforging** is described
+  as it actually is: 1.0.0c's notes do not list the promised outcomes for
+  reworked/new uniques. (This material was briefly a 7th leveling-tips group in
+  0.108.8; 0.108.9 moved it out of the tips card again.) The area index is
+  rebuilt from 1.0.0c (`world_areas`): 18 map names changed (10 new maps +
+  renames such as Kingdom's Edge→Deserted and Academy→Epitaph); counts stay
+  557 classified / 199 maps; map detection adds the new names. See
+  [POE2-1.0.0c-RESEARCH.md](POE2-1.0.0c-RESEARCH.md).
 - **PoE1 leveling tips:** expanded from 4 to **7 groups** for parity with PoE2
   — *Weapons, flasks & links*, *Crafting, vendors & loot* and *Act rewards to
   grab* added. Audited against PoE **3.30.0f** + hotfix: safe-zone XP formula
@@ -42,8 +68,8 @@
   expected uniques (66 local), 38,279 trade mappings. See
   [POE2-DATA-AUDIT-2026-12-17.md](POE2-DATA-AUDIT-2026-12-17.md).
 
-Screenshots: [PoE2 1.0.0c leveling tips + endgame group](../Documentation/media/guide-tips-poe2.png) ·
-[PoE1 3.30.0f leveling tips (7 groups)](../Documentation/media/guide-tips-poe1.png).
+Screenshots: [PoE2 general leveling tips](../Documentation/media/guide-tips-poe2.png) ·
+[PoE1 general leveling tips (7 groups)](../Documentation/media/guide-tips-poe1.png).
 
 ## 0.108.7 highlights (2026-12-17)
 

@@ -1538,6 +1538,10 @@ window.nyxih.onPriceBegin((payload) => {
     ctx.tradeError = '';
     ctx.lastItemText = '';
     ctx.manual = newManual();
+    // Surface why the hotkey fell back to the manual search (e.g. Alt+S found
+    // no readable tooltip in the selection) instead of opening a silent empty
+    // search card.
+    ctx.manual.error = (payload && payload.errorText) || '';
     ctx.manualOpen = true;
     ctx.manualFallback = true;
     draw();
@@ -1579,9 +1583,17 @@ window.nyxih.onPriceBegin((payload) => {
   // already filled — avoids the empty flash when it appears.
   signalPriceReady();
   void refreshRateBudget();
-});window.nyxih.onState((state) => {
+});
+
+function editingField() {
+  const active = document.activeElement;
+  return Boolean(active && root.contains(active) && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName));
+}
+
+window.nyxih.onState((state) => {
   const previousGame = ctx.state && ctx.state.settings && ctx.state.settings.gameProfile;
   const nextGame = state && state.settings && state.settings.gameProfile;
+  const gameChanged = Boolean(previousGame && nextGame && previousGame !== nextGame);
   if (previousGame && nextGame && previousGame !== nextGame) {
     leagueListPromise = null;
     ctx.league = '';
@@ -1593,6 +1605,12 @@ window.nyxih.onPriceBegin((payload) => {
     ctx.lastItemText = '';
   }
   ctx.state = state;
+  // A state broadcast arrives on every game-focus/presence/campaign update. A
+  // full redraw replaces the DOM and drops focus/caret from the field being
+  // edited — the manual item search used to lose focus after the first letter.
+  // Keep the current DOM while a field is being edited; unrelated state is only
+  // needed for the next deliberate redraw.
+  if (!gameChanged && editingField()) return;
   draw();
 });
 

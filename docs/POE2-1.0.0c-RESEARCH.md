@@ -155,23 +155,26 @@ handles their recognition.
 
 ## 5. Guide/tips and database actions taken (0.108.8)
 
-- PoE2 leveling tips (now **7 groups**): subtitle → 1.0.0c; Lumerius/Act 6
-  boss notes updated to the 1.0.0c + hotfix changes; Runeforging bullet
-  corrected; new **Endgame, maps & Conquerors (1.0.0c)** group covers the
-  hotfix scope, 10 maps, 3 hideouts, Conquerors gold/cache/Veteran/Elite,
-  supplies/Verisium Alloys, Sanguar renames + Blood Marked, and item/character
-  fixes; minor corrections (weapon-base levels, flask swapping, Forgemaster's
-  Bench, Trial points, Trial of the Ancestors).
+- **Guide vs. tips:** 1.0.0c changes belong in the area-guide boss steps,
+  release notes and docs — **not** in the leveling-tips card. 0.108.8 briefly
+  added an **Endgame, maps & Conquerors (1.0.0c)** group; 0.108.9 removed it
+  and returned the card to general advice (6 groups). General corrections kept:
+  weapon-base bands, flask swapping (unequipping clears charges), Forgemaster's
+  Bench/Waystone rules, Trial point thresholds, Trial of the Ancestors status
+  and the Runeforging caveat (check the anvil; not every unique has an outcome).
+  The 10 maps, 3 hideouts, Conquerors changes, Sanguar renames, Blood Marked
+  30% and item/character fixes remain documented here and in the release notes;
+  Lumerius/Act 6 boss steps keep the 1.0.0c + hotfix context.
 - PoE1 leveling tips: kept the verified 3.30-era bandit/trial/resistance/vendor
-  facts and expanded the card from **4 to 7 groups** (weapons/flasks/links,
-  crafting/vendors/loot, act rewards). Corrections: safe-zone XP rule
+  facts and expanded the card from **4 to 7 general groups** (weapons/flasks/
+  links, crafting/vendors/loot, act rewards). Corrections: safe-zone XP rule
   (`floor(3 + level/16)` levels of difference), Blood Aqueduct Act 9 area level
   61 / full XP to 68, socket caps 4/5/6 at ilvl 25/35/50, Kitava applies −30%
   to all resistances including chaos, Izaro mechanics + Darkshrines, 20 respec
   points. PoE 3.30.0f changed no campaign/bandit/trial/vendor facts; its
-  leveling-relevant additions (Wisdom 15 gold, Transmutation for Augmentation,
-  1-Scouring all-white bench sockets, Item Tiers 2–5 from Act 6, Act 7 Wildwood
-  / Act 9 Mirage) are included.
+  leveling-relevant facts are stated without patch-note framing (Wisdom/Transmutation
+  vendor basics, 1-Scouring all-white bench sockets, Item Tiers 2–5 from Act 6,
+  Act 7 Wildwood / Act 9 Mirage).
 - **10 of the 11** missing expected unique layouts added (Belmund's Bane,
   Belmund's Bandolier, Reins of the Lord, Cradle of Blood, Penance, Sable Edge,
   Makoto, Greentusk, The Watcher in the Dark, Vile Communion).

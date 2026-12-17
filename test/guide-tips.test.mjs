@@ -127,14 +127,12 @@ test('PoE2 leveling tips carry the 2026-12-16 reward, weapon-set and trial corre
   assert.match(allTips, /convert regular passive points/);
   assert.match(allTips, /keystones\/jewel sockets cannot be weapon-set specific/);
   assert.match(allTips, /Manifold Master adds Weapon Set III/);
-  assert.match(allTips, /1\.0\.0b Hotfix 2 fixed WS III passives/);
+  assert.match(allTips, /If a Weapon Set looks wrong after an update, restart the client and reallocate that set/);
   assert.match(allTips, /Embrace the Night \(Nightguard\) does not reduce Honour loss/);
   assert.match(allTips, /Scorching Blast burn/);
   assert.match(allTips, /Uncut Support Gem tiers L2–L5 start at area levels 16\/33\/45\/55/);
   assert.match(allTips, /Uncut Skill and Spirit Gems L15\+ start at area level 62/);
   assert.doesNotMatch(allTips, /cap lightning first and then fire/);
-  assert.match(allTips, /1\.0\.0c reduced his phase-2 triple-pulse slam tracking and, with recent hotfixes, Cannon Fire\/Beam Barrage tracking/);
-
   // Permanent campaign choice stats and corrected Act 1-3 rewards.
   assert.match(allTips, /Candlemass \+20 max Life/);
   assert.match(allTips, /The Lost Lute \(Ogham Farmlands\) \+2 Weapon Set points/);
@@ -164,45 +162,35 @@ test('PoE2 leveling tips carry the 2026-12-16 reward, weapon-set and trial corre
   assert.match(POE2_ACT_TIPS[3].join(' '), /Ignagduk \+30 Spirit \+ L10 Uncut Spirit Gem \+ a charm choice/);
   const act5 = POE2_ACT_TIPS[5].join(' ');
   assert.match(act5, /Scorching Blast burn/);
-  assert.match(act5, /1\.0\.0c reduced the phase-2 triple-pulse slam tracking and \(with recent hotfixes\) Cannon Fire\/Beam Barrage tracking/);
+  assert.match(act5, /triple-pulse slam; Cannon Fire and Beam Barrage don't lock onto your position/);
   assert.match(act5, /turn Veronica in at The Hideaway/);
 });
 
-test('PoE2 tips carry the 1.0.0c map, hideout, Runeforging and item changes', () => {
+test('PoE2 leveling tips stay general and do not carry patch-note/endgame change bullets', () => {
   const allTips = POE2_LEVELING_TIPS.groups.flatMap((group) => group.items).join('\n');
-  assert.match(POE2_LEVELING_TIPS.subtitle, /1\.0\.0c/);
-  assert.match(allTips, /Cabaret, Cloister, Colony, Domicile, Ghetto, Mausoleum, Mezzanine, Plaza, Septic and Wharf/);
-  assert.match(allTips, /Estate, Farmlands and Prison/);
-  assert.match(allTips, /Endgame versions of Act 5 bosses/);
-  assert.match(allTips, /1\.0\.0c notes don't list them, so check the anvil/);
-  assert.match(allTips, /Runeforging outcomes for reworked and new uniques/);
-  assert.match(allTips, /recruiting and upgrading troops costs half the gold/i);
-  assert.match(allTips, /Veteran \(\+50% Army Power\) and Elite \(\+100%\)/);
-  assert.match(allTips, /gold cache for the Map Owner/);
-  assert.match(allTips, /Verisium Alloys from Maps run with Expedition Tablets/);
-  assert.match(allTips, /Blood Marked amulets now leech 30% of Physical Attack damage on Opening Blow/);
-  assert.match(allTips, /Atsak's Sight grants "Ambushing Hits inflict Poison"/);
-  assert.match(allTips, /Igniferis is back to 4 Life per 0\.5 Life Recovery\/s from Regeneration every 4s/);
-  assert.match(allTips, /Perfect Draw \(Makoto\) quality → 0–20% increased Cooldown Recovery Rate/);
-  assert.match(allTips, /Pathfinder's starting point and the Greatsword passive wheel reset/);
-  assert.match(allTips, /1\.0\.0c \(2026-12-17\) and its two Dec 17 hotfixes changed no campaign area/);
-  assert.match(allTips, /10 new endgame maps are enabled/);
-  assert.match(allTips, /Sanguar Reforging currencies/);
+  const allActTips = Object.values(POE2_ACT_TIPS).flat().join('\n');
+  assert.match(POE2_LEVELING_TIPS.subtitle, /^1\.0 campaign reminders/);
+  assert.equal(POE2_LEVELING_TIPS.groups.length, 6, 'tips keep the 6 general groups');
   assert.ok(
-    POE2_LEVELING_TIPS.groups.some((group) => group.label === 'Endgame, maps & Conquerors (1.0.0c)'),
-    '1.0.0c endgame group is present'
+    POE2_LEVELING_TIPS.groups.every((group) => !/1\.0\.0/.test(group.label)),
+    'no patch-version group labels in the tips card'
   );
-  assert.match(
-    POE2_ACT_TIPS[6].join(' '),
-    /1\.0\.0c made The Beast's phases 2–3 more challenging, but fixed the phase-3 invisible-damage desync and a no-cooldown skill/
-  );
+  // Patch-note/change-log material belongs in the area guide and release notes,
+  // never in the evergreen leveling-tips card.
+  for (const text of [allTips, allActTips]) {
+    assert.doesNotMatch(text, /1\.0\.0[a-z]|hotfix/i);
+    assert.doesNotMatch(text, /GGG said|Endgame, maps|Blood Marked|Sanguar|Atsak|Igniferis|Perfect Draw \(Makoto\)|Thunderstep|Pathfinder's starting point/);
+    assert.doesNotMatch(text, /10 new endgame maps|new hideouts|Estate, Farmlands and Prison/);
+  }
+  assert.match(allTips, /Runeforging at the Verisium Anvil/);
+  assert.match(allTips, /Not every unique has a Runeforging outcome yet — check the anvil before planning around a specific item/);
   assert.match(POE2_ACT_TIPS[4].join(' '), /upgrade your weapon around level 45 and again in Act 5 \(48–55\)/);
   assert.match(allTips, /Weapon bases step up at roughly levels 5, 11, 16, 22, 27, 33, 38–40, 45 and 48–55/);
 });
 
-test('PoE1 tips cover 3.30.0f weapons, recipes and act rewards for parity', () => {
+test('PoE1 tips cover general weapons, recipes and act rewards for parity', () => {
   const allTips = POE1_LEVELING_TIPS.groups.flatMap((group) => group.items).join('\n');
-  assert.match(POE1_LEVELING_TIPS.subtitle, /3\.30\.0f-era/);
+  assert.match(POE1_LEVELING_TIPS.subtitle, /^3\.30-era reminders/);
   for (const label of [
     'Bandits & passive points',
     'Trials & Labyrinth',
@@ -223,11 +211,12 @@ test('PoE1 tips cover 3.30.0f weapons, recipes and act rewards for parity', () =
   assert.match(allTips, /Kitava applies −30% to all resistances \(including chaos\)/);
   assert.match(allTips, /Izaro: kill Essence golems before they bond with him/);
   assert.match(allTips, /Darkshrines are always beneficial/);
-  assert.match(allTips, /3\.30 vendor\/currency changes: Scrolls of Wisdom cost 15 gold/);
-  assert.match(allTips, /Item Tier 2–5/);
+  assert.match(allTips, /Town vendors sell Scrolls of Wisdom for gold and Orbs of Transmutation for Orbs of Augmentation/);
+  assert.match(allTips, /From Act 6 on, Magic and Rare drops can roll Item Tiers 2–5/);
   assert.match(allTips, /6-linked item sells for 20 Orbs of Fusing/);
   assert.match(allTips, /linked red\+green\+blue sockets for 1 Chromatic Orb/);
-  assert.match(allTips, /3\.30 crafting bench: set all sockets on an item to white for 1 Orb of Scouring/);
+  assert.match(allTips, /Crafting bench: set all sockets on an item to white for 1 Orb of Scouring/);
+  assert.doesNotMatch(allTips, /3\.30 vendor|3\.30 item tiers|3\.30 campaign extras|3\.30:/);
 });
 
 test('leveling tips render in campaign and stay hidden in maps', () => {
@@ -246,8 +235,9 @@ test('leveling tips render in campaign and stay hidden in maps', () => {
   assert.match(poe1Html, /12 campaign trials/);
   assert.match(poe1Html, /Movement speed boots/);
   assert.match(poe1Html, /Weapons, flasks &amp; links/);
+  assert.match(poe1Html, /Crafting, vendors &amp; loot/);
   assert.match(poe1Html, /Act rewards to grab/);
-  assert.match(poe1Html, /3\.30\.0f-era reminders/);
+  assert.match(poe1Html, /3\.30-era reminders/);
   assert.equal(POE1_LEVELING_TIPS.groups.some((group) => group.items.some((item) => /24/.test(item))), true);
 
   const poe2Html = render({
@@ -259,8 +249,9 @@ test('leveling tips render in campaign and stay hidden in maps', () => {
   assert.match(poe2Html, /Trial of the Sekhemas/);
   assert.match(poe2Html, /Forgemaster/);
   assert.match(poe2Html, /Act 5 −40% throughout/);
-  assert.match(poe2Html, /Endgame, maps &amp; Conquerors \(1\.0\.0c\)/);
-  assert.match(poe2Html, /1\.0\.0c campaign reminders/);
+  assert.match(poe2Html, /Crafting, vendors &amp; loot/);
+  assert.match(poe2Html, /1\.0 campaign reminders/);
+  assert.doesNotMatch(poe2Html, /1\.0\.0c|Endgame, maps|Blood Marked|Sanguar/);
   assert.doesNotMatch(poe2Html, /late Act 5|may read −50%/);
   assert.equal(POE2_LEVELING_TIPS.groups.some((group) => group.items.some((item) => /Balbala/.test(item))), true);
 

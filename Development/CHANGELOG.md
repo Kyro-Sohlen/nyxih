@@ -1,5 +1,107 @@
 # Changelog
 
+## 0.108.9 - 2026-12-17 — general tips again, manual search focus, PoE2 Alt+S OCR
+
+### Leveling tips are general advice again
+
+- The 0.108.8 PoE2 card gained a 7th group, **Endgame, maps & Conquerors
+  (1.0.0c)**, full of patch-note/change-list material. That was the wrong place
+  for it: the companion tips card is for evergreen leveling advice like the
+  other groups. 0.108.9 removes that group and keeps PoE 2 at **6 general
+  groups**; 1.0.0c changes remain in the area-guide boss steps, release notes,
+  research docs and this changelog.
+- Removed version/hotfix/change phrasing from the remaining PoE 2 tips
+  (1.0.0c tower/Beast/Lumerius changes, Hotfix 2, “GGG said on 2026-12-16”,
+  “announced future trial”, etc.). The Runeforging bullet now states the
+  general caveat (not every unique has an outcome — check the anvil) without
+  the 1.0.0c status report. Act quick tips keep the general gameplay advice
+  (e.g. Lumerius: watch the triple-pulse slam; Cannon Fire/Beam Barrage do not
+  lock onto your position).
+- The new PoE 1 groups remain (7 general groups), but the “3.30 vendor/currency
+  changes”, “3.30 item tiers”, “3.30 crafting bench” and “3.30 campaign extras”
+  framing is gone: those facts are now stated as normal tips (vendor basics,
+  Item Tiers 2–5 from Act 6, bench white sockets, Act 7 Wildwood / Act 9
+  Mirage). The 3.30-era subtitle and 3.30-corrected bandit/trial/XP facts stay.
+- **Tests/smoke:** `guide-tips.test.mjs` now asserts the leveling/act tips
+  contain no `1.0.0x`/hotfix/patch-note/endgame-change bullets and no
+  `3.30 vendor|item tiers|campaign extras` framing; the smoke capture verifies
+  the rendered PoE 2/PoE 1 cards and rejects the same markers.
+
+### Mini Price Check: manual “Search any item” keeps focus
+
+- **Reported:** when Alt+D copied nothing, the compact manual search opened;
+  typing one letter and then more lost focus, so the query could not be typed.
+- **Cause:** `price-window.js` redrew the whole popup on every `onState`
+  broadcast. Game-focus/presence/campaign updates fire constantly, and each
+  `draw()` replaced the input (and caret) with a fresh DOM node. The state
+  broadcast triggered by the popup taking focus was enough to lose the field
+  after the first character.
+- **Fix:** `onState` now skips `draw()` while an input/textarea/select inside the
+  price root is focused (unless the game profile changed, which intentionally
+  resets the manual view). Results still repaint in place; `requestFit` and
+  result updates no longer redraw the query field. The same guard protects the
+  stats-view min/max fields from background state broadcasts.
+- **Smoke:** the manual picker check focuses the field, types one character,
+  calls `broadcast()` (simulating a state update), verifies focus and value are
+  preserved, continues typing, waits for results and verifies the field still
+  has focus/value (`manualInputFocusOk`).
+
+### Alt+S OCR: use the running game's catalog; show fallback errors
+
+- **Reported:** Alt+S did not work and opened the same “no item” manual search
+  window. The saved debug snippet shows a perfectly readable PoE 2 rare tooltip
+  (*Dragon Scratch / Engraved Knife*), yet OCR returned “No item tooltip found
+  on screen”.
+- **Cause:** `loadCatalog()` in `src/main/ocr.js` always called `loadItems()`
+  with the default `game='poe1'`. The PoE 1 trade catalog has no **Engraved
+  Knife**, so `buildItemText` found no base and failed; the Alt+S error path then
+  opened the manual fallback (and `onPriceBegin` ignored `errorText`, so the
+  fallback looked like a silent empty search).
+- **Fix:** thread the active game through `openSnipCheck → snip.readSnipItemText
+  (game) → ocr.readImageItemTexts(files, { game, debugDir }) → loadCatalog(game)
+  → loadItems({ cacheDir, game })` (also `readImageItemText` and
+  `readScreenItemText`). The manual fallback now displays `payload.errorText`.
+- **Verified:** a local Electron run against the saved debug snippet returns
+  `Rarity: Rare / Dragon Scratch / Engraved Knife` with the parsed mods for
+  `game='poe2'`; `game='poe1'` still reproduces the original failure. Added a
+  unit test covering the PoE 2 OCR lines/catalog behavior.
+
+### Files changed
+
+- `src/renderer/js/guide-tips.js`, `test/guide-tips.test.mjs`,
+  `scripts/overlay-input-audit.cjs`, `src/main/main.js` (smoke tips checks +
+  OCR game pass + manual-focus check).
+- `src/renderer/js/price-window.js` (state-redraw guard, manual error display),
+  `src/main/ocr.js`, `src/main/snip.js`, `test/ocr-chat.test.mjs`.
+- Docs/version: `README.md`, `docs/FEATURES.md`,
+  `docs/POE2-1.0.0c-RESEARCH.md`, `docs/GUIDE-RESEARCH.md`,
+  `docs/POE1-OVERLAY-AUDIT.md`, `version.json`, `package.json`,
+  `package-lock.json`, `Development/CHANGELOG.md`, media screenshots.
+
+### Verification and release
+
+- `node --test test/*.test.mjs`: **485 pass / 0 fail** (the new test covers the
+  PoE 2 *Dragon Scratch / Engraved Knife* OCR lines against the PoE 2 base
+  catalog and confirms the old PoE 1 catalog failure; guide-tips tests assert
+  general content and reject patch-note markers).
+- `npm run validate:data` (2 valid / 31 pre-existing PoE1 warnings),
+  `audit:overlay` (125 checks), `audit:poe2` / `compare:poe2-game` /
+  `audit:uniques` (exit 0) and the release-notes checker pass.
+- **Source smoke:** `SMOKE_OK`, 67 captures, 0 renderer errors, 0 hotkey
+  failures; `manualInputFocusOk: true` (focus/value survive a state broadcast
+  and the result repaint), `guideTipsPoe2Ok: true`, `guideTipsPoe1Ok: true`.
+- **Installed verification (2026-12-17 13:03 CET):** silent install of
+  `Nyxih-0.108.9-setup.exe` over 0.108.8 (exit 0), installed version 0.108.9;
+  packaged guide-tips/price-window/overlay-bundles/main/ocr/snip and the PoE2
+  DB match source. Installed smoke passed (`exit 0`, `SMOKE_OK`): 67 captures,
+  0 renderer errors, 0 hotkey failures, `manualInputFocusOk: true`, both tips
+  checks true, profile/mini restored. User state restored from the pre-smoke
+  backup; `Documents\Nyxih\Regex` byte-identical before/after (2 files); the
+  installed app was relaunched.
+- **OCR verification:** local Electron run on the saved user snippet with the
+  fixed pipeline (`game='poe2'`) → `Rarity: Rare / Dragon Scratch / Engraved
+  Knife`; the PoE 1-catalog run still fails with the original message.
+
 ## 0.108.8 - 2026-12-17 — 1.0.0c maps, unique layouts, PoE 1 leveling tips
 
 ### PoE2 1.0.0c guide, maps and Runeforging

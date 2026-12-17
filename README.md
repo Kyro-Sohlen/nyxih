@@ -66,23 +66,47 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 0.108.9
+
+- **Leveling tips are general advice again (0.108.9).** Removed the 1.0.0c
+  patch-notes/endgame-changes group from the PoE2 tips card and rewrote the new
+  PoE1 bullets as evergreen tips, so the PoE2 card is back to its **6 general
+  groups** (the PoE1 card has 7 after 0.108.8's parity expansion). Version
+  changes, hotfixes and item rebalances stay in the release notes, area-guide
+  boss tips, docs and CHANGELOG instead of the tips card.
+- **Mini Price Check manual search focus fix:** opening the fallback "Search any
+  item" card and typing no longer loses focus/caret after the first letter. A
+  background state update (game-focus/presence/campaign poll) used to redraw
+  the popup and replace the input; the popup now keeps its DOM while a field is
+  being edited, and results repaints do not steal focus. Search input focus is
+  now verified in smoke (`manualInputFocusOk`).
+- **Alt+S screen OCR now uses the running game's catalog:** the OCR path loaded
+  the PoE 1 item catalog even in PoE 2, so a perfectly readable PoE 2 tooltip
+  (e.g. *Dragon Scratch, Engraved Knife*) could not resolve its base and fell
+  back to the empty manual search. PoE 2 now loads the PoE 2 base/unique catalog
+  (`readSnipItemText(game)`), and the manual fallback shows the OCR error instead
+  of silently opening an empty search card. Verified by re-running OCR on the
+  saved user snippet: PoE 2 parses `Dragon Scratch / Engraved Knife` as a Rare
+  item; the old PoE 1-catalog path still reproduces the original failure.
+
+Screenshots: [PoE2 general leveling tips](Documentation/media/guide-tips-poe2.png) ·
+[PoE1 general leveling tips (7 groups)](Documentation/media/guide-tips-poe1.png).
+
 ## Status: 0.108.8
 
 - **1.0.0c guide, maps and unique layouts (0.108.8).**
-  - **Guide and tips:** the PoE2 leveling card now has 7 groups — including
-    *Endgame, maps & Conquerors (1.0.0c)* — covering the 10 new endgame maps
-    (Cabaret, Cloister, Colony, Domicile, Ghetto, Mausoleum, Mezzanine, Plaza,
-    Septic, Wharf), the Estate/Farmlands/Prison hideouts, Conquerors gold/troop/
-    supply changes, Sanguar renames, Blood Marked 30% and the Lumerius/Act 6
-    tuning. The Runeforging bullet now says what is actually live: 1.0.0c's
-    notes do **not** list the promised Runeforging outcomes, so check the anvil
-    before planning around a specific 1.0 unique. **PoE1 tips** are expanded
-    from 4 to 7 groups for parity (weapons/flasks/links, crafting/vendors/loot,
-    act rewards) and corrected against 3.30.0f: safe-zone XP rule, Blood
-    Aqueduct Act 9 area level 61, socket caps, Kitava chaos resistance, Izaro,
-    20 respec points, plus 3.30's Wisdom/Transmutation/bench-white-socket/Item
-    Tier 2–5/Wildwood/Mirage facts. Boss tips updated for the 1.0.0c + Hotfix/
-    Hotfix 2 changes (Lumerius, The Beast, Odyg, The Vermin Lord).
+  - **Guide:** the 1.0.0c endgame map/hideout/Runeforging/Conquerors and boss
+    changes were added to the area-guide boss tips, docs and release notes;
+    maps such as Cabaret, Cloister, Colony, Domicile, Ghetto, Mausoleum,
+    Mezzanine, Plaza, Septic and Wharf and the Estate/Farmlands/Prison hideouts
+    are documented in [POE2-1.0.0c-RESEARCH.md](docs/POE2-1.0.0c-RESEARCH.md).
+    (0.108.8 briefly put a patch-notes group in the leveling card; 0.108.9
+    moved that material out again.) **PoE1 tips** were expanded from 4 to 7
+    general groups (weapons/flasks/links, crafting/vendors/loot, act rewards)
+    and corrected against 3.30.0f: safe-zone XP rule, Blood Aqueduct Act 9 area
+    level 61, socket caps, Kitava chaos resistance, Izaro, 20 respec points,
+    vendor basics and Item Tiers 2–5. Boss tips updated for the 1.0.0c +
+    Hotfix/Hotfix 2 changes (Lumerius, The Beast, Odyg, The Vermin Lord).
   - **Maps and area index:** rebuilt from the installed **1.0.0c** client
     (`world_areas`, build 27434897): 18 map names changed, including the 10
     newly enabled maps, and hideouts Estate/Farmlands/Prison. Counts stay 557
@@ -103,8 +127,8 @@ Updates** also lets you check and install manually at any time.
     `audit:poe2`, `compare:poe2-game`, `audit:uniques`, `audit:overlay` and the
     full test suite pass.
 
-Screenshots: [PoE2 1.0.0c leveling tips + endgame group](Documentation/media/guide-tips-poe2.png) ·
-[PoE1 3.30.0f leveling tips (7 groups)](Documentation/media/guide-tips-poe1.png).
+Screenshots: [PoE2 general leveling tips](Documentation/media/guide-tips-poe2.png) ·
+[PoE1 general leveling tips (7 groups)](Documentation/media/guide-tips-poe1.png).
 
 ## Status: 0.108.7
 
