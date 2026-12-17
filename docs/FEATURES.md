@@ -1,10 +1,21 @@
 # Nyxih — Features
 
-**Status:** current as of 0.110.2 (2026-12-17)
+**Status:** current as of 0.110.3 (2026-12-17)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 0.110.3 highlights (2026-12-17)
+
+- **One clean window edge:** removed the native window-region shaping (it drew
+  a dark border around shaped windows on Windows). Opaque panels now use
+  square outer edges (`border-radius: 0`) on the outer shell — Companion,
+  Price Check, timer, Search, Services, Market, Regex Builder/Palette,
+  Favourites — so there is no second corner, no backing halo and no dark
+  border. Transparent windows (Compare, tasks, lens, live popup, incoming
+  request) keep rounded shells. Appearance stays collapsed by default and the
+  divider/customiser behaviour from 0.110.1/0.110.2 is unchanged.
 
 ## 0.110.2 highlights (2026-12-17)
 
@@ -26,11 +37,10 @@
   automatically when saved overrides exist, and **Reset all** collapses it
   again; the summary updates with the number of custom roles. The 15-theme
   menu remains visible either way. See [THEMES.md](THEMES.md).
-- **Window corners fixed:** opaque rounded windows are shaped to their CSS
-  shell with a native rounded region (`window-shape.js`), removing the
-  rectangular backing that showed as a second corner around the Companion and
-  other panels, especially in light themes. Radius comes from the shell CSS,
-  updates on resize, and drops to a full rectangle when maximised/full-screen.
+- **Window corners (superseded in 0.110.3):** opaque rounded windows were
+  briefly shaped to their CSS shell with a native rounded region; 0.110.3
+  removed that after it drew dark borders and switched opaque panels to square
+  outer edges.
 
 ## 0.110.0 highlights (2026-12-17)
 

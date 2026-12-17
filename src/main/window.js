@@ -16,7 +16,6 @@ const { BrowserWindow, screen } = require('electron');
 const path = require('node:path');
 const { disableWindowAnimations } = require('./dwm');
 const { placeWindow, centeredWindow } = require('./window-placement');
-const { shapeWindowToShell } = require('./window-shape');
 const {
   WIDTH: LIVE_POPUP_WIDTH,
   CHROME_HEIGHT: LIVE_POPUP_CHROME_HEIGHT,
@@ -175,7 +174,6 @@ function createCompanionWindow({ preloadPath, settings, onBoundsChange }) {
   // 'screen-saver' level keeps the panel above a borderless-fullscreen game; the
   // default 'floating' level loses that fight as soon as focus changes.
   win.setAlwaysOnTop(false);
-  shapeWindowToShell(win, '.shell');
   win.loadFile(path.join(__dirname, '..', 'renderer', 'index.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());
@@ -424,7 +422,6 @@ function createTimerWindow({ preloadPath, settings, onBoundsChange, anchor }) {
   disableWindowAnimations(win.getNativeWindowHandle());
   win.setAlwaysOnTop(false);
   win.setIgnoreMouseEvents(false);
-  shapeWindowToShell(win, '.timer-shell');
   win.loadFile(path.join(__dirname, '..', 'renderer', 'timer.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());
@@ -521,7 +518,6 @@ function createPriceWindow({ preloadPath, settings = {}, onBoundsChange = null }
   disableWindowAnimations(win.getNativeWindowHandle());
 
   win.setAlwaysOnTop(false);
-  shapeWindowToShell(win, '.popup-shell');
   win.loadFile(path.join(__dirname, '..', 'renderer', 'price.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());
@@ -586,7 +582,6 @@ function createRegexPaletteWindow({ preloadPath, settings = {}, onBoundsChange =
   disableWindowAnimations(win.getNativeWindowHandle());
 
   win.setAlwaysOnTop(false);
-  shapeWindowToShell(win, '.palette');
   win.loadFile(path.join(__dirname, '..', 'renderer', 'regex-palette.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());
@@ -707,7 +702,6 @@ function createSearchWindow({ preloadPath, settings = {}, onBoundsChange = null 
     webPreferences: webPreferences(preloadPath)
   });
   win.setAlwaysOnTop(false);
-  shapeWindowToShell(win, '.search-shell');
   win.loadFile(path.join(__dirname, '..', 'renderer', 'search.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());
@@ -819,7 +813,6 @@ function createMarketWindow({ preloadPath, settings = {}, onBoundsChange = null 
     webPreferences: webPreferences(preloadPath)
   });
   win.setAlwaysOnTop(false);
-  shapeWindowToShell(win, '.market-shell');
   win.loadFile(path.join(__dirname, '..', 'renderer', 'market.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());
@@ -864,7 +857,6 @@ function createServicesWindow({ preloadPath, settings = {}, onBoundsChange = nul
     webPreferences: webPreferences(preloadPath)
   });
   win.setAlwaysOnTop(false);
-  shapeWindowToShell(win, '.services-shell');
   win.loadFile(path.join(__dirname, '..', 'renderer', 'services.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());
@@ -960,7 +952,6 @@ function createMarketFavoritesWindow({ preloadPath, settings = {}, onBoundsChang
     webPreferences: webPreferences(preloadPath)
   });
   win.setAlwaysOnTop(false);
-  shapeWindowToShell(win, '.fav-shell');
   win.loadFile(path.join(__dirname, '..', 'renderer', 'market-favorites.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());
@@ -1002,7 +993,6 @@ function createRegexBuilderWindow({ preloadPath, settings = {}, onBoundsChange =
     webPreferences: webPreferences(preloadPath)
   });
   win.setAlwaysOnTop(false);
-  shapeWindowToShell(win, '.rb-shell');
   win.loadFile(path.join(__dirname, '..', 'renderer', 'regex-builder.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());

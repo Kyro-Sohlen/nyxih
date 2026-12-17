@@ -136,17 +136,14 @@ at the settings-store level too.
 - **`src/main/main.js`** uses the resolved `--bg` for native window backing
   colours (`applyNativeThemeBackgrounds`), so popups do not flash the wrong
   base colour.
-- **`src/main/window-shape.js`** gives every opaque rounded window a native
-  rounded-rectangle region matching its CSS shell (`18px` Companion, `16px`
-  Price Check, `12px` timer, `10px` Search/Services/Market/Regex Builder/
-  Regex Palette, `9px` Favourites). Without it the rectangular window backing
-  peeks out around the rounded CSS corners — the "double corner" that was
-  obvious when the dark rail met a light theme. The radius is read from the
-  shell CSS after load, while the renderer's outer/inner window metrics align
-  the region with the invisible Windows resize border; it is re-applied on
-  resize and dropped to a full outer rectangle when maximised/full-screen so
-  the window is never clipped. Transparent
-  windows (tasks, Compare, lens, live popup, incoming request) are left alone.
+- **Panel edges:** opaque panels (Companion, Price Check, timer, Search,
+  Services, Market, Regex Builder/Palette, Favourites) use square outer edges
+  on their outer shell (`border-radius: 0`). Their window backing is
+  rectangular, so a rounded CSS shell exposed a second corner/backing halo; a
+  native rounded window region fixed that but drew dark borders on Windows.
+  Square outer edges give one clean edge with no duplicates. Transparent
+  windows (Compare, tasks, lens, live popup, incoming request) keep their
+  rounded shells. Only the lens keeps an intentional native circular region.
 - **`src/renderer/js/overlay-host.js`** copies the resolved variables and theme
   classes onto each `.nyxih-body` because the generated overlay CSS scopes
   fallback tokens onto its hosts. Overlay bundles are rebuilt whenever shared
@@ -179,9 +176,9 @@ to the active mode's palette, and that the Settings view still renders exactly
   markup, migration and source contracts.
 - `test/theme-settings.test.mjs` — settings-store migration, role validation,
   theme-switch clearing and persistence.
-- `test/window-shape.test.mjs` — rounded-region row geometry, CSS radius read,
-  Windows invisible-border alignment, resize/maximise/full-screen handling,
-  fallback behaviour and coverage of every opaque rounded window.
+- `test/theme.test.mjs` also pins the opaque square outer shells, the
+  transparent rounded shells (Compare/tasks) and the absence of non-lens native
+  window regions.
 - Source smoke — all 15 themes applied in the Companion, tasks window and regex
   palette; Compare inheritance; role overrides; Settings theme-card click,
   collapsed-by-default Appearance, opening it, theme pick keeping it open,

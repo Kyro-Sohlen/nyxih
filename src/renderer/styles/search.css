@@ -6,7 +6,7 @@ html, body {
 button, input, select { font-family: var(--font); }
 .search-shell {
   display: flex; flex-direction: column; height: 100%; min-height: 0;
-  border: 1px solid var(--stroke-strong); border-radius: 10px; overflow: hidden;
+  border: 1px solid var(--stroke-strong); border-radius: 0; overflow: hidden;
   background:
     radial-gradient(120% 90% at 18% -10%, var(--surface-glow), transparent 50%),
     radial-gradient(110% 110% at 88% 115%, var(--surface-glow-2), transparent 55%),

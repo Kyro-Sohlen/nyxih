@@ -8,7 +8,7 @@ button { color: inherit; }
 #services-root { height: 100%; }
 .services-shell {
   display: flex; flex-direction: column; height: 100%; overflow: hidden;
-  border: 1px solid var(--stroke-strong); border-radius: 10px;
+  border: 1px solid var(--stroke-strong); border-radius: 0;
   background: var(--shell-bg);
   box-shadow: var(--shadow), var(--inset-hi);
 }

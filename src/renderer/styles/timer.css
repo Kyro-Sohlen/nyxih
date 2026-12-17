@@ -16,7 +16,7 @@ body {
 .timer-shell {
   min-height: 100%;
   padding: 6px 10px 5px;
-  border-radius: 12px;
+  border-radius: 0;
   background: var(--surface-solid);
   box-shadow: var(--inset-hi);
 }

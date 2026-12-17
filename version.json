@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.110.2",
+  "latestAppVersion": "0.110.3",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-17",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.110.2 — Appearance is now one collapsed row in Settings: click it to open the 15-theme menu and the optional matte colour controls. Picking a theme keeps it open; reopening Settings starts collapsed again.",
+  "notes": "Nyxih 0.110.3 — one clean window edge: opaque panels now use square outer corners (no duplicate corner or dark border), while transparent popups keep rounded corners. Appearance stays collapsed by default; the original divider and collapsible colour controls remain.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.2-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.2-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.3-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.3-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

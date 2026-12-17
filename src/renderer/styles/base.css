@@ -57,7 +57,10 @@ body.transparent-window {
   height: 100vh;
   display: grid;
   grid-template-columns: 56px minmax(0, 1fr);
-  border-radius: var(--radius-lg);
+  /* Opaque panels use square outer edges: the rectangular window backing
+     cannot show a second rounded corner behind a rounded shell. Transparent
+     panels (Compare, tasks, lens, popups) keep their rounded shells. */
+  border-radius: 0;
   overflow: hidden;
   border: 0;
   background: var(--shell-bg);

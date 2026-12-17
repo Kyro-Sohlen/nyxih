@@ -303,3 +303,33 @@ test('theme source contract: one shared resolver, no custom colour picker, light
     assert.match(read(`src/renderer/${file}`), /styles\/tokens\.css/, `${file} loads shared tokens`);
   }
 });
+
+test('opaque panel shells use one square outer edge; transparent panels keep rounded shells', () => {
+  const style = (file) => read(`src/renderer/styles/${file}`);
+  const square = [
+    ['src/renderer/styles/base.css', '.shell'],
+    ['src/renderer/styles/search.css', '.search-shell'],
+    ['src/renderer/styles/services.css', '.services-shell'],
+    ['src/renderer/styles/market.css', '.market-shell'],
+    ['src/renderer/styles/windows.css', '.popup-shell'],
+    ['src/renderer/styles/timer.css', '.timer-shell'],
+    ['src/renderer/styles/regex-builder.css', '.rb-shell']
+  ];
+  for (const [file, selector] of square) {
+    const source = read(file);
+    const block = source.match(new RegExp(`\\${selector} \\{[\\s\\S]*?\\n\\}`));
+    assert.ok(block, `${selector} block exists in ${file}`);
+    assert.match(block[0], /border-radius:\s*0;/, `${selector} is square (no backing corner behind it)`);
+  }
+  assert.match(read('src/renderer/regex-palette.html'), /\.palette \{[\s\S]*?border-radius: 0;/);
+  assert.match(read('src/renderer/market-favorites.html'), /\.fav-shell \{[^}]*border-radius: 0;/);
+  // Transparent windows rely on real alpha and keep their rounded shells.
+  assert.match(style('compare.css'), /\.compare-shell \{[\s\S]*?border-radius: 12px;/);
+  assert.match(style('tasks.css'), /\.tasks-shell \{[\s\S]*?border-radius: 12px;/);
+  // The native window-region experiment drew black borders on Windows and was
+  // reverted; only the lens keeps its intentional circular native shape.
+  const windowJs = read('src/main/window.js');
+  assert.doesNotMatch(windowJs, /shapeWindowToShell|window-shape|window-shape\.js/);
+  assert.match(windowJs, /win\.setShape\(lensShape\(ICON_SIZE\)\)/);
+  assert.equal(fs.existsSync(new URL('../src/main/window-shape.js', import.meta.url)), false);
+});

@@ -66,6 +66,19 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 0.110.3
+
+- **One clean window edge, no duplicates (0.110.3).** Opaque panels —
+  Companion, Price Check, timer, Search, Services, Market, Regex
+  Builder/Palette and Favourites — now use square outer edges instead of
+  rounded CSS shells over rectangular windows. The native window-region
+  experiment from 0.110.1/0.110.2 is removed (it drew dark borders on
+  Windows); square outer edges give one consistent edge with no duplicate
+  corner and no backing halo. Transparent panels (Compare, tasks, lens, live
+  popup, incoming request) keep their rounded shells. Appearance stays
+  collapsed by default (0.110.2), and the original divider + collapsible colour
+  controls (0.110.1) remain.
+
 ## Status: 0.110.2
 
 - **Appearance is one closed row until you open it (0.110.2).** Settings →
@@ -73,9 +86,8 @@ Updates** also lets you check and install manually at any time.
   single compact row that still shows the current theme. Click it to open the
   15 themes and the optional **Customise colours** part inside. Picking a theme
   keeps Appearance open; leaving and reopening Settings starts collapsed again.
-  Everything from 0.110.1 stays: the original divider on every theme, the
-  nested collapsible colour controls, and the clean native rounded window
-  corners.
+  The original divider and nested collapsible colour controls from 0.110.1
+  stay; window edges were simplified to square outer edges in 0.110.3.
 
 ## Status: 0.110.1
 
@@ -86,11 +98,9 @@ Updates** also lets you check and install manually at any time.
   **Customise colours** panel: closed by default when no custom role colours
   are stored, so the 15-theme menu stays compact; it opens automatically when
   saved overrides exist, and **Reset all** clears the colours and collapses it
-  again. Click the row to open or close it any time. Opaque rounded windows
-  (Companion, Search, Services, Market, Price Check, Regex Builder/Palette,
-  timer, Favourites) now get a native rounded window region matching their CSS
-  shell, so the rectangular window backing no longer peeks out at the corners
-  (the "double corner" visible when the dark rail sat on a light theme).
+  again. Click the row to open or close it any time. Opaque windows initially
+  got a native rounded window region here; 0.110.3 replaced that with square
+  outer edges after the shaped region drew dark borders on Windows.
 
 ## Status: 0.110.0
 

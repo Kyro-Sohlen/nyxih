@@ -3,7 +3,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: transparent;
 button, input { font-family: var(--font); }
 .rb-shell {
   display: flex; flex-direction: column; height: 100%; overflow: hidden;
-  border: 1px solid var(--stroke-strong); border-radius: 10px;
+  border: 1px solid var(--stroke-strong); border-radius: 0;
   background: radial-gradient(120% 100% at 15% -10%, var(--surface-glow), transparent 55%), linear-gradient(180deg, var(--surface-top), var(--surface-bottom));
   box-shadow: var(--shadow), var(--inset-hi);
 }

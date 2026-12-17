@@ -1,5 +1,70 @@
 # Changelog
 
+## 0.110.3 - 2026-12-17 — one clean window edge (remove shaped dark borders)
+
+### Corrective follow-up
+
+- **Request:** the native window regions added in 0.110.1/0.110.2 showed black
+  edges / a background corner around Nyxih windows (visible on the Companion,
+  Market and Trade Search), and the user explicitly did not mind curved vs
+  square outer edges — just no duplicate/dark borders.
+- **Reverted native shaping:** removed `src/main/window-shape.js`, its calls in
+  `window.js` and `test/window-shape.test.mjs`. Native rounded regions were
+  replaced by square outer shells for opaque panels, so the rectangular window
+  backing is never exposed as a second corner and no DWM shaped-region dark
+  border is drawn. Only the circular lens keeps its pre-existing native shape.
+- **Square outer shells:** `border-radius: 0` on `.shell` (Companion), `.search-shell`,
+  `.services-shell`, `.market-shell`, `.popup-shell` (Price Check),
+  `.timer-shell`, `.rb-shell`, `.palette` (Regex Palette) and `.fav-shell`
+  (Favourites). The opaque panels now have one clean square edge with their
+  normal theme background/border. Transparent windows (Compare, tasks, lens,
+  live popup, incoming request) keep their rounded shells.
+- **Unchanged:** the original brand divider on every theme, the outer
+  collapsed-by-default Appearance section, the nested collapsible Customise
+  colours panel, the 15 themes / matte role palettes and the 0.110.0 light
+  theme work.
+- **Tests/docs/media:** `test/theme.test.mjs` pins opaque square shells,
+  transparent rounded shells and the absence of non-lens native regions;
+  `window-shape` tests removed. Theme screenshots/gallery regenerated from the
+  square windows (no artificial corner masking).
+
+### Files changed
+
+- `src/main/window.js` (remove shaping calls), `src/main/window-shape.js`
+  (deleted), `test/window-shape.test.mjs` (deleted),
+  `src/renderer/styles/base.css`, `search.css`, `services.css`, `market.css`,
+  `windows.css`, `timer.css`, `regex-builder.css`,
+  `src/renderer/regex-palette.html`, `src/renderer/market-favorites.html`
+  (square outer shells), `src/renderer/js/overlay-bundles.js` (rebuilt).
+- `test/theme.test.mjs` (square/transparent edge regression test),
+  `docs/THEMES.md`, `README.md`, `docs/FEATURES.md`,
+  `Development/CHANGELOG.md`, `version.json`, `package.json`,
+  `package-lock.json`, refreshed theme media.
+
+### Verification and release
+
+- `node --test test/*.test.mjs`: **501 pass / 0 fail** (includes the new
+  square opaque shell / transparent rounded shell / no-non-lens-region
+  regression test); overlay input audit **125 checks**; `validate:data`,
+  `audit:poe2`, `compare:poe2-game`, `audit:uniques` and the release-notes
+  checker pass.
+- **Source smoke:** `SMOKE_OK`, **85 captures**, 0 renderer errors, 0 hotkey
+  failures; all 15 themes, Compare, Appearance closed→open→theme-pick→
+  customiser→reset→close, light Search/Services/Price and prior window checks
+  green. Screenshots now show the single square outer edge.
+- **Installed verification (2026-12-17 17:28 CET):** built
+  `dist\Nyxih-0.110.3-setup.exe` (145,448,343 bytes) and installed it silently
+  over 0.110.2 (exit 0); installed `Nyxih.exe` FileVersion/ProductVersion =
+  0.110.3; packaged `window.js`, square-shell CSS, Regex Palette / Favourites
+  HTML, Settings view and rebuilt overlay bundles match source and
+  `window-shape.js` is absent. Installed smoke: `SMOKE_OK`, **85 captures**,
+  stderr empty, 0 renderer errors, 0 hotkey failures, all flags true. The
+  running installed app's Companion window reports `rgn=0` (no native shaping;
+  only the lens keeps `rgn=3`), confirming the dark shaped border is gone. User
+  state restored from the pre-install backup; `Documents\Nyxih\Regex`
+  byte-identical (2 files); installed 0.110.3 relaunched.
+- **Release:** pending.
+
 ## 0.110.2 - 2026-12-17 — fold the whole Appearance section away
 
 ### Follow-up clarification from 0.110.1
@@ -70,7 +135,12 @@
   Search, Services, Price, community and prior flags true. User state restored
   from the pre-install backup; `Documents\Nyxih\Regex` byte-identical (2 files);
   installed 0.110.2 relaunched.
-- **Release:** pending.
+- **Release:** CI run
+  [50098558051](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50098558051)
+  passed (tag `v0.110.2`, commit `d2f1b2ce`); the release was published at
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.110.2 with CI-built
+  assets. Superseded the same day by 0.110.3, which removed the shaped window
+  borders.
 
 ## 0.110.1 - 2026-12-17 — divider on every theme + collapsible colour controls
 
