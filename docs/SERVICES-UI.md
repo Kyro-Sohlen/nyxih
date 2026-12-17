@@ -3,7 +3,8 @@
 **Status:** live in **0.108.0** (2026-12-16); identity auto-fields in **0.108.1**
 (2026-12-16); community/support links in **0.108.2** (2026-12-16); SLIM
 community layout in **0.108.3** (2026-12-16); region-free Services and trimmed
-identity card (2026-12-17). The Services menu, window and
+identity card (2026-12-17); **Post new** form simplification (0.110.10,
+2026-12-17). The Services menu, window and
 incoming-request popup run on the main-process bridge to the live backend
 (`services.nyxih.com`; backend source/ops are private in
 `Kyro-Sohlen/nyxih-services`; see
@@ -17,16 +18,19 @@ end of this file as history.
 
 1. **Companion rail → Services** (the people icon) opens a Services menu with:
    - **Open Services** — the full board;
-   - **Post a service** — the create-listing form;
+   - **Post new** — the create-listing form;
    - **Requests** — incoming / outgoing request desk and reviews;
    - **Open incoming request** — opens the standalone seller popup **only when
      a live buyer request is waiting** (otherwise it says “No active request
      right now” and opens nothing; there is no demo request);
    - category shortcuts (Boss/Trial/Leveling/Map/Challenges/Crafting/Bulk).
 2. **Tray → Services** opens the board directly.
-3. Inside the window, the top tabs switch between **Board**, **Post a service**,
+3. Inside the window, the top tabs switch between **Board**, **Post new**,
    **Requests** and **My listings**. The left menu keeps the category tree and
-   your live presence available everywhere.
+   your live presence available everywhere. Clicking **Post new** picks up the
+   selected row on the left (e.g. Trial carry or Bulk exchange); switching to a
+   different type opens a clean draft, while opening the same type keeps the
+   current draft.
 4. **Community & support (SLIM, 0.108.3):** the Companion topbar carries a
    34px Discord icon button and the official Ko-fi white-tile symbol button,
    separated from the 34px red-hover Hide button by a 1px divider and 12px gap;
@@ -45,7 +49,7 @@ end of this file as history.
 | Board | Live open listings from the backend (`GET /board`): Available-now sellers by default or all open listings; presence dots; category menu with live counts; search; game/league filter; cards with category-colour accent, seller character/class/level, rating from completed requests, price, structured details, Request / Report / Manage-listing actions. Your own listing is flagged “Your listing” and shows an incoming-request shortcut. Refresh button; error banner with Retry when offline. |
 | Link / identity modal | **Display name** is optional (“optional · defaults to character”; blank links and shows the character name). **Character** and **Level** are read-only fields auto-read from Client.txt (`auto from Client.txt · required`), with a **Refresh from Client.txt** button and live re-sync while the modal is open. If no character/level has been read yet (game not running/logged in, or no level-up line seen), the modal shows an inline explanation and disables Link/Save until you open the game and refresh; Character and Level stay read-only and are submitted from the auto values, never typed. **Contact IGN** and Show level remain editable; region is not collected, sent or shown anywhere. The linked modal adds **Unlink this PC** and **Delete Services data**, each behind an explicit confirmation. |
 | Your identity (sidebar & My listings panel) | Your display name and `L<level> · <class>` line, linked chip, the **Source** row (“Nyxih login · service token encrypted on this PC”), auto-AFK chip, presence buttons, **Edit identity / unlink**, and the Client.txt/Services status rows. The old Account, Character and Contact rows are gone: Character is already in the identity line/modal and the account/contact details are not needed on the card. |
-| Post a service | Category cards (Carries, Crafting services, Bulk exchange), subtype pills for carries, **required boss / trial dropdowns** (with Other fallback), **required title and description**, open spots, live card preview, icon-picked bulk item (from the local trade catalog; custom-name fallback when the catalog is unavailable), currency icon, safety rules and publish. Game and league stay in the form; there is no region field. Publishing creates a real 48 h listing through `servicesCreateListing` and lands in My listings / on the board. |
+| Post new | Category cards (Carries, Crafting services, Bulk exchange), subtype pills for carries, live card preview in the right pane with a large matte-green **Publish listing** button directly under the card, and **Reset** at the bottom of the form. **Trial/Boss:** no Listing block (no Title/Description) — the selected boss/trial dropdown value is the card title; **Details** holds the target, **Loot rule** (default **Carry keeps loot**), Open spots, optional **Extra info** (the description; blank shows “Message the seller for details.”), and Price + Currency. **Leveling/Map/Challenges/Other:** Title + Details (target, open spots; Challenge count for Challenges; optional Extra info) + Price + Currency; no Description and no Loot rule; Other uses the Map layout. **Crafting:** keeps Title + Description + Craft, Collateral, Materials, Item, with Price + Currency in Crafting services details. **Bulk exchange:** current Bulk exchange details stay (Bulk type, Quantity, Min per trade, Bulk item picker, Listing notes) with Price + Currency inside; Title and Description are optional (blank title falls back to the Bulk item, blank Description to Listing notes or the friendly line). **Game & league** is a separate card for every type; there is no region field. Publishing creates a real 48 h listing through `servicesCreateListing` and lands in My listings / on the board. The sidebar’s online row reads just “Services online” (no host suffix). |
 | Requests | Seller-side live incoming cards (Accept / Invite / Decline / Copy reply / Copy `/invite` / Mark done / Open popup) with automatic open-spot sync from Client.txt, and buyer-side outgoing cards with status track, “I got the service”, Cancel, Copy request, and the review prompt (Good / Bad, optional short text, Post review, Skip remembered locally). The desk is the detailed control surface; the popup stays minimal. |
 | My listings | Your live open/paused/expired listings (`GET /me/listings`) with **Edit spots**, Bump, Pause/Resume, delete confirmation, open-spot counts, posting shortcut, linked-identity panel, rating totals, reviews modal and help. |
 | Incoming request popup | A **standalone bottom-centre window** (its own BrowserWindow, 468×188) — not a modal in Services, and it opens even while the big Services window is closed. It shows only: **New request**, the Nyxih divider, one line `@From Astra: Requested to join "T16 Waystone carry — 5 runs" for "30 Chaos"`, then **Invite** and **Decline**. Invite accepts + sends one `/invite Astra`; Decline closes the popup and sends one `/w Astra Your request for "…" was declined.`. No cards, message, code, reply/invite copy blocks or explanatory copy. Copy-fallback and server errors stay inside the popup as a notice. |
@@ -63,7 +67,7 @@ Refreshed live screenshots live in `Documentation/media/`:
 - [Request desk — live incoming + outgoing + review prompt](../Documentation/media/services-requests.png)
 - [Incoming request popup](../Documentation/media/services-incoming.png)
 - [Send request modal (server whisper)](../Documentation/media/services-request.png)
-- [Post a service + live preview](../Documentation/media/services-post.png)
+- [Post new (Trial carry) + live preview + matte-green publish button](../Documentation/media/services-post.png)
 - [Board after publishing a bulk listing (live, own listing + 4 cards)](../Documentation/media/services-board-bulk.png)
 - [My listings (bump / pause / spots / delete gate)](../Documentation/media/services-my-listings.png)
 - [Companion Services menu (live “no active request” behaviour; quiet Discord help line sits at the bottom)](../Documentation/media/services-menu.png)

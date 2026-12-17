@@ -734,7 +734,9 @@ test('“Your identity” keeps only Source and region stays out of every Servic
   assert.equal('region' in boardListing.seller, false);
   svc.state.tab = 'post';
   const post = svc.renderPost();
-  assert.match(post, /Game, price &amp; contact/);
+  assert.match(post, /Game &amp; league/);
+  assert.match(post, /Details/);
+  assert.doesNotMatch(post, /services\.nyxih\.com/);
   assert.doesNotMatch(post, /post-region|data-post-field="region"|>Region<|Europe|\bEU\b/);
   svc.openIdentityModal();
   const modal = svc.renderIdentityModal();
@@ -981,7 +983,8 @@ test('Board loading covers loading, empty, offline/error and retry states', asyn
   svc.state.boardLoaded = true;
   assert.equal(svc.state.boardError, '');
   assert.match(svc.renderBoard(), /No open listings yet/);
-  assert.match(svc.renderBoard(), /Post a service/);
+  assert.match(svc.renderBoard(), /Post new/);
+  assert.doesNotMatch(svc.renderBoard(), /Post a service/);
 
   // Server error with no listings → error state + retry banner.
   svc.windowRef.nyxih.servicesBoard = async () => ({ ok: false, error: { code: 'offline', message: 'Could not reach the Services backend.' } });
@@ -1926,17 +1929,17 @@ test('Publishing maps the draft to the backend listing payload and shows server 
   assert.doesNotMatch(postForm, /post-region|data-post-field="region"|>Region<|Europe|\bEU\b/);
   assert.equal('region' in svc.state.postDraft, false);
 
-  // Client validation: required title.
+  // Client validation: Boss carry has no title field; the boss target is required.
   await svc.publishListing();
-  assert.equal(svc.state.postError, 'Give the listing a title.');
+  assert.equal(svc.state.postError, 'Choose a boss from the list, or pick “Other boss” and type its name.');
   assert.equal(calls.length, 0);
-  assert.match(svc.renderPost(), /Give the listing a title\./);
+  assert.match(svc.renderPost(), /Choose a boss from the list/);
 
   // Server error is shown and the draft is kept.
   Object.assign(svc.state.postDraft, {
-    title: 'The Arbiter — loot yours',
-    description: 'Fast duo carry; you keep the loot.',
     target: 'The Arbiter',
+    lootRule: 'carry_keeps',
+    extraInfo: '',
     priceAmount: '2',
     priceCurrency: 'divine',
     spots: '2'
@@ -1944,7 +1947,7 @@ test('Publishing maps the draft to the backend listing payload and shows server 
   createResult = { ok: false, error: { code: 'listing_limit', message: 'You can have at most 5 active listings.' } };
   await svc.publishListing();
   assert.equal(svc.state.postError, 'You can have at most 5 active listings.');
-  assert.equal(svc.state.postDraft.title, 'The Arbiter — loot yours');
+  assert.equal(svc.state.postDraft.target, 'The Arbiter');
   assert.match(svc.renderPost(), /at most 5 active listings/);
   assert.equal(calls.length, 1);
 
@@ -1959,10 +1962,14 @@ test('Publishing maps the draft to the backend listing payload and shows server 
   assert.equal(payload.league, 'Conquerors of Wraeclast');
   assert.equal(payload.category, 'carries');
   assert.equal(payload.subtype, 'boss');
+  // Trial/Boss take the card title from the target dropdown; optional Extra
+  // info falls back to the friendly line the Services API needs.
+  assert.equal(payload.title, 'The Arbiter');
+  assert.equal(payload.description, 'Message the seller for details.');
   assert.equal(payload.priceAmount, 2);
   assert.equal(payload.priceCurrency, 'divine');
   assert.equal('region' in payload, false);
-  assert.deepEqual(plain(payload.details), { target: 'The Arbiter', lootRule: 'your_loot', spots: 2 });
+  assert.deepEqual(plain(payload.details), { target: 'The Arbiter', lootRule: 'carry_keeps', spots: 2 });
   assert.equal('contactIgn' in payload, false, 'contact comes from the linked identity');
   assert.equal(svc.state.postDraft.title, '');
   assert.equal(svc.state.tab, 'my');
@@ -2016,6 +2023,296 @@ test('Publishing maps the draft to the backend listing payload and shows server 
   await svc.publishListing();
   assert.equal(svc.state.modal.type, 'identity');
   assert.equal(calls.length, 0);
+});
+
+test('Post new opens the selected left category and starts a fresh draft only when the type changes', () => {
+  const svc = loadServicesWindow({});
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  const click = (dataset) =>
+    svc.handleClick({
+      target: { closest: (selector) => (selector === '[data-action]' ? { dataset } : null) }
+    });
+
+  // All services -> Boss carry (the first Carries subtype).
+  click({ action: 'tab', tab: 'post' });
+  assert.equal(svc.state.tab, 'post');
+  assert.equal(svc.state.postDraft.category, 'carries');
+  assert.equal(svc.state.postDraft.subtype, 'boss');
+  assert.equal(svc.state.postDraft.lootRule, 'carry_keeps');
+
+  // A leaf row in the sidebar (Trial carry) opens Trial carry — not Boss carry.
+  click({ action: 'subtype', category: 'carries', subtype: 'trial' });
+  assert.equal(svc.state.tab, 'board');
+  assert.equal(svc.state.category, 'carries');
+  assert.equal(svc.state.subtype, 'trial');
+  svc.state.postDraft.title = 'Old boss draft';
+  svc.state.postDraft.extraInfo = 'old extra';
+  click({ action: 'tab', tab: 'post' });
+  assert.equal(svc.state.tab, 'post');
+  assert.equal(svc.state.postDraft.category, 'carries');
+  assert.equal(svc.state.postDraft.subtype, 'trial');
+  // Switching type starts clean (and the Trial/Boss loot default applies).
+  assert.equal(svc.state.postDraft.title, '');
+  assert.equal(svc.state.postDraft.extraInfo, '');
+  assert.equal(svc.state.postDraft.lootRule, 'carry_keeps');
+
+  // Opening Post new for the same type keeps the draft in progress.
+  Object.assign(svc.state.postDraft, {
+    target: 'Trial of the Sekhemas — all 8 points',
+    extraInfo: 'Keep me'
+  });
+  click({ action: 'tab', tab: 'post' });
+  assert.equal(svc.state.postDraft.target, 'Trial of the Sekhemas — all 8 points');
+  assert.equal(svc.state.postDraft.extraInfo, 'Keep me');
+
+  // Bulk leaf opens Bulk exchange; All services falls back to Boss carry.
+  click({ action: 'subtype', category: 'bulk', subtype: 'bulk' });
+  click({ action: 'tab', tab: 'post' });
+  assert.equal(svc.state.postDraft.category, 'bulk');
+  assert.equal(svc.state.postDraft.subtype, 'bulk');
+  click({ action: 'category', category: 'all' });
+  click({ action: 'tab', tab: 'post' });
+  assert.equal(svc.state.postDraft.category, 'carries');
+  assert.equal(svc.state.postDraft.subtype, 'boss');
+
+  // Opening the Services window directly on the post tab with a category maps it too.
+  svc.applyPayload({ tab: 'post', category: 'carries', subtype: 'trial' });
+  assert.equal(svc.state.postDraft.category, 'carries');
+  assert.equal(svc.state.postDraft.subtype, 'trial');
+});
+
+test('Trial and Boss carries drop Listing, use the target as title, default loot to carry keeps loot, and put price in Details', () => {
+  const svc = loadServicesWindow({});
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  svc.applyStatusPayload(linkedStatus());
+  svc.state.postDraft = {
+    ...svc.defaultPostDraft(),
+    category: 'carries',
+    subtype: 'boss',
+    target: 'The Arbiter',
+    extraInfo: '',
+    lootRule: 'carry_keeps'
+  };
+  const html = svc.renderPost();
+  // No Listing block (no Title/Description inputs) for Trial/Boss.
+  assert.doesNotMatch(html, /id="post-title"|id="post-description"/);
+  assert.doesNotMatch(html, /Listing<\/h2>/);
+  assert.match(html, /id="post-target"/);
+  assert.match(html, /id="post-lootRule"/);
+  assert.match(html, /<option value="carry_keeps" selected>Carry keeps loot<\/option>/);
+  assert.match(html, /id="post-spots"/);
+  assert.match(html, /id="post-extraInfo"/);
+  // Price + Currency sit inside the renamed Details card; Game & league is separate.
+  const detailsHtml = html.slice(html.indexOf('Details</h2>'), html.indexOf('Game &amp; league'));
+  assert.match(detailsHtml, /id="post-extraInfo"/);
+  assert.match(detailsHtml, /id="post-priceAmount"/);
+  assert.match(detailsHtml, /id="post-priceCurrency"/);
+  const gameHtml = html.slice(html.indexOf('Game &amp; league'));
+  assert.doesNotMatch(gameHtml, /id="post-priceAmount"|id="post-priceCurrency"/);
+  // Publish is in the right preview pane under the preview card; only Reset stays in the form.
+  const formHtml = html.slice(html.indexOf('id="post-form"'), html.indexOf('</form>'));
+  assert.doesNotMatch(formHtml, /data-action="publish-listing"/);
+  assert.match(formHtml, /data-action="reset-post"/);
+  const asideHtml = html.slice(html.indexOf('<aside class="svc-preview-pane">'));
+  assert.ok(asideHtml.indexOf('svc-card-preview') >= 0);
+  assert.ok(asideHtml.indexOf('data-action="publish-listing"') > asideHtml.indexOf('svc-card-preview'));
+  assert.match(asideHtml, /class="svc-btn svc-btn-publish"[^>]*data-action="publish-listing"/);
+  assert.match(asideHtml, /Publish listing/);
+
+  // Card title comes from the chosen target; Extra info is the description and
+  // blank Extra info uses the friendly line.
+  assert.equal(svc.postDraftListing().title, 'The Arbiter');
+  assert.equal(svc.postDraftListing().description, 'Message the seller for details.');
+  const previewHtml = svc.renderListingCard(svc.postDraftListing(), { preview: true });
+  assert.match(previewHtml, /class="svc-title">The Arbiter</);
+  assert.doesNotMatch(previewHtml, /<b>Target<\/b>/);
+  assert.match(previewHtml, /Carry keeps loot/);
+  svc.state.postDraft.extraInfo = 'Fast kill, bring your own maps.';
+  assert.equal(svc.postDraftListing().description, 'Fast kill, bring your own maps.');
+  assert.equal(svc.validatePostDraft(), '');
+  const payload = svc.postPayload();
+  assert.equal(payload.title, 'The Arbiter');
+  assert.equal(payload.description, 'Fast kill, bring your own maps.');
+  assert.deepEqual(plain(payload.details), { target: 'The Arbiter', lootRule: 'carry_keeps', spots: 2 });
+});
+
+test('Leveling, Map, Challenges and Other keep Title + Details + spots + price, without Description or Loot rule', () => {
+  const svc = loadServicesWindow({});
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  const targets = {
+    leveling: 'Act 1–3 campaign',
+    map: 'T15–T16 waystones',
+    challenges: '38/40 challenges',
+    other: 'Campaign rush'
+  };
+  for (const subtype of ['leveling', 'map', 'challenges', 'other']) {
+    svc.state.postDraft = {
+      ...svc.defaultPostDraft(),
+      category: 'carries',
+      subtype,
+      title: '',
+      target: '',
+      extraInfo: '',
+      spots: '2'
+    };
+    const html = svc.renderPost();
+    assert.match(html, /id="post-title"/, `${subtype} keeps a Title input`);
+    assert.doesNotMatch(html, /id="post-description"/, `${subtype} has no Description input`);
+    assert.doesNotMatch(html, /id="post-lootRule"/, `${subtype} has no Loot rule`);
+    assert.match(html, /id="post-extraInfo"/);
+    assert.match(html, /id="post-spots"/);
+    const detailsHtml = html.slice(html.indexOf('Details</h2>'), html.indexOf('Game &amp; league'));
+    assert.match(detailsHtml, /id="post-priceAmount"/, `${subtype} price is inside Details`);
+    assert.match(detailsHtml, /id="post-extraInfo"/);
+    if (subtype === 'leveling') assert.match(html, /Level range or content/);
+    if (subtype === 'map') assert.match(html, /Map \/ waystone target/);
+    if (subtype === 'challenges') assert.match(html, /Challenge count/);
+    if (subtype === 'other') assert.match(html, /Other details/);
+
+    // Target set but no Title -> the Title is required for these subtypes.
+    svc.state.postDraft.target = targets[subtype];
+    assert.equal(svc.validatePostDraft(), 'Give the listing a title.');
+    svc.state.postDraft.title = 'My carry';
+    assert.equal(svc.validatePostDraft(), '');
+    // Blank Extra info falls back to the friendly description line.
+    assert.equal(svc.validatePostDraft(), '');
+    assert.equal(svc.postDraftListing().description, 'Message the seller for details.');
+    svc.state.postDraft.extraInfo = 'Bring your own maps';
+    assert.equal(svc.validatePostDraft(), '');
+    const payload = svc.postPayload();
+    assert.equal(payload.title, 'My carry');
+    assert.equal(payload.description, 'Bring your own maps');
+    assert.deepEqual(plain(payload.details), {
+      target: targets[subtype],
+      lootRule: 'not_applicable',
+      spots: 2
+    });
+  }
+});
+
+test('Bulk keeps its details and price inside them with optional title/description fallbacks; Crafting keeps its fields', () => {
+  const svc = loadServicesWindow({});
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  svc.state.postDraft = {
+    ...svc.defaultPostDraft(),
+    category: 'bulk',
+    subtype: 'bulk',
+    title: '',
+    description: '',
+    bulkType: 'currency',
+    quantity: '100',
+    unit: 'Exalted Orb',
+    minQuantity: '',
+    preview: '',
+    priceAmount: '12',
+    priceCurrency: 'divine'
+  };
+  const html = svc.renderPost();
+  assert.match(html, /id="post-title"/);
+  assert.match(html, /id="post-description"/);
+  assert.match(html, /optional · defaults to Bulk item · max 80/);
+  const detailsHtml = html.slice(html.indexOf('Bulk exchange details</h2>'), html.indexOf('Game &amp; league'));
+  assert.match(detailsHtml, /id="post-bulkType"/);
+  assert.match(detailsHtml, /id="post-quantity"/);
+  assert.match(detailsHtml, /id="post-preview"/);
+  assert.match(detailsHtml, /id="post-priceAmount"/);
+  assert.match(detailsHtml, /id="post-priceCurrency"/);
+  assert.doesNotMatch(html.slice(html.indexOf('Game &amp; league')), /id="post-priceAmount"/);
+
+  // Both Title and Description may be blank; Bulk item and the friendly line fill in.
+  assert.equal(svc.validatePostDraft(), '');
+  let listing = svc.postDraftListing();
+  assert.equal(listing.title, 'Exalted Orb');
+  assert.equal(listing.description, 'Message the seller for details.');
+  let payload = svc.postPayload();
+  assert.equal(payload.title, 'Exalted Orb');
+  assert.equal(payload.description, 'Message the seller for details.');
+  assert.equal(payload.priceAmount, 12);
+  assert.equal(payload.priceCurrency, 'divine');
+  assert.deepEqual(plain(payload.details), { bulkType: 'currency', quantity: 100, unit: 'Exalted Orb' });
+
+  // Listing notes fill a blank Description; an explicit Description wins.
+  svc.state.postDraft.preview = 'Trade in game, no account access.';
+  assert.equal(svc.postDraftListing().description, 'Trade in game, no account access.');
+  svc.state.postDraft.description = 'Stack of 100 Exalted Orbs.';
+  assert.equal(svc.postDraftListing().description, 'Stack of 100 Exalted Orbs.');
+  svc.state.postDraft.title = 'Bulk Exalted Orbs';
+  assert.equal(svc.postPayload().title, 'Bulk Exalted Orbs');
+  svc.state.postDraft.title = 'x'.repeat(81);
+  assert.match(svc.validatePostDraft(), /Title must be 80/);
+
+  // Crafting keeps its current fields; price now lives inside Crafting services details.
+  svc.state.postDraft = {
+    ...svc.defaultPostDraft(),
+    category: 'crafting',
+    subtype: 'crafting',
+    title: '',
+    description: '',
+    craft: '+2 skill amulet',
+    collateral: 'seller',
+    materials: 'buyer',
+    item: '',
+    priceAmount: '5',
+    priceCurrency: 'divine'
+  };
+  const craftHtml = svc.renderPost();
+  assert.match(craftHtml, /id="post-title"/);
+  assert.match(craftHtml, /id="post-description"/);
+  const craftDetails = craftHtml.slice(craftHtml.indexOf('Crafting services details</h2>'), craftHtml.indexOf('Game &amp; league'));
+  assert.match(craftDetails, /id="post-craft"/);
+  assert.match(craftDetails, /id="post-collateral"/);
+  assert.match(craftDetails, /id="post-materials"/);
+  assert.match(craftDetails, /id="post-item"/);
+  assert.match(craftDetails, /id="post-priceAmount"/);
+  assert.equal(svc.validatePostDraft(), 'Give the listing a title.');
+  svc.state.postDraft.title = 'Amulet craft';
+  assert.equal(svc.validatePostDraft(), 'Add a short description so buyers know what to expect.');
+  svc.state.postDraft.description = 'Fast craft, collateral ready.';
+  assert.equal(svc.validatePostDraft(), '');
+  const craftPayload = svc.postPayload();
+  assert.equal(craftPayload.title, 'Amulet craft');
+  assert.equal(craftPayload.description, 'Fast craft, collateral ready.');
+  assert.equal(craftPayload.details.craft, '+2 skill amulet');
+});
+
+test('Post new labels, sidebar online row, empty-state plus icon and matte green publish button', () => {
+  const js = read('src/renderer/js/services-window.js');
+  const css = read('src/renderer/styles/services.css');
+  const menu = renderServicesMenu();
+  assert.doesNotMatch(js, /Post a service/);
+  assert.match(js, /tab\('post', 'Post new'\)/);
+  assert.match(js, /Post new/);
+  assert.match(menu, /Post new/);
+  assert.doesNotMatch(menu, /Post a service/);
+
+  const svc = loadServicesWindow({});
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  svc.applyStatusPayload(linkedStatus());
+  const sidebar = svc.renderSidebar();
+  assert.match(sidebar, /Services online/);
+  assert.doesNotMatch(sidebar, /services\.nyxih\.com/);
+  assert.match(sidebar, /Client\.txt connected/);
+  svc.state.tab = 'post';
+  const post = svc.renderPost();
+  assert.match(post, /Game &amp; league/);
+  assert.doesNotMatch(post, /Game, price/);
+  assert.match(post, /svc-btn-publish/);
+
+  // Empty-state action icons were inheriting `.services-empty .icon` (brass +
+  // 28px) and disappearing on primary buttons; scope the empty-state icon to
+  // direct children and make button icons use the button text color.
+  assert.match(css, /\.services-empty > \.icon \{/);
+  assert.doesNotMatch(css, /\.services-empty \.icon \{/);
+  assert.match(css, /\.services-empty \.svc-btn \.icon \{ width: 14px; height: 14px; color: currentColor; \}/);
+  assert.match(css, /\.svc-btn \.icon \{ width: 14px; height: 14px; color: currentColor; \}/);
+  assert.match(css, /\.svc-btn-primary \.icon \{ color: currentColor; \}/);
+  assert.match(css, /\.svc-btn-publish \{[\s\S]*?height: 46px;[\s\S]*?background: #4c7659;/);
+  assert.match(css, /\.svc-btn-publish \.icon \{[\s\S]*?color: currentColor;/);
 });
 
 /* ---------- my listings ---------- */

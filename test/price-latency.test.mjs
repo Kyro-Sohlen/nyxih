@@ -232,3 +232,143 @@ test('normal listings keep a fixed 10-row + Load more lower area', () => {
   assert.doesNotMatch(priceWindow, /rows\.length === 10/, 'fit no longer shrinks/re-caps the reserved list');
   assert.doesNotMatch(priceWindow, /The window should be tall enough for ten collapsed listings/);
 });
+
+test('Load more appends in place without redrawing, refitting or changing busy state', () => {
+  const priceWindow = fs.readFileSync(
+    new URL('../src/renderer/js/price-window.js', import.meta.url),
+    'utf8'
+  );
+  const priceView = fs.readFileSync(
+    new URL('../src/renderer/js/views/price.js', import.meta.url),
+    'utf8'
+  );
+  const viewsCss = fs.readFileSync(
+    new URL('../src/renderer/styles/views.css', import.meta.url),
+    'utf8'
+  );
+
+  // The button says just "Load more" and centers its label inside the reserved
+  // min-width (a plain .btn is an inline-flex that left-aligns short labels).
+  assert.match(priceView, /data-action="load-more">Load more<\/button>/);
+  assert.doesNotMatch(priceView, /Load \$\{[^}]*\} more|Load \d+ more/);
+  const moreRule = viewsCss.match(/\.listing-more \{[\s\S]*?\n\}/);
+  assert.ok(moreRule, '.listing-more rule exists');
+  assert.match(moreRule[0], /min-width: 120px;/);
+  assert.match(moreRule[0], /justify-content: center;/);
+  assert.match(moreRule[0], /text-align: center;/);
+  const rowRule = viewsCss.match(/\.listing-more-row \{[\s\S]*?\n\}/);
+  assert.ok(rowRule, '.listing-more-row rule exists');
+  assert.match(rowRule[0], /min-height: 38px;/);
+  // Collapsed rows stay 36px, but an expanded row must not be flex-shrunk and
+  // clipped inside the fixed list: it keeps its natural height and the list
+  // scrolls to it (so load-more's inner-list scroll position is meaningful).
+  const listingRule = viewsCss.match(/\.listings-card \.listing \{[\s\S]*?\n\}/);
+  assert.ok(listingRule, '.listings-card .listing rule exists');
+  assert.match(listingRule[0], /flex: none;/);
+  assert.match(listingRule[0], /min-height: 36px;/);
+
+  const loadMoreStart = priceWindow.indexOf('async function loadMore()');
+  const loadMoreEnd = priceWindow.indexOf('\nfunction toggleFilter(', loadMoreStart);
+  assert.ok(loadMoreStart > 0 && loadMoreEnd > loadMoreStart, 'loadMore function body found');
+  const loadMore = priceWindow.slice(loadMoreStart, loadMoreEnd);
+
+  // It fetches the next page through the same priceCheck IPC and merges/appends
+  // it in the view instead of calling runCheck/draw.
+  assert.match(loadMore, /window\.nyxih\.priceCheck\(/);
+  assert.match(loadMore, /listingLimit: targetLimit,/);
+  assert.match(loadMore, /Math\.min\(30, currentLimit \+ step\)/);
+  assert.match(loadMore, /appendLoadedListings\(trade, result\)/);
+  assert.match(loadMore, /appendListingRows\(root, added, ctx\)/);
+  assert.match(loadMore, /updateListingsChrome\(root, \{/);
+  assert.match(loadMore, /exactSelection: lastExactSelection === true/);
+
+  // Nothing else may redraw, refit, spin, toggle the Search state, clear the
+  // expanded rows, or fire a success toast.
+  assert.doesNotMatch(loadMore, /runCheck\(/);
+  assert.doesNotMatch(loadMore, /\bdraw\(/);
+  assert.doesNotMatch(loadMore, /requestFit|fitPriceNow|fitPrice\(/);
+  assert.doesNotMatch(
+    loadMore,
+    /ctx\.(?:busy|tradeStatus|fetchingPrices)\s*=(?!=)/,
+    'load more never assigns load/search state'
+  );
+  assert.doesNotMatch(loadMore, /ctx\.requestId\s*=/, 'load-more previews must not match ctx.requestId');
+  assert.doesNotMatch(loadMore, /openListings\.clear/);
+  assert.doesNotMatch(loadMore, /buyable now/);
+  assert.doesNotMatch(loadMore, /['"]good['"]/);
+  assert.doesNotMatch(loadMore, /refreshRateBudget/);
+
+  // While fetching only the button is marked busy; its label is untouched.
+  const busyStart = priceWindow.indexOf('function setLoadMoreBusy(button, busy)');
+  const busyEnd = priceWindow.indexOf('\nfunction loadMoreIsCurrent(', busyStart);
+  assert.ok(busyStart > 0 && busyEnd > busyStart, 'setLoadMoreBusy body found');
+  const busy = priceWindow.slice(busyStart, busyEnd);
+  assert.match(busy, /button\.disabled = Boolean\(busy\)/);
+  assert.match(busy, /setAttribute\('aria-busy', 'true'\)/);
+  assert.match(busy, /removeAttribute\('aria-busy'\)/);
+  assert.doesNotMatch(busy, /textContent|innerText|innerHTML/);
+
+  // Rapid double clicks and stale responses are guarded by an identity token.
+  assert.match(loadMore, /if \(activeLoadMore && activeLoadMore\.trade === trade && activeLoadMore\.generation === generation\)/);
+  assert.match(loadMore, /if \(!loadMoreIsCurrent\(token\)\)/);
+  assert.match(loadMore, /result\.reason === 'superseded'/);
+  const guardStart = priceWindow.indexOf('function loadMoreIsCurrent(token)');
+  const guardEnd = priceWindow.indexOf('\nasync function loadMore(', guardStart);
+  assert.ok(guardStart > 0 && guardEnd > guardStart, 'loadMoreIsCurrent body found');
+  const guard = priceWindow.slice(guardStart, guardEnd);
+  assert.match(guard, /token\.generation === checkGeneration/);
+  assert.match(guard, /ctx\.trade === token\.trade/);
+  assert.match(guard, /!ctx\.dirty/);
+  assert.match(guard, /!ctx\.manualOpen/);
+  assert.match(guard, /ctx\.tradeStatus !== 'loading'/);
+  assert.match(guard, /!ctx\.busy/);
+
+  // A redraw caused by something else while the fetch is running (e.g. a row
+  // expand) keeps only the Load more button busy.
+  assert.match(priceWindow, /activeLoadMore\.trade === ctx\.trade/);
+  assert.match(priceWindow, /activeLoadMore\.generation === checkGeneration/);
+  assert.match(priceWindow, /setLoadMoreBusy\(root\.querySelector\('\.listings-card \[data-action="load-more"\]'\), true\)/);
+
+  // Errors re-enable the button and toast; they never rebuild the card.
+  assert.match(loadMore, /setLoadMoreBusy\(root\.querySelector\('\.listings-card \[data-action="load-more"\]'\), false\)/);
+  assert.match(loadMore, /toast\(error\?\.message \|\| 'Could not load more listings\.', 'error'\)/);
+});
+
+test('listing append helpers keep rows in place, reveal the new page and reserve the button row', () => {
+  const priceView = fs.readFileSync(
+    new URL('../src/renderer/js/views/price.js', import.meta.url),
+    'utf8'
+  );
+
+  const appendStart = priceView.indexOf('export function appendListingRows(panel, listings, ctx)');
+  const appendEnd = priceView.indexOf('\nexport function updateListingsChrome(', appendStart);
+  assert.ok(appendStart > 0 && appendEnd > appendStart, 'appendListingRows body found');
+  const append = priceView.slice(appendStart, appendEnd);
+  // Insertion only: no innerHTML replacement of the list, and the new rows get
+  // their handlers bound (existing rows are not rebound, so a second click on
+  // them cannot double-toggle). The fixed list viewport sits above the Load
+  // more button, so the inner list scrolls to the first appended row; the
+  // window/outer scroll are never touched.
+  assert.match(append, /list\.insertAdjacentHTML\('beforeend', html\)/);
+  assert.match(append, /const firstExisting = list\.querySelector\('\.listing'\)/);
+  assert.match(append, /const before = list\.querySelectorAll\('\.listing'\)\.length/);
+  assert.match(append, /const rows = \[\.\.\.list\.querySelectorAll\('\.listing'\)\]\.slice\(before\)/);
+  assert.match(append, /bindListingRows\(rows, ctx\)/);
+  assert.match(append, /const anchorTop = firstExisting \? firstExisting\.offsetTop : 0/);
+  assert.match(append, /list\.scrollTop = Math\.max\(0, rows\[0\]\.offsetTop - anchorTop\)/);
+  assert.doesNotMatch(append, /innerHTML\s*=|replaceChildren|scrollTop = 0|requestFit|draw\(/);
+  assert.doesNotMatch(append, /price-scroll|window\.scroll|scrollIntoView/);
+
+  const chromeStart = priceView.indexOf('export function updateListingsChrome(');
+  const chromeEnd = priceView.indexOf('\nexport function bindListingRows(', chromeStart);
+  assert.ok(chromeStart > 0 && chromeEnd > chromeStart, 'updateListingsChrome body found');
+  const chrome = priceView.slice(chromeStart, chromeEnd);
+  // The chip says "N shown"; when there is no next page the button is removed
+  // from the DOM but the 38px reserved row stays (never row.remove()).
+  assert.match(chrome, /chip\.textContent = listingsChipText\(shown, listingOrder\)/);
+  assert.match(chrome, /row\.replaceChildren\(\)/);
+  assert.match(chrome, /row\.classList\.add\('listing-more-reserve'\)/);
+  assert.match(chrome, /row\.setAttribute\('aria-hidden', 'true'\)/);
+  assert.doesNotMatch(chrome, /row\.remove\(|\.listing-more-row'\)\.remove|hidden = true/);
+  assert.doesNotMatch(chrome, /requestFit|fitPrice/);
+});

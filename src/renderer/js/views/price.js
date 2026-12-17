@@ -216,6 +216,12 @@ function listingHtml(listing, openSet, game = 'poe1') {
     </article>`;
 }
 
+function listingRowsHtml(listings, openSet, game = 'poe1') {
+  return (Array.isArray(listings) ? listings : [])
+    .map((listing) => listingHtml(listing, openSet, game))
+    .join('');
+}
+
 function baseImplicitRowHtml(result, ctx = {}) {
   if (!result?.baseImplicit) return '';
   const base = result.baseImplicitBase || result.item?.baseType || 'the base type';
@@ -1435,16 +1441,14 @@ export function render(ctx) {
     return layout(summary, `${searchError}${filters}`);
   }
 
-  const listings = result.listings
-    .map((listing) => listingHtml(listing, ctx.openListings, result.item?.game || 'poe1'))
-    .join('');
+  const listings = listingRowsHtml(result.listings, ctx.openListings, result.item?.game || 'poe1');
   // The parsed preview has the item + filters before the trade fetch returns.
   // Show a loading row for prices instead of a misleading "no listings" card.
   const awaitingPrices =
     ctx.fetchingPrices === true && result.listings.length === 0 && !result.previewOnly;
   const reserveListings = result.previewOnly !== true;
   // Normal item results always keep room for 10 collapsed listings plus the
-  // Load 10 more row, so the popup opens at its final height before prices
+  // Load more row, so the popup opens at its final height before prices
   // arrive and does not shrink for short result sets. Manual preview-only cards
   // stay auto-height.
   const listingInner = awaitingPrices
@@ -1454,7 +1458,7 @@ export function render(ctx) {
       : listings || '<div class="empty"><span class="small">No priced listings came back.</span></div>';
   const listingBody = reserveListings ? `<div class="listing-list">${listingInner}</div>` : listingInner;
   const moreRow = result.canLoadMore
-    ? `<div class="listing-more-row"><button class="btn listing-more" data-action="load-more">Load ${result.nextListingCount || 10} more</button></div>`
+    ? `<div class="listing-more-row"><button class="btn listing-more" data-action="load-more">Load more</button></div>`
     : reserveListings
       ? '<div class="listing-more-row listing-more-reserve" aria-hidden="true"></div>'
       : '';
@@ -1467,22 +1471,219 @@ export function render(ctx) {
     <section class="card${reserveListings ? ' listings-card' : ''}">
       <div class="card-head">
         <span class="eyebrow">Listings</span>
-        <span class="chip" title="${
-          result.listingOrder === 'chaos-value'
-            ? 'Ordered by live chaos conversion of each listing'
-            : 'Official trade-site order'
-        }">${
+        <span class="chip" title="${listingOrderTitle(result.listingOrder)}">${
           result.previewOnly
             ? 'not searched'
             : awaitingPrices
               ? 'loading…'
-              : `${result.listings.length} shown`
-        }${result.listingOrder === 'chaos-value' ? ' · chaos value' : ''}</span>
+              : listingsChipText(result.listings.length, result.listingOrder)
+        }</span>
       </div>
       ${listingBody}
       ${moreRow}
     </section>`
   );
+}
+
+function listingOrderTitle(listingOrder) {
+  return listingOrder === 'chaos-value'
+    ? 'Ordered by live chaos conversion of each listing'
+    : 'Official trade-site order';
+}
+
+/** The "N shown" chip label; loaded rows use the same text on append. */
+export function listingsChipText(shown, listingOrder) {
+  return `${shown} shown${listingOrder === 'chaos-value' ? ' · chaos value' : ''}`;
+}
+
+/**
+ * Merge a Load more response into the result currently on screen.
+ *
+ * Existing rows are kept in their original order and identity; only listing ids
+ * that are not already shown are appended, in the order the server returned
+ * them. That keeps in-place appends honest even when the fresh page reorders or
+ * drops a previously shown listing (chaos-value ordering, sold items).
+ */
+export function appendLoadedListings(current, incoming) {
+  const currentListings = Array.isArray(current?.listings) ? current.listings : [];
+  const seen = new Set(currentListings.map((listing) => listing.id));
+  const added = [];
+  for (const listing of Array.isArray(incoming?.listings) ? incoming.listings : []) {
+    if (!listing || seen.has(listing.id)) continue;
+    seen.add(listing.id);
+    added.push(listing);
+  }
+  const merged = {
+    ...current,
+    listings: [...currentListings, ...added],
+    listingLimit: Number.isFinite(incoming?.listingLimit)
+      ? incoming.listingLimit
+      : current?.listingLimit,
+    canLoadMore: incoming?.canLoadMore === true,
+    nextListingCount: Number.isFinite(incoming?.nextListingCount)
+      ? incoming.nextListingCount
+      : current?.nextListingCount,
+    total: Number.isFinite(incoming?.total) ? incoming.total : current?.total
+  };
+  return { added, merged };
+}
+
+/**
+ * Append the next listing rows below the existing ones in place.
+ *
+ * Existing DOM nodes and expanded rows are untouched: only new markup is
+ * inserted and the existing row bindings are reused for it. The Load more
+ * button lives below the fixed 10-row viewport, so the inner list is scrolled
+ * to the first newly appended row (rows 11-20 on the first page) - otherwise
+ * the click would appear to do nothing. The window, the outer popup scroller
+ * and the fixed card height are never touched. Returns how many rows were added.
+ */
+export function appendListingRows(panel, listings, ctx) {
+  const list = panel?.querySelector('.listings-card .listing-list');
+  if (!list || !Array.isArray(listings) || !listings.length) return 0;
+  // A previous "no listings" state is replaced by real rows; it must not sit
+  // above the newly appended ones.
+  for (const child of [...list.children]) {
+    if (child.classList.contains('empty') || child.classList.contains('loading-row')) child.remove();
+  }
+  const game = ctx?.trade?.item?.game === 'poe2' ? 'poe2' : 'poe1';
+  const html = listingRowsHtml(listings, ctx?.openListings, game);
+  if (!html) return 0;
+  const before = list.querySelectorAll('.listing').length;
+  const firstExisting = list.querySelector('.listing');
+  list.insertAdjacentHTML('beforeend', html);
+  const rows = [...list.querySelectorAll('.listing')].slice(before);
+  bindListingRows(rows, ctx);
+  if (rows.length) {
+    // offsetTop difference = where the new page starts in the list content.
+    // With 10 collapsed rows per page this scrolls rows 11-20 (then 21-30)
+    // exactly into the 396px viewport.
+    const anchorTop = firstExisting ? firstExisting.offsetTop : 0;
+    list.scrollTop = Math.max(0, rows[0].offsetTop - anchorTop);
+  }
+  return rows.length;
+}
+
+/**
+ * Update only the two pieces of listings chrome that follow a Load more:
+ * the "N shown" chip and the reserved button row. When no more pages remain
+ * the button is removed from the DOM but the 38px row stays reserved, so the
+ * popup keeps its height.
+ */
+export function updateListingsChrome(panel, { shown, listingOrder, canLoadMore } = {}) {
+  const card = panel?.querySelector('.listings-card');
+  if (!card) return;
+  const chip = card.querySelector('.card-head .chip');
+  if (chip) {
+    chip.textContent = listingsChipText(shown, listingOrder);
+    chip.title = listingOrderTitle(listingOrder);
+  }
+  const row = card.querySelector('.listing-more-row');
+  if (!row) return;
+  const button = row.querySelector('[data-action="load-more"]');
+  if (canLoadMore) {
+    row.classList.remove('listing-more-reserve');
+    row.removeAttribute('aria-hidden');
+    if (button) {
+      button.disabled = false;
+      button.removeAttribute('aria-busy');
+    }
+    return;
+  }
+  row.replaceChildren();
+  row.classList.add('listing-more-reserve');
+  row.setAttribute('aria-hidden', 'true');
+}
+
+/**
+ * Bind the listing row controls. `bind` calls this for the whole panel; a
+ * Load more append calls it with just the newly inserted rows so existing rows
+ * never receive duplicate click handlers.
+ */
+export function bindListingRows(scope, ctx) {
+  if (!scope) return;
+  const hosts = Array.isArray(scope) ? scope : [scope];
+  for (const host of hosts) {
+    if (!host || typeof host.querySelectorAll !== 'function') continue;
+
+    host.querySelectorAll('[data-listing-open-trade]').forEach((button) => {
+      button.addEventListener('click', async (event) => {
+        event.stopPropagation();
+        const listing = (ctx.trade?.listings || []).find((entry) => entry.id === button.dataset.listingOpenTrade);
+        if (!listing || button.disabled) return;
+        const label = button.querySelector('span');
+        const previous = label ? label.textContent : '';
+        button.disabled = true;
+        if (label) label.textContent = 'Opening…';
+        try {
+          const result = await window.nyxih.openInTrade({
+            kind: 'listing',
+            listing: {
+              baseType: listing.baseType,
+              typeLine: listing.typeLine,
+              name: listing.name,
+              itemClass: listing.itemClass,
+              rarity: listing.rarity,
+              mods: listing.mods
+            },
+            league: ctx.league || ctx.trade?.league || ctx.state?.settings?.trade?.league || undefined,
+            label: [listing.name, listing.baseType || listing.typeLine].filter(Boolean).join(' ')
+          });
+          if (!result?.ok) {
+            ctx.toast?.(result?.message || 'Could not open in Trade Search.', 'error');
+          }
+        } catch {
+          ctx.toast?.('Could not open in Trade Search.', 'error');
+        } finally {
+          setTimeout(() => {
+            button.disabled = false;
+            if (label) label.textContent = previous;
+          }, 1200);
+        }
+      });
+    });
+
+    host.querySelectorAll('[data-listing-trade]').forEach((button) => {
+      button.addEventListener('click', async (event) => {
+        event.stopPropagation();
+        const listing = (ctx.trade?.listings || []).find((entry) => entry.id === button.dataset.listingTrade);
+        if (!listing || button.disabled) return;
+        const label = button.querySelector('span');
+        const previous = label ? label.textContent : '';
+        button.disabled = true;
+        if (label) label.textContent = 'Opening…';
+        try {
+          const result = await window.nyxih.listingUrl({
+            listing: {
+              baseType: listing.baseType,
+              typeLine: listing.typeLine,
+              name: listing.name,
+              itemClass: listing.itemClass,
+              rarity: listing.rarity,
+              mods: listing.mods
+            },
+            league: ctx.league || ctx.trade?.league || ctx.state?.settings?.trade?.league || undefined
+          });
+          if (result?.ok && result.url) {
+            await window.nyxih.openExternal(result.url);
+          } else if (label) {
+            label.textContent = result?.message || 'No trade result';
+          }
+        } catch {
+          if (label) label.textContent = 'Could not open';
+        } finally {
+          setTimeout(() => {
+            button.disabled = false;
+            if (label) label.textContent = previous;
+          }, 1800);
+        }
+      });
+    });
+
+    host.querySelectorAll('[data-listing-toggle]').forEach((button) => {
+      button.addEventListener('click', () => ctx.toggleListing(button.dataset.listingToggle));
+    });
+  }
 }
 
 export function bind(panel, ctx) {
@@ -1765,81 +1966,5 @@ export function bind(panel, ctx) {
     });
   });
 
-  panel.querySelectorAll('[data-listing-open-trade]').forEach((button) => {
-    button.addEventListener('click', async (event) => {
-      event.stopPropagation();
-      const listing = (ctx.trade?.listings || []).find((entry) => entry.id === button.dataset.listingOpenTrade);
-      if (!listing || button.disabled) return;
-      const label = button.querySelector('span');
-      const previous = label ? label.textContent : '';
-      button.disabled = true;
-      if (label) label.textContent = 'Opening…';
-      try {
-        const result = await window.nyxih.openInTrade({
-          kind: 'listing',
-          listing: {
-            baseType: listing.baseType,
-            typeLine: listing.typeLine,
-            name: listing.name,
-            itemClass: listing.itemClass,
-            rarity: listing.rarity,
-            mods: listing.mods
-          },
-          league: ctx.league || ctx.trade?.league || ctx.state?.settings?.trade?.league || undefined,
-          label: [listing.name, listing.baseType || listing.typeLine].filter(Boolean).join(' ')
-        });
-        if (!result?.ok) {
-          ctx.toast?.(result?.message || 'Could not open in Trade Search.', 'error');
-        }
-      } catch {
-        ctx.toast?.('Could not open in Trade Search.', 'error');
-      } finally {
-        setTimeout(() => {
-          button.disabled = false;
-          if (label) label.textContent = previous;
-        }, 1200);
-      }
-    });
-  });
-
-  panel.querySelectorAll('[data-listing-trade]').forEach((button) => {
-    button.addEventListener('click', async (event) => {
-      event.stopPropagation();
-      const listing = (ctx.trade?.listings || []).find((entry) => entry.id === button.dataset.listingTrade);
-      if (!listing || button.disabled) return;
-      const label = button.querySelector('span');
-      const previous = label ? label.textContent : '';
-      button.disabled = true;
-      if (label) label.textContent = 'Opening…';
-      try {
-        const result = await window.nyxih.listingUrl({
-          listing: {
-            baseType: listing.baseType,
-            typeLine: listing.typeLine,
-            name: listing.name,
-            itemClass: listing.itemClass,
-            rarity: listing.rarity,
-            mods: listing.mods
-          },
-          league: ctx.league || ctx.trade?.league || ctx.state?.settings?.trade?.league || undefined
-        });
-        if (result?.ok && result.url) {
-          await window.nyxih.openExternal(result.url);
-        } else if (label) {
-          label.textContent = result?.message || 'No trade result';
-        }
-      } catch {
-        if (label) label.textContent = 'Could not open';
-      } finally {
-        setTimeout(() => {
-          button.disabled = false;
-          if (label) label.textContent = previous;
-        }, 1800);
-      }
-    });
-  });
-
-  panel.querySelectorAll('[data-listing-toggle]').forEach((button) => {
-    button.addEventListener('click', () => ctx.toggleListing(button.dataset.listingToggle));
-  });
+  bindListingRows(panel, ctx);
 }

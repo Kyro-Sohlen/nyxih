@@ -381,3 +381,32 @@ the user's dagger text: item-only `preview-sent` at 18:32:44.215, renderer
 received it (`match: true`), `ready-sent` at 44.377, **`readyAfterBeginMs: 286`,
 `readyByTimer: false`**, window shown at 44.434. That is the item/stats preview
 opening before the trade fetch finishes; prices then fill in.
+
+## Fixed listings area and in-place Load more (0.110.9–0.110.10)
+
+0.110.9 stops the listings area from scaling with the result count:
+`.listings-card .listing-list` is a fixed 396 px viewport (10 rows × 36 px +
+9 × 4 px gaps), the item-icon slot and buyable-count row are reserved during
+preview, and the Load more row always keeps 38 px. Preview and final fit heights
+matched in the renderer harness (2 listings 952/952, 0 listings 952/952, 10
+listings 998/998, 20 listings 998/998 with the list scrolling inside).
+
+0.110.10 removes the full redraw from Load more. The old path called
+`runCheck()`: it set `ctx.busy`, rebuilt the whole popup (`draw()`) before and
+after the request, reset the inner list scroll and ran the fit/ready path — the
+visible “whole window reloads once” flicker. Now `loadMore()` fetches the next
+page directly (`priceCheck` with `listingLimit + 10`), keeps the existing DOM
+nodes and `ctx.trade` until the response, appends only unseen listing ids with
+`insertAdjacentHTML`, binds handlers only on the new rows, scrolls the inner
+list to the new rows (rows 11–20, then 21–30), and updates only the “N shown”
+chip and Load more row. `.listings-card .listing` also gets `flex: none` so an
+expanded row keeps its full GGG description inside the fixed list instead of
+being flex-shrunk to 36 px.
+No `draw`, no `busy`, no spinner, no `fitPrice`, no success toast. Rapid double
+clicks and stale responses are ignored via an in-flight token tied to
+`ctx.trade` and `checkGeneration`.
+
+Regression coverage: `test/price-latency.test.mjs` pins the append-only path
+(no `runCheck`/`draw`/fit/busy/toast, centered **Load more**, reserved row,
+stale-response guards); `test/price-ggg-and-updates.test.mjs` covers the
+append/chrome helpers and markup.

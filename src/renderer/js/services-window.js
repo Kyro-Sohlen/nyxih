@@ -939,6 +939,43 @@ function reviewStateFor(request) {
 
 /* ---------- fill defaults / post draft ---------- */
 
+const DEFAULT_LISTING_DESCRIPTION = 'Message the seller for details.';
+
+function resolvedTarget(draft = state.postDraft) {
+  const value = draft.target === CUSTOM_TARGET ? draft.customTarget : draft.target;
+  return String(value || '').trim();
+}
+
+function postListingTitle(draft = state.postDraft) {
+  if (draft.category === 'carries') {
+    // Trial/Boss cards take their title from the selected dropdown target.
+    if (['boss', 'trial'].includes(draft.subtype)) return resolvedTarget(draft) || 'Your listing title';
+    return String(draft.title || '').trim() || 'Your listing title';
+  }
+  if (draft.category === 'bulk') {
+    const title = String(draft.title || '').trim();
+    if (title) return title;
+    const unit = String(draft.unit || '').trim();
+    return unit || BULK_TYPES[draft.bulkType] || 'Bulk exchange';
+  }
+  return String(draft.title || '').trim() || 'Your listing title';
+}
+
+function postListingDescription(draft = state.postDraft) {
+  if (draft.category === 'crafting') {
+    return String(draft.description || '').trim() || 'Describe your service, what the buyer needs to bring, and how you will run it.';
+  }
+  if (draft.category === 'bulk') {
+    const description = String(draft.description || '').trim();
+    if (description) return description;
+    const notes = String(draft.preview || '').trim();
+    return notes ? notes.slice(0, 500) : DEFAULT_LISTING_DESCRIPTION;
+  }
+  // Carries: Extra info is the description; a friendly line is required by the
+  // backend when it is left blank.
+  return String(draft.extraInfo || '').trim() || DEFAULT_LISTING_DESCRIPTION;
+}
+
 function defaultPostDraft() {
   return {
     game: 'poe2',
@@ -951,7 +988,7 @@ function defaultPostDraft() {
     priceCurrency: 'chaos',
     target: '',
     customTarget: '',
-    lootRule: 'your_loot',
+    lootRule: 'carry_keeps',
     spots: '2',
     challengeCount: '',
     craft: '',
@@ -963,7 +1000,8 @@ function defaultPostDraft() {
     unit: '',
     minQuantity: '',
     preview: '',
-    bulkItemId: ''
+    bulkItemId: '',
+    extraInfo: ''
   };
 }
 
@@ -987,11 +1025,9 @@ function postDraftListing() {
   const draft = state.postDraft;
   const details = {};
   if (draft.category === 'carries') {
-    details.target = draft.target === CUSTOM_TARGET
-      ? String(draft.customTarget || '').trim()
-      : String(draft.target || '').trim();
+    details.target = resolvedTarget(draft);
     details.lootRule = ['boss', 'trial'].includes(draft.subtype)
-      ? draft.lootRule || 'your_loot'
+      ? draft.lootRule || 'carry_keeps'
       : 'not_applicable';
     if (draft.spots !== '' && Number.isFinite(Number(draft.spots))) details.spots = Number(draft.spots);
     if (draft.subtype === 'challenges' && draft.challengeCount !== '') details.challengeCount = Number(draft.challengeCount);
@@ -1017,8 +1053,8 @@ function postDraftListing() {
     league: draft.league,
     category: draft.category,
     subtype: draft.subtype,
-    title: String(draft.title || '').trim() || 'Your listing title',
-    description: String(draft.description || '').trim() || 'Describe your service, what the buyer needs to bring, and how you will run it.',
+    title: postListingTitle(draft),
+    description: postListingDescription(draft),
     priceAmount: Number(draft.priceAmount) || 0,
     priceCurrency: draft.priceCurrency || 'chaos',
     details,
@@ -1038,8 +1074,8 @@ function postPayload() {
     league: draft.league,
     category: draft.category,
     subtype: draft.subtype,
-    title: String(draft.title || '').trim(),
-    description: String(draft.description || '').trim(),
+    title: postListingTitle(draft),
+    description: postListingDescription(draft),
     priceAmount: Number(draft.priceAmount) || 0,
     priceCurrency: draft.priceCurrency || 'chaos',
     details: preview.details
@@ -1050,19 +1086,14 @@ function validatePostDraft() {
   const draft = state.postDraft;
   const title = String(draft.title || '').trim();
   const description = String(draft.description || '').trim();
-  if (!title) return 'Give the listing a title.';
-  if (title.length > 80) return 'Title must be 80 characters or fewer.';
-  if (!description) return 'Add a short description so buyers know what to expect.';
-  if (description.length > 500) return 'Description must be 500 characters or fewer.';
+  const extraInfo = String(draft.extraInfo || '').trim();
   if (draft.priceAmount !== '' && (!Number.isFinite(Number(draft.priceAmount)) || Number(draft.priceAmount) < 0)) {
     return 'Price must be zero or a positive number.';
   }
   if (draft.priceCurrency === 'free' && Number(draft.priceAmount) > 0) return 'A free listing must have a zero price.';
   if (!leagueEntries(draft.game).some((entry) => entry.id === draft.league)) return 'Choose a game and league for this listing.';
   if (draft.category === 'carries') {
-    const target = draft.target === CUSTOM_TARGET
-      ? String(draft.customTarget || '').trim()
-      : String(draft.target || '').trim();
+    const target = resolvedTarget(draft);
     if (!target) {
       if (draft.subtype === 'boss') return 'Choose a boss from the list, or pick “Other boss” and type its name.';
       if (draft.subtype === 'trial') return 'Choose the trial and points from the list, or pick “Other trial” and type it.';
@@ -1072,6 +1103,13 @@ function validatePostDraft() {
     if (['boss', 'trial'].includes(draft.subtype) && !['your_loot', 'carry_keeps', 'split'].includes(draft.lootRule)) {
       return 'Choose a loot rule for this carry.';
     }
+    // Trial/Boss cards use the selected target as the title; the other carry
+    // types keep a separate Title field.
+    if (!['boss', 'trial'].includes(draft.subtype)) {
+      if (!title) return 'Give the listing a title.';
+      if (title.length > 80) return 'Title must be 80 characters or fewer.';
+    }
+    if (extraInfo.length > 500) return 'Extra info must be 500 characters or fewer.';
     if (draft.spots === '' || !Number.isInteger(Number(draft.spots)) || Number(draft.spots) < 1 || Number(draft.spots) > 6) {
       return 'Choose between 1 and 6 open spots.';
     }
@@ -1081,9 +1119,17 @@ function validatePostDraft() {
       }
     }
   } else if (draft.category === 'crafting') {
+    if (!title) return 'Give the listing a title.';
+    if (title.length > 80) return 'Title must be 80 characters or fewer.';
+    if (!description) return 'Add a short description so buyers know what to expect.';
+    if (description.length > 500) return 'Description must be 500 characters or fewer.';
     if (!String(draft.craft || '').trim()) return 'Describe the craft you are offering.';
     if (String(draft.craft || '').trim().length > 80) return 'Craft must be 80 characters or fewer.';
   } else if (draft.category === 'bulk') {
+    // Bulk Title/Description are optional; the Bulk item (and Listing notes)
+    // provide the card title/description fallbacks.
+    if (title.length > 80) return 'Title must be 80 characters or fewer.';
+    if (description.length > 500) return 'Description must be 500 characters or fewer.';
     if (!Number.isFinite(Number(draft.quantity)) || Number(draft.quantity) <= 0) return 'Bulk quantity must be greater than zero.';
     if (!String(draft.unit || '').trim()) return 'Add the bulk unit (for example, Exalted Orbs).';
     if (String(draft.unit || '').trim().length > 24) return 'Bulk unit must be 24 characters or fewer.';
@@ -1125,7 +1171,12 @@ function detailChips(listing) {
   const game = listing.game || defaultGame();
   const chips = [];
   if (listing.category === 'carries') {
-    if (details.target) chips.push({ key: 'Target', value: details.target });
+    // Trial/Boss cards use the selected target as their title; don't repeat it
+    // as a chip. Older listings with a custom title keep the target chip.
+    const targetIsTitle =
+      ['boss', 'trial'].includes(listing.subtype) &&
+      String(listing.title || '').trim() === String(details.target || '').trim();
+    if (details.target && !targetIsTitle) chips.push({ key: 'Target', value: details.target });
     if (details.lootRule && details.lootRule !== 'not_applicable') {
       chips.push({ key: 'Loot', value: LOOT_RULES[details.lootRule] || details.lootRule });
     }
@@ -1280,7 +1331,7 @@ function renderTopbar() {
     </div>
     <nav class="services-tabs" aria-label="Services sections">
       ${tab('board', 'Board')}
-      ${tab('post', 'Post a service')}
+      ${tab('post', 'Post new')}
       ${tab('requests', 'Requests', incomingCount ? `<span class="services-tab-badge">${incomingCount}</span>` : '')}
       ${tab('my', 'My listings')}
     </nav>
@@ -1409,7 +1460,7 @@ function renderSidebar() {
         </div>
         <div class="services-log-row">
           <span class="services-log-dot ${state.online ? 'is-on' : ''}"></span>
-          <span>${!state.statusLoaded ? 'Checking Services…' : state.online ? `Services online${serviceHost() ? ` · ${esc(serviceHost())}` : ''}` : 'Services offline'}</span>
+          <span>${!state.statusLoaded ? 'Checking Services…' : state.online ? 'Services online' : 'Services offline'}</span>
           ${state.statusLoaded && !state.online ? `<button class="svc-link-btn" type="button" data-action="retry">Retry</button>` : ''}
         </div>
         ${lastError ? `<p class="services-side-note">Last error: ${esc(String(lastError))}</p>` : ''}
@@ -1457,7 +1508,7 @@ function renderBoard() {
       <span>${esc(state.boardError)}</span>
       <div class="services-empty-actions">
         <button class="svc-btn svc-btn-primary svc-btn-sm" type="button" data-action="retry">${icon('i-refresh')} Retry</button>
-        <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="tab" data-tab="post">${icon('i-plus')} Post a service</button>
+        <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="tab" data-tab="post">${icon('i-plus')} Post new</button>
       </div>
     </div>`;
   } else if (!state.listings.length) {
@@ -1466,7 +1517,7 @@ function renderBoard() {
       <strong>No open listings yet</strong>
       <span>Nobody is advertising a service right now. Post a carry, crafting service or bulk exchange, or check back soon.</span>
       <div class="services-empty-actions">
-        <button class="svc-btn svc-btn-primary svc-btn-sm" type="button" data-action="tab" data-tab="post">${icon('i-plus')} Post a service</button>
+        <button class="svc-btn svc-btn-primary svc-btn-sm" type="button" data-action="tab" data-tab="post">${icon('i-plus')} Post new</button>
       </div>
     </div>`;
   } else if (!count) {
@@ -1476,7 +1527,7 @@ function renderBoard() {
       <span>Try another category, turn off “Available now only”, or check a different game. You can also post your own service.</span>
       <div class="services-empty-actions">
         <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="clear-board-filters">Clear filters</button>
-        <button class="svc-btn svc-btn-primary svc-btn-sm" type="button" data-action="tab" data-tab="post">${icon('i-plus')} Post a service</button>
+        <button class="svc-btn svc-btn-primary svc-btn-sm" type="button" data-action="tab" data-tab="post">${icon('i-plus')} Post new</button>
       </div>
     </div>`;
   } else {
@@ -1489,7 +1540,7 @@ function renderBoard() {
     </div>
     <div class="services-page-actions">
       <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="refresh" ${state.refreshing ? 'disabled' : ''}>${icon('i-refresh')} ${state.refreshing ? 'Refreshing…' : 'Refresh'}</button>
-      <button class="svc-btn svc-btn-primary svc-btn-sm" type="button" data-action="tab" data-tab="post">${icon('i-plus')} Post a service</button>
+      <button class="svc-btn svc-btn-primary svc-btn-sm" type="button" data-action="tab" data-tab="post">${icon('i-plus')} Post new</button>
     </div>
   </div>
   <div class="services-toolbar">
@@ -1540,9 +1591,25 @@ function targetFieldMarkup(draft) {
   const bossMode = draft.subtype === 'boss';
   const trialMode = draft.subtype === 'trial';
   if (!bossMode && !trialMode) {
+    const label =
+      draft.subtype === 'challenges'
+        ? 'Challenge / target'
+        : draft.subtype === 'leveling'
+          ? 'Level range or content'
+          : draft.subtype === 'map'
+            ? 'Map / waystone target'
+            : 'Other details';
+    const placeholder =
+      draft.subtype === 'leveling'
+        ? 'Act 1–3 campaign (group play)'
+        : draft.subtype === 'map'
+          ? 'T15–T16 waystones'
+          : draft.subtype === 'challenges'
+            ? 'e.g. 38/40 challenges — details in notes'
+            : 'e.g. campaign rush, boss help or a custom run';
     return postField(
-      draft.subtype === 'challenges' ? 'Challenge / target' : draft.subtype === 'leveling' ? 'Level range or content' : 'Map / waystone target',
-      postInput('target', draft.subtype === 'leveling' ? 'Act 1–3 campaign (group play)' : draft.subtype === 'map' ? 'T15–T16 waystones' : 'e.g. 38/40 challenges — details in notes', draft.target, { extra: 'maxlength="80"' }),
+      label,
+      postInput('target', placeholder, draft.target, { extra: 'maxlength="80"' }),
       'required',
       true
     );
@@ -1714,9 +1781,87 @@ function renderPost() {
   const currencyOptions = currencyList(draft.game).map((entry) => [entry.code, entry.label]);
   const selectedCurrency = currencyEntry(draft.priceCurrency, draft.game);
   const currencyControl = `<div class="svc-currency-control">${postSelect('priceCurrency', currencyOptions, draft.priceCurrency)}${selectedCurrency?.icon ? `<img class="svc-coin svc-currency-preview" src="${esc(selectedCurrency.icon)}" alt="" draggable="false" />` : ''}</div>`;
+  const isCarry = draft.category === 'carries';
+  const targetFromDropdown = isCarry && ['boss', 'trial'].includes(subtype);
+  const priceFields = `<div class="svc-form-grid">
+        ${postField('Price', postInput('priceAmount', '0 = free', draft.priceAmount, { type: 'number', extra: 'min="0" step="0.01"' }), 'optional')}
+        ${postField('Currency', currencyControl)}
+      </div>`;
+
+  // Trial/Boss take their card title from the target dropdown, so the Listing
+  // block is gone for them. Leveling/Map/Challenges/Other keep Title; Crafting
+  // and Bulk keep their current Listing fields (Bulk both optional).
+  let listingCard = '';
+  if (!targetFromDropdown) {
+    const bulk = draft.category === 'bulk';
+    const crafting = draft.category === 'crafting';
+    const titlePlaceholder = bulk
+      ? 'Optional — defaults to the Bulk item'
+      : crafting
+        ? 'e.g. +2 skill amulet craft'
+        : subtype === 'map'
+          ? 'e.g. T15–T16 waystone runs'
+          : subtype === 'challenges'
+            ? 'e.g. 38/40 challenges'
+            : subtype === 'other'
+              ? 'e.g. Campaign rush'
+              : 'e.g. Act 1–3 campaign carry';
+    const titleField = postField(
+      'Title',
+      postInput('title', titlePlaceholder, draft.title, { extra: 'maxlength="80"' }),
+      bulk ? 'optional · defaults to Bulk item · max 80' : 'required · max 80',
+      true
+    );
+    const descriptionField = crafting
+      ? postField('Description', postTextarea('description', 'What do you run, what should the buyer bring, and how does the party/trade work?', draft.description, 'maxlength="500"'), 'required · max 500', true)
+      : bulk
+        ? postField('Description', postTextarea('description', 'Optional — falls back to Listing notes when blank', draft.description, 'maxlength="500"'), 'optional · max 500', true)
+        : '';
+    listingCard = `<section class="svc-form-card">
+        <h2 class="svc-form-title">${icon('i-star')} Listing</h2>
+        ${titleField}
+        ${descriptionField}
+      </section>`;
+  }
+
+  let detailsFields = '';
+  if (isCarry) {
+    detailsFields = `
+          ${targetFieldMarkup(draft)}
+          <div class="svc-form-grid">
+            ${['boss', 'trial'].includes(subtype) ? postField('Loot rule', postSelect('lootRule', [['carry_keeps', 'Carry keeps loot'], ['your_loot', 'Your loot'], ['split', 'Split loot']], draft.lootRule || 'carry_keeps')) : ''}
+            ${postField('Open spots', postInput('spots', '1–6', draft.spots, { type: 'number', extra: 'min="1" max="6"' }), 'required · auto on join/leave')}
+            ${subtype === 'challenges' ? postField('Challenge count', postInput('challengeCount', '1–99', draft.challengeCount, { type: 'number', extra: 'min="1" max="99"' }), 'optional') : ''}
+          </div>
+          ${postField('Extra info', postTextarea('extraInfo', 'Anything else buyers should know (optional)', draft.extraInfo || '', 'maxlength="500"'), 'optional · max 500', true)}
+          ${priceFields}`;
+  } else if (draft.category === 'crafting') {
+    detailsFields = `
+          ${postField('Craft', postInput('craft', 'e.g. Essence + prefix craft for +2 skill amulet', draft.craft, { extra: 'maxlength="80"' }), 'required', true)}
+          <div class="svc-form-grid">
+            ${postField('Collateral', postSelect('collateral', Object.entries(COLLATERAL), draft.collateral))}
+            ${postField('Materials', postSelect('materials', Object.entries(MATERIALS), draft.materials))}
+            ${postField('Item', postInput('item', 'e.g. Crimson Amulet (ilvl 82)', draft.item, { extra: 'maxlength="80"' }), 'optional', true)}
+          </div>
+          ${priceFields}`;
+  } else {
+    detailsFields = `
+          <div class="svc-form-grid three">
+            ${postField('Bulk type', postSelect('bulkType', bulkTypeOptions(draft.game), draft.bulkType))}
+            ${postField('Quantity', postInput('quantity', 'e.g. 1000', draft.quantity, { type: 'number', extra: 'min="1"' }), 'required')}
+            ${postField('Minimum per trade', postInput('minQuantity', 'e.g. 100', draft.minQuantity, { type: 'number', extra: 'min="1"' }), 'optional')}
+          </div>
+          <div class="svc-field svc-field-wide">
+            <span class="svc-field-label">Bulk item <em>required · icon picker · searchable</em></span>
+            ${renderBulkItemPicker(draft)}
+          </div>
+          ${postField('Listing notes', postTextarea('preview', 'Optional plain-text notes (no links, no full item dumps)', draft.preview, 'maxlength="1000"'), 'optional', true)}
+          ${priceFields}`;
+  }
+  const detailsTitle = isCarry ? 'Details' : `${group.label} details`;
   return `<div class="services-page-head">
     <div>
-      <span class="services-eyebrow">Post a service</span>
+      <span class="services-eyebrow">Post new</span>
       <p class="services-sub">Pick a service type, add the details a buyer needs, and publish. The preview shows exactly how your card will look on the board. ${state.linked ? '' : 'You can draft freely — publishing asks you to link an identity first.'}</p>
     </div>
   </div>
@@ -1731,57 +1876,20 @@ function renderPost() {
         </div>
         ${draft.category === 'carries' ? `<div class="svc-subtype-row">${Object.entries(group.subtypes).map(([key, label]) => `<button class="svc-subtype-pill ${subtype === key ? 'is-active' : ''}" type="button" data-action="post-subtype" data-subtype="${key}">${esc(label)}</button>`).join('')}</div>` : ''}
       </section>
-
+      ${listingCard}
       <section class="svc-form-card">
-        <h2 class="svc-form-title">${icon('i-star')} Listing</h2>
-        ${postField('Title', postInput('title', 'e.g. The Arbiter of Divinity — loot yours', draft.title, { extra: 'maxlength="80"' }), 'required · max 80', true)}
-        ${postField('Description', postTextarea('description', 'What do you run, what should the buyer bring, and how does the party/trade work?', draft.description, 'maxlength="500"'), 'required · max 500', true)}
+        <h2 class="svc-form-title">${icon(group.icon)} ${esc(detailsTitle)}</h2>
+        ${detailsFields}
       </section>
-
       <section class="svc-form-card">
-        <h2 class="svc-form-title">${icon(group.icon)} ${esc(group.label)} details</h2>
-        ${draft.category === 'carries' ? `
-          ${targetFieldMarkup(draft)}
-          <div class="svc-form-grid">
-            ${['boss', 'trial'].includes(draft.subtype) ? postField('Loot rule', postSelect('lootRule', [['your_loot', 'Your loot'], ['carry_keeps', 'Carry keeps loot'], ['split', 'Split loot']], draft.lootRule)) : ''}
-            ${postField('Open spots', postInput('spots', '1–6', draft.spots, { type: 'number', extra: 'min="1" max="6"' }), 'required · auto on join/leave')}
-            ${draft.subtype === 'challenges' ? postField('Challenge count', postInput('challengeCount', '1–99', draft.challengeCount, { type: 'number', extra: 'min="1" max="99"' }), 'optional') : ''}
-          </div>` : ''}
-        ${draft.category === 'crafting' ? `
-          ${postField('Craft', postInput('craft', 'e.g. Essence + prefix craft for +2 skill amulet', draft.craft, { extra: 'maxlength="80"' }), 'required', true)}
-          <div class="svc-form-grid">
-            ${postField('Collateral', postSelect('collateral', Object.entries(COLLATERAL), draft.collateral))}
-            ${postField('Materials', postSelect('materials', Object.entries(MATERIALS), draft.materials))}
-            ${postField('Item', postInput('item', 'e.g. Crimson Amulet (ilvl 82)', draft.item, { extra: 'maxlength="80"' }), 'optional', true)}
-          </div>` : ''}
-        ${draft.category === 'bulk' ? `
-          <div class="svc-form-grid three">
-            ${postField('Bulk type', postSelect('bulkType', bulkTypeOptions(draft.game), draft.bulkType))}
-            ${postField('Quantity', postInput('quantity', 'e.g. 1000', draft.quantity, { type: 'number', extra: 'min="1"' }), 'required')}
-            ${postField('Minimum per trade', postInput('minQuantity', 'e.g. 100', draft.minQuantity, { type: 'number', extra: 'min="1"' }), 'optional')}
-          </div>
-          <div class="svc-field svc-field-wide">
-            <span class="svc-field-label">Bulk item <em>required · icon picker · searchable</em></span>
-            ${renderBulkItemPicker(draft)}
-          </div>
-          ${postField('Listing notes', postTextarea('preview', 'Optional plain-text notes (no links, no full item dumps)', draft.preview, 'maxlength="1000"'), 'optional', true)}` : ''}
-      </section>
-
-      <section class="svc-form-card">
-        <h2 class="svc-form-title">${icon('i-bulk')} Game, price &amp; contact</h2>
+        <h2 class="svc-form-title">${icon('i-services')} Game &amp; league</h2>
         <div class="svc-form-grid">
           ${postField('Game', postSelect('game', gameOptions, draft.game))}
           ${postField('League', postSelect('league', leagueOptions, draft.league))}
         </div>
-        <div class="svc-form-grid">
-          ${postField('Price', postInput('priceAmount', '0 = free', draft.priceAmount, { type: 'number', extra: 'min="0" step="0.01"' }), 'optional')}
-          ${postField('Currency', currencyControl)}
-        </div>
         ${postContactMarkup()}
         <div class="svc-form-note ${draft.category === 'crafting' || draft.subtype === 'leveling' ? 'is-warn' : ''}">${icon('i-shield')}<div>${safety}</div></div>
-        ${state.postError ? `<div class="svc-form-error" role="alert">${esc(state.postError)}</div>` : ''}
         <div class="svc-form-actions">
-          <button class="svc-btn svc-btn-primary" type="button" data-action="publish-listing" ${state.publishing ? 'disabled' : ''}>${icon('i-plus')} ${state.publishing ? 'Publishing…' : 'Publish listing'}</button>
           <button class="svc-btn svc-btn-ghost" type="button" data-action="reset-post" ${state.publishing ? 'disabled' : ''}>Reset</button>
         </div>
       </section>
@@ -1789,6 +1897,8 @@ function renderPost() {
     <aside class="svc-preview-pane">
       <div class="svc-preview-label"><span>Live card preview</span></div>
       ${renderListingCard(preview, { preview: true })}
+      <button class="svc-btn svc-btn-publish" type="button" data-action="publish-listing" ${state.publishing ? 'disabled' : ''}>${icon('i-plus')} ${state.publishing ? 'Publishing…' : 'Publish listing'}</button>
+      ${state.postError ? `<div class="svc-form-error" role="alert">${esc(state.postError)}</div>` : ''}
       <div class="svc-form-note">${icon('i-info')}<div>This is how buyers will see the listing on the live board. Publishing posts it for 48 hours; you can pause, bump, edit spots or delete it from My listings.</div></div>
     </aside>
   </div>`;
@@ -2082,7 +2192,7 @@ function renderMyListings() {
     </div>
     <div class="services-page-actions">
       <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="refresh-my">${icon('i-refresh')} Refresh</button>
-      <button class="svc-btn svc-btn-primary svc-btn-sm" type="button" data-action="tab" data-tab="post">${icon('i-plus')} Post a service</button>
+      <button class="svc-btn svc-btn-primary svc-btn-sm" type="button" data-action="tab" data-tab="post">${icon('i-plus')} Post new</button>
     </div>
   </div>`;
   if (!state.statusLoaded) {
@@ -2109,7 +2219,7 @@ function renderMyListings() {
   } else if (state.myError) {
     listBody = compactEmpty('Could not load your listings', state.myError, `<button class="svc-btn svc-btn-primary svc-btn-sm" type="button" data-action="refresh-my">${icon('i-refresh')} Retry</button>`);
   } else if (!own.length) {
-    listBody = `<div class="services-empty">${icon('i-services')}<strong>No listings yet</strong><span>Post a carry, crafting service or bulk exchange to put it on the board.</span><div class="services-empty-actions"><button class="svc-btn svc-btn-primary svc-btn-sm" type="button" data-action="tab" data-tab="post">${icon('i-plus')} Post a service</button></div></div>`;
+    listBody = `<div class="services-empty">${icon('i-services')}<strong>No listings yet</strong><span>Post a carry, crafting service or bulk exchange to put it on the board.</span><div class="services-empty-actions"><button class="svc-btn svc-btn-primary svc-btn-sm" type="button" data-action="tab" data-tab="post">${icon('i-plus')} Post new</button></div></div>`;
   } else {
     listBody = own.map((listing) => {
       const group = CATEGORY_TREE[listing.category] || CATEGORY_TREE.carries;
@@ -3806,12 +3916,48 @@ async function saveSpots() {
 
 /* ---------- posting ---------- */
 
-function resetPostForm() {
-  state.postDraft = defaultPostDraft();
+function sidebarPostSelection() {
+  const category = CATEGORY_TREE[state.category] ? state.category : 'carries';
+  const subtypes = CATEGORY_TREE[category].subtypes;
+  const subtype = state.subtype && subtypes[state.subtype] ? state.subtype : Object.keys(subtypes)[0];
+  return { category, subtype };
+}
+
+function clearPostTransientState() {
   state.postError = '';
   state.bulkPickerOpen = false;
   state.bulkSearch = '';
   state.bulkCustom = false;
+}
+
+/**
+ * Clicking Post new opens the type selected on the left. Switching to a
+ * different category/subtype starts a fresh draft; opening the same type keeps
+ * whatever is already in the form.
+ */
+function syncPostDraftToSelection() {
+  const selection = sidebarPostSelection();
+  const draft = state.postDraft || defaultPostDraft();
+  if (draft.category === selection.category && draft.subtype === selection.subtype) return false;
+  state.postDraft = { ...defaultPostDraft(), category: selection.category, subtype: selection.subtype };
+  clearPostTransientState();
+  syncDraftDefaults();
+  return true;
+}
+
+function resetPostForm({ keepType = true } = {}) {
+  const previous = state.postDraft || {};
+  const keep = keepType && CATEGORY_TREE[previous.category];
+  const selection = keep
+    ? {
+        category: previous.category,
+        subtype: CATEGORY_TREE[previous.category].subtypes[previous.subtype]
+          ? previous.subtype
+          : Object.keys(CATEGORY_TREE[previous.category].subtypes)[0]
+      }
+    : sidebarPostSelection();
+  state.postDraft = { ...defaultPostDraft(), category: selection.category, subtype: selection.subtype };
+  clearPostTransientState();
   syncDraftDefaults();
 }
 
@@ -3855,6 +4001,7 @@ async function publishListing() {
 
 function setTab(tab, { fresh = true } = {}) {
   if (!['board', 'post', 'requests', 'my'].includes(tab)) return;
+  if (tab === 'post') syncPostDraftToSelection();
   state.tab = tab;
   state.modal = null;
   state.postError = '';
@@ -3922,6 +4069,9 @@ function applyPayload(payload) {
     state.tab = 'requests';
     state.modal = null;
   }
+  // Opening Post new from the companion menu / main process should also pick up
+  // the selected category/subtype (or fall back to Boss carry).
+  if (state.tab === 'post') syncPostDraftToSelection();
 }
 
 let listening = false;
@@ -4198,6 +4348,7 @@ async function handleClick(event) {
       state.postDraft.subtype = Object.keys(CATEGORY_TREE[category].subtypes)[0];
       state.postDraft.target = '';
       state.postDraft.customTarget = '';
+      if (category === 'carries') state.postDraft.lootRule = 'carry_keeps';
       state.bulkPickerOpen = false;
       state.bulkSearch = '';
       state.bulkCustom = false;
@@ -4214,6 +4365,9 @@ async function handleClick(event) {
       if (['boss', 'trial'].includes(subtype) || ['boss', 'trial'].includes(oldSubtype)) {
         state.postDraft.target = '';
         state.postDraft.customTarget = '';
+      }
+      if (['boss', 'trial'].includes(subtype) && !['your_loot', 'carry_keeps', 'split'].includes(state.postDraft.lootRule)) {
+        state.postDraft.lootRule = 'carry_keeps';
       }
       state.postError = '';
       render({ keepScroll: true });

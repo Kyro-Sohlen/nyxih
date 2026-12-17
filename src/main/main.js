@@ -9158,7 +9158,7 @@ let priceTrapOk = false;
         postFormState.bossGroups >= 2 &&
         postFormState.bossText.includes('Arbiter of Divinity') &&
         postFormState.bossText.includes('Xesht') &&
-        /title/i.test(titleRequired) &&
+          /Choose a boss/i.test(titleRequired) &&
         trialText.includes('Trial of the Sekhemas — all 8 points') &&
         trialText.includes('3rd & 4th points') &&
         trialText.includes('Trial of Chaos') &&

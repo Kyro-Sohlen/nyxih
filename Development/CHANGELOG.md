@@ -1,5 +1,128 @@
 # Changelog
 
+## 0.110.10 - 2026-12-17 — Post new form simplification + seamless Load more
+
+### What the user asked for
+
+- **Price Check Load more:** clicking it redrew the whole popup with a flicker.
+  The user wants nothing to happen except 10 more listings appearing; the
+  button should say just **Load more**, centered.
+- **Services Post new:** the `+` on Post buttons was nearly invisible; the
+  button should be called **Post new**; it should open the category/subtype
+  selected on the left instead of always Boss carry; Loot rule should default
+  to **Carry keeps loot**; Trial/Boss should drop the Listing block (the
+  dropdown target becomes the title, with an optional Extra info field);
+  Details should include the price; the wide Publish button should move under
+  the live preview card as a bigger matte-green button; Leveling/Map/
+  Challenges/Other should use Title + Details + Open spots + price; Bulk
+  keeps its details and adds price, with optional title/description; remove
+  the `services.nyxih.com` suffix from the sidebar.
+
+### Services — simpler Post new forms
+
+- **Post new everywhere:** topbar tab, page eyebrow, board/empty-state buttons,
+  My listings empty state and the companion Services menu card now say **Post
+  new**. Empty-state and button `+` icons use the button text colour: the old
+  `.services-empty .icon` rule was matching button icons too (brass + 28 px on
+  a brass button) and is now scoped to `.services-empty > .icon`; button icons
+  explicitly use `currentColor`.
+- **Post new picks up the left selection:** leaf rows map exactly (Trial carry,
+  Boss carry, Crafting service, Bulk exchange); parent rows use their first
+  subtype; All services → Boss carry. Switching to a different type starts a
+  clean draft; opening Post new for the same type keeps the draft. The main
+  open payload also aligns the draft when it opens straight onto Post new.
+- **Trial & Boss carry:** no Listing block (no Title/Description inputs).
+  **Details** (renamed from “Carries details”) holds the boss/trial dropdown
+  (its selected value is the card title), **Loot rule** (default **Carry keeps
+  loot**; options Carry keeps loot / Your loot / Split loot), Open spots,
+  optional **Extra info**, and Price + Currency. Blank Extra info falls back to
+  “Message the seller for details.” (required by the Services API). New
+  listings don’t repeat the target as a chip when the title equals the target;
+  older custom-title listings keep the Target chip.
+- **Leveling / Map / Challenges / Other:** Title (required) + Details (target
+  field, Open spots, Challenge count for Challenges, optional Extra info) +
+  Price + Currency; no Description, no Loot rule. Other gets an “Other details”
+  label instead of the map label. Blank Extra info uses the friendly line.
+- **Crafting service:** fields kept (Title, Description, Craft, Collateral,
+  Materials, Item) with Price + Currency moved into Crafting services details.
+- **Bulk exchange:** current Bulk exchange details stay (Bulk type, Quantity,
+  Min per trade, Bulk item picker, Listing notes) and Price + Currency move
+  inside. Title and Description are optional: blank title → Bulk item, blank
+  Description → Listing notes if written, otherwise the friendly line.
+- **Game & league:** a separate small card for every type (Game + League,
+  contact note, safety note, Reset). Price no longer lives there.
+- **Publish:** the big form-bottom Publish button is gone; a 46 px full-width
+  matte-green **Publish listing** button sits directly under the preview card
+  in the right pane, with the form error directly below it and the info note
+  after that. Reset remains at the bottom of the form.
+- **Sidebar:** the Services status row reads just **Services online** (the
+  `· services.nyxih.com` suffix is removed; the identity modal still shows the
+  Service Online line with the host).
+
+### Price Check — in-place Load more
+
+- **No full redraw:** `loadMore()` no longer calls `runCheck()`/`draw()`. It
+  requests the next page (limit +10, capped at 30) through the same
+  `priceCheck` IPC, merges only listing ids not already shown, appends the new
+  rows to the existing `.listing-list` with `insertAdjacentHTML`, binds only
+  the new rows’ handlers, and keeps the old rows, expanded rows and window
+  height. `ctx.busy`, `tradeStatus`, the Search button, header spinner and
+  `fitPrice` are untouched, and no “buyable now” toast fires.
+- **Only the button reacts:** while fetching, the Load more button is disabled
+  with `aria-busy`; label stays **Load more** (centered via
+  `justify-content:center`). After success the “N shown” chip and button row
+  update; when no pages remain the button is replaced by the empty reserved
+  38 px row (window height unchanged).
+- **New rows are visible:** after appending, the inner list scrolls to the new
+  rows so the 10 added listings appear without a window redraw.
+- **Guards:** rapid double clicks and stale responses are ignored via an
+  in-flight token tied to `ctx.trade` and `checkGeneration`; a filter edit, new
+  check, manual card or superseded request leaves the newer DOM alone. Errors
+  re-enable the button and show a toast without rebuilding the card.
+
+### Verification
+
+- `test/services-ui.test.mjs`: **37 pass** (new tests for Post new preselection,
+  Trial/Boss layout + title/description/loot default + Details price, Leveling/
+  Map/Challenges/Other, Bulk/Crafting fallbacks, labels/sidebar/plus-icon/publish
+  CSS). All Services test files: **101 pass**.
+- Renderer visual harness (`services.html` with live-shaped status/meta, 1680
+  wide): verified board-empty plus-icon contrast, Trial preselection from the
+  sidebar, Boss/Leveling/Bulk/Crafting layouts and the matte-green Publish
+  button; screenshots reviewed.
+- Price Check targeted tests: **23 pass**; DOM harness **156 checks, 0 failed,
+  0 console/renderer errors**: window bounds unchanged 520×1200, outer popup
+  scrollTop unchanged, button label centered (delta 0.0 px), only button
+  disabled/aria-busy while fetching, expanded row preserved across 10→20→30,
+  list scrolls to rows 11–20 (0→400) and 21–30, chip/button row update, no
+  toast/fit, error path re-enables + toast without redraw, rapid double click
+  sends one fetch, stale filter edit/new check responses ignored.
+- **Full suite: 517 pass / 0 fail**; release-notes checker and overlay input
+  audit (125) pass.
+- **Source smoke (21:24 CET):** `SMOKE_OK`, **85 captures**, 0 renderer errors,
+  `SMOKE_PRICE_OPEN` first **203 ms** / reopen **72 ms**; Services post flow
+  (`SMOKE_POST`/`SMOKE_POST_PUBLISH`) passed and the new Boss form screenshot
+  was reviewed; one transient preload `get-state` stderr line.
+- **Installed verification (21:36 CET):** built and installed
+  `dist\Nyxih-0.110.10-setup.exe` (145,458,209 bytes) over 0.110.9 (exit 0);
+  installed `Nyxih.exe` is 0.110.10 and packaged `services-window.js`,
+  `services.css`, `views/services.js`, `price-window.js`, `views/price.js` and
+  `views.css` match source. Installed smoke: `SMOKE_OK`, **stderr empty**, first
+  **242 ms** / reopen **61 ms**. User state restored; `Documents\Nyxih\Regex`
+  byte-identical (2 files); installed 0.110.10 relaunched.
+- **Release:** pending.
+
+### Files changed
+
+- Services: `src/renderer/js/services-window.js`, `src/renderer/js/views/services.js`,
+  `src/renderer/styles/services.css`, `test/services-ui.test.mjs`,
+  `src/main/main.js` (smoke validation assertion), docs/SERVICES-UI.md.
+- Price Check: `src/renderer/js/price-window.js`, `src/renderer/js/views/price.js`,
+  `src/renderer/styles/views.css`, `test/price-latency.test.mjs`,
+  `test/price-ggg-and-updates.test.mjs`.
+- Version/docs: `package.json`, `version.json`, README, FEATURES, this
+  changelog, release notes.
+
 ## 0.110.9 - 2026-12-17 — fixed default height for the listings area
 
 ### What the user asked for (confirmed before implementing)

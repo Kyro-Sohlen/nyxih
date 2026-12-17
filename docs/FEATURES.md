@@ -1,10 +1,28 @@
 # Nyxih — Features
 
-**Status:** current as of 0.110.9 (2026-12-17)
+**Status:** current as of 0.110.10 (2026-12-17)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 0.110.10 highlights (2026-12-17)
+
+- **Services Post new form simplified:** “Post a service” → **Post new**
+  everywhere; Post new opens the left-selected category/subtype (fresh draft on
+  type change, same type keeps the draft). Trial/Boss have no Listing block —
+  the dropdown target is the title, **Details** holds target, Loot rule
+  (default **Carry keeps loot**), open spots, optional **Extra info** and Price
+  + Currency. Leveling/Map/Challenges/Other have Title + Details (target, open
+  spots, Challenge count where relevant, optional Extra info) + Price, no
+  Description/Loot rule. Crafting keeps its fields; Bulk keeps its details and
+  adds Price + Currency, with optional Title/Description (Bulk item / Listing
+  notes / friendly-line fallbacks). Game & League are a separate card; Publish
+  is a large matte-green button under the live preview; Reset stays in the
+  form. Sidebar shows just “Services online”; empty-state plus icons match text.
+- **Seamless Price Check Load more:** appends the next 10 rows in place and
+  scrolls the inner list to the new rows; no full redraw, spinner, window
+  resize or lost expanded rows. Button label is **Load more** (centered).
 
 ## 0.110.9 highlights (2026-12-17)
 

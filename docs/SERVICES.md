@@ -7,7 +7,16 @@ support links; **0.108.3** (2026-12-16) applies the **SLIM** layout (34px
 topbar Discord + official Ko-fi symbol, About dark banner, one quiet Discord
 link in the Services menu, no Services Ko-fi/sidebar block, tray unchanged);
 **2026-12-17** removes region from the desktop Services experience and trims
-the “Your identity” card to its meta, Source, presence and status rows.
+the “Your identity” card to its meta, Source, presence and status rows;
+**0.110.10** (2026-12-17) renames the posting flow to **Post new**, maps the
+selected left category/subtype into the form, and simplifies the forms:
+Trial/Boss use the target dropdown as the title with Details (target, loot
+rule defaulting to Carry keeps loot, spots, optional Extra info, price),
+Leveling/Map/Challenges/Other use Title + Details + spots + price, Crafting
+keeps its fields, Bulk keeps its details plus price with optional
+title/description, Game & League sit in a separate card, and Publish moves
+under the live preview as a matte-green button. See
+[`SERVICES-UI.md`](SERVICES-UI.md).
 The backend (v0.1.2) runs at `https://services.nyxih.com` (fallback
 `nyxih-services.kyro-sohlen.workers.dev`). Its source, migrations and
 deployment runbook live in the private `Kyro-Sohlen/nyxih-services` repo; the

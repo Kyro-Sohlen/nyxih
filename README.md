@@ -66,6 +66,29 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 0.110.10
+
+- **Services Post new form simplified (0.110.10).** “Post a service” is now
+  **Post new** everywhere, and opening it uses the category/subtype selected on
+  the left (Trial carry, Bulk exchange, etc.; switching type starts a clean
+  draft). **Trial/Boss** drop the Listing block: the boss/trial dropdown value
+  is the card title, **Details** holds the target, **Loot rule** (default
+  **Carry keeps loot**), Open spots, optional **Extra info** and Price +
+  Currency; blank Extra info shows “Message the seller for details.” **Leveling /
+  Map / Challenges / Other** keep Title + Details (target, open spots, optional
+  Extra info) + Price, with no Description or Loot rule. **Crafting** keeps its
+  fields; **Bulk** keeps Bulk exchange details plus Price + Currency, with
+  optional Title/Description (blank title falls back to the Bulk item, blank
+  description to Listing notes or the friendly line). Game & League are a
+  separate card; **Publish listing** is now a large matte-green button under
+  the live preview card. The sidebar’s online row is just “Services online”,
+  and the empty-state `+` icons now match their button text.
+- **Price Check Load more is seamless (0.110.10).** Clicking **Load more** now
+  appends the next 10 rows directly into the fixed listings area (scrolling to
+  show the new rows), keeps the window height and existing rows/expanded rows
+  untouched, and does not redraw the popup, show the header spinner or refit the
+  window. The label is just “Load more”, centered in the button.
+
 ## Status: 0.110.9
 
 - **Price listings keep their default height (0.110.9).** Normal item results

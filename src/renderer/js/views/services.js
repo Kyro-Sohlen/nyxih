@@ -38,7 +38,7 @@ export function render() {
       <span class="services-open-icon"><svg class="icon"><use href="#i-services" /></svg></span>
       <span class="services-open-copy">
         <strong>Open Services</strong>
-        <span>Browse available sellers, post a service and manage requests.</span>
+        <span>Browse available sellers, post new listings and manage requests.</span>
       </span>
       <span class="services-open-arrow">›</span>
     </button>
@@ -46,7 +46,7 @@ export function render() {
     <div class="services-menu-grid">
       <button class="services-menu-card" type="button" data-open-tab="post">
         <span class="services-menu-card-icon"><svg class="icon"><use href="#i-spark" /></svg></span>
-        <span class="services-menu-card-copy"><strong>Post a service</strong><span>Carries, crafting or bulk exchange.</span></span>
+        <span class="services-menu-card-copy"><strong>Post new</strong><span>Carries, crafting or bulk exchange.</span></span>
       </button>
       <button class="services-menu-card" type="button" data-open-tab="requests">
         <span class="services-menu-card-icon"><svg class="icon"><use href="#i-feed" /></svg></span>

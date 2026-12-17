@@ -503,6 +503,10 @@
   overscroll-behavior: contain;
 }
 .listings-card .listing {
+  /* Keep collapsed rows at 36px, but never flex-shrink an expanded row: the
+     fixed list scroller owns the extra height (detail stays visible and the
+     list scrolls instead of clipping the row at 36px). */
+  flex: none;
   min-height: 36px;
 }
 .listings-card .listing-head {
@@ -1875,7 +1879,11 @@
 }
 
 .listing-more {
+  /* .btn is inline-flex without centering; the reserved min-width is wider
+     than the "Load more" label, so center the label explicitly. */
   min-width: 120px;
+  justify-content: center;
+  text-align: center;
 }
 
 /* ---------- notes / regex library ---------- */
