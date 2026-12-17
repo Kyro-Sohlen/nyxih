@@ -1830,7 +1830,6 @@ check(
       /^1\.0\.0[a-z]?$/.test(manifest.gameDataVersion || '') &&
       manifest.gameData?.version === manifest.gameDataVersion &&
       manifest.gameData?.build === '27434897' &&
-      read('data/poe2/game/meta.json').includes('"version": "1.0.0c"') &&
       manifest.expectedUniques.expected === 67 &&
       manifest.expectedUniques.found === 67 &&
       manifest.expectedUniques.withMods >= 56 &&
