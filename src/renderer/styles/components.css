@@ -517,6 +517,84 @@ kbd {
   overflow: hidden;
 }
 
+/* Appearance is one disclosure so the Settings list stays compact until the
+   user wants themes; the colour customiser is a second disclosure inside it. */
+.appearance-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 0;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.appearance-summary::-webkit-details-marker,
+.appearance-summary::marker {
+  display: none;
+  content: '';
+}
+
+.appearance-summary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.appearance-summary:hover .eyebrow {
+  color: var(--highlight-bright);
+}
+
+.appearance-summary-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.appearance-summary-hint {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.appearance-summary-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.appearance-chevron {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  color: var(--muted);
+  transition: transform 120ms ease;
+}
+
+.appearance-chevron path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.appearance-disclosure[open] .appearance-chevron {
+  transform: rotate(180deg);
+}
+
+.appearance-body {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid var(--stroke);
+}
+
+.appearance-intro {
+  margin: 0 0 9px;
+}
+
 .theme-customizer {
   margin-top: 12px;
   border: 1px solid var(--stroke);

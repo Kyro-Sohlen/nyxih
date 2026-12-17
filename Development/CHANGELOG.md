@@ -1,5 +1,77 @@
 # Changelog
 
+## 0.110.2 - 2026-12-17 — fold the whole Appearance section away
+
+### Follow-up clarification from 0.110.1
+
+- **Request:** 0.110.1 only tucked the colour customiser away; the user meant
+  the **entire Appearance section** (theme menu + colour controls) should be
+  closed by default so Settings is not filled with themes unless wanted, and
+  clicking Appearance opens the themes. Inside it, the colour customiser stays
+  a second openable part.
+- **Outer Appearance disclosure:** the Appearance card is now a native
+  `<details id="appearance-disclosure">` whose summary shows the current theme
+  chip plus "15 premade matte themes · optional colour controls". It starts
+  collapsed; clicking opens the intro, the nested **Customise colours**
+  disclosure and the Light & paper / Dark & ink theme groups. The summary
+  chevron rotates and the row is keyboard accessible.
+- **Open-state handling:** `ctx.appearanceOpen` is reset to false whenever
+  Settings is opened (`app.js` `setView`), so leaving and returning starts
+  collapsed. The disclosure's `toggle` event updates the flag; theme-card
+  clicks call `ctx.render()` in place and therefore keep Appearance open while
+  switching themes. The nested customiser still behaves as before: collapsed
+  unless role overrides exist, opens on click, **Reset all** clears and closes
+  it. Clicking the Appearance summary again closes the whole section.
+- **UI/tests/smoke:** `appearanceHtml` wraps the section, CSS adds
+  summary/body/chevron styling, and Settings smoke now verifies Appearance is
+  closed on entry, opens via the summary, captures the closed row before
+  opening, keeps Appearance open across a theme pick, opens the customiser,
+  resets it, returns to blue, and closes Appearance again (new
+  `settings-appearance-closed` capture → `Documentation/media/theme-appearance-closed.png`).
+- **Carried from 0.110.1:** original brand divider on every theme, collapsible
+  colour controls, and native rounded window regions aligned to the Windows
+  border (fixing the double-corner look).
+
+### Files changed
+
+- `src/renderer/js/views/settings.js` (outer Appearance `<details>`, open state
+  in render, toggle tracking), `src/renderer/js/app.js` (reset Appearance on
+  entering Settings), `src/renderer/styles/components.css` (Appearance summary
+  and body), `src/main/main.js` (smoke open/keep-open/close checks and capture),
+  `src/renderer/js/overlay-bundles.js` (rebuilt).
+- `test/theme.test.mjs` (collapsed/open Appearance markup, open-state carry,
+  app reset and source checks), `scripts/overlay-input-audit.cjs`,
+  `docs/THEMES.md`, `README.md`, `docs/FEATURES.md`,
+  `Development/CHANGELOG.md`, `version.json`, `package.json`,
+  `package-lock.json`, `Documentation/media/theme-appearance-closed.png` (new),
+  refreshed `theme-themes.png`/`theme-settings.png`.
+
+### Verification and release
+
+- `node --test test/*.test.mjs`: **505 pass / 0 fail**; overlay input audit
+  **125 checks**; `validate:data`, `audit:poe2`, `compare:poe2-game`,
+  `audit:uniques` and the release-notes checker pass.
+- **Source smoke:** `SMOKE_OK`, **85 captures**, 0 renderer errors, 0 hotkey
+  failures. Appearance starts closed and opens on the summary click
+  (`appearanceUiOk`), theme pick keeps it open, customiser opens on its own
+  summary, Reset all closes it, back to blue, then Appearance closes again
+  (`themeUiClickOk`); all 15 themes, Compare, light Search/Services/Price
+  captures and prior checks remain green. The first source run hit the
+  pre-existing trade-search activity timing flake; the immediate rerun passed
+  with all flags true.
+- **Installed verification (2026-12-17 17:12 CET):** built
+  `dist\Nyxih-0.110.2-setup.exe` (145,449,956 bytes) and installed silently
+  over 0.110.1 (exit 0); installed `Nyxih.exe` FileVersion/ProductVersion =
+  0.110.2; packaged `app.js`, Settings view, `components.css`, `window.js`,
+  `window-shape.js`, `main.js` and rebuilt overlay bundles match source.
+  First installed smoke hit the pre-existing Rain of Blades autocomplete
+  timing flake; the immediate rerun passed: `SMOKE_OK`, **85 captures**, stderr
+  empty, 0 renderer errors, 0 hotkey failures, all theme/Appearance/customiser,
+  Search, Services, Price, community and prior flags true. User state restored
+  from the pre-install backup; `Documents\Nyxih\Regex` byte-identical (2 files);
+  installed 0.110.2 relaunched.
+- **Release:** pending.
+
 ## 0.110.1 - 2026-12-17 — divider on every theme + collapsible colour controls
 
 ### Follow-ups from the 0.110.0 theme feedback

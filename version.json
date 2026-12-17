@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.110.1",
+  "latestAppVersion": "0.110.2",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-17",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.110.1 — every theme keeps the original blue-green Nyxih brand divider, and the Appearance colour controls are now tuckable behind a collapsible Customise colours panel (collapsed unless you already have custom role colours).",
+  "notes": "Nyxih 0.110.2 — Appearance is now one collapsed row in Settings: click it to open the 15-theme menu and the optional matte colour controls. Picking a theme keeps it open; reopening Settings starts collapsed again.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.1-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.1-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.2-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.110.2-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

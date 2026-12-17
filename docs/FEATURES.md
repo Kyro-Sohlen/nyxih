@@ -1,10 +1,18 @@
 # Nyxih — Features
 
-**Status:** current as of 0.110.1 (2026-12-17)
+**Status:** current as of 0.110.2 (2026-12-17)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 0.110.2 highlights (2026-12-17)
+
+- **Appearance collapsed by default:** Settings → Appearance is now one closed
+  row showing the current theme ("15 premade matte themes · optional colour
+  controls"). Clicking it opens the full 15-theme menu; the **Customise
+  colours** part inside remains its own collapsible section. Selecting a theme
+  keeps Appearance open, and reopening Settings starts collapsed again.
 
 ## 0.110.1 highlights (2026-12-17)
 
@@ -863,7 +871,8 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   Warm Brass, Wraeclast, Amethyst, Ember, Forest, Copper, Wine). Four roles
   (Titles & headings, Body text, Buttons, Highlights) can be tuned from a
   16-colour mode-specific matte palette with an Intensity slider and reset
-  (behind a collapsible Customise colours panel since 0.110.1);
+  (inside the collapsible Customise colours panel since 0.110.1; the whole
+  Appearance section is collapsed by default since 0.110.2);
   switching themes clears role overrides. Every window, popup and the overlay
   follows the theme live. Legacy custom/light selections migrate; the old
   custom colour picker is removed. See [THEMES.md](THEMES.md).

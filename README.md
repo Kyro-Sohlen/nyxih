@@ -66,6 +66,17 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 0.110.2
+
+- **Appearance is one closed row until you open it (0.110.2).** Settings →
+  Appearance now collapses the whole theme menu and colour controls into a
+  single compact row that still shows the current theme. Click it to open the
+  15 themes and the optional **Customise colours** part inside. Picking a theme
+  keeps Appearance open; leaving and reopening Settings starts collapsed again.
+  Everything from 0.110.1 stays: the original divider on every theme, the
+  nested collapsible colour controls, and the clean native rounded window
+  corners.
+
 ## Status: 0.110.1
 
 - **Divider kept on every theme; colour controls tuck away (0.110.1).** All 15

@@ -183,6 +183,9 @@ function setView(name, { persist = true, force = false } = {}) {
   }
   ctx.view = name;
   ctx.campaignDeleteArm = false;
+  // Appearance starts collapsed each time Settings is opened; selecting a
+  // theme re-renders the view in place and keeps it open via ctx.appearanceOpen.
+  if (name === 'settings') ctx.appearanceOpen = false;
   renderChrome();
   renderActive();
   if (name === 'mini' || name === 'stopwatch') miniLastSignature = miniSignature(ctx.mini || {});

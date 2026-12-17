@@ -678,9 +678,12 @@ check(
         settingsView.includes('const ThemeKit = globalThis.NyxihThemes;') &&
         settingsView.includes('data-role-color=') &&
         settingsView.includes('data-role-intensity=') &&
+        settingsView.includes('<details class="appearance-disclosure"') &&
+        settingsView.includes('ctx.appearanceOpen') &&
         settingsView.includes('<details class="theme-customizer"') &&
         settingsView.includes('data-theme-customizer-summary') &&
         settingsView.includes('customizer.open = false') &&
+        read('src/renderer/js/app.js').includes("if (name === 'settings') ctx.appearanceOpen = false;") &&
         settingsView.includes("ctx.save({ ui: { theme: nextTheme, themeRoles: {} } })") &&
         !settingsView.includes('type="color"') &&
         !settingsView.includes('customColor') &&
@@ -723,6 +726,10 @@ check(
     read('src/main/main.js').includes('themeUiClickOk') &&
     read('src/main/main.js').includes('data-theme-customizer-summary') &&
     read('src/main/main.js').includes('customizerOpen === false') &&
+    read('src/main/main.js').includes('settings-appearance-closed') &&
+    read('src/main/main.js').includes('appearance-disclosure > summary') &&
+    read('src/main/main.js').includes('appearanceOpen === false') &&
+    read('src/main/main.js').includes('afterThemePick') &&
     read('src/main/main.js').includes('theme-ivory') === false &&
     read('src/main/main.js').includes('compare-ivory') === false &&
     read('src/main/main.js').includes('#e9e5df') === false,

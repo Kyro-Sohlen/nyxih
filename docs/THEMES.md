@@ -41,11 +41,19 @@ dark-chrome / paper-page look of the reference artwork.
 
 ## Appearance in Settings
 
-**Settings → Appearance** shows two groups — *Light & paper* and *Dark & ink* —
-as 15 swatch cards. Right below the intro, a collapsible **Customise colours**
-panel has one row for each role. It starts collapsed when no role overrides are
-stored, so the theme menu stays compact for people who just want a premade
-theme; it opens automatically when the saved settings contain role overrides.
+**Settings → Appearance** is a single collapsed row by default, showing the
+current theme chip and "15 premade matte themes · optional colour controls".
+Clicking it opens the full section: *Light & paper* and *Dark & ink* groups of
+15 swatch cards, plus the optional colour controls. It starts collapsed every
+time Settings is opened, stays open while you pick a theme (the in-place
+re-render keeps its open state), and can be closed again by clicking the
+summary. Leaving Settings resets it to collapsed.
+
+Inside the open Appearance section, the **Customise colours** panel is a second
+disclosure with one row for each role. It starts collapsed when no role
+overrides are stored, so the theme menu stays compact for people who just want
+a premade theme; it opens automatically when the saved settings contain role
+overrides.
 
 | Role | Controls |
 | --- | --- |
@@ -76,7 +84,9 @@ locally while a slider is dragged, and the saved state broadcasts to every
 window. Theme-card switches re-render the card grid and the palette rows for the
 new mode.
 
-![Appearance with the theme menu and the collapsed Customise colours row](Documentation/media/theme-themes.png)
+![Settings with Appearance collapsed by default](Documentation/media/theme-appearance-closed.png)
+
+![Appearance opened with the theme menu and the collapsed Customise colours row](Documentation/media/theme-themes.png)
 
 ![Appearance with the customiser open on Samaritan](Documentation/media/theme-settings.png)
 
@@ -174,9 +184,11 @@ to the active mode's palette, and that the Settings view still renders exactly
   fallback behaviour and coverage of every opaque rounded window.
 - Source smoke — all 15 themes applied in the Companion, tasks window and regex
   palette; Compare inheritance; role overrides; Settings theme-card click,
+  collapsed-by-default Appearance, opening it, theme pick keeping it open,
   collapsed-by-default customiser, open summary, title swatch, Reset all (which
-  collapses the panel) and back to blue; captures for every theme, the collapsed
-  theme menu and an expanded customised Samaritan shot.
+  collapses the customiser) and back to blue; captures for every theme, the
+  closed Appearance row, the opened theme menu and an expanded customised
+  Samaritan shot.
 - Existing search/price/settings checks continue to cover the themed surfaces.
 
 ## Notes on assets

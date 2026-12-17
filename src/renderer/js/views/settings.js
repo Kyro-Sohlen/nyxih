@@ -99,33 +99,46 @@ function themeRoleRowHtml(role, theme, overrides) {
     </div>`;
 }
 
-function appearanceHtml(themeId, overrides) {
+function appearanceHtml(themeId, overrides, open = false) {
   const theme = ThemeKit.THEMES.find((entry) => entry.id === themeId) || ThemeKit.THEMES[0];
   const overridesCount = Object.keys(overrides || {}).length;
   const summaryText = overridesCount
     ? `${overridesCount} custom role${overridesCount === 1 ? '' : 's'} · matte palette + intensity`
     : 'Matte palette + intensity for titles, text, buttons and highlights';
   return `
-    <div class="card-head"><span class="eyebrow">Appearance</span><span class="chip chip-brass" id="theme-current">${esc(theme.label)}</span></div>
-    <p class="muted small" style="margin:8px 0 0">15 premade matte themes. Pick one, then optionally tune titles, text, buttons and highlights with the matte palette and intensity.</p>
-    <details class="theme-customizer" id="theme-customizer"${overridesCount ? ' open' : ''}>
-      <summary class="theme-customizer-head">
-        <span class="theme-customizer-copy">
-          <strong>Customise colours</strong>
-          <span class="muted small" data-theme-customizer-summary>${esc(summaryText)}</span>
+    <details class="appearance-disclosure" id="appearance-disclosure"${open ? ' open' : ''}>
+      <summary class="appearance-summary">
+        <span class="appearance-summary-copy">
+          <span class="eyebrow">Appearance</span>
+          <span class="muted small appearance-summary-hint">15 premade matte themes · optional colour controls</span>
         </span>
-        <svg class="theme-customizer-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+        <span class="appearance-summary-meta">
+          <span class="chip chip-brass" id="theme-current">${esc(theme.label)}</span>
+          <svg class="appearance-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+        </span>
       </summary>
-      <div class="theme-customizer-body">
-        <div class="theme-customizer-actions">
-          <span class="muted small">Intensity blends toward the theme default; switching themes resets these colours.</span>
-          <button class="btn btn-ghost btn-small" id="theme-roles-reset" type="button" ${overridesCount ? '' : 'disabled'}>Reset all</button>
-        </div>
-        ${ThemeKit.ROLES.map((role) => themeRoleRowHtml(role, theme, overrides)).join('')}
+      <div class="appearance-body">
+        <p class="muted small appearance-intro">15 premade matte themes. Pick one, then optionally tune titles, text, buttons and highlights with the matte palette and intensity.</p>
+        <details class="theme-customizer" id="theme-customizer"${overridesCount ? ' open' : ''}>
+          <summary class="theme-customizer-head">
+            <span class="theme-customizer-copy">
+              <strong>Customise colours</strong>
+              <span class="muted small" data-theme-customizer-summary>${esc(summaryText)}</span>
+            </span>
+            <svg class="theme-customizer-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+          </summary>
+          <div class="theme-customizer-body">
+            <div class="theme-customizer-actions">
+              <span class="muted small">Intensity blends toward the theme default; switching themes resets these colours.</span>
+              <button class="btn btn-ghost btn-small" id="theme-roles-reset" type="button" ${overridesCount ? '' : 'disabled'}>Reset all</button>
+            </div>
+            ${ThemeKit.ROLES.map((role) => themeRoleRowHtml(role, theme, overrides)).join('')}
+          </div>
+        </details>
+        ${themeGroupHtml('Light & paper', ThemeKit.THEMES.filter((entry) => entry.mode === 'light'), theme.id)}
+        ${themeGroupHtml('Dark & ink', ThemeKit.THEMES.filter((entry) => entry.mode === 'dark'), theme.id)}
       </div>
-    </details>
-    ${themeGroupHtml('Light & paper', ThemeKit.THEMES.filter((entry) => entry.mode === 'light'), theme.id)}
-    ${themeGroupHtml('Dark & ink', ThemeKit.THEMES.filter((entry) => entry.mode === 'dark'), theme.id)}`;
+    </details>`;
 }
 
 export function render(ctx) {
@@ -135,6 +148,7 @@ export function render(ctx) {
   const autoProfile = settings.gameProfileAuto !== false;
   const theme = ThemeKit.normalizeThemeId(settings.ui?.theme);
   const themeRoles = ThemeKit.normalizeThemeRoles(settings.ui?.themeRoles, theme);
+  const appearanceOpen = Boolean(ctx.appearanceOpen);
   const watch = state.gameWatch || {};
   let detectText = 'No Path of Exile client detected.';
   if (watch.running) {
@@ -179,8 +193,8 @@ export function render(ctx) {
         </p>
       </section>
 
-      <section class="card" id="appearance-card">
-        ${appearanceHtml(theme, themeRoles)}
+      <section class="card appearance-card" id="appearance-card">
+        ${appearanceHtml(theme, themeRoles, appearanceOpen)}
       </section>
 
       <section class="card">
@@ -309,6 +323,12 @@ export function bind(panel, ctx) {
   // Theme cards + matte role customisation. The preload applies the resolved
   // variables on every state broadcast; the role controls keep a local draft
   // so the palette, slider and preview stay in step while saves are coalesced.
+  const appearanceDetails = panel.querySelector('#appearance-disclosure');
+  if (appearanceDetails) {
+    appearanceDetails.addEventListener('toggle', () => {
+      ctx.appearanceOpen = appearanceDetails.open;
+    });
+  }
   const activeThemeId = () => ThemeKit.normalizeThemeId(ctx.state?.settings?.ui?.theme);
   let roleThemeId = activeThemeId();
   let roleDraft = ThemeKit.normalizeThemeRoles(ctx.state?.settings?.ui?.themeRoles, roleThemeId);
