@@ -1,5 +1,7 @@
 # Decisions
 
+> **Historical decision record (newest entry 2026-12-14).** Earlier entries explain design rationale and remain useful context, but some constraints have changed (e.g. Client.txt is now passively watched; Services identity uses GGG account characters). For current rules see `AGENTS.md`, `Memory/HANDOFF.md` and `docs/QWEN-OPERATIONS-HANDBOOK.md`.
+
 Newest first. Each entry: what, why, and what it costs.
 
 ## D-046 — PoE2 campaign Acts 1-4 are unverified guidance

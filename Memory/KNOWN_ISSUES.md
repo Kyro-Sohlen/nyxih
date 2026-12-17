@@ -1,5 +1,7 @@
 # Known issues
 
+> **Historical (last updated 2026-12-14). Do not use as the current issue list.** Many items were fixed or superseded. Current state, known caveats and open verification items are in `Memory/HANDOFF.md` and `docs/QWEN-OPERATIONS-HANDBOOK.md` §9. Verify before acting.
+
 ## Campaign
 
 - Objectives are ticked by hand: Client.txt does not log quest/trial completion.

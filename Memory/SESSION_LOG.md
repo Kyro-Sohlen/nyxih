@@ -1,5 +1,7 @@
 # Session log
 
+> **Historical session log (entries up to 2026-12-14).** Current operational trail is `Memory/LOCAL_MODEL_LOG.md`; current state is `Memory/HANDOFF.md`. Release history is `Development/CHANGELOG.md`. Do not rely on old entries for current versions or paths.
+
 ## 2026-12-11 — PoE2 Acts 1-4 guidance
 
 - Added 4 acts, 75 zones of read-only PoE2 area guidance from the supplied

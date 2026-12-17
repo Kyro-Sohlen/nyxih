@@ -4,7 +4,7 @@
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-17",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.2 — Services identity reads the latest character level-up from Client.txt (no more stuck Refresh/Link when the level-up is older than the short campaign tail).",
+  "notes": "Nyxih 1.0.2 — Services identity now loads your GGG account characters into a Character dropdown (with login buttons when needed), saves recognised characters for the Post new picker, and keeps manual/Client.txt fallbacks.",
   "downloads": {
     "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.2-portable.exe",
     "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.2-setup.exe"

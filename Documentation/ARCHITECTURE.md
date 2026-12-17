@@ -1,5 +1,7 @@
 # Architecture
 
+> **Historical architecture note (pre-1.0, earlier 3-window layout).** Nyxih now has many additional windows (price, search, services, incoming popup, compare, regex, market, etc.), GGG Services bridge/token store, account-character fetching, and more. For the current map see `docs/QWEN-OPERATIONS-HANDBOOK.md` §3 and `AGENTS.md`; for TOS posture see `Documentation/TOS-NOTES.md` (current).
+
 ## Pinned task panel
 
 `src/main/window.js#createTasksWindow` is a fourth window: small, frameless, always on

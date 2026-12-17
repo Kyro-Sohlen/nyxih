@@ -1,5 +1,7 @@
 # Updates and releases
 
+> **Release procedure is now in `docs/QWEN-OPERATIONS-HANDBOOK.md` §6** (version bump, coupled files, release notes checker, CI, asset verification, CHANGELOG record). This file still explains update channels/risks, but the old release steps here are incomplete (no custom notes, verification or handoff record). Current manifest format is in `version.json` and the release workflow in `.github/workflows/release.yml`.
+
 Two kinds of files ship with a release: the campaign guide files and the app
 binary. They have different risk profiles; the app binary can update itself,
 while campaign guide files come with a release (or a manual user-data override).

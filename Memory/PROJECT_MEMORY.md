@@ -1,5 +1,7 @@
 # Project memory
 
+> **Historical (last updated 2026-12-14). Do not treat as current state.** Since then the app gained Price Check/Trade Search/Services 1.0 features, GGG account character fetching, and many more windows/modules. See `Memory/HANDOFF.md` (current) and `docs/QWEN-OPERATIONS-HANDBOOK.md`. Useful only for older traps/rationale (Electron 45 quirks, data history); verify anything you act on.
+
 Facts worth not rediscovering. Update in place; do not let this become a diary.
 
 ## Environment
@@ -176,4 +178,3 @@ Facts worth not rediscovering. Update in place; do not let this become a diary.
   activates and reveals the taskbar over a game; `setFocusable(false)` + `show()` displays
   without activation.
 - **Icons**: 635 PNGs, 3.6 MB, downloaded 3 at a time; served via `nyxih-icon://`.
-

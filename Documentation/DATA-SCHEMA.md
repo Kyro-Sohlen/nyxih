@@ -1,5 +1,7 @@
 # Campaign data schema (v1)
 
+> **Schema reference (check current data/tests before relying on old notes).** Campaign/guide files are now `data/poe1-campaign.json` and `data/poe2-campaign.json` (plus `data/poe1-act-steps.json`, `src/renderer/js/guide-tips.js`); the updater does not automatically download guide JSON. Current content recipe: `docs/QWEN-OPERATIONS-HANDBOOK.md` §8.2; validate with `npm run validate:data`.
+
 Two files, one per game, in `data/`. Loaded by `src/main/data/campaigns.js`:
 
 1. `%APPDATA%\Nyxih\data\<file>` — downloaded by the updater, wins

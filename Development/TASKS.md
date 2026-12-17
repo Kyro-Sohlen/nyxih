@@ -1,5 +1,7 @@
 # Tasks
 
+> **Historical pre-1.0 task list.** Milestones M0–M5 below are not the current roadmap; the app shipped 1.0.0–1.0.2 with many features beyond it. For current state/open items see `Memory/HANDOFF.md`; for how to work see `AGENTS.md` and `docs/QWEN-OPERATIONS-HANDBOOK.md`. Do not implement old M1/M4/M5 bullets blindly.
+
 ## M0 — shell and proof — DONE 2026-12-07
 
 | ID | Task | Status | Verified by |

@@ -51,8 +51,13 @@ initial request whisper).
 3. Every write is validated and authorised server-side (ownership, banned
    users, state transitions, caps/TTLs). Client checks are UX mirroring only.
 4. Identity is self-asserted, not GGG-verified: there is no GGG OAuth for this
-   kind of third-party registration. Character/level come from Client.txt on
-   the desktop; a PoE 1 account name is best-effort local trade-login metadata.
+   kind of third-party registration. In 1.0.2 the desktop fetches the logged-in
+   account's character list directly from GGG through the user's local trade
+   session (PoE 1 character-window; PoE 2 pathofexile2.com account API) and the
+   user picks a character; the local roster/Client.txt/manual entry are
+   fallbacks. Only the selected character/level is sent to Services; GGG
+   session cookies never are. A PoE 1 account name is best-effort local
+   trade-login metadata.
 5. Tokens are long-lived bearer tokens until the user deletes Services data
    (`DELETE /me`). Local unlink removes the local token but not the server
    identity.

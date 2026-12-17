@@ -1,5 +1,7 @@
 # Roadmap
 
+> **Historical roadmap (pre-1.0).** For current state and open items see `Memory/HANDOFF.md` and `docs/QWEN-OPERATIONS-HANDBOOK.md` §9. Do not treat M0/M1/M4/M5 as the current plan.
+
 ## M0 — shell and proof (done, 2026-12-07)
 
 Overlay window, rail navigation, three views, settings persistence, global hotkeys with

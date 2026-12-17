@@ -1,0 +1,60 @@
+# Local model / maintenance log
+
+**Purpose:** every AI job (Bionic/Qwen or anyone else) appends a short entry here so the next session knows what happened. Newest at the top (below the rules). For release details the authoritative record is `Development/CHANGELOG.md`; this log is the quick operational trail.
+
+**Rules**
+- Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
+- Include: date, task, changed files/behaviour, exact verification (or "not verified — why"), commit/push, open items.
+- Record docs-only and small jobs too. Keep entries short.
+- If changes affect current state/open items, also update `Memory/HANDOFF.md`; if a release, update `Development/CHANGELOG.md` and the coupled version files.
+- Before smoke/install: back up user state; after: restore and verify `Documents\Nyxih\Regex`. See `docs/QWEN-OPERATIONS-HANDBOOK.md` §5.
+
+**Template**
+```markdown
+## YYYY-MM-DD — short task title
+- **Task / why:** …
+- **Changed:** files / behaviour.
+- **Verified:** commands + results, or "not verified — why".
+- **Commit / push:** hash + pushed, or pending/uncommitted.
+- **Open / next:** … or "none".
+- **Notes:** local harness/state/login details worth remembering.
+```
+
+---
+
+## 2026-12-18 — docs: Bionic/Qwen operations handbook + current handoff
+- **Task / why:** user's credit ran out for the month; local Qwen (Bionic) will handle small fixes/additions until next month. Needed complete, accurate operational docs so it can test, edit, release and document without mistakes, and so I can resume next month.
+- **Changed:** added `docs/QWEN-OPERATIONS-HANDBOOK.md`; rewrote root `AGENTS.md` (current rules, accurate Client.txt/game-input invariants, Bionic notes, map, verification, release/Cloudflare pointers); rewrote `Memory/HANDOFF.md` current; added this log; added historical banners to stale `Memory/*`, `Development/TASKS.md`, `Documentation/ARCHITECTURE.md`, `Documentation/UPDATES.md`, `Documentation/DATA-SCHEMA.md`; added handbook links to README; fixed `version.json` notes wording and `docs/SERVICES-ARCHITECTURE.md` identity/privacy wording; updated `PRIVACY.md` for GGG account character loading; updated older Services UI text/test counts. (No code/behaviour changes, no new release.)
+- **Verified:** docs-only pass: full tests 534/534, overlay audit 126/126, `git diff --check`; handbooks/links/paths checked against current 1.0.2 code and release records. No smoke/install run for a docs-only change.
+- **Commit / push:** docs commit on `main` (hash in `git log -1`); pushed to origin/main.
+- **Open / next:** PoE2 GGG character fetch live verification still open; stale `version.json` notes fixed here, `http.js` User-Agent remains `Nyxih/1.0.0` for a code release; confirm old Memory banners are present. Next session: read `Memory/HANDOFF.md` then handbook §9.
+- **Notes:** user's local model runs through Bionic; Bionic may open another workspace folder — handbook/AGENTS emphasize `Get-Location` + absolute paths. Repo clean at start/end; user state untouched (no smoke run); installed 1.0.2 remains running.
+
+## 2026-12-17 — Release 1.0.2 (Services from GGG account characters + dropdown; Client.txt/manual fallbacks; non-Steam)
+- **Task / why:** friend logged into trade site but Identity fields stayed empty and Refresh did nothing; user asked for manual first link + saving recognised characters + post dropdown, then directed: require GGG login, use GGG account API for proper characters, choose from dropdown. Also non-Steam Client.txt discovery was requested for fallback.
+- **Changed:** new `src/main/trade/account-characters.js` (PoE1 profile+character-window; PoE2 pathofexile2.com account characters); new `src/main/game/log-identity.js` (128 MB latest level-up scan + incremental + all-character roster); new `src/main/game/character-roster.js`; `main.js` resolver/loadServicesCharacters/selectServicesCharacter/manual wrappers/chooseClientLogPath/non-Steam running-log fallback; `settings.js` roster/activeCharacter + standalone probes; `live-bridge.js` status.characters; IPC/preload; `services-window.js` GGG dropdown/login buttons, Post character picker, manual/Client fallback, Locate Client.txt; `search-ggg.css` etc. were from 1.0.1; docs/tests/audit/smoke updated.
+- **Verified:** full suite 534/534; audit 126; validate:data 2 valid/31 warnings; source smoke `SMOKE_OK` 85 captures/0 renderer errors/Price 218/56 ms/servicesLink true; local install + installed smoke `SMOKE_OK` stderr empty/Price 261/65 ms; live GGG PoE1 fetch verified (2 chars), PoE2 expired → loginRequired; CI `50174215868` passed; release assets verified (SHA-512 matches latest.yml, portable MZ); state restored/Regex identical; 1.0.2 installed and running.
+- **Commit / push:** release `1c25ef2d`; record `58918b68`; pushed `main` + tag `v1.0.2`; release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.2.
+- **Open / next:** live PoE2 GGG character-list fetch not end-to-end verified (session expired); `version.json` notes/http User-Agent cleanup; see HANDOFF.
+- **Notes:** no backend change (backend 0.1.2); GGG cookies remain local Electron session; SMOKE `servicesCharacters` returns `{skipped:true}` for settings isolation.
+
+## 2026-12-17 — Release 1.0.1 (Price Check 20/no Load more; fixed Trade Search cards; green Invite)
+- **Task / why:** user asked for exact APT parity (20 first, no Load more), Trade Search cards fixed-coloured regardless of theme with 70% black translucent fill, then per-zone transparency (middle 30% see-through, outside 50%) and fixed brown right-side text; also New request Invite green.
+- **Changed:** Price Check `LISTING_DEFAULT/LISTING_MAX=20` parallel 10-batches, removed Load more UI/logic/helpers, fixed 10-row viewport; `search-ggg.css` fixed palette + per-zone rgba backgrounds + brown side text; `incoming-request.css` green invite; tests/audit/smoke/docs/version 1.0.1.
+- **Verified:** tests/audit/smoke/installed smoke/CI/assets all passed; details in `Development/CHANGELOG.md` 1.0.1.
+- **Commit / push:** release `bbb8b675`; record `685babc1`; tag `v1.0.1`; https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1.
+- **Open / next:** none (superseded by 1.0.2).
+- **Notes:** backend unchanged.
+
+## 2026-12-17 — Release 1.0.0 (first stable release)
+- **Task / why:** first stable 1.0 (campaign companion/overlay, Price Check, Trade Search, Services 1.0 features, legal/docs pass).
+- **Changed:** Services Post new simplification, seamless Price Check Load more (later removed in 1.0.1), black Trade Search cards (later made fixed-colour + translucent in 1.0.1), docs/licence safety pass, About/legal pages, version 1.0.0.
+- **Verified:** tests/audit/smoke/installed smoke/CI/assets passed; details in `Development/CHANGELOG.md` 1.0.0.
+- **Commit / push:** release `6ee08f92`; record `65df9751`; tag `v1.0.0`; https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.0.
+- **Open / next:** superseded by 1.0.1/1.0.2.
+- **Notes:** backend 0.1.2 deployed before 1.0.0 era.
+
+---
+
+## Historical entries before 1.0.0
+See `Development/CHANGELOG.md` (long history) and old `Memory/SESSION_LOG.md` / `Memory/DECISIONS.md` (historical, pre-2026-12-15). Do not treat old session logs as current.
