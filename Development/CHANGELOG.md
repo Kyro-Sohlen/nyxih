@@ -63,7 +63,16 @@
   only the lens keeps `rgn=3`), confirming the dark shaped border is gone. User
   state restored from the pre-install backup; `Documents\Nyxih\Regex`
   byte-identical (2 files); installed 0.110.3 relaunched.
-- **Release:** pending.
+- **Release:** CI run
+  [50101822358](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50101822358)
+  passed (tag `v0.110.3`, commit `7c20140a`). Release URL:
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.110.3. Assets:
+  `Nyxih-0.110.3-setup.exe` (145,460,864 bytes; SHA-512
+  `00c2xpwYlmfYxUIipDSSUhqlr6u74810qYz9opaBU+Dw3r9EJ1uoBonJRufQCOfsqu5NB4Y7dz4Qbpn8mvU7mw==`
+  matches `latest.yml`), `Nyxih-0.110.3-portable.exe` (129,832,896 bytes; MZ),
+  `Nyxih-0.110.3-setup.exe.blockmap` (152,031 bytes) and `latest.yml`
+  (version 0.110.3). Custom release notes published via `gh release edit`;
+  latest-download and square-window docs/media URLs returned 200.
 
 ## 0.110.2 - 2026-12-17 — fold the whole Appearance section away
 
