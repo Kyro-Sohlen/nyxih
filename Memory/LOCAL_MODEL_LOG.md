@@ -22,6 +22,11 @@
 
 ---
 
+## 2026-12-18 — Post-1.0.5 evidence: topbar false "logged in", 7 Client.txt fallback vs 4 GGG characters
+- **Reported:** on 1.0.5, Companion topbar says `GGG · Logged in`, Services modal says log in (and points to central button); dropdown lists 7 entries all `· Client.txt` (old/deleted history) while the PoE 2 account has 4 characters. `Link identity` still shown because Services is unlinked (separate state). User budget 0.17 cent; no code started.
+- **Docs updated:** `docs/QWEN-TASK-CENTRAL-GGG-LOGIN.md` (next fix now 1.0.6; latest evidence; Client.txt vs GGG separation; preserve 1.0.5 cleanup; tests/audit current state), `AGENTS.md`, this log. No code/tests/release.
+- **Next (Qwen, per brief):** validated auth in main for topbar+Services+Trade; fix PoE 2 login so the 4 GGG characters load; don't show Client.txt fallback as the GGG account list; remove Trade login/logout buttons; move login to rail icon above Settings + central popup (GGG site login + Auto/manual list); current-league/deleted filter; Client.txt detection. Release 1.0.6 only after tests/audit/smoke + real account check.
+
 ## 2026-12-18 — Release 1.0.5 (Link identity cleanup; full GGG session reset on switch)
 - **Reported:** Link identity view crammed GGG row with Log in/Switch buttons (both showed Waiting for login…; inactive); Switch auto-logged old account; not linked yet character list shown (fallback; suspected cookies).
 - **Changed:** removed Services GGG login/switch buttons (central GGG Login stays in Companion topbar for now); GGG row shows status + Refresh, flex-wrap CSS; Client.txt labels; Log in/Switch calls full `tradeSearchLogout({})`; main clears all GGG cookies, apex+www origins, IndexedDB/service workers, saved roster; Client.txt repopulates current character. Docs/version/notes 1.0.5.
