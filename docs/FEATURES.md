@@ -1,10 +1,26 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.4 (2026-12-18)
+**Status:** current as of 1.0.5 (2026-12-18)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.5 highlights (2026-12-18)
+
+- **Cleaner Link identity window.** Removed the duplicate Services Log in /
+  Switch GGG account buttons and their cramped wrapping row; Services shows the
+  GGG status, a **Refresh characters** button, and points to the central GGG
+  Login in the Companion. Client.txt fallback entries are labelled
+  `· Client.txt` (GGG entries `· GGG`), so the source of the list is clear.
+- **Account switch actually resets GGG.** Log in / Switch GGG account now clears
+  **all** GGG cookies, storage (including IndexedDB/service workers), and saved
+  characters before opening GGG login, so shared pathofexile.com SSO no longer
+  silently re-authenticates the previous account. The login window asks for
+  credentials again; Trade Search full logout does the same reset.
+- **Roster reset on full logout/switch:** saved/fallback character entries are
+  cleared; the Client.txt reader repopulates the current character, and a fresh
+  GGG login loads the current account list.
 
 ## 1.0.4 highlights (2026-12-18)
 

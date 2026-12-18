@@ -120,6 +120,8 @@ button { color: inherit; }
 .svc-auto-copy strong { color: var(--muted); font-size: 12px; font-weight: 600; }
 .svc-auto-copy span { color: var(--faint); font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
 .svc-auto-row .svc-btn { flex: none; }
+.svc-auto-row.ggg-row { flex-wrap: wrap; align-items: flex-start; }
+.svc-auto-row.ggg-row .svc-auto-copy { flex: 1 1 240px; }
 
 /* ---------- layout ---------- */
 .services-layout { display: grid; grid-template-columns: 236px minmax(0, 1fr); flex: 1; min-height: 0; }

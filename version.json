@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.4",
+  "latestAppVersion": "1.0.5",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-18",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.4 — one GGG login in the Companion top bar; Services character lists follow your login and drop old/removed characters; logging in again refreshes reliably.",
+  "notes": "Nyxih 1.0.5 — the Link identity window is cleaner (login now lives in the Companion), and switching GGG accounts clears all old sessions so it asks for your login instead of re-logging the previous account.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.4-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.4-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.5-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.5-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

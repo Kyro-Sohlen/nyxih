@@ -2037,7 +2037,8 @@ test('GGG account characters load into the identity dropdown and link the chosen
   // Running game is PoE 2: never show PoE 1 characters or a PoE 1 login button.
   assert.doesNotMatch(html, /OtherRealmChar/);
   assert.doesNotMatch(html, /data-action="login-ggg"/);
-  assert.match(html, /data-action="switch-ggg" data-game="poe2"/);
+  assert.doesNotMatch(html, /data-action="switch-ggg"/);
+  assert.match(html, /data-action="refresh-ggg"/);
   assert.match(html, /id="identity-poeCharacter"[^>]*data-identity-character-select="1"/);
   assert.match(html, /<option value="GGGChar" selected>GGGChar · L75 · Elementalist · PoE2 · GGG<\/option>/);
   assert.equal(svc.state.identity.fields.poeCharacter, 'GGGChar');
@@ -2064,7 +2065,7 @@ test('GGG account characters load into the identity dropdown and link the chosen
   assert.equal(svc.state.modal, null);
 });
 
-test('Identity modal refreshes GGG status on every open and always offers Switch GGG account', async () => {
+test('Identity modal refreshes GGG status on every open and points login to the central button', async () => {
   let characterCalls = 0;
   const svc = loadServicesWindow({
     servicesStatus: async () => unlinkedStatus(),
@@ -2093,8 +2094,9 @@ test('Identity modal refreshes GGG status on every open and always offers Switch
   await tick();
   assert.equal(characterCalls, 1);
   let html = svc.renderIdentityModal();
-  assert.match(html, /data-action="login-ggg" data-game="poe2"/);
-  assert.match(html, /data-action="switch-ggg" data-game="poe2"/);
+  assert.doesNotMatch(html, /data-action="login-ggg"/);
+  assert.doesNotMatch(html, /data-action="switch-ggg"/);
+  assert.match(html, /data-action="refresh-ggg"/);
 
   // Reopening must re-check GGG even though an old logged-out status is cached.
   svc.state.modal = null;
@@ -2103,7 +2105,7 @@ test('Identity modal refreshes GGG status on every open and always offers Switch
   await tick();
   assert.equal(characterCalls, 2);
   html = svc.renderIdentityModal();
-  assert.match(html, /Log in to load your Path of Exile 2 characters from your GGG account\./);
+  assert.match(html, /Log in with the GGG Login button in the Companion window to load your Path of Exile 2 characters, then Refresh characters\./);
 });
 
 test('Post new character dropdown lists GGG characters and switches the active character', async () => {
@@ -2191,12 +2193,12 @@ test('GGG login clears the target realm session before opening a fresh login', a
   await tick();
   await tick();
   assert.equal(calls[0][0], 'logout');
-  assert.deepEqual(calls[0][1], { game: 'poe2' });
+  assert.deepEqual(calls[0][1], {});
   assert.equal(calls[1][0], 'login');
   assert.deepEqual(calls[1][1], { game: 'poe2' });
-  // The old account's PoE 2 characters disappear immediately; other realms stay until refreshed.
+  // GGG characters disappear immediately; the remaining fallback entries are non-GGG.
   assert.equal(svc.state.characters.roster.some((entry) => entry.name === 'OldAccountChar'), false);
-  assert.equal(svc.state.characters.roster.some((entry) => entry.name === 'OtherGameChar'), true);
+  assert.equal(svc.state.characters.roster.some((entry) => entry.name === 'OtherGameChar'), false);
   assert.equal(svc.state.gggLogin.poe2.loggedIn, false);
 });
 

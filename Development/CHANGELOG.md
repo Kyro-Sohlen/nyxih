@@ -1,5 +1,47 @@
 # Changelog
 
+## 1.0.5 - 2026-12-18 — Link identity cleanup + full GGG session reset on switch
+
+### Reported
+
+- Link identity window: GGG row collapsed into a one-word-wide column with
+  **Log in** / **Switch GGG account** / Refresh buttons; both login buttons
+  showed “Waiting for login…” and the view became inactive.
+- Switch GGG account auto-logged the old account instead of asking for
+  credentials.
+- Not linked yet showed a character list; user suspected stale cookies. The list
+  was the Client.txt/fallback roster with no source label, shown independently
+  of Services linking (GGG login/list ≠ Services link).
+
+### Fix
+
+- Services Link identity view: removed its GGG Log in / Switch buttons entirely
+  (central GGG Login lives in Companion); row now shows GGG status + Refresh,
+  with a clear instruction when logged out. Added `.ggg-row` flex-wrap so the
+  copy never collapses. Client.txt entries are labelled `· Client.txt`.
+- Full GGG reset for Log in / Switch: renderer calls `tradeSearchLogout({})`
+  (all realms); main clears all GGG cookies, clears storage for apex+www for
+  both domains including IndexedDB/service workers, closes any login window,
+  and clears the saved character roster. Client.txt repopulates the current
+  character; fresh GGG login replaces it.
+- Trade Search full logout uses the same reset. Target-specific logout still
+  exists for compatibility.
+
+### Files / tests
+
+- `src/main/main.js` (logout reset), `src/renderer/js/app.js` (central login
+  full reset), `src/renderer/js/services-window.js` (identity row), `styles/services.css`,
+  `test/services-ui.test.mjs`, `scripts/overlay-input-audit.cjs`.
+- Verification: full suite **537 pass / 0 fail**; overlay input audit **126
+  checks**; release-notes checker pass; source smoke ran through the Services
+  identity screenshots — identity modal now shows a clean single-line GGG row
+  with **Refresh characters** and no Log in/Switch buttons (screenshot
+  inspected), `servicesIsolationOk` etc. reached. Source smoke then failed at
+  the unrelated **“PoE1 item search … Rain of Blades”** check because GGG
+  rate-limited `nyxih:trade-search:meta` (this machine hit GGG's limit after
+  repeated release smoke runs). That check does not touch the 1.0.5 changes.
+  User state restored; Regex byte-identical. CI/release/install record follows.
+
 ## 1.0.4 - 2026-12-18 — Central GGG login, reliable refresh, fresh character list/deleted filtering
 
 ### What the user reported / asked for

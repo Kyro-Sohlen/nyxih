@@ -68,6 +68,16 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.5
+
+- **Link identity view cleanup + real GGG account switch (1.0.5).** The Services
+  Link identity window no longer has its own Log in / Switch buttons — GGG
+  login is handled from the Companion. The cramped GGG row is now readable, and
+  Client.txt fallback characters are labelled `· Client.txt`. **Log in / Switch
+  GGG account** now clears **all** GGG sessions and saved characters first, so
+  GGG's shared login can't silently re-authenticate the previous account; the
+  login window asks for credentials again.
+
 ## Status: 1.0.4
 
 - **One GGG login in the Companion top bar; fresher character lists;
@@ -1156,7 +1166,7 @@ check/download/install controls. See [Documentation/UPDATES.md](Documentation/UP
 
 Nyxih is free and open source under **[GPL-3.0-only](LICENSE)**. The source and
 the corresponding source for release binaries live in this repository
-(release tags such as `v1.0.4`, `v1.0.3`, `v1.0.2`, `v1.0.1` and `v1.0.0`). There is no warranty; see `LICENSE`.
+(release tags such as `v1.0.5`, `v1.0.4`, `v1.0.3`, `v1.0.2`, `v1.0.1` and `v1.0.0`). There is no warranty; see `LICENSE`.
 
 - **[NOTICE.md](NOTICE.md)** — third-party software, fonts, data sources and
   trademarks, including the Fontin font (by Jos Buivenga / exljbris, used under

@@ -2548,21 +2548,20 @@ function renderIdentityModal() {
     : null;
   const effectiveMissing = missing && !useRoster;
   const gggLogin = state.gggLogin;
-  const loginGames = [identityGame];
-  const loggedInGames = loginGames.filter((game) => gggLogin?.[game]?.loggedIn);
-  const loginNeededGames = loginGames.filter((game) => gggLogin && !gggLogin[game]?.loggedIn);
+  const loggedIn = Boolean(gggLogin?.[identityGame]?.loggedIn);
   const gggCount = roster.filter((entry) => entry.source === 'ggg').length;
   const gameLabel = identityGame === 'poe2' ? 'Path of Exile 2' : 'Path of Exile';
   let gggStatusText = '';
   if (state.charactersBusy) gggStatusText = 'Loading characters from your GGG account…';
   else if (state.gggError) gggStatusText = state.gggError;
-  else if (loginNeededGames.length && !loggedInGames.length) gggStatusText = `Log in to load your ${gameLabel} characters from your GGG account.`;
-  else if (loggedInGames.length) {
+  else if (loggedIn) {
     gggStatusText = gggCount
       ? `${gggCount} ${gameLabel} character${gggCount === 1 ? '' : 's'} loaded from your GGG account.`
       : `Logged in to GGG, but no usable ${gameLabel} characters were returned.`;
   }
-  else gggStatusText = `Only ${gameLabel} characters are shown for the running game.`;
+  else {
+    gggStatusText = `Log in with the GGG Login button in the Companion window to load your ${gameLabel} characters, then Refresh characters.`;
+  }
   const field = (label, control, hint = '') => `<label class="svc-field">
     <span class="svc-field-label"><span class="svc-field-name">${esc(label)}</span>${hint ? `<em>${esc(hint)}</em>` : ''}</span>
     ${control}
@@ -2581,18 +2580,10 @@ function renderIdentityModal() {
   const submitTitle = effectiveMissing
     ? 'Reads Client.txt first; if no level-up is found you can type Character and Level below'
     : '';
-  const gggLoginButtons = loginNeededGames
-    .map((game) => `<button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="login-ggg" data-game="${game}" ${state.gggLoginBusy ? 'disabled' : ''}>${icon('i-shield')} ${state.gggLoginBusy === game ? 'Waiting for login…' : `Log in to ${game === 'poe2' ? 'Path of Exile 2' : 'Path of Exile'}`}</button>`)
-    .join('');
-  const gggSwitchButton = gggLogin
-    ? `<button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="switch-ggg" data-game="${identityGame}" ${state.gggLoginBusy ? 'disabled' : ''}>${icon('i-shield')} ${state.gggLoginBusy === identityGame ? 'Waiting for login…' : 'Switch GGG account'}</button>`
-    : '';
   const gggRow =
     gggLogin || state.charactersBusy || state.gggError
-      ? `<div class="svc-auto-row ggg-row ${loginNeededGames.length && !loggedInGames.length ? 'is-missing' : ''}">
+      ? `<div class="svc-auto-row ggg-row ${loggedIn ? '' : 'is-missing'}">
           <div class="svc-auto-copy">${icon('i-users')}<div><strong>GGG account characters</strong><span>${esc(gggStatusText)}</span></div></div>
-          ${gggLoginButtons}
-          ${gggSwitchButton}
           <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="refresh-ggg" ${state.charactersBusy ? 'disabled' : ''}>${icon('i-refresh')} ${state.charactersBusy ? 'Loading…' : 'Refresh characters'}</button>
         </div>`
       : '';
@@ -2610,7 +2601,7 @@ function renderIdentityModal() {
         <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="identity-refresh" ${identity.refreshing || identity.busy ? 'disabled' : ''}>${icon('i-refresh')} ${identity.refreshing ? 'Refreshing…' : 'Refresh from Client.txt'}</button>
       </div>`;
   const characterField = useRoster
-    ? field('Character', `<select class="svc-select" id="identity-poeCharacter" data-identity-character-select="1">${roster.map((entry) => `<option value="${esc(entry.name)}" ${selectedEntry && entry.name === selectedEntry.name ? 'selected' : ''}>${esc(rosterLabel(entry))}</option>`).join('')}</select>`, 'from GGG account / saved characters')
+    ? field('Character', `<select class="svc-select" id="identity-poeCharacter" data-identity-character-select="1">${roster.map((entry) => `<option value="${esc(entry.name)}" ${selectedEntry && entry.name === selectedEntry.name ? 'selected' : ''}>${esc(rosterLabel(entry))}</option>`).join('')}</select>`, 'from GGG account / Client.txt fallback')
     : manual
       ? field('Character', `<input class="svc-input" id="identity-poeCharacter" data-identity-field="poeCharacter" data-identity-manual="1" type="text" maxlength="32" value="${esc(fields.poeCharacter)}" placeholder="Type your character name" autocomplete="off" />`, 'manual · saved to your characters')
       : field('Character', `<input class="svc-input svc-input-readonly" id="identity-poeCharacter" data-identity-auto="character" data-identity-readonly="1" type="text" value="${esc(fields.poeCharacter)}" placeholder="Read from Client.txt" readonly aria-readonly="true" tabindex="-1" />`, 'auto from Client.txt · required');
@@ -3490,7 +3481,7 @@ function rosterForGame(game) {
 function rosterLabel(entry) {
   return `${entry.name} · L${entry.level}${entry.className ? ` · ${entry.className}` : ''}${
     entry.game ? ` · ${entry.game === 'poe2' ? 'PoE2' : 'PoE1'}` : ''
-  }${entry.source === 'ggg' ? ' · GGG' : entry.source === 'manual' ? ' · manual' : ''}`;
+  }${entry.source === 'ggg' ? ' · GGG' : entry.source === 'manual' ? ' · manual' : ' · Client.txt'}`;
 }
 
 /**
@@ -3569,7 +3560,10 @@ async function loginGgg(game) {
   // account (which showed that account's characters instead of the user's).
   if (typeof window.nyxih?.tradeSearchLogout === 'function') {
     try {
-      await window.nyxih.tradeSearchLogout({ game: target });
+      // Clear all GGG sessions, not just this realm: shared pathofexile.com SSO
+      // silently re-authenticated the old account when only the target realm
+      // was cleared, so the account switch appeared to do nothing.
+      await window.nyxih.tradeSearchLogout({});
     } catch {
       /* best effort; the login window still opens */
     }
@@ -3577,9 +3571,7 @@ async function loginGgg(game) {
   if (state.characters?.roster) {
     state.characters = {
       ...state.characters,
-      roster: state.characters.roster.filter(
-        (entry) => !(entry.source === 'ggg' && entry.game === target)
-      )
+      roster: state.characters.roster.filter((entry) => entry.source !== 'ggg')
     };
   }
   state.gggLogin = {

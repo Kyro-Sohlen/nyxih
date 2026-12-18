@@ -2198,7 +2198,12 @@ async function logoutTradeAccount(game = '') {
       ? ['https://www.pathofexile.com']
       : target === 'poe2'
         ? ['https://pathofexile2.com']
-        : ['https://www.pathofexile.com', 'https://pathofexile2.com'];
+        : [
+            'https://pathofexile.com',
+            'https://www.pathofexile.com',
+            'https://pathofexile2.com',
+            'https://www.pathofexile2.com'
+          ];
   try {
     const cookies = await session.defaultSession.cookies.get({});
     for (const cookie of cookies) {
@@ -2210,7 +2215,7 @@ async function logoutTradeAccount(game = '') {
     for (const origin of origins) {
       await session.defaultSession.clearStorageData({
         origin,
-        storages: ['cookies', 'localstorage', 'sessionstorage', 'cachestorage']
+        storages: ['cookies', 'localstorage', 'sessionstorage', 'cachestorage', 'indexdb', 'serviceworkers']
       });
     }
   } catch {
@@ -2222,11 +2227,12 @@ async function logoutTradeAccount(game = '') {
     const roster = Array.isArray(settingsStore.get().services?.characters)
       ? settingsStore.get().services.characters
       : [];
-    const keep = roster.filter((entry) =>
-      target
-        ? !(entry.source === 'ggg' && entry.game === target)
-        : entry.source !== 'ggg'
-    );
+    // A full logout/switch must also clear the saved/fallback character list so
+    // an old account's or deleted characters cannot be offered again; the live
+    // Client.txt reader will repopulate the current character on the next status.
+    const keep = target
+      ? roster.filter((entry) => !(entry.source === 'ggg' && entry.game === target))
+      : [];
     if (JSON.stringify(keep) !== JSON.stringify(roster)) {
       settingsStore.update({ services: { characters: keep } });
     }

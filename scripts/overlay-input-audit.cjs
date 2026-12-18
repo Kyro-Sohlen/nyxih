@@ -1466,7 +1466,7 @@ check(
       ui.includes('Character dropdown') &&
       js.includes('data-identity-character-select="1"') &&
       js.includes('function loadGggCharacters(') &&
-      js.includes('data-action="login-ggg"') &&
+      js.includes('data-action="refresh-ggg"') &&
       js.includes('data-post-character="1"') &&
       ui.includes('Display name** is optional') &&
       ui.includes('The Contact field is IGN-only') &&
@@ -2938,7 +2938,7 @@ check(
     read('src/main/settings.js').includes('function standaloneRoots()') &&
     read('src/renderer/js/services-window.js').includes('async function loadGggCharacters(') &&
     read('src/renderer/js/services-window.js').includes('async function loginGgg(') &&
-    read('src/renderer/js/services-window.js').includes('data-action="login-ggg"') &&
+    read('src/renderer/js/services-window.js').includes('data-action="refresh-ggg"') &&
     read('src/renderer/js/services-window.js').includes('data-identity-character-select="1"') &&
     read('src/renderer/js/services-window.js').includes('function postCharacterMarkup()') &&
     read('src/renderer/js/services-window.js').includes('data-post-character="1"') &&

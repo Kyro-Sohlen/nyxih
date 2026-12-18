@@ -589,11 +589,10 @@ async function centralGggLogin() {
     button.title = 'Complete the login in the GGG window that opens';
   }
   try {
-    const current = await window.nyxih.tradeSearchLoginStatus?.({ game });
-    // Already logged in? Clear this game's old session first so the login window
-    // opens fresh and the account can be switched without stale characters.
-    if (current?.loggedIn && typeof window.nyxih.tradeSearchLogout === 'function') {
-      await window.nyxih.tradeSearchLogout({ game });
+    // Always clear the previous GGG session(s) first: leftover pathofexile.com
+    // SSO cookies made the login window silently re-authenticate the old account.
+    if (typeof window.nyxih.tradeSearchLogout === 'function') {
+      await window.nyxih.tradeSearchLogout({});
     }
     await window.nyxih.tradeSearchLogin({ game });
     for (let attempt = 0; attempt < 90 && gggLoginBusy && gggLoginGame() === game; attempt += 1) {
