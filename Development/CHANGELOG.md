@@ -70,7 +70,7 @@
   installed and launched as **1.0.6.0** with no startup error. Live GGG
   credential login and the user's real 4-character
   current-league list must still be confirmed on the user's account before this
-  release is tagged/published.
+  release is tagged/published. Implementation commit: `98283411` (main, pushed).
 
 ## 1.0.5 - 2026-12-18 — Link identity cleanup + full GGG session reset on switch
 

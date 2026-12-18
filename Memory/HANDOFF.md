@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-18 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.5** — published 2026-12-18 01:08 UTC (02:08 CET)
-**Working tree:** **1.0.6 implemented, locally built and installed; not committed/tagged/published yet** — see the 1.0.6 section below. Live GGG credential login still needs the user's account check.
+**Working tree / main:** **1.0.6 implementation committed and pushed** (`98283411`, main); locally built and installed; **not tagged/published yet**. Live GGG credential login still needs the user's account check — see the 1.0.6 section below.
 **Repo:** `C:\AI\Projects\Nyxih` — `main` at release commit `d76d7e18`; tag `v1.0.5`
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.5
 **Installed app:** 1.0.6 local build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (launched; running for the user's live GGG check)
@@ -39,7 +39,8 @@
   built with `.tools/electron-dist-106`), installed silently, installed app
   launched as **1.0.6.0** with no startup error (left running for the user's live
   login check). User state restored from backup (`settings.json` identical).
-- **NOT YET:** commit/tag/push/release assets/record. User must log in live and
+- **Implementation commit:** `98283411` on `main` (pushed). **NOT YET:**
+  tag/release assets/notes/record. User must log in live and
   confirm GGG asks for credentials and the real current-league characters (4) load;
   if the real PoE 2 payload differs from the assumed fields, adjust
   `account-characters.js` before release. Official latest remains 1.0.5.

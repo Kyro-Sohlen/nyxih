@@ -2,7 +2,7 @@
 
 **Canonical global rules:** `C:\AI\AI_Memory\AGENTS.md` (entry `C:\AI\AGENTS.md`, router `C:\AI\AI_Memory\ROOT_ROUTER.md`).
 **Project root:** `C:\AI\Projects\Nyxih`
-**Current published release:** 1.0.5 (2026-12-18). **Working tree:** 1.0.6 implemented, tested and locally built/installed, awaiting the user's live GGG login check before commit/tag/release — see `Memory/HANDOFF.md`. Always verify from `package.json`, `version.json`, `git log`, and `Memory/HANDOFF.md` — never from conversation memory. The older login brief `docs/QWEN-TASK-CENTRAL-GGG-LOGIN.md` is marked superseded; the top-bar account-view design is the implemented one.
+**Current published release:** 1.0.5 (2026-12-18). **1.0.6:** implementation committed/pushed to `main` (`98283411`), tested and locally built/installed; awaiting the user's live GGG login check before tag/release — see `Memory/HANDOFF.md`. Always verify from `package.json`, `version.json`, `git log`, and `Memory/HANDOFF.md` — never from conversation memory. The older login brief `docs/QWEN-TASK-CENTRAL-GGG-LOGIN.md` is marked superseded; the top-bar account-view design is the implemented one.
 
 > **Local Qwen runs through Bionic on this machine.** Bionic may open a different workspace folder, so first run `Get-Location` and `Set-Location 'C:\AI\Projects\Nyxih'`; use absolute paths. Before editing, read **`docs/QWEN-OPERATIONS-HANDBOOK.md` in full** (the complete runbook: architecture, Git/GitHub/release, Cloudflare/backend, testing, adding features/data, landmines). Then read `Memory/HANDOFF.md` and the newest entries in `Memory/LOCAL_MODEL_LOG.md`.
 >
