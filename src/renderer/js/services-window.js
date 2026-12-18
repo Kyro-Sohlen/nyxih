@@ -1224,7 +1224,7 @@ function renderListingCard(listing, { preview = false } = {}) {
     : own
       ? `<button class="svc-btn svc-btn-sm" type="button" data-action="tab" data-tab="my">Manage listing</button>`
       : available && !full
-        ? `<button class="svc-btn svc-btn-primary svc-btn-sm" type="button" data-action="request" data-listing="${esc(listing.id)}">${icon('i-arrow')} Request</button>`
+      ? `<button class="svc-btn svc-btn-positive svc-btn-sm" type="button" data-action="request" data-listing="${esc(listing.id)}">${icon('i-arrow')} Request</button>`
         : `<button class="svc-btn svc-btn-sm" type="button" disabled title="${full ? 'No open spots right now' : 'Seller is not available right now'}">${full ? 'Full' : 'Unavailable'}</button>`;
   return `<article class="svc-card svc-card-${group.accent} ${own ? 'svc-card-own' : ''} ${preview ? 'svc-card-preview' : ''}">
     <div class="svc-card-top">
@@ -1992,12 +1992,12 @@ function renderIncomingCard(request) {
       </span>
     </div>` : ''}
     ${active ? `<div class="svc-req-actions">
-      <button class="svc-btn svc-btn-primary svc-btn-sm" type="button" data-action="accept" data-request="${esc(request.id)}" ${acceptDisabled ? 'disabled' : ''}>${icon('i-check')} ${acceptDisabled ? 'Accepted' : 'Accept'}</button>
-      <button class="svc-btn svc-btn-sm" type="button" data-action="invite" data-request="${esc(request.id)}" ${inviteDisabled ? 'disabled' : ''} title="${inviteDisabled ? (status === 'invited' ? 'Buyer already invited' : 'Accept the request first — one game action per click') : 'Send one /invite'}">${inviteLabel}</button>
+        <button class="svc-btn svc-btn-positive svc-btn-sm" type="button" data-action="accept" data-request="${esc(request.id)}" ${acceptDisabled ? 'disabled' : ''}>${icon('i-check')} ${acceptDisabled ? 'Accepted' : 'Accept'}</button>
+        <button class="svc-btn svc-btn-positive svc-btn-sm" type="button" data-action="invite" data-request="${esc(request.id)}" ${inviteDisabled ? 'disabled' : ''} title="${inviteDisabled ? (status === 'invited' ? 'Buyer already invited' : 'Accept the request first — one game action per click') : 'Send one /invite'}">${inviteLabel}</button>
       <button class="svc-btn svc-btn-danger svc-btn-sm" type="button" data-action="decline" data-request="${esc(request.id)}" ${declineDisabled ? 'disabled' : ''}>${icon('i-close')} Decline</button>
       <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="copy-reply" data-request="${esc(request.id)}">${icon('i-copy')} Copy reply</button>
       <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="copy-invite" data-request="${esc(request.id)}" ${['accepted', 'invited'].includes(status) ? '' : 'disabled'}>${icon('i-copy')} Copy /invite</button>
-      ${markDoneVisible ? `<button class="svc-btn svc-btn-sm" type="button" data-action="mark-done" data-request="${esc(request.id)}" ${actions.canMarkDone ? '' : 'disabled'}>${request.sellerDone ? 'Done — waiting' : 'Mark done'}</button>` : ''}
+        ${markDoneVisible ? `<button class="svc-btn svc-btn-positive svc-btn-sm" type="button" data-action="mark-done" data-request="${esc(request.id)}" ${actions.canMarkDone ? '' : 'disabled'}>${request.sellerDone ? 'Done — waiting' : 'Mark done'}</button>` : ''}
       ${['pending', 'seen'].includes(status) ? `<button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="open-incoming">Open popup</button>` : ''}
     </div>
     <p class="svc-req-note"><strong>One action per click.</strong> Accept sends one reply whisper; Invite is a separate <code>/invite ${esc(request.buyerCharacter)}</code> click; Decline sends a decline whisper. Mark done, completion and reviews are server state changes with no game input. The New request popup can Invite or Decline directly. Nothing is sent automatically; Copy is always available as a fallback.</p>` : ''}
@@ -2062,7 +2062,7 @@ function renderOutgoingCard(request) {
     </div>` : ''}
     ${status === 'completed' ? `<div class="svc-whisper">${icon('i-check')}<span>Service confirmed by you. This is the only step that unlocks a review for ${esc(seller.account)}.</span></div>` : ''}
     <div class="svc-req-actions">
-      ${actions.canComplete ? `<button class="svc-btn svc-btn-primary svc-btn-sm" type="button" data-action="buyer-complete" data-request="${esc(request.id)}">${icon('i-check')} I got the service</button>` : ''}
+        ${actions.canComplete ? `<button class="svc-btn svc-btn-positive svc-btn-sm" type="button" data-action="buyer-complete" data-request="${esc(request.id)}">${icon('i-check')} I got the service</button>` : ''}
       ${actions.canCancel ? `<button class="svc-btn svc-btn-danger svc-btn-sm" type="button" data-action="cancel-outgoing" data-request="${esc(request.id)}">${icon('i-close')} Cancel request</button>` : ''}
       <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="copy-request" data-request="${esc(request.id)}">${icon('i-copy')} Copy request</button>
       ${['completed', 'cancelled', 'declined', 'expired'].includes(status) ? `<button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="tab" data-tab="board">Find more services</button>` : ''}
@@ -2124,7 +2124,7 @@ function renderReviewBlock(request, textareaId) {
     <textarea class="svc-textarea" id="${esc(textareaId || `review-body-${request.id}`)}" maxlength="200" data-review-field="body" data-request="${esc(request.id)}" placeholder="Optional short review (max 200 characters, no links)">${esc(draft.body)}</textarea>
     ${error ? `<div class="svc-form-error" role="alert">${esc(error)}</div>` : ''}
     <div class="svc-review-actions">
-      <button class="svc-btn svc-btn-primary svc-btn-sm" type="button" data-action="review-submit" data-request="${esc(request.id)}" ${busy ? 'disabled' : ''}>${icon('i-check')} ${busy ? 'Posting…' : 'Post review'}</button>
+        <button class="svc-btn svc-btn-positive svc-btn-sm" type="button" data-action="review-submit" data-request="${esc(request.id)}" ${busy ? 'disabled' : ''}>${icon('i-check')} ${busy ? 'Posting…' : 'Post review'}</button>
       <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="review-skip" data-request="${esc(request.id)}">Skip</button>
       <span class="svc-foot-meta">One review per completed request</span>
     </div>
@@ -2340,7 +2340,6 @@ function renderRequestModal() {
   if (!listing) return '';
   const seller = sellerOf(listing);
   const prep = modal.prep;
-  const whisper = prep?.whisper || '';
   const title = listing.title || prep?.request?.summary || 'Send request';
   return `<div class="svc-modal-backdrop" data-modal-backdrop="1">
     <div class="svc-modal" role="dialog" aria-modal="true" aria-label="Send request">
@@ -2361,17 +2360,13 @@ function renderRequestModal() {
                 <span class="svc-req-party-copy"><strong>${esc(seller.account)}</strong><span>${esc(soldMetaLine(seller) || 'Seller')} · ${esc(presenceLabel(seller))}</span></span>
                 ${priceMarkup(listing.priceAmount, listing.priceCurrency, listing.game)}
               </div>
-              <div class="svc-whisper">${icon('i-copy')}<span><b>Whisper:</b> ${esc(whisper)}</span></div>
-              ${whisper ? `<p class="svc-req-summary">Code ${esc(prep.request?.code || '')} is attached to this request. The seller sees a minimal New request popup with Invite / Decline.</p>` : ''}
-              <div class="svc-modal-info">${icon('i-shield')}<div><strong>One click, one request.</strong> Send request performs exactly one game action: one whisper in the form <code>/w ${esc(prep.sellerCharacter || seller.character || 'Seller')} requests: …</code>. No retries and no auto-invite. If direct send is unavailable, Nyxih copies the whisper to your clipboard so you can paste it in game.</div></div>
               ${modal.error ? `<div class="svc-form-error" role="alert">${esc(modal.error)}</div>` : ''}`
             : `<div class="svc-form-error" role="alert">${esc(modal.error || 'Could not prepare the request.')}</div>
               <div class="svc-modal-info">${icon('i-info')}<div>No request was created. Close this dialog and try again, or check the board for another available seller.</div></div>`}
       </div>
       <div class="svc-modal-actions">
         ${prep
-          ? `<button class="svc-btn svc-btn-primary" type="button" data-action="send-request" ${modal.busy ? 'disabled' : ''}>${icon('i-arrow')} ${modal.busy ? 'Sending…' : 'Send request'}</button>
-             <button class="svc-btn" type="button" data-action="copy-request-whisper" ${modal.busy || !whisper ? 'disabled' : ''}>${icon('i-copy')} Copy whisper</button>
+          ? `<button class="svc-btn svc-btn-positive" type="button" data-action="send-request" ${modal.busy ? 'disabled' : ''}>${icon('i-arrow')} ${modal.busy ? 'Sending…' : 'Send request'}</button>
              <button class="svc-btn svc-btn-ghost" type="button" data-action="close-modal" ${modal.busy ? 'disabled' : ''}>Cancel</button>`
           : `<button class="svc-btn svc-btn-primary" type="button" data-action="retry-prepare" data-listing="${esc(listing.id)}" ${modal.loading ? 'disabled' : ''}>${icon('i-refresh')} ${modal.loading ? 'Preparing…' : 'Try again'}</button>
              <button class="svc-btn svc-btn-ghost" type="button" data-action="close-modal">Close</button>`}
@@ -2646,7 +2641,7 @@ function renderIdentityModal() {
                <button class="svc-btn svc-btn-ghost" type="button" data-action="close-modal" ${identity.busy ? 'disabled' : ''}>Close</button>`
             : linked
               ? `<button class="svc-btn svc-btn-primary" type="button" data-action="identity-submit" ${submitDisabled ? 'disabled' : ''}>${icon('i-check')} ${identity.busy ? 'Saving…' : 'Save changes'}</button>
-                 <button class="svc-btn svc-btn-ghost" type="button" data-action="identity-unlink" ${identity.busy ? 'disabled' : ''}>Unlink this PC</button>
+                 <button class="svc-btn svc-btn-danger" type="button" data-action="identity-unlink" ${identity.busy ? 'disabled' : ''}>Unlink this PC</button>
                  <button class="svc-btn svc-btn-danger" type="button" data-action="identity-delete" ${identity.busy ? 'disabled' : ''}>Delete Services data</button>
                  <button class="svc-btn svc-btn-ghost" type="button" data-action="close-modal" ${identity.busy ? 'disabled' : ''}>Close</button>`
               : `<button class="svc-btn svc-btn-primary" type="button" data-action="identity-submit" ${submitDisabled ? 'disabled' : ''}>${icon('i-shield')} ${identity.busy ? 'Linking…' : 'Link identity'}</button>
@@ -4727,11 +4722,6 @@ async function handleClick(event) {
   if (action === 'copy-request') {
     const item = requestFromTarget(target, 'outgoing');
     if (item) void copyWithToast(requestWhisperFor(item), 'Request whisper copied.');
-    return;
-  }
-  if (action === 'copy-request-whisper') {
-    const whisper = state.modal?.type === 'request' ? state.modal.prep?.whisper : '';
-    if (whisper) void copyWithToast(whisper, 'Request whisper copied.');
     return;
   }
   if (action === 'send-request') {

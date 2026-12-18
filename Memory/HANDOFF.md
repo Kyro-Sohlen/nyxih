@@ -2,13 +2,49 @@
 
 **Last updated:** 2026-12-18 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.8** — published 2026-12-18 20:48 UTC (21:48 CET)
-**Working tree / main:** 1.0.8 released (`b9e13960`, tag `v1.0.8`); note follow-up record commit after this file; working tree expected clean after it. 1.0.7 is superseded.
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at release commit `b9e13960`; tag `v1.0.8`
+**Working tree / main:** 1.0.8 released (`b9e13960`, tag `v1.0.8`) with record commit `c908e516`; local working tree currently has uncommitted **1.0.9** work, built as a test installer and awaiting user confirmation (not released/tagged). 1.0.7 is superseded.
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.8 record `c908e516`; tag `v1.0.8`
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.8
-**Installed app:** 1.0.8 local build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-117; running for the user)
+**Installed app:** 1.0.9 local test build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-121; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## 1.0.9 — test build, awaiting user check (not released)
+
+- **Request dialog simplified:** the buyer Send request modal now shows only the
+  seller/item/price, Send request and Cancel (plus errors). Raw whisper, request
+  code, one-click copy and Copy whisper button are removed; direct-send
+  clipboard fallback remains.
+- **Colour semantics:** Companion logged-in GGG button is matte green.
+  Nyxih Blue has matte blue buttons (`#476c90`), in-game currency-toned
+  highlights (`#a99c80`), matte orange warnings/AFK (`#c9855a`), green
+  positives and red negatives. Other themes keep their own button/highlight
+  colours. Services Request/Send request/Accept/Invite/Mark done/complete/review
+  are green; decline/cancel/delete/unlink and Companion Log out are red.
+- **Currency + rarity match the game:** `--currency-text`/`--poe-rarity-currency`
+  = `#a99c80` used for currency amounts/labels throughout (Price Check, GGG
+  cards, Services, Trade/Live Search, Market Info); Price Check price numbers
+  match the Services card style (listing 17px number / 16px coin); GGG 20px,
+  narrow 14px, bulk/sibling 21/16px.
+  Dark themes/fixed GGG cards use sampled in-game rarity colours: magic
+  `#7996fc`, rare `#fcdf54`, unique `#ee6815`; `.rarity-currency` colours
+  currency item names.
+- **Verification:** 556/556 tests; 126 audit checks; validate:data 2/31;
+  release-notes checker ok. Source smoke `SMOKE_OK`, 84 captures, 0 renderer
+  errors, Price 199/57 ms; Services modal/send/fallback, Appearance, theme UI,
+  Search card and light-card flags true. Smoke harness expects no saved role
+  overrides, so the user's existing custom Highlight role was temporarily
+  cleared for smoke and restored. Local
+  `dist-121/Nyxih-1.0.9-setup.exe` (145,520,810 bytes; SHA-256
+  `E861E30C459AA5DAFADB70E741CA9AEB9AFD73C4933934D84DA3CB43C433305C`)
+  installed as 1.0.9.0. Installed smoke `SMOKE_OK`, Price 266/61 ms,
+  0 renderer errors, registry-key/get-state stderr only. State restored from
+  `.smoke/backup-109c-20261218-2345`; Regex 2 files byte-identical; user's
+  custom Highlight role preserved; 1.0.9.0 relaunched. Updated
+  `Documentation/media/services-request.png`.
+- **Next:** user check, then commit `Release Nyxih 1.0.9`, push, tag `v1.0.9`,
+  CI, notes, assets and record. **1.0.8 remains the latest published release.**
 
 ## 1.0.8 — released 2026-12-18 (latest)
 

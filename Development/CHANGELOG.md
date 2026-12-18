@@ -1,5 +1,98 @@
 # Changelog
 
+## 1.0.9 - 2026-12-18 — Cleaner request dialog, green GGG button, Nyxih Blue palette and action colours
+
+### Reported
+
+- The buyer **Send request** popup showed the raw whisper, the request code,
+  "one click" explanation and a **Copy whisper** button. That is noise for the
+  buyer and invites manual chat spam after clicking Send request.
+- In the Companion top bar the logged-in `GGG: <account>` button was still brass
+  rather than matte green.
+- The default theme was called **Nyxih Blue** while its buttons and highlights
+  are matte brown/brass.
+- In Price Check the price number was smaller than its currency icon, and
+  currency numbers/text did not use the in-game Divine Orb currency colour.
+- Price Check rarity colours did not match the in-game PoE 2 rarity palette
+  (magic/rare/unique), and the currency colour was not used for the currency
+  item name, GGG card prices/fees, Services, Trade/Live Search or Market Info.
+
+### Fix
+
+- **Buyer request dialog simplified:** `renderRequestModal` now shows only the
+  seller/item/price row, the error (if preparing or sending failed), **Send
+  request** and **Cancel**. Removed the raw `Whisper:` block, the
+  code/seller-popup paragraph, the one-click/no-retry info box and the **Copy
+  whisper** button (and its `copy-request-whisper` action). Direct send still
+  performs the single whisper; the existing automatic clipboard fallback when
+  direct send fails and the seller-side request desk controls remain.
+- **GGG account button:** `.topbar .ggg-account-btn.is-logged-in` now uses
+  `--good` text, `--good-line` border and `--good-soft` background, matching
+  the Trade Search logged-in label instead of brass. Hover keeps the green.
+- **Nyxih Blue palette:** the default `blue` theme now has matte blue buttons
+  (`#476c90`), in-game currency-toned highlights (`#a99c80`), a matte orange
+  warning/AFK token (`#c9855a`), and keeps its matte green (`#86b892`) and red
+  (`#c47c7c`) semantics. Other premade themes keep their own button colours;
+  the internal id stays `blue`, so saved selections, custom roles and legacy
+  custom-colour migration continue to work. Updated the fallback tokens, theme
+  docs, tests, audit and overlay bundles. Added a theme test for the default
+  palette.
+- **In-game currency and rarity colours:** added `--currency-text` (aliased to
+  `--poe-rarity-currency`) at `#a99c80` and applied it to currency amounts and
+  labels throughout: Price Check listing amounts/median/bulk values, the GGG
+  card price/currency/B-O/fee fields, Services price marks, Trade Search
+  result prices/currency, Live Search prices and Market Info pair/rate text.
+  Currency item names use the new `.rarity-currency` style. Dark theme and
+  fixed GGG-card rarity tokens now use the sampled in-game PoE 2 values:
+  magic `#7996fc`, rare `#fcdf54`, unique `#ee6815`, currency `#a99c80`.
+  Price Check compact listing rows use the Services card price style
+  (17px number, 16px coin); GGG card prices 20px/20px (14px/14px narrow),
+  bulk value 21px/21px, sibling prices 16px/16px.
+  Updated fallback tokens, docs, audit and tests.
+- **Action semantics:** new `.svc-btn-positive` uses the green `--good` tokens
+  for Request, Send request, Accept, Invite, Mark done, buyer completion and
+  review submission. Decline/Cancel request/Delete/Unlink and the Companion
+  **Log out** button keep or now use the red `--danger` styling; generic
+  operations keep the theme button colour. `.svc-btn-publish` already used
+  matte green.
+- **Docs/tests:** `docs/SERVICES-UI.md` and `docs/SERVICES.md` now document the
+  compact buyer dialog; Services UI tests assert the modal lacks the whisper,
+  code, one-click text and copy button; the top-bar test asserts the matte
+  green CSS.
+
+### Verification
+
+- Full suite **556/556 pass**; overlay input audit **126 checks**; `validate:data`
+  2 valid / 31 expected warnings; release-notes checker ok. New
+  `test/currency-style.test.mjs` covers currency colour/size usage; theme and
+  search-card tests cover the sampled in-game rarity palette.
+- **Source smoke:** exit 0, `SMOKE_OK`, 84 captures, 0 renderer errors, 98 true
+  flags, Price 199/57 ms. `servicesRequestModalOk`, `servicesSendRequestOk`,
+  `servicesSendFallbackOk`, `appearanceUiOk`, `themeUiClickOk`, `searchCardOk`,
+  `searchCardLightOk`, `rateBudgetOk`, `priceCorruptedOk`,
+  `lensStaleFocusClickOk` all true. Inspected `nyxih-price-corrupted-unique.png`
+  (in-game orange unique title, currency-tone prices, compact Services-style
+  listing price size),
+  `nyxih-search-card.png` (gold rare titles, in-game rarity colours, currency
+  prices), `nyxih-services-request.png` (seller row + Send request/Cancel only;
+  no whisper/code/copy), `nyxih-companion-account.png` (green GGG button, red
+  Log out) and `nyxih-theme-blue.png` (blue buttons, currency-toned accents).
+- The smoke harness expects the default Appearance state; the user's saved
+  custom Highlight role was temporarily cleared only for the smoke runs and is
+  preserved in the restored state.
+- **Local build:** `dist-121/Nyxih-1.0.9-setup.exe` (145,520,810 bytes;
+  SHA-256 `E861E30C459AA5DAFADB70E741CA9AEB9AFD73C4933934D84DA3CB43C433305C`,
+  `.tools/electron-dist-106`), installed as **1.0.9.0**.
+- **Installed smoke:** exit 0, `SMOKE_OK`, Price 266/61 ms, `rendererErrors: []`,
+  Services modal/send/fallback and Appearance/search flags true; stderr had the
+  known `nyxih:get-state` startup line and four registry-key discovery lines.
+- State backed up before smoke (`.smoke/backup-109c-20261218-2345`) and restored
+  afterward; Regex 2 files byte-identical; user's saved Highlight override
+  preserved; local 1.0.9.0 relaunched. Updated
+  `Documentation/media/services-request.png` from the smoke capture. Pending
+  user check before the 1.0.9 release commit/tag; **1.0.8 remains the latest
+  published release**.
+
 ## 1.0.8 - 2026-12-18 — Price Check quality + PoE 2 unique jewel handling
 
 ### Reported

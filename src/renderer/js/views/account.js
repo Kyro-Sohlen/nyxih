@@ -267,7 +267,7 @@ function render(ctx) {
         <div class="account-status-line"><span class="account-dot is-on"></span> Logged in${auth.account ? ` as <strong>${esc(auth.account)}</strong>` : ''} · ${esc(gameLabel(game))}${auth.league ? ` · ${esc(auth.league)}` : ''}</div>
         <div class="account-actions">
           <button class="btn" type="button" data-account-action="refresh" ${state.loading || busy ? 'disabled' : ''}>${state.loading ? 'Refreshing…' : 'Refresh characters'}</button>
-          <button class="btn" type="button" data-account-action="logout" ${busy ? 'disabled' : ''}>${busy === 'logout' ? 'Logging out…' : 'Log out'}</button>
+      <button class="btn btn-ghost is-danger" type="button" data-account-action="logout" ${busy ? 'disabled' : ''}>${busy === 'logout' ? 'Logging out…' : 'Log out'}</button>
         </div>
         ${state.characters.length
           ? `<label class="account-field">

@@ -21,7 +21,7 @@
   --surface-panel-3: #14181e;
   --surface-deep: #0c0f13;
   --surface-brand-well: #20242b;
-  --surface-glow: rgba(183, 154, 104, 0.08);
+  --surface-glow: rgba(169, 156, 128, 0.08);
   --surface-glow-2: rgba(92, 112, 146, 0.12);
   --surface-head-rgb: 23 27 34;
   --surface-tail-rgb: 9 11 14;
@@ -49,13 +49,13 @@
 
   /* status */
   --good: #86b892;
-  --warn: #d0ac6d;
+  --warn: #c9855a;
   --danger: #c47c7c;
   --good-soft: rgba(134, 184, 146, 0.12);
-  --warn-soft: rgba(208, 172, 109, 0.12);
+  --warn-soft: rgba(201, 133, 90, 0.12);
   --danger-soft: rgba(196, 124, 124, 0.12);
   --good-line: rgba(134, 184, 146, 0.4);
-  --warn-line: rgba(208, 172, 109, 0.4);
+  --warn-line: rgba(201, 133, 90, 0.4);
   --danger-line: rgba(196, 124, 124, 0.4);
   --guide-passive: #e6c37a;
   --guide-spirit: #7cb8e8;
@@ -89,11 +89,12 @@
   --poe-mod-suffix: #78a8e8;
   --poe-mod-corrupt: #d20000;
   --poe-rarity-normal: #c8c8c8;
-  --poe-rarity-magic: #8888ff;
-  --poe-rarity-rare: #ffff77;
-  --poe-rarity-unique: #af6025;
+  --poe-rarity-magic: #7996fc;
+  --poe-rarity-rare: #fcdf54;
+  --poe-rarity-unique: #ee6815;
   --poe-rarity-gem: #1ba29b;
-  --poe-rarity-currency: #aa9e82;
+  --poe-rarity-currency: #a99c80;
+  --currency-text: #a99c80;
   --poe-rarity-divination: #0e8faf;
   --poe-fire: #e06a3a;
   --poe-cold: #7aa7ff;
@@ -118,26 +119,26 @@
   --poe-tier-explicit: #b8b2a6;
 
   /* highlight / accent */
-  --highlight: #b79a68;
-  --highlight-bright: #c4ac83;
-  --highlight-soft: rgba(183, 154, 104, 0.14);
-  --highlight-line: rgba(183, 154, 104, 0.34);
-  --brass: #b79a68;
-  --brass-bright: #c4ac83;
-  --brass-soft: rgba(183, 154, 104, 0.14);
-  --brass-line: rgba(183, 154, 104, 0.34);
-  --selection-bg: rgba(183, 154, 104, 0.28);
-  --focus-ring: rgba(183, 154, 104, 0.5);
+  --highlight: #a99c80;
+  --highlight-bright: #b8ae97;
+  --highlight-soft: rgba(169, 156, 128, 0.14);
+  --highlight-line: rgba(169, 156, 128, 0.34);
+  --brass: #a99c80;
+  --brass-bright: #b8ae97;
+  --brass-soft: rgba(169, 156, 128, 0.14);
+  --brass-line: rgba(169, 156, 128, 0.34);
+  --selection-bg: rgba(169, 156, 128, 0.28);
+  --focus-ring: rgba(169, 156, 128, 0.5);
 
   /* buttons */
-  --button-bg: #a3885c;
-  --button-bg-hover: #ac946c;
-  --button-bg-active: #89724d;
-  --button-fg: #171614;
-  --button-soft: rgba(163, 136, 92, 0.16);
-  --button-soft-hover: rgba(163, 136, 92, 0.24);
-  --button-line: rgba(163, 136, 92, 0.38);
-  --button-line-strong: rgba(163, 136, 92, 0.58);
+  --button-bg: #476c90;
+  --button-bg-hover: #597b9b;
+  --button-bg-active: #3c5b79;
+  --button-fg: #f4f1ea;
+  --button-soft: rgba(71, 108, 144, 0.16);
+  --button-soft-hover: rgba(71, 108, 144, 0.24);
+  --button-line: rgba(71, 108, 144, 0.38);
+  --button-line-strong: rgba(71, 108, 144, 0.58);
 
   /* rail */
   --rail-bg: #0c0f13;

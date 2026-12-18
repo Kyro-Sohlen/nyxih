@@ -1130,7 +1130,7 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
         : null;
     const stackLine =
       stackTotal !== null
-        ? `<div class="muted small stack-worth">You have ×${stackSize} · ≈ <strong>${formatCurrencyValue(stackTotal, view.unit)}</strong> ${esc(unitLabel)}</div>`
+        ? `<div class="muted small stack-worth">You have ×${stackSize} · ≈ <span class="currency-value"><strong>${formatCurrencyValue(stackTotal, view.unit)}</strong> ${esc(unitLabel)}</span></div>`
         : '';
     const sparse = c.source === 'live' && c.sparse;
     const priceLabel =
@@ -1282,7 +1282,7 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
       : null;
   const stackLine =
     stackTotal !== null
-      ? `<div class="muted small stack-worth">You have ×${stackSize} · ≈ <strong>${stackTotal}</strong> ${esc(summary.currency || '')}</div>`
+      ? `<div class="muted small stack-worth">You have ×${stackSize} · ≈ <span class="currency-value"><strong>${stackTotal}</strong> ${esc(summary.currency || '')}</span></div>`
       : '';
   const header = `
       <div class="item-title-row">

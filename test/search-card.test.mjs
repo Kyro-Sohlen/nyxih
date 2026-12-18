@@ -256,9 +256,10 @@ test('Fontin small caps, white/element values, cyan runes, sockets on art and th
   assert.match(card, /--ggg-blue:\s*var\(--poe-mod-explicit\)/);
   assert.match(card, /--poe-mod-explicit:\s*#8c8ce8;/);
   assert.match(card, /--poe-rarity-normal:\s*#c8c8c8;/);
-  assert.match(card, /--poe-rarity-magic:\s*#8888ff;/);
-  assert.match(card, /--poe-rarity-rare:\s*#ffff77;/);
-  assert.match(card, /--poe-rarity-unique:\s*#af6025;/);
+  assert.match(card, /--poe-rarity-magic:\s*#7996fc;/);
+  assert.match(card, /--poe-rarity-rare:\s*#fcdf54;/);
+  assert.match(card, /--poe-rarity-unique:\s*#ee6815;/);
+  assert.match(card, /--poe-rarity-currency:\s*#a99c80;/);
   assert.match(card, /--text:\s*#d6d3cc;/);
   assert.match(card, /--muted:\s*#9aa1ab;/);
   assert.match(card, /--stroke:\s*rgba\(255, 255, 255, 0\.08\);/);
@@ -272,9 +273,9 @@ test('Fontin small caps, white/element values, cyan runes, sockets on art and th
   assert.match(card, /--ggg-side-text:\s*#c4ac83;/);
   assert.match(card, /--ggg-side-label:\s*#b79a68;/);
   assert.match(block('.ggg-side-label'), /color:\s*var\(--ggg-side-label\)/);
-  assert.match(block('.ggg-price'), /color:\s*var\(--ggg-side-text\)/);
-  assert.match(block('.ggg-price strong'), /color:\s*var\(--ggg-side-text\)/);
-  assert.match(block('.ggg-currency'), /color:\s*var\(--ggg-side-text\)/);
+  assert.match(block('.ggg-price'), /color:\s*var\(--poe-rarity-currency\)/);
+  assert.match(block('.ggg-price strong'), /color:\s*var\(--poe-rarity-currency\)/);
+  assert.match(block('.ggg-currency'), /color:\s*var\(--poe-rarity-currency\)/);
   assert.match(block('.ggg-listed'), /color:\s*var\(--ggg-side-text\)/);
   assert.match(block('.ggg-seller .result-account'), /color:\s*var\(--ggg-side-text\)/);
   assert.match(block('.price-detail-ggg'), /background:\s*var\(--well-bg\)/);
@@ -347,7 +348,7 @@ test('Fontin small caps, white/element values, cyan runes, sockets on art and th
   assert.match(block('.ggg-stat strong'), /color:\s*var\(--ggg-blue\)/);
   assert.match(block('.ggg-stat strong'), /font:\s*400 13px\/1\.25 var\(--ggg-sc-font\)/);
   // Buyout, borderless trade panel and colour-mixed action buttons.
-  assert.match(css, /\.ggg-buyout\s*\{[\s\S]*?color:\s*var\(--ggg-gold\)/);
+  assert.match(css, /\.ggg-buyout\s*\{[\s\S]*?color:\s*var\(--poe-rarity-currency\)/);
   assert.match(css, /\.ggg-pricebox\s*\{[\s\S]*?border:\s*0;/);
   assert.match(block('.ggg-seller .result-account'), /color:\s*var\(--ggg-side-text\)/);
   assert.match(block('.ggg-listed'), /color:\s*var\(--ggg-side-text\)/);

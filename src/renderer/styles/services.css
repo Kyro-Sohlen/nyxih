@@ -213,6 +213,16 @@ button { color: inherit; }
 }
 .svc-btn-primary:hover { border-color: var(--button-line-strong); background: var(--button-bg-hover); }
 .svc-btn-primary .icon { color: currentColor; }
+.svc-btn-positive {
+  border-color: color-mix(in srgb, var(--good) 55%, transparent);
+  background: color-mix(in srgb, var(--good) 16%, transparent);
+  color: var(--good);
+}
+.svc-btn-positive:hover {
+  border-color: var(--good);
+  background: color-mix(in srgb, var(--good) 26%, transparent);
+}
+.svc-btn-positive .icon { color: currentColor; }
 .svc-btn-danger { color: var(--danger); border-color: var(--danger-line); }
 .svc-btn-danger:hover { border-color: var(--danger); background: var(--danger-soft); }
 .svc-btn-ghost { background: transparent; border-color: var(--stroke); color: var(--muted); }
@@ -291,8 +301,8 @@ button { color: inherit; }
   font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
 }
 .svc-price { display: flex; align-items: center; gap: 5px; flex: none; margin-left: auto; }
-.svc-price-amount { font: 600 17px var(--font-display); color: var(--highlight-bright); white-space: nowrap; }
-.svc-price-note { color: var(--faint); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.svc-price-amount { font: 600 17px var(--font-display); color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); white-space: nowrap; }
+.svc-price-note { color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
 .svc-card-headline { display: flex; flex-direction: column; gap: 7px; }
 .svc-seller { display: flex; align-items: center; gap: 7px; min-width: 0; }
 .svc-seller .services-avatar { width: 28px; height: 28px; font-size: 12px; }

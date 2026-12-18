@@ -91,6 +91,20 @@ test('legacy theme selections migrate to the new catalogue', () => {
   assert.equal(ThemeKit.normalizeThemeId('nonsense'), 'blue');
 });
 
+test('Nyxih Blue uses matte blue buttons, currency-toned highlights, matte orange warnings, green positives and red negatives', () => {
+  const vars = ThemeKit.resolveTheme('blue', {}).vars;
+  assert.equal(vars['--button-bg'], '#476c90');
+  assert.equal(vars['--highlight'], '#a99c80');
+  assert.equal(vars['--currency-text'], '#a99c80');
+  assert.equal(vars['--poe-rarity-magic'], '#7996fc');
+  assert.equal(vars['--poe-rarity-rare'], '#fcdf54');
+  assert.equal(vars['--poe-rarity-unique'], '#ee6815');
+  assert.equal(vars['--poe-rarity-currency'], '#a99c80');
+  assert.equal(vars['--warn'], '#c9855a');
+  assert.equal(vars['--good'], '#86b892');
+  assert.equal(vars['--danger'], '#c47c7c');
+});
+
 test('every resolved theme keeps readable contrast and light themes are genuinely light', () => {
   const required = [
     '--bg', '--glass', '--surface-panel', '--surface-input', '--surface-top', '--surface-bottom',
@@ -101,7 +115,7 @@ test('every resolved theme keeps readable contrast and light themes are genuinel
     '--scroll-thumb', '--hover-1', '--hover-2', '--hover-3', '--well-bg', '--track-bg',
     '--overlay-backdrop', '--overlay-panel', '--shadow-menu', '--slider-track', '--slider-thumb',
     '--slider-tick', '--guide-passive', '--guide-spirit', '--info', '--info-soft',
-    '--poe-mod-explicit', '--poe-mod-rune', '--poe-rarity-unique', '--poe-tier-1'
+    '--poe-mod-explicit', '--poe-mod-rune', '--poe-rarity-unique', '--currency-text', '--poe-tier-1'
   ];
   for (const theme of ThemeKit.THEMES) {
     const resolved = ThemeKit.resolveTheme(theme.id, {});
@@ -171,7 +185,7 @@ test('matte role overrides blend toward selected palette colours and validate by
 
   // Intensity extremes and malformed input.
   const low = ThemeKit.resolveTheme('blue', { highlight: { color: '#b06a4e', intensity: 0 } });
-  assert.equal(low.vars['--highlight'], '#b79a68');
+  assert.equal(low.vars['--highlight'], '#a99c80');
   const high = ThemeKit.resolveTheme('blue', { highlight: { color: '#b06a4e', intensity: 500 } });
   assert.equal(high.vars['--highlight'], '#b06a4e');
   assert.deepEqual(ThemeKit.normalizeThemeRoles({ title: { color: 'red', intensity: 100 } }, 'blue'), {});
@@ -278,8 +292,8 @@ test('theme source contract: one shared resolver, no custom colour picker, light
   assert.ok(index.indexOf('../shared/themes.js') > 0, 'index loads the shared theme catalogue');
   assert.ok(index.indexOf('../shared/themes.js') < index.indexOf('./js/app.js'), 'catalogue loads before app');
   assert.match(tokens, /--title: #e5e1d8;/);
-  assert.match(tokens, /--button-bg: #a3885c;/);
-  assert.match(tokens, /--highlight: #b79a68;/);
+  assert.match(tokens, /--button-bg: #476c90;/);
+  assert.match(tokens, /--highlight: #a99c80;/);
   assert.doesNotMatch(tokens, /brand-rule-filter|filter:\s*grayscale/, 'brand divider is never filtered');
   assert.doesNotMatch(read('src/shared/themes.js'), /brand-rule-filter/, 'no theme filters the brand divider');
   assert.match(tokens, /\.brand-rule \{/);

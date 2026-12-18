@@ -41,8 +41,8 @@ button, input { font-family: var(--font); }
 .market-pair-icons img { width: 26px; height: 26px; object-fit: contain; }
 .market-pair-arrow { color: var(--faint); }
 .market-pair-copy { display: flex; flex-direction: column; min-width: 0; }
-.market-pair-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 12.5px var(--font); }
-.market-pair-copy span { color: var(--faint); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.market-pair-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 12.5px var(--font); color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); }
+.market-pair-copy span { color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .market-trend { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
 .market-spark { width: 82px; height: 22px; }
 .market-spark path { fill: none; stroke-width: 1.4; }
@@ -69,7 +69,7 @@ button, input { font-family: var(--font); }
 }
 .market-pair-setup select:focus { border-color: var(--brass-line); }
 .pair-swap { width: 30px; padding: 0; }
-.market-ratio { color: var(--muted); }
+.market-ratio { color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); }
 
 .market-select { position: relative; display: flex; }
 .market-select > select { display: none; }
@@ -119,7 +119,7 @@ button, input { font-family: var(--font); }
   background: transparent; color: var(--muted); font: 12px var(--font); text-align: left;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
 }
-.market-fav-pick span { color: var(--brass-bright); font: 12px var(--mono); }
+.market-fav-pick span { color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); font: 12px var(--mono); }
 .market-fav-pick:hover { color: var(--text); border-color: var(--stroke); background: color-mix(in srgb, var(--text) 4%, transparent); }
 .market-fav-remove { width: 20px; height: 22px; padding: 0; border: 0; background: transparent; color: var(--faint); cursor: pointer; }
 .market-fav-remove:hover { color: var(--danger); }
@@ -180,9 +180,9 @@ button, input { font-family: var(--font); }
   border-radius: 0 0 7px 7px; background: var(--surface-deep);
 }
 .market-history-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.market-history-head strong { font: 600 14px var(--font); color: var(--text); }
+.market-history-head strong { font: 600 14px var(--font); color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); }
 .market-history-head .is-up { color: var(--good); } .market-history-head .is-down { color: var(--danger); } .market-history-head .is-flat { color: var(--faint); }
-.market-history-now { margin-left: auto; color: var(--faint); font: 12px var(--mono); }
+.market-history-now { margin-left: auto; color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); font: 12px var(--mono); }
 .market-history-chart { display: block; width: 100%; height: 120px; margin-top: 6px; overflow: visible; }
 .market-history-grid { stroke: var(--stroke); stroke-width: 1; }
 .market-history-line { fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
@@ -212,6 +212,6 @@ button, input { font-family: var(--font); }
 .market-fav-icons img { width: 21px; height: 21px; object-fit: contain; }
 .market-fav-icons .market-icon-fallback { width: 19px; height: 19px; }
 .market-fav-icons .market-icon-fallback svg { width: 13px; height: 13px; }
-.market-fav-rate { margin-left: auto; color: var(--brass-bright); font: 12px var(--mono); }
+.market-fav-rate { margin-left: auto; color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); font: 12px var(--mono); }
 
 .btn.is-mode-active { color: var(--button-fg); border-color: var(--button-line-strong); background: var(--button-bg); }

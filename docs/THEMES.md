@@ -16,6 +16,9 @@ even the game-colour family is tuned down to sit calmly beside the chrome.
 Light themes are listed first, then dark. `Nyxih Blue` remains the default for
 existing users. **Samaritan** is the white / charcoal / signal-red reference
 theme: paper-white surfaces, ink panels, matte red accents and a dark rail.
+Nyxih Blue uses matte blue buttons, the in-game currency tone for highlights and
+currency numbers, matte orange warnings (including AFK), green positive/acceptance
+actions and red decline/delete/negative actions.
 
 | Theme | ID | Mode | Character | Page · card · button · highlight |
 | --- | --- | --- | --- | --- |
@@ -24,7 +27,7 @@ theme: paper-white surfaces, ink panels, matte red accents and a dark rail.
 | **Porcelain** | `porcelain` | Light | Cool pale grey, slate ink and dusty navy. | `#dde0e3` · `#f3f5f6` · `#263038` · `#4b6577` |
 | **Sage** | `sage` | Light | Pale stone green, moss ink and olive accent. | `#dde1d8` · `#f3f5ef` · `#2c3525` · `#5f7448` |
 | **Frost** | `frost` | Light | Icy grey-white, charcoal blue and muted teal. | `#dde2e6` · `#f2f5f7` · `#23333b` · `#426b7a` |
-| **Nyxih Blue** | `blue` | Dark | Deep slate blue with matte brass accents. | `#07080a` · `#101318` · `#a3885c` · `#b79a68` |
+| **Nyxih Blue** | `blue` | Dark | Deep slate blue with matte blue buttons and currency-toned highlights. | `#07080a` · `#101318` · `#476c90` · `#a99c80` |
 | **Graphite** | `graphite` | Dark | Neutral charcoal layers and muted silver. | `#0d0f10` · `#181b1e` · `#8d989f` · `#aab4bc` |
 | **Noir** | `noir` | Dark | Near-black monochrome, bone text, quiet silver. | `#080808` · `#121212` · `#a8a49b` · `#b8b4ab` |
 | **Warm Brass** | `brass` | Dark | Espresso charcoal, antique brass and cream. | `#090806` · `#13110d` · `#a38a5c` · `#b49a6a` |
@@ -38,6 +41,11 @@ theme: paper-white surfaces, ink panels, matte red accents and a dark rail.
 Light themes keep the rail dark in every case, so the N mark, rail icons,
 Discord mark and white Ko-fi cup stay readable and the chrome matches the
 dark-chrome / paper-page look of the reference artwork.
+
+Dark themes and the fixed GGG trade cards use the in-game rarity palette: magic
+`#7996fc`, rare `#fcdf54`, unique `#ee6815` and currency `#a99c80`. Currency
+amounts and labels use the currency tone throughout; in Price Check the price
+number matches the size of its coin icon.
 
 ## Appearance in Settings
 

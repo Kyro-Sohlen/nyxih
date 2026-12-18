@@ -370,7 +370,7 @@
   font-family: var(--font);
   font-size: 15px;
   font-weight: 400;
-  color: var(--brass-bright);
+  color: var(--currency-text, var(--poe-rarity-currency, #a99c80));
   font-variant-numeric: tabular-nums;
 }
 
@@ -394,10 +394,11 @@
   margin-left: 0;
 }
 
-.rarity-rare { color: var(--poe-rarity-rare, #e6d08a); }
-.rarity-unique { color: var(--poe-rarity-unique, #d08a4a); }
-.rarity-magic { color: var(--poe-rarity-magic, #93a8e0); }
+.rarity-rare { color: var(--poe-rarity-rare, #fcdf54); }
+.rarity-unique { color: var(--poe-rarity-unique, #ee6815); }
+.rarity-magic { color: var(--poe-rarity-magic, #7996fc); }
 .rarity-normal { color: var(--poe-rarity-normal, #c9ccd1); }
+.rarity-currency { color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); }
 
 .dust-line {
   margin: 0;
@@ -409,7 +410,7 @@
 }
 
 .dust-line strong {
-  color: var(--highlight-bright, #f0cf8f);
+  color: var(--currency-text, var(--poe-rarity-currency, #a99c80));
   font-weight: 600;
 }
 
@@ -588,7 +589,7 @@
   font-family: var(--font);
   font-size: 15px;
   font-weight: 400;
-  color: var(--brass-bright);
+  color: var(--currency-text, var(--poe-rarity-currency, #a99c80));
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.015em;
 }
@@ -596,7 +597,11 @@
 .price em {
   font-style: normal;
   font-size: 12px;
-  color: var(--muted);
+  color: var(--currency-text, var(--poe-rarity-currency, #a99c80));
+}
+
+.currency-value {
+  color: var(--currency-text, var(--poe-rarity-currency, #a99c80));
 }
 
 .listing-main {
@@ -1037,7 +1042,7 @@
 }
 
 .stack-worth strong {
-  color: var(--brass-bright);
+  color: var(--currency-text, var(--poe-rarity-currency, #a99c80));
 }
 
 .price-alert {
@@ -3623,7 +3628,7 @@
 }
 .item-median-amount { font-size: 20px; }
 .item-median .from { font-size: 12.5px; }
-.item-median-currency { color: var(--muted); font-size: 12.5px; }
+.item-median-currency { color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); font-size: 12.5px; }
 .item-median .coin { display: none; }
 .price .coin { width: 26px; height: 26px; }
 .price-amount { font-size: 22px; }
@@ -3633,13 +3638,27 @@
   --price-text: 13px;
   font-size: var(--price-text);
 }
-.popup-shell *:not(svg):not(svg *):not(.ggg-card):not(.ggg-card *):not(.price-detail-ggg):not(.price-detail-ggg *):not(.item-price):not(.item-price *):not(.rate-budget-row):not(.rate-budget-row *) {
+.popup-shell *:not(svg):not(svg *):not(.ggg-card):not(.ggg-card *):not(.price-detail-ggg):not(.price-detail-ggg *):not(.item-price):not(.item-price *):not(.rate-budget-row):not(.rate-budget-row *):not(.price-amount):not(.sibling-price) {
   font-size: var(--price-text) !important;
   line-height: 1.4;
 }
 .popup-shell .item-title {
   font-size: 16px !important;
   line-height: 1.25;
+}
+.popup-shell .listing-head .price-amount {
+  font-size: 17px !important;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1;
+}
+.popup-shell .listing-head .price .coin {
+  width: 16px;
+  height: 16px;
+}
+.popup-shell .sibling-price {
+  font-size: 16px !important;
+  line-height: 1;
 }
 /* Bulk Value line: label + amount + currency icon are the primary number in
    that card, so they sit above the universal 13px popup text. */
@@ -3657,8 +3676,9 @@
   font-size: 13px;
 }
 .popup-shell .currency-side .item-price strong {
-  font-size: 19px;
+  font-size: 21px;
   line-height: 1.15;
+  color: var(--currency-text, var(--poe-rarity-currency, #a99c80));
 }
 .popup-shell .currency-side .item-price .coin {
   width: 21px;

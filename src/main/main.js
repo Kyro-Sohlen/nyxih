@@ -8200,7 +8200,7 @@ let priceTrapOk = false;
         getComputedStyle(card.querySelector('.ggg-side')).backgroundColor === 'rgba(0, 0, 0, 0.5)' &&
         getComputedStyle(card).backgroundImage === 'none' &&
         getComputedStyle(card.querySelector('.ggg-side-label')).color === 'rgb(183, 154, 104)' &&
-        getComputedStyle(card.querySelector('.ggg-price')).color === 'rgb(196, 172, 131)' &&
+        getComputedStyle(card.querySelector('.ggg-price')).color === 'rgb(169, 156, 128)' &&
         getComputedStyle(card.querySelector('.ggg-listed')).color === 'rgb(196, 172, 131)' &&
         getComputedStyle(card.querySelector('.ggg-head')).backgroundColor === 'rgba(0, 0, 0, 0)' &&
         getComputedStyle(card.querySelector('.ggg-title')).fontFamily.toLowerCase().includes('fontin smallcaps') &&
@@ -8258,10 +8258,10 @@ let priceTrapOk = false;
         cs(card.querySelector('.ggg-item'))?.backgroundColor === 'rgba(0, 0, 0, 0.5)' &&
         cs(card.querySelector('.ggg-side'))?.backgroundColor === 'rgba(0, 0, 0, 0.5)' &&
         cs(card).backgroundImage === 'none' &&
-        cs(title)?.color === 'rgb(255, 255, 119)' &&
+        cs(title)?.color === 'rgb(252, 223, 84)' &&
         cs(mod)?.color === 'rgb(140, 140, 232)' &&
         cs(label)?.color === 'rgb(183, 154, 104)' &&
-        cs(price)?.color === 'rgb(196, 172, 131)' &&
+        cs(price)?.color === 'rgb(169, 156, 128)' &&
         cs(listed)?.color === 'rgb(196, 172, 131)';
     })()`);
     await capture(searchWindow, 'search-card-samaritan');
@@ -8853,16 +8853,14 @@ let priceTrapOk = false;
     await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-card [data-action=\"request\"][data-listing=\"lst_smoke_trial\"]')", { label: 'trial request button' });
     await wait(300);
     await svcClick(servicesWindow, '.svc-card [data-action="request"][data-listing="lst_smoke_trial"]');
-    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Send request\"] .svc-whisper')", { label: 'request modal prepared' });
+    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Send request\"] [data-action=\"send-request\"]')", { label: 'request modal prepared' });
     await wait(220);
     await checkNoCommunityLinks('request modal', servicesWindow, '.svc-modal ');
     const prepareState = await svcEval(
       servicesWindow,
       `(() => {
         const modal = document.querySelector('.svc-modal[aria-label="Send request"]');
-        const whisper = modal?.querySelector('.svc-whisper')?.innerText.replace(/\\s+/g, ' ').trim() || '';
         return {
-          whisper,
           hasSend: !!modal?.querySelector('[data-action="send-request"]'),
           hasCopy: !!modal?.querySelector('[data-action="copy-request-whisper"]'),
           body: modal?.innerText || ''
@@ -8871,9 +8869,12 @@ let priceTrapOk = false;
     );
     const sendsAtPrepare = svcGameA.state.sends.slice();
     servicesRequestModalOk = Boolean(
-      prepareState.whisper.includes(trialWhisper) &&
-        prepareState.hasSend &&
-        prepareState.hasCopy &&
+      prepareState.hasSend &&
+        !prepareState.hasCopy &&
+        !prepareState.body.includes('/w ') &&
+        !prepareState.body.includes('Whisper:') &&
+        !prepareState.body.includes('One click') &&
+        !prepareState.body.includes('is attached to this request') &&
         sendsAtPrepare.length === 0 &&
         !prepareState.body.includes('Nyxih request #')
     );
@@ -8930,7 +8931,7 @@ let priceTrapOk = false;
     await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-card [data-action=\"request\"][data-listing=\"lst_smoke_boss\"]')", { label: 'boss request button' });
     await wait(300);
     await svcClick(servicesWindow, '.svc-card [data-action="request"][data-listing="lst_smoke_boss"]');
-    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Send request\"] .svc-whisper')", { label: 'boss request modal' });
+    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Send request\"] [data-action=\"send-request\"]')", { label: 'boss request modal' });
     await wait(200);
     svcGameA.state.failSends = true;
     await svcClick(servicesWindow, '[data-action="send-request"]');

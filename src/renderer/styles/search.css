@@ -243,10 +243,10 @@ button, input, select { font-family: var(--font); }
 .result-mods { display: flex; flex-direction: column; gap: 1px; margin-top: 3px; color: var(--muted);  line-height: 1.3; }
 .result-price {
   display: flex; align-items: center; gap: 4px; align-self: center;
-  color: var(--brass-bright); font: 14px var(--mono); white-space: nowrap;
+  color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); font: 14px var(--mono); white-space: nowrap;
 }
 .result-price .coin { width: 18px; height: 18px; }
-.result-currency { color: var(--muted); font: 12px var(--font); }
+.result-currency { color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); font: 12px var(--font); }
 .result-actions { grid-column: 2 / span 2; display: flex; gap: 5px; margin-top: 5px; }
 .result-action {
   display: grid; place-items: center;
@@ -450,7 +450,7 @@ html, body { font-size: 14px; }
 .preview-mods { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 7px; font-size: 12.5px; line-height: 1.45; text-align: center; }
 .preview-footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 7px; padding-top: 6px; border-top: 1px solid var(--stroke); }
 .result-side .result-account { color: var(--faint); font-size: 12px; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.result-side .result-price { font: 14px var(--mono); color: var(--brass-bright); }
+.result-side .result-price { font: 14px var(--mono); color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); }
 
 /* Nyxih custom dropdowns: native <select> popups need window activation. */
 .nyxih-select { position: relative; width: 100%; min-width: 0; display: flex; }
@@ -659,7 +659,7 @@ html, body { font-size: 14px; }
 .preview-footer { margin-top: 10px; padding-top: 8px; gap: 5px; }
 .preview-trade { gap: 7px; }
 .preview-trade-seller { margin-bottom: 2px; }
-.preview-trade .result-price strong { font-weight: 500; font-size: 16px; color: var(--highlight-bright); }
+.preview-trade .result-price strong { font-weight: 500; font-size: 16px; color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); }
 .preview-trade .result-price { gap: 5px; }
 .preview-trade .result-actions { margin-top: 1px; }
 .preview-fee { margin-top: 1px; }
@@ -681,7 +681,7 @@ html, body { font-size: 14px; }
   display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 3px;
 }
 .preview-trade .result-price { gap: 5px; font: 16px var(--mono); }
-.preview-trade .result-price strong { font-weight: 500; color: var(--highlight-bright); font-size: 16px; }
+.preview-trade .result-price strong { font-weight: 500; color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); font-size: 16px; }
 .preview-trade .result-price .coin { width: 20px; height: 20px; }
 .preview-trade .result-actions { display: flex; flex-direction: row; justify-content: flex-end; gap: 5px; margin: 0; }
 .preview-trade .result-action { width: 34px; height: 32px; }

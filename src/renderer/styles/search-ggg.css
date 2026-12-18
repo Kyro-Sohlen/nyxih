@@ -121,9 +121,10 @@
   --poe-mod-suffix: #78a8e8;
   --poe-mod-corrupt: #d20000;
   --poe-rarity-normal: #c8c8c8;
-  --poe-rarity-magic: #8888ff;
-  --poe-rarity-rare: #ffff77;
-  --poe-rarity-unique: #af6025;
+  --poe-rarity-magic: #7996fc;
+  --poe-rarity-rare: #fcdf54;
+  --poe-rarity-unique: #ee6815;
+  --poe-rarity-currency: #a99c80;
   --poe-fire: #e06a3a;
   --poe-cold: #7aa7ff;
   --poe-lightning: #e5c07b;
@@ -598,7 +599,7 @@
 
 .ggg-buyout {
   margin-top: 4px;
-  color: var(--ggg-gold);
+  color: var(--poe-rarity-currency);
   font: 400 12.5px/1.35 var(--ggg-sc-font);
   letter-spacing: .03em;
 }
@@ -671,22 +672,22 @@
   padding: 2px 0;
   background: transparent;
   border-radius: 0;
-  color: var(--ggg-side-text);
+  color: var(--poe-rarity-currency);
   font: 14.5px/1.25 var(--ggg-font);
   white-space: nowrap;
 }
-.ggg-price strong { flex: none; font-weight: 400; color: var(--ggg-side-text); }
+.ggg-price strong { flex: none; font-weight: 400; color: var(--poe-rarity-currency); font-size: 20px; line-height: 1; }
 .ggg-price .coin { flex: none; width: 20px; height: 20px; }
 .ggg-currency {
   min-width: 0;
-  color: var(--ggg-side-text);
+  color: var(--poe-rarity-currency);
   /* Very long currency names wrap instead of being cut off in the narrow
      1400px price column; common names still sit on one line. */
   overflow-wrap: anywhere;
   white-space: normal;
 }
-.ggg-fee { margin-top: 2px; color: var(--warn); font: 12px/1.35 var(--ggg-font); }
-.ggg-fee strong { color: var(--warn); font-weight: 400; }
+.ggg-fee { margin-top: 2px; color: var(--poe-rarity-currency); font: 12px/1.35 var(--ggg-font); }
+.ggg-fee strong { color: var(--poe-rarity-currency); font-weight: 400; }
 .ggg-seller { display: flex; align-items: center; justify-content: center; gap: 4px; max-width: 100%; margin-top: 2px; }
 .ggg-seller .result-account {
   max-width: 100%;
@@ -763,6 +764,7 @@
   .ggg-side-label { display: none; }
   .ggg-price { gap: 3px; padding: 2px 2px; font-size: 12px; }
   .ggg-price .coin { width: 14px; height: 14px; }
+  .ggg-price strong { font-size: 14px; }
   .ggg-currency { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ggg-seller .result-account { max-width: 88px; }
   .ggg-listed { font-size: 12px; }

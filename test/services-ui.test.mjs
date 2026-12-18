@@ -1041,7 +1041,7 @@ test('Initial render shows checking/loading states before the first bridge respo
 
 /* ---------- request modal ---------- */
 
-test('Request modal prepares, sends one request, shows copy fallback and cancels on close', async () => {
+test('Request modal shows only the seller, sends one request, shows copy fallback and cancels on close', async () => {
   const calls = [];
   let prepareResult = null;
   let sendResult = null;
@@ -1084,13 +1084,16 @@ test('Request modal prepares, sends one request, shows copy fallback and cancels
   assert.equal(svc.state.modal.loading, false);
   let modalHtml = svc.renderRequestModal();
   assert.match(modalHtml, /Send request/);
-  assert.match(modalHtml, /Copy whisper/);
-  assert.match(modalHtml, /\/w VaalQueen requests: Boss carry — The Arbiter — 2 Divine/);
-  assert.match(modalHtml, /One click, one request/);
-  assert.match(modalHtml, /No retries and no auto-invite/);
+  assert.doesNotMatch(modalHtml, /Copy whisper/);
+  assert.doesNotMatch(modalHtml, /\/w VaalQueen requests/);
+  assert.doesNotMatch(modalHtml, /Whisper:/);
+  assert.doesNotMatch(modalHtml, /One click, one request/);
+  assert.doesNotMatch(modalHtml, /No retries and no auto-invite/);
+  assert.doesNotMatch(modalHtml, /NX-NEW12345|is attached to this request/);
   assert.doesNotMatch(modalHtml, /Preview mode sends nothing/);
   assert.match(modalHtml, /data-action="send-request"/);
-  assert.match(modalHtml, /data-action="copy-request-whisper"/);
+  assert.match(modalHtml, /class="svc-btn svc-btn-positive" type="button" data-action="send-request"/);
+  assert.doesNotMatch(modalHtml, /data-action="copy-request-whisper"/);
 
   // Successful direct send.
   sendResult = { ok: true, gameAction: { attempted: true, ok: true, copied: false }, request: { id: 'req_new', status: 'pending' }, notice: '' };
@@ -2378,8 +2381,17 @@ test('Post new labels, sidebar online row, empty-state plus icon and matte green
   assert.match(css, /\.services-empty \.svc-btn \.icon \{ width: 14px; height: 14px; color: currentColor; \}/);
   assert.match(css, /\.svc-btn \.icon \{ width: 14px; height: 14px; color: currentColor; \}/);
   assert.match(css, /\.svc-btn-primary \.icon \{ color: currentColor; \}/);
+  assert.match(css, /\.svc-btn-positive \{[\s\S]*?border-color: color-mix\(in srgb, var\(--good\) 55%, transparent\);[\s\S]*?background: color-mix\(in srgb, var\(--good\) 16%, transparent\);[\s\S]*?color: var\(--good\);/);
+  assert.match(css, /\.svc-btn-positive:hover \{[\s\S]*?border-color: var\(--good\);[\s\S]*?background: color-mix\(in srgb, var\(--good\) 26%, transparent\);/);
   assert.match(css, /\.svc-btn-publish \{[\s\S]*?height: 46px;[\s\S]*?background: #4c7659;/);
   assert.match(css, /\.svc-btn-publish \.icon \{[\s\S]*?color: currentColor;/);
+  for (const action of ['request', 'send-request', 'accept', 'invite', 'mark-done', 'buyer-complete', 'review-submit']) {
+    assert.match(js, new RegExp(`svc-btn-positive[^"]*"[^>]*data-action="${action}"`), `${action} is a green positive action`);
+  }
+  for (const action of ['decline', 'cancel-outgoing', 'delete-listing', 'delete-listing-confirm', 'identity-confirm-unlink', 'identity-confirm-delete', 'identity-unlink', 'identity-delete']) {
+    assert.match(js, new RegExp(`svc-btn-danger[^"]*"[^>]*data-action="${action}"`), `${action} is a red negative action`);
+  }
+  assert.match(read('src/renderer/js/views/account.js'), /class="btn btn-ghost is-danger"[^>]*data-account-action="logout"/);
 });
 
 /* ---------- my listings ---------- */
@@ -3130,6 +3142,10 @@ test('Companion rail carries Discord and official Ko-fi cup buttons with a divid
   // neutral (not red) close hover. components.css loads after base.css, so the
   // topbar close rules stay scoped under `.topbar`.
   const baseCss = read('src/renderer/styles/base.css');
+  const gggLoggedIn = baseCss.match(/\.topbar \.ggg-account-btn\.is-logged-in \{[\s\S]*?\n\}/)?.[0] || '';
+  assert.match(gggLoggedIn, /color: var\(--good\);/);
+  assert.match(gggLoggedIn, /border-color: var\(--good-line/);
+  assert.match(gggLoggedIn, /background: var\(--good-soft\);/);
   assert.ok(index.indexOf('./styles/base.css') < index.indexOf('./styles/components.css'), 'components.css loads after base.css');
   const topbarRule = baseCss.match(/\.topbar \{[\s\S]*?\n\}/)[0];
   const paddingRight = Number((topbarRule.match(/padding:\s*\d+px\s+(\d+)px\s+\d+px\s+\d+px/) || [])[1]);

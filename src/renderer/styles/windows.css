@@ -447,7 +447,7 @@
 }
 
 .sibling-price {
-  color: var(--brass-bright);
+  color: var(--currency-text, var(--poe-rarity-currency, #a99c80));
   font-size: 13.5px;
   white-space: nowrap;
 }
@@ -647,7 +647,7 @@
 
 .item-price strong {
   font-size: 18px;
-  color: var(--text);
+  color: var(--currency-text, var(--poe-rarity-currency, #a99c80));
 }
 
 .coin {

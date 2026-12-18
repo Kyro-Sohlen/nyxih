@@ -657,9 +657,9 @@ check(
     const settingsView = read('src/renderer/js/views/settings.js');
     const compareCss = read('src/renderer/styles/compare.css');
     return (
-      tokens.includes('--brass: #b79a68') &&
+      tokens.includes('--brass: #a99c80') &&
         tokens.includes('--title: #e5e1d8') &&
-        tokens.includes('--button-bg: #a3885c') &&
+        tokens.includes('--button-bg: #476c90') &&
         tokens.includes('--poe-mod-explicit: #8c8ce8') &&
         !tokens.includes('brand-rule-filter') &&
         !shared.includes('brand-rule-filter') &&
@@ -1102,7 +1102,7 @@ check(
       read('src/renderer/styles/search-ggg.css').includes('--ggg-side-text: #c4ac83;') &&
       read('src/renderer/styles/search-ggg.css').includes('--ggg-side-label: #b79a68;') &&
       read('src/renderer/styles/search-ggg.css').includes('--poe-mod-explicit: #8c8ce8;') &&
-      read('src/renderer/styles/search-ggg.css').includes('--poe-rarity-rare: #ffff77;') &&
+      read('src/renderer/styles/search-ggg.css').includes('--poe-rarity-rare: #fcdf54;') &&
       read('src/renderer/styles/search-ggg.css').includes('--text: #d6d3cc;') &&
     read('src/renderer/styles/search-ggg.css').includes('border-left: 2px solid var(--stroke-strong)') &&
     read('src/renderer/styles/search-ggg.css').includes('.ggg-head {') &&

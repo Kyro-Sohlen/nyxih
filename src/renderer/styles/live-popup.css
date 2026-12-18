@@ -278,7 +278,7 @@ body {
   gap: 3px;
   max-width: 108px;
   overflow: hidden;
-  color: var(--brass-bright);
+  color: var(--currency-text, var(--poe-rarity-currency, #a99c80));
   font-size: 12px;
   font-weight: 600;
   text-overflow: ellipsis;

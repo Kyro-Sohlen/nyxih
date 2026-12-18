@@ -289,8 +289,10 @@ automatically in the game.
    `POST /listings/:id/request`. The server checks buyer/seller are in game and
    linked, not self, rate limits, one pending request per buyer/listing; it
    creates an unguessable code (e.g. `NX-7K3F2A`) and returns the whisper text
-   plus the seller's current character. **Copy whisper** is always available as
-   a fallback.
+   plus the seller's current character. The buyer dialog itself shows only the
+   seller/item and **Send request** / **Cancel**; the raw whisper, code and a
+   Copy whisper button are not shown. If direct send fails, Nyxih copies the
+   whisper once as an automatic fallback.
 2. **Buyer's Nyxih sends one whisper** as a single game action on that click:
    `/w SellerCharacter requests: <short listing summary>` (no product name and
    no code in the first whisper — per user request; e.g.

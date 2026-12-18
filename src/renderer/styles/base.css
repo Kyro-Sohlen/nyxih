@@ -395,7 +395,13 @@ body.transparent-window {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.ggg-account-btn.is-logged-in {
-  color: var(--brass-bright);
-  border-color: var(--brass-line, var(--stroke-strong));
+.topbar .ggg-account-btn.is-logged-in {
+  color: var(--good);
+  border-color: var(--good-line, var(--stroke-strong));
+  background: var(--good-soft);
+}
+.topbar .ggg-account-btn.is-logged-in:hover {
+  color: var(--good);
+  border-color: var(--good-line, var(--stroke-strong));
+  background: var(--good-soft);
 }

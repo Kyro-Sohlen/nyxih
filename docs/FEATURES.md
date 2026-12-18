@@ -1,10 +1,36 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.8 (2026-12-18)
+**Status:** current as of 1.0.9 (2026-12-18)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.9 highlights (2026-12-18)
+
+- **Buyer Send request dialog simplified.** The popup no longer shows the raw
+  whisper line, request code, one-click explanation or a **Copy whisper**
+  button. It keeps only the seller/item summary, **Send request** and
+  **Cancel** (with the existing error states). Direct send still performs one
+  whisper, with the automatic clipboard fallback when direct send fails.
+- **Companion GGG identity in matte green.** A logged-in
+  `GGG: <account>` top-bar button now uses the green status colour and border,
+  matching the Trade Search account label.
+- **Service actions use semantics:** Request, Send request, Accept, Invite,
+  Mark done, buyer completion and review submission are matte green; Decline,
+  Cancel request, Delete, Unlink and Log out are matte red; generic operations
+  keep the theme's button colour.
+- **Currency and rarity colours match the game.** Currency amounts and labels
+  use the in-game currency tone (`#a99c80`) in Price Check, Services,
+  Trade/Live Search and Market Info; Price Check compact listing prices use
+  the Services card size (17px number / 16px coin). Dark themes and fixed trade
+  cards use the in-game rarity palette
+  (magic `#7996fc`, rare `#fcdf54`, unique `#ee6815`), and currency item names
+  use the currency colour.
+- **Nyxih Blue palette:** matte blue buttons, in-game currency-toned highlights,
+  matte orange warnings/AFK, matte green positive/acceptance actions and matte
+  red decline/delete/negative actions. Other themes keep their own button and
+  highlight colours; the saved theme id (`blue`) is unchanged.
 
 ## 1.0.8 highlights (2026-12-18)
 

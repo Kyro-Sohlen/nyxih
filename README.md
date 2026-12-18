@@ -68,6 +68,34 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.9
+
+- **Cleaner buyer request dialog.** Clicking **Request** now opens a compact Send
+  request dialog with only the seller/item details, **Send request** and
+  **Cancel**. The raw whisper, request code, one-click explanation and **Copy
+  whisper** button are gone; sending still performs the same single whisper, and
+  the automatic clipboard fallback remains only for a failed direct send.
+- **GGG account is green in the Companion.** The logged-in `GGG: <account>`
+  top-bar button now uses the matte green status colour instead of brass.
+- **Actions read at a glance.** Services positive/acceptance actions (Request,
+  Send request, Accept, Invite, Mark done, I got the service, Post review) use
+  matte green; Decline, Cancel request, Delete and Unlink use matte red; generic
+  buttons keep the theme colour.
+- **Currency and rarity colours match the game.** Currency amounts and labels
+  everywhere use the in-game currency tan (`#a99c80`) — Price Check, Services,
+  Trade/Live Search and Market Info — and Price Check's compact listing prices
+  now use the same 17px number / 16px coin size as Services listing cards.
+  Dark themes and the fixed trade cards use the
+  in-game rarity palette (magic `#7996fc`, rare `#fcdf54`, unique `#ee6815`),
+  and currency item names use the currency tan.
+- **Nyxih Blue:** matte blue buttons, in-game currency-toned highlights, matte
+  orange warnings/AFK, matte green positive/acceptance actions and matte red
+  decline/delete/negative actions. Other themes keep their own button and
+  highlight colours, and the saved theme id is unchanged.
+- Everything from 1.0.8 remains: checkable Price Check quality, PoE 2 unique
+  jewel handling, Pale OCR/affinity fixes, preserved corrupted flags and
+  single-flight Alt+S screen checks.
+
 ## Status: 1.0.8
 
 - **Price Check quality filter (1.0.8).** Quality now has its own checkable
