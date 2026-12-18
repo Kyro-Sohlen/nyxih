@@ -2153,24 +2153,39 @@ async function openPriceCheck(options = {}) {
   });
 }
 
+// Alt+S waits on Windows' snipping overlay. Pressing the hotkey again while a
+// capture is already pending used to open overlapping captures; one selection
+// then woke every waiting capture and launched several price checks at once.
+// Keep one screen-snip capture in flight at a time.
+let snipCheckInFlight = false;
+
 async function openSnipCheck() {
   writeHotkeyDebug({ event: 'fired', action: 'screenCheck' });
+  if (snipCheckInFlight) {
+    writeHotkeyDebug({ event: 'snip-busy' });
+    return;
+  }
+  snipCheckInFlight = true;
   const game = settingsStore.get().gameProfile === 'poe2' ? 'poe2' : 'poe1';
   let itemText = null;
   let errorText = null;
   try {
-    // Alt+S is strictly the selected-area path. Never fall back to a full-screen
-    // capture: that would read chat/UI outside the user's selection.
-    itemText = await snip.readSnipItemText(game);
-    writeHotkeyDebug({ event: 'snip-selected', chars: itemText ? itemText.length : 0 });
-  } catch (snipError) {
-    writeHotkeyDebug({ event: 'snip-error', error: snipError.message });
-    errorText =
-      `Selected area could not be read: ${snipError.message}. ` +
-      'Select the item name, base type and modifiers together.';
+    try {
+      // Alt+S is strictly the selected-area path. Never fall back to a full-screen
+      // capture: that would read chat/UI outside the user's selection.
+      itemText = await snip.readSnipItemText(game);
+      writeHotkeyDebug({ event: 'snip-selected', chars: itemText ? itemText.length : 0 });
+    } catch (snipError) {
+      writeHotkeyDebug({ event: 'snip-error', error: snipError.message });
+      errorText =
+        `Selected area could not be read: ${snipError.message}. ` +
+        'Select the item name, base type and modifiers together.';
+    }
+    await focusGame(game).catch(() => {});
+    await openPriceCheck({ itemText: itemText || '', errorText, fromScreen: true });
+  } finally {
+    snipCheckInFlight = false;
   }
-  await focusGame(game).catch(() => {});
-  await openPriceCheck({ itemText: itemText || '', errorText, fromScreen: true });
 }
 
 function closePrice() {

@@ -207,6 +207,13 @@ function effectiveStatBounds(bands, values, text) {
  * @param {string} raw clipboard text
  * @returns {{ok: boolean, reason?: string, item?: object}}
  */
+function normalizeNamePunctuation(value) {
+  return String(value || '')
+    .replace(/[\u2018\u2019\u02bc]/g, "'")
+    .replace(/[\u2013\u2014]/g, '-')
+    .trim();
+}
+
 function parseItem(raw, { game = 'poe1' } = {}) {
   if (typeof raw !== 'string' || !raw.trim()) return { ok: false, reason: 'empty' };
 
@@ -266,10 +273,10 @@ function parseItem(raw, { game = 'poe1' } = {}) {
   if (item.rarity === 'rare' || item.rarity === 'unique' || item.rarity === 'magic') {
     // Magic items print the affixed name and then the base type, exactly like
     // rares. Using the magic name as a trade base type is always wrong.
-    item.name = nameLines[0] || '';
-    item.baseType = nameLines[1] || item.name;
+    item.name = normalizeNamePunctuation(nameLines[0] || '');
+    item.baseType = normalizeNamePunctuation(nameLines[1] || item.name);
   } else {
-    item.baseType = nameLines[0] || '';
+    item.baseType = normalizeNamePunctuation(nameLines[0] || '');
   }
 
   // Variant prefixes are not part of the unique's trade name: "Foulborn Great

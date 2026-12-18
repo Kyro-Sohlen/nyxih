@@ -68,6 +68,35 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.8
+
+- **Price Check quality filter (1.0.8).** Quality now has its own checkable
+  control next to ilvl (`Qlt.` + editable minimum). It is sent in the correct
+  trade filter group — PoE 2 `type_filters.quality`, PoE 1
+  `misc_filters.quality` — so it actually narrows the search. This matters most
+  for flasks and other quality-sensitive items at league start.
+- **PoE 2 unique jewels handled reliably.** The unique-jewel list resolves to
+  the correct Jewel bases, including Pale Sovereign's Demand, Against the
+  Darkness, Flesh Crucible, From Nothing, Heart of the Well, Megalomaniac,
+  Prism of Belief, Grand Spectrum, Heroic Tragedy, Split Personality, The
+  Adorned, Undying Hate and Voices. OCR names that drop or curly-change
+  apostrophes are repaired to the official name, and runtime-only jewels no
+  longer spend an extra live search/fetch to build a layout (so they do not
+  burn trade rate budget). Pale's affinity grants are treated as unique explicit
+  mods (not runes), and OCR now preserves the Corrupted flag — previously a
+  corrupted Pale was priced against uncorrupted listings. Pale itself defaults
+  to both corrupted and uncorrupted copies because the affinities, not the
+  corruption, set its value.
+- **Calmer rate-limit feedback:** GGG's short 3-searches-per-5-seconds account
+  throttle is waited out silently instead of showing "Budget full"; only a real
+  GGG block or a long wait shows the warning.
+- **One screen snip, one search:** Alt+S screen checks are single-flight. A
+  queued selection can no longer launch several price checks at once (which had
+  consumed the short GGG search throttle in under a second).
+- Everything from 1.0.7 remains: instant travel, reliable account characters,
+  local session persistence/cleanup, Companion-driven Services identity, inline
+  travel/sold feedback, green Trade account label and focus-aware AFK clearing.
+
 ## Status: 1.0.7
 
 - **1.0.7 — reliable login, instant travel, and a cleaner Services identity.**

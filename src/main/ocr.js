@@ -228,7 +228,11 @@ async function buildFromFile(file, catalog) {
         forcedRarity = 'unique';
         // OCR may read a chat line behind the tooltip as the item name. Gold +
         // known base lets us recover the real unique from an exact name match.
-        const norm = (value) => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+        const norm = (value) => String(value || '')
+          .toLowerCase()
+          .replace(/['\u2018\u2019\u02bc`]/g, '')
+          .replace(/[^a-z0-9]+/g, ' ')
+          .trim();
         const matched = candidates
           .filter((candidate) => lines.some((line) => norm(line).includes(norm(candidate))))
           .sort((a, b) => norm(b).length - norm(a).length)[0];

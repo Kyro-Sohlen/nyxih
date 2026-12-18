@@ -2566,7 +2566,7 @@ check(
   'A 405/403 refusal must become a temporary block with no ladder retries, old price checks must stop when superseded, and search pacing must stay within the conservative IP safety window'
 );
 check(
-  'Price Check shows a quiet GGG request-budget warning as small centered text under Search only when the search budget is full or searches are paused (background fetch/exchange activity never triggers it), with no numeric values and no progress bar',
+  'Price Check shows a quiet GGG request-budget warning as small centered text under Search only when searches are paused or a long wait is pending (short 3-per-5-seconds account cooldowns are waited out quietly; background fetch/exchange activity never triggers it), with no numeric values and no progress bar',
   (() => {
     const limiter = read('src/main/trade/limiter.js');
     const http = read('src/main/trade/http.js');
@@ -2592,7 +2592,8 @@ check(
       ipc.includes("ipcMain.handle('nyxih:trade:budget', () => tradeBudget());") &&
       preload.includes("tradeBudget: () => ipcRenderer.invoke('nyxih:trade:budget')") &&
       helper.includes("export const RATE_BUDGET_FULL_NOTE = 'Budget full — wait a moment before new requests.';") &&
-      helper.includes('const full = Boolean(budget && (budget.blocked || budget.exhausted)) || used >= 0.995;') &&
+    helper.includes('const longWait = !Number.isFinite(cooldownMs) || cooldownMs > 10_000;') &&
+    helper.includes("const full = Boolean(budget && budget.blocked) || Boolean(budget && budget.exhausted && longWait) || (used >= 0.995 && longWait);") &&
       helper.includes('hidden: !full') &&
       helper.includes('almost full') === false &&
       html.includes('id="rate-budget-row" data-state="ok" hidden') &&
@@ -2624,7 +2625,7 @@ check(
       main.includes("['ok', 'full'].includes(budgetState.state)") &&
       main.includes("if (!rateBudgetOk) throw new Error('Price Check request-budget warning strip is missing or showing while comfortable');") &&
       main.includes("warningVisual.text.includes('Budget full')") &&
-      tests.includes('budget warning is hidden while comfortable and shows a numeric-free note only when search is full or paused') &&
+      tests.includes('budget warning stays hidden for short account cooldowns and shows a numeric-free note only for long or blocked waits') &&
       tests.includes('the budget warning is wired through GGG limits, IPC and a hidden-by-default text line under Search') &&
       read('docs/PRICE-CHECK-REFUSALS.md').includes('Quiet budget warning') &&
       read('docs/PRICE-CHECK-REFUSALS.md').includes('search budget is actually full or paused') &&

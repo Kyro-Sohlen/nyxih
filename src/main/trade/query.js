@@ -44,6 +44,7 @@ function buildQuery(
   const misc = {};
   const propertyGroups = { armour: {}, weapon: {}, socket: {} };
   let typeIlvl = null;
+  let typeQuality = null;
   for (const filter of filters) {
     const miscProperty = /^misc\.([a-z_]+)$/.exec(filter.id);
     if (miscProperty) {
@@ -52,6 +53,7 @@ function buildQuery(
       if (Number.isFinite(filter.max)) value.max = filter.max;
       if (!Object.keys(value).length) continue;
       if (game === 'poe2' && miscProperty[1] === 'ilvl') typeIlvl = value;
+      else if (game === 'poe2' && miscProperty[1] === 'quality') typeQuality = value;
       else misc[miscProperty[1]] = value;
       continue;
     }
@@ -271,6 +273,12 @@ function buildQuery(
     query.filters.type_filters = query.filters.type_filters || { filters: {} };
     query.filters.type_filters.filters = query.filters.type_filters.filters || {};
     query.filters.type_filters.filters.ilvl = typeIlvl;
+  }
+  if (typeQuality) {
+    query.filters = query.filters || {};
+    query.filters.type_filters = query.filters.type_filters || { filters: {} };
+    query.filters.type_filters.filters = query.filters.type_filters.filters || {};
+    query.filters.type_filters.filters.quality = typeQuality;
   }
 
   if (Object.keys(heist).length) {

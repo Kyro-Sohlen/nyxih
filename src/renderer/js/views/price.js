@@ -1189,7 +1189,6 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
   const flags = [
     item.variant ? item.variant : '',
     ...(Array.isArray(item.influences) ? item.influences.map((name) => String(name).replace(/_/g, ' ')) : []),
-    item.quality ? `Qlt. ${item.quality}%` : '',
     item.mercenaryLevel ? `Mercenary Lv ${item.mercenaryLevel}` : '',
     item.mercenaryBuild ? item.mercenaryBuild : '',
     item.visceraSlotLabel ? item.visceraSlotLabel : '',
@@ -1230,6 +1229,19 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
          <input class="inline-ilvl-input" type="number" min="0" max="10" step="1" value="${esc(socketValue)}" data-min="socket.count" aria-label="Minimum Socket Count" ${socketOn ? '' : 'disabled'} />
        </span>`
     : '';
+  const qualityValue = Number.isFinite(ctx.mins?.['misc.quality'])
+    ? ctx.mins['misc.quality']
+    : item.quality;
+  const qualityOn = Number.isFinite(ctx.mins?.['misc.quality']);
+  const qualityEditor = !result.gem && item.rarity !== 'gem' && Number.isFinite(qualityValue) && Number(qualityValue) > 0
+    ? `<span class="inline-ilvl inline-quality ${qualityOn ? 'is-on' : ''}">
+         <button class="socket-check" data-action="quality-filter" aria-pressed="${qualityOn}" aria-label="Toggle quality filter" title="${qualityOn ? 'Disable the minimum-quality filter' : 'Enable the minimum-quality filter'}">
+           <svg class="icon"><use href="#i-check" /></svg>
+         </button>
+         <span title="Minimum quality — higher quality is allowed">Qlt.</span>
+         <input class="inline-ilvl-input" type="number" min="0" max="100" step="1" value="${esc(qualityValue)}" data-min="misc.quality" aria-label="Minimum Quality" ${qualityOn ? '' : 'disabled'} />
+       </span>`
+    : '';
   const linksValue = Number.isFinite(ctx.mins?.['socket.links']) ? ctx.mins['socket.links'] : item.links;
   const linksOn = Array.isArray(ctx.enabledIds)
     ? ctx.enabledIds.includes('socket.links')
@@ -1244,7 +1256,7 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
            <input class="inline-ilvl-input" type="number" min="1" max="6" step="1" value="${esc(linksValue)}" data-min="socket.links" aria-label="Minimum Links" ${linksOn ? '' : 'disabled'} />
          </span>`
       : '';
-  const subtitle = [ilvlEditor, socketEditor, linksEditor, ...flags.map(esc)].filter(Boolean).join(' · ');
+  const subtitle = [ilvlEditor, socketEditor, qualityEditor, linksEditor, ...flags.map(esc)].filter(Boolean).join(' · ');
   const grantedSkills = Array.isArray(item.grantedSkills) ? item.grantedSkills : [];
   const grantedLabel = grantedSkills
     .map((skill) => `${skill.level ? `Level ${skill.level} ` : ''}${skill.name}`)
@@ -1611,6 +1623,10 @@ export function bind(panel, ctx) {
 
   panel.querySelectorAll('[data-action="ilvl-filter"]').forEach((button) => {
     button.addEventListener('click', () => ctx.toggleIlvlFilter && ctx.toggleIlvlFilter());
+  });
+
+  panel.querySelectorAll('[data-action="quality-filter"]').forEach((button) => {
+    button.addEventListener('click', () => ctx.toggleQualityFilter && ctx.toggleQualityFilter());
   });
 
   panel.querySelectorAll('[data-action="exact-base"]').forEach((button) => {

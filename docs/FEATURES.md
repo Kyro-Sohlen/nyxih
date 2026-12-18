@@ -1,10 +1,39 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.7 (2026-12-18)
+**Status:** current as of 1.0.8 (2026-12-18)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.8 highlights (2026-12-18)
+
+- **Quality counts in Price Check.** A `Qlt.` checkbox + editable minimum appears
+  in the item header (like ilvl). When ticked, the trade query includes that
+  minimum using **PoE 2 `type_filters.quality`** or **PoE 1
+  `misc_filters.quality`**. It is opt-in, so you choose whether quality narrows
+  the result; useful for flasks and quality-sensitive gear at league start.
+- **PoE 2 unique jewels, including Pale Sovereign's Demand.** The full jewel
+  list resolves to its actual bases and unique names. OCR is tolerant of
+  dropped/curly apostrophes (`Pale Sovereigns Demand` → `Pale Sovereign's
+  Demand`), and names are repaired against the bundled catalog before querying.
+  Runtime-only jewels (Pale, Against the Darkness, Flesh Crucible, From
+  Nothing, Heart of the Well, Megalomaniac, Prism of Belief) no longer trigger
+  an extra live search/fetch for a unique layout, so they don't waste rate
+  budget. Pale's affinity lines are forced to unique explicit filters instead
+  of falling through PoE 2's implicit-to-rune fallback, and the OCR rebuild
+  preserves Corrupted/Twice Corrupted/Mirrored/Split/Unidentified flags so
+  corrupted uniques search the corrupted market (this was why the 17–65 chaos
+  rows appeared next to official 125 chaos corrupted listings).
+- **Pale corruption default:** Pale Sovereign's Demand searches both corrupted
+  and uncorrupted copies by default (the corrupted state does not affect its
+  affinity value); the non-corrupted checkbox remains available to narrow.
+- **Rate-limit note:** the 3-search/5-second account cooldown is waited out
+  without a "Budget full" warning; only a real 429/405 block or a wait over ten
+  seconds shows it. GGG's actual limits are still respected.
+- **Alt+S single-flight:** only one screen-snip capture runs at a time; repeat
+  hotkey presses while the snipping overlay is pending are ignored instead of
+  queueing captures. One selection now starts exactly one price check.
 
 ## 1.0.7 highlights (2026-12-18)
 

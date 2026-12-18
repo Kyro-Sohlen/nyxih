@@ -63,6 +63,7 @@ const ctx = {
   toggleFilter,
   toggleSocketFilter,
   toggleIlvlFilter,
+  toggleQualityFilter,
   toggleExactBase,
   toggleLinksFilter,
   toggleListing,
@@ -1342,13 +1343,21 @@ function enabledFilterIds() {
   );
 }
 
-function toggleIlvlFilter() {
-  const mins = { ...ctx.mins };
-  if (Number.isFinite(mins['misc.ilvl'])) delete mins['misc.ilvl'];
-  else mins['misc.ilvl'] = Number.isFinite(ctx.trade?.item?.itemLevel) ? ctx.trade.item.itemLevel : 85;
-  ctx.mins = mins;
-  markDirty();
-}
+  function toggleIlvlFilter() {
+    const mins = { ...ctx.mins };
+    if (Number.isFinite(mins['misc.ilvl'])) delete mins['misc.ilvl'];
+    else mins['misc.ilvl'] = Number.isFinite(ctx.trade?.item?.itemLevel) ? ctx.trade.item.itemLevel : 85;
+    ctx.mins = mins;
+    markDirty();
+  }
+
+  function toggleQualityFilter() {
+    const mins = { ...ctx.mins };
+    if (Number.isFinite(mins['misc.quality'])) delete mins['misc.quality'];
+    else mins['misc.quality'] = Number.isFinite(ctx.trade?.item?.quality) ? ctx.trade.item.quality : 0;
+    ctx.mins = mins;
+    markDirty();
+  }
 
 function toggleExactBase() {
   const current =

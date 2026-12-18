@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.7",
+  "latestAppVersion": "1.0.8",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-18",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.7 — GGG login now sets the trade session and account view in one flow, the account view reliably loads your current characters from your GGG account page, and the login/account data is saved locally and cleared on logout. Instant travel is back: the green Travel to Hideout button appears on listings again. Travel shows its status directly under the listing buttons; if an item is already sold the travel button turns grey and the listing says so. Services identity now follows the character selected in the Companion GGG account view, shows your account name and exact character/level/class, and no longer has Display name or Show-level fields. Services clears a stale AFK state when the game window regains focus. The logged-in Trade Search character uses the same green as Services. Client.txt discovery and old-character scanning, the Trade Search header, and Price Check scroll/outage handling are improved.",
+  "notes": "Nyxih 1.0.8 — Price Check now has a checkable minimum-quality filter (Qlt.) that really counts in the trade search, using the correct filter group for PoE 2 and PoE 1; useful for flasks and other quality-sensitive items at league start. PoE 2 unique jewels are recognised more reliably: the full unique-jewel list resolves to its Jewel bases, Pale Sovereign's Demand and other runtime-only jewels no longer spend extra live searches, OCR names that drop or change apostrophes are repaired to the official unique name, Pale's affinities are unique explicit mods (not runes), and OCR now keeps the Corrupted flag. Pale itself searches both corrupted and clean copies by default because its value is in the affinity rolls. A single Alt+S snip now starts one price check (queued captures can no longer launch several searches at once), and the short GGG account cooldown no longer shows a false Budget full warning. Also includes the 1.0.7 instant-travel, account-view, Services-identity, AFK and green Trade label fixes.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.7-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.7-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.8-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.8-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

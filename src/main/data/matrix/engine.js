@@ -647,7 +647,13 @@ class MatrixEngine {
   }
 
   searchUniques(query, limit = 16) {
-    const text = String(query || '').trim().toLowerCase();
+    const searchKey = (value) =>
+      String(value || '')
+        .toLowerCase()
+        .replace(/['\u2018\u2019\u02bc`]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    const text = searchKey(query);
     if (text.length < 2) return [];
     const capped = Math.max(1, Math.min(30, Number(limit) || 16));
     if (!this.uniqueSearchRows) {
@@ -667,8 +673,8 @@ class MatrixEngine {
           name: row.name,
           base: row.base_name || '',
           class: row.class_name || '',
-          nameLower: String(row.name || '').toLowerCase(),
-          baseLower: String(row.base_name || '').toLowerCase(),
+          nameLower: searchKey(row.name),
+          baseLower: searchKey(row.base_name),
           hasCurrent: Boolean(row.has_current)
         }));
     }

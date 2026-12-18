@@ -161,7 +161,7 @@ test('budget usage fills to the tightest GGG-reported window and drains back dow
   assert.ok(drained.remaining >= 1);
 });
 
-test('budget warning is hidden while comfortable and shows a numeric-free note only when search is full or paused', () => {
+test('budget warning stays hidden for short account cooldowns and shows a numeric-free note only for long or blocked waits', () => {
   const ok = budgetDisplay({ used: 0.33, exhausted: false, blocked: false });
   assert.equal(ok.hidden, true);
   assert.equal(ok.state, 'ok');
@@ -202,8 +202,17 @@ test('budget warning is hidden while comfortable and shows a numeric-free note o
     fetch: { used: 0, remaining: 6, exhausted: false, blocked: false, cooldownMs: 0 },
     exchange: { used: 0, remaining: 3, exhausted: false, blocked: false, cooldownMs: 0 }
   });
-  assert.equal(budgetDisplay(searchFull).hidden, false);
-  assert.equal(budgetDisplay(searchFull).note, RATE_BUDGET_FULL_NOTE);
+  assert.equal(
+    budgetDisplay(searchFull).hidden,
+    true,
+    'a short account cooldown (3 searches / 5 seconds) is waited out without a Budget full warning'
+  );
+  assert.equal(budgetDisplay(searchFull).note, '');
+  const searchLong = searchBudgetState({
+    search: { used: 1, remaining: 0, exhausted: true, blocked: false, cooldownMs: 60000 }
+  });
+  assert.equal(budgetDisplay(searchLong).hidden, false);
+  assert.equal(budgetDisplay(searchLong).note, RATE_BUDGET_FULL_NOTE);
 
   assert.doesNotMatch(RATE_BUDGET_TOOLTIP, /\d/);
   assert.doesNotMatch(RATE_BUDGET_FULL_NOTE, /\d/);

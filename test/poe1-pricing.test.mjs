@@ -105,6 +105,11 @@ test('single-corrupted queries exclude twice-corrupted copies', () => {
 
 test('corrupted market defaults follow item kind', () => {
   assert.equal(defaultCorruptedOnly({ rarity: 'unique', corrupted: true }), true);
+  assert.equal(
+    defaultCorruptedOnly({ rarity: 'unique', name: "Pale Sovereign's Demand", corrupted: true }),
+    false,
+    'Pale Sovereign Demand includes corrupted and uncorrupted copies with matching affinities'
+  );
   assert.equal(defaultCorruptedOnly({ rarity: 'unique', twiceCorrupted: true }), true);
   assert.equal(defaultCorruptedOnly({ rarity: 'gem', corrupted: true }), true);
   assert.equal(defaultCorruptedOnly({ rarity: 'rare', corrupted: true }), false);

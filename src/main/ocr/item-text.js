@@ -1,7 +1,7 @@
 'use strict';
 
 const META =
-  /^(item class|rarity|quality|sockets|item level|requires|level|str|dex|int|physical damage|elemental damage|fire damage|cold damage|lightning damage|chaos damage|attacks per second|critical strike chance|critical hit chance|weapon range|armour|evasion|energy shield|radius|limited to|stack size|right click|can be exchanged|note:|price:|seller:|account|listed|corrupted|mirrored|unidentified|split|synthesised|fractured)/i;
+  /^(item class|rarity|quality|sockets|item level|requires|level|str|dex|int|physical damage|elemental damage|fire damage|cold damage|lightning damage|chaos damage|attacks per second|critical strike chance|critical hit chance|weapon range|armour|evasion|energy shield|radius|limited to|stack size|right click|can be exchanged|note:|price:|seller:|account|listed|corrupted|twice corrupted|mirrored|unidentified|split|synthesised|fractured|unmodifiable)/i;
 
 const UI_NOISE =
   /(price check|stat filters|listings|buyable now|open in browser|covens|unknown reason|not priced|mercenary|build:|ilvl|days? ago|^in$|^q$|^e$|^r$|^t$|@(?:From|To)\s|^you have entered|^item filter loaded|^last update:|^version:|^name:\s|^global\s|^local\s|^party\s|^guild\s|^[A-Za-z0-9_]{2,24}:\s)/i;
@@ -219,6 +219,7 @@ function clean(line) {
 function norm(value) {
   return String(value || '')
     .toLowerCase()
+    .replace(/['\u2018\u2019\u02bc`]/g, '')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 }
@@ -615,7 +616,37 @@ function buildItemText(
     }
   }
 
-  return [...header, '--------', ...properties, '--------', ...mods].join('\n');
+  // Corrupted / mirrored / split / unidentified flags are metadata, but the
+  // price checker needs them: dropping Corrupted made a corrupted unique
+  // (for example a Pale Sovereign's Demand) search the wrong, uncorrupted
+  // market. Preserve the flags as canonical trailing lines so parseItem sees
+  // exactly what the game printed.
+  const flagCanonical = {
+    corrupted: 'Corrupted',
+    'twice corrupted': 'Twice Corrupted',
+    mirrored: 'Mirrored',
+    split: 'Split',
+    unidentified: 'Unidentified',
+    'synthesised item': 'Synthesised Item',
+    unmodifiable: 'Unmodifiable',
+    'fractured item': 'Fractured Item'
+  };
+  const flagLines = [];
+  for (const line of lines) {
+    const match = /^(Corrupted|Twice Corrupted|Mirrored|Split|Unidentified|Synthesised Item|Unmodifiable|Fractured Item)$/i.exec(line);
+    if (!match) continue;
+    const canonical = flagCanonical[match[1].toLowerCase()] || match[1];
+    if (!flagLines.includes(canonical)) flagLines.push(canonical);
+  }
+
+  return [
+    ...header,
+    '--------',
+    ...properties,
+    '--------',
+    ...mods,
+    ...(flagLines.length ? ['--------', ...flagLines] : [])
+  ].join('\n');
 }
 
 module.exports = {

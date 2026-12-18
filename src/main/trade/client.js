@@ -29,6 +29,22 @@ const { getCachedUniqueLayout, getUniqueLayout, applyLayout } = require('./uniqu
 const { getEngine: getMatrixEngine, normalizeStat } = require('../data/matrix/engine');
 const { gameConfig, normalizeGame } = require('./game');
 
+// These PoE2 uniques are intentionally runtime-only in the local matrix (their
+// tooltip is a random affinity/keystone/notable roll, not fixed item text).
+// Fetching a "unique layout" from one live listing would spend an extra search
+// + fetch and can pin one random roll across every copy; parse the tooltip's
+// concrete stats (which map to the official option stats) and let the name/base
+// market price the item instead.
+const RUNTIME_ONLY_POE2_UNIQUE_LAYOUTS = new Set([
+  'against the darkness',
+  'flesh crucible',
+  'from nothing',
+  'heart of the well',
+  'megalomaniac',
+  "pale sovereign's demand",
+  'prism of belief'
+]);
+
 const bundledIconManifests = new Map();
 
 const LOCAL_DEFENCE_RE = /Armour|Evasion|Energy Shield|Block chance|Ward/i;
@@ -2416,6 +2432,10 @@ function uniqueRelaxationGroups(groups) {
  *  - uncorrupted items: no forced state.
  */
 function defaultCorruptedOnly(item) {
+  // Pale's corrupted variants do not add or change the affinity rolls that set
+  // its value. Include both states by default so the search reflects the rolls
+  // the buyer wants; the user can still tick "non-corrupted" explicitly.
+  if (normalizeUniqueNameKey(item?.name) === 'pale sovereigns demand') return false;
   const rarity = String(item?.rarity || '').toLowerCase();
   return (rarity === 'unique' || rarity === 'gem') && Boolean(item?.corrupted || item?.twiceCorrupted);
 }
@@ -3547,6 +3567,40 @@ async function priceMap(item, { league, cacheDir, onProgress = () => {}, listing
 /* ---------------- price check ---------------- */
 
 /**
+ * OCR commonly drops apostrophes ("Pale Sovereigns Demand") or emits curly
+ * quotes. Repair a unique's name against the bundled catalog before stats and
+ * query building, but only when the entire normalized name + base match, so a
+ * different unique can never be substituted.
+ */
+function normalizeUniqueNameKey(value) {
+  return String(value || '')
+    .toLowerCase()
+    .replace(/['\u2018\u2019\u02bc`]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function repairUniqueName(item, game, baseName = '') {
+  if (!item || item.rarity !== 'unique' || !item.name || item.unidentified) return;
+  try {
+    const engine = getMatrixEngine(game);
+    const nameKey = normalizeUniqueNameKey(item.name);
+    const baseKey = normalizeUniqueNameKey(baseName || item.baseType || '');
+    const candidates = engine.searchUniques(
+      String(item.name).replace(/['\u2018\u2019\u02bc`]/g, ''),
+      30
+    );
+    const hit = candidates.find((candidate) => {
+      if (normalizeUniqueNameKey(candidate.name) !== nameKey) return false;
+      return !baseKey || normalizeUniqueNameKey(candidate.base) === baseKey;
+    });
+    if (hit && hit.name !== item.name) item.name = hit.name;
+  } catch {
+    /* recognition still proceeds without the repair */
+  }
+}
+
+/**
  * Normalize a printed implicit line so ranges/variants compare across bases.
  * Shared with the base-grant heuristic below and the price-check matching.
  */
@@ -3925,6 +3979,9 @@ async function priceCheck({
   // any trade request. Recognition only attaches metadata; parsed mods stay.
   let matrixRecognition = null;
   if (game === 'poe1' || game === 'poe2') {
+    if (item.rarity === 'unique' && item.name && !item.unidentified) {
+      repairUniqueName(item, game, matrixBase?.name || item.baseType || lookupBase);
+    }
     try {
       matrixRecognition = getMatrixEngine(game).recognize(item);
       if (game === 'poe1' && matrixRecognition.selectedUnique && !item.variant) {
@@ -3973,7 +4030,13 @@ async function priceCheck({
       // PoE2 has no bundled unique layout data; GGG's own identified listings are
       // the authority. Fetch once, then use the cache. Unsupported lines remain
       // visible but are not turned into filters.
-      if (!layout && game === 'poe2' && item.mods.length && !previewOnly) {
+      if (
+        !layout &&
+        game === 'poe2' &&
+        item.mods.length &&
+        !previewOnly &&
+        !RUNTIME_ONLY_POE2_UNIQUE_LAYOUTS.has(String(item.name || '').toLowerCase())
+      ) {
         layout = await getUniqueLayout(item, { league, cacheDir, game });
       }
       if (layout) {
@@ -4276,12 +4339,26 @@ async function priceCheck({
           const normalSearchSource = ['crafted', 'fractured', 'desecrated', 'sanctified', 'essence'].includes(
             mod.type
           );
-          const effective =
+          let effective =
             exactBase === true
               ? mod
               : normalSearchSource
                 ? { ...mod, type: 'explicit', label: mod.label || mod.type, sourceType: mod.type }
                 : mod;
+          // Pale Sovereign's Demand prints its random affinity grants as plain
+          // lines without an advanced-tooltip header. The parser can only guess
+          // "implicit"; without a bundled unique layout the PoE2 rune fallback
+          // would then label these unique explicit modifiers as runes (and the
+          // rune default-filter rules could drop them). They are always unique
+          // explicit stats, not socketed runes.
+          if (
+            game === 'poe2' &&
+            item.rarity === 'unique' &&
+            /Pale Sovereign's Demand/i.test(item.name || '') &&
+            /^Grants (?:Lesser|Moderate|Greater) .+ Affinity$/i.test(effective.text || '')
+          ) {
+            effective = { ...effective, type: 'explicit', label: 'unique', domain: 'unique_explicit' };
+          }
           const preferLocal = preferLocalStat(item.itemClass, effective.text, effective.type, game);
 
           if (effective.condition) {
@@ -4725,6 +4802,16 @@ async function priceCheck({
   const specs = [
     ...(Number.isFinite(mins['misc.ilvl'])
       ? [{ id: 'misc.ilvl', min: Math.round(mins['misc.ilvl']), max: Number.isFinite(maxs['misc.ilvl']) ? Math.round(maxs['misc.ilvl']) : null }]
+      : []),
+    // Quality is a first-class league-start filter (flasks especially). PoE2's
+    // trade API exposes it under type_filters, PoE1 under misc_filters; the
+    // query builder maps misc.quality per game.
+    ...(Number.isFinite(mins['misc.quality'])
+      ? [{
+          id: 'misc.quality',
+          min: Math.max(0, Math.round(mins['misc.quality'])),
+          max: Number.isFinite(maxs['misc.quality']) ? Math.round(maxs['misc.quality']) : null
+        }]
       : []),
     ...(game === 'poe2' && socketEnabled && item.sockets?.length
       ? [{
@@ -5530,5 +5617,7 @@ module.exports = {
   archetypeFor,
   uniqueDefaultMin,
   corruptedUniqueDefaultMax,
-  augmentUniquePropertyBounds
+  augmentUniquePropertyBounds,
+  repairUniqueName,
+  normalizeUniqueNameKey
 };

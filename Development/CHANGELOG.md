@@ -1,5 +1,99 @@
 # Changelog
 
+## 1.0.8 - 2026-12-18 — Price Check quality + PoE 2 unique jewel handling
+
+### Reported
+
+- Price Check showed `Qlt. 14%` for an Ultimate Life Flask but there was no way
+  to make quality count in the search; it matters at league start.
+- The PoE 2 unique jewel list needed reliable handling, especially
+  **Pale Sovereign's Demand**, which was not recognised.
+- The user asked not to spend unnecessary trade API requests / hit rate limits.
+
+### Fix
+
+- **Checkable quality filter:** the item header now shows `Qlt.` with a checkbox
+  and editable minimum (like ilvl). Ticking it sends the minimum through
+  `buildQuery`: PoE 2 uses `type_filters.filters.quality`; PoE 1 uses
+  `misc_filters.filters.quality`. The main price-check spec injects
+  `misc.quality`; gems keep their dedicated quality row and do not get a second
+  control. Quality is opt-in (unchecked like ilvl).
+- **Pale / unique jewel recognition:** all listed PoE 2 uniques resolve to
+  Jewel bases (`Pale Sovereign's Demand`, `Against the Darkness`, `Flesh
+  Crucible`, `From Nothing`, `Grand Spectrum` Ruby/Emerald/Sapphire, `Heart of
+  the Well`, `Heroic Tragedy`, `Megalomaniac`, `Prism of Belief`, `Split
+  Personality`, `The Adorned`, `Undying Hate`, `Voices`). Name lookup now
+  ignores apostrophes/punctuation when repairing an OCR name, and the parser
+  normalises curly quotes. `Pale Sovereigns Demand` is repaired to the official
+  `Pale Sovereign's Demand` before the query, including when the base is
+  Diamond.
+- **Pale affinities are unique explicit mods, not runes:** without an advanced
+  tooltip header the parser guesses "implicit", and PoE 2's implicit-to-rune
+  fallback labeled the affinity grants as runes. Pale's
+  `Grants (Lesser|Moderate|Greater) <Affinity> Affinity` lines are now forced to
+  unique explicit filters (correct option-qualified trade stat ids, no R badge).
+- **Corrupted flag preserved by OCR:** the OCR tooltip rebuild dropped
+  `Corrupted` (and Twice Corrupted/Mirrored/Split/Unidentified/etc.) because
+  those lines are metadata. That made a corrupted Pale search include the
+  uncorrupted market and produced misleadingly cheap results (17–65 chaos while
+  the corrupted listings started at 125 chaos). Flags are now emitted as
+  canonical lines and parse into the item. Other corrupted uniques still
+  default to `corrupted: true`; Pale is the deliberate exception below.
+- **Pale defaults to both markets:** unlike most corrupted uniques, Pale's
+  corruption state does not change the affinity rolls that set its value, so
+  `defaultCorruptedOnly` now returns false for Pale Sovereign's Demand. The
+  query leaves the corrupted state open by default (the `non-corrupted`
+  checkbox still narrows to clean copies).
+- **Rate-budget warning is less alarmist:** GGG's account limit can be as tight
+  as 3 searches per 5 seconds. The local limiter still waits that short window,
+  but the Price Check note no longer says "Budget full" for it; only a real
+  blocked request or a long wait (>10 seconds) shows the warning. The recorded
+  history for the user's test had five search requests in ~22 seconds (three
+  within 0.2 seconds), not a 5-minute lockout; no 429/405 block was present.
+- **A single screen snip can no longer start several price checks:** Alt+S
+  captures are now single-flight. The log showed several earlier Alt+S presses
+  had queued overlapping snipping captures; one selection woke four of them
+  together, launching four price checks and three searches in under a second.
+  Extra Alt+S presses while a capture is pending are ignored (`snip-busy`), so
+  one selection produces one price check and one search.
+- **No extra layout fetch for runtime-only jewels:** for the seven PoE 2
+  jewels with no bundled unique layout (Pale Sovereign's Demand, Against the
+  Darkness, Flesh Crucible, From Nothing, Heart of the Well, Megalomaniac,
+  Prism of Belief), Price Check uses the tooltip's concrete affinity/keystone/
+  notable stats and the name/base market instead of spending an extra live
+  `search` + `fetch` to build a layout. The other unique jewels use their
+  bundled local layouts.
+- **Manual unique search** also ignores a missing apostrophe in the query.
+- No live GGG search/fetch requests were made for this work; only the official
+  filter schemas were read/verified from trade data and the local matrix/index.
+
+### Verification
+
+- New `test/price-quality-jewels.test.mjs` (6 tests): quality query mapping in
+  both games, rendered quality toggle for a 14% Ultimate Life Flask, gem
+  exclusion, Pale apostrophe repair, full jewel-list base mapping/search,
+  runtime-only layout skip and OCR Corrupted preservation.
+- New `test/price-pale-flow.test.mjs` stubs the trade network and checks the
+  exact Pale query: unique explicit affinity ids, no rune label, and the
+  corrupted state left open by default.
+- New `test/snip-concurrency.test.mjs` guards the single-flight Alt+S path.
+- Full suite **554/554 pass**; overlay input audit **126 checks**.
+- `npm run validate:data`: 2 valid, 31 expected duplicate-zone warnings.
+- Source smoke: exit 0, `SMOKE_OK`, 84 captures, `rendererErrors: []`,
+  `SMOKE_PRICE_OPEN` 235 ms first / 76 ms reopen; `rateBudgetOk`,
+  `priceCorruptedOk`, `lensHitTestOk` and `lensStaleFocusClickOk` all true.
+  Inspected `nyxih-price-corrupted-unique.png`: Corrupted chip visible,
+  non-corrupted checked off.
+- Build: `dist-117/Nyxih-1.0.8-setup.exe` (145,515,058 bytes; SHA-256
+  `E2CDB7BB9ACD58F3E0C26D59D2C2300C6EFC0610E87C3EA9FC150A6AB15B6E06`,
+  `.tools/electron-dist-106`), installed as 1.0.8.0.
+- Installed smoke: exit 0, `SMOKE_OK`, `SMOKE_PRICE_OPEN` 229 ms / 64 ms,
+  `rendererErrors: []`, all functional flags true; stderr had four benign
+  "registry key or value not found" lines from game-path discovery.
+- User confirmed the quality + Pale fixes and asked to publish. State was
+  backed up before smoke and restored afterward (Regex files 2, byte-identical);
+  installed 1.0.8 relaunched.
+
 ## 1.0.7 - 2026-12-18 — Travel restored, account data reliable, Services identity follows Companion
 
 ### Reported after the 1.0.6 release
