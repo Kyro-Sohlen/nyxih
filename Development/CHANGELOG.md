@@ -89,9 +89,26 @@
 - State backed up before smoke (`.smoke/backup-109c-20261218-2345`) and restored
   afterward; Regex 2 files byte-identical; user's saved Highlight override
   preserved; local 1.0.9.0 relaunched. Updated
-  `Documentation/media/services-request.png` from the smoke capture. Pending
-  user check before the 1.0.9 release commit/tag; **1.0.8 remains the latest
-  published release**.
+  `Documentation/media/services-request.png` from the smoke capture. User
+  confirmed the final test build and the release was published.
+
+### Published release
+
+- Tagged `v1.0.9` at commit `10befd23`; CI run
+  [50405189940](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50405189940)
+  succeeded in 4m12s and created https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.9.
+- GitHub release assets: `Nyxih-1.0.9-setup.exe` 145,533,502 bytes (SHA-256
+  `36ddc45f2ce20432c1f02b66795555edd9e2933f4884d492c672355648cb4f6b`);
+  `Nyxih-1.0.9-portable.exe` 129,884,007 bytes (SHA-256
+  `5894941c4b97dcc4ee0733b680aa6dfef40729ac379bbcb7ba10dd9e81643197`);
+  setup blockmap 152,122 bytes (SHA-256
+  `e0a2da536eddaa9897b1f89b0ad78e13327a26c9b2a1c8e1c304eea8b85621b0`);
+  `latest.yml` 339 bytes (SHA-256
+  `ce07f1d40a53ef0f9d46ef61b41794bfdda68c93fb64c58c81cbfa26c73480f2`;
+  metadata version `1.0.9`, installer size 145,533,502). Downloaded CI assets
+  were hash-checked; the installer SHA-512 in `latest.yml` matches; release
+  page returned HTTP 200. Custom player notes were published with
+  `gh release edit`.
 
 ## 1.0.8 - 2026-12-18 — Price Check quality + PoE 2 unique jewel handling
 

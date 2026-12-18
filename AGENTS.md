@@ -2,7 +2,7 @@
 
 **Canonical global rules:** `C:\AI\AI_Memory\AGENTS.md` (entry `C:\AI\AGENTS.md`, router `C:\AI\AI_Memory\ROOT_ROUTER.md`).
 **Project root:** `C:\AI\Projects\Nyxih`
-**Current published release:** **1.0.8** (2026-12-18) — release commit `b9e13960`, tag `v1.0.8`; 1.0.7 is superseded. **1.0.8** adds the checkable Price Check quality filter, PoE 2 unique jewel handling (including Pale Sovereign's Demand affinities and apostrophe repair), OCR preservation of Corrupted and other item flags, Pale's both-states default, and single-flight Alt+S screen captures so one selection cannot fire several searches. It keeps all of 1.0.7's instant travel, reliable account characters, local session save/cleanup, Companion-driven Services identity, inline travel/sold feedback, green Trade auth label and focus-aware stale-AFK clearing. Always verify from `package.json`, `version.json`, `git log`, and `Memory/HANDOFF.md` — never from conversation memory. The older login brief `docs/QWEN-TASK-CENTRAL-GGG-LOGIN.md` is marked superseded; the top-bar account-view design is the implemented one.
+**Current published release:** **1.0.9** (2026-12-18) — release commit `10befd23`, tag `v1.0.9`; 1.0.8 is superseded. **1.0.9** simplifies the buyer Send request dialog, makes the Companion GGG button matte green, gives Nyxih Blue matte blue buttons with currency-tone highlights plus orange warnings / green positives / red negatives, uses the in-game currency colour for currency amounts and labels everywhere, matches Price Check listing prices to the Services card size, and samples the in-game PoE 2 rarity palette. It keeps 1.0.8's quality filter, PoE 2 unique-jewel/Pale/OCR fixes and single-flight screen captures, plus 1.0.7's travel/account/Services/AFK work. Always verify from `package.json`, `version.json`, `git log`, and `Memory/HANDOFF.md` — never from conversation memory. The older login brief `docs/QWEN-TASK-CENTRAL-GGG-LOGIN.md` is marked superseded; the top-bar account-view design is the implemented one.
 
 > **Qwen is retired (2026-12-18).** Do not assign new work to Qwen or route changes through it; continue directly. The `docs/QWEN-*.md` briefs and handbook are historical references only. Always run `Get-Location` and use absolute paths for this repo; read `Memory/HANDOFF.md` and the newest entries in `Memory/LOCAL_MODEL_LOG.md` before editing.
 >
@@ -32,7 +32,7 @@
 ```powershell
 Set-Location 'C:\AI\Projects\Nyxih'
 $env:ELECTRON_RUN_AS_NODE = $null    # always before Electron/smoke/build
-node --test test/*.test.mjs           # full suite: 554 tests in the 1.0.8 tree; there is NO `npm test`
+node --test test/*.test.mjs           # full suite: 556 tests in the 1.0.9 tree; there is NO `npm test`
 node scripts/overlay-input-audit.cjs  # 126 checks at 1.0.2
 npm run validate:data                 # 2 files valid, 31 expected duplicate-zone warnings at 1.0.2
 git diff --check
@@ -76,4 +76,4 @@ git diff --check
 
 Read **`Memory/HANDOFF.md`** (current snapshot, release links, verification evidence, open items) and **`Memory/LOCAL_MODEL_LOG.md`** (what happened since). Then `docs/QWEN-OPERATIONS-HANDBOOK.md`, `Development/CHANGELOG.md` (top entries), and the docs for the area you are changing.
 
-Known current follow-ups after 1.0.8: none blocking. Character data comes from the GGG website's signed-in account page (the official OAuth API is not used; see `Memory/HANDOFF.md`). `src/main/trade/http.js` User-Agent still says `Nyxih/1.0.0`; older docs are historical. Do not guess at gameplay/data facts — check authoritative docs/tests.
+Known current follow-ups after 1.0.9: none blocking. Character data comes from the GGG website's signed-in account page (the official OAuth API is not used; see `Memory/HANDOFF.md`). `src/main/trade/http.js` User-Agent still says `Nyxih/1.0.0`; older docs are historical. Do not guess at gameplay/data facts — check authoritative docs/tests.

@@ -1,16 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-18 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.8** — published 2026-12-18 20:48 UTC (21:48 CET)
-**Working tree / main:** 1.0.8 released (`b9e13960`, tag `v1.0.8`) with record commit `c908e516`; local working tree currently has uncommitted **1.0.9** work, built as a test installer and awaiting user confirmation (not released/tagged). 1.0.7 is superseded.
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.8 record `c908e516`; tag `v1.0.8`
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.8
-**Installed app:** 1.0.9 local test build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-121; running for the user)
+**Current published release:** **Nyxih 1.0.9** — published 2026-12-18 22:55 UTC (23:55 CET)
+**Working tree / main:** 1.0.9 released (`10befd23`, tag `v1.0.9`); the follow-up record commit is after this file; working tree expected clean after it. 1.0.8 is superseded.
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at release commit `10befd23`; tag `v1.0.9`
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.9
+**Installed app:** 1.0.9 local build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-121; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
 
-## 1.0.9 — test build, awaiting user check (not released)
+## 1.0.9 — released 2026-12-18 (latest)
 
 - **Request dialog simplified:** the buyer Send request modal now shows only the
   seller/item/price, Send request and Cancel (plus errors). Raw whisper, request
@@ -43,10 +43,20 @@
   `.smoke/backup-109c-20261218-2345`; Regex 2 files byte-identical; user's
   custom Highlight role preserved; 1.0.9.0 relaunched. Updated
   `Documentation/media/services-request.png`.
-- **Next:** user check, then commit `Release Nyxih 1.0.9`, push, tag `v1.0.9`,
-  CI, notes, assets and record. **1.0.8 remains the latest published release.**
+- **Published:** tagged `v1.0.9` at `10befd23`; CI run
+  [50405189940](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50405189940)
+  succeeded in 4m12s. Assets: setup 145,533,502 bytes (SHA-256
+  `36ddc45f2ce20432c1f02b66795555edd9e2933f4884d492c672355648cb4f6b`);
+  portable 129,884,007 bytes (SHA-256
+  `5894941c4b97dcc4ee0733b680aa6dfef40729ac379bbcb7ba10dd9e81643197`);
+  blockmap 152,122 bytes (SHA-256
+  `e0a2da536eddaa9897b1f89b0ad78e13327a26c9b2a1c8e1c304eea8b85621b0`);
+  latest.yml 339 bytes (SHA-256
+  `ce07f1d40a53ef0f9d46ef61b41794bfdda68c93fb64c58c81cbfa26c73480f2`;
+  version 1.0.9, installer size 145,533,502; installer SHA-512 verified).
+  Custom release notes published; release page HTTP 200.
 
-## 1.0.8 — released 2026-12-18 (latest)
+## 1.0.8 — released 2026-12-18 (superseded by 1.0.9)
 
 - **Price Check quality:** `Qlt.` checkbox + editable minimum on items with
   quality (not gems, which keep their own row). Opt-in; PoE 2 sends it in
