@@ -2584,7 +2584,7 @@ function renderIdentityModal() {
   const gggLoginButtons = loginNeededGames
     .map((game) => `<button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="login-ggg" data-game="${game}" ${state.gggLoginBusy ? 'disabled' : ''}>${icon('i-shield')} ${state.gggLoginBusy === game ? 'Waiting for login…' : `Log in to ${game === 'poe2' ? 'Path of Exile 2' : 'Path of Exile'}`}</button>`)
     .join('');
-  const gggSwitchButton = loggedInGames.length
+  const gggSwitchButton = gggLogin
     ? `<button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="switch-ggg" data-game="${identityGame}" ${state.gggLoginBusy ? 'disabled' : ''}>${icon('i-shield')} ${state.gggLoginBusy === identityGame ? 'Waiting for login…' : 'Switch GGG account'}</button>`
     : '';
   const gggRow =
@@ -3367,7 +3367,10 @@ function openIdentityModal({ intent = null } = {}) {
   state.modal = { type: 'identity' };
   if (rosterForGame(currentGameForIdentity()).length) syncIdentityRosterSelection();
   render({ keepScroll: true });
-  if (!state.gggLogin && !state.charactersBusy) void loadGggCharacters({ refresh: true });
+  // Refresh every time the modal opens: a login may have finished in the
+  // background while the modal was closed, and a stale "logged out" state must
+  // never survive a reopen.
+  if (!state.charactersBusy) void loadGggCharacters({ refresh: true });
 }
 
 function validateIdentityFields() {
@@ -3595,7 +3598,7 @@ async function loginGgg(game) {
   }
   for (let attempt = 0; attempt < 75; attempt += 1) {
     await new Promise((resolve) => setTimeout(resolve, 1000));
-    if (!state.modal || state.modal.type !== 'identity') break;
+    if (state.gggLoginBusy !== target) break;
     let res;
     try {
       res = await window.nyxih.servicesCharacters?.({ refresh: true });

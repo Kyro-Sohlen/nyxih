@@ -57,12 +57,20 @@ function cleanCharacterName(value) {
   return CHARACTER_RE.test(name) ? name : '';
 }
 
+/** GGG may keep deleted/removed characters in account payloads; never list them. */
+function isDeletedCharacter(raw) {
+  if (!raw || typeof raw !== 'object') return true;
+  if (raw.deleted === true || raw.isDeleted === true || raw.removed === true) return true;
+  if (raw.deletedAt || raw.removedAt) return true;
+  return typeof raw.status === 'string' && /deleted|removed/i.test(raw.status);
+}
+
 /** Map the PoE1 character-window array; the newest lastLoginTime is `latest`. */
 function mapPoe1Characters(rawList, account = '') {
   if (!Array.isArray(rawList)) return [];
   const rows = rawList
     .map((raw) => {
-      if (!raw || typeof raw !== 'object') return null;
+      if (!raw || typeof raw !== 'object' || isDeletedCharacter(raw)) return null;
       const name = cleanCharacterName(raw.name);
       const level = cleanCharacterLevel(raw.level);
       if (!name || level == null) return null;
@@ -100,7 +108,7 @@ function mapPoe2Characters(rawPayload) {
   const latestId = rawPayload?.meta?.latestCharacterId != null ? String(rawPayload.meta.latestCharacterId) : '';
   const rows = list
     .map((raw) => {
-      if (!raw || typeof raw !== 'object') return null;
+      if (!raw || typeof raw !== 'object' || isDeletedCharacter(raw)) return null;
       const name = cleanCharacterName(raw.name);
       const level = cleanCharacterLevel(raw.level);
       if (!name || level == null) return null;

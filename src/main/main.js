@@ -2963,15 +2963,19 @@ async function loadServicesCharacters() {
   }));
   const services = settingsStore.get().services || {};
   const storedRoster = Array.isArray(services.characters) ? services.characters : [];
-  // GGG is authoritative whenever it returned characters: replace the old
-  // roster (including stale GGG entries from another account or realm) instead
-  // of merging it with fallback/other-realm characters. Manual entries stay as
-  // the no-login fallback; Client.txt is re-added by characterRosterStatus only
-  // for a game that has no GGG list.
-  const manual = storedRoster.filter((entry) => entry && entry.source === 'manual');
-  const merged = gggEntries.length
-    ? mergeCharacterRoster(manual, gggEntries)
-    : storedRoster.filter((entry) => entry.source !== 'ggg');
+  // GGG is authoritative for every realm that is actually logged in: drop that
+  // realm's old GGG, manual and Client.txt fallback entries (so deleted
+  // characters cannot linger), and drop legacy entries with no game once any
+  // GGG list is available. A realm with no login keeps its fallback entries.
+  const loggedGames = new Set(
+    ['poe1', 'poe2'].filter((gameId) => Boolean(result.login?.[gameId]?.loggedIn))
+  );
+  const keep = storedRoster.filter((entry) => {
+    if (!entry || entry.source === 'ggg') return false;
+    if (!entry.game) return loggedGames.size === 0;
+    return !loggedGames.has(entry.game);
+  });
+  const merged = mergeCharacterRoster(keep, gggEntries);
   if (JSON.stringify(merged) !== JSON.stringify(storedRoster)) {
     settingsStore.update({ services: { characters: merged } });
   }
@@ -5479,7 +5483,7 @@ let priceTrapOk = false;
         state.hasTopbar &&
           state.hasActions &&
           state.hasRailFoot &&
-          state.topbarButtons === 1 &&
+        state.topbarButtons === 2 &&
           state.topbarCommunityButtons === 0 &&
           state.close &&
           state.close.id === 'btn-close-companion' &&

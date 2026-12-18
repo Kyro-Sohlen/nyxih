@@ -80,13 +80,14 @@ test('community links: SLIM rail has Discord + official Ko-fi cup buttons below 
   assert.equal(index.includes('topbar-tip-btn'), false);
   assert.equal(index.includes('kofi-banner-dark.png'), false, 'the About banner belongs to Settings, not the companion shell');
 
-  // The topbar carries ONLY the close control; community links moved into the rail.
+  // The topbar carries GGG login + close; community links moved into the rail.
   const actionsStart = index.indexOf('<div class="topbar-actions">');
   const actionsEnd = index.indexOf('</div>', actionsStart);
   const actions = index.slice(actionsStart, actionsEnd);
-  assert.equal((actions.match(/<button\b/g) || []).length, 1, 'exactly one topbar action (Close)');
+  assert.equal((actions.match(/<button\b/g) || []).length, 2, 'topbar actions are GGG login + Close');
+  assert.equal(actions.includes('id="ggg-login"'), true, 'central GGG login button is in the topbar');
   assert.equal((actions.match(/data-open-url=/g) || []).length, 0, 'no community buttons in the topbar');
-  assert.equal(actions.includes('id="btn-close-companion"'), true, 'close button is the only topbar action');
+  assert.equal(actions.includes('id="btn-close-companion"'), true, 'close button stays in the topbar');
   assert.equal(actions.includes('rail-'), false, 'rail buttons are not in the topbar');
   assert.equal(actions.includes('<a '), false, 'topbar actions are buttons, not anchors');
   assert.equal(actions.includes('btn-discord'), false, 'old topbar Discord button is gone');

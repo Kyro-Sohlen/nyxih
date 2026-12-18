@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.3",
+  "latestAppVersion": "1.0.4",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-18",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.3 — the Services character list now follows your running game (PoE 2 shows only PoE 2 characters), logging in always starts a fresh GGG login for that game, and Switch GGG account replaces a stale session.",
+  "notes": "Nyxih 1.0.4 — one GGG login in the Companion top bar; Services character lists follow your login and drop old/removed characters; logging in again refreshes reliably.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.3-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.3-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.4-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.4-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

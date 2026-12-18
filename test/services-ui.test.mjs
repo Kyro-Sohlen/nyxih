@@ -2064,6 +2064,48 @@ test('GGG account characters load into the identity dropdown and link the chosen
   assert.equal(svc.state.modal, null);
 });
 
+test('Identity modal refreshes GGG status on every open and always offers Switch GGG account', async () => {
+  let characterCalls = 0;
+  const svc = loadServicesWindow({
+    servicesStatus: async () => unlinkedStatus(),
+    servicesCharacters: async () => {
+      characterCalls += 1;
+      return {
+        ok: true,
+        characters: { game: 'poe2', auto: null, active: '', roster: [] },
+        login: {
+          poe1: { loggedIn: false, loginRequired: true },
+          poe2: { loggedIn: false, loginRequired: true }
+        },
+        account: '',
+        status: unlinkedStatus()
+      };
+    },
+    servicesBoard: async () => ({ ok: true, listings: [], total: 0, fetchedAt: Date.now() }),
+    servicesRequests: async () => ({ ok: true, requests: [] }),
+    servicesMyListings: async () => ({ ok: true, listings: [] })
+  });
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  await svc.loadStatus({ silent: true });
+  svc.openIdentityModal();
+  await tick();
+  await tick();
+  assert.equal(characterCalls, 1);
+  let html = svc.renderIdentityModal();
+  assert.match(html, /data-action="login-ggg" data-game="poe2"/);
+  assert.match(html, /data-action="switch-ggg" data-game="poe2"/);
+
+  // Reopening must re-check GGG even though an old logged-out status is cached.
+  svc.state.modal = null;
+  svc.openIdentityModal();
+  await tick();
+  await tick();
+  assert.equal(characterCalls, 2);
+  html = svc.renderIdentityModal();
+  assert.match(html, /Log in to load your Path of Exile 2 characters from your GGG account\./);
+});
+
 test('Post new character dropdown lists GGG characters and switches the active character', async () => {
   const calls = [];
   const roster = [
@@ -3250,14 +3292,17 @@ test('Companion rail carries Discord and official Ko-fi cup buttons with a divid
   assert.doesNotMatch(index, /id="i-heart"/);
   assert.doesNotMatch(index, /id="btn-tip"|id="btn-discord"|id="btn-kofi"|topbar-divider|topbar-community-btn/);
 
-  // The topbar carries ONLY the close control; community links live in the rail.
+  // The topbar carries GGG login + close; community links live in the rail.
   const actionsMatch = index.match(/<div class="topbar-actions">([\s\S]*?)<\/div>/);
   assert.ok(actionsMatch, 'topbar actions block exists');
   const actions = actionsMatch[1];
   const topbarButtons = [...actions.matchAll(/<button\b([^>]*)>/g)];
-  assert.equal(topbarButtons.length, 1, 'close is the only topbar action');
-  assert.match(topbarButtons[0][1], /id="btn-close-companion"/);
-  assert.match(topbarButtons[0][1], /class="btn btn-ghost window-close-inline"/);
+  assert.equal(topbarButtons.length, 2, 'topbar has GGG login and close');
+  const gggButton = topbarButtons.find(([, attrs]) => attrs.includes('id="ggg-login"'));
+  const closeButton = topbarButtons.find(([, attrs]) => attrs.includes('id="btn-close-companion"'));
+  assert.ok(gggButton, 'central GGG login button exists');
+  assert.ok(closeButton, 'close button exists');
+  assert.match(closeButton[1], /class="btn btn-ghost window-close-inline"/);
   assert.equal(actions.includes('data-open-url'), false, 'no community links in the topbar');
   assert.equal(actions.includes('rail-'), false, 'rail buttons are not in the topbar');
 

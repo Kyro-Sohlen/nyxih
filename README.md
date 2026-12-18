@@ -68,6 +68,19 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.4
+
+- **One GGG login in the Companion top bar; fresher character lists;
+  old/removed characters cleared (1.0.4).** The Companion header now has a
+  single **GGG Login** button that shows the logged-in GGG account (on PoE 1)
+  and logs in or switches account for the current game; Trade Search, Live
+  Search and Services all use that same login. Opening Link identity now always
+  re-checks GGG, the login poll continues even if the modal was closed, and
+  **Switch GGG account** is shown whenever a GGG status exists. Services keeps
+  only the current, freshly fetched GGG characters for a logged-in realm —
+  old manual/fallback characters are dropped — and GGG rows marked deleted or
+  removed are filtered out.
+
 ## Status: 1.0.3
 
 - **Services character list follows the running game; fresh GGG login + Switch
@@ -1143,7 +1156,7 @@ check/download/install controls. See [Documentation/UPDATES.md](Documentation/UP
 
 Nyxih is free and open source under **[GPL-3.0-only](LICENSE)**. The source and
 the corresponding source for release binaries live in this repository
-(release tags such as `v1.0.3`, `v1.0.2`, `v1.0.1` and `v1.0.0`). There is no warranty; see `LICENSE`.
+(release tags such as `v1.0.4`, `v1.0.3`, `v1.0.2`, `v1.0.1` and `v1.0.0`). There is no warranty; see `LICENSE`.
 
 - **[NOTICE.md](NOTICE.md)** — third-party software, fonts, data sources and
   trademarks, including the Fontin font (by Jos Buivenga / exljbris, used under

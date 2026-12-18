@@ -1,10 +1,28 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.3 (2026-12-18)
+**Status:** current as of 1.0.4 (2026-12-18)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.4 highlights (2026-12-18)
+
+- **Central GGG login.** The Companion top bar has one **GGG Login** button
+  (shows the PoE 1 account when known; click to switch account for the current
+  game). Trade Search, Live Search and Services use the same GGG session, and
+  login/logout/switch refreshes them.
+- **Reliable login refresh + Switch GGG account.** The identity modal always
+  re-checks GGG when opened; the login poll keeps running even if the modal is
+  closed; **Switch GGG account** appears whenever a GGG status exists, including
+  before a login is loaded (clicking it clears that game's old session and opens
+  a fresh login). **Refresh characters** remains available.
+- **Fresh character list only.** When a realm is logged in, old manual/fallback
+  roster entries for that realm are dropped and only the freshly fetched GGG
+  characters are shown; GGG rows marked deleted/removed are filtered out.
+- **Services login scope/copy:** the running game's realm still controls the
+  identity list and Post new follows its Game select; full Trade Search logout
+  still clears both realms.
 
 ## 1.0.3 highlights (2026-12-18)
 

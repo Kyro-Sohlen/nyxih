@@ -2730,8 +2730,9 @@ check(
       index.includes('topbar-divider') === false &&
       index.includes('kofi-symbol.png') === false &&
       index.includes('kofi-banner-dark.png') === false &&
+      topbarActions.includes('id="ggg-login"') &&
       topbarActions.includes('id="btn-close-companion"') &&
-      (topbarActions.match(/<button\b/g) || []).length === 1 &&
+      (topbarActions.match(/<button\b/g) || []).length === 2 &&
       topbarActions.includes('data-open-url') === false &&
       railFoot.indexOf('data-view="settings"') >= 0 &&
       railFoot.indexOf('data-view="settings"') < railFoot.indexOf('class="rail-sep"') &&

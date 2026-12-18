@@ -1,5 +1,78 @@
 # Changelog
 
+## 1.0.4 - 2026-12-18 — Central GGG login, reliable refresh, fresh character list/deleted filtering
+
+### What the user reported / asked for
+
+- On the user's PC the identity modal showed the Client.txt fallback (`Kyro_SP`)
+  with “Log in to load your Path of Exile 2 characters…”, and **Log in to Path of
+  Exile 2 did not update**. There was no Switch button in that state.
+- The loaded list still showed **old deleted characters**. The friend still saw
+  the user's character list.
+- Requested: a **central GGG login**, not separate Trade/Services flows — ideally
+  a login button in the Companion top bar.
+
+### Root causes
+
+- `loadServicesCharacters` kept `manual` and legacy no-game roster entries even
+  when a logged-in realm returned a fresh GGG list, so old/deleted characters
+  could stay in the dropdown. GGG rows with explicit deleted/removed markers
+  were not filtered.
+- Login polling in Services stopped as soon as the identity modal was closed,
+  and reopening the modal did not re-check GGG if a previous `gggLogin` status
+  was cached. Switch only rendered when already logged in.
+- GGG login only existed inside Trade Search and Services; the Companion had no
+  central login control. (Character lists are local-only; a remote PC seeing the
+  user's list still implies a shared GGG session or copied app profile — the
+  central button now shows the logged-in account where available.)
+
+### Fix
+
+- **Central login:** `index.html` topbar gets **GGG Login** (`#ggg-login`),
+  wired in `app.js`: shows `GGG · <account>` when logged in, opens GGG login for
+  the current game, switches account (logout target realm then login) when
+  already logged in, polls until complete, and refreshes on `login-ok`. Trade
+  Search, Live Search and Services already share the same Electron GGG session
+  and receive the same login event.
+- **Services refresh/switch:** identity modal always calls
+  `loadGggCharacters({refresh:true})` on open; the login poll continues after
+  the modal closes (until success, target change, or timeout); **Switch GGG
+  account** renders whenever a GGG status exists (including logged out).
+- **Fresh roster:** for each realm reported `loggedIn`, `loadServicesCharacters`
+  drops that realm's old GGG/manual/Client.txt entries (and legacy no-game
+  entries once any GGG list loads); fresh GGG entries replace them. Manual and
+  Client.txt fallback remain only for realms with no GGG list.
+- **Deleted filter:** `mapPoe1Characters`/`mapPoe2Characters` skip rows with
+  `deleted`, `isDeleted`, `removed`, `deletedAt`, `removedAt`, or a
+  deleted/removed status.
+
+### Files
+
+- `src/renderer/index.html`, `src/renderer/js/app.js` — central GGG login.
+- `src/renderer/js/services-window.js` — refresh on modal open, poll after close,
+  Switch always when GGG status exists.
+- `src/main/main.js` — realm-authoritative roster replacement.
+- `src/main/trade/account-characters.js` — deleted/removed row filter.
+- `test/account-characters.test.mjs`, `test/services-ui.test.mjs`,
+  `test/community-links.test.mjs`, `scripts/overlay-input-audit.cjs` — new tests
+  and topbar/audit updates.
+- README/FEATURES/NOTICE/version/licensing/release notes, handbook/handoff/log.
+
+### Verification
+
+- Full suite **537 pass / 0 fail**; overlay input audit **126 checks**; data
+  validation 2 valid/31 warnings; release-notes checker pass.
+- Source smoke: `SMOKE_OK`, **85 captures**, 0 renderer errors,
+  `SMOKE_PRICE_OPEN` **218 ms / 38 ms**; `servicesLinkOk` and
+  `servicesIsolationOk` true; topbar screenshots at 420/360 px show the new
+  **GGG Login** button beside Close with no overlap; compact topbar smoke passes.
+- User state restored after smoke; `Documents\Nyxih\Regex` byte-identical (2
+  files); installed 1.0.3 relaunched.
+- **Not repeated for 1.0.4:** local NSIS build/install/installed smoke — no
+  packaging changes; CI builds and assets are verified in the release record.
+  This was skipped to stay within the user's remaining API budget.
+- Release record (CI/assets/URLs/notes) follows after tag verification.
+
 ## 1.0.3 - 2026-12-18 — Services character list follows the running game; fresh GGG login + Switch GGG account
 
 ### What the user reported / asked for

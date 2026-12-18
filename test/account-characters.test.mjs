@@ -173,3 +173,25 @@ test('character list mapping tolerates alternate class fields and ignores invali
   );
   assert.deepEqual(mapPoe2Characters({ data: [{ id: 'x', name: 'Name', level: 2, class: 'Witch' }, { name: 'no-level' }] }).map((c) => c.name), ['Name']);
 });
+
+test('deleted/removed GGG characters are never listed', () => {
+  assert.deepEqual(
+    mapPoe1Characters([
+      { name: 'GoneOne', class: 'Witch', level: 10, deleted: true },
+      { name: 'GoneTwo', class: 'Witch', level: 12, deletedAt: '2026-12-01T00:00:00Z' },
+      { name: 'AliveOne', class: 'Witch', level: 14 }
+    ]).map((c) => c.name),
+    ['AliveOne']
+  );
+  assert.deepEqual(
+    mapPoe2Characters({
+      data: [
+        { id: 'a', name: 'AliveTwo', level: 20, class: 'Witch' },
+        { id: 'b', name: 'GoneThree', level: 30, class: 'Witch', isDeleted: true },
+        { id: 'c', name: 'GoneFour', level: 40, class: 'Witch', status: 'deleted' }
+      ],
+      meta: { latestCharacterId: 'c' }
+    }).map((c) => c.name),
+    ['AliveTwo']
+  );
+});

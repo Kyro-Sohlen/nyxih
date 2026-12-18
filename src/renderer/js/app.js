@@ -546,6 +546,86 @@ document.addEventListener('keydown', async (event) => {
   renderActive();
 });
 
+/* ---------- central GGG login (Companion top bar) ---------- */
+
+let gggLoginBusy = false;
+
+function gggLoginGame() {
+  return ctx.state?.settings?.gameProfile === 'poe1' ? 'poe1' : 'poe2';
+}
+
+function renderGggLogin(status = null) {
+  const button = document.getElementById('ggg-login');
+  if (!button || gggLoginBusy) return;
+  const current = status || ctx.gggLogin || { loggedIn: false, account: '' };
+  const account = String(current.account || '').trim();
+  button.textContent = current.loggedIn ? `GGG · ${account || 'Logged in'}` : 'GGG Login';
+  button.title = current.loggedIn
+    ? `GGG login active for ${gggLoginGame() === 'poe2' ? 'Path of Exile 2' : 'Path of Exile'} — click to switch account`
+    : `Log in to GGG for Trade Search, Live Search and Services (${gggLoginGame() === 'poe2' ? 'Path of Exile 2' : 'Path of Exile'})`;
+  button.classList.toggle('is-logged-in', Boolean(current.loggedIn));
+}
+
+async function refreshGggLogin() {
+  try {
+    const status = await window.nyxih.tradeSearchLoginStatus?.({ game: gggLoginGame() });
+    if (status) {
+      ctx.gggLogin = status;
+      renderGggLogin(status);
+    }
+  } catch {
+    /* status is best effort; login itself reports errors in its window */
+  }
+}
+
+async function centralGggLogin() {
+  if (gggLoginBusy || typeof window.nyxih?.tradeSearchLogin !== 'function') return;
+  const game = gggLoginGame();
+  const button = document.getElementById('ggg-login');
+  gggLoginBusy = true;
+  if (button) {
+    button.disabled = true;
+    button.textContent = 'GGG Login…';
+    button.title = 'Complete the login in the GGG window that opens';
+  }
+  try {
+    const current = await window.nyxih.tradeSearchLoginStatus?.({ game });
+    // Already logged in? Clear this game's old session first so the login window
+    // opens fresh and the account can be switched without stale characters.
+    if (current?.loggedIn && typeof window.nyxih.tradeSearchLogout === 'function') {
+      await window.nyxih.tradeSearchLogout({ game });
+    }
+    await window.nyxih.tradeSearchLogin({ game });
+    for (let attempt = 0; attempt < 90 && gggLoginBusy && gggLoginGame() === game; attempt += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      const status = await window.nyxih.tradeSearchLoginStatus?.({ game });
+      if (status?.loggedIn) {
+        ctx.gggLogin = status;
+        break;
+      }
+    }
+  } catch {
+    /* window/status errors are handled by the login page or timeout below */
+  }
+  gggLoginBusy = false;
+  if (button) button.disabled = false;
+  await refreshGggLogin();
+  if (button && !ctx.gggLogin?.loggedIn) renderGggLogin({ loggedIn: false, account: '' });
+  if (ctx.gggLogin?.loggedIn) toast('GGG login ready.', 'good');
+}
+
+function bindGggLogin() {
+  document.getElementById('ggg-login')?.addEventListener('click', () => {
+    void centralGggLogin();
+  });
+  window.nyxih.onTradeSearchLogin?.((info) => {
+    if (info?.game && info.game !== gggLoginGame()) return;
+    gggLoginBusy = false;
+    void refreshGggLogin();
+  });
+  void refreshGggLogin();
+}
+
 /* ---------- boot ---------- */
 
 function bindChrome() {
@@ -594,6 +674,7 @@ async function boot() {
   ctx.companionGuideOpen = false;
 
   bindChrome();
+  bindGggLogin();
   setView('mini', { persist: false, force: true });
   renderChrome();
 
@@ -635,6 +716,7 @@ window.nyxih.onState((next) => {
   const gameChanged = !ctx.state || ctx.state.settings.gameProfile !== next.settings.gameProfile;
   applyState(next, { renderView: gameChanged });
   if (gameChanged) {
+    void refreshGggLogin();
     loadTracker().then(() => {
       renderActive();
     });
