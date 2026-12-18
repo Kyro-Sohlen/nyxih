@@ -494,30 +494,32 @@ test('Services window and incoming popup are live-wired with no sample data or p
   assert.match(js, /Link Services identity/);
   assert.match(js, /Unlink this PC/);
   assert.match(js, /Delete Services data/);
-  // Identity contract: display name optional; Character/Level auto-read from
-  // Client.txt (read-only, required), refresh control, missing-field handling.
+  // Identity contract: Services follows the character selected in the Companion
+  // GGG account view; the old Services display-name and show-level controls are
+  // gone, while Client.txt stays for presence/fallback bookkeeping.
   assert.match(js, /function identityAutoValues\(\)/);
   assert.match(js, /function identityAutoIssue\(\)/);
   assert.match(js, /function syncIdentityAutoFields\(/);
   assert.match(js, /function refreshIdentityFromClient\(\)/);
   assert.match(js, /function reloadStatusForIdentity\(\)/);
   assert.match(js, /window\.nyxih\?\.servicesRefreshProfile/);
-  assert.match(js, /Display name/);
-  assert.match(js, /optional · defaults to character/);
-  assert.match(js, /Optional — defaults to your character name/);
+  assert.doesNotMatch(js, /identity-displayName/);
+  assert.doesNotMatch(js, /identity-showLevel/);
+  assert.doesNotMatch(js, /optional · defaults to character/);
+  assert.doesNotMatch(js, /Optional — defaults to your character name/);
+  assert.doesNotMatch(js, /identity-poeCharacter/);
+  assert.doesNotMatch(js, /identity-level/);
   assert.doesNotMatch(js, /identity-contactIgn/);
   // Region is not collected, sent or displayed anywhere in the Services window.
   assert.doesNotMatch(js, /region|REGIONS|identity-region|post-region|Europe|North America/i);
   assert.match(js, /Log in with GGG to load your characters/);
   assert.match(js, /data-action="open-ggg-account"/);
   assert.match(js, /data-action="refresh-ggg"/);
-  assert.match(js, /data-identity-character-select="1"/);
-  assert.match(js, /from your GGG account/);
-  assert.match(js, /Character and Level come only from your live GGG account|alive characters in the game and league/);
-  assert.match(js, /data-identity-readonly="1"/);
-  assert.match(js, /readonly aria-readonly="true"/);
-  assert.match(js, /not available from Client\.txt yet/);
-  assert.match(js, /character_required|level_required/);
+  assert.doesNotMatch(js, /data-identity-character-select="1"/);
+  assert.match(js, /Change character in the Companion GGG account view/);
+  assert.match(js, /Character and Level come from the character selected in the Companion GGG account view/);
+  assert.match(js, /displayName: ''/);
+  assert.match(js, /showLevel: true/);
   assert.doesNotMatch(js, /Display name \/ IGN/);
   assert.doesNotMatch(js, /In-game name \(IGN\)/);
   assert.doesNotMatch(js, /Shown on your listings/);
@@ -644,11 +646,12 @@ test('Server and main-process text is escaped before it reaches the DOM', () => 
   assert.doesNotMatch(html, /<img src=x onerror|<script>alert\(1\)<\/script>/);
   assert.match(html, /&lt;img src=x onerror=alert\(1\)&gt;/);
 
-  // Identity modal escapes field values inside attributes.
+  // Identity modal escapes the GGG account label shown in its status row.
   svc.state.notice = null;
   svc.state.toast = '';
   svc.openIdentityModal();
-  svc.state.identity.fields.displayName = '"><img src=x onerror=alert(1)>';
+  svc.state.gggLogin = { poe1: { loggedIn: false }, poe2: { loggedIn: true } };
+  svc.state.gggAccount = '"><img src=x onerror=alert(1)>';
   html = svc.renderIdentityModal();
   assert.doesNotMatch(html, /"><img src=x onerror/);
   assert.match(html, /&quot;&gt;&lt;img src=x onerror=alert\(1\)&gt;/);
@@ -954,7 +957,7 @@ test('Unlinked users can browse; posting, requesting, presence and reporting ope
   svc.openIdentityModal();
   const html = svc.renderIdentityModal();
   assert.match(html, /Link a Services identity/);
-  assert.match(html, /identity-displayName/);
+  assert.doesNotMatch(html, /identity-displayName|identity-showLevel|identity-poeCharacter|identity-level/);
   assert.match(html, /Log in with GGG to load your characters/);
   assert.match(html, /data-action="open-ggg-account"/);
   assert.doesNotMatch(html, /id="identity-poeCharacter"/);
@@ -963,7 +966,6 @@ test('Unlinked users can browse; posting, requesting, presence and reporting ope
   assert.doesNotMatch(html, /identity-contactDiscord|Contact Discord|Discord handle/i);
   assert.doesNotMatch(html, /identity-contactIgn|Contact IGN/);
   assert.doesNotMatch(html, /identity-region|used for party play|>Region<|Europe/);
-  assert.match(html, /identity-showLevel/);
   assert.match(html, /No PoE passwords or session cookies are sent/);
   assert.match(html, /Services token on this PC/);
   assert.doesNotMatch(html, /nxs_|Reveal|password field/i);
@@ -1516,49 +1518,38 @@ test('Identity modal links, updates, unlinks and deletes Services data through I
     resolved: { character: 'MeChar', className: 'Stormweaver', level: 92 }
   };
 
-  // Link modal: Display name optional; Character/Level come from GGG.
+  // Link modal: the character comes from the selection in the Companion GGG
+  // account view; Services no longer has its own identity fields or picker.
   svc.openIdentityModal();
   let html = svc.renderIdentityModal();
   assert.match(html, /Link a Services identity/);
-  assert.match(html, /id="identity-displayName"[^>]*placeholder="Optional — defaults to your character name"/);
-  assert.match(html, /optional · defaults to character/);
-  assert.match(html, /id="identity-poeCharacter"[^>]*data-identity-character-select="1"/);
-  assert.match(html, /<option value="MeChar" selected>MeChar · L92 · Stormweaver · PoE2 · GGG<\/option>/);
-  assert.match(html, /data-identity-readonly="1"/);
-  assert.match(html, /id="identity-level"[^>]*readonly aria-readonly="true"/);
-  assert.match(html, /data-identity-auto="level"/);
-  assert.match(html, /id="identity-level"[^>]*value="92"/);
-  assert.doesNotMatch(html, /data-identity-field="poeCharacter"/);
-  assert.doesNotMatch(html, /data-identity-field="level"/);
+  assert.doesNotMatch(html, /identity-displayName|identity-showLevel|identity-poeCharacter|identity-level/);
+  assert.match(html, /Change character in the Companion GGG account view/);
+  assert.match(html, /data-action="open-ggg-account"[^>]*>Change character</);
   assert.doesNotMatch(html, /identity-contactIgn|Contact IGN/);
   assert.doesNotMatch(html, /identity-region|used for party play|>Region<|Europe|\bEU\b/);
   assert.equal('region' in svc.state.identity.fields, false);
   assert.match(html, /Your characters:/);
-  assert.match(html, /alive characters in the game and league you are playing now/);
+  assert.match(html, /character selected in the Companion GGG account view/);
   assert.match(html, /No PoE passwords or session cookies are sent/);
   assert.doesNotMatch(html, /required · 2–32 chars/);
   assert.doesNotMatch(html, /data-action="identity-submit"[^>]*disabled/);
 
-  // Link: client validation catches a too-short display name before IPC.
+  // Stored/edit-only fields are ignored: the selected GGG character wins.
   svc.state.identity.fields.displayName = 'x';
-  await svc.submitIdentity();
-  assert.match(svc.state.identity.error, /2–32 characters/);
-  assert.equal(calls.length, 0);
-
-  // Blank display name is allowed: main/server fall back to the auto character.
-  svc.state.identity.fields.displayName = '';
   svc.state.identity.fields.contactIgn = 'MeChar';
   svc.state.identity.fields.contactDiscord = 'me#1234';
   // A legacy in-memory region value is ignored by the payload builder.
   svc.state.identity.fields.region = 'EU';
   await svc.submitIdentity();
   const linkPayload = calls.find(([name]) => name === 'link')[1];
-  assert.deepEqual(Object.keys(linkPayload).sort(), ['className', 'contactDiscord', 'contactIgn', 'displayName', 'level', 'manual', 'poeCharacter', 'showLevel']);
+  assert.deepEqual(Object.keys(linkPayload).sort(), ['contactDiscord', 'contactIgn', 'displayName', 'level', 'poeCharacter', 'showLevel']);
   assert.equal('region' in linkPayload, false);
   assert.equal(linkPayload.displayName, '');
   assert.equal(linkPayload.poeCharacter, 'MeChar');
   assert.equal(linkPayload.level, 92);
-  assert.equal(linkPayload.manual, true);
+  assert.equal(linkPayload.showLevel, true);
+  assert.equal('manual' in linkPayload, false);
   assert.equal('poeAccount' in linkPayload, false, 'PoE account name is added by main from the local trade session');
   assert.equal('token' in linkPayload, false);
   assert.equal(svc.state.linked, true);
@@ -1578,10 +1569,9 @@ test('Identity modal links, updates, unlinks and deletes Services data through I
   assert.match(html, /Save changes/);
   assert.match(html, /Unlink this PC/);
   assert.match(html, /Delete Services data/);
-  assert.match(html, /id="identity-displayName"[^>]*value="MeChar"/);
-  assert.match(html, /<option value="MeChar" selected>MeChar · L92 · Stormweaver · PoE2 · GGG<\/option>/);
-  assert.match(html, /id="identity-level"[^>]*value="92"/);
+  assert.doesNotMatch(html, /identity-displayName|identity-showLevel|identity-poeCharacter|identity-level/);
   assert.match(html, /<b>Account<\/b> MeAcc/);
+  assert.match(html, /<b>Character<\/b> MeChar · L92 · Stormweaver/);
   assert.doesNotMatch(html, /identity-region|used for party play|>Region<|\bEU\b/);
   svc.state.identity.fields.displayName = 'MeRenamed';
   svc.state.identity.fields.contactDiscord = '';
@@ -1592,23 +1582,20 @@ test('Identity modal links, updates, unlinks and deletes Services data through I
   svc.state.identity.fields.level = '5';
   await svc.submitIdentity();
   assert.deepEqual(plain(calls.at(-1)), ['update', {
-    displayName: 'MeRenamed',
+    displayName: '',
     poeCharacter: 'MeChar',
-    manual: true,
-    className: 'Stormweaver',
     contactDiscord: '',
     contactIgn: 'MeChar',
-    showLevel: false,
+    showLevel: true,
     level: 92
   }]);
   assert.equal('region' in calls.at(-1)[1], false);
   assert.match(svc.state.notice.text, /Identity updated/);
-  assert.match(svc.renderApp(), /MeRenamed/);
+  assert.match(svc.renderApp(), /MeChar/);
 
-  // Blank display name on update resets to the auto character.
+  // The display name is always the GGG character; there is no field to reset.
   svc.openIdentityModal();
-  assert.match(svc.renderIdentityModal(), /id="identity-displayName"[^>]*value="MeRenamed"/);
-  svc.state.identity.fields.displayName = '';
+  assert.doesNotMatch(svc.renderIdentityModal(), /identity-displayName/);
   await svc.submitIdentity();
   const resetPayload = calls.at(-1)[1];
   assert.equal(resetPayload.displayName, '');
@@ -1724,9 +1711,7 @@ test('Identity modal requires GGG login, never links while logged out, and links
   let html = svc.renderIdentityModal();
   assert.match(html, /Log in with GGG to load your characters/);
   assert.match(html, /data-action="open-ggg-account"/);
-  assert.match(html, /id="identity-displayName"/);
-  assert.doesNotMatch(html, /id="identity-contactIgn"/);
-  assert.doesNotMatch(html, /id="identity-poeCharacter"/);
+  assert.doesNotMatch(html, /identity-displayName|identity-showLevel|identity-contactIgn|identity-poeCharacter|identity-level/);
   assert.doesNotMatch(html, /data-identity-manual="1"/);
   assert.match(html, /data-action="identity-submit"[^>]*disabled/);
   await svc.submitIdentity();
@@ -1734,14 +1719,15 @@ test('Identity modal requires GGG login, never links while logged out, and links
   assert.match(svc.state.identity.error, /Log in with GGG/);
   assert.equal(svc.state.modal.type, 'identity');
 
-  // After GGG login the modal shows only the live GGG characters and links one.
+  // After GGG login the modal shows the live GGG count and links the selected character.
   gggLoggedIn = true;
   svc.openIdentityModal();
   await tick();
   await tick();
   html = svc.renderIdentityModal();
-  assert.match(html, /id="identity-poeCharacter"[^>]*data-identity-character-select="1"/);
-  assert.match(html, /Kyro_SP · L40 · Assassin · PoE2 · GGG/);
+  assert.match(html, /1 Path of Exile 2 character loaded\. Change character in the Companion GGG account view\./);
+  assert.doesNotMatch(html, /id="identity-poeCharacter"|data-identity-character-select="1"/);
+  assert.doesNotMatch(html, /id="identity-level"[^>]*value="40"/);
   assert.doesNotMatch(html, /auto from Client\.txt|Client\.txt · required/);
   await svc.submitIdentity();
   const link = calls.find(([name]) => name === 'link');
@@ -1774,7 +1760,7 @@ test('Open GGG account action closes the identity modal and opens the Companion 
   assert.equal(svc.state.modal, null);
 });
 
-test('GGG account characters load into the identity dropdown and link the chosen character', async () => {
+test('GGG account characters load into the identity status and link the Companion-selected character', async () => {
   const calls = [];
   const roster = [
     { name: 'PortableChar', level: 50, className: 'Warden', source: 'ggg', game: 'poe2', league: 'Covens', latest: false },
@@ -1824,34 +1810,25 @@ test('GGG account characters load into the identity dropdown and link the chosen
   await tick();
   let html = svc.renderIdentityModal();
   assert.match(html, /GGG account characters/);
-  assert.match(html, /2 Path of Exile 2 characters loaded from your GGG account\./);
+  assert.match(html, /Logged in as Ichih#2082\. 2 Path of Exile 2 characters loaded\. Change character in the Companion GGG account view\./);
   // Running game is PoE 2: never show PoE 1 characters or a PoE 1 login button.
   assert.doesNotMatch(html, /OtherRealmChar/);
   assert.doesNotMatch(html, /data-action="login-ggg"/);
   assert.doesNotMatch(html, /data-action="switch-ggg"/);
   assert.match(html, /data-action="refresh-ggg"/);
-  assert.match(html, /id="identity-poeCharacter"[^>]*data-identity-character-select="1"/);
-  assert.match(html, /<option value="GGGChar" selected>GGGChar · L75 · Elementalist · PoE2 · GGG<\/option>/);
-  assert.equal(svc.state.identity.fields.poeCharacter, 'GGGChar');
-  assert.equal(svc.state.identity.fields.level, '75');
-  assert.match(html, /id="identity-level"[^>]*value="75"[^>]*readonly/);
+  assert.doesNotMatch(html, /identity-displayName|identity-showLevel|identity-poeCharacter|identity-level/);
 
-  // Choose the other GGG character from the dropdown; level follows it.
-  svc.handleChange({
-    target: { dataset: { identityCharacterSelect: '1' }, value: 'PortableChar', id: '', type: '' }
-  });
+  // The Companion account view selects the active character; Services follows it.
+  svc.state.characters.active = 'PortableChar';
   html = svc.renderIdentityModal();
-  assert.match(html, /<option value="PortableChar" selected>PortableChar · L50 · Warden · PoE2 · GGG<\/option>/);
-  assert.match(html, /id="identity-level"[^>]*value="50"/);
-  assert.equal(svc.state.identity.fields.poeCharacter, 'PortableChar');
-  assert.equal(svc.state.identity.manual, true);
+  assert.match(html, /Change character in the Companion GGG account view/);
 
   await svc.submitIdentity();
   const link = calls.find(([name]) => name === 'link');
   assert.ok(link);
   assert.equal(link[1].poeCharacter, 'PortableChar');
   assert.equal(link[1].level, 50);
-  assert.equal(link[1].manual, true);
+  assert.equal('manual' in link[1], false);
   assert.equal(svc.state.linked, true);
   assert.equal(svc.state.modal, null);
 });

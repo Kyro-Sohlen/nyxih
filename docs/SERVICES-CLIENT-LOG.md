@@ -41,6 +41,10 @@ system-line shape.
   listings from “Available now” and stores the previous manual state.
 - `AFK mode is now OFF` restores that previous state (Available, or Offline if
   the seller had deliberately chosen Offline).
+- `[WINDOW] Gained focus` also clears a stale AFK state: PoE can leave
+  `AFK mode is now ON` in the log after the player returns, so focusing the game
+  window counts as being back. Prime uses the same rule (the most recent AFK or
+  focus-gained line wins).
 - A manual presence click clears the auto flag; the next Client.txt event takes
   over again.
 - Prime (existing tail when Nyxih starts) restores AFK only when the log was
@@ -133,7 +137,7 @@ types `100` with real key events and asserts the same DOM node still holds
 
 ## Verification
 
-- `test/services-log.test.mjs` (7 tests): AFK lines, area/party join/leave,
+- `test/services-log.test.mjs` (8 tests): AFK lines, focus-gained AFK return, area/party join/leave,
   offline, ignored chat/trade lines, latest-AFK prime, live temp-file watcher,
   stale-AFK suppression, disabled bridge.
 - `test/services-catalog.test.mjs` (4 tests): boss names, trial/point options,

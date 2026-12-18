@@ -234,7 +234,8 @@ Live incoming matching:
   manual offline, or unlink.
 - Payload: `{game, league, character, class, level, inGame, afk, afkSince,
   accepting}`. `accepting = inGame && mode==='available' && !afk`; `afk` when
-  mode is afk or Client.txt AFK while mode available. Game = active profile;
+  mode is afk or Client.txt AFK while mode available, except that a game window
+  `[WINDOW] Gained focus` event clears the automatic AFK. Game = active profile;
   league from resolved trade league for that game (fallback settings/current);
   character/class/level from `campaignService.state().character` with fallback
   to `settings.services.profile` (`poeCharacter`/`displayName`, local `level`).
@@ -255,14 +256,18 @@ Live incoming matching:
   session/cache for both realms, keeps only alive characters in the running
   game's current league, saves them in the local roster with source `ggg`, and
   reports per-game login state. Character pickers use only GGG rows; there is no
-  manual/Client.txt fallback. Missing login shows **Login with GGG account**
+  manual/Client.txt fallback. The identity modal itself no longer has Display
+  name, Character/Level or Show-level fields: it follows the character selected
+  in the Companion GGG account view (and shows the GGG account name plus the
+  character's level/class). Missing login shows **Login with GGG account**
   (opens the Companion GGG account view) plus Refresh and disables Link/Save.
   The **Post new → Character shown to buyers** dropdown lists only the post's
   selected game's characters and calls `servicesSelectCharacter` to switch the
   active identity (syncs `/me` character and presence when linked; Auto follows
-  the newest character for that game). **Display name is optional** (blank →
-  character; update blank resets to character); the Contact IGN input was
-  removed in 1.0.6; Show level is editable. Region is not shown or collected.
+  the newest character for that game). Services sends a blank display name so
+  the character name is used and always sends `showLevel: true`; the Contact
+  IGN input was removed in 1.0.6 and display-name/show-level controls in 1.0.7.
+  Region is not shown or collected.
   Save → `servicesLink`/`update`; Show unlink + "Delete Services data"
   confirmation.
 - **Your identity card:** the sidebar and My listings panel show the name +

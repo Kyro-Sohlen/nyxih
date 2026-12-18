@@ -1482,9 +1482,9 @@ html, body { font-size: 14px; }
   border-color: var(--stroke-strong);
 }
 .window-btns #trade-auth.is-logged-in {
-  color: var(--brass-bright);
-  border-color: var(--brass-line);
-  background: var(--brass-soft);
+  color: var(--good, #6ee7b7);
+  border-color: color-mix(in srgb, var(--good, #34d399) 45%, var(--stroke));
+  background: var(--well-bg);
 }
 @media (max-width: 1150px) {
   .live-search { max-width: none; }

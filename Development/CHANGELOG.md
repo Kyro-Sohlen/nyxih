@@ -1,5 +1,80 @@
 # Changelog
 
+## 1.0.7 - 2026-12-18 — Travel restored, account data reliable, Services identity follows Companion
+
+### Reported after the 1.0.6 release
+
+- The green **Travel to Hideout** button disappeared from Trade Search listings
+  (`10,000 found · 0 travel-ready`) even though login worked.
+- After the dual-session login, the account view said **No alive characters were
+  returned** and **Refresh** did not help.
+- Travel worked but took several seconds; a sold-item error only appeared in the
+  bottom-left note where it was easy to miss. The travel button should go grey
+  when the item is already sold.
+- Services identity still showed a Login with GGG prompt while logged in, and
+  still had Display name and Show-level fields. Services should show the signed-in
+  account and the exact character/level/class selected in the Companion account
+  view.
+- Account details and the session must persist locally across restarts and be
+  removed cleanly on logout.
+
+### Fix
+
+- **Travel tokens restored with one credential entry.** PoE 2's authenticated
+  trade API needs the legacy `pathofexile.com` `POESESSID` session to include
+  `hideout_token`; the new `pathofexile2.com` session only covers characters.
+  Login now opens the legacy GGG login first, then follows the new-site redirect
+  in the same window, so both sessions exist. The account view/character fetch
+  requires both; an old new-site-only session shows Login once.
+- **Reliable character cache.** The PoE 2 site only fetches
+  `common.characters-pcache` on `/my-account/overview` (not the home page).
+  `ggg-session.js` now loads that account page and waits for the cache. A live
+  probe on the real session returned **4** characters both normal and refreshed.
+- **Local account/session storage.** The refreshed account page populates the
+  site cache; main persists the session cookies + storage (cookie store and
+  DOM storage flush) after login, and keeps a non-secret
+  `userData/ggg-account-cache.json` (account name + characters, no token) as a
+  fallback if the site is slow to populate its own cache. Logout closes the
+  reader/login windows, removes both realms' cookies/storage/caches, deletes the
+  cached account file and clears the saved GGG roster.
+- **Faster, clearer travel.** The travel handler no longer calls the profile API
+  on every click (it checks the local legacy session), and the button shows
+  **Traveling…** immediately. Status appears directly under the listing action
+  buttons for 5 seconds: **Travel request sent.**, the error, or **Item is
+  already sold.** Sold items (404 / "Item no longer available") add a grey,
+  disabled travel button that persists for that listing token.
+- **Services identity simplified.** Removing Display name, Character/Level, and
+  Show-level fields from the Services modal; it follows the Auto/character
+  selection from the Companion GGG account view, shows the GGG account name and
+  exact character/level/class, always sends `showLevel: true`, and sends a blank
+  `displayName` so the server uses the character name. **Change character** opens
+  Companion. Logged-in-but-empty is now distinct from logged-out and shows the
+  signed-in account name + Refresh instead of a login prompt.
+- **Services AFK fix:** the game can leave `AFK mode is now ON` in Client.txt
+  after the player returns to the game. A `[WINDOW] Gained focus` line now clears
+  that stale AFK state, and startup priming uses the most recent AFK or
+  focus-gained line, so Services stops showing AFK while the player is playing.
+- **Trade header colour:** the logged-in character button now uses the same green
+  as the Services GGG pill.
+- **Tests/audit/docs:** 3 new regression tests; Services tests and overlay audit
+  updated for the central identity contract; docs and screenshots refreshed.
+
+### Verification
+
+- Full suite **546/546 pass**; overlay input audit **126 checks**; source smoke
+  **SMOKE_OK** with the new Services identity contract and all other smoke checks;
+  `validate:data` 2 valid campaign files / 31 warnings. Final local NSIS build
+  `dist-113/Nyxih-1.0.7-setup.exe` (145,512,384 bytes; SHA-256
+  `cc5351caf0a8bb537472aa2eec4249129234e352ce7f4afd2b9b551b89df2f8f`)
+  installed and launched as **1.0.7.0**. The user's active session was backed up
+  before testing and restored after smoke. No secrets/tokens are printed or
+  written to the account cache.
+- The user confirmed the installed 1.0.7 build after the final polish feedback
+  (green Trade account label, Services clears stale AFK on game focus) and asked
+  to publish. The previously published `v1.0.6` release (tag `v1.0.6`, release
+  commit `2bffe75d`, CI run 50353104043) lacked instant travel and is superseded
+  by this version.
+
 ## 1.0.6 - 2026-12-18 — One GGG login + real account view + GGG-only character lists
 
 ### Problem

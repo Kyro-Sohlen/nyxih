@@ -1392,7 +1392,7 @@ check(
   'Request copy comes from the bridge whisper (code-free requests: …), required title/dropdown carries/editable spots/icon pickers must stay, and an empty SMOKE catalog falls back to a custom unit name'
 );
 check(
-  'Services identity modal loads only GGG account characters (alive/current league), prompts login when missing, and keeps display name optional with a character fallback',
+  'Services identity follows the Companion-selected GGG character, has no duplicate display-name/show-level fields, prompts login with Login with GGG account, and loads only alive current-league GGG characters',
   (() => {
     const js = read('src/renderer/js/services-window.js');
     const main = read('src/main/main.js');
@@ -1411,14 +1411,16 @@ check(
   js.includes('data-action="refresh-ggg"') &&
   js.includes('data-action="open-ggg-account"') &&
   js.includes('Log in with GGG to load your characters') &&
-  js.includes('data-identity-character-select="1"') &&
-  js.includes('from your GGG account') &&
-  js.includes('Character and Level come only from your live GGG account') &&
-  js.includes('data-identity-readonly="1"') &&
-  js.includes('readonly aria-readonly="true"') &&
-  js.includes('data-identity-auto="level"') &&
-  js.includes('optional · defaults to character') &&
-  js.includes('Optional — defaults to your character name') &&
+  js.includes('Change character in the Companion GGG account view') &&
+  js.includes('>Change character</button>') &&
+  js.includes('displayName: \'\'') &&
+  js.includes('showLevel: true') &&
+  js.includes('identity-displayName') === false &&
+  js.includes('identity-showLevel') === false &&
+  js.includes('identity-poeCharacter') === false &&
+  js.includes('identity-level') === false &&
+  js.includes('optional · defaults to character') === false &&
+  js.includes('Optional — defaults to your character name') === false &&
       js.includes('identity-contactIgn') === false &&
       js.includes('optional · shown to buyers') === false &&
       js.includes('Login with GGG account') &&
@@ -1454,7 +1456,6 @@ check(
       preload.includes('servicesRefreshProfile:') &&
       read('test/services-bridge.test.mjs').includes('link auto-reads character and level from Client.txt; missing/invalid data returns actionable errors with no API call') &&
       read('test/services-bridge.test.mjs').includes('updateProfile auto-fills character/level, resets blank display names and keeps existing-character fallbacks') &&
-      read('test/services-ui.test.mjs').includes('data-identity-readonly="1"') &&
       read('test/services-ui.test.mjs').includes('data-action="refresh-ggg"') &&
       read('test/services-live-smoke.test.mjs').includes('Services identity contract: display name optional, character+level required and auto-read from the game profile') &&
       read('test/services-ui.test.mjs').includes('“Your identity” keeps only Source and region stays out of every Services surface') &&
@@ -1463,22 +1464,23 @@ check(
       main.includes('gggIdentityOk') &&
       bridge.includes('region') === false &&
       ui.includes('GGG account characters are the primary Character source') &&
-      ui.includes('Character dropdown') &&
-      js.includes('data-identity-character-select="1"') &&
+      ui.includes('Identity follows the Companion character selection') &&
+      js.includes('Change character in the Companion GGG account view') &&
       js.includes('function loadGggCharacters(') &&
       js.includes('data-action="refresh-ggg"') &&
       js.includes('data-post-character="1"') &&
-      ui.includes('Display name** is optional') &&
+      ui.includes('Services no longer has Display name, Character, Level or Show-level fields') &&
       ui.includes('Contact IGN input was removed in 1.0.6') &&
-      design.includes('Display name is optional') &&
+      design.includes('Services identity has no Display name / Show-level fields (1.0.7)') &&
       design.includes('Character name + level come from GGG account characters first')
     );
   })(),
-  'The identity modal must load only live GGG account characters into a Character dropdown, prompt GGG login when the session is missing, keep display name optional with a character fallback, and let main resolve/validate character and level before the bridge calls the API'
+  'The identity modal must follow the Companion character selection, load only live GGG account characters, prompt GGG login when the session is missing, expose no duplicate display-name/show-level fields, and let main resolve/validate character and level before the bridge calls the API'
 );
 check(
   'Services AFK and party/area auto-sync run through the live Client.txt bridge without sending game input',
   read('src/main/services/log-bridge.js').includes('AFK mode is now') &&
+    read('src/main/services/log-bridge.js').includes('Gained focus') &&
     read('src/main/services/log-bridge.js').includes('has joined the area') &&
     read('src/main/services/log-bridge.js').includes('has left the area') &&
     read('src/main/services/log-bridge.js').includes('has joined the party') &&
@@ -2919,7 +2921,9 @@ check(
     read('src/main/trade/account-characters.js').includes('POE1_CHARACTERS_URL') &&
     read('src/main/trade/account-characters.js').includes('POE2_CHARACTERS_URL') &&
     read('src/main/trade/account-characters.js').includes('function fetchAccountCharacters') &&
-  read('src/main/main.js').includes("const { mapSiteCacheCharacters, selectCurrentLeagueCharacters } = require('./trade/account-characters')") &&
+  read('src/main/main.js').includes('fetchAccountCharacters') &&
+    read('src/main/main.js').includes('mapSiteCacheCharacters') &&
+    read('src/main/main.js').includes('selectCurrentLeagueCharacters') &&
     read('src/main/main.js').includes("require('./trade/ggg-session')") &&
     read('src/main/main.js').includes('async function loadServicesCharacters(options = {})') &&
     read('src/main/main.js').includes('servicesCharacters: (payload) => loadServicesCharacters(payload || {})') &&
@@ -2944,7 +2948,7 @@ check(
     read('src/renderer/js/services-window.js').includes('async function loadGggCharacters(') &&
     read('src/renderer/js/services-window.js').includes('async function loginGgg(') &&
     read('src/renderer/js/services-window.js').includes('data-action="refresh-ggg"') &&
-    read('src/renderer/js/services-window.js').includes('data-identity-character-select="1"') &&
+    read('src/renderer/js/services-window.js').includes('Change character in the Companion GGG account view') &&
     read('src/renderer/js/services-window.js').includes('function postCharacterMarkup()') &&
     read('src/renderer/js/services-window.js').includes('data-post-character="1"') &&
     read('src/renderer/js/services-window.js').includes('async function selectPostCharacter(') &&
@@ -2953,7 +2957,7 @@ check(
     read('test/account-characters.test.mjs').includes('PoE1 characters load through the session profile') &&
     read('test/character-roster.test.mjs').includes('roster keeps every recognised character') &&
     read('test/log-identity.test.mjs').includes('reader finds the last level-up beyond the 256 KB campaign prime tail') &&
-    read('test/services-ui.test.mjs').includes('GGG account characters load into the identity dropdown') &&
+    read('test/services-ui.test.mjs').includes('GGG account characters load into the identity status and link the Companion-selected character') &&
     read('test/services-ui.test.mjs').includes('Post new character dropdown lists GGG characters') &&
     read('docs/SERVICES-UI.md').includes('GGG account characters are the primary Character source') &&
     read('docs/SERVICES-UI.md').includes('Character shown to buyers') &&
@@ -2961,7 +2965,7 @@ check(
     read('docs/SERVICES-ONLINE.md').includes('servicesSelectCharacter({name})') &&
     read('docs/SERVICES.md').includes('Character name + level come from GGG account characters first') &&
     !read('src/renderer/js/services-window.js').includes('no trade-site login is needed'),
-  'Logging in through GGG must load the signed-in website character cache (alive, current game/current league) into the identity Character dropdown and Post new picker; missing sessions must prompt GGG login with Login with GGG account; recognised characters must be saved; Client.txt remains for campaign/presence (with Locate) and non-Steam installs must be probed; the old claim that no trade-site login is needed must be gone'
+  'Logging in through GGG must load the signed-in website character cache (alive, current game/current league) into the identity status and Post new picker; the identity follows the Companion character selection with no duplicate fields; missing sessions must prompt GGG login with Login with GGG account; recognised characters must be saved; Client.txt remains for campaign/presence (with Locate) and non-Steam installs must be probed; the old claim that no trade-site login is needed must be gone'
 );
 
 for (const entry of checks) {

@@ -2548,33 +2548,38 @@ function renderIdentityModal() {
   const roster = ggg.characters;
   const loggedIn = ggg.loggedIn;
   const useRoster = loggedIn && roster.length > 0;
-  const needsLogin = !useRoster;
+  const needsLogin = !loggedIn;
   const selectedEntry = useRoster
-    ? roster.find((entry) => String(entry.name).toLowerCase() === String(fields.poeCharacter || '').toLowerCase()) ||
+    ? roster.find((entry) => String(entry.name).toLowerCase() === String(ggg.character || '').toLowerCase()) ||
       roster.find((entry) => entry.latest) ||
       roster[0]
     : null;
   const gameLabel = identityGame === 'poe2' ? 'Path of Exile 2' : 'Path of Exile';
-  const field = (label, control, hint = '') => `<label class="svc-field">
-    <span class="svc-field-label"><span class="svc-field-name">${esc(label)}</span>${hint ? `<em>${esc(hint)}</em>` : ''}</span>
-    ${control}
-  </label>`;
+  const accountName = String(user.poeAccount || ggg.account || state.gggAccount || '').trim();
+  const characterLabel = selectedEntry
+    ? `${selectedEntry.name}${selectedEntry.level != null ? ` · L${selectedEntry.level}` : ''}${selectedEntry.className ? ` · ${selectedEntry.className}` : ''}`
+    : String(user.poeCharacter || ownProfile()?.character || '').trim();
   let gggStatusText = '';
   if (state.charactersBusy) gggStatusText = 'Loading characters from your GGG account…';
   else if (state.gggError) gggStatusText = state.gggError;
   else if (loggedIn) {
+    const who = ggg.account
+      ? `Logged in as ${ggg.account}.`
+      : state.gggAccount
+        ? `Logged in as ${state.gggAccount}.`
+        : 'Logged in to GGG.';
     gggStatusText = roster.length
-      ? `${roster.length} ${gameLabel} character${roster.length === 1 ? '' : 's'} loaded from your GGG account.`
-      : `Logged in to GGG, but no alive ${gameLabel} characters were returned.`;
+      ? `${who} ${roster.length} ${gameLabel} character${roster.length === 1 ? '' : 's'} loaded. Change character in the Companion GGG account view.`
+      : `${who} No alive ${gameLabel} characters were returned. Wait a moment and press Refresh characters; if it stays empty, check GGG is logged in to the right game/league.`;
   } else {
     gggStatusText = `Log in with GGG in the Companion GGG account view to load your ${gameLabel} characters.`;
   }
-  const submitDisabled = identity.busy || identity.refreshing;
+  const submitDisabled = identity.busy || identity.refreshing || !useRoster;
   const gggRow = loggedIn
     ? `<div class="svc-auto-row ggg-row">
         <div class="svc-auto-copy">${icon('i-users')}<div><strong>GGG account characters</strong><span>${esc(gggStatusText)}</span></div></div>
         <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="refresh-ggg" ${state.charactersBusy ? 'disabled' : ''}>${icon('i-refresh')} ${state.charactersBusy ? 'Loading…' : 'Refresh characters'}</button>
-        <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="open-ggg-account">GGG account</button>
+        <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="open-ggg-account">Change character</button>
       </div>`
     : '';
   const loginPrompt = `<div class="svc-login-prompt">
@@ -2587,12 +2592,6 @@ function renderIdentityModal() {
         <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="refresh-ggg" ${state.charactersBusy ? 'disabled' : ''}>${icon('i-refresh')} Refresh</button>
       </div>
     </div>`;
-  const characterField = useRoster
-    ? field('Character', `<select class="svc-select" id="identity-poeCharacter" data-identity-character-select="1">${roster.map((entry) => `<option value="${esc(entry.name)}" ${selectedEntry && entry.name === selectedEntry.name ? 'selected' : ''}>${esc(rosterLabel(entry))}</option>`).join('')}</select>`, 'from your GGG account')
-    : '';
-  const levelField = useRoster
-    ? field('Level', `<input class="svc-input svc-input-readonly" id="identity-level" data-identity-auto="level" data-identity-readonly="1" type="text" value="${esc(selectedEntry?.level ?? fields.level)}" readonly aria-readonly="true" tabindex="-1" />`, 'from selected character')
-    : '';
   return `<div class="svc-modal-backdrop" data-modal-backdrop="1">
     <div class="svc-modal svc-identity-modal" role="dialog" aria-modal="true" aria-label="${linked ? 'Services identity' : 'Link Services identity'}">
       <div class="svc-modal-head">
@@ -2600,15 +2599,15 @@ function renderIdentityModal() {
           <span class="svc-modal-kicker">${icon('i-shield')} ${linked ? 'Services identity' : 'Link identity'}</span>
           <h2 class="svc-modal-title">${linked ? esc(user.displayName || 'Your Services identity') : 'Link a Services identity'}</h2>
           <p class="svc-modal-sub">${linked
-            ? 'Update how you appear on the board, or unlink this PC. Your character and level come from your GGG account.'
-            : 'Browsing is open to everyone. Log in with GGG first, then pick the character you are playing now; linking is local to this PC and lets you post listings, send requests, set presence and receive incoming request popups.'}</p>
+            ? 'Your Services character follows the character selected in the Companion GGG account view. You can unlink this PC below.'
+            : 'Browsing is open to everyone. Log in with GGG first and select your character in the Companion GGG account view; linking is local to this PC and lets you post listings, send requests, set presence and receive incoming request popups.'}</p>
         </div>
         <button class="svc-modal-close" type="button" data-action="close-modal" aria-label="Close" ${identity.busy ? 'disabled' : ''}>×</button>
       </div>
       <div class="svc-modal-body">
         ${linked
           ? `<div class="services-id-rows">
-              <span><b>Account</b> ${esc(user.poeAccount || '—')} · <b>Character</b> ${esc(user.poeCharacter || ownProfile()?.character || '—')}</span>
+              <span><b>Account</b> ${esc(accountName || '—')} · <b>Character</b> ${esc(characterLabel || '—')}</span>
               <span><b>Source</b> Linked via Nyxih login on this PC. Service token is stored encrypted with Windows DPAPI; the server stores only its hash.</span>
               <span><b>Service</b> ${state.online ? 'Online' : 'Offline'}${user.banned ? ' · Account banned — posting and requests are blocked' : ''}</span>
             </div>`
@@ -2630,19 +2629,12 @@ function renderIdentityModal() {
                 </div>
               </div>`
             : needsLogin
-              ? `${loginPrompt}
-                <div class="svc-form-grid svc-identity-grid">
-                  ${field('Display name', `<input class="svc-input" id="identity-displayName" data-identity-field="displayName" type="text" maxlength="32" value="${esc(fields.displayName)}" placeholder="Optional — defaults to your character name" autocomplete="off" />`, 'optional · defaults to character')}
-                </div>
-                <label class="svc-check-row"><input id="identity-showLevel" data-identity-field="showLevel" type="checkbox" ${fields.showLevel ? 'checked' : ''} /> Show my level and class to other players</label>`
-              : `<div class="svc-form-grid svc-identity-grid">
-                  ${field('Display name', `<input class="svc-input" id="identity-displayName" data-identity-field="displayName" type="text" maxlength="32" value="${esc(fields.displayName)}" placeholder="Optional — defaults to your character name" autocomplete="off" />`, 'optional · defaults to character')}
-                  ${characterField}
-                  ${levelField}
-                </div>
-                ${gggRow}
-                <label class="svc-check-row"><input id="identity-showLevel" data-identity-field="showLevel" type="checkbox" ${fields.showLevel ? 'checked' : ''} /> Show my level and class to other players</label>
-                <div class="svc-modal-info">${icon('i-shield')}<div><strong>Your characters:</strong> your Character and Level come only from your live GGG account — alive characters in the game and league you are playing now. Deleted, old-league and Client.txt characters are not shown or used here. One GGG login powers Trade Search, Live Search and Services; linking creates a random Services token on this PC and the server stores only its hash. No PoE passwords or session cookies are sent to the Services backend. ${user.banned ? '<strong>This Services account is banned; posting and requests are blocked.</strong>' : ''}</div></div>`
+              ? loginPrompt
+              : `${gggRow}
+                ${useRoster
+                  ? ''
+                  : `<p class="svc-auto-copy">Pick your character in the Companion GGG account view, then press Refresh characters.</p>`}
+                <div class="svc-modal-info">${icon('i-shield')}<div><strong>Your characters:</strong> your Character and Level come from the character selected in the Companion GGG account view — alive characters in the game and league you are playing now. Deleted, old-league and Client.txt characters are not shown or used here. One GGG login powers Trade Search, Live Search and Services; linking creates a random Services token on this PC and the server stores only its hash. No PoE passwords or session cookies are sent to the Services backend. ${user.banned ? '<strong>This Services account is banned; posting and requests are blocked.</strong>' : ''}</div></div>`
         }
         ${identity.error ? `<div class="svc-form-error" role="alert">${esc(identity.error)}</div>` : ''}
       </div>
@@ -3354,6 +3346,11 @@ function openIdentityModal({ intent = null } = {}) {
 
 function validateIdentityFields() {
   const fields = state.identity?.fields || {};
+  const ggg = gggAuthForGame(currentGameForIdentity());
+  if (ggg.loggedIn && ggg.characters.length) {
+    if (String(fields.contactIgn || '').trim().length > 32) return 'Contact IGN must be 32 characters or fewer.';
+    return '';
+  }
   if (state.identity?.manual) {
     const character = String(fields.poeCharacter || '').trim();
     const rawLevel = String(fields.level || '').trim();
@@ -3369,39 +3366,36 @@ function validateIdentityFields() {
     const issue = identityAutoIssue();
     if (issue.missing.length) return issue.message;
   }
-  const displayName = String(fields.displayName || '').trim();
-  if (displayName && !IDENTITY_NAME_RE.test(displayName)) {
-    return 'Display name must be 2–32 characters: letters, numbers, spaces, and _ \' . - only — or leave it blank to use your character name.';
-  }
   if (String(fields.contactIgn || '').trim().length > 32) return 'Contact IGN must be 32 characters or fewer.';
   return '';
 }
 
 function identityPayload() {
   const fields = state.identity.fields;
-  const auto = identityAutoValues();
-  const manual = Boolean(state.identity.manual);
-  const character = manual ? String(fields.poeCharacter || '').trim() : auto.character;
-  const level = manual ? Number(fields.level) : auto.level;
-  const roster = identityRoster();
-  const known = manual
-    ? roster.find((entry) => String(entry.name || '').toLowerCase() === character.toLowerCase())
-    : null;
+  const ggg = gggAuthForGame(currentGameForIdentity());
+  const roster = ggg.characters;
+  const selected =
+    roster.find((entry) => String(entry.name || '').toLowerCase() === String(ggg.character || '').toLowerCase()) ||
+    roster.find((entry) => entry.latest) ||
+    roster[0] ||
+    null;
+  const character = selected ? selected.name : String(fields.poeCharacter || '').trim();
+  const level = selected ? selected.level : Number(fields.level);
   return {
     // Blank displayName is sent as-is: main/server fall back to the character
     // (and reset the stored display name to the character on update).
-    displayName: String(fields.displayName || '').trim(),
+    displayName: '',
+    // Character selection lives in the Companion GGG account view; Services
+    // follows that selection instead of keeping its own duplicate picker.
     poeCharacter: character,
     level,
-    // Main saves a manual entry into the character roster and makes it the
-    // active Services identity before the bridge links/updates.
-    ...(manual ? { manual: true, ...(known?.className ? { className: known.className } : {}) } : {}),
     // Discord contact is no longer collected in Services. Send an empty value so
     // linking/updating clears any legacy stored handle; the backend still accepts
     // the field, so older clients and the server stay compatible.
     contactDiscord: '',
     contactIgn: String(fields.contactIgn || '').trim(),
-    showLevel: Boolean(fields.showLevel)
+    // Level/class are part of the Services identity; there is no hide option.
+    showLevel: true
   };
 }
 

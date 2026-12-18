@@ -1,10 +1,35 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.6 (2026-12-18)
+**Status:** current as of 1.0.7 (2026-12-18)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.7 highlights (2026-12-18)
+
+- **Instant travel is back.** GGG now needs two web sessions: the legacy
+  `pathofexile.com` session for trade/hideout tokens and the new-site session
+  for characters. One credential entry at the legacy page continues through the
+  new-site redirect, so listings again include `hideout_token` and show the green
+  **Travel to Hideout** button.
+- **Account view loads characters reliably.** The PoE 2 site only fills
+  `common.characters-pcache` on its account overview page, not the home page;
+  Nyxih now reads from that page. Account details and the session persist
+  locally across restarts and are removed together on logout.
+- **Travel feedback where you look.** "Traveling…" and "Travel request sent."
+  appear directly under the listing's buttons for five seconds. A sold item
+  (404 / "Item no longer available") turns its travel button grey/disabled and
+  shows "Item is already sold." inline.
+- **Simpler Services identity.** Display name, Character/Level and Show-level
+  fields are removed. Services follows the character selected in the Companion
+  GGG account view, shows the GGG account and exact character/level/class, and
+  always shows level/class. The **Change character** button opens Companion.
+- **Faster travel and auth checks:** a travel click no longer makes a separate
+  profile request first; character status also avoids that extra call.
+- **Better presence:** a stale `AFK mode is now ON` line is cleared when the game
+  window regains focus, so Services doesn't stay AFK while you play. Trade
+  Search's logged-in character now uses the same green as Services.
 
 ## 1.0.6 highlights (2026-12-18)
 

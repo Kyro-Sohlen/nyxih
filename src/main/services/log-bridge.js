@@ -30,6 +30,10 @@ const SELF_JOIN_RE = /^You have joined the (?:party|area)\.?$/i;
 const SELF_LEAVE_RE = /^You have left the (?:party|area)\.?$/i;
 const WHISPER_RE = /\[INFO Client \d+\]\s*@(From|To)\s+([^:]+?):\s*(.*?)\s*$/i;
 const TIMESTAMP_RE = /^(\d{4})\/(\d{2})\/(\d{2}) (\d{2}):(\d{2}):(\d{2})/;
+// PoE can keep "AFK mode is now ON" in the log while the player returns to the
+// game; the window regaining focus is the reliable sign they are back. Treat it
+// as an AFK-off signal so Services does not stay stuck on AFK while playing.
+const FOCUS_GAINED_RE = /\[INFO Client \d+\]\s*\[WINDOW\] Gained focus/i;
 
 const FRESH_AFK_MS = 15 * 60 * 1000;
 
@@ -68,6 +72,17 @@ function parseServiceLogLine(line) {
         type: 'afk',
         afk: afk[1].toUpperCase() === 'ON',
         autoreply: afk[2] || '',
+        at: parseTimestamp(line)
+      }
+    ];
+  }
+  if (FOCUS_GAINED_RE.test(line)) {
+    return [
+      {
+        type: 'afk',
+        afk: false,
+        autoreply: '',
+        focus: true,
         at: parseTimestamp(line)
       }
     ];
@@ -117,6 +132,9 @@ function parseServiceLogLine(line) {
 function latestAfkMode(lines) {
   if (!Array.isArray(lines)) return null;
   for (let index = lines.length - 1; index >= 0; index -= 1) {
+    if (FOCUS_GAINED_RE.test(lines[index])) {
+      return { afk: false, autoreply: '' };
+    }
     const match = AFK_RE.exec(lines[index]);
     if (match) {
       return { afk: match[1].toUpperCase() === 'ON', autoreply: match[2] || '' };

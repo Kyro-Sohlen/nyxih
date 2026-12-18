@@ -176,7 +176,7 @@ test('Services profile wiring reads the full log and forces a scan for Refresh',
   // Link identity clears missing fields by force-reading Client.txt before it
   // decides whether it can submit.
   assert.match(windowSrc, /async function submitIdentity\(\) \{[\s\S]*?if \(!typedBoth && \(state\.identity\.manual \|\| autoIssue\.missing\.length\)\) \{[\s\S]*?state\.identity\.refreshing = true;[\s\S]*?await reloadStatusForIdentity\(\);[\s\S]*?syncIdentityAutoFields\(\{ fromRefresh: true \}\);/);
-  assert.match(windowSrc, /const submitDisabled = identity\.busy \|\| identity\.refreshing;/);
+  assert.match(windowSrc, /const submitDisabled = identity\.busy \|\| identity\.refreshing \|\| !useRoster;/);
   assert.match(windowSrc, /function postCharacterMarkup\(\)/);
   assert.match(windowSrc, /data-post-character="1"/);
   assert.match(windowSrc, /async function selectPostCharacter\(/);

@@ -49,7 +49,7 @@ end of this file as history.
 | Screen | What it shows |
 | --- | --- |
 | Board | Live open listings from the backend (`GET /board`): Available-now sellers by default or all open listings; presence dots; category menu with live counts; search; game/league filter; cards with category-colour accent, seller character/class/level, rating from completed requests, price, structured details, Request / Report / Manage-listing actions. Your own listing is flagged “Your listing” and shows an incoming-request shortcut. Refresh button; error banner with Retry when offline. |
-| Link / identity modal | **Display name** is optional (“optional · defaults to character”; blank links and shows the character name). **GGG account characters are the primary Character source:** the modal loads only the logged-in GGG account's alive characters for the running game's current league (PoE 1 via `character-window/get-characters`; PoE 2 via pathofexile2.com's `my-account/characters` API) and shows a **Character dropdown** with name · class · level · realm; Level follows the selection. When the GGG session is missing or has no alive character for that game, the modal shows the **Open GGG account** login prompt plus **Refresh**, disables Link/Save, and never offers a manual or Client.txt Character fallback. Log in through the Companion top-bar GGG account view; logging in always clears old GGG sessions, cookies, caches and saved characters first so GGG asks for credentials and the previous account cannot be reused. **Contact IGN** and Show level are editable; The Contact IGN input was removed in 1.0.6; region is not collected, sent or shown anywhere. The linked modal adds **Unlink this PC** and **Delete Services data** behind explicit confirmations. **Post new → Character shown to buyers** lists only the post game's live GGG characters in the current league (Auto = newest). |
+| Link / identity modal | **Identity follows the Companion character selection:** Services no longer has Display name, Character, Level or Show-level fields. It shows the GGG account and the character chosen in the Companion GGG account view (Auto or a character), including that character's level and class. **GGG account characters are the primary Character source:** the modal loads only the logged-in GGG account's alive characters for the running game's current league. When the GGG session is missing or has no alive character for that game, the modal shows **Login with GGG account** plus **Refresh**, disables Link/Save, and never offers a manual or Client.txt character fallback. Log in through the Companion top-bar GGG account view; logging in clears old GGG sessions, cookies, caches and saved characters first so GGG asks for credentials and the previous account cannot be reused. The Contact IGN input was removed in 1.0.6 and display name/show-level controls in 1.0.7; region is not collected, sent or shown anywhere. The linked modal adds **Unlink this PC** and **Delete Services data** behind explicit confirmations. **Post new → Character shown to buyers** lists only the post game's live GGG characters in the current league (Auto = newest). |
 | Your identity (sidebar & My listings panel) | Your display name and `L<level> · <class>` line, linked chip, the **Source** row (“Nyxih login · service token encrypted on this PC”), auto-AFK chip, presence buttons, **Edit identity / unlink**, and the Client.txt/Services status rows. The old Account, Character and Contact rows are gone: Character is already in the identity line/modal and the account/contact details are not needed on the card. |
 | Post new | Category cards (Carries, Crafting services, Bulk exchange), subtype pills for carries, live card preview in the right pane with a large matte-green **Publish listing** button directly under the card, and **Reset** at the bottom of the form. **Trial/Boss:** no Listing block (no Title/Description) — the selected boss/trial dropdown value is the card title; **Details** holds the target, **Loot rule** (default **Carry keeps loot**), Open spots, optional **Extra info** (the description; blank shows “Message the seller for details.”), and Price + Currency. **Leveling/Map/Challenges/Other:** Title + Details (target, open spots; Challenge count for Challenges; optional Extra info) + Price + Currency; no Description and no Loot rule; Other uses the Map layout. **Crafting:** keeps Title + Description + Craft, Collateral, Materials, Item, with Price + Currency in Crafting services details. **Bulk exchange:** current Bulk exchange details stay (Bulk type, Quantity, Min per trade, Bulk item picker, Listing notes) with Price + Currency inside; Title and Description are optional (blank title falls back to the Bulk item, blank Description to Listing notes or the friendly line). **Game & league** is a separate card for every type; there is no region field. Publishing creates a real 48 h listing through `servicesCreateListing` and lands in My listings / on the board. The sidebar’s online row reads just “Services online” (no host suffix). |
 | Requests | Seller-side live incoming cards (Accept / Invite / Decline / Copy reply / Copy `/invite` / Mark done / Open popup) with automatic open-spot sync from Client.txt, and buyer-side outgoing cards with status track, “I got the service”, Cancel, Copy request, and the review prompt (Good / Bad, optional short text, Post review, Skip remembered locally). The desk is the detailed control surface; the popup stays minimal. |
@@ -63,9 +63,9 @@ Refreshed live screenshots live in `Documentation/media/`:
 
 - [Services board](../Documentation/media/services-board.png)
 - [Board while unlinked — browse, link banner, Link identity](../Documentation/media/services-board-unlinked.png)
-- [Link identity modal — Character dropdown loaded from the live GGG account (GGG login prompt when missing)](../Documentation/media/services-identity-link.png)
+- [Link identity modal — logged-in GGG account status; Change character opens the Companion account view](../Documentation/media/services-identity-link.png)
 - [Companion — GGG account view: Refresh characters, Log out, Auto/manual character dropdown, Locate Client.txt](../Documentation/media/companion-account.png)
-- [Linked identity — character/level selection, optional display name, unlink/delete gates](../Documentation/media/services-identity.png)
+- [Linked identity — Companion-selected character, no duplicate identity fields, unlink/delete gates](../Documentation/media/services-identity.png)
 - [Request desk — live incoming + outgoing + review prompt](../Documentation/media/services-requests.png)
 - [Incoming request popup](../Documentation/media/services-incoming.png)
 - [Send request modal (server whisper)](../Documentation/media/services-request.png)
@@ -105,10 +105,10 @@ and release notes; the in-app copies are `src/renderer/assets/kofi-cup-white.png
   no manual or Client.txt character fallback. Main saves a selection as the
   active roster character and resolves the profile from it, and still refuses to
   call `/auth/link` or `PATCH /me` without a valid character/level
-  (`character_required` / `level_required` / `character_invalid`). Display name
-  is optional: blank links with the character name and a blank update resets to
-  the character; a custom display name is kept when the character changes, while
-  a display name that still matched the old character follows the new one. The
+  (`character_required` / `level_required` / `character_invalid`). Services sends
+  a blank `displayName` so the server uses the selected character's name, and
+  always sends `showLevel: true`; the old Display name, Character/Level and
+  Show-level controls were removed from the Services modal in 1.0.7. The
   service token is stored encrypted in
   `userData/services-token.bin` via Electron `safeStorage` (DPAPI); the renderer
   never sees it and never calls the API. The linked-identity modal keeps Unlink
@@ -255,10 +255,11 @@ and release notes; the in-app copies are `src/renderer/assets/kofi-cup-white.png
 
 ## Verification
 
-- `test/services-ui.test.mjs` (42 tests) checks the Companion menu, live window
-  flows and DOM copy, the identity modal (GGG-only character dropdown, GGG login
-  prompt, optional display name + fallback, no manual/Client.txt character
-  fallback, Refresh, login gating), the Post new character picker, the trimmed
+- `test/services-ui.test.mjs` checks the Companion menu, live window
+  flows and DOM copy, the identity modal (GGG account status, **Login with GGG
+  account**, Change character, no manual/Client.txt character fallback, no
+  duplicate display-name/show-level fields, Refresh, login gating), the Post
+  new character picker, the trimmed
   identity card and region-free surfaces, the SLIM
   community buttons (34px topbar Discord + official Ko-fi
   symbol + divider + red-hover close, About dark banner + Discord/Repository,
@@ -287,15 +288,15 @@ and release notes; the in-app copies are `src/renderer/assets/kofi-cup-white.png
   `test/services-catalog.test.mjs` (7) cover Client.txt parsing/watcher
   behaviour and boss/trial/currency data.
 - `test/services-live-smoke.test.mjs` (7) covers the offline identity/runtime
-  contract the startup smoke relies on (display name optional, auto
+  contract the startup smoke relies on (GGG account status, Companion-selected
   character+level, missing/invalid errors, spoofed payload ignored, refresh,
   profile-change PATCH, SMOKE transport/seed, one-action game recording, copy
   fallback, offline switch, token isolation) and audits the smoke block.
 - **Startup smoke** (`npm run smoke`) now drives the live-wired Services UI
   against the deterministic SMOKE transport: unlinked browse + identity link
-  (empty injected Client.txt profile → missing-field gating → Refresh →
-  read-only auto fields → blank-display-name link → custom display name →
-  blank reset → profile-change auto-refresh/PATCH semantics), prepare/send (one
+  (empty injected Client.txt profile → login prompt → Refresh → GGG account
+  status with the Companion-selected character → link → profile-change
+  auto-refresh/PATCH semantics), prepare/send (one
   recorded whisper) + copy fallback, standalone popup Invite/Decline (one
   recorded game action each), request desk Accept/Invite/Mark done/Complete/
   Review/Report, My listings bump/Edit spots/Pause/Resume, AFK auto-presence,

@@ -775,9 +775,9 @@ test('Services live smoke contract: runSmoke uses the live SMOKE hooks and no pr
   assert.ok(designDoc.includes('Phase 1 — v1 launch (delivered in 0.108.0)'));
   assert.ok(designDoc.includes('Closed 2026-12-16'));
   // 0.108.1 identity-only port: auto-read identity docs, no window-focus material.
-  assert.ok(designDoc.includes('Display name is optional'));
+  assert.ok(designDoc.includes('Services identity has no Display name / Show-level fields (1.0.7)'));
   assert.ok(designDoc.includes('0.108.1'));
-  assert.ok(uiDoc.includes('Display name** is optional'));
+  assert.ok(uiDoc.includes('Services no longer has Display name, Character, Level or Show-level fields'));
   assert.ok(uiDoc.includes('0.108.1'));
   assert.equal(/window.?focus|non-activating/i.test(uiDoc), false, 'SERVICES-UI.md must not bring back window-focus material');
   assert.equal(/window.?focus|non-activating/i.test(designDoc), false, 'SERVICES.md must not bring back window-focus material');
@@ -817,7 +817,7 @@ test('Services live smoke contract: audit encodes the live-wired Services checks
     'Cloudflare backend moved to the private nyxih-services repo; public repo keeps only the client bridge and public contract',
     'Services startup smoke runs live-wired on the deterministic SMOKE transport with recorded game sends and no preview-era checks',
     'Services New request is a standalone bottom-centre live popup (not a Services modal), works with Services closed, and records one Invite/Decline game action',
-    'Services identity modal loads only GGG account characters (alive/current league), prompts login when missing, and keeps display name optional with a character fallback',
+    'Services identity follows the Companion-selected GGG character, has no duplicate display-name/show-level fields, prompts login with Login with GGG account, and loads only alive current-league GGG characters',
     'Community & support links follow the SLIM rail layout (Discord + official Ko-fi cup below Settings, close-only topbar with neutral hover, About dark banner, one quiet Services-menu Discord link, tray unchanged) and never appear in Services/minimal overlays',
     'Tray exposes Discord and Ko-fi support links through shell.openExternal only on click'
   ]) {

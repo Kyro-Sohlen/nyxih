@@ -10,14 +10,14 @@ test('Nyxih 1.0 licence, notices, privacy, security and release docs are present
   const pkg = JSON.parse(read('package.json'));
   const version = JSON.parse(read('version.json'));
 
-  assert.equal(pkg.version, '1.0.6');
+  assert.equal(pkg.version, '1.0.7');
   assert.equal(pkg.license, 'GPL-3.0-only');
   assert.equal(pkg.repository?.url, 'https://github.com/Kyro-Sohlen/nyxih.git');
   assert.equal(pkg.homepage, 'https://github.com/Kyro-Sohlen/nyxih');
   assert.match(pkg.bugs?.url || '', /github\.com\/Kyro-Sohlen\/nyxih\/issues/);
-  assert.equal(version.latestAppVersion, '1.0.6');
-  assert.match(version.downloads.installer, /Nyxih-1\.0\.6-setup\.exe$/);
-  assert.match(version.downloads.portable, /Nyxih-1\.0\.6-portable\.exe$/);
+  assert.equal(version.latestAppVersion, '1.0.7');
+  assert.match(version.downloads.installer, /Nyxih-1\.0\.7-setup\.exe$/);
+  assert.match(version.downloads.portable, /Nyxih-1\.0\.7-portable\.exe$/);
 
   // Packaged builds carry the licence and the 1.0 notices alongside Electron's
   // own LICENSE.electron.txt / LICENSES.chromium.html.
@@ -113,8 +113,10 @@ test('Nyxih 1.0 licence, notices, privacy, security and release docs are present
   assert.doesNotMatch(readme, /binary updates only ever \*notify\*|paste your `POESESSID`/i);
 
   const features = read('docs/FEATURES.md');
-  assert.match(features, /current as of 1\.0\.6/);
+  assert.match(features, /current as of 1\.0\.7/);
+  assert.match(features, /## 1\.0\.7 highlights/);
   assert.match(features, /## 1\.0\.6 highlights/);
+  assert.match(read('Development/CHANGELOG.md'), /^## 1\.0\.7 - /m);
   assert.match(read('Development/CHANGELOG.md'), /^## 1\.0\.6 - /m);
 
   // In-app About: licence, non-affiliation, legal links, and the existing

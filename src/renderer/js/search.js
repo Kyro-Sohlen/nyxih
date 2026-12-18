@@ -250,6 +250,7 @@ const state = {
   collapsedCategories: new Set(),
   openFilterGroups: new Set(['type_filters']),
   ignoredAccounts: new Set(),
+  soldTravelTokens: new Set(),
   lastCategory: '',
   lastResult: null,
   sortKey: '',
@@ -381,6 +382,22 @@ function esc(value) {
 function note(message) {
   noteEl.textContent = message || '';
   if (message) setTimeout(() => { if (noteEl.textContent === message) noteEl.textContent = ''; }, 3500);
+}
+
+const listingActionTimers = new Map();
+/** Short-lived status text directly under a listing's action buttons. */
+function setListingActionStatus(index, message, timeout = 0) {
+  const element = resultsEl.querySelector(`[data-action-status="${Number(index)}"]`);
+  if (!element) return;
+  const previous = listingActionTimers.get(String(index));
+  if (previous) clearTimeout(previous);
+  element.textContent = message || '';
+  if (!message || !timeout) return;
+  const timer = setTimeout(() => {
+    listingActionTimers.delete(String(index));
+    if (element.isConnected && element.textContent === message) element.textContent = '';
+  }, timeout);
+  listingActionTimers.set(String(index), timer);
 }
 
 /* ---------- Search activity feedback ---------- */
@@ -1669,8 +1686,9 @@ function renderResults(result) {
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5z" /><path d="M8 9h8M8 12h5" /></svg>
         </button>`
       : '';
+    const soldTravel = Boolean(listing.hideoutToken && state.soldTravelTokens?.has(listing.hideoutToken));
     const travelButton = listing.hideoutToken
-      ? `<button class="result-action" type="button" data-travel-index="${index}" title="Travel to Hideout" aria-label="Travel to Hideout">
+      ? `<button class="result-action${soldTravel ? ' is-sold' : ''}" type="button" data-travel-index="${index}" title="${soldTravel ? 'Item is already sold' : 'Travel to Hideout'}" aria-label="${soldTravel ? 'Item is already sold' : 'Travel to Hideout'}" ${soldTravel ? 'disabled aria-disabled="true"' : ''}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" /><path d="M12 3v4M12 17v4M3 12h4M17 12h4" /></svg>
         </button>`
       : '';
@@ -1758,6 +1776,7 @@ function renderResults(result) {
           </div>
           ${listed ? `<div class="ggg-listed" title="listed ${esc(listed)}">listed ${esc(listed)}</div>` : ''}
           <div class="ggg-actions">${actions}</div>
+          <div class="ggg-action-status" data-action-status="${index}" role="status" aria-live="polite"></div>
         </aside>
       </div>
     </article>`;
@@ -1838,14 +1857,45 @@ function renderResults(result) {
     button.addEventListener('click', async () => {
       const listing = listings[Number(button.dataset.travelIndex)];
       if (!listing?.hideoutToken) return;
-      note('Traveling…');
-      const result = await window.nyxih.tradeSearchTravel({ token: listing.hideoutToken });
+      const index = Number(button.dataset.travelIndex);
+      button.disabled = true;
+      button.classList.add('is-traveling');
+      setListingActionStatus(index, 'Traveling…');
+      let result;
+      try {
+        result = await window.nyxih.tradeSearchTravel({ token: listing.hideoutToken });
+      } catch (error) {
+        result = { ok: false, message: String(error?.message || error || 'Travel failed.') };
+      }
       if (result?.login) {
-        note('Log in with your PoE account first.');
+        setListingActionStatus(index, 'Log in with your GGG account first.', 5000);
+        button.disabled = false;
+        button.classList.remove('is-traveling');
         setLoggedIn(false);
         return;
       }
-      note(result?.ok ? 'Travel request sent.' : result?.message || 'Travel failed.');
+      const message = String(result?.message || '');
+      const sold = !result?.ok && (
+        Number(result?.status) === 404 ||
+        /no longer available|resource not found|already sold|\bsold\b|item not available|expired|removed/i.test(message)
+      );
+      if (sold) {
+        state.soldTravelTokens.add(listing.hideoutToken);
+        button.disabled = true;
+        button.classList.remove('is-traveling');
+        button.classList.add('is-sold');
+        button.title = 'Item is already sold';
+        button.setAttribute('aria-label', 'Item is already sold');
+        setListingActionStatus(index, 'Item is already sold.', 5000);
+        return;
+      }
+      button.disabled = false;
+      button.classList.remove('is-traveling');
+      setListingActionStatus(
+        index,
+        result?.ok ? 'Travel request sent.' : message || 'Travel failed.',
+        5000
+      );
     });
   });
   // Auto-load the next page when the list is scrolled near the bottom, or when

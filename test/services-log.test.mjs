@@ -30,6 +30,23 @@ test('Client.txt AFK on/off lines become presence events', () => {
   assert.equal(off[0].autoreply, '');
 });
 
+test('a game window regaining focus clears a stale AFK-on state', () => {
+  const focus = '2026/12/15 19:51:41 210516656 3ef23181 [INFO Client 28968] [WINDOW] Gained focus';
+  const event = parseServiceLogLine(focus);
+  assert.equal(event.length, 1);
+  assert.equal(event[0].type, 'afk');
+  assert.equal(event[0].afk, false);
+  assert.equal(event[0].focus, true);
+  assert.deepEqual(
+    latestAfkMode([line('AFK mode is now ON. Autoreply "away"'), focus]),
+    { afk: false, autoreply: '' }
+  );
+  assert.deepEqual(
+    latestAfkMode([focus, line('AFK mode is now ON. Autoreply "away"')]),
+    { afk: true, autoreply: 'away' }
+  );
+});
+
 test('area and party join/leave lines become party signals, not chat events', () => {
   const joined = parseServiceLogLine(
     '2026/12/05 13:05:15 4518500 cffb06be [INFO Client 9260] : Hazardvar has joined the area.'

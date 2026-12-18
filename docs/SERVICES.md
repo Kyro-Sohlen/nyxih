@@ -80,23 +80,24 @@ escrow, chat, account access, or real-money trading.
   newest/latest GGG character; PoE 2 running shows only PoE 2 characters; Post
   new follows its Game select). Defaults/active matching are realm-scoped.
   Logging in through the Companion top-bar **GGG account** view (which clears
-  old GGG sessions, cookies, caches and saved characters first) lets Nyxih fetch
-  the account's alive characters per realm (PoE1 character-window; PoE2
-  pathofexile2.com account API) and show them in the Character dropdown
-  (name · class · level · realm); Level follows the selection. Missing sessions
-  show a **Login with GGG account** prompt and no character picker. Recognised
-  characters are saved to the local roster and can be switched from the Post
-  new **Character shown to buyers** dropdown; that changes the active identity
-  (Auto follows the newest GGG character). There is no manual or Client.txt
+  old GGG sessions, cookies, caches and saved characters first) lets Nyxih read
+  the account's alive characters per realm (PoE1 character-window; PoE2 from
+  the signed-in pathofexile2.com account view/character cache) and save them in
+  the local roster. The Services identity has no duplicate character picker in
+  1.0.7: it follows the Auto/character selection in the Companion GGG account
+  view. Missing sessions show a **Login with GGG account** prompt. Recognised
+  characters can also be switched from the Post new **Character shown to
+  buyers** dropdown; that changes the active identity (Auto follows the newest
+  GGG character). There is no manual or Client.txt
   character fallback; Client.txt remains for campaign guidance and presence,
   with **Locate Client.txt…** in the GGG account view. The main process still
   resolves and validates the character/level; raw renderer values are not
   trusted by the bridge.
-- **Display name is optional (0.108.1).** A blank display name links with the
-  character name as the public name; a custom display name can be set in the
-  update dialog, and clearing it resets back to the character. The backend
-  `POST /auth/link` (v0.1.2) also falls back to `poeCharacter` when
-  `displayName` is omitted, so older clients keep working.
+- **Services identity has no Display name / Show-level fields (1.0.7).**
+  Services sends a blank display name so the server uses the selected
+  character's name, and always sends `showLevel: true`; the character comes
+  from the Companion GGG account view. The backend still accepts a custom
+  display name and the show-level flag for older clients/API compatibility.
 - **No region setting (2026-12-17).** Region is not collected, sent, filtered
   or displayed by the desktop client. Older backend rows may still contain a
   legacy `region` value; main strips it before IPC and the UI ignores it. The
@@ -105,10 +106,9 @@ escrow, chat, account access, or real-money trading.
   Contact rows were removed.
 - PoE 1 account name is still read from the local trade session when available
   and attached as `poeAccount` (optional, no cookies/passwords ever sent).
-- While linked, a character change read from Client.txt updates the stored
-  character on the server (`PATCH /me {poeCharacter}`); a custom display name is
-  kept, while a display name that still matched the old character follows the
-  new one. Level stays local-only (never sent to the API).
+- While linked, changing the Companion character updates the stored character
+  on the server (`PATCH /me {poeCharacter}`); the display name follows the
+  character. Level stays local-only in presence (never sent to the API).
 - Show **"Linked via Nyxih login"**, not "verified". A linked session proves
   local possession of a GGG session to the app; it is not a backend-verified
   identity.
@@ -531,10 +531,10 @@ completion, request-bound reviews, code-free initial whisper with whisper
 matching + polling, Services rail page + minimal standalone popup, and a
 Cloudflare Worker + D1 on the free plan.
 
-1. **Identity:** “linked via trade login” for now (OAuth is closed); since
-   0.108.1 the character name + level are auto-read from Client.txt and
-   display name is optional (defaults to character), with the PoE 1 account
-   name still optional from the local trade session.
+1. **Identity:** “linked via trade login” for now (OAuth is closed); the
+   character comes from the GGG account selection, the display name follows
+   that character, and level/class are always shown. The PoE 1 account name
+   remains optional from the local trade session.
 2. **Category guardrails:** use the tree above; leveling carry = group play
    only; crafting services = in-game trades/collateral only, never account
    access; report/ban account sharing, piloting, RMT and bots. Confirm these

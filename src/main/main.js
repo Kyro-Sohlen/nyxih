@@ -98,7 +98,11 @@ const { toggleSearchWindow } = require('./search-window-bounds');
 const { registerIpc } = require('./ipc');
 const searchService = require('./trade/search-service');
 const { warmPriceData, getLeagues, resolveLeague } = require('./trade/client');
-const { mapSiteCacheCharacters, selectCurrentLeagueCharacters } = require('./trade/account-characters');
+const {
+  fetchAccountCharacters,
+  mapSiteCacheCharacters,
+  selectCurrentLeagueCharacters
+} = require('./trade/account-characters');
 const gggSession = require('./trade/ggg-session');
 const { parseItem } = require('./trade/item-parser');
 const { getMarketData } = require('./market');
@@ -191,6 +195,8 @@ let searchWindowRestore = null;
 let tradeLoginWindow = null;
 let tradeLoginPoll = null;
 let tradeLoginGame = 'poe1';
+let tradeLoginPhase = 'single'; // poe2: 'legacy' (trade session) -> 'oauth' (new-site character session)
+let tradeLoginChecking = false;
 let suppressTradeLoginCloseCheck = false;
 let livePopupWindow = null;
 let livePopupWatch = null;
@@ -2316,9 +2322,11 @@ async function logoutTradeAccount(game = '') {
     } catch {
       /* cache cleanup is best effort */
     }
+    await flushGggSession();
   } catch {
     /* logout is best effort */
   }
+  clearGggAccountCache();
   // Drop saved GGG characters for the logged-out realm(s) so a later status
   // poll can never resurrect the previous account's list from settings.
   try {
@@ -2357,6 +2365,87 @@ function restoreAfterTradeLogin() {
 }
 
 /**
+ * Keep a small, non-secret account/character record locally so the account
+ * view and Services still show the last known characters if the GGG page is
+ * slow to populate its own cache. The actual session (cookies + website
+ * localStorage) stays in Electron's normal persistent session storage; no token
+ * is copied into this file. Logout deletes it with the GGG session.
+ */
+function gggAccountCacheFile() {
+  try {
+    return path.join(app.getPath('userData'), 'ggg-account-cache.json');
+  } catch {
+    return '';
+  }
+}
+
+function readGggAccountCache() {
+  const file = gggAccountCacheFile();
+  if (!file) return { version: 1, games: {} };
+  try {
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (parsed && typeof parsed === 'object') {
+      return {
+        version: 1,
+        games: parsed.games && typeof parsed.games === 'object' ? parsed.games : {}
+      };
+    }
+  } catch {
+    /* no cache yet */
+  }
+  return { version: 1, games: {} };
+}
+
+function writeGggAccountCache(game, { account = '', characters = [] } = {}) {
+  const file = gggAccountCacheFile();
+  if (!file) return;
+  try {
+    const cache = readGggAccountCache();
+    cache.games[game] = {
+      account: String(account || ''),
+      characters: (Array.isArray(characters) ? characters : []).map((entry) => ({
+        id: entry.id != null ? String(entry.id) : '',
+        name: entry.name,
+        level: entry.level,
+        className: entry.className || null,
+        league: entry.league || null,
+        game: entry.game || game,
+        realm: entry.realm || '',
+        latest: Boolean(entry.latest)
+      })),
+      updatedAt: Date.now()
+    };
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, JSON.stringify(cache, null, 2), 'utf8');
+  } catch {
+    /* local cache is best effort */
+  }
+}
+
+function clearGggAccountCache() {
+  const file = gggAccountCacheFile();
+  if (!file) return;
+  try {
+    fs.rmSync(file, { force: true });
+  } catch {
+    /* best effort */
+  }
+}
+
+async function flushGggSession() {
+  try {
+    await session.defaultSession.cookies.flushStore();
+  } catch {
+    /* persistence is best effort */
+  }
+  try {
+    await session.defaultSession.flushStorageData();
+  } catch {
+    /* persistence is best effort */
+  }
+}
+
+/**
  * Read the GGG website's signed-in session/cache (via ggg-session.js) for one
  * or both games. This is the account source for login polling, Services,
  * Account view refresh and Trade Search auth; it does not use Client.txt.
@@ -2370,8 +2459,9 @@ async function fetchGggAccountCharacters({ games = ['poe1', 'poe2'], refresh = f
       preferred = tradeLoginWindow;
     }
     const site = await gggSession.readGggSiteSession(game, { window: preferred, refresh });
-    const loggedIn = Boolean(site.hasSessionToken);
-    const characters = loggedIn
+    let loggedIn = Boolean(site.hasSessionToken);
+    let characterListKnown = Boolean(site.hasSessionToken && site.hasCharactersCache);
+    let characters = loggedIn
       ? mapSiteCacheCharacters({
           characters: site.characters,
           latestId: site.latestId,
@@ -2379,15 +2469,67 @@ async function fetchGggAccountCharacters({ games = ['poe1', 'poe2'], refresh = f
           account: site.profileName
         })
       : [];
+    let account = site.profileName || '';
+    let error = site.error || null;
+    // PoE 2's authenticated trade API (hideout tokens / instant travel) is
+    // still the legacy www session. Only report logged-in once that session
+    // exists too, otherwise Trade shows no travel buttons.
+    if (game === 'poe2' && loggedIn) {
+      let legacyOk = false;
+      try {
+        legacyOk = await hasLegacyPoeSession();
+      } catch {
+        legacyOk = false;
+      }
+      if (!legacyOk) {
+        loggedIn = false;
+        characters = [];
+        account = '';
+      }
+    }
+    // PoE 1 still uses the legacy cookie session for /api/profile and
+    // character-window; the new-site localStorage cache may not exist there.
+    if (!loggedIn && game === 'poe1' && (await hasLegacyPoeSession())) {
+      try {
+        const direct = await fetchAccountCharacters({ games: ['poe1'] });
+        const login = direct.login?.poe1 || {};
+        if (login.loggedIn) {
+          loggedIn = true;
+          characterListKnown = true;
+          characters = (direct.characters || []).filter((entry) => entry.game === 'poe1');
+          account = direct.account || account;
+          error = null;
+        } else {
+          error = login.error || direct.errors?.[0]?.error || error;
+        }
+      } catch (fallbackError) {
+        error = error || String(fallbackError?.message || fallbackError || 'poe1-profile-failed');
+      }
+    }
+    try {
+      const cached = readGggAccountCache().games[game] || null;
+      if (loggedIn) {
+        if (!account && cached?.account) account = cached.account;
+        if (!characters.length && !characterListKnown && Array.isArray(cached?.characters) && cached.characters.length) {
+          characters = cached.characters;
+        }
+        if (characters.length || characterListKnown) {
+          writeGggAccountCache(game, { account, characters });
+        }
+      }
+    } catch {
+      /* the account list still renders without the local fallback */
+    }
     results.push({
       game,
       loggedIn,
-      loginRequired: !loggedIn && !site.error,
+      loginRequired: !loggedIn && !error,
       characters,
-      account: site.profileName || '',
-      error: site.error || null
+      account,
+      error
     });
   }
+  if (results.some((result) => result.loggedIn)) void flushGggSession();
   const login = {};
   for (const result of results) {
     login[result.game] = {
@@ -2418,6 +2560,16 @@ async function tradeLoginSucceeded(game = tradeLoginGame) {
   }
 }
 
+async function checkTradeLoginSucceeded(game = tradeLoginGame) {
+  if (tradeLoginChecking) return false;
+  tradeLoginChecking = true;
+  try {
+    return await tradeLoginSucceeded(game);
+  } finally {
+    tradeLoginChecking = false;
+  }
+}
+
 function tradeLoginUrl(game = 'poe1') {
   // pathofexile2.com/login without ?redir=/ answers 403/ERR_FAILED; the site's
   // own Sign In link uses /login?redir=/ which redirects through the GGG OAuth
@@ -2428,13 +2580,54 @@ function tradeLoginUrl(game = 'poe1') {
     : 'https://www.pathofexile.com/login';
 }
 
+/**
+ * The legacy www.pathofexile.com login creates the POESESSID session the trade
+ * API needs to return hideout tokens (instant travel). The new PoE 2 site uses
+ * its own OAuth/session for characters. One credential entry is enough: log in
+ * on the legacy page first, then the same window follows pathofexile2.com's
+ * login redirect, which can reuse the just-created GGG web session.
+ */
+function tradeLoginStartUrl(game = 'poe1') {
+  return 'https://www.pathofexile.com/login';
+}
+
+async function hasLegacyPoeSession() {
+  try {
+    for (const url of ['https://www.pathofexile.com', 'https://pathofexile.com']) {
+      const cookies = await session.defaultSession.cookies.get({ url });
+      if (cookies.some((cookie) => cookie.name === 'POESESSID' && cookie.value)) return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+async function advancePoe2LoginToOAuth() {
+  if (
+    tradeLoginGame !== 'poe2' ||
+    tradeLoginPhase !== 'legacy' ||
+    !tradeLoginWindow ||
+    tradeLoginWindow.isDestroyed()
+  ) {
+    return false;
+  }
+  if (!(await hasLegacyPoeSession())) return false;
+  void flushGggSession();
+  tradeLoginPhase = 'oauth';
+  tradeLoginWindow.loadURL(tradeLoginUrl('poe2'));
+  return true;
+}
+
 function openTradeLogin(game = 'poe1') {
   const target = game === 'poe2' ? 'poe2' : 'poe1';
+  tradeLoginChecking = false;
   if (tradeLoginWindow && !tradeLoginWindow.isDestroyed()) {
     if (tradeLoginGame !== target) {
       tradeLoginGame = target;
+      tradeLoginPhase = target === 'poe2' ? 'legacy' : 'single';
       tradeLoginWindow.setTitle(target === 'poe2' ? 'Nyxih — Path of Exile 2 login' : 'Nyxih — Path of Exile login');
-      tradeLoginWindow.loadURL(tradeLoginUrl(target));
+      tradeLoginWindow.loadURL(tradeLoginStartUrl(target));
       tradeLoginWindow.show();
       tradeLoginWindow.focus();
       return;
@@ -2445,6 +2638,7 @@ function openTradeLogin(game = 'poe1') {
     }
   }
   tradeLoginGame = target;
+  tradeLoginPhase = target === 'poe2' ? 'legacy' : 'single';
   const isPoe2 = target === 'poe2';
   tradeLoginWindow = new BrowserWindow({
     width: 980,
@@ -2480,18 +2674,24 @@ function openTradeLogin(game = 'poe1') {
   tradeLoginWindow.webContents.session.setPermissionRequestHandler((_wc, _permission, callback) => callback(false));
   // Do NOT replace Electron's stock user agent here. Cloudflare Turnstile
   // rejects a plain-Chrome UA that ships no matching client hints.
-  tradeLoginWindow.loadURL(tradeLoginUrl(target));
+  tradeLoginWindow.loadURL(tradeLoginStartUrl(target));
   tradeLoginWindow.webContents.on('did-navigate', async (_event, url) => {
     writeHotkeyDebug({ event: 'login-navigate', url: String(url).slice(0, 160) });
-    if (isPoe2) {
+    const activeTarget = tradeLoginGame === 'poe2' ? 'poe2' : 'poe1';
+    if (activeTarget === 'poe2') {
       let host = '';
       try { host = new URL(url).hostname; } catch { /* ignore */ }
-      if (!host.endsWith('pathofexile2.com') || /\/login/i.test(url)) return;
+      if (tradeLoginPhase === 'legacy') {
+        void advancePoe2LoginToOAuth();
+        return;
+      }
+      if (tradeLoginPhase !== 'oauth' || !host.endsWith('pathofexile2.com') || /\/login/i.test(url)) return;
     } else if (!/pathofexile\.com\/(?:account\/view-profile|my-account)/i.test(url)) {
       return;
     }
-    if (await tradeLoginSucceeded(target)) {
-      noteTradeLogin(target);
+    if (await checkTradeLoginSucceeded(activeTarget)) {
+      await flushGggSession();
+      noteTradeLogin(activeTarget);
       closeTradeLogin();
     }
   });
@@ -2511,22 +2711,26 @@ function openTradeLogin(game = 'poe1') {
     tradeLoginPoll = null;
     if (tradeLoginWindow === loginWindow) tradeLoginWindow = null;
     tradeLoginGame = 'poe1';
+    tradeLoginPhase = 'single';
+    tradeLoginChecking = false;
     restoreAfterTradeLogin();
     if (skipValidation) return;
     // If the user closed the window right after finishing login, make sure the
     // Trade Search header still learns about it.
-    void tradeLoginSucceeded(closedGame).then((ok) => {
-      if (ok) noteTradeLogin(closedGame);
+    void tradeLoginSucceeded(closedGame).then(async (ok) => {
+      if (!ok) return;
+      await flushGggSession();
+      noteTradeLogin(closedGame);
     });
   });
   tradeLoginPoll = setInterval(async () => {
     if (!tradeLoginWindow || tradeLoginWindow.isDestroyed()) return;
-    if (!(await tradeLoginSucceeded(tradeLoginGame))) return;
-    try {
-      await session.defaultSession.cookies.flushStore();
-    } catch {
-      /* persistence is best effort */
+    if (tradeLoginGame === 'poe2' && tradeLoginPhase === 'legacy') {
+      await advancePoe2LoginToOAuth();
+      return;
     }
+    if (!(await checkTradeLoginSucceeded(tradeLoginGame))) return;
+    await flushGggSession();
     closeTradeLogin();
     noteTradeLogin(tradeLoginGame);
   }, 2000);
@@ -4790,20 +4994,20 @@ async function start() {
       return { ...meta, league: settingsStore.get().trade?.league || 'Standard' };
     },
     tradeSearchLeagues: async () => searchService.leagues(settingsStore.get().gameProfile || 'poe2'),
-    tradeSearchTravel: async ({ token }) => {
-      try {
-        if (!(await hasPoesessid())) {
-          return { ok: false, login: true, message: 'Log in to pathofexile.com first.' };
+  tradeSearchTravel: async ({ token }) => {
+    try {
+      if (!(await hasLegacyPoeSession())) {
+        return { ok: false, login: true, message: 'Log in to pathofexile.com first.' };
         }
         const result = await searchService.travel({
           game: settingsStore.get().gameProfile || 'poe2',
           token
         });
         return result;
-      } catch (error) {
-        return { ok: false, message: error.message };
-      }
-    },
+    } catch (error) {
+      return { ok: false, status: error.status || 0, message: error.message };
+    }
+  },
     tradeSearchLogin: async (payload = {}) => {
       const game = payload?.game || settingsStore.get().gameProfile || 'poe2';
       // Always start from a completely clean GGG state: no old cookies, cached
@@ -8495,34 +8699,33 @@ let priceTrapOk = false;
       servicesWindow,
       `(() => {
         const modal = document.querySelector('.svc-modal[aria-label="Link Services identity"]');
-        const character = modal?.querySelector('#identity-poeCharacter');
-        const level = modal?.querySelector('#identity-level');
         const submit = modal?.querySelector('[data-action="identity-submit"]');
         return {
           open: !!modal,
-          characterTag: character?.tagName || '',
-          characterValue: character?.value || '',
-          options: character ? [...character.options].map((option) => option.textContent.trim()) : [],
-          levelValue: level?.value || '',
-          levelReadonly: !!level && level.readOnly === true,
+          hasDisplayField: !!modal?.querySelector('#identity-displayName'),
+          hasCharacterSelect: !!modal?.querySelector('#identity-poeCharacter'),
+          hasLevel: !!modal?.querySelector('#identity-level'),
+          hasShowLevel: !!modal?.querySelector('#identity-showLevel'),
           refreshButton: !!modal?.querySelector('[data-action="refresh-ggg"]'),
+          changeCharacterButton: !!modal?.querySelector('[data-action="open-ggg-account"]'),
           submitDisabled: submit?.disabled ?? null,
           loginPrompt: !!modal?.innerText.includes('Log in with GGG to load your characters'),
-          displayValue: modal?.querySelector('#identity-displayName')?.value || ''
+          statusText: (modal?.innerText || '').includes('Logged in as SmokeAccount. 1 Path of Exile 2 character loaded. Change character in the Companion GGG account view.')
         };
       })()`
     );
     await capture(servicesWindow, 'services-identity-link');
     const gggIdentityOk = Boolean(
       gggIdentity.open &&
-        gggIdentity.characterTag === 'SELECT' &&
-        gggIdentity.characterValue === 'SmokeChar' &&
-        gggIdentity.options.some((label) => /SmokeChar · L42 · Warden/.test(label)) &&
-        gggIdentity.levelValue === '42' &&
-        gggIdentity.levelReadonly &&
+        gggIdentity.hasDisplayField === false &&
+        gggIdentity.hasCharacterSelect === false &&
+        gggIdentity.hasLevel === false &&
+        gggIdentity.hasShowLevel === false &&
         gggIdentity.refreshButton &&
+        gggIdentity.changeCharacterButton &&
         gggIdentity.submitDisabled === false &&
-        gggIdentity.loginPrompt === false
+        gggIdentity.loginPrompt === false &&
+        gggIdentity.statusText
     );
     await svcClick(servicesWindow, '.svc-modal [data-action="identity-submit"]');
     await svcWaitForFlag(() => {
@@ -8545,16 +8748,17 @@ let priceTrapOk = false;
         const modal = document.querySelector('.svc-modal[aria-label="Services identity"]');
         return {
           open: !!modal,
-          displayValue: modal?.querySelector('#identity-displayName')?.value || '',
-          characterValue: modal?.querySelector('#identity-poeCharacter')?.value || '',
-          levelValue: modal?.querySelector('#identity-level')?.value || '',
-          characterSelect: modal?.querySelector('#identity-poeCharacter')?.tagName === 'SELECT',
-          levelReadonly: modal?.querySelector('#identity-level')?.readOnly === true,
+          hasDisplayField: !!modal?.querySelector('#identity-displayName'),
+          hasCharacterSelect: !!modal?.querySelector('#identity-poeCharacter'),
+          hasLevel: !!modal?.querySelector('#identity-level'),
+          hasShowLevel: !!modal?.querySelector('#identity-showLevel'),
           refreshButton: !!modal?.querySelector('[data-action="refresh-ggg"]'),
           submitDisabled: modal?.querySelector('[data-action="identity-submit"]')?.disabled ?? null,
           unlink: !!modal?.querySelector('[data-action="identity-unlink"]'),
           deleteData: !!modal?.querySelector('[data-action="identity-delete"]'),
-          encryptedCopy: (modal?.innerText || '').includes('DPAPI')
+          encryptedCopy: (modal?.innerText || '').includes('DPAPI'),
+          accountText: (modal?.innerText || '').includes('SmokeAccount'),
+          characterText: (modal?.innerText || '').includes('SmokeChar')
         };
       })()`
     );
@@ -8581,16 +8785,17 @@ let priceTrapOk = false;
     await svcWaitFor(servicesWindow, "!document.querySelector('.svc-modal')", { label: 'identity modal closed' });
     const finalModalOk = Boolean(
       finalModal.open &&
-        finalModal.displayValue === 'SmokeChar' &&
-        finalModal.characterValue === 'SmokeChar' &&
-        finalModal.levelValue === '42' &&
-        finalModal.characterSelect &&
-        finalModal.levelReadonly &&
+        finalModal.hasDisplayField === false &&
+        finalModal.hasCharacterSelect === false &&
+        finalModal.hasLevel === false &&
+        finalModal.hasShowLevel === false &&
         finalModal.refreshButton &&
         finalModal.submitDisabled === false &&
         finalModal.unlink &&
         finalModal.deleteData &&
         finalModal.encryptedCopy &&
+        finalModal.accountText &&
+        finalModal.characterText &&
         unlinkConfirm.shown &&
         unlinkConfirm.confirmButton &&
         unlinkConfirm.keepButton &&

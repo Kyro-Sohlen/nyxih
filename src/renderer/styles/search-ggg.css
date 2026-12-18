@@ -698,6 +698,7 @@
 }
 .ggg-listed { margin-top: 2px; max-width: 100%; overflow: hidden; color: var(--ggg-side-text); font: 12px/1.35 var(--ggg-font); text-overflow: ellipsis; white-space: nowrap; }
 .ggg-actions { display: flex; justify-content: center; gap: 6px; margin-top: 6px; }
+.ggg-action-status { min-height: 13px; margin-top: 4px; text-align: center; font-size: 10px; line-height: 1.25; color: var(--muted); overflow-wrap: anywhere; }
 .ggg-actions .result-action {
   width: 36px;
   height: 34px;
@@ -708,6 +709,16 @@
 .ggg-actions .result-action:hover { color: var(--text); border-color: var(--stroke-strong); background: color-mix(in srgb, var(--text) 8%, transparent); }
 .ggg-actions .result-action[data-travel-index],
 .ggg-actions .result-action[data-price-travel] { border-color: color-mix(in srgb, var(--good) 55%, transparent); background: color-mix(in srgb, var(--good) 22%, transparent); color: color-mix(in srgb, var(--good) 42%, var(--text)); }
+.ggg-actions .result-action.is-sold,
+.ggg-actions .result-action.is-sold:hover {
+  border-color: var(--stroke);
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+  color: var(--muted);
+  opacity: 0.45;
+  filter: grayscale(1);
+  cursor: not-allowed;
+}
+.ggg-actions .result-action.is-traveling { cursor: progress; opacity: 0.6; }
 .ggg-actions .result-action svg { width: 18px; height: 18px; }
 .ggg-actions .result-ignore-icon {
   width: 36px;

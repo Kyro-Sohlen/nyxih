@@ -24,6 +24,15 @@ const ORIGIN = {
   poe2: 'https://pathofexile2.com/'
 };
 
+// The PoE 2 character cache is only fetched by the site's account overview /
+// character list pages. The home page stores the account but not
+// `common.characters-pcache`, which made the account view look empty right
+// after a successful login even though the account was signed in.
+const SESSION_PAGE = {
+  poe1: 'https://www.pathofexile.com/',
+  poe2: 'https://pathofexile2.com/my-account/overview'
+};
+
 const windows = new Map();      // game -> BrowserWindow
 const loading = new Map();      // game -> Promise<BrowserWindow>
 
@@ -33,6 +42,10 @@ function normalizeGame(game) {
 
 function originFor(game) {
   return ORIGIN[normalizeGame(game)];
+}
+
+function sessionPageFor(game) {
+  return SESSION_PAGE[normalizeGame(game)];
 }
 
 function originOf(url) {
@@ -112,7 +125,7 @@ async function ensureWindow(game) {
       if (windows.get(target) === win) windows.delete(target);
     });
     try {
-      await withTimeout(win.loadURL(originFor(target)), 12_000);
+      await withTimeout(win.loadURL(sessionPageFor(target)), 12_000);
     } catch {
       /* Cloudflare/the site may be slow or down; localStorage can still be read. */
     }
@@ -124,6 +137,34 @@ async function ensureWindow(game) {
   } finally {
     loading.delete(target);
   }
+}
+
+async function loadSessionPageAndRead(win, target, { previousTimestamp = null } = {}) {
+  try {
+    await withTimeout(win.loadURL(sessionPageFor(target)), 12_000);
+  } catch {
+    /* keep whatever persisted state is readable */
+  }
+  let raw = await readLocalState(win);
+  // PoE 2's overview page fetches the character list after the document
+  // finishes loading. Wait briefly for that cache (or for a refresh to produce
+  // a new timestamp) instead of reporting the old/empty list.
+  if (normalizeGame(target) === 'poe2') {
+    const started = Date.now();
+    const deadline = started + 6_000;
+    while (Date.now() < deadline) {
+      if (raw && raw.hasSessionToken && raw.hasCharactersCache) {
+        const fresh = !previousTimestamp || raw.cacheTimestamp !== previousTimestamp;
+        if (fresh || Date.now() - started > 1_500) break;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 250));
+      raw = await readLocalState(win);
+    }
+  } else {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    raw = await readLocalState(win);
+  }
+  return raw;
 }
 
 function readLocalState(win) {
@@ -202,27 +243,31 @@ async function readGggSiteSession(game, { window: preferred = null, refresh = fa
       !preferred.webContents.isDestroyed() &&
       matchesGameOrigin(target, preferred.webContents.getURL())
     ) {
-      if (refresh) {
-        try {
-          await withTimeout(preferred.webContents.reload(), 10_000);
-          await new Promise((resolve) => setTimeout(resolve, 500));
-        } catch {
-          /* read whatever the page already has */
-        }
-      }
-      const raw = await readLocalState(preferred);
-      if (raw && raw.ok) return normalizeState(target, raw);
+      let raw = await readLocalState(preferred);
+      const needsAccountPage = Boolean(
+        raw &&
+        raw.ok &&
+        raw.hasSessionToken &&
+        (refresh || !raw.hasCharactersCache)
+      );
+      // Do not navigate the live login window here: it may be mid-flow and
+      // navigation triggers extra did-navigate/login checks. Let the hidden
+      // reader load the account page, then read the shared origin storage.
+      if (raw && raw.ok && !needsAccountPage) return normalizeState(target, raw);
     }
     const win = await ensureWindow(target);
-    if (refresh) {
-      try {
-        await withTimeout(win.loadURL(originFor(target)), 12_000);
-        await new Promise((resolve) => setTimeout(resolve, 900));
-      } catch {
-        /* the cached data on disk is still useful */
-      }
+    let raw = await readLocalState(win);
+    const needsAccountPage = Boolean(
+      raw &&
+      raw.ok &&
+      raw.hasSessionToken &&
+      (refresh || !raw.hasCharactersCache)
+    );
+    if (needsAccountPage) {
+      raw = await loadSessionPageAndRead(win, target, {
+        previousTimestamp: raw.cacheTimestamp || null
+      });
     }
-    const raw = await readLocalState(win);
     return normalizeState(target, raw);
   } catch (error) {
     return blank(target, String(error?.message || error || 'site-session-unavailable'));

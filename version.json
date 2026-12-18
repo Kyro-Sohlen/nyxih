@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.6",
+  "latestAppVersion": "1.0.7",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-18",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.6 — one GGG button opens a new GGG account view (Refresh, Log out, Auto/manual character dropdown, Locate Client.txt). GGG login now detects a completed sign-in and closes the login window; it always opens GGG's own page and clears old sessions first. Trade Search and Services show your character or Login; character lists come only from your live GGG account, alive in the current game and league. Services identity is cleaner (no host, no Contact IGN; Login with GGG account brings the account view forward). Trade Search's account label stays visible with a shorter search bar. Price Check keeps the listings position when opening details and no longer reports a false rate limit during a GGG outage. Client.txt is easier to find in custom installs.",
+  "notes": "Nyxih 1.0.7 — GGG login now sets the trade session and account view in one flow, the account view reliably loads your current characters from your GGG account page, and the login/account data is saved locally and cleared on logout. Instant travel is back: the green Travel to Hideout button appears on listings again. Travel shows its status directly under the listing buttons; if an item is already sold the travel button turns grey and the listing says so. Services identity now follows the character selected in the Companion GGG account view, shows your account name and exact character/level/class, and no longer has Display name or Show-level fields. Services clears a stale AFK state when the game window regains focus. The logged-in Trade Search character uses the same green as Services. Client.txt discovery and old-character scanning, the Trade Search header, and Price Check scroll/outage handling are improved.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.6-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.6-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.7-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.7-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

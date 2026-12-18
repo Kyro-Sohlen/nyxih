@@ -68,6 +68,28 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.7
+
+- **1.0.7 — reliable login, instant travel, and a cleaner Services identity.**
+  GGG login now establishes the legacy trade session and the new-site character
+  session in one flow, so **Travel to Hideout** appears on listings again. The
+  account view loads characters from the GGG account overview page (its
+  reliable character source) and remembers the account/session locally; logout
+  clears both realms' cookies, storage and the cached account record.
+- **Travel feedback:** travel status appears directly under each listing's
+  action buttons. Items already sold mark the travel button grey and show
+  "Item is already sold." for five seconds.
+- **Services identity** now follows the character selected in the Companion GGG
+  account view, displays the GGG account name and that character's exact
+  level/class, and no longer has Display name or Show-level fields.
+- **Presence and colour polish:** Services clears a stale Client.txt AFK state
+  when the game window regains focus, and the logged-in Trade Search character
+  uses the same green as Services.
+- 1.0.6's earlier fixes remain: GGG website-session character loading, central
+  GGG account view, no backend host or Contact IGN in Services, shorter Trade
+  Search header with a visible account label, Price Check scroll/outage fixes,
+  deeper Client.txt discovery, and no manual/Client.txt character fallbacks.
+
 ## Status: 1.0.6
 
 - **One GGG login, a real GGG account view and GGG-only character lists (1.0.6).**
