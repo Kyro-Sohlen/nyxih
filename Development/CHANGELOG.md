@@ -93,7 +93,8 @@
   reports logged-in with those 4 characters. The user should still do the final
   visible login/logout test (click **GGG Login** → GGG page → the login window closes and the 4 characters appear; **Log out** then log in again asks for credentials) before this release is
   login window; **Log out** then login asks again) before this release is
-  tagged/published. Earlier implementation commit: `98283411` (main, pushed).
+  tagged/published. Implementation commits: `98283411`, `dc809fef` and
+  `01b08609` (main, pushed).
 
 ## 1.0.5 - 2026-12-18 — Link identity cleanup + full GGG session reset on switch
 

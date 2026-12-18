@@ -2,7 +2,7 @@
 
 **Canonical global rules:** `C:\AI\AI_Memory\AGENTS.md` (entry `C:\AI\AGENTS.md`, router `C:\AI\AI_Memory\ROOT_ROUTER.md`).
 **Project root:** `C:\AI\Projects\Nyxih`
-**Current published release:** 1.0.5 (2026-12-18). **1.0.6:** implementation committed/pushed to `main` (`98283411`), tested and locally built/installed; awaiting the user's live GGG login check before tag/release — see `Memory/HANDOFF.md`. Always verify from `package.json`, `version.json`, `git log`, and `Memory/HANDOFF.md` — never from conversation memory. The older login brief `docs/QWEN-TASK-CENTRAL-GGG-LOGIN.md` is marked superseded; the top-bar account-view design is the implemented one.
+**Current published release:** 1.0.5 (2026-12-18). **1.0.6:** implementation + live-feedback fixes committed/pushed to `main` (`01b08609`), tested and locally built/installed; awaiting the user's visible GGG login/logout test before tag/release — see `Memory/HANDOFF.md`. Always verify from `package.json`, `version.json`, `git log`, and `Memory/HANDOFF.md` — never from conversation memory. The older login brief `docs/QWEN-TASK-CENTRAL-GGG-LOGIN.md` is marked superseded; the top-bar account-view design is the implemented one.
 
 > **Qwen is retired (2026-12-18).** Do not assign new work to Qwen or route changes through it; continue directly. The `docs/QWEN-*.md` briefs and handbook are historical references only. Always run `Get-Location` and use absolute paths for this repo; read `Memory/HANDOFF.md` and the newest entries in `Memory/LOCAL_MODEL_LOG.md` before editing.
 >

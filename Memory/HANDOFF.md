@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-18 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.5** — published 2026-12-18 01:08 UTC (02:08 CET)
-**Working tree / main:** **1.0.6 implementation committed and pushed** (`98283411` + `dc809fef`, main); **live-feedback fixes are in the working tree (uncommitted)**; final `dist-110` built and installed as 1.0.6.0; **not tagged/published yet**. The user's visible login/logout check still pending.
+**Working tree / main:** **1.0.6 implementation + live-feedback fixes committed and pushed** (`98283411`, `dc809fef`, `01b08609`, main); final `dist-110` built and installed as 1.0.6.0; **not tagged/published yet**. The user's visible login/logout check still pending.
 **Repo:** `C:\AI\Projects\Nyxih` — `main` at release commit `d76d7e18`; tag `v1.0.5`
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.5
 **Installed app:** 1.0.6 local build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (launched; running for the user's live GGG check)
@@ -59,9 +59,9 @@
   and `rate-limit.json` identical). Probes on the user's real session confirmed
   token + **4** alive characters/current league + `validatedLoginStatus`
   logged-in, and `readGggSiteSession` works with the site up/down.
-- **Implementation commits:** `98283411` + `dc809fef` on `main` (pushed); live
-  feedback fixes are uncommitted at handoff. **NOT YET:** commit the feedback
-  fixes, user visible login/logout test, tag/release assets/notes/record.
+- **Implementation commits:** `98283411`, `dc809fef`, `01b08609` on `main`
+  (pushed); feedback fixes are committed. **NOT YET:** user visible
+  login/logout + price-check test, tag/release assets/notes/record.
   Official latest remains 1.0.5.
 
 ## What 1.0.4 contains (latest; 2026-12-18)
