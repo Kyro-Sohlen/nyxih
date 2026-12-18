@@ -2,7 +2,7 @@
 
 **Canonical global rules:** `C:\AI\AI_Memory\AGENTS.md` (entry `C:\AI\AGENTS.md`, router `C:\AI\AI_Memory\ROOT_ROUTER.md`).
 **Project root:** `C:\AI\Projects\Nyxih`
-**Current published release:** 1.0.5 (2026-12-18). **1.0.6:** implementation + live-feedback fixes committed/pushed to `main` (`01b08609`), tested and locally built/installed; awaiting the user's visible GGG login/logout test before tag/release — see `Memory/HANDOFF.md`. Always verify from `package.json`, `version.json`, `git log`, and `Memory/HANDOFF.md` — never from conversation memory. The older login brief `docs/QWEN-TASK-CENTRAL-GGG-LOGIN.md` is marked superseded; the top-bar account-view design is the implemented one.
+**Current published release:** **1.0.7** (2026-12-18) — release commit `cb4df9a6`, tag `v1.0.7`; 1.0.6 is superseded. **1.0.7** adds the restored instant-travel/trade session, reliable character-list loading from the GGG account page, local account/session persistence/cleanup, central Services identity selected in Companion, no Display-name/Show-level fields, inline travel/sold feedback, green Trade auth label and focus-aware stale-AFK clearing. Always verify from `package.json`, `version.json`, `git log`, and `Memory/HANDOFF.md` — never from conversation memory. The older login brief `docs/QWEN-TASK-CENTRAL-GGG-LOGIN.md` is marked superseded; the top-bar account-view design is the implemented one.
 
 > **Qwen is retired (2026-12-18).** Do not assign new work to Qwen or route changes through it; continue directly. The `docs/QWEN-*.md` briefs and handbook are historical references only. Always run `Get-Location` and use absolute paths for this repo; read `Memory/HANDOFF.md` and the newest entries in `Memory/LOCAL_MODEL_LOG.md` before editing.
 >
@@ -21,7 +21,7 @@
 
 1. **No game memory, game files, process injection, packets or automated gameplay.** The only game inputs are the game's own `Client.txt` (read-only passive watcher plus explicit refresh), user-initiated clipboard/screen reads, and explicit game actions (one copy/chat/travel/Services/Regex action per user press/click). No loops, macros, auto-retries, movement or clicks.
 2. **`Client.txt` is passive and local.** The campaign tracker and Services log bridge tail it while Nyxih runs (documented in `PRIVACY.md` and `Documentation/TOS-NOTES.md`). Do not add continuous clipboard/screen polling or any new file readers for game information.
-3. **Services identity is intentionally not GGG-OAuth verified.** Characters come from the GGG account list via the user's local trade-login session (or the Client.txt/manual fallback); only the selected character/level and explicit profile fields go to Nyxih Services. GGG session cookies never go to `services.nyxih.com`. No secrets in either repo. **Realm scope (1.0.3):** the dropdown/login row follow the running game (Post new follows its Game select); GGG is authoritative for a realm when available; Log in/Switch clears that realm's old session first and never silently reuses another account.
+3. **Services identity is intentionally not GGG-OAuth verified.** Characters come from the GGG website's signed-in account list (using the local GGG session); Services identity follows the character selected in the Companion GGG account view, and Post new uses the live GGG roster. The old manual/Client.txt character fallback is gone. Only the selected character/level and explicit profile fields go to Nyxih Services. GGG session cookies never go to `services.nyxih.com`. No secrets in either repo. **Realm scope (1.0.3):** the dropdown/login row follow the running game (Post new follows its Game select); GGG is authoritative for a realm when available; Log in/Switch clears that realm's old session first and never silently reuses another account.
 4. **`%APPDATA%\Nyxih` and `%LOCALAPPDATA%\Programs\nyxih` are user/install state.** Settings, caches, tokens and progress live in `%APPDATA%\Nyxih`; never write beside the executable or into `resources\app`. Never edit installed files in place — build and install a setup.
 5. **Legal/notice:** GPL-3.0-only; keep `LICENSE`, `NOTICE.md`, `PRIVACY.md`, `SECURITY.md`; keep the non-affiliation disclaimer visible. Fonts/attribution are settled — do not revisit licence/font decisions unless the user asks.
 6. **Update chain:** do not rename the repo, `main` branch, artifact patterns (`Nyxih-<ver>-setup.exe`, `portable.exe`, blockmap, `latest.yml`), `appId`, or update URLs. `latest.yml` is mandatory for updates. `version.json` and `test/licensing.test.mjs` are version-coupled; keep them in sync on every release.
@@ -32,7 +32,7 @@
 ```powershell
 Set-Location 'C:\AI\Projects\Nyxih'
 $env:ELECTRON_RUN_AS_NODE = $null    # always before Electron/smoke/build
-node --test test/*.test.mjs           # full suite: 542 tests in the 1.0.6 working tree (537 at 1.0.5); there is NO `npm test`
+node --test test/*.test.mjs           # full suite: 546 tests in the 1.0.7 tree (537 at 1.0.5); there is NO `npm test`
 node scripts/overlay-input-audit.cjs  # 126 checks at 1.0.2
 npm run validate:data                 # 2 files valid, 31 expected duplicate-zone warnings at 1.0.2
 git diff --check

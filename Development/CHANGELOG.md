@@ -75,6 +75,20 @@
   commit `2bffe75d`, CI run 50353104043) lacked instant travel and is superseded
   by this version.
 
+### Published release
+
+- Tagged `v1.0.7` at commit `cb4df9a6`; CI run
+  [50364623892](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50364623892)
+  succeeded and created https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.7.
+- GitHub release assets: `Nyxih-1.0.7-setup.exe` 145,525,013 bytes (SHA-256
+  `5a90b39f012ee407581aa50a4ba67f1af8100ed260e6afb7581ecd395234b116`);
+  `Nyxih-1.0.7-portable.exe` 129,878,189 bytes (SHA-256
+  `132c9701c4c3d77b8677387e51b9f0b26e888fc8630b5a1198ceef6aeabcac63`);
+  setup blockmap 152,175 bytes; `latest.yml` 339 bytes (SHA-256
+  `07d2a1523397d43e342b26c178d4ecf71d9746e6e4aa0f601216c8530a5070f4`;
+  metadata version `1.0.7`, installer size 145,525,013). Updater metadata was
+  verified after CI.
+
 ## 1.0.6 - 2026-12-18 — One GGG login + real account view + GGG-only character lists
 
 ### Problem
@@ -169,6 +183,15 @@
   installed 1.0.6 build on their account: “it looks like all good” — the login
   window now closes and the account flow worked. Implementation commits:
   `98283411`, `dc809fef`, `01b08609`, `7a2386b7` (main, pushed).
+
+### Published release (superseded)
+
+- Tagged `v1.0.6` at commit `2bffe75d`; CI run
+  [50353104043](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50353104043)
+  succeeded. GitHub assets: setup 145,522,114 bytes; portable 129,873,578 bytes;
+  blockmap 152,162 bytes; `latest.yml` 339 bytes. The user then found that
+  instant travel was missing (new-site-only login had no legacy trade session),
+  so **v1.0.7** supersedes this release.
 
 ## 1.0.5 - 2026-12-18 — Link identity cleanup + full GGG session reset on switch
 

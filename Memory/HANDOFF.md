@@ -1,16 +1,54 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-18 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.5** — published 2026-12-18 01:08 UTC (02:08 CET)
-**Working tree / main:** **1.0.6 implementation + live-feedback fixes committed and pushed** (`98283411`, `dc809fef`, `01b08609`, main); final `dist-110` built and installed as 1.0.6.0; **not tagged/published yet**. The user's visible login/logout check still pending.
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at release commit `d76d7e18`; tag `v1.0.5`
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.5
-**Installed app:** 1.0.6 local build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (launched; running for the user's live GGG check)
+**Current published release:** **Nyxih 1.0.7** — published 2026-12-18 18:54 UTC (19:54 CET)
+**Working tree / main:** 1.0.7 released (`cb4df9a6`, tag `v1.0.7`); note follow-up record commit after this file; working tree expected clean after it. 1.0.6 is superseded.
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at release commit `cb4df9a6`; tag `v1.0.7`
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.7
+**Installed app:** 1.0.7 local build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-113; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
 
-## 1.0.6 — implemented, awaiting live GGG check / release (2026-12-18)
+## 1.0.7 — released 2026-12-18 (latest)
+
+- **Trade/instant travel restored:** PoE 2's trade API needs the legacy
+  www.pathofexile.com POESESSID for `hideout_token`; the new site session only
+  covers characters. Login starts at the legacy GGG page and continues through
+  pathofexile2.com's login redirect in one window, so both sessions exist.
+- **Reliable characters:** `ggg-session.js` loads
+  `pathofexile2.com/my-account/overview` (the page that actually populates
+  `common.characters-pcache`) and waits for the cache. Real-session probe: 4
+  characters, normal and refresh.
+- **Local state:** account page/session writes are flushed (cookies + DOM
+  storage); `userData/ggg-account-cache.json` stores only account/chars as a
+  fallback (no token); logout closes readers, clears both realms'
+  cookies/storage/caches, deletes that file and the GGG roster.
+- **Services identity:** follows the Companion Auto/character selection; Display
+  name, Character/Level and Show-level fields removed; shows account name +
+  character level/class; signed-in-but-empty is distinct from logged-out.
+  `Change character` opens Companion. It sends blank `displayName` + `showLevel:true`.
+- **Travel UX:** travel handler no longer calls the profile API per click; inline
+  status under actions for 5 s; sold (404/"Item no longer available") greys out
+  the travel button and shows "Item is already sold."; sold tokens persist in
+  `state.soldTravelTokens`.
+- **AFK:** `[WINDOW] Gained focus` clears stale `AFK mode is now ON` in Client.txt;
+  prime uses the newest AFK or focus-gained line.
+- **Colour:** Trade Search logged-in auth label now uses the same green as Services.
+- **Verification:** 546/546 tests; audit 126; validate:data 2 valid/31 warnings;
+  release-notes checker ok; local `dist-113` installed 1.0.7.0 (145,512,384 bytes;
+  SHA-256 `cc5351caf0a8bb537472aa2eec4249129234e352ce7f4afd2b9b551b89df2f8f`);
+  user confirmed live behavior and asked to publish. Final smoke runs passed all
+  functional flags; two runs hit the pre-existing lens cursor/focus timing flake
+  while the user's game was running, but the earlier 1.0.7 final-source smoke had
+  `SMOKE_OK` with all Services identity checks and 0 renderer errors.
+- **Published:** tag `v1.0.7` at `cb4df9a6`; CI run 50364623892 success. Release
+  assets: setup 145,525,013 (SHA-256 `5a90b39f...b116`); portable 129,878,189
+  (SHA-256 `132c9701...c63`); blockmap 152,175; latest.yml 339 (version 1.0.7,
+  installer size 145,525,013). 1.0.6 release notes now point to 1.0.7 as the
+  superseding release.
+
+## 1.0.6 — superseded by 1.0.7 (2026-12-18)
 
 - **One GGG button in the Companion top bar** (`#ggg-account-btn`): `GGG Login` when
   out, `GGG: <character>` when in. It opens the new **GGG account** view
