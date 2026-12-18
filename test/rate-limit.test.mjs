@@ -11,7 +11,7 @@ import {
 
 const require = createRequire(import.meta.url);
 const { RateLimiter, SEARCH_SAFETY_RULES } = require('../src/main/trade/limiter.js');
-const { REFUSAL_BLOCK_MS, refusalError, searchBudgetState } = require('../src/main/trade/http.js');
+const { REFUSAL_BLOCK_MS, refusalError, searchBudgetState, isEdgeChallenge } = require('../src/main/trade/http.js');
 
 const read = (file) => fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 
@@ -35,6 +35,21 @@ test('edge 405/403 refusals become a clear temporary block, not a retryable erro
   assert.match(http, /limiter\.blockAll\(REFUSAL_BLOCK_MS\);\s*\n\s*persist\(\);\s*\n\s*throw refusal;/);
   assert.doesNotMatch(http, /\[502, 503, 504, 405\]/);
   assert.match(http, /if \(!\[502, 503, 504\]\.includes\(error\.status\)\) throw error;/);
+});
+
+test('Cloudflare challenge pages during a trade outage are not treated as rate refusals', () => {
+  assert.equal(isEdgeChallenge({ status: 403, headers: { 'cf-mitigated': 'challenge' }, text: '' }), true);
+  assert.equal(
+    isEdgeChallenge({ status: 403, headers: { server: 'cloudflare' }, text: '<title>Just a moment...</title>' }),
+    true
+  );
+  assert.equal(
+    isEdgeChallenge({ status: 405, headers: { server: 'openresty' }, text: '<h1>405 Not Allowed</h1>' }),
+    false,
+    'a genuine GGG 405 refusal still uses the 180 s refusal path'
+  );
+  const http = read('src/main/trade/http.js');
+  assert.match(http, /if \(isEdgeChallenge\(response\)\)[\s\S]*?code: 'http'/);
 });
 
 test('a refusal blocks every trade policy locally so an old ladder cannot keep retrying', () => {

@@ -137,6 +137,56 @@ function createClientLogIdentityReader({ maxBytes = DEFAULT_MAX_BYTES } = {}) {
         roster.push(parsed);
       }
     }
+    // If the recent tail has no level-up at all (a long session, a fresh
+    // character, or a quiet endgame stretch), continue backwards in bounded
+    // chunks until the last recorded character identity is found. The scan cap
+    // limits the first allocation, not how far back the last identity may be.
+    if (!latest && start > 0) {
+      const chunkBytes = 4 * 1024 * 1024;
+      const overlapBytes = 64 * 1024;
+      let scanEnd = start;
+      while (scanEnd > 0) {
+        const begin = Math.max(0, scanEnd - chunkBytes);
+        const readEnd = Math.min(size, scanEnd + overlapBytes);
+        let chunkText = '';
+        try {
+          const buffer = Buffer.alloc(readEnd - begin);
+          let fd;
+          try {
+            fd = fs.openSync(target, 'r');
+            fs.readSync(fd, buffer, 0, buffer.length, begin);
+          } finally {
+            if (fd !== undefined) {
+              try {
+                fs.closeSync(fd);
+              } catch {
+                /* best effort */
+              }
+            }
+          }
+          chunkText = buffer.toString('utf8');
+        } catch {
+          break;
+        }
+        if (begin > 0) {
+          const newline = chunkText.indexOf('\n');
+          chunkText = newline >= 0 ? chunkText.slice(newline + 1) : '';
+        }
+        const olderLines = chunkText.split(/\r?\n/);
+        for (let index = olderLines.length - 1; index >= 0; index -= 1) {
+          const parsed = parseLevelIdentity(olderLines[index]);
+          if (parsed) {
+            latest = parsed;
+            break;
+          }
+        }
+        if (latest) break;
+        scanEnd = begin;
+      }
+      if (latest && !roster.some((item) => item.name.toLowerCase() === latest.name.toLowerCase())) {
+        roster.push(latest);
+      }
+    }
     identity = latest;
     offset = size;
     // Keep a trailing unterminated line so the next append can complete it.

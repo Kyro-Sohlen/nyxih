@@ -505,8 +505,7 @@ test('Services window and incoming popup are live-wired with no sample data or p
   assert.match(js, /Display name/);
   assert.match(js, /optional · defaults to character/);
   assert.match(js, /Optional — defaults to your character name/);
-  assert.match(js, /Contact IGN/);
-  assert.match(js, /optional · shown to buyers/);
+  assert.doesNotMatch(js, /identity-contactIgn/);
   // Region is not collected, sent or displayed anywhere in the Services window.
   assert.doesNotMatch(js, /region|REGIONS|identity-region|post-region|Europe|North America/i);
   assert.match(js, /Log in with GGG to load your characters/);
@@ -748,7 +747,7 @@ test('“Your identity” keeps only Source and region stays out of every Servic
   svc.openIdentityModal();
   const modal = svc.renderIdentityModal();
   assert.match(modal, /<b>Account<\/b> MeAcc/);
-  assert.match(modal, /Contact IGN/);
+  assert.doesNotMatch(modal, /Contact IGN|identity-contactIgn/);
   assert.doesNotMatch(modal, /identity-region|used for party play|>Region<|Europe|\bEU\b/);
 });
 
@@ -962,7 +961,7 @@ test('Unlinked users can browse; posting, requesting, presence and reporting ope
   assert.doesNotMatch(html, /data-identity-manual="1"/);
   // Services collects IGN only; Discord handles are no longer surfaced or collected.
   assert.doesNotMatch(html, /identity-contactDiscord|Contact Discord|Discord handle/i);
-  assert.match(html, /identity-contactIgn/);
+  assert.doesNotMatch(html, /identity-contactIgn|Contact IGN/);
   assert.doesNotMatch(html, /identity-region|used for party play|>Region<|Europe/);
   assert.match(html, /identity-showLevel/);
   assert.match(html, /No PoE passwords or session cookies are sent/);
@@ -1517,7 +1516,7 @@ test('Identity modal links, updates, unlinks and deletes Services data through I
     resolved: { character: 'MeChar', className: 'Stormweaver', level: 92 }
   };
 
-  // Link modal: Display name/Contact IGN optional; Character/Level come from GGG.
+  // Link modal: Display name optional; Character/Level come from GGG.
   svc.openIdentityModal();
   let html = svc.renderIdentityModal();
   assert.match(html, /Link a Services identity/);
@@ -1531,8 +1530,7 @@ test('Identity modal links, updates, unlinks and deletes Services data through I
   assert.match(html, /id="identity-level"[^>]*value="92"/);
   assert.doesNotMatch(html, /data-identity-field="poeCharacter"/);
   assert.doesNotMatch(html, /data-identity-field="level"/);
-  assert.match(html, /Contact IGN/);
-  assert.match(html, /optional · shown to buyers/);
+  assert.doesNotMatch(html, /identity-contactIgn|Contact IGN/);
   assert.doesNotMatch(html, /identity-region|used for party play|>Region<|Europe|\bEU\b/);
   assert.equal('region' in svc.state.identity.fields, false);
   assert.match(html, /Your characters:/);
@@ -1727,7 +1725,7 @@ test('Identity modal requires GGG login, never links while logged out, and links
   assert.match(html, /Log in with GGG to load your characters/);
   assert.match(html, /data-action="open-ggg-account"/);
   assert.match(html, /id="identity-displayName"/);
-  assert.match(html, /id="identity-contactIgn"/);
+  assert.doesNotMatch(html, /id="identity-contactIgn"/);
   assert.doesNotMatch(html, /id="identity-poeCharacter"/);
   assert.doesNotMatch(html, /data-identity-manual="1"/);
   assert.match(html, /data-action="identity-submit"[^>]*disabled/);
@@ -1899,7 +1897,7 @@ test('Identity modal refreshes GGG status on every open and points login to the 
   assert.equal(characterCalls, 2);
   html = svc.renderIdentityModal();
   assert.match(html, /Log in with GGG to load your characters/);
-  assert.match(html, /Open GGG account/);
+  assert.match(html, /Login with GGG account/);
 });
 
 test('Post new character dropdown lists GGG characters and switches the active character', async () => {

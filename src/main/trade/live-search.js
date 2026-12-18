@@ -132,6 +132,17 @@ async function liveLoginStatus(game = 'poe2') {
 let _validatedCache = null;   // { game, result, ts }
 let _validatedTTL = 12_000;   // 12 s for a validated session
 let _validatedMissTTL = 2_000; // short TTL so a fresh login is noticed quickly
+let _accountFetcher = null;
+
+/**
+ * Main installs a fetcher that reads the GGG website's own signed-in cache
+ * (localStorage token + characters). When set it replaces the cookie-gated
+ * direct API probe; account-characters.js stays pure for its unit tests.
+ */
+function setAccountFetcher(fetcher) {
+  _accountFetcher = typeof fetcher === 'function' ? fetcher : null;
+  clearValidatedCache();
+}
 
 function clearValidatedCache() {
   _validatedCache = null;
@@ -167,16 +178,18 @@ async function validatedLoginStatus(game = 'poe2') {
     if (now - _validatedCache.ts < ttl) return _validatedCache.result;
   }
 
-  // Cheap cookie gate first: with no session cookie there is no point calling
-  // GGG on every poll. A cookie alone is never trusted; the account fetch below
-  // decides whether the session is actually alive.
-  if (!(await hasSessionCookie(norm))) {
+  // Without an installed site-cache fetcher (unit tests / fallback), use the
+  // cheap cookie gate first. The real app uses the website session reader,
+  // because GGG's direct internal API is Cloudflare-challenged from main.
+  if (!_accountFetcher && !(await hasSessionCookie(norm))) {
     return loggedOut;
   }
 
   let result;
   try {
-    const fetched = await fetchAccountCharacters({ games: [norm] });
+    const fetched = _accountFetcher
+      ? await _accountFetcher({ games: [norm] })
+      : await fetchAccountCharacters({ games: [norm] });
     const login = fetched.login?.[norm] || {};
     if (login.loggedIn) {
       const alive = selectCurrentLeagueCharacters(
@@ -640,6 +653,7 @@ module.exports = {
   newSiteProfile,
   liveLoginStatus,
   validatedLoginStatus,
+  setAccountFetcher,
   clearValidatedCache,
   start,
   stop,

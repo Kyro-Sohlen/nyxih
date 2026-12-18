@@ -1783,7 +1783,7 @@ function postCharacterMarkup() {
     return `<section class="svc-form-card svc-character-card">
       <h2 class="svc-form-title">${icon('i-users')} Character shown to buyers</h2>
       <p class="svc-auto-copy">${esc(ggg.loggedIn ? `No alive ${game === 'poe2' ? 'PoE 2' : 'PoE 1'} characters were returned for the current league. Refresh in the GGG account view or check GGG.` : `Log in with GGG to load your current ${game === 'poe2' ? 'PoE 2' : 'PoE 1'} character.`)}</p>
-      <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="open-ggg-account">Open GGG account</button>
+      <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="open-ggg-account">Login with GGG account</button>
     </section>`;
   }
   const roster = ggg.characters;
@@ -2574,7 +2574,7 @@ function renderIdentityModal() {
     ? `<div class="svc-auto-row ggg-row">
         <div class="svc-auto-copy">${icon('i-users')}<div><strong>GGG account characters</strong><span>${esc(gggStatusText)}</span></div></div>
         <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="refresh-ggg" ${state.charactersBusy ? 'disabled' : ''}>${icon('i-refresh')} ${state.charactersBusy ? 'Loading…' : 'Refresh characters'}</button>
-        <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="open-ggg-account">Open GGG account</button>
+        <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="open-ggg-account">GGG account</button>
       </div>`
     : '';
   const loginPrompt = `<div class="svc-login-prompt">
@@ -2583,7 +2583,7 @@ function renderIdentityModal() {
       <p>Log in with your GGG username and password in the Companion GGG account view; it clears old GGG sessions, cookies and cached pages first.</p>
       <p>Linking creates a random Services token on this PC; the server stores only its hash. No PoE passwords or session cookies are sent to the Services backend.</p>
       <div class="svc-confirm-actions">
-        <button class="svc-btn svc-btn-primary" type="button" data-action="open-ggg-account">Open GGG account</button>
+        <button class="svc-btn svc-btn-primary" type="button" data-action="open-ggg-account">Login with GGG account</button>
         <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="refresh-ggg" ${state.charactersBusy ? 'disabled' : ''}>${icon('i-refresh')} Refresh</button>
       </div>
     </div>`;
@@ -2610,7 +2610,7 @@ function renderIdentityModal() {
           ? `<div class="services-id-rows">
               <span><b>Account</b> ${esc(user.poeAccount || '—')} · <b>Character</b> ${esc(user.poeCharacter || ownProfile()?.character || '—')}</span>
               <span><b>Source</b> Linked via Nyxih login on this PC. Service token is stored encrypted with Windows DPAPI; the server stores only its hash.</span>
-              <span><b>Service</b> ${state.online ? 'Online' : 'Offline'}${serviceHost() ? ` · ${esc(serviceHost())}` : ''}${user.banned ? ' · Account banned — posting and requests are blocked' : ''}</span>
+              <span><b>Service</b> ${state.online ? 'Online' : 'Offline'}${user.banned ? ' · Account banned — posting and requests are blocked' : ''}</span>
             </div>`
           : ''}
         ${confirm === 'unlink'
@@ -2633,14 +2633,12 @@ function renderIdentityModal() {
               ? `${loginPrompt}
                 <div class="svc-form-grid svc-identity-grid">
                   ${field('Display name', `<input class="svc-input" id="identity-displayName" data-identity-field="displayName" type="text" maxlength="32" value="${esc(fields.displayName)}" placeholder="Optional — defaults to your character name" autocomplete="off" />`, 'optional · defaults to character')}
-                  ${field('Contact IGN', `<input class="svc-input" id="identity-contactIgn" data-identity-field="contactIgn" type="text" maxlength="32" value="${esc(fields.contactIgn)}" placeholder="Contact IGN shown to buyers" autocomplete="off" />`, 'optional · shown to buyers')}
                 </div>
                 <label class="svc-check-row"><input id="identity-showLevel" data-identity-field="showLevel" type="checkbox" ${fields.showLevel ? 'checked' : ''} /> Show my level and class to other players</label>`
               : `<div class="svc-form-grid svc-identity-grid">
                   ${field('Display name', `<input class="svc-input" id="identity-displayName" data-identity-field="displayName" type="text" maxlength="32" value="${esc(fields.displayName)}" placeholder="Optional — defaults to your character name" autocomplete="off" />`, 'optional · defaults to character')}
                   ${characterField}
                   ${levelField}
-                  ${field('Contact IGN', `<input class="svc-input" id="identity-contactIgn" data-identity-field="contactIgn" type="text" maxlength="32" value="${esc(fields.contactIgn)}" placeholder="Contact IGN shown to buyers" autocomplete="off" />`, 'optional · shown to buyers')}
                 </div>
                 ${gggRow}
                 <label class="svc-check-row"><input id="identity-showLevel" data-identity-field="showLevel" type="checkbox" ${fields.showLevel ? 'checked' : ''} /> Show my level and class to other players</label>

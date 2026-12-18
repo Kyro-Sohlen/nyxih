@@ -84,7 +84,7 @@ escrow, chat, account access, or real-money trading.
   the account's alive characters per realm (PoE1 character-window; PoE2
   pathofexile2.com account API) and show them in the Character dropdown
   (name · class · level · realm); Level follows the selection. Missing sessions
-  show an **Open GGG account** prompt and no character picker. Recognised
+  show a **Login with GGG account** prompt and no character picker. Recognised
   characters are saved to the local roster and can be switched from the Post
   new **Character shown to buyers** dropdown; that changes the active identity
   (Auto follows the newest GGG character). There is no manual or Client.txt

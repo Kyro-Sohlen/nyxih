@@ -47,7 +47,7 @@ button, input, select { font-family: var(--font); }
 .search-fields input:focus, .saved-bar input:focus, .stat-search input:focus,
 .filters-pane input:focus, .filters-pane select:focus { border-color: var(--brass-line); }
 #query-name { flex: 1; min-width: 120px; }
-.live-search { position: relative; flex: 1; min-width: 180px; }
+.live-search { position: relative; flex: 1 1 auto; min-width: 180px; max-width: 560px; }
 .live-search > input { width: 100%; }
 .item-suggestions {
   position: absolute; z-index: 20; left: 0; right: 0; top: 29px; max-height: 300px; overflow: auto;
@@ -118,7 +118,7 @@ button, input, select { font-family: var(--font); }
   color: var(--text); border-color: var(--stroke-strong); background: transparent;
 }
 .btn.small { height: 23px; padding: 0 7px;  }
-.window-btns { display: flex; gap: 3px; -webkit-app-region: no-drag; }
+.window-btns { display: flex; gap: 3px; margin-left: auto; flex: none; -webkit-app-region: no-drag; }
 .window-btns button {
   width: 25px; height: 25px; padding: 0; border: 0; background: transparent;
   color: var(--muted);  cursor: pointer;
@@ -1466,11 +1466,29 @@ html, body { font-size: 14px; }
 
 /* GGG account status / Login button in the Trade Search header. */
 .window-btns #trade-auth {
+  width: auto;
   max-width: 170px;
+  padding: 0 8px;
+  border: 1px solid var(--stroke);
+  border-radius: 5px;
+  color: var(--muted);
+  font-size: 12px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.window-btns #trade-auth:hover {
+  color: var(--text);
+  border-color: var(--stroke-strong);
+}
 .window-btns #trade-auth.is-logged-in {
-  color: var(--brand, var(--text));
+  color: var(--brass-bright);
+  border-color: var(--brass-line);
+  background: var(--brass-soft);
+}
+@media (max-width: 1150px) {
+  .live-search { max-width: none; }
+  #query-status { width: 145px; }
+  #query-league { width: 115px; }
+  .window-btns #trade-auth { max-width: 120px; }
 }

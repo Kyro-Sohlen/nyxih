@@ -269,7 +269,9 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:services:select-character', (_event, payload) =>
     callServices(ctx.servicesSelectCharacter, payload || {})
   );
-  ipcMain.handle('nyxih:services:characters', () => callServices(ctx.servicesCharacters));
+  ipcMain.handle('nyxih:services:characters', (_event, payload) =>
+    callServices(ctx.servicesCharacters, payload || {})
+  );
   ipcMain.handle('nyxih:choose-client-log', () => callServices(ctx.chooseClientLogPath));
   ipcMain.handle('nyxih:services:board', (_event, query) => callServices(ctx.servicesBoard, query || {}));
   ipcMain.handle('nyxih:services:my-listings', () => callServices(ctx.servicesMyListings));

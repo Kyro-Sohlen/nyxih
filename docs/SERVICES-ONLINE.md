@@ -62,7 +62,8 @@ numeric value can be shown for limits; keep the UI plain text.
 - `servicesLink(payload)` → `{ok, status}`. Payload:
   `{displayName?, contactDiscord?, contactIgn?, showLevel?}`.
   `contactDiscord` is accepted for backend compatibility but the current UI
-  sends `''`; only Contact IGN is editable. Region is not collected or sent
+  sends `''`; the Contact IGN input was removed from the identity modal in
+  1.0.6 (legacy values are not editable). Region is not collected or sent
   (a legacy `region` key supplied by an old caller is ignored).
   **Character + level are resolved in main, not trusted raw from the payload:**
   the renderer selects a live GGG account character (current game/current
@@ -81,8 +82,9 @@ numeric value can be shown for limits; keep the UI plain text.
   non-empty `displayName` + auto `poeCharacter`; blank display name resets to
   the character, omitted keeps the current one; `poeCharacter`/`level` come
   from the resolved GGG/active profile (fallbacks: existing linked character /
-  stored local level) and cannot be spoofed. Contact IGN and showLevel are
-  editable; `contactDiscord` is legacy/always empty from the current UI.
+  stored local level) and cannot be spoofed. ShowLevel is editable; Contact IGN
+  is no longer editable (legacy values remain server-side); `contactDiscord` is
+  legacy/always empty from the current UI.
   Region is not editable or sent; an update containing only the removed region
   field fails as `empty_update`. `level` is local only and never sent to the
   Worker. Also updates `settings.services.profile` (which no longer stores a
@@ -93,11 +95,13 @@ numeric value can be shown for limits; keep the UI plain text.
   latest log level-up, over the campaign tracker and saved profile. The reader
   scans up to 128 MB back and then follows appended lines, because changing
   areas alone writes no character name or level.
-- `servicesCharacters()` → `{ok, characters, login, status, errors?}`. Fetches
-  the GGG account's characters for both realms through the existing trade-login
-  session (`www.pathofexile.com/api/profile` +
-  `/character-window/get-characters?accountName=<encoded>&realm=pc` for PoE1;
-  `pathofexile2.com/internal-api/my-account/characters?realm=poe2` for PoE2),
+- `servicesCharacters()` → `{ok, characters, login, status, errors?}`. Reads
+  the official GGG website's own signed-in session/cache from a same-origin
+  Electron window (`__POESESSION` token presence, `__POEPROFILE` account name and
+  `common.characters-pcache` character list), rather than calling the
+  Cloudflare-challenged internal API from main. The website token is an
+  internal-scope token (not a public `api.pathofexile.com` OAuth client), so the
+  website's own character cache is the reliable source. It reads both realms,
   keeps only alive characters in each realm's current league (the league of the
   newest/latest character), and saves them into `settings.services.characters`
   with source `ggg`; fresh GGG entries replace the whole stored roster, so old
@@ -247,28 +251,20 @@ Live incoming matching:
   buttons/toasts; unlinked users can browse, while posting/requesting/presence
   prompt the identity link modal.
 - Link/identity modal: **GGG account characters are the primary Character
-  source.** `servicesCharacters()` fetches both realms through the trade-login
-  session (PoE1 `/api/profile` + `/character-window/get-characters`;
-  PoE2 pathofexile2.com `/internal-api/my-account/characters`), saves them in
-  the local roster and reports per-game login state. **1.0.3:** the modal only
-  shows the running game's characters and login row; missing sessions show
-  **Log in** (which clears that game's old GGG session before opening the normal
-  trade login); when logged in, **Switch GGG account** clears that realm's
-  session/characters and reopens login. The Character dropdown lists only that
-  game's roster entries (name · class · level · realm); Level follows the
-  selection. The **Post new → Character shown to buyers** dropdown lists only
-  the post's selected game's characters and calls `servicesSelectCharacter` to
-  switch the active identity (syncs `/me` character and presence when linked;
-  Auto follows the newest character for that game). Without a GGG login the
-  modal falls back to the **latest Client.txt level-up** (`status.profile`,
-  then presence; update mode falls back to the linked character/stored level),
-  with **Refresh from Client.txt**, **Locate Client.txt…**, and a first-time
-  manual Character + Level entry saved to the roster. Link identity/Save
-  force-reads Client.txt when nothing is selected and never sends a
-  link/update without valid values. **Display name is optional** (blank →
-  character; update blank resets to character), Contact IGN, show level.
-  Region is not shown or collected. Save → `servicesLink`/`update`; Show unlink
-  + "Delete Services data" confirmation.
+  source.** `servicesCharacters()` reads the official GGG website's signed-in
+  session/cache for both realms, keeps only alive characters in the running
+  game's current league, saves them in the local roster with source `ggg`, and
+  reports per-game login state. Character pickers use only GGG rows; there is no
+  manual/Client.txt fallback. Missing login shows **Login with GGG account**
+  (opens the Companion GGG account view) plus Refresh and disables Link/Save.
+  The **Post new → Character shown to buyers** dropdown lists only the post's
+  selected game's characters and calls `servicesSelectCharacter` to switch the
+  active identity (syncs `/me` character and presence when linked; Auto follows
+  the newest character for that game). **Display name is optional** (blank →
+  character; update blank resets to character); the Contact IGN input was
+  removed in 1.0.6; Show level is editable. Region is not shown or collected.
+  Save → `servicesLink`/`update`; Show unlink + "Delete Services data"
+  confirmation.
 - **Your identity card:** the sidebar and My listings panel show the name +
   `L<level> · <class>` line, linked chip, **Source** row, auto-AFK chip,
   presence controls, Edit/unlink and Client.txt/Services status. Account,

@@ -65,6 +65,17 @@ the same connection/account.
    IP/account budget.
 3. After the pause, a normal check should return listings again.
 
+## 1.0.6 — real outage checks are not rate limits
+
+A Cloudflare challenge page (`cf-mitigated: challenge`, or HTML containing
+`Just a moment...` / `cf-challenge` from the Cloudflare edge) is now recognised
+before the 403/405 handling. During a GGG trade-site outage that page is shown
+as a temporary site check and never starts the 180-second refusal pause, so a
+first price check cannot claim the user is rate-limited because GGG itself is
+down. Genuine `405 Not Allowed` from openresty still uses the frozen refusal
+path. Opening a listing detail also preserves the `.listings-card .listing-list`
+scroll position, so the result list no longer jumps to the top.
+
 ## Quiet budget warning (0.107.2; refined 0.108.7)
 
 Price Check keeps a low-key warning for when **searches** cannot run, without a

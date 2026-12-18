@@ -1419,8 +1419,9 @@ check(
   js.includes('data-identity-auto="level"') &&
   js.includes('optional · defaults to character') &&
   js.includes('Optional — defaults to your character name') &&
-  js.includes('Contact IGN') &&
-      js.includes('optional · shown to buyers') &&
+      js.includes('identity-contactIgn') === false &&
+      js.includes('optional · shown to buyers') === false &&
+      js.includes('Login with GGG account') &&
       js.includes('REGIONS') === false &&
       js.includes('identity-region') === false &&
       js.includes('<b>Contact</b>') === false &&
@@ -1468,7 +1469,7 @@ check(
       js.includes('data-action="refresh-ggg"') &&
       js.includes('data-post-character="1"') &&
       ui.includes('Display name** is optional') &&
-      ui.includes('The Contact field is IGN-only') &&
+      ui.includes('Contact IGN input was removed in 1.0.6') &&
       design.includes('Display name is optional') &&
       design.includes('Character name + level come from GGG account characters first')
     );
@@ -2913,14 +2914,18 @@ check(
 );
 
 check(
-  'Services uses GGG account characters for the identity/post dropdown (with login buttons), saves recognised characters, falls back to latest Client.txt level-up/manual entry, and finds non-Steam Client.txt',
+  'Services uses the GGG website session/cache for the identity/post character dropdown, saves recognised characters, prompts GGG login, and finds Client.txt for non-Steam installs',
   read('src/main/trade/account-characters.js').includes('POE1_PROFILE_URL') &&
     read('src/main/trade/account-characters.js').includes('POE1_CHARACTERS_URL') &&
     read('src/main/trade/account-characters.js').includes('POE2_CHARACTERS_URL') &&
     read('src/main/trade/account-characters.js').includes('function fetchAccountCharacters') &&
-  read('src/main/main.js').includes("const { fetchAccountCharacters, selectCurrentLeagueCharacters } = require('./trade/account-characters')") &&
-    read('src/main/main.js').includes('async function loadServicesCharacters()') &&
-    read('src/main/main.js').includes('servicesCharacters: () => loadServicesCharacters()') &&
+  read('src/main/main.js').includes("const { mapSiteCacheCharacters, selectCurrentLeagueCharacters } = require('./trade/account-characters')") &&
+    read('src/main/main.js').includes("require('./trade/ggg-session')") &&
+    read('src/main/main.js').includes('async function loadServicesCharacters(options = {})') &&
+    read('src/main/main.js').includes('servicesCharacters: (payload) => loadServicesCharacters(payload || {})') &&
+    read('src/main/main.js').includes('async function fetchGggAccountCharacters(') &&
+    read('src/main/trade/ggg-session.js').includes('hasSessionToken') &&
+    read('src/main/trade/account-characters.js').includes('function mapSiteCacheCharacters') &&
     read('src/main/main.js').includes('servicesSelectCharacter: (payload) => selectServicesCharacter') &&
     read('src/main/main.js').includes('resolveClientLogIdentity({ force: true })') &&
     read('src/main/main.js').includes('function rememberManualCharacter(') &&
@@ -2943,7 +2948,7 @@ check(
     read('src/renderer/js/services-window.js').includes('function postCharacterMarkup()') &&
     read('src/renderer/js/services-window.js').includes('data-post-character="1"') &&
     read('src/renderer/js/services-window.js').includes('async function selectPostCharacter(') &&
-  read('src/renderer/js/services-window.js').includes('Open GGG account') &&
+  read('src/renderer/js/services-window.js').includes('Login with GGG account') &&
   read('src/renderer/js/services-window.js').includes('Log in with GGG to load your characters') &&
     read('test/account-characters.test.mjs').includes('PoE1 characters load through the session profile') &&
     read('test/character-roster.test.mjs').includes('roster keeps every recognised character') &&
@@ -2956,7 +2961,7 @@ check(
     read('docs/SERVICES-ONLINE.md').includes('servicesSelectCharacter({name})') &&
     read('docs/SERVICES.md').includes('Character name + level come from GGG account characters first') &&
     !read('src/renderer/js/services-window.js').includes('no trade-site login is needed'),
-  'Logging in with the normal GGG trade session must load the account characters (PoE1 character-window / PoE2 pathofexile2.com account API) into the identity Character dropdown and Post new character picker; missing sessions must prompt login; recognised characters must be saved; Client.txt latest-level-up/manual first-link fallback and Locate Client.txt must remain; non-Steam install folders must be probed; the old claim that no trade-site login is needed must be gone'
+  'Logging in through GGG must load the signed-in website character cache (alive, current game/current league) into the identity Character dropdown and Post new picker; missing sessions must prompt GGG login with Login with GGG account; recognised characters must be saved; Client.txt remains for campaign/presence (with Locate) and non-Steam installs must be probed; the old claim that no trade-site login is needed must be gone'
 );
 
 for (const entry of checks) {

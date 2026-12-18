@@ -156,6 +156,54 @@ function mapPoe2Characters(rawPayload) {
   }));
 }
 
+/**
+ * Map the character list cached by the official GGG website's own session
+ * (localStorage `common.characters-pcache` → `currentCharacters.value`).
+ *
+ * The website stores a token with internal PoE 2 scope and its already-fetched
+ * characters. Reading that cache is much more reliable than calling
+ * api.pathofexile.com (which needs a public OAuth app) or the internal API from
+ * main (which Cloudflare challenges). Shape:
+ *   { id, name, realm, class, league, level, lastLoginTime, expired }
+ */
+function mapSiteCacheCharacters({ characters = [], latestId = '', game = 'poe2', account = '' } = {}) {
+  const targetGame = game === 'poe1' ? 'poe1' : 'poe2';
+  const rows = (Array.isArray(characters) ? characters : [])
+    .map((raw) => {
+      if (!raw || typeof raw !== 'object' || isDeletedCharacter(raw) || raw.expired === true) return null;
+      const realm = String(raw.realm || '').trim().toLowerCase();
+      if (targetGame === 'poe1' && realm && !['pc', 'poe1'].includes(realm)) return null;
+      if (targetGame === 'poe2' && realm && !['poe2', 'pc'].includes(realm)) return null;
+      const name = cleanCharacterName(raw.name);
+      const level = cleanCharacterLevel(raw.level);
+      if (!name || level == null) return null;
+      const id = raw.id != null ? String(raw.id) : `${name.toLowerCase()}:${targetGame}`;
+      return {
+        id,
+        name,
+        level,
+        className: cleanClassName(raw.class ?? raw.className),
+        league: cleanLeague(raw.league ?? raw.leagueName ?? raw.league_name),
+        game: targetGame,
+        realm: realm || (targetGame === 'poe2' ? 'poe2' : 'pc'),
+        lastLoginTime: Number(raw.lastLoginTime) || 0,
+        ...(account ? { account } : {})
+      };
+    })
+    .filter(Boolean);
+  if (!rows.length) return [];
+  let latest = latestId != null && latestId !== ''
+    ? rows.find((row) => row.id === String(latestId))
+    : null;
+  if (!latest) {
+    latest = rows.reduce((best, row) => (row.lastLoginTime > (best?.lastLoginTime || 0) ? row : best), null) || rows[0];
+  }
+  return rows.map(({ lastLoginTime, ...row }) => ({
+    ...row,
+    latest: Boolean(latest && row.name === latest.name)
+  }));
+}
+
 async function getJson(fetchImpl, url, { headers = {}, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
   const controller = new AbortController();
   let timer = null;
@@ -306,5 +354,6 @@ module.exports = {
   fetchPoe2Characters,
   mapPoe1Characters,
   mapPoe2Characters,
+  mapSiteCacheCharacters,
   selectCurrentLeagueCharacters
 };

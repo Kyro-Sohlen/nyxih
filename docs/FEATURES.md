@@ -22,8 +22,22 @@
 - **GGG-only character lists.** Character dropdowns load only alive characters from
   the live GGG account in the running game's current league. Old Client.txt history
   and manual entries no longer masquerade as the account list.
+- **Login detection matches the signed-in site.** The GGG website stores an
+  internal-scope token and its character cache (`common.characters-pcache`).
+  Nyxih reads that cache in a same-origin Electron window (or the live login
+  window), so a successful login closes the GGG window and loads the real current
+  characters even while GGG's internal API is behind a Cloudflare check. The
+  public `api.pathofexile.com` character API needs a separate public OAuth app
+  and is not used by this desktop login.
 - **Better Client.txt discovery.** Non-Steam installs are found through Epic
-  manifests, App Paths and every fixed drive, and the account view can locate it.
+  manifests, App Paths, every fixed drive and a bounded background disk search
+  for custom folders; the account view can also locate it manually.
+- **Services / Price Check polish.** Services identity no longer shows the
+  backend host or the Contact IGN field, and **Login with GGG account** brings
+  the Companion account view to the front. Trade Search keeps the auth label
+  visible and caps the search field. Price Check preserves the listings scroll
+  when opening a detail, and Cloudflare challenge pages during a GGG outage are
+  no longer reported as rate limits.
 
 ## 1.0.5 highlights (2026-12-18)
 

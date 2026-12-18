@@ -110,12 +110,12 @@ test('reader rescans on truncation, replacement, path change and force', () => {
   assert.equal(reader.read(missing).name, 'EpsilonChar');
 });
 
-test('reader respects the scan cap and ignores an identity older than it', () => {
+test('reader still finds the last character identity when it is older than the initial scan cap', () => {
   const file = tempLog();
   const bigFiller = `${'2026/12/17 22:00:00 1 [INFO Client 2] : noise line padding padding padding.\n'.repeat(2000)}`;
   fs.writeFileSync(file, levelLine('TooOld', 10, 'Witch') + bigFiller, 'utf8');
   const reader = createClientLogIdentityReader({ maxBytes: 64 * 1024 });
-  assert.equal(reader.read(file), null);
+  assert.deepEqual(reader.read(file), { name: 'TooOld', className: 'Witch', level: 10 });
 });
 
 test('Services identity prefers the latest Client.txt level-up, then tracked/stored values', () => {

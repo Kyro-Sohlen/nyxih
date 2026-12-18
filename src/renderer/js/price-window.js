@@ -223,6 +223,11 @@ function newManual() {
 function draw() {
   const scroller = root.querySelector('.price-scroll');
   const scroll = scroller ? scroller.scrollTop : 0;
+  // The listings area is its own 10-row scroller inside the page scroller.
+  // Opening/closing a listing re-renders the whole pane; without preserving
+  // this too the list snaps back to the top on every detail toggle.
+  const listingsScroller = root.querySelector('.listings-card .listing-list');
+  const listingsScroll = listingsScroller ? listingsScroller.scrollTop : 0;
   leagueChip.textContent = currentLeague() || '—';
   if (manualButton) {
     manualButton.disabled = false;
@@ -242,6 +247,8 @@ function draw() {
   }
   const nextScroller = root.querySelector('.price-scroll');
   if (nextScroller) nextScroller.scrollTop = scroll;
+  const nextListingsScroller = root.querySelector('.listings-card .listing-list');
+  if (nextListingsScroller) nextListingsScroller.scrollTop = listingsScroll;
   updateFooter();
   requestFit();
   void prefetchBulkItemInfo();

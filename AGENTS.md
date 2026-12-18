@@ -4,7 +4,7 @@
 **Project root:** `C:\AI\Projects\Nyxih`
 **Current published release:** 1.0.5 (2026-12-18). **1.0.6:** implementation committed/pushed to `main` (`98283411`), tested and locally built/installed; awaiting the user's live GGG login check before tag/release — see `Memory/HANDOFF.md`. Always verify from `package.json`, `version.json`, `git log`, and `Memory/HANDOFF.md` — never from conversation memory. The older login brief `docs/QWEN-TASK-CENTRAL-GGG-LOGIN.md` is marked superseded; the top-bar account-view design is the implemented one.
 
-> **Local Qwen runs through Bionic on this machine.** Bionic may open a different workspace folder, so first run `Get-Location` and `Set-Location 'C:\AI\Projects\Nyxih'`; use absolute paths. Before editing, read **`docs/QWEN-OPERATIONS-HANDBOOK.md` in full** (the complete runbook: architecture, Git/GitHub/release, Cloudflare/backend, testing, adding features/data, landmines). Then read `Memory/HANDOFF.md` and the newest entries in `Memory/LOCAL_MODEL_LOG.md`.
+> **Qwen is retired (2026-12-18).** Do not assign new work to Qwen or route changes through it; continue directly. The `docs/QWEN-*.md` briefs and handbook are historical references only. Always run `Get-Location` and use absolute paths for this repo; read `Memory/HANDOFF.md` and the newest entries in `Memory/LOCAL_MODEL_LOG.md` before editing.
 >
 > Older `Memory/*.md`, `Development/TASKS.md`, and `Documentation/ARCHITECTURE.md` are partly historical. Where anything conflicts, this file + the handbook + current code/tests win.
 
@@ -32,7 +32,7 @@
 ```powershell
 Set-Location 'C:\AI\Projects\Nyxih'
 $env:ELECTRON_RUN_AS_NODE = $null    # always before Electron/smoke/build
-node --test test/*.test.mjs           # full suite: 538 tests in the 1.0.6 working tree (537 at 1.0.5); there is NO `npm test`
+node --test test/*.test.mjs           # full suite: 542 tests in the 1.0.6 working tree (537 at 1.0.5); there is NO `npm test`
 node scripts/overlay-input-audit.cjs  # 126 checks at 1.0.2
 npm run validate:data                 # 2 files valid, 31 expected duplicate-zone warnings at 1.0.2
 git diff --check

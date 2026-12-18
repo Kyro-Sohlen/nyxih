@@ -26,21 +26,39 @@
   caches and the saved character roster. The PoE 2 login now uses the working
   `https://pathofexile2.com/login?redir=/` flow. Nyxih never sees or stores the
   password.
-- **Validated auth everywhere:** `validatedLoginStatus(game)` checks GGG's own
-  account/characters API (not cookie-only), cached briefly and cleared on login,
-  logout and refresh. Every open window receives the validated auth broadcast.
+- **Validated auth everywhere:** `validatedLoginStatus(game)` reads the signed-in
+  GGG website session/cache (not cookie-only) through `ggg-session.js`, cached
+  briefly and cleared on login, logout and refresh. Every open window receives
+  the validated auth broadcast. The website token has internal scope, so direct
+  `api.pathofexile.com` OAuth calls are not available and the internal API is
+  Cloudflare-challenged from main; a same-origin Electron window reads the
+  website's own `common.characters-pcache` and `__POEPROFILE` instead.
 - **GGG-only, current-game/current-league character lists:** the rare 7-vs-4 issue
   was fallback Client.txt history. Character pickers now use only alive GGG rows
   in the running game's current league (the league of the newest/latest GGG
   character). Services identity and Post new no longer offer manual/Client.txt
-  character fallbacks; they show **Open GGG account** when logged out.
+  character fallbacks; they show **Login with GGG account** when logged out.
 - **Trade Search / Services headers:** show the current character name when logged
   in, otherwise a **Login** button that opens the Companion account view. No
   login/logout controls remain in either window. Trade Search Live Search resumes
   after login through the account view.
 - **Client.txt stays for campaign/presence only**, and its discovery now checks
-  every fixed drive, Epic manifests, App Paths and running-process paths. The
-  account view exposes Locate Client.txt separately.
+  every fixed drive, Epic manifests, App Paths, running-process paths and a
+  bounded background disk search for custom folders (finding `Path of Exile*`
+  directories or `logs/Client.txt` beside a game exe). The account view exposes
+  Locate Client.txt separately.
+- **Live-feedback pass (same 1.0.6):** the first build waited forever after a
+  successful GGG login and showed the Client.txt fallback; fixed with the
+  same-origin website-session reader above (probe on the user's real session:
+  token present, 4 alive characters, current league). Services identity no
+  longer shows `services.nyxih.com`, drops the Contact IGN input, and its login
+  button is **Login with GGG account**; the action now brings the Companion
+  account view to the front instead of leaving it behind the Services window.
+  Trade Search caps the search field and gives the auth button `width: auto` so
+  `GGG: <character>` is no longer cut to `Lo…`. Price Check preserves the
+  listings-scroller position when a listing detail is opened, and Cloudflare
+  challenge pages during trade-site outages are no longer mistaken for a
+  180-second GGG rate refusal.
 - **Tests/audit/smoke:** updated UI/community tests, overlay audit, and the
   in-process smoke harness (deterministic GGG character fixture for Services, plus
   a Companion account-view screenshot/check). Source smoke now covers the central
@@ -62,15 +80,20 @@
 - `src/main/ipc.js`, `src/preload/preload.js` — open-account + companion-view bridge
 - `test/services-ui.test.mjs`, `test/live-search.test.mjs`,
   `test/community-links.test.mjs`, `scripts/overlay-input-audit.cjs`
-- Verification: full suite **538/538 pass**; overlay input audit **126 checks**;
-  source smoke **SMOKE_OK** (Companion GGG account view + Services GGG identity
-  flow + search/community checks all passed); final local NSIS build
-  `dist-109/Nyxih-1.0.6-setup.exe` (145,500,780 bytes; SHA-256
-  `b1046283250f60619a8e02e75502d8ff6fea10efc4056e5b155359ae668f43ba`)
-  installed and launched as **1.0.6.0** with no startup error. Live GGG
-  credential login and the user's real 4-character
-  current-league list must still be confirmed on the user's account before this
-  release is tagged/published. Implementation commit: `98283411` (main, pushed).
+- Verification: full suite **542/542 pass**; overlay input audit **126 checks**;
+  source smoke **SMOKE_OK** (Companion GGG account view, Services GGG identity
+  flow, GGG-open-from-Services visibility, Price Check listing scroll and
+  search/community checks all passed); final local NSIS build
+  `dist-110/Nyxih-1.0.6-setup.exe` (145,509,464 bytes; SHA-256
+  `7b10a957ac67ae3c05990d09a5129c02464a18b1ed2739aa6384e7d1fd406de8`)
+  installed and launched as **1.0.6.0** with no startup error. A live-session
+  probe against the user's existing GGG session confirmed the website-session
+  reader sees the token, the real **4** alive characters and the current league
+  (`Conquerors of Wraeclast`; latest level 40), and that `validatedLoginStatus`
+  reports logged-in with those 4 characters. The user should still do the final
+  visible login/logout test (click **GGG Login** → GGG page → the login window closes and the 4 characters appear; **Log out** then log in again asks for credentials) before this release is
+  login window; **Log out** then login asks again) before this release is
+  tagged/published. Earlier implementation commit: `98283411` (main, pushed).
 
 ## 1.0.5 - 2026-12-18 — Link identity cleanup + full GGG session reset on switch
 

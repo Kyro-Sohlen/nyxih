@@ -109,6 +109,28 @@ function refusalError(status) {
 }
 
 /**
+ * A Cloudflare challenge is not a GGG trade-rate refusal. During a trade-site
+ * outage or bot-check, Cloudflare can answer a valid request with 403/405/429
+ * plus a "Just a moment..." HTML page. Treating that as a 180 s refusal made a
+ * completely fresh price check claim the user was rate-limited and paused all
+ * trade policies. Surface it as a temporary site check instead.
+ */
+function isEdgeChallenge(response) {
+  const headers = response?.headers || {};
+  const read = (name) => {
+    for (const key of Object.keys(headers)) {
+      if (key.toLowerCase() === name) return String(headers[key] || '');
+    }
+    return '';
+  };
+  if (read('cf-mitigated').toLowerCase() === 'challenge') return true;
+  const server = read('server').toLowerCase();
+  const text = String(response?.text || '');
+  return /Just a moment|cf-challenge|Attention Required|Enable JavaScript and cookies to continue/i.test(text)
+    && (/cloudflare/i.test(server) || /challenge/i.test(text));
+}
+
+/**
  * Optional persistence: a 30-minute block survived a restart is still true.
  * @param {{stateFile?: string}} options
  */
@@ -393,6 +415,13 @@ function requestOnce(url, { method = 'GET', body = null, policy = 'data', parall
     lastRates.set(policy, rate);
     limiter.adopt(policy, rate);
 
+    if (isEdgeChallenge(response)) {
+      throw new HttpError('GGG is checking the trade request (Cloudflare). Wait a moment and try again.', {
+        status: response.status,
+        code: 'http'
+      });
+    }
+
     if (response.status === 429) {
       const retryAfter = Number(response.headers['retry-after']) || 10;
       limiter.block(policy, retryAfter * 1000);
@@ -486,5 +515,6 @@ module.exports = {
   MAX_SLEEP_MS,
   REFUSAL_BLOCK_MS,
   REFUSAL_STATUSES,
-  refusalError
+  refusalError,
+  isEdgeChallenge
 };

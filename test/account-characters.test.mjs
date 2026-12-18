@@ -12,6 +12,7 @@ const {
   fetchPoe2Characters,
   mapPoe1Characters,
   mapPoe2Characters,
+  mapSiteCacheCharacters,
   selectCurrentLeagueCharacters
 } = require('../src/main/trade/account-characters.js');
 
@@ -222,4 +223,22 @@ test('current-league selection keeps only the newest character league and falls 
     selectCurrentLeagueCharacters(noLeague).map((entry) => entry.name),
     ['NoLeagueOne', 'NoLeagueTwo']
   );
+});
+
+test('website character cache mapping keeps alive current-realm rows and marks the latest character', () => {
+  const rows = mapSiteCacheCharacters({
+    game: 'poe2',
+    account: 'Tester#1234',
+    latestId: 'c2',
+    characters: [
+      { id: 'c1', name: 'AliveOne', realm: 'poe2', class: 'Warden', league: 'Covens', level: 40, expired: false },
+      { id: 'c2', name: 'AliveTwo', realm: 'poe2', class: 'Witch', league: 'Covens', level: 45, expired: false },
+      { id: 'c3', name: 'Gone', realm: 'poe2', class: 'Witch', league: 'Covens', level: 50, expired: true },
+      { id: 'c4', name: 'Console', realm: 'sony', class: 'Witch', league: 'Covens', level: 51, expired: false }
+    ]
+  });
+  assert.deepEqual(rows.map((entry) => [entry.name, entry.game, entry.latest, entry.league]), [
+    ['AliveOne', 'poe2', false, 'Covens'],
+    ['AliveTwo', 'poe2', true, 'Covens']
+  ]);
 });

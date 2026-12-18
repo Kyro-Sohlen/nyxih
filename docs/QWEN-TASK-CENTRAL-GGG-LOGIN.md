@@ -1,6 +1,7 @@
 # Qwen task brief — central GGG login + character picker (next fix, 1.0.6)
 
-> **Status 2026-12-18: superseded by the shipped 1.0.6 design.** The implementation
+> **Status 2026-12-18: superseded by the shipped 1.0.6 design; Qwen is retired.**
+> Do not assign this file to Qwen or route new work through Qwen. The implementation
 > landed directly rather than via the rail design below: the Companion top bar has
 > one GGG button that opens the new **GGG account** view (Refresh characters, Log
 > out, Auto/manual character dropdown, Locate Client.txt), Trade Search/Services

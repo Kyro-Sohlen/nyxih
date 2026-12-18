@@ -84,8 +84,17 @@ Updates** also lets you check and install manually at any time.
   controls of their own. Character pickers come only from the live GGG account list,
   limited to alive characters in the running game's current league — the 7-vs-4
   problem was old Client.txt history masquerading as the account list, and that
-  fallback is gone from the pickers. Client.txt discovery for non-Steam installs now
-  also checks Epic manifests, App Paths and every fixed drive.
+  fallback is gone from the pickers. Login completion is read from the GGG
+  website's own signed-in session/character cache, so it works even while GGG's
+  internal API is behind a Cloudflare challenge. Client.txt discovery for
+  non-Steam installs checks Epic manifests, App Paths, every fixed drive and a
+  bounded background search for custom folders.
+- **1.0.6 polish:** Services identity no longer shows the backend host or asks for
+  Contact IGN, and its **Login with GGG account** button brings the Companion
+  account view to the front. Trade Search's auth label is no longer cut and its
+  search field is capped. Price Check keeps the listings scroll position when a
+  listing detail opens, and Cloudflare challenge pages during a GGG outage are no
+  longer misreported as a rate limit.
 
 ## Status: 1.0.5
 

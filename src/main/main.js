@@ -16,6 +16,7 @@ const { loadItems } = require('./trade/items-data');
 const { initUpdater, autoUpdateOnStartup } = require('./updater');
 const { startGameWatch } = require('./game-watch');
 const { inferGameFromLogs } = require('./game/identity');
+const { discoverClientLogPaths } = require('./game/log-discovery');
 const { nextProfileTracking, manualProfileForSession } = require('./game/profile-policy');
 const { createTray, updateTray, destroyTray } = require('./tray');
 const overlay = require('./overlay');
@@ -97,7 +98,8 @@ const { toggleSearchWindow } = require('./search-window-bounds');
 const { registerIpc } = require('./ipc');
 const searchService = require('./trade/search-service');
 const { warmPriceData, getLeagues, resolveLeague } = require('./trade/client');
-const { fetchAccountCharacters, selectCurrentLeagueCharacters } = require('./trade/account-characters');
+const { mapSiteCacheCharacters, selectCurrentLeagueCharacters } = require('./trade/account-characters');
+const gggSession = require('./trade/ggg-session');
 const { parseItem } = require('./trade/item-parser');
 const { getMarketData } = require('./market');
 const fs = require('node:fs');
@@ -189,6 +191,7 @@ let searchWindowRestore = null;
 let tradeLoginWindow = null;
 let tradeLoginPoll = null;
 let tradeLoginGame = 'poe1';
+let suppressTradeLoginCloseCheck = false;
 let livePopupWindow = null;
 let livePopupWatch = null;
 let livePopupRecent = [];
@@ -491,6 +494,7 @@ function ensureGameLogPath(game, gamePath) {
     } catch {
       /* best effort */
     }
+    void discoverClientLogInBackground('game-start');
     return false;
   }
   const current = settingsStore.get();
@@ -559,6 +563,72 @@ async function chooseClientLogPath() {
   }
   const status = await servicesBridgeCall('getStatus');
   return { ok: true, path: chosen, status };
+}
+
+let clientLogDiscoveryPromise = null;
+
+/**
+ * Bounded, asynchronous disk search used only when the known locations and the
+ * running process have not yielded a Client.txt. This covers custom/non-Steam
+ * installs that no registry/App Paths/Steam/Epic entry points to. It runs at
+ * startup (and after a game launch misses) without blocking the UI.
+ */
+function discoverClientLogInBackground(reason = 'startup') {
+  if (SMOKE) return Promise.resolve(null);
+  if (clientLogDiscoveryPromise) return clientLogDiscoveryPromise;
+  clientLogDiscoveryPromise = (async () => {
+    try {
+      const before = settingsStore.get();
+      const current = String(before.clientLogPath || '');
+      const currentExists = Boolean(current && fs.existsSync(current));
+      const currentGame = settingsStore.gameOfPath(current);
+      if (currentExists && currentGame === before.gameProfile) return null;
+      const home = process.env.USERPROFILE || '';
+      const extraRoots = [
+        home,
+        home && path.join(home, 'Desktop'),
+        home && path.join(home, 'Downloads'),
+        home && path.join(home, 'Documents'),
+        home && path.join(home, 'Games'),
+        process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Programs'),
+        process.env.LOCALAPPDATA
+      ].filter(Boolean);
+      const found = await discoverClientLogPaths({
+        games: ['poe1', 'poe2'],
+        extraRoots,
+        maxDepth: 5,
+        maxDirsPerRoot: 4500,
+        timeBudgetMs: 4500
+      });
+      if (!found.length) return null;
+      const profileGame = before.gameProfile === 'poe1' ? 'poe1' : 'poe2';
+      const preferred =
+        found.find((entry) => entry.game === profileGame) ||
+        found[0];
+      if (!preferred || !preferred.path) return null;
+      const after = settingsStore.get();
+      const stillCurrent = String(after.clientLogPath || '');
+      const stillExists = Boolean(stillCurrent && fs.existsSync(stillCurrent));
+      // Never overwrite a path the user chose/located while discovery was
+      // running, or a different valid game path unless the profile demands it.
+      if (stillCurrent !== current) return null;
+      if (stillExists && settingsStore.gameOfPath(stillCurrent) === after.gameProfile) return null;
+      if (stillExists && settingsStore.gameOfPath(stillCurrent) === profileGame) return null;
+      settingsStore.update({ clientLogPath: preferred.path });
+      clientLogIdentityReader = null;
+      campaignService?.restartIfNeeded();
+      servicesLogBridge?.restartIfNeeded();
+      try { resolveClientLogIdentity({ force: true }); } catch { /* best effort */ }
+      broadcast();
+      writeHotkeyDebug({ event: 'client-log-discovered', reason, game: preferred.game });
+      return preferred.path;
+    } catch {
+      return null;
+    } finally {
+      clientLogDiscoveryPromise = null;
+    }
+  })();
+  return clientLogDiscoveryPromise;
 }
 
 /**
@@ -1305,6 +1375,12 @@ function showCompanion() {
 function openGggAccountView() {
   showCompanion();
   if (companionWindow && !companionWindow.isDestroyed()) {
+    // Opened from Trade Search/Services on an explicit click: bring the
+    // Companion (and its account view) above those windows instead of leaving
+    // it behind them.
+    companionWindow.show();
+    companionWindow.focus();
+    companionWindow.moveTop();
     sendWhenReady(companionWindow, 'nyxih:companion:view', { view: 'account' });
   }
 }
@@ -2214,6 +2290,12 @@ async function logoutTradeAccount(game = '') {
             'https://pathofexile2.com',
             'https://www.pathofexile2.com'
           ];
+  // Close the login window and any hidden GGG reader before clearing storage,
+  // otherwise a still-running page could write its in-memory session back.
+  // Suppress the close handler's "user finished login" probe for this reset.
+  suppressTradeLoginCloseCheck = Boolean(tradeLoginWindow && !tradeLoginWindow.isDestroyed());
+  closeTradeLogin();
+  gggSession.closeGggSessionWindows();
   try {
     const cookies = await session.defaultSession.cookies.get({});
     for (const cookie of cookies) {
@@ -2249,9 +2331,6 @@ async function logoutTradeAccount(game = '') {
   } catch {
     /* roster cleanup is best effort */
   }
-  // A fresh login must not reuse an already-open login window from a previous
-  // account; close it so openTradeLogin loads the login page again.
-  closeTradeLogin();
   liveSearch.stopAll();
   return { loggedIn: false, account: '', game: target };
 }
@@ -2275,6 +2354,57 @@ function restoreAfterTradeLogin() {
   }
   syncLensVisibility();
   applyMiniSurfaces();
+}
+
+/**
+ * Read the GGG website's signed-in session/cache (via ggg-session.js) for one
+ * or both games. This is the account source for login polling, Services,
+ * Account view refresh and Trade Search auth; it does not use Client.txt.
+ */
+async function fetchGggAccountCharacters({ games = ['poe1', 'poe2'], refresh = false } = {}) {
+  const unique = [...new Set((Array.isArray(games) ? games : [games]).map((game) => (game === 'poe1' ? 'poe1' : 'poe2')))];
+  const results = [];
+  for (const game of unique) {
+    let preferred = null;
+    if (tradeLoginWindow && !tradeLoginWindow.isDestroyed() && tradeLoginGame === game) {
+      preferred = tradeLoginWindow;
+    }
+    const site = await gggSession.readGggSiteSession(game, { window: preferred, refresh });
+    const loggedIn = Boolean(site.hasSessionToken);
+    const characters = loggedIn
+      ? mapSiteCacheCharacters({
+          characters: site.characters,
+          latestId: site.latestId,
+          game,
+          account: site.profileName
+        })
+      : [];
+    results.push({
+      game,
+      loggedIn,
+      loginRequired: !loggedIn && !site.error,
+      characters,
+      account: site.profileName || '',
+      error: site.error || null
+    });
+  }
+  const login = {};
+  for (const result of results) {
+    login[result.game] = {
+      loggedIn: Boolean(result.loggedIn),
+      loginRequired: Boolean(result.loginRequired),
+      error: result.error || null
+    };
+  }
+  return {
+    ok: true,
+    games: unique,
+    characters: results.flatMap((result) => result.characters || []),
+    login,
+    account: results.map((result) => result.account).find(Boolean) || '',
+    errors: results.filter((result) => result.error).map((result) => ({ game: result.game, error: result.error })),
+    source: 'ggg-site-session'
+  };
 }
 
 async function tradeLoginSucceeded(game = tradeLoginGame) {
@@ -2330,6 +2460,8 @@ function openTradeLogin(game = 'poe1') {
       nodeIntegration: false
     }
   });
+  const loginWindow = tradeLoginWindow;
+  suppressTradeLoginCloseCheck = false;
   tradeLoginWindow.setAlwaysOnTop(true, 'screen-saver');
   const loginHostAllowed = (url) => {
     try {
@@ -2368,13 +2500,19 @@ function openTradeLogin(game = 'poe1') {
     tradeLoginWindow.show();
     tradeLoginWindow.focus();
   });
-  tradeLoginWindow.on('closed', () => {
-    const closedGame = tradeLoginGame;
+  loginWindow.on('closed', () => {
+    // A replacement login window may already exist; the old window must not
+    // wipe its state or its poll timer when its close event arrives late.
+    if (tradeLoginWindow && tradeLoginWindow !== loginWindow) return;
+    const closedGame = target;
+    const skipValidation = suppressTradeLoginCloseCheck;
+    suppressTradeLoginCloseCheck = false;
     if (tradeLoginPoll) clearInterval(tradeLoginPoll);
     tradeLoginPoll = null;
-    tradeLoginWindow = null;
+    if (tradeLoginWindow === loginWindow) tradeLoginWindow = null;
     tradeLoginGame = 'poe1';
     restoreAfterTradeLogin();
+    if (skipValidation) return;
     // If the user closed the window right after finishing login, make sure the
     // Trade Search header still learns about it.
     void tradeLoginSucceeded(closedGame).then((ok) => {
@@ -2993,7 +3131,7 @@ async function selectServicesCharacter(payload = {}) {
  * API). Characters are saved into the roster; when the user has not chosen or
  * linked a character yet, the newest GGG character becomes the active pick.
  */
-async function loadServicesCharacters() {
+async function loadServicesCharacters(options = {}) {
   if (SMOKE) {
     // SMOKE uses a deterministic in-process GGG list (no network, no real
     // settings scan) so the GGG-only identity/post pickers are exercised.
@@ -3030,7 +3168,10 @@ async function loadServicesCharacters() {
   liveSearch.clearValidatedCache();
   let result;
   try {
-    result = await fetchAccountCharacters({ games: ['poe1', 'poe2'] });
+    result = await fetchGggAccountCharacters({
+      games: ['poe1', 'poe2'],
+      refresh: Boolean(options && options.refresh)
+    });
   } catch (error) {
     return {
       ok: false,
@@ -4333,6 +4474,7 @@ async function start() {
   // and installs exactly as before.
   void autoUpdateOnStartup();
   warmFocus();
+  void discoverClientLogInBackground('startup');
 
   // Parse the 2 MB stat index and item catalog once, off the hotkey path. The
   // first Alt+D used to pay this cost while the player was waiting.
@@ -4767,7 +4909,7 @@ async function start() {
       return servicesBridgeCall('updateProfile', input);
     },
     servicesSelectCharacter: (payload) => selectServicesCharacter(payload || {}),
-    servicesCharacters: () => loadServicesCharacters(),
+    servicesCharacters: (payload) => loadServicesCharacters(payload || {}),
     chooseClientLogPath: () => chooseClientLogPath(),
     servicesUnlink: (payload) => servicesBridgeCall('unlink', payload || {}),
     servicesSetPresence: (payload) => servicesBridgeCall('setPresence', payload || {}),
@@ -6754,8 +6896,25 @@ let priceTrapOk = false;
     );
     priceListings = hasListing;
     if (hasListing) {
-      await click(priceWin, '[data-listing-toggle]');
+      const listingScroll = await priceWin.webContents.executeJavaScript(`(() => {
+        const list = document.querySelector('.listings-card .listing-list');
+        const buttons = [...document.querySelectorAll('[data-listing-toggle]')];
+        if (!list || !buttons.length) return { skipped: true };
+        const scrollable = list.scrollHeight > list.clientHeight + 2;
+        if (scrollable) list.scrollTop = Math.min(120, list.scrollHeight - list.clientHeight);
+        const before = list.scrollTop;
+        buttons[Math.min(2, buttons.length - 1)].click();
+        return { skipped: false, scrollable, before, after: list.scrollTop, rows: buttons.length };
+      })()`);
       await wait(300);
+      if (!listingScroll.skipped) {
+        const afterWait = await priceWin.webContents.executeJavaScript(
+          "(() => { const l = document.querySelector('.listings-card .listing-list'); return l ? l.scrollTop : -1; })()"
+        );
+        if (listingScroll.scrollable && afterWait < listingScroll.before - 1) {
+          throw new Error(`Price Check listing list jumped after opening a detail (${listingScroll.before} -> ${afterWait})`);
+        }
+      }
       await capture(priceWin, 'price-expanded');
     }
 
@@ -8264,6 +8423,33 @@ let priceTrapOk = false;
         /No identity linked/i.test(unlinkedOpen.identity)
     );
     if (!servicesUnlinkedOk) console.log('SMOKE_SERVICES_UNLINKED ' + JSON.stringify(unlinkedOpen, null, 2));
+    // The Services "Login with GGG account" path must bring up the Companion
+    // account view (not merely close a modal behind the Services window).
+    const servicesGggOpen = await svcEval(
+      servicesWindow,
+      "window.nyxih.openGggAccount().then(() => true).catch(() => false)"
+    );
+    let companionGggState = null;
+    if (companionWindow && !companionWindow.isDestroyed()) {
+      companionGggState = await companionWindow.webContents.executeJavaScript(`(async () => {
+        const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+        let account = false;
+        for (let i = 0; i < 40; i += 1) {
+          account = !!document.querySelector('.account-view') && !document.getElementById('view-account')?.hidden;
+          if (account) break;
+          await wait(100);
+        }
+        return { account, view: !!document.querySelector('.account-view') };
+      })()`);
+    }
+    const companionGggVisible = Boolean(companionWindow && !companionWindow.isDestroyed() && companionWindow.isVisible());
+    if (!servicesGggOpen || !companionGggVisible || !companionGggState?.account || !companionGggState?.view) {
+      throw new Error('Services Login with GGG account did not bring up the Companion account view');
+    }
+    await companionWindow.webContents.executeJavaScript(
+      "document.querySelector('.rail-btn[data-view=\"mini\"]')?.click(); true"
+    );
+    await wait(200);
     const servicesLinks = await svcEval(
       servicesWindow,
       `(() => {
@@ -9621,6 +9807,18 @@ let priceTrapOk = false;
       console.log('SMOKE_OFFLINE ' + JSON.stringify({ cardsBeforeOffline, offlineState, onlineState }, null, 2));
     }
 
+    // Smoke may link a fake identity and mutate settings.services; put the
+    // user's real saved services state back before the isolation check so the
+    // harness never leaves their identity/roster changed.
+    try {
+      const baselineServices = svcSettingsBefore ? JSON.parse(svcSettingsBefore) : null;
+      if (baselineServices && typeof baselineServices === 'object') {
+        settingsStore.update({ services: baselineServices });
+      }
+    } catch {
+      /* best effort; the failure path also restores the profile */
+    }
+
     // Isolation: the real token/profile were never touched; SMOKE ran on the memory token + fake transport.
     const svcTokenFileAfter = svcFileState(servicesTokenPath);
     const svcSettingsAfter = JSON.stringify(settingsStore.get().services || null);
@@ -10264,6 +10462,10 @@ let priceTrapOk = false;
     quitNyxih('smoke-failure', 1);
   }
 }
+
+// Real builds read the GGG website's own signed-in session/cache instead of
+// cookie-gated direct API probes. Smoke uses its deterministic fixture.
+if (!SMOKE) liveSearch.setAccountFetcher(fetchGggAccountCharacters);
 
 if (!app.requestSingleInstanceLock()) {
   app.quit();
