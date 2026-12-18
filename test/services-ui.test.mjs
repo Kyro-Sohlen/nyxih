@@ -509,11 +509,12 @@ test('Services window and incoming popup are live-wired with no sample data or p
   assert.match(js, /optional · shown to buyers/);
   // Region is not collected, sent or displayed anywhere in the Services window.
   assert.doesNotMatch(js, /region|REGIONS|identity-region|post-region|Europe|North America/i);
-  assert.match(js, /auto from Client\.txt · required/);
-  assert.match(js, /auto from Client\.txt/);
-  assert.match(js, /Read from Client\.txt/);
-  assert.match(js, /data-action="identity-refresh"/);
-  assert.match(js, /Refresh from Client\.txt/);
+  assert.match(js, /Log in with GGG to load your characters/);
+  assert.match(js, /data-action="open-ggg-account"/);
+  assert.match(js, /data-action="refresh-ggg"/);
+  assert.match(js, /data-identity-character-select="1"/);
+  assert.match(js, /from your GGG account/);
+  assert.match(js, /Character and Level come only from your live GGG account|alive characters in the game and league/);
   assert.match(js, /data-identity-readonly="1"/);
   assert.match(js, /readonly aria-readonly="true"/);
   assert.match(js, /not available from Client\.txt yet/);
@@ -955,8 +956,10 @@ test('Unlinked users can browse; posting, requesting, presence and reporting ope
   const html = svc.renderIdentityModal();
   assert.match(html, /Link a Services identity/);
   assert.match(html, /identity-displayName/);
-  assert.match(html, /identity-poeCharacter/);
-  assert.match(html, /identity-level/);
+  assert.match(html, /Log in with GGG to load your characters/);
+  assert.match(html, /data-action="open-ggg-account"/);
+  assert.doesNotMatch(html, /id="identity-poeCharacter"/);
+  assert.doesNotMatch(html, /data-identity-manual="1"/);
   // Services collects IGN only; Discord handles are no longer surfaced or collected.
   assert.doesNotMatch(html, /identity-contactDiscord|Contact Discord|Discord handle/i);
   assert.match(html, /identity-contactIgn/);
@@ -1504,18 +1507,25 @@ test('Identity modal links, updates, unlinks and deletes Services data through I
   svc.state.meta = metaFixture();
   svc.state.metaLoaded = true;
   await svc.loadStatus({ silent: true });
+  // GGG account is logged in with one live character for the identity flow.
+  svc.state.gggLogin = { poe1: { loggedIn: false }, poe2: { loggedIn: true } };
+  svc.state.characters = {
+    game: 'poe2',
+    auto: { character: 'MeChar', className: 'Stormweaver', level: 92 },
+    active: 'MeChar',
+    roster: [{ name: 'MeChar', level: 92, className: 'Stormweaver', source: 'ggg', game: 'poe2', latest: true }],
+    resolved: { character: 'MeChar', className: 'Stormweaver', level: 92 }
+  };
 
-  // Link modal: optional Display name; Character/Level are read-only auto values.
+  // Link modal: Display name/Contact IGN optional; Character/Level come from GGG.
   svc.openIdentityModal();
   let html = svc.renderIdentityModal();
   assert.match(html, /Link a Services identity/);
   assert.match(html, /id="identity-displayName"[^>]*placeholder="Optional — defaults to your character name"/);
   assert.match(html, /optional · defaults to character/);
-  assert.match(html, /id="identity-poeCharacter"[^>]*readonly aria-readonly="true"/);
-  assert.match(html, /data-identity-auto="character"/);
+  assert.match(html, /id="identity-poeCharacter"[^>]*data-identity-character-select="1"/);
+  assert.match(html, /<option value="MeChar" selected>MeChar · L92 · Stormweaver · PoE2 · GGG<\/option>/);
   assert.match(html, /data-identity-readonly="1"/);
-  assert.match(html, /auto from Client\.txt · required/);
-  assert.match(html, /id="identity-poeCharacter"[^>]*value="MeChar"/);
   assert.match(html, /id="identity-level"[^>]*readonly aria-readonly="true"/);
   assert.match(html, /data-identity-auto="level"/);
   assert.match(html, /id="identity-level"[^>]*value="92"/);
@@ -1525,23 +1535,11 @@ test('Identity modal links, updates, unlinks and deletes Services data through I
   assert.match(html, /optional · shown to buyers/);
   assert.doesNotMatch(html, /identity-region|used for party play|>Region<|Europe|\bEU\b/);
   assert.equal('region' in svc.state.identity.fields, false);
-  assert.match(html, /Character &amp; level come from Client\.txt/);
-  assert.match(html, /Client\.txt connected/);
-  assert.match(html, /data-action="identity-refresh"/);
-  assert.match(html, /Refresh from Client\.txt/);
   assert.match(html, /Your characters:/);
-  assert.match(html, /entering a new area alone does not record them/);
-  assert.match(html, /display name is optional/);
+  assert.match(html, /alive characters in the game and league you are playing now/);
   assert.match(html, /No PoE passwords or session cookies are sent/);
   assert.doesNotMatch(html, /required · 2–32 chars/);
   assert.doesNotMatch(html, /data-action="identity-submit"[^>]*disabled/);
-
-  // Auto fields never take manual input.
-  svc.handleInput({ target: { dataset: { identityField: 'poeCharacter' }, value: 'Hacked', type: 'text' } });
-  svc.handleInput({ target: { dataset: { identityField: 'level' }, value: '1', type: 'text' } });
-  svc.handleChange({ target: { dataset: { identityField: 'level' }, value: '1', tagName: 'INPUT' } });
-  assert.equal(svc.state.identity.fields.poeCharacter, 'MeChar');
-  assert.equal(svc.state.identity.fields.level, '92');
 
   // Link: client validation catches a too-short display name before IPC.
   svc.state.identity.fields.displayName = 'x';
@@ -1557,11 +1555,12 @@ test('Identity modal links, updates, unlinks and deletes Services data through I
   svc.state.identity.fields.region = 'EU';
   await svc.submitIdentity();
   const linkPayload = calls.find(([name]) => name === 'link')[1];
-  assert.deepEqual(Object.keys(linkPayload).sort(), ['contactDiscord', 'contactIgn', 'displayName', 'level', 'poeCharacter', 'showLevel']);
+  assert.deepEqual(Object.keys(linkPayload).sort(), ['className', 'contactDiscord', 'contactIgn', 'displayName', 'level', 'manual', 'poeCharacter', 'showLevel']);
   assert.equal('region' in linkPayload, false);
   assert.equal(linkPayload.displayName, '');
   assert.equal(linkPayload.poeCharacter, 'MeChar');
   assert.equal(linkPayload.level, 92);
+  assert.equal(linkPayload.manual, true);
   assert.equal('poeAccount' in linkPayload, false, 'PoE account name is added by main from the local trade session');
   assert.equal('token' in linkPayload, false);
   assert.equal(svc.state.linked, true);
@@ -1582,7 +1581,7 @@ test('Identity modal links, updates, unlinks and deletes Services data through I
   assert.match(html, /Unlink this PC/);
   assert.match(html, /Delete Services data/);
   assert.match(html, /id="identity-displayName"[^>]*value="MeChar"/);
-  assert.match(html, /id="identity-poeCharacter"[^>]*value="MeChar"/);
+  assert.match(html, /<option value="MeChar" selected>MeChar · L92 · Stormweaver · PoE2 · GGG<\/option>/);
   assert.match(html, /id="identity-level"[^>]*value="92"/);
   assert.match(html, /<b>Account<\/b> MeAcc/);
   assert.doesNotMatch(html, /identity-region|used for party play|>Region<|\bEU\b/);
@@ -1597,6 +1596,8 @@ test('Identity modal links, updates, unlinks and deletes Services data through I
   assert.deepEqual(plain(calls.at(-1)), ['update', {
     displayName: 'MeRenamed',
     poeCharacter: 'MeChar',
+    manual: true,
+    className: 'Stormweaver',
     contactDiscord: '',
     contactIgn: 'MeChar',
     showLevel: false,
@@ -1676,310 +1677,102 @@ test('Identity modal links, updates, unlinks and deletes Services data through I
   assert.match(svc.renderIdentityModal(), /displayName has invalid characters/);
 });
 
-test('Identity modal requires Character and Level from Client.txt, auto-refreshes and never links while missing', async () => {
+test('Identity modal requires GGG login, never links while logged out, and links the GGG character', async () => {
   const calls = [];
-  const missingStatus = () => unlinkedStatus({
-    profile: { game: 'poe2', league: 'Conquerors of Wraeclast', character: null, className: null, level: null },
-    log: { watching: false, path: null, error: null, afk: false }
-  });
-  const readableStatus = () => unlinkedStatus({ profile: autoProfile(), log: autoLog() });
-  let currentStatus = missingStatus();
-  let profileReadable = false;
+  let gggLoggedIn = false;
   let isLinked = false;
-  const linkedWithAuto = (character, level) => linkedStatus({
-    profile: autoProfile({ character, level }),
-    presence: {
-      mode: 'available',
-      inGame: true,
-      afk: false,
-      accepting: true,
-      character,
-      className: character ? 'Stormweaver' : null,
-      level,
+  const roster = [
+    { name: 'Kyro_SP', level: 40, className: 'Assassin', source: 'ggg', game: 'poe2', league: 'Conquerors of Wraeclast', latest: true }
+  ];
+  const makeStatus = () => (isLinked ? linkedStatus() : unlinkedStatus());
+  const charactersRes = () => ({
+    ok: true,
+    characters: {
       game: 'poe2',
-      league: 'Conquerors of Wraeclast',
-      fresh: true
-    }
+      auto: gggLoggedIn ? { character: 'Kyro_SP', className: 'Assassin', level: 40 } : null,
+      active: '',
+      roster: gggLoggedIn ? roster : [],
+      resolved: gggLoggedIn ? { character: 'Kyro_SP', className: 'Assassin', level: 40 } : {}
+    },
+    login: {
+      poe1: { loggedIn: false, loginRequired: true },
+      poe2: { loggedIn: gggLoggedIn, loginRequired: !gggLoggedIn }
+    },
+    account: '',
+    errors: [],
+    status: makeStatus()
   });
   const svc = loadServicesWindow({
-    servicesStatus: async () => (isLinked ? linkedStatus() : currentStatus),
-    servicesRefreshProfile: async () => {
-      calls.push(['refreshProfile']);
-      currentStatus = profileReadable ? readableStatus() : missingStatus();
-      return { ok: true, status: currentStatus };
-    },
-    servicesBoard: async () => ({ ok: true, listings: [], total: 0, fetchedAt: Date.now() }),
-    servicesRequests: async () => (isLinked ? { ok: true, requests: [] } : { ok: false, error: { code: 'not_linked', message: 'Link first.' } }),
-    servicesMyListings: async () => (isLinked ? { ok: true, listings: [] } : { ok: false, error: { code: 'not_linked', message: 'Link first.' } }),
+    servicesStatus: async () => makeStatus(),
+    servicesCharacters: async () => charactersRes(),
+    servicesRefreshProfile: async () => ({ ok: true, status: makeStatus() }),
     servicesLink: async (payload) => {
       calls.push(['link', payload]);
       isLinked = true;
-      return { ok: true, status: linkedStatus() };
-    },
-    servicesUpdateProfile: async (payload) => {
-      calls.push(['update', payload]);
-      return { ok: true, status: linkedWithAuto('NewChar', 94) };
-    },
-    servicesUnlink: async (payload) => {
-      calls.push(['unlink', payload]);
-      isLinked = false;
-      return { ok: true, status: unlinkedStatus() };
-    }
-  });
-  svc.state.meta = metaFixture();
-  svc.state.metaLoaded = true;
-  await svc.loadStatus({ silent: true });
-
-  // Missing character + level: inline message; Character/Level become editable
-  // for a manual first link, and Link identity still force-reads Client.txt once
-  // when they are left empty.
-  svc.openIdentityModal();
-  let html = svc.renderIdentityModal();
-  assert.match(html, /Character and level are not available from Client\.txt yet/);
-  assert.match(html, /Type them below once \(Nyxih will save them\), or log in, level up once and choose Refresh from Client\.txt/);
-  assert.match(html, /Client\.txt is not watched right now/);
-  assert.match(html, /data-identity-missing="character level"/);
-  assert.doesNotMatch(html, /data-action="identity-submit"[^>]*disabled/);
-  assert.match(html, /title="Reads Client\.txt first; if no level-up is found you can type Character and Level below"/);
-  assert.match(html, /data-action="identity-refresh"/);
-  assert.match(html, /data-action="choose-client-log"/);
-  assert.match(html, /id="identity-poeCharacter"[^>]*data-identity-field="poeCharacter"[^>]*data-identity-manual="1"/);
-  assert.match(html, /id="identity-level"[^>]*data-identity-field="level"[^>]*data-identity-manual="1"/);
-  assert.doesNotMatch(html, /id="identity-poeCharacter"[^>]*readonly/);
-  assert.doesNotMatch(html, /id="identity-level"[^>]*readonly/);
-  assert.match(html, /No Client\.txt character yet — enter it manually once/);
-
-  // Empty fields + missing Client.txt: clicking Link reads the log once, then
-  // asks for manual entry instead of linking.
-  const refreshBeforeClick = calls.filter(([name]) => name === 'refreshProfile').length;
-  await svc.submitIdentity();
-  assert.equal(calls.filter(([name]) => name === 'refreshProfile').length, refreshBeforeClick + 1, 'Link identity force-reads Client.txt first');
-  assert.equal(calls.filter(([name]) => name === 'link').length, 0, 'no link without character and level');
-  assert.equal(svc.state.modal.type, 'identity');
-  assert.equal(svc.state.identity.error, 'Enter your character name.');
-  assert.equal(svc.state.identity.fields.poeCharacter, '');
-  assert.equal(svc.state.identity.fields.level, '');
-  assert.equal(svc.state.identity.manual, true);
-
-  // Manual entry is validated before any IPC link; Character/Level stay editable.
-  svc.state.identity.fields.poeCharacter = 'x';
-  svc.state.identity.fields.level = '99';
-  await svc.submitIdentity();
-  assert.equal(calls.filter(([name]) => name === 'link').length, 0);
-  assert.match(svc.state.identity.error, /Character name must be 2–32 characters/);
-  svc.state.identity.fields.poeCharacter = 'TypedByHand';
-  svc.state.identity.fields.level = '0';
-  await svc.submitIdentity();
-  assert.equal(calls.filter(([name]) => name === 'link').length, 0);
-  assert.match(svc.state.identity.error, /Level must be a whole number from 1 to 100/);
-  svc.state.identity.fields.poeCharacter = '';
-  svc.state.identity.fields.level = '';
-
-  // Refresh from Client.txt (servicesRefreshProfile) fills the read-only fields
-  // and removes the missing state; submit becomes available.
-  profileReadable = true;
-  const refreshButton = { dataset: { action: 'identity-refresh' } };
-  await svc.handleClick({ target: { closest: (selector) => (selector === '[data-action]' ? refreshButton : null) } });
-  await tick();
-  assert.ok(calls.some(([name]) => name === 'refreshProfile'));
-  assert.equal(svc.state.identity.fields.poeCharacter, 'MeChar');
-  assert.equal(svc.state.identity.fields.level, '92');
-  assert.equal(svc.state.identity.refreshing, false);
-  html = svc.renderIdentityModal();
-  assert.doesNotMatch(html, /data-identity-missing/);
-  assert.doesNotMatch(html, /data-action="identity-submit"[^>]*disabled/);
-  assert.match(html, /id="identity-poeCharacter"[^>]*value="MeChar"/);
-  assert.match(html, /id="identity-level"[^>]*value="92"/);
-  assert.match(html, /Client\.txt connected/);
-
-  // Character present, level missing → only the level message; submit blocked.
-  svc.applyStatusPayload(unlinkedStatus({ profile: autoProfile({ level: null }), log: autoLog() }));
-  html = svc.renderIdentityModal();
-  assert.match(html, /Level is not available from Client\.txt yet/);
-  assert.match(html, /data-identity-missing="level"/);
-  assert.doesNotMatch(html, /data-action="identity-submit"[^>]*disabled/);
-  assert.equal(svc.state.identity.fields.poeCharacter, 'MeChar');
-  assert.equal(svc.state.identity.fields.level, '');
-
-  // Character missing, level present → only the character message.
-  svc.applyStatusPayload(unlinkedStatus({ profile: autoProfile({ character: null }), log: autoLog() }));
-  html = svc.renderIdentityModal();
-  assert.match(html, /Character is not available from Client\.txt yet/);
-  assert.match(html, /data-identity-missing="character"/);
-  assert.doesNotMatch(html, /data-action="identity-submit"[^>]*disabled/);
-
-  // Client.txt error is surfaced while fields are missing.
-  svc.applyStatusPayload(unlinkedStatus({
-    profile: autoProfile({ character: null, level: null }),
-    log: { watching: false, path: null, error: 'ENOENT: no Client.txt', afk: false }
-  }));
-  html = svc.renderIdentityModal();
-  assert.match(html, /Client\.txt: ENOENT: no Client\.txt/);
-  assert.match(html, /Client\.txt error — ENOENT: no Client\.txt/);
-
-  // Stale modal: server says character_required → the modal re-reads the profile,
-  // shows the missing state + server message, and never links.
-  currentStatus = readableStatus();
-  svc.applyStatusPayload(currentStatus);
-  profileReadable = false;
-  const goodLink = svc.windowRef.nyxih.servicesLink;
-  svc.windowRef.nyxih.servicesLink = async (payload) => {
-    calls.push(['link', payload]);
-    const message = 'No character found in Client.txt. Log in to the game once so Nyxih can read your character, then try again.';
-    return { ok: false, error: { code: 'character_required', field: 'poeCharacter', message }, message };
-  };
-  await svc.submitIdentity();
-  assert.equal(svc.state.linked, false);
-  assert.equal(svc.state.modal.type, 'identity');
-  assert.match(svc.state.identity.error, /No character found in Client\.txt/);
-  assert.equal(svc.state.identity.fields.poeCharacter, '');
-  assert.equal(svc.state.identity.fields.level, '');
-  html = svc.renderIdentityModal();
-  assert.match(html, /data-identity-missing/);
-  assert.doesNotMatch(html, /data-action="identity-submit"[^>]*disabled/);
-  assert.match(html, /No character found in Client\.txt/);
-  svc.windowRef.nyxih.servicesLink = goodLink;
-
-  // Refresh restores the auto fields; link succeeds with the auto values.
-  profileReadable = true;
-  await svc.refreshIdentityFromClient();
-  assert.equal(svc.state.identity.error, '');
-  assert.equal(svc.state.identity.fields.poeCharacter, 'MeChar');
-  assert.equal(svc.state.identity.fields.level, '92');
-  svc.state.identity.fields.displayName = 'MeChar';
-  await svc.submitIdentity();
-  const linkCalls = calls.filter(([name]) => name === 'link');
-  assert.equal(linkCalls.length, 2);
-  assert.equal(linkCalls.at(-1)[1].poeCharacter, 'MeChar');
-  assert.equal(linkCalls.at(-1)[1].level, 92);
-  assert.equal(svc.state.linked, true);
-  assert.equal(svc.state.modal, null);
-
-  // Linked update: status/profile events auto-refresh the read-only fields while
-  // the modal is open, preserving a display name the user is typing.
-  svc.applyStatusPayload(linkedStatus());
-  svc.openIdentityModal();
-  svc.state.identity.fields.displayName = 'TypingName';
-  svc.handleStatusEvent(linkedWithAuto('NewChar', 93));
-  assert.equal(svc.state.identity.fields.poeCharacter, 'NewChar');
-  assert.equal(svc.state.identity.fields.level, '93');
-  assert.equal(svc.state.identity.fields.displayName, 'TypingName');
-  html = svc.renderIdentityModal();
-  assert.match(html, /id="identity-poeCharacter"[^>]*value="NewChar"/);
-  assert.match(html, /id="identity-level"[^>]*value="93"/);
-  assert.match(html, /id="identity-displayName"[^>]*value="TypingName"/);
-
-  // Level disappears → Level missing, Save blocked, Unlink/Delete/Close usable.
-  svc.handleStatusEvent(linkedWithAuto('NewChar', null));
-  assert.equal(svc.state.identity.fields.poeCharacter, 'NewChar');
-  assert.equal(svc.state.identity.fields.level, '');
-  html = svc.renderIdentityModal();
-  assert.match(html, /Level is not available from Client\.txt yet/);
-  assert.match(html, /data-identity-missing="level"/);
-  assert.doesNotMatch(html, /data-action="identity-submit"[^>]*disabled/);
-  assert.doesNotMatch(html, /data-action="identity-unlink"[^>]*disabled/);
-  assert.doesNotMatch(html, /data-action="identity-delete"[^>]*disabled/);
-  assert.doesNotMatch(html, /data-action="identity-confirm-cancel"[^>]*disabled/);
-  assert.doesNotMatch(html, /data-action="close-modal"[^>]*disabled/);
-  const updatesBefore = calls.filter(([name]) => name === 'update').length;
-  // Even after the automatic Client.txt re-read there is still no level, so no
-  // update is sent; Save never falls back to manually typed/stale values.
-  profileReadable = false;
-  await svc.submitIdentity();
-  profileReadable = true;
-  assert.equal(calls.filter(([name]) => name === 'update').length, updatesBefore, 'save is blocked while Level is missing');
-  assert.equal(svc.state.modal.type, 'identity');
-  const unlinkBtn = { dataset: { action: 'identity-unlink' } };
-  await svc.handleClick({ target: { closest: (selector) => (selector === '[data-action]' ? unlinkBtn : null) } });
-  assert.equal(svc.state.identity.confirm, 'unlink');
-  assert.match(svc.renderIdentityModal(), /Confirm unlink/);
-  svc.state.identity.confirm = '';
-
-  // Level returns → Save re-enabled, auto values updated, typed name kept.
-  svc.handleStatusEvent(linkedWithAuto('NewChar', 94));
-  assert.equal(svc.state.identity.fields.level, '94');
-  assert.equal(svc.state.identity.fields.displayName, 'TypingName');
-  html = svc.renderIdentityModal();
-  assert.doesNotMatch(html, /data-identity-missing/);
-  assert.doesNotMatch(html, /data-action="identity-submit"[^>]*disabled/);
-  await svc.submitIdentity();
-  assert.deepEqual(plain(calls.at(-1)), ['update', {
-    displayName: 'TypingName',
-    poeCharacter: 'NewChar',
-    // Legacy field kept for backend compatibility, always cleared: Discord is
-    // no longer collected in Services (IGN is the only public contact).
-    contactDiscord: '',
-    contactIgn: 'MeChar',
-    showLevel: true,
-    level: 94
-  }]);
-  assert.equal(svc.state.notice.text, 'Identity updated.');
-
-  // Update fallback: profile has no character, but the linked identity does.
-  svc.applyStatusPayload(linkedWithAuto(null, 92));
-  svc.openIdentityModal();
-  assert.equal(svc.state.identity.fields.poeCharacter, 'MeChar');
-  assert.equal(svc.state.identity.fields.level, '92');
-  assert.doesNotMatch(svc.renderIdentityModal(), /data-identity-missing/);
-
-  // An unusable Client.txt character on update falls back to the linked identity.
-  svc.applyStatusPayload(linkedStatus({
-    profile: autoProfile({ character: '<bad char>', level: 92 }),
-    presence: { mode: 'available', inGame: true, afk: false, accepting: true, character: '<bad char>', className: 'Stormweaver', level: 92, game: 'poe2', league: 'Conquerors of Wraeclast', fresh: true }
-  }));
-  svc.openIdentityModal();
-  assert.equal(svc.state.identity.fields.poeCharacter, 'MeChar');
-  assert.equal(svc.state.identity.fields.level, '92');
-  assert.doesNotMatch(svc.renderIdentityModal(), /data-identity-missing/);
-
-  // Refresh falls back to servicesStatus() when servicesRefreshProfile is absent.
-  delete svc.windowRef.nyxih.servicesRefreshProfile;
-  svc.windowRef.nyxih.servicesStatus = async () => linkedWithAuto('FallbackChar', 95);
-  await svc.refreshIdentityFromClient();
-  assert.equal(svc.state.identity.fields.poeCharacter, 'FallbackChar');
-  assert.equal(svc.state.identity.fields.level, '95');
-  assert.doesNotMatch(svc.renderIdentityModal(), /data-identity-missing/);
-});
-
-test('Link identity reads the latest Client.txt character in one click when fields are missing', async () => {
-  const calls = [];
-  let profileReadable = false;
-  let isLinked = false;
-  const missing = unlinkedStatus({
-    profile: autoProfile({ character: null, level: null }),
-    log: autoLog()
-  });
-  const readable = unlinkedStatus({ profile: autoProfile(), log: autoLog() });
-  const svc = loadServicesWindow({
-    servicesStatus: async () => (isLinked ? linkedStatus() : profileReadable ? readable : missing),
-    servicesRefreshProfile: async () => {
-      calls.push(['refreshProfile']);
-      profileReadable = true;
-      return { ok: true, status: readable };
+      return { ok: true, status: makeStatus() };
     },
     servicesBoard: async () => ({ ok: true, listings: [], total: 0, fetchedAt: Date.now() }),
     servicesRequests: async () => ({ ok: true, requests: [] }),
+    servicesMyListings: async () => ({ ok: true, listings: [] })
+  });
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  await svc.loadStatus({ silent: true });
+
+  // Logged out of GGG: no character picker/manual fallback; login prompt only.
+  svc.openIdentityModal();
+  await tick();
+  await tick();
+  let html = svc.renderIdentityModal();
+  assert.match(html, /Log in with GGG to load your characters/);
+  assert.match(html, /data-action="open-ggg-account"/);
+  assert.match(html, /id="identity-displayName"/);
+  assert.match(html, /id="identity-contactIgn"/);
+  assert.doesNotMatch(html, /id="identity-poeCharacter"/);
+  assert.doesNotMatch(html, /data-identity-manual="1"/);
+  assert.match(html, /data-action="identity-submit"[^>]*disabled/);
+  await svc.submitIdentity();
+  assert.equal(calls.filter(([name]) => name === 'link').length, 0, 'no link without a GGG character');
+  assert.match(svc.state.identity.error, /Log in with GGG/);
+  assert.equal(svc.state.modal.type, 'identity');
+
+  // After GGG login the modal shows only the live GGG characters and links one.
+  gggLoggedIn = true;
+  svc.openIdentityModal();
+  await tick();
+  await tick();
+  html = svc.renderIdentityModal();
+  assert.match(html, /id="identity-poeCharacter"[^>]*data-identity-character-select="1"/);
+  assert.match(html, /Kyro_SP · L40 · Assassin · PoE2 · GGG/);
+  assert.doesNotMatch(html, /auto from Client\.txt|Client\.txt · required/);
+  await svc.submitIdentity();
+  const link = calls.find(([name]) => name === 'link');
+  assert.ok(link, 'link called with the GGG character');
+  assert.equal(link[1].poeCharacter, 'Kyro_SP');
+  assert.equal(link[1].level, 40);
+  assert.equal(svc.state.linked, true);
+  assert.equal(svc.state.modal, null);
+});
+
+test('Open GGG account action closes the identity modal and opens the Companion account view', async () => {
+  const opened = [];
+  const svc = loadServicesWindow({
+    servicesStatus: async () => unlinkedStatus(),
+    servicesCharacters: async () => ({ ok: true, characters: { game: 'poe2', roster: [] }, login: { poe2: { loggedIn: false, loginRequired: true } }, account: '', errors: [] }),
+    servicesBoard: async () => ({ ok: true, listings: [], total: 0, fetchedAt: Date.now() }),
+    servicesRequests: async () => ({ ok: true, requests: [] }),
     servicesMyListings: async () => ({ ok: true, listings: [] }),
-    servicesLink: async (payload) => {
-      calls.push(['link', payload]);
-      isLinked = true;
-      return { ok: true, status: linkedStatus() };
-    }
+    openGggAccount: async () => { opened.push(true); return true; }
   });
   svc.state.meta = metaFixture();
   svc.state.metaLoaded = true;
   await svc.loadStatus({ silent: true });
   svc.openIdentityModal();
-  assert.match(svc.renderIdentityModal(), /data-identity-missing="character level"/);
-  // One click on Link identity: force-read Client.txt, fill the auto values and
-  // complete the link without needing a separate Refresh click.
-  await svc.submitIdentity();
-  assert.ok(calls.some(([name]) => name === 'refreshProfile'), 'Link identity refreshed Client.txt first');
-  const link = calls.find(([name]) => name === 'link');
-  assert.ok(link, 'Link identity proceeded once the character was read');
-  assert.equal(link[1].poeCharacter, 'MeChar');
-  assert.equal(link[1].level, 92);
-  assert.equal(svc.state.linked, true);
+  await tick();
+  await tick();
+  const button = { dataset: { action: 'open-ggg-account' } };
+  await svc.handleClick({ target: { closest: (selector) => (selector === '[data-action]' ? button : null) } });
+  assert.equal(opened.length, 1);
   assert.equal(svc.state.modal, null);
 });
 
@@ -2105,7 +1898,8 @@ test('Identity modal refreshes GGG status on every open and points login to the 
   await tick();
   assert.equal(characterCalls, 2);
   html = svc.renderIdentityModal();
-  assert.match(html, /Log in with the GGG Login button in the Companion window to load your Path of Exile 2 characters, then Refresh characters\./);
+  assert.match(html, /Log in with GGG to load your characters/);
+  assert.match(html, /Open GGG account/);
 });
 
 test('Post new character dropdown lists GGG characters and switches the active character', async () => {
@@ -2143,12 +1937,12 @@ test('Post new character dropdown lists GGG characters and switches the active c
   assert.match(html, /<option value="" selected>Auto — newest character: GGGChar · L75<\/option>/);
   assert.match(html, /<option value="PortableChar"[^>]*>PortableChar · L50 · Warden · PoE2 · GGG<\/option>/);
   assert.doesNotMatch(html, /OtherRealmChar/);
-  assert.match(html, /characters for PoE 2/);
+  assert.match(html, /alive GGG characters · PoE 2/);
 
   // Switching the post game swaps the character list to that game's characters.
   svc.handleChange({ target: { dataset: { postField: 'game' }, value: 'poe1', id: '', type: '' } });
   html = svc.renderPost();
-  assert.match(html, /<option value="" selected>Auto — newest character<\/option>/);
+  assert.match(html, /<option value="" selected>Auto — newest character: OtherRealmChar · L90<\/option>/);
   assert.match(html, /<option value="OtherRealmChar"[^>]*>OtherRealmChar · L90 · Deadeye · PoE1 · GGG<\/option>/);
   assert.doesNotMatch(html, /PortableChar · L50|GGGChar · L75/);
   svc.handleChange({ target: { dataset: { postField: 'game' }, value: 'poe2', id: '', type: '' } });
@@ -3294,24 +3088,24 @@ test('Companion rail carries Discord and official Ko-fi cup buttons with a divid
   assert.doesNotMatch(index, /id="i-heart"/);
   assert.doesNotMatch(index, /id="btn-tip"|id="btn-discord"|id="btn-kofi"|topbar-divider|topbar-community-btn/);
 
-  // The topbar carries GGG login + close; community links live in the rail.
+  /* Topbar carries the single GGG account button + Close. */
   const actionsMatch = index.match(/<div class="topbar-actions">([\s\S]*?)<\/div>/);
   assert.ok(actionsMatch, 'topbar actions block exists');
   const actions = actionsMatch[1];
   const topbarButtons = [...actions.matchAll(/<button\b([^>]*)>/g)];
-  assert.equal(topbarButtons.length, 2, 'topbar has GGG login and close');
-  const gggButton = topbarButtons.find(([, attrs]) => attrs.includes('id="ggg-login"'));
+  assert.equal(topbarButtons.length, 2, 'topbar has the GGG account button + close');
+  assert.ok(topbarButtons.some(([, attrs]) => attrs.includes('id="ggg-account-btn"')), 'GGG account button is in the topbar');
   const closeButton = topbarButtons.find(([, attrs]) => attrs.includes('id="btn-close-companion"'));
-  assert.ok(gggButton, 'central GGG login button exists');
   assert.ok(closeButton, 'close button exists');
   assert.match(closeButton[1], /class="btn btn-ghost window-close-inline"/);
   assert.equal(actions.includes('data-open-url'), false, 'no community links in the topbar');
   assert.equal(actions.includes('rail-'), false, 'rail buttons are not in the topbar');
 
-  // Rail footer order: Settings -> hairline divider -> Discord -> Ko-fi.
+  /* Rail footer has no login button (GGG account lives in the topbar). */
   const footMatch = index.match(/<div class="rail-foot">([\s\S]*?)<\/div>/);
   assert.ok(footMatch, 'rail footer exists');
   const foot = footMatch[1];
+  assert.equal(foot.includes('rail-ggg-login'), false, 'rail has no login button');
   const buttons = [...foot.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)];
   const community = buttons.filter((match) => match[1].includes('data-open-url='));
   assert.equal(community.length, 2, 'exactly two community buttons in the rail');

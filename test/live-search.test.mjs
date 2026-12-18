@@ -58,7 +58,7 @@ test('PoE2 live uses the new pathofexile2.com trade site session', () => {
   assert.match(live, /cookie\.name === 'POESESSID'/);
   assert.match(main, /pathofexile2\.com\/login/);
   assert.match(main, /host\.endsWith\('\.pathofexile2\.com'\)/);
-  assert.match(main, /liveSearch\.liveLoginStatus/);
+  assert.match(main, /liveSearch\.validatedLoginStatus/);
   // No stale /api/trade2/live route is ever opened.
   assert.doesNotMatch(live, /wss:\/\/[^\s"'`]*trade2\/live/);
 });
@@ -78,16 +78,19 @@ test('Trade Search exposes live controls and runs only for the displayed sealed 
   assert.match(searchHtml, /id="toggle-live"/);
   assert.match(searchHtml, /id="live-bar"/);
   assert.match(searchHtml, /id="live-status"/);
-  assert.match(searchHtml, /id="live-login"/);
+  // Login controls live only in the Companion rail; Trade Search has none.
+  assert.doesNotMatch(searchHtml, /id="live-login"|id="trade-login"|id="trade-logout"/);
   assert.match(searchHtml, /id="live-retry"/);
   assert.match(searchHtml, /id="live-stop"/);
   assert.match(searchHtml, /id="live-sound"/);
   assert.match(searchHtml, /id="live-popup"/);
+  assert.match(searchHtml, /id="trade-auth"/);
   assert.match(search, /window\.nyxih\.onTradeSearchLive/);
   assert.match(search, /window\.nyxih\.tradeSearchLiveStart/);
   assert.match(search, /window\.nyxih\.tradeSearchLiveStop/);
   assert.match(search, /window\.nyxih\.tradeSearchLiveSetSetting/);
-  assert.match(search, /window\.nyxih\.tradeSearchLogin\(\{ game/);
+  assert.match(search, /window\.nyxih\.openGggAccount/);
+  assert.doesNotMatch(search, /window\.nyxih\.tradeSearchLogin\(\{ game/);
   assert.match(search, /playLiveChime/);
   assert.match(search, /state\.liveSettings\?\.sound === false\) return/);
   assert.match(search, /state\.liveHitIds/);

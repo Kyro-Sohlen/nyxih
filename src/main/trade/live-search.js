@@ -26,6 +26,7 @@ const WebSocket = require('ws');
 const { request } = require('./http');
 const { gameConfig } = require('./game');
 const { loginProfile, mapFetchedListings } = require('./search-service');
+const { fetchAccountCharacters, selectCurrentLeagueCharacters } = require('./account-characters');
 const {
   LIVE_POLICY,
   normalizeLiveGame,
@@ -119,6 +120,88 @@ async function liveLoginStatus(game = 'poe2') {
   } catch {
     return { loggedIn: false, account: '' };
   }
+}
+
+/* ==========================================================================
+   Validated login status — real API check, not cookie-presence.
+   This is the single source of truth for "is the user actually logged in to GGG?"
+   Cached for 12 seconds to avoid hammering the endpoint; invalidated by
+   login-ok / logout events (caller clears the cache).
+   ========================================================================== */
+
+let _validatedCache = null;   // { game, result, ts }
+let _validatedTTL = 12_000;   // 12 s for a validated session
+let _validatedMissTTL = 2_000; // short TTL so a fresh login is noticed quickly
+
+function clearValidatedCache() {
+  _validatedCache = null;
+}
+
+async function hasSessionCookie(game) {
+  const el = electron();
+  const ses = el?.session?.defaultSession;
+  if (!ses) return false;
+  try {
+    // PoE 2 signs in through the GGG OAuth page on www.pathofexile.com, which
+    // can leave the session cookie on either host. Check both, but still treat
+    // the cookie only as a cheap gate — the account API call below decides.
+    const urls = game === 'poe2'
+      ? ['https://pathofexile2.com', 'https://www.pathofexile2.com', 'https://www.pathofexile.com', 'https://pathofexile.com']
+      : ['https://www.pathofexile.com', 'https://pathofexile.com'];
+    for (const url of urls) {
+      const cookies = await ses.cookies.get({ url });
+      if (cookies.some((cookie) => cookie.name === 'POESESSID' && cookie.value)) return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+async function validatedLoginStatus(game = 'poe2') {
+  const norm = normalizeLiveGame(game);
+  const loggedOut = { game: norm, loggedIn: false, loginRequired: true, error: null, account: '', league: '', character: '', characters: [] };
+  const now = Date.now();
+  if (_validatedCache && _validatedCache.game === norm) {
+    const ttl = _validatedCache.result.loggedIn ? _validatedTTL : _validatedMissTTL;
+    if (now - _validatedCache.ts < ttl) return _validatedCache.result;
+  }
+
+  // Cheap cookie gate first: with no session cookie there is no point calling
+  // GGG on every poll. A cookie alone is never trusted; the account fetch below
+  // decides whether the session is actually alive.
+  if (!(await hasSessionCookie(norm))) {
+    return loggedOut;
+  }
+
+  let result;
+  try {
+    const fetched = await fetchAccountCharacters({ games: [norm] });
+    const login = fetched.login?.[norm] || {};
+    if (login.loggedIn) {
+      const alive = selectCurrentLeagueCharacters(
+        (fetched.characters || []).filter((entry) => entry.game === norm)
+      );
+      const latest = alive.find((entry) => entry.latest) || alive[0] || null;
+      result = {
+        game: norm,
+        loggedIn: true,
+        loginRequired: false,
+        error: null,
+        account: fetched.account || '',
+        league: latest?.league || '',
+        character: latest?.name || '',
+        characters: alive
+      };
+    } else {
+      result = { ...loggedOut, loginRequired: Boolean(login.loginRequired), error: login.error || null };
+    }
+  } catch (error) {
+    result = { ...loggedOut, loginRequired: false, error: error?.message || 'validation failed' };
+  }
+
+  _validatedCache = { game: norm, result, ts: now };
+  return result;
 }
 
 function publicWatch(watch) {
@@ -556,6 +639,8 @@ function getState() {
 module.exports = {
   newSiteProfile,
   liveLoginStatus,
+  validatedLoginStatus,
+  clearValidatedCache,
   start,
   stop,
   stopAll,

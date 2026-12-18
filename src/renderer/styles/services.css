@@ -651,3 +651,59 @@ button { color: inherit; }
   .services-top-chip { display: none; }
   .services-top-right { gap: 5px; }
 }
+
+.services-ggg-pill {
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.services-ggg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--stroke);
+  border-radius: 6px;
+  background: var(--well-bg);
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+.services-ggg-btn:hover {
+  border-color: var(--brass-line);
+  color: var(--text);
+}
+.services-ggg-pill.is-on {
+  color: var(--good, #6ee7b7);
+  border-color: color-mix(in srgb, var(--good, #34d399) 45%, var(--stroke));
+}
+.svc-login-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--warn-line, var(--stroke-strong));
+  border-radius: 9px;
+  background: var(--well-bg);
+}
+.svc-login-prompt-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text);
+  font-size: 13px;
+}
+.svc-login-prompt-head .icon {
+  color: var(--brass);
+}
+.svc-login-prompt p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.svc-login-prompt .svc-btn {
+  align-self: flex-start;
+}

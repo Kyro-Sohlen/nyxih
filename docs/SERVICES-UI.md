@@ -49,7 +49,7 @@ end of this file as history.
 | Screen | What it shows |
 | --- | --- |
 | Board | Live open listings from the backend (`GET /board`): Available-now sellers by default or all open listings; presence dots; category menu with live counts; search; game/league filter; cards with category-colour accent, seller character/class/level, rating from completed requests, price, structured details, Request / Report / Manage-listing actions. Your own listing is flagged “Your listing” and shows an incoming-request shortcut. Refresh button; error banner with Retry when offline. |
-| Link / identity modal | **Display name** is optional (“optional · defaults to character”; blank links and shows the character name). **GGG account characters are the primary Character source:** the modal loads the logged-in trade-session account's characters (PoE1 via `character-window/get-characters`; PoE2 via pathofexile2.com's `my-account/characters` API) and shows a **Character dropdown** with name · class · level · realm; Level follows the selection. **1.0.3:** the dropdown and login row are scoped to the **running game** (PoE 2 running → only PoE 2 characters; PoE 1 running → only PoE 1), so old/other-realm entries cannot leak in. A missing/expired session for that game shows its **Log in** button; the login always clears that game's old GGG session first so it starts a fresh login for the intended account. When logged in, **Switch GGG account** clears that realm's session and reopens login, removing its old characters immediately; the other realm and manual entries are preserved. Every recognised character is saved in the local roster; the **Post new → Character shown to buyers** dropdown lists only characters for the post's selected game and switches what Nyxih uses (Auto = newest character for that game). Without a GGG login, the **latest level-up line in Client.txt** is read as a fallback (scanned beyond the short campaign tail; entering a new area alone writes no character/level), and a first-time manual Character + Level entry is saved to the roster. **Refresh from Client.txt** and **Locate Client.txt…** remain for that fallback, and **Link identity** / Save force-read the log when nothing is selected. It still never links/updates with missing, invalid or stale values. **Contact IGN** and Show level are editable; region is not collected, sent or shown anywhere. The linked modal adds **Unlink this PC** and **Delete Services data** behind explicit confirmations. |
+| Link / identity modal | **Display name** is optional (“optional · defaults to character”; blank links and shows the character name). **GGG account characters are the primary Character source:** the modal loads only the logged-in GGG account's alive characters for the running game's current league (PoE 1 via `character-window/get-characters`; PoE 2 via pathofexile2.com's `my-account/characters` API) and shows a **Character dropdown** with name · class · level · realm; Level follows the selection. When the GGG session is missing or has no alive character for that game, the modal shows the **Open GGG account** login prompt plus **Refresh**, disables Link/Save, and never offers a manual or Client.txt Character fallback. Log in through the Companion top-bar GGG account view; logging in always clears old GGG sessions, cookies, caches and saved characters first so GGG asks for credentials and the previous account cannot be reused. **Contact IGN** and Show level are editable; **The Contact field is IGN-only** (Discord is not collected); region is not collected, sent or shown anywhere. The linked modal adds **Unlink this PC** and **Delete Services data** behind explicit confirmations. **Post new → Character shown to buyers** lists only the post game's live GGG characters in the current league (Auto = newest). |
 | Your identity (sidebar & My listings panel) | Your display name and `L<level> · <class>` line, linked chip, the **Source** row (“Nyxih login · service token encrypted on this PC”), auto-AFK chip, presence buttons, **Edit identity / unlink**, and the Client.txt/Services status rows. The old Account, Character and Contact rows are gone: Character is already in the identity line/modal and the account/contact details are not needed on the card. |
 | Post new | Category cards (Carries, Crafting services, Bulk exchange), subtype pills for carries, live card preview in the right pane with a large matte-green **Publish listing** button directly under the card, and **Reset** at the bottom of the form. **Trial/Boss:** no Listing block (no Title/Description) — the selected boss/trial dropdown value is the card title; **Details** holds the target, **Loot rule** (default **Carry keeps loot**), Open spots, optional **Extra info** (the description; blank shows “Message the seller for details.”), and Price + Currency. **Leveling/Map/Challenges/Other:** Title + Details (target, open spots; Challenge count for Challenges; optional Extra info) + Price + Currency; no Description and no Loot rule; Other uses the Map layout. **Crafting:** keeps Title + Description + Craft, Collateral, Materials, Item, with Price + Currency in Crafting services details. **Bulk exchange:** current Bulk exchange details stay (Bulk type, Quantity, Min per trade, Bulk item picker, Listing notes) with Price + Currency inside; Title and Description are optional (blank title falls back to the Bulk item, blank Description to Listing notes or the friendly line). **Game & league** is a separate card for every type; there is no region field. Publishing creates a real 48 h listing through `servicesCreateListing` and lands in My listings / on the board. The sidebar’s online row reads just “Services online” (no host suffix). |
 | Requests | Seller-side live incoming cards (Accept / Invite / Decline / Copy reply / Copy `/invite` / Mark done / Open popup) with automatic open-spot sync from Client.txt, and buyer-side outgoing cards with status track, “I got the service”, Cancel, Copy request, and the review prompt (Good / Bad, optional short text, Post review, Skip remembered locally). The desk is the detailed control surface; the popup stays minimal. |
@@ -57,14 +57,14 @@ end of this file as history.
 | Incoming request popup | A **standalone bottom-centre window** (its own BrowserWindow, 468×188) — not a modal in Services, and it opens even while the big Services window is closed. It shows only: **New request**, the Nyxih divider, one line `@From Astra: Requested to join "T16 Waystone carry — 5 runs" for "30 Chaos"`, then **Invite** and **Decline**. Invite accepts + sends one `/invite Astra`; Decline closes the popup and sends one `/w Astra Your request for "…" was declined.`. No cards, message, code, reply/invite copy blocks or explanatory copy. Copy-fallback and server errors stay inside the popup as a notice. |
 | Request modal | Buyer-side modal showing the server whisper `/w Character requests: …` (no product code), Copy whisper and **Send request** (one click = one game action; copy fallback when direct send fails, never retried). Closing without sending cancels the prepared server request. |
 | Reviews / Report / How it works | Live seller reviews (completed-request-only rule), report reasons/note submitted to moderation, and the safety/flow explanation. |
-| Community & support (rail footer) | Companion **rail footer** (below Settings): 36px Discord icon button (`#rail-discord`, 22px inline SVG, “Join the Nyxih Discord”), a 20×1 `.rail-sep`, then the official Ko-fi cup button (`#rail-kofi`, `kofi-cup-white.png`, “Tip Nyxih on Ko-fi”); icon-only, no visible text. The **topbar** keeps only the 34px close button with a neutral hover (no red/pink, centred glyph). **Settings → About**: official dark “Support me on Ko-fi” banner (`#about-kofi`, 252×51) followed by Join the Discord and Repository links and “Nyxih is free and GPL-3.0-only. Tips are optional and unlock nothing.”; a legal line below links `NOTICE.md` and `PRIVACY.md`. Companion Services menu footer: one quiet muted line — “Need help or feedback? Join the Nyxih Discord”. The Services window/sidebar has **no** Ko-fi and no community block and zero external links. Tray menu: Join the Nyxih Discord and Tip Nyxih on Ko-fi (unchanged). Explicit clicks only; opened through the main-process https-only `openExternal` gate (`http:`/`javascript:` blocked). Nothing appears in popups, request/identity modals or forms, and nothing opens automatically. |
+| Community & support (rail footer) | Companion **rail footer** (below Settings): 36px Discord icon button (`#rail-discord`, 22px inline SVG, “Join the Nyxih Discord”), a 20×1 `.rail-sep`, then the official Ko-fi cup button (`#rail-kofi`, `kofi-cup-white.png`, “Tip Nyxih on Ko-fi”); icon-only, no visible text. The **topbar** keeps the single GGG account button (1.0.6) and the 34px close button with a neutral hover (no red/pink, centred glyph). **Settings → About**: official dark “Support me on Ko-fi” banner (`#about-kofi`, 252×51) followed by Join the Discord and Repository links and “Nyxih is free and GPL-3.0-only. Tips are optional and unlock nothing.”; a legal line below links `NOTICE.md` and `PRIVACY.md`. Companion Services menu footer: one quiet muted line — “Need help or feedback? Join the Nyxih Discord”. The Services window/sidebar has **no** Ko-fi and no community block and zero external links. Tray menu: Join the Nyxih Discord and Tip Nyxih on Ko-fi (unchanged). Explicit clicks only; opened through the main-process https-only `openExternal` gate (`http:`/`javascript:` blocked). Nothing appears in popups, request/identity modals or forms, and nothing opens automatically. |
 
 Refreshed live screenshots live in `Documentation/media/`:
 
 - [Services board](../Documentation/media/services-board.png)
 - [Board while unlinked — browse, link banner, Link identity](../Documentation/media/services-board-unlinked.png)
-- [Link identity modal — Character dropdown loaded from the GGG account (login prompt when missing) + Client.txt fallback](../Documentation/media/services-identity-link.png)
-- [Link identity modal — no characters loaded yet: login buttons + manual Character/Level fallback](../Documentation/media/services-identity-missing.png)
+- [Link identity modal — Character dropdown loaded from the live GGG account (GGG login prompt when missing)](../Documentation/media/services-identity-link.png)
+- [Companion — GGG account view: Refresh characters, Log out, Auto/manual character dropdown, Locate Client.txt](../Documentation/media/companion-account.png)
 - [Linked identity — character/level selection, optional display name, unlink/delete gates](../Documentation/media/services-identity.png)
 - [Request desk — live incoming + outgoing + review prompt](../Documentation/media/services-requests.png)
 - [Incoming request popup](../Documentation/media/services-incoming.png)
@@ -74,7 +74,7 @@ Refreshed live screenshots live in `Documentation/media/`:
 - [My listings (bump / pause / spots / delete gate)](../Documentation/media/services-my-listings.png)
 - [Companion Services menu (live “no active request” behaviour; quiet Discord help line sits at the bottom)](../Documentation/media/services-menu.png)
 - [Services menu — quiet muted Discord help link (scrolled)](../Documentation/media/services-menu-help.png)
-- [Companion — rail footer Discord + official Ko-fi cup, close-only topbar with neutral hover (420 px)](../Documentation/media/companion-topbar.png)
+- [Companion — rail footer Discord + official Ko-fi cup, single GGG account button + close topbar with neutral hover (420 px)](../Documentation/media/companion-topbar.png)
 - [Companion at 360 px — rail links and close control stay in view](../Documentation/media/companion-topbar-360.png)
 - [Settings → About — official dark Ko-fi banner, Discord + Repository links, tips note](../Documentation/media/settings-about.png)
 - [Offline banner + Retry](../Documentation/media/services-offline.png)
@@ -92,22 +92,24 @@ and release notes; the in-app copies are `src/renderer/assets/kofi-cup-white.png
   `servicesUnlink` (`deleteRemote` for “Delete Services data”),
   `servicesCharacters` (GGG account character fetch + per-game login state) and
   `servicesSelectCharacter` (roster/Auto switch used by Post new), plus
-  `servicesRefreshProfile` for the modal’s **Refresh from Client.txt** button.
-  `servicesCharacters` returns both realms’ fresh list; the renderer shows only
-  the running game’s characters (and the Post game’s characters in Post new).
-  Services login calls `tradeSearchLogout({game})` before opening the login
-  window, clearing only that realm’s GGG session/roster; full Trade Search
-  logout still clears both realms.
-  Characters are primarily selected from the GGG account list/roster (saved with
-  source `ggg`/`manual`/`client`); main saves a selection/manual entry as the
+  `servicesRefreshProfile` for Services presence/profile refresh.
+  `servicesCharacters` returns the GGG account’s alive, current-league
+  characters for both realms with per-game login state; renderers show only the
+  running game’s characters (and the Post game’s characters in Post new). GGG
+  login lives in the Companion **GGG account** view (top-bar GGG button): it
+  clears both realms’ GGG sessions/cookies/caches and saved characters before
+  opening GGG’s own login page. Trade Search and Services show the current
+  character name or a **Login** button that opens that view; Services has no
+  login/logout controls in its identity modal.
+  Character pickers use only the GGG account list/roster (source `ggg`); there is
+  no manual or Client.txt character fallback. Main saves a selection as the
   active roster character and resolves the profile from it, and still refuses to
   call `/auth/link` or `PATCH /me` without a valid character/level
-  (`character_required` / `level_required` / `character_invalid`). The latest
-  Client.txt level-up is the fallback. Display name
+  (`character_required` / `level_required` / `character_invalid`). Display name
   is optional: blank links with the character name and a blank update resets to
-  the character; a custom display name is kept when the character changes from
-  Client.txt, while a display name that still matched the old character follows
-  the new one. The service token is stored encrypted in
+  the character; a custom display name is kept when the character changes, while
+  a display name that still matched the old character follows the new one. The
+  service token is stored encrypted in
   `userData/services-token.bin` via Electron `safeStorage` (DPAPI); the renderer
   never sees it and never calls the API. The linked-identity modal keeps Unlink
   and Delete behind explicit confirmations; nothing is sent before the confirm
@@ -255,10 +257,10 @@ and release notes; the in-app copies are `src/renderer/assets/kofi-cup-white.png
 
 ## Verification
 
-- `test/services-ui.test.mjs` (40 tests) checks the Companion menu, live window
-  flows and DOM copy, the identity modal (GGG character dropdown + login prompt,
-  manual/Client.txt fallback, optional display name + fallback, Refresh from
-  Client.txt, missing-field gating), the Post new character picker, the trimmed
+- `test/services-ui.test.mjs` (42 tests) checks the Companion menu, live window
+  flows and DOM copy, the identity modal (GGG-only character dropdown, GGG login
+  prompt, optional display name + fallback, no manual/Client.txt character
+  fallback, Refresh, login gating), the Post new character picker, the trimmed
   identity card and region-free surfaces, the SLIM
   community buttons (34px topbar Discord + official Ko-fi
   symbol + divider + red-hover close, About dark banner + Discord/Repository,

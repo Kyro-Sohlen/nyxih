@@ -48,7 +48,8 @@ function cleanClassName(value) {
 }
 
 function cleanLeague(value) {
-  const text = String(value ?? '').trim();
+  const raw = value && typeof value === 'object' ? value.name ?? value.label ?? value.id ?? '' : value;
+  const text = String(raw ?? '').trim();
   return text && text.length <= 80 ? text : null;
 }
 
@@ -57,12 +58,37 @@ function cleanCharacterName(value) {
   return CHARACTER_RE.test(name) ? name : '';
 }
 
+function truthyFlag(value) {
+  if (typeof value === 'boolean') return value;
+  if (typeof value === 'number') return value !== 0;
+  if (typeof value === 'string') return !['', '0', 'false', 'no', 'null', 'undefined'].includes(value.trim().toLowerCase());
+  return Boolean(value);
+}
+
 /** GGG may keep deleted/removed characters in account payloads; never list them. */
 function isDeletedCharacter(raw) {
   if (!raw || typeof raw !== 'object') return true;
-  if (raw.deleted === true || raw.isDeleted === true || raw.removed === true) return true;
-  if (raw.deletedAt || raw.removedAt) return true;
-  return typeof raw.status === 'string' && /deleted|removed/i.test(raw.status);
+  for (const key of ['deleted', 'isDeleted', 'removed', 'isRemoved', 'retired', 'isRetired']) {
+    if (truthyFlag(raw[key])) return true;
+  }
+  if (truthyFlag(raw.deletedAt) || truthyFlag(raw.removedAt) || truthyFlag(raw.retiredAt)) return true;
+  return typeof raw.status === 'string' && /delet|remov|retir/i.test(raw.status);
+}
+
+/**
+ * Only the characters relevant to where the user is playing now: the current
+ * game's live league (the league of GGG's newest/latest character). Deleted
+ * rows are already removed by the mappers. If the payload carries no league
+ * data, keep all alive characters rather than hiding everything.
+ */
+function selectCurrentLeagueCharacters(characters = []) {
+  const list = (Array.isArray(characters) ? characters : []).filter(Boolean);
+  if (!list.length) return [];
+  const latest = list.find((entry) => entry.latest) || list[0];
+  const league = String(latest?.league || '').trim().toLowerCase();
+  if (!league) return list;
+  const sameLeague = list.filter((entry) => String(entry.league || '').trim().toLowerCase() === league);
+  return sameLeague.length ? sameLeague : list;
 }
 
 /** Map the PoE1 character-window array; the newest lastLoginTime is `latest`. */
@@ -118,7 +144,7 @@ function mapPoe2Characters(rawPayload) {
         name,
         level,
         className: cleanClassName(raw.class ?? raw.className),
-        league: cleanLeague(raw.league),
+        league: cleanLeague(raw.league ?? raw.leagueName ?? raw.league_name),
         game: 'poe2',
         realm: 'poe2'
       };
@@ -279,5 +305,6 @@ module.exports = {
   fetchPoe1Characters,
   fetchPoe2Characters,
   mapPoe1Characters,
-  mapPoe2Characters
+  mapPoe2Characters,
+  selectCurrentLeagueCharacters
 };

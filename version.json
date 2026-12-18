@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.5",
+  "latestAppVersion": "1.0.6",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-18",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.5 — the Link identity window is cleaner (login now lives in the Companion), and switching GGG accounts clears all old sessions so it asks for your login instead of re-logging the previous account.",
+  "notes": "Nyxih 1.0.6 — one GGG button in the Companion top bar opens a new GGG account view (Refresh, Log out, Auto/manual character dropdown, Locate Client.txt). Login always opens GGG's own page and clears old sessions first; PoE 2 login fixed. Trade Search and Services show your character name or Login; character lists come only from your live GGG account, alive in the current game and league. Client.txt remains for the campaign guide and presence and is easier to find on non-Steam installs.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.5-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.5-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.6-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.6-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

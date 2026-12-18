@@ -11,7 +11,8 @@ const {
   fetchPoe1Characters,
   fetchPoe2Characters,
   mapPoe1Characters,
-  mapPoe2Characters
+  mapPoe2Characters,
+  selectCurrentLeagueCharacters
 } = require('../src/main/trade/account-characters.js');
 
 function response(status, body) {
@@ -193,5 +194,32 @@ test('deleted/removed GGG characters are never listed', () => {
       meta: { latestCharacterId: 'c' }
     }).map((c) => c.name),
     ['AliveTwo']
+  );
+});
+
+test('current-league selection keeps only the newest character league and falls back when league data is absent', () => {
+  const chars = mapPoe2Characters({
+    data: [
+      { id: 'std', name: 'OldStandard', level: 90, class: 'Witch', league: 'Standard' },
+      { id: 'a', name: 'CurrentOne', level: 40, class: 'Witch', league: 'Covens' },
+      { id: 'b', name: 'CurrentTwo', level: 45, class: 'Witch', league: 'Covens' }
+    ],
+    meta: { latestCharacterId: 'b' }
+  });
+  assert.deepEqual(
+    selectCurrentLeagueCharacters(chars).map((entry) => entry.name),
+    ['CurrentOne', 'CurrentTwo']
+  );
+
+  const noLeague = mapPoe2Characters({
+    data: [
+      { id: 'x', name: 'NoLeagueOne', level: 20, class: 'Witch' },
+      { id: 'y', name: 'NoLeagueTwo', level: 22, class: 'Witch' }
+    ],
+    meta: { latestCharacterId: 'y' }
+  });
+  assert.deepEqual(
+    selectCurrentLeagueCharacters(noLeague).map((entry) => entry.name),
+    ['NoLeagueOne', 'NoLeagueTwo']
   );
 });

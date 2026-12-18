@@ -163,6 +163,31 @@ body.transparent-window {
   color: var(--rail-active);
 }
 
+/* Rail GGG login button — status dot + logged-in indicator. */
+.rail-ggg-btn {
+  color: var(--rail-faint);
+}
+.rail-ggg-btn:hover {
+  color: var(--rail-text);
+}
+.rail-ggg-btn.rail-ggg-logged-in {
+  color: var(--rail-active);
+}
+.rail-ggg-dot {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rail-muted);
+  transition: background 120ms ease;
+}
+.rail-ggg-logged-in .rail-ggg-dot {
+  background: #34d399;
+  box-shadow: 0 0 6px #34d39988;
+}
+
 /* Community actions sit below Settings, split off by a quiet hairline rule. */
 .rail-sep {
   width: 20px;
@@ -361,4 +386,16 @@ body.transparent-window {
 :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
+}
+
+/* Single GGG account button in the Companion top bar. */
+.ggg-account-btn {
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ggg-account-btn.is-logged-in {
+  color: var(--brass-bright);
+  border-color: var(--brass-line, var(--stroke-strong));
 }

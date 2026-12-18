@@ -75,24 +75,23 @@ escrow, chat, account access, or real-money trading.
   separate username/password/signup.
 - The app stores a random service token locally (OS-protected storage); the
   server stores only its hash. Every Services request uses that bearer token.
-- **Character name + level come from GGG account characters first, with a
-  Client.txt / manual fallback and a dropdown (1.0.2; 0.108.1 fallback).**
-  **1.0.3:** the list is scoped to the running game (PoE 2 running shows only
-  PoE 2 characters; Post new follows its Game select), login always clears that
-  game's old GGG session first, and **Switch GGG account** replaces a stale
-  account's list. Defaults/active matching are realm-scoped.
-  Logging in with the normal trade-site login lets Nyxih fetch the account's
-  characters per realm (PoE1 character-window; PoE2 pathofexile2.com account
-  API) and show them in the Character dropdown (name · class · level · realm);
-  Level follows the selection. Missing sessions show Log in buttons. Recognised
+- **Character name + level come from GGG account characters first — and only.**
+  The list is scoped to the running game's current league (the league of the
+  newest/latest GGG character; PoE 2 running shows only PoE 2 characters; Post
+  new follows its Game select). Defaults/active matching are realm-scoped.
+  Logging in through the Companion top-bar **GGG account** view (which clears
+  old GGG sessions, cookies, caches and saved characters first) lets Nyxih fetch
+  the account's alive characters per realm (PoE1 character-window; PoE2
+  pathofexile2.com account API) and show them in the Character dropdown
+  (name · class · level · realm); Level follows the selection. Missing sessions
+  show an **Open GGG account** prompt and no character picker. Recognised
   characters are saved to the local roster and can be switched from the Post
   new **Character shown to buyers** dropdown; that changes the active identity
-  (Auto follows the newest GGG character). Without a GGG login, the most recent
-  level-up line (`<Name> (Class) is now level N`) is auto-read from Client.txt
-  (fallback), with **Refresh from Client.txt** and **Locate Client.txt…**; a
-  first-time manual Character + Level entry is saved to the roster. The main
-  process still resolves and validates the character/level; raw renderer values
-  are not trusted by the bridge.
+  (Auto follows the newest GGG character). There is no manual or Client.txt
+  character fallback; Client.txt remains for campaign guidance and presence,
+  with **Locate Client.txt…** in the GGG account view. The main process still
+  resolves and validates the character/level; raw renderer values are not
+  trusted by the bridge.
 - **Display name is optional (0.108.1).** A blank display name links with the
   character name as the public name; a custom display name can be set in the
   update dialog, and clearing it resets back to the character. The backend

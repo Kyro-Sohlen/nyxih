@@ -1,5 +1,15 @@
 # Qwen task brief — central GGG login + character picker (next fix, 1.0.6)
 
+> **Status 2026-12-18: superseded by the shipped 1.0.6 design.** The implementation
+> landed directly rather than via the rail design below: the Companion top bar has
+> one GGG button that opens the new **GGG account** view (Refresh characters, Log
+> out, Auto/manual character dropdown, Locate Client.txt), Trade Search/Services
+> headers show the character name or a Login button, and character pickers are
+> GGG-only/current-game/current-league. The PoE 2 login URL, clean-session reset
+> and validated auth requirements below still describe the fixes; use
+> `Development/CHANGELOG.md` (1.0.6) and the code as the source of truth. This
+> file is history, not a pending task.
+
 **Read first:** `AGENTS.md`, `Memory/HANDOFF.md`, `Memory/LOCAL_MODEL_LOG.md`, `docs/QWEN-OPERATIONS-HANDBOOK.md`. This brief overrides older login notes where they conflict. Current release is **1.0.5**; the next release is **1.0.6**. Do not move/delete existing tags.
 
 ## Problem the user reported / screenshot evidence (2026-12-18)

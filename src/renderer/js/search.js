@@ -75,6 +75,7 @@ const liveHitsEl = document.getElementById('live-hits');
 const liveSoundBtn = document.getElementById('live-sound');
 const livePopupBtn = document.getElementById('live-popup');
 const liveLoginBtn = document.getElementById('live-login');
+const tradeAuthBtn = document.getElementById('trade-auth');
 const liveRetryBtn = document.getElementById('live-retry');
 const liveStopBtn = document.getElementById('live-stop');
 const savedList = document.getElementById('saved-list');
@@ -2460,7 +2461,7 @@ function setLiveUi() {
   livePopupBtn.title = popupOn
     ? 'Small live pop-up is on — click to hide it'
     : 'Small live pop-up is off — click to show it';
-  liveLoginBtn.hidden = live.status !== 'login-required';
+  if (liveLoginBtn) liveLoginBtn.hidden = live.status !== 'login-required';
   liveRetryBtn.hidden = !(live.active && live.status === 'error');
   liveStopBtn.textContent = live.active ? 'Stop' : 'Dismiss';
 }
@@ -2548,11 +2549,8 @@ async function restartLive() {
 
 async function liveLogin() {
   state.live.pendingStart = true;
-  const game = state.live.game || state.game;
-  note(game === 'poe2'
-    ? 'Log in on pathofexile2.com; Live Search will start automatically.'
-    : 'Log in on pathofexile.com; Live Search will start automatically.');
-  await window.nyxih.tradeSearchLogin({ game });
+  note('Log in from the Companion GGG account view; Live Search will start automatically.');
+  await window.nyxih.openGggAccount?.();
 }
 
 function playLiveChime(count = 1) {
@@ -2959,55 +2957,47 @@ document.getElementById('clear-ignored').addEventListener('click', () => {
 
 document.getElementById('win-max').addEventListener('click', () => window.nyxih.windowControl('maximize'));
 document.getElementById('win-close').addEventListener('click', () => window.nyxih.tradeSearchClose());
-function setLoggedIn(statusOrBoolean) {
+
+/* GGG account status: Trade Search only reflects the central account state.
+   When logged in it shows the current character name; otherwise Login opens
+   the Companion GGG account view. Nobody logs in from Trade Search itself. */
+function updateTradeAuth(statusOrBoolean) {
+  if (!tradeAuthBtn) return;
   const status = typeof statusOrBoolean === 'object' && statusOrBoolean
     ? statusOrBoolean
-    : { loggedIn: Boolean(statusOrBoolean), account: '' };
-  const button = document.getElementById('trade-login');
-  const logout = document.getElementById('trade-logout');
-  button.textContent = status.loggedIn ? (status.account ? `Logged in · ${status.account}` : 'Logged in') : 'Login';
-  button.title = status.loggedIn
-    ? `Logged in as ${status.account || 'PoE account'} on ${state.game === 'poe2' ? 'pathofexile2.com' : 'pathofexile.com'}`
-    : state.game === 'poe2'
-      ? 'Log in on pathofexile2.com for Live Search'
-      : 'Log in on pathofexile.com for Travel to Hideout and Live Search';
-  button.classList.toggle('is-logged-in', Boolean(status.loggedIn));
-  logout.hidden = !status.loggedIn;
+    : { loggedIn: Boolean(statusOrBoolean), account: '', character: '' };
+  const label = String(status.character || status.account || '').trim();
+  tradeAuthBtn.textContent = status.loggedIn ? (label || 'Logged in') : 'Login';
+  tradeAuthBtn.title = status.loggedIn
+    ? `GGG: ${label || 'logged in'} — open the GGG account view`
+    : 'Log in to GGG in the Companion GGG account view';
+  tradeAuthBtn.classList.toggle('is-logged-in', Boolean(status.loggedIn));
+}
+function setLoggedIn(statusOrBoolean) {
+  updateTradeAuth(statusOrBoolean);
 }
 
-document.getElementById('trade-login').addEventListener('click', async () => {
-  const status = await window.nyxih.tradeSearchLoginStatus({ game: state.game });
-  if (status?.loggedIn) {
-    note(`Already logged in${status.account ? ` as ${status.account}` : ''}. Use Log out to switch account.`);
-    return;
-  }
-  if (state.live.status === 'login-required') state.live.pendingStart = true;
-  note(state.game === 'poe2'
-    ? 'Log in on pathofexile2.com for Live Search.'
-    : 'Log in on pathofexile.com for Travel to Hideout and Live Search.');
-  await window.nyxih.tradeSearchLogin({ game: state.game });
+tradeAuthBtn?.addEventListener('click', () => {
+  void window.nyxih.openGggAccount?.();
 });
-document.getElementById('trade-logout').addEventListener('click', async () => {
-  if (state.live.active || state.live.visible) await stopLive({ silent: true });
-  await window.nyxih.tradeSearchLogout({ game: state.game });
-  setLoggedIn(false);
-  note('Logged out. Click Login to sign in again.');
-});
-if (window.nyxih.onTradeSearchLogin) {
-  window.nyxih.onTradeSearchLogin(() => {
-    setLoggedIn(true);
+
+/* Auth-changed listener: update the header and resume a pending Live Search. */
+if (window.nyxih.onAuthChanged) {
+  window.nyxih.onAuthChanged((info) => {
+    if (!info || !info.auth) return;
+    if (info.game && info.game !== state.game) return;
+    updateTradeAuth(info.auth);
+    if (!info.auth.loggedIn) return;
     const resume = state.live.pendingStart || state.live.status === 'login-required';
-    const info = {
+    const liveInfo = {
       game: state.live.game || state.game,
       league: state.live.league || state.lastResult?.league || state.league,
       searchId: state.live.searchId || state.lastResult?.id,
       label: state.live.label || liveLabelText()
     };
     state.live.pendingStart = false;
-    note(state.game === 'poe2'
-      ? 'Logged in. Live Search is ready.'
-      : 'Logged in. Travel to Hideout and Live Search are ready.');
-    if (resume && info.searchId) void startLive(info);
+    note('GGG login ready. Live Search is ready.');
+    if (resume && liveInfo.searchId) void startLive(liveInfo);
   });
 }
 toggleLiveBtn.addEventListener('click', async () => {
@@ -3016,14 +3006,16 @@ toggleLiveBtn.addEventListener('click', async () => {
     return;
   }
   if (state.live.status === 'login-required') {
-    await liveLogin();
+    state.live.pendingStart = true;
+    note('Log in from the Companion GGG account view; Live Search will resume automatically.');
+    void window.nyxih.openGggAccount?.();
     return;
   }
   await startLive();
 });
 liveStopBtn.addEventListener('click', () => { void stopLive(); });
 liveRetryBtn.addEventListener('click', () => { void restartLive(); });
-liveLoginBtn.addEventListener('click', () => { void liveLogin(); });
+if (liveLoginBtn) liveLoginBtn.addEventListener('click', () => { void liveLogin(); });
 liveSoundBtn.addEventListener('click', async () => {
   const next = !(state.liveSettings?.sound !== false);
   applyLiveSettings({ ...state.liveSettings, sound: next });

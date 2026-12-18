@@ -107,6 +107,11 @@
         <path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z" />
         <path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" />
       </symbol>
+      <symbol id="i-ggg" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M8 12h8M12 8v8" stroke="none" />
+        <path d="M9 9l6 6M15 9l-6 6" stroke="currentColor" stroke-width="1.5" fill="none" />
+      </symbol>
       <symbol id="i-timer" viewBox="0 0 24 24">
         <circle cx="12" cy="13" r="7" />
         <path d="M12 9v4l3 2M9 2h6M12 2v4" />
@@ -157,7 +162,7 @@
             <h1 class="title" id="view-title">Companion</h1>
           </div>
           <div class="topbar-actions">
-            <button class="btn btn-ghost ggg-login-btn" id="ggg-login" type="button" title="Log in to GGG for Trade Search, Live Search and Services">GGG Login</button>
+            <button class="btn btn-ghost ggg-account-btn" id="ggg-account-btn" type="button" title="GGG account">GGG Login</button>
             <button class="btn btn-ghost window-close-inline" id="btn-close-companion" title="Hide Nyxih" aria-label="Hide Nyxih">✕</button>
           </div>
         </header>
@@ -174,6 +179,7 @@
           <section class="view" data-view-panel="services" id="view-services" hidden></section>
           <section class="view" data-view-panel="custom-hotkeys" id="view-custom-hotkeys" hidden></section>
           <section class="view" data-view-panel="settings" id="view-settings" hidden></section>
+          <section class="view" data-view-panel="account" id="view-account" hidden></section>
         </div>
 
         <footer class="statusbar" id="statusbar">

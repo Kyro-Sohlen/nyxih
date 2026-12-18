@@ -1,10 +1,29 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.5 (2026-12-18)
+**Status:** current as of 1.0.6 (2026-12-18)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.6 highlights (2026-12-18)
+
+- **One GGG button on top + a real GGG account view.** The Companion top bar shows
+  `GGG Login` when logged out and `GGG: <character>` when logged in. It opens the new
+  GGG account view with **Refresh characters**, **Log out**, an Auto/manual character
+  dropdown, and a separate **Locate Client.txt…** control (campaign/presence only).
+- **GGG's page asks for the password, every time.** Login opens GGG's own secure
+  page (PoE 2 uses `/login?redir=/` so it actually reaches GGG); Nyxih never sees or
+  stores the password. Before every login it clears GGG cookies, storage, cached
+  pages and saved characters, so an old account/session cannot be reused.
+- **Trade Search and Services just show the account.** Their headers show the
+  current character name, or **Login** (which opens the Companion account view) when
+  logged out. Neither window has its own login/logout controls.
+- **GGG-only character lists.** Character dropdowns load only alive characters from
+  the live GGG account in the running game's current league. Old Client.txt history
+  and manual entries no longer masquerade as the account list.
+- **Better Client.txt discovery.** Non-Steam installs are found through Epic
+  manifests, App Paths and every fixed drive, and the account view can locate it.
 
 ## 1.0.5 highlights (2026-12-18)
 
@@ -471,7 +490,8 @@ market ratio and region handling described below.)*
   repo; public client/contract unchanged. Old public commits still contain the
   pre-split backend. See [SERVICES-ARCHITECTURE.md](SERVICES-ARCHITECTURE.md).
 
-Screenshots: [rail footer + close-only topbar](../Documentation/media/companion-topbar.png) ·
+Screenshots: [rail footer + GGG account + close topbar](../Documentation/media/companion-topbar.png) ·
+[GGG account view](../Documentation/media/companion-account.png) ·
 [Amethyst theme](../Documentation/media/theme-amethyst.png) ·
 [15-theme gallery](../Documentation/media/theme-gallery.png) ·
 [Compare theme](../Documentation/media/compare-amethyst.png) ·

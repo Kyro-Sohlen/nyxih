@@ -1392,7 +1392,7 @@ check(
   'Request copy comes from the bridge whisper (code-free requests: …), required title/dropdown carries/editable spots/icon pickers must stay, and an empty SMOKE catalog falls back to a custom unit name'
 );
 check(
-  'Services identity modal auto-reads Client.txt character/level (read-only, required) and keeps display name optional with a character fallback',
+  'Services identity modal loads only GGG account characters (alive/current league), prompts login when missing, and keeps display name optional with a character fallback',
   (() => {
     const js = read('src/renderer/js/services-window.js');
     const main = read('src/main/main.js');
@@ -1408,19 +1408,18 @@ check(
       js.includes('function refreshIdentityFromClient()') &&
       js.includes('function reloadStatusForIdentity()') &&
       js.includes('servicesRefreshProfile') &&
-      js.includes('data-action="identity-refresh"') &&
-      js.includes('Refresh from Client.txt') &&
-      js.includes('data-identity-readonly="1"') &&
-      js.includes('readonly aria-readonly="true"') &&
-      js.includes('data-identity-auto="character"') &&
-      js.includes('data-identity-auto="level"') &&
-      js.includes('optional · defaults to character') &&
-      js.includes('Optional — defaults to your character name') &&
-      js.includes('auto from Client.txt · required') &&
-      js.includes('not available from Client.txt yet') &&
-      js.includes('data-identity-missing') &&
-      js.includes('Character &amp; level come from Client.txt') &&
-      js.includes('Contact IGN') &&
+  js.includes('data-action="refresh-ggg"') &&
+  js.includes('data-action="open-ggg-account"') &&
+  js.includes('Log in with GGG to load your characters') &&
+  js.includes('data-identity-character-select="1"') &&
+  js.includes('from your GGG account') &&
+  js.includes('Character and Level come only from your live GGG account') &&
+  js.includes('data-identity-readonly="1"') &&
+  js.includes('readonly aria-readonly="true"') &&
+  js.includes('data-identity-auto="level"') &&
+  js.includes('optional · defaults to character') &&
+  js.includes('Optional — defaults to your character name') &&
+  js.includes('Contact IGN') &&
       js.includes('optional · shown to buyers') &&
       js.includes('REGIONS') === false &&
       js.includes('identity-region') === false &&
@@ -1435,7 +1434,7 @@ check(
       js.includes("contactDiscord: '',") &&
       js.includes('identity-contactDiscord') === false &&
       read('test/services-ui.test.mjs').includes("assert.doesNotMatch(html, /identity-contactDiscord|Contact Discord|Discord handle/i)") &&
-      read('test/services-ui.test.mjs').includes('// Legacy field kept for backend compatibility, always cleared: Discord is') &&
+      read('test/services-ui.test.mjs').includes('Log in with GGG to load your characters') &&
       !js.includes('Display name / IGN') &&
       !js.includes('In-game name (IGN)') &&
       !js.includes('Give a display name or IGN.') &&
@@ -1455,12 +1454,12 @@ check(
       read('test/services-bridge.test.mjs').includes('link auto-reads character and level from Client.txt; missing/invalid data returns actionable errors with no API call') &&
       read('test/services-bridge.test.mjs').includes('updateProfile auto-fills character/level, resets blank display names and keeps existing-character fallbacks') &&
       read('test/services-ui.test.mjs').includes('data-identity-readonly="1"') &&
-      read('test/services-ui.test.mjs').includes('Refresh from Client.txt') &&
+      read('test/services-ui.test.mjs').includes('data-action="refresh-ggg"') &&
       read('test/services-live-smoke.test.mjs').includes('Services identity contract: display name optional, character+level required and auto-read from the game profile') &&
       read('test/services-ui.test.mjs').includes('“Your identity” keeps only Source and region stays out of every Services surface') &&
       read('test/services-bridge.test.mjs').includes('legacy backend region is stripped from every IPC surface and never sent') &&
       !main.includes('#identity-region') &&
-      main.includes('missingBoth.fields === 5') &&
+      main.includes('gggIdentityOk') &&
       bridge.includes('region') === false &&
       ui.includes('GGG account characters are the primary Character source') &&
       ui.includes('Character dropdown') &&
@@ -1471,11 +1470,10 @@ check(
       ui.includes('Display name** is optional') &&
       ui.includes('The Contact field is IGN-only') &&
       design.includes('Display name is optional') &&
-      design.includes('Refresh from Client.txt') &&
-      design.includes('auto-read from Client.txt')
+      design.includes('Character name + level come from GGG account characters first')
     );
   })(),
-  'The identity modal must load GGG account characters into a Character dropdown (with login buttons when a session is missing), keep Client.txt/manual fallback + Refresh from Client.txt, keep display name optional with a character fallback, and let main resolve/validate character and level before the bridge calls the API'
+  'The identity modal must load only live GGG account characters into a Character dropdown, prompt GGG login when the session is missing, keep display name optional with a character fallback, and let main resolve/validate character and level before the bridge calls the API'
 );
 check(
   'Services AFK and party/area auto-sync run through the live Client.txt bridge without sending game input',
@@ -1588,11 +1586,11 @@ check(
     read('src/main/main.js').includes('servicesNoDemoOk') &&
     read('src/main/main.js').includes('linkProfile') &&
     read('src/main/main.js').includes('getProfile: () => ({ ...linkProfile })') &&
-    read('src/main/main.js').includes('identity-refresh') &&
-    read('src/main/main.js').includes('services-identity-missing') &&
+    read('src/main/main.js').includes('gggIdentity') &&
+    read('src/main/main.js').includes('services-identity-link') &&
     read('src/main/main.js').includes('handleProfileChange') &&
-    read('src/main/main.js').includes('character_required') &&
-    read('src/main/main.js').includes('level_required') &&
+    read('src/main/services/live-bridge.js').includes('character_required') &&
+    read('src/main/services/live-bridge.js').includes('level_required') &&
     read('src/main/main.js').includes('character_invalid') &&
     read('src/main/main.js').includes('communityLinksOk') &&
     read('src/main/main.js').includes('COMMUNITY_DISCORD_URL') &&
@@ -2716,8 +2714,8 @@ check(
     const sidebarEnd = sidebarStart >= 0 ? services.indexOf('\nfunction ', sidebarStart + 10) : -1;
     const sidebar = sidebarStart >= 0 && sidebarEnd > sidebarStart ? services.slice(sidebarStart, sidebarEnd) : '';
     return (
-      // Rail footer markup: Settings -> hairline -> Discord -> Ko-fi; the topbar
-      // holds only the close control now.
+      // Rail footer markup: GGG login -> Settings -> hairline -> Discord -> Ko-fi;
+      // the topbar holds only the close control (1.0.6).
       index.includes(discordButton) &&
       index.includes(kofiButton) &&
       index.includes(divider) &&
@@ -2730,10 +2728,12 @@ check(
       index.includes('topbar-divider') === false &&
       index.includes('kofi-symbol.png') === false &&
       index.includes('kofi-banner-dark.png') === false &&
-      topbarActions.includes('id="ggg-login"') &&
+      /* Topbar has the single GGG account button + Close; rail has no login. */
+      topbarActions.includes('id="ggg-account-btn"') &&
       topbarActions.includes('id="btn-close-companion"') &&
       (topbarActions.match(/<button\b/g) || []).length === 2 &&
       topbarActions.includes('data-open-url') === false &&
+      railFoot.includes('rail-ggg-login') === false &&
       railFoot.indexOf('data-view="settings"') >= 0 &&
       railFoot.indexOf('data-view="settings"') < railFoot.indexOf('class="rail-sep"') &&
       railFoot.indexOf('class="rail-sep"') < railFoot.indexOf('id="rail-discord"') &&
@@ -2918,7 +2918,7 @@ check(
     read('src/main/trade/account-characters.js').includes('POE1_CHARACTERS_URL') &&
     read('src/main/trade/account-characters.js').includes('POE2_CHARACTERS_URL') &&
     read('src/main/trade/account-characters.js').includes('function fetchAccountCharacters') &&
-    read('src/main/main.js').includes("const { fetchAccountCharacters } = require('./trade/account-characters')") &&
+  read('src/main/main.js').includes("const { fetchAccountCharacters, selectCurrentLeagueCharacters } = require('./trade/account-characters')") &&
     read('src/main/main.js').includes('async function loadServicesCharacters()') &&
     read('src/main/main.js').includes('servicesCharacters: () => loadServicesCharacters()') &&
     read('src/main/main.js').includes('servicesSelectCharacter: (payload) => selectServicesCharacter') &&
@@ -2934,7 +2934,7 @@ check(
     read('src/preload/preload.js').includes('chooseClientLogPath:') &&
     read('src/main/settings.js').includes('characters: []') &&
     read('src/main/settings.js').includes('activeCharacter:') &&
-    read('src/main/settings.js').includes('for (const drive of [') &&
+  read('src/main/settings.js').includes("for (const letter of 'CDEFGHIJKLMNOPQRSTUVWXYZ')") &&
     read('src/main/settings.js').includes('function standaloneRoots()') &&
     read('src/renderer/js/services-window.js').includes('async function loadGggCharacters(') &&
     read('src/renderer/js/services-window.js').includes('async function loginGgg(') &&
@@ -2943,9 +2943,8 @@ check(
     read('src/renderer/js/services-window.js').includes('function postCharacterMarkup()') &&
     read('src/renderer/js/services-window.js').includes('data-post-character="1"') &&
     read('src/renderer/js/services-window.js').includes('async function selectPostCharacter(') &&
-    read('src/renderer/js/services-window.js').includes('data-action="choose-client-log"') &&
-    read('src/renderer/js/services-window.js').includes('data-identity-manual="1"') &&
-    read('src/renderer/js/services-window.js').includes('Nyxih will save them') &&
+  read('src/renderer/js/services-window.js').includes('Open GGG account') &&
+  read('src/renderer/js/services-window.js').includes('Log in with GGG to load your characters') &&
     read('test/account-characters.test.mjs').includes('PoE1 characters load through the session profile') &&
     read('test/character-roster.test.mjs').includes('roster keeps every recognised character') &&
     read('test/log-identity.test.mjs').includes('reader finds the last level-up beyond the 256 KB campaign prime tail') &&

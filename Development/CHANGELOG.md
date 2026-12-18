@@ -1,5 +1,77 @@
 # Changelog
 
+## 1.0.6 - 2026-12-18 — One GGG login + real account view + GGG-only character lists
+
+### Problem
+
+- Companion top bar showed `GGG · Logged in` from cookies alone; Services validated
+  against GGG and saw the PoE 2 session as invalid — the two disagreed.
+- The user's PoE 2 account has 4 characters, but the list showed 7, all
+  `· Client.txt` history entries rather than the live GGG account list.
+- The PoE 2 login page was opened as `pathofexile2.com/login` (403 / ERR_FAILED);
+  the site's own Sign In link is `/login?redir=/` and redirects through GGG.
+- Trade Search had its own login/logout buttons; Services had login/switch controls
+  inside the identity modal.
+- Non-Steam Client.txt installs were not always found, so the campaign/presence
+  reader could miss a custom install.
+
+### Fix
+
+- **One GGG account button in the Companion top bar**, not the rail: `GGG Login`
+  when logged out, `GGG: <character>` when logged in. It opens the new **GGG
+  account** view with **Refresh characters**, **Log out**, an Auto/manual character
+  dropdown and a separate **Locate Client.txt…** control.
+- **Ask for login every time:** before opening GGG's own login page, main clears
+  GGG cookies for both realms, their storage (including IndexedDB/service workers),
+  caches and the saved character roster. The PoE 2 login now uses the working
+  `https://pathofexile2.com/login?redir=/` flow. Nyxih never sees or stores the
+  password.
+- **Validated auth everywhere:** `validatedLoginStatus(game)` checks GGG's own
+  account/characters API (not cookie-only), cached briefly and cleared on login,
+  logout and refresh. Every open window receives the validated auth broadcast.
+- **GGG-only, current-game/current-league character lists:** the rare 7-vs-4 issue
+  was fallback Client.txt history. Character pickers now use only alive GGG rows
+  in the running game's current league (the league of the newest/latest GGG
+  character). Services identity and Post new no longer offer manual/Client.txt
+  character fallbacks; they show **Open GGG account** when logged out.
+- **Trade Search / Services headers:** show the current character name when logged
+  in, otherwise a **Login** button that opens the Companion account view. No
+  login/logout controls remain in either window. Trade Search Live Search resumes
+  after login through the account view.
+- **Client.txt stays for campaign/presence only**, and its discovery now checks
+  every fixed drive, Epic manifests, App Paths and running-process paths. The
+  account view exposes Locate Client.txt separately.
+- **Tests/audit/smoke:** updated UI/community tests, overlay audit, and the
+  in-process smoke harness (deterministic GGG character fixture for Services, plus
+  a Companion account-view screenshot/check). Source smoke now covers the central
+  login/account view and GGG identity flow.
+
+### Files / tests
+
+- `src/main/main.js` — clean login flow, validated auth, GGG-only Services load,
+  current-league filtering, account-view IPC, smoke harness
+- `src/main/trade/live-search.js` — validated login status/caching, clean cookie gate
+- `src/main/trade/account-characters.js` — deleted-row handling, current-league
+  selection, league normalization
+- `src/main/game/character-roster.js` — preserve GGG `latest` marker
+- `src/main/settings.js` — all-drive / Epic / App Paths Client.txt probing
+- `src/renderer/js/views/account.js` — new GGG account view
+- `src/renderer/js/app.js`, `index.html`, `styles/base.css`, `styles/views.css`
+- `src/renderer/search.html`, `js/search.js`, `styles/search.css`
+- `src/renderer/js/services-window.js`, `styles/services.css`
+- `src/main/ipc.js`, `src/preload/preload.js` — open-account + companion-view bridge
+- `test/services-ui.test.mjs`, `test/live-search.test.mjs`,
+  `test/community-links.test.mjs`, `scripts/overlay-input-audit.cjs`
+- Verification: full suite **538/538 pass**; overlay input audit **126 checks**;
+  source smoke **SMOKE_OK** (Companion GGG account view + Services GGG identity
+  flow + search/community checks all passed); final local NSIS build
+  `dist-109/Nyxih-1.0.6-setup.exe` (145,500,780 bytes; SHA-256
+  `b1046283250f60619a8e02e75502d8ff6fea10efc4056e5b155359ae668f43ba`)
+  installed and launched as **1.0.6.0** with no startup error. Live GGG
+  credential login and the user's real 4-character
+  current-league list must still be confirmed on the user's account before this
+  release is tagged/published.
+
 ## 1.0.5 - 2026-12-18 — Link identity cleanup + full GGG session reset on switch
 
 ### Reported

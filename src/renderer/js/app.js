@@ -5,6 +5,7 @@ import * as settingsView from './views/settings.js';
 import * as customHotkeysView from './views/custom-hotkeys.js';
 import * as marketView from './views/market.js';
 import * as servicesView from './views/services.js';
+import * as accountView from './views/account.js';
 import { regexView, notesView } from './views/library.js';
 import { render as renderMini, bind as bindMini } from './views/mini.js';
 import {
@@ -27,6 +28,7 @@ const VIEWS = {
   'mini-runs': { render: renderMiniRuns, bind: bindMiniRuns },
   market: marketView,
   services: servicesView,
+  account: accountView,
   'custom-hotkeys': customHotkeysView,
   settings: settingsView
 };
@@ -40,6 +42,7 @@ const TITLES = {
   'mini-runs': 'Saved timers',
   market: 'Market',
   services: 'Services',
+  account: 'GGG account',
   'custom-hotkeys': 'Custom hotkeys',
   settings: 'Settings'
 };
@@ -66,7 +69,8 @@ const panels = {
   market: document.getElementById('view-market'),
   services: document.getElementById('view-services'),
   'custom-hotkeys': document.getElementById('view-custom-hotkeys'),
-  settings: document.getElementById('view-settings')
+  settings: document.getElementById('view-settings'),
+  account: document.getElementById('view-account')
 };
 
 const ctx = {
@@ -546,83 +550,51 @@ document.addEventListener('keydown', async (event) => {
   renderActive();
 });
 
-/* ---------- central GGG login (Companion top bar) ---------- */
+/* Central GGG account — one top-bar entry point that opens the account view. */
 
-let gggLoginBusy = false;
-
-function gggLoginGame() {
+function gggAccountGame() {
   return ctx.state?.settings?.gameProfile === 'poe1' ? 'poe1' : 'poe2';
 }
 
-function renderGggLogin(status = null) {
-  const button = document.getElementById('ggg-login');
-  if (!button || gggLoginBusy) return;
-  const current = status || ctx.gggLogin || { loggedIn: false, account: '' };
-  const account = String(current.account || '').trim();
-  button.textContent = current.loggedIn ? `GGG · ${account || 'Logged in'}` : 'GGG Login';
+function renderGggAccountButton(status = null) {
+  const button = document.getElementById('ggg-account-btn');
+  if (!button) return;
+  const current = status || ctx.gggLogin || { loggedIn: false };
+  const label = String(current.character || current.account || '').trim();
+  button.textContent = current.loggedIn ? `GGG: ${label || 'Logged in'}` : 'GGG Login';
   button.title = current.loggedIn
-    ? `GGG login active for ${gggLoginGame() === 'poe2' ? 'Path of Exile 2' : 'Path of Exile'} — click to switch account`
-    : `Log in to GGG for Trade Search, Live Search and Services (${gggLoginGame() === 'poe2' ? 'Path of Exile 2' : 'Path of Exile'})`;
+    ? `GGG account: ${label || 'logged in'} — open the GGG account view`
+    : 'Log in to GGG for Trade Search, Live Search and Services';
   button.classList.toggle('is-logged-in', Boolean(current.loggedIn));
 }
 
-async function refreshGggLogin() {
+async function refreshGggAccount() {
   try {
-    const status = await window.nyxih.tradeSearchLoginStatus?.({ game: gggLoginGame() });
+    const status = await window.nyxih.tradeSearchLoginStatus?.({ game: gggAccountGame() });
     if (status) {
       ctx.gggLogin = status;
-      renderGggLogin(status);
+      renderGggAccountButton(status);
     }
   } catch {
-    /* status is best effort; login itself reports errors in its window */
+    /* best effort; account view shows any login errors */
   }
 }
 
-async function centralGggLogin() {
-  if (gggLoginBusy || typeof window.nyxih?.tradeSearchLogin !== 'function') return;
-  const game = gggLoginGame();
-  const button = document.getElementById('ggg-login');
-  gggLoginBusy = true;
-  if (button) {
-    button.disabled = true;
-    button.textContent = 'GGG Login…';
-    button.title = 'Complete the login in the GGG window that opens';
-  }
-  try {
-    // Always clear the previous GGG session(s) first: leftover pathofexile.com
-    // SSO cookies made the login window silently re-authenticate the old account.
-    if (typeof window.nyxih.tradeSearchLogout === 'function') {
-      await window.nyxih.tradeSearchLogout({});
-    }
-    await window.nyxih.tradeSearchLogin({ game });
-    for (let attempt = 0; attempt < 90 && gggLoginBusy && gggLoginGame() === game; attempt += 1) {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      const status = await window.nyxih.tradeSearchLoginStatus?.({ game });
-      if (status?.loggedIn) {
-        ctx.gggLogin = status;
-        break;
-      }
-    }
-  } catch {
-    /* window/status errors are handled by the login page or timeout below */
-  }
-  gggLoginBusy = false;
-  if (button) button.disabled = false;
-  await refreshGggLogin();
-  if (button && !ctx.gggLogin?.loggedIn) renderGggLogin({ loggedIn: false, account: '' });
-  if (ctx.gggLogin?.loggedIn) toast('GGG login ready.', 'good');
-}
-
-function bindGggLogin() {
-  document.getElementById('ggg-login')?.addEventListener('click', () => {
-    void centralGggLogin();
+function bindGggAccount() {
+  document.getElementById('ggg-account-btn')?.addEventListener('click', () => {
+    setView('account', { force: true });
   });
-  window.nyxih.onTradeSearchLogin?.((info) => {
-    if (info?.game && info.game !== gggLoginGame()) return;
-    gggLoginBusy = false;
-    void refreshGggLogin();
+  window.nyxih.onAuthChanged?.((info) => {
+    if (!info?.auth || !info.game) return;
+    if (info.game !== gggAccountGame()) return;
+    ctx.gggLogin = info.auth;
+    renderGggAccountButton(info.auth);
+    accountView.onAuthChanged?.(info, ctx);
   });
-  void refreshGggLogin();
+  window.nyxih.onCompanionView?.((payload) => {
+    if (payload?.view) setView(payload.view, { force: true });
+  });
+  void refreshGggAccount();
 }
 
 /* ---------- boot ---------- */
@@ -673,7 +645,7 @@ async function boot() {
   ctx.companionGuideOpen = false;
 
   bindChrome();
-  bindGggLogin();
+  bindGggAccount();
   setView('mini', { persist: false, force: true });
   renderChrome();
 
@@ -715,7 +687,7 @@ window.nyxih.onState((next) => {
   const gameChanged = !ctx.state || ctx.state.settings.gameProfile !== next.settings.gameProfile;
   applyState(next, { renderView: gameChanged });
   if (gameChanged) {
-    void refreshGggLogin();
+    void refreshGggAccount();
     loadTracker().then(() => {
       renderActive();
     });

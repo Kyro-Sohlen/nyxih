@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-18 — 1.0.6 implemented: one GGG login, account view, GGG-only current-league lists
+- **Task / why:** finish the central GGG login properly after Qwen's rail/cookie-only attempt failed: one login, real GGG account view, character name in Trade/Services, no Client.txt masquerading as characters, clean login every time, better Client.txt discovery.
+- **Changed:** Companion top-bar `#ggg-account-btn` + new `views/account.js` (Refresh, Log out, Auto/manual dropdown, Locate Client.txt); PoE 2 login URL `/login?redir=/`; validated auth with clean-session reset before every login; `withActiveCharacter`; Trade/Services headers show character/Login and open the account view; Services identity/Post are GGG-only with login prompts; `selectCurrentLeagueCharacters` + deleted filtering + roster `latest`; all-drive/Epic/App Paths probes; tests/audit/smoke/docs/screenshots updated.
+- **Verified:** tests 538/538 (including current-league selection); overlay audit 126; release-notes checker ok; `validate:data` 2 valid/31 warnings; source smoke `SMOKE_OK` (account view screenshot inspected; Services GGG identity flow, search and community checks passed; 0 renderer errors); final local NSIS build `dist-109/Nyxih-1.0.6-setup.exe` (145,500,780 bytes, SHA-256 `b104...f43ba`), installed and launched as 1.0.6.0; user state restored (`settings.json` identical to backup).
+- **Commit / push:** not yet (working tree, version 1.0.6). **Open / next:** user must test live GGG login/current 4-character list; then commit/tag/release. See `Memory/HANDOFF.md`.
+- **Notes:** smoke's Trade Search now starts from an explicit PoE1 profile and polls suggestions (independent of saved profile/network timing); `ELECTRON_RUN_AS_NODE=1` is set in this harness—clear it before launching the installed app. Official latest remains 1.0.5.
+
 ## 2026-12-18 — Post-1.0.5 evidence: topbar false "logged in", 7 Client.txt fallback vs 4 GGG characters
 - **Reported:** on 1.0.5, Companion topbar says `GGG · Logged in`, Services modal says log in (and points to central button); dropdown lists 7 entries all `· Client.txt` (old/deleted history) while the PoE 2 account has 4 characters. `Link identity` still shown because Services is unlinked (separate state). User budget 0.17 cent; no code started.
 - **Docs updated:** `docs/QWEN-TASK-CENTRAL-GGG-LOGIN.md` (next fix now 1.0.6; latest evidence; Client.txt vs GGG separation; preserve 1.0.5 cleanup; tests/audit current state), `AGENTS.md`, this log. No code/tests/release.
@@ -90,6 +97,14 @@
 - **Notes:** backend 0.1.2 deployed before 1.0.0 era.
 
 ---
+
+## 2026-12-18 — 1.0.6 code complete, build blocked by Windows Defender EBUSY
+- **Task:** Implement central GGG login + validated auth + character list fix for 1.0.6.
+- **Changed:** 19 files (9 from previous agent + 10 from this session). See CHANGELOG for details.
+- **Verified:** tests 47/47 (community-links + services-ui), 1/1 (licensing); overlay audit 126/126; validate:data 2/31; git diff --check clean.
+- **Build:** blocked by persistent EBUSY lock on `dist\win-unpacked.tmp\resources\default_app.asar` — Windows Defender scanning the electron binary during extraction. Cannot resolve from this session.
+- **Next:** User to build locally after closing Nyxih/Electron and adding project to Defender exclusions. Then test: rail icon status, central login popup, 4-vs-7 character fix, Trade/Services auth sync. After user approval: commit, tag, CI, release.
+- **Open:** local build + install + live character check.
 
 ## Historical entries before 1.0.0
 See `Development/CHANGELOG.md` (long history) and old `Memory/SESSION_LOG.md` / `Memory/DECISIONS.md` (historical, pre-2026-12-15). Do not treat old session logs as current.

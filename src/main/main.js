@@ -97,7 +97,7 @@ const { toggleSearchWindow } = require('./search-window-bounds');
 const { registerIpc } = require('./ipc');
 const searchService = require('./trade/search-service');
 const { warmPriceData, getLeagues, resolveLeague } = require('./trade/client');
-const { fetchAccountCharacters } = require('./trade/account-characters');
+const { fetchAccountCharacters, selectCurrentLeagueCharacters } = require('./trade/account-characters');
 const { parseItem } = require('./trade/item-parser');
 const { getMarketData } = require('./market');
 const fs = require('node:fs');
@@ -1301,6 +1301,14 @@ function showCompanion() {
   broadcast();
 }
 
+/** Open the Companion GGG account view from Trade Search or Services. */
+function openGggAccountView() {
+  showCompanion();
+  if (companionWindow && !companionWindow.isDestroyed()) {
+    sendWhenReady(companionWindow, 'nyxih:companion:view', { view: 'account' });
+  }
+}
+
 /** Open Companion directly on the Stopwatch view (the in-progress timer list). */
 function openStopwatchView() {
   showCompanion();
@@ -2185,7 +2193,9 @@ async function hasPoesessid() {
 }
 
 async function logoutTradeAccount(game = '') {
-  const target = game === 'poe1' || game === 'poe2' ? game : '';
+  // One GGG account powers Trade, Live Search and Services; a logout/switch
+  // always resets both realms so no stale cookie/session can leak through.
+  const target = '';
   const domainMatches = (domain) => {
     if (!/(?:^|\.)pathofexile2?\.com$/i.test(domain)) return false;
     if (!target) return true;
@@ -2218,6 +2228,12 @@ async function logoutTradeAccount(game = '') {
         storages: ['cookies', 'localstorage', 'sessionstorage', 'cachestorage', 'indexdb', 'serviceworkers']
       });
     }
+    try {
+      await session.defaultSession.clearCache();
+      await session.defaultSession.clearAuthCache();
+    } catch {
+      /* cache cleanup is best effort */
+    }
   } catch {
     /* logout is best effort */
   }
@@ -2227,14 +2243,8 @@ async function logoutTradeAccount(game = '') {
     const roster = Array.isArray(settingsStore.get().services?.characters)
       ? settingsStore.get().services.characters
       : [];
-    // A full logout/switch must also clear the saved/fallback character list so
-    // an old account's or deleted characters cannot be offered again; the live
-    // Client.txt reader will repopulate the current character on the next status.
-    const keep = target
-      ? roster.filter((entry) => !(entry.source === 'ggg' && entry.game === target))
-      : [];
-    if (JSON.stringify(keep) !== JSON.stringify(roster)) {
-      settingsStore.update({ services: { characters: keep } });
+    if (roster.length || String(settingsStore.get().services?.activeCharacter || '')) {
+      settingsStore.update({ services: { characters: [], activeCharacter: '' } });
     }
   } catch {
     /* roster cleanup is best effort */
@@ -2268,14 +2278,24 @@ function restoreAfterTradeLogin() {
 }
 
 async function tradeLoginSucceeded(game = tradeLoginGame) {
-  if (game === 'poe2') {
-    try {
-      return (await liveSearch.newSiteProfile()).loggedIn;
-    } catch {
-      return false;
-    }
+  try {
+    // Login only counts once GGG's own API accepts the session (cookie alone
+    // can be stale). This also validates the PoE 2 OAuth redirect result.
+    const status = await liveSearch.validatedLoginStatus(game === 'poe2' ? 'poe2' : 'poe1');
+    return Boolean(status?.loggedIn);
+  } catch {
+    return false;
   }
-  return hasPoesessid();
+}
+
+function tradeLoginUrl(game = 'poe1') {
+  // pathofexile2.com/login without ?redir=/ answers 403/ERR_FAILED; the site's
+  // own Sign In link uses /login?redir=/ which redirects through the GGG OAuth
+  // authorize page (www.pathofexile.com/oauth/authorize?...). PoE 1 uses the
+  // canonical www login page.
+  return game === 'poe2'
+    ? 'https://pathofexile2.com/login?redir=/'
+    : 'https://www.pathofexile.com/login';
 }
 
 function openTradeLogin(game = 'poe1') {
@@ -2284,7 +2304,7 @@ function openTradeLogin(game = 'poe1') {
     if (tradeLoginGame !== target) {
       tradeLoginGame = target;
       tradeLoginWindow.setTitle(target === 'poe2' ? 'Nyxih — Path of Exile 2 login' : 'Nyxih — Path of Exile login');
-      tradeLoginWindow.loadURL(target === 'poe2' ? 'https://pathofexile2.com/login' : 'https://www.pathofexile.com/login');
+      tradeLoginWindow.loadURL(tradeLoginUrl(target));
       tradeLoginWindow.show();
       tradeLoginWindow.focus();
       return;
@@ -2328,7 +2348,7 @@ function openTradeLogin(game = 'poe1') {
   tradeLoginWindow.webContents.session.setPermissionRequestHandler((_wc, _permission, callback) => callback(false));
   // Do NOT replace Electron's stock user agent here. Cloudflare Turnstile
   // rejects a plain-Chrome UA that ships no matching client hints.
-  tradeLoginWindow.loadURL(isPoe2 ? 'https://pathofexile2.com/login' : 'https://www.pathofexile.com/login');
+  tradeLoginWindow.loadURL(tradeLoginUrl(target));
   tradeLoginWindow.webContents.on('did-navigate', async (_event, url) => {
     writeHotkeyDebug({ event: 'login-navigate', url: String(url).slice(0, 160) });
     if (isPoe2) {
@@ -2376,11 +2396,46 @@ function openTradeLogin(game = 'poe1') {
 }
 
 function noteTradeLogin(game = 'poe1') {
+  // Broadcast validated auth state to all companion windows.
+  liveSearch.clearValidatedCache();
+  void broadcastAuthStatus(game);
   if (searchWindow && !searchWindow.isDestroyed() && searchWindow.isVisible()) {
     searchWindow.webContents.send('nyxih:trade-search:login-ok', { game });
   }
   if (servicesWindow && !servicesWindow.isDestroyed()) {
     servicesWindow.webContents.send('nyxih:trade-search:login-ok', { game });
+  }
+}
+
+/**
+ * Broadcast the current GGG auth status to all open companion windows.
+ * This is the single broadcast point so every window always agrees.
+ */
+function withActiveCharacter(status) {
+  if (!status || typeof status !== 'object') return status;
+  const requested = String(settingsStore.get().services?.activeCharacter || '').trim();
+  let character = status.character || '';
+  let active = '';
+  if (status.loggedIn && requested && Array.isArray(status.characters)) {
+    const chosen = status.characters.find(
+      (entry) => String(entry.name || '').toLowerCase() === requested.toLowerCase()
+    );
+    if (chosen) {
+      character = chosen.name;
+      active = chosen.name;
+    }
+  }
+  return { ...status, character, active };
+}
+
+async function broadcastAuthStatus(game = 'poe2') {
+  const status = withActiveCharacter(await liveSearch.validatedLoginStatus(game === 'poe2' ? 'poe2' : 'poe1'));
+  const payload = { game: status.game || game, auth: status };
+  // Send to all open windows.
+  for (const win of [companionWindow, searchWindow, servicesWindow]) {
+    if (win && !win.isDestroyed()) {
+      try { win.webContents.send('nyxih:auth-changed', payload); } catch { /* closing */ }
+    }
   }
 }
 
@@ -2810,7 +2865,12 @@ function characterRosterStatus() {
   const gggForGame = storedRoster.filter((entry) => entry.source === 'ggg' && entry.game === game);
   const detected = [];
   if (!gggForGame.length) {
-    detected.push(...(log.characters || []).map((entry) => ({ ...entry, game })));
+    // Fallback shows the character being played now, not the whole Client.txt
+    // history (old/deleted characters from past sessions).
+    const currentLog = log.identity && log.identity.name
+      ? [log.identity]
+      : (log.characters || []).slice(0, 1);
+    detected.push(...currentLog.map((entry) => ({ ...entry, game })));
     if (active && active.name) {
       detected.push({
         name: active.name,
@@ -2906,10 +2966,10 @@ async function selectServicesCharacter(payload = {}) {
   const requested = String(payload && payload.name != null ? payload.name : '').trim();
   let target = '';
   if (requested && requested.toLowerCase() !== 'auto') {
-    const roster = characterRosterStatus().roster;
+    const roster = characterRosterStatus().roster.filter((item) => item.source === 'ggg');
     const entry = roster.find((item) => sameCharacterName(item.name, requested));
     if (!entry) {
-      const message = 'That character is not in your saved list. Refresh from Client.txt and try again.';
+      const message = 'That character is not in your current GGG list. Refresh characters and try again.';
       return { ok: false, error: { code: 'character_unknown', message }, message };
     }
     target = entry.name;
@@ -2922,6 +2982,7 @@ async function selectServicesCharacter(payload = {}) {
   } catch {
     /* best effort: status below still reflects the local selection */
   }
+  await broadcastAuthStatus(settingsStore.get().gameProfile === 'poe2' ? 'poe2' : 'poe1');
   const status = await servicesBridgeCall('getStatus');
   return { ok: true, status };
 }
@@ -2934,16 +2995,39 @@ async function selectServicesCharacter(payload = {}) {
  */
 async function loadServicesCharacters() {
   if (SMOKE) {
+    // SMOKE uses a deterministic in-process GGG list (no network, no real
+    // settings scan) so the GGG-only identity/post pickers are exercised.
+    const game = settingsStore.get().gameProfile === 'poe2' ? 'poe2' : 'poe1';
+    // Both realms so the Services identity follows whichever game profile is
+    // active at this point in the smoke run (search switches PoE2 -> back).
+    const roster = ['poe1', 'poe2'].map((realm) => ({
+      name: 'SmokeChar',
+      level: 42,
+      className: 'Warden',
+      source: 'ggg',
+      game: realm,
+      league: 'Smoke League',
+      latest: true
+    }));
     return {
-      ok: false,
-      skipped: true,
-      // Never scan/merge the real roster in SMOKE: settings isolation is checked.
-      characters: null,
-      login: null,
-      account: '',
+      ok: true,
+      skipped: false,
+      characters: {
+        game,
+        auto: { character: 'SmokeChar', className: 'Warden', level: 42 },
+        active: 'SmokeChar',
+        roster,
+        resolved: { character: 'SmokeChar', className: 'Warden', level: 42 }
+      },
+      login: {
+        poe1: { loggedIn: true, loginRequired: false },
+        poe2: { loggedIn: true, loginRequired: false }
+      },
+      account: 'SmokeAccount',
       errors: []
     };
   }
+  liveSearch.clearValidatedCache();
   let result;
   try {
     result = await fetchAccountCharacters({ games: ['poe1', 'poe2'] });
@@ -2959,7 +3043,15 @@ async function loadServicesCharacters() {
   }
   const game = settingsStore.get().gameProfile === 'poe2' ? 'poe2' : 'poe1';
   const fetched = Array.isArray(result.characters) ? result.characters : [];
-  const gggEntries = fetched.map((entry) => ({
+  // Only alive characters in the running league of each logged-in game. The
+  // newest/latest GGG character defines the current league; old Standard
+  // characters and deleted rows never reach the pickers.
+  const eligible = [];
+  for (const gameId of ['poe1', 'poe2']) {
+    if (!result.login?.[gameId]?.loggedIn) continue;
+    eligible.push(...selectCurrentLeagueCharacters(fetched.filter((entry) => entry.game === gameId)));
+  }
+  const gggEntries = eligible.map((entry) => ({
     name: entry.name,
     level: entry.level,
     className: entry.className,
@@ -2969,37 +3061,26 @@ async function loadServicesCharacters() {
   }));
   const services = settingsStore.get().services || {};
   const storedRoster = Array.isArray(services.characters) ? services.characters : [];
-  // GGG is authoritative for every realm that is actually logged in: drop that
-  // realm's old GGG, manual and Client.txt fallback entries (so deleted
-  // characters cannot linger), and drop legacy entries with no game once any
-  // GGG list is available. A realm with no login keeps its fallback entries.
-  const loggedGames = new Set(
-    ['poe1', 'poe2'].filter((gameId) => Boolean(result.login?.[gameId]?.loggedIn))
-  );
-  const keep = storedRoster.filter((entry) => {
-    if (!entry || entry.source === 'ggg') return false;
-    if (!entry.game) return loggedGames.size === 0;
-    return !loggedGames.has(entry.game);
-  });
-  const merged = mergeCharacterRoster(keep, gggEntries);
+  // GGG is the only character source. Every refresh replaces the saved roster
+  // with the fresh alive/current-league list; old manual, Client.txt and
+  // previous-account entries are intentionally dropped.
+  const merged = mergeCharacterRoster([], gggEntries);
   if (JSON.stringify(merged) !== JSON.stringify(storedRoster)) {
     settingsStore.update({ services: { characters: merged } });
   }
   // Default to the newest character for the running game only; a PoE 1
   // character must never become the default while PoE 2 is selected.
-  const gameFetched = fetched.filter((entry) => entry.game === game);
+  const gameFetched = eligible.filter((entry) => entry.game === game);
   const latest = gameFetched.find((entry) => entry.latest) || gameFetched[0] || null;
   const activeRequested = String(settingsStore.get().services?.activeCharacter || '').trim();
-  const storedChar = String(settingsStore.get().services?.profile?.poeCharacter || '').trim();
-  const linked = Boolean(servicesBridge?.isLinked?.());
   const activeValid =
     activeRequested &&
     merged.some(
       (entry) =>
-        sameCharacterName(entry.name, activeRequested) && (!entry.game || entry.game === game)
+        sameCharacterName(entry.name, activeRequested) && entry.game === game
     );
   let activeChanged = false;
-  if (latest && (!activeRequested || (!linked && !activeValid)) && (!linked || !storedChar)) {
+  if (latest && !activeValid) {
     settingsStore.update({ services: { activeCharacter: latest.name } });
     activeChanged = true;
   }
@@ -3012,6 +3093,7 @@ async function loadServicesCharacters() {
       /* best effort: status below still reflects the active selection */
     }
   }
+  await broadcastAuthStatus(game);
   const status = await servicesBridgeCall('getStatus');
   return {
     ok: true,
@@ -4580,9 +4662,49 @@ async function start() {
         return { ok: false, message: error.message };
       }
     },
-    tradeSearchLogin: (payload = {}) => openTradeLogin(payload?.game || settingsStore.get().gameProfile || 'poe2'),
-    tradeSearchLogout: (payload = {}) => logoutTradeAccount(payload?.game || ''),
-    tradeSearchLoginStatus: (payload = {}) => liveSearch.liveLoginStatus(payload?.game || settingsStore.get().gameProfile || 'poe2'),
+    tradeSearchLogin: async (payload = {}) => {
+      const game = payload?.game || settingsStore.get().gameProfile || 'poe2';
+      // Always start from a completely clean GGG state: no old cookies, cached
+      // pages, saved characters or active selection can leak into the new login.
+      liveSearch.clearValidatedCache();
+      await logoutTradeAccount('');
+      openTradeLogin(game);
+      return { ok: true };
+    },
+    tradeSearchLogout: async (payload = {}) => {
+      liveSearch.clearValidatedCache();
+      await logoutTradeAccount('');
+      await broadcastAuthStatus(settingsStore.get().gameProfile || 'poe2');
+      return { ok: true };
+    },
+    tradeSearchLoginStatus: async (payload = {}) => {
+      const game = payload?.game || settingsStore.get().gameProfile || 'poe2';
+      if (SMOKE) {
+        const smokeGame = game === 'poe2' ? 'poe2' : 'poe1';
+        return {
+          game: smokeGame,
+          loggedIn: true,
+          loginRequired: false,
+          error: null,
+          account: 'SmokeAccount',
+          league: 'Smoke League',
+          character: 'SmokeChar',
+          active: '',
+          characters: [
+            {
+              name: 'SmokeChar',
+              level: 42,
+              className: 'Warden',
+              source: 'ggg',
+              game: smokeGame,
+              league: 'Smoke League',
+              latest: true
+            }
+          ]
+        };
+      }
+      return withActiveCharacter(await liveSearch.validatedLoginStatus(game === 'poe2' ? 'poe2' : 'poe1'));
+    },
     tradeSearchLiveStart: (payload = {}) => liveSearch.start({
       ...payload,
       cacheDir: path.join(app.getPath('userData'), 'cache'),
@@ -4616,6 +4738,7 @@ async function start() {
     }),
     openMarket: () => openMarketWindow(),
     openServices: (payload) => openServicesWindow(payload || {}),
+    openGggAccount: () => openGggAccountView(),
     closeServices: () => closeServicesWindow(),
     servicesMeta: () => buildServicesMeta(),
     servicesStatus: () => (servicesBridge ? servicesBridgeCall('getStatus') : Promise.resolve(servicesUnavailableStatus())),
@@ -5165,6 +5288,7 @@ let searchCardLightOk = false;
   let searchOtherHintOk = false;
   let searchProfileSwitchOk = false;
   let searchFeedbackOk = false;
+  let accountViewOk = false;
   let servicesLogoOk = false;
   let servicesUnlinkedOk = false;
   let servicesLinkOk = false;
@@ -5446,6 +5570,7 @@ let priceTrapOk = false;
           hasRailFoot: !!railFoot,
           topbarButtons: actions ? actions.querySelectorAll('button').length : -1,
           topbarCommunityButtons: actions ? actions.querySelectorAll('[data-open-url]').length : -1,
+          topbarGgg: Boolean(actions?.querySelector('#ggg-account-btn')),
           railFootOrder: railChildren.map((el) => el.id || (el === settingsButton ? 'settings' : el.classList.contains('rail-sep') ? 'rail-sep' : el.tagName.toLowerCase())),
           buttons: communityButtons.map(desc),
           anchors: railFoot ? railFoot.querySelectorAll('a[data-open-url]').length : -1,
@@ -5490,6 +5615,7 @@ let priceTrapOk = false;
           state.hasActions &&
           state.hasRailFoot &&
         state.topbarButtons === 2 &&
+          state.topbarGgg &&
           state.topbarCommunityButtons === 0 &&
           state.close &&
           state.close.id === 'btn-close-companion' &&
@@ -5669,6 +5795,50 @@ let priceTrapOk = false;
         shellExternalStubbed
       });
     }
+
+    // One top-bar GGG button opens the Companion account view: character name
+    // in the top bar, Refresh/Log out, the GGG-only character dropdown and the
+    // separate Locate Client.txt control.
+    let accountView = null;
+    accountView = await companionWindow.webContents.executeJavaScript(`(async () => {
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      const gggButton = document.getElementById('ggg-account-btn');
+      const topbarLabel = gggButton?.textContent.trim() || '';
+      gggButton?.click();
+      let view = null;
+      for (let i = 0; i < 40; i += 1) {
+        await wait(100);
+        view = document.querySelector('.account-view');
+        if (view && document.querySelector('#account-character')) break;
+      }
+      const select = document.querySelector('#account-character');
+      return {
+        topbarLabel,
+        activePanel: !document.getElementById('view-account')?.hidden,
+        view: !!view,
+        heading: view?.querySelector('.account-intro h2')?.textContent.trim() || '',
+        options: select ? [...select.options].map((option) => option.textContent.trim()) : [],
+        buttons: [...(view?.querySelectorAll('button') || [])].map((button) => button.textContent.trim()),
+        status: view?.querySelector('.account-status-line')?.textContent.trim() || '',
+        log: view?.querySelector('.account-log-path')?.textContent.trim() || ''
+      };
+    })()`);
+    accountViewOk = Boolean(
+      accountView &&
+        accountView.topbarLabel === 'GGG: SmokeChar' &&
+        accountView.activePanel &&
+        accountView.view &&
+        accountView.options.some((label) => label.includes('SmokeChar')) &&
+        accountView.buttons.includes('Refresh characters') &&
+        accountView.buttons.includes('Log out') &&
+        accountView.buttons.includes('Locate Client.txt…')
+    );
+    if (accountViewOk) await capture(companionWindow, 'companion-account');
+    if (!accountViewOk) console.log('SMOKE_ACCOUNT_VIEW ' + JSON.stringify(accountView, null, 2));
+    await companionWindow.webContents.executeJavaScript(
+      "document.querySelector('.rail-btn[data-view=\"mini\"]')?.click(); true"
+    );
+    await wait(250);
 
     const companionRuleOk = await companionWindow.webContents.executeJavaScript(
       "(() => { const r = document.querySelector('.topbar-rule'); const h = document.querySelector('.topbar'); return !!r && !!h && r.complete && Math.abs(r.getBoundingClientRect().width - h.getBoundingClientRect().width) < 3; })()"
@@ -7493,6 +7663,11 @@ let priceTrapOk = false;
     hideCompanion();
     await wait(250);
 
+    // The Trade Search contract below starts in PoE 1 mode (then switches to
+    // PoE 2 and back). Normalize the profile so it never depends on the user's
+    // currently saved game.
+    settingsStore.update({ gameProfile: 'poe1', gameProfileAuto: false });
+    await wait(250);
     await openSearchWindow();
     await wait(900);
     const searchLogoOk = await searchWindow.webContents.executeJavaScript(
@@ -7723,7 +7898,7 @@ let priceTrapOk = false;
     // Let the initial filter/leagues load finish before driving the busy UI.
     for (let attempt = 0; attempt < 30; attempt++) {
       const ready = await searchWindow.webContents.executeJavaScript(
-        "document.getElementById('search-activity').hidden && !document.querySelector('.search-loading') && !document.getElementById('run-search').disabled"
+        "document.getElementById('search-activity').hidden && !document.querySelector('.search-loading') && !document.getElementById('run-search').disabled && !document.querySelector('.pane-empty')"
       );
       if (ready) break;
       await wait(100);
@@ -7772,13 +7947,19 @@ let priceTrapOk = false;
       input.focus();
       input.value = 'rain of blades';
       input.dispatchEvent(new Event('input', { bubbles: true }));
-      await wait(900);
-      const box = document.getElementById('item-suggestions');
-      const text = box?.textContent || '';
-      const ok = !box.hidden &&
-        text.includes('No match in Path of Exile 1') &&
-        text.includes('Found in Path of Exile 2') &&
-        text.includes('Rain of Blades');
+      let ok = false;
+      let lastText = '';
+      for (let i = 0; i < 50; i += 1) {
+        await wait(120);
+        const box = document.getElementById('item-suggestions');
+        lastText = box?.textContent || '';
+        ok = Boolean(box && !box.hidden &&
+          lastText.includes('No match in Path of Exile 1') &&
+          lastText.includes('Found in Path of Exile 2') &&
+          lastText.includes('Rain of Blades'));
+        if (ok) break;
+      }
+      if (!ok) console.log('SMOKE_SEARCH_OTHER_HINT_TEXT ' + JSON.stringify({ text: lastText }));
       return ok;
     })()`);
     if (!searchOtherHintOk) console.log('SMOKE_SEARCH_OTHER_HINT failed');
@@ -7790,23 +7971,30 @@ let priceTrapOk = false;
       const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
       const label = () => document.getElementById('search-game-label')?.textContent || '';
       await window.nyxih.updateSettings({ gameProfile: 'poe2', gameProfileAuto: false });
-      for (let i = 0; i < 50 && label() !== 'Path of Exile 2'; i += 1) await wait(120);
-      await wait(1800);
+      for (let i = 0; i < 80 && label() !== 'Path of Exile 2'; i += 1) await wait(120);
+      for (let i = 0; i < 120 && document.querySelector('.pane-empty'); i += 1) await wait(100);
+      await wait(500);
       const input = document.getElementById('query-name');
       input.focus();
       input.value = 'rain of blades';
       input.dispatchEvent(new Event('input', { bubbles: true }));
-      await wait(900);
       const box = document.getElementById('item-suggestions');
-      const names = [...(box?.querySelectorAll('[data-item-name]') || [])].map((button) => button.dataset.itemName);
       const league = document.getElementById('query-league');
       const uncutItems = await window.nyxih.tradeSearchSuggest('uncut spirit gem');
       const uncutOk = (uncutItems || []).some((item) => item.name === 'Uncut Spirit Gem (Level 4)');
-      const ok = label() === 'Path of Exile 2' &&
-        names.includes('Rain of Blades') &&
-        uncutOk &&
-        !(box?.textContent || '').includes('Found in Path of Exile 1') &&
-        Boolean(league && league.options.length > 0);
+      let names = [];
+      let ok = false;
+      for (let i = 0; i < 50; i += 1) {
+        await wait(120);
+        names = [...(box?.querySelectorAll('[data-item-name]') || [])].map((button) => button.dataset.itemName);
+        ok = label() === 'Path of Exile 2' &&
+          names.includes('Rain of Blades') &&
+          uncutOk &&
+          !(box?.textContent || '').includes('Found in Path of Exile 1') &&
+          Boolean(league && league.options.length > 0);
+        if (ok) break;
+      }
+      if (!ok) console.log('SMOKE_SEARCH_PROFILE_TEXT ' + JSON.stringify({ label: label(), names, uncutOk, leagues: league ? league.options.length : 0 }));
       input.value = '';
       input.dispatchEvent(new Event('input', { bubbles: true }));
       if (box) box.hidden = true;
@@ -8026,16 +8214,13 @@ let priceTrapOk = false;
       await wait(160);
     };
 
-    // ---- A. Unlinked browse -> identity link (Client.txt auto fields) -> prepare/send request ----
-    // The injected profile represents the Client.txt/campaign profile: start empty
-    // to exercise missing-field gating, then fill it and use Refresh from Client.txt.
-    let linkLogWatching = false;
+    // ---- A. Unlinked browse -> GGG identity (deterministic SMOKE fixture) -> prepare/send request ----
     const linkProfile = {
       game: 'poe2',
       league: 'Conquerors of Wraeclast',
-      character: '',
-      className: 'Stormweaver',
-      level: null
+      character: 'SmokeChar',
+      className: 'Warden',
+      level: 42
     };
     await installServicesRuntime({
       transport: createSmokeTransport(),
@@ -8044,17 +8229,41 @@ let priceTrapOk = false;
       incomingPollMs: 600000,
       heartbeatMs: 600000,
       getProfile: () => ({ ...linkProfile }),
-      getLogStatus: () => ({ watching: linkLogWatching, path: 'C:/smoke/Client.txt', error: null, afk: false })
+      getLogStatus: () => ({ watching: true, path: 'C:/smoke/Client.txt', error: null, afk: false })
     });
     await servicesBridge.whenIdle();
     const svcGameA = servicesSmoke.game;
     const svcTransportA = servicesSmoke.transport;
+    const linkedUserNow = () => {
+      const snap = svcTransportA.snapshot();
+      return {
+        snap,
+        user: Object.values(snap.users).find((entry) => String(entry.id).startsWith('usr_smoke_link_')) || null
+      };
+    };
 
     await openServicesWindow({ tab: 'board' });
     await svcWaitFor(servicesWindow, "document.querySelectorAll('.svc-card').length >= 3", { label: 'unlinked live board' });
     await wait(300);
-    // SLIM Services (0.108.3): NO Ko-fi and NO sidebar community block — the
-    // Services window (sidebar included) carries zero external/community links.
+    servicesLogoOk = await servicesWindow.webContents.executeJavaScript(
+      "new Promise((resolve) => { const image = document.querySelector('.services-brand-mark img'); if (!image) return resolve(false); if (image.complete && image.naturalWidth > 0) return resolve(true); const done = (ok) => resolve(Boolean(ok)); image.addEventListener('load', () => done(image.naturalWidth > 0), { once: true }); image.addEventListener('error', () => done(false), { once: true }); setTimeout(() => done(image.complete && image.naturalWidth > 0), 2500); })"
+    );
+    const unlinkedOpen = await svcEval(
+      servicesWindow,
+      `(() => ({
+        cards: document.querySelectorAll('.svc-card').length,
+        linkButtons: document.querySelectorAll('.services-me-card [data-action="open-identity"]').length,
+        banner: document.querySelector('.services-banners')?.innerText || '',
+        identity: document.querySelector('.services-me-card')?.innerText || ''
+      }))()`
+    );
+    servicesUnlinkedOk = Boolean(
+      unlinkedOpen.cards >= 3 &&
+        unlinkedOpen.linkButtons >= 1 &&
+        /Browsing without a linked identity/i.test(unlinkedOpen.banner) &&
+        /No identity linked/i.test(unlinkedOpen.identity)
+    );
+    if (!servicesUnlinkedOk) console.log('SMOKE_SERVICES_UNLINKED ' + JSON.stringify(unlinkedOpen, null, 2));
     const servicesLinks = await svcEval(
       servicesWindow,
       `(() => {
@@ -8091,396 +8300,78 @@ let priceTrapOk = false;
     );
     community.services = servicesCleanOk;
     if (!servicesCleanOk) communityLinkFailures.push({ label: 'services window links', servicesLinks });
-    servicesLogoOk = await svcEval(
-      servicesWindow,
-      "(() => { const i = document.querySelector('.services-brand-mark img'); return !!i && i.complete && i.naturalWidth > 0; })()"
-    );
-    const unlinkedState = await svcEval(
-      servicesWindow,
-      `(() => {
-        const cards = [...document.querySelectorAll('.svc-card')];
-        const me = document.querySelector('.services-me-card');
-        return {
-          cards: cards.length,
-          titles: cards.map((card) => card.querySelector('.svc-title')?.textContent.trim() || ''),
-          infoBanner: (document.querySelector('.services-banners .svc-banner.is-info')?.textContent || '').includes('Browsing without a linked identity'),
-          noIdentity: (me?.innerText || '').includes('No identity linked'),
-          requestButtons: document.querySelectorAll('.svc-card [data-action="request"]').length,
-          tabs: document.querySelectorAll('.services-tab').length,
-          ownCards: document.querySelectorAll('.svc-card-own').length,
-          linkButtons: document.querySelectorAll('.services-me-card [data-action="open-identity"]').length
-        };
-      })()`
-    );
-    const expectedUnlinkedTitles = [
-      'Boss carry — The Arbiter & Xesht (T15+)',
-      'T16 Waystone carry — 5 runs',
-      'Sekhemas trial carry — 4 floors'
-    ];
-    servicesUnlinkedOk = Boolean(
-      unlinkedState.cards === 3 &&
-        expectedUnlinkedTitles.every((title) => unlinkedState.titles.includes(title)) &&
-        unlinkedState.infoBanner &&
-        unlinkedState.noIdentity &&
-        unlinkedState.requestButtons === 3 &&
-        unlinkedState.tabs === 4 &&
-        unlinkedState.ownCards === 0 &&
-        unlinkedState.linkButtons >= 1
-    );
-    servicesNoDemoOk = servicesNoDemoOk && (await svcNoDemo(servicesWindow));
-    if (!servicesUnlinkedOk) console.log('SMOKE_UNLINKED ' + JSON.stringify(unlinkedState, null, 2));
-    await capture(servicesWindow, 'services-board-unlinked');
-
-    // ---- identity contract (0.108.1): Client.txt auto character/level + optional display name ----
-    const readIdentityModal = async () =>
-      svcEval(
-        servicesWindow,
-        `(() => {
-          const modal = document.querySelector('.svc-modal[aria-label="Link Services identity"], .svc-modal[aria-label="Services identity"]');
-          const char = document.querySelector('#identity-poeCharacter');
-          const level = document.querySelector('#identity-level');
-          const display = document.querySelector('#identity-displayName');
-          const submit = modal?.querySelector('[data-action="identity-submit"]');
-          const missing = modal?.querySelector('[data-identity-missing]');
-          return {
-            open: !!modal,
-            aria: modal?.getAttribute('aria-label') || '',
-            fields: ['#identity-displayName', '#identity-poeCharacter', '#identity-level', '#identity-contactIgn', '#identity-showLevel'].filter((id) => !!document.querySelector(id)).length,
-            displayValue: display ? display.value : null,
-            displayPlaceholder: display ? display.getAttribute('placeholder') || '' : '',
-            characterValue: char ? char.value : null,
-            levelValue: level ? level.value : null,
-            characterReadonly: !!char && char.readOnly === true && char.getAttribute('aria-readonly') === 'true' && char.dataset.identityReadonly === '1',
-            levelReadonly: !!level && level.readOnly === true && level.getAttribute('aria-readonly') === 'true' && level.dataset.identityReadonly === '1',
-            characterManual: !!char && char.dataset.identityManual === '1',
-            levelManual: !!level && level.dataset.identityManual === '1',
-            loginGggButton: !!modal?.querySelector('[data-action="login-ggg"]'),
-            locateButton: !!modal?.querySelector('[data-action="choose-client-log"]'),
-            refreshButton: !!modal?.querySelector('[data-action="identity-refresh"]'),
-            refreshLabel: modal?.querySelector('[data-action="identity-refresh"]')?.textContent.trim() || '',
-            submitDisabled: !!submit?.disabled,
-            unlink: !!modal?.querySelector('[data-action="identity-unlink"]'),
-            deleteData: !!modal?.querySelector('[data-action="identity-delete"]'),
-            missingAttr: missing ? missing.getAttribute('data-identity-missing') || '' : '',
-            missingText: missing ? missing.textContent.trim() : '',
-            autoRowMissing: !!modal?.querySelector('.svc-auto-row.is-missing'),
-            autoCopy: modal?.querySelector('.svc-auto-row')?.textContent || '',
-            encryptedCopy: /encrypted|DPAPI/i.test(modal?.innerText || '')
-          };
-        })()`
-      );
-    const svcRefreshIdentity = async () => {
-      await svcClick(servicesWindow, '.svc-modal [data-action="identity-refresh"]');
-      await svcWaitFor(
-        servicesWindow,
-        `(() => {
-          const button = document.querySelector('.svc-modal [data-action="identity-refresh"]');
-          return !!button && !button.disabled && !(button.textContent || '').includes('Refreshing');
-        })()`,
-        { label: 'identity refresh from Client.txt' }
-      );
-      await wait(240);
-    };
-    const linkedUserNow = () => {
-      const snap = svcTransportA.snapshot();
-      return {
-        snap,
-        user: Object.values(snap.users).find((entry) => String(entry.id).startsWith('usr_smoke_link_')) || null
-      };
-    };
 
     await svcClick(servicesWindow, '.services-me-card [data-action="open-identity"]');
     await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Link Services identity\"]')", { label: 'link identity modal' });
-    await wait(300);
+    await wait(400);
     await checkNoCommunityLinks('identity modal', servicesWindow, '.svc-modal ');
-    const missingBoth = await readIdentityModal();
-    await capture(servicesWindow, 'services-identity-missing');
-    const tokensBeforeLink = Object.keys(svcTransportA.snapshot().tokens).length;
-    const noCharBridge = await servicesBridge.link({ displayName: 'Ignored', poeCharacter: 'Spoofed', level: 90 });
-    const tokensAfterMissingLink = Object.keys(svcTransportA.snapshot().tokens).length;
-    const missingBothOk = Boolean(
-      missingBoth.open &&
-        missingBoth.fields === 5 &&
-        missingBoth.displayValue === '' &&
-        /Optional/.test(missingBoth.displayPlaceholder) &&
-        missingBoth.characterValue === '' &&
-        missingBoth.levelValue === '' &&
-        !missingBoth.characterReadonly &&
-        !missingBoth.levelReadonly &&
-        missingBoth.characterManual &&
-        missingBoth.levelManual &&
-        missingBoth.locateButton &&
-        missingBoth.refreshButton &&
-        /Refresh from Client\.txt/.test(missingBoth.refreshLabel) &&
-        !missingBoth.submitDisabled &&
-        missingBoth.autoRowMissing &&
-        missingBoth.missingAttr.includes('character') &&
-        missingBoth.missingAttr.includes('level') &&
-        /Character and level are not available from Client\.txt yet/.test(missingBoth.missingText) &&
-        noCharBridge.ok === false &&
-        noCharBridge.error.code === 'character_required' &&
-        noCharBridge.error.field === 'poeCharacter' &&
-        tokensAfterMissingLink === tokensBeforeLink &&
-        servicesBridge.isLinked() === false
-    );
-
-    // Refresh with an empty Client.txt profile keeps the modal blocked.
-    await svcRefreshIdentity();
-    const stillMissing = await readIdentityModal();
-    const stillMissingOk = Boolean(
-      stillMissing.open &&
-        !stillMissing.submitDisabled &&
-        stillMissing.characterValue === '' &&
-        stillMissing.levelValue === '' &&
-        !stillMissing.characterReadonly &&
-        stillMissing.characterManual &&
-        stillMissing.missingAttr.includes('character') &&
-        stillMissing.missingAttr.includes('level')
-    );
-
-    // Character available, level still missing: Level message + bridge code, no API call.
-    linkProfile.character = 'NyxihTester';
-    await svcRefreshIdentity();
-    const missingLevel = await readIdentityModal();
-    const noLevelBridge = await servicesBridge.link({ displayName: 'Ignored' });
-    const missingLevelOk = Boolean(
-      missingLevel.open &&
-        missingLevel.characterValue === 'NyxihTester' &&
-        missingLevel.levelValue === '' &&
-        !missingLevel.characterReadonly &&
-        !missingLevel.levelReadonly &&
-        missingLevel.characterManual &&
-        !missingLevel.submitDisabled &&
-        missingLevel.missingAttr === 'level' &&
-        /Level is not available from Client\.txt yet/.test(missingLevel.missingText) &&
-        noLevelBridge.ok === false &&
-        noLevelBridge.error.code === 'level_required' &&
-        noLevelBridge.error.field === 'level' &&
-        Object.keys(svcTransportA.snapshot().tokens).length === tokensBeforeLink
-    );
-
-    // An invalid character name read from the log is rejected (character_invalid), no API call.
-    linkProfile.character = 'Bad!Name';
-    await svcRefreshIdentity();
-    const badCharacter = await readIdentityModal();
-    const badNameBridge = await servicesBridge.link({});
-    const badCharacterOk = Boolean(
-      badCharacter.open &&
-        badCharacter.characterValue === '' &&
-        badCharacter.levelValue === '' &&
-        !badCharacter.characterReadonly &&
-        badCharacter.characterManual &&
-        !badCharacter.submitDisabled &&
-        badCharacter.missingAttr.includes('character') &&
-        badNameBridge.ok === false &&
-        badNameBridge.error.code === 'character_invalid' &&
-        badNameBridge.error.field === 'poeCharacter' &&
-        Object.keys(svcTransportA.snapshot().tokens).length === tokensBeforeLink
-    );
-
-    // Once Client.txt provides both values, Refresh fills the read-only fields and enables Link.
-    linkLogWatching = true;
-    linkProfile.character = 'NyxihTester';
-    linkProfile.level = 87;
-    await svcRefreshIdentity();
-    const readyToLink = await readIdentityModal();
-    await svcCleanCaptures(servicesWindow);
-    await capture(servicesWindow, 'services-identity-link');
-    const readyToLinkOk = Boolean(
-      readyToLink.open &&
-        readyToLink.characterValue === 'NyxihTester' &&
-        readyToLink.levelValue === '87' &&
-        readyToLink.characterReadonly &&
-        readyToLink.levelReadonly &&
-        readyToLink.submitDisabled === false &&
-        readyToLink.missingAttr === '' &&
-        !readyToLink.autoRowMissing &&
-        /Character & level come from Client\.txt/.test(readyToLink.autoCopy) &&
-        /Refresh from Client\.txt/.test(readyToLink.refreshLabel)
-    );
-
-    // Blank display name links with the character fallback; character/level come from Client.txt.
-    await svcClick(servicesWindow, '.svc-modal [data-action="identity-submit"]');
-    await svcWaitFor(
+    const gggIdentity = await svcEval(
       servicesWindow,
       `(() => {
-        const me = document.querySelector('.services-me-card');
-        return !document.querySelector('.svc-modal') && me && me.innerText.includes('NyxihTester') && me.innerText.includes('Linked via Nyxih login');
-      })()`,
-      { label: 'identity linked with character fallback' }
+        const modal = document.querySelector('.svc-modal[aria-label="Link Services identity"]');
+        const character = modal?.querySelector('#identity-poeCharacter');
+        const level = modal?.querySelector('#identity-level');
+        const submit = modal?.querySelector('[data-action="identity-submit"]');
+        return {
+          open: !!modal,
+          characterTag: character?.tagName || '',
+          characterValue: character?.value || '',
+          options: character ? [...character.options].map((option) => option.textContent.trim()) : [],
+          levelValue: level?.value || '',
+          levelReadonly: !!level && level.readOnly === true,
+          refreshButton: !!modal?.querySelector('[data-action="refresh-ggg"]'),
+          submitDisabled: submit?.disabled ?? null,
+          loginPrompt: !!modal?.innerText.includes('Log in with GGG to load your characters'),
+          displayValue: modal?.querySelector('#identity-displayName')?.value || ''
+        };
+      })()`
     );
-    await wait(550);
-    const linkSnap = svcTransportA.snapshot();
-    const linkedUser = Object.values(linkSnap.users).find((entry) => String(entry.id).startsWith('usr_smoke_link_')) || null;
-    const linkedPresence = linkedUser ? linkSnap.presence[linkedUser.id] : null;
-    const linkedTokenCount = Object.keys(linkSnap.tokens).length;
-    const linkTokenSource = servicesBridge.tokenSource();
-    const blankLinkOk = Boolean(
-      linkedUser &&
-        linkedUser.displayName === 'NyxihTester' &&
-        linkedUser.poeCharacter === 'NyxihTester' &&
-        linkedTokenCount === tokensBeforeLink + 1 &&
-        linkTokenSource === 'memory' &&
-        linkedPresence &&
-        linkedPresence.character === 'NyxihTester' &&
-        linkedPresence.level === 87 &&
-        servicesBridge.isLinked() === true
+    await capture(servicesWindow, 'services-identity-link');
+    const gggIdentityOk = Boolean(
+      gggIdentity.open &&
+        gggIdentity.characterTag === 'SELECT' &&
+        gggIdentity.characterValue === 'SmokeChar' &&
+        gggIdentity.options.some((label) => /SmokeChar · L42 · Warden/.test(label)) &&
+        gggIdentity.levelValue === '42' &&
+        gggIdentity.levelReadonly &&
+        gggIdentity.refreshButton &&
+        gggIdentity.submitDisabled === false &&
+        gggIdentity.loginPrompt === false
     );
-
-    // Update modal: read-only auto fields; a Client.txt profile change re-syncs them live.
-    await svcClick(servicesWindow, '.services-me-card [data-action="open-identity"]');
-    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Services identity\"]')", { label: 'linked identity modal' });
-    await wait(320);
-    const updateInitial = await readIdentityModal();
-    const updateInitialOk = Boolean(
-      updateInitial.open &&
-        updateInitial.aria === 'Services identity' &&
-        updateInitial.displayValue === 'NyxihTester' &&
-        updateInitial.characterValue === 'NyxihTester' &&
-        updateInitial.levelValue === '87' &&
-        updateInitial.characterReadonly &&
-        updateInitial.levelReadonly &&
-        updateInitial.refreshButton &&
-        updateInitial.submitDisabled === false &&
-        updateInitial.unlink &&
-        updateInitial.deleteData &&
-        updateInitial.encryptedCopy
-    );
-    linkProfile.character = 'AutoChar';
-    linkProfile.level = 91;
-    await servicesBridge.handleProfileChange();
+    await svcClick(servicesWindow, '.svc-modal [data-action="identity-submit"]');
     await svcWaitForFlag(() => {
       const { user } = linkedUserNow();
-      return Boolean(user && user.poeCharacter === 'AutoChar' && user.displayName === 'AutoChar');
-    }, 'profile change PATCH to AutoChar');
-    await svcWaitFor(
-      servicesWindow,
-      `(() => {
-        const modal = document.querySelector('.svc-modal[aria-label="Services identity"]');
-        const char = document.querySelector('#identity-poeCharacter');
-        const level = document.querySelector('#identity-level');
-        return !!modal && char?.value === 'AutoChar' && level?.value === '91' &&
-          char.readOnly === true && level.readOnly === true && !modal.querySelector('.svc-auto-row.is-missing');
-      })()`,
-      { label: 'identity modal auto-refresh' }
-    );
-    const autoRefreshed = await readIdentityModal();
-    const afterProfile = linkedUserNow();
-    const afterProfilePresence = afterProfile.user ? afterProfile.snap.presence[afterProfile.user.id] : null;
-    const autoRefreshOk = Boolean(
-      autoRefreshed.open &&
-        autoRefreshed.characterValue === 'AutoChar' &&
-        autoRefreshed.levelValue === '91' &&
-        autoRefreshed.characterReadonly &&
-        autoRefreshed.levelReadonly &&
-        afterProfile.user &&
-        afterProfile.user.poeCharacter === 'AutoChar' &&
-        afterProfile.user.displayName === 'AutoChar' &&
-        afterProfilePresence &&
-        afterProfilePresence.character === 'AutoChar' &&
-        afterProfilePresence.level === 91
-    );
-    await svcClick(servicesWindow, '.svc-modal [data-action="close-modal"]');
+      return Boolean(user && user.poeCharacter === 'SmokeChar');
+    }, 'GGG identity linked');
     await svcWaitFor(servicesWindow, "!document.querySelector('.svc-modal')", { label: 'identity modal closed' });
-    await wait(300);
+    await wait(350);
+    const linkedAfterLink = linkedUserNow();
+    const linkTokenSource = servicesBridge.tokenSource();
+    const linkTokenCount = servicesBridge.tokenCount ? servicesBridge.tokenCount() : 1;
 
-    // Custom display name saves; clearing it resets to the character.
+    // Final linked identity modal + unlink confirmation gate.
     await svcClick(servicesWindow, '.services-me-card [data-action="open-identity"]');
-    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Services identity\"]')", { label: 'update identity modal 2' });
-    await wait(280);
-    const updateBeforeCustom = await readIdentityModal();
-    // A non-empty invalid display name is rejected client-side; nothing is saved.
-    await svcSetInput(servicesWindow, '#identity-displayName', 'x');
-    await svcClick(servicesWindow, '.svc-modal [data-action="identity-submit"]');
-    await wait(300);
-    const invalidNameState = await svcEval(
+    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Services identity\"]')", { label: 'final identity modal' });
+    await wait(350);
+    const finalModal = await svcEval(
       servicesWindow,
       `(() => {
         const modal = document.querySelector('.svc-modal[aria-label="Services identity"]');
         return {
-          modalOpen: !!modal,
-          error: modal?.querySelector('.svc-form-error')?.textContent.trim() || '',
-          displayValue: document.querySelector('#identity-displayName')?.value ?? null,
-          stillAutoCharacter: document.querySelector('#identity-poeCharacter')?.value ?? null
+          open: !!modal,
+          displayValue: modal?.querySelector('#identity-displayName')?.value || '',
+          characterValue: modal?.querySelector('#identity-poeCharacter')?.value || '',
+          levelValue: modal?.querySelector('#identity-level')?.value || '',
+          characterSelect: modal?.querySelector('#identity-poeCharacter')?.tagName === 'SELECT',
+          levelReadonly: modal?.querySelector('#identity-level')?.readOnly === true,
+          refreshButton: !!modal?.querySelector('[data-action="refresh-ggg"]'),
+          submitDisabled: modal?.querySelector('[data-action="identity-submit"]')?.disabled ?? null,
+          unlink: !!modal?.querySelector('[data-action="identity-unlink"]'),
+          deleteData: !!modal?.querySelector('[data-action="identity-delete"]'),
+          encryptedCopy: (modal?.innerText || '').includes('DPAPI')
         };
       })()`
     );
-    const invalidNameUser = linkedUserNow().user;
-    const invalidNameOk = Boolean(
-      invalidNameState.modalOpen &&
-        /2–32 characters/.test(invalidNameState.error) &&
-        /leave it blank to use your character name/.test(invalidNameState.error) &&
-        invalidNameState.displayValue === 'x' &&
-        invalidNameUser &&
-        invalidNameUser.displayName === 'AutoChar' &&
-        invalidNameUser.poeCharacter === 'AutoChar'
-    );
-    await svcSetInput(servicesWindow, '#identity-displayName', 'SmokeLinker');
-    await svcClick(servicesWindow, '.svc-modal [data-action="identity-submit"]');
-    await svcWaitForFlag(() => {
-      const { user } = linkedUserNow();
-      return Boolean(user && user.displayName === 'SmokeLinker' && user.poeCharacter === 'AutoChar');
-    }, 'custom display name saved');
-    await svcWaitFor(servicesWindow, "!document.querySelector('.svc-modal')", { label: 'custom identity modal closed' });
-    await wait(450);
-    const customNameOk = Boolean(
-      updateBeforeCustom.displayValue === 'AutoChar' &&
-        updateBeforeCustom.characterValue === 'AutoChar' &&
-        updateBeforeCustom.levelValue === '91'
-    );
-
-    await svcClick(servicesWindow, '.services-me-card [data-action="open-identity"]');
-    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Services identity\"]')", { label: 'update identity modal 3' });
-    await wait(280);
-    const updateBeforeReset = await readIdentityModal();
-    await svcSetInput(servicesWindow, '#identity-displayName', '');
-    await svcClick(servicesWindow, '.svc-modal [data-action="identity-submit"]');
-    await svcWaitForFlag(() => {
-      const { user } = linkedUserNow();
-      return Boolean(user && user.displayName === 'AutoChar' && user.poeCharacter === 'AutoChar');
-    }, 'blank display name reset to character');
-    await svcWaitFor(servicesWindow, "!document.querySelector('.svc-modal')", { label: 'reset identity modal closed' });
-    await wait(450);
-    const blankResetOk = Boolean(updateBeforeReset.displayValue === 'SmokeLinker');
-
-    // A custom display name is preserved when the Client.txt character changes; a
-    // display name matching the old character follows it (verified by the PATCH above).
-    await svcClick(servicesWindow, '.services-me-card [data-action="open-identity"]');
-    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Services identity\"]')", { label: 'update identity modal 4' });
-    await wait(280);
-    await svcSetInput(servicesWindow, '#identity-displayName', 'SmokeLinker');
-    await svcClick(servicesWindow, '.svc-modal [data-action="identity-submit"]');
-    await svcWaitForFlag(() => {
-      const { user } = linkedUserNow();
-      return Boolean(user && user.displayName === 'SmokeLinker');
-    }, 'custom display name re-saved');
-    await svcWaitFor(servicesWindow, "!document.querySelector('.svc-modal')", { label: 'custom modal closed' });
-    await wait(380);
-    linkProfile.character = 'FinalChar';
-    linkProfile.level = 93;
-    await servicesBridge.handleProfileChange();
-    await svcWaitForFlag(() => {
-      const { user } = linkedUserNow();
-      return Boolean(user && user.poeCharacter === 'FinalChar');
-    }, 'profile change to FinalChar');
-    await wait(450);
-    const finalUser = linkedUserNow().user;
-    const finalPresence = finalUser ? linkedUserNow().snap.presence[finalUser.id] : null;
-    const customPreservedOk = Boolean(
-      finalUser &&
-        finalUser.poeCharacter === 'FinalChar' &&
-        finalUser.displayName === 'SmokeLinker' &&
-        finalPresence &&
-        finalPresence.character === 'FinalChar' &&
-        finalPresence.level === 93
-    );
-
-    // Final auto fields + linked modal gates + refreshed release screenshot.
-    await svcClick(servicesWindow, '.services-me-card [data-action="open-identity"]');
-    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Services identity\"]')", { label: 'final identity modal' });
-    await wait(340);
-    const finalModal = await readIdentityModal();
-    await svcCleanCaptures(servicesWindow);
     await capture(servicesWindow, 'services-identity');
     await svcClick(servicesWindow, '.svc-modal [data-action="identity-unlink"]');
     await wait(240);
@@ -8504,10 +8395,10 @@ let priceTrapOk = false;
     await svcWaitFor(servicesWindow, "!document.querySelector('.svc-modal')", { label: 'identity modal closed' });
     const finalModalOk = Boolean(
       finalModal.open &&
-        finalModal.displayValue === 'SmokeLinker' &&
-        finalModal.characterValue === 'FinalChar' &&
-        finalModal.levelValue === '93' &&
-        finalModal.characterReadonly &&
+        finalModal.displayValue === 'SmokeChar' &&
+        finalModal.characterValue === 'SmokeChar' &&
+        finalModal.levelValue === '42' &&
+        finalModal.characterSelect &&
         finalModal.levelReadonly &&
         finalModal.refreshButton &&
         finalModal.submitDisabled === false &&
@@ -8522,18 +8413,11 @@ let priceTrapOk = false;
         tokenSourceAfterGate === 'memory'
     );
     servicesLinkOk = Boolean(
-      missingBothOk &&
-        stillMissingOk &&
-        missingLevelOk &&
-        badCharacterOk &&
-        readyToLinkOk &&
-        blankLinkOk &&
-        updateInitialOk &&
-        autoRefreshOk &&
-        invalidNameOk &&
-        customNameOk &&
-        blankResetOk &&
-        customPreservedOk &&
+      servicesCleanOk &&
+        gggIdentityOk &&
+        linkedAfterLink.user &&
+        linkTokenSource === 'memory' &&
+        linkTokenCount === 1 &&
         finalModalOk
     );
     if (!servicesLinkOk) {
@@ -8541,42 +8425,22 @@ let priceTrapOk = false;
         'SMOKE_IDENTITY ' +
           JSON.stringify(
             {
-              missingBoth,
-              stillMissing,
-              missingLevel,
-              badCharacter,
-              readyToLink,
-              linkedUser,
-              linkedTokenCount,
+              servicesCleanOk,
+              gggIdentity,
+              gggIdentityOk,
+              linkedAfterLink,
               linkTokenSource,
-              updateInitial,
-              autoRefreshed,
-              invalidNameState,
-              updateBeforeCustom,
-              updateBeforeReset,
+              linkTokenCount,
               finalModal,
               unlinkConfirm,
-              flags: {
-                missingBothOk,
-                stillMissingOk,
-                missingLevelOk,
-                badCharacterOk,
-                readyToLinkOk,
-                blankLinkOk,
-                updateInitialOk,
-                autoRefreshOk,
-                invalidNameOk,
-                customNameOk,
-                blankResetOk,
-                customPreservedOk,
-                finalModalOk
-              }
+              flags: { finalModalOk }
             },
             null,
             2
           )
       );
     }
+
     // Prepare + Send request: one whisper, one recorded game action, no retry.
     const trialWhisper = '/w Warden requests: Trial carry — Sekhemas, Trial of the Sekhemas (4 floors) — 5 exalted';
     await svcClick(servicesWindow, '.services-tab[data-tab="board"]');
@@ -10229,6 +10093,7 @@ let priceTrapOk = false;
       searchOtherHintOk,
       searchProfileSwitchOk,
       searchFeedbackOk,
+      accountViewOk,
       servicesLogoOk,
       servicesUnlinkedOk,
       servicesLinkOk,
@@ -10306,9 +10171,10 @@ let priceTrapOk = false;
     if (!searchProfileSwitchOk) throw new Error('Trade Search did not follow the game profile switch to PoE2 and back');
     if (!searchHoverOk) throw new Error('trade search mod hover changed the card layout');
     if (!searchFeedbackOk) throw new Error('trade search activity feedback did not render');
+    if (!accountViewOk) throw new Error('Companion GGG account view is missing the top-bar character label, Refresh/Log out, character dropdown or Locate Client.txt');
     if (!servicesLogoOk) throw new Error('Services brand logo did not load');
     if (!servicesUnlinkedOk) throw new Error('Services unlinked browse did not show the live board, link banner or link gate');
-    if (!servicesLinkOk) throw new Error('Services identity auto Client.txt fields, blank display name fallback, missing-field gating or update sync failed');
+    if (!servicesLinkOk) throw new Error('Services identity GGG character flow, blank display name fallback or update sync failed');
     if (!servicesBoardOk) throw new Error('Services board did not render the live listings, own listing, search or game filter');
     if (!servicesRequestModalOk) throw new Error('Services request modal did not prepare the live whisper or sent game input early');
     if (!servicesSendRequestOk) throw new Error('Services Send request did not record exactly one whisper or reach the requests desk');

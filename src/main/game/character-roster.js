@@ -54,6 +54,7 @@ function normalizeCharacterEntry(value, { defaultSource = 'client' } = {}) {
   const league = value.league ? String(value.league).trim().slice(0, 80) : '';
   if (game) entry.game = game;
   if (league) entry.league = league;
+  if (value.latest === true) entry.latest = true;
   return entry;
 }
 
@@ -94,7 +95,8 @@ function mergeCharacterRoster(existing, detected = []) {
       className: entry.className || previous?.className || null,
       source: entry.source,
       ...(entry.game || previous?.game ? { game: entry.game || previous?.game } : {}),
-      ...(entry.league || previous?.league ? { league: entry.league || previous?.league } : {})
+      ...(entry.league || previous?.league ? { league: entry.league || previous?.league } : {}),
+      ...(entry.latest ? { latest: true } : {})
     });
   }
   const remaining = saved.filter(

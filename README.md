@@ -68,6 +68,25 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.6
+
+- **One GGG login, a real GGG account view and GGG-only character lists (1.0.6).**
+  The Companion top bar has one **GGG** button: it reads `GGG Login` when logged out
+  and `GGG: <character>` when logged in. Clicking it opens the new **GGG account**
+  view with **Refresh characters**, **Log out**, an Auto/manual character dropdown,
+  and a separate **Locate Client.txt…** control (Client.txt stays for the campaign
+  guide and presence only). Logging in opens GGG's own secure login window; before
+  every login Nyxih clears GGG cookies, storage, cached pages and saved characters,
+  so GGG always asks for credentials and an old account cannot be reused. The PoE 2
+  login now uses the site's `/login?redir=/` flow that actually reaches GGG's login
+  page. Trade Search and Services show the current character name in their headers
+  (or a **Login** button that opens this Companion view) and have no login/logout
+  controls of their own. Character pickers come only from the live GGG account list,
+  limited to alive characters in the running game's current league — the 7-vs-4
+  problem was old Client.txt history masquerading as the account list, and that
+  fallback is gone from the pickers. Client.txt discovery for non-Steam installs now
+  also checks Epic manifests, App Paths and every fixed drive.
+
 ## Status: 1.0.5
 
 - **Link identity view cleanup + real GGG account switch (1.0.5).** The Services

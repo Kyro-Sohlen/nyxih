@@ -1463,3 +1463,14 @@ html, body { font-size: 14px; }
   color: var(--text);
 }
 .stat-group-add .stat-group-caret { position: absolute; right: 10px; }
+
+/* GGG account status / Login button in the Trade Search header. */
+.window-btns #trade-auth {
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.window-btns #trade-auth.is-logged-in {
+  color: var(--brand, var(--text));
+}

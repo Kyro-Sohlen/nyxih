@@ -80,12 +80,13 @@ test('community links: SLIM rail has Discord + official Ko-fi cup buttons below 
   assert.equal(index.includes('topbar-tip-btn'), false);
   assert.equal(index.includes('kofi-banner-dark.png'), false, 'the About banner belongs to Settings, not the companion shell');
 
-  // The topbar carries GGG login + close; community links moved into the rail.
+  // The topbar carries the single GGG account button + Close; community links
+  // stay in the rail.
   const actionsStart = index.indexOf('<div class="topbar-actions">');
   const actionsEnd = index.indexOf('</div>', actionsStart);
   const actions = index.slice(actionsStart, actionsEnd);
-  assert.equal((actions.match(/<button\b/g) || []).length, 2, 'topbar actions are GGG login + Close');
-  assert.equal(actions.includes('id="ggg-login"'), true, 'central GGG login button is in the topbar');
+  assert.equal((actions.match(/<button\b/g) || []).length, 2, 'topbar actions are GGG account + Close');
+  assert.equal(actions.includes('id="ggg-account-btn"'), true, 'central GGG account button is in the topbar');
   assert.equal((actions.match(/data-open-url=/g) || []).length, 0, 'no community buttons in the topbar');
   assert.equal(actions.includes('id="btn-close-companion"'), true, 'close button stays in the topbar');
   assert.equal(actions.includes('rail-'), false, 'rail buttons are not in the topbar');
@@ -94,12 +95,14 @@ test('community links: SLIM rail has Discord + official Ko-fi cup buttons below 
   assert.equal(actions.includes('btn-kofi'), false, 'old topbar Ko-fi button is gone');
   assert.equal(actions.includes('topbar-divider'), false, 'old topbar divider is gone');
 
-  // Rail footer: Settings -> divider -> Discord -> Ko-fi (community pair last).
+  // Rail footer: Settings -> divider -> Discord -> Ko-fi. GGG login is the one
+  // topbar button; the rail carries no login control.
   const footStart = index.indexOf('<div class="rail-foot">');
   const footEnd = index.indexOf('</div>', footStart);
   const foot = index.slice(footStart, footEnd);
   assert.ok(footStart > 0 && footEnd > footStart, 'rail footer block exists');
   assert.equal((foot.match(/data-open-url=/g) || []).length, 2, 'exactly two rail URL buttons');
+  assert.equal(foot.includes('rail-ggg-login'), false, 'rail has no login button');
   const order = [
     foot.indexOf('data-view="settings"'),
     foot.indexOf('class="rail-sep"'),

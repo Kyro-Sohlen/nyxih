@@ -65,8 +65,8 @@ numeric value can be shown for limits; keep the UI plain text.
   sends `''`; only Contact IGN is editable. Region is not collected or sent
   (a legacy `region` key supplied by an old caller is ignored).
   **Character + level are resolved in main, not trusted raw from the payload:**
-  the renderer selects a GGG account character / saved roster entry (or types a
-  first-time manual entry); main saves that as the active roster character,
+  the renderer selects a live GGG account character (current game/current
+  league; no manual/Client.txt entry); main saves that as the active roster character,
   then the profile resolver supplies it to the bridge. The bridge itself still
   reads only the resolved profile, requires a valid character (2–32
   letters/numbers/space/' . - _) and integer level 1–100, ignores raw
@@ -80,7 +80,7 @@ numeric value can be shown for limits; keep the UI plain text.
 - `servicesUpdateProfile(payload)` → `{ok, status}`. PATCH `/me` with a
   non-empty `displayName` + auto `poeCharacter`; blank display name resets to
   the character, omitted keeps the current one; `poeCharacter`/`level` come
-  from the current Client.txt profile (fallbacks: existing linked character /
+  from the resolved GGG/active profile (fallbacks: existing linked character /
   stored local level) and cannot be spoofed. Contact IGN and showLevel are
   editable; `contactDiscord` is legacy/always empty from the current UI.
   Region is not editable or sent; an update containing only the removed region
@@ -88,30 +88,28 @@ numeric value can be shown for limits; keep the UI plain text.
   Worker. Also updates `settings.services.profile` (which no longer stores a
   region; legacy stored values are dropped on load and never re-saved).
 - `servicesRefreshProfile()` → `{ok, status}`. Force-scans Client.txt for the
-  latest level-up line (after logging in / leveling / switching character) and
-  emits a fresh status; used by the identity modal's **Refresh from Client.txt**
-  control and by the one-click Link identity retry. The profile resolver prefers
-  the active roster selection, then the latest log level-up, over the campaign
-  tracker and saved profile; the reader scans up to 128 MB back and then
-  follows appended lines, because changing areas alone writes no character name
-  or level.
+  latest level-up line (presence/campaign context) and emits a fresh status; the
+  Services profile resolver prefers the active GGG roster selection, then the
+  latest log level-up, over the campaign tracker and saved profile. The reader
+  scans up to 128 MB back and then follows appended lines, because changing
+  areas alone writes no character name or level.
 - `servicesCharacters()` → `{ok, characters, login, status, errors?}`. Fetches
   the GGG account's characters for both realms through the existing trade-login
   session (`www.pathofexile.com/api/profile` +
   `/character-window/get-characters?accountName=<encoded>&realm=pc` for PoE1;
   `pathofexile2.com/internal-api/my-account/characters?realm=poe2` for PoE2),
-  saves them into `settings.services.characters` with source `ggg`; fresh GGG
-  entries replace previous GGG/client entries (manual entries stay), stale
-  other-account/other-realm entries are dropped, and `characterRosterStatus`
-  treats the running game's GGG list as authoritative (no Client.txt/profile
-  fallback mixed into that realm). Reports per-game `{loggedIn, loginRequired,
-  error}`; when the user has no chosen or linked character yet, the newest GGG
-  character **for the running game** becomes the active pick, and active
-  selection matching is realm-scoped. `characters.game` is the running game;
-  renderers list only that game's characters (Post new uses its selected game).
-  Smoke runs return `{skipped:true}` and make no GGG requests.
+  keeps only alive characters in each realm's current league (the league of the
+  newest/latest character), and saves them into `settings.services.characters`
+  with source `ggg`; fresh GGG entries replace the whole stored roster, so old
+  accounts, deleted characters, manual/Client.txt entries and other leagues are
+  dropped. Reports per-game `{loggedIn, loginRequired, error}`; when the user has
+  no valid selection, the newest GGG character **for the running game** becomes
+  the active pick, and active selection matching is realm-scoped.
+  `characters.game` is the running game; renderers list only that game's
+  characters (Post new uses its selected game). Smoke runs return a deterministic
+  in-process GGG fixture (both realms) and make no real GGG requests.
 - `servicesSelectCharacter({name})` → `{ok, status}`. `'auto'` clears the
-  override; otherwise the name must exist in the roster. Updates
+  override; otherwise the name must exist in the GGG roster. Updates
   `settings.services.activeCharacter`, refreshes the profile, syncs `/me` and
   presence when linked, and returns fresh status. Used by the **Post new →
   Character shown to buyers** dropdown.

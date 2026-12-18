@@ -436,13 +436,29 @@ function probeLogPaths(game = 'poe1') {
   // Standalone clients can live on any drive and outside the default GGG
   // folder. Probe the usual standalone placements on every fixed drive so a
   // non-Steam install is found even before its window/process is inspected.
-  for (const drive of ['C', 'D', 'E', 'F', 'G', 'H']) {
+  const drives = [];
+  for (const letter of 'CDEFGHIJKLMNOPQRSTUVWXYZ') {
+    try {
+      if (fs.existsSync(`${letter}:\\`)) drives.push(letter);
+    } catch {
+      /* unreadable drive letter */
+    }
+  }
+  for (const drive of drives) {
     for (const base of [
+      `${drive}:\\`,
       `${drive}:\\Program Files (x86)\\Grinding Gear Games`,
       `${drive}:\\Program Files\\Grinding Gear Games`,
       `${drive}:\\Grinding Gear Games`,
+      `${drive}:\\Games\\Path of Exile 2`,
+      `${drive}:\\Games\\Path of Exile`,
       `${drive}:\\Games\\Grinding Gear Games`,
-      `${drive}:\\Games`
+      `${drive}:\\Games`,
+      `${drive}:\\Epic Games`,
+      `${drive}:\\Program Files\\Epic Games`,
+      `${drive}:\\Program Files (x86)\\Epic Games`,
+      `${drive}:\\SteamLibrary\\steamapps\\common`,
+      `${drive}:\\Steam\\steamapps\\common`
     ]) {
       candidates.add(path.join(base, folder, 'logs', 'Client.txt'));
     }
@@ -497,6 +513,41 @@ function standaloneRoots() {
       } catch {
         /* missing key, no standalone install, or reg unavailable */
       }
+    }
+    // App Paths knows the running/installed exe even when no uninstall entry
+    // carries an InstallLocation (common for non-Steam / manually extracted
+    // GGG installs).
+    for (const exeName of ['PathOfExile.exe', 'PathOfExile2.exe']) {
+      for (const hive of ['HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths', 'HKLM\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\App Paths']) {
+        try {
+          const out = execFileSync('reg', ['query', `${hive}\\${exeName}`, '/ve'], {
+            encoding: 'utf8',
+            timeout: 1200,
+            windowsHide: true
+          });
+          const match = /REG_SZ\s+(.+?)\s*$/m.exec(out);
+          if (match && match[1]) roots.add(path.dirname(match[1].trim().replace(/"/g, '')));
+        } catch {
+          /* no App Paths entry */
+        }
+      }
+    }
+    // Epic / launcher manifests carry InstallLocation too.
+    try {
+      const manifestDir = path.join(process.env.ProgramData || 'C:\\ProgramData', 'Epic', 'EpicGamesLauncher', 'Data', 'Manifests');
+      for (const file of fs.readdirSync(manifestDir)) {
+        if (!file.toLowerCase().endsWith('.item')) continue;
+        try {
+          const item = JSON.parse(fs.readFileSync(path.join(manifestDir, file), 'utf8'));
+          if (item.InstallLocation && /path of exile/i.test(String(item.InstallLocation))) {
+            roots.add(String(item.InstallLocation));
+          }
+        } catch {
+          /* malformed manifest */
+        }
+      }
+    } catch {
+      /* Epic not installed */
     }
   }
   standaloneRootsCache = [...roots];

@@ -247,6 +247,7 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:market:close', () => { ctx.closeMarket?.(); return true; });
   ipcMain.handle('nyxih:market:favorites-close', () => { ctx.closeMarketFavorites?.(); return true; });
   ipcMain.handle('nyxih:services:open', (_event, payload) => { ctx.openServices?.(payload || {}); return true; });
+  ipcMain.handle('nyxih:ggg:open-account', () => { ctx.openGggAccount?.(); return true; });
   ipcMain.handle('nyxih:services:close', () => { ctx.closeServices?.(); return true; });
   ipcMain.handle('nyxih:services:meta', () => ctx.servicesMeta?.() || null);
   ipcMain.handle('nyxih:services:copy', (_event, text) => {

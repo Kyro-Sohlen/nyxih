@@ -1,13 +1,48 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-18 (Europe/Budapest)
-**Current release:** **Nyxih 1.0.5** — published 2026-12-18 01:08 UTC (02:08 CET)
+**Current published release:** **Nyxih 1.0.5** — published 2026-12-18 01:08 UTC (02:08 CET)
+**Working tree:** **1.0.6 implemented, locally built and installed; not committed/tagged/published yet** — see the 1.0.6 section below. Live GGG credential login still needs the user's account check.
 **Repo:** `C:\AI\Projects\Nyxih` — `main` at release commit `d76d7e18`; tag `v1.0.5`
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.5
-**Installed app:** 1.0.5 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (published CI setup installed; running)
+**Installed app:** 1.0.6 local build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (launched; running for the user's live GGG check)
 **Read first next time:** `AGENTS.md` → `docs/QWEN-OPERATIONS-HANDBOOK.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## 1.0.6 — implemented, awaiting live GGG check / release (2026-12-18)
+
+- **One GGG button in the Companion top bar** (`#ggg-account-btn`): `GGG Login` when
+  out, `GGG: <character>` when in. It opens the new **GGG account** view
+  (`src/renderer/js/views/account.js`): Refresh characters, Log out, Auto/manual
+  character dropdown, and a separate Locate Client.txt control.
+- **Login:** clears both realms' GGG cookies/storage/caches/roster before opening
+  GGG's own secure page; PoE 2 uses the working `/login?redir=/` flow. Main
+  validates against GGG's API (`validatedLoginStatus`) and broadcasts auth to all
+  windows. No password form; Nyxih never sees the password.
+- **Trade Search / Services:** headers show the current character name or a Login
+  button that opens the Companion account view. No login/logout buttons in either.
+- **GGG-only character lists:** Services identity and Post new list only alive GGG
+  characters for the running game's current league (league of newest/latest
+  character). Manual/Client.txt character fallbacks removed from pickers; Client.txt
+  remains for campaign/presence and Locate. `selectCurrentLeagueCharacters` +
+  deleted-row filtering; roster preserves `latest`.
+- **Client.txt discovery:** all fixed drives, root/common paths, Epic manifests,
+  App Paths, plus existing registry/Steam/running-process probes.
+- **Verification:** full suite **538/538**; overlay audit **126**; release-notes
+  checker ok; `validate:data` 2 valid/31 warnings; **source smoke SMOKE_OK** with new
+  `companion-account` capture (inspected), Services GGG identity flow, search checks
+  and 0 renderer errors. Smoke's Trade Search now normalizes to PoE1 first and
+  polls suggestions, so it no longer depends on the user's saved profile/network
+  timing. **Final local build:** `dist-109/Nyxih-1.0.6-setup.exe` (145,500,780
+  bytes; SHA-256 `b1046283250f60619a8e02e75502d8ff6fea10efc4056e5b155359ae668f43ba`,
+  built with `.tools/electron-dist-106`), installed silently, installed app
+  launched as **1.0.6.0** with no startup error (left running for the user's live
+  login check). User state restored from backup (`settings.json` identical).
+- **NOT YET:** commit/tag/push/release assets/record. User must log in live and
+  confirm GGG asks for credentials and the real current-league characters (4) load;
+  if the real PoE 2 payload differs from the assumed fields, adjust
+  `account-characters.js` before release. Official latest remains 1.0.5.
 
 ## What 1.0.4 contains (latest; 2026-12-18)
 
