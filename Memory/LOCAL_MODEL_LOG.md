@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-18 — Release 1.0.4 (central GGG login, refresh fixes, fresh roster/deleted filter)
+- **Reported:** user's PC modal showed fallback `Kyro_SP` (no GGG tag) with "Log in to load…" and Log in did not update; no Switch button when logged out; loaded list still had old deleted characters; friend sees user's character list; user asked for a central GGG login in the Companion top bar.
+- **Changed:** Companion topbar `#ggg-login` + app.js central login (status/account, login, switch, poll, refresh on login event); Services modal refreshes GGG on every open, login poll continues after modal close, Switch always shown when status exists; main drops old GGG/manual/Client fallback for any logged-in realm (plus legacy no-game entries when any GGG loads); GGG deleted/removed rows filtered; tests (537 total), audit/topbar tests, version/docs/notes 1.0.4.
+- **Verified:** 537/537 tests; audit 126; validate:data 2/31; notes checker; source smoke `SMOKE_OK` 85 captures 0 errors Price 218/38; topbar screenshots 420/360 checked; state restored/Regex identical; CI `50193093736` passed after fixing audit expectation; assets verified; published setup installed locally (exit 0, 1.0.4 running). Installed smoke skipped (budget).
+- **Commit / push:** tag `v1.0.4` at `ff9d39ec` (code `7bdd1cef` + audit fix); release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.4; record commit follows.
+- **Open:** friend still seeing user's list — local-only data; check shared GGG session/app profile/Windows user, and account shown by the new topbar button. Verify old deleted disappear after real GGG login; User-Agent suffix remains.
+
 ## 2026-12-18 — Release 1.0.3 (character list follows running game; fresh GGG login + switch)
 - **Task / why:** friend logged in via GGG website but Services showed a list that was not his, and running PoE 2 must show only PoE 2 characters. Need a minimal fix so the list belongs to the account/game in use.
 - **Changed:** `src/main/main.js` — GGG roster replaces old GGG/client entries (manual kept), defaults/latest/active scoped to running game, GGG list authoritative per realm (no fallback mixing), `logoutTradeAccount(game)` clears only that realm's cookies/storage and drops its saved GGG entries, ctx passes logout game. `src/renderer/js/services-window.js` — `rosterForGame` filters identity/Post, target-only login row, **Switch GGG account**, login clears target session before opening GGG login, Auto labelled newest character, Post follows its Game select. Tests (41 Services UI; 535 total), SERVICES UI/ONLINE/SERVICES docs, README/FEATURES/NOTICE/version/licensing/CHANGELOG, handbook/AGENTS/HANDOFF.

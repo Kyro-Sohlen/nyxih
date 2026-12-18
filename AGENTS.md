@@ -2,7 +2,7 @@
 
 **Canonical global rules:** `C:\AI\AI_Memory\AGENTS.md` (entry `C:\AI\AGENTS.md`, router `C:\AI\AI_Memory\ROOT_ROUTER.md`).
 **Project root:** `C:\AI\Projects\Nyxih`
-**Current release:** 1.0.3 (2026-12-18). Always verify from `package.json`, `version.json`, `git log`, and `Memory/HANDOFF.md` — never from conversation memory.
+**Current release:** 1.0.4 (2026-12-18). Always verify from `package.json`, `version.json`, `git log`, and `Memory/HANDOFF.md` — never from conversation memory.
 
 > **Local Qwen runs through Bionic on this machine.** Bionic may open a different workspace folder, so first run `Get-Location` and `Set-Location 'C:\AI\Projects\Nyxih'`; use absolute paths. Before editing, read **`docs/QWEN-OPERATIONS-HANDBOOK.md` in full** (the complete runbook: architecture, Git/GitHub/release, Cloudflare/backend, testing, adding features/data, landmines). Then read `Memory/HANDOFF.md` and the newest entries in `Memory/LOCAL_MODEL_LOG.md`.
 >
@@ -32,7 +32,7 @@
 ```powershell
 Set-Location 'C:\AI\Projects\Nyxih'
 $env:ELECTRON_RUN_AS_NODE = $null    # always before Electron/smoke/build
-node --test test/*.test.mjs           # full suite: 535 tests at 1.0.3; there is NO `npm test`
+node --test test/*.test.mjs           # full suite: 537 tests at 1.0.4; there is NO `npm test`
 node scripts/overlay-input-audit.cjs  # 126 checks at 1.0.2
 npm run validate:data                 # 2 files valid, 31 expected duplicate-zone warnings at 1.0.2
 git diff --check
@@ -76,4 +76,4 @@ git diff --check
 
 Read **`Memory/HANDOFF.md`** (current snapshot, release links, verification evidence, open items) and **`Memory/LOCAL_MODEL_LOG.md`** (what happened since). Then `docs/QWEN-OPERATIONS-HANDBOOK.md`, `Development/CHANGELOG.md` (top entries), and the docs for the area you are changing.
 
-Known current follow-ups (details in handbook): both GGG character-list realms are confirmed working (PoE1 live-verified, PoE2 confirmed live by the user on 2026-12-18); 1.0.3 fixed realm scoping and fresh GGG login/switch; `src/main/trade/http.js` User-Agent still says `Nyxih/1.0.0`; a few old docs are historical (banners point to the handbook). Do not guess at gameplay/data facts — check the authoritative docs and tests.
+Known current follow-ups (details in handbook): 1.0.4 adds central GGG login (Companion topbar), refresh-on-open/login polling fixes, Switch GGG account whenever status exists, fresh-roster replacement per logged-in realm and deleted-row filtering; 1.0.3 realm scoping remains. `src/main/trade/http.js` User-Agent still says `Nyxih/1.0.0`; a few old docs are historical (banners point to the handbook). Do not guess at gameplay/data facts — check the authoritative docs and tests.

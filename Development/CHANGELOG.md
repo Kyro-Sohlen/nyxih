@@ -68,10 +68,28 @@
   **GGG Login** button beside Close with no overlap; compact topbar smoke passes.
 - User state restored after smoke; `Documents\Nyxih\Regex` byte-identical (2
   files); installed 1.0.3 relaunched.
-- **Not repeated for 1.0.4:** local NSIS build/install/installed smoke — no
-  packaging changes; CI builds and assets are verified in the release record.
-  This was skipped to stay within the user's remaining API budget.
-- Release record (CI/assets/URLs/notes) follows after tag verification.
+- **Not repeated for 1.0.4:** local NSIS build/installed smoke — the published CI
+  setup was installed silently and verified at version 1.0.4 running; packaging
+  comes from the verified CI assets. Source smoke, tests and audit were covered;
+  installed smoke was skipped to stay within the user's remaining API budget.
+
+### Release record
+
+- **Tag:** `v1.0.4`; **release commit:** `ff9d39ec` (code release `7bdd1cef` plus
+  the audit-expectation fix). First CI run `50192877339` failed because the
+  overlay audit still expected one topbar button; fixed in `ff9d39ec`, then the
+  tag was re-pointed (no release had been published) and CI run
+  [50193093736](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50193093736)
+  passed.
+- **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.4
+  (published 2026-12-18 00:38 UTC / 01:38 CET); custom notes published.
+- **Assets verified:** setup **145,506,831 bytes**, SHA-512
+  `3wWSorTnhKdjhzGtanOv0Mv23UtnXQBdjuy9Aufi7EMfWWuGXgFS4kQ/lSRORna+QqNPGQI+7ZbFGm+seexO0Q==`
+  (matches `latest.yml`); portable **129,864,954 bytes**, starts with `MZ`;
+  blockmap 152,128 bytes; `latest.yml` 339 bytes. Latest setup/portable URLs 200.
+- **Installed:** published setup installed silently (exit 0); installed
+  `Nyxih.exe` is 1.0.4 and running. User state was restored after smoke; Regex
+  byte-identical. Installed smoke not repeated for 1.0.4 (see Verification).
 
 ## 1.0.3 - 2026-12-18 — Services character list follows the running game; fresh GGG login + Switch GGG account
 

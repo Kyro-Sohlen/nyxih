@@ -1,13 +1,21 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-18 (Europe/Budapest)
-**Current release:** **Nyxih 1.0.3** — published 2026-12-17 23:39 UTC (2026-12-18 00:39 CET)
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at release commit `f73abd43` (`Release Nyxih 1.0.3`); tag `v1.0.3`
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.3
-**Installed app:** 1.0.3 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (relaunched after verification; 7 processes)
+**Current release:** **Nyxih 1.0.4** — published 2026-12-18 00:38 UTC (01:38 CET)
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at tag `v1.0.4` (`ff9d39ec`); tag `v1.0.4`
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.4
+**Installed app:** 1.0.4 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (installed from the published CI setup and running; 7 processes)
 **Read first next time:** `AGENTS.md` → `docs/QWEN-OPERATIONS-HANDBOOK.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## What 1.0.4 contains (latest; 2026-12-18)
+
+- **Central GGG login in the Companion top bar:** `#ggg-login` shows `GGG Login` or `GGG · <account>` (PoE 1 account when available; PoE 2 shows `GGG · Logged in`), logs in for the running game, switches account (clears that realm first) when already logged in, and refreshes on `login-ok`. Trade Search, Live Search and Services share the same GGG session.
+- **Services refresh/login fixes:** identity modal re-checks GGG on every open; login polling continues if the modal closes; **Switch GGG account** shows whenever a GGG status exists (including logged out, where it clears the old session and opens fresh login). **Log in** still clears target realm before opening.
+- **Fresh character list:** for each realm reported logged in, old GGG/manual/Client.txt entries (and legacy no-game entries once any GGG list loads) are dropped; only the fresh GGG list remains. Manual/Client fallback only for realms without a GGG list. GGG rows with explicit deleted/removed markers are filtered.
+- **Tests:** 537 pass; audit 126; source smoke `SMOKE_OK` 85 captures, 0 errors, Price 218/38 ms, topbar 420/360 screenshots show GGG Login + Close without overlap; published CI setup installed (1.0.4 running). Installed smoke not repeated (budget). CI run `50193093736` passed; assets verified (setup 145,506,831 bytes, SHA-512 matches latest.yml; portable 129,864,954 MZ).
+- **Still unresolved:** friend seeing the user's character list. Character data remains local-only (GGG session + that PC's settings). 1.0.4 exposes the logged-in account and clears stale targets, but if the friend is remote and still sees the user's list, the remaining causes are a shared GGG account/session or copied app profile/Windows user; verify that before further code changes. Old deleted characters should now disappear when GGG loads; verify with a real login. `src/main/trade/http.js` User-Agent still `Nyxih/1.0.0`.
 
 ## What 1.0.3 contains
 
