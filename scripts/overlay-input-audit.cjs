@@ -1610,7 +1610,7 @@ check(
     read('src/main/main.js').includes('topbarLayoutOk') &&
     read('src/main/main.js').includes('railFootOrder') &&
     read('src/main/main.js').includes("'settings|rail-sep|rail-discord|rail-kofi'") &&
-    read('src/main/main.js').includes('topbarButtons === 1') &&
+    read('src/main/main.js').includes('topbarButtons === 2') &&
     read('src/main/main.js').includes('topbarCommunityButtons === 0') &&
     read('src/main/main.js').includes("topbarPaddingRight === '52px'") &&
     read('src/main/main.js').includes("centerHits.discord === 'rail-discord'") &&
@@ -2844,7 +2844,7 @@ check(
       main.includes('topbarLayoutOk') &&
       main.includes('railFootOrder') &&
       main.includes("'settings|rail-sep|rail-discord|rail-kofi'") &&
-      main.includes('topbarButtons === 1') &&
+      main.includes('topbarButtons === 2') &&
       main.includes('topbarCommunityButtons === 0') &&
       main.includes("topbarPaddingRight === '52px'") &&
       main.includes("centerHits.discord === 'rail-discord'") &&
