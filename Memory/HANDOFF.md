@@ -1,15 +1,17 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-18 (Europe/Budapest)
-**Current release:** **Nyxih 1.0.4** — published 2026-12-18 00:38 UTC (01:38 CET)
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at tag `v1.0.4` (`ff9d39ec`); tag `v1.0.4`
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.4
-**Installed app:** 1.0.4 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (installed from the published CI setup and running; 7 processes)
+**Current release:** **Nyxih 1.0.5** — published 2026-12-18 01:08 UTC (02:08 CET)
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at release commit `d76d7e18`; tag `v1.0.5`
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.5
+**Installed app:** 1.0.5 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (published CI setup installed; running)
 **Read first next time:** `AGENTS.md` → `docs/QWEN-OPERATIONS-HANDBOOK.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
 
 ## What 1.0.4 contains (latest; 2026-12-18)
+
+> **1.0.5 supersedes the login parts of 1.0.4:** Link identity no longer has GGG Log in/Switch buttons (GGG status + Refresh only; central GGG Login in Companion topbar, still topbar — rail icon + full central popup is next/Qwen task brief `docs/QWEN-TASK-CENTRAL-GGG-LOGIN.md`). Log in/Switch clears all GGG sessions, storage (incl. IndexedDB/service workers) and saved roster first; tested UI shows clean GGG row and `· Client.txt` labels. Source smoke 1.0.5 hit unrelated GGG rate-limit at PoE1 "Rain of Blades" check after identity screenshots were captured/inspected; tests 537 + audit 126 pass. User must verify Switch actually asks for credentials live and friend's list/current character (still needs current-league/deleted filtering + Client.txt path; Qwen task).
 
 - **Central GGG login in the Companion top bar:** `#ggg-login` shows `GGG Login` or `GGG · <account>` (PoE 1 account when available; PoE 2 shows `GGG · Logged in`), logs in for the running game, switches account (clears that realm first) when already logged in, and refreshes on `login-ok`. Trade Search, Live Search and Services share the same GGG session.
 - **Services refresh/login fixes:** identity modal re-checks GGG on every open; login polling continues if the modal closes; **Switch GGG account** shows whenever a GGG status exists (including logged out, where it clears the old session and opens fresh login). **Log in** still clears target realm before opening.

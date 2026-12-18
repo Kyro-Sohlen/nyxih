@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-18 — Release 1.0.5 (Link identity cleanup; full GGG session reset on switch)
+- **Reported:** Link identity view crammed GGG row with Log in/Switch buttons (both showed Waiting for login…; inactive); Switch auto-logged old account; not linked yet character list shown (fallback; suspected cookies).
+- **Changed:** removed Services GGG login/switch buttons (central GGG Login stays in Companion topbar for now); GGG row shows status + Refresh, flex-wrap CSS; Client.txt labels; Log in/Switch calls full `tradeSearchLogout({})`; main clears all GGG cookies, apex+www origins, IndexedDB/service workers, saved roster; Client.txt repopulates current character. Docs/version/notes 1.0.5.
+- **Verified:** 537 tests, audit 126, notes ok; source smoke captured/inspected clean identity modal (no buttons, no wrap) then failed at unrelated GGG-rate-limited PoE1 "Rain of Blades" check (meta rate limited; prior smoke runs); state restored/Regex identical; CI 50197953278 passed; assets verified; setup installed locally, 1.0.5 running. No installed smoke.
+- **Commit / push:** `d76d7e18`; tag `v1.0.5`; release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.5; record commit follows.
+- **Open:** verify live account switch asks credentials (SSO may still auto-fill from GGG/password manager); full central rail icon/popup + character filter + Client.txt path is Qwen brief; smoke needs rerun when GGG rate limit clears.
+
 ## 2026-12-18 — Release 1.0.4 (central GGG login, refresh fixes, fresh roster/deleted filter)
 - **Reported:** user's PC modal showed fallback `Kyro_SP` (no GGG tag) with "Log in to load…" and Log in did not update; no Switch button when logged out; loaded list still had old deleted characters; friend sees user's character list; user asked for a central GGG login in the Companion top bar.
 - **Changed:** Companion topbar `#ggg-login` + app.js central login (status/account, login, switch, poll, refresh on login event); Services modal refreshes GGG on every open, login poll continues after modal close, Switch always shown when status exists; main drops old GGG/manual/Client fallback for any logged-in realm (plus legacy no-game entries when any GGG loads); GGG deleted/removed rows filtered; tests (537 total), audit/topbar tests, version/docs/notes 1.0.4.

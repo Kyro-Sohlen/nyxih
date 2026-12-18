@@ -42,6 +42,20 @@
   repeated release smoke runs). That check does not touch the 1.0.5 changes.
   User state restored; Regex byte-identical. CI/release/install record follows.
 
+### Release record
+
+- **Tag:** `v1.0.5`; **release commit:** `d76d7e18`; CI run
+  [50197953278](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50197953278)
+  passed. Release: https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.5
+  (published 2026-12-18 01:08 UTC / 02:08 CET); custom notes published.
+- **Assets verified:** setup **145,507,162 bytes**, SHA-512
+  `sk0XcDrwyPr1h+NkyTHNwkEH/QytG3bhL9M0h/Wve7kF/RwaUyJtZ+4rzlbPfTw9xCiUpALJlAdKZ57Upgbw6w==`
+  (matches `latest.yml`); portable **129,866,887 bytes**, `MZ`; blockmap
+  152,103; latest.yml 339; latest URLs 200. Published setup installed silently
+  (exit 0); installed 1.0.5 running. No installed smoke (budget); source smoke
+  failed only on the GGG-rate-limited unrelated PoE1 search check described
+  above.
+
 ## 1.0.4 - 2026-12-18 — Central GGG login, reliable refresh, fresh character list/deleted filtering
 
 ### What the user reported / asked for
