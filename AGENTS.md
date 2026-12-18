@@ -2,7 +2,7 @@
 
 **Canonical global rules:** `C:\AI\AI_Memory\AGENTS.md` (entry `C:\AI\AGENTS.md`, router `C:\AI\AI_Memory\ROOT_ROUTER.md`).
 **Project root:** `C:\AI\Projects\Nyxih`
-**Current published release:** **1.0.7** (2026-12-18) — release commit `cb4df9a6`, tag `v1.0.7`; 1.0.6 is superseded. **1.0.7** adds the restored instant-travel/trade session, reliable character-list loading from the GGG account page, local account/session persistence/cleanup, central Services identity selected in Companion, no Display-name/Show-level fields, inline travel/sold feedback, green Trade auth label and focus-aware stale-AFK clearing. Always verify from `package.json`, `version.json`, `git log`, and `Memory/HANDOFF.md` — never from conversation memory. The older login brief `docs/QWEN-TASK-CENTRAL-GGG-LOGIN.md` is marked superseded; the top-bar account-view design is the implemented one.
+**Current published release:** **1.0.8** (2026-12-18) — release commit `b9e13960`, tag `v1.0.8`; 1.0.7 is superseded. **1.0.8** adds the checkable Price Check quality filter, PoE 2 unique jewel handling (including Pale Sovereign's Demand affinities and apostrophe repair), OCR preservation of Corrupted and other item flags, Pale's both-states default, and single-flight Alt+S screen captures so one selection cannot fire several searches. It keeps all of 1.0.7's instant travel, reliable account characters, local session save/cleanup, Companion-driven Services identity, inline travel/sold feedback, green Trade auth label and focus-aware stale-AFK clearing. Always verify from `package.json`, `version.json`, `git log`, and `Memory/HANDOFF.md` — never from conversation memory. The older login brief `docs/QWEN-TASK-CENTRAL-GGG-LOGIN.md` is marked superseded; the top-bar account-view design is the implemented one.
 
 > **Qwen is retired (2026-12-18).** Do not assign new work to Qwen or route changes through it; continue directly. The `docs/QWEN-*.md` briefs and handbook are historical references only. Always run `Get-Location` and use absolute paths for this repo; read `Memory/HANDOFF.md` and the newest entries in `Memory/LOCAL_MODEL_LOG.md` before editing.
 >
@@ -32,7 +32,7 @@
 ```powershell
 Set-Location 'C:\AI\Projects\Nyxih'
 $env:ELECTRON_RUN_AS_NODE = $null    # always before Electron/smoke/build
-node --test test/*.test.mjs           # full suite: 546 tests in the 1.0.7 tree (537 at 1.0.5); there is NO `npm test`
+node --test test/*.test.mjs           # full suite: 554 tests in the 1.0.8 tree; there is NO `npm test`
 node scripts/overlay-input-audit.cjs  # 126 checks at 1.0.2
 npm run validate:data                 # 2 files valid, 31 expected duplicate-zone warnings at 1.0.2
 git diff --check
@@ -76,4 +76,4 @@ git diff --check
 
 Read **`Memory/HANDOFF.md`** (current snapshot, release links, verification evidence, open items) and **`Memory/LOCAL_MODEL_LOG.md`** (what happened since). Then `docs/QWEN-OPERATIONS-HANDBOOK.md`, `Development/CHANGELOG.md` (top entries), and the docs for the area you are changing.
 
-Known current follow-ups (details in handbook): 1.0.5 cleaned Link identity (no duplicate GGG buttons, `· Client.txt` labels) and full GGG session/roster reset on Log in/Switch. Still broken: topbar `GGG · Logged in` is cookie-only while Services sees PoE 2 login required; dropdown shows 7 Client.txt fallback chars instead of the 4 real GGG characters; Trade Search still has its own login/logout buttons; central rail icon/popup not built. See `docs/QWEN-TASK-CENTRAL-GGG-LOGIN.md` — this is the next fix, release 1.0.6. `src/main/trade/http.js` User-Agent still says `Nyxih/1.0.0`; older docs are historical. Do not guess at gameplay/data facts — check authoritative docs/tests.
+Known current follow-ups after 1.0.8: none blocking. Character data comes from the GGG website's signed-in account page (the official OAuth API is not used; see `Memory/HANDOFF.md`). `src/main/trade/http.js` User-Agent still says `Nyxih/1.0.0`; older docs are historical. Do not guess at gameplay/data facts — check authoritative docs/tests.

@@ -94,6 +94,24 @@
   backed up before smoke and restored afterward (Regex files 2, byte-identical);
   installed 1.0.8 relaunched.
 
+### Published release
+
+- Tagged `v1.0.8` at commit `b9e13960`; CI run
+  [50384480317](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50384480317)
+  succeeded in 5m5s and created https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.8.
+- GitHub release assets: `Nyxih-1.0.8-setup.exe` 145,527,667 bytes (SHA-256
+  `7b0980e74478a384ae8287b81baaa5a84abe3384bd67e703fa3f5bc1bde6ddac`);
+  `Nyxih-1.0.8-portable.exe` 129,879,558 bytes (SHA-256
+  `a2643e658f22df6dd6943043796a4c79d1999f9517d631fa679d7d2acdeef8d0`);
+  setup blockmap 152,202 bytes (SHA-256
+  `2c34f6fa7eebde724466e992e37437401fbeb5837d728277a9537b678e2b4ca1`);
+  `latest.yml` 339 bytes (SHA-256
+  `a54e5bbab7102429c0c5cc8b161fdfd2fdd99b4532225a8e4805ca77c47a33d3`;
+  metadata version `1.0.8`, installer size 145,527,667). Downloaded CI assets
+  were hash-checked; the installer SHA-512 in `latest.yml` matches; release
+  page returned HTTP 200. Custom player notes were published with
+  `gh release edit`.
+
 ## 1.0.7 - 2026-12-18 — Travel restored, account data reliable, Services identity follows Companion
 
 ### Reported after the 1.0.6 release

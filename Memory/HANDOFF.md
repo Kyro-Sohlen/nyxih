@@ -1,16 +1,53 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-18 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.7** — published 2026-12-18 18:54 UTC (19:54 CET)
-**Working tree / main:** 1.0.7 released (`cb4df9a6`, tag `v1.0.7`); note follow-up record commit after this file; working tree expected clean after it. 1.0.6 is superseded.
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at release commit `cb4df9a6`; tag `v1.0.7`
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.7
-**Installed app:** 1.0.7 local build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-113; running for the user)
+**Current published release:** **Nyxih 1.0.8** — published 2026-12-18 20:48 UTC (21:48 CET)
+**Working tree / main:** 1.0.8 released (`b9e13960`, tag `v1.0.8`); note follow-up record commit after this file; working tree expected clean after it. 1.0.7 is superseded.
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at release commit `b9e13960`; tag `v1.0.8`
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.8
+**Installed app:** 1.0.8 local build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-117; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
 
-## 1.0.7 — released 2026-12-18 (latest)
+## 1.0.8 — released 2026-12-18 (latest)
+
+- **Price Check quality:** `Qlt.` checkbox + editable minimum on items with
+  quality (not gems, which keep their own row). Opt-in; PoE 2 sends it in
+  `type_filters`, PoE 1 in `misc_filters`.
+- **PoE 2 unique jewels:** every listed jewel resolves to its base; Pale and
+  other runtime-only jewels skip the extra live layout search/fetch. OCR names
+  with dropped/curly apostrophes are repaired (`Pale Sovereigns Demand` →
+  `Pale Sovereign's Demand`); manual search is punctuation-insensitive.
+- **Pale affinities:** forced to unique explicit filters (previously the
+  implicit→rune fallback labeled them as runes). OCR now preserves Corrupted /
+  Twice Corrupted / Mirrored / Split / Unidentified flags instead of dropping
+  them. Pale searches corrupted + clean copies by default; other corrupted
+  uniques keep their corrupted-market default.
+- **Screen snips:** Alt+S is single-flight. The hotkey log showed overlapping
+  captures queueing from earlier presses and one selection waking four at once,
+  which launched four price checks/three searches in under a second. Extra
+  presses are now ignored (`snip-busy`). The short 3-per-5-seconds GGG account
+  cooldown no longer shows "Budget full"; only a real block or >10 s wait does.
+- **Verification:** 554/554 tests; 126 audit checks; validate:data 2 valid/31
+  warnings. Source smoke `SMOKE_OK`, 84 captures, 0 renderer errors, Price
+  235/76 ms, all functional flags true. Local `dist-117` build installed as
+  **1.0.8.0** (setup 145,515,058 bytes; SHA-256
+  `E2CDB7BB9ACD58F3E0C26D59D2C2300C6EFC0610E87C3EA9FC150A6AB15B6E06`);
+  installed smoke `SMOKE_OK`, Price 229/64 ms, 0 renderer errors (four benign
+  registry-key stderr lines). State backed up before smoke and restored
+  (`.smoke/backup-108-20261218-213654`); Regex 2 files byte-identical; installed
+  1.0.8 relaunched. User confirmed the fixes and asked to publish.
+- **Published:** tag `v1.0.8` at `b9e13960`; CI run
+  [50384480317](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50384480317)
+  success in 5m5s. Assets: setup 145,527,667 (SHA-256
+  `7b0980e74478a384ae8287b81baaa5a84abe3384bd67e703fa3f5bc1bde6ddac`);
+  portable 129,879,558 (SHA-256
+  `a2643e658f22df6dd6943043796a4c79d1999f9517d631fa679d7d2acdeef8d0`);
+  blockmap 152,202; latest.yml 339 (version 1.0.8, installer size 145,527,667;
+  installer SHA-512 matches). Custom notes published.
+
+## 1.0.7 — released 2026-12-18 (superseded by 1.0.8)
 
 - **Trade/instant travel restored:** PoE 2's trade API needs the legacy
   www.pathofexile.com POESESSID for `hideout_token`; the new site session only
