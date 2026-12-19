@@ -1,16 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-19 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.9** — published 2026-12-18 22:55 UTC (23:55 CET)
-**Working tree / main:** 1.0.9 released (`10befd23`, tag `v1.0.9`, record `9785dceb`); local working tree has uncommitted **1.0.10** work built as a test installer and awaiting user confirmation (not released/tagged). 1.0.8 is superseded.
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.9 record `9785dceb`; tag `v1.0.9`
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.9
-**Installed app:** 1.0.10 local test build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-125; running for the user)
+**Current published release:** **Nyxih 1.0.10** — published 2026-12-19 01:26 UTC (02:26 CET)
+**Working tree / main:** 1.0.10 released (`4b63d9ad`, tag `v1.0.10`); the release record commit follows this file, after which the tree is clean. 1.0.9 is superseded.
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at release commit `4b63d9ad`; tag `v1.0.10`
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.10
+**Installed app:** 1.0.10 local build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-125; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
 
-## 1.0.10 — test build, awaiting user check (not released)
+## 1.0.10 — released 2026-12-19 (latest)
 
 - **Compact Price Check prices use GGG-style text:** `priceHtml` now renders
   `amount + gggCurrencyShort` (e.g. `5 Divine`, `125 Chaos`, `2 Exalted`) in
@@ -59,12 +59,24 @@
   Regex 2 files byte-identical; custom Highlight role and user settings
   preserved; 1.0.10.0 relaunched. Smoke runs temporarily use default theme roles
   and show the lens because the harness expects them.
-- **Next:** user check, then commit `Release Nyxih 1.0.10`, push, tag
-  `v1.0.10`, CI, notes, assets and record. **1.0.9 remains the latest published
-  release.** Ask the user/streamer to retest the fresh GGG login and Steam login
-  before publishing.
+- **Published:** tagged `v1.0.10` at `4b63d9ad`; CI run
+  [50424670380](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50424670380)
+  succeeded in 4m53s. Assets: setup 145,538,180 bytes (SHA-256
+  `82a21af330aa725e941dc88e714c6aa7517a528343c085424dffc6f1dda19ca1`);
+  portable 129,889,343 bytes (SHA-256
+  `8095f78c7ab2a07a1d0552491f4168630f510483fe9e9a167f2083282bd7cd67`);
+  blockmap 152,135 bytes (SHA-256
+  `685c5e2a3af305208c34335bbdb4e154dc4cba68478fc0cca5309834bb60cdc7`);
+  latest.yml 342 bytes (SHA-256
+  `04e310c5abee46b94ac93588c7e22c883472e4f6790b26ff060ffdf2235a3511`;
+  version 1.0.10, installer size 145,538,180; installer SHA-512 verified).
+  Custom notes published; release page HTTP 200.
+- **Rollout:** the user asked to publish for real-world feedback and will have
+  the streamer test a fresh GGG login (email and Steam). If it still fails, use
+  `hotkey-debug.log` login events and `docs/GGG-LOGIN-VERIFICATION.md` to build
+  a 1.0.11 fix rather than reverting to inference.
 
-## 1.0.9 — released 2026-12-18 (latest)
+## 1.0.9 — released 2026-12-18 (superseded by 1.0.10)
 
 - **Request dialog simplified:** the buyer Send request modal now shows only the
   seller/item/price, Send request and Cancel (plus errors). Raw whisper, request

@@ -2,6 +2,7 @@
 
 **Date:** 2026-12-19  
 **Scope:** Companion GGG login for Path of Exile 1 and Path of Exile 2 (1.0.10)
+**Status:** released in 1.0.10; fresh-account/Steam retest is rollout feedback
 
 ## Why cookies and redirects are not enough
 
@@ -104,7 +105,8 @@ comes from Steam, not from GGG or Nyxih.
   returned login/account data.
 - Child-window probe: HTTPS/`about:blank` popup creation works with the same
   sandbox/session options used by the login window.
-- Real fresh-account email and Steam retests are the final gate before release.
+- Real fresh-account email and Steam retests remain rollout feedback for
+  1.0.11; report any failure with the login diagnostic events.
 
 ## Files
 

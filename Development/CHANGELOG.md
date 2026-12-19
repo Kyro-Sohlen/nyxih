@@ -98,8 +98,8 @@
   afterward; Regex 2 files byte-identical; user's saved Highlight override
   preserved; local 1.0.10.0 relaunched. Smoke runs used temporary default theme
   roles because the harness expects the default Appearance state. User
-  confirmed the final test build and asked to publish; the release commit/tag
-  is next, followed by a real fresh-account/Steam retest during rollout.
+  confirmed the final test build and asked to publish; the release was
+  published, with fresh-account/Steam rollout feedback still valuable.
 - **Login verification probes:** a fresh-profile Electron probe confirmed
   `www.pathofexile.com/login` immediately gets an anonymous `POESESSID`
   (`path=/`, `httpOnly`, `secure`) with no `__POESESSION` token and that
@@ -108,7 +108,26 @@
   return 200 JSON with an account, the PoE 1 profile/character endpoints return
   2 characters, and `identityCheck`/`accountsMatch` pass. A popup probe
   confirmed the sandboxed child-window options create a window. Real
-  fresh-account email and Steam retests are still needed before publishing.
+  fresh-account email and Steam retests remain rollout feedback; report any
+  failure for 1.0.11.
+
+### Published release
+
+- Tagged `v1.0.10` at commit `4b63d9ad`; CI run
+  [50424670380](https://github.com/Kyro-Sohlen/nyxih/actions/runs/50424670380)
+  succeeded in 4m53s and created
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.10.
+- GitHub release assets: `Nyxih-1.0.10-setup.exe` 145,538,180 bytes (SHA-256
+  `82a21af330aa725e941dc88e714c6aa7517a528343c085424dffc6f1dda19ca1`);
+  `Nyxih-1.0.10-portable.exe` 129,889,343 bytes (SHA-256
+  `8095f78c7ab2a07a1d0552491f4168630f510483fe9e9a167f2083282bd7cd67`);
+  setup blockmap 152,135 bytes (SHA-256
+  `685c5e2a3af305208c34335bbdb4e154dc4cba68478fc0cca5309834bb60cdc7`);
+  `latest.yml` 342 bytes (SHA-256
+  `04e310c5abee46b94ac93588c7e22c883472e4f6790b26ff060ffdf2235a3511`;
+  metadata version `1.0.10`, installer size 145,538,180). Downloaded CI assets
+  were hash-checked; installer SHA-512 in `latest.yml` matches; release page
+  returned HTTP 200. Custom player notes published.
 
 ## 1.0.9 - 2026-12-18 — Cleaner request dialog, green GGG button, Nyxih Blue palette and action colours
 
