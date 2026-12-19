@@ -1,7 +1,7 @@
 {
   "name": "nyxih",
   "productName": "Nyxih",
-  "version": "1.0.21",
+  "version": "1.0.22",
   "private": true,
   "description": "Campaign companion & price lens for Path of Exile 1 & 2",
   "license": "GPL-3.0-only",
@@ -41,6 +41,7 @@
     "data:catalog": "node scripts/build-unique-catalog.mjs",
     "data:poe2": "node scripts/pull-poe2-data.mjs && node scripts/pull-poe2-game-data.mjs && node scripts/build-poe2-matrix-db.mjs && node scripts/audit-poe2-matrix.mjs",
     "audit:poe2": "node scripts/audit-poe2-matrix.mjs",
+    "data:poe2:unique-seed": "node scripts/fetch-poe2-unique-layout-seed.mjs",
     "audit:uniques": "node scripts/audit-unique-catalog.mjs",
     "data:update": "node scripts/update-poe-data.mjs",
     "build:installer": "powershell -ExecutionPolicy Bypass -File scripts/build-installer.ps1",

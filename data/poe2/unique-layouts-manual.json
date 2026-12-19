@@ -1,0 +1,148 @@
+{
+  "demigod's virtue": {
+    "schema": 2,
+    "name": "Demigod's Virtue",
+    "base": "Golden Visage",
+    "variant": null,
+    "source": "public game data: DemigodsVirtue1 / DemigodItemFoundRarityIncrease1",
+    "mods": [
+      {
+        "statId": "explicit.stat_1132041585",
+        "domain": "explicit",
+        "support": false,
+        "description": "Virtuous",
+        "template": "virtuous",
+        "values": [],
+        "parts": [],
+        "bounds": null
+      },
+      {
+        "statId": "explicit.stat_3917489142",
+        "domain": "explicit",
+        "support": false,
+        "description": "25% increased Rarity of Items found",
+        "template": "#% increased rarity of items found",
+        "values": [25],
+        "parts": [{ "min": 25, "max": 25, "value": 25 }],
+        "bounds": { "min": 25, "max": 25 }
+      }
+    ]
+  },
+  "forgotten by time": {
+    "schema": 2,
+    "name": "Forgotten By Time",
+    "base": "Expedition Tablet",
+    "variant": null,
+    "source": "public trade stats: UniqueExpeditionExplosionRemovesLife + Runic duplication",
+    "mods": [
+      {
+        "statId": "explicit.stat_144770454",
+        "domain": "explicit",
+        "support": false,
+        "description": "Expedition Monsters in your Maps spawn with half of their Life missing",
+        "template": "expedition monsters in your maps spawn with half of their life missing",
+        "values": [],
+        "parts": [],
+        "bounds": null
+      },
+      {
+        "statId": "explicit.stat_2816104578",
+        "domain": "explicit",
+        "support": false,
+        "description": "Runic Monsters in your Maps are Duplicated",
+        "template": "runic monsters in your maps are duplicated",
+        "values": [],
+        "parts": [],
+        "bounds": null
+      }
+    ]
+  },
+  "the dancing dervish": {
+    "schema": 2,
+    "name": "The Dancing Dervish",
+    "base": "Scimitar",
+    "variant": null,
+    "source": "public game data / poe2wiki; drop-disabled, no identified trade listing",
+    "mods": [
+      {
+        "statId": "explicit.stat_4007938693",
+        "domain": "explicit",
+        "support": false,
+        "description": "Triggers Level 15 Manifest Dancing Dervishes on Rampage",
+        "template": "triggers level # manifest dancing dervishes on rampage",
+        "values": [15],
+        "parts": [{ "min": 15, "max": 15, "value": 15 }],
+        "bounds": { "min": 15, "max": 15 }
+      },
+      {
+        "statId": "explicit.stat_398335579",
+        "domain": "explicit",
+        "support": false,
+        "description": "Cannot be used while Manifested",
+        "template": "cannot be used while manifested",
+        "values": [],
+        "parts": [],
+        "bounds": null
+      },
+      {
+        "statId": "explicit.stat_1414945937",
+        "domain": "explicit",
+        "support": false,
+        "description": "Manifested Dancing Dervishes die when Rampage ends",
+        "template": "manifested dancing dervishes die when rampage ends",
+        "values": [],
+        "parts": [],
+        "bounds": null
+      },
+      {
+        "statId": "explicit.stat_2889807051",
+        "domain": "explicit",
+        "support": false,
+        "description": "Melee Hits count as Rampage Kills",
+        "template": "melee hits count as rampage kills",
+        "values": [],
+        "parts": [],
+        "bounds": null
+      }
+    ]
+  },
+  "the remembered tales": {
+    "schema": 2,
+    "name": "The Remembered Tales",
+    "base": "Coffer Relic",
+    "variant": null,
+    "source": "public trade stats / poe2wiki; drop-disabled, no identified trade listing",
+    "mods": [
+      {
+        "statId": "sanctum.stat_767926824",
+        "domain": "explicit",
+        "support": false,
+        "description": "Zarokh, the Temporal drops Blessed Bonds",
+        "template": "zarokh, the temporal drops blessed bonds",
+        "values": [],
+        "parts": [],
+        "bounds": null
+      },
+      {
+        "statId": "sanctum.stat_2283325632",
+        "domain": "explicit",
+        "support": false,
+        "description": "Cannot have Boons",
+        "template": "cannot have boons",
+        "values": [],
+        "parts": [],
+        "bounds": null
+      },
+      {
+        "statId": "sanctum.stat_3182333322",
+        "domain": "explicit",
+        "support": false,
+        "description": "This item is destroyed when applied to a Trial",
+        "template": "this item is destroyed when applied to a trial",
+        "values": [],
+        "parts": [],
+        "bounds": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,1485 @@
+{
+  "schema": 2,
+  "game": "poe2",
+  "source": "GGG trade2 identified listings",
+  "league": "Conquerors of Wraeclast",
+  "generatedAt": "2026-12-19T20:54:27.383Z",
+  "layouts": {
+    "caged mammoth": {
+      "schema": 2,
+      "name": "Caged Mammoth",
+      "base": "Titan Mitts",
+      "variant": null,
+      "at": 1797711651819,
+      "mods": [
+        {
+          "statId": "explicit.stat_1062208444",
+          "domain": "explicit",
+          "support": false,
+          "description": "80% increased Armour",
+          "template": "#% increased armour",
+          "values": [
+            80
+          ],
+          "parts": [
+            {
+              "min": 80,
+              "max": 110,
+              "value": 80
+            }
+          ],
+          "bounds": {
+            "min": 80,
+            "max": 110
+          }
+        },
+        {
+          "statId": "explicit.stat_3032590688",
+          "domain": "explicit",
+          "support": false,
+          "description": "Adds 10 to 15 Physical Damage to Attacks",
+          "template": "adds # to # physical damage to attacks",
+          "values": [
+            10,
+            15
+          ],
+          "parts": [
+            {
+              "min": 10,
+              "max": 10,
+              "value": 10
+            },
+            {
+              "min": 15,
+              "max": 15,
+              "value": 15
+            }
+          ],
+          "bounds": {
+            "min": 12.5,
+            "max": 12.5
+          }
+        },
+        {
+          "statId": "explicit.stat_2287006936",
+          "domain": "explicit",
+          "support": false,
+          "description": "Aftershocks of Slam skills have 10% chance to create Jagged Ground",
+          "template": "aftershocks of slam skills have #% chance to create jagged ground",
+          "values": [
+            10
+          ],
+          "parts": [
+            {
+              "min": 10,
+              "max": 20,
+              "value": 10
+            }
+          ],
+          "bounds": {
+            "min": 10,
+            "max": 20
+          }
+        },
+        {
+          "statId": "explicit.stat_3143918757",
+          "domain": "explicit",
+          "support": false,
+          "description": "30% increased Glory generation",
+          "template": "#% increased glory generation",
+          "values": [
+            30
+          ],
+          "parts": [
+            {
+              "min": 20,
+              "max": 30,
+              "value": 30
+            }
+          ],
+          "bounds": {
+            "min": 20,
+            "max": 30
+          }
+        },
+        {
+          "statId": "explicit.stat_113503923",
+          "domain": "explicit",
+          "support": false,
+          "description": "Melee Skills have 58% reduced Detonation Time",
+          "template": "melee skills have #% reduced detonation time",
+          "values": [
+            58
+          ],
+          "parts": [
+            {
+              "min": -75,
+              "max": -25,
+              "value": 58
+            }
+          ],
+          "bounds": {
+            "min": -75,
+            "max": -25
+          }
+        },
+        {
+          "statId": "explicit.stat_2045949233",
+          "domain": "explicit",
+          "support": false,
+          "description": "10% Surpassing chance for Slam Skills you use yourself to cause an Aftershock",
+          "template": "#% surpassing chance for slam skills you use yourself to cause an aftershock",
+          "values": [
+            10
+          ],
+          "parts": [
+            {
+              "min": 10,
+              "max": 10,
+              "value": 10
+            }
+          ],
+          "bounds": {
+            "min": 10,
+            "max": 10
+          }
+        }
+      ],
+      "seedLeague": "Conquerors of Wraeclast",
+      "seededAt": "2026-12-19T20:20:51.819Z"
+    },
+    "clear skies": {
+      "schema": 2,
+      "name": "Clear Skies",
+      "base": "Delirium Tablet",
+      "variant": null,
+      "at": 1797711654912,
+      "mods": [
+        {
+          "statId": "implicit.stat_3879011313",
+          "domain": "implicit",
+          "support": false,
+          "description": "Adds a Mirror of Delirium to a Map \n5 uses remaining",
+          "template": "adds a mirror of delirium to a map # uses remaining",
+          "values": [
+            5
+          ],
+          "parts": [
+            {
+              "min": 5,
+              "max": 5,
+              "value": 5
+            }
+          ],
+          "bounds": {
+            "min": 5,
+            "max": 5
+          }
+        },
+        {
+          "statId": "explicit.stat_1084853859",
+          "domain": "explicit",
+          "support": false,
+          "description": "Delirium Fog in your Maps never dissipates",
+          "template": "delirium fog in your maps never dissipates",
+          "values": [],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "statId": "explicit.stat_1769611692",
+          "domain": "explicit",
+          "support": false,
+          "description": "Delirium Fog in Map applies 2% reduced Deliriousness to Players",
+          "template": "delirium fog in map applies #% reduced deliriousness to players",
+          "values": [
+            2
+          ],
+          "parts": [
+            {
+              "min": -10,
+              "max": 10,
+              "value": 2
+            }
+          ],
+          "bounds": {
+            "min": -10,
+            "max": 10
+          }
+        }
+      ],
+      "seedLeague": "Conquerors of Wraeclast",
+      "seededAt": "2026-12-19T20:20:54.912Z"
+    },
+    "cruel hegemony": {
+      "schema": 2,
+      "name": "Cruel Hegemony",
+      "base": "Overseer Tablet",
+      "variant": null,
+      "at": 1797711658169,
+      "mods": [
+        {
+          "statId": "implicit.stat_3376302538",
+          "domain": "implicit",
+          "support": false,
+          "description": "Empowers the Map Boss of a Map \n3 uses remaining",
+          "template": "empowers the map boss of a map # uses remaining",
+          "values": [
+            3
+          ],
+          "parts": [
+            {
+              "min": 5,
+              "max": 5,
+              "value": 3
+            }
+          ],
+          "bounds": {
+            "min": 5,
+            "max": 5
+          }
+        },
+        {
+          "statId": "explicit.stat_1458461453",
+          "domain": "explicit",
+          "support": false,
+          "description": "Map Bosses have 1 additional Modifier",
+          "template": "map bosses have # additional modifier",
+          "values": [
+            1
+          ],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1,
+              "value": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        }
+      ],
+      "seedLeague": "Conquerors of Wraeclast",
+      "seededAt": "2026-12-19T20:20:58.169Z"
+    },
+    "freedom of faith": {
+      "schema": 2,
+      "name": "Freedom of Faith",
+      "base": "Ritual Tablet",
+      "variant": null,
+      "at": 1797712277418,
+      "mods": [
+        {
+          "statId": "implicit.stat_3166002380",
+          "domain": "implicit",
+          "support": false,
+          "description": "Adds Ritual Altars to a Map \n5 uses remaining",
+          "template": "adds ritual altars to a map # uses remaining",
+          "values": [
+            5
+          ],
+          "parts": [
+            {
+              "min": 5,
+              "max": 5,
+              "value": 5
+            }
+          ],
+          "bounds": {
+            "min": 5,
+            "max": 5
+          }
+        },
+        {
+          "statId": "explicit.stat_1228222525",
+          "domain": "explicit",
+          "support": false,
+          "description": "Favours at Ritual Altars in Area costs 11% increased Tribute",
+          "template": "favours at ritual altars in area costs #% increased tribute",
+          "values": [
+            11
+          ],
+          "parts": [
+            {
+              "min": 10,
+              "max": 15,
+              "value": 11
+            }
+          ],
+          "bounds": {
+            "min": 10,
+            "max": 15
+          }
+        },
+        {
+          "statId": "explicit.stat_2500154144",
+          "domain": "explicit",
+          "support": false,
+          "description": "Can Reroll Favours at Ritual Altars in your Maps twice as many times",
+          "template": "can reroll favours at ritual altars in your maps twice as many times",
+          "values": [],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        }
+      ],
+      "seedLeague": "Conquerors of Wraeclast",
+      "seededAt": "2026-12-19T20:31:17.419Z"
+    },
+    "loreweave": {
+      "schema": 2,
+      "name": "Loreweave",
+      "base": "Ornate Ringmail",
+      "variant": null,
+      "at": 1797712887404,
+      "mods": [
+        {
+          "statId": "explicit.stat_3032590688",
+          "domain": "explicit",
+          "support": false,
+          "description": "Adds 3 to 11 Physical Damage to Attacks",
+          "template": "adds # to # physical damage to attacks",
+          "values": [
+            3,
+            11
+          ],
+          "parts": [
+            {
+              "min": 1,
+              "max": 4,
+              "value": 3
+            },
+            {
+              "min": 8,
+              "max": 12,
+              "value": 11
+            }
+          ],
+          "bounds": {
+            "min": 4.5,
+            "max": 8
+          }
+        },
+        {
+          "statId": "explicit.stat_803737631",
+          "domain": "explicit",
+          "support": false,
+          "description": "+251 to Accuracy Rating",
+          "template": "# to accuracy rating",
+          "values": [
+            251
+          ],
+          "parts": [
+            {
+              "min": 200,
+              "max": 300,
+              "value": 251
+            }
+          ],
+          "bounds": {
+            "min": 200,
+            "max": 300
+          }
+        },
+        {
+          "statId": "explicit.stat_1050105434",
+          "domain": "explicit",
+          "support": false,
+          "description": "+28 to maximum Mana",
+          "template": "# to maximum mana",
+          "values": [
+            28
+          ],
+          "parts": [
+            {
+              "min": 20,
+              "max": 30,
+              "value": 28
+            }
+          ],
+          "bounds": {
+            "min": 20,
+            "max": 30
+          }
+        },
+        {
+          "statId": "explicit.stat_3917489142",
+          "domain": "explicit",
+          "support": false,
+          "description": "12% increased Rarity of Items found",
+          "template": "#% increased rarity of items found",
+          "values": [
+            12
+          ],
+          "parts": [
+            {
+              "min": 6,
+              "max": 15,
+              "value": 12
+            }
+          ],
+          "bounds": {
+            "min": 6,
+            "max": 15
+          }
+        },
+        {
+          "statId": "explicit.stat_3655769732",
+          "domain": "explicit",
+          "support": false,
+          "description": "+4% to Quality of all Skills",
+          "template": "#% to quality of all skills",
+          "values": [
+            4
+          ],
+          "parts": [
+            {
+              "min": 2,
+              "max": 5,
+              "value": 4
+            }
+          ],
+          "bounds": {
+            "min": 2,
+            "max": 5
+          }
+        },
+        {
+          "statId": "explicit.stat_2891184298",
+          "domain": "explicit",
+          "support": false,
+          "description": "7% increased Cast Speed",
+          "template": "#% increased cast speed",
+          "values": [
+            7
+          ],
+          "parts": [
+            {
+              "min": 7,
+              "max": 10,
+              "value": 7
+            }
+          ],
+          "bounds": {
+            "min": 7,
+            "max": 10
+          }
+        },
+        {
+          "statId": "explicit.stat_798767971",
+          "domain": "explicit",
+          "support": false,
+          "description": "Your Maximum Resistances are 75%",
+          "template": "your maximum resistances are #%",
+          "values": [
+            75
+          ],
+          "parts": [
+            {
+              "min": 75,
+              "max": 80,
+              "value": 75
+            }
+          ],
+          "bounds": {
+            "min": 75,
+            "max": 80
+          }
+        },
+        {
+          "statId": "explicit.stat_4258251165",
+          "domain": "explicit",
+          "support": false,
+          "description": "Allies in your Presence Gain 11% of Damage as Extra Chaos Damage",
+          "template": "allies in your presence gain #% of damage as extra chaos damage",
+          "values": [
+            11
+          ],
+          "parts": [
+            {
+              "min": 8,
+              "max": 15,
+              "value": 11
+            }
+          ],
+          "bounds": {
+            "min": 8,
+            "max": 15
+          }
+        },
+        {
+          "statId": "explicit.stat_2639966148",
+          "domain": "explicit",
+          "support": false,
+          "description": "Minions Revive 15% faster",
+          "template": "minions revive #% faster",
+          "values": [
+            15
+          ],
+          "parts": [
+            {
+              "min": 10,
+              "max": 15,
+              "value": 15
+            }
+          ],
+          "bounds": {
+            "min": 10,
+            "max": 15
+          }
+        },
+        {
+          "statId": "explicit.stat_2777675751",
+          "domain": "explicit",
+          "support": false,
+          "description": "Using a Mana Flask grants Guard equal to 100% of Flask's recovery amount for 4 seconds",
+          "template": "using a mana flask grants guard equal to #% of flask's recovery amount for # seconds",
+          "values": [
+            100,
+            4
+          ],
+          "parts": [
+            {
+              "min": 100,
+              "max": 100,
+              "value": 100
+            }
+          ],
+          "bounds": {
+            "min": 100,
+            "max": 100
+          }
+        }
+      ],
+      "seedLeague": "Conquerors of Wraeclast",
+      "seededAt": "2026-12-19T20:41:27.404Z"
+    },
+    "mastered domain": {
+      "schema": 2,
+      "name": "Mastered Domain",
+      "base": "Irradiated Tablet",
+      "variant": null,
+      "at": 1797712889621,
+      "mods": [
+        {
+          "statId": "implicit.stat_4041853756",
+          "domain": "implicit",
+          "support": false,
+          "description": "Adds Irradiated to a Map \n1 use remaining",
+          "template": "adds irradiated to a map # use remaining",
+          "values": [
+            1
+          ],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1,
+              "value": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "statId": "explicit.stat_3755999954",
+          "domain": "explicit",
+          "support": false,
+          "description": "Map also counts as a Swamp Map",
+          "template": "map also counts as a swamp map",
+          "values": [],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        }
+      ],
+      "seedLeague": "Conquerors of Wraeclast",
+      "seededAt": "2026-12-19T20:41:29.622Z"
+    },
+    "season of the hunt": {
+      "schema": 2,
+      "name": "Season of the Hunt",
+      "base": "Overseer Tablet",
+      "variant": null,
+      "at": 1797712891994,
+      "mods": [
+        {
+          "statId": "implicit.stat_3376302538",
+          "domain": "implicit",
+          "support": false,
+          "description": "Empowers the Map Boss of a Map \n5 uses remaining",
+          "template": "empowers the map boss of a map # uses remaining",
+          "values": [
+            5
+          ],
+          "parts": [
+            {
+              "min": 5,
+              "max": 5,
+              "value": 5
+            }
+          ],
+          "bounds": {
+            "min": 5,
+            "max": 5
+          }
+        },
+        {
+          "statId": "explicit.stat_2588474575",
+          "domain": "explicit",
+          "support": false,
+          "description": "Map Bosses are Hunted by Azmeri Spirits",
+          "template": "map bosses are hunted by azmeri spirits",
+          "values": [],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        }
+      ],
+      "seedLeague": "Conquerors of Wraeclast",
+      "seededAt": "2026-12-19T20:41:31.994Z"
+    },
+    "the burden of leadership": {
+      "schema": 2,
+      "name": "The Burden of Leadership",
+      "base": "Tapestry Relic",
+      "variant": null,
+      "at": 1797712894531,
+      "mods": [
+        {
+          "statId": "sanctum.stat_2821715641",
+          "domain": "explicit",
+          "support": false,
+          "description": "Zarokh, the Temporal drops Sekhema's Resolve",
+          "template": "zarokh, the temporal drops sekhema's resolve",
+          "values": [],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "statId": "sanctum.stat_3237367570",
+          "domain": "explicit",
+          "support": false,
+          "description": "Rooms are unknown on the Trial Map",
+          "template": "rooms are unknown on the trial map",
+          "values": [],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "statId": "sanctum.stat_1512067281",
+          "domain": "explicit",
+          "support": false,
+          "description": "This item is destroyed when applied to a Trial",
+          "template": "this item is destroyed when applied to a trial",
+          "values": [],
+          "parts": [
+            {
+              "min": 75,
+              "max": 75
+            }
+          ],
+          "bounds": {
+            "min": 75,
+            "max": 75
+          }
+        }
+      ],
+      "seedLeague": "Conquerors of Wraeclast",
+      "seededAt": "2026-12-19T20:41:34.532Z"
+    },
+    "the changing seasons": {
+      "schema": 2,
+      "name": "The Changing Seasons",
+      "base": "Seal Relic",
+      "variant": null,
+      "at": 1797712896907,
+      "mods": [
+        {
+          "statId": "sanctum.stat_3059754769",
+          "domain": "explicit",
+          "support": false,
+          "description": "Zarokh, the Temporal drops Sandstorm Visage",
+          "template": "zarokh, the temporal drops sandstorm visage",
+          "values": [],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "statId": "sanctum.stat_2545161750",
+          "domain": "explicit",
+          "support": false,
+          "description": "Cannot restore Honour",
+          "template": "cannot restore honour",
+          "values": [],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "statId": "sanctum.stat_1512067281",
+          "domain": "explicit",
+          "support": false,
+          "description": "This item is destroyed when applied to a Trial",
+          "template": "this item is destroyed when applied to a trial",
+          "values": [],
+          "parts": [
+            {
+              "min": 75,
+              "max": 75
+            }
+          ],
+          "bounds": {
+            "min": 75,
+            "max": 75
+          }
+        }
+      ],
+      "seedLeague": "Conquerors of Wraeclast",
+      "seededAt": "2026-12-19T20:41:36.907Z"
+    },
+    "the desperate alliance": {
+      "schema": 2,
+      "name": "The Desperate Alliance",
+      "base": "Vase Relic",
+      "variant": null,
+      "at": 1797712902500,
+      "mods": [
+        {
+          "statId": "sanctum.stat_3840591093",
+          "domain": "explicit",
+          "support": false,
+          "description": "Zarokh, the Temporal drops Against the Darkness",
+          "template": "zarokh, the temporal drops against the darkness",
+          "values": [],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "statId": "sanctum.stat_2149490821",
+          "domain": "explicit",
+          "support": false,
+          "description": "Zarokh, the Temporal deals 100% more Damage",
+          "template": "zarokh, the temporal deals #% more damage",
+          "values": [
+            100
+          ],
+          "parts": [
+            {
+              "min": 100,
+              "max": 100,
+              "value": 100
+            }
+          ],
+          "bounds": {
+            "min": 100,
+            "max": 100
+          }
+        },
+        {
+          "statId": "sanctum.stat_2226900052",
+          "domain": "explicit",
+          "support": false,
+          "description": "Zarokh, the Temporal takes 75% less Damage",
+          "template": "zarokh, the temporal takes #% less damage",
+          "values": [
+            75
+          ],
+          "parts": [
+            {
+              "min": -75,
+              "max": -75,
+              "value": 75
+            }
+          ],
+          "bounds": {
+            "min": -75,
+            "max": -75
+          }
+        },
+        {
+          "statId": "sanctum.stat_1512067281",
+          "domain": "explicit",
+          "support": false,
+          "description": "This item is destroyed when applied to a Trial",
+          "template": "this item is destroyed when applied to a trial",
+          "values": [],
+          "parts": [
+            {
+              "min": 75,
+              "max": 75
+            }
+          ],
+          "bounds": {
+            "min": 75,
+            "max": 75
+          }
+        }
+      ],
+      "seedLeague": "Conquerors of Wraeclast",
+      "seededAt": "2026-12-19T20:41:42.500Z"
+    },
+    "the grand project": {
+      "schema": 2,
+      "name": "The Grand Project",
+      "base": "Irradiated Tablet",
+      "variant": null,
+      "at": 1797712905214,
+      "mods": [
+        {
+          "statId": "implicit.stat_4041853756",
+          "domain": "implicit",
+          "support": false,
+          "description": "Adds Irradiated to a Map \n1 use remaining",
+          "template": "adds irradiated to a map # use remaining",
+          "values": [
+            1
+          ],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1,
+              "value": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "statId": "explicit.stat_3418590244",
+          "domain": "explicit",
+          "support": false,
+          "description": "Can only be applied to Precursor Tower Maps\nCompleting the Tower makes all nearby Maps accessible",
+          "template": "can only be applied to precursor tower maps completing the tower makes all nearby maps accessible",
+          "values": [],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        }
+      ],
+      "seedLeague": "Conquerors of Wraeclast",
+      "seededAt": "2026-12-19T20:41:45.215Z"
+    },
+    "the last flame": {
+      "schema": 2,
+      "name": "The Last Flame",
+      "base": "Incense Relic",
+      "variant": null,
+      "at": 1797712908065,
+      "mods": [
+        {
+          "statId": "sanctum.stat_2469854926",
+          "domain": "explicit",
+          "support": false,
+          "description": "Zarokh, the Temporal drops Temporalis",
+          "template": "zarokh, the temporal drops temporalis",
+          "values": [],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "statId": "sanctum.stat_2150725270",
+          "domain": "explicit",
+          "support": false,
+          "description": "Damage taken cannot be Absorbed",
+          "template": "damage taken cannot be absorbed",
+          "values": [],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "statId": "sanctum.stat_4191312223",
+          "domain": "explicit",
+          "support": false,
+          "description": "Maximum Honour is 1",
+          "template": "maximum honour is #",
+          "values": [
+            1
+          ],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1,
+              "value": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "statId": "sanctum.stat_1512067281",
+          "domain": "explicit",
+          "support": false,
+          "description": "Cannot be used with Trials below level 80",
+          "template": "cannot be used with trials below level #",
+          "values": [
+            80
+          ],
+          "parts": [
+            {
+              "min": 80,
+              "max": 80,
+              "value": 80
+            }
+          ],
+          "bounds": {
+            "min": 80,
+            "max": 80
+          }
+        },
+        {
+          "statId": "sanctum.stat_3182333322",
+          "domain": "explicit",
+          "support": false,
+          "description": "This item is destroyed when applied to a Trial",
+          "template": "this item is destroyed when applied to a trial",
+          "values": [],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        }
+      ],
+      "seedLeague": "Conquerors of Wraeclast",
+      "seededAt": "2026-12-19T20:41:48.065Z"
+    },
+    "the master's reach": {
+      "schema": 2,
+      "name": "The Master's Reach",
+      "base": "Tethering Bands",
+      "variant": null,
+      "at": 1797712911180,
+      "mods": [
+        {
+          "statId": "explicit.stat_3321629045",
+          "domain": "explicit",
+          "support": false,
+          "description": "246% increased Armour and Energy Shield",
+          "template": "#% increased armour and energy shield",
+          "values": [
+            246
+          ],
+          "parts": [
+            {
+              "min": 200,
+              "max": 300,
+              "value": 246
+            }
+          ],
+          "bounds": {
+            "min": 200,
+            "max": 300
+          }
+        },
+        {
+          "statId": "explicit.stat_3299347043",
+          "domain": "explicit",
+          "support": false,
+          "description": "+77 to maximum Life",
+          "template": "# to maximum life",
+          "values": [
+            77
+          ],
+          "parts": [
+            {
+              "min": 75,
+              "max": 125,
+              "value": 77
+            }
+          ],
+          "bounds": {
+            "min": 75,
+            "max": 125
+          }
+        },
+        {
+          "statId": "explicit.stat_328541901",
+          "domain": "explicit",
+          "support": false,
+          "description": "+18 to Intelligence",
+          "template": "# to intelligence",
+          "values": [
+            18
+          ],
+          "parts": [
+            {
+              "min": 15,
+              "max": 25,
+              "value": 18
+            }
+          ],
+          "bounds": {
+            "min": 15,
+            "max": 25
+          }
+        },
+        {
+          "statId": "explicit.stat_110659965",
+          "domain": "explicit",
+          "support": false,
+          "description": "Reveal Weaknesses against Rare and Unique enemies",
+          "template": "reveal weaknesses against rare and unique enemies",
+          "values": [],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "statId": "explicit.stat_1393838912",
+          "domain": "explicit",
+          "support": false,
+          "description": "Eat a Soul when you Hit an enemy with an Open Weakness",
+          "template": "eat a soul when you hit an enemy with an open weakness",
+          "values": [],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "statId": "explicit.stat_2285766967",
+          "domain": "explicit",
+          "support": false,
+          "description": "83% of damage taken from enemies with an Open Weakness Recouped as Life",
+          "template": "#% of damage taken from enemies with an open weakness recouped as life",
+          "values": [
+            83
+          ],
+          "parts": [
+            {
+              "min": 80,
+              "max": 100,
+              "value": 83
+            }
+          ],
+          "bounds": {
+            "min": 80,
+            "max": 100
+          }
+        }
+      ],
+      "seedLeague": "Conquerors of Wraeclast",
+      "seededAt": "2026-12-19T20:41:51.180Z"
+    },
+    "the peacemaker's draught": {
+      "schema": 2,
+      "name": "The Peacemaker's Draught",
+      "base": "Amphora Relic",
+      "variant": null,
+      "at": 1797712913876,
+      "mods": [
+        {
+          "statId": "sanctum.stat_3878191575",
+          "domain": "explicit",
+          "support": false,
+          "description": "Zarokh, the Temporal drops an additional Barya",
+          "template": "zarokh, the temporal drops an additional barya",
+          "values": [],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "statId": "sanctum.stat_698936647",
+          "domain": "explicit",
+          "support": false,
+          "description": "Your Armour, Evasion and Energy Shield are zero",
+          "template": "your armour, evasion and energy shield are zero",
+          "values": [],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "statId": "sanctum.stat_1512067281",
+          "domain": "explicit",
+          "support": false,
+          "description": "This item is destroyed when applied to a Trial",
+          "template": "this item is destroyed when applied to a trial",
+          "values": [],
+          "parts": [
+            {
+              "min": 75,
+              "max": 75
+            }
+          ],
+          "bounds": {
+            "min": 75,
+            "max": 75
+          }
+        }
+      ],
+      "seedLeague": "Conquerors of Wraeclast",
+      "seededAt": "2026-12-19T20:41:53.876Z"
+    },
+    "unforeseen consequences": {
+      "schema": 2,
+      "name": "Unforeseen Consequences",
+      "base": "Abyss Tablet",
+      "variant": null,
+      "at": 1797713524880,
+      "mods": [
+        {
+          "statId": "implicit.stat_2369421690",
+          "domain": "implicit",
+          "support": false,
+          "description": "Adds Abysses to a Map \n1 use remaining",
+          "template": "adds abysses to a map # use remaining",
+          "values": [
+            1
+          ],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1,
+              "value": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "statId": "explicit.stat_2741291867",
+          "domain": "explicit",
+          "support": false,
+          "description": "Map is overrun by the Abyssal",
+          "template": "map is overrun by the abyssal",
+          "values": [],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "statId": "explicit.stat_3490187949",
+          "domain": "explicit",
+          "support": false,
+          "description": "Map contains 15 additional Abysses",
+          "template": "map contains # additional abysses",
+          "values": [
+            15
+          ],
+          "parts": [
+            {
+              "min": 14,
+              "max": 18,
+              "value": 15
+            }
+          ],
+          "bounds": {
+            "min": 14,
+            "max": 18
+          }
+        }
+      ],
+      "seedLeague": "Conquerors of Wraeclast",
+      "seededAt": "2026-12-19T20:52:04.881Z"
+    },
+    "visions of paradise": {
+      "schema": 2,
+      "name": "Visions of Paradise",
+      "base": "Irradiated Tablet",
+      "variant": null,
+      "at": 1797713527771,
+      "mods": [
+        {
+          "statId": "implicit.stat_4041853756",
+          "domain": "implicit",
+          "support": false,
+          "description": "Adds Irradiated to a Map \n1 use remaining",
+          "template": "adds irradiated to a map # use remaining",
+          "values": [
+            1
+          ],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1,
+              "value": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "statId": "explicit.stat_2371108370",
+          "domain": "explicit",
+          "support": false,
+          "description": "If Map was not previously Irradiated, completing Map adds Irradiation instead",
+          "template": "if map was not previously irradiated, completing map adds irradiation instead",
+          "values": [],
+          "parts": [
+            {
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "bounds": {
+            "min": 1,
+            "max": 1
+          }
+        }
+      ],
+      "seedLeague": "Conquerors of Wraeclast",
+      "seededAt": "2026-12-19T20:52:07.772Z"
+    },
+    "wraeclast besieged": {
+      "schema": 2,
+      "name": "Wraeclast Besieged",
+      "base": "Breach Tablet",
+      "variant": null,
+      "at": 1797713530404,
+      "mods": [
+        {
+          "statId": "implicit.stat_2219129443",
+          "domain": "implicit",
+          "support": false,
+          "description": "Adds an Otherworldy Breach to a Map \n5 uses remaining",
+          "template": "adds an otherworldy breach to a map # uses remaining",
+          "values": [
+            5
+          ],
+          "parts": [
+            {
+              "min": 5,
+              "max": 5,
+              "value": 5
+            }
+          ],
+          "bounds": {
+            "min": 5,
+            "max": 5
+          }
+        },
+        {
+          "statId": "explicit.stat_2734787892",
+          "domain": "explicit",
+          "support": false,
+          "description": "Breach Hives in Map have 4 additional waves of Hiveborn Monsters",
+          "template": "breach hives in map have # additional waves of hiveborn monsters",
+          "values": [
+            4
+          ],
+          "parts": [
+            {
+              "min": 2,
+              "max": 5,
+              "value": 4
+            }
+          ],
+          "bounds": {
+            "min": 2,
+            "max": 5
+          }
+        },
+        {
+          "statId": "explicit.stat_1210760818",
+          "domain": "explicit",
+          "support": false,
+          "description": "Breaches in Map have 14% reduced Pack Size",
+          "template": "breaches in map have #% reduced pack size",
+          "values": [
+            14
+          ],
+          "parts": [
+            {
+              "min": -20,
+              "max": 10,
+              "value": 14
+            }
+          ],
+          "bounds": {
+            "min": -20,
+            "max": 10
+          }
+        },
+        {
+          "statId": "explicit.stat_4104094246",
+          "domain": "explicit",
+          "support": false,
+          "description": "Unstable Breaches in Map take 120 additional seconds to collapse after timer is filled",
+          "template": "unstable breaches in map take # additional seconds to collapse after timer is filled",
+          "values": [
+            120
+          ],
+          "parts": [
+            {
+              "min": 120,
+              "max": 120,
+              "value": 120
+            }
+          ],
+          "bounds": {
+            "min": 120,
+            "max": 120
+          }
+        },
+        {
+          "statId": "explicit.stat_3762913035",
+          "domain": "explicit",
+          "support": false,
+          "description": "Unstable Breaches in Map spawn 3 additional Rare Monsters when Stabilised",
+          "template": "unstable breaches in map spawn # additional rare monsters when stabilised",
+          "values": [
+            3
+          ],
+          "parts": [
+            {
+              "min": 2,
+              "max": 5,
+              "value": 3
+            }
+          ],
+          "bounds": {
+            "min": 2,
+            "max": 5
+          }
+        }
+      ],
+      "seedLeague": "Conquerors of Wraeclast",
+      "seededAt": "2026-12-19T20:52:10.405Z"
+    }
+  },
+  "failures": []
+}

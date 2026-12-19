@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.21 (2026-12-19)
+**Status:** current as of 1.0.22 (2026-12-19)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.22 highlights (2026-12-19)
+
+- **All 21 remaining PoE2 fixed-layout names are local:** 17 layouts from
+  identified GGG listings and four from public game/wiki data. Seven
+  variable-option uniques stay item-driven; no current unique uses a live
+  unique-layout lookup. PoE1 was already complete.
 
 ## 1.0.21 highlights (2026-12-19)
 

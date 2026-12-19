@@ -33,6 +33,7 @@ const { ninjaPrice, ninjaChaosRates, readCachedNinjaChaosRates } = require('./ni
 const {
   getCachedUniqueLayout,
   getUniqueLayout,
+  getBundledUniqueLayout,
   applyLayout,
   layoutFromMatrix,
   templateOf
@@ -4092,6 +4093,23 @@ async function priceCheck({
     if (!variantSensitive) {
       let layout = getCachedUniqueLayout(item, { league, cacheDir, game });
       const reliableAdvanced = hasReliableAdvancedMods(item);
+      if (
+        !layout &&
+        game === 'poe2' &&
+        !reliableAdvanced &&
+        item.mods.length &&
+        !RUNTIME_ONLY_POE2_UNIQUE_LAYOUTS.has(String(item.name || '').toLowerCase())
+      ) {
+        const bundled = getBundledUniqueLayout(item, game);
+        if (
+          bundled &&
+          item.mods.some((mod) =>
+            bundled.mods.some((entry) => entry.template === templateOf(mod.text))
+          )
+        ) {
+          layout = bundled;
+        }
+      }
       // The bundled unique database already knows each mod's implicit/explicit
       // domain and bounds. Use it immediately for copies without advanced
       // headers instead of waiting for a live GGG search+fetch. Newer base
@@ -4129,6 +4147,14 @@ async function priceCheck({
           }
         }
       }
+      let knownUniqueName = false;
+      if (game === 'poe2') {
+        try {
+          knownUniqueName = getMatrixEngine(game).hasUniqueName(item.name);
+        } catch {
+          knownUniqueName = false;
+        }
+      }
       // The bundled database may lag behind the live league. GGG's own identified
       // listings remain the fallback for copies that lack both a local match and
       // reliable advanced headers. A clipboard with advanced headers already
@@ -4140,6 +4166,7 @@ async function priceCheck({
         game === 'poe2' &&
         item.mods.length &&
         !reliableAdvanced &&
+        !knownUniqueName &&
         !previewOnly &&
         !RUNTIME_ONLY_POE2_UNIQUE_LAYOUTS.has(String(item.name || '').toLowerCase())
       ) {

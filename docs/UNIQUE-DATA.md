@@ -36,15 +36,21 @@ game data version 1.0.0c.
 | Unique signatures | 2,803 |
 | Names with local modifier rows | 499 |
 | Names without local modifier rows | 29 |
+| Names with a bundled seed/manual layout for those gaps | 21 |
+| Names with any local layout (SQLite + bundled) | 520 |
 | Rows without own mods but sharing a name with a modded row | 295 |
 | Game-data uniques not present in the database | 6 (unreleased/untraded, no trade base) |
 
-PoE 2 uses three tiers, in order:
+PoE 2 uses four tiers, in order:
 
 1. A cached layout from the cache directory.
-2. The local unique database (`matrixRecognition.unique`, or the
+2. A bundled seed/manual layout for the 21 unique names that the SQLite snapshot
+   does not cover (`data/poe2/unique-layouts-seed.json` and
+   `data/poe2/unique-layouts-manual.json`).
+3. The local unique database (`matrixRecognition.unique`, or the
    best-populated same-name row for newer base variants).
-3. For plain/OCR copies only, a live GGG identified-listing fallback.
+4. For plain/OCR copies of a future name that is in none of the above, a live
+   GGG identified-listing fallback.
 
 Advanced clipboard headers are authoritative for implicit/explicit/support
 domains and roll bounds, so advanced copies skip the live fallback. The
@@ -54,7 +60,7 @@ uniques (Against the Darkness, Flesh Crucible, From Nothing, Heart of the Well,
 Megalomaniac, Pale Sovereign's Demand, Prism of Belief) never use a fixed
 layout.
 
-### Remaining PoE 2 gaps
+### Names without SQLite modifier rows
 
 These 29 names have no local modifier rows:
 
@@ -67,13 +73,31 @@ The Grand Project, The Last Flame, The Master's Reach, The Peacemaker's Draught,
 The Remembered Tales, Unforeseen Consequences, Visions of Paradise, Wraeclast
 Besieged.
 
-Seven of these are runtime-only variable uniques. Tabula Rasa has no mods.
-The remaining 21 are new/special league items absent from the local snapshot.
-Advanced copies still work without a lookup; plain/OCR copies of those 21 names
-use the fallback below.
+Twenty-one of these now have bundled local layouts: 17 from identified GGG
+listings and four from public game/wiki data because they have no identified
+trade listings (Demigod's Virtue, Forgotten By Time, The Dancing Dervish and
+The Remembered Tales). Seven are runtime-only variable uniques. Tabula Rasa has
+no mods. All 21 non-variable gaps therefore work locally for plain/OCR copies
+too; advanced copies still use their own copied headers.
+
+The seed refresh command is:
+
+```powershell
+npm run data:poe2:unique-seed
+```
+
+It uses the normal GGG trade limiter and only fetches names that still have no
+SQLite mod rows. The manual file is preserved separately so a refresh does not
+remove the four public-data entries. The manual entries use public PoE 2 game
+data, poe2wiki (CC BY-NC-SA 3.0) and the public trade stat text list.
 
 ## GGG rate-limit behaviour
 
+- No unique name in the current bundled database reaches the live unique-layout
+  fallback: PoE 1 is local, the 21 missing PoE 2 names have bundled layouts, and
+  the seven variable uniques never use a fixed layout. The fallback is now gated
+  off for every name the bundled unique list knows; it remains only for a new
+  name that appears in trade before the next data/seed refresh.
 - A live unique-layout fallback costs one trade search plus one fetch (two GGG
   calls) and is only reached for a PoE 2 **plain/OCR** unique with no local
   mods. PoE 1 never reaches it; advanced PoE 2 copies never reach it.

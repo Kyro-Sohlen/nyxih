@@ -2,11 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
+import { DatabaseSync } from 'node:sqlite';
 
 const require = createRequire(import.meta.url);
 const { parseItem, hasReliableAdvancedMods } = require('../src/main/trade/item-parser.js');
 const { getEngine } = require('../src/main/data/matrix/engine.js');
-const { layoutFromMatrix, applyLayout } = require('../src/main/trade/unique-layouts.js');
+const {
+  layoutFromMatrix,
+  applyLayout,
+  getBundledUniqueLayout
+} = require('../src/main/trade/unique-layouts.js');
 
 const ADVANCED = `Item Class: Amulets
 Rarity: Unique
@@ -78,7 +83,58 @@ test('PoE2 unique layout fetches are gated off for reliable advanced headers', (
   assert.match(client, /!reliableAdvanced/);
   assert.match(client, /layoutFromMatrix\(localUnique\)/);
   assert.match(client, /uniqueDetailsByName\(item\.name\)/);
+  assert.match(client, /getBundledUniqueLayout\(item, game\)/);
+  assert.match(client, /!knownUniqueName/);
   assert.match(client, /layout = await getUniqueLayout\(item/);
+});
+
+test('the bundled seed covers PoE2 uniques that the SQLite snapshot lacks', () => {
+  const layout = getBundledUniqueLayout(
+    { rarity: 'unique', name: 'Caged Mammoth', baseType: 'Titan Mitts' },
+    'poe2'
+  );
+  assert.ok(layout, 'Caged Mammoth should have a bundled local layout');
+  assert.ok(layout.mods.length >= 2);
+  assert.ok(layout.mods.every((mod) => mod.template && mod.domain));
+  assert.equal(getBundledUniqueLayout({ name: 'Not A Real Unique' }, 'poe2'), null);
+  assert.equal(getEngine('poe2').hasUniqueName('Caged Mammoth'), true);
+  assert.equal(getEngine('poe2').hasUniqueName('Not A Real Unique'), false);
+});
+
+test('every non-variable PoE2 unique without database mods has a local layout seed', () => {
+  const runtimeOnly = new Set([
+    'against the darkness',
+    'flesh crucible',
+    'from nothing',
+    'heart of the well',
+    'megalomaniac',
+    "pale sovereign's demand",
+    'prism of belief'
+  ]);
+  const db = new DatabaseSync(new URL('../data/poe2/db/nyxih-poe2.sqlite', import.meta.url), {
+    readOnly: true
+  });
+  try {
+    const names = db
+      .prepare(
+        `SELECT DISTINCT u.name
+         FROM unique_items u
+         WHERE NOT EXISTS (SELECT 1 FROM unique_mods m WHERE m.unique_id = u.id)
+           AND NOT EXISTS (
+             SELECT 1 FROM unique_items u2
+             JOIN unique_mods m2 ON m2.unique_id = u2.id
+             WHERE u2.name = u.name
+           )
+         ORDER BY u.name`
+      )
+      .all()
+      .map((row) => row.name)
+      .filter((name) => name.toLowerCase() !== 'tabula rasa' && !runtimeOnly.has(name.toLowerCase()));
+    const missing = names.filter((name) => !getBundledUniqueLayout({ rarity: 'unique', name }, 'poe2'));
+    assert.deepEqual(missing, []);
+  } finally {
+    db.close();
+  }
 });
 
 test('the bundled unique database can classify a plain copy without a remote layout', () => {

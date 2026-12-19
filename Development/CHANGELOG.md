@@ -1,5 +1,55 @@
 # Changelog
 
+## 1.0.22 - 2026-12-19 — Bundle the last 21 PoE2 unique layouts
+
+### Requested
+
+- Keep every unique local, including the 21 PoE2 names that previously had no
+  bundle layout and could still use a live GGG fallback.
+
+### What was fetched
+
+- One identified trade listing was used for 17 of the 21 names. Fetching used
+  the normal limiter and stopped on GGG's search/fetch windows; the one-time
+  build was 17 layouts, not a runtime prefetch.
+- The remaining four have no identified trade listings:
+  **Demigod's Virtue** (race reward), **Forgotten By Time** (drop-disabled),
+  **The Dancing Dervish** (drop-disabled) and **The Remembered Tales**
+  (drop-disabled). Their modifier data came from public game data, the public
+  trade stat list and poe2wiki.
+
+### Changed
+
+- Added `data/poe2/unique-layouts-seed.json` (17 layouts, with league/source
+  metadata) and `data/poe2/unique-layouts-manual.json` (the four public-data
+  overrides).
+- `unique-layouts` now loads both files before the local DB and the live GGG
+  fallback. The seed is lookup-only at runtime and does not add requests.
+- The live GGG layout fallback is now gated off for every name the bundled
+  unique database knows. It remains only for a new name that appears before the
+  next data/seed refresh.
+- Added `npm run data:poe2:unique-seed` to refresh the seed from identified
+  listings. The manual overrides are preserved.
+- Added a coverage test that every non-variable PoE2 unique without SQLite mods
+  has a bundled local layout.
+
+### Verification
+
+- Tests **580/580** pass; overlay input audit **126 checks**; validate:data 2
+  valid / 31 warnings; release-notes checker ok.
+- Seed coverage test: every non-variable PoE2 unique without SQLite mods has a
+  bundled layout. The seed contains 17 GGG-listing layouts; the four remaining
+  names are covered by the public-data manual file.
+- Source smoke: **`SMOKE_OK`**, 84 captures, 0 renderer errors, Price 251/78 ms
+  (normalized test profile; state restored). Installed smoke on `dist-149`
+  (1.0.22.0): the first run hit the lens focus-poll race (an existing smoke
+  timing check, not a release assertion); a clean rerun passed with
+  **`SMOKE_OK`**, 0 renderer errors, Price 254/67 ms and 300-byte stderr
+  (four benign registry probes). Top-level Regex 2 files restored
+  byte-identical.
+- Local release candidate: `dist-149/Nyxih-1.0.22-setup.exe` (145,542,931
+  bytes; SHA-256 `5DD17859A993363B69BFB2F18EAF24C0C57973C91A3B64E9CE3CE006CB08085C`).
+
 ## 1.0.21 - 2026-12-19 — Audit unique data in both games
 
 ### Requested

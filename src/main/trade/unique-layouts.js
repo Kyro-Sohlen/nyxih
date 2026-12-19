@@ -20,6 +20,7 @@ const TTL_MS = 7 * 24 * 60 * 60 * 1000;
 // budgets are shared with normal searches.
 const MISS_TTL_MS = 6 * 60 * 60 * 1000;
 const stores = new Map();
+const bundledSeeds = new Map();
 
 const GROUPS = [
   ['implicitMods', 'implicit'],
@@ -44,6 +45,61 @@ function numbersOf(text) {
 
 function cacheFile(game) {
   return game === 'poe2' ? 'unique-layouts-poe2.json' : 'unique-layouts.json';
+}
+
+function seedFile(game) {
+  return game === 'poe2'
+    ? path.join(__dirname, '..', '..', '..', 'data', 'poe2', 'unique-layouts-seed.json')
+    : null;
+}
+
+function manualSeedFile(game) {
+  return game === 'poe2'
+    ? path.join(__dirname, '..', '..', '..', 'data', 'poe2', 'unique-layouts-manual.json')
+    : null;
+}
+
+function seedKey(value) {
+  return String(value || '').trim().toLowerCase();
+}
+
+function loadBundledSeed(game) {
+  game = normalizeGame(game);
+  if (bundledSeeds.has(game)) return bundledSeeds.get(game);
+  const data = { byName: new Map(), byBase: new Map() };
+  for (const file of [seedFile(game), manualSeedFile(game)]) {
+    try {
+      if (file && fs.existsSync(file)) {
+        const seed = JSON.parse(fs.readFileSync(file, 'utf8'));
+        for (const layout of Object.values(seed.layouts || seed)) {
+          if (!layout || !Array.isArray(layout.mods) || !layout.mods.length) continue;
+          const name = seedKey(layout.name);
+          if (!name) continue;
+          if (layout.base) data.byBase.set(`${name}|${seedKey(layout.base)}`, layout);
+          data.byName.set(name, layout);
+        }
+      }
+    } catch {
+      /* a seed file is optional */
+    }
+  }
+  bundledSeeds.set(game, data);
+  return data;
+}
+
+/**
+ * A bundled seed is generated once from identified GGG listings for uniques
+ * whose local database rows have no mods; a small manual file adds public
+ * game/wiki data for uniques with no identified listings. Both are lookup-only
+ * at runtime and do not add GGG requests. Name-level lookup covers newer base
+ * variants of the same unique.
+ */
+function getBundledUniqueLayout(item, game = 'poe2') {
+  const data = loadBundledSeed(game);
+  const name = seedKey(item?.tradeName || item?.name);
+  if (!name) return null;
+  const base = seedKey(item?.tradeBase || item?.baseType);
+  return (base && data.byBase.get(`${name}|${base}`)) || data.byName.get(name) || null;
 }
 
 function store(cacheDir, game = 'poe1') {
@@ -331,6 +387,7 @@ async function getUniqueLayout(item, options = {}) {
 module.exports = {
   getUniqueLayout,
   getCachedUniqueLayout,
+  getBundledUniqueLayout,
   applyLayout,
   layoutFromMatrix,
   templateOf,

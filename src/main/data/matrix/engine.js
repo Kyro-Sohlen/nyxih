@@ -1065,6 +1065,16 @@ class MatrixEngine {
     return row ? this.uniqueDetails(row.id) : null;
   }
 
+  /** Whether the bundled unique identity list knows this name at all. */
+  hasUniqueName(name) {
+    if (!name) return false;
+    return Boolean(
+      this.db
+        .prepare('SELECT 1 FROM unique_items WHERE name = ? COLLATE NOCASE LIMIT 1')
+        .get(String(name))
+    );
+  }
+
   /**
    * Enrich a parsed item. The returned `stats` are copies; every original field
    * remains and the caller's item is not mutated.
