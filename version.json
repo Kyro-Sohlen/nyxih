@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.24",
+  "latestAppVersion": "1.0.25",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-19",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.24 — PoE2 rare weapon Total/Physical/Elemental DPS now matches GGG's trade values, crafted/desecrated/fractured modifiers keep their own trade stat families, and weapons now default to their basic DPS/speed/crit rows plus levels and extra projectiles instead of every affix. All 1.0.23 and earlier changes remain.",
+  "notes": "Nyxih 1.0.25 — sign-in and provider windows are now normal closable taskbar windows with a Nyxih Close banner, and sign-in pages can no longer hand off to external apps. Nyxih does not touch the Steam client or its credentials. All 1.0.24 and earlier changes remain.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.24-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.24-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.25-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.25-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

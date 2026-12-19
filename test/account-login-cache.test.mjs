@@ -85,9 +85,37 @@ test('GGG login verifies the authenticated profile, session identity and provide
   // The visible sign-in window warns that Nyxih closes it by itself.
   assert.match(main, /function showLoginWaitBanner/);
   assert.match(main, /nyxih-login-wait-banner/);
-  assert.match(main, /close this window automatically/);
-  assert.match(main, /webContents\.on\('dom-ready'/);
+  assert.match(main, /closes automatically/);
+  assert.match(main, /close it to cancel/);
+  assert.match(main, /textContent = 'Close'/);
+  assert.match(main, /contents\.on\('dom-ready'/);
   assert.match(read('src/main/trade/live-search.js'), /charactersKnown: Boolean\(login\.charactersKnown\)/);
+});
+
+test('auth windows are normal taskbar windows and cannot hand off custom protocols', () => {
+  const main = read('src/main/main.js');
+  const popup = main.slice(
+    main.indexOf('function configureTradeLoginContents'),
+    main.indexOf('async function loadPoe2OverviewForLogin')
+  );
+  assert.doesNotMatch(popup, /alwaysOnTop:\s*true/);
+  assert.doesNotMatch(popup, /skipTaskbar:\s*true/);
+  assert.doesNotMatch(popup, /parent:\s*tradeLoginWindow/);
+  assert.match(popup, /will-frame-navigate/);
+  assert.match(popup, /loginFrameNavigationAllowed/);
+  assert.match(popup, /dom-ready/);
+  assert.match(popup, /showLoginWaitBanner/);
+  assert.match(popup, /Nyxih — sign in/);
+  assert.match(popup, /page-title-updated/);
+
+  const loginWindow = main.slice(
+    main.indexOf("const isPoe2 = target === 'poe2';"),
+    main.indexOf('const loginWindow = tradeLoginWindow;')
+  );
+  assert.doesNotMatch(loginWindow, /alwaysOnTop:\s*true/);
+  assert.doesNotMatch(loginWindow, /skipTaskbar:\s*true/);
+  assert.doesNotMatch(main, /tradeLoginWindow\.setAlwaysOnTop\(true, 'screen-saver'\)/);
+  assert.doesNotMatch(main, /child\.setAlwaysOnTop\(true, 'screen-saver'\)/);
 });
 
 test('Trade Search shows travel state inline and greys listings that are already sold', () => {

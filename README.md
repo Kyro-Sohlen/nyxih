@@ -68,6 +68,15 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.25
+
+- **Sign-in window hardening:** GGG/provider sign-in popups are now normal
+  closable taskbar windows with a Nyxih banner and Close button, instead of
+  always-on-top hidden windows. Sign-in pages are also blocked from handing off
+  to external apps through custom protocols. Nyxih does not touch the Steam
+  client or its credentials.
+- Everything in 1.0.24 remains.
+
 ## Status: 1.0.24
 
 - **PoE2 rare weapon DPS:** Total, Physical, and Elemental DPS now match GGG's

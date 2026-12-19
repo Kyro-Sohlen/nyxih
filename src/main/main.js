@@ -2998,6 +2998,21 @@ function loginNavigationAllowed(url) {
   }
 }
 
+function loginFrameNavigationAllowed(url) {
+  try {
+    const parsed = new URL(url);
+    return (
+      parsed.protocol === 'https:' ||
+      parsed.protocol === 'http:' ||
+      parsed.protocol === 'about:' ||
+      parsed.protocol === 'data:' ||
+      parsed.protocol === 'blob:'
+    );
+  } catch {
+    return false;
+  }
+}
+
 function closeTradeLoginPopups() {
   const popups = [...tradeLoginPopups];
   tradeLoginPopups.clear();
@@ -3027,10 +3042,7 @@ function configureTradeLoginContents(contents) {
         height: 720,
         minWidth: 520,
         minHeight: 480,
-        parent: tradeLoginWindow || undefined,
         autoHideMenuBar: true,
-        alwaysOnTop: true,
-        skipTaskbar: true,
         webPreferences: {
           contextIsolation: true,
           sandbox: true,
@@ -3045,13 +3057,31 @@ function configureTradeLoginContents(contents) {
   };
   contents.on('will-navigate', guard);
   contents.on('will-redirect', guard);
+  // Custom schemes (steam://, epic://, file:, …) must not leave the embedded
+  // sign-in and launch another desktop app. This also covers provider iframes.
+  contents.on('will-frame-navigate', (details) => {
+    if (!details?.isSameDocument && !loginFrameNavigationAllowed(details?.url)) {
+      details.preventDefault();
+    }
+  });
+  contents.on('dom-ready', () => {
+    if (!contents.isDestroyed()) showLoginWaitBanner(contents);
+  });
   contents.on('did-create-window', (child) => {
     tradeLoginPopups.add(child);
     try {
-      if (child && !child.isDestroyed()) child.setAlwaysOnTop(true, 'screen-saver');
+      child.setTitle('Nyxih — sign in');
     } catch {
       /* window created under a closing parent */
     }
+    child.on('page-title-updated', (event) => {
+      event.preventDefault();
+      try {
+        child.setTitle('Nyxih — sign in');
+      } catch {
+        /* closing */
+      }
+    });
     configureTradeLoginContents(child?.webContents);
     child?.on('closed', () => tradeLoginPopups.delete(child));
   });
@@ -3119,10 +3149,10 @@ async function loadPoe2OverviewForLogin() {
 }
 
 /**
- * Show a persistent orange reminder on the sign-in window. The window is
- * closed by Nyxih after the profile/session/character checks, never by the
- * user; saying so up front prevents people closing it while the site waits on
- * the character list.
+ * Show a persistent orange reminder on the sign-in window and its provider
+ * popups. Nyxih closes them after login, but every window has an explicit
+ * Close affordance so a provider page can never trap the user above another
+ * application.
  */
 function showLoginWaitBanner(contents) {
   if (!contents || contents.isDestroyed()) return;
@@ -3137,7 +3167,15 @@ function showLoginWaitBanner(contents) {
             el.id = id;
             el.setAttribute('role', 'status');
             el.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:2147483647;padding:9px 14px;background:linear-gradient(90deg,#f59e0b,#d97706);color:#211406;font:600 14px/1.35 system-ui,"Segoe UI",sans-serif;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.45);pointer-events:none;';
-            el.textContent = 'Sign in to GGG normally. Nyxih will finish logging in and close this window automatically — please do not close it.';
+            const text = document.createElement('span');
+            text.textContent = 'Nyxih sign-in — complete sign-in normally. This window closes automatically; close it to cancel.';
+            el.appendChild(text);
+            const close = document.createElement('button');
+            close.type = 'button';
+            close.textContent = 'Close';
+            close.style.cssText = 'pointer-events:auto;margin-left:10px;padding:1px 8px;border:1px solid rgba(33,20,6,.55);border-radius:3px;background:rgba(255,255,255,.28);color:#211406;font:700 12px system-ui,"Segoe UI",sans-serif;cursor:pointer;';
+            close.addEventListener('click', () => window.close());
+            el.appendChild(close);
             document.documentElement.appendChild(el);
           }
           return true;
@@ -3184,8 +3222,6 @@ function openTradeLogin(game = 'poe1') {
     height: 760,
     minWidth: 700,
     minHeight: 500,
-    alwaysOnTop: true,
-    skipTaskbar: true,
     title: isPoe2 ? 'Nyxih — Path of Exile 2 login' : 'Nyxih — Path of Exile login',
     webPreferences: {
       contextIsolation: true,
@@ -3195,17 +3231,11 @@ function openTradeLogin(game = 'poe1') {
   });
   const loginWindow = tradeLoginWindow;
   suppressTradeLoginCloseCheck = false;
-  tradeLoginWindow.setAlwaysOnTop(true, 'screen-saver');
   // GGG's sign-in page redirects through Steam, Epic and other HTTPS identity
   // providers. Blocking non-GGG hosts prevented Steam sign-in as soon as the
   // provider page submitted. This is a dedicated, sandboxed login window, so
   // allow HTTPS navigations and block only unsafe schemes.
   configureTradeLoginContents(tradeLoginWindow.webContents);
-  tradeLoginWindow.webContents.on('dom-ready', () => {
-    if (tradeLoginWindow && !tradeLoginWindow.isDestroyed()) {
-      showLoginWaitBanner(tradeLoginWindow.webContents);
-    }
-  });
   tradeLoginWindow.webContents.session.setPermissionRequestHandler((_wc, _permission, callback) => callback(false));
   // Do NOT replace Electron's stock user agent here. Cloudflare Turnstile
   // rejects a plain-Chrome UA that ships no matching client hints.

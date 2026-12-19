@@ -1,10 +1,18 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.24 (2026-12-19)
+**Status:** current as of 1.0.25 (2026-12-19)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.25 highlights (2026-12-19)
+
+- **Sign-in windows no longer trap other apps:** GGG/provider popups are normal
+  taskbar windows with a Nyxih banner and Close button; they are no longer
+  always-on-top, hidden from the taskbar, or parented to the login window.
+  Custom protocol handoffs from sign-in pages are blocked. This fixes the
+  provider popup that could sit over Steam like a stuck Steam window.
 
 ## 1.0.24 highlights (2026-12-19)
 

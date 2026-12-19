@@ -1,5 +1,62 @@
 # Changelog
 
+## 1.0.25 - 2026-12-19 — Harden the Steam/provider sign-in windows
+
+### Requested
+
+- A friend signed in to Nyxih through Steam and was left looking at a Steam
+  provider window that appeared stuck inside/minimised within Steam. He could
+  not close Steam, including through the Steam tray's Exit, and had to restart
+  the PC and sign in to Steam again. This was reported as a critical issue.
+
+### Cause
+
+- Nyxih's GGG login window is a separate sandboxed Electron window; GGG's own
+  "Sign in with Steam" page runs inside it. Nyxih never calls, launches,
+  modifies or reads credentials from the Steam client.
+- Provider popups created by that login flow were made always-on-top at the
+  `screen-saver` level, hidden from the taskbar, and owned by the login window.
+  The main login window was also screen-saver-topmost. Those windows could sit
+  above Steam and its tray menus and looked like a stuck Steam window.
+- Provider popups parsed by `window.open` did not get the Nyxih sign-in banner,
+  so there was no visible clue that they belonged to Nyxih or an obvious close
+  affordance. The navigation guards also covered main-frame navigations only;
+  a provider iframe could attempt a custom-scheme handoff (`steam://`, etc.).
+
+### Changed
+
+- Auth windows are now ordinary windows: no `alwaysOnTop`, no
+  `skipTaskbar`, no parent ownership and no `setAlwaysOnTop('screen-saver')`.
+  They appear in the taskbar and can be closed normally.
+- Every auth page and provider popup gets the Nyxih sign-in banner with a
+  **Close** button. Closing a login window cancels the attempt; popups remain
+  tracked and are closed on success, logout and parent close.
+- Custom-scheme navigation is blocked in all frames during sign-in (main frame
+  remains HTTPS/about:blank; subframes additionally allow the normal inert
+  about/data/blob roots). The embedded sign-in cannot launch another desktop
+  application.
+- Tests cover the window flags, banner/Close button, popup tracking and the
+  frame-level protocol guard. Docs:
+  [docs/GGG-LOGIN-VERIFICATION.md](docs/GGG-LOGIN-VERIFICATION.md).
+
+### Verification
+
+- Tests **594/594** pass; overlay input audit **126 checks**; validate:data 2
+  valid / 31 warnings; release-notes checker ok.
+- A direct Electron probe confirmed the banner Close button's `window.close()`
+  closes an auth window.
+- Source smoke: the first run hit the known lens focus-poll flake
+  (`SMOKE_FAIL`); clean retry **`SMOKE_OK`**, 0 renderer errors, Price tab
+  251/59 ms, 84 screenshots. User state restored from
+  `.smoke/backup-release-1.0.25-20261219-2347`.
+- Installed smoke on 1.0.25.0: first run hit the same lens focus-poll flake;
+  clean retry **`SMOKE_OK`**, 0 renderer errors, Price tab 238/65 ms, 84
+  screenshots, stderr 402 bytes (harmless get-state line + four registry
+  probes). Installed `main.js` matches source; Regex 2 files restored
+  byte-identical; installed 1.0.25 relaunched.
+- Local build: `dist-152/Nyxih-1.0.25-setup.exe` 145,545,891 bytes; blockmap
+  152,201 bytes. CI assets are recorded below.
+
 ## 1.0.24 - 2026-12-19 — Fix PoE2 weapon DPS/source families and weapon defaults
 
 ### Requested

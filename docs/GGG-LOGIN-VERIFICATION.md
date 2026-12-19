@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-19
 **Scope:** Companion GGG login for Path of Exile 1 and Path of Exile 2 (1.0.11/1.0.12)
-**Status:** login/character model released in 1.0.11 and confirmed by the user; 1.0.12 adds the sign-in-window banner. Fresh-account/Steam feedback is still welcome.
+**Status:** login/character model released in 1.0.11 and confirmed by the user; 1.0.12 adds the sign-in-window banner; 1.0.25 makes provider windows normal closable taskbar windows and blocks custom-protocol handoffs. Fresh-account/Steam feedback is still welcome.
 
 ## Why cookies and redirects are not enough
 
@@ -82,6 +82,13 @@ logged out until a fresh login completes.
   blocked. This covers Steam, Epic and other GGG sign-in providers.
 - `window.open` creates a tracked, sandboxed child window on the same session.
   Children can open further provider popups.
+- Provider popups are ordinary taskbar windows: not always-on-top, not
+  skip-taskbar, and not parent-owned by the login window. They carry the same
+  Nyxih sign-in banner and a Close button. Sign-in pages and frames may only
+  navigate to HTTPS/HTTP, about:, data: and blob: URLs; custom schemes such as
+  `steam://`, `epic://` and `file:` are blocked so the embedded sign-in cannot
+  launch or trap another desktop application. Nyxih never drives, modifies or
+  reads credentials from the Steam client.
 - Popups are closed when login succeeds, when the user closes the login window,
   or on logout.
 - Verification does not depend on a popup's final URL or on the exact redirect
