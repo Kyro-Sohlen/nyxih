@@ -26,7 +26,7 @@
 - **Task / why:** the user reported that with max level 42 + max 1 chaos, sorting by Physical DPS sometimes reordered correctly and sometimes did not. Asked for a careful audit of Trade Search.
 - **Audit:** GGG's `pdps` server sort and `req_filters.lvl`/`trade_filters.price` filters were verified directly against `/api/trade2`. Found two app-side causes: new searches always sent price sort while only locally sorting the returned page, and sort clicks during an in-flight search were dropped. Fixed both plus stale sort-response/queue races. Added `serverSortPayload`, tests for sort payload/filter preservation/queue behavior, and a 30s search-meta readiness wait for smoke.
 - **Verified:** 572/572 tests; audit 126; validate:data 2/31; notes checker ok. Source smoke `SMOKE_OK` (240/51 ms, 0 errors); installed dist-146 smoke `SMOKE_OK` (282/61 ms, 0 errors, stderr 300 bytes). User state restored; Regex 2 files byte-identical.
-- **Next:** commit/tag/publish 1.0.19; 1.0.18 remains latest published until then.
+- **Release:** tag **`v1.0.19`**, release commit **`2f2a2f74`**, CI run **`50529204480`** success, release published 2026-12-19 19:26 UTC. CI assets verified: setup 145,548,415 bytes / SHA-512 `5VMoP2/x...fO/A==` matches latest.yml; portable 129,896,355 (`MZ`); blockmap 152,170; latest.yml 342. Notes published and URLs 200. 1.0.19 is latest published.
 
 ## 2026-12-19 — 1.0.18 release prep: trim item-details panels
 - **Task / why:** the wiki details panels showed How to use, Where to find it, Mechanics and a long disclaimer; the user wants only What it is and Effect.
