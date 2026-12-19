@@ -7,6 +7,7 @@ const require = createRequire(import.meta.url);
 const {
   normalizeStatText,
   canonicalStatKey,
+  serverSortPayload,
   statSortKey,
   modSortValue,
   sortListings,
@@ -71,6 +72,15 @@ test('server sort keys use the stat domain-qualified id, never a stat.* prefix',
   assert.equal(canonicalStatKey('energy-shield'), 'energyShield');
   assert.equal(canonicalStatKey('evasion-rating'), 'evasion');
   assert.equal(canonicalStatKey('dps'), 'dps');
+  assert.deepEqual(serverSortPayload('pdps', -1), {
+    sortKey: 'pdps',
+    sortDirection: 'desc'
+  });
+  assert.deepEqual(serverSortPayload('prop:physical-dps', 1), {
+    sortKey: 'pdps',
+    sortDirection: 'asc'
+  });
+  assert.equal(serverSortPayload('mod', -1), null);
 });
 
 test('Filter by Item Stats maps every unique item modifier to a presence filter', () => {
@@ -157,6 +167,13 @@ test('the search window loads the helpers and no longer calls undefined sort fun
   assert.doesNotMatch(source, /serverSortByModifier/);
   assert.doesNotMatch(source, /statSortKey\(statId\)/);
   assert.match(source, /renderResults\(\);\s*[\s\S]{0,220}serverSortByKey/);
+  assert.match(source, /serverSortPayload\(state\.sortKey, state\.sortDir\)/);
+  assert.match(source, /sortRequestSeq/);
+  assert.match(
+    source,
+    /for \(let waited = 0; waited < 300 && searchOperationActive\(\); waited \+= 1\)/,
+    'server sort waits for an in-flight search instead of silently dropping the click'
+  );
   assert.match(helper, /function normalizeStatText\s*\(/);
   assert.match(helper, /function canonicalStatKey\s*\(/);
   assert.match(helper, /function statSortKey\s*\(/);

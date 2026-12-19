@@ -8823,7 +8823,9 @@ let priceTrapOk = false;
       })()`);
     }
     // Let the initial filter/leagues load finish before driving the busy UI.
-    for (let attempt = 0; attempt < 30; attempt++) {
+    // The official filter/stat metadata is a network read on a cold process;
+    // allow it to settle before driving the activity UI.
+    for (let attempt = 0; attempt < 300; attempt++) {
       const ready = await searchWindow.webContents.executeJavaScript(
         "document.getElementById('search-activity').hidden && !document.querySelector('.search-loading') && !document.getElementById('run-search').disabled && !document.querySelector('.pane-empty')"
       );

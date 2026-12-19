@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.18 (2026-12-19)
+**Status:** current as of 1.0.19 (2026-12-19)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.19 highlights (2026-12-19)
+
+- **Trade Search sort reliability:** a new search now carries the active sort,
+  including Physical DPS. Sort clicks during an in-flight search are queued
+  and superseded cleanly rather than silently dropped. Level and price caps
+  are preserved in sorted re-queries.
 
 ## 1.0.18 highlights (2026-12-19)
 

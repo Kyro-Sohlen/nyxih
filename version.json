@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.18",
+  "latestAppVersion": "1.0.19",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-19",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.18 — item-details panels now show only What it is and Effect. How to use, Where to find it, Mechanics, drop-level text and the long wiki disclaimer were removed; the compact wiki source link stays for attribution. All 1.0.17 and earlier changes remain.",
+  "notes": "Nyxih 1.0.19 — Trade Search now carries the active sort (including Physical DPS) into new searches and queues sort clicks that land while a search is still loading, instead of dropping the server sort. Level and price filters are preserved, so max level 42 + max 1 chaos searches sort consistently.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.18-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.18-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.19-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.19-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

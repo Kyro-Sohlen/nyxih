@@ -311,3 +311,29 @@ test('buildBody emits Crucible and Mercenary domain groups for Path of Exile 1',
   ]);
   assert.deepEqual(body.sort, { price: 'asc' });
 });
+
+test('buildBody keeps level and price caps when the active sort is physical DPS', () => {
+  const filterMeta = {
+    filters: [
+      { id: 'req_filters', filters: [{ id: 'lvl', minMax: true }] },
+      { id: 'trade_filters', filters: [{ id: 'price', option: true }] }
+    ]
+  };
+  const body = buildBody(
+    {
+      status: 'available',
+      filters: {
+        'req_filters|lvl': { max: 42 },
+        'trade_filters|price': { max: 1, option: 'chaos' }
+      },
+      sortKey: 'pdps',
+      sortDirection: 'desc'
+    },
+    filterMeta
+  );
+  assert.deepEqual(body.query.filters.req_filters.filters, { lvl: { max: 42 } });
+  assert.deepEqual(body.query.filters.trade_filters.filters, {
+    price: { option: 'chaos', max: 1 }
+  });
+  assert.deepEqual(body.sort, { pdps: 'desc' });
+});

@@ -68,6 +68,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.19
+
+- **Trade Search sorting:** new searches keep the active sort, including
+  Physical DPS; sort clicks made while a search is loading now queue instead of
+  being silently dropped. Level and price filters are preserved.
+- Everything in 1.0.18 remains.
+
 ## Status: 1.0.18
 
 - **Leaner item details:** the add-on panels now show only **What it is** and

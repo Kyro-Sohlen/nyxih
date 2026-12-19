@@ -90,6 +90,24 @@
   }
 
   /**
+   * Translate a result-column sort into the trade API's sorted re-query payload.
+   * A local-only sort (a modifier row) returns null so the server keeps its
+   * default price order. Physical DPS must be sent as `pdps` even when the
+   * clicked column was the weapon's `Physical DPS` property row.
+   */
+  function serverSortPayload(sortKey, sortDir) {
+    const key = String(sortKey || '');
+    if (!key) return null;
+    const deepKey = canonicalStatKey(key.startsWith('prop:') ? key.slice(5) : key);
+    const serverKey = SERVER_SORT_KEYS[deepKey];
+    if (!serverKey) return null;
+    return {
+      sortKey: serverKey,
+      sortDirection: Number(sortDir) < 0 ? 'desc' : 'asc'
+    };
+  }
+
+  /**
    * Legacy stat-key normaliser. Individual-stat ordering is done locally:
    * GGG rejects stat IDs like `explicit.stat_...` as server sort short keys
    * ("Unknown short key"), so the search window never sends them.
@@ -213,6 +231,7 @@
     SERVER_SORT_KEYS,
     normalizeStatText,
     canonicalStatKey,
+    serverSortPayload,
     statSortKey,
     modSortValue,
     sortValue,

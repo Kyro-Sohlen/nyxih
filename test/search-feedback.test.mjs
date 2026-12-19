@@ -65,8 +65,14 @@ test('Trade Search renders a visible activity strip, loading card and busy Searc
   assert.match(js, /updateLoadMoreButton/);
   assert.match(js, /searchActivityClose\?\.addEventListener\('click'/);
   assert.match(js, /function searchOperationActive\(\)/);
-  assert.match(js, /if \(searchOperationActive\(\)\) return false;/);
-  assert.match(js, /if \(searchOperationActive\(\)\) return;\s*\n\s*startSearchActivity\('search'/);
+  assert.match(
+    js,
+    /for \(let waited = 0; waited < 300 && searchOperationActive\(\); waited \+= 1\)/
+  );
+  assert.match(
+    js,
+    /if \(searchOperationActive\(\)\) return;[\s\S]{0,220}?startSearchActivity\('search'/
+  );
   // The old tiny sidebar note is no longer the only searching feedback.
   assert.doesNotMatch(js, /note\('Searching…'\)/);
   assert.doesNotMatch(js, /note\('Sorting on the trade server…'\)/);

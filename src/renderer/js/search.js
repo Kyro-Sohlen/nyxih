@@ -166,6 +166,7 @@ const STAT_QUERY_FILTERS = {
 const {
   SERVER_SORT_KEYS,
   canonicalStatKey,
+  serverSortPayload,
   sortListings,
   statFiltersForMods
 } = window.NyxihSearchSort;
@@ -420,6 +421,7 @@ function setListingActionStatus(index, message, timeout = 0) {
 
 /* ---------- Search activity feedback ---------- */
 const searchActivities = new Map();
+let sortRequestSeq = 0;
 let searchActivityTicker = null;
 let searchActivityError = '';
 let searchActivityErrorTimer = null;
@@ -1490,10 +1492,19 @@ async function requestServerSort(sortKey) {
 }
 
 async function serverSortByKey(deepKey) {
-  if (!state.lastResult?.id) return false;
   const sortKey = SERVER_SORT_KEYS[deepKey];
   if (!sortKey) return false;
-  if (searchOperationActive()) return false;
+  const requestSeq = ++sortRequestSeq;
+  // A sort click often lands while Search or an import is still in flight.
+  // Wait for that operation and honour the latest sort intent instead of
+  // silently dropping the server sort (which used to leave only a local sort
+  // of the price-ordered first page).
+  for (let waited = 0; waited < 300 && searchOperationActive(); waited += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    if (requestSeq !== sortRequestSeq) return false;
+  }
+  if (requestSeq !== sortRequestSeq || searchOperationActive()) return false;
+  if (!state.lastResult?.id) return false;
   startSearchActivity('sort', activityLabel('sort').text);
   renderSearchLoading('sort');
   note('');
@@ -1503,6 +1514,10 @@ async function serverSortByKey(deepKey) {
     if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
     state.lastListingRequestAt = Date.now();
     const result = await requestServerSort(sortKey);
+    if (requestSeq !== sortRequestSeq) {
+      stopSearchActivity('sort');
+      return false;
+    }
     if (!result?.ok) {
       stopSearchActivity('sort');
       restoreResultsAfterFailure();
@@ -1513,6 +1528,10 @@ async function serverSortByKey(deepKey) {
     state.lastResult = result;
     return true;
   } catch (error) {
+    if (requestSeq !== sortRequestSeq) {
+      stopSearchActivity('sort');
+      return false;
+    }
     stopSearchActivity('sort');
     restoreResultsAfterFailure();
     showSearchError(error?.message || 'Server sort failed.');
@@ -1821,12 +1840,16 @@ function renderResults(result) {
         } catch (error) {
           note(error?.message || 'Server sort failed.');
         }
+      } else {
+        // A local-only sort supersedes any queued server sort.
+        sortRequestSeq += 1;
       }
     });
   });
-  resultsEl.querySelectorAll('[data-mod-key]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const key = button.dataset.modKey;
+    resultsEl.querySelectorAll('[data-mod-key]').forEach((button) => {
+      button.addEventListener('click', () => {
+        sortRequestSeq += 1;
+        const key = button.dataset.modKey;
       if (state.sortKey === 'mod' && state.sortModKey === key) state.sortDir *= -1;
       else {
         state.sortKey = 'mod';
@@ -2751,11 +2774,17 @@ if (window.nyxih.onTradeSearchLiveSettings) {
 async function runSearch() {
   if (state.live.active || state.live.visible) await stopLive({ silent: true });
   if (searchOperationActive()) return;
+  // A new search will carry the active sort in its payload, so any queued sort
+  // waiter for the previous result is obsolete.
+  sortRequestSeq += 1;
   startSearchActivity('search', activityLabel('search').text);
   renderSearchLoading('search');
   note('');
   try {
-    const result = await window.nyxih.tradeSearchRun(payloadState());
+    const result = await window.nyxih.tradeSearchRun({
+      ...payloadState(),
+      ...(serverSortPayload(state.sortKey, state.sortDir) || {})
+    });
     if (!result || result.ok === false) {
       const message = result?.message || 'Search failed.';
       stopSearchActivity('search');

@@ -22,6 +22,12 @@
 
 ---
 
+## 2026-12-19 — 1.0.19 release prep: Trade Search sort reliability
+- **Task / why:** the user reported that with max level 42 + max 1 chaos, sorting by Physical DPS sometimes reordered correctly and sometimes did not. Asked for a careful audit of Trade Search.
+- **Audit:** GGG's `pdps` server sort and `req_filters.lvl`/`trade_filters.price` filters were verified directly against `/api/trade2`. Found two app-side causes: new searches always sent price sort while only locally sorting the returned page, and sort clicks during an in-flight search were dropped. Fixed both plus stale sort-response/queue races. Added `serverSortPayload`, tests for sort payload/filter preservation/queue behavior, and a 30s search-meta readiness wait for smoke.
+- **Verified:** 572/572 tests; audit 126; validate:data 2/31; notes checker ok. Source smoke `SMOKE_OK` (240/51 ms, 0 errors); installed dist-146 smoke `SMOKE_OK` (282/61 ms, 0 errors, stderr 300 bytes). User state restored; Regex 2 files byte-identical.
+- **Next:** commit/tag/publish 1.0.19; 1.0.18 remains latest published until then.
+
 ## 2026-12-19 — 1.0.18 release prep: trim item-details panels
 - **Task / why:** the wiki details panels showed How to use, Where to find it, Mechanics and a long disclaimer; the user wants only What it is and Effect.
 - **Changed:** `price-window.js` renders only What it is + Effect (source link kept for attribution), removes drop from the tooltip, and `price.js` hint now says "what it is · effect". Updated smoke expectations, item-info tests, overlay audit and docs. Smoke focus fix for the PoE1 search-hint check. Version/docs/licensing/release notes bumped to 1.0.18.

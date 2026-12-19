@@ -1,5 +1,57 @@
 # Changelog
 
+## 1.0.19 - 2026-12-19 — Make Trade Search sorting reliable
+
+### Requested
+
+- A Trade Search with max level 42, max 1 chaos and Physical DPS sorting
+  sometimes reordered correctly and sometimes did not. Audit the search/sort
+  path.
+
+### Audit findings
+
+- GGG's `pdps` server sort is valid and returns the expected descending
+  Physical DPS order for that query. Verified directly against `/api/trade2`
+  with `req_filters.lvl.max = 42`, `trade_filters.price.max = 1` (chaos) and
+  `pdps` sorting.
+- Nyxih had two client-side gaps:
+  1. A new Search always sent the default price sort and only locally sorted
+     the returned page by the visible sort state. After changing filters and
+     searching again, a `pdps` header could therefore show only a local sort of
+     the price-ordered first page.
+  2. A sort click while a Search/import/sort was in flight was silently
+     dropped by `serverSortByKey` (`searchOperationActive`), leaving only the
+     local page sort.
+
+### Changed
+
+- New searches now carry the active server-supported sort (`sortKey` and
+  direction) in their payload; level and price filters are unchanged.
+- Sort clicks queue behind an in-flight operation and are coalesced by a
+  request sequence; stale sort responses are ignored. Local-only sorts
+  invalidate queued server sorts.
+- Added `serverSortPayload` for property/stat sort translation and regression
+  tests for the payload, filter preservation (`lvl`/`price`) and queue guards.
+
+### Verification
+
+- Tests **572/572** pass; overlay input audit **126 checks**; validate:data 2
+  valid / 31 warnings; release-notes checker ok.
+- Direct `/api/trade2` audit with `req_filters.lvl.max = 42`,
+  `trade_filters.price.max = 1` (chaos), both with and without a weapon
+  category, and `sort: { pdps: 'desc' }` returned descending Physical DPS
+  listings (top values 237.6, 236.64, 235.12, …). `buildBody` preserves those
+  filters when adding the active sort.
+- Source smoke: **`SMOKE_OK`**, 84 captures, 0 renderer errors, Price 240/51 ms
+  (normalized test profile; state restored). Installed smoke on `dist-146`
+  (1.0.19.0): exit 0, **`SMOKE_OK`**, 0 renderer errors, Price 282/61 ms;
+  stderr has the four benign registry-key probes. Top-level Regex 2 files
+  restored byte-identical. The first source-smoke run hit the intermittent
+  search-window initialization timing; the readiness loop now allows 30s for
+  official filter metadata, and the clean rerun passed.
+- Local release candidate: `dist-146/Nyxih-1.0.19-setup.exe` (145,535,803
+  bytes; SHA-256 `FF1DA293A8F0F157ECD1C6368E6D4EAA6B0D002F175F95F8E9AEBA46978C3960`).
+
 ## 1.0.18 - 2026-12-19 — Trim item-details panels
 
 ### Requested
