@@ -320,6 +320,34 @@ test('local twins keep the requested stat type (implicit/rune/fractured)', () =>
   );
 });
 
+test('the worded rune "additional Arrow" modifier resolves to the numeric trade stat', () => {
+  const index = buildIndex([
+    {
+      id: 'rune',
+      entries: [
+        {
+          id: 'rune.stat_3885405204',
+          text: 'Bow Attacks fire # additional Arrows'
+        }
+      ]
+    },
+    {
+      id: 'explicit',
+      entries: [
+        {
+          id: 'explicit.stat_3885405204',
+          text: 'Bow Attacks fire # additional Arrows'
+        }
+      ]
+    }
+  ]).byText;
+  const mod = { text: 'Bow Attacks fire an additional Arrow', type: 'rune', values: [] };
+  const hit = resolveMod(mod, index, 'rune', { game: 'poe2' });
+  assert.equal(hit?.id, 'rune.stat_3885405204');
+  assert.equal(hit?.type, 'rune');
+  assert.deepEqual(mod.values, [1]);
+});
+
 test('tradeStatRolls extracts only placeholder rolls, not literal constants', () => {
   assert.deepEqual(
     tradeStatRolls(

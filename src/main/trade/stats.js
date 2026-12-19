@@ -392,6 +392,20 @@ function resolveMod(mod, index, prefer = null, options = {}) {
     };
   }
 
+  // PoE 2 rune wording: "fire an additional Arrow" is the fixed 1-arrow
+  // version of the trade stat "fire # additional Arrows". The singular/worded
+  // line has no number for the normal text lookup to anchor on.
+  if (/^Bow Attacks fire an additional Arrow$/i.test(String(mod.text || '').trim())) {
+    if (!Array.isArray(mod.values) || !mod.values.length) mod.values = [1];
+    const candidates = index.get(normalizeText('Bow Attacks fire # additional Arrows')) || [];
+    for (const type of preferred) {
+      const hit = candidates.find((entry) => entry.type === type);
+      if (hit) return finish({ ...hit, confidence: 'exact' });
+    }
+    const fallback = candidates.find((entry) => entry.type === requestedType) || candidates[0];
+    if (fallback) return finish({ ...fallback, confidence: 'exact' });
+  }
+
   // Socketed support gems print "... Concentrated Effect Support". The trade
   // site exposes several variants; the searchable one is usually the
   // explicit.effect_* stat with the full printed text.

@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.22",
+  "latestAppVersion": "1.0.23",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-19",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.22 — The 21 PoE2 unique names that previously could fall back to a live layout lookup now have bundled local data. PoE1 unique data was already complete; the seven variable-option uniques stay item-driven and do not use that fallback. All 1.0.21 and earlier changes remain.",
+  "notes": "Nyxih 1.0.23 — fixed the rune modifier \"Bow Attacks fire an additional Arrow\" not being filterable; it now maps to the correct rune stat with value 1. All 1.0.22 and earlier changes remain.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.22-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.22-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.23-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.23-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

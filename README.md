@@ -68,6 +68,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.23
+
+- **Additional-arrow rune fix:** `Bow Attacks fire an additional Arrow` now
+  resolves to the rune stat `Bow Attacks fire # additional Arrows` (value 1)
+  instead of appearing as read-but-not-filterable.
+- Everything in 1.0.22 remains.
+
 ## Status: 1.0.22
 
 - **All fixed-layout uniques local:** the 21 PoE2 names that previously had no

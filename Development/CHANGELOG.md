@@ -1,5 +1,43 @@
 # Changelog
 
+## 1.0.23 - 2026-12-19 — Fix the additional-arrow rune stat
+
+### Requested
+
+- A Warmonger Bow's rune modifier **Bow Attacks fire an additional Arrow** was
+  shown under "READ BUT NOT FILTERABLE".
+
+### Cause
+
+- The game prints the fixed one-arrow rune line as
+  `Bow Attacks fire an additional Arrow` with no number. GGG's trade stat is
+  `Bow Attacks fire # additional Arrows` (the `rune.stat_3885405204` family).
+  The resolver needs a numeric anchor for fuzzy matching, and the exact lookup
+  failed on the singular/worded text, so the mod stayed unmatched.
+
+### Changed
+
+- Added a resolver alias for the worded line. It sets the implicit value to
+  **1** and resolves through the normal rune type preference to
+  `rune.stat_3885405204`.
+- Added a regression test using the same rune line.
+
+### Verification
+
+- Tests **581/581** pass; overlay input audit **126 checks**; validate:data 2
+  valid / 31 warnings; release-notes checker ok.
+- Reproduced the reported Warmonger Bow text in `priceCheck` (preview): after the
+  fix, `unmatched` is empty and the filter row is
+  `rune.stat_3885405204` / `Bow Attacks fire # additional Arrows` with value 1.
+  The regression test covers the exact worded line.
+- Source smoke: **`SMOKE_OK`**, 84 captures, 0 renderer errors, Price 35/78 ms
+  (normalized test profile; state restored). Installed smoke on `dist-150`
+  (1.0.23.0): exit 0, **`SMOKE_OK`**, 0 renderer errors, Price 316/76 ms;
+  stderr has the four benign registry-key probes. Top-level Regex 2 files
+  restored byte-identical.
+- Local release candidate: `dist-150/Nyxih-1.0.23-setup.exe` (145,543,222
+  bytes; SHA-256 `EFB913E81759790D4DCDBD76F480EB4A8C803EF65A3C89D320E7A64279039277`).
+
 ## 1.0.22 - 2026-12-19 — Bundle the last 21 PoE2 unique layouts
 
 ### Requested

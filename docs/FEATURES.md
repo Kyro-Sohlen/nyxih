@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.22 (2026-12-19)
+**Status:** current as of 1.0.23 (2026-12-19)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.23 highlights (2026-12-19)
+
+- **Additional-arrow rune:** the singular worded "Bow Attacks fire an additional
+  Arrow" line now maps to GGG's `# additional Arrows` rune stat with value 1.
 
 ## 1.0.22 highlights (2026-12-19)
 
