@@ -2,8 +2,8 @@
 
 **Last updated:** 2026-12-19 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.11** — published 2026-12-19 02:52 UTC (03:52 CET)
-**Working tree / main:** latest published release is **1.0.11** (`9e44834b`, tag `v1.0.11`, record `21997e1b`). `main` now carries the **1.0.12** prep work (test build; not tagged or released) awaiting final smoke/confirmation. 1.0.10 is superseded.
-**Repo:** `C:\AI\Projects\Nyxih` — `main` includes the 1.0.12 prep commit; latest published tag `v1.0.11`
+**Working tree / main:** latest published release is **1.0.11** (`9e44834b`, tag `v1.0.11`, record `21997e1b`). `main` now carries **1.0.12** prep commit `4a7b7e27` (pushed; test build; not tagged or released) awaiting final smoke/confirmation. 1.0.10 is superseded.
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.12 prep `4a7b7e27`; latest published tag `v1.0.11`
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.11
 **Installed app:** 1.0.12.0 local test build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-138; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
