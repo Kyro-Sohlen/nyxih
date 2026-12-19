@@ -1,16 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-19 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.14** — published 2026-12-19 05:52 UTC (06:52 CET); 1.0.15 release prep is staged locally.
-**Working tree / main:** 1.0.14 released (`79618793`, tag `v1.0.14`, record `bf0c07f5`). `main` now carries 1.0.14 record plus uncommitted 1.0.15 prep (fixed-value trade stats).
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.14 record `bf0c07f5`; latest published tag `v1.0.14`
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.14
-**Installed app:** 1.0.15.0 release candidate at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-142; running for the user)
+**Current published release:** **Nyxih 1.0.15** — published 2026-12-19 12:19 UTC (13:19 CET)
+**Working tree / main:** 1.0.15 released (`41160f2a`, tag `v1.0.15`); the release-record commit follows. 1.0.14 is superseded.
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.15 release `41160f2a`; latest published tag `v1.0.15`
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.15
+**Installed app:** 1.0.15.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-142; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
 
-## 1.0.15 — release prep, awaiting tag (not released)
+## 1.0.15 — released 2026-12-19
 
 - **Requested:** a Ritual Tablet "of Prayers" suffix (`3(1-3) additional times`)
   appeared under **Read but not filterable** even though GGG has the stat. The
@@ -26,7 +26,7 @@
   Price 347/61 ms. User state restored; top-level Regex 2 files byte-identical.
 - **Local build:** `dist-142/Nyxih-1.0.15-setup.exe` (145,533,829 bytes;
   SHA-256 `9312B48A66C484E5157F86B35AE886BD6F2A83A66B9AF7602A150B9A2F7166F2`).
-- **Next:** tag/publish 1.0.15.
+- **Next:** none. 1.0.15 is latest published.
 
 ## 1.0.14 — released 2026-12-19
 

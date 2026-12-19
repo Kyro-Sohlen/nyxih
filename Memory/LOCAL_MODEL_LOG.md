@@ -26,7 +26,7 @@
 - **Task / why:** a Ritual Tablet suffix (`Ritual Altars in Map allow rerolling Favours 3(1-3) additional times`) showed under Read but not filterable. The GGG stat exists but is worded "an additional time" with no roll placeholder.
 - **Changed:** `src/main/trade/stats.js` adds a worded variant for numeric `additional time(s)` text; `client.js` marks no-# trade stats as presence filters and avoids sending numeric mins. Added an end-to-end Ritual Tablet test in `test/endgame-classes.test.mjs`. Bumped version to 1.0.15 and updated version/docs/licensing/release notes.
 - **Verified:** 569/569 tests; audit 126; validate:data 2/31; notes checker ok. Ritual Tablet preview has no unmatched lines and sends `explicit.stat_120737942` presence-only. Source smoke `SMOKE_OK` (84 captures, 0 renderer errors, Price 259/74 ms); installed dist-142 smoke exit 0, `SMOKE_OK`, 0 renderer errors, Price 347/61 ms, stderr 300 bytes (benign registry probes). User state restored; top-level Regex 2 files byte-identical.
-- **Next:** commit/tag/publish 1.0.15; 1.0.14 remains latest published until then.
+- **Release:** tag **`v1.0.15`**, release commit **`41160f2a`**, CI run **`50486004588`** success, release published 2026-12-19 12:19 UTC. CI assets verified: setup 145,546,417 bytes / SHA-512 `U9BciXjt...oQ==` matches latest.yml; portable 129,898,830 (`MZ`); blockmap 152,105; latest.yml 342. Notes published and URLs 200. 1.0.15 is latest published.
 
 ## 2026-12-19 — 1.0.14 release prep: tier marker font size and baseline
 - **Task / why:** after 1.0.13 removed the bold weight, the user saw the P/S tier markers still looking larger and higher than the stat text after them; they asked for the same size, style and alignment, then publish.
