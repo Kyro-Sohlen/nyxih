@@ -1,5 +1,57 @@
 # Changelog
 
+## 1.0.21 - 2026-12-19 — Audit unique data in both games
+
+### Requested
+
+- Check how the database handles rarely checked items (uniques) in PoE 1 and
+  PoE 2, including special mods, base variants and names, while respecting GGG
+  rate limits.
+
+### Audit findings
+
+- **PoE 1:** 1,326 unique rows, 1,319 names, 2,743 variants, 18,761 unique mod
+  rows and 8,539 signatures. Every row except **Tabula Rasa** (which has no
+  mods) has local modifier data. PoE 1 unique classification already uses the
+  local matrix and does not make a live unique-layout search.
+- **PoE 2:** 830 unique rows, 528 names, 582 variants, 4,218 unique mod rows and
+  2,803 signatures. 499 names have local modifier rows; 29 names do not.
+  295 rows without their own mods share a name with a populated row (newer
+  base/runemastered variants). Seven of the 29 uncovered names are intentionally
+  runtime-only variable uniques.
+- The previous local fallback required the exact base, so a Runemastered/other
+  base variant still went to GGG even though the same unique's mods were stored
+  on another base row.
+
+### Changed
+
+- Added `uniqueDetailsByName` to the matrix engine and use the best-populated
+  same-name row for base variants. The local layout is accepted only when at
+  least one parsed mod template matches; runtime-only variable uniques stay
+  excluded.
+- Added a six-hour negative cache for GGG unique-layout misses, so a unique
+  with no identified listing does not spend a search+fetch on every check.
+- Added tests for the shared-name fallback, local database coverage of PoE 1
+  and the negative cache. Documented both games in `docs/UNIQUE-DATA.md`.
+
+### Verification
+
+- Tests **578/578** pass; overlay input audit **126 checks**; validate:data 2
+  valid / 31 warnings; release-notes checker ok.
+- Re-ran both database audits: PoE1 reports 1 unique without mods (Tabula Rasa);
+  PoE2 reports 499/528 names with local modifier rows, 29 without, and no audit
+  failures. Instrumented empty-cache checks made **0** `getUniqueLayout` calls
+  for advanced and plain Surefooted Sigil and Alpha's Howl (including a
+  Runemastered Plumed Cap base variant). The negative cache test confirms a
+  missed search is not repeated.
+- Source smoke: **`SMOKE_OK`**, 84 captures, 0 renderer errors, Price 209/55 ms
+  (normalized test profile; state restored). Installed smoke on `dist-148`
+  (1.0.21.0): exit 0, **`SMOKE_OK`**, 0 renderer errors, Price 306/112 ms;
+  stderr has the four benign registry-key probes. Top-level Regex 2 files
+  restored byte-identical.
+- Local release candidate: `dist-148/Nyxih-1.0.21-setup.exe` (145,537,259
+  bytes; SHA-256 `BD7C4C0D7A79AC3148BFA31E5E6933AC70CCC76174663DF0061A56A023D05C33`).
+
 ## 1.0.20 - 2026-12-19 — Use the database for first-time uniques
 
 ### Requested

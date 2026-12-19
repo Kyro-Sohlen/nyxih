@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.20",
+  "latestAppVersion": "1.0.21",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-19",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.20 — First-time Price Check for a unique no longer waits for a live layout lookup. Nyxih now uses the copied advanced tooltip headers and its built-in unique data immediately; the live GGG layout remains only as a fallback when neither is available. All 1.0.19 and earlier changes remain.",
+  "notes": "Nyxih 1.0.21 — Unique data audit for both games. PoE1 unique modifiers are fully local; PoE2 now reuses same-name mod data for newer base variants, and failed unique-layout lookups are remembered for six hours so GGG is not re-queried. All 1.0.20 and earlier changes remain.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.20-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.20-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.21-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.21-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

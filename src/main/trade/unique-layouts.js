@@ -15,6 +15,10 @@ const { request } = require('./http');
 const { gameConfig, normalizeGame } = require('./game');
 
 const TTL_MS = 7 * 24 * 60 * 60 * 1000;
+// A unique with no identified listing should not spend a search+fetch on every
+// price check. Remember the miss for a while, especially while GGG's trade
+// budgets are shared with normal searches.
+const MISS_TTL_MS = 6 * 60 * 60 * 1000;
 const stores = new Map();
 
 const GROUPS = [
@@ -47,11 +51,16 @@ function store(cacheDir, game = 'poe1') {
   const key = `${game}|${cacheDir ? path.resolve(cacheDir) : ''}`;
   let value = stores.get(key);
   if (value) return value;
-  value = { file: cacheDir ? path.join(cacheDir, cacheFile(game)) : null, layouts: {} };
+  value = {
+    file: cacheDir ? path.join(cacheDir, cacheFile(game)) : null,
+    layouts: {},
+    misses: {}
+  };
   if (value.file) {
     try {
       const disk = JSON.parse(fs.readFileSync(value.file, 'utf8'));
       if (disk && disk.layouts) value.layouts = disk.layouts;
+      if (disk && disk.misses) value.misses = disk.misses;
     } catch {
       /* first run */
     }
@@ -64,7 +73,11 @@ function save(cacheDir, data) {
   if (!data.file) return;
   try {
     fs.mkdirSync(path.dirname(data.file), { recursive: true });
-    fs.writeFileSync(data.file, JSON.stringify({ layouts: data.layouts }, null, 2), 'utf8');
+    fs.writeFileSync(
+      data.file,
+      JSON.stringify({ layouts: data.layouts, misses: data.misses || {} }, null, 2),
+      'utf8'
+    );
   } catch {
     /* cache write is best effort */
   }
@@ -202,6 +215,8 @@ async function fetchLayout(item, { league, cacheDir, force = false, game = 'poe1
   const key = layoutKey(item, league, game);
   const cached = data.layouts[key];
   if (!force && cached && cached.schema === 2 && Date.now() - Number(cached.at || 0) < TTL_MS) return cached;
+  const missedAt = Number(data.misses?.[key] || 0);
+  if (!force && missedAt && Date.now() - missedAt < MISS_TTL_MS) return null;
 
   const body = {
     query: {
@@ -218,15 +233,31 @@ async function fetchLayout(item, { league, cacheDir, force = false, game = 'poe1
     { method: 'POST', body, policy: 'search' }
   );
   const ids = (search.result || []).slice(0, 10);
-  if (!ids.length) return null;
+  if (!ids.length) {
+    data.misses = data.misses || {};
+    data.misses[key] = Date.now();
+    save(cacheDir, data);
+    return null;
+  }
   const { json: fetched } = await request(
     `${endpoints.fetch}/${ids.join(',')}?query=${encodeURIComponent(search.id)}`,
     { policy: 'fetch' }
   );
   const raw = pickIdentified(fetched, item);
-  if (!raw) return null;
+  if (!raw) {
+    data.misses = data.misses || {};
+    data.misses[key] = Date.now();
+    save(cacheDir, data);
+    return null;
+  }
   const layout = layoutFromListing(raw, item);
-  if (!layout) return null;
+  if (!layout) {
+    data.misses = data.misses || {};
+    data.misses[key] = Date.now();
+    save(cacheDir, data);
+    return null;
+  }
+  if (data.misses) delete data.misses[key];
   data.layouts[key] = layout;
   save(cacheDir, data);
   return layout;

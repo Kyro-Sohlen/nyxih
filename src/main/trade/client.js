@@ -4094,17 +4094,30 @@ async function priceCheck({
       const reliableAdvanced = hasReliableAdvancedMods(item);
       // The bundled unique database already knows each mod's implicit/explicit
       // domain and bounds. Use it immediately for copies without advanced
-      // headers instead of waiting for a live GGG search+fetch. The normal stat
-      // resolver fills the trade stat id afterwards.
-      if (!layout && game === 'poe2' && !reliableAdvanced && item.mods.length && matrixRecognition?.unique) {
-        const localUnique = matrixRecognition.unique;
+      // headers instead of waiting for a live GGG search+fetch. Newer base
+      // variants (e.g. Runemastered) can share the mods stored on another row
+      // with the same name, so fall back to the name-level row.
+      if (
+        !layout &&
+        game === 'poe2' &&
+        !reliableAdvanced &&
+        item.mods.length &&
+        !RUNTIME_ONLY_POE2_UNIQUE_LAYOUTS.has(String(item.name || '').toLowerCase())
+      ) {
+        let localUnique = matrixRecognition?.unique?.rows?.length
+          ? matrixRecognition.unique
+          : null;
+        if (!localUnique) {
+          try {
+            localUnique = getMatrixEngine(game).uniqueDetailsByName(item.name);
+          } catch {
+            localUnique = null;
+          }
+        }
         const sameName =
+          localUnique &&
           String(localUnique.name || '').toLowerCase() === String(item.name || '').toLowerCase();
-        const sameBase =
-          !localUnique.base ||
-          !item.baseType ||
-          String(localUnique.base).toLowerCase() === String(item.baseType).toLowerCase();
-        if (sameName && sameBase) {
+        if (sameName) {
           const localLayout = layoutFromMatrix(localUnique);
           if (
             localLayout &&

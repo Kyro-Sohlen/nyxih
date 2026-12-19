@@ -44,6 +44,19 @@ test('no duplicate unique name/base rows', () => {
   );
 });
 
+test('every PoE1 unique except Tabula Rasa has local modifier rows', () => {
+  const missing = db
+    .prepare(
+      `SELECT u.name
+       FROM unique_items u
+       WHERE NOT EXISTS (SELECT 1 FROM unique_mods m WHERE m.unique_id = u.id)
+       ORDER BY u.name`
+    )
+    .all()
+    .map((row) => row.name);
+  assert.deepEqual(missing, ['Tabula Rasa']);
+});
+
 test('every unique variant has its own modifier rows', () => {
   assert.equal(
     count('SELECT COUNT(*) n FROM unique_variants v LEFT JOIN unique_mods m ON m.variant_id=v.id WHERE m.variant_id IS NULL'),

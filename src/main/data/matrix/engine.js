@@ -1045,6 +1045,27 @@ class MatrixEngine {
   }
 
   /**
+   * The bundled data often attaches unique mods to one base row while the same
+   * unique name has additional base/runemastered rows with no own mod rows.
+   * Return the best-populated row for that name so callers can build a
+   * name-level local layout for those variants.
+   */
+  uniqueDetailsByName(name) {
+    if (!name) return null;
+    const row = this.db
+      .prepare(
+        `SELECT u.id
+         FROM unique_items u
+         WHERE u.name = ? COLLATE NOCASE
+           AND EXISTS (SELECT 1 FROM unique_mods m WHERE m.unique_id = u.id)
+         ORDER BY (SELECT COUNT(*) FROM unique_mods m WHERE m.unique_id = u.id) DESC
+         LIMIT 1`
+      )
+      .get(String(name));
+    return row ? this.uniqueDetails(row.id) : null;
+  }
+
+  /**
    * Enrich a parsed item. The returned `stats` are copies; every original field
    * remains and the caller's item is not mutated.
    */

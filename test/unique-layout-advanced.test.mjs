@@ -77,6 +77,7 @@ test('PoE2 unique layout fetches are gated off for reliable advanced headers', (
   assert.match(client, /const reliableAdvanced = hasReliableAdvancedMods\(item\)/);
   assert.match(client, /!reliableAdvanced/);
   assert.match(client, /layoutFromMatrix\(localUnique\)/);
+  assert.match(client, /uniqueDetailsByName\(item\.name\)/);
   assert.match(client, /layout = await getUniqueLayout\(item/);
 });
 
@@ -98,4 +99,34 @@ test('the bundled unique database can classify a plain copy without a remote lay
   );
   assert.equal(plain.mods.length, 6);
   assert.equal(plain.mods.filter((mod) => mod.layoutSupported).length, 5);
+});
+
+test('a shared unique name reuses the best-populated base row for new base variants', () => {
+  const engine = getEngine('poe2');
+  const alpha = engine.uniqueDetailsByName("Alpha's Howl");
+  assert.equal(alpha?.name, "Alpha's Howl");
+  assert.ok(alpha.rows.length >= 4);
+  assert.equal(alpha.base, 'Armoured Cap');
+
+  const plain = parseItem(
+    `Item Class: Helmets
+Rarity: Unique
+Alpha's Howl
+Runemastered Plumed Cap
+--------
+Requirements:
+Level: 45
+--------
+Item Level: 60
+--------
++100 to Spirit
++65(50-75)% to Cold Resistance
+Presence Radius is doubled
+--------
+` ,
+    { game: 'poe2' }
+  ).item;
+  const layout = layoutFromMatrix(alpha);
+  assert.equal(applyLayout(plain, layout, plain.mods.slice()), true);
+  assert.ok(plain.mods.filter((mod) => mod.layoutSupported).length >= 2);
 });

@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.20 (2026-12-19)
+**Status:** current as of 1.0.21 (2026-12-19)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.21 highlights (2026-12-19)
+
+- **Unique data and rate limits:** PoE1 uniques are fully backed by local mod
+  data. PoE2 reuses same-name data for base variants, and live layout misses are
+  cached for six hours. See [UNIQUE-DATA.md](UNIQUE-DATA.md).
 
 ## 1.0.20 highlights (2026-12-19)
 
