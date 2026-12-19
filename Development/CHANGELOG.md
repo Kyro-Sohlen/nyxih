@@ -57,6 +57,19 @@
 - Local build: `dist-152/Nyxih-1.0.25-setup.exe` 145,545,891 bytes; blockmap
   152,201 bytes. CI assets are recorded below.
 
+### Release record — 2026-12-19
+
+- Tag **`v1.0.25`**, release commit **`54501e86`**, GitHub release published
+  2026-12-19 23:07 UTC (2026-12-20 00:07 CET):
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.25
+- CI run **`50551329852`** completed successfully.
+- CI assets verified: setup **145,558,588 bytes**, SHA-512
+  `WcbXc8RexofNrL3aNwGnWCjPTZDe4NQXqAj0J8weiEEAINogbQHqcmfc++JFBv5tqxwlFGzpQ6Fgume904DThw==`
+  matching `latest.yml`; portable **129,904,838 bytes** (`MZ`); blockmap
+  **152,211 bytes**; `latest.yml` **342 bytes**.
+- Player-facing release notes published; setup, portable and README URLs
+  returned HTTP 200.
+
 ## 1.0.24 - 2026-12-19 — Fix PoE2 weapon DPS/source families and weapon defaults
 
 ### Requested

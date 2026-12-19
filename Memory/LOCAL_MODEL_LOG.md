@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-20 — 1.0.25 release: Steam/provider sign-in window hardening
+- **Task / why:** friend's Steam login via Nyxih left a Steam/provider window that appeared stuck over Steam; Steam could not be closed via its tray Exit; PC restart + Steam re-login required. Reported as critical.
+- **Cause/fix:** GGG/provider popups were always-on-top at screen-saver level, `skipTaskbar`, parent-owned; main login window also screen-saver topmost; popups lacked the Nyxih banner/Close; only main-frame protocols were guarded. Removed topmost/skipTaskbar/parent/screen-saver from auth windows, added Nyxih titles + banner with Close on all auth pages/popups, blocked custom-scheme navigation in all frames, retained popup tracking/close. Nyxih never touches the Steam client or its credentials; the fix removes the embedded sign-in's ability to cover/launch another desktop app.
+- **Verified:** 594/594 tests; audit 126; validate:data 2/31; notes checker; `window.close()` probe closed an Electron auth window. Source + installed smoke each hit the known lens focus-poll flake once; clean retries `SMOKE_OK`, 0 renderer errors, 84 shots (source 251/59 ms; installed 238/65 ms, stderr 402 bytes expected). Installed `main.js` matches source; Regex 2 files byte-identical; state restored; installed 1.0.25 running.
+- **Open:** friend must retest Steam sign-in; ask for `%APPDATA%\Nyxih\hotkey-debug.log` if the real Steam client still hangs. Note for next session: the harness inherits `ELECTRON_RUN_AS_NODE=1`; clear it before launching the installed app or it exits as Node.
+- **Release:** tag `v1.0.25`, commit `54501e86`, CI `50551329852` success, published 2026-12-19 23:07 UTC. CI assets: setup 145,558,588 bytes / SHA-512 `WcbXc8RexofNrL3aNwGnWCjPTZDe4NQXqAj0J8weiEEAINogbQHqcmfc++JFBv5tqxwlFGzpQ6Fgume904DThw==` matching latest.yml; portable 129,904,838 MZ; blockmap 152,211; latest.yml 342. Notes/URLs 200.
+
 ## 2026-12-19 — 1.0.24 release: PoE2 DPS/Q20, source families, weapon defaults
 - **Task / why:** Dusk Horn Warmonger Bow showed 584.55/449.55/135 vs GGG 481.95/346.95/135; crafted/desecrated mods searched as explicit; user asked for basic weapon defaults (DPS/Phys/Ele/APS/Crit + levels + extra projectiles) and spell defaults for caster weapons, with PoE1/PoE2 weapon collections kept separate.
 - **DPS:** removed the old second local physical multiplication. GGG uses 20%-quality property values like Exiled Exchange 2's `propAt20Quality`; kept current-quality parser output and added `applyPoe2TradeQualityDps`, using base damage + local physical mods for rare/magic (quality-ratio fallback). Dusk Horn = 481.95/346.95/135; Q20 Hate Siege = 168.6/35.4/204. Exiled formula checked, its checkbox defaults not adopted.

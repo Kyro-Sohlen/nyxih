@@ -1,14 +1,50 @@
 # Nyxih — current handoff (for the next session)
 
-**Last updated:** 2026-12-19 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.24** — published 2026-12-19 22:35 UTC (23:35 CET)
-**Working tree / main:** 1.0.24 released (`a2f9e90b`, tag `v1.0.24`); the release-record commit follows. 1.0.23 is superseded.
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.24 release `a2f9e90b`; latest published tag `v1.0.24`
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.24
-**Installed app:** 1.0.24.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-151; running for the user)
+**Last updated:** 2026-12-20 (Europe/Budapest)
+**Current published release:** **Nyxih 1.0.25** — published 2026-12-19 23:07 UTC (2026-12-20 00:07 CET)
+**Working tree / main:** 1.0.25 released (`54501e86`, tag `v1.0.25`); the release-record commit follows. 1.0.24 is superseded.
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.25 release `54501e86`; latest published tag `v1.0.25`
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.25
+**Installed app:** 1.0.25.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-152; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## 1.0.25 — released 2026-12-19
+
+- **Reported (critical):** a friend signed in to Nyxih through Steam and was left
+  with a Steam/provider window that appeared stuck over Steam; Steam could not
+  be closed, including from its tray Exit, requiring a PC restart and Steam
+  re-login.
+- **Cause:** GGG login and provider popups ran in Nyxih's sandboxed Electron
+  window. Provider popups were created always-on-top at screen-saver level,
+  hidden from the taskbar and parent-owned by the login window; the main login
+  window was screen-saver-topmost too. Popup pages had no Nyxih banner/Close
+  affordance, and protocol guards covered main-frame navigations only, so a
+  provider iframe could attempt a custom-scheme handoff. Nyxih does not call,
+  read, launch or modify the Steam client or its credentials; the provider page
+  is just GGG's web sign-in.
+- **Fix:** auth windows are ordinary taskbar windows (no alwaysOnTop,
+  skipTaskbar, parent or screen-saver), popups get a Nyxih title and the
+  sign-in banner with a Close button, and `window.close()` is verified to close
+  them. Custom schemes are blocked in all frames during sign-in (HTTPS/HTTP,
+  about/data/blob roots allowed). Provider popups remain tracked and close on
+  success/logout/parent close. Tests cover the options and guards.
+- **Verification:** 594/594 tests; audit 126; validate:data 2/31; notes checker.
+  Source smoke and installed 1.0.25 smoke each hit the known lens focus-poll
+  flake on the first run; clean retries both **`SMOKE_OK`**, 0 renderer errors,
+  84 shots (source Price 251/59 ms; installed Price 238/65 ms, stderr 402 bytes).
+  Installed `main.js` matches source; Regex 2 files byte-identical; installed
+  1.0.25 relaunched. First-run smoke flake is a pre-existing lens focus-poll
+  timing issue, unrelated to login; do not ignore a repeated SMOKE_FAIL.
+- **Unverified:** the friend's own Steam client behavior after this update.
+  Ask him to retry Steam sign-in and report if the authentic Steam client still
+  hangs; collect `%APPDATA%\Nyxih\hotkey-debug.log` if it does.
+- **Release:** tag `v1.0.25`, commit `54501e86`, CI `50551329852` success,
+  published 2026-12-19 23:07 UTC. CI assets: setup 145,558,588 bytes / SHA-512
+  `WcbXc8RexofNrL3aNwGnWCjPTZDe4NQXqAj0J8weiEEAINogbQHqcmfc++JFBv5tqxwlFGzpQ6Fgume904DThw==`
+  (matches latest.yml); portable 129,904,838 (`MZ`); blockmap 152,211;
+  latest.yml 342. Notes/URLs 200.
 
 ## 1.0.24 — released 2026-12-19
 
