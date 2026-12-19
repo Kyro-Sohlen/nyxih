@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-19 — 1.0.21 release prep: unique database audit both games
+- **Task / why:** audit how rare/uncommonly checked items (uniques, special mods/stats/names) are covered in PoE1 and PoE2 with GGG rate limits in mind.
+- **Audit:** PoE1 1,326 rows (1,319 names), 2,743 variants, 18,761 mods, 8,539 signatures; all have mods except Tabula Rasa; no live unique-layout search. PoE2 830 rows (528 names), 582 variants, 4,218 mods, 2,803 signatures; 499 names with local mods, 29 without; 295 no-own-mod rows share a modded name; 7 runtime-only; 6 untraded game names missing. PoE2 game data snapshot 1.0.0c / PoB v0.26.0.
+- **Changed:** engine `uniqueDetailsByName`; PoE2 local fallback uses best-populated same-name row for base/runemastered variants, validated by mod-template match; runtime-only guard; 6h negative cache for GGG layout misses; docs/UNIQUE-DATA.md; PoE1 coverage test; negative-cache test.
+- **Verified:** 578/578 tests; audit 126; validate 2/31; notes checker. Instrumented empty-cache checks: 0 `getUniqueLayout` calls for advanced+plain Surefooted Sigil and Alpha's Howl. Source smoke `SMOKE_OK` 209/55; installed dist-148 smoke `SMOKE_OK` 306/112, 0 errors, stderr 300. State restored; Regex 2 byte-identical.
+- **Release:** tag `v1.0.21`, commit `8834a53b`, CI `50533953463` success, published 2026-12-19 20:14 UTC. CI assets: setup 145,549,861 / SHA-512 `LtfIeOLmsgOopoH09w7rKz//z1xkHhV9GwhzFVzy34rlRPqYQvpM+GXeuAZFVWwdiRNQOGMi+Yd9TREpzVULRQ==` matches latest.yml; portable 129,898,315 (MZ); blockmap 152,190; latest.yml 342. Notes/URLs 200. 1.0.21 latest published.
+
 ## 2026-12-19 — 1.0.20 release prep: skip first-time unique layout lookup
 - **Task / why:** first price check of Surefooted Sigil took ~4s at "Reading stats"; user said uniques should use built-in data.
 - **Audit:** price-debug timings (parsed 19:29:09.719 → stats 19:29:13.927, 4.2s), Alt+Q clipboard 594 chars, second check 50ms. Remote `getUniqueLayout` was the delay; local SQLite unique_mods had domains/ranges but wasn't used for layouts.

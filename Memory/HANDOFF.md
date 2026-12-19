@@ -1,14 +1,44 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-19 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.20** — published 2026-12-19 19:49 UTC (20:49 CET)
-**Working tree / main:** 1.0.20 released (`4ab27926`, tag `v1.0.20`); the release-record commit follows. 1.0.19 is superseded.
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.20 release `4ab27926`; latest published tag `v1.0.20`
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.20
-**Installed app:** 1.0.20.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-147; running for the user)
+**Current published release:** **Nyxih 1.0.21** — published 2026-12-19 20:14 UTC (21:14 CET)
+**Working tree / main:** 1.0.21 released (`8834a53b`, tag `v1.0.21`); the release-record commit follows. 1.0.20 is superseded.
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.21 release `8834a53b`; latest published tag `v1.0.21`
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.21
+**Installed app:** 1.0.21.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-148; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## 1.0.21 — released 2026-12-19
+
+- **Request:** audit unique/rare-item database coverage for both games with GGG
+  rate limits in mind.
+- **Audit:** PoE1 1,326 rows / 1,319 names / 2,743 variants / 18,761 mods / 8,539
+  signatures, only Tabula Rasa has no mods; local matrix classification, no live
+  unique-layout search. PoE2 830 rows / 528 names / 582 variants / 4,218 mods /
+  2,803 signatures, 499 names with local mods and 29 without; 295 base rows can
+  reuse same-name mods; 7 names are intentionally runtime-only. PoE2 game data
+  has 6 unreleased/untraded names not in DB.
+- **Changed:** `uniqueDetailsByName`; PoE2 local fallback now reuses the
+  best-populated same-name row for base/runemastered variants, validation by at
+  least one mod template; runtime-only names stay excluded; six-hour negative
+  cache for failed GGG layout lookups; tests and `docs/UNIQUE-DATA.md`.
+- **Rate limits:** PoE1 never performs unique-layout searches; advanced PoE2
+  copies skip; local data handles base variants; only plain/OCR copies of the
+  21 non-local, non-runtime names can reach GGG, and misses are cached 6h.
+- **Verification:** 578/578 tests; audit 126; validate:data 2/31; notes checker.
+  Empty-cache instrumented checks made 0 `getUniqueLayout` calls for advanced
+  and plain Surefooted Sigil and Alpha's Howl (including Runemastered base).
+  Source smoke `SMOKE_OK` (209/55 ms); installed dist-148 smoke `SMOKE_OK`
+  (306/112 ms, 0 errors, stderr 300 bytes). Regex 2 files byte-identical.
+- **Local build:** `dist-148/Nyxih-1.0.21-setup.exe` (145,537,259 bytes; SHA-256
+  `BD7C4C0D7A79AC3148BFA31E5E6933AC70CCC76174663DF0061A56A023D05C33`).
+- **Release:** tag `v1.0.21`, commit `8834a53b`, CI `50533953463` success,
+  published 2026-12-19 20:14 UTC. CI assets: setup 145,549,861 bytes / SHA-512
+  `LtfIeOLmsgOopoH09w7rKz//z1xkHhV9GwhzFVzy34rlRPqYQvpM+GXeuAZFVWwdiRNQOGMi+Yd9TREpzVULRQ==`;
+  portable 129,898,315 (`MZ`); blockmap 152,190; latest.yml 342. 1.0.21 is
+  latest published.
 
 ## 1.0.20 — released 2026-12-19
 
