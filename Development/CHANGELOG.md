@@ -29,6 +29,19 @@
 - Local release candidate: `dist-144/Nyxih-1.0.17-setup.exe` (145,534,916
   bytes; SHA-256 `649E80F4A2E693E11722A5E8A341D235DD2B6C3A646E3F7D7D1B445D6F0FAF8F`).
 
+### Release record — 2026-12-19
+
+- Tag **`v1.0.17`**, release commit **`76350f88`**, GitHub release published
+  2026-12-19 15:55 UTC:
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.17
+- CI run **`50507258826`** completed successfully.
+- CI assets verified: setup **145,547,501 bytes**, SHA-512
+  `ynHCl3vHrFzoYFPttawz2JCrDLihqusuLo1YDVacXYxt8PehhqDQKg8Uh+M8sZylZcPh0ctfHV6pLxeQ3M/X7A==`
+  matching `latest.yml`; portable **129,898,047 bytes** (`MZ`); blockmap
+  **152,128 bytes**; `latest.yml` **342 bytes**.
+- Player-facing release notes published; setup, portable and README URLs
+  returned HTTP 200.
+
 ## 1.0.16 - 2026-12-19 — Correct mixed-currency listing order
 
 ### Requested

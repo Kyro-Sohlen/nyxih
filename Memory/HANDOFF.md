@@ -1,16 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-19 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.16** — published 2026-12-19 14:47 UTC (15:47 CET); 1.0.17 release prep is staged locally.
-**Working tree / main:** 1.0.16 released (`e0af4c63`, tag `v1.0.16`, record `258856b1`). `main` now carries 1.0.16 record plus uncommitted 1.0.17 prep (Search preview flash).
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.16 record `258856b1`; latest published tag `v1.0.16`
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.16
-**Installed app:** 1.0.17.0 release candidate at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-144; running for the user)
+**Current published release:** **Nyxih 1.0.17** — published 2026-12-19 15:55 UTC (16:55 CET)
+**Working tree / main:** 1.0.17 released (`76350f88`, tag `v1.0.17`); the release-record commit follows. 1.0.16 is superseded.
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.17 release `76350f88`; latest published tag `v1.0.17`
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.17
+**Installed app:** 1.0.17.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-144; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
 
-## 1.0.17 — release prep, awaiting tag (not released)
+## 1.0.17 — released 2026-12-19
 
 - **Requested:** pressing Search in Price Check briefly flashed a bare item-only
   card and jumped the popup height before the full filters/listings returned.
@@ -26,7 +26,7 @@
   one retry after the intermittent PoE1 search-hint check.
 - **Local build:** `dist-144/Nyxih-1.0.17-setup.exe` (145,534,916 bytes;
   SHA-256 `649E80F4A2E693E11722A5E8A341D235DD2B6C3A646E3F7D7D1B445D6F0FAF8F`).
-- **Next:** tag/publish 1.0.17.
+- **Next:** none. 1.0.17 is latest published.
 
 ## 1.0.16 — released 2026-12-19
 
