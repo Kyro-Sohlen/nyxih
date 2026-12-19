@@ -1,5 +1,40 @@
 # Changelog
 
+## 1.0.18 - 2026-12-19 — Trim item-details panels
+
+### Requested
+
+- The wiki item-details panels carried extra sections — How to use, Where to
+  find it, Mechanics and a long source note. Only **What it is** and **Effect**
+  are wanted.
+
+### Changed
+
+- **Item details:** the price window now renders only What it is and Effect.
+  How to use, Where to find it, Mechanics, drop-level/drop-restriction facts
+  and the "community-maintained, drop info may be incomplete" note are removed
+  from the panels. The hover tooltip also drops the drop-source text.
+- The compact **Details from PoE 2 Wiki / PoE Wiki** link remains for
+  CC BY-NC-SA attribution. The "Item details" hint now reads "what it is ·
+  effect".
+- Updated the smoke expectations, item-info tests and `docs/BULK-ITEM-INFO.md`
+  to assert that only the two content blocks plus the attribution remain.
+
+### Verification
+
+- Tests **571/571** pass; overlay input audit **126 checks**; validate:data 2
+  valid / 31 warnings; release-notes checker ok.
+- Source smoke: **`SMOKE_OK`**, 84 captures, 0 renderer errors, Price 240/51 ms
+  (normalized test profile; state restored). Installed smoke on `dist-145`
+  (1.0.18.0): exit 0, **`SMOKE_OK`**, 0 renderer errors, Price 232/56 ms;
+  stderr has the four benign registry-key probes. Top-level Regex 2 files
+  restored byte-identical.
+- The smoke info block now asserts only What it is + Effect remain (and no
+  How to use / Where to find it / Mechanics / drop text), while still checking
+  the wiki source link. Search-hint smoke focus was hardened.
+- Local release candidate: `dist-145/Nyxih-1.0.18-setup.exe` (145,534,956
+  bytes; SHA-256 `3161B215A3BBFC6B0E9519137BAA39BB798E527A0188BDC9E7CAE7D97655504A`).
+
 ## 1.0.17 - 2026-12-19 — Stop the Search-button preview flash
 
 ### Requested

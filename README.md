@@ -68,6 +68,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.18
+
+- **Leaner item details:** the add-on panels now show only **What it is** and
+  **Effect**. How to use, Where to find it, Mechanics and the long wiki
+  disclaimer are gone; the small wiki source link stays for attribution.
+- Everything in 1.0.17 remains.
+
 ## Status: 1.0.17
 
 - **Search flicker:** pressing **Search** no longer flashes a bare item-only

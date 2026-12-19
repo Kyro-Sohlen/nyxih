@@ -7884,9 +7884,9 @@ let priceTrapOk = false;
     await wait(250);
 
     // Bulk item details (community wiki, mocked in smoke): clicking the main
-    // "Item details" toggle or a family row expands what it is + known drop
-    // info, and the hover title carries the summary; source link points at the
-    // matching wiki page.
+    // "Item details" toggle or a family row expands only what it is + its
+    // effect; the hover title carries the same, and the source link points at
+    // the matching wiki page.
     const infoCases = [
       {
         label: 'Runic Astrolabe',
@@ -7902,7 +7902,8 @@ let priceTrapOk = false;
           'Adds an Empowered Shaped Region containing an Expedition Encounter',
           'SMOKE_FIXTURE=price-result-runic-astrolabe.json'
         ].join('\n'),
-        expects: ['Runic Astrolabe is an astrolabe', 'Expedition', 'Originator Voidstone', 'PoE Wiki'],
+        expects: ['Runic Astrolabe is an astrolabe', 'Expedition', 'PoE Wiki'],
+        absent: ['Originator Voidstone', 'How to use', 'Where to find it', 'Mechanics', 'Drop level'],
         titleNeedle: 'Expedition',
         wikiUrl: 'https://www.poewiki.net/wiki/Runic_Astrolabe'
       },
@@ -7925,7 +7926,8 @@ let priceTrapOk = false;
           'Shift click to unstack.',
           'SMOKE_FIXTURE=price-result-sanguar-resin.json'
         ].join('\n'),
-        expects: ['Upgrading Forgemark', 'Reforging Bench', 'Conquerors of Wraeclast', 'PoE 2 Wiki'],
+        expects: ['Upgrading Forgemark', 'Reforging Bench', 'PoE 2 Wiki'],
+        absent: ['Conquerors of Wraeclast', 'How to use', 'Where to find it', 'Mechanics', 'Drop level'],
         titleNeedle: 'Upgrading Forgemark',
         wikiUrl: 'https://www.poe2wiki.net/wiki/Sanguar_Thread'
       },
@@ -7943,8 +7945,9 @@ let priceTrapOk = false;
           'Right click this item then left click a socketed item to apply it.',
           'SMOKE_FIXTURE=price-result-soul-core-of-tacati.json'
         ].join('\n'),
-        expects: ['Magnitude of Poison', 'Augment Socket', 'Trial of Chaos', 'PoE 2 Wiki'],
-        titleNeedle: 'Trial of Chaos',
+        expects: ['Magnitude of Poison', 'PoE 2 Wiki'],
+        absent: ['Augment Socket', 'Trial of Chaos', 'How to use', 'Where to find it', 'Mechanics', 'Drop level'],
+        titleNeedle: 'Magnitude of Poison',
         wikiUrl: 'https://www.poe2wiki.net/wiki/Soul_Core_of_Tacati'
       }
     ];
@@ -8016,6 +8019,7 @@ let priceTrapOk = false;
           clicked &&
             !infoState.hidden &&
             infoCase.expects.every((needle) => infoState.text.includes(needle)) &&
+            (infoCase.absent || []).every((needle) => !infoState.text.includes(needle)) &&
             infoState.title.includes(infoCase.titleNeedle) &&
             infoState.source.includes(infoCase.wikiUrl)
         ),
@@ -8864,16 +8868,27 @@ let priceTrapOk = false;
     // PoE1-mode autocomplete: Rain of Blades is a PoE2 gem, so the PoE1 item
     // list has no entry. Instead of a bare "No item match.", the dropdown names
     // the other game and tells the user to switch profile.
+    // Bring the search window forward first: the autocomplete deliberately
+    // drops stale results when its input is not the active element, and earlier
+    // smoke steps may leave another window focused.
+    searchWindow.focus();
+    await wait(250);
     searchOtherHintOk = await searchWindow.webContents.executeJavaScript(`(async () => {
       const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
       const input = document.getElementById('query-name');
+      window.focus();
       input.focus();
       input.value = 'rain of blades';
       input.dispatchEvent(new Event('input', { bubbles: true }));
       let ok = false;
       let lastText = '';
-      for (let i = 0; i < 50; i += 1) {
+      for (let i = 0; i < 80; i += 1) {
         await wait(120);
+        if (document.activeElement !== input) {
+          window.focus();
+          input.focus();
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        }
         const box = document.getElementById('item-suggestions');
         lastText = box?.textContent || '';
         ok = Boolean(box && !box.hidden &&

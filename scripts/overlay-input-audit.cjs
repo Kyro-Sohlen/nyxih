@@ -2034,7 +2034,7 @@ check(
   'PoE2 bulk families (Forgemarks/SoulCores/Runes/etc.) must use poe.ninja values and nearest siblings, with Exalted/Divine display and no raw listings'
 );
 check(
-  'Bulk family rows have hover summaries + click-to-expand item details (what it is, drop info) from the community wikis, with attribution',
+  'Bulk family rows have hover summaries + click-to-expand item details (what it is, effect) from the community wikis, with attribution',
   (() => {
     const info = read('src/main/trade/item-info.js');
     const fixture = JSON.parse(read('test/fixtures/item-info.json'));
@@ -2052,7 +2052,11 @@ check(
       read('src/renderer/js/views/price.js').includes('bulk-info-toggle') &&
       read('src/renderer/js/views/price.js').includes('sibling-toggle') &&
       read('src/renderer/js/price-window.js').includes('prefetchBulkItemInfo') &&
-      read('src/renderer/js/price-window.js').includes('Where to find it') &&
+      read('src/renderer/js/price-window.js').includes("add('What it is'") &&
+      read('src/renderer/js/price-window.js').includes("add('Effect'") &&
+      read('src/renderer/js/price-window.js').includes('How to use') === false &&
+      read('src/renderer/js/price-window.js').includes('Where to find it') === false &&
+      read('src/renderer/js/price-window.js').includes("add('Mechanics'") === false &&
       read('src/renderer/js/price-window.js').includes('data-wiki-url') &&
       read('src/renderer/styles/windows.css').includes('.sibling-detail') &&
       read('src/renderer/styles/windows.css').includes('.info-wiki-link') &&
@@ -2071,7 +2075,7 @@ check(
       fixture.items['Soul Core of Tacati'].effect.includes('Poison')
     );
   })(),
-  'bulk rows need a hover summary and expandable wiki details (effect/use/drop) with source attribution; no wiki text may be bundled outside the smoke fixture'
+  'bulk rows need a hover summary and expandable wiki details (what/effect only) with source attribution; no wiki text may be bundled outside the smoke fixture'
 );
 check(
   'PoE2 Enhancement allocations (Twisted Amulet) are filterable, ticked by default, exact-base pinned, with a labelled single-allocation fallback',

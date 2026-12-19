@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.17",
+  "latestAppVersion": "1.0.18",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-19",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.17 — pressing Search in Price Check no longer flashes a bare item-only view or jumps the window height; the current item, filters and listings stay on screen until the refreshed preview/result arrives. All 1.0.16 and earlier changes remain.",
+  "notes": "Nyxih 1.0.18 — item-details panels now show only What it is and Effect. How to use, Where to find it, Mechanics, drop-level text and the long wiki disclaimer were removed; the compact wiki source link stays for attribution. All 1.0.17 and earlier changes remain.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.17-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.17-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.18-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.18-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

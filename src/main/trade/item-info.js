@@ -5,8 +5,8 @@ const path = require('node:path');
 const https = require('node:https');
 
 /**
- * Item details for bulk-family rows (what it is, how to use it, known drop
- * sources). Price sources (poe.ninja / GGG trade) only provide names, icons and
+ * Item details for bulk-family rows (what it is and its effect). Price sources
+ * (poe.ninja / GGG trade) only provide names, icons and
  * numbers; this module reads the community wikis' Item template through their
  * MediaWiki API, batched per family, cached locally, and never blocks pricing.
  *

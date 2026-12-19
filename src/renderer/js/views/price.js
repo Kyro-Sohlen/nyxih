@@ -1197,7 +1197,7 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
         <button class="bulk-info-toggle" type="button" data-info-toggle aria-expanded="false" title="Click for item details">
           <span class="info-caret" aria-hidden="true">▸</span>
           <span>Item details</span>
-          <span class="info-hint">what it is · where it drops</span>
+        <span class="info-hint">what it is · effect</span>
         </button>
         <div class="sibling-detail bulk-info-detail" data-info-panel hidden></div>
       </div>

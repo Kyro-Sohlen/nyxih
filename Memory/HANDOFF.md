@@ -1,14 +1,37 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-19 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.17** — published 2026-12-19 15:55 UTC (16:55 CET)
-**Working tree / main:** 1.0.17 released (`76350f88`, tag `v1.0.17`); the release-record commit follows. 1.0.16 is superseded.
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.17 release `76350f88`; latest published tag `v1.0.17`
+**Current published release:** **Nyxih 1.0.17** — published 2026-12-19 15:55 UTC (16:55 CET); 1.0.18 release prep is staged locally.
+**Working tree / main:** 1.0.17 released (`76350f88`, tag `v1.0.17`, record `1b7100bc`). `main` now carries 1.0.17 record plus uncommitted 1.0.18 prep (trimmed item details).
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.17 record `1b7100bc`; latest published tag `v1.0.17`
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.17
-**Installed app:** 1.0.17.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-144; running for the user)
+**Installed app:** 1.0.18.0 release candidate at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-145; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## 1.0.18 — release prep, awaiting tag (not released)
+
+- **Requested:** the wiki item-details panels showed How to use, Where to find it,
+  Mechanics and a long wiki disclaimer; the user wants only What it is and
+  Effect.
+- **Changed:** family/main detail panels now show only What it is + Effect.
+  Help/drop/mechanics/drop-level text and the long source note are gone from
+  the panels and hover tooltip; the compact wiki source link remains for
+  CC BY-NC-SA attribution. The "Item details" hint now reads "what it is ·
+  effect". Smoke, item-info tests, audit and `docs/BULK-ITEM-INFO.md` updated.
+- **Verification:** 571/571 tests; audit 126; validate:data 2/31; notes checker
+  ok. Source smoke `SMOKE_OK` (84 captures, 0 renderer errors, Price 240/51 ms);
+  installed smoke dist-145: exit 0, `SMOKE_OK`, 0 renderer errors, Price
+  232/56 ms; stderr 300 bytes with the four benign registry probes. Top-level
+  Regex 2 files restored byte-identical.
+- **Smoke note:** run installed smoke with no other Nyxih instance alive (kill
+  it first). A running instance produced hotkey conflicts and a focus-related
+  PoE1 search-hint failure; the clean run passed. `src/main/main.js` smoke now
+  focuses the search window before the search-hint check.
+- **Local build:** `dist-145/Nyxih-1.0.18-setup.exe` (145,534,956 bytes;
+  SHA-256 `3161B215A3BBFC6B0E9519137BAA39BB798E527A0188BDC9E7CAE7D97655504A`).
+- **Next:** tag/publish 1.0.18.
 
 ## 1.0.17 — released 2026-12-19
 

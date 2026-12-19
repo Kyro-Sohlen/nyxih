@@ -6,8 +6,8 @@
 > pages and names; old Crimson Copper/Leather/Silver pages are gone.
 
 The bulk price card already lists the other items in the same family. Each of
-those rows — and the checked item itself — can now tell you what the item is,
-how it is used, and where it is known to drop.
+those rows — and the checked item itself — can tell you what the item is and
+what it does.
 
 ## Where the information comes from
 
@@ -21,8 +21,9 @@ locations. That information is read on demand from the community wikis:
 Both are MediaWiki sites. Nyxih reads the page's `Item` template fields
 (`description`, `help_text`, `drop_text`, `drop_level`, `is_drop_restricted`,
 `augment_stat_text`, `acquisition_tags`) plus the `Mechanics` section, cleans the
-wiki markup, and shows it with a **source link** to that exact page and a
-"community-maintained; drop info may be incomplete" note.
+wiki markup, and shows it with a **source link** to that exact page. The price
+panel displays only **What it is** and **Effect**; the help, drop and mechanics
+fields are parsed for compatibility but no longer displayed.
 
 The wiki text is fetched over the network on demand and cached in the user's
 Nyxih data folder for 7 days (missing pages 1 day). **No wiki text is bundled
@@ -32,8 +33,8 @@ linked.
 ## How it looks and behaves
 
 - **Hover:** once details have loaded, hovering a family row (or the main
-  "Item details" toggle) shows a native tooltip with the effect/description and
-  the known drop source.
+  "Item details" toggle) shows a native tooltip with what the item is and its
+  effect.
 - **Click a family row:** it expands like a price-check listing row, showing:
   - **What it is** — the wiki's short classification (e.g. "Sanguar Resin is a
     currency item that replaces a suffix modifier with an Upgrading
@@ -41,15 +42,11 @@ linked.
   - **Effect** — the in-game description (e.g. "Apply an Upgrading Forgemark to
     a modifier of your choice on a Weapon or Quiver…"). For soul cores this is
     the socketed effect text.
-  - **How to use** — the item help text.
-  - **Where to find it** — the known drop/acquisition text, drop level,
-    drop-restricted flag and acquisition tags when present.
-  - **Mechanics** — the wiki's mechanics section when it adds something beyond
-    the effect/help text.
-  - **Source** — opens the exact wiki page in the browser.
+  - **Source** — opens the exact wiki page in the browser (kept for CC BY-NC-SA
+    attribution).
 - **Main item:** the checked item has an **Item details** toggle under its
-  header, using the same panel (e.g. Runic Astrolabe → what it does + bosses in
-  the Atlas after an Originator Voidstone).
+  header, using the same panel (e.g. Runic Astrolabe → what it is and its
+  effect).
 - If the wiki has no page for an item, the panel says so and offers a wiki
   search link. If the wiki is unreachable, it shows an unavailable note and the
   price card still works normally.
@@ -57,16 +54,12 @@ linked.
 Examples from the current pages:
 
 - **Runic Astrolabe:** adds an Empowered Shaped Region with an Expedition
-  Encounter; drops from Atlas bosses after socketing an Originator Voidstone.
+  Encounter.
 - **Sanguar Resin / Sanguar Thread:** Upgrading Forgemarks for weapons/quivers
-  or armour/belts; obtained from Conquerors of Wraeclast encounters; drop level
-  9; mechanics notes they only appear in Acts 1–2 and cannot be used above item
-  level 35.
+  or armour/belts.
 - **Soul Core of Tacati:** Martial Weapon: 25% increased Magnitude of Poison;
-  Armour: +13% to Chaos Resistance; place into an Augment Socket; can appear as
-  a reward in Trial of Chaos; drop level 35.
-- **Omen of Fortune:** consumed by an Orb of Chance to force a unique result;
-  can appear as a Ritual reward; drop level 80.
+  Armour: +13% to Chaos Resistance; place into an Augment Socket.
+- **Omen of Fortune:** consumed by an Orb of Chance to force a unique result.
 
 ## Cost and latency
 
@@ -107,8 +100,9 @@ Examples from the current pages:
   startup smoke (Runic/Timeless Astrolabe, Sanguar Resin/Thread, Soul Core of
   Tacati/Puhuarte).
 - `src/main/main.js` — `priceInfoOk` smoke block: opens the main Runic details,
-  a Sanguar Thread family row and the main Soul Core details; asserts effect,
-  drop text, wiki source and hover title; captures
+  a Sanguar Thread family row and the main Soul Core details; asserts only
+  what/effect text (and no drop/help/mechanics text), the wiki source and hover
+  title; captures
   `price-bulk-runic-info`, `price-bulk-sanguar-resin-info`,
   `price-bulk-soul-core-info`.
 
@@ -116,9 +110,8 @@ Screenshot: [Sanguar Thread details expanded](../Documentation/media/price-bulk-
 
 ## Limits
 
-- Drop information is community-maintained and often content-level ("can drop
-  anywhere", "Reward in Trial of Chaos", "Conquerors of Wraeclast encounters"),
-  not drop rates or guaranteed locations.
+- Help, drop and mechanics fields are intentionally not displayed; only what
+  the item is and its effect are shown.
 - Some wiki pages are missing, ambiguous, or named differently; those rows show
   a search link instead of details.
 - PoE2 wiki pages are newer and can change between patches; details are cached

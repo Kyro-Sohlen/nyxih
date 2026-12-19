@@ -142,8 +142,11 @@ test('bulk item details are fetched on demand, shown in dropdowns, and carry wik
   assert.match(windowJs, /itemInfoCache/);
   assert.match(windowJs, /data-wiki-url/);
   assert.ok(windowJs.includes('poewiki\\.net|poe2wiki\\.net'));
-  assert.match(windowJs, /Where to find it/);
-  assert.match(windowJs, /community-maintained, drop info may be incomplete/);
+  assert.match(windowJs, /add\('What it is'/);
+  assert.match(windowJs, /add\('Effect'/);
+  assert.doesNotMatch(windowJs, /How to use|Where to find it|add\('Mechanics'/);
+  assert.doesNotMatch(windowJs, /community-maintained, drop info may be incomplete/);
+  assert.match(price, /what it is · effect/);
   assert.match(css, /\.sibling-toggle/);
   assert.match(css, /\.sibling-detail/);
   assert.match(css, /\.info-wiki-link/);

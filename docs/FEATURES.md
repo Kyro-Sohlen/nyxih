@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.17 (2026-12-19)
+**Status:** current as of 1.0.18 (2026-12-19)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.18 highlights (2026-12-19)
+
+- **Item details trimmed:** family and main-item wiki panels show only
+  **What it is** and **Effect**. How to use, Where to find it, Mechanics,
+  drop-level text and the long disclaimer are hidden; a compact wiki source
+  link remains for CC BY-NC-SA attribution.
 
 ## 1.0.17 highlights (2026-12-19)
 

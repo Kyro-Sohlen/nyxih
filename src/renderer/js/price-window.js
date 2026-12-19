@@ -362,15 +362,18 @@ function infoTooltip(info) {
   if (!info.found) {
     return info.error ? 'Item details unavailable right now' : 'No wiki entry found for this item';
   }
-  const what = info.description || info.effect || info.summary || '';
-  const where = info.drop ? ` — ${info.drop}` : '';
-  return `${what}${where}`.replace(/\s+/g, ' ').trim().slice(0, 420);
+  return [info.summary || '', info.description || info.effect || '']
+    .filter(Boolean)
+    .join(' — ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 420);
 }
 
 function infoSourceHtml(info) {
   const label = info.wikiLabel || 'PoE Wiki';
   const prefix = info.search ? 'Search on' : 'Details from';
-  return `<div class="info-source">${prefix} <button type="button" class="info-wiki-link" data-wiki-url="${esc(info.url || '')}" title="${esc(label)} (CC BY-NC-SA 3.0)">${esc(label)}</button> · community-maintained, drop info may be incomplete</div>`;
+  return `<div class="info-source">${prefix} <button type="button" class="info-wiki-link" data-wiki-url="${esc(info.url || '')}" title="${esc(label)} (CC BY-NC-SA 3.0)">${esc(label)}</button></div>`;
 }
 
 function renderInfoPanel(panel, host, info) {
@@ -396,24 +399,6 @@ function renderInfoPanel(panel, host, info) {
   };
   add('What it is', info.summary || '');
   add('Effect', info.description || info.effect || '');
-  add('How to use', info.help || '');
-  const meta = [
-    Number.isFinite(info.dropLevel) ? `Drop level ${info.dropLevel}` : '',
-    info.dropRestricted ? 'Drop restricted' : '',
-    info.acquisitionTags ? `Tags: ${info.acquisitionTags}` : ''
-  ]
-    .filter(Boolean)
-    .join(' · ');
-  if (info.drop || meta) {
-    add('Where to find it', [info.drop || '', meta].filter(Boolean).join('\n'));
-  }
-  if (
-    info.mechanics &&
-    info.mechanics !== info.description &&
-    info.mechanics !== info.effect
-  ) {
-    add('Mechanics', info.mechanics);
-  }
   blocks.push(infoSourceHtml(info));
   panel.innerHTML = blocks.join('');
 }
