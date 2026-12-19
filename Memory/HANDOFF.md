@@ -5,7 +5,7 @@
 **Working tree / main:** latest published release is **1.0.11** (`9e44834b`, tag `v1.0.11`, record `21997e1b`). `main` now carries **1.0.12** prep commit `4a7b7e27` (pushed; test build; not tagged or released) awaiting final smoke/confirmation. 1.0.10 is superseded.
 **Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.12 prep `4a7b7e27`; latest published tag `v1.0.11`
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.11
-**Installed app:** 1.0.12.0 local test build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-138; running for the user)
+**Installed app:** 1.0.12.0 release candidate at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-139; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
@@ -50,17 +50,21 @@
 - **Tray menu:** removed the redundant `Open Nyxih` item; left-click and
   double-click on the tray icon still open Companion, and Services, Discord,
   Ko-fi and Exit remain in the menu.
-- **Verification:** 567/567 tests; overlay input audit 126; validate:data 2/31;
-  notes checker ok. `dist-138/Nyxih-1.0.12-setup.exe` (145,533,143 bytes;
-  SHA-256 `D3E3BAA89A205C5E99877900B2218C0E9636596CE45DC12945A62E741DBEE6C3`)
+- **Verification:** 568/568 tests; overlay input audit 126; validate:data 2/31;
+  notes checker ok. Source smoke passed (`SMOKE_OK`, 84 captures, 0 renderer
+  errors, Price 227/57 ms) with a normalized test profile (`showLens: true`,
+  empty `themeRoles`, Companion 420×780); installed smoke passed on dist-139
+  (`exit 0`, `SMOKE_OK`, 0 renderer errors, Price 278/69 ms, stderr has four
+  benign registry-key probes). User state is restored; top-level Regex 2 files
+  are byte-identical.
+  `dist-139/Nyxih-1.0.12-setup.exe` (145,533,274 bytes;
+  SHA-256 `B110CB726A0280050ACA184FDE63E418BDD1B03A2AD8E05784FDA15E8AB63300`)
   installed as 1.0.12.0. Computed-style probe confirms Segoe UI for the app,
   17px `--title` Price Check heading, 17px item title, 12px `LISTINGS` and
   red-C marker, 14px Fontin amount + 13px Fontin SmallCaps currency with full
   names, a shared baseline and a 56px/84px ilvl/age tail. A prior live Services-menu capture
   confirmed Fontin rendering in the shipped CSS.
-  Final source/installed smoke was not run after the user was disrupted by the
-  earlier visible smoke; run it before publishing.
-- **Next:** final smoke; then tag/release 1.0.12 per the release checklist.
+- **Next:** tag/release 1.0.12 per the release checklist.
   1.0.11 remains latest published.
 
 ## 1.0.11 — released 2026-12-19

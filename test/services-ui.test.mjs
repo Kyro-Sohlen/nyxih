@@ -3150,6 +3150,11 @@ test('Companion rail carries Discord and official Ko-fi cup buttons with a divid
   const topbarRule = baseCss.match(/\.topbar \{[\s\S]*?\n\}/)[0];
   const paddingRight = Number((topbarRule.match(/padding:\s*\d+px\s+(\d+)px\s+\d+px\s+\d+px/) || [])[1]);
   assert.equal(paddingRight, 52, 'close-only topbar clears only the 34px close button + inset');
+  assert.match(
+    baseCss,
+    /@media \(max-width: 380px\) \{[\s\S]*?\.topbar \.ggg-account-btn \{\s*max-width: 110px;\s*\}/,
+    'the compact topbar truncates the account label instead of overlapping the title'
+  );
   for (const snippet of [
     '.rail-foot {',
     'margin-top: auto;',

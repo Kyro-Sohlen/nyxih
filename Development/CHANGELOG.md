@@ -97,26 +97,31 @@
 - **Tray cleanup:** removed the **Open Nyxih** context-menu item. Left-click and
   double-click on the tray icon still call `showCompanion`; Services, community
   links and Exit remain in the menu.
+- **Release smoke follow-ups:** `tasks.html` and `timer.html` now allow the
+  embedded Fontin faces in their CSP. The Companion's 360px topbar truncates the
+  GGG account label to avoid overlapping the title. A new test checks that every
+  renderer HTML file which loads `tokens.css` permits the embedded fonts.
 
 ### Verification
 
-- Tests **567/567** pass; overlay input audit **126 checks**; validate:data 2
-  valid / 31 warnings; release-notes checker ok. Final
-  `dist-138/Nyxih-1.0.12-setup.exe` (145,533,143 bytes; SHA-256
-  `D3E3BAA89A205C5E99877900B2218C0E9636596CE45DC12945A62E741DBEE6C3`)
-  installed as **1.0.12.0**. A hidden computed-style probe confirms Segoe UI
-  for the app, 17px `--title` Price Check heading, 17px item title, 12px
-  `LISTINGS`/red-C marker, and 14px Fontin amount + 13px Fontin SmallCaps
-  currency aligned on a shared baseline
-  with full names. A prior live visible
-  Services-menu capture confirmed Fontin loading. A fresh normal launch measured 9 Nyxih processes (about
-  956 MB working set / 469 MB private at capture) before idle cleanup; the
-  user's 18-process group included smoke Electron windows, short-lived
-  PowerShell probes and hidden warm panels.
-- A full final source/installed smoke was not rerun after the user was
-  disturbed by the visible smoke harness. The reusable tests and the live
-  Services capture are the current evidence; run the final smoke before
-  publishing 1.0.12.
+- Tests **568/568** pass; overlay input audit **126 checks**; validate:data 2
+  valid / 31 warnings; release-notes checker ok.
+- Source smoke: exit 0, **`SMOKE_OK`**, **84 captures**, **0 renderer errors**,
+  Price 227/57 ms, all flags true. The source smoke was run with a normalized
+  test profile (`showLens: true`, empty `themeRoles`, Companion 420×780) because
+  the user's real profile has the lens hidden and a custom highlight role; the
+  backup was restored afterwards.
+- Installed smoke (`dist-139`, 1.0.12.0): exit 0, **`SMOKE_OK`**, 0 renderer
+  errors, Price 278/69 ms. stderr contains four benign registry-key lookup
+  messages (300 bytes); the source smoke shows the same four. Top-level
+  `Documents\Nyxih\Regex` (2 files) restored byte-identical.
+- Local release candidate:
+  `dist-139/Nyxih-1.0.12-setup.exe` (145,533,274 bytes; SHA-256
+  `B110CB726A0280050ACA184FDE63E418BDD1B03A2AD8E05784FDA15E8AB63300`).
+  A hidden computed-style probe confirms Segoe UI for the app, 17px `--title`
+  Price Check heading, 17px item title, 12px `LISTINGS`/red-C marker, and
+  14px Fontin amount + 13px Fontin SmallCaps currency aligned on a shared
+  baseline with full names. Release-CI asset verification is pending.
 
 ## 1.0.11 - 2026-12-19 — Fix PoE 2 login recognition and character fetching
 

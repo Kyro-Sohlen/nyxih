@@ -88,3 +88,12 @@ test('small UI labels are at least 13px except compact listing metadata', () => 
     assert.doesNotMatch(html, minimum, `${file} keeps inline labels at 13px or above`);
   }
 });
+
+test('every window that loads the global tokens allows the embedded Fontin data fonts', () => {
+  const dir = new URL('../src/renderer/', import.meta.url);
+  for (const file of fs.readdirSync(dir).filter((name) => name.endsWith('.html'))) {
+    const html = fs.readFileSync(new URL(file, dir), 'utf8');
+    if (!html.includes('styles/tokens.css')) continue;
+    assert.match(html, /font-src 'self' data:/, `${file} must allow the embedded fonts`);
+  }
+});
