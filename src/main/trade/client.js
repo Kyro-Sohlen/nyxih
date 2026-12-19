@@ -14,7 +14,12 @@
 const { request, cooldownFor, HttpError } = require('./http');
 const fs = require('node:fs');
 const path = require('node:path');
-const { parseItem, isMercenaryWarrant, shouldPriceAsCurrency } = require('./item-parser');
+const {
+  parseItem,
+  isMercenaryWarrant,
+  shouldPriceAsCurrency,
+  hasReliableAdvancedMods
+} = require('./item-parser');
 const { uniqueDust } = require('./dust');
 const { isClusterJewel, buildClusterPlan } = require('./cluster');
 const poeDb = require('../data/poe-db');
@@ -25,7 +30,13 @@ const { categoryFor, isEquipment, isEndgameClass, normalizeClass } = require('./
 const { pseudoFor, withValue } = require('./pseudo');
 const { loadItems, baseFromName, loadCurrencyIcons, loadStaticData, currencyIdFor, currencyMetaFor } = require('./items-data');
 const { ninjaPrice, ninjaChaosRates, readCachedNinjaChaosRates } = require('./ninja');
-const { getCachedUniqueLayout, getUniqueLayout, applyLayout } = require('./unique-layouts');
+const {
+  getCachedUniqueLayout,
+  getUniqueLayout,
+  applyLayout,
+  layoutFromMatrix,
+  templateOf
+} = require('./unique-layouts');
 const { getEngine: getMatrixEngine, normalizeStat } = require('../data/matrix/engine');
 const { gameConfig, normalizeGame } = require('./game');
 
@@ -4080,13 +4091,42 @@ async function priceCheck({
       item.mods.some((mod) => /Level of all .*Gems/i.test(mod.text));
     if (!variantSensitive) {
       let layout = getCachedUniqueLayout(item, { league, cacheDir, game });
-      // PoE2 has no bundled unique layout data; GGG's own identified listings are
-      // the authority. Fetch once, then use the cache. Unsupported lines remain
-      // visible but are not turned into filters.
+      const reliableAdvanced = hasReliableAdvancedMods(item);
+      // The bundled unique database already knows each mod's implicit/explicit
+      // domain and bounds. Use it immediately for copies without advanced
+      // headers instead of waiting for a live GGG search+fetch. The normal stat
+      // resolver fills the trade stat id afterwards.
+      if (!layout && game === 'poe2' && !reliableAdvanced && item.mods.length && matrixRecognition?.unique) {
+        const localUnique = matrixRecognition.unique;
+        const sameName =
+          String(localUnique.name || '').toLowerCase() === String(item.name || '').toLowerCase();
+        const sameBase =
+          !localUnique.base ||
+          !item.baseType ||
+          String(localUnique.base).toLowerCase() === String(item.baseType).toLowerCase();
+        if (sameName && sameBase) {
+          const localLayout = layoutFromMatrix(localUnique);
+          if (
+            localLayout &&
+            item.mods.some((mod) =>
+              localLayout.mods.some((entry) => entry.template === templateOf(mod.text))
+            )
+          ) {
+            layout = localLayout;
+          }
+        }
+      }
+      // The bundled database may lag behind the live league. GGG's own identified
+      // listings remain the fallback for copies that lack both a local match and
+      // reliable advanced headers. A clipboard with advanced headers already
+      // labels every mod (implicit/explicit/support) and supplies its roll
+      // bounds, so the first check of an advanced unique must not wait for an
+      // extra search+fetch.
       if (
         !layout &&
         game === 'poe2' &&
         item.mods.length &&
+        !reliableAdvanced &&
         !previewOnly &&
         !RUNTIME_ONLY_POE2_UNIQUE_LAYOUTS.has(String(item.name || '').toLowerCase())
       ) {

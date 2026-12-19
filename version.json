@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.19",
+  "latestAppVersion": "1.0.20",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-19",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.19 — Trade Search now carries the active sort (including Physical DPS) into new searches and queues sort clicks that land while a search is still loading, instead of dropping the server sort. Level and price filters are preserved, so max level 42 + max 1 chaos searches sort consistently.",
+  "notes": "Nyxih 1.0.20 — First-time Price Check for a unique no longer waits for a live layout lookup. Nyxih now uses the copied advanced tooltip headers and its built-in unique data immediately; the live GGG layout remains only as a fallback when neither is available. All 1.0.19 and earlier changes remain.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.19-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.19-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.20-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.20-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

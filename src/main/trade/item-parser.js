@@ -77,6 +77,21 @@ function parseSockets(line) {
   return body.split(/\s+/).filter(Boolean);
 }
 
+/**
+ * True when the clipboard carries the game's advanced headers for every mod.
+ * In that case the header itself is authoritative for implicit/explicit/support
+ * and the unique's trade layout does not need a live GGG lookup.
+ */
+function hasReliableAdvancedMods(item) {
+  return Boolean(
+    item &&
+      item.advanced === true &&
+      Array.isArray(item.mods) &&
+      item.mods.length > 0 &&
+      item.mods.every((mod) => mod && mod.type && mod.type !== 'unknown')
+  );
+}
+
 /** Socket groups are space-separated; links use '-' inside a group. */
 function parseSocketGroups(line) {
   return parseSockets(line).map((group) => group.split('-').filter(Boolean));
@@ -784,6 +799,7 @@ function parseItem(raw, { game = 'poe1' } = {}) {
     return { ok: false, reason: 'no-mods', item };
   }
 
+  item.advanced = advanced;
   item.rawText = raw;
   return { ok: true, item };
 }
@@ -819,5 +835,6 @@ module.exports = {
   isMetadata,
   splitRange,
   isMercenaryWarrant,
-  shouldPriceAsCurrency
+  shouldPriceAsCurrency,
+  hasReliableAdvancedMods
 };

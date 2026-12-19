@@ -134,6 +134,50 @@ function layoutFromListing(raw, item) {
   };
 }
 
+/**
+ * Build an immediate local layout from the bundled unique database. The
+ * database already records each unique modifier's implicit/explicit domain and
+ * roll bounds; it lacks an exact GGG listing stat id, which the normal stat
+ * resolver fills in. This lets plain/OCR copies avoid a live GGG search+fetch
+ * before their first price check; mods missing from the local snapshot are
+ * preserved by applyLayout instead of being dropped.
+ */
+function layoutFromMatrix(unique) {
+  if (!unique || !Array.isArray(unique.rows) || !unique.rows.length) return null;
+  const mods = unique.rows.map((row) => {
+    let parts = [];
+    try {
+      const parsed = JSON.parse(row.parts_json || '[]');
+      if (Array.isArray(parsed)) parts = parsed;
+    } catch {
+      /* leave parts empty and fall back to the parsed range */
+    }
+    const min = row.min_value === null || row.min_value === undefined ? NaN : Number(row.min_value);
+    const max = row.max_value === null || row.max_value === undefined ? NaN : Number(row.max_value);
+    return {
+      statId: null,
+      domain: row.implicit ? 'implicit' : 'explicit',
+      support: false,
+      description: String(row.text || ''),
+      template: row.normalized || templateOf(row.text),
+      values: [],
+      parts,
+      bounds:
+        Number.isFinite(min) && Number.isFinite(max) ? { min, max } : null
+    };
+  });
+  if (!mods.length) return null;
+  return {
+    schema: 2,
+    name: unique.name || '',
+    base: unique.base || '',
+    variant: null,
+    at: Date.now(),
+    source: 'local-matrix',
+    mods
+  };
+}
+
 function pickIdentified(result, item) {
   const entries = (result.result || []).map((entry) => entry.item || {});
   const wantedName = String(item.tradeName || item.name || '').toLowerCase();
@@ -253,4 +297,12 @@ async function getUniqueLayout(item, options = {}) {
   }
 }
 
-module.exports = { getUniqueLayout, getCachedUniqueLayout, applyLayout, templateOf, fetchLayout, cacheFile };
+module.exports = {
+  getUniqueLayout,
+  getCachedUniqueLayout,
+  applyLayout,
+  layoutFromMatrix,
+  templateOf,
+  fetchLayout,
+  cacheFile
+};

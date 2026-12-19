@@ -68,6 +68,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.20
+
+- **First-time Price Check for uniques:** the bundled unique modifier database
+  and copied advanced tooltip headers are used immediately; the live GGG
+  unique-layout lookup is now only a fallback.
+- Everything in 1.0.19 remains.
+
 ## Status: 1.0.19
 
 - **Trade Search sorting:** new searches keep the active sort, including

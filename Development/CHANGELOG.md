@@ -1,5 +1,53 @@
 # Changelog
 
+## 1.0.20 - 2026-12-19 — Use the database for first-time uniques
+
+### Requested
+
+- A first Price Check of Surefooted Sigil sat on "Reading stats and fetching
+  prices..." for several seconds. The user pointed out that the league has been
+  live for a week and Nyxih already has unique information in its database.
+
+### Audit findings
+
+- `price-debug.log` showed the 19:29:09 Surefooted Sigil check went from
+  `parsed` at 19:29:09.719 to `stats` at 19:29:13.927 — a 4.2s unique-layout
+  search+fetch — while the second check of the same item reached stats in 50ms.
+- The item came through the Alt+Q clipboard path with 594 characters. Its
+  clipboard data includes advanced headers and roll ranges; the parser previously
+  discarded that header information for uniques and always looked up a GGG
+  layout first.
+- The SQLite unique matrix already contains unique modifier domains, ranges and
+  templates for 504 uniques; it was not being used as a layout source.
+
+### Changed
+
+- `parseItem` now records `advanced`, and `hasReliableAdvancedMods` recognizes
+  copies whose every mod has a known advanced header. Those uniques use the
+  copied headers directly; no live layout lookup is made.
+- Added `layoutFromMatrix` to build a local layout from the bundled unique
+  modifier rows. Plain/OCR copies use it immediately when at least one parsed
+  mod matches; the live GGG layout remains only when neither method applies.
+- Added regression tests for advanced Surefooted Sigil parsing, the bundled
+  layout, and the fetch gate.
+
+### Verification
+
+- Tests **575/575** pass; overlay input audit **126 checks**; validate:data 2
+  valid / 31 warnings; release-notes checker ok.
+- Instrumented audit with an empty temporary unique-layout cache and network
+  disabled after the stats stage: both an advanced and a plain Surefooted Sigil
+  copy made **0** `getUniqueLayout` calls. The advanced copy parsed all six mods
+  directly; the local layout classified the plain copy and preserved the
+  unreadable/extra mod.
+- Source smoke: **`SMOKE_OK`**, 84 captures, 0 renderer errors, Price 254/80 ms
+  (normalized test profile; state restored). Installed smoke on `dist-147`
+  (1.0.20.0): exit 0, **`SMOKE_OK`**, 0 renderer errors, Price 297/76 ms;
+  stderr has the four benign registry-key probes. Top-level Regex 2 files
+  restored byte-identical.
+- Local release candidate: `dist-147/Nyxih-1.0.20-setup.exe` (145,536,871
+  bytes; SHA-256 `16C21DABD27FA54A3225795F2349186E5A0243ADE04412A16F9181B102548B33`).
+
 ## 1.0.19 - 2026-12-19 — Make Trade Search sorting reliable
 
 ### Requested

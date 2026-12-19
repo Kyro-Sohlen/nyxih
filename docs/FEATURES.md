@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.19 (2026-12-19)
+**Status:** current as of 1.0.20 (2026-12-19)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.20 highlights (2026-12-19)
+
+- **Instant first-time unique checks:** Price Check no longer waits for a live
+  GGG search+fetch when a unique is seen for the first time. It uses the copied
+  advanced tooltip headers and the bundled unique mod database; the live lookup
+  remains a fallback when neither covers the item.
 
 ## 1.0.19 highlights (2026-12-19)
 
