@@ -58,6 +58,10 @@ test('currency numbers use the in-game currency colour everywhere; compact Price
   assert.match(views, /\.popup-shell \.listing-age \{\s*flex-basis:\s*84px;/);
   assert.match(views, /\.popup-shell \.listings-card \.card-head \.eyebrow \{\s*font-size:\s*12px;/);
   assert.match(views, /\.popup-shell \.listing-state \{\s*font-size:\s*12px;/);
+  assert.match(
+    views,
+    /\/\* Final readability pass for price stats \*\/\s*\.stat-tier-badge \{\s*font-size:\s*13px;\s*line-height:\s*1\.35;\s*font-weight:\s*400;/
+  );
   assert.match(ggg, /\.ggg-buyout \{[\s\S]*?color: var\(--poe-rarity-currency\)/);
   assert.match(ggg, /\.ggg-fee \{ margin-top: 2px; color: var\(--poe-rarity-currency\)/);
   assert.match(search, /\.result-price \{[\s\S]*?color: var\(--currency-text/);

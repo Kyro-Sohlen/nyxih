@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.12 (2026-12-19)
+**Status:** current as of 1.0.13 (2026-12-19)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.13 highlights (2026-12-19)
+
+- **Tier markers:** prefix/suffix tier labels in the Price Check filter list
+  (`P13`, `S9`, etc.) use normal weight; the tier numbers are unchanged.
 
 ## 1.0.12 highlights (2026-12-19)
 

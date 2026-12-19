@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.0.13 - 2026-12-19 — Normal-weight prefix/suffix tier markers
+
+### Requested
+
+- The P/S signs in the Price Check mod list looked thick/bold; make them normal
+  letter weight. The user confirmed P13 is the correct tier for their item; no
+  tier numbering change was needed.
+
+### Changed
+
+- **Tier markers:** the final `.stat-tier-badge` readability rule now uses
+  `font-weight: 400` instead of `700`, so `P13`, `S9`, etc. render at normal
+  weight. Tier values and the tier-color mapping are unchanged.
+
+### Verification
+
+- Tests **568/568** pass; overlay input audit **126 checks**; validate:data 2
+  valid / 31 warnings; release-notes checker ok.
+- Source smoke: **`SMOKE_OK`**, 84 captures, 0 renderer errors, Price 231/52 ms,
+  with the normalized test profile (lens on, no custom theme role, Companion
+  420×780); user state restored after.
+- Installed smoke (`dist-140`, 1.0.13.0): exit 0, **`SMOKE_OK`**, 0 renderer
+  errors, Price 271/63 ms; stderr has the same four benign registry-key probes.
+  Top-level `Documents\Nyxih\Regex` (2 files) restored byte-identical.
+- Local release candidate: `dist-140/Nyxih-1.0.13-setup.exe` (145,533,395
+  bytes; SHA-256 `D24276C63E2FE94847B789D4E7A9341A8A6BA0594DC6D94CA1927571416CEA49`).
+
 ## 1.0.12 - 2026-12-19 — Trade Search controls, Fontin SmallCaps, 13px labels, sign-in banner and idle cleanup
 
 ### Requested

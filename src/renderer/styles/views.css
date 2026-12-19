@@ -3557,7 +3557,7 @@
 .stat-tier-badge {
   font-size: 13px;
   line-height: 1.35;
-  font-weight: 700;
+  font-weight: 400;
 }
 .price-amount { font-size: 16px; }
 .price .coin { width: 22px; height: 22px; }

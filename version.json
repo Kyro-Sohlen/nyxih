@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.12",
+  "latestAppVersion": "1.0.13",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-19",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.12 — trade-search, typography and memory polish. Currency names use Fontin SmallCaps; the rest of the UI keeps the existing app font and GGG cards keep their Fontin styling. Compact Price Check listing prices use a 14px number and 13px currency label (the window's stats size) with full currency names; the smallest body labels are at least 13px (compact listing metadata stays 12px), the Price Check heading is 17px in the normal title colour, item titles are 17px, and corrupted listings show a small red C before a tightened ilvl/time tail. The sign-in window shows an orange wait banner; Trade Search buttons sit above the Listings count, Enter runs a search, mod sorting is local (no Unknown short key error), and Filter by Item Stats fills all item modifiers into a new AND group. The tray menu drops the redundant Open Nyxih item while clicking the tray icon still opens Companion. Hidden panels release renderer processes after idle and stale hidden login windows are reaped; live-login and live-search windows stay protected. All 1.0.11 login/character fixes remain.",
+  "notes": "Nyxih 1.0.13 — affix prefix/suffix tier markers (P/S) in the Price Check list now use a normal weight instead of bold; the tier numbers (including P13) are unchanged. All 1.0.12 Trade Search, Fontin SmallCaps, tray and memory changes remain.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.12-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.12-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.13-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.13-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",
