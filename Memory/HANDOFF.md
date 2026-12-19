@@ -1,16 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-19 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.15** — published 2026-12-19 12:19 UTC (13:19 CET); 1.0.16 release prep is staged locally.
-**Working tree / main:** 1.0.15 released (`41160f2a`, tag `v1.0.15`, record `61cd9ffc`). `main` now carries 1.0.15 record plus uncommitted 1.0.16 prep (mixed-currency listing order).
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.15 record `61cd9ffc`; latest published tag `v1.0.15`
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.15
-**Installed app:** 1.0.16.0 release candidate at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-143; running for the user)
+**Current published release:** **Nyxih 1.0.16** — published 2026-12-19 14:47 UTC (15:47 CET)
+**Working tree / main:** 1.0.16 released (`e0af4c63`, tag `v1.0.16`); the release-record commit follows. 1.0.15 is superseded.
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.16 release `e0af4c63`; latest published tag `v1.0.16`
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.16
+**Installed app:** 1.0.16.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-143; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
 
-## 1.0.16 — release prep, awaiting tag (not released)
+## 1.0.16 — released 2026-12-19
 
 - **Requested:** a `1 Divine Orb` listing appeared before `3–5 Chaos Orb` listings
   even though 1 Divine ≈ 19–20 Chaos. The chaos-value order had cached
@@ -29,7 +29,7 @@
   the intermittent search-hint check.
 - **Local build:** `dist-143/Nyxih-1.0.16-setup.exe` (145,534,790 bytes;
   SHA-256 `4BBFA8C58C10A1EBCDDC92A276B1253D2C16FA1439CFA50F616F54C734C394F7`).
-- **Next:** tag/publish 1.0.16.
+- **Next:** none. 1.0.16 is latest published.
 
 ## 1.0.15 — released 2026-12-19
 
