@@ -22,6 +22,12 @@
 
 ---
 
+## 2026-12-19 — 1.0.22 release prep: bundle the last 21 PoE2 unique layouts
+- **Task / why:** user said "yes we want all locally" for the 21 PoE2 unique names without local layouts.
+- **Data:** 17 names fetched from identified GGG trade listings (shared limiter; hit 30/300 search and 50/300 fetch windows; repeated waits). Four had no identified listings: Demigod's Virtue (race reward), Forgotten By Time, The Dancing Dervish, The Remembered Tales (drop-disabled) — filled from public game mods/trade stat texts/poe2wiki. Added seed JSON (17), manual JSON (4), refresh script and npm command. Live GGG unique-layout fallback now gated off for any name in the bundled unique list. Coverage test asserts every non-variable PoE2 name without SQLite mods has a bundled layout.
+- **Verified:** 580/580 tests; audit 126; validate 2/31; notes checker. Source smoke `SMOKE_OK` 251/78. Installed dist-149 first smoke hit lens focus-poll flake; clean rerun `SMOKE_OK` 254/67, 0 errors, stderr 300. State restored; Regex 2 byte-identical.
+- **Release:** tag `v1.0.22`, commit `c5405a5b`, CI `50539871596` success, published 2026-12-19 21:12 UTC. CI assets: setup 145,555,582 / SHA-512 `qRbKCJqpzoAdQofRgsTxboIswSVSGraZg3wZZ7xJ/oQY/vZzFa01hOFeh39lN4YapWk3Wg9rcXsaRMnrKocygQ==` matches latest.yml; portable 129,903,652 (MZ); blockmap 152,219; latest.yml 342. Notes/URLs 200. 1.0.22 latest published.
+
 ## 2026-12-19 — 1.0.21 release prep: unique database audit both games
 - **Task / why:** audit how rare/uncommonly checked items (uniques, special mods/stats/names) are covered in PoE1 and PoE2 with GGG rate limits in mind.
 - **Audit:** PoE1 1,326 rows (1,319 names), 2,743 variants, 18,761 mods, 8,539 signatures; all have mods except Tabula Rasa; no live unique-layout search. PoE2 830 rows (528 names), 582 variants, 4,218 mods, 2,803 signatures; 499 names with local mods, 29 without; 295 no-own-mod rows share a modded name; 7 runtime-only; 6 untraded game names missing. PoE2 game data snapshot 1.0.0c / PoB v0.26.0.

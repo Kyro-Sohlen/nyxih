@@ -1,14 +1,41 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-19 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.21** — published 2026-12-19 20:14 UTC (21:14 CET)
-**Working tree / main:** 1.0.21 released (`8834a53b`, tag `v1.0.21`); the release-record commit follows. 1.0.20 is superseded.
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.21 release `8834a53b`; latest published tag `v1.0.21`
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.21
-**Installed app:** 1.0.21.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-148; running for the user)
+**Current published release:** **Nyxih 1.0.22** — published 2026-12-19 21:12 UTC (22:12 CET)
+**Working tree / main:** 1.0.22 released (`c5405a5b`, tag `v1.0.22`); the release-record commit follows. 1.0.21 is superseded.
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.22 release `c5405a5b`; latest published tag `v1.0.22`
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.22
+**Installed app:** 1.0.22.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-149; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## 1.0.22 — released 2026-12-19
+
+- **Request:** "yes we want all locally" after the 1.0.21 unique-coverage audit.
+- **Fetched:** 17 of the 21 missing PoE 2 names got identified GGG listing layouts
+  (using the shared limiter; repeated search/fetch windows caused multi-minute
+  waits). The four no-listing names — Demigod's Virtue (race reward), Forgotten
+  By Time, The Dancing Dervish and The Remembered Tales (drop-disabled) — were
+  filled from public game data / trade stats / poe2wiki.
+- **Added:** `data/poe2/unique-layouts-seed.json` (17 layouts) and
+  `data/poe2/unique-layouts-manual.json` (4 manual overrides); loader checks
+  cache → seed → manual → local DB → fallback. Live GGG layout fallback is now
+  gated off for any name in the bundled unique list. `npm run
+  data:poe2:unique-seed` refreshes the seed; the manual file is preserved.
+- **Result:** all 21 non-runtime names without SQLite mods have bundled local
+  layouts. Seven runtime-only variable uniques remain item-driven and never use
+  the live fallback; Tabula Rasa has no mods. No current unique name reaches the
+  live unique-layout path.
+- **Verification:** 580/580 tests; audit 126; validate:data 2/31; notes checker.
+  Source smoke `SMOKE_OK` 251/78. Installed dist-149 first smoke hit the existing
+  lens focus-poll flake; clean rerun `SMOKE_OK` 254/67, 0 errors, stderr 300.
+  Regex 2 files byte-identical.
+- **Release:** tag `v1.0.22`, commit `c5405a5b`, CI `50539871596` success,
+  published 2026-12-19 21:12 UTC. CI assets: setup 145,555,582 bytes / SHA-512
+  `qRbKCJqpzoAdQofRgsTxboIswSVSGraZg3wZZ7xJ/oQY/vZzFa01hOFeh39lN4YapWk3Wg9rcXsaRMnrKocygQ==`;
+  portable 129,903,652 (`MZ`); blockmap 152,219; latest.yml 342. 1.0.22 is
+  latest published.
 
 ## 1.0.21 — released 2026-12-19
 

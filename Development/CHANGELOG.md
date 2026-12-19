@@ -50,6 +50,19 @@
 - Local release candidate: `dist-149/Nyxih-1.0.22-setup.exe` (145,542,931
   bytes; SHA-256 `5DD17859A993363B69BFB2F18EAF24C0C57973C91A3B64E9CE3CE006CB08085C`).
 
+### Release record — 2026-12-19
+
+- Tag **`v1.0.22`**, release commit **`c5405a5b`**, GitHub release published
+  2026-12-19 21:12 UTC:
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.22
+- CI run **`50539871596`** completed successfully.
+- CI assets verified: setup **145,555,582 bytes**, SHA-512
+  `qRbKCJqpzoAdQofRgsTxboIswSVSGraZg3wZZ7xJ/oQY/vZzFa01hOFeh39lN4YapWk3Wg9rcXsaRMnrKocygQ==`
+  matching `latest.yml`; portable **129,903,652 bytes** (`MZ`); blockmap
+  **152,219 bytes**; `latest.yml` **342 bytes**.
+- Player-facing release notes published; setup, portable and README URLs
+  returned HTTP 200.
+
 ## 1.0.21 - 2026-12-19 — Audit unique data in both games
 
 ### Requested
