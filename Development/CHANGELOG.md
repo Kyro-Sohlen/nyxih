@@ -1,5 +1,39 @@
 # Changelog
 
+## 1.0.15 - 2026-12-19 — Resolve fixed-value trade modifiers
+
+### Requested
+
+- A Ritual Tablet's suffix `Ritual Altars in Map allow rerolling Favours
+  3(1-3) additional times` appeared under **Read but not filterable**. The
+  trade stat itself exists, so it should be recognised.
+
+### Changed
+
+- **Worded fixed stats:** `stats.signVariants` now tries the trade-site wording
+  for numeric `additional time(s)` lines. The clipboard's
+  `3(1-3) additional times` resolves to `explicit.stat_120737942`
+  (“Ritual Altars in Map allow rerolling Favours an additional time”).
+- **Presence-only rows:** trade stats with no `#` placeholder (the printed `3`
+  is not a trade value) are marked presence and never send a numeric minimum,
+  so they filter the market correctly without a fake value. Added an
+  end-to-end Ritual Tablet test.
+
+### Verification
+
+- Tests **569/569** pass; overlay input audit **126 checks**; validate:data 2
+  valid / 31 warnings; release-notes checker ok.
+- Targeted end-to-end Ritual Tablet preview: no unmatched lines;
+  `explicit.stat_120737942` resolves as a presence filter and the query sends
+  no numeric value.
+- Source smoke: **`SMOKE_OK`**, 84 captures, 0 renderer errors, Price 259/74 ms
+  (normalized test profile; state restored). Installed smoke on `dist-142`
+  (1.0.15.0): exit 0, **`SMOKE_OK`**, 0 renderer errors, Price 347/61 ms;
+  stderr has four benign registry-key probes. Top-level Regex 2 files restored
+  byte-identical.
+- Local release candidate: `dist-142/Nyxih-1.0.15-setup.exe` (145,533,829
+  bytes; SHA-256 `9312B48A66C484E5157F86B35AE886BD6F2A83A66B9AF7602A150B9A2F7166F2`).
+
 ## 1.0.14 - 2026-12-19 — Align tier markers with stat text
 
 ### Requested

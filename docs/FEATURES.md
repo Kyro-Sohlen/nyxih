@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.14 (2026-12-19)
+**Status:** current as of 1.0.15 (2026-12-19)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.15 highlights (2026-12-19)
+
+- **Fixed-value mods:** clipboard roll counts with fixed trade wording now
+  resolve to the correct presence stat. The Ritual Tablet “of Prayers” suffix
+  (`3(1-3) additional times`) maps to the trade stat “an additional time”
+  instead of appearing under “Read but not filterable”.
 
 ## 1.0.14 highlights (2026-12-19)
 

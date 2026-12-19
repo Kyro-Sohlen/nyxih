@@ -271,6 +271,14 @@ function signVariants(text) {
   // same stat before fuzzy matching (jaccard otherwise falls below the cutoff).
   if (/\battack skills\b/.test(key)) variants.push(key.replace(/\battack skills\b/g, 'attacks'));
   if (/\battacks\b/.test(key)) variants.push(key.replace(/\battacks\b/g, 'attack skills'));
+  // Fixed-count stats can be worded differently on the trade site: the Ritual
+  // Tablet "of Prayers" suffix prints "3(1-3) additional times" while the trade
+  // stat is "an additional time" (no editable # value).
+  const worded = String(text || '').replace(
+    /\b\d+(?:\s*\([^)]*\))?\s+additional times?\b/i,
+    'an additional time'
+  );
+  if (worded !== String(text || '')) variants.push(normalizeText(worded));
   return [...new Set(variants)];
 }
 

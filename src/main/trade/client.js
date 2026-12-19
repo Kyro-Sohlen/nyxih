@@ -2068,6 +2068,10 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
     group.mods.push(mod);
     if (stat.id.startsWith('rune.')) group.rune = true;
     if (presence) group.presence = true;
+    // A trade stat with no roll placeholder is a presence check even when the
+    // clipboard prints a value (e.g. Ritual "of Prayers" prints 3 additional
+    // times, while the trade stat says "an additional time").
+    if (!/#/.test(String(stat.text || ''))) group.presence = true;
     if (stat.confidence === 'ocr-fuzzy') group.fuzzy = true;
   }
 
@@ -2220,6 +2224,7 @@ function exactLevelRoll(group) {
 }
 
 function groupMin(group, item, mins, margin, rangeMin) {
+  if (group.text && !/#/.test(String(group.text))) return null;
   const override = mins && mins[groupKey(group)];
   // +Level rolls default to the printed level and keep that value through
   // margins, tier floors, widening and unique fallbacks. Both inputs are
@@ -2282,6 +2287,7 @@ function groupMin(group, item, mins, margin, rangeMin) {
  */
 function groupMax(group, maxs = {}) {
   if (!group) return null;
+  if (group.text && !/#/.test(String(group.text))) return null;
   const key = groupKey(group);
   if (maxs && Number.isFinite(maxs[key])) return Math.round(maxs[key]);
   if (exactLevelRoll(group) !== null) return null;

@@ -68,6 +68,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.15
+
+- **Fixed-value mods:** trade stats whose clipboard text includes a roll count
+  but whose trade wording is fixed (for example Ritual Tablet's “allow
+  rerolling Favours 3 additional times” vs the trade stat “an additional
+  time”) now resolve as presence filters instead of “Read but not filterable”.
+- Everything in 1.0.14 remains.
+
 ## Status: 1.0.14
 
 - **Tier markers:** Price Check prefix/suffix tier labels now use the same

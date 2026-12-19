@@ -29,6 +29,26 @@ Adds a Mirror of Delirium to a Map
 --------
 Can be used in a personal Map Device to add modifiers to a Map.`;
 
+const RITUAL_TABLET = `Item Class: Tablet
+Rarity: Rare
+Eerie Design
+Ritual Tablet
+--------
+Item Level: 75
+--------
+{ Implicit Modifier }
+Adds Ritual Altars to a Map
+10 uses remaining
+--------
+{ Prefix Modifier "Bountiful" (Tier: 1) }
+26(25-35)% increased Gold found in Map
+{ Prefix Modifier "Elevated" (Tier: 1) }
+18(12-18)% increased Experience gain in Map
+{ Suffix Modifier "of Prayers" (Tier: 1) }
+Ritual Altars in Map allow rerolling Favours 3(1-3) additional times
+--------
+Can be used in a personal Map Device to add modifiers to a Map.`;
+
 const WAYSTONE = `Item Class: Waystones
 Rarity: Rare
 Waystone (Tier 16)
@@ -248,6 +268,31 @@ test('Delirium Tablet: mechanic and uses are read, base pinned, and uses become 
   assert.equal(uses.max, null);
   // The mechanic implicit is base identity, not an unfilterable mod.
   assert.equal(result.filters.some((filter) => filter.label === 'implicit'), false);
+});
+
+test('Ritual Tablet: fixed "an additional time" suffix resolves as a presence filter', async () => {
+  const result = await preview(RITUAL_TABLET);
+  assert.equal(result.ok, true);
+  assert.equal(result.category, 'map.tablet');
+  assert.equal(result.exactBase, true);
+  assert.deepEqual(result.unmatched, []);
+  const suffix = result.filters.find((filter) => filter.id === 'explicit.stat_120737942');
+  assert.ok(suffix, 'the of Prayers suffix is filterable');
+  assert.equal(suffix.enabled, true);
+  assert.equal(suffix.presence, true);
+  assert.equal(suffix.min, null);
+  assert.equal(suffix.max, null);
+  assert.equal(suffix.roll, 3);
+  const query = buildQuery(result.item, result.filters, {
+    game: 'poe2',
+    category: result.category,
+    exactBase: result.exactBase
+  });
+  const stat = query.query.stats.flatMap((group) => group.filters || []).find(
+    (entry) => entry.id === 'explicit.stat_120737942'
+  );
+  assert.ok(stat, 'the stat is sent to GGG');
+  assert.equal(stat.value, undefined, 'fixed presence stats send no numeric value');
 });
 
 test('unique tablets use the unique name, keep the base and uses, and expose unique modifiers', async () => {

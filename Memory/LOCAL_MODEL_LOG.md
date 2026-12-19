@@ -22,6 +22,12 @@
 
 ---
 
+## 2026-12-19 — 1.0.15 release prep: fixed-value trade modifiers
+- **Task / why:** a Ritual Tablet suffix (`Ritual Altars in Map allow rerolling Favours 3(1-3) additional times`) showed under Read but not filterable. The GGG stat exists but is worded "an additional time" with no roll placeholder.
+- **Changed:** `src/main/trade/stats.js` adds a worded variant for numeric `additional time(s)` text; `client.js` marks no-# trade stats as presence filters and avoids sending numeric mins. Added an end-to-end Ritual Tablet test in `test/endgame-classes.test.mjs`. Bumped version to 1.0.15 and updated version/docs/licensing/release notes.
+- **Verified:** 569/569 tests; audit 126; validate:data 2/31; notes checker ok. Ritual Tablet preview has no unmatched lines and sends `explicit.stat_120737942` presence-only. Source smoke `SMOKE_OK` (84 captures, 0 renderer errors, Price 259/74 ms); installed dist-142 smoke exit 0, `SMOKE_OK`, 0 renderer errors, Price 347/61 ms, stderr 300 bytes (benign registry probes). User state restored; top-level Regex 2 files byte-identical.
+- **Next:** commit/tag/publish 1.0.15; 1.0.14 remains latest published until then.
+
 ## 2026-12-19 — 1.0.14 release prep: tier marker font size and baseline
 - **Task / why:** after 1.0.13 removed the bold weight, the user saw the P/S tier markers still looking larger and higher than the stat text after them; they asked for the same size, style and alignment, then publish.
 - **Changed:** `src/renderer/styles/views.css` final `.stat-tier-badge` now uses `font-family: var(--font)`, 13px, line-height 1.4, weight 400. Updated the CSS assertion, version 1.0.14 across package/lock/version/NOTICE/README/FEATURES/CHANGELOG/licensing tests, and `.smoke/release-notes-1.0.14.md`.

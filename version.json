@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.14",
+  "latestAppVersion": "1.0.15",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-19",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.14 — the Price Check prefix/suffix tier markers now use the same normal font and baseline as the stat text beside them, so P13/S9 no longer look larger or raised. They remain normal-weight. All 1.0.13 and 1.0.12 changes remain.",
+  "notes": "Nyxih 1.0.15 — fixed-value trade stats are recognised even when the clipboard prints a roll count the trade site words differently. The Ritual Tablet 'of Prayers' line (3 additional times) now resolves to the trade stat 'an additional time' as a presence filter instead of 'Read but not filterable'. All 1.0.14 and earlier changes remain.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.14-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.14-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.15-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.15-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",
