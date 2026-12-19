@@ -44,7 +44,7 @@ body {
 .compare-hint {
   margin: 3px 0 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .compare-tools {
@@ -62,7 +62,7 @@ body {
   border: 1px solid transparent;
   background: transparent;
   color: var(--faint);
-  font-size: 12px;
+  font-size: 13px;
   cursor: pointer;
 }
 
@@ -121,7 +121,7 @@ body {
   place-items: center;
   min-height: 160px;
   color: var(--faint);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .item-name {
@@ -142,7 +142,7 @@ body {
 }
 
 .item-meta .chip {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .stat-grid {
@@ -152,7 +152,7 @@ body {
   margin-top: 9px;
   padding-top: 8px;
   border-top: 1px solid var(--stroke);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 
 .stat-grid span:nth-child(odd) { color: var(--muted); }
@@ -166,7 +166,7 @@ body {
   padding: 8px 0 0;
   border-top: 1px solid var(--stroke);
   list-style: none;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 
 .mod-list li { color: var(--muted); }
@@ -204,7 +204,7 @@ body {
 .diff-title {
   margin: 0 0 7px;
   color: var(--brass);
-  font: 600 12px var(--font);
+  font: 600 13px var(--font);
   letter-spacing: .12em;
   text-transform: uppercase;
 }
@@ -213,9 +213,9 @@ body {
   display: grid;
   grid-template-columns: minmax(88px, .8fr) minmax(0, 1fr) minmax(0, 1fr) minmax(62px, auto);
   gap: 3px 10px;
-  font-size: 12.5px;
+  font-size: 13px;
 }
-.diff-grid .diff-head { color: var(--faint); font: 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.diff-grid .diff-head { color: var(--faint); font: 13px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
 .diff-grid .diff-label { color: var(--muted); }
 .diff-grid .diff-value { font-family: var(--mono); color: var(--text); }
 .diff-grid .diff-delta { font-family: var(--mono); text-align: right; }
@@ -230,14 +230,14 @@ body {
   margin-top: 0;
   padding-top: 0;
   border-top: 0;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .mod-diff { font-family: var(--mono); }
-.mod-diff .mod-tag { margin-right: 5px; font-size: 12px; opacity: .8; }
-.compare-shell .btn.small { font-size: 12px; padding: 4px 9px; }
+.mod-diff .mod-tag { margin-right: 5px; font-size: 13px; opacity: .8; }
+.compare-shell .btn.small { font-size: 13px; padding: 4px 9px; }
 
 .compare-foot {
   margin-top: 6px;
   color: var(--faint);
-  font-size: 12px;
+  font-size: 13px;
 }

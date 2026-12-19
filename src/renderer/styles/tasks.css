@@ -49,7 +49,7 @@ body {
 }
 
 .tasks-title-label {
-  font-size: 12px;
+  font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--brass);
@@ -70,7 +70,7 @@ body {
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1;
   cursor: pointer;
 }
@@ -101,7 +101,7 @@ body {
   display: grid;
   grid-template-columns: 14px minmax(0, 1fr);
   gap: 7px;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.35;
 }
 
@@ -116,7 +116,7 @@ body {
 .tasks-meta {
   display: block;
   margin-top: 1px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -124,7 +124,7 @@ body {
 
 .tasks-empty {
   padding: 2px 0;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -138,7 +138,7 @@ body {
   border-radius: 2px;
   background: transparent;
   color: var(--brass-bright);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1;
   cursor: pointer;
 }
@@ -169,14 +169,14 @@ body {
 .tasks-title { gap: 2px; }
 #tasks-zone { font-size: 16px; font-weight: 650; line-height: 1.2; }
 #tasks-zone:empty { display: none; }
-.tasks-act { color: var(--muted); font-size: 12px; line-height: 1.2; }
+.tasks-act { color: var(--muted); font-size: 13px; line-height: 1.2; }
 .tasks-act:empty { display: none; }
-.tasks-title-label { font-size: 12px; }
+.tasks-title-label { font-size: 13px; }
 .tasks-count {
   margin-left: auto; margin-top: 3px; padding: 2px 6px;
   border: 1px solid color-mix(in srgb, var(--good) 40%, transparent); border-radius: 9px;
   background: color-mix(in srgb, var(--good) 12%, transparent); color: var(--good);
-  font: 600 12px var(--mono);
+  font: 600 13px var(--mono);
 }
 .tasks-tools { margin-left: 2px; }
 .tasks-list { gap: 9px; padding-top: 3px; }
@@ -194,17 +194,17 @@ body {
 .tasks-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .tasks-optional {
   padding: 0 4px; border: 1px solid var(--stroke); border-radius: 3px;
-  color: var(--faint); font: 12px var(--mono); letter-spacing: .05em; text-transform: uppercase;
+  color: var(--faint); font: 13px var(--mono); letter-spacing: .05em; text-transform: uppercase;
 }
 .tasks-reward {
   padding: 0 4px; border: 1px solid color-mix(in srgb, var(--good) 28%, transparent); border-radius: 3px;
   background: color-mix(in srgb, var(--good) 8%, transparent); color: var(--good);
-  font: 12px var(--mono);
+  font: 13px var(--mono);
 }
 .tasks-reward.is-passive { border-color: var(--brass-line); background: var(--brass-soft); color: var(--brass-bright); }
-.tasks-direction { color: var(--faint); font-size: 12px; font-style: italic; }
-.tasks-divider { margin: 5px 0; font-size: 12px; }
-.tasks-empty { font-size: 12.5px; }
+.tasks-direction { color: var(--faint); font-size: 13px; font-style: italic; }
+.tasks-divider { margin: 5px 0; font-size: 13px; }
+.tasks-empty { font-size: 13px; }
 
 /* Translucent pinned guide: the shaped host is transparent, so alpha lets the
    game show through. (No backdrop blur: Chromium cannot blur the game behind a
@@ -225,7 +225,7 @@ body {
   border: 0;
   background: none;
   color: var(--muted);
-  font: 12px/1.4 var(--mono);
+  font: 13px/1.4 var(--mono);
 }
 .guide-reward,
 .guide-reward.is-passive {
@@ -233,7 +233,7 @@ body {
   border: 0;
   background: none;
   color: var(--muted);
-  font: 12px/1.4 var(--mono);
+  font: 13px/1.4 var(--mono);
 }
 
 .tasks-count { display: none !important; }
@@ -266,14 +266,14 @@ body {
   align-items: center;
   justify-content: space-between;
   color: var(--warn);
-  font: 600 12px var(--font);
+  font: 600 13px var(--font);
   letter-spacing: .12em;
   text-transform: uppercase;
 }
 .tasks-reminder p {
   margin: 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.4;
 }
 .tasks-reminder-list {
@@ -289,7 +289,7 @@ body {
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
-  font-size: 12px;
+  font-size: 13px;
 }
 .tasks-reminder-copy {
   display: flex;
@@ -306,7 +306,7 @@ body {
   border-radius: 50%;
   background: color-mix(in srgb, var(--warn) 8%, transparent);
   color: var(--warn);
-  font: 700 12px/1 var(--font);
+  font: 700 13px/1 var(--font);
   cursor: pointer;
 }
 .tasks-reminder-check:hover {
@@ -320,7 +320,7 @@ body {
 .tasks-reminder-zone-name em {
   margin-left: 6px;
   color: var(--faint);
-  font: 400 12px var(--mono);
+  font: 400 13px var(--mono);
   font-style: normal;
 }
 .tasks-reminder-rewards {
@@ -330,33 +330,33 @@ body {
 }
 .tasks-reminder-more {
   color: var(--faint) !important;
-  font-size: 12px !important;
+  font-size: 13px !important;
 }
 
 /* Readability pass: the pinned guide is read in motion, so keep it legible. */
-.tasks-title-label { font-size: 12px; letter-spacing: .13em; }
+.tasks-title-label { font-size: 13px; letter-spacing: .13em; }
 #tasks-zone { font-size: 18px; }
-.tasks-act { font-size: 12px; }
+.tasks-act { font-size: 13px; }
 .tasks-item { font-size: 15px; line-height: 1.45; }
 .tasks-list { gap: 11px; }
 .tasks-optional {
   padding: 1px 6px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: .04em;
 }
 .tasks-reward,
 .tasks-reward.is-passive,
 .tasks-reward.is-spirit {
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.4;
 }
-.tasks-direction { font-size: 12px; }
+.tasks-direction { font-size: 13px; }
 .tasks-divider { font-size: 13px; }
 .tasks-empty { font-size: 13.5px; }
 .tasks-tags { gap: 6px; }
 .tasks-btn { width: 24px; height: 24px; font-size: 13px; }
 .tasks-shell { padding: 13px 15px 14px; }
 .tasks-reminder p,
-.tasks-reminder-zone { font-size: 12px; }
-.tasks-reminder-zone-name em { font-size: 12px; }
+.tasks-reminder-zone { font-size: 13px; }
+.tasks-reminder-zone-name em { font-size: 13px; }

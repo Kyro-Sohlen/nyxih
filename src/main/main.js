@@ -237,6 +237,16 @@ let externalFocusHold = 0;
 let priceWindow = null;
 let regexPaletteWindow = null;
 
+// Hidden secondary windows keep a full Chromium renderer alive. Most panels
+// are hidden (not destroyed) when closed so they can reopen quickly; reap them
+// after a quiet period so a long-running session does not accumulate renderers.
+const hiddenWindowSince = new WeakMap();
+const hiddenWindowHooked = new WeakSet();
+const HIDDEN_REAP_FAST_MS = 5 * 60 * 1000;
+const HIDDEN_REAP_FORM_MS = 20 * 60 * 1000;
+const HIDDEN_REAP_AUTH_MS = 2 * 60 * 1000;
+let hiddenWindowReaper = null;
+
 let nativeGameOwnerHwnd = '';
 let nativeOwnershipTimer = null;
 let nativeOwnershipPaused = false;
@@ -1957,6 +1967,93 @@ function toggleCompanion() {
   });
 }
 
+/**
+ * Hidden panels are kept warm for fast reopening, but each one is a separate
+ * Chromium renderer. Reap the non-essential ones after an idle period; core
+ * windows, active logins, the incoming-request popup and windows with a live
+ * search guard are never touched.
+ */
+function reapHiddenWindow(win, name, now, delay) {
+  if (!win || win.isDestroyed()) return;
+  if (win.isVisible() || win.isMinimized()) {
+    hiddenWindowSince.delete(win);
+    return;
+  }
+  const since = hiddenWindowSince.get(win) || now;
+  if (!hiddenWindowSince.has(win)) hiddenWindowSince.set(win, now);
+  if (now - since < delay) return;
+  hiddenWindowSince.delete(win);
+  writeOverlayDebug({ event: 'hidden-window-reaped', name });
+  try {
+    win.destroy();
+  } catch {
+    /* already closing */
+  }
+}
+
+function hookHiddenWindow(win) {
+  if (!win || win.isDestroyed() || hiddenWindowHooked.has(win)) return;
+  hiddenWindowHooked.add(win);
+  win.on('show', () => hiddenWindowSince.delete(win));
+  win.on('hide', () => hiddenWindowSince.set(win, Date.now()));
+}
+
+function sweepHiddenWindows() {
+  if (SMOKE) return;
+  const now = Date.now();
+  const liveActive = liveSearch.getState().length > 0;
+  const candidates = [
+    ['price', priceWindow, HIDDEN_REAP_FAST_MS, null],
+    ['search', searchWindow, HIDDEN_REAP_FORM_MS, () => !liveActive],
+    ['market', marketWindow, HIDDEN_REAP_FAST_MS, null],
+    ['compare', compareWindow, HIDDEN_REAP_FAST_MS, null],
+    ['regex-palette', regexPaletteWindow, HIDDEN_REAP_FAST_MS, null],
+    ['live-popup', livePopupWindow, HIDDEN_REAP_FAST_MS, () => !liveActive],
+    ['tasks', tasksWindow, HIDDEN_REAP_FORM_MS, null],
+    ['timer', timerWindow, HIDDEN_REAP_FORM_MS, null],
+    ['regex-builder', regexBuilderWindow, HIDDEN_REAP_FORM_MS, null],
+    ['services', servicesWindow, HIDDEN_REAP_FORM_MS, null],
+    ['market-favorites', marketFavoritesWindow, HIDDEN_REAP_FORM_MS, null],
+    ['note', noteWindow, HIDDEN_REAP_FORM_MS, null]
+  ];
+  const known = new Set();
+  for (const [name, win, delay, guard] of candidates) {
+    if (!win || win.isDestroyed()) continue;
+    known.add(win);
+    hookHiddenWindow(win);
+    if (guard && !guard()) {
+      hiddenWindowSince.delete(win);
+      continue;
+    }
+    reapHiddenWindow(win, name, now, delay);
+  }
+  for (const win of [keeperWindow, companionWindow, iconWindow, incomingRequestWindow, tradeLoginWindow]) {
+    if (win) known.add(win);
+  }
+  // Normal sign-in windows are closed when the login settles; a hidden
+  // pathofexile window with no active sign-in attempt is a stale popup.
+  if (!tradeLoginWindow || tradeLoginWindow.isDestroyed()) {
+    for (const win of BrowserWindow.getAllWindows()) {
+      if (!win || win.isDestroyed() || known.has(win) || win.isVisible() || win.isMinimized()) continue;
+      let url = '';
+      try {
+        url = win.webContents.getURL();
+      } catch {
+        url = '';
+      }
+      if (!/^https?:\/\/(?:www\.)?pathofexile(?:2)?\.com(?:\/|$)/i.test(url)) continue;
+      hookHiddenWindow(win);
+      reapHiddenWindow(win, 'stale-auth-window', now, HIDDEN_REAP_AUTH_MS);
+    }
+  }
+}
+
+function startHiddenWindowReaper() {
+  if (SMOKE || hiddenWindowReaper) return;
+  hiddenWindowReaper = setInterval(sweepHiddenWindows, 60_000);
+  hiddenWindowReaper.unref?.();
+}
+
 /* ---------------- price popup ---------------- */
 
 function ensurePriceWindow() {
@@ -3021,6 +3118,38 @@ async function loadPoe2OverviewForLogin() {
   }
 }
 
+/**
+ * Show a persistent orange reminder on the sign-in window. The window is
+ * closed by Nyxih after the profile/session/character checks, never by the
+ * user; saying so up front prevents people closing it while the site waits on
+ * the character list.
+ */
+function showLoginWaitBanner(contents) {
+  if (!contents || contents.isDestroyed()) return;
+  try {
+    void contents
+      .executeJavaScript(
+        `(() => {
+          const id = 'nyxih-login-wait-banner';
+          let el = document.getElementById(id);
+          if (!el) {
+            el = document.createElement('div');
+            el.id = id;
+            el.setAttribute('role', 'status');
+            el.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:2147483647;padding:9px 14px;background:linear-gradient(90deg,#f59e0b,#d97706);color:#211406;font:600 14px/1.35 system-ui,"Segoe UI",sans-serif;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.45);pointer-events:none;';
+            el.textContent = 'Sign in to GGG normally. Nyxih will finish logging in and close this window automatically — please do not close it.';
+            document.documentElement.appendChild(el);
+          }
+          return true;
+        })()`,
+        true
+      )
+      .catch(() => {});
+  } catch {
+    /* the login page may be navigating; dom-ready will try again */
+  }
+}
+
 function openTradeLogin(game = 'poe1') {
   const target = game === 'poe2' ? 'poe2' : 'poe1';
   tradeLoginChecking = false;
@@ -3072,6 +3201,11 @@ function openTradeLogin(game = 'poe1') {
   // provider page submitted. This is a dedicated, sandboxed login window, so
   // allow HTTPS navigations and block only unsafe schemes.
   configureTradeLoginContents(tradeLoginWindow.webContents);
+  tradeLoginWindow.webContents.on('dom-ready', () => {
+    if (tradeLoginWindow && !tradeLoginWindow.isDestroyed()) {
+      showLoginWaitBanner(tradeLoginWindow.webContents);
+    }
+  });
   tradeLoginWindow.webContents.session.setPermissionRequestHandler((_wc, _permission, callback) => callback(false));
   // Do NOT replace Electron's stock user agent here. Cloudflare Turnstile
   // rejects a plain-Chrome UA that ships no matching client hints.
@@ -5795,6 +5929,7 @@ async function start() {
   servicesLogBridge.start();
   ensureLensPlacementMigration();
   ensureIconWindow();
+  startHiddenWindowReaper();
   // Start the metadata/league warm-up soon after the first paint so a price
   // check or Trade Search opened shortly after launch does not wait for it.
   schedulePriceWarmup(600);
@@ -5885,9 +6020,8 @@ async function start() {
         profile: settingsStore.get().gameProfile,
         manualProfile: manualProfileGame || null
       });
-      updateTray(status, {
-        onOpen: showCompanion,
-        onExit: () => quitNyxih('tray'),
+  updateTray(status, {
+    onExit: () => quitNyxih('tray'),
         onServices: () => {
           void openServicesWindow();
         }
@@ -7269,7 +7403,7 @@ let priceTrapOk = false;
         budgetState.justifyContent === 'center' &&
         budgetState.borderTop === '0px' &&
         budgetState.background === 'rgba(0, 0, 0, 0)' &&
-        budgetState.fontSize === '11px' &&
+    budgetState.fontSize === '13px' &&
         budgetState.policies.includes('search') &&
         Number.isFinite(budgetState.used) &&
         budgetState.used >= 0 &&
@@ -7331,7 +7465,7 @@ let priceTrapOk = false;
           warningVisual.role === null &&
           warningVisual.centered === 'center' &&
           warningVisual.borderTop === '0px' &&
-          warningVisual.fontSize === '11px' &&
+    warningVisual.fontSize === '13px' &&
           warningVisual.textAlign === 'center' &&
           warningVisual.belowSearch === true &&
           warningVisual.text.includes('Budget full') &&
@@ -9612,7 +9746,7 @@ let priceTrapOk = false;
         menuCommunity.links[0].url === COMMUNITY_DISCORD_URL &&
         menuCommunity.links[0].text === 'Join the Nyxih Discord' &&
         menuCommunity.links[0].tag === 'BUTTON' &&
-        menuCommunity.links[0].fontSize === '12px' &&
+    menuCommunity.links[0].fontSize === '13px' &&
         /underline/.test(menuCommunity.links[0].decoration) &&
         menuCommunity.hasCommunityBlock === false &&
         menuCommunity.hasTip === false &&

@@ -43,7 +43,9 @@ test('community links: tray menu exposes Discord + Ko-fi through shell.openExter
   assert.ok(tray.includes('Promise.resolve(shell.openExternal(url)).catch(() => {})'));
   assert.ok(tray.includes("{ label: 'Join the Nyxih Discord', click: () => openExternal(COMMUNITY_URL) }"));
   assert.ok(tray.includes("{ label: 'Tip Nyxih on Ko-fi', click: () => openExternal(SUPPORT_URL) }"));
-  // Tray is unchanged from 0.108.2: Open, Services, separator, Discord, Ko-fi, separator, Exit.
+  // Tray menu: Services, separator, Discord, Ko-fi, separator, Exit. The old
+  // Open Nyxih menu item was removed because clicking the tray icon already opens it.
+  assert.equal(tray.includes('Open Nyxih'), false);
   const servicesIndex = tray.indexOf("{ label: 'Services', click: onServices }");
   const discordIndex = tray.indexOf("{ label: 'Join the Nyxih Discord'");
   const kofiIndex = tray.indexOf("{ label: 'Tip Nyxih on Ko-fi'");
@@ -242,7 +244,7 @@ test('community links: Settings About uses the official dark Ko-fi banner + Disc
   assert.equal(servicesMenu.includes('services-menu-link'), false, 'old menu link buttons are gone');
   assert.equal(servicesMenu.includes('Community &amp; support'), false, 'Services menu no longer has a community eyebrow block');
   assert.ok(viewsCss.includes('.services-menu-help {'));
-  assert.ok(viewsCss.includes('font-size: 12px;'));
+  assert.ok(viewsCss.includes('font-size: 13px;'));
   assert.ok(viewsCss.includes('color: var(--faint);'));
   assert.ok(viewsCss.includes('.services-menu-help-link {'));
   assert.ok(viewsCss.includes('color: var(--muted);'));

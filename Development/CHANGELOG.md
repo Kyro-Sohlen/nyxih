@@ -1,5 +1,123 @@
 # Changelog
 
+## 1.0.12 - 2026-12-19 — Trade Search controls, Fontin SmallCaps, 13px labels, sign-in banner and idle cleanup
+
+### Requested
+
+- The sign-in window should tell users to keep it open and that Nyxih closes it
+  automatically.
+- Compact Price Check currency text used a larger display-font number with a
+  smaller body-font currency name; it should use GGG's free Fontin face and one
+  size.
+- Currency names should use Fontin SmallCaps. The follow-up "Fontin Regular in
+  other places everywhere?" was a question, not a request to replace the app
+  UI font; the global Fontin-regular experiment was reverted.
+- The smallest text labels should be a little larger; larger text can stay.
+  Regex Builder also felt too small.
+- Enter should start a Trade Search from filter inputs/selects, and the trade
+  buttons should move above the Listings count at the top right.
+- Clicking a found item's stat to reorder results raised
+  `Unknown short key: explicit.stat_...`; that server stat sort was rejected by
+  GGG.
+- Found results should have GGG's **Filter by Item Stats** action to fill all
+  item stats into the search.
+- Price Check item titles felt too small; the PRICE CHECK heading and item
+  titles should be 17px. Listing price text should drop to the same size as the
+  window's stats, with full currency names rather than `Transmute`/`Aug`
+  abbreviations. The user later said the full item name can be skipped because
+  Ctrl+C only provides `Greentusk`.
+- After the first sizing pass, `CORRUPTED` was clipped and the currency text
+  still looked too large; return the listing price to 13px and widen the space
+  for the listing state.
+- A full `CORRUPTED` label was more text than needed; use a simple red `C`
+  before the item level, and move the ilvl text closer to the posted time.
+- Keep the currency label at 13px (stats size) but make the number one step
+  larger, 14px.
+- The 14px number sat visually higher than the 13px SmallCaps label; align both
+  on the same text baseline.
+- Task Manager showed 18 Nyxih/Electron processes and 1.3 GB RAM after panels
+  had been used and closed; hidden warm windows were retaining renderers.
+- The tray menu had a redundant **Open Nyxih** item even though clicking the
+  tray icon already opens Companion; remove that menu entry.
+
+### Changed
+
+- **Sign-in banner:** `showLoginWaitBanner` injects a fixed orange reminder on
+  every `dom-ready` of the visible GGG login window: sign in normally; Nyxih
+  will close the window automatically.
+- **Currency faces:** the two Fontin faces moved from `search-ggg.css` to
+  `tokens.css` so every window can load them; `--font`/`--font-display` remain
+  the original Segoe UI app fonts. Currency names use `--font-currency` (Fontin
+  SmallCaps):
+  compact Price Check `.price em`, GGG-card `.ggg-currency`, Services price
+  notes, Live Search prices, Market pairs, legacy result currency and the
+  currency median label. Compact Price Check numbers stay Fontin Regular at the
+  same 16px size; no coin icons. The short-lived global-Fontin switch was
+  reverted after feedback.
+- **Price Check titles:** `.popup-head .eyebrow` is now 17px in the normal
+  `--title` colour instead of 13px brass, and `.popup-shell .item-title` is
+  17px. The optional full-item-name expansion was skipped after the user noted
+  the clipboard only carries `Greentusk`.
+- **Smallest type:** every font declaration of 12/12.5px (568 CSS occurrences
+  plus inline HTML rules) was raised to 13px; the general floor is enforced by
+  tests. Regex Builder and all other windows use the same 13px minimum. The
+  compact listing metadata (`LISTINGS` header and `CORRUPTED` state) is the
+  explicit 12px exception requested after the first build.
+- **Price Check list sizing:** compact listing prices use a 14px Fontin number
+  and a 13px Fontin SmallCaps currency name (152px price basis), aligned on a
+  shared baseline, and
+  currency names are written in full (`Orb of Transmutation`, `Orb of
+  Augmentation`, `Chaos Orb`, etc.) in the compact rows and GGG buyout lines.
+  `LISTINGS` and `CORRUPTED` are 12px so they no longer overpower the prices.
+- **Corruption marker:** compact listing rows no longer print `CORRUPTED` in
+  the middle column. A bold red `C` (`--poe-mod-corrupt`, with a Corrupted
+  tooltip) sits immediately before the item level, and the ilvl/age tail is
+  tightened (56px/84px).
+- **Trade Search controls:** the Live/Search/Clear/Hide filters/Save search and
+  Open on site controls moved from the old bottom footer to a right-aligned
+  toolbar directly above the Listings count. Enter submits from item/stat
+  search fields and ordinary filter inputs; Enter selects the first
+  autocomplete suggestion and searches; keyboard-choice in custom selects also
+  runs the search.
+- **Mod sorting fixed:** clicking a modifier now reorders the loaded results
+  locally. The server sort request (and the invalid stat-ID sort key) was
+  removed, so GGG's "Unknown short key" rejection no longer appears. Supported
+  aggregate stat-chip/DPS sorts still use the server. The user accepted local
+  stat-row ordering for now because DPS ordering works correctly.
+- **Filter by Item Stats:** each result card with modifiers gains the GGG-style
+  icon button; it maps every modifier through the trade metadata, adds a new
+  AND group with the presence filters (no min/max), selects it, and starts the
+  search. The mapping helper is pure and unit-tested.
+- **Hidden-window cleanup:** hidden secondary panels (Price Check, Trade
+  Search, Market Info, Regex, Compare, Services, notes and similar) are
+  destroyed after 5–20 minutes of disuse instead of keeping a renderer alive
+  forever. Stale hidden pathofexile sign-in windows are reaped after 2 minutes
+  when no login is active. Core windows, the incoming-request popup, active
+  logins and windows with live-search watchers are protected.
+- **Tray cleanup:** removed the **Open Nyxih** context-menu item. Left-click and
+  double-click on the tray icon still call `showCompanion`; Services, community
+  links and Exit remain in the menu.
+
+### Verification
+
+- Tests **567/567** pass; overlay input audit **126 checks**; validate:data 2
+  valid / 31 warnings; release-notes checker ok. Final
+  `dist-138/Nyxih-1.0.12-setup.exe` (145,533,143 bytes; SHA-256
+  `D3E3BAA89A205C5E99877900B2218C0E9636596CE45DC12945A62E741DBEE6C3`)
+  installed as **1.0.12.0**. A hidden computed-style probe confirms Segoe UI
+  for the app, 17px `--title` Price Check heading, 17px item title, 12px
+  `LISTINGS`/red-C marker, and 14px Fontin amount + 13px Fontin SmallCaps
+  currency aligned on a shared baseline
+  with full names. A prior live visible
+  Services-menu capture confirmed Fontin loading. A fresh normal launch measured 9 Nyxih processes (about
+  956 MB working set / 469 MB private at capture) before idle cleanup; the
+  user's 18-process group included smoke Electron windows, short-lived
+  PowerShell probes and hidden warm panels.
+- A full final source/installed smoke was not rerun after the user was
+  disturbed by the visible smoke harness. The reusable tests and the live
+  Services capture are the current evidence; run the final smoke before
+  publishing 1.0.12.
+
 ## 1.0.11 - 2026-12-19 — Fix PoE 2 login recognition and character fetching
 
 ### Reported

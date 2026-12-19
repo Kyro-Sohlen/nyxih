@@ -211,6 +211,7 @@ test('trade search cards use the three-column GGG layout with hover tiers and na
 
 test('Fontin small caps, white/element values, cyan runes, sockets on art and the current glass card', () => {
   const css = fs.readFileSync(new URL('../src/renderer/styles/search-ggg.css', import.meta.url), 'utf8');
+  const tokens = fs.readFileSync(new URL('../src/renderer/styles/tokens.css', import.meta.url), 'utf8');
   const source = fs.readFileSync(new URL('../src/renderer/js/search.js', import.meta.url), 'utf8');
   const html = fs.readFileSync(new URL('../src/renderer/search.html', import.meta.url), 'utf8');
   const baseCss = css.split('@container')[0];
@@ -222,9 +223,11 @@ test('Fontin small caps, white/element values, cyan runes, sockets on art and th
   const card = block('.result-card.ggg-card');
 
   // Fontin regular + Fontin SmallCaps are bundled (PoE webfonts) and allowed by CSP.
-  assert.match(css, /@font-face\s*\{[\s\S]*?font-family:\s*"Fontin"/);
-  assert.match(css, /@font-face\s*\{[\s\S]*?font-family:\s*"Fontin SmallCaps"/);
-  assert.match(css, /Fontin by Jos Buivenga \(exljbris\)/);
+  assert.match(tokens, /@font-face\s*\{[\s\S]*?font-family:\s*"Fontin"/);
+  assert.match(tokens, /@font-face\s*\{[\s\S]*?font-family:\s*"Fontin SmallCaps"/);
+  assert.match(tokens, /Fontin by Jos Buivenga \(exljbris\)/);
+  assert.match(tokens, /--font:\s*"Segoe UI Variable Text"/);
+  assert.match(tokens, /--font-currency:\s*"Fontin SmallCaps"/);
   assert.match(html, /font-src 'self' data:/);
   assert.match(card, /--ggg-font:\s*"Fontin"/);
   assert.match(card, /--ggg-sc-font:\s*"Fontin SmallCaps"/);
@@ -329,8 +332,8 @@ test('Fontin small caps, white/element values, cyan runes, sockets on art and th
   // Compact GGG text scale: labels blue, values white/element colours.
   assert.match(block('.ggg-prop'), /font:\s*13\.5px\/1\.2 var\(--ggg-sc-font\)/);
   assert.match(block('.ggg-mod'), /font:\s*13\.5px\/1\.2 var\(--ggg-sc-font\)/);
-  assert.match(block('.ggg-meta-line'), /font:\s*12\.5px\/1\.28 var\(--ggg-sc-font\)/);
-  assert.match(block('.ggg-mod-tier,\n.ggg-mod-name'), /font:\s*400 12px\/1\.2 var\(--ggg-sc-font\)/);
+  assert.match(block('.ggg-meta-line'), /font:\s*13px\/1\.28 var\(--ggg-sc-font\)/);
+  assert.match(block('.ggg-mod-tier,\n.ggg-mod-name'), /font:\s*400 13px\/1\.2 var\(--ggg-sc-font\)/);
   assert.doesNotMatch(block('.ggg-mod-tier,\n.ggg-mod-name'), /text-transform:\s*uppercase/);
   assert.match(block('.ggg-title'), /font:\s*400 20px\/1\.12 var\(--ggg-sc-font\)/);
   assert.match(block('.ggg-title'), /color:\s*var\(--ggg-gold-bright\)/);
@@ -495,24 +498,24 @@ test('rarity tinting, centred rune sockets, granted skills, league default and O
   assert.match(source, /state\.importedQuery/);
 });
 
-test('Search controls sit in the bottom footer, filters collapse after search, and saved searches delete inline', () => {
+test('Search controls sit above the Listings count, filters collapse after search, and saved searches delete inline', () => {
   const html = fs.readFileSync(new URL('../src/renderer/search.html', import.meta.url), 'utf8');
   const css = fs.readFileSync(new URL('../src/renderer/styles/search-ggg.css', import.meta.url), 'utf8');
   const searchCss = fs.readFileSync(new URL('../src/renderer/styles/search.css', import.meta.url), 'utf8');
   const source = fs.readFileSync(new URL('../src/renderer/js/search.js', import.meta.url), 'utf8');
 
-  // Search / Clear / Live / Hide filters / Save search sit in the pinned bottom
-  // footer bar, with Open on site on the right; the results row only carries the
-  // Listings label, count and ignored-player chip.
+  // Search / Clear / Live / Hide filters / Save search sit in the top-right
+  // toolbar above the Listings count, with Open on site at the right edge; the
+  // results row only carries the Listings label, count and ignored-player chip.
   const resultsHead = html.indexOf('class="results-head"');
-  const footer = html.indexOf('class="trade-footer"');
+  const toolbar = html.indexOf('class="trade-toolbar"');
   const runSearch = html.indexOf('id="run-search"');
   const clearFilters = html.indexOf('id="clear-filters"');
   const toggleFilters = html.indexOf('id="toggle-filters"');
   const saveSearch = html.indexOf('id="save-search"');
   const toggleLive = html.indexOf('id="toggle-live"');
   const openTrade = html.indexOf('id="open-trade"');
-  assert.ok(resultsHead > 0 && footer > resultsHead, 'the results row precedes the footer');
+  assert.ok(resultsHead > 0 && toolbar > 0 && resultsHead > toolbar, 'the toolbar precedes the results row');
   for (const [name, at] of [
     ['run-search', runSearch],
     ['clear-filters', clearFilters],
@@ -521,26 +524,29 @@ test('Search controls sit in the bottom footer, filters collapse after search, a
     ['toggle-live', toggleLive],
     ['open-trade', openTrade]
   ]) {
-    assert.ok(at > footer, `${name} lives in the bottom footer`);
+    assert.ok(at > toolbar && at < resultsHead, `${name} lives in the toolbar above the Listings count`);
   }
   assert.ok(html.indexOf('id="run-search"') > html.indexOf('</header>'));
   assert.ok(!html.includes('id="delete-search"'));
   assert.ok(!html.includes('id="save-name"'));
-  // The controls are grouped in the footer: actions left, Open on site right.
-  const footerHtml = html.slice(footer, html.indexOf('</footer>', footer));
-  assert.match(footerHtml, /<div class="results-actions">[\s\S]*?id="toggle-live"[\s\S]*?id="run-search"[\s\S]*?id="clear-filters"[\s\S]*?id="toggle-filters"[\s\S]*?id="save-search"/);
-  assert.ok(footerHtml.indexOf('id="open-trade"') > footerHtml.indexOf('id="save-search"'));
+  // The controls are grouped in the toolbar: actions and Open on site at the
+  // right edge, above the count.
+  const toolbarHtml = html.slice(toolbar, resultsHead);
+  assert.match(toolbarHtml, /<div class="results-actions">[\s\S]*?id="toggle-live"[\s\S]*?id="run-search"[\s\S]*?id="clear-filters"[\s\S]*?id="toggle-filters"[\s\S]*?id="save-search"/);
+  assert.ok(toolbarHtml.indexOf('id="open-trade"') > toolbarHtml.indexOf('id="save-search"'));
+  assert.doesNotMatch(html, /class="trade-footer"/);
   // The results row no longer contains Search/Clear/filter controls.
   const resultsHeadHtml = html.slice(resultsHead, html.indexOf('id="search-activity"', resultsHead));
   assert.doesNotMatch(resultsHeadHtml, /id="(?:run-search|clear-filters|toggle-filters|save-search|toggle-live|open-trade)"/);
   assert.match(resultsHeadHtml, /id="results-count"/);
   assert.match(resultsHeadHtml, /id="clear-ignored"/);
 
-  // Footer CSS: actions take the left, Open on site is pushed right; any old
-  // in-row results-actions are hidden, and the footer is pinned below results.
-  assert.match(searchCss, /\.trade-footer\s*\{[\s\S]*?flex:\s*none;[\s\S]*?display:\s*flex;[\s\S]*?justify-content:\s*space-between;/);
-  assert.match(searchCss, /\.trade-footer \.results-actions\s*\{\s*flex:\s*1 1 auto;\s*margin-left:\s*0;\s*\}/);
-  assert.match(searchCss, /\.trade-footer \.open-trade-btn\s*\{\s*margin-left:\s*auto;\s*\}/);
+  // Toolbar CSS: right-aligned, above the listings header; any old in-row
+  // results-actions are hidden.
+  assert.match(searchCss, /\.trade-toolbar\s*\{[\s\S]*?flex:\s*none;[\s\S]*?display:\s*flex;[\s\S]*?justify-content:\s*flex-end;/);
+  assert.match(searchCss, /\.trade-toolbar \.results-actions\s*\{\s*flex:\s*0 1 auto;\s*margin-left:\s*0;\s*\}/);
+  assert.match(searchCss, /\.trade-toolbar \.open-trade-btn\s*\{\s*margin-left:\s*0;\s*\}/);
+  assert.match(searchCss, /\.trade-toolbar \+ \.results-head\s*\{/);
   assert.match(searchCss, /\.results-head \.results-actions\s*\{\s*display:\s*none;\s*\}/);
   assert.match(searchCss, /\.results-actions-sep\s*\{/);
   assert.match(searchCss, /\.results-actions #save-search\s*\{/);
@@ -620,7 +626,7 @@ test('trade side panel gets more vertical air and granted-skill rows stay quiet'
   assert.match(grant, /display:\s*flex;/);
   assert.match(grant, /gap:\s*6px;/);
   assert.match(grant, /padding:\s*1px 8px;/);
-  assert.match(grant, /font-size:\s*11\.5px;/);
+  assert.match(grant, /font-size:\s*13px;/);
   assert.match(grant, /font-weight:\s*400;/);
   assert.match(grant, /opacity:\s*0\.78;/);
   assert.match(css, /\.ggg-mod\.ggg-grant:hover\s*\{\s*background:\s*transparent;\s*box-shadow:\s*none;\s*\}/);
@@ -656,4 +662,30 @@ test('Trade Search defaults to Instant Buyout', () => {
   assert.match(source, /getElementById\('query-status'\)\.value = 'securable'/);
   assert.match(service, /status: \{ option: payload\.status \|\| 'securable' \}/);
   assert.match(main, /query-status'\)\.value === 'securable'/);
+});
+
+test('Trade Search has per-item Filter by Item Stats and Enter runs the search', () => {
+  const html = fs.readFileSync(new URL('../src/renderer/search.html', import.meta.url), 'utf8');
+  const source = fs.readFileSync(new URL('../src/renderer/js/search.js', import.meta.url), 'utf8');
+  const sort = fs.readFileSync(new URL('../src/renderer/js/search-sort.js', import.meta.url), 'utf8');
+  const css = fs.readFileSync(new URL('../src/renderer/styles/search-ggg.css', import.meta.url), 'utf8');
+
+  assert.match(html, /class="trade-toolbar"/);
+  assert.match(source, /function filterByItemStats\(listing\)/);
+  assert.match(source, /statFiltersForMods\(listing\.mods, state\.meta\)/);
+  assert.match(sort, /filters\.push\(\{[\s\S]*?min: '',[\s\S]*?max: ''/);
+  assert.match(source, /newStatGroup\('and'\)/);
+  assert.match(source, /data-item-stats-index="\$\{index\}"/);
+  assert.match(source, /title="Filter by Item Stats"/);
+  assert.match(source, /class="ggg-filter-stats"/);
+  assert.match(source, /resultsEl\.querySelectorAll\('\[data-item-stats-index\]'\)/);
+  assert.match(css, /\.ggg-filter-stats-row\s*\{/);
+  assert.match(css, /\.ggg-filter-stats\s*\{/);
+
+  // Enter submits from the item/stat search inputs and from ordinary filter
+  // fields; a focused stat/name suggestion is selected first.
+  assert.match(source, /queryNameEl\.addEventListener\('keydown'[\s\S]*?void runSearch\(\)/);
+  assert.match(source, /statQueryEl\.addEventListener\('keydown'[\s\S]*?void runSearch\(\)/);
+  assert.match(source, /document\.addEventListener\('keydown'[\s\S]*?event\.key === 'Enter'[\s\S]*?void runSearch\(\)/);
+  assert.doesNotMatch(source, /serverSortByModifier/);
 });

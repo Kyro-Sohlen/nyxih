@@ -79,6 +79,20 @@
             </button>
           </div>
           <div class="selected-stats" id="selected-stats"></div>
+          <div class="trade-toolbar">
+            <div class="results-actions">
+              <button class="btn small live-toggle" id="toggle-live" type="button" title="Watch this search for new listings" aria-pressed="false" disabled>Live</button>
+              <button class="btn small primary" id="run-search" type="button">Search</button>
+              <button class="btn small" id="clear-filters" type="button">Clear</button>
+              <button class="btn small" id="toggle-filters" type="button" title="Hide the top stat filters (side filters stay visible)">Hide filters</button>
+              <span class="results-actions-sep" aria-hidden="true"></span>
+              <button class="btn small" id="save-search" type="button" title="Save this search">Save search</button>
+            </div>
+            <button class="btn small open-trade-btn" id="open-trade" type="button" disabled title="Run a search first">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6" /><path d="M20 4 11 13" /><path d="M18 14v5H5V6h5" /></svg>
+              <span>Open on site</span>
+            </button>
+          </div>
           <div class="results-head">
             <span class="eyebrow">Listings</span>
             <span class="chip" id="results-count">No search yet</span>
@@ -104,20 +118,6 @@
           <div class="results" id="results">
             <p class="muted small">Choose filters and press Search.</p>
           </div>
-          <footer class="trade-footer">
-            <div class="results-actions">
-              <button class="btn small live-toggle" id="toggle-live" type="button" title="Watch this search for new listings" aria-pressed="false" disabled>Live</button>
-              <button class="btn small primary" id="run-search" type="button">Search</button>
-              <button class="btn small" id="clear-filters" type="button">Clear</button>
-              <button class="btn small" id="toggle-filters" type="button" title="Hide the top stat filters (side filters stay visible)">Hide filters</button>
-              <span class="results-actions-sep" aria-hidden="true"></span>
-              <button class="btn small" id="save-search" type="button" title="Save this search">Save search</button>
-            </div>
-            <button class="btn small open-trade-btn" id="open-trade" type="button" disabled title="Run a search first">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6" /><path d="M20 4 11 13" /><path d="M18 14v5H5V6h5" /></svg>
-              <span>Open on site</span>
-            </button>
-          </footer>
         </section>
       </main>
     </div>

@@ -315,7 +315,7 @@ body.transparent-window {
 }
 
 .eyebrow {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -345,7 +345,7 @@ body.transparent-window {
   align-items: center;
   gap: 8px;
   padding: 8px 14px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   border-top: 1px solid var(--stroke);
   background: var(--well-bg);
@@ -376,7 +376,7 @@ body.transparent-window {
 .status-version {
   color: var(--faint);
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 ::selection {

@@ -166,9 +166,8 @@ const STAT_QUERY_FILTERS = {
 const {
   SERVER_SORT_KEYS,
   canonicalStatKey,
-  statSortKey,
   sortListings,
-  findStatIdForModKey
+  statFiltersForMods
 } = window.NyxihSearchSort;
 const { modAffixes, modHoverText, listedAgo, artSizeFor } = window.NyxihSearchCard;
 const { elapsedLabel, label: activityLabel, busyKey } = window.NyxihSearchActivity;
@@ -186,10 +185,33 @@ const CURRENCY_NAMES = {
   exalted: 'Exalted Orb',
   regal: 'Regal Orb',
   alch: 'Orb of Alchemy',
+  alchemy: 'Orb of Alchemy',
   alteration: 'Orb of Alteration',
   annul: 'Orb of Annulment',
+  annulment: 'Orb of Annulment',
   vaal: 'Vaal Orb',
   mirror: 'Mirror of Kalandra',
+  transmute: 'Orb of Transmutation',
+  transmutation: 'Orb of Transmutation',
+  aug: 'Orb of Augmentation',
+  augment: 'Orb of Augmentation',
+  augmentation: 'Orb of Augmentation',
+  chance: 'Orb of Chance',
+  scouring: 'Orb of Scouring',
+  blessed: 'Blessed Orb',
+  regret: 'Orb of Regret',
+  chromatic: 'Chromatic Orb',
+  jeweller: "Jeweller's Orb",
+  jewellers: "Jeweller's Orb",
+  fusing: 'Orb of Fusing',
+  binding: 'Orb of Binding',
+  unmaking: 'Orb of Unmaking',
+  horizon: 'Orb of Horizons',
+  harbinger: "Harbinger's Orb",
+  engineers: "Engineer's Orb",
+  ancient: 'Ancient Orb',
+  scroll: 'Scroll of Wisdom',
+  wisdom: 'Scroll of Wisdom',
   exaltedorb: 'Exalted Orb',
   divineorb: 'Divine Orb',
   chaosorb: 'Chaos Orb',
@@ -203,10 +225,6 @@ function currencyLabel(code) {
   if (!raw) return 'Currency';
   const words = raw.replace(/[_-]+/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
   return /\borb\b/i.test(words) ? words : `${words} Orb`;
-}
-
-function currencyShort(code) {
-  return currencyLabel(code).replace(/\s+Orb$/i, '');
 }
 
 /**
@@ -697,7 +715,10 @@ function enhanceSelect(select) {
     if (event.key === 'Enter' || event.key === 'ArrowDown') {
       const first = optionsEl.querySelector('[data-select-value]');
       if (!first) return;
-      if (event.key === 'Enter') first.click();
+      if (event.key === 'Enter') {
+        first.click();
+        if (!searchOperationActive()) void runSearch();
+      }
       else first.focus();
     }
   });
@@ -1185,6 +1206,24 @@ function addStatToGroup(entry, groupId = state.activeGroupId) {
   return true;
 }
 
+function filterByItemStats(listing) {
+  if (!listing) return;
+  const filters = statFiltersForMods(listing.mods, state.meta);
+  if (!filters.length) {
+    note('No filterable item stats were found on that item.');
+    return;
+  }
+  ensureStatGroups();
+  const group = newStatGroup('and');
+  group.filters = filters;
+  state.statGroups.push(group);
+  state.activeGroupId = group.id;
+  renderStats();
+  updateDirtyIndicator();
+  note(`${filters.length} item stat${filters.length === 1 ? '' : 's'} added to a new AND group.`);
+  if (!searchOperationActive()) void runSearch();
+}
+
 let statGroupMenuState = null;
 
 function closeStatGroupMenu() {
@@ -1484,41 +1523,6 @@ async function serverSortByKey(deepKey) {
   }
 }
 
-async function serverSortByModifier(key) {
-  const statId = findStatIdForModKey(state.meta, key);
-  if (!statId || !state.lastResult?.id) return false;
-  if (searchOperationActive()) return false;
-  startSearchActivity('sort', activityLabel('sort').text);
-  renderSearchLoading('sort');
-  note('');
-  try {
-    if (state.live.active || state.live.visible) await stopLive({ silent: true });
-    const wait = 1200 - (Date.now() - state.lastListingRequestAt);
-    if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
-    state.lastListingRequestAt = Date.now();
-    // The API expects the stat's domain-qualified id (`explicit.stat_*`),
-    // not `stat.explicit.stat_*`.
-    const result = await requestServerSort(statSortKey(statId));
-    if (!result?.ok) {
-      stopSearchActivity('sort');
-      restoreResultsAfterFailure();
-      showSearchError(result?.message || 'Server sort failed.');
-      return false;
-    }
-    stopSearchActivity('sort');
-    state.lastResult = result;
-    return true;
-  } catch (error) {
-    stopSearchActivity('sort');
-    restoreResultsAfterFailure();
-    showSearchError(error?.message || 'Server sort failed.');
-    return false;
-  } finally {
-    stopSearchActivity('sort');
-    updateDirtyIndicator();
-  }
-}
-
 /** Keep the pinned "Open on site" button in sync with the current result URL. */
 function updateOpenTradeButton() {
   const button = document.getElementById('open-trade');
@@ -1597,7 +1601,7 @@ function renderResults(result) {
       ? `<img class="coin" src="${esc(listing.price.icon)}" alt="" title="${esc(listing.price.currency)}" />`
       : '';
     const priceCurrency = currencyLabel(listing.price.currency);
-    const buyoutCurrency = currencyShort(listing.price.currency);
+    const buyoutCurrency = currencyLabel(listing.price.currency);
     const mods = (listing.mods || []).map((mod, modIndex, allMods) => {
       const label = String(mod.label || mod.type || 'explicit').toLowerCase();
       const color = MOD_COLORS[label] || MOD_COLORS[String(mod.type || '').toLowerCase()] || 'var(--muted)';
@@ -1664,6 +1668,12 @@ function renderResults(result) {
         const arrow = active ? (state.sortDir < 0 ? '↓' : '↑') : '';
         return `<button class="ggg-stat is-sortable ${active ? 'is-sorted' : ''}" type="button" data-sort-key="${key}" title="Sort by ${esc(label)}"><span>${esc(label)}:</span><strong>${formatStat(Number(listing.stats[key]), key)}</strong>${arrow ? `<span class="ggg-stat-arrow">${arrow}</span>` : ''}</button>`;
       }).join('');
+    const itemStatsButton =
+      Array.isArray(listing.mods) && listing.mods.length
+        ? `<button class="ggg-filter-stats" type="button" data-item-stats-index="${index}" title="Filter by Item Stats" aria-label="Filter by Item Stats">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h8M5 9h7M5 13h5" /><circle cx="15.2" cy="15.2" r="3.6" /><path d="m18 18 3 3" /></svg>
+          </button>`
+        : '';
     const propertyRows = (listing.preview?.properties || [])
       .map((property) => {
         const sortKey = property.key ? `prop:${property.key}` : '';
@@ -1762,6 +1772,7 @@ function renderResults(result) {
           ${descriptionHtml}
           ${buyoutLine}
           ${statChips ? `<div class="ggg-stats">${statChips}</div>` : ''}
+          ${itemStatsButton ? `<div class="ggg-filter-stats-row">${itemStatsButton}</div>` : ''}
         </div>
         <aside class="ggg-side">
           <div class="ggg-pricebox">
@@ -1814,7 +1825,7 @@ function renderResults(result) {
     });
   });
   resultsEl.querySelectorAll('[data-mod-key]').forEach((button) => {
-    button.addEventListener('click', async () => {
+    button.addEventListener('click', () => {
       const key = button.dataset.modKey;
       if (state.sortKey === 'mod' && state.sortModKey === key) state.sortDir *= -1;
       else {
@@ -1824,11 +1835,13 @@ function renderResults(result) {
       }
       state.liveHitIds.clear();
       renderResults();
-      try {
-        if (await serverSortByModifier(key)) renderResults();
-      } catch (error) {
-        note(error?.message || 'Server sort failed.');
-      }
+    });
+  });
+  resultsEl.querySelectorAll('[data-item-stats-index]').forEach((button) => {
+    button.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const listing = listings[Number(button.dataset.itemStatsIndex)];
+      if (listing) filterByItemStats(listing);
     });
   });
   resultsEl.querySelectorAll('[data-ignore-index]').forEach((button) => {
@@ -2848,6 +2861,26 @@ statQueryEl.addEventListener('focus', () => renderSuggestions({ starter: true })
 statQueryEl.addEventListener('click', () => {
   if (!statQueryEl.value.trim()) renderSuggestions({ starter: true });
 });
+queryNameEl.addEventListener('keydown', (event) => {
+  if (event.key !== 'Enter' || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  event.stopPropagation();
+  const term = queryNameEl.value.trim();
+  const first = term ? itemSuggestionsEl.querySelector('[data-item-name]') : null;
+  if (first) first.click();
+  else itemSuggestionsEl.hidden = true;
+  if (!searchOperationActive()) void runSearch();
+});
+statQueryEl.addEventListener('keydown', (event) => {
+  if (event.key !== 'Enter' || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  event.stopPropagation();
+  const term = statQueryEl.value.trim();
+  const first = term ? suggestionsEl.querySelector('[data-stat-id]') : null;
+  if (first) first.click();
+  else suggestionsEl.hidden = true;
+  if (!searchOperationActive()) void runSearch();
+});
 document.getElementById('add-stat-group')?.addEventListener('click', (event) => {
   openStatGroupMenu(event.currentTarget, { mode: 'add' });
 });
@@ -3114,6 +3147,19 @@ document.getElementById('clear-filters').addEventListener('click', async () => {
   note('Filters cleared.');
 });
 document.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' && !event.isComposing && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+    if (event.defaultPrevented || !saveDialog.hidden || !categoryDialog.hidden) return;
+    if (statGroupMenuState || !document.getElementById('stat-group-menu')?.hidden) return;
+    if (openSelect || !suggestionsEl.hidden || !itemSuggestionsEl.hidden) return;
+    const target = event.target;
+    if (target?.isContentEditable || target?.closest?.('.modal-backdrop:not([hidden])')) return;
+    const tag = String(target?.tagName || '').toLowerCase();
+    if (!['input', 'textarea', 'select'].includes(tag) && target !== document.body && target !== document.documentElement) return;
+    if (searchOperationActive()) return;
+    event.preventDefault();
+    void runSearch();
+    return;
+  }
   if (event.key !== 'Escape') return;
   if (statGroupMenuState || !document.getElementById('stat-group-menu')?.hidden) {
     closeStatGroupMenu();

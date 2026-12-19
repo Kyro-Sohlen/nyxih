@@ -3294,7 +3294,7 @@ test('Services stays slim: quiet Discord-only footer, zero links in the Services
   assert.equal(helpButton[2], 'Join the Nyxih Discord');
   assert.ok(menu.indexOf('services-menu-note') < menu.indexOf('services-menu-help'), 'help line sits after the listing-board note');
   const viewsCss = read('src/renderer/styles/views.css');
-  assert.match(viewsCss, /\.services-menu-help \{[\s\S]*?color: var\(--faint\);[\s\S]*?font-size: 12px;/);
+  assert.match(viewsCss, /\.services-menu-help \{[\s\S]*?color: var\(--faint\);[\s\S]*?font-size: 13px;/);
   assert.match(viewsCss, /\.services-menu-help-link \{[\s\S]*?color: var\(--muted\);/);
   assert.doesNotMatch(viewsCss, /services-menu-community|services-menu-link\b/);
 

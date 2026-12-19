@@ -31,7 +31,7 @@ Download the latest `Nyxih-x.y.z-setup.exe` from
 | Window | When | Size | Behaviour |
 | --- | --- | --- | --- |
 | **Lens** | while Path of Exile is focused | 56×56 | Shown while the game is focused unless **Show the floating N icon** is off in **Settings → Companion**. Press and drag the N mark to move it anywhere (position is remembered); a click without movement opens the companion. Alt-tab away and the lens hides; the tray icon remains. The **Open / hide Companion** hotkey (`Ctrl+Shift+H` default) still opens Companion while the lens is hidden. |
-| **Tray** | always | — | Tray icon with **Open Nyxih**, **Services**, **Join the Nyxih Discord**, **Tip Nyxih on Ko-fi** and **Exit Nyxih**; tooltip distinguishes focused / running / not running. |
+| **Tray** | always | — | Clicking the tray icon opens Companion. Its menu has **Services**, **Join the Nyxih Discord**, **Tip Nyxih on Ko-fi** and **Exit Nyxih**; tooltip distinguishes focused / running / not running. |
 | **Companion** | on demand | 443×682 | Opens on **Nyxih Helper** (area guide options) or **Stopwatch** (panel, timers, categories, saved runs); the campaign feed, notes, regex and settings share the same panel. The **rail footer** below Settings holds the icon-only **Discord** and official **Ko-fi cup** links; the topbar keeps only a neutral close X. The full support links live in **Settings → About**; the Services menu has a single quiet Discord help link. Hidden until you click the lens or press the **Open / hide Companion** hotkey (`Ctrl+Shift+H` default, even when the N lens is hidden). Remembers its position. |
 | **Nyxih Helper** | while the current area has guide information | fits content | Compact per-area checklist pinned over the game. Move it from its header/grip. It appears only when the area has guide information (campaign zones, hideouts, towns) and stays hidden in maps or areas with no info. Click-through is controlled from Nyxih Helper. |
 | **Price check** | on `Alt+Q` | 520 wide, fits content | First open is centered on the active display’s work area; once you move it, the remembered position wins. Shows filters and listings. Closes when you click away or press `Esc`. |
@@ -67,6 +67,34 @@ Updates** also lets you check and install manually at any time.
   corruption implicits resolve as implicits, PoE2 corruption enhancements as enchants.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
+
+## Status: 1.0.12
+
+- **Trade Search controls and stats:** the Trade Search buttons now sit above
+  the Listings count, Enter runs the search from filter inputs and
+  autocomplete selections, clicking a modifier sorts locally (no more
+  "Unknown short key" from server sorting), and a per-item **Filter by Item
+  Stats** button fills every item modifier into a new AND group.
+- **Readability:** currency names use Fontin SmallCaps; GGG item cards and the
+  compact Price Check number keep their Fontin styling, while the rest of the
+  UI keeps the existing app font. Compact Price Check listing prices use a
+  14px number and 13px currency label with full currency names, the smallest
+  body labels are at least 13px (Regex
+  Builder included; compact listing metadata stays 12px), the Price Check
+  heading is 17px in the normal title colour, and item titles are 17px.
+  Corrupted listings use a small red **C** before a tightened ilvl/time tail.
+  The GGG
+  sign-in window now shows an orange reminder that Nyxih closes it
+  automatically after login.
+- **Memory:** hidden panels now release their renderer processes after 5–20
+  minutes of disuse, and stale hidden sign-in windows after 2 minutes. Active
+  login windows, the incoming-request popup and windows with a live search are
+  never reaped.
+- **Tray menu:** the redundant **Open Nyxih** entry is gone; clicking the tray
+  icon still opens Companion.
+- Everything from 1.0.11 remains: verified PoE 1/PoE 2 login, the visible
+  character-page/overview flow, and the prior Compact Price Check, lens,
+  hotkey and Live Search improvements.
 
 ## Status: 1.0.11
 
@@ -1210,7 +1238,8 @@ Screenshots: [Companion rail + neutral close](Documentation/media/companion-topb
 - Lens, companion and price popup as separate overlay surfaces, positions persisted
   per display. **The lens only shows while a PoE client is running**; drag the N mark itself to
   move it (position remembered), click it to open the panel, opacity slider in Settings.
-  A tray icon provides **Open Nyxih** / **Exit Nyxih** when the lens is hidden.
+  The tray icon opens Companion on click and provides **Exit Nyxih** when the
+  lens is hidden.
 - Companion: zone progress from `Client.txt` (passive local log tail; updates while you play), quest checklist,
   build notes, settings. Opens **without taking focus** from the game; clicking in the
   game closes it again unless *Close when clicking away* is switched off.

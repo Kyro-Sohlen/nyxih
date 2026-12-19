@@ -82,6 +82,11 @@ test('GGG login verifies the authenticated profile, session identity and provide
   assert.match(main, /pathofexile2\.com\/my-account\/overview/);
   assert.match(finalCheck, /status\.charactersKnown !== true/);
   assert.match(finalCheck, /login-characters-timeout/);
+  // The visible sign-in window warns that Nyxih closes it by itself.
+  assert.match(main, /function showLoginWaitBanner/);
+  assert.match(main, /nyxih-login-wait-banner/);
+  assert.match(main, /close this window automatically/);
+  assert.match(main, /webContents\.on\('dom-ready'/);
   assert.match(read('src/main/trade/live-search.js'), /charactersKnown: Boolean\(login\.charactersKnown\)/);
 });
 

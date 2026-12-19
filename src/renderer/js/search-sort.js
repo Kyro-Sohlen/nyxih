@@ -90,9 +90,9 @@
   }
 
   /**
-   * GGG's sort parameter expects the stat's own domain-qualified id
-   * (e.g. `explicit.stat_123`), matching the trade site's server sort. Sending
-   * `stat.explicit.stat_123` splits as domain `stat`, which the API rejects.
+   * Legacy stat-key normaliser. Individual-stat ordering is done locally:
+   * GGG rejects stat IDs like `explicit.stat_...` as server sort short keys
+   * ("Unknown short key"), so the search window never sends them.
    */
   function statSortKey(statId) {
     return String(statId || '').trim();
@@ -170,6 +170,45 @@
     return best ? best.id : null;
   }
 
+  /**
+   * Turn a found item's modifier rows into the presence-only stat filters used
+   * by the "Filter by Item Stats" action. Dedupe by GGG stat id, with the same
+   * normalized text matching as findStatIdForModKey.
+   */
+  function statFiltersForMods(mods, meta) {
+    const info = new Map();
+    for (const group of Array.isArray(meta?.stats) ? meta.stats : []) {
+      for (const entry of Array.isArray(group?.entries) ? group.entries : []) {
+        if (!entry || typeof entry.id !== 'string') continue;
+        const prefix = String(entry.id).split('.')[0];
+        info.set(entry.id, {
+          text: entry.text || entry.id,
+          type: prefix && prefix !== group.id ? prefix : group.id || prefix || 'stat',
+          group: group.label || group.id || ''
+        });
+      }
+    }
+    const filters = [];
+    const seen = new Set();
+    for (const mod of Array.isArray(mods) ? mods : []) {
+      const key = mod?.key || mod?.text || '';
+      if (!key) continue;
+      const id = findStatIdForModKey(meta, key);
+      if (!id || seen.has(id)) continue;
+      seen.add(id);
+      const row = info.get(id);
+      filters.push({
+        id,
+        text: row?.text || mod.text || key,
+        type: row?.type || String(id).split('.')[0] || 'stat',
+        group: row?.group || '',
+        min: '',
+        max: ''
+      });
+    }
+    return filters;
+  }
+
   return {
     SERVER_SORT_KEYS,
     normalizeStatText,
@@ -178,6 +217,7 @@
     modSortValue,
     sortValue,
     sortListings,
-    findStatIdForModKey
+    findStatIdForModKey,
+    statFiltersForMods
   };
 });

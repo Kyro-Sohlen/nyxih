@@ -1,10 +1,32 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.11 (2026-12-19)
+**Status:** current as of 1.0.12 (2026-12-19)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.12 highlights (2026-12-19)
+
+- **Trade Search is more direct.** Trade buttons sit above the Listings count,
+  Enter starts a search from filter fields and autocomplete selections, and
+  per-item **Filter by Item Stats** adds all modifiers to a new AND stat group.
+- **Mod sorting is local.** Clicking a modifier reorders the loaded results
+  without sending an invalid stat key to GGG, fixing the "Unknown short key"
+  error.
+- **Readable type:** currency names use Fontin SmallCaps; the rest of the UI
+  keeps the existing app font. Compact Price Check listing prices use a 14px
+  number and 13px currency label with full currency names, the smallest body
+  labels are at least 13px
+  (listing metadata stays 12px), the Price Check heading is 17px in the normal
+  title colour, and item titles are 17px. Corrupted listings use a small red
+  **C** before the ilvl/time tail. The GGG sign-in window shows an orange
+  banner that it closes itself.
+- **Memory cleanup:** hidden panels release their renderer after 5–20 minutes
+  idle; stale hidden sign-in windows after 2 minutes. Live-search and login
+  windows are protected.
+- **Tray menu cleanup:** the redundant **Open Nyxih** entry is removed from the
+  tray context menu; left-clicking the tray icon still opens Companion.
 
 ## 1.0.11 highlights (2026-12-19)
 

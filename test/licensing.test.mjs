@@ -10,14 +10,14 @@ test('Nyxih 1.0 licence, notices, privacy, security and release docs are present
   const pkg = JSON.parse(read('package.json'));
   const version = JSON.parse(read('version.json'));
 
-  assert.equal(pkg.version, '1.0.11');
+  assert.equal(pkg.version, '1.0.12');
   assert.equal(pkg.license, 'GPL-3.0-only');
   assert.equal(pkg.repository?.url, 'https://github.com/Kyro-Sohlen/nyxih.git');
   assert.equal(pkg.homepage, 'https://github.com/Kyro-Sohlen/nyxih');
   assert.match(pkg.bugs?.url || '', /github\.com\/Kyro-Sohlen\/nyxih\/issues/);
-  assert.equal(version.latestAppVersion, '1.0.11');
-  assert.match(version.downloads.installer, /Nyxih-1\.0\.11-setup\.exe$/);
-  assert.match(version.downloads.portable, /Nyxih-1\.0\.11-portable\.exe$/);
+  assert.equal(version.latestAppVersion, '1.0.12');
+  assert.match(version.downloads.installer, /Nyxih-1\.0\.12-setup\.exe$/);
+  assert.match(version.downloads.portable, /Nyxih-1\.0\.12-portable\.exe$/);
 
   // Packaged builds carry the licence and the 1.0 notices alongside Electron's
   // own LICENSE.electron.txt / LICENSES.chromium.html.
@@ -101,7 +101,7 @@ test('Nyxih 1.0 licence, notices, privacy, security and release docs are present
   }
 
   const readme = read('README.md');
-  assert.match(readme, /^## Status: 1\.0\.11$/m);
+  assert.match(readme, /^## Status: 1\.0\.12$/m);
   assert.match(readme, /\[GPL-3\.0-only\]\(LICENSE\)/);
   assert.match(readme, /\[NOTICE\.md\]\(NOTICE\.md\)/);
   assert.match(readme, /\[PRIVACY\.md\]\(PRIVACY\.md\)/);
@@ -113,13 +113,15 @@ test('Nyxih 1.0 licence, notices, privacy, security and release docs are present
   assert.doesNotMatch(readme, /binary updates only ever \*notify\*|paste your `POESESSID`/i);
 
   const features = read('docs/FEATURES.md');
-  assert.match(features, /current as of 1\.0\.11/);
+  assert.match(features, /current as of 1\.0\.12/);
+  assert.match(features, /## 1\.0\.12 highlights/);
   assert.match(features, /## 1\.0\.11 highlights/);
   assert.match(features, /## 1\.0\.10 highlights/);
   assert.match(features, /## 1\.0\.9 highlights/);
   assert.match(features, /## 1\.0\.8 highlights/);
   assert.match(features, /## 1\.0\.7 highlights/);
   assert.match(features, /## 1\.0\.6 highlights/);
+  assert.match(read('Development/CHANGELOG.md'), /^## 1\.0\.12 - /m);
   assert.match(read('Development/CHANGELOG.md'), /^## 1\.0\.11 - /m);
   assert.match(read('Development/CHANGELOG.md'), /^## 1\.0\.10 - /m);
   assert.match(read('Development/CHANGELOG.md'), /^## 1\.0\.9 - /m);
@@ -140,8 +142,8 @@ test('Nyxih 1.0 licence, notices, privacy, security and release docs are present
   assert.doesNotMatch(settings, /never sends input to the game/);
 
   // Fontin remains attributed under its own EULA, separate from the GPL.
-  const gggCss = read('src/renderer/styles/search-ggg.css');
-  assert.match(gggCss, /Fontin by Jos Buivenga \(exljbris\)/);
-  assert.match(gggCss, /exljbris\.com\/eula\.html/);
-  assert.match(gggCss, /not covered by Nyxih's\s+GPL licence/);
+  const tokenCss = read('src/renderer/styles/tokens.css');
+  assert.match(tokenCss, /Fontin by Jos Buivenga \(exljbris\)/);
+  assert.match(tokenCss, /exljbris\.com\/eula\.html/);
+  assert.match(tokenCss, /not covered by Nyxih's\s+GPL licence/);
 });

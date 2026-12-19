@@ -29,13 +29,12 @@ function tooltip(status) {
   return `Nyxih ${app.getVersion()} — ${statusLabel(status)}`;
 }
 
-function rebuildMenu(onOpen, onExit, onServices) {
+function rebuildMenu(onExit, onServices) {
   if (!tray) return;
   tray.setContextMenu(
     Menu.buildFromTemplate([
       { label: statusLabel(lastStatus), enabled: false },
       { type: 'separator' },
-      { label: 'Open Nyxih', click: onOpen },
       { label: 'Services', click: onServices },
       { type: 'separator' },
       { label: 'Join the Nyxih Discord', click: () => openExternal(COMMUNITY_URL) },
@@ -52,7 +51,7 @@ function createTray({ onOpen, onExit, onServices, getStatus }) {
   const image = nativeImage.createFromPath(iconPath());
   tray = new Tray(image.isEmpty() ? iconPath() : image);
   tray.setToolTip(tooltip(lastStatus));
-  rebuildMenu(onOpen, onExit, onServices);
+  rebuildMenu(onExit, onServices);
   tray.on('click', onOpen);
   tray.on('double-click', onOpen);
   return tray;
@@ -62,7 +61,7 @@ function updateTray(status, handlers = {}) {
   if (!tray) return;
   lastStatus = status || lastStatus;
   tray.setToolTip(tooltip(lastStatus));
-  if (handlers.onOpen && handlers.onExit) rebuildMenu(handlers.onOpen, handlers.onExit, handlers.onServices);
+  if (handlers.onExit) rebuildMenu(handlers.onExit, handlers.onServices);
 }
 
 function destroyTray() {

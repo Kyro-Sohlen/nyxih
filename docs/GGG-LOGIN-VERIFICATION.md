@@ -1,8 +1,8 @@
 # GGG login verification
 
-**Date:** 2026-12-19  
-**Scope:** Companion GGG login for Path of Exile 1 and Path of Exile 2 (1.0.11)  
-**Status:** released in 1.0.11; login and PoE 2 character loading confirmed by the user. Fresh-account/Steam feedback is still welcome.
+**Date:** 2026-12-19
+**Scope:** Companion GGG login for Path of Exile 1 and Path of Exile 2 (1.0.11/1.0.12)
+**Status:** login/character model released in 1.0.11 and confirmed by the user; 1.0.12 adds the sign-in-window banner. Fresh-account/Steam feedback is still welcome.
 
 ## Why cookies and redirects are not enough
 
@@ -116,6 +116,11 @@ a refresh/fallback. A freshly created session can get **403** from that
 endpoint until the site's own account page has completed its permission flow,
 so Nyxih keeps the character cache populated by the visible page instead of
 blanking the list. The token never leaves the page context.
+
+1.0.12 adds an orange banner to every page in the visible sign-in window:
+the user signs in normally and Nyxih closes the window automatically after the
+profile/session/character checks. It is injected on `dom-ready`, so it is
+replaced naturally across GGG/provider navigations.
 
 ## Verification evidence
 

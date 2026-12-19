@@ -258,7 +258,7 @@ test('the budget warning is wired through GGG limits, IPC and a hidden-by-defaul
   assert.match(js, /setInterval\(\(\) => \{\s*\n\s*if \(!document\.hidden\) void refreshRateBudget\(\);\s*\n\s*\}, 1000\);/);
   assert.match(css, /\.rate-budget-row\[hidden\] \{\s*\n\s*display: none;/);
   assert.match(css, /\.rate-budget-row \{[\s\S]*?justify-content: center;/);
-  assert.match(css, /\.rate-budget-note \{[\s\S]*?font-size: 11px;/);
+  assert.match(css, /\.rate-budget-note \{[\s\S]*?font-size: 13px;/);
   assert.doesNotMatch(css, /\.rate-budget \{|rate-budget-fill|height: 2px;/);
   assert.match(css, /\.rate-budget-row\[data-state="full"\] \.rate-budget-note/);
   assert.match(main, /let rateBudgetOk = false;/);

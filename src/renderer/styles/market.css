@@ -14,26 +14,26 @@ button, input { font-family: var(--font); }
 .market-brand-mark img { width: 20px; height: 20px; object-fit: contain; display: block; }
 .market-brand div { display: flex; flex-direction: column; }
 .market-brand strong { font: 600 13px/1.2 var(--font-display); }
-.market-brand span { color: var(--faint); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.market-brand span { color: var(--faint); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
 .market-head-fields { display: flex; align-items: center; gap: 6px; flex: 1; justify-content: flex-end; }
-.market-league { color: var(--muted); font-size: 12px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.btn { height: 30px; padding: 0 10px; border: 1px solid var(--button-line); border-radius: 5px; background: var(--button-soft); color: var(--text); font-size: 12px; cursor: pointer; }
+.market-league { color: var(--muted); font-size: 13px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.btn { height: 30px; padding: 0 10px; border: 1px solid var(--button-line); border-radius: 5px; background: var(--button-soft); color: var(--text); font-size: 13px; cursor: pointer; }
 .btn:hover { border-color: var(--button-line-strong); background: var(--button-soft-hover); }
 .window-btns button { width: 28px; height: 28px; border: 0; background: transparent; color: var(--muted); font-size: 16px; cursor: pointer; }
 .window-btns button:hover { color: var(--text); background: var(--glass-3); border-radius: 4px; }
 .market-body { display: grid; grid-template-columns: 230px minmax(0,1fr); flex: 1; min-height: 0; }
 .market-side { display: flex; flex-direction: column; gap: 8px; padding: 12px 10px; border-right: 1px solid var(--stroke); background: var(--surface-deep); min-height: 0; }
-.eyebrow { color: var(--brass); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-.market-side input { height: 31px; padding: 0 9px; border: 1px solid var(--stroke); border-radius: 5px; background: var(--surface-input); color: var(--text); font-size: 12px; outline: none; }
+.eyebrow { color: var(--brass); font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.market-side input { height: 31px; padding: 0 9px; border: 1px solid var(--stroke); border-radius: 5px; background: var(--surface-input); color: var(--text); font-size: 13px; outline: none; }
 .market-side input:focus { border-color: var(--brass-line); }
 .market-items { display: flex; flex-direction: column; overflow: auto; min-height: 0; gap: 2px; }
-.market-item { display: flex; align-items: center; gap: 7px; padding: 7px 8px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--muted); font-size: 12px; text-align: left; cursor: pointer; }
+.market-item { display: flex; align-items: center; gap: 7px; padding: 7px 8px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--muted); font-size: 13px; text-align: left; cursor: pointer; }
 .market-item img { width: 24px; height: 24px; object-fit: contain; }
 .market-item:hover { color: var(--text); background: color-mix(in srgb, var(--text) 4%, transparent); }
 .market-item.is-active { border-color: var(--brass-line); color: var(--brass-bright); background: var(--brass-soft); }
 .market-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .market-results-head { display: flex; align-items: center; gap: 8px; padding: 12px 14px 7px; }
-.chip { padding: 2px 7px; border-radius: 9px; border: 1px solid var(--stroke); color: var(--faint); font-size: 12px; }
+.chip { padding: 2px 7px; border-radius: 9px; border: 1px solid var(--stroke); color: var(--faint); font-size: 13px; }
 .market-list { flex: 1; overflow: auto; padding: 0 10px 14px; }
 .market-row { display: grid; grid-template-columns: minmax(0,1fr) 92px 64px 26px; align-items: center; gap: 8px; padding: 8px; margin-bottom: 4px; border: 1px solid var(--stroke); border-radius: 7px; background: color-mix(in srgb, var(--text) 2%, transparent); }
 .market-pair { display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -41,31 +41,31 @@ button, input { font-family: var(--font); }
 .market-pair-icons img { width: 26px; height: 26px; object-fit: contain; }
 .market-pair-arrow { color: var(--faint); }
 .market-pair-copy { display: flex; flex-direction: column; min-width: 0; }
-.market-pair-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 12.5px var(--font); color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); }
-.market-pair-copy span { color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.market-pair-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-currency); font-size: 13px; font-weight: 600; color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); }
+.market-pair-copy span { color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); font-family: var(--font-currency); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .market-trend { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
 .market-spark { width: 82px; height: 22px; }
 .market-spark path { fill: none; stroke-width: 1.4; }
 .market-spark.is-up path { stroke: var(--good); }
 .market-spark.is-down path { stroke: var(--danger); }
-.market-change { font: 12px var(--mono); }
+.market-change { font: 13px var(--mono); }
 .market-change.is-up { color: var(--good); }
 .market-change.is-down { color: var(--danger); }
 .market-change.is-flat { color: var(--faint); }
-.market-volume { color: var(--muted); font: 12px var(--mono); text-align: right; }
+.market-volume { color: var(--muted); font: 13px var(--mono); text-align: right; }
 .market-star { border: 0; background: transparent; color: var(--faint); cursor: pointer; font-size: 16px; }
 .market-star.is-fav { color: var(--brass-bright); }
 .market-star:hover { color: var(--text); }
-.market-empty { padding: 20px; color: var(--faint); font-size: 12px; }
+.market-empty { padding: 20px; color: var(--faint); font-size: 13px; }
 .market-pair-setup {
   display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
   padding: 10px 14px 0;
 }
-.market-pair-setup label { display: flex; align-items: center; gap: 4px; color: var(--faint); font-size: 12px; }
+.market-pair-setup label { display: flex; align-items: center; gap: 4px; color: var(--faint); font-size: 13px; }
 .market-pair-setup select {
   height: 29px; max-width: 170px; padding: 0 7px;
   border: 1px solid var(--stroke); border-radius: 5px;
-  background: var(--surface-input); color: var(--text); font-size: 12px; outline: none;
+  background: var(--surface-input); color: var(--text); font-size: 13px; outline: none;
 }
 .market-pair-setup select:focus { border-color: var(--brass-line); }
 .pair-swap { width: 30px; padding: 0; }
@@ -76,7 +76,7 @@ button, input { font-family: var(--font); }
 .market-select-button {
   min-width: 128px; height: 29px; padding: 0 8px;
   border: 1px solid var(--stroke); border-radius: 5px;
-  background: var(--surface-input); color: var(--text); font: 12px var(--font);
+  background: var(--surface-input); color: var(--text); font: 13px var(--font);
   text-align: left; cursor: pointer;
 }
 .market-select-button:hover { border-color: var(--stroke-strong); }
@@ -88,7 +88,7 @@ button, input { font-family: var(--font); }
 .market-select-menu[hidden] { display: none; }
 .market-select-option {
   display: block; width: 100%; padding: 6px 8px; border: 0; border-radius: 4px;
-  background: transparent; color: var(--muted); font: 12px var(--font);
+  background: transparent; color: var(--muted); font: 13px var(--font);
   text-align: left; white-space: nowrap; cursor: pointer;
 }
 .market-select-option:hover { color: var(--text); background: var(--glass-3); }
@@ -99,7 +99,7 @@ button, input { font-family: var(--font); }
 .market-combo input {
   width: 150px; height: 29px; padding: 0 7px;
   border: 1px solid var(--stroke); border-radius: 5px;
-  background: var(--surface-input); color: var(--text); font-size: 12px; outline: none;
+  background: var(--surface-input); color: var(--text); font-size: 13px; outline: none;
 }
 .market-combo input:focus { border-color: var(--brass-line); }
 .market-combo-menu {
@@ -112,49 +112,49 @@ button, input { font-family: var(--font); }
 
 .market-fav-section { display: flex; flex-direction: column; gap: 4px; padding: 3px 0 5px; border-bottom: 1px solid var(--stroke); }
 .market-fav-list { display: flex; flex-direction: column; gap: 2px; max-height: 130px; overflow: auto; }
-.market-fav-empty { color: var(--faint); font-size: 12px; padding: 2px 3px; }
+.market-fav-empty { color: var(--faint); font-size: 13px; padding: 2px 3px; }
 .market-fav-row { display: flex; align-items: center; gap: 2px; }
 .market-fav-pick {
   flex: 1; min-width: 0; padding: 5px 6px; border: 1px solid transparent; border-radius: 4px;
-  background: transparent; color: var(--muted); font: 12px var(--font); text-align: left;
+  background: transparent; color: var(--muted); font: 13px var(--font); text-align: left;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
 }
-.market-fav-pick span { color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); font: 12px var(--mono); }
+.market-fav-pick span { color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); font: 13px var(--mono); }
 .market-fav-pick:hover { color: var(--text); border-color: var(--stroke); background: color-mix(in srgb, var(--text) 4%, transparent); }
 .market-fav-remove { width: 20px; height: 22px; padding: 0; border: 0; background: transparent; color: var(--faint); cursor: pointer; }
 .market-fav-remove:hover { color: var(--danger); }
 
 /* readable Market type scale */
 .market-shell { font-size: 13px; }
-.market-league { font-size: 12.5px; }
+.market-league { font-size: 13px; }
 .btn { height: 32px; padding: 0 12px; font-size: 13px; }
 .market-body { grid-template-columns: 262px minmax(0,1fr); }
-.eyebrow { font-size: 12px; letter-spacing: .11em; }
+.eyebrow { font-size: 13px; letter-spacing: .11em; }
 .market-side { padding: 14px 12px; gap: 10px; }
 .market-side input { height: 34px; font-size: 13px; padding: 0 10px; }
 .market-item { gap: 9px; padding: 8px 9px; font-size: 13.5px; }
 .market-item img { width: 27px; height: 27px; }
 .market-fav-list { max-height: 145px; }
-.market-fav-pick { font-size: 12.5px; padding: 6px 7px; }
-.market-fav-pick span { font-size: 12px; }
-.market-fav-empty { font-size: 12px; }
+.market-fav-pick { font-size: 13px; padding: 6px 7px; }
+.market-fav-pick span { font-size: 13px; }
+.market-fav-empty { font-size: 13px; }
 .market-pair-setup { gap: 7px; padding: 12px 16px 0; }
-.market-pair-setup label { font-size: 12px; gap: 6px; }
+.market-pair-setup label { font-size: 13px; gap: 6px; }
 .market-combo input { width: 178px; height: 32px; font-size: 13px; padding: 0 9px; }
 .market-select-option { font-size: 13px; padding: 7px 9px; }
 .market-results-head { padding: 13px 16px 8px; }
-.chip { font-size: 12px; padding: 2px 8px; }
+.chip { font-size: 13px; padding: 2px 8px; }
 .market-list { padding: 0 12px 16px; }
 .market-row { grid-template-columns: minmax(0,1fr) 104px 78px 28px; gap: 10px; padding: 10px; margin-bottom: 5px; }
 .market-pair-icons img { width: 31px; height: 31px; }
 .market-icon-fallback { width: 27px; height: 27px; }
 .market-icon-fallback svg { width: 19px; height: 19px; }
 .market-pair-copy strong { font-size: 14.5px; }
-.market-pair-copy span { font-size: 12px; margin-top: 2px; }
-.market-pair-copy span b { font-size: 12px; }
+.market-pair-copy span { font-size: 13px; margin-top: 2px; }
+.market-pair-copy span b { font-size: 13px; }
 .market-spark { width: 92px; height: 25px; }
-.market-change { font-size: 12px; }
-.market-volume { font-size: 12px; }
+.market-change { font-size: 13px; }
+.market-volume { font-size: 13px; }
 .market-star { font-size: 19px; }
 
 /* one more readable step on the remaining small Market text */
@@ -163,11 +163,11 @@ button, input { font-family: var(--font); }
 .market-pair-copy span b { font-size: 13px; }
 .market-item { font-size: 15px; }
 .market-fav-pick { font-size: 14px; }
-.market-fav-pick span { font-size: 12px; }
+.market-fav-pick span { font-size: 13px; }
 .market-fav-empty, .market-side input, .market-combo input { font-size: 14px; }
-.market-change { font-size: 12px; }
-.market-volume { font-size: 12.5px; }
-.chip { font-size: 12px; }
+.market-change { font-size: 13px; }
+.market-volume { font-size: 13px; }
+.chip { font-size: 13px; }
 .market-row { padding: 11px 10px; }
 .market-pair-icons img { width: 33px; height: 33px; }
 
@@ -182,7 +182,7 @@ button, input { font-family: var(--font); }
 .market-history-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .market-history-head strong { font: 600 14px var(--font); color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); }
 .market-history-head .is-up { color: var(--good); } .market-history-head .is-down { color: var(--danger); } .market-history-head .is-flat { color: var(--faint); }
-.market-history-now { margin-left: auto; color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); font: 12px var(--mono); }
+.market-history-now { margin-left: auto; color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); font: 13px var(--mono); }
 .market-history-chart { display: block; width: 100%; height: 120px; margin-top: 6px; overflow: visible; }
 .market-history-grid { stroke: var(--stroke); stroke-width: 1; }
 .market-history-line { fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
@@ -191,20 +191,20 @@ button, input { font-family: var(--font); }
 .market-history-area { fill: color-mix(in srgb, var(--good) 12%, transparent); stroke: none; }
 .market-history-chart.is-down .market-history-area { fill: color-mix(in srgb, var(--danger) 10%, transparent); }
 .market-history-dot { fill: var(--brass-bright); stroke: var(--surface-solid); stroke-width: 1.5; }
-.market-history-foot { display: flex; gap: 14px; flex-wrap: wrap; color: var(--faint); font: 12px var(--mono); }
-.market-history-empty { padding: 10px 12px; color: var(--faint); font-size: 12px; }
+.market-history-foot { display: flex; gap: 14px; flex-wrap: wrap; color: var(--faint); font: 13px var(--mono); }
+.market-history-empty { padding: 10px 12px; color: var(--faint); font-size: 13px; }
 
 /* history range selector */
 .market-range-row { display: flex; align-items: center; gap: 8px; padding: 8px 16px 0; }
 .market-ranges { display: flex; gap: 3px; padding: 2px; border: 1px solid var(--stroke); border-radius: 6px; background: var(--surface-well); }
 .market-ranges button {
   min-width: 34px; height: 25px; padding: 0 7px; border: 1px solid transparent; border-radius: 4px;
-  background: transparent; color: var(--faint); font: 600 12px var(--font); cursor: pointer;
+  background: transparent; color: var(--faint); font: 600 13px var(--font); cursor: pointer;
 }
 .market-ranges button:hover { color: var(--text); background: var(--glass-3); }
 .market-ranges button.is-active { color: var(--brass-bright); border-color: var(--brass-line); background: var(--brass-soft); }
 .market-ranges button:disabled { opacity: .55; cursor: default; }
-.market-range-note { color: var(--faint); font: 12px var(--mono); }
+.market-range-note { color: var(--faint); font: 13px var(--mono); }
 .market-list.is-loading { opacity: .48; pointer-events: none; }
 
 .market-fav-pick { display: flex; align-items: center; gap: 5px; }
@@ -212,6 +212,6 @@ button, input { font-family: var(--font); }
 .market-fav-icons img { width: 21px; height: 21px; object-fit: contain; }
 .market-fav-icons .market-icon-fallback { width: 19px; height: 19px; }
 .market-fav-icons .market-icon-fallback svg { width: 13px; height: 13px; }
-.market-fav-rate { margin-left: auto; color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); font: 12px var(--mono); }
+.market-fav-rate { margin-left: auto; color: var(--currency-text, var(--poe-rarity-currency, #a99c80)); font: 13px var(--mono); }
 
 .btn.is-mode-active { color: var(--button-fg); border-color: var(--button-line-strong); background: var(--button-bg); }

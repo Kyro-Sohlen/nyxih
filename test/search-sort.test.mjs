@@ -10,7 +10,8 @@ const {
   statSortKey,
   modSortValue,
   sortListings,
-  findStatIdForModKey
+  findStatIdForModKey,
+  statFiltersForMods
 } = require('../src/renderer/js/search-sort.js');
 
 const META = {
@@ -70,6 +71,24 @@ test('server sort keys use the stat domain-qualified id, never a stat.* prefix',
   assert.equal(canonicalStatKey('energy-shield'), 'energyShield');
   assert.equal(canonicalStatKey('evasion-rating'), 'evasion');
   assert.equal(canonicalStatKey('dps'), 'dps');
+});
+
+test('Filter by Item Stats maps every unique item modifier to a presence filter', () => {
+  const filters = statFiltersForMods(
+    [
+      { key: '#% increased Elemental Damage with Attacks', text: '23% increased Elemental Damage with Attacks' },
+      { key: 'Adds # to # Physical Damage', text: 'Adds 6 to 10 Physical Damage' },
+      { key: 'unmapped local text', text: 'Unmapped local text' },
+      { key: 'Adds 6 to 10 Physical Damage', text: 'Adds 6 to 10 Physical Damage' }
+    ],
+    META
+  );
+  assert.deepEqual(
+    filters.map((entry) => entry.id),
+    ['explicit.stat_387439868', 'explicit.stat_1940865751']
+  );
+  assert.equal(filters[0].type, 'explicit');
+  assert.equal(filters.every((entry) => entry.min === '' && entry.max === ''), true);
 });
 
 test('sortListings reorders by stats, modifiers, properties and item level', () => {
@@ -135,7 +154,8 @@ test('the search window loads the helpers and no longer calls undefined sort fun
   assert.doesNotMatch(source, /function normalizeStatText\s*\(/);
   assert.doesNotMatch(source, /function canonicalStatKey\s*\(/);
   assert.doesNotMatch(source, /sortKey:\s*`stat\.\$\{statId\}`/);
-  assert.match(source, /statSortKey\(statId\)/);
+  assert.doesNotMatch(source, /serverSortByModifier/);
+  assert.doesNotMatch(source, /statSortKey\(statId\)/);
   assert.match(source, /renderResults\(\);\s*[\s\S]{0,220}serverSortByKey/);
   assert.match(helper, /function normalizeStatText\s*\(/);
   assert.match(helper, /function canonicalStatKey\s*\(/);

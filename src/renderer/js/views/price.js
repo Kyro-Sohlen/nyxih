@@ -75,9 +75,9 @@ function commerceBlockHtml(result, ctx = {}) {
 function priceHtml(price) {
   const amount = typeof price.amount === 'number' ? price.amount : Number(price.amount);
   const rounded = Number.isInteger(amount) ? String(amount) : amount.toFixed(2).replace(/0$/, '');
-  // Compact Price Check rows follow the GGG preview wording (5 Divine,
-  // 125 Chaos) instead of tiny coin icons; the wider GGG cards keep their icons.
-  const label = gggCurrencyShort(price.currency) || currency(price.currency);
+  // Compact Price Check rows use the full GGG currency name (5 Divine Orb,
+  // 125 Chaos Orb) instead of tiny coin icons; the wider GGG cards keep icons.
+  const label = gggCurrencyLabel(price.currency) || currency(price.currency);
   return `<span class="price"><span class="price-amount">${esc(rounded)}</span><em>${esc(label)}</em></span>`;
 }
 
@@ -173,8 +173,7 @@ function listingHtml(listing, openSet, game = 'poe1') {
   const stateLabel = showState && listing.corrupted ? 'Corrupted' : '';
   const middleBits = [
     qualityLabel ? `<span class="listing-quality">${esc(qualityLabel)}</span>` : '',
-    cardLabel ? `<span class="listing-quality">${esc(cardLabel)}</span>` : '',
-    stateLabel ? `<span class="listing-state is-corrupted">${esc(stateLabel)}</span>` : ''
+    cardLabel ? `<span class="listing-quality">${esc(cardLabel)}</span>` : ''
   ].filter(Boolean);
 
   return `
@@ -183,6 +182,7 @@ function listingHtml(listing, openSet, game = 'poe1') {
         ${priceHtml(listing.price)}
         <span class="listing-middle">${middleBits.join('')}</span>
         <span class="listing-tail">
+          ${stateLabel ? '<span class="listing-state is-corrupted" title="Corrupted" aria-label="Corrupted">C</span>' : ''}
           <span class="listing-ilvl">${esc(ilvlLabel)}</span>
           <span class="listing-age" ${listing.indexed ? `title="${esc(new Date(listing.indexed).toLocaleString())}"` : ''}>${esc(ageLabel)}</span>
         </span>
@@ -260,19 +260,39 @@ const GGG_CURRENCY_NAMES = {
   exalted: 'Exalted Orb',
   regal: 'Regal Orb',
   alch: 'Orb of Alchemy',
+  alchemy: 'Orb of Alchemy',
   vaal: 'Vaal Orb',
   annul: 'Orb of Annulment',
-  mirror: 'Mirror of Kalandra'
+  annulment: 'Orb of Annulment',
+  mirror: 'Mirror of Kalandra',
+  transmute: 'Orb of Transmutation',
+  transmutation: 'Orb of Transmutation',
+  aug: 'Orb of Augmentation',
+  augment: 'Orb of Augmentation',
+  augmentation: 'Orb of Augmentation',
+  alteration: 'Orb of Alteration',
+  chance: 'Orb of Chance',
+  scouring: 'Orb of Scouring',
+  blessed: 'Blessed Orb',
+  regret: 'Orb of Regret',
+  chromatic: 'Chromatic Orb',
+  jeweller: "Jeweller's Orb",
+  jewellers: "Jeweller's Orb",
+  fusing: 'Orb of Fusing',
+  binding: 'Orb of Binding',
+  unmaking: 'Orb of Unmaking',
+  horizon: 'Orb of Horizons',
+  harbinger: "Harbinger's Orb",
+  engineers: "Engineer's Orb",
+  ancient: 'Ancient Orb',
+  scroll: 'Scroll of Wisdom',
+  wisdom: 'Scroll of Wisdom'
 };
 
 function gggCurrencyLabel(code) {
   const raw = String(code || '').trim();
   const key = raw.toLowerCase().replace(/[^a-z0-9]+/g, '');
   return GGG_CURRENCY_NAMES[key] || (/\borb\b/i.test(raw) ? raw : `${raw || 'Currency'} Orb`);
-}
-
-function gggCurrencyShort(code) {
-  return gggCurrencyLabel(code).replace(/\s+Orb$/i, '');
 }
 
 /**
@@ -530,10 +550,10 @@ function gggListingDetailHtml(listing) {
   const priceAmount = Number.isFinite(Number(listing.price?.amount))
     ? Number(listing.price.amount)
     : listing.price?.amount;
-  const shortCurrency = gggCurrencyShort(listing.price?.currency);
+  const fullCurrency = gggCurrencyLabel(listing.price?.currency);
   const buyout =
     priceAmount !== undefined && listing.price?.currency
-      ? `<div class="ggg-buyout">${esc(`-B/O ${priceAmount} ${shortCurrency}`)}</div>`
+      ? `<div class="ggg-buyout">${esc(`-B/O ${priceAmount} ${fullCurrency}`)}</div>`
       : '';
   const stats = [
     ['dps', 'DPS'],

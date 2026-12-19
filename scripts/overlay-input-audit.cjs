@@ -1009,12 +1009,12 @@ check(
   'basic/Lesser rune stats must stay unticked in default queries; high-tier runes/soul cores and Elemental Damage with Attacks are eligible'
 );
 check(
-  'Trade Search stat ordering works: defined helpers, correct server key and instant local reorder',
+  'Trade Search stat ordering works: defined helpers and instant local reorder (no server stat sort)',
   read('src/renderer/search.html').includes('./js/search-sort.js') &&
     read('src/renderer/search.html').indexOf('./js/search-sort.js') <
       read('src/renderer/search.html').indexOf('./js/search.js') &&
     read('src/renderer/js/search.js').includes('window.NyxihSearchSort') &&
-    read('src/renderer/js/search.js').includes('statSortKey(statId)') &&
+    read('src/renderer/js/search.js').includes('serverSortByModifier') === false &&
     read('src/renderer/js/search.js').includes('`stat.${statId}`') === false &&
     read('src/renderer/js/search-sort.js').includes('function normalizeStatText') &&
     read('src/renderer/js/search-sort.js').includes('function canonicalStatKey') &&
@@ -1022,7 +1022,7 @@ check(
     read('src/renderer/js/search-sort.js').includes('function sortListings') &&
     read('test/search-sort.test.mjs').includes('server sort keys use the stat domain-qualified id') &&
     read('test/search-sort.test.mjs').includes('sortListings reorders by stats, modifiers, properties and item level'),
-  'the missing normalizeStatText/canonicalStatKey helpers caused every stat click to throw before reordering; restore them, sort locally first and send domain-qualified stat sort keys'
+  'the missing normalizeStatText/canonicalStatKey helpers caused every stat click to throw before reordering; restore them and keep individual-stat ordering local because GGG rejects stat ID sort short keys'
 );
 check(
   'Trade Search cards match GGG: unframed art left, tooltip middle, trade panel right, hover affix tier/ranges',
@@ -1075,7 +1075,7 @@ check(
     read('src/renderer/styles/search-ggg.css').includes('.ggg-mod:hover .ggg-tier-hover') &&
     read('src/renderer/styles/search-ggg.css').includes('.ggg-mod:hover .ggg-name-hover') &&
     read('src/renderer/styles/search-ggg.css').includes('.ggg-tier-hover,\n.ggg-name-hover { display: none; }') &&
-    read('src/renderer/styles/search-ggg.css').includes('font: 400 12px/1.2 var(--ggg-sc-font)') &&
+    read('src/renderer/styles/search-ggg.css').includes('font: 400 13px/1.2 var(--ggg-sc-font)') &&
     read('src/renderer/styles/search-ggg.css').includes('@container trade-results') &&
     read('src/renderer/styles/search-ggg.css').includes('max-width: 1070px;') &&
     read('src/renderer/styles/search-ggg.css').includes('grid-template-columns: 222px minmax(0, 1fr)') &&
@@ -1094,8 +1094,9 @@ check(
     read('src/renderer/styles/search-ggg.css').includes('--ggg-sc-font: "Fontin SmallCaps"') &&
     read('src/renderer/styles/search-ggg.css').includes('--ggg-rune: var(--poe-mod-rune)') &&
     read('src/renderer/styles/search-ggg.css').includes('--ggg-corrupt: var(--poe-mod-corrupt)') &&
-    read('src/renderer/styles/search-ggg.css').includes('@font-face') &&
-    read('src/renderer/styles/search-ggg.css').includes('font-family: "Fontin SmallCaps"') &&
+    read('src/renderer/styles/tokens.css').includes('@font-face') &&
+    read('src/renderer/styles/tokens.css').includes('font-family: "Fontin SmallCaps"') &&
+    read('src/renderer/styles/tokens.css').includes('--font-currency: "Fontin SmallCaps"') &&
       read('src/renderer/styles/search-ggg.css').includes('.result-card.ggg-card .ggg-layout > .ggg-info {\n  background: rgba(0, 0, 0, 0.70);\n}') &&
       read('src/renderer/styles/search-ggg.css').includes('.result-card.ggg-card .ggg-layout > .ggg-item,\n.result-card.ggg-card .ggg-layout > .ggg-side {\n  background: rgba(0, 0, 0, 0.50);\n}') &&
       read('src/renderer/styles/search-ggg.css').includes('.result-card.ggg-card.rarity-frame-unique {\n  border-color: color-mix(in srgb, var(--poe-rarity-unique) 48%, transparent);\n  background: transparent;\n}') &&
@@ -1184,7 +1185,7 @@ check(
     read('test/search-card.test.mjs').includes('affix hover data shows tier, roll ranges and mod names like GGG') &&
     read('test/search-card.test.mjs').includes('Fontin small caps, white/element values, cyan runes, sockets on art and the current glass card') &&
     read('test/search-card.test.mjs').includes('rarity tinting, centred rune sockets, granted skills, league default and Open in Trade wiring') &&
-    read('test/search-card.test.mjs').includes('Search controls sit in the bottom footer') &&
+    read('test/search-card.test.mjs').includes('Search controls sit above the Listings count') &&
     read('test/search-card.test.mjs').includes('PoE2 trade links use the new pathofexile2.com site') &&
     read('test/search-card.test.mjs').includes('Trade Search defaults to Instant Buyout'),
   'trade listings should show icon left, centered item tooltip with left tier/range + right mod-name hover, and price/seller/actions right'
@@ -2614,7 +2615,7 @@ check(
       css.includes('.rate-budget-row[hidden] {') &&
       css.includes('justify-content: center;') &&
       css.includes('.rate-budget-note {') &&
-      css.includes('font-size: 11px;') &&
+      css.includes('font-size: 13px;') &&
       css.includes('.rate-budget {') === false &&
       css.includes('rate-budget-fill') === false &&
       css.includes('.rate-budget-row[data-state="full"] .rate-budget-note') &&
@@ -2805,7 +2806,7 @@ check(
       servicesMenu.includes('services-menu-tip') === false &&
       servicesMenu.includes('services-menu-link') === false &&
       viewsCss.includes('.services-menu-help {') &&
-      viewsCss.includes('font-size: 12px;') &&
+  viewsCss.includes('font-size: 13px;') &&
       viewsCss.includes('.services-menu-help-link {') &&
       viewsCss.includes('color: var(--muted);') &&
       viewsCss.includes('text-decoration: underline;') &&
@@ -2886,7 +2887,7 @@ check(
       /services-side-community|services-menu-community|#about-tip|#btn-tip/i.test(designDoc) === false
     );
   })(),
-  'SLIM rail: Settings -> hairline -> Discord (22px SVG) -> official Ko-fi white cup in the rail footer, close-only topbar with neutral hover (no red), official dark Ko-fi banner + Discord/Repository + tips note in About, one quiet muted Discord help line in the Services menu footer, no Ko-fi/sidebar community block or external links in the Services window, and unchanged tray entries — all explicit-click https-only, absent from minimal overlays/popups/forms, and verified by the startup smoke'
+  'SLIM rail: Settings -> hairline -> Discord (22px SVG) -> official Ko-fi white cup in the rail footer, close-only topbar with neutral hover (no red), official dark Ko-fi banner + Discord/Repository + tips note in About, one quiet muted Discord help line in the Services menu footer, no Ko-fi/sidebar community block or external links in the Services window, and the tray menu without a redundant Open Nyxih entry — all explicit-click https-only, absent from minimal overlays/popups/forms, and verified by the startup smoke'
 );
 check(
   'Tray exposes Discord and Ko-fi support links through shell.openExternal only on click',
@@ -2898,7 +2899,7 @@ check(
       tray.includes("const SUPPORT_URL = 'https://ko-fi.com/nyxih'") &&
       tray.includes('function openExternal(url)') &&
       tray.includes('Promise.resolve(shell.openExternal(url)).catch(() => {})') &&
-      tray.includes("{ label: 'Open Nyxih', click: onOpen }") &&
+      tray.includes("label: 'Open Nyxih'") === false &&
       tray.includes("{ label: 'Services', click: onServices }") &&
       tray.includes("{ label: 'Join the Nyxih Discord', click: () => openExternal(COMMUNITY_URL) }") &&
       tray.includes("{ label: 'Tip Nyxih on Ko-fi', click: () => openExternal(SUPPORT_URL) }") &&
@@ -2913,7 +2914,7 @@ check(
       read('test/community-links.test.mjs').includes('community links: tray menu exposes Discord + Ko-fi through shell.openExternal (click-only)')
     );
   })(),
-  'The tray menu must add Join the Nyxih Discord and Tip Nyxih on Ko-fi between Services and Exit, each opening its exact https URL through shell.openExternal only when clicked (never on startup)'
+  'The tray menu must not repeat Open Nyxih (the tray icon click already opens it); it adds Join the Nyxih Discord and Tip Nyxih on Ko-fi between Services and Exit, each opening its exact https URL through shell.openExternal only when clicked (never on startup)'
 );
 
 check(

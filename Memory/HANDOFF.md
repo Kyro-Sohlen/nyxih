@@ -2,15 +2,68 @@
 
 **Last updated:** 2026-12-19 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.11** — published 2026-12-19 02:52 UTC (03:52 CET)
-**Working tree / main:** 1.0.11 released (`9e44834b`, tag `v1.0.11`); the release record commit follows this file, after which the tree is clean. 1.0.10 is superseded.
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at release commit `9e44834b`; tag `v1.0.11`
+**Working tree / main:** latest published release is **1.0.11** (`9e44834b`, tag `v1.0.11`, record `21997e1b`). `main` now carries the **1.0.12** prep work (test build; not tagged or released) awaiting final smoke/confirmation. 1.0.10 is superseded.
+**Repo:** `C:\AI\Projects\Nyxih` — `main` includes the 1.0.12 prep commit; latest published tag `v1.0.11`
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.11
-**Installed app:** 1.0.11.0 local test build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-128; same source as the release; running for the user)
+**Installed app:** 1.0.12.0 local test build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-138; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
 
-## 1.0.11 — released 2026-12-19 (latest)
+## 1.0.12 — test build, awaiting final smoke/user confirmation (not released)
+
+- **Requested:** sign-in wait banner; Fontin SmallCaps for currencies and Fontin
+  Regular elsewhere; raise the smallest labels (Regex Builder felt too small);
+  Enter-to-search and trade buttons above the Listings count; fix the
+  `Unknown short key` mod-sort error; add Filter by Item Stats; investigate
+  18 Nyxih/Electron processes and 1.3 GB RAM.
+- **Trade Search:** toolbar (Live/Search/Clear/Hide filters/Save/Open on site)
+  moved above Listings; Enter submits from fields/suggestions/select choices;
+  mod clicks sort locally (server stat-ID sort removed); each result has a
+  GGG-style Filter by Item Stats button that maps all item mods into a new AND
+  group (presence filters) and runs the search. Unit/source tests cover the
+  mapping.
+- **Typography:** Fontin faces moved from `search-ggg.css` to `tokens.css` so
+  all windows can load them, but `--font`/`--font-display` were reverted to the
+  original Segoe UI fonts (the user's "Fontin Regular everywhere?" was a
+  question, not a request). `--font-currency` is Fontin SmallCaps and is used
+  by compact Price Check labels, GGG-card currencies, Services price notes,
+  Live Search prices, Market pairs, legacy result currency, currency values and
+  bulk currency names. Compact Price Check numbers use Fontin Regular at 14px
+  and the SmallCaps currency label at 13px on the same baseline; price labels are written in full
+  (`Orb of Transmutation`, `Orb of Augmentation`, etc.) in compact rows and
+  GGG buyout lines. The Price Check listing-header
+  `LISTINGS` and `CORRUPTED` metadata labels are 12px. Every CSS/HTML font
+  declaration of 12/12.5px was raised to 13px (568 CSS + 14 HTML occurrences);
+  tests enforce the 13px floor except those two listing labels. The Price Check
+  header eyebrow and item titles are 17px; the header uses `--title` instead of
+  13px brass. Corrupted rows use a red `C` before the item level, with the
+  ilvl/age tail tightened. The optional full-item-name expansion was skipped at the user's
+  request because the clipboard only carries `Greentusk`.
+- **Memory:** hidden secondary windows now release their renderer after 5 min
+  (fast panels) or 20 min (form/state panels); stale hidden pathofexile sign-in
+  windows after 2 min when no login is active. Core windows, incoming-request,
+  active login and live-search windows are protected; show/hide events reset
+  the idle clock. The screenshot's 18-process group included visible smoke/probe
+  processes; a fresh normal launch of this build measured 9 Nyxih processes
+  (~956 MB working set, ~469 MB private) with Price Check hidden.
+- **Tray menu:** removed the redundant `Open Nyxih` item; left-click and
+  double-click on the tray icon still open Companion, and Services, Discord,
+  Ko-fi and Exit remain in the menu.
+- **Verification:** 567/567 tests; overlay input audit 126; validate:data 2/31;
+  notes checker ok. `dist-138/Nyxih-1.0.12-setup.exe` (145,533,143 bytes;
+  SHA-256 `D3E3BAA89A205C5E99877900B2218C0E9636596CE45DC12945A62E741DBEE6C3`)
+  installed as 1.0.12.0. Computed-style probe confirms Segoe UI for the app,
+  17px `--title` Price Check heading, 17px item title, 12px `LISTINGS` and
+  red-C marker, 14px Fontin amount + 13px Fontin SmallCaps currency with full
+  names, a shared baseline and a 56px/84px ilvl/age tail. A prior live Services-menu capture
+  confirmed Fontin rendering in the shipped CSS.
+  Final source/installed smoke was not run after the user was disrupted by the
+  earlier visible smoke; run it before publishing.
+- **Next:** final smoke; then tag/release 1.0.12 per the release checklist.
+  1.0.11 remains latest published.
+
+## 1.0.11 — released 2026-12-19
 
 - **PoE 2 login stuck fix:** fresh login reached the signed-in
   `pathofexile2.com` home page while Companion stayed on "Waiting for GGG

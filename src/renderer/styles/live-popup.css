@@ -9,7 +9,7 @@ body {
 
 .live-popup-body {
   color: var(--text);
-  font: 12px/1.25 "Segoe UI", "Inter", system-ui, sans-serif;
+  font: 13px/1.25 "Segoe UI", "Inter", system-ui, sans-serif;
   user-select: none;
   -webkit-user-select: none;
   cursor: default;
@@ -131,7 +131,7 @@ body {
   min-width: 0;
   overflow: hidden;
   color: var(--text);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.02em;
   text-overflow: ellipsis;
@@ -152,7 +152,7 @@ body {
   border-radius: 5px;
   background: transparent;
   color: var(--muted);
-  font: 600 12px/1 "Segoe UI", system-ui, sans-serif;
+  font: 600 13px/1 "Segoe UI", system-ui, sans-serif;
   cursor: pointer;
 }
 
@@ -288,7 +288,8 @@ body {
   max-width: 108px;
   overflow: hidden;
   color: var(--currency-text, var(--poe-rarity-currency, #a99c80));
-  font-size: 12px;
+  font-family: var(--font-currency);
+  font-size: 13px;
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -309,7 +310,7 @@ body {
   border-radius: 5px;
   background: var(--brass-soft);
   color: var(--brass-bright);
-  font: 600 12px/1 "Segoe UI", system-ui, sans-serif;
+  font: 600 13px/1 "Segoe UI", system-ui, sans-serif;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -327,7 +328,7 @@ body {
 .lp-empty {
   justify-content: center;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   font-style: italic;
   text-align: center;
   white-space: nowrap;
@@ -348,7 +349,7 @@ body {
 
 .lp-foot-count {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -362,7 +363,7 @@ body {
   border-radius: 5px;
   background: var(--glass-3);
   color: var(--muted);
-  font: 600 12px/1 "Segoe UI", system-ui, sans-serif;
+  font: 600 13px/1 "Segoe UI", system-ui, sans-serif;
   cursor: pointer;
 }
 
