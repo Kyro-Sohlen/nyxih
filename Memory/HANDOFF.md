@@ -1,16 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-19 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.10** — published 2026-12-19 01:26 UTC (02:26 CET)
-**Working tree / main:** 1.0.10 released (`4b63d9ad`, tag `v1.0.10`, record `5f46960f`); local working tree has uncommitted **1.0.11** work built as a test installer and awaiting a real fresh-login retest (not released/tagged). 1.0.9 is superseded.
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.10 record `5f46960f`; tag `v1.0.10`
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.10
-**Installed app:** 1.0.11 local test build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-126; running for the user)
+**Current published release:** **Nyxih 1.0.11** — published 2026-12-19 02:52 UTC (03:52 CET)
+**Working tree / main:** 1.0.11 released (`9e44834b`, tag `v1.0.11`); the release record commit follows this file, after which the tree is clean. 1.0.10 is superseded.
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at release commit `9e44834b`; tag `v1.0.11`
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.11
+**Installed app:** 1.0.11.0 local test build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-128; same source as the release; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
 
-## 1.0.11 — test build (visible-overview fix), awaiting fresh-login retest (not released)
+## 1.0.11 — released 2026-12-19 (latest)
 
 - **PoE 2 login stuck fix:** fresh login reached the signed-in
   `pathofexile2.com` home page while Companion stayed on "Waiting for GGG
@@ -37,18 +37,27 @@
   version/NOTICE, licensing tests, GGG login verification doc and 1.0.11 notes
   updated. 1.0.10 release history remains intact.
 - **Verification:** 563/563 tests; audit 126; validate:data 2/31; notes checker
-  ok. Source smoke (earlier draft) 99 flags after a known lens-flake retry.
-  Final `dist-127/Nyxih-1.0.11-setup.exe` (145,527,679 bytes; SHA-256
-  `6148B5AAAFBA3D1F220A74747C61809F9F20D595C0B5D3B6889B74E1DD044DED`)
-  installed as 1.0.11.0; installed smoke `SMOKE_OK`, Price 262/63 ms, 0
-  renderer errors, 99 flags. Source files in build match.
+  ok. Source smoke 99 flags (after a known lens-flake retry). Final
+  `dist-128/Nyxih-1.0.11-setup.exe` (145,527,827 bytes; SHA-256
+  `5C4BB480FFBF8A1992687EC7FD20E59267154C74C4DEF6F586932D9B3C49F130`)
+  installed as 1.0.11.0; installed smoke `SMOKE_OK`, Price 266/63 ms, 0 renderer
+  errors, 99 flags.
+- **User confirmation:** the user's fresh PoE 2 login on this build completed and
+  populated characters ("it worked now :)"); they are testing 1.0.11 with
+  users/streamer.
+- **Release:** CI run `50433732379` success; release published with setup
+  145,540,484 bytes SHA-256 `95de06034d0c4af2141ebf9709b235327de75464d87f1852f80fd04dfb458bcc`,
+  portable 129,887,206 bytes SHA-256
+  `4289d88473f42ea175c9a60b04800fda6b66b9266cb55832ea0c7ce145156747`,
+  blockmap 152,198 bytes, latest.yml 342. Custom release notes published.
 - State backups: `.smoke/backup-111-20261219-0250` (before earlier smoke) and
-  `.smoke/backup-login-110b-20261219-0305` (user's logged-in state from the
-  403 screenshot, restored). Regex 2 custom files intact. The saved site
-  session was invalidated during probing; the user must log in once more.
-- **Next:** fresh-login retest. If it passes, commit `Release Nyxih 1.0.11`,
-  push, tag `v1.0.11`, CI, notes, assets and record. **1.0.10 remains the latest
-  published release.**
+  `.smoke/backup-login-110b-20261219-0305` (user's logged-in 403 state,
+  restored). Regex 2 custom files intact.
+- **Next / requested after release:** login-window wait banner; Fontin/equal-size
+  compact currency text; raise smallest text sizes; Enter-to-search and move
+  Trade Search buttons above the Listings count; fix "Unknown short key" when
+  sorting by a mod; add per-item "Filter by Item Stats". These are queued for
+  1.0.12.
 
 ## 1.0.10 — released 2026-12-19 (latest public release)
 
