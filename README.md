@@ -68,6 +68,20 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.11
+
+- **PoE 2 login/character fix.** After the OAuth callback, the visible login
+  window loads the account characters page (overview fallback) and lets GGG populate its character cache;
+  the hidden reader never loads the overview. Login waits for the character
+  list (with a 20-second grace period) before closing, so the account view no
+  longer stays on "Waiting for GGG login..." or shows a logged-in account with
+  no characters. The site's DPoP character API remains as a refresh/fallback
+  and preserves an existing cache on 403. Legacy profile verification and
+  account/session identity matching remain in place.
+- Everything from 1.0.10 remains: compact text prices, hideable N lens, F1–F24
+  and Shift+letter hotkeys, Live Search popup controls and identity-verified
+  GGG login.
+
 ## Status: 1.0.10
 
 - **Compact Price Check prices are text now.** Price Check listing rows show

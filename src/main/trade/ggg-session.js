@@ -24,13 +24,14 @@ const ORIGIN = {
   poe2: 'https://pathofexile2.com/'
 };
 
-// The PoE 2 character cache is only fetched by the site's account overview /
-// character list pages. The home page stores the account but not
-// `common.characters-pcache`, which made the account view look empty right
-// after a successful login even though the account was signed in.
+// PoE 2 auth is cookie + localStorage session based. Character rows normally
+// come from the site's `common.characters-pcache`, populated when the visible
+// login window loads its account overview after OAuth. Hidden readers are
+// Cloudflare-challenged on that route, so this reader uses the live window's
+// cache and only calls the DPoP API as a home-window fallback/refresh.
 const SESSION_PAGE = {
   poe1: 'https://www.pathofexile.com/',
-  poe2: 'https://pathofexile2.com/my-account/overview'
+  poe2: 'https://pathofexile2.com/'
 };
 
 const windows = new Map();      // game -> BrowserWindow
@@ -211,6 +212,115 @@ function readLocalState(win) {
   })()`);
 }
 
+/**
+ * Call the new site's own character-list API from the browser context. The
+ * site authorizes internal API calls with `Authorization: DPoP <__POESESSION>`;
+ * the token never leaves the page context (only the sanitized rows return).
+ */
+async function fetchPoe2CharactersInWindow(win) {
+  if (!win || win.isDestroyed()) return { ok: false, status: 0, reason: 'no-window' };
+  try {
+    const result = await win.webContents.executeJavaScript(`(async () => {
+      try {
+        const token = localStorage.getItem('__POESESSION') || '';
+        if (!token) return { ok: false, status: 0, reason: 'no-session-token' };
+        const response = await fetch('/internal-api/my-account/characters?realm=poe2&meta=latestCharacterId', {
+          credentials: 'include',
+          cache: 'no-store',
+          headers: {
+            Accept: 'application/json',
+            'X-Requested-With': 'XMLHttpRequest',
+            'Accept-Language': navigator.language || 'en-US',
+            Authorization: 'DPoP ' + token
+          }
+        });
+        const contentType = response.headers.get('content-type') || '';
+        let json = null;
+        if (contentType.toLowerCase().includes('json')) {
+          json = await response.json().catch(() => null);
+        }
+        return { ok: response.ok, status: response.status, contentType, json };
+      } catch (error) {
+        return { ok: false, status: 0, reason: 'request-failed', error: String((error && error.message) || error) };
+      }
+    })()`);
+    return result || { ok: false, status: 0, reason: 'empty-result' };
+  } catch (error) {
+    return { ok: false, status: 0, reason: 'page-unavailable', error: String((error && error.message) || error) };
+  }
+}
+
+/**
+ * PoE 2 reader. Prefer the live login window's signed-in session, then a hidden
+ * home-page reader. Character rows normally come from the cache populated by
+ * the visible login window's account overview; the DPoP API is used when a
+ * window is available but that cache is absent or an explicit refresh is asked
+ * for. The DPoP call may return 403 for a freshly-created session that has not
+ * completed the site's permission flow, so an existing cache is kept.
+ */
+async function readPoe2Session({ preferred = null, refresh = false } = {}) {
+  let win = null;
+  let raw = null;
+  if (
+    preferred &&
+    !preferred.isDestroyed() &&
+    !preferred.webContents.isDestroyed() &&
+    matchesGameOrigin('poe2', preferred.webContents.getURL())
+  ) {
+    win = preferred;
+    raw = await readLocalState(win);
+  }
+  if (!raw || !raw.hasSessionToken) {
+    const hidden = await ensureWindow('poe2');
+    let hiddenRaw = await readLocalState(hidden);
+    if (!hiddenRaw.hasSessionToken) {
+      // Loading the home page lets the site's own session code refresh a
+      // short-lived access token or restore it from the refresh token.
+      try {
+        await withTimeout(hidden.loadURL(sessionPageFor('poe2')), 10_000);
+      } catch {
+        /* keep whatever persisted state is readable */
+      }
+      await new Promise((resolve) => setTimeout(resolve, 750));
+      hiddenRaw = await readLocalState(hidden);
+    }
+    if (!raw || hiddenRaw.hasSessionToken) {
+      win = hidden;
+      raw = hiddenRaw;
+    }
+  }
+  if (!raw) return blank('poe2', 'site-session-unreadable');
+  if (raw.hasSessionToken && (refresh || !raw.hasCharactersCache) && win) {
+    const api = await fetchPoe2CharactersInWindow(win);
+    if (api.ok && Array.isArray(api.json?.data)) {
+      const rows = api.json.data;
+      const metaLatest = api.json.meta && api.json.meta.latestCharacterId != null
+        ? String(api.json.meta.latestCharacterId)
+        : '';
+      raw = {
+        ...raw,
+        hasCharactersCache: true,
+        characters: rows,
+        latestId: metaLatest || (rows.find((row) => row && row.latest)?.id || ''),
+        cacheTimestamp: Date.now(),
+        error: null
+      };
+    } else if (raw.hasCharactersCache) {
+      // A refresh attempt can fail (for example 403 when the site requires a
+      // DPoP permission not present on a session that was only just created).
+      // Keep the characters already supplied by the site's account page rather
+      // than blanking the account view.
+      raw = { ...raw, error: null };
+    } else {
+      raw = {
+        ...raw,
+        error: `poe2-characters-${api.status || api.reason || 'unavailable'}`
+      };
+    }
+  }
+  return normalizeState('poe2', raw);
+}
+
 function normalizeState(game, raw) {
   if (!raw || raw.ok === false) return blank(game, raw?.error || 'site-session-unreadable');
   return {
@@ -224,7 +334,7 @@ function normalizeState(game, raw) {
     profileName: String(raw.profileName || ''),
     cacheTimestamp: raw.cacheTimestamp || null,
     tokenExpiresAt: Number(raw.tokenExpiresAt) || 0,
-    error: null
+    error: raw.error || null
   };
 }
 
@@ -237,6 +347,9 @@ function normalizeState(game, raw) {
 async function readGggSiteSession(game, { window: preferred = null, refresh = false } = {}) {
   const target = normalizeGame(game);
   try {
+    if (target === 'poe2') {
+      return await readPoe2Session({ preferred, refresh });
+    }
     if (
       preferred &&
       !preferred.isDestroyed() &&

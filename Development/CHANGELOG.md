@@ -1,5 +1,103 @@
 # Changelog
 
+## 1.0.11 - 2026-12-19 — Fix PoE 2 login recognition and character fetching
+
+### Reported
+
+- After 1.0.10, a fresh GGG login on PoE 2 reached the signed-in
+  `pathofexile2.com` home page (the account name was visible in the site
+  header) but the Companion stayed on **Waiting for GGG login...** and the
+  login window never closed. The user could reproduce the same failure.
+- An interim 1.0.11 DPoP-only test build made login complete, but the account
+  view then showed `poe2-characters-403` and **No alive characters were
+  returned for Path of Exile 2**.
+
+### Root cause
+
+- `ggg-session` read the preferred login window's new-site `__POESESSION`
+  token, but because `common.characters-pcache` had not been populated yet it
+  threw that session away and used a hidden reader that loaded
+  `pathofexile2.com/my-account/overview`.
+- The new site now redirects that overview route into its internal
+  `/oauth/authorize` flow. In a hidden Electron reader that hits a Cloudflare
+  challenge, clears/loses the localStorage token, and returns no session — so
+  `validatedLoginStatus('poe2')` stayed false even though the login window was
+  genuinely signed in.
+- The site's own frontend fetches character rows with
+  `/internal-api/my-account/characters?realm=poe2&meta=latestCharacterId` and
+  `Authorization: DPoP <__POESESSION>`. Plain cookie/session.fetch requests
+  401 because that DPoP authorization is required.
+- A freshly issued `__POESESSION` can answer **403 Forbidden** (`error.code: 6`)
+  on the account/character API until the site's own account page has completed
+  its permission flow. The site handles that internally when the **visible**
+  login window loads `/my-account/overview`; a hidden reader is Cloudflare-
+  challenged. In the interim build, no character cache was loaded and the
+  direct DPoP call produced the 403 error shown in the account view.
+
+### Fix
+
+- **Visible characters page only, never hidden:** after the OAuth callback
+  lands on the home page, `loadPoe2OverviewForLogin` waits for the site token
+  to be stored and then loads `/my-account/characters` in the visible login
+  window, falling back to `/my-account/overview`. The site's own page loads the
+  character cache (`common.characters-pcache`). Hidden readers load only the
+  home page.
+- **Login waits for characters:** the final PoE 2 verification requires the
+  live character list (`charactersKnown`). It retries the visible overview for
+  up to 20 seconds; after that grace period the authenticated account can still
+  complete login without characters, so a character API/permission failure does
+  not leave the login window stuck forever.
+- **DPoP fallback / cache preservation:** `fetchPoe2CharactersInWindow` still
+  calls the site's own character endpoint with
+  `Authorization: DPoP <__POESESSION>` in the page context. A 403 refresh keeps
+  the existing character cache instead of blanking the account view; hidden
+  home fallback can use that cache. Session-reader errors propagate to the
+  existing `ggg-session-error` debug event.
+- **Interim DPoP-only behavior removed:** `SESSION_PAGE.poe2` stays the home
+  page; only the visible login window is allowed to open the account overview
+  that triggers the site's session/permission flow.
+- **Unchanged identity model from 1.0.10:** profile endpoint verification,
+  account/discriminator matching, character ownership, UI gating, HTTPS
+  provider popups and Steam/Epic redirect handling remain in force.
+- **Tests/docs:** `test/account-login-cache.test.mjs` covers the visible
+  characters-page request, character-known gate, cache fallback and DPoP endpoint;
+  README/FEATURES/version and the login verification doc describe 1.0.11.
+  Version bumped to 1.0.11.
+
+### Verification
+
+- Full suite **563/563 pass**; overlay input audit **126 checks**; `validate:data`
+  2 valid / 31 expected warnings; release-notes checker ok.
+- **Source smoke:** first run in the earlier 1.0.11 draft hit the known lens
+  cursor/focus stale-poll check; retry passed with exit 0, `SMOKE_OK`, 84
+  captures, 0 renderer errors, 99 true flags, Price 247/62 ms and
+  `livePopupControlsOk: true`.
+- **Final local build:** `dist-127/Nyxih-1.0.11-setup.exe` (145,527,679 bytes;
+  SHA-256 `6148B5AAAFBA3D1F220A74747C61809F9F20D595C0B5D3B6889B74E1DD044DED`,
+  `.tools/electron-dist-106`), installed as **1.0.11.0**.
+- **Final installed smoke:** exit 0, `SMOKE_OK`, Price 262/63 ms,
+  `rendererErrors: []`, 99 true flags, `livePopupControlsOk: true`; stderr had
+  four registry-key discovery lines. Source files
+  (`main.js`, `ggg-session.js`, `live-search.js`) in the build match the working
+  tree.
+- State backups: `.smoke/backup-111-20261219-0250` before the earlier smoke;
+  `.smoke/backup-login-110b-20261219-0305` captured the user's logged-in PoE 2
+  state shown in the `poe2-characters-403` screenshot and was restored after
+  testing. Regex 2 custom files are intact.
+- **Investigation:** the same default Electron session contained `POESESSID`
+  cookies for both `.pathofexile.com` and `.pathofexile2.com`, so session
+  isolation was not the cause. The signed-in PoE 2 home page exposed
+  `__POESESSION` and `__POEPROFILE`. Loading `/my-account/overview` in a hidden
+  reader hit `/oauth/authorize` + Cloudflare; loading the **same route in a
+  visible window** loaded the account page and wrote
+  `common.characters-pcache`. The user supplied the direct
+  `/my-account/characters` page; 1.0.11 now uses it first and falls back to
+  overview. The site's DPoP character endpoint answered
+  **403** (`error.code: 6`) with a freshly issued token. Probing the saved
+  test session eventually invalidated it, so the user logged in once more on
+  the characters-page build. **The user confirmed that login then completed and
+  the character list populated; 1.0.11 is the release for this fix.**
+
 ## 1.0.10 - 2026-12-19 — Compact Price Check text, lens/hotkey controls and GGG login fixes
 
 ### Reported

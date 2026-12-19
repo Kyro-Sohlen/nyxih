@@ -205,6 +205,8 @@ let tradeLoginLegacyAccount = '';
 let legacyProfileBackoffUntil = 0;
 let tradeLoginVerified = false;
 let tradeLoginVerificationRequired = false;
+let tradeLoginOverviewRequested = false;
+let tradeLoginCharactersWaitStartedAt = 0;
 const tradeLoginPopups = new Set();
 let livePopupWindow = null;
 let livePopupWatch = null;
@@ -2335,6 +2337,8 @@ async function logoutTradeAccount(game = '') {
   legacyProfileBackoffUntil = 0;
   tradeLoginVerified = false;
   tradeLoginVerificationRequired = false;
+  tradeLoginOverviewRequested = false;
+  tradeLoginCharactersWaitStartedAt = 0;
   closeTradeLogin();
   gggSession.closeGggSessionWindows();
   try {
@@ -2495,6 +2499,15 @@ async function fetchGggAccountCharacters({ games = ['poe1', 'poe2'], refresh = f
       preferred = tradeLoginWindow;
     }
     const site = await gggSession.readGggSiteSession(game, { window: preferred, refresh });
+    if (site.error) {
+      writeHotkeyDebug({
+        event: 'ggg-session-error',
+        game,
+        error: site.error,
+        hasSessionToken: Boolean(site.hasSessionToken),
+        hasCharactersCache: Boolean(site.hasCharactersCache)
+      });
+    }
     let loggedIn = Boolean(site.hasSessionToken);
     let characterListKnown = Boolean(site.hasSessionToken && site.hasCharactersCache);
     let characters = loggedIn
@@ -2560,6 +2573,7 @@ async function fetchGggAccountCharacters({ games = ['poe1', 'poe2'], refresh = f
       game,
       loggedIn,
       loginRequired: !loggedIn && !error,
+      charactersKnown: Boolean(characterListKnown),
       characters,
       account,
       error
@@ -2571,6 +2585,7 @@ async function fetchGggAccountCharacters({ games = ['poe1', 'poe2'], refresh = f
     login[result.game] = {
       loggedIn: Boolean(result.loggedIn),
       loginRequired: Boolean(result.loginRequired),
+      charactersKnown: Boolean(result.charactersKnown),
       error: result.error || null
     };
   }
@@ -2593,6 +2608,25 @@ async function tradeLoginSucceeded(game = tradeLoginGame) {
     // marks the account logged in.
     const status = await liveSearch.validatedLoginStatus(target);
     if (!status?.loggedIn) return false;
+    if (target === 'poe2' && status.charactersKnown !== true) {
+      if (!tradeLoginCharactersWaitStartedAt) {
+        tradeLoginCharactersWaitStartedAt = Date.now();
+      }
+      const waitedMs = Date.now() - tradeLoginCharactersWaitStartedAt;
+      if (waitedMs < 20_000) {
+        writeHotkeyDebug({ event: 'login-characters-pending', game: target, waitedMs });
+        const win = tradeLoginWindow;
+        if (win && !win.isDestroyed() && !win.webContents.isDestroyed()) {
+          let url = '';
+          try { url = win.webContents.getURL(); } catch { /* ignore */ }
+          if (/^https:\/\/pathofexile2\.com\/(?:[a-z]{2}(?:[-_][a-z]{2})?\/)?$/i.test(url)) {
+            void loadPoe2OverviewForLogin();
+          }
+        }
+        return false;
+      }
+      writeHotkeyDebug({ event: 'login-characters-timeout', game: target, waitedMs });
+    }
     let profileAccount = tradeLoginLegacyAccount;
     // PoE 2 has already verified the profile before entering the site OAuth
     // step; reuse that endpoint-verified identity for the final identity match
@@ -2926,6 +2960,67 @@ function configureTradeLoginContents(contents) {
   });
 }
 
+/**
+ * After the PoE 2 OAuth callback lands on the home page, wait for the site to
+ * finish persisting its session token, then load the account characters page
+ * in this visible window (falling back to overview). The site's own pages
+ * handle the internal permission and character fetch correctly; a hidden
+ * reader is Cloudflare-challenged.
+ */
+async function loadPoe2OverviewForLogin() {
+  if (tradeLoginOverviewRequested) return;
+  const targetWindow = tradeLoginWindow;
+  if (!targetWindow || targetWindow.isDestroyed()) return;
+  tradeLoginOverviewRequested = true;
+  try {
+    for (let attempt = 0; attempt < 12; attempt += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      if (!tradeLoginWindow || tradeLoginWindow !== targetWindow || targetWindow.isDestroyed()) return;
+      let hasToken = false;
+      try {
+        hasToken = await targetWindow.webContents.executeJavaScript(
+          "Boolean(localStorage.getItem('__POESESSION'))"
+        );
+      } catch {
+        hasToken = false;
+      }
+      if (!hasToken) continue;
+      writeHotkeyDebug({ event: 'login-characters-load', game: 'poe2' });
+      try {
+        await targetWindow.loadURL('https://pathofexile2.com/my-account/characters');
+      } catch {
+        tradeLoginOverviewRequested = false;
+        return;
+      }
+      // The characters page is the direct source. If it did not populate the
+      // shared cache (route/layout changes), the overview page is the fallback.
+      for (let waitAttempt = 0; waitAttempt < 12; waitAttempt += 1) {
+        await new Promise((resolve) => setTimeout(resolve, 400));
+        if (!tradeLoginWindow || tradeLoginWindow !== targetWindow || targetWindow.isDestroyed()) return;
+        let hasCharacters = false;
+        try {
+          hasCharacters = await targetWindow.webContents.executeJavaScript(
+            "Boolean(localStorage.getItem('common.characters-pcache'))"
+          );
+        } catch {
+          hasCharacters = false;
+        }
+        if (hasCharacters) return;
+      }
+      writeHotkeyDebug({ event: 'login-overview-load', game: 'poe2' });
+      try {
+        await targetWindow.loadURL('https://pathofexile2.com/my-account/overview');
+      } catch {
+        tradeLoginOverviewRequested = false;
+      }
+      return;
+    }
+    tradeLoginOverviewRequested = false;
+  } catch {
+    tradeLoginOverviewRequested = false;
+  }
+}
+
 function openTradeLogin(game = 'poe1') {
   const target = game === 'poe2' ? 'poe2' : 'poe1';
   tradeLoginChecking = false;
@@ -2935,6 +3030,8 @@ function openTradeLogin(game = 'poe1') {
   legacyProfileBackoffUntil = 0;
   tradeLoginVerified = false;
   tradeLoginVerificationRequired = true;
+  tradeLoginOverviewRequested = false;
+  tradeLoginCharactersWaitStartedAt = 0;
   if (tradeLoginWindow && !tradeLoginWindow.isDestroyed()) {
     if (tradeLoginGame !== target) {
       tradeLoginGame = target;
@@ -2990,6 +3087,23 @@ function openTradeLogin(game = 'poe1') {
         return;
       }
       if (tradeLoginPhase !== 'oauth' || !host.endsWith('pathofexile2.com') || /\/login/i.test(url)) return;
+      if (tradeLoginWindow && !tradeLoginWindow.isDestroyed() && !tradeLoginOverviewRequested) {
+        let parsed = null;
+        try {
+          parsed = new URL(url);
+        } catch {
+          parsed = null;
+        }
+        const path = parsed?.pathname || '';
+        const home = path === '/' || /^\/[a-z]{2}(?:[-_][a-z]{2})?\/?$/i.test(path);
+        if (parsed && home && !parsed.searchParams.has('code')) {
+          // Give the site a moment to persist its token, then load the account
+          // overview in this visible window so the site's own character fetch
+          // can populate common.characters-pcache.
+          void loadPoe2OverviewForLogin();
+          return;
+        }
+      }
     } else if (!/pathofexile\.com\/(?:account\/view-profile|my-account)/i.test(url)) {
       return;
     }
@@ -3021,6 +3135,8 @@ function openTradeLogin(game = 'poe1') {
     tradeLoginAdvancing = false;
     legacyProfileProbeAt = 0;
     legacyProfileBackoffUntil = 0;
+    tradeLoginOverviewRequested = false;
+    tradeLoginCharactersWaitStartedAt = 0;
     restoreAfterTradeLogin();
     if (skipValidation) return;
     // If the user closed the window right after finishing login, make sure the

@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.10",
+  "latestAppVersion": "1.0.11",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-19",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.10 — Price Check compact listing rows now show GGG-style short currency text (for example 5 Divine, 125 Chaos) instead of tiny coin icons; the wider detail cards keep their coin icons. The floating N lens can be hidden in Settings → Companion, and the Open / hide Companion hotkey still opens Companion while it is hidden. Hotkeys now accept F1–F24 alone (for example F5) and Shift+letter bindings such as Shift+D. The Live Search popup header can be dragged and its close/stop/sound buttons respond. GGG login is now identity-verified: the authenticated profile endpoint decides the account, Nyxih matches it against the session and character rows, and a cookie, anonymous POESESSID, redirect or site token alone cannot mark login. The legacy sign-in is no longer skipped on fresh accounts, Steam/Epic HTTPS redirects and auth popups are supported, and the window closes only after the verified sessions are ready. All 1.0.9 changes remain: cleaner Services request dialog, matte-green GGG account button, Nyxih Blue palette with currency-tone highlights, in-game currency and rarity colours, and the prior fixes.",
+  "notes": "Nyxih 1.0.11 — fixes PoE 2 login and character loading. After the OAuth callback, the visible login window loads the account characters page (overview fallback) so GGG populates the character cache; Nyxih waits for those characters before closing the login window. Hidden readers no longer load the Cloudflare-protected overview route. The site's DPoP character API remains as a refresh/fallback and keeps existing characters on a 403. Login still verifies the legacy profile and matches the account/session/character identity. All 1.0.10 changes remain: compact text prices, hideable N lens, F1–F24/Shift+letter hotkeys, Live Search popup controls and identity-verified GGG login.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.10-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.10-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.11-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.11-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

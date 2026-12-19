@@ -1,10 +1,19 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.10 (2026-12-19)
+**Status:** current as of 1.0.11 (2026-12-19)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.11 highlights (2026-12-19)
+
+- **PoE 2 login and characters fixed.** After the OAuth callback, the visible
+  login window loads the account characters page, with overview fallback (GGG populates
+  `common.characters-pcache`); hidden readers never load that route. Login
+  waits up to 20 seconds for the character list, then closes. The DPoP
+  character API is retained as a refresh/fallback and keeps the existing cache
+  when a just-created session returns 403. Identity verification is unchanged.
 
 ## 1.0.10 highlights (2026-12-19)
 

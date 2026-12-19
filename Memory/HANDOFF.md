@@ -2,15 +2,55 @@
 
 **Last updated:** 2026-12-19 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.10** — published 2026-12-19 01:26 UTC (02:26 CET)
-**Working tree / main:** 1.0.10 released (`4b63d9ad`, tag `v1.0.10`); the release record commit follows this file, after which the tree is clean. 1.0.9 is superseded.
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at release commit `4b63d9ad`; tag `v1.0.10`
+**Working tree / main:** 1.0.10 released (`4b63d9ad`, tag `v1.0.10`, record `5f46960f`); local working tree has uncommitted **1.0.11** work built as a test installer and awaiting a real fresh-login retest (not released/tagged). 1.0.9 is superseded.
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.10 record `5f46960f`; tag `v1.0.10`
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.10
-**Installed app:** 1.0.10 local build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-125; running for the user)
+**Installed app:** 1.0.11 local test build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-126; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
 
-## 1.0.10 — released 2026-12-19 (latest)
+## 1.0.11 — test build (visible-overview fix), awaiting fresh-login retest (not released)
+
+- **PoE 2 login stuck fix:** fresh login reached the signed-in
+  `pathofexile2.com` home page while Companion stayed on "Waiting for GGG
+  login...". The same Electron session had `POESESSID` for both hosts, so
+  session isolation was not the cause. `ggg-session` was falling back to a
+  hidden `/my-account/overview` reader because `common.characters-pcache` was
+  empty; that route now redirects into `/oauth/authorize` + Cloudflare and
+  loses the token.
+- **Interim test finding:** a DPoP-only build (dist-126) made login complete,
+  but the account view then showed `poe2-characters-403` and no characters.
+  The site returned 403 (`error.code: 6`) for a freshly issued DPoP token;
+  loading the account overview in a visible window works and writes
+  `common.characters-pcache`, while the hidden reader gets Cloudflare-challenged.
+- **Fix:** after the OAuth callback, `loadPoe2OverviewForLogin` in `main.js`
+  waits for the site token then loads the user-provided
+  `/my-account/characters` page in the visible login window (overview fallback).
+  The final PoE 2 verification waits for `charactersKnown`
+  (re-checking the visible overview for up to 20 s, then allowing the
+  authenticated account without characters so login cannot stick). Hidden
+  readers load home only. `ggg-session` keeps the DPoP character API as a
+  refresh/fallback and preserves the cache on 403. Account/session identity
+  validation from 1.0.10 stays in force.
+- **Version/docs:** bumped to 1.0.11; CHANGELOG 1.0.11, README/FEATURES status,
+  version/NOTICE, licensing tests, GGG login verification doc and 1.0.11 notes
+  updated. 1.0.10 release history remains intact.
+- **Verification:** 563/563 tests; audit 126; validate:data 2/31; notes checker
+  ok. Source smoke (earlier draft) 99 flags after a known lens-flake retry.
+  Final `dist-127/Nyxih-1.0.11-setup.exe` (145,527,679 bytes; SHA-256
+  `6148B5AAAFBA3D1F220A74747C61809F9F20D595C0B5D3B6889B74E1DD044DED`)
+  installed as 1.0.11.0; installed smoke `SMOKE_OK`, Price 262/63 ms, 0
+  renderer errors, 99 flags. Source files in build match.
+- State backups: `.smoke/backup-111-20261219-0250` (before earlier smoke) and
+  `.smoke/backup-login-110b-20261219-0305` (user's logged-in state from the
+  403 screenshot, restored). Regex 2 custom files intact. The saved site
+  session was invalidated during probing; the user must log in once more.
+- **Next:** fresh-login retest. If it passes, commit `Release Nyxih 1.0.11`,
+  push, tag `v1.0.11`, CI, notes, assets and record. **1.0.10 remains the latest
+  published release.**
+
+## 1.0.10 — released 2026-12-19 (latest public release)
 
 - **Compact Price Check prices use GGG-style text:** `priceHtml` now renders
   `amount + gggCurrencyShort` (e.g. `5 Divine`, `125 Chaos`, `2 Exalted`) in

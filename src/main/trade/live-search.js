@@ -200,6 +200,7 @@ async function validatedLoginStatus(game = 'poe2') {
         game: norm,
         loggedIn: true,
         loginRequired: false,
+        charactersKnown: Boolean(login.charactersKnown),
         error: null,
         account: fetched.account || '',
         league: latest?.league || '',

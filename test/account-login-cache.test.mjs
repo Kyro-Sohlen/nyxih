@@ -4,11 +4,16 @@ import fs from 'node:fs';
 
 const read = (file) => fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 
-test('PoE2 account reader loads the account overview that populates the character cache', () => {
+test('PoE2 account reader uses the DPoP character API instead of the Cloudflare-challenged overview route', () => {
   const source = read('src/main/trade/ggg-session.js');
-  assert.match(source, /my-account\/overview/);
-  assert.match(source, /loadSessionPageAndRead/);
+  assert.match(source, /poe2: 'https:\/\/pathofexile2\.com\/'/);
+  assert.match(source, /function readPoe2Session/);
+  assert.match(source, /readGggSiteSession[\s\S]*?target === 'poe2'[\s\S]*?readPoe2Session/);
+  assert.match(source, /\/internal-api\/my-account\/characters\?realm=poe2&meta=latestCharacterId/);
+  assert.match(source, /Authorization: 'DPoP ' \+ token/);
+  assert.match(source, /credentials: 'include'/);
   assert.match(source, /hasCharactersCache/);
+  assert.match(source, /else if \(raw\.hasCharactersCache\)/);
 });
 
 test('GGG login sets the legacy trade session first and flushes account storage', () => {
@@ -66,6 +71,18 @@ test('GGG login verifies the authenticated profile, session identity and provide
   assert.match(main, /did-create-window/);
   assert.match(main, /tradeLoginPopups/);
   assert.match(main, /function closeTradeLoginPopups/);
+  // The visible login window loads the account overview after the OAuth
+  // callback so the site can populate common.characters-pcache; the hidden
+  // reader is Cloudflare-challenged there.
+  assert.match(main, /tradeLoginOverviewRequested/);
+  assert.match(main, /async function loadPoe2OverviewForLogin/);
+  assert.match(main, /login-characters-load/);
+  assert.match(main, /login-overview-load/);
+  assert.match(main, /pathofexile2\.com\/my-account\/characters/);
+  assert.match(main, /pathofexile2\.com\/my-account\/overview/);
+  assert.match(finalCheck, /status\.charactersKnown !== true/);
+  assert.match(finalCheck, /login-characters-timeout/);
+  assert.match(read('src/main/trade/live-search.js'), /charactersKnown: Boolean\(login\.charactersKnown\)/);
 });
 
 test('Trade Search shows travel state inline and greys listings that are already sold', () => {

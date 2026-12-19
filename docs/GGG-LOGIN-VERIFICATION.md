@@ -1,8 +1,8 @@
 # GGG login verification
 
 **Date:** 2026-12-19  
-**Scope:** Companion GGG login for Path of Exile 1 and Path of Exile 2 (1.0.10)
-**Status:** released in 1.0.10; fresh-account/Steam retest is rollout feedback
+**Scope:** Companion GGG login for Path of Exile 1 and Path of Exile 2 (1.0.11)  
+**Status:** released in 1.0.11; login and PoE 2 character loading confirmed by the user. Fresh-account/Steam feedback is still welcome.
 
 ## Why cookies and redirects are not enough
 
@@ -23,7 +23,8 @@ resulting GGG session must be verified afterwards.
 2. Legacy login page loads
 3. User completes GGG login (email, Steam, Epic, ...)
 4. Nyxih checks the legacy profile endpoint from the login window
-5. PoE 2 only: continue to pathofexile2.com to establish the new-site session
+5. PoE 2 only: continue to pathofexile2.com to establish the new-site session;
+   character rows come from the site's own DPoP-authenticated character API
 6. Nyxih matches the endpoint-verified account with the site/session data and
    every character row
 7. Only now is the account marked logged in
@@ -44,9 +45,11 @@ resulting GGG session must be verified afterwards.
 - The returned profile account must own the session account and every character
   row that carries an account field.
 - For PoE 2, both sessions are required: the legacy session (trade/travel) and
-  the pathofexile2.com site session/character cache. The legacy account is
-  verified before the new-site step and reused for the final identity match, so
-  a second legacy request cannot make a good login fragile.
+  the pathofexile2.com site session. The legacy account is verified before the
+  new-site step and reused for the final identity match, so a second legacy
+  request cannot make a good login fragile. Character rows come from
+  `/internal-api/my-account/characters?realm=poe2&meta=latestCharacterId` in
+  the browser context with `Authorization: DPoP <__POESESSION>`.
 - For PoE 1, the legacy profile and PoE 1 character data are checked.
 
 ### Failure handling
@@ -90,19 +93,53 @@ Steam's own page handles Steam credentials. Nyxih does not collect or replay a
 Steam username/password. If Steam itself reports a wrong password, that response
 comes from Steam, not from GGG or Nyxih.
 
+## 1.0.11 correction: visible account overview, never the hidden reader
+
+1.0.10's identity model was sound, but after the site changed the account
+overview redirects into an internal OAuth flow that Cloudflare challenges in a
+hidden reader. That left a genuinely signed-in login window while
+`validatedLoginStatus('poe2')` stayed false because the hidden reader returned
+no character cache.
+
+1.0.11 now waits for the PoE 2 OAuth callback to land on the home page, then
+loads `/my-account/characters` in the **visible login window** (with
+`/my-account/overview` as a fallback). The site's own page handles its
+session/permission flow and writes `common.characters-pcache`.
+The login window stays open until the authenticated account/identity check has
+character rows (or until a short grace period expires), then closes. The hidden
+reader loads only the home page, never overview.
+
+The new-site character endpoint
+(`/internal-api/my-account/characters?realm=poe2&meta=latestCharacterId`) is
+also called from the page context with `Authorization: DPoP <__POESESSION>` as
+a refresh/fallback. A freshly created session can get **403** from that
+endpoint until the site's own account page has completed its permission flow,
+so Nyxih keeps the character cache populated by the visible page instead of
+blanking the list. The token never leaves the page context.
+
 ## Verification evidence
 
 - `test/login-verification.test.mjs`: profile response classification,
   retryable failures, discriminator-safe account comparison and character
   ownership.
 - `test/account-login-cache.test.mjs`: source contract for the profile endpoint,
-  final identity check, UI gate, popup allowance/tracking and HTTPS guard.
+  final identity check, UI gate, popup allowance/tracking, HTTPS guard and the
+  PoE 2 home-session/DPoP character API reader.
 - Fresh Electron profile probe: anonymous login page had `POESESSID` but no
   site token; `/api/profile` returned 401 JSON.
 - Local authenticated-session probe (copied app state, no account/token values
   written or printed): `/api/profile` from the page and `session.fetch` both
   returned 200 JSON with an account; the PoE 1 profile and character endpoints
   returned login/account data.
+- PoE 2 site probes: the signed-in home page exposes `__POESESSION` and
+  `__POEPROFILE`; `/my-account/overview` redirects into `/oauth/authorize` and a
+  Cloudflare challenge in a hidden reader, while the **visible** overview loads
+  normally and writes `common.characters-pcache`. The site's frontend code
+  calls `/internal-api/my-account/characters` with
+  `Authorization: DPoP <token>`; a fresh token answered 403 (`error.code: 6`)
+  on that direct endpoint, which is why the visible overview/cache is used for
+  login and the DPoP call is only a refresh/fallback. The user confirmed a fresh
+  login on the 1.0.11 characters-page build completed with characters loaded.
 - Child-window probe: HTTPS/`about:blank` popup creation works with the same
   sandbox/session options used by the login window.
 - Real fresh-account email and Steam retests remain rollout feedback for
@@ -113,5 +150,6 @@ comes from Steam, not from GGG or Nyxih.
 - `src/main/trade/login-verification.js` — pure profile classification and
   identity matching.
 - `src/main/main.js` — login window, profile checks, popup tracking, UI gate.
+- `src/main/trade/ggg-session.js` — home-session reader and DPoP character API.
 - `docs/LIVE-SEARCH-POPUP.md` — Live Search popup controls fix.
 - `docs/FEATURES.md` — player-facing summary.
