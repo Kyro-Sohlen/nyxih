@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-19 — 1.0.23 release prep: additional-arrow rune stat
+- **Task / why:** user reported Warmonger Bow rune line "Bow Attacks fire an additional Arrow" appeared READ BUT NOT FILTERABLE.
+- **Cause:** singular worded line has no number; trade stat is "Bow Attacks fire # additional Arrows" (rune.stat_3885405204). `resolveMod` required numeric anchor/fuzzy and exact lookup failed.
+- **Fix:** added worded-line alias in stats.js: sets mod.values [1], resolves via preferred rune type candidate. Preview of full reported bow now has unmatched [] and the arrow filter. Test in listing-trade.
+- **Verified:** 581/581; audit 126; validate 2/31; notes checker. Source smoke `SMOKE_OK` 35/78; installed dist-150 `SMOKE_OK` 316/76, 0 errors, stderr 300. State restored; Regex 2 byte-identical.
+- **Release:** tag `v1.0.23`, commit `9f67e30a`, CI `50542626785` success, published 2026-12-19 21:39 UTC. CI assets: setup 145,555,902 / SHA-512 `Q1DrKrA2LBw9dNvsJ5Mpqbx1+djUnLk1rikk+Uwt4savGY0QnJIi6Qjq/fhE6fCgiBDEVJJYkSsg6kOZF4Oi+w==` matches latest.yml; portable 129,902,294 (MZ); blockmap 152,107; latest.yml 342. Notes/URLs 200. 1.0.23 latest published.
+
 ## 2026-12-19 — 1.0.22 release prep: bundle the last 21 PoE2 unique layouts
 - **Task / why:** user said "yes we want all locally" for the 21 PoE2 unique names without local layouts.
 - **Data:** 17 names fetched from identified GGG trade listings (shared limiter; hit 30/300 search and 50/300 fetch windows; repeated waits). Four had no identified listings: Demigod's Virtue (race reward), Forgotten By Time, The Dancing Dervish, The Remembered Tales (drop-disabled) — filled from public game mods/trade stat texts/poe2wiki. Added seed JSON (17), manual JSON (4), refresh script and npm command. Live GGG unique-layout fallback now gated off for any name in the bundled unique list. Coverage test asserts every non-variable PoE2 name without SQLite mods has a bundled layout.

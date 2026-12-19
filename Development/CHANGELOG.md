@@ -38,6 +38,19 @@
 - Local release candidate: `dist-150/Nyxih-1.0.23-setup.exe` (145,543,222
   bytes; SHA-256 `EFB913E81759790D4DCDBD76F480EB4A8C803EF65A3C89D320E7A64279039277`).
 
+### Release record — 2026-12-19
+
+- Tag **`v1.0.23`**, release commit **`9f67e30a`**, GitHub release published
+  2026-12-19 21:39 UTC:
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.23
+- CI run **`50542626785`** completed successfully.
+- CI assets verified: setup **145,555,902 bytes**, SHA-512
+  `Q1DrKrA2LBw9dNvsJ5Mpqbx1+djUnLk1rikk+Uwt4savGY0QnJIi6Qjq/fhE6fCgiBDEVJJYkSsg6kOZF4Oi+w==`
+  matching `latest.yml`; portable **129,902,294 bytes** (`MZ`); blockmap
+  **152,107 bytes**; `latest.yml` **342 bytes**.
+- Player-facing release notes published; setup, portable and README URLs
+  returned HTTP 200.
+
 ## 1.0.22 - 2026-12-19 — Bundle the last 21 PoE2 unique layouts
 
 ### Requested

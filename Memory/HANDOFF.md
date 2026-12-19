@@ -1,14 +1,33 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-19 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.22** — published 2026-12-19 21:12 UTC (22:12 CET)
-**Working tree / main:** 1.0.22 released (`c5405a5b`, tag `v1.0.22`); the release-record commit follows. 1.0.21 is superseded.
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.22 release `c5405a5b`; latest published tag `v1.0.22`
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.22
-**Installed app:** 1.0.22.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-149; running for the user)
+**Current published release:** **Nyxih 1.0.23** — published 2026-12-19 21:39 UTC (22:39 CET)
+**Working tree / main:** 1.0.23 released (`9f67e30a`, tag `v1.0.23`); the release-record commit follows. 1.0.22 is superseded.
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.23 release `9f67e30a`; latest published tag `v1.0.23`
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.23
+**Installed app:** 1.0.23.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-150; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## 1.0.23 — released 2026-12-19
+
+- **Reported:** a Warmonger Bow rune line, "Bow Attacks fire an additional
+  Arrow", appeared as READ BUT NOT FILTERABLE.
+- **Cause:** game prints the fixed line in singular/worded form with no number;
+  GGG's trade stat is `Bow Attacks fire # additional Arrows` (`rune.stat_3885405204`).
+  The old resolver had no numeric anchor and no exact text match.
+- **Fix:** `resolveMod` special-case sets value 1 and resolves through the rune
+  type preference. Regression test added. Preview of the reported item now has
+  no unmatched mods and includes the arrow filter.
+- **Verification:** 581/581 tests; audit 126; validate 2/31; notes checker.
+  Source smoke `SMOKE_OK` 35/78; installed dist-150 `SMOKE_OK` 316/76, 0 errors,
+  stderr 300. Regex 2 files byte-identical.
+- **Release:** tag `v1.0.23`, commit `9f67e30a`, CI `50542626785` success,
+  published 2026-12-19 21:39 UTC. CI assets: setup 145,555,902 bytes / SHA-512
+  `Q1DrKrA2LBw9dNvsJ5Mpqbx1+djUnLk1rikk+Uwt4savGY0QnJIi6Qjq/fhE6fCgiBDEVJJYkSsg6kOZF4Oi+w==`;
+  portable 129,902,294 (`MZ`); blockmap 152,107; latest.yml 342. 1.0.23 is
+  latest published.
 
 ## 1.0.22 — released 2026-12-19
 
