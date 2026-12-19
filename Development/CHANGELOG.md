@@ -27,6 +27,19 @@
 - Local release candidate: `dist-140/Nyxih-1.0.13-setup.exe` (145,533,395
   bytes; SHA-256 `D24276C63E2FE94847B789D4E7A9341A8A6BA0594DC6D94CA1927571416CEA49`).
 
+### Release record — 2026-12-19
+
+- Tag **`v1.0.13`**, release commit **`495766e1`**, GitHub release published
+  2026-12-19 05:36 UTC:
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.13
+- CI run **`50449295166`** completed successfully.
+- CI assets verified: setup **145,545,962 bytes**, SHA-512
+  `y0vch2Wbvq6gQcCK7sx+HhSN+1vvpsafsTmLYc5AwDhXDcNKnMSbhf5G3vSHcsb3F1tfXy8MYIFGAaoeCfT4FA==`
+  matching `latest.yml`; portable **129,897,092 bytes** (`MZ`); blockmap
+  **152,069 bytes**; `latest.yml` **342 bytes**.
+- Player-facing release notes published; setup, portable and README URLs
+  returned HTTP 200.
+
 ## 1.0.12 - 2026-12-19 — Trade Search controls, Fontin SmallCaps, 13px labels, sign-in banner and idle cleanup
 
 ### Requested

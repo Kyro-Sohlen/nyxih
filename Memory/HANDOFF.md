@@ -1,16 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-19 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.12** — published 2026-12-19 05:21 UTC (06:21 CET); 1.0.13 release prep is staged locally.
-**Working tree / main:** 1.0.12 released (`cbaa7e8e`, tag `v1.0.12`, record `6b0f7688`). `main` now carries 1.0.12 record plus uncommitted 1.0.13 prep (P/S tier font weight).
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.12 record `6b0f7688`; latest published tag `v1.0.12`
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.12
+**Current published release:** **Nyxih 1.0.13** — published 2026-12-19 05:36 UTC (06:36 CET)
+**Working tree / main:** 1.0.13 released (`495766e1`, tag `v1.0.13`); the release-record commit follows. 1.0.12 is superseded.
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.13 release `495766e1`; latest published tag `v1.0.13`
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.13
 **Installed app:** 1.0.12.0 release candidate at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-139; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
 
-## 1.0.13 — release prep, awaiting tag (not released)
+## 1.0.13 — released 2026-12-19
 
 - **Requested:** prefix/suffix tier markers (`P13`, `S9`) felt thick/bold.
   The user confirmed P13 is the correct tier; only the weight should change.
@@ -24,7 +24,8 @@
   `Documents\Nyxih\Regex` (2 files) restored byte-identical.
 - **Local build:** `dist-140/Nyxih-1.0.13-setup.exe` (145,533,395 bytes;
   SHA-256 `D24276C63E2FE94847B789D4E7A9341A8A6BA0594DC6D94CA1927571416CEA49`).
-- **Next:** tag/publish 1.0.13.
+- **Next:** release **1.0.14** for normal-font, baseline-aligned P/S tier
+  markers. 1.0.13 remains latest published until then.
 
 ## 1.0.12 — released 2026-12-19
 
