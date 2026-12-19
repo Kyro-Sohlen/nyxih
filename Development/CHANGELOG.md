@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.0.14 - 2026-12-19 — Align tier markers with stat text
+
+### Requested
+
+- After 1.0.13 removed the bold weight, the P/S tier markers still looked larger
+  and higher than the stat text after them. Make them use the same font size
+  and baseline as the following text.
+
+### Changed
+
+- **Tier marker typography:** the final `.stat-tier-badge` rule now uses
+  `font-family: var(--font)`, 13px text, 1.4 line height and weight 400, so the
+  tier marker matches the adjacent stat text instead of the wider monospace
+  face. Tier labels, colors and P13 numbering are unchanged.
+
+### Verification
+
+- Tests **568/568** pass; overlay input audit **126 checks**; validate:data 2
+  valid / 31 warnings; release-notes checker ok.
+- Source smoke: **`SMOKE_OK`**, 84 captures, 0 renderer errors, Price 231/51 ms,
+  with the normalized test profile (lens on, no custom theme role, Companion
+  420×780); state restored after. The `nyxih-price.png` capture was inspected
+  and the tier labels now match the following stat text.
+- Installed smoke (`dist-141`, 1.0.14.0): exit 0, **`SMOKE_OK`**, 0 renderer
+  errors, Price 265/67 ms; stderr has the same four benign registry-key probes.
+  Top-level `Documents\Nyxih\Regex` (2 files) restored byte-identical.
+- Local release candidate: `dist-141/Nyxih-1.0.14-setup.exe` (145,533,496
+  bytes; SHA-256 `B4EF0C124EB6DD336B53E59452DC6F5E9195C3A7156F495235BC9EBBD6AB65E6`).
+
 ## 1.0.13 - 2026-12-19 — Normal-weight prefix/suffix tier markers
 
 ### Requested

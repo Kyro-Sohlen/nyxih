@@ -68,6 +68,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.14
+
+- **Tier markers:** Price Check prefix/suffix tier labels now use the same
+  normal font and baseline as the stat text after them. The `P13`/`S9` markers
+  no longer look larger or raised, and remain normal weight.
+- Everything in 1.0.13 remains.
+
 ## Status: 1.0.13
 
 - **Tier markers:** the prefix/suffix tier labels in the Price Check filter

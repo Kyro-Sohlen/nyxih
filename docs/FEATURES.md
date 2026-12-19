@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.13 (2026-12-19)
+**Status:** current as of 1.0.14 (2026-12-19)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.14 highlights (2026-12-19)
+
+- **Tier markers:** prefix/suffix tier labels use the same normal font and
+  baseline as the adjacent stat text, so `P13`/`S9` no longer look larger or
+  raised. They remain normal weight.
 
 ## 1.0.13 highlights (2026-12-19)
 
