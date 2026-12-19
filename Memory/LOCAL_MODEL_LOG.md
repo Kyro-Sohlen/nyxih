@@ -22,6 +22,14 @@
 
 ---
 
+## 2026-12-19 — 1.0.24 release: PoE2 DPS/Q20, source families, weapon defaults
+- **Task / why:** Dusk Horn Warmonger Bow showed 584.55/449.55/135 vs GGG 481.95/346.95/135; crafted/desecrated mods searched as explicit; user asked for basic weapon defaults (DPS/Phys/Ele/APS/Crit + levels + extra projectiles) and spell defaults for caster weapons, with PoE1/PoE2 weapon collections kept separate.
+- **DPS:** removed the old second local physical multiplication. GGG uses 20%-quality property values like Exiled Exchange 2's `propAt20Quality`; kept current-quality parser output and added `applyPoe2TradeQualityDps`, using base damage + local physical mods for rare/magic (quality-ratio fallback). Dusk Horn = 481.95/346.95/135; Q20 Hate Siege = 168.6/35.4/204. Exiled formula checked, its checkbox defaults not adopted.
+- **Source families:** `normalSearchMod` preserves crafted/desecrated/fractured/sanctified/essence for PoE2; listing filters too.
+- **Defaults:** new `weapon-types.js` classification from each game's own base tags + per-game class fallback. PoE2 caster: Wands/Sceptres/Staves + Foci offhand; non-caster: Bows, Crossbows, Claws, Daggers, Flails, Maces, Axes, Swords, Quarterstaves, Spears, Traps, Talismans + Quivers offhand. PoE1 caster: Wand/Sceptre/caster Staff; attack staves by `warstaff`/`attack_staff`. Non-unique attack weapons: all five property rows, plus levels/extra projectiles; quivers: added damage/attack speed/crit/increased damage; caster/Foci: Spell Damage, added spell damage, Cast Speed, spell crit, levels/extra projectiles, no attack rows; other mods unchecked. Uniques keep full mod defaults. Policy: `docs/weapon-defaults.md`.
+- **Verified:** 593/593 tests; audit 126; validate:data 2/31; notes checker. Source smoke `SMOKE_OK` (0 errors, Price 257/63 ms); installed 1.0.24 smoke `SMOKE_OK` (0 errors, Price 281/80 ms, stderr 402 bytes expected); packaged changed files match source; Regex 2 byte-identical; state restored. Real Dusk search returns 17 listings, Dusk surfaces with only the five basic rows + +3 Projectile Skills; exact Dusk listing at 23 divine also verified.
+- **Release:** tag `v1.0.24`, commit `a2f9e90b`, CI `50548228942` success, published 2026-12-19 22:35 UTC. CI assets: setup 145,558,195 bytes / SHA-512 `jSpvntaHDl0no95Bw/sZg3HEwzpH8RyJ/UAFIhNP+pU80uNBYZlS64Z2zpvz3q3LpnJpqjnqpIBIegEX/vPqcw==` matching latest.yml; portable 129,906,644 MZ; blockmap 152,267; latest.yml 342. Notes/URLs 200. Installed 1.0.24.0 running.
+
 ## 2026-12-19 — 1.0.23 release prep: additional-arrow rune stat
 - **Task / why:** user reported Warmonger Bow rune line "Bow Attacks fire an additional Arrow" appeared READ BUT NOT FILTERABLE.
 - **Cause:** singular worded line has no number; trade stat is "Bow Attacks fire # additional Arrows" (rune.stat_3885405204). `resolveMod` required numeric anchor/fuzzy and exact lookup failed.

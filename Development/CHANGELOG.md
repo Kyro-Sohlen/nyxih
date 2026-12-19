@@ -92,7 +92,20 @@ Full policy: [docs/weapon-defaults.md](docs/weapon-defaults.md).
   bundle match source; Regex 2 files restored byte-identical; installed 1.0.24
   relaunched.
 - Local build: `dist-151/Nyxih-1.0.24-setup.exe` 145,545,461 bytes; blockmap
-  152,214 bytes. CI asset hashes will be recorded after the tag build.
+  152,214 bytes. CI assets are recorded below.
+
+### Release record — 2026-12-19
+
+- Tag **`v1.0.24`**, release commit **`a2f9e90b`**, GitHub release published
+  2026-12-19 22:35 UTC (23:35 CET):
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.24
+- CI run **`50548228942`** completed successfully.
+- CI assets verified: setup **145,558,195 bytes**, SHA-512
+  `jSpvntaHDl0no95Bw/sZg3HEwzpH8RyJ/UAFIhNP+pU80uNBYZlS64Z2zpvz3q3LpnJpqjnqpIBIegEX/vPqcw==`
+  matching `latest.yml`; portable **129,906,644 bytes** (`MZ`); blockmap
+  **152,267 bytes**; `latest.yml` **342 bytes**.
+- Player-facing release notes published; setup, portable and README URLs
+  returned HTTP 200.
 
 ## 1.0.23 - 2026-12-19 — Fix the additional-arrow rune stat
 

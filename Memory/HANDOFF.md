@@ -1,14 +1,56 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-19 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.23** — published 2026-12-19 21:39 UTC (22:39 CET)
-**Working tree / main:** 1.0.23 released (`9f67e30a`, tag `v1.0.23`); the release-record commit follows. 1.0.22 is superseded.
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.23 release `9f67e30a`; latest published tag `v1.0.23`
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.23
-**Installed app:** 1.0.23.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-150; running for the user)
+**Current published release:** **Nyxih 1.0.24** — published 2026-12-19 22:35 UTC (23:35 CET)
+**Working tree / main:** 1.0.24 released (`a2f9e90b`, tag `v1.0.24`); the release-record commit follows. 1.0.23 is superseded.
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.24 release `a2f9e90b`; latest published tag `v1.0.24`
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.24
+**Installed app:** 1.0.24.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-151; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## 1.0.24 — released 2026-12-19
+
+- **Reported:** the Dusk Horn Warmonger Bow showed 584.55 / 449.55 / 135
+  (Total / Physical / Elemental) while GGG showed 481.95 / 346.95 / 135; crafted
+  and desecrated mods searched as plain explicit mods; weapon defaults ticked
+  too many affixes instead of the basic stats the user wanted.
+- **DPS fix:** removed the second local physical-damage application. GGG's
+  trade2 values use 20% quality for modifiable items (`propAt20Quality`, checked
+  against Exiled Exchange 2's `calc-q20.ts`/`item-property.ts`). The parser keeps
+  the current-quality average; `applyPoe2TradeQualityDps` reconstructs Q20
+  physical from the base roll + local physical mods for rare/magic, with a
+  quality-ratio fallback. Dusk Horn now reports 481.95 / 346.95 / 135; a
+  quality-20 Hate Siege validated 168.6 / 35.4 / 204. Only Exiled's formula was
+  used, not its checkbox defaults.
+- **Source families:** `normalSearchMod` keeps crafted/desecrated/fractured/
+  sanctified/essence families for PoE2; `listingQueryFilters` does too. This
+  fixes the companion attack speed and crafted crit search IDs.
+- **Weapon defaults:** `src/main/trade/weapon-types.js` classifies per-game
+  weapon families from the active game's base tags, with separate PoE1/PoE2
+  class fallbacks. PoE2 caster: Wands/Sceptres/Staves plus Foci off-hand;
+  non-caster includes Bows, Crossbows, Claws, Daggers, Flails, Maces, Axes,
+  Swords, Quarterstaves, Spears, Traps, Talismans, plus Quivers off-hand. PoE1
+  caster: Wand/Sceptre/caster Staff; attack staves use `warstaff`/`attack_staff`
+  tags. Non-unique attack weapons default to all five basic weapon rows, plus
+  `+levels` and extra projectile/arrow. Quivers get added damage/attack speed/
+  crit/increased damage. Caster weapons/Foci get Spell Damage, added spell
+  damage, Cast Speed, spell crit, levels and extra projectiles, with attack rows
+  off. Other mods stay unchecked. Uniques keep full unique-mod defaults.
+  Policy doc: `docs/weapon-defaults.md`.
+- **Verification:** 593/593 tests; audit 126; validate:data 2 valid / 31 warnings;
+  notes checker. Source smoke `SMOKE_OK` (0 errors, Price 257/63 ms, 84 shots).
+  Installed 1.0.24 smoke `SMOKE_OK` (0 errors, Price 281/80 ms, stderr 402 bytes:
+  get-state notice + four registry probes); packaged changed files match source;
+  Regex 2 files byte-identical; installed app relaunched. Real search finds the
+  Dusk Horn; with new defaults it returns 17 listings with only the five basic
+  rows + `+3 to Level of all Projectile Skills` enabled.
+- **Release:** tag `v1.0.24`, commit `a2f9e90b`, CI `50548228942` success,
+  published 2026-12-19 22:35 UTC. CI assets: setup 145,558,195 bytes / SHA-512
+  `jSpvntaHDl0no95Bw/sZg3HEwzpH8RyJ/UAFIhNP+pU80uNBYZlS64Z2zpvz3q3LpnJpqjnqpIBIegEX/vPqcw==`
+  (matches latest.yml); portable 129,906,644 (`MZ`); blockmap 152,267;
+  latest.yml 342. Notes published; URLs 200.
 
 ## 1.0.23 — released 2026-12-19
 
