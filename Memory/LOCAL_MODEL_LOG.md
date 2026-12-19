@@ -26,7 +26,7 @@
 - **Task / why:** the wiki details panels showed How to use, Where to find it, Mechanics and a long disclaimer; the user wants only What it is and Effect.
 - **Changed:** `price-window.js` renders only What it is + Effect (source link kept for attribution), removes drop from the tooltip, and `price.js` hint now says "what it is · effect". Updated smoke expectations, item-info tests, overlay audit and docs. Smoke focus fix for the PoE1 search-hint check. Version/docs/licensing/release notes bumped to 1.0.18.
 - **Verified:** 571/571 tests; audit 126; validate:data 2/31; notes ok. Source smoke `SMOKE_OK` (240/51 ms, 0 errors); installed dist-145 smoke `SMOKE_OK` (232/56 ms, 0 errors, stderr 300 bytes) when no other Nyxih instance was running. User state restored; Regex 2 files byte-identical.
-- **Next:** commit/tag/publish 1.0.18; 1.0.17 remains latest published until then.
+- **Release:** tag **`v1.0.18`**, release commit **`b548e163`**, CI run **`50515942948`** success, release published 2026-12-19 17:19 UTC. CI assets verified: setup 145,547,508 bytes / SHA-512 `nq6DlmKn...Eg1w==` matches latest.yml; portable 129,899,677 (`MZ`); blockmap 152,087; latest.yml 342. Notes published and URLs 200. 1.0.18 is latest published.
 
 ## 2026-12-19 — 1.0.17 release prep: stop Search preview flash
 - **Task / why:** clicking Search visibly flashed a bare item-only view and jumped the Price Check popup height for a few ms before the proper filters/listings returned.
