@@ -121,7 +121,20 @@
   A hidden computed-style probe confirms Segoe UI for the app, 17px `--title`
   Price Check heading, 17px item title, 12px `LISTINGS`/red-C marker, and
   14px Fontin amount + 13px Fontin SmallCaps currency aligned on a shared
-  baseline with full names. Release-CI asset verification is pending.
+  baseline with full names.
+
+### Release record — 2026-12-19
+
+- Tag **`v1.0.12`**, release commit **`cbaa7e8e`**, GitHub release published
+  2026-12-19 05:21 UTC:
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.12
+- CI run **`50447901633`** completed successfully.
+- CI assets verified: setup **145,545,870 bytes**, SHA-512
+  `8NtmAuTB085EoPAtZNbonp1paISuADzg/OXA8z6/suTKrHdNuAAXN3lCQF8IsL/Eg9yVaZV5UYRPsVG91AcERA==`
+  matching `latest.yml`; portable **129,896,703 bytes** (`MZ`); blockmap
+  **152,095 bytes**; `latest.yml` **342 bytes**.
+- Player-facing release notes published; setup, portable and README download
+  URLs returned HTTP 200.
 
 ## 1.0.11 - 2026-12-19 — Fix PoE 2 login recognition and character fetching
 

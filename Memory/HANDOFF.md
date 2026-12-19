@@ -1,16 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-19 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.11** — published 2026-12-19 02:52 UTC (03:52 CET)
-**Working tree / main:** latest published release is **1.0.11** (`9e44834b`, tag `v1.0.11`, record `21997e1b`). `main` now carries **1.0.12** prep commit `4a7b7e27` (pushed; test build; not tagged or released) awaiting final smoke/confirmation. 1.0.10 is superseded.
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.12 prep `4a7b7e27`; latest published tag `v1.0.11`
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.11
+**Current published release:** **Nyxih 1.0.12** — published 2026-12-19 05:21 UTC (06:21 CET)
+**Working tree / main:** 1.0.12 released (`cbaa7e8e`, tag `v1.0.12`); the release-record commit follows. 1.0.11 is superseded.
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.12 release `cbaa7e8e`; latest published tag `v1.0.12`
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.12
 **Installed app:** 1.0.12.0 release candidate at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-139; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
 
-## 1.0.12 — test build, awaiting final smoke/user confirmation (not released)
+## 1.0.12 — released 2026-12-19
 
 - **Requested:** sign-in wait banner; Fontin SmallCaps for currencies and Fontin
   Regular elsewhere; raise the smallest labels (Regex Builder felt too small);
@@ -64,8 +64,8 @@
   red-C marker, 14px Fontin amount + 13px Fontin SmallCaps currency with full
   names, a shared baseline and a 56px/84px ilvl/age tail. A prior live Services-menu capture
   confirmed Fontin rendering in the shipped CSS.
-- **Next:** tag/release 1.0.12 per the release checklist.
-  1.0.11 remains latest published.
+- **Next:** release **1.0.13** for the normal-weight prefix/suffix tier
+  badges. 1.0.12 remains the latest published release until then.
 
 ## 1.0.11 — released 2026-12-19
 
