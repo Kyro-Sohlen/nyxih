@@ -1511,7 +1511,7 @@ export function render(ctx) {
 
 function listingOrderTitle(listingOrder) {
   return listingOrder === 'chaos-value'
-    ? 'Ordered by live chaos conversion of each listing'
+    ? 'Ordered by converted chaos value of each listing'
     : 'Official trade-site order';
 }
 

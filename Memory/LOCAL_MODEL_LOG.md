@@ -22,6 +22,12 @@
 
 ---
 
+## 2026-12-19 — 1.0.16 release prep: correct mixed-currency listing order
+- **Task / why:** the user saw `1 Divine Orb` before `3–5 Chaos Orb` listings although 1 Divine ≈ 19–20 Chaos. The cached `chaos-rates` had `divine: 1` from the GGG live-exchange fallback (the min-of-two-medians rule picked the polluted side).
+- **Changed:** `src/main/trade/ninja.js` now derives chaos-per-currency rates from poe.ninja's Currency overview and can read that cache synchronously. `client.js` prefers poe.ninja rates, uses the live GGG exchange only as a currency fallback, and versions the old cache (`version: 2`). Updated the listing-order tooltip and version/docs/licensing/release notes. Added tests for PoE2/PoE1 conversions and for 3–5 Chaos ordering before 1 Divine.
+- **Verified:** 571/571 tests; audit 126; validate:data 2/31; notes checker ok. Live poe.ninja cache gives `divine: 19.33` and orders `3 Chaos → 5 Chaos → 1 Divine`. Source smoke `SMOKE_OK` (84 captures, 0 renderer errors, Price 213/43 ms); installed dist-143 smoke exit 0, `SMOKE_OK`, 0 renderer errors, Price 205/51 ms, stderr 300 bytes. Each smoke needed one retry after the intermittent PoE1 search-hint check; retries passed. User state restored; top-level Regex 2 files byte-identical.
+- **Next:** commit/tag/publish 1.0.16; 1.0.15 remains latest published until then.
+
 ## 2026-12-19 — 1.0.15 release prep: fixed-value trade modifiers
 - **Task / why:** a Ritual Tablet suffix (`Ritual Altars in Map allow rerolling Favours 3(1-3) additional times`) showed under Read but not filterable. The GGG stat exists but is worded "an additional time" with no roll placeholder.
 - **Changed:** `src/main/trade/stats.js` adds a worded variant for numeric `additional time(s)` text; `client.js` marks no-# trade stats as presence filters and avoids sending numeric mins. Added an end-to-end Ritual Tablet test in `test/endgame-classes.test.mjs`. Bumped version to 1.0.15 and updated version/docs/licensing/release notes.

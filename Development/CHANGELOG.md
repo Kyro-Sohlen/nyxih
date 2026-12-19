@@ -1,5 +1,41 @@
 # Changelog
 
+## 1.0.16 - 2026-12-19 — Correct mixed-currency listing order
+
+### Requested
+
+- With 1 Divine ≈ 19–20 Chaos, a `1 Divine Orb` listing appeared before
+  `3–5 Chaos Orb` listings in Price Check. The chaos-value order was using a
+  broken conversion rate: the live-exchange fallback cached `divine: 1`.
+
+### Changed
+
+- **Price listing order:** poe.ninja's current Currency overview is now the
+  primary source for `chaos value` conversion (e.g. `1 Divine = 19.33 Chaos`,
+  `1 Exalted = 0.07 Chaos`). The GGG live bulk exchange remains the fallback
+  for currencies poe.ninja does not cover.
+- The chaos-rate cache is versioned (`version: 2`); the old broken cache file
+  is ignored. New pure helpers derive chaos-per-currency rates from the
+  poe.ninja overview and can read the cached overview without blocking the
+  first price paint.
+- The order chip tooltip now says "converted chaos value" rather than "live
+  chaos conversion".
+
+### Verification
+
+- Tests **571/571** pass; overlay input audit **126 checks**; validate:data 2
+  valid / 31 warnings; release-notes checker ok.
+- Regression proof with the live poe.ninja Currency cache: rated `3 Chaos`,
+  `5 Chaos`, `1 Divine` as `3`, `5`, `19.33` chaos and returned the order
+  `3 Chaos → 5 Chaos → 1 Divine`.
+- Source smoke: **`SMOKE_OK`**, 84 captures, 0 renderer errors, Price 213/43 ms
+  (normalized test profile; state restored). Installed smoke on `dist-143`
+  (1.0.16.0): exit 0, **`SMOKE_OK`**, 0 renderer errors, Price 205/51 ms;
+  stderr has the four benign registry-key probes. Top-level Regex 2 files
+  restored byte-identical.
+- Local release candidate: `dist-143/Nyxih-1.0.16-setup.exe` (145,534,790
+  bytes; SHA-256 `4BBFA8C58C10A1EBCDDC92A276B1253D2C16FA1439CFA50F616F54C734C394F7`).
+
 ## 1.0.15 - 2026-12-19 — Resolve fixed-value trade modifiers
 
 ### Requested

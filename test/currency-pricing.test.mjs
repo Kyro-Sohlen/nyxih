@@ -4,7 +4,12 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { typesFor, parseNinjaOverview, familyForId } = require('../src/main/trade/ninja.js');
+const {
+  typesFor,
+  parseNinjaOverview,
+  chaosRatesFromOverview,
+  familyForId
+} = require('../src/main/trade/ninja.js');
 const {
   aggregateLiveOffers,
   selectFamilySiblings
@@ -100,6 +105,43 @@ test('PoE2 Forgemarks parse in divine primary with exalted/chaos conversions and
   assert.equal(price.siblings[0].id, 'sovereign-iron');
   assert.ok(Math.abs(price.siblings[0].exalted - 520.608) < 0.0001);
   assert.equal(price.siblings[2].id, 'crimson-leather');
+});
+
+test('poe.ninja Currency overview converts primary rates to chaos per currency', () => {
+  const poe2 = chaosRatesFromOverview({
+    core: { primary: 'divine', secondary: 'chaos', rates: { chaos: 19.33, exalted: 275.6 } },
+    lines: [
+      { id: 'divine', primaryValue: 1 },
+      { id: 'chaos', primaryValue: 1 / 19.33 },
+      { id: 'exalted', primaryValue: 1 / 275.6 }
+    ]
+  });
+  assert.equal(poe2.chaos, 1);
+  assert.equal(poe2.divine, 19.33);
+  assert.ok(Math.abs(poe2.exalted - 19.33 / 275.6) < 1e-9);
+
+  const poe1 = chaosRatesFromOverview({
+    core: { primary: 'chaos', secondary: 'divine', rates: { divine: 0.00417 } },
+    lines: [
+      { id: 'chaos', primaryValue: 1 },
+      { id: 'divine', primaryValue: 239.8 },
+      { id: 'exalted', primaryValue: 1.19 }
+    ]
+  });
+  assert.equal(poe1.chaos, 1);
+  assert.equal(poe1.divine, 239.8);
+  assert.equal(poe1.exalted, 1.19);
+
+  // Fall back to the primary/chaos line ratio if core.rates.chaos is absent.
+  const inferred = chaosRatesFromOverview({
+    core: { primary: 'divine', secondary: 'chaos', rates: {} },
+    lines: [
+      { id: 'divine', primaryValue: 1 },
+      { id: 'chaos', primaryValue: 0.0526 }
+    ]
+  });
+  assert.ok(Math.abs(inferred.divine - 19.0114) < 0.01);
+  assert.equal(chaosRatesFromOverview({}), null);
 });
 
 test('family sibling selection keeps small families whole and picks the 16 nearest in large ones', () => {

@@ -212,6 +212,41 @@ function parseNinjaOverview(json, wanted, type) {
   };
 }
 
+/**
+ * poe.ninja's Currency overview already publishes a consistent market average.
+ * Convert its primary-currency lines into chaos-per-unit rates so mixed-currency
+ * price listings can be sorted by real value (1 Divine ≈ 20 Chaos), not by the
+ * raw number in the listing.
+ */
+function chaosRatesFromOverview(json) {
+  if (!json || !Array.isArray(json.lines)) return null;
+  const core = json.core && typeof json.core === 'object' ? json.core : {};
+  const primary = core.primary || 'chaos';
+  const coreRates = core.rates && typeof core.rates === 'object' ? core.rates : {};
+  const lines = json.lines;
+  const primaryLine = lines.find((line) => line && line.id === primary);
+  const chaosLine = lines.find((line) => line && line.id === 'chaos');
+  let primaryChaos = primary === 'chaos' ? 1 : Number(coreRates.chaos);
+  if (!Number.isFinite(primaryChaos) || primaryChaos <= 0) {
+    const primaryValue = Number(primaryLine?.primaryValue);
+    const chaosValue = Number(chaosLine?.primaryValue);
+    primaryChaos =
+      Number.isFinite(primaryValue) && Number.isFinite(chaosValue) && chaosValue > 0
+        ? primaryValue / chaosValue
+        : null;
+  }
+  if (!Number.isFinite(primaryChaos) || primaryChaos <= 0) return null;
+  const rates = { chaos: 1 };
+  for (const line of lines) {
+    if (!line || typeof line.id !== 'string' || !line.id || line.id === 'chaos') continue;
+    const value = Number(line.primaryValue);
+    if (!Number.isFinite(value) || value <= 0) continue;
+    rates[line.id] = value * primaryChaos;
+  }
+  if (primary !== 'chaos' && !Number.isFinite(rates[primary])) rates[primary] = primaryChaos;
+  return rates;
+}
+
 function getJson(url) {
   return new Promise((resolve, reject) => {
     const req = https.get(url, { headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' } }, (res) => {
@@ -279,6 +314,47 @@ async function loadOverview(game, type, league, { cacheDir, force = false } = {}
   return json;
 }
 
+/** Cache-only peek at a poe.ninja overview; never waits on the network. */
+function readCachedOverview(game, type, league, { cacheDir } = {}) {
+  if (!league) return null;
+  const normalized = normalizeGame(game);
+  const ttl = TTL_MS[normalized] || TTL_MS.poe1;
+  const key = `${normalized}|${league}|${type}`;
+  const cached = memory.get(key);
+  if (cached && Date.now() - cached.at < ttl) return cached.json;
+  if (cacheDir) {
+    try {
+      const disk = JSON.parse(
+        fs.readFileSync(path.join(cacheDir, cacheFile(normalized, league, type)), 'utf8')
+      );
+      if (disk && disk.json && Date.now() - disk.at < ttl) {
+        memory.set(key, disk);
+        return disk.json;
+      }
+    } catch {
+      /* cache is best effort */
+    }
+  }
+  return null;
+}
+
+/** Read cached Currency rates for listing sorting; no network. */
+function readCachedNinjaChaosRates({ league, cacheDir, game = 'poe1' } = {}) {
+  const json = readCachedOverview(game, 'Currency', league, { cacheDir });
+  return json ? chaosRatesFromOverview(json) : null;
+}
+
+/** Load the Currency overview (network only when its cache is missing/stale). */
+async function ninjaChaosRates({ league, cacheDir, game = 'poe1' } = {}) {
+  if (!league) return null;
+  try {
+    const json = await loadOverview(normalizeGame(game), 'Currency', league, { cacheDir });
+    return chaosRatesFromOverview(json);
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Find the poe.ninja line for a printed item. `id` is the GGG trade id; when it
  * matches the family snapshot, exactly one overview is requested. The other
@@ -302,4 +378,13 @@ async function ninjaPrice(name, { league, cacheDir, itemClass = '', game = 'poe1
   return null;
 }
 
-module.exports = { ninjaPrice, parseNinjaOverview, slug, typesFor, familyForId };
+module.exports = {
+  ninjaPrice,
+  ninjaChaosRates,
+  readCachedNinjaChaosRates,
+  chaosRatesFromOverview,
+  parseNinjaOverview,
+  slug,
+  typesFor,
+  familyForId
+};

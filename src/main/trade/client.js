@@ -24,7 +24,7 @@ const { TtlCache } = require('./cache');
 const { categoryFor, isEquipment, isEndgameClass, normalizeClass } = require('./categories');
 const { pseudoFor, withValue } = require('./pseudo');
 const { loadItems, baseFromName, loadCurrencyIcons, loadStaticData, currencyIdFor, currencyMetaFor } = require('./items-data');
-const { ninjaPrice } = require('./ninja');
+const { ninjaPrice, ninjaChaosRates, readCachedNinjaChaosRates } = require('./ninja');
 const { getCachedUniqueLayout, getUniqueLayout, applyLayout } = require('./unique-layouts');
 const { getEngine: getMatrixEngine, normalizeStat } = require('../data/matrix/engine');
 const { gameConfig, normalizeGame } = require('./game');
@@ -2598,6 +2598,7 @@ const OFFER_CACHE_MS = 2 * 60 * 1000;
 const offerCache = new Map();
 const chaosRateCache = new Map();
 const CHAOS_RATE_MS = 5 * 60 * 1000;
+const CHAOS_RATE_CACHE_VERSION = 2;
 const chaosWarmInFlight = new Set();
 
 function chaosRateFile(cacheDir, game, league) {
@@ -2669,29 +2670,48 @@ function selectFamilySiblings(entries = [], currentValue, limit = 16) {
 function readChaosRateCache({ game, league, cacheDir } = {}) {
   const key = `${game}|${league}`;
   let cached = chaosRateCache.get(key);
-  if (cached && Date.now() - cached.at < CHAOS_RATE_MS) return { ...cached.rates };
-  // Exchange rates survive an app restart. Read the file synchronously: this is
-  // a tiny JSON read and it lets a warm cache skip the exchange wait entirely.
-  const file = chaosRateFile(cacheDir, game, league);
-  try {
-    if (file && fs.existsSync(file)) {
-      const disk = JSON.parse(fs.readFileSync(file, 'utf8'));
-      if (disk && Number.isFinite(disk.at) && Date.now() - disk.at < CHAOS_RATE_MS) {
-        cached = { at: disk.at, rates: disk.rates || { chaos: 1 } };
-        chaosRateCache.set(key, cached);
-        return { ...cached.rates };
+  if (
+    !cached ||
+    cached.version !== CHAOS_RATE_CACHE_VERSION ||
+    Date.now() - cached.at >= CHAOS_RATE_MS
+  ) {
+    cached = null;
+    // Exchange rates survive an app restart. Read the file synchronously: this is
+    // a tiny JSON read and it lets a warm cache skip the exchange wait entirely.
+    const file = chaosRateFile(cacheDir, game, league);
+    try {
+      if (file && fs.existsSync(file)) {
+        const disk = JSON.parse(fs.readFileSync(file, 'utf8'));
+        if (
+          disk &&
+          disk.version === CHAOS_RATE_CACHE_VERSION &&
+          Number.isFinite(disk.at) &&
+          Date.now() - disk.at < CHAOS_RATE_MS
+        ) {
+          cached = { at: disk.at, version: disk.version, rates: disk.rates || { chaos: 1 } };
+          chaosRateCache.set(key, cached);
+        }
       }
+    } catch {
+      /* cache is best effort */
     }
-  } catch {
-    /* cache is best effort */
   }
-  return null;
+  // poe.ninja's Currency overview is the reliable market average. Use it first,
+  // then fall back to the live bulk-exchange cache for currencies it lacks.
+  const ninjaRates = readCachedNinjaChaosRates({ game, league, cacheDir });
+  if (!cached && !ninjaRates) return null;
+  return {
+    ...(cached?.rates || { chaos: 1 }),
+    ...(ninjaRates || {}),
+    chaos: 1
+  };
 }
 
 /**
- * Chaos value for every non-chaos currency present in the listings, using GGG's
- * live bulk exchange. Cached for five minutes; any missing/failed rate simply
- * leaves those listings in official order.
+ * Chaos value for every non-chaos currency present in the listings. poe.ninja's
+ * Currency overview is the primary market average; the live bulk exchange fills
+ * any currency it does not cover. Cached for five minutes; missing/failed rates
+ * simply leave those listings in official order.
  */
 async function chaosRates({ game, league, cacheDir, currencies }) {
   const wanted = [...new Set(currencies)].filter((currency) => currency && currency !== 'chaos');
@@ -2699,9 +2719,26 @@ async function chaosRates({ game, league, cacheDir, currencies }) {
   const key = `${game}|${league}`;
   const cachedRates = readChaosRateCache({ game, league, cacheDir });
   let rates = cachedRates ? { ...cachedRates } : { chaos: 1 };
+  let ninjaRates = null;
+  try {
+    ninjaRates = await ninjaChaosRates({ game, league, cacheDir });
+  } catch {
+    /* poe.ninja is optional; fall back to the live exchange */
+  }
   const errors = {};
   let changed = false;
   for (const currency of wanted) {
+    if (
+      ninjaRates &&
+      Number.isFinite(ninjaRates[currency]) &&
+      ninjaRates[currency] > 0
+    ) {
+      if (rates[currency] !== ninjaRates[currency]) {
+        rates[currency] = ninjaRates[currency];
+        changed = true;
+      }
+      continue;
+    }
     if (Number.isFinite(rates[currency])) continue;
     try {
       // The two sides of the book are not symmetric: one side often has 1:1
@@ -2727,10 +2764,20 @@ async function chaosRates({ game, league, cacheDir, currencies }) {
     }
   }
   if (changed || !cachedRates) {
-    chaosRateCache.set(key, { at: Date.now(), rates: { ...rates } });
+    chaosRateCache.set(key, {
+      at: Date.now(),
+      version: CHAOS_RATE_CACHE_VERSION,
+      rates: { ...rates }
+    });
     try {
       const file = chaosRateFile(cacheDir, game, league);
-      if (file) fs.writeFileSync(file, JSON.stringify({ at: Date.now(), rates }), 'utf8');
+      if (file) {
+        fs.writeFileSync(
+          file,
+          JSON.stringify({ at: Date.now(), version: CHAOS_RATE_CACHE_VERSION, rates }),
+          'utf8'
+        );
+      }
     } catch {
       /* cache is best effort */
     }
@@ -5610,6 +5657,7 @@ module.exports = {
   fetchListingResults,
   orderListingsByChaos,
   readChaosRateCache,
+  CHAOS_RATE_CACHE_VERSION,
   groupFilters,
   groupMin,
   groupMax,

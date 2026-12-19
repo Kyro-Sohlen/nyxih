@@ -68,6 +68,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.16
+
+- **Listing order:** mixed-currency Price Check listings are now ordered by
+  poe.ninja's current market rates instead of the raw number in the listing.
+  A 1 Divine listing is valued at ~19 Chaos, so 3–5 Chaos listings correctly
+  appear before it.
+- Everything in 1.0.15 remains.
+
 ## Status: 1.0.15
 
 - **Fixed-value mods:** trade stats whose clipboard text includes a roll count

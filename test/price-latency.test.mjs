@@ -145,7 +145,11 @@ test('mixed-currency ordering never waits for missing bulk-exchange rates', asyn
     // with no wait and no exchange request.
     fs.writeFileSync(
       path.join(dir, 'chaos-rates-poe2-WarmRateTest.json'),
-      JSON.stringify({ at: Date.now(), rates: { chaos: 1, divine: 200, exalted: 0.01 } }),
+      JSON.stringify({
+        at: Date.now(),
+        version: client.CHAOS_RATE_CACHE_VERSION,
+        rates: { chaos: 1, divine: 200, exalted: 0.01 }
+      }),
       'utf8'
     );
     const startedWarm = Date.now();
@@ -159,6 +163,48 @@ test('mixed-currency ordering never waits for missing bulk-exchange rates', asyn
     assert.equal(warm.ordering, 'chaos-value');
     assert.deepEqual(warm.listings.map((entry) => entry.id), ['exalted', 'chaos', 'divine']);
     assert.ok(warmMs < 250, `warm ordering took ${warmMs}ms`);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('cached poe.ninja Currency rates sort 3-5 chaos before a 1 divine listing', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nyxih-ninja-rates-'));
+  try {
+    const league = 'NinjaRateTest';
+    const overview = {
+      core: { primary: 'divine', secondary: 'chaos', rates: { chaos: 19.33, exalted: 275.6 } },
+      lines: [
+        { id: 'divine', primaryValue: 1 },
+        { id: 'chaos', primaryValue: 1 / 19.33 },
+        { id: 'exalted', primaryValue: 1 / 275.6 }
+      ]
+    };
+    fs.writeFileSync(
+      path.join(dir, 'ninja-poe2-ninjaratetest-currency.json'),
+      JSON.stringify({ at: Date.now(), json: overview }),
+      'utf8'
+    );
+    const listings = [
+      { id: 'divine', price: { amount: 1, currency: 'divine' } },
+      { id: 'chaos-3', price: { amount: 3, currency: 'chaos' } },
+      { id: 'chaos-5', price: { amount: 5, currency: 'chaos' } }
+    ];
+    const ordered = await client.orderListingsByChaos(listings, {
+      game: 'poe2',
+      league,
+      cacheDir: dir,
+      warm: false
+    });
+    assert.equal(ordered.ordering, 'chaos-value');
+    assert.deepEqual(
+      ordered.listings.map((entry) => entry.id),
+      ['chaos-3', 'chaos-5', 'divine']
+    );
+    const rates = client.readChaosRateCache({ game: 'poe2', league, cacheDir: dir });
+    assert.equal(rates.chaos, 1);
+    assert.equal(rates.divine, 19.33);
+    assert.ok(Math.abs(rates.exalted - 19.33 / 275.6) < 1e-9);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

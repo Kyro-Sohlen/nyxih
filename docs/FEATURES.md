@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.15 (2026-12-19)
+**Status:** current as of 1.0.16 (2026-12-19)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.16 highlights (2026-12-19)
+
+- **Price listing order:** mixed-currency listings now sort by poe.ninja's
+  current chaos conversion instead of the raw numeric price. `1 Divine`
+  correctly ranks above `3–5 Chaos` (1 Divine ≈ 19 Chaos), rather than being
+  treated as 1 Chaos.
 
 ## 1.0.15 highlights (2026-12-19)
 
