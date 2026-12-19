@@ -14,7 +14,7 @@ covering your browser or other apps.
 
 > Nyxih was called **Sarn** through 0.96.x. Releases up to v0.96.9 remain in the repo history under the old name.
 
-**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Themes & matte colours](docs/THEMES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [Guide research 2026-12-16](docs/GUIDE-RESEARCH-2026-12-16.md) · [PoE2 1.0.0c research](docs/POE2-1.0.0c-RESEARCH.md) · [PoE2 data audit 2026-12-17](docs/POE2-DATA-AUDIT-2026-12-17.md) · [PoE2 data audit 2026-12-16](docs/POE2-DATA-AUDIT-2026-12-16.md) · [PoE2 data refresh](docs/POE2-DATA-REFRESH-2026-12-14.md) · [Area classification](docs/AREA-CLASSIFICATION-AUDIT.md) · [Game detection](docs/GAME-DETECTION.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) · [Exact-base pinning rules](docs/BASE-AUTO-PIN.md) · [Icon cache](docs/ICON-CACHE.md) · [Services UI](docs/SERVICES-UI.md) · [Services online](docs/SERVICES-ONLINE.md) · [Services architecture & private split](docs/SERVICES-ARCHITECTURE.md) · [Services Client.txt sync](docs/SERVICES-CLIENT-LOG.md) · [Services bosses & Beasts](docs/SERVICES-BEASTS-BOSSES.md) · [Bulk item pricing](docs/BULK-PRICING.md) · [Bulk item details](docs/BULK-ITEM-INFO.md) · [Gem tooltips](docs/GEM-TOOLTIP.md) · [Trade Search game profile](docs/TRADE-SEARCH-GAME-PROFILE.md) · [Corrupted unique rolls](docs/CORRUPTED-UNIQUE-ROLLS.md) · [Endgame item support](docs/ENDGAME-ITEM-SUPPORT.md) · [Enhancement filters](docs/ENHANCEMENT-FILTERS.md) · [Price Check performance](docs/PRICE-CHECK-PERFORMANCE.md) · [Price Check refusals](docs/PRICE-CHECK-REFUSALS.md) · [Lens after alt-tab](docs/LENS-ALT-TAB.md) · [Live Search popup](docs/LIVE-SEARCH-POPUP.md) · [Regex Builder split](docs/REGEX-BUILDER-SPLIT.md) · [Exact +level rolls](docs/level-roll-exactness.md) — the authoritative list of what Nyxih does and does not do.
+**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [GGG login verification](docs/GGG-LOGIN-VERIFICATION.md) · [Themes & matte colours](docs/THEMES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [Guide research 2026-12-16](docs/GUIDE-RESEARCH-2026-12-16.md) · [PoE2 1.0.0c research](docs/POE2-1.0.0c-RESEARCH.md) · [PoE2 data audit 2026-12-17](docs/POE2-DATA-AUDIT-2026-12-17.md) · [PoE2 data audit 2026-12-16](docs/POE2-DATA-AUDIT-2026-12-16.md) · [PoE2 data refresh](docs/POE2-DATA-REFRESH-2026-12-14.md) · [Area classification](docs/AREA-CLASSIFICATION-AUDIT.md) · [Game detection](docs/GAME-DETECTION.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) · [Exact-base pinning rules](docs/BASE-AUTO-PIN.md) · [Icon cache](docs/ICON-CACHE.md) · [Services UI](docs/SERVICES-UI.md) · [Services online](docs/SERVICES-ONLINE.md) · [Services architecture & private split](docs/SERVICES-ARCHITECTURE.md) · [Services Client.txt sync](docs/SERVICES-CLIENT-LOG.md) · [Services bosses & Beasts](docs/SERVICES-BEASTS-BOSSES.md) · [Bulk item pricing](docs/BULK-PRICING.md) · [Bulk item details](docs/BULK-ITEM-INFO.md) · [Gem tooltips](docs/GEM-TOOLTIP.md) · [Trade Search game profile](docs/TRADE-SEARCH-GAME-PROFILE.md) · [Corrupted unique rolls](docs/CORRUPTED-UNIQUE-ROLLS.md) · [Endgame item support](docs/ENDGAME-ITEM-SUPPORT.md) · [Enhancement filters](docs/ENHANCEMENT-FILTERS.md) · [Price Check performance](docs/PRICE-CHECK-PERFORMANCE.md) · [Price Check refusals](docs/PRICE-CHECK-REFUSALS.md) · [Lens after alt-tab](docs/LENS-ALT-TAB.md) · [Live Search popup](docs/LIVE-SEARCH-POPUP.md) · [Regex Builder split](docs/REGEX-BUILDER-SPLIT.md) · [Exact +level rolls](docs/level-roll-exactness.md) — the authoritative list of what Nyxih does and does not do.
 
 **Maintainers / local models (Bionic/Qwen):** [Operations handbook](docs/QWEN-OPERATIONS-HANDBOOK.md) · [Current handoff](Memory/HANDOFF.md) · [Maintenance log](Memory/LOCAL_MODEL_LOG.md) · [Project instructions](AGENTS.md) — read these before editing, verifying, releasing or touching Cloudflare.
 
@@ -30,9 +30,9 @@ Download the latest `Nyxih-x.y.z-setup.exe` from
 
 | Window | When | Size | Behaviour |
 | --- | --- | --- | --- |
-| **Lens** | while Path of Exile is focused | 56×56 | Never hides while the game is focused. Press and drag the N mark to move it anywhere (position is remembered); a click without movement opens the companion. Alt-tab away and the lens hides; the tray icon remains. Opacity slider in Settings. |
+| **Lens** | while Path of Exile is focused | 56×56 | Shown while the game is focused unless **Show the floating N icon** is off in **Settings → Companion**. Press and drag the N mark to move it anywhere (position is remembered); a click without movement opens the companion. Alt-tab away and the lens hides; the tray icon remains. The **Open / hide Companion** hotkey (`Ctrl+Shift+H` default) still opens Companion while the lens is hidden. |
 | **Tray** | always | — | Tray icon with **Open Nyxih**, **Services**, **Join the Nyxih Discord**, **Tip Nyxih on Ko-fi** and **Exit Nyxih**; tooltip distinguishes focused / running / not running. |
-| **Companion** | on demand | 443×682 | Opens on **Nyxih Helper** (area guide options) or **Stopwatch** (panel, timers, categories, saved runs); the campaign feed, notes, regex and settings share the same panel. The **rail footer** below Settings holds the icon-only **Discord** and official **Ko-fi cup** links; the topbar keeps only a neutral close X. The full support links live in **Settings → About**; the Services menu has a single quiet Discord help link. Hidden until you click the lens or press `Ctrl+Shift+H`. Remembers its position. |
+| **Companion** | on demand | 443×682 | Opens on **Nyxih Helper** (area guide options) or **Stopwatch** (panel, timers, categories, saved runs); the campaign feed, notes, regex and settings share the same panel. The **rail footer** below Settings holds the icon-only **Discord** and official **Ko-fi cup** links; the topbar keeps only a neutral close X. The full support links live in **Settings → About**; the Services menu has a single quiet Discord help link. Hidden until you click the lens or press the **Open / hide Companion** hotkey (`Ctrl+Shift+H` default, even when the N lens is hidden). Remembers its position. |
 | **Nyxih Helper** | while the current area has guide information | fits content | Compact per-area checklist pinned over the game. Move it from its header/grip. It appears only when the area has guide information (campaign zones, hideouts, towns) and stays hidden in maps or areas with no info. Click-through is controlled from Nyxih Helper. |
 | **Price check** | on `Alt+Q` | 520 wide, fits content | First open is centered on the active display’s work area; once you move it, the remembered position wins. Shows filters and listings. Closes when you click away or press `Esc`. |
 | **Services** | from the Companion rail or tray | 1180×820 | Live online listing board for in-game services (boss/trial/map/leveling carries, crafting services, bulk exchange): browse without linking, then link a lightweight identity to post listings, set presence, send requests and receive the standalone New request popup. Character and level are auto-read from Client.txt (required); display name is optional and defaults to the character. The hosted backend is at `https://services.nyxih.com` (source/ops private in `Kyro-Sohlen/nyxih-services`); AFK/return and accepted-buyer area join/leave are read passively from your Client.txt and update presence/open spots. No payments, escrow, chat or account access; one user click = at most one game action. |
@@ -67,6 +67,33 @@ Updates** also lets you check and install manually at any time.
   corruption implicits resolve as implicits, PoE2 corruption enhancements as enchants.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
+
+## Status: 1.0.10
+
+- **Compact Price Check prices are text now.** Price Check listing rows show
+  the GGG-style short currency text from the preview (`5 Divine`, `125 Chaos`,
+  `2 Exalted`) instead of tiny coin icons, at the Services card's number size
+  (17px). The wider GGG detail cards and bulk header keep their coin icons.
+- **The N lens is hideable.** **Settings → Companion** has **Show the floating
+  N icon**. The **Open / hide Companion** hotkey still opens Companion when the
+  lens is hidden, and its label makes that job clear.
+- **Hotkeys accept more keys.** F1–F24 can be set on their own (for example F5)
+  and Shift+letter bindings such as Shift+D are accepted instead of being
+  converted to Control+Shift+letter.
+- **Live Search popup controls work.** The compact live window now takes focus
+  when clicked, its whole header drags it, and its buttons (including close)
+  respond.
+- **GGG login is identity-verified for fresh accounts and providers.** A cookie
+  or redirect is no longer proof: Nyxih checks the authenticated profile
+  endpoint, matches that account (and every character row) to the session, and
+  only then marks the account logged in. The legacy login page's anonymous
+  `POESESSID` no longer skips the real legacy sign-in. Steam/Epic HTTPS
+  redirects and tracked auth popups are allowed, and the window closes when both
+  required sessions are verified. See
+  [docs/GGG-LOGIN-VERIFICATION.md](docs/GGG-LOGIN-VERIFICATION.md).
+- Everything from 1.0.9 remains: clean Send request dialog, green Companion GGG
+  button, Nyxih Blue blue buttons with currency-tone highlights and semantic
+  action colours, in-game currency/rarity colours and the prior fixes.
 
 ## Status: 1.0.9
 

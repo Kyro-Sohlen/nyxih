@@ -48,7 +48,7 @@ const TITLES = {
 };
 const HOTKEY_NAMES = {
   toggleClickThrough: 'click-through',
-  toggleVisibility: 'show / hide overlay',
+    toggleVisibility: 'open / hide Companion',
   refresh: 'refresh',
   priceCheck: 'price check',
   screenCheck: 'screen check',

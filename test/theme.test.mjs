@@ -256,7 +256,7 @@ test('theme source contract: one shared resolver, no custom colour picker, light
   const searchView = read('src/renderer/js/search.js');
 
   assert.match(settings, /const ThemeKit = require\('\.\.\/shared\/themes\.js'\);/);
-  assert.match(settings, /ui: \{ notes: '', lastView: 'mini', theme: ThemeKit\.DEFAULT_THEME, themeRoles: \{\}, lensPlacement: 1 \}/);
+  assert.match(settings, /ui: \{ notes: '', lastView: 'mini', theme: ThemeKit\.DEFAULT_THEME, themeRoles: \{\}, lensPlacement: 1, showLens: true \}/);
   assert.match(settings, /ThemeKit\.THEME_IDS\.includes\(patch\.ui\.theme\)/);
   assert.match(settings, /cache\.ui\.theme = ThemeKit\.migrateThemeId\(cache\.ui\?\.theme\);/);
   assert.match(settings, /cache\.ui\.themeRoles = ThemeKit\.normalizeThemeRoles\(cache\.ui\?\.themeRoles, cache\.ui\.theme\);/);

@@ -10,7 +10,7 @@ const LINKS = {
 
 const HOTKEY_LABELS = {
   toggleClickThrough: 'Toggle click-through',
-  toggleVisibility: 'Show / hide overlay',
+  toggleVisibility: 'Open / hide Companion',
   refresh: 'Refresh log',
   priceCheck: 'Price check item',
   compareItems: 'Compare two items',
@@ -196,6 +196,19 @@ export function render(ctx) {
 
       <section class="card appearance-card" id="appearance-card">
         ${appearanceHtml(theme, themeRoles, appearanceOpen)}
+      </section>
+
+      <section class="card" id="companion-card">
+        <div class="card-head"><span class="eyebrow">Companion</span></div>
+        <label class="check-row" for="show-lens" style="display:flex;align-items:center;gap:8px">
+          <input type="checkbox" id="show-lens" ${settings.ui?.showLens !== false ? 'checked' : ''} />
+          <span>Show the floating N icon</span>
+        </label>
+        <p class="muted small" style="margin:8px 0 0">
+          Hide the N lens when you want a clean game screen. Use the
+          <strong>Open / hide Companion</strong> hotkey${settings.hotkeys?.toggleVisibility ? ` (${esc(settings.hotkeys.toggleVisibility)})` : ''}
+          or the tray icon to bring Companion back.
+        </p>
       </section>
 
       <section class="card">
@@ -503,6 +516,11 @@ export function bind(panel, ctx) {
   const hideOnBlur = panel.querySelector('#hide-on-blur');
   if (hideOnBlur) {
     hideOnBlur.addEventListener('change', () => ctx.save({ trade: { hideOnBlur: hideOnBlur.checked } }));
+  }
+
+  const showLens = panel.querySelector('#show-lens');
+  if (showLens) {
+    showLens.addEventListener('change', () => ctx.save({ ui: { showLens: showLens.checked } }));
   }
 
   const libraryPath = panel.querySelector('#library-path');

@@ -749,14 +749,17 @@ function createLivePopupWindow({ preloadPath, settings = {}, onBoundsChange = nu
     fullscreenable: false,
     skipTaskbar: true,
     alwaysOnTop: false,
-    // WS_EX_NOACTIVATE: live hits must not pull focus away from the game.
-    focusable: false,
+    // A non-focusable native window made the header/buttons unreliable (the
+    // timer had the same bug). showInactive() still keeps live hits from
+    // stealing focus; clicking the header/close button focuses it as usual.
+    focusable: true,
     show: false,
     title: 'Nyxih — Live Search',
     webPreferences: webPreferences(preloadPath)
   });
   disableWindowAnimations(win.getNativeWindowHandle());
   win.setAlwaysOnTop(false);
+  win.setIgnoreMouseEvents(false);
   win.loadFile(path.join(__dirname, '..', 'renderer', 'live-popup.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());

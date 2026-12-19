@@ -75,12 +75,10 @@ function commerceBlockHtml(result, ctx = {}) {
 function priceHtml(price) {
   const amount = typeof price.amount === 'number' ? price.amount : Number(price.amount);
   const rounded = Number.isInteger(amount) ? String(amount) : amount.toFixed(2).replace(/0$/, '');
-  const label = currency(price.currency);
-  const icon = price.icon
-    ? `<img class="coin" src="${esc(price.icon)}" alt="" title="${esc(label)}" />`
-    : '';
-  const text = price.icon ? '' : `<em>${esc(label)}</em>`;
-  return `<span class="price"><span class="price-amount">${esc(rounded)}</span>${icon}${text}</span>`;
+  // Compact Price Check rows follow the GGG preview wording (5 Divine,
+  // 125 Chaos) instead of tiny coin icons; the wider GGG cards keep their icons.
+  const label = gggCurrencyShort(price.currency) || currency(price.currency);
+  return `<span class="price"><span class="price-amount">${esc(rounded)}</span><em>${esc(label)}</em></span>`;
 }
 
 function deltaClass(delta) {

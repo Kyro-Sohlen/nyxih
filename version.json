@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.9",
+  "latestAppVersion": "1.0.10",
   "dataVersion": "1.0-guide-nyxih-7",
-  "released": "2026-12-18",
+  "released": "2026-12-19",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.9 — Services request dialog is cleaner: it shows the seller and Send request/Cancel, without the raw whisper, product code, one-click explanation or Copy whisper button. The Companion logged-in GGG account button is now matte green. Nyxih Blue now uses matte blue buttons, in-game currency-toned highlights, matte orange warnings and AFK, matte green for positive/acceptance actions and matte red for decline/delete/negative actions; other themes keep their own button colours. Currency amounts and labels use the in-game currency colour everywhere, Price Check's compact listing prices use the Services card's 17px number / 16px coin size, and rarity colours match the in-game PoE 2 palette. Includes 1.0.8's Price Check quality filter, PoE 2 unique-jewel fixes, Pale OCR handling and single-flight Alt+S screen checks.",
+  "notes": "Nyxih 1.0.10 — Price Check compact listing rows now show GGG-style short currency text (for example 5 Divine, 125 Chaos) instead of tiny coin icons; the wider detail cards keep their coin icons. The floating N lens can be hidden in Settings → Companion, and the Open / hide Companion hotkey still opens Companion while it is hidden. Hotkeys now accept F1–F24 alone (for example F5) and Shift+letter bindings such as Shift+D. The Live Search popup header can be dragged and its close/stop/sound buttons respond. GGG login is now identity-verified: the authenticated profile endpoint decides the account, Nyxih matches it against the session and character rows, and a cookie, anonymous POESESSID, redirect or site token alone cannot mark login. The legacy sign-in is no longer skipped on fresh accounts, Steam/Epic HTTPS redirects and auth popups are supported, and the window closes only after the verified sessions are ready. All 1.0.9 changes remain: cleaner Services request dialog, matte-green GGG account button, Nyxih Blue palette with currency-tone highlights, in-game currency and rarity colours, and the prior fixes.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.9-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.9-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.10-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.10-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

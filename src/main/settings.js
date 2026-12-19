@@ -84,7 +84,7 @@ const DEFAULTS = {
       level: null
     }
   },
-  ui: { notes: '', lastView: 'mini', theme: ThemeKit.DEFAULT_THEME, themeRoles: {}, lensPlacement: 1 },
+  ui: { notes: '', lastView: 'mini', theme: ThemeKit.DEFAULT_THEME, themeRoles: {}, lensPlacement: 1, showLens: true },
   // Quest ids the player has ticked off, per game. Survives restarts.
   progress: { poe1: {}, poe2: {} },
   trade: {
@@ -285,6 +285,7 @@ function sanitize(patch) {
       ui.themeRoles = roles;
     }
     if (Number.isFinite(patch.ui.lensPlacement)) ui.lensPlacement = Math.round(patch.ui.lensPlacement);
+    if (typeof patch.ui.showLens === 'boolean') ui.showLens = patch.ui.showLens;
     if (Object.keys(ui).length) clean.ui = ui;
   }
 

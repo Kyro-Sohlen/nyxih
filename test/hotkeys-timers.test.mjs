@@ -58,6 +58,39 @@ test('hotkey actions are shared by registration and smoke: guide toggle, instant
   assert.match(read('src/main/mini.js'), /case 'instant-timer'/);
 });
 
+test('hotkey capture accepts bare F1-F24 and Shift+letter bindings without migration', () => {
+  const main = read('src/main/main.js');
+  const capture = main.slice(main.indexOf('function handleCapturedKey'), main.indexOf('function setHotkeyCapture'));
+  assert.match(capture, /const functionKey = \/\^F\\d\+\$\/\.test\(accelerator\);/);
+  assert.match(capture, /if \(!modifierPressed && !functionKey\)/);
+  assert.match(capture, /F1–F24/);
+  // Shift+D must survive both capture and registration; the old typing guard and
+  // startup migration converted it to Control+Shift+D.
+  assert.doesNotMatch(main, /unsafeShiftHotkey/);
+  assert.doesNotMatch(main, /migrateUnsafeHotkeys/);
+  assert.match(main, /globalShortcut\.register\(accelerator, run\)/);
+});
+
+test('the N lens is hideable and the Companion hotkey still opens Companion', () => {
+  const settings = read('src/main/settings.js');
+  const settingsView = read('src/renderer/js/views/settings.js');
+  const app = read('src/renderer/js/app.js');
+  const main = read('src/main/main.js');
+  assert.match(settings, /lensPlacement: 1, showLens: true/);
+  assert.match(settings, /typeof patch\.ui\.showLens === 'boolean'/);
+  assert.match(settingsView, /id="show-lens"/);
+  assert.match(settingsView, /ctx\.save\(\{ ui: \{ showLens: showLens\.checked \} \}\)/);
+  assert.match(settingsView, /toggleVisibility: 'Open \/ hide Companion'/);
+  assert.match(app, /toggleVisibility: 'open \/ hide Companion'/);
+  // The hotkey action is the existing Companion toggle, independent of the lens.
+  assert.match(main, /toggleVisibility: toggleCompanion/);
+  // The lens must stay hidden even when game/Companion focus would normally
+  // reveal it, and toggling the setting applies immediately.
+  assert.match(main, /function revealLens\([\s\S]*?settingsStore\.get\(\)\.ui\?\.showLens === false/);
+  assert.match(main, /function syncLensVisibility\([\s\S]*?settingsStore\.get\(\)\.ui\?\.showLens === false/);
+  assert.match(main, /Object\.prototype\.hasOwnProperty\.call\(patch\.ui, 'showLens'\)[\s\S]*?syncLensVisibility\(\)/);
+});
+
 test('the little i toggle window is removed; Helper stays in the Companion menu and hotkey', () => {
   assert.equal(exists('src/renderer/guide-toggle.html'), false);
   assert.equal(exists('src/renderer/js/guide-toggle.js'), false);

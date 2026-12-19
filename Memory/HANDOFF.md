@@ -1,14 +1,68 @@
 # Nyxih — current handoff (for the next session)
 
-**Last updated:** 2026-12-18 (Europe/Budapest)
+**Last updated:** 2026-12-19 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.9** — published 2026-12-18 22:55 UTC (23:55 CET)
-**Working tree / main:** 1.0.9 released (`10befd23`, tag `v1.0.9`); the follow-up record commit is after this file; working tree expected clean after it. 1.0.8 is superseded.
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at release commit `10befd23`; tag `v1.0.9`
+**Working tree / main:** 1.0.9 released (`10befd23`, tag `v1.0.9`, record `9785dceb`); local working tree has uncommitted **1.0.10** work built as a test installer and awaiting user confirmation (not released/tagged). 1.0.8 is superseded.
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.9 record `9785dceb`; tag `v1.0.9`
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.9
-**Installed app:** 1.0.9 local build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-121; running for the user)
+**Installed app:** 1.0.10 local test build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-125; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## 1.0.10 — test build, awaiting user check (not released)
+
+- **Compact Price Check prices use GGG-style text:** `priceHtml` now renders
+  `amount + gggCurrencyShort` (e.g. `5 Divine`, `125 Chaos`, `2 Exalted`) in
+  the compact listing rows, using the 17px display font from Services and no
+  coin icon. The wider GGG detail cards, bulk header and sibling prices keep
+  their existing icons/sizes. Currency text colour remains `#a99c80`.
+- **N lens hide + Companion hotkey:** Settings → Companion has **Show the
+  floating N icon** (`ui.showLens`, default true); `revealLens` and
+  `syncLensVisibility` respect it. The existing `toggleVisibility` action still
+  toggles Companion, relabelled **Open / hide Companion** (default
+  `Control+Shift+H`), and works with the lens hidden.
+- **Hotkeys:** F1–F24 can be set alone (e.g. F5) and Shift+letter bindings
+  (e.g. Shift+D) are accepted. Removed the old Shift+letter guard and startup
+  migration. Electron probe confirmed `F1`, `F5` and `Shift+D` all register.
+- **Live Search popup:** window is focusable (shown inactive) and set to accept
+  mouse events; the whole header except buttons is the drag surface. Smoke
+  `livePopupControlsOk` verifies the popup is focusable/movable and the close
+  button hides it and clears the popup preference.
+- **GGG login is identity-verified:** new `src/main/trade/login-verification.js`
+  classifies `/api/profile` responses and matches profile account, session
+  account and every character row. The login window fetches `/api/profile` in
+  its browser context (cookies + Cloudflare clearance); fallbacks use
+  `session.fetch`/`searchService.loginProfile`. Cookies, `POESESSID`,
+  `__POESESSION`, redirects and popups are never proof by themselves. PoE 2
+  verifies the legacy profile before advancing to the new-site OAuth step, then
+  matches the recorded endpoint-verified account against the new-site
+  session/character cache. PoE 1 verifies both profile and character data.
+  401/403, 429, 5xx, HTML and malformed responses are classified; retryable
+  failures back off. The UI is gated until final identity verification
+  (`tradeSearchLoginStatus`, auth broadcasts and `loadServicesCharacters`).
+  HTTPS provider redirects are allowed; `window.open` auth popups are tracked
+  sandboxed children closed with the login. Diagnostic probes confirmed the
+  fresh anonymous profile 401 and authenticated profile/PoE1 endpoints.
+- **Version/docs:** bumped to 1.0.10 (package, lock, version.json, NOTICE,
+  README/FEATURES/THEMES/LIVE-SEARCH-POPUP/GGG-LOGIN-VERIFICATION, licensing
+  tests, 1.0.10 notes).
+  1.0.9 published docs restored intact; 1.0.9 release notes re-fetched.
+- **Verification:** 563/563 tests; 126 audit checks; validate:data 2/31;
+  release-notes checker ok. Source smoke `SMOKE_OK`, 84 captures, 0 renderer
+  errors, 99 true flags, Price 220/58 ms; inspected `nyxih-price.png`
+  (`3 Divine`/`1 Divine`, no coin icons) and `livePopupControlsOk: true`.
+  Local `dist-125/Nyxih-1.0.10-setup.exe` (145,525,530 bytes; SHA-256
+  `E5E9215DCF92C129B18ADD2FCFE0F819F0E60A28D988DE585B77BAF312BF3ECF`) installed
+  as 1.0.10.0. Installed smoke `SMOKE_OK`, Price 289/67 ms, 0 renderer errors.
+- State backed up before smoke (`.smoke/backup-110d-20261219-0210`) and restored;
+  Regex 2 files byte-identical; custom Highlight role and user settings
+  preserved; 1.0.10.0 relaunched. Smoke runs temporarily use default theme roles
+  and show the lens because the harness expects them.
+- **Next:** user check, then commit `Release Nyxih 1.0.10`, push, tag
+  `v1.0.10`, CI, notes, assets and record. **1.0.9 remains the latest published
+  release.** Ask the user/streamer to retest the fresh GGG login and Steam login
+  before publishing.
 
 ## 1.0.9 — released 2026-12-18 (latest)
 

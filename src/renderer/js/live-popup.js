@@ -2,7 +2,7 @@
 
 const COMPACT_ROWS = 3;
 const popup = document.getElementById('live-popup');
-const dragHandle = document.getElementById('lp-drag');
+const dragSurface = document.querySelector('.lp-head');
 const labelEl = document.getElementById('lp-label');
 const rowsEl = document.getElementById('lp-rows');
 const footEl = document.getElementById('lp-foot');
@@ -274,31 +274,32 @@ rowsEl.addEventListener('click', (event) => {
 // the full scrollable hit list. Expanded clicks stay put so reading/scrolling
 // is not interrupted; use the chevron or Show less to collapse.
 popup.addEventListener('click', (event) => {
-  if (event.target.closest?.('button, .lp-drag, a, input')) return;
+  if (event.target.closest?.('button, .lp-head, a, input')) return;
   if (!isExpanded() && canExpand()) void setExpanded(true);
 });
 
-// Custom drag: the popup is a non-activating game-owned window, so pointer
-// coordinates are relayed to main (same pattern as the lens).
+// Custom drag: pointer coordinates are relayed to main so the live window stays
+// game-owned and the whole header (except its buttons) moves it.
 let drag = null;
-dragHandle.addEventListener('pointerdown', (event) => {
+dragSurface.addEventListener('pointerdown', (event) => {
   if (event.button !== 0) return;
+  if (event.target.closest?.('button, a, input')) return;
   event.preventDefault();
   drag = { id: event.pointerId };
-  dragHandle.setPointerCapture?.(event.pointerId);
+  try { dragSurface.setPointerCapture?.(event.pointerId); } catch { /* ignore */ }
   window.nyxih.livePopupDrag({ phase: 'start', x: event.screenX, y: event.screenY });
 });
-dragHandle.addEventListener('pointermove', (event) => {
+dragSurface.addEventListener('pointermove', (event) => {
   if (!drag || drag.id !== event.pointerId) return;
   window.nyxih.livePopupDrag({ phase: 'move', x: event.screenX, y: event.screenY });
 });
 const endDrag = (event) => {
   if (!drag || drag.id !== event.pointerId) return;
   drag = null;
-  try { dragHandle.releasePointerCapture?.(event.pointerId); } catch { /* ignore */ }
+  try { dragSurface.releasePointerCapture?.(event.pointerId); } catch { /* ignore */ }
   window.nyxih.livePopupDrag({ phase: 'end', x: event.screenX, y: event.screenY });
 };
-dragHandle.addEventListener('pointerup', endDrag);
-dragHandle.addEventListener('pointercancel', endDrag);
+dragSurface.addEventListener('pointerup', endDrag);
+dragSurface.addEventListener('pointercancel', endDrag);
 
 void refresh();

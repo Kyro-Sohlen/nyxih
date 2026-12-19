@@ -12,6 +12,7 @@ test('currency numbers use the in-game currency colour everywhere and match thei
   const services = read('src/renderer/styles/services.css');
   const live = read('src/renderer/styles/live-popup.css');
   const market = read('src/renderer/styles/market.css');
+  const priceJs = read('src/renderer/js/views/price.js');
 
   assert.match(tokens, /--poe-rarity-currency: #a99c80;/);
   assert.match(tokens, /--currency-text: #a99c80;/);
@@ -20,7 +21,10 @@ test('currency numbers use the in-game currency colour everywhere and match thei
   assert.match(views, /\.rarity-currency \{ color: var\(--currency-text/);
   assert.match(views, /:not\(\.price-amount\):not\(\.sibling-price\) \{/);
   assert.match(views, /\.popup-shell \.listing-head \.price-amount \{\s*font-size: 17px !important;/);
-  assert.match(views, /\.popup-shell \.listing-head \.price \.coin \{\s*width: 16px;\s*height: 16px;/);
+  assert.match(views, /\.popup-shell \.listing-head \.price-amount \{[^}]*font-family: var\(--font-display\);[^}]*font-weight: 600;/);
+  const compactPriceHtml = priceJs.slice(priceJs.indexOf('function priceHtml'), priceJs.indexOf('function deltaClass'));
+  assert.match(compactPriceHtml, /gggCurrencyShort\(price\.currency\)/);
+  assert.doesNotMatch(compactPriceHtml, /price\.icon|class="coin"/);
   assert.match(views, /\.popup-shell \.currency-side \.item-price strong \{\s*font-size: 21px;/);
   assert.match(ggg, /\.ggg-price strong \{[^}]*font-size: 20px;/);
   assert.match(ggg, /\.ggg-price strong \{[^}]*color: var\(--poe-rarity-currency\)/);

@@ -104,6 +104,7 @@ const {
   selectCurrentLeagueCharacters
 } = require('./trade/account-characters');
 const gggSession = require('./trade/ggg-session');
+const { classifyProfileCheck, identityCheck } = require('./trade/login-verification');
 const { parseItem } = require('./trade/item-parser');
 const { getMarketData } = require('./market');
 const fs = require('node:fs');
@@ -198,6 +199,13 @@ let tradeLoginGame = 'poe1';
 let tradeLoginPhase = 'single'; // poe2: 'legacy' (trade session) -> 'oauth' (new-site character session)
 let tradeLoginChecking = false;
 let suppressTradeLoginCloseCheck = false;
+let tradeLoginAdvancing = false;
+let legacyProfileProbeAt = 0;
+let tradeLoginLegacyAccount = '';
+let legacyProfileBackoffUntil = 0;
+let tradeLoginVerified = false;
+let tradeLoginVerificationRequired = false;
+const tradeLoginPopups = new Set();
 let livePopupWindow = null;
 let livePopupWatch = null;
 let livePopupRecent = [];
@@ -1292,6 +1300,10 @@ function toggleMiniGuide() {
 
 function revealLens(force = false) {
   if (captureSuspended) return;
+  if (settingsStore.get().ui?.showLens === false) {
+    hideLensNow();
+    return;
+  }
   ensureIconWindow();
   if (!force && (!gameRunning || !gameFocused) && !overlayVisible()) return;
   if (!overlay.debugState().hostVisible) overlay.showHost();
@@ -1324,6 +1336,10 @@ function revealLens(force = false) {
  */
 function syncLensVisibility({ delayHide = 0 } = {}) {
   if (captureSuspended) {
+    return;
+  }
+  if (settingsStore.get().ui?.showLens === false) {
+    hideLensNow();
     return;
   }
   if (lensHideTimer) {
@@ -2315,6 +2331,10 @@ async function logoutTradeAccount(game = '') {
   // otherwise a still-running page could write its in-memory session back.
   // Suppress the close handler's "user finished login" probe for this reset.
   suppressTradeLoginCloseCheck = Boolean(tradeLoginWindow && !tradeLoginWindow.isDestroyed());
+  tradeLoginLegacyAccount = '';
+  legacyProfileBackoffUntil = 0;
+  tradeLoginVerified = false;
+  tradeLoginVerificationRequired = false;
   closeTradeLogin();
   gggSession.closeGggSessionWindows();
   try {
@@ -2359,6 +2379,7 @@ async function logoutTradeAccount(game = '') {
 }
 
 function closeTradeLogin() {
+  closeTradeLoginPopups();
   if (tradeLoginPoll) {
     clearInterval(tradeLoginPoll);
     tradeLoginPoll = null;
@@ -2565,14 +2586,68 @@ async function fetchGggAccountCharacters({ games = ['poe1', 'poe2'], refresh = f
 }
 
 async function tradeLoginSucceeded(game = tradeLoginGame) {
+  const target = game === 'poe2' ? 'poe2' : 'poe1';
   try {
-    // Login only counts once GGG's own API accepts the session (cookie alone
-    // can be stale). This also validates the PoE 2 OAuth redirect result.
-    const status = await liveSearch.validatedLoginStatus(game === 'poe2' ? 'poe2' : 'poe1');
-    return Boolean(status?.loggedIn);
+    // The site session/character cache must be live first. Then the legacy
+    // profile endpoint must prove identity. A cookie or redirect alone never
+    // marks the account logged in.
+    const status = await liveSearch.validatedLoginStatus(target);
+    if (!status?.loggedIn) return false;
+    let profileAccount = tradeLoginLegacyAccount;
+    // PoE 2 has already verified the profile before entering the site OAuth
+    // step; reuse that endpoint-verified identity for the final identity match
+    // so a second legacy request cannot make a good login fragile. PoE 1 and
+    // the no-recorded-account case still verify now.
+    if (target === 'poe1' || !profileAccount) {
+      const profile = await resolveLegacyProfile();
+      if (profile.ok) {
+        profileAccount = profile.account;
+      } else if (!(profile.retryable && profileAccount)) {
+        writeHotkeyDebug({
+          event: 'login-profile-failed',
+          game: target,
+          reason: profile.reason || 'unknown'
+        });
+        return false;
+      }
+    }
+    if (!profileAccount) {
+      writeHotkeyDebug({
+        event: 'login-profile-required',
+        game: target,
+        reason: profile.reason || 'missing'
+      });
+      return false;
+    }
+    const identity = identityCheck({
+      profileAccount,
+      sessionAccount: status.account,
+      characters: status.characters
+    });
+    if (!identity.ok) {
+      writeHotkeyDebug({
+        event: 'login-identity-failed',
+        game: target,
+        reason: identity.reason || 'unknown'
+      });
+      return false;
+    }
+    writeHotkeyDebug({
+      event: 'login-verified',
+      game: target,
+      characters: Array.isArray(status.characters) ? status.characters.length : 0
+    });
+    tradeLoginVerified = true;
+    tradeLoginVerificationRequired = false;
+    return true;
   } catch {
     return false;
   }
+}
+
+function loginVerificationPending() {
+  if (tradeLoginVerified) return false;
+  return Boolean(tradeLoginVerificationRequired || (tradeLoginWindow && !tradeLoginWindow.isDestroyed()));
 }
 
 async function checkTradeLoginSucceeded(game = tradeLoginGame) {
@@ -2618,25 +2693,248 @@ async function hasLegacyPoeSession() {
   }
 }
 
+const LEGACY_PROFILE_FETCH = `(async () => {
+  try {
+    const response = await fetch('/api/profile', {
+      credentials: 'include',
+      cache: 'no-store',
+      headers: { Accept: 'application/json' }
+    });
+    const contentType = response.headers.get('content-type') || '';
+    let account = '';
+    let html = false;
+    if (contentType.toLowerCase().includes('json')) {
+      try {
+        const json = await response.json();
+        account = String((json && (json.name || (json.account && json.account.name))) || '').trim();
+      } catch { /* invalid JSON is classified as unexpected */ }
+    } else {
+      const body = await response.text().catch(() => '');
+      html = /<html|<!doctype/i.test(body);
+    }
+    return { status: response.status, contentType, account, html };
+  } catch (error) {
+    return { status: 0, error: String((error && error.message) || error) };
+  }
+})()`;
+
+function rememberLegacyProfile(result) {
+  if (result && result.ok && result.account) {
+    tradeLoginLegacyAccount = result.account;
+    legacyProfileBackoffUntil = 0;
+    legacyProfileProbeAt = Date.now();
+  } else if (result && result.retryable) {
+    legacyProfileBackoffUntil = Date.now() + (result.reason === 'rate-limited' ? 5000 : 1500);
+  }
+  return result;
+}
+
+/**
+ * Ask the legacy site's authenticated profile endpoint from the live login
+ * window. The login window has the browser cookies and Cloudflare clearance,
+ * so this is the identity check; POESESSID/__POESESSION presence alone is not.
+ */
+async function checkLegacyProfileInLoginWindow() {
+  if (!tradeLoginWindow || tradeLoginWindow.isDestroyed()) return null;
+  let parsed;
+  try {
+    parsed = new URL(tradeLoginWindow.webContents.getURL());
+  } catch {
+    return null;
+  }
+  const host = parsed.hostname.toLowerCase();
+  if (host !== 'pathofexile.com' && !host.endsWith('.pathofexile.com')) return null;
+  try {
+    const raw = await tradeLoginWindow.webContents.executeJavaScript(LEGACY_PROFILE_FETCH);
+    return classifyProfileCheck(raw || {});
+  } catch (error) {
+    return classifyProfileCheck({
+      status: 0,
+      error: String((error && error.message) || error)
+    });
+  }
+}
+
+/**
+ * Independent profile verification used when the login window is on the new
+ * site, a provider page or closed. `session.fetch`/the profile endpoint decides
+ * identity; no cookie or navigation event is accepted on its own.
+ */
+async function checkLegacyProfileViaSession() {
+  let direct = null;
+  try {
+    direct = await fetchAccountCharacters({ games: ['poe1'], timeoutMs: 6000 });
+  } catch {
+    direct = null;
+  }
+  if (direct) {
+    const login = direct.login?.poe1 || {};
+    if (login.loggedIn && direct.account) {
+      return classifyProfileCheck({ status: 200, account: direct.account, contentType: 'application/json' });
+    }
+    const errorText = String(login.error || direct.errors?.[0]?.error || '');
+    const http = /(?:profile-http-|http-)(\d{3})/i.exec(errorText);
+    if (http) {
+      return classifyProfileCheck({ status: Number(http[1]), error: errorText });
+    }
+    if (login.loginRequired && !errorText) {
+      return classifyProfileCheck({ status: 401 });
+    }
+  }
+  try {
+    const profile = await searchService.loginProfile();
+    if (profile?.loggedIn && profile.account) {
+      return classifyProfileCheck({ status: 200, account: profile.account, contentType: 'application/json' });
+    }
+    return classifyProfileCheck({
+      status: profile?.loggedIn ? 200 : 401,
+      error: profile?.loggedIn ? 'profile-account-missing' : ''
+    });
+  } catch (error) {
+    return classifyProfileCheck({
+      status: Number(error?.status) || 0,
+      error: String((error && error.message) || error)
+    });
+  }
+}
+
+/**
+ * Resolve the signed-in legacy account through the real profile endpoint.
+ * A cookie, site token or redirect is only a hint to check; it is never the
+ * login result.
+ */
+async function resolveLegacyProfile() {
+  if (Date.now() < legacyProfileBackoffUntil) {
+    return {
+      ok: false,
+      authenticated: false,
+      account: '',
+      status: 0,
+      reason: 'backoff',
+      retryable: true,
+      error: 'profile-backoff'
+    };
+  }
+  let result = await checkLegacyProfileInLoginWindow();
+  if (!result) result = await checkLegacyProfileViaSession();
+  return rememberLegacyProfile(result);
+}
+
+async function legacyLoginAuthenticated() {
+  if (!(await hasLegacyPoeSession())) return false;
+  const profile = await resolveLegacyProfile();
+  return Boolean(profile?.ok);
+}
+
 async function advancePoe2LoginToOAuth() {
   if (
     tradeLoginGame !== 'poe2' ||
     tradeLoginPhase !== 'legacy' ||
     !tradeLoginWindow ||
-    tradeLoginWindow.isDestroyed()
+    tradeLoginWindow.isDestroyed() ||
+    tradeLoginAdvancing
   ) {
     return false;
   }
-  if (!(await hasLegacyPoeSession())) return false;
-  void flushGggSession();
-  tradeLoginPhase = 'oauth';
-  tradeLoginWindow.loadURL(tradeLoginUrl('poe2'));
-  return true;
+  tradeLoginAdvancing = true;
+  try {
+    if (!(await legacyLoginAuthenticated())) return false;
+    if (
+      tradeLoginGame !== 'poe2' ||
+      tradeLoginPhase !== 'legacy' ||
+      !tradeLoginWindow ||
+      tradeLoginWindow.isDestroyed()
+    ) {
+      return false;
+    }
+    void flushGggSession();
+    tradeLoginPhase = 'oauth';
+    legacyProfileProbeAt = 0;
+    writeHotkeyDebug({ event: 'login-legacy-ready', game: 'poe2' });
+    tradeLoginWindow.loadURL(tradeLoginUrl('poe2'));
+    return true;
+  } finally {
+    tradeLoginAdvancing = false;
+  }
+}
+
+function loginNavigationAllowed(url) {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' || parsed.href === 'about:blank';
+  } catch {
+    return false;
+  }
+}
+
+function closeTradeLoginPopups() {
+  const popups = [...tradeLoginPopups];
+  tradeLoginPopups.clear();
+  for (const popup of popups) {
+    try {
+      if (popup && !popup.isDestroyed()) popup.close();
+    } catch {
+      /* closing */
+    }
+  }
+}
+
+/**
+ * Secure auth windows: GGG and identity providers may open popup windows
+ * during Steam/Epic/other sign-in. Keep them sandboxed on the same session,
+ * track them, and verify the resulting session independently of their
+ * navigation. Child windows can open further provider popups.
+ */
+function configureTradeLoginContents(contents) {
+  if (!contents) return;
+  contents.setWindowOpenHandler(({ url }) => {
+    if (!loginNavigationAllowed(url)) return { action: 'deny' };
+    return {
+      action: 'allow',
+      overrideBrowserWindowOptions: {
+        width: 860,
+        height: 720,
+        minWidth: 520,
+        minHeight: 480,
+        parent: tradeLoginWindow || undefined,
+        autoHideMenuBar: true,
+        alwaysOnTop: true,
+        skipTaskbar: true,
+        webPreferences: {
+          contextIsolation: true,
+          sandbox: true,
+          nodeIntegration: false,
+          session: session.defaultSession
+        }
+      }
+    };
+  });
+  const guard = (event, url) => {
+    if (!loginNavigationAllowed(url)) event.preventDefault();
+  };
+  contents.on('will-navigate', guard);
+  contents.on('will-redirect', guard);
+  contents.on('did-create-window', (child) => {
+    tradeLoginPopups.add(child);
+    try {
+      if (child && !child.isDestroyed()) child.setAlwaysOnTop(true, 'screen-saver');
+    } catch {
+      /* window created under a closing parent */
+    }
+    configureTradeLoginContents(child?.webContents);
+    child?.on('closed', () => tradeLoginPopups.delete(child));
+  });
 }
 
 function openTradeLogin(game = 'poe1') {
   const target = game === 'poe2' ? 'poe2' : 'poe1';
   tradeLoginChecking = false;
+  tradeLoginAdvancing = false;
+  legacyProfileProbeAt = 0;
+  tradeLoginLegacyAccount = '';
+  legacyProfileBackoffUntil = 0;
+  tradeLoginVerified = false;
+  tradeLoginVerificationRequired = true;
   if (tradeLoginWindow && !tradeLoginWindow.isDestroyed()) {
     if (tradeLoginGame !== target) {
       tradeLoginGame = target;
@@ -2672,20 +2970,11 @@ function openTradeLogin(game = 'poe1') {
   const loginWindow = tradeLoginWindow;
   suppressTradeLoginCloseCheck = false;
   tradeLoginWindow.setAlwaysOnTop(true, 'screen-saver');
-  const loginHostAllowed = (url) => {
-    try {
-      const host = new URL(url).hostname;
-      return host === 'pathofexile.com' || host.endsWith('.pathofexile.com')
-        || host === 'pathofexile2.com' || host.endsWith('.pathofexile2.com')
-        || host === 'cloudflare.com' || host.endsWith('.cloudflare.com');
-    } catch {
-      return false;
-    }
-  };
-  tradeLoginWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
-  tradeLoginWindow.webContents.on('will-navigate', (event, url) => {
-    if (!loginHostAllowed(url)) event.preventDefault();
-  });
+  // GGG's sign-in page redirects through Steam, Epic and other HTTPS identity
+  // providers. Blocking non-GGG hosts prevented Steam sign-in as soon as the
+  // provider page submitted. This is a dedicated, sandboxed login window, so
+  // allow HTTPS navigations and block only unsafe schemes.
+  configureTradeLoginContents(tradeLoginWindow.webContents);
   tradeLoginWindow.webContents.session.setPermissionRequestHandler((_wc, _permission, callback) => callback(false));
   // Do NOT replace Electron's stock user agent here. Cloudflare Turnstile
   // rejects a plain-Chrome UA that ships no matching client hints.
@@ -2725,9 +3014,13 @@ function openTradeLogin(game = 'poe1') {
     if (tradeLoginPoll) clearInterval(tradeLoginPoll);
     tradeLoginPoll = null;
     if (tradeLoginWindow === loginWindow) tradeLoginWindow = null;
+    closeTradeLoginPopups();
     tradeLoginGame = 'poe1';
     tradeLoginPhase = 'single';
     tradeLoginChecking = false;
+    tradeLoginAdvancing = false;
+    legacyProfileProbeAt = 0;
+    legacyProfileBackoffUntil = 0;
     restoreAfterTradeLogin();
     if (skipValidation) return;
     // If the user closed the window right after finishing login, make sure the
@@ -2786,7 +3079,12 @@ function withActiveCharacter(status) {
 }
 
 async function broadcastAuthStatus(game = 'poe2') {
-  const status = withActiveCharacter(await liveSearch.validatedLoginStatus(game === 'poe2' ? 'poe2' : 'poe1'));
+  const validated = await liveSearch.validatedLoginStatus(game === 'poe2' ? 'poe2' : 'poe1');
+  const status = withActiveCharacter(
+    loginVerificationPending()
+      ? { ...validated, loggedIn: false, loginRequired: true, account: '', character: '', league: '', characters: [] }
+      : validated
+  );
   const payload = { game: status.game || game, auth: status };
   // Send to all open windows.
   for (const win of [companionWindow, searchWindow, servicesWindow]) {
@@ -3381,6 +3679,21 @@ async function loadServicesCharacters(options = {}) {
         poe2: { loggedIn: true, loginRequired: false }
       },
       account: 'SmokeAccount',
+      errors: []
+    };
+  }
+  if (loginVerificationPending()) {
+    // A login window is open but its profile/session identity has not been
+    // verified yet. Do not let a manual Account/Services refresh turn green
+    // from a cookie or site token before step 6 completes.
+    return {
+      ok: true,
+      characters: characterRosterStatus(),
+      login: {
+        poe1: { loggedIn: false, loginRequired: true, error: null },
+        poe2: { loggedIn: false, loginRequired: true, error: null }
+      },
+      account: '',
       errors: []
     };
   }
@@ -4124,31 +4437,6 @@ function writeHotkeyDebug(entry) {  if (SMOKE) return;
   }
 }
 
-function unsafeShiftHotkey(accelerator) {
-  const parts = String(accelerator || '').split('+');
-  const key = parts[parts.length - 1] || '';
-  const strong = parts.some((part) => part === 'Control' || part === 'Alt' || part === 'Super');
-  return !strong && parts.includes('Shift') && (key.length === 1 || key === 'Space');
-}
-
-/** Shift + letter/number is a typing combination; migrate it instead of firing globally. */
-function migrateUnsafeHotkeys() {
-  const hotkeys = { ...(settingsStore.get().hotkeys || {}) };
-  let changed = false;
-  for (const [action, accelerator] of Object.entries(hotkeys)) {
-    if (!unsafeShiftHotkey(accelerator)) continue;
-    const candidate = `Control+${accelerator}`;
-    if (Object.entries(hotkeys).some(([name, value]) => name !== action && value === candidate)) continue;
-    hotkeys[action] = candidate;
-    changed = true;
-  }
-  if (changed) {
-    settingsStore.update({ hotkeys });
-    writeHotkeyDebug({ event: 'hotkey-migrated', hotkeys });
-  }
-  return changed;
-}
-
 async function runCustomHotkey(entry) {
   if (!entry || !entry.command) return;
   writeHotkeyDebug({ event: 'custom-hotkey', name: entry.name, chars: entry.command.length });
@@ -4243,11 +4531,6 @@ function registerHotkeys() {
   for (const [action, accelerator] of Object.entries(hotkeys)) {
     const run = actions[action];
     if (!run || !accelerator) continue;
-    if (unsafeShiftHotkey(accelerator)) {
-      hotkeyFailures.push({ action, accelerator, error: 'Shift + letter is a typing shortcut' });
-      writeHotkeyDebug({ event: 'register', action, accelerator, ok: false, error: 'typing shortcut' });
-      continue;
-    }
     try {
       const ok = globalShortcut.register(accelerator, run);
       writeHotkeyDebug({ event: 'register', action, accelerator, ok });
@@ -4338,8 +4621,12 @@ function handleCapturedKey(event) {
   }
   const accelerator = acceleratorFromUiohook(event);
   if (!accelerator) return;
-  if (!event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey) {
-    emitHotkeyCapture({ ok: false, message: 'Use at least one modifier key.', target: hotkeyCaptureTarget });
+  const modifierPressed = event.ctrlKey || event.altKey || event.shiftKey || event.metaKey;
+  // F1–F24 are valid global shortcuts on their own; everything else still
+  // needs a modifier so typing letters in the game cannot trigger actions.
+  const functionKey = /^F\d+$/.test(accelerator);
+  if (!modifierPressed && !functionKey) {
+    emitHotkeyCapture({ ok: false, message: 'Use a modifier key, or F1–F24 on its own.', target: hotkeyCaptureTarget });
     return;
   }
 
@@ -5064,7 +5351,12 @@ async function start() {
           ]
         };
       }
-      return withActiveCharacter(await liveSearch.validatedLoginStatus(game === 'poe2' ? 'poe2' : 'poe1'));
+      const validated = await liveSearch.validatedLoginStatus(game === 'poe2' ? 'poe2' : 'poe1');
+      return withActiveCharacter(
+        loginVerificationPending()
+          ? { ...validated, loggedIn: false, loginRequired: true, account: '', character: '', league: '', characters: [] }
+          : validated
+      );
     },
     tradeSearchLiveStart: (payload = {}) => liveSearch.start({
       ...payload,
@@ -5317,6 +5609,9 @@ async function start() {
         broadcast();
       }
       registerHotkeys();
+      if (object && patch.ui && Object.prototype.hasOwnProperty.call(patch.ui, 'showLens')) {
+        syncLensVisibility();
+      }
       campaignService?.restartIfNeeded();
       servicesLogBridge?.restartIfNeeded();
       // A game-profile / league change can change the presence profile.
@@ -5522,7 +5817,6 @@ async function start() {
     });
   }
 
-  migrateUnsafeHotkeys();
   startCursorPoll();
   startNativeOwnershipWatch();
   registerHotkeys();
@@ -5691,6 +5985,7 @@ let priceTrapOk = false;
   let livePopupExpandOk = false;
   let livePopupScrollStableOk = false;
   let livePopupBackToTopOk = false;
+  let livePopupControlsOk = false;
   let regexSplitOk = false;
   let regexClearOk = false;
   let regexEditOk = false;
@@ -10397,6 +10692,24 @@ let priceTrapOk = false;
         collapsedLive.footHidden === true &&
         collapsedLive.height === livePopupHeight(13, false)
     );
+    // The compact live window must be directly movable and closable: a
+    // non-focusable native window made its header/close button unreliable.
+    const livePopupFocusable = liveSmokeWin.isFocusable();
+    const livePopupMovable = liveSmokeWin.isMovable();
+    const livePopupBeforeHide = getLiveSettings().popup;
+    await liveSmokeWin.webContents.executeJavaScript("document.getElementById('lp-hide').click(); true");
+    await wait(300);
+    const liveHiddenByButton = !liveSmokeWin.isVisible() && getLiveSettings().popup === false;
+    setLiveSetting('popup', livePopupBeforeHide);
+    if (livePopupBeforeHide) showLivePopup();
+    await wait(300);
+    livePopupControlsOk = Boolean(livePopupFocusable && livePopupMovable && liveHiddenByButton);
+    if (!livePopupControlsOk) {
+      console.log(
+        'SMOKE_LIVE_CONTROLS ' +
+          JSON.stringify({ livePopupFocusable, livePopupMovable, liveHiddenByButton }, null, 2)
+      );
+    }
     livePopupWatch = null;
     livePopupRecent = [];
     livePopupExpanded = false;
@@ -10498,6 +10811,7 @@ let priceTrapOk = false;
       livePopupExpandOk,
       livePopupScrollStableOk,
       livePopupBackToTopOk,
+      livePopupControlsOk,
       regexSplitOk,
       regexClearOk,
       regexEditOk,
@@ -10634,6 +10948,7 @@ let priceTrapOk = false;
     if (!livePopupExpandOk) throw new Error('Live Search minipanel did not expand into a scrollable hit list');
     if (!livePopupScrollStableOk) throw new Error('Live Search minipanel jumped while scrolled and a new hit arrived');
     if (!livePopupBackToTopOk) throw new Error('Live Search minipanel Back to top / collapse did not return to newest hits');
+    if (!livePopupControlsOk) throw new Error('Live Search popup window is not directly movable/closeable');
     if (!regexSplitOk) throw new Error('Regex Builder modifiers did not split into available + added columns');
     if (!regexClearOk) throw new Error('Regex Builder remove / Clear all did not update added modifiers and preview');
     if (!regexEditOk) throw new Error('Regex Builder did not load an existing saved regex or start a new one cleanly');

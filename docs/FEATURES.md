@@ -1,10 +1,35 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.9 (2026-12-18)
+**Status:** current as of 1.0.10 (2026-12-19)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.10 highlights (2026-12-19)
+
+- **Compact Price Check prices use GGG-style text.** Listing rows now render
+  the short currency wording from the GGG preview (`5 Divine`, `125 Chaos`,
+  `2 Exalted`) at the Services card's 17px number size instead of 16px coin
+  icons. The wider GGG detail card prices and bulk value keep their coin icons.
+  Currency text still uses the in-game currency tone.
+- **The floating N lens can be hidden.** **Settings → Companion** adds
+  **Show the floating N icon**. The existing Companion hotkey is relabelled
+  **Open / hide Companion** and still opens the panel when the lens is hidden.
+- **More hotkey combinations work.** F1–F24 are allowed alone (for example F5)
+  and Shift+letter combinations such as Shift+D are no longer blocked or
+  migrated to Control+Shift+letter.
+- **Live Search popup is interactive.** Its compact window is focusable when
+  clicked, the whole header drags it, and the close/stop/sound/Trade buttons
+  respond.
+- **GGG login is identity-verified.** The authenticated profile endpoint decides
+  who signed in; Nyxih matches that account and the character rows to the
+  session before marking logged in. A cookie, anonymous `POESESSID` or redirect
+  cannot complete a login. Both PoE 1 and PoE 2 require their real session data
+  (PoE 2 needs the legacy trade session plus the new-site character session).
+  HTTPS provider redirects and tracked auth popups cover Steam/Epic and other
+  GGG sign-in routes, with retry/backoff for rate limits or server errors. See
+  `docs/GGG-LOGIN-VERIFICATION.md`.
 
 ## 1.0.9 highlights (2026-12-18)
 

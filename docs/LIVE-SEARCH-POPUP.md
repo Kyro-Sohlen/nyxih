@@ -91,7 +91,18 @@ returns to the compact three-row view.
   scroll anchor, larger type/controls.
 
 The Trade Search live bar and its 200-hit feed are unchanged; the popup keeps
-its sound/Trade/stop/hide controls and non-activating game-owned window model.
+its sound/Trade/stop/hide controls and game-owned window model. It is still
+shown inactive so live hits do not pull focus from the game, but the window is
+focusable when clicked (1.0.10) so its buttons and header drag actually work.
+
+### 1.0.10 controls fix
+
+The original window was `focusable: false`, which made its close/stop/sound
+buttons and the tiny drag handle unreliable (the timer window had the same
+problem). It is now focusable but still revealed with `showInactive()`. The
+whole header except its buttons is the custom drag surface, with a grab cursor.
+The close X still hides the popup, and the smoke now clicks it to verify
+both the hidden window and the saved `liveSearch.popup: false` preference.
 
 ## Verification
 
@@ -113,12 +124,14 @@ its sound/Trade/stop/hide controls and non-activating game-owned window model.
   - Back to top returns to 0 and shows the new hit; Show less returns to 3 rows
     / 152 px.
   - Report fields: `livePopupExpandOk`, `livePopupScrollStableOk`,
-    `livePopupBackToTopOk`; screenshot `nyxih-live-popup-expanded.png`.
+    `livePopupBackToTopOk`, `livePopupControlsOk`; screenshot
+    `nyxih-live-popup-expanded.png`.
 - Full matrix/audit counts are recorded in the 0.103.7 changelog/release notes.
 
 ## Limits
 
 - The expanded list displays the latest 200 hits for the current watch; older
   hits beyond that cap are not kept (same limit as the Trade Search live feed).
-- Scrolling uses the standard Chromium overflow container. The popup stays
-  non-focusable so live hits never pull focus from the game.
+- Scrolling uses the standard Chromium overflow container. The popup is shown
+  inactive so live hits never pull focus from the game, but it is focusable when
+  clicked so its controls work.

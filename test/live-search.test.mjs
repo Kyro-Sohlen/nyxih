@@ -57,7 +57,7 @@ test('PoE2 live uses the new pathofexile2.com trade site session', () => {
   assert.match(live, /newSiteProfile/);
   assert.match(live, /cookie\.name === 'POESESSID'/);
   assert.match(main, /pathofexile2\.com\/login/);
-  assert.match(main, /host\.endsWith\('\.pathofexile2\.com'\)/);
+  assert.match(main, /function loginNavigationAllowed[\s\S]*?protocol === 'https:'/);
   assert.match(main, /liveSearch\.validatedLoginStatus/);
   // No stale /api/trade2/live route is ever opened.
   assert.doesNotMatch(live, /wss:\/\/[^\s"'`]*trade2\/live/);
@@ -114,7 +114,12 @@ test('the compact Live Search popup shows the latest 3 hits with Open in trade a
   assert.match(settingsSrc, /livePopup: \['x', 'y'\]/);
   assert.match(settingsSrc, /patch\.liveSearch\.sound/);
   assert.match(windowSrc, /function createLivePopupWindow/);
-  assert.match(windowSrc, /focusable: false/);
+  const livePopupWindowSrc = windowSrc.slice(
+    windowSrc.indexOf('function createLivePopupWindow'),
+    windowSrc.indexOf('/* ---------------- market windows ---------------- */')
+  );
+  assert.match(livePopupWindowSrc, /focusable: true/);
+  assert.match(livePopupWindowSrc, /setIgnoreMouseEvents\(false\)/);
   assert.match(windowSrc, /defaultPopupPosition/);
   assert.match(main, /function sendLiveEvent/);
   assert.match(main, /pickLatestHits\(\s*livePopupRecent/);
@@ -134,6 +139,8 @@ test('the compact Live Search popup shows the latest 3 hits with Open in trade a
   assert.match(popupJs, /livePopupOpenListing/);
   assert.match(popupJs, /livePopupOpenTrade/);
   assert.match(popupJs, /livePopupDrag/);
+  assert.match(popupJs, /const dragSurface = document\.querySelector\('\.lp-head'\)/);
+  assert.match(popupCss, /\.lp-head \{[\s\S]*?cursor: grab/);
   assert.match(popupCss, /\.lp-row/);
   assert.match(popupCss, /\.lp-open/);
   // Row clicks open Trade Search and focus that listing.

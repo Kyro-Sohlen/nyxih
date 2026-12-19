@@ -44,8 +44,9 @@ dark-chrome / paper-page look of the reference artwork.
 
 Dark themes and the fixed GGG trade cards use the in-game rarity palette: magic
 `#7996fc`, rare `#fcdf54`, unique `#ee6815` and currency `#a99c80`. Currency
-amounts and labels use the currency tone throughout; in Price Check the price
-number matches the size of its coin icon.
+amounts and labels use the currency tone throughout; compact Price Check rows
+use GGG-style short currency text (e.g. `5 Divine`), while the wider detail
+cards keep their coin icons.
 
 ## Appearance in Settings
 

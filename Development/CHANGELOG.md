@@ -1,5 +1,115 @@
 # Changelog
 
+## 1.0.10 - 2026-12-19 — Compact Price Check text, lens/hotkey controls and GGG login fixes
+
+### Reported
+
+- With the 1.0.9 icon sizing, the compact Price Check listing rows still read
+  worse than Awakened PoE Trade-style text. The user preferred the GGG preview
+  wording (`5 Divine`, `125 Chaos`) for the compact list and asked for text
+  instead of coin icons.
+- The floating N lens could not be hidden, and the existing show/hide hotkey
+  did not clearly say it opens Companion.
+- The hotkey capture rejected F1–F5 on their own, and Shift+D was rejected (or
+  auto-migrated to Control+Shift+D) for the Price Check action.
+- The small Live Search popup could not be dragged or closed reliably.
+- A fresh GGG login could log in inside the window but leave the window open
+  and Nyxih logged out. The legacy login page sets an anonymous `POESESSID`
+  before sign-in, so the PoE 2 flow advanced to `pathofexile2.com` immediately
+  and skipped the real legacy login; Steam sign-in was also blocked by the
+  login window's GGG/Cloudflare-only navigation allowlist.
+- Review feedback was clear: a cookie, anonymous token, redirect or popup alone
+  must never count as authentication. Only a verified profile identity matched
+  to the actual session/character data should mark the account logged in, for
+  both PoE 1 and PoE 2, with retry/backoff and diagnostics for GGG failures.
+
+### Fix
+
+- **Compact listing rows use concise text:** `priceHtml` now always renders
+  `<amount> <gggCurrencyShort>` (for example `5 Divine`, `125 Chaos`,
+  `2 Exalted`), reusing `gggCurrencyShort`/`gggCurrencyLabel` from the GGG
+  preview path. No coin `<img>` is emitted in the compact row; the fallback
+  icon-absent label is gone because text is now always shown.
+- **Sizing preserved:** the compact row keeps the Services-card style
+  17px/600 display font for the number; the label uses the currency text tone.
+  GGG detail card prices (20px/20px, 14px/14px narrow), bulk value 21px/21px
+  and sibling prices 16px/16px are unchanged.
+- **Tests/docs:** `test/currency-style.test.mjs` now asserts the compact
+  `priceHtml` uses `gggCurrencyShort(price.currency)` and no coin markup, and
+  that the 17px display-font rule remains. Updated README, FEATURES and THEMES
+  for 1.0.10; 1.0.9 release history remains intact.
+- **N lens hide + Companion hotkey:** settings adds `ui.showLens` (default true)
+  and **Settings → Companion → Show the floating N icon**. `revealLens` and
+  `syncLensVisibility` respect it, and changing it applies immediately. The
+  existing `toggleVisibility` action still calls `toggleCompanion`, even with
+  the lens hidden; its label is now **Open / hide Companion**.
+- **Hotkey capture:** removed the Shift+letter typing guard and startup
+  migration; F1–F24 accelerators are accepted without a modifier, so F5 can be
+  set, and Shift+D stays Shift+D. The capture error now says "Use a modifier
+  key, or F1–F24 on its own."
+- **Live Search popup:** `createLivePopupWindow` is now focusable (like the
+  timer fix), still shown inactive; `setIgnoreMouseEvents(false)` is set. The
+  whole `.lp-head` except buttons is the custom drag surface. The smoke now
+  clicks the popup close button and verifies it hides and clears the popup
+  preference.
+- **GGG login is identity-verified.** New `login-verification.js` classifies
+  `/api/profile` responses and matches the account with the session and every
+  character row. The live login window is queried for the legacy profile in the
+  browser context (cookies + Cloudflare clearance); fallbacks use
+  `session.fetch`/the profile API. Cookies, anonymous `POESESSID`, a site token
+  or a redirect can no longer complete a login. The legacy profile must be
+  verified before PoE 2 advances to the new-site OAuth step, and PoE 2 reuses
+  that endpoint-verified account for the final identity match against the
+  new-site session/character cache. 401/403, 429, 5xx, HTML and malformed
+  responses are classified; retryable failures back off and never count as
+  logged in.
+- **Provider windows:** the login window allows HTTPS navigations/redirects
+  (Steam, Epic and other providers) and blocks unsafe schemes; `will-redirect`
+  is guarded. `window.open` auth popups are allowed in tracked sandboxed child
+  windows on the same session and closed with the login window. Steam remains
+  its own credential authority.
+- **UI gate:** while a login attempt is unresolved, `tradeSearchLoginStatus` and
+  `auth-changed` broadcasts report logged out even if a site token/cookie is
+  already visible. The account view only turns green after the verified
+  identity check; closing an unverified window does not mark login complete.
+- **Regression tests:** added `test/login-verification.test.mjs` (classification,
+  retryable failures, discriminator-safe account matching, character ownership)
+  plus source tests for profile endpoint use, final identity checks, UI gate,
+  popup tracking and HTTPS navigation. Docs now include
+  `docs/GGG-LOGIN-VERIFICATION.md`.
+
+### Verification
+
+- Full suite **563/563 pass**; overlay input audit **126 checks**; `validate:data`
+  2 valid / 31 expected warnings; release-notes checker ok.
+- **Source smoke:** exit 0, `SMOKE_OK`, 84 captures, 0 renderer errors, 99 true
+  flags, Price 220/58 ms. `servicesRequestModalOk`, `searchCardOk`,
+  `appearanceUiOk`, `priceCorruptedOk`, lens flags and `livePopupControlsOk`
+  true. Inspected
+  `nyxih-price.png`: compact listings now read `3 Divine` / `1 Divine` with text
+  labels and no coin icons; the wider GGG detail cards retain icons.
+- **Local build:** `dist-125/Nyxih-1.0.10-setup.exe` (145,525,530 bytes;
+  SHA-256 `E5E9215DCF92C129B18ADD2FCFE0F819F0E60A28D988DE585B77BAF312BF3ECF`,
+  `.tools/electron-dist-106`), installed as **1.0.10.0**.
+- **Installed smoke:** exit 0, `SMOKE_OK`, Price 289/67 ms, `rendererErrors: []`;
+  stderr had the known `nyxih:get-state` startup line and four registry-key
+  discovery lines. No renderer errors.
+- State backed up before smoke (`.smoke/backup-110d-20261219-0210`) and restored
+  afterward; Regex 2 files byte-identical; user's saved Highlight override
+  preserved; local 1.0.10.0 relaunched. Smoke runs used temporary default theme
+  roles because the harness expects the default Appearance state. User
+  confirmed the final test build and asked to publish; the release commit/tag
+  is next, followed by a real fresh-account/Steam retest during rollout.
+- **Login verification probes:** a fresh-profile Electron probe confirmed
+  `www.pathofexile.com/login` immediately gets an anonymous `POESESSID`
+  (`path=/`, `httpOnly`, `secure`) with no `__POESESSION` token and that
+  `/api/profile` then returns 401 JSON. A local authenticated-session probe
+  confirmed both page-context `/api/profile` and `session.defaultSession.fetch`
+  return 200 JSON with an account, the PoE 1 profile/character endpoints return
+  2 characters, and `identityCheck`/`accountsMatch` pass. A popup probe
+  confirmed the sandboxed child-window options create a window. Real
+  fresh-account email and Steam retests are still needed before publishing.
+
 ## 1.0.9 - 2026-12-18 — Cleaner request dialog, green GGG button, Nyxih Blue palette and action colours
 
 ### Reported

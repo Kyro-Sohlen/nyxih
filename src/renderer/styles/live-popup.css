@@ -57,6 +57,15 @@ body {
   height: 30px;
   border-bottom: 1px solid var(--stroke);
   min-width: 0;
+  cursor: grab;
+}
+
+.lp-head:active {
+  cursor: grabbing;
+}
+
+.lp-head button {
+  cursor: pointer;
 }
 
 .lp-drag {
