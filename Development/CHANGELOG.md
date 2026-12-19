@@ -48,6 +48,19 @@
 - Local release candidate: `dist-147/Nyxih-1.0.20-setup.exe` (145,536,871
   bytes; SHA-256 `16C21DABD27FA54A3225795F2349186E5A0243ADE04412A16F9181B102548B33`).
 
+### Release record — 2026-12-19
+
+- Tag **`v1.0.20`**, release commit **`4ab27926`**, GitHub release published
+  2026-12-19 19:49 UTC:
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.20
+- CI run **`50531536576`** completed successfully.
+- CI assets verified: setup **145,549,488 bytes**, SHA-512
+  `tXMB5WSB/wyc4AqYgMBADga7GZYb/0/N5rUkKL5b8bI2xHHdw2U5RY3TZvg5HrbGUfXxBN1Z5wFNujgOcKaXlA==`
+  matching `latest.yml`; portable **129,895,876 bytes** (`MZ`); blockmap
+  **152,210 bytes**; `latest.yml` **342 bytes**.
+- Player-facing release notes published; setup, portable and README URLs
+  returned HTTP 200.
+
 ## 1.0.19 - 2026-12-19 — Make Trade Search sorting reliable
 
 ### Requested

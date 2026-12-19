@@ -1,14 +1,40 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-19 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.19** — published 2026-12-19 19:26 UTC (20:26 CET)
-**Working tree / main:** 1.0.19 released (`2f2a2f74`, tag `v1.0.19`); the release-record commit follows. 1.0.18 is superseded.
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.19 release `2f2a2f74`; latest published tag `v1.0.19`
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.19
-**Installed app:** 1.0.19.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-146; running for the user)
+**Current published release:** **Nyxih 1.0.20** — published 2026-12-19 19:49 UTC (20:49 CET)
+**Working tree / main:** 1.0.20 released (`4ab27926`, tag `v1.0.20`); the release-record commit follows. 1.0.19 is superseded.
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.20 release `4ab27926`; latest published tag `v1.0.20`
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.20
+**Installed app:** 1.0.20.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-147; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## 1.0.20 — released 2026-12-19
+
+- **Symptom:** first Price Check of Surefooted Sigil sat on "Reading stats and
+  fetching prices..." for ~4s; user expects uniques to use built-in data.
+- **Audit:** price-debug showed `parsed` 19:29:09.719 → `stats` 19:29:13.927
+  (4.2s unique-layout search+fetch); the second check reached stats in 50ms.
+  Alt+Q clipboard was 594 chars and carried advanced headers/ranges. The SQLite
+  unique matrix already had 504 uniques' modifier domains/ranges but was unused
+  for layouts.
+- **Changed:** parser records `advanced`; `hasReliableAdvancedMods` skips the
+  remote layout for fully headed copies; `layoutFromMatrix` builds a local
+  layout from bundled unique rows (used for plain/OCR copies when at least one
+  mod matches); GGG layout fetch is now only a fallback.
+- **Verification:** 575/575 tests; audit 126; validate:data 2/31; notes checker.
+  Instrumented empty-cache audit: 0 `getUniqueLayout` calls for both advanced
+  and plain Surefooted copies. Source smoke `SMOKE_OK` (254/80 ms); installed
+  dist-147 smoke `SMOKE_OK` (297/76 ms, 0 errors, stderr 300 bytes). Regex 2
+  files restored byte-identical.
+- **Local build:** `dist-147/Nyxih-1.0.20-setup.exe` (145,536,871 bytes; SHA-256
+  `16C21DABD27FA54A3225795F2349186E5A0243ADE04412A16F9181B102548B33`).
+- **Release:** tag `v1.0.20`, commit `4ab27926`, CI `50531536576` success,
+  published 2026-12-19 19:49 UTC. CI assets: setup 145,549,488 bytes / SHA-512
+  `tXMB5WSB/wyc4AqYgMBADga7GZYb/0/N5rUkKL5b8bI2xHHdw2U5RY3TZvg5HrbGUfXxBN1Z5wFNujgOcKaXlA==`;
+  portable 129,895,876 (`MZ`); blockmap 152,210; latest.yml 342. 1.0.20 is
+  latest published.
 
 ## 1.0.19 — released 2026-12-19
 
