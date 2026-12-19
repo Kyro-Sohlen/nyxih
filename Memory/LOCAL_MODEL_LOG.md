@@ -26,7 +26,7 @@
 - **Task / why:** after 1.0.13 removed the bold weight, the user saw the P/S tier markers still looking larger and higher than the stat text after them; they asked for the same size, style and alignment, then publish.
 - **Changed:** `src/renderer/styles/views.css` final `.stat-tier-badge` now uses `font-family: var(--font)`, 13px, line-height 1.4, weight 400. Updated the CSS assertion, version 1.0.14 across package/lock/version/NOTICE/README/FEATURES/CHANGELOG/licensing tests, and `.smoke/release-notes-1.0.14.md`.
 - **Verified:** 568/568 tests; overlay input audit 126; validate:data 2/31; notes checker ok. Source smoke `SMOKE_OK` (84 captures, 0 renderer errors, Price 231/51 ms) with normalized test profile; installed dist-141 smoke exit 0, `SMOKE_OK`, 0 renderer errors, Price 265/67 ms, stderr 300 bytes (four benign registry probes). Source screenshot inspected; user state restored; top-level Regex 2 files byte-identical.
-- **Next:** commit/tag/publish 1.0.14; 1.0.13 remains latest published until then.
+- **Release:** tag **`v1.0.14`**, release commit **`79618793`**, CI run **`50450682065`** success, release published 2026-12-19 05:52 UTC. CI assets verified: setup 145,546,086 bytes / SHA-512 `CQDzwHOP...LaZkQ==` matches latest.yml; portable 129,896,129 (`MZ`); blockmap 152,178; latest.yml 342. Notes published and URLs 200. 1.0.14 is latest published.
 
 ## 2026-12-19 — 1.0.13 release prep: normal-weight P/S tier markers
 - **Task / why:** user saw `P13`/`S9` tier markers and asked whether P13 is valid; they then confirmed P13 is correct and asked for the P/S signs to use normal weight instead of bold.

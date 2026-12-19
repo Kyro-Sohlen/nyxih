@@ -1,16 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-19 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.13** — published 2026-12-19 05:36 UTC (06:36 CET); 1.0.14 release prep is staged locally.
-**Working tree / main:** 1.0.13 released (`495766e1`, tag `v1.0.13`, record `69f5282b`). `main` now carries 1.0.13 record plus uncommitted 1.0.14 prep (tier marker alignment).
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.13 record `69f5282b`; latest published tag `v1.0.13`
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.13
+**Current published release:** **Nyxih 1.0.14** — published 2026-12-19 05:52 UTC (06:52 CET)
+**Working tree / main:** 1.0.14 released (`79618793`, tag `v1.0.14`); the release-record commit follows. 1.0.13 is superseded.
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.14 release `79618793`; latest published tag `v1.0.14`
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.14
 **Installed app:** 1.0.14.0 release candidate at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-141; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
 
-## 1.0.14 — release prep, awaiting tag (not released)
+## 1.0.14 — released 2026-12-19
 
 - **Requested:** after the normal-weight change, P/S tier markers still looked
   larger and higher than the stat text after them. Make them the same size and
@@ -27,7 +27,7 @@
   matching the following text.
 - **Local build:** `dist-141/Nyxih-1.0.14-setup.exe` (145,533,496 bytes;
   SHA-256 `B4EF0C124EB6DD336B53E59452DC6F5E9195C3A7156F495235BC9EBBD6AB65E6`).
-- **Next:** tag/publish 1.0.14.
+- **Next:** none. 1.0.14 is latest published.
 
 ## 1.0.13 — released 2026-12-19
 

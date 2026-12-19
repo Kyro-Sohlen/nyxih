@@ -29,6 +29,19 @@
 - Local release candidate: `dist-141/Nyxih-1.0.14-setup.exe` (145,533,496
   bytes; SHA-256 `B4EF0C124EB6DD336B53E59452DC6F5E9195C3A7156F495235BC9EBBD6AB65E6`).
 
+### Release record — 2026-12-19
+
+- Tag **`v1.0.14`**, release commit **`79618793`**, GitHub release published
+  2026-12-19 05:52 UTC:
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.14
+- CI run **`50450682065`** completed successfully.
+- CI assets verified: setup **145,546,086 bytes**, SHA-512
+  `CQDzwHOP5vfedYtFmOceyjEv4VqW7JMA8sWcUMC+kdJzILLpveSB4u8zd3o+z3pnVzO/3C7pWiNgMg25OLaZkQ==`
+  matching `latest.yml`; portable **129,896,129 bytes** (`MZ`); blockmap
+  **152,178 bytes**; `latest.yml` **342 bytes**.
+- Player-facing release notes published; setup, portable and README URLs
+  returned HTTP 200.
+
 ## 1.0.13 - 2026-12-19 — Normal-weight prefix/suffix tier markers
 
 ### Requested
