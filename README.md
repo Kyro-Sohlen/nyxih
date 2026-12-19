@@ -68,6 +68,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.17
+
+- **Search flicker:** pressing **Search** no longer flashes a bare item-only
+  card or jumps the popup height. The current item, filters and listings stay
+  visible until the refreshed preview/result arrives.
+- Everything in 1.0.16 remains.
+
 ## Status: 1.0.16
 
 - **Listing order:** mixed-currency Price Check listings are now ordered by

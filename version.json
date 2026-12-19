@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.16",
+  "latestAppVersion": "1.0.17",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-19",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.16 — Price Check listing order now converts mixed currency prices using poe.ninja's current Currency overview, so 3-5 Chaos listings appear before a 1 Divine listing (1 Divine ≈ 19.3 Chaos here) instead of treating 1 Divine as 1 Chaos. All 1.0.15 and earlier changes remain.",
+  "notes": "Nyxih 1.0.17 — pressing Search in Price Check no longer flashes a bare item-only view or jumps the window height; the current item, filters and listings stay on screen until the refreshed preview/result arrives. All 1.0.16 and earlier changes remain.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.16-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.16-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.17-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.17-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

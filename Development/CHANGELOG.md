@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.0.17 - 2026-12-19 — Stop the Search-button preview flash
+
+### Requested
+
+- Clicking **Search** in Price Check briefly showed a bare item-only view
+  (and made the popup jump) before the full filters/listings returned. It was
+  only a few milliseconds, but visible and annoying.
+
+### Changed
+
+- **Search/widen re-runs:** when Price Check already has a full result on
+  screen, the item-only preview emitted by the re-parse is ignored. The current
+  item, filters and listings stay visible until the complete preview or search
+  result arrives. First opens and new clipboard items still use the item-only
+  fast preview.
+- Added a regression assertion that explicit re-searches keep the full view.
+
+### Verification
+
+- Tests **571/571** pass; overlay input audit **126 checks**; validate:data 2
+  valid / 31 warnings; release-notes checker ok.
+- Source smoke: **`SMOKE_OK`**, 84 captures, 0 renderer errors, Price 217/51 ms
+  (normalized test profile; state restored). Installed smoke on `dist-144`
+  (1.0.17.0): exit 0, **`SMOKE_OK`**, 0 renderer errors, Price 208/48 ms;
+  stderr has the four benign registry-key probes. Top-level Regex 2 files
+  restored byte-identical.
+- Local release candidate: `dist-144/Nyxih-1.0.17-setup.exe` (145,534,916
+  bytes; SHA-256 `649E80F4A2E693E11722A5E8A341D235DD2B6C3A646E3F7D7D1B445D6F0FAF8F`).
+
 ## 1.0.16 - 2026-12-19 — Correct mixed-currency listing order
 
 ### Requested

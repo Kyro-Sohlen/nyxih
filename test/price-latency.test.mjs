@@ -230,6 +230,11 @@ test('price popup shows the painted preview/result without a fixed readiness del
     source.indexOf('window.nyxih.onPriceBegin')
   );
   assert.match(parsed, /void finishInitialPaint\(\)/);
+  assert.match(
+    parsed,
+    /if \(preview\.itemOnly && ctx\.trade\?\.ok && !ctx\.trade\.itemOnly\) return;/,
+    'explicit re-search keeps the full view instead of flashing the item-only preview'
+  );
   const finallyBlock = source.slice(source.indexOf('} finally {', source.indexOf('async function runCheck')));
   assert.match(finallyBlock, /if \(!readySignaled\) \{[\s\S]*finishInitialPaint\(\)/);
   assert.match(finallyBlock, /requestFit\(\{ immediate: true \}\)/);

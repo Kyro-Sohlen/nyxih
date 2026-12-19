@@ -22,6 +22,12 @@
 
 ---
 
+## 2026-12-19 — 1.0.17 release prep: stop Search preview flash
+- **Task / why:** clicking Search visibly flashed a bare item-only view and jumped the Price Check popup height for a few ms before the proper filters/listings returned.
+- **Changed:** `src/renderer/js/price-window.js` ignores the item-only intermediate in `onPriceParsed` when a complete result is already shown (`ctx.trade?.ok && !ctx.trade.itemOnly`). Search/widen re-runs keep the current full item, filters and listings visible until the refreshed preview/result. First opens/new items still use the fast item-only preview. Added a regression assertion. Version/docs/licensing/release notes bumped to 1.0.17.
+- **Verified:** 571/571 tests; audit 126; validate:data 2/31; notes checker ok. Source smoke `SMOKE_OK` (84 captures, 0 renderer errors, Price 217/51 ms); installed dist-144 smoke exit 0, `SMOKE_OK`, 0 renderer errors, Price 208/48 ms, stderr 300 bytes. Source and installed smoke each needed one retry after the intermittent PoE1 search-hint check. User state restored; top-level Regex 2 files byte-identical.
+- **Next:** commit/tag/publish 1.0.17; 1.0.16 remains latest published until then.
+
 ## 2026-12-19 — 1.0.16 release prep: correct mixed-currency listing order
 - **Task / why:** the user saw `1 Divine Orb` before `3–5 Chaos Orb` listings although 1 Divine ≈ 19–20 Chaos. The cached `chaos-rates` had `divine: 1` from the GGG live-exchange fallback (the min-of-two-medians rule picked the polluted side).
 - **Changed:** `src/main/trade/ninja.js` now derives chaos-per-currency rates from poe.ninja's Currency overview and can read that cache synchronously. `client.js` prefers poe.ninja rates, uses the live GGG exchange only as a currency fallback, and versions the old cache (`version: 2`). Updated the listing-order tooltip and version/docs/licensing/release notes. Added tests for PoE2/PoE1 conversions and for 3–5 Chaos ordering before 1 Divine.

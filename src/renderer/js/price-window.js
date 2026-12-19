@@ -1540,6 +1540,8 @@ window.addEventListener('error', (event) => {
 
 window.nyxih.onPriceParsed((preview) => {
   if (!preview || !preview.ok || preview.requestId !== ctx.requestId) return;
+  // Keep the full rerun view; don't flash the item-only re-parse.
+  if (preview.itemOnly && ctx.trade?.ok && !ctx.trade.itemOnly) return;
   ctx.trade = preview;
   ctx.tradeStatus = 'idle';
   ctx.tradeError = null;

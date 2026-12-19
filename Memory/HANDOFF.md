@@ -1,14 +1,32 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-19 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.16** — published 2026-12-19 14:47 UTC (15:47 CET)
-**Working tree / main:** 1.0.16 released (`e0af4c63`, tag `v1.0.16`); the release-record commit follows. 1.0.15 is superseded.
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.16 release `e0af4c63`; latest published tag `v1.0.16`
+**Current published release:** **Nyxih 1.0.16** — published 2026-12-19 14:47 UTC (15:47 CET); 1.0.17 release prep is staged locally.
+**Working tree / main:** 1.0.16 released (`e0af4c63`, tag `v1.0.16`, record `258856b1`). `main` now carries 1.0.16 record plus uncommitted 1.0.17 prep (Search preview flash).
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.16 record `258856b1`; latest published tag `v1.0.16`
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.16
-**Installed app:** 1.0.16.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-143; running for the user)
+**Installed app:** 1.0.17.0 release candidate at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-144; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## 1.0.17 — release prep, awaiting tag (not released)
+
+- **Requested:** pressing Search in Price Check briefly flashed a bare item-only
+  card and jumped the popup height before the full filters/listings returned.
+- **Changed:** `onPriceParsed` now ignores the item-only intermediate when a
+  complete result is already on screen (`ctx.trade?.ok && !ctx.trade.itemOnly`);
+  Search/widen re-runs keep the full view until the refreshed preview/result.
+  First opens and new clipboard items still use the item-only fast preview.
+- **Verification:** 571/571 tests; audit 126; validate:data 2/31; notes checker
+  ok. Source smoke `SMOKE_OK` (84 captures, 0 renderer errors, Price 217/51 ms);
+  installed smoke dist-144: exit 0, `SMOKE_OK`, 0 renderer errors, Price
+  208/48 ms; stderr 300 bytes with the four benign registry probes. Top-level
+  Regex 2 files restored byte-identical. Source and installed smoke each needed
+  one retry after the intermittent PoE1 search-hint check.
+- **Local build:** `dist-144/Nyxih-1.0.17-setup.exe` (145,534,916 bytes;
+  SHA-256 `649E80F4A2E693E11722A5E8A341D235DD2B6C3A646E3F7D7D1B445D6F0FAF8F`).
+- **Next:** tag/publish 1.0.17.
 
 ## 1.0.16 — released 2026-12-19
 
