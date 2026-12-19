@@ -1,5 +1,99 @@
 # Changelog
 
+## 1.0.24 - 2026-12-19 — Fix PoE2 weapon DPS/source families and weapon defaults
+
+### Requested
+
+- The Dusk Horn Warmonger Bow showed 584.55 / 449.55 / 135 (Total / Physical /
+  Elemental) while GGG's trade site showed 481.95 / 346.95 / 135. The companion
+  attack speed and crafted critical chance also searched as plain mods instead
+  of their actual desecrated/crafted families.
+- Weapon price checks were too restrictive by default: every useful affix was
+  ticked. The requested default is basic weapon stats for non-caster weapons,
+  spell offense for caster weapons, plus levels and extra projectiles, leaving
+  the rest for the player.
+
+### Root cause
+
+- `parseItem` treated the displayed Physical Damage range as unmodified and
+  multiplied it by the explicit 56% increased Physical Damage a second time.
+  The displayed 171-257 range already includes the rune 36%, explicit 56% and
+  added 33-50 physical damage, so physical DPS became 449.55 instead of 346.95.
+- GGG's PoE2 trade summary shows modifiable weapons at **20% quality** (the
+  Exiled Exchange 2 `propAt20Quality` convention). For this 0%-quality bow the
+  quality-20 physical range is generated from the base 56-84 roll plus the local
+  mods (`346.95` pdps); elemental is `100 × 1.35 = 135`. The app was using the
+  current-quality average and also doubling local physical damage.
+- For PoE2, the client converted crafted/desecrated/fractured modifiers to the
+  plain `explicit` family before stat resolution. That also picked the duplicate
+  `explicit.stat_587431675` critical-chance id instead of the crafted
+  `crafted.stat_2375316951`; the real Dusk Horn listing hashes only the latter.
+
+### Changed
+
+- Removed the second physical-damage application. PoE2 weapon summaries now use
+  GGG's trade-site quality normalization (`propAt20Quality`): rare/magic weapons
+  reconstruct and round the 20%-quality physical range from base damage + local
+  physical mods; unsupported items use the current-quality average with the
+  quality ratio. PoE1 remains current-quality average-based.
+- Added `normalSearchMod` so PoE2 keeps crafted/desecrated/fractured/sanctified
+  and essence source families. The local matrix shortcut is skipped for those
+  types, and the resolver prefers the exact source family.
+- `listingQueryFilters` now keeps desecrated (and the other PoE2 source types)
+  as their own families too.
+- Added a Dusk Horn DPS regression test and source-family resolver tests.
+- Cross-checked the Q20 rule against Exiled Exchange 2's `calc-q20.ts` and
+  `item-property.ts`; only the formula was used, not its default checkbox
+  selection.
+- Weapon defaults now depend on game-specific weapon families:
+  - PoE 2 caster weapons: Sceptres, Wands, Staves; caster off-hand: Foci.
+    Non-caster: Bows, Claws, Crossbows, Daggers, Flails, Maces, Axes, Swords,
+    Quarterstaves, Spears, Traps, Talismans; off-hand Quivers. Attack Staff
+    bases in PoE 1 are separated from caster Staff bases by base tags.
+  - Non-caster weapons default to Total/Physical/Elemental DPS, Attack Speed and
+    Critical Hit Chance rows, plus every `+ to Level of ...` and additional
+    Projectile/Arrow mod.
+  - Quivers have no DPS property rows, so they default to added damage, attack
+    speed, crit/crit damage and increased attack damage instead.
+  - Caster weapons/Foci default to Spell Damage, added spell damage, Cast Speed,
+    spell critical stats, levels and additional projectiles; attack DPS rows are
+    left unchecked.
+  - Families are read from each game's own base tags, with separate per-game
+    class fallbacks. No cross-game class mixing.
+  - Unique items keep their current full unique-modifier defaults; this policy
+    changes non-unique weapon defaults and basic property rows.
+
+Full policy: [docs/weapon-defaults.md](docs/weapon-defaults.md).
+
+### Verification
+
+- Tests **593/593** pass; overlay input audit **126 checks**; validate:data 2
+  valid / 31 warnings; release-notes checker ok.
+- GGG trade2 evidence: the Dusk Horn listing reports `dps 481.95`,
+  `pdps 346.95`, `edps 135`; a 20%-quality Warmonger Bow (Hate Siege) reports
+  `pdps 168.6`, `edps 35.4`, `dps 204`. Both match the new computation.
+  Cross-checked the Q20 rule against Exiled Exchange 2's `calc-q20.ts` and
+  `item-property.ts`; no Exiled default-selection behavior was adopted.
+- A real price-check search with the corrected values and source-specific
+  filters returned the exact **Dusk Horn**, account `TheLopEarPoppy#3628`,
+  23 divine.
+- With the new weapon defaults, the same search returns 17 listings and still
+  surfaces the exact Dusk Horn. Enabled filters are the five basic rows plus
+  `+3 to Level of all Projectile Skills`; the rune, local added damage, local
+  physical damage, accuracy, desecrated attack speed, companion attack speed
+  and crafted crit chance stay unchecked.
+- Source smoke: **`SMOKE_OK`**, 0 renderer errors, Price tab 257/63 ms,
+  84 screenshots; user state restored from
+  `.smoke/backup-release-1.0.24-20261219-2302`.
+- Installed smoke on 1.0.24.0: exit 0, **`SMOKE_OK`**, 0 renderer errors,
+  Price tab 281/80 ms, 84 screenshots. stderr is 402 bytes: the harmless
+  `nyxih:get-state` handler notice plus the four expected registry-key probes.
+  Packaged `client.js`, `item-parser.js`, `weapon-types.js` and the overlay
+  bundle match source; Regex 2 files restored byte-identical; installed 1.0.24
+  relaunched.
+- Local build: `dist-151/Nyxih-1.0.24-setup.exe` 145,545,461 bytes; blockmap
+  152,214 bytes. CI asset hashes will be recorded after the tag build.
+
 ## 1.0.23 - 2026-12-19 — Fix the additional-arrow rune stat
 
 ### Requested

@@ -90,6 +90,12 @@ Total/Phys/Ele DPS / Attack Speed / Crit Chance rows. Defaults are now:
   `117.9 → 110`, `223.04 → 207`, `45.5 → 42`; Attack Speed `1.8 → 1.7`,
   `1.36 → 1.3`; Crit `10 → 9.3`; defences `112 → 106`, `98 → 93`, `40 → 38`,
   `20 → 19`, `30 → 29`.
+- **PoE2 row source values:** GGG's trade2 summary shows property filters at
+  20% quality for modifiable items (the same `propAt20Quality` rule used by
+  Exiled Exchange 2 / Awakened PoE Trade), using average physical and elemental
+  damage. Nyxih now applies that normalization for PoE2; PoE1 stays
+  current-quality average-based. The 7% default headroom above is still applied
+  to the search minimum after the printed values are calculated.
 - **Corrupted uniques stay exact:** a corrupted unique’s property rows use the
   printed value as the minimum with no headroom (e.g. Armour 52, Energy Shield
   34, DPS 117.9), and no automatic maximum.

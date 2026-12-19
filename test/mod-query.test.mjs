@@ -237,7 +237,7 @@ test('exact base checkbox query keeps the selected mods', () => {
   assert.equal(body.query.stats[0].filters[0].value.min, 17);
 });
 
-test('desecrated mods search the normal explicit stat, not a separate/or source group', () => {
+test('desecrated mods keep their desecrated stat in the query', () => {
   const stats = {
     byId: new Map([
       ['explicit.stat_1940865751', { text: 'Adds # to # Physical Damage' }],
@@ -250,10 +250,14 @@ test('desecrated mods search the normal explicit stat, not a separate/or source 
     type: 'desecrated',
     label: 'desecrated'
   };
-  const stat = { id: 'explicit.stat_1940865751', text: 'Adds # to # Physical Damage', type: 'explicit' };
+  const stat = {
+    id: 'desecrated.stat_1940865751',
+    text: 'Adds # to # Physical Damage',
+    type: 'desecrated'
+  };
   const [filter] = groupFilters([{ mod, stat }], stats);
   assert.equal(filter.label, 'desecrated');
-  assert.equal(filter.id, 'explicit.stat_1940865751');
+  assert.equal(filter.id, 'desecrated.stat_1940865751');
   assert.equal(filter.orIds, undefined);
 
   const body = buildQuery(
@@ -269,7 +273,7 @@ test('desecrated mods search the normal explicit stat, not a separate/or source 
   assert.equal(body.query.stats[0].type, 'and');
   assert.deepEqual(
     body.query.stats[0].filters.map((entry) => entry.id),
-    ['explicit.stat_1509134228', 'explicit.stat_1940865751']
+    ['explicit.stat_1509134228', 'desecrated.stat_1940865751']
   );
   assert.equal(body.query.stats.some((group) => group.type === 'count'), false);
 });

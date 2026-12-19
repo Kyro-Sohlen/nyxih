@@ -27,6 +27,7 @@ const { loadStats, resolveMod, normalizeText } = require('./stats');
 const { buildQuery, tradeUrl } = require('./query');
 const { TtlCache } = require('./cache');
 const { categoryFor, isEquipment, isEndgameClass, normalizeClass } = require('./categories');
+const { weaponKind } = require('./weapon-types');
 const { pseudoFor, withValue } = require('./pseudo');
 const { loadItems, baseFromName, loadCurrencyIcons, loadStaticData, currencyIdFor, currencyMetaFor } = require('./items-data');
 const { ninjaPrice, ninjaChaosRates, readCachedNinjaChaosRates } = require('./ninja');
@@ -217,6 +218,108 @@ function gameMismatchFor(item, game) {
   };
 }
 
+/**
+ * The official trade site shows property filters at 20% quality for modifiable
+ * PoE 2 items (the same convention used by Exiled Exchange 2 / Awakened PoE
+ * Trade: `propAt20Quality`). The clipboard's Physical Damage line is the
+ * current-quality weapon range, so scale it to the trade-site quality. For
+ * rare/magic weapons the bundled base damage plus the local physical mods give
+ * the same rounded range GGG reports (`extended.pdps`); uniques keep the
+ * current-quality value.
+ */
+function applyPoe2TradeQualityDps(item, base) {
+  if (!item?.weapon || item.rarity === 'unique') return;
+  if (item.corrupted || item.twiceCorrupted || item.mirrored) return;
+  if (/^Sanctified$/im.test(String(item.raw || ''))) return;
+  if (
+    (item.mods || []).some((mod) =>
+      /Quality does not increase Physical Damage/i.test(String(mod.text || ''))
+    )
+  ) {
+    return;
+  }
+  const quality = Number.isFinite(item.quality) ? item.quality : 0;
+  const targetQuality = Math.max(20, quality);
+  if (targetQuality === quality) return;
+
+  let pdps = null;
+  const baseMin = Number(base?.damage_min);
+  const baseMax = Number(base?.damage_max);
+  if (Number.isFinite(baseMin) && Number.isFinite(baseMax)) {
+    let flatMin = 0;
+    let flatMax = 0;
+    let incr = 0;
+    for (const mod of item.mods || []) {
+      const text = String(mod.text || '').trim();
+      const added = /^Adds ([\d.]+) to ([\d.]+) Physical Damage$/i.exec(text);
+      if (added) {
+        flatMin += Number(added[1]);
+        flatMax += Number(added[2]);
+        continue;
+      }
+      const increased = /^([\d.]+)% increased Physical Damage$/i.exec(text);
+      if (increased) incr += Number(increased[1]);
+    }
+    const min = (baseMin + flatMin) * (1 + incr / 100) * (1 + targetQuality / 100);
+    const max = (baseMax + flatMax) * (1 + incr / 100) * (1 + targetQuality / 100);
+    pdps = ((Math.round(min) + Math.round(max)) / 2) * item.weapon.aps;
+  } else if (Number.isFinite(item.weapon.pdps)) {
+    pdps = item.weapon.pdps * ((1 + targetQuality / 100) / (1 + quality / 100));
+  }
+  if (!Number.isFinite(pdps)) return;
+  const round = (value) => Math.round(value * 100) / 100;
+  item.weapon.pdps = round(pdps);
+  item.weapon.dps = round(pdps + (item.weapon.edps || 0));
+}
+
+// The only extra affixes that default on for ordinary attack weapons are the
+// ones that change the weapon's skill setup rather than its printed DPS.
+const WEAPON_LEVEL_GROUP = /\bto Level of\b/i;
+const WEAPON_EXTRA_PROJECTILE_GROUP = /\badditional (?:Arrows?|Projectiles?)\b/i;
+
+/**
+ * Choose the default mod groups for the active game's weapon families.
+ * PoE 1 and PoE 2 share this rule but get their family from their own base
+ * data / class list (see weapon-types.js).
+ */
+function selectWeaponDefaultIds(grouped, item, game) {
+  const family = weaponKind(item, game);
+  if (!family) return [];
+  const isCaster = family === 'casterWeapon' || family === 'casterOffhand';
+  const isQuiver = family === 'quiver';
+  const selected = [];
+  for (const group of grouped) {
+    const text = String(group?.text || '');
+    let use = false;
+    if (WEAPON_LEVEL_GROUP.test(text) || WEAPON_EXTRA_PROJECTILE_GROUP.test(text)) {
+      use = true;
+    } else if (isCaster) {
+      // The user's magic-weapon baseline plus the two affixes that most often
+      // move caster prices: cast speed and spell critical chance/damage.
+      use =
+        /Spell Damage|Damage to Spells|Damage with Spells/i.test(text) ||
+        /Cast Speed/i.test(text) ||
+        /Critical.*(?:Spell|Spells)/i.test(text) ||
+        /Spell.*Critical/i.test(text);
+    } else if (isQuiver) {
+      // Quivers have no DPS property rows, so their equivalent basic attack
+      // stats are selected directly: added damage, attack speed, crit/crit
+      // damage, and increased attack damage.
+      const spellText =
+        /Spell Damage|Damage to Spells|Damage with Spells|Cast Speed/i.test(text) ||
+        /Critical.*(?:Spell|Spells)|Spell.*Critical/i.test(text);
+      use =
+        !spellText &&
+        ((/^Adds # to # /i.test(text) && /Damage/i.test(text)) ||
+          /Attack Speed/i.test(text) ||
+          /Critical/i.test(text) ||
+          /increased .*Damage/i.test(text));
+    }
+    if (use) selected.push(groupKey(group));
+  }
+  return selected;
+}
+
 /** Defence/weapon properties are trade filters, not stat ids. */
 function propertyFilterRows(item, { enabledIds, mins = {}, maxs = {}, ocr = false, game = 'poe1' } = {}) {
   const rows = [];
@@ -314,6 +417,16 @@ function propertyFilterRows(item, { enabledIds, mins = {}, maxs = {}, ocr = fals
 
   const weapon = item.weapon || {};
   const weaponDefault = !ocr;
+  const weaponFamily = weaponKind(item, game);
+  // Attack weapons default to every basic DPS/speed/crit row. Caster weapons
+  // (and quivers, which have no weapon property rows) must not default to the
+  // physical/attack rows; their offensive affixes are selected below instead.
+  const weaponSummaryDefault = weaponFamily
+    ? weaponFamily === 'attackWeapon' && !ocr
+    : weaponDefault;
+  const weaponSplitDefault = weaponFamily
+    ? weaponFamily === 'attackWeapon' && !ocr
+    : false;
   // Weapon summary values start 7% below the printed roll: whole-number DPS,
   // one-decimal speed/crit. A corrupted unique keeps the printed value.
   const weaponDpsDefaultMin = (value) =>
@@ -324,28 +437,28 @@ function propertyFilterRows(item, { enabledIds, mins = {}, maxs = {}, ocr = fals
     corruptedUnique
       ? Math.round(value * 100) / 100
       : Math.round(value * PROPERTY_WEAPON_HEADROOM * 10) / 10;
-  add('weapon.dps', 'Total DPS', weapon.dps, weaponDefault, {
+  add('weapon.dps', 'Total DPS', weapon.dps, weaponSummaryDefault, {
     factor: 1,
     step: 0.01,
     defaultMin: weaponDpsDefaultMin
   });
-  add('weapon.pdps', 'Phys. DPS', weapon.pdps, false, {
+  add('weapon.pdps', 'Phys. DPS', weapon.pdps, weaponSplitDefault, {
     factor: 1,
     step: 0.01,
     defaultMin: weaponDpsDefaultMin
   });
-  add('weapon.edps', 'Ele. DPS', weapon.edps, false, {
+  add('weapon.edps', 'Ele. DPS', weapon.edps, weaponSplitDefault, {
     factor: 1,
     step: 0.01,
     defaultMin: weaponDpsDefaultMin
   });
-  add('weapon.aps', 'Atk. Speed', weapon.aps, weaponDefault, {
+  add('weapon.aps', 'Atk. Speed', weapon.aps, weaponSummaryDefault, {
     factor: 1,
     step: 0.01,
     format: (v) => String(v),
     defaultMin: weaponRateDefaultMin
   });
-  add('weapon.crit', 'Crit. Chance', weapon.crit, weaponDefault, {
+  add('weapon.crit', 'Crit. Chance', weapon.crit, weaponSummaryDefault, {
     factor: 1,
     step: 0.01,
     format: (v) => `${v}%`,
@@ -1249,6 +1362,32 @@ async function listingSearchUrl(listing, { league, cacheDir, game = 'poe1' } = {
   return tradeUrl(prepared.league, search.id, prepared.game);
 }
 
+const SOURCE_SPECIFIC_SEARCH_TYPES = new Set([
+  'crafted',
+  'fractured',
+  'desecrated',
+  'sanctified',
+  'essence'
+]);
+
+/**
+ * PoE 2's trade stat families are distinct: crafted, desecrated and fractured
+ * mods have their own stat ids (confirmed by trade2 listing hashes). Keep the
+ * mod's source when building a PoE 2 search. PoE 1's normal search continues to
+ * use the explicit family, which historically unioned those rolls.
+ */
+function normalSearchMod(mod, { exactBase = false, game = 'poe1' } = {}) {
+  if (exactBase === true || game === 'poe2' || !SOURCE_SPECIFIC_SEARCH_TYPES.has(mod.type)) {
+    return mod;
+  }
+  return {
+    ...mod,
+    type: 'explicit',
+    label: mod.label || mod.type,
+    sourceType: mod.type
+  };
+}
+
 /**
  * Build the stat filters for one listing's "Open in trade" query.
  *
@@ -1263,12 +1402,15 @@ function listingQueryFilters(listing, stats, { game = 'poe1', preferLocal = fals
   for (const mod of (listing.mods || []).slice(0, 24)) {
     if (!mod || !mod.text) continue;
     const runeFamily = ['rune', 'bonded', 'soulcore', 'augment'].includes(String(mod.type || ''));
-    const type =
-      runeFamily
-        ? 'rune'
-        : mod.type === 'enchant' || mod.type === 'implicit' || mod.type === 'fractured' || mod.type === 'crafted'
-          ? mod.type
-          : 'explicit';
+    const type = runeFamily
+      ? 'rune'
+      : mod.type === 'enchant' ||
+          mod.type === 'implicit' ||
+          mod.type === 'fractured' ||
+          mod.type === 'crafted' ||
+          (game === 'poe2' && SOURCE_SPECIFIC_SEARCH_TYPES.has(mod.type))
+        ? mod.type
+        : 'explicit';
     const numbers = [...String(mod.text).matchAll(/-?\d+(?:\.\d+)?/g)].map((match) => Number(match[0]));
     const rawValue = Number(mod.value);
     const local = typeof preferLocal === 'function' ? preferLocal(mod.text, type) : Boolean(preferLocal);
@@ -3879,6 +4021,8 @@ async function priceCheck({
   } else if (item.unidentified && lookupBase && !/^unidentified$/i.test(lookupBase)) {
     item.tradeBase = lookupBase;
   }
+  item.baseTags = baseInfo?.tags || matrixBase?.tags || null;
+  if (game === 'poe2') applyPoe2TradeQualityDps(item, matrixBase);
 
   // Special bases (experimental bases such as Anarchic Spiritblade, and the
   // new Vaal bases such as Obsidian Dagger) carry build-defining implicits.
@@ -4465,19 +4609,7 @@ async function priceCheck({
           return true;
         })
         .map((mod) => {
-          // Normal stat searches use the explicit family. GGG's explicit stats
-          // already include crafted, fractured and desecrated modifiers, so a
-          // player-equivalent roll always searches the normal explicit stat.
-          // Source-specific ids belong to exact-base / source-specific search.
-          const normalSearchSource = ['crafted', 'fractured', 'desecrated', 'sanctified', 'essence'].includes(
-            mod.type
-          );
-          let effective =
-            exactBase === true
-              ? mod
-              : normalSearchSource
-                ? { ...mod, type: 'explicit', label: mod.label || mod.type, sourceType: mod.type }
-                : mod;
+          let effective = normalSearchMod(mod, { exactBase, game });
           // Pale Sovereign's Demand prints its random affinity grants as plain
           // lines without an advanced-tooltip header. The parser can only guess
           // "implicit"; without a bundled unique layout the PoE2 rune fallback
@@ -4576,7 +4708,10 @@ async function priceCheck({
                     String(item.name || item.tradeName || '').trim()
                   );
                   const matrixEntry = matrixId ? stats.byId.get(matrixId) : null;
+                  const preserveSearchSource =
+                    game === 'poe2' && SOURCE_SPECIFIC_SEARCH_TYPES.has(effective.type);
                   if (
+                    !preserveSearchSource &&
                     !contextOnlyName &&
                     matrixEntry &&
                     matrixEntryAllowed(effective, matrixEntry) &&
@@ -4787,6 +4922,9 @@ async function priceCheck({
   // bare base. Treat it like a grown item so the enchant rows are ticked.
   const enchantedBase = item.rarity === 'normal' && item.mods.some((mod) => mod.type === 'enchant');
   const rolledMap = isMap && item.mods.some((mod) => mod.type === 'explicit');
+  const weaponFamily = weaponKind(item, game);
+  const weaponAffixDefaults =
+    enabledIds === undefined && Boolean(weaponFamily) && item.rarity !== 'unique';
   let defaultIds =
     enabledIds === undefined
       ? item.rarity === 'unique'
@@ -4797,19 +4935,21 @@ async function priceCheck({
           // safer than guessing which fixed row is actually a random variant;
           // users can untick rows they don't care about.
           grouped.map(groupKey)
-        : item.rarity === 'rare' ||
-            item.rarity === 'magic' ||
-            viscera ||
-            grownBase ||
-            rolledMap ||
-            enchantedBase
-          ? selectRareDefaultIds(grouped, item, { isMap })
-          : []
+        : weaponAffixDefaults
+          ? selectWeaponDefaultIds(grouped, item, game)
+          : item.rarity === 'rare' ||
+              item.rarity === 'magic' ||
+              viscera ||
+              grownBase ||
+              rolledMap ||
+              enchantedBase
+            ? selectRareDefaultIds(grouped, item, { isMap })
+            : []
       : enabledIds;
   // Endgame items (waystones, logbooks, relics, tablets, ultimatums, …) are
   // priced by every explicit modifier, not just the top-scored affixes. Keep
   // them all ticked by default; users can still untick individual rows.
-  if (enabledIds === undefined && endgameItem) {
+  if (enabledIds === undefined && !weaponAffixDefaults && endgameItem) {
     const endgameMods = grouped
       .filter((group) => (group.mods || []).some((mod) => mod.type !== 'implicit'))
       .map(groupKey);
@@ -4817,22 +4957,22 @@ async function priceCheck({
   }
   // Corruption implicits are part of the item's identity even on magic/rare/map
   // items; keep them ticked regardless of the normal rarity defaults.
-  if (enabledIds === undefined) {
+  if (enabledIds === undefined && !weaponAffixDefaults) {
     const corruptedIds = grouped
       .filter((group) => group.mods.some((mod) => /^corrupted/i.test(String(mod.label || ''))))
       .map(groupKey);
     defaultIds = [...new Set([...corruptedIds, ...defaultIds])];
   }
-  if (enabledIds === undefined && randomImplicitIds.length) {
+  if (enabledIds === undefined && !weaponAffixDefaults && randomImplicitIds.length) {
     defaultIds = [...new Set([...defaultIds, ...randomImplicitIds])];
   }
-  if (enabledIds === undefined && rolledBaseImplicitIds.length) {
+  if (enabledIds === undefined && !weaponAffixDefaults && rolledBaseImplicitIds.length) {
     defaultIds = [...new Set([...defaultIds, ...rolledBaseImplicitIds])];
   }
   // Logbook area/faction identity and the extra Underground Area are what the
   // buyer is shopping for; tick them by default. Rolled regional implicits stay
   // optional (a logbook prints several areas' rolls at once).
-  if (enabledIds === undefined && logbookGroups.length) {
+  if (enabledIds === undefined && !weaponAffixDefaults && logbookGroups.length) {
     const undergroundIds = grouped
       .filter((group) => group.id === 'implicit.stat_1160596338')
       .map(groupKey);
@@ -4842,7 +4982,7 @@ async function priceCheck({
   }
   // Elemental resistance is a default price dimension for every non-unique
   // item (magic rings included), even when the only roll is an implicit.
-  if (enabledIds === undefined && !isMap) {
+  if (enabledIds === undefined && !weaponAffixDefaults && !isMap) {
     const pseudoResistance = grouped
       .filter(
         (group) =>
@@ -5717,6 +5857,9 @@ module.exports = {
   listingSearchQuery,
   listingSearchUrl,
   listingQueryFilters,
+  normalSearchMod,
+  applyPoe2TradeQualityDps,
+  selectWeaponDefaultIds,
   preferLocalStat,
   matrixEntryAllowed,
   tradeStatRolls,

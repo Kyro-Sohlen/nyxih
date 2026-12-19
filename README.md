@@ -68,6 +68,20 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.24
+
+- **PoE2 rare weapon DPS:** Total, Physical, and Elemental DPS now match GGG's
+  trade values. The previous calculation double-applied local physical damage
+  and did not normalize the physical property to the trade site's 20% quality
+  convention.
+- **Modifier sources:** crafted, desecrated and fractured PoE2 mods keep their
+  own trade stat families instead of being converted to plain explicit stats.
+- **Weapon defaults:** rare/magic weapons now default to their basic DPS/attack
+  speed/crit rows plus `+levels` and additional-projectile mods; caster weapons
+  and Foci default to spell damage, cast speed and spell crit. Per-game weapon
+  families classify PoE1 and PoE2 separately.
+- Everything in 1.0.23 remains.
+
 ## Status: 1.0.23
 
 - **Additional-arrow rune fix:** `Bow Attacks fire an additional Arrow` now

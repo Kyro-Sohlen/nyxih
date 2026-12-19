@@ -1,10 +1,26 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.23 (2026-12-19)
+**Status:** current as of 1.0.24 (2026-12-19)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.24 highlights (2026-12-19)
+
+- **PoE2 weapon DPS fixed:** the imported physical range is final; it was being
+  multiplied by local physical damage a second time. The property is now
+  normalized to the trade site's 20%-quality convention (the same rule as
+  Exiled Exchange 2), so Dusk Horn reports
+  481.95 / 346.95 / 135.00 (Total / Physical / Elemental), matching GGG trade2.
+- **Source-specific mods:** crafted, desecrated and fractured PoE2 modifiers
+  now search their own stat families (e.g. `crafted.stat_2375316951`,
+  `desecrated.stat_299996`) instead of a plain explicit stat.
+- **Weapon default filters:** rare/magic weapons now tick their basic DPS,
+  attack speed and crit rows instead of every useful affix. `+levels` and
+  additional projectiles stay selected, caster weapons tick Spell Damage/Cast
+  Speed/spell crit, and per-game weapon families keep PoE1/PoE2 data separate.
+  Full policy: [weapon-defaults.md](weapon-defaults.md).
 
 ## 1.0.23 highlights (2026-12-19)
 

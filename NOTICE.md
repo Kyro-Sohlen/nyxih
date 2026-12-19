@@ -1,6 +1,6 @@
 # Nyxih — notices, credits and third-party attributions
 
-**Applies to:** Nyxih 1.0.x (current release 1.0.23) for Windows and the source in this repository.
+**Applies to:** Nyxih 1.0.x (current release 1.0.24) for Windows and the source in this repository.
 **Project:** Nyxih — an unofficial, fan-made campaign companion, overlay, Price Check and Trade Search tool for Path of Exile 1 and Path of Exile 2.
 **Repository:** <https://github.com/Kyro-Sohlen/nyxih> · **Licence:** GPL-3.0-only ([LICENSE](LICENSE))
 **Last updated:** 2026-12-19
@@ -16,7 +16,7 @@ and [Documentation/TOS-NOTES.md](Documentation/TOS-NOTES.md).
   version 3 only** (`GPL-3.0-only`). The full licence text is in [LICENSE](LICENSE).
   Copyright (C) 2026 Nyxih contributors.
 - The corresponding source for release binaries is this repository at the matching
-release tag — e.g. `v1.0.23` for 1.0.23, `v1.0.22` for 1.0.22, `v1.0.21` for 1.0.21, `v1.0.20` for 1.0.20, `v1.0.19` for 1.0.19, `v1.0.18` for 1.0.18, `v1.0.17` for 1.0.17, `v1.0.16` for 1.0.16, `v1.0.15` for 1.0.15, `v1.0.14` for 1.0.14, `v1.0.13` for 1.0.13, `v1.0.12` for 1.0.12, `v1.0.11` for 1.0.11, `v1.0.10` for 1.0.10, `v1.0.9` for 1.0.9, `v1.0.8` for 1.0.8, `v1.0.7` for 1.0.7, `v1.0.6` for 1.0.6, `v1.0.5` for 1.0.5, `v1.0.4` for 1.0.4, `v1.0.3` for 1.0.3, `v1.0.2` for 1.0.2, `v1.0.1` for 1.0.1, `v1.0.0` for 1.0.0. Build instructions are in the
+release tag — e.g. `v1.0.24` for 1.0.24, `v1.0.23` for 1.0.23, `v1.0.22` for 1.0.22, `v1.0.21` for 1.0.21, `v1.0.20` for 1.0.20, `v1.0.19` for 1.0.19, `v1.0.18` for 1.0.18, `v1.0.17` for 1.0.17, `v1.0.16` for 1.0.16, `v1.0.15` for 1.0.15, `v1.0.14` for 1.0.14, `v1.0.13` for 1.0.13, `v1.0.12` for 1.0.12, `v1.0.11` for 1.0.11, `v1.0.10` for 1.0.10, `v1.0.9` for 1.0.9, `v1.0.8` for 1.0.8, `v1.0.7` for 1.0.7, `v1.0.6` for 1.0.6, `v1.0.5` for 1.0.5, `v1.0.4` for 1.0.4, `v1.0.3` for 1.0.3, `v1.0.2` for 1.0.2, `v1.0.1` for 1.0.1, `v1.0.0` for 1.0.0. Build instructions are in the
   [README](README.md).
 - Nyxih is provided **without warranty**, including the warranty and liability terms in
   sections 15–17 of the GPL.

@@ -149,6 +149,51 @@ Unidentified uniques resolve their fixed unique name from the base (one
 candidate auto-selected, several prompt a chooser) and send name + base type;
 unidentified rares/jewels send base type + rarity.
 
+### 5. PoE2 weapon DPS and source-specific stats (2026-12-19)
+
+**Cause:** `parseItem` re-applied an explicit local physical-damage percentage
+to the already-augmented `Physical Damage` property. GGG's trade2 listing for
+the reported Dusk Horn has `dps 481.95`, `pdps 346.95`, `edps 135`; the
+unmodified property is `171-257` physical, `7-193` lightning and `1.35` APS.
+The trade site normalizes modifiable items to 20% quality (Exiled Exchange 2's
+`propAt20Quality` rule): for this 0%-quality item it reconstructs/rounds the
+quality-20 physical range, giving `346.95` `pdps`; the elemental `100 × 1.35`
+stays `135`. The previous code both applied local physical damage twice and
+ignored the trade-site quality normalization.
+
+**Fix:** the post-parse physical multiplication was removed. PoE2 weapon
+summaries now normalize physical damage to the trade site's quality convention:
+rare/magic weapons use the bundled base damage plus local physical mods and
+round the Q20 endpoints (matching GGG's `extended.pdps`), while unsupported
+others fall back to the current-quality average times the quality ratio. PoE1
+stays current-quality average-based. A real search with the corrected
+481.95/346.95/135 values and source-specific filters returned the exact Dusk
+Horn listing.
+
+**Source families:** PoE2 crafted/desecrated/fractured/sanctified/essence mods
+now keep their own trade stat family instead of being normalized to
+`explicit.*`. The Dusk Horn's desecrated companion line uses
+`desecrated.stat_299996`, its desecrated attack speed uses
+`desecrated.stat_210067635`, and its crafted critical chance uses
+`crafted.stat_2375316951`. The previous `explicit.stat_587431675` choice for the
+crafted critical line returned zero matches against the real listing. PoE1
+normal-search behavior is unchanged.
+
+### 9. Weapon default filter families (1.0.24)
+
+- Weapon families come from the active game's base tags, with separate per-game
+  class fallbacks. PoE 2 Sceptres/Wands/Staves are caster weapons and
+  Quarterstaves are attack weapons; PoE 1 attack Staff bases are identified by
+  `warstaff` / `attack_staff` tags. Quivers are non-caster off-hands; PoE 2 Foci
+  are caster off-hands.
+- Non-caster weapons default to all five basic weapon property rows (Total,
+  Physical, Elemental DPS, attack speed, critical chance) plus `+ to Level of`
+  and additional Projectile/Arrow mods. Quivers default to the equivalent attack
+  affixes. Caster weapons/Foci default to Spell Damage, added spell damage, Cast
+  Speed, spell critical stats, levels and additional projectiles, with no attack
+  DPS property rows.
+- Full policy: [weapon-defaults.md](weapon-defaults.md).
+
 ## Tests
 
 `test/listing-trade.test.mjs` (12 tests) covers:
@@ -189,3 +234,9 @@ smoke (source + installed).
   [forum thread](https://www.pathofexile.com/forum/view-thread/3721495),
   [forum thread](https://www.pathofexile.com/forum/view-thread/3926562).
 - Official trade search request format: [PoEDB API notes](https://poedb.tw/us/API:Trade).
+- PoE 2 Q20 property formula reference:
+  [Exiled Exchange 2 `calc-q20.ts`](https://github.com/Kvan7/Exiled-Exchange-2/blob/master/renderer/src/parser/calc-q20.ts)
+  and
+  [`item-property.ts`](https://github.com/Kvan7/Exiled-Exchange-2/blob/master/renderer/src/web/price-check/filters/pseudo/item-property.ts);
+  the PoE 1 original is
+  [Awakened PoE Trade `calc-q20.ts`](https://github.com/SnosMe/awakened-poe-trade/blob/master/renderer/src/parser/calc-q20.ts).

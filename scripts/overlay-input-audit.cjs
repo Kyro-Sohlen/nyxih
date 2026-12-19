@@ -1258,9 +1258,9 @@ check(
     read('src/main/trade/client.js').includes('group.orIds = [altId]') === false &&
     read('src/main/trade/query.js').includes("type: 'count'") &&
     read('test/mod-query.test.mjs').includes('a single elemental resistance roll becomes a pseudo total') &&
-    read('test/mod-query.test.mjs').includes('desecrated mods search the normal explicit stat, not a separate/or source group') &&
+    read('test/mod-query.test.mjs').includes('desecrated mods keep their desecrated stat in the query') &&
     read('test/price-ggg-and-updates.test.mjs').includes('a cold-resist ring defaults to a checked pseudo total elemental resistance') &&
-    read('test/price-ggg-and-updates.test.mjs').includes('a desecrated added-physical mod searches the normal explicit added-physical stat') &&
+    read('test/price-ggg-and-updates.test.mjs').includes('a desecrated added-physical mod keeps the desecrated added-physical stat') &&
     read('src/renderer/styles/search-ggg.css').includes('.price-detail-ggg') &&
     read('src/renderer/styles/search-ggg.css').includes('.price-item-ggg') === false &&
     read('src/renderer/styles/search-ggg.css').includes('.price-ggg-list') === false &&
@@ -1283,8 +1283,10 @@ check(
   'price body/rows, expanded GGG listing, base implicit handling and automatic startup update must stay wired'
 );
 check(
-  'normal roll sources search explicit; runes search rune; matrix entries cannot cross source families',
-  read('src/main/trade/client.js').includes("['crafted', 'fractured', 'desecrated', 'sanctified', 'essence']") &&
+  'PoE2 normal mods keep source families; runes search rune; matrix entries cannot cross source families',
+  read('src/main/trade/client.js').includes('SOURCE_SPECIFIC_SEARCH_TYPES') &&
+    read('src/main/trade/client.js').includes('function normalSearchMod') &&
+    read('src/main/trade/client.js').includes('!preserveSearchSource') &&
     read('src/main/trade/client.js').includes('function matrixEntryAllowed') &&
     read('src/main/trade/client.js').includes("if (type === 'rune') return entryType === 'rune'") &&
     read('src/main/trade/stats.js').includes("'desecrated',") &&
@@ -1295,7 +1297,7 @@ check(
     read('src/main/trade/client.js').includes('runeFamily') &&
     read('src/main/trade/client.js').includes("['rune', listingItem.runeMods]") &&
     read('src/main/trade/client.js').includes("['desecrated', listingItem.desecratedMods]") &&
-    read('test/mod-source-search.test.mjs').includes('desecrated Life builds a plain explicit search') &&
+    read('test/mod-source-search.test.mjs').includes('desecrated Life keeps the desecrated search family') &&
     read('test/mod-source-search.test.mjs').includes('rune and soul-core rows search the Rune stat family') &&
     read('test/listing-trade.test.mjs').includes('listing rows and Open in Trade keep rune/desecrated sources') &&
     read('test/support-parser.test.mjs').includes('{ Instilled Modifier — Notable }'),

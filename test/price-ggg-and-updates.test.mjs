@@ -83,16 +83,23 @@ Ambushing Hits with this Weapon inflict Bleeding
   assert.equal(result.exactBase, true);
   assert.equal(result.baseImplicit, 'Ambushing Hits with this weapon inflict Bleeding');
   assert.deepEqual(result.unmatched, []);
-  const crit = result.filters.find(
-    (filter) => filter.enabled && /increased Critical Hit Chance/i.test(filter.display || '')
+  const crit = result.filters.find((filter) =>
+    /increased Critical Hit Chance/i.test(filter.display || '')
   );
-  assert.ok(crit, 'the 15% increased Critical Hit Chance suffix is an enabled filter');
+  assert.ok(crit, 'the 15% increased Critical Hit Chance suffix resolves');
   assert.equal(crit.id, 'explicit.stat_2375316951', 'local weapon crit stat, not the global twin');
   assert.equal(crit.min, 15);
-  const phys = result.filters.find(
-    (filter) => filter.enabled && /increased Physical Damage/i.test(filter.display || '')
+  // The attack weapon defaults are the basic property rows now; individual
+  // affixes stay available but unchecked.
+  assert.equal(crit.enabled, false);
+  const phys = result.filters.find((filter) =>
+    /increased Physical Damage/i.test(filter.display || '')
   );
   assert.equal(phys?.id, 'explicit.stat_1509134228');
+  assert.equal(phys.enabled, false);
+  for (const id of ['weapon.pdps', 'weapon.aps', 'weapon.crit']) {
+    assert.equal(result.filters.find((filter) => filter.id === id)?.enabled, true, id);
+  }
 });
 
 test('multi-line Vaal base implicit also pins the base and stays out of unmatched', async () => {
@@ -518,7 +525,7 @@ Gain 6 Life per Enemy Killed
   );
 });
 
-test('a desecrated added-physical mod searches the normal explicit added-physical stat', async () => {
+test('a desecrated added-physical mod keeps the desecrated added-physical stat', async () => {
   const result = await priceCheck({
     itemText: `Item Class: Daggers
 Rarity: Rare
@@ -543,7 +550,7 @@ Adds 2(1-2) to 5(4-5) Physical Damage
     (filter) => filter.label === 'desecrated' && /Adds .* Physical Damage/i.test(filter.display || '')
   );
   assert.ok(row, 'desecrated added physical row is present');
-  assert.equal(row.id, 'explicit.stat_1940865751');
+  assert.equal(row.id, 'desecrated.stat_1940865751');
   assert.equal(row.orIds, null);
 });
 

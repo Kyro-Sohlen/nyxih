@@ -188,8 +188,8 @@ test('listing rows and Open in Trade keep rune/desecrated sources in the right s
   );
   const ids = filters.map((filter) => filter.id);
   assert.ok(ids.includes('rune.stat_lightning'), 'rune rows use the Rune family');
-  assert.ok(ids.includes('explicit.stat_life'), 'desecrated Life uses the normal explicit family');
-  assert.ok(ids.includes('explicit.stat_fire'), 'desecrated Fire res uses the normal explicit family');
+  assert.ok(ids.includes('desecrated.stat_life'), 'desecrated Life keeps the desecrated family');
+  assert.ok(ids.includes('desecrated.stat_fire'), 'desecrated Fire res keeps the desecrated family');
 });
 
 test('price query keeps option ids as the full GGG stat id', () => {

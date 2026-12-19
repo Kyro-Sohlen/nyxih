@@ -6,13 +6,17 @@ const require = createRequire(import.meta.url);
 const { parseItem } = require('../src/main/trade/item-parser.js');
 const { getEngine } = require('../src/main/data/matrix/engine.js');
 const { buildIndex, resolveMod } = require('../src/main/trade/stats.js');
-const { groupFilters, matrixEntryAllowed } = require('../src/main/trade/client.js');
+const {
+  groupFilters,
+  matrixEntryAllowed,
+  normalSearchMod
+} = require('../src/main/trade/client.js');
 const { buildQuery } = require('../src/main/trade/query.js');
 
 // Regression for the Crimson Amulet: a desecrated +106 to maximum Life is a
-// normal Life roll for players. Price Check keeps its D3 source badge, but the
-// trade search must use the normal explicit Life stat (not IMPLICIT Life, and
-// not a source-only filter that misses ordinary Life rolls).
+// normal Life roll for players. The display keeps its D3 source badge; the
+// PoE2 search keeps the desecrated stat family (the trade2 listing hashes use
+// it), while PoE1 still normalizes normal roll sources to the explicit family.
 const amuletWithDesecratedLife = `Item Class: Amulets
 Rarity: Rare
 Tempest Braid
@@ -141,7 +145,62 @@ test('normal Life rolls resolve to explicit before desecrated/implicit fallbacks
   assert.equal(resolved?.type, 'explicit');
 });
 
-test('desecrated Life builds a plain explicit search, with no implicit or OR workaround', () => {
+test('PoE2 keeps source-specific search families for crafted and desecrated mods', () => {
+  const source = {
+    type: 'crafted',
+    label: 'crafted',
+    text: '46% increased Critical Hit Chance'
+  };
+  assert.equal(normalSearchMod(source, { game: 'poe2' }).type, 'crafted');
+  assert.equal(normalSearchMod(source, { game: 'poe1' }).type, 'explicit');
+
+  const stats = buildIndex([
+    {
+      id: 'explicit',
+      entries: [
+        { id: 'explicit.stat_587431675', text: '#% increased Critical Hit Chance' },
+        { id: 'explicit.stat_2375316951', text: '#% increased Critical Hit Chance' }
+      ]
+    },
+    {
+      id: 'crafted',
+      entries: [
+        { id: 'crafted.stat_2375316951', text: '#% increased Critical Hit Chance' }
+      ]
+    },
+    {
+      id: 'desecrated',
+      entries: [
+        {
+          id: 'desecrated.stat_299996',
+          text: '#% increased Attack Speed while your Companion is in your Presence'
+        }
+      ]
+    }
+  ]).byText;
+
+  const crit = resolveMod(
+    { text: source.text, type: 'crafted', values: [46] },
+    stats,
+    'crafted',
+    { game: 'poe2' }
+  );
+  assert.equal(crit?.id, 'crafted.stat_2375316951');
+
+  const companion = resolveMod(
+    {
+      text: '12% increased Attack Speed while your Companion is in your Presence',
+      type: 'desecrated',
+      values: [12]
+    },
+    stats,
+    'desecrated',
+    { game: 'poe2' }
+  );
+  assert.equal(companion?.id, 'desecrated.stat_299996');
+});
+
+test('desecrated Life keeps the desecrated search family', () => {
   const parsed = parseItem(amuletWithDesecratedLife, { game: 'poe2' });
   assert.equal(parsed.ok, true);
   const mod = parsed.item.mods.find((entry) => /maximum Life/i.test(entry.text));
@@ -149,14 +208,19 @@ test('desecrated Life builds a plain explicit search, with no implicit or OR wor
   assert.equal(mod.label, 'desecrated');
 
   const stats = lifeStats();
-  const normalStat = stats.byId.get('explicit.stat_3299347043');
-
-  // Client normalises desecrated to the explicit family while keeping D3 as
-  // the display label (see priceCheck's effective-mod mapping).
-  const effective = { ...mod, type: 'explicit', label: 'desecrated', sourceType: 'desecrated' };
-  const rows = groupFilters([{ mod: effective, stat: normalStat }], { byId: stats.byId }, { pseudo: false });
+  // PoE2 keeps the source family; PoE1 still uses the explicit union.
+  const effective = normalSearchMod(mod, { game: 'poe2' });
+  assert.equal(effective, mod);
+  assert.equal(effective.type, 'desecrated');
+  const resolved = resolveMod(effective, stats.byText, 'desecrated', { game: 'poe2' });
+  assert.equal(resolved?.id, 'desecrated.stat_3299347043');
+  const rows = groupFilters(
+    [{ mod: effective, stat: resolved }],
+    { byId: stats.byId },
+    { pseudo: false }
+  );
   assert.equal(rows.length, 1);
-  assert.equal(rows[0].id, 'explicit.stat_3299347043');
+  assert.equal(rows[0].id, 'desecrated.stat_3299347043');
   assert.equal(rows[0].label, 'desecrated');
   assert.equal(rows[0].implicitOnly, false);
   assert.equal(rows[0].orIds, undefined);
@@ -167,8 +231,8 @@ test('desecrated Life builds a plain explicit search, with no implicit or OR wor
   });
   assert.equal(body.query.stats.some((group) => group.type === 'count'), false);
   const andGroup = body.query.stats.find((group) => group.type === 'and');
-  assert.deepEqual(andGroup.filters.map((filter) => filter.id), ['explicit.stat_3299347043']);
-  assert.equal(andGroup.filters.some((filter) => /implicit|desecrated/.test(filter.id)), false);
+  assert.deepEqual(andGroup.filters.map((filter) => filter.id), ['desecrated.stat_3299347043']);
+  assert.equal(andGroup.filters.some((filter) => /implicit/.test(filter.id)), false);
 });
 
 test('rune and soul-core rows search the Rune stat family, not explicit', () => {

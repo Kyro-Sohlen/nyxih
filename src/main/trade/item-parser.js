@@ -389,13 +389,7 @@ function parseItem(raw, { game = 'poe1' } = {}) {
     match = /^(?:Chance to Block|Block):\s*(\d+(?:\.\d+)?)/i.exec(trimmed);
     if (match) defences.block = Number(match[1]);
     match = /^Physical Damage:\s*(.+)$/i.exec(trimmed);
-    if (match) {
-      weapon.physical.push(...damagePairs(match[1]));
-      // PoE2 clipboard prints the unmodified damage range but still marks it
-      // "(augmented)" when a local %increased Physical Damage roll exists. The
-      // game tooltip applies that roll before computing DPS.
-      weapon.physicalAugmented = /\(augmented\)/i.test(trimmed);
-    }
+    if (match) weapon.physical.push(...damagePairs(match[1]));
     // PoE2 prints either one combined "Elemental Damage" line or separate
     // Fire/Cold/Lightning lines depending on the copy mode.
     match = /^(?:Elemental|Fire|Cold|Lightning) Damage:\s*(.+)$/i.exec(trimmed);
@@ -413,7 +407,7 @@ function parseItem(raw, { game = 'poe1' } = {}) {
     const buildWeapon = (physicalPairs) => {
       const pairSum = (pairs) =>
         pairs.reduce((sum, [min, max]) => sum + (min + max) / 2, 0);
-      const physical = pairSum(physicalPairs);
+      const physicalDpsValue = pairSum(physicalPairs);
       const elemental = pairSum(weapon.elemental);
       const chaos = pairSum(weapon.chaos);
       const aps = weapon.aps;
@@ -425,9 +419,8 @@ function parseItem(raw, { game = 'poe1' } = {}) {
         chaos: weapon.chaos,
         aps,
         crit: weapon.crit,
-        physicalAugmented: Boolean(weapon.physicalAugmented),
-        dps: round((physical + elemental) * aps),
-        pdps: round(physical * aps),
+        dps: round((physicalDpsValue + elemental) * aps),
+        pdps: round(physicalDpsValue * aps),
         edps: round(elemental * aps),
         cdps: round(chaos * aps)
       };
@@ -735,37 +728,6 @@ function parseItem(raw, { game = 'poe1' } = {}) {
 
   // Open affix slots matter for rares and magics. Only advanced headers name the
   // prefix/suffix, so leave this unknown when the copy has no affix metadata.
-  if (
-    game === 'poe2' &&
-    item.weapon?.physicalAugmented &&
-    item.weapon.physical?.length
-  ) {
-    const increased = item.mods
-      .filter((mod) => mod.type === 'explicit' && /increased Physical Damage/i.test(mod.text || ''))
-      .reduce((sum, mod) => {
-        const match = /(\d+(?:\.\d+)?)% increased Physical Damage/i.exec(mod.text || '');
-        return sum + (match ? Number(match[1]) : 0);
-      }, 0);
-    if (increased > 0) {
-      const factor = 1 + increased / 100;
-      const physical = item.weapon.physical.map(([min, max]) => [
-        Math.floor(min * factor),
-        Math.floor(max * factor)
-      ]);
-      const pairSum = (pairs) =>
-        pairs.reduce((sum, [min, max]) => sum + (min + max) / 2, 0);
-      const physicalAverage = pairSum(physical);
-      const elementalAverage = pairSum(item.weapon.elemental || []);
-      const round = (value) => Math.round(value * 100) / 100;
-      item.weapon = {
-        ...item.weapon,
-        physical,
-        dps: round((physicalAverage + elementalAverage) * item.weapon.aps),
-        pdps: round(physicalAverage * item.weapon.aps)
-      };
-    }
-  }
-
   if (item.rarity === 'rare' || item.rarity === 'magic') {
     const known = new Map();
     for (const mod of item.mods) {
