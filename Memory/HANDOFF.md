@@ -1,14 +1,48 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-20 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.25** — published 2026-12-19 23:07 UTC (2026-12-20 00:07 CET)
-**Working tree / main:** 1.0.25 released (`54501e86`, tag `v1.0.25`); the release-record commit follows. 1.0.24 is superseded.
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.25 release `54501e86`; latest published tag `v1.0.25`
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.25
-**Installed app:** 1.0.25.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-152; running for the user)
+**Current published release:** **Nyxih 1.0.26** — published 2026-12-20 00:08 UTC (01:08 CET)
+**Working tree / main:** 1.0.26 released (`0d5ae161`, tag `v1.0.26`); the release-record commit follows. 1.0.25 is superseded.
+**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.26 release `0d5ae161`; latest published tag `v1.0.26`
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.26
+**Installed app:** 1.0.26.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-153; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## 1.0.26 — released 2026-12-20
+
+- **Reported:** Ancestral Tiara price checks auto-ticked local increased
+  Armour/Evasion/Energy Shield affixes and a defence rune even though the
+  Energy Shield property already covered them. Desecrated +37 life was searched
+  as a desecrated-family stat instead of ordinary life. Desecrated rows were
+  still too strongly green.
+- **Armour defaults:** local flat/increased defence groups are excluded from
+  fresh defaults when the item has the corresponding Armour/Evasion/Energy
+  Shield/Ward/Block property row (`defaultStatExcluded`/`isLocalDefenceGroup`).
+  They remain visible and manually selectable. Global increased-defence rolls
+  on items without a defence property (jewellery) stay default-eligible.
+- **Life:** PoE2 source-specific single life rolls (desecrated, crafted,
+  fractured, implicit) now group as `pseudo.pseudo_total_life`; a single
+  ordinary explicit life stays plain; multiple life rolls still aggregate. Live
+  check confirms pseudo total life matches desecrated-only life listings; the
+  reported helmet's filters broaden from the desecrated-only 23 to 141 buyable
+  Ancestral Tiaras.
+- **Styling:** desecrated filter rows and listing mod rows now use explicit-blue
+  mod text with a 20%/18% edge fade; the tier badge remains green. Trade Search
+  stat labels keep their green desecrated family labels. Docs:
+  `docs/armour-defaults.md`.
+- **Verification:** 596/596 tests; audit 126; validate:data 2/31; notes checker.
+  Source smoke clean `SMOKE_OK` (0 errors, Price 243/59 ms, 84 shots); installed
+  1.0.26 smoke `SMOKE_OK` (0 errors, Price 291/71 ms, stderr 402 bytes). Preview
+  shows only Energy Shield, pseudo life, Chaos Resistance and pseudo elemental
+  resistance enabled for the reported helmet. Packaged files match source;
+  Regex 2 files byte-identical; installed 1.0.26 running.
+- **Release:** tag `v1.0.26`, commit `0d5ae161`, CI `50557182822` success,
+  published 2026-12-20 00:08 UTC. CI assets: setup 145,558,994 bytes / SHA-512
+  `DYzKb+aOCLJeaJ8untPkASwSUVIu8RiybYXMY5GGHJ12lKP23amJneS+gtFcv5p9h7tXsu3zvp0F/CVnIvL0ow==`
+  (matches latest.yml); portable 129,907,489 (`MZ`); blockmap 152,108;
+  latest.yml 342. Notes/URLs 200.
 
 ## 1.0.25 — released 2026-12-19
 

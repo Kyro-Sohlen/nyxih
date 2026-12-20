@@ -66,7 +66,20 @@
   Price tab 291/71 ms, 84 screenshots, stderr 402 bytes (harmless get-state
   line + four registry probes). Packaged `client.js`, CSS, overlay bundle and
   `main.js` match source; Regex 2 files byte-identical; installed 1.0.26
-  relaunched. Release record: pending.
+  relaunched.
+
+### Release record — 2026-12-20
+
+- Tag **`v1.0.26`**, release commit **`0d5ae161`**, GitHub release published
+  2026-12-20 00:08 UTC (01:08 CET):
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.26
+- CI run **`50557182822`** completed successfully.
+- CI assets verified: setup **145,558,994 bytes**, SHA-512
+  `DYzKb+aOCLJeaJ8untPkASwSUVIu8RiybYXMY5GGHJ12lKP23amJneS+gtFcv5p9h7tXsu3zvp0F/CVnIvL0ow==`
+  matching `latest.yml`; portable **129,907,489 bytes** (`MZ`); blockmap
+  **152,108 bytes**; `latest.yml` **342 bytes**.
+- Player-facing release notes published; setup, portable and README URLs
+  returned HTTP 200.
 
 ## 1.0.25 - 2026-12-19 — Harden the Steam/provider sign-in windows
 
