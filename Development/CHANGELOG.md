@@ -186,11 +186,25 @@
   user AppData and Documents restored from backup, Regex 2 files byte-identical, installed
   **1.0.29.0** running, no pending-restart marker, renderer cache marker set to 1.0.29.
 
-### Status
+### Release record — 2026-12-20
 
-- **Final 1.0.29.** The user asked to publish after confirming the stat/filter,
-  update/ready-toast, hotkey, folder/layout and Exceptional-base work. Release record is
-  added after publication.
+- Tag **`v1.0.29`**, release commit **`8c2ab88b`**; GitHub release published
+  2026-12-20 16:34 UTC (17:34 CET):
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.29
+- CI run **`50650632883`** completed successfully.
+- CI assets verified: setup **145,578,400 bytes**, SHA-512
+  `42k19rytXdDl0cvF4UQKsE9NAU7I4kDFItPi5XpK5GooxQ5YA0T4bFo3u62RieBD94spVS0OnJN6vidcVORfnw==`
+  matching `latest.yml`; portable **129,919,095 bytes** (`MZ`); blockmap
+  **152,089 bytes**; `latest.yml` **342 bytes**.
+- Player-facing release notes published; setup, portable and README URLs returned
+  HTTP 200.
+- Local verification before tagging: 617/617 tests; audit 129; validate:data 2/31;
+  release-notes checker; installed 1.0.29.0 from dist-161 smoke final retry `SMOKE_OK`
+  (0 renderer errors, 84 screenshots, Price 221/49 ms; the first run hit the
+  timing-sensitive Delirium Tablet check); the normal-start ready toast (no update
+  marker) appeared in ~2.0 s with no subtitle while the game stayed foreground; source
+  smoke after the base-mode fix passed (Price 205/48 ms). User state restored; Regex 2
+  files byte-identical; installed 1.0.29.0 running.
 
 ## 1.0.28 - 2026-12-20 — Saved Searches, floating notes, implicit default stat group and item-stat fixes
 

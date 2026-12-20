@@ -22,6 +22,15 @@
 
 ---
 
+## 2026-12-20 — 1.0.29 release: Trade Search folders/layout, update/ready notices, hotkeys and Exceptional bases
+- **Task / why:** the user confirmed the first 1.0.29 stat work, requested the folders/layout, hotkey, update/ready-toast and PoE2 Exceptional-base changes, reported and then confirmed the Exceptional base-mode and every-start ready-toast corrections, and finally asked to publish.
+- **Changed:** Trade Search saved-search folders with root/folder views and full-width pane; persisted two-state Layout; exact item-stat rows and inline replacement; hotkey conflict confirmation with Not set and standalone navigation keys; non-silent installer progress, startup splash, every-start ready toast with game-restart re-arm; PoE2 Exceptional base mode with Normal rarity plus quality/socket filters and Exceptional exact-base label. Coupled version files, README/FEATURES/CHANGELOG, HANDOFF and release notes updated.
+- **Verified:** 617/617 tests; audit 129; validate:data 2/31; release-notes checker. Source smoke after the base-mode fix `SMOKE_OK` (0 errors, 84 shots, Price 205/48 ms). Installed 1.0.29.0 smoke final retry `SMOKE_OK` (0 errors, 84 shots, Price 221/49 ms; first run hit the timing-sensitive Delirium Tablet check). Normal-start ready-toast check with no update marker passed (~2.0 s, title `Nyxih is ready`, subtitle hidden, game stayed foreground). User state restored from `.smoke/backup-before-ready-toast-install-20261220-171909`; Regex 2 files byte-identical; installed 1.0.29.0 running. CI run `50650632883` succeeded; assets verified: setup 145,578,400 bytes / SHA-512 `42k19rytXdDl0cvF4UQKsE9NAU7I4kDFItPi5XpK5GooxQ5YA0T4bFo3u62RieBD94spVS0OnJN6vidcVORfnw==` matching latest.yml, portable 129,919,095 bytes MZ, blockmap 152,089, latest.yml 342. Custom release notes published; setup/portable/README URLs 200.
+- **Release:** tag `v1.0.29`, release commit `8c2ab88b`, published 2026-12-20 16:34 UTC (17:34 CET): https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.29. Public stable is now 1.0.29.
+- **Commit / push:** `Release Nyxih 1.0.29` and tag pushed; this record commit records the release.
+- **Open / next:** none for 1.0.29. Installed 1.0.29.0 local dist-161 build remains running.
+- **Notes:** unpublished WIP commits were squashed into release commit `8c2ab88b`; logs for the prior local verification remain above.
+
 ## 2026-12-20 — 1.0.29 ready toast: every start, not update-only
 - **Task / why:** the user asked that the small **Nyxih is ready** popup appear at every start when the game has focus, not only after updates.
 - **Finding:** normal launches already armed it: the source test and a packaged normal-start check (no update marker, Path of Exile 2 foreground) both showed the toast ~2.0 s after launch with the update subtitle hidden. Added re-arming when a running game exits, so restarting the game while Nyxih stays open shows the toast again for the new game session; focus flaps alone do not re-arm it.

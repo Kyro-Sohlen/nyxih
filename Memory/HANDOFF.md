@@ -1,16 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-20 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.28** — published 2026-12-20 12:55 UTC (13:55 CET)
-**Working tree / main:** local **1.0.29 test candidate** (unpushed); public origin/main is `ff5b3620` (the 1.0.28 release record), latest published tag is `v1.0.28`.
-**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.28`; installed app is the 1.0.29.0 local test candidate
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.28
-**Installed app:** 1.0.29.0 local test build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-161; runtime files match source; running for the user)
+**Current published release:** **Nyxih 1.0.29** — published 2026-12-20 16:34 UTC (17:34 CET)
+**Working tree / main:** clean main at the **1.0.29 release record commit**; release commit `8c2ab88b` (tag `v1.0.29`) is published.
+**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.29`; installed app is 1.0.29.0 from the verified local build
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.29
+**Installed app:** 1.0.29.0 local build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-161; product files match the published source; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
 
-## 1.0.29 — local test candidate (not published yet)
+## 1.0.29 — released 2026-12-20
 
 - **Requested:** the user reported that Filter by Item Stats still returned 0 for a
   rare Mail Breaker ("Miracle Edge") and asked that added stat rows be individually
@@ -35,13 +35,13 @@
   bytes (blockmap 152,192); runtime files match source; Regex 2 files byte-identical;
   user state restored; installed 1.0.29.0 running. Smoke used a temporary lens-on,
   blue-theme, no-role baseline because of the user's saved settings.
-- **Status:** **local test candidate only — not pushed or published.** Public stable
-  is 1.0.28. Ask the user to test; do not push/tag/publish 1.0.29 until they confirm.
+- **Status:** **Released as 1.0.29** on 2026-12-20; the first-batch changes are included
+  in the release record below.
 - **Backups:** `.smoke/local-preview/backup-before-1.0.29-source-smoke-20261220-144832`;
   `.smoke/local-preview/backup-before-1.0.29-statedit-test-20261220-144034`;
   `.smoke/backup-1.0.29-install-20261220-145717`; `.smoke/backup-1.0.29-install-20261220-145250`.
 
-### 1.0.29 follow-up batch (same local candidate)
+### 1.0.29 follow-up batch (included in the release)
 
 - **Requested:** after the first batch, the user asked for: better post-update/startup
   notice and a small calm ready popup when the game has focus; the ready toast centred
@@ -92,10 +92,16 @@
   Startup-splash/ready-toast screenshots: `.smoke/installed-startup-splash.png`,
   `.smoke/ready-toast-ready.png`, `.smoke/ready-toast-updated.png`. Packaged code files
   match source.
-- **Status:** **local 1.0.29 test candidate now includes both batches, the exceptional
-  base-mode correction and the every-start ready-toast re-arm — not pushed or
-  published.** Public stable is 1.0.28. Ask for explicit confirmation before
-  pushing/tagging/publishing.
+- **Status:** **Released as 1.0.29** on 2026-12-20. Both batches, the exceptional
+  base-mode correction and the every-start ready-toast re-arm are included.
+- **Release:** tag **`v1.0.29`**, release commit **`8c2ab88b`**, CI run
+  **`50650632883`** succeeded; published 2026-12-20 16:34 UTC (17:34 CET):
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.29. CI assets verified:
+  setup **145,578,400 bytes** (SHA-512
+  `42k19rytXdDl0cvF4UQKsE9NAU7I4kDFItPi5XpK5GooxQ5YA0T4bFo3u62RieBD94spVS0OnJN6vidcVORfnw==`
+  matching `latest.yml`); portable **129,919,095 bytes** (`MZ`); blockmap
+  **152,089 bytes**; `latest.yml` **342 bytes**. Custom release notes published;
+  setup, portable and README URLs returned HTTP 200.
 - **Restore:** user AppData and Documents restored from
   `.smoke/backup-before-ready-toast-install-20261220-171909`; Regex 2 files
   byte-identical; installed 1.0.29.0 relaunched and running; no pending-update marker;
