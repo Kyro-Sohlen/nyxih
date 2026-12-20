@@ -61,14 +61,33 @@ test('hotkey actions are shared by registration and smoke: guide toggle, instant
 test('hotkey capture accepts bare F1-F24 and Shift+letter bindings without migration', () => {
   const main = read('src/main/main.js');
   const capture = main.slice(main.indexOf('function handleCapturedKey'), main.indexOf('function setHotkeyCapture'));
-  assert.match(capture, /const functionKey = \/\^F\\d\+\$\/\.test\(accelerator\);/);
-  assert.match(capture, /if \(!modifierPressed && !functionKey\)/);
+  assert.match(capture, /const standaloneKey = .*F\\d\+.*Home.*End.*PageUp.*PageDown.*Insert.*Delete.*ArrowUp/);
+  assert.match(capture, /if \(!modifierPressed && !standaloneKey\)/);
   assert.match(capture, /F1–F24/);
   // Shift+D must survive both capture and registration; the old typing guard and
   // startup migration converted it to Control+Shift+D.
   assert.doesNotMatch(main, /unsafeShiftHotkey/);
   assert.doesNotMatch(main, /migrateUnsafeHotkeys/);
   assert.match(main, /globalShortcut\.register\(accelerator, run\)/);
+});
+
+test('hotkey reassignment warns, clears the old action, and shows Not set', () => {
+  const main = read('src/main/main.js');
+  const app = read('src/renderer/js/app.js');
+  const settingsView = read('src/renderer/js/views/settings.js');
+  const customView = read('src/renderer/js/views/custom-hotkeys.js');
+  assert.match(main, /dialog\.showMessageBox\(companionWindow, options\)/);
+  assert.match(main, /buttons: \['Reassign', 'Cancel'\]/);
+  assert.match(main, /will be left without a hotkey/);
+  assert.match(main, /hotkeys\[conflict\.action\] = ''/);
+  assert.match(main, /emitHotkeyCapture\(\{ ok: true, accelerator, target, reassigned \}\)/);
+  assert.match(main, /if \(conflicts\.length\) \{\s*endHotkeyCapture\(\);\s*void confirmHotkeyReassign/);
+  assert.match(app, /Array\.isArray\(result\.reassigned\)/);
+  assert.match(app, /result\.reassigned\.length === 1 \? 'is' : 'are'/);
+  assert.match(app, /now not set/);
+  assert.match(settingsView, /Not set/);
+  assert.match(customView, /Not set/);
+  assert.match(read('src/main/settings.js'), /value === '' \|\| \/\^\[A-Za-z0-9\+\]\{1,64\}\$\//);
 });
 
 test('the N lens is hideable and the Companion hotkey still opens Companion', () => {

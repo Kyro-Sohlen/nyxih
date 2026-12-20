@@ -42,11 +42,12 @@ function updateCard(state) {
 function hotkeyRow(action, accelerator, failures, capturing) {
   const failure = failures.find((item) => item.action === action);
   const isCapturing = capturing === action;
+  const keyHtml = accelerator ? kbdHtml(accelerator) : '<span class="faint small">Not set</span>';
   return `
     <div class="hotkey-row">
       <span>${esc(HOTKEY_LABELS[action] || action)}${failure ? ` <span class="chip chip-warn">${esc(failure.error)}</span>` : ''}</span>
       <span class="kbd-row">
-        ${isCapturing ? `<span class="chip chip-brass">press keys…</span>` : kbdHtml(accelerator)}
+        ${isCapturing ? `<span class="chip chip-brass">press keys…</span>` : keyHtml}
         <button class="btn btn-ghost" data-rebind="${esc(action)}" title="Set a new shortcut">Change</button>
       </span>
     </div>`;
@@ -263,7 +264,7 @@ export function render(ctx) {
         <div class="hotkey-list">
           ${Object.entries(settings.hotkeys).map(([action, accel]) => hotkeyRow(action, accel, failures, ctx.capturing)).join('')}
         </div>
-        <p class="muted small" style="margin:8px 0 0">Press Change, then the keys. If a combo shows "already in use", another app owns it — pick another.</p>
+        <p class="muted small" style="margin:8px 0 0">Press Change, then the keys. Home, End, PageUp, PageDown, Insert, Delete and arrow keys work without a modifier. If another Nyxih action already uses the combo, you will be asked to confirm; that action will be left "Not set". If another app owns it, it shows "already in use" — pick another.</p>
       </section>
 
       <section class="card">
@@ -292,12 +293,13 @@ export function bind(panel, ctx) {
         `Downloading ${version}… ${current.percent || 0}%`
       ],
       downloaded: ['Restart & update', `Update ${version} is ready — restart to install.`],
+      installing: ['Installing…', 'Installing the update — Nyxih will start shortly.'],
       current: ['Check again', `You are up to date (v${current.currentVersion}).`],
       error: ['Try again', current.message || 'Update check failed.']
     };
     const [label, status] = labels[current.status] || ['Check for updates', current.message || ''];
     updateButton.textContent = label;
-    updateButton.disabled = current.status === 'checking' || current.status === 'downloading' || current.status === 'dev';
+    updateButton.disabled = ['checking', 'downloading', 'installing', 'dev'].includes(current.status);
     updateStatus.textContent = status;
   };
 

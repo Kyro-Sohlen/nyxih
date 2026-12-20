@@ -555,10 +555,7 @@ test('Search controls sit above the Listings count, filters collapse after searc
   // Only the TOP stat controls hide after a successful search; side filters stay.
   assert.doesNotMatch(css, /\.search-main\.filters-collapsed\s*\{[\s\S]*?grid-template-columns:/);
   assert.doesNotMatch(css, /\.search-main\.filters-collapsed \.filters-pane\s*\{\s*display:\s*none/);
-  assert.match(css, /\.search-main\.filters-collapsed \.stats-pane > \.stats-head/);
-  assert.match(css, /\.search-main\.filters-collapsed \.stats-pane > \.selected-stats/);
-  assert.match(css, /\.search-main\.filters-collapsed \.stats-pane > \.stat-search/);
-  assert.match(css, /\.search-main\.filters-collapsed \.stats-pane > \.stat-group-add-row/);
+  assert.match(css, /\.search-main\.filters-collapsed \.stat-filter-block \{\s*display:\s*none;\s*\}/);
   assert.match(css, /\.search-main\.filters-collapsed \.results-head \{\s*margin-top:\s*0;\s*border-top:\s*0;\s*padding-top:\s*10px;\s*\}/);
   assert.match(source, /function setFiltersCollapsed/);
   assert.match(source, /setFiltersCollapsed\(!options\.keepFiltersOpen && \(Number\(result\.total\) \|\| 0\) > 0\)/);
@@ -653,6 +650,22 @@ test('saved-search notes use the floating Note window with no title field', () =
   assert.match(preload, /onTradeSearchNoteSaved/);
   assert.match(ipc, /nyxih:trade-search:note-open/);
   assert.match(main, /mode: 'search'/);
+});
+
+test('selected stat rows become their own stat search field', () => {
+  const html = fs.readFileSync(new URL('../src/renderer/search.html', import.meta.url), 'utf8');
+  const source = fs.readFileSync(new URL('../src/renderer/js/search.js', import.meta.url), 'utf8');
+  const css = fs.readFileSync(new URL('../src/renderer/styles/search.css', import.meta.url), 'utf8');
+
+  assert.match(html, /id="stat-row-suggestions"/);
+  assert.match(source, /class="stat-row-edit"[^>]*data-stat-edit="\$\{index\}"/);
+  assert.match(source, /function renderStatSuggestionList/);
+  assert.match(source, /renderStatSuggestionList\(rowSuggestionsEl/);
+  assert.match(source, /function beginStatEdit/);
+  assert.match(source, /dataset\.statEditInput/);
+  assert.match(source, /function replaceEditedStat/);
+  assert.match(css, /\.stat-row\.is-editing/);
+  assert.match(css, /\.stat-row-suggestions\s*\{/);
 });
 
 test('trade side panel gets more vertical air and granted-skill rows stay quiet', () => {

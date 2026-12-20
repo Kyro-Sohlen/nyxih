@@ -13,7 +13,12 @@ const snip = require('./snip');
 const { focusGame, warmFocus, stopFocus } = require('./focus');
 const { loadStats } = require('./trade/stats');
 const { loadItems } = require('./trade/items-data');
-const { initUpdater, autoUpdateOnStartup } = require('./updater');
+const {
+  initUpdater,
+  autoUpdateOnStartup,
+  showStartupSplashIfNeeded,
+  closeStartupSplash
+} = require('./updater');
 const { startGameWatch } = require('./game-watch');
 const { inferGameFromLogs } = require('./game/identity');
 const { discoverClientLogPaths } = require('./game/log-discovery');
@@ -88,6 +93,8 @@ const {
   createNoteWindow,
   createSearchWindow,
   createLivePopupWindow,
+  createReadyToastWindow,
+  positionReadyToast,
   createMarketWindow,
   createServicesWindow,
   createIncomingRequestWindow,
@@ -228,6 +235,12 @@ let livePopupRecent = [];
 let livePopupDrag = null;
 let livePopupShowPending = false;
 let livePopupExpanded = false;
+let readyToastWindow = null;
+let readyToastTimer = null;
+let readyToastPending = false;
+let readyToastShown = false;
+let appReadyForToast = false;
+let startupUpdateVersion = '';
 let marketWindow = null;
 let servicesWindow = null;
 let servicesLogBridge = null;
@@ -361,6 +374,102 @@ async function showNativeGameWindow(win) {
     new Promise((resolve) => setTimeout(resolve, 250))
   ]);
   if (!win.isDestroyed()) revealWindow(win, { focus: false });
+}
+
+function closeReadyToast() {
+  if (readyToastTimer) {
+    clearTimeout(readyToastTimer);
+    readyToastTimer = null;
+  }
+  const win = readyToastWindow;
+  readyToastWindow = null;
+  if (win && !win.isDestroyed()) {
+    try {
+      win.close();
+    } catch {
+      /* already closing */
+    }
+  }
+}
+
+function showReadyToast() {
+  if (SMOKE || readyToastWindow) return;
+  const win = createReadyToastWindow();
+  readyToastWindow = win;
+  const message = startupUpdateVersion ? `Updated to ${startupUpdateVersion}` : '';
+  const positionToGame = (async () => {
+    if (!nativeGameOwnerHwnd) return;
+    try {
+      const physical = await clickthrough.windowRect(nativeGameOwnerHwnd);
+      if (!physical || win.isDestroyed()) return;
+      const dip = screen.screenToDipRect(win, physical);
+      if (dip) positionReadyToast(win, screen.getDisplayMatching(dip));
+    } catch {
+      /* fall back to the cursor's display */
+    }
+  })();
+  win.on('closed', () => {
+    if (readyToastWindow === win) readyToastWindow = null;
+    if (readyToastTimer) {
+      clearTimeout(readyToastTimer);
+      readyToastTimer = null;
+    }
+  });
+  win.webContents.once('did-finish-load', () => {
+    if (win.isDestroyed() || readyToastWindow !== win) return;
+    void positionToGame
+      .then(() => {
+        if (win.isDestroyed() || readyToastWindow !== win) return null;
+        if (!appReadyForToast || !gameRunning || !gameFocused) {
+          closeReadyToast();
+          return null;
+        }
+        return win.webContents.executeJavaScript(
+          `(() => {
+            const sub = document.getElementById('ready-toast-sub');
+            if (!sub) return;
+            sub.textContent = ${JSON.stringify(message)};
+            sub.hidden = !${JSON.stringify(Boolean(message))};
+          })()`
+        );
+      })
+      .catch(() => {})
+      .finally(async () => {
+        if (win.isDestroyed() || readyToastWindow !== win) return;
+        if (!appReadyForToast || !gameRunning || !gameFocused) {
+          closeReadyToast();
+          return;
+        }
+        await showNativeGameWindow(win);
+        if (win.isDestroyed() || readyToastWindow !== win) return;
+        readyToastShown = true;
+        readyToastTimer = setTimeout(() => {
+          readyToastTimer = null;
+          if (readyToastWindow === win) closeReadyToast();
+        }, 3400);
+        readyToastTimer.unref?.();
+      });
+  });
+}
+
+function maybeShowReadyToast() {
+  if (
+    SMOKE ||
+    !appReadyForToast ||
+    readyToastShown ||
+    readyToastPending ||
+    readyToastWindow ||
+    !gameRunning ||
+    !gameFocused
+  ) {
+    return;
+  }
+  readyToastPending = true;
+  setTimeout(() => {
+    readyToastPending = false;
+    if (!appReadyForToast || !gameRunning || !gameFocused || readyToastShown || readyToastWindow) return;
+    showReadyToast();
+  }, 250).unref?.();
 }
 
 function startNativeOwnershipWatch() {
@@ -4796,6 +4905,21 @@ const HOTKEY_ACTIONS = {
     openStopwatchView();
   }
 };
+
+const HOTKEY_LABELS = {
+  toggleClickThrough: 'Toggle click-through',
+  toggleVisibility: 'Open / hide Companion',
+  refresh: 'Refresh log',
+  priceCheck: 'Price check item',
+  compareItems: 'Compare two items',
+  screenCheck: 'Screen check (select area)',
+  regexSearch: 'Regex palette',
+  tradeSearch: 'Trade search',
+  toggleGuide: 'Toggle Helper / area guide',
+  timerInstant: 'Start instant timer (default category)',
+  timerOpen: 'Open in-progress timers (paused too)'
+};
+
 function runHotkeyAction(action) {
   const run = HOTKEY_ACTIONS[action];
   if (typeof run !== 'function') return false;
@@ -4910,6 +5034,101 @@ function endHotkeyCapture(result = null) {
   if (result) emitHotkeyCapture(result);
 }
 
+function hotkeyActionLabel(action) {
+  return HOTKEY_LABELS[action] || action;
+}
+
+function hotkeyTargetLabel(settings, target) {
+  if (target.kind === 'builtin') return hotkeyActionLabel(target.action);
+  const entry = (settings.customHotkeys || []).find((item) => item.id === target.id);
+  return entry?.name || 'Custom hotkey';
+}
+
+function findHotkeyConflicts(settings, target, accelerator) {
+  const conflicts = [];
+  for (const [action, value] of Object.entries(settings.hotkeys || {})) {
+    if (!value || value !== accelerator) continue;
+    if (target.kind === 'builtin' && action === target.action) continue;
+    conflicts.push({ kind: 'builtin', action, label: hotkeyActionLabel(action) });
+  }
+  for (const entry of settings.customHotkeys || []) {
+    if (!entry?.accelerator || entry.accelerator !== accelerator) continue;
+    if (target.kind === 'custom' && entry.id === target.id) continue;
+    conflicts.push({ kind: 'custom', id: entry.id, label: entry.name || 'Custom hotkey' });
+  }
+  return conflicts;
+}
+
+function applyHotkeyAssignment(target, accelerator) {
+  const settings = settingsStore.get();
+  const conflicts = findHotkeyConflicts(settings, target, accelerator);
+  const hotkeys = { ...(settings.hotkeys || {}) };
+  const customHotkeys = (settings.customHotkeys || []).map((entry) => ({ ...entry }));
+  for (const conflict of conflicts) {
+    if (conflict.kind === 'builtin') {
+      hotkeys[conflict.action] = '';
+    } else {
+      const entry = customHotkeys.find((item) => item.id === conflict.id);
+      if (entry) entry.accelerator = '';
+    }
+  }
+  if (target.kind === 'builtin') {
+    hotkeys[target.action] = accelerator;
+  } else {
+    const entry = customHotkeys.find((item) => item.id === target.id);
+    if (!entry) throw new Error('Custom hotkey not found.');
+    entry.accelerator = accelerator;
+  }
+  settingsStore.update({ hotkeys, customHotkeys });
+  return conflicts.map((conflict) => conflict.label);
+}
+
+async function confirmHotkeyReassign(target, accelerator) {
+  const settings = settingsStore.get();
+  const conflicts = findHotkeyConflicts(settings, target, accelerator);
+  if (!conflicts.length) {
+    try {
+      const reassigned = applyHotkeyAssignment(target, accelerator);
+      emitHotkeyCapture({ ok: true, accelerator, target, reassigned });
+    } catch (error) {
+      emitHotkeyCapture({ ok: false, message: error.message, target });
+    }
+    return;
+  }
+  const names = conflicts.map((conflict) => conflict.label).join(', ');
+  const targetLabel = hotkeyTargetLabel(settings, target);
+  const options = {
+    type: 'warning',
+    buttons: ['Reassign', 'Cancel'],
+    defaultId: 1,
+    cancelId: 1,
+    noLink: true,
+    title: 'Hotkey already in use',
+    message: `${accelerator} is already used by ${names}.`,
+    detail: `Reassign it to ${targetLabel}? ${targetLabel} takes the shortcut; ${names} will be left without a hotkey.`
+  };
+  let response = 1;
+  try {
+    const result =
+      companionWindow && !companionWindow.isDestroyed()
+        ? await dialog.showMessageBox(companionWindow, options)
+        : await dialog.showMessageBox(options);
+    response = result.response;
+  } catch {
+    response = 1;
+  }
+  if (response !== 0) {
+    emitHotkeyCapture({ ok: false, canceled: true, target });
+    return;
+  }
+  try {
+    const reassigned = applyHotkeyAssignment(target, accelerator);
+    emitHotkeyCapture({ ok: true, accelerator, target, reassigned });
+  } catch (error) {
+    emitHotkeyCapture({ ok: false, message: error.message, target });
+  }
+}
+
 function handleCapturedKey(event) {
   if (!hotkeyCaptureActive || !hotkeyCaptureTarget) return;
   const { UiohookKey } = require('uiohook-napi');
@@ -4920,57 +5139,36 @@ function handleCapturedKey(event) {
   const accelerator = acceleratorFromUiohook(event);
   if (!accelerator) return;
   const modifierPressed = event.ctrlKey || event.altKey || event.shiftKey || event.metaKey;
-  // F1–F24 are valid global shortcuts on their own; everything else still
-  // needs a modifier so typing letters in the game cannot trigger actions.
-  const functionKey = /^F\d+$/.test(accelerator);
-  if (!modifierPressed && !functionKey) {
-    emitHotkeyCapture({ ok: false, message: 'Use a modifier key, or F1–F24 on its own.', target: hotkeyCaptureTarget });
+  // F1-F24 and the navigation cluster are safe as global shortcuts on their
+  // own. Letters, numbers and space still need a modifier so typing into the
+  // game cannot trigger actions.
+  const standaloneKey = /^(?:F\d+|Home|End|PageUp|PageDown|Insert|Delete|ArrowUp|ArrowDown|ArrowLeft|ArrowRight)$/.test(accelerator);
+  if (!modifierPressed && !standaloneKey) {
+    emitHotkeyCapture({
+      ok: false,
+      message: 'Use a modifier key, or F1–F24, Home, End, PageUp, PageDown, Insert, Delete, or arrow keys on their own.',
+      target: hotkeyCaptureTarget
+    });
     return;
   }
 
   const settings = settingsStore.get();
   const target = hotkeyCaptureTarget;
-  const builtIns = settings.hotkeys || {};
-  const custom = Array.isArray(settings.customHotkeys) ? settings.customHotkeys : [];
-  let conflict = null;
-  if (target.kind === 'builtin') {
-    conflict = Object.entries(builtIns).find(([action, value]) => action !== target.action && value === accelerator);
-    if (!conflict) {
-      const hit = custom.find((entry) => entry.accelerator === accelerator);
-      if (hit) conflict = [hit.name, accelerator];
-    }
-  } else {
-    conflict = Object.entries(builtIns).find(([, value]) => value === accelerator);
-    if (!conflict) {
-      const hit = custom.find((entry) => entry.id !== target.id && entry.accelerator === accelerator);
-      if (hit) conflict = [hit.name, accelerator];
-    }
-  }
-  if (conflict) {
-    endHotkeyCapture({
-      ok: false,
-      message: `${accelerator} is already used by ${conflict[0]}.`,
-      target
-    });
+  const conflicts = findHotkeyConflicts(settings, target, accelerator);
+  if (conflicts.length) {
+    endHotkeyCapture();
+    void confirmHotkeyReassign(target, accelerator);
     return;
   }
 
   try {
-    if (target.kind === 'builtin') {
-      settingsStore.update({ hotkeys: { [target.action]: accelerator } });
-    } else {
-      const next = custom.map((entry) =>
-        entry.id === target.id ? { ...entry, accelerator } : entry
-      );
-      settingsStore.update({ customHotkeys: next });
-    }
+    const reassigned = applyHotkeyAssignment(target, accelerator);
+    // Keep capture active through the settings update so registerHotkeys() does
+    // not fire on the old combination; endHotkeyCapture re-registers the new one.
+    endHotkeyCapture({ ok: true, accelerator, target, reassigned });
   } catch (error) {
     endHotkeyCapture({ ok: false, message: error.message, target });
-    return;
   }
-  // Keep capture active through the settings update so registerHotkeys() does
-  // not fire on the old combination; endHotkeyCapture re-registers the new one.
-  endHotkeyCapture({ ok: true, accelerator, target });
 }
 
 function setHotkeyCapture(active, target = null) {
@@ -5242,6 +5440,8 @@ function startCursorPoll() {
 
 async function start() {
   app.setAppUserModelId('net.nyxih.overlay');
+  const startupUpdate = showStartupSplashIfNeeded();
+  if (startupUpdate?.version) startupUpdateVersion = startupUpdate.version;
   mini.on('change', () => {
     applyMiniSurfaces();
     broadcast();
@@ -6015,9 +6215,15 @@ async function start() {
 
   if (!SMOKE) {
     stopGameWatch = startGameWatch((status) => {
+      const wasRunning = gameRunning;
       gameRunning = status.running;
       gameFocused = status.focused;
       captureFrontActive = Boolean(status.capture);
+      // The ready toast is once per launch, but a fresh game run is a fresh
+      // "Nyxih is ready" moment too (for example when the game restarts while
+      // Nyxih stays in the tray). Focus flaps alone never re-arm it.
+      if (wasRunning && !gameRunning) readyToastShown = false;
+      if ((!gameFocused || !gameRunning) && readyToastWindow) closeReadyToast();
       runServicesTask(
         servicesBridge?.handleGameStateChange?.({
           running: gameRunning,
@@ -6134,6 +6340,7 @@ async function start() {
         // Stash/loading focus blips should not make the S flicker.
         syncLensVisibility({ delayHide: 420 });
       }
+      maybeShowReadyToast();
     });
     createTray({
       onOpen: showCompanion,
@@ -6148,6 +6355,9 @@ async function start() {
   startCursorPoll();
   startNativeOwnershipWatch();
   registerHotkeys();
+  closeStartupSplash();
+  appReadyForToast = true;
+  maybeShowReadyToast();
 
   if (SMOKE) {
     companionWindow.webContents.once('did-finish-load', () => runSmoke());
@@ -6242,6 +6452,8 @@ async function runSmoke() {
   let timerHotkeyOk = false;
   let timerOpenHotkeyOk = false;
   let hotkeyRegistrationOk = false;
+  let hotkeyNavKeyOk = false;
+  let hotkeyReassignOk = false;
   let hotkeyExternalConflicts = [];
   let helperPageOk = false;
   let stopwatchPageOk = false;
@@ -7374,6 +7586,48 @@ let priceTrapOk = false;
     settingsStore.update({ hotkeys: { refresh: originalHotkey } });
     registerHotkeys();
     await wait(150);
+    // Navigation keys are valid global shortcuts without a modifier, and an
+    // internal conflict must prompt before clearing the old action.
+    const originalToggleGuide = settingsStore.get().hotkeys.toggleGuide || '';
+    const originalShowMessageBox = dialog.showMessageBox;
+    try {
+      await click(companionWindow, '[data-rebind="refresh"]');
+      await wait(250);
+      handleCapturedKey({
+        keycode: UiohookKey.Home,
+        ctrlKey: false,
+        shiftKey: false,
+        altKey: false,
+        metaKey: false
+      });
+      await wait(500);
+      hotkeyNavKeyOk = settingsStore.get().hotkeys.refresh === 'Home';
+      settingsStore.update({ hotkeys: { refresh: originalHotkey } });
+      registerHotkeys();
+      await wait(150);
+
+      dialog.showMessageBox = async () => ({ response: 0 });
+      await click(companionWindow, '[data-rebind="refresh"]');
+      await wait(250);
+      handleCapturedKey({
+        keycode: UiohookKey.G,
+        ctrlKey: true,
+        shiftKey: true,
+        altKey: false,
+        metaKey: false
+      });
+      await wait(700);
+      hotkeyReassignOk =
+        settingsStore.get().hotkeys.refresh === originalToggleGuide &&
+        settingsStore.get().hotkeys.toggleGuide === '';
+    } finally {
+      dialog.showMessageBox = originalShowMessageBox;
+      settingsStore.update({
+        hotkeys: { refresh: originalHotkey, toggleGuide: originalToggleGuide }
+      });
+      registerHotkeys();
+      await wait(150);
+    }
 
     await click(companionWindow, '[data-game="poe2"]');
     await wait(700);
@@ -11207,6 +11461,8 @@ let priceTrapOk = false;
       moveIconWorks,
       hotkeyStored,
       hotkeyRegistered,
+      hotkeyNavKeyOk,
+      hotkeyReassignOk,
       clickThroughRecovered,
       inputAvailable: inputAvailable(),
       clickThrough,
@@ -11320,6 +11576,8 @@ let priceTrapOk = false;
     if (!brandLogosOk) throw new Error('a secondary window still shows a missing/wrong brand logo');
     if (!dividerOk) throw new Error('brand divider is not full-width in one of the window headers');
     if (!hotkeyStored || !hotkeyRegistered) throw new Error('hotkey rebind did not apply');
+    if (!hotkeyNavKeyOk) throw new Error('bare navigation hotkey did not save');
+    if (!hotkeyReassignOk) throw new Error('conflicting hotkey did not reassign and clear the old action');
     if (!lensRestored) throw new Error('lens did not come back after the panel closed');
     if (!clickThroughRecovered) throw new Error('opening the panel left click-through on');
 
@@ -11381,6 +11639,7 @@ if (!app.requestSingleInstanceLock()) {
       /* best effort */
     }
     console.error('[nyxih] fatal startup error:', error);
+    closeStartupSplash();
     app.exit(1);
   });
 }

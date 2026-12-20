@@ -36,7 +36,7 @@ Download the latest `Nyxih-x.y.z-setup.exe` from
 | **Nyxih Helper** | while the current area has guide information | fits content | Compact per-area checklist pinned over the game. Move it from its header/grip. It appears only when the area has guide information (campaign zones, hideouts, towns) and stays hidden in maps or areas with no info. Click-through is controlled from Nyxih Helper. |
 | **Price check** | on `Alt+Q` | 520 wide, fits content | First open is centered on the active display’s work area; once you move it, the remembered position wins. Shows filters and listings. Closes when you click away or press `Esc`. |
 | **Services** | from the Companion rail or tray | 1180×820 | Live online listing board for in-game services (boss/trial/map/leveling carries, crafting services, bulk exchange): browse without linking, then link a lightweight identity to post listings, set presence, send requests and receive the standalone New request popup. Character and level are auto-read from Client.txt (required); display name is optional and defaults to the character. The hosted backend is at `https://services.nyxih.com` (source/ops private in `Kyro-Sohlen/nyxih-services`); AFK/return and accepted-buyer area join/leave are read passively from your Client.txt and update presence/open spots. No payments, escrow, chat or account access; one user click = at most one game action. |
-| **Trade Search** | from the tray or **Open in Trade** on a price check | 1400×900 default, resizable | Full Path of Exile 1 & 2 market search with GGG-style listing cards (item art left, tooltip middle, trade panel right; hover tiers/ranges/names; rarity tinting; airier price/seller panel; quiet granted-skill rows), saved searches, Instant Buyout, travel/whisper and server sorting. **Stat groups** support AND / NOT / IF / COUNT / WEIGHTED SUM (plus PoE1 Crucible and Mercenary domains); a Price Check **Open in Trade** imports its filters, selected stats, groups and weights into the visible editor. All windows follow the selected theme. The maximize button toggles between the last windowed size and a large view, and remembers the windowed size. |
+  | **Trade Search** | from the tray or **Open in Trade** on a price check | 1400×900 default, resizable | Full Path of Exile 1 & 2 market search with GGG-style listing cards (item art left, tooltip middle, trade panel right; hover tiers/ranges/names; rarity tinting; airier price/seller panel; quiet granted-skill rows), saved searches **with folders** (create folders and categories inside or outside them, move categories between folders, and browse a folder with a Back button), Instant Buyout, travel/whisper and server sorting. A single **Layout** button switches Stat Filters between the right side and below the side filters; suggestions open upward when the stat block is at the bottom. **Stat groups** support AND / NOT / IF / COUNT / WEIGHTED SUM (plus PoE1 Crucible and Mercenary domains), and added stat rows can be clicked and replaced inline. A Price Check **Open in Trade** imports its filters, selected stats, groups and weights into the visible editor. All windows follow the selected theme. The maximize button toggles between the last windowed size and a large view, and remembers the windowed size. |
 | **Screen check** | on `Alt+S` | same popup | Opens the Windows snipping overlay; drag a box around a tooltip the game will not copy (glass cases, previews) and only that image is OCR'd. |
 | **Regex palette** | on `Alt+G` | 440×440 default (min 140×220) | Two-pane palette: category rail on the left (All, your categories, Uncategorized) and saved regex names on the right; both scroll independently, the selected category is remembered, and both refresh when regexes/categories change. At 280px or narrower the category rail stacks above the regex list so it stays usable when narrow. Click a name to copy it and paste it into the game's focused search field. |
 
@@ -46,7 +46,12 @@ Every window position is stored per user in `%APPDATA%\Nyxih\settings.json`.
 
 Installed builds check the GitHub releases feed on startup in the background, so the lens
 and hotkeys appear immediately. When a newer release exists, Nyxih downloads it, shows a
-short **Updating Nyxih** window, then installs and relaunches itself; if there is no
+short **Updating Nyxih** window, then shows the Windows installer progress while it
+replaces the old build and relaunches. The updated app briefly shows **Starting Nyxih**
+while it finishes startup. On every launch, once the game has focus, a small centered
+**Nyxih is ready** toast appears at the bottom of the game monitor; after an update it
+also shows the new version. The toast is armed again when the game exits and starts
+again while Nyxih is running, but it does not repeat on every alt-tab. If there is no
 update, or the check/install fails, the current build starts normally. **Settings →
 Updates** also lets you check and install manually at any time.
 
@@ -67,6 +72,35 @@ Updates** also lets you check and install manually at any time.
   corruption implicits resolve as implicits, PoE2 corruption enhancements as enchants.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
+
+## Status: 1.0.29
+
+- **Filter by Item Stats:** uses each listing's exact modifier stat, so duplicate-label
+  stats (for example weapon Critical Hit Chance) match the clicked item; local
+  weapon/armour stats are still selected where appropriate.
+- **Editable stat rows:** click any selected stat to turn that row into its own search
+  field. Type to filter the stat list and choose a replacement; range values stay with
+  the row. Click away or press Escape to cancel.
+- **Saved-search folders:** the saved pane now opens on folders and root categories.
+  Create folders and categories at the top level or inside a folder, move categories
+  between folders from the category actions menu, and open a folder to see only its
+  categories with a Back button. The folder/category column uses its full width.
+- **Trade Search layout:** a single **Layout** button after the league selector switches
+  Stat Filters between the right side and below the side filters. The choice is saved.
+- **Hotkeys:** keys already used by another Nyxih action ask for confirmation before
+  reassigning; the previous action becomes **Not set**. Home, End, PageUp, PageDown,
+  Insert, Delete and arrow keys can be set on their own.
+- **Update and startup notices:** the update installer now shows progress, the relaunched
+  app shows **Starting Nyxih / Nyxih will start shortly**, and a centered Fontin SmallCaps
+  **Nyxih is ready** toast appears at the bottom of the game monitor when the game has
+  focus.
+- **PoE2 Exceptional bases:** the trade index lists **Exceptional Knight Armour** under
+  base type **Knight Armour**. Exceptional is a Normal-item state with quality over 20%
+  or one extra augment socket. Base mode now adds Normal rarity and the item's
+  quality/socket filter automatically and labels the exact base as **Exceptional
+  Knight Armour**, so it prices the exceptional market instead of every Knight Armour.
+  Currency names such as **Exceptional Verisium** remain unchanged.
+- Everything in 1.0.28 remains.
 
 ## Status: 1.0.28
 

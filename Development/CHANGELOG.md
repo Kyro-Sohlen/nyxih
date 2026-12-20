@@ -1,5 +1,197 @@
 # Changelog
 
+## 1.0.29 - 2026-12-20 — Trade Search folders/layout, editable stats, hotkey safety, update notices and Exceptional bases
+
+### Requested
+
+- After 1.0.28 the user reported that Filter by Item Stats still returned no listings
+  for a rare Mail Breaker dagger that was visible in the search. They also asked for
+  every added stat row to be individually editable: clicking a stat should turn it
+  into a search field, with the cursor ready to type and select a replacement.
+- After trying that candidate the user confirmed the stat behaviour looked good and
+  asked for the next batch:
+  - Show **Nyxih will start shortly** during the post-update gap; once the app is ready
+    and the game has focus, show a small, calm, bottom-centre **Nyxih is ready** popup for
+    a few seconds. The first version of that popup was not centred and its font looked
+    wrong; centre the text and use **Fontin SmallCaps**.
+  - Add **folders** to the Trade Search saved-search pane. Folders contain categories;
+    the root view can create both folders and categories. Opening a folder should show
+    only its categories with a proper Back button, categories should be movable between
+    folders, and the saved pane should use its full width.
+  - Assigning a hotkey already used by another Nyxih action should warn and, after
+    confirmation, reassign it and leave the previous action with no hotkey, displayed as
+    **Not set**. Standalone Home, End, PageUp, PageDown, Insert, Delete and arrow keys
+    should be allowed.
+  - Add a Trade Search **Layout** setting with two states: the current layout, and Stat
+    Filters moved beneath the other filters in the middle column. One Layout button after
+    the league selector, and the choice should persist.
+  - PoE2 has Exceptional bases (screenshot: **Exceptional Knight Armour**); Price Check
+    failed with “GGG has no trade category for this item type.” Add proper handling for
+    all of these bases.
+- After testing the installed local 1.0.29, the user reported that **Exceptional Knight
+  Armour** still searched ordinary Knight Armours, that base mode showed **Exact base
+  only: Knight Armour**, and that they understood exceptional bases to be a base of
+  their own with two extra sockets. They asked for the actual exceptional market to be
+  found.
+- The user then clarified that the small **Nyxih is ready** popup should appear on
+  every launch when the game has focus, not only after an update.
+
+### Investigation
+
+- The Mail Breaker ("Miracle Edge") was still online. Its explicit mods carried GGG's
+  own exact per-mod stat hashes, including `explicit.stat_2375316951` for "10% increased
+  Critical Hit Chance". The trade stat table has a second explicit stat with the same
+  displayed text (`explicit.stat_587431675`), and the renderer's text lookup selected
+  the wrong duplicate, so the generated query could never match the clicked item.
+- A direct trade query using the five exact item stats returned 11 listings including
+  the clicked Miracle Edge listing. `mapSearchMods` was discarding the per-mod `hash`
+  even though it was already present on fetched trade items.
+- The first exceptional report's item was a Normal Knight Armour at 22% quality with
+  two sockets. GGG's trade item list has no separate "Exceptional Knight Armour" type,
+  but fetched listings use baseType `Knight Armour` and display typeLine `Exceptional
+  Knight Armour`. In PoE2, Exceptional is a generated state on Normal items: quality
+  above the base maximum (20% for Knight Armour, up to 30%) or one additional augment
+  socket; the base's own socket limit is 2. The user's two sockets are therefore the
+  normal Knight Armour sockets, and its 22% quality is the exceptional bonus. The real
+  currency base `Exceptional Verisium` must keep its name.
+- The first fix only made the trade type resolve to Knight Armour. It missed the
+  exceptional state: Price Check's base mode deliberately strips rolled modifiers and
+  property filters, keeping only the exact base plus item level, so it queried every
+  normal/magic/rare Knight Armour at that ilvl (10,000+ matches). It also did not add
+  Normal rarity, so magic/rare items with over-20 quality from other mechanics could
+  mix in. Direct trade queries confirmed the intended denominator: type Knight Armour
+  + Normal + quality 21+ + ilvl 75+ returned 24 listings; without rarity it returned
+  78; Normal + 3+ sockets returned 26.
+- `electron-updater` was called with `isSilent = true`, so Windows hid the NSIS installer
+  progress window for the gap between the old process exiting and the new one starting.
+  The old update splash also disappeared before installation began, and there was no
+  startup message or ready signal for the new process.
+
+### Changed
+
+- `mapSearchMods` now preserves the exact trade stat id from each fetched mod's `hash`
+  (`stat.<id>` becomes `<id>`), and `statFiltersForMods` uses that id before any
+  display-text or local-stat fallback. This fixes duplicate-label stats and keeps
+  local weapon/armour stats and bracketed class-tag fallbacks for older/string data.
+- Added inline stat editing: each selected stat label is a button that turns that row
+  into a stat search field. The same grouped stat suggestion list appears below it;
+  choosing a replacement updates the row while preserving min/max (and weight where
+  applicable). Escape/click-away cancels safely, and the top stat search field still
+  adds normal stats.
+- Added `#stat-row-suggestions` as a fixed popup outside the scrolling stat pane so it
+  is not clipped, plus focused tests for raw mod hashes, duplicate stats and the UI
+  contract.
+- Added saved-search folders in `search.js` / `search.html` / `search.css`, persisted
+  in `nyxih.trade.folders` and `nyxih.trade.categoryFolders`. Folders can be created,
+  renamed and deleted; deleting one returns its categories to the top level. Categories
+  can be created at the top level or inside a folder and moved between folders from the
+  category actions menu. A folder view shows only that folder's categories with a Back
+  button and a two-row folder header. The saved pane lost its old horizontal padding and
+  the folder/category column now runs edge to edge.
+- Added `settings.trade.layout` (`split` default or `stacked`) and a single Layout
+  button after the league select. The stat filter block is relocated beneath the side
+  filters in stacked mode and moved back in split mode. Stat suggestions open upward
+  when the block sits at the bottom of the filter pane.
+- Hotkey capture now accepts standalone Home, End, PageUp, PageDown, Insert, Delete and
+  arrow keys. Built-in hotkeys may be stored as an empty string so a cleared action is
+  genuinely unbound. Assigning a shortcut already used by another built-in or custom
+  action shows a native confirmation dialog; confirming clears the old action(s) and
+  saves the new binding, and the settings/custom-hotkey views show **Not set** for
+  cleared shortcuts. Cancelling leaves the existing bindings alone.
+- Update/install feedback: a `pending-update-restart.json` marker is written before both
+  automatic and manual `quitAndInstall` calls. The relaunched packaged app consumes the
+  marker, shows **Starting Nyxih / Nyxih will start shortly** for the startup phase and
+  closes that splash when normal startup completes. `quitAndInstall(false, true)` now
+  shows the Windows NSIS installer progress instead of installing silently. After the
+  app is ready and the game has focus, the once-per-launch ready toast appears at the
+  bottom of the game monitor.
+- Reworked the ready toast for the user's style feedback: removed the logo, centred the
+  text, linked the theme tokens and switched to `var(--font-currency)` (Fontin
+  SmallCaps). The update version still appears in the subtitle after an update.
+- Ready-toast timing is not update-only: normal launches already called
+  `maybeShowReadyToast` once the app was ready and whenever the game had focus. Added
+  re-arming when a running game exits, so restarting the game while Nyxih stays in the
+  tray shows the toast again for the new game session; focus flaps alone do not
+  re-arm it. The toast also closes if the game process stops, not only when focus
+  leaves.
+- PoE2 exceptional-base handling: `cleanBaseForLookup` now strips the generated
+  `Exceptional` prefix alongside `Superior`; PoE2 items whose display base differs from
+  the lookup base receive a real `tradeBase`, matrix recognition receives the cleaned
+  base, and base icons prefer `tradeBase`. `Exceptional Verisium` keeps its real name
+  because currency is routed before base cleanup.
+- Completed the exceptional-base pricing fix: `priceCheck` now records whether an
+  exceptional Normal equipment item has above-maximum quality or an extra augment
+  socket, using the matrix base's `max_quality` and `socket_limit`. Price Check's base
+  mode automatically enables the matching quality or socket filter using the item's
+  value and the exact-base row displays **Exceptional Knight Armour** with a tooltip
+  naming the underlying trade type. Exact-base queries for exceptional Normal items
+  add `rarity: normal` so magic/rare quality-boosted items stay out. Base mode also
+  saves and restores the socket-filter state across stats/base switches. New unit
+  tests cover the quality and socket variants, the exact-base label and the rendered
+  mode state.
+- The smoke harness now covers standalone navigation-key capture and an internal-conflict
+  reassignment using a stubbed native dialog, and the release/UI tests cover the folder
+  header, upward stat suggestions, ready-toast typography and the base-prefix handling.
+
+### Verification
+
+- **617/617 tests** pass; overlay input audit **129 checks**; validate:data 2 valid /
+  31 warnings. The regression fixture uses the real Miracle Edge fetch shape and asserts
+  the exact five stat ids, including `explicit.stat_2375316951`. New tests cover the
+  exceptional-base parser/query path, quality/socket base-mode filters, Normal rarity
+  and the exact-base label plus currency exception, folder and layout markup and
+  persistence, upward stat suggestions, ready-toast typography and wiring, and the
+  native game-window rect helper.
+- Runtime source UI check (stat batch): clicking a stat label opened the inline input,
+  typing "maximum life" showed 40 grouped suggestions, clicking
+  `+# total maximum Life` replaced the row while preserving min/max 3/9, Escape restored
+  the original stat and focus, the top stat field still added a normal stat, and
+  Filter by Item Stats generated the five exact item hashes (correct duplicate Critical
+  Hit Chance, no wrong one).
+- Runtime source UI check (follow-up batch): created a folder and a folder category,
+  opened the folder with its Back button, moved a category between folders, renamed and
+  deleted a folder with its categories returning to the top level, and verified the
+  saved pane's computed left/right padding is 0 px. Toggled Layout from split to stacked
+  and back, confirmed the stat block moved under the side filters and the choice
+  persisted, and confirmed the stat picker opened upward inside the viewport.
+- Runtime source Price Check check (after the follow-up): base mode showed **Exact
+  base only: Exceptional Knight Armour**, Quality 22 enabled, the sockets(2) filter
+  off, **24 buyable now**, and the first listing was **Exceptional Knight Armour**
+  (+23% quality, armour 240, evasion 216, ilvl 79). The screenshot is
+  `.smoke/exceptional-base-mode-result.png`; the title's tooltip names the trade type
+  Knight Armour and the Normal-rarity/quality-or-socket rule. Direct query comparisons:
+  Normal Knight Armour + quality 21+ + ilvl 75+ = 24, no rarity = 78, Normal + sockets
+  3+ = 26. `Exceptional Verisium` still routes as currency.
+- Visual checks: the restored ready toast is centred, logo-free and set in Fontin
+  SmallCaps (captured at `.smoke/ready-toast-ready.png` and
+  `.smoke/ready-toast-updated.png`); the startup splash reads **Starting Nyxih**,
+  **Version 1.0.29**, **Nyxih will start shortly…** and the installed-update hint
+  (captured at `.smoke/installed-startup-splash.png` from the packaged app).
+- Normal-start ready-toast check (no update marker in a packaged 1.0.29 profile):
+  with Path of Exile 2 already foreground, the toast window appeared ~2.0 s after
+  launch with the title **Nyxih is ready** and the update subtitle hidden; the game
+  stayed foreground. Screenshot `.smoke/ready-toast-normal-start.png`. The game-exit
+  re-arm is covered by the source test; the real game was not closed for this check.
+- Source smoke after the exceptional base-mode fix (temporary lens-on, blue-theme,
+  no-role baseline): **`SMOKE_OK`**,
+  0 renderer errors, 84 screenshots, Price **205/48 ms**, `hotkeyNavKeyOk` and
+  `hotkeyReassignOk` both true, `searchProfileSwitchOk` true, stderr 300 bytes (four
+  harmless registry probes).
+- Local build `dist-161/Nyxih-1.0.29-setup.exe` **145,565,709 bytes** (blockmap
+  **152,145 bytes**). Installed **1.0.29.0** smoke: final retry **`SMOKE_OK`**, 0
+  renderer errors, 84 screenshots, Price **221/49 ms**, hotkey checks true, stderr 402
+  bytes (one known benign startup `get-state` race plus four registry probes). The first
+  installed run hit the timing-sensitive Delirium Tablet check; the clean retry passed.
+  Changed packaged code files match source. Final restore:
+  user AppData and Documents restored from backup, Regex 2 files byte-identical, installed
+  **1.0.29.0** running, no pending-restart marker, renderer cache marker set to 1.0.29.
+
+### Status
+
+- **Final 1.0.29.** The user asked to publish after confirming the stat/filter,
+  update/ready-toast, hotkey, folder/layout and Exceptional-base work. Release record is
+  added after publication.
+
 ## 1.0.28 - 2026-12-20 — Saved Searches, floating notes, implicit default stat group and item-stat fixes
 
 ### Requested

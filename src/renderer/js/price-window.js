@@ -49,6 +49,7 @@ const ctx = {
   dirty: false,
   mode: 'stats',
   savedStats: null,
+  savedSocketEnabled: false,
   compact: true,
   lastItemText: '',
   manualOpen: false,
@@ -942,6 +943,7 @@ function manualPrice() {
   ctx.manual.error = '';
   ctx.mode = 'stats';
   ctx.savedStats = null;
+  ctx.savedSocketEnabled = false;
   ctx.enabledIds = undefined;
   ctx.socketEnabled = false;
   ctx.nonCorruptedOnly = false;
@@ -1002,6 +1004,7 @@ async function manualUse() {
     ctx.manual.error = '';
     ctx.mode = 'stats';
     ctx.savedStats = null;
+    ctx.savedSocketEnabled = false;
     ctx.enabledIds = result.filters.filter((filter) => filter.enabled).map((filter) => filter.key || filter.id);
     ctx.mins = {};
     ctx.maxs = {};
@@ -1353,6 +1356,8 @@ function toggleExactBase() {
     // Leaving exact-base inside base mode returns to normal stat pricing.
     ctx.mode = 'stats';
     ctx.enabledIds = Array.isArray(ctx.savedStats) ? ctx.savedStats : undefined;
+    ctx.socketEnabled = Boolean(ctx.savedSocketEnabled);
+    ctx.savedSocketEnabled = false;
     ctx.mins = {};
     ctx.maxs = {};
     ctx.parts = {};
@@ -1417,7 +1422,10 @@ function setMaxLive(id, value) {
  */
 function switchToBase() {
   const filters = ctx.trade && Array.isArray(ctx.trade.filters) ? ctx.trade.filters : [];
-  if (ctx.mode !== 'base') ctx.savedStats = Array.isArray(ctx.enabledIds) ? [...ctx.enabledIds] : null;
+  if (ctx.mode !== 'base') {
+    ctx.savedStats = Array.isArray(ctx.enabledIds) ? [...ctx.enabledIds] : null;
+    ctx.savedSocketEnabled = Boolean(ctx.socketEnabled);
+  }
   ctx.mode = 'base';
   const isFractured = (filter) =>
     filter.fractured === true || /fractured/i.test(`${filter.label || ''} ${filter.display || ''}`);
@@ -1432,13 +1440,26 @@ function switchToBase() {
   ctx.mins = Number.isFinite(ilvl) ? { 'misc.ilvl': ilvl } : {};
   ctx.maxs = {};
   ctx.parts = {};
+  ctx.socketEnabled = false;
   ctx.exactBase = true;
+  const item = ctx.trade && ctx.trade.item;
+  if (item && item.exceptional === true && item.rarity === 'normal') {
+    if (Number.isFinite(item.exceptionalQualityMin)) {
+      ctx.mins = { ...ctx.mins, 'misc.quality': item.exceptionalQualityMin };
+    }
+    if (Number.isFinite(item.exceptionalSocketMin)) {
+      ctx.socketEnabled = true;
+      ctx.mins = { ...ctx.mins, 'socket.count': item.exceptionalSocketMin };
+    }
+  }
   markDirty();
 }
 
 function switchToStats() {
   ctx.mode = 'stats';
   ctx.enabledIds = Array.isArray(ctx.savedStats) ? ctx.savedStats : undefined;
+  ctx.socketEnabled = Boolean(ctx.savedSocketEnabled);
+  ctx.savedSocketEnabled = false;
   ctx.exactBase = undefined;
   ctx.mins = {};
   ctx.maxs = {};
@@ -1595,6 +1616,7 @@ window.nyxih.onPriceBegin((payload) => {
   ctx.exactBase = undefined;
   ctx.mode = 'stats';
   ctx.savedStats = undefined;
+  ctx.savedSocketEnabled = false;
   ctx.parts = {};
   ctx.manualOpen = false;
   ctx.manual = null;

@@ -73,6 +73,7 @@ const MINI_DEFAULT = { guideHeight: 310, chatReserve: 200, gap: 12, x: 12 };
 const PRICE = { width: 520, height: 840, minHeight: 560 };
 const REGEX_PALETTE = { width: 440, height: 440, minWidth: 140, minHeight: 220 };
 const COMPARE = { width: 940, height: 760, minWidth: 760, minHeight: 560 };
+const READY_TOAST = { width: 286, height: 58, bottomGap: 88 };
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
@@ -771,6 +772,56 @@ function createLivePopupWindow({ preloadPath, settings = {}, onBoundsChange = nu
   return win;
 }
 
+function positionReadyToast(win, display = screen.getDisplayNearestPoint(screen.getCursorScreenPoint())) {
+  if (!win || win.isDestroyed()) return;
+  const area = display.workArea;
+  const x = Math.round(area.x + (area.width - READY_TOAST.width) / 2);
+  const y = Math.round(area.y + area.height - READY_TOAST.height - READY_TOAST.bottomGap);
+  win.setBounds({ x, y, width: READY_TOAST.width, height: READY_TOAST.height });
+}
+
+function createReadyToastWindow() {
+  const display = screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
+  const area = display.workArea;
+  const x = Math.round(area.x + (area.width - READY_TOAST.width) / 2);
+  const y = Math.round(area.y + area.height - READY_TOAST.height - READY_TOAST.bottomGap);
+  const win = nativeWindow({
+    x,
+    y,
+    width: READY_TOAST.width,
+    height: READY_TOAST.height,
+    frame: false,
+    transparent: true,
+    backgroundColor: '#00000000',
+    roundedCorners: false,
+    hasShadow: false,
+    resizable: false,
+    movable: false,
+    minimizable: false,
+    maximizable: false,
+    fullscreenable: false,
+    skipTaskbar: true,
+    alwaysOnTop: false,
+    focusable: false,
+    show: false,
+    title: 'Nyxih — Ready',
+    webPreferences: {
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+      spellcheck: false,
+      backgroundThrottling: false
+    }
+  });
+  disableWindowAnimations(win.getNativeWindowHandle());
+  win.setAlwaysOnTop(false);
+  win.setIgnoreMouseEvents(true);
+  win.loadFile(path.join(__dirname, '..', 'renderer', 'ready-toast.html'));
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.on('will-navigate', (event) => event.preventDefault());
+  return win;
+}
+
 /* ---------------- market windows ---------------- */
 
 function createMarketWindow({ preloadPath, settings = {}, onBoundsChange = null }) {
@@ -1051,6 +1102,8 @@ module.exports = {
   createNoteWindow,
   createSearchWindow,
   createLivePopupWindow,
+  createReadyToastWindow,
+  positionReadyToast,
   createMarketWindow,
   createServicesWindow,
   createIncomingRequestWindow,

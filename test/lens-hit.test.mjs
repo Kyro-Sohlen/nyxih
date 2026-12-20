@@ -21,6 +21,14 @@ test('lens hit-test accepts only the lens root HWND and fails closed', () => {
   assert.equal(clickthrough.hitAllowsLens({ root: '22' }, ''), false);
 });
 
+test('the native helper exposes the game-window rect used for toast placement', async () => {
+  assert.equal(typeof clickthrough.windowRect, 'function');
+  assert.equal(await clickthrough.windowRect(''), null);
+  const helper = fs.readFileSync(new URL('../src/main/clickthrough.js', import.meta.url), 'utf8');
+  assert.match(helper, /GetWindowRect\(IntPtr hWnd, out RECT rect\)/);
+  assert.match(helper, /windowRect,/);
+});
+
 test('N lens click after alt-tab is verified by WindowFromPoint instead of the focus poll', () => {
   const main = fs.readFileSync(new URL('../src/main/main.js', import.meta.url), 'utf8');
   const helper = fs.readFileSync(new URL('../src/main/clickthrough.js', import.meta.url), 'utf8');

@@ -30,6 +30,14 @@ function cleanModText(value) {
     .trim();
 }
 
+/** GGG's fetched mod rows carry the exact trade stat id as `stat.<id>`. */
+function cleanStatId(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return '';
+  const id = raw.startsWith('stat.') ? raw.slice(5) : raw;
+  return /^[a-z0-9_]+\.stat_\d+(?:\|.*)?$/i.test(id) ? id : '';
+}
+
 function numberValue(value) {
   if (value === null || value === undefined || value === '') return null;
   const number = Number(value);
@@ -144,6 +152,7 @@ function mapSearchMods(rawItem = {}) {
         label: type,
         type,
         domain,
+        statId: cleanStatId(source.hash),
         bonded,
         flags,
         affixes: mapAffixes(source.mods),

@@ -141,6 +141,34 @@ test('Filter by Item Stats prefers local weapon accuracy and attack speed', () =
   );
 });
 
+test('Filter by Item Stats uses the listing stat hash when display text is duplicated', () => {
+  const meta = {
+    stats: [
+      {
+        id: 'explicit',
+        entries: [
+          { id: 'explicit.stat_587431675', text: '#% increased Critical Hit Chance', type: 'explicit' },
+          { id: 'explicit.stat_2375316951', text: '#% increased Critical Hit Chance', type: 'explicit' }
+        ]
+      }
+    ]
+  };
+  const filters = statFiltersForMods(
+    [
+      {
+        key: '#% increased Critical Hit Chance',
+        text: '10% increased Critical Hit Chance',
+        type: 'explicit',
+        statId: 'explicit.stat_2375316951'
+      }
+    ],
+    meta,
+    { itemClass: '', itemTags: ['Dagger'], game: 'poe2' }
+  );
+  assert.deepEqual(filters.map((entry) => entry.id), ['explicit.stat_2375316951']);
+  assert.equal(filters[0].text, '#% increased Critical Hit Chance');
+});
+
 test('sortListings reorders by stats, modifiers, properties and item level', () => {
   const items = [
     listing('a', {

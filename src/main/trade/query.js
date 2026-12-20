@@ -249,6 +249,21 @@ function buildQuery(
     query.filters.type_filters = query.filters.type_filters || { filters: {} };
     query.filters.type_filters.filters.rarity = { option: 'unique' };
   }
+  // Exceptional equipment is a Normal base whose trade type is the underlying
+  // base (the listing's display typeLine still starts with "Exceptional").
+  // Keep exact-base searches in that Normal market instead of mixing in
+  // magic/rare items that picked up quality from other mechanics.
+  if (
+    exactBase &&
+    game === 'poe2' &&
+    String(item.rarity || '').toLowerCase() === 'normal' &&
+    (item.exceptional === true || /^Exceptional\s+/i.test(String(item.baseType || '')))
+  ) {
+    query.filters = query.filters || {};
+    query.filters.type_filters = query.filters.type_filters || { filters: {} };
+    query.filters.type_filters.filters = query.filters.type_filters.filters || {};
+    query.filters.type_filters.filters.rarity = { option: 'normal' };
+  }
 
   // Unidentified items are their own market, and on uniques it can be the more
   // valuable one. Never let an unidentified item mix with identified listings.

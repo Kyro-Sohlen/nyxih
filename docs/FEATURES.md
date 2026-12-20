@@ -1,10 +1,47 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.28 (2026-12-20)
+**Status:** current as of 1.0.29 (2026-12-20)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.29 highlights (2026-12-20)
+
+- **Exact item-stat filters:** Filter by Item Stats now uses each fetched listing's exact
+  GGG modifier stat id, so duplicate-label stats such as weapon Critical Hit Chance match
+  the clicked listing. Local weapon/armour stats are still chosen where appropriate.
+- **Editable stat rows:** every added stat row is clickable and turns into its own stat
+  search field. Type to filter the same grouped stat picker, then choose a replacement;
+  its min/max/weight values stay with the row. Escape or clicking away cancels safely.
+- **Saved-search folders:** the saved pane opens at the top level with folders and root
+  categories. Create new folders and categories, create categories inside a folder,
+  move categories between folders, rename or delete a folder, and use the Back button
+  while a folder is open. Only that folder's categories are shown inside it. The
+  folder/category column is edge-to-edge rather than carrying the old side padding.
+- **Trade Search layout:** a single **Layout** button after the league selector switches
+  the stat filter block between the right side and below the side filters. The chosen
+  layout is persisted. When the stat block is at the bottom of the filter column, its
+  stat picker opens upward so it stays visible.
+- **Hotkeys:** capturing a combination that another Nyxih action already uses now asks
+  for confirmation. Confirming moves the shortcut and leaves the previous action
+  **Not set**; cancelling changes nothing. Home, End, PageUp, PageDown, Insert, Delete and
+  arrow keys are accepted without a modifier.
+- **Update and startup notices:** the Windows installer shows its progress instead of
+  installing silently. After an installed update the relaunched app shows
+  **Starting Nyxih / Nyxih will start shortly**. On every launch, not only after an
+  update, a small centered Fontin SmallCaps **Nyxih is ready** toast appears at the
+  bottom of the game monitor once the game has focus. It is armed again when the game
+  exits and starts while Nyxih stays open; simple focus loss/recovery does not repeat
+  it. After an update the toast also shows the new version.
+- **PoE2 Exceptional bases:** **Exceptional** is a Normal-item state, not a separate
+  trade base: the trade listings use base type `Knight Armour` and display `Exceptional
+  Knight Armour` as their title. Exceptional adds quality over 20% or one extra augment
+  socket (the base's normal rune sockets are separate). Base mode now automatically
+  enables Normal rarity and the item's exceptional quality or socket filter, and the
+  exact-base row reads `Exceptional Knight Armour`. `Superior` quality prefixes are
+  still stripped for lookup, recognition, queries and icons. Real currency names such
+  as `Exceptional Verisium` remain untouched.
 
 ## 1.0.28 highlights (2026-12-20)
 
@@ -880,7 +917,9 @@ Screenshots: [rail footer + GGG account + close topbar](../Documentation/media/c
   for long currency names, compact responsive breakpoints and the active theme.
   0.108.5 adds a little more vertical air to the right-side panel and makes
   granted-skill rows quieter.
-- Instant Buyout default, saved searches, stat filters, server-side sorting,
+- Instant Buyout default, saved searches with folders, stat filters and a saved
+  two-state **Layout** button (stat filters on the right or below the side filters),
+  server-side sorting,
   hide filters, open on site and load more. **Working feedback:** Search,
   Price Check imports, server sorting, Load more and initial filter loading
   show a spinner with elapsed time on the button, Listings chip, activity
@@ -1366,7 +1405,8 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 
 - PoE1 / PoE2 game profile.
 - Game `Client.txt` path.
-- Hotkey bindings.
+- Hotkey bindings (confirm reassignment; Home/End/PageUp/PageDown/Insert/Delete and
+  arrow keys can be used without a modifier).
 - Trade league.
 - Click-through/visibility/refresh/price/screen-check/Helper/timer hotkeys.
 - Companion click-away behavior.

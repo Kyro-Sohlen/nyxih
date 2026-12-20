@@ -967,7 +967,7 @@ async function resolveResultIcon(item, presentation, options = {}) {
   // Bundled local art always wins; no per-user cache is required.
   const iconGame = normalizeGame(options.game || item.game);
   const local =
-    bundledIcon('base', item.baseType || item.tradeBase, iconGame) ||
+    bundledIcon('base', item.tradeBase || item.baseType, iconGame) ||
     bundledIcon('unique', item.tradeName || item.name, iconGame);
   if (local) return local;
 
@@ -976,7 +976,7 @@ async function resolveResultIcon(item, presentation, options = {}) {
     // trade search is ever used to discover icons.
     try {
       const game = normalizeGame(options.game || item.game);
-      const base = String(item.baseType || '').trim();
+      const base = String(item.tradeBase || cleanBaseForLookup(item.baseType) || '').trim();
       if (base && options.league && options.cacheDir) {
         const key = `${game}|${options.league}|${base.toLowerCase()}`;
         const store = baseIconStore(options.cacheDir);
@@ -1003,7 +1003,7 @@ async function resolveResultIcon(item, presentation, options = {}) {
 async function resolveBaseIcon(item, { league, cacheDir, game = 'poe1' } = {}) {
   game = normalizeGame(game);
   const rarity = String(item.rarity || '').toLowerCase();
-  const base = String(item.baseType || '').trim();
+  const base = String(item.tradeBase || cleanBaseForLookup(item.baseType) || '').trim();
   if (!base || rarity === 'unique') return null;
 
   // Bundled local icon first; no API search and no dependency on user cache.
@@ -2628,7 +2628,7 @@ function defaultCorruptedOnly(item) {
  */
 function cleanBaseForLookup(text) {
   return String(text || '')
-    .replace(/^(?:Synthesised|Fractured|Superior|Split|Mirrored)\s+/i, '')
+    .replace(/^(?:Synthesised|Fractured|Superior|Exceptional|Split|Mirrored)\s+/i, '')
     .trim();
 }
 
@@ -3894,7 +3894,9 @@ function isImportantBase(item, game) {
   if (game !== 'poe2') return false;
   try {
     const engine = getMatrixEngine('poe2');
-    const base = engine.base(item.baseType || item.typeLine);
+    const base = engine.base(
+      item.tradeBase || cleanBaseForLookup(item.baseType || item.typeLine)
+    );
     if (!base) return false;
     const baseClass = String(base.class_name || itemClass);
     const tags = base.tags || {};
@@ -4026,7 +4028,8 @@ async function priceCheck({
   // GGG does not have a trade base called "Vestigial Astral Plate"; the type is
   // Astral Plate and the variant is a modifier flag. Keep the display name but
   // query the real base.
-  const variantBase = /^(?:Vestigial|Foulborn)\s+(.+)$/i.exec(String(item.baseType || '').trim());
+  const originalBase = String(item.baseType || '').trim();
+  const variantBase = /^(?:Vestigial|Foulborn)\s+(.+)$/i.exec(originalBase);
   const lookupBase = cleanBaseForLookup(variantBase ? variantBase[1] : item.baseType);
   const baseInfo = game === 'poe1' ? poeDb.baseInfo(lookupBase) : null;
   let matrixBase = null;
@@ -4040,11 +4043,52 @@ async function priceCheck({
   if (baseInfo) {
     item.tradeBase = baseInfo.name;
     item.baseClass = baseInfo.type || null;
+  } else if (game === 'poe2' && lookupBase && lookupBase !== originalBase) {
+    // "Superior"/"Exceptional" are generated quality prefixes, not trade
+    // base types. The same applies to other display-only prefixes cleaned
+    // above; use the resolved base for exact-base searches and base-mode prices.
+    item.tradeBase = matrixBase?.name || lookupBase;
   } else if (item.unidentified && lookupBase && !/^unidentified$/i.test(lookupBase)) {
     item.tradeBase = lookupBase;
   }
   item.baseTags = baseInfo?.tags || matrixBase?.tags || null;
   if (game === 'poe2') applyPoe2TradeQualityDps(item, matrixBase);
+  // "Exceptional" is a generated state for Normal bases, not a separate trade
+  // base. It grants quality above the base maximum or an extra augment socket.
+  // Record which trait this item has so Price Check can search the same market
+  // on the base's real trade type.
+  if (game === 'poe2' && /^Exceptional\s+/i.test(originalBase)) {
+    item.exceptional = true;
+    if (isEquipment(item.itemClass || matrixBase?.class_name || '')) {
+      const rawMaxQuality = Number(matrixBase?.properties?.max_quality);
+      const maxQuality = Number.isFinite(rawMaxQuality) && rawMaxQuality > 0 ? rawMaxQuality : 20;
+      const rawSocketLimit = Number(
+        matrixBase?.socket_limit ?? matrixBase?.properties?.socket_limit
+      );
+      const socketLimit = Number.isFinite(rawSocketLimit) ? rawSocketLimit : null;
+      const quality = Number(item.quality);
+      const socketCount = Array.isArray(item.sockets) ? item.sockets.length : NaN;
+      if (Number.isFinite(quality) && quality > maxQuality) {
+        item.exceptionalQualityMin = quality;
+      }
+      if (
+        Number.isFinite(socketCount) &&
+        Number.isFinite(socketLimit) &&
+        socketCount > socketLimit
+      ) {
+        item.exceptionalSocketMin = socketCount;
+      }
+      // The prefix always denotes one of the two bonuses. If a source did not
+      // print the quality or sockets, keep the query on the exceptional market
+      // rather than silently falling back to every base of this type.
+      if (
+        !Number.isFinite(item.exceptionalQualityMin) &&
+        !Number.isFinite(item.exceptionalSocketMin)
+      ) {
+        item.exceptionalQualityMin = maxQuality + 1;
+      }
+    }
+  }
 
   // Special bases (experimental bases such as Anarchic Spiritblade, and the
   // new Vaal bases such as Obsidian Dagger) carry build-defining implicits.
@@ -4214,7 +4258,11 @@ async function priceCheck({
       repairUniqueName(item, game, matrixBase?.name || item.baseType || lookupBase);
     }
     try {
-      matrixRecognition = getMatrixEngine(game).recognize(item);
+      const recognitionItem =
+        game === 'poe2' && item.tradeBase && item.tradeBase !== item.baseType
+          ? { ...item, baseType: item.tradeBase }
+          : item;
+      matrixRecognition = getMatrixEngine(game).recognize(recognitionItem);
       if (game === 'poe1' && matrixRecognition.selectedUnique && !item.variant) {
         item.identifiedByStats = matrixRecognition.selectedUnique.name;
         item.name = matrixRecognition.selectedUnique.name;
@@ -5918,5 +5966,6 @@ module.exports = {
   corruptedUniqueDefaultMax,
   augmentUniquePropertyBounds,
   repairUniqueName,
-  normalizeUniqueNameKey
-};
+  normalizeUniqueNameKey,
+  cleanBaseForLookup
+  };

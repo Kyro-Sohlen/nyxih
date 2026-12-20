@@ -2,13 +2,111 @@
 
 **Last updated:** 2026-12-20 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.28** — published 2026-12-20 12:55 UTC (13:55 CET)
-**Working tree / main:** clean main at the **1.0.28 release record commit**; release commit `e4612376` (tag `v1.0.28`) is published.
-**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.28`; installed app is 1.0.28.0 from the verified local build
+**Working tree / main:** local **1.0.29 test candidate** (unpushed); public origin/main is `ff5b3620` (the 1.0.28 release record), latest published tag is `v1.0.28`.
+**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.28`; installed app is the 1.0.29.0 local test candidate
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.28
-**Installed app:** 1.0.28.0 local build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-157; running for the user; product files match the published source)
+**Installed app:** 1.0.29.0 local test build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-161; runtime files match source; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## 1.0.29 — local test candidate (not published yet)
+
+- **Requested:** the user reported that Filter by Item Stats still returned 0 for a
+  rare Mail Breaker ("Miracle Edge") and asked that added stat rows be individually
+  changeable by clicking them and using a search field.
+- **Investigation:** the clicked item had duplicate-text stat IDs for Critical Hit
+  Chance (`explicit.stat_2375316951` actual; `explicit.stat_587431675` chosen by text);
+  the fetched mod row already carried the exact hash. A direct GGG query with the five
+  exact item stats returned 11 listings including the clicked listing.
+- **Changed:** `mapSearchMods` preserves each mod's exact GGG stat hash and
+  `statFiltersForMods` uses it before text/local fallback. Clicking a selected stat
+  label now turns that row into an inline stat search field with the same grouped
+  suggestions; choosing a replacement keeps min/max (and weight where applicable),
+  while Escape/click-away cancels. `#stat-row-suggestions` is a fixed popup outside the
+  scrolling stat pane. Version-coupled docs/tests bumped to 1.0.29.
+- **Verified:** 607/607 tests; audit 129; validate:data 2/31; runtime source UI check
+  (inline input opened, 40 suggestions, replacement preserved min/max, Escape restored
+  focus, top field still added, exact hashes generated); direct GGG query 11 listings
+  including target. Final source smoke `SMOKE_OK` (0 errors, 84 shots, Price 280/70 ms)
+  and installed 1.0.29.0 smoke `SMOKE_OK` (0 errors, 84 shots, Price 266/73 ms, stderr
+  300 bytes). Both smoke runs initially hit the timing-sensitive profile-switch check
+  and passed on retry. Local installer `dist-158/Nyxih-1.0.29-setup.exe` 145,555,725
+  bytes (blockmap 152,192); runtime files match source; Regex 2 files byte-identical;
+  user state restored; installed 1.0.29.0 running. Smoke used a temporary lens-on,
+  blue-theme, no-role baseline because of the user's saved settings.
+- **Status:** **local test candidate only — not pushed or published.** Public stable
+  is 1.0.28. Ask the user to test; do not push/tag/publish 1.0.29 until they confirm.
+- **Backups:** `.smoke/local-preview/backup-before-1.0.29-source-smoke-20261220-144832`;
+  `.smoke/local-preview/backup-before-1.0.29-statedit-test-20261220-144034`;
+  `.smoke/backup-1.0.29-install-20261220-145717`; `.smoke/backup-1.0.29-install-20261220-145250`.
+
+### 1.0.29 follow-up batch (same local candidate)
+
+- **Requested:** after the first batch, the user asked for: better post-update/startup
+  notice and a small calm ready popup when the game has focus; the ready toast centred
+  with Fontin SmallCaps; Trade Search saved-search folders with root/folder views, Back,
+  category moves and full width; hotkey conflict confirmation with the old action left
+  **Not set**, plus standalone navigation keys; a persisted two-state Trade Search
+  Layout button after the league selector; and price-check handling for all PoE2
+  Exceptional bases (example: Exceptional Knight Armour).
+- **Changed:** created folder storage/UI and a folder-scoped category view; added a
+  persisted `trade.layout` mode and upward stat suggestions in stacked layout; added
+  empty built-in hotkey persistence, conflict detection/reassignment, a native confirm
+  dialog and standalone Home/End/PageUp/PageDown/Insert/Delete/arrow capture; changed
+  update/restart feedback to marker-based startup splash, non-silent NSIS progress and a
+  once-per-launch themed ready toast; handled generated Exceptional/Superior quality
+  prefixes for PoE2 base lookup/query/icons without touching real currency names such
+  as Exceptional Verisium.
+- **Exceptional-base correction (after a local test):** the user reported that base
+  mode still returned ordinary/magic Knight Armours (10,000+ buyable) and showed
+  **Exact base only: Knight Armour**, and believed exceptional bases have two extra
+  sockets. Knight Armour's base data has `max_quality: 20` and `socket_limit: 2`: the
+  item's two sockets are the normal base sockets, and its 22% quality is the
+  exceptional bonus. Exceptional adds quality over 20% or **one** extra augment socket.
+  Fetched trade listings use `baseType: Knight Armour` while their displayed typeLine
+  is `Exceptional Knight Armour`. Root cause: base mode had kept only type + ilvl, so
+  the exceptional quality/socket and Normal rarity filters were missing. Price Check
+  now records above-max quality or extra sockets from base data and automatically
+  enables the matching filter in base mode, adds Normal rarity for exceptional Normal
+  items, and labels the exact base `Exceptional Knight Armour`.
+- **Ready-toast every start:** normal starts already armed the toast once the app was
+  ready and the game had focus. Verified with no update marker in the final packaged
+  profile: the toast appeared ~2.0 s after launch with title `Nyxih is ready` and the
+  update subtitle hidden while Path of Exile 2 stayed foreground. Added re-arming when
+  a running game exits, so restarting the game while Nyxih stays open shows it again;
+  focus flaps alone do not re-arm it.
+- **Verified:** 617/617 tests; audit 129; validate:data 2/31; release-notes checker okay.
+  Source runtime UI checks covered folders, move/back/delete, full-width pane, layout
+  persistence and upward suggestions. The corrected base-mode Price Check showed
+  `Exact base only: Exceptional Knight Armour`, Quality 22 enabled, sockets 2 off, 24
+  buyable, and **Exceptional Knight Armour** as the first listing (+23% quality);
+  screenshot `.smoke/exceptional-base-mode-result.png`. Direct queries: Normal + quality
+  21+ + ilvl 75+ = 24, no rarity = 78, Normal + sockets 3+ = 26. Visual checks captured
+  the centred Fontin ready toast and packaged startup splash. Source smoke after the
+  base-mode fix `SMOKE_OK` (0 errors, 84 shots, Price 205/48 ms; navigation and conflict
+  hotkey checks true). Local installer `dist-161/Nyxih-1.0.29-setup.exe` 145,565,709
+  bytes (blockmap 152,145); installed 1.0.29.0 smoke final retry `SMOKE_OK` (0 errors,
+  84 shots, Price 221/49 ms; the first run hit the timing-sensitive Delirium Tablet
+  check, retry passed). Normal-start toast check on the final build passed as above.
+  Startup-splash/ready-toast screenshots: `.smoke/installed-startup-splash.png`,
+  `.smoke/ready-toast-ready.png`, `.smoke/ready-toast-updated.png`. Packaged code files
+  match source.
+- **Status:** **local 1.0.29 test candidate now includes both batches, the exceptional
+  base-mode correction and the every-start ready-toast re-arm — not pushed or
+  published.** Public stable is 1.0.28. Ask for explicit confirmation before
+  pushing/tagging/publishing.
+- **Restore:** user AppData and Documents restored from
+  `.smoke/backup-before-ready-toast-install-20261220-171909`; Regex 2 files
+  byte-identical; installed 1.0.29.0 relaunched and running; no pending-update marker;
+  renderer cache marker 1.0.29.
+- **Backups:** `.smoke/backup-before-ready-toast-install-20261220-171909`;
+  `.smoke/backup-before-ready-toast-test-20261220-171613`;
+  `.smoke/backup-before-exceptional-install-20261220-170631`;
+  `.smoke/backup-before-exceptional-ui-20261220-165353`;
+  `.smoke/backup-before-exceptional-source-smoke-20261220-170153`;
+  `.smoke/backup-1.0.29-final-install-20261220-162713`; the earlier 1.0.29 backups
+  above.
 
 ## 1.0.28 — released 2026-12-20
 

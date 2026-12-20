@@ -75,6 +75,11 @@ test('trade fetched mods keep GGG order, cleaned text and affix metadata', () =>
     ]
   );
   assert.equal(rows[3].key, '#% increased Physical Damage');
+  assert.equal(rows[0].statId, 'rune.stat_3336890334');
+  assert.equal(rows[2].statId, 'implicit.stat_3695891184');
+  assert.equal(rows[3].statId, 'explicit.stat_1509134228');
+  assert.equal(rows[5].statId, 'explicit.stat_691932474');
+  assert.equal(rows[6].statId, 'explicit.stat_2375316951');
   assert.equal(rows[3].affixes[0].name, "Squire's");
   assert.equal(rows[3].affixes[0].tier, 'P8');
   assert.equal(rows[3].affixes[0].level, 8);
@@ -108,6 +113,8 @@ test('legacy string mods and PoE1 magnitude-only metadata still map', () => {
   assert.deepEqual(rows[0].affixes[0].magnitudes, [{ min: 10, max: 15 }]);
   assert.equal(rows[0].affixes[0].tier, '');
   assert.equal(rows[1].affixes.length, 0);
+  assert.equal(rows[0].statId, '');
+  assert.equal(rows[1].statId, '');
 });
 
 test('search result mapping uses the metadata mapper rather than slicing mods', () => {

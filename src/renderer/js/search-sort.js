@@ -265,12 +265,15 @@
     const seen = new Set();
     for (const mod of Array.isArray(mods) ? mods : []) {
       const key = mod?.key || mod?.text || '';
-      if (!key) continue;
-      const preferType = String(mod?.type || '').toLowerCase();
-      let id = findStatIdForModKey(meta, key, { preferType });
-      if (preferLocalTradeStat(itemClass, mod?.text || key, itemTags)) {
-        const localId = findStatIdForModKey(meta, key, { local: true, exact: true, preferType });
-        if (localId) id = localId;
+      let id = String(mod?.statId || '');
+      if (!id) {
+        if (!key) continue;
+        const preferType = String(mod?.type || '').toLowerCase();
+        id = findStatIdForModKey(meta, key, { preferType });
+        if (preferLocalTradeStat(itemClass, mod?.text || key, itemTags)) {
+          const localId = findStatIdForModKey(meta, key, { local: true, exact: true, preferType });
+          if (localId) id = localId;
+        }
       }
       if (!id || seen.has(id)) continue;
       seen.add(id);

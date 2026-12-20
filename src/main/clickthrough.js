@@ -33,7 +33,10 @@ public class NyxihHitTest {
   [DllImport("user32.dll")] public static extern IntPtr GetAncestor(IntPtr hWnd, uint flags);
   [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
   [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+  [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
   public struct POINT { public int X; public int Y; }
+  [StructLayout(LayoutKind.Sequential)]
+  public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }
   public static string Hit(int x, int y) {
     POINT point;
     point.X = x;
@@ -42,6 +45,11 @@ public class NyxihHitTest {
     IntPtr root = child == IntPtr.Zero ? IntPtr.Zero : GetAncestor(child, 2);
     IntPtr foreground = GetForegroundWindow();
     return child.ToInt64() + " " + root.ToInt64() + " " + foreground.ToInt64();
+  }
+  public static string Rect(IntPtr hWnd) {
+    RECT rect;
+    if (!GetWindowRect(hWnd, out rect)) return "";
+    return rect.Left + " " + rect.Top + " " + rect.Right + " " + rect.Bottom;
   }
 }
 "@
@@ -62,6 +70,12 @@ while ($true) {
   }
   if ($parts[0] -eq 'hit') {
     Write-Output ("hit " + [NyxihHitTest]::Hit([int]$parts[1], [int]$parts[2]))
+    continue
+  }
+  if ($parts[0] -eq 'rect') {
+    $hwnd = [IntPtr]([long]$parts[1])
+    $rect = [NyxihHitTest]::Rect($hwnd)
+    if ($rect) { Write-Output ("rect " + $rect) } else { Write-Output 'rect-fail' }
     continue
   }
   if ($parts[0] -eq 'cursor') {
@@ -121,6 +135,8 @@ function ensureStarted() {
     else if (value === 'owner-fail') finish(false);
     else if (value.startsWith('state ')) finish(value === 'state 1');
     else if (value.startsWith('hit ')) finish(value);
+    else if (value.startsWith('rect ')) finish(value);
+    else if (value === 'rect-fail') finish(null);
   });
   child.on('error', () => {
     starting = false;
@@ -196,6 +212,25 @@ function hitTest(x, y) {
   });
 }
 
+/** Game-window bounds in physical pixels, for placing the ready toast on the
+ * monitor the game is actually using. */
+function windowRect(hwnd) {
+  if (!hwnd) return Promise.resolve(null);
+  return run(`rect ${hwnd} 0`, 2500).then((value) => {
+    if (typeof value !== 'string' || !value.startsWith('rect ')) return null;
+    const parts = value.slice(5).trim().split(' ').map(Number);
+    if (
+      parts.length !== 4 ||
+      parts.some((part) => !Number.isFinite(part)) ||
+      parts[2] <= parts[0] ||
+      parts[3] <= parts[1]
+    ) {
+      return null;
+    }
+    return { x: parts[0], y: parts[1], width: parts[2] - parts[0], height: parts[3] - parts[1] };
+  });
+}
+
 /** Pure decision used by the lens press gate and its tests. */
 function hitAllowsLens(hit, iconHwnd) {
   if (!hit || !iconHwnd) return false;
@@ -238,6 +273,7 @@ module.exports = {
   setToolWindow,
   setOwner,
   hitTest,
+  windowRect,
   hitAllowsLens,
   leftButtonDown,
   setCursor,

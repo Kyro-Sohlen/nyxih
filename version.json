@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.28",
+  "latestAppVersion": "1.0.29",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-20",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.28 — Saved Searches gain a wider pane, icon-only category confirm/cancel controls, an overflow menu with Update, Rename, Add Note/Open Note and Delete, plus drag/drop ordering and category moves. Saved-search notes use the floating Note window (no title field) and save directly to the search. The default AND stat group is implicit like GGG (no AND label), extra groups keep their type labels, item-stat filters now prefer local weapon/armour trade stats and live in the default group, each listing's Filter by Item Stats button moves to the bottom-left of its art column, and successful Travel to Hideout requests close Trade Search automatically. Everything in 1.0.27 remains.",
+  "notes": "Nyxih 1.0.29 — Trade Search now has saved-search folders with full-width navigation, a saved two-state Layout button, exact item-stat matching and editable stat rows. Hotkeys confirm reassignments and accept navigation keys; update/restart notices are included, and the small ready toast appears on every start while the game has focus (and again when the game restarts while Nyxih stays open). PoE2 Exceptional bases now price their Normal exceptional market using the underlying trade base plus the item's quality or socket filter, with the exact base shown as Exceptional. Everything in 1.0.28 remains.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.28-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.28-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.29-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.29-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

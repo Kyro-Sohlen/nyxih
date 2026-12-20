@@ -707,6 +707,12 @@ window.nyxih.onHotkeyCaptured((result) => {
     toast('Hotkey capture canceled');
   } else if (!result.ok) {
     toast(result.message || 'Could not set that hotkey.', 'error');
+  } else if (Array.isArray(result.reassigned) && result.reassigned.length) {
+    const cleared = result.reassigned.join(', ');
+    toast(
+      `${result.accelerator} saved. ${cleared} ${result.reassigned.length === 1 ? 'is' : 'are'} now not set.`,
+      'good'
+    );
   } else {
     toast(`${result.accelerator} saved`, 'good');
   }

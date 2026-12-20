@@ -1,6 +1,7 @@
 'use strict';
 
 const { app, ipcMain, BrowserWindow } = require('electron');
+const fs = require('node:fs');
 const path = require('node:path');
 
 let updater = null;
@@ -8,6 +9,8 @@ let registered = false;
 let autoCheckTimer = null;
 let installWanted = false;
 let startupRunning = false;
+let startupSplash = null;
+const RESTART_MARKER = 'pending-update-restart.json';
 
 let state = {
   status: app.isPackaged ? 'idle' : 'dev',
@@ -81,13 +84,30 @@ async function downloadUpdate() {
 function installUpdate() {
   if (!updater || state.status !== 'downloaded') return state;
   // Updates are requested from inside Nyxih: install silently and relaunch.
-  setImmediate(() => updater.quitAndInstall(true, true));
+  const version = state.availableVersion || app.getVersion();
+  markUpdateRestart(version);
+  setState({
+    status: 'installing',
+    availableVersion: state.availableVersion,
+    percent: 100,
+    message: `Installing ${version}… Nyxih will start shortly.`
+  });
+  setImmediate(() => {
+    try {
+      // Non-silent on Windows shows the NSIS progress window during the gap
+      // between the old process exiting and the updated app launching.
+      updater.quitAndInstall(false, true);
+    } catch (error) {
+      clearUpdateRestartMarker();
+      setState({ status: 'error', message: `Install failed: ${error.message}` });
+    }
+  });
   return state;
 }
 
 /* ---------------- startup auto-update ---------------- */
 
-function createUpdateSplash() {
+function createUpdateSplash({ startup = false } = {}) {
   const win = new BrowserWindow({
     width: 430,
     height: 172,
@@ -99,10 +119,11 @@ function createUpdateSplash() {
     show: false,
     center: true,
     alwaysOnTop: true,
-    skipTaskbar: false,
+    skipTaskbar: startup,
     hasShadow: true,
     backgroundColor: '#0b0e13',
-    title: 'Nyxih — Updating',
+    focusable: !startup,
+    title: startup ? 'Nyxih — Starting' : 'Nyxih — Updating',
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
@@ -127,6 +148,92 @@ function patchUpdateSplash(win, patch) {
   };
   if (win.webContents.isLoadingMainFrame()) win.webContents.once('did-finish-load', run);
   else run();
+}
+
+function restartMarkerPath() {
+  return path.join(app.getPath('userData'), RESTART_MARKER);
+}
+
+function markUpdateRestart(version) {
+  try {
+    const file = restartMarkerPath();
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(
+      file,
+      JSON.stringify({ version: String(version || app.getVersion()), at: Date.now() }),
+      'utf8'
+    );
+  } catch {
+    /* marker is best effort */
+  }
+}
+
+function clearUpdateRestartMarker() {
+  try {
+    fs.rmSync(restartMarkerPath(), { force: true });
+  } catch {
+    /* marker is best effort */
+  }
+}
+
+function takeUpdateRestartMarker() {
+  const file = restartMarkerPath();
+  let raw = '';
+  try {
+    raw = fs.readFileSync(file, 'utf8');
+  } catch {
+    return null;
+  }
+  clearUpdateRestartMarker();
+  try {
+    const data = JSON.parse(raw);
+    if (!data || typeof data !== 'object' || data.version !== app.getVersion()) return null;
+    if (Number.isFinite(data.at) && Date.now() - data.at > 10 * 60 * 1000) return null;
+    return data;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * After an installed update, show the existing update splash while the new
+ * build finishes startup. The marker is written just before quitAndInstall, so
+ * this only fires on the relaunch that follows a real update.
+ */
+function showStartupSplashIfNeeded() {
+  if (!app.isPackaged || startupSplash) return null;
+  const marker = takeUpdateRestartMarker();
+  if (!marker) return null;
+  if (process.argv.includes('--smoke')) return { version: marker.version };
+  const win = createUpdateSplash({ startup: true });
+  startupSplash = win;
+  win.on('closed', () => {
+    if (startupSplash === win) startupSplash = null;
+  });
+  win.once('ready-to-show', () => {
+    if (win.isDestroyed()) return;
+    patchUpdateSplash(win, {
+      title: 'Nyxih — Starting',
+      headline: 'Starting Nyxih',
+      version: marker.version,
+      percent: 100,
+      message: 'Nyxih will start shortly…',
+      hint: 'The update is installed. Finishing startup.'
+    });
+    win.showInactive();
+  });
+  return { version: marker.version };
+}
+
+function closeStartupSplash() {
+  if (!startupSplash) return;
+  const win = startupSplash;
+  startupSplash = null;
+  try {
+    if (!win.isDestroyed()) win.close();
+  } catch {
+    /* already closing */
+  }
 }
 
 /**
@@ -210,32 +317,42 @@ async function autoUpdateOnStartup() {
         status: 'downloaded',
         availableVersion: info?.version || null,
         percent: 100,
-        message: `Update ${info?.version || ''} ready — restarting…`
+        message: `Update ${info?.version || ''} ready — Nyxih will start shortly.`
       });
       patchUpdateSplash(splash, {
         percent: 100,
-        message: `Update ${info?.version || ''} downloaded. Restarting…`
+        message: `Update ${info?.version || ''} ready. Installing and restarting…`,
+        hint: 'Nyxih will start shortly.'
       });
       // Keep the progress window up for about five seconds before restarting.
       const elapsed = splashShownAt ? Date.now() - splashShownAt : 0;
       const wait = Math.max(0, 5000 - elapsed) + 600;
       installTimer = setTimeout(() => {
         if (finished) return;
-        patchUpdateSplash(splash, { message: `Installing ${info?.version || ''}…` });
+        patchUpdateSplash(splash, {
+          message: `Installing ${info?.version || ''}… Nyxih will start shortly.`,
+          hint: 'Nyxih will start shortly.'
+        });
         setState({
           status: 'installing',
           availableVersion: info?.version || null,
           percent: 100,
-          message: `Installing ${info?.version || ''}… Nyxih will restart.`
+          message: `Installing ${info?.version || ''}… Nyxih will start shortly.`
         });
-        try {
-          updater.quitAndInstall(true, true);
-        } catch {
-          finish(false);
-          return;
-        }
-        // If the installer cannot restart us, fall back to the current build.
-        fallbackTimer = setTimeout(() => finish(false), 15000);
+        // Leave the notice readable before this process closes for the install.
+        installTimer = setTimeout(() => {
+          if (finished) return;
+          markUpdateRestart(info?.version || '');
+          try {
+            updater.quitAndInstall(false, true);
+          } catch {
+            clearUpdateRestartMarker();
+            finish(false);
+            return;
+          }
+          // If the installer cannot restart us, fall back to the current build.
+          fallbackTimer = setTimeout(() => finish(false), 15000);
+        }, 1200);
       }, wait);
     };
     const onNotAvailable = () => finish(false);
@@ -311,7 +428,7 @@ function initUpdater() {
         status: 'downloaded',
         availableVersion: info.version,
         percent: 100,
-        message: `Installing ${info.version}… Nyxih will restart.`,
+        message: `Installing ${info.version}… Nyxih will start shortly.`,
         checkedAt: new Date().toISOString()
       });
       setTimeout(() => installUpdate(), 1200);
@@ -334,4 +451,11 @@ function initUpdater() {
   }, 60 * 60 * 1000).unref?.();
 }
 
-module.exports = { initUpdater, checkForUpdates, installUpdate, autoUpdateOnStartup };
+module.exports = {
+  initUpdater,
+  checkForUpdates,
+  installUpdate,
+  autoUpdateOnStartup,
+  showStartupSplashIfNeeded,
+  closeStartupSplash
+};

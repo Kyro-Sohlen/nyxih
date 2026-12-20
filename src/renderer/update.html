@@ -70,13 +70,13 @@
       <div class="head">
         <span class="mark"><img src="./assets/nyxih-logo.png" alt="" draggable="false" /></span>
         <span class="titles">
-          <strong>Updating Nyxih</strong>
+          <strong id="headline">Updating Nyxih</strong>
           <span id="version">Checking for updates…</span>
         </span>
       </div>
       <div class="bar"><div id="fill"></div></div>
       <div class="status" id="status">Checking for updates…</div>
-      <div class="hint">Nyxih will start automatically once it is up to date.</div>
+      <div class="hint" id="hint">Nyxih will start shortly after the update.</div>
     </div>
     <script>
       window.__updateSplash = function (patch) {
@@ -84,11 +84,16 @@
         const fill = document.getElementById('fill');
         const status = document.getElementById('status');
         const version = document.getElementById('version');
+        const headline = document.getElementById('headline');
+        const hint = document.getElementById('hint');
         if (typeof data.percent === 'number') {
           fill.style.width = Math.max(0, Math.min(100, data.percent)) + '%';
         }
         if (data.message) status.textContent = data.message;
         if (data.version) version.textContent = 'Version ' + data.version;
+        if (data.headline) headline.textContent = data.headline;
+        if (data.hint) hint.textContent = data.hint;
+        if (data.title) document.title = data.title;
       };
     </script>
   </body>

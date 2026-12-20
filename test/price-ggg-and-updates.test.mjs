@@ -769,10 +769,10 @@ test('update check runs automatically on startup behind a small progress window'
   assert.match(updaterSrc, /async function autoUpdateOnStartup/);
   assert.match(updaterSrc, /function createUpdateSplash/);
   assert.match(updaterSrc, /Math\.max\(0, 5000 - elapsed\)/);
-  assert.match(updaterSrc, /updater\.quitAndInstall\(true, true\)/);
+  assert.match(updaterSrc, /updater\.quitAndInstall\(false, true\)/);
   assert.match(updaterSrc, /update\.html/);
-  assert.match(updaterSrc, /module\.exports = \{[^}]*autoUpdateOnStartup/);
-  assert.match(mainSrc, /const \{ initUpdater, autoUpdateOnStartup \} = require\('\.\/updater'\)/);
+  assert.match(updaterSrc, /module\.exports = \{[\s\S]*?autoUpdateOnStartup/);
+  assert.match(mainSrc, /const \{[\s\S]*?autoUpdateOnStartup[\s\S]*?\} = require\('\.\/updater'\)/);
   assert.match(mainSrc, /initUpdater\(\);\s*\n[\s\S]*?void autoUpdateOnStartup\(\);/);
   assert.doesNotMatch(mainSrc, /await autoUpdateOnStartup\(\)/);
   // Startup must not pay for a full cache clear or the update network check on
@@ -781,6 +781,67 @@ test('update check runs automatically on startup behind a small progress window'
   assert.match(mainSrc, /schedulePriceWarmup\(600\)/);
   assert.match(mainSrc, /Promise\.all\(\[painted, ownershipReady\]\)/);
   assert.match(html, /Updating Nyxih/);
-  assert.match(html, /start automatically once it is up to date/i);
+  assert.match(html, /Nyxih will start shortly after the update/i);
+  assert.match(html, /id="headline"/);
+  assert.match(html, /id="hint"/);
   assert.match(html, /window\.__updateSplash/);
+});
+
+test('update relaunch shows a starting splash and a game-focus ready toast', () => {
+  const updaterSrc = fs.readFileSync(new URL('../src/main/updater.js', import.meta.url), 'utf8');
+  const mainSrc = fs.readFileSync(new URL('../src/main/main.js', import.meta.url), 'utf8');
+  const windowSrc = fs.readFileSync(new URL('../src/main/window.js', import.meta.url), 'utf8');
+  const readyHtml = fs.readFileSync(new URL('../src/renderer/ready-toast.html', import.meta.url), 'utf8');
+
+  assert.match(updaterSrc, /pending-update-restart\.json/);
+  assert.match(updaterSrc, /function markUpdateRestart/);
+  assert.match(updaterSrc, /function showStartupSplashIfNeeded/);
+  assert.match(updaterSrc, /function closeStartupSplash/);
+  assert.match(updaterSrc, /Starting Nyxih/);
+  assert.match(updaterSrc, /Nyxih will start shortly/);
+  assert.match(updaterSrc, /markUpdateRestart\(info\?\.version \|\| ''\)/);
+  assert.match(updaterSrc, /markUpdateRestart\(version\)/);
+  assert.match(updaterSrc, /showInactive\(\)/);
+  assert.match(updaterSrc, /module\.exports = \{[\s\S]*?showStartupSplashIfNeeded/);
+
+  assert.match(mainSrc, /showStartupSplashIfNeeded\(\)/);
+  assert.match(mainSrc, /closeStartupSplash\(\)/);
+  assert.match(mainSrc, /createReadyToastWindow/);
+  assert.match(mainSrc, /function maybeShowReadyToast/);
+  assert.match(mainSrc, /maybeShowReadyToast\(\);/);
+  assert.match(mainSrc, /readyToastShown = true/);
+  assert.match(mainSrc, /clickthrough\.windowRect\(nativeGameOwnerHwnd\)/);
+  assert.match(mainSrc, /positionReadyToast\(win, screen\.getDisplayMatching\(dip\)\)/);
+
+  assert.match(windowSrc, /function createReadyToastWindow/);
+  assert.match(windowSrc, /function positionReadyToast/);
+  assert.match(windowSrc, /focusable: false/);
+  assert.match(windowSrc, /setIgnoreMouseEvents\(true\)/);
+  assert.match(windowSrc, /ready-toast\.html/);
+  assert.match(readyHtml, /Nyxih is ready/);
+  assert.match(readyHtml, /id="ready-toast-sub"/);
+  assert.match(readyHtml, /styles\/tokens\.css/);
+  assert.match(readyHtml, /font-family: var\(--font-currency/);
+  assert.match(readyHtml, /justify-content: center/);
+  assert.match(readyHtml, /text-align: center/);
+});
+
+test('the ready toast is armed on every launch, not only after an update', () => {
+  const mainSrc = fs.readFileSync(new URL('../src/main/main.js', import.meta.url), 'utf8');
+  const showStart = mainSrc.indexOf('function showReadyToast()');
+  const maybeStart = mainSrc.indexOf('function maybeShowReadyToast()');
+  const ownershipStart = mainSrc.indexOf('function startNativeOwnershipWatch()');
+  assert.ok(showStart > 0 && maybeStart > showStart && ownershipStart > maybeStart);
+  const showBlock = mainSrc.slice(showStart, maybeStart);
+  const maybeBlock = mainSrc.slice(maybeStart, ownershipStart);
+
+  // The update version is only a subtitle, never a condition for showing.
+  assert.match(showBlock, /startupUpdateVersion \? `Updated to \$\{startupUpdateVersion\}` : ''/);
+  assert.doesNotMatch(showBlock, /if \(!startupUpdateVersion\)|startupUpdateVersion\)\s*return/);
+  assert.doesNotMatch(maybeBlock, /startupUpdateVersion/);
+  // Startup always arms the toast once the app is ready; a fresh game run
+  // (after the game exits) re-arms it while Nyxih stays in the tray.
+  assert.match(mainSrc, /appReadyForToast = true;\s*\n\s*maybeShowReadyToast\(\);/);
+  assert.match(mainSrc, /const wasRunning = gameRunning;[\s\S]{0,160}gameRunning = status\.running;/);
+  assert.match(mainSrc, /if \(wasRunning && !gameRunning\) readyToastShown = false;/);
 });

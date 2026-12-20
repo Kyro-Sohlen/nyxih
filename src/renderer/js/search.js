@@ -57,8 +57,14 @@ const STAT_SECTION_ORDER = [
 ];
 
 const filtersPane = document.getElementById('filters-pane');
+const filtersGroupHost = document.getElementById('filters-groups');
+const statsPane = document.querySelector('.stats-pane');
+const statFilterBlock = document.getElementById('stat-filter-block');
+const tradeLayoutToggle = document.getElementById('trade-layout-toggle');
 const suggestionsEl = document.getElementById('stat-suggestions');
+const rowSuggestionsEl = document.getElementById('stat-row-suggestions');
 const statQueryEl = document.getElementById('stat-query');
+let statEdit = null;
 const statsHeadActions = document.getElementById('stats-head-actions');
 const selectedStatsEl = document.getElementById('selected-stats');
 const resultsEl = document.getElementById('results');
@@ -80,6 +86,17 @@ const tradeAuthBtn = document.getElementById('trade-auth');
 const liveRetryBtn = document.getElementById('live-retry');
 const liveStopBtn = document.getElementById('live-stop');
 const savedList = document.getElementById('saved-list');
+const savedHeadRoot = document.getElementById('saved-head-root');
+const savedHeadFolder = document.getElementById('saved-head-folder');
+const savedFolderTitleRow = document.getElementById('saved-folder-title-row');
+const savedFolderTitle = document.getElementById('saved-folder-title');
+const savedNewCategory = document.getElementById('saved-new-category');
+const savedNewCategoryName = document.getElementById('saved-new-category-name');
+const savedNewFolder = document.getElementById('saved-new-folder');
+const savedNewFolderName = document.getElementById('saved-new-folder-name');
+const savedFolderEdit = document.getElementById('saved-folder-edit');
+const savedFolderEditName = document.getElementById('saved-folder-edit-name');
+const categoryMoveMenu = document.getElementById('category-move-menu');
 const itemSuggestionsEl = document.getElementById('item-suggestions');
 const queryNameEl = document.getElementById('query-name');
 const saveDialog = document.getElementById('save-dialog');
@@ -272,6 +289,10 @@ const state = {
   scrollBound: false,
   iconChoices: [],
   categories: [],
+  folders: [],
+  categoryFolders: {},
+  currentFolderId: '',
+  tradeLayout: 'split',
   suppressCategoryToggle: false,
   collapsedCategories: new Set(),
   draggingSavedId: null,
@@ -307,6 +328,7 @@ const state = {
 };
 
 let savedItemMenuState = null;
+let categoryMoveMenuState = null;
 let savedEditState = null;
 
 try {
@@ -317,6 +339,39 @@ try {
     state.categories = storedCategories
       .map((name) => String(name || '').trim().slice(0, 60))
       .filter(Boolean);
+  }
+  const storedFolders = JSON.parse(window.localStorage?.getItem('nyxih.trade.folders') || '[]');
+  if (Array.isArray(storedFolders)) {
+    for (const entry of storedFolders) {
+      if (!entry || typeof entry !== 'object') continue;
+      const id = String(entry.id || '').trim();
+      const name = String(entry.name || '').trim().slice(0, 60);
+      if (
+        !name ||
+        !/^[A-Za-z0-9_-]{1,48}$/.test(id) ||
+        state.folders.some((folder) => folder.id === id) ||
+        state.folders.some((folder) => folder.name.toLowerCase() === name.toLowerCase())
+      ) {
+        continue;
+      }
+      state.folders.push({ id, name });
+    }
+  }
+  const storedCategoryFolders = JSON.parse(
+    window.localStorage?.getItem('nyxih.trade.categoryFolders') || '{}'
+  );
+  if (
+    storedCategoryFolders &&
+    typeof storedCategoryFolders === 'object' &&
+    !Array.isArray(storedCategoryFolders)
+  ) {
+    for (const [category, folderId] of Object.entries(storedCategoryFolders)) {
+      const name = String(category || '').trim().slice(0, 60);
+      const id = String(folderId || '').trim();
+      if (name && state.folders.some((folder) => folder.id === id)) {
+        state.categoryFolders[name] = id;
+      }
+    }
   }
   const ignored = JSON.parse(window.localStorage?.getItem('nyxih.trade.ignoredAccounts') || '[]');
   if (Array.isArray(ignored)) state.ignoredAccounts = new Set(ignored);
@@ -343,6 +398,61 @@ function saveCategories() {
   }
 }
 
+function saveFolderState() {
+  try {
+    window.localStorage?.setItem('nyxih.trade.folders', JSON.stringify(state.folders));
+    window.localStorage?.setItem(
+      'nyxih.trade.categoryFolders',
+      JSON.stringify(state.categoryFolders)
+    );
+  } catch {
+    /* storage is optional */
+  }
+}
+
+function validFolderId(folderId) {
+  return Boolean(folderId) && state.folders.some((folder) => folder.id === folderId);
+}
+
+function folderById(folderId) {
+  return state.folders.find((folder) => folder.id === folderId) || null;
+}
+
+function currentFolder() {
+  return folderById(state.currentFolderId);
+}
+
+function categoryFolderId(category) {
+  const folderId = state.categoryFolders[category];
+  return validFolderId(folderId) ? folderId : '';
+}
+
+function categoriesInFolder(folderId) {
+  return categoryNames().filter((category) => categoryFolderId(category) === folderId);
+}
+
+function rootCategories() {
+  return categoryNames().filter((category) => !categoryFolderId(category));
+}
+
+function newFolderId() {
+  let id = '';
+  do {
+    id = `folder_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+  } while (state.folders.some((folder) => folder.id === id));
+  return id;
+}
+
+function setCategoryFolder(category, folderId) {
+  const name = String(category || '').trim().slice(0, 60);
+  if (!name || name === 'Uncategorized') return;
+  if (!state.categories.includes(name)) state.categories.push(name);
+  if (validFolderId(folderId)) state.categoryFolders[name] = folderId;
+  else delete state.categoryFolders[name];
+  saveCategories();
+  saveFolderState();
+}
+
 function categoryNames() {
   const names = state.categories.filter((name) => name !== 'Uncategorized');
   const seen = new Set(names);
@@ -362,9 +472,15 @@ async function applyCategoryChange(from, to) {
     note('Could not update category.');
     return false;
   }
+  const fromFolderId = state.categoryFolders[from];
   state.categories = state.categories.filter((name) => name !== from);
   if (to && to !== 'Uncategorized' && !state.categories.includes(to)) state.categories.push(to);
+  if (to && to !== 'Uncategorized' && fromFolderId && !state.categoryFolders[to]) {
+    state.categoryFolders[to] = fromFolderId;
+  }
+  delete state.categoryFolders[from];
   saveCategories();
+  saveFolderState();
   await refreshSaved();
   if (!categoryDialog.hidden) renderCategoryDialog();
   note(to ? 'Category renamed.' : 'Category deleted.');
@@ -758,7 +874,7 @@ document.addEventListener('mousedown', (event) => {
 function renderFilters() {
   if (!state.meta) return;
   const groups = new Map(state.meta.filters.map((group) => [group.id, group]));
-  filtersPane.innerHTML = GROUP_ORDER.map((groupId) => {
+  filtersGroupHost.innerHTML = GROUP_ORDER.map((groupId) => {
     const group = groups.get(groupId);
     if (!group) return '';
     const rows = (group.filters || []).map((field) => fieldHtml(group, field)).filter(Boolean).join('');
@@ -982,7 +1098,11 @@ function statRowHtml(group, stat, index) {
     ? `<input class="stat-weight-input" type="number" step="0.1" min="0.1" max="48" placeholder="WGT" title="Weight" aria-label="Weight for ${esc(stat.text || 'stat')}" data-stat-weight="${index}" data-stat-group="${esc(group.id)}" value="${esc(weightValue)}" />`
     : '';
   return `<div class="stat-row${isOption ? ' is-option' : ''}${weighted ? ' is-weighted' : ''}" data-stat-index="${index}" data-stat-group="${esc(group.id)}">
-    <span class="stat-row-main">${kindBadge}<span class="stat-row-label" title="${esc(stat.text)}">${esc(stat.text)}</span></span>
+    <span class="stat-row-main">
+      <button class="stat-row-edit" type="button" data-stat-edit="${index}" data-stat-group="${esc(group.id)}" title="Click to change this stat filter" aria-label="Change ${esc(stat.text || 'stat filter')}">
+        ${kindBadge}<span class="stat-row-label" title="${esc(stat.text)}">${esc(stat.text)}</span>
+      </button>
+    </span>
     ${weight}${values}
     <button type="button" class="stat-row-remove" data-stat-remove="${index}" data-stat-group="${esc(group.id)}" title="Remove stat filter" aria-label="Remove ${esc(stat.text || 'stat filter')}">×</button>
   </div>`;
@@ -1057,6 +1177,7 @@ function renderStatGroupHtml(group, { implicit = false } = {}) {
 }
 
 function renderStats() {
+  if (statEdit) cancelStatEdit();
   ensureStatGroups();
   const firstGroup = state.statGroups[0];
   const implicitFirst = Boolean(
@@ -1411,22 +1532,20 @@ function popularStatEntries() {
   return picked;
 }
 
-function renderSuggestions(options = {}) {
-  const starter = options && options.starter === true;
-  const query = statQueryEl.value.trim().toLowerCase();
-  if (!query && !starter) {
-    suggestionsEl.hidden = true;
+function renderStatSuggestionList(container, { query = '', target, starter = false, onPick }) {
+  const term = String(query || '').trim().toLowerCase();
+  if (!term && !starter) {
+    container.hidden = true;
     return;
   }
-  const target = activeStatGroup();
   const domainGroup = statGroupIsDomainGroup(target);
   const entries = statGroupPickerEntries(statEntries(), target);
-  const matched = query
-    ? entries.filter((entry) => entry.text.toLowerCase().includes(query) || entry.id.toLowerCase().includes(query))
+  const matched = term
+    ? entries.filter((entry) => entry.text.toLowerCase().includes(term) || entry.id.toLowerCase().includes(term))
     : domainGroup
       ? entries
       : popularStatEntries();
-  const matches = matched.slice(0, query ? 40 : 24);
+  const matches = matched.slice(0, term ? 40 : 24);
   // GGG groups the picker under PSEUDO / EXPLICIT / ... headings and prints the
   // domain tag only on non-explicit rows.
   const rows = groupedStatEntries(matches)
@@ -1449,25 +1568,180 @@ function renderSuggestions(options = {}) {
   const emptyMessage = domainGroup
     ? `No ${statGroupLabel(target)} filters are exposed by GGG for ${gameDisplayName(state.game)}.`
     : 'No matching stat.';
-  suggestionsEl.innerHTML = rows || `<p class="muted small" style="padding:8px 10px">${esc(emptyMessage)}</p>`;
-  suggestionsEl.hidden = false;
-  suggestionsEl.querySelectorAll('[data-stat-id]').forEach((button) => {
+  container.innerHTML = rows || `<p class="muted small" style="padding:8px 10px">${esc(emptyMessage)}</p>`;
+  container.hidden = false;
+  container.querySelectorAll('[data-stat-id]').forEach((button) => {
     button.addEventListener('click', (event) => {
       event.preventDefault();
       event.stopPropagation();
-      addStatToGroup(
+      onPick?.(
         {
           id: button.dataset.statId,
           text: button.dataset.statText,
           type: button.dataset.statType || '',
           group: button.dataset.statGroup || 'Stat'
-        },
-        state.activeGroupId
+        }
       );
-      statQueryEl.value = '';
-      suggestionsEl.hidden = true;
     });
   });
+}
+
+function renderSuggestions(options = {}) {
+  const starter = options && options.starter === true;
+  renderStatSuggestionList(suggestionsEl, {
+    query: statQueryEl.value,
+    target: activeStatGroup(),
+    starter,
+    onPick: (entry) => {
+      addStatToGroup(entry, state.activeGroupId);
+      statQueryEl.value = '';
+      suggestionsEl.hidden = true;
+    }
+  });
+}
+
+function positionRowStatSuggestions() {
+  if (!statEdit || rowSuggestionsEl.hidden) return;
+  const input = statEdit.input;
+  if (!input || !input.isConnected) return;
+  const rect = input.getBoundingClientRect();
+  const width = Math.max(240, Math.min(Math.max(rect.width, 320), window.innerWidth - 16));
+  const left = Math.min(Math.max(8, rect.left), Math.max(8, window.innerWidth - width - 8));
+  let top = rect.bottom + 2;
+  const height = rowSuggestionsEl.offsetHeight;
+  if (top + height > window.innerHeight - 8) top = Math.max(8, rect.top - height - 2);
+  rowSuggestionsEl.style.left = `${Math.round(left)}px`;
+  rowSuggestionsEl.style.top = `${Math.round(top)}px`;
+  rowSuggestionsEl.style.width = `${Math.round(width)}px`;
+}
+
+function renderRowStatSuggestions({ starter = true } = {}) {
+  if (!statEdit) {
+    rowSuggestionsEl.hidden = true;
+    return;
+  }
+  const group = statGroupById(statEdit.groupId);
+  if (!group || !statEdit.input) {
+    rowSuggestionsEl.hidden = true;
+    return;
+  }
+  renderStatSuggestionList(rowSuggestionsEl, {
+    query: statEdit.input.value,
+    target: group,
+    starter,
+    onPick: (entry) => replaceEditedStat(entry)
+  });
+  positionRowStatSuggestions();
+}
+
+function beginStatEdit(groupId, index) {
+  const group = statGroupById(groupId);
+  const stat = group?.filters?.[index];
+  if (!group || !stat) return false;
+  cancelStatEdit();
+  setActiveStatGroup(groupId);
+  suggestionsEl.hidden = true;
+  if (document.activeElement === statQueryEl) statQueryEl.blur();
+  const row = selectedStatsEl.querySelector(
+    `.stat-row[data-stat-group="${CSS.escape(groupId)}"][data-stat-index="${index}"]`
+  );
+  const main = row?.querySelector('.stat-row-main');
+  if (!row || !main) return false;
+  const previousMainHtml = main.innerHTML;
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.className = 'stat-row-edit-input';
+  input.dataset.statEditInput = String(index);
+  input.dataset.statGroup = groupId;
+  input.value = stat.text || '';
+  input.placeholder = 'Search stats';
+  input.autocomplete = 'off';
+  input.setAttribute('aria-label', `Change ${stat.text || 'stat filter'}`);
+  input.addEventListener('input', () => renderRowStatSuggestions({ starter: true }));
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      cancelStatEdit({ focusLabel: true });
+      return;
+    }
+    if (
+      event.key !== 'Enter' ||
+      event.isComposing ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey
+    ) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const first = rowSuggestionsEl.querySelector('[data-stat-id]');
+    if (first) {
+      first.click();
+      if (!searchOperationActive()) void runSearch();
+    } else {
+      cancelStatEdit({ focusLabel: true });
+    }
+  });
+  row.classList.add('is-editing');
+  main.classList.add('is-editing-slot');
+  main.innerHTML = '';
+  main.appendChild(input);
+  statEdit = { groupId, index, row, main, previousMainHtml, input };
+  input.focus();
+  input.select();
+  renderRowStatSuggestions({ starter: true });
+  return true;
+}
+
+function cancelStatEdit({ focusLabel = false } = {}) {
+  if (!statEdit) return;
+  const edit = statEdit;
+  statEdit = null;
+  rowSuggestionsEl.hidden = true;
+  edit.row.classList.remove('is-editing');
+  edit.main.classList.remove('is-editing-slot');
+  edit.main.innerHTML = edit.previousMainHtml;
+  if (focusLabel) edit.main.querySelector('[data-stat-edit]')?.focus();
+}
+
+function replaceEditedStat(entry) {
+  if (!statEdit || !entry) return false;
+  const { groupId, index } = statEdit;
+  const group = statGroupById(groupId);
+  const old = group?.filters?.[index];
+  if (!group || !old) {
+    cancelStatEdit();
+    return false;
+  }
+  if (String(entry.id) === String(old.id)) {
+    cancelStatEdit();
+    return true;
+  }
+  if (
+    statGroupIsDomainGroup(group) &&
+    String(entry.type || '').toLowerCase() !== String(group.type).toLowerCase()
+  ) return false;
+  if (group.filters.some((stat, statIndex) => statIndex !== index && stat.id === entry.id)) {
+    note('That stat is already in this group.');
+    return false;
+  }
+  const option = String(entry.id).includes('|');
+  const next = {
+    id: entry.id,
+    text: entry.text,
+    type: entry.type || '',
+    group: entry.group || '',
+    min: option ? '' : (old.min ?? ''),
+    max: option ? '' : (old.max ?? '')
+  };
+  if (statGroupIsWeighted(group) && !option) next.weight = old.weight ?? 1;
+  group.filters[index] = next;
+  cancelStatEdit();
+  state.activeGroupId = group.id;
+  renderStats();
+  updateDirtyIndicator();
+  return true;
 }
 
 function saveIgnoredAccounts() {
@@ -2144,6 +2418,7 @@ function openSavedItemMenu(anchor, item) {
     return;
   }
   closeStatGroupMenu();
+  closeCategoryMoveMenu();
   const noteLabel = String(item.note || '').trim() ? 'Open Note' : 'Add Note';
   savedItemMenu.innerHTML = `
     <div class="saved-item-menu-head">${esc(item.name)}</div>
@@ -2189,6 +2464,66 @@ function openSavedItemMenu(anchor, item) {
         });
       }
       else if (action === 'delete') void deleteSavedSearch(item);
+    });
+  });
+}
+
+function closeCategoryMoveMenu() {
+  if (!categoryMoveMenu) return;
+  if (categoryMoveMenuState?.anchor?.isConnected) {
+    categoryMoveMenuState.anchor.setAttribute('aria-expanded', 'false');
+  }
+  categoryMoveMenu.hidden = true;
+  categoryMoveMenuState = null;
+}
+
+function openCategoryMoveMenu(anchor, category) {
+  if (!categoryMoveMenu || !anchor || !category) return;
+  if (categoryMoveMenuState?.category === category && categoryMoveMenuState.anchor === anchor) {
+    closeCategoryMoveMenu();
+    return;
+  }
+  closeSavedItemMenu();
+  closeStatGroupMenu();
+  const currentFolderId = categoryFolderId(category);
+  const folderRows = state.folders
+    .map((folder) => {
+      const selected = currentFolderId === folder.id;
+      return `<button class="saved-menu-item${selected ? ' is-selected' : ''}" type="button" role="menuitemradio" aria-checked="${selected}" data-category-folder="${esc(folder.id)}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+        <span>${esc(folder.name)}</span>
+      </button>`;
+    })
+    .join('');
+  categoryMoveMenu.innerHTML = `
+    <div class="saved-item-menu-head">Move “${esc(category)}”</div>
+    <button class="saved-menu-item${currentFolderId ? '' : ' is-selected'}" type="button" role="menuitemradio" aria-checked="${!currentFolderId}" data-category-folder="">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7" /><path d="M6 10v10h12V10" /></svg>
+      <span>Top level</span>
+    </button>
+    ${folderRows}`;
+  categoryMoveMenu.hidden = false;
+  const anchorRect = anchor.getBoundingClientRect();
+  const menuRect = categoryMoveMenu.getBoundingClientRect();
+  const left = Math.max(8, Math.min(anchorRect.right - menuRect.width, window.innerWidth - menuRect.width - 8));
+  let top = anchorRect.bottom + 4;
+  if (top + menuRect.height > window.innerHeight - 8) {
+    top = anchorRect.top - menuRect.height - 4;
+  }
+  categoryMoveMenu.style.left = `${Math.round(left)}px`;
+  categoryMoveMenu.style.top = `${Math.round(Math.max(8, top))}px`;
+  anchor.setAttribute('aria-expanded', 'true');
+  categoryMoveMenuState = { category, anchor };
+  categoryMoveMenu.querySelectorAll('[data-category-folder]').forEach((button) => {
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const folderId = button.dataset.categoryFolder || '';
+      const folder = folderById(folderId);
+      setCategoryFolder(category, folderId);
+      closeCategoryMoveMenu();
+      renderSaved();
+      note(folder ? `Category moved to ${folder.name}.` : 'Category moved to the top level.');
     });
   });
 }
@@ -2250,6 +2585,22 @@ async function saveSavedRename() {
 
 function renderSaved() {
   closeSavedItemMenu();
+  closeCategoryMoveMenu();
+  const folder = currentFolder();
+  if (!folder) state.currentFolderId = '';
+  savedHeadRoot.hidden = Boolean(folder);
+  savedHeadFolder.hidden = !folder;
+  savedFolderTitleRow.hidden = !folder;
+  if (folder) {
+    savedFolderTitle.textContent = folder.name;
+    savedFolderTitle.title = folder.name;
+  }
+  const folderDeleteButton = document.getElementById('folder-delete');
+  if (folderDeleteButton) {
+    folderDeleteButton.dataset.armed = '';
+    folderDeleteButton.classList.remove('is-danger');
+    folderDeleteButton.title = 'Delete folder';
+  }
   const groups = new Map();
   for (const category of state.categories) groups.set(category, []);
   for (const item of state.saved) {
@@ -2257,16 +2608,35 @@ function renderSaved() {
     if (!groups.has(category)) groups.set(category, []);
     groups.get(category).push(item);
   }
-  const ordered = [...state.categories];
+  const ordered = folder ? [...categoriesInFolder(folder.id)] : [...rootCategories()];
   for (const category of groups.keys()) {
-    if (category !== 'Uncategorized' && !ordered.includes(category)) ordered.push(category);
+    if (category === 'Uncategorized' || ordered.includes(category)) continue;
+    if (folder ? categoryFolderId(category) === folder.id : !categoryFolderId(category)) {
+      ordered.push(category);
+    }
   }
-  ordered.push('Uncategorized');
-  if (!groups.size) {
-    savedList.innerHTML = '<p class="muted small">No saved searches.</p>';
+  if (!folder) ordered.push('Uncategorized');
+  const visibleOrdered = ordered.filter((category) => groups.has(category));
+  const folderRows = folder
+    ? ''
+    : state.folders
+        .map((entry) => {
+          const count = categoriesInFolder(entry.id).length;
+          return `<button class="saved-folder-row" type="button" data-open-folder="${esc(entry.id)}" title="Open ${esc(entry.name)}" aria-label="Open folder ${esc(entry.name)}, ${count} ${count === 1 ? 'category' : 'categories'}">
+            <span class="saved-folder-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg></span>
+            <span class="saved-folder-name">${esc(entry.name)}</span>
+            <span class="saved-folder-count">${count}</span>
+            <span class="saved-folder-chevron" aria-hidden="true">›</span>
+          </button>`;
+        })
+        .join('');
+  if (!folderRows && !visibleOrdered.length) {
+    savedList.innerHTML = folder
+      ? '<p class="muted small">This folder has no categories yet.</p>'
+      : '<p class="muted small">No saved searches.</p>';
     return;
   }
-  const html = ordered.filter((category) => groups.has(category)).map((category) => {
+  const html = visibleOrdered.map((category) => {
     const items = groups.get(category);
     const collapsed = state.collapsedCategories.has(category);
     const rows = items.map((item) => {
@@ -2297,6 +2667,9 @@ function renderSaved() {
           <button class="saved-group-action" data-category-rename="${esc(category)}" type="button" title="Rename category" aria-label="Rename ${esc(category)}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z" /><path d="m13.5 7.5 3 3" /></svg>
           </button>
+          <button class="saved-group-action" data-category-move="${esc(category)}" type="button" title="Move to folder" aria-label="Move ${esc(category)} to a folder" aria-haspopup="menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M10 13h7M14 10l3 3-3 3" /></svg>
+          </button>
           <button class="saved-group-action" data-category-delete="${esc(category)}" type="button" title="Delete category" aria-label="Delete ${esc(category)}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13" /><path d="M10 11v6M14 11v6" /></svg>
           </button>
@@ -2305,7 +2678,7 @@ function renderSaved() {
       ${collapsed ? '' : `<div class="saved-group-items">${rows || '<div class="saved-empty">No saved searches in this category.</div>'}</div>`}
     </div>`;
   }).join('');
-  savedList.innerHTML = html;
+  savedList.innerHTML = `${folderRows}${html}`;
   savedList.querySelectorAll('[data-saved-category]').forEach((button) => {
     button.addEventListener('click', () => {
       if (state.suppressCategoryToggle) {
@@ -2317,6 +2690,16 @@ function renderSaved() {
       else state.collapsedCategories.add(category);
       saveCollapsedCategories();
       renderSaved();
+    });
+  });
+  savedList.querySelectorAll('[data-open-folder]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const folderId = button.dataset.openFolder;
+      if (!validFolderId(folderId)) return;
+      closeSavedForms();
+      state.currentFolderId = folderId;
+      renderSaved();
+      savedList.scrollTop = 0;
     });
   });
   savedList.querySelectorAll('.saved-group-toggle').forEach((toggle) => {
@@ -2346,10 +2729,20 @@ function renderSaved() {
         const signature = `${category}>${targetCategory || 'end'}`;
         if (signature === currentTarget) return;
         currentTarget = signature;
-        const next = categoryNames().filter((name) => name !== category);
-        const index = targetCategory ? next.indexOf(targetCategory) : next.length;
-        next.splice(index < 0 ? next.length : index, 0, category);
-        state.categories = next;
+        const visible = folder ? categoriesInFolder(folder.id) : rootCategories();
+        const visibleSet = new Set(visible);
+        const nextVisible = visible.filter((name) => name !== category);
+        const index = targetCategory ? nextVisible.indexOf(targetCategory) : nextVisible.length;
+        nextVisible.splice(index < 0 ? nextVisible.length : index, 0, category);
+        const ordered = categoryNames();
+        const slots = [];
+        ordered.forEach((name, position) => {
+          if (visibleSet.has(name)) slots.push(position);
+        });
+        slots.forEach((slot, position) => {
+          if (nextVisible[position] !== undefined) ordered[slot] = nextVisible[position];
+        });
+        state.categories = ordered.filter((name) => name !== 'Uncategorized');
         saveCategories();
         renderSaved();
       };
@@ -2371,6 +2764,12 @@ function renderSaved() {
     button.addEventListener('click', (event) => {
       event.stopPropagation();
       startCategoryRename(button.dataset.categoryRename);
+    });
+  });
+  savedList.querySelectorAll('[data-category-move]').forEach((button) => {
+    button.addEventListener('click', (event) => {
+      event.stopPropagation();
+      openCategoryMoveMenu(button, button.dataset.categoryMove);
     });
   });
   savedList.querySelectorAll('[data-category-delete]').forEach((button) => {
@@ -3145,6 +3544,13 @@ statQueryEl.addEventListener('keydown', (event) => {
 document.getElementById('add-stat-group')?.addEventListener('click', (event) => {
   openStatGroupMenu(event.currentTarget, { mode: 'add' });
 });
+selectedStatsEl.addEventListener('click', (event) => {
+  const button = event.target.closest?.('[data-stat-edit]');
+  if (!button) return;
+  event.preventDefault();
+  event.stopPropagation();
+  beginStatEdit(button.dataset.statGroup, Number(button.dataset.statEdit));
+});
 selectedStatsEl.addEventListener('pointerdown', (event) => {
   const groupEl = event.target.closest?.('.stat-group');
   if (groupEl) setActiveStatGroup(groupEl.dataset.statGroup);
@@ -3153,13 +3559,29 @@ selectedStatsEl.addEventListener('focusin', (event) => {
   const groupEl = event.target.closest?.('.stat-group');
   if (groupEl) setActiveStatGroup(groupEl.dataset.statGroup);
 });
+rowSuggestionsEl.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !statEdit) return;
+  event.preventDefault();
+  event.stopPropagation();
+  cancelStatEdit({ focusLabel: true });
+});
+window.addEventListener('resize', positionRowStatSuggestions);
+selectedStatsEl.addEventListener('scroll', positionRowStatSuggestions, { passive: true });
 document.addEventListener('mousedown', (event) => {
+  if (statEdit) {
+    const insideEditor = Boolean(statEdit.row?.contains(event.target));
+    const insideSuggestions = Boolean(rowSuggestionsEl.contains(event.target));
+    if (!insideEditor && !insideSuggestions) cancelStatEdit();
+  }
   const menu = document.getElementById('stat-group-menu');
   if (menu && !menu.hidden && !menu.contains(event.target) && !event.target.closest?.('#add-stat-group, [data-group-type-menu]')) {
     closeStatGroupMenu();
   }
   if (savedItemMenuState && !event.target.closest?.('#saved-item-menu, [data-saved-menu]')) {
     closeSavedItemMenu();
+  }
+  if (categoryMoveMenuState && !event.target.closest?.('#category-move-menu, [data-category-move]')) {
+    closeCategoryMoveMenu();
   }
 }, true);
 document.addEventListener('click', (event) => {
@@ -3177,19 +3599,39 @@ document.addEventListener('click', (event) => {
   if (savedItemMenuState && !event.target.closest?.('#saved-item-menu, [data-saved-menu]')) {
     closeSavedItemMenu();
   }
+  if (categoryMoveMenuState && !event.target.closest?.('#category-move-menu, [data-category-move]')) {
+    closeCategoryMoveMenu();
+  }
 });
 
 document.getElementById('save-search').addEventListener('click', () => {
   openSaveDialog();
 });
-const savedNewCategory = document.getElementById('saved-new-category');
-const savedNewCategoryName = document.getElementById('saved-new-category-name');
-const showNewCategory = () => {
+function closeSavedForms() {
+  savedNewCategory.hidden = true;
+  savedNewFolder.hidden = true;
+  savedFolderEdit.hidden = true;
+}
+
+function showNewCategory() {
+  closeSavedForms();
   savedNewCategory.hidden = false;
   savedNewCategoryName.value = '';
+  savedNewCategoryName.placeholder = currentFolder() ? 'New category in this folder' : 'New category';
   savedNewCategoryName.focus();
-};
+}
+
+function showNewFolder() {
+  if (currentFolder()) return;
+  closeSavedForms();
+  savedNewFolder.hidden = false;
+  savedNewFolderName.value = '';
+  savedNewFolderName.focus();
+}
+
 document.getElementById('manage-categories').addEventListener('click', showNewCategory);
+document.getElementById('folder-new-category').addEventListener('click', showNewCategory);
+document.getElementById('new-folder').addEventListener('click', showNewFolder);
 document.getElementById('saved-new-category-cancel').addEventListener('click', () => {
   savedNewCategory.hidden = true;
 });
@@ -3200,16 +3642,119 @@ document.getElementById('saved-new-category-add').addEventListener('click', () =
     return;
   }
   const exists = categoryNames().some((category) => category.toLowerCase() === name.toLowerCase());
-  if (!exists) {
-    state.categories.push(name);
-    saveCategories();
+  if (exists) {
+    note('A category with that name already exists.');
+    savedNewCategoryName.focus();
+    return;
   }
+  const folder = currentFolder();
+  state.categories.push(name);
+  if (folder) state.categoryFolders[name] = folder.id;
+  saveCategories();
+  saveFolderState();
   savedNewCategory.hidden = true;
   renderSaved();
+  note(folder ? `Category added to ${folder.name}.` : 'Category added.');
 });
 savedNewCategoryName.addEventListener('keydown', (event) => {
   if (event.key === 'Enter') document.getElementById('saved-new-category-add').click();
   if (event.key === 'Escape') savedNewCategory.hidden = true;
+});
+
+document.getElementById('saved-new-folder-cancel').addEventListener('click', () => {
+  savedNewFolder.hidden = true;
+});
+document.getElementById('saved-new-folder-add').addEventListener('click', () => {
+  const name = String(savedNewFolderName.value || '').trim().slice(0, 60);
+  if (!name) {
+    savedNewFolderName.focus();
+    return;
+  }
+  const exists = state.folders.some((folder) => folder.name.toLowerCase() === name.toLowerCase());
+  if (exists) {
+    note('A folder with that name already exists.');
+    savedNewFolderName.focus();
+    return;
+  }
+  state.folders.push({ id: newFolderId(), name });
+  saveFolderState();
+  savedNewFolder.hidden = true;
+  renderSaved();
+  note('Folder created.');
+});
+savedNewFolderName.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') document.getElementById('saved-new-folder-add').click();
+  if (event.key === 'Escape') savedNewFolder.hidden = true;
+});
+
+document.getElementById('saved-folder-back').addEventListener('click', () => {
+  closeSavedForms();
+  state.currentFolderId = '';
+  renderSaved();
+  savedList.scrollTop = 0;
+});
+document.getElementById('folder-rename').addEventListener('click', () => {
+  const folder = currentFolder();
+  if (!folder) return;
+  closeSavedForms();
+  savedFolderEdit.hidden = false;
+  savedFolderEditName.value = folder.name;
+  savedFolderEditName.focus();
+  savedFolderEditName.select();
+});
+document.getElementById('saved-folder-edit-cancel').addEventListener('click', () => {
+  savedFolderEdit.hidden = true;
+});
+document.getElementById('saved-folder-edit-save').addEventListener('click', () => {
+  const folder = currentFolder();
+  const name = String(savedFolderEditName.value || '').trim().slice(0, 60);
+  if (!folder || !name) {
+    savedFolderEditName.focus();
+    return;
+  }
+  const exists = state.folders.some(
+    (entry) => entry.id !== folder.id && entry.name.toLowerCase() === name.toLowerCase()
+  );
+  if (exists) {
+    note('A folder with that name already exists.');
+    savedFolderEditName.focus();
+    return;
+  }
+  folder.name = name;
+  saveFolderState();
+  savedFolderEdit.hidden = true;
+  renderSaved();
+  note('Folder renamed.');
+});
+savedFolderEditName.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') document.getElementById('saved-folder-edit-save').click();
+  if (event.key === 'Escape') savedFolderEdit.hidden = true;
+});
+document.getElementById('folder-delete').addEventListener('click', () => {
+  const button = document.getElementById('folder-delete');
+  if (button.dataset.armed !== '1') {
+    button.dataset.armed = '1';
+    button.classList.add('is-danger');
+    button.title = 'Click again to delete folder';
+    setTimeout(() => {
+      if (!button.isConnected) return;
+      button.dataset.armed = '';
+      button.classList.remove('is-danger');
+      button.title = 'Delete folder';
+    }, 2600);
+    return;
+  }
+  const folder = currentFolder();
+  if (!folder) return;
+  for (const [category, folderId] of Object.entries(state.categoryFolders)) {
+    if (folderId === folder.id) delete state.categoryFolders[category];
+  }
+  state.folders = state.folders.filter((entry) => entry.id !== folder.id);
+  state.currentFolderId = '';
+  saveFolderState();
+  closeSavedForms();
+  renderSaved();
+  note('Folder deleted. Its categories are now at the top level.');
 });
 document.getElementById('saved-edit-close').addEventListener('click', closeSavedEditDialog);
 document.getElementById('saved-edit-cancel').addEventListener('click', closeSavedEditDialog);
@@ -3236,8 +3781,14 @@ if (window.nyxih.onTradeSearchNoteSaved) {
     renderSaved();
   });
 }
-window.addEventListener('resize', () => closeSavedItemMenu());
-savedList.addEventListener('scroll', () => closeSavedItemMenu(), { passive: true });
+window.addEventListener('resize', () => {
+  closeSavedItemMenu();
+  closeCategoryMoveMenu();
+});
+savedList.addEventListener('scroll', () => {
+  closeSavedItemMenu();
+  closeCategoryMoveMenu();
+}, { passive: true });
 savedList.addEventListener('dragstart', (event) => {
   const main = event.target.closest?.('.saved-item-main[data-saved-id]');
   if (!main || !event.dataTransfer) return;
@@ -3367,6 +3918,12 @@ saveDialog.addEventListener('mousedown', (event) => {
 document.getElementById('toggle-filters').addEventListener('click', () => {
   const main = document.querySelector('.search-main');
   setFiltersCollapsed(!main?.classList.contains('filters-collapsed'));
+});
+
+tradeLayoutToggle?.addEventListener('click', () => {
+  const next = state.tradeLayout === 'stacked' ? 'split' : 'stacked';
+  applyTradeLayout(next);
+  void Promise.resolve(window.nyxih.updateSettings?.({ trade: { layout: next } })).catch(() => {});
 });
 
 document.getElementById('open-trade').addEventListener('click', () => {
@@ -3512,6 +4069,10 @@ document.addEventListener('keydown', (event) => {
   }
   if (savedItemMenuState || !savedItemMenu?.hidden) {
     closeSavedItemMenu();
+    return;
+  }
+  if (categoryMoveMenuState || !categoryMoveMenu?.hidden) {
+    closeCategoryMoveMenu();
     return;
   }
   if (!suggestionsEl.hidden) {
@@ -3795,6 +4356,32 @@ async function switchSearchGame(next) {
   note(`Switched to ${gameDisplayName(next)} trade.`);
 }
 
+function normalizeTradeLayout(value) {
+  return value === 'stacked' ? 'stacked' : 'split';
+}
+
+function applyTradeLayout(value = state.tradeLayout) {
+  state.tradeLayout = normalizeTradeLayout(value);
+  const stacked = state.tradeLayout === 'stacked';
+  if (!statFilterBlock || !statsPane || !filtersPane) return;
+  if (stacked) {
+    if (statFilterBlock.parentElement !== filtersPane) filtersPane.appendChild(statFilterBlock);
+  } else if (statFilterBlock.parentElement !== statsPane) {
+    const toolbar = statsPane.querySelector('.trade-toolbar');
+    statsPane.insertBefore(statFilterBlock, toolbar || statsPane.firstChild);
+  }
+  const main = document.querySelector('.search-main');
+  if (main) main.classList.toggle('layout-stacked', stacked);
+  if (tradeLayoutToggle) {
+    tradeLayoutToggle.setAttribute('aria-pressed', String(stacked));
+    const label = stacked
+      ? 'Move stat filters back to the right side'
+      : 'Move stat filters under the other filters';
+    tradeLayoutToggle.title = label;
+    tradeLayoutToggle.setAttribute('aria-label', label);
+  }
+}
+
 let searchInitialized = false;
 let pendingTradeOpen = null;
 async function initializeSearch(payload = null) {
@@ -3811,6 +4398,7 @@ async function initializeSearch(payload = null) {
     syncGameBranding();
     const saved = await window.nyxih.getState();
     const settings = saved?.settings || {};
+    applyTradeLayout(settings.trade?.layout);
     // No saved choice yet -> loadLeagues picks the first (current challenge)
     // league instead of silently searching Standard.
     state.league =
@@ -3835,7 +4423,7 @@ async function initializeSearch(payload = null) {
     if (payload) await handleTradeOpen(payload);
   } catch (error) {
     searchInitialized = false;
-    filtersPane.innerHTML = `<p class="pane-empty">Could not load official filters: ${esc(error.message)}</p>`;
+    filtersGroupHost.innerHTML = `<p class="pane-empty">Could not load official filters: ${esc(error.message)}</p>`;
     stopSearchActivity('init');
     restoreResultsAfterFailure();
     showSearchError(`Could not load official filters: ${error.message}`);
@@ -3885,6 +4473,11 @@ if (window.nyxih.onTradeSearchOpen) {
 // keeps searching the old game's database and a PoE2 gem looks "not found".
 if (window.nyxih.onState) {
   window.nyxih.onState((snapshot) => {
+    const nextLayout = snapshot?.settings?.trade?.layout;
+    if (nextLayout !== undefined) {
+      const normalized = normalizeTradeLayout(nextLayout);
+      if (normalized !== state.tradeLayout) applyTradeLayout(normalized);
+    }
     const next = snapshot?.settings?.gameProfile;
     if (next !== 'poe1' && next !== 'poe2') return;
     if (next === state.game) return;

@@ -16,7 +16,7 @@ function entryRow(entry, ctx) {
           ? '<span class="chip chip-brass">press keys…</span>'
           : entry.accelerator
             ? kbdHtml(entry.accelerator)
-            : '<span class="faint small">no hotkey</span>'}
+            : '<span class="faint small">Not set</span>'}
         <button class="btn btn-ghost" type="button" data-custom-capture="${esc(entry.id)}">
           ${entry.accelerator ? 'Change' : 'Set hotkey'}
         </button>

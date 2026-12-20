@@ -243,13 +243,21 @@ function priceExactBaseRowHtml(result, ctx = {}) {
   if (!item || result.currency || result.gem || result.map || item.rarity === 'unique') return '';
   const baseName = item.tradeBase || item.baseType || item.typeLine || '';
   if (!baseName) return '';
+  const exceptionalBase =
+    ctx.mode === 'base' &&
+    item.exceptional === true &&
+    /^Exceptional\s+/i.test(String(item.baseType || ''));
+  const displayBase = exceptionalBase ? item.baseType : baseName;
+  const exceptionalNote = exceptionalBase
+    ? ` The trade type is ${baseName}; Exceptional is matched with Normal rarity and the exceptional quality/socket filter.`
+    : '';
   const baseOn = ctx.exactBase === true || (ctx.exactBase === undefined && result.exactBase === true);
   return `<div class="stat-row price-exact-base-row">
-    <button class="check" data-action="exact-base" aria-pressed="${baseOn}" aria-label="Search only this exact base" title="${baseOn ? 'Searching this exact base only, together with the selected mods' : 'Searching all bases in this class. Tick to search only this exact base with the selected mods.'}">
+    <button class="check" data-action="exact-base" aria-pressed="${baseOn}" aria-label="Search only this exact base" title="${esc(baseOn ? 'Searching this exact base only, together with the selected mods' : 'Searching all bases in this class. Tick to search only this exact base with the selected mods.')}${esc(exceptionalNote)}">
       <svg class="icon"><use href="#i-check" /></svg>
     </button>
     <div class="stat-body">
-      <div class="stat-label"><span class="stat-name"><span class="stat-text">Exact base only: ${esc(baseName)}</span></span></div>
+      <div class="stat-label"><span class="stat-name"><span class="stat-text">Exact base only: ${esc(displayBase)}</span></span></div>
     </div>
   </div>`;
 }

@@ -92,7 +92,8 @@ const DEFAULTS = {
     game: '',
     leagues: { poe1: '', poe2: '' },
     restoreClipboard: true,
-    hideOnBlur: true
+    hideOnBlur: true,
+    layout: 'split'
   },
   updates: { manifestUrl: '', checkedAt: null }
 };
@@ -191,7 +192,7 @@ function sanitize(patch) {
     const hotkeys = {};
     for (const key of Object.keys(DEFAULTS.hotkeys)) {
       const value = patch.hotkeys[key];
-      if (typeof value === 'string' && /^[A-Za-z0-9+]{1,64}$/.test(value)) hotkeys[key] = value;
+      if (typeof value === 'string' && (value === '' || /^[A-Za-z0-9+]{1,64}$/.test(value))) hotkeys[key] = value;
     }
     if (Object.keys(hotkeys).length) clean.hotkeys = hotkeys;
   }
@@ -315,9 +316,10 @@ function sanitize(patch) {
       }
       if (Object.keys(leagues).length) trade.leagues = leagues;
     }
-    if (typeof patch.trade.restoreClipboard === 'boolean') trade.restoreClipboard = patch.trade.restoreClipboard;
-    if (typeof patch.trade.hideOnBlur === 'boolean') trade.hideOnBlur = patch.trade.hideOnBlur;
-    if (Object.keys(trade).length) clean.trade = trade;
+  if (typeof patch.trade.restoreClipboard === 'boolean') trade.restoreClipboard = patch.trade.restoreClipboard;
+  if (typeof patch.trade.hideOnBlur === 'boolean') trade.hideOnBlur = patch.trade.hideOnBlur;
+  if (patch.trade.layout === 'split' || patch.trade.layout === 'stacked') trade.layout = patch.trade.layout;
+  if (Object.keys(trade).length) clean.trade = trade;
   }
 
   if (patch.window && typeof patch.window === 'object') {
