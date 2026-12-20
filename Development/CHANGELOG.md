@@ -30,6 +30,8 @@
   map (not game-art backgrounds) covering all four Conquerors of Wraeclast
   variants, with rankings, five-minute history, a backend cron, no client
   polling and no background alerts.
+- The user then asked for the War Atlas league selector to be a proper dropdown
+  menu and explicitly approved deploying the backend and publishing 1.0.30.
 
 ### Changed
 
@@ -68,17 +70,22 @@
   widen passes. Pseudo totals, rune rows and stun rows keep their old margins.
   The price row tooltip says when a held minimum starts at the exact value.
 - War Atlas: added a standalone PoE 2 window opened from the Companion rail with
-  Softcore, Hardcore, SSF and HC SSF variants. It renders a clean node-link map,
+  Softcore, Hardcore, SSF and HC SSF variants selected from a proper League
+  dropdown. It renders a clean node-link map,
   faction cards, search, quick filters, five layers, labels, pan/zoom, a frontline
   report and a five-minute timeline. The Ranking tab has Owners, Factions, Castles
   and Activity views. A Worker cron ingests all four variants every five minutes
   into D1; the client fetches only on open, manual Refresh, timeline movement or
   older-history/activity loads. There is no polling, watchlist, push or background
   alert. Backend code, migration `0002_war_atlas.sql`, admin refresh route and
-  tests live in the private `nyxih-services` repo (not deployed).
+  tests live in the private `nyxih-services` repo. The Worker is now deployed.
 - War Atlas now has its own folded-map rail icon between Market and Services.
-  The window was installed in the updated 1.0.30.0 client; the Worker/D1
-  backend is still pending deployment, so the live map is not available yet.
+  The window is installed in the updated 1.0.30.0 client; the league selector is
+  a native dropdown.
+- **Backend deployment (2026-12-20):** D1 migration `0002_war_atlas.sql` applied
+  remotely; Worker **0.2.0** deployed as version
+  `a101a1eb-a39d-4479-925e-0b7395542310`; `/health` and `/meta` report 0.2.0;
+  the `*/5 * * * *` trigger is live. One admin refresh seeded all four variants.
 
 ### Verification
 
@@ -92,13 +99,16 @@
   `warAtlasOk: true`, all price/lens flags true. The smoke opened War Atlas through
   the real Companion rail. Screenshots show the rail icon between Market and
   Services, the top-bar item name, aligned rarity/max-ilvl/ilvl/sockets/quality
-  controls with no separator dots, and the plain Unique/Currency labels.
+  controls with no separator dots, and the plain Unique/Currency labels. The
+  War Atlas check also confirms the League control is a `<select>` with all four
+  variants. A normal-mode source app run after the backend deploy loaded the live
+  map through it (99 castles / 198 links, 71 owner rows).
 - The temporary lens-on/blue/no-role smoke baseline was used and restored.
-- Local installer `dist/Nyxih-1.0.30-setup.exe` **145,612,368 bytes** (blockmap
-  **152,264 bytes**); installed **1.0.30.0**; packaged `client.js`, `price.js`,
+- Local installer `dist/Nyxih-1.0.30-setup.exe` **145,612,720 bytes** (blockmap
+  **152,280 bytes**); installed **1.0.30.0**; packaged `client.js`, `price.js`,
   `views.css`, `index.html`, the overlay bundle and `war-atlas.js` match the source
   by SHA-256. Installed smoke: **`SMOKE_OK`**, 86 screenshots, 0 renderer errors,
-  `warAtlasOk: true`, Price open **227/61 ms**; stderr **300 bytes** (four benign
+  `warAtlasOk: true`, Price open **289/75 ms**; stderr **300 bytes** (four benign
   missing-registry messages). The first installed run hit the known intermittent
   N-lens focus-poll check; the clean retry passed.
 - High-roll checks: unit tests cover T1 high rolls for normal/magic/rare, uniques
@@ -106,21 +116,22 @@
   user overrides, and the pseudo/rune/stun exclusions. A real rare preview with a
   tier-less high physical roll is not flagged. The 640-test suite includes these
   cases.
-- Backend: private suite **12/12**; the main-process client read all four variants
-  from the local dev server. A normal-mode app check against a local D1 copy with
-  real-shaped data rendered 99 castles / 198 links and 71 owner rows, all four
-  variants, 0 renderer errors. The Worker/D1 candidate is still **not deployed**.
+- Backend: private suite **12/12**. Worker **0.2.0** and migration `0002` are
+  deployed; the admin refresh seeded all four variants, live reads return SC 99 /
+  HC 96 / SSF 99 / HC SSF 49, the real source app loaded the live map through the
+  new League dropdown (99 castles / 198 links, 71 owner rows), and the five-minute
+  cron was observed adding a second reading at 20:50 UTC (with an SC capture
+  event).
 - User state restored after both source and installed smoke runs; Regex 2 files
   byte-identical; the installed 1.0.30.0 app was relaunched and is running with the
   original settings.
 
 ### Status
 
-- **Local test candidate (not pushed or published).** Public stable remains
-  1.0.29. The installed 1.0.30.0 build now includes War Atlas, the rail icon, the
-  fixed price-card header and the high-roll exact-minimum rule. The War Atlas
-  Worker migration/code is not deployed, so the live map still needs that backend
-  step. Ask before deploying the backend or tagging/publishing 1.0.30.
+- **Ready to publish as 1.0.30.** Public stable remains 1.0.29 until this release
+  is tagged. The installed 1.0.30.0 build includes War Atlas, the rail icon, the
+  League dropdown, the fixed price-card header and the T1/unique high-roll rule;
+  the Worker/D1 War Atlas backend is live.
 
 ## 1.0.29 - 2026-12-20 — Trade Search folders/layout, editable stats, hotkey safety, update notices and Exceptional bases
 

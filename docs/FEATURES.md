@@ -35,9 +35,10 @@
   it is **T1-or-better**, across normal, magic and rare items of every class. Unique
   items have no affix tiers and count as T1. Lower non-unique tiers keep the old
   margins, as do pseudo totals, rune rows and stun rows; user minimums still win.
-- **War Atlas (installed client; backend not deployed yet):** a Path of Exile 2
-  **Conquerors of Wraeclast** window opened from the Companion rail. It has all four
-  variants, a clean node-link castle map, layer/filter/search controls, a five-minute
+- **War Atlas (live in 1.0.30):** a Path of Exile 2 **Conquerors of Wraeclast**
+  window opened from the Companion rail between Market and Services. It has all four
+  variants in a proper League dropdown, a clean node-link castle map,
+  layer/filter/search controls, a five-minute
   reading timeline and Owners/Factions/Castles/Activity rankings. The Worker stores a
   five-minute history; the client only fetches on open or manual actions and has no
   background alerts. See [WAR-ATLAS.md](WAR-ATLAS.md).
@@ -1397,12 +1398,12 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 
 ## War Atlas
 
-- **Local candidate (2026-12-20):** a standalone PoE 2 window for the
-  **Conquerors of Wraeclast** endgame map. The desktop client, its tests and the
-  private backend code are written and verified locally. The client is in the
-  installed 1.0.30.0 build; the backend migration and Worker are not deployed.
+- **Live in 1.0.30 (2026-12-20):** a standalone PoE 2 window for the
+  **Conquerors of Wraeclast** endgame map. Worker 0.2.0 and D1 migration `0002`
+  are deployed; the five-minute cron collects all four variants and the client
+  is in the installed 1.0.30.0 build.
 - **Variants:** Softcore, Hardcore, SSF and HC SSF, all collected by a
-  five-minute Worker cron and selectable in the window.
+  five-minute Worker cron and selected from a proper League dropdown.
 - **Map:** a clean Nyxih-style node-link tactical map (not game art), with
   faction cards, summary counts, search, quick filters, five map layers
   (Control, Strength, Commanders, Contested, Capture age), label toggle, pan/zoom
@@ -1565,9 +1566,7 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - **PoE2 guide:** Acts 1–6 and the leveling tips are verified through 1.0.0c +
   Hotfix/Hotfix 2; boss tactics remain community-sourced (`[C]`), not
   client-verified. PoE1 Labyrinth readiness numbers are likewise `[C]`.
-- **War Atlas (local candidate):** the Worker/D1 migration is not deployed; the
-  installed client has the War Atlas window and the price-header fixes, but the
-  live map needs that backend step. The upstream castle endpoint is undocumented, so fetch/schema
+- **War Atlas:** the upstream castle endpoint is undocumented, so fetch/schema
   handling remains defensive and can change; the league-end raw-history purge
   and compact-summary policy is not implemented yet.
 - **Other:** live **Soul Core** pricing still needs verification; 2,782

@@ -487,11 +487,8 @@ function renderChrome() {
     button.classList.toggle('is-active', active);
     button.setAttribute('aria-pressed', String(active));
   });
-  document.querySelectorAll('[data-variant]').forEach((button) => {
-    const active = button.dataset.variant === state.variant;
-    button.classList.toggle('is-active', active);
-    button.setAttribute('aria-pressed', String(active));
-  });
+  const variantSelect = byId('wa-variant-select');
+  if (variantSelect) variantSelect.value = state.variant;
   const mapView = byId('wa-map-view');
   if (mapView) mapView.hidden = state.viewTab !== 'map';
   const rankingView = byId('wa-ranking-view');
@@ -528,17 +525,13 @@ function renderChrome() {
   }
 }
 
-function renderVariantButtons() {
-  const host = byId('wa-variant-switch');
-  if (!host) return;
-  host.innerHTML = WAR_VARIANTS.map(
-    (variant) =>
-      `<button type="button" class="wa-variant-btn${
-        variant.id === state.variant ? ' is-active' : ''
-      }" data-variant="${esc(variant.id)}" aria-pressed="${variant.id === state.variant}">${esc(
-        variant.label
-      )}</button>`
+function renderVariantSelect() {
+  const select = byId('wa-variant-select');
+  if (!select) return;
+  select.innerHTML = WAR_VARIANTS.map(
+    (variant) => `<option value="${esc(variant.id)}">${esc(variant.label)}</option>`
   ).join('');
+  select.value = state.variant;
 }
 
 function renderFactions() {
@@ -1434,9 +1427,8 @@ function bindEvents() {
       renderRanking();
     });
   });
-  byId('wa-variant-switch')?.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-variant]');
-    if (button) setVariant(button.dataset.variant);
+  byId('wa-variant-select')?.addEventListener('change', (event) => {
+    setVariant(event.target.value);
   });
   byId('wa-factions')?.addEventListener('click', (event) => {
     const button = event.target.closest('[data-faction-card]');
@@ -1551,7 +1543,7 @@ function ensureInit() {
   if (state.initialized) return;
   state.initialized = true;
   loadStateFromStorage();
-  renderVariantButtons();
+  renderVariantSelect();
   const account = byId('wa-account');
   if (account) account.value = state.account;
   const layer = byId('wa-layer');

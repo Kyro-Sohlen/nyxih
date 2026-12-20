@@ -37,7 +37,8 @@ the split; any older commit in public history still contains the pre-split
 backend. The private repo starts with fresh history and is the home for all
 future backend work. The public client/tests remain compatible with backend
 0.1.2 (character-first link, optional display name, pause/resume, code-free
-initial request whisper).
+initial request whisper). Backend 0.2.0 adds War Atlas reads and a five-minute
+history cron (see [WAR-ATLAS.md](WAR-ATLAS.md)).
 
 ## Auth and identity (public contract)
 

@@ -1,13 +1,14 @@
 # Services online — live bridge contract
 
 **Status:** backend deployed 2026-12-16 and desktop/client wired live (v1.1,
-0.108.1; backend 0.1.2); desktop region settings/display removed 2026-12-17
+0.108.1; Worker updated to 0.2.0 with War Atlas on 2026-12-20); desktop region
+settings/display removed 2026-12-17
 (legacy backend region stays accepted but is never sent, exposed or shown);
 Services identity reads the **latest level-up line in Client.txt** in 1.0.2
 (full-log scan beyond the campaign tail; Link identity auto-refreshes).
 Feature spec: [SERVICES.md](SERVICES.md); backend
 architecture and the private-repo split: [SERVICES-ARCHITECTURE.md](SERVICES-ARCHITECTURE.md);
-preview history: [SERVICES-UI.md](SERVICES-UI.md).
+War Atlas: [WAR-ATLAS.md](WAR-ATLAS.md); preview history: [SERVICES-UI.md](SERVICES-UI.md).
 
 ## Live backend
 

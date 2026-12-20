@@ -21,6 +21,8 @@ test('War Atlas is wired as an on-demand window, not an auto-polling client', ()
   assert.match(html, /data-ranking-tab="castles"/);
   assert.match(html, /type="module" src="\.\/js\/war-atlas\.js"/);
   assert.match(html, /Content-Security-Policy/);
+  assert.match(html, /<select[^>]*id="wa-variant-select"/);
+  assert.doesNotMatch(html, /wa-variant-switch/);
   assert.doesNotMatch(html, /Warn me|background alert|notification/i);
 
   assert.match(script, /onWarAtlasOpen\?\.\(\(\) =>/);
@@ -29,6 +31,10 @@ test('War Atlas is wired as an on-demand window, not an auto-polling client', ()
   assert.match(script, /warAtlasView/);
   assert.match(script, /warAtlasSnapshot/);
   assert.match(script, /data-view-tab/);
+  assert.match(script, /renderVariantSelect/);
+  assert.match(script, /wa-variant-select/);
+  assert.match(script, /WAR_VARIANTS\.map/);
+  assert.doesNotMatch(script, /renderVariantButtons/);
 
   assert.match(main, /createWarAtlasWindow/);
   assert.match(main, /openWarAtlasWindow/);

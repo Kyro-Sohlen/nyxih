@@ -1,8 +1,8 @@
 # War Atlas
 
-**Status:** client installed in the local 1.0.30.0 build (2026-12-20). The
-Worker/D1 migration has **not** been deployed, so the live map still needs that
-backend step.
+**Status:** shipped in Nyxih 1.0.30 (2026-12-20). The desktop client is installed,
+Worker 0.2.0 and D1 migration `0002_war_atlas.sql` are deployed, and the
+five-minute Worker cron is live.
 
 ## What it is
 
@@ -17,7 +17,8 @@ folded-map icon). It is a normal native Nyxih window (1280×860 default,
 
 ## Variants
 
-All four Conquerors of Wraeclast variants are collected and selectable:
+All four Conquerors of Wraeclast variants are collected and selectable from the
+**League** dropdown in the window header:
 
 - Softcore — `Conquerors of Wraeclast`
 - Hardcore — `HC Conquerors of Wraeclast`
@@ -110,14 +111,14 @@ league, subject to actual event volume.
   copy and real-shaped SC/HC/SSF/HC SSF data rendered 99 nodes / 198 links and
   71 owner rows, with no renderer errors.
 - Backend service tests cover ingestion, the four variant seeds, history,
-  snapshots, events, pagination and admin refresh. The Worker and migration are
-  still undeployed.
+  snapshots, events, pagination and admin refresh. Worker 0.2.0 and migration
+  `0002` are deployed on 2026-12-20; `/health` and `/meta` report 0.2.0, the
+  admin refresh seeded all four variants, and the real desktop app loaded the
+  live map (99 castles / 198 links, 71 owner rows) through the new League
+  dropdown. The five-minute cron was observed adding the second reading at
+  20:50 UTC (with an SC capture event).
 
 ## Open items
 
-- Deploy migration `0002` and the Worker (requires explicit approval).
-- Decide whether War Atlas ships as part of 1.0.30 or a later version.
 - Decide the league-end archive summary and when raw snapshots/events are
   purged.
-- The 1.0.30.0 client is already installed; verify the live map once the backend
-  is deployed.

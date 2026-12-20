@@ -30,7 +30,12 @@
           <button class="wa-top-tab" type="button" data-view-tab="ranking" aria-pressed="false">Ranking</button>
         </nav>
         <div class="wa-top-controls">
-          <div class="wa-variant-switch" id="wa-variant-switch" role="group" aria-label="League variant"></div>
+          <label class="wa-variant-field" for="wa-variant-select">
+            <span class="wa-variant-label">League</span>
+            <span class="wa-select-wrap">
+              <select class="wa-variant-select" id="wa-variant-select" aria-label="War Atlas league"></select>
+            </span>
+          </label>
           <button class="wa-btn" id="wa-refresh" type="button" title="Fetch the latest stored reading">Refresh</button>
           <span class="wa-updated" id="wa-updated">—</span>
           <button class="wa-icon-btn" id="wa-close" type="button" title="Close" aria-label="Close">✕</button>

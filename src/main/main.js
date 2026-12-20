@@ -9457,7 +9457,9 @@ let priceTrapOk = false;
         nodes: document.querySelectorAll('#wa-map .wa-node').length,
         factions: document.querySelectorAll('[data-faction-card]').length,
         updated: document.getElementById('wa-updated')?.textContent || '',
-        ranking: !!document.querySelector('[data-view-tab="ranking"]')
+        ranking: !!document.querySelector('[data-view-tab="ranking"]'),
+        variantTag: document.getElementById('wa-variant-select')?.tagName || '',
+        variantOptions: document.querySelectorAll('#wa-variant-select option').length
       })`);
       await capture(warAtlasWindow, 'war-atlas-map');
       await warAtlasWindow.webContents.executeJavaScript(
@@ -9474,6 +9476,8 @@ let priceTrapOk = false;
         warAtlasInitial.nodes === 6 &&
         warAtlasInitial.factions === 3 &&
         warAtlasInitial.ranking &&
+        warAtlasInitial.variantTag === 'SELECT' &&
+        warAtlasInitial.variantOptions === 4 &&
         warAtlasInitial.updated.includes('Updated') &&
         warAtlasRanking.rows === 3 &&
         warAtlasRanking.tabs === 4;

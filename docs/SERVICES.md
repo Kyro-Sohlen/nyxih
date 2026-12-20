@@ -18,7 +18,7 @@ title/description, Game & League sit in a separate card, and Publish moves
 under the live preview as a matte-green button. See
 [`SERVICES-UI.md`](SERVICES-UI.md). **1.0.0** (2026-12-17) is the first stable
 release of Nyxih, including this Services UI.
-The backend (v0.1.2) runs at `https://services.nyxih.com` (fallback
+The backend (v0.2.0) runs at `https://services.nyxih.com` (fallback
 `nyxih-services.kyro-sohlen.workers.dev`). Its source, migrations and
 deployment runbook live in the private `Kyro-Sohlen/nyxih-services` repo; the
 public repo keeps the client, the public API contract and client tests. The
