@@ -1,0 +1,66 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+const read = (relative) => fs.readFileSync(new URL(`../${relative}`, import.meta.url), 'utf8');
+
+test('War Atlas is wired as an on-demand window, not an auto-polling client', () => {
+  const html = read('src/renderer/war-atlas.html');
+  const script = read('src/renderer/js/war-atlas.js');
+  const main = read('src/main/main.js');
+  const preload = read('src/preload/preload.js');
+  const ipc = read('src/main/ipc.js');
+  const index = read('src/renderer/index.html');
+  const app = read('src/renderer/js/app.js');
+  const overlay = read('src/renderer/js/overlay-host.js');
+  const build = read('scripts/build-overlay-bundles.mjs');
+
+  assert.match(html, /id="wa-map"/);
+  assert.match(html, /id="wa-ranking-view"/);
+  assert.match(html, /data-ranking-tab="owners"/);
+  assert.match(html, /data-ranking-tab="castles"/);
+  assert.match(html, /type="module" src="\.\/js\/war-atlas\.js"/);
+  assert.match(html, /Content-Security-Policy/);
+  assert.doesNotMatch(html, /Warn me|background alert|notification/i);
+
+  assert.match(script, /onWarAtlasOpen\?\.\(\(\) =>/);
+  assert.match(script, /void loadView\(\);/);
+  assert.doesNotMatch(script, /setInterval\s*\(/);
+  assert.match(script, /warAtlasView/);
+  assert.match(script, /warAtlasSnapshot/);
+  assert.match(script, /data-view-tab/);
+
+  assert.match(main, /createWarAtlasWindow/);
+  assert.match(main, /openWarAtlasWindow/);
+  assert.match(main, /warAtlasView: \(payload = \{\}\)/);
+  assert.match(preload, /openWarAtlas/);
+  assert.match(preload, /warAtlasView/);
+  assert.match(preload, /onWarAtlasOpen/);
+  assert.match(ipc, /nyxih:war-atlas:view/);
+  assert.match(index, /id="rail-war-atlas"/);
+  assert.match(app, /openWarAtlas/);
+  assert.match(overlay, /\.wa-top/);
+  assert.match(build, /\['war-atlas', 'war-atlas\.html'\]/);
+});
+
+test('War Atlas renders the map and ranking tables from the core model', () => {
+  const script = read('src/renderer/js/war-atlas.js');
+  const css = read('src/renderer/styles/war-atlas.css');
+  for (const token of [
+    'rankingOwnersHtml',
+    'rankingFactionsHtml',
+    'rankingCastlesHtml',
+    'rankingActivityHtml',
+    'Latest captures',
+    'Change feed'
+  ]) {
+    assert.match(script, new RegExp(token));
+  }
+  assert.match(script, /button.*data-castle-pick|data-castle-pick/);
+  assert.match(script, /loadMoreEvents/);
+  assert.match(script, /ownerRanking/);
+  assert.match(script, /deriveWarAtlas/);
+  assert.match(css, /\.wa-map\s*\{[\s\S]*?width:\s*100%/);
+  assert.match(css, /\.wa-node-label\s*\{[\s\S]*?font-size:\s*13px/);
+  assert.match(css, /\.wa-ranking-tab/);
+});

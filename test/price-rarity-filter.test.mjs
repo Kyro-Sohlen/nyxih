@@ -339,3 +339,43 @@ test('explicit any preview stays an ordinary preview', async () => {
     fs.rmSync(cacheDir, { recursive: true, force: true });
   }
 });
+
+test('rarity controls keep a fixed column and ilvl/sockets have no dot separator', async () => {
+  const cacheDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nyxih-rarity-layout-'));
+  try {
+    fs.writeFileSync(
+      path.join(cacheDir, 'trade-stats-poe2.json'),
+      JSON.stringify({ fetchedAt: Date.now(), groups: [] }),
+      'utf8'
+    );
+    const preview = await priceCheckWithRarities({
+      itemText: exceptionalArmour,
+      league: 'Conquerors of Wraeclast',
+      game: 'poe2',
+      cacheDir,
+      previewOnly: true,
+      exactBase: true
+    });
+    const html = renderPrice(renderCtx(preview));
+    const views = fs.readFileSync(new URL('../src/renderer/styles/views.css', import.meta.url), 'utf8');
+
+    // The fixed grid slot keeps max ilvl in one place for checklist and plain
+    // rarity labels; the pseudo-element replaces a missing checkbox.
+    assert.match(
+      views,
+      /\.item-title-line\.item-rarity-line\s*\{[\s\S]*?display:\s*grid;[\s\S]*?grid-template-columns:\s*70px max-content;/
+    );
+    assert.match(
+      views,
+      /\.item-title-line\.item-rarity-line > \.inline-rarity-plain::before\s*\{[\s\S]*?width:\s*14px;/
+    );
+
+    // ilvl and sockets are adjacent controls now; later subtitle controls keep
+    // their separators.
+    assert.doesNotMatch(html, /<\/span>\s*·\s*<span class="inline-socket/);
+    assert.match(html, /<\/span> <span class="inline-socket/);
+    assert.match(html, /<\/span> · <span class="inline-ilvl inline-quality/);
+  } finally {
+    fs.rmSync(cacheDir, { recursive: true, force: true });
+  }
+});

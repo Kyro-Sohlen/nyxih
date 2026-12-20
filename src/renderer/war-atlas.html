@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Nyxih — War Atlas</title>
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/war-atlas.css" />
+  </head>
+  <body class="wa-body">
+    <div class="wa-shell">
+      <header class="wa-top">
+        <div class="wa-brand">
+          <span class="wa-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z" />
+              <path d="M9 4v13.5M15 6.5V20" />
+            </svg>
+          </span>
+          <div class="wa-brand-copy">
+            <span class="wa-eyebrow">Conquerors of Wraeclast</span>
+            <h1 class="wa-title">War Atlas</h1>
+          </div>
+        </div>
+        <nav class="wa-top-tabs" aria-label="War Atlas view">
+          <button class="wa-top-tab is-active" type="button" data-view-tab="map" aria-pressed="true">Map</button>
+          <button class="wa-top-tab" type="button" data-view-tab="ranking" aria-pressed="false">Ranking</button>
+        </nav>
+        <div class="wa-top-controls">
+          <div class="wa-variant-switch" id="wa-variant-switch" role="group" aria-label="League variant"></div>
+          <button class="wa-btn" id="wa-refresh" type="button" title="Fetch the latest stored reading">Refresh</button>
+          <span class="wa-updated" id="wa-updated">—</span>
+          <button class="wa-icon-btn" id="wa-close" type="button" title="Close" aria-label="Close">✕</button>
+        </div>
+      </header>
+
+      <div class="wa-banner" id="wa-banner" role="status" hidden></div>
+      <section class="wa-factions" id="wa-factions" aria-label="Faction summary"></section>
+      <div class="wa-summary" id="wa-summary"></div>
+
+      <main class="wa-main">
+        <section class="wa-view" id="wa-map-view">
+          <div class="wa-toolbar">
+            <label class="wa-search-wrap">
+              <span class="wa-search-icon" aria-hidden="true">⌕</span>
+              <input
+                class="wa-input"
+                id="wa-search"
+                type="search"
+                placeholder="Castle, account or x, y"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Search castles"
+              />
+            </label>
+            <div class="wa-filter-chips" id="wa-filters" aria-label="Castle filters"></div>
+            <div class="wa-toolbar-right">
+              <label class="wa-layer-wrap">
+                <span>Layer</span>
+                <select class="wa-select" id="wa-layer" aria-label="Map layer">
+                  <option value="control">Control</option>
+                  <option value="strength">Strength</option>
+                  <option value="commanders">Commanders</option>
+                  <option value="contested">Contested</option>
+                  <option value="capture-age">Capture age</option>
+                </select>
+              </label>
+              <button class="wa-btn" id="wa-labels" type="button" aria-pressed="true">Labels</button>
+            </div>
+          </div>
+
+          <div class="wa-map-layout">
+            <section class="wa-map-card" aria-label="Castle map">
+              <div class="wa-map-shell" id="wa-map-shell">
+                <svg
+                  class="wa-map"
+                  id="wa-map"
+                  viewBox="0 0 1000 620"
+                  role="img"
+                  aria-label="War Atlas castle map"
+                ></svg>
+                <div class="wa-map-controls" role="group" aria-label="Map zoom">
+                  <button class="wa-map-btn" id="wa-zoom-in" type="button" data-map-zoom="in" title="Zoom in" aria-label="Zoom in">+</button>
+                  <button class="wa-map-btn" id="wa-zoom-out" type="button" data-map-zoom="out" title="Zoom out" aria-label="Zoom out">−</button>
+                  <button class="wa-map-btn" id="wa-zoom-fit" type="button" data-map-zoom="fit" title="Fit map" aria-label="Fit map">⌂</button>
+                </div>
+                <div class="wa-map-legend" id="wa-map-legend"></div>
+                <div class="wa-map-note" id="wa-map-note"></div>
+                <div class="wa-tooltip" id="wa-tooltip" hidden></div>
+              </div>
+              <div class="wa-timeline" id="wa-timeline">
+                <div class="wa-timeline-head">
+                  <span class="wa-eyebrow">5-min history</span>
+                  <span class="wa-timeline-count" id="wa-timeline-count">—</span>
+                  <button class="wa-btn wa-btn-small" id="wa-timeline-latest" type="button">Latest</button>
+                </div>
+                <div class="wa-timeline-row">
+                  <span class="wa-timeline-end" id="wa-timeline-start">—</span>
+                  <input type="range" id="wa-timeline-range" min="0" max="0" step="1" value="0" aria-label="History reading" />
+                  <span class="wa-timeline-end" id="wa-timeline-end">—</span>
+                </div>
+                <div class="wa-timeline-foot">
+                  <span id="wa-timeline-current">—</span>
+                  <button class="wa-btn wa-btn-small" id="wa-timeline-older" type="button">Load older</button>
+                </div>
+              </div>
+            </section>
+
+            <aside class="wa-side" aria-label="Castle and faction details">
+              <div class="wa-side-content" id="wa-side-content"></div>
+              <div class="wa-account">
+                <label for="wa-account">Your account</label>
+                <input
+                  class="wa-input"
+                  id="wa-account"
+                  type="text"
+                  placeholder="Name#1234"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <div class="wa-account-note" id="wa-account-note">Saved locally. Your castles get a gold ring.</div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="wa-view wa-ranking-view" id="wa-ranking-view" hidden>
+          <div class="wa-ranking-tabs" id="wa-ranking-tabs" role="tablist" aria-label="Ranking tables">
+            <button type="button" class="wa-ranking-tab is-active" role="tab" aria-selected="true" data-ranking-tab="owners">Owners</button>
+            <button type="button" class="wa-ranking-tab" role="tab" aria-selected="false" data-ranking-tab="factions">Factions</button>
+            <button type="button" class="wa-ranking-tab" role="tab" aria-selected="false" data-ranking-tab="castles">Castles</button>
+            <button type="button" class="wa-ranking-tab" role="tab" aria-selected="false" data-ranking-tab="activity">Activity</button>
+          </div>
+          <div class="wa-ranking-body" id="wa-ranking-body"></div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="./js/war-atlas.js"></script>
+  </body>
+</html>

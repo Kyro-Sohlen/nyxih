@@ -253,6 +253,21 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:market:favorites-open', () => { ctx.openMarketFavorites?.(); return true; });
   ipcMain.handle('nyxih:market:close', () => { ctx.closeMarket?.(); return true; });
   ipcMain.handle('nyxih:market:favorites-close', () => { ctx.closeMarketFavorites?.(); return true; });
+  ipcMain.handle('nyxih:war-atlas:open', () => { ctx.openWarAtlas?.(); return true; });
+  ipcMain.handle('nyxih:war-atlas:close', () => { ctx.closeWarAtlas?.(); return true; });
+  ipcMain.handle('nyxih:war-atlas:leagues', () => callServices(ctx.warAtlasLeagues));
+  ipcMain.handle('nyxih:war-atlas:view', (_event, payload) =>
+    callServices(ctx.warAtlasView, payload && typeof payload === 'object' ? payload : {})
+  );
+  ipcMain.handle('nyxih:war-atlas:snapshot', (_event, payload) =>
+    callServices(ctx.warAtlasSnapshot, payload && typeof payload === 'object' ? payload : {})
+  );
+  ipcMain.handle('nyxih:war-atlas:history', (_event, payload) =>
+    callServices(ctx.warAtlasHistory, payload && typeof payload === 'object' ? payload : {})
+  );
+  ipcMain.handle('nyxih:war-atlas:events', (_event, payload) =>
+    callServices(ctx.warAtlasEvents, payload && typeof payload === 'object' ? payload : {})
+  );
   ipcMain.handle('nyxih:services:open', (_event, payload) => { ctx.openServices?.(payload || {}); return true; });
   ipcMain.handle('nyxih:ggg:open-account', () => { ctx.openGggAccount?.(); return true; });
   ipcMain.handle('nyxih:services:close', () => { ctx.closeServices?.(); return true; });

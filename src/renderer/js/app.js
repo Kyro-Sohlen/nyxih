@@ -603,6 +603,9 @@ function bindChrome() {
   document.querySelectorAll('[data-view]').forEach((button) => {
     button.addEventListener('click', () => setView(button.dataset.view));
   });
+  document.getElementById('rail-war-atlas')?.addEventListener('click', () => {
+    window.nyxih.openWarAtlas?.();
+  });
 
   const clickThroughButton = document.getElementById('btn-clickthrough');
   clickThroughButton?.addEventListener('click', async () => {

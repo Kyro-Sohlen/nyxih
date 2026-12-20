@@ -97,6 +97,7 @@ const {
   positionReadyToast,
   createMarketWindow,
   createServicesWindow,
+  createWarAtlasWindow,
   createIncomingRequestWindow,
   createMarketFavoritesWindow,
   createRegexBuilderWindow,  createPriceWindow,
@@ -117,6 +118,7 @@ const {
 } = require('./live-popup-data');
 const { toggleSearchWindow } = require('./search-window-bounds');
 const { registerIpc } = require('./ipc');
+const { createWarAtlasClient } = require('./war-atlas');
 const searchService = require('./trade/search-service');
 const { warmPriceData, getLeagues, resolveLeague } = require('./trade/client');
 const {
@@ -243,6 +245,8 @@ let appReadyForToast = false;
 let startupUpdateVersion = '';
 let marketWindow = null;
 let servicesWindow = null;
+let warAtlasWindow = null;
+let warAtlasClient = null;
 let servicesLogBridge = null;
 let servicesMetaCache = null;
 let servicesBridge = null;
@@ -483,7 +487,7 @@ function applyNativeThemeBackgrounds() {
   const ui = settingsStore.get().ui || {};
   const background = ThemeKit.resolveTheme(ui.theme, ui.themeRoles).vars['--bg'] || '#0b0e13';
   const windows = [
-    companionWindow, searchWindow, marketWindow, servicesWindow, marketFavoritesWindow,
+    companionWindow, searchWindow, marketWindow, servicesWindow, warAtlasWindow, marketFavoritesWindow,
     regexBuilderWindow, compareWindow, noteWindow, priceWindow,
     regexPaletteWindow, timerWindow
   ];
@@ -553,7 +557,7 @@ function snapshot() {
 function liveWindows() {
   return [
     companionWindow, iconWindow, priceWindow, tasksWindow, timerWindow,
-    noteWindow, searchWindow, marketWindow, servicesWindow, marketFavoritesWindow,
+    noteWindow, searchWindow, marketWindow, servicesWindow, warAtlasWindow, marketFavoritesWindow,
     regexBuilderWindow, compareWindow, regexPaletteWindow
   ].filter((win) => win && !win.isDestroyed());
 }
@@ -963,7 +967,7 @@ function presentCompanion() {
 
 function overlayVisible() {
   return [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow,
-    searchWindow, compareWindow, marketWindow, servicesWindow, marketFavoritesWindow,
+    searchWindow, compareWindow, marketWindow, servicesWindow, warAtlasWindow, marketFavoritesWindow,
     regexBuilderWindow].some(
     (win) => win && !win.isDestroyed() && win.isVisible()
   );
@@ -971,7 +975,7 @@ function overlayVisible() {
 
 function nyxihPanelsOpen() {
   return [companionWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow, searchWindow,
-    compareWindow, marketWindow, servicesWindow, marketFavoritesWindow, regexBuilderWindow, tasksWindow].some(
+    compareWindow, marketWindow, servicesWindow, warAtlasWindow, marketFavoritesWindow, regexBuilderWindow, tasksWindow].some(
     (win) => win && !win.isDestroyed() && win.isVisible()
   );
 }
@@ -1254,7 +1258,7 @@ function nyxihWindowFocused() {
   return (
     overlay.isInteractive() ||
     overlay.isOverlayFocused() ||
-    [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow, compareWindow, marketWindow, servicesWindow, regexBuilderWindow].some(
+    [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow, compareWindow, marketWindow, servicesWindow, warAtlasWindow, regexBuilderWindow].some(
       (win) => win && !win.isDestroyed() && win.isFocused()
     )
   );
@@ -2140,6 +2144,7 @@ function sweepHiddenWindows() {
     ['timer', timerWindow, HIDDEN_REAP_FORM_MS, null],
     ['regex-builder', regexBuilderWindow, HIDDEN_REAP_FORM_MS, null],
     ['services', servicesWindow, HIDDEN_REAP_FORM_MS, null],
+    ['war-atlas', warAtlasWindow, HIDDEN_REAP_FORM_MS, null],
     ['market-favorites', marketFavoritesWindow, HIDDEN_REAP_FORM_MS, null],
     ['note', noteWindow, HIDDEN_REAP_FORM_MS, null]
   ];
@@ -4702,6 +4707,49 @@ function closeMarketWindow() {
   syncLensVisibility();
 }
 
+function warAtlasApi() {
+  if (!warAtlasClient) {
+    if (SMOKE) {
+      const { createWarAtlasSmokeApi } = require('./war-atlas-smoke');
+      warAtlasClient = createWarAtlasSmokeApi();
+    } else {
+      warAtlasClient = createWarAtlasClient({
+        getSettings: () => settingsStore.get(),
+        env: process.env
+      });
+    }
+  }
+  return warAtlasClient;
+}
+
+async function openWarAtlasWindow() {
+  if (!warAtlasWindow || warAtlasWindow.isDestroyed()) {
+    warAtlasWindow = createWarAtlasWindow({
+      preloadPath: PRELOAD,
+      settings: settingsStore.get(),
+      onBoundsChange: (bounds) => settingsStore.update({ warAtlasWindow: bounds })
+    });
+    warAtlasWindow.on('closed', () => {
+      warAtlasWindow = null;
+    });
+  }
+  await showNativeGameWindow(warAtlasWindow);
+  // Opening is explicit user intent; the window fetches only now or on its
+  // Refresh button. It never polls.
+  sendWhenReady(warAtlasWindow, 'nyxih:war-atlas:open');
+  overlay.armActivationClick();
+}
+
+function closeWarAtlasWindow() {
+  if (!warAtlasWindow || warAtlasWindow.isDestroyed()) return;
+  warAtlasWindow.hide();
+  overlay.releaseHostFocus();
+  if (gameRunning) {
+    void returnFocusToGame();
+  }
+  syncLensVisibility();
+}
+
 async function openMarketFavorites() {
   if (!marketFavoritesWindow || marketFavoritesWindow.isDestroyed()) {
     marketFavoritesWindow = createMarketFavoritesWindow({
@@ -5584,6 +5632,7 @@ async function start() {
       insideWindow(searchWindow, 2) ||
       insideWindow(marketWindow, 2) ||
       insideWindow(servicesWindow, 2) ||
+      insideWindow(warAtlasWindow, 2) ||
       insideWindow(regexBuilderWindow, 2) ||
       insideWindow(iconWindow, 2);
     if (insideNyxih) {
@@ -5895,6 +5944,13 @@ async function start() {
     openServices: (payload) => openServicesWindow(payload || {}),
     openGggAccount: () => openGggAccountView(),
     closeServices: () => closeServicesWindow(),
+    openWarAtlas: () => openWarAtlasWindow(),
+    closeWarAtlas: () => closeWarAtlasWindow(),
+    warAtlasLeagues: () => warAtlasApi().leagues(),
+    warAtlasView: (payload = {}) => warAtlasApi().view(payload.variant, payload),
+    warAtlasSnapshot: (payload = {}) => warAtlasApi().snapshot(payload.variant, payload),
+    warAtlasHistory: (payload = {}) => warAtlasApi().history(payload.variant, payload),
+    warAtlasEvents: (payload = {}) => warAtlasApi().events(payload.variant, payload),
     servicesMeta: () => buildServicesMeta(),
     servicesStatus: () => (servicesBridge ? servicesBridgeCall('getStatus') : Promise.resolve(servicesUnavailableStatus())),
     servicesLink: (payload) => {
@@ -6484,6 +6540,7 @@ let searchCardLightOk = false;
   let searchProfileSwitchOk = false;
   let searchFeedbackOk = false;
   let accountViewOk = false;
+  let warAtlasOk = false;
   let servicesLogoOk = false;
   let servicesUnlinkedOk = false;
   let servicesLinkOk = false;
@@ -9365,6 +9422,66 @@ let priceTrapOk = false;
     closeMarketWindow();
     await wait(350);
 
+    // War Atlas: the rail button must open the standalone window, IPC must
+    // return the deterministic smoke readings, and both the map and ranking
+    // tabs must render without a network call.
+    const railWarAtlasClicked = await companionWindow.webContents.executeJavaScript(`(() => {
+      const button = document.getElementById('rail-war-atlas');
+      if (!button) return false;
+      button.click();
+      return true;
+    })()`);
+    if (railWarAtlasClicked) {
+      const started = Date.now();
+      while (Date.now() - started < 7000 && (!warAtlasWindow || warAtlasWindow.isDestroyed())) {
+        await wait(100);
+      }
+    }
+    if (!warAtlasWindow || warAtlasWindow.isDestroyed()) {
+      console.log('SMOKE_WAR_ATLAS missing window', { railWarAtlasClicked });
+    } else {
+      const started = Date.now();
+      let warAtlasNodes = 0;
+      while (Date.now() - started < 7000) {
+        try {
+          warAtlasNodes = await warAtlasWindow.webContents.executeJavaScript(
+            "document.querySelectorAll('#wa-map .wa-node').length"
+          );
+        } catch {
+          warAtlasNodes = 0;
+        }
+        if (warAtlasNodes > 0) break;
+        await wait(100);
+      }
+      const warAtlasInitial = await warAtlasWindow.webContents.executeJavaScript(`({
+        nodes: document.querySelectorAll('#wa-map .wa-node').length,
+        factions: document.querySelectorAll('[data-faction-card]').length,
+        updated: document.getElementById('wa-updated')?.textContent || '',
+        ranking: !!document.querySelector('[data-view-tab="ranking"]')
+      })`);
+      await capture(warAtlasWindow, 'war-atlas-map');
+      await warAtlasWindow.webContents.executeJavaScript(
+        "document.querySelector('[data-view-tab=\"ranking\"]').click(); true"
+      );
+      await wait(300);
+      const warAtlasRanking = await warAtlasWindow.webContents.executeJavaScript(`({
+        rows: document.querySelectorAll('#wa-ranking-body tbody tr').length,
+        tabs: document.querySelectorAll('[data-ranking-tab]').length,
+        heading: document.querySelector('#wa-ranking-body h2')?.textContent || ''
+      })`);
+      await capture(warAtlasWindow, 'war-atlas-ranking');
+      warAtlasOk =
+        warAtlasInitial.nodes === 6 &&
+        warAtlasInitial.factions === 3 &&
+        warAtlasInitial.ranking &&
+        warAtlasInitial.updated.includes('Updated') &&
+        warAtlasRanking.rows === 3 &&
+        warAtlasRanking.tabs === 4;
+      console.log('SMOKE_WAR_ATLAS', { warAtlasInitial, warAtlasRanking, warAtlasOk });
+      closeWarAtlasWindow();
+      await wait(300);
+    }
+
     /* ---------------- Services: live wiring against the SMOKE transport ---------------- */
     // Everything here runs on the deterministic in-process smoke transport and a
     // recorded game adapter: no production network, no real game input and no
@@ -11426,6 +11543,7 @@ let priceTrapOk = false;
       searchProfileSwitchOk,
       searchFeedbackOk,
       accountViewOk,
+      warAtlasOk,
       servicesLogoOk,
       servicesUnlinkedOk,
       servicesLinkOk,
@@ -11503,6 +11621,7 @@ let priceTrapOk = false;
     if (!searchGemCardOk) throw new Error('gem listing card did not show sockets, tags, description and proper stats');
     if (!searchOtherHintOk) throw new Error('PoE1 item search did not point out that Rain of Blades exists in PoE2');
     if (!searchProfileSwitchOk) throw new Error('Trade Search did not follow the game profile switch to PoE2 and back');
+    if (!warAtlasOk) throw new Error('War Atlas window did not render its map and ranking');
     if (!searchHoverOk) throw new Error('trade search mod hover changed the card layout');
     if (!searchFeedbackOk) throw new Error('trade search activity feedback did not render');
     if (!accountViewOk) throw new Error('Companion GGG account view is missing the top-bar character label, Refresh/Log out, character dropdown or Locate Client.txt');

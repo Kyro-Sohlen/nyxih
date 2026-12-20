@@ -867,6 +867,7 @@ function createMarketWindow({ preloadPath, settings = {}, onBoundsChange = null 
 /* ---------------- services window ---------------- */
 
 const SERVICES = { width: 1180, height: 820, minWidth: 980, minHeight: 640 };
+const WAR_ATLAS = { width: 1280, height: 860, minWidth: 980, minHeight: 700 };
 
 function createServicesWindow({ preloadPath, settings = {}, onBoundsChange = null }) {
   const stored = settings.servicesWindow || {};
@@ -902,6 +903,48 @@ function createServicesWindow({ preloadPath, settings = {}, onBoundsChange = nul
   });
   win.setAlwaysOnTop(false);
   win.loadFile(path.join(__dirname, '..', 'renderer', 'services.html'));
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.on('will-navigate', (event) => event.preventDefault());
+  if (onBoundsChange) rememberPosition(win, onBoundsChange);
+  return win;
+}
+
+/* ---------------- war atlas window ---------------- */
+
+function createWarAtlasWindow({ preloadPath, settings = {}, onBoundsChange = null }) {
+  const stored = settings.warAtlasWindow || {};
+  const width = clamp(Math.round(stored.width || WAR_ATLAS.width), WAR_ATLAS.minWidth, 2400);
+  const height = clamp(Math.round(stored.height || WAR_ATLAS.height), WAR_ATLAS.minHeight, 1600);
+  const position = placeOnDisplay({
+    x: stored.x,
+    y: stored.y,
+    width,
+    height,
+    fallback: (area) => ({
+      x: Math.round((area.width - width) / 2),
+      y: Math.round((area.height - height) / 2)
+    })
+  });
+  if (overlayEnabled) {
+    const win = surface('war-atlas.html', preloadPath, { ...position, width, height }, 'war-atlas');
+    if (onBoundsChange) rememberPosition(win, onBoundsChange);
+    return win;
+  }
+  const win = nativeWindow({
+    ...position,
+    width,
+    height,
+    frame: false,
+    show: false,
+    alwaysOnTop: false,
+    skipTaskbar: true,
+    fullscreenable: false,
+    backgroundColor: '#0b0f14',
+    title: 'Nyxih — War Atlas',
+    webPreferences: webPreferences(preloadPath)
+  });
+  win.setAlwaysOnTop(false);
+  win.loadFile(path.join(__dirname, '..', 'renderer', 'war-atlas.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());
   if (onBoundsChange) rememberPosition(win, onBoundsChange);
@@ -1106,6 +1149,7 @@ module.exports = {
   positionReadyToast,
   createMarketWindow,
   createServicesWindow,
+  createWarAtlasWindow,
   createIncomingRequestWindow,
   createMarketFavoritesWindow,
   createRegexBuilderWindow,

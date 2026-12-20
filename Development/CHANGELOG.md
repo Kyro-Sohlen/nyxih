@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.30 - 2026-12-20 — Price Check header and rarity/max-ilvl controls
+## 1.0.30 - 2026-12-20 — Price Check header, rarity/max-ilvl follow-up and War Atlas
 
 ### Requested
 
@@ -15,6 +15,13 @@
     using the item's item level as the starting maximum.
   - Show Unique, Gem and Currency as plain rarity labels.
   - Clicking the rarity checkbox should immediately rerun the search.
+- After the first candidate the user asked for the rarity controls to always
+  stay aligned even when there is no rarity checkbox, and for the small dot
+  before the sockets checkbox to be removed.
+- The user then asked for a **War Atlas** window: a clean node-link tactical
+  map (not game-art backgrounds) covering all four Conquerors of Wraeclast
+  variants, with rankings, five-minute history, a backend cron, no client
+  polling and no background alerts.
 
 ### Changed
 
@@ -39,6 +46,19 @@
   generic price results report max-ilvl support. Overlay bundles were regenerated.
   Version-coupled docs, manifests, smoke fixtures and licensing tests remain at
   1.0.30.
+- Rarity/max-ilvl follow-up: the rarity label area now reserves a fixed
+  checkbox-sized column, so plain Unique/Gem labels no longer shift left and the
+  max-ilvl control stays put. The old dot between the ilvl and sockets controls is
+  removed; the subtitle uses a space there instead.
+- War Atlas: added a standalone PoE 2 window opened from the Companion rail with
+  Softcore, Hardcore, SSF and HC SSF variants. It renders a clean node-link map,
+  faction cards, search, quick filters, five layers, labels, pan/zoom, a frontline
+  report and a five-minute timeline. The Ranking tab has Owners, Factions, Castles
+  and Activity views. A Worker cron ingests all four variants every five minutes
+  into D1; the client fetches only on open, manual Refresh, timeline movement or
+  older-history/activity loads. There is no polling, watchlist, push or background
+  alert. Backend code, migration `0002_war_atlas.sql`, admin refresh route and
+  tests live in the private `nyxih-services` repo (not deployed).
 
 ### Verification
 
@@ -54,18 +74,33 @@
   and restored. Screenshots show the top-bar name, the custom rarity and max-ilvl
   controls, plain Unique/Currency labels, and the Currency card.
 - Local installer `dist/Nyxih-1.0.30-setup.exe` **145,568,204 bytes** (blockmap
-  **152,206 bytes**); installed **1.0.30.0**; packaged code files match source.
+  **152,206 bytes**); installed **1.0.30.0**; packaged code files matched the source
+  at that point.
   Installed smoke: **`SMOKE_OK`**, 0 renderer errors, 84 screenshots, Price open
   243/65 ms; stderr 2,205 bytes (repeated existing F5 custom-hideout
   hotkey-conflict logs plus four benign missing-registry messages).
 - User state restored after both source and installed smoke runs; Regex 2 files
   byte-identical; the installed 1.0.30.0 app was relaunched and is running with the
   original settings.
+- **Follow-up after the local 1.0.30 build:** `node --test test/*.test.mjs`
+  **635/635 tests**; overlay audit 129; `validate:data` 2 files valid / 31 warnings.
+  Source smoke final **`SMOKE_OK`**, 86 screenshots, 0 renderer errors,
+  `warAtlasOk: true`, all price/lens flags true. The War Atlas smoke opened the
+  real window through the Companion rail. A normal-mode app check against a local
+  D1 copy with real-shaped data rendered 99 castles / 198 links and 71 owner rows,
+  with all four variants and no renderer errors. The private backend suite passed
+  12/12 tests and the main-process client read all four variants from the local dev
+  server.
+  The earlier installer's packaged files matched the source **at that point**; it
+  does not include the War Atlas or alignment follow-up.
 
 ### Status
 
 - **Local test candidate (not pushed or published).** Public stable remains
-  1.0.29. Ask the user to test before committing a release.
+  1.0.29. Source now includes War Atlas and the header-alignment follow-up; the
+  installed 1.0.30.0 build and existing installer predate them. The War Atlas
+  Worker migration/code is not deployed. Ask before deploying the backend,
+  rebuilding/installing, or tagging/publishing 1.0.30.
 
 ## 1.0.29 - 2026-12-20 — Trade Search folders/layout, editable stats, hotkey safety, update notices and Exceptional bases
 

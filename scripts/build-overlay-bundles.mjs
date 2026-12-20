@@ -15,6 +15,7 @@ const surfaces = [
   ['search', 'search.html'],
   ['market', 'market.html'],
   ['services', 'services.html'],
+  ['war-atlas', 'war-atlas.html'],
   ['market-favorites', 'market-favorites.html'],
   ['regex-builder', 'regex-builder.html']
 ];

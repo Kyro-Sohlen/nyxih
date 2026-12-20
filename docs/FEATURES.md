@@ -25,6 +25,16 @@
 - **Exceptional bases:** Exceptional base-mode pricing still defaults to Normal rarity
   (now through the item's own rarity checkbox) and keeps the underlying trade base plus
   the exceptional quality/socket filter.
+- **Header alignment follow-up:** the rarity check-button and plain rarity labels now
+  reserve a fixed checkbox column, so the max-ilvl control no longer jumps when an item
+  has no rarity checkbox; the plain labels line up with the ilvl row. The small dot
+  between ilvl and the sockets checkbox was removed.
+- **War Atlas (source candidate; backend not deployed yet):** a Path of Exile 2
+  **Conquerors of Wraeclast** window opened from the Companion rail. It has all four
+  variants, a clean node-link castle map, layer/filter/search controls, a five-minute
+  reading timeline and Owners/Factions/Castles/Activity rankings. The Worker stores a
+  five-minute history; the client only fetches on open or manual actions and has no
+  background alerts. See [WAR-ATLAS.md](WAR-ATLAS.md).
 - Everything in 1.0.29 remains.
 
 ## 1.0.29 highlights (2026-12-20)
@@ -1373,6 +1383,31 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
     [docs/SERVICES-UI.md](SERVICES-UI.md) and
     [docs/SERVICES-CLIENT-LOG.md](SERVICES-CLIENT-LOG.md).
 
+## War Atlas
+
+- **Source candidate (2026-12-20):** a standalone PoE 2 window for the
+  **Conquerors of Wraeclast** endgame map. The desktop client, its tests and the
+  private backend code are written and verified locally; the backend migration
+  and Worker are not deployed and the client is not in the installed 1.0.30.0
+  build.
+- **Variants:** Softcore, Hardcore, SSF and HC SSF, all collected by a
+  five-minute Worker cron and selectable in the window.
+- **Map:** a clean Nyxih-style node-link tactical map (not game art), with
+  faction cards, summary counts, search, quick filters, five map layers
+  (Control, Strength, Commanders, Contested, Capture age), label toggle, pan/zoom
+  and a frontline report.
+- **Rankings:** Owners, Factions, Castles and Activity tabs; owner ranking is
+  by current holdings then commanders. Captures and flag changes feed the
+  activity history and "captures seen" counts.
+- **History:** stored five-minute readings, previous-reading comparisons,
+  flag events and older-history/older-activity buttons. The backend keeps raw
+  readings during the league; the league-end compact summary/purge policy is
+  still to be chosen.
+- **Refresh policy:** the client fetches only on window open, manual Refresh,
+  timeline moves, or older-history/activity loads. There is no polling,
+  watchlist, push or background alert.
+- **Details:** [WAR-ATLAS.md](WAR-ATLAS.md).
+
 ## 2. Windows and interaction
 
 - **Lens (S icon):** always-available entry point; remembers position.
@@ -1382,6 +1417,7 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   saved runs (no map auto-start).
 - **Price popup:** first open is centered on the active display’s work area; once moved, the remembered position wins.
 - **Regex palette:** two-pane always-on-top palette — category rail (All, your categories, Uncategorized) and saved regex names; both scroll independently, the category selection is remembered, and click a name to paste it into the game search field. 440×440 default, min 140×220; at ≤280px the category rail stacks above the regex list so it stays usable when narrow.
+- **War Atlas:** 1280×860 default (min 980×700), opened from the Companion rail; remembers position/size. It does not run or poll while closed.
 - **Note editor:** remembers position and size.
 - **Click-through mode:** clicks pass to the game; default hotkey `Ctrl+Shift+Space`.
 - **Show/hide overlay:** `Ctrl+Shift+H`.
@@ -1518,6 +1554,11 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - **PoE2 guide:** Acts 1–6 and the leveling tips are verified through 1.0.0c +
   Hotfix/Hotfix 2; boss tactics remain community-sourced (`[C]`), not
   client-verified. PoE1 Labyrinth readiness numbers are likewise `[C]`.
+- **War Atlas (local candidate):** the Worker/D1 migration is not deployed; the
+  installed 1.0.30.0 build predates the War Atlas source and the header-alignment
+  follow-up. The upstream castle endpoint is undocumented, so fetch/schema
+  handling remains defensive and can change; the league-end raw-history purge
+  and compact-summary policy is not implemented yet.
 - **Other:** live **Soul Core** pricing still needs verification; 2,782
   modifiers are unmapped; `npm run validate:data` reports pre-existing PoE1
   campaign JSON shape warnings (`act9`/`act10`).

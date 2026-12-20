@@ -1332,7 +1332,21 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
            <input class="inline-ilvl-input" type="number" min="1" max="6" step="1" value="${esc(linksValue)}" data-min="socket.links" aria-label="Minimum Links" ${linksOn ? '' : 'disabled'} />
          </span>`
       : '';
-  const subtitle = [ilvlEditor, socketEditor, qualityEditor, linksEditor, ...flags.map(esc)].filter(Boolean).join(' · ');
+  const subtitleParts = [
+    { html: ilvlEditor, kind: 'ilvl' },
+    { html: socketEditor, kind: 'socket' },
+    { html: qualityEditor, kind: 'quality' },
+    { html: linksEditor, kind: 'links' },
+    ...flags.map((flag) => ({ html: esc(flag), kind: 'flag' }))
+  ].filter((part) => part.html);
+  const subtitle = subtitleParts.reduce((out, part, index) => {
+    if (!out) return part.html;
+    const previous = subtitleParts[index - 1];
+    // Keep the socket control tight against its ilvl neighbour; the dot was
+    // visual noise between two adjacent checkbox controls.
+    const separator = previous.kind === 'ilvl' && part.kind === 'socket' ? ' ' : ' · ';
+    return `${out}${separator}${part.html}`;
+  }, '');
   const grantedSkills = Array.isArray(item.grantedSkills) ? item.grantedSkills : [];
   const grantedLabel = grantedSkills
     .map((skill) => `${skill.level ? `Level ${skill.level} ` : ''}${skill.name}`)

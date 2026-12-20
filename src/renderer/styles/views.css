@@ -324,9 +324,23 @@
 }
 
 .item-title-line.item-rarity-line {
+  display: grid;
+  grid-template-columns: 70px max-content;
   align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+  column-gap: 10px;
+  row-gap: 0;
+  flex-wrap: nowrap;
+}
+
+/* Plain rarity labels (Unique/Gem) have no real checkbox, but still occupy
+   the same checkbox slot so the label and the max-ilvl control never jump. */
+.item-title-line.item-rarity-line > .inline-rarity-plain::before {
+  content: "";
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid transparent;
 }
 
 .item-subtitle {

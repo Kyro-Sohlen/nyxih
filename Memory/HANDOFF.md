@@ -2,15 +2,70 @@
 
 **Last updated:** 2026-12-20 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.29** — published 2026-12-20 16:34 UTC (17:34 CET)
-**Working tree / main:** local **1.0.30 test candidate** (unpushed); public origin/main is `e067e602` (the 1.0.29 release record), latest published tag is `v1.0.29`.
+**Working tree / main:** local **1.0.30 test candidate** (unpushed) now includes the War Atlas source and the Price Check header-alignment follow-up; public origin/main is `e067e602` (the 1.0.29 release record), latest published tag is `v1.0.29`.
 **Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.29`; installed app is the 1.0.30.0 local test candidate
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.29
-**Installed app:** 1.0.30.0 local build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (built from `dist`; product files match the 1.0.30 source; running for the user with the original settings restored)
+**Installed app:** 1.0.30.0 local build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (from the earlier 1.0.30 installer; running for the user with the original settings restored). It does **not** include the War Atlas source or the later header-alignment follow-up described below.
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
 
 ## 1.0.30 — local test candidate (not published)
+
+> The installer and installed 1.0.30.0 build described below are the first 1.0.30
+> candidate. The source follow-up in the next subsection is newer and is not in
+> that installer or installed build.
+
+### Latest source follow-up (2026-12-20 evening): War Atlas + Price Check alignment
+
+- **Requested:** the user asked that rarity/max-ilvl controls stay in fixed
+  positions even when a rarity has no checkbox, and that the dot before the
+  sockets control be removed. They then asked for a **War Atlas**: a clean
+  node-link tactical map (not custom game-art backgrounds) for all four
+  Conquerors of Wraeclast variants (Softcore, Hardcore, SSF, HC SSF), with
+  ranking, five-minute history and a backend cron. They explicitly ruled out
+  client auto-refresh/polling and background alerts/watchlists because those are
+  too costly.
+- **Changed:** Price Check rarity line is a fixed two-column grid with a
+  checkbox-sized ghost slot for plain labels; the ilvl-to-sockets separator is a
+  space, not a dot. New public War Atlas window (`war-atlas.html/js/core/css`),
+  main client/window/IPC/preload/settings wiring, Companion rail button, overlay
+  bundle entry and smoke fixture/checks. Private backend candidate 0.2.0 adds
+  `war-atlas.js`, migration `0002_war_atlas.sql` (`war_snapshots`, `war_events`),
+  public read routes, an `ADMIN_TOKEN` refresh route and a five-minute cron.
+  New docs: `docs/WAR-ATLAS.md`; README/FEATURES/CHANGELOG/HANDOFF updated.
+- **Map/ranking decisions:** clean dark tactical grid with red Ezomyte shields,
+  gold Maraketh diamonds and teal Karui circles; all four variants; search,
+  quick filters, five layers, labels, pan/zoom, faction cards/frontline report,
+  timeline and account highlight. Ranking tabs: Owners, Factions, Castles,
+  Activity. Owner ranking is by current holdings then commanders.
+- **Refresh policy:** client fetches only on window open, manual Refresh,
+  timeline movement, or older-history/activity loads. Five-minute Worker cron
+  ingests all four variants. No client timer, polling, watchlist, push or alerts.
+- **Verified:** public suite **635/635**; overlay audit **129**; `validate:data`
+  2 files valid / 31 warnings. Final source smoke **`SMOKE_OK`**, 86 shots, 0
+  renderer errors, `warAtlasOk: true`, all price/lens flags true; it opened the
+  War Atlas through the real Companion rail. A normal-mode app run against a
+  local D1 copy with real-shaped data rendered 99 castles / 198 links and 71
+  owner rows, all four variants, 0 renderer errors
+  (`.smoke/war-atlas-native-map.png`, `.smoke/war-atlas-native.png`). The
+  private backend suite passed **12/12**; the main-process client read all four
+  variants and snapshot/history/events from the local dev server. Wrangler TOML
+  parses and declares the five-minute cron. Live ingest checks produced SC 99 /
+  HC 96 / SSF 99 / HC SSF 48 castles (counts vary with the live league data).
+- **Not verified:** remote D1 migration/cron/Worker deploy; the installed
+  1.0.30.0 build still lacks these source changes. No new installer was built.
+- **Open / next:** ask before applying `0002` and deploying Worker 0.2.0; after
+  that, rebuild/install the client. Decide whether War Atlas ships in 1.0.30 or
+  a later version. Decide the league-end compact summary and when raw
+  snapshots/events are purged (currently retained).
+- **State:** source smoke used the temporary lens-on/blue/no-role baseline. User
+  state was restored afterwards from
+  `.smoke/backup-before-war-atlas-smoke-20261220-204238`; Regex 2 files
+  byte-identical; original settings (lens off, highlighted role) restored; the
+  earlier installed 1.0.30.0 app was relaunched and is running.
+- **Notes:** the agent shell may have `ELECTRON_RUN_AS_NODE=1`; clear it before
+  launching Electron/apps or they can exit as Node instead of opening the GUI.
 
 - **Requested:** the user said item rarity (white/Normal, Magic or Rare) matters when
   price checking. After the first rarity-filter candidate they revised the layout:
@@ -45,7 +100,8 @@
   name, the custom Rarity check control and max ilvl control, the unique and currency
   plain label style and the Currency card's label (gem's plain label is covered by tests).
 - **Installed verification:** local `dist/Nyxih-1.0.30-setup.exe` 145,568,204 bytes
-  (blockmap 152,206); installed **1.0.30.0**; packaged code files match source; installed
+  (blockmap 152,206); installed **1.0.30.0**; packaged code files matched the source at
+  that point; installed
   smoke `SMOKE_OK` (0 renderer errors, 84 shots, Price open 243/65 ms; stderr 2,205 bytes:
   repeated existing F5 custom-hideout hotkey-conflict logs plus four benign
   missing-registry messages). User state restored after both smoke runs; Regex 2 files
