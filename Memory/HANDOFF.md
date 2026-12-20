@@ -13,45 +13,52 @@
 ## 1.0.30 — local test candidate (not published)
 
 - **Requested:** the user said item rarity (white/Normal, Magic or Rare) matters when
-  price checking and asked for a checkbox option for each, checked by default. On
-  clarification they chose **only the item's own rarity checked by default**, with the
-  other boxes available to add or remove.
-- **Changed:** Price Check's filter card now has a colored **Rarity** row with
-  **Normal**, **Magic** and **Rare** checkboxes above the existing filters. The row and
-  its query behaviour appear for normal/magic/rare items on the general trade search;
-  uniques, gems, currency, warrants, cluster jewels and Wombgifts keep their existing
-  paths and hide it. Normal/magic/rare items now default their trade query to their own
-  rarity (Exceptional base mode therefore still defaults to Normal). One checked rarity
-  uses that option, all three use GGG's `nonunique`, and exactly two run two searches
-  and merge listings, totals and the price summary. The footer trade shortcuts are
-  disabled for a merged two-rarity result because the trade site cannot express the
-  pair; every listing's own buttons still work. The choice resets to the item's rarity
-  for each new item, toggling marks the search dirty, and the last checked rarity cannot
-  be unchecked. Version-coupled docs, manifests, fixtures and licensing tests are at
-  1.0.30.
-- **Verified:** 622/622 tests; overlay audit 129 checks; validate:data 2 files / 31
-  warnings. Live GGG check: normal Knight Armour returned 313 listings with
-  `rarity: normal` in its query; Normal+Magic returned a merged 1,124 total and 10
-  listings (`rarityUnion: true`, empty URL/queryBody). Source smoke final retry
-  `SMOKE_OK` (0 renderer errors, 84 shots, all price/lens flags true). The first run
-  used the user's lens-off setting and failed the lens check; after setting the temporary
-  lens-on/blue/no-role baseline, two runs hit the known intermittent N-lens stale-focus
-  check and the next retry passed. `.smoke/nyxih-price.png` shows the Rarity row with
-  **Rare** checked for the rare Two-Toned Boots.
-- **Installed verification:** local `dist/Nyxih-1.0.30-setup.exe` 145,567,603 bytes
-  (blockmap 152,233); installed **1.0.30.0**; packaged code files match source; installed
-  smoke `SMOKE_OK` (0 renderer errors, 84 shots, Price open 255/77 ms; stderr 300 bytes,
-  four benign missing-registry messages). User state restored after both smoke runs;
-  Regex 2 files byte-identical; the installed 1.0.30.0 app was relaunched and is running
-  with the original settings (lens off, highlighted role).
+  price checking. After the first rarity-filter candidate they revised the layout:
+  - Move the item name to the window header where **Price Check** was.
+  - In the old name slot show only the item's own rarity with the same custom
+    check-button style as ilvl (not colored, not a native white checkbox); unchecking
+    searches **any** rarity, and clicking it searches immediately.
+  - Put a **max ilvl** check-button and value right after the rarity, unchecked by
+    default, using the item's item level as the starting maximum.
+  - Show Unique, Gem and Currency as plain rarity labels, no checkbox.
+- **Changed:** the price window header now shows the current item name (rarity-colored)
+  and no longer shows "Price Check"; the card header no longer repeats the item name.
+  The earlier multi-checkbox Normal/Magic/Rare row and its combined-search UI were
+  removed. For normal/magic/rare items on the general trade search, the card header has
+  the item's own rarity with an ilvl-style check button: checked by default, unchecked
+  sends no rarity filter (Any), and clicking immediately reruns the search. Unique,
+  Gem, Currency and paths without a supported rarity filter (warrants, cluster jewels,
+  Wombgifts) use a plain muted rarity label. A custom max ilvl check-button/input follows
+  it; it starts unchecked, shows the item's item level, sends an upper ilvl bound even
+  with no minimum, and survives Stats/Base mode switches. The min ilvl control remains.
+  Currency cards now show the plain **Currency** rarity label instead of repeating the
+  currency name. The query pipeline supports explicit Any and max-only item-level
+  filters. Overlay bundles regenerated; version-coupled docs, manifests, fixtures and
+  licensing tests remain at 1.0.30.
+- **Verified:** 625/625 tests; overlay audit 129 checks; validate:data 2 files / 31
+  warnings. Live GGG check: normal Knight Armour default returned 312 listings with
+  query rarity `normal`; explicit Any returned 10,000 (no rarity option); max-ilvl-only
+  returned 7 listings with `type_filters.ilvl: { max: 45 }` and rarity `normal`. Source
+  smoke final retry `SMOKE_OK` (0 renderer errors, 84 shots, all price/lens flags true);
+  the first run hit the known intermittent N-lens WindowFromPoint check. The temporary
+  lens-on/blue/no-role baseline was used and restored. Screenshots show the top-bar item
+  name, the custom Rarity check control and max ilvl control, the unique and currency
+  plain label style and the Currency card's label (gem's plain label is covered by tests).
+- **Installed verification:** local `dist/Nyxih-1.0.30-setup.exe` 145,568,204 bytes
+  (blockmap 152,206); installed **1.0.30.0**; packaged code files match source; installed
+  smoke `SMOKE_OK` (0 renderer errors, 84 shots, Price open 243/65 ms; stderr 2,205 bytes:
+  repeated existing F5 custom-hideout hotkey-conflict logs plus four benign
+  missing-registry messages). User state restored after both smoke runs; Regex 2 files
+  byte-identical; the installed 1.0.30.0 app was relaunched and is running with the
+  original settings (lens off, highlighted role).
 - **Status:** **local 1.0.30 test candidate only — not pushed or published.** Public
   stable is still 1.0.29. `version.json` and its download links are already bumped to
   1.0.30 for the future release, so do not push this tree to `main` until the release is
   actually being cut. Ask the user to test; do not tag/publish 1.0.30 without confirmation.
-- **Backups:** `.smoke/backup-before-rarity-source-smoke-20261220-180329`;
-  `.smoke/backup-before-rarity-install-20261220-181710`. The installed app is running;
-  the local 1.0.30 installer and its app-dir smoke captures are under ignored build/app
-  paths.
+- **Backups:** `.smoke/backup-before-rarity-layout-smoke-20261220-192113`;
+  `.smoke/backup-before-rarity-layout-install-20261220-192830`. The installed app is
+  running; the local 1.0.30 installer and its app-dir smoke captures are under ignored
+  build/app paths.
 
 ## 1.0.29 — released 2026-12-20
 

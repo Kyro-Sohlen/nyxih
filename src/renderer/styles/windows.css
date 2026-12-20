@@ -86,10 +86,34 @@
   -webkit-app-region: drag;
 }
 
-.popup-head .eyebrow {
+.popup-head .popup-item-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--title);
-  font-size: 17px !important;
-  letter-spacing: 0.12em;
+}
+
+.popup-head .popup-item-name.rarity-normal {
+  color: var(--poe-rarity-normal, #c9ccd1);
+}
+
+.popup-head .popup-item-name.rarity-magic {
+  color: var(--poe-rarity-magic, #7996fc);
+}
+
+.popup-head .popup-item-name.rarity-rare {
+  color: var(--poe-rarity-rare, #fcdf54);
+}
+
+.popup-head .popup-item-name.rarity-unique {
+  color: var(--poe-rarity-unique, #ee6815);
+}
+
+.popup-head .popup-item-name.rarity-currency {
+  color: var(--currency-text, var(--poe-rarity-currency, #a99c80));
 }
 
 .popup-actions {
@@ -562,20 +586,12 @@
   align-items: flex-start;
 }
 
-.currency-name {
+.currency-rarity {
   flex: 1 1 auto;
   min-width: 0;
-  padding: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-family: var(--font-currency);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  padding-top: 2px;
 }
 
 .currency-side {

@@ -4,7 +4,7 @@
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-20",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.30 — Price Check now has Normal, Magic and Rare rarity checkboxes. The item's own rarity is checked by default; add or remove rarities before searching. Single rarities and all three use one trade query; exactly two run a merged search. Everything in 1.0.29 remains.",
+  "notes": "Nyxih 1.0.30 — the item name now sits in the Price Check window header; the card header shows the item's own rarity with an ilvl-style checkbox (uncheck to search any rarity, click to search immediately) and a max ilvl checkbox/field that starts off. Unique, Gem and Currency show plain rarity labels. Everything in 1.0.29 remains.",
   "downloads": {
     "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.30-portable.exe",
     "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.30-setup.exe"

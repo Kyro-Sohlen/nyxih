@@ -1,60 +1,66 @@
 # Changelog
 
-## 1.0.30 - 2026-12-20 — Price Check rarity checkboxes
+## 1.0.30 - 2026-12-20 — Price Check header and rarity/max-ilvl controls
 
 ### Requested
 
-- The user said the item's rarity (white/Normal, Magic or Rare) matters when
-  price checking and asked for check options for these, checked by default.
-  On clarification they chose: **only the item's own rarity is checked by
-  default**, with the other rarity boxes available to add or remove before
-  searching.
+- The user said item rarity (white/Normal, Magic or Rare) matters when price
+  checking. After the first rarity-filter candidate they asked for a cleaner
+  layout:
+  - Move the item name into the window header where **Price Check** was.
+  - In the old name slot show only the item's own rarity with the same custom
+    check-button style as ilvl (not colored, not native white checkboxes);
+    unchecking searches **any** rarity.
+  - Put a **max ilvl** checkbox right after the rarity, unchecked by default,
+    using the item's item level as the starting maximum.
+  - Show Unique, Gem and Currency as plain rarity labels.
+  - Clicking the rarity checkbox should immediately rerun the search.
 
 ### Changed
 
-- Price Check's filter card now has a **Rarity** row with **Normal**, **Magic**
-  and **Rare** checkboxes for normal, magic and rare items on the general trade
-  search. The row is hidden for uniques, gems, currency, warrants and the
-  special cluster-jewel and Wombgift paths, which do not share that generic
-  rarity market.
-- Normal, magic and rare items now default their trade query to their own
-  rarity. This replaces the old no-rarity filter for rares and magics; Exceptional
-  base mode still defaults to Normal (now through the item's own rarity).
-- One checked rarity uses that trade option, all three use GGG's `nonunique`
-  option, and exactly two run two searches and merge listings, totals and the
-  price summary. Because the trade site cannot represent the pair, the footer
-  **Open in Trade** / **Open in browser** shortcuts are disabled for a merged
-  two-rarity result; every listing's own trade buttons still work.
-- The checkbox selection resets to the item's rarity for each new item; toggling
-  a box marks the search dirty like any other filter. The last checked rarity
-  cannot be unchecked.
-- Version-coupled docs, manifests, smoke fixtures and licensing tests bumped to
+- Top bar: the price window now shows the current item name (rarity-colored)
+  where "Price Check" used to be. It updates per item and clears on reset. The
+  item card no longer repeats the name; the non-compact test view also uses the
+  item name in its header.
+- Rarity: removed the multi-checkbox Normal/Magic/Rare row and the UI that
+  combined two rarities. For normal/magic/rare items on the general trade search
+  the card header now shows only the item's own rarity, with an ilvl-style check
+  button (checked by default). Unchecking sends no rarity filter (Any); clicking
+  it reruns the search immediately. Unique, Gem, Currency and unsupported rarity
+  paths (warrants, cluster jewels, Wombgifts) show a plain muted rarity label
+  with no checkbox.
+- Max ilvl: added a check-button and numeric input after rarity, using the
+  item's item level as its starting value and unchecked by default. It sends an
+  upper ilvl bound even without a minimum, works with the existing min ilvl, and
+  survives Stats/Base mode switches.
+- Currency cards now show the plain Currency rarity label instead of the
+  currency name; the name is in the top bar.
+- Backend: explicit Any rarity is supported, max-ilvl-only specs are emitted, and
+  generic price results report max-ilvl support. Overlay bundles were regenerated.
+  Version-coupled docs, manifests, smoke fixtures and licensing tests remain at
   1.0.30.
 
 ### Verification
 
-- `node --test test/*.test.mjs`: **622/622 tests** (new
-  `test/price-rarity-filter.test.mjs` covers the rarity override priority,
-  selection normalization, default/preview checks, two-rarity preview merge and
-  merged listing totals/limit/shortcut cleanup).
+- `node --test test/*.test.mjs`: **625/625 tests**.
 - `node scripts/overlay-input-audit.cjs`: **129 checks pass**.
 - `npm run validate:data`: **2 files valid / 31 warnings**.
-- Live API check: a normal Knight Armour returned 313 listings with
-  `type_filters.rarity.option: normal` in the query body; selecting Normal+Magic
-  returned a merged result (1,124 total, 10 listings, `rarityUnion: true`, empty
-  URL and null queryBody).
+- Live GGG checks: normal Knight Armour default returned 312 listings with query
+  rarity `normal`; explicit Any returned 10,000 with no rarity option; max-ilvl-only
+  returned 7 listings with `type_filters.ilvl: { "max": 45 }` and rarity `normal`.
 - Source smoke: final retry **`SMOKE_OK`**, 0 renderer errors, 84 screenshots, all
-  price and lens flags true. The first run started with the user's lens-off setting
-  and failed the lens visibility check; with the temporary lens-on/blue/no-role
-  smoke baseline, two runs hit the intermittent N-lens stale-focus check and the
-  next retry passed. `.smoke/nyxih-price.png` shows the Rarity row with **Rare**
-  checked for the rare Two-Toned Boots.
-- Local installer `dist/Nyxih-1.0.30-setup.exe` **145,567,603 bytes** (blockmap
-  **152,233 bytes**); installed **1.0.30.0**; packaged code files match source.
+  price and lens flags true. The first run hit the intermittent N-lens
+  WindowFromPoint check. The temporary lens-on/blue/no-role smoke baseline was used
+  and restored. Screenshots show the top-bar name, the custom rarity and max-ilvl
+  controls, plain Unique/Currency labels, and the Currency card.
+- Local installer `dist/Nyxih-1.0.30-setup.exe` **145,568,204 bytes** (blockmap
+  **152,206 bytes**); installed **1.0.30.0**; packaged code files match source.
   Installed smoke: **`SMOKE_OK`**, 0 renderer errors, 84 screenshots, Price open
-  255/77 ms; stderr 300 bytes (four benign missing-registry messages).
-- User state restored after both smoke runs; Regex 2 files byte-identical; the
-  installed 1.0.30.0 app was relaunched and is running with the original settings.
+  243/65 ms; stderr 2,205 bytes (repeated existing F5 custom-hideout
+  hotkey-conflict logs plus four benign missing-registry messages).
+- User state restored after both source and installed smoke runs; Regex 2 files
+  byte-identical; the installed 1.0.30.0 app was relaunched and is running with the
+  original settings.
 
 ### Status
 

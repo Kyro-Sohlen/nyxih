@@ -163,7 +163,11 @@ const RARITY_FILTERS = ['normal', 'magic', 'rare'];
 
 function normalizeRarityOption(value) {
   const rarity = String(value || '').trim().toLowerCase();
-  return rarity === 'normal' || rarity === 'magic' || rarity === 'rare' || rarity === 'nonunique'
+  return rarity === 'normal' ||
+    rarity === 'magic' ||
+    rarity === 'rare' ||
+    rarity === 'nonunique' ||
+    rarity === 'any'
     ? rarity
     : null;
 }
@@ -5135,6 +5139,7 @@ async function priceCheck({
   const twiceCorruptedOnly = twiceCorruptedQueryFlag(item, corruptImplicitGroups, defaultIds);
   const rarityFilterable =
     !isWarrant && RARITY_FILTERS.includes(String(item.rarity || '').trim().toLowerCase());
+  const maxIlvlFilterable = true;
   const raritySelection = rarityFilterable
     ? normalizeRarityOption(rarityOverride) || String(item.rarity || '').trim().toLowerCase()
     : null;
@@ -5169,8 +5174,12 @@ async function priceCheck({
       };
     });
   const specs = [
-    ...(Number.isFinite(mins['misc.ilvl'])
-      ? [{ id: 'misc.ilvl', min: Math.round(mins['misc.ilvl']), max: Number.isFinite(maxs['misc.ilvl']) ? Math.round(maxs['misc.ilvl']) : null }]
+    ...(Number.isFinite(mins['misc.ilvl']) || Number.isFinite(maxs['misc.ilvl'])
+      ? [{
+          id: 'misc.ilvl',
+          min: Number.isFinite(mins['misc.ilvl']) ? Math.round(mins['misc.ilvl']) : null,
+          max: Number.isFinite(maxs['misc.ilvl']) ? Math.round(maxs['misc.ilvl']) : null
+        }]
       : []),
     // Quality is a first-class league-start filter (flasks especially). PoE2's
     // trade API exposes it under type_filters, PoE1 under misc_filters; the
@@ -5392,6 +5401,7 @@ async function priceCheck({
     dust,
     dustUnknown,
     rarityFilterable,
+    maxIlvlFilterable,
     filters
   };
 
@@ -5406,6 +5416,7 @@ async function priceCheck({
       dust,
       dustUnknown,
       rarityFilterable,
+      maxIlvlFilterable,
       listingLimit,
       canLoadMore: false,
       nextListingCount: 0,
@@ -5446,6 +5457,7 @@ async function priceCheck({
       dust,
       dustUnknown,
       rarityFilterable,
+      maxIlvlFilterable,
       filters,
       listings: [],
       total: null,
@@ -5788,6 +5800,7 @@ async function priceCheck({
     category,
     isWarrant,
     rarityFilterable,
+    maxIlvlFilterable,
     listingLimit: limit,
     canLoadMore: (search.result || []).length > limit && limit < LISTING_MAX,
     nextListingCount: Math.min(FETCH_BATCH, LISTING_MAX - limit),
@@ -5887,6 +5900,9 @@ async function priceCheck({
  */
 async function priceCheckWithRarities(options = {}) {
   const { rarities, ...priceOptions } = options;
+  if (Array.isArray(rarities) && rarities.length === 0) {
+    return priceCheck({ ...priceOptions, rarityOverride: 'any' });
+  }
   const selected = normalizeRaritySelection(rarities);
   if (!selected) return priceCheck(priceOptions);
   if (selected.length === 1) {

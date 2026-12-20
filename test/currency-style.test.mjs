@@ -47,7 +47,7 @@ test('currency numbers use the in-game currency colour everywhere; compact Price
   assert.match(ggg, /\.ggg-currency \{\s*min-width: 0;\s*color: var\(--poe-rarity-currency\)/);
   assert.match(ggg, /\.ggg-currency \{[\s\S]*?font-family:\s*var\(--ggg-sc-font\)/);
   assert.match(services, /\.svc-price-note \{[^}]*font-family:\s*var\(--font-currency\)/);
-  assert.match(windows, /\.popup-head \.eyebrow \{[^}]*color:\s*var\(--title\);[^}]*font-size:\s*17px !important;/);
+  assert.match(windows, /\.popup-head \.popup-item-name \{[^}]*color:\s*var\(--title\);/);
   assert.match(views, /\.popup-shell \.item-title \{\s*font-size:\s*17px !important;/);
   assert.match(views, /\.popup-shell \.listing-head > \.price \{\s*flex-basis:\s*152px;/);
   const listingHtml = priceJs.slice(priceJs.indexOf('function listingHtml'), priceJs.indexOf('function listingRowsHtml'));

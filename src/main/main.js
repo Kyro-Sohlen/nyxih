@@ -8041,7 +8041,7 @@ let priceTrapOk = false;
         const text = document.body.innerText;
         const spark = document.querySelector('svg.currency-spark');
         return {
-          title: document.querySelector('.currency-name')?.textContent?.trim() || '',
+          title: document.querySelector('#price-item-name')?.textContent?.trim() || '',
           value: document.querySelector('.item-price strong')?.textContent?.trim() || '',
           coin: document.querySelector('.item-price img.coin')?.getAttribute('title') || '',
           source: text.includes('poe.ninja'),
@@ -8166,7 +8166,7 @@ let priceTrapOk = false;
           const text = document.body.innerText;
           const spark = document.querySelector('svg.currency-spark');
           return {
-            title: document.querySelector('.currency-name')?.textContent?.trim() || '',
+            title: document.querySelector('#price-item-name')?.textContent?.trim() || '',
             value: document.querySelector('.item-price strong')?.textContent?.trim() || '',
             coin: document.querySelector('.item-price img.coin')?.getAttribute('title') || '',
             source: text.includes('poe.ninja'),

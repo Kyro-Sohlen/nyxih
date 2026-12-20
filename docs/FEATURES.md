@@ -8,19 +8,20 @@
 
 ## 1.0.30 highlights (2026-12-20)
 
-- **Price Check rarity filters:** a **Rarity** row with **Normal**, **Magic** and **Rare**
-  checkboxes sits above the Price Check filter list for normal, magic and rare items.
-  The item's own rarity is checked by default; add other rarities or untick it before
-  searching. The choice resets to the item's rarity whenever a new item is checked, and
-  changing a box marks the filter set dirty like any other Price Check filter.
-- **Default rarity:** normal, magic and rare items now search their own rarity market by
-  default. One checked rarity uses that rarity option, all three use GGG's Any
-  Non-Unique option, and exactly two run two searches and merge their listings, totals
-  and price summary. Because the trade site cannot represent a two-rarity search, the
-  footer **Open in Trade** / **Open in browser** shortcuts are disabled for a merged
-  result; every listing's own trade buttons still work. Uniques, gems, currency,
-  warrants and the special cluster-jewel/Wombgift paths keep their existing behaviour
-  and do not show the rarity row.
+- **Price Check header:** the item name moved into the window header where **Price
+  Check** used to be, and the card header no longer repeats it. Currency and unique item
+  names also live in the header instead of the card title.
+- **Rarity checkbox:** for normal, magic and rare items the card header shows the
+  item's own rarity with the same check-button style as ilvl. It is checked by default
+  and uses that rarity; unchecking it searches **any** rarity, and clicking it immediately
+  reruns the search. It only represents the item's own rarity, not a picker among
+  rarities. Unique, Gem and Currency show their rarity as a plain muted label without a
+  checkbox. Paths without a supported trade rarity (warrants, cluster jewels and
+  Wombgifts) use the same plain label.
+- **Max item level:** a custom **max ilvl** checkbox and input follow the rarity. It
+  starts unchecked, shows the item's item level as its value, and sends an upper
+  item-level bound even when no minimum is set. The setting survives Stats/Base mode
+  switches.
 - **Exceptional bases:** Exceptional base-mode pricing still defaults to Normal rarity
   (now through the item's own rarity checkbox) and keeps the underlying trade base plus
   the exceptional quality/socket filter.

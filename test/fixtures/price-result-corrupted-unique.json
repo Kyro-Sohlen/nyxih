@@ -1,5 +1,6 @@
 {
   "ok": true,
+  "maxIlvlFilterable": true,
   "item": {
     "raw": "Item Class: Body Armours\nRarity: Unique\nEnfolding Dawn\nPilgrim Vestments\n--------\nArmour: 52 (augmented)\nEnergy Shield: 34 (augmented)\n--------\nSockets: S S \n--------\nItem Level: 8\n--------\n{ Unique Modifier — Armour, Energy Shield }\n110(50-100)% increased Armour and Energy Shield\n{ Unique Modifier }\n+119(100) to Spirit\n{ Unique Modifier — Elemental, Fire, Cold, Lightning, Resistance }\n+19(10-20)% to all Elemental Resistances\n{ Unique Modifier — Mana }\nGain no inherent bonus from Intelligence — Unscalable Value\n--------\nThe gleam of the night and howling teeth alike could not abate the rising of the sun.\n--------\nCorrupted",
     "itemClass": "Body Armours",

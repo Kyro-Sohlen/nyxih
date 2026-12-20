@@ -2,7 +2,8 @@ import {
   render,
   bind,
   currencyValueFor,
-  formatCurrencyValue
+  formatCurrencyValue,
+  itemDisplayTitle
 } from './views/price.js';
 import {
   manualHtml,
@@ -17,6 +18,7 @@ import { toast, esc } from './lib.js';
 import { budgetDisplay, RATE_BUDGET_TOOLTIP } from './rate-budget.js';
 
 const root = document.getElementById('price-root');
+const topItemName = document.getElementById('price-item-name');
 const leagueChip = document.getElementById('league-chip');
 const manualButton = document.getElementById('btn-manual');
 const budgetRow = document.getElementById('rate-budget-row');
@@ -63,7 +65,8 @@ const ctx = {
   searchNow,
   widen,
   toggleFilter,
-  toggleRarity,
+  toggleRarityFilter,
+  toggleMaxIlvlFilter,
   toggleSocketFilter,
   toggleIlvlFilter,
   toggleQualityFilter,
@@ -224,6 +227,19 @@ function newManual() {
   };
 }
 
+function updateTopItemName() {
+  if (!topItemName) return;
+  const item = ctx.trade?.item;
+  const title = itemDisplayTitle(item);
+  topItemName.textContent = title;
+  topItemName.title = title;
+  for (const className of [...topItemName.classList]) {
+    if (className.startsWith('rarity-')) topItemName.classList.remove(className);
+  }
+  const rarity = String(item?.rarity || '').trim().toLowerCase();
+  if (/^[a-z-]+$/.test(rarity)) topItemName.classList.add(`rarity-${rarity}`);
+}
+
 function draw() {
   const scroller = root.querySelector('.price-scroll');
   const scroll = scroller ? scroller.scrollTop : 0;
@@ -233,6 +249,7 @@ function draw() {
   const listingsScroller = root.querySelector('.listings-card .listing-list');
   const listingsScroll = listingsScroller ? listingsScroller.scrollTop : 0;
   leagueChip.textContent = currentLeague() || '—';
+  updateTopItemName();
   if (manualButton) {
     manualButton.disabled = false;
     manualButton.title = 'Build an item manually';
@@ -1149,19 +1166,21 @@ function ensureRaritySelection(result) {
   if (initial) ctx.rarities = initial;
 }
 
-function toggleRarity(rarity, checked) {
-  const normalized = String(rarity || '').trim().toLowerCase();
-  if (!['normal', 'magic', 'rare'].includes(normalized)) return;
-  const current = Array.isArray(ctx.rarities) ? ctx.rarities : defaultRarityFor(ctx.trade) || [];
-  const next = new Set(current);
-  if (checked) next.add(normalized);
-  else next.delete(normalized);
-  if (!next.size) {
-    // At least one rarity always has to be part of the search.
-    draw();
-    return;
-  }
-  ctx.rarities = ['normal', 'magic', 'rare'].filter((entry) => next.has(entry));
+function toggleRarityFilter() {
+  const item = ctx.trade?.item;
+  const rarity = String(item?.rarity || '').trim().toLowerCase();
+  if (!ctx.trade?.rarityFilterable || !['normal', 'magic', 'rare'].includes(rarity)) return;
+  const isAny = Array.isArray(ctx.rarities) && ctx.rarities.length === 0;
+  ctx.rarities = isAny ? [rarity] : [];
+  // The rarity tick is a one-click filter: run the search right away.
+  searchNow();
+}
+
+function toggleMaxIlvlFilter() {
+  const maxs = { ...ctx.maxs };
+  if (Number.isFinite(maxs['misc.ilvl'])) delete maxs['misc.ilvl'];
+  else maxs['misc.ilvl'] = Number.isFinite(ctx.trade?.item?.itemLevel) ? ctx.trade.item.itemLevel : 100;
+  ctx.maxs = maxs;
   markDirty();
 }
 
@@ -1391,12 +1410,13 @@ function toggleExactBase() {
     ctx.exactBase = true;
   } else if (ctx.mode === 'base') {
     // Leaving exact-base inside base mode returns to normal stat pricing.
+    const maxIlvl = ctx.maxs?.['misc.ilvl'];
     ctx.mode = 'stats';
     ctx.enabledIds = Array.isArray(ctx.savedStats) ? ctx.savedStats : undefined;
     ctx.socketEnabled = Boolean(ctx.savedSocketEnabled);
     ctx.savedSocketEnabled = false;
     ctx.mins = {};
-    ctx.maxs = {};
+    ctx.maxs = Number.isFinite(maxIlvl) ? { 'misc.ilvl': maxIlvl } : {};
     ctx.parts = {};
     ctx.exactBase = false;
   } else {
@@ -1468,6 +1488,7 @@ function switchToBase() {
     filter.fractured === true || /fractured/i.test(`${filter.label || ''} ${filter.display || ''}`);
   ctx.enabledIds = filters.filter(isFractured).map((filter) => filter.key || filter.id);
   const existingIlvl = ctx.mins && ctx.mins['misc.ilvl'];
+  const existingMaxIlvl = ctx.maxs && ctx.maxs['misc.ilvl'];
   const itemLevel = ctx.trade && ctx.trade.item && ctx.trade.item.itemLevel;
   const ilvl = Number.isFinite(existingIlvl)
     ? existingIlvl
@@ -1475,7 +1496,7 @@ function switchToBase() {
       ? itemLevel
       : null;
   ctx.mins = Number.isFinite(ilvl) ? { 'misc.ilvl': ilvl } : {};
-  ctx.maxs = {};
+  ctx.maxs = Number.isFinite(existingMaxIlvl) ? { 'misc.ilvl': existingMaxIlvl } : {};
   ctx.parts = {};
   ctx.socketEnabled = false;
   ctx.exactBase = true;
@@ -1493,13 +1514,14 @@ function switchToBase() {
 }
 
 function switchToStats() {
+  const maxIlvl = ctx.maxs && ctx.maxs['misc.ilvl'];
   ctx.mode = 'stats';
   ctx.enabledIds = Array.isArray(ctx.savedStats) ? ctx.savedStats : undefined;
   ctx.socketEnabled = Boolean(ctx.savedSocketEnabled);
   ctx.savedSocketEnabled = false;
   ctx.exactBase = undefined;
   ctx.mins = {};
-  ctx.maxs = {};
+  ctx.maxs = Number.isFinite(maxIlvl) ? { 'misc.ilvl': maxIlvl } : {};
   ctx.parts = {};
   markDirty();
 }
@@ -1723,6 +1745,7 @@ window.nyxih.onPriceReset?.(() => {
   ctx.lastItemText = '';
   ctx.rarities = undefined;
   ctx.openListings.clear();
+  updateTopItemName();
 });
 
 window.nyxih

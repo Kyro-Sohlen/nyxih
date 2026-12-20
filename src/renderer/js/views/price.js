@@ -262,25 +262,51 @@ function priceExactBaseRowHtml(result, ctx = {}) {
   </div>`;
 }
 
-function rarityFilterHtml(result, ctx = {}) {
+export function itemDisplayTitle(item) {
+  if (!item) return '';
+  const rarity = String(item.rarity || '').trim().toLowerCase();
+  if (rarity === 'unique') return item.name || item.baseType || item.typeLine || '';
+  return item.baseType || item.name || item.typeLine || '';
+}
+
+function rarityLabelText(rarity) {
+  const value = String(rarity || '').trim();
+  if (!value) return '';
+  return value.replace(/(^|[\s_-])([a-z])/g, (_, separator, letter) => `${separator}${letter.toUpperCase()}`);
+}
+
+function rarityControlHtml(result, ctx = {}) {
+  const rarity = String(result?.item?.rarity || '').trim().toLowerCase();
+  if (!rarity) return '';
+  const label = rarityLabelText(rarity);
+  const filterable =
+    result?.rarityFilterable === true && ['normal', 'magic', 'rare'].includes(rarity);
+  if (!filterable) {
+    return `<span class="inline-ilvl inline-rarity-plain"><span>${esc(label)}</span></span>`;
+  }
+  const isAny = Array.isArray(ctx.rarities) && ctx.rarities.length === 0;
+  const on = !isAny;
+  const title = on ? 'Uncheck to search any rarity' : `Check to search only ${label} rarity`;
+  return `<span class="inline-ilvl inline-rarity ${on ? 'is-on' : ''}">
+    <button class="socket-check" data-action="rarity-filter" aria-pressed="${on}" aria-label="Toggle ${esc(label)} rarity filter" title="${esc(title)}">
+      <svg class="icon"><use href="#i-check" /></svg>
+    </button>
+    <span>${esc(label)}</span>
+  </span>`;
+}
+
+function maxIlvlControlHtml(result, ctx = {}) {
   const item = result?.item;
-  const itemRarity = String(item?.rarity || '').trim().toLowerCase();
-  if (!result?.rarityFilterable || !['normal', 'magic', 'rare'].includes(itemRarity)) return '';
-  const selected = new Set(
-    Array.isArray(ctx.rarities) && ctx.rarities.length ? ctx.rarities : [itemRarity]
-  );
-  const options = [
-    ['normal', 'Normal', 'Normal (white) rarity'],
-    ['magic', 'Magic', 'Magic (blue) rarity'],
-    ['rare', 'Rare', 'Rare (yellow) rarity']
-  ];
-  return `<div class="rarity-filter-row" role="group" aria-label="Item rarity">
-    <span class="rarity-filter-label">Rarity</span>
-    ${options.map(([value, label, title]) => `<label class="rarity-option rarity-option-${value}" title="${title}">
-      <input type="checkbox" data-rarity="${value}" ${selected.has(value) ? 'checked' : ''} />
-      <span>${label}</span>
-    </label>`).join('')}
-  </div>`;
+  if (!item || result?.maxIlvlFilterable !== true || !Number.isFinite(item.itemLevel)) return '';
+  const maxValue = Number.isFinite(ctx.maxs?.['misc.ilvl']) ? ctx.maxs['misc.ilvl'] : item.itemLevel;
+  const on = Number.isFinite(ctx.maxs?.['misc.ilvl']);
+  return `<span class="inline-ilvl inline-max-ilvl ${on ? 'is-on' : ''}">
+    <button class="socket-check" data-action="max-ilvl-filter" aria-pressed="${on}" aria-label="Toggle maximum item-level filter" title="${on ? 'Disable the maximum item-level filter' : 'Enable the maximum item-level filter'}">
+      <svg class="icon"><use href="#i-check" /></svg>
+    </button>
+    <span>max ilvl</span>
+    <input class="inline-ilvl-input" type="number" min="1" max="100" step="1" value="${esc(maxValue)}" data-max="misc.ilvl" aria-label="Maximum Item Level" ${on ? '' : 'disabled'} />
+  </span>`;
 }
 
 const GGG_CURRENCY_NAMES = {
@@ -1075,8 +1101,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
     corruptedFilters.length && mainFilters.length
       ? '<div class="stat-divider"></div>'
       : '';
-  const rarityRow = rarityFilterHtml(result, ctx);
-  const rows = `${rarityRow}${exactBaseRow}${exactBaseRow ? '<div class="stat-divider price-exact-base-sep"></div>' : ''}${propertyRows}${divider}${corruptedRows}${corruptedDivider}${modifierRows}${footerRows}`;
+  const rows = `${exactBaseRow}${exactBaseRow ? '<div class="stat-divider price-exact-base-sep"></div>' : ''}${propertyRows}${divider}${corruptedRows}${corruptedDivider}${modifierRows}${footerRows}`;
 
   const modeSwitch = result.item.rarity === 'unique' || result.isWarrant || !result.filters.length
     ? ''
@@ -1168,7 +1193,7 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
   // a separate card.
   if (result.currency) {
     const c = result.currency;
-    const title = item.baseType || item.name || c.name;
+  const title = itemDisplayTitle(item) || c.name;
     const view = currencyValueFor(c);
     const value = formatCurrencyValue(view.value, view.unit);
     const unitIcon = currencyUnitIcon(c, view.unit);
@@ -1210,7 +1235,7 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
     <section class="card">
       <div class="item-head currency-head">
         ${c.icon ? `<img class="item-icon" src="${esc(c.icon)}" alt="" title="${esc(title)}" />` : ''}
-        <div class="currency-name rarity-${esc(item.rarity)}">${esc(title)}</div>
+        <div class="currency-rarity">${rarityControlHtml(result, ctx)}</div>
         <div class="currency-side">
           ${
             c.source === 'base'
@@ -1254,7 +1279,7 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
   // A rare's or magic's name is randomly generated; the base type is the item.
   // Only uniques have a meaningful name.
   const named = item.rarity === 'unique';
-  const title = named ? item.name || item.baseType : item.baseType;
+  const title = itemDisplayTitle(item);
   const kind = named ? item.baseType : item.itemClass;
   const ilvlValue = Number.isFinite(ctx.mins?.['misc.ilvl']) ? ctx.mins['misc.ilvl'] : item.itemLevel;
   const ilvlOn = Number.isFinite(ctx.mins?.['misc.ilvl']);
@@ -1339,8 +1364,9 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
       <div class="item-title-row">
         ${icon}
         <div class="item-title-copy">
-          <div class="item-title-line">
-            <div class="item-title rarity-${esc(item.rarity)}" title="Base type: ${esc(item.baseType || title)}">${esc(title)}</div>
+          <div class="item-title-line item-rarity-line">
+            ${rarityControlHtml(result, ctx)}
+            ${maxIlvlControlHtml(result, ctx)}
           </div>
           <div class="muted small item-subtitle">${subtitle}</div>
         </div>
@@ -1393,7 +1419,7 @@ export function render(ctx) {
     : `
     <section class="card">
       <div class="card-head">
-        <span class="eyebrow">Price check</span>
+        <span class="eyebrow">${esc(itemDisplayTitle(result?.item) || 'Price check')}</span>
         <span class="chip">PoE 1</span>
       </div>
       <div class="hotkey-display">${kbdHtml(hotkey)}</div>
@@ -1651,8 +1677,12 @@ export function bind(panel, ctx) {
     button.addEventListener('click', () => ctx.toggleFilter(button.dataset.filter));
   });
 
-  panel.querySelectorAll('[data-rarity]').forEach((input) => {
-    input.addEventListener('change', () => ctx.toggleRarity?.(input.dataset.rarity, input.checked));
+  panel.querySelectorAll('[data-action="rarity-filter"]').forEach((button) => {
+    button.addEventListener('click', () => ctx.toggleRarityFilter?.());
+  });
+
+  panel.querySelectorAll('[data-action="max-ilvl-filter"]').forEach((button) => {
+    button.addEventListener('click', () => ctx.toggleMaxIlvlFilter?.());
   });
 
   panel.querySelectorAll('[data-action="search"]').forEach((button) => {

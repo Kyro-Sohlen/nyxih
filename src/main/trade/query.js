@@ -254,7 +254,7 @@ function buildQuery(
   // the item's rarity by default so a white/blue/yellow item prices its own market.
   if (item.rarity === 'unique') {
     setRarity('unique');
-  } else if (rarityOverride) {
+  } else if (rarityOverride && rarityOverride !== 'any') {
     setRarity(rarityOverride);
   }
   // Exceptional equipment is a Normal base whose trade type is the underlying

@@ -1,6 +1,7 @@
 {
   "ok": true,
   "rarityFilterable": true,
+  "maxIlvlFilterable": true,
   "league": "Covens",
   "margin": 0.7,
   "relaxed": true,

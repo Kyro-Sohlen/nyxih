@@ -603,7 +603,10 @@ function registerIpc(ctx) {
       }
       const listingLimit = Math.max(10, Math.min(20, Number(payload.listingLimit) || 20));
       const previewOnly = payload.previewOnly === true;
-      const requestedRarities = normalizeRaritySelection(payload.rarities) || undefined;
+      const explicitAnyRarity = Array.isArray(payload.rarities) && payload.rarities.length === 0;
+      const requestedRarities = explicitAnyRarity
+        ? []
+        : normalizeRaritySelection(payload.rarities) || undefined;
       // A ceiling below the floor is not a query GGG accepts; treat it as no ceiling.
       for (const id of Object.keys(maxs)) {
         if (Number.isFinite(mins[id]) && maxs[id] < mins[id]) delete maxs[id];

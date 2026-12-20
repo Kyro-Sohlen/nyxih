@@ -257,6 +257,8 @@ test('price body stays compact with one base-implicit row after the rune mod', (
       baseImplicitBase: 'Obsidian Dagger',
       exactBase: true,
       importantBase: true,
+      rarityFilterable: true,
+      maxIlvlFilterable: true,
       item: {
         game: 'poe2',
         itemClass: 'Daggers',
@@ -337,8 +339,11 @@ Item Level: 33
   // The main body keeps the compact Nyxih item header + filter controls; it is
   // NOT a GGG card (only the expanded listing uses the GGG item tooltip).
   assert.doesNotMatch(html, /price-item-ggg|price-item-head|price-ggg-list|price-ggg-card/);
-  // Compact price body titles rares by base type (as before the GGG experiment).
-  assert.match(html, /class="item-title[^"]*"[^>]*>Obsidian Dagger</);
+  // The item name lives in the window header; the card header carries the
+  // rarity and maximum-item-level controls instead of repeating the name.
+  assert.match(html, /class="inline-ilvl inline-rarity /);
+  assert.match(html, /data-action="rarity-filter"/);
+  assert.match(html, /data-action="max-ilvl-filter"/);
   assert.match(html, /class="[^"]*item-subtitle[^"]*"/);
   assert.match(html, /price-exact-base-row/);
   assert.match(html, /Exact base only: Obsidian Dagger/);
