@@ -55,6 +55,9 @@
   HC 96 / SSF 99 / HC SSF 48 castles (counts vary with the live league data).
 - **Not verified:** remote D1 migration/cron/Worker deploy; the installed
   1.0.30.0 build still lacks these source changes. No new installer was built.
+- **Commits:** public `72851799` (War Atlas + Price Check alignment source/docs);
+  private backend `0b3000c` (War Atlas service/migration/cron/docs). Neither is
+  pushed; the installed 1.0.30.0 is the earlier build.
 - **Open / next:** ask before applying `0002` and deploying Worker 0.2.0; after
   that, rebuild/install the client. Decide whether War Atlas ships in 1.0.30 or
   a later version. Decide the league-end compact summary and when raw
