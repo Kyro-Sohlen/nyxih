@@ -390,7 +390,7 @@ test('rarity tinting, centred rune sockets, granted skills, league default and O
   assert.doesNotMatch(css, /\.result-card\.ggg-card:hover\s*\{[^}]*border-color/);
   // Abyss/desecrated mods get the green edge fade like the GGG site.
   assert.match(source, /ggg-mod-desecrated/);
-  assert.match(css, /\.ggg-mod\.ggg-mod-desecrated\s*\{[\s\S]*?color-mix\(in srgb, var\(--poe-mod-desecrated\) 32%/);
+  assert.match(css, /\.ggg-mod\.ggg-mod-desecrated\s*\{[\s\S]*?color-mix\(in srgb, var\(--poe-mod-desecrated\) 18%/);
   assert.match(css, /\.rarity-frame-normal \.ggg-title\s*\{\s*color:\s*var\(--poe-rarity-normal\)/);
   assert.match(css, /\.rarity-frame-magic \.ggg-title\s*\{\s*color:\s*var\(--poe-rarity-magic\)/);
   assert.match(css, /\.rarity-frame-rare \.ggg-title\s*\{\s*color:\s*var\(--poe-rarity-rare\)/);

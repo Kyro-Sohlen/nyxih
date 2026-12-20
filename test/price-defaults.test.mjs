@@ -231,6 +231,61 @@ test('high-tier rune and soul-core groups are kept in rare defaults', () => {
   assert.equal(selected.has('rune-low'), false);
 });
 
+test('armour defaults skip local defence rolls already baked into the defence property', () => {
+  const groups = [
+    group('inc-es', '#% increased Energy Shield', {
+      tier: 2,
+      roll: 35,
+      bounds: { min: 33, max: 38 }
+    }),
+    group('flat-es', '# to maximum Energy Shield (Local)', {
+      tier: 1,
+      roll: 61,
+      bounds: { min: 61, max: 73 }
+    }),
+    group('rune-es', '#% increased Armour, Evasion and Energy Shield', {
+      roll: 20,
+      runeInfo: { name: 'Greater Xoph Rune', tier: 'greater' },
+      mods: [{ type: 'rune', label: 'rune' }]
+    }),
+    group('life', '# to maximum Life', {
+      tier: 2,
+      roll: 37,
+      bounds: { min: 33, max: 41 }
+    }),
+    group('chaos', '#% to Chaos Resistance', {
+      tier: 1,
+      roll: 25,
+      bounds: { min: 24, max: 27 }
+    })
+  ];
+  const helmet = {
+    itemClass: 'Helmets',
+    baseType: 'Ancestral Tiara',
+    rarity: 'rare',
+    defences: { energyShield: 388 }
+  };
+  const selected = new Set(selectRareDefaultIds(groups, helmet));
+  assert.equal(selected.has('inc-es'), false, 'local increased Energy Shield is covered by the property');
+  assert.equal(selected.has('flat-es'), false, 'local flat Energy Shield is covered by the property');
+  assert.equal(selected.has('rune-es'), false, 'a local defence rune is covered by the property');
+  assert.equal(selected.has('life'), true, 'life still matters');
+  assert.equal(selected.has('chaos'), true, 'chaos resistance still matters');
+
+  // The same increased Energy Shield roll is a global, price-relevant stat on
+  // jewellery (no defence property row), so it stays eligible there.
+  const ring = {
+    itemClass: 'Rings',
+    baseType: 'Sapphire Ring',
+    rarity: 'rare',
+    defences: {}
+  };
+  assert.equal(
+    new Set(selectRareDefaultIds([groups[0]], ring)).has('inc-es'),
+    true
+  );
+});
+
 test('pseudo total elemental resistance is checked by default even for a single implicit', () => {
   const groups = [
     {

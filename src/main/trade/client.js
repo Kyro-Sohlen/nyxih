@@ -1874,6 +1874,7 @@ function defaultRuneAllowed(group) {
 // flat accuracy is only worth constraining once the roll is substantial.
 const DEFAULT_EXCLUDED_STAT = /\b(mana|attributes?|strength|dexterity|intelligence|stun)\b/i;
 const DEFAULT_ACCURACY_MIN = 150;
+const DEFENCE_PROPERTY_KEYS = ['armour', 'evasion', 'energyShield', 'ward', 'block'];
 
 function isFlatAccuracyGroup(group) {
   return /\bto Accuracy Rating(?:\s*\(Local\))?$/i.test(String(group?.text || '').trim());
@@ -1887,10 +1888,22 @@ function isUsefulAccuracyGroup(group) {
   );
 }
 
-function defaultStatExcluded(group) {
+function isLocalDefenceGroup(group, item) {
+  if (!group || !item) return false;
+  const defences = item.defences || {};
+  if (!DEFENCE_PROPERTY_KEYS.some((key) => Number(defences[key]) > 0)) return false;
+  const text = String(group.text || '');
+  return LOCAL_DEFENCE_RE.test(text) && !NON_LOCAL_ARMOUR_RE.test(text);
+}
+
+function defaultStatExcluded(group, item = null) {
   if (!group) return false;
   if (DEFAULT_EXCLUDED_STAT.test(String(group.text || ''))) return true;
   if (isFlatAccuracyGroup(group) && !isUsefulAccuracyGroup(group)) return true;
+  // Armour/evasion/ES/ward/block percentages already feed the printed defence
+  // property row. They are still listed (and can be ticked) but should not
+  // narrow a fresh price check, just like local weapon damage rolls.
+  if (isLocalDefenceGroup(group, item)) return true;
   return false;
 }
 
@@ -1906,7 +1919,7 @@ function defaultEnabledIds(grouped, item = {}, limit = 4) {
     // Map mods can be numberless (chilled ground, charge stealing) and still change
     // what the map is; keep them as presence filters.
     .filter((group) => archetype === 'map' || group.roll > 0 || group.bounds || group.presence)
-    .filter((group) => !defaultStatExcluded(group))
+    .filter((group) => !defaultStatExcluded(group, item))
     .map((group) => {
       const quality =
         group.bounds && group.bounds.max > 0 ? Math.min(1, group.roll / group.bounds.max) : 0.6;
@@ -1924,7 +1937,7 @@ function defaultEnabledIds(grouped, item = {}, limit = 4) {
 function selectRareDefaultIds(grouped, item = {}, { isMap = false, limit = 4 } = {}) {
   const ids = defaultEnabledIds(grouped, item, isMap ? 2 : limit).filter((id) => {
     const group = grouped.find((entry) => groupKey(entry) === id);
-    return !group || !defaultStatExcluded(group);
+    return !group || !defaultStatExcluded(group, item);
   });
   // Every useful T1–T7 roll is part of what makes the item worth pricing.
   // Mana, attributes, stun and low accuracy are deliberately left unchecked.
@@ -1932,7 +1945,7 @@ function selectRareDefaultIds(grouped, item = {}, { isMap = false, limit = 4 } =
     .filter((group) => {
       if (group.tier === null || group.tier === undefined) return false;
       const tier = Number(group.tier);
-      return Number.isFinite(tier) && tier >= 1 && tier <= 7 && !defaultStatExcluded(group);
+      return Number.isFinite(tier) && tier >= 1 && tier <= 7 && !defaultStatExcluded(group, item);
     })
     .map(groupKey);
   // Extra skill/level rolls are always worth constraining, regardless of tier:
@@ -1948,7 +1961,7 @@ function selectRareDefaultIds(grouped, item = {}, { isMap = false, limit = 4 } =
   // at least one contributing mod is useful by tier.
   const pseudoUseful = grouped
     .filter((group) => {
-      if (!group.pseudo || defaultStatExcluded(group)) return false;
+      if (!group.pseudo || defaultStatExcluded(group, item)) return false;
       return (group.mods || []).some((mod) => {
         const tier = Number(mod?.tier);
         return Number.isFinite(tier) && tier >= 1 && tier <= 7;
@@ -2014,7 +2027,7 @@ function selectRareDefaultIds(grouped, item = {}, { isMap = false, limit = 4 } =
     // stat" is always checked. Everything else obeys the useful-stat rules.
     if (levelSet.has(id)) continue;
     const group = grouped.find((entry) => groupKey(entry) === id);
-    if (group && defaultStatExcluded(group)) selected.delete(id);
+    if (group && defaultStatExcluded(group, item)) selected.delete(id);
   }
   return [...selected];
 }
@@ -2164,7 +2177,16 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
 
     const isRune = mod.type === 'rune' || mod.label === 'rune' || String(stat.id).startsWith('rune.');
     const pseudoRule = usePseudoGrouping && !isRune ? pseudoFor(stat.text) : null;
-    const alwaysAggregate = pseudoRule?.id === 'pseudo.pseudo_total_elemental_resistance';
+    // GGG's plain life family only matches ordinary explicit life. A single
+    // desecrated/crafted/fractured/implicit life roll therefore has to search
+    // pseudo total Life to be compared with normal life items; multiple life
+    // sources already aggregate below.
+    const sourceSpecificLife =
+      game === 'poe2' &&
+      pseudoRule?.id === 'pseudo.pseudo_total_life' &&
+      mod.type !== 'explicit';
+    const alwaysAggregate =
+      pseudoRule?.id === 'pseudo.pseudo_total_elemental_resistance' || sourceSpecificLife;
     const pseudoId =
       pseudoRule &&
       stats.byId.has(pseudoRule.id) &&

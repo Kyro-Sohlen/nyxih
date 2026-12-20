@@ -744,6 +744,8 @@ test('price listings expand into GGG tooltips while the main body stays compact'
   assert.match(gggCss, /\.price-detail-ggg\s*\{[\s\S]*?--ggg-sc-font:/);
   assert.match(gggCss, /\.ggg-mod\.ggg-mod-desecrated\s*\{/);
   assert.match(viewsCss, /\.stat-row-desecrated\s*\{[\s\S]*?color-mix\(in srgb, var\(--poe-mod-desecrated/);
+  assert.match(viewsCss, /\.stat-row-desecrated \.stat-name\s*\{\s*color:\s*var\(--poe-mod-explicit/);
+  assert.match(viewsCss, /\.mod-row \.mod-text\.mod-color-desecrated\s*\{\s*color:\s*var\(--poe-mod-explicit/);
   assert.doesNotMatch(gggCss, /\.price-ggg-list|\.price-item-ggg/);
 
   // The popup keeps its compact width; only the expanded row carries the GGG

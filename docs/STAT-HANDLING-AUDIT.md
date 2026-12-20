@@ -194,6 +194,20 @@ normal-search behavior is unchanged.
   DPS property rows.
 - Full policy: [weapon-defaults.md](weapon-defaults.md).
 
+### 10. Armour defaults and source-agnostic life (1.0.26)
+
+- Local flat/increased defence affixes are no longer default-selected when the
+  item already has the corresponding Armour, Evasion, Energy Shield, Ward or
+  Block property row. They remain manual choices. Global increased-defence
+  rolls on items without that property (e.g. jewellery) still default on.
+- In PoE 2, a single source-specific life roll uses
+  `pseudo.pseudo_total_life`; a single ordinary explicit life keeps the plain
+  life filter and multiple life rolls already aggregate. This is required
+  because GGG's explicit life family does not match desecrated/crafted/fractured
+  life. Full policy: [armour-defaults.md](armour-defaults.md).
+- Desecrated filter rows now use explicit-style text colour with a subtle green
+  edge fade; the tier badge stays green.
+
 ## Tests
 
 `test/listing-trade.test.mjs` (12 tests) covers:

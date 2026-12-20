@@ -68,6 +68,19 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.26
+
+- **Armour defaults:** local flat/increased Armour, Evasion, Energy Shield,
+  Ward and Block rolls no longer auto-tick when the printed defence property
+  already covers them. They remain available to select manually.
+- **Life source handling:** a single source-specific PoE2 life roll (desecrated,
+  crafted, fractured) searches pseudo total Life so it compares with ordinary
+  life items; a single explicit life stays plain, and multiple life rolls still
+  aggregate.
+- **Desecrated look:** desecrated mods use normal mod text colour with a subtle
+  green edge fade like the in-game tooltip instead of a strong green outline.
+- Everything in 1.0.25 remains.
+
 ## Status: 1.0.25
 
 - **Sign-in window hardening:** GGG/provider sign-in popups are now normal

@@ -489,14 +489,12 @@
 .ggg-mod.ggg-mod-desecrated {
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--poe-mod-desecrated) 32%, transparent) 0%,
-    color-mix(in srgb, var(--poe-mod-desecrated) 16%, transparent) 12%,
-    color-mix(in srgb, var(--poe-mod-desecrated) 4%, transparent) 32%,
-    transparent 48%,
-    transparent 52%,
-    color-mix(in srgb, var(--poe-mod-desecrated) 4%, transparent) 68%,
-    color-mix(in srgb, var(--poe-mod-desecrated) 16%, transparent) 88%,
-    color-mix(in srgb, var(--poe-mod-desecrated) 32%, transparent) 100%
+    color-mix(in srgb, var(--poe-mod-desecrated) 18%, transparent) 0%,
+    color-mix(in srgb, var(--poe-mod-desecrated) 8%, transparent) 10%,
+    transparent 30%,
+    transparent 70%,
+    color-mix(in srgb, var(--poe-mod-desecrated) 8%, transparent) 90%,
+    color-mix(in srgb, var(--poe-mod-desecrated) 18%, transparent) 100%
   );
 }
 .ggg-mod.ggg-mod-desecrated:hover,
@@ -504,14 +502,12 @@
 .ggg-mod.ggg-mod-desecrated.is-demo-hover {
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--poe-mod-desecrated) 40%, transparent) 0%,
-    color-mix(in srgb, var(--poe-mod-desecrated) 22%, transparent) 12%,
-    color-mix(in srgb, var(--poe-mod-desecrated) 7%, transparent) 32%,
-    color-mix(in srgb, var(--poe-mod-desecrated) 2%, transparent) 48%,
-    color-mix(in srgb, var(--poe-mod-desecrated) 2%, transparent) 52%,
-    color-mix(in srgb, var(--poe-mod-desecrated) 7%, transparent) 68%,
-    color-mix(in srgb, var(--poe-mod-desecrated) 22%, transparent) 88%,
-    color-mix(in srgb, var(--poe-mod-desecrated) 40%, transparent) 100%
+    color-mix(in srgb, var(--poe-mod-desecrated) 24%, transparent) 0%,
+    color-mix(in srgb, var(--poe-mod-desecrated) 12%, transparent) 10%,
+    transparent 30%,
+    transparent 70%,
+    color-mix(in srgb, var(--poe-mod-desecrated) 12%, transparent) 90%,
+    color-mix(in srgb, var(--poe-mod-desecrated) 24%, transparent) 100%
   );
 }
 .ggg-mod-tier,

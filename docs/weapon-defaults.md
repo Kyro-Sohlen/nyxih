@@ -72,3 +72,6 @@ main price movers alongside spell damage and gem levels.
 
 The rules are implemented in `src/main/trade/client.js` and the per-game family
 collections are in `src/main/trade/weapon-types.js`.
+
+Armour-type defaults and the source-agnostic life rule are in
+[armour-defaults.md](armour-defaults.md).

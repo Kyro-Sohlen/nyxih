@@ -1,10 +1,23 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.25 (2026-12-19)
+**Status:** current as of 1.0.26 (2026-12-20)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.26 highlights (2026-12-20)
+
+- **Armour defaults:** local defence rolls (flat or increased Armour/Evasion/
+  Energy Shield/Ward/Block, including defence runes) are no longer ticked by
+  default when the printed defence property row is present. They stay in the
+  list for manual selection. See
+  [armour-defaults.md](armour-defaults.md).
+- **Life source handling:** source-specific PoE2 life rolls (desecrated,
+  crafted, fractured) use pseudo total Life for price comparison; a single
+  ordinary explicit life stays plain, and multiple life rolls still aggregate.
+- **Desecrated styling:** desecrated mod rows use the normal explicit mod text
+  colour with a subtle green edge fade, matching the GGG item tooltip.
 
 ## 1.0.25 highlights (2026-12-19)
 

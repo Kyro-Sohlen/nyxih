@@ -292,6 +292,37 @@ test('multiple life rolls still combine into a pseudo total', () => {
   assert.equal(filter.id, pseudoId);
 });
 
+test('a single source-specific Life roll uses pseudo total Life in PoE2', () => {
+  const pseudoId = 'pseudo.pseudo_total_life';
+  const stats = {
+    byId: new Map([
+      [pseudoId, { text: '+# total maximum Life' }],
+      ['desecrated.stat_3299347043', { text: '# to maximum Life', type: 'desecrated' }],
+      ['desecrated.stat_2923486259', { text: '#% to Chaos Resistance', type: 'desecrated' }]
+    ])
+  };
+  const mod = {
+    text: '+37 to maximum Life',
+    values: [37],
+    type: 'desecrated',
+    label: 'desecrated'
+  };
+  const stat = { id: 'desecrated.stat_3299347043', text: '# to maximum Life', type: 'desecrated' };
+  const [filter] = groupFilters([{ mod, stat }], stats, { game: 'poe2' });
+  assert.equal(filter.id, pseudoId);
+  assert.equal(filter.pseudo, true);
+  assert.equal(filter.roll, 37);
+
+  const explicit = { id: 'explicit.stat_3299347043', text: '# to maximum Life', type: 'explicit' };
+  const [plain] = groupFilters(
+    [{ mod: { ...mod, type: 'explicit', label: 'prefix' }, stat: explicit }],
+    stats,
+    { game: 'poe2' }
+  );
+  assert.equal(plain.id, 'explicit.stat_3299347043');
+  assert.equal(plain.pseudo, false);
+});
+
 test('normal modifiers keep positive ranges', () => {
   const item = {
     rarity: 'unique',

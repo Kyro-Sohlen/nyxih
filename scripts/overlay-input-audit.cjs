@@ -1297,7 +1297,7 @@ check(
     read('src/main/trade/client.js').includes('runeFamily') &&
     read('src/main/trade/client.js').includes("['rune', listingItem.runeMods]") &&
     read('src/main/trade/client.js').includes("['desecrated', listingItem.desecratedMods]") &&
-    read('test/mod-source-search.test.mjs').includes('desecrated Life keeps the desecrated search family') &&
+    read('test/mod-source-search.test.mjs').includes('desecrated Life keeps its source family in raw searches; price grouping uses pseudo total Life') &&
     read('test/mod-source-search.test.mjs').includes('rune and soul-core rows search the Rune stat family') &&
     read('test/listing-trade.test.mjs').includes('listing rows and Open in Trade keep rune/desecrated sources') &&
     read('test/support-parser.test.mjs').includes('{ Instilled Modifier — Notable }'),

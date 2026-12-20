@@ -807,7 +807,20 @@
 }
 
 .mod-row .mod-text.mod-color-desecrated {
-  color: var(--poe-mod-desecrated, #c58be0);
+  color: var(--poe-mod-explicit, #8888ff);
+}
+
+.mod-row.mod-desecrated {
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--poe-mod-desecrated, #4a843e) 18%, transparent) 0%,
+    color-mix(in srgb, var(--poe-mod-desecrated, #4a843e) 7%, transparent) 10%,
+    transparent 30%,
+    transparent 70%,
+    color-mix(in srgb, var(--poe-mod-desecrated, #4a843e) 7%, transparent) 90%,
+    color-mix(in srgb, var(--poe-mod-desecrated, #4a843e) 18%, transparent) 100%
+  );
 }
 
 .mod-row .mod-text.mod-color-sanctified {
@@ -1759,7 +1772,7 @@
 }
 
 .stat-row-desecrated .stat-name {
-  color: var(--poe-mod-desecrated, #86c98c);
+  color: var(--poe-mod-explicit, #8080ff);
 }
 
 /* Abyss/desecrated mods: green fade at both ends of the stat (GGG style). */
@@ -1767,14 +1780,12 @@
   border-radius: 3px;
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--poe-mod-desecrated, #4a843e) 46%, transparent) 0%,
-    color-mix(in srgb, var(--poe-mod-desecrated, #4a843e) 22%, transparent) 13%,
-    color-mix(in srgb, var(--poe-mod-desecrated, #4a843e) 4%, transparent) 34%,
-    transparent 49%,
-    transparent 51%,
-    color-mix(in srgb, var(--poe-mod-desecrated, #4a843e) 4%, transparent) 66%,
-    color-mix(in srgb, var(--poe-mod-desecrated, #4a843e) 22%, transparent) 87%,
-    color-mix(in srgb, var(--poe-mod-desecrated, #4a843e) 46%, transparent) 100%
+    color-mix(in srgb, var(--poe-mod-desecrated, #4a843e) 20%, transparent) 0%,
+    color-mix(in srgb, var(--poe-mod-desecrated, #4a843e) 8%, transparent) 10%,
+    transparent 30%,
+    transparent 70%,
+    color-mix(in srgb, var(--poe-mod-desecrated, #4a843e) 8%, transparent) 90%,
+    color-mix(in srgb, var(--poe-mod-desecrated, #4a843e) 20%, transparent) 100%
   );
 }
 

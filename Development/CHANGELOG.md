@@ -1,5 +1,73 @@
 # Changelog
 
+## 1.0.26 - 2026-12-20 — Armour defaults, life aggregation and desecrated styling
+
+### Requested
+
+- After the weapon default cleanup, the user moved to armour. The Ancestral
+  Tiara price check was ticking local `increased Energy Shield` affixes even
+  though the printed Energy Shield property already includes them. Desecrated
+  +37 life was also searched as a desecrated-family life stat instead of being
+  treated as ordinary life. Desecrated rows used a strong green outline; the
+  user wanted the subtle green edge fade shown by the GGG item tooltip.
+
+### Cause
+
+- The rare default selector treated every useful T1–T7 affix as selected. The
+  existing local-defence filter only removed trade stats with a `(Local)`
+  suffix, while PoE2's percentage defence rows (`#% increased Energy Shield`,
+  the defence rune, etc.) have no such marker. They were therefore listed and
+  auto-ticked even though the defence property row already expressed them.
+- A single source-specific life roll was grouped in its own family. GGG's
+  explicit +Life family does not match desecrated/crafted/fractured life, and
+  source-specific life excludes normal explicit comparisons. The pseudo
+  aggregation rule only applied once more than one life roll existed.
+- Desecrated filter rows used green mod text and a 46% edge gradient (32% in
+  the GGG-style stat strip), which read as a bright green box rather than the
+  subtle edge tint in the game tooltip.
+
+### Changed
+
+- `defaultStatExcluded` now skips local flat/increased Armour, Evasion, Energy
+  Shield, Ward and Block groups when the item has the corresponding defence
+  property row. Defence runes are covered too. The rows remain visible and can
+  be ticked manually. Items without a defence property (for example jewellery)
+  keep their global increased-defence default behavior.
+- PoE2 source-specific single life rolls (desecrated, crafted, fractured,
+  implicit) now aggregate into `pseudo.pseudo_total_life`, so desecrated life is
+  compared as life. A single explicit life remains a plain life filter; multiple
+  life rolls continue to use the pseudo total.
+- Desecrated mod rows use the normal explicit text colour and a much lighter
+  green edge fade (20% at the outer edge, fading by 30%) in the Price Check, and
+  a matching lighter treatment in the GGG-style and listing mod rows. The tier
+  badge stays green. Docs: [docs/armour-defaults.md](docs/armour-defaults.md).
+- Added regression tests for local-defence default exclusion, implicit
+  PoE2 desecrated life pseudo grouping and the desecrated CSS contract.
+
+### Verification
+
+- Tests **596/596** pass; overlay input audit **126 checks**; validate:data 2
+  valid / 31 warnings; release-notes checker ok.
+- Preview of the reported Pain Visage helmet now enables Energy Shield,
+  `pseudo.pseudo_total_life` (+36 min), Chaos Resistance and pseudo total
+  Elemental Resistance. The local defence rune, explicit/desecrated increased
+  Energy Shield, mana and fractured Intelligence stay unchecked; the source
+  defense rows remain listed.
+- A live search with those defaults returns 141 buyable Ancestral Tiaras and
+  sends the classic Energy Shield property, pseudo total Life, Chaos Resistance
+  and pseudo total Elemental Resistance. The user's desecrated-only filter had
+  23 results; the broader life comparison is intentional.
+- Source smoke: **`SMOKE_OK`**, 0 renderer errors, Price tab 243/59 ms, 84
+  screenshots; state restored from
+  `.smoke/backup-release-1.0.26-20261220-0051`.
+- Local build: `dist-153/Nyxih-1.0.26-setup.exe` 145,546,431 bytes; blockmap
+  152,179 bytes.
+- Installed smoke on 1.0.26.0: exit 0, **`SMOKE_OK`**, 0 renderer errors,
+  Price tab 291/71 ms, 84 screenshots, stderr 402 bytes (harmless get-state
+  line + four registry probes). Packaged `client.js`, CSS, overlay bundle and
+  `main.js` match source; Regex 2 files byte-identical; installed 1.0.26
+  relaunched. Release record: pending.
+
 ## 1.0.25 - 2026-12-19 — Harden the Steam/provider sign-in windows
 
 ### Requested

@@ -200,7 +200,7 @@ test('PoE2 keeps source-specific search families for crafted and desecrated mods
   assert.equal(companion?.id, 'desecrated.stat_299996');
 });
 
-test('desecrated Life keeps the desecrated search family', () => {
+test('desecrated Life keeps its source family in raw searches; price grouping uses pseudo total Life', () => {
   const parsed = parseItem(amuletWithDesecratedLife, { game: 'poe2' });
   assert.equal(parsed.ok, true);
   const mod = parsed.item.mods.find((entry) => /maximum Life/i.test(entry.text));
@@ -208,7 +208,9 @@ test('desecrated Life keeps the desecrated search family', () => {
   assert.equal(mod.label, 'desecrated');
 
   const stats = lifeStats();
-  // PoE2 keeps the source family; PoE1 still uses the explicit union.
+  // PoE2 keeps the source family in raw resolution; the price check's default
+  // pseudo grouping then turns a single source-specific life roll into
+  // pseudo_total_life so it can compare with ordinary explicit life.
   const effective = normalSearchMod(mod, { game: 'poe2' });
   assert.equal(effective, mod);
   assert.equal(effective.type, 'desecrated');
