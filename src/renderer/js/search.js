@@ -59,6 +59,7 @@ const STAT_SECTION_ORDER = [
 const filtersPane = document.getElementById('filters-pane');
 const suggestionsEl = document.getElementById('stat-suggestions');
 const statQueryEl = document.getElementById('stat-query');
+const statsHeadActions = document.getElementById('stats-head-actions');
 const selectedStatsEl = document.getElementById('selected-stats');
 const resultsEl = document.getElementById('results');
 const resultsCount = document.getElementById('results-count');
@@ -90,6 +91,12 @@ const saveColorCustom = document.getElementById('save-color-custom');
 const categoryDialog = document.getElementById('category-dialog');
 const categoryDialogList = document.getElementById('category-dialog-list');
 const categoryDialogNew = document.getElementById('category-dialog-new-name');
+const savedItemMenu = document.getElementById('saved-item-menu');
+const savedEditDialog = document.getElementById('saved-edit-dialog');
+const savedEditTitle = document.getElementById('saved-edit-title');
+const savedEditNameField = document.getElementById('saved-edit-name-field');
+const savedEditName = document.getElementById('saved-edit-name');
+const savedEditSave = document.getElementById('saved-edit-save');
 const MATTE_COLORS = ['#c9ccd1', '#93a8e0', '#8fbf9f', '#e0b46a', '#d08a4a', '#c98a8a', '#b18ad0', '#7fb7b3'];
 // Explicit and basic implicit mods use PoE item blue. Mods that come from
 // socketed runes / soul cores (and other non-base sources) use the cyan tone
@@ -267,6 +274,7 @@ const state = {
   categories: [],
   suppressCategoryToggle: false,
   collapsedCategories: new Set(),
+  draggingSavedId: null,
   openFilterGroups: new Set(['type_filters']),
   ignoredAccounts: new Set(),
   soldTravelTokens: new Set(),
@@ -297,6 +305,9 @@ const state = {
   liveFocus: null,
   liveSettings: { sound: true, popup: true }
 };
+
+let savedItemMenuState = null;
+let savedEditState = null;
 
 try {
   const stored = JSON.parse(window.localStorage?.getItem('nyxih.trade.collapsedCategories') || '[]');
@@ -367,8 +378,12 @@ function startCategoryRename(category) {
   edit.className = 'saved-category-edit';
   edit.innerHTML = `
     <input class="input" maxlength="60" value="${esc(category)}" aria-label="Category name" />
-    <button class="btn small primary" type="button" data-edit-save>Save</button>
-    <button class="btn small" type="button" data-edit-cancel>Cancel</button>`;
+    <button class="saved-form-btn" type="button" data-edit-save title="Save category" aria-label="Save category">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" /></svg>
+    </button>
+    <button class="saved-form-btn saved-form-cancel" type="button" data-edit-cancel title="Cancel" aria-label="Cancel category edit">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>`;
   group.querySelector('.saved-group-head').after(edit);
   const input = edit.querySelector('input');
   const finish = () => edit.remove();
@@ -1001,7 +1016,15 @@ function statGroupValueHtml(group) {
   </span>`;
 }
 
-function renderStatGroupHtml(group) {
+function renderImplicitStatGroupActions(group) {
+  return `${statGroupValueHtml(group)}
+    <button class="stat-group-edit" type="button" data-group-type-menu="${esc(group.id)}" title="Change stat group type" aria-label="Change stat group type (${esc(statGroupLabel(group))})" aria-haspopup="menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z" /><path d="m13.5 7.5 3 3" /></svg>
+    </button>
+    <button class="stat-group-remove" type="button" data-group-remove="${esc(group.id)}" title="Remove stat group" aria-label="Remove stat group">×</button>`;
+}
+
+function renderStatGroupHtml(group, { implicit = false } = {}) {
   const label = statGroupLabel(group);
   const rows = group.filters.map((stat, index) => statRowHtml(group, stat, index)).join('');
   const weightHead =
@@ -1009,20 +1032,21 @@ function renderStatGroupHtml(group) {
       ? '<div class="stat-weight-head" aria-hidden="true"><span></span><span>Weight</span><span>Min</span><span>Max</span><span></span></div>'
       : '';
   const attributes = [
-    `class="stat-group${group.id === state.activeGroupId ? ' is-active' : ''}"`,
+    `class="stat-group${group.id === state.activeGroupId ? ' is-active' : ''}${implicit ? ' is-implicit' : ''}"`,
     `data-stat-group="${esc(group.id)}"`,
     `data-group-type="${esc(group.type)}"`,
     group.variant ? `data-group-variant="${esc(group.variant)}"` : '',
     `aria-label="${esc(label)} stat group"`
   ].filter(Boolean).join(' ');
-  return `<section ${attributes}>
-    <div class="stat-group-head">
+  const head = implicit ? '' : `<div class="stat-group-head">
       <button class="stat-group-type-btn" type="button" data-group-type-menu="${esc(group.id)}" title="Change stat group type" aria-haspopup="menu">${esc(label)}<span class="stat-group-caret" aria-hidden="true">▾</span></button>
       <div class="stat-group-head-right">
         ${statGroupValueHtml(group)}
         <button class="stat-group-remove" type="button" data-group-remove="${esc(group.id)}" title="Remove stat group" aria-label="Remove ${esc(label)} stat group">×</button>
       </div>
-    </div>
+    </div>`;
+  return `<section ${attributes}>
+    ${head}
     <div class="stat-group-filters">
       ${weightHead}${rows}
     </div>
@@ -1034,12 +1058,21 @@ function renderStatGroupHtml(group) {
 
 function renderStats() {
   ensureStatGroups();
+  const firstGroup = state.statGroups[0];
+  const implicitFirst = Boolean(
+    firstGroup && String(firstGroup.type || 'and').toLowerCase() === 'and'
+  );
+  if (statsHeadActions) {
+    statsHeadActions.innerHTML = implicitFirst ? renderImplicitStatGroupActions(firstGroup) : '';
+  }
   // Match GGG's clean empty state: the default empty AND group is not drawn
   // until it has stats (or another group makes an empty active group useful).
   const visibleGroups = state.statGroups.filter(
     (group) => group.filters.length > 0 || (state.statGroups.length > 1 && group.id === state.activeGroupId)
   );
-  selectedStatsEl.innerHTML = visibleGroups.map(renderStatGroupHtml).join('');
+  selectedStatsEl.innerHTML = visibleGroups
+    .map((group) => renderStatGroupHtml(group, { implicit: implicitFirst && group.id === firstGroup.id }))
+    .join('');
   syncLegacyStats();
   const groupById = (id) => state.statGroups.find((group) => group.id === id) || null;
 
@@ -1108,6 +1141,16 @@ function renderStats() {
   selectedStatsEl.querySelectorAll('[data-group-add-filter]').forEach((button) => {
     button.addEventListener('click', () => {
       openStatPicker(button.dataset.groupAddFilter);
+    });
+  });
+  statsHeadActions?.querySelectorAll('[data-group-type-menu]').forEach((button) => {
+    button.addEventListener('click', () => {
+      openStatGroupMenu(button, { mode: 'change', groupId: button.dataset.groupTypeMenu });
+    });
+  });
+  statsHeadActions?.querySelectorAll('[data-group-remove]').forEach((button) => {
+    button.addEventListener('click', () => {
+      removeStatGroup(button.dataset.groupRemove);
     });
   });
 }
@@ -1210,20 +1253,29 @@ function addStatToGroup(entry, groupId = state.activeGroupId) {
 
 function filterByItemStats(listing) {
   if (!listing) return;
-  const filters = statFiltersForMods(listing.mods, state.meta);
+  const filters = statFiltersForMods(listing.mods, state.meta, {
+    itemClass: listing.itemClass || listing.preview?.itemClass || '',
+    itemTags: Array.isArray(listing.preview?.tags) ? listing.preview.tags : [],
+    game: state.game
+  });
   if (!filters.length) {
     note('No filterable item stats were found on that item.');
     return;
   }
   ensureStatGroups();
-  const group = newStatGroup('and');
-  group.filters = filters;
-  state.statGroups.push(group);
+  const group = state.statGroups[0];
+  group.type = 'and';
+  group.variant = '';
+  group.min = '';
+  group.max = '';
+  const existing = new Set(group.filters.map((stat) => stat.id));
+  const added = filters.filter((stat) => !existing.has(stat.id));
+  group.filters.push(...added);
   state.activeGroupId = group.id;
   renderStats();
   updateDirtyIndicator();
-  note(`${filters.length} item stat${filters.length === 1 ? '' : 's'} added to a new AND group.`);
-  if (!searchOperationActive()) void runSearch();
+  note(`${added.length} item stat${added.length === 1 ? '' : 's'} added to the default filter group.`);
+  if (!searchOperationActive()) void runSearch({ keepFiltersOpen: true });
 }
 
 let statGroupMenuState = null;
@@ -1764,7 +1816,7 @@ function renderResults(result) {
     const isLiveNew = state.liveHitIds.has(listing.id);
     return `<article class="result-card ggg-card rarity-border-${rarity} rarity-frame-${rarity}${isLiveNew ? ' is-live-new' : ''}" data-listing-id="${esc(listing.id || '')}">
       <div class="ggg-layout">
-        <div class="ggg-item${artClass ? ` art-${artClass}` : ''}"><div class="ggg-art">${icon}${socketsRow}</div></div>
+        <div class="ggg-item${artClass ? ` art-${artClass}` : ''}${itemStatsButton ? ' has-filter-stats' : ''}"><div class="ggg-art">${icon}${socketsRow}</div>${itemStatsButton ? `<div class="ggg-filter-stats-row">${itemStatsButton}</div>` : ''}</div>
         <div class="ggg-info">
           <div class="ggg-head">
             <div class="ggg-title">${esc(title)}${isLiveNew ? '<span class="ggg-live-badge">NEW</span>' : ''}</div>
@@ -1791,7 +1843,6 @@ function renderResults(result) {
           ${descriptionHtml}
           ${buyoutLine}
           ${statChips ? `<div class="ggg-stats">${statChips}</div>` : ''}
-          ${itemStatsButton ? `<div class="ggg-filter-stats-row">${itemStatsButton}</div>` : ''}
         </div>
         <aside class="ggg-side">
           <div class="ggg-pricebox">
@@ -1925,11 +1976,21 @@ function renderResults(result) {
         setListingActionStatus(index, 'Item is already sold.', 5000);
         return;
       }
+      if (result?.ok) {
+        button.classList.remove('is-traveling');
+        setListingActionStatus(index, 'Travel request sent. Closing Trade Search…', 2000);
+        // The trade API has accepted the hideout request. Give the game a
+        // moment to pick it up, then close Trade Search and return focus.
+        window.setTimeout(() => {
+          window.nyxih?.tradeSearchClose?.();
+        }, 500);
+        return;
+      }
       button.disabled = false;
       button.classList.remove('is-traveling');
       setListingActionStatus(
         index,
-        result?.ok ? 'Travel request sent.' : message || 'Travel failed.',
+        message || 'Travel failed.',
         5000
       );
     });
@@ -2067,7 +2128,128 @@ function applyState(saved) {
   resultsCount.textContent = 'No search yet';
 }
 
+function closeSavedItemMenu() {
+  if (!savedItemMenu) return;
+  if (savedItemMenuState?.anchor?.isConnected) {
+    savedItemMenuState.anchor.setAttribute('aria-expanded', 'false');
+  }
+  savedItemMenu.hidden = true;
+  savedItemMenuState = null;
+}
+
+function openSavedItemMenu(anchor, item) {
+  if (!savedItemMenu || !anchor || !item) return;
+  if (savedItemMenuState?.itemId === item.id && savedItemMenuState.anchor === anchor) {
+    closeSavedItemMenu();
+    return;
+  }
+  closeStatGroupMenu();
+  const noteLabel = String(item.note || '').trim() ? 'Open Note' : 'Add Note';
+  savedItemMenu.innerHTML = `
+    <div class="saved-item-menu-head">${esc(item.name)}</div>
+    <button class="saved-menu-item" type="button" role="menuitem" data-saved-action="update" title="Save the current filters into this search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></svg>
+      <span>Update</span>
+    </button>
+    <button class="saved-menu-item" type="button" role="menuitem" data-saved-action="rename">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z" /><path d="m13.5 7.5 3 3" /></svg>
+      <span>Rename</span>
+    </button>
+    <button class="saved-menu-item" type="button" role="menuitem" data-saved-action="note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l3 3v13H5z" /><path d="M8 10h7M8 14h5" /></svg>
+      <span>${noteLabel}</span>
+    </button>
+    <button class="saved-menu-item is-danger" type="button" role="menuitem" data-saved-action="delete">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13" /><path d="M10 11v6M14 11v6" /></svg>
+      <span>Delete</span>
+    </button>`;
+  savedItemMenu.hidden = false;
+  const anchorRect = anchor.getBoundingClientRect();
+  const menuRect = savedItemMenu.getBoundingClientRect();
+  const left = Math.max(8, Math.min(anchorRect.right - menuRect.width, window.innerWidth - menuRect.width - 8));
+  let top = anchorRect.bottom + 4;
+  if (top + menuRect.height > window.innerHeight - 8) {
+    top = anchorRect.top - menuRect.height - 4;
+  }
+  savedItemMenu.style.left = `${Math.round(left)}px`;
+  savedItemMenu.style.top = `${Math.round(Math.max(8, top))}px`;
+  anchor.setAttribute('aria-expanded', 'true');
+  savedItemMenuState = { itemId: item.id, anchor };
+  savedItemMenu.querySelectorAll('[data-saved-action]').forEach((button) => {
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const action = button.dataset.savedAction;
+      closeSavedItemMenu();
+      if (action === 'update') void updateSavedSearch(item);
+      else if (action === 'rename') openSavedRenameDialog(item.id);
+      else if (action === 'note') {
+        void window.nyxih.tradeSearchNoteOpen?.(item.id).then((result) => {
+          if (result?.ok === false) note('Could not open note.');
+        });
+      }
+      else if (action === 'delete') void deleteSavedSearch(item);
+    });
+  });
+}
+
+async function updateSavedSearch(item) {
+  if (!item) return;
+  const result = await window.nyxih.tradeSearchUpdate({ id: item.id, state: payloadState() });
+  if (!result?.ok) {
+    note(result?.reason === 'missing' ? 'That saved search no longer exists.' : 'Could not update saved search.');
+    return;
+  }
+  state.selectedSavedId = item.id;
+  await refreshSaved();
+  note('Saved search updated.');
+}
+
+async function deleteSavedSearch(item) {
+  if (!item) return;
+  await window.nyxih.tradeSearchDelete(item.id);
+  if (state.selectedSavedId === item.id) state.selectedSavedId = null;
+  await refreshSaved();
+  note('Deleted saved search.');
+}
+
+function openSavedRenameDialog(id) {
+  const item = state.saved.find((entry) => entry.id === id);
+  if (!item || !savedEditDialog) return;
+  savedEditState = { id };
+  savedEditTitle.textContent = 'Rename saved search';
+  savedEditName.value = item.name;
+  savedEditDialog.hidden = false;
+  savedEditName.focus();
+  savedEditName.select();
+}
+
+function closeSavedEditDialog() {
+  savedEditDialog.hidden = true;
+  savedEditState = null;
+}
+
+async function saveSavedRename() {
+  if (!savedEditState) return;
+  const { id } = savedEditState;
+  const name = savedEditName.value.trim();
+  if (!name) {
+    savedEditName.focus();
+    return;
+  }
+  const result = await window.nyxih.tradeSearchUpdate({ id, name });
+  if (!result?.ok) {
+    note(result?.reason === 'duplicate' ? 'That name already exists.' : 'Could not rename saved search.');
+    savedEditName.focus();
+    return;
+  }
+  closeSavedEditDialog();
+  await refreshSaved();
+  note('Renamed saved search.');
+}
+
 function renderSaved() {
+  closeSavedItemMenu();
   const groups = new Map();
   for (const category of state.categories) groups.set(category, []);
   for (const item of state.saved) {
@@ -2092,13 +2274,15 @@ function renderSaved() {
       const icon = item.icon
         ? `<span class="saved-item-icon"><img src="${esc(item.icon)}" alt="" /></span>`
         : `<span class="saved-item-icon"><span class="saved-item-dot" style="--saved-color:${esc(color)}"></span></span>`;
-      return `<div class="saved-item ${state.selectedSavedId === item.id ? 'is-selected' : ''}" style="--saved-color:${esc(color)}">
-        <button class="saved-item-main" data-saved-id="${esc(item.id)}" type="button" title="${esc(item.name)}">${icon}<span class="saved-item-name" title="${esc(item.name)}">${esc(item.name)}</span></button>
+      const savedNote = String(item.note || '').trim();
+      const mainTitle = savedNote ? `${item.name}\n${savedNote}` : item.name;
+      return `<div class="saved-item ${state.selectedSavedId === item.id ? 'is-selected' : ''}" data-saved-row="${esc(item.id)}" style="--saved-color:${esc(color)}">
+        <button class="saved-item-main" data-saved-id="${esc(item.id)}" type="button" draggable="true" title="${esc(mainTitle)}">${icon}<span class="saved-item-labels"><span class="saved-item-name" title="${esc(item.name)}">${esc(item.name)}</span>${savedNote ? `<span class="saved-item-note" title="${esc(savedNote)}">${esc(savedNote)}</span>` : ''}</span></button>
         <button class="saved-item-run" data-saved-run="${esc(item.id)}" type="button" title="Run this search" aria-label="Run ${esc(item.name)}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5 5" /></svg>
         </button>
-        <button class="saved-item-delete" data-saved-delete="${esc(item.id)}" type="button" title="Delete saved search" aria-label="Delete ${esc(item.name)}">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13" /><path d="M10 11v6M14 11v6" /></svg>
+        <button class="saved-item-menu-btn" data-saved-menu="${esc(item.id)}" type="button" title="More options" aria-label="More options for ${esc(item.name)}" aria-haspopup="menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="12" cy="19" r="1.6" /></svg>
         </button>
       </div>`;
     }).join('');
@@ -2231,18 +2415,66 @@ function renderSaved() {
       runSearch();
     });
   });
-  savedList.querySelectorAll('[data-saved-delete]').forEach((button) => {
-    button.addEventListener('click', async (event) => {
+  savedList.querySelectorAll('[data-saved-menu]').forEach((button) => {
+    button.addEventListener('click', (event) => {
       event.stopPropagation();
-      const id = button.dataset.savedDelete;
-      if (!id || button.disabled) return;
-      button.disabled = true;
-      await window.nyxih.tradeSearchDelete(id);
-      if (state.selectedSavedId === id) state.selectedSavedId = null;
-      await refreshSaved();
-      note('Deleted saved search.');
+      const item = state.saved.find((entry) => entry.id === button.dataset.savedMenu);
+      if (item) openSavedItemMenu(button, item);
     });
   });
+}
+
+function savedDisplayCategory(item) {
+  return String(item?.category || '').trim() || 'Uncategorized';
+}
+
+function clearSavedDropIndicators() {
+  savedList?.querySelectorAll('.is-drop-before,.is-drop-after,.is-drop-target')
+    .forEach((node) => node.classList.remove('is-drop-before', 'is-drop-after', 'is-drop-target'));
+}
+
+function savedDropAfter(row, clientY) {
+  const rect = row.getBoundingClientRect();
+  return clientY > rect.top + rect.height / 2;
+}
+
+async function moveSavedItem(id, target = {}) {
+  const items = state.saved.slice();
+  const fromIndex = items.findIndex((entry) => entry.id === id);
+  if (fromIndex < 0) return;
+  const [item] = items.splice(fromIndex, 1);
+  let targetDisplay = 'Uncategorized';
+  let insertAt = items.length;
+
+  if (target.targetId) {
+    const targetItem = items.find((entry) => entry.id === target.targetId);
+    if (!targetItem) return;
+    targetDisplay = savedDisplayCategory(targetItem);
+    const targetIndex = items.indexOf(targetItem);
+    insertAt = targetIndex + (target.after ? 1 : 0);
+  } else {
+    targetDisplay = target.category || 'Uncategorized';
+    const lastIndex = items.findLastIndex((entry) => savedDisplayCategory(entry) === targetDisplay);
+    insertAt = lastIndex >= 0 ? lastIndex + 1 : items.length;
+  }
+
+  item.category = targetDisplay === 'Uncategorized' ? '' : targetDisplay;
+  items.splice(Math.max(0, Math.min(insertAt, items.length)), 0, item);
+  const result = await window.nyxih.tradeSearchArrange({
+    items: items.map((entry) => ({ id: entry.id, category: entry.category || '' }))
+  });
+  if (!result?.ok) {
+    note('Could not move saved search.');
+    await refreshSaved();
+    return;
+  }
+  state.saved = result.items || items;
+  if (state.collapsedCategories.has(targetDisplay)) {
+    state.collapsedCategories.delete(targetDisplay);
+    saveCollapsedCategories();
+  }
+  renderSaved();
+  note(target.targetId ? 'Saved searches reordered.' : 'Saved search moved.');
 }
 
 async function loadLeagues() {
@@ -2771,7 +3003,7 @@ if (window.nyxih.onTradeSearchLiveSettings) {
   window.nyxih.onTradeSearchLiveSettings((settings) => applyLiveSettings(settings));
 }
 
-async function runSearch() {
+async function runSearch(options = {}) {
   if (state.live.active || state.live.visible) await stopLive({ silent: true });
   if (searchOperationActive()) return;
   // A new search will carry the active sort in its payload, so any queued sort
@@ -2797,7 +3029,7 @@ async function runSearch() {
     state.importedQuery = null;
     state.lastPayloadKey = searchPayloadKey();
     state.lastSearchLabel = queryNameEl.value.trim() || state.league;
-    setFiltersCollapsed((Number(result.total) || 0) > 0);
+    setFiltersCollapsed(!options.keepFiltersOpen && (Number(result.total) || 0) > 0);
     renderResults(result);
     setLiveUi();
     note('');
@@ -2814,7 +3046,7 @@ async function runSearch() {
   }
 }
 
-document.getElementById('run-search').addEventListener('click', runSearch);
+document.getElementById('run-search').addEventListener('click', () => runSearch());
 filtersPane.addEventListener('input', updateDirtyIndicator);
 filtersPane.addEventListener('change', updateDirtyIndicator);
 selectedStatsEl.addEventListener('input', updateDirtyIndicator);
@@ -2926,6 +3158,9 @@ document.addEventListener('mousedown', (event) => {
   if (menu && !menu.hidden && !menu.contains(event.target) && !event.target.closest?.('#add-stat-group, [data-group-type-menu]')) {
     closeStatGroupMenu();
   }
+  if (savedItemMenuState && !event.target.closest?.('#saved-item-menu, [data-saved-menu]')) {
+    closeSavedItemMenu();
+  }
 }, true);
 document.addEventListener('click', (event) => {
   if (!event.target.closest('.stat-search, [data-group-add-filter]')) suggestionsEl.hidden = true;
@@ -2938,6 +3173,9 @@ document.addEventListener('click', (event) => {
     !event.target.closest?.('#add-stat-group, [data-group-type-menu]')
   ) {
     closeStatGroupMenu();
+  }
+  if (savedItemMenuState && !event.target.closest?.('#saved-item-menu, [data-saved-menu]')) {
+    closeSavedItemMenu();
   }
 });
 
@@ -2972,6 +3210,84 @@ document.getElementById('saved-new-category-add').addEventListener('click', () =
 savedNewCategoryName.addEventListener('keydown', (event) => {
   if (event.key === 'Enter') document.getElementById('saved-new-category-add').click();
   if (event.key === 'Escape') savedNewCategory.hidden = true;
+});
+document.getElementById('saved-edit-close').addEventListener('click', closeSavedEditDialog);
+document.getElementById('saved-edit-cancel').addEventListener('click', closeSavedEditDialog);
+document.getElementById('saved-edit-save').addEventListener('click', () => {
+  void saveSavedRename();
+});
+savedEditDialog.addEventListener('mousedown', (event) => {
+  if (event.target === savedEditDialog) closeSavedEditDialog();
+});
+savedEditName.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    void saveSavedRename();
+  }
+});
+if (window.nyxih.onTradeSearchNoteSaved) {
+  window.nyxih.onTradeSearchNoteSaved((payload) => {
+    const item = state.saved.find((entry) => entry.id === payload?.id);
+    if (!item) {
+      void refreshSaved();
+      return;
+    }
+    item.note = String(payload?.note || '');
+    renderSaved();
+  });
+}
+window.addEventListener('resize', () => closeSavedItemMenu());
+savedList.addEventListener('scroll', () => closeSavedItemMenu(), { passive: true });
+savedList.addEventListener('dragstart', (event) => {
+  const main = event.target.closest?.('.saved-item-main[data-saved-id]');
+  if (!main || !event.dataTransfer) return;
+  const id = main.dataset.savedId;
+  if (!state.saved.some((item) => item.id === id)) return;
+  state.draggingSavedId = id;
+  closeSavedItemMenu();
+  event.dataTransfer.effectAllowed = 'move';
+  event.dataTransfer.setData('text/plain', id);
+  event.dataTransfer.setData('application/x-nyxih-saved-search', id);
+  main.closest('.saved-item')?.classList.add('is-dragging');
+});
+savedList.addEventListener('dragover', (event) => {
+  if (!state.draggingSavedId) return;
+  const group = event.target.closest?.('.saved-group');
+  if (!group) return;
+  const row = event.target.closest?.('.saved-item');
+  clearSavedDropIndicators();
+  if (row && row.dataset.savedRow === state.draggingSavedId) return;
+  event.preventDefault();
+  if (event.dataTransfer) event.dataTransfer.dropEffect = 'move';
+  if (row) {
+    row.classList.add(savedDropAfter(row, event.clientY) ? 'is-drop-after' : 'is-drop-before');
+  } else {
+    group.classList.add('is-drop-target');
+  }
+});
+savedList.addEventListener('drop', (event) => {
+  const draggedId = state.draggingSavedId;
+  if (!draggedId) return;
+  const group = event.target.closest?.('.saved-group');
+  if (!group) return;
+  event.preventDefault();
+  const row = event.target.closest?.('.saved-item');
+  clearSavedDropIndicators();
+  state.draggingSavedId = null;
+  savedList.querySelectorAll('.is-dragging').forEach((node) => node.classList.remove('is-dragging'));
+  if (row && row.dataset.savedRow !== draggedId) {
+    void moveSavedItem(draggedId, {
+      targetId: row.dataset.savedRow,
+      after: savedDropAfter(row, event.clientY)
+    });
+  } else if (!row) {
+    void moveSavedItem(draggedId, { category: group.dataset.groupCategory || 'Uncategorized' });
+  }
+});
+savedList.addEventListener('dragend', () => {
+  state.draggingSavedId = null;
+  clearSavedDropIndicators();
+  savedList.querySelectorAll('.is-dragging').forEach((node) => node.classList.remove('is-dragging'));
 });
 document.getElementById('category-dialog-close').addEventListener('click', closeCategoryDialog);
 categoryDialog.addEventListener('mousedown', (event) => {
@@ -3177,7 +3493,7 @@ document.getElementById('clear-filters').addEventListener('click', async () => {
 });
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Enter' && !event.isComposing && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
-    if (event.defaultPrevented || !saveDialog.hidden || !categoryDialog.hidden) return;
+    if (event.defaultPrevented || !saveDialog.hidden || !categoryDialog.hidden || !savedEditDialog.hidden) return;
     if (statGroupMenuState || !document.getElementById('stat-group-menu')?.hidden) return;
     if (openSelect || !suggestionsEl.hidden || !itemSuggestionsEl.hidden) return;
     const target = event.target;
@@ -3194,6 +3510,10 @@ document.addEventListener('keydown', (event) => {
     closeStatGroupMenu();
     return;
   }
+  if (savedItemMenuState || !savedItemMenu?.hidden) {
+    closeSavedItemMenu();
+    return;
+  }
   if (!suggestionsEl.hidden) {
     suggestionsEl.hidden = true;
     return;
@@ -3204,6 +3524,10 @@ document.addEventListener('keydown', (event) => {
   }
   if (!categoryDialog.hidden) {
     closeCategoryDialog();
+    return;
+  }
+  if (!savedEditDialog.hidden) {
+    closeSavedEditDialog();
     return;
   }
   if (!saveDialog.hidden) {

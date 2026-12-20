@@ -68,6 +68,27 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.28
+
+- **Saved Searches:** the pane is 20% wider, category confirm/cancel controls
+  are icon-only, saved searches have an overflow menu with **Update**, **Rename**,
+  **Add Note** / **Open Note** and **Delete**, notes show inline, and saved
+  searches can be dragged to reorder or moved between categories. Add/Open Note
+  uses the floating Note window (no title field) and saves directly to the
+  saved search.
+- **Stat filters:** the default AND group is implicit like GGG — no AND label;
+  its edit and remove controls sit in the Stat Filters header. Extra groups keep
+  their type labels.
+- **Listing cards:** each listing's **Filter by Item Stats** button sits in the
+  bottom-left corner of its item-art column.
+- **Item-stat filters:** local weapon/armour stat twins are preferred where GGG
+  has them (for example local Accuracy Rating on weapons), and the generated
+  filters now go into the default group and leave the filter panel open for
+  editing.
+- **Travel to Hideout:** after the hideout request is accepted, Trade Search
+  closes automatically and returns focus to the game.
+- Everything in 1.0.27 remains.
+
 ## Status: 1.0.27
 
 - **Trade Search dragging:** the full top-bar background now drags, including

@@ -113,6 +113,8 @@
   flex: none;
   font-size: 13px;
 }
+.note-body.is-search-note .note-name,
+.note-body.is-search-note .note-title { display: none; }
 
 .note-text {
   flex: 1;

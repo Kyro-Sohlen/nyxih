@@ -1,10 +1,32 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.27 (2026-12-20)
+**Status:** current as of 1.0.28 (2026-12-20)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.28 highlights (2026-12-20)
+
+- **Saved Searches:** the saved pane is 20% wider. New and inline-edited categories
+  use icon-only confirm/cancel buttons. Each saved search row has the existing
+  run icon plus a vertical-ellipsis menu: **Update** saves the current filters
+  into that search, **Rename**, **Add Note** / **Open Note**, and **Delete**.
+  Add/Open Note uses the floating Note window without a title field, is bound to
+  the saved search, and notes show inline. Saved searches can be dragged to
+  reorder within a category or moved into another category.
+- **Stat groups:** the default first AND group is implicit like the GGG trade
+  site — it has no AND label, and its edit/remove controls sit in the Stat
+  Filters header. Additional groups keep their type labels. Adding a stat from
+  the search field no longer displays an AND category for the default group.
+- **Listing actions:** each listing's **Filter by Item Stats** button now sits in
+  the bottom-left corner of the item-art column, under the item image.
+  Item-stat filters prefer local weapon/armour trade twins where GGG has them
+  (for example local Accuracy Rating on weapons), go into the default group, and
+  leave the filter panel open so they can be edited.
+- **Automatic close after travel:** when **Travel to Hideout** succeeds, Trade
+  Search closes after the request is accepted and returns focus to the game.
+  Failed, sold, or logged-out travel attempts leave the window open.
 
 ## 1.0.27 highlights (2026-12-20)
 

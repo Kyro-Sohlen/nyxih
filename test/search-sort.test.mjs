@@ -53,6 +53,7 @@ test('stat text normalisation matches listing keys to trade metadata', () => {
   );
   assert.equal(normalizeStatText('Adds 6 to 10 Physical Damage'), 'adds # to # physical damage');
   assert.equal(normalizeStatText('Adds # to # Physical Damage'), 'adds # to # physical damage');
+  assert.equal(normalizeStatText('+10 to Accuracy Rating'), '# to accuracy rating');
   assert.equal(
     findStatIdForModKey(META, '#% increased Elemental Damage with Attacks'),
     'explicit.stat_387439868'
@@ -99,6 +100,45 @@ test('Filter by Item Stats maps every unique item modifier to a presence filter'
   );
   assert.equal(filters[0].type, 'explicit');
   assert.equal(filters.every((entry) => entry.min === '' && entry.max === ''), true);
+});
+
+test('Filter by Item Stats prefers local weapon accuracy and attack speed', () => {
+  const localMeta = {
+    stats: [
+      {
+        id: 'explicit',
+        entries: [
+          { id: 'explicit.stat_accuracy_global', text: '# to Accuracy Rating', type: 'explicit' },
+          { id: 'explicit.stat_accuracy_local', text: '# to Accuracy Rating (Local)', type: 'explicit' },
+          { id: 'explicit.stat_speed_global', text: '#% increased Attack Speed', type: 'explicit' },
+          { id: 'explicit.stat_speed_local', text: '#% increased Attack Speed (Local)', type: 'explicit' }
+        ]
+      }
+    ]
+  };
+  const mods = [
+    { key: '+# to Accuracy Rating', text: '+21 to Accuracy Rating', type: 'explicit' },
+    { key: '#% increased Attack Speed', text: '5% increased Attack Speed', type: 'explicit' }
+  ];
+  const weapon = statFiltersForMods(mods, localMeta, { itemClass: 'Daggers', game: 'poe2' });
+  assert.deepEqual(
+    weapon.map((entry) => entry.id),
+    ['explicit.stat_accuracy_local', 'explicit.stat_speed_local']
+  );
+  const ring = statFiltersForMods(mods, localMeta, { itemClass: 'Rings', game: 'poe2' });
+  assert.deepEqual(
+    ring.map((entry) => entry.id),
+    ['explicit.stat_accuracy_global', 'explicit.stat_speed_global']
+  );
+  const taggedWeapon = statFiltersForMods(mods, localMeta, {
+    itemClass: '',
+    itemTags: ['Dagger'],
+    game: 'poe2'
+  });
+  assert.deepEqual(
+    taggedWeapon.map((entry) => entry.id),
+    ['explicit.stat_accuracy_local', 'explicit.stat_speed_local']
+  );
 });
 
 test('sortListings reorders by stats, modifiers, properties and item level', () => {

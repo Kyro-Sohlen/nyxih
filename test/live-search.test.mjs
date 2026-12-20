@@ -96,7 +96,7 @@ test('Trade Search exposes live controls and runs only for the displayed sealed 
   assert.match(search, /state\.liveHitIds/);
   assert.match(search, /startLive\(info\)/);
   // Starting another search stops the old watcher first.
-  assert.match(search, /async function runSearch\(\) \{\s*\n\s*if \(state\.live\.active \|\| state\.live\.visible\) await stopLive/);
+  assert.match(search, /async function runSearch\([^)]*\) \{\s*\n\s*if \(state\.live\.active \|\| state\.live\.visible\) await stopLive/);
   // Backend/IPC wiring.
   assert.match(preload, /tradeSearchLiveStart/);
   assert.match(preload, /onTradeSearchLive/);

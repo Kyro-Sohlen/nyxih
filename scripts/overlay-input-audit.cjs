@@ -1115,9 +1115,9 @@ check(
     read('src/renderer/styles/search-ggg.css').includes('font: 400 13px/1.2 var(--ggg-sc-font)') &&
     read('src/renderer/styles/search-ggg.css').includes('@container trade-results') &&
     read('src/renderer/styles/search-ggg.css').includes('max-width: 1070px;') &&
-    read('src/renderer/styles/search-ggg.css').includes('grid-template-columns: 222px minmax(0, 1fr)') &&
+    read('src/renderer/styles/search-ggg.css').includes('grid-template-columns: 266px minmax(0, 1fr)') &&
     read('src/renderer/styles/search-ggg.css').includes('grid-template-columns: clamp(390px, 30vw, 440px) minmax(0, 1fr)') &&
-    read('src/renderer/styles/search-ggg.css').includes('grid-template-columns: 180px minmax(0, 1fr)') &&
+    read('src/renderer/styles/search-ggg.css').includes('grid-template-columns: 216px minmax(0, 1fr)') &&
     read('src/renderer/styles/search-ggg.css').includes('grid-template-columns: clamp(560px, 42vw, 600px) minmax(0, 1fr)') &&
     read('src/renderer/styles/search-ggg.css').includes('grid-template-columns: 26% minmax(0, 1fr) 26%') &&
     read('src/renderer/styles/search-ggg.css').includes('.ggg-mod.ggg-mod-desecrated') &&
@@ -1171,7 +1171,9 @@ check(
     read('src/renderer/styles/search-ggg.css').includes('.ggg-tier-suffix { color: var(--ggg-suffix); }') &&
     read('src/renderer/js/search.js').includes('ggg-divider') &&
     read('src/renderer/js/search.js').includes('results-credit') &&
-    read('src/renderer/js/search.js').includes("class=\"ggg-item${artClass ? ` art-${artClass}` : ''}\"><div class=\"ggg-art\">${icon}${socketsRow}</div></div>") &&
+    read('src/renderer/js/search.js').includes('ggg-item${artClass') &&
+    read('src/renderer/js/search.js').includes('ggg-filter-stats-row') &&
+    read('src/renderer/styles/search-ggg.css').includes('.result-card.ggg-card .ggg-item .ggg-filter-stats-row') &&
     read('src/renderer/styles/search-ggg.css').includes('.ggg-prop .ggg-val-fire') &&
     read('src/renderer/styles/search-ggg.css').includes('.ggg-pricebox') &&
     read('src/renderer/styles/search-ggg.css').includes('.ggg-buyout') &&
@@ -1191,7 +1193,14 @@ check(
     read('src/renderer/search.html').includes('id="toggle-filters"') &&
     read('src/renderer/search.html').includes('id="delete-search"') === false &&
     read('src/renderer/js/search.js').includes('function setFiltersCollapsed') &&
-    read('src/renderer/js/search.js').includes('data-saved-delete') &&
+    read('src/renderer/js/search.js').includes('data-saved-menu') &&
+    read('src/renderer/js/search.js').includes('data-saved-action="update"') &&
+    read('src/renderer/js/search.js').includes('tradeSearchUpdate') &&
+    read('src/renderer/js/search.js').includes('tradeSearchArrange') &&
+    read('src/main/trade/search-service.js').includes('function updateSearch') &&
+    read('src/main/trade/search-service.js').includes('function arrangeSaved') &&
+    read('src/main/ipc.js').includes('nyxih:trade-search:update') &&
+    read('src/main/ipc.js').includes('nyxih:trade-search:arrange') &&
     read('src/renderer/js/search.js').includes("getElementById('delete-search')") === false &&
     read('src/renderer/js/search.js').includes('runImportedQuery') &&
     read('src/main/main.js').includes('Remember the league the user searched with') &&

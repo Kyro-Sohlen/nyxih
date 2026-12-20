@@ -1472,16 +1472,20 @@ function hideCompanion({ refocusGame = true } = {}) {
 }
 
 function openNoteWindow(payload = {}) {
+  const mode = payload.mode === 'search' ? 'search' : 'note';
   const note = {
-    id: typeof payload.id === 'string' ? payload.id : null,
+    mode,
+    id: mode === 'note' && typeof payload.id === 'string' ? payload.id : null,
+    searchId: mode === 'search' && typeof payload.searchId === 'string' ? payload.searchId : null,
     name: typeof payload.name === 'string' ? payload.name : '',
     body: typeof payload.body === 'string' ? payload.body : ''
   };
+  const focus = payload.focus === true;
 
   if (noteWindow && !noteWindow.isDestroyed()) {
     if (noteWindow.isMinimized()) noteWindow.restore();
     noteWindow.webContents.send('nyxih:note:data', note);
-    revealWindow(noteWindow, { focus: false });
+    revealWindow(noteWindow, { focus });
     externalFocusHold = 0;
     overlay.reactivate();
     return noteWindow;
@@ -1493,7 +1497,7 @@ function openNoteWindow(payload = {}) {
     onBoundsChange: (bounds) => settingsStore.update({ note: bounds })
   });
   // The first click must open visibly, not wait for a later ready-to-show tick.
-  revealWindow(noteWindow, { focus: false });
+  revealWindow(noteWindow, { focus });
   overlay.reactivate();
   watchRenderer(noteWindow, 'note');
   // The companion is intentionally screen-saver-top above the game. While a
@@ -1507,7 +1511,7 @@ function openNoteWindow(payload = {}) {
   });
   noteWindow.once('ready-to-show', () => {
     if (!noteWindow || noteWindow.isDestroyed()) return;
-    revealWindow(noteWindow, { focus: false });
+    revealWindow(noteWindow, { focus });
     overlay.reactivate();
   });
   noteWindow.webContents.once('did-finish-load', () => {
@@ -5849,10 +5853,36 @@ async function start() {
       await openSearchWindow(payload);
       return { ok: true };
     },
-    tradeSearchSaved: () => searchService.listSaved(app.getPath('userData')),
-    tradeSearchSave: (payload) => searchService.saveSearch(app.getPath('userData'), payload),
-    tradeSearchDelete: (id) => searchService.deleteSearch(app.getPath('userData'), id),
-    tradeSearchSetCategory: (payload) => searchService.setCategory(app.getPath('userData'), payload),
+  tradeSearchSaved: () => searchService.listSaved(app.getPath('userData')),
+  tradeSearchSave: (payload) => searchService.saveSearch(app.getPath('userData'), payload),
+  tradeSearchDelete: (id) => searchService.deleteSearch(app.getPath('userData'), id),
+  tradeSearchUpdate: (payload) => searchService.updateSearch(app.getPath('userData'), payload),
+  tradeSearchArrange: (payload) => searchService.arrangeSaved(app.getPath('userData'), payload),
+  tradeSearchNoteOpen: (id) => {
+    const item = searchService.listSaved(app.getPath('userData')).find((entry) => entry.id === String(id || ''));
+    if (!item) return { ok: false, reason: 'missing' };
+    openNoteWindow({
+      mode: 'search',
+      searchId: item.id,
+      name: item.name,
+      body: item.note || '',
+      focus: true
+    });
+    return { ok: true };
+  },
+  tradeSearchNoteSave: async (payload = {}) => {
+    const id = String(payload.id || '');
+    if (!id) return { ok: false, reason: 'id' };
+    const result = await searchService.updateSearch(app.getPath('userData'), { id, note: payload.note });
+    if (result?.ok && searchWindow && !searchWindow.isDestroyed()) {
+      searchWindow.webContents.send('nyxih:trade-search:note-saved', {
+        id: result.item.id,
+        note: result.item.note
+      });
+    }
+    return result;
+  },
+  tradeSearchSetCategory: (payload) => searchService.setCategory(app.getPath('userData'), payload),
     tradeSearchClose: () => closeSearchWindow(),
     tradeSearchSuggest: (term, game) => searchService.suggestItems({
       game: game === 'poe1' || game === 'poe2' ? game : settingsStore.get().gameProfile || 'poe2',

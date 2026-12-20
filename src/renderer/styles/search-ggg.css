@@ -11,14 +11,14 @@
    window; extra width goes to the filter pane. The filter column grows with the
    larger typography so labels and option values stop truncating at 1400px;
    below 1180px the saved pane and filter column tighten so results stay usable. */
-.workspace { grid-template-columns: 222px minmax(0, 1fr); }
+.workspace { grid-template-columns: 266px minmax(0, 1fr); }
 .search-main { grid-template-columns: clamp(390px, 30vw, 440px) minmax(0, 1fr); }
 .filter-row { grid-template-columns: minmax(180px, 1fr) 86px 86px; }
 .filter-row.three { grid-template-columns: minmax(198px, 1fr) minmax(150px, 1.8fr); }
 .filter-row.four { grid-template-columns: minmax(90px, .8fr) minmax(120px, 1.4fr) 68px 68px; }
 .filter-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 1180px) {
-  .workspace { grid-template-columns: 200px minmax(0, 1fr); }
+  .workspace { grid-template-columns: 240px minmax(0, 1fr); }
   .search-main { grid-template-columns: clamp(360px, 36vw, 400px) minmax(0, 1fr); }
   .filter-row { grid-template-columns: minmax(114px, 1fr) 90px 90px; }
   .filter-row.three { grid-template-columns: minmax(118px, 1fr) minmax(150px, 1.8fr); }
@@ -30,7 +30,7 @@
 /* GGG wide layout: dense two-column filter pane, narrower saved searches, and
    the card/stat panes keep the remaining width. */
 @media (min-width: 1280px) {
-  .workspace { grid-template-columns: 180px minmax(0, 1fr); }
+  .workspace { grid-template-columns: 216px minmax(0, 1fr); }
   .search-main { grid-template-columns: clamp(560px, 42vw, 600px) minmax(0, 1fr); }
   .filter-group-body {
     display: grid;
@@ -204,27 +204,8 @@
 .search-main.filters-collapsed .stats-pane > .stat-group-add-row,
 .search-main.filters-collapsed .stats-pane > .selected-stats { display: none; }
 .search-main.filters-collapsed .results-head { margin-top: 0; border-top: 0; padding-top: 10px; }
-/* Saved-search row delete affordance (replaces the old footer Delete button). */
+/* Saved-search row actions: run and the overflow menu. */
 .saved-item-run { margin-right: 0; }
-.saved-item-delete {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  margin-right: 3px;
-  padding: 0;
-  flex: none;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--faint);
-  cursor: pointer;
-  opacity: 0;
-}
-.saved-item:hover .saved-item-delete,
-.saved-item:focus-within .saved-item-delete { opacity: 1; }
-.saved-item-delete svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.saved-item-delete:hover { color: color-mix(in srgb, var(--danger) 42%, var(--text)); border-color: color-mix(in srgb, var(--danger) 55%, transparent); background: color-mix(in srgb, var(--danger) 14%, transparent); }
 /* Price-checker listing cards reuse the GGG card styles at popup width. */
 /* ---- Price Checker: expanded listing detail in the GGG item-tooltip style ---- */
 .price-detail-ggg {
@@ -643,6 +624,25 @@
   background: color-mix(in srgb, var(--text) 7%, transparent);
   color: var(--ggg-gold-bright);
 }
+.result-card.ggg-card .ggg-item .ggg-filter-stats-row {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  z-index: 2;
+  margin: 0;
+}
+.result-card.ggg-card .ggg-item .ggg-filter-stats {
+  width: 28px;
+  height: 26px;
+  border-color: var(--stroke);
+  background: rgba(0, 0, 0, .52);
+  color: var(--ggg-gold);
+}
+.result-card.ggg-card .ggg-item .ggg-filter-stats:hover {
+  border-color: var(--stroke-strong);
+  background: rgba(0, 0, 0, .72);
+  color: var(--ggg-gold-bright);
+}
 
 /* ---- right: trade panel ---- */
 .ggg-side {
@@ -854,6 +854,7 @@
   height: auto;
   min-width: 0;
 }
+.result-card.ggg-card .ggg-item.has-filter-stats .ggg-art { inset: 8px 6px 34px; }
 .result-card.ggg-card .ggg-item .result-icon-frame {
   display: flex;
   align-items: center;

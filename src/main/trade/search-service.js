@@ -402,6 +402,11 @@ function buildPreview(item = {}) {
       );
       if (tagOnly && tagTokens.length) {
         tags.push(...tagTokens);
+        // Weapons and shields carry their class as a single bracketed tag
+        // ("[Dagger]", "[Tower Shield]", ...) instead of a plain class
+        // property. Keep it as the item class so search features can tell
+        // local weapon/armour stats apart from global ones.
+        if (!itemClass && !gem && tagTokens.length === 1) itemClass = tagTokens[0];
         continue;
       }
       if (!itemClass && name) itemClass = name;
@@ -739,6 +744,7 @@ function saveSearch(userDataDir, payload = {}) {
     icon: String(payload.icon || ''),
     color: /^#[0-9a-f]{6}$/i.test(String(payload.color || '')) ? String(payload.color) : '#c9ccd1',
     category: String(payload.category || '').trim().slice(0, 60),
+    note: String(payload.note || '').trim().slice(0, 1000),
     createdAt: new Date().toISOString()
   };
   items.unshift(item);
@@ -749,6 +755,60 @@ function saveSearch(userDataDir, payload = {}) {
 function deleteSearch(userDataDir, id) {
   writeSaved(userDataDir, readSaved(userDataDir).filter((item) => item.id !== id));
   return true;
+}
+
+/** Update the state, name or note of one saved search. */
+function updateSearch(userDataDir, payload = {}) {
+  const id = String(payload.id || '');
+  if (!id) return { ok: false, reason: 'id' };
+  const items = readSaved(userDataDir);
+  const item = items.find((entry) => entry.id === id);
+  if (!item) return { ok: false, reason: 'missing' };
+  if (Object.prototype.hasOwnProperty.call(payload, 'name')) {
+    const name = String(payload.name || '').trim().slice(0, 100);
+    if (!name) return { ok: false, reason: 'name' };
+    if (items.some((entry) => entry.id !== id && entry.name.toLowerCase() === name.toLowerCase())) {
+      return { ok: false, reason: 'duplicate' };
+    }
+    item.name = name;
+  }
+  if (Object.prototype.hasOwnProperty.call(payload, 'note')) {
+    item.note = String(payload.note || '').trim().slice(0, 1000);
+  }
+  if (Object.prototype.hasOwnProperty.call(payload, 'state')) {
+    if (!payload.state || typeof payload.state !== 'object') return { ok: false, reason: 'state' };
+    item.state = payload.state;
+    item.game = normalizeGame(payload.state.game);
+    item.league = String(payload.state.league || 'Standard');
+  }
+  writeSaved(userDataDir, items);
+  return { ok: true, item };
+}
+
+/** Persist a full drag/drop order and any category moves in one write. */
+function arrangeSaved(userDataDir, payload = {}) {
+  if (!Array.isArray(payload.items)) return { ok: false, reason: 'items' };
+  const items = readSaved(userDataDir);
+  const byId = new Map(items.map((item) => [item.id, item]));
+  const seen = new Set();
+  const arranged = [];
+  for (const entry of payload.items) {
+    if (!entry || typeof entry !== 'object') continue;
+    const id = String(entry.id || '');
+    const item = byId.get(id);
+    if (!item || seen.has(id)) continue;
+    if (Object.prototype.hasOwnProperty.call(entry, 'category')) {
+      const category = String(entry.category || '').trim().slice(0, 60);
+      item.category = category === 'Uncategorized' ? '' : category;
+    }
+    seen.add(id);
+    arranged.push(item);
+  }
+  for (const item of items) {
+    if (!seen.has(item.id)) arranged.push(item);
+  }
+  writeSaved(userDataDir, arranged);
+  return { ok: true, items: arranged };
 }
 
 /** Rename a category across all saved searches (to='' = Uncategorized). */
@@ -778,6 +838,8 @@ module.exports = {
   listSaved,
   saveSearch,
   deleteSearch,
+  updateSearch,
+  arrangeSaved,
   setCategory,
   HttpError
 };

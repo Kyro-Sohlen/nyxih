@@ -1,5 +1,127 @@
 # Changelog
 
+## 1.0.28 - 2026-12-20 — Saved Searches, floating notes, implicit default stat group and item-stat fixes
+
+### Requested
+
+- Saved Searches needed work: the new-category form should be about 20% wider,
+  its Add/Cancel and inline-edit Save/Cancel buttons should be icon-only, and
+  saved searches should keep the search/run icon while gaining a vertical
+  ellipsis menu with **Update**, **Rename**, **Add Note** and **Delete**.
+  Update should save the current stat filters into the selected saved search.
+- Saved search labels should be draggable to reorder them or move them into
+  other categories.
+- Adding a stat filter from the Stat Filters search field should not show the
+  default group as an "AND" category; make the stat groups behave like the GGG
+  trade site.
+- Each listing's **Filter by Item Stats** button should move to the bottom-left
+  corner of the item-art column.
+- After clicking **Travel to Hideout**, once the hideout request is accepted,
+  close Trade Search so the user does not have to close it manually.
+- Follow-up from testing: **Add Note** should open a separate movable/resizable
+  Note window (like the Notes feature) with no title field, bound directly to the
+  saved search; the menu should become **Open Note** once saved. **Filter by Item
+  Stats** should find the item it was built from, let the user edit the generated
+  filters, and not force subsequent normal stat filters into an AND block.
+- Second follow-up: the Parrying Dagger "Foe Scalpel" still returned 0 listings
+  after Filter by Item Stats generated accuracy and attack-speed rows. The
+  generated rows were using global `# to Accuracy Rating` / `#% increased Attack
+  Speed` instead of the weapon's local versions.
+
+### Changed
+
+- The saved-search pane is 20% wider at every breakpoint (262/266/240/216px),
+  and the new-category and inline category-edit rows now use compact
+  check/× icon buttons instead of text Add/Save/Cancel buttons.
+- Saved-search rows now have both the existing run icon and a vertical-ellipsis
+  menu. The menu supports updating a saved search with the current search state,
+  renaming it, adding/opening a note, and deleting it. Notes are persisted and
+  shown as a muted inline preview under the name. The menu label is **Add Note**
+  when empty and **Open Note** once a note exists.
+- Add/Open Note uses the existing floating Note window in saved-search mode: it
+  is movable and resizable like Notes, hides the note title/name field, and
+  saves directly through `nyxih:trade-search:note-save` into the saved search.
+  Saving notifies the Search window so the inline preview and menu label update
+  immediately; reopening loads the saved text again.
+- Added `nyxih:trade-search:update` and `nyxih:trade-search:arrange` IPC paths,
+  preload methods, and `updateSearch`/`arrangeSaved` service functions. Saving
+  a new search stores an empty note for the new model.
+- Dragging a saved-search label reorders it within a category or moves it into
+  another category. The new order/category state persists in one arrange call;
+  dropping on a category header appends and expands that category.
+- The default AND stat group is now implicit like GGG: it renders without an
+  AND label and its edit/remove controls sit in the Stat Filters header. Extra
+  stat groups keep their type labels. Adding a stat from the search field now
+  shows no AND category for the default group.
+- The per-listing **Filter by Item Stats** button moved into the item-art column
+  and is absolutely positioned at its bottom-left corner with a dark backing.
+  Generated filters now append to the default AND group (keeping existing default
+  filters), select that group, and leave the Stat Filters panel open for editing.
+- Item-stat mapping now accepts the listing item class and prefers local trade
+  twins where GGG exposes them (for example `# to Accuracy Rating (Local)` on
+  weapons instead of the global accuracy stat), so the listing can match its own
+  generated stats. Armour/Evasion/Energy Shield/Ward/Block use the same local
+  preference rule; jewellery and other non-local items stay global. The generated
+  MIN/MAX fields remain editable.
+- PoE2 trade listings can omit `itemClass` and clipboard text, carrying the class
+  only as a bracketed property tag (`[Dagger]`, `[Tower Shield]`). `buildPreview`
+  now keeps that single class tag as `preview.itemClass`; the renderer also falls
+  back to the item's preview tags when no class field exists. Stat normalization
+  now treats a leading `+` before a roll placeholder (`+# to Accuracy Rating`) as
+  equivalent to GGG's `# to Accuracy Rating` template, so generated weapon filters
+  select `explicit.stat_691932474` (local Accuracy) and the local Attack Speed
+  twin for the Parrying Dagger instead of the global stats.
+- A successful Travel to Hideout response (`ok`) shows the request status, then
+  closes Trade Search after 500 ms and returns focus to the game. Login-required,
+  sold/404 and failed travel responses leave the window open.
+
+### Verification
+
+- **604/604 tests** pass (including saved-search update/arrange service tests,
+  local-stat mapping, note-window and UI-contract checks); overlay input audit
+  **129 checks**; validate:data 2 valid / 31 warnings.
+- Regression coverage now feeds a real PoE2 fetch-shaped dagger (`[Dagger]`
+  property, no `itemClass`/`extended.text`, `+# to Accuracy Rating`) through
+  `mapFetchedListings` and `statFiltersForMods`; it asserts
+  `preview.itemClass === 'Dagger'` and generated filters
+  `explicit.stat_691932474` (local Accuracy) and `explicit.stat_210067635`
+  (local Attack Speed). A direct GGG trade2 query using all five generated stat
+  ids in `Conquerors of Wraeclast` returned 169 listings.
+- Source runtime UI check after the follow-up: a synthetic dagger's generated
+  filters included `explicit.stat_691932474` (`# to Accuracy Rating (Local)`),
+  stayed in the single default AND group (no visible head, no extra group), the
+  header pencil was present, MIN was editable (23), adding a normal stat from
+  the search field still landed in that default group, Add Note opened the
+  floating Note window with the title/name fields hidden, Save persisted the
+  note, the menu became **Open Note**, and reopening after clearing the local
+  textarea restored the saved note. No test entries remained.
+- Local build: `dist-157/Nyxih-1.0.28-setup.exe` **145,554,107 bytes**;
+  blockmap **152,183 bytes**.
+- Installed smoke on 1.0.28.0: exit 0, **`SMOKE_OK`**, 0 renderer errors, 84
+  screenshots, Price 246/74 ms, stderr 300 bytes (four harmless registry
+  probes).
+- Packaged `main.js`, `window.js`, `stats.js`, `search-service.js`, `ipc.js`,
+  `preload.js`, `search.html`, `search.js`, `search-sort.js`, `note-window.js`,
+  `note.html`, `note.css`, both search CSS files and the overlay bundle match
+  source; Regex 2 files are byte-identical to the
+  pre-smoke backup; user state restored; installed **1.0.28.0** running. The
+  first smoke after the install hit the GGG API rate limit caused by the direct
+  public validation probes; the clean retry passed.
+- Final source smoke on the release tree: **`SMOKE_OK`**, 0 renderer errors, 84
+  screenshots, Price 261/62 ms. The user's saved settings had the lens off and a
+  custom matte role, which intentionally fails the smoke lens/appearance
+  assertions; the run used a temporary lens-on, blue-theme, no-role baseline,
+  then restored the user's state (Regex 2 files byte-identical).
+- Earlier installed runtime check still applies to the persisted UI: default
+  AND group had no head/label, an added COUNT group kept its label, category
+  confirm/cancel were icon-only, the saved menu had update/rename/note/delete,
+  Update persisted the new filter count, and drag/drop moved a saved search.
+
+### Status
+
+- **Final 1.0.28.** The user confirmed the Filter by Item Stats fix and asked to
+  publish. Release record is added after publication.
+
 ## 1.0.27 - 2026-12-20 — Title-bar dragging, Trap Rearm filter and runtime guards
 
 ### Requested

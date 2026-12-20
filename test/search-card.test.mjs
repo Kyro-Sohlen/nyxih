@@ -138,7 +138,7 @@ test('trade search cards use the three-column GGG layout with hover tiers and na
   assert.match(source, /listing\.runes/);
   assert.doesNotMatch(source, /Socketed:/);
   // Socketed runes are drawn on the item art, not as a text row.
-  assert.match(source, /class="ggg-item[^"]*"><div class="ggg-art">\$\{icon\}\$\{socketsRow\}<\/div><\/div>/);
+  assert.match(source, /class="ggg-item[^"]*"><div class="ggg-art">\$\{icon\}\$\{socketsRow\}<\/div>\$\{itemStatsButton \?/);
   assert.doesNotMatch(source, /ggg-runes/);
   assert.match(source, /currencyLabel/);
   assert.match(source, /propertyValueClass/);
@@ -171,10 +171,10 @@ test('trade search cards use the three-column GGG layout with hover tiers and na
   // Listings get the room to show all three columns, but are capped so a wide
   // window doesn't stretch the item tooltip across the whole pane. The filter
   // pane grows on wide windows and tightens below 1180px.
-  assert.match(css, /\.workspace\s*\{\s*grid-template-columns:\s*222px minmax\(0, 1fr\)/);
+  assert.match(css, /\.workspace\s*\{\s*grid-template-columns:\s*266px minmax\(0, 1fr\)/);
   assert.match(css, /\.search-main\s*\{\s*grid-template-columns:\s*clamp\(390px, 30vw, 440px\) minmax\(0, 1fr\)/);
-  assert.match(css, /@media \(max-width: 1180px\)\s*\{[\s\S]*?\.workspace\s*\{\s*grid-template-columns:\s*200px minmax\(0, 1fr\)/);
-  assert.match(css, /@media \(min-width: 1280px\)\s*\{[\s\S]*?\.workspace\s*\{\s*grid-template-columns:\s*180px minmax\(0, 1fr\)/);
+  assert.match(css, /@media \(max-width: 1180px\)\s*\{[\s\S]*?\.workspace\s*\{\s*grid-template-columns:\s*240px minmax\(0, 1fr\)/);
+  assert.match(css, /@media \(min-width: 1280px\)\s*\{[\s\S]*?\.workspace\s*\{\s*grid-template-columns:\s*216px minmax\(0, 1fr\)/);
   assert.match(css, /\.search-main\s*\{\s*grid-template-columns:\s*clamp\(560px, 42vw, 600px\) minmax\(0, 1fr\)/);
   assert.match(css, /max-width:\s*1070px;\s*\n\s*margin:\s*0 auto 8px;/);
   assert.match(css, /\.results-footer\s*\{\s*max-width:\s*1070px/);
@@ -498,7 +498,7 @@ test('rarity tinting, centred rune sockets, granted skills, league default and O
   assert.match(source, /state\.importedQuery/);
 });
 
-test('Search controls sit above the Listings count, filters collapse after search, and saved searches delete inline', () => {
+test('Search controls sit above the Listings count, filters collapse after search, and saved searches use an overflow menu', () => {
   const html = fs.readFileSync(new URL('../src/renderer/search.html', import.meta.url), 'utf8');
   const css = fs.readFileSync(new URL('../src/renderer/styles/search-ggg.css', import.meta.url), 'utf8');
   const searchCss = fs.readFileSync(new URL('../src/renderer/styles/search.css', import.meta.url), 'utf8');
@@ -561,23 +561,98 @@ test('Search controls sit above the Listings count, filters collapse after searc
   assert.match(css, /\.search-main\.filters-collapsed \.stats-pane > \.stat-group-add-row/);
   assert.match(css, /\.search-main\.filters-collapsed \.results-head \{\s*margin-top:\s*0;\s*border-top:\s*0;\s*padding-top:\s*10px;\s*\}/);
   assert.match(source, /function setFiltersCollapsed/);
-  assert.match(source, /setFiltersCollapsed\(\(Number\(result\.total\) \|\| 0\) > 0\)/);
+  assert.match(source, /setFiltersCollapsed\(!options\.keepFiltersOpen && \(Number\(result\.total\) \|\| 0\) > 0\)/);
+  assert.match(source, /runSearch\(\{ keepFiltersOpen: true \}\)/);
   // Toggling uses the current collapsed state; resets expand the filters again.
   assert.match(source, /setFiltersCollapsed\(!main\?\.classList\.contains\('filters-collapsed'\)\)/);
   assert.match(source, /setFiltersCollapsed\(false\)/);
   assert.match(source, /toggle-filters/);
   assert.match(source, /button\.textContent = collapsed \? 'Show filters' : 'Hide filters'/);
 
-  // Saved searches get an inline delete affordance instead of the old footer button.
-  assert.match(source, /data-saved-delete/);
-  assert.match(source, /saved-item-delete/);
-  assert.match(css, /\.saved-item-delete\s*\{/);
-  assert.match(source, /tradeSearchDelete\(id\)/);
+  // Saved searches have the run affordance plus an overflow menu, notes and drag/drop.
+  assert.match(source, /data-saved-menu/);
+  assert.match(source, /saved-item-menu-btn/);
+  assert.match(searchCss, /\.saved-item-menu-btn\s*\{/);
+  assert.match(source, /data-saved-action="update"/);
+  assert.match(source, /data-saved-action="rename"/);
+  assert.match(source, /data-saved-action="note"/);
+  assert.match(source, /data-saved-action="delete"/);
+  assert.match(source, /tradeSearchUpdate\(/);
+  assert.match(source, /tradeSearchArrange\(/);
+  assert.match(source, /saved-item-note/);
+  assert.match(source, /draggable="true"/);
+  assert.match(source, /tradeSearchDelete\(item\.id\)/);
   assert.doesNotMatch(source, /getElementById\('delete-search'\)/);
+  assert.match(html, /id="saved-edit-dialog"/);
+  assert.match(html, /id="saved-new-category-add"[\s\S]*?<svg/);
+  assert.match(html, /saved-form-btn/);
+  assert.doesNotMatch(source, /saved-item-delete/);
+
+  // The per-listing item-stat filter sits in the art column's lower-left corner.
+  const infoStart = source.indexOf('<div class="ggg-info">');
+  const sideStart = source.indexOf('<aside class="ggg-side">');
+  assert.ok(infoStart > 0 && sideStart > infoStart);
+  assert.doesNotMatch(source.slice(infoStart, sideStart), /ggg-filter-stats-row/);
+  assert.match(source, /<div class="ggg-art">\$\{icon\}\$\{socketsRow\}<\/div>\$\{itemStatsButton \? `<div class="ggg-filter-stats-row">/);
+  assert.match(source, /has-filter-stats/);
+  assert.match(css, /\.result-card\.ggg-card \.ggg-item \.ggg-filter-stats-row\s*\{[\s\S]*?position:\s*absolute;[\s\S]*?left:\s*6px;[\s\S]*?bottom:\s*6px;/);
+  assert.match(css, /\.ggg-item\.has-filter-stats \.ggg-art\s*\{[^}]*inset:\s*8px 6px 34px;/);
 
   // Item name is clearly larger than the stat lines.
   assert.match(css, /\.ggg-title\s*\{[\s\S]*?font:\s*400 20px\/1\.12 var\(--ggg-sc-font\)/);
   assert.match(css, /\.ggg-subtitle\s*\{[^}]*font:\s*400 14px\/1\.2 var\(--ggg-sc-font\)/);
+});
+
+test('the default AND stat group is implicit like GGG while extra groups keep their type labels', () => {
+  const html = fs.readFileSync(new URL('../src/renderer/search.html', import.meta.url), 'utf8');
+  const source = fs.readFileSync(new URL('../src/renderer/js/search.js', import.meta.url), 'utf8');
+  const css = fs.readFileSync(new URL('../src/renderer/styles/search.css', import.meta.url), 'utf8');
+
+  assert.match(html, /id="stats-head-actions"/);
+  assert.match(source, /function renderImplicitStatGroupActions/);
+  assert.match(source, /const implicitFirst = Boolean/);
+  assert.match(source, /const head = implicit \? '' :/);
+  assert.match(source, /implicit: implicitFirst && group\.id === firstGroup\.id/);
+  assert.match(source, /stat-group-type-btn/);
+  assert.match(css, /\.stat-group-edit\s*\{/);
+});
+
+test('successful Travel to Hideout closes Trade Search while failures stay open', () => {
+  const source = fs.readFileSync(new URL('../src/renderer/js/search.js', import.meta.url), 'utf8');
+  const start = source.indexOf("resultsEl.querySelectorAll('[data-travel-index]')");
+  const end = source.indexOf('// Auto-load the next page', start);
+  assert.ok(start >= 0 && end > start, 'travel click handler found');
+  const handler = source.slice(start, end);
+  assert.match(handler, /if \(result\?\.ok\) \{/);
+  assert.match(handler, /Travel request sent\. Closing Trade Search/);
+  assert.match(handler, /window\.nyxih\?\.tradeSearchClose\?\.\(\)/);
+  assert.match(handler, /setTimeout\(\(\) => \{/);
+  assert.match(handler, /if \(result\?\.login\) \{[\s\S]*?return;/);
+  assert.match(handler, /if \(sold\) \{[\s\S]*?return;/);
+});
+
+test('saved-search notes use the floating Note window with no title field', () => {
+  const searchJs = fs.readFileSync(new URL('../src/renderer/js/search.js', import.meta.url), 'utf8');
+  const noteJs = fs.readFileSync(new URL('../src/renderer/js/note-window.js', import.meta.url), 'utf8');
+  const noteHtml = fs.readFileSync(new URL('../src/renderer/note.html', import.meta.url), 'utf8');
+  const noteCss = fs.readFileSync(new URL('../src/renderer/styles/note.css', import.meta.url), 'utf8');
+  const preload = fs.readFileSync(new URL('../src/preload/preload.js', import.meta.url), 'utf8');
+  const ipc = fs.readFileSync(new URL('../src/main/ipc.js', import.meta.url), 'utf8');
+  const main = fs.readFileSync(new URL('../src/main/main.js', import.meta.url), 'utf8');
+
+  assert.match(searchJs, /\? 'Open Note' : 'Add Note'/);
+  assert.match(searchJs, /tradeSearchNoteOpen\?\.\(item\.id\)/);
+  assert.match(searchJs, /onTradeSearchNoteSaved/);
+  assert.doesNotMatch(searchJs, /openSavedEditDialog\('note'/);
+  assert.match(noteJs, /note\.mode === 'search'/);
+  assert.match(noteJs, /tradeSearchNoteSave/);
+  assert.match(noteJs, /is-search-note/);
+  assert.match(noteCss, /\.note-body\.is-search-note \.note-name/);
+  assert.match(noteHtml, /id="note-eyebrow"/);
+  assert.match(preload, /tradeSearchNoteOpen/);
+  assert.match(preload, /onTradeSearchNoteSaved/);
+  assert.match(ipc, /nyxih:trade-search:note-open/);
+  assert.match(main, /mode: 'search'/);
 });
 
 test('trade side panel gets more vertical air and granted-skill rows stay quiet', () => {
@@ -672,9 +747,12 @@ test('Trade Search has per-item Filter by Item Stats and Enter runs the search',
 
   assert.match(html, /class="trade-toolbar"/);
   assert.match(source, /function filterByItemStats\(listing\)/);
-  assert.match(source, /statFiltersForMods\(listing\.mods, state\.meta\)/);
+  assert.match(source, /statFiltersForMods\(listing\.mods, state\.meta, \{/);
+  assert.match(source, /itemClass: listing\.itemClass \|\| listing\.preview\?\.itemClass/);
+  assert.match(source, /itemTags: Array\.isArray\(listing\.preview\?\.tags\)/);
   assert.match(sort, /filters\.push\(\{[\s\S]*?min: '',[\s\S]*?max: ''/);
-  assert.match(source, /newStatGroup\('and'\)/);
+  assert.match(source, /const group = state\.statGroups\[0\];/);
+  assert.match(source, /added to the default filter group/);
   assert.match(source, /data-item-stats-index="\$\{index\}"/);
   assert.match(source, /title="Filter by Item Stats"/);
   assert.match(source, /class="ggg-filter-stats"/);

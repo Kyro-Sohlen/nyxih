@@ -337,6 +337,10 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:trade-search:saved', () => ctx.tradeSearchSaved?.() || []);
   ipcMain.handle('nyxih:trade-search:save', (_event, payload) => ctx.tradeSearchSave?.(payload) || { ok: false });
   ipcMain.handle('nyxih:trade-search:delete', (_event, id) => ctx.tradeSearchDelete?.(id) || false);
+  ipcMain.handle('nyxih:trade-search:update', (_event, payload) => ctx.tradeSearchUpdate?.(payload || {}) || { ok: false });
+  ipcMain.handle('nyxih:trade-search:arrange', (_event, payload) => ctx.tradeSearchArrange?.(payload || {}) || { ok: false });
+  ipcMain.handle('nyxih:trade-search:note-open', (_event, id) => ctx.tradeSearchNoteOpen?.(id) || { ok: false });
+  ipcMain.handle('nyxih:trade-search:note-save', (_event, payload) => ctx.tradeSearchNoteSave?.(payload || {}) || { ok: false });
   ipcMain.handle('nyxih:trade-search:category', (_event, payload) => ctx.tradeSearchSetCategory?.(payload) || { ok: false });
   ipcMain.handle('nyxih:trade-search:suggest', (_event, term, game) =>
     ctx.tradeSearchSuggest?.(String(term || ''), game) || []

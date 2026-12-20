@@ -2,13 +2,79 @@
 
 **Last updated:** 2026-12-20 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.27** — published 2026-12-20 03:22 UTC (04:22 CET)
-**Working tree / main:** pushed tag `v1.0.27` at release commit **`a304907b`**; release-record follow-up on main. Restore tag `restore-1.0.26` remains at the 1.0.26 record commit.
-**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.27`; installed app is final 1.0.27.0
+**Working tree / main:** local **1.0.28 test candidate** committed on main but not pushed/published; public origin/main is `d4812918` and latest public tag is `v1.0.27`.
+**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.27`; local installed app is 1.0.28.0 test build
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.27
-**Installed app:** 1.0.27.0 final at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-154; running for the user)
+**Installed app:** 1.0.28.0 local test build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-157; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## 1.0.28 — local test candidate (not published yet)
+
+- **Requested:** Saved Searches UI work (20% wider pane, icon-only category
+  confirm/cancel for new and inline edits, a vertical-ellipsis menu with
+  Update/Rename/Add Note/Delete, Update from current filters, drag/drop reorder
+  and category moves); a GGG-style implicit default stat group; moving each
+  listing's **Filter by Item Stats** button to the item-art column's bottom-left;
+  and closing Trade Search after a successful **Travel to Hideout**. Follow-up
+  after testing: Add Note should open a movable/resizable Note window with no
+  title field, bound to the saved search and labelled Open Note once saved; Filter
+  by Item Stats should find its source item, allow edits, and not send normal
+  stats into an AND block. Second follow-up: a Parrying Dagger listing ("Foe
+  Scalpel") still returned 0 after Filter by Item Stats, because its generated
+  accuracy/attack-speed rows used global stats.
+- **Changed:** saved-search pane widths now 262/266/240/216px; new icon-only
+  category buttons; saved rows have run + overflow menu, notes persisted/displayed;
+  `nyxih:trade-search:update` and `:arrange` IPC/preload/service methods; drag
+  reorder/category moves; default first AND stat group renders without a head
+  and with edit/remove in the Stat Filters header; extra groups keep labels;
+  item-stat filter button in the art column with space reserved under it; travel
+  success closes Trade Search after 500 ms and returns game focus.
+  Follow-up: saved-search notes now open the existing floating Note window in
+  search mode (title/name fields hidden), save through new
+  `tradeSearchNoteOpen`/`tradeSearchNoteSave` IPC/preload paths directly into the
+  saved search, and notify the Search window so inline preview/menu updates to
+  Add Note/Open Note. Item-stat mapping accepts item class/game and prefers local
+  trade twins where GGG exposes them; generated filters append to the default AND
+  group, become active, and keep the stat panel open for editing.
+  Second follow-up root cause/fix: PoE2 trade fetch items can omit both
+  `itemClass` and `extended.text`; their class is only a single bracketed
+  property tag (`[Dagger]`, `[Tower Shield]`). `buildPreview` now retains that
+  tag as `preview.itemClass`, `statFiltersForMods` accepts preview-tag class
+  fallbacks, and stat normalization ignores a leading `+` before a roll
+  placeholder (`+# to Accuracy Rating`). Weapon/armour tag sets gained singular
+  and generic forms (e.g. `Tower Shield`, `sword`, `mace`). The Parrying Dagger
+  now generates local `explicit.stat_691932474` Accuracy and local Attack Speed
+  instead of global stats.
+- **Verified:** 604/604 tests; overlay input audit 129; validate:data 2 valid / 31
+  warnings; release-notes checker ok. A regression test feeds a real PoE2
+  fetch-shaped dagger (bracketed `[Dagger]` class, no `itemClass`/clipboard
+  text, `+# to Accuracy Rating`) through `mapFetchedListings` and
+  `statFiltersForMods`; it asserts local Accuracy and Attack Speed. A direct GGG
+  trade2 query with all five generated stat ids in `Conquerors of Wraeclast`
+  returned 169 listings. Source runtime UI check on the earlier follow-up
+  verified local Accuracy `explicit.stat_691932474`, one default AND group with no
+  head, header pencil, editable MIN/MAX, normal stat added from the search field
+  into the same default group, Add Note opening the floating window with title/name
+  display `none`, Save persisting the note, menu becoming Open Note, and reopening
+  restoring the saved text. Local installer `dist-157/Nyxih-1.0.28-setup.exe`
+  145,554,107 bytes (blockmap 152,183). Installed 1.0.28.0 smoke `SMOKE_OK`, 0
+  renderer errors, 84 shots, Price 246/74 ms, stderr 300 bytes (four harmless
+  registry probes). Packaged changed files match source; Regex 2 files
+  byte-identical to pre-smoke backup; user state restored; installed 1.0.28.0
+  running. The earlier candidate had source smoke `SMOKE_OK`; the latest
+  item-class delta was checked by regression tests, a direct GGG trade query and
+  installed smoke, not a fresh source smoke.
+- **Status:** **local test candidate only — not pushed or published.** Public
+  stable is 1.0.27. Do not push/tag 1.0.28 until the user tests it. If approved,
+  rerun a final source smoke and then push/tag/publish 1.0.28.
+- **Backups:** `.smoke/backup-1.0.28-itemclass-20261220-054420` (pre-itemclass
+  install; Cookies were missed by a hot copy and repaired from the final2 backup);
+  `.smoke/backup-1.0.28-final2-20261220-052400` (pre-final2-smoke);
+  `.smoke/backup-followup-1.0.28-20261220-052039` (pre-follow-up source runtime
+  test); older `.smoke/backup-1.0.28-frozen-20261220-044958` and
+  `.smoke/backup-ui-test-1.0.28-20261220-045735` retained.
 
 ## 1.0.27 — released 2026-12-20
 

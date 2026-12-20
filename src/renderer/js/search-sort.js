@@ -43,6 +43,11 @@
       .toLowerCase()
       .replace(/[-\u2013\u2014]\s*\d+(?:\.\d+)?/g, '#')
       .replace(/\d+(?:\.\d+)?/g, '#')
+      // The site's stat templates often omit the leading "+" that a
+      // printed modifier carries ("+# to Accuracy Rating" vs
+      // "# to Accuracy Rating"); a plus before a placeholder does not
+      // change which stat it is.
+      .replace(/\+\s*(?=#)/g, '')
       .replace(/\s+/g, ' ')
       .replace(/\s*([(),])\s*/g, '$1')
       .trim()
@@ -165,14 +170,64 @@
       .map((entry) => entry.listing);
   }
 
-  function findStatIdForModKey(meta, key) {
-    const wanted = normalizeStatText(key);
+  const WEAPON_CLASSES = new Set([
+    'bows', 'bow', 'wands', 'wand', 'staves', 'staff', 'warstaves', 'warstaff',
+    'one hand swords', 'one hand sword', 'thrusting one hand swords', 'two hand swords',
+    'two hand sword', 'one hand axes', 'one hand axe', 'two hand axes', 'two hand axe',
+    'one hand maces', 'one hand mace', 'two hand maces', 'two hand mace', 'claws',
+    'claw', 'daggers', 'dagger', 'rune daggers', 'rune dagger', 'sceptres', 'sceptre',
+    'fishing rods', 'fishing rod', 'spears', 'spear', 'flails', 'flail', 'quarterstaves',
+    'quarterstaff', 'talismans', 'talisman', 'traps', 'trap', 'crossbows', 'crossbow',
+    'sword', 'swords', 'axe', 'axes', 'mace', 'maces', 'thrusting one hand sword'
+  ]);
+  const ARMOUR_CLASSES = new Set([
+    'body armours', 'body armour', 'helmets', 'helmet', 'gloves', 'boots', 'shields',
+    'shield', 'quivers', 'quiver', 'foci', 'focus', 'bucklers', 'buckler',
+    'tower shields', 'tower shield', 'crest shields', 'crest shield', 'targes', 'targe',
+    'glove', 'boot'
+  ]);
+  const LOCAL_DEFENCE_RE = /Armour|Evasion|Energy Shield|Block chance|Ward/i;
+  const NON_LOCAL_ARMOUR_RE = /Attack Speed|Cast Speed|Accuracy Rating|Damage|Leech|Poison/i;
+
+  function localClassKind(itemClass, itemTags = []) {
+    const direct = String(itemClass || '').trim().toLowerCase();
+    if (direct) {
+      if (WEAPON_CLASSES.has(direct)) return 'weapon';
+      if (ARMOUR_CLASSES.has(direct)) return 'armour';
+      return '';
+    }
+    for (const tag of Array.isArray(itemTags) ? itemTags : []) {
+      const klass = String(tag || '').trim().toLowerCase();
+      if (WEAPON_CLASSES.has(klass)) return 'weapon';
+      if (ARMOUR_CLASSES.has(klass)) return 'armour';
+    }
+    return '';
+  }
+
+  function preferLocalTradeStat(itemClass, text, itemTags = []) {
+    const kind = localClassKind(itemClass, itemTags);
+    if (kind === 'weapon') return true;
+    if (kind !== 'armour') return false;
+    const value = String(text || '');
+    return LOCAL_DEFENCE_RE.test(value) && !NON_LOCAL_ARMOUR_RE.test(value);
+  }
+
+  function findStatIdForModKey(meta, key, { local = false, exact = false, preferType = '' } = {}) {
+    const sourceKey = local && !/\(local\)\s*$/i.test(key) ? `${key} (Local)` : key;
+    const wanted = normalizeStatText(sourceKey);
     if (!wanted || !meta?.stats) return null;
+    const preferredType = String(preferType || '').toLowerCase();
+    let fallback = null;
     for (const group of meta.stats) {
       for (const entry of group.entries || []) {
-        if (normalizeStatText(entry.text) === wanted) return entry.id;
+        if (normalizeStatText(entry.text) !== wanted) continue;
+        if (preferredType && String(entry.type || '').toLowerCase() === preferredType) return entry.id;
+        if (!fallback) fallback = entry;
+        else if (String(entry.type || '').toLowerCase() === 'explicit' && String(fallback.type || '').toLowerCase() !== 'explicit') fallback = entry;
       }
     }
+    if (fallback) return fallback.id;
+    if (local || exact) return null;
     // Fallback only when the exact stat text is absent (local/global variants,
     // legacy metadata). Prefer the shortest containing text to avoid matching a
     // broadly-worded stat.
@@ -193,7 +248,7 @@
    * by the "Filter by Item Stats" action. Dedupe by GGG stat id, with the same
    * normalized text matching as findStatIdForModKey.
    */
-  function statFiltersForMods(mods, meta) {
+  function statFiltersForMods(mods, meta, { itemClass = '', itemTags = [], game = 'poe2' } = {}) {
     const info = new Map();
     for (const group of Array.isArray(meta?.stats) ? meta.stats : []) {
       for (const entry of Array.isArray(group?.entries) ? group.entries : []) {
@@ -211,7 +266,12 @@
     for (const mod of Array.isArray(mods) ? mods : []) {
       const key = mod?.key || mod?.text || '';
       if (!key) continue;
-      const id = findStatIdForModKey(meta, key);
+      const preferType = String(mod?.type || '').toLowerCase();
+      let id = findStatIdForModKey(meta, key, { preferType });
+      if (preferLocalTradeStat(itemClass, mod?.text || key, itemTags)) {
+        const localId = findStatIdForModKey(meta, key, { local: true, exact: true, preferType });
+        if (localId) id = localId;
+      }
       if (!id || seen.has(id)) continue;
       seen.add(id);
       const row = info.get(id);
