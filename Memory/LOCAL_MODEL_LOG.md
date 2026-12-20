@@ -22,6 +22,14 @@
 
 ---
 
+## 2026-12-20 — 1.0.27 release: title-bar dragging and Trap Rearm filter
+- **Task / why:** user asked to keep the Trade Search/Market Info title-bar drag work and drop the low-frame-feel investigation; then reported a Lead Trap whose `Trap Rearm time is 4 seconds` line was "read but not filterable".
+- **Changed:** retained the 1.0.27 drag/focus-safe changes and runtime guards; added a targeted `resolveMod` alias mapping the plural trap line to GGG's singular implicit template. Documentation, version notes and release notes updated. FPS investigation left unsolved and documented; hardware acceleration and input hook restored.
+- **Verified:** 597/597 tests; audit 129; validate:data 2/31; release-notes checker. Lead Trap preview has no unmatched lines and shows both trap implicits. Final source smoke `SMOKE_OK` (0 errors, Price 272/82 ms, 84 shots). Final installed smoke first hit the known lens focus-poll flake once; clean retry `SMOKE_OK` (0 errors, Price 246/61 ms, 84 shots, stderr 300 bytes). Packaged main/window/stats/CSS/overlay bundle match source; Regex 2 files byte-identical; state restored; final 1.0.27.0 running.
+- **Release:** tag `v1.0.27`, release commit `a304907b`, CI `50574781225` success, published 2026-12-20 03:22 UTC (04:22 CET). CI assets: setup 145,559,705 bytes / SHA-512 `NV46SAY4lJJGIQBmp8yMVPzNtBpjVvAbC5SfzZZCtMfALbcnJcXtzrKsqT1SDSb4STl9hiqGgTJ9neSAi/sjwg==` matching latest.yml; portable 129,907,295 bytes (MZ); blockmap 152,075; latest.yml 342. Setup/portable/README URLs HTTP 200.
+- **Open / next:** previous 1.0.27 candidate entry below is historical; 1.0.27 is now published. Low-frame-feel issue unresolved and intentionally dropped. No open 1.0.27 items.
+- **Notes:** restore tag `restore-1.0.26`; local installer `.smoke/restore/1.0.26/Nyxih-1.0.26-setup.exe`; source backup `.smoke/backup-release-1.0.27-final-20261220-0353`.
+
 ## 2026-12-20 — 1.0.27 smoothness candidate (local test, not published yet)
 - **Task / why:** user reported list scrolling and window dragging feeling like 15fps; asked for a smooth/premium fix but warned about regressing focus/visual behavior and asked for a restore point.
 - **Investigation:** reported Trade Search window is opaque; GPU/ANGLE active (AMD RX 9060 XT); a known Electron/Chromium Windows stutter cause is the native window-occlusion tracker around owned/always-on/transparent windows. VS Code disables it. Also found no-op topmost clears every 500ms, per-move settings writes for Price Check/Helper, and global mouse-move work with no active drag.

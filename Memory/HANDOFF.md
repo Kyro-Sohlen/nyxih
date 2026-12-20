@@ -1,16 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-20 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.26** — published 2026-12-20 00:08 UTC (01:08 CET)
-**Working tree / main:** local **1.0.27 smoothness candidate** committed but **not pushed or published**; restore tag `restore-1.0.26` is at the 1.0.26 record commit.
-**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.26`; local test candidate 1.0.27
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.26
-**Installed app:** 1.0.27.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-154 local test build; running for the user)
+**Current published release:** **Nyxih 1.0.27** — published 2026-12-20 03:22 UTC (04:22 CET)
+**Working tree / main:** pushed tag `v1.0.27` at release commit **`a304907b`**; release-record follow-up on main. Restore tag `restore-1.0.26` remains at the 1.0.26 record commit.
+**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.27`; installed app is final 1.0.27.0
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.27
+**Installed app:** 1.0.27.0 final at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-154; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
 
-## 1.0.27 — local test build (not published yet)
+## 1.0.27 — released 2026-12-20
 
 - **Reported:** scrolling lists and dragging Nyxih windows felt like 15fps.
   Screenshot showed an opaque Trade Search window; GPU composition is active.
@@ -24,25 +24,27 @@
   window buttons are no-drag; the empty stretch and gaps now drag. Other title
   bars unchanged except Market Info, where `.market-head-fields` is drag and
   only its buttons plus the close button are no-drag.
+- **Trap Rearm filter:** PoE2 trap bases print `Trap Rearm time is 4 seconds`
+  while GGG's implicit template is singular; `resolveMod` aliases that line so
+  it no longer lands in "read but not filterable". The Lead Trap shows both
+  trap implicits as normal filter rows.
 - **Deliberately unchanged:** focus, click-through, ownership targets,
   game-owned panels, transparent lens, GPU composition, hotkeys, DWM
   transition flags, animations and all 1.0.26 filter/style behavior.
-- **Verified:** 596/596 tests; audit 128; validate:data 2/31; notes checker.
-  Final source smoke (with drag) `SMOKE_OK`, 0 errors, 84 shots, Price 313/76
-  ms; occlusion flag present in GPU/utility/renderer args. Final installed
-  smoke `SMOKE_OK`, 0 errors, 84 shots, Price 317/85 ms, stderr 300 bytes.
-  Packaged `search.css`, main/window/CSS match source; Regex 2 files
-  byte-identical; state restored; 1.0.27 running. An earlier candidate
-  installed-smoke pass hit the known lens focus-poll flake once. The first
-  custom dropdown drag pass missed the `.nyxih-select` wrappers and broke the
-  dropdowns; wrappers/menus are now no-drag. Rerun final source smoke before
-  publishing. Market Info title-bar drag is also in this build.
+- **Verified:** 597/597 tests; audit 129; validate:data 2/31; notes checker.
+  Final source smoke `SMOKE_OK`, 0 errors, 84 shots, Price 272/82 ms; occlusion
+  flag present in GPU/utility/renderer args. Final installed smoke on
+  1.0.27.0 `SMOKE_OK`, 0 errors, 84 shots, Price 246/61 ms, stderr 300 bytes
+  (four harmless registry probes); the first pass hit the known lens
+  focus-poll flake once. Packaged main/window/stats/CSS/overlay bundle match
+  source; Regex 2 files byte-identical; state restored; final 1.0.27.0
+  running. The first custom dropdown drag pass missed the `.nyxih-select`
+  wrappers and broke the dropdowns; wrappers/menus are now no-drag.
 - **User feedback:** the initial smoothness change was barely noticeable; the
-  title-bar drag change was requested as the next test, and the first pass
-  accidentally made the two custom dropdowns unclickable (now fixed). Market
-  Info title-bar drag was requested next and is now installed in the same test
-  build.
-- **Follow-up frame-pacing investigation (not solved):** actual app reports
+  title-bar drag passes were requested next and the user confirmed the
+  Trade Search dropdown fix and Market Info drag. A Lead Trap item exposed
+  `Trap Rearm time is 4 seconds` under "read but not filterable"; fixed.
+- **Follow-up frame-pacing investigation (dropped by user):** actual app reports
   GPU compositing enabled. Both the Nyxih Search window and a plain Electron
   window measured ~100 fps (p50 10 ms) while PoE2 was running, and ~125–144 fps
   when PoE2 was minimised. PoE2 `poe2_production_Config.ini` currently has
@@ -50,15 +52,18 @@
   `borderless_windowed_fullscreen=true`, `vsync=Adaptive`. Native frame,
   `disable-direct-composition`, `disable-features=DirectComposition` and
   frame-rate-limit/vsync variants did not improve it (several made it worse).
-  This points to PoE2's borderless/window-present pacing limiting the desktop
-  overlay compositor, not Nyxih list/CSS rendering. Next: user should test
-  raising/removing PoE2's foreground/background FPS limits (100/30 → 144/off)
-  and/or switching display mode, then report whether app motion becomes
-  smooth.
-- **Restore:** tag `restore-1.0.26` at `8ce1ccc5`; installer copy
-  `.smoke/restore/1.0.26/Nyxih-1.0.26-setup.exe`; source rollback
-  `git checkout restore-1.0.26`. Do not push/publish 1.0.27 until the user
-  confirms the smoothness feels better.
+  Software rendering felt the same and caused white flicker, so it was
+  reverted. Stopping the global input hook also changed nothing. A synthetic
+  scroll in the real Search window measured about 109 fps (p95 9.8 ms), so list
+  rendering is not the 15 fps bottleneck. The user asked to drop this
+  investigation; 1.0.27 ships the drag, Trap Rearm and runtime-guard changes.
+- **Restore / release:** tag `restore-1.0.26` at the 1.0.26 record commit
+  (`8ce1ccc5`); installer copy `.smoke/restore/1.0.26/Nyxih-1.0.26-setup.exe`;
+  source rollback `git checkout restore-1.0.26`. Release **v1.0.27**, release
+  commit **`a304907b`**, CI **`50574781225`**, published at
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.27. CI setup
+  145,559,705 bytes (SHA-512 matches latest.yml); portable 129,907,295 bytes;
+  blockmap 152,075; latest.yml 342. Player-facing notes published.
 
 ## 1.0.26 — released 2026-12-20
 

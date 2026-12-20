@@ -118,6 +118,20 @@
   Trap Rearm filter fix and the small runtime guards. No further compositor
   changes are included.
 
+### Release record — 2026-12-20
+
+- Tag **`v1.0.27`**, release commit **`a304907b`**; release published
+  2026-12-20 03:22 UTC (04:22 CET):
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.27
+- CI run **`50574781225`** completed successfully.
+- CI assets verified: setup **145,559,705 bytes**, SHA-512
+  `NV46SAY4lJJGIQBmp8yMVPzNtBpjVvAbC5SfzZZCtMfALbcnJcXtzrKsqT1SDSb4STl9hiqGgTJ9neSAi/sjwg==`
+  matching `latest.yml`; portable **129,907,295 bytes** (`MZ`); blockmap
+  **152,075 bytes**; `latest.yml` **342 bytes**.
+- Player-facing release notes published; setup, portable and README URLs
+  returned HTTP 200.
+
+
 ## 1.0.26 - 2026-12-20 — Armour defaults, life aggregation and desecrated styling
 
 ### Requested
