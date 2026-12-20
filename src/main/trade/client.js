@@ -159,6 +159,25 @@ const LEAGUES_URL = 'https://www.pathofexile.com/api/trade/data/leagues';const F
 // more; the fixed ten-row viewport scrolls through all 20.
 const LISTING_DEFAULT = 20;
 const LISTING_MAX = 20;
+const RARITY_FILTERS = ['normal', 'magic', 'rare'];
+
+function normalizeRarityOption(value) {
+  const rarity = String(value || '').trim().toLowerCase();
+  return rarity === 'normal' || rarity === 'magic' || rarity === 'rare' || rarity === 'nonunique'
+    ? rarity
+    : null;
+}
+
+function normalizeRaritySelection(value) {
+  if (!Array.isArray(value)) return null;
+  const selected = [];
+  for (const entry of value) {
+    const rarity = normalizeRarityOption(entry);
+    if (!rarity || !RARITY_FILTERS.includes(rarity) || selected.includes(rarity)) continue;
+    selected.push(rarity);
+  }
+  return selected.length ? selected.sort((a, b) => RARITY_FILTERS.indexOf(a) - RARITY_FILTERS.indexOf(b)) : null;
+}
 
 function clampListingLimit(value) {
   const number = Number(value);
@@ -3956,6 +3975,7 @@ async function priceCheck({
   previewOnly = false,
   maxs = {},
   listingLimit = LISTING_DEFAULT,
+  rarityOverride = null,
   onParsed = () => {}
 }) {
   game = normalizeGame(game);
@@ -5113,12 +5133,18 @@ async function priceCheck({
   // filtered; ticking one implicit should still find single-corrupted copies
   // (and double-corrupted copies that carry that same implicit).
   const twiceCorruptedOnly = twiceCorruptedQueryFlag(item, corruptImplicitGroups, defaultIds);
+  const rarityFilterable =
+    !isWarrant && RARITY_FILTERS.includes(String(item.rarity || '').trim().toLowerCase());
+  const raritySelection = rarityFilterable
+    ? normalizeRarityOption(rarityOverride) || String(item.rarity || '').trim().toLowerCase()
+    : null;
   const searchOptions = {
     exactBase: useExactBase,
     fracturedOnly,
     corruptedOnly: effectiveCorruptedOnly,
     nonCorruptedOnly,
     twiceCorruptedOnly,
+    rarityOverride: raritySelection,
     game
   };
   const propertyRows = propertyFilterRows(item, { enabledIds, mins, maxs, ocr: fromOcr, game });
@@ -5365,6 +5391,7 @@ async function priceCheck({
     isWarrant,
     dust,
     dustUnknown,
+    rarityFilterable,
     filters
   };
 
@@ -5378,6 +5405,7 @@ async function priceCheck({
       isWarrant,
       dust,
       dustUnknown,
+      rarityFilterable,
       listingLimit,
       canLoadMore: false,
       nextListingCount: 0,
@@ -5417,6 +5445,7 @@ async function priceCheck({
       isWarrant,
       dust,
       dustUnknown,
+      rarityFilterable,
       filters,
       listings: [],
       total: null,
@@ -5758,6 +5787,7 @@ async function priceCheck({
     dustUnknown,
     category,
     isWarrant,
+    rarityFilterable,
     listingLimit: limit,
     canLoadMore: (search.result || []).length > limit && limit < LISTING_MAX,
     nextListingCount: Math.min(FETCH_BATCH, LISTING_MAX - limit),
@@ -5850,6 +5880,77 @@ async function priceCheck({
   };
 }
 
+/**
+ * Price a non-unique item for one or more selected rarities. The trade API only
+ * supports one rarity option (or "nonunique"), so two selected rarities need two
+ * searches. Single selections and all three use one request.
+ */
+async function priceCheckWithRarities(options = {}) {
+  const { rarities, ...priceOptions } = options;
+  const selected = normalizeRaritySelection(rarities);
+  if (!selected) return priceCheck(priceOptions);
+  if (selected.length === 1) {
+    return priceCheck({ ...priceOptions, rarityOverride: selected[0] });
+  }
+  if (selected.length === 3) {
+    return priceCheck({ ...priceOptions, rarityOverride: 'nonunique' });
+  }
+
+  const first = await priceCheck({ ...priceOptions, rarityOverride: selected[0] });
+  if (!first || !first.ok) return first;
+  const second = await priceCheck({
+    ...priceOptions,
+    rarityOverride: selected[1],
+    onParsed: () => {}
+  });
+  if (!second || !second.ok) return second;
+  return mergeRarityResults([first, second], priceOptions, selected);
+}
+
+async function mergeRarityResults(results, options = {}, selected = []) {
+  const first = results[0];
+  if (first.previewOnly) {
+    return { ...first, rarityUnion: true, raritySelection: selected, url: '', queryBody: null };
+  }
+
+  const listingsById = new Map();
+  for (const result of results) {
+    for (const listing of result.listings || []) {
+      if (listing?.id && !listingsById.has(listing.id)) listingsById.set(listing.id, listing);
+    }
+  }
+  const game = normalizeGame(options.game || first.item?.game);
+  const ordered = await orderListingsByChaos([...listingsById.values()], {
+    game,
+    league: first.league,
+    cacheDir: options.cacheDir
+  });
+  const limit = clampListingLimit(first.listingLimit || options.listingLimit || LISTING_DEFAULT);
+  const listings = ordered.listings.slice(0, limit);
+  const presentation = listingPresentation(listings, first.item || {});
+  const total = results.reduce(
+    (sum, result) => sum + (Number.isFinite(Number(result.total)) ? Number(result.total) : 0),
+    0
+  );
+  return {
+    ...first,
+    total,
+    listings,
+    listingLimit: limit,
+    canLoadMore: total > listings.length && limit < LISTING_MAX,
+    nextListingCount: Math.min(FETCH_BATCH, Math.max(0, LISTING_MAX - limit)),
+    icon: results.map((result) => result.icon).find(Boolean) || first.icon || null,
+    priceSummary: presentation.priceSummary,
+    listingOrder: ordered.ordering,
+    cached: results.every((result) => Boolean(result.cached)),
+    rarityFilterable: true,
+    rarityUnion: true,
+    raritySelection: selected,
+    url: '',
+    queryBody: null
+  };
+}
+
 /* ---------------- diagnostics ---------------- */
 
 /**
@@ -5910,6 +6011,10 @@ async function warmPriceData({ game = 'poe2', cacheDir } = {}) {
 
 module.exports = {
   priceCheck,
+  priceCheckWithRarities,
+  mergeRarityResults,
+  normalizeRaritySelection,
+  normalizeRarityOption,
   warmPriceData,
   liveBuyOffers,
   getLeagues,

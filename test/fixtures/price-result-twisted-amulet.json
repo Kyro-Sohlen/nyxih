@@ -1,5 +1,6 @@
 {
   "ok": true,
+  "rarityFilterable": true,
   "item": {
     "raw": "Item Class: Amulets\nRarity: Normal\nTwisted Amulet\n--------\nItem Level: 72\n--------\n{ Enhancement }\nAllocates Delayed Danger\n{ Enhancement }\nAllocates Killer Instinct\n--------\n{ Implicit Modifier }\n-1 Prefix Modifier allowed",
     "itemClass": "Amulets",

@@ -1,5 +1,66 @@
 # Changelog
 
+## 1.0.30 - 2026-12-20 — Price Check rarity checkboxes
+
+### Requested
+
+- The user said the item's rarity (white/Normal, Magic or Rare) matters when
+  price checking and asked for check options for these, checked by default.
+  On clarification they chose: **only the item's own rarity is checked by
+  default**, with the other rarity boxes available to add or remove before
+  searching.
+
+### Changed
+
+- Price Check's filter card now has a **Rarity** row with **Normal**, **Magic**
+  and **Rare** checkboxes for normal, magic and rare items on the general trade
+  search. The row is hidden for uniques, gems, currency, warrants and the
+  special cluster-jewel and Wombgift paths, which do not share that generic
+  rarity market.
+- Normal, magic and rare items now default their trade query to their own
+  rarity. This replaces the old no-rarity filter for rares and magics; Exceptional
+  base mode still defaults to Normal (now through the item's own rarity).
+- One checked rarity uses that trade option, all three use GGG's `nonunique`
+  option, and exactly two run two searches and merge listings, totals and the
+  price summary. Because the trade site cannot represent the pair, the footer
+  **Open in Trade** / **Open in browser** shortcuts are disabled for a merged
+  two-rarity result; every listing's own trade buttons still work.
+- The checkbox selection resets to the item's rarity for each new item; toggling
+  a box marks the search dirty like any other filter. The last checked rarity
+  cannot be unchecked.
+- Version-coupled docs, manifests, smoke fixtures and licensing tests bumped to
+  1.0.30.
+
+### Verification
+
+- `node --test test/*.test.mjs`: **622/622 tests** (new
+  `test/price-rarity-filter.test.mjs` covers the rarity override priority,
+  selection normalization, default/preview checks, two-rarity preview merge and
+  merged listing totals/limit/shortcut cleanup).
+- `node scripts/overlay-input-audit.cjs`: **129 checks pass**.
+- `npm run validate:data`: **2 files valid / 31 warnings**.
+- Live API check: a normal Knight Armour returned 313 listings with
+  `type_filters.rarity.option: normal` in the query body; selecting Normal+Magic
+  returned a merged result (1,124 total, 10 listings, `rarityUnion: true`, empty
+  URL and null queryBody).
+- Source smoke: final retry **`SMOKE_OK`**, 0 renderer errors, 84 screenshots, all
+  price and lens flags true. The first run started with the user's lens-off setting
+  and failed the lens visibility check; with the temporary lens-on/blue/no-role
+  smoke baseline, two runs hit the intermittent N-lens stale-focus check and the
+  next retry passed. `.smoke/nyxih-price.png` shows the Rarity row with **Rare**
+  checked for the rare Two-Toned Boots.
+- Local installer `dist/Nyxih-1.0.30-setup.exe` **145,567,603 bytes** (blockmap
+  **152,233 bytes**); installed **1.0.30.0**; packaged code files match source.
+  Installed smoke: **`SMOKE_OK`**, 0 renderer errors, 84 screenshots, Price open
+  255/77 ms; stderr 300 bytes (four benign missing-registry messages).
+- User state restored after both smoke runs; Regex 2 files byte-identical; the
+  installed 1.0.30.0 app was relaunched and is running with the original settings.
+
+### Status
+
+- **Local test candidate (not pushed or published).** Public stable remains
+  1.0.29. Ask the user to test before committing a release.
+
 ## 1.0.29 - 2026-12-20 — Trade Search folders/layout, editable stats, hotkey safety, update notices and Exceptional bases
 
 ### Requested

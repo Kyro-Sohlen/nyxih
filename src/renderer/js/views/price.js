@@ -262,6 +262,27 @@ function priceExactBaseRowHtml(result, ctx = {}) {
   </div>`;
 }
 
+function rarityFilterHtml(result, ctx = {}) {
+  const item = result?.item;
+  const itemRarity = String(item?.rarity || '').trim().toLowerCase();
+  if (!result?.rarityFilterable || !['normal', 'magic', 'rare'].includes(itemRarity)) return '';
+  const selected = new Set(
+    Array.isArray(ctx.rarities) && ctx.rarities.length ? ctx.rarities : [itemRarity]
+  );
+  const options = [
+    ['normal', 'Normal', 'Normal (white) rarity'],
+    ['magic', 'Magic', 'Magic (blue) rarity'],
+    ['rare', 'Rare', 'Rare (yellow) rarity']
+  ];
+  return `<div class="rarity-filter-row" role="group" aria-label="Item rarity">
+    <span class="rarity-filter-label">Rarity</span>
+    ${options.map(([value, label, title]) => `<label class="rarity-option rarity-option-${value}" title="${title}">
+      <input type="checkbox" data-rarity="${value}" ${selected.has(value) ? 'checked' : ''} />
+      <span>${label}</span>
+    </label>`).join('')}
+  </div>`;
+}
+
 const GGG_CURRENCY_NAMES = {
   chaos: 'Chaos Orb',
   divine: 'Divine Orb',
@@ -1054,7 +1075,8 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
     corruptedFilters.length && mainFilters.length
       ? '<div class="stat-divider"></div>'
       : '';
-  const rows = `${exactBaseRow}${exactBaseRow ? '<div class="stat-divider price-exact-base-sep"></div>' : ''}${propertyRows}${divider}${corruptedRows}${corruptedDivider}${modifierRows}${footerRows}`;
+  const rarityRow = rarityFilterHtml(result, ctx);
+  const rows = `${rarityRow}${exactBaseRow}${exactBaseRow ? '<div class="stat-divider price-exact-base-sep"></div>' : ''}${propertyRows}${divider}${corruptedRows}${corruptedDivider}${modifierRows}${footerRows}`;
 
   const modeSwitch = result.item.rarity === 'unique' || result.isWarrant || !result.filters.length
     ? ''
@@ -1064,6 +1086,9 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
         <button class="mode-option ${baseItemMode ? 'is-active' : ''}" data-action="mode-base" title="Search the base type, keeping only fractured stats">base</button>
       </div>`;
   const topChips = [
+    result.rarityUnion
+      ? '<span class="chip" title="Two rarity searches were merged for these results. Select one rarity to use the trade-site shortcut.">rarities merged</span>'
+      : '',
     result.mapRollsRelaxed
       ? '<span class="chip chip-warn" title="No listing matched this exact roll combination; this check used the tier market. Your ticks are unchanged.">rolls relaxed</span>'
       : result.mapRelaxed
@@ -1624,6 +1649,10 @@ export function bind(panel, ctx) {
 
   panel.querySelectorAll('[data-filter]').forEach((button) => {
     button.addEventListener('click', () => ctx.toggleFilter(button.dataset.filter));
+  });
+
+  panel.querySelectorAll('[data-rarity]').forEach((input) => {
+    input.addEventListener('change', () => ctx.toggleRarity?.(input.dataset.rarity, input.checked));
   });
 
   panel.querySelectorAll('[data-action="search"]').forEach((button) => {

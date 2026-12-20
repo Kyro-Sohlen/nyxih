@@ -1,5 +1,6 @@
 {
   "ok": true,
+  "rarityFilterable": true,
   "item": {
     "raw": "Item Class: Traps\nRarity: Rare\nBasket Trap\n--------\nPhysical Damage: 6-9\nCritical Hit Chance: 10.00%\nAttacks per Second: 1.56\n--------\nRequires: Level 1\n--------\nSockets: S S\n--------\nItem Level: 20\n--------\nGrants Skill: Shrapnel Trap\n--------\nAdds 6(5-8) to 14(9-14) Physical Damage\n+17(16-20) to Accuracy Rating\n+2 to Level of all Trap Skills\nGain 4(4-6) Life per Enemy Killed\nGrants 3 Life per Enemy Hit\n",
     "itemClass": "Traps",

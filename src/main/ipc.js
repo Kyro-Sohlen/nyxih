@@ -10,7 +10,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { inspect } = require('./log/tail');
 const campaigns = require('./data/campaigns');
-const { priceCheck, getLeagues, resolveLeague, listingSearchUrl, listingSearchQuery } = require('./trade/client');
+const {
+  priceCheckWithRarities,
+  normalizeRaritySelection,
+  getLeagues,
+  resolveLeague,
+  listingSearchUrl,
+  listingSearchQuery
+} = require('./trade/client');
 const { fetchItemInfo } = require('./trade/item-info');
 const { cooldownFor, lastRateFor, tradeBudget } = require('./trade/http');
 const library = require('./library');
@@ -594,8 +601,9 @@ function registerIpc(ctx) {
           }
         }
       }
-  const listingLimit = Math.max(10, Math.min(20, Number(payload.listingLimit) || 20));
+      const listingLimit = Math.max(10, Math.min(20, Number(payload.listingLimit) || 20));
       const previewOnly = payload.previewOnly === true;
+      const requestedRarities = normalizeRaritySelection(payload.rarities) || undefined;
       // A ceiling below the floor is not a query GGG accepts; treat it as no ceiling.
       for (const id of Object.keys(maxs)) {
         if (Number.isFinite(mins[id]) && maxs[id] < mins[id]) delete maxs[id];
@@ -605,7 +613,7 @@ function registerIpc(ctx) {
         return { ok: false, reason: 'superseded', message: 'A newer price check replaced this one.' };
       }
       const result = await Promise.race([
-        priceCheck({
+        priceCheckWithRarities({
           itemText,
           league,
           game,
@@ -624,6 +632,7 @@ function registerIpc(ctx) {
           nonCorruptedOnly,
           socketEnabled,
           previewOnly,
+          rarities: requestedRarities,
           onProgress: (stage, extra = {}) => {
             if (superseded()) {
               const stop = new Error('A newer price check replaced this one.');
@@ -655,7 +664,8 @@ function registerIpc(ctx) {
           }
         }),
         new Promise((_resolve, reject) => {
-          setTimeout(() => reject(new Error('The price check timed out. Try again.')), 30_000);
+          const timeout = requestedRarities?.length === 2 ? 60_000 : 30_000;
+          setTimeout(() => reject(new Error('The price check timed out. Try again.')), timeout);
         })
       ]);
       priceDebug('search-done', { ok: result?.ok, listings: result?.listings?.length ?? null });

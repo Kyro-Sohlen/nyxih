@@ -1,10 +1,30 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.29 (2026-12-20)
+**Status:** current as of 1.0.30 (2026-12-20)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.30 highlights (2026-12-20)
+
+- **Price Check rarity filters:** a **Rarity** row with **Normal**, **Magic** and **Rare**
+  checkboxes sits above the Price Check filter list for normal, magic and rare items.
+  The item's own rarity is checked by default; add other rarities or untick it before
+  searching. The choice resets to the item's rarity whenever a new item is checked, and
+  changing a box marks the filter set dirty like any other Price Check filter.
+- **Default rarity:** normal, magic and rare items now search their own rarity market by
+  default. One checked rarity uses that rarity option, all three use GGG's Any
+  Non-Unique option, and exactly two run two searches and merge their listings, totals
+  and price summary. Because the trade site cannot represent a two-rarity search, the
+  footer **Open in Trade** / **Open in browser** shortcuts are disabled for a merged
+  result; every listing's own trade buttons still work. Uniques, gems, currency,
+  warrants and the special cluster-jewel/Wombgift paths keep their existing behaviour
+  and do not show the rarity row.
+- **Exceptional bases:** Exceptional base-mode pricing still defaults to Normal rarity
+  (now through the item's own rarity checkbox) and keeps the underlying trade base plus
+  the exceptional quality/socket filter.
+- Everything in 1.0.29 remains.
 
 ## 1.0.29 highlights (2026-12-20)
 

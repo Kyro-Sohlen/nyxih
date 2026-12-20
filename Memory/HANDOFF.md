@@ -2,13 +2,56 @@
 
 **Last updated:** 2026-12-20 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.29** — published 2026-12-20 16:34 UTC (17:34 CET)
-**Working tree / main:** clean main at the **1.0.29 release record commit**; release commit `8c2ab88b` (tag `v1.0.29`) is published.
-**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.29`; installed app is 1.0.29.0 from the verified local build
+**Working tree / main:** local **1.0.30 test candidate** (unpushed); public origin/main is `e067e602` (the 1.0.29 release record), latest published tag is `v1.0.29`.
+**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.29`; installed app is the 1.0.30.0 local test candidate
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.29
-**Installed app:** 1.0.29.0 local build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-161; product files match the published source; running for the user)
+**Installed app:** 1.0.30.0 local build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (built from `dist`; product files match the 1.0.30 source; running for the user with the original settings restored)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## 1.0.30 — local test candidate (not published)
+
+- **Requested:** the user said item rarity (white/Normal, Magic or Rare) matters when
+  price checking and asked for a checkbox option for each, checked by default. On
+  clarification they chose **only the item's own rarity checked by default**, with the
+  other boxes available to add or remove.
+- **Changed:** Price Check's filter card now has a colored **Rarity** row with
+  **Normal**, **Magic** and **Rare** checkboxes above the existing filters. The row and
+  its query behaviour appear for normal/magic/rare items on the general trade search;
+  uniques, gems, currency, warrants, cluster jewels and Wombgifts keep their existing
+  paths and hide it. Normal/magic/rare items now default their trade query to their own
+  rarity (Exceptional base mode therefore still defaults to Normal). One checked rarity
+  uses that option, all three use GGG's `nonunique`, and exactly two run two searches
+  and merge listings, totals and the price summary. The footer trade shortcuts are
+  disabled for a merged two-rarity result because the trade site cannot express the
+  pair; every listing's own buttons still work. The choice resets to the item's rarity
+  for each new item, toggling marks the search dirty, and the last checked rarity cannot
+  be unchecked. Version-coupled docs, manifests, fixtures and licensing tests are at
+  1.0.30.
+- **Verified:** 622/622 tests; overlay audit 129 checks; validate:data 2 files / 31
+  warnings. Live GGG check: normal Knight Armour returned 313 listings with
+  `rarity: normal` in its query; Normal+Magic returned a merged 1,124 total and 10
+  listings (`rarityUnion: true`, empty URL/queryBody). Source smoke final retry
+  `SMOKE_OK` (0 renderer errors, 84 shots, all price/lens flags true). The first run
+  used the user's lens-off setting and failed the lens check; after setting the temporary
+  lens-on/blue/no-role baseline, two runs hit the known intermittent N-lens stale-focus
+  check and the next retry passed. `.smoke/nyxih-price.png` shows the Rarity row with
+  **Rare** checked for the rare Two-Toned Boots.
+- **Installed verification:** local `dist/Nyxih-1.0.30-setup.exe` 145,567,603 bytes
+  (blockmap 152,233); installed **1.0.30.0**; packaged code files match source; installed
+  smoke `SMOKE_OK` (0 renderer errors, 84 shots, Price open 255/77 ms; stderr 300 bytes,
+  four benign missing-registry messages). User state restored after both smoke runs;
+  Regex 2 files byte-identical; the installed 1.0.30.0 app was relaunched and is running
+  with the original settings (lens off, highlighted role).
+- **Status:** **local 1.0.30 test candidate only — not pushed or published.** Public
+  stable is still 1.0.29. `version.json` and its download links are already bumped to
+  1.0.30 for the future release, so do not push this tree to `main` until the release is
+  actually being cut. Ask the user to test; do not tag/publish 1.0.30 without confirmation.
+- **Backups:** `.smoke/backup-before-rarity-source-smoke-20261220-180329`;
+  `.smoke/backup-before-rarity-install-20261220-181710`. The installed app is running;
+  the local 1.0.30 installer and its app-dir smoke captures are under ignored build/app
+  paths.
 
 ## 1.0.29 — released 2026-12-20
 

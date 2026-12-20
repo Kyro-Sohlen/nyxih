@@ -39,6 +39,7 @@ const ctx = {
   enabledIds: [],
   socketEnabled: false,
   nonCorruptedOnly: false,
+  rarities: undefined,
   uniqueName: undefined,
   mins: {},
   openListings: new Set(),
@@ -62,6 +63,7 @@ const ctx = {
   searchNow,
   widen,
   toggleFilter,
+  toggleRarity,
   toggleSocketFilter,
   toggleIlvlFilter,
   toggleQualityFilter,
@@ -529,8 +531,9 @@ function updateFooter() {
   }
   if (appButton) appButton.hidden = false;
   if (openButton) openButton.hidden = false;
-  if (appButton) appButton.disabled = !(trade && trade.ok && (trade.queryBody || trade.item));
-  if (openButton) openButton.disabled = !(trade && trade.ok && trade.url);
+  const rarityUnion = trade?.rarityUnion === true;
+  if (appButton) appButton.disabled = rarityUnion || !(trade && trade.ok && (trade.queryBody || trade.item));
+  if (openButton) openButton.disabled = rarityUnion || !(trade && trade.ok && trade.url);
   if (widenButton) {
     widenButton.hidden = !(trade && trade.ok && trade.total === 0 && trade.canWiden);
   }
@@ -955,6 +958,7 @@ function manualPrice() {
   ctx.exactBase = undefined;
   ctx.fracturedOnly = false;
   ctx.fromOcr = false;
+  ctx.rarities = undefined;
   ctx.lastItemText = text;
   ctx.trade = null;
   ctx.tradeStatus = 'loading';
@@ -979,6 +983,7 @@ async function manualUse() {
     draw();
     return;
   }
+  ctx.rarities = undefined;
   try {
     const result = await Promise.race([
       window.nyxih.priceCheck({
@@ -1014,6 +1019,7 @@ async function manualUse() {
     ctx.fromOcr = false;
     ctx.lastItemText = text;
     ctx.trade = result;
+    ensureRaritySelection(result);
     ctx.tradeStatus = 'idle';
     ctx.openListings.clear();
     draw();
@@ -1131,6 +1137,34 @@ function applyOptions(opts) {
   if (typeof opts.itemText === 'string') ctx.lastItemText = opts.itemText;
 }
 
+function defaultRarityFor(result) {
+  const rarity = String(result?.item?.rarity || '').trim().toLowerCase();
+  if (!result?.rarityFilterable || !['normal', 'magic', 'rare'].includes(rarity)) return null;
+  return [rarity];
+}
+
+function ensureRaritySelection(result) {
+  if (ctx.rarities !== undefined) return;
+  const initial = defaultRarityFor(result);
+  if (initial) ctx.rarities = initial;
+}
+
+function toggleRarity(rarity, checked) {
+  const normalized = String(rarity || '').trim().toLowerCase();
+  if (!['normal', 'magic', 'rare'].includes(normalized)) return;
+  const current = Array.isArray(ctx.rarities) ? ctx.rarities : defaultRarityFor(ctx.trade) || [];
+  const next = new Set(current);
+  if (checked) next.add(normalized);
+  else next.delete(normalized);
+  if (!next.size) {
+    // At least one rarity always has to be part of the search.
+    draw();
+    return;
+  }
+  ctx.rarities = ['normal', 'magic', 'rare'].filter((entry) => next.has(entry));
+  markDirty();
+}
+
 function markDirty() {
   ctx.dirty = true;
   ctx.busy = null;
@@ -1173,6 +1207,7 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
   try {
     const requestId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
     ctx.requestId = requestId;
+    const timeoutMs = Array.isArray(ctx.rarities) && ctx.rarities.length === 2 ? 65_000 : 25_000;
     const result = await Promise.race([
       window.nyxih.priceCheck({
         requestId,
@@ -1190,10 +1225,11 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
         uniqueName: ctx.uniqueName || undefined,
         exactSelection: exactSelection === true,
         nonCorruptedOnly: ctx.nonCorruptedOnly === true,
-        socketEnabled: ctx.socketEnabled
+        socketEnabled: ctx.socketEnabled,
+        rarities: ctx.rarities
       }),
       new Promise((_resolve, reject) => {
-        setTimeout(() => reject(new Error('The trade API did not answer in time. Try again.')), 25_000);
+        setTimeout(() => reject(new Error('The trade API did not answer in time. Try again.')), timeoutMs);
       })
     ]);
 
@@ -1210,6 +1246,7 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
       ctx.tradeStatus = 'idle';
       ctx.tradeError = result.ok ? null : result.message || 'Trade search failed.';
     }
+    ensureRaritySelection(ctx.trade);
     ctx.openListings.clear();
     ctx.dirty = false;
     if (result.ok) {
@@ -1562,11 +1599,13 @@ window.nyxih.onPriceParsed((preview) => {
     // filter rows arrive instead of waiting for the fit debounce.
     void requestFit({ immediate: true }).catch(() => {});
   }
+  ensureRaritySelection(preview);
   void refreshRateBudget();
 });
 
 window.nyxih.onPriceBegin((payload) => {
   resetReadyCycle();
+  ctx.rarities = undefined;
   if (payload && payload.pending) {
     ctx.fetchingPrices = true;
     ctx.trade = null;
@@ -1662,6 +1701,7 @@ window.nyxih.onState((state) => {
     ctx.trade = null;
     ctx.tradeStatus = 'idle';
     ctx.lastItemText = '';
+    ctx.rarities = undefined;
   }
   ctx.state = state;
   // A state broadcast arrives on every game-focus/presence/campaign update. The
@@ -1681,6 +1721,7 @@ window.nyxih.onPriceReset?.(() => {
   ctx.fetchingPrices = false;
   ctx.trade = null;
   ctx.lastItemText = '';
+  ctx.rarities = undefined;
   ctx.openListings.clear();
 });
 

@@ -73,6 +73,16 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.30
+
+- **Rarity filters:** Price Check now has **Normal**, **Magic** and **Rare** checkboxes
+  above the filters. The item's own rarity is checked by default; add other rarities or
+  untick it before searching. One rarity uses that trade filter, all three use Any
+  Non-Unique, and exactly two run two searches whose listings are merged. The selection
+  resets to the item's rarity for each new item. Normal, magic and rare items now default
+  to their own rarity market.
+- Everything in 1.0.29 remains.
+
 ## Status: 1.0.29
 
 - **Filter by Item Stats:** uses each listing's exact modifier stat, so duplicate-label
@@ -1454,8 +1464,10 @@ Screenshots: [Companion rail + neutral close](Documentation/media/companion-topb
   offers as fallback).
 - **League dropdown** in the header: switch the search to any PC league in one click; the
   choice is remembered. The list is de-duplicated across GGG's platform realms.
-- Rares and magic items search by base/category with **no rarity filter** (some items,
-  like warrants, have no trade rarity at all); uniques search by name with `unique`.
+- Normal, magic and rare items default to a rarity filter **matching the item**. The
+  Price Check checkboxes can add or remove Normal, Magic and Rare; two selected rarities
+  are merged from two searches. Items without a trade rarity (for example warrants) do
+  not show the checkboxes, and uniques still search by name with `unique`.
 - Unique cards show the **Kingsmarch disenchant (Thaumaturgic Dust)** estimate using the
   PoEDB value table and formula. Item level 84 is assumed when the tooltip does not print one;
   the card says so.

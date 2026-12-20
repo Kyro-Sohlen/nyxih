@@ -37,6 +37,7 @@ function buildQuery(
     nonCorruptedOnly = false,
     twiceCorruptedOnly = null,
     mapBonuses = true,
+    rarityOverride = null,
     game = 'poe1'
   } = {}
 ) {
@@ -132,6 +133,13 @@ function buildQuery(
   const query = {
     status: { option: STATUS },
     stats: statGroups
+  };
+  const setRarity = (option) => {
+    if (!option) return;
+    query.filters = query.filters || {};
+    query.filters.type_filters = query.filters.type_filters || { filters: {} };
+    query.filters.type_filters.filters = query.filters.type_filters.filters || {};
+    query.filters.type_filters.filters.rarity = { option };
   };
 
   const tradeBase = item.tradeBase || item.baseType;
@@ -240,41 +248,38 @@ function buildQuery(
     }
   }
 
-  // Rarity is not filtered: magic and rare names are generated, and several item
-  // kinds (mercenary warrants) have no trade rarity at all — a normal/rare filter
-  // returns zero listings for them. Uniques keep their rarity because the name is
-  // the item, so `unique` is both correct and harmless.
+  // Rarity: an explicit selection wins for non-unique items. Without one, keep
+  // the old market-specific defaults for direct query callers (uniques, unidentified
+  // copies and exact-base Exceptional equipment). The price pipeline itself supplies
+  // the item's rarity by default so a white/blue/yellow item prices its own market.
   if (item.rarity === 'unique') {
-    query.filters = query.filters || {};
-    query.filters.type_filters = query.filters.type_filters || { filters: {} };
-    query.filters.type_filters.filters.rarity = { option: 'unique' };
+    setRarity('unique');
+  } else if (rarityOverride) {
+    setRarity(rarityOverride);
   }
   // Exceptional equipment is a Normal base whose trade type is the underlying
   // base (the listing's display typeLine still starts with "Exceptional").
   // Keep exact-base searches in that Normal market instead of mixing in
   // magic/rare items that picked up quality from other mechanics.
   if (
+    !rarityOverride &&
     exactBase &&
     game === 'poe2' &&
     String(item.rarity || '').toLowerCase() === 'normal' &&
     (item.exceptional === true || /^Exceptional\s+/i.test(String(item.baseType || '')))
   ) {
-    query.filters = query.filters || {};
-    query.filters.type_filters = query.filters.type_filters || { filters: {} };
-    query.filters.type_filters.filters = query.filters.type_filters.filters || {};
-    query.filters.type_filters.filters.rarity = { option: 'normal' };
+    setRarity('normal');
   }
 
   // Unidentified items are their own market, and on uniques it can be the more
   // valuable one. Never let an unidentified item mix with identified listings.
   if (item.unidentified) {
     misc.identified = { option: 'false' };
-    const rarity = String(item.rarity || '').toLowerCase();
-    if (!isMap && ['unique', 'rare', 'magic', 'normal'].includes(rarity)) {
-      query.filters = query.filters || {};
-      query.filters.type_filters = query.filters.type_filters || { filters: {} };
-      query.filters.type_filters.filters = query.filters.type_filters.filters || {};
-      query.filters.type_filters.filters.rarity = { option: rarity };
+    if (!rarityOverride) {
+      const rarity = String(item.rarity || '').toLowerCase();
+      if (!isMap && ['unique', 'rare', 'magic', 'normal'].includes(rarity)) {
+        setRarity(rarity);
+      }
     }
   }
 

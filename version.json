@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.29",
+  "latestAppVersion": "1.0.30",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-20",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.29 — Trade Search now has saved-search folders with full-width navigation, a saved two-state Layout button, exact item-stat matching and editable stat rows. Hotkeys confirm reassignments and accept navigation keys; update/restart notices are included, and the small ready toast appears on every start while the game has focus (and again when the game restarts while Nyxih stays open). PoE2 Exceptional bases now price their Normal exceptional market using the underlying trade base plus the item's quality or socket filter, with the exact base shown as Exceptional. Everything in 1.0.28 remains.",
+  "notes": "Nyxih 1.0.30 — Price Check now has Normal, Magic and Rare rarity checkboxes. The item's own rarity is checked by default; add or remove rarities before searching. Single rarities and all three use one trade query; exactly two run a merged search. Everything in 1.0.29 remains.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.29-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.29-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.30-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.30-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",
