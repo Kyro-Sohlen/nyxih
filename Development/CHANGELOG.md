@@ -109,8 +109,8 @@
   `views.css`, `index.html`, the overlay bundle and `war-atlas.js` match the source
   by SHA-256. Installed smoke: **`SMOKE_OK`**, 86 screenshots, 0 renderer errors,
   `warAtlasOk: true`, Price open **289/75 ms**; stderr **300 bytes** (four benign
-  missing-registry messages). The first installed run hit the known intermittent
-  N-lens focus-poll check; the clean retry passed.
+  missing-registry messages). An earlier 1.0.30 build hit the known intermittent
+  N-lens focus-poll check; its clean retry passed.
 - High-roll checks: unit tests cover T1 high rolls for normal/magic/rare, uniques
   as T1, lower-tier and tier-less rows keeping the old headroom, the 10% boundary,
   user overrides, and the pseudo/rune/stun exclusions. A real rare preview with a
@@ -126,12 +126,27 @@
   byte-identical; the installed 1.0.30.0 app was relaunched and is running with the
   original settings.
 
+### Release record — 2026-12-20
+
+- Tag **`v1.0.30`**, release commit **`d0358ee5`**, published 2026-12-20 21:01 UTC
+  (22:01 CET): https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.30
+- Release CI run **`50678892504`** succeeded in 4m42s; the release notes were
+  checked and published.
+- Assets verified: setup **145,625,632 bytes** with SHA-512
+  `9zbz+Slv0BWFkBka+IjCRMcvGKq/TyM/xKmvcU3i/rTQOlF12I4eChkR6a71wSBUAjmzc4U5g76PT9KmRTYGZg==`
+  matching `latest.yml`; portable **129,953,009 bytes** (`MZ`); blockmap
+  **152,230 bytes**; `latest.yml` **342 bytes** and version 1.0.30. Setup,
+  portable, latest.yml and raw README URLs returned HTTP 200.
+- Backend live: Worker **0.2.0** (version `a101a1eb-a39d-4479-925e-0b7395542310`),
+  D1 migration `0002`, and the five-minute cron. The admin refresh seeded all four
+  variants; the cron added a second reading at 20:50 UTC.
+
 ### Status
 
-- **Ready to publish as 1.0.30.** Public stable remains 1.0.29 until this release
-  is tagged. The installed 1.0.30.0 build includes War Atlas, the rail icon, the
-  League dropdown, the fixed price-card header and the T1/unique high-roll rule;
-  the Worker/D1 War Atlas backend is live.
+- **Released as 1.0.30** on 2026-12-20. Public stable is now 1.0.30. The installed
+  1.0.30.0 build includes War Atlas, the rail icon, the League dropdown, the fixed
+  price-card header and the T1/unique high-roll rule; the Worker/D1 War Atlas
+  backend is live.
 
 ## 1.0.29 - 2026-12-20 — Trade Search folders/layout, editable stats, hotkey safety, update notices and Exceptional bases
 

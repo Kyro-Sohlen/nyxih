@@ -1,20 +1,20 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-20 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.29** — published 2026-12-20 16:34 UTC (17:34 CET)
-**Working tree / main:** local **1.0.30 test candidate** (unpushed) now includes War Atlas, the fixed price-card header and high-roll exact minimums; public origin/main is `e067e602` (the 1.0.29 release record), latest published tag is `v1.0.29`.
-**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.29`; installed app is the 1.0.30.0 local test candidate
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.29
-**Installed app:** 1.0.30.0 local build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (the 21:31 local installer; running for the user with the original settings restored). It includes War Atlas, the rail icon, the fixed dot-free price header and the T1/unique high-roll rule. The War Atlas Worker/D1 backend is still not deployed.
+**Current published release:** **Nyxih 1.0.30** — published 2026-12-20 21:01 UTC (22:01 CET)
+**Working tree / main:** released from commit `d0358ee5`; origin/main is pushed and tag `v1.0.30` exists. War Atlas, the League dropdown, the fixed Price Check header and T1/unique high-roll minimums are in the release.
+**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.30`; installed app is 1.0.30.0
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.30
+**Installed app:** 1.0.30.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (the final 21:52 local build, 145,612,720 bytes; running for the user with the original settings restored). War Atlas, the League dropdown, the rail icon, the fixed dot-free price header and the T1/unique high-roll rule are included; the live Worker backend is deployed.
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
 
-## 1.0.30 — local test candidate (not published)
+## 1.0.30 — released 2026-12-20
 
 > The installer and first-build evidence below are historical 1.0.30 candidates.
-> The installed 1.0.30.0 build was rebuilt from the newer source and now includes
-> the follow-up changes; the War Atlas backend remains undeployed.
+> The installed 1.0.30.0 build was rebuilt from the final source; the War Atlas
+> backend is deployed and live.
 
 ### Latest follow-up (2026-12-20 evening): War Atlas, price header, high-roll minimums
 
@@ -31,7 +31,9 @@
   asked that rolls within 10% of max use the exact printed roll for all item
   rarities/types; they confirmed minimum-only on actual rolled mods (pseudo
   totals, rune rows and stun rows stay excluded). They then corrected the tier
-  scope: T1-or-better only for non-uniques, with uniques counted as T1.
+  scope: T1-or-better only for non-uniques, with uniques counted as T1. They
+  asked for the War Atlas league selector to be a proper dropdown and then
+  approved deploying the backend and publishing 1.0.30.
 - **Changed:** Price Check rarity line is a fixed two-column grid with a
   checkbox-sized ghost slot for plain labels. The subtitle is a flex row of
   fixed slots (70px ilvl slot matching the rarity column), with no dot separators;
@@ -46,7 +48,9 @@
   backend candidate 0.2.0 adds
   `war-atlas.js`, migration `0002_war_atlas.sql` (`war_snapshots`, `war_events`),
   public read routes, an `ADMIN_TOKEN` refresh route and a five-minute cron.
-  New docs: `docs/WAR-ATLAS.md`; README/FEATURES/CHANGELOG/HANDOFF updated.
+  The League selector is now a native `<select>`; New docs:
+  `docs/WAR-ATLAS.md`; README/FEATURES/CHANGELOG/HANDOFF updated. D1 migration
+  `0002` was applied and Worker 0.2.0 deployed on 2026-12-20.
 - **Map/ranking decisions:** clean dark tactical grid with red Ezomyte shields,
   gold Maraketh diamonds and teal Karui circles; all four variants; search,
   quick filters, five layers, labels, pan/zoom, faction cards/frontline report,
@@ -63,30 +67,33 @@
   owner rows, all four variants, 0 renderer errors
   (`.smoke/war-atlas-native-map.png`, `.smoke/war-atlas-native.png`). The
   private backend suite passed **12/12**; the main-process client read all four
-  variants and snapshot/history/events from the local dev server. Wrangler TOML
-  parses and declares the five-minute cron. Live ingest checks produced SC 99 /
-  HC 96 / SSF 99 / HC SSF 48 castles (counts vary with the live league data).
-  New installer `dist/Nyxih-1.0.30-setup.exe` **145,612,368 bytes** (blockmap
-  **152,264**); installed **1.0.30.0**; packaged `client.js`, `price.js`,
+  variants and snapshot/history/events. Worker 0.2.0 and migration `0002` are
+  deployed; `/health` and `/meta` report 0.2.0; live reads return SC 99 / HC 96 /
+  SSF 99 / HC SSF 49; the five-minute cron was observed adding a second reading
+  at 20:50 UTC. A normal-mode source app run loaded the live War Atlas through
+  the League dropdown (99 castles / 198 links, 71 owner rows).
+  Final installer `dist/Nyxih-1.0.30-setup.exe` **145,612,720 bytes** (blockmap
+  **152,280**); installed **1.0.30.0**; packaged `client.js`, `price.js`,
   `views.css`, `index.html`, overlay bundle and `war-atlas.js` match source by
   SHA-256. Installed smoke **`SMOKE_OK`**, 86 shots, 0 renderer errors,
-  `warAtlasOk: true`, Price open 227/61 ms, stderr 300 bytes (four benign
-  registry probes). The first installed run hit the known N-lens
-  focus-poll flake; the clean retry passed.
-- **Not verified:** remote D1 migration/cron/Worker deploy. The installed client
-  has the follow-up changes, but the live map still needs the backend deployment.
-- **Commits:** public `72851799` + `bf989a0c` (War Atlas and handoff) and
-  `f9e69e7c` (rail/header/high-roll follow-up); private backend `0b3000c`
-  (War Atlas service/migration/cron/docs). Nothing is pushed.
-- **Open / next:** ask before applying `0002` and deploying Worker 0.2.0; the
-  client is already rebuilt/installed at 1.0.30.0. Decide whether War Atlas ships
-  in 1.0.30 or a later version. Decide the league-end compact summary and when
-  raw snapshots/events are purged (currently retained).
+  `warAtlasOk: true`, Price open 289/75 ms, stderr 300 bytes (four benign
+  registry probes). An earlier 1.0.30 candidate hit the known N-lens focus-poll
+  flake; the clean retry passed.
+- **Release:** tag `v1.0.30`, release commit `d0358ee5`, published 2026-12-20
+  21:01 UTC; CI run `50678892504` succeeded. Release URLs returned 200; the
+  custom release notes were published; assets are verified. Backend repo main
+  is pushed through `e526f7f`.
+- **Commits:** public `f9e69e7c` (T1/unique high-roll and rail/header follow-up)
+  and `d0358ee5` (1.0.30 release), plus the release-record commit; private
+  backend `e526f7f` (War Atlas Worker 0.2.0 deployment record). Pushed.
+- **Open / next:** no blocking work. Decide the league-end compact summary and
+  when raw snapshots/events are purged (currently retained). Watch the Free-plan
+  cron CPU if the four-variant ingest becomes tight.
 - **State:** source smoke used the temporary lens-on/blue/no-role baseline. User
   state was restored afterwards from
-  `.smoke/backup-before-tier-high-roll-smoke-20261220-212801`; Regex 2 files
+  `.smoke/backup-before-release-1.0.30-20261220-214252`; Regex 2 files
   byte-identical; original settings (lens off, highlighted role) restored; the
-  new installed 1.0.30.0 app was relaunched and is running.
+  released 1.0.30.0 app was relaunched and is running.
 - **Notes:** the agent shell may have `ELECTRON_RUN_AS_NODE=1`; clear it before
   launching Electron/apps or they can exit as Node instead of opening the GUI.
 
