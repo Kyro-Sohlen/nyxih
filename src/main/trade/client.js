@@ -2422,6 +2422,43 @@ function exactLevelRoll(group) {
   return Math.round(group.roll);
 }
 
+/**
+ * A roll within 10% of its band maximum is a high roll. Price those from the
+ * exact printed value instead of applying the normal headroom; this applies to
+ * T1-or-better rolls on rare/magic/normal items, and unique rolls (which have no
+ * affix tiers, so they count as T1). Pseudo totals, rune rows and stun rows keep
+ * their existing behavior.
+ */
+function highRollExactRoll(group, item = {}) {
+  if (!group || group.pseudo || group.rune) return null;
+  const kind = String(group.label || group.type || '').toLowerCase();
+  if (/rune|bonded|soulcore|augment|perfect/.test(kind)) return null;
+  if (/\bstun\b/i.test(String(group.text || group.display || ''))) return null;
+  const unique = String(item?.rarity || '').toLowerCase() === 'unique';
+  if (!unique) {
+    const tier =
+      group.tier === null || group.tier === undefined || group.tier === ''
+        ? NaN
+        : Number(group.tier);
+    if (!Number.isFinite(tier) || tier > 1) return null;
+  }
+  const bounds = group.bounds;
+  if (!bounds) return null;
+  const roll = Number(group.roll);
+  const min = Number(bounds.min);
+  const max = Number(bounds.max);
+  if (
+    !Number.isFinite(roll) ||
+    !Number.isFinite(min) ||
+    !Number.isFinite(max) ||
+    max <= min ||
+    roll < max - Math.max(0.5, Math.abs(max) * 0.1)
+  ) {
+    return null;
+  }
+  return Math.round(roll);
+}
+
 function groupMin(group, item, mins, margin, rangeMin) {
   if (group.text && !/#/.test(String(group.text))) return null;
   const override = mins && mins[groupKey(group)];
@@ -2441,6 +2478,11 @@ function groupMin(group, item, mins, margin, rangeMin) {
     }
     return Math.round(override);
   }
+
+  // High rolls are priced from the exact printed roll, never the 5%/3%
+  // headroom. This also survives widen steps; the user can still edit min.
+  const highRoll = highRollExactRoll(group, item);
+  if (highRoll !== null) return highRoll;
 
   // Numberless mods (e.g. "Increases and Reductions to your Evasion Rating …")
   // are presence filters: no threshold at all.
@@ -5358,6 +5400,7 @@ async function priceCheck({
           : groupMin(group, item, mins, attempt.margin, attempt.rangeMin),
         max: groupMax(group, maxs),
         exact: exactRoll !== null,
+        highRoll: highRollExactRoll(group, item) !== null,
         bounds
       };
     })
@@ -6077,6 +6120,7 @@ module.exports = {
   groupMax,
   isExactLevelRollText,
   exactLevelRoll,
+  highRollExactRoll,
   shrinkSpecsForComplexity,
   mercenaryMods,
   defaultEnabledIds,

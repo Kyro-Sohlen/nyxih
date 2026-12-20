@@ -86,12 +86,18 @@ Updates** also lets you check and install manually at any time.
 - **Other rarities:** **Unique**, **Gem** and **Currency** show their rarity as plain
   labels (no checkbox) in the card header; their item name stays in the top bar.
 - **War Atlas:** new Path of Exile 2 **Conquerors of Wraeclast** window from the
-  Companion rail, with all four variants, the node-link map and rankings. The
+  Companion rail between Market and Services, with all four variants, the node-link
+  map and rankings. The
   client only refreshes on open or manual action; the five-minute history comes
   from the backend Worker. See [docs/WAR-ATLAS.md](docs/WAR-ATLAS.md).
 - **Header alignment follow-up:** the rarity and ilvl checkboxes now sit in a
   fixed column, so Unique/Gem/plain labels no longer shift when there is no
-  checkbox; the old separator dot before the sockets checkbox is gone.
+  checkbox; max ilvl and sockets share a second column and there are no dot
+  separators left in the card header.
+- **High-roll minimums:** a rolled modifier within 10% of its maximum starts
+  with the exact printed roll as its minimum when it is T1-or-better, across
+  every rarity and item class; uniques count as T1. Lower non-unique tiers keep
+  the old headroom, as do pseudo totals, rune rows and stun rows.
 - Everything in 1.0.29 remains.
 
 ## Status: 1.0.29

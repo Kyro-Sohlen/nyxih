@@ -26,10 +26,16 @@
   (now through the item's own rarity checkbox) and keeps the underlying trade base plus
   the exceptional quality/socket filter.
 - **Header alignment follow-up:** the rarity check-button and plain rarity labels now
-  reserve a fixed checkbox column, so the max-ilvl control no longer jumps when an item
-  has no rarity checkbox; the plain labels line up with the ilvl row. The small dot
-  between ilvl and the sockets checkbox was removed.
-- **War Atlas (source candidate; backend not deployed yet):** a Path of Exile 2
+  reserve a fixed 70px checkbox column, so the max-ilvl control no longer jumps when an
+  item has no rarity checkbox; the plain labels line up with the ilvl row. The subtitle
+  is a dot-free flex row of fixed control slots, so max ilvl and sockets share a column;
+  there are no separator dots anywhere in the card header.
+- **High-roll minimums:** a rolled modifier within 10% of its band maximum now starts
+  with its exact printed roll as the minimum instead of the usual 5%/3% headroom when
+  it is **T1-or-better**, across normal, magic and rare items of every class. Unique
+  items have no affix tiers and count as T1. Lower non-unique tiers keep the old
+  margins, as do pseudo totals, rune rows and stun rows; user minimums still win.
+- **War Atlas (installed client; backend not deployed yet):** a Path of Exile 2
   **Conquerors of Wraeclast** window opened from the Companion rail. It has all four
   variants, a clean node-link castle map, layer/filter/search controls, a five-minute
   reading timeline and Owners/Factions/Castles/Activity rankings. The Worker stores a
@@ -1039,7 +1045,13 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   **max empty**, and keeps both fields editable. Rows are always ticked by
   default; user min/max edits win and survive widening/unique fallbacks
   ([details](level-roll-exactness.md)).
-- **Smarter defaults and corrupted uniques (0.108.5):**
+- **High-roll minimums:** a rolled modifier within 10% of its band maximum now
+  defaults its **min** to the exact printed roll instead of the usual 5%/3%
+  headroom when it is T1-or-better, across normal/magic/rare items of every class;
+  uniques count as T1. Lower non-unique tiers keep the old headroom, as do pseudo
+  totals, rune rows and stun rows. Max stays as before, user edits win, and the
+  exact default survives widen passes.
+  - **Smarter defaults and corrupted uniques (0.108.5):**
   - Weapon summary stats get headroom: Total/Phys/Ele DPS `round(roll×0.93)`
     (`117.9→110`, `223.04→207`), Atk Speed and Crit Chance
     `round(roll×0.93×10)/10` (`1.8→1.7`, `10→9.3`); max stays blank. Normal
@@ -1385,11 +1397,10 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 
 ## War Atlas
 
-- **Source candidate (2026-12-20):** a standalone PoE 2 window for the
+- **Local candidate (2026-12-20):** a standalone PoE 2 window for the
   **Conquerors of Wraeclast** endgame map. The desktop client, its tests and the
-  private backend code are written and verified locally; the backend migration
-  and Worker are not deployed and the client is not in the installed 1.0.30.0
-  build.
+  private backend code are written and verified locally. The client is in the
+  installed 1.0.30.0 build; the backend migration and Worker are not deployed.
 - **Variants:** Softcore, Hardcore, SSF and HC SSF, all collected by a
   five-minute Worker cron and selectable in the window.
 - **Map:** a clean Nyxih-style node-link tactical map (not game art), with
@@ -1417,7 +1428,7 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   saved runs (no map auto-start).
 - **Price popup:** first open is centered on the active display’s work area; once moved, the remembered position wins.
 - **Regex palette:** two-pane always-on-top palette — category rail (All, your categories, Uncategorized) and saved regex names; both scroll independently, the category selection is remembered, and click a name to paste it into the game search field. 440×440 default, min 140×220; at ≤280px the category rail stacks above the regex list so it stays usable when narrow.
-- **War Atlas:** 1280×860 default (min 980×700), opened from the Companion rail; remembers position/size. It does not run or poll while closed.
+- **War Atlas:** 1280×860 default (min 980×700), opened from the Companion rail between Market and Services; remembers position/size. It does not run or poll while closed.
 - **Note editor:** remembers position and size.
 - **Click-through mode:** clicks pass to the game; default hotkey `Ctrl+Shift+Space`.
 - **Show/hide overlay:** `Ctrl+Shift+H`.
@@ -1555,8 +1566,8 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   Hotfix/Hotfix 2; boss tactics remain community-sourced (`[C]`), not
   client-verified. PoE1 Labyrinth readiness numbers are likewise `[C]`.
 - **War Atlas (local candidate):** the Worker/D1 migration is not deployed; the
-  installed 1.0.30.0 build predates the War Atlas source and the header-alignment
-  follow-up. The upstream castle endpoint is undocumented, so fetch/schema
+  installed client has the War Atlas window and the price-header fixes, but the
+  live map needs that backend step. The upstream castle endpoint is undocumented, so fetch/schema
   handling remains defensive and can change; the league-end raw-history purge
   and compact-summary policy is not implemented yet.
 - **Other:** live **Soul Core** pricing still needs verification; 2,782

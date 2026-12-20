@@ -1,8 +1,8 @@
 # War Atlas
 
-**Status:** source implementation, local verification complete (2026-12-20).
-The client is not in the installed 1.0.30.0 build yet and the Worker/D1
-migration has **not** been deployed.
+**Status:** client installed in the local 1.0.30.0 build (2026-12-20). The
+Worker/D1 migration has **not** been deployed, so the live map still needs that
+backend step.
 
 ## What it is
 
@@ -11,9 +11,9 @@ endgame map. It reads the public castle data, stores a five-minute history on
 the Nyxih Services backend, and presents the latest reading as a clean
 node-link tactical map with rankings.
 
-The window opens from the Companion rail (the folded-map icon). It is a normal
-native Nyxih window (1280×860 default, 980×700 minimum), not a game-art
-background.
+The window opens from the Companion rail between Market and Services (the
+folded-map icon). It is a normal native Nyxih window (1280×860 default,
+980×700 minimum), not a game-art background.
 
 ## Variants
 
@@ -101,7 +101,7 @@ league, subject to actual event volume.
 
 ## Verification
 
-- Public desktop suite: 635/635 tests. War Atlas tests cover the core
+- Public desktop suite: 640/640 tests. War Atlas tests cover the core
   derivation/map helpers, the main-process client, and the renderer window
   wiring/no-polling contract.
 - Overlay audit, data validation and the source `SMOKE_OK` run include the new
@@ -119,4 +119,5 @@ league, subject to actual event volume.
 - Decide whether War Atlas ships as part of 1.0.30 or a later version.
 - Decide the league-end archive summary and when raw snapshots/events are
   purged.
-- Rebuild/install the client after the backend is live.
+- The 1.0.30.0 client is already installed; verify the live map once the backend
+  is deployed.

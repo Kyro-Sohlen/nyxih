@@ -345,7 +345,30 @@
 
 .item-subtitle {
   margin-top: 1px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
   white-space: nowrap;
+  overflow: hidden;
+}
+
+.item-subtitle-part {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* The ilvl slot mirrors the rarity column so max ilvl and sockets start at
+   the same second column, even when a rarity has no checkbox. */
+.item-subtitle-part.item-subtitle-ilvl {
+  flex: 0 0 70px;
+}
+
+.item-subtitle-part.item-subtitle-flag {
+  display: block;
+  flex: 0 1 auto;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -3630,11 +3653,16 @@
 .found-line { font-size: 15.5px; }
 .commerce-row .dust-line { font-size: 14px; }
 
-/* Header cleanup: no inline checkbox icons, no forced ellipsis, no header coin. */
+/* Header cleanup: controls stay in their aligned slots; the old forced
+   ellipsis/whole-line wrap is gone. */
 .item-subtitle {
-  display: block;
-  white-space: normal;
-  overflow: visible;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
   text-overflow: clip;
   line-height: 1.5;
 }

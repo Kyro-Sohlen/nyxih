@@ -18,7 +18,15 @@
 - After the first candidate the user asked for the rarity controls to always
   stay aligned even when there is no rarity checkbox, and for the small dot
   before the sockets checkbox to be removed.
-- The user then asked for a **War Atlas** window: a clean node-link tactical
+- The user then asked for every remaining dot separator in the price card header
+  to go, for the rarity/ilvl and max-ilvl/sockets/quality controls to line up
+  across rows, and for the War Atlas rail icon to sit between Market and Services.
+- The user asked that rolls within 10% of their maximum use the exact printed
+  roll as the minimum for all item rarities and types. They confirmed this means
+  the minimum only, on actual rolled mods; pseudo totals, rune rows and stun rows
+  keep their current handling. They then corrected the tier scope: only T1-or-
+  better rolls on non-unique items; uniques count as T1.
+- The user also asked for a **War Atlas** window: a clean node-link tactical
   map (not game-art backgrounds) covering all four Conquerors of Wraeclast
   variants, with rankings, five-minute history, a backend cron, no client
   polling and no background alerts.
@@ -46,10 +54,19 @@
   generic price results report max-ilvl support. Overlay bundles were regenerated.
   Version-coupled docs, manifests, smoke fixtures and licensing tests remain at
   1.0.30.
-- Rarity/max-ilvl follow-up: the rarity label area now reserves a fixed
-  checkbox-sized column, so plain Unique/Gem labels no longer shift left and the
-  max-ilvl control stays put. The old dot between the ilvl and sockets controls is
-  removed; the subtitle uses a space there instead.
+- Rarity/max-ilvl follow-up: the rarity label area reserves a fixed 70px
+  checkbox column, so plain Unique/Gem labels align with the ilvl row and
+  max-ilvl stays put. The subtitle is now a flex row of fixed control slots (no
+  dot separators); the ilvl slot mirrors the rarity column, so max ilvl and
+  sockets share a column and quality/flags follow cleanly. The cards no longer
+  wrap the whole subtitle into a separate line.
+- High-roll pricing: any rolled modifier within 10% of its band maximum now
+  starts its minimum at the exact printed roll instead of the usual 5%/3%
+  headroom when it is T1-or-better, for normal/magic/rare items of every class;
+  uniques count as T1 (their fixed rolls have no affix tiers). Lower non-unique
+  tiers keep the old headroom. User minimums still win; the exact default survives
+  widen passes. Pseudo totals, rune rows and stun rows keep their old margins.
+  The price row tooltip says when a held minimum starts at the exact value.
 - War Atlas: added a standalone PoE 2 window opened from the Companion rail with
   Softcore, Hardcore, SSF and HC SSF variants. It renders a clean node-link map,
   faction cards, search, quick filters, five layers, labels, pan/zoom, a frontline
@@ -59,48 +76,51 @@
   older-history/activity loads. There is no polling, watchlist, push or background
   alert. Backend code, migration `0002_war_atlas.sql`, admin refresh route and
   tests live in the private `nyxih-services` repo (not deployed).
+- War Atlas now has its own folded-map rail icon between Market and Services.
+  The window was installed in the updated 1.0.30.0 client; the Worker/D1
+  backend is still pending deployment, so the live map is not available yet.
 
 ### Verification
 
-- `node --test test/*.test.mjs`: **625/625 tests**.
+- `node --test test/*.test.mjs`: **640/640 tests**.
 - `node scripts/overlay-input-audit.cjs`: **129 checks pass**.
 - `npm run validate:data`: **2 files valid / 31 warnings**.
 - Live GGG checks: normal Knight Armour default returned 312 listings with query
   rarity `normal`; explicit Any returned 10,000 with no rarity option; max-ilvl-only
   returned 7 listings with `type_filters.ilvl: { "max": 45 }` and rarity `normal`.
-- Source smoke: final retry **`SMOKE_OK`**, 0 renderer errors, 84 screenshots, all
-  price and lens flags true. The first run hit the intermittent N-lens
-  WindowFromPoint check. The temporary lens-on/blue/no-role smoke baseline was used
-  and restored. Screenshots show the top-bar name, the custom rarity and max-ilvl
-  controls, plain Unique/Currency labels, and the Currency card.
-- Local installer `dist/Nyxih-1.0.30-setup.exe` **145,568,204 bytes** (blockmap
-  **152,206 bytes**); installed **1.0.30.0**; packaged code files matched the source
-  at that point.
-  Installed smoke: **`SMOKE_OK`**, 0 renderer errors, 84 screenshots, Price open
-  243/65 ms; stderr 2,205 bytes (repeated existing F5 custom-hideout
-  hotkey-conflict logs plus four benign missing-registry messages).
+- Source smoke: **`SMOKE_OK`**, 86 screenshots, 0 renderer errors,
+  `warAtlasOk: true`, all price/lens flags true. The smoke opened War Atlas through
+  the real Companion rail. Screenshots show the rail icon between Market and
+  Services, the top-bar item name, aligned rarity/max-ilvl/ilvl/sockets/quality
+  controls with no separator dots, and the plain Unique/Currency labels.
+- The temporary lens-on/blue/no-role smoke baseline was used and restored.
+- Local installer `dist/Nyxih-1.0.30-setup.exe` **145,612,368 bytes** (blockmap
+  **152,264 bytes**); installed **1.0.30.0**; packaged `client.js`, `price.js`,
+  `views.css`, `index.html`, the overlay bundle and `war-atlas.js` match the source
+  by SHA-256. Installed smoke: **`SMOKE_OK`**, 86 screenshots, 0 renderer errors,
+  `warAtlasOk: true`, Price open **227/61 ms**; stderr **300 bytes** (four benign
+  missing-registry messages). The first installed run hit the known intermittent
+  N-lens focus-poll check; the clean retry passed.
+- High-roll checks: unit tests cover T1 high rolls for normal/magic/rare, uniques
+  as T1, lower-tier and tier-less rows keeping the old headroom, the 10% boundary,
+  user overrides, and the pseudo/rune/stun exclusions. A real rare preview with a
+  tier-less high physical roll is not flagged. The 640-test suite includes these
+  cases.
+- Backend: private suite **12/12**; the main-process client read all four variants
+  from the local dev server. A normal-mode app check against a local D1 copy with
+  real-shaped data rendered 99 castles / 198 links and 71 owner rows, all four
+  variants, 0 renderer errors. The Worker/D1 candidate is still **not deployed**.
 - User state restored after both source and installed smoke runs; Regex 2 files
   byte-identical; the installed 1.0.30.0 app was relaunched and is running with the
   original settings.
-- **Follow-up after the local 1.0.30 build:** `node --test test/*.test.mjs`
-  **635/635 tests**; overlay audit 129; `validate:data` 2 files valid / 31 warnings.
-  Source smoke final **`SMOKE_OK`**, 86 screenshots, 0 renderer errors,
-  `warAtlasOk: true`, all price/lens flags true. The War Atlas smoke opened the
-  real window through the Companion rail. A normal-mode app check against a local
-  D1 copy with real-shaped data rendered 99 castles / 198 links and 71 owner rows,
-  with all four variants and no renderer errors. The private backend suite passed
-  12/12 tests and the main-process client read all four variants from the local dev
-  server.
-  The earlier installer's packaged files matched the source **at that point**; it
-  does not include the War Atlas or alignment follow-up.
 
 ### Status
 
 - **Local test candidate (not pushed or published).** Public stable remains
-  1.0.29. Source now includes War Atlas and the header-alignment follow-up; the
-  installed 1.0.30.0 build and existing installer predate them. The War Atlas
-  Worker migration/code is not deployed. Ask before deploying the backend,
-  rebuilding/installing, or tagging/publishing 1.0.30.
+  1.0.29. The installed 1.0.30.0 build now includes War Atlas, the rail icon, the
+  fixed price-card header and the high-roll exact-minimum rule. The War Atlas
+  Worker migration/code is not deployed, so the live map still needs that backend
+  step. Ask before deploying the backend or tagging/publishing 1.0.30.
 
 ## 1.0.29 - 2026-12-20 — Trade Search folders/layout, editable stats, hotkey safety, update notices and Exceptional bases
 

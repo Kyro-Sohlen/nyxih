@@ -38,6 +38,11 @@ test('War Atlas is wired as an on-demand window, not an auto-polling client', ()
   assert.match(preload, /onWarAtlasOpen/);
   assert.match(ipc, /nyxih:war-atlas:view/);
   assert.match(index, /id="rail-war-atlas"/);
+  assert.ok(
+    index.indexOf('data-view="market"') < index.indexOf('id="rail-war-atlas"') &&
+      index.indexOf('id="rail-war-atlas"') < index.indexOf('data-view="services"'),
+    'War Atlas rail button sits between Market and Services'
+  );
   assert.match(app, /openWarAtlas/);
   assert.match(overlay, /\.wa-top/);
   assert.match(build, /\['war-atlas', 'war-atlas\.html'\]/);

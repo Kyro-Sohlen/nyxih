@@ -340,7 +340,7 @@ test('explicit any preview stays an ordinary preview', async () => {
   }
 });
 
-test('rarity controls keep a fixed column and ilvl/sockets have no dot separator', async () => {
+test('rarity controls keep fixed columns and the subtitle has no dot separators', async () => {
   const cacheDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nyxih-rarity-layout-'));
   try {
     fs.writeFileSync(
@@ -369,12 +369,22 @@ test('rarity controls keep a fixed column and ilvl/sockets have no dot separator
       views,
       /\.item-title-line\.item-rarity-line > \.inline-rarity-plain::before\s*\{[\s\S]*?width:\s*14px;/
     );
+    assert.match(
+      views,
+      /\.item-subtitle\s*\{[\s\S]*?display:\s*flex;[\s\S]*?gap:\s*10px;/
+    );
+    assert.match(
+      views,
+      /\.item-subtitle-part\.item-subtitle-ilvl\s*\{[\s\S]*?flex:\s*0 0 70px;/
+    );
 
-    // ilvl and sockets are adjacent controls now; later subtitle controls keep
-    // their separators.
-    assert.doesNotMatch(html, /<\/span>\s*·\s*<span class="inline-socket/);
-    assert.match(html, /<\/span> <span class="inline-socket/);
-    assert.match(html, /<\/span> · <span class="inline-ilvl inline-quality/);
+    // Every control is a flex slot; the ilvl slot mirrors the rarity column so
+    // max ilvl and sockets start at the same second column. No dot separators.
+    const subtitle = html.match(/<div class="muted small item-subtitle">([\s\S]*?)<\/div>/)?.[1] || '';
+    assert.doesNotMatch(subtitle, /·/);
+    assert.match(subtitle, /class="item-subtitle-part item-subtitle-ilvl"/);
+    assert.match(subtitle, /class="item-subtitle-part item-subtitle-socket"/);
+    assert.match(subtitle, /class="item-subtitle-part item-subtitle-quality"/);
   } finally {
     fs.rmSync(cacheDir, { recursive: true, force: true });
   }

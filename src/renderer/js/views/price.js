@@ -912,7 +912,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
         : `<span class="stat-range-fields ${filter.minOnly ? 'is-single' : ''}">
              <input class="stat-number ${outsideBand ? 'is-custom' : ''}" type="number" step="${filter.step || 1}" value="${value}"
                data-min="${esc(fid)}" placeholder="min" ${enabled ? '' : 'disabled'}
-               title="${levelDefault ? `Level default — starts at +${esc(String(value))}; edit it freely (lowering it widens the search)` : outsideBand ? (filter.corrupted ? 'Corrupted roll outside the normal range — the search still uses this value' : 'Outside this affix tier — the search still uses this value') : propertyRollText ? `Minimum accepted value — item value ${esc(propertyRollText)} (default is at most 5% below it)` : 'Minimum accepted value'}" />
+               title="${levelDefault ? `Level default — starts at +${esc(String(value))}; edit it freely (lowering it widens the search)` : filter.highRoll ? 'High roll — starts at the exact printed value; edit it freely (lowering it widens the search)' : outsideBand ? (filter.corrupted ? 'Corrupted roll outside the normal range — the search still uses this value' : 'Outside this affix tier — the search still uses this value') : propertyRollText ? `Minimum accepted value — item value ${esc(propertyRollText)} (default is at most 5% below it)` : 'Minimum accepted value'}" />
              ${
                filter.minOnly
                  ? ''
@@ -1010,17 +1010,25 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
     const isPseudo = Boolean(filter.pseudo);
     const filterKind = String(filter.label || filter.type || '').toLowerCase();
     const isRuneRow = /rune|bonded|soulcore|augment|perfect/.test(filterKind);
+    const tierNumber =
+      filter.tier === null || filter.tier === undefined || filter.tier === ''
+        ? null
+        : Number(filter.tier);
+    const highTier =
+      (Number.isFinite(tierNumber) && tierNumber <= 1) || uniqueRoll;
     const perfectRoll =
-      !isPseudo &&
-      !isRuneRow &&
-      !/\bstun\b/i.test(labelText) &&
-      (Number(filter.tier) === 1 || uniqueRoll) &&
-      b &&
-      Number.isFinite(b.roll) &&
-      Number.isFinite(b.min) &&
-      Number.isFinite(b.max) &&
-      b.max > b.min &&
-      b.roll >= b.max - Math.max(0.5, Math.abs(b.max) * 0.1);
+      filter.highRoll === true ||
+      (filter.highRoll === undefined &&
+        !isPseudo &&
+        !isRuneRow &&
+        !/\bstun\b/i.test(labelText) &&
+        highTier &&
+        b &&
+        Number.isFinite(b.roll) &&
+        Number.isFinite(b.min) &&
+        Number.isFinite(b.max) &&
+        b.max > b.min &&
+        b.roll >= b.max - Math.max(0.5, Math.abs(b.max) * 0.1));
     const rowLabel = isPseudo
       ? 'pseudo'
       : label ||
@@ -1031,12 +1039,16 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
             : !filter.property
               ? 'explicit'
               : '');
+    const highRollTitle =
+      filter.highRoll === true
+        ? 'High roll — starts at the exact printed value'
+        : 'High roll — within 10% of the maximum';
     const perfectMark = perfectRoll
-      ? `<span class="stat-perfect" style="color:${MOD_COLORS[rowLabel] || MOD_COLORS.explicit}" title="High roll — within 10% of the maximum">!</span>`
+      ? `<span class="stat-perfect" style="color:${MOD_COLORS[rowLabel] || MOD_COLORS.explicit}" title="${highRollTitle}">!</span>`
       : '';
     return `
       <div class="stat-row ${enabled ? '' : 'is-off'} ${filter.mercenary === 'support' ? 'stat-row-support' : ''} ${gameClass} ${rowLabel ? `stat-row-${esc(rowLabel)}` : ''}">
-        <button class="check ${perfectRoll ? 'is-perfect' : ''}" data-filter="${esc(fid)}" aria-pressed="${enabled}" aria-label="Toggle ${esc(labelText)}"${perfectRoll ? ' title="Perfect roll — within 10% of the maximum"' : ''}>
+        <button class="check ${perfectRoll ? 'is-perfect' : ''}" data-filter="${esc(fid)}" aria-pressed="${enabled}" aria-label="Toggle ${esc(labelText)}"${perfectRoll ? ` title="${highRollTitle}"` : ''}>
           <svg class="icon"><use href="#i-check" /></svg>
         </button>
         <div class="stat-body ${uniqueSlider ? 'is-multipart' : ''}">
@@ -1339,14 +1351,14 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
     { html: linksEditor, kind: 'links' },
     ...flags.map((flag) => ({ html: esc(flag), kind: 'flag' }))
   ].filter((part) => part.html);
-  const subtitle = subtitleParts.reduce((out, part, index) => {
-    if (!out) return part.html;
-    const previous = subtitleParts[index - 1];
-    // Keep the socket control tight against its ilvl neighbour; the dot was
-    // visual noise between two adjacent checkbox controls.
-    const separator = previous.kind === 'ilvl' && part.kind === 'socket' ? ' ' : ' · ';
-    return `${out}${separator}${part.html}`;
-  }, '');
+  // Render every control as its own flex slot. No dot separators: the slots line
+  // up with the fixed rarity/max-ilvl columns and the gaps do the spacing.
+  const subtitle = subtitleParts
+    .map(
+      (part) =>
+        `<span class="item-subtitle-part item-subtitle-${part.kind}">${part.html}</span>`
+    )
+    .join('');
   const grantedSkills = Array.isArray(item.grantedSkills) ? item.grantedSkills : [];
   const grantedLabel = grantedSkills
     .map((skill) => `${skill.level ? `Level ${skill.level} ` : ''}${skill.name}`)
