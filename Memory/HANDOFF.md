@@ -1,16 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-20 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.27** — published 2026-12-20 03:22 UTC (04:22 CET)
-**Working tree / main:** local **1.0.28 test candidate** committed on main but not pushed/published; public origin/main is `d4812918` and latest public tag is `v1.0.27`.
-**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.27`; local installed app is 1.0.28.0 test build
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.27
-**Installed app:** 1.0.28.0 local test build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-157; running for the user)
+**Current published release:** **Nyxih 1.0.28** — published 2026-12-20 12:55 UTC (13:55 CET)
+**Working tree / main:** clean main at the **1.0.28 release record commit**; release commit `e4612376` (tag `v1.0.28`) is published.
+**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.28`; installed app is 1.0.28.0 from the verified local build
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.28
+**Installed app:** 1.0.28.0 local build at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-157; running for the user; product files match the published source)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
 
-## 1.0.28 — local test candidate (not published yet)
+## 1.0.28 — released 2026-12-20
 
 - **Requested:** Saved Searches UI work (20% wider pane, icon-only category
   confirm/cancel for new and inline edits, a vertical-ellipsis menu with
@@ -63,14 +63,21 @@
   renderer errors, 84 shots, Price 246/74 ms, stderr 300 bytes (four harmless
   registry probes). Packaged changed files match source; Regex 2 files
   byte-identical to pre-smoke backup; user state restored; installed 1.0.28.0
-  running. The earlier candidate had source smoke `SMOKE_OK`; the latest
-  item-class delta was checked by regression tests, a direct GGG trade query and
-  installed smoke, not a fresh source smoke.
-- **Status:** **local test candidate only — not pushed or published.** Public
-  stable is 1.0.27. Do not push/tag 1.0.28 until the user tests it. If approved,
-  rerun a final source smoke and then push/tag/publish 1.0.28.
+  running. Final source smoke on the release tree: `SMOKE_OK`, 0 renderer errors,
+  84 shots, Price 261/62 ms. The user's saved settings have the lens off and a
+  custom matte role, which smoke does not accept; the pass used a temporary
+  lens-on, blue-theme, no-role, 420x780 baseline and then restored the user's
+  settings. Final tests: 604/604; audit 129; validate:data 2/31.
+- **Status:** **published 1.0.28** on 2026-12-20 12:55 UTC. Tag **`v1.0.28`**,
+  release commit **`e4612376`**, CI run **`50627413746`** succeeded. CI assets
+  verified (setup 145,566,709 bytes and SHA-512 matches `latest.yml`; portable
+  129,913,817 bytes MZ; blockmap 152,116; `latest.yml` 342); custom player notes
+  published; setup/portable/README URLs 200. The user confirmed the Filter by
+  Item Stats fix and asked to publish. No open 1.0.28 blockers.
 - **Backups:** `.smoke/backup-1.0.28-itemclass-20261220-054420` (pre-itemclass
   install; Cookies were missed by a hot copy and repaired from the final2 backup);
+  `.smoke/local-preview/backup-before-release-1.0.28-source-smoke-20261220-134649`
+  (pre-final source smoke, full state restored);
   `.smoke/backup-1.0.28-final2-20261220-052400` (pre-final2-smoke);
   `.smoke/backup-followup-1.0.28-20261220-052039` (pre-follow-up source runtime
   test); older `.smoke/backup-1.0.28-frozen-20261220-044958` and

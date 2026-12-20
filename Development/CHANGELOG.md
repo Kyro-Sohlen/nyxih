@@ -117,10 +117,18 @@
   confirm/cancel were icon-only, the saved menu had update/rename/note/delete,
   Update persisted the new filter count, and drag/drop moved a saved search.
 
-### Status
+### Release record — 2026-12-20
 
-- **Final 1.0.28.** The user confirmed the Filter by Item Stats fix and asked to
-  publish. Release record is added after publication.
+- Tag **`v1.0.28`**, release commit **`e4612376`**; GitHub release published
+  2026-12-20 12:55 UTC (13:55 CET):
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.28
+- CI run **`50627413746`** completed successfully.
+- CI assets verified: setup **145,566,709 bytes**, SHA-512
+  `9SOg9qTuZu8nTcrEc4HBZEVK+F/EUGgSvX/EIC3Z9+F/lZ0boNX2EQE1CJpQ4SuN+r6Qc6KSSC9m9q/1GZr+Fw==`
+  matching `latest.yml`; portable **129,913,817 bytes** (`MZ`); blockmap
+  **152,116 bytes**; `latest.yml` **342 bytes**.
+- Player-facing release notes published; setup, portable and README URLs
+  returned HTTP 200.
 
 ## 1.0.27 - 2026-12-20 — Title-bar dragging, Trap Rearm filter and runtime guards
 
