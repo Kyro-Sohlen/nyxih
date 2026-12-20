@@ -3499,7 +3499,7 @@ async function broadcastAuthStatus(game = 'poe2') {
   );
   const payload = { game: status.game || game, auth: status };
   // Send to all open windows.
-  for (const win of [companionWindow, searchWindow, servicesWindow]) {
+  for (const win of [companionWindow, searchWindow, servicesWindow, warAtlasWindow]) {
     if (win && !win.isDestroyed()) {
       try { win.webContents.send('nyxih:auth-changed', payload); } catch { /* closing */ }
     }
@@ -4734,8 +4734,8 @@ async function openWarAtlasWindow() {
     });
   }
   await showNativeGameWindow(warAtlasWindow);
-  // Opening is explicit user intent; the window fetches only now or on its
-  // Refresh button. It never polls.
+  // Opening is explicit user intent; the window fetches on open, manual
+  // Refresh, and its visible 5-minute live refresh. It has no background alerts.
   sendWhenReady(warAtlasWindow, 'nyxih:war-atlas:open');
   overlay.armActivationClick();
 }
@@ -9453,15 +9453,69 @@ let priceTrapOk = false;
         if (warAtlasNodes > 0) break;
         await wait(100);
       }
+      const accountStarted = Date.now();
+      while (Date.now() - accountStarted < 3000) {
+        const detected = await warAtlasWindow.webContents.executeJavaScript(
+          "document.getElementById('wa-account')?.value || ''"
+        );
+        if (detected) break;
+        await wait(100);
+      }
       const warAtlasInitial = await warAtlasWindow.webContents.executeJavaScript(`({
         nodes: document.querySelectorAll('#wa-map .wa-node').length,
         factions: document.querySelectorAll('[data-faction-card]').length,
         updated: document.getElementById('wa-updated')?.textContent || '',
         ranking: !!document.querySelector('[data-view-tab="ranking"]'),
         variantTag: document.getElementById('wa-variant-select')?.tagName || '',
-        variantOptions: document.querySelectorAll('#wa-variant-select option').length
+        variantOptions: document.querySelectorAll('#wa-variant-select option').length,
+        live: document.querySelector('#wa-live .wa-live-text')?.textContent || '',
+        autoChecked: Boolean(document.getElementById('wa-account-auto')?.checked),
+        account: document.getElementById('wa-account')?.value || '',
+        accountReadOnly: Boolean(document.getElementById('wa-account')?.readOnly),
+        timelineLabel: document.querySelector('#wa-timeline .wa-eyebrow')?.textContent || '',
+        timelineCount: document.getElementById('wa-timeline-count')?.textContent || '',
+        underAttackNodes: document.querySelectorAll('#wa-map .wa-node.is-attacked').length,
+        attackEdges: document.querySelectorAll('#wa-map .wa-edge.is-attack').length,
+        labelOverlap: (() => {
+          const labels = [...document.querySelectorAll('#wa-map .wa-node-label')].map((el) => el.getBoundingClientRect());
+          const dots = [...document.querySelectorAll('#wa-map .wa-node-dot')].map((el) => el.getBoundingClientRect());
+          return labels.reduce((count, label) => count + dots.filter((dot) =>
+            label.left < dot.right && label.right > dot.left && label.top < dot.bottom && label.bottom > dot.top
+          ).length, 0);
+        })(),
+        labelWidth: (() => {
+          const label = document.querySelector('#wa-map .wa-node-label');
+          return label ? label.getBoundingClientRect().width : 0;
+        })(),
+        dotWidth: (() => {
+          const dot = document.querySelector('#wa-map .wa-node-dot');
+          return dot ? dot.getBoundingClientRect().width : 0;
+        })()
       })`);
       await capture(warAtlasWindow, 'war-atlas-map');
+      await warAtlasWindow.webContents.executeJavaScript(
+        "(() => { for (let i = 0; i < 3; i += 1) document.getElementById('wa-zoom-in')?.click(); return true; })()"
+      );
+      await wait(250);
+      const warAtlasZoom = await warAtlasWindow.webContents.executeJavaScript(`({
+        labels: document.querySelectorAll('#wa-map .wa-node-label').length,
+        labelOverlap: (() => {
+          const labels = [...document.querySelectorAll('#wa-map .wa-node-label')].map((el) => el.getBoundingClientRect());
+          const dots = [...document.querySelectorAll('#wa-map .wa-node-dot')].map((el) => el.getBoundingClientRect());
+          return labels.reduce((count, label) => count + dots.filter((dot) =>
+            label.left < dot.right && label.right > dot.left && label.top < dot.bottom && label.bottom > dot.top
+          ).length, 0);
+        })(),
+        labelWidth: (() => {
+          const label = document.querySelector('#wa-map .wa-node-label');
+          return label ? label.getBoundingClientRect().width : 0;
+        })(),
+        dotWidth: (() => {
+          const dot = document.querySelector('#wa-map .wa-node-dot');
+          return dot ? dot.getBoundingClientRect().width : 0;
+        })()
+      })`);
+      await capture(warAtlasWindow, 'war-atlas-zoom');
       await warAtlasWindow.webContents.executeJavaScript(
         "document.querySelector('[data-view-tab=\"ranking\"]').click(); true"
       );
@@ -9479,9 +9533,23 @@ let priceTrapOk = false;
         warAtlasInitial.variantTag === 'SELECT' &&
         warAtlasInitial.variantOptions === 4 &&
         warAtlasInitial.updated.includes('Updated') &&
+        warAtlasInitial.live === 'Live' &&
+        warAtlasInitial.autoChecked &&
+        Boolean(warAtlasInitial.account) &&
+        warAtlasInitial.accountReadOnly &&
+        /7-day history/i.test(warAtlasInitial.timelineLabel) &&
+        /hourly/i.test(warAtlasInitial.timelineCount) &&
+        warAtlasInitial.underAttackNodes === 1 &&
+        warAtlasInitial.attackEdges === 2 &&
+        warAtlasInitial.labelOverlap === 0 &&
+        warAtlasInitial.labelWidth > 0 &&
+        warAtlasInitial.dotWidth > 0 &&
+        warAtlasZoom.labelOverlap === 0 &&
+        Math.abs(warAtlasZoom.labelWidth - warAtlasInitial.labelWidth) <= 2 &&
+        Math.abs(warAtlasZoom.dotWidth - warAtlasInitial.dotWidth) <= 2 &&
         warAtlasRanking.rows === 3 &&
         warAtlasRanking.tabs === 4;
-      console.log('SMOKE_WAR_ATLAS', { warAtlasInitial, warAtlasRanking, warAtlasOk });
+      console.log('SMOKE_WAR_ATLAS', { warAtlasInitial, warAtlasZoom, warAtlasRanking, warAtlasOk });
       closeWarAtlasWindow();
       await wait(300);
     }

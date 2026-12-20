@@ -1,5 +1,84 @@
 # Changelog
 
+## 1.0.31 - 2026-12-20 — War Atlas zoom, live history and account detection
+
+### Requested
+
+- The user said the War Atlas map felt static when zoomed and that castle
+  numbers overlapped other castle nodes. They asked whether the API offered more
+  than the current map showed.
+- They asked for a **1-week history in hourly steps**, a visibly **live**
+  window, and a five-minute refresh.
+- They shared a moving dashed-line link from the webpage and asked whether the
+  map could do the same.
+- They asked that players be able to type their account name, and that an
+  existing Trade/Services login be recognised automatically with a tickbox to
+  turn auto-detection off.
+- They asked why the app's numbers differed from a third-party page. The app
+  screenshot was **Hardcore** (96 castles, Ezomyte 40 / Maraketh 29 / Karui 27,
+  4 unclaimed); the page screenshot was **Softcore** (99 castles, 33 / 49 / 17).
+  The League dropdown was the difference, not a data bug.
+
+### Changed
+
+- Map zoom: nodes and labels keep a fixed screen size instead of scaling with
+  the group, labels use collision-aware placement around nodes and other
+  labels, and more labels appear as the map is zoomed (max zoom 6). The map
+  notes how many labels are hidden and to zoom in.
+- Links: rival links now flow with a slow dashed animation; links into an
+  under-attack castle use a faster attack animation and attacked nodes pulse.
+  The legend adds an Attack item. The page's moving lines are a display
+  animation, not an API motion field.
+- History: the client now pulls the latest week of raw five-minute readings in
+  one or two pages, groups them to the latest reading per clock hour, and shows
+  a 7-day hourly timeline. The latest hour follows the live view; "Load older"
+  is removed from the timeline while activity can still load older events.
+- Live: a Live/Stale pill, "every 5m" update text, and a five-minute refresh
+  timer while the window is visible. Hidden windows do not fetch; there are
+  still no background alerts or watchlists.
+- Account: the existing manual field is kept. A persistent checked tickbox asks
+  the existing Trade login / Services identity for `poeAccount` on open, and
+  listens for auth/Services changes. The field is read-only while auto-detected,
+  the manual name returns when unchecked, and a typed `Name` matches
+  `Name#discriminator`. A Mine filter appears when an account is set.
+- Summary: adds hourly timeline points, unclaimed castle count, average
+  strength and total commanders; faction cards add average strength. "Not
+  reported" is now "unclaimed" because the missing indices are unowned castles.
+- No Services backend changes: Worker 0.2.0 and migration `0002` stay as
+  deployed. The new behaviour is entirely in the client window.
+- Regenerated `src/renderer/js/overlay-bundles.js` for the War Atlas source
+  changes.
+
+### Verification
+
+- `node --test test/*.test.mjs`: **642/642**; overlay input audit **129**;
+  `npm run validate:data` **2 files valid / 31 warnings**.
+- Source smoke with a full profile copy and baseline lens-on: **`SMOKE_OK`**,
+  87 shots, 0 renderer errors, Price open 255/59 ms, lens checks true. The War
+  Atlas fixture checks passed: Live pill, auto-detected account read-only,
+  `7-day history · hourly`, 7 hourly readings, 1 under-attack node, 2 attack
+  edges, 0 label/node overlaps at fit and after zoom, and constant label/node
+  sizes across zoom.
+- Live production source run against `services.nyxih.com`: Softcore 99 nodes /
+  198 links, 89 labels visible at fit (10 hidden) and all 99 after zooming, 0
+  label/node overlaps at both zooms, 72 animated rival edges (2.8s; dashoffset
+  changing), Live pill, 2 hourly readings, 1 unclaimed, 84% average strength,
+  23,791 commanders. Manual account entry highlighted 2 castles and showed the
+  Mine filter. No renderer errors.
+- Local installer `dist/Nyxih-1.0.31-setup.exe` **145,621,071 bytes** (blockmap
+  **152,316**); installed **1.0.31.0**. Packaged War Atlas files, main, preload
+  and overlay bundle match source by SHA-256. Installed smoke **`SMOKE_OK`**,
+  87 shots, Price open 258/58 ms, 0 renderer errors, lens checks true; stderr
+  **300 bytes** (four benign registry probes).
+- All smoke/live tests used isolated `--user-data-dir` copies. The real profile
+  settings, linked-account state and Documents/Regex files were not changed.
+
+### Status
+
+- **Installed local 1.0.31 candidate; not published.** Public stable remains
+  1.0.30. The installed 1.0.31.0 build has the map polish, 7-day hourly history,
+  live refresh and account detection.
+
 ## 1.0.30 - 2026-12-20 — Price Check header, rarity/max-ilvl follow-up and War Atlas
 
 ### Requested

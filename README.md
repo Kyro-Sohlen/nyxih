@@ -36,7 +36,7 @@ Download the latest `Nyxih-x.y.z-setup.exe` from
 | **Nyxih Helper** | while the current area has guide information | fits content | Compact per-area checklist pinned over the game. Move it from its header/grip. It appears only when the area has guide information (campaign zones, hideouts, towns) and stays hidden in maps or areas with no info. Click-through is controlled from Nyxih Helper. |
 | **Price check** | on `Alt+Q` | 520 wide, fits content | First open is centered on the active display’s work area; once you move it, the remembered position wins. Shows filters and listings. Closes when you click away or press `Esc`. |
 | **Services** | from the Companion rail or tray | 1180×820 | Live online listing board for in-game services (boss/trial/map/leveling carries, crafting services, bulk exchange): browse without linking, then link a lightweight identity to post listings, set presence, send requests and receive the standalone New request popup. Character and level are auto-read from Client.txt (required); display name is optional and defaults to the character. The hosted backend is at `https://services.nyxih.com` (source/ops private in `Kyro-Sohlen/nyxih-services`); AFK/return and accepted-buyer area join/leave are read passively from your Client.txt and update presence/open spots. No payments, escrow, chat or account access; one user click = at most one game action. |
-| **War Atlas** | from the Companion rail between Market and Services (folded-map icon) | 1280×860 (min 980×700) | Path of Exile 2 **Conquerors of Wraeclast** map. Choose Softcore, Hardcore, SSF or HC SSF from the League dropdown, then use the clean node-link castle map, layer/filter/search controls, a five-minute reading timeline and Owners/Factions/Castles/Activity rankings. A five-minute Worker feed stores history; the window fetches only on open or manual actions and has no background alerts. Details: [docs/WAR-ATLAS.md](docs/WAR-ATLAS.md). |
+| **War Atlas** | from the Companion rail between Market and Services (folded-map icon) | 1280×860 (min 980×700) | Path of Exile 2 **Conquerors of Wraeclast** map. Choose Softcore, Hardcore, SSF or HC SSF from the League dropdown, then use the clean node-link castle map, zoom-revealed collision-free labels, moving rival/attack links, layer/filter/search controls, a **7-day hourly** reading timeline and Owners/Factions/Castles/Activity rankings. The window refreshes live every five minutes while open and has no background alerts. Your account can be typed or auto-detected from Trade/Services, with a toggle. Details: [docs/WAR-ATLAS.md](docs/WAR-ATLAS.md). |
   | **Trade Search** | from the tray or **Open in Trade** on a price check | 1400×900 default, resizable | Full Path of Exile 1 & 2 market search with GGG-style listing cards (item art left, tooltip middle, trade panel right; hover tiers/ranges/names; rarity tinting; airier price/seller panel; quiet granted-skill rows), saved searches **with folders** (create folders and categories inside or outside them, move categories between folders, and browse a folder with a Back button), Instant Buyout, travel/whisper and server sorting. A single **Layout** button switches Stat Filters between the right side and below the side filters; suggestions open upward when the stat block is at the bottom. **Stat groups** support AND / NOT / IF / COUNT / WEIGHTED SUM (plus PoE1 Crucible and Mercenary domains), and added stat rows can be clicked and replaced inline. A Price Check **Open in Trade** imports its filters, selected stats, groups and weights into the visible editor. All windows follow the selected theme. The maximize button toggles between the last windowed size and a large view, and remembers the windowed size. |
 | **Screen check** | on `Alt+S` | same popup | Opens the Windows snipping overlay; drag a box around a tooltip the game will not copy (glass cases, previews) and only that image is OCR'd. |
 | **Regex palette** | on `Alt+G` | 440×440 default (min 140×220) | Two-pane palette: category rail on the left (All, your categories, Uncategorized) and saved regex names on the right; both scroll independently, the selected category is remembered, and both refresh when regexes/categories change. At 280px or narrower the category rail stacks above the regex list so it stays usable when narrow. Click a name to copy it and paste it into the game's focused search field. |
@@ -73,6 +73,27 @@ Updates** also lets you check and install manually at any time.
   corruption implicits resolve as implicits, PoE2 corruption enhancements as enchants.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
+
+## Status: 1.0.31
+
+- **War Atlas map polish:** labels stay a readable fixed size, avoid overlapping
+  castle nodes and one another, and reveal more as you zoom. Nodes and labels no
+  longer just scale up with the map; the map note tells you how many labels are
+  hidden until you zoom in.
+- **Moving links:** rival links flow, links into an under-attack castle get a
+  faster attack animation, and attacked castles pulse.
+- **7-day hourly history:** War Atlas builds a one-week hourly timeline from the
+  stored five-minute readings. The latest hour updates with the live feed.
+- **Live:** a Live/Stale indicator plus a five-minute auto-refresh while the
+  window is open and visible.
+- **Your account:** type `Name#1234` (or just the name) or let War Atlas pick up
+  the account from your Trade/Services login. The tickbox turns auto-detection
+  off; your manual name is kept. Your castles get the gold ring and a **Mine**
+  filter appears.
+- **More API-derived stats:** the summary now shows unclaimed castles, average
+  strength and total commanders; faction cards show their average strength.
+- **“Not reported” is now “unclaimed”**, matching the missing castle indices.
+- Everything in 1.0.30 remains.
 
 ## Status: 1.0.30
 

@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.30",
+  "latestAppVersion": "1.0.31",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-20",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.30 — War Atlas opens a live Conquerors of Wraeclast map for Softcore, Hardcore, SSF and HC SSF from the Companion rail, with a league dropdown, rankings, filters and five-minute history. Price Check adds the item name in the window header, aligned rarity and max-ilvl controls, and exact minimums on T1-or-better high rolls (uniques count as T1). Everything in 1.0.29 remains.",
+  "notes": "Nyxih 1.0.31 — War Atlas maps are readable at every zoom: labels stay crisp, avoid overlapping castles and reveal more as you zoom. Rival and under-attack links move, attacked castles pulse, and history is a 7-day hourly timeline while the live indicator refreshes every 5 minutes. Type your account or let War Atlas pick it up from Trade/Services (toggle it off anytime); the summary adds unclaimed castles, average strength and commanders. Everything in 1.0.30 remains.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.30-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.30-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.31-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.31-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

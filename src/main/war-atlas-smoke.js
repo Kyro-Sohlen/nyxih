@@ -94,23 +94,34 @@ function buildFixture() {
     }
   ];
   const snapshot = {
-    id: 3,
+    id: 10,
     fetchedAt: now,
     sourceUpdatedAt: isoAt(now - 60),
     lastUpdate: isoAt(now - 60),
     castles,
     meta: { last_update: isoAt(now - 60) }
   };
+  const historyReadings = [];
+  for (let hour = 6; hour >= 1; hour -= 1) {
+    historyReadings.push({
+      id: 10 - hour,
+      fetchedAt: now - hour * 3600,
+      sourceUpdatedAt: isoAt(now - hour * 3600 - 60),
+      castleCount: castles.length
+    });
+  }
+  historyReadings.push({
+    id: 10,
+    fetchedAt: now,
+    sourceUpdatedAt: isoAt(now - 60),
+    castleCount: castles.length
+  });
   return {
     now,
     snapshot,
     history: {
-      total: 3,
-      readings: [
-        { id: 1, fetchedAt: now - 600, sourceUpdatedAt: isoAt(now - 620), castleCount: 6 },
-        { id: 2, fetchedAt: now - 300, sourceUpdatedAt: isoAt(now - 320), castleCount: 6 },
-        { id: 3, fetchedAt: now, sourceUpdatedAt: isoAt(now - 60), castleCount: 6 }
-      ]
+      total: historyReadings.length,
+      readings: historyReadings
     },
     events: [
       {
@@ -159,7 +170,7 @@ function createWarAtlasSmokeApi() {
       ok: true,
       variant: { ...info, game: 'poe2' },
       snapshot: fixture.snapshot,
-      previous: fixture.history.readings[1],
+      previous: fixture.history.readings[fixture.history.readings.length - 2] || null,
       history: fixture.history,
       events: { total: fixture.events.length, items: fixture.events },
       ownerCaptures: {

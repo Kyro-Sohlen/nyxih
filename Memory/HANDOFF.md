@@ -2,13 +2,52 @@
 
 **Last updated:** 2026-12-20 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.30** — published 2026-12-20 21:01 UTC (22:01 CET)
-**Working tree / main:** released from commit `d0358ee5`; origin/main is pushed and tag `v1.0.30` exists. War Atlas, the League dropdown, the fixed Price Check header and T1/unique high-roll minimums are in the release.
-**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.30`; installed app is 1.0.30.0
+**Working tree / main:** local **1.0.31 candidate** (unpushed) on top of origin/main `59f86078` (the 1.0.30 release record). War Atlas map/history/live/account polish is in the candidate.
+**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.30`; installed app is the local **1.0.31.0** candidate
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.30
-**Installed app:** 1.0.30.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (the final 21:52 local build, 145,612,720 bytes; running for the user with the original settings restored). War Atlas, the League dropdown, the rail icon, the fixed dot-free price header and the T1/unique high-roll rule are included; the live Worker backend is deployed.
+**Installed app:** 1.0.31.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (the 23:10 local installer, 145,621,071 bytes). The 1.0.31 local candidate adds zoom/collision-free labels, moving rival/attack links, 7-day hourly history, a 5-minute live refresh, and automatic Trade/Services account detection. The live Worker 0.2.0 backend remains deployed.
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## 1.0.31 — local candidate installed 2026-12-20 (not published)
+
+- **Requested:** the user found War Atlas labels overlapping nodes and zoom
+  looking static, asked whether the API had more, asked for 1-week history in
+  hourly steps, a live 5-minute refresh, and the moving dashed links from the
+  reference webpage. They also asked for manual account entry and automatic
+  recognition from Trade/Services with a tickbox.
+- **Changed:** labels and nodes keep a fixed screen size, collisions hide
+  labels progressively, and zooming reveals more (89 → 99 labels on live
+  Softcore). Rival links animate; under-attack links animate faster and attacked
+  nodes pulse. History is 7 days at hourly steps, built client-side from the
+  stored five-minute readings. The header has Live/Stale and a 5-minute
+  auto-refresh while visible. Account entry keeps the manual name and can
+  auto-fill from Services `poeAccount` or the Trade login with a persistent
+  tickbox; `Name` also matches `Name#discriminator`; Mine filter added. Summary
+  adds hourly readings, unclaimed, average strength and commanders.
+- **API / data answer:** the app screenshot was Hardcore (96 castles, 40/29/27,
+  4 unclaimed) while the third-party page was Softcore (99, 33/49/17). The raw
+  public castle feed only has index, x/y, captured, faction, account, strength,
+  commanders, neighbours and flags; hourly history and the extra stats are
+  derived by Nyxih. The moving links are an animation, not an API motion field.
+- **Verified:** public suite **642/642**; overlay audit **129**; data validation
+  **2 files valid / 31 warnings**. Source smoke (isolated full profile copy,
+  87 shots, 0 renderer errors, Price 255/59 ms) **`SMOKE_OK`**; fixture checks
+  pass for Live, auto account, 7 hourly readings, 1 under-attack node, 2 attack
+  edges and 0 label overlaps. Installed **1.0.31.0** smoke (87 shots, Price
+  258/58 ms, 0 renderer errors) **`SMOKE_OK`**; packaged War Atlas files, main,
+  preload and overlay bundle match source by SHA-256. Live Softcore production run: 99 nodes /
+  198 links, 89 labels at fit (10 hidden) → all 99 at zoom with 0 overlaps,
+  animated rival links, 2 hourly readings, 1 unclaimed, 84% average strength,
+  23,791 commanders; manual account highlighted 2 castles. Real profile and
+  Documents/Regex were left untouched.
+- **Installer:** `dist/Nyxih-1.0.31-setup.exe` **145,621,071 bytes** (blockmap
+  **152,316**). The 1.0.31 candidate is installed locally but **not pushed or
+  published**; public stable remains 1.0.30.
+- **Open / next:** user review of the 1.0.31 candidate. History is 7 days only
+  as readings accumulate; the league-end archive/purge policy is still open.
+  Ask before publishing 1.0.31.
 
 ## 1.0.30 — released 2026-12-20
 

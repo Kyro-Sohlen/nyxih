@@ -1,12 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  accountNameMatches,
   analyzeCastleGraph,
   castleRows,
   deriveWarAtlas,
   flagLabel,
   formatAgo,
+  formatDateTime,
+  formatHistoryHour,
+  hourlyReadings,
   mapPoint,
+  mergeHourlyReadings,
   ownerRanking,
   searchMatchesCastle
 } from '../src/renderer/js/war-atlas-core.js';
@@ -183,4 +188,28 @@ test('War Atlas labels, search, map points and relative times are deterministic'
   assert.equal(formatAgo(1_799_999_700, nowMs), '5m ago');
   assert.equal(formatAgo(1_799_999_999, nowMs), 'just now');
   assert.equal(formatAgo(null, nowMs), '—');
+});
+
+test('War Atlas hourly history keeps the freshest reading in each hour and merges without duplicates', () => {
+  const base = 1_800_000_000;
+  const first = { id: 1, fetchedAt: base + 60, castleCount: 6 };
+  const second = { id: 2, fetchedAt: base + 3600 + 120, castleCount: 6 };
+  const third = { id: 3, fetchedAt: base + 3600 + 600, castleCount: 6 };
+  const fourth = { id: 4, fetchedAt: base + 7200 + 30, castleCount: 6 };
+  assert.deepEqual(
+    hourlyReadings([first, second, third, fourth]).map((reading) => reading.id),
+    [1, 3, 4]
+  );
+  assert.deepEqual(
+    mergeHourlyReadings([first, fourth], [second, third]).map((reading) => reading.id),
+    [1, 3, 4]
+  );
+  assert.equal(formatHistoryHour(base + 3660), formatDateTime(base + 3600));
+});
+
+test('War Atlas account matching accepts a name without the discriminator', () => {
+  assert.equal(accountNameMatches('OwnerA', 'OwnerA#1001'), true);
+  assert.equal(accountNameMatches('ownera#1001', 'OwnerA#1001'), true);
+  assert.equal(accountNameMatches('OwnerA#9999', 'OwnerA#1001'), false);
+  assert.equal(accountNameMatches('', 'OwnerA#1001'), false);
 });

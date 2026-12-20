@@ -4,6 +4,7 @@ import {
   MAP_VIEWBOX,
   WAR_FACTIONS,
   WAR_VARIANTS,
+  accountNameMatches,
   captureAgeColor,
   castleRows,
   contestedColor,
@@ -15,9 +16,12 @@ import {
   formatChange,
   formatCount,
   formatDateTime,
+  formatHistoryHour,
   formatStrength,
   formatStrengthWhole,
+  hourlyReadings,
   mapPoint,
+  mergeHourlyReadings,
   ownerRanking,
   parseTimeSeconds,
   searchMatchesCastle,
@@ -28,6 +32,7 @@ import {
 const STORAGE = {
   variant: 'nyxih.warAtlas.variant',
   account: 'nyxih.warAtlas.account',
+  accountAuto: 'nyxih.warAtlas.accountAuto',
   faction: 'nyxih.warAtlas.faction',
   layer: 'nyxih.warAtlas.layer',
   labels: 'nyxih.warAtlas.labels'
@@ -42,12 +47,23 @@ const RANKING_LABELS = {
   activity: 'Activity'
 };
 
+const LIVE_REFRESH_MS = 5 * 60 * 1000;
+const LIVE_FRESH_SECONDS = 10 * 60;
+const HISTORY_WINDOW_SECONDS = 7 * 24 * 60 * 60;
+const HISTORY_RAW_LIMIT = 2000;
+const MAP_ZOOM_MIN = 0.65;
+const MAP_ZOOM_MAX = 6;
+
 const state = {
   initialized: false,
   viewTab: 'map',
   rankingTab: 'owners',
   variant: 'sc',
   account: '',
+  manualAccount: '',
+  accountAuto: true,
+  accountSource: '',
+  accountDetectGen: 0,
   myFaction: '',
   layer: 'control',
   labels: true,
@@ -70,6 +86,9 @@ const state = {
   mapPan: { x: 0, y: 0 },
   mapDrag: null,
   suppressMapClick: false,
+  labelStats: { visible: 0, hidden: 0 },
+  liveTimer: null,
+  lastViewAt: 0,
   viewGen: 0,
   snapshotGen: 0,
   historyLoading: false,
@@ -112,7 +131,9 @@ function writeStored(key, value) {
 function loadStateFromStorage() {
   const variant = readStored(STORAGE.variant, 'sc');
   state.variant = WAR_VARIANTS.some((entry) => entry.id === variant) ? variant : 'sc';
-  state.account = readStored(STORAGE.account, '');
+  state.manualAccount = readStored(STORAGE.account, '');
+  state.account = state.manualAccount;
+  state.accountAuto = readStored(STORAGE.accountAuto, '1') !== '0';
   const faction = readStored(STORAGE.faction, '');
   state.myFaction = WAR_FACTIONS.some((entry) => entry.id === faction) ? faction : '';
   const layer = readStored(STORAGE.layer, 'control');
@@ -149,13 +170,13 @@ function getDerived(snapshot) {
 }
 
 function accountMatches(castle) {
-  const account = state.account.trim().toLowerCase();
-  return Boolean(account && String(castle?.account || '').trim().toLowerCase() === account);
+  return accountNameMatches(state.account, castle?.account);
 }
 
 function situationMatches(castle, derived) {
   const situation = state.situation;
   if (!situation || situation === 'all') return true;
+  if (situation === 'mine') return accountMatches(castle);
   if (situation === 'frontline') return Boolean(castle.isFrontline);
   if (situation === 'weak') return Number(castle.relative_strength) < 0.3;
   if (situation === 'key') return derived.graph.keyNodes.has(castle.index);
@@ -221,11 +242,106 @@ function hideBanner() {
 
 function accountNoteText(derived) {
   const account = state.account.trim();
-  if (!account) return 'Saved locally. Your castles get a gold ring.';
-  if (!derived) return 'Saved locally. Open a reading to see the highlighted castles.';
+  if (!account) {
+    return state.accountAuto
+      ? 'Auto-detect is on. Sign in to Trade or Services, or type an account.'
+      : 'Saved locally. Your castles get a gold ring.';
+  }
+  if (!derived) {
+    return state.accountAuto && state.accountSource
+      ? `Using ${state.accountSource}. Open a reading to see the highlighted castles.`
+      : 'Saved locally. Open a reading to see the highlighted castles.';
+  }
   const count = derived.castles.filter(accountMatches).length;
-  if (!count) return `No castles match ${account} on this reading.`;
-  return `${count} castle${count === 1 ? '' : 's'} highlighted for ${account} on this reading.`;
+  const source = state.accountSource
+    ? ` via ${state.accountSource}`
+    : state.accountAuto
+      ? ' (manual)'
+      : '';
+  if (!count) return `No castles match ${account}${source} on this reading.`;
+  return `${count} castle${count === 1 ? '' : 's'} highlighted for ${account}${source} on this reading.`;
+}
+
+function renderAccountControl() {
+  const checkbox = byId('wa-account-auto');
+  const input = byId('wa-account');
+  if (checkbox) checkbox.checked = state.accountAuto;
+  if (input) {
+    input.value = state.account;
+    input.readOnly = state.accountAuto && Boolean(state.accountSource);
+    input.classList.toggle('is-auto', input.readOnly);
+    input.title = input.readOnly ? `Detected from ${state.accountSource}` : '';
+  }
+  updateAccountNote(state.displayDerived || null);
+}
+
+function setAccountSource(source, account) {
+  const value = String(account || '').trim();
+  if (!value) return false;
+  if (state.account === value && state.accountSource === source) return false;
+  state.account = value;
+  state.accountSource = source;
+  renderAccountControl();
+  renderFilters();
+  renderMap();
+  renderSide();
+  if (state.viewTab === 'ranking') renderRanking();
+  return true;
+}
+
+function clearAccountSource(source = '') {
+  if (source && state.accountSource !== source) return;
+  state.accountSource = '';
+  state.account = state.manualAccount;
+  if (state.situation === 'mine' && !state.account.trim()) state.situation = 'all';
+  renderAccountControl();
+  renderFilters();
+  renderMap();
+  renderSide();
+  if (state.viewTab === 'ranking') renderRanking();
+}
+
+async function detectLinkedAccount() {
+  const api = window.nyxih;
+  if (!api || !state.accountAuto) return;
+  const generation = ++state.accountDetectGen;
+  let found = { account: '', source: '' };
+  try {
+    if (typeof api.servicesStatus === 'function') {
+      const status = await api.servicesStatus();
+      if (generation !== state.accountDetectGen || !state.accountAuto) return;
+      const account = String(status?.user?.poeAccount || '').trim();
+      if (account) found = { account, source: 'Services' };
+    }
+  } catch {
+    /* Services is optional; fall through to Trade. */
+  }
+  if (!found.account) {
+    try {
+      if (typeof api.tradeSearchLoginStatus === 'function') {
+        const status = await api.tradeSearchLoginStatus();
+        if (generation !== state.accountDetectGen || !state.accountAuto) return;
+        const account = String(status?.account || '').trim();
+        if (status?.loggedIn && account) found = { account, source: 'Trade' };
+      }
+    } catch {
+      /* Trade login status is optional too. */
+    }
+  }
+  if (!found.account) {
+    clearAccountSource();
+    return;
+  }
+  setAccountSource(found.source, found.account);
+}
+
+function startLiveRefresh() {
+  if (state.liveTimer) clearInterval(state.liveTimer);
+  state.liveTimer = setInterval(() => {
+    if (document.visibilityState !== 'visible') return;
+    if (state.loading || state.historyLoading || state.eventsLoading) return;
+    void loadView({ auto: true, fullHistory: false });
+  }, LIVE_REFRESH_MS);
 }
 
 function eventTitle(event) {
@@ -260,7 +376,64 @@ function eventDetail(event) {
 
 /* ---------------- data loading ---------------- */
 
-async function loadView({ resetMap = false } = {}) {
+function historyWindowStart() {
+  return Math.floor(Date.now() / 1000) - HISTORY_WINDOW_SECONDS;
+}
+
+function pruneHistory(readings) {
+  const since = historyWindowStart();
+  return (Array.isArray(readings) ? readings : []).filter(
+    (reading) => Number(reading?.fetchedAt) >= since
+  );
+}
+
+/**
+ * Pull the raw five-minute readings for the last week. The public history
+ * route caps one response at 2000 rows, which is slightly under 7 days at a
+ * five-minute cadence, so a short second page fills the remainder. The caller
+ * collapses the rows to one point per hour before showing the timeline.
+ */
+async function fetchWeeklyHistory(variant, generation) {
+  const api = window.nyxih;
+  if (!api || typeof api.warAtlasHistory !== 'function') return null;
+  const since = historyWindowStart();
+  const rows = [];
+  let before = null;
+  let limit = HISTORY_RAW_LIMIT;
+  for (let page = 0; page < 4; page += 1) {
+    let response;
+    try {
+      response = await api.warAtlasHistory({
+        variant,
+        limit,
+        ...(before === null ? {} : { before })
+      });
+    } catch {
+      return null;
+    }
+    if (generation !== state.viewGen) return null;
+    if (!response || response.ok === false) return null;
+    const incoming = Array.isArray(response.readings) ? response.readings : [];
+    if (!incoming.length) break;
+    rows.unshift(...incoming);
+    const oldest = Number(incoming[0]?.fetchedAt);
+    if (!Number.isFinite(oldest) || oldest <= since) break;
+    if (incoming.length < limit) break;
+    before = incoming[0].fetchedAt;
+    const gap = oldest - since;
+    limit = Math.min(HISTORY_RAW_LIMIT, Math.max(32, Math.ceil(gap / 300) + 20));
+  }
+  const seen = new Set();
+  return rows.filter((reading) => {
+    if (!reading || Number(reading.fetchedAt) < since) return false;
+    const key = reading.id ?? `${reading.fetchedAt}:${reading.castleCount}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+async function loadView({ resetMap = false, auto = false, fullHistory = true } = {}) {
   const api = window.nyxih;
   if (!api || typeof api.warAtlasView !== 'function') {
     setBanner('War Atlas is unavailable in this build.', { tone: 'error', action: 'retry' });
@@ -272,6 +445,13 @@ async function loadView({ resetMap = false } = {}) {
   state.eventsLoading = false;
   state.loading = true;
   renderChrome();
+
+  const previousLatestId = state.data?.snapshot?.id ?? null;
+  const wasViewingLatest =
+    !auto || !state.displaySnapshot || !previousLatestId || state.displaySnapshot.id === previousLatestId;
+  const previousSelected = state.selectedIndex;
+  const weeklyPromise = fullHistory && !auto ? fetchWeeklyHistory(state.variant, generation) : null;
+
   let response;
   try {
     response = await api.warAtlasView({
@@ -283,6 +463,8 @@ async function loadView({ resetMap = false } = {}) {
     response = { ok: false, error: { message: error?.message || 'Request failed.' } };
   }
   if (generation !== state.viewGen) return;
+  const weeklyRaw = weeklyPromise ? await weeklyPromise : null;
+  if (generation !== state.viewGen) return;
   state.loading = false;
   if (!response || response.ok === false) {
     const message =
@@ -292,25 +474,41 @@ async function loadView({ resetMap = false } = {}) {
     return;
   }
 
+  const latestRaw = Array.isArray(response.history?.readings) ? response.history.readings : [];
+  const historySource = [...(Array.isArray(weeklyRaw) ? weeklyRaw : []), ...latestRaw];
   state.data = response;
-  state.displaySnapshot = response.snapshot || null;
-  state.readingId = response.snapshot?.id ?? null;
-  state.history = Array.isArray(response.history?.readings)
-    ? response.history.readings.slice()
-    : [];
-  state.historyTotal = Number(response.history?.total) || state.history.length;
+  state.lastViewAt = Date.now();
+  if (auto) {
+    // A live refresh must not yank the user off a historical reading or reset
+    // their pan/zoom. It only advances the map when they were already on the
+    // newest reading.
+    state.history = pruneHistory(mergeHourlyReadings(state.history, latestRaw));
+    state.historyTotal = state.history.length;
+    if (!state.displaySnapshot || wasViewingLatest) {
+      state.displaySnapshot = response.snapshot || null;
+      state.readingId = response.snapshot?.id ?? null;
+    }
+    state.selectedIndex = previousSelected;
+    state.historyLoading = false;
+    state.eventsLoading = false;
+  } else {
+    state.displaySnapshot = response.snapshot || null;
+    state.readingId = response.snapshot?.id ?? null;
+    state.history = pruneHistory(hourlyReadings(historySource));
+    state.historyTotal = state.history.length;
+    state.derivedCache.clear();
+    state.selectedIndex = null;
+    state.hoveredIndex = null;
+    state.historyLoading = false;
+    state.eventsLoading = false;
+    if (resetMap) {
+      state.mapZoom = 1;
+      state.mapPan = { x: 0, y: 0 };
+    }
+  }
   state.events = Array.isArray(response.events?.items) ? response.events.items.slice() : [];
   state.eventsTotal = Number(response.events?.total) || state.events.length;
-  state.derivedCache.clear();
-  state.selectedIndex = null;
-  state.hoveredIndex = null;
   state.snapshotGen += 1;
-  state.historyLoading = false;
-  state.eventsLoading = false;
-  if (resetMap) {
-    state.mapZoom = 1;
-    state.mapPan = { x: 0, y: 0 };
-  }
   if (!response.snapshot) {
     setBanner('No War Atlas readings yet. The Worker collects all four Conquerors variants every 5 minutes.', {
       tone: 'info',
@@ -368,44 +566,6 @@ function selectReadingByIndex(index) {
     return;
   }
   void loadHistoricalSnapshot(reading.id);
-}
-
-async function loadOlderHistory() {
-  if (!state.history.length || state.historyLoading) return;
-  const api = window.nyxih;
-  if (!api || typeof api.warAtlasHistory !== 'function') return;
-  const oldest = state.history[0];
-  const viewGeneration = state.viewGen;
-  state.historyLoading = true;
-  renderTimeline();
-  let response;
-  try {
-    response = await api.warAtlasHistory({
-      variant: state.variant,
-      limit: 288,
-      before: oldest.fetchedAt
-    });
-  } catch (error) {
-    response = { ok: false, error: { message: error?.message || 'Request failed.' } };
-  }
-  if (viewGeneration !== state.viewGen) return;
-  state.historyLoading = false;
-  if (!response || response.ok === false) {
-    setBanner(
-      `War Atlas could not load older readings: ${
-        response?.error?.message || response?.message || 'Request failed.'
-      }`,
-      { tone: 'error', action: 'retry' }
-    );
-    renderTimeline();
-    return;
-  }
-  const incoming = Array.isArray(response.readings) ? response.readings : [];
-  const seen = new Set(state.history.map((reading) => reading.id));
-  const older = incoming.filter((reading) => !seen.has(reading.id));
-  state.history = [...older, ...state.history];
-  state.historyTotal = Number(response.total) || state.historyTotal;
-  renderTimeline();
 }
 
 async function loadMoreEvents() {
@@ -513,8 +673,10 @@ function renderChrome() {
       updated.removeAttribute('title');
     } else if (state.data?.snapshot) {
       const snapshot = state.data.snapshot;
-      updated.textContent = `Updated ${formatAgo(snapshot.fetchedAt)} · 5-min feed`;
-      updated.title = `GGG last update: ${formatDateTime(parseTimeSeconds(snapshot.sourceUpdatedAt))}`;
+      updated.textContent = `Updated ${formatAgo(snapshot.fetchedAt)} · every 5m`;
+      updated.title = `GGG last update: ${formatDateTime(
+        parseTimeSeconds(snapshot.sourceUpdatedAt)
+      )}. Auto-refreshes every 5 minutes while this window is open.`;
     } else if (state.data) {
       updated.textContent = 'No readings yet';
       updated.removeAttribute('title');
@@ -522,6 +684,22 @@ function renderChrome() {
       updated.textContent = '—';
       updated.removeAttribute('title');
     }
+  }
+  const live = byId('wa-live');
+  if (live) {
+    const snapshot = state.data?.snapshot;
+    const ageSeconds = snapshot ? Date.now() / 1000 - Number(snapshot.fetchedAt) : null;
+    const fresh = Boolean(snapshot) && Number.isFinite(ageSeconds) && ageSeconds <= LIVE_FRESH_SECONDS;
+    live.classList.toggle('is-live', fresh);
+    live.classList.toggle('is-stale', Boolean(snapshot) && !fresh);
+    live.classList.toggle('is-idle', !snapshot);
+    const label = live.querySelector('.wa-live-text');
+    if (label) label.textContent = fresh ? 'Live' : snapshot ? 'Stale' : 'Offline';
+    live.title = snapshot
+      ? `Auto-refreshes every 5 minutes while this window is open. Last reading ${formatAgo(
+          snapshot.fetchedAt
+        )}.`
+      : 'Auto-refreshes every 5 minutes while this window is open.';
   }
 }
 
@@ -558,7 +736,9 @@ function renderFactions() {
         <span class="wa-faction-meta">${formatCount(faction.players)} players · ${formatCount(
           faction.frontline
         )} on the front</span>
-        <span class="wa-faction-meta">${formatCount(faction.commanders)} commanders</span>
+        <span class="wa-faction-meta">Avg ${formatStrengthWhole(
+          faction.averageStrength
+        )} · ${formatCount(faction.commanders)} commanders</span>
       </button>`;
     })
     .join('');
@@ -573,14 +753,18 @@ function renderSummary() {
     return;
   }
   const parts = [`${formatCount(derived.counts.castles)} castles`, `${formatCount(derived.counts.links)} links`];
-  if (state.historyTotal) parts.push(`${formatCount(state.historyTotal)} readings`);
+  if (state.historyTotal) parts.push(`${formatCount(state.historyTotal)} hourly readings`);
   if (derived.counts.missing) {
     parts.push(
-      `<span title="Missing indices: ${esc(derived.counts.missingIndices.join(', '))}">${formatCount(
+      `<span title="Unclaimed indices: ${esc(derived.counts.missingIndices.join(', '))}">${formatCount(
         derived.counts.missing
-      )} not reported</span>`
+      )} unclaimed</span>`
     );
   }
+  if (derived.counts.averageStrength !== null && derived.counts.averageStrength !== undefined) {
+    parts.push(`Avg strength ${formatStrengthWhole(derived.counts.averageStrength)}`);
+  }
+  if (derived.counts.commanders) parts.push(`${formatCount(derived.counts.commanders)} commanders`);
   if (derived.flagCounts.bloodMoon) parts.push(`${formatCount(derived.flagCounts.bloodMoon)} Blood Moon`);
   if (derived.flagCounts.underAttack) parts.push(`${formatCount(derived.flagCounts.underAttack)} Under attack`);
   const historical =
@@ -588,7 +772,9 @@ function renderSummary() {
     state.displaySnapshot &&
     state.displaySnapshot.id !== state.data.snapshot.id;
   const historyNote = historical
-    ? `<span class="wa-history-flag">Viewing ${esc(formatDateTime(state.displaySnapshot.fetchedAt))}</span>`
+    ? `<span class="wa-history-flag">Viewing ${esc(
+        formatHistoryHour(state.displaySnapshot.fetchedAt)
+      )}</span>`
     : '';
   host.innerHTML = `<span>${parts.join(' · ')}</span>${historyNote}`;
 }
@@ -613,6 +799,14 @@ function renderFilters() {
       title: 'Castles with at least 100 commanders'
     }
   ];
+  if (state.account.trim()) {
+    chips.splice(4, 0, {
+      id: 'mine',
+      label: 'Mine',
+      count: derived.castles.filter(accountMatches).length,
+      title: 'Castles owned by your account'
+    });
+  }
   for (const group of derived.flagGroups || []) {
     chips.push({
       id: group.id,
@@ -635,6 +829,99 @@ function renderFilters() {
     .join('');
 }
 
+function isCastleUnderAttack(castle) {
+  return flagKeysOf(castle).some((key) => flagLabel(key) === 'Under attack');
+}
+
+function labelRect(x, y, width, height) {
+  return {
+    x1: x - width / 2,
+    y1: y - height / 2,
+    x2: x + width / 2,
+    y2: y + height / 2
+  };
+}
+
+function labelRectsOverlap(left, right, margin = 0) {
+  return (
+    left.x1 < right.x2 + margin &&
+    left.x2 + margin > right.x1 &&
+    left.y1 < right.y2 + margin &&
+    left.y2 + margin > right.y1
+  );
+}
+
+function labelTouchesNode(rect, view, zoom, padding) {
+  const cx = view.point.x * zoom;
+  const cy = view.point.y * zoom;
+  const radius = view.baseRadius + padding;
+  const nx = Math.max(rect.x1, Math.min(cx, rect.x2));
+  const ny = Math.max(rect.y1, Math.min(cy, rect.y2));
+  const dx = cx - nx;
+  const dy = cy - ny;
+  return dx * dx + dy * dy < radius * radius;
+}
+
+function layoutMapLabels(views, zoom) {
+  if (!state.labels) {
+    state.labelStats = { visible: 0, hidden: 0 };
+    return new Map();
+  }
+  const labelHeight = 14;
+  const labelGap = 2;
+  const ringBand = 5;
+  const ordered = [...views].sort(
+    (left, right) =>
+      left.priority - right.priority || left.castle.index - right.castle.index
+  );
+  const placed = [];
+  const result = new Map();
+  let visible = 0;
+  let hidden = 0;
+  for (const view of ordered) {
+    const sx = view.point.x * zoom;
+    const sy = view.point.y * zoom;
+    const width = Math.max(16, String(view.castle.index).length * 7.5 + 4);
+    const belowOffset = view.baseRadius + ringBand + labelGap + labelHeight / 2;
+    const sideOffset = view.baseRadius + ringBand + labelGap + width / 2;
+    const candidates = [
+      { x: sx, y: sy + belowOffset },
+      { x: sx, y: sy - belowOffset },
+      { x: sx + sideOffset, y: sy },
+      { x: sx - sideOffset, y: sy }
+    ];
+    let chosen = null;
+    for (const candidate of candidates) {
+      const rect = labelRect(candidate.x, candidate.y, width, labelHeight);
+      if (placed.some((entry) => labelRectsOverlap(rect, entry.rect, 2))) continue;
+      if (
+        views.some((node) =>
+          labelTouchesNode(rect, node, zoom, ringBand + 1)
+        )
+      ) {
+        continue;
+      }
+      chosen = candidate;
+      break;
+    }
+    if (!chosen) {
+      result.set(view.castle.index, { visible: false });
+      hidden += 1;
+      continue;
+    }
+    const rect = labelRect(chosen.x, chosen.y, width, labelHeight);
+    placed.push({ rect });
+    result.set(view.castle.index, {
+      visible: true,
+      dx: chosen.x - sx,
+      dy: chosen.y + 5 - sy
+    });
+    visible += 1;
+  }
+  state.labelStats = { visible, hidden };
+  return result;
+}
+
 function renderMap() {
   const map = byId('wa-map');
   const legend = byId('wa-map-legend');
@@ -653,8 +940,8 @@ function renderMap() {
     return;
   }
 
-  const byIndex = derived.byIndex;
   const nowSeconds = Date.now() / 1000;
+  const zoom = state.mapZoom;
   const matches = new Map();
   let matchCount = 0;
   for (const castle of derived.castles) {
@@ -663,51 +950,97 @@ function renderMap() {
     if (match) matchCount += 1;
   }
 
+  const views = derived.castles.map((castle) => {
+    const faction = warFaction(castle.faction);
+    const selected = state.selectedIndex === castle.index;
+    const owned = accountMatches(castle);
+    const attacked = isCastleUnderAttack(castle);
+    const match = Boolean(matches.get(castle.index));
+    let priority = 5;
+    if (selected) priority = 0;
+    else if (owned) priority = 1;
+    else if (state.myFaction && state.myFaction === faction.id) priority = 2;
+    else if (match && (state.search.trim() || state.situation !== 'all')) priority = 3;
+    else if (attacked) priority = 4;
+    return {
+      castle,
+      point: mapPoint(castle),
+      baseRadius: nodeRadius(castle),
+      faction,
+      selected,
+      owned,
+      attacked,
+      match,
+      priority
+    };
+  });
+  const viewByIndex = new Map(views.map((view) => [view.castle.index, view]));
+  const labels = layoutMapLabels(views, zoom);
+
   const edgeParts = [];
   for (const [a, b] of derived.graph.edges) {
-    const first = byIndex.get(a);
-    const second = byIndex.get(b);
+    const first = viewByIndex.get(a);
+    const second = viewByIndex.get(b);
     if (!first || !second) continue;
-    const pointA = mapPoint(first);
-    const pointB = mapPoint(second);
-    const rival = String(first.faction || '') !== String(second.faction || '');
+    const pointA = first.point;
+    const pointB = second.point;
+    const rival = String(first.castle.faction || '') !== String(second.castle.faction || '');
+    const attack = rival && (first.attacked || second.attacked);
+    let from = pointA;
+    let to = pointB;
+    if (attack && first.attacked && !second.attacked) {
+      from = pointB;
+      to = pointA;
+    } else if (attack && second.attacked && !first.attacked) {
+      from = pointA;
+      to = pointB;
+    }
     const dim = !matches.get(a) || !matches.get(b);
     const selected = state.selectedIndex === a || state.selectedIndex === b;
     edgeParts.push(
-      `<line x1="${formatFixed(pointA.x, 1)}" y1="${formatFixed(pointA.y, 1)}" x2="${formatFixed(
-        pointB.x,
+      `<line x1="${formatFixed(from.x, 1)}" y1="${formatFixed(from.y, 1)}" x2="${formatFixed(
+        to.x,
         1
-      )}" y2="${formatFixed(pointB.y, 1)}" class="wa-edge${rival ? ' is-rival' : ''}${
+      )}" y2="${formatFixed(to.y, 1)}" class="wa-edge${rival ? ' is-rival' : ''}${
+        attack ? ' is-attack' : ''
+      }${
         selected ? ' is-selected' : ''
-      }${dim ? ' is-dim' : ''}" data-a="${a}" data-b="${b}" />`
+      }${dim ? ' is-dim' : ''}" data-a="${a}" data-b="${b}" vector-effect="non-scaling-stroke" />`
     );
   }
 
-  const ordered = [...derived.castles].sort((a, b) => {
-    const selectedA = a.index === state.selectedIndex ? 1 : 0;
-    const selectedB = b.index === state.selectedIndex ? 1 : 0;
-    return selectedA - selectedB || a.index - b.index;
+  const ordered = [...views].sort((a, b) => {
+    const selectedA = a.selected ? 1 : 0;
+    const selectedB = b.selected ? 1 : 0;
+    return selectedA - selectedB || a.castle.index - b.castle.index;
   });
   const nodeParts = [];
-  for (const castle of ordered) {
-    const point = mapPoint(castle);
-    const faction = warFaction(castle.faction);
-    const radius = nodeRadius(castle);
+  for (const view of ordered) {
+    const { castle, point, faction, selected, owned, attacked } = view;
+    const radius = view.baseRadius / zoom;
+    const ringRadius = (view.baseRadius + 5) / zoom;
     const color = nodeColor(castle, nowSeconds);
     const dim = !matches.get(castle.index);
-    const selected = state.selectedIndex === castle.index;
-    const owned = accountMatches(castle);
     const classes = ['wa-node'];
     if (dim) classes.push('is-dimmed');
     if (owned) classes.push('is-owned');
     if (selected) classes.push('is-selected');
+    if (attacked) classes.push('is-attacked');
     if (state.myFaction && state.myFaction === faction.id) classes.push('is-mine');
-    const label = state.labels
-      ? `<text class="wa-node-label" x="${formatFixed(point.x, 1)}" y="${formatFixed(
-          point.y + radius + 15,
-          1
-        )}" text-anchor="middle">${castle.index}</text>`
-      : '';
+    const labelLayout = labels.get(castle.index);
+    const label =
+      labelLayout && labelLayout.visible
+        ? `<text class="wa-node-label" x="${formatFixed(
+            point.x + labelLayout.dx / zoom,
+            1
+          )}" y="${formatFixed(
+            point.y + labelLayout.dy / zoom,
+            1
+          )}" text-anchor="middle" style="font-size:${formatFixed(
+            13 / zoom,
+            3
+          )}px;stroke-width:${formatFixed(3 / zoom, 3)}px">${castle.index}</text>`
+        : '';
     nodeParts.push(
       `<g class="${classes.join(' ')}" data-node-index="${
         castle.index
@@ -717,11 +1050,11 @@ function renderMap() {
         `<circle class="wa-node-ring" cx="${formatFixed(point.x, 1)}" cy="${formatFixed(
           point.y,
           1
-        )}" r="${formatFixed(radius + 5, 1)}" />` +
+        )}" r="${formatFixed(ringRadius, 2)}" />` +
         `<circle class="wa-node-dot" cx="${formatFixed(point.x, 1)}" cy="${formatFixed(
           point.y,
           1
-        )}" r="${formatFixed(radius, 1)}" style="fill:${esc(color)}" />` +
+        )}" r="${formatFixed(radius, 2)}" style="fill:${esc(color)}" />` +
         `${label}</g>`
     );
   }
@@ -752,7 +1085,8 @@ function renderMapLegend(derived) {
         )}</span>`
     ),
     '<span class="wa-legend-item"><span class="wa-legend-line"></span>Allied</span>',
-    '<span class="wa-legend-item"><span class="wa-legend-line is-rival"></span>Rival</span>'
+    '<span class="wa-legend-item"><span class="wa-legend-line is-rival"></span>Rival</span>',
+    '<span class="wa-legend-item"><span class="wa-legend-line is-attack"></span>Attack</span>'
   ].join('');
 }
 
@@ -765,9 +1099,11 @@ function renderMapNote(derived, matchCount) {
     return;
   }
   const parts = [];
-  if (derived.counts.missing) parts.push(`${formatCount(derived.counts.missing)} missing`);
   if (state.search.trim() || state.situation !== 'all') {
     parts.push(`${formatCount(matchCount)} / ${formatCount(derived.counts.castles)} shown`);
+  }
+  if (state.labels && state.labelStats.hidden) {
+    parts.push(`${formatCount(state.labelStats.hidden)} labels hidden — zoom in`);
   }
   if (!parts.length) {
     note.hidden = true;
@@ -792,7 +1128,7 @@ function applyMapTransform() {
 
 function zoomMapBy(factor) {
   if (!state.displayDerived) return;
-  const nextZoom = Math.min(4, Math.max(0.65, state.mapZoom * factor));
+  const nextZoom = Math.min(MAP_ZOOM_MAX, Math.max(MAP_ZOOM_MIN, state.mapZoom * factor));
   if (nextZoom === state.mapZoom) return;
   const cx = MAP_VIEWBOX.width / 2;
   const cy = MAP_VIEWBOX.height / 2;
@@ -801,13 +1137,13 @@ function zoomMapBy(factor) {
   state.mapZoom = nextZoom;
   state.mapPan.x = cx - localX * nextZoom;
   state.mapPan.y = cy - localY * nextZoom;
-  applyMapTransform();
+  renderMap();
 }
 
 function fitMap() {
   state.mapZoom = 1;
   state.mapPan = { x: 0, y: 0 };
-  applyMapTransform();
+  renderMap();
 }
 
 function selectNode(index) {
@@ -1005,7 +1341,6 @@ function renderTimeline() {
   const count = byId('wa-timeline-count');
   const current = byId('wa-timeline-current');
   const latestButton = byId('wa-timeline-latest');
-  const olderButton = byId('wa-timeline-older');
   if (!range || !timeline) return;
   const history = state.history;
   if (!history.length) {
@@ -1015,10 +1350,9 @@ function renderTimeline() {
     range.disabled = true;
     if (start) start.textContent = '—';
     if (end) end.textContent = '—';
-    if (count) count.textContent = '0 readings';
+    if (count) count.textContent = '0 hourly readings';
     if (current) current.textContent = 'No readings yet';
     if (latestButton) latestButton.disabled = true;
-    if (olderButton) olderButton.disabled = true;
     timeline.classList.remove('is-history');
     timeline.classList.remove('is-loading');
     return;
@@ -1029,27 +1363,19 @@ function renderTimeline() {
   range.min = '0';
   range.max = String(Math.max(0, history.length - 1));
   range.value = String(index);
-  if (start) start.textContent = formatDateTime(history[0].fetchedAt);
-  if (end) end.textContent = formatDateTime(history[history.length - 1].fetchedAt);
-  if (count) {
-    count.textContent = `${formatCount(history.length)} / ${formatCount(
-      Math.max(history.length, state.historyTotal)
-    )} readings`;
-  }
+  if (start) start.textContent = formatHistoryHour(history[0].fetchedAt);
+  if (end) end.textContent = formatHistoryHour(history[history.length - 1].fetchedAt);
+  if (count) count.textContent = `${formatCount(history.length)} hourly readings`;
   const reading = history[index];
   const latest = state.data?.snapshot?.id === reading.id;
   if (current) {
     current.textContent = state.historyLoading
       ? 'Loading reading…'
-      : `Reading ${index + 1} of ${history.length} · ${formatDateTime(reading.fetchedAt)}${
+      : `Hour ${index + 1} of ${history.length} · ${formatHistoryHour(reading.fetchedAt)}${
           latest ? ' · latest' : ''
         }`;
   }
   if (latestButton) latestButton.disabled = latest || state.historyLoading || !state.data?.snapshot;
-  if (olderButton) {
-    olderButton.disabled =
-      state.historyLoading || history.length >= Math.max(history.length, state.historyTotal);
-  }
   timeline.classList.toggle(
     'is-history',
     Boolean(
@@ -1309,7 +1635,7 @@ function updateTimelinePreview(index) {
   const reading = state.history[index];
   const current = byId('wa-timeline-current');
   if (!reading || !current) return;
-  current.textContent = `Reading ${index + 1} of ${state.history.length} · ${formatDateTime(
+  current.textContent = `Hour ${index + 1} of ${state.history.length} · ${formatHistoryHour(
     reading.fetchedAt
   )}${state.data?.snapshot?.id === reading.id ? ' · latest' : ''}`;
 }
@@ -1416,6 +1742,30 @@ function bindEvents() {
   byId('wa-close')?.addEventListener('click', () => {
     window.nyxih?.closeWarAtlas?.();
   });
+  window.nyxih?.onServicesStatus?.((status) => {
+    if (!state.accountAuto) return;
+    const account = String(status?.user?.poeAccount || '').trim();
+    if (account) setAccountSource('Services', account);
+    else if (state.accountSource === 'Services') clearAccountSource('Services');
+  });
+  window.nyxih?.onAuthChanged?.((payload) => {
+    if (!state.accountAuto) return;
+    const auth = payload?.auth || {};
+    const account = String(auth.account || '').trim();
+    if (auth.loggedIn && account) setAccountSource('Trade', account);
+    else if (state.accountSource === 'Trade') clearAccountSource('Trade');
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible' || !state.data) return;
+    if (
+      Date.now() - state.lastViewAt >= LIVE_REFRESH_MS &&
+      !state.loading &&
+      !state.historyLoading &&
+      !state.eventsLoading
+    ) {
+      void loadView({ auto: true, fullHistory: false });
+    }
+  });
   document.querySelectorAll('[data-view-tab]').forEach((button) => {
     button.addEventListener('click', () => setViewTab(button.dataset.viewTab));
   });
@@ -1466,11 +1816,28 @@ function bindEvents() {
     renderMap();
   });
   byId('wa-account')?.addEventListener('input', (event) => {
+    if (state.accountAuto && state.accountSource) return;
     state.account = String(event.target.value || '');
-    writeStored(STORAGE.account, state.account);
+    state.manualAccount = state.account;
+    writeStored(STORAGE.account, state.manualAccount);
+    if (state.situation === 'mine' && !state.account.trim()) state.situation = 'all';
+    renderFilters();
     renderMap();
     renderSide();
     if (state.viewTab === 'ranking') renderRanking();
+  });
+  byId('wa-account-auto')?.addEventListener('change', (event) => {
+    state.accountAuto = Boolean(event.target.checked);
+    writeStored(STORAGE.accountAuto, state.accountAuto ? '1' : '0');
+    state.accountDetectGen += 1;
+    state.accountSource = '';
+    state.account = state.manualAccount;
+    renderAccountControl();
+    renderFilters();
+    renderMap();
+    renderSide();
+    if (state.viewTab === 'ranking') renderRanking();
+    if (state.accountAuto) void detectLinkedAccount();
   });
   byId('wa-banner')?.addEventListener('click', (event) => {
     if (!event.target.closest('[data-banner-action]')) return;
@@ -1508,9 +1875,6 @@ function bindEvents() {
   byId('wa-timeline-latest')?.addEventListener('click', () => {
     selectLatestReading();
   });
-  byId('wa-timeline-older')?.addEventListener('click', () => {
-    void loadOlderHistory();
-  });
   document.querySelectorAll('[data-map-zoom]').forEach((button) => {
     button.addEventListener('click', () => {
       if (button.dataset.mapZoom === 'in') zoomMapBy(1.25);
@@ -1544,13 +1908,13 @@ function ensureInit() {
   state.initialized = true;
   loadStateFromStorage();
   renderVariantSelect();
-  const account = byId('wa-account');
-  if (account) account.value = state.account;
+  renderAccountControl();
   const layer = byId('wa-layer');
   if (layer) layer.value = state.layer;
   const labels = byId('wa-labels');
   if (labels) labels.setAttribute('aria-pressed', String(state.labels));
   bindEvents();
+  startLiveRefresh();
   renderAll();
 }
 
@@ -1558,4 +1922,5 @@ ensureInit();
 window.nyxih?.onWarAtlasOpen?.(() => {
   ensureInit();
   void loadView();
+  if (state.accountAuto) void detectLinkedAccount();
 });

@@ -4,9 +4,10 @@ import fs from 'node:fs';
 
 const read = (relative) => fs.readFileSync(new URL(`../${relative}`, import.meta.url), 'utf8');
 
-test('War Atlas is wired as an on-demand window, not an auto-polling client', () => {
+test('War Atlas is wired as a live 5-minute window with no background alerts', () => {
   const html = read('src/renderer/war-atlas.html');
   const script = read('src/renderer/js/war-atlas.js');
+  const css = read('src/renderer/styles/war-atlas.css');
   const main = read('src/main/main.js');
   const preload = read('src/preload/preload.js');
   const ipc = read('src/main/ipc.js');
@@ -24,10 +25,24 @@ test('War Atlas is wired as an on-demand window, not an auto-polling client', ()
   assert.match(html, /<select[^>]*id="wa-variant-select"/);
   assert.doesNotMatch(html, /wa-variant-switch/);
   assert.doesNotMatch(html, /Warn me|background alert|notification/i);
+  assert.match(html, /id="wa-live"/);
+  assert.match(html, /id="wa-account-auto"/);
+  assert.match(html, /7-day history/);
+  assert.doesNotMatch(html, /wa-timeline-older/);
 
   assert.match(script, /onWarAtlasOpen\?\.\(\(\) =>/);
   assert.match(script, /void loadView\(\);/);
-  assert.doesNotMatch(script, /setInterval\s*\(/);
+  assert.match(script, /LIVE_REFRESH_MS = 5 \* 60 \* 1000/);
+  assert.match(script, /setInterval\s*\(/);
+  assert.match(script, /document\.visibilityState/);
+  assert.match(script, /HISTORY_WINDOW_SECONDS = 7 \* 24 \* 60 \* 60/);
+  assert.match(script, /hourlyReadings/);
+  assert.match(script, /detectLinkedAccount/);
+  assert.match(script, /onServicesStatus/);
+  assert.match(script, /onAuthChanged/);
+  assert.match(css, /@keyframes wa-edge-flow/);
+  assert.match(css, /\.wa-node\.is-attacked/);
+  assert.match(css, /\.wa-live\.is-live/);
   assert.match(script, /warAtlasView/);
   assert.match(script, /warAtlasSnapshot/);
   assert.match(script, /data-view-tab/);
@@ -57,6 +72,7 @@ test('War Atlas is wired as an on-demand window, not an auto-polling client', ()
 test('War Atlas renders the map and ranking tables from the core model', () => {
   const script = read('src/renderer/js/war-atlas.js');
   const css = read('src/renderer/styles/war-atlas.css');
+  const main = read('src/main/main.js');
   for (const token of [
     'rankingOwnersHtml',
     'rankingFactionsHtml',
@@ -71,6 +87,10 @@ test('War Atlas renders the map and ranking tables from the core model', () => {
   assert.match(script, /loadMoreEvents/);
   assert.match(script, /ownerRanking/);
   assert.match(script, /deriveWarAtlas/);
+  assert.match(script, /layoutMapLabels/);
+  assert.match(script, /is-attack/);
+  assert.doesNotMatch(script, /wa-timeline-older/);
+  assert.match(main, /servicesWindow, warAtlasWindow/);
   assert.match(css, /\.wa-map\s*\{[\s\S]*?width:\s*100%/);
   assert.match(css, /\.wa-node-label\s*\{[\s\S]*?font-size:\s*13px/);
   assert.match(css, /\.wa-ranking-tab/);

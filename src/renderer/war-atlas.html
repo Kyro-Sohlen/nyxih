@@ -37,6 +37,10 @@
             </span>
           </label>
           <button class="wa-btn" id="wa-refresh" type="button" title="Fetch the latest stored reading">Refresh</button>
+          <span class="wa-live" id="wa-live" title="Auto-refreshes every 5 minutes while this window is open">
+            <span class="wa-live-dot" aria-hidden="true"></span>
+            <span class="wa-live-text">Offline</span>
+          </span>
           <span class="wa-updated" id="wa-updated">—</span>
           <button class="wa-icon-btn" id="wa-close" type="button" title="Close" aria-label="Close">✕</button>
         </div>
@@ -98,18 +102,17 @@
               </div>
               <div class="wa-timeline" id="wa-timeline">
                 <div class="wa-timeline-head">
-                  <span class="wa-eyebrow">5-min history</span>
+                  <span class="wa-eyebrow">7-day history · hourly</span>
                   <span class="wa-timeline-count" id="wa-timeline-count">—</span>
                   <button class="wa-btn wa-btn-small" id="wa-timeline-latest" type="button">Latest</button>
                 </div>
                 <div class="wa-timeline-row">
                   <span class="wa-timeline-end" id="wa-timeline-start">—</span>
-                  <input type="range" id="wa-timeline-range" min="0" max="0" step="1" value="0" aria-label="History reading" />
+                  <input type="range" id="wa-timeline-range" min="0" max="0" step="1" value="0" aria-label="History hour" />
                   <span class="wa-timeline-end" id="wa-timeline-end">—</span>
                 </div>
                 <div class="wa-timeline-foot">
                   <span id="wa-timeline-current">—</span>
-                  <button class="wa-btn wa-btn-small" id="wa-timeline-older" type="button">Load older</button>
                 </div>
               </div>
             </section>
@@ -117,6 +120,10 @@
             <aside class="wa-side" aria-label="Castle and faction details">
               <div class="wa-side-content" id="wa-side-content"></div>
               <div class="wa-account">
+                <label class="wa-account-auto" for="wa-account-auto">
+                  <input type="checkbox" id="wa-account-auto" checked />
+                  <span>Use my Trade/Services account</span>
+                </label>
                 <label for="wa-account">Your account</label>
                 <input
                   class="wa-input"

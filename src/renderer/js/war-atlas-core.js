@@ -77,6 +77,47 @@ export function formatDateTime(seconds) {
   }
 }
 
+export function formatHistoryHour(seconds) {
+  return formatDateTime(Math.floor(Number(seconds) / 3600) * 3600);
+}
+
+export function accountNameMatches(entered, stored) {
+  const wanted = String(entered || '').trim().toLowerCase();
+  const actual = String(stored || '').trim().toLowerCase();
+  if (!wanted || !actual) return false;
+  if (wanted.includes('#')) return actual === wanted;
+  return actual.split('#')[0] === wanted;
+}
+
+/**
+ * Collapse raw five-minute readings to one reading per clock hour. The latest
+ * report inside each hour wins, so the hourly point reflects the freshest data
+ * for that hour instead of its first sample.
+ */
+export function hourlyReadings(readings) {
+  const buckets = new Map();
+  for (const reading of Array.isArray(readings) ? readings : []) {
+    const fetchedAt = Number(reading?.fetchedAt);
+    if (!Number.isFinite(fetchedAt)) continue;
+    const hour = Math.floor(fetchedAt / 3600) * 3600;
+    const existing = buckets.get(hour);
+    if (
+      !existing ||
+      fetchedAt > Number(existing.fetchedAt) ||
+      (fetchedAt === Number(existing.fetchedAt) && Number(reading?.id) > Number(existing.id))
+    ) {
+      buckets.set(hour, reading);
+    }
+  }
+  return [...buckets.entries()]
+    .sort(([left], [right]) => left - right)
+    .map(([, reading]) => reading);
+}
+
+export function mergeHourlyReadings(existing, incoming) {
+  return hourlyReadings([...(Array.isArray(existing) ? existing : []), ...(Array.isArray(incoming) ? incoming : [])]);
+}
+
 export function formatCount(value) {
   const number = Number(value);
   if (!Number.isFinite(number)) return '0';

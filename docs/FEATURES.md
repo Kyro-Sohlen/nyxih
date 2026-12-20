@@ -1,10 +1,32 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.30 (2026-12-20)
+**Status:** current as of 1.0.31 (2026-12-20)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.31 highlights (2026-12-20)
+
+- **Readable zoom:** War Atlas castle labels keep a fixed screen size, avoid
+  overlapping nodes and each other, and reveal progressively as you zoom in.
+  Nodes and labels no longer simply scale with the map; the map tells you how
+  many labels are hidden until you zoom.
+- **Moving links:** rival links flow with a slow dashed animation; links into an
+  under-attack castle run a faster attack animation and attacked castles pulse.
+- **7-day hourly history:** the timeline now shows one point per hour for the
+  last seven days, built from the stored five-minute readings. The latest hour
+  updates as the live feed refreshes.
+- **Live window:** a Live/Stale indicator and a five-minute auto-refresh while the
+  window is open and visible. There are still no background alerts or watchlists.
+- **Your account:** type an account name (with or without `#discriminator`) or
+  let War Atlas pick it up from the Trade/Services login. A tickbox turns
+  auto-detection off; the manual name is kept. Your castles get the gold ring
+  and a **Mine** filter appears.
+- **More API-derived numbers:** the summary now shows unclaimed castles, average
+  strength and total commanders; faction cards show average strength. "Not
+  reported" is now "unclaimed", matching the missing castle indices.
+- Everything in 1.0.30 remains.
 
 ## 1.0.30 highlights (2026-12-20)
 
@@ -1398,26 +1420,34 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 
 ## War Atlas
 
-- **Live in 1.0.30 (2026-12-20):** a standalone PoE 2 window for the
+- **Live since 1.0.30 (2026-12-20):** a standalone PoE 2 window for the
   **Conquerors of Wraeclast** endgame map. Worker 0.2.0 and D1 migration `0002`
-  are deployed; the five-minute cron collects all four variants and the client
-  is in the installed 1.0.30.0 build.
+  are deployed; the five-minute cron collects all four variants. The installed
+  1.0.31.0 build adds the map, history, live and account polish below.
 - **Variants:** Softcore, Hardcore, SSF and HC SSF, all collected by a
   five-minute Worker cron and selected from a proper League dropdown.
 - **Map:** a clean Nyxih-style node-link tactical map (not game art), with
   faction cards, summary counts, search, quick filters, five map layers
   (Control, Strength, Commanders, Contested, Capture age), label toggle, pan/zoom
-  and a frontline report.
+  and a frontline report. Labels keep a fixed size and use collision avoidance;
+  zooming reveals more of them. Rival and attacked links animate, and attacked
+  castles pulse.
 - **Rankings:** Owners, Factions, Castles and Activity tabs; owner ranking is
   by current holdings then commanders. Captures and flag changes feed the
   activity history and "captures seen" counts.
-- **History:** stored five-minute readings, previous-reading comparisons,
-  flag events and older-history/older-activity buttons. The backend keeps raw
-  readings during the league; the league-end compact summary/purge policy is
+- **History:** a 7-day hourly timeline built from the stored five-minute
+  readings, plus previous-reading comparisons, flag events and older-activity
+  loading. The latest hour updates with the live feed. The backend keeps all
+  raw readings during the league; the league-end compact summary/purge policy is
   still to be chosen.
-- **Refresh policy:** the client fetches only on window open, manual Refresh,
-  timeline moves, or older-history/activity loads. There is no polling,
+- **Refresh policy:** the client fetches on window open, manual Refresh,
+  timeline moves, older activity, and a five-minute live refresh while the
+  window is open and visible. The top bar shows Live/Stale; there is still no
   watchlist, push or background alert.
+- **Account:** type an account name (discriminator optional) or auto-detect it
+  from the Trade/Services login with a persistent tickbox. Owned castles get the
+  gold ring, with a Mine filter and a count; the manual name is kept when
+  auto-detection is off.
 - **Details:** [WAR-ATLAS.md](WAR-ATLAS.md).
 
 ## 2. Windows and interaction
@@ -1429,7 +1459,7 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   saved runs (no map auto-start).
 - **Price popup:** first open is centered on the active display’s work area; once moved, the remembered position wins.
 - **Regex palette:** two-pane always-on-top palette — category rail (All, your categories, Uncategorized) and saved regex names; both scroll independently, the category selection is remembered, and click a name to paste it into the game search field. 440×440 default, min 140×220; at ≤280px the category rail stacks above the regex list so it stays usable when narrow.
-- **War Atlas:** 1280×860 default (min 980×700), opened from the Companion rail between Market and Services; remembers position/size. It does not run or poll while closed.
+- **War Atlas:** 1280×860 default (min 980×700), opened from the Companion rail between Market and Services; remembers position/size. It auto-refreshes every five minutes while open and does not poll while closed.
 - **Note editor:** remembers position and size.
 - **Click-through mode:** clicks pass to the game; default hotkey `Ctrl+Shift+Space`.
 - **Show/hide overlay:** `Ctrl+Shift+H`.
@@ -1568,7 +1598,8 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   client-verified. PoE1 Labyrinth readiness numbers are likewise `[C]`.
 - **War Atlas:** the upstream castle endpoint is undocumented, so fetch/schema
   handling remains defensive and can change; the league-end raw-history purge
-  and compact-summary policy is not implemented yet.
+  and compact-summary policy is not implemented yet. Hourly history starts from
+  the first stored reading, so a full 7-day window fills as readings accumulate.
 - **Other:** live **Soul Core** pricing still needs verification; 2,782
   modifiers are unmapped; `npm run validate:data` reports pre-existing PoE1
   campaign JSON shape warnings (`act9`/`act10`).
