@@ -357,12 +357,7 @@ function createTasksWindow({ preloadPath, settings, onBoundsChange, anchor }) {
   panel.webContents.setVisualZoomLevelLimits(1, 1).catch(() => {});
 
   if (onBoundsChange) {
-    const remember = () => {
-      const [x, y] = panel.getPosition();
-      onBoundsChange({ x, y });
-    };
-    panel.on('move', remember);
-    panel.on('moved', remember);
+    rememberPosition(panel, (bounds) => onBoundsChange({ x: bounds.x, y: bounds.y }));
   }
 
   return panel;
@@ -523,12 +518,7 @@ function createPriceWindow({ preloadPath, settings = {}, onBoundsChange = null }
   win.webContents.on('will-navigate', (event) => event.preventDefault());
   win.webContents.setVisualZoomLevelLimits(1, 1).catch(() => {});
   if (onBoundsChange) {
-    const remember = () => {
-      const [x, y] = win.getPosition();
-      onBoundsChange({ x, y });
-    };
-    win.on('move', remember);
-    win.on('moved', remember);
+    rememberPosition(win, (bounds) => onBoundsChange({ x: bounds.x, y: bounds.y }));
   }
 
   return win;

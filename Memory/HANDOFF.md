@@ -2,13 +2,63 @@
 
 **Last updated:** 2026-12-20 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.26** — published 2026-12-20 00:08 UTC (01:08 CET)
-**Working tree / main:** 1.0.26 released (`0d5ae161`, tag `v1.0.26`); the release-record commit follows. 1.0.25 is superseded.
-**Repo:** `C:\AI\Projects\Nyxih` — `main` at 1.0.26 release `0d5ae161`; latest published tag `v1.0.26`
+**Working tree / main:** local **1.0.27 smoothness candidate** committed but **not pushed or published**; restore tag `restore-1.0.26` is at the 1.0.26 record commit.
+**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.26`; local test candidate 1.0.27
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.26
-**Installed app:** 1.0.26.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-153; running for the user)
+**Installed app:** 1.0.27.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (dist-154 local test build; running for the user)
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## 1.0.27 — local test build (not published yet)
+
+- **Reported:** scrolling lists and dragging Nyxih windows felt like 15fps.
+  Screenshot showed an opaque Trade Search window; GPU composition is active.
+- **Changes here:** Windows `CalculateNativeWinOcclusion` opt-out (merged into
+  any existing `--disable-features`; `--compat` still adds DirectComposition);
+  `applyNativeGameOwnership` clears topmost only when a window is topmost;
+  global mouse-move early-out when no drag/one-DOM host is active; Price Check
+  and Helper bounds persist after the drag settles via `rememberPosition`.
+  Trade Search title bar: `.search-fields` is drag again and only
+  `.live-search`, its two `.nyxih-select` dropdown wrappers/menus and the
+  window buttons are no-drag; the empty stretch and gaps now drag. Other title
+  bars unchanged except Market Info, where `.market-head-fields` is drag and
+  only its buttons plus the close button are no-drag.
+- **Deliberately unchanged:** focus, click-through, ownership targets,
+  game-owned panels, transparent lens, GPU composition, hotkeys, DWM
+  transition flags, animations and all 1.0.26 filter/style behavior.
+- **Verified:** 596/596 tests; audit 128; validate:data 2/31; notes checker.
+  Final source smoke (with drag) `SMOKE_OK`, 0 errors, 84 shots, Price 313/76
+  ms; occlusion flag present in GPU/utility/renderer args. Final installed
+  smoke `SMOKE_OK`, 0 errors, 84 shots, Price 317/85 ms, stderr 300 bytes.
+  Packaged `search.css`, main/window/CSS match source; Regex 2 files
+  byte-identical; state restored; 1.0.27 running. An earlier candidate
+  installed-smoke pass hit the known lens focus-poll flake once. The first
+  custom dropdown drag pass missed the `.nyxih-select` wrappers and broke the
+  dropdowns; wrappers/menus are now no-drag. Rerun final source smoke before
+  publishing. Market Info title-bar drag is also in this build.
+- **User feedback:** the initial smoothness change was barely noticeable; the
+  title-bar drag change was requested as the next test, and the first pass
+  accidentally made the two custom dropdowns unclickable (now fixed). Market
+  Info title-bar drag was requested next and is now installed in the same test
+  build.
+- **Follow-up frame-pacing investigation (not solved):** actual app reports
+  GPU compositing enabled. Both the Nyxih Search window and a plain Electron
+  window measured ~100 fps (p50 10 ms) while PoE2 was running, and ~125–144 fps
+  when PoE2 was minimised. PoE2 `poe2_production_Config.ini` currently has
+  `framerate_limit=100` (enabled), `background_framerate_limit=30` (enabled),
+  `borderless_windowed_fullscreen=true`, `vsync=Adaptive`. Native frame,
+  `disable-direct-composition`, `disable-features=DirectComposition` and
+  frame-rate-limit/vsync variants did not improve it (several made it worse).
+  This points to PoE2's borderless/window-present pacing limiting the desktop
+  overlay compositor, not Nyxih list/CSS rendering. Next: user should test
+  raising/removing PoE2's foreground/background FPS limits (100/30 → 144/off)
+  and/or switching display mode, then report whether app motion becomes
+  smooth.
+- **Restore:** tag `restore-1.0.26` at `8ce1ccc5`; installer copy
+  `.smoke/restore/1.0.26/Nyxih-1.0.26-setup.exe`; source rollback
+  `git checkout restore-1.0.26`. Do not push/publish 1.0.27 until the user
+  confirms the smoothness feels better.
 
 ## 1.0.26 — released 2026-12-20
 

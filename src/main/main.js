@@ -28,11 +28,25 @@ const clickthrough = require('./clickthrough');
 // always-on-top windows go through DirectComposition. Opt-in compatibility mode
 // removes that path entirely.
 const COMPAT = process.argv.includes('--compat') || process.env.NYXIH_COMPAT === '1';
+// Chromium's native occlusion tracker walks global window events on Windows.
+// With several always-on/owned/transparent overlay windows that work is a known
+// source of whole-app input and window-move stutter (VS Code opts out of the
+// same feature). It is independent of GPU composition and does not touch focus.
+const disabledFeatures = [];
+if (process.platform === 'win32') disabledFeatures.push('CalculateNativeWinOcclusion');
+if (COMPAT) disabledFeatures.push('DirectComposition');
+if (disabledFeatures.length) {
+  const existing = app.commandLine.getSwitchValue('disable-features');
+  const merged = [...new Set([
+    ...String(existing || '').split(',').map((value) => value.trim()).filter(Boolean),
+    ...disabledFeatures
+  ])];
+  app.commandLine.appendSwitch('disable-features', merged.join(','));
+}
 if (COMPAT) {
   app.commandLine.appendSwitch('disable-gpu');
   app.commandLine.appendSwitch('disable-gpu-compositing');
   app.commandLine.appendSwitch('disable-direct-composition');
-  app.commandLine.appendSwitch('disable-features', 'DirectComposition');
   console.log('[nyxih] compatibility mode: GPU/DirectComposition disabled');
 }
 
@@ -275,10 +289,10 @@ function applyNativeGameOwnership() {
     const hwnd = windowHwndString(win);
     // Once owning has failed, keep the visibility fallback; retry ownership but
     // do not flip topmost on every watchdog tick.
-    if (!nativeOwnerWarnings.has(hwnd)) {
-      try {
-        win.setAlwaysOnTop(false);
-      } catch {
+  if (!nativeOwnerWarnings.has(hwnd) && win.isAlwaysOnTop()) {
+    try {
+      win.setAlwaysOnTop(false);
+    } catch {
         /* closing */
       }
     }
@@ -5439,6 +5453,10 @@ async function start() {
 
   onMouseMove((event) => {
     if (captureSuspended || captureFrontActive) return;
+    // Native windows do not use the global mouse path unless a drag is active.
+    // Skip the coordinate conversion and overlay hit-test work for the 99% of
+    // mouse moves that are just the cursor crossing the desktop/game.
+    if (!surfaceDrag && !lensDrag && !overlayHostEnabled) return;
     if (surfaceDrag) {
       const cursor = hookPointer(event);
       updateSurfaceDrag(cursor);

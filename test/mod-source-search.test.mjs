@@ -261,3 +261,26 @@ test('rune and soul-core rows search the Rune stat family, not explicit', () => 
     assert.equal(andGroup.filters.some((filter) => filter.id.startsWith('explicit.')), false);
   }
 });
+
+test('Trap Rearm time plural item text resolves to the singular implicit trade stat', () => {
+  const index = buildIndex([
+    {
+      id: 'implicit',
+      entries: [
+        {
+          id: 'implicit.stat_3394747091',
+          text: 'Trap Rearm time is # second'
+        }
+      ]
+    }
+  ]).byText;
+  const hit = resolveMod(
+    { text: 'Trap Rearm time is 4 seconds', type: 'implicit', values: [4] },
+    index,
+    'implicit',
+    { game: 'poe2' }
+  );
+  assert.equal(hit?.id, 'implicit.stat_3394747091');
+  assert.equal(hit?.text, 'Trap Rearm time is # second');
+  assert.equal(hit?.type, 'implicit');
+});

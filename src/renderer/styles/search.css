@@ -38,7 +38,13 @@ button, input, select { font-family: var(--font); }
 .search-brand div { display: flex; flex-direction: column; }
 .search-brand strong { font: 600 1em/1.2 var(--font-display); }
 .search-brand span { color: var(--faint);  letter-spacing: .14em; text-transform: uppercase; }
-.search-fields { display: flex; align-items: center; gap: 5px; flex: 1; min-width: 0; -webkit-app-region: no-drag; }
+.search-fields { display: flex; align-items: center; gap: 5px; flex: 1; min-width: 0; }
+.search-fields > .live-search,
+.search-fields > .nyxih-select,
+.search-fields > select,
+.search-fields > input,
+.search-fields > button,
+.search-fields .nyxih-select-menu { -webkit-app-region: no-drag; }
 .search-fields input, .search-fields select, .saved-bar input, .saved-bar select, .stat-search input,
 .filters-pane input, .filters-pane select, .stat-row input {
   height: 27px; padding: 0 7px; border: 1px solid var(--stroke); border-radius: 5px;
@@ -118,7 +124,8 @@ button, input, select { font-family: var(--font); }
   color: var(--text); border-color: var(--stroke-strong); background: transparent;
 }
 .btn.small { height: 23px; padding: 0 7px;  }
-.window-btns { display: flex; gap: 3px; margin-left: auto; flex: none; -webkit-app-region: no-drag; }
+.window-btns { display: flex; gap: 3px; margin-left: auto; flex: none; }
+.window-btns > button { -webkit-app-region: no-drag; }
 .window-btns button {
   width: 25px; height: 25px; padding: 0; border: 0; background: transparent;
   color: var(--muted);  cursor: pointer;

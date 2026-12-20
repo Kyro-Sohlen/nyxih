@@ -50,6 +50,16 @@ check(
   'native windows must be owned by the game and never stay topmost'
 );
 check(
+  'window-move stutter guards stay in place',
+  main.includes('CalculateNativeWinOcclusion') &&
+    main.includes("getSwitchValue('disable-features')") &&
+    main.includes('win.isAlwaysOnTop()') &&
+    main.includes('if (!surfaceDrag && !lensDrag && !overlayHostEnabled) return;') &&
+    windowSource.includes('rememberPosition(panel, (bounds) => onBoundsChange') &&
+    windowSource.includes('rememberPosition(win, (bounds) => onBoundsChange'),
+  'native occlusion opt-out, per-move fast path, ownership no-op guard or debounced position saves are missing'
+);
+check(
   'window fallbacks are relative to the display work area (secondary monitors with negative x)',
   windowSource.includes("window-placement") &&
     windowSource.includes('return placeWindow({') &&
@@ -361,6 +371,33 @@ check(
   ),
   'timer/market/compare/regex-builder need a drag region'
 );
+{
+  const searchCss = read('src/renderer/styles/search.css');
+  const fieldsRule = (searchCss.match(/\.search-fields\s*\{[^}]*\}/) || [''])[0];
+  check(
+    'Trade Search title bar is fully draggable except its controls',
+    searchCss.includes('-webkit-app-region: drag') &&
+      fieldsRule.length > 0 &&
+      !fieldsRule.includes('no-drag') &&
+      /\.search-fields > \.live-search[\s\S]*?-webkit-app-region:\s*no-drag/.test(searchCss) &&
+      searchCss.includes('.search-fields > .nyxih-select') &&
+      searchCss.includes('.search-fields .nyxih-select-menu'),
+    'the Search fields wrapper must not swallow the title bar drag region, and custom dropdowns must stay no-drag'
+  );
+}
+{
+  const marketCss = read('src/renderer/styles/market.css');
+  const fieldsRule = (marketCss.match(/\.market-head-fields\s*\{[^}]*\}/) || [''])[0];
+  check(
+    'Market Info title bar is fully draggable except its controls',
+    marketCss.includes('-webkit-app-region: drag') &&
+      fieldsRule.length > 0 &&
+      !fieldsRule.includes('no-drag') &&
+      /\.market-head-fields > button[\s\S]*?-webkit-app-region:\s*no-drag/.test(marketCss) &&
+      /\.window-btns > button[\s\S]*?-webkit-app-region:\s*no-drag/.test(marketCss),
+    'Market head fields must not swallow the title bar drag region, and the top-bar buttons must stay no-drag'
+  );
+}
 check(
   'app survives game-owned window destruction',
   main.includes('keeperWindow') &&

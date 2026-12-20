@@ -68,6 +68,18 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.27
+
+- **Trade Search dragging:** the full top-bar background now drags, including
+  the empty stretch between the filters and account button; the input,
+  dropdowns and buttons remain clickable.
+- **Market Info dragging:** the top-bar background and league label drag; the
+  Refresh, Trader and window buttons remain clickable.
+- **Trap Rearm filter:** PoE2 trap bases print `Trap Rearm time is 4 seconds`
+  while the trade template is singular; it now resolves as a normal implicit
+  filter instead of landing in "read but not filterable".
+- Everything in 1.0.26 remains.
+
 ## Status: 1.0.26
 
 - **Armour defaults:** local flat/increased Armour, Evasion, Energy Shield,

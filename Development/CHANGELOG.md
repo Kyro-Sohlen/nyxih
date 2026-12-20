@@ -1,5 +1,123 @@
 # Changelog
 
+## 1.0.27 - 2026-12-20 — Title-bar dragging, Trap Rearm filter and runtime guards
+
+### Requested
+
+- Scrolling lists and dragging Nyxih windows felt like 15fps. The user asked
+  for a smooth, premium result but warned about regressing the focus/click-
+  through/visual work from earlier releases, and asked for a restore point.
+
+### Investigation
+
+- The reported Trade Search window is opaque (`frame: false`, solid
+  `backgroundColor`); the page body does not expose a layered transparent
+  window, and the GPU/ANGLE path is active on the Radeon RX 9060 XT.
+- Chromium's Windows native window-occlusion tracker is a documented source of
+  app-wide Windows stutter because it reacts to global window move/resize and
+  layered-window events. The app normally has a transparent lens plus owned
+  panels around a fullscreen game, so this was the first narrow runtime change
+  to test. VS Code uses the same `CalculateNativeWinOcclusion` opt-out.
+- Three smaller hot-path costs were found in Nyxih itself: the 500 ms native
+  ownership watchdog called `setAlwaysOnTop(false)` even when already false;
+  the global mouse-move callback did coordinate conversion on every desktop
+  move even with no drag/overlay; and Price Check/Helper wrote settings
+  synchronously on every move event.
+
+### Changed
+
+- `main.js` now opts out of `CalculateNativeWinOcclusion` on Windows, merging
+  the value with any existing `--disable-features` list and keeping the
+  compatibility mode's `DirectComposition` entry. GPU composition remains on.
+- The ownership watchdog only clears topmost when `win.isAlwaysOnTop()` is
+  true. Owner targets, game-owned panels, focus restoration and click-through
+  are untouched.
+- The global mouse-move handler returns before coordinate conversion and
+  overlay hit-testing when no surface drag, lens drag or one-DOM host is
+  active. Lens dragging and click behavior keep the existing paths.
+- Price Check and Helper window bounds now use `rememberPosition` and are
+  persisted after the drag settles instead of on every move. Their final
+  position is unchanged.
+- **Trade Search title bar:** the `.search-fields` wrapper no longer marks the
+  whole middle stretch as `no-drag`. The bar background, gaps and the long empty
+  stretch before the account/window buttons now drag. Only the search input
+  wrapper, the two custom `.nyxih-select` dropdown wrappers and their menus, the
+  account button and the window buttons stay interactive. (The initial drag
+  pass missed the custom dropdown wrappers around the hidden native selects;
+  they are now no-drag too.)
+- **Market Info title bar:** the `.market-head-fields` wrapper likewise no
+  longer swallows the middle stretch. Its background, the league label and the
+  empty space before the buttons now drag; Refresh, Trader and the window close
+  button stay no-drag.
+- **Trap Rearm time:** PoE2 trap bases print `Trap Rearm time is 4 seconds`,
+  while GGG's implicit stat template is singular
+  (`Trap Rearm time is # second`). `resolveMod` now aliases that line, so the
+  Lead Trap no longer lists it under **READ BUT NOT FILTERABLE**; it is a normal
+  implicit filter row. The display keeps the item's `4 seconds` text.
+- No CSS theme, opacity, transparency, GPU, focus, click-through, hotkey,
+  ownership or window-animation changes were made. The desecrated styling and
+  default-filter behavior from 1.0.26 are unchanged.
+- New notes: [docs/RENDERING-SMOOTHNESS.md](docs/RENDERING-SMOOTHNESS.md).
+
+### Restore point
+
+- Git tag **`restore-1.0.26`** at the 1.0.26 record commit, plus a local
+  installer copy at `.smoke/restore/1.0.26/Nyxih-1.0.26-setup.exe`
+  (SHA-256 `07CC30ED256D4E6A2039093B51B0E042495BB124108EBD854816C66F9C576F87`).
+- If the smoothness pass is not an improvement, install 1.0.26 from that copy
+  and reset source to the tag.
+
+### Verification
+
+- 597/597 tests; overlay input audit **129 checks**; validate:data 2 valid / 31
+  warnings; release-notes checker.
+- Lead Trap preview after the alias: no unmatched lines; both
+  `implicit.stat_3394747091` (display `Trap Rearm time is 4 seconds`) and
+  `implicit.stat_138409382` are present as implicit filters.
+- Running final source smoke: `CalculateNativeWinOcclusion` is present in the
+  GPU, utility and renderer command lines alongside Electron's default
+  disabled features. **`SMOKE_OK`**, 0 renderer errors, Price 272/82 ms, 84
+  screenshots; lens/focus/ownership flows included. Backup:
+  `.smoke/backup-release-1.0.27-final-20261220-0353`.
+- Local build: `dist-154/Nyxih-1.0.27-setup.exe` **145,547,006 bytes**;
+  blockmap **152,239 bytes**.
+- Installed smoke on 1.0.27.0: first pass hit the known lens focus-poll flake
+  once (`N lens ignored a real click while the focus poll was stale`); clean
+  retry passed: **`SMOKE_OK`**, 0 renderer errors, Price 246/61 ms, 84
+  screenshots, stderr 300 bytes (four harmless registry probes).
+- Packaged `main.js`, `window.js`, `stats.js`, `search.css`, `market.css` and
+  the overlay bundle match source; Regex 2 files byte-identical; user state
+  restored; installed 1.0.27.0 running.
+- User feedback on the local candidate: smoothness improvement was barely
+  noticeable. The Trade Search full title-bar drag surface was added next; its
+  first pass missed the custom `.nyxih-select` wrappers around the hidden
+  native selects, so the dropdowns did not open, and the wrappers/fixed menus
+  are now no-drag. The Market Info title bar received the same drag treatment;
+  Refresh, Trader and close stay no-drag. The user confirmed the drag fix.
+- Follow-up tests ruled out software/GPU rendering and the global input hook as
+  the low-frame-feel cause (details below). The user asked to stop that
+  investigation and keep the drag changes.
+
+### Follow-up measurement
+
+- The user reported the smoothness improvement was barely noticeable. Direct
+  frame-pacing checks show hardware GPU compositing is enabled, but both the
+  Nyxih Search window and a plain Electron window measure about 100 fps
+  (10 ms p50) while PoE2 is running; with PoE2 minimised they recover to
+  roughly 125–144 fps.
+- PoE2's `poe2_production_Config.ini` currently has `framerate_limit=100` and
+  `background_framerate_limit=30` enabled, borderless windowed fullscreen and
+  Adaptive vsync. Native-frame, DirectComposition, frame-rate-limit and vsync
+  variants were tested without improving the cadence.
+- Software mode (hardware acceleration/DirectComposition off) felt the same and
+  caused white flicker, so it was reverted. Stopping the global input hook also
+  did not change the feel. A synthetic scroll in the real Search window
+  measured about 109 fps (p95 9.8 ms) with the game running, so list rendering
+  is not the 15 fps bottleneck. The user decided to drop the investigation.
+- **Final 1.0.27** ships the Trade Search/Market Info title-bar dragging, the
+  Trap Rearm filter fix and the small runtime guards. No further compositor
+  changes are included.
+
 ## 1.0.26 - 2026-12-20 — Armour defaults, life aggregation and desecrated styling
 
 ### Requested

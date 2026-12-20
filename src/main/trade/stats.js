@@ -370,6 +370,11 @@ function contextualStatHash(text, options = {}) {
  * @param {{preferLocal?: boolean, game?: 'poe1'|'poe2', ocr?: boolean, fuzzyPool?: Set}} options
  */
 function resolveMod(mod, index, prefer = null, options = {}) {
+  // PoE2 trap bases print "Trap Rearm time is 4 seconds", while the trade
+  // implicit template is singular ("Trap Rearm time is # second").
+  if (/^Trap Rearm time is\s+\d+(?:\.\d+)?\s+seconds$/i.test(String(mod.text || '').trim())) {
+    mod = { ...mod, text: String(mod.text).replace(/\bseconds\b/i, 'second') };
+  }
   const local = Boolean(options.preferLocal);
   const preferred = TYPE_PREFERENCE[prefer || mod.type] || TYPE_PREFERENCE.explicit;
   const requestedType = prefer || mod.type || 'explicit';

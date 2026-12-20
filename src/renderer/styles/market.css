@@ -8,7 +8,8 @@ button, input { font-family: var(--font); }
   box-shadow: var(--shadow), var(--inset-hi);
 }
 .market-top { display: flex; align-items: center; gap: 12px; height: 58px; padding: 0 12px; flex: none; border-bottom: 0; background: linear-gradient(180deg, rgb(var(--surface-head-rgb) / .96), rgb(var(--surface-tail-rgb) / .96)); -webkit-app-region: drag; }
-.market-head-fields, .market-top button, .window-btns { -webkit-app-region: no-drag; }
+.market-head-fields > button,
+.window-btns > button { -webkit-app-region: no-drag; }
 .market-brand { display: flex; align-items: center; gap: 8px; min-width: 130px; }
 .market-brand-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--rail-brand-border); background: radial-gradient(circle at 50% 55%, var(--surface-brand-well), var(--rail-bg) 72%); }
 .market-brand-mark img { width: 20px; height: 20px; object-fit: contain; display: block; }

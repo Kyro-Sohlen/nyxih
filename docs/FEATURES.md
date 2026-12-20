@@ -1,10 +1,24 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.26 (2026-12-20)
+**Status:** current as of 1.0.27 (2026-12-20)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
+
+## 1.0.27 highlights (2026-12-20)
+
+- **Trade Search dragging:** the whole top-bar background now drags, including
+  the empty stretch between the filters and the account button; only the search
+  input, dropdowns, account button and window buttons are non-drag.
+- **Market Info dragging:** the title-bar background, empty stretch and league
+  label drag; Refresh, Trader and the window close button stay clickable.
+- **Trap Rearm filter:** `Trap Rearm time is 4 seconds` now resolves to the
+  singular `Trap Rearm time is # second` implicit trade stat, so it is a normal
+  filter row rather than "read but not filterable". The runtime/window guards
+  investigated for 1.0.27 are documented in
+  [RENDERING-SMOOTHNESS.md](RENDERING-SMOOTHNESS.md), but they did not resolve
+  the game-composition frame-pacing issue.
 
 ## 1.0.26 highlights (2026-12-20)
 
