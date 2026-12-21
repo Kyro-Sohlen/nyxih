@@ -75,11 +75,29 @@
 - All smoke/live tests used isolated `--user-data-dir` copies. The real profile
   settings, linked-account state and Documents/Regex files were not changed.
 
+### Release record — 2026-12-21
+
+- Tag **`v1.0.31`**, release commit **`afb81b10`**, published 2026-12-21 00:41 UTC
+  (01:41 CET): https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.31
+- Release CI run **`50701856376`** succeeded in 5m45s; the release notes were
+  checked and published.
+- Assets verified: setup **145,634,660 bytes** with SHA-512
+  `6OjYGnLKndPKvaROuO84P2bnv3Kt5ldziklvgU+o0MkvPYPflDmD8LBdPfylDu8He3aMEn60k+qVNCP983g5lQ==`
+  matching `latest.yml`; portable **129,959,768 bytes** (`MZ`); blockmap
+  **152,233 bytes**; `latest.yml` **342 bytes** and version 1.0.31. Setup,
+  portable, latest.yml and raw README URLs returned HTTP 200.
+- No backend change: Worker 0.2.0 and migration `0002` remain deployed.
+- The GGG policy-doc correction (`4160447f`) is included in this release. The
+  installed **1.0.31.0** build is the pre-doc candidate; its smoke evidence
+  above covers the same application code.
+
 ### Status
 
-- **Installed local 1.0.31 candidate; not published.** Public stable remains
-  1.0.30. The installed 1.0.31.0 build has the map polish, 7-day hourly history,
-  live refresh and account detection.
+- **Released as 1.0.31 on 2026-12-21.** Public stable is now 1.0.31. The
+  installed 1.0.31.0 build has the map polish, 7-day hourly history, live
+  refresh and account detection. The backend domain remains
+  `services.nyxih.com` (Worker 0.2.0); the policy docs now accurately describe
+  its account, trade and War Atlas endpoints.
 
 ## 1.0.30 - 2026-12-20 — Price Check header, rarity/max-ilvl follow-up and War Atlas
 

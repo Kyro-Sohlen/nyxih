@@ -22,12 +22,19 @@
 
 ---
 
+## 2026-12-21 — Nyxih 1.0.31 released with corrected policy docs
+- **Task / why:** the user approved publishing 1.0.31 as-is on 2026-12-21 and declined moving the Services backend off `services.nyxih.com`.
+- **Changed:** finalized 1.0.31 release metadata and status docs; the corrected GGG policy notes (`4160447f`) ship in this release. Wrote player-facing release notes for the War Atlas zoom/labels, moving links, 7-day hourly history, 5-minute live refresh and account highlight. No app-code or backend changes.
+- **Verified:** final suite **642/642**; overlay audit **129**; data validation **2 valid / 31 warnings**; release-notes checker **ok**. CI run **`50701856376`** succeeded in 5m45s. Downloaded assets verified: setup **145,634,660 bytes** with SHA-512 `6OjYGnLKndPKvaROuO84P2bnv3Kt5ldziklvgU+o0MkvPYPflDmD8LBdPfylDu8He3aMEn60k+qVNCP983g5lQ==` matching `latest.yml`; portable **129,959,768 bytes** (`MZ`); blockmap **152,233 bytes**; `latest.yml` **342 bytes** / version 1.0.31. Setup, portable, latest.yml and raw README returned HTTP 200; custom notes published. Installed 1.0.31.0 remains the pre-doc local candidate; application code is unchanged.
+- **Commit / push:** release **`afb81b10`**, tag **`v1.0.31`**; main and tag pushed. This record commit is pushed on top. Prior docs commits `4160447f` and `428df5c3` are included.
+- **Open / next:** GGG forum-permission email is next. Backend domain intentionally unchanged. History is 7 days only as readings accumulate; league-end archive/purge policy remains open. Installed app is the pre-doc local build; the CI installer has the corrected docs.
+
 ## 2026-12-21 — Updated GGG policy notes for account, trade and War Atlas endpoints
 - **Task / why:** the user asked to update the policy docs before sending the GGG forum-permission request; the old notes incorrectly said Nyxih uses no OAuth and no account data.
 - **Changed:** `Documentation/TOS-NOTES.md` now documents the GGG website login/session, PoE1 `character-window` and PoE2 `internal-api` character paths, trade/live-search endpoints, War Atlas `web.poecdn.com` castle polling, and the mixed User-Agent behaviour, and explicitly flags undocumented-endpoint use as an unresolved GGG policy question. `PRIVACY.md`, `NOTICE.md`, `README.md` and `docs/1.0.0.md` were corrected to match.
 - **Verified:** full suite **642/642**; licensing/account tests pass; no code changes.
-- **Commit / push:** `4160447f`; not pushed. Public main still shows the 1.0.30 docs because the 1.0.31 candidate remains unpushed.
-- **Open / next:** decide whether to publish/push 1.0.31 so GGG sees the corrected docs; the email should use the corrected User-Agent wording.
+- **Commit / push:** `4160447f`; subsequently pushed with 1.0.31 on 2026-12-21.
+- **Open / next:** resolved — published in 1.0.31. The email should use the corrected User-Agent wording.
 
 ## 2026-12-20 — War Atlas 1.0.31 candidate: zoom/labels, live hourly history, animated links, account detection
 - **Task / why:** the user said labels overlapped castle nodes and zoom felt static, asked how much the API exposed, asked for 1-week history in hourly steps, a live 5-minute refresh, and the moving dashed links seen on a webpage. They asked for manual account entry plus automatic recognition from an existing Trade/Services login with a tickbox, and asked why the app and third-party page listed different numbers.

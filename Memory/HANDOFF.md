@@ -1,16 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-21 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.30** — published 2026-12-20 21:01 UTC (22:01 CET)
-**Working tree / main:** local **1.0.31 candidate** at `efdae47c` plus the GGG policy-doc update `4160447f` (unpushed) on top of origin/main `59f86078` (the 1.0.30 release record). War Atlas map/history/live/account polish is in the candidate.
-**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.30`; installed app is the local **1.0.31.0** candidate
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.30
-**Installed app:** 1.0.31.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (the 23:10 local installer, 145,621,071 bytes). The 1.0.31 local candidate adds zoom/collision-free labels, moving rival/attack links, 7-day hourly history, a 5-minute live refresh, and automatic Trade/Services account detection. The live Worker 0.2.0 backend remains deployed.
+**Current published release:** **Nyxih 1.0.31** — published 2026-12-21 00:41 UTC (01:41 CET)
+**Working tree / main:** clean at the **1.0.31 release record**; release commit `afb81b10`, tag `v1.0.31`; both main and tag are pushed. Includes the candidate (`efdae47c`), the GGG policy-doc update (`4160447f`) and its record (`428df5c3`).
+**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.31`; installed app is **1.0.31.0** (the local pre-doc candidate build)
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.31
+**Installed app:** 1.0.31.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (the 23:10 local installer, 145,621,071 bytes), running since 00:58 local. The release CI installer is **145,634,660 bytes** and contains the corrected policy docs; app code is unchanged from the installed candidate. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`.
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
 
-## 1.0.31 — local candidate installed 2026-12-20 (not published)
+## 1.0.31 — released 2026-12-21 (War Atlas zoom, live history and account detection)
 
 - **Requested:** the user found War Atlas labels overlapping nodes and zoom
   looking static, asked whether the API had more, asked for 1-week history in
@@ -42,15 +42,23 @@
   animated rival links, 2 hourly readings, 1 unclaimed, 84% average strength,
   23,791 commanders; manual account highlighted 2 castles. Real profile and
   Documents/Regex were left untouched.
-- **Installer:** `dist/Nyxih-1.0.31-setup.exe` **145,621,071 bytes** (blockmap
-  **152,316**). The 1.0.31 candidate is installed locally but **not pushed or
-  published**; public stable remains 1.0.30.
-- **Commit:** local `efdae47c`; not pushed.
-- **Open / next:** user review of the 1.0.31 candidate. History is 7 days only
-  as readings accumulate; the league-end archive/purge policy is still open.
-  GGG policy docs were corrected on 2026-12-21 and are not pushed; public main
-  still shows the 1.0.30 docs. The GGG forum-permission email is the next step.
-  Ask before publishing 1.0.31.
+- **Published installer:** CI `Nyxih-1.0.31-setup.exe` **145,634,660 bytes**
+  (blockmap **152,233**) with SHA-512
+  `6OjYGnLKndPKvaROuO84P2bnv3Kt5ldziklvgU+o0MkvPYPflDmD8LBdPfylDu8He3aMEn60k+qVNCP983g5lQ==`
+  matching `latest.yml`; portable **129,959,768 bytes** (`MZ`). The local candidate
+  installer was 145,621,071 bytes (blockmap 152,316) and is what is installed;
+  its smoke evidence above covers the same app code. The CI build includes the
+  corrected GGG policy docs and the working repo is clean.
+- **Commits / CI:** release **`afb81b10`**, tag **`v1.0.31`**, CI run
+  **`50701856376`** succeeded in 5m45s. Policy docs were committed in
+  `4160447f` and recorded in `428df5c3`; all are pushed.
+- **Open / next:** 1.0.31 is live. The user approved publishing as-is with the
+  backend domain unchanged; do not move `services.nyxih.com` without a new
+  request. The GGG forum-permission email is the next step. History is 7 days
+  only as readings accumulate; the league-end archive/purge policy is still
+  open. The installed app is the pre-doc local build, so its bundled docs
+  precede the policy correction; the GitHub release/assets have the corrected
+  docs.
 
 ## 1.0.30 — released 2026-12-20
 
