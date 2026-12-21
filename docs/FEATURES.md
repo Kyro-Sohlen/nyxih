@@ -1514,10 +1514,13 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   support/corrupted/disabled state, main group), PoB notes with inline colour
   codes stripped (SolvedExile shares do not include notes), and a passive
   tree summary (allocated node count, mastery count, tree version, class).
-  Art comes from bundled PoE2 icons or the bundled PoE1 visual-identity map
-  (`data/poe1/base-icons.json`, 4,513 bases + 1,393 uniques), then the existing
-  base-icon cache, then a bounded GGG trade lookup cached in
-  `cache/build-icon-cache.json`.
+  Art comes from the high-resolution PoE2 visual-identity manifest
+  (`data/poe2/highres-icons.json`, 212px-class PoE2DB WebPs; 5,016 bases +
+  509 uniques) or the bundled PoE1 visual-identity map
+  (`data/poe1/base-icons.json`, original CDN art; 4,513 bases + 1,393
+  uniques), then old local/cache fallbacks and a bounded GGG trade lookup
+  cached in `cache/build-icon-cache.json`. The Builds CSP allows
+  `cdn.poe2db.tw` for the sharper PoE2 art.
 - **Stats:** cached `<PlayerStat>` values from a PoB export and the
   cached `summary` from a SolvedExile share (Life, Energy Shield, Mana,
   Spirit, DPS, resistances, Effective HP, Armour, Evasion where supplied).

@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const { resolveBuildIcons } = await import('../src/main/build-icons.js');
 
-test('Builds paper-doll icons use bundled PoE2 base and unique art first', async () => {
+test('Builds paper-doll icons prefer the bundled high-resolution PoE2 art', async () => {
   const cacheDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nyxih-build-icons-'));
   try {
     const result = await resolveBuildIcons(
@@ -18,8 +18,14 @@ test('Builds paper-doll icons use bundled PoE2 base and unique art first', async
       { game: 'poe2', league: '', cacheDir }
     );
     assert.equal(result.ok, true);
-    assert.equal(result.icons[0], 'nyxih-icon://base/ancestral-tiara.png');
-    assert.equal(result.icons[1], 'nyxih-icon://base/zerphi-s-serape.png');
+    assert.equal(
+      result.icons[0],
+      'https://cdn.poe2db.tw/image/Art/2DItems/Armours/Helmets/Basetypes/HelmetInt08.webp'
+    );
+    assert.equal(
+      result.icons[1],
+      'https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/ZerphisSerape.webp'
+    );
     assert.equal(result.icons[2], null);
   } finally {
     fs.rmSync(cacheDir, { recursive: true, force: true });

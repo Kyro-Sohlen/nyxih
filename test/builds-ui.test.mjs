@@ -55,6 +55,7 @@ test('Builds renders multi-preset PoB data with right-click item and gem trade a
   assert.match(script, /pb-paper-doll/);
   assert.match(script, /showArtTip/);
   assert.match(html, /id="pb-tip"/);
+  assert.match(html, /cdn\.poe2db\.tw/);
   assert.match(html, /id="pb-side-stats"/);
   assert.doesNotMatch(html, /id="pb-build-list"/);
   assert.match(script, /renderSourceBar/);

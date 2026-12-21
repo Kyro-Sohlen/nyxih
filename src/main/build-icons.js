@@ -17,8 +17,11 @@ const { gameConfig } = require('./trade/game');
 const { request } = require('./trade/http');
 
 const BUNDLED_ICON_FILES = {
-  poe2: path.join(__dirname, '..', '..', 'data', 'poe2', 'base-icons.json'),
-  poe1: path.join(__dirname, '..', '..', 'data', 'poe1', 'base-icons.json')
+  poe2: [
+    path.join(__dirname, '..', '..', 'data', 'poe2', 'base-icons.json'),
+    path.join(__dirname, '..', '..', 'data', 'poe2', 'highres-icons.json')
+  ],
+  poe1: [path.join(__dirname, '..', '..', 'data', 'poe1', 'base-icons.json')]
 };
 const MAX_TRADE_LOOKUPS = 12;
 const bundledIcons = new Map();
@@ -52,8 +55,13 @@ function writeJson(file, value) {
 
 function bundled(game) {
   if (bundledIcons.has(game)) return bundledIcons.get(game);
-  const value = readJson(BUNDLED_ICON_FILES[game], null);
-  const manifest = value && typeof value === 'object' ? value : { base: {}, unique: {} };
+  const manifest = { base: {}, unique: {} };
+  for (const file of BUNDLED_ICON_FILES[game] || []) {
+    const value = readJson(file, null);
+    if (!value || typeof value !== 'object') continue;
+    Object.assign(manifest.base, value.base || {});
+    Object.assign(manifest.unique, value.unique || {});
+  }
   bundledIcons.set(game, manifest);
   return manifest;
 }
@@ -76,7 +84,12 @@ function safeArtUrl(value) {
   if (text.startsWith('nyxih-icon://base/')) return text;
   try {
     const url = new URL(text);
-    if (url.protocol === 'https:' && url.hostname === 'web.poecdn.com') return url.href;
+    if (
+      url.protocol === 'https:' &&
+      (url.hostname === 'web.poecdn.com' || url.hostname === 'cdn.poe2db.tw')
+    ) {
+      return url.href;
+    }
   } catch {
     /* ignore malformed CDN art */
   }
