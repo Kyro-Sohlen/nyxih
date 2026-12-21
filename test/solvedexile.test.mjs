@@ -27,7 +27,13 @@ function sampleBuild() {
       active: 2,
       specs: [
         { title: 'Leveling', treeVersion: '1_0', nodes: [1, 2], masteries: {} },
-        { title: 'Endgame', treeVersion: '1_0', nodes: [1, 2, 3], masteries: { 4: 52395 } }
+        {
+          title: 'Endgame',
+          treeVersion: '1_0',
+          nodes: [1, 2, 3],
+          masteries: { 4: 52395 },
+          sockets: [{ nodeId: 1, itemId: 1 }]
+        }
       ]
     },
     items: {
@@ -179,6 +185,8 @@ test('SolvedExile SEJ1 gzip JSON decodes and maps into the Builds view model', (
   assert.equal(build.skillSets[1].groups[0].gems[1].support, true);
   assert.equal(build.treeSpecs[1].nodeCount, 3);
   assert.equal(build.treeSpecs[1].masteryCount, 1);
+  assert.equal(build.treeSpecs[1].jewels.length, 1);
+  assert.match(build.treeSpecs[1].jewels[0].raw, /Example Helm/);
   assert.equal(build.notes, '');
 });
 

@@ -27,7 +27,9 @@ function xmlWith({ root = 'PathOfBuilding2', notes = 'Level with traps.' } = {})
     <PlayerStat stat="Life" value="2500" />
   </Build>
   <Tree activeSpec="2">
-    <Spec title="Endgame" treeVersion="1_0" nodes="1,2,3,4" masteryEffects="{5,77}" />
+    <Spec title="Endgame" treeVersion="1_0" nodes="1,2,3,4" masteryEffects="{5,77}">
+      <Sockets><Socket nodeId="1" itemId="1" /></Sockets>
+    </Spec>
     <Spec title="Leveling" treeVersion="1_0" nodes="1,2" />
   </Tree>
   <Items activeItemSet="2">
@@ -82,6 +84,8 @@ test('PoB2 XML becomes item, skill and tree presets with cached stats', () => {
   assert.equal(endgameSkills.groups[0].gems[0].quality, 20);
   assert.equal(build.treeSpecs[0].nodeCount, 4);
   assert.equal(build.treeSpecs[0].masteryCount, 1);
+  assert.equal(build.treeSpecs[0].jewels.length, 1);
+  assert.match(build.treeSpecs[0].jewels[0].raw, /Example Trap/);
   assert.equal(build.notes, 'Level with traps.');
 });
 

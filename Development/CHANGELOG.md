@@ -1,5 +1,47 @@
 # Changelog
 
+## Unreleased — after 1.0.31: Builds paper-doll with real item art (2026-12-21)
+
+### Requested
+
+- The user shared the PoE Overlay reference screenshot and said the Builds
+  Items tab was wasting the window on a card grid. They asked for the proper
+  paper-doll layout, real correct item images, a hover popup, and flasks /
+  jewels shown underneath.
+
+### Changed
+
+- Replaced the Items-tab text cards with a PoB/PoE Overlay-style **paper doll**
+  (Weapon 1 / Weapon 1 Swap left, Helmet top-centre, Body Armour centre,
+  Gloves/Boots/Rings/Amulet around it, Belt below, Weapon 2 slots right).
+  Flasks & charms and a **Jewels** row from the current tree spec's socketed
+  jewel ids (PoB `<Sockets><Socket>` and SolvedExile `sockets`) sit underneath.
+- Added **real item art** with rarity borders. New `src/main/build-icons.js`
+  resolves bundled PoE2 base/unique icons first, then the existing
+  price-check base-icon cache, then a bounded/rate-limited GGG trade listing
+  lookup for a genuinely missing base/unique; results are cached in
+  `cache/build-icon-cache.json`. `pobIcons` crosses preload/IPC; the Builds CSP
+  now allows the existing `nyxih-icon://` protocol and `web.poecdn.com`.
+  Magic-item bases are resolved through the trade base list; explicit bases
+  win over the affixed name. Image errors fall back to a labelled slot glyph.
+- Added a PoB-style **hover/focus item tooltip** (slot, rarity-coloured name
+  and base, properties and modifiers, right-click hint) positioned beside the
+  hovered tile. Right-click Trade Search / Copy item text also works for
+  socketed jewels via the general `data-art-item` reference.
+- Docs updated: README, FEATURES and BUILDS describe the paper-doll, art
+  sources/fallbacks and jewel row.
+
+### Verified
+
+- Full suite **667/667**; overlay input audit **129 checks**; `git diff --check`
+  clean. Source smoke: **`SMOKE_OK`**, **91 shots**, **0 renderer errors**,
+  Price open **207/56 ms**, `quickSearchOk`, `warAtlasOk`, `buildsSmokeOk`
+  true. The smoke Builds screen loaded **6/6 real art images**, had the paper
+  doll container, and the hover tooltip for Mjölner appeared.
+- Real SolvedExile preview: **24/24 art images loaded** (17 active-set items +
+  7 socketed jewels), hover tooltip visible with item name/base/mod lines,
+  jewel row 7, clean item Trade text. No release built or published.
+
 ## Unreleased — after 1.0.31: SolvedExile link support (2026-12-21)
 
 ### Requested

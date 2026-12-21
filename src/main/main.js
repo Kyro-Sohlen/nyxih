@@ -9792,9 +9792,25 @@ let priceTrapOk = false;
             buildsTitle = '';
           }
         }
+        let buildsArtImages = 0;
+        let buildsArtLoaded = 0;
+        const artStarted = Date.now();
+        while (Date.now() - artStarted < 7000) {
+          const artState = await buildsWindow.webContents.executeJavaScript(`({
+            count: document.querySelectorAll('.pb-art-img').length,
+            loaded: [...document.querySelectorAll('.pb-art-img')].filter((img) => img.complete && img.naturalWidth > 0).length
+          })`);
+          buildsArtImages = artState.count;
+          buildsArtLoaded = artState.loaded;
+          if (buildsArtImages >= 6 && buildsArtLoaded >= 6) break;
+          await wait(120);
+        }
         const buildsInitial = await buildsWindow.webContents.executeJavaScript(`({
           title: document.querySelector('.pb-build-title')?.textContent.trim() || '',
-          items: document.querySelectorAll('.pb-item-card').length,
+          items: document.querySelectorAll('#pb-main [data-art-item]').length,
+          artImages: ${buildsArtImages},
+          loadedImages: ${buildsArtLoaded},
+          doll: Boolean(document.querySelector('.pb-paper-doll')),
           tabs: document.querySelectorAll('[data-build-tab]').length,
           presets: [...document.querySelectorAll('[data-common-preset] option')].map((option) => option.value),
           activePreset: document.querySelector('[data-common-preset]')?.value || '',
@@ -9804,6 +9820,17 @@ let priceTrapOk = false;
           saved: Boolean(localStorage.getItem('nyxih.pobBuilds.v1'))
         })`);
         await capture(buildsWindow, 'builds-items');
+        await buildsWindow.webContents.executeJavaScript(
+          "document.querySelector('#pb-main [data-art-item]')?.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })); true"
+        );
+        await wait(100);
+        const buildsTip = await buildsWindow.webContents.executeJavaScript(`({
+          hidden: document.getElementById('pb-tip')?.hidden ?? true,
+          text: document.getElementById('pb-tip')?.textContent.replace(/\\s+/g, ' ').trim() || ''
+        })`);
+        await buildsWindow.webContents.executeJavaScript(
+          "document.querySelector('#pb-main [data-art-item]')?.dispatchEvent(new MouseEvent('mouseout', { bubbles: true })); true"
+        );
 
         await buildsWindow.webContents.executeJavaScript(`(() => {
           const select = document.querySelector('[data-common-preset]');
@@ -9814,7 +9841,7 @@ let priceTrapOk = false;
         })()`);
         await wait(180);
         const buildsLeveling = await buildsWindow.webContents.executeJavaScript(`({
-          items: document.querySelectorAll('.pb-item-card').length,
+          items: document.querySelectorAll('#pb-main [data-art-item]').length,
           activeItemSet: document.querySelector('[data-item-set]')?.selectedOptions[0]?.textContent || '',
           statNote: document.querySelector('.pb-stat-note')?.textContent.trim() || ''
         })`);
@@ -9872,6 +9899,11 @@ let priceTrapOk = false;
         buildsSmokeOk =
           buildsInitial.title === 'Shadow · Cluster Trap' &&
           buildsInitial.items === 6 &&
+          buildsInitial.artImages === 6 &&
+          buildsInitial.loadedImages === 6 &&
+          buildsInitial.doll &&
+          !buildsTip.hidden &&
+          buildsTip.text.includes('Mjölner') &&
           buildsInitial.tabs === 4 &&
           buildsInitial.presets.includes('Leveling') &&
           buildsInitial.presets.includes('Endgame') &&
@@ -9898,6 +9930,7 @@ let priceTrapOk = false;
           !buildsNotes.text.includes('^x');
         console.log('SMOKE_BUILDS', {
           buildsInitial,
+          buildsTip,
           buildsLeveling,
           buildsGems,
           buildsGemMenu,

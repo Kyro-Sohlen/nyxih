@@ -149,6 +149,7 @@ contextBridge.exposeInMainWorld('nyxih', {
   onBuildsOpen: listen('nyxih:builds:open'),
   pobDecode: (payload) => ipcRenderer.invoke('nyxih:pob:decode', payload || {}),
   pobTrade: (payload) => ipcRenderer.invoke('nyxih:pob:trade-item', payload || {}),
+  pobIcons: (payload) => ipcRenderer.invoke('nyxih:pob:icons', payload || {}),
   openServices: (payload) => ipcRenderer.invoke('nyxih:services:open', payload || {}),
   openGggAccount: () => ipcRenderer.invoke('nyxih:ggg:open-account'),
   closeServices: () => ipcRenderer.invoke('nyxih:services:close'),

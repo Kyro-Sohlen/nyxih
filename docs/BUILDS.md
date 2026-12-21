@@ -47,9 +47,24 @@ preset's DPS.
   When all three share titles (for example `Leveling`, `Maps`, `Endgame`), a
   **Preset** dropdown selects the matching combination. The **Items**, **Tree**
   and **Skills** dropdowns remain available for independent mixing.
-- **Items:** a gear grid for the selected item set with slot, rarity-coloured
-  name, base type and a **Trade** button. **Right-click** an item for *Search
-  item on Trade* and *Copy item text*.
+- **Items:** a PoB/PoE Overlay-style paper-doll layout instead of a text-card
+  grid. **Weapon 1 / Weapon 1 Swap** are on the left, **Weapon 2 / Weapon 2
+  Swap** on the right, with Helmet top-centre, Body Armour in the middle,
+  Gloves, Boots, Rings and Amulet around it and Belt below. **Flasks & charms**
+  sit in a compact row under the gear, followed by a **Jewels** row populated
+  from the tree spec's socketed jewel item ids (PoB `<Sockets><Socket>` and
+  SolvedExile `sockets`). Each equipped tile shows its real rarity-bordered
+  item art. Hover or keyboard-focus shows the PoB-style item tooltip (slot,
+  rarity-coloured name/base and stat lines); **right-click** opens
+  *Search item on Trade* / *Copy item text*. Rare/magic gear uses its base
+  art, uniques use their own art, and missing art falls back to a labelled
+  slot glyph rather than inventing an image.
+- **Item art sources:** bundled PoE2 base/unique PNGs first, the existing
+  trade price-check base-icon cache second, then a bounded, rate-limited GGG
+  trade search/fetch (one listing search per unseen base/unique, cached in
+  `cache/build-icon-cache.json`). Icon URLs use the existing `nyxih-icon://`
+  protocol or `web.poecdn.com`; the Builds window CSP allows both. PoE1 uses
+  cached/trade-fetched art because there is no bundled PoE1 icon manifest yet.
 - **Skill Gems:** every skill group and gem with level, quality, support /
   corrupted / disabled state and main-skill marking. **Right-click** a gem for
   *Search gem on Trade* and *Copy gem text*; a compact **Trade** button is also

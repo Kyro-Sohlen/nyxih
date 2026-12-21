@@ -174,6 +174,19 @@ export function parseSolvedExileBuild(data, meta = null) {
           ? masteries.length
           : Object.keys(masteries).length
         : 0;
+    const jewels = (Array.isArray(spec.sockets) ? spec.sockets : [])
+      .filter(
+        (socket) =>
+          socket &&
+          socket.itemId &&
+          String(socket.itemId) !== '0' &&
+          rawById.has(String(socket.itemId))
+      )
+      .map((socket) => ({
+        nodeId: String(socket.nodeId ?? ''),
+        itemId: String(socket.itemId),
+        raw: rawById.get(String(socket.itemId))
+      }));
     return {
       id: String(index + 1),
       title: String(spec.title || `Tree ${index + 1}`),
@@ -183,6 +196,7 @@ export function parseSolvedExileBuild(data, meta = null) {
       nodeCount: nodeIds.length,
       nodeIds,
       masteryCount,
+      jewels,
       url: ''
     };
   });

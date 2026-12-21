@@ -20,6 +20,7 @@ const {
   listingSearchQuery
 } = require('./trade/client');
 const { decodePobInput, gemItemText, preparePobItemText } = require('./pob');
+const { resolveBuildIcons } = require('./build-icons');
 const { fetchItemInfo } = require('./trade/item-info');
 const { cooldownFor, lastRateFor, tradeBudget } = require('./trade/http');
 const library = require('./library');
@@ -260,6 +261,29 @@ function registerIpc(ctx) {
       return { ok: true, game, league: result.league || league };
     } catch (error) {
       return { ok: false, message: error?.message || 'Trade Search could not be opened.' };
+    }
+  });
+
+  ipcMain.handle('nyxih:pob:icons', async (_event, payload = {}) => {
+    const game = payload.game === 'poe1' ? 'poe1' : 'poe2';
+    const settings = ctx.settings.get();
+    const savedForGame =
+      settings.trade?.leagues?.[game] ||
+      (settings.trade?.game === game ? settings.trade?.league : '') ||
+      '';
+    const items = (Array.isArray(payload.items) ? payload.items : []).slice(0, 80).map((item) => ({
+      rarity: typeof item?.rarity === 'string' ? item.rarity.slice(0, 16) : 'normal',
+      name: typeof item?.name === 'string' ? item.name.slice(0, 160) : '',
+      baseType: typeof item?.baseType === 'string' ? item.baseType.slice(0, 160) : ''
+    }));
+    try {
+      return await resolveBuildIcons(items, {
+        game,
+        league: savedForGame || 'Standard',
+        cacheDir: path.join(app.getPath('userData'), 'cache')
+      });
+    } catch {
+      return { ok: true, icons: new Array(items.length).fill(null) };
     }
   });
 

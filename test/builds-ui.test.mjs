@@ -26,6 +26,7 @@ test('Builds is a real Companion rail window with bounded settings and overlay b
   assert.match(preload, /openBuilds: \(\) => ipcRenderer\.invoke\('nyxih:builds:open'\)/);
   assert.match(preload, /pobDecode: \(payload\) => ipcRenderer\.invoke\('nyxih:pob:decode'/);
   assert.match(preload, /pobTrade: \(payload\) => ipcRenderer\.invoke\('nyxih:pob:trade-item'/);
+  assert.match(preload, /pobIcons: \(payload\) => ipcRenderer\.invoke\('nyxih:pob:icons'/);
   assert.match(bundles, /nyxih-builds/);
 });
 
@@ -42,13 +43,18 @@ test('Builds renders multi-preset PoB data with right-click item and gem trade a
   assert.match(script, /data-item-set/);
   assert.match(script, /data-tree-spec/);
   assert.match(script, /data-skill-set/);
-  assert.match(script, /data-slot-index/);
+  assert.match(script, /data-art-item/);
+  assert.match(script, /pb-paper-doll/);
+  assert.match(script, /showArtTip/);
+  assert.match(html, /id="pb-tip"/);
   assert.match(script, /data-gem-key/);
   assert.match(script, /contextmenu/);
   assert.match(script, /kind: 'gem'/);
   assert.match(script, /kind: 'item'/);
   assert.match(script, /Cached PoB stats are saved only for the active preset/);
-  assert.match(css, /\.pb-item-grid\s*\{/);
+  assert.match(css, /\.pb-paper-doll\s*\{/);
+  assert.match(css, /\.pb-art-row-jewel\s+\.pb-art-slot\s*\{/);
+  assert.match(css, /\.pb-item-tip\s*\{/);
   assert.match(css, /\.pb-gem-row\s*\{/);
   assert.match(css, /\.pb-tree-card\s*\{/);
 });

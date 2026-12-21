@@ -1489,11 +1489,16 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   three categories share titles (for example Leveling, Early mapping, Endgame,
   Ubers), a Preset dropdown chooses the matching combination. The individual
   Items, Tree and Skills dropdowns remain for custom mixes.
-- **Build view:** gear cards by slot and rarity with item name/base, skill
-  groups and gems (level, quality, support/corrupted/disabled state, main
-  group), PoB notes with inline colour codes stripped (SolvedExile shares
-  do not include notes), and a passive tree
-  summary (allocated node count, mastery count, tree version, class).
+- **Build view:** a real-art, rarity-bordered paper-doll for the selected item
+  set (weapons left/right, helmet/body/gloves/boots/rings/amulet/belt around
+  them), then Flasks & charms and a Jewels row from the tree spec's socketed
+  jewel ids. Hover/keyboard-focus shows a PoB-style item tooltip; right-click
+  opens item Trade Search / copy. Skill groups and gems (level, quality,
+  support/corrupted/disabled state, main group), PoB notes with inline colour
+  codes stripped (SolvedExile shares do not include notes), and a passive
+  tree summary (allocated node count, mastery count, tree version, class).
+  Art comes from bundled PoE2 icons, the existing base-icon cache, then a
+  bounded GGG trade lookup cached in `cache/build-icon-cache.json`.
 - **Stats:** cached `<PlayerStat>` sidebar values from a PoB export and the
   cached `summary` from a SolvedExile share (Life, Energy Shield, Mana,
   Spirit, DPS, resistances, Effective HP, Armour, Evasion where supplied).

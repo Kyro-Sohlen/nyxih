@@ -157,13 +157,24 @@ function parseSkillSets(skillsRoot) {
   });
 }
 
-function parseTreeSpecs(treeRoot) {
+function parseTreeSpecs(treeRoot, rawItems) {
   return children(treeRoot, 'Spec').map((node, index) => {
     const nodeIds = attr(node, 'nodes', '')
       .split(',')
       .map((value) => Number(value.trim()))
       .filter((value) => Number.isFinite(value));
     const masteryText = attr(node, 'masteryEffects', '');
+    const jewelItems = [];
+    for (const socket of children(first(node, 'Sockets'), 'Socket')) {
+      const itemId = attr(socket, 'itemId');
+      const raw = rawItems?.get(itemId);
+      if (!itemId || itemId === '0' || !raw) continue;
+      jewelItems.push({
+        nodeId: attr(socket, 'nodeId', ''),
+        itemId,
+        raw
+      });
+    }
     return {
       id: String(index + 1),
       title: attr(node, 'title', `Tree ${index + 1}`),
@@ -173,6 +184,7 @@ function parseTreeSpecs(treeRoot) {
       nodeCount: nodeIds.length,
       nodeIds,
       masteryCount: (masteryText.match(/\{\d+,\d+\}/g) || []).length,
+      jewels: jewelItems,
       url: text(first(node, 'URL')).trim()
     };
   });
@@ -213,7 +225,7 @@ export function parsePobBuild(xml) {
   const skillsRoot = first(root, 'Skills');
   const skillSets = parseSkillSets(skillsRoot);
   const treeRoot = first(root, 'Tree');
-  const treeSpecs = parseTreeSpecs(treeRoot);
+  const treeSpecs = parseTreeSpecs(treeRoot, rawItems);
 
   return {
     game,

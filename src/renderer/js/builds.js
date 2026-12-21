@@ -38,6 +38,23 @@ const state = {
   toastTimer: null
 };
 
+const artIconCache = new Map();
+const artIconPending = new Set();
+const ART_AREA_ORDER = [
+  'w1',
+  'w1s',
+  'w2',
+  'w2s',
+  'helmet',
+  'body',
+  'gloves',
+  'boots',
+  'amulet',
+  'ring1',
+  'ring2',
+  'belt'
+];
+
 function byId(id) {
   return document.getElementById(id);
 }
@@ -328,44 +345,204 @@ function slotsWithIndex(slots) {
   return slots.map((slot, index) => ({ ...slot, index, summary: summarizePobItem(slot.raw) }));
 }
 
-function slotGroup(name) {
-  if (/jewel/i.test(name)) return 'Jewels';
-  if (/flask|charm/i.test(name)) return 'Flasks & charms';
-  return 'Equipment';
+function artIconKey(summary, game) {
+  return `${game}|${summary.rarity}|${summary.name}|${summary.baseType}`;
 }
 
-function itemTradeButton(index) {
-  return `<button class="pb-card-trade" type="button" data-trade-item="${index}" title="Search this item on Trade">Trade</button>`;
+function artIconUrl(summary, game) {
+  return artIconCache.get(artIconKey(summary, game)) || '';
+}
+
+function artAreaFor(name) {
+  const key = String(name || '').trim().toLowerCase();
+  if (key === 'weapon 1') return 'w1';
+  if (key === 'weapon 1 swap') return 'w1s';
+  if (key === 'weapon 2') return 'w2';
+  if (key === 'weapon 2 swap') return 'w2s';
+  if (key === 'helmet') return 'helmet';
+  if (key === 'body armour' || key === 'body armor') return 'body';
+  if (key === 'gloves') return 'gloves';
+  if (key === 'boots') return 'boots';
+  if (key === 'amulet') return 'amulet';
+  if (key === 'ring 1') return 'ring1';
+  if (key === 'ring 2') return 'ring2';
+  if (key === 'belt') return 'belt';
+  return '';
+}
+
+function collectArtEntries(data) {
+  const set = currentItemSet(data);
+  const entries = slotsWithIndex(set?.slots || []).map((slot) => ({
+    ref: `slot:${slot.index}`,
+    kind: 'slot',
+    slotName: slot.name,
+    raw: slot.raw,
+    summary: slot.summary
+  }));
+  const tree = currentTreeSpec(data);
+  for (const [index, jewel] of (Array.isArray(tree?.jewels) ? tree.jewels : []).entries()) {
+    entries.push({
+      ref: `jewel:${index}`,
+      kind: 'jewel',
+      slotName: 'Jewel',
+      raw: jewel.raw,
+      summary: summarizePobItem(jewel.raw)
+    });
+  }
+  return entries;
+}
+
+function artEntryForRef(data, ref) {
+  const [kind, rawIndex] = String(ref || '').split(':');
+  const index = Number(rawIndex);
+  if (!Number.isInteger(index) || index < 0) return null;
+  if (kind === 'slot') {
+    const set = currentItemSet(data);
+    const slot = set?.slots?.[index];
+    if (!slot) return null;
+    return {
+      ref,
+      kind: 'slot',
+      slotName: slot.name,
+      raw: slot.raw,
+      summary: summarizePobItem(slot.raw)
+    };
+  }
+  if (kind === 'jewel') {
+    const jewel = currentTreeSpec(data)?.jewels?.[index];
+    if (!jewel) return null;
+    return {
+      ref,
+      kind: 'jewel',
+      slotName: 'Jewel',
+      raw: jewel.raw,
+      summary: summarizePobItem(jewel.raw)
+    };
+  }
+  return null;
+}
+
+function artGlyph(slotName) {
+  const key = String(slotName || '').toLowerCase();
+  if (key.startsWith('weapon')) return 'W';
+  if (key.startsWith('flask')) return 'F';
+  if (key.startsWith('charm')) return 'C';
+  if (key.startsWith('ring')) return 'R';
+  if (key.startsWith('jewel')) return 'J';
+  if (key.startsWith('gloves')) return 'G';
+  if (key.startsWith('boots')) return 'B';
+  if (key.startsWith('helmet')) return 'H';
+  if (key.startsWith('amulet')) return 'A';
+  if (key.startsWith('belt')) return 'B';
+  return '◆';
+}
+
+function renderArtTile(entry, game, extraClass = '') {
+  const summary = entry.summary;
+  const rarity = ['normal', 'magic', 'rare', 'unique'].includes(summary.rarity)
+    ? summary.rarity
+    : 'normal';
+  const icon = artIconUrl(summary, game);
+  const label = `${entry.slotName} · ${summary.name}${
+    summary.baseType !== summary.name ? ` · ${summary.baseType}` : ''
+  }`;
+  return `<div class="pb-art-slot rarity-${rarity}${icon ? ' has-art' : ''}${extraClass ? ` ${extraClass}` : ''}"
+    data-art-item="${esc(entry.ref)}" data-art-slot="${esc(entry.slotName)}" tabindex="0" role="button"
+    aria-label="${esc(label)}. Right-click to search Trade">
+    ${
+      icon
+        ? `<img class="pb-art-img" src="${esc(icon)}" alt="" draggable="false" decoding="async" />`
+        : `<span class="pb-art-fallback" aria-hidden="true">${artGlyph(entry.slotName)}</span><span class="pb-art-fallback-name">${esc(entry.slotName)}</span>`
+    }
+  </div>`;
+}
+
+function renderArtRow(label, entries, variant, game) {
+  if (!entries.length) return '';
+  return `<div class="pb-art-row pb-art-row-${variant}">
+    <span class="pb-art-row-label">${esc(label)}</span>
+    <div class="pb-art-row-items">${entries.map((entry) => renderArtTile(entry, game)).join('')}</div>
+  </div>`;
 }
 
 function renderItems(data) {
-  const set = currentItemSet(data);
-  const slots = slotsWithIndex(set?.slots || []);
-  if (!slots.length) return '<div class="pb-empty-note">This item preset has no gear.</div>';
-  const groups = new Map();
-  for (const slot of slots) {
-    const name = slotGroup(slot.name);
-    if (!groups.has(name)) groups.set(name, []);
-    groups.get(name).push(slot);
+  const entries = collectArtEntries(data);
+  if (!entries.length) return '<div class="pb-empty-note">This item preset has no gear.</div>';
+  const areas = new Map();
+  const flasksAndCharms = [];
+  const jewels = [];
+  const other = [];
+  for (const entry of entries) {
+    const area = entry.kind === 'slot' ? artAreaFor(entry.slotName) : '';
+    if (area) {
+      areas.set(area, entry);
+    } else if (entry.kind === 'jewel' || /jewel/i.test(entry.slotName)) {
+      jewels.push(entry);
+    } else if (/flask|charm/i.test(entry.slotName)) {
+      flasksAndCharms.push(entry);
+    } else {
+      other.push(entry);
+    }
   }
-  return [...groups.entries()]
-    .map(
-      ([name, groupSlots]) => `<h3 class="pb-section-title">${esc(name)} <span class="pb-badge">${groupSlots.length}</span></h3>
-      <div class="pb-item-grid">
-        ${groupSlots
-          .map((slot) => {
-            const summary = slot.summary;
-            return `<article class="pb-item-card rarity-${esc(summary.rarity)}" data-slot-index="${slot.index}" title="Right-click to search this item on Trade">
-              <span class="pb-item-slot">${esc(slot.name)}</span>
-              ${itemTradeButton(slot.index)}
-              <div class="pb-item-name">${esc(summary.name)}</div>
-              <div class="pb-item-base">${esc(summary.baseType !== summary.name ? summary.baseType : '')}</div>
-            </article>`;
-          })
-          .join('')}
-      </div>`
-    )
+  const equipment = ART_AREA_ORDER.filter((area) => areas.has(area))
+    .map((area) => renderArtTile(areas.get(area), data.game, `pb-area-${area}`))
     .join('');
+  return `<div class="pb-paper">
+    ${equipment ? `<div class="pb-paper-doll" aria-label="Equipment">${equipment}</div>` : ''}
+    ${renderArtRow('Flasks & charms', flasksAndCharms, 'flask', data.game)}
+    ${renderArtRow('Jewels', jewels, 'jewel', data.game)}
+    ${renderArtRow('Other', other, 'other', data.game)}
+  </div>`;
+}
+
+async function hydrateArtIcons(build) {
+  const data = build?.data;
+  if (!data) return;
+  const descriptors = new Map();
+  for (const entry of collectArtEntries(data)) {
+    const summary = entry.summary;
+    const key = artIconKey(summary, data.game);
+    if (!descriptors.has(key)) {
+      descriptors.set(key, {
+        rarity: summary.rarity,
+        name: summary.name,
+        baseType: summary.baseType
+      });
+    }
+  }
+  const missing = [...descriptors.entries()].filter(
+    ([key]) => !artIconCache.has(key) && !artIconPending.has(key)
+  );
+  if (!missing.length) return;
+  if (!window.nyxih?.pobIcons) {
+    for (const [key] of descriptors) {
+      if (!artIconCache.has(key)) artIconCache.set(key, null);
+    }
+    return;
+  }
+  for (const [key] of missing) artIconPending.add(key);
+  let changed = false;
+  try {
+    const result = await window.nyxih.pobIcons({
+      game: data.game,
+      items: missing.map(([, descriptor]) => descriptor)
+    });
+    for (let index = 0; index < missing.length; index += 1) {
+      const [key] = missing[index];
+      const url = result?.ok && Array.isArray(result.icons) ? result.icons[index] || null : null;
+      artIconCache.set(key, url);
+      if (url) changed = true;
+    }
+  } catch {
+    for (const [key] of missing) artIconCache.set(key, null);
+  } finally {
+    for (const [key] of missing) artIconPending.delete(key);
+    // Icon keys are global (game + rarity + name/base). A previous build's
+    // in-flight response can still be the one that fills the current build's
+    // cache after a quick selection/import, so redraw the current window rather
+    // than tying the redraw to this particular data object.
+    if (changed && state.tab === 'items' && selectedBuild()) renderMain();
+  }
 }
 
 function gemClipboardText(gem) {
@@ -494,12 +671,13 @@ function renderTabs(data) {
 
 function renderMain() {
   const host = byId('pb-main');
+  hideArtTip();
   const build = selectedBuild();
   if (!build) {
     host.innerHTML = `<div class="pb-empty">
       <div class="pb-empty-mark" aria-hidden="true">▤</div>
       <h2>Bring a build</h2>
-      <p>Import a Path of Building code or a pobb.in link to view gear, gems and notes here. Right-click an item or gem to search Trade.</p>
+      <p>Import a Path of Building code, a pobb.in link or a SolvedExile link to view gear, gems and notes here. Right-click an item or gem to search Trade.</p>
       <button class="pb-btn pb-btn-accent" type="button" data-open-import>Import build</button>
     </div>`;
     return;
@@ -517,6 +695,7 @@ function renderMain() {
     ${renderPresets(data)}
     ${renderTabs(data)}
     <section class="pb-content" role="tabpanel">${content}</section>`;
+  if (state.tab === 'items') void hydrateArtIcons(build);
 }
 
 function renderList() {
@@ -624,18 +803,18 @@ async function runTrade(payload, workingMessage) {
   }
 }
 
-async function tradeItem(index) {
+async function tradeItem(ref) {
   const build = selectedBuild();
   if (!build) return;
-  const slot = currentItemSet(build.data)?.slots?.[index];
-  if (!slot) return;
-  const summary = summarizePobItem(slot.raw);
+  const entry = artEntryForRef(build.data, ref);
+  if (!entry) return;
+  const summary = entry.summary;
   await runTrade(
     {
       kind: 'item',
       game: build.data.game,
-      itemText: slot.raw,
-      label: `${summary.name} · ${slot.name}`
+      itemText: entry.raw,
+      label: `${summary.name} · ${entry.slotName}`
     },
     `Preparing Trade Search for ${summary.name}…`
   );
@@ -665,14 +844,14 @@ async function tradeGem(key) {
   );
 }
 
-function openItemMenu(index, x, y) {
+function openItemMenu(ref, x, y) {
   const build = selectedBuild();
   if (!build) return;
-  const slot = currentItemSet(build.data)?.slots?.[index];
-  if (!slot) return;
-  state.menu = { kind: 'item', index };
-  const summary = summarizePobItem(slot.raw);
-  showMenu(x, y, `${slot.name} · ${summary.name}`, [
+  const entry = artEntryForRef(build.data, ref);
+  if (!entry) return;
+  state.menu = { kind: 'item', target: ref };
+  hideArtTip();
+  showMenu(x, y, `${entry.slotName} · ${entry.summary.name}`, [
     { id: 'trade', label: 'Search item on Trade', hint: 'GGG' },
     { id: 'copy', label: 'Copy item text' }
   ]);
@@ -685,6 +864,7 @@ function openGemMenu(key, x, y) {
   const gem = currentSkillSet(build.data)?.groups?.[groupIndex]?.gems?.[gemIndex];
   if (!gem) return;
   state.menu = { kind: 'gem', key };
+  hideArtTip();
   showMenu(x, y, `${gem.name} · Lv ${gem.level}`, [
     { id: 'trade', label: 'Search gem on Trade', hint: 'GGG' },
     { id: 'copy', label: 'Copy gem text' }
@@ -698,10 +878,10 @@ async function handleMenuAction(action) {
   const build = selectedBuild();
   if (!build) return;
   if (target.kind === 'item') {
-    if (action === 'trade') await tradeItem(target.index);
+    if (action === 'trade') await tradeItem(target.target);
     else if (action === 'copy') {
-      const slot = currentItemSet(build.data)?.slots?.[target.index];
-      if (slot) await copyText(slot.raw, 'Item text copied.');
+      const entry = artEntryForRef(build.data, target.target);
+      if (entry) await copyText(entry.raw, 'Item text copied.');
     }
     return;
   }
@@ -712,10 +892,88 @@ async function handleMenuAction(action) {
   else if (action === 'copy') await copyText(gemClipboardText(gem), 'Gem text copied.');
 }
 
+function artTooltipHtml(entry) {
+  const summary = entry.summary;
+  const lines = String(entry.raw || '')
+    .replace(/\r/g, '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+  const rarityIndex = lines.findIndex((line) => /^Rarity:/i.test(line));
+  const after = lines.slice(rarityIndex >= 0 ? rarityIndex + 1 : 0);
+  let cursor = 0;
+  if (after[cursor] === summary.name) cursor += 1;
+  if (summary.baseType !== summary.name && after[cursor] === summary.baseType) cursor += 1;
+  const body = after
+    .slice(cursor)
+    .filter(
+      (line) =>
+        line !== '--------' &&
+        !/^Implicits:\s*\d+\s*$/i.test(line) &&
+        !/^Item Class:/i.test(line)
+    );
+  const bodyHtml = body
+    .map((line) => {
+      let className = 'pb-tip-line';
+      if (
+        /^(Quality|Energy Shield|Evasion|Armour|Ward|Item Level|Requires|Level|Sockets|Str|Dex|Int):/i.test(
+          line
+        )
+      ) {
+        className += ' is-prop';
+      }
+      if (/^(Corrupted|Mirrored|Unidentified|Twice Corrupted)$/i.test(line)) {
+        className += ' is-status';
+      }
+      return `<div class="${className}">${esc(line)}</div>`;
+    })
+    .join('');
+  return `<div class="pb-tip-rarity rarity-${esc(summary.rarity)}">
+      <div class="pb-tip-kind">${esc(entry.slotName)}</div>
+      <div class="pb-tip-name">${esc(summary.name)}</div>
+      ${summary.baseType !== summary.name ? `<div class="pb-tip-base">${esc(summary.baseType)}</div>` : ''}
+    </div>
+    ${bodyHtml ? `<div class="pb-tip-body">${bodyHtml}</div>` : ''}
+    <div class="pb-tip-hint">Right-click to search Trade</div>`;
+}
+
+function showArtTip(art) {
+  const build = selectedBuild();
+  const tip = byId('pb-tip');
+  if (!build || !tip || !art) return;
+  const entry = artEntryForRef(build.data, art.dataset.artItem || '');
+  if (!entry) {
+    hideArtTip();
+    return;
+  }
+  tip.innerHTML = artTooltipHtml(entry);
+  tip.className = `pb-item-tip rarity-${esc(entry.summary.rarity)}`;
+  tip.hidden = false;
+  const rect = art.getBoundingClientRect();
+  const width = tip.offsetWidth;
+  const height = tip.offsetHeight;
+  const viewportWidth = window.innerWidth;
+  const viewportHeight = window.innerHeight;
+  let left = rect.right + 12;
+  if (left + width > viewportWidth - 8) left = rect.left - width - 12;
+  left = Math.max(8, Math.min(left, viewportWidth - width - 8));
+  let top = rect.top;
+  if (top + height > viewportHeight - 8) top = viewportHeight - height - 8;
+  top = Math.max(8, top);
+  tip.style.left = `${Math.round(left)}px`;
+  tip.style.top = `${Math.round(top)}px`;
+}
+
+function hideArtTip() {
+  const tip = byId('pb-tip');
+  if (tip) tip.hidden = true;
+}
+
 function openImportModal() {
   const modal = byId('pb-import-modal');
   if (!modal) return;
   hideMenu();
+  hideArtTip();
   modal.hidden = false;
   const status = byId('pb-import-status');
   if (status) {
@@ -873,11 +1131,6 @@ function bindEvents() {
       renderMain();
       return;
     }
-    const itemTrade = event.target.closest?.('[data-trade-item]');
-    if (itemTrade) {
-      void tradeItem(Number(itemTrade.dataset.tradeItem));
-      return;
-    }
     const gemTrade = event.target.closest?.('[data-trade-gem]');
     if (gemTrade) {
       void tradeGem(gemTrade.dataset.tradeGem);
@@ -937,10 +1190,10 @@ function bindEvents() {
   });
 
   document.addEventListener('contextmenu', (event) => {
-    const item = event.target.closest?.('#pb-main [data-slot-index]');
+    const item = event.target.closest?.('#pb-main [data-art-item]');
     if (item) {
       event.preventDefault();
-      openItemMenu(Number(item.dataset.slotIndex), event.clientX, event.clientY);
+      openItemMenu(item.dataset.artItem, event.clientX, event.clientY);
       return;
     }
     const gem = event.target.closest?.('#pb-main [data-gem-key]');
@@ -950,11 +1203,60 @@ function bindEvents() {
     }
   });
 
-  document.addEventListener('scroll', hideMenu, true);
-  window.addEventListener('resize', hideMenu);
+  document.addEventListener('mouseover', (event) => {
+    const art = event.target.closest?.('#pb-main [data-art-item]');
+    if (!art || art.contains(event.relatedTarget)) return;
+    showArtTip(art);
+  });
+  document.addEventListener('mouseout', (event) => {
+    const art = event.target.closest?.('#pb-main [data-art-item]');
+    if (!art || art.contains(event.relatedTarget)) return;
+    hideArtTip();
+  });
+  document.addEventListener('focusin', (event) => {
+    const art = event.target.closest?.('#pb-main [data-art-item]');
+    if (art) showArtTip(art);
+  });
+  document.addEventListener('focusout', (event) => {
+    if (event.target.closest?.('#pb-main [data-art-item]')) hideArtTip();
+  });
+  document.addEventListener(
+    'error',
+    (event) => {
+      const img = event.target;
+      if (!img?.classList?.contains('pb-art-img')) return;
+      const art = img.closest?.('[data-art-item]');
+      if (!art) return;
+      const slotName = art.dataset.artSlot || 'Item';
+      art.classList.remove('has-art');
+      img.remove();
+      const fallback = document.createElement('span');
+      fallback.className = 'pb-art-fallback';
+      fallback.setAttribute('aria-hidden', 'true');
+      fallback.textContent = artGlyph(slotName);
+      const name = document.createElement('span');
+      name.className = 'pb-art-fallback-name';
+      name.textContent = slotName;
+      art.append(fallback, name);
+    },
+    true
+  );
+  document.addEventListener(
+    'scroll',
+    () => {
+      hideMenu();
+      hideArtTip();
+    },
+    true
+  );
+  window.addEventListener('resize', () => {
+    hideMenu();
+    hideArtTip();
+  });
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
     if (state.menu) hideMenu();
+    else if (!byId('pb-tip')?.hidden) hideArtTip();
     else if (!byId('pb-import-modal')?.hidden) closeImportModal();
   });
 
