@@ -2,13 +2,41 @@
 
 **Last updated:** 2026-12-21 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.31** — published 2026-12-21 00:41 UTC (01:41 CET)
-**Working tree / main:** local commits on top of the 1.0.31 release record, latest **`b9ab0575`** (SolvedExile support) after `c83c82a0` (record) and `5e9ca2bd` (original feature batch); not pushed. Published release remains the 1.0.31 tag (`afb81b10`). All this work is unreleased and intentionally still says 1.0.31 in version metadata.
+**Working tree / main:** local commits on top of the 1.0.31 release record, latest **`cd35d88f`** (paper-doll UI/art pass) after `dd69ea43`, `b9ab0575` (SolvedExile), `c83c82a0` and `5e9ca2bd`; not pushed. Published release remains the 1.0.31 tag (`afb81b10`). All this work is unreleased and intentionally still says 1.0.31 in version metadata.
 **Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.31`; installed app is **1.0.31.0** (the local pre-doc candidate build)
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.31
 **Installed app:** 1.0.31.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (the 23:10 local installer, 145,621,071 bytes), running since 00:58 local. The release CI installer is **145,634,660 bytes** and contains the corrected policy docs; app code is unchanged from the installed candidate. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`.
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## Builds paper-doll visual pass (unreleased, after 1.0.31) — 2026-12-21
+
+- **Requested:** the user shared the PoE Overlay screenshot and said the
+  Builds Items-tab card grid wasted the window; wanted the proper paper-doll
+  layout, real item images, a hover popup and jewels/flasks below.
+- **Changed (`cd35d88f`):** `src/renderer/js/builds.js` + `styles/builds.css`
+  replace the Items card grid with a 7-column paper doll: Weapon 1/1 Swap
+  left, Weapon 2/2 Swap right, Helmet top-centre, Body Armour centre,
+  Gloves/Boots/Rings/Amulet around, Belt below; Flasks & charms and Jewels
+  rows beneath. Jewels come from tree sockets (new `jewels` in PoB/Solved
+  parsers). New `src/main/build-icons.js` gives real rarity-bordered art from
+  bundled PoE2 base/unique icons → existing price-check base-icon cache →
+  bounded GGG trade search/fetch (cached in `cache/build-icon-cache.json`),
+  exposed through `pobIcons` preload/IPC. Builds CSP now allows `nyxih-icon:`
+  and `web.poecdn.com`. Tiles show a PoB-style hover/focus tooltip; right-click
+  Trade/Copy works for jewels too; broken images fall back to a labelled glyph.
+  Docs (`BUILDS`, `FEATURES`, README, CHANGELOG) updated.
+- **Verified:** full suite **667/667**, overlay audit **129**, `git diff
+  --check` clean. Source smoke: **`SMOKE_OK`**, **91 shots**, **0 renderer
+  errors**, Price **207/56 ms**, `quickSearchOk`/`warAtlasOk`/`buildsSmokeOk`
+  true; Builds smoke loaded **6/6 art images**, had `pb-paper-doll` and the
+  Mjölner hover tooltip. Supplied SolvedExile link preview: **24/24 art images
+  loaded** (17 items + 7 jewels), 7-jewel row, visible item tooltip and clean
+  trade text. Installed 1.0.31 relaunched; Documents/Regex unchanged.
+- **Open / next:** no bundled PoE1 icon manifest yet (missing PoE1 bases use
+  price-check cache or bounded trade lookup). No release/push. Full tree
+  drawing and per-preset DPS calculation remain future work.
 
 ## SolvedExile follow-up (unreleased, after 1.0.31) — 2026-12-21
 
