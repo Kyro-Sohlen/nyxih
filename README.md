@@ -81,7 +81,8 @@ Updates** also lets you check and install manually at any time.
   library (including PoE1/PoE2 Documents builds, running/installed PoB and a
   remembered Locate choice) and loads saved `.xml` builds from a dropdown.
   Cached stats fill the left rail; the Items tab uses the compact in-game
-  inventory paper-doll with real PoE1/PoE2 art, hover tooltips and jewel/flask
+  inventory paper-doll with real PoE1/PoE2 art, hover tooltips, in-game weapon-set
+  tabs (I/II, plus III only for Master at Arms) and unlabeled jewel/flask
   rows. PoB codes, raw XML, `pobb.in` and **SolvedExile** links/`SEJ1:` codes
   still import from the book icon on the Companion rail. Right-click any item
   or gem to open Nyxih's Trade Search. See

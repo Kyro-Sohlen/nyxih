@@ -1,5 +1,58 @@
 # Changelog
 
+## Unreleased — after 1.0.31: corrected in-game Builds layout + weapon-set tabs (2026-12-22)
+
+### Requested
+
+- The first in-game-style pass still was not right. The user asked to follow the
+  actual in-game equipment layout, add the missing **weapon swap tabs**, support
+  up to **three** sets because the new Master at Arms ascendancy unlocks a third
+  set, show III only for that correct ascendancy, and remove the unneeded
+  "Flasks & charms"/"Jewels" row text below the paper-doll.
+
+### Changed
+
+- **True in-game inventory grid:** five 2-unit columns and six unit rows now use
+  the game's slot proportions: 2×4 weapon columns left/right, 2×2 Helmet
+  top-centre, 1×1 Amulet lower-right of the helmet, 2×3 Body Armour beneath the
+  helmet, 1×1 Rings flanking the body, 2×2 Gloves under the left ring and Boots
+  under the right ring, 2×1 Belt under the body. Unfilled equipment slots keep
+  quiet empty frames; no extra swap boxes remain below the weapons.
+- **Weapon-set tabs I / II / III:** tabs sit above both weapon columns (both
+  strip pairs control the same active set). I uses `Weapon 1/2`; II uses
+  `Weapon 1 Swap/Weapon 2 Swap`; III uses `Weapon 1 Set 3/Weapon 2 Set 3`.
+  A new `src/renderer/js/weapon-sets.js` helper gates III to **PoE2 builds
+  whose ascendancy is Master at Arms** (Manifold Master / "Gain an additional
+  Weapon Set"); other ascendancies always see I/II even if set-3 slots exist.
+  PoE1 uses `useSecondWeaponSet` and never sees III. The exported active set
+  is selected initially, changing item set / preset resets it appropriately,
+  and clicking a tab re-renders the weapon art and tooltip.
+- **No bottom labels:** Flasks/charms and socketed Jewels stay as centered rows,
+  but the "Flasks & charms" / "Jewels" text labels are gone. Titles/spacing stay
+  compact; at 920×640 the main pane is still exactly `586/586 px` (no scroll).
+- `pob-parser.js` now also retains PoB1's `useSecondWeaponSet`. New
+  `test/weapon-sets.test.mjs` covers default two sets, Master at Arms three
+  sets, PoE1 two-set behavior and all six weapon-slot names. Source smoke now
+  generates one ordinary and one Master at Arms saved fixture and checks
+  II→III→back behavior in the real renderer.
+
+### Verified
+
+- Full suite **676/676**, overlay input audit **129**, `git diff --check`
+  clean. Source smoke **`SMOKE_OK`**, **91 shots**, **0 renderer errors**,
+  Price open **209/52 ms**, `quickSearchOk` / `warAtlasOk` / `buildsSmokeOk`
+  true. Smoke: ordinary saved build had **2 tabs per column / 4 buttons**;
+  switching to the Master at Arms saved build showed **3 tabs per column / 6
+  buttons**, clicking III selected both and displayed `Weapon 1 Set 3 · Example
+  Trap`; switching back hid III again (4 buttons). Art 6/6, stats 6, tooltip
+  still passed.
+- Preview with a PoE2 build containing swaps: clicking II changed
+  `Weapon 1 · Example Trap` to `Weapon 1 Swap · Crone Knife` with the dagger
+  image, while II on a real PoE1 build with no swaps correctly showed empty
+  Weapon frames. Real PoB preview: **7 saved builds**, **25/25 art**, 13 stats
+  rows, 2 tabs per column on a non-Master build, 504×318 grid. At **920×640**
+  main pane measured **586/586 px** (no scroll). No release, no push.
+
 ## Unreleased — after 1.0.31: PoB saved-build library, stats rail and in-game paper-doll (2026-12-22)
 
 ### Requested

@@ -9741,7 +9741,13 @@ let priceTrapOk = false;
       const pobSmokeFirst = path.join(pobSmokeBuilds, 'Shadow \u00b7 Cluster Trap.xml');
       const pobSmokeSecond = path.join(pobSmokeBuilds, 'Leveling Plan.xml');
       fs.writeFileSync(pobSmokeFirst, pobSmokeXml, 'utf8');
-      fs.writeFileSync(pobSmokeSecond, pobSmokeXml, 'utf8');
+      const pobMasterXml = pobSmokeXml
+        .replace('ascendClassName="None"', 'ascendClassName="Master at Arms"')
+        .replace(
+          '<Slot name="Weapon 1 Swap" itemId="0" />',
+          '<Slot name="Weapon 1 Swap" itemId="0" />\n      <Slot name="Weapon 1 Set 3" itemId="1" />'
+        );
+      fs.writeFileSync(pobSmokeSecond, pobMasterXml, 'utf8');
       const pobNow = new Date();
       fs.utimesSync(pobSmokeFirst, pobNow, new Date(pobNow.getTime() + 2000));
       fs.utimesSync(pobSmokeSecond, pobNow, new Date(pobNow.getTime() - 60000));
@@ -9820,6 +9826,8 @@ let priceTrapOk = false;
           pobSwitched = false;
         }
         let pobSwitchTitle = '';
+        let buildsWeaponTabs = null;
+        let buildsWeaponTabsBack = null;
         if (pobSwitched) {
           const switchedStarted = Date.now();
           while (Date.now() - switchedStarted < 2500 && pobSwitchTitle !== 'Leveling Plan') {
@@ -9833,6 +9841,17 @@ let priceTrapOk = false;
             }
           }
           if (pobSwitchTitle === 'Leveling Plan') {
+            buildsWeaponTabs = await buildsWindow.webContents.executeJavaScript(`(() => {
+              const tabs = [...document.querySelectorAll('#pb-main [data-weapon-set]')];
+              const third = tabs.find((tab) => tab.dataset.weaponSet === '3');
+              const before = { tabCount: tabs.length, thirdVisible: Boolean(third) };
+              third?.click();
+              return {
+                ...before,
+                activeThird: document.querySelectorAll('.pb-weapon-tab[data-weapon-set="3"].is-active').length,
+                thirdWeapon: document.querySelector('.pb-area-w1')?.getAttribute('aria-label') || ''
+              };
+            })()`);
             await buildsWindow.webContents.executeJavaScript(`(() => {
               const select = document.getElementById('pb-pob-select');
               if (!select) return false;
@@ -9854,10 +9873,19 @@ let priceTrapOk = false;
                 backTitle = '';
               }
             }
+            buildsWeaponTabsBack = await buildsWindow.webContents.executeJavaScript(`({
+              tabCount: document.querySelectorAll('#pb-main [data-weapon-set]').length,
+              thirdVisible: Boolean(document.querySelector('#pb-main [data-weapon-set="3"]'))
+            })`);
             pobSwitchTitle += backTitle === 'Shadow · Cluster Trap' ? ' → saved' : ' → not returned';
           }
         }
-        const buildsPobSwitch = { title: pobSwitchTitle, switched: pobSwitched };
+        const buildsPobSwitch = {
+          title: pobSwitchTitle,
+          switched: pobSwitched,
+          weaponTabs: buildsWeaponTabs,
+          weaponTabsBack: buildsWeaponTabsBack
+        };
         const smokeBuildXml = fs.readFileSync(
           path.join(app.getAppPath(), 'test', 'fixtures', 'pob-smoke.xml'),
           'utf8'
@@ -10023,6 +10051,12 @@ let priceTrapOk = false;
           buildsPobSwitch.switched &&
           buildsPobSwitch.title.includes('Leveling Plan') &&
           buildsPobSwitch.title.includes('→ saved') &&
+          buildsPobSwitch.weaponTabs?.thirdVisible &&
+          buildsPobSwitch.weaponTabs?.tabCount === 6 &&
+          buildsPobSwitch.weaponTabs?.activeThird === 2 &&
+          buildsPobSwitch.weaponTabs?.thirdWeapon.includes('Example Trap') &&
+          buildsPobSwitch.weaponTabsBack?.thirdVisible === false &&
+          buildsPobSwitch.weaponTabsBack?.tabCount === 4 &&
           buildsInitial.localOptions === 1 &&
           buildsInitial.saved &&
           buildsLeveling.items === 1 &&

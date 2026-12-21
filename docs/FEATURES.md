@@ -1498,12 +1498,19 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   three categories share titles (for example Leveling, Early mapping, Endgame,
   Ubers), a Preset dropdown chooses the matching combination. The individual
   Items, Tree and Skills dropdowns remain for custom mixes.
-- **Build view:** a compact in-game inventory paper-doll for the selected item
-  set (weapons left/right with swaps beneath, helmet + amulet top-centre,
-  body armour centre, rings flanking it, gloves/boots beneath the rings and
-  belt below), then Flasks & charms and a Jewels row from the tree spec's
-  socketed jewel ids. Hover/keyboard-focus shows a PoB-style item tooltip; right-click
-  opens item Trade Search / copy. Skill groups and gems (level, quality,
+- **Build view:** the in-game equipment layout with the game's slot
+  proportions: 2×4 weapon columns left/right, 2×2 Helmet top-centre, Amulet to
+  its lower right, 2×3 Body Armour under the helmet, Rings flanking the body,
+  2×2 Gloves/Boots below the rings, and 2×1 Belt below the body. Empty
+  equipment frames remain. Flasks/charms and tree-socketed jewels are centered
+  in unlabeled rows underneath. Hover/keyboard-focus shows a PoB-style item
+  tooltip; right-click opens item Trade Search / copy.
+- **Weapon-set tabs:** I/II tabs above both weapon columns switch between
+  `Weapon 1/2` and `Weapon 1 Swap/Weapon 2 Swap`; set III
+  (`Weapon 1/2 Set 3`) appears only for PoE2's Master at Arms ascendancy
+  (Manifold Master) and is hidden for every other build. The exported active
+  set is selected initially; PoE1 never shows III.
+- **Skills / tree / notes:** skill groups and gems (level, quality,
   support/corrupted/disabled state, main group), PoB notes with inline colour
   codes stripped (SolvedExile shares do not include notes), and a passive
   tree summary (allocated node count, mastery count, tree version, class).

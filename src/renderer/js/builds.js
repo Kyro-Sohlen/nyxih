@@ -4,6 +4,13 @@ import {
   commonPresetTitles
 } from './pob-parser.js';
 import { parseSolvedExileBuild } from './solvedexile-parser.js';
+import {
+  WEAPON_SET_LABELS,
+  clampWeaponSet,
+  initialWeaponSet,
+  weaponSetCount,
+  weaponSlotInfo
+} from './weapon-sets.js';
 
 const STORAGE_KEY = 'nyxih.pobBuilds.v1';
 const SELECTED_KEY = 'nyxih.pobBuilds.selected';
@@ -43,6 +50,7 @@ const state = {
   itemSetId: null,
   skillSetId: null,
   treeSpecId: null,
+  weaponSet: 1,
   menu: null,
   tradeBusy: false,
   toastTimer: null,
@@ -59,18 +67,28 @@ const artIconCache = new Map();
 const artIconPending = new Set();
 const ART_AREA_ORDER = [
   'w1',
-  'w1s',
   'w2',
-  'w2s',
   'helmet',
-  'body',
-  'gloves',
-  'boots',
   'amulet',
+  'body',
   'ring1',
   'ring2',
+  'gloves',
+  'boots',
   'belt'
 ];
+const ART_EMPTY_LABELS = {
+  w1: 'Weapon 1',
+  w2: 'Weapon 2',
+  helmet: 'Helmet',
+  amulet: 'Amulet',
+  body: 'Body Armour',
+  ring1: 'Ring 1',
+  ring2: 'Ring 2',
+  gloves: 'Gloves',
+  boots: 'Boots',
+  belt: 'Belt'
+};
 
 function byId(id) {
   return document.getElementById(id);
@@ -190,6 +208,7 @@ function resetPresetState(data) {
   state.skillSetId = data?.activeSkillSetId || null;
   state.treeSpecId = data?.activeTreeSpecId || null;
   ensureSelections(data);
+  state.weaponSet = initialWeaponSet(data, currentItemSet(data));
 }
 
 function ensureSelections(data) {
@@ -476,10 +495,6 @@ function artIconUrl(summary, game) {
 
 function artAreaFor(name) {
   const key = String(name || '').trim().toLowerCase();
-  if (key === 'weapon 1') return 'w1';
-  if (key === 'weapon 1 swap') return 'w1s';
-  if (key === 'weapon 2') return 'w2';
-  if (key === 'weapon 2 swap') return 'w2s';
   if (key === 'helmet') return 'helmet';
   if (key === 'body armour' || key === 'body armor') return 'body';
   if (key === 'gloves') return 'gloves';
@@ -578,10 +593,29 @@ function renderArtTile(entry, game, extraClass = '') {
   </div>`;
 }
 
-function renderArtRow(label, entries, variant, game) {
+function renderEmptyArtSlot(area) {
+  const label = ART_EMPTY_LABELS[area] || area;
+  return `<div class="pb-art-slot is-empty pb-area-${area}" role="img" aria-label="Empty ${esc(label)}">
+    <span class="pb-art-empty-mark" aria-hidden="true">◇</span>
+  </div>`;
+}
+
+function renderWeaponTabs(data, side) {
+  const count = weaponSetCount(data);
+  return `<div class="pb-weapon-tabs pb-weapon-tabs-${side}" role="tablist" aria-label="Weapon sets">
+    ${WEAPON_SET_LABELS.slice(0, count)
+      .map((label, index) => {
+        const set = index + 1;
+        const active = state.weaponSet === set;
+        return `<button class="pb-weapon-tab${active ? ' is-active' : ''}" type="button" role="tab" aria-selected="${active}" data-weapon-set="${set}" title="Weapon set ${label}">${label}</button>`;
+      })
+      .join('')}
+  </div>`;
+}
+
+function renderArtRow(entries, variant, game) {
   if (!entries.length) return '';
   return `<div class="pb-art-row pb-art-row-${variant}">
-    <span class="pb-art-row-label">${esc(label)}</span>
     <div class="pb-art-row-items">${entries.map((entry) => renderArtTile(entry, game)).join('')}</div>
   </div>`;
 }
@@ -589,11 +623,18 @@ function renderArtRow(label, entries, variant, game) {
 function renderItems(data) {
   const entries = collectArtEntries(data);
   if (!entries.length) return '<div class="pb-empty-note">This item preset has no gear.</div>';
+  state.weaponSet = clampWeaponSet(data, state.weaponSet);
+  const activeWeaponSet = state.weaponSet;
   const areas = new Map();
   const flasksAndCharms = [];
   const jewels = [];
   const other = [];
   for (const entry of entries) {
+    const weapon = entry.kind === 'slot' ? weaponSlotInfo(entry.slotName) : null;
+    if (weapon) {
+      if (weapon.set === activeWeaponSet) areas.set(weapon.area, entry);
+      continue;
+    }
     const area = entry.kind === 'slot' ? artAreaFor(entry.slotName) : '';
     if (area) {
       areas.set(area, entry);
@@ -605,14 +646,21 @@ function renderItems(data) {
       other.push(entry);
     }
   }
-  const equipment = ART_AREA_ORDER.filter((area) => areas.has(area))
-    .map((area) => renderArtTile(areas.get(area), data.game, `pb-area-${area}`))
-    .join('');
+  const equipment = ART_AREA_ORDER.map((area) => {
+    const entry = areas.get(area);
+    return entry
+      ? renderArtTile(entry, data.game, `pb-area-${area}`)
+      : renderEmptyArtSlot(area);
+  }).join('');
   return `<div class="pb-paper">
-    ${equipment ? `<div class="pb-paper-doll" aria-label="Equipment">${equipment}</div>` : ''}
-    ${renderArtRow('Flasks & charms', flasksAndCharms, 'flask', data.game)}
-    ${renderArtRow('Jewels', jewels, 'jewel', data.game)}
-    ${renderArtRow('Other', other, 'other', data.game)}
+    <div class="pb-doll-frame">
+      ${renderWeaponTabs(data, 'left')}
+      ${renderWeaponTabs(data, 'right')}
+      <div class="pb-paper-doll" role="group" aria-label="Equipment, weapon set ${activeWeaponSet}">${equipment}</div>
+    </div>
+    ${renderArtRow(flasksAndCharms, 'flask', data.game)}
+    ${renderArtRow(jewels, 'jewel', data.game)}
+    ${renderArtRow(other, 'other', data.game)}
   </div>`;
 }
 
@@ -1379,6 +1427,17 @@ function bindEvents() {
       void handleMenuAction(menuAction.dataset.menuAction);
       return;
     }
+    const weaponTab = event.target.closest?.('#pb-main [data-weapon-set]');
+    if (weaponTab) {
+      const build = selectedBuild();
+      const next = Number(weaponTab.dataset.weaponSet);
+      if (build && Number.isInteger(next) && next >= 1 && next <= weaponSetCount(build.data)) {
+        state.weaponSet = next;
+        hideMenu();
+        renderMain();
+      }
+      return;
+    }
     if (event.target.closest?.('[data-pob-refresh]')) {
       hideMenu();
       void refreshPobSources({ reloadCurrent: true });
@@ -1451,7 +1510,10 @@ function bindEvents() {
       const item = data.itemSets.find((set) => set.title === title);
       const skill = data.skillSets.find((set) => set.title === title);
       const tree = data.treeSpecs.find((set) => set.title === title);
-      if (item) state.itemSetId = item.id;
+      if (item) {
+        state.itemSetId = item.id;
+        state.weaponSet = initialWeaponSet(data, item);
+      }
       if (skill) state.skillSetId = skill.id;
       if (tree) state.treeSpecId = tree.id;
       renderMain();
@@ -1459,7 +1521,14 @@ function bindEvents() {
     }
     const itemSet = event.target.closest?.('[data-item-set]');
     if (itemSet) {
+      const build = selectedBuild();
       state.itemSetId = itemSet.value;
+      if (build) {
+        state.weaponSet = initialWeaponSet(
+          build.data,
+          build.data.itemSets.find((set) => set.id === state.itemSetId)
+        );
+      }
       renderMain();
       return;
     }

@@ -61,19 +61,28 @@ preset's DPS.
   When all three share titles (for example `Leveling`, `Maps`, `Endgame`), a
   **Preset** dropdown selects the matching combination. The **Items**, **Tree**
   and **Skills** dropdowns remain available for independent mixing.
-- **Items:** a compact **in-game inventory-style** paper doll instead of a
-  text-card grid: **Weapon 1 / Weapon 1 Swap** left, **Weapon 2 / Weapon 2
-  Swap** right, Helmet top-centre with Amulet beside it, Body Armour under the
-  helmet, Rings flanking the body with Gloves under the left ring and Boots
-  under the right ring, and Belt under the body. **Flasks & charms**
-  sit in a compact row under the gear, followed by a **Jewels** row populated
-  from the tree spec's socketed jewel item ids (PoB `<Sockets><Socket>` and
-  SolvedExile `sockets`). Each equipped tile shows its real rarity-bordered
-  item art. Hover or keyboard-focus shows the PoB-style item tooltip (slot,
-  rarity-coloured name/base and stat lines); **right-click** opens
-  *Search item on Trade* / *Copy item text*. Rare/magic gear uses its base
-  art, uniques use their own art, and missing art falls back to a labelled
+- **Items:** the **in-game inventory layout**, using the game's slot proportions
+  instead of a custom grid: tall 2×4 weapon columns on the far left/right,
+  2×2 Helmet top-centre, 1×1 Amulet below the helmet on the right, 2×3 Body
+  Armour under the helmet, 1×1 Rings flanking the body, 2×2 Gloves under the
+  left ring and Boots under the right ring, and a 2×1 Belt below the body.
+  Unfilled equipment slots keep their empty frames so the layout stays stable.
+  A compact row of flasks/charms and a row of tree-socketed jewels (PoB
+  `<Sockets><Socket>` and SolvedExile `sockets`) sit underneath **without**
+  "Flasks & charms"/"Jewels" labels. Each equipped tile shows its real
+  rarity-bordered item art. Hover or keyboard-focus shows the PoB-style item
+  tooltip (slot, rarity-coloured name/base and stat lines); **right-click**
+  opens *Search item on Trade* / *Copy item text*. Rare/magic gear uses its
+  base art, uniques use their own art, and missing art falls back to a labelled
   slot glyph rather than inventing an image.
+- **Weapon-set tabs:** every build shows **I / II** above both weapon columns
+  (they switch the same active set). Set II uses PoB's `Weapon 1 Swap` /
+  `Weapon 2 Swap` slots; set III uses `Weapon 1 Set 3` / `Weapon 2 Set 3`.
+  The **III** tab appears only for the PoE2 **Master at Arms** ascendancy
+  (the Manifold Master / "Gain an additional Weapon Set" ascendancy); ordinary
+  ascendancies always stay at I/II even if imported data happens to contain
+  set-3 slots. The export's saved active set is selected initially. PoE1
+  respects `useSecondWeaponSet` and never shows III.
 - **Item art sources:** for PoE2, bundled base/unique PNGs first and the
   existing trade price-check base-icon cache second. For PoE1, the bundled
   `data/poe1/base-icons.json` visual-identity map (4,513 base + 1,393 unique

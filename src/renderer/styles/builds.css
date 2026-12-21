@@ -428,33 +428,85 @@ button { -webkit-tap-highlight-color: transparent; }
 
 /* Paper-doll Items tab */
 .pb-paper { padding: 1px 0 0; }
+.pb-doll-frame {
+  --pb-u: 48px;
+  --pb-gap: 6px;
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding-top: 18px;
+}
+.pb-weapon-tabs {
+  position: absolute;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+.pb-weapon-tabs-left { left: 0; }
+.pb-weapon-tabs-right { left: calc(8 * var(--pb-u) + 4 * var(--pb-gap)); }
+.pb-weapon-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--stroke-strong);
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  background: var(--surface-panel);
+  color: var(--faint);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+.pb-weapon-tab:hover { color: var(--text); border-color: var(--brass-line, var(--brass)); }
+.pb-weapon-tab.is-active {
+  color: var(--brass-bright);
+  border-color: var(--brass-line, var(--brass));
+  background: var(--brass-soft);
+  box-shadow: inset 0 -2px 0 var(--brass-bright);
+}
+.pb-weapon-tab:focus-visible { outline: 1px solid var(--brass-bright); outline-offset: 1px; }
 .pb-paper-doll {
   display: grid;
-  grid-template-columns: 96px 78px 82px 82px 78px 96px;
-  grid-template-rows: 70px 62px 68px 36px 34px;
+  grid-template-columns: repeat(5, calc(var(--pb-u) * 2));
+  grid-template-rows: repeat(6, var(--pb-u));
   grid-template-areas:
-    "w1 . helmet helmet amulet w2"
-    "w1 ring1 body body ring2 w2"
-    "w1 gloves body body boots w2"
-    "w1 . belt belt belt w2"
-    "w1s . . . . w2s";
-  gap: 6px;
-  max-width: 650px;
-  margin: 3px auto 0;
+    "w1 . helmet . w2"
+    "w1 . helmet . w2"
+    "w1 . body amulet w2"
+    "w1 ring1 body ring2 w2"
+    ". gloves body boots ."
+    ". gloves belt boots .";
+  gap: var(--pb-gap);
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
   justify-content: center;
   align-items: stretch;
 }
 .pb-area-w1 { grid-area: w1; }
-.pb-area-w1s { grid-area: w1s; }
 .pb-area-w2 { grid-area: w2; }
-.pb-area-w2s { grid-area: w2s; }
 .pb-area-helmet { grid-area: helmet; }
 .pb-area-body { grid-area: body; }
 .pb-area-gloves { grid-area: gloves; }
 .pb-area-boots { grid-area: boots; }
-.pb-area-amulet { grid-area: amulet; }
-.pb-area-ring1 { grid-area: ring1; }
-.pb-area-ring2 { grid-area: ring2; }
+.pb-area-amulet,
+.pb-area-ring1,
+.pb-area-ring2 {
+  align-self: center;
+  width: var(--pb-u);
+  height: var(--pb-u);
+}
+.pb-area-amulet { grid-area: amulet; justify-self: start; }
+.pb-area-ring1 { grid-area: ring1; justify-self: end; }
+.pb-area-ring2 { grid-area: ring2; justify-self: start; }
 .pb-area-belt { grid-area: belt; }
 
 .pb-art-slot {
@@ -476,8 +528,8 @@ button { -webkit-tap-highlight-color: transparent; }
   cursor: context-menu;
   outline: none;
 }
-.pb-art-slot:hover,
-.pb-art-slot:focus-visible {
+.pb-art-slot:not(.is-empty):hover,
+.pb-art-slot:not(.is-empty):focus-visible {
   z-index: 2;
   border-color: var(--art-line-strong, var(--brass-bright));
   box-shadow: 0 0 0 1px var(--art-line, transparent), inset 0 0 20px var(--art-glow, rgba(255, 255, 255, .04));
@@ -486,6 +538,14 @@ button { -webkit-tap-highlight-color: transparent; }
 .pb-art-slot.rarity-rare { --art-line: rgba(223, 190, 101, .58); --art-line-strong: #e2c568; --art-glow: rgba(223, 190, 101, .11); }
 .pb-art-slot.rarity-magic { --art-line: rgba(159, 140, 218, .58); --art-line-strong: #ad9cf0; --art-glow: rgba(159, 140, 218, .12); }
 .pb-art-slot.rarity-normal { --art-line: rgba(193, 197, 202, .42); --art-line-strong: #d7dbe0; --art-glow: rgba(193, 197, 202, .08); }
+.pb-art-slot.is-empty {
+  border-style: dashed;
+  border-color: var(--stroke);
+  background: rgb(8 10 13 / .26);
+  box-shadow: none;
+  cursor: default;
+}
+.pb-art-empty-mark { color: var(--faint); opacity: .2; font-size: 19px; line-height: 1; }
 .pb-art-img {
   display: block;
   width: 100%;
@@ -517,23 +577,13 @@ button { -webkit-tap-highlight-color: transparent; }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
   margin-top: 10px;
-}
-.pb-art-row-label {
-  flex: none;
-  width: 126px;
-  color: var(--faint);
-  font-size: 13px;
-  letter-spacing: .05em;
-  text-transform: uppercase;
-  text-align: right;
-  white-space: nowrap;
 }
 .pb-art-row-items {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   min-width: 0;
 }
@@ -582,7 +632,8 @@ button { -webkit-tap-highlight-color: transparent; }
 @media (max-height: 700px) {
   .pb-main { padding-top: 9px; padding-bottom: 10px; }
   .pb-pobbar { margin-bottom: 7px; }
-  .pb-paper-doll { grid-template-rows: 54px 48px 52px 32px 28px; gap: 5px; }
+  .pb-doll-frame { --pb-u: 34px; --pb-gap: 4px; padding-top: 16px; }
+  .pb-weapon-tab { width: 20px; height: 16px; }
   .pb-art-row { margin-top: 6px; }
   .pb-art-row-flask .pb-art-slot { width: 38px; height: 40px; }
   .pb-art-row-jewel .pb-art-slot { width: 36px; height: 32px; }

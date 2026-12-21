@@ -47,6 +47,11 @@ test('Builds renders multi-preset PoB data with right-click item and gem trade a
   assert.match(script, /data-tree-spec/);
   assert.match(script, /data-skill-set/);
   assert.match(script, /data-art-item/);
+  assert.match(script, /data-weapon-set/);
+  assert.match(script, /renderWeaponTabs/);
+  assert.match(script, /weaponSlotInfo/);
+  assert.doesNotMatch(script, /renderArtRow\('Flasks & charms'/);
+  assert.doesNotMatch(script, /renderArtRow\('Jewels'/);
   assert.match(script, /pb-paper-doll/);
   assert.match(script, /showArtTip/);
   assert.match(html, /id="pb-tip"/);
@@ -62,6 +67,8 @@ test('Builds renders multi-preset PoB data with right-click item and gem trade a
   assert.match(script, /kind: 'item'/);
   assert.match(script, /Cached stats belong to the exporter/);
   assert.match(css, /\.pb-paper-doll\s*\{/);
+  assert.match(css, /\.pb-doll-frame\s*\{/);
+  assert.match(css, /\.pb-weapon-tab\s*\{/);
   assert.match(css, /\.pb-side-stats\s*\{/);
   assert.match(css, /\.pb-pobbar\s*\{/);
   assert.match(css, /\.pb-art-row-jewel\s+\.pb-art-slot\s*\{/);

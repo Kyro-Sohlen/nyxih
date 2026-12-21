@@ -113,6 +113,7 @@ function parseItemSets(itemsRoot, rawItems) {
       id,
       title: attr(node, 'title', `Item set ${index + 1}`),
       weaponSet: attr(node, 'weaponSet', ''),
+      useSecondWeaponSet: attr(node, 'useSecondWeaponSet', ''),
       slots
     };
   });
