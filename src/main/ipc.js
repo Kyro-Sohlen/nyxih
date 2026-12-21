@@ -21,6 +21,11 @@ const {
 } = require('./trade/client');
 const { decodePobInput, gemItemText, preparePobItemText } = require('./pob');
 const { resolveBuildIcons } = require('./build-icons');
+const {
+  scanPobLibrary,
+  readPobLibraryBuild,
+  rememberManualExe
+} = require('./pob-library');
 const { fetchItemInfo } = require('./trade/item-info');
 const { cooldownFor, lastRateFor, tradeBudget } = require('./trade/http');
 const library = require('./library');
@@ -284,6 +289,58 @@ function registerIpc(ctx) {
       });
     } catch {
       return { ok: true, icons: new Array(items.length).fill(null) };
+    }
+  });
+
+  const scanPobFolders = () => {
+    const documentsOverride = process.env.NYXIH_POB_DOCUMENTS_DIR || '';
+    const isolated = Boolean(documentsOverride);
+    return scanPobLibrary({
+      documentsDir: documentsOverride || app.getPath('documents'),
+      localAppDataDir: isolated ? '' : process.env.LOCALAPPDATA || '',
+      appDataDir: isolated ? '' : app.getPath('appData'),
+      userDataDir: app.getPath('userData'),
+      programDirs: isolated
+        ? []
+        : [process.env.ProgramFiles, process.env['ProgramFiles(x86)']].filter(Boolean),
+      detectRunning: !isolated
+    });
+  };
+
+  ipcMain.handle('nyxih:pob:sources', async () => {
+    try {
+      return await scanPobFolders();
+    } catch (error) {
+      return { ok: false, message: error?.message || 'Path of Building folders could not be scanned.' };
+    }
+  });
+
+  ipcMain.handle('nyxih:pob:read', async (_event, payload = {}) => {
+    const id = typeof payload.id === 'string' ? payload.id : '';
+    if (!id) return { ok: false, message: 'No saved build was selected.' };
+    return readPobLibraryBuild(id);
+  });
+
+  ipcMain.handle('nyxih:pob:locate', async (event) => {
+    try {
+      const owner = BrowserWindow.fromWebContents(event.sender) || undefined;
+      const picked = await dialog.showOpenDialog(owner, {
+        title: 'Locate Path of Building',
+        properties: ['openFile'],
+        filters: [{ name: 'Path of Building', extensions: ['exe'] }]
+      });
+      const exePath = picked && !picked.canceled ? picked.filePaths?.[0] : '';
+      if (!exePath) return { ok: false, canceled: true };
+      if (!/path.?of.?building/i.test(path.basename(exePath))) {
+        return {
+          ok: false,
+          message: "Choose Path of Building.exe from your Path of Building installation folder."
+        };
+      }
+      rememberManualExe(app.getPath('userData'), exePath);
+      return await scanPobFolders();
+    } catch (error) {
+      return { ok: false, message: error?.message || 'Path of Building could not be located.' };
     }
   });
 

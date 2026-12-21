@@ -33,13 +33,42 @@ test('previously cached price-check art is reused by the Builds paper doll', asy
       'https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvUHJpc21hdGljUmluZyIsInciOjEsImgiOjEsInNjYWxlIjoxfV0/abc/PrismaticRing.png';
     fs.writeFileSync(
       path.join(cacheDir, 'base-icons.json'),
-      JSON.stringify({ icons: { 'poe1|Covens|prismatic ring': icon } })
+      JSON.stringify({ icons: { 'poe1|Covens|test ring base': icon } })
     );
     const result = await resolveBuildIcons(
-      [{ rarity: 'rare', name: 'Example Ring', baseType: 'Prismatic Ring' }],
+      [{ rarity: 'rare', name: 'Example Ring', baseType: 'Test Ring Base' }],
       { game: 'poe1', league: '', cacheDir }
     );
     assert.equal(result.icons[0], icon);
+  } finally {
+    fs.rmSync(cacheDir, { recursive: true, force: true });
+  }
+});
+
+test('bundled PoE1 visual identities resolve base and unique art without a Trade lookup', async () => {
+  const cacheDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nyxih-build-icons-poe1-'));
+  try {
+    const result = await resolveBuildIcons(
+      [
+        { rarity: 'rare', name: 'Sorrow Goad', baseType: 'Kinetic Wand' },
+        { rarity: 'unique', name: 'The Unblinking Eye', baseType: 'Harlequin Mask' },
+        { rarity: 'unique', name: 'Doppelganger Guise', baseType: 'Sadist Garb' }
+      ],
+      { game: 'poe1', league: '', cacheDir }
+    );
+    assert.equal(result.ok, true);
+    assert.equal(
+      result.icons[0],
+      'https://web.poecdn.com/image/Art/2DItems/Weapons/OneHandWeapons/Wands/Wand3.png'
+    );
+    assert.equal(
+      result.icons[1],
+      'https://web.poecdn.com/image/Art/2DItems/Armours/Helmets/Ghostshawl.png'
+    );
+    assert.equal(
+      result.icons[2],
+      'https://web.poecdn.com/image/Art/2DItems/Armours/BodyArmours/CollectorsGarbDiff.png'
+    );
   } finally {
     fs.rmSync(cacheDir, { recursive: true, force: true });
   }

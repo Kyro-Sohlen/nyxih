@@ -1475,7 +1475,16 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 
 - **Window:** the book icon on the Companion rail beside War Atlas opens a
   1180×800 window (min 920×620) that remembers position/size. It is local and
-  read-only; closing it hides it, and reopening restores the saved build list.
+  read-only; closing it hides it, and reopening refreshes the saved PoB library.
+- **Saved PoB library:** on open Nyxih scans `Documents\Path of Building\Builds`
+  and `Documents\Path of Building (PoE2)\Builds` (plus `Settings.xml`
+  `<Misc buildPath>` overrides, portable `Builds` folders beside an `.exe`, the
+  usual `%APPDATA%\Path of Building Community...` install paths, a running
+  PoB, and a remembered Locate selection). One **Saved build** dropdown groups
+  all `.xml` files by source (subfolders shown as `Folder/Build`); picking one
+  reads the file directly. **Refresh** rescans and **Locate PoB** selects
+  `Path of Building.exe`. The old saved-build rail is removed; locally imported
+  codes/links remain available under "Imported into Nyxih" in that dropdown.
 - **Import:** Path of Building share codes (base64url + zlib), raw XML,
   `https://pobb.in/<id>`, SolvedExile `/preview#b=<handle>/<slug>`,
   `/u/<handle>/<slug>` and `/b/<shortSlug>` links, or a raw SolvedExile
@@ -1489,22 +1498,26 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   three categories share titles (for example Leveling, Early mapping, Endgame,
   Ubers), a Preset dropdown chooses the matching combination. The individual
   Items, Tree and Skills dropdowns remain for custom mixes.
-- **Build view:** a real-art, rarity-bordered paper-doll for the selected item
-  set (weapons left/right, helmet/body/gloves/boots/rings/amulet/belt around
-  them), then Flasks & charms and a Jewels row from the tree spec's socketed
-  jewel ids. Hover/keyboard-focus shows a PoB-style item tooltip; right-click
+- **Build view:** a compact in-game inventory paper-doll for the selected item
+  set (weapons left/right with swaps beneath, helmet + amulet top-centre,
+  body armour centre, rings flanking it, gloves/boots beneath the rings and
+  belt below), then Flasks & charms and a Jewels row from the tree spec's
+  socketed jewel ids. Hover/keyboard-focus shows a PoB-style item tooltip; right-click
   opens item Trade Search / copy. Skill groups and gems (level, quality,
   support/corrupted/disabled state, main group), PoB notes with inline colour
   codes stripped (SolvedExile shares do not include notes), and a passive
   tree summary (allocated node count, mastery count, tree version, class).
-  Art comes from bundled PoE2 icons, the existing base-icon cache, then a
-  bounded GGG trade lookup cached in `cache/build-icon-cache.json`.
-- **Stats:** cached `<PlayerStat>` sidebar values from a PoB export and the
+  Art comes from bundled PoE2 icons or the bundled PoE1 visual-identity map
+  (`data/poe1/base-icons.json`, 4,513 bases + 1,393 uniques), then the existing
+  base-icon cache, then a bounded GGG trade lookup cached in
+  `cache/build-icon-cache.json`.
+- **Stats:** cached `<PlayerStat>` values from a PoB export and the
   cached `summary` from a SolvedExile share (Life, Energy Shield, Mana,
   Spirit, DPS, resistances, Effective HP, Armour, Evasion where supplied).
-  They are shown only for the item/tree/skill combination that was active
-  when the build was saved. Selecting a different preset hides them rather
-  than pretending to recalculate.
+  These now fill the left rail (Defences / Damage / Resistances) instead of
+  taking a row above the doll. They are shown only for the item/tree/skill
+  combination that was active when the build was saved. Selecting a different
+  preset replaces them with a rail note rather than pretending to recalculate.
 - **Trade bridge:** right-click an item or gem (or press its Trade button) for
   *Search … on Trade* and *Copy … text*. PoB item blocks get their missing
   `Item Class:` inferred from bundled base data and mapped to the trade class;
@@ -1515,7 +1528,8 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   `{tags}{mod}` and exporter-only metadata lines are stripped from the query
   text; the item card name/base comes from the cleaned block.
 - **Not yet:** full passive-tree drawing, DPS recalculation for other presets,
-  editing/saving the build. See [BUILDS.md](BUILDS.md).
+  editing/saving the build or writing to PoB's folders. See
+  [BUILDS.md](BUILDS.md).
 
 ## 2. Windows and interaction
 
@@ -1527,7 +1541,7 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - **Price popup:** first open is centered on the active display’s work area; once moved, the remembered position wins.
 - **Regex palette:** two-pane always-on-top palette — category rail (All, your categories, Uncategorized) and saved regex names; both scroll independently, the category selection is remembered, and click a name to paste it into the game search field. 440×440 default, min 140×220; at ≤280px the category rail stacks above the regex list so it stays usable when narrow.
 - **War Atlas:** 1280×860 default (min 980×700), opened from the Companion rail between Market and Services; remembers position/size. Castle numbers are inside their nodes, each node has a relative-strength progress ring, and the history timeline updates the map while dragging. It auto-refreshes every five minutes while open and does not poll while closed.
-- **Builds:** 1180×800 default (min 920×620), opened from the Companion rail beside War Atlas (book icon); remembers position/size. Local Path of Building / SolvedExile viewer with multi-preset gear/gem/tree/notes views and right-click Trade Search for items and gems. Stored builds have no background polling or network calls; SolvedExile links are fetched only when the user clicks Import.
+- **Builds:** 1180×800 default (min 920×620), opened from the Companion rail beside War Atlas (book icon); remembers position/size. Auto-detects the local Path of Building saved-build library (dropdown/Refresh/Locate), with imports still available for codes/links. Compact in-game paper-doll with real PoE1/PoE2 art, left-rail cached stats, multi-preset gear/gem/tree/notes views and right-click Trade Search. No background polling; PoB folders are scanned only when the window opens/refreshes, and SolvedExile links are fetched only when Import is clicked.
 - **Note editor:** remembers position and size.
 - **Click-through mode:** clicks pass to the game; default hotkey `Ctrl+Shift+Space`.
 - **Show/hide overlay:** `Ctrl+Shift+H`.

@@ -9731,11 +9731,26 @@ let priceTrapOk = false;
     // import travels through the real preload/IPC decoder, and presets, items,
     // gems, tree summary and notes all render from the imported build.
     try {
-      await companionWindow.webContents.executeJavaScript(
-        "localStorage.removeItem('nyxih.pobBuilds.v1'); localStorage.removeItem('nyxih.pobBuilds.selected'); true"
+      const pobSmokeDocs = path.join(app.getAppPath(), '.smoke', 'pob-smoke-documents');
+      const pobSmokeBuilds = path.join(pobSmokeDocs, 'Path of Building (PoE2)', 'Builds');
+      fs.mkdirSync(pobSmokeBuilds, { recursive: true });
+      const pobSmokeXml = fs.readFileSync(
+        path.join(app.getAppPath(), 'test', 'fixtures', 'pob-smoke.xml'),
+        'utf8'
       );
-    } catch {
-      /* a fresh smoke profile already has no saved builds */
+      const pobSmokeFirst = path.join(pobSmokeBuilds, 'Shadow \u00b7 Cluster Trap.xml');
+      const pobSmokeSecond = path.join(pobSmokeBuilds, 'Leveling Plan.xml');
+      fs.writeFileSync(pobSmokeFirst, pobSmokeXml, 'utf8');
+      fs.writeFileSync(pobSmokeSecond, pobSmokeXml, 'utf8');
+      const pobNow = new Date();
+      fs.utimesSync(pobSmokeFirst, pobNow, new Date(pobNow.getTime() + 2000));
+      fs.utimesSync(pobSmokeSecond, pobNow, new Date(pobNow.getTime() - 60000));
+      process.env.NYXIH_POB_DOCUMENTS_DIR = pobSmokeDocs;
+      await companionWindow.webContents.executeJavaScript(
+        "localStorage.removeItem('nyxih.pobBuilds.v1'); localStorage.removeItem('nyxih.pobBuilds.selected'); localStorage.removeItem('nyxih.pobLibrary.lastSelected'); true"
+      );
+    } catch (error) {
+      console.log('SMOKE_BUILDS fixture setup failed', error?.message || String(error));
     }
     const railBuildsClicked = await companionWindow.webContents.executeJavaScript(`(() => {
       const button = document.getElementById('rail-builds');
@@ -9768,6 +9783,81 @@ let priceTrapOk = false;
       if (!buildsReady) {
         console.log('SMOKE_BUILDS renderer did not become ready');
       } else {
+        let pobAutoTitle = '';
+        const pobAutoStarted = Date.now();
+        while (Date.now() - pobAutoStarted < 8000 && !pobAutoTitle) {
+          await wait(120);
+          try {
+            pobAutoTitle = await buildsWindow.webContents.executeJavaScript(
+              "document.querySelector('.pb-build-title')?.textContent.trim() || ''"
+            );
+          } catch {
+            pobAutoTitle = '';
+          }
+        }
+        const buildsPobAuto = await buildsWindow.webContents.executeJavaScript(`({
+          title: document.querySelector('.pb-build-title')?.textContent.trim() || '',
+          sourceTitle: document.querySelector('.pb-pobbar-title')?.textContent.trim() || '',
+          sourcePath: document.querySelector('.pb-pobbar-path')?.getAttribute('title') || '',
+          savedOptions: document.querySelectorAll('#pb-pob-select option[value^="pob:"]').length,
+          optionLabels: [...document.querySelectorAll('#pb-pob-select option')].map((option) => option.textContent.trim()),
+          statRows: document.querySelectorAll('.pb-side-stat').length,
+          sideLabel: document.querySelector('.pb-stats-side')?.getAttribute('aria-label') || '',
+          hasSavedList: Boolean(document.getElementById('pb-build-list'))
+        })`);
+        let pobSwitched = false;
+        try {
+          pobSwitched = await buildsWindow.webContents.executeJavaScript(`(() => {
+            const select = document.getElementById('pb-pob-select');
+            if (!select) return false;
+            const option = [...select.options].find((entry) => entry.textContent.includes('Leveling Plan'));
+            if (!option) return false;
+            select.value = option.value;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+            return true;
+          })()`);
+        } catch {
+          pobSwitched = false;
+        }
+        let pobSwitchTitle = '';
+        if (pobSwitched) {
+          const switchedStarted = Date.now();
+          while (Date.now() - switchedStarted < 2500 && pobSwitchTitle !== 'Leveling Plan') {
+            await wait(100);
+            try {
+              pobSwitchTitle = await buildsWindow.webContents.executeJavaScript(
+                "document.querySelector('.pb-build-title')?.textContent.trim() || ''"
+              );
+            } catch {
+              pobSwitchTitle = '';
+            }
+          }
+          if (pobSwitchTitle === 'Leveling Plan') {
+            await buildsWindow.webContents.executeJavaScript(`(() => {
+              const select = document.getElementById('pb-pob-select');
+              if (!select) return false;
+              const option = [...select.options].find((entry) => entry.textContent.includes('Shadow'));
+              if (!option) return false;
+              select.value = option.value;
+              select.dispatchEvent(new Event('change', { bubbles: true }));
+              return true;
+            })()`);
+            const backStarted = Date.now();
+            let backTitle = '';
+            while (Date.now() - backStarted < 2500 && backTitle !== 'Shadow · Cluster Trap') {
+              await wait(100);
+              try {
+                backTitle = await buildsWindow.webContents.executeJavaScript(
+                  "document.querySelector('.pb-build-title')?.textContent.trim() || ''"
+                );
+              } catch {
+                backTitle = '';
+              }
+            }
+            pobSwitchTitle += backTitle === 'Shadow · Cluster Trap' ? ' → saved' : ' → not returned';
+          }
+        }
+        const buildsPobSwitch = { title: pobSwitchTitle, switched: pobSwitched };
         const smokeBuildXml = fs.readFileSync(
           path.join(app.getAppPath(), 'test', 'fixtures', 'pob-smoke.xml'),
           'utf8'
@@ -9792,6 +9882,18 @@ let priceTrapOk = false;
             buildsTitle = '';
           }
         }
+        let localImportReady = false;
+        const localImportStarted = Date.now();
+        while (Date.now() - localImportStarted < 5000 && !localImportReady) {
+          try {
+            localImportReady = await buildsWindow.webContents.executeJavaScript(
+              "Boolean(localStorage.getItem('nyxih.pobBuilds.v1')) && document.querySelectorAll('#pb-pob-select option[value^=\"local:\"]').length > 0"
+            );
+          } catch {
+            localImportReady = false;
+          }
+          if (!localImportReady) await wait(120);
+        }
         let buildsArtImages = 0;
         let buildsArtLoaded = 0;
         const artStarted = Date.now();
@@ -9811,12 +9913,12 @@ let priceTrapOk = false;
           artImages: ${buildsArtImages},
           loadedImages: ${buildsArtLoaded},
           doll: Boolean(document.querySelector('.pb-paper-doll')),
+          localOptions: document.querySelectorAll('#pb-pob-select option[value^="local:"]').length,
           tabs: document.querySelectorAll('[data-build-tab]').length,
           presets: [...document.querySelectorAll('[data-common-preset] option')].map((option) => option.value),
           activePreset: document.querySelector('[data-common-preset]')?.value || '',
           activeItemSet: document.querySelector('[data-item-set]')?.selectedOptions[0]?.textContent || '',
-          stats: [...document.querySelectorAll('.pb-stat')].map((node) => node.textContent.replace(/\\s+/g, ' ').trim()),
-          buildCount: document.getElementById('pb-build-count')?.textContent || '',
+          stats: [...document.querySelectorAll('.pb-side-stat')].map((node) => node.textContent.replace(/\\s+/g, ' ').trim()),
           saved: Boolean(localStorage.getItem('nyxih.pobBuilds.v1'))
         })`);
         await capture(buildsWindow, 'builds-items');
@@ -9843,7 +9945,7 @@ let priceTrapOk = false;
         const buildsLeveling = await buildsWindow.webContents.executeJavaScript(`({
           items: document.querySelectorAll('#pb-main [data-art-item]').length,
           activeItemSet: document.querySelector('[data-item-set]')?.selectedOptions[0]?.textContent || '',
-          statNote: document.querySelector('.pb-stat-note')?.textContent.trim() || ''
+          statNote: document.querySelector('.pb-side-note')?.textContent.trim() || ''
         })`);
         await buildsWindow.webContents.executeJavaScript(`(() => {
           const select = document.querySelector('[data-common-preset]');
@@ -9911,11 +10013,21 @@ let priceTrapOk = false;
           buildsInitial.activeItemSet === 'Endgame' &&
           buildsInitial.stats.length === 6 &&
           buildsInitial.stats.some((stat) => stat.includes('2,500')) &&
-          buildsInitial.buildCount === '1' &&
+          buildsPobAuto.title === 'Shadow · Cluster Trap' &&
+          buildsPobAuto.sourceTitle.includes('Path of Building') &&
+          buildsPobAuto.sourcePath.includes('pob-smoke-documents') &&
+          buildsPobAuto.savedOptions === 2 &&
+          !buildsPobAuto.hasSavedList &&
+          buildsPobAuto.statRows >= 4 &&
+          buildsPobAuto.sideLabel.includes('Cached build stats') &&
+          buildsPobSwitch.switched &&
+          buildsPobSwitch.title.includes('Leveling Plan') &&
+          buildsPobSwitch.title.includes('→ saved') &&
+          buildsInitial.localOptions === 1 &&
           buildsInitial.saved &&
           buildsLeveling.items === 1 &&
           buildsLeveling.activeItemSet === 'Leveling' &&
-          buildsLeveling.statNote.includes('saved only for the active preset') &&
+          buildsLeveling.statNote.includes("Cached stats belong to the exporter's active preset") &&
           buildsGems.rows === 4 &&
           buildsGems.supports === 2 &&
           buildsGems.groups === 2 &&
@@ -9930,6 +10042,8 @@ let priceTrapOk = false;
           !buildsNotes.text.includes('^x');
         console.log('SMOKE_BUILDS', {
           buildsInitial,
+          buildsPobAuto,
+          buildsPobSwitch,
           buildsTip,
           buildsLeveling,
           buildsGems,

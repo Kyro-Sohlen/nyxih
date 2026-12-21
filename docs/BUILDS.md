@@ -8,6 +8,20 @@ preset's DPS.
 
 ## Import
 
+- **Saved Path of Building builds come first.** On open Nyxih finds PoB's
+  library itself: installed PoE1/PoE2 `Documents\Path of Building\Builds` and
+  `Documents\Path of Building (PoE2)\Builds` folders, the usual
+  `%APPDATA%\Path of Building Community...` executables, a currently running
+  PoB, a previously located `.exe`, and portable/relocated libraries
+  (`Settings.xml` `<Misc buildPath="...">` or a `Builds` folder beside the
+  `.exe`). **Refresh** rescans, **Locate PoB** selects `Path of Building.exe`
+  and remembers it, and the one **Saved build** dropdown lists every `.xml`
+  under those roots grouped by source (subfolders become `Folder/Build`).
+  Selecting one reads that saved file directly; nothing is written to PoB's
+  files or uploaded. If no library is found the Import flow below still works.
+- Previously imported codes/links are still remembered locally (up to 30) and
+  appear in the same dropdown under **Imported into Nyxih**, but the old
+  saved-build rail is gone.
 - Paste a Path of Building share code, raw PoB XML, or a `https://pobb.in/<id>`
   link into **Import build**.
 - Codes are base64url + zlib XML. `PathOfBuilding2` files are treated as PoE2
@@ -25,32 +39,33 @@ preset's DPS.
 - A pobb.in link is fetched by the Electron main process from
   `https://pobb.in/pob/<id>`; the share code is decoded locally. Nothing is
   uploaded to Nyxih.
-- Up to 30 builds are kept in the window's local storage under
-  `nyxih.pobBuilds.v1`; the last selected build is remembered separately. The
-  **Remove** X in the saved list deletes one after confirmation.
 - Re-import the same build to refresh it after editing in PoB.
 
 ## What the window shows
 
-- **Build header:** name (optional import name, otherwise class + main skill),
-  game, class/ascendancy, level and import date. A code or link source can be
-  copied from the header.
-- **Cached sidebar stats:** PoB `<PlayerStat>` values present in the export
+- **Path of Building bar:** the detected source(s), saved build count, build
+  folder path(s), saved-build dropdown, Refresh and Locate PoB.
+- **Build header:** name (the saved filename for a PoB file, otherwise the
+  optional import name or class + main skill), game, class/ascendancy, level
+  and saved/import date. A code or link source can be copied from the header.
+- **Cached stats rail:** PoB `<PlayerStat>` values present in the export
   (Life, Energy Shield, Mana, Spirit, Total/Full/Combined DPS and resistances),
   plus Effective HP / Armour / Evasion where supplied. SolvedExile link shares
   supply their cached `summary` (Life, ES, DPS, resistances, eHP, armour,
   evasion, etc.). These are displayed only when the item set, tree spec and
   skill set match the combination that was active when the exporter saved the
-  share. Switching any of them hides the cached stats and says so — no fake
-  recalculation.
+  share. They now fill the left rail (Defences / Damage / Resistances) instead
+  of taking a row above the paper doll. Switching any of them shows a rail note
+  instead of mismatched numbers — no fake recalculation.
 - **Presets:** PoB item sets, tree specs and skill sets are read separately.
   When all three share titles (for example `Leveling`, `Maps`, `Endgame`), a
   **Preset** dropdown selects the matching combination. The **Items**, **Tree**
   and **Skills** dropdowns remain available for independent mixing.
-- **Items:** a PoB/PoE Overlay-style paper-doll layout instead of a text-card
-  grid. **Weapon 1 / Weapon 1 Swap** are on the left, **Weapon 2 / Weapon 2
-  Swap** on the right, with Helmet top-centre, Body Armour in the middle,
-  Gloves, Boots, Rings and Amulet around it and Belt below. **Flasks & charms**
+- **Items:** a compact **in-game inventory-style** paper doll instead of a
+  text-card grid: **Weapon 1 / Weapon 1 Swap** left, **Weapon 2 / Weapon 2
+  Swap** right, Helmet top-centre with Amulet beside it, Body Armour under the
+  helmet, Rings flanking the body with Gloves under the left ring and Boots
+  under the right ring, and Belt under the body. **Flasks & charms**
   sit in a compact row under the gear, followed by a **Jewels** row populated
   from the tree spec's socketed jewel item ids (PoB `<Sockets><Socket>` and
   SolvedExile `sockets`). Each equipped tile shows its real rarity-bordered
@@ -59,12 +74,16 @@ preset's DPS.
   *Search item on Trade* / *Copy item text*. Rare/magic gear uses its base
   art, uniques use their own art, and missing art falls back to a labelled
   slot glyph rather than inventing an image.
-- **Item art sources:** bundled PoE2 base/unique PNGs first, the existing
-  trade price-check base-icon cache second, then a bounded, rate-limited GGG
-  trade search/fetch (one listing search per unseen base/unique, cached in
-  `cache/build-icon-cache.json`). Icon URLs use the existing `nyxih-icon://`
-  protocol or `web.poecdn.com`; the Builds window CSP allows both. PoE1 uses
-  cached/trade-fetched art because there is no bundled PoE1 icon manifest yet.
+- **Item art sources:** for PoE2, bundled base/unique PNGs first and the
+  existing trade price-check base-icon cache second. For PoE1, the bundled
+  `data/poe1/base-icons.json` visual-identity map (4,513 base + 1,393 unique
+  names, generated by `scripts/build-poe1-icon-manifest.cjs` from the repo's
+  RePoE-derived `base_items.json`/`uniques.json`) gives the stable legacy
+  `web.poecdn.com/image/Art/...png` URLs immediately, then the same cache.
+  For either game a genuinely unseen base/unique gets a bounded, rate-limited
+  GGG trade search/fetch (cached in `cache/build-icon-cache.json`). Icon URLs
+  use `nyxih-icon://` or `web.poecdn.com`; the Builds window CSP allows both.
+  Accent-folded names (for example `Doppelgänger`/`Doppelganger`) are matched.
 - **Skill Gems:** every skill group and gem with level, quality, support /
   corrupted / disabled state and main-skill marking. **Right-click** a gem for
   *Search gem on Trade* and *Copy gem text*; a compact **Trade** button is also
@@ -102,7 +121,9 @@ it. The search itself still hits GGG when clicked, like any Trade Search.
 - **No full tree drawing yet.** The imported tree spec and point count are
   shown; the actual passive-tree layout and node drawing are the planned next
   step. This is a viewer, not a planner.
-- **No edits to the saved build** and no upload. Edit in PoB and re-import.
+- **No edits to the saved build and no writes to PoB's folders.** Edit in PoB,
+  save, then Refresh/reopen the Builds window to reload the file. Links/codes
+  still use Import. Nothing is uploaded.
 - PvP, custom legacy PoB forks and undocumented tags are best-effort. A build
   with malformed XML or no item/skill/tree sections is rejected with a readable
   status message.

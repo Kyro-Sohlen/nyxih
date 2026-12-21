@@ -7,6 +7,7 @@ import { parseSolvedExileBuild } from './solvedexile-parser.js';
 
 const STORAGE_KEY = 'nyxih.pobBuilds.v1';
 const SELECTED_KEY = 'nyxih.pobBuilds.selected';
+const LAST_POB_KEY = 'nyxih.pobLibrary.lastSelected';
 const MAX_BUILDS = 30;
 
 const STAT_FIELDS = [
@@ -25,6 +26,15 @@ const STAT_FIELDS = [
   { key: 'LightningResist', label: 'Lightning res', unit: '%', tone: 'res' },
   { key: 'ChaosResist', label: 'Chaos res', unit: '%', tone: 'res' }
 ];
+const STAT_BY_KEY = new Map(STAT_FIELDS.map((field) => [field.key, field]));
+const STAT_SECTIONS = [
+  {
+    title: 'Defences',
+    keys: ['Life', 'EnergyShield', 'EffectiveHP', 'Armour', 'Evasion', 'Mana', 'Spirit']
+  },
+  { title: 'Damage', keys: ['TotalDPS', 'FullDPS', 'CombinedDPS'] },
+  { title: 'Resistances', keys: ['FireResist', 'ColdResist', 'LightningResist', 'ChaosResist'] }
+];
 
 const state = {
   builds: [],
@@ -35,7 +45,14 @@ const state = {
   treeSpecId: null,
   menu: null,
   tradeBusy: false,
-  toastTimer: null
+  toastTimer: null,
+  pobSources: [],
+  pobBuilds: [],
+  pobExePaths: [],
+  pobCurrent: null,
+  pobScanning: false,
+  pobScanSeq: 0,
+  pobLoadingId: null
 };
 
 const artIconCache = new Map();
@@ -125,6 +142,7 @@ function persistSelected() {
 }
 
 function selectedBuild() {
+  if (state.pobCurrent) return state.pobCurrent;
   return state.builds.find((build) => build.id === state.selectedId) || null;
 }
 
@@ -334,11 +352,114 @@ function buildHeader(build) {
         <span class="pb-pill${data.game === 'poe2' ? ' is-poe2' : ''}">${esc(gameLabel(data.game))}</span>
         <span>${esc(cls)}${esc(ascend)}</span>
         ${level ? `<span>${esc(level)}</span>` : ''}
-        ${build.importedAt ? `<span>Imported ${esc(shortDate(build.importedAt))}</span>` : ''}
+        ${build.importedAt ? `<span>${build.source === 'pob-file' ? 'Saved' : 'Imported'} ${esc(shortDate(build.importedAt))}</span>` : ''}
       </div>
     </div>
     <div class="pb-head-actions">${sourceButtons.join('')}</div>
   </header>`;
+}
+
+function renderSourceBar() {
+  const sources = Array.isArray(state.pobSources) ? state.pobSources : [];
+  const builds = Array.isArray(state.pobBuilds) ? state.pobBuilds : [];
+  const groups = [];
+  for (const source of sources) {
+    const entries = builds.filter((build) => build.sourceId === source.id);
+    if (!entries.length) continue;
+    groups.push(
+      `<optgroup label="${esc(`${source.label} — ${entries.length} saved`)}">${entries
+        .map((build) => {
+          const value = `pob:${build.id}`;
+          const selected = state.pobCurrent?.pobBuildId === build.id;
+          return `<option value="${esc(value)}"${selected ? ' selected' : ''}>${esc(build.label)}</option>`;
+        })
+        .join('')}</optgroup>`
+    );
+  }
+  if (state.builds.length) {
+    groups.push(
+      `<optgroup label="Imported into Nyxih">${state.builds
+        .map((build) => {
+          const value = `local:${build.id}`;
+          const selected = !state.pobCurrent && state.selectedId === build.id;
+          return `<option value="${esc(value)}"${selected ? ' selected' : ''}>${esc(build.name)}</option>`;
+        })
+        .join('')}</optgroup>`
+    );
+  }
+  const options = groups.length
+    ? groups.join('')
+    : '<option value="">No saved Path of Building builds found</option>';
+  const paths = [...new Set(sources.map((source) => source.buildPath).filter(Boolean))];
+  const title = sources.length
+    ? `Path of Building · ${builds.length} saved`
+    : state.pobScanning
+      ? 'Path of Building · scanning…'
+      : 'Path of Building not detected';
+  const pathText = paths.length
+    ? `Builds: ${paths.join(' · ')}`
+    : 'Locate Path of Building.exe or open PoB, then Refresh.';
+  const pathTitle = [
+    ...paths,
+    ...(Array.isArray(state.pobExePaths) ? state.pobExePaths : []).map((exe) => `PoB: ${exe}`)
+  ].join('\n');
+  return `<section class="pb-pobbar" aria-label="Path of Building library">
+    <div class="pb-pobbar-info">
+      <div class="pb-pobbar-title">${esc(title)}</div>
+      <div class="pb-pobbar-path" title="${esc(pathTitle)}">${esc(pathText)}</div>
+    </div>
+    <div class="pb-pobbar-actions">
+      <label class="pb-pobbar-select-wrap" for="pb-pob-select">
+        <span class="pb-pobbar-select-label">Saved build</span>
+        <select class="pb-select pb-pob-select" id="pb-pob-select" aria-label="Saved Path of Building builds"${
+          groups.length ? '' : ' disabled'
+        }>${options}</select>
+      </label>
+      <button class="pb-btn" type="button" data-pob-refresh title="Rescan Path of Building folders">Refresh</button>
+      <button class="pb-btn" type="button" data-pob-locate title="Select Path of Building.exe">Locate PoB</button>
+    </div>
+  </section>`;
+}
+
+function renderStatsSidebar(build) {
+  const host = byId('pb-side-stats');
+  const tag = byId('pb-side-tag');
+  if (!host) return;
+  const data = build?.data;
+  if (!data) {
+    if (tag) tag.textContent = '';
+    host.innerHTML = '<div class="pb-side-note">Load a saved PoB build or import a code to see its cached stats.</div>';
+    return;
+  }
+  const active = isActiveCombination(data);
+  if (tag) tag.textContent = active ? 'Active' : 'Off preset';
+  if (!active) {
+    host.innerHTML =
+      '<div class="pb-side-note">Cached stats belong to the exporter\'s active preset. Switching a set here does not recalculate them.</div>';
+    return;
+  }
+  const stats = data.build?.stats || {};
+  const sections = [];
+  for (const section of STAT_SECTIONS) {
+    const rows = [];
+    for (const key of section.keys) {
+      const field = STAT_BY_KEY.get(key);
+      if (!field) continue;
+      const value = key === 'EffectiveHP' ? stats.EffectiveHP ?? stats.TotalEHP : stats[key];
+      if (value === undefined || value === null || !Number.isFinite(Number(value))) continue;
+      rows.push(`<div class="pb-side-stat${field.tone ? ` is-${field.tone}` : ''}">
+        <span class="pb-side-stat-label">${esc(field.label)}</span>
+        <span class="pb-side-stat-value">${esc(formatStat(value, field.unit))}</span>
+      </div>`);
+    }
+    if (!rows.length) continue;
+    sections.push(
+      `<section class="pb-stat-section"><h3>${esc(section.title)}</h3>${rows.join('')}</section>`
+    );
+  }
+  host.innerHTML = sections.length
+    ? sections.join('')
+    : '<div class="pb-side-note">This export does not include cached stats.</div>';
 }
 
 function slotsWithIndex(slots) {
@@ -674,24 +795,25 @@ function renderMain() {
   hideArtTip();
   const build = selectedBuild();
   if (!build) {
-    host.innerHTML = `<div class="pb-empty">
+    renderStatsSidebar(null);
+    host.innerHTML = `${renderSourceBar()}<div class="pb-empty">
       <div class="pb-empty-mark" aria-hidden="true">▤</div>
-      <h2>Bring a build</h2>
-      <p>Import a Path of Building code, a pobb.in link or a SolvedExile link to view gear, gems and notes here. Right-click an item or gem to search Trade.</p>
+      <h2>Load a build</h2>
+      <p>Pick a saved build from your Path of Building folder above. You can also import a Path of Building code, pobb.in link or SolvedExile link.</p>
       <button class="pb-btn pb-btn-accent" type="button" data-open-import>Import build</button>
     </div>`;
     return;
   }
   const data = build.data;
   ensureSelections(data);
-  const active = isActiveCombination(data);
   let content;
   if (state.tab === 'gems') content = renderGems(data);
   else if (state.tab === 'tree') content = renderTree(build);
   else if (state.tab === 'notes') content = renderNotes(data);
   else content = renderItems(data);
-  host.innerHTML = `${buildHeader(build)}
-    ${active ? statChips(data) : '<div class="pb-stat-note">Cached PoB stats are saved only for the active preset. This combination is shown from the build data, not recalculated.</div>'}
+  renderStatsSidebar(build);
+  host.innerHTML = `${renderSourceBar()}
+    ${buildHeader(build)}
     ${renderPresets(data)}
     ${renderTabs(data)}
     <section class="pb-content" role="tabpanel">${content}</section>`;
@@ -724,8 +846,151 @@ function renderList() {
 }
 
 function renderAll() {
-  renderList();
   renderMain();
+}
+
+function readLastPobSelection() {
+  try {
+    return localStorage.getItem(LAST_POB_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+function writeLastPobSelection(id) {
+  try {
+    if (id) localStorage.setItem(LAST_POB_KEY, id);
+    else localStorage.removeItem(LAST_POB_KEY);
+  } catch {
+    /* selection memory is optional */
+  }
+}
+
+async function loadPobBuild(id, { silent = false } = {}) {
+  const build = state.pobBuilds.find((entry) => entry.id === id);
+  if (!build) return false;
+  const api = window.nyxih;
+  if (!api?.pobRead) {
+    showToast('Path of Building files are not available in this window.', { tone: 'error' });
+    return false;
+  }
+  state.pobLoadingId = id;
+  try {
+    const result = await api.pobRead({ id });
+    if (!result?.ok) throw new Error(result?.message || 'That saved build could not be read.');
+    const data = parsePobBuild(result.xml);
+    if (!data.itemSets.length && !data.skillSets.length && !data.treeSpecs.length) {
+      throw new Error('This saved build has no item, skill or passive-tree data.');
+    }
+    const entry = {
+      id: `pob-file:${id}`,
+      name: String(build.fileName || build.label || 'Saved build').replace(/\.xml$/i, '').slice(0, 100),
+      importedAt: new Date(build.modifiedAt || Date.now()).toISOString(),
+      source: 'pob-file',
+      url: null,
+      rawInput: '',
+      data,
+      pobBuildId: id,
+      pobPath: build.path || '',
+      pobSourceId: build.sourceId || ''
+    };
+    state.pobCurrent = entry;
+    resetPresetState(data);
+    writeLastPobSelection(id);
+    renderAll();
+    if (!silent) showToast(`Loaded “${entry.name}”.`);
+    return true;
+  } catch (error) {
+    showToast(error?.message || 'That saved build could not be read.', {
+      tone: 'error',
+      duration: 4200
+    });
+    renderAll();
+    return false;
+  } finally {
+    if (state.pobLoadingId === id) state.pobLoadingId = null;
+  }
+}
+
+async function refreshPobSources({ initial = false, reloadCurrent = false, preferFirst = false } = {}) {
+  const api = window.nyxih;
+  if (!api?.pobSources) {
+    renderAll();
+    return false;
+  }
+  const seq = ++state.pobScanSeq;
+  state.pobScanning = true;
+  try {
+    const result = await api.pobSources();
+    if (seq !== state.pobScanSeq) return false;
+    if (!result?.ok) throw new Error(result?.message || 'Path of Building folders could not be scanned.');
+    state.pobSources = Array.isArray(result.sources) ? result.sources : [];
+    state.pobBuilds = Array.isArray(result.builds) ? result.builds : [];
+    state.pobExePaths = Array.isArray(result.exePaths) ? result.exePaths : [];
+    const currentId = state.pobCurrent?.pobBuildId;
+    if (reloadCurrent && currentId && state.pobBuilds.some((build) => build.id === currentId)) {
+      return await loadPobBuild(currentId, { silent: true });
+    }
+    if (initial || preferFirst || !selectedBuild()) {
+      const last = readLastPobSelection();
+      const preferred = state.pobBuilds.find((build) => build.id === last);
+      if (preferred) return await loadPobBuild(preferred.id, { silent: true });
+      if ((preferFirst || !selectedBuild()) && state.pobBuilds.length) {
+        return await loadPobBuild(state.pobBuilds[0].id, { silent: true });
+      }
+    }
+    renderAll();
+    return true;
+  } catch (error) {
+    if (seq === state.pobScanSeq) {
+      showToast(error?.message || 'Path of Building folders could not be scanned.', {
+        tone: 'error',
+        duration: 4200
+      });
+      renderAll();
+    }
+    return false;
+  } finally {
+    if (seq === state.pobScanSeq) state.pobScanning = false;
+  }
+}
+
+async function locatePobFolder() {
+  const api = window.nyxih;
+  if (!api?.pobLocate) {
+    showToast('Locating Path of Building is not available in this window.', { tone: 'error' });
+    return;
+  }
+  try {
+    const result = await api.pobLocate();
+    if (!result || result.canceled) return;
+    if (!result.ok) throw new Error(result.message || 'Path of Building could not be located.');
+    state.pobSources = Array.isArray(result.sources) ? result.sources : [];
+    state.pobBuilds = Array.isArray(result.builds) ? result.builds : [];
+    state.pobExePaths = Array.isArray(result.exePaths) ? result.exePaths : [];
+    if (state.pobBuilds.length) {
+      const currentId = state.pobCurrent?.pobBuildId;
+      if (!currentId || !state.pobBuilds.some((build) => build.id === currentId)) {
+        const last = readLastPobSelection();
+        const chosen = state.pobBuilds.find((build) => build.id === last) || state.pobBuilds[0];
+        await loadPobBuild(chosen.id, { silent: true });
+      } else {
+        renderAll();
+      }
+      showToast(`Found ${state.pobBuilds.length} saved build${state.pobBuilds.length === 1 ? '' : 's'}.`);
+    } else {
+      renderAll();
+      showToast('Path of Building was located, but no saved builds were found.', {
+        tone: 'error',
+        duration: 4200
+      });
+    }
+  } catch (error) {
+    showToast(error?.message || 'Path of Building could not be located.', {
+      tone: 'error',
+      duration: 4200
+    });
+  }
 }
 
 function showToast(message, { tone = '', duration = 2600 } = {}) {
@@ -1043,8 +1308,10 @@ async function submitImport() {
       if (at >= 0) state.builds.splice(at, 1);
       throw new Error('The build could not be saved — local build storage is full or unavailable.');
     }
+    state.pobCurrent = null;
     state.selectedId = entry.id;
     persistSelected();
+    writeLastPobSelection('');
     resetPresetState(data);
     closeImportModal();
     renderAll();
@@ -1058,8 +1325,10 @@ async function submitImport() {
 
 function selectBuild(id) {
   if (!state.builds.some((build) => build.id === id)) return;
+  state.pobCurrent = null;
   state.selectedId = id;
   persistSelected();
+  writeLastPobSelection('');
   hideMenu();
   resetPresetState(selectedBuild().data);
   renderAll();
@@ -1110,6 +1379,16 @@ function bindEvents() {
       void handleMenuAction(menuAction.dataset.menuAction);
       return;
     }
+    if (event.target.closest?.('[data-pob-refresh]')) {
+      hideMenu();
+      void refreshPobSources({ reloadCurrent: true });
+      return;
+    }
+    if (event.target.closest?.('[data-pob-locate]')) {
+      hideMenu();
+      void locatePobFolder();
+      return;
+    }
     const remove = event.target.closest?.('[data-remove-build]');
     if (remove) {
       removeBuild(remove.dataset.removeBuild);
@@ -1155,6 +1434,14 @@ function bindEvents() {
   });
 
   document.addEventListener('change', (event) => {
+    const pobSelect = event.target.closest?.('#pb-pob-select');
+    if (pobSelect) {
+      const value = pobSelect.value || '';
+      if (value.startsWith('pob:')) void loadPobBuild(value.slice(4));
+      else if (value.startsWith('local:')) selectBuild(value.slice(6));
+      else renderMain();
+      return;
+    }
     const common = event.target.closest?.('[data-common-preset]');
     if (common) {
       const title = common.value;
@@ -1263,6 +1550,7 @@ function bindEvents() {
   window.nyxih?.onBuildsOpen?.(() => {
     hideMenu();
     renderAll();
+    void refreshPobSources({ initial: true, reloadCurrent: true });
   });
 }
 
@@ -1273,6 +1561,7 @@ function boot() {
   else renderAll();
   bindEvents();
   renderAll();
+  void refreshPobSources({ initial: true });
 }
 
 boot();

@@ -16,12 +16,21 @@ const { loadItems, baseFromName } = require('./trade/items-data');
 const { gameConfig } = require('./trade/game');
 const { request } = require('./trade/http');
 
-const BUNDLED_ICON_FILE = path.join(__dirname, '..', '..', 'data', 'poe2', 'base-icons.json');
+const BUNDLED_ICON_FILES = {
+  poe2: path.join(__dirname, '..', '..', 'data', 'poe2', 'base-icons.json'),
+  poe1: path.join(__dirname, '..', '..', 'data', 'poe1', 'base-icons.json')
+};
 const MAX_TRADE_LOOKUPS = 12;
-let bundledIcons = null;
+const bundledIcons = new Map();
 
 function compact(value) {
   return String(value || '').trim().toLowerCase();
+}
+
+function foldName(value) {
+  return compact(value)
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '');
 }
 
 function readJson(file, fallback) {
@@ -41,11 +50,12 @@ function writeJson(file, value) {
   }
 }
 
-function bundled() {
-  if (bundledIcons) return bundledIcons;
-  const value = readJson(BUNDLED_ICON_FILE, null);
-  bundledIcons = value && typeof value === 'object' ? value : { base: {}, unique: {} };
-  return bundledIcons;
+function bundled(game) {
+  if (bundledIcons.has(game)) return bundledIcons.get(game);
+  const value = readJson(BUNDLED_ICON_FILES[game], null);
+  const manifest = value && typeof value === 'object' ? value : { base: {}, unique: {} };
+  bundledIcons.set(game, manifest);
+  return manifest;
 }
 
 function iconVariantKeys(icon) {
@@ -99,13 +109,14 @@ function resolveStaticIcon(desc, game, manifest, baseCache, artCache) {
   const unique = desc.rarity === 'unique';
   const name = compact(desc.name);
   const base = compact(desc.baseType);
-  if (game === 'poe2' && unique) {
-    const file = manifest.unique?.[name];
-    if (file) return `nyxih-icon://base/${encodeURIComponent(file)}`;
-  }
-  if (game === 'poe2' && !unique) {
-    const file = manifest.base?.[base];
-    if (file) return `nyxih-icon://base/${encodeURIComponent(file)}`;
+  const foldedName = foldName(desc.name);
+  const foldedBase = foldName(desc.baseType);
+  const bundledUrl = unique
+    ? manifest.unique?.[name] || manifest.unique?.[foldedName]
+    : manifest.base?.[base] || manifest.base?.[foldedBase];
+  if (bundledUrl) {
+    if (/^https?:\/\//i.test(bundledUrl)) return safeArtUrl(bundledUrl);
+    return `nyxih-icon://base/${encodeURIComponent(bundledUrl)}`;
   }
   const fromArtCache = safeArtUrl(artCache.icons?.[artCacheKey(game, unique, name, base)]);
   if (fromArtCache) return fromArtCache;
@@ -179,7 +190,7 @@ async function knownBaseFor(desc, game, cacheDir) {
 async function resolveBuildIcons(items, { game = 'poe2', league = '', cacheDir } = {}) {
   const normalizedGame = game === 'poe1' ? 'poe1' : 'poe2';
   const list = (Array.isArray(items) ? items : []).slice(0, 80);
-  const manifest = bundled();
+  const manifest = bundled(normalizedGame);
   const baseCacheFile = cacheDir ? path.join(cacheDir, 'base-icons.json') : null;
   const baseCache = baseCacheFile ? readJson(baseCacheFile, { icons: {} }) : { icons: {} };
   const artCacheFile = cacheDir ? path.join(cacheDir, 'build-icon-cache.json') : null;

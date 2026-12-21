@@ -1,5 +1,70 @@
 # Changelog
 
+## Unreleased — after 1.0.31: PoB saved-build library, stats rail and in-game paper-doll (2026-12-22)
+
+### Requested
+
+- The saved-build rail was the wrong model: people load one build at a time
+  from Path of Building. Nyxih should find the local PoB install and its saved
+  builds, put those in a dropdown, use the reclaimed rail for the stats that
+  were taking a row at the top, tighten titles/spacing for small monitors, and
+  follow the in-game inventory layout instead of the previous generic grid.
+
+### Changed
+
+- **PoB library discovery (`src/main/pob-library.js`):** read-only discovery
+  of `Documents\Path of Building\Builds` and
+  `Documents\Path of Building (PoE2)\Builds`, normal `%APPDATA%` PoB installs
+  (including `Path of Building Community (PoE2)\Path of Building-PoE2.exe`),
+  running PoB, portable libraries beside an `.exe`, and `Settings.xml`
+  `<Misc buildPath="...">` overrides. New IPC/preload
+  `pobSources` / `pobRead` / `pobLocate`; Locate remembers the chosen
+  `Path of Building.exe` in `userData/pob-library.json`. Saved `.xml` files
+  are listed recursively by source in one **Saved build** dropdown; Refresh
+  rescans, Locate PoB selects the executable, selecting a file reads only that
+  file, and the last selected PoB build is remembered. Previously imported
+  codes/links remain available under **Imported into Nyxih** in the dropdown.
+  Nothing is written to PoB's folders and no input is uploaded.
+- **Sidebar is now stats:** removed the saved-build rail and the old top stat
+  chips. The left rail renders cached PoB stats grouped as Defences / Damage /
+  Resistances, with a note when the selected mix is not the exporter's active
+  preset. Active stats fit in the rail at 920×640. PoE1's `TotalEHP` is
+  accepted as the Effective HP value.
+- **In-game inventory paper-doll:** weapons left/right (swaps below), helmet +
+  amulet top-centre, body centre, rings flanking it, gloves/boots below the
+  rings, belt below, then Flasks & charms and Jewels rows. Titles, select
+  fields, tabs, padding and art rows are smaller/tighter; at 920×640 the
+  Builds main pane needs no scroll (measured `scrollHeight === clientHeight`).
+- **PoE1 real art:** added bundled `data/poe1/base-icons.json` (4,513 base +
+  1,393 unique names) built from the repo's RePoE-derived
+  `data/poe1/game/base_items.json` and `uniques.json` visual identities by
+  `scripts/build-poe1-icon-manifest.cjs`. It maps to the stable legacy
+  `web.poecdn.com/image/Art/...png` CDN paths, so real PoE1 saved builds get
+  art without per-item Trade lookups. The resolver reads per-game manifests,
+  falls back to price caches then bounded trade lookups, and folds accents
+  (`Doppelgänger` ↔ `Doppelganger`). Also corrected cached-magic base
+  resolution to prefer an explicit base type over the affixed name.
+- Docs updated (`BUILDS.md`, `FEATURES.md`, README); tests added for PoB
+  library discovery/override/portable folders and PoE1/PoE2 icon manifests;
+  the Builds UI test now verifies the removed rail, stats container, source
+  bar and new preload APIs.
+
+### Verified
+
+- Full test suite **672/672**, overlay input audit **129 checks**, `git diff
+  --check` clean. Source smoke: **`SMOKE_OK`**, **91 shots**, **0 renderer
+  errors**, Price open **216/53 ms**, `quickSearchOk` / `warAtlasOk` /
+  `buildsSmokeOk` true. The smoke's isolated PoB documents folder auto-loaded
+  **2 saved builds**, the dropdown switched to **Leveling Plan** and back,
+  showed 6 real art images and 6 stats rows, and hovered Mjölner's tooltip.
+- Real local PoB read-only check: both Documents sources found, **7 saved PoE1
+  builds** discovered and parsed, active-set art resolved **100%** for every
+  one of the seven (15/15, 16/16, 15/15, 14/14, 13/13, 16/16, 15/15 after the
+  accent fix); real preview loaded **25/25** art images for Kinetic F. At
+  **920×640** the main pane measured `586 / 586 px` (no scroll) and the
+  source bar, stats rail, paper-doll and bottom rows all fit.
+- No release built, no push.
+
 ## Unreleased — after 1.0.31: Builds paper-doll with real item art (2026-12-21)
 
 ### Requested

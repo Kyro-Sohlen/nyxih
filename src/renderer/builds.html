@@ -33,15 +33,14 @@
       </header>
 
       <div class="pb-layout">
-        <aside class="pb-sidebar" aria-label="Saved builds">
+        <aside class="pb-sidebar pb-stats-side" aria-label="Cached build stats">
           <div class="pb-side-head">
-            <span>Saved builds</span>
-            <span class="pb-side-count" id="pb-build-count">0</span>
+            <span>Cached stats</span>
+            <span class="pb-side-count" id="pb-side-tag"></span>
           </div>
-          <div class="pb-build-list" id="pb-build-list"></div>
+          <div class="pb-side-stats" id="pb-side-stats"></div>
           <div class="pb-side-foot">
-            Builds are stored locally. Nothing is uploaded to Nyxih. Path of Building is a
-            community project (MIT).
+            From the last saved export. Nyxih does not recalculate these values.
           </div>
         </aside>
         <main class="pb-main" id="pb-main" aria-live="polite"></main>
