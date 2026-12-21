@@ -2,13 +2,45 @@
 
 **Last updated:** 2026-12-21 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.31** — published 2026-12-21 00:41 UTC (01:41 CET)
-**Working tree / main:** local feature commit **`5e9ca2bd`** on top of the 1.0.31 release record; not pushed. Published release remains the 1.0.31 tag (`afb81b10`). The new work is unreleased and intentionally still says 1.0.31 in version metadata.
+**Working tree / main:** local commits on top of the 1.0.31 release record, latest **`b9ab0575`** (SolvedExile support) after `c83c82a0` (record) and `5e9ca2bd` (original feature batch); not pushed. Published release remains the 1.0.31 tag (`afb81b10`). All this work is unreleased and intentionally still says 1.0.31 in version metadata.
 **Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.31`; installed app is **1.0.31.0** (the local pre-doc candidate build)
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.31
 **Installed app:** 1.0.31.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (the 23:10 local installer, 145,621,071 bytes), running since 00:58 local. The release CI installer is **145,634,660 bytes** and contains the corrected policy docs; app code is unchanged from the installed candidate. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`.
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## SolvedExile follow-up (unreleased, after 1.0.31) — 2026-12-21
+
+- **Requested:** the user supplied
+  `https://app.solvedexile.com/preview#b=captainlance9%2Fchayula-chaos-dagger-master-of-shades`
+  and asked to support this popular online PoB-style planner too.
+- **Changed (`b9ab0575`):** `src/main/pob.js` now accepts SolvedExile
+  `/preview#b=<handle>/<slug>`, `/u/<handle>/<slug>` and `/b/<shortSlug>` links
+  plus raw `SEJ1:` codes. Public share links use SolvedExile's
+  `get_shared_build_by_handle` / `get_shared_build` RPC on
+  `auth.solvedexile.com` with its browser-distributed publishable key; `SEJ1:`
+  is base64url + gzip JSON. New `src/renderer/js/solvedexile-parser.js` maps
+  that JSON into the Builds view model (5 presets on the supplied link, items,
+  gem groups, tree nodes/masteries, cached share `summary` stats), strips
+  `{tags}{mod}` and exporter metadata for display/trade, and records that
+  SolvedExile shares have no notes. Builds UI now labels SolvedExile imports,
+  adds **Open on SolvedExile**, copies the share link, and shows Effective HP
+  / Armour / Evasion. README, FEATURES, BUILDS, NOTICE and CHANGELOG updated.
+- **Verified:** full suite **665/665**, overlay audit **129**, `git diff
+  --check` clean. Source smoke after integration: **`SMOKE_OK`**, **91 shots**,
+  **0 renderer errors**, Price **209/50 ms**, all of `quickSearchOk`,
+  `warAtlasOk`, `buildsSmokeOk` true. The supplied real link decoded in ~413 ms
+  and rendered in an isolated Builds preview: Chayula Chaos Dagger Master of
+  Shades, Monk / Acolyte of Chayula, level 88, 5 presets (CI Endgame active),
+  17 active-set items, 16 groups / 60 gems / 44 supports, 155 allocated nodes
+  / 1 mastery, cached stats (ES 7,335; eHP 27,327; Total DPS 233,130; Evasion
+  4,171; resists 95/126/106/-2). A rare weapon produced 9 trade filters with
+  no unmatched lines. Installed 1.0.31 relaunched; Documents/Regex unchanged.
+- **Open / next:** SolvedExile v1 only (`SEJ1:`). Its third-party RPC, public
+  key or model may change; a standard PoB code remains the portable fallback.
+  No notes in SolvedExile shares; stats are its cached share summary, not
+  recalculated here. Not pushed, no release built/published.
 
 ## Unreleased after 1.0.31 — Builds / PoB viewer, Quick Search, War Atlas, Price Check fixes (2026-12-21)
 
