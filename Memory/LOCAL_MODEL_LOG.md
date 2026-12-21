@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-21 — Updated GGG policy notes for account, trade and War Atlas endpoints
+- **Task / why:** the user asked to update the policy docs before sending the GGG forum-permission request; the old notes incorrectly said Nyxih uses no OAuth and no account data.
+- **Changed:** `Documentation/TOS-NOTES.md` now documents the GGG website login/session, PoE1 `character-window` and PoE2 `internal-api` character paths, trade/live-search endpoints, War Atlas `web.poecdn.com` castle polling, and the mixed User-Agent behaviour, and explicitly flags undocumented-endpoint use as an unresolved GGG policy question. `PRIVACY.md`, `NOTICE.md`, `README.md` and `docs/1.0.0.md` were corrected to match.
+- **Verified:** full suite **642/642**; licensing/account tests pass; no code changes.
+- **Commit / push:** `4160447f`; not pushed. Public main still shows the 1.0.30 docs because the 1.0.31 candidate remains unpushed.
+- **Open / next:** decide whether to publish/push 1.0.31 so GGG sees the corrected docs; the email should use the corrected User-Agent wording.
+
 ## 2026-12-20 — War Atlas 1.0.31 candidate: zoom/labels, live hourly history, animated links, account detection
 - **Task / why:** the user said labels overlapped castle nodes and zoom felt static, asked how much the API exposed, asked for 1-week history in hourly steps, a live 5-minute refresh, and the moving dashed links seen on a webpage. They asked for manual account entry plus automatic recognition from an existing Trade/Services login with a tickbox, and asked why the app and third-party page listed different numbers.
 - **Changed:** War Atlas nodes/labels use fixed screen sizes with collision-aware label placement and more labels on zoom; map note says how many labels are hidden. Rival edges animate, under-attack links animate faster and attacked nodes pulse; legend adds Attack. History is a 7-day hourly timeline aggregated client-side from stored five-minute readings; latest hour follows the live view. Header has Live/Stale pill, every-5m text and a 5-minute refresh while visible. Account field keeps the manual name; a persistent tickbox auto-fills from Services `poeAccount` or the Trade login, listens for auth/services updates, and matches typed `Name` to `Name#discriminator`; Mine filter added. Summary adds hourly readings, unclaimed, average strength and commanders; faction cards show average strength.

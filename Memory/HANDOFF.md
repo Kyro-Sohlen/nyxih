@@ -1,8 +1,8 @@
 # Nyxih — current handoff (for the next session)
 
-**Last updated:** 2026-12-20 (Europe/Budapest)
+**Last updated:** 2026-12-21 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.30** — published 2026-12-20 21:01 UTC (22:01 CET)
-**Working tree / main:** local **1.0.31 candidate** at `efdae47c` (unpushed) on top of origin/main `59f86078` (the 1.0.30 release record). War Atlas map/history/live/account polish is in the candidate.
+**Working tree / main:** local **1.0.31 candidate** at `efdae47c` plus the GGG policy-doc update `4160447f` (unpushed) on top of origin/main `59f86078` (the 1.0.30 release record). War Atlas map/history/live/account polish is in the candidate.
 **Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.30`; installed app is the local **1.0.31.0** candidate
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.30
 **Installed app:** 1.0.31.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (the 23:10 local installer, 145,621,071 bytes). The 1.0.31 local candidate adds zoom/collision-free labels, moving rival/attack links, 7-day hourly history, a 5-minute live refresh, and automatic Trade/Services account detection. The live Worker 0.2.0 backend remains deployed.
@@ -48,6 +48,8 @@
 - **Commit:** local `efdae47c`; not pushed.
 - **Open / next:** user review of the 1.0.31 candidate. History is 7 days only
   as readings accumulate; the league-end archive/purge policy is still open.
+  GGG policy docs were corrected on 2026-12-21 and are not pushed; public main
+  still shows the 1.0.30 docs. The GGG forum-permission email is the next step.
   Ask before publishing 1.0.31.
 
 ## 1.0.30 — released 2026-12-20
