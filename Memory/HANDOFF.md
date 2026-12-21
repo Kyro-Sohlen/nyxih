@@ -2,13 +2,44 @@
 
 **Last updated:** 2026-12-22 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.31** — published 2026-12-21 00:41 UTC (01:41 CET)
-**Working tree / main:** local commits on top of the 1.0.31 release record, latest **`26fe6417`** (PoB saved-library dropdown, stats rail, in-game paper-doll) after `f99e7577`, `cd35d88f` (first paper-doll pass), `dd69ea43`, `b9ab0575` (SolvedExile), `c83c82a0` and `5e9ca2bd`; not pushed. Published release remains the 1.0.31 tag (`afb81b10`). All this work is unreleased and intentionally still says 1.0.31 in version metadata.
+**Working tree / main:** local commits on top of the 1.0.31 release record, latest **`ec80fef0`** (true in-game layout + weapon-set tabs) after `938f09af`, `26fe6417` (PoB saved-library dropdown, stats rail, first in-game pass), `f99e7577`, `cd35d88f` (first paper-doll pass), `dd69ea43`, `b9ab0575` (SolvedExile), `c83c82a0` and `5e9ca2bd`; not pushed. Published release remains the 1.0.31 tag (`afb81b10`). All this work is unreleased and intentionally still says 1.0.31 in version metadata.
 **Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.31`; installed app is **1.0.31.0** (the local pre-doc candidate build)
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.31
 **Installed app:** 1.0.31.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (the 23:10 local installer, 145,621,071 bytes), running since 00:58 local. The release CI installer is **145,634,660 bytes** and contains the corrected policy docs; app code is unchanged from the installed candidate. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`.
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## Builds in-game layout correction + weapon-set tabs (unreleased, after 1.0.31) — 2026-12-22
+
+- **Requested:** user rejected the first in-game pass: layout still wrong, no
+  weapon swap tabs, must support **up to three** sets because the new
+  ascendancy allows three but show the third only when the correct ascendancy
+  has it, and remove the "Flasks & charms"/"Jewels" row text labels.
+- **Changed (`ec80fef0`):** `builds.js`/`builds.css` now use the real in-game
+  equipment geometry (5 columns × 6 unit rows): 2×4 weapon columns left/right
+  with I/II tabs above both; 2×2 Helmet top-centre; 1×1 Amulet lower-right;
+  2×3 Body Armour; 1×1 Rings flanking; 2×2 Gloves/Boots below the rings; 2×1
+  Belt below. Empty equipment slots keep quiet dashed frames; old swap boxes
+  below weapons are gone. Tabs switch the visible weapon slots (`Weapon 1/2`,
+  `Weapon 1/2 Swap`, `Weapon 1/2 Set 3`). New
+  `src/renderer/js/weapon-sets.js` gates the **III** tab to **PoE2 + ascendancy
+  Master at Arms** (Manifold Master / AdditionalWeaponSet); PoE1 and other
+  ascendancies always show only I/II. Exported active set is selected initially;
+  `pob-parser.js` now keeps `useSecondWeaponSet`. Bottom rows still show
+  flasks/charms and tree jewels but without text labels. Source smoke now
+  generates an ordinary + Master at Arms fixture and tests II→III→back.
+- **Verified:** full suite **676/676**; overlay audit **129**; `git diff
+  --check` clean. Source smoke **`SMOKE_OK`**, **91 shots**, **0 renderer
+  errors**, Price **209/52 ms**, `quickSearchOk`/`warAtlasOk`/`buildsSmokeOk`
+  true. Smoke ordinary saved build = 2 tabs/column (4 buttons); Master at Arms
+  saved build = 3 tabs/column (6 buttons), clicking III displayed
+  `Weapon 1 Set 3 · Example Trap` in both weapon columns, switching back hid
+  III (4 buttons). Preview PoE2 swap build switched I Example Trap → II Weapon
+  1 Swap Crone Knife with image; real saved preview 7 builds, 25/25 art,
+  504×318 grid, 2 tabs each side; 920×640 main pane 586/586 no scroll.
+- **Notes:** no release built/pushed; installed 1.0.31 is still old binary.
+  Preview mock/tab-switch harness is in `.smoke` (ignored).
 
 ## Built-in PoB saved-build library + stats rail + in-game layout (unreleased, after 1.0.31) — 2026-12-22
 
