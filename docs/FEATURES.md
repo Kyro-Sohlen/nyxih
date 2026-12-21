@@ -8,10 +8,11 @@
 
 ## Unreleased highlights (after 1.0.31)
 
-- **Builds window:** import a PoB code, raw XML or `pobb.in` link, switch
-  multi-set presets, view gear/gems/notes and a tree point summary, and
-  right-click any item or gem to search Nyxih's Trade Search. Cached sidebar
-  stats are shown only for PoB's exported active combination. Details:
+- **Builds window:** import a PoB code, raw XML, `pobb.in`, **SolvedExile**
+  link or `SEJ1:` code, switch multi-set presets, view gear/gems/notes and a
+  tree point summary, and right-click any item or gem to search Nyxih's Trade
+  Search. Cached stats are shown only for the exported active combination.
+  Details:
   [BUILDS.md](BUILDS.md).
 - **War Atlas map:** castle numbers now sit inside the circles; each node has
   a relative-strength progress ring. Dragging the timeline updates the map
@@ -1470,35 +1471,44 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   auto-detection is off.
 - **Details:** [WAR-ATLAS.md](WAR-ATLAS.md).
 
-## Builds (Path of Building viewer)
+## Builds (Path of Building & SolvedExile viewer)
 
 - **Window:** the book icon on the Companion rail beside War Atlas opens a
   1180×800 window (min 920×620) that remembers position/size. It is local and
   read-only; closing it hides it, and reopening restores the saved build list.
-- **Import:** Path of Building share codes (base64url + zlib), raw XML, or a
-  `https://pobb.in/<id>` link. `PathOfBuilding2` roots are treated as PoE2;
-  classic `PathOfBuilding` roots as PoE1. Up to 30 builds are stored locally
-  in the window's storage, with optional import names (default: class + main
-  skill). Re-import to refresh after editing in PoB.
+- **Import:** Path of Building share codes (base64url + zlib), raw XML,
+  `https://pobb.in/<id>`, SolvedExile `/preview#b=<handle>/<slug>`,
+  `/u/<handle>/<slug>` and `/b/<shortSlug>` links, or a raw SolvedExile
+  `SEJ1:` code. `PathOfBuilding2` roots are treated as PoE2; classic
+  `PathOfBuilding` roots as PoE1. SolvedExile links resolve through
+  `auth.solvedexile.com`'s public share RPC and decode their gzip-JSON
+  `SEJ1:` code locally. Up to 30 builds are stored locally in the window's
+  storage, with optional import names (default: share title, then class +
+  main skill). Re-import to refresh after editing in the exporter.
 - **Presets:** all item sets, tree specs and skill sets are read. When the
   three categories share titles (for example Leveling, Early mapping, Endgame,
   Ubers), a Preset dropdown chooses the matching combination. The individual
   Items, Tree and Skills dropdowns remain for custom mixes.
 - **Build view:** gear cards by slot and rarity with item name/base, skill
   groups and gems (level, quality, support/corrupted/disabled state, main
-  group), PoB notes with inline colour codes stripped, and a passive tree
+  group), PoB notes with inline colour codes stripped (SolvedExile shares
+  do not include notes), and a passive tree
   summary (allocated node count, mastery count, tree version, class).
-- **Stats:** cached `<PlayerStat>` sidebar values from the export (Life,
-  Energy Shield, Mana, Spirit, DPS and resistances) are shown only for the
-  item/tree/skill combination that was active when PoB exported. Selecting a
-  different preset hides them rather than pretending to recalculate.
+- **Stats:** cached `<PlayerStat>` sidebar values from a PoB export and the
+  cached `summary` from a SolvedExile share (Life, Energy Shield, Mana,
+  Spirit, DPS, resistances, Effective HP, Armour, Evasion where supplied).
+  They are shown only for the item/tree/skill combination that was active
+  when the build was saved. Selecting a different preset hides them rather
+  than pretending to recalculate.
 - **Trade bridge:** right-click an item or gem (or press its Trade button) for
   *Search … on Trade* and *Copy … text*. PoB item blocks get their missing
   `Item Class:` inferred from bundled base data and mapped to the trade class;
   gems become clipboard-shaped gem items and use PoE2 level/quality/support
   categories. Nyxih runs its normal price/trade query with the build's game
   and then opens Trade Search with that query. Gems use non-corrupted search
-  unless the PoB gem is corrupted.
+  unless the PoB gem is corrupted. SolvedExile item annotations such as
+  `{tags}{mod}` and exporter-only metadata lines are stripped from the query
+  text; the item card name/base comes from the cleaned block.
 - **Not yet:** full passive-tree drawing, DPS recalculation for other presets,
   editing/saving the build. See [BUILDS.md](BUILDS.md).
 
@@ -1512,7 +1522,7 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - **Price popup:** first open is centered on the active display’s work area; once moved, the remembered position wins.
 - **Regex palette:** two-pane always-on-top palette — category rail (All, your categories, Uncategorized) and saved regex names; both scroll independently, the category selection is remembered, and click a name to paste it into the game search field. 440×440 default, min 140×220; at ≤280px the category rail stacks above the regex list so it stays usable when narrow.
 - **War Atlas:** 1280×860 default (min 980×700), opened from the Companion rail between Market and Services; remembers position/size. Castle numbers are inside their nodes, each node has a relative-strength progress ring, and the history timeline updates the map while dragging. It auto-refreshes every five minutes while open and does not poll while closed.
-- **Builds:** 1180×800 default (min 920×620), opened from the Companion rail beside War Atlas (book icon); remembers position/size. Local Path of Building viewer with multi-preset gear/gem/tree/notes views and right-click Trade Search for items and gems. Stored builds have no background polling or network calls.
+- **Builds:** 1180×800 default (min 920×620), opened from the Companion rail beside War Atlas (book icon); remembers position/size. Local Path of Building / SolvedExile viewer with multi-preset gear/gem/tree/notes views and right-click Trade Search for items and gems. Stored builds have no background polling or network calls; SolvedExile links are fetched only when the user clicks Import.
 - **Note editor:** remembers position and size.
 - **Click-through mode:** clicks pass to the game; default hotkey `Ctrl+Shift+Space`.
 - **Show/hide overlay:** `Ctrl+Shift+H`.

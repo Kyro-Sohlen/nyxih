@@ -15,7 +15,18 @@ const { version: APP_VERSION } = require('../../package.json');
 
 const MAX_CODE_LENGTH = 2_500_000;
 const MAX_XML_LENGTH = 12_000_000;
+const MAX_SOLVED_JSON_LENGTH = 40_000_000;
 const POBB_ORIGIN = 'https://pobb.in';
+const SOLVEDEXILE_ORIGIN = 'https://app.solvedexile.com';
+const SOLVEDEXILE_RPC_ORIGIN = 'https://auth.solvedexile.com';
+// This is the public, browser-distributed publishable key SolvedExile uses for
+// its shared-build RPCs. It is not a user secret and grants no account access.
+const SOLVEDEXILE_PUBLISHABLE_KEY = 'sb_publishable_SCrj1U7ANl6o6CLCLoI9EQ_3B5MGgq8';
+const SOLVEDEXILE_HOSTS = new Set([
+  'app.solvedexile.com',
+  'solvedexile.com',
+  'www.solvedexile.com'
+]);
 const LOCAL_CLASS_ALIASES = {
   TrapTool: 'Traps',
   Warstaff: 'Quarterstaves',
@@ -85,6 +96,175 @@ function decodePobCode(code) {
   return { ok: true, xml };
 }
 
+function validSolvedSlug(value) {
+  return /^[A-Za-z0-9._~-]{1,64}$/.test(String(value || '')) && !/(?:\.{1,2})$/.test(String(value || ''));
+}
+
+/**
+ * SolvedExile has three link shapes: /b/<short>, /u/<handle>/<slug> and
+ * /preview#b=<handle>/<slug>. The hash form is what the Share button emits for
+ * vanity links; only the pathname is sent to the server, so the ref must be
+ * read locally from the URL.
+ */
+function parseSolvedExileUrl(input) {
+  let url;
+  try {
+    url = new URL(String(input || '').trim());
+  } catch {
+    return null;
+  }
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+  if (!SOLVEDEXILE_HOSTS.has(url.hostname.toLowerCase())) return null;
+  if (url.username || url.password) return null;
+  const decodePart = (part) => {
+    try {
+      return decodeURIComponent(part);
+    } catch {
+      return '';
+    }
+  };
+  const parts = url.pathname.split('/').filter(Boolean).map(decodePart);
+  let kind = '';
+  let handle = '';
+  let slug = '';
+
+  const hash = url.hash.startsWith('#') ? url.hash.slice(1) : '';
+  if (hash) {
+    try {
+      const hashRef = new URLSearchParams(hash).get('b') || '';
+      const slash = hashRef.indexOf('/');
+      if (slash > 0) {
+        handle = hashRef.slice(0, slash);
+        slug = hashRef.slice(slash + 1);
+        kind = 'vanity';
+      } else if (hashRef) {
+        slug = hashRef;
+        kind = 'short';
+      }
+    } catch {
+      /* malformed hash: fall through to the pathname */
+    }
+  }
+  if (!kind && parts[0] === 'b' && parts[1]) {
+    kind = 'short';
+    slug = parts[1];
+  } else if (!kind && parts[0] === 'u' && parts[1] && parts[2]) {
+    kind = 'vanity';
+    handle = parts[1];
+    slug = parts[2];
+  }
+  if (!slug || !validSolvedSlug(slug)) return null;
+  if (kind === 'vanity' && !validSolvedSlug(handle)) return null;
+  if (kind === 'vanity') {
+    return { kind, handle: handle.toLowerCase(), slug: slug.toLowerCase(), url: String(input || '').trim() };
+  }
+  return { kind: 'short', handle: null, slug: slug.toLowerCase(), url: String(input || '').trim() };
+}
+
+function isSolvedBuild(data) {
+  return (
+    data &&
+    typeof data === 'object' &&
+    data.v === 1 &&
+    (data.game === 1 || data.game === 2) &&
+    data.build &&
+    typeof data.build === 'object' &&
+    data.items &&
+    typeof data.items === 'object' &&
+    data.skills &&
+    typeof data.skills === 'object' &&
+    data.trees &&
+    typeof data.trees === 'object'
+  );
+}
+
+/** SolvedExile's own share code: `SEJ1:` + base64url(gzip(JSON)). */
+function decodeSolvedCode(code) {
+  const text = String(code || '').trim();
+  if (!/^SEJ1:/i.test(text)) return { ok: false, message: 'That is not a SolvedExile build code.' };
+  if (text.length > MAX_CODE_LENGTH) return { ok: false, message: 'That SolvedExile code is too large.' };
+  const compact = text.slice(5).replace(/\s+/g, '');
+  if (!compact || !/^[A-Za-z0-9_+/=-]+$/.test(compact)) {
+    return { ok: false, message: 'The SolvedExile build code could not be decoded.' };
+  }
+  let bytes;
+  try {
+    bytes = Buffer.from(compact.replace(/-/g, '+').replace(/_/g, '/'), 'base64');
+  } catch {
+    return { ok: false, message: 'The SolvedExile build code could not be decoded.' };
+  }
+  let inflated;
+  try {
+    inflated = zlib.gunzipSync(bytes, { maxOutputLength: MAX_SOLVED_JSON_LENGTH });
+  } catch {
+    try {
+      inflated = zlib.inflateSync(bytes, { maxOutputLength: MAX_SOLVED_JSON_LENGTH });
+    } catch {
+      return { ok: false, message: 'The SolvedExile build code could not be decompressed.' };
+    }
+  }
+  let data;
+  try {
+    data = JSON.parse(inflated.toString('utf8'));
+  } catch {
+    return { ok: false, message: 'The SolvedExile build code is not valid build data.' };
+  }
+  if (!isSolvedBuild(data)) {
+    return { ok: false, message: 'This SolvedExile build version is not supported yet.' };
+  }
+  return { ok: true, solved: data };
+}
+
+async function fetchSolvedExileShare(ref, { fetchImpl = globalThis.fetch } = {}) {
+  if (typeof fetchImpl !== 'function') {
+    return { ok: false, message: 'This app cannot fetch SolvedExile links in this environment.' };
+  }
+  const endpoint =
+    ref.kind === 'vanity'
+      ? `${SOLVEDEXILE_RPC_ORIGIN}/rest/v1/rpc/get_shared_build_by_handle`
+      : `${SOLVEDEXILE_RPC_ORIGIN}/rest/v1/rpc/get_shared_build`;
+  const body =
+    ref.kind === 'vanity'
+      ? { p_handle: ref.handle, p_slug: ref.slug }
+      : { p_slug: ref.slug };
+  let response;
+  try {
+    response = await fetchImpl(endpoint, {
+      method: 'POST',
+      headers: {
+        apikey: SOLVEDEXILE_PUBLISHABLE_KEY,
+        Authorization: `Bearer ${SOLVEDEXILE_PUBLISHABLE_KEY}`,
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        'User-Agent': `Nyxih/${APP_VERSION} (Path of Exile companion; +https://github.com/Kyro-Sohlen/nyxih)`
+      },
+      body: JSON.stringify(body)
+    });
+  } catch (error) {
+    return { ok: false, message: `Could not fetch SolvedExile: ${error?.message || 'network error'}` };
+  }
+  if (!response || !response.ok) {
+    return {
+      ok: false,
+      message:
+        response?.status === 404
+          ? 'That SolvedExile share link does not exist or was unpublished.'
+          : `SolvedExile returned ${response ? response.status : 'no response'}. Check the link and try again.`
+    };
+  }
+  let rows;
+  try {
+    rows = await response.json();
+  } catch {
+    return { ok: false, message: 'SolvedExile returned an unreadable response.' };
+  }
+  const row = Array.isArray(rows) ? rows[0] : rows;
+  if (!row || typeof row !== 'object' || typeof row.code !== 'string') {
+    return { ok: false, message: 'That SolvedExile share link does not exist or was unpublished.' };
+  }
+  return { ok: true, row };
+}
+
 async function decodePobInput(input, { fetchImpl = globalThis.fetch } = {}) {
   const text = String(input || '').trim();
   if (!text) return { ok: false, message: 'Paste a Path of Building code or pobb.in link.' };
@@ -96,6 +276,50 @@ async function decodePobInput(input, { fetchImpl = globalThis.fetch } = {}) {
       return { ok: false, message: 'That Path of Building XML is too large.' };
     }
     return { ok: true, xml: text, source: 'xml', url: null };
+  }
+
+  const solvedRef = parseSolvedExileUrl(text);
+  if (solvedRef) {
+    const fetched = await fetchSolvedExileShare(solvedRef, { fetchImpl });
+    if (!fetched.ok) return fetched;
+    const row = fetched.row;
+    if (/^SEJ1:/i.test(row.code.trim())) {
+      const decoded = decodeSolvedCode(row.code);
+      if (!decoded.ok) return decoded;
+      return {
+        ...decoded,
+        format: 'solved',
+        source: 'solvedexile',
+        url: solvedRef.url,
+        name: typeof row.name === 'string' ? row.name : '',
+        meta: {
+          name: typeof row.name === 'string' ? row.name : '',
+          summary: row.summary && typeof row.summary === 'object' ? row.summary : null,
+          updatedAt: typeof row.updated_at === 'string' ? row.updated_at : null,
+          guideUrl: typeof row.guide_url === 'string' ? row.guide_url : null,
+          creator: row.creator && typeof row.creator === 'object' ? { code: row.creator.code || '', partner: row.partner || '' } : null
+        }
+      };
+    }
+    const decoded = decodePobCode(row.code);
+    if (!decoded.ok) return decoded;
+    return {
+      ...decoded,
+      format: 'pob',
+      source: 'solvedexile',
+      url: solvedRef.url,
+      name: typeof row.name === 'string' ? row.name : '',
+      summary: row.summary && typeof row.summary === 'object' ? row.summary : null
+    };
+  }
+  if (/^https?:\/\/(?:app\.|www\.)?solvedexile\.com(?:\/|$)/i.test(text)) {
+    return { ok: false, message: 'That SolvedExile link is not a supported share link.' };
+  }
+
+  if (/^SEJ1:/i.test(text)) {
+    const decoded = decodeSolvedCode(text);
+    if (!decoded.ok) return decoded;
+    return { ...decoded, format: 'solved', source: 'solvedexile-code', url: null, name: '', meta: null };
   }
 
   const slug = parsePobbSlug(text);
@@ -260,6 +484,9 @@ module.exports = {
   MAX_XML_LENGTH,
   parsePobbSlug,
   decodePobCode,
+  decodeSolvedCode,
+  parseSolvedExileUrl,
+  fetchSolvedExileShare,
   decodePobInput,
   gemItemText,
   inferPobItemClass,

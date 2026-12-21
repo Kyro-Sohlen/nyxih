@@ -3,6 +3,7 @@ import {
   summarizePobItem,
   commonPresetTitles
 } from './pob-parser.js';
+import { parseSolvedExileBuild } from './solvedexile-parser.js';
 
 const STORAGE_KEY = 'nyxih.pobBuilds.v1';
 const SELECTED_KEY = 'nyxih.pobBuilds.selected';
@@ -11,6 +12,9 @@ const MAX_BUILDS = 30;
 const STAT_FIELDS = [
   { key: 'Life', label: 'Life', tone: 'life' },
   { key: 'EnergyShield', label: 'Energy shield', tone: 'es' },
+  { key: 'EffectiveHP', label: 'Effective HP', tone: 'life' },
+  { key: 'Armour', label: 'Armour' },
+  { key: 'Evasion', label: 'Evasion' },
   { key: 'Mana', label: 'Mana' },
   { key: 'Spirit', label: 'Spirit' },
   { key: 'TotalDPS', label: 'Total DPS', tone: 'dps' },
@@ -119,6 +123,17 @@ function shortDate(value) {
   } catch {
     return '';
   }
+}
+
+function sourceOpenLabel(url) {
+  try {
+    const host = new URL(url).hostname.toLowerCase();
+    if (host === 'pobb.in' || host.endsWith('.pobb.in')) return 'Open on pobb.in';
+    if (host.endsWith('solvedexile.com')) return 'Open on SolvedExile';
+  } catch {
+    /* fall through */
+  }
+  return 'Open source';
 }
 
 function defaultBuildName(data) {
@@ -292,7 +307,7 @@ function buildHeader(build) {
   }
   if (build.url) {
     sourceButtons.push(
-      '<button class="pb-btn" type="button" data-open-source>Open on pobb.in</button>'
+      `<button class="pb-btn" type="button" data-open-source>${esc(sourceOpenLabel(build.url))}</button>`
     );
   }
   return `<header class="pb-build-head">
@@ -744,13 +759,19 @@ async function submitImport() {
   try {
     const decoded = await window.nyxih.pobDecode({ input: rawInput });
     if (!decoded?.ok) throw new Error(decoded?.message || 'That build could not be read.');
-    const data = parsePobBuild(decoded.xml);
+    const data =
+      decoded.format === 'solved' || decoded.solved
+        ? parseSolvedExileBuild(decoded.solved, decoded.meta || null)
+        : parsePobBuild(decoded.xml);
     if (!data.itemSets.length && !data.skillSets.length && !data.treeSpecs.length) {
       throw new Error('This build has no item, skill or passive-tree data.');
     }
     const entry = {
       id: uid(),
-      name: String(nameInput?.value || '').trim().slice(0, 80) || defaultBuildName(data),
+      name:
+        String(nameInput?.value || '').trim().slice(0, 80) ||
+        String(decoded.name || decoded.meta?.name || '').trim().slice(0, 80) ||
+        defaultBuildName(data),
       importedAt: new Date().toISOString(),
       source: decoded.source || 'code',
       url: decoded.url || null,

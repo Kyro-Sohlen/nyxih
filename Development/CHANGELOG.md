@@ -1,5 +1,52 @@
 # Changelog
 
+## Unreleased — after 1.0.31: SolvedExile link support (2026-12-21)
+
+### Requested
+
+- Support SolvedExile as another online Path of Building-style source, starting
+  with the supplied CaptainLance9 link:
+  `https://app.solvedexile.com/preview#b=captainlance9%2Fchayula-chaos-dagger-master-of-shades`.
+
+### Changed
+
+- **SolvedExile importer:** `src/main/pob.js` now recognises SolvedExile
+  `/preview#b=<handle>/<slug>`, `/u/<handle>/<slug>` and `/b/<shortSlug>` links
+  and raw `SEJ1:` codes. Links are resolved with SolvedExile's public
+  shared-build RPCs (`get_shared_build_by_handle` / `get_shared_build` on
+  `auth.solvedexile.com`); `SEJ1:` is base64url + gzip JSON. No login is
+  required and nothing is uploaded. Missing/unpublished links and unsupported
+  model versions return readable errors.
+- **SolvedExile view model:** new `src/renderer/js/solvedexile-parser.js` maps
+  SEJ1 JSON to the same presets/items/gems/tree shape as PoB imports. Solved
+  item `{tags}{mod}` annotations and exporter metadata are stripped for
+  display/Trade Search while names, bases and modifiers stay. Support gems
+  come from `SupportGem…` ids. SolvedExile shares do not carry notes; cached
+  share `summary` stats supply Life, ES, DPS, resistances, eHP, armour and
+  evasion for the active set only.
+- **Builds UI:** import modal now names SolvedExile links and `SEJ1:` codes;
+  the header offers **Open on SolvedExile** (or Copy link) for link imports.
+  The stat strip adds Effective HP, Armour and Evasion; Build header shows
+  Monk / Acolyte of Chayula / Level 88 on the supplied link. Docs and NOTICE
+  credit/describe SolvedExile as a third-party source.
+
+### Verified
+
+- Public suite **665/665**; overlay input audit **129 checks**; `git diff
+  --check` clean. Source smoke after the change: **`SMOKE_OK`**, **91 shots**,
+  **0 renderer errors**, Price open **209/50 ms**, `quickSearchOk`,
+  `warAtlasOk` and `buildsSmokeOk` all true.
+- The supplied real link fetched in **413 ms**, decoded through the real
+  `decodePobInput` path and rendered in an isolated Builds preview:
+  **Chayula Chaos Dagger Master of Shades**, Monk / Acolyte of Chayula,
+  Level 88, **5 presets** (active CI Endgame), **17 active-set items**,
+  **60 gems / 16 groups / 44 supports**, **155 allocated nodes / 1 mastery**,
+  plus cached stats (ES 7,335; eHP 27,327; Total DPS 233,130; Evasion 4,171;
+  resistances 95/126/106/-2). A rare weapon passed its cleaned text to Trade
+  Search without SolvedExile metadata or `{tags}`.
+- Real profile/Documents were not changed by source smoke; no release was
+  built or published.
+
 ## Unreleased — after 1.0.31 (2026-12-21)
 
 ### Requested

@@ -35,7 +35,9 @@ test('Builds renders multi-preset PoB data with right-click item and gem trade a
   const css = read('src/renderer/styles/builds.css');
   assert.match(html, /id="pb-import-input"/);
   assert.match(html, /pobb\.in/);
+  assert.match(html, /SolvedExile/);
   assert.match(script, /commonPresetTitles/);
+  assert.match(script, /parseSolvedExileBuild/);
   assert.match(script, /data-common-preset/);
   assert.match(script, /data-item-set/);
   assert.match(script, /data-tree-spec/);
