@@ -1,8 +1,8 @@
 # War Atlas
 
-**Status:** shipped in Nyxih 1.0.30 (2026-12-20). The installed 1.0.31.0 local
-candidate adds the map zoom/label polish, moving rival/attack links, the 7-day hourly
-timeline, the five-minute live refresh and automatic account detection. Worker
+**Status:** shipped in Nyxih 1.0.31 (2026-12-21). This release adds the map zoom/label
+polish, moving rival/attack links, the 7-day hourly timeline, the five-minute live
+refresh and automatic account detection. Worker
 0.2.0 and D1 migration `0002_war_atlas.sql` are deployed, and the five-minute
 Worker cron is live.
 
@@ -135,7 +135,7 @@ league, subject to actual event volume.
 - A real normal-mode app run with the actual main/preload/renderer, a local D1
   copy and real-shaped SC/HC/SSF/HC SSF data rendered 99 nodes / 198 links and
   71 owner rows, with no renderer errors.
-- A live production normal-mode run of the 1.0.31 candidate rendered 99 nodes /
+- A live production normal-mode run of the 1.0.31 release rendered 99 nodes /
   198 links for Softcore with 89 labels visible at fit (10 hidden) and all 99
   visible after zooming, 0 label/node overlaps at both zooms, flowing rival
   links, live softcore summary (2 hourly readings, 1 unclaimed, 84% average

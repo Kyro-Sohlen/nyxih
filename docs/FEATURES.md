@@ -1,12 +1,12 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.31 (2026-12-20)
+**Status:** current as of 1.0.31 (2026-12-21)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
 
-## 1.0.31 highlights (2026-12-20)
+## 1.0.31 highlights (2026-12-21)
 
 - **Readable zoom:** War Atlas castle labels keep a fixed screen size, avoid
   overlapping nodes and each other, and reveal progressively as you zoom in.

@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.31 - 2026-12-20 — War Atlas zoom, live history and account detection
+## 1.0.31 - 2026-12-21 — War Atlas zoom, live history and account detection
 
 ### Requested
 
@@ -18,6 +18,8 @@
   screenshot was **Hardcore** (96 castles, Ezomyte 40 / Maraketh 29 / Karui 27,
   4 unclaimed); the page screenshot was **Softcore** (99 castles, 33 / 49 / 17).
   The League dropdown was the difference, not a data bug.
+- The user approved publishing 1.0.31 as-is on 2026-12-21, with the policy docs
+  updated and the backend domain left unchanged.
 
 ### Changed
 
