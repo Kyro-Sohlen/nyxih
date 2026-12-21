@@ -11,6 +11,7 @@ const path = require('node:path');
 const { inspect } = require('./log/tail');
 const campaigns = require('./data/campaigns');
 const {
+  priceCheck,
   priceCheckWithRarities,
   normalizeRaritySelection,
   getLeagues,
@@ -18,6 +19,7 @@ const {
   listingSearchUrl,
   listingSearchQuery
 } = require('./trade/client');
+const { decodePobInput, gemItemText, preparePobItemText } = require('./pob');
 const { fetchItemInfo } = require('./trade/item-info');
 const { cooldownFor, lastRateFor, tradeBudget } = require('./trade/http');
 const library = require('./library');
@@ -188,6 +190,79 @@ function registerIpc(ctx) {
     return { ok: true, text, length: text.length };
   });
 
+  ipcMain.handle('nyxih:pob:decode', async (_event, payload = {}) => {
+    const input = typeof payload.input === 'string' ? payload.input.slice(0, 12_000_000) : '';
+    return decodePobInput(input);
+  });
+
+  ipcMain.handle('nyxih:pob:trade-item', async (_event, payload = {}) => {
+    const kind = payload.kind === 'gem' ? 'gem' : 'item';
+    const game = payload.game === 'poe1' ? 'poe1' : 'poe2';
+    const settings = ctx.settings.get();
+    const savedForGame =
+      settings.trade?.leagues?.[game] ||
+      (settings.trade?.game === game ? settings.trade?.league : '') ||
+      null;
+    let itemText;
+    let gem = null;
+    if (kind === 'gem') {
+      gem = payload.gem && typeof payload.gem === 'object' ? payload.gem : {};
+      itemText = gemItemText(gem);
+      if (!itemText) return { ok: false, message: 'That gem has no name to search.' };
+    } else {
+      const prepared = preparePobItemText(payload.itemText, game);
+      if (!prepared.ok) return prepared;
+      itemText = prepared.text;
+    }
+    try {
+      const league = await resolveLeague(savedForGame, game);
+      const result = await priceCheck({
+        itemText,
+        game,
+        league,
+        cacheDir: path.join(app.getPath('userData'), 'cache'),
+        listingLimit: 20,
+        ...(kind === 'gem'
+          ? {
+              corruptedOnly: Boolean(gem.corrupted),
+              nonCorruptedOnly: !gem.corrupted
+            }
+          : {})
+      });
+      if (!result || result.ok === false || !result.queryBody) {
+        return {
+          ok: false,
+          message: result?.message || 'The Trade query for this item could not be prepared.'
+        };
+      }
+      if (typeof ctx.tradeSearchOpenImported !== 'function') {
+        return { ok: false, message: 'Trade Search is not available in this session.' };
+      }
+      const label =
+        typeof payload.label === 'string' && payload.label.trim()
+          ? payload.label.trim().slice(0, 120)
+          : kind === 'gem'
+            ? `PoB gem: ${String(gem.name || '').slice(0, 100)}`
+            : 'PoB item';
+      const statLabels = {};
+      for (const filter of Array.isArray(result.filters) ? result.filters : []) {
+        if (filter?.id && typeof filter.text === 'string') {
+          statLabels[filter.id] = filter.text.slice(0, 160);
+        }
+      }
+      await ctx.tradeSearchOpenImported({
+        queryBody: result.queryBody,
+        league: result.league || league,
+        game,
+        label,
+        statLabels
+      });
+      return { ok: true, game, league: result.league || league };
+    } catch (error) {
+      return { ok: false, message: error?.message || 'Trade Search could not be opened.' };
+    }
+  });
+
   ipcMain.handle('nyxih:open-external', (_event, url) => {
     if (typeof url !== 'string' || !/^https:\/\/[^\s]+$/i.test(url)) return { ok: false, reason: 'blocked' };
     ctx.beginExternalFocus?.();
@@ -255,6 +330,8 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:market:favorites-close', () => { ctx.closeMarketFavorites?.(); return true; });
   ipcMain.handle('nyxih:war-atlas:open', () => { ctx.openWarAtlas?.(); return true; });
   ipcMain.handle('nyxih:war-atlas:close', () => { ctx.closeWarAtlas?.(); return true; });
+  ipcMain.handle('nyxih:builds:open', () => { ctx.openBuilds?.(); return true; });
+  ipcMain.handle('nyxih:builds:close', () => { ctx.closeBuilds?.(); return true; });
   ipcMain.handle('nyxih:war-atlas:leagues', () => callServices(ctx.warAtlasLeagues));
   ipcMain.handle('nyxih:war-atlas:view', (_event, payload) =>
     callServices(ctx.warAtlasView, payload && typeof payload === 'object' ? payload : {})

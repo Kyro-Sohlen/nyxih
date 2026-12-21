@@ -101,7 +101,9 @@ const ctx = {
   manualOptionSelect,
   manualUse,
   manualPrice,
-  returnToManual
+  returnToManual,
+  manualBack,
+  resetManualSearch
 };
 
 // First-paint readiness is event-driven: main shows the popup as soon as the
@@ -990,6 +992,83 @@ function returnToManual() {
   ctx.manualFallback = true;
   ctx.manualReturn = false;
   draw();
+}
+
+/**
+ * Quick Search keeps the picker's query/results alive behind the item page.
+ * Back returns to those results from an item; on the initial search page it
+ * simply leaves the manual view. Regular Manual mode keeps its existing
+ * "Back to price" behavior.
+ */
+function manualBack() {
+  const manual = ctx.manual;
+  if (ctx.manualFallback && manual && (manual.unique || manual.item)) {
+    manual.unique = null;
+    manual.item = null;
+    manual.variantId = null;
+    manual.mods = [];
+    manual.corruptions = [];
+    manual.addingMod = false;
+    manual.addingCorruption = false;
+    manual.modQuery = '';
+    manual.modResults = [];
+    manual.corruptionQuery = '';
+    manual.corruptionResults = [];
+    manual.optionsIndex = null;
+    manual.error = '';
+    draw();
+    const input = root.querySelector('[data-manual-query]');
+    if (input) input.focus();
+    return;
+  }
+  closeManual();
+}
+
+/**
+ * Return to the original small Quick Search card. This is deliberately a full
+ * state reset: it clears a pending price check, the selected item, filters and
+ * the price result so the next item starts clean and the window shrinks back
+ * to the manual search card.
+ */
+function resetManualSearch() {
+  if (ctx.manual && ctx.manual.searchTimer) clearTimeout(ctx.manual.searchTimer);
+  checkGeneration += 1;
+  checkInFlight = false;
+  ctx.manual = newManual();
+  ctx.manualOpen = true;
+  ctx.manualFallback = true;
+  ctx.manualReturn = false;
+  ctx.trade = null;
+  ctx.tradeStatus = 'idle';
+  ctx.tradeError = '';
+  ctx.tradeStep = '';
+  ctx.fetchingPrices = false;
+  ctx.lastItemText = '';
+  ctx.enabledIds = undefined;
+  ctx.mins = {};
+  ctx.maxs = {};
+  ctx.parts = {};
+  ctx.socketEnabled = false;
+  ctx.nonCorruptedOnly = false;
+  ctx.corruptedOnly = undefined;
+  ctx.uniqueName = undefined;
+  ctx.exactBase = undefined;
+  ctx.mode = 'stats';
+  ctx.savedStats = undefined;
+  ctx.savedSocketEnabled = false;
+  ctx.fromOcr = false;
+  ctx.fracturedOnly = false;
+  ctx.rarities = undefined;
+  ctx.widenLevel = 0;
+  ctx.dirty = false;
+  ctx.busy = null;
+  ctx.openListings.clear();
+  draw();
+  setTimeout(() => {
+    const input = root.querySelector('[data-manual-query]');
+    if (input) input.focus();
+  }, 30);
+  void refreshRateBudget();
 }
 
 async function manualUse() {

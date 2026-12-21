@@ -98,6 +98,7 @@ const {
   createMarketWindow,
   createServicesWindow,
   createWarAtlasWindow,
+  createBuildsWindow,
   createIncomingRequestWindow,
   createMarketFavoritesWindow,
   createRegexBuilderWindow,  createPriceWindow,
@@ -246,6 +247,7 @@ let startupUpdateVersion = '';
 let marketWindow = null;
 let servicesWindow = null;
 let warAtlasWindow = null;
+let buildsWindow = null;
 let warAtlasClient = null;
 let servicesLogBridge = null;
 let servicesMetaCache = null;
@@ -487,7 +489,7 @@ function applyNativeThemeBackgrounds() {
   const ui = settingsStore.get().ui || {};
   const background = ThemeKit.resolveTheme(ui.theme, ui.themeRoles).vars['--bg'] || '#0b0e13';
   const windows = [
-    companionWindow, searchWindow, marketWindow, servicesWindow, warAtlasWindow, marketFavoritesWindow,
+    companionWindow, searchWindow, marketWindow, servicesWindow, warAtlasWindow, buildsWindow, marketFavoritesWindow,
     regexBuilderWindow, compareWindow, noteWindow, priceWindow,
     regexPaletteWindow, timerWindow
   ];
@@ -557,7 +559,7 @@ function snapshot() {
 function liveWindows() {
   return [
     companionWindow, iconWindow, priceWindow, tasksWindow, timerWindow,
-    noteWindow, searchWindow, marketWindow, servicesWindow, warAtlasWindow, marketFavoritesWindow,
+    noteWindow, searchWindow, marketWindow, servicesWindow, warAtlasWindow, buildsWindow, marketFavoritesWindow,
     regexBuilderWindow, compareWindow, regexPaletteWindow
   ].filter((win) => win && !win.isDestroyed());
 }
@@ -967,7 +969,7 @@ function presentCompanion() {
 
 function overlayVisible() {
   return [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow,
-    searchWindow, compareWindow, marketWindow, servicesWindow, warAtlasWindow, marketFavoritesWindow,
+    searchWindow, compareWindow, marketWindow, servicesWindow, warAtlasWindow, buildsWindow, marketFavoritesWindow,
     regexBuilderWindow].some(
     (win) => win && !win.isDestroyed() && win.isVisible()
   );
@@ -975,7 +977,7 @@ function overlayVisible() {
 
 function nyxihPanelsOpen() {
   return [companionWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow, searchWindow,
-    compareWindow, marketWindow, servicesWindow, warAtlasWindow, marketFavoritesWindow, regexBuilderWindow, tasksWindow].some(
+    compareWindow, marketWindow, servicesWindow, warAtlasWindow, buildsWindow, marketFavoritesWindow, regexBuilderWindow, tasksWindow].some(
     (win) => win && !win.isDestroyed() && win.isVisible()
   );
 }
@@ -1258,7 +1260,7 @@ function nyxihWindowFocused() {
   return (
     overlay.isInteractive() ||
     overlay.isOverlayFocused() ||
-    [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow, compareWindow, marketWindow, servicesWindow, warAtlasWindow, regexBuilderWindow].some(
+    [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow, compareWindow, marketWindow, servicesWindow, warAtlasWindow, buildsWindow, regexBuilderWindow].some(
       (win) => win && !win.isDestroyed() && win.isFocused()
     )
   );
@@ -2145,6 +2147,7 @@ function sweepHiddenWindows() {
     ['regex-builder', regexBuilderWindow, HIDDEN_REAP_FORM_MS, null],
     ['services', servicesWindow, HIDDEN_REAP_FORM_MS, null],
     ['war-atlas', warAtlasWindow, HIDDEN_REAP_FORM_MS, null],
+    ['builds', buildsWindow, HIDDEN_REAP_FORM_MS, null],
     ['market-favorites', marketFavoritesWindow, HIDDEN_REAP_FORM_MS, null],
     ['note', noteWindow, HIDDEN_REAP_FORM_MS, null]
   ];
@@ -3499,7 +3502,7 @@ async function broadcastAuthStatus(game = 'poe2') {
   );
   const payload = { game: status.game || game, auth: status };
   // Send to all open windows.
-  for (const win of [companionWindow, searchWindow, servicesWindow, warAtlasWindow]) {
+  for (const win of [companionWindow, searchWindow, servicesWindow, warAtlasWindow, buildsWindow]) {
     if (win && !win.isDestroyed()) {
       try { win.webContents.send('nyxih:auth-changed', payload); } catch { /* closing */ }
     }
@@ -4750,6 +4753,32 @@ function closeWarAtlasWindow() {
   syncLensVisibility();
 }
 
+async function openBuildsWindow() {
+  if (!buildsWindow || buildsWindow.isDestroyed()) {
+    buildsWindow = createBuildsWindow({
+      preloadPath: PRELOAD,
+      settings: settingsStore.get(),
+      onBoundsChange: (bounds) => settingsStore.update({ buildsWindow: bounds })
+    });
+    buildsWindow.on('closed', () => {
+      buildsWindow = null;
+    });
+  }
+  await showNativeGameWindow(buildsWindow);
+  sendWhenReady(buildsWindow, 'nyxih:builds:open');
+  overlay.armActivationClick();
+}
+
+function closeBuildsWindow() {
+  if (!buildsWindow || buildsWindow.isDestroyed()) return;
+  buildsWindow.hide();
+  overlay.releaseHostFocus();
+  if (gameRunning) {
+    void returnFocusToGame();
+  }
+  syncLensVisibility();
+}
+
 async function openMarketFavorites() {
   if (!marketFavoritesWindow || marketFavoritesWindow.isDestroyed()) {
     marketFavoritesWindow = createMarketFavoritesWindow({
@@ -5633,6 +5662,7 @@ async function start() {
       insideWindow(marketWindow, 2) ||
       insideWindow(servicesWindow, 2) ||
       insideWindow(warAtlasWindow, 2) ||
+      insideWindow(buildsWindow, 2) ||
       insideWindow(regexBuilderWindow, 2) ||
       insideWindow(iconWindow, 2);
     if (insideNyxih) {
@@ -5946,6 +5976,8 @@ async function start() {
     closeServices: () => closeServicesWindow(),
     openWarAtlas: () => openWarAtlasWindow(),
     closeWarAtlas: () => closeWarAtlasWindow(),
+    openBuilds: () => openBuildsWindow(),
+    closeBuilds: () => closeBuildsWindow(),
     warAtlasLeagues: () => warAtlasApi().leagues(),
     warAtlasView: (payload = {}) => warAtlasApi().view(payload.variant, payload),
     warAtlasSnapshot: (payload = {}) => warAtlasApi().snapshot(payload.variant, payload),
@@ -6518,8 +6550,9 @@ async function runSmoke() {
   let guideLensOverlapResolved = false;
 let regexShown = false;
 let regexNarrowOk = false;
-let manualClickWorks = false;
-let manualInputFocusOk = false;
+  let manualClickWorks = false;
+  let manualInputFocusOk = false;
+  let quickSearchOk = false;
   let themeWiringOk = false;
   let compareThemeOk = false;
   let themeVariantsOk = true;
@@ -6541,6 +6574,7 @@ let searchCardLightOk = false;
   let searchFeedbackOk = false;
   let accountViewOk = false;
   let warAtlasOk = false;
+  let buildsSmokeOk = false;
   let servicesLogoOk = false;
   let servicesUnlinkedOk = false;
   let servicesLinkOk = false;
@@ -8703,6 +8737,113 @@ let priceTrapOk = false;
     );
     if (!priceTrapOk) console.log('SMOKE_TRAP ' + JSON.stringify(trapState, null, 2));
     await capture(priceWin, 'price-trap-base');
+
+    // Quick Search fallback: Back and Reset on the picker and item pages, then
+    // Price Check -> New search returns to the compact, empty Quick Search.
+    await openPriceCheck({ fromScreen: true, errorText: 'smoke quick search' });
+    let quickReady = false;
+    for (let attempt = 0; attempt < 30; attempt += 1) {
+      await wait(100);
+      quickReady = await priceWin.webContents.executeJavaScript(
+        "Boolean(document.querySelector('[data-manual-query]'))"
+      );
+      if (quickReady) break;
+    }
+    const quickInitial = await priceWin.webContents.executeJavaScript(`({
+      ready: Boolean(document.querySelector('[data-manual-query]')),
+      back: Boolean(document.querySelector('[data-manual-back]')),
+      reset: Boolean(document.querySelector('[data-manual-reset]')),
+      quick: document.body.innerText.includes('Quick search')
+    })`);
+    let quickResults = 0;
+    let quickItemReady = false;
+    let quickItemButtons = { back: false, reset: false };
+    if (quickReady) {
+      await priceWin.webContents.executeJavaScript(`(() => {
+        const input = document.querySelector('[data-manual-query]');
+        if (!input) return false;
+        input.focus();
+        input.value = 'head';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        return true;
+      })()`);
+      await wait(900);
+      quickResults = await priceWin.webContents.executeJavaScript(
+        "document.querySelectorAll('.manual-result').length"
+      );
+      if (quickResults > 0) {
+        await click(priceWin, '.manual-result');
+        await wait(500);
+        quickItemReady = await priceWin.webContents.executeJavaScript(
+          "Boolean(document.querySelector('.manual-item-head'))"
+        );
+        quickItemButtons = await priceWin.webContents.executeJavaScript(`({
+          back: Boolean(document.querySelector('[data-manual-back]')),
+          reset: Boolean(document.querySelector('[data-manual-reset]'))
+        })`);
+      }
+    }
+    let quickResultView = { newSearch: false, backToBuilder: false };
+    let quickHeightBeforeReset = 0;
+    let quickFresh = { query: '', reset: false };
+    let quickHeightAfterReset = 0;
+    if (quickItemReady) {
+      await priceWin.webContents.executeJavaScript(
+        "document.querySelector('[data-manual-price]')?.click(); true"
+      );
+      for (let attempt = 0; attempt < 30; attempt += 1) {
+        await wait(100);
+        quickResultView = await priceWin.webContents.executeJavaScript(`({
+          newSearch: Boolean(document.querySelector('[data-action="manual-reset"]')),
+          backToBuilder: Boolean(document.querySelector('[data-action="manual-return"]'))
+        })`);
+        if (quickResultView.newSearch) break;
+      }
+      if (quickResultView.newSearch) {
+        quickHeightBeforeReset = priceWin.getSize()[1];
+        await priceWin.webContents.executeJavaScript(
+          "document.querySelector('[data-action=\"manual-reset\"]')?.click(); true"
+        );
+        await wait(500);
+        quickFresh = await priceWin.webContents.executeJavaScript(`({
+          query: document.querySelector('[data-manual-query]')?.value ?? null,
+          reset: Boolean(document.querySelector('[data-manual-reset]')),
+          back: Boolean(document.querySelector('[data-manual-back]')),
+          newSearch: Boolean(document.querySelector('[data-action="manual-reset"]')),
+          quick: document.body.innerText.includes('Quick search')
+        })`);
+        quickHeightAfterReset = priceWin.getSize()[1];
+      }
+    }
+    quickSearchOk =
+      quickInitial.ready &&
+      quickInitial.quick &&
+      quickInitial.back &&
+      quickInitial.reset &&
+      quickResults > 0 &&
+      quickItemReady &&
+      quickItemButtons.back &&
+      quickItemButtons.reset &&
+      quickResultView.newSearch &&
+      quickResultView.backToBuilder &&
+      quickFresh.query === '' &&
+      quickFresh.reset &&
+      quickFresh.back &&
+      quickFresh.quick &&
+      !quickFresh.newSearch &&
+      quickHeightAfterReset > 0 &&
+      quickHeightAfterReset < quickHeightBeforeReset;
+    console.log('SMOKE_QUICK_SEARCH', {
+      quickInitial,
+      quickResults,
+      quickItemReady,
+      quickItemButtons,
+      quickResultView,
+      quickFresh,
+      quickHeightBeforeReset,
+      quickHeightAfterReset,
+      quickSearchOk
+    });
     closePrice();
     await wait(250);
 
@@ -9476,15 +9617,18 @@ let priceTrapOk = false;
         timelineCount: document.getElementById('wa-timeline-count')?.textContent || '',
         underAttackNodes: document.querySelectorAll('#wa-map .wa-node.is-attacked').length,
         attackEdges: document.querySelectorAll('#wa-map .wa-edge.is-attack').length,
-        labelOverlap: (() => {
-          const labels = [...document.querySelectorAll('#wa-map .wa-node-label')].map((el) => el.getBoundingClientRect());
+        indexLabels: document.querySelectorAll('#wa-map .wa-node-index').length,
+        progressRings: document.querySelectorAll('#wa-map .wa-node-progress').length,
+        progressTracks: document.querySelectorAll('#wa-map .wa-node-progress-track').length,
+        labelsInsideDots: (() => {
+          const labels = [...document.querySelectorAll('#wa-map .wa-node-index')].map((el) => el.getBoundingClientRect());
           const dots = [...document.querySelectorAll('#wa-map .wa-node-dot')].map((el) => el.getBoundingClientRect());
-          return labels.reduce((count, label) => count + dots.filter((dot) =>
-            label.left < dot.right && label.right > dot.left && label.top < dot.bottom && label.bottom > dot.top
-          ).length, 0);
+          return labels.filter((label) => dots.some((dot) =>
+            label.left >= dot.left && label.right <= dot.right && label.top >= dot.top && label.bottom <= dot.bottom
+          )).length;
         })(),
         labelWidth: (() => {
-          const label = document.querySelector('#wa-map .wa-node-label');
+          const label = document.querySelector('#wa-map .wa-node-index');
           return label ? label.getBoundingClientRect().width : 0;
         })(),
         dotWidth: (() => {
@@ -9498,16 +9642,16 @@ let priceTrapOk = false;
       );
       await wait(250);
       const warAtlasZoom = await warAtlasWindow.webContents.executeJavaScript(`({
-        labels: document.querySelectorAll('#wa-map .wa-node-label').length,
-        labelOverlap: (() => {
-          const labels = [...document.querySelectorAll('#wa-map .wa-node-label')].map((el) => el.getBoundingClientRect());
+        labels: document.querySelectorAll('#wa-map .wa-node-index').length,
+        labelsInsideDots: (() => {
+          const labels = [...document.querySelectorAll('#wa-map .wa-node-index')].map((el) => el.getBoundingClientRect());
           const dots = [...document.querySelectorAll('#wa-map .wa-node-dot')].map((el) => el.getBoundingClientRect());
-          return labels.reduce((count, label) => count + dots.filter((dot) =>
-            label.left < dot.right && label.right > dot.left && label.top < dot.bottom && label.bottom > dot.top
-          ).length, 0);
+          return labels.filter((label) => dots.some((dot) =>
+            label.left >= dot.left && label.right <= dot.right && label.top >= dot.top && label.bottom <= dot.bottom
+          )).length;
         })(),
         labelWidth: (() => {
-          const label = document.querySelector('#wa-map .wa-node-label');
+          const label = document.querySelector('#wa-map .wa-node-index');
           return label ? label.getBoundingClientRect().width : 0;
         })(),
         dotWidth: (() => {
@@ -9516,6 +9660,26 @@ let priceTrapOk = false;
         })()
       })`);
       await capture(warAtlasWindow, 'war-atlas-zoom');
+      await warAtlasWindow.webContents.executeJavaScript(
+        "(() => { const r = document.getElementById('wa-timeline-range'); if (!r) return false; r.value = '0'; r.dispatchEvent(new Event('input', { bubbles: true })); return true; })()"
+      );
+      let warAtlasLive = null;
+      for (let attempt = 0; attempt < 30; attempt += 1) {
+        await wait(100);
+        warAtlasLive = await warAtlasWindow.webContents.executeJavaScript(`({
+          isHistory: document.getElementById('wa-timeline')?.classList.contains('is-history') || false,
+          current: document.getElementById('wa-timeline-current')?.textContent || '',
+          timelineDisabled: Boolean(document.getElementById('wa-timeline-range')?.disabled),
+          indexLabels: document.querySelectorAll('#wa-map .wa-node-index').length,
+          progressRings: document.querySelectorAll('#wa-map .wa-node-progress').length
+        })`);
+        if (warAtlasLive.isHistory) break;
+      }
+      await capture(warAtlasWindow, 'war-atlas-history-drag');
+      await warAtlasWindow.webContents.executeJavaScript(
+        "document.getElementById('wa-timeline-latest')?.click(); true"
+      );
+      await wait(200);
       await warAtlasWindow.webContents.executeJavaScript(
         "document.querySelector('[data-view-tab=\"ranking\"]').click(); true"
       );
@@ -9541,16 +9705,208 @@ let priceTrapOk = false;
         /hourly/i.test(warAtlasInitial.timelineCount) &&
         warAtlasInitial.underAttackNodes === 1 &&
         warAtlasInitial.attackEdges === 2 &&
-        warAtlasInitial.labelOverlap === 0 &&
+        warAtlasInitial.indexLabels === 6 &&
+        warAtlasInitial.labelsInsideDots === 6 &&
+        warAtlasInitial.progressRings === 6 &&
+        warAtlasInitial.progressTracks === 6 &&
         warAtlasInitial.labelWidth > 0 &&
         warAtlasInitial.dotWidth > 0 &&
-        warAtlasZoom.labelOverlap === 0 &&
+        warAtlasZoom.labels === 6 &&
+        warAtlasZoom.labelsInsideDots === 6 &&
         Math.abs(warAtlasZoom.labelWidth - warAtlasInitial.labelWidth) <= 2 &&
         Math.abs(warAtlasZoom.dotWidth - warAtlasInitial.dotWidth) <= 2 &&
+        warAtlasLive.isHistory &&
+        /Hour 1 of 7/i.test(warAtlasLive.current) &&
+        !warAtlasLive.timelineDisabled &&
+        warAtlasLive.indexLabels === 6 &&
+        warAtlasLive.progressRings === 6 &&
         warAtlasRanking.rows === 3 &&
         warAtlasRanking.tabs === 4;
-      console.log('SMOKE_WAR_ATLAS', { warAtlasInitial, warAtlasZoom, warAtlasRanking, warAtlasOk });
+      console.log('SMOKE_WAR_ATLAS', { warAtlasInitial, warAtlasZoom, warAtlasLive, warAtlasRanking, warAtlasOk });
       closeWarAtlasWindow();
+      await wait(300);
+    }
+
+    // Builds: the rail button opens the standalone PoB viewer, a raw XML
+    // import travels through the real preload/IPC decoder, and presets, items,
+    // gems, tree summary and notes all render from the imported build.
+    try {
+      await companionWindow.webContents.executeJavaScript(
+        "localStorage.removeItem('nyxih.pobBuilds.v1'); localStorage.removeItem('nyxih.pobBuilds.selected'); true"
+      );
+    } catch {
+      /* a fresh smoke profile already has no saved builds */
+    }
+    const railBuildsClicked = await companionWindow.webContents.executeJavaScript(`(() => {
+      const button = document.getElementById('rail-builds');
+      if (!button) return false;
+      button.click();
+      return true;
+    })()`);
+    if (railBuildsClicked) {
+      const started = Date.now();
+      while (Date.now() - started < 7000 && (!buildsWindow || buildsWindow.isDestroyed())) {
+        await wait(100);
+      }
+    }
+    if (!buildsWindow || buildsWindow.isDestroyed()) {
+      console.log('SMOKE_BUILDS missing window', { railBuildsClicked });
+    } else {
+      const started = Date.now();
+      let buildsReady = false;
+      while (Date.now() - started < 7000) {
+        try {
+          buildsReady = await buildsWindow.webContents.executeJavaScript(
+            "Boolean(document.getElementById('pb-import-open'))"
+          );
+        } catch {
+          buildsReady = false;
+        }
+        if (buildsReady) break;
+        await wait(100);
+      }
+      if (!buildsReady) {
+        console.log('SMOKE_BUILDS renderer did not become ready');
+      } else {
+        const smokeBuildXml = fs.readFileSync(
+          path.join(app.getAppPath(), 'test', 'fixtures', 'pob-smoke.xml'),
+          'utf8'
+        );
+        await buildsWindow.webContents.executeJavaScript(`(() => {
+          document.getElementById('pb-import-open')?.click();
+          const input = document.getElementById('pb-import-input');
+          if (!input) return false;
+          input.value = ${JSON.stringify(smokeBuildXml)};
+          document.getElementById('pb-import-submit')?.click();
+          return true;
+        })()`);
+        let buildsTitle = '';
+        const importStarted = Date.now();
+        while (Date.now() - importStarted < 7000 && !buildsTitle) {
+          await wait(120);
+          try {
+            buildsTitle = await buildsWindow.webContents.executeJavaScript(
+              "document.querySelector('.pb-build-title')?.textContent.trim() || ''"
+            );
+          } catch {
+            buildsTitle = '';
+          }
+        }
+        const buildsInitial = await buildsWindow.webContents.executeJavaScript(`({
+          title: document.querySelector('.pb-build-title')?.textContent.trim() || '',
+          items: document.querySelectorAll('.pb-item-card').length,
+          tabs: document.querySelectorAll('[data-build-tab]').length,
+          presets: [...document.querySelectorAll('[data-common-preset] option')].map((option) => option.value),
+          activePreset: document.querySelector('[data-common-preset]')?.value || '',
+          activeItemSet: document.querySelector('[data-item-set]')?.selectedOptions[0]?.textContent || '',
+          stats: [...document.querySelectorAll('.pb-stat')].map((node) => node.textContent.replace(/\\s+/g, ' ').trim()),
+          buildCount: document.getElementById('pb-build-count')?.textContent || '',
+          saved: Boolean(localStorage.getItem('nyxih.pobBuilds.v1'))
+        })`);
+        await capture(buildsWindow, 'builds-items');
+
+        await buildsWindow.webContents.executeJavaScript(`(() => {
+          const select = document.querySelector('[data-common-preset]');
+          if (!select) return false;
+          select.value = 'Leveling';
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+          return true;
+        })()`);
+        await wait(180);
+        const buildsLeveling = await buildsWindow.webContents.executeJavaScript(`({
+          items: document.querySelectorAll('.pb-item-card').length,
+          activeItemSet: document.querySelector('[data-item-set]')?.selectedOptions[0]?.textContent || '',
+          statNote: document.querySelector('.pb-stat-note')?.textContent.trim() || ''
+        })`);
+        await buildsWindow.webContents.executeJavaScript(`(() => {
+          const select = document.querySelector('[data-common-preset]');
+          if (!select) return false;
+          select.value = 'Endgame';
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+          return true;
+        })()`);
+        await wait(180);
+
+        await buildsWindow.webContents.executeJavaScript(
+          "document.querySelector('[data-build-tab=\"gems\"]')?.click(); true"
+        );
+        await wait(220);
+        const buildsGems = await buildsWindow.webContents.executeJavaScript(`({
+          rows: document.querySelectorAll('.pb-gem-row').length,
+          supports: document.querySelectorAll('.pb-gem-row.is-support').length,
+          groups: document.querySelectorAll('.pb-gem-group').length,
+          mainBadge: document.querySelector('.pb-badge')?.textContent || ''
+        })`);
+        await capture(buildsWindow, 'builds-gems');
+        await buildsWindow.webContents.executeJavaScript(`(() => {
+          const row = document.querySelector('.pb-gem-row');
+          row?.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, button: 2, clientX: 420, clientY: 340 }));
+          return true;
+        })()`);
+        await wait(100);
+        const buildsGemMenu = await buildsWindow.webContents.executeJavaScript(`({
+          hidden: document.getElementById('pb-menu')?.hidden ?? true,
+          text: document.getElementById('pb-menu')?.textContent || '',
+          actions: [...document.querySelectorAll('#pb-menu [data-menu-action]')].map((node) => node.dataset.menuAction)
+        })`);
+        await buildsWindow.webContents.executeJavaScript(
+          "document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); true"
+        );
+        await buildsWindow.webContents.executeJavaScript(
+          "document.querySelector('[data-build-tab=\"tree\"]')?.click(); true"
+        );
+        await wait(220);
+        const buildsTree = await buildsWindow.webContents.executeJavaScript(`({
+          title: document.querySelector('.pb-tree-card h3')?.textContent.trim() || '',
+          count: document.querySelector('.pb-tree-count')?.textContent.replace(/\\s+/g, ' ').trim() || '',
+          mastery: document.querySelector('.pb-tree-facts')?.textContent.replace(/\\s+/g, ' ').trim() || ''
+        })`);
+        await capture(buildsWindow, 'builds-tree');
+        await buildsWindow.webContents.executeJavaScript(
+          "document.querySelector('[data-build-tab=\"notes\"]')?.click(); true"
+        );
+        await wait(220);
+        const buildsNotes = await buildsWindow.webContents.executeJavaScript(`({
+          text: document.querySelector('.pb-notes')?.textContent || ''
+        })`);
+        buildsSmokeOk =
+          buildsInitial.title === 'Shadow · Cluster Trap' &&
+          buildsInitial.items === 6 &&
+          buildsInitial.tabs === 4 &&
+          buildsInitial.presets.includes('Leveling') &&
+          buildsInitial.presets.includes('Endgame') &&
+          buildsInitial.activePreset === 'Endgame' &&
+          buildsInitial.activeItemSet === 'Endgame' &&
+          buildsInitial.stats.length === 6 &&
+          buildsInitial.stats.some((stat) => stat.includes('2,500')) &&
+          buildsInitial.buildCount === '1' &&
+          buildsInitial.saved &&
+          buildsLeveling.items === 1 &&
+          buildsLeveling.activeItemSet === 'Leveling' &&
+          buildsLeveling.statNote.includes('saved only for the active preset') &&
+          buildsGems.rows === 4 &&
+          buildsGems.supports === 2 &&
+          buildsGems.groups === 2 &&
+          buildsGems.mainBadge.includes('Main skill') &&
+          !buildsGemMenu.hidden &&
+          buildsGemMenu.text.includes('Search gem on Trade') &&
+          buildsGemMenu.actions.includes('trade') &&
+          buildsTree.title === 'Endgame' &&
+          buildsTree.count.includes('82') &&
+          buildsTree.mastery.includes('2 mastery selections') &&
+          buildsNotes.text.includes('Smoke build notes') &&
+          !buildsNotes.text.includes('^x');
+        console.log('SMOKE_BUILDS', {
+          buildsInitial,
+          buildsLeveling,
+          buildsGems,
+          buildsGemMenu,
+          buildsTree,
+          buildsNotes: { length: buildsNotes.text.length },
+          buildsSmokeOk
+        });
+      }
+      closeBuildsWindow();
       await wait(300);
     }
 
@@ -11578,6 +11934,7 @@ let priceTrapOk = false;
       regexNarrowOk,
       manualClickWorks,
       manualInputFocusOk,
+      quickSearchOk,
       themeWiringOk,
       compareThemeOk,
       themeVariantsOk,
@@ -11616,6 +11973,7 @@ let priceTrapOk = false;
       searchFeedbackOk,
       accountViewOk,
       warAtlasOk,
+      buildsSmokeOk,
       servicesLogoOk,
       servicesUnlinkedOk,
       servicesLinkOk,
@@ -11694,6 +12052,7 @@ let priceTrapOk = false;
     if (!searchOtherHintOk) throw new Error('PoE1 item search did not point out that Rain of Blades exists in PoE2');
     if (!searchProfileSwitchOk) throw new Error('Trade Search did not follow the game profile switch to PoE2 and back');
     if (!warAtlasOk) throw new Error('War Atlas window did not render its map and ranking');
+    if (!buildsSmokeOk) throw new Error('Builds window did not import a PoB2 build and render its presets, gear, gems, tree summary or notes');
     if (!searchHoverOk) throw new Error('trade search mod hover changed the card layout');
     if (!searchFeedbackOk) throw new Error('trade search activity feedback did not render');
     if (!accountViewOk) throw new Error('Companion GGG account view is missing the top-bar character label, Refresh/Log out, character dropdown or Locate Client.txt');
@@ -11754,6 +12113,7 @@ let priceTrapOk = false;
     if (!manualInputFocusOk) {
       throw new Error('manual item search lost focus/caret when a state update arrived or results repainted');
     }
+    if (!quickSearchOk) throw new Error('Quick Search Back/Reset/New search navigation failed');
     if (!iconMovedPersisted) throw new Error('lens position was not persisted');
     if (!moveIconWorks) throw new Error('moveIcon did not move the lens');
     if (!themeWiringOk) throw new Error('theme setting did not reach the Companion');

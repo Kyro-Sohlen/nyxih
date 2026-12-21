@@ -1,5 +1,67 @@
 # Changelog
 
+## Unreleased — after 1.0.31 (2026-12-21)
+
+### Requested
+
+- Fix Price Check behaviour around a fractured suffix shown as a normal
+  explicit mod in Stat mode, Doedre's Tenure's cast-time unique modifier, and
+  exact skill-level rolls being lowered after a non-corrupted rerun.
+- Give Quick Search **Back** and **Reset** on each page, and add **New search**
+  to Price Check / Add item results to return to a compact, fresh search.
+- Make War Atlas change the map during a timeline drag, show castle numbers
+  inside the node circles and show strength as a ring around each circle.
+- Add a Path of Building build viewer / trade bridge: import codes and links,
+  handle multi-preset builds, show gear, skill gems, notes and the passive
+  tree, and right-click items or gems to search Trade.
+
+### Changed
+
+- **Price Check:** fractured suffixes use the explicit stat family in Stat mode
+  (Base mode keeps the fractured family); `Spells have +0.1 seconds to Total
+  Cast Time` resolves to its trade stat; exact/high-roll minimums are no longer
+  lowered by the post-fetch unique band update.
+- **Quick Search:** Quick Search headers have Back and Reset; the price and Add
+  item result views have Back to builder and New search. Reset cancels stale
+  checks, clears filters/results, restores the manual search and shrinks back
+  to the compact card. Back from an item restores the preserved results.
+- **War Atlas:** castle numbers moved inside the nodes at a fixed screen size,
+  with a relative-strength arc plus track around each node. The timeline uses
+  live `input` updates with an hourly snapshot cache, background prefetch
+  (four in flight), stale-result protection and no disabled slider during live
+  fetches. The old collision-avoided zoom labels and hidden-label note are gone.
+- **Builds:** new standalone window from the Companion rail (book icon; 1180×800
+  default, 920×620 minimum). Imports PoB share codes, raw XML and `pobb.in`
+  links in the main process (zlib/base64url), then parses `PathOfBuilding2`
+  (PoE2) and `PathOfBuilding` (PoE1) XML. Supports matching Preset stages and
+  independent item/tree/skill selections; item cards, skill groups and gems,
+  notes and a tree-point summary; cached `<PlayerStat>` values for the active
+  exported combination only. Right-click or Trade sends a build item or gem
+  through Nyxih's normal price/trade pipeline and opens Trade Search; PoB's
+  missing Item Class is inferred from bundled base data and PoB-only
+  `Implicits: N` lines are removed for the query. Saved builds (up to 30) are
+  local. No DPS recalculation, full tree drawing, editing or upload.
+- Docs: new `docs/BUILDS.md`; README, FEATURES, WAR-ATLAS and NOTICE updated for
+  the new window, the War Atlas map/timeline changes and PoB Community (MIT)
+  attribution. The published 1.0.31 release remains the baseline; no release
+  was published or pushed for this entry.
+
+### Verified
+
+- Public suite **659/659**; overlay input audit **129 checks**; data validation
+  **2 valid / 31 warnings**.
+- Source smoke on an isolated full profile copy: **`SMOKE_OK`**, **91 shots**,
+  **0 renderer errors**, Price open **210/49 ms**, `warAtlasOk: true`,
+  `buildsSmokeOk: true`, `quickSearchOk: true`. Quick Search returned 20
+  results for `head`, kept Back/Reset on the item page, opened the Price Check
+  result with Back to builder / New search, and New search restored an empty
+  Quick Search at 265 px tall from 948 px. War Atlas fixture checks include
+  in-circle node numbers, six
+  progress rings, live timeline input change, a six-preset real-shape PoB2
+  import in the real preload/IPC path, gear/gem/notes/tree rendering and a
+  gem right-click menu. Real profile settings and `Documents\Nyxih` remained
+  byte-identical; installed 1.0.31.0 was relaunched after smoke.
+
 ## 1.0.31 - 2026-12-21 — War Atlas zoom, live history and account detection
 
 ### Requested

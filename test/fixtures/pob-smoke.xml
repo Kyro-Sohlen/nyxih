@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+  <Build level="90" className="Shadow" ascendClassName="None" mainSocketGroup="1" targetVersion="0_1">
+    <PlayerStat stat="Life" value="2500" />
+    <PlayerStat stat="EnergyShield" value="311" />
+    <PlayerStat stat="Mana" value="295" />
+    <PlayerStat stat="TotalDPS" value="123456" />
+    <PlayerStat stat="FireResist" value="75" />
+    <PlayerStat stat="ColdResist" value="72" />
+  </Build>
+  <Tree activeSpec="2">
+    <Spec title="Leveling" treeVersion="1_0" nodes="1,2,3" />
+    <Spec title="Endgame" treeVersion="1_0" nodes="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82" masteryEffects="{5,77},{18,88}" />
+  </Tree>
+  <Items activeItemSet="2">
+    <Item id="1">Rarity: RARE
+Example Trap
+Clay Trap
+Implicits: 0
++1 to Level of all Trap Skills</Item>
+    <Item id="2">Rarity: UNIQUE
+Mjölner
+Torment Club
+Implicits: 0
++1 to Level of all Lightning Skill Gems</Item>
+    <Item id="3">Rarity: RARE
+Example Mask
+Face Mask
+Implicits: 0
++10 to maximum Life</Item>
+    <Item id="4">Rarity: RARE
+Example Garb
+Marabout Garb
+Implicits: 0
+56% increased Evasion and Energy Shield</Item>
+    <Item id="5">Rarity: MAGIC
+Smoke Amulet
+Stellar Amulet
+Implicits: 0
++10 to maximum Life</Item>
+    <Item id="6">Rarity: MAGIC
+Smoke Ring
+Iron Ring
+Implicits: 0
++10% to Fire Resistance</Item>
+    <Item id="7">Rarity: NORMAL
+Greater Life Flask
+Implicits: 0</Item>
+    <ItemSet id="1" title="Leveling" weaponSet="1">
+      <Slot name="Weapon 1" itemId="1" />
+    </ItemSet>
+    <ItemSet id="2" title="Endgame" weaponSet="1">
+      <Slot name="Weapon 1" itemId="2" />
+      <Slot name="Helmet" itemId="3" />
+      <Slot name="Body Armour" itemId="4" />
+      <Slot name="Amulet" itemId="5" />
+      <Slot name="Ring 1" itemId="6" />
+      <Slot name="Flask 1" itemId="7" />
+      <Slot name="Weapon 1 Swap" itemId="0" />
+    </ItemSet>
+  </Items>
+  <Skills activeSkillSet="2">
+    <SkillSet id="1" title="Leveling">
+      <Skill enabled="true">
+        <Gem nameSpec="Shrapnel Trap" gemId="Metadata/Items/Gems/SkillGemShrapnelTrap" level="2" quality="0" />
+      </Skill>
+    </SkillSet>
+    <SkillSet id="2" title="Endgame">
+      <Skill enabled="true" label="Main clear">
+        <Gem nameSpec="Cluster Trap" gemId="Metadata/Items/Gems/SkillGemClusterTrap" level="18" quality="20" />
+        <Gem nameSpec="Brutality II" gemId="Metadata/Items/Gems/SkillGemBrutalitySupportTwo" level="1" quality="0" />
+        <Gem nameSpec="Rearm II" gemId="Metadata/Items/Gems/SkillGemRearmSupportTwo" level="1" quality="0" />
+      </Skill>
+      <Skill enabled="false" label="Utility">
+        <Gem nameSpec="Despair" gemId="Metadata/Items/Gems/SkillGemDespair" level="10" quality="0" />
+      </Skill>
+    </SkillSet>
+  </Skills>
+  <Notes>^xE8C547Smoke build notes
+^x7A7A7A small PoB2 fixture for the Builds smoke.
+Pick a preset with the dropdowns above.</Notes>
+</PathOfBuilding2>

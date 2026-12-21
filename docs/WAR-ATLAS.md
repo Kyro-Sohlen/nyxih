@@ -1,6 +1,8 @@
 # War Atlas
 
-**Status:** shipped in Nyxih 1.0.31 (2026-12-21). This release adds the map zoom/label
+**Status:** shipped in Nyxih 1.0.31 (2026-12-21); unreleased follow-up work after 1.0.31
+adds in-circle castle numbers, per-node strength rings and live timeline dragging.
+The 1.0.31 release adds the map zoom/label
 polish, moving rival/attack links, the 7-day hourly timeline, the five-minute live
 refresh and automatic account detection. Worker
 0.2.0 and D1 migration `0002_war_atlas.sql` are deployed, and the five-minute
@@ -32,9 +34,10 @@ All four Conquerors of Wraeclast variants are collected and selectable from the
 - **Map tab:** node-link castle map, faction counts, summary, search, quick
   filters, map layers and a 7-day hourly timeline. Hovering a castle shows its
   owner, strength, commanders, status and age; selecting it opens its neighbours
-  and details. Node and label sizes stay readable when zooming; labels use
-  collision avoidance and progressively load in as space opens. The map notes
-  how many labels are hidden until you zoom further.
+  and details. The castle number sits inside its node circle at a fixed screen
+  size (the Labels toggle hides it). A ring around each node shows relative
+  strength as a partial coloured arc over a full track; node sizes stay readable
+  when zooming. Values can still be read in the side panel and hover tooltip.
 - **Map layers:** Control, Strength, Commanders, Contested and Capture age.
   Labels can be toggled. Rival links flow; links into an under-attack castle use
   a faster attack animation, and under-attack nodes pulse.
@@ -54,7 +57,10 @@ All four Conquerors of Wraeclast variants are collected and selectable from the
   average strength.
 - **Timeline:** one point per hour for the last seven days, built from the
   stored five-minute readings. The latest hour follows the live feed; activity
-  can still load older events.
+  can still load older events. Dragging the slider updates the map live instead
+  of waiting for release. Hourly snapshots are cached locally; missing hours
+  near the selected one are prefetched (up to four in flight) and a non-cached
+  drag target is fetched without disabling the slider.
 - **Ranking tab:** four views — Owners, Factions, Castles and Activity.
   Rankings are sorted and scrollable; activity supports loading older events.
 
@@ -125,13 +131,17 @@ league, subject to actual event volume.
 
 ## Verification
 
-- Public desktop suite: **642/642** tests. War Atlas tests cover the core
+- Public desktop suite: **659/659** tests (after the unreleased map/timeline
+  follow-up). War Atlas tests cover the core
   derivation/map helpers, hourly history aggregation, account matching, the
   main-process client, and the renderer's live-refresh/account wiring.
-- Overlay audit, data validation and the source `SMOKE_OK` run (87 shots) include
-  the window; it opened through the real Companion rail button. The fixture
-  checks passed for Live, auto-detected account, 7 hourly readings, 1
-  under-attack node, 2 attack edges and 0 label overlaps at fit and after zoom.
+- Overlay audit (**129 checks**), data validation (**2 valid / 31 warnings**) and
+  the source `SMOKE_OK` run (**91 shots, 0 renderer errors**) include the
+  window; it opened through the real Companion rail button. The fixture checks
+  passed for Live, auto-detected account, 7 hourly readings, 1 under-attack
+  node, 2 attack edges, 6 in-circle numbers inside their dot bounds and 6
+  progress rings/tracks. A timeline `input` event (without `change`) moved the
+  map to Hour 1 of 7 while the slider stayed enabled.
 - A real normal-mode app run with the actual main/preload/renderer, a local D1
   copy and real-shaped SC/HC/SSF/HC SSF data rendered 99 nodes / 198 links and
   71 owner rows, with no renderer errors.

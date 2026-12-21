@@ -1214,6 +1214,15 @@
   padding: 3px 7px;
 }
 
+.manual-return-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.manual-return-row .manual-return { margin-top: 0; }
+
 .inline-socket,
 .inline-links {
   display: inline-flex;
@@ -2371,6 +2380,14 @@
   font-size: 21px;
   font-weight: 500;
   color: var(--brass-bright);
+}
+
+.manual-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
 }
 
 .manual-data-notice {

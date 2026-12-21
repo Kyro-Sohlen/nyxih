@@ -375,6 +375,13 @@ function resolveMod(mod, index, prefer = null, options = {}) {
   if (/^Trap Rearm time is\s+\d+(?:\.\d+)?\s+seconds$/i.test(String(mod.text || '').trim())) {
     mod = { ...mod, text: String(mod.text).replace(/\bseconds\b/i, 'second') };
   }
+  // Doedre's Tenure prints "Spells have +0.1 seconds to Total Cast Time" while
+  // the trade stat template is singular ("... # second ..."). Normalize the
+  // unit word so the explicit stat resolves instead of falling just below the
+  // fuzzy threshold and appearing as read-but-not-filterable.
+  if (/^Spells have\s+[+-]?\d+(?:\.\d+)?\s+seconds to Total Cast Time$/i.test(String(mod.text || '').trim())) {
+    mod = { ...mod, text: String(mod.text).replace(/\bseconds\b/i, 'second') };
+  }
   const local = Boolean(options.preferLocal);
   const preferred = TYPE_PREFERENCE[prefer || mod.type] || TYPE_PREFERENCE.explicit;
   const requestedType = prefer || mod.type || 'explicit';

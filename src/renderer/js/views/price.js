@@ -1397,7 +1397,10 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
           <div class="muted small item-subtitle">${subtitle}</div>
         </div>
       </div>
-      ${ctx.manualReturn ? '<button class="btn btn-ghost manual-return" data-action="manual-return">Back to builder</button>' : ''}
+      ${ctx.manualReturn ? `<div class="manual-return-row">
+        <button class="btn btn-ghost manual-return" data-action="manual-return">Back to builder</button>
+        <button class="btn btn-ghost manual-return" data-action="manual-reset">New search</button>
+      </div>` : ''}
       ${grantedSkillHtml}
       ${stackLine}
       `;
@@ -1726,6 +1729,10 @@ export function bind(panel, ctx) {
 
   panel.querySelectorAll('[data-action="manual-return"]').forEach((button) => {
     button.addEventListener('click', () => ctx.returnToManual && ctx.returnToManual());
+  });
+
+  panel.querySelectorAll('[data-action="manual-reset"]').forEach((button) => {
+    button.addEventListener('click', () => ctx.resetManualSearch && ctx.resetManualSearch());
   });
 
   panel.querySelectorAll('[data-action="socket-filter"]').forEach((button) => {

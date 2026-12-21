@@ -1146,10 +1146,16 @@ function augmentUniqueBounds(filters, entries, mins = {}, maxs = {}) {
       min: range.min,
       max: range.max
     };
+    // Exact level rolls and high rolls already have a deliberate minimum from
+    // the item (the printed roll), and no automatic maximum. Keep those
+    // defaults intact after the full search returns listing bands; otherwise
+    // the visible min drops (e.g. +4 to +3) and the next explicit search sends
+    // the lowered value even though the first query used the exact roll.
+    const keepRollDefault = filter.exact === true || filter.highRoll === true;
     if (!Number.isFinite(mins[filter.id])) {
-      filter.min = uniqueDefaultMin(filter.roll, range);
+      if (!keepRollDefault) filter.min = uniqueDefaultMin(filter.roll, range);
     }
-    if (!Number.isFinite(maxs[filter.id])) filter.max = range.max;
+    if (!Number.isFinite(maxs[filter.id]) && !keepRollDefault) filter.max = range.max;
   }
 }
 
@@ -1394,13 +1400,20 @@ const SOURCE_SPECIFIC_SEARCH_TYPES = new Set([
 ]);
 
 /**
- * PoE 2's trade stat families are distinct: crafted, desecrated and fractured
- * mods have their own stat ids (confirmed by trade2 listing hashes). Keep the
- * mod's source when building a PoE 2 search. PoE 1's normal search continues to
- * use the explicit family, which historically unioned those rolls.
+ * PoE 2's trade stat families are distinct: crafted and desecrated mods have
+ * their own stat ids (confirmed by trade2 listing hashes). Keep those sources
+ * when building a PoE 2 search. Fractured is the exception in Stat mode: a
+ * fractured affix is still a normal explicit roll for comparing a rare item's
+ * stat values, so it must search the explicit family. Base mode sets
+ * exactBase and keeps the fractured family, because there the fractured mod
+ * is part of the base's identity. PoE 1's normal search uses the explicit
+ * family, as before.
  */
 function normalSearchMod(mod, { exactBase = false, game = 'poe1' } = {}) {
-  if (exactBase === true || game === 'poe2' || !SOURCE_SPECIFIC_SEARCH_TYPES.has(mod.type)) {
+  if (exactBase === true || !SOURCE_SPECIFIC_SEARCH_TYPES.has(mod.type)) {
+    return mod;
+  }
+  if (game === 'poe2' && mod.type !== 'fractured') {
     return mod;
   }
   return {

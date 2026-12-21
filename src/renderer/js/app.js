@@ -606,6 +606,9 @@ function bindChrome() {
   document.getElementById('rail-war-atlas')?.addEventListener('click', () => {
     window.nyxih.openWarAtlas?.();
   });
+  document.getElementById('rail-builds')?.addEventListener('click', () => {
+    window.nyxih.openBuilds?.();
+  });
 
   const clickThroughButton = document.getElementById('btn-clickthrough');
   clickThroughButton?.addEventListener('click', async () => {

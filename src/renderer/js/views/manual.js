@@ -414,14 +414,16 @@ export function manualHtml(ctx) {
   const variant = unique ? selectedVariant(ctx) : null;
   const variants = unique ? visibleVariants(ctx) : [];
   const dataNotice = '';
-  const header = ctx.manualFallback
-    ? dataNotice
-    : `<div class="manual-header">
+  const quick = ctx.manualFallback === true;
+  const header = `<div class="manual-header">
     <div>
-      <p class="eyebrow">Manual item</p>
-      <h2>${unique ? 'Item details' : item ? 'Edit item' : 'Build a unique'}</h2>
+      <p class="eyebrow">${quick ? 'Quick search' : 'Manual item'}</p>
+      <h2>${quick ? (unique || item ? 'Item details' : 'Quick search') : unique ? 'Item details' : item ? 'Edit item' : 'Build a unique'}</h2>
     </div>
-    <button class="btn btn-ghost" data-manual-back>Back to price</button>
+    <div class="manual-header-actions">
+      ${quick ? '<button class="btn btn-ghost manual-reset" data-manual-reset>Reset</button>' : ''}
+      <button class="btn btn-ghost manual-back" data-manual-back>${quick ? 'Back' : 'Back to price'}</button>
+    </div>
   </div>${dataNotice}`;
 
   if (!unique && !item) {
@@ -542,7 +544,8 @@ export function bindManual(root, ctx) {
     if (node) node.addEventListener(event, handler);
   };
 
-  on('[data-manual-back]', 'click', () => ctx.closeManual());
+  on('[data-manual-back]', 'click', () => ctx.manualBack());
+  on('[data-manual-reset]', 'click', () => ctx.resetManualSearch());
   on('[data-manual-search]', 'click', () => {
     if (manual.searchTimer) clearTimeout(manual.searchTimer);
     manual.searchTimer = null;

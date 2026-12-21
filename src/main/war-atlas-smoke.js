@@ -203,8 +203,30 @@ function createWarAtlasSmokeApi() {
     async view(variant) {
       return viewFor(variant);
     },
-    async snapshot(variant) {
-      return { ok: true, variant: { ...variantInfo(variant), game: 'poe2' }, snapshot: fixture.snapshot, now: fixture.now };
+    async snapshot(variant, query = {}) {
+      const reading =
+        fixture.history.readings.find((entry) => entry.id === Number(query.id)) ||
+        fixture.history.readings[fixture.history.readings.length - 1];
+      const shift = (reading.id - fixture.snapshot.id) * 0.02;
+      const castles = fixture.snapshot.castles.map((castle) => ({
+        ...castle,
+        relative_strength: Math.max(
+          0.01,
+          Math.min(0.99, Number(castle.relative_strength || 0) + shift)
+        )
+      }));
+      return {
+        ok: true,
+        variant: { ...variantInfo(variant), game: 'poe2' },
+        snapshot: {
+          ...fixture.snapshot,
+          id: reading.id,
+          fetchedAt: reading.fetchedAt,
+          sourceUpdatedAt: reading.sourceUpdatedAt,
+          castles
+        },
+        now: fixture.now
+      };
     },
     async history(variant, query = {}) {
       return {

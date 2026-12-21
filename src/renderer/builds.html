@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Nyxih — Builds</title>
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/builds.css" />
+  </head>
+  <body class="pb-body">
+    <div class="pb-shell">
+      <header class="pb-top">
+        <div class="pb-brand">
+          <span class="pb-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 3.5h9.5l4 4V20.5H5z" />
+              <path d="M14.5 3.5v4h4M8.5 11h7M8.5 14.5h7M8.5 18h4" />
+            </svg>
+          </span>
+          <div class="pb-brand-copy">
+            <span class="pb-eyebrow">Path of Building</span>
+            <h1 class="pb-title">Builds</h1>
+          </div>
+        </div>
+        <div class="pb-top-actions">
+          <span class="pb-top-hint">Right-click gear or a gem to search Trade</span>
+          <button class="pb-btn pb-btn-accent" id="pb-import-open" type="button">Import build</button>
+          <button class="pb-icon-btn" id="pb-close" type="button" title="Close" aria-label="Close">✕</button>
+        </div>
+      </header>
+
+      <div class="pb-layout">
+        <aside class="pb-sidebar" aria-label="Saved builds">
+          <div class="pb-side-head">
+            <span>Saved builds</span>
+            <span class="pb-side-count" id="pb-build-count">0</span>
+          </div>
+          <div class="pb-build-list" id="pb-build-list"></div>
+          <div class="pb-side-foot">
+            Builds are stored locally. Nothing is uploaded to Nyxih. Path of Building is a
+            community project (MIT).
+          </div>
+        </aside>
+        <main class="pb-main" id="pb-main" aria-live="polite"></main>
+      </div>
+    </div>
+
+    <div class="pb-modal-backdrop" id="pb-import-modal" hidden>
+      <section class="pb-modal" role="dialog" aria-modal="true" aria-labelledby="pb-import-title">
+        <div class="pb-modal-head">
+          <div>
+            <span class="pb-eyebrow">Path of Building</span>
+            <h2 id="pb-import-title">Import a build</h2>
+          </div>
+          <button class="pb-icon-btn" id="pb-import-x" type="button" title="Close" aria-label="Close import">✕</button>
+        </div>
+        <p class="pb-modal-copy">
+          Paste a Path of Building share code or a <strong>pobb.in</strong> link. PoE2 builds are read from
+          <code>PathOfBuilding2</code> files; PoE1 builds are accepted too.
+        </p>
+        <label class="pb-field" for="pb-import-input">
+          <span>PoB code or link</span>
+          <textarea
+            id="pb-import-input"
+            rows="8"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="eNrt... or https://pobb.in/..."
+          ></textarea>
+        </label>
+        <label class="pb-field" for="pb-import-name">
+          <span>Name <small>(optional — class and main skill are used if blank)</small></span>
+          <input id="pb-import-name" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="e.g. Endgame Cluster Trap" />
+        </label>
+        <div class="pb-import-status" id="pb-import-status" role="status"></div>
+        <div class="pb-modal-actions">
+          <button class="pb-btn" id="pb-import-cancel" type="button">Cancel</button>
+          <button class="pb-btn pb-btn-accent" id="pb-import-submit" type="button">Import build</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="pb-menu" id="pb-menu" role="menu" hidden></div>
+    <div class="pb-toast" id="pb-toast" role="status" hidden></div>
+    <script type="module" src="./js/builds.js"></script>
+  </body>
+</html>

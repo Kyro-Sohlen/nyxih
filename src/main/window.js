@@ -868,6 +868,7 @@ function createMarketWindow({ preloadPath, settings = {}, onBoundsChange = null 
 
 const SERVICES = { width: 1180, height: 820, minWidth: 980, minHeight: 640 };
 const WAR_ATLAS = { width: 1280, height: 860, minWidth: 980, minHeight: 700 };
+const BUILDS = { width: 1180, height: 800, minWidth: 920, minHeight: 620 };
 
 function createServicesWindow({ preloadPath, settings = {}, onBoundsChange = null }) {
   const stored = settings.servicesWindow || {};
@@ -945,6 +946,48 @@ function createWarAtlasWindow({ preloadPath, settings = {}, onBoundsChange = nul
   });
   win.setAlwaysOnTop(false);
   win.loadFile(path.join(__dirname, '..', 'renderer', 'war-atlas.html'));
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.on('will-navigate', (event) => event.preventDefault());
+  if (onBoundsChange) rememberPosition(win, onBoundsChange);
+  return win;
+}
+
+/* ---------------- Path of Building viewer window ---------------- */
+
+function createBuildsWindow({ preloadPath, settings = {}, onBoundsChange = null }) {
+  const stored = settings.buildsWindow || {};
+  const width = clamp(Math.round(stored.width || BUILDS.width), BUILDS.minWidth, 2600);
+  const height = clamp(Math.round(stored.height || BUILDS.height), BUILDS.minHeight, 1800);
+  const position = placeOnDisplay({
+    x: stored.x,
+    y: stored.y,
+    width,
+    height,
+    fallback: (area) => ({
+      x: Math.round((area.width - width) / 2),
+      y: Math.round((area.height - height) / 2)
+    })
+  });
+  if (overlayEnabled) {
+    const win = surface('builds.html', preloadPath, { ...position, width, height }, 'builds');
+    if (onBoundsChange) rememberPosition(win, onBoundsChange);
+    return win;
+  }
+  const win = nativeWindow({
+    ...position,
+    width,
+    height,
+    frame: false,
+    show: false,
+    alwaysOnTop: false,
+    skipTaskbar: true,
+    fullscreenable: false,
+    backgroundColor: '#0b0f14',
+    title: 'Nyxih — Builds',
+    webPreferences: webPreferences(preloadPath)
+  });
+  win.setAlwaysOnTop(false);
+  win.loadFile(path.join(__dirname, '..', 'renderer', 'builds.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());
   if (onBoundsChange) rememberPosition(win, onBoundsChange);
@@ -1150,6 +1193,7 @@ module.exports = {
   createMarketWindow,
   createServicesWindow,
   createWarAtlasWindow,
+  createBuildsWindow,
   createIncomingRequestWindow,
   createMarketFavoritesWindow,
   createRegexBuilderWindow,

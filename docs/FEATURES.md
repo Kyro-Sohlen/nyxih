@@ -1,10 +1,25 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.31 (2026-12-21)
+**Status:** current as of 1.0.31 (2026-12-21), plus unreleased work after 1.0.31
 **Repo:** `C:\AI\Projects\Nyxih`
-**Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
+**Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## Unreleased highlights (after 1.0.31)
+
+- **Builds window:** import a PoB code, raw XML or `pobb.in` link, switch
+  multi-set presets, view gear/gems/notes and a tree point summary, and
+  right-click any item or gem to search Nyxih's Trade Search. Cached sidebar
+  stats are shown only for PoB's exported active combination. Details:
+  [BUILDS.md](BUILDS.md).
+- **War Atlas map:** castle numbers now sit inside the circles; each node has
+  a relative-strength progress ring. Dragging the timeline updates the map
+  during the drag, with background prefetch/caching of hourly snapshots.
+- **Quick Search navigation:** Back and Reset on both pages; New search on
+  Price Check / Add item results to return to a fresh, compact Quick Search.
+- **Price Check reliability:** explicit fractured-suffix stat mode, Doedre's
+  Tenure-style cast-time mod and exact level/high-roll minimum preservation.
 
 ## 1.0.31 highlights (2026-12-21)
 
@@ -1429,9 +1444,10 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - **Map:** a clean Nyxih-style node-link tactical map (not game art), with
   faction cards, summary counts, search, quick filters, five map layers
   (Control, Strength, Commanders, Contested, Capture age), label toggle, pan/zoom
-  and a frontline report. Labels keep a fixed size and use collision avoidance;
-  zooming reveals more of them. Rival and attacked links animate, and attacked
-  castles pulse.
+  and a frontline report. Castle numbers sit inside the node circles at a fixed
+  screen size (the Labels toggle hides them), and a ring around each node shows
+  its relative strength with a softer full-circle track. Rival and attacked
+  links animate, and attacked castles pulse.
 - **Rankings:** Owners, Factions, Castles and Activity tabs; owner ranking is
   by current holdings then commanders. Captures and flag changes feed the
   activity history and "captures seen" counts.
@@ -1439,7 +1455,11 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   readings, plus previous-reading comparisons, flag events and older-activity
   loading. The latest hour updates with the live feed. The backend keeps all
   raw readings during the league; the league-end compact summary/purge policy is
-  still to be chosen.
+  still to be chosen. Dragging the range input updates the map live rather than
+  waiting for release. Hourly snapshots are cached in the window; missing ones
+  near the selected hour are prefetched in the background, with at most four
+  requests in flight. A non-cached drag target is fetched without disabling
+  the slider.
 - **Refresh policy:** the client fetches on window open, manual Refresh,
   timeline moves, older activity, and a five-minute live refresh while the
   window is open and visible. The top bar shows Live/Stale; there is still no
@@ -1450,6 +1470,38 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   auto-detection is off.
 - **Details:** [WAR-ATLAS.md](WAR-ATLAS.md).
 
+## Builds (Path of Building viewer)
+
+- **Window:** the book icon on the Companion rail beside War Atlas opens a
+  1180×800 window (min 920×620) that remembers position/size. It is local and
+  read-only; closing it hides it, and reopening restores the saved build list.
+- **Import:** Path of Building share codes (base64url + zlib), raw XML, or a
+  `https://pobb.in/<id>` link. `PathOfBuilding2` roots are treated as PoE2;
+  classic `PathOfBuilding` roots as PoE1. Up to 30 builds are stored locally
+  in the window's storage, with optional import names (default: class + main
+  skill). Re-import to refresh after editing in PoB.
+- **Presets:** all item sets, tree specs and skill sets are read. When the
+  three categories share titles (for example Leveling, Early mapping, Endgame,
+  Ubers), a Preset dropdown chooses the matching combination. The individual
+  Items, Tree and Skills dropdowns remain for custom mixes.
+- **Build view:** gear cards by slot and rarity with item name/base, skill
+  groups and gems (level, quality, support/corrupted/disabled state, main
+  group), PoB notes with inline colour codes stripped, and a passive tree
+  summary (allocated node count, mastery count, tree version, class).
+- **Stats:** cached `<PlayerStat>` sidebar values from the export (Life,
+  Energy Shield, Mana, Spirit, DPS and resistances) are shown only for the
+  item/tree/skill combination that was active when PoB exported. Selecting a
+  different preset hides them rather than pretending to recalculate.
+- **Trade bridge:** right-click an item or gem (or press its Trade button) for
+  *Search … on Trade* and *Copy … text*. PoB item blocks get their missing
+  `Item Class:` inferred from bundled base data and mapped to the trade class;
+  gems become clipboard-shaped gem items and use PoE2 level/quality/support
+  categories. Nyxih runs its normal price/trade query with the build's game
+  and then opens Trade Search with that query. Gems use non-corrupted search
+  unless the PoB gem is corrupted.
+- **Not yet:** full passive-tree drawing, DPS recalculation for other presets,
+  editing/saving the build. See [BUILDS.md](BUILDS.md).
+
 ## 2. Windows and interaction
 
 - **Lens (S icon):** always-available entry point; remembers position.
@@ -1459,7 +1511,8 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   saved runs (no map auto-start).
 - **Price popup:** first open is centered on the active display’s work area; once moved, the remembered position wins.
 - **Regex palette:** two-pane always-on-top palette — category rail (All, your categories, Uncategorized) and saved regex names; both scroll independently, the category selection is remembered, and click a name to paste it into the game search field. 440×440 default, min 140×220; at ≤280px the category rail stacks above the regex list so it stays usable when narrow.
-- **War Atlas:** 1280×860 default (min 980×700), opened from the Companion rail between Market and Services; remembers position/size. It auto-refreshes every five minutes while open and does not poll while closed.
+- **War Atlas:** 1280×860 default (min 980×700), opened from the Companion rail between Market and Services; remembers position/size. Castle numbers are inside their nodes, each node has a relative-strength progress ring, and the history timeline updates the map while dragging. It auto-refreshes every five minutes while open and does not poll while closed.
+- **Builds:** 1180×800 default (min 920×620), opened from the Companion rail beside War Atlas (book icon); remembers position/size. Local Path of Building viewer with multi-preset gear/gem/tree/notes views and right-click Trade Search for items and gems. Stored builds have no background polling or network calls.
 - **Note editor:** remembers position and size.
 - **Click-through mode:** clicks pass to the game; default hotkey `Ctrl+Shift+Space`.
 - **Show/hide overlay:** `Ctrl+Shift+H`.
@@ -1563,8 +1616,10 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 
 ## 6. What Nyxih is NOT
 
-- Not a build planner or DPS calculator.
-- Not an ascendancy/passive-tree planner.
+- Not a build planner or DPS calculator. The **Builds** window is a read-only
+  Path of Building viewer; it shows cached stats only for PoB's exported active
+  combination and does not calculate another preset.
+- Not an ascendancy/passive-tree planner or a full passive-tree renderer yet.
 - Not a “recommended supports” or gem-build tool.
 - Not an item inspector or mod-pool browser.
 - Not an auto-trader, auto-whisperer, sniper or trade-site scraper.

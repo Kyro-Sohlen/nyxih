@@ -53,6 +53,8 @@ const HISTORY_WINDOW_SECONDS = 7 * 24 * 60 * 60;
 const HISTORY_RAW_LIMIT = 2000;
 const MAP_ZOOM_MIN = 0.65;
 const MAP_ZOOM_MAX = 6;
+const SNAPSHOT_CACHE_LIMIT = 192;
+const SNAPSHOT_PREFETCH_CONCURRENCY = 4;
 
 const state = {
   initialized: false,
@@ -92,7 +94,13 @@ const state = {
   viewGen: 0,
   snapshotGen: 0,
   historyLoading: false,
-  eventsLoading: false
+  eventsLoading: false,
+  snapshotCache: new Map(),
+  snapshotRequests: new Map(),
+  historyPrefetchQueue: [],
+  historyPrefetchActive: 0,
+  historyPreviewTimer: null,
+  historyPreviewDesiredId: null
 };
 
 const ESC_MAP = {
@@ -477,6 +485,7 @@ async function loadView({ resetMap = false, auto = false, fullHistory = true } =
   const latestRaw = Array.isArray(response.history?.readings) ? response.history.readings : [];
   const historySource = [...(Array.isArray(weeklyRaw) ? weeklyRaw : []), ...latestRaw];
   state.data = response;
+  if (response.snapshot) cacheSnapshot(state.variant, response.snapshot);
   state.lastViewAt = Date.now();
   if (auto) {
     // A live refresh must not yank the user off a historical reading or reset
@@ -518,39 +527,110 @@ async function loadView({ resetMap = false, auto = false, fullHistory = true } =
     hideBanner();
   }
   renderAll();
+  prefetchHistorySnapshots();
 }
 
-async function loadHistoricalSnapshot(id) {
-  const api = window.nyxih;
-  if (!api || typeof api.warAtlasSnapshot !== 'function') return;
-  const generation = ++state.snapshotGen;
-  state.historyLoading = true;
-  renderTimeline();
-  let response;
-  try {
-    response = await api.warAtlasSnapshot({ variant: state.variant, id });
-  } catch (error) {
-    response = { ok: false, error: { message: error?.message || 'Request failed.' } };
+function snapshotKey(variant, id) {
+  return `${variant}:${id}`;
+}
+
+function cacheSnapshot(variant, snapshot) {
+  if (!snapshot || snapshot.id === undefined || snapshot.id === null) return;
+  const key = snapshotKey(variant, snapshot.id);
+  state.snapshotCache.delete(key);
+  state.snapshotCache.set(key, snapshot);
+  while (state.snapshotCache.size > SNAPSHOT_CACHE_LIMIT) {
+    state.snapshotCache.delete(state.snapshotCache.keys().next().value);
   }
-  if (generation !== state.snapshotGen) return;
+}
+
+function cachedSnapshot(id, variant = state.variant) {
+  return state.snapshotCache.get(snapshotKey(variant, id)) || null;
+}
+
+/**
+ * One in-flight request per reading, with a small LRU cache shared by clicks
+ * and slider scrubbing. Historical snapshots are immutable, so caching them
+ * for the lifetime of the window is safe.
+ */
+function requestSnapshot(id, variant = state.variant) {
+  const key = snapshotKey(variant, id);
+  const cached = state.snapshotCache.get(key);
+  if (cached) return Promise.resolve(cached);
+  const existing = state.snapshotRequests.get(key);
+  if (existing) return existing;
+  const promise = (async () => {
+    const api = window.nyxih;
+    if (!api || typeof api.warAtlasSnapshot !== 'function') return null;
+    try {
+      const response = await api.warAtlasSnapshot({ variant, id });
+      if (!response || response.ok === false || !response.snapshot) return null;
+      cacheSnapshot(variant, response.snapshot);
+      return response.snapshot;
+    } catch {
+      return null;
+    } finally {
+      state.snapshotRequests.delete(key);
+    }
+  })();
+  state.snapshotRequests.set(key, promise);
+  return promise;
+}
+
+function applyDisplaySnapshot(snapshot) {
+  state.displaySnapshot = snapshot;
+  state.readingId = snapshot.id;
   state.historyLoading = false;
-  if (!response || response.ok === false || !response.snapshot) {
-    const message =
-      response?.error?.message || response?.message || 'That reading could not be loaded.';
-    setBanner(`War Atlas could not load that reading: ${message}`, { tone: 'error', action: 'retry' });
-    renderTimeline();
-    return;
-  }
-  state.displaySnapshot = response.snapshot;
-  state.readingId = response.snapshot.id;
   hideBanner();
   renderAll();
 }
 
+async function loadHistoricalSnapshot(id, { live = false } = {}) {
+  const api = window.nyxih;
+  if (!api || typeof api.warAtlasSnapshot !== 'function') return;
+  const cached = cachedSnapshot(id);
+  if (cached) {
+    if (live && state.historyPreviewDesiredId !== id) return;
+    state.snapshotGen += 1;
+    applyDisplaySnapshot(cached);
+    return;
+  }
+  const generation = ++state.snapshotGen;
+  if (!live) {
+    state.historyLoading = true;
+    renderTimeline();
+  }
+  const snapshot = await requestSnapshot(id);
+  if (generation !== state.snapshotGen) return;
+  if (live && state.historyPreviewDesiredId !== id) return;
+  if (!snapshot) {
+    if (!live) {
+      state.historyLoading = false;
+      setBanner('War Atlas could not load that reading: That reading could not be loaded.', {
+        tone: 'error',
+        action: 'retry'
+      });
+      renderTimeline();
+    }
+    return;
+  }
+  applyDisplaySnapshot(snapshot);
+}
+
+function clearHistoryPreview() {
+  if (state.historyPreviewTimer) {
+    clearTimeout(state.historyPreviewTimer);
+    state.historyPreviewTimer = null;
+  }
+}
+
 function selectLatestReading() {
+  clearHistoryPreview();
+  state.historyPreviewDesiredId = state.data?.snapshot?.id ?? null;
   if (!state.data?.snapshot) return;
   state.snapshotGen += 1;
   state.historyLoading = false;
+  cacheSnapshot(state.variant, state.data.snapshot);
   state.displaySnapshot = state.data.snapshot;
   state.readingId = state.data.snapshot.id;
   hideBanner();
@@ -560,12 +640,97 @@ function selectLatestReading() {
 function selectReadingByIndex(index) {
   const reading = state.history[index];
   if (!reading) return;
+  clearHistoryPreview();
+  state.historyPreviewDesiredId = reading.id;
   if (state.displaySnapshot?.id === reading.id) return;
   if (state.data?.snapshot?.id === reading.id) {
     selectLatestReading();
     return;
   }
   void loadHistoricalSnapshot(reading.id);
+}
+
+/**
+ * Slider input is live, not commit-only. Cached hourly snapshots apply on the
+ * next input tick; an uncached target is fetched without disabling the slider.
+ * Stale requests still fill the cache for the next pass, but only the current
+ * thumb target may replace the displayed map.
+ */
+function previewReadingByIndex(index) {
+  const reading = state.history[index];
+  if (!reading) return;
+  state.historyPreviewDesiredId = reading.id;
+  updateTimelinePreview(index);
+  const current =
+    state.data?.snapshot?.id === reading.id ? state.data.snapshot : cachedSnapshot(reading.id);
+  if (current) {
+    clearHistoryPreview();
+    if (state.displaySnapshot?.id !== current.id) {
+      state.snapshotGen += 1;
+      applyDisplaySnapshot(current);
+    }
+    return;
+  }
+  if (state.historyPreviewTimer) return;
+  state.historyPreviewTimer = setTimeout(() => {
+    state.historyPreviewTimer = null;
+    const wanted = state.historyPreviewDesiredId;
+    if (!wanted || state.displaySnapshot?.id === wanted) return;
+    const latest =
+      state.data?.snapshot?.id === wanted ? state.data.snapshot : cachedSnapshot(wanted);
+    if (latest) {
+      state.snapshotGen += 1;
+      applyDisplaySnapshot(latest);
+      return;
+    }
+    void loadHistoricalSnapshot(wanted, { live: true });
+  }, 70);
+}
+
+/**
+ * Warm the hourly snapshots in the background, nearest to the selected hour
+ * first, so dragging the timeline is instant once they land. This is bounded
+ * by the seven-day hourly history (at most 168 readings) and only runs while
+ * the window is visible. Failed warmups are silently ignored; a direct click or
+ * drag retries normally.
+ */
+function prefetchHistorySnapshots() {
+  if (document.visibilityState === 'hidden' || !state.history.length) return;
+  const currentIndex = Math.max(
+    0,
+    state.history.findIndex((reading) => reading.id === state.readingId)
+  );
+  const missing = state.history
+    .map((reading, index) => ({ reading, index }))
+    .filter(
+      ({ reading }) =>
+        !cachedSnapshot(reading.id) && state.data?.snapshot?.id !== reading.id
+    )
+    .sort(
+      (left, right) =>
+        Math.abs(left.index - currentIndex) - Math.abs(right.index - currentIndex)
+    );
+  state.historyPrefetchQueue = missing.map(({ reading }) => ({
+    id: reading.id,
+    variant: state.variant
+  }));
+  pumpHistoryPrefetch();
+}
+
+function pumpHistoryPrefetch() {
+  if (document.visibilityState === 'hidden') return;
+  while (
+    state.historyPrefetchActive < SNAPSHOT_PREFETCH_CONCURRENCY &&
+    state.historyPrefetchQueue.length
+  ) {
+    const item = state.historyPrefetchQueue.shift();
+    if (!item || cachedSnapshot(item.id, item.variant)) continue;
+    state.historyPrefetchActive += 1;
+    requestSnapshot(item.id, item.variant).finally(() => {
+      state.historyPrefetchActive -= 1;
+      pumpHistoryPrefetch();
+    });
+  }
 }
 
 async function loadMoreEvents() {
@@ -975,7 +1140,6 @@ function renderMap() {
     };
   });
   const viewByIndex = new Map(views.map((view) => [view.castle.index, view]));
-  const labels = layoutMapLabels(views, zoom);
 
   const edgeParts = [];
   for (const [a, b] of derived.graph.edges) {
@@ -1018,8 +1182,11 @@ function renderMap() {
   for (const view of ordered) {
     const { castle, point, faction, selected, owned, attacked } = view;
     const radius = view.baseRadius / zoom;
-    const ringRadius = (view.baseRadius + 5) / zoom;
+    const progressRadius = (view.baseRadius + 3.2) / zoom;
+    const ringRadius = (view.baseRadius + 6) / zoom;
     const color = nodeColor(castle, nowSeconds);
+    const strengthScore = Math.min(1, Math.max(0, Number(castle.relative_strength) || 0));
+    const ringColor = strengthColor(strengthScore);
     const dim = !matches.get(castle.index);
     const classes = ['wa-node'];
     if (dim) classes.push('is-dimmed');
@@ -1027,26 +1194,43 @@ function renderMap() {
     if (selected) classes.push('is-selected');
     if (attacked) classes.push('is-attacked');
     if (state.myFaction && state.myFaction === faction.id) classes.push('is-mine');
-    const labelLayout = labels.get(castle.index);
-    const label =
-      labelLayout && labelLayout.visible
-        ? `<text class="wa-node-label" x="${formatFixed(
-            point.x + labelLayout.dx / zoom,
-            1
-          )}" y="${formatFixed(
-            point.y + labelLayout.dy / zoom,
-            1
-          )}" text-anchor="middle" style="font-size:${formatFixed(
-            13 / zoom,
-            3
-          )}px;stroke-width:${formatFixed(3 / zoom, 3)}px">${castle.index}</text>`
-        : '';
+    const indexLabel = state.labels
+      ? `<text class="wa-node-index" x="${formatFixed(point.x, 1)}" y="${formatFixed(
+          point.y,
+          1
+        )}" text-anchor="middle" dominant-baseline="central" style="font-size:${formatFixed(
+          9 / zoom,
+          3
+        )}px">${castle.index}</text>`
+      : '';
     nodeParts.push(
       `<g class="${classes.join(' ')}" data-node-index="${
         castle.index
       }" tabindex="0" role="button" aria-label="Castle ${castle.index}, ${esc(
         faction.label
-      )}, ${esc(castle.account || 'unknown owner')}">` +
+      )}, ${esc(formatStrength(castle.relative_strength))} strength, ${esc(
+        castle.account || 'unknown owner'
+      )}">` +
+        `<circle class="wa-node-progress-track" cx="${formatFixed(point.x, 1)}" cy="${formatFixed(
+          point.y,
+          1
+        )}" r="${formatFixed(progressRadius, 2)}" />` +
+        (strengthScore > 0
+          ? `<circle class="wa-node-progress" cx="${formatFixed(point.x, 1)}" cy="${formatFixed(
+              point.y,
+              1
+            )}" r="${formatFixed(
+              progressRadius,
+              2
+            )}" pathLength="100" stroke-dasharray="${(strengthScore * 100).toFixed(
+              2
+            )} ${(100 - strengthScore * 100).toFixed(
+              2
+            )}" transform="rotate(-90 ${formatFixed(point.x, 1)} ${formatFixed(
+              point.y,
+              1
+            )})" style="stroke:${esc(ringColor)}" />`
+          : '') +
         `<circle class="wa-node-ring" cx="${formatFixed(point.x, 1)}" cy="${formatFixed(
           point.y,
           1
@@ -1055,7 +1239,7 @@ function renderMap() {
           point.y,
           1
         )}" r="${formatFixed(radius, 2)}" style="fill:${esc(color)}" />` +
-        `${label}</g>`
+        `${indexLabel}</g>`
     );
   }
 
@@ -1101,9 +1285,6 @@ function renderMapNote(derived, matchCount) {
   const parts = [];
   if (state.search.trim() || state.situation !== 'all') {
     parts.push(`${formatCount(matchCount)} / ${formatCount(derived.counts.castles)} shown`);
-  }
-  if (state.labels && state.labelStats.hidden) {
-    parts.push(`${formatCount(state.labelStats.hidden)} labels hidden — zoom in`);
   }
   if (!parts.length) {
     note.hidden = true;
@@ -1606,6 +1787,9 @@ function setViewTab(tab) {
 
 function setVariant(id) {
   if (!WAR_VARIANTS.some((variant) => variant.id === id) || id === state.variant) return;
+  clearHistoryPreview();
+  state.historyPreviewDesiredId = null;
+  state.historyPrefetchQueue = [];
   state.variant = id;
   writeStored(STORAGE.variant, id);
   state.data = null;
@@ -1756,7 +1940,9 @@ function bindEvents() {
     else if (state.accountSource === 'Trade') clearAccountSource('Trade');
   });
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState !== 'visible' || !state.data) return;
+    if (document.visibilityState !== 'visible') return;
+    pumpHistoryPrefetch();
+    if (!state.data) return;
     if (
       Date.now() - state.lastViewAt >= LIVE_REFRESH_MS &&
       !state.loading &&
@@ -1867,7 +2053,7 @@ function bindEvents() {
   });
   const range = byId('wa-timeline-range');
   range?.addEventListener('input', (event) => {
-    updateTimelinePreview(Number(event.target.value));
+    previewReadingByIndex(Number(event.target.value));
   });
   range?.addEventListener('change', (event) => {
     selectReadingByIndex(Number(event.target.value));

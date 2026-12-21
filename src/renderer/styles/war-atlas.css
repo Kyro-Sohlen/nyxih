@@ -328,16 +328,14 @@ button { -webkit-tap-highlight-color: transparent; }
 .wa-edge.is-dim { opacity: .16; animation: none; }
 .wa-node { cursor: pointer; outline: none; }
 .wa-node-ring { fill: none; stroke: transparent; stroke-width: 2; pointer-events: none; vector-effect: non-scaling-stroke; }
+.wa-node-progress-track { fill: none; stroke: rgba(255, 255, 255, .14); stroke-width: 2.3; pointer-events: none; vector-effect: non-scaling-stroke; }
+.wa-node-progress { fill: none; stroke-width: 2.5; stroke-linecap: round; pointer-events: none; vector-effect: non-scaling-stroke; }
 .wa-node-dot { stroke: rgba(6, 9, 13, .92); stroke-width: 2; vector-effect: non-scaling-stroke; }
-.wa-node-label {
-  fill: #d7dde6;
-  stroke: #06090d;
-  stroke-width: 3px;
-  stroke-linejoin: round;
-  paint-order: stroke;
+.wa-node-index {
+  fill: #071015;
   font-family: var(--font);
-  font-size: 13px;
-  font-weight: 600;
+  font-weight: 800;
+  letter-spacing: -.04em;
   pointer-events: none;
   user-select: none;
 }

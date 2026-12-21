@@ -1,0 +1,185 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const {
+  priceCheck,
+  normalSearchMod,
+  augmentUniqueBounds
+} = require('../src/main/trade/client.js');
+
+const cacheDir = process.env.APPDATA ? path.join(process.env.APPDATA, 'Nyxih', 'cache') : undefined;
+
+const horrorLocket = `Item Class: Amulets
+Rarity: Rare
+Horror Locket
+Bloodstone Amulet
+--------
+Requires: Level 37
+--------
+Item Level: 60
+--------
+{ Implicit Modifier — Life }
++33(30-40) to maximum Life
+--------
+{ Prefix Modifier "Reinforced" (Tier: 7) — Armour }
+13(10-14)% increased Armour
+{ Prefix Modifier "Hoarder's" (Tier: 1) }
+18(16-19)% increased Rarity of Items found
+{ Prefix Modifier "Resolute" (Tier: 5) — Energy Shield }
+23(21-26)% increased maximum Energy Shield
+{ Fractured Suffix Modifier "of Calamity" (Tier: 3) — Critical }
+28(25-29)% increased Critical Hit Chance
+{ Suffix Modifier "of Bandaging" (Tier: 4) — Life }
+14(13-15)% of Damage taken Recouped as Life
+{ Suffix Modifier "of Plunder" (Tier: 3) }
+8(6-10)% increased Rarity of Items found
+--------
+Fractured Item`;
+
+const doedresTenure = `Item Class: Gloves
+Rarity: Unique
+Doedre's Tenure
+Stitched Gloves
+--------
+Energy Shield: 48 (augmented)
+--------
+Requires: Level 16, 22 Int
+--------
+Item Level: 59
+--------
+{ Unique Modifier — Energy Shield }
++30(20-30) to maximum Energy Shield
+{ Unique Modifier — Damage, Caster }
+100% increased Spell Damage
+{ Unique Modifier — Attribute }
++12(10-15) to Intelligence
+{ Unique Modifier }
+Spells have +0.1 seconds to Total Cast Time
+--------
+While Doedre lacked Maligaro's sense of style,
+she surpassed her master in pure malevolence.`;
+
+test('PoE2 fractured mods use the explicit stat family in Stat mode, but fractured in Base mode', () => {
+  const stat = normalSearchMod(
+    { type: 'fractured', label: 'fractured', text: '#% increased Critical Hit Chance' },
+    { exactBase: false, game: 'poe2' }
+  );
+  assert.equal(stat.type, 'explicit');
+  assert.equal(stat.sourceType, 'fractured');
+  assert.equal(stat.label, 'fractured');
+
+  const base = normalSearchMod(
+    { type: 'fractured', label: 'fractured', text: '#% increased Critical Hit Chance' },
+    { exactBase: true, game: 'poe2' }
+  );
+  assert.equal(base.type, 'fractured');
+  assert.equal(base.sourceType, undefined);
+
+  // Other PoE2 source families still keep their own trade families in Stat mode.
+  const crafted = normalSearchMod(
+    { type: 'crafted', label: 'crafted', text: '#% increased Critical Hit Chance' },
+    { exactBase: false, game: 'poe2' }
+  );
+  assert.equal(crafted.type, 'crafted');
+});
+
+test('post-fetch unique bands do not lower exact level or high-roll defaults', () => {
+  const filters = [
+    {
+      id: 'explicit.stat_1147690586',
+      key: 'explicit.stat_1147690586#4',
+      text: '# to Level of all Lightning Skills',
+      roll: 4,
+      min: 4,
+      max: null,
+      bounds: { roll: 4, min: 2, max: 4 },
+      exact: true,
+      highRoll: true,
+      label: 'unique'
+    },
+    {
+      id: 'explicit.stat_210067635',
+      key: 'explicit.stat_210067635#3',
+      text: '#% increased Attack Speed (Local)',
+      roll: 18,
+      min: 18,
+      max: null,
+      bounds: { roll: 18, min: 10, max: 20 },
+      exact: false,
+      highRoll: true,
+      label: 'unique'
+    },
+    {
+      id: 'explicit.stat_1509134228',
+      key: 'explicit.stat_1509134228#2',
+      text: '#% increased Physical Damage',
+      roll: 314,
+      min: 304,
+      max: null,
+      bounds: { roll: 314, min: 250, max: 350 },
+      exact: false,
+      highRoll: false,
+      label: 'unique'
+    }
+  ];
+  const entries = [{
+    item: {
+      explicitMods: [
+        { hash: 'stat.explicit.stat_1147690586', mods: [{ magnitudes: [{ min: 2, max: 4 }] }] },
+        { hash: 'stat.explicit.stat_210067635', mods: [{ magnitudes: [{ min: 10, max: 20 }] }] },
+        { hash: 'stat.explicit.stat_1509134228', mods: [{ magnitudes: [{ min: 250, max: 350 }] }] }
+      ]
+    }
+  }];
+  augmentUniqueBounds(filters, entries, {}, {});
+
+  assert.equal(filters[0].min, 4, 'the +level minimum stays on the printed +4');
+  assert.equal(filters[0].max, null, 'the level row still has no automatic maximum');
+  assert.deepEqual(filters[0].bounds, { roll: 4, min: 2, max: 4 });
+
+  assert.equal(filters[1].min, 18, 'the high-roll minimum stays on the printed 18');
+  assert.equal(filters[1].max, null, 'the high-roll row still has no automatic maximum');
+  assert.deepEqual(filters[1].bounds, { roll: 18, min: 10, max: 20 });
+
+  // Ordinary unique rolls keep their market-band min/max behavior.
+  assert.equal(filters[2].min, 304);
+  assert.equal(filters[2].max, 350);
+  assert.deepEqual(filters[2].bounds, { roll: 314, min: 250, max: 350 });
+});
+
+test('a PoE2 fractured suffix resolves to the explicit trade stat in Stat mode', async () => {
+  const result = await priceCheck({
+    itemText: horrorLocket,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir
+  });
+  assert.equal(result.ok, true);
+  const crit = result.filters.find((filter) => /increased Critical Hit Chance/.test(filter.text || ''));
+  assert.ok(crit, 'the fractured suffix has a trade filter');
+  assert.equal(crit.id, 'explicit.stat_587431675');
+  assert.equal(crit.fractured, true, 'the UI can still mark the row as fractured');
+  assert.equal(crit.enabled, true);
+  assert.equal(result.filters.some((filter) => String(filter.id).startsWith('fractured.')), false);
+});
+
+test('Doedre\'s Tenure cast-time unique modifier resolves to the explicit stat', async () => {
+  const result = await priceCheck({
+    itemText: doedresTenure,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir
+  });
+  assert.equal(result.ok, true);
+  const castTime = result.filters.find((filter) => /Total Cast Time/.test(filter.text || ''));
+  assert.ok(castTime, 'the unique modifier has a trade filter');
+  assert.equal(castTime.id, 'explicit.stat_2624631072');
+  assert.equal(castTime.enabled, true);
+  assert.equal(result.unmatched.includes('Spells have +0.1 seconds to Total Cast Time'), false);
+});
