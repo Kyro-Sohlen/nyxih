@@ -2,13 +2,71 @@
 
 **Last updated:** 2026-12-21 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.31** — published 2026-12-21 00:41 UTC (01:41 CET)
-**Working tree / main:** clean at the **1.0.31 release record**; release commit `afb81b10`, tag `v1.0.31`; both main and tag are pushed. Includes the candidate (`efdae47c`), the GGG policy-doc update (`4160447f`) and its record (`428df5c3`).
+**Working tree / main:** local feature commit **`5e9ca2bd`** on top of the 1.0.31 release record; not pushed. Published release remains the 1.0.31 tag (`afb81b10`). The new work is unreleased and intentionally still says 1.0.31 in version metadata.
 **Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.31`; installed app is **1.0.31.0** (the local pre-doc candidate build)
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.31
 **Installed app:** 1.0.31.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (the 23:10 local installer, 145,621,071 bytes), running since 00:58 local. The release CI installer is **145,634,660 bytes** and contains the corrected policy docs; app code is unchanged from the installed candidate. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`.
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## Unreleased after 1.0.31 — Builds / PoB viewer, Quick Search, War Atlas, Price Check fixes (2026-12-21)
+
+- **Requested:** Price Check fractured-suffix search in Stat mode, Doedre's Tenure
+  cast-time modifier, and exact level/high-roll minimum preservation; Quick Search
+  Back + Reset on both pages and New search on Price Check / Add item results;
+  War Atlas map updates while dragging the timeline plus castle numbers inside
+  circles and strength progress rings; a Path of Building build viewer/trade
+  bridge with multi-preset builds, gear, gems, notes, passive-tree view and
+  right-click item/gem Trade Search. `services.nyxih.com` stays unchanged.
+- **Changed (feature commit `5e9ca2bd`, local only):**
+  - Price Check fixes in `src/main/trade/client.js` and `stats.js`:
+    fractured → explicit in Stat mode (fractured in Base mode),
+    `augmentUniqueBounds` no longer lowers exact/high-roll defaults, and
+    `Spells have +0.1 seconds to Total Cast Time` resolves to
+    `explicit.stat_2624631072`.
+  - Quick Search: new Back/Reset header on initial and item pages; price and
+    Add item results add Back to builder + New search. New search clears state,
+    cancels checks, restores compact Quick Search (smoke 948 → 265 px).
+  - War Atlas: in-circle node numbers, per-node relative-strength arc + track,
+    live `input` timeline updates with an LRU snapshot cache, background
+    prefetch (4 concurrent), stale-result protection; old zoom-collision labels
+    removed. Old map note no longer says labels are hidden.
+  - **Builds** (book icon on Companion rail, beside War Atlas): new `builds.html`
+    + `styles/builds.css` + `js/builds.js` + `js/pob-parser.js`; main `pob.js`
+    decodes PoB base64url+zlib share codes/raw XML and fetches
+    `https://pobb.in/pob/<id>`; IPC `nyxih:pob:decode`, `nyxih:pob:trade-item`,
+    window IPC and overlay bundle. Supports PoE2 `PathOfBuilding2` and PoE1
+    `PathOfBuilding` roots, item/tree/skill presets (matching shared-title
+    Preset + independent selects), gear cards, skill groups/gems, notes,
+    tree-point summary and cached `<PlayerStat>` values for the active export
+    only. Up to 30 builds save locally in the window's storage.
+  - Trade bridge: right-click item/gem or the Trade button runs Nyxih's normal
+    price/trade query with the build's game and opens Trade Search. PoB items
+    infer their missing `Item Class:` from bundled base data and drop PoB-only
+    `Implicits: N` lines for the query; gems synthesize clipboard-shaped
+    `Skill Gems` / `Support Gems` inputs with level/quality/corruption.
+  - Docs: `docs/BUILDS.md`; updated README, FEATURES, WAR-ATLAS, NOTICE and
+    CHANGELOG. PoB Community (MIT) attribution retained.
+- **Verified:** public suite **659/659**; overlay input audit **129 checks**;
+  data validation **2 valid / 31 warnings**; `git diff --check` clean. Source
+  smoke on isolated full profile copy: **`SMOKE_OK`**, **91 shots**,
+  **0 renderer errors**, Price open **210/49 ms**, with `quickSearchOk`,
+  `warAtlasOk`, `buildsSmokeOk` all true. Builds smoke imported a real-shape
+  six-preset PoB2 fixture through the real preload/IPC path and showed items,
+  4 gems, 2 tree masteries, notes, cached stats and a gem context menu. Real
+  settings and `Documents\Nyxih` were verified unchanged by isolated smoke;
+  installed **1.0.31.0** was relaunched and is running.
+- **Open / next:** no release/publish was requested or done; feature commit is
+  local, not pushed. Builds v1 has no full passive-tree drawing, no DPS
+  recalculation for non-active presets, no editing/upload. `services.nyxih.com`
+  is still the backend. For the next release, bump version/changelog and build.
+- **Smoke note:** the current real profile has `ui.showLens: false`, so the
+  `lens disappeared` smoke check fails unless the **isolated copy** sets
+  `ui.showLens: true`. Do not change the real setting for smoke. After the
+  installed app was relaunched, its `campaign-progress-poe2.json` and
+  `rate-limit.json` were legitimately rewritten; don't restore those from the
+  older 22:40 backup.
 
 ## 1.0.31 — released 2026-12-21 (War Atlas zoom, live history and account detection)
 
