@@ -35,7 +35,7 @@ Download the latest `Nyxih-x.y.z-setup.exe` from
 | **Companion** | on demand | 443×682 | Opens on **Nyxih Helper** (area guide options) or **Stopwatch** (panel, timers, categories, saved runs); the campaign feed, notes, regex and settings share the same panel. The **rail footer** below Settings holds the icon-only **Discord** and official **Ko-fi cup** links; the topbar keeps only a neutral close X. The full support links live in **Settings → About**; the Services menu has a single quiet Discord help link. Hidden until you click the lens or press the **Open / hide Companion** hotkey (`Ctrl+Shift+H` default, even when the N lens is hidden). Remembers its position. |
 | **Nyxih Helper** | while the current area has guide information | fits content | Compact per-area checklist pinned over the game. Move it from its header/grip. It appears only when the area has guide information (campaign zones, hideouts, towns) and stays hidden in maps or areas with no info. Click-through is controlled from Nyxih Helper. |
 | **Price check** | on `Alt+Q` | 520 wide, fits content | First open is centered on the active display’s work area; once you move it, the remembered position wins. Shows filters and listings. Closes when you click away or press `Esc`. |
-| **Services** | from the Companion rail or tray | 1180×820 | Live online listing board for in-game services (boss/trial/map/leveling carries, crafting services, bulk exchange): browse without linking, then link a lightweight identity to post listings, set presence, send requests and receive the standalone New request popup. Character and level are auto-read from Client.txt (required); display name is optional and defaults to the character. The hosted backend is at `https://services.nyxih.com` (source/ops private in `Kyro-Sohlen/nyxih-services`); AFK/return and accepted-buyer area join/leave are read passively from your Client.txt and update presence/open spots. No payments, escrow, chat or account access; one user click = at most one game action. |
+| **Services** | from the Companion rail or tray | 1180×820 | Live online listing board for in-game services (boss/trial/map/leveling carries, crafting services, bulk exchange): browse without linking, then link a lightweight identity to post listings, set presence, send requests and receive the standalone New request popup. Character and level come from the selected GGG character (with Client.txt/manual fallback) and are required; display name is optional and defaults to the character. The hosted backend is at `https://services.nyxih.com` (source/ops private in `Kyro-Sohlen/nyxih-services`); AFK/return and accepted-buyer area join/leave are read passively from your Client.txt and update presence/open spots. No payments, escrow, chat or account access; one user click = at most one game action. |
 | **War Atlas** | from the Companion rail between Market and Services (folded-map icon) | 1280×860 (min 980×700) | Path of Exile 2 **Conquerors of Wraeclast** map. Choose Softcore, Hardcore, SSF or HC SSF from the League dropdown, then use the clean node-link castle map, zoom-revealed collision-free labels, moving rival/attack links, layer/filter/search controls, a **7-day hourly** reading timeline and Owners/Factions/Castles/Activity rankings. The window refreshes live every five minutes while open and has no background alerts. Your account can be typed or auto-detected from Trade/Services, with a toggle. Details: [docs/WAR-ATLAS.md](docs/WAR-ATLAS.md). |
   | **Trade Search** | from the tray or **Open in Trade** on a price check | 1400×900 default, resizable | Full Path of Exile 1 & 2 market search with GGG-style listing cards (item art left, tooltip middle, trade panel right; hover tiers/ranges/names; rarity tinting; airier price/seller panel; quiet granted-skill rows), saved searches **with folders** (create folders and categories inside or outside them, move categories between folders, and browse a folder with a Back button), Instant Buyout, travel/whisper and server sorting. A single **Layout** button switches Stat Filters between the right side and below the side filters; suggestions open upward when the stat block is at the bottom. **Stat groups** support AND / NOT / IF / COUNT / WEIGHTED SUM (plus PoE1 Crucible and Mercenary domains), and added stat rows can be clicked and replaced inline. A Price Check **Open in Trade** imports its filters, selected stats, groups and weights into the visible editor. All windows follow the selected theme. The maximize button toggles between the last windowed size and a large view, and remembers the windowed size. |
 | **Screen check** | on `Alt+S` | same popup | Opens the Windows snipping overlay; drag a box around a tooltip the game will not copy (glass cases, previews) and only that image is OCR'd. |
@@ -1588,8 +1588,9 @@ the corresponding source for release binaries live in this repository
 - **[PRIVACY.md](PRIVACY.md)** — what Nyxih reads locally (passive local
   `Client.txt` tail for area/character/Services presence, clipboard on the
   price-check hotkey, a user-selected screen region for OCR), which third-party
-  services it contacts (GGG trade API, poe.ninja, PoE Wiki / PoE 2 Wiki, GitHub
-  updates, `services.nyxih.com` when you use Services), and how to delete your
+  services it contacts (GGG websites and trade data, including War Atlas
+  Conquerors castle data, poe.ninja, PoE Wiki / PoE 2 Wiki, GitHub updates,
+  `services.nyxih.com` when you use Services or War Atlas), and how to delete your
   local/Services data.
 - **[SECURITY.md](SECURITY.md)** — how to report a vulnerability privately.
 - **[docs/1.0.0.md](docs/1.0.0.md)** — Nyxih 1.0 release documentation and
@@ -1599,7 +1600,10 @@ the corresponding source for release binaries live in this repository
   clipboard/screen reads are disclosed in the app; game input is limited to
   explicit user actions (copy hotkey, custom chat commands, Trade Search
   travel/whisper, Services request/invite/decline commands, Regex Ctrl+F/Ctrl+V)
-  with no loops or macros; no game memory access or game-file modification.
+  and no loops or scheduled input; no game memory access or game-file
+  modification. It also lists the undocumented GGG website character,
+  trade and War Atlas castle endpoints used by some features, and flags those as
+  an unresolved policy question.
 
 Nyxih is an unofficial fan project and is not affiliated with or endorsed by
 Grinding Gear Games. Path of Exile, its item data, icons and trademarks remain

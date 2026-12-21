@@ -1,6 +1,6 @@
 # Nyxih privacy notice
 
-**Applies to:** Nyxih 1.0.x for Windows (installed and portable builds). **Last updated:** 2026-12-17
+**Applies to:** Nyxih 1.0.x for Windows (installed and portable builds). **Last updated:** 2026-12-21
 
 Nyxih is a local-first desktop overlay for Path of Exile 1 and Path of Exile 2. This notice covers what it reads on your PC, what it sends over the network, where data is stored and how to remove it. Third-party sites you open from Nyxih (Grinding Gear Games, poe.ninja, the Path of Exile wikis, GitHub, Discord, Ko-fi) have their own policies.
 
@@ -44,24 +44,26 @@ See also: [NOTICE.md](NOTICE.md), [SECURITY.md](SECURITY.md), [docs/1.0.0.md](do
 
 ## 3. What is sent, where and when
 
-Nyxih contacts only the services below, over HTTPS (the GGG Live Search socket is WSS). Trade and economy requests carry a Nyxih User-Agent. After startup it preloads GGG trade metadata, league lists and cached item icons in the background so the first search is fast.
+Nyxih contacts only the services below, over HTTPS (the GGG Live Search socket is WSS). Direct trade API requests carry a Nyxih User-Agent (`Nyxih/1.0.0 ...`). Embedded GGG website pages and Live Search use Electron's normal browser User-Agent because they operate through the signed-in website session. After startup Nyxih preloads GGG trade metadata, league lists and cached item icons in the background so the first search is fast.
 
 | Service | When | What is sent |
 | --- | --- | --- |
-| GGG (`pathofexile.com`, `pathofexile2.com`, `web.poecdn.com`) | Price Check, Trade Search, Live Search, bulk values, icons, league lists, optional login, Services character list | Item text or manual search terms; trade filters; game/league identifiers; listing IDs; your GGG account's character list when you are logged in and Services/as Post new loads it; standard request metadata (IP, headers, User-Agent). If logged in, GGG session cookies are attached only to matching GGG hosts. |
+| GGG (`pathofexile.com`, `pathofexile2.com`, `web.poecdn.com`) | Price Check, Trade Search, Live Search, bulk values, icons, league lists, optional login, account-character features, Services character list, War Atlas public castle data (from the Nyxih Worker) | Item text or manual search terms; trade filters; game/league identifiers; listing IDs; your GGG account's character list when you are logged in and an account-aware feature loads it; the league's public Conquerors castle data for War Atlas; standard request metadata (IP, headers, User-Agent). If logged in, GGG session cookies are attached only to matching GGG hosts. |
 | [poe.ninja](https://poe.ninja/) | Bulk price checks and item-family values | The overview request for the game; standard request metadata. |
 | [PoE Wiki](https://www.poewiki.net/) / [PoE 2 Wiki](https://www.poe2wiki.net/) | Opening item details for bulk items | The item page title being looked up; standard request metadata. |
 | GitHub Releases | Update checks (startup, hourly, manual) | Standard request metadata; download of a newer release when available. |
-| Nyxih Services (`services.nyxih.com`; fallback `nyxih-services.kyro-sohlen.workers.dev`) | Opening Services (public reads) or linking/using Services (writes, presence, requests) | See below. |
+| Nyxih Services (`services.nyxih.com`; fallback `nyxih-services.kyro-sohlen.workers.dev`) | Opening Services or War Atlas (public reads), or linking/using Services (writes, presence, requests) | See below. |
 | External links | Only when you click one | Opens your default browser to that URL (Discord, Ko-fi, GitHub, wikis, exljbris and so on). |
 
 **GGG login window.** Live Search, travel/whisper, Services identity and some other account-aware features use an optional login. **Login** opens a separate Nyxih window on GGG's own `pathofexile.com` / `pathofexile2.com` login page (restricted to GGG login hosts and Cloudflare challenge pages). Nyxih does not ask for or store your GGG password; the site sets its cookies in Electron's local session on your PC. Those cookies go only to matching GGG hosts, never to Nyxih Services. **Log out** clears GGG cookies and storage.
 
-**GGG account characters (Services identity / Post new).** When you are logged in and open Link identity (or Services loads its character list), Nyxih requests your account's characters for PoE 1 and/or PoE 2 from GGG using that local login session. The returned character names, classes, levels, realms/leagues and latest-character marker are held locally and saved in your Services character roster so you can pick one from the dropdown. This is a direct request to GGG; no GGG cookies or character-list response are sent to Nyxih Services. Only the character/level you select (and existing profile fields) are sent to Services when you link/save/use presence, as described below. Without a GGG login, the latest Client.txt level-up or a manually entered character/level can be used instead.
+**GGG account characters (Services identity / Post new / account-aware features).** When you are logged in and an account-aware feature asks for your characters (for example Link identity, the Services character picker or Post new), Nyxih requests your account's characters for PoE 1 and/or PoE 2 from GGG using that local login session. The returned character names, classes, levels, realms/leagues and latest-character marker are held locally and saved in your Services character roster so you can pick one from the dropdown. This is a direct request to GGG; no GGG cookies or character-list response are sent to Nyxih Services. Only the character/level you select (and existing profile fields) are sent to Services when you link/save/use presence, as described below. Without a GGG login, the latest Client.txt level-up or a manually entered character/level can be used instead.
+
+**War Atlas.** The War Atlas window loads public readings and history from Nyxih Services. The Worker fetches the public Conquerors of Wraeclast castle data for each league every five minutes and stores the public payloads and derived history. No GGG account data is needed for War Atlas. If the window's optional account highlight is on, the account name is typed locally or read from the local Trade/Services session for highlighting; it stays local and is not sent to the War Atlas backend. The window sends the selected league and history/snapshot requests to Nyxih Services. War Atlas is a public-data view, not a service listing or player-tracking feature.
 
 **Nyxih Services.**
 
-- Browsing needs no account. An unlinked installation makes no Services calls at startup; opening Services loads the public board/meta endpoints, and seller reviews when you view them.
+- Browsing needs no account. An unlinked installation makes no Services calls at startup; opening Services or War Atlas loads public endpoints, and seller reviews when you view them.
 - **Linking** creates a lightweight, self-asserted identity (not GGG-verified) and sends: display name (optional; defaults to your character), character, optional contact details (Discord/IGN), show-level preference and — if you have a PoE 1 trade login — the locally read PoE 1 account name. The server returns a bearer token stored encrypted on your PC.
 - **Listings, requests, reviews and reports** you create send their content and state (game, league, category, title, description, price, details such as target/open spots, and request/review/report text). Character, class and level come from your selected GGG character / saved roster (or the Client.txt/manual fallback).
 - **Presence:** while linked and in game, a heartbeat about every 60 seconds sends game, league, character, class, level, `inGame`, `afk`, `afkSince` and `accepting`; presence changes, focus/exit, listing changes and link/unlink trigger immediate updates. While linked (and while the game runs for incoming matching), the app polls about every 5 seconds for incoming requests and updates.
