@@ -651,12 +651,20 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
   const hasItem = Boolean(ctx.lastItemText) || Boolean(result.item);
   const searchDisabled = busy || !hasItem;
   const searchLabel = busy ? 'Searching…' : ctx.dirty ? 'Search •' : 'Search';
+  const relaxable = (result.filters || []).some((filter) => {
+    const fid = filter.key || filter.id;
+    const enabled = Array.isArray(ctx.enabledIds) ? ctx.enabledIds.includes(fid) : filter.enabled;
+    return enabled && !filter.presence && !filter.exact &&
+      Number.isFinite(Number(filter.min)) && Number(filter.min) > 0;
+  });
   const searchButton = `
       <div class="stat-actions">
         <button class="btn btn-primary ${ctx.dirty ? 'is-dirty' : ''}" data-action="search" ${searchDisabled ? 'disabled' : ''}
           title="${busy ? 'Searching the trade site…' : ctx.dirty ? 'Filters changed — run the search' : 'Run a search with these filters'}">
           ${searchLabel}
         </button>
+        ${relaxable ? `<button class="btn btn-ghost btn-relax" type="button" data-action="relax-stats" ${busy ? 'disabled' : ''}
+          title="Lower every enabled numeric minimum by 10%. The same stat types stay required; no stat row is dropped or retyped.">Relax −10%</button>` : ''}
       </div>`;
 
   if (result.currency) {
@@ -1142,6 +1150,9 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       : '',
     result.noComparableListings
       ? '<span class="chip chip-warn" title="No listing matched all checked modifiers. Nyxih did not drop recognized stats or show the generic name/base market as a price. Untick a modifier to broaden the search deliberately.">no matching listings — not priced</span>'
+      : '',
+    ctx.statsRelaxPercent
+      ? `<span class="chip chip-warn" title="You lowered numeric minimums by ${esc(ctx.statsRelaxPercent)}%. Stat types and enabled rows were kept.">values relaxed −${esc(ctx.statsRelaxPercent)}%</span>`
       : '',
     result.enchantRelaxed
       ? '<span class="chip chip-warn" title="No listing matched both Enhancement allocations; this check relaxed one allocation. Your ticks are unchanged — untick a row to narrow the search.">allocation relaxed</span>'
@@ -1764,6 +1775,10 @@ export function bind(panel, ctx) {
 
   panel.querySelectorAll('[data-action="search"]').forEach((button) => {
     button.addEventListener('click', () => ctx.searchNow && ctx.searchNow());
+  });
+
+  panel.querySelectorAll('[data-action="relax-stats"]').forEach((button) => {
+    button.addEventListener('click', () => ctx.relaxStats && ctx.relaxStats());
   });
 
 

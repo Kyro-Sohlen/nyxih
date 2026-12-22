@@ -53,6 +53,8 @@ const ctx = {
   busy: null,
   maxs: {},
   widenLevel: 0,
+  statsRelaxPercent: 0,
+  statRelaxClicks: 0,
   listingLimit: 20,
   dirty: false,
   mode: 'stats',
@@ -69,6 +71,7 @@ const ctx = {
   priceCheck,
   searchNow,
   widen,
+  relaxStats,
   toggleFilter,
   toggleRarityFilter,
   toggleMaxIlvlFilter,
@@ -1454,6 +1457,8 @@ function priceCheck(overrides = {}) {
   ctx.gemLevelEnabled = true;
   ctx.gemQualityEnabled = true;
   ctx.gemSocketsEnabled = true;
+  ctx.statsRelaxPercent = 0;
+  ctx.statRelaxClicks = 0;
   applyOptions(overrides);
   if (overrides.immediate) {
     // A new item supersedes whatever check is still running. The old result is
@@ -1472,6 +1477,32 @@ function searchNow() {
 function widen() {
   const current = (ctx.trade && ctx.trade.widenLevel) || 0;
   ctx.widenLevel = Math.min(4, current + 1);
+  void runCheck({ exactSelection: true, force: true });
+}
+
+function relaxStats() {
+  const filters = ctx.trade?.filters || [];
+  if (!filters.length) return;
+  const enabled = enabledFilterIds();
+  const nextMins = { ...ctx.mins };
+  let changed = false;
+  for (const filter of filters) {
+    const fid = filter.key || filter.id;
+    if (!enabled.has(fid) || filter.presence || filter.exact) continue;
+    if (!Number.isFinite(Number(filter.min)) || Number(filter.min) <= 0) continue;
+    const base = Number.isFinite(Number(nextMins[fid])) ? Number(nextMins[fid]) : Number(filter.min);
+    if (!Number.isFinite(base) || base <= 0) continue;
+    nextMins[fid] = Math.round(base * 0.9 * 100) / 100;
+    changed = true;
+  }
+  if (!changed) {
+    toast('No numeric stat minimums to relax.', 'error');
+    return;
+  }
+  ctx.mins = nextMins;
+  ctx.enabledIds = [...enabled];
+  ctx.statRelaxClicks = (ctx.statRelaxClicks || 0) + 1;
+  ctx.statsRelaxPercent = Math.round((1 - Math.pow(0.9, ctx.statRelaxClicks)) * 100);
   void runCheck({ exactSelection: true, force: true });
 }
 

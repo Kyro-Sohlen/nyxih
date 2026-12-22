@@ -1,5 +1,20 @@
 # Changelog
 
+## Release 1.0.48 — round 4b: explicit Relax stats −10% numeric-only control
+
+- Added a small **Relax −10%** button beside Search whenever at least one
+  enabled numeric stat has a positive minimum. Each click multiplies every
+  enabled numeric minimum by 0.9 (rounded2dp) and re-runs the same search.
+  It never changes a stat ID/type, never unchecks a row, never retypes
+  explicit→presence/pseudo, and never falls back to name/base. Presence and
+  exact-level rows are untouched. Max values are untouched.
+- `ctx.mins`/`ctx.enabledIds` are carried explicitly; results show a
+  `values relaxed −N%` chip (cumulative actual reduction:
+  10%,19%,27%… from repeated 10% per-step reductions). Reset on new item.
+- **Verification 1.0.48:** full tests **709/709**, audit129; local NSIS **182,800,659 bytes** installed1.0.48.0; installed smoke `installed-smoke-round4b.out` exit0 SMOKE_OK.
+- Auditor count/invariant updated for the third explicit `runCheck` call
+  (Search, widen, relaxStats) and `function relaxStats()`.
+
 ## Release 1.0.47 — round 4a: never silently drop recognized unique stats; explicit no-comparables state
 
 - User correctness requirement: recognized modifiers may never be auto-relaxed
