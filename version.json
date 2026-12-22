@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.32",
+  "latestAppVersion": "1.0.34",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-22",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.32 — Builds now reads your saved builds straight from your build folder, with a single build picker, in-game equipment layout, weapon-set tabs, high-resolution item art, hover tooltips and statistics in the side rail. Trade Search adds Rapid Buy: a compact 20-result list with icon-only Travel, Highlight, Refresh, open and close controls. Stat filters stay open in the stacked layout. Everything in 1.0.31 remains.",
+  "notes": "Nyxih 1.0.34 — Official GGG PoE2 passive tree data with PoB2 DDS art, textured connector quads, campaign stat ring, selected-ascendancy-only view, focused allocated-path camera and smoother dragging. Builds adds SolvedExile gear details, Update button, flask/charm ordering and Trade stat toggles; Price Check auto-ticks high-tier attributes and life/mana leech.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.32-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.32-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.34-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.34-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

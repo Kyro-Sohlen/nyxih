@@ -22,26 +22,68 @@ const STAT_FIELDS = [
   { key: 'Life', label: 'Life', tone: 'life' },
   { key: 'EnergyShield', label: 'Energy shield', tone: 'es' },
   { key: 'EffectiveHP', label: 'Effective HP', tone: 'life' },
-  { key: 'Armour', label: 'Armour' },
-  { key: 'Evasion', label: 'Evasion' },
+  { key: 'Armour', label: 'Armour', zeroIsMissing: true },
+  { key: 'Evasion', label: 'Evasion', zeroIsMissing: true },
+  { key: 'Ward', label: 'Ward', zeroIsMissing: true },
   { key: 'Mana', label: 'Mana' },
   { key: 'Spirit', label: 'Spirit' },
+  { key: 'Strength', label: 'Strength', zeroIsMissing: true },
+  { key: 'Dexterity', label: 'Dexterity', zeroIsMissing: true },
+  { key: 'Intelligence', label: 'Intelligence', zeroIsMissing: true },
+  { key: 'PhysicalDamageReduction', label: 'Physical damage reduction', unit: '%', zeroIsMissing: true },
+  { key: 'BlockChance', label: 'Block chance', unit: '%', zeroIsMissing: true },
+  { key: 'SpellBlockChance', label: 'Spell block chance', unit: '%', zeroIsMissing: true },
+  { key: 'SpellSuppressionChance', label: 'Spell suppression', unit: '%', zeroIsMissing: true },
+  { key: 'DeflectChance', label: 'Deflect chance', unit: '%', zeroIsMissing: true },
+  { key: 'EvadeChance', label: 'Evade chance', unit: '%', zeroIsMissing: true },
+  { key: 'LifeRegen', label: 'Life regeneration', zeroIsMissing: true },
+  { key: 'EnergyShieldRegen', label: 'Energy shield regeneration', zeroIsMissing: true },
+  { key: 'ManaRegen', label: 'Mana regeneration', zeroIsMissing: true },
+  { key: 'MaxHitPhysical', label: 'Max physical hit', zeroIsMissing: true },
+  { key: 'MaxHitFire', label: 'Max fire hit', zeroIsMissing: true },
+  { key: 'MaxHitCold', label: 'Max cold hit', zeroIsMissing: true },
+  { key: 'MaxHitLightning', label: 'Max lightning hit', zeroIsMissing: true },
+  { key: 'MaxHitChaos', label: 'Max chaos hit', zeroIsMissing: true },
   { key: 'TotalDPS', label: 'Total DPS', tone: 'dps' },
   { key: 'FullDPS', label: 'Full DPS', tone: 'dps' },
   { key: 'CombinedDPS', label: 'Combined DPS', tone: 'dps' },
+  { key: 'CriticalStrikeChance', label: 'Critical strike chance', unit: '%', digits: 1, zeroIsMissing: true },
+  { key: 'CriticalStrikeMultiplier', label: 'Critical strike multiplier', unit: '%', digits: 0, zeroIsMissing: true },
+  { key: 'HitChance', label: 'Hit chance', unit: '%', zeroIsMissing: true },
+  { key: 'AttackSpeed', label: 'Attack speed', digits: 2, zeroIsMissing: true },
+  { key: 'MoveSpeed', label: 'Movement speed', unit: '%', digits: 1, zeroIsMissing: true },
   { key: 'FireResist', label: 'Fire res', unit: '%', tone: 'res' },
   { key: 'ColdResist', label: 'Cold res', unit: '%', tone: 'res' },
   { key: 'LightningResist', label: 'Lightning res', unit: '%', tone: 'res' },
-  { key: 'ChaosResist', label: 'Chaos res', unit: '%', tone: 'res' }
+  { key: 'ChaosResist', label: 'Chaos res', unit: '%', tone: 'res' },
+  { key: 'EnduranceCharges', label: 'Endurance charges', zeroIsMissing: true },
+  { key: 'EnduranceChargesMax', label: 'Max endurance charges', zeroIsMissing: true },
+  { key: 'FrenzyCharges', label: 'Frenzy charges', zeroIsMissing: true },
+  { key: 'FrenzyChargesMax', label: 'Max frenzy charges', zeroIsMissing: true },
+  { key: 'PowerCharges', label: 'Power charges', zeroIsMissing: true },
+  { key: 'PowerChargesMax', label: 'Max power charges', zeroIsMissing: true }
 ];
 const STAT_BY_KEY = new Map(STAT_FIELDS.map((field) => [field.key, field]));
+const STAT_ALIASES = {
+  Strength: ['Str'],
+  Dexterity: ['Dex'],
+  Intelligence: ['Int'],
+  MaxHitPhysical: ['MaxHitPhys'],
+  AttackSpeed: ['Speed'],
+  CriticalStrikeChance: ['CritChance'],
+  CriticalStrikeMultiplier: ['CritMultiplier'],
+  SpellSuppressionChance: ['SuppressionChance']
+};
 const STAT_SECTIONS = [
   {
     title: 'Defences',
-    keys: ['Life', 'EnergyShield', 'EffectiveHP', 'Armour', 'Evasion', 'Mana', 'Spirit']
+    keys: ['Life', 'EnergyShield', 'EffectiveHP', 'Armour', 'Evasion', 'Ward', 'Mana', 'Spirit', 'PhysicalDamageReduction', 'BlockChance', 'SpellBlockChance', 'SpellSuppressionChance', 'DeflectChance', 'EvadeChance', 'LifeRegen', 'EnergyShieldRegen', 'ManaRegen']
   },
-  { title: 'Damage', keys: ['TotalDPS', 'FullDPS', 'CombinedDPS'] },
-  { title: 'Resistances', keys: ['FireResist', 'ColdResist', 'LightningResist', 'ChaosResist'] }
+  { title: 'Maximum hit', keys: ['MaxHitPhysical', 'MaxHitFire', 'MaxHitCold', 'MaxHitLightning', 'MaxHitChaos'] },
+  { title: 'Attributes', keys: ['Strength', 'Dexterity', 'Intelligence'] },
+  { title: 'Damage', keys: ['TotalDPS', 'FullDPS', 'CombinedDPS', 'CriticalStrikeChance', 'CriticalStrikeMultiplier', 'HitChance', 'AttackSpeed'] },
+  { title: 'Resistances', keys: ['FireResist', 'ColdResist', 'LightningResist', 'ChaosResist'] },
+  { title: 'Charges & movement', keys: ['EnduranceCharges', 'EnduranceChargesMax', 'FrenzyCharges', 'FrenzyChargesMax', 'PowerCharges', 'PowerChargesMax', 'MoveSpeed'] }
 ];
 
 const state = {
@@ -273,13 +315,13 @@ function isActiveCombination(data) {
   );
 }
 
-function formatStat(value, unit) {
+function formatStat(value, unit, digits = 0) {
   if (value === null || value === undefined || value === '') return '—';
   const numeric = Number(value);
   if (!Number.isFinite(numeric)) return String(value);
   let formatted;
   try {
-    formatted = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(numeric);
+    formatted = new Intl.NumberFormat('en-US', { maximumFractionDigits: digits }).format(numeric);
   } catch {
     formatted = Math.round(numeric).toLocaleString();
   }
@@ -293,7 +335,8 @@ function statChips(data) {
       Object.prototype.hasOwnProperty.call(stats, field.key) &&
       stats[field.key] !== null &&
       stats[field.key] !== undefined &&
-      Number.isFinite(Number(stats[field.key]))
+      Number.isFinite(Number(stats[field.key])) &&
+      !(field.zeroIsMissing && Number(stats[field.key]) === 0)
   );
   if (!present.length) {
     return '<div class="pb-stat-note">This PoB export does not include cached sidebar stats.</div>';
@@ -303,7 +346,7 @@ function statChips(data) {
       .map(
         (field) => `<div class="pb-stat${field.tone ? ` is-${field.tone}` : ''}">
           <span class="pb-stat-label">${esc(field.label)}</span>
-          <span class="pb-stat-value">${esc(formatStat(stats[field.key], field.unit))}</span>
+          <span class="pb-stat-value">${esc(formatStat(stats[field.key], field.unit, field.digits || 0))}</span>
         </div>`
       )
       .join('')}
@@ -494,11 +537,17 @@ function renderStatsSidebar(build) {
     for (const key of section.keys) {
       const field = STAT_BY_KEY.get(key);
       if (!field) continue;
-      const value = key === 'EffectiveHP' ? stats.EffectiveHP ?? stats.TotalEHP : stats[key];
+      let value = key === 'EffectiveHP' ? stats.EffectiveHP ?? stats.TotalEHP : stats[key];
+      if (value === undefined || value === null) {
+        for (const alias of STAT_ALIASES[key] || []) {
+          if (stats[alias] !== undefined && stats[alias] !== null) { value = stats[alias]; break; }
+        }
+      }
       if (value === undefined || value === null || !Number.isFinite(Number(value))) continue;
+      if (field.zeroIsMissing && Number(value) === 0) continue;
       rows.push(`<div class="pb-side-stat${field.tone ? ` is-${field.tone}` : ''}">
         <span class="pb-side-stat-label">${esc(field.label)}</span>
-        <span class="pb-side-stat-value">${esc(formatStat(value, field.unit))}</span>
+        <span class="pb-side-stat-value">${esc(formatStat(value, field.unit, field.digits || 0))}</span>
       </div>`);
     }
     if (!rows.length) continue;
@@ -1207,11 +1256,14 @@ function applyTreeView(fastPreview = false) {
   if (label) label.textContent = `${Math.round(treeView.k * 100)}%`;
   if (treeRuntime?.mode === 'art') {
     treeRuntime.canvas.dataset.view = `${treeView.k.toFixed(4)},${treeView.tx.toFixed(2)},${treeView.ty.toFixed(2)}`;
-    if (fastPreview && treeRuntime.sceneCache) {
-      drawTreeArtPreview();
-      scheduleTreeArtRefresh();
-      return;
-    }
+  if (fastPreview && treeRuntime.sceneCache) {
+    drawTreeArtPreview();
+    // At the fitted whole-tree view (100% max zoom-out) the cache already
+    // contains every node; dragging only shifts that bitmap. Re-rendering
+    // periodically while panning there is unnecessary and causes lag.
+    if (treeView.k > 1.001) scheduleTreeArtRefresh();
+    return;
+  }
     drawTreeArt();
     return;
   }
@@ -1226,7 +1278,9 @@ function zoomTreeAt(nextK, clientX, clientY, fastPreview = false) {
   const svg = treeRuntime?.svg;
   const surface = svg || treeRuntime?.canvas;
   if (!surface) return;
-  const k = Math.max(0.5, Math.min(8, Number(nextK) || 1));
+  // 100% is the fitted whole-tree view = the maximum zoom-out limit. Every
+  // node stays inside the cached full-tree scene at the widest view.
+  const k = Math.max(1, Math.min(8, Number(nextK) || 1));
   const old = treeView.k;
   if (Math.abs(k - old) < 0.0001) return;
   let px = NaN;
@@ -1263,7 +1317,7 @@ function zoomTreeAt(nextK, clientX, clientY, fastPreview = false) {
   treeView.tx = px - ((px - treeView.tx) * k) / old;
   treeView.ty = py - ((py - treeView.ty) * k) / old;
   treeView.k = k;
-  applyTreeView(fastPreview);
+  applyTreeView(fastPreview && treeView.k > 1.001);
 }
 
 function zoomTreeBy(factor) {

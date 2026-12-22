@@ -1,5 +1,47 @@
 # Changelog
 
+## Release 1.0.34 — round 3m: 100% max zoom-out is the fitted whole tree; full cache no drag lag there; detailed cached stats hide missing/zero optional entries (2026-12-22)
+
+- **Zoom limits:** `zoomTreeAt` clamp changed from 0.5..8 to **1..8**
+  (100% = fitted whole-tree view = maximum zoom-out). You can no longer
+  zoom out to 76% and get a tiny, partly unrendered tree.
+- **At maximum zoom-out (k=1):** reaching it draws the full fitted scene
+  immediately (no fast-preview-only state), so all nodes/portraits/connectors
+  are in the cache. Dragging at k≤1.001 uses the cached full-tree bitmap
+  shift only and **skips periodic full re-renders** (which caused drag lag);
+  pointer-up still redraws once. At zoomed-in views >1.001 the ~110ms crisp
+  refresh during drag remains.
+- **Cached sidebar stats expanded to PoB-style detail.** `STAT_FIELDS`/
+  `STAT_SECTIONS` now cover: Life, Energy Shield, EHP, Armour, Evasion, Ward,
+  Mana, Spirit, physical reduction, block/spell block, spell suppression,
+  deflect/evade chance, life/ES/mana regen, max physical/fire/cold/lightning/
+  chaos hit; Strength/Dexterity/Intelligence; DPS fields, crit chance/crit
+  multiplier, hit chance, attack speed; resistances; endurance/frenzy/power
+  charges (current + max); movement speed. `SolvedExile mapSummaryStats`
+  maps the exporter's current summary fields (str/dex/int, crit, critMulti,
+  block, suppression, evade/deflect, regen, max hits, charges, speed,
+  moveSpeed, Ward). PoB XML alternate keys supported via `STAT_ALIASES`
+  (Str/Dex/Int/Speed/CritChance/CritMultiplier/MaxHitPhys/SuppressionChance).
+  `zeroIsMissing` fields (Armour/Evasion/Ward/attributes/defences/charges/
+  speed/regen/max hits) are omitted when value is 0 or absent; only present,
+  meaningful stats render. Numbers support per-field decimal digits
+  (crit 1, attack speed 2, movement speed 1). Both `renderStatsSidebar` and
+  `statChips` use the same zero/skip/format logic.
+- **Version metadata fixed:** v1.0.33 release had package 1.0.33 but
+  `version.json` still 1.0.32; this release bumps package.json,
+  package-lock.json, version.json `latestAppVersion`/download URLs/notes and
+  README heading to **1.0.34**. Licensing test now reads package version
+  dynamically instead of hardcoding 1.0.32.
+- **Verification 1.0.34:** full tests **701/701**, audit **129**. Source smoke
+  `source-smoke-round3m.out` exit0 `SMOKE_OK`, 95 shots/0 renderer errors,
+  price 216/46ms, all Builds/price flags true, hotkeys0. Local NSIS
+  `dist\Nyxih-1.0.34-setup.exe` **182,791,758 bytes**; install exit0,
+  installed ProductVersion **1.0.34.0**; packaged builds.js/overlay-bundles/
+  solvedexile-parser byte-match. Installed smoke
+  `installed-smoke-round3m.out` exit0 `SMOKE_OK`, 95 shots/0 renderer errors,
+  price 265/61ms, all flags true. Isolated profiles. (version.json is a repo
+  update feed, not inside app resources; that's expected.)
+
 ## Unreleased — after 1.0.32, feedback round 3l: price check auto-ticks T1–T6 attributes and all life/mana leech (both games) (2026-12-22)
 
 - `defaultStatExcluded` in `src/main/trade/client.js`:

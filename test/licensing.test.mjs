@@ -10,14 +10,15 @@ test('Nyxih 1.0 licence, notices, privacy, security and release docs are present
   const pkg = JSON.parse(read('package.json'));
   const version = JSON.parse(read('version.json'));
 
-  assert.equal(pkg.version, '1.0.32');
+  const expectedVersion = pkg.version;
+  assert.match(expectedVersion, /^\d+\.\d+\.\d+$/);
   assert.equal(pkg.license, 'GPL-3.0-only');
   assert.equal(pkg.repository?.url, 'https://github.com/Kyro-Sohlen/nyxih.git');
   assert.equal(pkg.homepage, 'https://github.com/Kyro-Sohlen/nyxih');
   assert.match(pkg.bugs?.url || '', /github\.com\/Kyro-Sohlen\/nyxih\/issues/);
-  assert.equal(version.latestAppVersion, '1.0.32');
-  assert.match(version.downloads.installer, /Nyxih-1\.0\.32-setup\.exe$/);
-  assert.match(version.downloads.portable, /Nyxih-1\.0\.32-portable\.exe$/);
+  assert.equal(version.latestAppVersion, expectedVersion);
+  assert.ok(version.downloads.installer.endsWith(`Nyxih-${expectedVersion}-setup.exe`));
+  assert.ok(version.downloads.portable.endsWith(`Nyxih-${expectedVersion}-portable.exe`));
 
   // Packaged builds carry the licence and the 1.0 notices alongside Electron's
   // own LICENSE.electron.txt / LICENSES.chromium.html.
