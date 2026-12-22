@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Heart_of_the_Well",
-  "fetchedAt": "2026-12-22T23:43:33.919Z",
+  "fetchedAt": "2026-12-22T23:52:42.426Z",
   "slug": "Heart_of_the_Well",
   "unique": "Heart of the Well",
   "modifierCount": 73,
@@ -80,7 +80,29 @@
           "max": 50
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_2321178454",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_2321178454",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_2321178454",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_2321178454",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_2321178454",
+          "type": "implicit"
+        }
+      ],
+      "mappingVariant": "#% surpassing chance to pierce a target"
     },
     {
       "slot": "Prefix",
@@ -560,7 +582,33 @@
       "text": "+1% to all Maximum Elemental Resistances",
       "normalized": "+1% to all maximum elemental resistances",
       "ranges": [],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "rune.stat_1978899297",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_1978899297",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_1978899297",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_1978899297",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_1978899297",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_1978899297",
+          "type": "implicit"
+        }
+      ],
+      "mappingVariant": "#% to all maximum elemental resistances"
     },
     {
       "slot": "Prefix",
@@ -793,7 +841,21 @@
           "max": 4
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "rune.stat_2715190555",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_2715190555",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_2715190555",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariant": "#% to thorns critical hit chance"
     },
     {
       "slot": "Prefix",
@@ -1560,14 +1622,70 @@
       "text": "+1% to Maximum Cold Resistance",
       "normalized": "+1% to maximum cold resistance",
       "ranges": [],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "rune.stat_3676141501",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_3676141501",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_3676141501",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_3676141501",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_3676141501",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3676141501",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_3676141501",
+          "type": "implicit"
+        }
+      ],
+      "mappingVariant": "#% to maximum cold resistance"
     },
     {
       "slot": "Suffix",
       "text": "+1% to Maximum Fire Resistance",
       "normalized": "+1% to maximum fire resistance",
       "ranges": [],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "rune.stat_4095671657",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_4095671657",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_4095671657",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_4095671657",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_4095671657",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_4095671657",
+          "type": "fractured"
+        }
+      ],
+      "mappingVariant": "#% to maximum fire resistance"
     },
     {
       "slot": "Suffix",
@@ -1607,7 +1725,33 @@
       "text": "+1% to Maximum Lightning Resistance",
       "normalized": "+1% to maximum lightning resistance",
       "ranges": [],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "rune.stat_1011760251",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_1011760251",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_1011760251",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_1011760251",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_1011760251",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_1011760251",
+          "type": "fractured"
+        }
+      ],
+      "mappingVariant": "#% to maximum lightning resistance"
     },
     {
       "slot": "Suffix",
@@ -1673,7 +1817,21 @@
           "max": 4
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_1423639565",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_1423639565",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_1423639565",
+          "type": "fractured"
+        }
+      ],
+      "mappingVariant": "minions have #% to all elemental resistances"
     },
     {
       "slot": "Suffix",
@@ -1754,7 +1912,29 @@
       "text": "Gain 1 Rage on Melee Hit",
       "normalized": "gain 1 rage on melee hit",
       "ranges": [],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "rune.stat_2709367754",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_2709367754",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_2709367754",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_2709367754",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_2709367754",
+          "type": "fractured"
+        }
+      ],
+      "mappingVariant": "gain # rage on melee hit"
     },
     {
       "slot": "Suffix",

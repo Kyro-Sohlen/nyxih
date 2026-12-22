@@ -1,5 +1,22 @@
 # Changelog
 
+## Release 1.0.53 — round 4g: resolve 8 of 10 unmatched Heart modifier templates with explicit normalization variants
+
+- Heart of the Well knowledge mapping improved from 63/73 to **71/73**:
+  - direct exact mappings: 63;
+  - eight proven normalization variants: strip PoE2DB's printed leading `+`
+    (Surpassing Pierce, Thorns crit chance, max cold/fire/lightning/all-elemental
+    resistances, minion all-resistance) and canonicalize fixed
+    `Gain 1 Rage on Melee Hit` to official `Gain # Rage on Melee Hit`.
+  - each variant-mapped row records `mappingVariant` in the JSON; no fuzzy
+    matching used.
+- Two templates remain explicitly unresolved, with related official stats
+  documented but not treated as equivalent:
+  1. `Regenerate (1-1.5)% … if you've used a Life Flask in the past 10 seconds`
+  2. `(10-5)% reduced Slowing Potency of Debuffs on You`
+- **Verification 1.0.53:** full tests **711/711**, audit129; local NSIS **182,838,012 bytes** installed1.0.53.0; installed smoke `installed-smoke-round4g.out` exit0 SMOKE_OK.
+- Updated regression test + `docs/UNIQUE_KNOWLEDGE.md`.
+
 ## Release 1.0.52 — round 4f: unique modifier knowledge starts with Heart of the Well (73 possible mods)
 
 - Added `scripts/fetch-poe2db-unique-mods.mjs`: fetches a PoE2DB unique page,

@@ -79,7 +79,28 @@ for (const slug of slugs) {
     try {
       const statement = db.prepare('select stat_id, stat_type from trade_stat_texts where normalized = ? order by stat_type, stat_id');
       for (const modifier of modifiers) {
-        modifier.tradeStats = statement.all(modifier.normalized).map((row) => ({ id: row.stat_id, type: row.stat_type }));
+        const variants = new Set([modifier.normalized]);
+        // PoE2DB prints a leading "+" on some positive rolls while the official
+        // trade template omits it. Also canonicalize a fixed printed 1 into the
+        // official "#" placeholder for the specific fixed-value Rage template.
+        variants.add(modifier.normalized.replace(/^\+/, ''));
+        variants.add(modifier.normalized.replace(/\+#/g, '#'));
+        if (/^\+\d+(?:\.\d+)?%/.test(modifier.normalized)) {
+          variants.add(modifier.normalized.replace(/^\+\d+(?:\.\d+)?%/, '#%'));
+        }
+        if (/^gain \d+ rage on melee hit$/.test(modifier.normalized)) {
+          variants.add(modifier.normalized.replace(/^gain \d+ rage/, 'gain # rage'));
+        }
+        const mapped = new Map();
+        let matchedVariant = null;
+        for (const variant of variants) {
+          const rows = statement.all(variant);
+          if (!rows.length) continue;
+          if (matchedVariant === null) matchedVariant = variant;
+          for (const row of rows) mapped.set(row.stat_id, { id: row.stat_id, type: row.stat_type });
+        }
+        modifier.tradeStats = [...mapped.values()].sort((a, b) => a.type.localeCompare(b.type) || a.id.localeCompare(b.id));
+        if (matchedVariant && matchedVariant !== modifier.normalized) modifier.mappingVariant = matchedVariant;
       }
     } finally {
       db.close();
