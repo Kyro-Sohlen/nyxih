@@ -96,6 +96,8 @@ Updates** also lets you check and install manually at any time.
 - **Builds rail icon:** the Companion rail button now sits directly under
   Companion and shows a compact connected-node tree instead of the Notes-like
   document outline.
+- **Companion Settings rail icon:** now a standard gear cog, not slider
+  controls.
 - **Builds fixes:** right-click Trade classifies PoB items from shipped compact
   base-class maps (the full development game snapshots are not installed);
   accented unique art such as Mjölner now resolves to high-resolution PoE2

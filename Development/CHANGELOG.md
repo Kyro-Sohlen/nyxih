@@ -85,6 +85,9 @@
   symbol is now a compact connected passive-node tree (top/centre/bottom
   nodes); `i-notes` stays the page outline. The Builds rail button now sits
   directly under Companion, before Regex.
+- **Companion Settings icon (`index.html`):** the bottom rail Settings button
+  now uses a standard gear/cog symbol instead of the two-slider controls
+  glyph.
 
 ### Verification
 

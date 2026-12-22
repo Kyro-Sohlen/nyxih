@@ -32,6 +32,8 @@
   under Companion (before Regex) and uses a distinct node-tree glyph
   (top/centre/bottom nodes) instead of the document outline it previously
   shared with Notes.
+- **Companion rail Settings:** the settings button now shows a standard gear
+  cog instead of the old two-slider controls glyph used elsewhere for filters.
 - **Builds trade + art fixes:** right-click Trade now classifies PoB items
   from shipped compact base-class maps even when the full development game
   snapshots are absent from the installer. Accented unique names prefer the
