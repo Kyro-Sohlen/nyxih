@@ -49,7 +49,40 @@
 
 ### Release record
 
-- Pending CI/tag/assets verification.
+- **Tag:** `v1.0.32` (annotated) → release commit `3cbd9af4e9345009ebcac98dfd9fb5fc7ac3fc71`
+  (`Release Nyxih 1.0.32`). Main pushed.
+- **CI:** run `50934942448` — **success**, 5m02s,
+  https://github.com/Kyro-Sohlen/nyxih/actions/runs/50934942448.
+- **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.32 —
+  published **2026-12-22 00:31:11 UTC** (01:31 CET), title `Nyxih 1.0.32`,
+  custom player-facing notes published from `.smoke/release-notes-1.0.32.md`.
+  Player URLs (setup, portable, main README, tag `version.json`) returned
+  HTTP 200; remote `version.json` is 1.0.32.
+- **Assets (downloaded from GitHub and verified):** setup **145,830,838 bytes**,
+  SHA-512 (base64) `2XrshsK0KEPG/l30TLUcnHZgBgI/yLwfaIy6eMwQELHThhlRwosnZKKc86Q8vZ1q6YRQYh5kg4Y4g+SYgFzlqQ==`;
+  portable **130,112,476 bytes**, starts `MZ`; blockmap **152,281 bytes**;
+  `latest.yml` **342 bytes**. `latest.yml` version 1.0.32, setup name/size and
+  SHA-512 all match the downloaded setup.
+- **Release gates:** tests **681/681**, overlay audit **129**,
+  `validate:data` ok (2 files, 31 known warnings), release-notes checker ok,
+  `git diff --check` clean. Source smoke `SMOKE_OK`, 92 shots, 0 renderer
+  errors; `buildsSmokeOk`, `rapidBuySmokeOk`, `quickSearchOk`, `warAtlasOk`
+  true.
+- **Installed verification:** installed the published CI setup silently
+  (exit 0) → `Nyxih.exe` ProductVersion **1.0.32.0**; key packaged files match
+  source after normalizing line endings (packaging rewrites CRLF).
+  Installed smoke on the isolated `showLens:true` smoke profile: exit 0,
+  **`SMOKE_OK`**, **92 shots**, **0 renderer errors**, price open
+  204/50 ms, builds/rapid-buy/quick-search/war-atlas/lens flags true.
+  Stderr 402 bytes: the known harmless `get-state` startup line and four
+  registry-query messages (no smoke failure). The first smoke against the
+  real profile failed only the lens check because the user's real
+  `ui.showLens` is `false`; no code regression, rerun on the smoke profile
+  with lens enabled passed. Real state restored afterward: 10 state files
+  match the backup, real `showLens:false`, Documents/Regex backup identical
+  (root Regex 2 files), installed app relaunched and running as 1.0.32.
+- **Record commit:** next commit `Record the 1.0.32 release`; local app and
+  published release are both 1.0.32. No backend/deploy changes.
 
 ## 1.0.32 detail — Builds picker cleanup, Trade Rapid Buy, stacked-filter preservation (2026-12-22)
 

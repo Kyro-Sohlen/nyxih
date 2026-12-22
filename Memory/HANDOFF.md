@@ -1,16 +1,47 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-22 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.31** — published 2026-12-21 00:41 UTC (01:41 CET)
-**Working tree / main:** local commits on top of the 1.0.31 release record, latest **`5313e66c`** (Builds picker cleanup, Trade Rapid Buy, stacked-filter preservation) after `0d4543e6`, `3fe7fc72` (high-resolution PoE2 art), `f3ce0cfa`, `ec80fef0` (true in-game layout + weapon-set tabs), `938f09af`, `26fe6417` (PoB library/stats rail), `f99e7577`, `cd35d88f` (first paper-doll pass), `dd69ea43`, `b9ab0575` (SolvedExile), `c83c82a0` and `5e9ca2bd`; not pushed. Published release remains the 1.0.31 tag (`afb81b10`). All this work is unreleased and intentionally still says 1.0.31 in version metadata.
-**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.31`; installed app is **1.0.31.0** (the local pre-doc candidate build)
-**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.31
-**Installed app:** 1.0.31.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (the 23:10 local installer, 145,621,071 bytes), running since 00:58 local. The release CI installer is **145,634,660 bytes** and contains the corrected policy docs; app code is unchanged from the installed candidate. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`.
+**Current published release:** **Nyxih 1.0.32** — published 2026-12-22 00:31:11 UTC (01:31 CET)
+**Working tree / main:** release commit **`3cbd9af4`** (`Release Nyxih 1.0.32`, annotated tag `v1.0.32`), with the release-record commit immediately on top; `5313e66c` (Builds picker cleanup, Rapid Buy, stacked-filter preservation), `0d4543e6`, `3fe7fc72` (high-resolution art), `f3ce0cfa`, `ec80fef0` (in-game layout + weapon-set tabs), `938f09af`, `26fe6417` (PoB library/stats rail), `f99e7577`, `cd35d88f` (first paper-doll), `dd69ea43`, `b9ab0575` (SolvedExile), `c83c82a0`, `5e9ca2bd` are all now part of the published 1.0.32 release. Pushed to `origin/main`.
+**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.32`; installed app is **1.0.32.0**
+**Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.32
+**Installed app:** 1.0.32.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe`, installed from the published CI setup (145,830,838 bytes), verified with installed smoke `SMOKE_OK` / 92 shots / 0 renderer errors, then real state restored and app relaunched. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`; no backend work in this release.
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
 
-## Builds picker cleanup + Trade Rapid Buy + stacked-filter preservation (unreleased, after 1.0.31) — 2026-12-22
+## Nyxih 1.0.32 release (2026-12-22)
+
+- **Published:** tag `v1.0.32` → `3cbd9af4`, CI run **50934942448** success
+  (5m02s), release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.32,
+  published 2026-12-22 00:31:11 UTC. Custom notes published via
+  `.smoke/release-notes-1.0.32.md`; setup/portable/README/version URLs 200.
+- **Assets:** setup **145,830,838** bytes, SHA-512 base64
+  `2XrshsK0KEPG/l30TLUcnHZgBgI/yLwfaIy6eMwQELHThhlRwosnZKKc86Q8vZ1q6YRQYh5kg4Y4g+SYgFzlqQ==`;
+  portable **130,112,476** bytes (`MZ`); blockmap **152,281**; latest.yml
+  **342**. latest.yml setup size/hash match; downloaded assets in
+  `.smoke/release-assets-1.0.32/`.
+- **Gates:** 681/681 tests, audit 129, validate:data ok (31 known warnings),
+  release notes check ok, diff check clean, source smoke `SMOKE_OK` 92 shots /
+  0 renderer errors, builds/rapidBuy/quickSearch/warAtlas true.
+- **Installed verification:** published CI setup installed silently (exit 0),
+  ProductVersion **1.0.32.0**, bundled renderer files match source after
+  newline normalization. Installed smoke first run with the user's real
+  profile failed only the lens check because real `ui.showLens` is `false`;
+  reran the installed binary on the isolated `showLens:true` smoke profile:
+  exit 0, `SMOKE_OK`, 92 shots, 0 renderer errors, price 204/50 ms,
+  builds/rapidBuy/quickSearch/warAtlas/lens flags true. Stderr 402 bytes =
+  known harmless `get-state` + four registry messages.
+- **State:** backup `.smoke/local-preview/backup-before-release-1.0.32-install`;
+  restored real state files (3 differed after smoke), real `showLens:false`,
+  Documents/backup identical, root Regex 2 files, installed 1.0.32 running
+  again. Note: Documents\Nyxih already contained nested backup copies before
+  this release; left byte-identical to backup and did not touch them.
+- **Next session:** release is done. Use `git log -1` for the record commit
+  hash; next feature candidates remain poe.ninja snapshot import, full passive
+  tree, Rapid Buy polish. No backend deploy.
+
+## Builds picker cleanup + Trade Rapid Buy + stacked-filter preservation (now shipped in 1.0.32) — 2026-12-22
 
 - **Requested:** let the Builds dropdown be the title; remove the separate big
   title, source heading and path; put dropdown/Refresh/Locate PoB/Import build
