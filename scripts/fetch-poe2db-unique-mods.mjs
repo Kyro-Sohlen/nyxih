@@ -1,0 +1,104 @@
+#!/usr/bin/env node
+/**
+ * Ingest one PoE2DB unique modifier pool (possible mods + roll ranges) into a
+ * versioned local JSON file. The page is a supplement to official trade data;
+ * it is never used to guess a runtime price.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const slugs = process.argv.slice(2).filter((value) => /^[A-Za-z0-9_]+$/.test(value));
+if (!slugs.length) slugs.push('Heart_of_the_Well');
+
+function decode(value) {
+  return String(value || '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&#(\d+);/g, (_match, number) => String.fromCodePoint(Number(number)));
+}
+
+function plainText(html) {
+  return decode(String(html || '').replace(/<[^>]*>/g, ''))
+    .replace(/[\u200B-\u200D\uFEFF]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function rangesFor(text) {
+  return [...String(text).matchAll(/\((\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)\)/g)].map((match) => ({
+    min: Number(match[1]),
+    max: Number(match[2])
+  }));
+}
+
+function normalizedText(text) {
+  return String(text)
+    .replace(/\((\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)\)/g, '#')
+    .replace(/\(\s*#\s*\)/g, '#')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+for (const slug of slugs) {
+  const url = `https://poe2db.tw/us/${slug}`;
+  const response = await fetch(url, { headers: { 'User-Agent': 'Nyxih knowledge-db ingest (+https://github.com/Kyro-Sohlen/nyxih)' } });
+  if (!response.ok) throw new Error(`${slug}: poe2db returned ${response.status}`);
+  const html = await response.text();
+  const tab = html.match(/<div id="([^"]+Modifiers)" class="tab-pane[^>]*>[\s\S]*?<h5[^>]*>([\s\S]*?)\s*\/\s*(\d+)\s*<\/h5>[\s\S]*?<tbody[^>]*>([\s\S]*?)<\/tbody>/i);
+  if (!tab) throw new Error(`${slug}: modifier pool table not found`);
+  const declaredCount = Number(tab[3]);
+  const rows = [...tab[4].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)];
+  const modifiers = rows.map((row) => {
+    const cells = [...row[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((cell) => plainText(cell[1]));
+    const slot = cells[0] || '';
+    const text = (cells[1] || '').replace(/\s*[—–]\s*/g, '-');
+    return {
+      slot,
+      text,
+      normalized: normalizedText(text),
+      ranges: rangesFor(text)
+    };
+  });
+  if (modifiers.length !== declaredCount) {
+    throw new Error(`${slug}: page declared ${declaredCount} modifiers but parsed ${modifiers.length}`);
+  }
+  // Enrich templates with official trade stat IDs when the local trade-stat
+  // database has an exact normalized text match. No fuzzy matching here: an
+  // unresolved template stays visibly unresolved.
+  const dbFile = path.join(root, 'data', 'poe2', 'db', 'nyxih-poe2.sqlite');
+  if (fs.existsSync(dbFile)) {
+    const db = new DatabaseSync(dbFile, { readOnly: true });
+    try {
+      const statement = db.prepare('select stat_id, stat_type from trade_stat_texts where normalized = ? order by stat_type, stat_id');
+      for (const modifier of modifiers) {
+        modifier.tradeStats = statement.all(modifier.normalized).map((row) => ({ id: row.stat_id, type: row.stat_type }));
+      }
+    } finally {
+      db.close();
+    }
+  }
+  const nameMatch = html.match(/<div class="itemName">[\s\S]*?<span class="lc">([^<]+)<\/span>/i);
+  const dir = path.join(root, 'data', 'poe2', 'unique-mod-pools');
+  fs.mkdirSync(dir, { recursive: true });
+  const output = {
+    schema: 1,
+    source: 'poe2db.tw',
+    sourceUrl: url,
+    fetchedAt: new Date().toISOString(),
+    slug,
+    unique: nameMatch ? decode(nameMatch[1]) : slug.replace(/_/g, ' '),
+    modifierCount: modifiers.length,
+    modifiers
+  };
+  const file = path.join(dir, `${slug}.json`);
+  fs.writeFileSync(file, JSON.stringify(output, null, 2) + '\n', 'utf8');
+  console.log(JSON.stringify({ slug, unique: output.unique, modifiers: modifiers.length, mapped: modifiers.filter((modifier) => modifier.tradeStats?.length).length, file: path.relative(root, file) }));
+}

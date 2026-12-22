@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.51",
+  "latestAppVersion": "1.0.52",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-22",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.51 — Rebuilds both matrix databases from the official trade dictionaries: 0 missing and 0 stale official trade stat IDs for both PoE1 and PoE2.",
+  "notes": "Nyxih 1.0.52 — Starts the unique knowledge layer with the 73-modifier Heart of the Well pool from PoE2DB, roll ranges and 63 exact official trade-stat mappings.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.51-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.51-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.52-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.52-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

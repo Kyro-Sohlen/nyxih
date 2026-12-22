@@ -65,3 +65,22 @@ test('regression lab: Heart of the Well keeps all four desecrated stat identitie
     assert.ok(sent.some((entry) => entry.id === filter.id), `${filter.id} stays in the trade query`);
   }
 });
+
+test('knowledge DB: PoE2DB Heart of the Well pool has 73 possible modifiers and exact stat mappings where available', () => {
+  const pool = JSON.parse(
+    fs.readFileSync(new URL('../data/poe2/unique-mod-pools/Heart_of_the_Well.json', import.meta.url), 'utf8')
+  );
+  assert.equal(pool.unique, 'Heart of the Well');
+  assert.equal(pool.modifierCount, 73);
+  assert.equal(pool.modifiers.length, 73);
+  assert.equal(pool.modifiers.filter((modifier) => modifier.tradeStats?.length).length, 63);
+  assert.equal(pool.modifiers.filter((modifier) => !modifier.tradeStats?.length).length, 10);
+  const attackSpeed = pool.modifiers.find((modifier) => modifier.normalized === '#% increased attack speed while a rare or unique enemy is in your presence');
+  assert.deepEqual(attackSpeed.ranges, [{ min: 5, max: 8 }]);
+  assert.deepEqual(
+    attackSpeed.tradeStats.map((entry) => entry.id),
+    ['desecrated.stat_314741699', 'explicit.stat_314741699']
+  );
+  const chaos = pool.modifiers.find((modifier) => modifier.normalized === 'gain #% of damage as extra chaos damage');
+  assert.deepEqual(chaos.ranges, [{ min: 7, max: 13 }]);
+});

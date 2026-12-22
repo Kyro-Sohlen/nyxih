@@ -1,0 +1,1933 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Heart_of_the_Well",
+  "fetchedAt": "2026-12-22T23:43:33.919Z",
+  "slug": "Heart_of_the_Well",
+  "unique": "Heart of the Well",
+  "modifierCount": 73,
+  "modifiers": [
+    {
+      "slot": "Prefix",
+      "text": "(5-10)% chance to Aggravate Bleeding on targets you Hit with Attacks",
+      "normalized": "#% chance to aggravate bleeding on targets you hit with attacks",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_2705185939",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_2705185939",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "(5-8)% increased Attack Speed while a Rare or Unique Enemy is in your Presence",
+      "normalized": "#% increased attack speed while a rare or unique enemy is in your presence",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 8
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_314741699",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_314741699",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "(40-60)% increased Armour from Equipped Body Armour",
+      "normalized": "#% increased armour from equipped body armour",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_1015576579",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_1015576579",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "+(30-50)% Surpassing chance to Pierce a target",
+      "normalized": "+#% surpassing chance to pierce a target",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Prefix",
+      "text": "(10-15)% chance when a Charm is used to use another Charm without consuming Charges",
+      "normalized": "#% chance when a charm is used to use another charm without consuming charges",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_1949851472",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_1949851472",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "Charms applied to you have (15-25)% increased Effect",
+      "normalized": "charms applied to you have #% increased effect",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_3480095574",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_3480095574",
+          "type": "explicit"
+        },
+        {
+          "id": "implicit.stat_3480095574",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "Recover (5-10)% of maximum Mana when a Charm is used",
+      "normalized": "recover #% of maximum mana when a charm is used",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_4121454694",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_4121454694",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "(15-25)% increased Culling Strike Threshold",
+      "normalized": "#% increased culling strike threshold",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_2830644599",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_2830644599",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "Gain (9-15)% of Damage as Extra Lightning Damage",
+      "normalized": "gain #% of damage as extra lightning damage",
+      "ranges": [
+        {
+          "min": 9,
+          "max": 15
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_3278136794",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_3278136794",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_3278136794",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_3278136794",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3278136794",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "Gain (7-13)% of Damage as Extra Chaos Damage",
+      "normalized": "gain #% of damage as extra chaos damage",
+      "ranges": [
+        {
+          "min": 7,
+          "max": 13
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_3398787959",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_3398787959",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_3398787959",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_3398787959",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_3398787959",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3398787959",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "Gain (9-15)% of Damage as Extra Fire Damage",
+      "normalized": "gain #% of damage as extra fire damage",
+      "ranges": [
+        {
+          "min": 9,
+          "max": 15
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_3015669065",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_3015669065",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_3015669065",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_3015669065",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3015669065",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "Gain (9-15)% of Damage as Extra Cold Damage",
+      "normalized": "gain #% of damage as extra cold damage",
+      "ranges": [
+        {
+          "min": 9,
+          "max": 15
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_2505884597",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_2505884597",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_2505884597",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_2505884597",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_2505884597",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "(15-25)% increased Damage while your Companion is in your Presence",
+      "normalized": "#% increased damage while your companion is in your presence",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_693180608",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_693180608",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "(15-25)% increased Exposure Effect",
+      "normalized": "#% increased exposure effect",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_2074866941",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_2074866941",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_2074866941",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_2074866941",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_2074866941",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "(40-60)% increased Evasion Rating from Equipped Body Armour",
+      "normalized": "#% increased evasion rating from equipped body armour",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_3509362078",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_3509362078",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "Regenerate (1-1.5)% of maximum Life per Second if you've used a Life Flask in the past 10 seconds",
+      "normalized": "regenerate #% of maximum life per second if you've used a life flask in the past 10 seconds",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 1.5
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Prefix",
+      "text": "(10-18)% increased Cooldown Recovery Rate",
+      "normalized": "#% increased cooldown recovery rate",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 18
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_1004011302",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_1004011302",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_1004011302",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_1004011302",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_1004011302",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_1004011302",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_1004011302",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "(40-60)% increased Ice Crystal Life",
+      "normalized": "#% increased ice crystal life",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_3274422940",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_3274422940",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "(4-8)% increased Skill Speed",
+      "normalized": "#% increased skill speed",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 8
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_970213192",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_970213192",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_970213192",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_970213192",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "(15-25)% chance for Lightning Damage with Hits to be Lucky",
+      "normalized": "#% chance for lightning damage with hits to be lucky",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_2466011626",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_2466011626",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "(8-16)% increased Mana Cost Efficiency",
+      "normalized": "#% increased mana cost efficiency",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 16
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "crafted.stat_4101445926",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_4101445926",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_4101445926",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_4101445926",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "(20-30)% increased Mana Regeneration Rate while moving",
+      "normalized": "#% increased mana regeneration rate while moving",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_1327522346",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_1327522346",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "+1% to all Maximum Elemental Resistances",
+      "normalized": "+1% to all maximum elemental resistances",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Prefix",
+      "text": "(40-60)% increased Energy Shield from Equipped Body Armour",
+      "normalized": "#% increased energy shield from equipped body armour",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_1195319608",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_1195319608",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_1195319608",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "Minions gain (10-15)% of their maximum Life as Extra maximum Energy Shield",
+      "normalized": "minions gain #% of their maximum life as extra maximum energy shield",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_943702197",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_943702197",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "Minions Regenerate (1-3)% of maximum Life per second",
+      "normalized": "minions regenerate #% of maximum life per second",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 3
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_2479683456",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_2479683456",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "Minions Revive (5-10)% faster",
+      "normalized": "minions revive #% faster",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_2639966148",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_2639966148",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_2639966148",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "(8-15)% of Leech is Instant",
+      "normalized": "#% of leech is instant",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 15
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_3561837752",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_3561837752",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "(5-10)% of Physical Damage prevented Recouped as Life",
+      "normalized": "#% of physical damage prevented recouped as life",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_1374654984",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_1374654984",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_1374654984",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "(8-14)% increased speed of Recoup Effects",
+      "normalized": "#% increased speed of recoup effects",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 14
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_2363593824",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_2363593824",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_2363593824",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "Recover (2-4)% of maximum Life on Killing a Poisoned Enemy",
+      "normalized": "recover #% of maximum life on killing a poisoned enemy",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 4
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_1781372024",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_1781372024",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "(10-15)% increased Skill Effect Duration",
+      "normalized": "#% increased skill effect duration",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_3377888098",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_3377888098",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_3377888098",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_3377888098",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_3377888098",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3377888098",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "+(2-4)% to Thorns Critical Hit Chance",
+      "normalized": "+#% to thorns critical hit chance",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 4
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Prefix",
+      "text": "Gain Physical Thorns damage equal to (4-6)% of Item Armour on Equipped Body Armour",
+      "normalized": "gain physical thorns damage equal to #% of item armour on equipped body armour",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 6
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_1793740180",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_1793740180",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Prefix",
+      "text": "(6-12)% chance for Trigger skills to refund half of Energy Spent",
+      "normalized": "#% chance for trigger skills to refund half of energy spent",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 12
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_599320227",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_599320227",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "(4-8)% increased chance to inflict Ailments",
+      "normalized": "#% increased chance to inflict ailments",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 8
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_1772247089",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_1772247089",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_1772247089",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "Add (4-10)% of maximum Energy Shield to your Ailment Threshold",
+      "normalized": "add #% of maximum energy shield to your ailment threshold",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 10
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_3248607513",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_3248607513",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3248607513",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "(5-10)% chance to inflict Bleeding",
+      "normalized": "#% chance to inflict bleeding",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_2174054121",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_2174054121",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_2174054121",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_2174054121",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "(5-10)% chance to Poison on Hit",
+      "normalized": "#% chance to poison on hit",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_795138349",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_795138349",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_795138349",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "(4-8)% increased Critical Hit Chance",
+      "normalized": "#% increased critical hit chance",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 8
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_587431675",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_2375316951",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_2375316951",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_587431675",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_2375316951",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_587431675",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_2375316951",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_587431675",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "(6-12)% increased Critical Damage Bonus",
+      "normalized": "#% increased critical damage bonus",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 12
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "crafted.stat_3556824919",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_3556824919",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_3556824919",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_3556824919",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3556824919",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "(2-3)% of Damage is taken from Mana before Life",
+      "normalized": "#% of damage is taken from mana before life",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_458438597",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_458438597",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_458438597",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_458438597",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_458438597",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_458438597",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "Debuffs on you expire (4-8)% faster",
+      "normalized": "debuffs on you expire #% faster",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 8
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_1238227257",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_1238227257",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_1238227257",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_1238227257",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "Damaging Ailments deal damage (2-4)% faster",
+      "normalized": "damaging ailments deal damage #% faster",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 4
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_538241406",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_538241406",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_538241406",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "(4-8)% increased Flask Effect Duration",
+      "normalized": "#% increased flask effect duration",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 8
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_3741323227",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_3741323227",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3741323227",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "Gain (1-2) Rage when Hit by an Enemy",
+      "normalized": "gain # rage when hit by an enemy",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 2
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_3292710273",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_3292710273",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_3292710273",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3292710273",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "(2-3)% increased Cooldown Recovery Rate",
+      "normalized": "#% increased cooldown recovery rate",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_1004011302",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_1004011302",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_1004011302",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_1004011302",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_1004011302",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_1004011302",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_1004011302",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "(6-12)% increased Elemental Ailment Threshold",
+      "normalized": "#% increased elemental ailment threshold",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 12
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_3544800472",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_3544800472",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_3544800472",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3544800472",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_3544800472",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "(2-3)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_681332047",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_681332047",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_681332047",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_681332047",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_681332047",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_681332047",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "(2-3)% increased Cast Speed",
+      "normalized": "#% increased cast speed",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_2891184298",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_2891184298",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_2891184298",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_2891184298",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_2891184298",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_2891184298",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_2891184298",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "(4-8)% increased Flask Charges gained",
+      "normalized": "#% increased flask charges gained",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 8
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_1836676211",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_1836676211",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_1836676211",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_1836676211",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "(5-10)% increased Stun Threshold",
+      "normalized": "#% increased stun threshold",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_680068163",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_680068163",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_680068163",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_680068163",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_680068163",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "(2-3)% of Skill Mana Costs Converted to Life Costs",
+      "normalized": "#% of skill mana costs converted to life costs",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_2480498143",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_2480498143",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_2480498143",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_2480498143",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_2480498143",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_2480498143",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "(2-3)% of Damage taken Recouped as Life",
+      "normalized": "#% of damage taken recouped as life",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_1444556985",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_1444556985",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_1444556985",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_1444556985",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_1444556985",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_1444556985",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_1444556985",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "(6-12)% increased Life Regeneration rate",
+      "normalized": "#% increased life regeneration rate",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 12
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_44972811",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_44972811",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_44972811",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_44972811",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_44972811",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_44972811",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "Recover (1-2)% of maximum Mana on Kill",
+      "normalized": "recover #% of maximum mana on kill",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 2
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_1030153674",
+          "type": "augment"
+        },
+        {
+          "id": "explicit.stat_1030153674",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "(4-8)% increased Mana Regeneration Rate",
+      "normalized": "#% increased mana regeneration rate",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 8
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_789117908",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_789117908",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_789117908",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_789117908",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_789117908",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_789117908",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_789117908",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "+1% to Maximum Cold Resistance",
+      "normalized": "+1% to maximum cold resistance",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Suffix",
+      "text": "+1% to Maximum Fire Resistance",
+      "normalized": "+1% to maximum fire resistance",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Suffix",
+      "text": "Recover (1-2)% of maximum Life on Kill",
+      "normalized": "recover #% of maximum life on kill",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 2
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_2023107756",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_2023107756",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_2023107756",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_2023107756",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_2023107756",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "+1% to Maximum Lightning Resistance",
+      "normalized": "+1% to maximum lightning resistance",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Suffix",
+      "text": "Minions have (2-3)% increased Attack and Cast Speed",
+      "normalized": "minions have #% increased attack and cast speed",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_3091578504",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_3091578504",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_3091578504",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3091578504",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "Minions have (6-12)% increased Critical Hit Chance",
+      "normalized": "minions have #% increased critical hit chance",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 12
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_491450213",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_491450213",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_491450213",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "Minions have +(3-4)% to all Elemental Resistances",
+      "normalized": "minions have +#% to all elemental resistances",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 4
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Suffix",
+      "text": "Minions have (3-12)% additional Physical Damage Reduction",
+      "normalized": "minions have #% additional physical damage reduction",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 12
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_3119612865",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_3119612865",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3119612865",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "(1-2)% increased Movement Speed",
+      "normalized": "#% increased movement speed",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 2
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_2250533757",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_2250533757",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_2250533757",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_2250533757",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_2250533757",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_2250533757",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_2250533757",
+          "type": "implicit"
+        },
+        {
+          "id": "pseudo.pseudo_increased_movement_speed",
+          "type": "pseudo"
+        },
+        {
+          "id": "sanctum.stat_1416455556",
+          "type": "sanctum"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "Gain 1 Rage on Melee Hit",
+      "normalized": "gain 1 rage on melee hit",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Suffix",
+      "text": "(3-8)% increased Skill Effect Duration",
+      "normalized": "#% increased skill effect duration",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 8
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_3377888098",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_3377888098",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_3377888098",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_3377888098",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_3377888098",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3377888098",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "(10-5)% reduced Slowing Potency of Debuffs on You",
+      "normalized": "#% reduced slowing potency of debuffs on you",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 5
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Suffix",
+      "text": "(4-8)% increased Critical Hit Chance for Spells",
+      "normalized": "#% increased critical hit chance for spells",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 8
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_737908626",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_737908626",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_737908626",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_737908626",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_737908626",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_737908626",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "(6-12)% increased Critical Spell Damage Bonus",
+      "normalized": "#% increased critical spell damage bonus",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 12
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "crafted.stat_274716455",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_274716455",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_274716455",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_274716455",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "(6-12)% increased Stun Buildup",
+      "normalized": "#% increased stun buildup",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 12
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_239367161",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_239367161",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_239367161",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_239367161",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "slot": "Suffix",
+      "text": "Add (4-10)% of maximum Energy Shield to your Stun Threshold",
+      "normalized": "add #% of maximum energy shield to your stun threshold",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 10
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_3102607795",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_3102607795",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_3102607795",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3102607795",
+          "type": "fractured"
+        }
+      ]
+    }
+  ]
+}

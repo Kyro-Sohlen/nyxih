@@ -1,5 +1,25 @@
 # Changelog
 
+## Release 1.0.52 — round 4f: unique modifier knowledge starts with Heart of the Well (73 possible mods)
+
+- Added `scripts/fetch-poe2db-unique-mods.mjs`: fetches a PoE2DB unique page,
+  parses its modifier-pool table, stores slot/printed template/normalized
+  template/roll ranges, and enriches exact normalized-text matches with all
+  local official trade stat IDs (no fuzzy matching).
+- Added `data/poe2/unique-mod-pools/Heart_of_the_Well.json`:
+  **73 possible modifiers** (page count checked against 73 parsed rows).
+  - 63/73 templates have exact official stat-ID mappings (e.g. Attack Speed
+    5–8 → desecrated.stat_314741699 + explicit.stat_314741699; Extra Chaos
+    7–13 → desecrated.stat_3398787959 + explicit.stat_3398787959).
+  - 10/73 remain explicitly unmapped for verified correction: Surpassing
+    Pierce wording, regen template, +1% max resistances, Thorns crit, minion
+    all-res, fixed Gain 1 Rage, and descending `(10-5)% reduced…` text.
+  Listed in `docs/UNIQUE_KNOWLEDGE.md`.
+- **Verification 1.0.52:** full tests **711/711**, audit129; local NSIS **182,837,806 bytes** installed1.0.52.0; installed smoke `installed-smoke-round4f.out` exit0 SMOKE_OK.
+- Added regression test for pool count, 63/10 split, known ranges and stat IDs.
+  This is the first unique knowledge-ingest; next is resolving the 10 unmapped
+  templates then expanding the pool to more uniques/base items.
+
 ## Release 1.0.51 — round 4e: close official trade-stat coverage to zero gaps in both games
 
 - Rebuilt both local matrix databases from the refreshed official GGG trade
