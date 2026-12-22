@@ -134,7 +134,11 @@ preset's DPS.
   exact group/orbit/orbitIndex coordinates and connection-orbit values.
   `scripts/build-passive-tree-map.mjs` is legacy and now refuses to overwrite
   the exact data with the old RePoE positions (which misplaced 2,243 nodes
-  and created 22,000-unit crossing connectors).
+  and created 22,000-unit crossing connectors). The node-field parser only
+  accepts direct three-tab fields, so nested `connections[].orbit` cannot
+  overwrite the node's own orbit; all 5,421 generated coordinates compare
+  equal to PoB2's computed positions and the longest connector is 2,256
+  units (0 over 3,000).
   Allocated nodes/lines glow gold; unallocated node art is dimmed. Thin
   bronze orbit lines use PoB's real `connection.orbit` radius/direction —
   including negative values — and straight connectors when orbit is zero or
@@ -145,8 +149,9 @@ preset's DPS.
   returns to the fitted view; node icons, line widths, glows and hit areas all
   scale with zoom. Hover hit-testing shows name, allocation state and effect
   lines; search highlights matches with cyan rings; **Highlight similar on
-  hover** draws orange rings on same-normalised-effect nodes and toggles off
-  without losing tooltip/search. PoE2 draws **all ascendancy portraits from
+  hover** draws big two-pass orange rings (dark 1.40× halo + bright 1.34×
+  circle) around every same-normalised-effect node and toggles off without
+  losing tooltip/search. PoE2 draws **all ascendancy portraits from
   all 9 class art sheets around the full wheel**, half-faded except the active
   ascendancy, and swaps the centre portrait to the selected ascendancy. The
   detached ascendancy subgraphs sit under their own portraits exactly as in

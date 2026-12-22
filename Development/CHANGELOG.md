@@ -1,5 +1,59 @@
 # Changelog
 
+## Unreleased — after 1.0.32, feedback round 3c: PoE2 orbit parser fix + bigger always-visible similar-node rings (2026-12-22)
+
+### User feedback
+
+- PoE2: **points around the middle were still missing**, the extra stat points
+  around ascendancies were missing and connectors were still all over the
+  place. The correct PoB2 reference screenshots show dense central rings and
+  small attribute/stat clusters hugging each ascendancy.
+- Clarified that the "extra markers" around nodes are **Highlight similar on
+  hover** rings: they should be big, clearly visible circles around all the
+  other similar nodes too.
+
+### Root cause and fix
+
+- **PoE2 scalar parser bug:** `build-poe2-pob-tree-data.mjs` matched top-level
+  node fields with `/\n\s*orbit=/`. Because `\s*` crosses newlines, for nodes
+  that had a connection like `connections={ ... orbit=7 }` the nested
+  connection orbit overwrote the node's own `orbit=0` field. 3,282 of 5,421
+  nodes therefore got the wrong orbit radius (up to 2,160 units off): central
+  ring nodes and attribute points were displaced/covered by the class art and
+  connectors re-radiated from wrong points. The matcher now requires exactly
+  three tabs (`\n\t\t\torbit=`) so only direct node fields are parsed.
+  Regenerated PoE2 data: verified **0 mismatches / 5,421 nodes** against
+  PoB2's own groups + orbitIndex coordinates (previous 3,282 mismatches).
+  Example fixed nodes: `Life Flask Charges` (16) now `(15805.431, 4953.216)`
+  orbit 0 (was orbit 7 / y 4702.216); `Acolyte of Chayula` (74) now
+  `(16747.362, -2258.248)` orbit 9. Max connector is now **2,256** units
+  (was 3,130 after round 3b, 22,613 in round 3a); 0 edges >3,000.
+- **Larger similar-node rings (`builds.js`):** similar-group highlight is now
+  drawn as a two-pass ring: dark halo radius **1.40×** (width 1.6, alpha .95)
+  plus bright `#ffc15c` circle radius **1.34×** (width 1.05, alpha 1,
+  shadow blur 6) instead of the old small 1.08× thin ring. Every similar node
+  (allocated or not, any art) gets the same big clearly readable circle.
+
+### Verification (round 3c)
+
+- Unit tests **699/699**, audit **129**, syntax/diff checks clean. Updated
+  PoE2 regression assertions for node 16 / 74 / 770 and exact coordinates;
+  all 5,421 generated coordinates compare equal with PoB2's tree.lua.
+- Source preview: PoE2 full tree now 5,421 nodes/4,985 icon sprites/435
+  mastery art, 82 allocated/81 allocated edges, all-class ascendancy ring,
+  Canvas 930×953; zoom 596% shows the real dense class portrait and correctly
+  joined arcs. No page errors.
+- **Source smoke (`source-smoke-round3c.out`):** exit 0, `SMOKE_OK`, **95 shots
+  / 0 renderer errors**, price 206/35 ms, builds/rapidBuy/quickSearch/warAtlas
+  true, hotkey failures 0. Local rebuild produced
+  `dist\Nyxih-1.0.32-setup.exe` **165,554,119 bytes**, silent install exit 0,
+  installed 1.0.32.0; packaged `builds.js`, `overlay-bundles.js` and exact
+  `data/poe2/passive-tree-dots.json` byte-match source. Installed smoke result
+  `installed-smoke-round3c.out`: exit 0, `SMOKE_OK`, **95 shots / 0 renderer
+  errors**, price 261/44 ms, buildsSmokeOk/rapidBuySmokeOk/quickSearchOk/
+  warAtlasOk true, hotkey failures 0. Isolated smoke profiles; no real user
+  state changed.
+
 ## Unreleased — after 1.0.32, feedback round 3b: exact PoB passive-tree layout for both games (2026-12-22)
 
 ### User feedback / observed wrong layout

@@ -64,6 +64,10 @@ test('PoE1 ships the full PoB/GGG passive tree design: art sheets, class backgro
   const byId2 = new Map(tree2.nodes.map((node) => [node[0], node]));
   assert.deepEqual(byId2.get(2211).slice(1, 3), [10101.624, -2642.424], 'Herald Damage is at PoB2 group 1887, not the old mispositioned group');
   assert.deepEqual(byId2.get(2211).slice(8, 11), [1887, 7, 3]);
+  assert.deepEqual(byId2.get(16).slice(1, 3), [15805.431, 4953.216], 'nested connection.orbit must not overwrite the node orbit');
+  assert.deepEqual(byId2.get(16).slice(8, 11), [1999, 0, 0]);
+  assert.deepEqual(byId2.get(74).slice(1, 3), [16747.362, -2258.248]);
+  assert.deepEqual(byId2.get(770).slice(1, 3), [-9517.519, -13197.509]);
   assert.equal(byId2.get(59)[8], 1540, 'Incessant Cacophony uses PoB2 group 1540');
   assert.equal(tree2.nodes.filter((node) => tree2.kinds[node[3]] === 'ascendancy-start').length, 26);
   assert.equal(tree2.nodes.filter((node) => tree2.kinds[node[3]] === 'class-start').length, 6);
@@ -125,4 +129,6 @@ test('Items and Skill Gems are one page and the Builds header is pinned above an
   assert.match(css, /\.pb-main-top \{ flex:\s*none;/);
   assert.match(css, /\.pb-main-scroll \{[^}]*overflow-y:\s*auto/s);
   assert.match(css, /\.pb-gems-inline \{[^}]*border-top:/s);
+  assert.match(script, /'rgba\(16, 8, 2, 0\.92\)', 1\.6, 0, 0\.95, 1\.4/, 'similar-node highlights have a large dark halo');
+  assert.match(script, /'#ffc15c', 1\.05, 6, 1, 1\.34/, 'similar-node highlights have a large bright orange ring');
 });

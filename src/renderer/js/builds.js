@@ -1959,7 +1959,10 @@ function drawTreeArtLegacy() {
     ctx.restore();
   };
   for (const entry of similar) {
-    if (entry.index !== runtime.hoverIndex) ring(entry, '#ffb45c', 0.7, 5, 0.9, 1.08);
+    if (entry.index !== runtime.hoverIndex) {
+      ring(entry, 'rgba(16, 8, 2, 0.92)', 1.6, 0, 0.95, 1.4);
+      ring(entry, '#ffc15c', 1.05, 6, 1, 1.34);
+    }
   }
   for (const entry of entries) {
     if (runtime.searchMatches.has(entry.index)) ring(entry, '#5ed9ff', 0.74, 5, 0.96, 1.09);
@@ -2185,7 +2188,10 @@ function drawTreeArt() {
     ctx.restore();
   };
   for (const entry of similar) {
-    if (entry.index !== runtime.hoverIndex) ring(entry, '#ffb45c', 0.7, 5, 0.9, 1.08);
+    if (entry.index !== runtime.hoverIndex) {
+      ring(entry, 'rgba(16, 8, 2, 0.92)', 1.6, 0, 0.95, 1.4);
+      ring(entry, '#ffc15c', 1.05, 6, 1, 1.34);
+    }
   }
   for (const entry of entries) {
     if (runtime.searchMatches.has(entry.index)) ring(entry, '#5ed9ff', 0.74, 5, 0.96, 1.09);

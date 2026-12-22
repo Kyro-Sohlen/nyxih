@@ -61,7 +61,10 @@ function tableText(block, key, indentTabs = 3) {
 }
 
 function scalar(block, key) {
-  const match = block.match(new RegExp(`\\n\\s*${key}=([^\\n]+)`));
+  // Only a direct node field (exactly three tabs), never a same-named key
+  // inside connections={} / nodeOverlay={} (e.g. connection orbit=7 must not
+  // overwrite the node's own orbit=0).
+  const match = block.match(new RegExp(`\\n\\t\\t\\t${key}=([^\\n]+)`));
   if (!match) return undefined;
   const raw = match[1].trim().replace(/,$/, '');
   if (raw === 'true') return true;
