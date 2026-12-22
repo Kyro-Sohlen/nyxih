@@ -1,5 +1,21 @@
 # Changelog
 
+## Release 1.0.41 — round 3u: gem level/quality inline with the “Gem” line; apply the socket filter to gem queries
+
+- Moved gem Level and Quality inline fields out of the subtitle row and onto
+  the `item-rarity-line` directly alongside the `Gem` label (same flex row as
+  sockets remain below). Red corrupted `(+1)/(−1)` stays immediately after
+  the level; percent sign tightened to the quality value.
+- **Verification 1.0.41:** full tests **706/706**, audit129; actual price-window harness screenshot verified `Gem Level 20 (+1) Quality 20%` on one rarity row with sockets/corrupted beneath; live GGG query for Barrage gem_level17–21 corrupted+quality20 gave 48 listings with gem_sockets min4 and 37 with min5 (official filter works). Local NSIS **182,798,665 bytes** installed1.0.41.0; packaged client/overlay/price match; installed smoke `installed-smoke-round3u.out` exit0 SMOKE_OK.
+- **PoE2 gem socket filter:** the PoE2 gem fast path now honours
+  `socketEnabled` and sends the official Miscellaneous filter
+  `misc_filters.filters.gem_sockets { min: value }` (value from
+  `mins['socket.count']`, fallback item socket count). The initial try used
+  equipment `total_augment_sockets`, which live GGG returns zero for gems;
+  verified `gem_sockets min5` returns 37 listings vs 48 for min4 on the same
+  Barrage query. Echoing “5” now actually excludes 4-socket listings.
+  `priceGem` receives `socketEnabled` from `priceCheck`.
+
 ## Release 1.0.40 — round 3t: simplify gem Price Check UI; signed corruption listing filter and Open in Trade query
 
 - **Removed Item Intelligence text from the Price Check panel** (the facts object

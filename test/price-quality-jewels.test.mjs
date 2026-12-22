@@ -199,5 +199,6 @@ test('PoE2 corrupted gem includes +1 level from corruption in its total gemLevel
   assert.match(clientSource, /corrupted: \{ option: corruptedOnly \|\| item\.corrupted \? 'true' : 'false' \}/);
   assert.match(clientSource, /max: Math\.max\(effectiveLevel, gemPotentialLevel\)/);
   assert.match(clientSource, /miscFilters\.quality = \{ min: effectiveQuality \}/);
+  assert.match(clientSource, /miscFilters\.gem_sockets = \{ min: socketMinimum \}/);
   assert.match(clientSource, /potentialLevel: gemPotentialLevel/);
 });

@@ -1237,6 +1237,12 @@
   gap: 2px;
   color: var(--muted);
 }
+.gem-inline-meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+}
 .gem-inline-input {
   width: 2.7ch;
   min-width: 1.5ch;
@@ -1246,6 +1252,9 @@
 .gem-corrupt-bonus {
   color: var(--danger);
   font-weight: 700;
+}
+.gem-percent {
+  margin-left: -2px;
 }
 
 .inline-socket .inline-ilvl-input:disabled,

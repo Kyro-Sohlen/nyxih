@@ -3717,7 +3717,8 @@ async function priceGem(
     corruptedOnly = false,
     nonCorruptedOnly = false,
     gemLevelOverride,
-    gemQualityOverride
+    gemQualityOverride,
+    socketEnabled = false
   } = {}
 ) {
   game = normalizeGame(game);
@@ -3765,6 +3766,12 @@ async function priceGem(
     }
     if (!uncut && !support && !metaCategory && Number.isFinite(effectiveQuality) && effectiveQuality > 0) {
       miscFilters.quality = { min: effectiveQuality };
+    }
+    if (!uncut && !support && !metaCategory && socketEnabled) {
+      const socketMinimum = Number.isFinite(Number(mins?.['socket.count']))
+        ? Math.max(0, Math.round(Number(mins['socket.count'])))
+        : Array.isArray(item.sockets) ? item.sockets.length : 0;
+      if (socketMinimum > 0) miscFilters.gem_sockets = { min: socketMinimum };
     }
     query.filters.misc_filters = { filters: miscFilters };
     const result = await priceWithBody(item, {
@@ -4680,7 +4687,8 @@ async function priceCheck({
     corruptedOnly: effectiveCorruptedOnly,
     nonCorruptedOnly,
     gemLevelOverride,
-    gemQualityOverride
+    gemQualityOverride,
+    socketEnabled
   });
   }
   if (game === 'poe1' && /^wombgifts$/i.test(item.itemClass || '')) {

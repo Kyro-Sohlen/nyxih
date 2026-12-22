@@ -1362,14 +1362,14 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
   const gemQualityEditor = gemItem && Number.isFinite(Number(gemQualityValue))
     ? `<span class="inline-gem-quality">
          <span>Quality</span>
-         <input class="inline-ilvl-input gem-inline-input" type="number" min="0" max="100" step="1" value="${esc(gemQualityValue)}" data-gem-edit="quality" aria-label="Gem Quality" />
-         <span>%</span>
+         <input class="inline-ilvl-input gem-inline-input" type="number" min="0" max="100" step="1" value="${esc(gemQualityValue)}" data-gem-edit="quality" aria-label="Gem Quality" /><span class="gem-percent">%</span>
        </span>`
+    : '';
+  const gemInlineMeta = gemLevelEditor || gemQualityEditor
+    ? `<span class="gem-inline-meta">${gemLevelEditor}${gemQualityEditor}</span>`
     : '';
   const subtitleParts = [
     { html: ilvlEditor, kind: 'ilvl' },
-    { html: gemLevelEditor, kind: 'gem-level' },
-    { html: gemQualityEditor, kind: 'gem-quality' },
     { html: socketEditor, kind: 'socket' },
     { html: qualityEditor, kind: 'quality' },
     { html: linksEditor, kind: 'links' },
@@ -1416,6 +1416,7 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
         <div class="item-title-copy">
           <div class="item-title-line item-rarity-line">
             ${rarityControlHtml(result, ctx)}
+            ${gemInlineMeta}
             ${maxIlvlControlHtml(result, ctx)}
           </div>
           <div class="muted small item-subtitle">${subtitle}</div>
