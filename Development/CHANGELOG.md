@@ -1,5 +1,22 @@
 # Changelog
 
+## Release 1.0.51 — round 4e: close official trade-stat coverage to zero gaps in both games
+
+- Rebuilt both local matrix databases from the refreshed official GGG trade
+  dictionaries (`build-poe2-matrix-db.mjs`, `build-matrix-db.mjs`), importing
+  all previously listed missing IDs and dropping stale IDs via the existing
+  authoritative rebuild path — no hand-edited guesses.
+- Coverage audit now reports:
+  - PoE2: 9,462 official / 9,462 local, **0 missing, 0 stale**.
+  - PoE1: 18,459 official / 18,459 local, **0 missing, 0 stale**.
+- This resolves the 95 PoE2 gaps (optionized `Allocates …` IDs, rune stats,
+  fractured Forgemark/Cost Efficiency, explicit Bleeding immunity) and the
+  4 PoE1 gaps (Delirium reward type, Rage on Hit with Axes/Swords, Harbinger
+  of Storms implicit) by importing official entries at the data-build source.
+- **Verification 1.0.51:** full tests **710/710**, audit129; local NSIS **182,833,903 bytes** installed1.0.51.0; installed smoke `installed-smoke-round4e.out` exit0 SMOKE_OK; coverage audit **0 missing / 0 stale** both games.
+- Also includes the regression-lab fixture/test files and the previously
+  untracked `unique-relaxation.test.mjs` permanently in git.
+
 ## Release 1.0.50 — round 4d: official trade-stat coverage audit
 
 - Added `scripts/audit-trade-stat-coverage.mjs` / `npm run audit:trade-stats`:

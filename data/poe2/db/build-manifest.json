@@ -3,7 +3,7 @@
   "schemaVersion": 3,
   "dataEra": "1.0",
   "gameDataVersion": "1.0.0c",
-  "builtAt": "2026-12-17T11:26:54.105Z",
+  "builtAt": "2026-12-22T23:30:47.161Z",
   "source": {
     "repository": "PathOfBuildingCommunity/PathOfBuilding-PoE2 v0.26.0 src/Data + preserved local unique layouts",
     "commit": "3d6df1a6600976d50131baa5698e606f31e51db5",
@@ -56,20 +56,20 @@
   "tradeCaches": {
     "items": {
       "mode": "cache",
-      "file": ".tools/refresh/trade-cache-20261217/trade-items-poe2.json",
-      "sha256": "ee66df5d0cc72745d7ffb61e1444d3263d3d6ca36d8094d63c7f9a8660285cdd",
-      "fetchedAt": 1797475611752,
-      "fetchedAtIso": "2026-12-17T02:46:51.752Z",
-      "entries": 4378,
+      "file": "../../../Users/Kyro/AppData/Roaming/Nyxih/cache/trade-items-poe2.json",
+      "sha256": "bf3252ca3e602a442bc099b8973313df06e290321b4157328a7478936a7d7c74",
+      "fetchedAt": 1797948279252,
+      "fetchedAtIso": "2026-12-22T14:04:39.252Z",
+      "entries": 4381,
       "groups": 10
     },
     "stats": {
       "mode": "cache",
-      "file": ".tools/refresh/trade-cache-20261217/trade-stats-poe2.json",
-      "sha256": "58c879d707aec32ea29f5498bf6f2b6eb30755d306b9b6fbccc9678a382dc09b",
-      "fetchedAt": 1797475619498,
-      "fetchedAtIso": "2026-12-17T02:46:59.498Z",
-      "entries": 9447,
+      "file": "../../../Users/Kyro/AppData/Roaming/Nyxih/cache/trade-stats-poe2.json",
+      "sha256": "553b2f0ba89d70ff8cd14b050e6a1e461420eb0f0002a2f197d9195addcc3241",
+      "fetchedAt": 1797948645545,
+      "fetchedAtIso": "2026-12-22T14:10:45.545Z",
+      "entries": 9542,
       "groups": 10
     }
   },
@@ -77,7 +77,7 @@
     "items": 5062,
     "gems": 2476,
     "mods": 12989,
-    "uniques": 830,
+    "uniques": 831,
     "tradeItems": 824
   },
   "expectedUniques": {
@@ -101,5 +101,5 @@
       "Zalatl's Ire"
     ]
   },
-  "databaseSha256": "50b63d9eb3d9a1b36a0689e34e3bf7be9690c02e49c651443d718a4e23bf6f44"
+  "databaseSha256": "235fd8486b0b3847a49de5ed010433e85219e9ccd06b4d07ab793c9a52caebff"
 }
