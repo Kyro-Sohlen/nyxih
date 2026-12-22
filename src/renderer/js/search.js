@@ -2952,11 +2952,11 @@ async function moveSavedItem(id, target = {}) {
   note(target.targetId ? 'Saved searches reordered.' : 'Saved search moved.');
 }
 
-async function loadLeagues() {
+async function loadLeagues(game = state.game) {
   const select = document.getElementById('query-league');
   let leagues = [];
   try {
-    leagues = (await window.nyxih.tradeSearchLeagues()) || [];
+    leagues = (await window.nyxih.tradeSearchLeagues({ game })) || [];
   } catch {
     leagues = [];
   }
@@ -4186,6 +4186,62 @@ document.addEventListener('keydown', (event) => {
   window.nyxih.tradeSearchClose();
 });
 
+/**
+ * Builds can send a query from either game while the Trade Search window is
+ * already open on the other one. Trade Search normally follows Settings, so
+ * switching only the league left the header/results on the old game and a
+ * later Search pressed the old game's endpoint with the new game's league
+ * ("Invalid query"). Rebuild this window for the imported game without
+ * changing the user's global game profile.
+ */
+async function adoptImportedSearchGame(next, preferredLeague = '') {
+  if ((next !== 'poe1' && next !== 'poe2') || next === state.game) return;
+  if (state.live.active || state.live.visible) {
+    try {
+      await stopLive({ silent: true });
+    } catch {
+      /* switching still proceeds */
+    }
+  }
+  state.meta = await window.nyxih.tradeSearchMeta({ game: next });
+  state.game = next;
+  state.league = '';
+  state.filters = {};
+  resetStatGroups();
+  closeStatGroupMenu();
+  suggestionsEl.hidden = true;
+  state.itemKind = null;
+  state.lastResult = null;
+  state.lastUrl = null;
+  state.lastListings = [];
+  state.lastPayloadKey = '';
+  state.lastSearchLabel = '';
+  state.importedQuery = null;
+  state.lastSearchPayload = null;
+  state.sortKey = '';
+  state.sortDir = -1;
+  state.sortModKey = '';
+  state.live = freshLiveState();
+  state.liveHitIds.clear();
+  if (queryNameEl) queryNameEl.value = '';
+  if (itemSuggestionsEl) itemSuggestionsEl.hidden = true;
+  clearSearchError();
+  syncGameBranding();
+  renderEmptyResults();
+  const saved = await window.nyxih.getState();
+  const settings = saved?.settings || {};
+  state.league =
+    preferredLeague ||
+    settings.trade?.leagues?.[next] ||
+    (settings.trade?.game === next ? settings.trade?.league : '') ||
+    '';
+  await loadLeagues(next);
+  setFiltersCollapsed(false);
+  renderStats();
+  enhanceSelects(document.querySelector('.search-fields'));
+  syncSelects();
+}
+
 async function runImportedQuery(payload) {
   const queryBody =
     payload.queryBody && payload.queryBody.query
@@ -4196,6 +4252,12 @@ async function runImportedQuery(payload) {
   if (!queryBody) {
     note('Nothing to open in Trade.');
     return;
+  }
+  if (
+    (payload.game === 'poe1' || payload.game === 'poe2') &&
+    payload.game !== state.game
+  ) {
+    await adoptImportedSearchGame(payload.game, payload.league || '');
   }
   if (searchOperationActive()) {
     // A second "Open in Trade" can arrive while the first import/search is
@@ -4482,9 +4544,11 @@ async function initializeSearch(payload = null) {
   renderSearchLoading('init');
   note('');
   try {
-    const meta = await window.nyxih.tradeSearchMeta();
+    const requestedGame =
+      payload?.game === 'poe1' || payload?.game === 'poe2' ? payload.game : null;
+    const meta = await window.nyxih.tradeSearchMeta(requestedGame ? { game: requestedGame } : {});
     state.meta = meta;
-    state.game = meta.game || 'poe2';
+    state.game = requestedGame || meta.game || 'poe2';
     syncGameBranding();
     const saved = await window.nyxih.getState();
     const settings = saved?.settings || {};
@@ -4492,10 +4556,11 @@ async function initializeSearch(payload = null) {
     // No saved choice yet -> loadLeagues picks the first (current challenge)
     // league instead of silently searching Standard.
     state.league =
+      (requestedGame ? payload.league : '') ||
       settings.trade?.leagues?.[state.game] ||
       (settings.trade?.game === state.game ? settings.trade?.league : '') ||
       '';
-    await loadLeagues();
+    await loadLeagues(state.game);
     setFiltersCollapsed(false);
     renderStats();
     enhanceSelects(document.querySelector('.search-fields'));

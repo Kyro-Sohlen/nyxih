@@ -234,7 +234,7 @@ function registerIpc(ctx) {
               corruptedOnly: Boolean(gem.corrupted),
               nonCorruptedOnly: !gem.corrupted
             }
-          : {})
+          : { allStats: true })
       });
       if (!result || result.ok === false || !result.queryBody) {
         return {

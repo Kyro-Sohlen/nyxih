@@ -185,9 +185,9 @@ test('trade search cards use the three-column GGG layout with hover tiers and na
     ['spear', /--art-pct:\s*80%;[\s\S]*?--art-min-h:\s*120px;[\s\S]*?--art-max-h:\s*280px;/],
     ['one-hand', /--art-pct:\s*48%;[\s\S]*?--art-min-h:\s*100px;[\s\S]*?--art-max-h:\s*150px;/],
     ['armour', /--art-pct:\s*56%;[\s\S]*?--art-min-h:\s*112px;[\s\S]*?--art-max-h:\s*180px;/],
-    ['ring', /--art-pct:\s*8%;[\s\S]*?--art-min-h:\s*22px;[\s\S]*?--art-max-h:\s*25px;/],
-    ['amulet', /--art-pct:\s*10%;[\s\S]*?--art-min-h:\s*24px;[\s\S]*?--art-max-h:\s*30px;/],
-    ['belt', /--art-pct:\s*18%;[\s\S]*?--art-min-h:\s*40px;[\s\S]*?--art-max-h:\s*48px;/],
+  ['ring', /--art-pct:\s*22%;[\s\S]*?--art-min-h:\s*44px;[\s\S]*?--art-max-h:\s*52px;/],
+  ['amulet', /--art-pct:\s*22%;[\s\S]*?--art-min-h:\s*46px;[\s\S]*?--art-max-h:\s*54px;/],
+  ['belt', /--art-pct:\s*22%;[\s\S]*?--art-min-h:\s*46px;[\s\S]*?--art-max-h:\s*54px;/],
     ['gem', /--art-pct:\s*24%;[\s\S]*?--art-min-h:\s*56px;[\s\S]*?--art-max-h:\s*72px;/]
   ]) {
     assert.match(css, new RegExp(`\\.result-card\\.ggg-card \\.ggg-item\\.art-${bucket} \\{[^}]*${body.source}`), `art-${bucket} bucket proportions`);
@@ -415,10 +415,10 @@ test('rarity tinting, centred rune sockets, granted skills, league default and O
     ['boots', /--art-pct:\s*34%;[\s\S]*?--art-min-h:\s*88px;[\s\S]*?--art-max-h:\s*100px;/],
     ['flask', /--art-pct:\s*34%;[\s\S]*?--art-min-h:\s*88px;[\s\S]*?--art-max-h:\s*100px;/],
     ['shield', /--art-pct:\s*30%;[\s\S]*?--art-min-h:\s*80px;[\s\S]*?--art-max-h:\s*92px;/],
-    ['belt', /--art-pct:\s*18%;[\s\S]*?--art-min-h:\s*40px;[\s\S]*?--art-max-h:\s*48px;/],
-    ['ring', /--art-pct:\s*8%;[\s\S]*?--art-min-h:\s*22px;[\s\S]*?--art-max-h:\s*25px;/],
-    ['amulet', /--art-pct:\s*10%;[\s\S]*?--art-min-h:\s*24px;[\s\S]*?--art-max-h:\s*30px;/],
-    ['jewel', /--art-pct:\s*9%;[\s\S]*?--art-min-h:\s*22px;[\s\S]*?--art-max-h:\s*28px;/],
+  ['belt', /--art-pct:\s*22%;[\s\S]*?--art-min-h:\s*46px;[\s\S]*?--art-max-h:\s*54px;/],
+  ['ring', /--art-pct:\s*22%;[\s\S]*?--art-min-h:\s*44px;[\s\S]*?--art-max-h:\s*52px;/],
+  ['amulet', /--art-pct:\s*22%;[\s\S]*?--art-min-h:\s*46px;[\s\S]*?--art-max-h:\s*54px;/],
+  ['jewel', /--art-pct:\s*20%;[\s\S]*?--art-min-h:\s*42px;[\s\S]*?--art-max-h:\s*50px;/],
     ['gem', /--art-pct:\s*24%;[\s\S]*?--art-min-h:\s*56px;[\s\S]*?--art-max-h:\s*72px;/],
     ['rune', /--art-pct:\s*16%;[\s\S]*?--art-min-h:\s*40px;[\s\S]*?--art-max-h:\s*47px;/],
     ['map', /--art-pct:\s*22%;[\s\S]*?--art-min-h:\s*56px;[\s\S]*?--art-max-h:\s*66px;/],

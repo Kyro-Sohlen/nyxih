@@ -1087,8 +1087,8 @@ check(
     // the row, rings/amulets/jewels are tiny, and the art slot is unframed.
     read('src/renderer/styles/search-ggg.css').includes('.result-card.ggg-card .ggg-item.art-two-hand { --art-pct: 80%; --art-min-h: 120px; --art-max-h: 280px; }') &&
     read('src/renderer/styles/search-ggg.css').includes('.result-card.ggg-card .ggg-item.art-armour { --art-pct: 56%; --art-min-h: 112px; --art-max-h: 180px; }') &&
-    read('src/renderer/styles/search-ggg.css').includes('.result-card.ggg-card .ggg-item.art-ring { --art-pct: 8%; --art-min-h: 22px; --art-max-h: 25px; }') &&
-    read('src/renderer/styles/search-ggg.css').includes('.result-card.ggg-card .ggg-item.art-belt { --art-pct: 18%; --art-min-h: 40px; --art-max-h: 48px; }') &&
+      read('src/renderer/styles/search-ggg.css').includes('.result-card.ggg-card .ggg-item.art-ring { --art-pct: 22%; --art-min-h: 44px; --art-max-h: 52px; }') &&
+      read('src/renderer/styles/search-ggg.css').includes('.result-card.ggg-card .ggg-item.art-belt { --art-pct: 22%; --art-min-h: 46px; --art-max-h: 54px; }') &&
     read('src/renderer/styles/search-ggg.css').includes('height: clamp(var(--art-min-h), var(--art-pct), var(--art-max-h))') &&
     read('src/renderer/styles/search-ggg.css').includes('border: 0;\n  border-radius: 0;\n  background: transparent;') &&
     read('test/search-card.test.mjs').includes('small item art follows GGG item-class buckets') &&

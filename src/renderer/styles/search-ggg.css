@@ -827,10 +827,13 @@
 .result-card.ggg-card .ggg-item.art-shield { --art-pct: 30%; --art-min-h: 80px; --art-max-h: 92px; }
 .result-card.ggg-card .ggg-item.art-focus { --art-pct: 30%; --art-min-h: 80px; --art-max-h: 92px; }
 .result-card.ggg-card .ggg-item.art-quiver { --art-pct: 36%; --art-min-h: 84px; --art-max-h: 104px; }
-.result-card.ggg-card .ggg-item.art-belt { --art-pct: 18%; --art-min-h: 40px; --art-max-h: 48px; }
-.result-card.ggg-card .ggg-item.art-ring { --art-pct: 8%; --art-min-h: 22px; --art-max-h: 25px; }
-.result-card.ggg-card .ggg-item.art-amulet { --art-pct: 10%; --art-min-h: 24px; --art-max-h: 30px; }
-.result-card.ggg-card .ggg-item.art-jewel { --art-pct: 9%; --art-min-h: 22px; --art-max-h: 28px; }
+/* One inventory cell is ~48px. Rings/amulets/jewels were 22–30px (half that),
+   while belts were capped as if they were half-height art. Use the real
+   in-game footprint: 1x1 small jewellery ~48px, belt 2x1 ~48px tall. */
+.result-card.ggg-card .ggg-item.art-belt { --art-pct: 22%; --art-min-h: 46px; --art-max-h: 54px; }
+.result-card.ggg-card .ggg-item.art-ring { --art-pct: 22%; --art-min-h: 44px; --art-max-h: 52px; }
+.result-card.ggg-card .ggg-item.art-amulet { --art-pct: 22%; --art-min-h: 46px; --art-max-h: 54px; }
+.result-card.ggg-card .ggg-item.art-jewel { --art-pct: 20%; --art-min-h: 42px; --art-max-h: 50px; }
 .result-card.ggg-card .ggg-item.art-charm { --art-pct: 24%; --art-min-h: 64px; --art-max-h: 76px; }
 .result-card.ggg-card .ggg-item.art-talisman { --art-pct: 34%; --art-min-h: 88px; --art-max-h: 94px; }
 .result-card.ggg-card .ggg-item.art-rune { --art-pct: 16%; --art-min-h: 40px; --art-max-h: 47px; }

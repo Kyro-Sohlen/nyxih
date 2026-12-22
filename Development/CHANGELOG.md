@@ -1,5 +1,39 @@
 # Changelog
 
+## Unreleased — after 1.0.32, feedback round 3: full PoE1/PoE2 GGG tree design, pinned header, merged Items & Gems, real flask bottles, all Trade stats, Trade icon sizes, game-safe imports (2026-12-22)
+
+### Requested
+
+- The tree still was not right: PoE1 showed dots, the middle/class artwork was
+  missing and the chosen ascendancy should be present as in GGG/PoB. The user
+  asked to port the full passive-tree design from PoB 1 and 2 for both games.
+- The Builds upper pane scrolled away with the content; it should always stay
+  visible with scrolling only in the content area.
+- Items and Skill Gems should be one page, with the gems shown below the items.
+- A real PoE1 build still showed tiny/odd flask art; the flask design was not
+  fixed and the three-item strip looked wrong.
+- Trade stats were missing (Strength, Endurance Charges, etc.) from Builds
+  Trade searches; Trade Search item icons were too small; and pressing Search
+  after a cross-game Builds import showed **Invalid query**.
+
+### Fixes
+
+- **Full PoE1 GGG art (`src/renderer/js/builds.js`, new `scripts/build-poe1-tree-art-manifest.mjs`, `data/poe1/tree-art.json`, `src/renderer/assets/tree-poe1/` 8.87 MiB):** parsed PoB Community's installed TreeData 3_29 `sprites.lua` and copied the official art: active/inactive skill icon sheets, frame sheet, mastery sheet, group/start background sheet, ascendancy + 13 bloodline portrait sheets, and six class illustrations (`BackgroundStr/Dex/Int/StrDex/StrInt/DexInt`). PoE1 now renders with the real design: large class illustration behind the tree, **37 ascendancy medallion portraits in the outer ring**, the selected ascendancy bright (dataset shows 1 selected), other ascendancies dimmed, 3,032 node icons from GGG sheets, 315 mastery icons, ornate group backgrounds (large groups use PoB's mirrored half-background), active/inactive art, character-start art and frames. Renderer is now game-aware with per-game manifest/image caches; PoE1 no longer falls back to dots.
+  - **PoE2 completion:** `data/poe2/tree-art.json` now also stores class/ascendancy portrait coordinates from PoB 1_0 `classes`; the selected ascendancy uses its own Class1–3 centre portrait, and the current class's ascendancy medallions are drawn around the tree with the chosen one bright. Existing node/frames/mastery art unchanged.
+- **Pinned upper pane:** `.pb-main` is a flex column with `overflow:hidden`; `renderMain` wraps source bar + build header + presets + tabs in `.pb-main-top` (`flex:none`) and only `#pb-main-scroll` scrolls. PoE1 preview: header top was 65px before and after scrolling the content; `window.scrollY` 0 and `headerInsideScroll:false`.
+- **Merged Items & Gems:** tabs are now `Items & Gems` (count = items + gems), `Passive Tree`, `Notes` (3 tabs, no separate gems tab). `renderMain` puts `renderGems` under `renderItems` in a `.pb-gems-inline` section, hydrates gem info on the Items page, and maps an old `state.tab='gems'` to `items`. Preview actual PoE1 build shows 30 Items & Gems count and 15 gem rows below the paper doll.
+- **PoE1 flask art root cause/fix (`scripts/build-poe1-flask-icons.py`, `data/poe1/flask-icons.json`, `data/poe1/flask-icons/` ~1.87 MiB):** the PoE1 CDN flask files are **234×156 three-panel sprite strips** `[complete overlay][glass][liquid]`, not bottle icons; our `<img>` displayed the whole strip as 3 tiny objects (bottle + green liquid). The script downloads the 58 base + 45 unique flask/tincture URLs and composites the three layers once into **96 single 78×156 PNG bottles**. `build-icons.js` resolves PoE1 flasks to `nyxih-icon://base/poe1-flask-*`; the main protocol serves those from `data/poe1/flask-icons/`. Preview of the user's actual PoB build now shows five real bottle icons at natural 78×156, rendered 42×90 inside 52×100 slots.
+- **All Builds Trade stats (`trade/client.js`, `main/ipc.js`):** Builds item trades now pass `allStats:true`; every resolved stat group starts enabled instead of the curated rare default that silently unticked Strength, Endurance Charges, etc. If the exact all-stats query has zero listings, a Builds-only fallback relaxes only numeric minima to presence **keeping all stat rows in the query**; Blood Loop now returns 7 listings with all 6 stats applied, including `+# to Minimum Endurance Charges` and `#% chance to gain an Endurance Charge on Kill`. Regular in-game Price Check defaults are unchanged.
+- **Trade listing icon sizes (`search-ggg.css`):** rings 22–25 → **44–52 px**, amulets 24–30 → **46–54 px**, jewels 22–28 → **42–50 px**, belts 40–48 → **46–54 px**, matching roughly one in-game inventory cell (~48 px) instead of half-size icons.
+- **Invalid query root cause/fix (`search.js`, `main.js`, preload):** an already-open Trade Search window was initialised on PoE2; a PoE1 Builds import changed only its league/filters to Covens while the header/meta/state remained PoE2. The imported query ran with payload game PoE1, but pressing Search again used PoE2 endpoint + Covens → GGG "Invalid query". Trade Search `meta`/`leagues` IPC now accept an explicit game; `initializeSearch(payload)` respects an imported game; new `adoptImportedSearchGame(next, preferredLeague)` rebuilds the open window's meta, league list, header/title and cleared old state before importing a query from the other game, without changing the global Settings profile. Smoke now sends a PoE1 query into an open PoE2 Search with a stubbed network call and verifies the header/title, Covens league, accessory.ring category and backend game.
+
+### Verification
+
+- **Unit tests: 699/699** after adding `test/builds-round3.test.mjs` (full PoE1/PoE2 art manifests, 78×156 flask PNGs, local flask resolution, allStats Endurance/Strength, merged layout/pinned CSS) and updating old card-size/game-meta expectations. Audit **129**. No data/validation errors.
+- Source previews: PoE1 actual build (`impeding doom.xml`) — 3,059 nodes, 49 allocated, 3,032 icon sprites, 315 masteries, **37 ascendancy portraits / 1 selected**, class background, no SVG; paper-doll flasks all 78×156 local art; merged Items & Gems page; pinned header (top 65px before/after scrolling, window scrollY 0). PoE2 preview — 5,152 nodes / 4,763 icons / 351 mastery art, 596% art view, hover 2→0→2, search 2, zoom/pan; no page errors.
+- **Source smoke (`source-smoke-round3.out`):** exit 0, **`SMOKE_OK`**, **95 shots**, **0 renderer errors**, price open 207/56 ms, buildsSmokeOk/rapidBuySmokeOk/quickSearchOk/warAtlasOk all true, Builds tree 5,152 nodes etc, hotkey opened+hidden true, and the new cross-game Builds import check passed (already-open PoE2 Search adopted PoE1/Covens/category from the imported payload, with the network call stubbed). stderr 300 bytes (four harmless registry-query messages).
+- **Local rebuild + install:** `scripts/build-overlay-bundles.mjs` then `scripts/build-installer.ps1` built `dist\Nyxih-1.0.32-setup.exe` at **163,945,573 bytes**; silent install exit 0; installed `Nyxih.exe` ProductVersion **1.0.32.0**. Installed packaged `builds.js`, `overlay-bundles.js`, `tree-poe1/skills-3.jpg`, `data/poe1/tree-art.json` and `flask-icons.json` byte-match source. **Installed smoke (`installed-smoke-round3b.out`): exit 0, `SMOKE_OK`, 95 shots, 0 renderer errors**, price open 256/45 ms, buildsSmokeOk/rapidBuySmokeOk/quickSearchOk/warAtlasOk true, hotkey opened+hidden true (stderr only expected fresh-profile icon-cache misses; no renderer errors). That fresh-profile smoke did not mutate the user's real profile.
+
 ## Unreleased — after 1.0.32, feedback round 2: real GGG art tree, rare Trade, themed dropdowns, item panels, flask sizing, Builds hotkey (2026-12-22)
 
 ### Requested

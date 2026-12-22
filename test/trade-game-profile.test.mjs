@@ -108,7 +108,15 @@ test('Trade Search follows the active game profile, labels the game, and hints a
   assert.match(search, /function gameDisplayName/);
   assert.match(search, /function syncGameBranding/);
   assert.match(search, /function switchSearchGame/);
-  assert.match(search, /state\.game = meta\.game \|\| 'poe2'/);
+  assert.match(search, /state\.game = requestedGame \|\| meta\.game \|\| 'poe2'/);
+  assert.match(search, /async function adoptImportedSearchGame\(next, preferredLeague = ''\)/);
+  assert.match(search, /payload\.game !== state\.game[\s\S]*?await adoptImportedSearchGame\(payload\.game, payload\.league \|\| ''\)/);
+  assert.match(search, /tradeSearchMeta\(\{ game: next \}\)/);
+  assert.match(search, /async function loadLeagues\(game = state\.game\)/);
+  assert.match(main, /tradeSearchMeta: async \(payload = \{\}\) => \{/);
+  assert.match(main, /tradeSearchLeagues: async \(payload = \{\}\) =>/);
+  assert.match(preload, /tradeSearchMeta: \(payload\) => ipcRenderer\.invoke\('nyxih:trade-search:meta', payload \|\| \{\}\)/);
+  assert.match(preload, /tradeSearchLeagues: \(payload\) => ipcRenderer\.invoke\('nyxih:trade-search:leagues', payload \|\| \{\}\)/);
   assert.match(search, /syncGameBranding\(\)/);
   assert.match(search, /window\.nyxih\.onState/);
   assert.match(search, /void switchSearchGame\(next\)/);

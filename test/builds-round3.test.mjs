@@ -1,0 +1,100 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const root = path.resolve(import.meta.dirname, '..');
+const read = (relative) => fs.readFileSync(path.join(root, relative), 'utf8');
+const json = (relative) => JSON.parse(read(relative));
+const { resolveBuildIcons } = require('../src/main/build-icons.js');
+const { preparePobItemText } = require('../src/main/pob.js');
+const { priceCheck } = require('../src/main/trade/client.js');
+
+test('PoE1 ships the full PoB/GGG passive tree design: art sheets, class backgrounds and ascendancy medallions', () => {
+  const art = json('data/poe1/tree-art.json');
+  for (const sheet of ['normalActive', 'normalInactive', 'notableActive', 'notableInactive', 'keystoneActive', 'keystoneInactive', 'mastery', 'frame', 'groupBackground', 'startNode', 'ascendancy']) {
+    assert.ok(art.sheets[sheet], `${sheet} sheet`);
+    assert.ok(Object.keys(art.sheets[sheet].sprites).length > 0, `${sheet} sprites`);
+    const file = path.join(root, 'src', 'renderer', 'assets', 'tree-poe1', art.sheets[sheet].file);
+    assert.ok(fs.existsSync(file) && fs.statSync(file).size > 1000, `${sheet} art file exists`);
+  }
+  assert.ok(Object.keys(art.sheets).filter((name) => /bloodline/i.test(name)).length >= 10, 'alternate bloodline portraits');
+  assert.ok(art.sheets.ascendancy.sprites.ClassesOccultist, 'selected ascendancy portrait is mapped');
+  assert.ok(art.sheets.ascendancy.sprites.ClassesAscendant);
+  for (const cls of ['marauder', 'ranger', 'witch', 'duelist', 'templar', 'shadow']) {
+    const bg = art.classBackgrounds[cls];
+    assert.ok(bg && typeof bg.x === 'number' && typeof bg.y === 'number');
+    assert.ok(fs.existsSync(path.join(root, 'src', 'renderer', 'assets', 'tree-poe1', bg.file)), `${cls} class illustration file`);
+  }
+  assert.equal(art.ascendancyAliases['Chaos Bloodline'], 'Trialmaster');
+  assert.equal(art.ascendancyAliases['Warlock of the Mists'], 'Warlock');
+  const tree = json('data/poe1/passive-tree-dots.json');
+  const kinds = tree.kinds;
+  const masteries = tree.nodes.filter((node) => kinds[node[3]] === 'mastery');
+  assert.ok(masteries.every((node) => art.sheets.mastery.sprites[node[11]]), 'all PoE1 mastery icons resolve');
+  const resolvedIcons = tree.nodes.filter((node) =>
+    ['normalActive', 'notableActive', 'keystoneActive', 'mastery'].some((sheet) => art.sheets[sheet].sprites[node[11]])
+  ).length;
+  assert.ok(resolvedIcons > 3000, 'node icons resolve from the GGG sheets');
+  const poe2 = json('data/poe2/tree-art.json');
+  assert.ok(Object.keys(poe2.classGroups).length >= 9, 'PoE2 class + ascendancy portrait positions');
+  assert.ok(poe2.classGroups.shadow.ascendancies.some((asc) => asc.name === 'Assassin'));
+  assert.ok(poe2.classGroups.witch.ascendancies.some((asc) => asc.name === 'Infernalist'));
+});
+
+test('PoE1 flask sheets are composited into the real in-game bottle and resolved locally', async () => {
+  const flasks = json('data/poe1/flask-icons.json');
+  const quartz = flasks.base['quartz flask'];
+  assert.match(quartz, /^poe1-flask-.*\.png$/);
+  const bytes = fs.readFileSync(path.join(root, 'data', 'poe1', 'flask-icons', quartz));
+  assert.equal(bytes.readUInt32BE(16), 78, 'bottle is one 78px panel, not the 234px strip');
+  assert.equal(bytes.readUInt32BE(20), 156, 'bottle keeps its tall in-game height');
+  const icons = await resolveBuildIcons(
+    [
+      { name: 'Quartz Flask', baseType: 'Quartz Flask', rarity: 'normal' },
+      { name: 'Impairing Eternal Life Flask', baseType: 'Eternal Life Flask', rarity: 'magic' }
+    ],
+    { game: 'poe1', league: '', cacheDir: path.join(os.tmpdir(), `nyxih-r3-icons-${Date.now()}`) }
+  );
+  assert.equal(icons.ok, true);
+  assert.ok(icons.icons.every((url) => url.startsWith('nyxih-icon://base/poe1-flask-')), 'no remote sprite strips are used');
+  assert.notEqual(icons.icons[0], icons.icons[1]);
+});
+
+test('Builds Trade enables every resolved stat on Builds items, including Endurance Charges and attributes', async () => {
+  const raw = 'Rarity: RARE\nBlood Loop\nTopaz Ring\nItem Level: 71\nLevelReq: 48\nImplicits: 1\n+27% to Lightning Resistance\n+1 to Minimum Endurance Charges\n4% chance to gain an Endurance Charge on Kill\n+50 to Strength\n+40 to maximum Life';
+  const prepared = preparePobItemText(raw, 'poe1');
+  assert.equal(prepared.ok, true);
+  const cacheDir = path.join(os.tmpdir(), `nyxih-r3-stats-${Date.now()}`);
+  const result = await priceCheck({ itemText: prepared.text, league: 'Covens', game: 'poe1', cacheDir, previewOnly: true, allStats: true });
+  assert.equal(result.ok, true);
+  const enabled = result.filters.filter((filter) => filter.enabled);
+  assert.ok(enabled.some((filter) => /Minimum Endurance Charges/.test(filter.text)), 'minimum endurance charges is ticked');
+  assert.ok(enabled.some((filter) => /gain an Endurance Charge on Kill/.test(filter.text)), 'charge-on-kill is ticked');
+  assert.ok(enabled.some((filter) => /to Strength/.test(filter.text)), 'strength is ticked');
+  assert.ok(enabled.some((filter) => /maximum Life/.test(filter.text)));
+  const ipc = read('src/main/ipc.js');
+  assert.match(ipc, /: \{ allStats: true \}/);
+  const client = read('src/main/trade/client.js');
+  assert.match(client, /allStats = false/);
+  assert.match(client, /allStats && item\.rarity !== 'unique'[\s\S]*?grouped\.map\(groupKey\)/);
+  assert.match(client, /appliedSpecs = presenceSpecs;[\s\S]{0,80}?rareStatsRelaxed = true;/);
+});
+
+test('Items and Skill Gems are one page and the Builds header is pinned above an internal scroller', () => {
+  const script = read('src/renderer/js/builds.js');
+  const css = read('src/renderer/styles/builds.css');
+  assert.match(script, /\['items', 'Items & Gems', counts\.items \+ counts\.gems\]/);
+  assert.doesNotMatch(script, /\['gems', 'Skill Gems'/);
+  assert.match(script, /<section class="pb-gems-inline" aria-label="Skill Gems">/);
+  assert.match(script, /<div class="pb-main-top">\$\{renderSourceBar\(\)\}/);
+  assert.match(script, /<div class="pb-main-scroll" id="pb-main-scroll"><section class="pb-content"/);
+  assert.match(script, /state\.tab === 'items'[\s\S]{0,180}?void hydrateGemInfo\(build\)/);
+  assert.match(css, /\.pb-main \{[^}]*display:\s*flex;[^}]*flex-direction:\s*column;[^}]*flex:\s*1;[^}]*overflow:\s*hidden;/s);
+  assert.match(css, /\.pb-main-top \{ flex:\s*none;/);
+  assert.match(css, /\.pb-main-scroll \{[^}]*overflow-y:\s*auto/s);
+  assert.match(css, /\.pb-gems-inline \{[^}]*border-top:/s);
+});

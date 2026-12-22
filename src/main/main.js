@@ -5555,7 +5555,9 @@ function registerIconProtocol() {  const { iconsDir } = require('./trade/icon-st
       if (!/^[a-z0-9._-]+\.png$/i.test(name)) return new Response('bad request', { status: 400 });
       const target =
         parsed.hostname === 'base'
-          ? path.join(app.getAppPath(), 'data', 'poe2', 'base-icons', name)
+          ? name.startsWith('poe1-flask-')
+            ? path.join(app.getAppPath(), 'data', 'poe1', 'flask-icons', name)
+            : path.join(app.getAppPath(), 'data', 'poe2', 'base-icons', name)
           : path.join(iconsDir(path.join(app.getPath('userData'), 'cache')), name);
       const data = await fs.promises.readFile(target);
       return new Response(data, {
@@ -6021,12 +6023,28 @@ async function start() {
       return result && typeof result === 'object' ? { ...result, state: mini.state() } : result;
     },
     openMini: () => openStopwatchView(),
-    tradeSearchMeta: async () => {
-      const game = settingsStore.get().gameProfile || 'poe2';
+    tradeSearchMeta: async (payload = {}) => {
+      const current = settingsStore.get();
+      const game =
+        payload?.game === 'poe1' || payload?.game === 'poe2'
+          ? payload.game
+          : current.gameProfile || 'poe2';
       const meta = await searchService.loadMeta(game);
-      return { ...meta, league: settingsStore.get().trade?.league || 'Standard' };
+      return {
+        ...meta,
+        game,
+        league:
+          current.trade?.leagues?.[game] ||
+          (current.trade?.game === game ? current.trade?.league : '') ||
+          'Standard'
+      };
     },
-    tradeSearchLeagues: async () => searchService.leagues(settingsStore.get().gameProfile || 'poe2'),
+    tradeSearchLeagues: async (payload = {}) =>
+      searchService.leagues(
+        payload?.game === 'poe1' || payload?.game === 'poe2'
+          ? payload.game
+          : settingsStore.get().gameProfile || 'poe2'
+      ),
   tradeSearchTravel: async ({ token }) => {
     try {
       if (!(await hasLegacyPoeSession())) {
@@ -6734,7 +6752,8 @@ let searchCardLightOk = false;
   let searchGemCardOk = false;
   let searchHoverOk = false;
   let searchOtherHintOk = false;
-  let searchProfileSwitchOk = false;
+    let searchProfileSwitchOk = false;
+    let searchBuildsGameImportOk = false;
   let searchFeedbackOk = false;
   let accountViewOk = false;
 let warAtlasOk = false;
@@ -9653,6 +9672,80 @@ let priceTrapOk = false;
       if (box) box.hidden = true;
       return ok;
     })()`);
+    // Cross-game Builds import: a PoE1 query sent while the already-open
+    // Trade Search is on PoE2 must switch the whole window (header, league,
+    // metatable and subsequent Search endpoint) to PoE1. Stub only the network
+    // call so this remains deterministic while exercising the real payload path.
+    {
+      const originalSearch = searchService.search;
+      let captured = null;
+      searchService.search = async (params) => {
+        captured = params;
+        return {
+          id: 'smoke-cross-game-import',
+          total: 0,
+          idsTotal: 0,
+          nextOffset: 0,
+          url: 'https://example.test/smoke-cross-game-import',
+          league: params.league,
+          game: params.game,
+          listings: [],
+          whisperReady: 0,
+          travelReady: 0
+        };
+      };
+      try {
+        searchWindow.webContents.send('nyxih:trade-search:open', {
+          queryBody: {
+            query: {
+              status: { option: 'available' },
+              filters: {
+                type_filters: {
+                  filters: { category: { option: 'accessory.ring' }, rarity: { option: 'rare' } }
+                }
+              },
+              stats: []
+            },
+            sort: { price: 'asc' }
+          },
+          league: 'Covens',
+          game: 'poe1',
+          label: 'Smoke cross-game Builds import'
+        });
+        const view = await searchWindow.webContents.executeJavaScript(`(async () => {
+          const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+          const label = () => document.getElementById('search-game-label')?.textContent || '';
+          for (let i = 0; i < 100 && label() !== 'Path of Exile 1'; i += 1) await wait(100);
+          await wait(650);
+          const league = document.getElementById('query-league');
+          const fields = [...document.querySelectorAll('#filters-groups select, #filters-groups input')];
+          const category = fields.find((field) => [...(field.options || [])].some((option) => option.value === 'accessory.ring'));
+          return {
+            label: label(),
+            title: document.title,
+            league: league?.value || '',
+            leagueOptions: [...(league?.options || [])].map((option) => option.value),
+            category: category?.value || '',
+            error: document.querySelector('.search-error:not([hidden])')?.textContent || '',
+            noListings: document.getElementById('results')?.textContent || ''
+          };
+        })()`);
+        searchBuildsGameImportOk = Boolean(
+          view.label === 'Path of Exile 1' &&
+            view.title.includes('Path of Exile 1') &&
+            view.league === 'Covens' &&
+            view.category === 'accessory.ring' &&
+            !view.error &&
+            captured?.game === 'poe1' &&
+            captured?.league === 'Covens'
+        );
+        if (!searchBuildsGameImportOk) {
+          console.log('SMOKE_SEARCH_BUILDS_IMPORT ' + JSON.stringify({ view, capturedGame: captured?.game, capturedLeague: captured?.league }));
+        }
+      } finally {
+        searchService.search = originalSearch;
+      }
+    }
     // Gem listings: sockets, keyword tags and the skill description; no bogus
     // "Item Level: 0" line. Matches the in-game PoE2 trade tooltip for Rain of
     // Blades; rendered here while the profile is Path of Exile 2.
@@ -10197,6 +10290,7 @@ let priceTrapOk = false;
           doll: Boolean(document.querySelector('.pb-paper-doll')),
           localOptions: document.querySelectorAll('#pb-pob-select option[value^="local:"]').length,
           tabs: document.querySelectorAll('[data-build-tab]').length,
+          hasGemsTab: Boolean(document.querySelector('[data-build-tab="gems"]')),
           presets: [...document.querySelectorAll('[data-common-preset] option')].map((option) => option.value),
           activePreset: document.querySelector('[data-common-preset]')?.value || '',
           activeItemSet: document.querySelector('[data-item-set]')?.selectedOptions[0]?.textContent || '',
@@ -10239,7 +10333,7 @@ let priceTrapOk = false;
         await wait(180);
 
         await buildsWindow.webContents.executeJavaScript(
-          "document.querySelector('[data-build-tab=\"gems\"]')?.click(); true"
+          "document.querySelector('[data-build-tab=\"items\"]')?.click(); true"
         );
         let buildsGemsReady = false;
         const buildsGemsStarted = Date.now();
@@ -10417,7 +10511,8 @@ let priceTrapOk = false;
           buildsInitial.doll &&
           !buildsTip.hidden &&
           buildsTip.text.includes('Mjölner') &&
-          buildsInitial.tabs === 4 &&
+          buildsInitial.tabs === 3 &&
+          buildsInitial.hasGemsTab === false &&
           buildsInitial.presets.includes('Leveling') &&
           buildsInitial.presets.includes('Endgame') &&
           buildsInitial.activePreset === 'Endgame' &&
@@ -12664,6 +12759,7 @@ let priceTrapOk = false;
     if (!searchGemCardOk) throw new Error('gem listing card did not show sockets, tags, description and proper stats');
     if (!searchOtherHintOk) throw new Error('PoE1 item search did not point out that Rain of Blades exists in PoE2');
     if (!searchProfileSwitchOk) throw new Error('Trade Search did not follow the game profile switch to PoE2 and back');
+    if (!searchBuildsGameImportOk) throw new Error('Builds import did not switch the already-open Trade Search to the imported game');
     if (!warAtlasOk) throw new Error('War Atlas window did not render its map and ranking');
     if (!buildsSmokeOk) throw new Error('Builds window did not import a PoB2 build and render its presets, gear, gems, tree summary or notes');
     if (!rapidBuySmokeOk) throw new Error('Rapid Buy window did not render its icon-only list, highlight regex or disabled travel row');

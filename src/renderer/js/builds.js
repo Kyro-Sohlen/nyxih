@@ -78,9 +78,9 @@ const gemInfoCache = new Map();
 const gemInfoPending = new Map();
 const treeDataCache = new Map();
 const treeDataPending = new Map();
-let treeArtManifest = undefined;
-let treeArtManifestPromise = null;
-let treeArtFailed = false;
+const treeArtManifests = new Map();
+const treeArtManifestPending = new Map();
+const treeArtFailedGames = new Set();
 let treeArtReadyKey = '';
 const treeArtLoading = new Set();
 const treeImageCache = new Map();
@@ -783,7 +783,7 @@ function hydrateGemInfo(build) {
       gemInfoCache.set(game, { byId: new Map(), byName: new Map() });
     } finally {
       gemInfoPending.delete(game);
-      if (selectedBuild()?.data?.game === game && state.tab === 'gems') renderMain();
+      if (selectedBuild()?.data?.game === game && state.tab === 'items') renderMain();
     }
   })();
   gemInfoPending.set(game, task);
@@ -1031,56 +1031,71 @@ function treeArtKey(build) {
 }
 
 function treeArtFilesFor(build, manifest) {
-  const files = ['skills.webp', 'frame.webp', 'group-background.webp', 'mastery-effect-active.webp'];
+  const game = build?.data?.game === 'poe1' ? 'poe1' : 'poe2';
   const cls = String(build?.data?.build?.className || '').toLowerCase();
+  if (game === 'poe1') {
+    const files = [
+      'skills-3.jpg', 'skills-disabled-3.jpg', 'frame-3.png', 'group-background-3.png',
+      'mastery-3.png', 'ascendancy-3.webp', 'bloodline-3.webp', 'background-3.png'
+    ];
+    const background = manifest?.classBackgrounds?.[cls];
+    if (background?.file) files.push(background.file);
+    return files;
+  }
+  const files = ['skills.webp', 'frame.webp', 'group-background.webp', 'mastery-effect-active.webp'];
   const background = manifest?.classBackgrounds?.[cls];
   if (background?.file) files.push(background.file);
   return files;
 }
 
-function loadTreeImage(file) {
-  if (treeImagePromises.has(file)) return treeImagePromises.get(file);
+function loadTreeImage(game, file) {
+  const key = `${game}/${file}`;
+  if (treeImagePromises.has(key)) return treeImagePromises.get(key);
   const promise = new Promise((resolve) => {
     const img = new Image();
     img.decoding = 'async';
     img.onload = () => resolve(img);
     img.onerror = () => resolve(null);
-    img.src = `./assets/tree-poe2/${file}`;
-    treeImageCache.set(file, img);
+    img.src = `./assets/tree-${game}/${file}`;
+    treeImageCache.set(key, img);
   });
-  treeImagePromises.set(file, promise);
+  treeImagePromises.set(key, promise);
   return promise;
 }
 
 function hydrateTreeArt(build) {
-  if (!build || treeArtFailed) return;
+  const game = build?.data?.game === 'poe1' ? 'poe1' : 'poe2';
+  if (!build || treeArtFailedGames.has(game)) return;
   const key = treeArtKey(build);
-  if (treeArtReadyKey === key && treeArtManifest) return;
+  if (treeArtReadyKey === key && treeArtManifests.get(game)) return;
   if (treeArtLoading.has(key)) return;
   treeArtLoading.add(key);
   (async () => {
     try {
-      if (treeArtManifest === undefined) {
-        if (!treeArtManifestPromise) {
-          treeArtManifestPromise = Promise.resolve(window.nyxih?.pobTreeArt?.({ game: 'poe2' }))
+      let manifest = treeArtManifests.get(game);
+      if (manifest === undefined) {
+        if (!treeArtManifestPending.has(game)) {
+          const pending = Promise.resolve(window.nyxih?.pobTreeArt?.({ game }))
             .then((result) => (result?.ok && result.sheets ? result : null))
             .catch(() => null);
+          treeArtManifestPending.set(game, pending);
         }
-        treeArtManifest = await treeArtManifestPromise;
+        manifest = await treeArtManifestPending.get(game);
+        treeArtManifests.set(game, manifest);
       }
-      if (!treeArtManifest) {
-        treeArtFailed = true;
+      if (!manifest) {
+        treeArtFailedGames.add(game);
         return;
       }
-      const files = treeArtFilesFor(build, treeArtManifest);
-      const loaded = await Promise.all(files.map((file) => loadTreeImage(file)));
+      const files = treeArtFilesFor(build, manifest);
+      const loaded = await Promise.all(files.map((file) => loadTreeImage(game, file)));
       if (loaded.some((img) => !img || !img.naturalWidth)) {
-        treeArtFailed = true;
+        treeArtFailedGames.add(game);
         return;
       }
       treeArtReadyKey = key;
     } catch {
-      treeArtFailed = true;
+      treeArtFailedGames.add(game);
     } finally {
       treeArtLoading.delete(key);
       if (selectedBuild() && treeArtKey(selectedBuild()) === key && state.tab === 'tree') renderMain();
@@ -1098,17 +1113,18 @@ function renderTree(build) {
   const spec = currentTreeSpec(data);
   if (!spec) return '<div class="pb-empty-note">This build has no passive tree spec.</div>';
   const game = data.game === 'poe1' ? 'poe1' : 'poe2';
-  if (game !== 'poe2' || treeArtFailed) return renderTreeDotsView(build);
+  if (treeArtFailedGames.has(game)) return renderTreeDotsView(build);
   const tree = treeDataCache.get(game);
   if (!tree) {
     if (!treeDataCache.has(game)) void hydrateTreeData(build);
     return renderTreeLoadingView(build, spec, 'Loading passive tree art…');
   }
-  if (!treeArtManifest || treeArtReadyKey !== treeArtKey(build)) {
+  const art = treeArtManifests.get(game);
+  if (!art || treeArtReadyKey !== treeArtKey(build)) {
     void hydrateTreeArt(build);
     return renderTreeLoadingView(build, spec, 'Loading official passive tree art…');
   }
-  return renderTreeArtView(build, spec, tree, treeArtManifest);
+  return renderTreeArtView(build, spec, tree, art);
 }
 
 function renderTreeArtView(build, spec, tree, art) {
@@ -1351,8 +1367,9 @@ function treeArtNodeScreenRect(entry) {
 
 function wireTreeArt(build) {
   const canvas = byId('pb-tree-art');
-  const art = treeArtManifest;
-  const tree = treeDataCache.get('poe2');
+  const game = build?.data?.game === 'poe1' ? 'poe1' : 'poe2';
+  const art = treeArtManifests.get(game);
+  const tree = treeDataCache.get(game);
   if (!canvas || !art || !tree) {
     treeRuntime = null;
     return;
@@ -1370,6 +1387,14 @@ function wireTreeArt(build) {
   const mapY = (y) => 20 + (y - bounds.minY) * scale;
   const spec = currentTreeSpec(build.data);
   const allocated = new Set((spec?.nodeIds || []).map(Number));
+  const isPoe1 = game === 'poe1';
+  const buildAscName = String(build?.data?.build?.ascendClassName || '');
+  const buildAscLower = buildAscName && buildAscName !== 'None' ? buildAscName.toLowerCase() : '';
+  const imageFor = (file) => (file ? treeImageCache.get(`${game}/${file}`) : null);
+  const imagesBySheet = {};
+  for (const [sheetName, sheet] of Object.entries(art.sheets || {})) {
+    imagesBySheet[sheetName] = imageFor(sheet.file);
+  }
   const nodePoints = [];
   const entries = tree.nodes.map((node, index) => {
     const kind = Math.max(0, Math.min(TREE_KIND_NAMES.length - 1, Number(node[3]) || 0));
@@ -1380,18 +1405,76 @@ function wireTreeArt(build) {
     const icon = String(node[11] || '');
     const active = String(node[12] || '');
     const isAllocated = allocated.has(hash);
+    const ascendancyName = String(node[6] || '');
     const frameNames = TREE_ART_FRAMES[kind] || TREE_ART_FRAMES[0];
-    const frameAlloc = art.sheets.frame?.sprites?.[frameNames.allocated] || null;
-    const frameNormal = art.sheets.frame?.sprites?.[frameNames.normal] || null;
-    const iconSprite = art.sheets.skills?.sprites?.[icon] || null;
-    const activeSprite = kind === 3 ? art.sheets.mastery?.sprites?.[active] || null : null;
+    let frameAlloc = null;
+    let frameNormal = null;
+    let iconSprite = null;
+    let iconImage = null;
+    let activeSprite = null;
+    let frameSprite = null;
+    let frameImage = null;
+    if (isPoe1) {
+      if (kind === 3) {
+        iconSprite = art.sheets.mastery?.sprites?.[icon] || null;
+        iconImage = imagesBySheet.mastery;
+      } else {
+        const activeSheet = kind === 1 ? 'notableActive' : kind === 2 ? 'keystoneActive' : 'normalActive';
+        const inactiveSheet = kind === 1 ? 'notableInactive' : kind === 2 ? 'keystoneInactive' : 'normalInactive';
+        const candidates = isAllocated
+          ? [activeSheet, inactiveSheet, 'normalActive', 'notableActive']
+          : [inactiveSheet, activeSheet, 'normalInactive', 'notableInactive'];
+        for (const sheetName of candidates) {
+          const rect = art.sheets[sheetName]?.sprites?.[icon];
+          if (rect) {
+            iconSprite = rect;
+            iconImage = imagesBySheet[sheetName];
+            break;
+          }
+        }
+        if (kind === 5) {
+          frameSprite = art.sheets.ascendancy?.sprites?.AscendancyMiddle || null;
+          frameImage = imagesBySheet.ascendancy;
+        } else if (ascendancyName && ascendancyName !== 'None') {
+          const large = kind === 1 || kind === 2;
+          const key = large
+            ? isAllocated ? 'AscendancyFrameLargeAllocated' : 'AscendancyFrameLargeNormal'
+            : isAllocated ? 'AscendancyFrameSmallAllocated' : 'AscendancyFrameSmallNormal';
+          frameSprite = art.sheets.ascendancy?.sprites?.[key] || null;
+          frameImage = imagesBySheet.ascendancy;
+        } else if (kind === 4) {
+          frameSprite = art.sheets.frame?.sprites?.[isAllocated ? 'JewelFrameAllocated' : 'JewelFrameUnallocated'] || null;
+          frameImage = imagesBySheet.frame;
+        } else {
+          const key = kind === 1
+            ? isAllocated ? 'NotableFrameAllocated' : 'NotableFrameUnallocated'
+            : kind === 2
+              ? isAllocated ? 'KeystoneFrameAllocated' : 'KeystoneFrameUnallocated'
+              : isAllocated ? 'PSSkillFrameActive' : 'PSSkillFrame';
+          frameSprite = art.sheets.frame?.sprites?.[key] || null;
+          frameImage = imagesBySheet.frame;
+        }
+      }
+    } else {
+      frameAlloc = art.sheets.frame?.sprites?.[frameNames.allocated] || null;
+      frameNormal = art.sheets.frame?.sprites?.[frameNames.normal] || null;
+      iconSprite = art.sheets.skills?.sprites?.[icon] || null;
+      activeSprite = kind === 3 ? art.sheets.mastery?.sprites?.[active] || null : null;
+    }
     let similarKey = String(node[5] || '')
       .toLowerCase()
       .replace(/\d+(?:\.\d+)?/g, '#')
       .replace(/\s+/g, ' ')
       .trim();
     if (!similarKey) similarKey = `name:${String(node[4] || '').toLowerCase()}`;
-    const ringWidth = activeSprite ? activeSprite[2] : (isAllocated ? frameAlloc : frameNormal)?.[2] || 51;
+    const assetScale = isPoe1 ? 1.33 : 1;
+    const ringWidth = activeSprite
+      ? activeSprite[2]
+      : isPoe1
+        ? (frameSprite?.[2] || iconSprite?.[2] || 39)
+        : ((isAllocated ? frameAlloc : frameNormal)?.[2] || 51);
+    const dimAsc = isPoe1 && Boolean(ascendancyName) && ascendancyName !== 'None' &&
+      ascendancyName.toLowerCase() !== buildAscLower;
     return {
       node,
       index,
@@ -1404,9 +1487,15 @@ function wireTreeArt(build) {
       active,
       iconSprite,
       activeSprite,
+      iconImage,
       frameAlloc,
       frameNormal,
-      ringRadius: ringWidth * scale * 1.03,
+      frameSprite,
+      frameImage,
+      assetScale,
+      ascendancyName,
+      dimAsc,
+      ringRadius: ringWidth * scale * assetScale * 1.03,
       circle: null,
       haystack: `${node[4] || ''} ${node[5] || ''} ${node[6] || ''}`.toLowerCase(),
       similarKey
@@ -1505,14 +1594,135 @@ function wireTreeArt(build) {
   }
   const cls = String(build?.data?.build?.className || '').toLowerCase();
   const backgroundDef = art.classBackgrounds?.[cls] || null;
-  const image = (file) => (file ? treeImageCache.get(file) : null);
   const drawPriority = [1, 3, 4, 0, 2, 1, 1];
   const drawOrder = entries
     .slice()
     .sort((a, b) => drawPriority[a.kind] - drawPriority[b.kind] || a.index - b.index);
+  let centerSprite = null;
+  let centerBackground = null;
+  const ascendPortraits = [];
+  const groupBackgrounds = [];
+  if (!isPoe1) {
+    const classGroup = art.classGroups?.[cls] || null;
+    const selectedAsc = classGroup?.ascendancies?.find(
+      (entry) => entry.name.toLowerCase() === buildAscLower
+    );
+    centerSprite =
+      backgroundDef?.sprites?.[selectedAsc?.sprite || 'Class0'] ||
+      backgroundDef?.sprites?.Class0 ||
+      null;
+    if (classGroup && backgroundDef) {
+      for (const asc of classGroup.ascendancies) {
+        const sprite = backgroundDef.sprites?.[asc.sprite];
+        if (!sprite) continue;
+        ascendPortraits.push({
+          name: asc.name,
+          x: mapX(asc.x),
+          y: mapY(asc.y),
+          sprite,
+          image: imageFor(backgroundDef.file),
+          selected: Boolean(selectedAsc && asc.name === selectedAsc.name)
+        });
+      }
+    }
+  } else {
+    if (backgroundDef) {
+      const bgImage = imageFor(backgroundDef.file);
+      if (bgImage) {
+        centerBackground = {
+          image: bgImage,
+          x: mapX(backgroundDef.x),
+          y: mapY(backgroundDef.y),
+          key: backgroundDef.key
+        };
+      }
+    }
+    const ascSheets = Object.keys(art.sheets).filter(
+      (name) => name === 'ascendancy' || name.endsWith('Bloodline')
+    );
+    const findAscPortrait = (candidates) => {
+      for (const raw of candidates) {
+        for (const variant of [raw, art.ascendancyAliases?.[raw]].filter(Boolean)) {
+          const key = `Classes${variant.replace(/\s+/g, '')}`;
+          for (const sheetName of ascSheets) {
+            const sprite = art.sheets[sheetName]?.sprites?.[key];
+            if (sprite) return { sheetName, sprite, key };
+          }
+        }
+      }
+      return null;
+    };
+    const groupNames = new Map();
+    const groupLabels = new Map();
+    const ascendStartGroups = new Set();
+    for (const node of tree.nodes) {
+      const groupIndex = node[8];
+      if (node[3] === 5) {
+        ascendStartGroups.add(groupIndex);
+        if (node[4]) groupLabels.set(groupIndex, String(node[4]));
+      }
+      if (node[6]) {
+        if (!groupNames.has(groupIndex)) groupNames.set(groupIndex, new Set());
+        groupNames.get(groupIndex).add(String(node[6]));
+      }
+    }
+    for (const groupIndex of ascendStartGroups) {
+      const group = tree.groups?.[groupIndex];
+      if (!group) continue;
+      const names = [...(groupNames.get(groupIndex) || [])];
+      const label = groupLabels.get(groupIndex) || '';
+      const candidates = [...names, ...(label ? [label] : [])];
+      const found = findAscPortrait(candidates);
+      if (!found) continue;
+      ascendPortraits.push({
+        name: label || names[0] || found.key,
+        x: mapX(group[0]),
+        y: mapY(group[1]),
+        sprite: found.sprite,
+        image: imagesBySheet[found.sheetName],
+        selected: candidates.some((name) => name.toLowerCase() === buildAscLower),
+        key: found.key
+      });
+    }
+    const maxOrbit = new Map();
+    for (const node of tree.nodes) {
+      const groupIndex = node[8];
+      maxOrbit.set(groupIndex, Math.max(maxOrbit.get(groupIndex) ?? -1, Number(node[9]) || 0));
+    }
+    for (const [groupIndex, max] of maxOrbit) {
+      if (ascendStartGroups.has(groupIndex)) continue;
+      const group = tree.groups?.[groupIndex];
+      if (!group) continue;
+      const symbol =
+        max >= 3 ? 'PSGroupBackground3' : max === 2 ? 'PSGroupBackground2' : max === 1 ? 'PSGroupBackground1' : null;
+      if (!symbol) continue;
+      const sprite = art.sheets.groupBackground?.sprites?.[symbol];
+      if (!sprite) continue;
+      groupBackgrounds.push({
+        x: mapX(group[0]),
+        y: mapY(group[1]),
+        sprite,
+        half: symbol === 'PSGroupBackground3',
+        key: symbol
+      });
+    }
+  }
+  const images = isPoe1
+    ? {
+        background: imageFor(backgroundDef?.file),
+        groupBackground: imagesBySheet.groupBackground,
+        frame: imagesBySheet.frame
+      }
+    : {
+        skills: imageFor('skills.webp'),
+        frame: imageFor('frame.webp'),
+        mastery: imageFor('mastery-effect-active.webp'),
+        groupBackground: imageFor('group-background.webp'),
+        background: imageFor(backgroundDef?.file)
+      };
   treeRuntime = {
     mode: 'art',
-    game: 'poe2',
+    game,
     tree,
     entries,
     groupMap,
@@ -1530,21 +1740,23 @@ function wireTreeArt(build) {
     drawOrder,
     art,
     classKey: cls,
+    ascendancyName: buildAscLower,
     backgroundDef,
-    images: {
-      skills: image('skills.webp'),
-      frame: image('frame.webp'),
-      mastery: image('mastery-effect-active.webp'),
-      groupBackground: image('group-background.webp'),
-      background: image(backgroundDef?.file)
-    },
+    images,
+    imagesBySheet,
+    centerSprite,
+    centerBackground,
+    ascendPortraits,
+    groupBackgrounds,
     ringSprite: art.sheets.groupBackground?.sprites?.BGTreeActive || null
   };
   canvas.dataset.nodes = String(entries.length);
   canvas.dataset.allocated = String(allocated.size);
   canvas.dataset.allocatedEdges = String(allocatedEdgeCount);
   canvas.dataset.iconSprites = String(entries.filter((entry) => entry.iconSprite).length);
-  canvas.dataset.masteryArt = String(entries.filter((entry) => entry.activeSprite).length);
+  canvas.dataset.masteryArt = String(entries.filter((entry) => entry.activeSprite || (isPoe1 && entry.kind === 3 && entry.iconSprite)).length);
+  canvas.dataset.ascendancyPortraits = String(ascendPortraits.length);
+  canvas.dataset.ascendancySelected = String(ascendPortraits.filter((portrait) => portrait.selected).length);
   canvas.dataset.background = backgroundDef ? '1' : '0';
   if (treeView.buildId !== build.id) {
     treeView.buildId = build.id;
@@ -1637,7 +1849,7 @@ function drawTreeArtCrop(ctx, image, rect, x, y, scale, alpha = 1) {
   ctx.globalAlpha = 1;
 }
 
-function drawTreeArt() {
+function drawTreeArtLegacy() {
   const runtime = treeRuntime;
   if (!runtime || runtime.mode !== 'art' || !runtime.canvas?.isConnected) return;
   const { canvas, width, height, entries, images, scale } = runtime;
@@ -1708,6 +1920,218 @@ function drawTreeArt() {
     }
     const frame = entry.allocated ? entry.frameAlloc : entry.frameNormal;
     if (frame) drawTreeArtCrop(ctx, images.frame, frame, entry.x, entry.y, scale, entry.allocated ? 1 : 0.84);
+  }
+  const hover = runtime.hoverIndex !== null ? entries[runtime.hoverIndex] : null;
+  const similar = hover && state.treeHoverSimilar ? runtime.groupMap.get(hover.similarKey) || [] : [];
+  const ring = (entry, color, lineWidth, blur, alpha, radiusMul) => {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(entry.x, entry.y, entry.ringRadius * radiusMul, 0, Math.PI * 2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lineWidth;
+    ctx.globalAlpha = alpha;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = blur;
+    ctx.stroke();
+    ctx.restore();
+  };
+  for (const entry of similar) {
+    if (entry.index !== runtime.hoverIndex) ring(entry, '#ffb45c', 0.7, 5, 0.9, 1.08);
+  }
+  for (const entry of entries) {
+    if (runtime.searchMatches.has(entry.index)) ring(entry, '#5ed9ff', 0.74, 5, 0.96, 1.09);
+  }
+  if (hover) ring(hover, '#fff0c2', 1.02, 6, 1, 1.14);
+  ctx.restore();
+  canvas.dataset.hoverIndex = runtime.hoverIndex === null ? '' : String(runtime.hoverIndex);
+  canvas.dataset.similar = String(similar.length);
+  canvas.dataset.searchMatches = String(runtime.searchMatches.size);
+}
+
+function drawTreeArtNatural(ctx, image, x, y, scale, alpha = 1) {
+  if (!image || !image.naturalWidth || !image.naturalHeight) return;
+  const dw = image.naturalWidth * scale * 1.33 * 2;
+  const dh = image.naturalHeight * scale * 1.33 * 2;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.drawImage(image, 0, 0, image.naturalWidth, image.naturalHeight, x - dw / 2, y - dh / 2, dw, dh);
+  ctx.restore();
+}
+
+function drawTreeArtMirroredHalf(ctx, image, sprite, x, y, scale, alpha = 1) {
+  if (!image || !sprite || !image.naturalWidth) return;
+  const [sx, sy, sw, sh] = sprite;
+  const unitW = sw * scale * 1.33;
+  const unitH = sh * scale * 1.33;
+  const dw = unitW * 2;
+  const dh = unitH * 2;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.drawImage(image, sx, sy, sw, sh, x - unitW, y - dh, dw, dh);
+  ctx.translate(0, y + unitH);
+  ctx.scale(1, -1);
+  ctx.drawImage(image, sx, sy, sw, sh, -unitW, -dh / 2, dw, dh);
+  ctx.restore();
+}
+
+function drawTreeArt() {
+  const runtime = treeRuntime;
+  if (!runtime || runtime.mode !== 'art' || !runtime.canvas?.isConnected) return;
+  const { canvas, width, height, entries, images, scale } = runtime;
+  if (!canvas.width || !canvas.height) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const cw = canvas.width;
+  const ch = canvas.height;
+  const isPoe1 = runtime.game === 'poe1';
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, cw, ch);
+  const bg = ctx.createRadialGradient(cw * 0.5, ch * 0.49, 0, cw * 0.5, ch * 0.49, Math.max(cw, ch) * 0.7);
+  bg.addColorStop(0, isPoe1 ? '#12100d' : '#13131a');
+  bg.addColorStop(0.52, isPoe1 ? '#0b0907' : '#0a0c11');
+  bg.addColorStop(1, isPoe1 ? '#040404' : '#040507');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, cw, ch);
+  ctx.setTransform(cw / width, 0, 0, ch / height, 0, 0);
+  ctx.save();
+  ctx.translate(treeView.tx, treeView.ty);
+  ctx.scale(treeView.k, treeView.k);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  if (isPoe1) {
+    if (runtime.centerBackground) {
+      drawTreeArtNatural(
+        ctx,
+        runtime.centerBackground.image,
+        runtime.centerBackground.x,
+        runtime.centerBackground.y,
+        scale,
+        0.94
+      );
+    }
+    // PoB's full PoE1 tree shows every ascendancy medallion around the main
+    // wheel; the selected ascendancy is bright, all others are half-faded.
+    for (const portrait of runtime.ascendPortraits) {
+      drawTreeArtCrop(
+        ctx,
+        portrait.image,
+        portrait.sprite,
+        portrait.x,
+        portrait.y,
+        scale,
+        portrait.selected ? 1 : 0.44
+      );
+    }
+    for (const group of runtime.groupBackgrounds) {
+      if (group.half) {
+        drawTreeArtMirroredHalf(
+          ctx,
+          runtime.images.groupBackground,
+          group.sprite,
+          group.x,
+          group.y,
+          scale,
+          0.88
+        );
+      } else {
+        drawTreeArtCrop(
+          ctx,
+          runtime.images.groupBackground,
+          group.sprite,
+          group.x,
+          group.y,
+          scale,
+          0.82
+        );
+      }
+    }
+  } else {
+    if (images.background && runtime.centerSprite) {
+      drawTreeArtCrop(ctx, images.background, runtime.centerSprite, runtime.centerX, runtime.centerY, scale, 0.96);
+    }
+    if (images.groupBackground && runtime.ringSprite) {
+      drawTreeArtCrop(ctx, images.groupBackground, runtime.ringSprite, runtime.centerX, runtime.centerY, scale, 0.8);
+    }
+    for (const portrait of runtime.ascendPortraits) {
+      drawTreeArtCrop(
+        ctx,
+        portrait.image,
+        portrait.sprite,
+        portrait.x,
+        portrait.y,
+        scale,
+        portrait.selected ? 1 : 0.42
+      );
+    }
+  }
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = isPoe1 ? 'rgba(84, 70, 45, 0.72)' : 'rgba(64, 50, 33, 0.76)';
+  ctx.lineWidth = 0.55;
+  ctx.stroke(runtime.edgePath);
+  ctx.strokeStyle = isPoe1 ? 'rgba(188, 148, 85, 0.36)' : 'rgba(164, 128, 76, 0.32)';
+  ctx.lineWidth = 0.18;
+  ctx.stroke(runtime.edgePath);
+  ctx.save();
+  ctx.shadowColor = 'rgba(255, 183, 64, 0.76)';
+  ctx.shadowBlur = 3.5;
+  ctx.strokeStyle = 'rgba(246, 185, 78, 0.92)';
+  ctx.lineWidth = 0.64;
+  ctx.stroke(runtime.allocatedPath);
+  ctx.restore();
+  const fallbackColors = ['#758093', '#d7ae64', '#f28b4f', '#b17dff', '#5ec2ca', '#e2ac48', '#bc92ff'];
+  for (const entry of runtime.drawOrder) {
+    if (!isPoe1 && entry.kind === 3 && entry.activeSprite) {
+      drawTreeArtCrop(
+        ctx,
+        images.mastery,
+        entry.activeSprite,
+        entry.x,
+        entry.y,
+        scale,
+        entry.allocated ? 1 : 0.78
+      );
+      continue;
+    }
+    const dim = entry.dimAsc ? 0.3 : 1;
+    if (entry.iconSprite) {
+      if (isPoe1 && entry.iconImage) {
+        drawTreeArtCrop(
+          ctx,
+          entry.iconImage,
+          entry.iconSprite,
+          entry.x,
+          entry.y,
+          scale * entry.assetScale,
+          (entry.allocated ? 1 : 0.96) * dim
+        );
+      } else if (!isPoe1) {
+        drawTreeArtCrop(ctx, images.skills, entry.iconSprite, entry.x, entry.y, scale, (entry.allocated ? 1 : 0.68) * dim);
+      }
+    } else {
+      ctx.beginPath();
+      ctx.fillStyle = fallbackColors[entry.kind] || '#778091';
+      ctx.globalAlpha = (entry.allocated ? 0.95 : 0.5) * dim;
+      ctx.arc(entry.x, entry.y, Math.min(0.9, entry.ringRadius * 0.54), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    if (isPoe1) {
+      if (entry.frameSprite && entry.frameImage) {
+        drawTreeArtCrop(
+          ctx,
+          entry.frameImage,
+          entry.frameSprite,
+          entry.x,
+          entry.y,
+          scale * entry.assetScale,
+          (entry.allocated ? 1 : 0.88) * dim
+        );
+      }
+    } else {
+      const frame = entry.allocated ? entry.frameAlloc : entry.frameNormal;
+      if (frame) drawTreeArtCrop(ctx, images.frame, frame, entry.x, entry.y, scale, (entry.allocated ? 1 : 0.84) * dim);
+    }
   }
   const hover = runtime.hoverIndex !== null ? entries[runtime.hoverIndex] : null;
   const similar = hover && state.treeHoverSimilar ? runtime.groupMap.get(hover.similarKey) || [] : [];
@@ -1917,8 +2341,7 @@ function tabCounts(data) {
 function renderTabs(data) {
   const counts = tabCounts(data);
   const tabs = [
-    ['items', 'Items', counts.items],
-    ['gems', 'Skill Gems', counts.gems],
+    ['items', 'Items & Gems', counts.items + counts.gems],
     ['tree', 'Passive Tree', counts.tree],
     ['notes', 'Notes', null]
   ];
@@ -1939,29 +2362,38 @@ function renderMain() {
   const build = selectedBuild();
   if (!build) {
     renderStatsSidebar(null);
-    host.innerHTML = `${renderSourceBar()}<div class="pb-empty">
+    host.innerHTML = `${renderSourceBar()}<div class="pb-main-scroll"><div class="pb-empty">
       <div class="pb-empty-mark" aria-hidden="true">▤</div>
       <h2>Load a build</h2>
       <p>Pick a saved build from your Path of Building folder above. You can also import a Path of Building code, pobb.in link or SolvedExile link.</p>
       <button class="pb-btn pb-btn-accent" type="button" data-open-import>Import build</button>
-    </div>`;
+    </div></div>`;
     return;
   }
   const data = build.data;
   ensureSelections(data);
+  if (state.tab === 'gems') state.tab = 'items';
   let content;
-  if (state.tab === 'gems') content = renderGems(data);
-  else if (state.tab === 'tree') content = renderTree(build);
+  if (state.tab === 'tree') content = renderTree(build);
   else if (state.tab === 'notes') content = renderNotes(data);
-  else content = renderItems(data);
+  else {
+    const gems = currentSkillSet(data)?.groups?.reduce((sum, group) => sum + group.gems.length, 0) || 0;
+    content = `${renderItems(data)}
+      <section class="pb-gems-inline" aria-label="Skill Gems">
+        <div class="pb-inline-head"><h3>Skill Gems</h3><span>${gems} gem${gems === 1 ? '' : 's'}</span></div>
+        ${renderGems(data)}
+      </section>`;
+  }
   renderStatsSidebar(build);
-  host.innerHTML = `${renderSourceBar()}
+  host.innerHTML = `<div class="pb-main-top">${renderSourceBar()}
     ${buildHeader(build)}
     ${renderPresets(data)}
-    ${renderTabs(data)}
-    <section class="pb-content" role="tabpanel">${content}</section>`;
-  if (state.tab === 'items') void hydrateArtIcons(build);
-  if (state.tab === 'gems') void hydrateGemInfo(build);
+    ${renderTabs(data)}</div>
+    <div class="pb-main-scroll" id="pb-main-scroll"><section class="pb-content" role="tabpanel">${content}</section></div>`;
+  if (state.tab === 'items') {
+    void hydrateArtIcons(build);
+    void hydrateGemInfo(build);
+  }
   if (state.tab === 'tree') wireTree(build);
 }
 

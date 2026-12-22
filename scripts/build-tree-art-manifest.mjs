@@ -101,8 +101,46 @@ for (let i = 0; i < sheets.length; i += 1) {
 const manifest = {
   source: 'Path of Building v0.26.0 TreeData/1_0 (official GGG passive tree art sheets)',
   sheets: outSheets,
-  classBackgrounds
+  classBackgrounds,
+  classGroups: {}
 };
+// Class portrait + ascendancy-portrait positions (the ring of class art drawn
+// around the tree by PoB, with the selected ascendancy highlighted).
+const classesStart = text.indexOf('\n\tclasses={');
+const classesEnd = text.indexOf('\n\tconnectionArt={', classesStart);
+if (classesStart >= 0 && classesEnd > classesStart) {
+  const classesText = text.slice(classesStart, classesEnd);
+  for (const classMatch of classesText.matchAll(/\n\t\t\[(\d+)\]=\{([\s\S]*?)\n\t\t\},/g)) {
+    const body = classMatch[2];
+    const className = (body.match(/\n\t\t\tname="([^"]+)"/) || [])[1];
+    if (!className) continue;
+    const backgroundBlock = (body.match(/\n\t\t\tbackground=\{([\s\S]*?)\n\t\t\t\},/) || [])[1] || '';
+    const backgroundImage = (backgroundBlock.match(/image="([^"]+)"/) || [])[1] || '';
+    const backgroundX = Number((backgroundBlock.match(/\bx=(-?[\d.]+)/) || [])[1]) || 0;
+    const backgroundY = Number((backgroundBlock.match(/\by=(-?[\d.]+)/) || [])[1]) || 0;
+    const ascendancies = [];
+    for (const ascMatch of body.matchAll(/\n\t\t\t\t\[(\d+)\]=\{([\s\S]*?)\n\t\t\t\t\},/g)) {
+      const ascBody = ascMatch[2];
+      const ascName = (ascBody.match(/\n\t\t\t\t\tname="([^"]+)"/) || [])[1];
+      const ascBg = (ascBody.match(/\n\t\t\t\t\tbackground=\{([\s\S]*?)\n\t\t\t\t\t\},/) || [])[1] || '';
+      const image = (ascBg.match(/image="([^"]+)"/) || [])[1] || '';
+      if (!ascName || !image) continue;
+      ascendancies.push({
+        name: ascName,
+        sprite: image.split(':').pop(),
+        x: Number((ascBg.match(/\bx=(-?[\d.]+)/) || [])[1]) || 0,
+        y: Number((ascBg.match(/\by=(-?[\d.]+)/) || [])[1]) || 0
+      });
+    }
+    manifest.classGroups[className.toLowerCase()] = {
+      name: className,
+      sprite: backgroundImage.split(':').pop() || 'Class0',
+      x: backgroundX,
+      y: backgroundY,
+      ascendancies
+    };
+  }
+}
 const out = path.join(root, 'data', 'poe2', 'tree-art.json');
 fs.writeFileSync(out, `${JSON.stringify(manifest)}\n`, 'utf8');
 console.log(

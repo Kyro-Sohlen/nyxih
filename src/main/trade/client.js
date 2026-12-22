@@ -4035,7 +4035,8 @@ async function priceCheck({
   maxs = {},
   listingLimit = LISTING_DEFAULT,
   rarityOverride = null,
-  onParsed = () => {}
+  onParsed = () => {},
+  allStats = false
 }) {
   game = normalizeGame(game);
   const parsed = parseItem(itemText, { game });
@@ -5076,7 +5077,14 @@ async function priceCheck({
     enabledIds === undefined && Boolean(weaponFamily) && item.rarity !== 'unique';
   let defaultIds =
     enabledIds === undefined
-      ? item.rarity === 'unique'
+      ? allStats && item.rarity !== 'unique'
+        ? // Builds Trade: every printed, searchable stat is part of the
+          // imported query. The old curated default ticked only "valuable"
+          // rows, silently dropping Endurance Charges, Strength and other
+          // modifiers from Builds searches. The user can still untick rows in
+          // Trade Search; nothing is removed before they see it.
+          grouped.map(groupKey)
+        : item.rarity === 'unique'
         ? // Every resolved unique modifier is searchable and can define the
           // price: numberless presence lines ("Elemental Resistances cannot be
           // Penetrated"), choice-pool lines (Zana's Ingenuity), fixed lines and
@@ -5661,6 +5669,7 @@ async function priceCheck({
   // These maps carry huge IIR/packsize rolls; requiring at least this map's values can
   // leave nothing. Retry with the stat rolls but without the bonus floors.
   let mapRelaxed = false;
+  let rareStatsRelaxed = false;
   if (
     !exactSelection &&
     (search.total || 0) === 0 &&
@@ -5729,6 +5738,45 @@ async function priceCheck({
           if (error.code === 'rate-limited') return rateLimitPreview(error);
           /* try the other allocation */
         }
+      }
+    }
+  }
+
+  // Builds Trade keeps every printed stat ticked. A rare roll combination can
+  // therefore be exact enough to have no current listings; relax those numeric
+  // minima to presence (all stat rows remain in the query) instead of silently
+  // dropping Charge/attribute rows as the old curated defaults did.
+  if (
+    !exactSelection &&
+    allStats &&
+    item.rarity !== 'unique' &&
+    (search.total || 0) === 0 &&
+    appliedSpecs.length
+  ) {
+    const isPropertySpec = (spec) =>
+      /^(?:weapon\.|armour\.|misc\.|socket\.|heist_|map\.)/.test(String(spec.id || ''));
+    const presenceSpecs = appliedSpecs.map((spec) =>
+      isPropertySpec(spec) || (!Number.isFinite(spec.min) && !Number.isFinite(spec.max))
+        ? spec
+        : { ...spec, min: null, max: null }
+    );
+    if (presenceSpecs.some((spec, index) => spec.min !== appliedSpecs[index].min || spec.max !== appliedSpecs[index].max)) {
+      try {
+        const alt = await runSearch(
+          item,
+          presenceSpecs,
+          league,
+          category,
+          searchOptionsForSpecs(presenceSpecs)
+        );
+        if ((alt.total || 0) > 0) {
+          search = alt;
+          appliedSpecs = presenceSpecs;
+          rareStatsRelaxed = true;
+        }
+      } catch (error) {
+        if (error.code === 'rate-limited') return rateLimitPreview(error);
+        /* keep the exact all-stats zero-result search */
       }
     }
   }
@@ -5837,6 +5885,13 @@ async function priceCheck({
   // explain them instead of unchecking. Presence-only fallbacks keep the
   // editable item values (see applyAppliedFilterValues).
   applyAppliedFilterValues(filters, appliedSpecs);
+  if (rareStatsRelaxed) {
+    for (const filter of filters) {
+      const key = filter.key || filter.id;
+      const spec = appliedSpecs.find((entry) => (entry.key || entry.id) === key);
+      if (spec && spec.min === null && spec.max === null) filter.min = null;
+    }
+  }
 
   const limit = clampListingLimit(listingLimit);
   const ids = (search.result || []).slice(0, limit);
