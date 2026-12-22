@@ -2,10 +2,10 @@
 
 **Last updated:** 2026-12-22 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.32** — published 2026-12-22 00:31:11 UTC (01:31 CET)
-**Working tree / main:** latest local commit **`cc490915`** (`Fix Builds and Rapid Buy feedback from 1.0.32`) on top of the release record `c350109a` and tag `v1.0.32` (`3cbd9af4`). **Local only, not pushed and not in the published GitHub release yet.** Published 1.0.32 remains the release built before these feedback fixes.
-**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.32`; installed app is **1.0.32.0** rebuilt locally from `cc490915` (contains the feedback fixes, same version string as the published 1.0.32).
+**Working tree / main:** latest local commits **`fd349454`** (standard gear for Companion Settings) and **`716e0933`** (node-tree Builds rail icon, moved directly under Companion) on top of **`cc490915`** (`Fix Builds and Rapid Buy feedback from 1.0.32`) and the release record `c350109a` / tag `v1.0.32` (`3cbd9af4`). **Local only, not pushed and not in the published GitHub release yet.** Published 1.0.32 remains the release built before these feedback fixes.
+**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.32`; installed app is **1.0.32.0** rebuilt locally from `fd349454` (contains the feedback fixes, same version string as the published 1.0.32).
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.32
-**Installed app:** 1.0.32.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe`, now installed from the local rebuilt NSIS `dist\Nyxih-1.0.32-setup.exe` (146,238,033 bytes) built from `cc490915`; packaged source/data byte-match. Published CI assets remain 145,830,838 bytes (pre-feedback). Installed smoke result for this local build recorded in the top log/handoff section. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`; no backend work.
+**Installed app:** 1.0.32.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe`, now installed from the final local rebuilt NSIS `dist\Nyxih-1.0.32-setup.exe` (146,238,448 bytes) built from `fd349454`; packaged `index.html`, overlay bundle, `builds.js`, `rapid-buy.js` and `passive-tree-dots.json` byte-match. Published CI assets remain 145,830,838 bytes (pre-feedback). Installed smoke result for this final local build recorded in the top log/handoff section. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`; no backend work.
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
@@ -53,11 +53,16 @@
     `Mjölner` resolves to `.../Mjolner.webp` (212×316) instead of legacy
     `mj-lner.png`; removed `-webkit-optimize-contrast`. Preview: all six
     fixture art URLs are `cdn.poe2db.tw`, all loaded.
+  - Companion rail: `i-build` is now a connected-node tree icon and the Builds
+    button sits directly under Companion (before Regex), no longer resembling
+    the Notes document. `i-settings` is now a standard gear/cog instead of the
+    two-slider symbol. Commits `716e0933`, `fd349454`; screenshot
+    `.smoke/nyxih-companion-topbar.png` shows Builds second in the rail.
   - Tests added: `builds-data.test.mjs` (base classes, gem metadata, dot maps,
     official orbit angles), extra icon/regex/UI assertions. Docs
     BUILDS/FEATURES/RAPID-BUY/README/CHANGELOG updated. Smoke fixture tree nodes
     now real Avatar-of-Fire cluster hashes (82 connected nodes).
-- **Verified:** full **687/687**, audit **129**, diff check clean; preview
+- **Verified:** full **688/688**, audit **129**, diff check clean; preview
   (`builds-impact-preview-main.js`) item Trade `One Hand Maces`, six 212-class
   WebP images including Mjölner, 4 gem rows/2 supports/4 icons/2 cards, gem
   panel text; tree 5,152 nodes/0 image tags, keystone tooltip both effects,
@@ -70,7 +75,11 @@
   renderer errors, price 220/56 ms, builds/rapidBuy/quickSearch/warAtlas all
   true. Local NSIS installer built and installed over installed 1.0.32
   (ProductVersion 1.0.32.0; 9 key source/data files byte-match). Installed
-  smoke for local rebuild: see newest log entry.
+  smoke for local rebuild: earlier local installer smoke **`SMOKE_OK`** / 95
+  shots / 0 renderer errors, price 247/57 ms, stderr 300 bytes (registry
+  messages); **final build installed smoke exit 0 `SMOKE_OK` / 95 shots / 0
+  renderer errors, price 258/92 ms, stderr 300 bytes (registry messages),
+  builds/rapidBuy/quickSearch/warAtlas true**.
 - **State:** backup `.smoke/local-preview/backup-before-builds-impact-smoke`;
   source smoke used isolated profile; installed smoke used isolated
   `full-profile-20261221-allf`. Real state/docs not intentionally changed.

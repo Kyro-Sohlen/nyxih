@@ -91,7 +91,13 @@
 
 ### Verification
 
-- Full suite **687/687**, overlay audit **129**, `git diff --check` clean.
+- Full suite **688/688**, overlay audit **129**, `git diff --check` clean.
+- Rail icons: `builds-ui.test.mjs` confirms `i-build` is now a node-tree
+  (different from `i-notes`) and the Builds button is between Companion and
+  Regex; `companion-rail.test.mjs` confirms `i-settings` uses the standard
+  gear/cog and not the old slider paths. Source smoke after the Builds icon and
+  rail reorder still passed 95 shots / 0 renderer errors; final local build
+  includes the gear change.
 - Builds preview (1180 wide): all six fixture art images load at native
   212×316/212×212/108×108 etc, all six cdn.poe2db.tw, Mjölner WebP; item
   context Trade calls `preparePobItemText` and opens with
@@ -114,6 +120,16 @@
   all Builds checks but hit the known unrelated lens-focus flake; the rerun
   passed. Installed app remains the published 1.0.32 build until a local
   rebuild/install or a future release.
+- **Local rebuilt install (`fd349454`):** NSIS `dist\Nyxih-1.0.32-setup.exe`
+  **146,238,448 bytes**, ProductVersion **1.0.32.0**; `index.html`, overlay
+  bundle, `builds.js`, `rapid-buy.js` and `passive-tree-dots.json` in
+  `resources\app` byte-match source. Final installed smoke (isolated
+  `showLens:true` profile): exit 0, **`SMOKE_OK`**, **95 shots**, **0 renderer
+  errors**, price 258/92 ms, stderr 300 bytes (four harmless registry-query
+  messages), builds/rapidBuy/quickSearch/warAtlas all true. The local build
+  includes the new Builds node-tree rail icon under Companion and the standard
+  gear Settings icon; the public GitHub 1.0.32 assets are unchanged and still
+  the older pre-feedback build (no push/tag/release for these commits).
 
 ## 1.0.32 - 2026-12-22 — Builds paper-doll + saved-build library, high-resolution art, Rapid Buy, Trade layout
 
