@@ -2,13 +2,84 @@
 
 **Last updated:** 2026-12-22 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.32** — published 2026-12-22 00:31:11 UTC (01:31 CET)
-**Working tree / main:** latest local commit **`03de16f4`** (`Use real GGG art for Builds tree and fix rare Trade`) on top of `ada063dd` (docs), `fd349454` (gear Settings), `716e0933` (Builds node-tree icon under Companion), `cc490915` (first feedback batch), `c350109a` / tag `v1.0.32` (`3cbd9af4`). **Local only, not pushed and not in the published GitHub release yet.** Published 1.0.32 remains the release built before these feedback fixes.
-**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.32`; installed app is **1.0.32.0** rebuilt locally from `03de16f4` (contains both feedback batches, same version string as the published 1.0.32).
+**Working tree / main:** latest local commit **`34933044`** (round-3 handoff/log record) over **`31054b0a`** (`Complete PoE1 GGG tree art and feedback round 3 fixes`) on top of `e137154a` (round-2 verification), `03de16f4` (`Use real GGG art for Builds tree and fix rare Trade`), `ada063dd` (docs), `fd349454` (gear Settings), `716e0933` (Builds node-tree icon under Companion), `cc490915` (first feedback batch), `c350109a` / tag `v1.0.32` (`3cbd9af4`). **Local only, not pushed and not in the published GitHub release yet.** Published 1.0.32 remains the release built before these feedback fixes.
+**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.32`; installed app is **1.0.32.0** rebuilt locally from `31054b0a` (contains feedback rounds 1–3, same version string as the published 1.0.32).
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.32
-**Installed app:** 1.0.32.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe`, now installed from the final local rebuilt NSIS `dist\Nyxih-1.0.32-setup.exe` (**152,764,573 bytes**) built from `03de16f4`; packaged `builds.js`, `builds.css`, `skills.webp`, `background-shadow.webp`, `frame.webp`, `tree-art.json`, `passive-tree-dots.json`, `pob.js`, `main.js`, `settings.js` byte-match. Published CI assets remain 145,830,838 bytes (pre-feedback, no GGG art). Installed smoke result for this final local build recorded in the new section below and `Memory/LOCAL_MODEL_LOG.md`. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`; no backend work.
+**Installed app:** 1.0.32.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe`, now installed from the final local rebuilt NSIS `dist\Nyxih-1.0.32-setup.exe` (**163,945,573 bytes**) built from `31054b0a`; packaged `builds.js`, `overlay-bundles.js`, `tree-poe1/skills-3.jpg`, `data/poe1/tree-art.json`, `data/poe1/flask-icons.json` byte-match. Published CI assets remain 145,830,838 bytes (pre-feedback, no round-1..3 fixes). Installed smoke result for this final local build recorded in the new section below and `Memory/LOCAL_MODEL_LOG.md`. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`; no backend work.
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## Post-1.0.32 feedback round 3 — full PoE1 GGG tree, PoE2 ascendancy portraits, pinned header, merged Items & Gems, flask composites, all Trade stats, Trade icons, game-safe import (local `31054b0a`) — 2026-12-22
+
+- **User feedback:** PoE1 still showed dots with no proper class/ascendancy
+  design (asked for full PoB 1 + 2 tree design for both games); upper Builds
+  pane scrolled away; Items and Skill Gems should share one page; PoE1 flasks
+  still looked like tiny multi-parts; Builds Trade dropped Endurance Charges
+  and other stats; Trade listing rings/amulets/jewels were too small; Search
+  showed **Invalid query** after a PoE1 import into an already-open PoE2 Trade
+  Search.
+- **Full PoE1 GGG/PoB art** (`src/renderer/js/builds.js`,
+  `scripts/build-poe1-tree-art-manifest.mjs`, `data/poe1/tree-art.json`,
+  `src/renderer/assets/tree-poe1/` 8.87 MiB): official PoB Community TreeData
+  3_29 sheets copied locally (active+inactive skills, frames, mastery,
+  group/start sheet, ascendancy + 13 bloodline sheets, six class
+  illustrations). Real PoE1 view renders class illustration in the middle,
+  **37 ascendancy portraits in the ring / 1 selected (Occultist)**,
+  selected bright/others dim, 3,032 node icons, 315 mastery icons, group
+  backgrounds and real frames. **PoE2** art manifest now also stores class/
+  ascendancy portrait positions; selected ascendancy swaps the centre
+  portrait and current-class ascendancy medallions are drawn around the tree.
+  Renderer has per-game manifest/image caches; PoE1 no longer falls back to
+  dots. PoE1 actual build preview: 3,059 nodes/49 allocated/3,032 icon sprites/
+  315 masteries/37 portraits/1 selected/no SVG.
+- **Pinned top pane + merged tabs:** `.pb-main` is a flex column with
+  hidden overflow; `.pb-main-top` (source bar, build header, presets, tabs)
+  is fixed and only `#pb-main-scroll` scrolls. Tabs are now `Items & Gems`
+  (items + gems count), `Passive Tree`, `Notes` (3 tabs); gem cards render
+  below the paper doll in `.pb-gems-inline`; old `gems` tab maps to `items`.
+  PoE1 preview: header top 65px before and after scroll, window scrollY 0,
+  main overflow hidden.
+- **PoE1 flask root cause/fix** (`scripts/build-poe1-flask-icons.py`,
+  `data/poe1/flask-icons.json`, `data/poe1/flask-icons/` 1.87 MiB): PoE1 CDN
+  flask files are 234×156 three-panel strips `[overlay][glass][liquid]`, not
+  bottles. Script downloads 58 base + 45 unique URLs and composites **96
+  single 78×156 PNG bottles**; `build-icons.js` resolves to
+  `nyxih-icon://base/poe1-flask-*`; protocol serves local folder. Actual PoE1
+  build preview: five flasks all natural 78×156, rendered 42×90 in 52×100
+  slots.
+- **All Builds Trade stats** (`src/main/trade/client.js`, `src/main/ipc.js`):
+  Builds item trades pass `allStats:true`, ticking all resolved stat groups
+  (Strength, minimum/charge-on-kill Endurance Charges, etc). If exact query
+  returns 0, rare fallback relaxes numeric minima to presence **while keeping
+  all stat rows**. Blood Loop probe: 7 listings, 6 applied stats including
+  both Endurance rows. Regular Price Check defaults unchanged.
+- **Trade listing icon sizes** (`search-ggg.css`): ring 22–25→44–52px,
+  amulet 24–30→46–54, jewel 22–28→42–50, belt 40–48→46–54 (≈in-game 48px
+  inventory cell). Updated card-size tests and overlay audit strings.
+- **Invalid query fix** (`search.js`, `main.js`, preload): old window kept
+  PoE2 state/meta while a PoE1 Builds import only swapped league to Covens;
+  next Search hit PoE2 with PoE1 league. `tradeSearchMeta`/`leagues` accept
+  explicit game; `initializeSearch(payload)` respects imported game; new
+  `adoptImportedSearchGame(next, preferredLeague)` rebuilds open window's
+  meta/leagues/header/state before import, without changing global Settings
+  profile. Source smoke added stubbed cross-game Builds import check (open
+  PoE2 Search receives PoE1/Covens query → header/title PoE1, league Covens,
+  category accessory.ring selected, backend game poe1): passed.
+- **Verification:** unit tests **699/699** (new
+  `test/builds-round3.test.mjs`); overlay audit **129**; `git diff --check`
+  clean; source previews PoE1 + PoE2 no page errors; source smoke
+  `source-smoke-round3.out` exit0 **SMOKE_OK / 95 shots / 0 renderer errors**,
+  price 207/56ms; local rebuild NSIS **163,945,573 bytes**; install exit0,
+  installed ProductVersion 1.0.32.0, resource byte-match; installed smoke
+  `installed-smoke-round3b.out` exit0 **SMOKE_OK / 95 shots / 0 renderer
+  errors**, price 256/45ms, buildsSmokeOk/rapidBuy/quickSearch/warAtlas true,
+  hotkey opened+hidden true. Source/installed smoke used isolated profiles.
+- **Commit / push:** local commit `31054b0a`; **not pushed**, public GitHub
+  release/tag remains older `v1.0.32`; no new version/tag created. Memory
+  docs follow in a record commit.
+- **Open / next:** optionally bump to 1.0.33 and publish when user approves;
+  installed local app can be relaunched for user testing; no backend work.
 
 ## Post-1.0.32 feedback round 2 — real GGG art tree, rare Trade, dropdowns, tooltips, flasks, Builds hotkey (local `03de16f4`) — 2026-12-22
 
