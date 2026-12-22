@@ -28,6 +28,11 @@
 - **Dimmer unallocated:** PoE2 icons0.30 frames0.45 mastery0.24 normalconnectors0.32 otherportraits0.28 fallback0.32; PoE1 icons0.50 frames0.60 mastery0.40 portraits0.35. Allocated/selected full bright gold.
 - **Verified:** tests699/699 audit129; preview orbitfix no page errors; source smoke round3g SMOKE_OK95/0 price212/43; NSIS182,832,317 bytes installed1.0.32.0; packaged builds/overlay/data match; installed smoke round3g SMOKE_OK95/0 price270/50 flags true hotkeys0. Commit `1e4e99f1`; not pushed; public old1.0.32.
 - **Next:** ChatGPT full spec pasted by user. Existing app vanilla JS Canvas2D (no React/TS/Pixi); adapt architecture not rewrite stack. Need gap analysis: click selection/center/search jump, data updater/version/caching, PoE1 official version compatibility (currently3_27 pinned), profiling/screenshot comparison. Already: official PoE2 GGG graph adapter, PoB2 DDS art mix, connector texture quads, allocation highlight, static cache + fast preview, hover/search/similar/zoom/pan.
+## 2026-12-22 — Feedback round 3k/3l: Update build from source, drag live refresh, T1–T6 attribute + life/mana leech price defaults
+- Update button URL/local saved build re-fetch and replace in place; drag scene refresh throttle during treeDrag; price defaults allow T1–T6 attributes and all life/mana leech, generic mana excluded (shared PoE1/2); test701, audit129.
+- poe.ninja Cloudflare403; Maxroll s66a8402 embeds remixContext with planner data structured schema, adapters not implemented.
+- Verified source smoke round3k OK; final installer182,789,641 bytes; installed smoke round3l fresh OK95/0 price210/35. Commit b4595633 local not pushed.
+
 ## 2026-12-22 — Feedback round 3j: tile long connectors, SolvedExile gear mods, flask/charm sort, Trade above Builds
 - Straight LineConnector texture1435px; endS>1 needed repeat; Canvas quad no UV wrap → gap. Tile ceil(endS) full-texture quads.
 - cleanSolvedItemText preserve Implicits header for artTooltipHtml split; live SolvedExile share verified Brimstone Knuckle clean includes Implicits2+explicit mods.
