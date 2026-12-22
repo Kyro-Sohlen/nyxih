@@ -2,13 +2,50 @@
 
 **Last updated:** 2026-12-22 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.31** — published 2026-12-21 00:41 UTC (01:41 CET)
-**Working tree / main:** local commits on top of the 1.0.31 release record, latest **`3fe7fc72`** (sharp high-resolution PoE2 Builds art) after `f3ce0cfa`, `ec80fef0` (true in-game layout + weapon-set tabs), `938f09af`, `26fe6417` (PoB saved-library dropdown, stats rail, first in-game pass), `f99e7577`, `cd35d88f` (first paper-doll pass), `dd69ea43`, `b9ab0575` (SolvedExile), `c83c82a0` and `5e9ca2bd`; not pushed. Published release remains the 1.0.31 tag (`afb81b10`). All this work is unreleased and intentionally still says 1.0.31 in version metadata.
+**Working tree / main:** local commits on top of the 1.0.31 release record, latest **`5313e66c`** (Builds picker cleanup, Trade Rapid Buy, stacked-filter preservation) after `0d4543e6`, `3fe7fc72` (high-resolution PoE2 art), `f3ce0cfa`, `ec80fef0` (true in-game layout + weapon-set tabs), `938f09af`, `26fe6417` (PoB library/stats rail), `f99e7577`, `cd35d88f` (first paper-doll pass), `dd69ea43`, `b9ab0575` (SolvedExile), `c83c82a0` and `5e9ca2bd`; not pushed. Published release remains the 1.0.31 tag (`afb81b10`). All this work is unreleased and intentionally still says 1.0.31 in version metadata.
 **Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.31`; installed app is **1.0.31.0** (the local pre-doc candidate build)
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.31
 **Installed app:** 1.0.31.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe` (the 23:10 local installer, 145,621,071 bytes), running since 00:58 local. The release CI installer is **145,634,660 bytes** and contains the corrected policy docs; app code is unchanged from the installed candidate. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`.
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## Builds picker cleanup + Trade Rapid Buy + stacked-filter preservation (unreleased, after 1.0.31) — 2026-12-22
+
+- **Requested:** let the Builds dropdown be the title; remove the separate big
+  title, source heading and path; put dropdown/Refresh/Locate PoB/Import build
+  on one line; remove the top-right Import build button; rename "Open on
+  SolvedExile" to **Import from web** for future poe.ninja snapshots. Add a
+  **Rapid Buy** panel for Trade: compact icon-only list (max 20 rows/name only;
+  Travel to Hideout grey but clickable, Highlight regex per row, Refresh reruns
+  the same search, Open in Trade, Close). Also never auto-hide Stat Filters in
+  the stacked/below layout after a search.
+- **Changed (`5313e66c`):** Builds toolbar now one line (dropdown styled as
+  title + Refresh + Locate PoB + Import build); meta row keeps
+  game/class/level/date and copy/Import from web. New Rapid Buy files:
+  `rapid-buy.html`, `styles/rapid-buy.css`, `js/rapid-buy.js`,
+  `js/rapid-buy-regex.js`, docs/RAPID-BUY.md; new window factory/preload/IPC/
+  main handlers (`rapidBuyOpen/State/Refresh/Close/OpenTrade/FocusGame/
+  Highlight`), reset of saved search snapshot on clear/save/game switch.
+  Refresh uses `searchService.search` with saved normal filter payload or
+  imported query and `batch:20`; Highlight builds quoted AND regex under 250
+  chars from used `state.stats` matched by GGG stat id to listing mods, with
+  numeric wildcards/pseudo fallbacks and explicit click only via Ctrl+F/Ctrl+V.
+  Stacked layout never auto-collapses after search and expands on switching to
+  stacked. docs/FEATURES/README/tests updated; source smoke includes Rapid Buy
+  window open/readiness check.
+- **Verified:** full **681/681**, overlay audit **129**, `git diff --check`
+  clean. Source smoke **`SMOKE_OK`**, **92 shots**, **0 renderer errors**,
+  `quickSearchOk`/`warAtlasOk`/`buildsSmokeOk`/`rapidBuySmokeOk` true. Builds
+  smoke: dropdown selected title, no big title, single-line toolbar with
+  Refresh/Locate PoB/Import build, saved tabs/tooltip intact. Rapid Buy smoke:
+  3 rows, 6 row icon buttons, header labels Refresh listings/Open in Trade
+  Search/Close Rapid Buy, no visible button text, regex present, 1 disabled
+  travel row. Rapid Buy preview 20 rows: regex built, highlight call, travel
+  grey visited `disabled:false` and second travel sent, refresh changed first
+  row to Refreshed and count to 20 of 1,241. Real PoB preview: 7 saved, 25/25
+  art, `586/586` at 920×640 after toolbar cleanup. No release/push; installed
+  1.0.31 remains old binary.
 
 ## Builds sharp high-resolution item art (unreleased, after 1.0.31) — 2026-12-22
 
