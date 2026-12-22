@@ -153,6 +153,19 @@ function bundledIcon(kind, name, game = 'poe1') {
   return file ? `nyxih-icon://base/${encodeURIComponent(file)}` : null;
 }
 
+function bundledBaseSuffixIcon(name, game = 'poe1') {
+  const key = String(name || '').trim().toLowerCase();
+  if (!key) return null;
+  const baseIcons = bundledIcons(game).base || {};
+  let best = '';
+  for (const candidate of Object.keys(baseIcons)) {
+    if (candidate.length > best.length && (key === candidate || key.endsWith(` ${candidate}`))) {
+      best = candidate;
+    }
+  }
+  return best ? `nyxih-icon://base/${encodeURIComponent(baseIcons[best])}` : null;
+}
+
 const LEAGUES_URL = 'https://www.pathofexile.com/api/trade/data/leagues';const FETCH_BATCH = 10;
 // The price popup shows 20 listings up front, like the familiar Awakened-style
 // price list: two ten-listing fetch batches run in parallel. There is no Load
@@ -876,7 +889,7 @@ function listingPresentation(listings, item) {
   // Unique and non-unique items can share a base type but use completely different
   // artwork (e.g. Ahuana's Bite vs a rare Sharktooth Arrow Quiver). Never let a
   // unique listing's icon stand in for a rare/magic base, or vice versa.
-  const candidates = listings.filter((listing) => {
+  let candidates = listings.filter((listing) => {
     const listingRarity = String(listing.rarity || '').trim().toLowerCase();
     if (!base || String(listing.baseType || '').trim().toLowerCase() !== base) return false;
     if (rarity === 'unique') {
@@ -884,6 +897,23 @@ function listingPresentation(listings, item) {
     }
     return listingRarity !== 'unique';
   });
+  // Magic items print their affixed name on one line, so item.baseType can
+  // still include the magic prefix ("Runeforged Steelpoint Shoes"). Prefer a
+  // non-unique listing whose base is a suffix of that printed name. If the
+  // data has no bundled base icon and the base row differs (new league bases),
+  // fall back to another non-unique listing of the same item — an icon is
+  // decoration and must never disappear while prices are shown.
+  if (!candidates.length && rarity !== 'unique') {
+    const normalized = (value) => String(value || '').trim().toLowerCase();
+    candidates = listings.filter((listing) => {
+      if (normalized(listing.rarity) === 'unique') return false;
+      const listingBase = normalized(listing.baseType);
+      return Boolean(listingBase) && (base.endsWith(` ${listingBase}`) || base.endsWith(listingBase));
+    });
+    if (!candidates.length) {
+      candidates = listings.filter((listing) => normalized(listing.rarity) !== 'unique');
+    }
+  }
 
   // The CDN art URL encodes influence/flags (elder, fractured, …). Prefer a plain
   // identified copy so a random elder/fractured listing does not define the item's
@@ -991,7 +1021,10 @@ async function resolveResultIcon(item, presentation, options = {}) {
   const iconGame = normalizeGame(options.game || item.game);
   const local =
     bundledIcon('base', item.tradeBase || item.baseType, iconGame) ||
-    bundledIcon('unique', item.tradeName || item.name, iconGame);
+    bundledIcon('unique', item.tradeName || item.name, iconGame) ||
+    (String(item.rarity || '').toLowerCase() !== 'unique'
+      ? bundledBaseSuffixIcon(item.tradeBase || item.baseType, iconGame)
+      : null);
   if (local) return local;
 
   if (presentation?.icon) {
@@ -1032,6 +1065,8 @@ async function resolveBaseIcon(item, { league, cacheDir, game = 'poe1' } = {}) {
   // Bundled local icon first; no API search and no dependency on user cache.
   const local = bundledIcon('base', base, game);
   if (local) return local;
+  const suffixLocal = rarity === 'unique' ? null : bundledBaseSuffixIcon(base, game);
+  if (suffixLocal) return suffixLocal;
 
   const key = `${game}|${league}|${base.toLowerCase()}`;
   const store = baseIconStore(cacheDir);

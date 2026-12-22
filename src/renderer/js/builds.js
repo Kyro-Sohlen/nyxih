@@ -2652,7 +2652,14 @@ function drawTreeArt() {
       ctx.fillRect(0, 0, cw, ch);
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(world.canvas, (cw / width) * treeView.tx, (ch / height) * treeView.ty);
+      const worldRatio = treeView.k / (world.k || 1);
+      ctx.drawImage(
+        world.canvas,
+        (cw / width) * treeView.tx,
+        (ch / height) * treeView.ty,
+        world.cw * worldRatio,
+        world.ch * worldRatio
+      );
       ctx.setTransform(cw / width, 0, 0, ch / height, 0, 0);
       ctx.save();
       ctx.translate(treeView.tx, treeView.ty);

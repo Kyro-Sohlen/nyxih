@@ -1,5 +1,25 @@
 # Changelog
 
+## Release 1.0.45 — round 3y: fix tree zoom desync/blank; restore missing Price Check item icons
+
+- **Tree zoom sync:** after the world-cache optimisation, `drawTreeArt()` drew
+  the cached world bitmap at its original resolution but ignored the current
+  zoom (unlike `drawTreeArtPreview()`). Wheel/button zoom then showed scaled
+  highlights over an unscaled/blank image. Fixed by drawing the world cache
+  at `ratio = treeView.k / world.k` (width/height × ratio) with the same
+  camera translation. Builds preview at 524% now shows the allocated tree and
+  nodes (screenshot verified), no blank/out-of-sync state.
+- **Missing item icons:** header art fell back to listings only when
+  `listing.baseType === item.baseType`. Magic items print the affixed name on
+  one line (`Runeforged Steelpoint Shoes`), so exact matching failed and new
+  bases without bundled art (`Shaded Mask`, `Charged Dirk`) showed no icon.
+  `listingPresentation` now prefers non-unique listings whose base is a suffix
+  of the printed base and falls back to another non-unique listing; bundled
+  base art also has a longest-suffix lookup (`bundledBaseSuffixIcon`) for magic
+  prefixes. Added icon remains a local/listing URL resolved in main.
+- **Verification 1.0.45:** full tests **707/707**, audit129; Builds preview harness exit0 and 524% screenshot shows tree; local NSIS **182,800,268 bytes** installed1.0.45.0; packaged builds/overlay/client/rapid-buy match; installed smoke `installed-smoke-round3y.out` exit0 SMOKE_OK.
+- Rapid Buy inline status from 1.0.44 remains (Search line, no layout row).
+
 - **Verification 1.0.44:** full tests **708/708**, audit129; local NSIS **182,800,141 bytes** installed1.0.44.0; installed smoke `installed-smoke-round3x.out` exit0 SMOKE_OK (Rapid Buy full-title smoke passes; inline status source verified).
 
 ## Release 1.0.44 — round 3x: Rapid Buy status inline in the Search line; P2 socketable facts slice
