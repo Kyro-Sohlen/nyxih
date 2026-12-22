@@ -2737,8 +2737,25 @@ function uniqueRelaxationGroups(groups) {
     add(numeric);
     add(stableNumeric.length ? stableNumeric : []);
   } else {
-    // No choice/pool metadata: relax rolls first, then name/base.
+    // No choice/pool metadata: relax rolls first, then try keeping as many
+    // stats as possible by dropping ONE stat before ever falling back to a
+    // zero-stat name/base market. Some unique mod combinations simply have no
+    // current matching copy; dropping everything hides that they still share
+    // most of the item's price-defining stats.
     add(numeric);
+    for (const drop of numeric) {
+      if (exact.includes(drop)) continue;
+      add(numeric.filter((group) => group !== drop));
+    }
+    if (numeric.length > 3) {
+      for (let first = 0; first < numeric.length; first += 1) {
+        for (let second = first + 1; second < numeric.length; second += 1) {
+          const pair = [numeric[first], numeric[second]];
+          if (pair.some((group) => exact.includes(group))) continue;
+          add(numeric.filter((group) => !pair.includes(group)));
+        }
+      }
+    }
     add([]);
   }
   return candidates;

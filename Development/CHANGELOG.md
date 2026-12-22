@@ -1,5 +1,25 @@
 # Changelog
 
+## Release 1.0.46 — round 3z: progressive unique-stat relaxation (fix Heart of the Well four-stat query collapsing to zero filters)
+
+- **Bug:** `uniqueRelaxationGroups` only tried all numeric stats or none.
+  Heart of the Well with four desecrated unique modifiers returned zero for
+  the complete AND query; the fallback jumped straight to the empty
+  name/base-only candidate (10,000 results, no stat filters, “stats relaxed”).
+- **Fix:** progressive leave-one-out relaxation before ever choosing the
+  empty market. For numeric unique groups it now tries keeping all stats, then
+  each all-but-one subset, then (for >3 stats) two-stats-dropped subsets,
+  then name/base only. This leave-one-out pass applies to the no-choice /
+  no-presence numeric case; presence/choice-pool behaviour stays unchanged.
+  Exact-level groups remain protected by `keepExact`.
+  This preserves as many price-defining modifiers as the market allows instead
+  of hiding all of them.
+- **Verification 1.0.46:** full tests **708/708**, audit129; local NSIS **182,800,469 bytes** installed1.0.46.0; installed smoke `installed-smoke-round3z.out` exit0 SMOKE_OK. Live final retest was blocked by GGG rate limit; manual probes before it confirmed pair subsets returned results and all-four returned zero.
+- Regression test `unique-relaxation.test.mjs` verifies all-4 → four 3-stat
+  candidates → empty fallback ordering. Live GGG was rate-limited on the
+  final retest (remaining cooldown), but the earlier manual probes showed
+  2-stat subsets of this item returned results while all four returned zero.
+
 ## Release 1.0.45 — round 3y: fix tree zoom desync/blank; restore missing Price Check item icons
 
 - **Tree zoom sync:** after the world-cache optimisation, `drawTreeArt()` drew
