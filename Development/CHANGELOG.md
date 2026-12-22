@@ -1,5 +1,32 @@
 # Changelog
 
+## Release 1.0.39 — round 3s: Item Intelligence facts layer (P1) + signed gem potential hardening
+
+- Added `src/main/trade/intelligence.js`: pure, deterministic facts object built
+  from the existing parser (no second parser): game/category, corrupted/
+  mirrored/fractured/synthesized states, influences, known prefix/suffix and
+  open-slot counts, crafted/fractured counts, socket total, gem base/current/
+  corruption/max-base/potential/upgradeable facts, warnings and unverified
+  notes. Small 100-entry cache keyed by game/raw/gem level/quality.
+- `ipc.js` attaches `result.intelligence` (and preview intelligence) to price
+  results; explanatory failures are swallowed and never break price.
+- Price Check renders a compact collapsible **Item Intelligence** section in
+  the existing preview (open by default for gems): Current → max base →
+  potential → upgradeable, affix/open-slot summary, states, warnings and an
+  explicit Unverified block. No price calculation replaced.
+- Gem potential uses signed corruption modifiers now: negative corruption
+  reduces potential, base level is `current - bonus`, and the +1/negative
+  augmented-listing post-filter checks `bonus !== 0` (sign cannot be
+  distinguished from GGG listing property alone; UI marks this unverified for
+  negative modifiers). Max base source is recorded as tooltip or default-20;
+  missing category limits are flagged unverified.
+- Added `test/item-intelligence.test.mjs` (fact object, signed potential,
+  affix/socket/cache); existing gem tests updated. Full suite **706/706**.
+- **Verification 1.0.39:** full tests **706/706**, audit129; local NSIS **182,799,010 bytes** installed1.0.39.0; installed smoke first run hit the unrelated N-lens focus flake, fresh-profile `installed-smoke-round3s2.out` exit0 SMOKE_OK.
+- This is incremental P0/P1; P2+ (socketable value comparison, crafting-base
+  classification, waystone/corrupted equipment outcome models) remain planned
+  in `docs/ITEM_INTELLIGENCE_AUDIT.md`.
+
 ## Release 1.0.38 — round 3r: show computed upgrade potential for gems in Price Check
 
 - PoE2 gem search metadata now includes `baseLevel`, `maxBaseLevel` (20 or

@@ -3735,8 +3735,8 @@ async function priceGem(
     const effectiveLevel = Number.isFinite(gemLevelOverride) ? gemLevelOverride : item.gemLevel;
     const effectiveQuality = Number.isFinite(gemQualityOverride) ? gemQualityOverride : item.quality;
     const corrupted = nonCorruptedOnly ? false : Boolean(corruptedOnly || item.corrupted);
-    const corruptionBonus = Number(item.gemCorruptionLevelBonus) > 0;
-    const gemCorruptionBonus = Math.max(0, Number(item.gemCorruptionLevelBonus) || 0);
+    const gemCorruptionBonus = Number(item.gemCorruptionLevelBonus) || 0;
+    const hasCorruptionLevelModifier = gemCorruptionBonus !== 0;
     const gemBaseLevel = Number.isFinite(effectiveLevel)
       ? Math.max(1, effectiveLevel - gemCorruptionBonus)
       : null;
@@ -3778,7 +3778,7 @@ async function priceGem(
             // Trade exposes only the total gem level; the Level property's
             // augmented flag is what distinguishes a corrupted +1 gem from a
             // plain corrupted gem at the same displayed level.
-            return augmented === corruptionBonus;
+            return augmented === hasCorruptionLevelModifier;
           }
         : null,
       meta: {

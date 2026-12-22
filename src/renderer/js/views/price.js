@@ -53,6 +53,33 @@ function commerceHtml(result, ctx = {}) {
   }${dust}</div>`;
 }
 
+function intelligenceHtml(result) {
+  const intel = result?.intelligence;
+  if (!intel) return '';
+  const facts = [];
+  const states = Object.entries(intel.states || {}).filter(([, value]) => value).map(([key]) => key);
+  if (states.length) facts.push(`State: ${states.join(', ')}`);
+  if (intel.gem) {
+    const gem = intel.gem;
+    const bonus = gem.corruptionLevelBonus ? ` (${gem.corruptionLevelBonus > 0 ? '+' : ''}${gem.corruptionLevelBonus} corruption)` : '';
+    facts.push(`Gem level: current ${gem.currentEffectiveLevel ?? '—'}${bonus} · base ${gem.baseLevel ?? '—'} · max base ${gem.maxBaseLevel} · potential final ${gem.potentialLevel} · ${gem.upgradeable ? 'upgradeable with Uncut Skill Gems' : 'at maximum base level'}`);
+  }
+  if (intel.affixes?.known) {
+    facts.push(`Affixes: prefixes ${intel.affixes.prefixes}/${intel.affixes.maxPrefixes} · suffixes ${intel.affixes.suffixes}/${intel.affixes.maxSuffixes} · open ${intel.affixes.emptyPrefixes}P/${intel.affixes.emptySuffixes}S`);
+  }
+  if (Number.isFinite(intel.sockets?.total)) facts.push(`Sockets: ${intel.sockets.total}`);
+  const warnings = (intel.warnings || []).map((text) => `<li>${esc(text)}</li>`).join('');
+  const unverified = (intel.unverified || []).map((text) => `<li>${esc(text)}</li>`).join('');
+  return `<details class="item-intel"${intel.gem ? ' open' : ''}>
+    <summary>Item Intelligence</summary>
+    <div class="item-intel-body">
+      ${facts.length ? `<ul class="item-intel-facts">${facts.map((text) => `<li>${esc(text)}</li>`).join('')}</ul>` : ''}
+      ${warnings ? `<div class="item-intel-label">Warnings</div><ul>${warnings}</ul>` : ''}
+      ${unverified ? `<div class="item-intel-label">Unverified</div><ul>${unverified}</ul>` : ''}
+    </div>
+  </details>`;
+}
+
 /**
  * Reserve the commerce line's height during the local preview (before the
  * trade total is known) so the fixed item/stats card does not grow by ~26 px
@@ -788,6 +815,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       <div class="card-head"><span class="eyebrow">Filters</span></div>
       ${gemEditHtml}
       <p class="muted small" style="margin:0">${description}</p>
+      ${intelligenceHtml(result)}
       ${result.gem
         ? `<p class="gem-potential">Current: ${esc(result.gem.level ?? '—')} · Upgradeable to: ${esc(result.gem.potentialLevel ?? '—')} · Final potential: ${esc(result.gem.potentialLevel ?? '—')}${result.gem.corruptionLevelBonus ? ` (base ${esc(result.gem.baseLevel ?? '—')} + ${esc(result.gem.corruptionLevelBonus)} corruption)` : ''}</p>`
         : ''}
@@ -1170,6 +1198,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
         </div>
       </div>
       <div class="stat-divider"></div>
+      ${intelligenceHtml(result)}
       <div class="stat-list">${rows}</div>
       ${
         Array.isArray(result.unmatched) && result.unmatched.length

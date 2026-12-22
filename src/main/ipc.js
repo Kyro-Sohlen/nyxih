@@ -19,6 +19,7 @@ const {
   listingSearchUrl,
   listingSearchQuery
 } = require('./trade/client');
+const { getItemIntelligence } = require('./trade/intelligence');
 const { decodePobInput, gemItemText, preparePobItemText } = require('./pob');
 const { resolveBuildIcons } = require('./build-icons');
 const { gemInfo, passiveTree, treeArt } = require('./pob-data');
@@ -851,7 +852,11 @@ function registerIpc(ctx) {
             });
             if (event.sender && !event.sender.isDestroyed()) {
               try {
-                event.sender.send('nyxih:price:parsed', { ...preview, requestId: payload.requestId });
+                event.sender.send('nyxih:price:parsed', {
+                  ...preview,
+                  intelligence: preview.item ? getItemIntelligence(preview.item, { game }) : preview.intelligence,
+                  requestId: payload.requestId
+                });
               } catch (error) {
                 priceDebug('preview-send-error', {
                   message: error.message,
@@ -867,6 +872,13 @@ function registerIpc(ctx) {
         })
       ]);
       priceDebug('search-done', { ok: result?.ok, listings: result?.listings?.length ?? null });
+      if (result?.item) {
+        try {
+          result.intelligence = getItemIntelligence(result.item, { game });
+        } catch {
+          /* explanatory facts must never break a price result */
+        }
+      }
       return result;
     } catch (error) {
       priceDebug('error', { message: error.message, code: error.code || null });

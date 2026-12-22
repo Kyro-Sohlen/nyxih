@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.38",
+  "latestAppVersion": "1.0.39",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-22",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.38 — Gem Price Check preview now shows the computed base level, current effective level, upgrade ceiling and final potential for corrupted +1 gems, with upgrade-aware level ranges and corrupted +1 listing distinction.",
+  "notes": "Nyxih 1.0.39 — Adds the first Item Intelligence facts layer to Price Check (states, affixes/open slots, sockets, signed gem potential, warnings/unverified facts) without replacing existing trade pricing.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.38-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.38-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.39-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.39-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",
