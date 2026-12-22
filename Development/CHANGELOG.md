@@ -80,6 +80,11 @@
   212px WebP. Lookup now prefers the folded key for both unique and base art.
   Removed `-webkit-optimize-contrast` image scaling. The fixture now shows all
   six item images from `cdn.poe2db.tw` including `Mjolner.webp`.
+- **Companion rail icon (`index.html`):** Builds used the same document
+  outline as Notes (visually indistinguishable at rail size). The `i-build`
+  symbol is now a compact connected passive-node tree (top/centre/bottom
+  nodes); `i-notes` stays the page outline. The Builds rail button now sits
+  directly under Companion, before Regex.
 
 ### Verification
 

@@ -16,6 +16,16 @@ test('Builds is a real Companion rail window with bounded settings and overlay b
   const bundles = read('src/renderer/js/overlay-bundles.js');
   assert.match(index, /id="rail-builds"/);
   assert.match(index, /<symbol id="i-build"/);
+  const buildSymbol = index.match(/<symbol id="i-build"[\s\S]*?<\/symbol>/)?.[0] || '';
+  const notesSymbol = index.match(/<symbol id="i-notes"[\s\S]*?<\/symbol>/)?.[0] || '';
+  assert.match(buildSymbol, /<circle/, 'Builds uses a node/tree icon, not the Notes page');
+  assert.notEqual(buildSymbol, notesSymbol);
+  assert.doesNotMatch(buildSymbol, /M5 3\.5h9\.5l4 4/);
+  assert.ok(
+    index.indexOf('data-view="mini"') < index.indexOf('id="rail-builds"') &&
+      index.indexOf('id="rail-builds"') < index.indexOf('data-view="regex"'),
+    'Builds sits directly under the Companion rail icon'
+  );
   assert.match(app, /rail-builds[\s\S]*?openBuilds/);
   assert.match(windowSource, /function createBuildsWindow/);
   assert.match(windowSource, /surface\('builds\.html', preloadPath, \{ \.\.\.position, width, height \}, 'builds'\)/);

@@ -28,6 +28,10 @@
   Reset; dots and edges scale with the zoom. Hover name + effect, node search
   and a persistent **Highlight similar on hover** tickbox. No tree artwork or
   full game data is shipped for this view.
+- **Builds rail icon:** the Companion rail's Builds button now sits directly
+  under Companion (before Regex) and uses a distinct node-tree glyph
+  (top/centre/bottom nodes) instead of the document outline it previously
+  shared with Notes.
 - **Builds trade + art fixes:** right-click Trade now classifies PoB items
   from shipped compact base-class maps even when the full development game
   snapshots are absent from the installer. Accented unique names prefer the

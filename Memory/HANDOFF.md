@@ -2,13 +2,81 @@
 
 **Last updated:** 2026-12-22 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.32** — published 2026-12-22 00:31:11 UTC (01:31 CET)
-**Working tree / main:** release commit **`3cbd9af4`** (`Release Nyxih 1.0.32`, annotated tag `v1.0.32`), with the release-record commit immediately on top; `5313e66c` (Builds picker cleanup, Rapid Buy, stacked-filter preservation), `0d4543e6`, `3fe7fc72` (high-resolution art), `f3ce0cfa`, `ec80fef0` (in-game layout + weapon-set tabs), `938f09af`, `26fe6417` (PoB library/stats rail), `f99e7577`, `cd35d88f` (first paper-doll), `dd69ea43`, `b9ab0575` (SolvedExile), `c83c82a0`, `5e9ca2bd` are all now part of the published 1.0.32 release. Pushed to `origin/main`.
-**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.32`; installed app is **1.0.32.0**
+**Working tree / main:** latest local commit **`cc490915`** (`Fix Builds and Rapid Buy feedback from 1.0.32`) on top of the release record `c350109a` and tag `v1.0.32` (`3cbd9af4`). **Local only, not pushed and not in the published GitHub release yet.** Published 1.0.32 remains the release built before these feedback fixes.
+**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.32`; installed app is **1.0.32.0** rebuilt locally from `cc490915` (contains the feedback fixes, same version string as the published 1.0.32).
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.32
-**Installed app:** 1.0.32.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe`, installed from the published CI setup (145,830,838 bytes), verified with installed smoke `SMOKE_OK` / 92 shots / 0 renderer errors, then real state restored and app relaunched. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`; no backend work in this release.
+**Installed app:** 1.0.32.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe`, now installed from the local rebuilt NSIS `dist\Nyxih-1.0.32-setup.exe` (146,238,033 bytes) built from `cc490915`; packaged source/data byte-match. Published CI assets remain 145,830,838 bytes (pre-feedback). Installed smoke result for this local build recorded in the top log/handoff section. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`; no backend work.
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## Post-1.0.32 feedback fixes (unreleased; local commit `cc490915`) — 2026-12-22
+
+- **User feedback after trying 1.0.32:** highlight regex hid the target dagger;
+  magic items were purple not blue; Builds skills should look like PoB cards
+  with proper hover panels and say which Uncut Support Gem gives a support;
+  Builds right-click Trade errored "item base is not in the local item
+  database"; art still blurry; passive tree must match GGG geometry exactly
+  (not approximate), with hover name/effect, search, optional similar-on-hover
+  highlight, zoom where dots scale with zoom. Then: sold-out travel must mark
+  the whole Rapid Buy row dark matte red **and disable retry/spam**.
+- **Changed (`cc490915`):**
+  - Rapid Buy regex: per-word double-quoted tokens joined by unquoted spaces
+    (PoE logical AND across per-line matches), numeric wildcard
+    `[0-9.()-]+` accepts roll ranges (25(21-37)%, 5(4-6)); exact dagger
+    regression test; first concrete line per stat.
+  - Magic colour now `var(--poe-rarity-magic)` (#7996fc) in Rapid Buy and
+    Builds. Sold travel: `.rb-row.is-sold` dark matte red gradient
+    (#351a1e→#28191c), muted red name/actions; travel button disabled and
+    handler rejects sold key (no extra request on retry). Successful travel
+    remains grey-but-clickable.
+  - Builds Skill Gems cards + icons/attribute colors/main DPS, hover gem panel
+    with description/tags/level/quality/colour, `Cut from Uncut Support Gem ·
+    Level N or higher`, row `Uncut Support Gem · Lv N+`; right-click Trade/Copy
+    kept. New tracked `data/<game>/gem-info.json` ~357/610KB built from local
+    PoB/game snapshots by `scripts/build-gem-info-manifest.mjs` — no network at
+    runtime.
+  - Passive tree: new `passive-tree-orbit.js` exact GGG/PoB `CalcOrbitAngles`
+    tables for 16 and 40-node orbits; `passive-tree-dots.json` now includes
+    exact group/orbit/position metadata and 3-decimal coords; renderer uses
+    uniform scale, official radii, SVG arcs for same-group/orbit edges.
+    Smaller dots; wheel/buttons zoom 50–800% around cursor, drag pan, reset;
+    one SVG viewport transform scales dots/edges/hit areas (no fixed stroke).
+    Search, hover tooltip and toggle-similar kept. Tests prove PoE1 special
+    orbits use 30°/50° etc instead of uniform 22.5°/54°.
+  - Right-click Trade: shipped `data/<game>/base-classes.json` (4,513 PoE1,
+    5,016 PoE2 names) generated by `scripts/build-base-class-map.mjs`;
+    `baseClassMap` loads the compact maps first, no dependence on excluded
+    `data/*/game` snapshots. `Bloodletting Dagger`→Daggers, `Mjölner`→One Hand
+    Maces verified.
+  - Art: `build-icons.js` checks folded name before legacy diacritic key, so
+    `Mjölner` resolves to `.../Mjolner.webp` (212×316) instead of legacy
+    `mj-lner.png`; removed `-webkit-optimize-contrast`. Preview: all six
+    fixture art URLs are `cdn.poe2db.tw`, all loaded.
+  - Tests added: `builds-data.test.mjs` (base classes, gem metadata, dot maps,
+    official orbit angles), extra icon/regex/UI assertions. Docs
+    BUILDS/FEATURES/RAPID-BUY/README/CHANGELOG updated. Smoke fixture tree nodes
+    now real Avatar-of-Fire cluster hashes (82 connected nodes).
+- **Verified:** full **687/687**, audit **129**, diff check clean; preview
+  (`builds-impact-preview-main.js`) item Trade `One Hand Maces`, six 212-class
+  WebP images including Mjölner, 4 gem rows/2 supports/4 icons/2 cards, gem
+  panel text; tree 5,152 nodes/0 image tags, keystone tooltip both effects,
+  search 2 matches, similar count 2→0→2 with toggle, zoom width ratio 1.5625
+  at 156% and 0.64 at 64%, drag pan (53.78,32.27), reset. Rapid Buy preview:
+  20 rows, generated regex; after first travel grey/clickable, second travel
+  sends again, token-2 sold response `.is-sold`, dark matte red gradient,
+  disabled true, extra click sends **no** travel (count stays 3), refresh
+  preserves sold row. Source smoke final: exit 0, `SMOKE_OK`, 95 shots, 0
+  renderer errors, price 220/56 ms, builds/rapidBuy/quickSearch/warAtlas all
+  true. Local NSIS installer built and installed over installed 1.0.32
+  (ProductVersion 1.0.32.0; 9 key source/data files byte-match). Installed
+  smoke for local rebuild: see newest log entry.
+- **State:** backup `.smoke/local-preview/backup-before-builds-impact-smoke`;
+  source smoke used isolated profile; installed smoke used isolated
+  `full-profile-20261221-allf`. Real state/docs not intentionally changed.
+- **Not done:** no GitHub push/tag/new release for `cc490915`; published
+  1.0.32 assets are still the older build. Likely next step: verify local
+  installed build, then cut 1.0.33 if user wants it published.
 
 ## Nyxih 1.0.32 release (2026-12-22)
 

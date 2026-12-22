@@ -93,6 +93,9 @@ Updates** also lets you check and install manually at any time.
   − / + zoom from 50–800% (dots and edges shrink/grow with the zoom), drag to
   pan, Reset. Hover name/effect, node search, and a persistent **Highlight
   similar on hover** toggle. No tree artwork is loaded.
+- **Builds rail icon:** the Companion rail button now sits directly under
+  Companion and shows a compact connected-node tree instead of the Notes-like
+  document outline.
 - **Builds fixes:** right-click Trade classifies PoB items from shipped compact
   base-class maps (the full development game snapshots are not installed);
   accented unique art such as Mjölner now resolves to high-resolution PoE2
