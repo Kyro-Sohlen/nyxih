@@ -2,10 +2,10 @@
 
 **Last updated:** 2026-12-22 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.32** — published 2026-12-22 00:31:11 UTC (01:31 CET)
-**Working tree / main:** latest code commit **`b56184ac`** (`Use installed current PoB2 DDS tree art and cache the tree scene`), followed by docs-only handoff/log record commits; on top of `2089fa93` (overlay frames), `9ee2752e` (orbit parser + big similar rings), `704eb0f7` (exact PoB layouts), `31054b0a`, `e137154a`, `03de16f4`, `ada063dd`, `fd349454`, `716e0933`, `cc490915`, `c350109a` / tag `v1.0.32` (`3cbd9af4`). **Local only, not pushed and not in the published GitHub release yet.** Published 1.0.32 remains the release built before these feedback fixes.
+**Working tree / main:** latest code commit **`a0cf767b`** (`Draw PoE2 connections with PoB2 connector texture quads`) over `b56184ac` (installed current PoB2 DDS tree art + scene cache), on top of `2089fa93` (overlay frames), `9ee2752e` (orbit parser + big similar rings), `704eb0f7` (exact PoB layouts), `31054b0a`, `e137154a`, `03de16f4`, `ada063dd`, `fd349454`, `716e0933`, `cc490915`, `c350109a` / tag `v1.0.32` (`3cbd9af4`). **Local only, not pushed and not in the published GitHub release yet.** Published 1.0.32 remains the release built before these feedback fixes.
 **Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.32`; installed app is **1.0.32.0** rebuilt locally from `31054b0a` (contains feedback rounds 1–3, same version string as the published 1.0.32).
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.32
-**Installed app:** 1.0.32.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe`, now installed from the final local rebuilt NSIS `dist\Nyxih-1.0.32-setup.exe` (**170,434,774 bytes**) built from `b56184ac`; packaged `builds.js`, `overlay-bundles.js`, exact PoE2 tree data/manifest and new `pob2-icons.webp` / `pob2-frames.webp` / class sheets byte-match. Published CI assets remain 145,830,838 bytes (pre-feedback, no round-1..3e fixes). Installed smoke result recorded in the new section below and `Memory/LOCAL_MODEL_LOG.md`. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`; no backend work.
+**Installed app:** 1.0.32.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe`, now installed from the final local rebuilt NSIS `dist\Nyxih-1.0.32-setup.exe` (**182,810,435 bytes**) built from `a0cf767b`; packaged `builds.js`, `overlay-bundles.js`, exact PoE2 tree data/manifest, DDS atlases and 60 connector PNGs byte-match. Published CI assets remain 145,830,838 bytes (pre-feedback, no round-1..3e fixes). Installed smoke result recorded in the new section below and `Memory/LOCAL_MODEL_LOG.md`. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`; no backend work.
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
@@ -56,6 +56,52 @@
   + pan; static background/portraits/edges/all nodes painted once, hover/search
   only blits cache + draws highlight rings. Zoom/pan/resize/build invalidate.
   No more 10k+ drawImage calls per pointer move.
+- **Exact connector lines (follow-up to "why are lines different?"):** previously
+  we ported only connection topology and drew our own Path2D strokes. Added
+  `tree.connectionRows` (5,657 directed rows) + node `connectionArt` row[16].
+  Ported PoB2 `PassiveTree:BuildConnector`/`BuildArc` to JS
+  (`buildPoe2TexturedConnectors`) — straight lines, orbit arcs, >90° split
+  mirrored quads, same-group orbit fallback, Normal/Active chosen by both
+  endpoints allocated. Copied all 60 official PoB2 connector PNGs
+  (`Character`/`CharacterAscendancy`/`CharacterPlanned` × `LineConnector`/
+  `Orbit1..9` × `Normal`/`Active`) into
+  `src/renderer/assets/tree-poe2/connectors/`; manifest `connectorAssets` maps
+  them with PNG dimensions. `drawTreeArtTexturedQuad` maps texture coords to
+  PoB2 quads via two expanded affine-clipped triangles (Canvas2D has no
+  native textured quad). Lines now visibly use PoB2's own tapered/beaded
+  metallic strand textures + Active gold instead of custom arcs; static
+  cache keeps this initial draw one-time. File/data grew: tree data
+  1,463,383 bytes, manifest 76,936 bytes, 60 connector files.
+- **Connector-texture verification:** 699/699 tests, audit129; preview
+  no page errors. Source smoke `source-smoke-round3e3.out` exit0 SMOKE_OK
+  95 shots/0 errors price193/37ms (round3e2 source run hit same unrelated
+  N-lens focus flake). NSIS **182,810,435 bytes**, installed1.0.32.0 exit0;
+  packaged builds.js/overlay-bundles/data/manifest/connector PNGs byte-match.
+  Installed smoke `installed-smoke-round3e-connectors.out` exit0 SMOKE_OK
+  95 shots/0 errors price262/34ms, builds/rapidBuy/quickSearch/warAtlas true,
+  hotkey failures0.
+- **Official GGG GitHub export research (user supplied links):** pulled
+  `grindinggear/poe2-skilltree-export` main `data.json` (5,332,408 bytes) into
+  `.tools/official-poe2-export/data.json` and PoE1 master data into
+  `.tools/official-poe1-export/data.json` (both ignored). PoE2 official feed
+  is newer/different: 12 classes (Marauder/Templar present but ascendancies
+  empty), 5,593 node records incl **172 unnamed blank placeholder nodes**
+  (most new ascendancy IDs; 5,421 named real nodes), explicit node `x/y`,
+  `connections[].{to,orbit,orbitX,orbitY}`, schema now `ascendancyId`
+  (`Ranger3`/`Monk3`), `isMastery` (435), `isGenericAttribute` (305),
+  `classStartIndex` array (6), `isAscendancyStart` 36, `isJewelSocket`67,
+  no `nodeOverlay`, no `isQuestReward`, no `connectionArt`; it **drops 21/22
+  legacy tattoo/boon centre nodes** that installed PoB2 still has (e.g.
+  Uhtred's Boon) and has 1 new nonblank node. Official repo `assets/*.json`
+  + webp sheets exist (old webp set; 10 class backgrounds, no
+  Marauder/Templar art) but its schema/layout is not a drop-in for our DDS
+  art metadata; icons `.png`→`.dds` coverage 4,986; only 5,420 IDs overlap.
+  PoE1 official master data has 3,462 nodes and a newer/different tree than
+  the exact 3_27 build data currently shipped. **Not yet adopted in code** —
+  recommend official `data.json` as canonical graph/positions source via a
+  schema-adapter generator + retain DDS art/connector layer from installed
+  PoB2, with explicit placeholder filtering; need user agree on dropping
+  legacy centre nodes vs current installed data and version pinning for PoE1.
 - **Verification:** unit tests **699/699** after updating counts/assertions to
   installed data: 5,442/5,657/10 classes/434 masteries/621 icons/127 frames/68
   patterns/.dds paths/class-specific overlay names/quest flag; audit **129**.
@@ -69,7 +115,7 @@
   timing flake; fresh-profile rerun `installed-smoke-round3e2.out` exit0
   SMOKE_OK 95 shots/0 errors, price208/33ms, builds/rapidBuy/quickSearch/
   warAtlas true, hotkey failures0. Isolated profiles only.
-- **Commit/push:** local `b56184ac`; not pushed/tagged; public release remains
+- **Commit/push:** local `b56184ac`, then connector commit `a0cf767b`; not pushed/tagged; public release remains
   1.0.32. No backend work. Open/next: optional 1.0.33 bump/publish with
   approval; relaunch installed app.
 
