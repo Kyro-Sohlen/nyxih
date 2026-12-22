@@ -9897,7 +9897,7 @@ let priceTrapOk = false;
       : { rows: 0 };
     rapidBuySmokeOk =
       rapidState.rows === 3 &&
-      rapidState.first === 'Smoke B...' &&
+      rapidState.first === 'Smoke Breach Tablet' &&
       rapidState.firstTitle === 'Smoke Breach Tablet' &&
       rapidState.actionButtons === 6 &&
       rapidState.headerLabels.includes('Refresh listings') &&

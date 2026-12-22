@@ -268,6 +268,8 @@ test('price window opens on the item and stats first; prices fill in later', () 
   const price = fs.readFileSync(new URL('../src/renderer/js/views/price.js', import.meta.url), 'utf8');
   assert.match(price, /function rawStatsHtml/);
   assert.match(price, /result\.itemOnly/);
+  assert.match(price, /price-initial-pending/);
+  assert.doesNotMatch(price, /result\.itemOnly\s*\?\s*rawStatsHtml/);
   assert.match(price, /Fetching live listings/);
   assert.match(price, /Reading stats and fetching prices/);
 });

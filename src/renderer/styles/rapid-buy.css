@@ -128,7 +128,7 @@ button { font-family: var(--font); }
 }
 .rb-row:last-child { border-bottom: 0; }
 .rb-name {
-  flex: 0 0 92px;
+  flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
   color: var(--title);
@@ -138,16 +138,18 @@ button { font-family: var(--font); }
   white-space: nowrap;
 }
 .rb-price {
-  flex: 0 0 92px;
+  flex: 0 0 auto;
   min-width: 0;
   margin-left: auto;
-  overflow: hidden;
   color: var(--brass-bright);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
   text-align: right;
-  text-overflow: ellipsis;
   white-space: nowrap;
+}
+.rb-price-currency {
+  font-family: var(--font-currency);
+  letter-spacing: .015em;
 }
 .rb-row.rarity-unique .rb-name { color: #d7a350; }
 .rb-row.rarity-rare .rb-name { color: #e2c568; }

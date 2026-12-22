@@ -1452,7 +1452,7 @@ const flags = [
   return `
     <section class="card">
       ${header}
-      ${result.itemOnly ? rawStatsHtml(item) : ''}
+      ${result.itemOnly ? '<div class="price-initial-pending" aria-hidden="true"><span class="spinner"></span></div>' : ''}
       ${Number.isFinite(result.total) && !result.filters.length ? commerceHtml(result) : ''}
     </section>`;
 }

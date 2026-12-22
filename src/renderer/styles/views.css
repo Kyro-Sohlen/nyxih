@@ -388,6 +388,11 @@
   line-height: 1.38;
   overflow-wrap: anywhere;
 }
+.price-initial-pending {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 2px;
+}
 
 .item-thumb {
   width: 40px;

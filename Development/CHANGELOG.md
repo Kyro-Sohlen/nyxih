@@ -1,5 +1,25 @@
 # Changelog
 
+- **Verification 1.0.43:** full tests **707/707**, audit129; local NSIS **182,799,636 bytes** installed1.0.43.0; packaged price/overlay/rapid-buy/rapid-buy.css/stats match; installed smoke `installed-smoke-round3w.out` exit0 SMOKE_OK (Rapid Buy full-name smoke passes).
+
+## Release 1.0.43 — round 3w: no raw item-text flash on initial Price Check
+
+- Initial item-only Price Check preview from chat links, stash/other
+  inventories no longer renders `rawStatsHtml(item)` (the ugly raw tooltip
+  lines). The pinned header now shows only a centered spinner placeholder
+  until the parsed trade filters arrive; the existing clean “Reading stats and
+  fetching prices…” card remains below. `rawStatsHtml` stays defined for
+  compatibility but is no longer called by the initial summary.
+- Regression assertion added in `price-latency.test.mjs`: itemOnly preview
+  uses `price-initial-pending` and no longer does `result.itemOnly ?
+  rawStatsHtml`.
+- **Rapid Buy responsive names/currency:** removed the hard 7-character name
+  cut; the full title stays in the DOM and CSS `text-overflow: ellipsis` only
+  truncates it when the window is too narrow, while `.rb-price` is `flex: 0 0
+  auto` and stays visible. Price is split into amount and currency spans; the
+  currency uses the bundled `var(--font-currency)` Fontin SmallCaps face.
+  Rapid Buy smoke expectation restored to the full listing title.
+
 - **Verification 1.0.42:** full tests **707/707**, audit129; local NSIS **182,799,512 bytes** installed1.0.42.0; installed smoke `installed-smoke-round3v3.out` exit0 SMOKE_OK; full screenshot-like tablet preview `unmatched: []`; harness screenshot verified compact Gem/Corrupted + one-row checked Level/Quality/sockets.
 
 ## Release 1.0.42 — round 3v: compact checked gem filters in one row, red Corrupted under Gem, darker editable inputs
