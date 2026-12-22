@@ -1,19 +1,27 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.31 (2026-12-21), plus unreleased work after 1.0.31
+**Status:** current as of 1.0.32 (2026-12-22)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
 
-## Unreleased highlights (after 1.0.31)
+## 1.0.32 highlights (2026-12-22)
 
-- **Builds window:** import a PoB code, raw XML, `pobb.in`, **SolvedExile**
-  link or `SEJ1:` code, switch multi-set presets, view gear/gems/notes and a
-  tree point summary, and right-click any item or gem to search Nyxih's Trade
-  Search. Cached stats are shown only for the exported active combination.
-  Details:
+- **Builds, rebuilt around your saved builds:** auto-detects the local build
+  library and makes the one-line build picker the title (with Refresh, Locate
+  PoB and Import build beside it; previously imported codes/links still
+  appear in the picker). The in-game equipment layout now has weapon-set tabs
+  I/II and a III tab only for Master at Arms, sharp high-resolution item art,
+  hover tooltips, unlabeled flask/jewel rows and cached stats in the left
+  rail. The web-source action is labelled **Import from web**. Details:
   [BUILDS.md](BUILDS.md).
+- **Trade Search Rapid Buy:** a compact 20-row, name-only window with
+  icon-only Travel to Hideout, Highlight, Refresh, Open in Trade and Close.
+  Travel turns grey but stays clickable; Refresh reruns the same search; each
+  Highlight pastes a stash regex generated from the search stats used for
+  that listing. Stat filters never auto-hide in the stacked layout.
+  Details: [RAPID-BUY.md](RAPID-BUY.md).
 - **War Atlas map:** castle numbers now sit inside the circles; each node has
   a relative-strength progress ring. Dragging the timeline updates the map
   during the drag, with background prefetch/caching of hourly snapshots.

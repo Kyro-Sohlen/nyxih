@@ -1,6 +1,57 @@
 # Changelog
 
-## Unreleased — after 1.0.31: Builds picker cleanup, Trade Rapid Buy, stacked-filter preservation (2026-12-22)
+## 1.0.32 - 2026-12-22 — Builds paper-doll + saved-build library, high-resolution art, Rapid Buy, Trade layout
+
+### Requested
+
+- Builds feedback: replace the card grid with a real paper-doll and real
+  images; find saved builds from the local installation instead of keeping a
+  local saved list; use the side rail for cached stats; match the in-game
+  inventory layout, weapon-set tabs up to III (Master at Arms only), compact
+  spacing, sharper art, and drop the redundant title/source/path chrome. Web
+  imports should be labelled **Import from web**.
+- Trade feedback: add **Rapid Buy** (compact icon-only 20-row list, Travel to
+  Hideout grey but clickable, Refresh reruns the same search, per-row
+  Highlight regex from the used search stats, Open in Trade, Close). Never
+  auto-hide Stat Filters in the stacked/below layout after a search.
+
+### What changed
+
+- **Builds:** full in-game equipment layout (2×4 weapons with I/II tabs and
+  conditional III, 2×2 helmet, 2×3 body, rings, amulet, gloves, boots, belt,
+  empty-slot frames), unlabeled flask/jewels rows, hover tooltips, cached stats
+  rail, one-line picker toolbar (the dropdown is the title), compact meta row,
+  no separate big title or source/path block, **Import from web** label.
+  Automatic read-only discovery of saved builds from Documents, common install
+  paths/running PoB, portable folders, `Settings.xml buildPath` and a
+  remembered Locate choice; picker, Refresh, Locate PoB, Import build.
+- **Art:** PoE2 original high-resolution WebPs via `data/poe2/highres-icons.json`
+  (5,016 bases + 509 uniques) with local fallback; PoE1 original
+  `web.poecdn.com` visual-identity map (4,513 bases + 1,393 uniques); sharper
+  scaling and no image drop shadow.
+- **Rapid Buy:** new compact window (`rapid-buy.html`, `js/rapid-buy.js`,
+  `js/rapid-buy-regex.js`), icon-only header/row actions, max 20 name-only
+  rows, visited travel button remains clickable, explicit-click Highlight,
+  and Refresh rerunning the same saved search payload or imported query via
+  `searchService.search` with `batch: 20`. New docs/RAPID-BUY.md.
+- **Trade filter layout:** stacked layout never auto-collapses after search;
+  switching to stacked expands the stat block. Other full details are in the
+  pre-release work-log entries below.
+
+### Verification
+
+- Full test suite **681/681**, overlay audit **129**, `git diff --check`
+  clean. Source smoke **`SMOKE_OK`**, **92 shots**, **0 renderer errors**;
+  `quickSearchOk`, `warAtlasOk`, `buildsSmokeOk`, `rapidBuySmokeOk` true.
+  Real PoB preview: 7 saved builds, 25/25 art, 920×640 main pane 586/586.
+  Rapid Buy preview: 20 rows, generated highlight regex, grey-but-clickable
+  travel, double travel, refreshed first row/count 20 of 1,241.
+
+### Release record
+
+- Pending CI/tag/assets verification.
+
+## 1.0.32 detail — Builds picker cleanup, Trade Rapid Buy, stacked-filter preservation (2026-12-22)
 
 ### Requested
 
@@ -75,7 +126,7 @@
   **7 saved builds**, **25/25 art**, and **586/586 px** at 920×640 after the
   toolbar cleanup. No release/push; installed 1.0.31 remains the old binary.
 
-## Unreleased — after 1.0.31: sharp high-resolution Builds item art (2026-12-22)
+## 1.0.32 detail — sharp high-resolution Builds item art (2026-12-22)
 
 ### Requested
 
@@ -115,7 +166,7 @@
   pixels: weapon/armour edges and detail are now sharp instead of the stretched
   32px thumbnails. No release/push.
 
-## Unreleased — after 1.0.31: corrected in-game Builds layout + weapon-set tabs (2026-12-22)
+## 1.0.32 detail — corrected in-game Builds layout + weapon-set tabs (2026-12-22)
 
 ### Requested
 
@@ -168,7 +219,7 @@
   rows, 2 tabs per column on a non-Master build, 504×318 grid. At **920×640**
   main pane measured **586/586 px** (no scroll). No release, no push.
 
-## Unreleased — after 1.0.31: PoB saved-build library, stats rail and in-game paper-doll (2026-12-22)
+## 1.0.32 detail — PoB saved-build library, stats rail and in-game paper-doll (2026-12-22)
 
 ### Requested
 
@@ -233,7 +284,7 @@
   source bar, stats rail, paper-doll and bottom rows all fit.
 - No release built, no push.
 
-## Unreleased — after 1.0.31: Builds paper-doll with real item art (2026-12-21)
+## 1.0.32 detail — Builds paper-doll with real item art (2026-12-21)
 
 ### Requested
 
@@ -275,7 +326,7 @@
   7 socketed jewels), hover tooltip visible with item name/base/mod lines,
   jewel row 7, clean item Trade text. No release built or published.
 
-## Unreleased — after 1.0.31: SolvedExile link support (2026-12-21)
+## 1.0.32 detail — SolvedExile link support (2026-12-21)
 
 ### Requested
 
@@ -322,7 +373,7 @@
 - Real profile/Documents were not changed by source smoke; no release was
   built or published.
 
-## Unreleased — after 1.0.31 (2026-12-21)
+## 1.0.32 detail — earlier feature batch (2026-12-21)
 
 ### Requested
 
