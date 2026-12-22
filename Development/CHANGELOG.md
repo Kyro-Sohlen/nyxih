@@ -1,5 +1,25 @@
 # Changelog
 
+## Release 1.0.50 — round 4d: official trade-stat coverage audit
+
+- Added `scripts/audit-trade-stat-coverage.mjs` / `npm run audit:trade-stats`:
+  loads official GGG trade stat dictionaries (cached or fetched), compares
+  every official stat ID against local `trade_stat_texts` for both games, and
+  writes `docs/TRADE_STAT_COVERAGE.md` + `.tools/trade-stat-coverage.json`.
+- Audit results at implementation time:
+  - PoE2: **9,462 official IDs**, 9,367 local, **95 missing** (crafted42,
+    explicit41, rune9, fractured3), stale0.
+  - PoE1: **18,459 official IDs**, 18,459 local, **4 missing** (explicit2,
+    implicit1, fractured1), stale4.
+- Every missing ID/text is listed in the report, not guessed or auto-filled.
+  Examples include optionized Allocates stat IDs
+  (`explicit.stat_2954116742|…`), three PoE2 rune stats, PoE1 Delirium reward
+  type and Rage-on-Hit With Axes/Swords.
+- **Verification 1.0.50:** full tests **710/710**, audit129; local NSIS **182,801,165 bytes** installed1.0.50.0; installed smoke first run hit the N-lens focus flake, fresh-profile `installed-smoke-round4d2.out` exit0 SMOKE_OK. Coverage audit generated `docs/TRADE_STAT_COVERAGE.md` and `.tools/trade-stat-coverage.json`.
+- Next: resolve the missing coverage by source (optionized stat generation vs
+  genuinely absent data), then re-run audit to zero gaps or document each
+  remaining non-searchable ID.
+
 ## Release 1.0.49 — round 4c: permanent item regression lab started
 
 - Added `test/fixtures/items/heart-of-the-well-desecrated.txt` with the exact
