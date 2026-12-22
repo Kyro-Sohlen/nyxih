@@ -3567,7 +3567,7 @@ async function attachGggCardExtras(listings, entries, { game, league, cacheDir }
   }
 }
 
-async function priceWithBody(item, { body, meta = {}, league, cacheDir, game = 'poe1', onProgress = () => {}, listingLimit = LISTING_DEFAULT } = {}) {
+async function priceWithBody(item, { body, meta = {}, league, cacheDir, game = 'poe1', onProgress = () => {}, listingLimit = LISTING_DEFAULT, listingPredicate = null } = {}) {
   game = normalizeGame(game);
   const base = {
     ok: true,
@@ -3676,7 +3676,8 @@ async function priceWithBody(item, { body, meta = {}, league, cacheDir, game = '
           }
         })()
       : null;
-  const mappedListings = fetched.entries
+  const visibleEntries = typeof listingPredicate === 'function' ? fetched.entries.filter(listingPredicate) : fetched.entries;
+  const mappedListings = visibleEntries
     .map((entry) => mapListing(entry, new Map(), influenceLabels, game))
     .filter(Boolean);
   const extrasPromise = attachGggCardExtras(mappedListings, fetched.entries, { game, league, cacheDir });
@@ -3712,7 +3713,10 @@ async function priceGem(
     enabledIds,
     mins = {},
     maxs = {},
-    corruptedOnly = false
+    corruptedOnly = false,
+    nonCorruptedOnly = false,
+    gemLevelOverride,
+    gemQualityOverride
   } = {}
 ) {
   game = normalizeGame(game);
@@ -3728,6 +3732,10 @@ async function priceGem(
         : metaCategory
           ? 'gem.metagem'
           : 'gem.activegem';
+    const effectiveLevel = Number.isFinite(gemLevelOverride) ? gemLevelOverride : item.gemLevel;
+    const effectiveQuality = Number.isFinite(gemQualityOverride) ? gemQualityOverride : item.quality;
+    const corrupted = nonCorruptedOnly ? false : Boolean(corruptedOnly || item.corrupted);
+    const corruptionBonus = Number(item.gemCorruptionLevelBonus) > 0;
     const query = {
       status: { option: 'available' },
       type: item.baseType || item.name,
@@ -3737,10 +3745,17 @@ async function priceGem(
     const miscFilters = {
       // Corrupted +1 gems are a different product from plain ones at the same
       // displayed level (the trade gem_level value already includes the +1).
-      corrupted: { option: corruptedOnly || item.corrupted ? 'true' : 'false' }
+      corrupted: { option: corrupted ? 'true' : 'false' }
     };
-    if (!uncut && !support && !metaCategory && Number.isFinite(item.gemLevel)) {
-      miscFilters.gem_level = { min: item.gemLevel, max: item.gemLevel };
+    if (!uncut && !support && !metaCategory && Number.isFinite(effectiveLevel)) {
+      // Non-max gems are still upgradeable, so compare against the same level
+      // or higher (PoE1's builder does the same). A max-level gem is exact.
+      miscFilters.gem_level = Number(item.gemLevelMax)
+        ? { min: effectiveLevel, max: effectiveLevel }
+        : { min: effectiveLevel };
+    }
+    if (!uncut && !support && !metaCategory && Number.isFinite(effectiveQuality) && effectiveQuality > 0) {
+      miscFilters.quality = { min: effectiveQuality };
     }
     query.filters.misc_filters = { filters: miscFilters };
     const result = await priceWithBody(item, {
@@ -3750,12 +3765,22 @@ async function priceGem(
       onProgress,
       listingLimit,
       body: { query, sort: { price: 'asc' } },
+      listingPredicate: !uncut && !support && !metaCategory && corrupted
+        ? (entry) => {
+            const prop = (entry?.item?.properties || []).find((property) => /^Level$/i.test(String(property?.name || '')));
+            const augmented = Number(prop?.values?.[0]?.[1] || 0) === 1;
+            // Trade exposes only the total gem level; the Level property's
+            // augmented flag is what distinguishes a corrupted +1 gem from a
+            // plain corrupted gem at the same displayed level.
+            return augmented === corruptionBonus;
+          }
+        : null,
       meta: {
         category: 'gem',
         gem: {
-          level: Number.isFinite(item.gemLevel) ? item.gemLevel : null,
-          maxLevel: false,
-          quality: Number.isFinite(item.quality) ? item.quality : null,
+          level: Number.isFinite(effectiveLevel) ? effectiveLevel : null,
+          maxLevel: Boolean(item.gemLevelMax),
+          quality: Number.isFinite(effectiveQuality) ? effectiveQuality : null,
           corrupted: Boolean(item.corrupted),
           transfigured: false,
           imbued: false,
@@ -4057,6 +4082,8 @@ async function priceCheck({
   exactBase,
   fracturedOnly = false,
   corruptedOnly,
+  gemLevelOverride,
+  gemQualityOverride,
   nonCorruptedOnly = false,
   socketEnabled = false,
   fromOcr = false,
@@ -4629,9 +4656,12 @@ async function priceCheck({
       listingLimit,
       enabledIds,
       mins,
-      maxs,
-      corruptedOnly: effectiveCorruptedOnly
-    });
+    maxs,
+    corruptedOnly: effectiveCorruptedOnly,
+    nonCorruptedOnly,
+    gemLevelOverride,
+    gemQualityOverride
+  });
   }
   if (game === 'poe1' && /^wombgifts$/i.test(item.itemClass || '')) {
     return priceWombgift(item, { league, cacheDir, onProgress, listingLimit });

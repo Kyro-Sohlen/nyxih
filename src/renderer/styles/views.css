@@ -536,6 +536,36 @@
   accent-color: var(--brass);
 }
 
+.gem-edit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.gem-edit-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.gem-edit-row input {
+  width: 54px;
+  height: 24px;
+  padding: 2px 5px;
+  border: 1px solid var(--stroke);
+  border-radius: 4px;
+  background: var(--well-bg);
+  color: var(--title);
+  font: inherit;
+  text-align: right;
+}
+.gem-edit-row input:focus {
+  outline: 1px solid var(--brass-bright);
+  outline-offset: 1px;
+}
+
 .listing-list {
   display: flex;
   flex-direction: column;

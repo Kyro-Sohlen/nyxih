@@ -355,11 +355,15 @@ function parseItem(raw, { game = 'poe1' } = {}) {
     // actual total level (for example gem_level 21), not just the base 20.
     for (const match of raw.matchAll(/^(\d+)\s+Levels?\s+from\s+Gem(?:\s*\(([^)]*)\))?/gim)) {
       levelFromGem = Number(match[1]);
+      item.gemLevelFromGem = levelFromGem;
       if (/max/i.test(match[2] || '')) item.gemLevelMax = true;
     }
     for (const match of raw.matchAll(/^([+-]\d+)\s+Levels?\s+from\s+(.+)$/gim)) {
       if (/^gem\b/i.test(match[2].trim())) continue;
       levelBonus += Number(match[1]);
+      if (/corruption/i.test(match[2])) {
+        item.gemCorruptionLevelBonus = Number(match[1]);
+      }
     }
     if (levelFromGem !== null) {
       item.gemLevel = levelFromGem + levelBonus;

@@ -2367,13 +2367,14 @@ function drawTreeArtPreview() {
   const cached = runtime?.sceneCache;
   if (!runtime || runtime.mode !== 'art' || !runtime.canvas) return;
   const world = runtime.worldCache;
-  if (!world?.canvas && cached?.key === undefined) return;
+  const useWorld = world?.canvas && treeView.k <= 4.001;
+  if (!useWorld && cached?.key === undefined) return;
   const canvas = runtime.canvas;
   const ctx = canvas.getContext('2d');
   if (!ctx || !canvas.width || !canvas.height) return;
   const cw = canvas.width;
   const ch = canvas.height;
-  if (world?.canvas) {
+  if (useWorld) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalAlpha = 1;
     ctx.fillStyle = runtime.game === 'poe1' ? '#040404' : '#040507';
@@ -2583,7 +2584,9 @@ function drawTreeArtHighlightOverlay(ctx, runtime, entries) {
 function buildTreeWorldCache(cw, ch) {
   const runtime = treeRuntime;
   if (!runtime || runtime.mode !== 'art' || runtime._buildingWorld) return null;
-  const k = treeView.k;
+  // Render the full tree once at a fixed high resolution (not once per wheel
+  // step). Panning and zooming only transform this bitmap afterwards.
+  const k = treeView.k >= 2.6 && treeView.k <= 4.001 ? treeView.k : 2.6;
   const worldCanvas = document.createElement('canvas');
   worldCanvas.width = Math.max(1, Math.round(cw * k));
   worldCanvas.height = Math.max(1, Math.round(ch * k));
@@ -2606,7 +2609,7 @@ function buildTreeWorldCache(cw, ch) {
   runtime.searchMatches = new Set();
   runtime.sceneCache = null;
   runtime._buildingWorld = true;
-  const key = `${cw}x${ch}|${k.toFixed(4)}`;
+  const key = `${cw}x${ch}`;
   try {
     drawTreeArt();
   } finally {
@@ -2635,9 +2638,8 @@ function drawTreeArt() {
   const cw = canvas.width;
   const ch = canvas.height;
   const isPoe1 = runtime.game === 'poe1';
-  if (!runtime._buildingWorld && treeView.k > 4.001) runtime.worldCache = null;
   if (!runtime._buildingWorld && treeView.k <= 4.001) {
-    const worldKey = `${cw}x${ch}|${treeView.k.toFixed(4)}`;
+    const worldKey = `${cw}x${ch}`;
     let world = runtime.worldCache;
     if (!world || world.key !== worldKey) world = buildTreeWorldCache(cw, ch);
     if (world && world.key === worldKey) {

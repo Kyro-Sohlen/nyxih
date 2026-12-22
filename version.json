@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.36",
+  "latestAppVersion": "1.0.37",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-22",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.36 — Corrupted gem price checks now use the total gem level (base gem levels plus +1 Level from Corruption) together with the corrupted filter, separating corrupted +1 gems from plain gems. Includes all 1.0.35 additions: poe.ninja character imports, full-tree world cache dragging, Rapid Buy persistence/name/price, empty socket grid visuals and detailed cached stats.",
+  "notes": "Nyxih 1.0.37 — PoE2 gem checks now price upgradeable corrupted +1 gems correctly: min gem level, corrupted filter, exact total level for maxed gems, quality minimum, client-side distinction of +1 corruption vs plain corrupted, and editable level/quality fields. Tree zoom no longer rebuilds the full-tree cache each wheel step.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.36-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.36-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.37-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.37-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

@@ -41,6 +41,8 @@ const ctx = {
   enabledIds: [],
   socketEnabled: false,
   nonCorruptedOnly: false,
+  gemLevelOverride: null,
+  gemQualityOverride: null,
   rarities: undefined,
   uniqueName: undefined,
   mins: {},
@@ -81,6 +83,7 @@ const ctx = {
   switchToStats,
   toggleCorrupted,
   toggleNonCorrupted,
+  setGemOverride,
   pickUnique,
   openManual,
   editManual,
@@ -1323,6 +1326,8 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
         uniqueName: ctx.uniqueName || undefined,
         exactSelection: exactSelection === true,
         nonCorruptedOnly: ctx.nonCorruptedOnly === true,
+        gemLevelOverride: Number.isFinite(ctx.gemLevelOverride) ? ctx.gemLevelOverride : undefined,
+        gemQualityOverride: Number.isFinite(ctx.gemQualityOverride) ? ctx.gemQualityOverride : undefined,
         socketEnabled: ctx.socketEnabled,
         rarities: ctx.rarities
       }),
@@ -1423,6 +1428,10 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
 }
 
 function priceCheck(overrides = {}) {
+  // A newly requested item starts from its own printed gem level/quality;
+  // edits only apply to the item currently being priced.
+  ctx.gemLevelOverride = null;
+  ctx.gemQualityOverride = null;
   applyOptions(overrides);
   if (overrides.immediate) {
     // A new item supersedes whatever check is still running. The old result is
@@ -1616,6 +1625,15 @@ function toggleNonCorrupted() {
   if (ctx.nonCorruptedOnly) ctx.corruptedOnly = false;
   else ctx.corruptedOnly = undefined;
   markDirty();
+}
+
+function setGemOverride(kind, value) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return;
+  if (kind === 'level') ctx.gemLevelOverride = Math.max(1, Math.min(40, Math.round(number)));
+  else if (kind === 'quality') ctx.gemQualityOverride = Math.max(0, Math.min(100, Math.round(number)));
+  else return;
+  markDirtyLight();
 }
 
 function pickUnique(name) {

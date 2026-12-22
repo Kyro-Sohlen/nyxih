@@ -746,6 +746,15 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
   }
 
   if (!result.filters.length) {
+    const gemLevelValue = Number.isFinite(ctx?.gemLevelOverride) ? ctx.gemLevelOverride : result.gem?.level;
+    const gemQualityValue = Number.isFinite(ctx?.gemQualityOverride) ? ctx.gemQualityOverride : result.gem?.quality;
+    const gemEditHtml = result.gem
+      ? `<div class="gem-edit-row">
+          <label>Level <input type="number" min="1" max="40" step="1" data-gem-edit="level" value="${esc(gemLevelValue ?? 1)}" /></label>
+          <label>Quality <input type="number" min="0" max="100" step="1" data-gem-edit="quality" value="${esc(gemQualityValue ?? 0)}" /></label>
+          <span class="muted">Edit, then press Search</span>
+        </div>`
+      : '';
     const description = result.gem
       ? `Gem — ${[
           result.gem.level ? `level ${result.gem.level}${result.gem.maxLevel ? ' (max)' : ''}` : null,
@@ -777,6 +786,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
     return `<section class="card">
       ${headerHtml ? `${headerHtml}<div class="stat-divider"></div>` : ''}
       <div class="card-head"><span class="eyebrow">Filters</span></div>
+      ${gemEditHtml}
       <p class="muted small" style="margin:0">${description}</p>
       ${
         priceExactBaseRowHtml(result, ctx) || result.baseImplicit
@@ -1757,6 +1767,12 @@ export function bind(panel, ctx) {
 
   panel.querySelectorAll('[data-action="non-corrupted"]').forEach((input) => {
     input.addEventListener('change', () => ctx.toggleNonCorrupted && ctx.toggleNonCorrupted());
+  });
+
+  panel.querySelectorAll('[data-gem-edit]').forEach((input) => {
+    input.addEventListener('change', () => {
+      ctx.setGemOverride && ctx.setGemOverride(input.dataset.gemEdit, input.value);
+    });
   });
 
   panel.querySelectorAll('[data-action="mode-base"]').forEach((button) => {

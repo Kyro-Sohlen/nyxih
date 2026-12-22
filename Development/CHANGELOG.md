@@ -1,5 +1,15 @@
 # Changelog
 
+## Release 1.0.37 — round 3q: upgrade-aware gem queries, client-side corrupted +1 distinction, editable level/quality; zoom no longer rebuilds the full-tree cache
+
+- **Upgrade-aware gem pricing (PoE2):** non-max gems now query `gem_level {min: totalLevel}` (no max), matching the PoE1 builder convention; maxed gems query exact min=max. Thus a corrupted 15+1 (displayed16) gem is compared with other corrupted gems at level16 or higher which can also reach max, not treated as a plain level16 gem. Corrupted=true remains. `quality {min: n}` is sent when quality >0, so 23% corrupted gems are not mixed with lower-quality listings.
+- **Corrupted +1 vs plain corrupted at the same displayed level:** GGG only filters total gem level; the Level property's augmented flag (values[0][1] === 1) distinguishes a +1-from-corruption roll from a plain corrupted gem. `priceWithBody` now accepts `listingPredicate`, and the PoE2 gem path filters fetched listings to match whether the parsed item has `gemCorruptionLevelBonus > 0` (`20 Levels from Gem + 1 Level from Corruption`). Item parser records `gemLevelFromGem` and `gemCorruptionLevelBonus`.
+- **Editable gem filters:** PoE2 gem filter card now shows Level and Quality number inputs (defaults from parsed result, 1–40 / 0–100). `setGemOverride` stores pending overrides; pressing Search sends `gemLevelOverride`/`gemQualityOverride` through IPC → priceCheck → priceGem, rebuilding the query and meta with effective level/quality. Overrides reset when a new item arrives. This handles corrupted quality above 20% and manual level changes. Non-corrupted checkbox now actually forces corrupted=false for PoE2 gems too.
+- **Zoom freeze fix:** world-space full-tree cache is now built once at a fixed high resolution (3.35× if the first view is between2.6–4×, else2.6×) and keyed only by canvas size. Wheel zooming within≤4× no longer rebuilds the full-tree bitmap at every step; pan/zoom transform the existing cache. At >4× the viewport scene cache is used; the world cache is retained so zooming back out is instant. This fixes the almost-freeze when zooming in.
+- **Verification 1.0.37:** full tests **703/703**, audit129; local NSIS
+  `dist\Nyxih-1.0.37-setup.exe` **182,796,245 bytes** installed 1.0.37.0;
+  installed smoke `installed-smoke-round3q.out` exit0 SMOKE_OK.
+
 ## Release 1.0.36 — round 3p: PoE2 gem price checks add corrupted true/false alongside total gem_level
 
 - Follow-up to the +1 corruption level fix: the PoE2 gem fast path was sending
