@@ -2414,7 +2414,7 @@ function drawTreeArt() {
         portrait.x,
         portrait.y,
         scale,
-        portrait.selected ? 1 : 0.5
+        portrait.selected ? 1 : (isPoe1 ? 0.35 : 0.28)
       );
     }
     for (const group of runtime.groupBackgrounds) {
@@ -2455,7 +2455,7 @@ function drawTreeArt() {
         portrait.x,
         portrait.y,
         scale,
-        portrait.selected ? 1 : 0.5
+        portrait.selected ? 1 : (isPoe1 ? 0.35 : 0.28)
       );
     }
   }
@@ -2468,7 +2468,7 @@ function drawTreeArt() {
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     for (const connector of runtime.connectorRenders) {
-      ctx.globalAlpha = connector.state === 'Active' ? 1 : 0.62;
+      ctx.globalAlpha = connector.state === 'Active' ? 1 : 0.32;
       drawTreeArtTexturedQuad(ctx, connector.image, connector.verts, connector.c);
     }
     ctx.globalAlpha = 1;
@@ -2498,7 +2498,7 @@ function drawTreeArt() {
         entry.x,
         entry.y,
         scale,
-        entry.allocated ? 1 : (isPoe1 ? 0.55 : 0.42)
+        entry.allocated ? 1 : (isPoe1 ? 0.4 : 0.24)
       );
       continue;
     }
@@ -2519,8 +2519,8 @@ function drawTreeArt() {
     // PoB/game style: only allocated passives are at full brightness; every
     // other node stays visible but faded. Frames stay slightly stronger than
     // icons so the round node silhouettes are still readable while panning.
-    const dim = entry.allocated ? 1 : (isPoe1 ? 0.6 : 0.52);
-    const frameDim = entry.allocated ? 1 : 0.78;
+    const dim = entry.allocated ? 1 : (isPoe1 ? 0.5 : 0.3);
+    const frameDim = entry.allocated ? 1 : (isPoe1 ? 0.6 : 0.45);
     const poe2Frame = entry.allocated ? entry.frameAlloc : entry.frameNormal;
     // PoB2 draws solid quest-reward discs *below* the icon. Drawing the
     // overlay on top would hide the reward icon and leave an empty medallion.
@@ -2554,7 +2554,7 @@ function drawTreeArt() {
     } else if (!entry.suppressFallback) {
       ctx.beginPath();
       ctx.fillStyle = fallbackColors[entry.kind] || '#778091';
-      ctx.globalAlpha = entry.allocated ? 0.95 : 0.5;
+      ctx.globalAlpha = entry.allocated ? 0.95 : 0.32;
       ctx.arc(entry.x, entry.y, Math.min(0.9, entry.ringRadius * 0.54), 0, Math.PI * 2);
       ctx.fill();
       ctx.globalAlpha = 1;

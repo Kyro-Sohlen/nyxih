@@ -106,12 +106,21 @@ for (const node of nodes) {
     if (aKind === 7 || bKind === 7) continue;
     filteredEdges += 1;
     const conn = (node.connections || []).find((entry) => Number(entry.to) === b);
-    const orbit = Number(conn?.orbit || 0);
+    // GGG's export stores curved connector orbit indices zero-based
+    // (0..8); PoB's connector textures/radius table are one-based
+    // (Orbit1..Orbit9). Official orbit=0 rows have no orbitX/orbitY and are
+    // straight LineConnector quads (same as PoB's 2147483647 sentinel).
+    // Rows without a `connections` entry keep orbit 0, meaning same-orbit
+    // arc / straight fallback in BuildConnector.
+    const rawOrbit = Number(conn?.orbit || 0);
+    const hasOfficialCentre =
+      conn && Number.isFinite(Number(conn.orbitX)) && Number.isFinite(Number(conn.orbitY));
+    const orbit = conn ? (hasOfficialCentre ? rawOrbit + 1 : 2147483647) : 0;
     const from = Math.min(a, b);
     const to = Math.max(a, b);
     const key = `${from}:${to}`;
     const row = [a, b, orbit];
-    if (conn && Number.isFinite(Number(conn.orbitX)) && Number.isFinite(Number(conn.orbitY))) {
+    if (hasOfficialCentre) {
       row.push(Number(conn.orbitX), Number(conn.orbitY));
     }
     connectionRows.push(row);

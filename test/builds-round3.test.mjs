@@ -79,6 +79,8 @@ test('PoE1 ships the full PoB/GGG passive tree design: art sheets, class backgro
   assert.ok(tree2.edges.some((edge) => edge[2] !== 0), 'official connection.orbit values survive');
   assert.equal(tree2.connectionRows.length, 5657, 'directed connector rows for PoB2 texture quads');
   assert.ok(tree2.connectionRows.some((row) => row.length >= 5 && Number.isFinite(row[3]) && Number.isFinite(row[4])), 'curved connector rows use official orbitX/orbitY centres');
+  assert.equal(tree2.connectionRows.find((row) => row[0] === 16 && row[1] === 41619)[2], 7, 'GGG zero-based connection orbit 6 maps to PoB Orbit7 texture/radius');
+  assert.ok(tree2.connectionRows.filter((row) => row.length >= 5).every((row) => Math.abs(row[2]) >= 1 && Math.abs(row[2]) <= 9), 'every official curved row uses an existing Orbit1..9 sprite');
   assert.ok(Object.keys(poe2.connectorAssets).length >= 60, 'official line + orbit Normal/Active PNG assets are mapped');
   assert.equal(poe2.connectorAssets.CharacterOrbit7Normal.width > 0, true);
   assert.equal(poe2.connectorAssets.CharacterAscendancyLineConnectorActive.width > 0, true);

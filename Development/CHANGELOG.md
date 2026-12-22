@@ -1,5 +1,67 @@
 # Changelog
 
+## Unreleased — after 1.0.32, feedback round 3g: fix official connector orbit indexing (lines all over the place), remove stray arc speckles, make unused nodes much dimmer (2026-12-22)
+
+### Root cause of the broken connector lines
+
+- GGG's official `connections[].orbit` is **zero-based** (0..8) while PoB2's
+  connector textures / radius table are **one-based** (`Orbit1..Orbit9`).
+  Round 3f incorrectly used the official number directly:
+  - official `orbit:6` on node 16→41619 (old PoB orbit 7, radius ~250) was
+    drawn with `CharacterOrbit6Normal` (width 853) — arcs with 3.4× the
+    radius, so they flew across unrelated nodes.
+  - official `orbit:0` rows with `orbitX/orbitY` (old PoB ±1, four rows)
+    were treated as huge-orbit/missing assets (dropped); official `orbit:0`
+    rows without a centre are straight `LineConnector`s (old PoB sentinel
+    `2147483647`).
+  - Oversized wrong-orbit textures left stray tiny speckles/dots across the
+    empty canvas — the "points around the tree without any art" symptom.
+- **Fix in `scripts/build-poe2-official-tree-data.mjs`:**
+  - curved official row with finite `orbitX/orbitY` → PoB orbit
+    `officialOrbit + 1` (so 0→Orbit1, 6→Orbit7, 8→Orbit9);
+  - official connection row without centre (`orbit:0`, old sentinel) →
+    `2147483647` so the renderer draws a straight LineConnector, not an arc;
+  - rows without any `connections` entry stay orbit `0` (same-orbit arc /
+    straight fallback exactly as before).
+  - Rebuilt data: orbit histogram `0:3446, 1:4, 2:328, 3:304, 4:328, 5:257,
+    6:216, 7:338, 8:98, 9:120, straight:218` (5,657 rows). Validation across
+    all 1,993 curved rows: both endpoints lie on the official arc centre
+    (average radius mismatch 0.009 units); endpoint-radius / OrbitN texture
+    width median **0.974**, range 0.901..0.990 (old wrong values were ~0.29).
+    Regression tests assert row 16→41619 is orbit 7 and every curved row's
+    orbit is 1..9.
+
+### Dimming (much stronger)
+
+- Allocated nodes/connectors stay full brightness/gold; selected ascendancy
+  portrait stays full.
+- Unallocated PoE2 nodes are now much dimmer but still visible:
+  icons **0.30** (was 0.52), frames **0.45** (0.78), mastery patterns
+  **0.24** (0.42), normal connectors **0.32** (0.62), non-selected
+  ascendancy portraits **0.28** (0.50), fallback dots 0.32.
+  PoE1 unallocated: icons 0.50, frames 0.60, mastery 0.40, portraits 0.35.
+- Preview zoom crop confirms all nodes still have icons/patterns and every
+  connector ends at its two nodes; normal art is deliberately dim, allocated
+  path remains the only bright thing.
+
+### Verification round 3g
+
+- Full tests **699/699**, audit **129**; regression test for official
+  connector orbit mapping passes. Preview after fix:
+  `builds-impact-preview-orbitfix.log` — 5,421 nodes, 4,955 icon sprites,
+  434 mastery art, 82 allocated, 81 allocated edges, **no page errors**.
+  Brightened inspection crop confirms curved/straight connectors connect
+  adjacent nodes with no oversized stray arcs/speckles.
+  **Source smoke** `source-smoke-round3g.out`: exit0 `SMOKE_OK`, 95 shots/0
+  renderer errors, price 212/43ms, builds/rapidBuy/quickSearch/warAtlas true,
+  hotkey failures0. **Local installer**
+  `dist\Nyxih-1.0.32-setup.exe` **182,832,317 bytes**, install exit0,
+  installed 1.0.32.0; packaged `builds.js`, `overlay-bundles.js` and
+  official-source `passive-tree-dots.json` byte-match source. **Installed
+  smoke** `installed-smoke-round3g.out`: exit0 `SMOKE_OK`, 95 shots/0
+  renderer errors, price 270/50ms, builds/rapidBuy/quickSearch/warAtlas true,
+  hotkey failures0. Isolated profiles only.
+
 ## Unreleased — after 1.0.32, feedback round 3f: official GGG passive export as source of truth, PoB2 connector textures, allocation-only highlight, faded rest, smooth pan/zoom preview (2026-12-22)
 
 ### What changed
