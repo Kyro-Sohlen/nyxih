@@ -1,0 +1,22 @@
+Item Class: Jewels
+Rarity: Unique
+Heart of the Well
+Diamond
+--------
+Limited to: 1
+--------
+Item Level: 82
+--------
+{ Desecrated Unique Modifier — Attack, Speed }
+7(5-8)% increased Attack Speed while a Rare or Unique Enemy is in your Presence
+{ Desecrated Unique Modifier — Damage, Chaos }
+Gain 7(7-13)% of Damage as Extra Chaos Damage
+{ Desecrated Unique Modifier }
+Add 10(4-10)% of maximum Energy Shield to your Stun Threshold
+{ Desecrated Unique Modifier — Attack }
+Gain 1 Rage on Melee Hit
+--------
+Countless souls scream in agonising harmony,
+forever sinking under the weight of the newly dead.
+--------
+Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket.

@@ -1,5 +1,22 @@
 # Changelog
 
+## Release 1.0.49 — round 4c: permanent item regression lab started
+
+- Added `test/fixtures/items/heart-of-the-well-desecrated.txt` with the exact
+  clipboard text and `test/valuation-regressions.test.mjs`. The test verifies:
+  parsed as 4 desecrated unique mods, cleaned texts + bounds
+  (7 [5-8], 7 [7-13], 10 [4-10], 1 fixed), enabled flags, exact four official
+  stat IDs (`desecrated.stat_314741699`, `_3398787959`, `_3102607795`,
+  `_2709367754`) and that every one remains in `buildQuery`'s sent stats.
+- Added `docs/ITEM_REGRESSION_LAB.md` with the permanent correctness rules:
+  clipboard identity authoritative; recognized stats never retyped/dropped;
+  unknown lines explicitly listed; zero exact stays not priced; Relax only
+  lowers numeric minima; asking ≠ sold.
+- **Verification 1.0.49:** full tests **710/710**, audit129; local NSIS **182,801,161 bytes** installed1.0.49.0; installed smoke `installed-smoke-round4c.out` exit0 SMOKE_OK.
+- This is the first slice of the data/valuation roadmap: future bad prices go
+  into permanent fixtures before fixes. Next: trade-stat coverage diff against
+  the official dictionary and unique modifier-pool data (PoE2DB/PoB/RePoE).
+
 ## Release 1.0.48 — round 4b: explicit Relax stats −10% numeric-only control
 
 - Added a small **Relax −10%** button beside Search whenever at least one

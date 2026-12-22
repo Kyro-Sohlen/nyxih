@@ -1,0 +1,67 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { priceCheck } = require('../src/main/trade/client.js');
+const { parseItem } = require('../src/main/trade/item-parser.js');
+const { buildQuery } = require('../src/main/trade/query.js');
+
+const raw = fs.readFileSync(
+  new URL('./fixtures/items/heart-of-the-well-desecrated.txt', import.meta.url),
+  'utf8'
+);
+const cacheDir = process.env.APPDATA ? `${process.env.APPDATA}/Nyxih/cache` : undefined;
+
+test('regression lab: Heart of the Well keeps all four desecrated stat identities', async () => {
+  const parsed = parseItem(raw, { game: 'poe2' });
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.item.rarity, 'unique');
+  assert.equal(parsed.item.baseType, 'Diamond');
+  assert.equal(parsed.item.mods.length, 4);
+  assert.ok(parsed.item.mods.every((mod) => mod.type === 'desecrated'));
+  assert.deepEqual(
+    parsed.item.mods.map((mod) => mod.text),
+    [
+      '7% increased Attack Speed while a Rare or Unique Enemy is in your Presence',
+      'Gain 7% of Damage as Extra Chaos Damage',
+      'Add 10% of maximum Energy Shield to your Stun Threshold',
+      'Gain 1 Rage on Melee Hit'
+    ]
+  );
+  assert.deepEqual(
+    parsed.item.mods.map((mod) => mod.bounds),
+    [{ min: 5, max: 8 }, { min: 7, max: 13 }, { min: 4, max: 10 }, null]
+  );
+
+  const preview = await priceCheck({
+    itemText: raw,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir
+  });
+  assert.equal(preview.ok, true);
+  assert.deepEqual(preview.unmatched, []);
+  assert.deepEqual(
+    preview.filters.map((filter) => filter.id),
+    [
+      'desecrated.stat_314741699',
+      'desecrated.stat_3398787959',
+      'desecrated.stat_3102607795',
+      'desecrated.stat_2709367754'
+    ]
+  );
+  assert.ok(preview.filters.every((filter) => filter.enabled));
+
+  const body = buildQuery(preview.item, preview.filters, {
+    game: 'poe2',
+    category: preview.category,
+    exactBase: preview.exactBase
+  });
+  const sent = body.query.stats.flatMap((group) => group.filters || []);
+  for (const filter of preview.filters) {
+    assert.ok(sent.some((entry) => entry.id === filter.id), `${filter.id} stays in the trade query`);
+  }
+});
