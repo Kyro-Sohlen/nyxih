@@ -2,13 +2,83 @@
 
 **Last updated:** 2026-12-22 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.32** — published 2026-12-22 00:31:11 UTC (01:31 CET)
-**Working tree / main:** latest local commits **`fd349454`** (standard gear for Companion Settings) and **`716e0933`** (node-tree Builds rail icon, moved directly under Companion) on top of **`cc490915`** (`Fix Builds and Rapid Buy feedback from 1.0.32`) and the release record `c350109a` / tag `v1.0.32` (`3cbd9af4`). **Local only, not pushed and not in the published GitHub release yet.** Published 1.0.32 remains the release built before these feedback fixes.
-**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.32`; installed app is **1.0.32.0** rebuilt locally from `fd349454` (contains the feedback fixes, same version string as the published 1.0.32).
+**Working tree / main:** latest local commit **`03de16f4`** (`Use real GGG art for Builds tree and fix rare Trade`) on top of `ada063dd` (docs), `fd349454` (gear Settings), `716e0933` (Builds node-tree icon under Companion), `cc490915` (first feedback batch), `c350109a` / tag `v1.0.32` (`3cbd9af4`). **Local only, not pushed and not in the published GitHub release yet.** Published 1.0.32 remains the release built before these feedback fixes.
+**Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.32`; installed app is **1.0.32.0** rebuilt locally from `03de16f4` (contains both feedback batches, same version string as the published 1.0.32).
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.32
-**Installed app:** 1.0.32.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe`, now installed from the final local rebuilt NSIS `dist\Nyxih-1.0.32-setup.exe` (146,238,448 bytes) built from `fd349454`; packaged `index.html`, overlay bundle, `builds.js`, `rapid-buy.js` and `passive-tree-dots.json` byte-match. Published CI assets remain 145,830,838 bytes (pre-feedback). Installed smoke result for this final local build recorded in the top log/handoff section. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`; no backend work.
+**Installed app:** 1.0.32.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe`, now installed from the final local rebuilt NSIS `dist\Nyxih-1.0.32-setup.exe` (**152,764,573 bytes**) built from `03de16f4`; packaged `builds.js`, `builds.css`, `skills.webp`, `background-shadow.webp`, `frame.webp`, `tree-art.json`, `passive-tree-dots.json`, `pob.js`, `main.js`, `settings.js` byte-match. Published CI assets remain 145,830,838 bytes (pre-feedback, no GGG art). Installed smoke result for this final local build recorded in the new section below and `Memory/LOCAL_MODEL_LOG.md`. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`; no backend work.
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## Post-1.0.32 feedback round 2 — real GGG art tree, rare Trade, dropdowns, tooltips, flasks, Builds hotkey (local `03de16f4`) — 2026-12-22
+
+- **User feedback after the dot-tree rebuild:** the dot tree was "brutal" /
+  not GGG-like; show the actual GGG screenshot art. Every dropdown was the
+  white native Windows list and the build picker was huge. PoE1 skill
+  right-click should have a real Trade option (no uncut gems in PoE1).
+  Flasks looked buggy/tiny and should be in-game proportioned. Every rare
+  Trade attempt returned "The Trade query for this item could not be
+  prepared" (only uniques worked). Wanted GGG-style item stat panels and a
+  Builds hotkey.
+- **GGG art tree (`src/renderer/js/builds.js`, `builds.css`, new
+  `scripts/build-tree-art-manifest.mjs`, `data/poe2/tree-art.json`,
+  `src/renderer/assets/tree-poe2/`, `data/poe2/passive-tree-dots.json`):**
+  replaced PoE2 SVG dots with a DPR-aware canvas using official GGG/PoB
+  TreeData 1_0 art (6.3 MiB): 663-icon skills sheet, 40 frame sprites, 63
+  mastery pattern sprites, group ring + all 10 class portrait sheets. Current
+  tree draws 4,763 icon sprites, 351 mastery patterns, class portrait, 82
+  allocated nodes and 88 golden allocated connectors; 17 masteries without a
+  sheet entry fall back to a styled circle. Node rows carry icon +
+  activeEffectImage paths. Edges now carry PoB `connection.orbit` (including
+  negative direction; zero/MAX straight per PoB) added by
+  `scripts/build-passive-tree-map.mjs`; canvas draws true arcs using official
+  orbit radius and perpendicular centre. Hover/ tooltip / search / similar
+  toggle / zoom 50-800 / drag pan / Reset all work on canvas. PoE1 remains
+  lightweight dot SVG.
+- **Themed short dropdowns:** every Builds select (build picker, Preset,
+  Items, Tree, Skills) now has a custom themed trigger + existing themed
+  popup (330 px wide, 420 px scroll), with hidden native select kept for
+  change handlers/tests. Removed the huge white native lists.
+- **All rares Trade fixed (`src/main/pob.js`, `test/builds-trade.test.mjs`):**
+  PoB flat blocks had no clipboard `--------` sections; parser saw no mods
+  (`no-mods`) for every rare, uniques only passed through layout fallback.
+  `preparePobItemText` now rebuilds header / metadata / mods sections and
+  normalises `Quality: 0`→`+0%`. Exact user Storm Clasp belt preview maps to
+  `accessory.belt` with 4 filters (total max Life, Strength, max Energy
+  Shield, total Elemental Resistance); 1 implicit + 4 explicits parsed.
+- **PoE1 gems:** no uncut callout; preview PoE1 Brutality Support Lv20 Q20
+  shows 0 uncut elements, right-click actions trade/copy and Trade payload
+  `kind:gem, game:poe1`, prepared `Item Class: Support Gems`.
+- **GGG item panel (`artTooltipHtml` + `.pb-item-tooltip`):** centred
+  gold-rimmed nameplate, hairline sections, Requires/Quality/Sockets,
+  implicit/explicit/crafted/enchant/fractured/rune colors, colored sockets,
+  flags + Item Level footer; hides PoB Unique ID. Preview Storm Clasp tip:
+  5 mods (1 implicit, 1 crafted), requires level 44, footer Item Level 56.
+- **Flasks (`builds.css`):** flask/charm slots 46×50 → **52×100** (short
+  window 44×84); fixture flask art renders 42×90, proper 1:2 bottle.
+- **Builds hotkey (`settings.js`, `main.js`, Settings/Companion labels):**
+  configurable default **Alt+B** opens / hides Builds via shared
+  `HOTKEY_ACTIONS`; labels added; existing settings merge gets default.
+  `test/builds-hotkey.test.mjs`.
+- **Verified:** full **695/695**, audit **129**, diff check clean; preview
+  (`builds-impact-preview-latest.log`) all GGG art counts above, zoom
+  156/596/50%, pan (75.27,48.40), hover 2→0→2, search 2, dropdown 330 px and
+  preset switch, item tip/flask 52×100, PoE1 gem Trade + rare Storm Clasp
+  tooltip, 0 page errors. Final source smoke
+  `source-smoke-ggg-art-final.out`: exit 0 `SMOKE_OK`, **95 shots**, **0
+  renderer errors**, price 240/55 ms, builds/rapidBuy/quickSearch/warAtlas
+  all true, `buildsHotkeyOpened/Hidden` true, Builds tree counts 5152 / 4763 /
+  351 / 88 / background 1 / hasSvg false; stderr 300 bytes registry messages.
+  Local NSIS `dist\Nyxih-1.0.32-setup.exe` **152,764,573 bytes**, installed
+  1.0.32.0, packaged files byte-match. **Final installed smoke: exit 0,
+  `SMOKE_OK`, 95 shots, 0 renderer errors, price 254/57 ms, all
+  builds/rapidBuy/quickSearch/warAtlas flags true, tree 5,152 / 4,763 / 351 /
+  88 / background 1 / hasSvg false, hotkey opened+hidden true, stderr 300
+  bytes registry messages.** Installed app relaunched normally and running
+  1.0.32.0; real `ui.showLens` remains false. No push/tag/release.
+- **Not done:** no push/tag/new GitHub release; published 1.0.32 assets are
+  old (no GGG art etc). Next: inspect installed smoke, relaunch app; if user
+  wants it public cut 1.0.33.
 
 ## Post-1.0.32 feedback fixes (unreleased; local commit `cc490915`) — 2026-12-22
 

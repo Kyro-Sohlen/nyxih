@@ -102,6 +102,21 @@
   registry-query messages). The only first-run false was the Builds smoke
   assuming exactly one locally imported build; after accumulating a second
   import it now accepts ≥1. Re-run passed.
+- **Local installation (`03de16f4`):** NSIS `dist\Nyxih-1.0.32-setup.exe`
+  **152,764,573 bytes** (the added official tree-art sheets account for the
+  increase; published old 1.0.32 setup remains 145,830,838 bytes). Installed
+  over `%LOCALAPPDATA%\Programs\nyxih` with exit 0; ProductVersion
+  **1.0.32.0**. Packaged `builds.js`, `builds.css`, `skills.webp`,
+  `background-shadow.webp`, `frame.webp`, `tree-art.json`,
+  `passive-tree-dots.json`, `pob.js`, `main.js` and `settings.js` byte-match
+  source. Final installed smoke (`installed-smoke-1.0.32-ggg-art.out`,
+  isolated profile): exit 0, **`SMOKE_OK`**, **95 shots**, **0 renderer
+  errors**, price open 254/57 ms, buildsSmokeOk/rapidBuySmokeOk/quickSearchOk/
+  warAtlasOk true, tree 5,152 nodes / 4,763 icons / 351 masteries / 88 golden
+  connectors / class portrait, hotkey opened+hidden true; stderr 300 bytes
+  (four harmless registry-query messages). Installed app relaunched normally,
+  running 1.0.32.0; real `ui.showLens` remains false. No push/tag/release
+  yet; public 1.0.32 assets are still the older build.
 
 ## Unreleased — after 1.0.32: Builds skill cards + exact GGG dot tree, Rapid Buy regex/sold row, art & trade fixes (2026-12-22)
 
