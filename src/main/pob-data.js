@@ -43,4 +43,13 @@ function passiveTree(game = 'poe2') {
   return { ok: true, ...tree };
 }
 
-module.exports = { gemInfo, passiveTree };
+function treeArt(game = 'poe2') {
+  if (game === 'poe1') {
+    return { ok: false, game: 'poe1', message: 'The GGG art tree is available for Path of Exile 2.' };
+  }
+  const art = readManifest('poe2', 'tree-art.json');
+  if (!art) return { ok: false, game: 'poe2', message: 'Passive tree art details are unavailable.' };
+  return { ok: true, ...art };
+}
+
+module.exports = { gemInfo, passiveTree, treeArt };

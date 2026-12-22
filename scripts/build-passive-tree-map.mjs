@@ -49,6 +49,35 @@ for (const [game, source] of Object.entries(sources)) {
   const passives = tree.passives || {};
   const radii = tree.orbit_radii || [0];
   const perOrbit = tree.skills_per_orbit || [1];
+  const pobArt = new Map();
+  const pobConnections = new Map();
+  if (game === 'poe2') {
+    const treeLua = path.join(root, '.tools', 'poe2-pob-v0.26.0', 'src', 'TreeData', '1_0', 'tree.lua');
+    if (fs.existsSync(treeLua)) {
+      const lua = fs.readFileSync(treeLua, 'utf8');
+      const start = lua.indexOf('\n\tnodes={');
+      const end = lua.indexOf('\n\tspriteCoords={', start);
+      const nodesText = start >= 0 && end > start ? lua.slice(start, end) : '';
+      const blockRe = /\n\t\t\[(\d+)\]=\{([\s\S]*?)\n\t\t\},/g;
+      let block;
+      while ((block = blockRe.exec(nodesText))) {
+        const body = block[2];
+        const connectionBlock =
+          (body.match(/\n\t\t\tconnections=\{([\s\S]*?)\n\t\t\t\},/) || [])[1] || '';
+        const connections = new Map();
+        for (const connection of connectionBlock.matchAll(/\n\t\t\t\t\[\d+\]=\{([^}]+)\}/g)) {
+          const id = Number((connection[1].match(/\bid=(\d+)/) || [])[1]);
+          if (!id) continue;
+          connections.set(id, Number((connection[1].match(/\borbit=(-?\d+)/) || [])[1]) || 0);
+        }
+        pobConnections.set(Number(block[1]), connections);
+        pobArt.set(Number(block[1]), {
+          icon: (body.match(/\n\t\t\ticon="([^"]+)"/) || [])[1] || '',
+          active: (body.match(/\n\t\t\tactiveEffectImage="([^"]+)"/) || [])[1] || ''
+        });
+      }
+    }
+  }
   const nodes = new Map();
   const groupCenters = [];
   for (let groupIndex = 0; groupIndex < (tree.groups || []).length; groupIndex += 1) {
@@ -75,6 +104,9 @@ for (const [game, source] of Object.entries(sources)) {
         .filter(Boolean)
         .join('\n');
       const name = clean(passive.name || passive.id || 'Passive');
+      const art = pobArt.get(Number(entry.hash));
+      const icon = String(art?.icon || passive.icon || '').replace(/\.dds$/i, '.png');
+      const activeEffect = String(art?.active || '').replace(/\.dds$/i, '.png');
       nodes.set(Number(entry.hash), {
         hash: Number(entry.hash),
         x,
@@ -86,7 +118,9 @@ for (const [game, source] of Object.entries(sources)) {
         reminder,
         groupIndex,
         orbit,
-        position
+        position,
+        icon,
+        activeEffect
       });
     }
   }
@@ -100,7 +134,17 @@ for (const [game, source] of Object.entries(sources)) {
         if (!nodes.has(to) || from === to) continue;
         const a = Math.min(from, to);
         const b = Math.max(from, to);
-        edges.set(`${a}:${b}`, [a, b]);
+        const key = `${a}:${b}`;
+        const existing = edges.get(key);
+        if (game === 'poe2') {
+          const orbit =
+            pobConnections.get(from)?.get(to) ?? pobConnections.get(to)?.get(from) ?? existing?.[2];
+          if (orbit === undefined) edges.set(key, [a, b]);
+          else if (existing) existing[2] = orbit;
+          else edges.set(key, [a, b, orbit]);
+        } else {
+          edges.set(key, [a, b]);
+        }
       }
     }
   }
@@ -115,7 +159,7 @@ for (const [game, source] of Object.entries(sources)) {
     if (node.y < minY) minY = node.y;
     if (node.y > maxY) maxY = node.y;
   }
-  // Compact rows: [hash, x, y, kind, name, stats, ascendancy, reminder, groupIndex, orbit, position]
+  // Compact rows: [hash, x, y, kind, name, stats, ascendancy, reminder, groupIndex, orbit, position, icon, activeEffect]
   const packed = list.map((node) => [
     node.hash,
     node.x,
@@ -127,7 +171,9 @@ for (const [game, source] of Object.entries(sources)) {
     node.reminder,
     node.groupIndex,
     node.orbit,
-    node.position
+    node.position,
+    node.icon,
+    node.activeEffect
   ]);
   const output = {
     game,

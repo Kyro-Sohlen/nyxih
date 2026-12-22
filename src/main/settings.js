@@ -32,10 +32,11 @@ const DEFAULTS = {
     compareItems: 'Alt+E',
     screenCheck: 'Alt+S',
     regexSearch: 'Alt+G',
-    tradeSearch: 'Control+Shift+F',
-    toggleGuide: 'Control+Shift+G',
-    timerInstant: 'Alt+T',
-    timerOpen: 'Control+Shift+T'
+  tradeSearch: 'Control+Shift+F',
+  toggleGuide: 'Control+Shift+G',
+  timerInstant: 'Alt+T',
+  timerOpen: 'Control+Shift+T',
+  openBuilds: 'Alt+B'
   },
   // User-defined global hotkeys that send a chat command to the game.
   // Seeded examples: users can edit or remove them, and add their own.

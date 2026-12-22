@@ -53,6 +53,7 @@ const HOTKEY_NAMES = {
   priceCheck: 'price check',
   screenCheck: 'screen check',
   regexSearch: 'regex palette',
+  openBuilds: 'Builds',
   toggleGuide: 'Helper / area guide',
   timerInstant: 'instant timer',
   timerOpen: 'open timers'

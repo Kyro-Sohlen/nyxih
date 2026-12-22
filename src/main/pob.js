@@ -482,21 +482,53 @@ function inferPobItemClass(raw, game = 'poe2') {
 function preparePobItemText(raw, game = 'poe2') {
   const source = String(raw || '').replace(/\r/g, '').trim();
   if (!source) return { ok: false, message: 'This item has no item text.' };
-  const lines = source
-    .split('\n')
-    .filter((line) => !/^Implicits:\s*\d+\s*$/i.test(line.trim()));
-  let text = lines.join('\n');
-  if (!/^Item Class:/im.test(text)) {
-    const itemClass = inferPobItemClass(text, game);
-    if (!itemClass) {
+  const lines = source.split('\n');
+  const implicitIndex = lines.findIndex((line) => /^Implicits:\s*\d+\s*$/i.test(line.trim()));
+  const addItemClass = (head) => {
+    if (head.some((line) => /^Item Class:/i.test(line.trim()))) return head;
+    const itemClass = inferPobItemClass(source, game);
+    if (!itemClass) return null;
+    return [`Item Class: ${itemClass}`, ...head];
+  };
+  if (implicitIndex >= 0) {
+    // PoB prints one flat item block, with no clipboard section dividers. The
+    // shared Trade parser starts reading modifiers after the Item Level section;
+    // without dividers every rare becomes "no mods" and only uniques still work
+    // through their name/layout fallback. Rebuild the clipboard's section shape:
+    // header, metadata/properties, then all modifiers.
+    const rarityIndex = lines.findIndex((line) => /^Rarity:/i.test(line.trim()));
+    const rarity = rarityIndex >= 0 ? lines[rarityIndex].replace(/^Rarity:\s*/i, '').trim().toLowerCase() : '';
+    const nameLineCount = ['rare', 'unique', 'magic'].includes(rarity) ? 2 : 1;
+    const headerEnd = Math.min(implicitIndex, Math.max(0, rarityIndex + 1 + nameLineCount));
+    const head = addItemClass(lines.slice(0, headerEnd));
+    if (!head) {
       return {
         ok: false,
         message: 'This item base is not in the local item database yet, so Trade Search cannot classify it.'
       };
     }
-    text = `Item Class: ${itemClass}\n${text}`;
+    const metadata = lines.slice(headerEnd, implicitIndex).map((line) => {
+      const quality = line.trim().match(/^Quality:\s*(\d+)\s*$/i);
+      return quality ? `Quality: +${quality[1]}%` : line;
+    });
+    const modifiers = lines.slice(implicitIndex + 1);
+    const sections = [head];
+    if (metadata.some((line) => line.trim())) sections.push(metadata);
+    if (modifiers.some((line) => line.trim())) sections.push(modifiers);
+    return { ok: true, text: sections.map((section) => section.join('\n')).join('\n--------\n') };
   }
-  return { ok: true, text };
+  // Already-clipboard-shaped text (or a simple test snippet): keep its layout,
+  // only fill in a missing class and drop PoB's bookkeeping marker if present.
+  const text = lines.filter((line) => !/^Implicits:\s*\d+\s*$/i.test(line.trim())).join('\n');
+  if (/^Item Class:/im.test(text)) return { ok: true, text };
+  const itemClass = inferPobItemClass(text, game);
+  if (!itemClass) {
+    return {
+      ok: false,
+      message: 'This item base is not in the local item database yet, so Trade Search cannot classify it.'
+    };
+  }
+  return { ok: true, text: `Item Class: ${itemClass}\n${text}` };
 }
 
 module.exports = {

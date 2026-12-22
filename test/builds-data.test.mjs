@@ -63,9 +63,11 @@ test('gem metadata carries descriptions, tags, icons and the Uncut Support Gem t
   assert.equal(fireball.uncutText, undefined, 'Uncut Support Gems are a PoE2 mechanic');
   const support = Object.values(poe1).find((entry) => entry.type === 'support' && /Brutality/.test(entry.name));
   assert.ok(support && support.description, 'PoE1 support descriptions are present');
+  assert.equal(support.uncutText, undefined, 'PoE1 supports are ordinary tradeable Support Gems, not uncut gems');
+  assert.equal(Object.values(poe1).some((entry) => entry.uncutText), false, 'no PoE1 gem carries a PoE2 uncut-gem callout');
 });
 
-test('passive dot maps contain positions, kinds, names, effects and edges without image data', () => {
+test('passive maps contain positions, kinds, names, effects, edges and compact art references without embedded image data', () => {
   for (const [game, minNodes, minEdges] of [
     ['poe1', 3000, 3000],
     ['poe2', 5000, 6000]
@@ -79,7 +81,7 @@ test('passive dot maps contain positions, kinds, names, effects and edges withou
     assert.equal(file.groups.length > 0, true);
     assert.equal(file.orbitRadii.length, file.skillsPerOrbit.length);
     const byHash = new Set(file.nodes.map((node) => node[0]));
-    assert.equal(file.nodes.every((node) => node.length >= 11 && Number.isFinite(node[1]) && Number.isFinite(node[2])), true);
+    assert.equal(file.nodes.every((node) => node.length >= 13 && Number.isFinite(node[1]) && Number.isFinite(node[2])), true);
     assert.equal(file.nodes.every((node) => file.groups[node[8]] && Number.isInteger(node[9]) && Number.isInteger(node[10])), true);
     assert.equal(file.nodes.every((node) => typeof node[4] === 'string' && node[4].length > 0), true);
     assert.equal(file.nodes.every((node) => file.kinds[node[3]]), true);
@@ -88,8 +90,35 @@ test('passive dot maps contain positions, kinds, names, effects and edges withou
     assert.ok(keystone, `${game} has a named keystone with effect text`);
     assert.ok(keystone[5].length > 10);
     assert.equal(/<svg|<img|data:image|https?:\/\//.test(JSON.stringify(file)), false, 'tree dots ship no artwork');
-    assert.equal(fs.statSync(path.join(root, `data/${game}/passive-tree-dots.json`)).size < 720 * 1024, true);
+    assert.equal(typeof keystone[11], 'string');
+    assert.equal(fs.statSync(path.join(root, `data/${game}/passive-tree-dots.json`)).size < (game === 'poe2' ? 1150 : 720) * 1024, true);
   }
+});
+
+test('PoE2 ships official GGG/PoB tree art sheets and exact connection-orbit metadata for the canvas', () => {
+  const manifest = readJson('data/poe2/tree-art.json');
+  const baseFiles = ['skills.webp', 'frame.webp', 'group-background.webp', 'mastery-effect-active.webp'];
+  for (const [key, minimum] of [['skills', 600], ['frame', 30], ['groupBackground', 2], ['mastery', 50]]) {
+    assert.ok(manifest.sheets[key], `${key} sprite sheet is mapped`);
+    assert.ok(manifest.sheets[key].width > 0 && manifest.sheets[key].height > 0);
+    assert.ok(Object.keys(manifest.sheets[key].sprites).length >= minimum, `${key} has real sprite coordinates`);
+  }
+  assert.equal(baseFiles.includes(manifest.sheets.skills.file), true);
+  for (const cls of ['druid', 'duelist', 'huntress', 'mercenary', 'monk', 'ranger', 'shadow', 'sorceress', 'warrior', 'witch']) {
+    assert.ok(manifest.classBackgrounds[cls], `${cls} class portrait sheet is available`);
+  }
+  for (const file of [...baseFiles, ...Object.values(manifest.classBackgrounds).map((entry) => entry.file)]) {
+    const stat = fs.statSync(path.join(root, 'src', 'renderer', 'assets', 'tree-poe2', file));
+    assert.ok(stat.size > 50_000, `${file} art sheet is present`);
+  }
+  const tree = readJson('data/poe2/passive-tree-dots.json');
+  const iconPaths = tree.nodes.filter((node) => node[11]).length;
+  const masteryNodes = tree.nodes.filter((node) => tree.kinds[node[3]] === 'mastery');
+  assert.ok(iconPaths > 4500, 'current nodes reference the icon sprite sheet');
+  assert.ok(masteryNodes.filter((node) => manifest.sheets.mastery.sprites[node[12]]).length > 300, 'mastery patterns resolve in the official sheet');
+  assert.ok(tree.nodes.find((node) => node[4] === 'Avatar of Fire')[11].endsWith('KeystoneAvatarOfFire.png'));
+  assert.ok(tree.edges.some((edge) => edge.length === 3 && edge[2] !== 0), 'PoB connection.orbit values are preserved for curved connectors');
+  assert.ok(tree.edges.some((edge) => edge.length === 3 && edge[2] < 0), 'negative orbit values preserve arc direction');
 });
 
 test('passive tree orbit angles use the official non-uniform 16 and 40 node orbits', () => {

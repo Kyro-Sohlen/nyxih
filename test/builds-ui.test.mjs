@@ -79,6 +79,12 @@ test('Builds renders multi-preset PoB data with right-click item and gem trade a
   assert.match(script, /contextmenu/);
   assert.match(script, /pobGemInfo/);
   assert.match(script, /pobPassiveTree/);
+  assert.match(script, /pobTreeArt/);
+  assert.match(script, /wireTreeArt/);
+  assert.match(script, /drawTreeArt/);
+  assert.match(script, /runtime\.allocatedPath/);
+  assert.match(script, /connectionOrbit/);
+  assert.match(script, /path\.arc\(/);
   assert.match(script, /gemTooltipHtml/);
   assert.match(script, /treeHoverSimilar/);
   assert.match(script, /kind: 'gem'/);
@@ -96,4 +102,23 @@ test('Builds renders multi-preset PoB data with right-click item and gem trade a
   assert.match(css, /\.pb-tree-node\s*\{/);
   assert.match(css, /\.pb-skill-grid\s*\{/);
   assert.match(css, /\.pb-gem-tip-uncut\s*\{/);
+  assert.match(css, /\.pb-tree-art\s*\{/);
+  assert.match(css, /\.pb-item-tooltip\s+\.pb-tip-section\s*\{/);
+  assert.match(css, /\.pb-tip-mod\.is-crafted\s*\{/);
+  assert.match(css, /\.pb-tip-socket\.is-str\s*\{/);
+});
+
+test('every Builds dropdown uses a short themed popup instead of the native Windows list', () => {
+  const script = read('src/renderer/js/builds.js');
+  const css = read('src/renderer/styles/builds.css');
+  assert.match(script, /data-open-native-select/);
+  assert.match(script, /function openNativeSelect\(trigger\)/);
+  assert.match(script, /state\.menu = \{ kind: 'native-select', select \}/);
+  assert.match(script, /target\.kind === 'native-select'/);
+  assert.match(script, /dispatchEvent\(new Event\('change', \{ bubbles: true \}\)\)/);
+  assert.match(script, /wireTreeArt|wireTree/);
+  assert.match(css, /\.pb-select-native\s*\{[^}]*pointer-events:\s*none/s);
+  assert.match(css, /\.pb-menu\.is-native-select\s*\{[^}]*max-width:\s*330px/s);
+  assert.match(css, /\.pb-menu-item-label\s*\{[^}]*text-overflow:\s*ellipsis/s);
+  assert.match(css, /\.pb-art-row-flask \.pb-art-slot\s*\{\s*width:\s*52px;\s*height:\s*100px;/);
 });

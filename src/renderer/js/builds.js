@@ -78,6 +78,13 @@ const gemInfoCache = new Map();
 const gemInfoPending = new Map();
 const treeDataCache = new Map();
 const treeDataPending = new Map();
+let treeArtManifest = undefined;
+let treeArtManifestPromise = null;
+let treeArtFailed = false;
+let treeArtReadyKey = '';
+const treeArtLoading = new Set();
+const treeImageCache = new Map();
+const treeImagePromises = new Map();
 let treeRuntime = null;
 let treeDrag = null;
 const treeView = { k: 1, tx: 0, ty: 0, buildId: null };
@@ -302,6 +309,19 @@ function statChips(data) {
   </div>`;
 }
 
+function selectFieldHtml({ label, fieldClass = '', extraClass = '', attribute = '', options = '', selectedText = '', disabled = false, selectId = '' }) {
+  return `<div class="pb-select-field ${fieldClass}">
+    <span>${esc(label)}</span>
+    <div class="pb-select-control${extraClass ? ` ${extraClass}` : ''}">
+      <select class="pb-select pb-select-native"${selectId ? ` id="${esc(selectId)}"` : ''}${attribute ? ` ${attribute}` : ''}${disabled ? ' disabled' : ''} aria-label="${esc(label)}">${options}</select>
+      <button class="pb-select-trigger" type="button" data-open-native-select aria-haspopup="listbox" aria-label="Open ${esc(label)} options"${disabled ? ' disabled' : ''}>
+        <span class="pb-select-value">${esc(selectedText)}</span>
+        <span class="pb-select-chevron" aria-hidden="true">▾</span>
+      </button>
+    </div>
+  </div>`;
+}
+
 function selectHtml(label, attribute, items, selectedId, disabled, placeholder = '') {
   const options = [];
   if (placeholder) {
@@ -312,27 +332,29 @@ function selectHtml(label, attribute, items, selectedId, disabled, placeholder =
       `<option value="${esc(item.id)}"${item.id === selectedId ? ' selected' : ''}>${esc(item.title)}</option>`
     );
   }
-  return `<label class="pb-select-field${attribute === 'data-common-preset' ? ' is-preset' : ' is-small'}">
-    <span>${esc(label)}</span>
-    <select class="pb-select" ${attribute}${disabled ? ' disabled' : ''} aria-label="${esc(label)}">
-      ${options.join('')}
-    </select>
-  </label>`;
+  const selected = items.find((item) => item.id === selectedId);
+  return selectFieldHtml({
+    label,
+    fieldClass: attribute === 'data-common-preset' ? 'is-preset' : 'is-small',
+    attribute,
+    options: options.join(''),
+    selectedText: selected ? selected.title : placeholder || items[0]?.title || '',
+    disabled
+  });
 }
 
 function commonSelectHtml(titles, selectedTitle) {
-  return `<label class="pb-select-field is-preset">
-    <span>Preset</span>
-    <select class="pb-select" data-common-preset aria-label="Build preset">
-      <option value=""${selectedTitle ? '' : ' selected'}>${selectedTitle ? 'Custom combination' : 'Choose a preset'}</option>
-      ${titles
-        .map(
-          (title) =>
-            `<option value="${esc(title)}"${title === selectedTitle ? ' selected' : ''}>${esc(title)}</option>`
-        )
-        .join('')}
-    </select>
-  </label>`;
+  const options = [`<option value=""${selectedTitle ? '' : ' selected'}>${selectedTitle ? 'Custom combination' : 'Choose a preset'}</option>`];
+  for (const title of titles) {
+    options.push(`<option value="${esc(title)}"${title === selectedTitle ? ' selected' : ''}>${esc(title)}</option>`);
+  }
+  return selectFieldHtml({
+    label: 'Preset',
+    fieldClass: 'is-preset',
+    attribute: 'data-common-preset',
+    options: options.join(''),
+    selectedText: selectedTitle || 'Choose a preset'
+  });
 }
 
 function renderPresets(data) {
@@ -393,6 +415,7 @@ function renderSourceBar() {
   const sources = Array.isArray(state.pobSources) ? state.pobSources : [];
   const builds = Array.isArray(state.pobBuilds) ? state.pobBuilds : [];
   const groups = [];
+  let selectedLabel = '';
   for (const source of sources) {
     const entries = builds.filter((build) => build.sourceId === source.id);
     if (!entries.length) continue;
@@ -401,6 +424,7 @@ function renderSourceBar() {
         .map((build) => {
           const value = `pob:${build.id}`;
           const selected = state.pobCurrent?.pobBuildId === build.id;
+          if (selected) selectedLabel = build.label;
           return `<option value="${esc(value)}"${selected ? ' selected' : ''}>${esc(build.label)}</option>`;
         })
         .join('')}</optgroup>`
@@ -412,6 +436,7 @@ function renderSourceBar() {
         .map((build) => {
           const value = `local:${build.id}`;
           const selected = !state.pobCurrent && state.selectedId === build.id;
+          if (selected) selectedLabel = build.name;
           return `<option value="${esc(value)}"${selected ? ' selected' : ''}>${esc(build.name)}</option>`;
         })
         .join('')}</optgroup>`
@@ -420,10 +445,19 @@ function renderSourceBar() {
   const options = groups.length
     ? groups.join('')
     : '<option value="">No saved Path of Building builds found</option>';
+  if (!selectedLabel) selectedLabel = groups.length ? 'Choose a build' : 'No saved Path of Building builds found';
   return `<section class="pb-pobbar" aria-label="Build chooser">
-    <select class="pb-select pb-pob-select" id="pb-pob-select" aria-label="Build picker"${
-      groups.length ? '' : ' disabled'
-    }>${options}</select>
+    <div class="pb-pob-picker pb-select-control">
+      <select class="pb-select pb-pob-select pb-select-native" id="pb-pob-select" aria-label="Build picker"${
+        groups.length ? '' : ' disabled'
+      }>${options}</select>
+      <button class="pb-select-trigger" type="button" data-open-native-select aria-haspopup="listbox" aria-label="Open build picker options"${
+        groups.length ? '' : ' disabled'
+      }>
+        <span class="pb-select-value">${esc(selectedLabel)}</span>
+        <span class="pb-select-chevron" aria-hidden="true">▾</span>
+      </button>
+    </div>
     <button class="pb-btn" type="button" data-pob-refresh title="Rescan Path of Building folders">Refresh</button>
     <button class="pb-btn" type="button" data-pob-locate title="Select Path of Building.exe">Locate PoB</button>
     <button class="pb-btn pb-btn-accent" id="pb-import-open" type="button" data-open-import title="Import a build code or web link">Import build</button>
@@ -869,7 +903,7 @@ function treeSummaryHtml(build, spec) {
     </article>`;
 }
 
-function renderTree(build) {
+function renderTreeDotsView(build) {
   const data = build.data;
   const spec = currentTreeSpec(data);
   if (!spec) return '<div class="pb-empty-note">This build has no passive tree spec.</div>';
@@ -991,39 +1025,189 @@ function renderTree(build) {
   </div>`;
 }
 
+function treeArtKey(build) {
+  const cls = String(build?.data?.build?.className || '').toLowerCase();
+  return `${build?.id || ''}|${build?.data?.game || 'poe2'}|${cls}`;
+}
+
+function treeArtFilesFor(build, manifest) {
+  const files = ['skills.webp', 'frame.webp', 'group-background.webp', 'mastery-effect-active.webp'];
+  const cls = String(build?.data?.build?.className || '').toLowerCase();
+  const background = manifest?.classBackgrounds?.[cls];
+  if (background?.file) files.push(background.file);
+  return files;
+}
+
+function loadTreeImage(file) {
+  if (treeImagePromises.has(file)) return treeImagePromises.get(file);
+  const promise = new Promise((resolve) => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = `./assets/tree-poe2/${file}`;
+    treeImageCache.set(file, img);
+  });
+  treeImagePromises.set(file, promise);
+  return promise;
+}
+
+function hydrateTreeArt(build) {
+  if (!build || treeArtFailed) return;
+  const key = treeArtKey(build);
+  if (treeArtReadyKey === key && treeArtManifest) return;
+  if (treeArtLoading.has(key)) return;
+  treeArtLoading.add(key);
+  (async () => {
+    try {
+      if (treeArtManifest === undefined) {
+        if (!treeArtManifestPromise) {
+          treeArtManifestPromise = Promise.resolve(window.nyxih?.pobTreeArt?.({ game: 'poe2' }))
+            .then((result) => (result?.ok && result.sheets ? result : null))
+            .catch(() => null);
+        }
+        treeArtManifest = await treeArtManifestPromise;
+      }
+      if (!treeArtManifest) {
+        treeArtFailed = true;
+        return;
+      }
+      const files = treeArtFilesFor(build, treeArtManifest);
+      const loaded = await Promise.all(files.map((file) => loadTreeImage(file)));
+      if (loaded.some((img) => !img || !img.naturalWidth)) {
+        treeArtFailed = true;
+        return;
+      }
+      treeArtReadyKey = key;
+    } catch {
+      treeArtFailed = true;
+    } finally {
+      treeArtLoading.delete(key);
+      if (selectedBuild() && treeArtKey(selectedBuild()) === key && state.tab === 'tree') renderMain();
+    }
+  })();
+}
+
+function renderTreeLoadingView(build, spec, message = 'Loading passive node map…') {
+  return `<div class="pb-tree-top"><div class="pb-tree-cards">${treeSummaryHtml(build, spec)}</div></div>
+    <div class="pb-tree-loading">${esc(message)}</div>`;
+}
+
+function renderTree(build) {
+  const data = build?.data || {};
+  const spec = currentTreeSpec(data);
+  if (!spec) return '<div class="pb-empty-note">This build has no passive tree spec.</div>';
+  const game = data.game === 'poe1' ? 'poe1' : 'poe2';
+  if (game !== 'poe2' || treeArtFailed) return renderTreeDotsView(build);
+  const tree = treeDataCache.get(game);
+  if (!tree) {
+    if (!treeDataCache.has(game)) void hydrateTreeData(build);
+    return renderTreeLoadingView(build, spec, 'Loading passive tree art…');
+  }
+  if (!treeArtManifest || treeArtReadyKey !== treeArtKey(build)) {
+    void hydrateTreeArt(build);
+    return renderTreeLoadingView(build, spec, 'Loading official passive tree art…');
+  }
+  return renderTreeArtView(build, spec, tree, treeArtManifest);
+}
+
+function renderTreeArtView(build, spec, tree, art) {
+  const bounds = tree.bounds || { minX: -1, minY: -1, maxX: 1, maxY: 1 };
+  const width = 1000;
+  const scale = (width - 40) / Math.max(1, bounds.maxX - bounds.minX);
+  const height = Math.ceil(Math.max(1, bounds.maxY - bounds.minY) * scale + 40);
+  const zoomLabel = Math.round((treeView.buildId === build.id ? treeView.k : 1) * 100);
+  const allocated = new Set((spec.nodeIds || []).map(Number));
+  const cls = String(build?.data?.build?.className || '').toLowerCase();
+  const hasBackground = Boolean(art.classBackgrounds?.[cls]);
+  return `<div class="pb-tree-view pb-tree-view-art">
+    <div class="pb-tree-top">
+      <div class="pb-tree-cards">${treeSummaryHtml(build, spec)}</div>
+      <div class="pb-tree-controls">
+        <label class="pb-tree-search-wrap" for="pb-tree-search">
+          <span class="pb-tree-search-icon" aria-hidden="true">⌕</span>
+          <input id="pb-tree-search" type="search" autocomplete="off" spellcheck="false"
+            value="${esc(state.treeSearch)}" placeholder="Search node names or effects" aria-label="Search passive nodes" />
+        </label>
+        <div class="pb-tree-control-row">
+          <span class="pb-tree-match-count" id="pb-tree-match-count" aria-live="polite"></span>
+          <div class="pb-tree-zoom-controls" role="group" aria-label="Tree zoom">
+            <button type="button" id="pb-tree-zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+            <span class="pb-tree-zoom-label" id="pb-tree-zoom-label">${zoomLabel}%</span>
+            <button type="button" id="pb-tree-zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+            <button type="button" id="pb-tree-zoom-reset" title="Reset zoom">Reset</button>
+          </div>
+          <label class="pb-tree-similar-toggle">
+            <input id="pb-tree-hover-similar" type="checkbox"${state.treeHoverSimilar ? ' checked' : ''} />
+            <span>Highlight similar on hover</span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="pb-tree-frame pb-tree-art-frame" id="pb-tree-frame" style="aspect-ratio: ${width} / ${height}">
+      <canvas class="pb-tree-art" id="pb-tree-art" role="img" aria-label="Path of Exile 2 passive skill tree artwork, ${allocated.size} allocated nodes">
+        Official Path of Exile 2 passive tree artwork.
+      </canvas>
+    </div>
+    <div class="pb-tree-legend pb-tree-art-legend">
+      <span class="pb-tree-legend-art-note"><i class="pb-tree-legend-live${hasBackground ? ' has-class-art' : ''}"></i>GGG/PoB tree art · official node frames &amp; mastery art</span>
+      <span class="pb-tree-legend-tip">Scroll to zoom · drag to pan · hover for name and effect · ${allocated.size} allocated</span>
+    </div>
+  </div>`;
+}
+
 function applyTreeView() {
+  const label = byId('pb-tree-zoom-label');
+  if (label) label.textContent = `${Math.round(treeView.k * 100)}%`;
+  if (treeRuntime?.mode === 'art') {
+    treeRuntime.canvas.dataset.view = `${treeView.k.toFixed(4)},${treeView.tx.toFixed(2)},${treeView.ty.toFixed(2)}`;
+    drawTreeArt();
+    return;
+  }
   if (!treeRuntime?.viewport) return;
   treeRuntime.viewport.setAttribute(
     'transform',
     `translate(${treeView.tx.toFixed(2)} ${treeView.ty.toFixed(2)}) scale(${treeView.k.toFixed(4)})`
   );
-  const label = byId('pb-tree-zoom-label');
-  if (label) label.textContent = `${Math.round(treeView.k * 100)}%`;
 }
 
 function zoomTreeAt(nextK, clientX, clientY) {
   const svg = treeRuntime?.svg;
-  if (!svg) return;
+  const surface = svg || treeRuntime?.canvas;
+  if (!surface) return;
   const k = Math.max(0.5, Math.min(8, Number(nextK) || 1));
   const old = treeView.k;
   if (Math.abs(k - old) < 0.0001) return;
   let px = NaN;
   let py = NaN;
   if (Number.isFinite(clientX) && Number.isFinite(clientY)) {
-    const ctm = svg.getScreenCTM();
-    if (ctm) {
-      const point = svg.createSVGPoint();
-      point.x = clientX;
-      point.y = clientY;
-      const mapped = point.matrixTransform(ctm.inverse());
-      px = mapped.x;
-      py = mapped.y;
+    if (treeRuntime?.mode === 'art') {
+      const rect = surface.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        px = ((clientX - rect.left) / rect.width) * treeRuntime.width;
+        py = ((clientY - rect.top) / rect.height) * treeRuntime.height;
+      }
+    } else {
+      const ctm = svg.getScreenCTM();
+      if (ctm) {
+        const point = svg.createSVGPoint();
+        point.x = clientX;
+        point.y = clientY;
+        const mapped = point.matrixTransform(ctm.inverse());
+        px = mapped.x;
+        py = mapped.y;
+      }
     }
   }
   if (!Number.isFinite(px) || !Number.isFinite(py)) {
-    const vb = svg.viewBox.baseVal;
-    px = vb.x + vb.width / 2;
-    py = vb.y + vb.height / 2;
+    if (treeRuntime?.mode === 'art') {
+      px = treeRuntime.width / 2;
+      py = treeRuntime.height / 2;
+    } else {
+      const vb = svg.viewBox.baseVal;
+      px = vb.x + vb.width / 2;
+      py = vb.y + vb.height / 2;
+    }
   }
   treeView.tx = px - ((px - treeView.tx) * k) / old;
   treeView.ty = py - ((py - treeView.ty) * k) / old;
@@ -1032,9 +1216,9 @@ function zoomTreeAt(nextK, clientX, clientY) {
 }
 
 function zoomTreeBy(factor) {
-  const svg = treeRuntime?.svg;
-  if (!svg) return;
-  const rect = svg.getBoundingClientRect();
+  const surface = treeRuntime?.svg || treeRuntime?.canvas;
+  if (!surface) return;
+  const rect = surface.getBoundingClientRect();
   zoomTreeAt(treeView.k * factor, rect.left + rect.width / 2, rect.top + rect.height / 2);
 }
 
@@ -1046,6 +1230,10 @@ function resetTreeView() {
 }
 
 function wireTree(build) {
+  if (byId('pb-tree-art')) {
+    wireTreeArt(build);
+    return;
+  }
   const svg = byId('pb-tree-svg');
   if (!svg) {
     treeRuntime = null;
@@ -1142,10 +1330,463 @@ function wireTree(build) {
   svg.addEventListener('pointercancel', endDrag);
 }
 
+const TREE_ART_FRAMES = [
+  { allocated: 'PSSkillFrameActive', normal: 'PSSkillFrame' },
+  { allocated: 'NotableFrameAllocated', normal: 'NotableFrameUnallocated' },
+  { allocated: 'KeystoneFrameAllocated', normal: 'KeystoneFrameUnallocated' },
+  { allocated: 'NotableFrameAllocated', normal: 'NotableFrameUnallocated' },
+  { allocated: 'JewelFrameAllocated', normal: 'JewelFrameUnallocated' },
+  { allocated: 'AscendancyFrameNotableAllocated', normal: 'AscendancyFrameNotableUnallocated' },
+  { allocated: 'PSSkillFrameActive', normal: 'PSSkillFrame' }
+];
+
+function treeArtNodeScreenRect(entry) {
+  if (!treeRuntime?.canvas) return null;
+  const rect = treeRuntime.canvas.getBoundingClientRect();
+  const px = rect.left + ((treeView.tx + entry.x * treeView.k) / treeRuntime.width) * rect.width;
+  const py = rect.top + ((treeView.ty + entry.y * treeView.k) / treeRuntime.height) * rect.height;
+  const r = Math.max(7, (entry.ringRadius * treeView.k * rect.width) / treeRuntime.width);
+  return { left: px - r, right: px + r, top: py - r, bottom: py + r, width: r * 2, height: r * 2 };
+}
+
+function wireTreeArt(build) {
+  const canvas = byId('pb-tree-art');
+  const art = treeArtManifest;
+  const tree = treeDataCache.get('poe2');
+  if (!canvas || !art || !tree) {
+    treeRuntime = null;
+    return;
+  }
+  try {
+    treeRuntime?.resizeObserver?.disconnect?.();
+  } catch {
+    /* the previous canvas may already be detached */
+  }
+  const bounds = tree.bounds || { minX: -1, minY: -1, maxX: 1, maxY: 1 };
+  const width = 1000;
+  const scale = (width - 40) / Math.max(1, bounds.maxX - bounds.minX);
+  const height = Math.ceil(Math.max(1, bounds.maxY - bounds.minY) * scale + 40);
+  const mapX = (x) => 20 + (x - bounds.minX) * scale;
+  const mapY = (y) => 20 + (y - bounds.minY) * scale;
+  const spec = currentTreeSpec(build.data);
+  const allocated = new Set((spec?.nodeIds || []).map(Number));
+  const nodePoints = [];
+  const entries = tree.nodes.map((node, index) => {
+    const kind = Math.max(0, Math.min(TREE_KIND_NAMES.length - 1, Number(node[3]) || 0));
+    const x = mapX(node[1]);
+    const y = mapY(node[2]);
+    nodePoints.push({ x, y });
+    const hash = Number(node[0]);
+    const icon = String(node[11] || '');
+    const active = String(node[12] || '');
+    const isAllocated = allocated.has(hash);
+    const frameNames = TREE_ART_FRAMES[kind] || TREE_ART_FRAMES[0];
+    const frameAlloc = art.sheets.frame?.sprites?.[frameNames.allocated] || null;
+    const frameNormal = art.sheets.frame?.sprites?.[frameNames.normal] || null;
+    const iconSprite = art.sheets.skills?.sprites?.[icon] || null;
+    const activeSprite = kind === 3 ? art.sheets.mastery?.sprites?.[active] || null : null;
+    let similarKey = String(node[5] || '')
+      .toLowerCase()
+      .replace(/\d+(?:\.\d+)?/g, '#')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!similarKey) similarKey = `name:${String(node[4] || '').toLowerCase()}`;
+    const ringWidth = activeSprite ? activeSprite[2] : (isAllocated ? frameAlloc : frameNormal)?.[2] || 51;
+    return {
+      node,
+      index,
+      kind,
+      hash,
+      x,
+      y,
+      allocated: isAllocated,
+      icon,
+      active,
+      iconSprite,
+      activeSprite,
+      frameAlloc,
+      frameNormal,
+      ringRadius: ringWidth * scale * 1.03,
+      circle: null,
+      haystack: `${node[4] || ''} ${node[5] || ''} ${node[6] || ''}`.toLowerCase(),
+      similarKey
+    };
+  });
+  const groupMap = new Map();
+  for (const entry of entries) {
+    if (!groupMap.has(entry.similarKey)) groupMap.set(entry.similarKey, []);
+    groupMap.get(entry.similarKey).push(entry);
+  }
+  const nodeByHash = new Map();
+  for (const entry of entries) nodeByHash.set(entry.hash, entry);
+  const edgePath = new Path2D();
+  const allocatedPath = new Path2D();
+  const addEdge = (path, fromIndex, toIndex, connectionOrbit) => {
+    const fromNode = tree.nodes[fromIndex];
+    const toNode = tree.nodes[toIndex];
+    const fromPoint = nodePoints[fromIndex];
+    const toPoint = nodePoints[toIndex];
+    // PoB stores the real arc radius (and direction) on the connection. It is
+    // not always the nodes' own orbit: connectors between orbits use a third
+    // centre and a positive/negative orbit radius. Ignoring this turned GGG's
+    // curved branches into straight spokes.
+    if (Number.isFinite(Number(connectionOrbit)) && Number(connectionOrbit) !== 0) {
+      const radius = Number(tree.orbitRadii?.[Math.abs(Number(connectionOrbit))]);
+      if (radius > 0) {
+        const r = radius * scale;
+        const dx = toPoint.x - fromPoint.x;
+        const dy = toPoint.y - fromPoint.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 0 && dist < r * 2) {
+          const perp =
+            Math.sqrt(r * r - (dist * dist) / 4) * (Number(connectionOrbit) > 0 ? 1 : -1);
+          const cx = fromPoint.x + dx / 2 + (perp * dy) / dist;
+          const cy = fromPoint.y + dy / 2 - (perp * dx) / dist;
+          const a1 = Math.atan2(fromPoint.y - cy, fromPoint.x - cx);
+          const a2 = Math.atan2(toPoint.y - cy, toPoint.x - cx);
+          let delta = a2 - a1;
+          while (delta > Math.PI) delta -= Math.PI * 2;
+          while (delta < -Math.PI) delta += Math.PI * 2;
+          if (Math.abs(delta) > 0.00001) {
+            path.moveTo(fromPoint.x, fromPoint.y);
+            path.arc(cx, cy, r, a1, a1 + delta, delta < 0);
+            return;
+          }
+        }
+      }
+      // Official PoB treats a non-zero connection orbit without a valid arc as
+      // a straight connector, not as the same-orbit special case below.
+      path.moveTo(fromPoint.x, fromPoint.y);
+      path.lineTo(toPoint.x, toPoint.y);
+      return;
+    }
+    if (
+      fromNode[8] === toNode[8] &&
+      fromNode[9] === toNode[9] &&
+      Number.isFinite(Number(fromNode[8])) &&
+      Number.isFinite(Number(fromNode[9]))
+    ) {
+      const perOrbit = Number(tree.skillsPerOrbit?.[fromNode[9]]);
+      const orbitRadius = Number(tree.orbitRadii?.[fromNode[9]]);
+      const group = tree.groups?.[fromNode[8]];
+      if (perOrbit > 0 && orbitRadius > 0 && group) {
+        const a1 = orbitAngleRadians(perOrbit, fromNode[10]);
+        const a2 = orbitAngleRadians(perOrbit, toNode[10]);
+        let delta = a2 - a1;
+        while (delta > Math.PI) delta -= Math.PI * 2;
+        while (delta < -Math.PI) delta += Math.PI * 2;
+        if (Math.abs(delta) > 0.00001) {
+          path.moveTo(fromPoint.x, fromPoint.y);
+          path.arc(
+            mapX(group.x),
+            mapY(group.y),
+            orbitRadius * scale,
+            a1 - Math.PI / 2,
+            a1 - Math.PI / 2 + delta,
+            delta < 0
+          );
+          return;
+        }
+      }
+    }
+    path.moveTo(fromPoint.x, fromPoint.y);
+    path.lineTo(toPoint.x, toPoint.y);
+  };
+  let allocatedEdgeCount = 0;
+  for (const [from, to, connectionOrbit] of tree.edges || []) {
+    const fromEntry = nodeByHash.get(Number(from));
+    const toEntry = nodeByHash.get(Number(to));
+    if (!fromEntry || !toEntry) continue;
+    addEdge(edgePath, fromEntry.index, toEntry.index, connectionOrbit);
+    if (allocated.has(Number(from)) && allocated.has(Number(to))) {
+      addEdge(allocatedPath, fromEntry.index, toEntry.index, connectionOrbit);
+      allocatedEdgeCount += 1;
+    }
+  }
+  const cls = String(build?.data?.build?.className || '').toLowerCase();
+  const backgroundDef = art.classBackgrounds?.[cls] || null;
+  const image = (file) => (file ? treeImageCache.get(file) : null);
+  const drawPriority = [1, 3, 4, 0, 2, 1, 1];
+  const drawOrder = entries
+    .slice()
+    .sort((a, b) => drawPriority[a.kind] - drawPriority[b.kind] || a.index - b.index);
+  treeRuntime = {
+    mode: 'art',
+    game: 'poe2',
+    tree,
+    entries,
+    groupMap,
+    allocated,
+    hoverIndex: null,
+    searchMatches: new Set(),
+    canvas,
+    width,
+    height,
+    scale,
+    centerX: mapX(0),
+    centerY: mapY(0),
+    edgePath,
+    allocatedPath,
+    drawOrder,
+    art,
+    classKey: cls,
+    backgroundDef,
+    images: {
+      skills: image('skills.webp'),
+      frame: image('frame.webp'),
+      mastery: image('mastery-effect-active.webp'),
+      groupBackground: image('group-background.webp'),
+      background: image(backgroundDef?.file)
+    },
+    ringSprite: art.sheets.groupBackground?.sprites?.BGTreeActive || null
+  };
+  canvas.dataset.nodes = String(entries.length);
+  canvas.dataset.allocated = String(allocated.size);
+  canvas.dataset.allocatedEdges = String(allocatedEdgeCount);
+  canvas.dataset.iconSprites = String(entries.filter((entry) => entry.iconSprite).length);
+  canvas.dataset.masteryArt = String(entries.filter((entry) => entry.activeSprite).length);
+  canvas.dataset.background = backgroundDef ? '1' : '0';
+  if (treeView.buildId !== build.id) {
+    treeView.buildId = build.id;
+    treeView.k = 1;
+    treeView.tx = 0;
+    treeView.ty = 0;
+  }
+  updateTreeHighlights();
+  const resize = () => resizeTreeArtCanvas();
+  if (typeof ResizeObserver === 'function') {
+    treeRuntime.resizeObserver = new ResizeObserver(resize);
+    treeRuntime.resizeObserver.observe(canvas);
+  }
+  resize();
+  canvas.addEventListener(
+    'wheel',
+    (event) => {
+      event.preventDefault();
+      const delta = event.deltaMode === 1 ? event.deltaY * 33 : event.deltaY;
+      zoomTreeAt(treeView.k * Math.exp(-delta * 0.0012), event.clientX, event.clientY);
+    },
+    { passive: false }
+  );
+  canvas.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    clearTreeHover();
+    treeDrag = { pointerId: event.pointerId, lastX: event.clientX, lastY: event.clientY };
+    canvas.classList.add('is-panning');
+    try {
+      canvas.setPointerCapture(event.pointerId);
+    } catch {
+      /* pointer capture is optional */
+    }
+    event.preventDefault();
+  });
+  canvas.addEventListener('pointermove', (event) => {
+    if (treeDrag && treeDrag.pointerId === event.pointerId && treeRuntime?.mode === 'art') {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        treeView.tx += ((event.clientX - treeDrag.lastX) / rect.width) * treeRuntime.width;
+        treeView.ty += ((event.clientY - treeDrag.lastY) / rect.height) * treeRuntime.height;
+        treeDrag.lastX = event.clientX;
+        treeDrag.lastY = event.clientY;
+        applyTreeView();
+      }
+      return;
+    }
+    hoverTreeArtAt(event.clientX, event.clientY);
+  });
+  const endDrag = (event) => {
+    if (!treeDrag || treeDrag.pointerId !== event.pointerId) return;
+    treeDrag = null;
+    canvas.classList.remove('is-panning');
+    try {
+      canvas.releasePointerCapture(event.pointerId);
+    } catch {
+      /* pointer capture is optional */
+    }
+  };
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('pointerleave', () => {
+    if (!treeDrag) clearTreeHover();
+  });
+}
+
+function resizeTreeArtCanvas() {
+  const runtime = treeRuntime;
+  if (!runtime || runtime.mode !== 'art' || !runtime.canvas?.isConnected) return;
+  const rect = runtime.canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const cssWidth = rect.width > 0 ? rect.width : runtime.width;
+  const cssHeight = rect.height > 0 ? rect.height : runtime.height;
+  const pixelWidth = Math.max(1, Math.round(cssWidth * dpr));
+  const pixelHeight = Math.max(1, Math.round(cssHeight * dpr));
+  if (runtime.canvas.width !== pixelWidth || runtime.canvas.height !== pixelHeight) {
+    runtime.canvas.width = pixelWidth;
+    runtime.canvas.height = pixelHeight;
+  }
+  drawTreeArt();
+}
+
+function drawTreeArtCrop(ctx, image, rect, x, y, scale, alpha = 1) {
+  if (!image || !rect || !image.naturalWidth) return;
+  const [sx, sy, sw, sh] = rect;
+  const dw = sw * scale * 2;
+  const dh = sh * scale * 2;
+  ctx.globalAlpha = alpha;
+  ctx.drawImage(image, sx, sy, sw, sh, x - dw / 2, y - dh / 2, dw, dh);
+  ctx.globalAlpha = 1;
+}
+
+function drawTreeArt() {
+  const runtime = treeRuntime;
+  if (!runtime || runtime.mode !== 'art' || !runtime.canvas?.isConnected) return;
+  const { canvas, width, height, entries, images, scale } = runtime;
+  if (!canvas.width || !canvas.height) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const cw = canvas.width;
+  const ch = canvas.height;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, cw, ch);
+  const bg = ctx.createRadialGradient(cw * 0.5, ch * 0.49, 0, cw * 0.5, ch * 0.49, Math.max(cw, ch) * 0.7);
+  bg.addColorStop(0, '#13131a');
+  bg.addColorStop(0.52, '#0a0c11');
+  bg.addColorStop(1, '#040507');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, cw, ch);
+  ctx.setTransform(cw / width, 0, 0, ch / height, 0, 0);
+  ctx.save();
+  ctx.translate(treeView.tx, treeView.ty);
+  ctx.scale(treeView.k, treeView.k);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  const backgroundSprite = runtime.backgroundDef?.sprites?.Class0;
+  if (images.background && backgroundSprite) {
+    drawTreeArtCrop(ctx, images.background, backgroundSprite, runtime.centerX, runtime.centerY, scale, 0.96);
+  }
+  if (images.groupBackground && runtime.ringSprite) {
+    drawTreeArtCrop(ctx, images.groupBackground, runtime.ringSprite, runtime.centerX, runtime.centerY, scale, 0.8);
+  }
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = 'rgba(64, 50, 33, 0.76)';
+  ctx.lineWidth = 0.55;
+  ctx.stroke(runtime.edgePath);
+  ctx.strokeStyle = 'rgba(164, 128, 76, 0.32)';
+  ctx.lineWidth = 0.18;
+  ctx.stroke(runtime.edgePath);
+  ctx.save();
+  ctx.shadowColor = 'rgba(255, 183, 64, 0.76)';
+  ctx.shadowBlur = 3.5;
+  ctx.strokeStyle = 'rgba(246, 185, 78, 0.92)';
+  ctx.lineWidth = 0.64;
+  ctx.stroke(runtime.allocatedPath);
+  ctx.restore();
+  const fallbackColors = ['#758093', '#d7ae64', '#f28b4f', '#b17dff', '#5ec2ca', '#e2ac48', '#bc92ff'];
+  for (const entry of runtime.drawOrder) {
+    if (entry.kind === 3 && entry.activeSprite) {
+      drawTreeArtCrop(
+        ctx,
+        images.mastery,
+        entry.activeSprite,
+        entry.x,
+        entry.y,
+        scale,
+        entry.allocated ? 1 : 0.78
+      );
+      continue;
+    }
+    if (entry.iconSprite) {
+      drawTreeArtCrop(ctx, images.skills, entry.iconSprite, entry.x, entry.y, scale, entry.allocated ? 1 : 0.68);
+    } else {
+      ctx.beginPath();
+      ctx.fillStyle = fallbackColors[entry.kind] || '#778091';
+      ctx.globalAlpha = entry.allocated ? 0.95 : 0.5;
+      ctx.arc(entry.x, entry.y, Math.min(0.9, entry.ringRadius * 0.54), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    const frame = entry.allocated ? entry.frameAlloc : entry.frameNormal;
+    if (frame) drawTreeArtCrop(ctx, images.frame, frame, entry.x, entry.y, scale, entry.allocated ? 1 : 0.84);
+  }
+  const hover = runtime.hoverIndex !== null ? entries[runtime.hoverIndex] : null;
+  const similar = hover && state.treeHoverSimilar ? runtime.groupMap.get(hover.similarKey) || [] : [];
+  const ring = (entry, color, lineWidth, blur, alpha, radiusMul) => {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(entry.x, entry.y, entry.ringRadius * radiusMul, 0, Math.PI * 2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lineWidth;
+    ctx.globalAlpha = alpha;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = blur;
+    ctx.stroke();
+    ctx.restore();
+  };
+  for (const entry of similar) {
+    if (entry.index !== runtime.hoverIndex) ring(entry, '#ffb45c', 0.7, 5, 0.9, 1.08);
+  }
+  for (const entry of entries) {
+    if (runtime.searchMatches.has(entry.index)) ring(entry, '#5ed9ff', 0.74, 5, 0.96, 1.09);
+  }
+  if (hover) ring(hover, '#fff0c2', 1.02, 6, 1, 1.14);
+  ctx.restore();
+  canvas.dataset.hoverIndex = runtime.hoverIndex === null ? '' : String(runtime.hoverIndex);
+  canvas.dataset.similar = String(similar.length);
+  canvas.dataset.searchMatches = String(runtime.searchMatches.size);
+}
+
+function hoverTreeArtAt(clientX, clientY) {
+  const runtime = treeRuntime;
+  if (!runtime || runtime.mode !== 'art' || treeDrag) return;
+  const rect = runtime.canvas.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return;
+  const vx = ((clientX - rect.left) / rect.width) * runtime.width;
+  const vy = ((clientY - rect.top) / rect.height) * runtime.height;
+  const tx = (vx - treeView.tx) / treeView.k;
+  const ty = (vy - treeView.ty) / treeView.k;
+  let hit = null;
+  let best = Infinity;
+  for (const entry of runtime.entries) {
+    const dx = tx - entry.x;
+    const dy = ty - entry.y;
+    const d2 = dx * dx + dy * dy;
+    const radius = Math.max(entry.ringRadius * 1.08, 0.85);
+    if (d2 <= radius * radius && d2 < best) {
+      best = d2;
+      hit = entry;
+    }
+  }
+  if (hit) {
+    if (runtime.hoverIndex !== hit.index) hoverTreeNode(hit.index);
+  } else if (runtime.hoverIndex !== null) {
+    clearTreeHover();
+  }
+}
+
 function updateTreeHighlights() {
   if (!treeRuntime) return;
   const terms = String(state.treeSearch || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
   let matches = 0;
+  if (treeRuntime.mode === 'art') {
+    const matchedIndexes = new Set();
+    for (const entry of treeRuntime.entries) {
+      const matched = terms.length > 0 && terms.every((term) => entry.haystack.includes(term));
+      if (matched) {
+        matchedIndexes.add(entry.index);
+        matches += 1;
+      }
+    }
+    treeRuntime.searchMatches = matchedIndexes;
+    const count = byId('pb-tree-match-count');
+    if (count) {
+      count.textContent = terms.length
+        ? `${matches.toLocaleString('en-US')} node${matches === 1 ? '' : 's'} match`
+        : '';
+    }
+    drawTreeArt();
+    return;
+  }
   for (const entry of treeRuntime.entries) {
     const matched = terms.length > 0 && terms.every((term) => entry.haystack.includes(term));
     entry.circle.classList.toggle('is-search-match', matched);
@@ -1159,7 +1800,7 @@ function updateTreeHighlights() {
   }
 }
 
-function showTreeTip(entry) {
+function showTreeTip(entry, anchorRect = null) {
   const tip = byId('pb-tip');
   if (!tip || !entry) return;
   const node = entry.node;
@@ -1184,7 +1825,7 @@ function showTreeTip(entry) {
     ${reminder}`;
   tip.className = 'pb-item-tip pb-tree-tip';
   tip.hidden = false;
-  positionTipAt(tip, entry.circle.getBoundingClientRect());
+  positionTipAt(tip, anchorRect || entry.circle.getBoundingClientRect());
 }
 
 function positionTipAt(tip, rect) {
@@ -1207,6 +1848,13 @@ function clearTreeHover() {
     hideArtTip();
     return;
   }
+  if (treeRuntime.mode === 'art') {
+    if (treeRuntime.hoverIndex === null) return;
+    treeRuntime.hoverIndex = null;
+    hideArtTip();
+    drawTreeArt();
+    return;
+  }
   if (treeRuntime.hoverIndex !== null) {
     const old = treeRuntime.entries[treeRuntime.hoverIndex];
     if (old) {
@@ -1224,6 +1872,13 @@ function hoverTreeNode(index) {
   if (!treeRuntime || !Number.isInteger(index)) return;
   const entry = treeRuntime.entries[index];
   if (!entry) return;
+  if (treeRuntime.mode === 'art') {
+    if (treeRuntime.hoverIndex === index) return;
+    treeRuntime.hoverIndex = index;
+    showTreeTip(entry, treeArtNodeScreenRect(entry));
+    drawTreeArt();
+    return;
+  }
   if (treeRuntime.hoverIndex !== null) {
     const old = treeRuntime.entries[treeRuntime.hoverIndex];
     if (old) {
@@ -1508,11 +2163,12 @@ function hideMenu() {
 function showMenu(x, y, label, actions) {
   const menu = byId('pb-menu');
   if (!menu) return;
+  menu.className = `pb-menu${state.menu?.kind === 'native-select' ? ' is-native-select' : ''}`;
   menu.innerHTML = `<div class="pb-menu-label">${esc(label)}</div>
     ${actions
       .map(
         (action) =>
-          `<button type="button" role="menuitem" data-menu-action="${esc(action.id)}">${esc(action.label)}${action.hint ? `<small>${esc(action.hint)}</small>` : ''}</button>`
+          `<button type="button" role="menuitem" data-menu-action="${esc(action.id)}"${action.selected ? ' data-selected="true"' : ''}><span class="pb-menu-item-label">${esc(action.label)}</span>${action.hint ? `<small>${esc(action.hint)}</small>` : ''}</button>`
       )
       .join('')}`;
   menu.hidden = false;
@@ -1522,6 +2178,32 @@ function showMenu(x, y, label, actions) {
   const height = menu.offsetHeight || 100;
   menu.style.left = `${Math.max(6, Math.min(x, window.innerWidth - width - 6))}px`;
   menu.style.top = `${Math.max(6, Math.min(y, window.innerHeight - height - 6))}px`;
+}
+
+function openNativeSelect(trigger) {
+  const control = trigger?.closest?.('.pb-select-control');
+  const select = control?.querySelector?.('select');
+  if (!select || select.disabled) return;
+  const actions = [];
+  for (let index = 0; index < select.options.length; index += 1) {
+    const option = select.options[index];
+    if (option.disabled) continue;
+    const group = option.parentElement?.tagName === 'OPTGROUP' ? option.parentElement.label : '';
+    actions.push({
+      id: String(index),
+      label: option.textContent.trim(),
+      selected: option.selected,
+      hint: option.selected ? 'Current' : group
+    });
+  }
+  if (!actions.length) return;
+  state.menu = { kind: 'native-select', select };
+  hideArtTip();
+  const rect = trigger.getBoundingClientRect();
+  const title =
+    trigger.closest?.('.pb-select-field')?.querySelector?.(':scope > span')?.textContent?.trim() ||
+    (select.id === 'pb-pob-select' ? 'Choose a build' : 'Choose');
+  showMenu(rect.left, rect.bottom + 4, title, actions);
 }
 
 async function copyText(text, successMessage) {
@@ -1630,6 +2312,14 @@ async function handleMenuAction(action) {
   const target = state.menu;
   hideMenu();
   if (!target) return;
+  if (target.kind === 'native-select') {
+    const option = target.select?.options?.[Number(action)];
+    if (target.select && option && !option.disabled) {
+      target.select.value = option.value;
+      target.select.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    return;
+  }
   const build = selectedBuild();
   if (!build) return;
   if (target.kind === 'item') {
@@ -1659,36 +2349,96 @@ function artTooltipHtml(entry) {
   let cursor = 0;
   if (after[cursor] === summary.name) cursor += 1;
   if (summary.baseType !== summary.name && after[cursor] === summary.baseType) cursor += 1;
-  const body = after
-    .slice(cursor)
-    .filter(
-      (line) =>
-        line !== '--------' &&
-        !/^Implicits:\s*\d+\s*$/i.test(line) &&
-        !/^Item Class:/i.test(line)
-    );
-  const bodyHtml = body
+  const tail = after.slice(cursor).filter((line) => line !== '--------' && !/^Item Class:/i.test(line));
+  const implicitHeader = tail.findIndex((line) => /^Implicits:\s*\d+\s*$/i.test(line));
+  const implicitCount =
+    implicitHeader >= 0 ? Math.max(0, Number(tail[implicitHeader].replace(/^Implicits:\s*/i, '')) || 0) : 0;
+  const metadataLines = implicitHeader >= 0 ? tail.slice(0, implicitHeader) : tail;
+  const modCandidates = implicitHeader >= 0 ? tail.slice(implicitHeader + 1) : [];
+  const flags = [];
+  const flagPattern = /^(Corrupted|Mirrored|Unidentified|Twice Corrupted|Split|Fractured Item|Synthesised Item)$/i;
+  const properties = [];
+  let itemLevel = '';
+  for (const line of metadataLines) {
+    if (flagPattern.test(line)) {
+      if (!flags.includes(line)) flags.push(line);
+    } else if (/^Item Level:\s*\d+/i.test(line)) {
+      itemLevel = line.replace(/^Item Level:\s*/i, '');
+    } else if (/^Unique ID:|^Base ID:|^(?:Prefix|Suffix|Rune ID):/i.test(line)) {
+      // PoB bookkeeping, not part of GGG's item panel.
+    } else if (/^LevelReq:\s*\d+/i.test(line)) {
+      properties.push(`Requires Level ${line.replace(/^LevelReq:\s*/i, '')}`);
+    } else if (/^Quality:\s*[+-]?\d+/i.test(line)) {
+      const q = Number((line.match(/Quality:\s*([+-]?\d+)/i) || [])[1]);
+      if (q) properties.push(`Quality: +${q}%`);
+    } else if (/^Sockets:/i.test(line)) {
+      properties.push(`@@SOCKETS@@${line.replace(/^Sockets:\s*/i, '')}`);
+    } else if (/^(Armour|Evasion|Energy Shield|Ward|Damage|Critical Strike Chance|Attacks per Second|Weapon Range|Stack Size):/i.test(line)) {
+      properties.push(line);
+    }
+  }
+  const mods = modCandidates.filter((line) => !flagPattern.test(line));
+  for (const line of modCandidates) if (flagPattern.test(line) && !flags.includes(line)) flags.push(line);
+  const implicitLines = mods.slice(0, implicitCount);
+  const explicitLines = mods.slice(implicitCount);
+  const modTagColors = {
+    crafted: 'crafted',
+    enchant: 'enchant',
+    enchanted: 'enchant',
+    fractured: 'fractured',
+    scourge: 'scourge',
+    veiled: 'veiled',
+    delve: 'delve',
+    rune: 'rune',
+    augment: 'rune',
+    soulcore: 'rune',
+    desecrated: 'desecrated',
+    sanctified: 'sanctified',
+    perfect: 'perfect'
+  };
+  const renderMod = (line, fallbackClass = 'explicit') => {
+    let text = line.trim();
+    const tags = [...text.matchAll(/\{([^{}]+)\}/g)].map((match) => match[1].toLowerCase());
+    text = text.replace(/\{[^{}]+\}/g, '').trim();
+    const suffix = (text.match(/\(([^()]+)\)\s*$/) || [])[1]?.toLowerCase() || '';
+    const tagClass = tags.map((tag) => modTagColors[tag]).find(Boolean) || modTagColors[suffix] || '';
+    if (tagClass && modTagColors[suffix]) text = text.replace(/\s*\([^()]+\)\s*$/, '');
+    const valueHtml = esc(text).replace(/([+-]?\d+(?:\.\d+)?%?)/g, '<span class="pb-tip-value">$1</span>');
+    return `<div class="pb-tip-mod is-${tagClass || fallbackClass}">${valueHtml}</div>`;
+  };
+  const socketColors = { R: 'str', G: 'dex', B: 'int', W: 'white', A: 'white', D: 'white' };
+  const propertiesHtml = properties
     .map((line) => {
-      let className = 'pb-tip-line';
-      if (
-        /^(Quality|Energy Shield|Evasion|Armour|Ward|Item Level|Requires|Level|Sockets|Str|Dex|Int):/i.test(
-          line
-        )
-      ) {
-        className += ' is-prop';
+      if (line.startsWith('@@SOCKETS@@')) {
+        const value = line.slice('@@SOCKETS@@'.length);
+        const colored = value
+          .split('')
+          .map((char) =>
+            socketColors[char]
+              ? `<span class="pb-tip-socket is-${socketColors[char]}">${char}</span>`
+              : esc(char)
+          )
+          .join('');
+        return `<div class="pb-tip-prop pb-tip-prop-sockets">Sockets: ${colored}</div>`;
       }
-      if (/^(Corrupted|Mirrored|Unidentified|Twice Corrupted)$/i.test(line)) {
-        className += ' is-status';
-      }
-      return `<div class="${className}">${esc(line)}</div>`;
+      return `<div class="pb-tip-prop">${esc(line)}</div>`;
     })
+    .join('');
+  const implicitHtml = implicitLines.map((line) => renderMod(line, 'implicit')).join('');
+  const explicitHtml = explicitLines.map((line) => renderMod(line, 'explicit')).join('');
+  const flagsHtml = flags
+    .map((flag) => `<div class="pb-tip-flag${/corrupt/i.test(flag) ? ' is-corrupted' : ''}">${esc(flag)}</div>`)
     .join('');
   return `<div class="pb-tip-rarity rarity-${esc(summary.rarity)}">
       <div class="pb-tip-kind">${esc(entry.slotName)}</div>
       <div class="pb-tip-name">${esc(summary.name)}</div>
       ${summary.baseType !== summary.name ? `<div class="pb-tip-base">${esc(summary.baseType)}</div>` : ''}
     </div>
-    ${bodyHtml ? `<div class="pb-tip-body">${bodyHtml}</div>` : ''}
+    ${propertiesHtml ? `<div class="pb-tip-section pb-tip-properties">${propertiesHtml}</div>` : ''}
+    ${implicitHtml ? `<div class="pb-tip-section pb-tip-implicits">${implicitHtml}</div>` : ''}
+    ${explicitHtml ? `<div class="pb-tip-section pb-tip-explicits">${explicitHtml}</div>` : ''}
+    ${flagsHtml ? `<div class="pb-tip-section pb-tip-flags">${flagsHtml}</div>` : ''}
+    ${itemLevel ? `<div class="pb-tip-item-foot"><span>Item Level: <strong>${esc(itemLevel)}</strong></span></div>` : ''}
     <div class="pb-tip-hint">Right-click to search Trade</div>`;
 }
 
@@ -1758,7 +2508,7 @@ function showArtTip(art) {
     return;
   }
   tip.innerHTML = artTooltipHtml(entry);
-  tip.className = `pb-item-tip rarity-${esc(entry.summary.rarity)}`;
+  tip.className = `pb-item-tip pb-item-tooltip rarity-${esc(entry.summary.rarity)}`;
   tip.hidden = false;
   const rect = art.getBoundingClientRect();
   const width = tip.offsetWidth;
@@ -1932,6 +2682,11 @@ function bindEvents() {
       resetTreeView();
       return;
     }
+    const nativeSelectTrigger = event.target.closest?.('[data-open-native-select]');
+    if (nativeSelectTrigger) {
+      openNativeSelect(nativeSelectTrigger);
+      return;
+    }
     const menuAction = event.target.closest?.('[data-menu-action]');
     if (menuAction) {
       void handleMenuAction(menuAction.dataset.menuAction);
@@ -2009,6 +2764,10 @@ function bindEvents() {
         window.localStorage?.setItem('nyxih.builds.treeHoverSimilar', state.treeHoverSimilar ? '1' : '0');
       } catch {
         /* preference is optional */
+      }
+      if (treeRuntime?.mode === 'art') {
+        if (treeRuntime.hoverIndex !== null) drawTreeArt();
+        return;
       }
       if (treeRuntime?.hoverIndex !== null && treeRuntime) {
         const entry = treeRuntime.entries[treeRuntime.hoverIndex];

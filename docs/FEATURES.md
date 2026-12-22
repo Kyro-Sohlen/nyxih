@@ -1609,7 +1609,7 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - **Price popup:** first open is centered on the active display’s work area; once moved, the remembered position wins.
 - **Regex palette:** two-pane always-on-top palette — category rail (All, your categories, Uncategorized) and saved regex names; both scroll independently, the category selection is remembered, and click a name to paste it into the game search field. 440×440 default, min 140×220; at ≤280px the category rail stacks above the regex list so it stays usable when narrow.
 - **War Atlas:** 1280×860 default (min 980×700), opened from the Companion rail between Market and Services; remembers position/size. Castle numbers are inside their nodes, each node has a relative-strength progress ring, and the history timeline updates the map while dragging. It auto-refreshes every five minutes while open and does not poll while closed.
-- **Builds:** 1180×800 default (min 920×620), opened from the Companion rail beside War Atlas (book icon); remembers position/size. Auto-detects the local Path of Building saved-build library (dropdown/Refresh/Locate), with imports still available for codes/links. Compact in-game paper-doll with real PoE1/PoE2 art, left-rail cached stats, multi-preset gear/gem/tree/notes views and right-click Trade Search. No background polling; PoB folders are scanned only when the window opens/refreshes, and SolvedExile links are fetched only when Import is clicked.
+- **Builds:** 1180×800 default (min 920×620), opened from the Companion rail directly under Companion (node-tree icon), or the configurable **Alt+B** hotkey; remembers position/size. Auto-detects the local Path of Building saved-build library (short themed picker/Refresh/Locate), with imports still available for codes/links. Compact in-game paper-doll with real PoE1/PoE2 art, larger in-game-proportioned flasks, GGG-style item tooltips, left-rail cached stats, multi-preset gear/gem/tree/notes views and right-click Trade Search. PoE2 has the real GGG-art passive tree canvas; all Builds dropdowns are themed popups. No background polling; PoB folders are scanned only when the window opens/refreshes, and SolvedExile links are fetched only when Import is clicked.
 - **Note editor:** remembers position and size.
 - **Click-through mode:** clicks pass to the game; default hotkey `Ctrl+Shift+Space`.
 - **Show/hide overlay:** `Ctrl+Shift+H`.
@@ -1617,6 +1617,7 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - **Toggle Helper / area guide:** `Ctrl+Shift+G`.
 - **Start instant timer (default category):** `Alt+T`.
 - **Open in-progress timers (paused too):** `Ctrl+Shift+T`.
+- **Open / hide Builds:** `Alt+B` (default; configurable in Settings).
 - **Regex palette:** press `Alt+G` (default) for the two-pane category/regex palette. Click a name to copy it and paste it once into the game's focused search field.
 - **Screen check (OCR):** `Alt+S`.
 - Nyxih hides its windows while the Windows snipping overlay is active, so the S lens and companion do not block screenshots.
@@ -1657,7 +1658,7 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - Hotkey bindings (confirm reassignment; Home/End/PageUp/PageDown/Insert/Delete and
   arrow keys can be used without a modifier).
 - Trade league.
-- Click-through/visibility/refresh/price/screen-check/Helper/timer hotkeys.
+- Click-through/visibility/refresh/price/screen-check/Helper/timer/Builds hotkeys.
 - Companion click-away behavior.
 - Hide price popup on blur.
 - Notes & regex save folder.

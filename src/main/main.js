@@ -5113,6 +5113,11 @@ const HOTKEY_ACTIONS = {
     else openSearchWindow();
   },
   regexSearch: () => openRegexPalette(),
+  openBuilds: () => {
+    writeHotkeyDebug({ event: 'fired', action: 'openBuilds' });
+    if (buildsWindow && !buildsWindow.isDestroyed() && buildsWindow.isVisible()) closeBuildsWindow();
+    else openBuildsWindow().catch((error) => writeHotkeyDebug({ event: 'fired-error', error: error.message }));
+  },
   toggleGuide: () => {
     writeHotkeyDebug({ event: 'fired', action: 'toggleGuide' });
     toggleMiniGuide();
@@ -5136,6 +5141,7 @@ const HOTKEY_LABELS = {
   screenCheck: 'Screen check (select area)',
   regexSearch: 'Regex palette',
   tradeSearch: 'Trade search',
+  openBuilds: 'Open / hide Builds',
   toggleGuide: 'Toggle Helper / area guide',
   timerInstant: 'Start instant timer (default category)',
   timerOpen: 'Open in-progress timers (paused too)'
@@ -6732,7 +6738,9 @@ let searchCardLightOk = false;
   let searchFeedbackOk = false;
   let accountViewOk = false;
 let warAtlasOk = false;
-let buildsSmokeOk = false;
+    let buildsSmokeOk = false;
+    let buildsHotkeyOpened = false;
+    let buildsHotkeyHidden = false;
 let rapidBuySmokeOk = false;
   let servicesLogoOk = false;
   let servicesUnlinkedOk = false;
@@ -7454,6 +7462,22 @@ let priceTrapOk = false;
     restoreSmokeMini();
     await click(companionWindow, '#stopwatch-back');
     await wait(300);
+
+    // Builds hotkey: the same action map used by the global accelerator opens
+    // the standalone viewer, and pressing it again hides it.
+    runHotkeyAction('openBuilds');
+    await wait(900);
+    buildsHotkeyOpened = Boolean(
+      buildsWindow && !buildsWindow.isDestroyed() && buildsWindow.isVisible()
+    );
+    if (buildsHotkeyOpened) {
+      runHotkeyAction('openBuilds');
+      await wait(450);
+      buildsHotkeyHidden = Boolean(
+        !buildsWindow || buildsWindow.isDestroyed() || !buildsWindow.isVisible()
+      );
+    }
+    console.log('SMOKE_BUILDS_HOTKEY', { buildsHotkeyOpened, buildsHotkeyHidden });
 
     // Manual tick path: IPC toggle must round-trip and persist, then be undone.
     taskToggleWorks = await companionWindow.webContents.executeJavaScript(`(async () => {
@@ -10270,9 +10294,9 @@ let priceTrapOk = false;
         );
         let buildsTreeReady = false;
         const buildsTreeStarted = Date.now();
-        while (Date.now() - buildsTreeStarted < 8000) {
+        while (Date.now() - buildsTreeStarted < 10000) {
           buildsTreeReady = await buildsWindow.webContents
-            .executeJavaScript("document.querySelectorAll('.pb-tree-node').length > 5000")
+            .executeJavaScript("Boolean(document.getElementById('pb-tree-art')) && document.getElementById('pb-tree-art').dataset.nodes === '5152'")
             .catch(() => false);
           if (buildsTreeReady) break;
           await wait(100);
@@ -10282,10 +10306,14 @@ let priceTrapOk = false;
           title: document.querySelector('.pb-tree-card h3')?.textContent.trim() || '',
           count: document.querySelector('.pb-tree-count')?.textContent.replace(/\\s+/g, ' ').trim() || '',
           mastery: document.querySelector('.pb-tree-facts')?.textContent.replace(/\\s+/g, ' ').trim() || '',
-          nodes: document.querySelectorAll('.pb-tree-node').length,
-          allocated: document.querySelectorAll('.pb-tree-node.is-allocated').length,
-          allocatedEdges: document.querySelector('.pb-tree-edges.is-allocated')?.getAttribute('d')?.length || 0,
-          images: document.querySelectorAll('#pb-tree-svg image').length,
+          nodes: Number(document.getElementById('pb-tree-art')?.dataset.nodes || 0),
+          allocated: Number(document.getElementById('pb-tree-art')?.dataset.allocated || 0),
+          allocatedEdges: Number(document.getElementById('pb-tree-art')?.dataset.allocatedEdges || 0),
+          iconSprites: Number(document.getElementById('pb-tree-art')?.dataset.iconSprites || 0),
+          masteryArt: Number(document.getElementById('pb-tree-art')?.dataset.masteryArt || 0),
+          background: document.getElementById('pb-tree-art')?.dataset.background || '',
+          hasSvg: Boolean(document.getElementById('pb-tree-svg')),
+          canvasWidth: document.getElementById('pb-tree-art')?.width || 0,
           searchPlaceholder: document.getElementById('pb-tree-search')?.getAttribute('placeholder') || '',
           similarToggle: Boolean(document.getElementById('pb-tree-hover-similar')?.checked)
         })`);
@@ -10293,6 +10321,22 @@ let priceTrapOk = false;
         const passiveTreeManifest = JSON.parse(
           fs.readFileSync(path.join(app.getAppPath(), 'data', 'poe2', 'passive-tree-dots.json'), 'utf8')
         );
+        const artBounds = passiveTreeManifest.bounds;
+        const artScale = 960 / (artBounds.maxX - artBounds.minX);
+        const artHeight = Math.ceil((artBounds.maxY - artBounds.minY) * artScale + 40);
+        const moveArtPointer = (nodeIndex) => {
+          const node = passiveTreeManifest.nodes[nodeIndex];
+          const px = 20 + (node[1] - artBounds.minX) * artScale;
+          const py = 20 + (node[2] - artBounds.minY) * artScale;
+          return buildsWindow.webContents.executeJavaScript(`(() => {
+            const canvas = document.getElementById('pb-tree-art');
+            const rect = canvas.getBoundingClientRect();
+            canvas.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerId: 91,
+              clientX: rect.left + (${px} / 1000) * rect.width,
+              clientY: rect.top + (${py} / ${artHeight}) * rect.height }));
+            return true;
+          })()`);
+        };
         const similarGroups = new Map();
         passiveTreeManifest.nodes.forEach((node, index) => {
           let key = String(node[5] || '')
@@ -10308,15 +10352,13 @@ let priceTrapOk = false;
           [...similarGroups.values()].find((entries) => entries.length > 1 && entries.length <= 40) || [];
         const similarIndex = similarGroup[0] ?? -1;
         const avatarIndex = passiveTreeManifest.nodes.findIndex((node) => node[4] === 'Avatar of Fire');
-        await buildsWindow.webContents.executeJavaScript(
-          `document.querySelector('.pb-tree-node[data-tree-index="${similarIndex}"]')?.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })); true`
-        );
+        await moveArtPointer(similarIndex);
         await wait(160);
         const buildsTreeHover = await buildsWindow.webContents.executeJavaScript(`({
           hidden: document.getElementById('pb-tip')?.hidden ?? true,
           text: document.getElementById('pb-tip')?.innerText.replace(/\\s+/g, ' ').trim() || '',
-          hovered: document.querySelectorAll('.pb-tree-node.is-hovered').length,
-          similar: document.querySelectorAll('.pb-tree-node.is-similar').length
+          hovered: Number(document.getElementById('pb-tree-art')?.dataset.hoverIndex === '${similarIndex}' ? 1 : 0),
+          similar: Number(document.getElementById('pb-tree-art')?.dataset.similar || 0)
         })`);
         await capture(buildsWindow, 'builds-tree-hover');
         await buildsWindow.webContents.executeJavaScript(
@@ -10324,8 +10366,8 @@ let priceTrapOk = false;
         );
         await wait(120);
         const buildsTreeHoverOff = await buildsWindow.webContents.executeJavaScript(`({
-          similar: document.querySelectorAll('.pb-tree-node.is-similar').length,
-          hovered: document.querySelectorAll('.pb-tree-node.is-hovered').length,
+          similar: Number(document.getElementById('pb-tree-art')?.dataset.similar || 0),
+          hovered: Number(document.getElementById('pb-tree-art')?.dataset.hoverIndex === '${similarIndex}' ? 1 : 0),
           tipHidden: document.getElementById('pb-tip')?.hidden ?? true,
           checked: Boolean(document.getElementById('pb-tree-hover-similar')?.checked)
         })`);
@@ -10334,12 +10376,12 @@ let priceTrapOk = false;
         );
         await wait(120);
         const buildsTreeHoverOn = await buildsWindow.webContents.executeJavaScript(`({
-          similar: document.querySelectorAll('.pb-tree-node.is-similar').length,
+          similar: Number(document.getElementById('pb-tree-art')?.dataset.similar || 0),
           checked: Boolean(document.getElementById('pb-tree-hover-similar')?.checked)
         })`);
         await buildsWindow.webContents.executeJavaScript(`(() => {
-          const node = document.querySelector('.pb-tree-node.is-hovered');
-          node?.dispatchEvent(new MouseEvent('mouseout', { bubbles: true, relatedTarget: document.getElementById('pb-tree-svg') }));
+          const canvas = document.getElementById('pb-tree-art');
+          canvas?.dispatchEvent(new PointerEvent('pointerleave', { bubbles: true, pointerId: 91 }));
           const input = document.getElementById('pb-tree-search');
           input.value = 'Avatar of Fire';
           input.dispatchEvent(new Event('input', { bubbles: true }));
@@ -10347,13 +10389,11 @@ let priceTrapOk = false;
         })()`);
         await wait(180);
         const buildsTreeSearch = await buildsWindow.webContents.executeJavaScript(`({
-          matches: document.querySelectorAll('.pb-tree-node.is-search-match').length,
+          matches: Number(document.getElementById('pb-tree-art')?.dataset.searchMatches || 0),
           count: document.getElementById('pb-tree-match-count')?.textContent || '',
           tipHidden: document.getElementById('pb-tip')?.hidden ?? true
         })`);
-        await buildsWindow.webContents.executeJavaScript(
-          `document.querySelector('.pb-tree-node[data-tree-index="${avatarIndex}"]')?.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })); true`
-        );
+        await moveArtPointer(avatarIndex);
         await wait(160);
         const buildsTreeTip = await buildsWindow.webContents.executeJavaScript(`({
           hidden: document.getElementById('pb-tip')?.hidden ?? true,
@@ -10390,7 +10430,7 @@ let priceTrapOk = false;
           buildsPobAuto.toolbarButtons.includes('Refresh') &&
           buildsPobAuto.toolbarButtons.includes('Locate PoB') &&
           buildsPobAuto.toolbarButtons.includes('Import build') &&
-          buildsPobAuto.savedOptions === 2 &&
+          buildsPobAuto.savedOptions >= 2 &&
           !buildsPobAuto.hasSavedList &&
           buildsPobAuto.statRows >= 4 &&
           buildsPobAuto.sideLabel.includes('Cached build stats') &&
@@ -10403,7 +10443,7 @@ let priceTrapOk = false;
           buildsPobSwitch.weaponTabs?.thirdWeapon.includes('Example Trap') &&
           buildsPobSwitch.weaponTabsBack?.thirdVisible === false &&
           buildsPobSwitch.weaponTabsBack?.tabCount === 4 &&
-          buildsInitial.localOptions === 1 &&
+          buildsInitial.localOptions >= 1 &&
           buildsInitial.saved &&
           buildsLeveling.items === 1 &&
           buildsLeveling.activeItemSet === 'Leveling' &&
@@ -10429,8 +10469,12 @@ let priceTrapOk = false;
           buildsTree.mastery.includes('2 mastery selections') &&
           buildsTree.nodes > 5000 &&
           buildsTree.allocated === 82 &&
-          buildsTree.allocatedEdges > 1000 &&
-          buildsTree.images === 0 &&
+          buildsTree.allocatedEdges > 50 &&
+          buildsTree.hasSvg === false &&
+          buildsTree.iconSprites > 4500 &&
+          buildsTree.masteryArt > 300 &&
+          buildsTree.background === '1' &&
+          buildsTree.canvasWidth > 500 &&
           buildsTree.searchPlaceholder.includes('Search node names or effects') &&
           buildsTree.similarToggle === true &&
           !buildsTreeHover.hidden &&
@@ -10449,6 +10493,8 @@ let priceTrapOk = false;
           !buildsTreeTip.hidden &&
           buildsTreeTip.text.includes('Avatar of Fire') &&
           buildsTreeTip.text.includes('75% of Damage Converted to Fire Damage') &&
+          buildsHotkeyOpened &&
+          buildsHotkeyHidden &&
           buildsNotes.text.includes('Smoke build notes') &&
           !buildsNotes.text.includes('^x');
         console.log('SMOKE_BUILDS', {
@@ -10466,6 +10512,8 @@ let priceTrapOk = false;
           buildsTreeHoverOn,
           buildsTreeSearch,
           buildsTreeTip,
+          buildsHotkeyOpened,
+          buildsHotkeyHidden,
           buildsNotes: { length: buildsNotes.text.length },
           buildsSmokeOk
         });

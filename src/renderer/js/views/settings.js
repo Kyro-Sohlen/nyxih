@@ -17,6 +17,7 @@ const HOTKEY_LABELS = {
   screenCheck: 'Screen check (select area)',
   regexSearch: 'Regex palette',
   tradeSearch: 'Trade search',
+  openBuilds: 'Open / hide Builds',
   toggleGuide: 'Toggle Helper / area guide',
   timerInstant: 'Start instant timer (default category)',
   timerOpen: 'Open in-progress timers (paused too)'
