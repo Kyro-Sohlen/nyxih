@@ -2,13 +2,52 @@
 
 **Last updated:** 2026-12-22 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.32** — published 2026-12-22 00:31:11 UTC (01:31 CET)
-**Working tree / main:** latest code commit **`704eb0f7`** (`Use exact PoB tree data for both passive tree layouts`), followed by docs-only handoff/log record commits; on top of `31054b0a` (round-3 art/UI/Trade batch), `e137154a` (round-2 verification), `03de16f4`, `ada063dd`, `fd349454`, `716e0933`, `cc490915`, `c350109a` / tag `v1.0.32` (`3cbd9af4`). **Local only, not pushed and not in the published GitHub release yet.** Published 1.0.32 remains the release built before these feedback fixes.
+**Working tree / main:** latest code commit **`9ee2752e`** (`Fix PoE2 node orbit parsing and enlarge similar-node highlights`), followed by docs-only handoff/log record commits; on top of `704eb0f7` (exact PoB layouts), `31054b0a` (round-3 art/UI/Trade), `e137154a` (round-2 verification), `03de16f4`, `ada063dd`, `fd349454`, `716e0933`, `cc490915`, `c350109a` / tag `v1.0.32` (`3cbd9af4`). **Local only, not pushed and not in the published GitHub release yet.** Published 1.0.32 remains the release built before these feedback fixes.
 **Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.32`; installed app is **1.0.32.0** rebuilt locally from `31054b0a` (contains feedback rounds 1–3, same version string as the published 1.0.32).
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.32
-**Installed app:** 1.0.32.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe`, now installed from the final local rebuilt NSIS `dist\Nyxih-1.0.32-setup.exe` (**165,540,176 bytes**) built from `704eb0f7`; packaged `builds.js`, `overlay-bundles.js`, exact `data/poe1/passive-tree-dots.json`, `data/poe2/passive-tree-dots.json`, `data/poe1/tree-art.json` byte-match. Published CI assets remain 145,830,838 bytes (pre-feedback, no round-1..3b fixes). Installed smoke result recorded in the new section below and `Memory/LOCAL_MODEL_LOG.md`. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`; no backend work.
+**Installed app:** 1.0.32.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe`, now installed from the final local rebuilt NSIS `dist\Nyxih-1.0.32-setup.exe` (**165,554,119 bytes**) built from `9ee2752e`; packaged `builds.js`, `overlay-bundles.js`, exact `data/poe1/passive-tree-dots.json`, `data/poe2/passive-tree-dots.json`, `data/poe1/tree-art.json` byte-match. Published CI assets remain 145,830,838 bytes (pre-feedback, no round-1..3c fixes). Installed smoke result recorded in the new section below and `Memory/LOCAL_MODEL_LOG.md`. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`; no backend work.
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## Post-1.0.32 feedback round 3c — PoE2 orbit parser fix (central rings/attribute points restored) + larger similar-node rings (local `9ee2752e`) — 2026-12-22
+
+- **User feedback/screenshots:** PoE2 still missing points around the middle
+  and extra stat points around ascendancies; connectors still all over the
+  place. They clarified "extra markers" = Highlight similar on hover and
+  asked for big, always clearly visible circles around those nodes too.
+- **PoE2 root cause:** our generator's `scalar()` used `/\n\s*orbit=/`; `\s*`
+  crosses newlines, so for any node with `connections={...orbit=N}` the
+  nested connection orbit overwrote the node's own direct `orbit` field.
+  Example node 16 (`Life Flask Charges`) got orbit 7 (radius 251) instead of
+  orbit 0 (center); **3,282 of 5,421 nodes** had wrong coordinates (up to
+  2,160 units off), hiding central rings/attribute hubs behind art and
+  sending connectors from wrong points. Fixed to match exactly three tabs
+  `\n\t\t\t${key}=` (direct node fields only); regenerated
+  `data/poe2/passive-tree-dots.json`. Verified **0 mismatches across all
+  5,421 nodes** vs PoB2's own groups/orbitIndex geometry (previous 3,282);
+  node 16 now (15805.431,4953.216) orbit0, node 74 Acolyte of Chayula now
+  (16747.362,-2258.248) orbit9, node 770 now (-9517.519,-13197.509).
+  Max connector now **2,256** units (was 3,130; 0 over 3,000).
+- **Highlight similar nodes:** `builds.js` now draws two-pass rings for every
+  similar node (allocated or not, any art): dark halo radius 1.40×, width
+  1.6, alpha .95; bright `#ffc15c` ring radius **1.34×**, width 1.05, alpha1,
+  shadow blur6. Old ring was thin 1.08×. Larger clearly visible orange
+  circles around all similar nodes, not just hovered.
+- **Verification:** unit tests **699/699** (added exact node 16/74/770
+  regressions + static large-ring assertions); audit **129**; diff check
+  clean. Source preview PoE2 5,421 nodes/4,985 icons/435 mastery art, 82
+  allocated/81 allocated edges, canvas 930×953, zoom 596% shows dense
+  portrait + correctly joined arcs, pageErrors none. Source smoke
+  `source-smoke-round3c.out`: exit0 `SMOKE_OK` 95 shots/0 errors, price
+  206/35ms, hotkey/features all true. Local rebuild NSIS
+  **165,554,119 bytes** installed 1.0.32.0 (exit0); builds.js/overlay/
+  poe2 tree data byte-match. Installed smoke `installed-smoke-round3c.out`:
+  exit0 `SMOKE_OK` 95 shots/0 errors, price 261/44ms, builds/rapidBuy/
+  quickSearch/warAtlas true, hotkey failures0. Isolated smoke profiles.
+- **Commit / push:** local `9ee2752e`; **not pushed/tagged**; public release
+  remains older `v1.0.32`. No backend work.
+- **Open / next:** optional 1.0.33 bump/publish with approval; relaunch app.
 
 ## Post-1.0.32 feedback round 3b — exact PoB tree layout for both games (local `704eb0f7`) — 2026-12-22
 
