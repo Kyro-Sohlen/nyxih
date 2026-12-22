@@ -71,6 +71,22 @@
 - **Performance:** static scene cache (`runtime.sceneCache`) plus lightweight
   ring overlay. Preview/smoke interactions no longer redraw 10k+ sprites on
   every pointer move.
+- **Exact PoB2 line drawing (not hand-drawn strokes):** added
+  `tree.connectionRows` (directed rows for all 5,657 connectors) and
+  `connectionArt` per node to the data generator. Ported PoB2's
+  `PassiveTree:BuildConnector` + `BuildArc` geometry into
+  `buildPoe2TexturedConnectors()` (straight lines, per-connection-orbit
+  arcs, >90° split into two mirrored quads, same-group same-orbit fallback,
+  and Normal/Active selection based on both endpoints allocated). All 60
+  official PoB2 connector PNGs (`Character`/`CharacterAscendancy`/
+  `CharacterPlanned` × `LineConnector`/`Orbit1..9` × `Normal`/`Active`) are
+  copied under `src/renderer/assets/tree-poe2/connectors/` and mapped by
+  `manifest.connectorAssets` with real dimensions. `drawTreeArtTexturedQuad`
+  maps the PoB2 texture coordinates onto the exact connector quads (two
+  canvas triangles) — lines now use GGG/PoB2's own thickness, taper, beaded
+  metal art, Active glow colors and per-connection shapes instead of our
+  previously approximate Path2D arcs/lines. Static cache keeps this one-time
+  draw cheap on hover.
 
 ### Verification (round 3e)
 
@@ -84,7 +100,9 @@
   icons now visible around the portrait).
 - **Source smoke (`source-smoke-round3e.out`):** exit 0, `SMOKE_OK`, **95
   shots / 0 renderer errors**, price 214/43ms, builds/rapidBuy/quickSearch/
-  warAtlas true, hotkey failures 0. Local rebuild produced
+  warAtlas true, hotkey failures 0. Preview with connector textures shows
+  continuous textured strands matching PoB2's own line art; 699/699 tests,
+  audit129 still pass. Local rebuild produced
   `dist\Nyxih-1.0.32-setup.exe` **170,434,774 bytes**, silent install exit 0,
   installed 1.0.32.0; packaged `builds.js`, `overlay-bundles.js`, exact PoE2
   tree data/manifest and new `pob2-icons.webp` / `pob2-frames.webp` byte-match
@@ -93,6 +111,15 @@
   buildsSmokeOk/rapidBuySmokeOk/quickSearchOk/warAtlasOk true, hotkey failures
   0. (The first installed run hit an unrelated N-lens focus-poll timing flake;
   a fresh-profile rerun passed.) Isolated smoke profiles only.
+- **Final connector-texture rebuild:** source smoke
+  `source-smoke-round3e3.out`: exit 0 `SMOKE_OK`, 95 shots/0 renderer errors,
+  price 193/37ms, builds/rapidBuy/quickSearch/warAtlas true, hotkey failures
+  0. NSIS `dist\Nyxih-1.0.32-setup.exe` **182,810,435 bytes**, installed
+  1.0.32.0 exit0; packaged `builds.js`, `overlay-bundles.js`, exact PoE2 data
+  and connector PNGs (`Character_orbit_normal0.png` etc.) byte-match source.
+  Installed smoke `installed-smoke-round3e-connectors.out`: exit0 `SMOKE_OK`,
+  95 shots/0 renderer errors, price 262/34ms, builds/rapidBuy/quickSearch/
+  warAtlas true, hotkey failures0. Isolated profiles.
 
 ## Unreleased — after 1.0.32, feedback round 3d: PoE2 official per-node frames/overlays, full-brightness small nodes, ascendancy clusters visible (2026-12-22)
 

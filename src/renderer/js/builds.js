@@ -1054,6 +1054,9 @@ function treeArtFilesFor(build, manifest) {
   for (const definition of Object.values(manifest?.classBackgrounds || {})) {
     if (definition?.file && !files.includes(definition.file)) files.push(definition.file);
   }
+  for (const connector of Object.values(manifest?.connectorAssets || {})) {
+    if (connector?.file && !files.includes(connector.file)) files.push(connector.file);
+  }
   return files;
 }
 
@@ -1812,6 +1815,13 @@ function wireTreeArt(build) {
         groupBackground: imagesBySheet.groupBackground,
         background: imageFor(backgroundDef?.file)
       };
+  const connectorImages = {};
+  for (const definition of Object.values(art.connectorAssets || {})) {
+    if (definition?.file) connectorImages[definition.file] = imageFor(definition.file);
+  }
+  const connectorRenders = isPoe1
+    ? []
+    : buildPoe2TexturedConnectors(tree, art, allocated, connectorImages, mapX, mapY);
   treeRuntime = {
     mode: 'art',
     game,
@@ -1836,6 +1846,7 @@ function wireTreeArt(build) {
     backgroundDef,
     images,
     imagesBySheet,
+    connectorRenders,
     centerSprite,
     centerBackground,
     ascendPortraits,
@@ -1949,6 +1960,202 @@ function drawTreeArtSized(ctx, image, rect, x, y, scale, width, height, alpha = 
   ctx.globalAlpha = alpha;
   ctx.drawImage(image, sx, sy, sw, sh, x - dw / 2, y - dh / 2, dw, dh);
   ctx.globalAlpha = 1;
+}
+
+function treeArtNodeAngle(tree, node) {
+  const group = tree.groups?.[node[8]];
+  if (!group) return 0;
+  let angle = Math.atan2(node[1] - group[0], -(node[2] - group[1]));
+  if (angle < 0) angle += Math.PI * 2;
+  return angle;
+}
+
+function buildPoe2TexturedConnectors(tree, art, allocated, images, mapX, mapY) {
+  const assets = art.connectorAssets || {};
+  const rows = tree.connectionRows || [];
+  if (!rows.length) return [];
+  const nodeByHash = new Map(tree.nodes.map((node) => [Number(node[0]), node]));
+  const out = [];
+  const arc = (arcAngle, orbit, xScale, yScale, startAngle, connector, mirrored) => {
+    connector.type = `Orbit${orbit}`;
+    const clipAngle = Math.PI / 4 - arcAngle / 2;
+    const p = 1 - Math.max(Math.tan(clipAngle), 0);
+    let angle = startAngle - clipAngle;
+    if (mirrored) angle += arcAngle;
+    connector.vert = {};
+    for (const state of ['Normal', 'Active']) {
+      const asset = assets[`${connector.connectionArt}${connector.type}${state}`];
+      if (!asset) return false;
+      const size = asset.width;
+      const oX = size * Math.SQRT2 * Math.sin(angle + Math.PI / 4);
+      const oY = size * Math.SQRT2 * -Math.cos(angle + Math.PI / 4);
+      const cX = xScale + oX;
+      const cY = yScale + oY;
+      const vert = [
+        xScale, yScale,
+        cX + (size * Math.sin(angle) - oX) * p, cY + (size * -Math.cos(angle) - oY) * p,
+        cX, cY,
+        cX + (size * Math.cos(angle) - oX) * p, cY + (size * Math.sin(angle) - oY) * p
+      ];
+      if (mirrored) {
+        const t0 = vert[2];
+        const t1 = vert[3];
+        vert[2] = vert[6];
+        vert[3] = vert[7];
+        vert[6] = t0;
+        vert[7] = t1;
+      }
+      connector.vert[state] = vert;
+    }
+    connector.c = [1, 1, 0, p, 0, 0, p, 0];
+    return true;
+  };
+  const buildOne = (node1, node2, connection) => {
+    const connectionArt = node1[16] || node2[16] || (node1[6] ? 'CharacterAscendancy' : 'Character');
+    const connector = { connectionArt, type: '', vert: {}, c: null };
+    const orbitAbs = Math.abs(connection.orbit);
+    if (connection.orbit !== 0 && tree.orbitRadii?.[orbitAbs] !== undefined) {
+      const r = tree.orbitRadii[orbitAbs];
+      const dx = node2[1] - node1[1];
+      const dy = node2[2] - node1[2];
+      const dist = Math.hypot(dx, dy);
+      if (dist > 0 && dist < r * 2) {
+        const perp = Math.sqrt(r * r - (dist * dist) / 4) * (connection.orbit > 0 ? 1 : -1);
+        const cx = node1[1] + dx / 2 + (perp * dy) / dist;
+        const cy = node1[2] + dy / 2 - (perp * dx) / dist;
+        let a1 = Math.atan2(node1[2] - cy, node1[1] - cx);
+        let a2 = Math.atan2(node2[2] - cy, node2[1] - cx);
+        if (a1 > a2) [a1, a2] = [a2, a1];
+        let arcAngle = a2 - a1;
+        if (arcAngle >= Math.PI) {
+          [a1, a2] = [a2, a1];
+          arcAngle = Math.PI * 2 - arcAngle;
+        }
+        a1 += Math.PI / 2;
+        if (arcAngle <= Math.PI) {
+          let second = null;
+          if (arcAngle > Math.PI / 2) {
+            arcAngle /= 2;
+            second = { connectionArt, type: '', vert: {}, c: null };
+            if (!arc(arcAngle, orbitAbs, cx, cy, a1, second, true)) return [];
+          }
+          if (!arc(arcAngle, orbitAbs, cx, cy, a1, connector, false)) return [];
+          return second ? [connector, second] : [connector];
+        }
+      }
+    } else if (node1[8] === node2[8] && node1[9] === node2[9] && connection.orbit === 0) {
+      const group = tree.groups?.[node1[8]];
+      if (group) {
+        let a1 = treeArtNodeAngle(tree, node1);
+        let a2 = treeArtNodeAngle(tree, node2);
+        if (a1 > a2) [a1, a2] = [a2, a1];
+        let arcAngle = a2 - a1;
+        if (arcAngle >= Math.PI) {
+          [a1, a2] = [a2, a1];
+          arcAngle = Math.PI * 2 - arcAngle;
+        }
+        if (arcAngle <= Math.PI) {
+          let second = null;
+          if (arcAngle > Math.PI / 2) {
+            arcAngle /= 2;
+            second = { connectionArt, type: '', vert: {}, c: null };
+            if (!arc(arcAngle, node1[9], group[0], group[1], a1, second, true)) return [];
+          }
+          if (!arc(arcAngle, node1[9], group[0], group[1], a1, connector, false)) return [];
+          return second ? [connector, second] : [connector];
+        }
+      }
+    }
+    const lineArt = assets[`${connectionArt}LineConnectorNormal`];
+    if (!lineArt) return [];
+    connector.type = 'LineConnector';
+    const vx = node2[1] - node1[1];
+    const vy = node2[2] - node1[2];
+    const dist = Math.hypot(vx, vy) || 1;
+    const factor = (lineArt.height * 0.5) / dist;
+    const nx = vx * factor;
+    const ny = vy * factor;
+    const endS = dist / lineArt.width;
+    const vert = [
+      node1[1] - ny, node1[2] + nx,
+      node1[1] + ny, node1[2] - nx,
+      node2[1] + ny, node2[2] - nx,
+      node2[1] - ny, node2[2] + nx
+    ];
+    connector.vert = { Normal: vert, Active: vert };
+    connector.c = [0, 1, 0, 0, endS, 0, endS, 1];
+    return [connector];
+  };
+  for (const [fromHash, toHash, connectionOrbit] of rows) {
+    const node1 = nodeByHash.get(Number(fromHash));
+    const node2 = nodeByHash.get(Number(toHash));
+    if (!node1 || !node2) continue;
+    const state = allocated.has(Number(fromHash)) && allocated.has(Number(toHash)) ? 'Active' : 'Normal';
+    for (const connector of buildOne(node1, node2, { orbit: Number(connectionOrbit) || 0 })) {
+      const asset = assets[`${connector.connectionArt}${connector.type}${state}`];
+      const image = asset ? images[asset.file] : null;
+      const vert = connector.vert[state];
+      if (!asset || !image || !vert) continue;
+      out.push({
+        image,
+        c: connector.c,
+        verts: [
+          mapX(vert[0]), mapY(vert[1]), mapX(vert[2]), mapY(vert[3]),
+          mapX(vert[4]), mapY(vert[5]), mapX(vert[6]), mapY(vert[7])
+        ]
+      });
+    }
+  }
+  return out;
+}
+
+function drawTreeArtTexturedQuad(ctx, image, verts, c) {
+  if (!image?.naturalWidth) return;
+  const w = image.naturalWidth;
+  const h = image.naturalHeight;
+  const uv = [
+    [c[0] * w, c[1] * h], [c[2] * w, c[3] * h],
+    [c[4] * w, c[5] * h], [c[6] * w, c[7] * h]
+  ];
+  const pts = [[verts[0], verts[1]], [verts[2], verts[3]], [verts[4], verts[5]], [verts[6], verts[7]]];
+  // Canvas2D has no native textured quad: draw the two triangles with an
+  // affine texture transform (the same PoB connector quads are triangles in
+  // spirit; expand by a hair to avoid an AA seam on the shared diagonal).
+  for (const tri of [[0, 1, 2], [0, 2, 3]]) {
+    const d = tri.map((i) => pts[i]);
+    const s = tri.map((i) => uv[i]);
+    const cx = (d[0][0] + d[1][0] + d[2][0]) / 3;
+    const cy = (d[0][1] + d[1][1] + d[2][1]) / 3;
+    const e = d.map(([x, y]) => [cx + (x - cx) * 1.006, cy + (y - cy) * 1.006]);
+    const ux = e[1][0] - e[0][0];
+    const uy = e[1][1] - e[0][1];
+    const vx = e[2][0] - e[0][0];
+    const vy = e[2][1] - e[0][1];
+    let sx1 = s[1][0] - s[0][0];
+    let sy1 = s[1][1] - s[0][1];
+    let sx2 = s[2][0] - s[0][0];
+    let sy2 = s[2][1] - s[0][1];
+    const det = sx1 * sy2 - sx2 * sy1;
+    if (Math.abs(det) < 1e-9) continue;
+    // The 0.6% expansion is applied to both clip and texture affine so the
+    // shared triangle edge overlaps instead of showing an anti-aliased seam.
+    const a = (ux * sy2 - vx * sy1) / det;
+    const cc = (vx * sx1 - ux * sx2) / det;
+    const b = (uy * sy2 - vy * sy1) / det;
+    const dd = (vy * sx1 - uy * sx2) / det;
+    const ee = e[0][0] - (a * s[0][0] + cc * s[0][1]);
+    const ff = e[0][1] - (b * s[0][0] + dd * s[0][1]);
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(e[0][0], e[0][1]);
+    ctx.lineTo(e[1][0], e[1][1]);
+    ctx.lineTo(e[2][0], e[2][1]);
+    ctx.closePath();
+    ctx.clip();
+    ctx.transform(a, b, cc, dd, ee, ff);
+    ctx.drawImage(image, 0, 0);
+    ctx.restore();
+  }
 }
 
 function drawTreeArtLegacy() {
@@ -2179,6 +2386,17 @@ function drawTreeArt() {
   }
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
+  if (!isPoe1 && runtime.connectorRenders?.length) {
+    // Exact PoB2 connector polygons mapped to the official Character/
+    // CharacterAscendancy LineConnector + Orbit1..9 Normal/Active PNG
+    // textures. No hand-drawn approximation of line thickness/taper/glow.
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    for (const connector of runtime.connectorRenders) {
+      drawTreeArtTexturedQuad(ctx, connector.image, connector.verts, connector.c);
+    }
+    ctx.imageSmoothingQuality = 'low';
+  } else {
   ctx.strokeStyle = isPoe1 ? 'rgba(84, 70, 45, 0.72)' : 'rgba(64, 50, 33, 0.76)';
   ctx.lineWidth = 0.55;
   ctx.stroke(runtime.edgePath);
@@ -2192,6 +2410,7 @@ function drawTreeArt() {
   ctx.lineWidth = 0.64;
   ctx.stroke(runtime.allocatedPath);
   ctx.restore();
+  }
   const fallbackColors = ['#758093', '#d7ae64', '#f28b4f', '#b17dff', '#5ec2ca', '#e2ac48', '#bc92ff', '#bda16b'];
   for (const entry of runtime.drawOrder) {
     if (!isPoe1 && entry.kind === 3 && entry.activeSprite) {

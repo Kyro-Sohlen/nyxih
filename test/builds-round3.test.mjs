@@ -77,6 +77,10 @@ test('PoE1 ships the full PoB/GGG passive tree design: art sheets, class backgro
   assert.equal(tree2.nodes.filter((node) => tree2.kinds[node[3]] === 'class-start').length, 6);
   assert.ok(tree2.nodes.filter((node) => tree2.kinds[node[3]] === 'mastery').length === 434);
   assert.ok(tree2.edges.some((edge) => edge[2] !== 0) && tree2.edges.some((edge) => edge[2] < 0), 'official connection.orbit values survive');
+  assert.equal(tree2.connectionRows.length, 5657, 'directed connector rows for PoB2 texture quads');
+  assert.ok(Object.keys(poe2.connectorAssets).length >= 60, 'official line + orbit Normal/Active PNG assets are mapped');
+  assert.equal(poe2.connectorAssets.CharacterOrbit7Normal.width > 0, true);
+  assert.equal(poe2.connectorAssets.CharacterAscendancyLineConnectorActive.width > 0, true);
   const maxEdge2 = Math.max(...tree2.edges.map(([a, b]) => Math.hypot(byId2.get(a)[1] - byId2.get(b)[1], byId2.get(a)[2] - byId2.get(b)[2])));
   assert.ok(maxEdge2 < 3500, `no old 22,000-unit garbage connectors (max ${maxEdge2})`);
 });
@@ -138,4 +142,6 @@ test('Items and Skill Gems are one page and the Builds header is pinned above an
   assert.match(script, /runtime\.sceneCache/, 'static tree scene is cached for hover performance');
   assert.match(script, /function drawTreeArtSized\(/, 'DDS node art uses PoB2 target sizes');
   assert.match(script, /entry\.isQuestReward && poe2Frame/, 'quest reward discs draw below their icons');
+  assert.match(script, /function buildPoe2TexturedConnectors\(/, 'connector quads are generated from PoB2 connection data');
+  assert.match(script, /function drawTreeArtTexturedQuad\(/, 'connector PNGs are texture-mapped like PoB2');
 });

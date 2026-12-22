@@ -150,6 +150,7 @@ for (const match of nodesText.matchAll(/\n\t\t\[(\d+)\]=\{([\s\S]*?)\n\t\t\},/g)
   // renderer (PSSkillFrame / NotableFrame / KeystoneFrame / JewelFrame ...).
   const socketArt = isJewel || /\n\t\t\tcontainJewelSocket=true/.test(body);
   const isQuestReward = /\n\t\t\tisQuestReward=true/.test(body);
+  const connectionArt = scalar(body, 'connectionArt') || '';
   const stats = stringTokens(tableText(body, 'stats')).join('\n');
   const reminder = stringTokens(tableText(body, 'flavourText')).join('\n');
   const connectionsText = tableText(body, 'connections') || '';
@@ -174,6 +175,7 @@ for (const match of nodesText.matchAll(/\n\t\t\[(\d+)\]=\{([\s\S]*?)\n\t\t\},/g)
     overlay,
     socketArt,
     isQuestReward,
+    connectionArt,
     connections
   });
 }
@@ -212,6 +214,7 @@ for (const node of list) {
 // skip OnlyImage endpoints, self-links, differing ascendancyName, ClassStart
 // endpoints. Store the official connection.orbit for arc direction/radius.
 const edges = new Map();
+const connectionRows = [];
 for (const a of list) {
   for (const connection of a.connections) {
     const b = nodes.get(connection.id);
@@ -222,6 +225,7 @@ for (const a of list) {
     const from = Math.min(a.hash, b.hash);
     const to = Math.max(a.hash, b.hash);
     const key = `${from}:${to}`;
+    connectionRows.push([a.hash, b.hash, connection.orbit]);
     if (!edges.has(key)) edges.set(key, [from, to, connection.orbit]);
   }
 }
@@ -243,7 +247,8 @@ const packed = list.map((node) => [
   node.activeEffect,
   node.overlay,
   node.socketArt,
-  node.isQuestReward
+  node.isQuestReward,
+  node.connectionArt
 ]);
 const output = {
   game: 'poe2',
@@ -255,7 +260,8 @@ const output = {
   orbitRadii,
   skillsPerOrbit,
   nodes: packed,
-  edges: [...edges.values()]
+  edges: [...edges.values()],
+  connectionRows
 };
 const outFile = path.join(root, 'data', 'poe2', 'passive-tree-dots.json');
 fs.writeFileSync(outFile, `${JSON.stringify(output)}\n`, 'utf8');

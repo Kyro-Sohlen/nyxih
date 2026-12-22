@@ -199,6 +199,26 @@ if (bgTreeNames.length) {
   jobs.push(job);
 }
 
+/* ---------- official textured connector PNGs (line + orbit segments) ---------- */
+const connectorDir = path.join(outDir, 'connectors');
+fs.mkdirSync(connectorDir, { recursive: true });
+manifest.connectorAssets = {};
+for (const [name, value] of Object.entries(tree.assets || {})) {
+  if (!/^(Character|CharacterAscendancy|CharacterPlanned)(LineConnector|Orbit\d+)(Normal|Active)$/.test(name)) continue;
+  const fileName = Array.isArray(value) ? value[0] : value;
+  if (!fileName) continue;
+  const src = path.join(treeDir, fileName);
+  if (!fs.existsSync(src)) continue;
+  const destName = `connectors/${fileName}`;
+  fs.copyFileSync(src, path.join(outDir, destName));
+  const bytes = fs.readFileSync(src);
+  manifest.connectorAssets[name] = {
+    file: destName,
+    width: bytes.readUInt32BE(16),
+    height: bytes.readUInt32BE(20)
+  };
+}
+
 const jobPath = path.join(tempDir, 'job.json');
 fs.writeFileSync(jobPath, JSON.stringify({ outDir, jobs }), 'utf8');
 const py = spawnSync('python', [path.join(root, 'scripts', 'pob2_dds_to_webp.py'), jobPath], { stdio: 'inherit' });
