@@ -71,25 +71,3 @@ test('affix slots, fractured state and caches are reported without changing item
   assert.equal(intel.sockets.total, 3);
   assert.equal(getItemIntelligence(item, { game: 'poe1' }), intel);
 });
-
-test('installed rune/soul-core effects are exposed as socketable facts', () => {
-  const intel = buildItemIntelligence(
-    {
-      itemClass: 'Gloves',
-      rarity: 'rare',
-      sockets: ['S', 'S', 'S'],
-      mods: [
-        { type: 'rune', label: 'rune', text: 'Adds 1 to 10 Lightning Damage', affix: 'Storm Rune', affixId: 7, tier: 1 },
-        { type: 'explicit', text: '+40 to maximum Life' },
-        { type: 'rune', label: 'soulcore', text: '+20 to Strength', affix: null, affixId: null, tier: null }
-      ]
-    },
-    { game: 'poe2' }
-  );
-  assert.equal(intel.socketables.length, 2);
-  assert.equal(intel.sockets.total, 3);
-  assert.equal(intel.socketables[0].text, 'Adds 1 to 10 Lightning Damage');
-  assert.equal(intel.socketables[0].affix, 'Storm Rune');
-  assert.equal(intel.socketables[1].label, 'soulcore');
-  assert.match(intel.warnings.join(' '), /socketable effects detected/);
-});

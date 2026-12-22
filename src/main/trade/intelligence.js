@@ -43,28 +43,12 @@ function buildItemIntelligence(item = {}, { game = 'poe1' } = {}) {
     unverified.push('Open prefix/suffix slots need advanced item text; they were not inferred from the plain tooltip.');
   }
   const totalSockets = Array.isArray(item.sockets) ? item.sockets.length : null;
-  const socketableMods = mods.filter((mod) =>
-    mod && (mod.type === 'rune' || mod.type === 'augment' || /rune|soul\s*core/i.test(String(mod.label || '')))
-  );
-  const socketables = socketableMods.map((mod) => ({
-    text: String(mod.text || ''),
-    display: String(mod.display || mod.text || ''),
-    type: mod.type || '',
-    label: mod.label || '',
-    affix: mod.affix || '',
-    affixId: mod.affixId ?? null,
-    tier: mod.tier ?? null
-  }));
   const sockets = {
     total: totalSockets,
     empty: null,
     filled: null,
-    known: totalSockets !== null,
-    socketables
+    known: totalSockets !== null
   };
-  if (socketables.length) {
-    warnings.push('Installed socketable effects detected; socket count alone is not socketable-value equivalence.');
-  }
 
   const isGem = /gem/i.test(String(item.itemClass || '')) || Number.isFinite(Number(item.gemLevel));
   let gem = null;
@@ -119,7 +103,6 @@ function buildItemIntelligence(item = {}, { game = 'poe1' } = {}) {
     influences: Array.isArray(item.influences) ? item.influences.slice() : [],
     affixes,
     sockets,
-    socketables,
     gem,
     warnings,
     unverified
