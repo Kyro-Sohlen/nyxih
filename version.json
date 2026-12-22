@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.41",
+  "latestAppVersion": "1.0.42",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-22",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.41 — Gem level/quality are inline with the Gem label, and PoE2 gem price checks now apply the socket-count filter so a 5-socket minimum excludes 4-socket listings.",
+  "notes": "Nyxih 1.0.42 — Compact gem header: Gem + red Corrupted stacked; checked inline Level, Quality and sockets on one row; darker editable value wells; each gem property toggle controls its trade filter.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.41-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.41-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.42-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.42-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

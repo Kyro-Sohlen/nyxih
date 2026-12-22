@@ -778,6 +778,9 @@ function registerIpc(ctx) {
       const gemQualityOverride = Number.isFinite(Number(payload.gemQualityOverride))
         ? Math.max(0, Math.min(100, Math.round(Number(payload.gemQualityOverride))))
         : undefined;
+      const gemLevelEnabled = payload.gemLevelEnabled !== false;
+      const gemQualityEnabled = payload.gemQualityEnabled !== false;
+      const gemSocketsEnabled = payload.gemSocketsEnabled !== false;
       const socketEnabled = payload.socketEnabled === true;
       const mins = {};
       if (payload.mins && typeof payload.mins === 'object') {
@@ -829,6 +832,9 @@ function registerIpc(ctx) {
           nonCorruptedOnly,
           gemLevelOverride,
           gemQualityOverride,
+          gemLevelEnabled,
+          gemQualityEnabled,
+          gemSocketsEnabled,
           socketEnabled,
           previewOnly,
           rarities: requestedRarities,

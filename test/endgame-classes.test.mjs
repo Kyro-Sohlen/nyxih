@@ -295,6 +295,32 @@ test('Ritual Tablet: fixed "an additional time" suffix resolves as a presence fi
   assert.equal(stat.value, undefined, 'fixed presence stats send no numeric value');
 });
 
+test('Ritual Tablet: printed additional Rare Chests count resolves to GGG singular presence stat', async () => {
+  const raw = `Item Class: Tablet
+Rarity: Rare
+Eerie Design
+Ritual Tablet
+--------
+Item Level: 66
+--------
+{ Implicit Modifier }
+Adds Ritual Altars to a Map
+10 uses remaining
+--------
+{ Suffix Modifier "of Chests" (Tier: 1) }
+Map contains 3(2-3) additional Rare Chests
+--------
+Can be used in a personal Map Device to add modifiers to a Map.`;
+  const result = await preview(raw);
+  assert.equal(result.ok, true);
+  assert.equal(result.category, 'map.tablet');
+  assert.equal(result.unmatched.some((text) => /additional Rare Chests/i.test(text)), false);
+  const filter = result.filters.find((entry) => entry.id === 'explicit.stat_231864447');
+  assert.ok(filter, 'GGG singular Rare Chest presence stat is resolved');
+  assert.equal(filter.presence, true);
+  assert.equal(filter.enabled, true);
+});
+
 test('unique tablets use the unique name, keep the base and uses, and expose unique modifiers', async () => {
   const raw = `Item Class: Tablet
 Rarity: Unique

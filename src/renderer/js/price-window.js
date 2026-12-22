@@ -40,6 +40,9 @@ const ctx = {
   disabledFilters: [],
   enabledIds: [],
   socketEnabled: false,
+  gemLevelEnabled: true,
+  gemQualityEnabled: true,
+  gemSocketsEnabled: true,
   nonCorruptedOnly: false,
   gemLevelOverride: null,
   gemQualityOverride: null,
@@ -70,6 +73,9 @@ const ctx = {
   toggleRarityFilter,
   toggleMaxIlvlFilter,
   toggleSocketFilter,
+  toggleGemLevelFilter,
+  toggleGemQualityFilter,
+  toggleGemSocketFilter,
   toggleIlvlFilter,
   toggleQualityFilter,
   toggleExactBase,
@@ -1339,6 +1345,9 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
         gemLevelOverride: Number.isFinite(ctx.gemLevelOverride) ? ctx.gemLevelOverride : undefined,
         gemQualityOverride: Number.isFinite(ctx.gemQualityOverride) ? ctx.gemQualityOverride : undefined,
         socketEnabled: ctx.socketEnabled,
+        gemLevelEnabled: ctx.gemLevelEnabled !== false,
+        gemQualityEnabled: ctx.gemQualityEnabled !== false,
+        gemSocketsEnabled: ctx.gemSocketsEnabled !== false,
         rarities: ctx.rarities
       }),
       new Promise((_resolve, reject) => {
@@ -1442,6 +1451,9 @@ function priceCheck(overrides = {}) {
   // edits only apply to the item currently being priced.
   ctx.gemLevelOverride = null;
   ctx.gemQualityOverride = null;
+  ctx.gemLevelEnabled = true;
+  ctx.gemQualityEnabled = true;
+  ctx.gemSocketsEnabled = true;
   applyOptions(overrides);
   if (overrides.immediate) {
     // A new item supersedes whatever check is still running. The old result is
@@ -1475,6 +1487,21 @@ function toggleFilter(id) {
 
 function toggleSocketFilter() {
   ctx.socketEnabled = !ctx.socketEnabled;
+  markDirty();
+}
+
+function toggleGemLevelFilter() {
+  ctx.gemLevelEnabled = ctx.gemLevelEnabled === false;
+  markDirty();
+}
+
+function toggleGemQualityFilter() {
+  ctx.gemQualityEnabled = ctx.gemQualityEnabled === false;
+  markDirty();
+}
+
+function toggleGemSocketFilter() {
+  ctx.gemSocketsEnabled = ctx.gemSocketsEnabled === false;
   markDirty();
 }
 

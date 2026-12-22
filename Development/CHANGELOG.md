@@ -1,5 +1,36 @@
 # Changelog
 
+- **Verification 1.0.42:** full tests **707/707**, audit129; local NSIS **182,799,512 bytes** installed1.0.42.0; installed smoke `installed-smoke-round3v3.out` exit0 SMOKE_OK; full screenshot-like tablet preview `unmatched: []`; harness screenshot verified compact Gem/Corrupted + one-row checked Level/Quality/sockets.
+
+## Release 1.0.42 — round 3v: compact checked gem filters in one row, red Corrupted under Gem, darker editable inputs
+
+- Gem header structure:
+  - `Gem` and red `Corrupted` are stacked in the rarity column.
+  - Level (+ signed red corruption), Quality, and sockets are grouped on the
+    same row beside Gem.
+  - The separate subtitle line is empty for gems.
+- Every gem property (Level, Quality, sockets) now has the minimal existing
+  check icon, **checked by default**. New ctx flags `gemLevelEnabled`,
+  `gemQualityEnabled`, `gemSocketsEnabled` (default true) reset per new item.
+  Toggling them sends the flags through IPC → priceCheck → priceGem; disabled
+  properties are omitted from the query and their inline input is dimmed.
+  Level/quality/socket inputs get a subtle dark well at rest, a darker well on
+  hover/focus, and no yellow outline; click/focus still selects the number.
+- Query conditions now guard `gem_level` by gemLevelEnabled, `quality` by
+  gemQualityEnabled, and `gem_sockets` by gemSocketsEnabled. Socket count
+  remains from the inline field / parsed socket count.
+- Verified actual rendered DOM/screenshot: Gem + red Corrupted stacked, one
+  row `☑ Level 20 (+1) ☑ Quality 20% ☑ sockets 5`, empty subtitle, no errors.
+- **Ritual Tablet map mod recognition:** `Map contains 3(2-3) additional Rare
+  Chests` printed by the game did not match GGG's singular presence stat
+  `Map contains an additional Rare Chest` (`explicit.stat_231864447`). Added a
+  signVariants wording alias: any `Map contains N(roll-range) additional Rare
+  Chests` resolves to that official presence stat (count is not a tradeable
+  value, so no numeric min is sent). Full screenshot-like tablet preview now
+  reports `unmatched: []` with all four mods enabled: Rare Chests presence,
+  Rarity in Map, Strongbox chance, Ritual additional times. Regression test
+  added in `endgame-classes.test.mjs`.
+
 ## Release 1.0.41 — round 3u: gem level/quality inline with the “Gem” line; apply the socket filter to gem queries
 
 - Moved gem Level and Quality inline fields out of the subtitle row and onto

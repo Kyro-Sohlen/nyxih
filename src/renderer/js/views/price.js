@@ -1274,7 +1274,8 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
     </section>`;
   }
 
-  const flags = [
+const gemItem = Boolean(result.gem || item.game === 'poe2' && /gem/i.test(String(item.itemClass || '')));
+const flags = [
     item.variant ? item.variant : '',
     ...(Array.isArray(item.influences) ? item.influences.map((name) => String(name).replace(/_/g, ' ')) : []),
     item.mercenaryLevel ? `Mercenary Lv ${item.mercenaryLevel}` : '',
@@ -1285,7 +1286,7 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
     item.growsInto ? `grows ${item.growsInto}` : '',
     item.mapArea ? `area ${item.mapArea}` : '',
     item.reward ? `reward ${item.reward}` : '',
-    item.twiceCorrupted ? 'twice corrupted' : item.corrupted ? 'corrupted' : ''
+  item.twiceCorrupted ? 'twice corrupted' : !gemItem && item.corrupted ? 'corrupted' : ''
   ].filter(Boolean);
 
   // A rare's or magic's name is randomly generated; the base type is the item.
@@ -1351,26 +1352,38 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
     ? ctx.gemQualityOverride
     : result.gem?.quality ?? item.quality;
   const gemCorruptionBonus = Number(result.gem?.corruptionLevelBonus ?? item.gemCorruptionLevelBonus ?? 0);
-  const gemItem = Boolean(result.gem || item.game === 'poe2' && /gem/i.test(String(item.itemClass || '')));
+  const gemLevelEnabled = ctx.gemLevelEnabled !== false;
+  const gemQualityEnabled = ctx.gemQualityEnabled !== false;
+  const gemSocketsEnabled = ctx.gemSocketsEnabled !== false;
+  const gemCheck = (action, pressed, label) => `<button class="socket-check gem-prop-check" type="button" data-action="${action}" aria-pressed="${pressed}" aria-label="Toggle ${label} filter" title="${pressed ? 'Disable' : 'Enable'} ${label} filter"><svg class="icon"><use href="#i-check" /></svg></button>`;
   const gemLevelEditor = gemItem && Number.isFinite(Number(gemLevelValue))
-    ? `<span class="inline-gem-level">
+    ? `<span class="inline-gem-level${gemLevelEnabled ? '' : ' is-off'}">
+         ${gemCheck('gem-level-filter', gemLevelEnabled, 'gem level')}
          <span>Level</span>
-         <input class="inline-ilvl-input gem-inline-input" type="number" min="1" max="40" step="1" value="${esc(gemLevelValue)}" data-gem-edit="level" aria-label="Gem Level" />
+         <input class="inline-ilvl-input gem-inline-input" type="number" min="1" max="40" step="1" value="${esc(gemLevelValue)}" data-gem-edit="level" aria-label="Gem Level" ${gemLevelEnabled ? '' : 'disabled'} />
          ${gemCorruptionBonus ? `<span class="gem-corrupt-bonus">(${gemCorruptionBonus > 0 ? '+' : ''}${esc(gemCorruptionBonus)})</span>` : ''}
        </span>`
     : '';
   const gemQualityEditor = gemItem && Number.isFinite(Number(gemQualityValue))
-    ? `<span class="inline-gem-quality">
+    ? `<span class="inline-gem-quality${gemQualityEnabled ? '' : ' is-off'}">
+         ${gemCheck('gem-quality-filter', gemQualityEnabled, 'gem quality')}
          <span>Quality</span>
-         <input class="inline-ilvl-input gem-inline-input" type="number" min="0" max="100" step="1" value="${esc(gemQualityValue)}" data-gem-edit="quality" aria-label="Gem Quality" /><span class="gem-percent">%</span>
+         <input class="inline-ilvl-input gem-inline-input" type="number" min="0" max="100" step="1" value="${esc(gemQualityValue)}" data-gem-edit="quality" aria-label="Gem Quality" ${gemQualityEnabled ? '' : 'disabled'} /><span class="gem-percent">%</span>
        </span>`
     : '';
-  const gemInlineMeta = gemLevelEditor || gemQualityEditor
-    ? `<span class="gem-inline-meta">${gemLevelEditor}${gemQualityEditor}</span>`
+  const gemSocketEditor = gemItem && Number.isFinite(socketValue)
+    ? `<span class="inline-gem-sockets${gemSocketsEnabled ? '' : ' is-off'}">
+         ${gemCheck('gem-socket-filter', gemSocketsEnabled, 'gem sockets')}
+         <span>sockets</span>
+         <input class="inline-ilvl-input gem-inline-input" type="number" min="0" max="10" step="1" value="${esc(socketValue)}" data-min="socket.count" aria-label="Minimum Socket Count" ${gemSocketsEnabled ? '' : 'disabled'} />
+       </span>`
+    : '';
+  const gemInlineMeta = gemLevelEditor || gemQualityEditor || gemSocketEditor
+    ? `<span class="gem-inline-meta">${gemLevelEditor}${gemQualityEditor}${gemSocketEditor}</span>`
     : '';
   const subtitleParts = [
     { html: ilvlEditor, kind: 'ilvl' },
-    { html: socketEditor, kind: 'socket' },
+    { html: gemItem ? '' : socketEditor, kind: 'socket' },
     { html: qualityEditor, kind: 'quality' },
     { html: linksEditor, kind: 'links' },
     ...flags.map((flag) => ({ html: esc(flag), kind: 'flag' }))
@@ -1410,12 +1423,16 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
     stackTotal !== null
       ? `<div class="muted small stack-worth">You have ×${stackSize} · ≈ <span class="currency-value"><strong>${stackTotal}</strong> ${esc(summary.currency || '')}</span></div>`
       : '';
+  const rarityControl = rarityControlHtml(result, ctx);
+  const gemRarityStack = gemItem
+    ? `<span class="gem-rarity-stack">${rarityControl}${item.corrupted ? `<span class="gem-corrupted-label">${item.twiceCorrupted ? 'Twice corrupted' : 'Corrupted'}</span>` : ''}</span>`
+    : rarityControl;
   const header = `
       <div class="item-title-row">
         ${icon}
         <div class="item-title-copy">
           <div class="item-title-line item-rarity-line">
-            ${rarityControlHtml(result, ctx)}
+            ${gemRarityStack}
             ${gemInlineMeta}
             ${maxIlvlControlHtml(result, ctx)}
           </div>
@@ -1762,6 +1779,18 @@ export function bind(panel, ctx) {
 
   panel.querySelectorAll('[data-action="socket-filter"]').forEach((button) => {
     button.addEventListener('click', () => ctx.toggleSocketFilter && ctx.toggleSocketFilter());
+  });
+
+  panel.querySelectorAll('[data-action="gem-level-filter"]').forEach((button) => {
+    button.addEventListener('click', () => ctx.toggleGemLevelFilter && ctx.toggleGemLevelFilter());
+  });
+
+  panel.querySelectorAll('[data-action="gem-quality-filter"]').forEach((button) => {
+    button.addEventListener('click', () => ctx.toggleGemQualityFilter && ctx.toggleGemQualityFilter());
+  });
+
+  panel.querySelectorAll('[data-action="gem-socket-filter"]').forEach((button) => {
+    button.addEventListener('click', () => ctx.toggleGemSocketFilter && ctx.toggleGemSocketFilter());
   });
 
   panel.querySelectorAll('[data-action="ilvl-filter"]').forEach((button) => {

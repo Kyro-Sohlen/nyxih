@@ -279,6 +279,14 @@ function signVariants(text) {
     'an additional time'
   );
   if (worded !== String(text || '')) variants.push(normalizeText(worded));
+  // Ritual Tablets print "Map contains 3(2-3) additional Rare Chests" while
+  // GGG's only matching trade stat is the presence wording "Map contains an
+  // additional Rare Chest". The printed count is not a tradeable value.
+  const rareChests = String(text || '').replace(
+    /\bMap contains\s+\d+(?:\s*\([^)]*\))?\s+additional Rare Chests\b/i,
+    'Map contains an additional Rare Chest'
+  );
+  if (rareChests !== String(text || '')) variants.push(normalizeText(rareChests));
   return [...new Set(variants)];
 }
 

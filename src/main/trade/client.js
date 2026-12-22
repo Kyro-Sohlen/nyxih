@@ -3718,6 +3718,9 @@ async function priceGem(
     nonCorruptedOnly = false,
     gemLevelOverride,
     gemQualityOverride,
+    gemLevelEnabled = true,
+    gemQualityEnabled = true,
+    gemSocketsEnabled = true,
     socketEnabled = false
   } = {}
 ) {
@@ -3754,7 +3757,7 @@ async function priceGem(
       // displayed level (the trade gem_level value already includes the +1).
       corrupted: { option: corrupted ? 'true' : 'false' }
     };
-    if (!uncut && !support && !metaCategory && Number.isFinite(effectiveLevel)) {
+    if (!uncut && !support && !metaCategory && gemLevelEnabled && Number.isFinite(effectiveLevel)) {
       // Search the whole upgrade band: current effective level through the
       // maximum achievable level. A corrupted -1 gem (base17) therefore asks
       // for gem_level min16 max19 together with corrupted=true; a +1 gem asks
@@ -3764,10 +3767,10 @@ async function priceGem(
         max: Math.max(effectiveLevel, gemPotentialLevel)
       };
     }
-    if (!uncut && !support && !metaCategory && Number.isFinite(effectiveQuality) && effectiveQuality > 0) {
+    if (!uncut && !support && !metaCategory && gemQualityEnabled && Number.isFinite(effectiveQuality) && effectiveQuality > 0) {
       miscFilters.quality = { min: effectiveQuality };
     }
-    if (!uncut && !support && !metaCategory && socketEnabled) {
+    if (!uncut && !support && !metaCategory && gemSocketsEnabled) {
       const socketMinimum = Number.isFinite(Number(mins?.['socket.count']))
         ? Math.max(0, Math.round(Number(mins['socket.count'])))
         : Array.isArray(item.sockets) ? item.sockets.length : 0;
@@ -4111,6 +4114,9 @@ async function priceCheck({
   corruptedOnly,
   gemLevelOverride,
   gemQualityOverride,
+  gemLevelEnabled = true,
+  gemQualityEnabled = true,
+  gemSocketsEnabled = true,
   nonCorruptedOnly = false,
   socketEnabled = false,
   fromOcr = false,
@@ -4688,7 +4694,10 @@ async function priceCheck({
     nonCorruptedOnly,
     gemLevelOverride,
     gemQualityOverride,
-    socketEnabled
+    socketEnabled,
+    gemLevelEnabled,
+    gemQualityEnabled,
+    gemSocketsEnabled
   });
   }
   if (game === 'poe1' && /^wombgifts$/i.test(item.itemClass || '')) {
