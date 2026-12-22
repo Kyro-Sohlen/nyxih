@@ -1,10 +1,12 @@
 'use strict';
 
 /**
- * Build the tiny graph used by Builds' dot-style passive tree. The full RePoE
- * tree snapshots (and their artwork) are not shipped. This extracts only what
- * the lightweight SVG view needs: node positions, a kind for dot size, names,
- * effect text and edges.
+ * LEGACY (RePoE positions): superseded for the shipped data by
+ * build-poe1-pob-tree-data.mjs and build-poe2-pob-tree-data.mjs, which read
+ * the exact PoB tree.lua for each game. The RePoE snapshots put many Ascendant
+ * / alternate-ascendancy nodes in wrong groups, producing misplaced clusters
+ * and long crossed connectors. Running this without --legacy-repoe refuses to
+ * overwrite data/*/passive-tree-dots.json.
  *
  * Run locally after refreshing the ignored snapshots:
  *   node scripts/build-passive-tree-map.mjs
@@ -14,6 +16,11 @@ import path from 'node:path';
 import { orbitAngleDegrees } from '../src/renderer/js/passive-tree-orbit.js';
 
 const root = path.join(import.meta.dirname, '..');
+if (!process.argv.includes('--legacy-repoe')) {
+  console.warn('Refusing to overwrite exact PoB tree data with legacy RePoE positions.');
+  console.warn('Use scripts/build-poe1-pob-tree-data.mjs and scripts/build-poe2-pob-tree-data.mjs (pass --legacy-repoe only for old debugging).');
+  process.exit(0);
+}
 const sources = {
   poe1: path.join(root, '.tools', 'poe1-data-current', 'passive_skill_trees', 'Default.min.json'),
   poe2: path.join(root, '.tools', 'poe2-data-current', 'passive_skill_trees', 'Default.min.json')

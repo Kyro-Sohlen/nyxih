@@ -69,8 +69,8 @@ test('gem metadata carries descriptions, tags, icons and the Uncut Support Gem t
 
 test('passive maps contain positions, kinds, names, effects, edges and compact art references without embedded image data', () => {
   for (const [game, minNodes, minEdges] of [
-    ['poe1', 3000, 3000],
-    ['poe2', 5000, 6000]
+    ['poe1', 2800, 2700],
+    ['poe2', 5000, 5500]
   ]) {
     const file = readJson(`data/${game}/passive-tree-dots.json`);
     assert.equal(file.nodes.length >= minNodes, true, `${game} has nodes`);
@@ -91,7 +91,7 @@ test('passive maps contain positions, kinds, names, effects, edges and compact a
     assert.ok(keystone[5].length > 10);
     assert.equal(/<svg|<img|data:image|https?:\/\//.test(JSON.stringify(file)), false, 'tree dots ship no artwork');
     assert.equal(typeof keystone[11], 'string');
-    assert.equal(fs.statSync(path.join(root, `data/${game}/passive-tree-dots.json`)).size < (game === 'poe2' ? 1150 : 720) * 1024, true);
+    assert.equal(fs.statSync(path.join(root, `data/${game}/passive-tree-dots.json`)).size < (game === 'poe2' ? 1150 : 1050) * 1024, true);
   }
 });
 

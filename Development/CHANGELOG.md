@@ -1,5 +1,88 @@
 # Changelog
 
+## Unreleased — after 1.0.32, feedback round 3b: exact PoB passive-tree layout for both games (2026-12-22)
+
+### User feedback / observed wrong layout
+
+- After round 3 the PoE1 tree still showed a pile of overlapping ascendancy
+  medallions at bottom-left and long crossing lines radiating from it; the
+  user asked for the PoB layout to be **exactly** reproduced, not approximated.
+- Root cause: the shipped `passive-tree-dots.json` for both games came from
+  RePoE's passive snapshot (3.27.0 for PoE1), whose **group assignment and
+  coordinates disagree with the PoB TreeData the user actually renders**.
+  On PoE1, 495 of 2,880 shared nodes were at different positions (up to
+  19,941 units apart): all alternate ascendancies (`The Primal Owl`,
+  `Warlock of the Mists`, Oshabi/etc.) were in one bottom-left cluster in
+  RePoE whereas PoB places them around the wheel. RePoE's edge list also
+  included class-start, mastery and cross-ascendancy connectors that PoB
+  explicitly filters out — hence 15,000-unit "random" lines.
+- PoE2 had the same hidden defect: comparing against PoB2's shipped
+  `TreeData/1_0/tree.lua`, **2,243 of 4,835** placed nodes mismatched, and
+  the old edge set included OnlyImage/mastery and class-start links up to
+  22,613 units. Round-3's screenshot only showed the PoE1 symptom, but the
+  PoE2 layout was not PoB-identical either.
+
+### Exact data + rendering fixes
+
+- **New `scripts/build-poe1-pob-tree-data.mjs`** reads the installed PoB
+  Community `TreeData/3_27/tree.lua` (the version of the loaded build) and
+  writes `data/poe1/passive-tree-dots.json` directly: **2,808 visible nodes /
+  2,748 connectors / 754 groups**; 1,713 small, 675 notable, 46 keystone, 311
+  mastery, 24 jewel sockets, 32 ascendancy starts + 7 class starts. It mirrors
+  PoB `PassiveSpec:Init` filters (group required; skip node/group proxy and
+  child expansion sockets) and `PassiveTree:BuildConnector` eligibility (skip
+  ClassStart endpoints, Mastery endpoints, cross-ascendancy and proxy nodes).
+  It parses all node names/stats/reminders/icons from PoB, so formerly
+  misplaced `Path of the Shadow` is now at PoB group 66 / (-7431.08, 6825)
+  instead of RePoE group 99 near (-8257, 8076); the previous 15,052-unit
+  cross-tree edges are gone. PoE1 class-start nodes now have their own kind
+  (`class-start`, `classStartIndex`) and draw the real selected-class centre
+  art (e.g. `centerwitch`) or the inactive start background exactly as PoB;
+  ascendancy-start nodes draw only the `AscendancyMiddle` overlay rather than
+  an extra icon. Non-selected ascendancy portraits use PoB's 50% fade (nodes
+  are no longer over-dimmed); the selected ascendancy stays full brightness.
+- **PoE1 art re-generated from the matching 3_27 TreeData** with
+  `scripts/build-poe1-tree-art-manifest.mjs` (`data/poe1/tree-art.json`
+  180 KiB; `src/renderer/assets/tree-poe1/` 10.39 MiB, 14 files). All 2,808
+  nodes have an icon in the 3_27 sheets; 32 ascendancy medallions (not 37)
+  are drawn.
+- **New `scripts/build-poe2-pob-tree-data.mjs`** reads
+  `.tools/poe2-pob-v0.26.0/src/TreeData/1_0/tree.lua` and writes
+  `data/poe2/passive-tree-dots.json`: **5,421 visible nodes / 5,655 edges /
+  2,046 groups** (3,219 small, 1,326 notable, 38 keystone, 435 mastery
+  only-image nodes, 66 jewel sockets, 26 ascendancy starts, 305 attribute,
+  6 class starts). Coordinates are computed from PoB2's own groups,
+  orbitIndexes and official radii (`[0,82,162,335,493,662,846,251,1080,1322]`);
+  edges use PoB2's connection eligibility filter and official `connection.orbit`
+  (including 971 negative-direction arcs). The max connector length is now
+  3,130 units instead of 22,613; there is one edge >3,000 instead of 40 >3,000
+  (up to 22k) before. `scripts/build-passive-tree-map.mjs` is marked legacy
+  and refuses to overwrite the exact datasets unless `--legacy-repoe` is
+  passed explicitly.
+- **PoE2 full PoB2 canvas:** all 9 class background sheets are loaded when
+  the tree opens; the renderer draws **all ascendancy portraits across all
+  classes** around the wheel (PoB's 50% fade for non-selected; active
+  ascendancy full brightness), with the centre portrait using the selected
+  ascendancy (`Class1..N`) or `Class0`. This restores the detached ascendancy
+  subgraphs under their real portraits instead of leaving floating clusters.
+
+### Verification (round 3b)
+
+- Unit tests **699/699** after updating expected data sizes/counts and adding
+  exact-regressions: PoE1 node 53992 must be at `[-7431.08, 6825]`, node
+  56722 at `[-7939.146, 6693.01]`, edge count 2,748 and zero cross-tree long
+  edges; PoE2 node 2211 must be at `[10101.624, -2642.424]` (group 1887),
+  edge count 5,655, max connector <3,500, official negative orbit values
+  preserved. Full audit still **129**.
+- Source previews: PoE1 actual `impeding doom.xml` — **2,808 nodes / 49
+  allocated / 2,769 icon sprites / 311 masteries / 32 ascendancy portraits /
+  1 selected / no SVG**, class-start art and central class illustration drawn;
+  no bottom-left pile or crossing garbage lines. PoE2 preview — **5,421
+  nodes / 4,985 icons / 435 mastery art / 2,046 groups**, 82 allocated,
+  81 allocated edges, all-class ascendancy ring drawn, no page errors.
+- **Source smoke (`source-smoke-round3b.out`):** exit 0, `SMOKE_OK`, **95 shots / 0 renderer errors**, price 243/49 ms, buildsSmokeOk/rapidBuy/quickSearch/warAtlas true, hotkey opened+hidden true, Builds tree wait now requires the exact **5,421** nodes. No page errors.
+- **Local rebuild + install:** `overlay-bundles.js` rebuilt; NSIS `dist\Nyxih-1.0.32-setup.exe` = **165,540,176 bytes**, silent install exit 0, installed ProductVersion **1.0.32.0**. Packaged `builds.js`, `overlay-bundles.js`, both exact `passive-tree-dots.json` files and `data/poe1/tree-art.json` byte-match source. **Installed smoke (`installed-smoke-round3b.out`): exit 0, `SMOKE_OK`, 95 shots / 0 renderer errors**, price 337/57 ms, buildsSmokeOk/rapidBuy/quickSearch/warAtlas true, hotkey failures 0. Used fresh isolated profiles; no user state changed.
+
 ## Unreleased — after 1.0.32, feedback round 3: full PoE1/PoE2 GGG tree design, pinned header, merged Items & Gems, real flask bottles, all Trade stats, Trade icon sizes, game-safe imports (2026-12-22)
 
 ### Requested

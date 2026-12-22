@@ -38,11 +38,39 @@ test('PoE1 ships the full PoB/GGG passive tree design: art sheets, class backgro
   const resolvedIcons = tree.nodes.filter((node) =>
     ['normalActive', 'notableActive', 'keystoneActive', 'mastery'].some((sheet) => art.sheets[sheet].sprites[node[11]])
   ).length;
-  assert.ok(resolvedIcons > 3000, 'node icons resolve from the GGG sheets');
+  assert.equal(tree.treeVersion, '3_27');
+  assert.equal(tree.nodes.length, 2808, 'PoB PassiveSpec visible-node count');
+  assert.equal(tree.edges.length, 2748, 'PoB connector count');
+  assert.equal(tree.kinds[tree.nodes.find((node) => node[0] === 53992)[3]], 'notable');
+  assert.deepEqual(tree.nodes.find((node) => node[0] === 53992).slice(1, 3), [-7431.08, 6825], 'Path of the Shadow is at PoB group 66, not the old misplaced group');
+  assert.deepEqual(tree.nodes.find((node) => node[0] === 56722).slice(1, 3), [-7939.146, 6693.01], 'Path of the Witch matches PoB');
+  assert.equal(tree.nodes.filter((node) => tree.kinds[node[3]] === 'ascendancy-start').length, 32);
+  assert.equal(tree.nodes.filter((node) => tree.kinds[node[3]] === 'class-start').length, 7);
+  assert.equal(tree.nodes.filter((node) => tree.kinds[node[3]] === 'class-start').every((node) => Number.isInteger(node[13])), true);
+  const byId = new Map(tree.nodes.map((node) => [node[0], node]));
+  assert.equal(tree.edges.some(([a, b]) => byId.get(a)[3] === 3 || byId.get(b)[3] === 3 || byId.get(a)[3] === 7 || byId.get(b)[3] === 7), false, 'PoB excludes mastery/class-start connectors');
+  assert.equal(tree.edges.some(([a, b]) => (byId.get(a)[6] || '') !== (byId.get(b)[6] || '')), false, 'PoB only connects nodes in the same ascendancy');
+  const longEdges = tree.edges.filter(([a, b]) => Math.hypot(byId.get(a)[1] - byId.get(b)[1], byId.get(a)[2] - byId.get(b)[2]) > 3000);
+  assert.equal(longEdges.length, 0, 'no cross-tree garbage connectors remain');
+  assert.ok(resolvedIcons > 2700, 'node icons resolve from the GGG sheets');
   const poe2 = json('data/poe2/tree-art.json');
   assert.ok(Object.keys(poe2.classGroups).length >= 9, 'PoE2 class + ascendancy portrait positions');
   assert.ok(poe2.classGroups.shadow.ascendancies.some((asc) => asc.name === 'Assassin'));
   assert.ok(poe2.classGroups.witch.ascendancies.some((asc) => asc.name === 'Infernalist'));
+  const tree2 = json('data/poe2/passive-tree-dots.json');
+  assert.equal(tree2.treeVersion, '1_0');
+  assert.equal(tree2.nodes.length, 5421, 'PoB2 PassiveSpec visible-node count');
+  assert.equal(tree2.edges.length, 5655, 'PoB2 connector count after eligibility filter');
+  const byId2 = new Map(tree2.nodes.map((node) => [node[0], node]));
+  assert.deepEqual(byId2.get(2211).slice(1, 3), [10101.624, -2642.424], 'Herald Damage is at PoB2 group 1887, not the old mispositioned group');
+  assert.deepEqual(byId2.get(2211).slice(8, 11), [1887, 7, 3]);
+  assert.equal(byId2.get(59)[8], 1540, 'Incessant Cacophony uses PoB2 group 1540');
+  assert.equal(tree2.nodes.filter((node) => tree2.kinds[node[3]] === 'ascendancy-start').length, 26);
+  assert.equal(tree2.nodes.filter((node) => tree2.kinds[node[3]] === 'class-start').length, 6);
+  assert.ok(tree2.nodes.filter((node) => tree2.kinds[node[3]] === 'mastery').length === 435);
+  assert.ok(tree2.edges.some((edge) => edge[2] !== 0) && tree2.edges.some((edge) => edge[2] < 0), 'official connection.orbit values survive');
+  const maxEdge2 = Math.max(...tree2.edges.map(([a, b]) => Math.hypot(byId2.get(a)[1] - byId2.get(b)[1], byId2.get(a)[2] - byId2.get(b)[2])));
+  assert.ok(maxEdge2 < 3500, `no old 22,000-unit garbage connectors (max ${maxEdge2})`);
 });
 
 test('PoE1 flask sheets are composited into the real in-game bottle and resolved locally', async () => {

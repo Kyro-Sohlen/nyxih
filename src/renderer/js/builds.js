@@ -857,7 +857,7 @@ const TREE_KIND_LABELS = [
 // Radii are in SVG viewBox units (the map is 1000 units wide). They are kept
 // small enough that dense orbits do not overlap at the fitted zoom; the whole
 // viewport group scales together when zooming, so dots grow/shrink with it.
-const TREE_NODE_RADIUS = [0.58, 1.1, 2.15, 1.2, 1.1, 1.8, 0.62];
+const TREE_NODE_RADIUS = [0.58, 1.1, 2.15, 1.2, 1.1, 1.8, 0.62, 2.2];
 const TREE_KIND_NAMES = [
   'small',
   'notable',
@@ -865,7 +865,8 @@ const TREE_KIND_NAMES = [
   'mastery',
   'jewel',
   'ascendancy-start',
-  'attribute'
+  'attribute',
+  'class-start'
 ];
 
 function hydrateTreeData(build) {
@@ -1045,6 +1046,12 @@ function treeArtFilesFor(build, manifest) {
   const files = ['skills.webp', 'frame.webp', 'group-background.webp', 'mastery-effect-active.webp'];
   const background = manifest?.classBackgrounds?.[cls];
   if (background?.file) files.push(background.file);
+  // PoB2's full tree draws every ascendancy portrait around the wheel, even
+  // the ones belonging to other classes. Load all class art sheets so the
+  // satellite ascendancy clusters have their real medallion backgrounds.
+  for (const definition of Object.values(manifest?.classBackgrounds || {})) {
+    if (definition?.file && !files.includes(definition.file)) files.push(definition.file);
+  }
   return files;
 }
 
@@ -1388,6 +1395,8 @@ function wireTreeArt(build) {
   const spec = currentTreeSpec(build.data);
   const allocated = new Set((spec?.nodeIds || []).map(Number));
   const isPoe1 = game === 'poe1';
+  const buildClassName = String(build?.data?.build?.className || '');
+  const buildClassIndex = ['Scion', 'Marauder', 'Ranger', 'Witch', 'Duelist', 'Templar', 'Shadow'].indexOf(buildClassName);
   const buildAscName = String(build?.data?.build?.ascendClassName || '');
   const buildAscLower = buildAscName && buildAscName !== 'None' ? buildAscName.toLowerCase() : '';
   const imageFor = (file) => (file ? treeImageCache.get(`${game}/${file}`) : null);
@@ -1395,6 +1404,7 @@ function wireTreeArt(build) {
   for (const [sheetName, sheet] of Object.entries(art.sheets || {})) {
     imagesBySheet[sheetName] = imageFor(sheet.file);
   }
+  const startSprites = art.sheets.startNode?.sprites || {};
   const nodePoints = [];
   const entries = tree.nodes.map((node, index) => {
     const kind = Math.max(0, Math.min(TREE_KIND_NAMES.length - 1, Number(node[3]) || 0));
@@ -1414,10 +1424,24 @@ function wireTreeArt(build) {
     let activeSprite = null;
     let frameSprite = null;
     let frameImage = null;
+    let startSprite = null;
     if (isPoe1) {
       if (kind === 3) {
         iconSprite = art.sheets.mastery?.sprites?.[icon] || null;
         iconImage = imagesBySheet.mastery;
+      } else if (kind === 7) {
+        // PoB draws the selected class's large centre artwork on its class
+        // start node; every other class start uses the inactive background.
+        const classIndex = Number.isInteger(node[13]) ? node[13] : -1;
+        const startKey =
+          classIndex === buildClassIndex
+            ? `center${buildClassName.toLowerCase()}`
+            : 'PSStartNodeBackgroundInactive';
+        startSprite = startSprites[startKey] || startSprites.PSStartNodeBackgroundInactive || null;
+      } else if (kind === 5) {
+        // Ascendancy starts draw the centre medallion only (no normal icon).
+        frameSprite = art.sheets.ascendancy?.sprites?.AscendancyMiddle || null;
+        frameImage = imagesBySheet.ascendancy;
       } else {
         const activeSheet = kind === 1 ? 'notableActive' : kind === 2 ? 'keystoneActive' : 'normalActive';
         const inactiveSheet = kind === 1 ? 'notableInactive' : kind === 2 ? 'keystoneInactive' : 'normalInactive';
@@ -1432,10 +1456,7 @@ function wireTreeArt(build) {
             break;
           }
         }
-        if (kind === 5) {
-          frameSprite = art.sheets.ascendancy?.sprites?.AscendancyMiddle || null;
-          frameImage = imagesBySheet.ascendancy;
-        } else if (ascendancyName && ascendancyName !== 'None') {
+        if (ascendancyName && ascendancyName !== 'None') {
           const large = kind === 1 || kind === 2;
           const key = large
             ? isAllocated ? 'AscendancyFrameLargeAllocated' : 'AscendancyFrameLargeNormal'
@@ -1471,10 +1492,9 @@ function wireTreeArt(build) {
     const ringWidth = activeSprite
       ? activeSprite[2]
       : isPoe1
-        ? (frameSprite?.[2] || iconSprite?.[2] || 39)
+        ? (startSprite?.[2] || frameSprite?.[2] || iconSprite?.[2] || 39)
         : ((isAllocated ? frameAlloc : frameNormal)?.[2] || 51);
-    const dimAsc = isPoe1 && Boolean(ascendancyName) && ascendancyName !== 'None' &&
-      ascendancyName.toLowerCase() !== buildAscLower;
+    const dimAsc = false;
     return {
       node,
       index,
@@ -1492,6 +1512,7 @@ function wireTreeArt(build) {
       frameNormal,
       frameSprite,
       frameImage,
+      startSprite,
       assetScale,
       ascendancyName,
       dimAsc,
@@ -1594,7 +1615,7 @@ function wireTreeArt(build) {
   }
   const cls = String(build?.data?.build?.className || '').toLowerCase();
   const backgroundDef = art.classBackgrounds?.[cls] || null;
-  const drawPriority = [1, 3, 4, 0, 2, 1, 1];
+  const drawPriority = [1, 3, 4, 0, 2, 1, 1, 0];
   const drawOrder = entries
     .slice()
     .sort((a, b) => drawPriority[a.kind] - drawPriority[b.kind] || a.index - b.index);
@@ -1611,16 +1632,18 @@ function wireTreeArt(build) {
       backgroundDef?.sprites?.[selectedAsc?.sprite || 'Class0'] ||
       backgroundDef?.sprites?.Class0 ||
       null;
-    if (classGroup && backgroundDef) {
-      for (const asc of classGroup.ascendancies) {
-        const sprite = backgroundDef.sprites?.[asc.sprite];
+    for (const [classKey, classInfo] of Object.entries(art.classGroups || {})) {
+      const classArt = art.classBackgrounds?.[classKey];
+      if (!classArt) continue;
+      for (const asc of classInfo.ascendancies || []) {
+        const sprite = classArt.sprites?.[asc.sprite];
         if (!sprite) continue;
         ascendPortraits.push({
           name: asc.name,
           x: mapX(asc.x),
           y: mapY(asc.y),
           sprite,
-          image: imageFor(backgroundDef.file),
+          image: imageFor(classArt.file),
           selected: Boolean(selectedAsc && asc.name === selectedAsc.name)
         });
       }
@@ -1894,7 +1917,7 @@ function drawTreeArtLegacy() {
   ctx.lineWidth = 0.64;
   ctx.stroke(runtime.allocatedPath);
   ctx.restore();
-  const fallbackColors = ['#758093', '#d7ae64', '#f28b4f', '#b17dff', '#5ec2ca', '#e2ac48', '#bc92ff'];
+  const fallbackColors = ['#758093', '#d7ae64', '#f28b4f', '#b17dff', '#5ec2ca', '#e2ac48', '#bc92ff', '#bda16b'];
   for (const entry of runtime.drawOrder) {
     if (entry.kind === 3 && entry.activeSprite) {
       drawTreeArtCrop(
@@ -2006,7 +2029,7 @@ function drawTreeArt() {
         runtime.centerBackground.x,
         runtime.centerBackground.y,
         scale,
-        0.94
+        1
       );
     }
     // PoB's full PoE1 tree shows every ascendancy medallion around the main
@@ -2019,7 +2042,7 @@ function drawTreeArt() {
         portrait.x,
         portrait.y,
         scale,
-        portrait.selected ? 1 : 0.44
+        portrait.selected ? 1 : 0.5
       );
     }
     for (const group of runtime.groupBackgrounds) {
@@ -2031,7 +2054,7 @@ function drawTreeArt() {
           group.x,
           group.y,
           scale,
-          0.88
+          1
         );
       } else {
         drawTreeArtCrop(
@@ -2041,7 +2064,7 @@ function drawTreeArt() {
           group.x,
           group.y,
           scale,
-          0.82
+          1
         );
       }
     }
@@ -2060,7 +2083,7 @@ function drawTreeArt() {
         portrait.x,
         portrait.y,
         scale,
-        portrait.selected ? 1 : 0.42
+        portrait.selected ? 1 : 0.5
       );
     }
   }
@@ -2079,7 +2102,7 @@ function drawTreeArt() {
   ctx.lineWidth = 0.64;
   ctx.stroke(runtime.allocatedPath);
   ctx.restore();
-  const fallbackColors = ['#758093', '#d7ae64', '#f28b4f', '#b17dff', '#5ec2ca', '#e2ac48', '#bc92ff'];
+  const fallbackColors = ['#758093', '#d7ae64', '#f28b4f', '#b17dff', '#5ec2ca', '#e2ac48', '#bc92ff', '#bda16b'];
   for (const entry of runtime.drawOrder) {
     if (!isPoe1 && entry.kind === 3 && entry.activeSprite) {
       drawTreeArtCrop(
@@ -2093,6 +2116,20 @@ function drawTreeArt() {
       );
       continue;
     }
+    if (isPoe1 && entry.kind === 7) {
+      if (entry.startSprite && runtime.imagesBySheet.startNode) {
+        drawTreeArtCrop(
+          ctx,
+          runtime.imagesBySheet.startNode,
+          entry.startSprite,
+          entry.x,
+          entry.y,
+          scale * entry.assetScale,
+          1
+        );
+      }
+      continue;
+    }
     const dim = entry.dimAsc ? 0.3 : 1;
     if (entry.iconSprite) {
       if (isPoe1 && entry.iconImage) {
@@ -2103,7 +2140,7 @@ function drawTreeArt() {
           entry.x,
           entry.y,
           scale * entry.assetScale,
-          (entry.allocated ? 1 : 0.96) * dim
+          dim
         );
       } else if (!isPoe1) {
         drawTreeArtCrop(ctx, images.skills, entry.iconSprite, entry.x, entry.y, scale, (entry.allocated ? 1 : 0.68) * dim);
@@ -2125,7 +2162,7 @@ function drawTreeArt() {
           entry.x,
           entry.y,
           scale * entry.assetScale,
-          (entry.allocated ? 1 : 0.88) * dim
+          dim
         );
       }
     } else {
