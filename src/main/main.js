@@ -10390,7 +10390,7 @@ let priceTrapOk = false;
         const buildsTreeStarted = Date.now();
         while (Date.now() - buildsTreeStarted < 10000) {
           buildsTreeReady = await buildsWindow.webContents
-        .executeJavaScript("Boolean(document.getElementById('pb-tree-art')) && document.getElementById('pb-tree-art').dataset.nodes === '5442'")
+        .executeJavaScript("Boolean(document.getElementById('pb-tree-art')) && document.getElementById('pb-tree-art').dataset.nodes === '5421'")
             .catch(() => false);
           if (buildsTreeReady) break;
           await wait(100);

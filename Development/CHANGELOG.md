@@ -1,5 +1,87 @@
 # Changelog
 
+## Unreleased — after 1.0.32, feedback round 3f: official GGG passive export as source of truth, PoB2 connector textures, allocation-only highlight, faded rest, smooth pan/zoom preview (2026-12-22)
+
+### What changed
+
+- **Official GGG passive data is now the graph/layout source.** Added
+  `scripts/fetch-poe2-ggg-export.mjs` (downloads
+  `grindinggear/poe2-skilltree-export` main `data.json` into ignored `.tools`)
+  and `scripts/build-poe2-official-tree-data.mjs`. The official export is a
+  newer schema: 12 classes, 5,593 node records of which **172 are unnamed
+  placeholder records** (empty name/icon/stats, mostly not-yet-released
+  ascendancies) — filtered out; **5,421 named nodes** remain. Uses official
+  `x`/`y` directly, official `out` edges (filtered with PoB connector
+  eligibility), official precomputed **`orbitX`/`orbitY` arc centres** on
+  curved rows, official stats with GGG `[keyword]`/`[Display|Replacement]`
+  markup cleaned to readable text. New counts: small 3,220, notable 1,325,
+  keystone 38, mastery 434, jewel sockets 67, ascendancy starts 26,
+  attribute 305, class starts 6; **5,657 edges / 5,657 directed rows /
+  2,046 groups**. Stats: `data/poe2/passive-tree-dots.json` 1.49 MB.
+  Official file format differences handled (`ascendancyId` e.g. `Ranger3`/
+  `Monk3`, `isMastery`, `isGenericAttribute`, `classStartIndex` array,
+  `activeEffectImage`, `flavourText`, node ids strings, groups object keyed
+  by id). Legacy PoB-only tattoo/boon centre nodes are **not** injected; the
+  official export does not contain them.
+- **Mix with PoB2 art metadata only where official export has no visual
+  fields.** `data/poe2/pob2-art-reference.json` (763 nodes, 169 KB) maps
+  skill id → PoB2 ascendancy display name / explicit `nodeOverlay` frame
+  name / `connectionArt`; DDS atlases (621 icons, 127 thick frame names,
+  68 mastery patterns, 10 class backgrounds, BGTree) and 60 connector PNGs
+  stay in `src/renderer/assets/tree-poe2/`. Official icon `.png`→DDS paths
+  cover all non-mastery named nodes (5,385 icon paths; 434/434 mastery
+  `activeEffectImage` patterns resolve; icons missing are only the 399
+  only-image mastery nodes that draw activeEffect patterns instead).
+- **Correct line rendering:** all 5,657 connectors use PoB2's
+  `BuildConnector`/`BuildArc` geometry (`buildPoe2TexturedConnectors`) and
+  the official PoB2 connector PNG textures (`Character`/`CharacterAscendancy`/
+  `CharacterPlanned` × `LineConnector`/`Orbit1..9` × `Normal`/`Active`)
+  mapped as textured quads. Official `orbitX/orbitY` are used as the arc
+  centres when present (fallback old radius calculation only when absent).
+  Connector rows now carry `[from,to,orbit,orbitX,orbitY]`; `edges` can be
+  5-tuples. Canvas2D textured quads via two affine-clipped triangles.
+- **Allocation-only highlight, like game/PoB:** allocated nodes and allocated
+  connector quads are full brightness/gold; all unallocated nodes remain
+  visible but faded (icons alpha 0.52, frames 0.78, mastery patterns 0.42;
+  normal connectors 0.62). Selected ascendancy portrait stays full, other
+  class/ascendancy portraits remain half-faded. Search/similar/hover rings
+  still draw on top.
+- **Smooth movement, not laggy:** hover/search uses the static offscreen
+  scene cache. During drag-pan and wheel zoom, `drawTreeArtPreview()` draws
+  the previous crisp viewport bitmap with a cheap GPU-composited affine
+  transform instead of re-rendering ~10k node/connector quads per pointer/
+  wheel event; `scheduleTreeArtRefresh(110ms)` draws the crisp final frame
+  after wheel stops, and pointer-up triggers one crisp redraw. Canvas
+  pointerdown/move/up paths and zoomTreeAt/applyTreeView were updated; legacy
+  SVG path remains unchanged. Tests/pan preview with no page errors.
+
+### Verification
+
+- `node --test test/*.test.mjs`: **699/699 pass**; overlay input audit
+  **129 checks pass**. Updated assertions: official named-node count 5,421,
+  official placeholder count 172, source string includes GGG official
+  export, official x/y for nodes 16/59/74/770/2211, official group values,
+  orbitX/Y centres in items/rows, no legacy node 7753/quest flag injection,
+  connector textures/generator still mapped.
+- Preview (`builds-impact-preview-official.log`): 5,421 nodes, 4,955 icon
+  sprites, 434 mastery art, 82 allocated, 81 allocated edges, no page errors;
+  panTest view moved (`75.27,48.40`) and reset view returned to `0,0,0`;
+  official GGG layout rendering shows allocated path bright, all other nodes
+  faded but visible.
+- **Source smoke:** first run `source-smoke-round3f.out` hit the familiar
+  unrelated `N lens ignored a real click while the focus poll was stale`
+  focus-timing flake; fresh-profile rerun `source-smoke-round3f2.out` passed
+  exit0 `SMOKE_OK`, **95 shots / 0 renderer errors**, price 205/35ms,
+  builds/rapidBuy/quickSearch/warAtlas true, hotkey failures0.
+- **Final local installer:** `dist\Nyxih-1.0.32-setup.exe`
+  **182,831,531 bytes**, install exit0, ProductVersion 1.0.32.0; packaged
+  `builds.js` (144,159 bytes), `overlay-bundles.js`, official-source
+  `passive-tree-dots.json` (1,493,526 bytes), `tree-art.json`,
+  `pob2-art-reference.json` and connector PNGs byte-match source.
+  **Installed smoke** `installed-smoke-round3f.out`: exit0 `SMOKE_OK`,
+  **95 shots / 0 renderer errors**, price 250/47ms, builds/rapidBuy/
+  quickSearch/warAtlas true, hotkey failures0. Isolated profiles only.
+
 ## Unreleased — after 1.0.32, feedback round 3e: use the installed current PoB2 DDS tree assets + target sizes, restore centre stat/boon circles, cache static scene for hover performance (2026-12-22)
 
 ### User feedback

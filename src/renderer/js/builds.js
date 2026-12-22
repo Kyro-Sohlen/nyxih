@@ -87,6 +87,7 @@ const treeImageCache = new Map();
 const treeImagePromises = new Map();
 let treeRuntime = null;
 let treeDrag = null;
+let treeArtRefreshTimer = null;
 const treeView = { k: 1, tx: 0, ty: 0, buildId: null };
 const ART_AREA_ORDER = [
   'w1',
@@ -1184,11 +1185,16 @@ function renderTreeArtView(build, spec, tree, art) {
   </div>`;
 }
 
-function applyTreeView() {
+function applyTreeView(fastPreview = false) {
   const label = byId('pb-tree-zoom-label');
   if (label) label.textContent = `${Math.round(treeView.k * 100)}%`;
   if (treeRuntime?.mode === 'art') {
     treeRuntime.canvas.dataset.view = `${treeView.k.toFixed(4)},${treeView.tx.toFixed(2)},${treeView.ty.toFixed(2)}`;
+    if (fastPreview && treeRuntime.sceneCache) {
+      drawTreeArtPreview();
+      scheduleTreeArtRefresh();
+      return;
+    }
     drawTreeArt();
     return;
   }
@@ -1199,7 +1205,7 @@ function applyTreeView() {
   );
 }
 
-function zoomTreeAt(nextK, clientX, clientY) {
+function zoomTreeAt(nextK, clientX, clientY, fastPreview = false) {
   const svg = treeRuntime?.svg;
   const surface = svg || treeRuntime?.canvas;
   if (!surface) return;
@@ -1240,7 +1246,7 @@ function zoomTreeAt(nextK, clientX, clientY) {
   treeView.tx = px - ((px - treeView.tx) * k) / old;
   treeView.ty = py - ((py - treeView.ty) * k) / old;
   treeView.k = k;
-  applyTreeView();
+  applyTreeView(fastPreview);
 }
 
 function zoomTreeBy(factor) {
@@ -1317,14 +1323,14 @@ function wireTree(build) {
     (event) => {
       event.preventDefault();
       const delta = event.deltaMode === 1 ? event.deltaY * 33 : event.deltaY;
-      zoomTreeAt(treeView.k * Math.exp(-delta * 0.0012), event.clientX, event.clientY);
+      zoomTreeAt(treeView.k * Math.exp(-delta * 0.0012), event.clientX, event.clientY, true);
     },
     { passive: false }
   );
   svg.addEventListener('pointerdown', (event) => {
     if (event.button !== 0) return;
     clearTreeHover();
-    treeDrag = { pointerId: event.pointerId, lastX: event.clientX, lastY: event.clientY };
+    treeDrag = { pointerId: event.pointerId, lastX: event.clientX, lastY: event.clientY, moved: false };
     svg.classList.add('is-panning');
     try {
       svg.setPointerCapture(event.pointerId);
@@ -1879,14 +1885,14 @@ function wireTreeArt(build) {
     (event) => {
       event.preventDefault();
       const delta = event.deltaMode === 1 ? event.deltaY * 33 : event.deltaY;
-      zoomTreeAt(treeView.k * Math.exp(-delta * 0.0012), event.clientX, event.clientY);
+      zoomTreeAt(treeView.k * Math.exp(-delta * 0.0012), event.clientX, event.clientY, true);
     },
     { passive: false }
   );
   canvas.addEventListener('pointerdown', (event) => {
     if (event.button !== 0) return;
     clearTreeHover();
-    treeDrag = { pointerId: event.pointerId, lastX: event.clientX, lastY: event.clientY };
+    treeDrag = { pointerId: event.pointerId, lastX: event.clientX, lastY: event.clientY, moved: false };
     canvas.classList.add('is-panning');
     try {
       canvas.setPointerCapture(event.pointerId);
@@ -1903,7 +1909,8 @@ function wireTreeArt(build) {
         treeView.ty += ((event.clientY - treeDrag.lastY) / rect.height) * treeRuntime.height;
         treeDrag.lastX = event.clientX;
         treeDrag.lastY = event.clientY;
-        applyTreeView();
+        treeDrag.moved = true;
+        applyTreeView(true);
       }
       return;
     }
@@ -1911,12 +1918,18 @@ function wireTreeArt(build) {
   });
   const endDrag = (event) => {
     if (!treeDrag || treeDrag.pointerId !== event.pointerId) return;
+    const moved = treeDrag.moved;
     treeDrag = null;
     canvas.classList.remove('is-panning');
     try {
       canvas.releasePointerCapture(event.pointerId);
     } catch {
       /* pointer capture is optional */
+    }
+    if (moved) {
+      clearTimeout(treeArtRefreshTimer);
+      treeArtRefreshTimer = null;
+      drawTreeArt();
     }
   };
   canvas.addEventListener('pointerup', endDrag);
@@ -2014,15 +2027,24 @@ function buildPoe2TexturedConnectors(tree, art, allocated, images, mapX, mapY) {
     const connectionArt = node1[16] || node2[16] || (node1[6] ? 'CharacterAscendancy' : 'Character');
     const connector = { connectionArt, type: '', vert: {}, c: null };
     const orbitAbs = Math.abs(connection.orbit);
-    if (connection.orbit !== 0 && tree.orbitRadii?.[orbitAbs] !== undefined) {
-      const r = tree.orbitRadii[orbitAbs];
+    const hasOfficialCentre = Number.isFinite(connection.orbitX) && Number.isFinite(connection.orbitY);
+    if (connection.orbit !== 0 && (hasOfficialCentre || tree.orbitRadii?.[orbitAbs] !== undefined)) {
       const dx = node2[1] - node1[1];
       const dy = node2[2] - node1[2];
       const dist = Math.hypot(dx, dy);
-      if (dist > 0 && dist < r * 2) {
-        const perp = Math.sqrt(r * r - (dist * dist) / 4) * (connection.orbit > 0 ? 1 : -1);
-        const cx = node1[1] + dx / 2 + (perp * dy) / dist;
-        const cy = node1[2] + dy / 2 - (perp * dx) / dist;
+      let cx = connection.orbitX;
+      let cy = connection.orbitY;
+      let usable = hasOfficialCentre;
+      if (!hasOfficialCentre) {
+        const r = tree.orbitRadii[orbitAbs];
+        if (dist > 0 && dist < r * 2) {
+          const perp = Math.sqrt(r * r - (dist * dist) / 4) * (connection.orbit > 0 ? 1 : -1);
+          cx = node1[1] + dx / 2 + (perp * dy) / dist;
+          cy = node1[2] + dy / 2 - (perp * dx) / dist;
+          usable = true;
+        }
+      }
+      if (usable && dist > 0) {
         let a1 = Math.atan2(node1[2] - cy, node1[1] - cx);
         let a2 = Math.atan2(node2[2] - cy, node2[1] - cx);
         if (a1 > a2) [a1, a2] = [a2, a1];
@@ -2086,18 +2108,23 @@ function buildPoe2TexturedConnectors(tree, art, allocated, images, mapX, mapY) {
     connector.c = [0, 1, 0, 0, endS, 0, endS, 1];
     return [connector];
   };
-  for (const [fromHash, toHash, connectionOrbit] of rows) {
+  for (const [fromHash, toHash, connectionOrbit, orbitX, orbitY] of rows) {
     const node1 = nodeByHash.get(Number(fromHash));
     const node2 = nodeByHash.get(Number(toHash));
     if (!node1 || !node2) continue;
     const state = allocated.has(Number(fromHash)) && allocated.has(Number(toHash)) ? 'Active' : 'Normal';
-    for (const connector of buildOne(node1, node2, { orbit: Number(connectionOrbit) || 0 })) {
+    for (const connector of buildOne(node1, node2, {
+      orbit: Number(connectionOrbit) || 0,
+      orbitX: Number.isFinite(Number(orbitX)) ? Number(orbitX) : NaN,
+      orbitY: Number.isFinite(Number(orbitY)) ? Number(orbitY) : NaN
+    })) {
       const asset = assets[`${connector.connectionArt}${connector.type}${state}`];
       const image = asset ? images[asset.file] : null;
       const vert = connector.vert[state];
       if (!asset || !image || !vert) continue;
       out.push({
         image,
+        state,
         c: connector.c,
         verts: [
           mapX(vert[0]), mapY(vert[1]), mapX(vert[2]), mapY(vert[3]),
@@ -2156,6 +2183,54 @@ function drawTreeArtTexturedQuad(ctx, image, verts, c) {
     ctx.drawImage(image, 0, 0);
     ctx.restore();
   }
+}
+
+function scheduleTreeArtRefresh(delay = 110) {
+  clearTimeout(treeArtRefreshTimer);
+  treeArtRefreshTimer = setTimeout(() => {
+    treeArtRefreshTimer = null;
+    if (treeRuntime?.mode === 'art' && !treeDrag) drawTreeArt();
+  }, delay);
+}
+
+function drawTreeArtPreview() {
+  const runtime = treeRuntime;
+  const cached = runtime?.sceneCache;
+  if (!runtime || runtime.mode !== 'art' || !runtime.canvas || cached?.key === undefined) return;
+  const canvas = runtime.canvas;
+  const ctx = canvas.getContext('2d');
+  if (!ctx || !canvas.width || !canvas.height) return;
+  const cw = canvas.width;
+  const ch = canvas.height;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  // Fast interactive preview: transform the previous crisp viewport bitmap
+  // with a GPU-composited drawImage instead of re-rendering thousands of
+  // nodes/connector quads during every pan/wheel event. A crisp frame is
+  // scheduled once movement stops; hover rings come back with that frame.
+  const isPoe1 = runtime.game === 'poe1';
+  const bg = ctx.createRadialGradient(cw * 0.5, ch * 0.49, 0, cw * 0.5, ch * 0.49, Math.max(cw, ch) * 0.7);
+  bg.addColorStop(0, isPoe1 ? '#12100d' : '#13131a');
+  bg.addColorStop(0.52, isPoe1 ? '#0b0907' : '#0a0c11');
+  bg.addColorStop(1, isPoe1 ? '#040404' : '#040507');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, cw, ch);
+  const ratio = treeView.k / (cached.k || 1);
+  const sx0 = cached.cw / (cached.width || runtime.width || 1);
+  const sy0 = cached.ch / (cached.height || runtime.height || 1);
+  const sx = cw / (runtime.width || 1);
+  const sy = ch / (runtime.height || 1);
+  const offsetX = sx * (treeView.tx - cached.tx * ratio);
+  const offsetY = sy * (treeView.ty - cached.ty * ratio);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'medium';
+  ctx.drawImage(
+    cached.canvas,
+    offsetX,
+    offsetY,
+    cached.cw * (sx / sx0) * ratio,
+    cached.ch * (sy / sy0) * ratio
+  );
 }
 
 function drawTreeArtLegacy() {
@@ -2393,8 +2468,10 @@ function drawTreeArt() {
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     for (const connector of runtime.connectorRenders) {
+      ctx.globalAlpha = connector.state === 'Active' ? 1 : 0.62;
       drawTreeArtTexturedQuad(ctx, connector.image, connector.verts, connector.c);
     }
+    ctx.globalAlpha = 1;
     ctx.imageSmoothingQuality = 'low';
   } else {
   ctx.strokeStyle = isPoe1 ? 'rgba(84, 70, 45, 0.72)' : 'rgba(64, 50, 33, 0.76)';
@@ -2421,7 +2498,7 @@ function drawTreeArt() {
         entry.x,
         entry.y,
         scale,
-        entry.allocated ? 1 : 0.78
+        entry.allocated ? 1 : (isPoe1 ? 0.55 : 0.42)
       );
       continue;
     }
@@ -2439,12 +2516,16 @@ function drawTreeArt() {
       }
       continue;
     }
-    const dim = entry.dimAsc ? 0.3 : 1;
+    // PoB/game style: only allocated passives are at full brightness; every
+    // other node stays visible but faded. Frames stay slightly stronger than
+    // icons so the round node silhouettes are still readable while panning.
+    const dim = entry.allocated ? 1 : (isPoe1 ? 0.6 : 0.52);
+    const frameDim = entry.allocated ? 1 : 0.78;
     const poe2Frame = entry.allocated ? entry.frameAlloc : entry.frameNormal;
     // PoB2 draws solid quest-reward discs *below* the icon. Drawing the
     // overlay on top would hide the reward icon and leave an empty medallion.
     if (!isPoe1 && entry.isQuestReward && poe2Frame) {
-      drawTreeArtSized(ctx, images.frame, poe2Frame, entry.x, entry.y, scale, entry.frameWidth, entry.frameHeight, dim);
+      drawTreeArtSized(ctx, images.frame, poe2Frame, entry.x, entry.y, scale, entry.frameWidth, entry.frameHeight, frameDim);
     }
     if (entry.iconSprite) {
       if (isPoe1 && entry.iconImage) {
@@ -2473,7 +2554,7 @@ function drawTreeArt() {
     } else if (!entry.suppressFallback) {
       ctx.beginPath();
       ctx.fillStyle = fallbackColors[entry.kind] || '#778091';
-      ctx.globalAlpha = (entry.allocated ? 0.95 : 0.5) * dim;
+      ctx.globalAlpha = entry.allocated ? 0.95 : 0.5;
       ctx.arc(entry.x, entry.y, Math.min(0.9, entry.ringRadius * 0.54), 0, Math.PI * 2);
       ctx.fill();
       ctx.globalAlpha = 1;
@@ -2487,7 +2568,7 @@ function drawTreeArt() {
           entry.x,
           entry.y,
           scale * entry.assetScale,
-          dim
+          frameDim
         );
       }
     } else {
@@ -2502,7 +2583,7 @@ function drawTreeArt() {
           scale,
           entry.frameWidth,
           entry.frameHeight,
-          dim
+          frameDim
         );
       }
     }
@@ -2515,7 +2596,17 @@ function drawTreeArt() {
     const snapshotCtx = snapshot.getContext('2d');
     if (snapshotCtx) {
       snapshotCtx.drawImage(canvas, 0, 0);
-      runtime.sceneCache = { key: sceneKey, canvas: snapshot };
+      runtime.sceneCache = {
+        key: sceneKey,
+        canvas: snapshot,
+        width,
+        height,
+        cw,
+        ch,
+        k: treeView.k,
+        tx: treeView.tx,
+        ty: treeView.ty
+      };
     }
   } else {
     ctx.setTransform(cw / width, 0, 0, ch / height, 0, 0);
