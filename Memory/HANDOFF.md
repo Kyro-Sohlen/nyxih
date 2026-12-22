@@ -2,13 +2,53 @@
 
 **Last updated:** 2026-12-22 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.32** — published 2026-12-22 00:31:11 UTC (01:31 CET)
-**Working tree / main:** latest code commit **`9ee2752e`** (`Fix PoE2 node orbit parsing and enlarge similar-node highlights`), followed by docs-only handoff/log record commits; on top of `704eb0f7` (exact PoB layouts), `31054b0a` (round-3 art/UI/Trade), `e137154a` (round-2 verification), `03de16f4`, `ada063dd`, `fd349454`, `716e0933`, `cc490915`, `c350109a` / tag `v1.0.32` (`3cbd9af4`). **Local only, not pushed and not in the published GitHub release yet.** Published 1.0.32 remains the release built before these feedback fixes.
+**Working tree / main:** latest code commit **`2089fa93`** (`Use official PoE2 node overlay frames and full-brightness small nodes`), followed by docs-only handoff/log record commits; on top of `9ee2752e` (PoE2 orbit parser fix + large similar rings), `704eb0f7` (exact PoB layouts), `31054b0a` (round-3 art/UI/Trade), `e137154a`, `03de16f4`, `ada063dd`, `fd349454`, `716e0933`, `cc490915`, `c350109a` / tag `v1.0.32` (`3cbd9af4`). **Local only, not pushed and not in the published GitHub release yet.** Published 1.0.32 remains the release built before these feedback fixes.
 **Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.32`; installed app is **1.0.32.0** rebuilt locally from `31054b0a` (contains feedback rounds 1–3, same version string as the published 1.0.32).
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.32
-**Installed app:** 1.0.32.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe`, now installed from the final local rebuilt NSIS `dist\Nyxih-1.0.32-setup.exe` (**165,554,119 bytes**) built from `9ee2752e`; packaged `builds.js`, `overlay-bundles.js`, exact `data/poe1/passive-tree-dots.json`, `data/poe2/passive-tree-dots.json`, `data/poe1/tree-art.json` byte-match. Published CI assets remain 145,830,838 bytes (pre-feedback, no round-1..3c fixes). Installed smoke result recorded in the new section below and `Memory/LOCAL_MODEL_LOG.md`. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`; no backend work.
+**Installed app:** 1.0.32.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe`, now installed from the final local rebuilt NSIS `dist\Nyxih-1.0.32-setup.exe` (**165,558,187 bytes**) built from `2089fa93`; packaged `builds.js`, `overlay-bundles.js`, exact `data/poe1/passive-tree-dots.json`, `data/poe2/passive-tree-dots.json`, `data/poe1/tree-art.json` byte-match. Published CI assets remain 145,830,838 bytes (pre-feedback, no round-1..3d fixes). Installed smoke result recorded in the new section below and `Memory/LOCAL_MODEL_LOG.md`. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`; no backend work.
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## Post-1.0.32 feedback round 3d — PoE2 per-node official overlay frames, full-brightness small nodes, ascendancy clusters visible (local `2089fa93`) — 2026-12-22
+
+- **User feedback/screenshots:** PoE2 small node images looked clipped/out
+  of their borders; small nodes around ascendancies still looked missing
+  (reference game shows bright ornate node circles around the ascendancy
+  portrait art).
+- **Root cause:** PoE2 renderer ignored `nodeOverlay` per-node frames from
+  `tree.lua` (705 nodes: `AscendancyFrameNormal` 80×80, `AscendancyFrameNotable`
+  103×102, `OracleFrame`, `BlightedNotableFrame`, `JewelSocketAlt` ...) and
+  used the generic kind frame. Ascendancy icons (68×69 or larger) were drawn
+  inside 51×51 `PSSkillFrame`, so they clipped; unallocated icons/frames were
+  also at only 68%/84% alpha (mastery .78). Ascendancy clusters looked absent.
+  Class starts and ascend starts also drew wrong generic art (class starts
+  should draw nothing; ascend starts only `AscendancyMiddle`); sockets were
+  icon+generic JewelFrame instead of using their overlay sprite as base.
+- **Fix:** `build-poe2-pob-tree-data.mjs` parses each explicit
+  `nodeOverlay={alloc,path,unalloc}` into row[13] (705 nodes; null for default
+  nodes) and `socketArt` (67) into row[14]. All 15 referenced overlay sprite
+  names exist in the frame atlas. Renderer now uses real per-node overlay
+  frames (alloc when allocated, unalloc otherwise) or kind defaults; sockets
+  use overlay sprite as base; ascend starts only `AscendancyMiddle`; class
+  starts skipped; `suppressFallback` also prevents extra fallback dots on
+  ascendancy starts in PoE1. PoE2 icons/frames/mastery art now **alpha 1**
+  (was .68/.84/.78), matching bright reference clusters.
+- **Verification:** unit tests **699/699** (node16 ascendancy normal overlay,
+  node59 notable overlay, socket55190 socketArt assertions); audit **129**;
+  diff/syntax clean. PoE2 preview 5,421 nodes / iconSprites 4,954 /
+  masteryArt 435 / 82 allocated / 81 allocated edges, no page errors; full
+  screenshot and zoom show complete bright frames and nodes visible on every
+  ascendancy-medallion portrait. Source smoke `source-smoke-round3d.out`:
+  exit0 `SMOKE_OK` 95 shots/0 renderer errors, price 198/35ms, builds etc true,
+  hotkey failures0. Local NSIS **165,558,187 bytes** installed 1.0.32.0 exit0;
+  builds.js/overlay-bundles/PoE2 tree data byte-match source. Installed smoke
+  `installed-smoke-round3d.out`: exit0 `SMOKE_OK` 95 shots/0 errors, price
+  25/50ms, builds/rapidBuy/quickSearch/warAtlas true, hotkey failures0.
+  Isolated profiles only.
+- **Commit / push:** local `2089fa93`; **not pushed/tagged**; public release
+  remains older `v1.0.32`. No backend work.
+- **Open / next:** optional 1.0.33 bump/publish with approval; relaunch app.
 
 ## Post-1.0.32 feedback round 3c — PoE2 orbit parser fix (central rings/attribute points restored) + larger similar-node rings (local `9ee2752e`) — 2026-12-22
 
