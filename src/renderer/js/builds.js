@@ -17,6 +17,7 @@ const STORAGE_KEY = 'nyxih.pobBuilds.v1';
 const SELECTED_KEY = 'nyxih.pobBuilds.selected';
 const LAST_POB_KEY = 'nyxih.pobLibrary.lastSelected';
 const MAX_BUILDS = 30;
+const statsAutoRefreshTried = new Set();
 
 const STAT_FIELDS = [
   { key: 'Life', label: 'Life', tone: 'life' },
@@ -1256,7 +1257,7 @@ function applyTreeView(fastPreview = false) {
   if (label) label.textContent = `${Math.round(treeView.k * 100)}%`;
   if (treeRuntime?.mode === 'art') {
     treeRuntime.canvas.dataset.view = `${treeView.k.toFixed(4)},${treeView.tx.toFixed(2)},${treeView.ty.toFixed(2)}`;
-  if (fastPreview && treeRuntime.sceneCache) {
+  if (fastPreview && (treeRuntime.sceneCache || treeRuntime.worldCache)) {
     drawTreeArtPreview();
     // At the fitted whole-tree view (100% max zoom-out) the cache already
     // contains every node; dragging only shifts that bitmap. Re-rendering
@@ -2364,12 +2365,31 @@ function scheduleTreeArtRefresh(delay = 110) {
 function drawTreeArtPreview() {
   const runtime = treeRuntime;
   const cached = runtime?.sceneCache;
-  if (!runtime || runtime.mode !== 'art' || !runtime.canvas || cached?.key === undefined) return;
+  if (!runtime || runtime.mode !== 'art' || !runtime.canvas) return;
+  const world = runtime.worldCache;
+  if (!world?.canvas && cached?.key === undefined) return;
   const canvas = runtime.canvas;
   const ctx = canvas.getContext('2d');
   if (!ctx || !canvas.width || !canvas.height) return;
   const cw = canvas.width;
   const ch = canvas.height;
+  if (world?.canvas) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = runtime.game === 'poe1' ? '#040404' : '#040507';
+    ctx.fillRect(0, 0, cw, ch);
+    const ratio = treeView.k / (world.k || 1);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'medium';
+    ctx.drawImage(
+      world.canvas,
+      (cw / runtime.width) * treeView.tx,
+      (ch / runtime.height) * treeView.ty,
+      world.cw * ratio,
+      world.ch * ratio
+    );
+    return;
+  }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = 1;
   // Fast interactive preview: transform the previous crisp viewport bitmap
@@ -2529,9 +2549,85 @@ function drawTreeArtMirroredHalf(ctx, image, sprite, x, y, scale, alpha = 1) {
   ctx.restore();
 }
 
+function drawTreeArtHighlightOverlay(ctx, runtime, entries) {
+  const hover = runtime.hoverIndex !== null ? entries[runtime.hoverIndex] : null;
+  const similar = hover && state.treeHoverSimilar ? runtime.groupMap.get(hover.similarKey) || [] : [];
+  const ring = (entry, color, lineWidth, blur, alpha, radiusMul) => {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(entry.x, entry.y, entry.ringRadius * radiusMul, 0, Math.PI * 2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lineWidth;
+    ctx.globalAlpha = alpha;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = blur;
+    ctx.stroke();
+    ctx.restore();
+  };
+  for (const entry of similar) {
+    if (entry.index !== runtime.hoverIndex) {
+      ring(entry, 'rgba(16, 8, 2, 0.92)', 1.6, 0, 0.95, 1.4);
+      ring(entry, '#ffc15c', 1.05, 6, 1, 1.34);
+    }
+  }
+  for (const entry of entries) {
+    if (runtime.searchMatches.has(entry.index)) ring(entry, '#5ed9ff', 0.74, 5, 0.96, 1.09);
+  }
+  if (hover) ring(hover, '#fff0c2', 1.02, 6, 1, 1.14);
+  const canvas = runtime.canvas;
+  canvas.dataset.hoverIndex = runtime.hoverIndex === null ? '' : String(runtime.hoverIndex);
+  canvas.dataset.similar = String(similar.length);
+  canvas.dataset.searchMatches = String(runtime.searchMatches.size);
+}
+
+function buildTreeWorldCache(cw, ch) {
+  const runtime = treeRuntime;
+  if (!runtime || runtime.mode !== 'art' || runtime._buildingWorld) return null;
+  const k = treeView.k;
+  const worldCanvas = document.createElement('canvas');
+  worldCanvas.width = Math.max(1, Math.round(cw * k));
+  worldCanvas.height = Math.max(1, Math.round(ch * k));
+  const saved = {
+    canvas: runtime.canvas,
+    width: runtime.width,
+    height: runtime.height,
+    k: treeView.k,
+    tx: treeView.tx,
+    ty: treeView.ty,
+    hover: runtime.hoverIndex,
+    search: runtime.searchMatches,
+    scene: runtime.sceneCache
+  };
+  runtime.canvas = worldCanvas;
+  treeView.k = 1;
+  treeView.tx = 0;
+  treeView.ty = 0;
+  runtime.hoverIndex = null;
+  runtime.searchMatches = new Set();
+  runtime.sceneCache = null;
+  runtime._buildingWorld = true;
+  const key = `${cw}x${ch}|${k.toFixed(4)}`;
+  try {
+    drawTreeArt();
+  } finally {
+    runtime._buildingWorld = false;
+    runtime.canvas = saved.canvas;
+    runtime.width = saved.width;
+    runtime.height = saved.height;
+    treeView.k = saved.k;
+    treeView.tx = saved.tx;
+    treeView.ty = saved.ty;
+    runtime.hoverIndex = saved.hover;
+    runtime.searchMatches = saved.search;
+    runtime.sceneCache = saved.scene;
+  }
+  runtime.worldCache = { key, k, cw: worldCanvas.width, ch: worldCanvas.height, canvas: worldCanvas };
+  return runtime.worldCache;
+}
+
 function drawTreeArt() {
   const runtime = treeRuntime;
-  if (!runtime || runtime.mode !== 'art' || !runtime.canvas?.isConnected) return;
+  if (!runtime || runtime.mode !== 'art' || (!runtime._buildingWorld && !runtime.canvas?.isConnected)) return;
   const { canvas, width, height, entries, images, scale } = runtime;
   if (!canvas.width || !canvas.height) return;
   const ctx = canvas.getContext('2d');
@@ -2539,6 +2635,31 @@ function drawTreeArt() {
   const cw = canvas.width;
   const ch = canvas.height;
   const isPoe1 = runtime.game === 'poe1';
+  if (!runtime._buildingWorld && treeView.k > 4.001) runtime.worldCache = null;
+  if (!runtime._buildingWorld && treeView.k <= 4.001) {
+    const worldKey = `${cw}x${ch}|${treeView.k.toFixed(4)}`;
+    let world = runtime.worldCache;
+    if (!world || world.key !== worldKey) world = buildTreeWorldCache(cw, ch);
+    if (world && world.key === worldKey) {
+      // Full-tree world-space bitmap at the current zoom. Panning only shifts
+      // this complete tree image: no blank regions, no re-rendering while
+      // dragging. Zoom changes rebuild it once after the wheel settles.
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.fillStyle = isPoe1 ? '#040404' : '#040507';
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(world.canvas, (cw / width) * treeView.tx, (ch / height) * treeView.ty);
+      ctx.setTransform(cw / width, 0, 0, ch / height, 0, 0);
+      ctx.save();
+      ctx.translate(treeView.tx, treeView.ty);
+      ctx.scale(treeView.k, treeView.k);
+      drawTreeArtHighlightOverlay(ctx, runtime, entries);
+      ctx.restore();
+      return;
+    }
+  }
   const sceneKey = `${cw}x${ch}|${treeView.k.toFixed(5)}|${treeView.tx.toFixed(2)}|${treeView.ty.toFixed(2)}`;
   let cachedScene = runtime.sceneCache?.key === sceneKey ? runtime.sceneCache.canvas : null;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -3019,7 +3140,7 @@ function renderMain() {
     host.innerHTML = `${renderSourceBar()}<div class="pb-main-scroll"><div class="pb-empty">
       <div class="pb-empty-mark" aria-hidden="true">▤</div>
       <h2>Load a build</h2>
-      <p>Pick a saved build from your Path of Building folder above. You can also import a Path of Building code, pobb.in link or SolvedExile link.</p>
+    <p>Pick a saved build from your Path of Building folder above. You can also import a Path of Building code, pobb.in link, SolvedExile link or a poe.ninja PoE2 character page link.</p>
       <button class="pb-btn pb-btn-accent" type="button" data-open-import>Import build</button>
     </div></div>`;
     return;
@@ -3049,6 +3170,19 @@ function renderMain() {
     void hydrateGemInfo(build);
   }
   if (state.tab === 'tree') wireTree(build);
+  maybeAutoRefreshOldStats(build);
+}
+
+function maybeAutoRefreshOldStats(build) {
+  if (!build || build.source !== 'solvedexile' || !/^https?:\/\//i.test(build.rawInput || '')) return;
+  if (statsAutoRefreshTried.has(build.id)) return;
+  const stats = build.data?.build?.stats || {};
+  if (stats.Strength !== undefined || stats.Dexterity !== undefined || stats.Intelligence !== undefined) return;
+  statsAutoRefreshTried.add(build.id);
+  // Builds imported before round 3m only cached the old handful of summary
+  // fields. Re-fetch once from their original SolvedExile link so the detailed
+  // sidebar appears without requiring a manual re-import.
+  void updateBuildFromSource(null, { silent: true });
 }
 
 function renderList() {
@@ -3651,7 +3785,7 @@ async function submitImport() {
   const submit = byId('pb-import-submit');
   const rawInput = input?.value.trim() || '';
   if (!rawInput) {
-    setImportStatus('Paste a Path of Building code or a pobb.in link first.', 'error');
+    setImportStatus('Paste a Path of Building code, pobb.in link, SolvedExile link or poe.ninja character page link first.', 'error');
     input?.focus();
     return;
   }
@@ -3716,12 +3850,12 @@ function selectBuild(id) {
   renderAll();
 }
 
-async function updateBuildFromSource(button) {
+async function updateBuildFromSource(button, { silent = false } = {}) {
   const build = selectedBuild();
   if (!build) return;
   if (build.source === 'pob-file' && build.pobBuildId) {
     const ok = await refreshPobSources({ reloadCurrent: true });
-    if (ok) showToast(`Updated “${build.name}” from its saved PoB file.`);
+    if (ok && !silent) showToast(`Updated “${build.name}” from its saved PoB file.`);
     return;
   }
   if (!build.rawInput || !/^https?:\/\//i.test(build.rawInput)) {
@@ -3757,7 +3891,7 @@ async function updateBuildFromSource(button) {
     persistSelected();
     resetPresetState(data);
     renderAll();
-    showToast(`Updated “${updated.name}” from source.`);
+    if (!silent) showToast(`Updated “${updated.name}” from source.`);
   } catch (error) {
     showToast(error?.message || 'The build could not be updated.', { tone: 'error', duration: 4200 });
     if (button?.isConnected) {

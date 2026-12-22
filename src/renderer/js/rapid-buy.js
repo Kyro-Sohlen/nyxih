@@ -46,6 +46,17 @@
     return String(listing?.name || listing?.typeLine || listing?.baseType || 'Listing');
   }
 
+  function listingPrice(listing) {
+    const price = listing?.price;
+    if (!price || price.amount === undefined || price.amount === null || price.amount === '') return '';
+    const amount = Number(price.amount);
+    const shown = Number.isFinite(amount)
+      ? amount.toLocaleString('en-US', { maximumFractionDigits: 1 })
+      : String(price.amount);
+    const currency = String(price.currency || '').replace(/_/g, ' ').trim();
+    return currency ? `${shown} ${currency}` : shown;
+  }
+
   function rowKey(listing) {
     return String(listing?.hideoutToken || listing?.id || listingTitle(listing));
   }
@@ -103,6 +114,8 @@
     listEl.innerHTML = state.rendered
       .map(({ listing, regex }, index) => {
         const title = listingTitle(listing);
+        const shortTitle = title.length > 7 ? `${title.slice(0, 7)}...` : title;
+        const price = listingPrice(listing);
         const rarity = ['normal', 'magic', 'rare', 'unique'].includes(listing?.rarity)
           ? listing.rarity
           : 'normal';
@@ -113,7 +126,8 @@
         const busy = state.pending.has(key);
         const travelDisabled = !token || sold;
         return `<article class="rb-row rarity-${esc(rarity)}${sold ? ' is-sold' : ''}" data-rb-row="${index}">
-          <span class="rb-name" title="${esc(title)}">${esc(title)}</span>
+          <span class="rb-name" title="${esc(title)}">${esc(shortTitle)}</span>
+          <span class="rb-price" title="${esc(price)}">${esc(price)}</span>
           <span class="rb-actions">
             <button class="rb-action rb-highlight" type="button" data-rb-highlight="${index}" data-rb-regex="${esc(regex)}"
               title="${regex ? 'Paste highlight regex for this listing' : 'No highlight regex available'}"

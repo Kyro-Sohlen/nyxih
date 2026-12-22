@@ -312,7 +312,8 @@ test('Fontin small caps, white/element values, cyan runes, sockets on art and th
   assert.match(block('.ggg-sockets'), /position:\s*absolute/);
   assert.match(block('.ggg-sockets'), /top:\s*50%;/);
   assert.match(block('.ggg-sockets'), /left:\s*50%;/);
-  assert.match(block('.ggg-sockets'), /flex-direction:\s*column;/);
+  assert.match(block('.ggg-sockets'), /display:\s*grid;/);
+  assert.match(block('.ggg-sockets'), /grid-template-columns:\s*repeat\(2,/);
   assert.match(block('.ggg-socket'), /border-radius:\s*50%;/);
   // The card overrides the base socket size so runes sit on the art without
   // overpowering compact items.
@@ -398,7 +399,7 @@ test('rarity tinting, centred rune sockets, granted skills, league default and O
 
   // Rune sockets overlay the centre of the item art as individual rune sockets
   // (stacked when there are several), not a pill row at the bottom.
-  assert.match(css, /\.ggg-sockets\s*\{[\s\S]*?top:\s*50%;[\s\S]*?left:\s*50%;[\s\S]*?flex-direction:\s*column;/);
+  assert.match(css, /\.ggg-sockets\s*\{[\s\S]*?top:\s*50%;[\s\S]*?left:\s*50%;[\s\S]*?display:\s*grid;/);
   assert.match(css, /\.ggg-sockets\s*\{[\s\S]*?background:\s*transparent;/);
   assert.match(css, /\.ggg-socket\s*\{[\s\S]*?width:\s*32px;[\s\S]*?border-radius:\s*50%;/);
   // Art uses per-class height buckets (fraction of the row, clamped) instead of

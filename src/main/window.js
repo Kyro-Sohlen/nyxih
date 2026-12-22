@@ -587,18 +587,20 @@ function createRegexPaletteWindow({ preloadPath, settings = {}, onBoundsChange =
  * shopping from one seller. It is native (independent of the one-DOM host
  * experiment) so the Travel / Refresh / Highlight input sequence always works.
  */
-function createRapidBuyWindow({ preloadPath, height = RAPID_BUY.height }) {
+function createRapidBuyWindow({ preloadPath, height = RAPID_BUY.height, settings = {}, onBoundsChange = null }) {
   const area = screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).workArea;
-  const width = RAPID_BUY.width;
+  const stored = settings.rapidBuy || {};
+  const width = clamp(Math.round(stored.width || RAPID_BUY.width), RAPID_BUY.minWidth, 900);
   const resolvedHeight = clamp(
-    Math.round(Number(height) || RAPID_BUY.height),
+    Math.round(Number(stored.height) || Number(height) || RAPID_BUY.height),
     RAPID_BUY.minHeight,
     RAPID_BUY.maxHeight
   );
-  const position = placeWindow({
+  const position = placeOnDisplay({
+    x: stored.x,
+    y: stored.y,
     width,
     height: resolvedHeight,
-    area,
     fallback: (workArea) => ({
       x: Math.round((workArea.width - width) / 2),
       y: Math.max(24, Math.round(workArea.height * 0.12))
@@ -630,6 +632,7 @@ function createRapidBuyWindow({ preloadPath, height = RAPID_BUY.height }) {
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());
   win.webContents.setVisualZoomLevelLimits(1, 1).catch(() => {});
+  if (onBoundsChange) rememberPosition(win, onBoundsChange);
   return win;
 }
 

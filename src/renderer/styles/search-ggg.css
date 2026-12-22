@@ -322,7 +322,7 @@
   justify-content: center;
   min-width: 0;
 }
-.ggg-item.art-small .ggg-sockets { gap: 5px; }
+.ggg-item.art-small .ggg-sockets { gap: 5px; grid-template-columns: repeat(2, 20px); }
 .ggg-item.art-small .ggg-socket { width: 20px; height: 20px; }
 .ggg-item.art-small .ggg-socket img { width: 17px; height: 17px; }
 
@@ -332,15 +332,22 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, 32px);
   align-items: center;
+  justify-items: center;
   justify-content: center;
   gap: 10px;
   padding: 0;
   border: 0;
   background: transparent;
   pointer-events: none;
+}
+.ggg-socket.is-centered { grid-column: 1 / -1; }
+.ggg-socket.is-empty {
+  border-color: color-mix(in srgb, var(--text) 36%, transparent);
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--rail-bg) 78%, #000), color-mix(in srgb, var(--rail-bg) 90%, #000));
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / .75), 0 0 0 2px color-mix(in srgb, var(--rail-bg) 55%, transparent);
 }
 .ggg-socket {
   display: grid;
@@ -357,6 +364,11 @@
 }
 .ggg-socket img { width: 29px; height: 29px; object-fit: contain; }
 .ggg-socket-fallback { color: var(--ggg-rune); font: 13px var(--ggg-font); }
+.ggg-socket.is-empty {
+  border-color: color-mix(in srgb, var(--text) 36%, transparent);
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--rail-bg) 78%, #000), color-mix(in srgb, var(--rail-bg) 90%, #000));
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / .75), 0 0 0 2px color-mix(in srgb, var(--rail-bg) 55%, transparent);
+}
 
 /* ---- middle: gold header band + item tooltip ---- */
 .ggg-info {

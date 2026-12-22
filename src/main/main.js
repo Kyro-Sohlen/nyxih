@@ -3854,14 +3854,16 @@ async function openRapidBuyWindow(payload = {}) {
   };
   const height = rapidBuyWindowHeight(listings.length);
   if (!rapidBuyWindow || rapidBuyWindow.isDestroyed()) {
-    rapidBuyWindow = createRapidBuyWindow({ preloadPath: PRELOAD, height });
+    rapidBuyWindow = createRapidBuyWindow({
+      preloadPath: PRELOAD,
+      height,
+      settings: settingsStore.get(),
+      onBoundsChange: (bounds) => settingsStore.update({ rapidBuy: bounds })
+    });
     rapidBuyWindow.on('closed', () => {
       rapidBuyWindow = null;
       rapidBuyState = null;
     });
-  } else {
-    const bounds = rapidBuyWindow.getBounds();
-    rapidBuyWindow.setBounds({ ...bounds, height });
   }
   await showNativeGameWindow(rapidBuyWindow);
   sendWhenReady(rapidBuyWindow, 'nyxih:rapid-buy:show', rapidBuyRendererPayload());
@@ -3908,10 +3910,6 @@ async function refreshRapidBuyWindow() {
     current.url = result.url || current.url || '';
     current.game = result.game || current.game || '';
     current.league = result.league || current.league || '';
-    if (rapidBuyWindow && !rapidBuyWindow.isDestroyed()) {
-      const bounds = rapidBuyWindow.getBounds();
-      rapidBuyWindow.setBounds({ ...bounds, height: rapidBuyWindowHeight(current.listings.length) });
-    }
     return rapidBuyRendererPayload();
   } catch (error) {
     return { ok: false, message: error?.message || 'Could not refresh the search.' };
@@ -9887,6 +9885,7 @@ let priceTrapOk = false;
       ? await rapidBuyWindow.webContents.executeJavaScript(`({
           rows: document.querySelectorAll('.rb-row').length,
           first: document.querySelector('.rb-row .rb-name')?.textContent.trim() || '',
+          firstTitle: document.querySelector('.rb-row .rb-name')?.getAttribute('title') || '',
           actionButtons: document.querySelectorAll('.rb-row .rb-action').length,
           headerLabels: [...document.querySelectorAll('.rb-head-actions button')].map((node) => node.getAttribute('aria-label')),
           visibleButtonText: [...document.querySelectorAll('.rb-head-actions button, .rb-row .rb-action')]
@@ -9898,7 +9897,8 @@ let priceTrapOk = false;
       : { rows: 0 };
     rapidBuySmokeOk =
       rapidState.rows === 3 &&
-      rapidState.first === 'Smoke Breach Tablet' &&
+      rapidState.first === 'Smoke B...' &&
+      rapidState.firstTitle === 'Smoke Breach Tablet' &&
       rapidState.actionButtons === 6 &&
       rapidState.headerLabels.includes('Refresh listings') &&
       rapidState.headerLabels.includes('Open in Trade Search') &&

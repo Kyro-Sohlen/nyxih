@@ -2166,13 +2166,14 @@ function renderResults(result) {
         ? `<div class="ggg-buyout">${esc(`-B/O ${listing.price.amount} ${buyoutCurrency}`)}</div>`
         : '';
     const runes = Array.isArray(listing.runes) ? listing.runes : [];
-    const socketsRow = runes.length
-      ? `<div class="ggg-sockets">${runes
-          .map(
-            (rune) =>
-              `<span class="ggg-socket" title="${esc(rune.typeLine || '')}">${rune.icon ? `<img src="${esc(rune.icon)}" alt="" loading="lazy" />` : `<span class="ggg-socket-fallback">${esc(String(rune.typeLine || '?').slice(0, 1))}</span>`}</span>`
-          )
-          .join('')}</div>`
+    const socketCount = Math.max(Number(listing.sockets) || 0, runes.length);
+    const socketsRow = socketCount
+      ? `<div class="ggg-sockets" data-socket-count="${socketCount}">${Array.from({ length: socketCount }, (_, socketIndex) => {
+          const rune = runes[socketIndex];
+          const centered = socketCount % 2 === 1 && socketIndex === socketCount - 1 ? ' is-centered' : '';
+          if (!rune) return `<span class="ggg-socket is-empty${centered}" title="Empty socket" aria-label="Empty socket"></span>`;
+          return `<span class="ggg-socket${centered}" title="${esc(rune.typeLine || '')}">${rune.icon ? `<img src="${esc(rune.icon)}" alt="" loading="lazy" />` : `<span class="ggg-socket-fallback">${esc(String(rune.typeLine || '?').slice(0, 1))}</span>`}</span>`;
+        }).join('')}</div>`
       : '';
     const isLiveNew = state.liveHitIds.has(listing.id);
     return `<article class="result-card ggg-card rarity-border-${rarity} rarity-frame-${rarity}${isLiveNew ? ' is-live-new' : ''}" data-listing-id="${esc(listing.id || '')}">

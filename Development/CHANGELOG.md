@@ -1,5 +1,29 @@
 # Changelog
 
+## Release 1.0.35 — round 3o addition: corrupted gem +1 Level from Corruption included in gem price level
+
+- `src/main/trade/item-parser.js` gem property parsing now accepts PoE2 annotations (`Level: 21 (augmented)`), recognizes `20 Levels from Gem (Max)` and sums `+1 Level from Corruption (augmented)` (and other non-Gem level bonuses) when a base-gem breakdown is present. `item.gemLevel` is the actual total (**21** for the Tame Beast example), `gemLevelMax` set from the base-gem `(Max)` line. Price Check's gem query already sends `filters.misc_filters.filters.gem_level {min:21,max:21}`, so GGG sees simply gem level 21 — no separate corruption level trade stat required.
+- Regression test added to `price-quality-jewels.test.mjs` with the Tame Beast tooltip; targeted tests7/7. Full suite count now **703**.
+
+## Release 1.0.35 — round 3n: poe.ninja PoE2 character links via raw PoB export; full-tree world cache so dragging never reloads tree tiles; Rapid Buy bounds/name/price; Trade empty socket grid
+
+- **poe.ninja PoE2 support:** `src/main/pob.js` parses `/poe2/builds/<league>/character/<account>/<name>` and `/poe2/profile/<account>/<league>/character/<name>` URLs; resolves the current snapshot via `/poe2/api/data/snapshot-versions?league=...` then fetches `/poe2/api/builds/<version>/character?...` (account `#` or slug, name, overview, timeMachine) and decodes `pathOfBuildingExport` with the existing PoB decoder. Source `poe.ninja`; Update button reuses it. Clear errors for old/unindexed characters or non-character ninja links. Import dialog help updated. Tests mock snapshot+character+code and assert URL parsing/account param.
+- **Tree dragging (fixes world not fully loaded / lag every drag):** added `runtime.worldCache` — an offscreen full-tree bitmap at the current zoom for k≤4 (covers default focus260%). `buildTreeWorldCache()` renders the full tree once at k with hover/search suppressed; `drawTreeArt()` at k≤4 displays/shift this complete bitmap, so panning anywhere is a single drawImage (no blank tiles, no periodic re-render). `drawTreeArtPreview()` uses the world bitmap for instant zoom/pan; dragging at the same zoom never rebuilds it. Zoom changes rebuild once after settling. At >4× falls back to the old viewport scene cache; max zoom-out remains100%. World cache cleared above4×. Verified screenshots at100% show full tree.
+- **Rapid Buy:** new `settings.rapidBuy {x,y,width,height}` defaults/validation; `createRapidBuyWindow` restores saved bounds via `placeOnDisplay` and listens to move/resize via `rememberPosition`; main passes settings + onBoundsChange and no longer overwrites height on open/refresh. Default stored height is null so first open still uses row-count height. Rails: name text is hard-truncated to **7 chars + `...`** (full title in tooltip), fixed 92px name/price columns; fixed `rb-price` shows amount + currency from `listing.price`; CSS font13px. Smoke expectation updated for truncated name+title.
+- **Trade socket visuals:** final listing already had numeric socket count and rune list; renderer now builds exactly `max(listing.sockets, runes.length)` slots in a centered **2-column grid** (odd last slot centered): filled slots use rune icons, remaining slots render dark metallic `.ggg-socket.is-empty` titles “Empty socket”. Fixes hidden empty sockets and the old vertical stack. CSS/test invariants updated for grid layout.
+- **Cached stats refresh for old imports:** `maybeAutoRefreshOldStats(build)` on render (one-time per id) re-fetches old SolvedExile URL builds lacking Strength/Dex/Int with `updateBuildFromSource(null,{silent:true})`, so previously cached old summary fields get the detailed PoB-style sidebar without re-import. Manual Update remains.
+- **Verification 1.0.35:** full tests **703/703**, audit129. Source smoke
+  `source-smoke-round3o2.out` exit0 `SMOKE_OK` 95 shots/0 errors, price273/44ms,
+  Rapid Buy3 rows/6 actions/pass; build preview harness exit0, screenshots
+  verified full tree at100%. Local NSIS `dist\Nyxih-1.0.35-setup.exe`
+  **182,795,116 bytes**; install exit0, installed ProductVersion **1.0.35.0**;
+  packaged builds/overlay/search/rapid-buy/pob/main byte-match. Installed smoke
+  `installed-smoke-round3n.out` exit0 `SMOKE_OK`, 95 shots/0 errors,
+  price310/67ms. After the gem-level fix the installer was rebuilt (182,795,116 bytes) and installed smoke `installed-smoke-round3o.out` passed SMOKE_OK; full suite703/703. poe.ninja live indexing could not be end-to-end checked
+  against a current public character (live snapshot endpoint reachable; test
+  account/character requests returned no current snapshot), mocked full
+  snapshot→pathOfBuildingExport→decode coverage passes.
+
 ## Release 1.0.34 — round 3m: 100% max zoom-out is the fitted whole tree; full cache no drag lag there; detailed cached stats hide missing/zero optional entries (2026-12-22)
 
 - **Zoom limits:** `zoomTreeAt` clamp changed from 0.5..8 to **1..8**

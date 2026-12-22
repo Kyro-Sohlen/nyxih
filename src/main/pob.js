@@ -17,6 +17,7 @@ const MAX_CODE_LENGTH = 2_500_000;
 const MAX_XML_LENGTH = 12_000_000;
 const MAX_SOLVED_JSON_LENGTH = 40_000_000;
 const POBB_ORIGIN = 'https://pobb.in';
+const POENINJA_ORIGIN = 'https://poe.ninja';
 const SOLVEDEXILE_ORIGIN = 'https://app.solvedexile.com';
 const SOLVEDEXILE_RPC_ORIGIN = 'https://auth.solvedexile.com';
 // This is the public, browser-distributed publishable key SolvedExile uses for
@@ -61,6 +62,108 @@ function parsePobbSlug(input) {
   if (parts[0] === 'pob' || parts[0] === 'raw') return null;
   const slug = parts[0];
   return /^[A-Za-z0-9_-]{4,64}$/.test(slug) ? slug : null;
+}
+
+/** Parse a poe.ninja PoE2 character page URL into its indexed character key. */
+function parsePoeNinjaUrl(input) {
+  let url;
+  try {
+    url = new URL(String(input || '').trim());
+  } catch {
+    return null;
+  }
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+  if (url.hostname !== 'poe.ninja' && url.hostname !== 'www.poe.ninja') return null;
+  const parts = url.pathname.split('/').filter(Boolean).map((part) => {
+    try { return decodeURIComponent(part); } catch { return part; }
+  });
+  if (parts[0] !== 'poe2') return null;
+  let league = '';
+  let account = '';
+  let name = '';
+  if (parts[1] === 'builds' && parts[3] === 'character' && parts[2] && parts[4] && parts[5]) {
+    league = parts[2];
+    account = parts[4];
+    name = parts[5];
+  } else if (parts[1] === 'profile' && parts[4] === 'character' && parts[2] && parts[3] && parts[5]) {
+    account = parts[2];
+    league = parts[3];
+    name = parts[5];
+  } else {
+    return null;
+  }
+  if (!/^[A-Za-z0-9_-]{1,100}$/.test(league) || !/^[A-Za-z0-9_-]{1,100}$/.test(name)) return null;
+  if (!account || account.length > 160) return null;
+  return { game: 'poe2', league, account, name, url: url.href };
+}
+
+function poeNinjaHeaders() {
+  return {
+    Accept: 'application/json',
+    'User-Agent': `Nyxih/${APP_VERSION} (Path of Exile companion; +https://github.com/Kyro-Sohlen/nyxih)`
+  };
+}
+
+async function fetchPoeNinjaPob(ref, { fetchImpl = globalThis.fetch } = {}) {
+  if (typeof fetchImpl !== 'function') {
+    return { ok: false, message: 'This app cannot fetch poe.ninja links in this environment.' };
+  }
+  try {
+    const snapshotsResponse = await fetchImpl(
+      `${POENINJA_ORIGIN}/poe2/api/data/snapshot-versions?league=${encodeURIComponent(ref.league)}`,
+      { headers: poeNinjaHeaders() }
+    );
+    if (!snapshotsResponse?.ok) {
+      return { ok: false, message: `poe.ninja returned ${snapshotsResponse ? snapshotsResponse.status : 'no response'} for that build league.` };
+    }
+    const snapshots = await snapshotsResponse.json();
+    const snapshot = Array.isArray(snapshots)
+      ? snapshots.find((entry) => entry?.url === ref.league || entry?.snapshotName === ref.league) || snapshots[0]
+      : null;
+    if (!snapshot?.version || !snapshot?.snapshotName) {
+      return { ok: false, message: 'poe.ninja did not have a current build snapshot for that league.' };
+    }
+    const accountCandidates = [];
+    const withHash = ref.account.replace(/-(\d+)$/, '#$1');
+    if (withHash !== ref.account) accountCandidates.push(withHash);
+    accountCandidates.push(ref.account);
+    let lastStatus = 0;
+    for (const account of accountCandidates) {
+      const params = new URLSearchParams({
+        account,
+        name: ref.name,
+        overview: snapshot.snapshotName,
+        timeMachine: ''
+      });
+      const response = await fetchImpl(
+        `${POENINJA_ORIGIN}/poe2/api/builds/${encodeURIComponent(snapshot.version)}/character?${params}`,
+        { headers: poeNinjaHeaders() }
+      );
+      lastStatus = response?.status || 0;
+      if (!response?.ok) continue;
+      const row = await response.json();
+      const code = typeof row?.pathOfBuildingExport === 'string' ? row.pathOfBuildingExport.trim() : '';
+      if (!code) continue;
+      const decoded = code.startsWith('<') ? { ok: true, xml: code } : decodePobCode(code);
+      if (!decoded.ok) return decoded;
+      return {
+        ...decoded,
+        format: 'pob',
+        source: 'poe.ninja',
+        url: ref.url,
+        name: typeof row?.name === 'string' ? row.name : ''
+      };
+    }
+    return {
+      ok: false,
+      message:
+        lastStatus === 404
+          ? 'poe.ninja has no indexed build snapshot for this character in that league yet.'
+          : `poe.ninja returned ${lastStatus || 'no response'} for that character.`
+    };
+  } catch (error) {
+    return { ok: false, message: `Could not fetch poe.ninja: ${error?.message || 'network error'}` };
+  }
 }
 
 function decodePobCode(code) {
@@ -322,6 +425,14 @@ async function decodePobInput(input, { fetchImpl = globalThis.fetch } = {}) {
     return { ...decoded, format: 'solved', source: 'solvedexile-code', url: null, name: '', meta: null };
   }
 
+  const ninjaRef = parsePoeNinjaUrl(text);
+  if (ninjaRef) {
+    return await fetchPoeNinjaPob(ninjaRef, { fetchImpl });
+  }
+  if (/^https?:\/\/(?:www\.)?poe\.ninja(?:\/|$)/i.test(text)) {
+    return { ok: false, message: 'Paste a poe.ninja PoE2 character page link (…/poe2/builds/<league>/character/<account>/<name> or …/poe2/profile/<account>/<league>/character/<name>).' };
+  }
+
   const slug = parsePobbSlug(text);
   if (slug) {
     if (typeof fetchImpl !== 'function') {
@@ -535,6 +646,8 @@ module.exports = {
   MAX_CODE_LENGTH,
   MAX_XML_LENGTH,
   parsePobbSlug,
+  parsePoeNinjaUrl,
+  fetchPoeNinjaPob,
   decodePobCode,
   decodeSolvedCode,
   parseSolvedExileUrl,

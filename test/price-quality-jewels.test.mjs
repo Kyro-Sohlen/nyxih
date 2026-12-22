@@ -168,3 +168,29 @@ test('OCR tooltip rebuild preserves Corrupted so corrupted uniques are priced as
   assert.equal(parsed.item.name, "Pale Sovereign's Demand");
   assert.equal(parsed.item.corrupted, true);
 });
+
+test('PoE2 corrupted gem includes +1 level from corruption in its total gemLevel', () => {
+  const raw = [
+    'Item Class: Skill Gems',
+    'Rarity: Gem',
+    'Tame Beast',
+    '--------',
+    'Minion, Companion, Persistent, Duration',
+    'Level: 21 (augmented)',
+    '20 Levels from Gem (Max)',
+    '+1 Level from Corruption (augmented)',
+    'Quality: +20% (augmented)',
+    'Cost: 104 Mana',
+    '--------',
+    'Requires: Level 90 (unmet), 157 (unmet) Dex',
+    '--------',
+    'Corrupted',
+    '--------',
+    'Note: ~b/o 8 divine'
+  ].join('\n');
+  const parsed = parseItem(raw, { game: 'poe2' });
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.item.gemLevel, 21);
+  assert.equal(parsed.item.gemLevelMax, true);
+  assert.equal(parsed.item.corrupted, true);
+});

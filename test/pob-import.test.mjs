@@ -14,6 +14,7 @@ const {
   decodePobCode,
   decodePobInput,
   parsePobbSlug,
+  parsePoeNinjaUrl,
   gemItemText,
   inferPobItemClass,
   preparePobItemText
@@ -139,6 +140,34 @@ test('pobb.in links are fetched through the main-process helper and bad links re
   assert.equal(result.source, 'pobb.in');
   assert.deepEqual(calls, ['https://pobb.in/pob/qKp7M0TK22QS']);
   assert.equal((await decodePobInput('not a code at all!')).ok, false);
+});
+
+test('poe.ninja PoE2 character links resolve snapshot and decode the raw PoB export code', async () => {
+  const xml = xmlWith();
+  const code = zlib.deflateSync(Buffer.from(xml, 'utf8')).toString('base64url');
+  const ref = parsePoeNinjaUrl('https://poe.ninja/poe2/builds/standard/character/Example-1234/MyCharacter#items');
+  assert.equal(ref.account, 'Example-1234');
+  assert.equal(ref.name, 'MyCharacter');
+  assert.equal(ref.league, 'standard');
+  assert.equal(parsePoeNinjaUrl('https://poe.ninja/poe2/profile/Example-1234/standard/character/MyCharacter')?.account, 'Example-1234');
+  const calls = [];
+  const result = await decodePobInput('https://poe.ninja/poe2/builds/standard/character/Example-1234/MyCharacter', {
+    async fetchImpl(url) {
+      calls.push(url);
+      if (url.includes('/api/data/snapshot-versions')) {
+        return { ok: true, status: 200, json: async () => [{ url: 'standard', snapshotName: 'standard', version: 'ver123' }] };
+      }
+      return { ok: true, status: 200, json: async () => ({ name: 'MyCharacter', pathOfBuildingExport: code }) };
+    }
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.source, 'poe.ninja');
+  assert.equal(result.format, 'pob');
+  assert.equal(calls.length, 2);
+  assert.match(calls[0], /snapshot-versions\?league=standard/);
+  assert.match(calls[1], /\/poe2\/api\/builds\/ver123\/character\?/);
+  assert.match(calls[1], /overview=standard/);
+  assert.match(calls[1], /account=Example%231234/);
 });
 
 test('PoB gem details synthesize the clipboard shape used by the gem price checker', () => {

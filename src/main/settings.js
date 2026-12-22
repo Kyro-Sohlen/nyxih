@@ -53,6 +53,7 @@ const DEFAULTS = {
   miniTimer: { x: null, y: null },
   // Native trade-search window position.
   searchWindow: { x: null, y: null, width: 1400, height: 900 },
+  rapidBuy: { x: null, y: null, width: 430, height: null },
   marketWindow: { x: null, y: null, width: 1060, height: 760 },
   servicesWindow: { x: null, y: null, width: 1180, height: 820 },
   warAtlasWindow: { x: null, y: null, width: 1280, height: 860 },
@@ -348,6 +349,7 @@ function sanitize(patch) {
   for (const [section, fields] of Object.entries({
     miniTimer: ['x', 'y'],
     searchWindow: ['x', 'y', 'width', 'height'],
+    rapidBuy: ['x', 'y', 'width', 'height'],
     marketWindow: ['x', 'y', 'width', 'height'],
     servicesWindow: ['x', 'y', 'width', 'height'],
     warAtlasWindow: ['x', 'y', 'width', 'height'],

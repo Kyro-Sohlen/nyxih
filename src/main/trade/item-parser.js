@@ -335,12 +335,41 @@ function parseItem(raw, { game = 'poe1' } = {}) {
   const isGem = /\bgems?\b/i.test(String(item.itemClass || ''));
   const properties = sections[1] || [];
   if (isGem) {
+    let parsedLevel = null;
+    let levelFromGem = null;
+    let levelBonus = 0;
     for (const line of properties) {
       const trimmed = line.trim();
-      const level = /^Level:\s*(\d+)(\s*\(Max\))?$/i.exec(trimmed);
+      // PoE2 prints extra annotations here: "Level: 21 (augmented)".
+      const level = /^Level:\s*(\d+)(?:\s*\(([^)]*)\))?/i.exec(trimmed);
       if (level) {
-        item.gemLevel = Number(level[1]);
-        if (level[2]) item.gemLevelMax = true;
+        parsedLevel = Number(level[1]);
+        if (/max/i.test(level[2] || '')) item.gemLevelMax = true;
+      }
+    }
+    // A corrupted gem can gain +1 level from corruption. The game's Level
+    // property includes it, and the breakdown is printed immediately below:
+    //   20 Levels from Gem (Max)
+    //   +1 Level from Corruption (augmented)
+    // Sum the breakdown when present so the price check asks GGG for the
+    // actual total level (for example gem_level 21), not just the base 20.
+    for (const match of raw.matchAll(/^(\d+)\s+Levels?\s+from\s+Gem(?:\s*\(([^)]*)\))?/gim)) {
+      levelFromGem = Number(match[1]);
+      if (/max/i.test(match[2] || '')) item.gemLevelMax = true;
+    }
+    for (const match of raw.matchAll(/^([+-]\d+)\s+Levels?\s+from\s+(.+)$/gim)) {
+      if (/^gem\b/i.test(match[2].trim())) continue;
+      levelBonus += Number(match[1]);
+    }
+    if (levelFromGem !== null) {
+      item.gemLevel = levelFromGem + levelBonus;
+    } else if (parsedLevel !== null) {
+      item.gemLevel = parsedLevel;
+      // If there is no base-gem breakdown but a separate positive bonus is
+      // printed and the Level line was not annotated as already augmented,
+      // include it as well.
+      if (levelBonus && !/^Level:\s*\d+\s*\(augmented\)/im.test(raw)) {
+        item.gemLevel += levelBonus;
       }
     }
   }
