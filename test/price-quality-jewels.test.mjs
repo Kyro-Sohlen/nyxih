@@ -193,4 +193,7 @@ test('PoE2 corrupted gem includes +1 level from corruption in its total gemLevel
   assert.equal(parsed.item.gemLevel, 21);
   assert.equal(parsed.item.gemLevelMax, true);
   assert.equal(parsed.item.corrupted, true);
+  const clientSource = fs.readFileSync(new URL('../src/main/trade/client.js', import.meta.url), 'utf8');
+  assert.match(clientSource, /corrupted: \{ option: corruptedOnly \|\| item\.corrupted \? 'true' : 'false' \}/);
+  assert.match(clientSource, /miscFilters\.gem_level = \{ min: item\.gemLevel, max: item\.gemLevel \}/);
 });

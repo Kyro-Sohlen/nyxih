@@ -3734,11 +3734,15 @@ async function priceGem(
       stats: [{ type: 'and', filters: [] }],
       filters: { type_filters: { filters: { category: { option: category } } } }
     };
+    const miscFilters = {
+      // Corrupted +1 gems are a different product from plain ones at the same
+      // displayed level (the trade gem_level value already includes the +1).
+      corrupted: { option: corruptedOnly || item.corrupted ? 'true' : 'false' }
+    };
     if (!uncut && !support && !metaCategory && Number.isFinite(item.gemLevel)) {
-      query.filters.misc_filters = {
-        filters: { gem_level: { min: item.gemLevel, max: item.gemLevel } }
-      };
+      miscFilters.gem_level = { min: item.gemLevel, max: item.gemLevel };
     }
+    query.filters.misc_filters = { filters: miscFilters };
     const result = await priceWithBody(item, {
       league,
       cacheDir,

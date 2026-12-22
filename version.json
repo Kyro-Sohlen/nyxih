@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.35",
+  "latestAppVersion": "1.0.36",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-22",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.35 — poe.ninja PoE2 character links import/update through their raw PoB export; full-tree world cache removes drag reload lag; Rapid Buy remembers size/position and shows truncated names with fixed price; Trade listings show every socket in the correct grid including empty sockets; detailed cached stats auto-refresh for old SolvedExile imports.",
+  "notes": "Nyxih 1.0.36 — Corrupted gem price checks now use the total gem level (base gem levels plus +1 Level from Corruption) together with the corrupted filter, separating corrupted +1 gems from plain gems. Includes all 1.0.35 additions: poe.ninja character imports, full-tree world cache dragging, Rapid Buy persistence/name/price, empty socket grid visuals and detailed cached stats.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.35-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.35-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.36-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.36-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

@@ -1,5 +1,19 @@
 # Changelog
 
+## Release 1.0.36 — round 3p: PoE2 gem price checks add corrupted true/false alongside total gem_level
+
+- Follow-up to the +1 corruption level fix: the PoE2 gem fast path was sending
+  only `gem_level`, so a corrupted +1 gem was compared against uncorrupted
+  gems at the same displayed level (GGG's `gem_level` value already includes
+  the corruption bonus). `priceGem` now sends `misc_filters.corrupted`
+  (`true` for corrupted items/`corruptedOnly`, otherwise `false`) alongside
+  the exact total `gem_level`. A level16 `15 from Gem +1 from Corruption` gem
+  therefore searches corrupted level16 listings, separate from plain
+  uncorrupted level16 gems. (GGG still has no separate filter for the source
+  of the +1; corrupted=true + the total level is the closest trade query.)
+- Test now also asserts the PoE2 corrupted filter and exact `gem_level` sent
+  path.
+
 ## Release 1.0.35 — round 3o addition: corrupted gem +1 Level from Corruption included in gem price level
 
 - `src/main/trade/item-parser.js` gem property parsing now accepts PoE2 annotations (`Level: 21 (augmented)`), recognizes `20 Levels from Gem (Max)` and sums `+1 Level from Corruption (augmented)` (and other non-Gem level bonuses) when a base-gem breakdown is present. `item.gemLevel` is the actual total (**21** for the Tame Beast example), `gemLevelMax` set from the base-gem `(Max)` line. Price Check's gem query already sends `filters.misc_filters.filters.gem_level {min:21,max:21}`, so GGG sees simply gem level 21 — no separate corruption level trade stat required.
