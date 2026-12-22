@@ -121,6 +121,7 @@ test('PoE2 ships official GGG/PoB tree art sheets and exact connection-orbit met
   assert.ok(iconPaths > 5350, 'current nodes reference the icon sprite sheet');
   assert.equal(tree.officialNamedNodes, 5421, 'nodes come from the named rows of the official GGG export');
   assert.equal(tree.officialPlaceholderNodes, 172, 'unnamed unreleased placeholder records are excluded');
+  assert.equal(tree.campaignNodes, 19, 'campaign stat/quest reward nodes restored around the central portrait');
   assert.match(tree.source, /GGG official grindinggear\/poe2-skilltree-export data\.json/);
   assert.ok(masteryNodes.filter((node) => manifest.sheets.mastery.sprites[node[12]]).length > 300, 'mastery patterns resolve in the official sheet');
   assert.ok(tree.nodes.find((node) => node[4] === 'Avatar of Fire')[11].endsWith('KeystoneAvatarOfFire.dds'));
@@ -128,8 +129,8 @@ test('PoE2 ships official GGG/PoB tree art sheets and exact connection-orbit met
   assert.equal(manifest.sheets.frame.sprites.LichFrameLargeNormal[3], 204, 'official ascendancy notable frame is used');
   assert.equal(manifest.sheets.frame.sprites.AscendancyMiddle[2], 90, 'ascendancy start medallion overlay is mapped');
   assert.ok(tree.nodes.every((node) => node[13] === null || typeof node[13].alloc === 'string'));
-  assert.equal(tree.nodes.find((node) => node[0] === 7753), undefined, 'legacy PoB-only tattoo node is not injected into the official GGG tree');
-  assert.ok(tree.nodes.every((node) => node[15] === false), 'official export carries no legacy quest-reward disc flags');
+  assert.equal(tree.nodes.find((node) => node[0] === 7753)[15], true, 'campaign stat node is restored with its quest-reward disc flag');
+  assert.equal(tree.nodes.filter((node) => node[15] === true).length, 19, 'only the 19 in-game campaign stat nodes are restored from PoB2 art reference');
   assert.ok(tree.edges.some((edge) => edge.length >= 3 && edge[2] !== 0), 'official connection.orbit values are preserved for curved connectors');
   assert.ok(tree.edges.some((edge) => edge.length === 5 && Number.isFinite(edge[3]) && Number.isFinite(edge[4])), 'official precomputed orbitX/orbitY centres are carried for curved edges');
 });

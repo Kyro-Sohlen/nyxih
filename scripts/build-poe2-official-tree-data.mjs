@@ -61,7 +61,7 @@ const ascendancyName = (node) => {
   return start?.name || node.ascendancyId;
 };
 
-const packed = nodes.map((node) => {
+let packed = nodes.map((node) => {
   const ref = refNodes[String(node.skill)] || {};
   const kind = kindValue.get(Number(node.skill));
   const id = Number(node.skill);
@@ -85,6 +85,15 @@ const packed = nodes.map((node) => {
     ref.connectionArt || ''
   ];
 });
+// Campaign stat/quest-reward nodes around the central class portrait are not
+// in GGG's tree export but do exist in game/PoB2 1_0. Merge the 19
+// `isQuestReward` rows (with their art and old centre-ring coordinates) from
+// our PoB2 reference; the three removed legacy ascendancy nodes are NOT
+// restored because official GGG data has their current replacements.
+const campaign = JSON.parse(fs.readFileSync(path.join(root, 'data', 'poe2', 'campaign-nodes.json'), 'utf8'));
+const officialIds = new Set(packed.map((row) => row[0]));
+const campaignRows = (campaign.nodes || []).filter((row) => row[15] === true && !officialIds.has(row[0]));
+packed = packed.concat(campaignRows);
 
 // Official `out` edges are the canonical undirected graph. Apply PoB2's
 // PassiveTree connector-eligibility rules (no OnlyImage/ClassStart endpoints,
@@ -162,6 +171,8 @@ const output = {
   sourceTree: official.tree || 'Default',
   officialNamedNodes: nodes.length,
   officialPlaceholderNodes: officialNodes.length - nodes.length,
+  campaignNodes: campaignRows.length,
+  ascendancyAnchors: reference.ascendancyAnchors || {},
   bounds: { minX, minY, maxX, maxY },
   kinds,
   groups,
@@ -175,7 +186,7 @@ const output = {
 };
 fs.writeFileSync(path.join(root, 'data', 'poe2', 'passive-tree-dots.json'), JSON.stringify(output));
 console.log(
-  `wrote data/poe2/passive-tree-dots.json from OFFICIAL GGG data.json: ${packed.length} named nodes (skipped ${officialNodes.length - nodes.length} unnamed placeholders), ` +
+  `wrote data/poe2/passive-tree-dots.json from OFFICIAL GGG data.json: ${nodes.length} named nodes (skipped ${officialNodes.length - nodes.length} unnamed placeholders) + ${campaignRows.length} restored campaign nodes = ${packed.length}, ` +
     `${edges.size} edges, ${connectionRows.length} directed connectors (${filteredEdges} out rows), ${groups.filter(Boolean).length} groups; ` +
     `${JSON.stringify(kindCounts)}; ${(fs.statSync(path.join(root, 'data', 'poe2', 'passive-tree-dots.json')).size / 1024).toFixed(0)} KiB`
 );

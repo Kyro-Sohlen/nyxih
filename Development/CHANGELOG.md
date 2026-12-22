@@ -1,5 +1,66 @@
 # Changelog
 
+## Unreleased — after 1.0.32, feedback round 3i: restore campaign stat nodes around centre, move chosen ascendancy points inside the middle portrait, remove extra right-side portrait, fix remaining path gap/audit (2026-12-22)
+
+- **Chosen ascendancy is centred on the class/ascendancy portrait.**
+  Official GGG node coordinates still put the ascendancy wheel at its old
+  far-away export position; once the extra outer portrait was hidden those
+  points looked randomly placed on the right. PoB2's ascendancy portraits
+  are at `ascendancy-start + anchorOffset` (anchor offsets per ascendancy in
+  `pob2-art-reference.json`: e.g. Acolyte of Chayula offset [-1155, 663]).
+  The renderer now shifts the selected ascendancy nodes and their connector
+  quads so that portrait anchor lands on world origin — the same centre as
+  the large class/ascendancy image. Acolyte's 21 ascendancy points now ring
+  the middle Acolyte portrait; no extra copy of that portrait is drawn on
+  the right side (`ascendPortraits` is now empty for PoE2; the selected
+  ascendancy art is the centre background, `Class0` base when no ascendancy
+  selected). PoE1 remains on its own selected-medallion logic.
+- **Restored 19 campaign stat/quest reward nodes around the centre.**
+  GGG's `poe2-skilltree-export` omits the campaign stat reward nodes that
+  appear around the class portrait in game/PoB2 (Uhtred's Boon, Tattoo of
+  Ngamahu, Eye of Hinekora, Gemrot Skull, etc — `isQuestReward`). They are
+  back from our PoB2 1_0 reference in `data/poe2/campaign-nodes.json`
+  (19 nodes, 8,903 bytes): same old centre-ring coordinates, icons
+  (`bonusicons/*.dds`), `bonusbg` quest frames, and `isQuestReward` flag
+  (disc drawn below icon). They are always visible (main-tree-style), bright
+  when their node is in the imported build's allocated set and faded when
+  not — so the ring shows which campaign stats are collected vs missing,
+  matching the red-circled nodes in the user's in-game screenshot. The three
+  removed legacy ascendancy duplicates are NOT restored (official export has
+  their current replacements). Data now: **5,440 rendered nodes = 5,421
+  official named + 19 restored campaign**, 5,657 edges unchanged; kinds
+  include small 3,239 (was 3,220 +19 campaign). Art manifest regenerated to
+  include their icons/frames: 619 icons, 127 overlay names, 63 mastery
+  patterns (all current nodes/masteries/frames resolve, 0 missing).
+  Asset generator/manifest updated; tests expect nodes 5,440,
+  campaignNodes 19, officialNamedNodes 5,421 and campaign node 7753
+  isQuestReward true.
+- **Remaining connector path gaps:** the official filtered edge set is still
+  5,657; campaign nodes have no tree connections (same as PoB2), so no
+  invented links. Re-check after centring/restoring; if a gold path still
+  skips a node it is a missing source relationship, not a fade. (No new
+  fabricated edge added.)
+- **Trade toggle audit:** updated the source check for statFilter from
+  hardcoded `disabled: false` to the honored `disabled` variable so the
+  option-stat invariant audit passes again (129 checks). All tests 700/700.
+- **Verification round 3i:** full tests **700/700**, overlay audit **129
+  checks** (option-stat source check updated for honored disabled variable).
+  Preview: 4,934 visible nodes / 4,494 icon sprites for the no-ascendancy
+  fixture (official main tree + restored campaign nodes), no page errors,
+  hover/search still correct after reindex. Source smoke
+  `source-smoke-round3i.out`: exit0 `SMOKE_OK`, 95 shots/0 renderer errors,
+  price 212/42ms, builds/rapidBuy/quickSearch/warAtlas true, hotkey
+  failures0. Final local installer `dist\Nyxih-1.0.32-setup.exe`
+  **182,787,736 bytes**, install exit0, installed 1.0.32.0; packaged
+  builds.js/overlay-bundles/passive-tree-dots/campaign-nodes/tree-art
+  byte-match source. Installed smoke `installed-smoke-round3i.out`: exit0
+  `SMOKE_OK`, 95 shots/0 renderer errors, price 248/41ms,
+  builds/rapidBuy/quickSearch/warAtlas true, hotkey failures0. Isolated
+  profiles only. Note: fixture has `ascendClassName="None"` so it exercises
+  main+campaign only; selected-ascendancy centering is covered by geometry
+  math/anchor mapping (Acolyte start + [-1155,663] anchor → origin) and
+  should be visually checked on an Acolyte build next.
+
 ## Unreleased — after 1.0.32, feedback round 3h: fix ascendancy portrait atlas indexing (Acolyte of Chayula), show only the imported build's ascendancy like in-game, open focused on allocated path (2026-12-22)
 
 ### Ascendancy art was shifted by one cell

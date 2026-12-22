@@ -1617,6 +1617,25 @@ function wireTreeArt(build) {
     if (inferred) activeAscLower = inferred;
   }
   entries = entries.filter((entry) => !entry.ascendancyName || entry.ascendancyName.toLowerCase() === activeAscLower);
+  // In game the chosen ascendancy tree is drawn around the central class
+  // portrait, not at its raw far-away export wheel position. Re-centre its
+  // start-anchored cluster on world origin (the class portrait centre).
+  let activeAscShift = null;
+  if (!isPoe1 && activeAscLower) {
+    const anchorKey = Object.keys(tree.ascendancyAnchors || {}).find((key) => key.toLowerCase() === activeAscLower);
+    const anchor = anchorKey ? tree.ascendancyAnchors[anchorKey] : null;
+    const startEntry = entries.find((entry) => entry.kind === 5 && entry.ascendancyName.toLowerCase() === activeAscLower);
+    if (anchor && startEntry) {
+      const shiftX = -(Number(startEntry.node[1]) + anchor[0]) * scale;
+      const shiftY = -(Number(startEntry.node[2]) + anchor[1]) * scale;
+      activeAscShift = { x: shiftX, y: shiftY };
+      for (const entry of entries) {
+        if (entry.ascendancyName.toLowerCase() !== activeAscLower) continue;
+        entry.x += shiftX;
+        entry.y += shiftY;
+      }
+    }
+  }
   // Filtering removes other-class ascendancy nodes, so re-number the visible
   // entries. Hover/search/tooltip all address entries by this array index;
   // leaving the original catalogue indices here made hover show the wrong
@@ -1733,25 +1752,8 @@ function wireTreeArt(build) {
       backgroundDef?.sprites?.[selectedAsc?.sprite || 'Class0'] ||
       backgroundDef?.sprites?.Class0 ||
       null;
-    for (const [classKey, classInfo] of Object.entries(art.classGroups || {})) {
-      const classArt = art.classBackgrounds?.[classKey];
-      if (!classArt) continue;
-      for (const asc of classInfo.ascendancies || []) {
-        // In-game passive UI only shows the imported build's own ascendancy;
-        // never render the other two/three ascendancy wheels or portraits.
-        if (!selectedAsc || asc.name !== selectedAsc.name) continue;
-        const sprite = classArt.sprites?.[asc.sprite];
-        if (!sprite) continue;
-        ascendPortraits.push({
-          name: asc.name,
-          x: mapX(asc.x),
-          y: mapY(asc.y),
-          sprite,
-          image: imageFor(classArt.file),
-          selected: Boolean(selectedAsc && asc.name === selectedAsc.name)
-        });
-      }
-    }
+    // The selected ascendancy art is the centre portrait above (in-game does
+    // not also draw an extra copy at the old outer-wheel portrait position).
   } else {
     if (backgroundDef) {
       const bgImage = imageFor(backgroundDef.file);
@@ -1860,7 +1862,18 @@ function wireTreeArt(build) {
     // Hide connector quads belonging to other-class ascendancy subgraphs too;
     // their nodes are filtered out above.
     const visibleHashes = new Set(entries.map((entry) => entry.hash));
-    connectorRenders = connectorRenders.filter((connector) => visibleHashes.has(connector.from) && visibleHashes.has(connector.to));
+    const ascHashes = activeAscLower
+      ? new Set(entries.filter((entry) => entry.ascendancyName.toLowerCase() === activeAscLower).map((entry) => entry.hash))
+      : new Set();
+    connectorRenders = connectorRenders
+      .filter((connector) => visibleHashes.has(connector.from) && visibleHashes.has(connector.to))
+      .map((connector) => {
+        if (!activeAscShift || (!ascHashes.has(connector.from) && !ascHashes.has(connector.to))) return connector;
+        return {
+          ...connector,
+          verts: connector.verts.map((value, index) => value + (index % 2 === 0 ? activeAscShift.x : activeAscShift.y))
+        };
+      });
   }
   treeRuntime = {
     mode: 'art',

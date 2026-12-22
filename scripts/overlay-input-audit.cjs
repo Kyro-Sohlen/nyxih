@@ -635,7 +635,7 @@ check(
       // group type (AND/NOT/COUNT/IF/WEIGHTED SUM) goes through it.
       service.includes("function statFilter(stat, groupType = 'and') {") &&
       service.includes("if (rawId.includes('|')) {") &&
-      service.includes('return { id: rawId, disabled: false, hide: false };') &&
+      service.includes('return { id: rawId, disabled, hide: false };') &&
       service.includes('function buildStatGroup(group)') &&
       service.includes('for (const stat of Array.isArray(group.filters) ? group.filters : []) {') &&
       // Listing queries / Open in trade: full id, empty value object.

@@ -59,7 +59,9 @@ test('PoE1 ships the full PoB/GGG passive tree design: art sheets, class backgro
   assert.ok(poe2.classGroups.witch.ascendancies.some((asc) => asc.name === 'Infernalist'));
   const tree2 = json('data/poe2/passive-tree-dots.json');
   assert.equal(tree2.treeVersion, '1_0');
-  assert.equal(tree2.nodes.length, 5421, 'official GGG named-node count (172 unnamed placeholders filtered)');
+  assert.equal(tree2.nodes.length, 5440, 'official GGG named nodes (5421) plus 19 restored campaign stat nodes');
+  assert.equal(tree2.campaignNodes, 19, 'campaign stat nodes restored around the central class portrait');
+  assert.equal(tree2.officialNamedNodes, 5421, 'official GGG named-node count (172 unnamed placeholders filtered)');
   assert.equal(tree2.edges.length, 5657, 'official GGG edges after PoB connector-eligibility filter');
   const byId2 = new Map(tree2.nodes.map((node) => [node[0], node]));
   assert.deepEqual(byId2.get(2211).slice(1, 3), [10100.9, -2641.72], 'Herald Damage official x/y from GGG export');
