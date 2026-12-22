@@ -1,5 +1,99 @@
 # Changelog
 
+## Unreleased — after 1.0.32, feedback round 3e: use the installed current PoB2 DDS tree assets + target sizes, restore centre stat/boon circles, cache static scene for hover performance (2026-12-22)
+
+### User feedback
+
+- Small nodes still looked like clipped squares rather than round node art;
+  the area around the central class/ascendancy portrait showed empty circles
+  instead of the stat/boon icons shown in game and PoB2; Nyxih's tree was
+  laggy while PoB's is smooth.
+
+### Root causes found
+
+- The installed **Path of Building Community (PoE2)** has a newer
+  `TreeData/1_0` (updated 21 Dec 2026) than our old `.tools/poe2-pob-v0.26.0`
+  copy: **10 classes including Druid**, 5,443 nodes, and DDS texture-array art
+  (`skills_64_64`, `skills_128_128`, thick `group-background_168_172` etc).
+  The old webp `frame.webp` rings were too thin and the old generic kind
+  frames/icons were the wrong size. New PoB2 draws the new DDS art at
+  `GetNodeTargetSize` dimensions (Normal base 37 / overlay 54, ascendancy
+  normal 37/80, ascendancy notable 54/100, notable 54/80, keystone 82/120,
+  socket 76, OnlyImage 380, ascendancy-start overlay 50, quest-reward
+  72/80). Our renderer had been drawing old 49/68px webp sprites at natural
+  sizes: icon squares protruded beyond the thin rings or were under-sized.
+- **Empty circles around the centre:** those rings are the new PoB2
+  `quest-reward` boon/tattoo art (`isQuestReward`: 19 nodes around the class
+  start). PoB2 draws their solid disc **below** the icon; we drew the frame
+  after the icon, covering it. Fixed draw order for quest rewards.
+- **Lag:** every hover/search pointer move re-rendered the whole static tree
+  (backgrounds + thousands of icon/frame drawImage calls). Static scene is
+  now cached to an offscreen canvas keyed by canvas size + zoom + pan; hover
+  and search blit that cached scene and only draw a handful of highlight
+  rings. Zoom/pan/resize/build invalidate the cache.
+
+### Changes
+
+- **New installed-PoB2 data source (`scripts/build-poe2-pob-tree-data.mjs`):**
+  reads installed
+  `%APPDATA%\Path of Building Community (PoE2)\TreeData\1_0\tree.lua`
+  directly (not the older .tools copy, and not `tree.json`, whose `groups`
+  array is off by one relative to node `group` in this install — it produced
+  33k-unit garbage connectors). Output
+  `data/poe2/passive-tree-dots.json`: **5,442 visible nodes / 5,657
+  connectors / 2,036 groups**, 3,241 small, 1,326 notable, 38 keystone, 434
+  mastery OnlyImage, 66 jewels, 26 ascendancy starts, 305 attributes, 6
+  class starts; 727 explicit `nodeOverlay` rows in new per-class names
+  (`PathfinderFrameSmall…`, `LichFrameLarge…`, `Oracle…`, etc.); 19
+  `isQuestReward` flags in row[15]. Uses `tree.lua`'s exact orbit
+  values/angles and connection orbits; max connector 2,256, 0 over 3,000.
+- **New DDS → WebP asset pipeline
+  (`scripts/build-poe2-pob-dds-assets.mjs` + `scripts/pob2_dds_to_webp.py`):**
+  decompresses the installed `.dds.zst` arrays and composes browser-ready
+  atlases under `src/renderer/assets/tree-poe2/`:
+  `pob2-icons.webp` 1200×1200 (621 unique icons, 604 icons including all 19
+  quest/boon icons; 48px cells), `pob2-frames.webp` 1392×1160 (127 official
+  overlay names / 27 layers including thick class-specific ascendancy
+  frames), `pob2-mastery.webp` 1710×1504 (68 new mastery patterns),
+  `pob2-class-<class>.webp` (10 class sheets, 37 background/ascendancy
+  layers at 640px, logical 1500), `pob2-bgtree.webp` (BGTree/BGTreeActive,
+  1024px, logical 2000). `data/poe2/tree-art.json` now describes these DDS
+  atlases (`67 KiB`). Old webp sheets are no longer referenced.
+- **Renderer (`builds.js`):** uses the new manifest sheet files generically;
+  supports sprites with logical display dimensions (backgrounds at 1500,
+  mastery at 380 while their atlas cells are smaller); new
+  `drawTreeArtSized()` draws each node's icon/frame at PoB2's exact target
+  sizes; frames come from the new class-specific explicit overlay names or
+  type defaults; quest-reward overlays are drawn below their icons;
+  sockets/ascend/class starts keep the PoB2 behavior. Full alpha node art
+  plus thick DDS rings = proper round medallions around nodes AND around the
+  centre class portrait (boon/tattoo icons now visible).
+- **Performance:** static scene cache (`runtime.sceneCache`) plus lightweight
+  ring overlay. Preview/smoke interactions no longer redraw 10k+ sprites on
+  every pointer move.
+
+### Verification (round 3e)
+
+- Unit tests **699/699** after updating PoE2 assertions to installed current
+  data (5,442 nodes / 5,657 edges / 10 classes incl. Druid / 434 masteries /
+  127 frame names / 68 mastery patterns / 621 icons / `.dds` paths / quest
+  reward flag / class-specific overlay names); audit **129**. Preview:
+  5,442 nodes, 4,976 icon sprites, 434 mastery art, 82 allocated, 81
+  allocated edges, no page errors; zoom screenshot shows round node
+  medallions and filled rings around center class background (quest/boon
+  icons now visible around the portrait).
+- **Source smoke (`source-smoke-round3e.out`):** exit 0, `SMOKE_OK`, **95
+  shots / 0 renderer errors**, price 214/43ms, builds/rapidBuy/quickSearch/
+  warAtlas true, hotkey failures 0. Local rebuild produced
+  `dist\Nyxih-1.0.32-setup.exe` **170,434,774 bytes**, silent install exit 0,
+  installed 1.0.32.0; packaged `builds.js`, `overlay-bundles.js`, exact PoE2
+  tree data/manifest and new `pob2-icons.webp` / `pob2-frames.webp` byte-match
+  source. **Installed smoke (`installed-smoke-round3e2.out`):** exit 0,
+  `SMOKE_OK`, **95 shots / 0 renderer errors**, price 208/33 ms,
+  buildsSmokeOk/rapidBuySmokeOk/quickSearchOk/warAtlasOk true, hotkey failures
+  0. (The first installed run hit an unrelated N-lens focus-poll timing flake;
+  a fresh-profile rerun passed.) Isolated smoke profiles only.
+
 ## Unreleased — after 1.0.32, feedback round 3d: PoE2 official per-node frames/overlays, full-brightness small nodes, ascendancy clusters visible (2026-12-22)
 
 ### User feedback

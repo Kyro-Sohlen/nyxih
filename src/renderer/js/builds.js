@@ -1043,12 +1043,14 @@ function treeArtFilesFor(build, manifest) {
     if (background?.file) files.push(background.file);
     return files;
   }
-  const files = ['skills.webp', 'frame.webp', 'group-background.webp', 'mastery-effect-active.webp'];
-  const background = manifest?.classBackgrounds?.[cls];
-  if (background?.file) files.push(background.file);
-  // PoB2's full tree draws every ascendancy portrait around the wheel, even
-  // the ones belonging to other classes. Load all class art sheets so the
-  // satellite ascendancy clusters have their real medallion backgrounds.
+  // PoB2's DDS-derived manifest has a variable set of atlas files (icons,
+  // round frames, mastery patterns, BGTree ring). Load every sheet listed by
+  // the manifest, plus all class background sheets (all ascendancy portraits
+  // are drawn around the wheel).
+  const files = [];
+  for (const sheet of Object.values(manifest?.sheets || {})) {
+    if (sheet?.file && !files.includes(sheet.file)) files.push(sheet.file);
+  }
   for (const definition of Object.values(manifest?.classBackgrounds || {})) {
     if (definition?.file && !files.includes(definition.file)) files.push(definition.file);
   }
@@ -1425,6 +1427,7 @@ function wireTreeArt(build) {
     let frameSprite = null;
     let frameImage = null;
     let startSprite = null;
+    const socketArtFlag = !isPoe1 && Boolean(node[14]);
     if (isPoe1) {
       if (kind === 3) {
         iconSprite = art.sheets.mastery?.sprites?.[icon] || null;
@@ -1482,7 +1485,7 @@ function wireTreeArt(build) {
       // icon/frame; ascendancy starts draw only AscendancyMiddle; sockets
       // use their overlay sprite as the base art (not icon+frame).
       const overlay = node[13] || null;
-      const socketArt = Boolean(node[14]);
+      const socketArt = socketArtFlag;
       if (kind === 7) {
         // The class illustration behind the tree is the class-start art.
       } else if (kind === 5) {
@@ -1491,7 +1494,7 @@ function wireTreeArt(build) {
       } else if (kind === 3) {
         iconSprite = art.sheets.skills?.sprites?.[icon] || null;
         activeSprite = art.sheets.mastery?.sprites?.[active] || null;
-      } else if (socketArt) {
+      } else if (socketArtFlag) {
         const frameName = isAllocated
           ? (overlay?.alloc || 'JewelFrameAllocated')
           : (overlay?.unalloc || 'JewelFrameUnallocated');
@@ -1515,6 +1518,40 @@ function wireTreeArt(build) {
       .trim();
     if (!similarKey) similarKey = `name:${String(node[4] || '').toLowerCase()}`;
     const assetScale = isPoe1 ? 1.33 : 1;
+    let baseWidth = 0;
+    let baseHeight = 0;
+    let frameWidth = 0;
+    let frameHeight = 0;
+    if (!isPoe1) {
+      // PoB2 PassiveTree:GetNodeTargetSize — DDS icons/frames are high-res
+      // but are drawn at these official target sizes.
+      if (kind === 5) {
+        frameWidth = frameHeight = 50;
+      } else if (kind === 0 && ascendancyName) {
+        baseWidth = baseHeight = 37;
+        frameWidth = frameHeight = 80;
+      } else if (socketArtFlag) {
+        const size = kind === 4 ? 76 : 80;
+        baseWidth = baseHeight = size;
+      } else if (ascendancyName) {
+        baseWidth = baseHeight = 54;
+        frameWidth = frameHeight = 100;
+      } else if (node[15]) {
+        baseWidth = baseHeight = 72;
+        frameWidth = frameHeight = 80;
+      } else if (kind === 1) {
+        baseWidth = baseHeight = 54;
+        frameWidth = frameHeight = 80;
+      } else if (kind === 3) {
+        baseWidth = baseHeight = 380;
+      } else if (kind === 2) {
+        baseWidth = baseHeight = 82;
+        frameWidth = frameHeight = 120;
+      } else if (kind === 0 || kind === 6) {
+        baseWidth = baseHeight = 37;
+        frameWidth = frameHeight = 54;
+      }
+    }
     const ringWidth = activeSprite
       ? activeSprite[2]
       : isPoe1
@@ -1540,6 +1577,11 @@ function wireTreeArt(build) {
       frameImage,
       startSprite,
       suppressFallback: kind === 5 || (!isPoe1 && kind === 7),
+      isQuestReward: !isPoe1 && Boolean(node[15]),
+      baseWidth,
+      baseHeight,
+      frameWidth,
+      frameHeight,
       assetScale,
       ascendancyName,
       dimAsc,
@@ -1764,10 +1806,10 @@ function wireTreeArt(build) {
         frame: imagesBySheet.frame
       }
     : {
-        skills: imageFor('skills.webp'),
-        frame: imageFor('frame.webp'),
-        mastery: imageFor('mastery-effect-active.webp'),
-        groupBackground: imageFor('group-background.webp'),
+        skills: imagesBySheet.skills,
+        frame: imagesBySheet.frame,
+        mastery: imagesBySheet.mastery,
+        groupBackground: imagesBySheet.groupBackground,
         background: imageFor(backgroundDef?.file)
       };
   treeRuntime = {
@@ -1891,9 +1933,19 @@ function resizeTreeArtCanvas() {
 
 function drawTreeArtCrop(ctx, image, rect, x, y, scale, alpha = 1) {
   if (!image || !rect || !image.naturalWidth) return;
+  const [sx, sy, sw, sh, logicalW, logicalH] = rect;
+  const dw = (logicalW || sw) * scale * 2;
+  const dh = (logicalH || sh) * scale * 2;
+  ctx.globalAlpha = alpha;
+  ctx.drawImage(image, sx, sy, sw, sh, x - dw / 2, y - dh / 2, dw, dh);
+  ctx.globalAlpha = 1;
+}
+
+function drawTreeArtSized(ctx, image, rect, x, y, scale, width, height, alpha = 1) {
+  if (!image || !rect || !width || !height) return;
   const [sx, sy, sw, sh] = rect;
-  const dw = sw * scale * 2;
-  const dh = sh * scale * 2;
+  const dw = width * scale * 2;
+  const dh = height * scale * 2;
   ctx.globalAlpha = alpha;
   ctx.drawImage(image, sx, sy, sw, sh, x - dw / 2, y - dh / 2, dw, dh);
   ctx.globalAlpha = 1;
@@ -2037,8 +2089,16 @@ function drawTreeArt() {
   const cw = canvas.width;
   const ch = canvas.height;
   const isPoe1 = runtime.game === 'poe1';
+  const sceneKey = `${cw}x${ch}|${treeView.k.toFixed(5)}|${treeView.tx.toFixed(2)}|${treeView.ty.toFixed(2)}`;
+  let cachedScene = runtime.sceneCache?.key === sceneKey ? runtime.sceneCache.canvas : null;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, cw, ch);
+  if (cachedScene) {
+    // Hover/search only changes highlight rings: reuse the expensive static
+    // tree render (5k DDS icons/frames/connectors) instead of redrawing it on
+    // every pointer move. The key above invalidates on resize/zoom/pan/build.
+    ctx.drawImage(cachedScene, 0, 0);
+  } else {
   const bg = ctx.createRadialGradient(cw * 0.5, ch * 0.49, 0, cw * 0.5, ch * 0.49, Math.max(cw, ch) * 0.7);
   bg.addColorStop(0, isPoe1 ? '#12100d' : '#13131a');
   bg.addColorStop(0.52, isPoe1 ? '#0b0907' : '#0a0c11');
@@ -2161,6 +2221,12 @@ function drawTreeArt() {
       continue;
     }
     const dim = entry.dimAsc ? 0.3 : 1;
+    const poe2Frame = entry.allocated ? entry.frameAlloc : entry.frameNormal;
+    // PoB2 draws solid quest-reward discs *below* the icon. Drawing the
+    // overlay on top would hide the reward icon and leave an empty medallion.
+    if (!isPoe1 && entry.isQuestReward && poe2Frame) {
+      drawTreeArtSized(ctx, images.frame, poe2Frame, entry.x, entry.y, scale, entry.frameWidth, entry.frameHeight, dim);
+    }
     if (entry.iconSprite) {
       if (isPoe1 && entry.iconImage) {
         drawTreeArtCrop(
@@ -2173,7 +2239,17 @@ function drawTreeArt() {
           dim
         );
       } else if (!isPoe1) {
-        drawTreeArtCrop(ctx, entry.iconImage || images.skills, entry.iconSprite, entry.x, entry.y, scale, dim);
+        drawTreeArtSized(
+          ctx,
+          entry.iconImage || images.skills,
+          entry.iconSprite,
+          entry.x,
+          entry.y,
+          scale,
+          entry.baseWidth,
+          entry.baseHeight,
+          dim
+        );
       }
     } else if (!entry.suppressFallback) {
       ctx.beginPath();
@@ -2196,9 +2272,37 @@ function drawTreeArt() {
         );
       }
     } else {
-      const frame = entry.allocated ? entry.frameAlloc : entry.frameNormal;
-      if (frame) drawTreeArtCrop(ctx, images.frame, frame, entry.x, entry.y, scale, dim);
+      const frame = entry.isQuestReward ? null : poe2Frame;
+      if (frame) {
+        drawTreeArtSized(
+          ctx,
+          images.frame,
+          frame,
+          entry.x,
+          entry.y,
+          scale,
+          entry.frameWidth,
+          entry.frameHeight,
+          dim
+        );
+      }
     }
+  }
+  }
+  if (!cachedScene) {
+    const snapshot = document.createElement('canvas');
+    snapshot.width = cw;
+    snapshot.height = ch;
+    const snapshotCtx = snapshot.getContext('2d');
+    if (snapshotCtx) {
+      snapshotCtx.drawImage(canvas, 0, 0);
+      runtime.sceneCache = { key: sceneKey, canvas: snapshot };
+    }
+  } else {
+    ctx.setTransform(cw / width, 0, 0, ch / height, 0, 0);
+    ctx.save();
+    ctx.translate(treeView.tx, treeView.ty);
+    ctx.scale(treeView.k, treeView.k);
   }
   const hover = runtime.hoverIndex !== null ? entries[runtime.hoverIndex] : null;
   const similar = hover && state.treeHoverSimilar ? runtime.groupMap.get(hover.similarKey) || [] : [];

@@ -91,22 +91,23 @@ test('passive maps contain positions, kinds, names, effects, edges and compact a
     assert.ok(keystone[5].length > 10);
     assert.equal(/<svg|<img|data:image|https?:\/\//.test(JSON.stringify(file)), false, 'tree dots ship no artwork');
     assert.equal(typeof keystone[11], 'string');
-    assert.equal(fs.statSync(path.join(root, `data/${game}/passive-tree-dots.json`)).size < (game === 'poe2' ? 1300 : 1050) * 1024, true);
+    assert.equal(fs.statSync(path.join(root, `data/${game}/passive-tree-dots.json`)).size < (game === 'poe2' ? 1500 : 1050) * 1024, true);
   }
 });
 
 test('PoE2 ships official GGG/PoB tree art sheets and exact connection-orbit metadata for the canvas', () => {
   const manifest = readJson('data/poe2/tree-art.json');
-  const baseFiles = ['skills.webp', 'frame.webp', 'group-background.webp', 'mastery-effect-active.webp'];
-  for (const [key, minimum] of [['skills', 600], ['frame', 30], ['groupBackground', 2], ['mastery', 50]]) {
+  for (const [key, minimum] of [['skills', 621], ['frame', 127], ['groupBackground', 2], ['mastery', 68]]) {
     assert.ok(manifest.sheets[key], `${key} sprite sheet is mapped`);
     assert.ok(manifest.sheets[key].width > 0 && manifest.sheets[key].height > 0);
     assert.ok(Object.keys(manifest.sheets[key].sprites).length >= minimum, `${key} has real sprite coordinates`);
   }
-  assert.equal(baseFiles.includes(manifest.sheets.skills.file), true);
+  const baseFiles = Object.values(manifest.sheets).map((sheet) => sheet.file);
   for (const cls of ['druid', 'duelist', 'huntress', 'mercenary', 'monk', 'ranger', 'shadow', 'sorceress', 'warrior', 'witch']) {
     assert.ok(manifest.classBackgrounds[cls], `${cls} class portrait sheet is available`);
   }
+  assert.equal(Object.keys(manifest.classGroups).length, 10, 'current installed PoB2 has ten classes incl. Druid');
+  assert.ok(manifest.classGroups.druid.ascendancies.length >= 2, 'Druid ascendancy portraits exist');
   for (const file of [...baseFiles, ...Object.values(manifest.classBackgrounds).map((entry) => entry.file)]) {
     const stat = fs.statSync(path.join(root, 'src', 'renderer', 'assets', 'tree-poe2', file));
     assert.ok(stat.size > 50_000, `${file} art sheet is present`);
@@ -114,9 +115,14 @@ test('PoE2 ships official GGG/PoB tree art sheets and exact connection-orbit met
   const tree = readJson('data/poe2/passive-tree-dots.json');
   const iconPaths = tree.nodes.filter((node) => node[11]).length;
   const masteryNodes = tree.nodes.filter((node) => tree.kinds[node[3]] === 'mastery');
-  assert.ok(iconPaths > 4500, 'current nodes reference the icon sprite sheet');
+  assert.ok(iconPaths > 5400, 'current nodes reference the icon sprite sheet');
   assert.ok(masteryNodes.filter((node) => manifest.sheets.mastery.sprites[node[12]]).length > 300, 'mastery patterns resolve in the official sheet');
-  assert.ok(tree.nodes.find((node) => node[4] === 'Avatar of Fire')[11].endsWith('KeystoneAvatarOfFire.png'));
+  assert.ok(tree.nodes.find((node) => node[4] === 'Avatar of Fire')[11].endsWith('KeystoneAvatarOfFire.dds'));
+  assert.equal(manifest.sheets.frame.sprites.PathfinderFrameSmallNormal[2], 159, 'official thick ascendancy small frame is used');
+  assert.equal(manifest.sheets.frame.sprites.LichFrameLargeNormal[3], 204, 'official ascendancy notable frame is used');
+  assert.equal(manifest.sheets.frame.sprites.AscendancyMiddle[2], 90, 'ascendancy start medallion overlay is mapped');
+  assert.ok(tree.nodes.every((node) => node[13] === null || typeof node[13].alloc === 'string'));
+  assert.ok(tree.nodes.find((node) => node[0] === 7753)[15] === true, 'quest-reward discs are marked for below-icon drawing');
   assert.ok(tree.edges.some((edge) => edge.length === 3 && edge[2] !== 0), 'PoB connection.orbit values are preserved for curved connectors');
   assert.ok(tree.edges.some((edge) => edge.length === 3 && edge[2] < 0), 'negative orbit values preserve arc direction');
 });

@@ -8,14 +8,18 @@
  * PassiveSpec.lua + PassiveTree.lua (visible-node filter, orbit geometry and
  * connector eligibility) so the canvas matches PoB's own layout.
  *
- * Source: .tools/poe2-pob-v0.26.0/src/TreeData/1_0/tree.lua
+ * Source: installed Path of Building Community (PoE2) TreeData/1_0/tree.lua
+ * (the current 10-class update: Ranger, Huntress, Warrior, Duelist, Mercenary,
+ * Druid, Witch, Sorceress, Shadow, Monk; 5,443 nodes incl. 12 groupless).
  * Run: node scripts/build-poe2-pob-tree-data.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 
 const root = path.join(import.meta.dirname, '..');
-const source = path.join(root, '.tools', 'poe2-pob-v0.26.0', 'src', 'TreeData', '1_0', 'tree.lua');
+const appData = process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming');
+const source = path.join(appData, 'Path of Building Community (PoE2)', 'TreeData', '1_0', 'tree.lua');
 if (!fs.existsSync(source)) {
   console.error(`Missing PoB2 tree.lua: ${source}`);
   process.exit(1);
@@ -94,7 +98,8 @@ for (const match of groupsText.matchAll(/\n\t\t\[(\d+)\]=\{([\s\S]*?)\n\t\t\},/g
 if (!groupCount) throw new Error('No PoB2 groups with coordinates parsed');
 
 const nodesStart = lua.indexOf('\n\tnodes={');
-const nodesEnd = lua.indexOf('\n\tspriteCoords={', nodesStart);
+const nodesTail = lua.slice(nodesStart + 9).match(/\n\t[A-Za-z_][A-Za-z0-9_]*=/);
+const nodesEnd = nodesTail ? nodesStart + 9 + nodesTail.index : -1;
 const nodesText = nodesStart >= 0 && nodesEnd > nodesStart ? lua.slice(nodesStart, nodesEnd) : '';
 const nodes = new Map();
 let skippedNoGroup = 0;
@@ -144,6 +149,7 @@ for (const match of nodesText.matchAll(/\n\t\t\[(\d+)\]=\{([\s\S]*?)\n\t\t\},/g)
   // Nodes without an explicit override use the small default mapping in the
   // renderer (PSSkillFrame / NotableFrame / KeystoneFrame / JewelFrame ...).
   const socketArt = isJewel || /\n\t\t\tcontainJewelSocket=true/.test(body);
+  const isQuestReward = /\n\t\t\tisQuestReward=true/.test(body);
   const stats = stringTokens(tableText(body, 'stats')).join('\n');
   const reminder = stringTokens(tableText(body, 'flavourText')).join('\n');
   const connectionsText = tableText(body, 'connections') || '';
@@ -165,9 +171,10 @@ for (const match of nodesText.matchAll(/\n\t\t\[(\d+)\]=\{([\s\S]*?)\n\t\t\},/g)
   ascendancy: scalar(body, 'ascendancyName') || '',
   stats,
   reminder,
-  overlay,
-  socketArt,
-  connections
+    overlay,
+    socketArt,
+    isQuestReward,
+    connections
   });
 }
 if (!nodes.size) throw new Error('No PoB2 nodes parsed');
@@ -235,7 +242,8 @@ const packed = list.map((node) => [
   node.icon,
   node.activeEffect,
   node.overlay,
-  node.socketArt
+  node.socketArt,
+  node.isQuestReward
 ]);
 const output = {
   game: 'poe2',
