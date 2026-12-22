@@ -1705,3 +1705,14 @@ html, body { font-size: 14px; }
   margin-top: 3px;
   border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
 }
+.results-head .rapid-buy-open { display: inline-flex; align-items: center; gap: 5px; }
+.results-head .rapid-buy-open svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.results-head .rapid-buy-open:disabled { opacity: .45; cursor: default; }

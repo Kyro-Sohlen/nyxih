@@ -61,7 +61,10 @@ test('Builds renders multi-preset PoB data with right-click item and gem trade a
   assert.match(script, /renderSourceBar/);
   assert.match(script, /loadPobBuild/);
   assert.match(script, /refreshPobSources/);
-  assert.match(script, /pb-pobbar-path/);
+  assert.match(script, /Import from web/);
+  assert.doesNotMatch(script, /pb-pobbar-path/);
+  assert.doesNotMatch(script, /pb-build-title/);
+  assert.match(script, /data-open-import/);
   assert.match(script, /data-gem-key/);
   assert.match(script, /contextmenu/);
   assert.match(script, /kind: 'gem'/);

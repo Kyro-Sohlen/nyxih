@@ -104,6 +104,7 @@ const {
   createRegexBuilderWindow,  createPriceWindow,
   createCompareWindow,
   createRegexPaletteWindow,
+  createRapidBuyWindow,
   positionNearCursor,
   centerOnDisplay,
   fitPriceWindow,
@@ -269,6 +270,8 @@ let lastTasksStateJson = null;
 let externalFocusHold = 0;
 let priceWindow = null;
 let regexPaletteWindow = null;
+let rapidBuyWindow = null;
+let rapidBuyState = null;
 
 // Hidden secondary windows keep a full Chromium renderer alive. Most panels
 // are hidden (not destroyed) when closed so they can reopen quickly; reap them
@@ -491,7 +494,7 @@ function applyNativeThemeBackgrounds() {
   const windows = [
     companionWindow, searchWindow, marketWindow, servicesWindow, warAtlasWindow, buildsWindow, marketFavoritesWindow,
     regexBuilderWindow, compareWindow, noteWindow, priceWindow,
-    regexPaletteWindow, timerWindow
+    regexPaletteWindow, rapidBuyWindow, timerWindow
   ];
   for (const win of windows) {
     if (!win || win.isDestroyed()) continue;
@@ -560,7 +563,7 @@ function liveWindows() {
   return [
     companionWindow, iconWindow, priceWindow, tasksWindow, timerWindow,
     noteWindow, searchWindow, marketWindow, servicesWindow, warAtlasWindow, buildsWindow, marketFavoritesWindow,
-    regexBuilderWindow, compareWindow, regexPaletteWindow
+    regexBuilderWindow, compareWindow, regexPaletteWindow, rapidBuyWindow
   ].filter((win) => win && !win.isDestroyed());
 }
 
@@ -970,14 +973,14 @@ function presentCompanion() {
 function overlayVisible() {
   return [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow,
     searchWindow, compareWindow, marketWindow, servicesWindow, warAtlasWindow, buildsWindow, marketFavoritesWindow,
-    regexBuilderWindow].some(
+    regexBuilderWindow, rapidBuyWindow].some(
     (win) => win && !win.isDestroyed() && win.isVisible()
   );
 }
 
 function nyxihPanelsOpen() {
   return [companionWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow, searchWindow,
-    compareWindow, marketWindow, servicesWindow, warAtlasWindow, buildsWindow, marketFavoritesWindow, regexBuilderWindow, tasksWindow].some(
+    compareWindow, marketWindow, servicesWindow, warAtlasWindow, buildsWindow, marketFavoritesWindow, regexBuilderWindow, tasksWindow, rapidBuyWindow].some(
     (win) => win && !win.isDestroyed() && win.isVisible()
   );
 }
@@ -2529,6 +2532,24 @@ async function pasteRegex(id) {
   return { ok: sent, name: entry.name };
 }
 
+/** Paste an explicit generated stash regex (Rapid Buy Highlight button). */
+async function pasteRegexText(text, name = '') {
+  const regex = String(text || '').trim().slice(0, 250);
+  if (!regex) return { ok: false, message: 'No highlight regex is available for this listing.' };
+  const written = clipboard.writeText(regex);
+  if (written && typeof written.then === 'function') await written;
+  await returnFocusToGame();
+  await new Promise((resolve) => setTimeout(resolve, 70));
+  sendCtrlF();
+  await new Promise((resolve) => setTimeout(resolve, 55));
+  const sent = sendCtrlV();
+  writeHotkeyDebug({ event: 'rapid-buy-highlight', name, sent });
+  setTimeout(() => overlay.reactivate(), 140).unref?.();
+  return sent
+    ? { ok: true, regex }
+    : { ok: false, message: 'The game did not accept the highlight paste. Focus the game and try again.' };
+}
+
 /* ---------------- native trade search ---------------- */
 
 async function hasPoesessid() {
@@ -3762,6 +3783,129 @@ async function openSearchWindow(payload = null) {
   await showNativeGameWindow(searchWindow);
   // Ask the surface to initialize only when it is first shown.
   sendWhenReady(searchWindow, 'nyxih:trade-search:open', payload);
+}
+
+function rapidBuyWindowHeight(rowCount) {
+  return Math.min(760, Math.max(190, 94 + Math.max(1, Math.min(20, Number(rowCount) || 0)) * 31));
+}
+
+function rapidBuyRendererPayload() {
+  const current = rapidBuyState;
+  if (!current) return null;
+  return {
+    ok: true,
+    listings: Array.isArray(current.listings) ? current.listings.slice(0, 20) : [],
+    stats: Array.isArray(current.stats) ? current.stats : [],
+    label: String(current.label || ''),
+    total: Number(current.total) || 0,
+    ignoredAccounts: Array.isArray(current.ignoredAccounts) ? current.ignoredAccounts : [],
+    game: String(current.game || ''),
+    league: String(current.league || ''),
+    url: String(current.url || '')
+  };
+}
+
+function closeRapidBuyWindow({ focusGame = true } = {}) {
+  if (rapidBuyWindow && !rapidBuyWindow.isDestroyed()) rapidBuyWindow.hide();
+  if (focusGame) {
+    void returnFocusToGame();
+    syncLensVisibility();
+    applyMiniSurfaces();
+  }
+}
+
+async function openRapidBuyWindow(payload = {}) {
+  const listings = Array.isArray(payload.listings) ? payload.listings.slice(0, 20) : [];
+  const stats = Array.isArray(payload.stats) ? payload.stats.slice(0, 100) : [];
+  const source = payload.source && typeof payload.source === 'object' ? payload.source : null;
+  rapidBuyState = {
+    listings,
+    stats,
+    label: String(payload.label || '').slice(0, 200),
+    total: Number(payload.total) || 0,
+    ignoredAccounts: Array.isArray(payload.ignoredAccounts)
+      ? payload.ignoredAccounts.filter((entry) => typeof entry === 'string').slice(0, 100)
+      : [],
+    game: String(payload.game || settingsStore.get().gameProfile || 'poe2'),
+    league: String(payload.league || settingsStore.get().trade?.league || 'Standard'),
+    url: String(payload.url || ''),
+    source
+  };
+  const height = rapidBuyWindowHeight(listings.length);
+  if (!rapidBuyWindow || rapidBuyWindow.isDestroyed()) {
+    rapidBuyWindow = createRapidBuyWindow({ preloadPath: PRELOAD, height });
+    rapidBuyWindow.on('closed', () => {
+      rapidBuyWindow = null;
+      rapidBuyState = null;
+    });
+  } else {
+    const bounds = rapidBuyWindow.getBounds();
+    rapidBuyWindow.setBounds({ ...bounds, height });
+  }
+  await showNativeGameWindow(rapidBuyWindow);
+  sendWhenReady(rapidBuyWindow, 'nyxih:rapid-buy:show', rapidBuyRendererPayload());
+  closeSearchWindow({ focusGame: false });
+  try {
+    rapidBuyWindow.focus();
+  } catch {
+    /* user can click the visible window if the OS declined focus */
+  }
+  return { ok: true };
+}
+
+async function refreshRapidBuyWindow() {
+  const current = rapidBuyState;
+  if (!current) return { ok: false, message: 'No Rapid Buy search is loaded.' };
+  try {
+    const source = current.source || {};
+    const cacheDir = path.join(app.getPath('userData'), 'cache');
+    let result;
+    if (source.type === 'imported' && source.queryBody?.query) {
+      const body = {
+        query: source.queryBody.query,
+        sort: source.queryBody.sort || { price: 'asc' }
+      };
+      result = await searchService.search({
+        game: source.game || current.game || 'poe2',
+        league: source.league || current.league || 'Standard',
+        body,
+        batch: 20,
+        cacheDir
+      });
+    } else {
+      const payload = source.payload && typeof source.payload === 'object' ? source.payload : null;
+      if (!payload) return { ok: false, message: 'Run the search again in Trade Search first.' };
+      const game = payload.game || current.game || settingsStore.get().gameProfile || 'poe2';
+      const league = payload.league || current.league || settingsStore.get().trade?.league || 'Standard';
+      const meta = await searchService.loadMeta(game);
+      const body = searchService.buildBody(payload, meta);
+      result = await searchService.search({ game, league, body, batch: 20, cacheDir });
+    }
+    if (!result) return { ok: false, message: 'The search returned no result.' };
+    current.listings = Array.isArray(result.listings) ? result.listings.slice(0, 20) : [];
+    current.total = Number(result.total) || 0;
+    current.url = result.url || current.url || '';
+    current.game = result.game || current.game || '';
+    current.league = result.league || current.league || '';
+    if (rapidBuyWindow && !rapidBuyWindow.isDestroyed()) {
+      const bounds = rapidBuyWindow.getBounds();
+      rapidBuyWindow.setBounds({ ...bounds, height: rapidBuyWindowHeight(current.listings.length) });
+    }
+    return rapidBuyRendererPayload();
+  } catch (error) {
+    return { ok: false, message: error?.message || 'Could not refresh the search.' };
+  }
+}
+
+async function openTradeFromRapidBuy() {
+  if (rapidBuyWindow && !rapidBuyWindow.isDestroyed()) rapidBuyWindow.hide();
+  await openSearchWindow();
+  try {
+    searchWindow?.focus?.();
+  } catch {
+    /* best effort */
+  }
+  return { ok: true };
 }
 
 async function openMarketWindow() {
@@ -6172,6 +6316,20 @@ async function start() {
   },
   tradeSearchSetCategory: (payload) => searchService.setCategory(app.getPath('userData'), payload),
     tradeSearchClose: () => closeSearchWindow(),
+    rapidBuyOpen: (payload = {}) => openRapidBuyWindow(payload),
+    rapidBuyState: () => rapidBuyRendererPayload(),
+    rapidBuyRefresh: () => refreshRapidBuyWindow(),
+    rapidBuyClose: () => {
+      closeRapidBuyWindow();
+      return { ok: true };
+    },
+    rapidBuyOpenTrade: () => openTradeFromRapidBuy(),
+    rapidBuyFocusGame: async () => {
+      await returnFocusToGame();
+      return { ok: true };
+    },
+    rapidBuyHighlight: (payload = {}) =>
+      pasteRegexText(payload.regex, String(payload.name || 'rapid-buy')),
     tradeSearchSuggest: (term, game) => searchService.suggestItems({
       game: game === 'poe1' || game === 'poe2' ? game : settingsStore.get().gameProfile || 'poe2',
       userDataDir: app.getPath('userData'),
@@ -6573,8 +6731,9 @@ let searchCardLightOk = false;
   let searchProfileSwitchOk = false;
   let searchFeedbackOk = false;
   let accountViewOk = false;
-  let warAtlasOk = false;
-  let buildsSmokeOk = false;
+let warAtlasOk = false;
+let buildsSmokeOk = false;
+let rapidBuySmokeOk = false;
   let servicesLogoOk = false;
   let servicesUnlinkedOk = false;
   let servicesLinkOk = false;
@@ -9551,6 +9710,70 @@ let priceTrapOk = false;
     closeSearchWindow({ focusGame: false });
     await wait(350);
 
+    const rapidSmokeListings = Array.from({ length: 3 }, (_, index) => ({
+      id: `smoke-rapid-${index + 1}`,
+      name: index === 0 ? 'Smoke Breach Tablet' : `Smoke Tablet ${index + 1}`,
+      typeLine: 'Breach Tablet',
+      baseType: 'Breach Tablet',
+      rarity: index === 0 ? 'rare' : 'normal',
+      account: `SmokeSeller${index + 1}`,
+      hideoutToken: index < 2 ? `smoke-token-${index + 1}` : '',
+      mods: [{ statId: 'explicit.stat_smoke_pack', text: '32% increased Pack Size' }],
+      preview: { properties: [] }
+    }));
+    await openRapidBuyWindow({
+      listings: rapidSmokeListings,
+      stats: [{ id: 'explicit.stat_smoke_pack', text: '#% increased Pack Size' }],
+      label: 'Smoke Rapid Buy',
+      total: 42,
+      ignoredAccounts: [],
+      game: 'poe1',
+      league: 'Smoke League',
+      url: 'https://example.invalid/trade'
+    });
+    let rapidRows = 0;
+    const rapidStarted = Date.now();
+    while (Date.now() - rapidStarted < 5000) {
+      try {
+        rapidRows = await rapidBuyWindow.webContents.executeJavaScript(
+          "document.querySelectorAll('.rb-row').length"
+        );
+      } catch {
+        rapidRows = 0;
+      }
+      if (rapidRows >= 3) break;
+      await wait(100);
+    }
+    const rapidState = rapidBuyWindow && !rapidBuyWindow.isDestroyed()
+      ? await rapidBuyWindow.webContents.executeJavaScript(`({
+          rows: document.querySelectorAll('.rb-row').length,
+          first: document.querySelector('.rb-row .rb-name')?.textContent.trim() || '',
+          actionButtons: document.querySelectorAll('.rb-row .rb-action').length,
+          headerLabels: [...document.querySelectorAll('.rb-head-actions button')].map((node) => node.getAttribute('aria-label')),
+          visibleButtonText: [...document.querySelectorAll('.rb-head-actions button, .rb-row .rb-action')]
+            .map((node) => node.textContent.trim())
+            .filter(Boolean),
+          regexPresent: Boolean(document.querySelector('.rb-row .rb-highlight')?.dataset.rbRegex),
+          disabledTravel: document.querySelectorAll('.rb-travel:disabled').length
+        })`)
+      : { rows: 0 };
+    rapidBuySmokeOk =
+      rapidState.rows === 3 &&
+      rapidState.first === 'Smoke Breach Tablet' &&
+      rapidState.actionButtons === 6 &&
+      rapidState.headerLabels.includes('Refresh listings') &&
+      rapidState.headerLabels.includes('Open in Trade Search') &&
+      rapidState.headerLabels.includes('Close Rapid Buy') &&
+      rapidState.visibleButtonText.length === 0 &&
+      rapidState.regexPresent &&
+      rapidState.disabledTravel === 1;
+    if (rapidBuyWindow && !rapidBuyWindow.isDestroyed()) {
+      await capture(rapidBuyWindow, 'rapid-buy');
+    }
+    console.log('SMOKE_RAPID_BUY', rapidState);
+    closeRapidBuyWindow({ focusGame: false });
+    await wait(200);
+
     await openMarketWindow();
     await wait(900);
     const marketLogoOk = await marketWindow.webContents.executeJavaScript(
@@ -9795,16 +10018,22 @@ let priceTrapOk = false;
           await wait(120);
           try {
             pobAutoTitle = await buildsWindow.webContents.executeJavaScript(
-              "document.querySelector('.pb-build-title')?.textContent.trim() || ''"
+              "document.querySelector('#pb-pob-select')?.selectedOptions[0]?.textContent.trim() || ''"
             );
           } catch {
             pobAutoTitle = '';
           }
         }
         const buildsPobAuto = await buildsWindow.webContents.executeJavaScript(`({
-          title: document.querySelector('.pb-build-title')?.textContent.trim() || '',
-          sourceTitle: document.querySelector('.pb-pobbar-title')?.textContent.trim() || '',
-          sourcePath: document.querySelector('.pb-pobbar-path')?.getAttribute('title') || '',
+          title: document.querySelector('#pb-pob-select')?.selectedOptions[0]?.textContent.trim() || '',
+          hasBigTitle: Boolean(document.querySelector('.pb-build-title')),
+          toolbarButtons: [...document.querySelectorAll('.pb-pobbar .pb-btn')].map((button) => button.textContent.trim()),
+          singleLine: (() => {
+            const bar = document.querySelector('.pb-pobbar');
+            if (!bar) return false;
+            const tops = [...bar.children].map((child) => Math.round(child.getBoundingClientRect().top));
+            return tops.length >= 4 && new Set(tops).size === 1;
+          })(),
           savedOptions: document.querySelectorAll('#pb-pob-select option[value^="pob:"]').length,
           optionLabels: [...document.querySelectorAll('#pb-pob-select option')].map((option) => option.textContent.trim()),
           statRows: document.querySelectorAll('.pb-side-stat').length,
@@ -9834,7 +10063,7 @@ let priceTrapOk = false;
             await wait(100);
             try {
               pobSwitchTitle = await buildsWindow.webContents.executeJavaScript(
-                "document.querySelector('.pb-build-title')?.textContent.trim() || ''"
+                "document.querySelector('#pb-pob-select')?.selectedOptions[0]?.textContent.trim() || ''"
               );
             } catch {
               pobSwitchTitle = '';
@@ -9867,7 +10096,7 @@ let priceTrapOk = false;
               await wait(100);
               try {
                 backTitle = await buildsWindow.webContents.executeJavaScript(
-                  "document.querySelector('.pb-build-title')?.textContent.trim() || ''"
+                  "document.querySelector('#pb-pob-select')?.selectedOptions[0]?.textContent.trim() || ''"
                 );
               } catch {
                 backTitle = '';
@@ -9904,7 +10133,7 @@ let priceTrapOk = false;
           await wait(120);
           try {
             buildsTitle = await buildsWindow.webContents.executeJavaScript(
-              "document.querySelector('.pb-build-title')?.textContent.trim() || ''"
+              "document.querySelector('#pb-pob-select')?.selectedOptions[0]?.textContent.trim() || ''"
             );
           } catch {
             buildsTitle = '';
@@ -9936,7 +10165,7 @@ let priceTrapOk = false;
           await wait(120);
         }
         const buildsInitial = await buildsWindow.webContents.executeJavaScript(`({
-          title: document.querySelector('.pb-build-title')?.textContent.trim() || '',
+          title: document.querySelector('#pb-pob-select')?.selectedOptions[0]?.textContent.trim() || '',
           items: document.querySelectorAll('#pb-main [data-art-item]').length,
           artImages: ${buildsArtImages},
           loadedImages: ${buildsArtLoaded},
@@ -10042,8 +10271,11 @@ let priceTrapOk = false;
           buildsInitial.stats.length === 6 &&
           buildsInitial.stats.some((stat) => stat.includes('2,500')) &&
           buildsPobAuto.title === 'Shadow · Cluster Trap' &&
-          buildsPobAuto.sourceTitle.includes('Path of Building') &&
-          buildsPobAuto.sourcePath.includes('pob-smoke-documents') &&
+          buildsPobAuto.hasBigTitle === false &&
+          buildsPobAuto.singleLine &&
+          buildsPobAuto.toolbarButtons.includes('Refresh') &&
+          buildsPobAuto.toolbarButtons.includes('Locate PoB') &&
+          buildsPobAuto.toolbarButtons.includes('Import build') &&
           buildsPobAuto.savedOptions === 2 &&
           !buildsPobAuto.hasSavedList &&
           buildsPobAuto.statRows >= 4 &&
@@ -12155,6 +12387,7 @@ let priceTrapOk = false;
       accountViewOk,
       warAtlasOk,
       buildsSmokeOk,
+      rapidBuySmokeOk,
       servicesLogoOk,
       servicesUnlinkedOk,
       servicesLinkOk,
@@ -12234,6 +12467,7 @@ let priceTrapOk = false;
     if (!searchProfileSwitchOk) throw new Error('Trade Search did not follow the game profile switch to PoE2 and back');
     if (!warAtlasOk) throw new Error('War Atlas window did not render its map and ranking');
     if (!buildsSmokeOk) throw new Error('Builds window did not import a PoB2 build and render its presets, gear, gems, tree summary or notes');
+    if (!rapidBuySmokeOk) throw new Error('Rapid Buy window did not render its icon-only list, highlight regex or disabled travel row');
     if (!searchHoverOk) throw new Error('trade search mod hover changed the card layout');
     if (!searchFeedbackOk) throw new Error('trade search activity feedback did not render');
     if (!accountViewOk) throw new Error('Companion GGG account view is missing the top-bar character label, Refresh/Log out, character dropdown or Locate Client.txt');

@@ -179,14 +179,10 @@ function shortDate(value) {
 }
 
 function sourceOpenLabel(url) {
-  try {
-    const host = new URL(url).hostname.toLowerCase();
-    if (host === 'pobb.in' || host.endsWith('.pobb.in')) return 'Open on pobb.in';
-    if (host.endsWith('solvedexile.com')) return 'Open on SolvedExile';
-  } catch {
-    /* fall through */
-  }
-  return 'Open source';
+  // We only import already-calculated builds; this is not an export/share
+  // action. Keep the label generic so future web snapshot sources (for
+  // example poe.ninja) use the same affordance.
+  return url ? 'Import from web' : '';
 }
 
 function defaultBuildName(data) {
@@ -364,9 +360,8 @@ function buildHeader(build) {
       `<button class="pb-btn" type="button" data-open-source>${esc(sourceOpenLabel(build.url))}</button>`
     );
   }
-  return `<header class="pb-build-head">
+  return `<header class="pb-build-head pb-build-meta">
     <div class="pb-build-head-main">
-      <h2 class="pb-build-title">${esc(build.name)}</h2>
       <div class="pb-build-sub">
         <span class="pb-pill${data.game === 'poe2' ? ' is-poe2' : ''}">${esc(gameLabel(data.game))}</span>
         <span>${esc(cls)}${esc(ascend)}</span>
@@ -386,7 +381,7 @@ function renderSourceBar() {
     const entries = builds.filter((build) => build.sourceId === source.id);
     if (!entries.length) continue;
     groups.push(
-      `<optgroup label="${esc(`${source.label} — ${entries.length} saved`)}">${entries
+      `<optgroup label="${esc(source.label)}">${entries
         .map((build) => {
           const value = `pob:${build.id}`;
           const selected = state.pobCurrent?.pobBuildId === build.id;
@@ -409,34 +404,13 @@ function renderSourceBar() {
   const options = groups.length
     ? groups.join('')
     : '<option value="">No saved Path of Building builds found</option>';
-  const paths = [...new Set(sources.map((source) => source.buildPath).filter(Boolean))];
-  const title = sources.length
-    ? `Path of Building · ${builds.length} saved`
-    : state.pobScanning
-      ? 'Path of Building · scanning…'
-      : 'Path of Building not detected';
-  const pathText = paths.length
-    ? `Builds: ${paths.join(' · ')}`
-    : 'Locate Path of Building.exe or open PoB, then Refresh.';
-  const pathTitle = [
-    ...paths,
-    ...(Array.isArray(state.pobExePaths) ? state.pobExePaths : []).map((exe) => `PoB: ${exe}`)
-  ].join('\n');
-  return `<section class="pb-pobbar" aria-label="Path of Building library">
-    <div class="pb-pobbar-info">
-      <div class="pb-pobbar-title">${esc(title)}</div>
-      <div class="pb-pobbar-path" title="${esc(pathTitle)}">${esc(pathText)}</div>
-    </div>
-    <div class="pb-pobbar-actions">
-      <label class="pb-pobbar-select-wrap" for="pb-pob-select">
-        <span class="pb-pobbar-select-label">Saved build</span>
-        <select class="pb-select pb-pob-select" id="pb-pob-select" aria-label="Saved Path of Building builds"${
-          groups.length ? '' : ' disabled'
-        }>${options}</select>
-      </label>
-      <button class="pb-btn" type="button" data-pob-refresh title="Rescan Path of Building folders">Refresh</button>
-      <button class="pb-btn" type="button" data-pob-locate title="Select Path of Building.exe">Locate PoB</button>
-    </div>
+  return `<section class="pb-pobbar" aria-label="Build chooser">
+    <select class="pb-select pb-pob-select" id="pb-pob-select" aria-label="Build picker"${
+      groups.length ? '' : ' disabled'
+    }>${options}</select>
+    <button class="pb-btn" type="button" data-pob-refresh title="Rescan Path of Building folders">Refresh</button>
+    <button class="pb-btn" type="button" data-pob-locate title="Select Path of Building.exe">Locate PoB</button>
+    <button class="pb-btn pb-btn-accent" id="pb-import-open" type="button" data-open-import title="Import a build code or web link">Import build</button>
   </section>`;
 }
 

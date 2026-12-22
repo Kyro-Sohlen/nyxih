@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nyxih — Rapid Buy</title>
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/rapid-buy.css" />
+  </head>
+  <body class="rapid-buy-body">
+    <div class="rb-shell">
+      <header class="rb-head" id="rb-drag">
+        <div class="rb-title">
+          <svg class="rb-title-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13 2 4.5 13H11l-1 9 9-12h-6z" />
+          </svg>
+          <strong>Rapid Buy</strong>
+          <span class="rb-count" id="rb-count"></span>
+        </div>
+        <div class="rb-head-actions">
+          <button class="rb-icon-btn" id="rb-refresh" type="button" title="Refresh listings (rerun search)" aria-label="Refresh listings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 8.5A8 8 0 1 0 20 15" /><path d="M19.5 3.5v5h-5" /></svg>
+          </button>
+          <button class="rb-icon-btn" id="rb-open-trade" type="button" title="Open in Trade Search" aria-label="Open in Trade Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6" /><path d="M20 4 11 13" /><path d="M18 14v5H5V6h5" /></svg>
+          </button>
+          <button class="rb-icon-btn" id="rb-close" type="button" title="Close Rapid Buy" aria-label="Close Rapid Buy">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+      </header>
+      <div class="rb-sub" id="rb-sub"></div>
+      <div class="rb-status" id="rb-status" role="status" aria-live="polite" hidden></div>
+      <main class="rb-list" id="rb-list" aria-label="Found listings"></main>
+    </div>
+    <script src="./js/rapid-buy-regex.js"></script>
+    <script src="./js/rapid-buy.js"></script>
+  </body>
+</html>

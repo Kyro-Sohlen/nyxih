@@ -1,0 +1,274 @@
+'use strict';
+
+(function () {
+  const listEl = document.querySelector('#rb-list');
+  const countEl = document.querySelector('#rb-count');
+  const subEl = document.querySelector('#rb-sub');
+  const statusEl = document.querySelector('#rb-status');
+  const refreshBtn = document.querySelector('#rb-refresh');
+  let statusTimer = null;
+  let shown = false;
+
+  const state = {
+    listings: [],
+    stats: [],
+    label: '',
+    total: 0,
+    ignoredAccounts: new Set(),
+    visited: new Set(),
+    pending: new Set(),
+    rendered: []
+  };
+
+  const ICON = {
+    highlight:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l11-11a2.1 2.1 0 0 0-3-3L5 17v3z" /><path d="m13 7 4 4" /></svg>',
+    travel:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" /><path d="M12 3v4M12 17v4M3 12h4M17 12h4" /></svg>'
+  };
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function esc(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[character]);
+  }
+
+  function listingTitle(listing) {
+    return String(listing?.name || listing?.typeLine || listing?.baseType || 'Listing');
+  }
+
+  function rowKey(listing) {
+    return String(listing?.hideoutToken || listing?.id || listingTitle(listing));
+  }
+
+  function visibleListings() {
+    return state.listings
+      .filter((listing) => !state.ignoredAccounts.has(listing?.account))
+      .slice(0, 20);
+  }
+
+  function highlightFor(listing) {
+    try {
+      return window.NyxihRapidBuyRegex.buildHighlightRegex({
+        stats: state.stats,
+        listing
+      }).regex;
+    } catch {
+      return '';
+    }
+  }
+
+  function setStatus(message, tone = '', timeout = 0) {
+    if (statusTimer) clearTimeout(statusTimer);
+    statusTimer = null;
+    if (!statusEl) return;
+    statusEl.textContent = String(message || '');
+    statusEl.className = `rb-status${tone ? ` is-${tone}` : ''}`;
+    statusEl.hidden = !message;
+    if (message && timeout > 0) {
+      statusTimer = setTimeout(() => {
+        statusEl.hidden = true;
+        statusEl.textContent = '';
+        statusTimer = null;
+      }, timeout);
+    }
+  }
+
+  function render() {
+    const listings = visibleListings();
+    state.rendered = listings.map((listing) => ({
+      listing,
+      regex: highlightFor(listing)
+    }));
+    if (countEl) {
+      countEl.textContent = state.total
+        ? `${listings.length} of ${Number(state.total).toLocaleString()}`
+        : `${listings.length}`;
+    }
+    if (subEl) subEl.textContent = state.label ? `Search: ${state.label}` : '';
+    if (!listEl) return;
+    if (!listings.length) {
+      listEl.innerHTML = '<div class="rb-empty">No listings. Use refresh or open Trade Search.</div>';
+      return;
+    }
+    listEl.innerHTML = state.rendered
+      .map(({ listing, regex }, index) => {
+        const title = listingTitle(listing);
+        const rarity = ['normal', 'magic', 'rare', 'unique'].includes(listing?.rarity)
+          ? listing.rarity
+          : 'normal';
+        const token = String(listing?.hideoutToken || '');
+        const key = rowKey(listing);
+        const visited = state.visited.has(key);
+        const busy = state.pending.has(key);
+        return `<article class="rb-row rarity-${esc(rarity)}" data-rb-row="${index}">
+          <span class="rb-name" title="${esc(title)}">${esc(title)}</span>
+          <span class="rb-actions">
+            <button class="rb-action rb-highlight" type="button" data-rb-highlight="${index}" data-rb-regex="${esc(regex)}"
+              title="${regex ? 'Paste highlight regex for this listing' : 'No highlight regex available'}"
+              aria-label="Highlight ${esc(title)} in the stash search"${regex ? '' : ' disabled'}>${ICON.highlight}</button>
+            <button class="rb-action rb-travel${visited ? ' is-visited' : ''}${busy ? ' is-busy' : ''}" type="button" data-rb-travel="${index}"
+              title="${token ? (visited ? 'Travel to Hideout again' : 'Travel to Hideout') : 'No hideout portal available'}"
+              aria-label="${token ? (visited ? 'Travel to Hideout again for ' : 'Travel to Hideout for ') : 'No hideout portal for '}${esc(title)}"
+              ${token ? '' : 'disabled aria-disabled="true"'}>${ICON.travel}</button>
+          </span>
+        </article>`;
+      })
+      .join('');
+    // Keep the active highlight/visited classes after a row is re-rendered.
+    for (const button of listEl.querySelectorAll('.rb-highlight')) {
+      const entry = state.rendered[Number(button.dataset.rbHighlight)];
+      if (entry && state.usedHighlights?.has(entry.listing?.id)) button.classList.add('is-used');
+    }
+  }
+
+  function applyPayload(payload, { preserveVisited = false } = {}) {
+    state.listings = Array.isArray(payload?.listings) ? payload.listings.slice(0, 20) : [];
+    state.stats = Array.isArray(payload?.stats) ? payload.stats : [];
+    state.label = String(payload?.label || '');
+    state.total = Number(payload?.total) || 0;
+    state.ignoredAccounts = new Set(
+      Array.isArray(payload?.ignoredAccounts) ? payload.ignoredAccounts : []
+    );
+    if (!preserveVisited) {
+      state.visited = new Set();
+      state.usedHighlights = new Set();
+    }
+    state.pending = new Set();
+    render();
+  }
+
+  async function refresh() {
+    if (!refreshBtn || refreshBtn.disabled) return;
+    refreshBtn.disabled = true;
+    refreshBtn.classList.add('is-spinning');
+    try {
+      const result = await window.nyxih.rapidBuyRefresh();
+      if (result?.ok) {
+        applyPayload(result, { preserveVisited: true });
+        setStatus('Listings refreshed.', 'success', 2200);
+      } else {
+        setStatus(result?.message || 'Could not refresh the search.', 'error', 5000);
+      }
+    } catch (error) {
+      setStatus(error?.message || 'Could not refresh the search.', 'error', 5000);
+    } finally {
+      refreshBtn.disabled = false;
+      refreshBtn.classList.remove('is-spinning');
+    }
+  }
+
+  async function travel(index, button) {
+    const entry = state.rendered[index];
+    if (!entry) return;
+    const listing = entry.listing;
+    const token = String(listing?.hideoutToken || '');
+    if (!token) {
+      setStatus('This listing has no hideout portal.', 'error', 3000);
+      return;
+    }
+    const key = rowKey(listing);
+    if (state.pending.has(key)) return;
+    state.pending.add(key);
+    if (button) button.classList.add('is-busy');
+    let result;
+    try {
+      result = await window.nyxih.tradeSearchTravel({ token });
+    } catch (error) {
+      result = { ok: false, message: String(error?.message || error || 'Travel failed.') };
+    }
+    state.pending.delete(key);
+    const message = String(result?.message || '');
+    const sold =
+      !result?.ok &&
+      (Number(result?.status) === 404 ||
+        /no longer available|resource not found|already sold|\bsold\b|item not available|expired|removed/i.test(
+          message
+        ));
+    if (result?.login) {
+      setStatus('Log in to pathofexile.com in Trade Search first.', 'error', 5000);
+    } else if (result?.ok) {
+      state.visited.add(key);
+      render();
+      setStatus('Travel request sent.', 'success', 2500);
+      try {
+        await window.nyxih.rapidBuyFocusGame?.();
+      } catch {
+        /* focus is best effort */
+      }
+      return;
+    } else if (sold) {
+      state.visited.add(key);
+      render();
+      setStatus('Item is already sold.', 'error', 4000);
+      return;
+    } else {
+      setStatus(message || 'Travel failed.', 'error', 5000);
+    }
+    render();
+  }
+
+  async function highlight(index, button) {
+    const entry = state.rendered[index];
+    if (!entry?.regex) {
+      setStatus('No highlight regex is available for this listing.', 'error', 3000);
+      return;
+    }
+    try {
+      const result = await window.nyxih.rapidBuyHighlight({ regex: entry.regex });
+      if (result?.ok) {
+        state.usedHighlights ??= new Set();
+        state.usedHighlights.add(entry.listing?.id);
+        if (button) button.classList.add('is-used');
+        setStatus('Highlight pasted into the game search.', 'success', 2600);
+      } else {
+        setStatus(result?.message || 'Could not paste the highlight regex.', 'error', 4500);
+      }
+    } catch (error) {
+      setStatus(error?.message || 'Could not paste the highlight regex.', 'error', 4500);
+    }
+  }
+
+  listEl?.addEventListener('click', (event) => {
+    const travelButton = event.target.closest?.('[data-rb-travel]');
+    if (travelButton) {
+      void travel(Number(travelButton.dataset.rbTravel), travelButton);
+      return;
+    }
+    const highlightButton = event.target.closest?.('[data-rb-highlight]');
+    if (highlightButton) {
+      void highlight(Number(highlightButton.dataset.rbHighlight), highlightButton);
+    }
+  });
+  refreshBtn?.addEventListener('click', () => {
+    void refresh();
+  });
+  byId('rb-open-trade')?.addEventListener('click', () => {
+    void window.nyxih.rapidBuyOpenTrade?.();
+  });
+  byId('rb-close')?.addEventListener('click', () => {
+    void window.nyxih.rapidBuyClose?.();
+  });
+
+  window.nyxih?.onRapidBuyShow?.((payload) => {
+    shown = true;
+    applyPayload(payload);
+    setStatus('');
+  });
+  if (window.nyxih?.rapidBuyState) {
+    window.nyxih
+      .rapidBuyState()
+      .then((payload) => {
+        if (payload && shown === false) applyPayload(payload);
+      })
+      .catch(() => {});
+  }
+})();

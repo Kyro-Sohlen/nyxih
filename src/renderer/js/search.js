@@ -306,6 +306,7 @@ const state = {
   sortModKey: '',
   lastPayloadKey: '',
   importedQuery: null,
+  lastSearchPayload: null,
   lastSearchLabel: '',
   saveDraft: { icon: '', color: '#c9ccd1' },
   live: {
@@ -1852,6 +1853,10 @@ async function serverSortByKey(deepKey) {
     }
     stopSearchActivity('sort');
     state.lastResult = result;
+    if (!state.importedQuery?.queryBody && state.lastSearchPayload) {
+      const nextSort = serverSortPayload(state.sortKey, state.sortDir);
+      if (nextSort) state.lastSearchPayload = { ...state.lastSearchPayload, ...nextSort };
+    }
     return true;
   } catch (error) {
     if (requestSeq !== sortRequestSeq) {
@@ -1871,10 +1876,80 @@ async function serverSortByKey(deepKey) {
 /** Keep the pinned "Open on site" button in sync with the current result URL. */
 function updateOpenTradeButton() {
   const button = document.getElementById('open-trade');
-  if (!button) return;
-  const url = state.lastUrl || state.lastResult?.url || '';
-  button.disabled = !url;
-  button.title = url ? 'Open this search on pathofexile.com' : 'Run a search first';
+  if (button) {
+    const url = state.lastUrl || state.lastResult?.url || '';
+    button.disabled = !url;
+    button.title = url ? 'Open this search on pathofexile.com' : 'Run a search first';
+  }
+  const rapid = document.getElementById('open-rapid-buy');
+  if (!rapid) return;
+  const available = (state.lastResult?.listings || []).some(
+    (listing) => !state.ignoredAccounts.has(listing.account)
+  );
+  rapid.disabled = !available;
+  rapid.title = available
+    ? 'Open the compact Rapid Buy list from these results'
+    : 'Run a search with results first';
+}
+
+async function openRapidBuy() {
+  if (searchOperationActive()) {
+    note('Wait for the current search to finish.');
+    return;
+  }
+  if (!state.lastResult || !(state.lastOrdered?.length || 0)) return;
+  try {
+    const nextOffset = Number(state.lastResult.nextOffset || 0);
+    const total = Number(state.lastResult.idsTotal ?? state.lastResult.total ?? 0);
+    if ((state.lastOrdered?.length || 0) < 20 && nextOffset < total) {
+      const added = await loadMoreListings({ silent: true, force: true });
+      if (added) renderResults();
+    }
+    const listings = (state.lastOrdered || []).slice(0, 20);
+    if (!listings.length) {
+      note('There are no listings to Rapid Buy.');
+      return;
+    }
+    let source;
+    if (state.importedQuery?.queryBody) {
+      source = {
+        type: 'imported',
+        queryBody: JSON.parse(JSON.stringify(state.importedQuery.queryBody)),
+        game: state.importedQuery.game || state.game,
+        league: state.importedQuery.league || state.league,
+        label: state.importedQuery.label || ''
+      };
+    } else {
+      const payload =
+        state.lastSearchPayload ||
+        {
+          ...payloadState(),
+          ...(serverSortPayload(state.sortKey, state.sortDir) || {})
+        };
+      source = {
+        type: 'filters',
+        payload: JSON.parse(JSON.stringify(payload))
+      };
+    }
+    const usedStats =
+      source.type === 'filters' ? source.payload.stats || [] : state.stats || [];
+    const result = await window.nyxih.rapidBuyOpen({
+      listings,
+      stats: JSON.parse(JSON.stringify(usedStats)),
+      source,
+      label: state.lastSearchLabel || queryNameEl.value.trim() || state.league,
+      total: Number(state.lastResult.idsTotal ?? state.lastResult.total) || 0,
+      ignoredAccounts: [...state.ignoredAccounts],
+      game: state.lastResult.game || state.game,
+      league: state.lastResult.league || state.league,
+      url: state.lastUrl || state.lastResult.url || ''
+    });
+    if (!result?.ok) note(result?.message || 'Rapid Buy could not open.');
+  } catch (error) {
+    note(error?.message || 'Rapid Buy could not open.');
+  } finally {
+    updateOpenTradeButton();
+  }
 }
 
 function renderResults(result) {
@@ -2383,6 +2458,7 @@ function setFiltersCollapsed(collapsed) {
 function applyState(saved) {
   if (!saved) return;
   state.lastResult = null;
+  state.lastSearchPayload = null;
   state.lastUrl = null;
   updateOpenTradeButton();
   state.game = saved.game || state.game;
@@ -3412,10 +3488,11 @@ async function runSearch(options = {}) {
   renderSearchLoading('search');
   note('');
   try {
-    const result = await window.nyxih.tradeSearchRun({
+    const requestPayload = {
       ...payloadState(),
       ...(serverSortPayload(state.sortKey, state.sortDir) || {})
-    });
+    };
+    const result = await window.nyxih.tradeSearchRun(requestPayload);
     if (!result || result.ok === false) {
       const message = result?.message || 'Search failed.';
       stopSearchActivity('search');
@@ -3426,9 +3503,16 @@ async function runSearch(options = {}) {
     }
     stopSearchActivity('search');
     state.importedQuery = null;
+    state.lastSearchPayload = JSON.parse(JSON.stringify(requestPayload));
     state.lastPayloadKey = searchPayloadKey();
     state.lastSearchLabel = queryNameEl.value.trim() || state.league;
-    setFiltersCollapsed(!options.keepFiltersOpen && (Number(result.total) || 0) > 0);
+    // In the stacked layout the stat filters sit under the side filters and
+    // take no room from the listings, so a search must never auto-collapse them.
+    setFiltersCollapsed(
+      state.tradeLayout !== 'stacked' &&
+        !options.keepFiltersOpen &&
+        (Number(result.total) || 0) > 0
+    );
     renderResults(result);
     setLiveUi();
     note('');
@@ -3929,6 +4013,9 @@ tradeLayoutToggle?.addEventListener('click', () => {
 document.getElementById('open-trade').addEventListener('click', () => {
   if (state.lastUrl) window.nyxih.openExternal(state.lastUrl);
 });
+document.getElementById('open-rapid-buy')?.addEventListener('click', () => {
+  void openRapidBuy();
+});
 searchActivityClose?.addEventListener('click', () => {
   clearSearchError();
   renderSearchActivity();
@@ -4040,6 +4127,7 @@ document.getElementById('clear-filters').addEventListener('click', async () => {
   updateOpenTradeButton();
   state.lastPayloadKey = '';
   state.importedQuery = null;
+  state.lastSearchPayload = null;
   state.lastSearchLabel = '';
   setFiltersCollapsed(false);
   clearSearchError();
@@ -4342,6 +4430,7 @@ async function switchSearchGame(next) {
   state.lastPayloadKey = '';
   state.lastSearchLabel = '';
   state.importedQuery = null;
+  state.lastSearchPayload = null;
   state.sortKey = '';
   state.sortDir = -1;
   state.sortModKey = '';
@@ -4372,6 +4461,7 @@ function applyTradeLayout(value = state.tradeLayout) {
   }
   const main = document.querySelector('.search-main');
   if (main) main.classList.toggle('layout-stacked', stacked);
+  if (stacked) setFiltersCollapsed(false);
   if (tradeLayoutToggle) {
     tradeLayoutToggle.setAttribute('aria-pressed', String(stacked));
     const label = stacked

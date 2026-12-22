@@ -1,5 +1,80 @@
 # Changelog
 
+## Unreleased — after 1.0.31: Builds picker cleanup, Trade Rapid Buy, stacked-filter preservation (2026-12-22)
+
+### Requested
+
+- Builds: let the **build picker dropdown be the title**; remove the separate
+  big build heading and the PoB source/location block; put **dropdown,
+  Refresh, Locate PoB and Import build on one line**; remove the top-right
+  Import build button that looked like a build-maker action; rename
+  "Open on SolvedExile"/source links to **Import from web** so future
+  poe.ninja snapshots fit too.
+- Trade: add **Rapid Buy** — a compact window that replaces the large Trade
+  Search while bulk buying, lists at most 20 item names, uses icon-only
+  buttons (Travel to Hideout, Highlight, Refresh, Open in Trade, Close),
+  leaves a successful Travel button grey but still clickable, keeps the
+  compact window open, and lets Refresh rerun the same search for a fresh
+  list. Add per-item Highlight that pastes the auto-generated stash regex
+  from the stats the user searched with (explicit click only; no arrival
+  automation).
+- Trade layout: when Stat Filters are stacked below the other side filters,
+  never auto-hide them after a search.
+
+### Changed
+
+- **Builds (`builds.js`, `builds.css`, `builds.html`):** the old source bar
+  (`Path of Building · N saved` + folder paths) and the large
+  `.pb-build-title` are gone. A single toolbar now contains the build picker
+  dropdown (styled as the title, grouped by source with local imports under
+  "Imported into Nyxih"), Refresh, Locate PoB and Import build. A compact meta
+  row keeps game/class/ascendancy/level/date and source copy actions; the web
+  source button is now **Import from web**. The old top-right Import build
+  button is removed.
+- **Rapid Buy:** new window + preload/IPC + main lifecycle:
+  `rapid-buy.html`, `styles/rapid-buy.css`, `js/rapid-buy.js`,
+  `js/rapid-buy-regex.js`, `createRapidBuyWindow` and
+  the `rapidBuyOpen/State/Refresh/Close/OpenTrade/FocusGame/Highlight`
+  channels. Trade Search's Listings row has an
+  `open-rapid-buy` launcher. Rows show the listing name only with pen
+  (Highlight) and compass (Travel) icon buttons. Header has refresh/open/close
+  icon buttons. Travel reuses `tradeSearchTravel`; success marks the row
+  `is-visited` (grey, still enabled/clickable), keeps the window, and returns
+  focus to the game. Refresh reruns the exact saved search payload (normal
+  filters or imported query) via `searchService.search` with `batch: 20`;
+  Open in Trade hides Rapid Buy and shows Trade Search.
+- **Highlight regex:** built from `state.stats` actually used for the search
+  and listing `mods` matching GGG stat ids, with numeric wildcards; pseudo/
+  property fallbacks use concrete listing mods or the type line. Quoted AND
+  terms are capped at 250 characters. The pen click copies the regex and runs
+  the existing Ctrl+F / Ctrl+V path; it is never run on travel/arrival.
+- **Filter layout:** `runSearch` now skips auto-collapse when
+  `state.tradeLayout === 'stacked'`; switching into stacked expands the stat
+  block. Saved-search/game-switch resets clear the saved Rapid Buy search
+  snapshot.
+- Docs added: `docs/RAPID-BUY.md` plus BUILDS/FEATURES/README updates. Tests
+  added for Rapid Buy UI/IPC wiring, regex generation, and the stacked-layout
+  collapse rule; source smoke now opens the real Rapid Buy window with an
+  icon-only 3-row fixture.
+
+### Verified
+
+- Full suite **681/681**, overlay audit **129**, `git diff --check` clean.
+  Source smoke **`SMOKE_OK`**, **92 shots**, **0 renderer errors**;
+  `quickSearchOk`, `warAtlasOk`, `buildsSmokeOk` and `rapidBuySmokeOk` true.
+  Builds smoke: dropdown selected title, no big title, one-line toolbar with
+  Refresh / Locate PoB / Import build, 2 saved PoB options plus local import,
+  tabs/tooltip/stats intact. Rapid Buy smoke: 3 rows, 6 row icon buttons,
+  header labels Refresh listings/Open in Trade Search/Close Rapid Buy, no
+  visible button text, highlight regex present, disabled travel on the row
+  without a hideout token.
+- Rapid Buy preview (20 rows): highlight call generated a 2-term regex and
+  marked the pen; travel turned grey visited with `disabled: false` and a
+  second click sent a second travel; Refresh replaced row 1 with the refreshed
+  listing and updated count `20 of 1,241`. Real PoB preview still showed
+  **7 saved builds**, **25/25 art**, and **586/586 px** at 920×640 after the
+  toolbar cleanup. No release/push; installed 1.0.31 remains the old binary.
+
 ## Unreleased — after 1.0.31: sharp high-resolution Builds item art (2026-12-22)
 
 ### Requested

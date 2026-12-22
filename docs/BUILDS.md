@@ -15,7 +15,7 @@ preset's DPS.
   PoB, a previously located `.exe`, and portable/relocated libraries
   (`Settings.xml` `<Misc buildPath="...">` or a `Builds` folder beside the
   `.exe`). **Refresh** rescans, **Locate PoB** selects `Path of Building.exe`
-  and remembers it, and the one **Saved build** dropdown lists every `.xml`
+  and remembers it. The build-picker dropdown lists every `.xml`
   under those roots grouped by source (subfolders become `Folder/Build`).
   Selecting one reads that saved file directly; nothing is written to PoB's
   files or uploaded. If no library is found the Import flow below still works.
@@ -43,11 +43,12 @@ preset's DPS.
 
 ## What the window shows
 
-- **Path of Building bar:** the detected source(s), saved build count, build
-  folder path(s), saved-build dropdown, Refresh and Locate PoB.
-- **Build header:** name (the saved filename for a PoB file, otherwise the
-  optional import name or class + main skill), game, class/ascendancy, level
-  and saved/import date. A code or link source can be copied from the header.
+- **One-line picker toolbar:** the build dropdown is the title — there is no
+  separate big build heading, no PoB source heading and no folder-path line.
+  The same row contains **Refresh**, **Locate PoB** and **Import build**.
+- **Compact meta row:** game, class/ascendancy, level and saved/import date;
+  imported link/code sources can copy their link/code from there. A web source
+  button is labelled **Import from web** (not an export/share action).
 - **Cached stats rail:** PoB `<PlayerStat>` values present in the export
   (Life, Energy Shield, Mana, Spirit, Total/Full/Combined DPS and resistances),
   plus Effective HP / Armour / Evasion where supplied. SolvedExile link shares

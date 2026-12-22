@@ -99,6 +99,18 @@
   the stat filter block between the right side and below the side filters. The chosen
   layout is persisted. When the stat block is at the bottom of the filter column, its
   stat picker opens upward so it stays visible.
+- **Rapid Buy:** a **Rapid Buy** button in the Listings row opens a compact
+  icon-only window (max 20 rows, listing name only) instead of the large
+  Trade Search window. Each row has **Highlight** and **Travel to Hideout**
+  icons; a successful travel greys the icon but leaves it clickable, and the
+  compact window stays open. Header icons are **Refresh** (reruns the same
+  search for fresh listings), **Open in Trade Search**, and **Close**. The
+  Highlight icon copies/pastes a generated stash regex from the search stats
+  used for that listing (explicit click only; never automatic on arrival).
+  Full details: [RAPID-BUY.md](RAPID-BUY.md).
+- **Stat-filter auto-collapse:** when stat filters are in the stacked layout
+  (below the other side filters), a successful search never auto-hides them.
+  Only the split layout's top stat block auto-collapses after results fit.
 - **Hotkeys:** capturing a combination that another Nyxih action already uses now asks
   for confirmation. Confirming moves the shortcut and leaves the previous action
   **Not set**; cancelling changes nothing. Home, End, PageUp, PageDown, Insert, Delete and
@@ -1480,11 +1492,15 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   and `Documents\Path of Building (PoE2)\Builds` (plus `Settings.xml`
   `<Misc buildPath>` overrides, portable `Builds` folders beside an `.exe`, the
   usual `%APPDATA%\Path of Building Community...` install paths, a running
-  PoB, and a remembered Locate selection). One **Saved build** dropdown groups
-  all `.xml` files by source (subfolders shown as `Folder/Build`); picking one
-  reads the file directly. **Refresh** rescans and **Locate PoB** selects
-  `Path of Building.exe`. The old saved-build rail is removed; locally imported
-  codes/links remain available under "Imported into Nyxih" in that dropdown.
+  PoB, and a remembered Locate selection). The one-line **build picker**
+  dropdown is the title and groups all `.xml` files by source (subfolders
+  shown as `Folder/Build`); picking one
+  reads the file directly. The same row contains **Refresh**, **Locate PoB**
+  and **Import build**; there is no separate big build heading or
+  source/path line. A compact meta row keeps game/class/level/date and a
+  web-source action is labelled **Import from web**. The old saved-build rail
+  is removed; locally imported codes/links remain available under
+  "Imported into Nyxih" in that dropdown.
 - **Import:** Path of Building share codes (base64url + zlib), raw XML,
   `https://pobb.in/<id>`, SolvedExile `/preview#b=<handle>/<slug>`,
   `/u/<handle>/<slug>` and `/b/<shortSlug>` links, or a raw SolvedExile

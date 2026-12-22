@@ -72,6 +72,7 @@ const ICON_SIZE = 56;
 const MINI_DEFAULT = { guideHeight: 310, chatReserve: 200, gap: 12, x: 12 };
 const PRICE = { width: 520, height: 840, minHeight: 560 };
 const REGEX_PALETTE = { width: 440, height: 440, minWidth: 140, minHeight: 220 };
+const RAPID_BUY = { width: 430, height: 420, minWidth: 340, minHeight: 180, maxHeight: 900 };
 const COMPARE = { width: 940, height: 760, minWidth: 760, minHeight: 560 };
 const READY_TOAST = { width: 286, height: 58, bottomGap: 88 };
 
@@ -578,6 +579,57 @@ function createRegexPaletteWindow({ preloadPath, settings = {}, onBoundsChange =
   win.webContents.on('will-navigate', (event) => event.preventDefault());
   win.webContents.setVisualZoomLevelLimits(1, 1).catch(() => {});
   if (onBoundsChange) rememberPosition(win, onBoundsChange);
+  return win;
+}
+
+/**
+ * Compact bulk-buy list that replaces the large Trade Search window while
+ * shopping from one seller. It is native (independent of the one-DOM host
+ * experiment) so the Travel / Refresh / Highlight input sequence always works.
+ */
+function createRapidBuyWindow({ preloadPath, height = RAPID_BUY.height }) {
+  const area = screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).workArea;
+  const width = RAPID_BUY.width;
+  const resolvedHeight = clamp(
+    Math.round(Number(height) || RAPID_BUY.height),
+    RAPID_BUY.minHeight,
+    RAPID_BUY.maxHeight
+  );
+  const position = placeWindow({
+    width,
+    height: resolvedHeight,
+    area,
+    fallback: (workArea) => ({
+      x: Math.round((workArea.width - width) / 2),
+      y: Math.max(24, Math.round(workArea.height * 0.12))
+    })
+  });
+  const win = nativeWindow({
+    ...position,
+    width,
+    height: resolvedHeight,
+    frame: false,
+    transparent: false,
+    backgroundColor: '#0b0e13',
+    hasShadow: true,
+    resizable: true,
+    minWidth: RAPID_BUY.minWidth,
+    minHeight: RAPID_BUY.minHeight,
+    maximizable: false,
+    fullscreenable: false,
+    minimizable: false,
+    skipTaskbar: true,
+    alwaysOnTop: false,
+    show: false,
+    title: 'Nyxih — Rapid Buy',
+    webPreferences: webPreferences(preloadPath)
+  });
+  disableWindowAnimations(win.getNativeWindowHandle());
+  win.setAlwaysOnTop(false);
+  win.loadFile(path.join(__dirname, '..', 'renderer', 'rapid-buy.html'));
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.on('will-navigate', (event) => event.preventDefault());
+  win.webContents.setVisualZoomLevelLimits(1, 1).catch(() => {});
   return win;
 }
 
@@ -1200,6 +1252,7 @@ module.exports = {
   createCompareWindow,
   createPriceWindow,
   createRegexPaletteWindow,
+  createRapidBuyWindow,
   createTasksWindow,
   positionNearCursor,
   centerOnDisplay,

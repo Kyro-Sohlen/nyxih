@@ -530,6 +530,15 @@ function registerIpc(ctx) {
     ctx.tradeSearchClose?.();
     return true;
   });
+  ipcMain.handle('nyxih:rapid-buy:open', (_event, payload) => ctx.rapidBuyOpen?.(payload || {}) || { ok: false });
+  ipcMain.handle('nyxih:rapid-buy:state', () => ctx.rapidBuyState?.() || null);
+  ipcMain.handle('nyxih:rapid-buy:refresh', () => ctx.rapidBuyRefresh?.() || { ok: false });
+  ipcMain.handle('nyxih:rapid-buy:close', () => ctx.rapidBuyClose?.() || { ok: false });
+  ipcMain.handle('nyxih:rapid-buy:open-trade', () => ctx.rapidBuyOpenTrade?.() || { ok: false });
+  ipcMain.handle('nyxih:rapid-buy:focus-game', () => ctx.rapidBuyFocusGame?.() || { ok: false });
+  ipcMain.handle('nyxih:rapid-buy:highlight', (_event, payload) =>
+    ctx.rapidBuyHighlight?.(payload || {}) || { ok: false }
+  );
 
   ipcMain.handle('nyxih:companion:toggle', () => {
     ctx.toggleCompanion?.();

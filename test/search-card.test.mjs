@@ -558,7 +558,8 @@ test('Search controls sit above the Listings count, filters collapse after searc
   assert.match(css, /\.search-main\.filters-collapsed \.stat-filter-block \{\s*display:\s*none;\s*\}/);
   assert.match(css, /\.search-main\.filters-collapsed \.results-head \{\s*margin-top:\s*0;\s*border-top:\s*0;\s*padding-top:\s*10px;\s*\}/);
   assert.match(source, /function setFiltersCollapsed/);
-  assert.match(source, /setFiltersCollapsed\(!options\.keepFiltersOpen && \(Number\(result\.total\) \|\| 0\) > 0\)/);
+  assert.match(source, /state\.tradeLayout !== 'stacked' &&[\s\S]{0,180}?!options\.keepFiltersOpen/);
+  assert.match(source, /if \(stacked\) setFiltersCollapsed\(false\)/);
   assert.match(source, /runSearch\(\{ keepFiltersOpen: true \}\)/);
   // Toggling uses the current collapsed state; resets expand the filters again.
   assert.match(source, /setFiltersCollapsed\(!main\?\.classList\.contains\('filters-collapsed'\)\)/);
