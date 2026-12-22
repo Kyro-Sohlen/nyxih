@@ -130,6 +130,20 @@ for (const match of nodesText.matchAll(/\n\t\t\[(\d+)\]=\{([\s\S]*?)\n\t\t\},/g)
     continue;
   }
   const kind = classesStart ? 7 : isAscendStart ? 5 : isOnlyImage ? 3 : isJewel ? 4 : isKeystone ? 2 : isNotable ? 1 : isAttribute ? 6 : 0;
+  // PoB2's real frame per node (AscendancyFrameNormal/Notable, OracleFrame,
+  // BlightedNotableFrame, JewelSocketAlt...) or the tree-level default by
+  // type. A generic kind frame clipped large ascendancy icons.
+  let overlay = null;
+  const overlayText = tableText(body, 'nodeOverlay');
+  if (overlayText) {
+    const alloc = (overlayText.match(/\balloc="([^"]+)"/) || [])[1];
+    const pathName = (overlayText.match(/\bpath="([^"]+)"/) || [])[1];
+    const unalloc = (overlayText.match(/\bunalloc="([^"]+)"/) || [])[1];
+    if (alloc || unalloc) overlay = { alloc: alloc || unalloc, path: pathName || unalloc || alloc, unalloc: unalloc || alloc };
+  }
+  // Nodes without an explicit override use the small default mapping in the
+  // renderer (PSSkillFrame / NotableFrame / KeystoneFrame / JewelFrame ...).
+  const socketArt = isJewel || /\n\t\t\tcontainJewelSocket=true/.test(body);
   const stats = stringTokens(tableText(body, 'stats')).join('\n');
   const reminder = stringTokens(tableText(body, 'flavourText')).join('\n');
   const connectionsText = tableText(body, 'connections') || '';
@@ -147,11 +161,13 @@ for (const match of nodesText.matchAll(/\n\t\t\[(\d+)\]=\{([\s\S]*?)\n\t\t\},/g)
     kind,
     name: scalar(body, 'name') || `Passive ${hash}`,
     icon: scalar(body, 'icon') || '',
-    activeEffect: scalar(body, 'activeEffectImage') || '',
-    ascendancy: scalar(body, 'ascendancyName') || '',
-    stats,
-    reminder,
-    connections
+  activeEffect: scalar(body, 'activeEffectImage') || '',
+  ascendancy: scalar(body, 'ascendancyName') || '',
+  stats,
+  reminder,
+  overlay,
+  socketArt,
+  connections
   });
 }
 if (!nodes.size) throw new Error('No PoB2 nodes parsed');
@@ -217,7 +233,9 @@ const packed = list.map((node) => [
   node.orbit,
   node.position,
   node.icon,
-  node.activeEffect
+  node.activeEffect,
+  node.overlay,
+  node.socketArt
 ]);
 const output = {
   game: 'poe2',

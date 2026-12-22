@@ -1,5 +1,58 @@
 # Changelog
 
+## Unreleased — after 1.0.32, feedback round 3d: PoE2 official per-node frames/overlays, full-brightness small nodes, ascendancy clusters visible (2026-12-22)
+
+### User feedback
+
+- PoE2 small node images looked clipped/overflowing their borders, and the
+  small nodes around ascendancies still looked missing (compared to the real
+  game screenshot with bright, ornate node circles around the ascendancy art).
+
+### Root cause and fix
+
+- **PoE2 per-node overlay was ignored.** `tree.lua` gives 705 nodes explicit
+  `nodeOverlay` frames (`AscendancyFrameNormal` 80×80, `AscendancyFrameNotable`
+  103×102, `OracleFrame`, `BlightedNotableFrame`, `JewelSocketAlt`, …);
+  everything else uses default frames by type. The renderer instead used the
+  generic kind frame for all nodes: 51×51 `PSSkillFrame` around ascendancy
+  icons that were 68×69 / larger, so icons spilled/clipped outside their
+  frames, and the small ascendancy nodes were both under-framed and drawn at
+  only 68%/84% alpha — effectively hiding the clusters around the
+  ascendancy portraits.
+- **Generator (`build-poe2-pob-tree-data.mjs`)** now parses each explicit
+  `nodeOverlay={alloc,path,unalloc}` into row[13] (705 override nodes;
+  compact/null for the rest) and records `socketArt` in row[14] (67 nodes).
+  All 15 overlay sprite names referenced by the data exist in the official
+  frame atlas.
+- **Renderer (`builds.js`)** now selects the PoE2 frame from the node's real
+  overlay (`overlay.alloc` when allocated, `overlay.unalloc` otherwise) or
+  the default by kind. Sockets (`kind 4` or `containJewelSocket`) draw their
+  official overlay sprite as the base art (no icon+generic frame);
+  ascendancy starts draw only `AscendancyMiddle` (no extra icon/fallback dot);
+  class starts draw nothing because the class illustration behind the tree is
+  the class-start art. PoE2 node icons, frames and mastery only-image art are
+  drawn at **full alpha 1** (previously .68/.84/.78), matching the bright
+  reference clusters. `suppressFallback` also stops extra fallback dots being
+  painted on ascendancy starts in PoE1.
+
+### Verification (round 3d)
+
+- Unit tests **699/699**, audit **129**, diff/syntax checks clean. Added
+  assertions that node 16 uses `AscendancyFrameNormalAllocated/Unallocated`,
+  node 59 uses `AscendancyFrameNotable...`, and socket 55190 has socketArt.
+- PoE2 preview: 5,421 nodes, iconSprites 4,954 (ascend/class starts no longer
+  counted as generic icons), masteryArt 435, 82 allocated, 81 allocated
+  edges, no page errors; zoom screenshot now shows bright complete small
+  nodes and the ascendancy-medallion clusters visible on their portraits.
+  Source smoke `source-smoke-round3d.out`: exit0 `SMOKE_OK`, 95 shots/0
+  renderer errors, price 198/35 ms, builds/rapidBuy/quickSearch/warAtlas true,
+  hotkey failures 0. Local rebuild NSIS **165,558,187 bytes**, install exit0,
+  installed 1.0.32.0, packaged `builds.js`/`overlay-bundles.js`/exact PoE2
+  tree data byte-match source. Installed smoke `installed-smoke-round3d.out`:
+  exit0 `SMOKE_OK`, **95 shots / 0 renderer errors**, price 25/50 ms,
+  builds/rapidBuy/quickSearch/warAtlas true, hotkey failures 0. Isolated
+  smoke profiles; no real user state changed.
+
 ## Unreleased — after 1.0.32, feedback round 3c: PoE2 orbit parser fix + bigger always-visible similar-node rings (2026-12-22)
 
 ### User feedback

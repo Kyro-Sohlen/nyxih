@@ -139,6 +139,14 @@ preset's DPS.
   overwrite the node's own orbit; all 5,421 generated coordinates compare
   equal to PoB2's computed positions and the longest connector is 2,256
   units (0 over 3,000).
+  Node art uses each node's explicit PoB2 `nodeOverlay` frame (705 override
+  nodes: `AscendancyFrameNormal` 80×80, `AscendancyFrameNotable` 103×102,
+  `OracleFrame`, `BlightedNotableFrame`, `JewelSocketAlt` …) or the type
+  default; sockets draw their overlay sprite as the base, ascendancy starts
+  draw only `AscendancyMiddle`, and class starts draw nothing (the class
+  illustration is the art). PoE2 icons/frames/mastery only-image art are at
+  full alpha so the small-node clusters around every ascendancy medallion
+  stay bright and are not clipped by a wrong generic frame.
   Allocated nodes/lines glow gold; unallocated node art is dimmed. Thin
   bronze orbit lines use PoB's real `connection.orbit` radius/direction —
   including negative values — and straight connectors when orbit is zero or

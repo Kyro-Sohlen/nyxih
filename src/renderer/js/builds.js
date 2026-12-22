@@ -1477,10 +1477,36 @@ function wireTreeArt(build) {
         }
       }
     } else {
-      frameAlloc = art.sheets.frame?.sprites?.[frameNames.allocated] || null;
-      frameNormal = art.sheets.frame?.sprites?.[frameNames.normal] || null;
-      iconSprite = art.sheets.skills?.sprites?.[icon] || null;
-      activeSprite = kind === 3 ? art.sheets.mastery?.sprites?.[active] || null : null;
+      // PoB2 selects each node's overlay from node.nodeOverlay (stored as
+      // row[13]) or the tree-level default by type. Class starts draw no
+      // icon/frame; ascendancy starts draw only AscendancyMiddle; sockets
+      // use their overlay sprite as the base art (not icon+frame).
+      const overlay = node[13] || null;
+      const socketArt = Boolean(node[14]);
+      if (kind === 7) {
+        // The class illustration behind the tree is the class-start art.
+      } else if (kind === 5) {
+        frameAlloc = art.sheets.frame?.sprites?.AscendancyMiddle || null;
+        frameNormal = frameAlloc;
+      } else if (kind === 3) {
+        iconSprite = art.sheets.skills?.sprites?.[icon] || null;
+        activeSprite = art.sheets.mastery?.sprites?.[active] || null;
+      } else if (socketArt) {
+        const frameName = isAllocated
+          ? (overlay?.alloc || 'JewelFrameAllocated')
+          : (overlay?.unalloc || 'JewelFrameUnallocated');
+        iconSprite = art.sheets.frame?.sprites?.[frameName] || null;
+        iconImage = imagesBySheet.frame;
+      } else {
+        iconSprite = art.sheets.skills?.sprites?.[icon] || null;
+        const allocName = overlay?.alloc || frameNames.allocated;
+        const normalName = overlay?.unalloc || frameNames.normal;
+        frameAlloc = art.sheets.frame?.sprites?.[allocName] || null;
+        frameNormal = art.sheets.frame?.sprites?.[normalName] || null;
+        // Per-node frame art can be larger than the icon (e.g. ascendancy
+        // normal frames are 80×80, ascendancy notables 103×102).
+        activeSprite = null;
+      }
     }
     let similarKey = String(node[5] || '')
       .toLowerCase()
@@ -1513,6 +1539,7 @@ function wireTreeArt(build) {
       frameSprite,
       frameImage,
       startSprite,
+      suppressFallback: kind === 5 || (!isPoe1 && kind === 7),
       assetScale,
       ascendancyName,
       dimAsc,
@@ -1927,7 +1954,7 @@ function drawTreeArtLegacy() {
         entry.x,
         entry.y,
         scale,
-        entry.allocated ? 1 : 0.78
+        1
       );
       continue;
     }
@@ -2146,9 +2173,9 @@ function drawTreeArt() {
           dim
         );
       } else if (!isPoe1) {
-        drawTreeArtCrop(ctx, images.skills, entry.iconSprite, entry.x, entry.y, scale, (entry.allocated ? 1 : 0.68) * dim);
+        drawTreeArtCrop(ctx, entry.iconImage || images.skills, entry.iconSprite, entry.x, entry.y, scale, dim);
       }
-    } else {
+    } else if (!entry.suppressFallback) {
       ctx.beginPath();
       ctx.fillStyle = fallbackColors[entry.kind] || '#778091';
       ctx.globalAlpha = (entry.allocated ? 0.95 : 0.5) * dim;
@@ -2170,7 +2197,7 @@ function drawTreeArt() {
       }
     } else {
       const frame = entry.allocated ? entry.frameAlloc : entry.frameNormal;
-      if (frame) drawTreeArtCrop(ctx, images.frame, frame, entry.x, entry.y, scale, (entry.allocated ? 1 : 0.84) * dim);
+      if (frame) drawTreeArtCrop(ctx, images.frame, frame, entry.x, entry.y, scale, dim);
     }
   }
   const hover = runtime.hoverIndex !== null ? entries[runtime.hoverIndex] : null;

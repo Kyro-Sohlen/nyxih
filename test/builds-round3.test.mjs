@@ -66,6 +66,10 @@ test('PoE1 ships the full PoB/GGG passive tree design: art sheets, class backgro
   assert.deepEqual(byId2.get(2211).slice(8, 11), [1887, 7, 3]);
   assert.deepEqual(byId2.get(16).slice(1, 3), [15805.431, 4953.216], 'nested connection.orbit must not overwrite the node orbit');
   assert.deepEqual(byId2.get(16).slice(8, 11), [1999, 0, 0]);
+  assert.equal(byId2.get(16)[13].unalloc, 'AscendancyFrameNormalUnallocated', 'ascendancy small nodes use their real 80px overlay frame');
+  assert.equal(byId2.get(59)[13].unalloc, 'AscendancyFrameNotableUnallocated', 'ascendancy notables use their real 103px overlay frame');
+  assert.equal(byId2.get(55190)[14], true, 'jewel sockets keep socketArt');
+  assert.equal(byId2.get(55190)[3], 4);
   assert.deepEqual(byId2.get(74).slice(1, 3), [16747.362, -2258.248]);
   assert.deepEqual(byId2.get(770).slice(1, 3), [-9517.519, -13197.509]);
   assert.equal(byId2.get(59)[8], 1540, 'Incessant Cacophony uses PoB2 group 1540');
