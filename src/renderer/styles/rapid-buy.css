@@ -93,6 +93,12 @@ button { font-family: var(--font); }
   white-space: nowrap;
 }
 .rb-sub:empty { display: none; }
+.rb-sub-status {
+  color: var(--muted);
+  font-weight: 500;
+}
+.rb-sub-status.is-success { color: var(--brass-bright); }
+.rb-sub-status.is-error { color: var(--danger); }
 .rb-status {
   flex: none;
   padding: 5px 10px;

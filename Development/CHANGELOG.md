@@ -1,5 +1,20 @@
 # Changelog
 
+- **Verification 1.0.44:** full tests **708/708**, audit129; local NSIS **182,800,141 bytes** installed1.0.44.0; installed smoke `installed-smoke-round3x.out` exit0 SMOKE_OK (Rapid Buy full-title smoke passes; inline status source verified).
+
+## Release 1.0.44 — round 3x: Rapid Buy status inline in the Search line; P2 socketable facts slice
+
+- Rapid Buy refresh/travel/error messages no longer show `.rb-status` as a new
+  layout row. `setStatus` stores the message/tone and renders it inline after
+  `Search: <league>` (`Search: … · Listings refreshed.`); the live region stays
+  hidden and only announces to assistive tech. The list never shifts down
+  while the user is rapidly clicking. Success/error tones are inline colors.
+- P2 first slice: `intelligence.socketables` exposes parsed rune/augment/
+  soul-core effect rows (text/display/type/label/affix/affixId/tier) in the
+  background facts object, and adds a socketable-equivalence warning when such
+  effects exist. No UI lesson panel added. Test added for rune + soul-core
+  facts; listing-equivalence policy/query work remains for the next P2 step.
+
 - **Verification 1.0.43:** full tests **707/707**, audit129; local NSIS **182,799,636 bytes** installed1.0.43.0; packaged price/overlay/rapid-buy/rapid-buy.css/stats match; installed smoke `installed-smoke-round3w.out` exit0 SMOKE_OK (Rapid Buy full-name smoke passes).
 
 ## Release 1.0.43 — round 3w: no raw item-text flash on initial Price Check

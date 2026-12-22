@@ -18,7 +18,9 @@
     visited: new Set(),
     sold: new Set(),
     pending: new Set(),
-    rendered: []
+    rendered: [],
+    statusMessage: '',
+    statusTone: ''
   };
 
   const ICON = {
@@ -83,17 +85,31 @@
   function setStatus(message, tone = '', timeout = 0) {
     if (statusTimer) clearTimeout(statusTimer);
     statusTimer = null;
-    if (!statusEl) return;
-    statusEl.textContent = String(message || '');
-    statusEl.className = `rb-status${tone ? ` is-${tone}` : ''}`;
-    statusEl.hidden = !message;
+    state.statusMessage = String(message || '');
+    state.statusTone = tone || '';
+    updateSub();
+    if (statusEl) {
+      // Announce to assistive tech without creating a layout row that pushes
+      // the Rapid Buy listing list down while the user is clicking.
+      statusEl.textContent = state.statusMessage;
+      statusEl.className = `rb-status${tone ? ` is-${tone}` : ''}`;
+      statusEl.hidden = true;
+    }
     if (message && timeout > 0) {
       statusTimer = setTimeout(() => {
-        statusEl.hidden = true;
-        statusEl.textContent = '';
+        state.statusMessage = '';
+        state.statusTone = '';
+        if (statusEl) statusEl.textContent = '';
+        updateSub();
         statusTimer = null;
       }, timeout);
     }
+  }
+
+  function updateSub() {
+    if (!subEl) return;
+    const base = state.label ? `Search: ${state.label}` : '';
+    subEl.innerHTML = `${esc(base)}${state.statusMessage ? `${base ? ' · ' : ''}<span class="rb-sub-status${state.statusTone ? ` is-${state.statusTone}` : ''}">${esc(state.statusMessage)}</span>` : ''}`;
   }
 
   function render() {
@@ -107,7 +123,7 @@
         ? `${listings.length} of ${Number(state.total).toLocaleString()}`
         : `${listings.length}`;
     }
-    if (subEl) subEl.textContent = state.label ? `Search: ${state.label}` : '';
+    updateSub();
     if (!listEl) return;
     if (!listings.length) {
       listEl.innerHTML = '<div class="rb-empty">No listings. Use refresh or open Trade Search.</div>';
