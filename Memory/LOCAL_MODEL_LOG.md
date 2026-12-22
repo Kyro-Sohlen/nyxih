@@ -28,6 +28,13 @@
 - **Dimmer unallocated:** PoE2 icons0.30 frames0.45 mastery0.24 normalconnectors0.32 otherportraits0.28 fallback0.32; PoE1 icons0.50 frames0.60 mastery0.40 portraits0.35. Allocated/selected full bright gold.
 - **Verified:** tests699/699 audit129; preview orbitfix no page errors; source smoke round3g SMOKE_OK95/0 price212/43; NSIS182,832,317 bytes installed1.0.32.0; packaged builds/overlay/data match; installed smoke round3g SMOKE_OK95/0 price270/50 flags true hotkeys0. Commit `1e4e99f1`; not pushed; public old1.0.32.
 - **Next:** ChatGPT full spec pasted by user. Existing app vanilla JS Canvas2D (no React/TS/Pixi); adapt architecture not rewrite stack. Need gap analysis: click selection/center/search jump, data updater/version/caching, PoE1 official version compatibility (currently3_27 pinned), profiling/screenshot comparison. Already: official PoE2 GGG graph adapter, PoB2 DDS art mix, connector texture quads, allocation highlight, static cache + fast preview, hover/search/similar/zoom/pan.
+## 2026-12-22 — Feedback round 3j: tile long connectors, SolvedExile gear mods, flask/charm sort, Trade above Builds
+- Straight LineConnector texture1435px; endS>1 needed repeat; Canvas quad no UV wrap → gap. Tile ceil(endS) full-texture quads.
+- cleanSolvedItemText preserve Implicits header for artTooltipHtml split; live SolvedExile share verified Brimstone Knuckle clean includes Implicits2+explicit mods.
+- renderItems sort flasks first then charms by number.
+- raiseTradeAboveBuilds after tradeSearchOpenImported: topmost screensaver show/focus/moveTop then release after700ms when builds visible.
+- Verified tests700/audit129; source smoke round3j OK95/0; NSIS182,788,604 installed1.0.32.0; installed smoke round3j OK95/0. Commit4d9fa081 local not pushed.
+
 ## 2026-12-22 — Feedback round 3i: campaign stat ring restored, chosen ascendancy centred inside portrait, no extra portrait
 - Restored 19 isQuestReward campaign nodes from old PoB2 (campaign-nodes.json) to official tree →5440 nodes; no edges old; art manifest regenerated619 icons/127 frames/63 masteries all resolve.
 - Renderer shifts active ascendancy entries + connector quads by -(start+anchor) so portrait anchor at origin; PoE2 extra ascend portrait removed (center selected art only). Anchors in pob2-art-reference ascendancyAnchors.
