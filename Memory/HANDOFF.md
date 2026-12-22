@@ -2,13 +2,76 @@
 
 **Last updated:** 2026-12-22 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.32** — published 2026-12-22 00:31:11 UTC (01:31 CET)
-**Working tree / main:** latest code commit **`2089fa93`** (`Use official PoE2 node overlay frames and full-brightness small nodes`), followed by docs-only handoff/log record commits; on top of `9ee2752e` (PoE2 orbit parser fix + large similar rings), `704eb0f7` (exact PoB layouts), `31054b0a` (round-3 art/UI/Trade), `e137154a`, `03de16f4`, `ada063dd`, `fd349454`, `716e0933`, `cc490915`, `c350109a` / tag `v1.0.32` (`3cbd9af4`). **Local only, not pushed and not in the published GitHub release yet.** Published 1.0.32 remains the release built before these feedback fixes.
+**Working tree / main:** latest code commit **`b56184ac`** (`Use installed current PoB2 DDS tree art and cache the tree scene`), followed by docs-only handoff/log record commits; on top of `2089fa93` (overlay frames), `9ee2752e` (orbit parser + big similar rings), `704eb0f7` (exact PoB layouts), `31054b0a`, `e137154a`, `03de16f4`, `ada063dd`, `fd349454`, `716e0933`, `cc490915`, `c350109a` / tag `v1.0.32` (`3cbd9af4`). **Local only, not pushed and not in the published GitHub release yet.** Published 1.0.32 remains the release built before these feedback fixes.
 **Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.32`; installed app is **1.0.32.0** rebuilt locally from `31054b0a` (contains feedback rounds 1–3, same version string as the published 1.0.32).
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.32
-**Installed app:** 1.0.32.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe`, now installed from the final local rebuilt NSIS `dist\Nyxih-1.0.32-setup.exe` (**165,558,187 bytes**) built from `2089fa93`; packaged `builds.js`, `overlay-bundles.js`, exact `data/poe1/passive-tree-dots.json`, `data/poe2/passive-tree-dots.json`, `data/poe1/tree-art.json` byte-match. Published CI assets remain 145,830,838 bytes (pre-feedback, no round-1..3d fixes). Installed smoke result recorded in the new section below and `Memory/LOCAL_MODEL_LOG.md`. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`; no backend work.
+**Installed app:** 1.0.32.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe`, now installed from the final local rebuilt NSIS `dist\Nyxih-1.0.32-setup.exe` (**170,434,774 bytes**) built from `b56184ac`; packaged `builds.js`, `overlay-bundles.js`, exact PoE2 tree data/manifest and new `pob2-icons.webp` / `pob2-frames.webp` / class sheets byte-match. Published CI assets remain 145,830,838 bytes (pre-feedback, no round-1..3e fixes). Installed smoke result recorded in the new section below and `Memory/LOCAL_MODEL_LOG.md`. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`; no backend work.
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## Post-1.0.32 feedback round 3e — installed current PoB2 DDS tree art/target sizes (round nodes, centre boon/stat icons) + scene cache for hover performance (local `b56184ac`) — 2026-12-22
+
+- **User feedback/screenshots:** nodes still looked like rectangular images, not
+  round medallions; the area around the central class/ascendancy portrait
+  showed empty rings instead of stat/boon icons like game/PoB2; Nyxih tree
+  laggy while PoB is smooth. User asked us to use the real full PoB data/art.
+- **Found the real updated source:** installed
+  `%APPDATA%\Path of Building Community (PoE2)\TreeData\1_0` (updated 21 Dec
+  2026) differs from old `.tools/poe2-pob-v0.26.0`: **10 classes incl Druid**,
+  5,443 nodes, and DDS texture arrays (`skills_64/128/168/172/176`,
+  `group-background_*` thick round frames, `mastery-active-effect_784_776`,
+  `ascendancy-background_1500/4008`). Old `.tools` webp frame rings were too
+  thin; old generic kind frames/icons were the wrong size → square corners
+  protruded or icons were clipped. New PoB2 draws at `GetNodeTargetSize`:
+  normal base37/overlay54; ascend normal37/80; ascend notable54/100;
+  notable54/80; keystone82/120; socket76; OnlyImage380; ascend start overlay50;
+  quest reward72/80.
+- **Data source:** `scripts/build-poe2-pob-tree-data.mjs` now reads installed
+  current `TreeData/1_0/tree.lua` directly (not `.tools`, not `tree.json` —
+  the installed tree.json groups array is off-by-one vs node groups and
+  creates 33k garbage connectors). Output `data/poe2/passive-tree-dots.json`:
+  **5,442 nodes / 5,657 edges / 2,036 groups** (3,241 small, 1,326 notable,
+  38 keystone, 434 mastery OnlyImage, 66 jewels, 26 ascend starts, 305 attr,
+  6 class starts); 727 explicit per-class `nodeOverlay` rows; 19
+  `isQuestReward` flags row[15]; max edge 2,256.
+- **New DDS→WebP assets** via `scripts/build-poe2-pob-dds-assets.mjs` +
+  `scripts/pob2_dds_to_webp.py` (decompresses zstd DDS arrays via Node,
+  Pillow slices layers/compresses): `pob2-icons.webp` 621 unique icons;
+  `pob2-frames.webp` 127 overlay names/27 thick official layers incl
+  class-specific Pathfinder/Lich/etc frames; `pob2-mastery.webp` 68 new
+  patterns; `pob2-class-<10 classes>.webp` 37 backgrounds/asc portraits;
+  `pob2-bgtree.webp`. `data/poe2/tree-art.json` updated (~68 KiB). Old webp
+  files untouched but unused.
+- **Renderer:** generic manifest sheet loading; supports sprites with logical
+  draw dims (backgrounds logical1500, mastery logical380); new
+  `drawTreeArtSized()` draws icons/frames at PoB2 target sizes; all 621 icons
+  resolve (only 399 mastery OnlyImage nodes lack `node[11]` icon and use
+  activeEffect patterns); all 127 frame names + defaults resolve. **Quest
+  reward discs now drawn below icons** (PoB2 order) — this restored the
+  boon/tattoo icons visible around the centre class portrait (previously the
+  solid disc overlay covered them, leaving empty rings). All class portraits
+  still around wheel, center swaps to selected ascendancy.
+- **Lag fix:** `runtime.sceneCache` offscreen canvas keyed by canvas size + zoom
+  + pan; static background/portraits/edges/all nodes painted once, hover/search
+  only blits cache + draws highlight rings. Zoom/pan/resize/build invalidate.
+  No more 10k+ drawImage calls per pointer move.
+- **Verification:** unit tests **699/699** after updating counts/assertions to
+  installed data: 5,442/5,657/10 classes/434 masteries/621 icons/127 frames/68
+  patterns/.dds paths/class-specific overlay names/quest flag; audit **129**.
+  Preview: 5,442 nodes, 4,976 icon sprites, 434 mastery art, 82 allocated, 81
+  allocated edges, no page errors; zoom screenshot shows round nodes and
+  populated boon/tattoo rings around centre. Source smoke
+  `source-smoke-round3e.out`: exit0 SMOKE_OK 95 shots/0 errors, price214/43ms,
+  builds etc true. Local NSIS **170,434,774 bytes** installed 1.0.32.0 exit0;
+  builds.js/overlay/poe2 data/manifest/new atlas files byte-match. Installed
+  smoke first run had unrelated "N lens ignored real click / focus poll stale"
+  timing flake; fresh-profile rerun `installed-smoke-round3e2.out` exit0
+  SMOKE_OK 95 shots/0 errors, price208/33ms, builds/rapidBuy/quickSearch/
+  warAtlas true, hotkey failures0. Isolated profiles only.
+- **Commit/push:** local `b56184ac`; not pushed/tagged; public release remains
+  1.0.32. No backend work. Open/next: optional 1.0.33 bump/publish with
+  approval; relaunch installed app.
 
 ## Post-1.0.32 feedback round 3d — PoE2 per-node official overlay frames, full-brightness small nodes, ascendancy clusters visible (local `2089fa93`) — 2026-12-22
 
