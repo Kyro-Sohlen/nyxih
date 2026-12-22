@@ -53,33 +53,6 @@ function commerceHtml(result, ctx = {}) {
   }${dust}</div>`;
 }
 
-function intelligenceHtml(result) {
-  const intel = result?.intelligence;
-  if (!intel) return '';
-  const facts = [];
-  const states = Object.entries(intel.states || {}).filter(([, value]) => value).map(([key]) => key);
-  if (states.length) facts.push(`State: ${states.join(', ')}`);
-  if (intel.gem) {
-    const gem = intel.gem;
-    const bonus = gem.corruptionLevelBonus ? ` (${gem.corruptionLevelBonus > 0 ? '+' : ''}${gem.corruptionLevelBonus} corruption)` : '';
-    facts.push(`Gem level: current ${gem.currentEffectiveLevel ?? '—'}${bonus} · base ${gem.baseLevel ?? '—'} · max base ${gem.maxBaseLevel} · potential final ${gem.potentialLevel} · ${gem.upgradeable ? 'upgradeable with Uncut Skill Gems' : 'at maximum base level'}`);
-  }
-  if (intel.affixes?.known) {
-    facts.push(`Affixes: prefixes ${intel.affixes.prefixes}/${intel.affixes.maxPrefixes} · suffixes ${intel.affixes.suffixes}/${intel.affixes.maxSuffixes} · open ${intel.affixes.emptyPrefixes}P/${intel.affixes.emptySuffixes}S`);
-  }
-  if (Number.isFinite(intel.sockets?.total)) facts.push(`Sockets: ${intel.sockets.total}`);
-  const warnings = (intel.warnings || []).map((text) => `<li>${esc(text)}</li>`).join('');
-  const unverified = (intel.unverified || []).map((text) => `<li>${esc(text)}</li>`).join('');
-  return `<details class="item-intel"${intel.gem ? ' open' : ''}>
-    <summary>Item Intelligence</summary>
-    <div class="item-intel-body">
-      ${facts.length ? `<ul class="item-intel-facts">${facts.map((text) => `<li>${esc(text)}</li>`).join('')}</ul>` : ''}
-      ${warnings ? `<div class="item-intel-label">Warnings</div><ul>${warnings}</ul>` : ''}
-      ${unverified ? `<div class="item-intel-label">Unverified</div><ul>${unverified}</ul>` : ''}
-    </div>
-  </details>`;
-}
-
 /**
  * Reserve the commerce line's height during the local preview (before the
  * trade total is known) so the fixed item/stats card does not grow by ~26 px
@@ -773,15 +746,6 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
   }
 
   if (!result.filters.length) {
-    const gemLevelValue = Number.isFinite(ctx?.gemLevelOverride) ? ctx.gemLevelOverride : result.gem?.level;
-    const gemQualityValue = Number.isFinite(ctx?.gemQualityOverride) ? ctx.gemQualityOverride : result.gem?.quality;
-    const gemEditHtml = result.gem
-      ? `<div class="gem-edit-row">
-          <label>Level <input type="number" min="1" max="40" step="1" data-gem-edit="level" value="${esc(gemLevelValue ?? 1)}" /></label>
-          <label>Quality <input type="number" min="0" max="100" step="1" data-gem-edit="quality" value="${esc(gemQualityValue ?? 0)}" /></label>
-          <span class="muted">Edit, then press Search</span>
-        </div>`
-      : '';
     const description = result.gem
       ? `Gem — ${[
           result.gem.level ? `level ${result.gem.level}${result.gem.maxLevel ? ' (max)' : ''}` : null,
@@ -813,12 +777,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
     return `<section class="card">
       ${headerHtml ? `${headerHtml}<div class="stat-divider"></div>` : ''}
       <div class="card-head"><span class="eyebrow">Filters</span></div>
-      ${gemEditHtml}
       <p class="muted small" style="margin:0">${description}</p>
-      ${intelligenceHtml(result)}
-      ${result.gem
-        ? `<p class="gem-potential">Current: ${esc(result.gem.level ?? '—')} · Upgradeable to: ${esc(result.gem.potentialLevel ?? '—')} · Final potential: ${esc(result.gem.potentialLevel ?? '—')}${result.gem.corruptionLevelBonus ? ` (base ${esc(result.gem.baseLevel ?? '—')} + ${esc(result.gem.corruptionLevelBonus)} corruption)` : ''}</p>`
-        : ''}
       ${
         priceExactBaseRowHtml(result, ctx) || result.baseImplicit
           ? `<div class="stat-list price-base-implicit-list">${priceExactBaseRowHtml(result, ctx)}${
@@ -1198,7 +1157,6 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
         </div>
       </div>
       <div class="stat-divider"></div>
-      ${intelligenceHtml(result)}
       <div class="stat-list">${rows}</div>
       ${
         Array.isArray(result.unmatched) && result.unmatched.length
@@ -1386,8 +1344,32 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
            <input class="inline-ilvl-input" type="number" min="1" max="6" step="1" value="${esc(linksValue)}" data-min="socket.links" aria-label="Minimum Links" ${linksOn ? '' : 'disabled'} />
          </span>`
       : '';
+  const gemLevelValue = Number.isFinite(ctx.gemLevelOverride)
+    ? ctx.gemLevelOverride
+    : result.gem?.level ?? item.gemLevel;
+  const gemQualityValue = Number.isFinite(ctx.gemQualityOverride)
+    ? ctx.gemQualityOverride
+    : result.gem?.quality ?? item.quality;
+  const gemCorruptionBonus = Number(result.gem?.corruptionLevelBonus ?? item.gemCorruptionLevelBonus ?? 0);
+  const gemItem = Boolean(result.gem || item.game === 'poe2' && /gem/i.test(String(item.itemClass || '')));
+  const gemLevelEditor = gemItem && Number.isFinite(Number(gemLevelValue))
+    ? `<span class="inline-gem-level">
+         <span>Level</span>
+         <input class="inline-ilvl-input gem-inline-input" type="number" min="1" max="40" step="1" value="${esc(gemLevelValue)}" data-gem-edit="level" aria-label="Gem Level" />
+         ${gemCorruptionBonus ? `<span class="gem-corrupt-bonus">(${gemCorruptionBonus > 0 ? '+' : ''}${esc(gemCorruptionBonus)})</span>` : ''}
+       </span>`
+    : '';
+  const gemQualityEditor = gemItem && Number.isFinite(Number(gemQualityValue))
+    ? `<span class="inline-gem-quality">
+         <span>Quality</span>
+         <input class="inline-ilvl-input gem-inline-input" type="number" min="0" max="100" step="1" value="${esc(gemQualityValue)}" data-gem-edit="quality" aria-label="Gem Quality" />
+         <span>%</span>
+       </span>`
+    : '';
   const subtitleParts = [
     { html: ilvlEditor, kind: 'ilvl' },
+    { html: gemLevelEditor, kind: 'gem-level' },
+    { html: gemQualityEditor, kind: 'gem-quality' },
     { html: socketEditor, kind: 'socket' },
     { html: qualityEditor, kind: 'quality' },
     { html: linksEditor, kind: 'links' },

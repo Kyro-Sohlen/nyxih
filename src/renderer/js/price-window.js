@@ -109,6 +109,16 @@ const ctx = {
   resetManualSearch
 };
 
+function selectNumericInput(event) {
+  const input = event.target;
+  if (!(input instanceof HTMLInputElement) || input.type !== 'number') return;
+  requestAnimationFrame(() => {
+    if (document.activeElement === input) input.select();
+  });
+}
+root.addEventListener('focusin', selectNumericInput);
+root.addEventListener('click', selectNumericInput);
+
 // First-paint readiness is event-driven: main shows the popup as soon as the
 // parsed item/stats preview (or the first result/error/manual card) is painted
 // and fitted. There is deliberately no short fallback timer: a 140 ms fallback

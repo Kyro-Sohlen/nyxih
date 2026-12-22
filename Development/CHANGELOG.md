@@ -1,5 +1,34 @@
 # Changelog
 
+## Release 1.0.40 — round 3t: simplify gem Price Check UI; signed corruption listing filter and Open in Trade query
+
+- **Removed Item Intelligence text from the Price Check panel** (the facts object
+  stays in the background `result.intelligence`; no lesson panel). Removed the
+  separate filters-row Level/Quality editor and the “Current/Upgradeable/
+  Final potential” text.
+- **Inline gem level/quality:** both now sit in the item subtitle beside the
+  socket line, as compact editable inline values. Corrupted level modifier is
+  shown immediately after the level as red `(+1)` or `(-1)`.
+- **Numeric input ergonomics:** every `input[type=number]` in the Price Check
+  window selects its current value on focus/click, so typing replaces it
+  without deleting first.
+- **-1 corrupted listings bug:** GGG's fetched item exposes unnamed property
+  rows such as `-1 Level from Corruption`; we now sum the signed corruption
+  line from every listing and match the item's signed bonus exactly. A +1 gem
+  only keeps +1 listings; plain corrupted and -1 listings are excluded (and a
+  negative gem only compares to negative). This fixes seeing -1 level gems.
+- **Open in Trade app button:** `priceWithBody` now returns `queryBody`, so
+  the app button opens the actual computed gem query (effective level range,
+  quality minimum, corrupted flag) instead of falling back to a generic item
+  search. The browser trade URL was already tied to the computed search id.
+- **Verification 1.0.40:** full tests **706/706**, audit129; local NSIS **182,798,491 bytes** installed1.0.40.0; installed smoke `installed-smoke-round3t2.out` exit0 SMOKE_OK.
+- **Correction — negative corruption range:** every gem query now uses the
+  complete upgrade band `gem_level {min: current effective, max: potential}`.
+  A base17 gem with `-1 Level from Corruption` (current16, potential19) asks
+  for `corrupted=true, gem_level min16 max19`; a +1 gem uses current..potential
+  (e.g.17..21), and a maxed gem is naturally exact. The signed listing
+  post-filter still excludes opposite-sign or plain corrupted listings.
+
 ## Release 1.0.39 — round 3s: Item Intelligence facts layer (P1) + signed gem potential hardening
 
 - Added `src/main/trade/intelligence.js`: pure, deterministic facts object built

@@ -3590,6 +3590,7 @@ async function priceWithBody(item, { body, meta = {}, league, cacheDir, game = '
     unmatched: [],
     total: 0,
     url: '',
+    queryBody: body,
     margin: 1,
     relaxed: false,
     widenLevel: 0,
@@ -3736,7 +3737,6 @@ async function priceGem(
     const effectiveQuality = Number.isFinite(gemQualityOverride) ? gemQualityOverride : item.quality;
     const corrupted = nonCorruptedOnly ? false : Boolean(corruptedOnly || item.corrupted);
     const gemCorruptionBonus = Number(item.gemCorruptionLevelBonus) || 0;
-    const hasCorruptionLevelModifier = gemCorruptionBonus !== 0;
     const gemBaseLevel = Number.isFinite(effectiveLevel)
       ? Math.max(1, effectiveLevel - gemCorruptionBonus)
       : null;
@@ -3754,11 +3754,14 @@ async function priceGem(
       corrupted: { option: corrupted ? 'true' : 'false' }
     };
     if (!uncut && !support && !metaCategory && Number.isFinite(effectiveLevel)) {
-      // Non-max gems are still upgradeable, so compare against the same level
-      // or higher (PoE1's builder does the same). A max-level gem is exact.
-      miscFilters.gem_level = Number(item.gemLevelMax)
-        ? { min: effectiveLevel, max: effectiveLevel }
-        : { min: effectiveLevel };
+      // Search the whole upgrade band: current effective level through the
+      // maximum achievable level. A corrupted -1 gem (base17) therefore asks
+      // for gem_level min16 max19 together with corrupted=true; a +1 gem asks
+      // for current..potential (for example 17..21).
+      miscFilters.gem_level = {
+        min: effectiveLevel,
+        max: Math.max(effectiveLevel, gemPotentialLevel)
+      };
     }
     if (!uncut && !support && !metaCategory && Number.isFinite(effectiveQuality) && effectiveQuality > 0) {
       miscFilters.quality = { min: effectiveQuality };
@@ -3773,12 +3776,19 @@ async function priceGem(
       body: { query, sort: { price: 'asc' } },
       listingPredicate: !uncut && !support && !metaCategory && corrupted
         ? (entry) => {
-            const prop = (entry?.item?.properties || []).find((property) => /^Level$/i.test(String(property?.name || '')));
-            const augmented = Number(prop?.values?.[0]?.[1] || 0) === 1;
-            // Trade exposes only the total gem level; the Level property's
-            // augmented flag is what distinguishes a corrupted +1 gem from a
-            // plain corrupted gem at the same displayed level.
-            return augmented === hasCorruptionLevelModifier;
+            // GGG's total gem_level includes corruption, and its unnamed
+            // property rows print the signed source, for example
+            // "-1 Level from Corruption". Match that exact signed bonus so a
+            // corrupt +1 query never returns corrupt -1 listings.
+            let listingBonus = 0;
+            for (const property of entry?.item?.properties || []) {
+              for (const value of property?.values || []) {
+                const text = Array.isArray(value) ? value[0] : value;
+                const match = /^([+-]\d+)\s+Levels?\s+from\s+Corruption\b/i.exec(String(text || '').trim());
+                if (match) listingBonus += Number(match[1]);
+              }
+            }
+            return listingBonus === gemCorruptionBonus;
           }
         : null,
       meta: {
