@@ -134,7 +134,7 @@ test('example PoE2 dagger ticks Elemental Damage with Attacks and skips the basi
   assert.equal(defaultEnabledIds(groups, item, 4).includes('rune-low'), false);
 });
 
-test('rare defaults tick useful T1–T7 stats, high accuracy and exact skill levels; skip mana, stun, attributes and low accuracy', () => {
+test('rare defaults tick useful T1–T7 stats, high accuracy, exact skill levels and T1–T6 attributes; skip generic mana, stun and low accuracy', () => {
   const groups = [
     group('inc-phys', '#% increased Physical Damage', { tier: 7, roll: 60, bounds: { min: 55, max: 64 } }),
     group('adds-phys', 'Adds # to # Physical Damage', { tier: 7, roll: 8, bounds: { min: 5.5, max: 8.5 } }),
@@ -149,6 +149,7 @@ test('rare defaults tick useful T1–T7 stats, high accuracy and exact skill lev
     group('mana', '+# to maximum Mana', { tier: 2, roll: 40 }),
     group('stun', '#% increased Stun Buildup', { tier: 2, roll: 20 }),
     group('strength', '+# to Strength', { tier: 2, roll: 20 }),
+    group('strength-t7', '+# to Dexterity', { tier: 7, roll: 12 }),
     group('melee-level', '+# to Level of all Melee Skills', { tier: 8, roll: 2 }),
     group('spell-level', '+# to Level of all Spell Skills', { tier: 4, roll: 1 })
   ];
@@ -162,11 +163,29 @@ test('rare defaults tick useful T1–T7 stats, high accuracy and exact skill lev
   assert.equal(selected.has('accuracy-149'), false, 'accuracy below 150 is not useful');
   assert.equal(selected.has('accuracy-150'), true, 'accuracy 150+ is useful');
   assert.equal(selected.has('accuracy-high-t8'), true, 'high accuracy is useful even on T8');
-  for (const id of ['mana', 'stun', 'strength']) {
+  for (const id of ['mana', 'stun', 'strength-t7']) {
     assert.equal(selected.has(id), false, `${id} is excluded`);
   }
+  assert.equal(selected.has('strength'), true, 'T2 Strength is better than T7 and auto-ticked');
   assert.equal(selected.has('melee-level'), true, 'exact +level is always ticked regardless of tier');
   assert.equal(selected.has('spell-level'), true, 'every extra skill level is ticked');
+});
+
+test('life and mana leech are always default-ticked; generic mana is not', () => {
+  const groups = [
+    group('leech-mana', 'Leech #% of Physical Attack Damage as Mana', { tier: 1, roll: 6.85 }),
+    group('leech-life', 'Leech #% of Physical Attack Damage as Life', { tier: 8, roll: 2.5 }),
+    group('leech-mana-tier7', 'Leech #% of Spell Damage as Mana', { tier: 7, roll: 1 }),
+    group('mana', '+# to maximum Mana', { tier: 1, roll: 40 }),
+    group('life', '+# to maximum Life', { tier: 1, roll: 139 })
+  ];
+  const item = { itemClass: 'Rings', baseType: 'Emerald Ring', rarity: 'rare' };
+  const selected = new Set(selectRareDefaultIds(groups, item));
+  for (const id of ['leech-mana', 'leech-life', 'leech-mana-tier7']) {
+    assert.equal(selected.has(id), true, `${id} should be auto-ticked`);
+  }
+  assert.equal(selected.has('mana'), false, 'generic mana stays excluded');
+  assert.equal(selected.has('life'), true, 'high-tier life remains default-ticked');
 });
 
 test('pseudo totals inherit default worth from their contributing T1–T7 mods', () => {

@@ -394,6 +394,11 @@ function buildHeader(build) {
       `<button class="pb-btn" type="button" data-copy-source>${isLink ? 'Copy link' : 'Copy build code'}</button>`
     );
   }
+  if ((build.rawInput && /^https?:\/\//i.test(build.rawInput)) || (build.source === 'pob-file' && build.pobBuildId)) {
+    sourceButtons.push(
+      `<button class="pb-btn" type="button" data-update-build title="Fetch the latest version from the original source">Update</button>`
+    );
+  }
   if (build.url) {
     sourceButtons.push(
       `<button class="pb-btn" type="button" data-open-source>${esc(sourceOpenLabel(build.url))}</button>`
@@ -2292,10 +2297,13 @@ function drawTreeArtTexturedQuad(ctx, image, verts, c) {
 }
 
 function scheduleTreeArtRefresh(delay = 110) {
-  clearTimeout(treeArtRefreshTimer);
+  // Throttle (not per-event debounce): while the pointer is still moving,
+  // refresh the crisp scene periodically so newly revealed areas appear
+  // during the drag instead of staying blank until pointer-up.
+  if (treeArtRefreshTimer) return;
   treeArtRefreshTimer = setTimeout(() => {
     treeArtRefreshTimer = null;
-    if (treeRuntime?.mode === 'art' && !treeDrag) drawTreeArt();
+    if (treeRuntime?.mode === 'art') drawTreeArt();
   }, delay);
 }
 
@@ -3654,6 +3662,57 @@ function selectBuild(id) {
   renderAll();
 }
 
+async function updateBuildFromSource(button) {
+  const build = selectedBuild();
+  if (!build) return;
+  if (build.source === 'pob-file' && build.pobBuildId) {
+    const ok = await refreshPobSources({ reloadCurrent: true });
+    if (ok) showToast(`Updated “${build.name}” from its saved PoB file.`);
+    return;
+  }
+  if (!build.rawInput || !/^https?:\/\//i.test(build.rawInput)) {
+    showToast('This build has no remote source link to update from.', { tone: 'error' });
+    return;
+  }
+  const originalLabel = button?.textContent || 'Update';
+  if (button) {
+    button.disabled = true;
+    button.textContent = 'Updating…';
+  }
+  try {
+    const decoded = await window.nyxih?.pobDecode?.({ input: build.rawInput });
+    if (!decoded?.ok) throw new Error(decoded?.message || 'The source could not be read.');
+    const data =
+      decoded.format === 'solved' || decoded.solved
+        ? parseSolvedExileBuild(decoded.solved, decoded.meta || null)
+        : parsePobBuild(decoded.xml);
+    if (!data.itemSets.length && !data.skillSets.length && !data.treeSpecs.length) {
+      throw new Error('The source returned no item, skill or passive-tree data.');
+    }
+    const index = state.builds.findIndex((entry) => entry.id === build.id);
+    if (index < 0) throw new Error('This build is no longer in the saved list.');
+    const previous = state.builds[index];
+    const updated = { ...previous, importedAt: new Date().toISOString(), data };
+    state.builds[index] = updated;
+    if (!persistBuilds()) {
+      state.builds[index] = previous;
+      throw new Error('The updated build could not be saved.');
+    }
+    state.pobCurrent = null;
+    state.selectedId = updated.id;
+    persistSelected();
+    resetPresetState(data);
+    renderAll();
+    showToast(`Updated “${updated.name}” from source.`);
+  } catch (error) {
+    showToast(error?.message || 'The build could not be updated.', { tone: 'error', duration: 4200 });
+    if (button?.isConnected) {
+      button.disabled = false;
+      button.textContent = originalLabel;
+    }
+  }
+}
+
 function removeBuild(id) {
   const build = state.builds.find((entry) => entry.id === id);
   if (!build) return;
@@ -3773,11 +3832,15 @@ function bindEvents() {
       }
       return;
     }
-    if (event.target.closest?.('[data-open-source]')) {
+  if (event.target.closest?.('[data-open-source]')) {
       const build = selectedBuild();
       if (build?.url) void window.nyxih?.openExternal?.(build.url);
-      return;
-    }
+    return;
+  }
+  if (event.target.closest?.('[data-update-build]')) {
+    void updateBuildFromSource(event.target.closest('[data-update-build]'));
+    return;
+  }
     if (!event.target.closest?.('#pb-menu')) hideMenu();
   });
 

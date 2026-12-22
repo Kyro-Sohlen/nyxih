@@ -1912,6 +1912,20 @@ const DEFAULT_EXCLUDED_STAT = /\b(mana|attributes?|strength|dexterity|intelligen
 const DEFAULT_ACCURACY_MIN = 150;
 const DEFENCE_PROPERTY_KEYS = ['armour', 'evasion', 'energyShield', 'ward', 'block'];
 
+function isAttributeStatGroup(group) {
+  return /\b(attributes?|strength|dexterity|intelligence)\b/i.test(String(group?.text || ''));
+}
+
+function isLifeManaLeechGroup(group) {
+  const text = String(group?.text || '');
+  return /leech/i.test(text) && /\b(life|mana)\b/i.test(text);
+}
+
+function attributeTierIsUseful(group) {
+  const tier = Number(group?.tier);
+  return Number.isFinite(tier) && tier >= 1 && tier <= 6;
+}
+
 function isFlatAccuracyGroup(group) {
   return /\bto Accuracy Rating(?:\s*\(Local\))?$/i.test(String(group?.text || '').trim());
 }
@@ -1934,6 +1948,12 @@ function isLocalDefenceGroup(group, item) {
 
 function defaultStatExcluded(group, item = null) {
   if (!group) return false;
+  // Mana/life leech is exceptionally valuable in PoE2 and useful in PoE1;
+  // always include it regardless of its tier. Attribute rolls are worth
+  // pricing when they are better than T7 (T1–T6); lower attribute rolls stay
+  // unchecked. Generic mana / stun remain excluded below.
+  if (isLifeManaLeechGroup(group)) return false;
+  if (isAttributeStatGroup(group)) return !attributeTierIsUseful(group);
   if (DEFAULT_EXCLUDED_STAT.test(String(group.text || ''))) return true;
   if (isFlatAccuracyGroup(group) && !isUsefulAccuracyGroup(group)) return true;
   // Armour/evasion/ES/ward/block percentages already feed the printed defence
@@ -1992,6 +2012,9 @@ function selectRareDefaultIds(grouped, item = {}, { isMap = false, limit = 4 } =
   // High flat accuracy is meaningful even when it sits on a T8 hybrid stat;
   // low accuracy is excluded above.
   const usefulAccuracy = grouped.filter(isUsefulAccuracyGroup).map(groupKey);
+  // Life/mana leech is always worth constraining; include it even if a tier
+  // is missing or outside the regular T1–T7 bucket.
+  const leechIds = grouped.filter(isLifeManaLeechGroup).map(groupKey);
   // Pseudo totals inherit their worth from the mods they combine (e.g. pure +
   // hybrid increased Physical Damage with a T6 pure roll). Include them when
   // at least one contributing mod is useful by tier.
@@ -2054,14 +2077,16 @@ function selectRareDefaultIds(grouped, item = {}, { isMap = false, limit = 4 } =
       ...pseudoResistance,
       ...pseudoUseful,
       ...usefulAccuracy,
-      ...levelIds
+      ...levelIds,
+      ...leechIds
     ])
   ]);
   const levelSet = new Set(levelIds);
+  const leechSet = new Set(leechIds);
   for (const id of [...selected]) {
     // Level rolls override the exclusions: "any kind of extra level
     // stat" is always checked. Everything else obeys the useful-stat rules.
-    if (levelSet.has(id)) continue;
+    if (levelSet.has(id) || leechSet.has(id)) continue;
     const group = grouped.find((entry) => groupKey(entry) === id);
     if (group && defaultStatExcluded(group, item)) selected.delete(id);
   }

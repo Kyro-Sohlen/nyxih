@@ -1,5 +1,59 @@
 # Changelog
 
+## Unreleased — after 1.0.32, feedback round 3l: price check auto-ticks T1–T6 attributes and all life/mana leech (both games) (2026-12-22)
+
+- `defaultStatExcluded` in `src/main/trade/client.js`:
+  - life/mana leech (`Leech ... Life/Mana`) is always default-ticked,
+    regardless of tier (e.g. the sample ring's T1 "Leech 6.85% of Physical
+    Attack Damage as Mana" and a T8 life leech both auto-ticked);
+  - attribute stats (`Strength`, `Dexterity`, `Intelligence`, `Attributes`)
+    are auto-ticked when their tier is **better than T7** (T1–T6); T7+ and
+    unknown-tier attributes remain unchecked;
+  - generic `maximum Mana`, stun etc. still follow the old exclusions.
+  - Same shared default policy applies to PoE1 and PoE2 price checks.
+- `selectRareDefaultIds` adds explicit `leechIds` so leech also survives
+  missing/out-of-range tier metadata; attribute T1–T6 flow through the normal
+  high-tier selection.
+- Tests updated: existing attribute expectation now expects T2 Strength
+  ticked and T7 Dexterity skipped; new test covers T1/T7/T8 mana and life
+  leech, generic mana excluded and high-tier life default.
+
+- **Verification round3l:** full tests **701/701**, audit **129** (audit test-title invariant updated for new attribute/leech default test), source smoke round3k passed, final installer **182,789,641 bytes** installed 1.0.32.0 exit0; installed smoke fresh-profile result recorded below.
+
+## Unreleased — after 1.0.32, feedback round 3k: Update button re-fetches build from original source; periodic crisp scene refresh while dragging tree (2026-12-22)
+
+- **Update button** added to the Builds header next to Copy link/Open source.
+  Shown for imported builds with an http(s) source link (pobb.in, SolvedExile,
+  future sources) and for saved local PoB-library builds. Web update calls
+  `window.nyxih.pobDecode({input: build.rawInput})`, re-parses SolvedExile or
+  PoB format, replaces the saved entry data in place (keeps its id/name,
+  refreshes importedAt), persists, resets presets and renders. Local saved
+  files call `refreshPobSources({reloadCurrent:true})`. Failure leaves the
+  saved build untouched and restores the Update button label; destination
+  popup notifications via toast.
+- **Tree while dragging:** `scheduleTreeArtRefresh()` is now a throttle
+  (`if (timer) return`) and no longer skips while `treeDrag` is active. Every
+  ~110 ms during continuous pan/wheel it draws a crisp frame at the current
+  camera and refreshes the scene cache; pointer moves between those frames
+  keep using the fast affine preview. Newly revealed parts of the tree appear
+  _during_ the drag instead of only after mouse-up (which still triggers one
+  final crisp redraw).
+- **poe.ninja / Maxroll research (not yet implemented):** `poe.ninja/poe2/builds`
+  returns Cloudflare managed-challenge 403 to non-browser fetch. Maxroll
+  `https://maxroll.gg/poe2/planner/s66a8402` returns 200 and embeds
+  `window.__remixContext` → `poe2-planner-by-id.profile.data` (JSON string):
+  profiles with Shadow1, passives variants/history/masteries/jewels, skills
+  gems ids, equipment variants item ids, and a top-level planner items map
+  (structured stats/mod ids, not PoB raw text). Different schema; needs a
+  dedicated Maxroll adapter and poe.ninja API/export path — **not added yet**.
+- **Verification round 3k:** source smoke `source-smoke-round3k.out` exit0
+  `SMOKE_OK`, 95 shots/0 renderer errors, price 229/38ms, all flags true,
+  hotkeys0. Final round3l build (includes price defaults) installer
+  **182,789,641 bytes**, installed 1.0.32.0 exit0; packaged builds.js/
+  overlay-bundles/client.js/main byte-match source. Installed smoke first
+  round3l run hit unrelated N-lens focus-poll flake; fresh-profile rerun
+  result below.
+
 ## Unreleased — after 1.0.32, feedback round 3j: tile long connector textures (remaining gold-line gaps), restore SolvedExile gear mods, sort flasks before charms, raise Trade above Builds (2026-12-22)
 
 - **Remaining connector gap root cause:** straight LineConnector texture is

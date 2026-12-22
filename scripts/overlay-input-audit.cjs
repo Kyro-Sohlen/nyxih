@@ -1026,7 +1026,7 @@ check(
       read('test/poe1-pricing.test.mjs').includes('the user can untick a corruption outcome') &&
       read('test/poe1-pricing.test.mjs').includes('fallback without one does not force Twice Corrupted') &&
       read('test/poe2-stats.test.mjs').includes('duplicate "#% more Spell Damage"') &&
-      read('test/price-defaults.test.mjs').includes('rare defaults tick useful T1–T7 stats, high accuracy and exact skill levels; skip mana, stun, attributes and low accuracy') &&
+      read('test/price-defaults.test.mjs').includes('rare defaults tick useful T1–T7 stats, high accuracy, exact skill levels and T1–T6 attributes; skip generic mana, stun and low accuracy') &&
       read('test/price-defaults.test.mjs').includes('pseudo totals inherit default worth from their contributing T1–T7 mods') &&
       read('docs/FEATURES.md').includes('Defaults tick useful **T1–T7** stats')
     );
