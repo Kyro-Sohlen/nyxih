@@ -3736,6 +3736,12 @@ async function priceGem(
     const effectiveQuality = Number.isFinite(gemQualityOverride) ? gemQualityOverride : item.quality;
     const corrupted = nonCorruptedOnly ? false : Boolean(corruptedOnly || item.corrupted);
     const corruptionBonus = Number(item.gemCorruptionLevelBonus) > 0;
+    const gemCorruptionBonus = Math.max(0, Number(item.gemCorruptionLevelBonus) || 0);
+    const gemBaseLevel = Number.isFinite(effectiveLevel)
+      ? Math.max(1, effectiveLevel - gemCorruptionBonus)
+      : null;
+    const gemMaxBaseLevel = Math.max(1, Number(item.gemMaxLevel) || 20);
+    const gemPotentialLevel = gemMaxBaseLevel + gemCorruptionBonus;
     const query = {
       status: { option: 'available' },
       type: item.baseType || item.name,
@@ -3779,6 +3785,10 @@ async function priceGem(
         category: 'gem',
         gem: {
           level: Number.isFinite(effectiveLevel) ? effectiveLevel : null,
+          baseLevel: gemBaseLevel,
+          maxBaseLevel: gemMaxBaseLevel,
+          corruptionLevelBonus: gemCorruptionBonus,
+          potentialLevel: gemPotentialLevel,
           maxLevel: Boolean(item.gemLevelMax),
           quality: Number.isFinite(effectiveQuality) ? effectiveQuality : null,
           corrupted: Boolean(item.corrupted),

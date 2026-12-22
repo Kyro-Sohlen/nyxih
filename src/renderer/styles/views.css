@@ -565,6 +565,12 @@
   outline: 1px solid var(--brass-bright);
   outline-offset: 1px;
 }
+.gem-potential {
+  margin: 5px 0 0;
+  color: var(--brass-bright);
+  font-size: 13px;
+  line-height: 1.35;
+}
 
 .listing-list {
   display: flex;

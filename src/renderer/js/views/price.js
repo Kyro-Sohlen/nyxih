@@ -788,6 +788,9 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       <div class="card-head"><span class="eyebrow">Filters</span></div>
       ${gemEditHtml}
       <p class="muted small" style="margin:0">${description}</p>
+      ${result.gem
+        ? `<p class="gem-potential">Current: ${esc(result.gem.level ?? '—')} · Upgradeable to: ${esc(result.gem.potentialLevel ?? '—')} · Final potential: ${esc(result.gem.potentialLevel ?? '—')}${result.gem.corruptionLevelBonus ? ` (base ${esc(result.gem.baseLevel ?? '—')} + ${esc(result.gem.corruptionLevelBonus)} corruption)` : ''}</p>`
+        : ''}
       ${
         priceExactBaseRowHtml(result, ctx) || result.baseImplicit
           ? `<div class="stat-list price-base-implicit-list">${priceExactBaseRowHtml(result, ctx)}${

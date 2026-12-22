@@ -1,5 +1,22 @@
 # Changelog
 
+## Release 1.0.38 — round 3r: show computed upgrade potential for gems in Price Check
+
+- PoE2 gem search metadata now includes `baseLevel`, `maxBaseLevel` (20 or
+  parsed `Gem Max Level`), `corruptionLevelBonus`, and `potentialLevel`
+  (max base + corruption bonus), alongside current/effective `level`.
+- Price Check's gem preview displays **Current → Upgradeable to → Final
+  potential**, e.g. a corrupted 15+1 gem shows Current16, Upgradeable to21,
+  Final potential21 (base15 +1 corruption). Maxed Tame Beast shows current21,
+  potential21 (base20+1).
+- Search semantics remain upgrade-aware: non-max gems use min effective level
+  (not exact), maxed gems exact; corrupted filter + fetched-listing augmented
+  flag keeps +1-corrupted gems separate from plain corrupted/uncorrupted.
+  GGG still exposes no direct “maximum achievable level” trade filter.
+- **Verification 1.0.38:** full tests **703/703**, audit129; local NSIS
+  **182,796,472 bytes** installed1.0.38.0; installed smoke
+  `installed-smoke-round3r.out` exit0 SMOKE_OK.
+
 ## Release 1.0.37 — round 3q: upgrade-aware gem queries, client-side corrupted +1 distinction, editable level/quality; zoom no longer rebuilds the full-tree cache
 
 - **Upgrade-aware gem pricing (PoE2):** non-max gems now query `gem_level {min: totalLevel}` (no max), matching the PoE1 builder convention; maxed gems query exact min=max. Thus a corrupted 15+1 (displayed16) gem is compared with other corrupted gems at level16 or higher which can also reach max, not treated as a plain level16 gem. Corrupted=true remains. `quality {min: n}` is sent when quality >0, so 23% corrupted gems are not mixed with lower-quality listings.
