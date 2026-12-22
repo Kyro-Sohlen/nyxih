@@ -1,5 +1,28 @@
 # Changelog
 
+## Release 1.0.47 — round 4a: never silently drop recognized unique stats; explicit no-comparables state
+
+- User correctness requirement: recognized modifiers may never be auto-relaxed
+  to the generic name/base market. Removed both automatic zero-result fallback
+  blocks in `priceCheck` (the progressive ladder and the without-base retry)
+  and the unique-error fallback now only runs when **no recognized stat specs
+  exist**. A unique with recognized stats that returns zero now stays at zero
+  results, with no generic 10,000-listing price.
+- Result carries `noComparableListings: true` when that exact-zero state
+  occurs. Price Check renders a warning chip “no matching listings — not
+  priced” explaining that checked stats were kept and the user can untick a
+  modifier deliberately. No stale/generic market price is shown.
+- `uniqueStatsRelaxed` auto-fallback is no longer used for recognized stats.
+  Tests assert the automatic `uniqueFallbackAlreadyRan` zero-result block is
+  gone and the marker is present. Progressive helper remains available but is
+  not invoked automatically.
+- **Verification 1.0.47:** full tests **709/709**, audit129; local NSIS **182,800,252 bytes** installed1.0.47.0; installed smoke `installed-smoke-round4a2.out` exit0 SMOKE_OK.
+- Also removed the generic non-unique error fallback that retried a rejected
+  filter/base query after dropping optional filters; such errors now surface
+  instead of quoting another market. Unmatched modifier lines now show a
+  top-of-results warning chip (`N modifiers not searched`) and the section is
+  labelled “Not searched — no matching trade filter”.
+
 ## Release 1.0.46 — round 3z: progressive unique-stat relaxation (fix Heart of the Well four-stat query collapsing to zero filters)
 
 - **Bug:** `uniqueRelaxationGroups` only tried all numeric stats or none.

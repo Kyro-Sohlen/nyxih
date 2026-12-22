@@ -788,7 +788,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       ${
         Array.isArray(result.unmatched) && result.unmatched.length
           ? `<div class="unmatched-block">
-               <div class="stat-section-label">Read but not filterable</div>
+               <div class="stat-section-label">Not searched — no matching trade filter</div>
                <ul class="unmatched-list">${result.unmatched.map((text) => `<li>${esc(text)}</li>`).join('')}</ul>
              </div>`
           : ''
@@ -1123,6 +1123,9 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
         <button class="mode-option ${baseItemMode ? 'is-active' : ''}" data-action="mode-base" title="Search the base type, keeping only fractured stats">base</button>
       </div>`;
   const topChips = [
+    Array.isArray(result.unmatched) && result.unmatched.length
+      ? `<span class="chip chip-warn" title="These modifier lines were read but have no recognised trade filter, so they were NOT part of the search. The price may be incomplete — the exact lines are listed under 'Not searched' below.">${result.unmatched.length} modifier${result.unmatched.length === 1 ? '' : 's'} not searched</span>`
+      : '',
     result.rarityUnion
       ? '<span class="chip" title="Two rarity searches were merged for these results. Select one rarity to use the trade-site shortcut.">rarities merged</span>'
       : '',
@@ -1136,6 +1139,9 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       : '',
     result.uniqueStatsRelaxed
       ? '<span class="chip chip-warn" title="No listing matched every unique modifier; this check widened to the closest comparable market. Your ticks are unchanged. Corrupted unique rolls (including fixed values like +119(100) Spirit) stay in the editable boxes — edit the minimums and press Search, or untick stats to narrow it.">stats relaxed</span>'
+      : '',
+    result.noComparableListings
+      ? '<span class="chip chip-warn" title="No listing matched all checked modifiers. Nyxih did not drop recognized stats or show the generic name/base market as a price. Untick a modifier to broaden the search deliberately.">no matching listings — not priced</span>'
       : '',
     result.enchantRelaxed
       ? '<span class="chip chip-warn" title="No listing matched both Enhancement allocations; this check relaxed one allocation. Your ticks are unchanged — untick a row to narrow the search.">allocation relaxed</span>'
@@ -1161,7 +1167,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       ${
         Array.isArray(result.unmatched) && result.unmatched.length
           ? `<div class="unmatched-block">
-               <div class="stat-section-label">Read but not filterable</div>
+               <div class="stat-section-label">Not searched — no matching trade filter</div>
                <ul class="unmatched-list">
                  ${result.unmatched.map((text) => `<li>${esc(text)}</li>`).join('')}
                </ul>

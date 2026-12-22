@@ -5740,7 +5740,7 @@ async function priceCheck({
       }
       if (!search) throw error;
       complexityReducedFrom = specs.length;
-    } else if (item.rarity === 'unique' && !exactSelection) {
+    } else if (item.rarity === 'unique' && !exactSelection && appliedSpecs.length === 0) {
       // A bad/unknown stat filter can make GGG return 502, and the same happens
       // transiently while GGG restarts a realm. Walk the same identity-preserving
       // ladder used for empty results (base/property specs included) before
@@ -5798,17 +5798,10 @@ async function priceCheck({
           }
         }
       }
-    } else if (exactSelection) {
-      throw error;
     } else {
-      // A filter or base GGG does not know must not sink the whole check: retry
-      // with the plain category query and no optional filters.
-      search = await runSearch(item, appliedSpecs, league, category, {
-        ...searchOptionsForSpecs(appliedSpecs),
-        exactBase: false,
-        variantFlag: false,
-        miscFilters: false
-      });
+      // A rejected filter/base is an error to show, never permission to retry
+      // with fewer recognized modifiers and quote a different market.
+      throw error;
     }
   }
 
@@ -5929,79 +5922,14 @@ async function priceCheck({
     }
   }
 
-  // A unique's printed rolls can resolve to filters that exclude every current
-  // listing (a rare choice-pool combination, bad local/global mapping, new mods,
-  // or an unusually high roll). The matrix tells us which rows are random
-  // choice-pool options (they can change completely between copies) versus
-  // always-present rolls. Keep every presence line and stable roll (at affix
-  // band minimums), drop choice-pool numeric rows, and issue at most two
-  // fallback searches; never silently jump to a cheap name/base market while a
-  // price-defining presence line exists.
-  if (
-    !exactSelection &&
-    !uniqueFallbackAlreadyRan &&
-    (search.total || 0) === 0 &&
-    item.rarity === 'unique' &&
-    appliedSpecs.length
-  ) {
-    let bestZero = null;
-    for (const candidate of uniqueFallbackCandidates()) {
-      try {
-        onProgress('unique-relax', {
-          kept: candidate.groups.map(groupKey),
-          dropped: attempt.mods.length - candidate.groups.length
-        });
-        const alt = await runSearch(
-          item,
-          candidate.alt,
-          league,
-          category,
-          searchOptionsForSpecs(candidate.alt)
-        );
-        onProgress('unique-relax-result', {
-          kept: candidate.groups.map(groupKey),
-          total: alt.total ?? null
-        });
-        if ((alt.total || 0) > 0) {
-          search = alt;
-          appliedSpecs = candidate.alt;
-          uniqueStatsRelaxed = true;
-          complexityReducedFrom = null;
-          break;
-        }
-        if (!bestZero) bestZero = { search: alt, specs: candidate.alt };
-      } catch (error) {
-        if (error.code === 'rate-limited') return rateLimitPreview(error);
-        // A single bad stat id must not stop the ladder from reaching the base
-        // market; keep trying the next candidate.
-      }
-    }
-    if (uniqueStatsRelaxed === false && bestZero) {
-      search = bestZero.search;
-      appliedSpecs = bestZero.specs;
-      uniqueStatsRelaxed = true;
-      complexityReducedFrom = null;
-    }
-  }
+  // Correctness rule: recognized unique modifiers are never silently dropped
+  // just because an exact AND query has zero listings. A zero-result search
+  // shows zero results (and no price) instead of pretending the item is the
+  // generic name/base market. The user can manually untick a row to broaden it.
+  const exactUniqueZero = Boolean(
+    !exactSelection && (search.total || 0) === 0 && item.rarity === 'unique' && appliedSpecs.length
+  );
 
-  if (
-    !exactSelection &&
-    (search.total || 0) === 0 &&
-    item.rarity === 'unique' &&
-    !item.unidentified &&
-    item.baseType
-  ) {
-    try {
-      const withoutBase = await runSearch(item, appliedSpecs, league, category, {
-        ...searchOptionsForSpecs(appliedSpecs),
-        withBase: false
-      });
-      if ((withoutBase.total || 0) > 0) search = withoutBase;
-    } catch (error) {
-      if (error.code === 'rate-limited') return rateLimitPreview(error);
-      throw error;
-    }
-  }
   // No fallback to "any": Nyxih only ever searches Instant Buyout and In Person.
   const offlineFallback = false;
   // Show the minima that were actually sent (fallbacks may have relaxed rolls
@@ -6084,6 +6012,7 @@ async function priceCheck({
     mapRelaxed,
     mapRollsRelaxed,
     uniqueStatsRelaxed,
+    noComparableListings: exactUniqueZero,
     enchantRelaxed,
     appliedCount,
     relaxedFilters,
