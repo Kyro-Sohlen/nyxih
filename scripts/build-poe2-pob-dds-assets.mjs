@@ -168,7 +168,7 @@ for (const cls of tree.classes || []) {
     const name = asc.background?.image;
     if (!name || !Number.isInteger(bgMap[name])) continue;
     cells.push({ name, layer: bgMap[name] - 1, role: `Class${ascList.length + 1}` });
-    ascList.push({ name: asc.name || asc.id, sprite: `Class${ascList.length}`, x: Number(asc.background.x) || 0, y: Number(asc.background.y) || 0 });
+    ascList.push({ name: asc.name || asc.id, sprite: `Class${ascList.length + 1}`, x: Number(asc.background.x) || 0, y: Number(asc.background.y) || 0 });
   }
   if (!cells.length) continue;
   ensureDds(bgFile);

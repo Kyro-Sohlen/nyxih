@@ -95,11 +95,12 @@ function finiteNumber(value) {
 function statFilter(stat, groupType = 'and') {
   if (!stat || typeof stat.id !== 'string') return null;
   const rawId = stat.id;
+  const disabled = stat.disabled === true;
   if (rawId.includes('|')) {
     // Option stats use the full option-qualified stat id; GGG rejects the
     // base-id + value.option form for some stats (e.g. Prism of Belief skill
     // choices) by returning zero matches.
-    return { id: rawId, disabled: false, hide: false };
+    return { id: rawId, disabled, hide: false };
   }
   const value = {};
   if (Number.isFinite(Number(stat.min)) && stat.min !== '') value.min = Number(stat.min);
@@ -110,7 +111,7 @@ function statFilter(stat, groupType = 'and') {
     const weight = Number(stat.weight);
     value.weight = Number.isFinite(weight) && weight > 0 ? weight : 1;
   }
-  return { id: rawId, value, disabled: false, hide: false };
+  return { id: rawId, value, disabled, hide: false };
 }
 
 function statGroupValue(group, type) {

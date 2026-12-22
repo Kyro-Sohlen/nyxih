@@ -1357,6 +1357,36 @@ html, body { font-size: 14px; }
 .stat-weight-head span:nth-child(3),
 .stat-weight-head span:nth-child(4) { text-align: center; }
 .stat-row-main { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; }
+.stat-row-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 21px;
+  height: 21px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--faint);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+.stat-row-toggle[aria-pressed="true"] {
+  color: var(--brass-line);
+  border-color: color-mix(in srgb, var(--brass-line) 55%, transparent);
+}
+.stat-row-toggle:hover {
+  border-color: var(--brass-line);
+  background: color-mix(in srgb, var(--brass-line) 10%, transparent);
+}
+.stat-row.is-inactive .stat-row-edit,
+.stat-row.is-inactive .stat-row-label,
+.stat-row.is-inactive .stat-row-option,
+.stat-row.is-inactive input {
+  opacity: .42;
+}
+.stat-row.is-inactive { background: color-mix(in srgb, var(--text) 3%, transparent); }
 .stat-row-label {
   min-width: 0;
   overflow: hidden;

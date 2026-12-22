@@ -97,7 +97,7 @@ test('passive maps contain positions, kinds, names, effects, edges and compact a
 
 test('PoE2 ships official GGG/PoB tree art sheets and exact connection-orbit metadata for the canvas', () => {
   const manifest = readJson('data/poe2/tree-art.json');
-  for (const [key, minimum] of [['skills', 621], ['frame', 127], ['groupBackground', 2], ['mastery', 68]]) {
+  for (const [key, minimum] of [['skills', 602], ['frame', 124], ['groupBackground', 2], ['mastery', 63]]) {
     assert.ok(manifest.sheets[key], `${key} sprite sheet is mapped`);
     assert.ok(manifest.sheets[key].width > 0 && manifest.sheets[key].height > 0);
     assert.ok(Object.keys(manifest.sheets[key].sprites).length >= minimum, `${key} has real sprite coordinates`);
@@ -108,6 +108,9 @@ test('PoE2 ships official GGG/PoB tree art sheets and exact connection-orbit met
   }
   assert.equal(Object.keys(manifest.classGroups).length, 10, 'current installed PoB2 has ten classes incl. Druid');
   assert.ok(manifest.classGroups.druid.ascendancies.length >= 2, 'Druid ascendancy portraits exist');
+  assert.equal(manifest.classGroups.monk.ascendancies.find((asc) => asc.name === 'Acolyte of Chayula').sprite, 'Class3', 'Acolyte of Chayula points at its own atlas cell (not Invoker)');
+  assert.ok(manifest.classBackgrounds.monk.sprites.Class3, 'Acolyte of Chayula portrait cell is present');
+  assert.ok(manifest.classBackgrounds.monk.sprites.Class0, 'Monk base portrait stays at Class0');
   for (const file of [...baseFiles, ...Object.values(manifest.classBackgrounds).map((entry) => entry.file)]) {
     const stat = fs.statSync(path.join(root, 'src', 'renderer', 'assets', 'tree-poe2', file));
     assert.ok(stat.size > 50_000, `${file} art sheet is present`);

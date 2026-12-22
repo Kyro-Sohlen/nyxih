@@ -337,3 +337,25 @@ test('buildBody keeps level and price caps when the active sort is physical DPS'
   });
   assert.deepEqual(body.sort, { pdps: 'desc' });
 });
+
+test('inactive Trade stat rows stay in the saved group but are sent disabled', () => {
+  const body = buildBody(
+    {
+      statGroups: [
+        {
+          type: 'and',
+          filters: [
+            { id: 'explicit.stat_1', min: 5, disabled: true },
+            { id: 'explicit.stat_2', min: 10, disabled: false },
+            { id: 'explicit.stat_opt|1', disabled: true }
+          ]
+        }
+      ]
+    },
+    { filters: [] }
+  );
+  const filters = body.query.stats[0].filters;
+  assert.equal(filters[0].disabled, true, 'inactive numeric stat is kept but disabled');
+  assert.equal(filters[1].disabled, false, 'active numeric stat remains enabled');
+  assert.equal(filters[2].disabled, true, 'inactive option stat is kept but disabled');
+});

@@ -10390,7 +10390,7 @@ let priceTrapOk = false;
         const buildsTreeStarted = Date.now();
         while (Date.now() - buildsTreeStarted < 10000) {
           buildsTreeReady = await buildsWindow.webContents
-        .executeJavaScript("Boolean(document.getElementById('pb-tree-art')) && document.getElementById('pb-tree-art').dataset.nodes === '5421'")
+        .executeJavaScript("Boolean(document.getElementById('pb-tree-art')) && document.getElementById('pb-tree-art').dataset.nodes && Number(document.getElementById('pb-tree-art').dataset.nodes) > 4900")
             .catch(() => false);
           if (buildsTreeReady) break;
           await wait(100);
@@ -10425,9 +10425,10 @@ let priceTrapOk = false;
           return buildsWindow.webContents.executeJavaScript(`(() => {
             const canvas = document.getElementById('pb-tree-art');
             const rect = canvas.getBoundingClientRect();
+            const view = (canvas.dataset.view || '1,0,0').split(',').map(Number);
             canvas.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerId: 91,
-              clientX: rect.left + (${px} / 1000) * rect.width,
-              clientY: rect.top + (${py} / ${artHeight}) * rect.height }));
+              clientX: rect.left + ((view[1] + ${px} * view[0]) / 1000) * rect.width,
+              clientY: rect.top + ((view[2] + ${py} * view[0]) / ${artHeight}) * rect.height }));
             return true;
           })()`);
         };
@@ -10487,6 +10488,10 @@ let priceTrapOk = false;
           count: document.getElementById('pb-tree-match-count')?.textContent || '',
           tipHidden: document.getElementById('pb-tip')?.hidden ?? true
         })`);
+        // The new default camera frames the allocated path; Avatar of Fire is
+        // elsewhere on the tree, so ease to full-tree fit for its smoke hover.
+        await buildsWindow.webContents.executeJavaScript("document.getElementById('pb-tree-zoom-reset')?.click(); true");
+        await wait(120);
         await moveArtPointer(avatarIndex);
         await wait(160);
         const buildsTreeTip = await buildsWindow.webContents.executeJavaScript(`({
@@ -10562,11 +10567,11 @@ let priceTrapOk = false;
           buildsTree.title === 'Endgame' &&
           buildsTree.count.includes('82') &&
           buildsTree.mastery.includes('2 mastery selections') &&
-          buildsTree.nodes > 5000 &&
+          buildsTree.nodes > 4900 &&
           buildsTree.allocated === 82 &&
           buildsTree.allocatedEdges > 50 &&
           buildsTree.hasSvg === false &&
-          buildsTree.iconSprites > 4500 &&
+          buildsTree.iconSprites > 4300 &&
           buildsTree.masteryArt > 300 &&
           buildsTree.background === '1' &&
           buildsTree.canvasWidth > 500 &&

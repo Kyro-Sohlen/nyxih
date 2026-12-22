@@ -1417,7 +1417,7 @@ function wireTreeArt(build) {
   }
   const startSprites = art.sheets.startNode?.sprites || {};
   const nodePoints = [];
-  const entries = tree.nodes.map((node, index) => {
+  let entries = tree.nodes.map((node, index) => {
     const kind = Math.max(0, Math.min(TREE_KIND_NAMES.length - 1, Number(node[3]) || 0));
     const x = mapX(node[1]);
     const y = mapY(node[2]);
@@ -1600,6 +1600,29 @@ function wireTreeArt(build) {
       similarKey
     };
   });
+  // In game the passive tree shows the imported character's own ascendancy
+  // (and the shared main tree), never every other class's ascendancy
+  // subgraph. Prefer the build's ascendClassName; if it is missing/renamed,
+  // infer the ascendancy from the nodes this build actually allocates.
+  let activeAscLower = buildAscLower;
+  const ascendNamesPresent = new Set(entries.filter((entry) => entry.ascendancyName).map((entry) => entry.ascendancyName.toLowerCase()));
+  if (!activeAscLower || !ascendNamesPresent.has(activeAscLower)) {
+    const allocatedAscCounts = new Map();
+    for (const entry of entries) {
+      if (!entry.allocated || !entry.ascendancyName) continue;
+      const key = entry.ascendancyName.toLowerCase();
+      allocatedAscCounts.set(key, (allocatedAscCounts.get(key) || 0) + 1);
+    }
+    const inferred = [...allocatedAscCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+    if (inferred) activeAscLower = inferred;
+  }
+  entries = entries.filter((entry) => !entry.ascendancyName || entry.ascendancyName.toLowerCase() === activeAscLower);
+  // Filtering removes other-class ascendancy nodes, so re-number the visible
+  // entries. Hover/search/tooltip all address entries by this array index;
+  // leaving the original catalogue indices here made hover show the wrong
+  // node's tooltip after the first removed ascendancy entry.
+  entries.forEach((entry) => { entry.sourceIndex = entry.index; });
+  entries.forEach((entry, index) => { entry.index = index; });
   const groupMap = new Map();
   for (const entry of entries) {
     if (!groupMap.has(entry.similarKey)) groupMap.set(entry.similarKey, []);
@@ -1685,9 +1708,9 @@ function wireTreeArt(build) {
     const fromEntry = nodeByHash.get(Number(from));
     const toEntry = nodeByHash.get(Number(to));
     if (!fromEntry || !toEntry) continue;
-    addEdge(edgePath, fromEntry.index, toEntry.index, connectionOrbit);
+    addEdge(edgePath, fromEntry.sourceIndex, toEntry.sourceIndex, connectionOrbit);
     if (allocated.has(Number(from)) && allocated.has(Number(to))) {
-      addEdge(allocatedPath, fromEntry.index, toEntry.index, connectionOrbit);
+      addEdge(allocatedPath, fromEntry.sourceIndex, toEntry.sourceIndex, connectionOrbit);
       allocatedEdgeCount += 1;
     }
   }
@@ -1704,7 +1727,7 @@ function wireTreeArt(build) {
   if (!isPoe1) {
     const classGroup = art.classGroups?.[cls] || null;
     const selectedAsc = classGroup?.ascendancies?.find(
-      (entry) => entry.name.toLowerCase() === buildAscLower
+      (entry) => entry.name.toLowerCase() === activeAscLower
     );
     centerSprite =
       backgroundDef?.sprites?.[selectedAsc?.sprite || 'Class0'] ||
@@ -1714,6 +1737,9 @@ function wireTreeArt(build) {
       const classArt = art.classBackgrounds?.[classKey];
       if (!classArt) continue;
       for (const asc of classInfo.ascendancies || []) {
+        // In-game passive UI only shows the imported build's own ascendancy;
+        // never render the other two/three ascendancy wheels or portraits.
+        if (!selectedAsc || asc.name !== selectedAsc.name) continue;
         const sprite = classArt.sprites?.[asc.sprite];
         if (!sprite) continue;
         ascendPortraits.push({
@@ -1773,6 +1799,8 @@ function wireTreeArt(build) {
       const names = [...(groupNames.get(groupIndex) || [])];
       const label = groupLabels.get(groupIndex) || '';
       const candidates = [...names, ...(label ? [label] : [])];
+      // Only the imported build's chosen ascendancy is visible in game.
+      if (!activeAscLower || !candidates.some((name) => name.toLowerCase() === activeAscLower)) continue;
       const found = findAscPortrait(candidates);
       if (!found) continue;
       ascendPortraits.push({
@@ -1781,7 +1809,7 @@ function wireTreeArt(build) {
         y: mapY(group[1]),
         sprite: found.sprite,
         image: imagesBySheet[found.sheetName],
-        selected: candidates.some((name) => name.toLowerCase() === buildAscLower),
+        selected: true,
         key: found.key
       });
     }
@@ -1825,9 +1853,15 @@ function wireTreeArt(build) {
   for (const definition of Object.values(art.connectorAssets || {})) {
     if (definition?.file) connectorImages[definition.file] = imageFor(definition.file);
   }
-  const connectorRenders = isPoe1
+  let connectorRenders = isPoe1
     ? []
     : buildPoe2TexturedConnectors(tree, art, allocated, connectorImages, mapX, mapY);
+  if (!isPoe1) {
+    // Hide connector quads belonging to other-class ascendancy subgraphs too;
+    // their nodes are filtered out above.
+    const visibleHashes = new Set(entries.map((entry) => entry.hash));
+    connectorRenders = connectorRenders.filter((connector) => visibleHashes.has(connector.from) && visibleHashes.has(connector.to));
+  }
   treeRuntime = {
     mode: 'art',
     game,
@@ -1848,7 +1882,7 @@ function wireTreeArt(build) {
     drawOrder,
     art,
     classKey: cls,
-    ascendancyName: buildAscLower,
+    ascendancyName: activeAscLower,
     backgroundDef,
     images,
     imagesBySheet,
@@ -1872,7 +1906,32 @@ function wireTreeArt(build) {
     treeView.k = 1;
     treeView.tx = 0;
     treeView.ty = 0;
+    // Open on the part of the tree this build actually uses. A full-tree
+    // fit at 100% makes a 37-unit node icon sub-pixel (just a tiny ring), so
+    // the default camera frames the allocated path at a readable zoom while
+    // Reset still remains a full-tree fit.
+    const usedEntries = entries.filter((entry) => entry.allocated);
+    if (usedEntries.length) {
+      let minX = Infinity;
+      let minY = Infinity;
+      let maxX = -Infinity;
+      let maxY = -Infinity;
+      for (const entry of usedEntries) {
+        if (entry.x < minX) minX = entry.x;
+        if (entry.y < minY) minY = entry.y;
+        if (entry.x > maxX) maxX = entry.x;
+        if (entry.y > maxY) maxY = entry.y;
+      }
+      const spanX = Math.max(maxX - minX, width * 0.08);
+      const spanY = Math.max(maxY - minY, height * 0.08);
+      treeView.k = Math.max(2.6, Math.min(6.5, Math.min(width / (spanX * 1.45), height / (spanY * 1.45))));
+      treeView.tx = width / 2 - ((minX + maxX) / 2) * treeView.k;
+      treeView.ty = height / 2 - ((minY + maxY) / 2) * treeView.k;
+    }
+    const focusZoomLabel = byId('pb-tree-zoom-label');
+    if (focusZoomLabel) focusZoomLabel.textContent = `${Math.round(treeView.k * 100)}%`;
   }
+  canvas.dataset.view = `${treeView.k.toFixed(4)},${treeView.tx.toFixed(2)},${treeView.ty.toFixed(2)}`;
   updateTreeHighlights();
   const resize = () => resizeTreeArtCanvas();
   if (typeof ResizeObserver === 'function') {
@@ -2125,6 +2184,8 @@ function buildPoe2TexturedConnectors(tree, art, allocated, images, mapX, mapY) {
       out.push({
         image,
         state,
+        from: Number(fromHash),
+        to: Number(toHash),
         c: connector.c,
         verts: [
           mapX(vert[0]), mapY(vert[1]), mapX(vert[2]), mapY(vert[3]),
@@ -2491,15 +2552,17 @@ function drawTreeArt() {
   const fallbackColors = ['#758093', '#d7ae64', '#f28b4f', '#b17dff', '#5ec2ca', '#e2ac48', '#bc92ff', '#bda16b'];
   for (const entry of runtime.drawOrder) {
     if (!isPoe1 && entry.kind === 3 && entry.activeSprite) {
-      drawTreeArtCrop(
-        ctx,
-        images.mastery,
-        entry.activeSprite,
-        entry.x,
-        entry.y,
-        scale,
-        entry.allocated ? 1 : (isPoe1 ? 0.4 : 0.24)
-      );
+      if (entry.allocated) {
+        // Only a mastery the build actually selects is lit in colour;
+        // unselected mastery effects are inactive greyscale art just like
+        // the rest of the unused tree.
+        drawTreeArtCrop(ctx, images.mastery, entry.activeSprite, entry.x, entry.y, scale, 1);
+      } else {
+        ctx.save();
+        ctx.filter = 'grayscale(0.95) brightness(0.58)';
+        drawTreeArtCrop(ctx, images.mastery, entry.activeSprite, entry.x, entry.y, scale, 0.28);
+        ctx.restore();
+      }
       continue;
     }
     if (isPoe1 && entry.kind === 7) {

@@ -1,5 +1,117 @@
 # Changelog
 
+## Unreleased — after 1.0.32, feedback round 3h: fix ascendancy portrait atlas indexing (Acolyte of Chayula), show only the imported build's ascendancy like in-game, open focused on allocated path (2026-12-22)
+
+### Ascendancy art was shifted by one cell
+
+- The class atlas generator assigned atlas cell roles `Class1..N` to
+  ascendancy cells but wrote `classGroups[*].ascendancies[].sprite` as
+  `Class0..N-1`. Every ascendancy portrait therefore used the previous
+  cell:
+  - Monk's first ascendancy (Martial Artist) used Monk's base Class0 art.
+  - Invoker used Martial Artist art.
+  - **Acolyte of Chayula used Invoker art** (and the real Acolyte cell was
+    never referenced).
+- Fixed `scripts/build-poe2-pob-dds-assets.mjs` to assign
+  `sprite: Class${ascList.length + 1}`, matching the cell role. Regenerated
+  class sheets/manifest: `monk` now `Martial Artist:Class1`,
+  `Invoker:Class2`, **`Acolyte of Chayula:Class3`**; `Class0` is Monk base.
+  Extracted Class3 cell visually confirmed as the purple Breach meditating
+  Acolyte of Chayula art.
+- Asset generation now collects only sprites used by the current official
+  GGG tree: 602 icon sprites, 124 frame overlay names, 63 mastery patterns
+  (was 621/127/68 based on the older 5,442-node PoB2 tree). Verified all
+  current non-mastery nodes, all 434 mastery patterns and all frames still
+  resolve (0 missing). Tests updated + regression asserts Acolyte sprite is
+  Class3 and Class0 stays Monk base.
+
+### Show only the imported build's ascendancy (in-game behavior)
+
+- The tree previously drew every ascendancy subgraph and all class
+  ascendancy portraits around the wheel (a build-planner/art-gallery view).
+  In game only the character's chosen ascendancy is shown.
+- In `wireTreeArt`, visible entries are now filtered before hit testing,
+  edge paths, groups, draw order and dataset counts:
+  - keep all shared main-tree nodes (`ascendancyName` empty);
+  - keep ascendancy nodes whose `ascendancyName` matches the build's
+    `ascendClassName` (case-insensitive);
+  - if `ascendClassName` is missing/renamed (official export renamed some
+    ascendancy ids), infer the active ascendancy from the names of nodes the
+    build actually allocates; if none, show only the main tree.
+  - The allocation set is unchanged (82 nodes for the fixture); the filtered
+    fixture has 4,915 visible nodes (main tree only, `ascendClassName="None"`).
+- PoE2: only the selected ascendancy portrait is added to
+  `ascendPortraits`; its class background/centre uses the correct selected
+  sprite. All other class/ascendancy portraits/subgraphs are hidden.
+- PoE1: same filter on nodes; ascendancy medallion loop now adds only the
+  chosen ascendancy group's portrait (all other class medallions hidden).
+- Dataset `nodes`/`iconSprites` now report the filtered visible count (4,915
+  / 4,475 for the fixture) instead of the whole-game catalogue.
+
+### Default camera opens on the build's allocated path
+
+- A full-tree fit at 100% makes ordinary 37-unit icons sub-pixel (the "tiny
+  circles without art" in screenshots): the art exists but is ~1px.
+- On first load for a build with allocations, `wireTreeArt` now frames the
+  bounding box of allocated nodes at a readable zoom
+  (`k` clamped 2.6..6.5, 1.45× padding, centred on the allocated bbox).
+  Fixture opens at **335%**, making icons/frames readable and the used path
+  the bright focus. Builds with no allocations still open at full-tree fit.
+  Reset button remains full-tree fit (100%). Zoom label/view dataset update
+  immediately.
+- Smoke helper pointer coordinate calculation updated for the dynamic
+  initial view (`canvas.dataset.view` → k/tx/ty). Main smoke visible-count
+  thresholds updated for filtered entries (nodes > 4900, icons > 4300).
+- **Filter interaction fix:** after removing other-class ascendancy entries,
+  re-number visible `entry.index` values (hover/search/tooltip use the
+  visible array index). Preserve `entry.sourceIndex` for PoE1 Path2D edge
+  building and filter `connectorRenders` to visible source/target hashes, so
+  no quads from hidden ascendancy subgraphs are drawn. Without this, hover
+  after filtering showed a different node's tooltip (Avatar of Fire hovered
+  as Minion Offence Mastery in smoke).
+
+### Inactive mastery background effects
+
+- Unallocated mastery only-image glow patterns (the large red/orange/blue
+  background effects) are now **inactive greyscale art**, not lit colour:
+  drawn with `ctx.filter = 'grayscale(0.95) brightness(0.58)'` at alpha
+  **0.28**. Only a mastery the imported build actually selects (`allocated`)
+  draws its full-colour pattern at alpha 1. This matches the rest of the
+  unused tree lighting rule.
+
+### Trade Search: per-stat active/inactive toggle (kept, not removed)
+
+- Every stat row now has a checkbox-style toggle button
+  (`data-stat-toggle`, `aria-pressed`). Clicking it flips
+  `stat.disabled`, re-renders and marks search dirty; the row stays in the
+  group/editor (values/weight editable) but is dimmed (`.stat-row.is-inactive`,
+  edit/label/inputs opacity .42). Remove × still removes it.
+- Serialization already spreads stat objects, so `disabled` survives saved
+  searches/imports. `src/main/trade/search-service.js` `statFilter()` now
+  honours `stat.disabled === true` for regular numeric, weighted and option
+  stats: it keeps the filter in the payload with GGG's `disabled: true`
+  instead of forcing `disabled: false`. Search result counts/weights ignore
+  inactive stats just like the official trade site. Added regression test
+  for inactive numeric + option filters (**tests now 700**).
+
+### Verification round 3h (after rerun below)
+
+- Unit tests **700/700** (699 + inactive Trade stat test), audit **129**.
+- Preview after fixes: 4,915 visible nodes (fixture no ascendancy selected),
+  4,475 icon sprites, 434 mastery art, 82 allocated, 81 allocated edges, no
+  page errors; zoom buttons from focus 335% work; hover/search still work.
+  Acolyte cell extraction verified; preview hover across search→reset→Avatar
+  now returns Avatar of Fire (hover index bug fixed), no page errors.
+  **Source smoke** `source-smoke-round3h5.out`: exit0 `SMOKE_OK`, 95
+  shots/0 renderer errors, price 204/43ms, builds/rapidBuy/quickSearch/
+  warAtlas true, hotkey failures0. **Final local installer**
+  `dist\Nyxih-1.0.32-setup.exe` **182,720,148 bytes**, install exit0,
+  installed 1.0.32.0; packaged `builds.js`, `overlay-bundles.js`,
+  `search.js`, `search.css`, `search-service.js`, art manifest byte-match
+  source. **Installed smoke** `installed-smoke-round3h.out`: exit0
+  `SMOKE_OK`, 95 shots/0 renderer errors, price 276/48ms, builds/rapidBuy/
+  quickSearch/warAtlas true, hotkey failures0. Isolated profiles only.
+
 ## Unreleased — after 1.0.32, feedback round 3g: fix official connector orbit indexing (lines all over the place), remove stray arc speckles, make unused nodes much dimmer (2026-12-22)
 
 ### Root cause of the broken connector lines

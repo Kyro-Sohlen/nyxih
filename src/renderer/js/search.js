@@ -1086,6 +1086,7 @@ function normalizeLoadedStatGroups(saved) {
 function statRowHtml(group, stat, index) {
   const type = stat.type || String(stat.id || '').split('.')[0] || 'stat';
   const isOption = String(stat.id || '').includes('|');
+  const inactive = stat.disabled === true;
   const weighted = statGroupIsWeighted(group) && !isOption;
   const weightValue = stat.weight === undefined || stat.weight === null || stat.weight === '' ? 1 : stat.weight;
   const kindBadge = showStatKind(type)
@@ -1098,8 +1099,9 @@ function statRowHtml(group, stat, index) {
   const weight = weighted
     ? `<input class="stat-weight-input" type="number" step="0.1" min="0.1" max="48" placeholder="WGT" title="Weight" aria-label="Weight for ${esc(stat.text || 'stat')}" data-stat-weight="${index}" data-stat-group="${esc(group.id)}" value="${esc(weightValue)}" />`
     : '';
-  return `<div class="stat-row${isOption ? ' is-option' : ''}${weighted ? ' is-weighted' : ''}" data-stat-index="${index}" data-stat-group="${esc(group.id)}">
+  return `<div class="stat-row${isOption ? ' is-option' : ''}${weighted ? ' is-weighted' : ''}${inactive ? ' is-inactive' : ''}" data-stat-index="${index}" data-stat-group="${esc(group.id)}">
     <span class="stat-row-main">
+      <button class="stat-row-toggle" type="button" data-stat-toggle="${index}" data-stat-group="${esc(group.id)}" aria-pressed="${inactive ? 'false' : 'true'}" title="${inactive ? 'Include this stat in the search' : 'Exclude this stat from the search (kept, not removed)'}" aria-label="${inactive ? 'Enable' : 'Disable'} ${esc(stat.text || 'stat filter')}">${inactive ? '○' : '✓'}</button>
       <button class="stat-row-edit" type="button" data-stat-edit="${index}" data-stat-group="${esc(group.id)}" title="Click to change this stat filter" aria-label="Change ${esc(stat.text || 'stat filter')}">
         ${kindBadge}<span class="stat-row-label" title="${esc(stat.text)}">${esc(stat.text)}</span>
       </button>
@@ -1246,6 +1248,16 @@ function renderStats() {
       const group = groupById(button.dataset.statGroup);
       if (!group) return;
       group.filters.splice(Number(button.dataset.statRemove), 1);
+      renderStats();
+      updateDirtyIndicator();
+    });
+  });
+  selectedStatsEl.querySelectorAll('[data-stat-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const group = groupById(button.dataset.statGroup);
+      const stat = group?.filters[Number(button.dataset.statToggle)];
+      if (!stat) return;
+      stat.disabled = !stat.disabled;
       renderStats();
       updateDirtyIndicator();
     });
