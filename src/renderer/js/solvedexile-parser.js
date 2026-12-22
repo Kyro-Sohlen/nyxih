@@ -6,7 +6,7 @@
  */
 
 const DROP_META_LINE =
-  /^(?:Unique ID|UniqueID|Base ID|Rune ID|LevelReq|Prefix|Suffix|Implicits|Sockets|RuneSlot|RuneSlots|Item Level|Rare Name Word IDs)\s*:/i;
+  /^(?:Unique ID|UniqueID|Base ID|Rune ID|LevelReq|Prefix|Suffix|Sockets|RuneSlot|RuneSlots|Item Level|Rare Name Word IDs)\s*:/i;
 
 function stripLeadingSolvedTags(line) {
   let index = 0;

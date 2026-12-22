@@ -671,6 +671,18 @@ function renderItems(data) {
       other.push(entry);
     }
   }
+  // SolvedExile stores charms before flasks in its slot list. The game UI
+  // always shows the flask belt first (Flask 1/2) and then charms (Charm
+  // 1..N); sort by slot kind/number so potions and charms never swap places.
+  flasksAndCharms.sort((a, b) => {
+    const rank = (entry) => {
+      const key = String(entry.slotName || '').toLowerCase();
+      const kind = /flask|potion/i.test(key) ? 0 : /charm/i.test(key) ? 1 : 2;
+      const number = Number((key.match(/\d+/) || [0])[0]) || 0;
+      return kind * 100 + number;
+    };
+    return rank(a) - rank(b);
+  });
   const equipment = ART_AREA_ORDER.map((area) => {
     const entry = areas.get(area);
     return entry
@@ -2176,6 +2188,26 @@ function buildPoe2TexturedConnectors(tree, art, allocated, images, mapX, mapY) {
       node2[1] + ny, node2[2] - nx,
       node2[1] - ny, node2[2] + nx
     ];
+    if (endS > 1.0001) {
+      // The official straight-line texture is finite (13xx px). GGG/PoB2
+      // repeat it when a node pair is farther apart; Canvas2D's affine quad
+      // draw does not wrap UVs, which left a gap at the far end of long
+      // connections. Tile the line quad into ceil(endS) seamless segments.
+      const count = Math.ceil(endS);
+      const parts = [];
+      const along = (a, b, t) => [vert[a] + (vert[b] - vert[a]) * t, vert[a + 1] + (vert[b + 1] - vert[a + 1]) * t];
+      for (let i = 0; i < count; i += 1) {
+        const t0 = i / count;
+        const t1 = (i + 1) / count;
+        const a0 = along(0, 6, t0);
+        const a1 = along(2, 4, t0);
+        const b1 = along(2, 4, t1);
+        const b0 = along(0, 6, t1);
+        const seg = [a0[0], a0[1], a1[0], a1[1], b1[0], b1[1], b0[0], b0[1]];
+        parts.push({ connectionArt, type: 'LineConnector', vert: { Normal: seg, Active: seg }, c: [0, 1, 0, 0, 1, 0, 1, 1] });
+      }
+      return parts;
+    }
     connector.vert = { Normal: vert, Active: vert };
     connector.c = [0, 1, 0, 0, endS, 0, endS, 1];
     return [connector];

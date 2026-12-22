@@ -194,7 +194,10 @@ test('SolvedExile item annotations are stripped without losing the base or modif
   const cleaned = cleanSolvedItemText(
     'Rarity: UNIQUE\nKalandra\'s Touch\nRing\nUnique ID: abc\nBase ID: x\nImplicits: 0\nReflects opposite Ring\nMirrored'
   );
-  assert.equal(cleaned, "Rarity: UNIQUE\nKalandra's Touch\nRing\nReflects opposite Ring\nMirrored");
+  assert.equal(cleaned, "Rarity: UNIQUE\nKalandra's Touch\nRing\nImplicits: 0\nReflects opposite Ring\nMirrored");
+  const detailed = cleanSolvedItemText('Rarity: RARE\nBrimstone Knuckle\nSirenscale Gloves\nImplicits: 1\nBonded: test\n+32 to maximum Energy Shield');
+  assert.equal(detailed.includes('Implicits: 1'), true, 'tooltip section header is preserved for gear details');
+  assert.equal(detailed.includes('+32 to maximum Energy Shield'), true);
   assert.equal(cleanSolvedItemText('{a:{b:1}}{tags:x}+1 to Strength').includes('{'), false);
 });
 

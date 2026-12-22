@@ -1,5 +1,48 @@
 # Changelog
 
+## Unreleased — after 1.0.32, feedback round 3j: tile long connector textures (remaining gold-line gaps), restore SolvedExile gear mods, sort flasks before charms, raise Trade above Builds (2026-12-22)
+
+- **Remaining connector gap root cause:** straight LineConnector texture is
+  finite (`CharacterLineConnectorNormal` 1435×29). PoB2 repeats it when a
+  connection is longer than its width (`endS = dist / art.width > 1`); our
+  Canvas2D affine quad draw does not wrap UVs, so the texture stopped short at
+  the far end, leaving a gold gap (exactly the screenshot: line ends before
+  the next allocated `+` node; the node still had its own outgoing line).
+  `buildPoe2TexturedConnectors` now splits long straight connectors into
+  `ceil(endS)` seamless tiled quads, each mapped full texture 0..1, so every
+  line reaches both nodes. Short lines / curved OrbitN quads unchanged.
+- **SolvedExile gear details missing:** its clean item text was stripping
+  `Implicits: N`, which `artTooltipHtml` needs as the metadata/mod split
+  marker. The tooltip showed only properties (Energy Shield/Quality) and no
+  explicits. `cleanSolvedItemText` now preserves the `Implicits:` header (not
+  the item-level metadata lines), so explicit mods/rune lines display and
+  tooltips hold all gear details. Verified against live SolvedExile share
+  `captainlance9/chayula-chaos-dagger-master-of-shades` (SEJ1 40,367 chars,
+  5 sets, active set CI Endgame with 17 slots incl. Brimstone Knuckle): raw →
+  clean now keeps `Implicits: 2` and `+32 to maximum Energy Shield` etc; parser
+  already produced all sets/slots. Added regression assertion.
+- **Potion / charm slots mixed up:** SolvedExile's slot order lists
+  Charm 1..3 before Flask 1..2 (game UI shows flasks first). `renderItems`
+  now sorts `flasksAndCharms` by kind then slot number: Flask 1, Flask 2,
+  Charm 1..N. Same ordering for PoB imports.
+- **Trade behind Builds:** Builds-launched trade uses `tradeSearchOpenImported`
+  → `openSearchWindow` (showInactive). Added `raiseTradeAboveBuilds()` after
+  that call: when Builds is visible, Trade Search is shown/focused/moveTop,
+  topmost at screen-saver level briefly (700 ms) then released back to a
+  normal in-game panel. So it opens in front of the Build window.
+- **Verification round 3j:** full tests **700/700**, audit **129**. Live
+  SolvedExile share decoded/parsed in Node: 5 sets/active CI Endgame 17 slots;
+  Brimstone Knuckle clean text now keeps `Implicits: 2` + `+32 to maximum
+  Energy Shield` and explicit mods (tooltip can display them). Source smoke
+  `source-smoke-round3j.out` exit0 `SMOKE_OK`, 95 shots/0 renderer errors,
+  price 220/32ms, all flags true, hotkeys0. NSIS
+  `dist\Nyxih-1.0.32-setup.exe` **182,788,604 bytes**, installed 1.0.32.0
+  exit0; packaged builds.js/overlay-bundles/solvedexile-parser/main byte-match
+  source. Installed smoke `installed-smoke-round3j.out` exit0 `SMOKE_OK`, 95
+  shots/0 renderer errors, price 255/44ms, all flags true, hotkeys0. Isolated
+  profiles. (Trade-raise z-order and visual long-line tiling are logic/source
+  verified; no screenshot of an actual window z-order in headless smoke.)
+
 ## Unreleased — after 1.0.32, feedback round 3i: restore campaign stat nodes around centre, move chosen ascendancy points inside the middle portrait, remove extra right-side portrait, fix remaining path gap/audit (2026-12-22)
 
 - **Chosen ascendancy is centred on the class/ascendancy portrait.**

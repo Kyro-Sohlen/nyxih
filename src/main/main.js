@@ -3785,6 +3785,27 @@ async function openSearchWindow(payload = null) {
   sendWhenReady(searchWindow, 'nyxih:trade-search:open', payload);
 }
 
+function raiseTradeAboveBuilds() {
+  if (!searchWindow || searchWindow.isDestroyed()) return;
+  if (!buildsWindow || buildsWindow.isDestroyed() || !buildsWindow.isVisible()) return;
+  try {
+    // Builds is a native-game-owned panel; a plain showInactive Trade Search
+    // can be created behind it. Raise Trade explicitly above the Builds window
+    // and focus it, then release topmost so it still behaves as an in-game panel.
+    searchWindow.setAlwaysOnTop(true, 'screen-saver');
+    searchWindow.show();
+    searchWindow.focus();
+    searchWindow.moveTop();
+    setTimeout(() => {
+      if (searchWindow && !searchWindow.isDestroyed()) {
+        try { searchWindow.setAlwaysOnTop(false); } catch { /* closing */ }
+      }
+    }, 700);
+  } catch {
+    /* window/closing */
+  }
+}
+
 function rapidBuyWindowHeight(rowCount) {
   return Math.min(760, Math.max(190, 94 + Math.max(1, Math.min(20, Number(rowCount) || 0)) * 31));
 }
@@ -6307,6 +6328,7 @@ async function start() {
     },
     tradeSearchOpenImported: async (payload = {}) => {
       await openSearchWindow(payload);
+      raiseTradeAboveBuilds();
       return { ok: true };
     },
   tradeSearchSaved: () => searchService.listSaved(app.getPath('userData')),
