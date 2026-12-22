@@ -2,13 +2,73 @@
 
 **Last updated:** 2026-12-22 (Europe/Budapest)
 **Current published release:** **Nyxih 1.0.32** — published 2026-12-22 00:31:11 UTC (01:31 CET)
-**Working tree / main:** latest code commit **`31054b0a`** (`Complete PoE1 GGG tree art and feedback round 3 fixes`), followed by docs-only handoff/log record commits; on top of `e137154a` (round-2 verification), `03de16f4` (`Use real GGG art for Builds tree and fix rare Trade`), `ada063dd` (docs), `fd349454` (gear Settings), `716e0933` (Builds node-tree icon under Companion), `cc490915` (first feedback batch), `c350109a` / tag `v1.0.32` (`3cbd9af4`). **Local only, not pushed and not in the published GitHub release yet.** Published 1.0.32 remains the release built before these feedback fixes.
+**Working tree / main:** latest code commit **`704eb0f7`** (`Use exact PoB tree data for both passive tree layouts`), followed by docs-only handoff/log record commits; on top of `31054b0a` (round-3 art/UI/Trade batch), `e137154a` (round-2 verification), `03de16f4`, `ada063dd`, `fd349454`, `716e0933`, `cc490915`, `c350109a` / tag `v1.0.32` (`3cbd9af4`). **Local only, not pushed and not in the published GitHub release yet.** Published 1.0.32 remains the release built before these feedback fixes.
 **Repo:** `C:\AI\Projects\Nyxih` — latest published tag `v1.0.32`; installed app is **1.0.32.0** rebuilt locally from `31054b0a` (contains feedback rounds 1–3, same version string as the published 1.0.32).
 **Release:** https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.32
-**Installed app:** 1.0.32.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe`, now installed from the final local rebuilt NSIS `dist\Nyxih-1.0.32-setup.exe` (**163,945,573 bytes**) built from `31054b0a`; packaged `builds.js`, `overlay-bundles.js`, `tree-poe1/skills-3.jpg`, `data/poe1/tree-art.json`, `data/poe1/flask-icons.json` byte-match. Published CI assets remain 145,830,838 bytes (pre-feedback, no round-1..3 fixes). Installed smoke result for this final local build recorded in the new section below and `Memory/LOCAL_MODEL_LOG.md`. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`; no backend work.
+**Installed app:** 1.0.32.0 at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe`, now installed from the final local rebuilt NSIS `dist\Nyxih-1.0.32-setup.exe` (**165,540,176 bytes**) built from `704eb0f7`; packaged `builds.js`, `overlay-bundles.js`, exact `data/poe1/passive-tree-dots.json`, `data/poe2/passive-tree-dots.json`, `data/poe1/tree-art.json` byte-match. Published CI assets remain 145,830,838 bytes (pre-feedback, no round-1..3b fixes). Installed smoke result recorded in the new section below and `Memory/LOCAL_MODEL_LOG.md`. The live Worker 0.2.0 backend remains deployed at `services.nyxih.com`; no backend work.
 **Read first next time:** `AGENTS.md` → `Memory/LOCAL_MODEL_LOG.md` (newest entries) → this file. The release checklist in `docs/QWEN-OPERATIONS-HANDBOOK.md` is still useful but the file name is historical; Qwen is retired.
 
 > Old files in `Memory/` (`PROJECT_MEMORY.md`, `KNOWN_ISSUES.md`, `SESSION_LOG.md`, `DECISIONS.md`) and `Development/TASKS.md` / `Documentation/ARCHITECTURE.md` are historical (Nov–Dec 14) and carry historical banners. Use this handoff and the handbook instead.
+
+## Post-1.0.32 feedback round 3b — exact PoB tree layout for both games (local `704eb0f7`) — 2026-12-22
+
+- **User complaint/screenshot after round 3:** the tree was still not like PoB —
+  a pile of overlapping ascendancy medallions at bottom-left plus many long
+  "random" lines crossing the tree; asked for 100% identical layout.
+- **PoE1 root cause:** round-3 shipped `data/poe1/passive-tree-dots.json`
+  from RePoE 3.27, whose group assignment disagrees with PoB 3_27 for 495 of
+  2,880 shared nodes (up to 19,941 units off). All alternate ascendancies
+  were clustered bottom-left; RePoE edges also included class-start, mastery
+  and cross-ascendancy connectors that PoB filters out (lines up to 15k).
+  **Fix:** new `scripts/build-poe1-pob-tree-data.mjs` reads installed PoB
+  Community `TreeData/3_27/tree.lua` directly and mirrors `PassiveSpec:Init`
+  + `PassiveTree:BuildConnector` eligibility. Result **2,808 visible nodes /
+  2,748 connectors / 754 groups** (1,713 small, 675 notable, 46 keystone, 311
+  mastery, 24 jewel, 32 ascendancy starts, 7 class-start nodes with
+  `classStartIndex`). `Path of Shadow` now group 66 at (-7431.08, 6825)
+  instead of RePoE group 99. PoE1 art was also regenerated from matching 3_27
+  (`tree-art.json` 180 KiB; assets 10.39 MiB, 14 files): all 2,808 nodes have
+  icons; 32 medallions. Renderer changes: class-start kind 7 draws real
+  `centerwitch` etc or `PSStartNodeBackgroundInactive`; ascendancy start draws
+  only `AscendancyMiddle` overlay (no extra icon); non-selected ascendancy
+  portraits use 50% fade and nodes stay at full brightness like PoB.
+- **PoE2 had the same hidden defect** (found while checking "both games"):
+  RePoE-based data mismatched 2,243/4,835 placed nodes vs PoB2 1_0 and edges
+  included OnlyImage/mastery/class-start links up to 22,613 units. **Fix:**
+  new `scripts/build-poe2-pob-tree-data.mjs` reads
+  `.tools/poe2-pob-v0.26.0/src/TreeData/1_0/tree.lua` -> **5,421 visible
+  nodes / 5,655 edges / 2,046 groups** (3,219 small, 1,326 notable, 38
+  keystone, 435 mastery only-image, 66 jewel sockets, 26 ascendancy starts,
+  305 attribute, 6 class starts). Uses PoB2 radii `[0,82,162,335,493,662,846,
+  251,1080,1322]`, per-orbit `[1,12,24,24,72,72,72,24,72,144]` and
+  `connection.orbit` (971 negative arcs). Longest connector now **3,130**
+  (was 22,613); only 1 edge >3,000. Renderer now loads **all 9 class
+  background sheets** and draws **all ascendancy portraits across all
+  classes** around the wheel (50% fade non-selected, active ascendancy
+  bright); centre uses selected ascendancy portrait or Class0. This places
+  the detached ascendancy subgraphs under their real portraits as PoB2 does.
+- `scripts/build-passive-tree-map.mjs` (RePoE generator) is now marked
+  legacy and refuses to overwrite exact data unless `--legacy-repoe` passed.
+  `scripts/build-poe1-tree-art-manifest.mjs` uses TreeData 3_27 (was 3_29).
+- **Verification:** unit tests **699/699** (updated count bounds + new exact
+  regression checks: PoE1 53992 at [-7431.08,6825], 56722 at
+  [-7939.146,6693.01], 2,748 edges/no cross-tree long edges; PoE2 2211 at
+  [10101.624,-2642.424] group1887, 5,655 edges, max edge<3500, negative
+  orbit values preserved); audit **129**; diff check clean. PoE1 actual-build
+  preview **2,808 nodes/49 allocated/2,769 icon sprites/311 masteries/32
+  portraits/1 selected/no SVG**, pinned header still good; no bottom-left
+  pile. PoE2 preview **5,421 nodes/4,985 icons/435 mastery art**, 82
+  allocated/81 allocated edges, all-class ascendancy ring, no page errors.
+  Source smoke `source-smoke-round3b.out`: exit0 `SMOKE_OK` 95 shots/0 errors,
+  price 243/49ms, builds/rapidBuy/quickSearch/warAtlas true, hotkey true.
+  Local NSIS `dist\Nyxih-1.0.32-setup.exe` **165,540,176 bytes** installed
+  1.0.32.0 (exit0), packaged resources byte-match. Installed smoke
+  `installed-smoke-round3b.out`: exit0 `SMOKE_OK` 95 shots/0 errors, price
+  337/57ms, builds/rapidBuy/quickSearch/warAtlas true, hotkey failures0.
+- **Commit / push:** local `704eb0f7`; **not pushed/tagged**; public release
+  remains older `v1.0.32`. No backend work. Isolated smoke profiles only.
+- **Open / next:** optionally bump to 1.0.33 and publish with user approval;
+  relaunch installed app for testing.
 
 ## Post-1.0.32 feedback round 3 — full PoE1 GGG tree, PoE2 ascendancy portraits, pinned header, merged Items & Gems, flask composites, all Trade stats, Trade icons, game-safe import (local `31054b0a`) — 2026-12-22
 
