@@ -75,7 +75,15 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Unreleased — after 1.0.32
+## Status: 1.0.33
+
+Released 2026-12-22.
+
+- **PoE2 passive tree rebuilt from official GGG data + PoB2/GGG art:** official `poe2-skilltree-export` coordinates/connections/orbitX-Y, DDS icons/frames/mastery/backgrounds, textured connector quads, corrected connector orbit indexing and long-line texture tiling, 19 campaign stat nodes around the centre, only the imported build's ascendancy shown/centred with correct Acolyte art, readable allocated-path focus, drag-time crisp refresh, much dimmer unused nodes and inactive mastery glows.
+- **Builds & Trade:** SolvedExile gear modifiers restored, flasks sorted before charms, Update button refreshes URL/local builds, Trade stat active/inactive toggles (disabled:true to GGG), Trade opens in front of Builds.
+- **Price Check:** T1–T6 attributes and all life/mana leech default-ticked (both games).
+
+### Earlier 1.0.33 changes
 
 - **Rapid Buy highlight fix:** the generated stash search now quotes each word
   separately (PoE ANDs them across lines), handles wrapped tooltip lines, and
