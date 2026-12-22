@@ -21,6 +21,7 @@ const {
 } = require('./trade/client');
 const { decodePobInput, gemItemText, preparePobItemText } = require('./pob');
 const { resolveBuildIcons } = require('./build-icons');
+const { gemInfo, passiveTree } = require('./pob-data');
 const {
   scanPobLibrary,
   readPobLibraryBuild,
@@ -291,6 +292,9 @@ function registerIpc(ctx) {
       return { ok: true, icons: new Array(items.length).fill(null) };
     }
   });
+
+  ipcMain.handle('nyxih:pob:gem-info', (_event, payload = {}) => gemInfo(payload.game));
+  ipcMain.handle('nyxih:pob:passive-tree', (_event, payload = {}) => passiveTree(payload.game));
 
   const scanPobFolders = () => {
     const documentsOverride = process.env.NYXIH_POB_DOCUMENTS_DIR || '';

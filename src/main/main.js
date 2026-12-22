@@ -10169,6 +10169,7 @@ let priceTrapOk = false;
           items: document.querySelectorAll('#pb-main [data-art-item]').length,
           artImages: ${buildsArtImages},
           loadedImages: ${buildsArtLoaded},
+          artSources: [...document.querySelectorAll('.pb-art-img')].map((img) => img.getAttribute('src') || ''),
           doll: Boolean(document.querySelector('.pb-paper-doll')),
           localOptions: document.querySelectorAll('#pb-pob-select option[value^="local:"]').length,
           tabs: document.querySelectorAll('[data-build-tab]').length,
@@ -10216,16 +10217,42 @@ let priceTrapOk = false;
         await buildsWindow.webContents.executeJavaScript(
           "document.querySelector('[data-build-tab=\"gems\"]')?.click(); true"
         );
-        await wait(220);
+        let buildsGemsReady = false;
+        const buildsGemsStarted = Date.now();
+        while (Date.now() - buildsGemsStarted < 5000) {
+          buildsGemsReady = await buildsWindow.webContents
+            .executeJavaScript(
+              "document.querySelectorAll('.pb-gem-row').length === 4 && document.querySelectorAll('.pb-skill-uncut').length === 2 && Boolean(document.querySelector('.pb-skill-dps')) && [...document.querySelectorAll('.pb-skill-gem-icon')].filter((img) => img.tagName === 'IMG' && img.complete && img.naturalWidth > 0).length === 4"
+            )
+            .catch(() => false);
+          if (buildsGemsReady) break;
+          await wait(100);
+        }
+        await wait(180);
         const buildsGems = await buildsWindow.webContents.executeJavaScript(`({
           rows: document.querySelectorAll('.pb-gem-row').length,
           supports: document.querySelectorAll('.pb-gem-row.is-support').length,
           groups: document.querySelectorAll('.pb-gem-group').length,
-          mainBadge: document.querySelector('.pb-badge')?.textContent || ''
+          cards: document.querySelectorAll('.pb-skill-card').length,
+          iconsLoaded: [...document.querySelectorAll('.pb-skill-gem-icon')].filter((img) => img.tagName === 'IMG' && img.complete && img.naturalWidth > 0).length,
+          dps: document.querySelector('.pb-skill-dps')?.textContent.replace(/\\s+/g, ' ').trim() || '',
+          names: [...document.querySelectorAll('.pb-skill-gem .pb-gem-name')].map((node) => node.textContent.trim()),
+          uncut: [...document.querySelectorAll('.pb-skill-uncut')].map((node) => node.textContent.trim())
         })`);
         await capture(buildsWindow, 'builds-gems');
         await buildsWindow.webContents.executeJavaScript(`(() => {
-          const row = document.querySelector('.pb-gem-row');
+          const row = document.querySelector('.pb-gem-row.is-support');
+          row?.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+          return Boolean(row);
+        })()`);
+        await wait(150);
+        const buildsGemTip = await buildsWindow.webContents.executeJavaScript(`({
+          hidden: document.getElementById('pb-tip')?.hidden ?? true,
+          text: document.getElementById('pb-tip')?.innerText.replace(/\\s+/g, ' ').trim() || ''
+        })`);
+        await capture(buildsWindow, 'builds-gem-tooltip');
+        await buildsWindow.webContents.executeJavaScript(`(() => {
+          const row = document.querySelector('.pb-gem-row.is-support');
           row?.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, button: 2, clientX: 420, clientY: 340 }));
           return true;
         })()`);
@@ -10241,13 +10268,98 @@ let priceTrapOk = false;
         await buildsWindow.webContents.executeJavaScript(
           "document.querySelector('[data-build-tab=\"tree\"]')?.click(); true"
         );
-        await wait(220);
+        let buildsTreeReady = false;
+        const buildsTreeStarted = Date.now();
+        while (Date.now() - buildsTreeStarted < 8000) {
+          buildsTreeReady = await buildsWindow.webContents
+            .executeJavaScript("document.querySelectorAll('.pb-tree-node').length > 5000")
+            .catch(() => false);
+          if (buildsTreeReady) break;
+          await wait(100);
+        }
+        await wait(260);
         const buildsTree = await buildsWindow.webContents.executeJavaScript(`({
           title: document.querySelector('.pb-tree-card h3')?.textContent.trim() || '',
           count: document.querySelector('.pb-tree-count')?.textContent.replace(/\\s+/g, ' ').trim() || '',
-          mastery: document.querySelector('.pb-tree-facts')?.textContent.replace(/\\s+/g, ' ').trim() || ''
+          mastery: document.querySelector('.pb-tree-facts')?.textContent.replace(/\\s+/g, ' ').trim() || '',
+          nodes: document.querySelectorAll('.pb-tree-node').length,
+          allocated: document.querySelectorAll('.pb-tree-node.is-allocated').length,
+          allocatedEdges: document.querySelector('.pb-tree-edges.is-allocated')?.getAttribute('d')?.length || 0,
+          images: document.querySelectorAll('#pb-tree-svg image').length,
+          searchPlaceholder: document.getElementById('pb-tree-search')?.getAttribute('placeholder') || '',
+          similarToggle: Boolean(document.getElementById('pb-tree-hover-similar')?.checked)
         })`);
         await capture(buildsWindow, 'builds-tree');
+        const passiveTreeManifest = JSON.parse(
+          fs.readFileSync(path.join(app.getAppPath(), 'data', 'poe2', 'passive-tree-dots.json'), 'utf8')
+        );
+        const similarGroups = new Map();
+        passiveTreeManifest.nodes.forEach((node, index) => {
+          let key = String(node[5] || '')
+            .toLowerCase()
+            .replace(/\d+(?:\.\d+)?/g, '#')
+            .replace(/\s+/g, ' ')
+            .trim();
+          if (!key) key = `name:${String(node[4] || '').toLowerCase()}`;
+          if (!similarGroups.has(key)) similarGroups.set(key, []);
+          similarGroups.get(key).push(index);
+        });
+        const similarGroup =
+          [...similarGroups.values()].find((entries) => entries.length > 1 && entries.length <= 40) || [];
+        const similarIndex = similarGroup[0] ?? -1;
+        const avatarIndex = passiveTreeManifest.nodes.findIndex((node) => node[4] === 'Avatar of Fire');
+        await buildsWindow.webContents.executeJavaScript(
+          `document.querySelector('.pb-tree-node[data-tree-index="${similarIndex}"]')?.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })); true`
+        );
+        await wait(160);
+        const buildsTreeHover = await buildsWindow.webContents.executeJavaScript(`({
+          hidden: document.getElementById('pb-tip')?.hidden ?? true,
+          text: document.getElementById('pb-tip')?.innerText.replace(/\\s+/g, ' ').trim() || '',
+          hovered: document.querySelectorAll('.pb-tree-node.is-hovered').length,
+          similar: document.querySelectorAll('.pb-tree-node.is-similar').length
+        })`);
+        await capture(buildsWindow, 'builds-tree-hover');
+        await buildsWindow.webContents.executeJavaScript(
+          "document.getElementById('pb-tree-hover-similar')?.click(); true"
+        );
+        await wait(120);
+        const buildsTreeHoverOff = await buildsWindow.webContents.executeJavaScript(`({
+          similar: document.querySelectorAll('.pb-tree-node.is-similar').length,
+          hovered: document.querySelectorAll('.pb-tree-node.is-hovered').length,
+          tipHidden: document.getElementById('pb-tip')?.hidden ?? true,
+          checked: Boolean(document.getElementById('pb-tree-hover-similar')?.checked)
+        })`);
+        await buildsWindow.webContents.executeJavaScript(
+          "document.getElementById('pb-tree-hover-similar')?.click(); true"
+        );
+        await wait(120);
+        const buildsTreeHoverOn = await buildsWindow.webContents.executeJavaScript(`({
+          similar: document.querySelectorAll('.pb-tree-node.is-similar').length,
+          checked: Boolean(document.getElementById('pb-tree-hover-similar')?.checked)
+        })`);
+        await buildsWindow.webContents.executeJavaScript(`(() => {
+          const node = document.querySelector('.pb-tree-node.is-hovered');
+          node?.dispatchEvent(new MouseEvent('mouseout', { bubbles: true, relatedTarget: document.getElementById('pb-tree-svg') }));
+          const input = document.getElementById('pb-tree-search');
+          input.value = 'Avatar of Fire';
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          return true;
+        })()`);
+        await wait(180);
+        const buildsTreeSearch = await buildsWindow.webContents.executeJavaScript(`({
+          matches: document.querySelectorAll('.pb-tree-node.is-search-match').length,
+          count: document.getElementById('pb-tree-match-count')?.textContent || '',
+          tipHidden: document.getElementById('pb-tip')?.hidden ?? true
+        })`);
+        await buildsWindow.webContents.executeJavaScript(
+          `document.querySelector('.pb-tree-node[data-tree-index="${avatarIndex}"]')?.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })); true`
+        );
+        await wait(160);
+        const buildsTreeTip = await buildsWindow.webContents.executeJavaScript(`({
+          hidden: document.getElementById('pb-tip')?.hidden ?? true,
+          text: document.getElementById('pb-tip')?.innerText.replace(/\\s+/g, ' ').trim() || ''
+        })`);
+        await capture(buildsWindow, 'builds-tree-search');
         await buildsWindow.webContents.executeJavaScript(
           "document.querySelector('[data-build-tab=\"notes\"]')?.click(); true"
         );
@@ -10260,6 +10372,8 @@ let priceTrapOk = false;
           buildsInitial.items === 6 &&
           buildsInitial.artImages === 6 &&
           buildsInitial.loadedImages === 6 &&
+          buildsInitial.artSources.filter((src) => src.startsWith('https://cdn.poe2db.tw/')).length === 6 &&
+          buildsInitial.artSources.some((src) => src.endsWith('/Mjolner.webp')) &&
           buildsInitial.doll &&
           !buildsTip.hidden &&
           buildsTip.text.includes('Mjölner') &&
@@ -10297,13 +10411,44 @@ let priceTrapOk = false;
           buildsGems.rows === 4 &&
           buildsGems.supports === 2 &&
           buildsGems.groups === 2 &&
-          buildsGems.mainBadge.includes('Main skill') &&
+          buildsGems.cards === 2 &&
+          buildsGems.iconsLoaded === 4 &&
+          buildsGems.dps.includes('DPS') &&
+          buildsGems.names.join('|') === 'Cluster Trap|Brutality II|Rearm II|Despair' &&
+          buildsGems.uncut.includes('Uncut Support Gem · Lv 2+') &&
+          buildsGems.uncut.includes('Uncut Support Gem · Lv 5+') &&
+          !buildsGemTip.hidden &&
+          buildsGemTip.text.includes('Brutality II') &&
+          buildsGemTip.text.includes('Uncut Support Gem · Level 2 or higher') &&
+          buildsGemTip.text.includes('Supports any Skill') &&
           !buildsGemMenu.hidden &&
           buildsGemMenu.text.includes('Search gem on Trade') &&
           buildsGemMenu.actions.includes('trade') &&
           buildsTree.title === 'Endgame' &&
           buildsTree.count.includes('82') &&
           buildsTree.mastery.includes('2 mastery selections') &&
+          buildsTree.nodes > 5000 &&
+          buildsTree.allocated === 82 &&
+          buildsTree.allocatedEdges > 1000 &&
+          buildsTree.images === 0 &&
+          buildsTree.searchPlaceholder.includes('Search node names or effects') &&
+          buildsTree.similarToggle === true &&
+          !buildsTreeHover.hidden &&
+          buildsTreeHover.hovered === 1 &&
+          buildsTreeHover.similar >= 2 &&
+          buildsTreeHover.text.length > 0 &&
+          buildsTreeHoverOff.checked === false &&
+          buildsTreeHoverOff.similar === 0 &&
+          buildsTreeHoverOff.hovered === 1 &&
+          buildsTreeHoverOff.tipHidden === false &&
+          buildsTreeHoverOn.checked === true &&
+          buildsTreeHoverOn.similar >= 2 &&
+          buildsTreeSearch.matches > 0 &&
+          buildsTreeSearch.count.includes('node') &&
+          buildsTreeSearch.tipHidden === true &&
+          !buildsTreeTip.hidden &&
+          buildsTreeTip.text.includes('Avatar of Fire') &&
+          buildsTreeTip.text.includes('75% of Damage Converted to Fire Damage') &&
           buildsNotes.text.includes('Smoke build notes') &&
           !buildsNotes.text.includes('^x');
         console.log('SMOKE_BUILDS', {
@@ -10313,8 +10458,14 @@ let priceTrapOk = false;
           buildsTip,
           buildsLeveling,
           buildsGems,
+          buildsGemTip,
           buildsGemMenu,
           buildsTree,
+          buildsTreeHover,
+          buildsTreeHoverOff,
+          buildsTreeHoverOn,
+          buildsTreeSearch,
+          buildsTreeTip,
           buildsNotes: { length: buildsNotes.text.length },
           buildsSmokeOk
         });

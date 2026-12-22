@@ -47,6 +47,13 @@ test('Trade Search launches a compact Rapid Buy window from its listings', () =>
   assert.match(rapidCss, /\.rb-action\.is-visited/);
   assert.match(rapidCss, /\.rb-action\.is-visited:hover/);
   assert.doesNotMatch(rapidCss, /\.rb-action\.is-visited[^{]*\{[^}]*cursor:\s*not-allowed/);
+  assert.match(rapidJs, /state\.sold\.add\(key\)/);
+  assert.match(rapidJs, /is-sold/);
+  assert.match(rapidJs, /travelDisabled = !token \|\| sold/);
+  assert.match(rapidJs, /if \(state\.sold\.has\(key\)\)/);
+  assert.match(rapidCss, /\.rb-row\.is-sold\s*\{[^}]*background:/);
+  assert.match(rapidCss, /\.rb-row\.is-sold \.rb-action:not\(:disabled\):hover/);
+  assert.match(rapidCss, /\.rb-row\.is-sold \.rb-travel:disabled/);
   assert.match(rapidJs, /rapidBuyRefresh/);
   assert.match(rapidJs, /rapidBuyHighlight/);
   assert.match(rapidJs, /rapidBuyFocusGame/);

@@ -67,6 +67,10 @@ test('Builds renders multi-preset PoB data with right-click item and gem trade a
   assert.match(script, /data-open-import/);
   assert.match(script, /data-gem-key/);
   assert.match(script, /contextmenu/);
+  assert.match(script, /pobGemInfo/);
+  assert.match(script, /pobPassiveTree/);
+  assert.match(script, /gemTooltipHtml/);
+  assert.match(script, /treeHoverSimilar/);
   assert.match(script, /kind: 'gem'/);
   assert.match(script, /kind: 'item'/);
   assert.match(script, /Cached stats belong to the exporter/);
@@ -77,6 +81,9 @@ test('Builds renders multi-preset PoB data with right-click item and gem trade a
   assert.match(css, /\.pb-pobbar\s*\{/);
   assert.match(css, /\.pb-art-row-jewel\s+\.pb-art-slot\s*\{/);
   assert.match(css, /\.pb-item-tip\s*\{/);
-  assert.match(css, /\.pb-gem-row\s*\{/);
+  assert.match(css, /\.pb-gem-row\.pb-skill-gem\s*\{/);
   assert.match(css, /\.pb-tree-card\s*\{/);
+  assert.match(css, /\.pb-tree-node\s*\{/);
+  assert.match(css, /\.pb-skill-grid\s*\{/);
+  assert.match(css, /\.pb-gem-tip-uncut\s*\{/);
 });

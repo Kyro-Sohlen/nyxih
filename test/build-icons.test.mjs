@@ -32,6 +32,24 @@ test('Builds paper-doll icons prefer the bundled high-resolution PoE2 art', asyn
   }
 });
 
+test('accented unique names keep their high-resolution PoE2 art instead of the legacy low-res fallback', async () => {
+  const cacheDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nyxih-build-icons-fold-'));
+  try {
+    const result = await resolveBuildIcons(
+      [{ rarity: 'unique', name: 'Mjölner', baseType: 'Torment Club' }],
+      { game: 'poe2', league: '', cacheDir }
+    );
+    assert.equal(result.ok, true);
+    assert.equal(
+      result.icons[0],
+      'https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/Mjolner.webp'
+    );
+    assert.equal(result.icons[0].startsWith('nyxih-icon://'), false);
+  } finally {
+    fs.rmSync(cacheDir, { recursive: true, force: true });
+  }
+});
+
 test('previously cached price-check art is reused by the Builds paper doll', async () => {
   const cacheDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nyxih-build-icons-cache-'));
   try {

@@ -11,6 +11,7 @@ import {
   weaponSetCount,
   weaponSlotInfo
 } from './weapon-sets.js';
+import { orbitAngleRadians } from './passive-tree-orbit.js';
 
 const STORAGE_KEY = 'nyxih.pobBuilds.v1';
 const SELECTED_KEY = 'nyxih.pobBuilds.selected';
@@ -60,11 +61,26 @@ const state = {
   pobCurrent: null,
   pobScanning: false,
   pobScanSeq: 0,
-  pobLoadingId: null
+  pobLoadingId: null,
+  treeSearch: '',
+  treeHoverSimilar: (() => {
+    try {
+      return window.localStorage?.getItem('nyxih.builds.treeHoverSimilar') !== '0';
+    } catch {
+      return true;
+    }
+  })()
 };
 
 const artIconCache = new Map();
 const artIconPending = new Set();
+const gemInfoCache = new Map();
+const gemInfoPending = new Map();
+const treeDataCache = new Map();
+const treeDataPending = new Map();
+let treeRuntime = null;
+let treeDrag = null;
+const treeView = { k: 1, tx: 0, ty: 0, buildId: null };
 const ART_AREA_ORDER = [
   'w1',
   'w2',
@@ -701,40 +717,91 @@ function gemClipboardText(gem) {
   return lines.join('\n');
 }
 
+function gemDetailsFor(gem, game) {
+  const cache = gemInfoCache.get(game);
+  if (!cache) return null;
+  const key = String(gem?.name || '').toLowerCase();
+  return (
+    cache.byId.get(String(gem?.gemId || '')) ||
+    cache.byName.get(`${key}|${gem?.support ? 'support' : 'active'}`) ||
+    cache.byName.get(key) ||
+    null
+  );
+}
+
+function hydrateGemInfo(build) {
+  const game = build?.data?.game === 'poe1' ? 'poe1' : 'poe2';
+  if (gemInfoCache.has(game) || gemInfoPending.has(game)) return;
+  const task = (async () => {
+    try {
+      const result = await window.nyxih?.pobGemInfo?.({ game });
+      const entries = result?.ok && result.gems ? Object.entries(result.gems) : [];
+      const byId = new Map(entries);
+      const byName = new Map();
+      for (const entry of byId.values()) {
+        const key = String(entry?.name || '').toLowerCase();
+        if (!key) continue;
+        byName.set(key, entry);
+        byName.set(`${key}|${entry.type === 'support' ? 'support' : 'active'}`, entry);
+      }
+      gemInfoCache.set(game, { byId, byName });
+    } catch {
+      gemInfoCache.set(game, { byId: new Map(), byName: new Map() });
+    } finally {
+      gemInfoPending.delete(game);
+      if (selectedBuild()?.data?.game === game && state.tab === 'gems') renderMain();
+    }
+  })();
+  gemInfoPending.set(game, task);
+}
+
+function gemIconHtml(gem, info) {
+  if (info?.icon) {
+    return `<img class="pb-skill-gem-icon" src="${esc(info.icon)}" alt="" draggable="false" loading="lazy" decoding="async" />`;
+  }
+  return `<span class="pb-skill-gem-icon pb-skill-gem-fallback" aria-hidden="true">${esc(
+    String(gem.name || '?').trim().charAt(0) || '?'
+  )}</span>`;
+}
+
+function shortUncutText(text) {
+  const level = /Level\s+(\d+)/i.exec(String(text || ''));
+  return level ? `Uncut Support Gem · Lv ${level[1]}+` : '';
+}
+
 function renderGems(data) {
   const set = currentSkillSet(data);
   const groups = set?.groups || [];
   if (!groups.length) return '<div class="pb-empty-note">This skill preset has no gems.</div>';
-  return `<div class="pb-gem-groups">${groups
+  const game = data.game === 'poe1' ? 'poe1' : 'poe2';
+  const totalDps = Number(data.build?.stats?.TotalDPS) || 0;
+  return `<div class="pb-skill-grid">${groups
     .map((group, groupIndex) => {
       const main =
         set.id === data.activeSkillSetId &&
         Number(data.build?.mainSocketGroup) === groupIndex + 1;
-      return `<section class="pb-gem-group${group.enabled ? '' : ' is-disabled'}">
-        <div class="pb-gem-group-head">
-          <span class="pb-gem-group-label">${esc(group.label || `Skill group ${groupIndex + 1}`)}</span>
-          ${main ? '<span class="pb-badge">Main skill</span>' : ''}
+      const hasHead = (main && totalDps > 0) || !group.enabled;
+      return `<section class="pb-gem-group pb-skill-card${group.enabled ? '' : ' is-disabled'}${main ? ' is-main' : ''}" data-gem-group="${groupIndex}" aria-label="${esc(group.label || `Skill group ${groupIndex + 1}`)}">
+        ${hasHead ? `<div class="pb-gem-group-head pb-skill-card-head">
+          ${main && totalDps > 0 ? `<span class="pb-skill-dps"><span class="pb-skill-star" aria-hidden="true">★</span> ${esc(totalDps.toLocaleString('en-US'))} DPS</span>` : ''}
           ${group.enabled ? '' : '<span class="pb-badge is-warn">Disabled</span>'}
-        </div>
-        <div class="pb-gem-list">
+        </div>` : ''}
+        <div class="pb-gem-list pb-skill-gem-list">
           ${group.gems
             .map((gem, gemIndex) => {
               const key = `${groupIndex}:${gemIndex}`;
-              const meta = [
-                gem.count > 1 ? `${gem.count}×` : '',
-                `Lv ${gem.level}`,
-                gem.quality > 0 ? `Q${gem.quality}%` : ''
-              ]
-                .filter(Boolean)
-                .join(' · ');
-              return `<div class="pb-gem-row${gem.support ? ' is-support' : ''}${gem.enabled && group.enabled ? '' : ' is-off'}"
-                data-gem-key="${key}" title="Right-click to search this gem on Trade">
-                <span class="pb-gem-dot" aria-hidden="true"></span>
-                <span class="pb-gem-name">${esc(gem.name)}</span>
-                ${gem.support ? '<span class="pb-badge is-support">Support</span>' : ''}
+              const info = gemDetailsFor(gem, game);
+              const color = ['str', 'dex', 'int', 'white'].includes(info?.color) ? info.color : 'white';
+              const off = !(gem.enabled && group.enabled);
+              return `<div class="pb-gem-row pb-skill-gem${gem.support ? ' is-support' : ' is-active'}${off ? ' is-off' : ''} gem-color-${color}"
+                data-gem-key="${key}" data-gem-group="${groupIndex}" data-gem-index="${gemIndex}" tabindex="0">
+                ${gemIconHtml(gem, info)}
+                <span class="pb-skill-gem-copy">
+                  <span class="pb-gem-name">${esc(gem.name)}</span>
+                  ${gem.support && info?.uncutText ? `<span class="pb-skill-uncut">${esc(shortUncutText(info.uncutText))}</span>` : ''}
+                </span>
+                ${gem.count > 1 ? `<span class="pb-skill-count">${gem.count}×</span>` : ''}
                 ${gem.corrupted ? '<span class="pb-badge is-warn">Corrupted</span>' : ''}
-                <span class="pb-gem-meta">${esc(meta)}</span>
-                <button class="pb-gem-trade" type="button" data-trade-gem="${key}" title="Search this gem on Trade">Trade</button>
               </div>`;
             })
             .join('')}
@@ -744,37 +811,436 @@ function renderGems(data) {
     .join('')}</div>`;
 }
 
-function renderTree(build) {
+const TREE_KIND_LABELS = [
+  'Passive',
+  'Notable',
+  'Keystone',
+  'Mastery',
+  'Jewel Socket',
+  'Ascendancy Start',
+  'Attribute'
+];
+// Radii are in SVG viewBox units (the map is 1000 units wide). They are kept
+// small enough that dense orbits do not overlap at the fitted zoom; the whole
+// viewport group scales together when zooming, so dots grow/shrink with it.
+const TREE_NODE_RADIUS = [0.58, 1.1, 2.15, 1.2, 1.1, 1.8, 0.62];
+const TREE_KIND_NAMES = [
+  'small',
+  'notable',
+  'keystone',
+  'mastery',
+  'jewel',
+  'ascendancy-start',
+  'attribute'
+];
+
+function hydrateTreeData(build) {
+  const game = build?.data?.game === 'poe1' ? 'poe1' : 'poe2';
+  if (treeDataCache.has(game) || treeDataPending.has(game)) return;
+  const task = (async () => {
+    try {
+      const result = await window.nyxih?.pobPassiveTree?.({ game });
+      treeDataCache.set(game, result?.ok && Array.isArray(result.nodes) ? result : null);
+    } catch {
+      treeDataCache.set(game, null);
+    } finally {
+      treeDataPending.delete(game);
+      if (selectedBuild()?.data?.game === game && state.tab === 'tree') renderMain();
+    }
+  })();
+  treeDataPending.set(game, task);
+}
+
+function treeSummaryHtml(build, spec) {
   const data = build.data;
-  const spec = currentTreeSpec(data);
-  if (!spec) return '<div class="pb-empty-note">This build has no passive tree spec.</div>';
   const cls = data.build?.className || 'Unknown class';
   const ascend =
     data.build?.ascendClassName && data.build.ascendClassName !== 'None'
       ? ` · ${data.build.ascendClassName}`
       : '';
-  const sourceLabel = build.rawInput && /^https:\/\//i.test(build.rawInput)
-    ? 'Copy build link'
-    : 'Copy build code';
-  return `<div class="pb-tree-cards">
-      <article class="pb-tree-card">
-        <h3>${esc(spec.title)}</h3>
-        <p>${esc(cls)}${esc(ascend)} · ${esc(gameLabel(data.game))}</p>
-        <div class="pb-tree-count"><strong>${spec.nodeCount}</strong><span>allocated nodes</span></div>
-        <div class="pb-tree-facts">
-          ${spec.masteryCount ? `<span class="pb-pill">${spec.masteryCount} mastery${spec.masteryCount === 1 ? '' : ' selections'}</span>` : ''}
-          ${spec.treeVersion ? `<span class="pb-pill">Tree ${esc(spec.treeVersion)}</span>` : ''}
-        </div>
-      </article>
-    </div>
-    <div class="pb-tree-note">
-      <span class="pb-tree-note-mark" aria-hidden="true">◇</span>
-      <div><strong>The tree is imported, but this first Builds view shows its point count instead of the full node drawing.</strong>
-      ${build.rawInput
-        ? ` Use “${esc(sourceLabel)}” and paste it into Path of Building's Import/Export tab to open and edit every allocated node.`
-        : ' Open the original build in Path of Building to see and edit the full tree.'}
+  return `<article class="pb-tree-card pb-tree-summary">
+      <h3>${esc(spec.title)}</h3>
+      <p>${esc(cls)}${esc(ascend)} · ${esc(gameLabel(data.game))}</p>
+      <div class="pb-tree-count"><strong>${spec.nodeCount}</strong><span>allocated nodes</span></div>
+      <div class="pb-tree-facts">
+        ${spec.masteryCount ? `<span class="pb-pill">${spec.masteryCount} mastery${spec.masteryCount === 1 ? '' : ' selections'}</span>` : ''}
+        ${spec.treeVersion ? `<span class="pb-pill">Tree ${esc(spec.treeVersion)}</span>` : ''}
       </div>
-    </div>`;
+    </article>`;
+}
+
+function renderTree(build) {
+  const data = build.data;
+  const spec = currentTreeSpec(data);
+  if (!spec) return '<div class="pb-empty-note">This build has no passive tree spec.</div>';
+  const game = data.game === 'poe1' ? 'poe1' : 'poe2';
+  if (!treeDataCache.has(game)) {
+    void hydrateTreeData(build);
+    return `<div class="pb-tree-top"><div class="pb-tree-cards">${treeSummaryHtml(build, spec)}</div></div>
+      <div class="pb-tree-loading">Loading passive node map…</div>`;
+  }
+  const tree = treeDataCache.get(game);
+  if (!tree) return '<div class="pb-empty-note">The passive node map for this game is unavailable.</div>';
+
+  const bounds = tree.bounds || { minX: -1, minY: -1, maxX: 1, maxY: 1 };
+  const spanX = Math.max(1, bounds.maxX - bounds.minX);
+  const spanY = Math.max(1, bounds.maxY - bounds.minY);
+  const width = 1000;
+  // One uniform scale for both axes preserves the official geometry exactly.
+  const scale = (width - 40) / spanX;
+  const height = Math.ceil(spanY * scale + 40);
+  const mapX = (x) => Number((20 + (x - bounds.minX) * scale).toFixed(2));
+  const mapY = (y) => Number((20 + (y - bounds.minY) * scale).toFixed(2));
+  const nodeByHash = new Map();
+  const nodePoints = tree.nodes.map((node, index) => {
+    nodeByHash.set(Number(node[0]), index);
+    return [mapX(node[1]), mapY(node[2])];
+  });
+  const allocated = new Set((spec.nodeIds || []).map(Number));
+  let allEdges = '';
+  let allocatedEdges = '';
+  const edgeSegment = (fromIndex, toIndex) => {
+    const fromNode = tree.nodes[fromIndex];
+    const toNode = tree.nodes[toIndex];
+    const fromPoint = nodePoints[fromIndex];
+    const toPoint = nodePoints[toIndex];
+    // Same group + same orbit: GGG draws an arc along that orbit, not a chord.
+    // Orbit indexes 0-based; positions use the official non-uniform 16/40 lists.
+    if (
+      fromNode[8] === toNode[8] &&
+      fromNode[9] === toNode[9] &&
+      Number.isFinite(Number(fromNode[8])) &&
+      Number.isFinite(Number(fromNode[9]))
+    ) {
+      const perOrbit = Number(tree.skillsPerOrbit?.[fromNode[9]]);
+      const orbitRadius = Number(tree.orbitRadii?.[fromNode[9]]);
+      const group = tree.groups?.[fromNode[8]];
+      if (perOrbit > 0 && orbitRadius > 0 && group) {
+        let delta = orbitAngleRadians(perOrbit, toNode[10]) - orbitAngleRadians(perOrbit, fromNode[10]);
+        while (delta > Math.PI) delta -= Math.PI * 2;
+        while (delta < -Math.PI) delta += Math.PI * 2;
+        if (Math.abs(delta) > 0.00001) {
+          const radius = (orbitRadius * scale).toFixed(3);
+          const sweep = delta > 0 ? 1 : 0;
+          return `M${fromPoint[0]} ${fromPoint[1]}A${radius} ${radius} 0 0 ${sweep} ${toPoint[0]} ${toPoint[1]}`;
+        }
+      }
+    }
+    return `M${fromPoint[0]} ${fromPoint[1]}L${toPoint[0]} ${toPoint[1]}`;
+  };
+  for (const [from, to] of tree.edges || []) {
+    const fromIndex = nodeByHash.get(Number(from));
+    const toIndex = nodeByHash.get(Number(to));
+    if (fromIndex === undefined || toIndex === undefined) continue;
+    const segment = edgeSegment(fromIndex, toIndex);
+    allEdges += segment;
+    if (allocated.has(Number(from)) && allocated.has(Number(to))) allocatedEdges += segment;
+  }
+  const circles = tree.nodes
+    .map((node, index) => {
+      const kind = Math.max(0, Math.min(TREE_KIND_NAMES.length - 1, Number(node[3]) || 0));
+      const point = nodePoints[index];
+      const allocatedClass = allocated.has(Number(node[0])) ? ' is-allocated' : '';
+      const ascendClass = node[6] ? ' is-ascendancy' : '';
+      return `<circle class="pb-tree-node kind-${TREE_KIND_NAMES[kind]}${allocatedClass}${ascendClass}" cx="${point[0]}" cy="${point[1]}" r="${TREE_NODE_RADIUS[kind]}" data-tree-index="${index}" />`;
+    })
+    .join('');
+  const zoomLabel = Math.round((treeView.buildId === build.id ? treeView.k : 1) * 100);
+  return `<div class="pb-tree-view">
+    <div class="pb-tree-top">
+      <div class="pb-tree-cards">${treeSummaryHtml(build, spec)}</div>
+      <div class="pb-tree-controls">
+        <label class="pb-tree-search-wrap" for="pb-tree-search">
+          <span class="pb-tree-search-icon" aria-hidden="true">⌕</span>
+          <input id="pb-tree-search" type="search" autocomplete="off" spellcheck="false"
+            value="${esc(state.treeSearch)}" placeholder="Search node names or effects" aria-label="Search passive nodes" />
+        </label>
+        <div class="pb-tree-control-row">
+          <span class="pb-tree-match-count" id="pb-tree-match-count" aria-live="polite"></span>
+          <div class="pb-tree-zoom-controls" role="group" aria-label="Tree zoom">
+            <button type="button" id="pb-tree-zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+            <span class="pb-tree-zoom-label" id="pb-tree-zoom-label">${zoomLabel}%</span>
+            <button type="button" id="pb-tree-zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+            <button type="button" id="pb-tree-zoom-reset" title="Reset zoom">Reset</button>
+          </div>
+          <label class="pb-tree-similar-toggle">
+            <input id="pb-tree-hover-similar" type="checkbox"${state.treeHoverSimilar ? ' checked' : ''} />
+            <span>Highlight similar on hover</span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="pb-tree-frame" id="pb-tree-frame" style="aspect-ratio: ${width} / ${height}">
+      <svg class="pb-tree-svg" id="pb-tree-svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Passive skill tree node map">
+        <g id="pb-tree-viewport">
+          <path class="pb-tree-edges" d="${allEdges}" />
+          ${allocatedEdges ? `<path class="pb-tree-edges is-allocated" d="${allocatedEdges}" />` : ''}
+          <g class="pb-tree-nodes">${circles}</g>
+        </g>
+      </svg>
+    </div>
+    <div class="pb-tree-legend">
+      <span><i class="pb-tree-legend-dot kind-small"></i>Small</span>
+      <span><i class="pb-tree-legend-dot kind-notable"></i>Notable</span>
+      <span><i class="pb-tree-legend-dot kind-keystone"></i>Keystone</span>
+      <span><i class="pb-tree-legend-dot kind-mastery"></i>Mastery</span>
+      <span><i class="pb-tree-legend-dot kind-jewel"></i>Jewel</span>
+      <span><i class="pb-tree-legend-dot kind-ascendancy-start"></i>Ascendancy</span>
+      <span class="pb-tree-legend-tip">Hover for name and effect · ${allocated.size} allocated</span>
+    </div>
+  </div>`;
+}
+
+function applyTreeView() {
+  if (!treeRuntime?.viewport) return;
+  treeRuntime.viewport.setAttribute(
+    'transform',
+    `translate(${treeView.tx.toFixed(2)} ${treeView.ty.toFixed(2)}) scale(${treeView.k.toFixed(4)})`
+  );
+  const label = byId('pb-tree-zoom-label');
+  if (label) label.textContent = `${Math.round(treeView.k * 100)}%`;
+}
+
+function zoomTreeAt(nextK, clientX, clientY) {
+  const svg = treeRuntime?.svg;
+  if (!svg) return;
+  const k = Math.max(0.5, Math.min(8, Number(nextK) || 1));
+  const old = treeView.k;
+  if (Math.abs(k - old) < 0.0001) return;
+  let px = NaN;
+  let py = NaN;
+  if (Number.isFinite(clientX) && Number.isFinite(clientY)) {
+    const ctm = svg.getScreenCTM();
+    if (ctm) {
+      const point = svg.createSVGPoint();
+      point.x = clientX;
+      point.y = clientY;
+      const mapped = point.matrixTransform(ctm.inverse());
+      px = mapped.x;
+      py = mapped.y;
+    }
+  }
+  if (!Number.isFinite(px) || !Number.isFinite(py)) {
+    const vb = svg.viewBox.baseVal;
+    px = vb.x + vb.width / 2;
+    py = vb.y + vb.height / 2;
+  }
+  treeView.tx = px - ((px - treeView.tx) * k) / old;
+  treeView.ty = py - ((py - treeView.ty) * k) / old;
+  treeView.k = k;
+  applyTreeView();
+}
+
+function zoomTreeBy(factor) {
+  const svg = treeRuntime?.svg;
+  if (!svg) return;
+  const rect = svg.getBoundingClientRect();
+  zoomTreeAt(treeView.k * factor, rect.left + rect.width / 2, rect.top + rect.height / 2);
+}
+
+function resetTreeView() {
+  treeView.k = 1;
+  treeView.tx = 0;
+  treeView.ty = 0;
+  applyTreeView();
+}
+
+function wireTree(build) {
+  const svg = byId('pb-tree-svg');
+  if (!svg) {
+    treeRuntime = null;
+    return;
+  }
+  const game = build?.data?.game === 'poe1' ? 'poe1' : 'poe2';
+  const tree = treeDataCache.get(game);
+  if (!tree) {
+    treeRuntime = null;
+    return;
+  }
+  const circles = [...svg.querySelectorAll('.pb-tree-node')];
+  const entries = tree.nodes.map((node, index) => {
+    let similarKey = String(node[5] || '')
+      .toLowerCase()
+      .replace(/\d+(?:\.\d+)?/g, '#')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!similarKey) similarKey = `name:${String(node[4] || '').toLowerCase()}`;
+    return {
+      node,
+      circle: circles[index],
+      haystack: `${node[4] || ''} ${node[5] || ''} ${node[6] || ''}`.toLowerCase(),
+      similarKey
+    };
+  }).filter((entry) => entry.circle);
+  const groupMap = new Map();
+  for (const entry of entries) {
+    if (!groupMap.has(entry.similarKey)) groupMap.set(entry.similarKey, []);
+    groupMap.get(entry.similarKey).push(entry);
+  }
+  const spec = currentTreeSpec(build.data);
+  treeRuntime = {
+    game,
+    tree,
+    entries,
+    groupMap,
+    allocated: new Set((spec?.nodeIds || []).map(Number)),
+    hoverIndex: null,
+    svg,
+    viewport: byId('pb-tree-viewport')
+  };
+  if (treeView.buildId !== build.id) {
+    treeView.buildId = build.id;
+    treeView.k = 1;
+    treeView.tx = 0;
+    treeView.ty = 0;
+  }
+  updateTreeHighlights();
+  applyTreeView();
+  svg.addEventListener(
+    'wheel',
+    (event) => {
+      event.preventDefault();
+      const delta = event.deltaMode === 1 ? event.deltaY * 33 : event.deltaY;
+      zoomTreeAt(treeView.k * Math.exp(-delta * 0.0012), event.clientX, event.clientY);
+    },
+    { passive: false }
+  );
+  svg.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    clearTreeHover();
+    treeDrag = { pointerId: event.pointerId, lastX: event.clientX, lastY: event.clientY };
+    svg.classList.add('is-panning');
+    try {
+      svg.setPointerCapture(event.pointerId);
+    } catch {
+      /* pointer capture is optional */
+    }
+    event.preventDefault();
+  });
+  svg.addEventListener('pointermove', (event) => {
+    if (!treeDrag || treeDrag.pointerId !== event.pointerId) return;
+    const ctm = svg.getScreenCTM();
+    const scaleX = ctm?.a || 1;
+    const scaleY = ctm?.d || 1;
+    treeView.tx += (event.clientX - treeDrag.lastX) / scaleX;
+    treeView.ty += (event.clientY - treeDrag.lastY) / scaleY;
+    treeDrag.lastX = event.clientX;
+    treeDrag.lastY = event.clientY;
+    applyTreeView();
+  });
+  const endDrag = (event) => {
+    if (!treeDrag || treeDrag.pointerId !== event.pointerId) return;
+    treeDrag = null;
+    svg.classList.remove('is-panning');
+    try {
+      svg.releasePointerCapture(event.pointerId);
+    } catch {
+      /* pointer capture is optional */
+    }
+  };
+  svg.addEventListener('pointerup', endDrag);
+  svg.addEventListener('pointercancel', endDrag);
+}
+
+function updateTreeHighlights() {
+  if (!treeRuntime) return;
+  const terms = String(state.treeSearch || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
+  let matches = 0;
+  for (const entry of treeRuntime.entries) {
+    const matched = terms.length > 0 && terms.every((term) => entry.haystack.includes(term));
+    entry.circle.classList.toggle('is-search-match', matched);
+    if (matched) matches += 1;
+  }
+  const count = byId('pb-tree-match-count');
+  if (count) {
+    count.textContent = terms.length
+      ? `${matches.toLocaleString('en-US')} node${matches === 1 ? '' : 's'} match`
+      : '';
+  }
+}
+
+function showTreeTip(entry) {
+  const tip = byId('pb-tip');
+  if (!tip || !entry) return;
+  const node = entry.node;
+  const kind = Math.max(0, Math.min(TREE_KIND_LABELS.length - 1, Number(node[3]) || 0));
+  const allocated = treeRuntime?.allocated.has(Number(node[0]));
+  const lines = String(node[5] || '')
+    .split('\n')
+    .filter(Boolean)
+    .map((line) => `<div class="pb-tip-line">${esc(line)}</div>`)
+    .join('');
+  const reminder = String(node[7] || '')
+    .split('\n')
+    .filter(Boolean)
+    .map((line) => `<div class="pb-tip-line is-prop">${esc(line)}</div>`)
+    .join('');
+  tip.innerHTML = `<div class="pb-tip-rarity pb-tree-tip-head">
+      <div class="pb-tip-kind">${esc(TREE_KIND_LABELS[kind])}${node[6] ? ` · ${esc(node[6])}` : ''}</div>
+      <div class="pb-tip-name">${esc(node[4])}</div>
+      <div class="pb-tree-tip-state${allocated ? ' is-allocated' : ''}">${allocated ? 'Allocated' : 'Not allocated'}</div>
+    </div>
+    ${lines ? `<div class="pb-tip-body pb-tree-tip-body">${lines}</div>` : ''}
+    ${reminder}`;
+  tip.className = 'pb-item-tip pb-tree-tip';
+  tip.hidden = false;
+  positionTipAt(tip, entry.circle.getBoundingClientRect());
+}
+
+function positionTipAt(tip, rect) {
+  const width = tip.offsetWidth;
+  const height = tip.offsetHeight;
+  const viewportWidth = window.innerWidth;
+  const viewportHeight = window.innerHeight;
+  let left = rect.right + 12;
+  if (left + width > viewportWidth - 8) left = rect.left - width - 12;
+  left = Math.max(8, Math.min(left, viewportWidth - width - 8));
+  let top = rect.top;
+  if (top + height > viewportHeight - 8) top = viewportHeight - height - 8;
+  top = Math.max(8, top);
+  tip.style.left = `${Math.round(left)}px`;
+  tip.style.top = `${Math.round(top)}px`;
+}
+
+function clearTreeHover() {
+  if (!treeRuntime) {
+    hideArtTip();
+    return;
+  }
+  if (treeRuntime.hoverIndex !== null) {
+    const old = treeRuntime.entries[treeRuntime.hoverIndex];
+    if (old) {
+      old.circle.classList.remove('is-hovered');
+      for (const entry of treeRuntime.groupMap.get(old.similarKey) || []) {
+        entry.circle.classList.remove('is-similar');
+      }
+    }
+  }
+  treeRuntime.hoverIndex = null;
+  hideArtTip();
+}
+
+function hoverTreeNode(index) {
+  if (!treeRuntime || !Number.isInteger(index)) return;
+  const entry = treeRuntime.entries[index];
+  if (!entry) return;
+  if (treeRuntime.hoverIndex !== null) {
+    const old = treeRuntime.entries[treeRuntime.hoverIndex];
+    if (old) {
+      old.circle.classList.remove('is-hovered');
+      for (const other of treeRuntime.groupMap.get(old.similarKey) || []) {
+        other.circle.classList.remove('is-similar');
+      }
+    }
+  }
+  treeRuntime.hoverIndex = index;
+  entry.circle.classList.add('is-hovered');
+  if (state.treeHoverSimilar) {
+    for (const other of treeRuntime.groupMap.get(entry.similarKey) || []) {
+      other.circle.classList.add('is-similar');
+    }
+  }
+  showTreeTip(entry);
 }
 
 function renderNotes(data) {
@@ -840,6 +1306,8 @@ function renderMain() {
     ${renderTabs(data)}
     <section class="pb-content" role="tabpanel">${content}</section>`;
   if (state.tab === 'items') void hydrateArtIcons(build);
+  if (state.tab === 'gems') void hydrateGemInfo(build);
+  if (state.tab === 'tree') wireTree(build);
 }
 
 function renderList() {
@@ -1224,6 +1692,62 @@ function artTooltipHtml(entry) {
     <div class="pb-tip-hint">Right-click to search Trade</div>`;
 }
 
+const GEM_COLOR_LABELS = {
+  str: 'Strength',
+  dex: 'Dexterity',
+  int: 'Intelligence',
+  white: 'White'
+};
+
+function gemTooltipHtml(gem, info) {
+  const color = ['str', 'dex', 'int', 'white'].includes(info?.color) ? info.color : 'white';
+  const typeLabel = gem.support
+    ? `Support Gem${info?.tier ? ` · Tier ${info.tier}` : ''}`
+    : info?.type === 'meta'
+      ? 'Meta Gem'
+      : 'Skill Gem';
+  const tags = Array.isArray(info?.tags) ? info.tags : [];
+  const meta = [
+    `Lv ${gem.level}`,
+    gem.quality > 0 ? `Quality ${gem.quality}%` : '',
+    gem.corrupted ? 'Corrupted' : '',
+    info?.color ? GEM_COLOR_LABELS[info.color] || '' : ''
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  return `<div class="pb-gem-tip-head gem-color-${color}">
+      ${gemIconHtml(gem, info)}
+      <div class="pb-gem-tip-title">
+        <div class="pb-tip-kind">${esc(typeLabel)}</div>
+        <div class="pb-tip-name">${esc(gem.name)}</div>
+        ${tags.length ? `<div class="pb-gem-tip-tags">${tags.map((tag) => `<span>${esc(tag)}</span>`).join('')}</div>` : ''}
+      </div>
+    </div>
+    ${info?.description ? `<div class="pb-gem-tip-desc">${esc(info.description).replace(/\n/g, '<br />')}</div>` : '<div class="pb-gem-tip-desc is-muted">No gem description is available for this entry.</div>'}
+    ${info?.uncutText ? `<div class="pb-gem-tip-uncut"><span>Cut from</span><strong>${esc(info.uncutText)}</strong></div>` : ''}
+    <div class="pb-gem-tip-meta">${esc(meta)}${info?.maxLevel && !gem.support ? ` · Max level ${info.maxLevel}` : ''}</div>
+    <div class="pb-tip-hint">Right-click for Trade / Copy</div>`;
+}
+
+function showGemTip(row) {
+  const build = selectedBuild();
+  const tip = byId('pb-tip');
+  if (!build || !tip || !row) return;
+  const [groupIndex, gemIndex] = String(row.dataset.gemKey || '').split(':').map(Number);
+  const gem = currentSkillSet(build.data)?.groups?.[groupIndex]?.gems?.[gemIndex];
+  if (!gem) {
+    hideArtTip();
+    return;
+  }
+  const game = build.data.game === 'poe1' ? 'poe1' : 'poe2';
+  const info = gemDetailsFor(gem, game);
+  const color = ['str', 'dex', 'int', 'white'].includes(info?.color) ? info.color : 'white';
+  tip.innerHTML = gemTooltipHtml(gem, info);
+  tip.className = `pb-item-tip pb-gem-tip gem-color-${color}`;
+  tip.hidden = false;
+  positionTipAt(tip, row.getBoundingClientRect());
+}
+
 function showArtTip(art) {
   const build = selectedBuild();
   const tip = byId('pb-tip');
@@ -1396,6 +1920,18 @@ function bindEvents() {
   });
 
   document.addEventListener('click', (event) => {
+    if (event.target.closest?.('#pb-tree-zoom-in')) {
+      zoomTreeBy(1.25);
+      return;
+    }
+    if (event.target.closest?.('#pb-tree-zoom-out')) {
+      zoomTreeBy(0.8);
+      return;
+    }
+    if (event.target.closest?.('#pb-tree-zoom-reset')) {
+      resetTreeView();
+      return;
+    }
     const menuAction = event.target.closest?.('[data-menu-action]');
     if (menuAction) {
       void handleMenuAction(menuAction.dataset.menuAction);
@@ -1467,6 +2003,23 @@ function bindEvents() {
   });
 
   document.addEventListener('change', (event) => {
+    if (event.target.closest?.('#pb-tree-hover-similar')) {
+      state.treeHoverSimilar = Boolean(event.target.checked);
+      try {
+        window.localStorage?.setItem('nyxih.builds.treeHoverSimilar', state.treeHoverSimilar ? '1' : '0');
+      } catch {
+        /* preference is optional */
+      }
+      if (treeRuntime?.hoverIndex !== null && treeRuntime) {
+        const entry = treeRuntime.entries[treeRuntime.hoverIndex];
+        if (entry) {
+          for (const other of treeRuntime.groupMap.get(entry.similarKey) || []) {
+            other.circle.classList.toggle('is-similar', state.treeHoverSimilar);
+          }
+        }
+      }
+      return;
+    }
     const pobSelect = event.target.closest?.('#pb-pob-select');
     if (pobSelect) {
       const value = pobSelect.value || '';
@@ -1533,22 +2086,55 @@ function bindEvents() {
     }
   });
 
+  document.addEventListener('input', (event) => {
+    if (event.target?.id !== 'pb-tree-search') return;
+    state.treeSearch = String(event.target.value || '');
+    updateTreeHighlights();
+  });
   document.addEventListener('mouseover', (event) => {
+    if (treeDrag) return;
+    const treeNode = event.target.closest?.('#pb-tree-svg [data-tree-index]');
+    if (treeNode) {
+      const index = Number(treeNode.dataset.treeIndex);
+      if (treeRuntime?.hoverIndex !== index) hoverTreeNode(index);
+      return;
+    }
+    const gem = event.target.closest?.('#pb-main [data-gem-key]');
+    if (gem && !gem.contains(event.relatedTarget)) {
+      showGemTip(gem);
+      return;
+    }
     const art = event.target.closest?.('#pb-main [data-art-item]');
     if (!art || art.contains(event.relatedTarget)) return;
     showArtTip(art);
   });
   document.addEventListener('mouseout', (event) => {
+    const treeNode = event.target.closest?.('#pb-tree-svg [data-tree-index]');
+    if (treeNode) {
+      if (event.relatedTarget?.closest?.('#pb-tree-svg [data-tree-index]')) return;
+      clearTreeHover();
+      return;
+    }
+    const gem = event.target.closest?.('#pb-main [data-gem-key]');
+    if (gem && !gem.contains(event.relatedTarget)) {
+      hideArtTip();
+      return;
+    }
     const art = event.target.closest?.('#pb-main [data-art-item]');
     if (!art || art.contains(event.relatedTarget)) return;
     hideArtTip();
   });
   document.addEventListener('focusin', (event) => {
+    const gem = event.target.closest?.('#pb-main [data-gem-key]');
+    if (gem) {
+      showGemTip(gem);
+      return;
+    }
     const art = event.target.closest?.('#pb-main [data-art-item]');
     if (art) showArtTip(art);
   });
   document.addEventListener('focusout', (event) => {
-    if (event.target.closest?.('#pb-main [data-art-item]')) hideArtTip();
+    if (event.target.closest?.('#pb-main [data-art-item], #pb-main [data-gem-key]')) hideArtTip();
   });
   document.addEventListener(
     'error',

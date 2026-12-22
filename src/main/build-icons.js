@@ -124,9 +124,13 @@ function resolveStaticIcon(desc, game, manifest, baseCache, artCache) {
   const base = compact(desc.baseType);
   const foldedName = foldName(desc.name);
   const foldedBase = foldName(desc.baseType);
+  // The high-resolution manifest is keyed by folded (accent-free) names, while
+  // the legacy fallback uses the printed name. Prefer the folded key first so
+  // a unique such as Mjölner does not resolve to its tiny legacy PNG before
+  // the sharper WebP is considered.
   const bundledUrl = unique
-    ? manifest.unique?.[name] || manifest.unique?.[foldedName]
-    : manifest.base?.[base] || manifest.base?.[foldedBase];
+    ? manifest.unique?.[foldedName] || manifest.unique?.[name]
+    : manifest.base?.[foldedBase] || manifest.base?.[base];
   if (bundledUrl) {
     if (/^https?:\/\//i.test(bundledUrl)) return safeArtUrl(bundledUrl);
     return `nyxih-icon://base/${encodeURIComponent(bundledUrl)}`;

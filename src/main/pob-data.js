@@ -1,0 +1,46 @@
+'use strict';
+
+/**
+ * Read-only Builds metadata manifests. These are tiny generated summaries of
+ * the ignored game snapshots (gem descriptions/tags and passive-tree dot
+ * positions), so installed Builds can show gem panels and a lightweight tree
+ * without loading the game's artwork, full exports or a web connection.
+ */
+const fs = require('node:fs');
+const path = require('node:path');
+
+const cache = new Map();
+
+function readManifest(game, file) {
+  const normalizedGame = game === 'poe1' ? 'poe1' : 'poe2';
+  const key = `${normalizedGame}:${file}`;
+  if (cache.has(key)) return cache.get(key);
+  let value = null;
+  try {
+    value = JSON.parse(
+      fs.readFileSync(path.join(__dirname, '..', '..', 'data', normalizedGame, file), 'utf8')
+    );
+  } catch {
+    value = null;
+  }
+  cache.set(key, value);
+  return value;
+}
+
+function gemInfo(game = 'poe2') {
+  const normalizedGame = game === 'poe1' ? 'poe1' : 'poe2';
+  const gems = readManifest(normalizedGame, 'gem-info.json');
+  if (!gems) return { ok: false, game: normalizedGame, message: 'Gem details are unavailable.' };
+  return { ok: true, game: normalizedGame, gems };
+}
+
+function passiveTree(game = 'poe2') {
+  const normalizedGame = game === 'poe1' ? 'poe1' : 'poe2';
+  const tree = readManifest(normalizedGame, 'passive-tree-dots.json');
+  if (!tree) {
+    return { ok: false, game: normalizedGame, message: 'Passive node details are unavailable.' };
+  }
+  return { ok: true, ...tree };
+}
+
+module.exports = { gemInfo, passiveTree };

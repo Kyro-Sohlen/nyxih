@@ -1,10 +1,38 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.32 (2026-12-22)
+**Status:** current as of 1.0.32 (2026-12-22), plus unreleased fixes after 1.0.32
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## Unreleased after 1.0.32
+
+- **Rapid Buy highlight regex:** the stash search now follows PoE's real
+  semantics — each word is quoted separately and joined with unquoted spaces
+  (logical AND, per tooltip line). Long implicit/explicit mods that wrap onto
+  another line, and copied roll ranges such as `25(21-37)%` / `5(4-6)`, now
+  match the item the button was generated for. Magic item names in Rapid Buy
+  and Builds use the game's blue (`--poe-rarity-magic`) instead of purple.
+  A travel attempt that returns sold/expired marks that whole Rapid Buy row
+  dark matte red and disables its travel button; the handler also rejects that
+  row, so a sold listing cannot be retried or spammed.
+- **Builds Skill Gems:** 4-column PoB-style group cards with gem icons,
+  attribute colours and main-group ★ DPS; hover/focus opens a full gem panel
+  (description, tags, level/quality, uncut tier). Support rows and the panel
+  name the **Uncut Support Gem** level needed. Right-click Trade / Copy stays.
+- **Builds passive tree:** a lightweight SVG dot map (small/notable/keystone/
+  mastery/jewel/ascendancy) placed with GGG/PoB's official orbit radii and
+  exact non-uniform 16/40-node angle tables, with true same-orbit arc
+  connectors and gold allocated paths. Wheel / − + zoom (50–800%), drag pan,
+  Reset; dots and edges scale with the zoom. Hover name + effect, node search
+  and a persistent **Highlight similar on hover** tickbox. No tree artwork or
+  full game data is shipped for this view.
+- **Builds trade + art fixes:** right-click Trade now classifies PoB items
+  from shipped compact base-class maps even when the full development game
+  snapshots are absent from the installer. Accented unique names prefer the
+  high-resolution art manifest (for example Mjölner's 212px WebP), and the
+  contrast-optimised image scaling hint was removed.
 
 ## 1.0.32 highlights (2026-12-22)
 

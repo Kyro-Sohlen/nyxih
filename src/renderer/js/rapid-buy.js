@@ -16,6 +16,7 @@
     total: 0,
     ignoredAccounts: new Set(),
     visited: new Set(),
+    sold: new Set(),
     pending: new Set(),
     rendered: []
   };
@@ -107,18 +108,20 @@
           : 'normal';
         const token = String(listing?.hideoutToken || '');
         const key = rowKey(listing);
-        const visited = state.visited.has(key);
+        const sold = state.sold.has(key);
+        const visited = state.visited.has(key) && !sold;
         const busy = state.pending.has(key);
-        return `<article class="rb-row rarity-${esc(rarity)}" data-rb-row="${index}">
+        const travelDisabled = !token || sold;
+        return `<article class="rb-row rarity-${esc(rarity)}${sold ? ' is-sold' : ''}" data-rb-row="${index}">
           <span class="rb-name" title="${esc(title)}">${esc(title)}</span>
           <span class="rb-actions">
             <button class="rb-action rb-highlight" type="button" data-rb-highlight="${index}" data-rb-regex="${esc(regex)}"
               title="${regex ? 'Paste highlight regex for this listing' : 'No highlight regex available'}"
               aria-label="Highlight ${esc(title)} in the stash search"${regex ? '' : ' disabled'}>${ICON.highlight}</button>
             <button class="rb-action rb-travel${visited ? ' is-visited' : ''}${busy ? ' is-busy' : ''}" type="button" data-rb-travel="${index}"
-              title="${token ? (visited ? 'Travel to Hideout again' : 'Travel to Hideout') : 'No hideout portal available'}"
-              aria-label="${token ? (visited ? 'Travel to Hideout again for ' : 'Travel to Hideout for ') : 'No hideout portal for '}${esc(title)}"
-              ${token ? '' : 'disabled aria-disabled="true"'}>${ICON.travel}</button>
+              title="${sold ? 'Item is already sold — travel disabled' : token ? (visited ? 'Travel to Hideout again' : 'Travel to Hideout') : 'No hideout portal available'}"
+              aria-label="${sold ? 'Sold — travel disabled for ' : token ? (visited ? 'Travel to Hideout again for ' : 'Travel to Hideout for ') : 'No hideout portal for '}${esc(title)}"
+              ${travelDisabled ? 'disabled aria-disabled="true"' : ''}>${ICON.travel}</button>
           </span>
         </article>`;
       })
@@ -140,6 +143,7 @@
     );
     if (!preserveVisited) {
       state.visited = new Set();
+      state.sold = new Set();
       state.usedHighlights = new Set();
     }
     state.pending = new Set();
@@ -176,6 +180,10 @@
       return;
     }
     const key = rowKey(listing);
+    if (state.sold.has(key)) {
+      setStatus('Item is already sold — travel disabled.', 'error', 3000);
+      return;
+    }
     if (state.pending.has(key)) return;
     state.pending.add(key);
     if (button) button.classList.add('is-busy');
@@ -197,6 +205,7 @@
       setStatus('Log in to pathofexile.com in Trade Search first.', 'error', 5000);
     } else if (result?.ok) {
       state.visited.add(key);
+      state.sold.delete(key);
       render();
       setStatus('Travel request sent.', 'success', 2500);
       try {
@@ -206,9 +215,10 @@
       }
       return;
     } else if (sold) {
-      state.visited.add(key);
+      state.sold.add(key);
+      state.visited.delete(key);
       render();
-      setStatus('Item is already sold.', 'error', 4000);
+      setStatus('Item is already sold — travel disabled.', 'error', 4000);
       return;
     } else {
       setStatus(message || 'Travel failed.', 'error', 5000);

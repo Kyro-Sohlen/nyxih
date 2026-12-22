@@ -19,7 +19,11 @@ buying bot: every travel or highlight is one explicit user click.
      (`is-visited`) but stays enabled and clickable, so it can be pressed again.
      The compact window stays open; focus returns to the game so the next click
      can be made from the same list. A listing with no hideout token has a
-     disabled travel icon.
+     disabled travel icon. If GGG reports the listing as sold/expired when
+     travel is attempted, the **whole row gets a dark matte red background**
+     (`is-sold`) with a muted red name/action tint. Its travel icon is then
+     disabled (`aria-disabled`) and the click handler also rejects that row,
+     so a sold listing cannot be retried or spammed.
    - **Highlight** (pen icon) pastes a stash-search regex generated for that
      specific listing. This is the explicit-click alternative to automating
      the game's search box on arrival.
@@ -41,16 +45,22 @@ compact window.
 - It receives the **stats the player actually searched with** (`state.stats`
   from the successful search snapshot, not the possibly dirty filter form).
 - For each used stat it first finds listing mods with the same GGG `statId` and
-  turns their concrete mod text into a regex (numbers become a numeric
-  wildcard, so a refreshed roll still matches).
+  turns the first concrete mod text into a regex (numbers become a numeric
+  wildcard, so a refreshed roll still matches). A stat with duplicate rows is
+  not turned into an accidental "both rolls" requirement.
 - If a stat is pseudo or otherwise not attached to a mod row, the trade
   template is tested against the listing's tooltip/property text; matching
   terms are used as a fallback.
 - If no search-stat term applies, it falls back to the listing's concrete mods
   and then its base/type line.
-- Terms are quoted and concatenated (quoted terms are ANDed by the game's
-  stash search); the result is kept at or below the 250-character game limit.
-  Multiple matching mods for one stat are ORed inside that stat's quoted term.
+- **Stash semantics:** Path of Exile treats an unquoted space as logical AND
+  and tests each item tooltip line separately. The builder therefore quotes
+  each word/token separately and joins them with spaces
+  (`"Ambushing" "Corrupted" ...`), so every word must appear on some line
+  without requiring a long wrapped phrase to stay on one line. The numeric
+  wildcard is `[0-9.()-]+`; it matches a current roll with or without the
+  copied range notation, for example `25(21-37)%` and `5(4-6)`. The result is
+  kept at or below the 250-character game limit.
 - The pen button is present only when a regex exists. Clicking it copies the
   regex, returns focus to the game, sends Ctrl+F then Ctrl+V, and restores
   Nyxih's mouse reactivity. Nothing is sent automatically when travelling.
@@ -61,6 +71,8 @@ compact window.
 - Travel uses the same `searchService.travel` API and session that the normal
   Travel to Hideout button uses; failures (login required, sold/expired) are
   shown in the compact window's status line and never pretend to succeed.
+  Sold/expired specifically gets the dark red sold-row state described above
+  and disables further travel for that row.
 - The row is grey after a successful travel only as a visited cue; it remains
   clickable. It is not disabled.
 - Rapid Buy is not persisted as a background task and does not poll. Refresh is

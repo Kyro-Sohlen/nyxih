@@ -75,6 +75,29 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Unreleased — after 1.0.32
+
+- **Rapid Buy highlight fix:** the generated stash search now quotes each word
+  separately (PoE ANDs them across lines), handles wrapped tooltip lines, and
+  accepts copied roll ranges like `25(21-37)%` and `5(4-6)`. Magic item names
+  use the game's blue rather than purple. A sold/expired travel response turns
+  that whole Rapid Buy row dark matte red and disables its travel button so it
+  cannot be retried or spammed.
+- **Builds Skill Gems:** PoB-style 4-column cards with gem icons, attribute
+  colours, main-group ★ DPS, and a hover panel with description/tags plus the
+  **Uncut Support Gem** level required for supports. Right-click Trade / Copy
+  still works.
+- **Builds passive tree:** a lightweight dot map with node-kind sizes, gold
+  allocated paths, official GGG/PoB orbit positions (including the
+  non-uniform 16/40-node orbits) and true same-orbit arc connectors. Wheel or
+  − / + zoom from 50–800% (dots and edges shrink/grow with the zoom), drag to
+  pan, Reset. Hover name/effect, node search, and a persistent **Highlight
+  similar on hover** toggle. No tree artwork is loaded.
+- **Builds fixes:** right-click Trade classifies PoB items from shipped compact
+  base-class maps (the full development game snapshots are not installed);
+  accented unique art such as Mjölner now resolves to high-resolution PoE2
+  WebP art, and the rough contrast-optimised image scaling hint is gone.
+
 ## Status: 1.0.32
 
 Released 2026-12-22.

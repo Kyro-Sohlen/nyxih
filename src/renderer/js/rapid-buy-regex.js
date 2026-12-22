@@ -2,9 +2,16 @@
  * Build a compact stash-search regex for a Rapid Buy listing from the trade
  * stats the user actually searched with (and that listing's real mod lines).
  *
- * The game's stash search is case-insensitive and matches each tooltip line
- * separately. Quoted terms are ANDed, `|` inside a quoted term is OR. We keep
- * the result within the game's 250-character search limit.
+ * Path of Exile treats unquoted spaces as logical AND and matches each item
+ * tooltip line separately. A quoted multi-word phrase would therefore fail
+ * whenever the game wraps that phrase onto a new line. We quote each token
+ * separately and join them with an unquoted space: every word must appear on
+ * some line of the item, regardless of wrapping. Regex tokens (the numeric
+ * wildcard) keep working inside quotes.
+ *
+ * Copied items also print roll ranges after the current roll, for example
+ * `25(21-37)%`. The numeric wildcard accepts digits, decimal points,
+ * parentheses and hyphens so the current roll and its range both match.
  *
  * Pure UMD so the Trade Search window, Rapid Buy window and Node tests can all
  * use exactly the same logic.
@@ -17,6 +24,7 @@
 
   const MAX_REGEX_LENGTH = 250;
   const PLACEHOLDER = '\u0001';
+  const NUMERIC_WILDCARD = '[0-9.()-]+';
 
   function normalize(value) {
     return String(value || '')
@@ -28,19 +36,22 @@
   function patternFromText(value) {
     let text = normalize(value);
     if (!text) return '';
-    // Trade templates use #; some stat descriptions carry numeric ranges in
-    // parentheses. Both become one numeric wildcard that also matches decimals.
+    // A copied item line can include the roll range directly after the roll:
+    // 25(21-37)%. Consume both as one wildcard rather than expecting a literal
+    // opening parenthesis after the current number.
+    text = text.replace(/\d+(?:\.\d+)?\s*\([^)]*\)/g, PLACEHOLDER);
+    // Trade templates use #; other numeric brackets/ranges also become a
+    // numeric wildcard.
     text = text.replace(/\([^)]*\)/g, (chunk) =>
       /[#0-9]/.test(chunk) ? PLACEHOLDER : chunk
     );
     text = text.replace(/#+/g, PLACEHOLDER);
     text = text.replace(/\d+(?:\.\d+)?/g, PLACEHOLDER);
     text = text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    text = text.replace(new RegExp(PLACEHOLDER, 'g'), '[0-9]+(?:\\.[0-9]+)?');
+    text = text.replace(new RegExp(PLACEHOLDER, 'g'), NUMERIC_WILDCARD);
     // A leading plus in a template can be optional in the actual tooltip.
-    text = text.replace(/\\\+\s*\[0-9\]/g, '\\+?[0-9]');
-    text = text.replace(/\s+/g, ' ').trim();
-    return text;
+    text = text.replace(/\\\+(?=\[0-9\.\(\)\-\]\+)/g, '\\+?');
+    return text.replace(/\s+/g, ' ').trim();
   }
 
   function validPattern(pattern) {
@@ -65,8 +76,25 @@
     ].join('\n');
   }
 
-  function quoteTerm(pattern) {
-    return `"${String(pattern).replace(/"/g, '')}"`;
+  function tokenPriority(token) {
+    let score = token.length;
+    // Keep the numeric part first when the 250-character budget is tight.
+    if (/\[|%|\d/.test(token)) score += 100;
+    return score;
+  }
+
+  /**
+   * Turn one concrete mod pattern into quoted single-word tokens separated by
+   * unquoted spaces. That is Path of Exile's logical AND, and because every
+   * token is a single word no required phrase can cross a tooltip line wrap.
+   */
+  function stashTokens(pattern) {
+    return String(pattern || '')
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((token) => `"${token.replace(/"/g, '')}"`)
+      .join(' ');
   }
 
   /**
@@ -84,8 +112,9 @@
     const pushTerm = (patterns) => {
       const unique = [...new Set(patterns.map((entry) => normalize(entry)).filter(Boolean))];
       if (!unique.length) return;
-      // Use a plain capturing group: older PoE regex parsing expects (...).
-      const term = unique.map((entry) => `(${entry})`).join('|');
+      // The first concrete line is enough. Multiple alternatives for one stat
+      // must not become separate AND groups (that would require both rolls).
+      const term = unique[0];
       if (!terms.includes(term)) terms.push(term);
     };
 
@@ -133,14 +162,22 @@
     }
 
     let regex = '';
+    const seen = new Set();
     for (const term of terms) {
-      const quoted = quoteTerm(term);
-      if (!quoted || quoted.length > MAX_REGEX_LENGTH) continue;
-      if (regex.length + quoted.length > MAX_REGEX_LENGTH) break;
-      regex += quoted;
+      const tokens = [...new Set(String(term).trim().split(/\s+/).filter(Boolean))].sort(
+        (left, right) => tokenPriority(right) - tokenPriority(left)
+      );
+      for (const token of tokens) {
+        const quoted = stashTokens(token);
+        if (!quoted || seen.has(quoted)) continue;
+        const separator = regex ? 1 : 0;
+        if (regex.length + separator + quoted.length > MAX_REGEX_LENGTH) continue;
+        regex += `${separator ? ' ' : ''}${quoted}`;
+        seen.add(quoted);
+      }
     }
     return { regex, terms, matchedStats };
   }
 
-  return { MAX_REGEX_LENGTH, patternFromText, buildHighlightRegex };
+  return { MAX_REGEX_LENGTH, patternFromText, stashTokens, buildHighlightRegex };
 });

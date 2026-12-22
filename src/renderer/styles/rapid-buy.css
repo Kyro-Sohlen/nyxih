@@ -139,7 +139,17 @@ button { font-family: var(--font); }
 }
 .rb-row.rarity-unique .rb-name { color: #d7a350; }
 .rb-row.rarity-rare .rb-name { color: #e2c568; }
-.rb-row.rarity-magic .rb-name { color: #ad9cf0; }
+.rb-row.rarity-magic .rb-name { color: var(--poe-rarity-magic, #7996fc); }
+.rb-row.is-sold {
+  border-bottom-color: rgb(126 55 58 / .38);
+  border-radius: 3px;
+  background: linear-gradient(90deg, #351a1e, #28191c);
+  box-shadow: inset 2px 0 0 #8d3d42;
+}
+.rb-row.is-sold .rb-name { color: #c58f8d; }
+.rb-row.is-sold .rb-action { border-color: rgb(125 63 66 / .34); background: rgb(63 32 36 / .72); }
+.rb-row.is-sold .rb-action:not(:disabled):hover { color: #e0ada8; border-color: #8d4b4f; background: #44272b; }
+.rb-row.is-sold .rb-travel:disabled { opacity: .42; cursor: not-allowed; }
 .rb-actions { display: flex; flex: none; align-items: center; gap: 3px; }
 .rb-action {
   display: grid;
