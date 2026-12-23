@@ -73,6 +73,23 @@ function sequenceFamily(mods) {
 }
 
 /**
+ * Unannotated families are parser guesses, not clipboard-authored evidence.
+ * Base-implicit heuristics and partial unique layouts can leave adjacent lines
+ * of one printed stat labelled a mix of implicit and explicit. Let such a span
+ * try the official index with explicit preferred, but only in the matcher; an
+ * annotated conflict is still final and never reaches this fallback.
+ */
+function ambiguousUnannotatedFamily(mods) {
+  if (!Array.isArray(mods) || !mods.length) return null;
+  if (mods.some((mod) => mod.annotated || mod.condition || mod.unscalable)) return null;
+  const types = new Set(mods.map(typeOf));
+  if (types.size < 2 || [...types].some((type) => type !== 'explicit' && type !== 'implicit')) {
+    return null;
+  }
+  return { type: 'explicit', annotated: false };
+}
+
+/**
  * Present a matched span as one modifier. Ids and template text are filled in
  * by the caller from the official index; the printed values and the first
  * line's display/affix metadata are kept for roll bounds and grouping.
@@ -149,9 +166,12 @@ function resolveModSequence(mods, { resolveLine, resolveSpan, maxLines = MAX_SEQ
     const last = Math.min(mods.length, start + spanLimit);
     for (let end = start + 1; end < last; end += 1) {
       const span = mods.slice(start, end + 1);
-      const family = sequenceFamily(span);
-      // A family conflict cannot be repaired by adding more lines.
-      if (!family) break;
+      let family = sequenceFamily(span);
+      if (!family) {
+        family = ambiguousUnannotatedFamily(span);
+        // An annotated family conflict cannot be repaired by adding more lines.
+        if (!family) break;
+      }
       const joined = joinSequence(span, family);
       const entry = resolveSpan(joined);
       if (entry && entry.stat) {
@@ -173,6 +193,7 @@ function resolveModSequence(mods, { resolveLine, resolveSpan, maxLines = MAX_SEQ
 module.exports = {
   resolveModSequence,
   sequenceFamily,
+  ambiguousUnannotatedFamily,
   joinSequence,
   isStrongMatch,
   MAX_SEQUENCE_LINES

@@ -9,6 +9,7 @@ const { buildIndex, resolveMod } = require('../src/main/trade/stats.js');
 const {
   resolveModSequence,
   sequenceFamily,
+  ambiguousUnannotatedFamily,
   joinSequence,
   isStrongMatch,
   MAX_SEQUENCE_LINES
@@ -110,6 +111,30 @@ test('a fuzzy single-line guess does not preempt a longer exact official match',
   assert.match(out[0].mod.text, /Zeta 20/);
 });
 
+test('only an exact official match may join parser-guessed unannotated explicit/implicit lines', () => {
+  const mods = [
+    { text: 'First #', type: 'explicit', values: [7] },
+    { text: 'Second without a number', type: 'implicit', values: [] }
+  ];
+  const matching = indexFrom([
+    { id: 'explicit.stat_test_span', text: 'First #\nSecond without a number' }
+  ]);
+  const out = resolveModSequence(mods, {
+    resolveLine: (mod) => resolveOne(matching, mod),
+    resolveSpan: (mod) => resolveOne(matching, mod, { exactOnly: true })
+  });
+  assert.equal(out.length, 1);
+  assert.equal(out[0].stat.id, 'explicit.stat_test_span');
+  assert.equal(out[0].stat.type, 'explicit');
+
+  const noMatch = resolveModSequence(mods, {
+    resolveLine: (mod) => resolveOne(indexFrom([]), mod),
+    resolveSpan: (mod) => resolveOne(indexFrom([]), mod, { exactOnly: true })
+  });
+  assert.equal(noMatch.length, 2, 'without an official match the two guessed families stay separate');
+  assert.ok(noMatch.every((entry) => entry.stat === null));
+});
+
 test('offline aliases are guesses too: only an official/exact single line stops the span search', () => {
   assert.equal(isStrongMatch(null), false);
   assert.equal(isStrongMatch({ confidence: 'fuzzy' }), false);
@@ -142,6 +167,14 @@ test('span families respect annotated clipboard families and never cross them', 
     { text: 'a', type: 'explicit' },
     { text: 'b', type: 'implicit' }
   ]), null, 'two unannotated families never join by guesswork');
+  assert.deepEqual(
+    ambiguousUnannotatedFamily([
+      { text: 'a', type: 'explicit' },
+      { text: 'b', type: 'implicit' }
+    ]),
+    { type: 'explicit', annotated: false },
+    'only the matcher may try parser-guessed mixed unannotated lines against the official index'
+  );
 
   // The suffix may be printed only on the final line; its family is authoritative.
   assert.deepEqual(sequenceFamily([
@@ -615,5 +648,49 @@ test(
     assert.equal(combined.roll, 40);
     assert.match(combined.text, /Hits and Ailments for\neach type of Elemental Ailment on Enemy/);
     assert.deepEqual(preview.unmatched, []);
+  }
+);
+
+test(
+  'a Corrupted Timeless Jewel with parser-guessed mixed families still resolves its official combined stat',
+  needsPoe2,
+  async () => {
+    const raw = [
+      'Item Class: Jewels',
+      'Rarity: Unique',
+      'Undying Hate',
+      'Timeless Jewel',
+      '--------',
+      'Limited to: 1 Historic',
+      'Radius: Very Large',
+      '--------',
+      'Item Level: 83',
+      '--------',
+      'Glorifying the defilement of 23566 souls in tribute to Kulemak',
+      'Passives in radius are Conquered by the Abyssals',
+      'Desecration makes this item unstable',
+      'Historic',
+      '--------',
+      'Corrupted'
+    ].join('\n');
+    const preview = await previewPoe2(raw);
+    assert.equal(preview.ok, true);
+    assert.deepEqual(
+      preview.filters.map((filter) => filter.id),
+      ['explicit.stat_3418580811|25', 'explicit.stat_3787436548'],
+      'a partial parser/layout family guess must not block the exact three-line official stat'
+    );
+    assert.equal(preview.filters[0].roll, 23566);
+    assert.equal(preview.filters[0].label, 'explicit');
+    assert.deepEqual(preview.unmatched, []);
+    const body = buildQuery(preview.item, preview.filters, {
+      game: 'poe2',
+      category: preview.category,
+      exactBase: preview.exactBase
+    });
+    const sent = body.query.stats.flatMap((group) => group.filters || []);
+    assert.deepEqual(sent.find((entry) => entry.id === 'explicit.stat_3418580811|25').value, {
+      min: 23566
+    });
   }
 );
