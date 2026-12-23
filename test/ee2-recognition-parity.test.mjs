@@ -464,3 +464,31 @@ test('Mirrored item state is sent as a true misc filter', () => {
   );
   assert.deepEqual(body.query.filters?.misc_filters?.filters?.mirrored, { option: 'true' });
 });
+
+test('advanced trailing option text in parentheses selects the exact optionized stat', () => {
+  const index = buildIndex([
+    {
+      id: 'explicit',
+      entries: [
+        {
+          id: 'explicit.stat_test_tribute|24',
+          text: 'Glorifying the defilement of # souls in tribute to Amanamu\nPassives in radius are Conquered by the Abyssals'
+        },
+        {
+          id: 'explicit.stat_test_tribute|28',
+          text: 'Glorifying the defilement of # souls in tribute to Ulaman\nPassives in radius are Conquered by the Abyssals'
+        }
+      ]
+    }
+  ]).byText;
+  const stat = resolveMod(
+    {
+      text: 'Glorifying the defilement of 6179 souls in tribute to Amanamu(Amanamu-Ulaman)\nPassives in radius are Conquered by the Abyssals',
+      type: 'explicit'
+    },
+    index,
+    'explicit',
+    { game: 'poe2' }
+  );
+  assert.equal(stat?.id, 'explicit.stat_test_tribute|24');
+});

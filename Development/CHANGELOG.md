@@ -1,5 +1,14 @@
 # Changelog
 
+## Release 1.0.85 — advanced option-parenthesis stat fallback
+
+- After exact official stats fail to match, a trailing parenthesised advanced
+  option annotation (e.g. `tribute to Amanamu(Amanamu-Ulaman)`) is stripped
+  and the exact stem / first hyphenated option name is tried. This picks the
+  correct optionized stat instead of fuzzy-matching a neighbouring option.
+- Added a synthetic optionized-stat regression.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.0.84 — Sanctified and Mirrored item-state flags
 
 - PoE2's item-level `Sanctified` line is parsed into `item.sanctified` and sent

@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.84 (2026-12-23)
+**Status:** current as of 1.0.85 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.85 highlights (2026-12-23)
+
+- **Advanced option-parenthesis fallback:** trailing option text in parentheses
+  now resolves the exact official optionized stat after exact lookup fails.
 
 ## 1.0.84 highlights (2026-12-23)
 

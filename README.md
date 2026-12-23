@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.85
+
+Released 2026-12-23.
+
+- **Advanced option text:** a trailing parenthesised option name such as `Amanamu(Amanamu-Ulaman)` is stripped only after exact lookup fails, selecting the official optionized stat instead of a similar option.
+
 ## Status: 1.0.84
 
 Released 2026-12-23.

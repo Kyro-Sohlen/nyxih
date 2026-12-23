@@ -61,6 +61,9 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
 - item-level `Sanctified` (PoE2) and `Mirrored` flags are parsed and sent as
   true misc filters (`misc_filters.filters.sanctified` / `.mirrored`) when the
   clipboard carries them;
+- trailing advanced option text in parentheses (for example a Timeless
+  tribute ending `Amanamu(Amanamu-Ulaman)`) now falls back to the exact
+  official optionized stat stem after the full parenthesised text fails;
 - `defaultAllSelected` is now a false-by-default Price Check setting wired
   through Settings → main IPC → `priceCheck`; when enabled every resolved stat
   filter is selected, matching EE2's opt-in behaviour;
@@ -91,10 +94,10 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   category/rarity/ref data; Nyxih now context-selects the common Spirit,
   Dazes, Shrine, Body-Armour rune and Blinded cases, and OR-merges remaining
   same-text twins rather than choosing an arbitrary ID.
-- **Parenthesised advanced option text and fixed worded values.** EE2 matches
-  advanced matcher strings/options and many more worded fixed values; Nyxih
-  has only the most common worded rules above plus numeric placeholder
-  matching.
+- **Advanced matcher strings and complete worded values.** EE2 matches many
+  more advanced matcher strings and worded fixed values; Nyxih now handles
+  trailing option-parenthesis fallback and the most common worded rules above,
+  but not every EE2 matcher.
 - **Pseudo/category detail gaps:** full pseudo aggregation (attribute→life/
   mana conversion and multi-pseudo sources), map default rules, flask
   enchant gating, cluster-jewel passive count brackets and ilvl brackets,

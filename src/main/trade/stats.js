@@ -670,6 +670,23 @@ function resolveMod(mod, index, prefer = null, options = {}) {
       if (hit) return finish(hit);
     }
   }
+  // Some advanced clipboard lines append the chosen option in parentheses,
+  // e.g. a Timeless tribute prints "tribute to Amanamu(Amanamu-Ulaman)" while
+  // the official template ends at "tribute to Amanamu". Only after confirming
+  // the parenthesised text is not itself official, try the stem without that
+  // annotation (and the first hyphenated option name).
+  const trailingOption = /^([\s\S]*\S)\s*\(([^()]*)\)\s*$/.exec(String(mod.text || ''));
+  if (trailingOption) {
+    const stem = trailingOption[1].trim();
+    const firstOption = trailingOption[2].split(/[-–—]/)[0].trim();
+    for (const candidateText of new Set([stem, firstOption ? `${stem} (${firstOption})` : ''])) {
+      if (!candidateText) continue;
+      for (const key of signVariants(candidateText)) {
+        const hit = chooseExact(index.get(key) || []);
+        if (hit) return finish(hit);
+      }
+    }
+  }
   if (strictFamily) return null;
 
   // A multi-line span is only allowed to resolve through the official index
