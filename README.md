@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.87
+
+Released 2026-12-23.
+
+- **More worded fixed-value aliases:** Maim on Hit, Projectiles Fork, Exposure, charge-gain wording, Armour/Evasion damage-reduction wording, Breach/Abyss map chance lines and other EE2 100%-chance wordings now resolve to the official numeric stat.
+
 ## Status: 1.0.86
 
 Released 2026-12-23.

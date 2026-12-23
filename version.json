@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.86",
+  "latestAppVersion": "1.0.87",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-23",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.86 — broader EE2 context-select twins for weapon, armour, flask/charm and tablet stat wording.",
+  "notes": "Nyxih 1.0.87 — broader EE2 worded fixed-value stat aliases for charge, ailment, Fork, damage reduction and map modifiers.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.86-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.86-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.87-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.87-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.86 (2026-12-23)
+**Status:** current as of 1.0.87 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.87 highlights (2026-12-23)
+
+- **Wider worded-stat coverage:** EE2 100%-chance wordings for Maim, Fork,
+  Exposure, charge gain, ES/Evasion damage reduction, Breach/Abyss map lines
+  and other common stems now resolve to their official numeric stat.
 
 ## 1.0.86 highlights (2026-12-23)
 

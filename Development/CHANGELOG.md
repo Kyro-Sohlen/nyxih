@@ -1,5 +1,14 @@
 # Changelog
 
+## Release 1.0.87 — expanded EE2 worded fixed-value aliases
+
+- Extended `wordedValueStat` with additional EE2 100%-chance wordings:
+  Maim on Hit, Projectiles Fork, Exposure, Arcane Surge, Intimidate,
+  charge-gain variants, damage reduction from ES/Evasion, Attack/rune Bleeding
+  wording, map Breach/Abyss chance lines and other common fixed-value stems.
+- Added synthetic worded-stat regression checks.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.0.86 — broader EE2 context-select stat twins
 
 - Extended context selection: weapon vs non-weapon Attack Speed, Critical Hit

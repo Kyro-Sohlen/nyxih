@@ -151,8 +151,13 @@ test('worded fixed values resolve to their official 100% chance stats', () => {
       id: 'explicit',
       entries: [
         { id: 'explicit.stat_test_poison', text: '#% chance to Poison on Hit' },
-        { id: 'explicit.stat_test_avoid_cold', text: '#% chance to Avoid Cold Damage from Hits' }
+        { id: 'explicit.stat_test_avoid_cold', text: '#% chance to Avoid Cold Damage from Hits' },
+        { id: 'explicit.stat_test_fork', text: 'Projectiles have #% chance to Fork' }
       ]
+    },
+    {
+      id: 'implicit',
+      entries: [{ id: 'implicit.stat_test_maim', text: '#% chance to Maim on Hit' }]
     }
   ]).byText;
   const poison = { text: 'Always Poison on Hit', type: 'explicit', values: [] };
@@ -164,6 +169,14 @@ test('worded fixed values resolve to their official 100% chance stats', () => {
   const avoidStat = resolveMod(avoid, index, 'explicit', { game: 'poe2' });
   assert.equal(avoidStat?.id, 'explicit.stat_test_avoid_cold');
   assert.deepEqual(avoid.values, [100]);
+
+  const maim = { text: 'Maim on Hit', type: 'implicit', values: [] };
+  assert.equal(resolveMod(maim, index, 'implicit', { game: 'poe2' })?.id, 'implicit.stat_test_maim');
+  assert.deepEqual(maim.values, [100]);
+
+  const fork = { text: 'Projectiles Fork', type: 'explicit', values: [] };
+  assert.equal(resolveMod(fork, index, 'explicit', { game: 'poe2' })?.id, 'explicit.stat_test_fork');
+  assert.deepEqual(fork.values, [100]);
 });
 
 test('EE2 context selectors choose the exact Spirit, Dazes and Shrine stat twin', () => {
