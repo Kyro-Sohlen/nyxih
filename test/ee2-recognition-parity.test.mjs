@@ -657,3 +657,25 @@ test("The Biting Gale's negative Deflection line maps to the official Prevent st
   assert.equal(prevented?.min, -10);
   assert.deepEqual(preview.unmatched, []);
 });
+
+test('conditional Deflection wording maps to the rune Prevent stat with inverted sign', () => {
+  const index = buildIndex([
+    {
+      id: 'rune',
+      entries: [
+        {
+          id: 'rune.stat_967155385',
+          text: "Prevent #% of Damage from Deflected Hits if you've\nDeflected no Hits Recently"
+        }
+      ]
+    }
+  ]).byText;
+  const mod = {
+    text: "-5% to amount of Damage Prevented by Deflection if you haven't Deflected a Hit Recently",
+    type: 'rune',
+    values: [-5]
+  };
+  const stat = resolveMod(mod, index, 'rune', { game: 'poe2' });
+  assert.equal(stat?.id, 'rune.stat_967155385');
+  assert.deepEqual(mod.values, [5]);
+});

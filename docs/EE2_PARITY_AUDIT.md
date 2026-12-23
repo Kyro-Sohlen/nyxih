@@ -67,7 +67,9 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
 - current game wording `#% to amount of Damage Prevented by Deflection` is
   recognized as the official `Prevent #% of Damage from Deflected Hits` stat
   `explicit.stat_3552135623`; signed rolls are kept (The Biting Gale's
-  `-10%` line is now a `-10` filter instead of unmatched);
+  `-10%` line is now a `-10` filter instead of unmatched); the conditional
+  `if you haven't Deflected a Hit Recently` wording maps to the rune conditional
+  Prevent stat with its sign inverted;
 - common worded fixed values (`Always Poison on Hit`, `Blind Enemies on Hit`,
   `Avoid <element> Damage from Hits`, `Gain a Power Charge on Critical Hit`)
   and the remaining EE2 English 100%-chance wording aliases (Maim, Fork,

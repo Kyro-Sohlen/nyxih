@@ -769,6 +769,27 @@ function resolveMod(mod, index, prefer = null, options = {}) {
       return finish(hit);
     }
   }
+  const deflectedConditional =
+    /^(-?\d+(?:\.\d+)?)% to amount of Damage Prevented by Deflection if you haven't Deflected a Hit Recently$/i.exec(
+      String(mod.text || '').trim()
+    );
+  if (deflectedConditional) {
+    const hit = chooseExact(
+      index.get(
+        normalizeText(
+          "Prevent #% of Damage from Deflected Hits if you've Deflected no Hits Recently"
+        )
+      ) || []
+    );
+    if (hit) {
+      if (!Array.isArray(mod.values) || !mod.values.length) {
+        mod.values = [Number(deflectedConditional[1])];
+      }
+      // This printed wording is inverse of the positive "Prevent" stat.
+      mod.values = mod.values.map((value) => -value);
+      return finish(hit);
+    }
+  }
   const worded = wordedValueStat(mod.text);
   if (worded) {
     const hit = chooseExact(index.get(normalizeText(worded.text)) || []);

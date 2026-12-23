@@ -1,5 +1,14 @@
 # Changelog
 
+## Release 1.0.95 — conditional Deflection wording alias
+
+- Added the conditional wording `#% to amount of Damage Prevented by
+  Deflection if you haven't Deflected a Hit Recently`: it maps to the official
+  rune stat `rune.stat_967155385` (`Prevent #% of Damage from Deflected Hits
+  if you've Deflected no Hits Recently`) and inverts the signed roll.
+- Added a synthetic regression for the sign inversion.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.0.94 — Idol of Uldurn Spirit context and Biting Gale Deflection wording
 
 - **Idol of Uldurn:** a PoB/unique-data matrix `tradeStatId` hint (Sceptre

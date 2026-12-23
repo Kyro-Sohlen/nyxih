@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.94 (2026-12-23)
+**Status:** current as of 1.0.95 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.95 highlights (2026-12-23)
+
+- **Conditional Deflection wording:** the conditional rune variant maps to
+  its official Prevent stat with inverted sign.
 
 ## 1.0.94 highlights (2026-12-23)
 
