@@ -22,6 +22,12 @@ const PSEUDO_RULES = [
   { id: 'pseudo.pseudo_total_life', match: /to maximum Life$/i, factor: 1 },
   { id: 'pseudo.pseudo_total_mana', match: /to maximum Mana$/i, factor: 1 },
   { id: 'pseudo.pseudo_total_energy_shield', match: /to maximum Energy Shield$/i, factor: 1 },
+  { id: 'pseudo.pseudo_total_strength', match: /to Strength$/i, factor: 1 },
+  { id: 'pseudo.pseudo_total_dexterity', match: /to Dexterity$/i, factor: 1 },
+  { id: 'pseudo.pseudo_total_intelligence', match: /to Intelligence$/i, factor: 1 },
+  { id: 'pseudo.pseudo_total_all_attributes', match: /to all Attributes$/i, factor: 1 },
+  { id: 'pseudo.pseudo_increased_energy_shield', match: /^#% increased maximum Energy Shield$/i, factor: 1 },
+  { id: 'pseudo.pseudo_increased_movement_speed', match: /^#% increased Movement Speed$/i, factor: 1 },
   { id: 'pseudo.pseudo_total_attack_speed', match: /increased Attack Speed$/i, factor: 1 },
   // PoE1 exposes a total increased Physical Damage pseudo; PoE2 does not, so
   // PoE2 aggregates matching explicit mods directly in groupFilters().
@@ -41,7 +47,12 @@ const PSEUDO_RULES = [
     match: /to (?:Fire|Cold|Lightning) Resistance$/i,
     factor: 1
   },
-  { id: 'pseudo.pseudo_total_chaos_resistance', match: /to Chaos Resistance$/i, factor: 1 }
+  { id: 'pseudo.pseudo_total_chaos_resistance', match: /to Chaos Resistance$/i, factor: 1 },
+  {
+    id: 'pseudo.pseudo_total_chaos_resistance',
+    match: /to (?:Fire|Cold|Lightning) and Chaos Resistances?$/i,
+    factor: 1
+  }
 ];
 
 /** @returns {{id: string, factor: number}|null} */

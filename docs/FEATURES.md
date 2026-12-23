@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.82 (2026-12-23)
+**Status:** current as of 1.0.83 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.83 highlights (2026-12-23)
+
+- **More EE2-aligned pseudo totals:** Strength/Dexterity/Intelligence,
+  all-Attributes, increased maximum Energy Shield, increased Movement Speed
+  and elemental+Chaos combination resistance stat ids.
 
 ## 1.0.82 highlights (2026-12-23)
 

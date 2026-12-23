@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.83
+
+Released 2026-12-23.
+
+- **Expanded pseudo aggregation:** Strength, Dexterity, Intelligence, all Attributes, increased maximum Energy Shield, increased Movement Speed and Fire/Cold/Lightning-with-Chaos resistance combinations now map to EE2's pseudo stat ids when multiple sources aggregate.
+
 ## Status: 1.0.82
 
 Released 2026-12-23.

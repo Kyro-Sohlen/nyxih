@@ -1,5 +1,14 @@
 # Changelog
 
+## Release 1.0.83 — expanded EE2-aligned pseudo aggregation
+
+- `pseudo.js` now recognizes Strength, Dexterity, Intelligence, all-Attributes,
+  increased maximum Energy Shield, increased Movement Speed, and Fire/Cold/
+  Lightning-and-Chaos resistance combinations, mapping them to the official
+  EE2 pseudo stat ids when multiple sources aggregate.
+- Added parity regression coverage for the new pseudo rules.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.0.82 — EE2 context-exact duplicate stat selectors
 
 - Extended `contextualStatHash` with EE2-verified context rules: `#% increased

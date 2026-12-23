@@ -16,6 +16,7 @@ const {
 const { buildQuery } = require('../src/main/trade/query.js');
 const { categoryFor, isEndgameClass } = require('../src/main/trade/categories.js');
 const { buildClusterPlan } = require('../src/main/trade/cluster.js');
+const { pseudoFor } = require('../src/main/trade/pseudo.js');
 
 const POE2_CACHE = path.join(process.cwd(), '.smoke', 'cache');
 const POE1_CACHE = path.join(process.cwd(), 'test', '.cache');
@@ -417,4 +418,12 @@ test('PoE2 crossbows exclude the Trarthan Cannon implicit with EE2\'s NOT group'
     { game: 'poe2', category: 'weapon.crossbow' }
   );
   assert.equal(cannon.query.stats.some((group) => group.type === 'not'), false);
+});
+
+test('pseudo aggregation recognizes attribute, ES%, movement and chaos-combo rules', () => {
+  assert.equal(pseudoFor('# to Strength')?.id, 'pseudo.pseudo_total_strength');
+  assert.equal(pseudoFor('# to all Attributes')?.id, 'pseudo.pseudo_total_all_attributes');
+  assert.equal(pseudoFor('#% increased maximum Energy Shield')?.id, 'pseudo.pseudo_increased_energy_shield');
+  assert.equal(pseudoFor('#% increased Movement Speed')?.id, 'pseudo.pseudo_increased_movement_speed');
+  assert.equal(pseudoFor('#% to Fire and Chaos Resistances')?.id, 'pseudo.pseudo_total_chaos_resistance');
 });

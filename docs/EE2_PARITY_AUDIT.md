@@ -55,6 +55,9 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
 - common worded fixed values (`Always Poison on Hit`, `Blind Enemies on Hit`,
   `Avoid <element> Damage from Hits`, `Gain a Power Charge on Critical Hit`)
   resolve to their official 100% chance stat with value 100;
+- pseudo aggregation now also recognizes Strength, Dexterity, Intelligence,
+  all-Attributes, increased maximum Energy Shield, increased Movement Speed
+  and elemental+Chaos combination resistances (matching EE2's pseudo ids);
 - `defaultAllSelected` is now a false-by-default Price Check setting wired
   through Settings → main IPC → `priceCheck`; when enabled every resolved stat
   filter is selected, matching EE2's opt-in behaviour;
@@ -88,7 +91,7 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   has only the most common worded rules above plus numeric placeholder
   matching.
 - **Pseudo/category detail gaps:** full pseudo aggregation (attribute→life/
-  mana, all-res/chaos combinations, increased ES), map default rules, flask
+  mana conversion and multi-pseudo sources), map default rules, flask
   enchant gating, cluster-jewel passive count brackets and ilvl brackets,
   property-row enable gates and the Mageblood unique preset are not ported.
 - **Full parser/filter diff** of `advanced-mod-desc.ts`, `Parser.ts`,
