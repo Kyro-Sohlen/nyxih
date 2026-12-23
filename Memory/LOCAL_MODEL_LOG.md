@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.0.98: reference-style default selection
+- **Task / why:** User authorized replacing default selection policy with the reference preset approach.
+- **Changed:** `client.js selectRareDefaultIds` now T1–T2 explicit only + all non-explicit stat families (implicits handled by existing passes) + always-on pseudo totals (elemental resistance, total life, remaining uses), retaining exclusions. `weaponAffixDefaults=false` routes non-unique weapons to same selector. Rewrote/updated default tests and docs/overlay audit checks. Unique all-on and defaultAllSelected unchanged.
+- **Verified:** full **771/771**, overlay audit **129/129**, validate 2/31 warnings, live dict 9481/9481+18459/18459 zero gaps, notes/diff clean. CI **51423233685** success; setup 183,131,114 SHA-512 matches latest.yml, portable 166,651,443, blockmap 192,450. Local NSIS 183,116,336 installed 1.0.98.0; client.js match. First fresh smoke: `SMOKE_FAIL N lens ignored a real click while the focus poll was stale`; rerun new profile passed `SMOKE_OK`, rendererErrors [], Price 207/49 ms. State restored after both runs, Regex/settings identical.
+- **Commit / push:** release **`1835378b`**, tag **`v1.0.98`**, pushed; record follows. Release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.98.
+- **Open:** clean-state false filters/property gates, composite pseudo, Mageblood; unique default all still intentional.
+
 ## 2026-12-23 — Release 1.0.97: cluster-jewel passive-count brackets aligned
 - **Task / why:** Apply current optimal-count bracket rules to cluster jewel passive filters.
 - **Changed:** `cluster.js passiveRule`: 4→[4,5], 5 exact, 2/8/9 exact, 3/6/10/11/12 min-only; `high` pin retained. Added parity bracket regression.

@@ -1,9 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.97** — published 2026-12-23 19:35:12 UTC; release commit **`5a10d75b`**, annotated tag **`v1.0.97`**. CI run **51419323112** succeeded.
-**Published assets:** `Nyxih-1.0.97-setup.exe` **183,131,319 bytes**, `Nyxih-1.0.97-portable.exe` **166,651,835 bytes**, blockmap 192,393, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.97>.
-**Installed app:** **1.0.97.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.97-setup.exe` (183,116,532 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.0.98** — published 2026-12-23 19:54:46 UTC; release commit **`1835378b`**, annotated tag **`v1.0.98`**. CI run **51423233685** succeeded.
+**Published assets:** `Nyxih-1.0.98-setup.exe` **183,131,114 bytes**, `Nyxih-1.0.98-portable.exe` **166,651,443 bytes**, blockmap 192,450, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.98>.
+**Installed app:** **1.0.98.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.98-setup.exe` (183,116,336 bytes). First fresh-profile smoke flaked with `SMOKE_FAIL N lens ignored a real click while the focus poll was stale`; rerun with a recreated fresh profile passed `SMOKE_OK`, `rendererErrors: []`, Price 207/49 ms. State restored after both runs, Regex byte-identical.
+
+## 2026-12-23 — Release 1.0.98: reference-style default selection
+
+- Replaced the wide rare/magic default heuristic with reference-style exact defaults: only Tier 1–2 explicit affixes, all non-explicit stat families (excluding base implicits, which are handled by the existing random/corrupted implicit passes), and always-on pseudo totals (`total elemental resistance`, `total life`, remaining uses). Existing generic-mana/stun/low-accuracy/basic-rune/local-defence exclusions retained.
+- Non-unique weapons now use the same selector (curated weapon affix defaults retired from priceCheck; weapon summary property rows unchanged). Maps use the T1–T2 rule. Unique all-on defaults and `defaultAllSelected` remain.
+- Updated `price-defaults.test.mjs` and overlay audit expectations to the new policy; added docs updates. **Verified:** 771/771 tests, audit 129/129, live dictionaries 9481/9481 and 18459/18459 zero gaps; CI 51423233685 success; setup 183,131,114 hash matches latest.yml; local NSIS 183,116,336 installed 1.0.98.0; packaged client.js matches. First smoke flaked on the N-lens focus timing check; fresh-profile rerun passed with 0 renderer errors. State restored, Regex/settings identical.
+- **Release notes:** neutral.
 
 ## 2026-12-23 — Release 1.0.97: cluster-jewel passive-count brackets aligned
 

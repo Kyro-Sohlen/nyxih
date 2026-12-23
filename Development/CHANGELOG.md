@@ -13,7 +13,25 @@
   unchanged. Maps use the same T1–T2 rule. Unique defaults remain all-on, and
   the optional `defaultAllSelected` setting still selects everything.
 - Updated the coupled default-selector tests to the new policy; full suite
-  green before release. **Verification and release record appended below.**
+  green before release.
+- **Verification (pre-release):** full suite **771/771**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 9481/9481 and PoE1 18459/18459, zero gaps.
+- **Release record:** release commit **`1835378b`**; tag **`v1.0.98`**; CI
+  run [51423233685](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51423233685)
+  succeeded; release published 2026-12-23 19:54:46 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.98>. Assets: setup
+  **183,131,114 bytes** SHA-512
+  `cH1oAYVS1JHMN3B8NVTXIrn3XiKlnnJcmqqKw9Jhj812lOwu38i7GHsVj1CwiAuW+R6BldUq7qDRKa80aN2DSQ==`
+  (matches latest.yml), portable **166,651,443 bytes**, blockmap **192,450**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,116,336 bytes** installed
+  1.0.98.0; packaged client.js byte-matches. First fresh-profile smoke hit
+  `SMOKE_FAIL N lens ignored a real click while the focus poll was stale`;
+  after recreating the same fresh profile the rerun passed with `SMOKE_OK`,
+  0 renderer errors, Price 207/49 ms (stderr 24,322 bytes). State restored
+  after both runs: Regex 2 files and settings byte-identical. No full
+  parity claim.
 
 ## Release 1.0.97 — cluster-jewel passive-count brackets aligned
 
