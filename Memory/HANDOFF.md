@@ -1,9 +1,15 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.83** — published 2026-12-23 16:44:46 UTC; release commit **`d292a460`**, annotated tag **`v1.0.83`**. CI run **51384180561** succeeded.
-**Published assets:** `Nyxih-1.0.83-setup.exe` **183,128,095 bytes**, `Nyxih-1.0.83-portable.exe` **166,650,233 bytes**, blockmap 192,458, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.83>.
-**Installed app:** **1.0.83.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.83-setup.exe` (183,113,224 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.0.84** — published 2026-12-23 16:57:16 UTC; release commit **`150ff8a5`**, annotated tag **`v1.0.84`**. CI run **51386807683** succeeded.
+**Published assets:** `Nyxih-1.0.84-setup.exe` **183,128,414 bytes**, `Nyxih-1.0.84-portable.exe` **166,650,905 bytes**, blockmap 192,394, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.84>.
+**Installed app:** **1.0.84.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.84-setup.exe` (183,113,591 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.0.84: Sanctified and Mirrored item-state flags
+
+- Parser now records a standalone `Sanctified` line into `item.sanctified`; query builder sends `misc_filters.filters.sanctified: { option: "true" }` for PoE2. Parsed `Mirrored` items now send `misc_filters.filters.mirrored: { option: "true" }` in both games.
+- **Verified:** 760/760 tests, audit 129/129, validate 2/31 known warnings, live dictionaries 9477/9477 and 18459/18459 zero gaps; CI 51386807683 success; setup 183,128,414 hash matches latest.yml; local NSIS 183,113,591 installed 1.0.84.0; smoke fresh profile `SMOKE_OK`, 0 renderer errors, Price 240/50 ms; state restored Regex/settings identical.
+- **Remaining:** preset/default policy (maps/flasks/rare/unique/anointment/complete state flags), fuller pseudo conversion, category detail rules, remaining worded aliases, Mageblood. No full parity claim.
 
 ## 2026-12-23 — Release 1.0.83: expanded EE2-aligned pseudo aggregation
 

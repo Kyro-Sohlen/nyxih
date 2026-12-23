@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.0.84: Sanctified and Mirrored item-state flags
+- **Task / why:** Continue EE2 state-filter parity from documented remaining gaps.
+- **Changed:** `item-parser.js` parses standalone `Sanctified` into `item.sanctified`; `query.js` sends `misc_filters.filters.sanctified: { option: 'true' }` (PoE2 only where official) and `mirrored: { option: 'true' }` when flag set; parity tests added.
+- **Verified:** full **760/760**, overlay audit **129/129**, validate 2/31 warnings, live dict 9477/9477+18459/18459 zero gaps, notes/diff clean. CI **51386807683** success; setup 183,128,414 SHA-512 matches latest.yml, portable 166,650,905, blockmap 192,394; notes/URLs 200. Local NSIS 183,113,591 installed 1.0.84.0; packaged parser/query match; smoke fresh profile `SMOKE_OK`, rendererErrors [], Price 240/50 ms; state restored Regex/settings identical.
+- **Commit / push:** release **`150ff8a5`**, tag **`v1.0.84`**, pushed; record follows. Release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.84.
+- **Open:** default/preset policy, fuller pseudo, category detail, remaining worded aliases, Mageblood, other state defaults. No backend change.
+
 ## 2026-12-23 — Release 1.0.83: expanded EE2 pseudo aggregation
 - **Task / why:** Continue parity work; expand pseudo rules to EE2 attribute/defence/resistance stat ids.
 - **Changed:** `src/main/trade/pseudo.js` adds Strength/Dexterity/Intelligence/all-Attributes, increased maximum Energy Shield, increased Movement Speed, and elemental+Chaos dual-resistance rules; parity test added.

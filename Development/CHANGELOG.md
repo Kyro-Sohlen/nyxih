@@ -6,8 +6,22 @@
   as `misc_filters.filters.sanctified: { option: "true" }`.
 - A parsed `Mirrored` item now sends `misc_filters.filters.mirrored: { option:
   "true" }` in both games.
-- Added parser/query regression tests; **verification and release record
-  appended below**. No full parity claim.
+- Added parser/query regression tests.
+- **Verification (pre-release):** full suite **760/760**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 9477/9477 and PoE1 18459/18459, zero gaps.
+- **Release record:** release commit **`150ff8a5`**; tag **`v1.0.84`**; CI
+  run [51386807683](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51386807683)
+  succeeded; release published 2026-12-23 16:57:16 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.84>. Assets: setup
+  **183,128,414 bytes** SHA-512
+  `PCThWOatu/fVtoQe2LjeThhjZ66k4Mfl8xzMz1DWXve0jMiSjZzZZEZ/4h0MHCVP9PXKt5gai3XKuoTTTTw8Pg==`
+  (matches latest.yml), portable **166,650,905 bytes**, blockmap **192,394**
+  bytes. Notes published; URLs 200.
+- **Installed verification:** local setup **183,113,591 bytes** installed
+  1.0.84.0; packaged item-parser/query byte-match; fresh isolated smoke exit 0
+  `SMOKE_OK`, 0 renderer errors, Price 240/50 ms; state restored Regex
+  2 files byte-identical and settings identical. No full parity claim.
 
 ## Release 1.0.83 — expanded EE2-aligned pseudo aggregation
 
