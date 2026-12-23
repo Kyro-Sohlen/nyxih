@@ -99,6 +99,11 @@ function joinSequence(mods, family) {
       .join(' '),
     type: family.type,
     annotated: family.annotated,
+    // Carry the annotated family on the joined row (the suffix may have been
+    // printed only on its last line). Without a label an annotated implicit
+    // span would enter the PoE2 implicit-to-rune fallback, borrowing another
+    // family instead of staying strict.
+    label: family.annotated ? first.label || family.type : first.label,
     values,
     bounds,
     boundsFromLayout: false,

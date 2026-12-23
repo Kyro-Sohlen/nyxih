@@ -4909,160 +4909,160 @@ async function priceCheck({
   const eligibleMods = isWarrant || fixedConditionalUnique
     ? []
     : item.mods.filter((mod) => {
-          // Tablet implicits are the base's fixed mechanic plus its remaining
-          // uses. The base pin covers the mechanic and the property row below
-          // covers uses; keeping either as a stat filter produces an unfilterable
-          // line (or a redundant base-implicit row).
-          if (
-            isTabletItem &&
-            mod.type === 'implicit' &&
-            !/^corrupted/i.test(String(mod.label || ''))
-          ) {
-            return false;
-          }
-          if (
-            specialBase &&
-            (game === 'poe2'
-              ? baseImplicitKeys.length && baseImplicitKeys.includes(baseImplicitKey(mod.text))
-              : mod.type === 'implicit' &&
-                baseImplicitText &&
-                baseImplicitKey(mod.text) === baseImplicitText)
-          ) {
-            return false;
-          }
-          return true;
-        });
+        // Tablet implicits are the base's fixed mechanic plus its remaining
+        // uses. The base pin covers the mechanic and the property row below
+        // covers uses; keeping either as a stat filter produces an unfilterable
+        // line (or a redundant base-implicit row).
+        if (
+          isTabletItem &&
+          mod.type === 'implicit' &&
+          !/^corrupted/i.test(String(mod.label || ''))
+        ) {
+          return false;
+        }
+        if (
+          specialBase &&
+          (game === 'poe2'
+            ? baseImplicitKeys.length && baseImplicitKeys.includes(baseImplicitKey(mod.text))
+            : mod.type === 'implicit' &&
+              baseImplicitText &&
+              baseImplicitKey(mod.text) === baseImplicitText)
+        ) {
+          return false;
+        }
+        return true;
+      });
 
   const resolveModEntry = (mod, { exactOnly = false } = {}) => {
-          let effective = normalSearchMod(mod, { exactBase, game });
-          // Pale Sovereign's Demand prints its random affinity grants as plain
-          // lines without an advanced-tooltip header. The parser can only guess
-          // "implicit"; without a bundled unique layout the PoE2 rune fallback
-          // would then label these unique explicit modifiers as runes (and the
-          // rune default-filter rules could drop them). They are always unique
-          // explicit stats, not socketed runes.
-          if (
-            game === 'poe2' &&
-            item.rarity === 'unique' &&
-            /Pale Sovereign's Demand/i.test(item.name || '') &&
-            /^Grants (?:Lesser|Moderate|Greater) .+ Affinity$/i.test(effective.text || '')
-          ) {
-            effective = { ...effective, type: 'explicit', label: 'unique', domain: 'unique_explicit' };
-          }
-          const preferLocal = preferLocalStat(item.itemClass, effective.text, effective.type, game);
+    let effective = normalSearchMod(mod, { exactBase, game });
+    // Pale Sovereign's Demand prints its random affinity grants as plain
+    // lines without an advanced-tooltip header. The parser can only guess
+    // "implicit"; without a bundled unique layout the PoE2 rune fallback
+    // would then label these unique explicit modifiers as runes (and the
+    // rune default-filter rules could drop them). They are always unique
+    // explicit stats, not socketed runes.
+    if (
+      game === 'poe2' &&
+      item.rarity === 'unique' &&
+      /Pale Sovereign's Demand/i.test(item.name || '') &&
+      /^Grants (?:Lesser|Moderate|Greater) .+ Affinity$/i.test(effective.text || '')
+    ) {
+      effective = { ...effective, type: 'explicit', label: 'unique', domain: 'unique_explicit' };
+    }
+    const preferLocal = preferLocalStat(item.itemClass, effective.text, effective.type, game);
 
-          if (effective.condition) {
-            return { mod: effective, stat: null };
+    if (effective.condition) {
+      return { mod: effective, stat: null };
+    }
+    if (game === 'poe2' && effective.type === 'corrupted') {
+      // Legacy parsed corruption without a known enchant mapping.
+      return { mod: effective, stat: null };
+    }
+    if (effective.type === 'unknown') {
+      return { mod: effective, stat: null };
+    }
+    // On a PoE2 base with no implicit of its own, an implicit line is
+    // normally a socketed rune/soul core. GGG indexes those in the rune
+    // group, not the base-implicit group.
+    if (
+      game === 'poe2' &&
+      effective.type === 'implicit' &&
+      !effective.statId &&
+      !effective.label &&
+      !(baseImplicitText && baseImplicitKey(effective.text) === baseImplicitText)
+    ) {
+      const runeStat = resolveMod(effective, stats.index, 'rune', {
+        preferLocal: preferLocalStat(item.itemClass, effective.text, 'rune', game),
+        game,
+        ocr: fromOcr,
+        fuzzyPool: ocrFuzzyPool,
+        exactOnly
+      });
+      if (runeStat) {
+        let rune = effective.matrix?.rune || null;
+        if (!rune) {
+          try {
+            rune = getMatrixEngine(game).runeInfo(effective.text, effective.values);
+          } catch {
+            rune = null;
           }
-          if (game === 'poe2' && effective.type === 'corrupted') {
-            // Legacy parsed corruption without a known enchant mapping.
-            return { mod: effective, stat: null };
-          }
-          if (effective.type === 'unknown') {
-            return { mod: effective, stat: null };
-          }
-          // On a PoE2 base with no implicit of its own, an implicit line is
-          // normally a socketed rune/soul core. GGG indexes those in the rune
-          // group, not the base-implicit group.
-          if (
-            game === 'poe2' &&
-            effective.type === 'implicit' &&
-            !effective.statId &&
-            !effective.label &&
-            !(baseImplicitText && baseImplicitKey(effective.text) === baseImplicitText)
-          ) {
-            const runeStat = resolveMod(effective, stats.index, 'rune', {
-              preferLocal: preferLocalStat(item.itemClass, effective.text, 'rune', game),
+        }
+        return {
+          mod: {
+            ...effective,
+            type: 'rune',
+            label: 'rune',
+            matrix: { ...(effective.matrix || {}), rune }
+          },
+          stat: runeStat
+        };
+      }
+    }
+    if (effective.statId) {
+      const stat = stats.byId.get(effective.statId);
+      return {
+        mod: effective,
+        // A layout stat id comes from an actual GGG listing, so it is
+        // valid even when the local stat table has not cached this
+        // unique-only stat yet.
+        stat: stat
+          ? { id: stat.id, text: stat.text, type: effective.type, confidence: 'exact' }
+          : {
+              id: effective.statId,
+              text: effective.text,
+              type: effective.type,
+              confidence: 'exact'
+            }
+      };
+    }
+    return {
+      mod: effective,
+      presence: Boolean(effective.unscalable && !effective.values?.length && !effective.bounds),
+      // Pure Talent and similar uniques print one combined trade stat
+      // ("While your Passive Skill Tree connects…") with no individual
+      // effect filters. Keep every effect line visible as read-only.
+      stat: effective.condition
+        ? null
+        : (() => {
+            // The matrix uses the POB data's own trade hashes and, with
+            // item base tags, disambiguates identical stat texts (wand /
+            // staff / focus "#% more Spell Damage"). Prefer that ID when
+            // it exists in the current game's trade stat table; the text
+            // resolver remains the fallback for legacy/unknown rows.
+            const matrixId = effective.matrix?.tradeStatId;
+            const contextOnlyName = /^(?:Dusk Vigil|Ashcaller|The Searing Touch)$/i.test(
+              String(item.name || item.tradeName || '').trim()
+            );
+            const matrixEntry = matrixId ? stats.byId.get(matrixId) : null;
+            const preserveSearchSource =
+              game === 'poe2' && SOURCE_SPECIFIC_SEARCH_TYPES.has(effective.type);
+            if (
+              !preserveSearchSource &&
+              !contextOnlyName &&
+              matrixEntry &&
+              matrixEntryAllowed(effective, matrixEntry) &&
+              normalizeStat(matrixEntry.text) === normalizeStat(effective.text)
+            ) {
+              const entry = matrixEntry;
+              return {
+                id: entry.id,
+                text: entry.text,
+                type: entry.type || effective.type,
+                confidence: 'exact'
+              };
+            }
+            return resolveMod(effective, stats.index, effective.type, {
+              preferLocal,
               game,
               ocr: fromOcr,
               fuzzyPool: ocrFuzzyPool,
+              itemClass: item.itemClass || null,
+              baseType: item.baseType || null,
+              itemName: item.name || item.tradeName || null,
               exactOnly
             });
-            if (runeStat) {
-              let rune = effective.matrix?.rune || null;
-              if (!rune) {
-                try {
-                  rune = getMatrixEngine(game).runeInfo(effective.text, effective.values);
-                } catch {
-                  rune = null;
-                }
-              }
-              return {
-                mod: {
-                  ...effective,
-                  type: 'rune',
-                  label: 'rune',
-                  matrix: { ...(effective.matrix || {}), rune }
-                },
-                stat: runeStat
-              };
-            }
-          }
-          if (effective.statId) {
-            const stat = stats.byId.get(effective.statId);
-            return {
-              mod: effective,
-              // A layout stat id comes from an actual GGG listing, so it is
-              // valid even when the local stat table has not cached this
-              // unique-only stat yet.
-              stat: stat
-                ? { id: stat.id, text: stat.text, type: effective.type, confidence: 'exact' }
-                : {
-                    id: effective.statId,
-                    text: effective.text,
-                    type: effective.type,
-                    confidence: 'exact'
-                  }
-            };
-          }
-          return {
-            mod: effective,
-            presence: Boolean(effective.unscalable && !effective.values?.length && !effective.bounds),
-            // Pure Talent and similar uniques print one combined trade stat
-            // ("While your Passive Skill Tree connects…") with no individual
-            // effect filters. Keep every effect line visible as read-only.
-            stat: effective.condition
-              ? null
-              : (() => {
-                  // The matrix uses the POB data's own trade hashes and, with
-                  // item base tags, disambiguates identical stat texts (wand /
-                  // staff / focus "#% more Spell Damage"). Prefer that ID when
-                  // it exists in the current game's trade stat table; the text
-                  // resolver remains the fallback for legacy/unknown rows.
-                  const matrixId = effective.matrix?.tradeStatId;
-                  const contextOnlyName = /^(?:Dusk Vigil|Ashcaller|The Searing Touch)$/i.test(
-                    String(item.name || item.tradeName || '').trim()
-                  );
-                  const matrixEntry = matrixId ? stats.byId.get(matrixId) : null;
-                  const preserveSearchSource =
-                    game === 'poe2' && SOURCE_SPECIFIC_SEARCH_TYPES.has(effective.type);
-                  if (
-                    !preserveSearchSource &&
-                    !contextOnlyName &&
-                    matrixEntry &&
-                    matrixEntryAllowed(effective, matrixEntry) &&
-                    normalizeStat(matrixEntry.text) === normalizeStat(effective.text)
-                  ) {
-                    const entry = matrixEntry;
-                    return {
-                      id: entry.id,
-                      text: entry.text,
-                      type: entry.type || effective.type,
-                      confidence: 'exact'
-                    };
-                  }
-                  return resolveMod(effective, stats.index, effective.type, {
-                    preferLocal,
-                    game,
-                    ocr: fromOcr,
-                    fuzzyPool: ocrFuzzyPool,
-                    itemClass: item.itemClass || null,
-                    baseType: item.baseType || null,
-                    itemName: item.name || item.tradeName || null,
-                    exactOnly
-                  });
-                })()
-          };
+          })()
+    };
   };
 
   let resolutions = eligibleMods.length
