@@ -113,6 +113,7 @@ test('unique knowledge validation attaches pool facts and surfaces an unknown pr
     rated: 3,
     maxed: 1,
     fixed: 1,
+    complex: 0,
     averageQuality: 0.556
   });
   assert.deepEqual(
@@ -232,4 +233,13 @@ test('comparable listing rolls classify printed numbers without claiming desirab
   assert.ok(view.includes('listing.rollComparison?.compared'));
   assert.ok(view.includes('printed rolls higher'));
   assert.ok(view.includes('not a desirability or value ranking'));
+});
+
+test('multi-range unique lines are never given a misleading single first-roll rating', () => {
+  const facts = fs.readFileSync(new URL('../src/main/trade/intelligence.js', import.meta.url), 'utf8');
+  const view = fs.readFileSync(new URL('../src/renderer/js/views/price.js', import.meta.url), 'utf8');
+  assert.ok(facts.includes('rangeList.length === 1 ? rangeList[0] : null'));
+  assert.ok(facts.includes('complex: rangeList.length > 1'));
+  assert.ok(view.includes('complex line'));
+  assert.ok(view.includes('not roll-rated'));
 });

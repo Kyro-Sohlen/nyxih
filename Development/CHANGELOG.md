@@ -1,5 +1,17 @@
 # Changelog
 
+## Release 1.0.73 — round 5b: correctness guard for multi-range unique roll display
+
+- Fixed misleading valuation facts for multi-part/multi-range unique lines:
+  only pool modifiers with exactly one stored range are given a numeric
+  quality/isMax rating. Lines with multiple ranges are marked `complex` and
+  not rated; range-less fixed lines keep `fixed:true`.
+- `rollSummary` now reports `complex` separately; fixed count no longer counts
+  complex lines as fixed. UI says `complex line — not roll-rated` instead of
+  inventing a first-value/first-range comparison.
+- Heart unaffected (all four rows single/fixed): rated3/maxed1/fixed1/
+  complex0/averageQuality0.556. Added guard regression.
+
 ## Release 1.0.72 — round 5a: show printed-roll direction on each listing row
 
 - Listing rows now show a compact chip from `rollComparison` when comparable

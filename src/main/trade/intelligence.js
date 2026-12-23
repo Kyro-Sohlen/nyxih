@@ -56,7 +56,8 @@ function uniquePoolFacts(item, game) {
     const poolModifier = normalized ? accepted.get(normalized) : null;
     if (poolModifier) {
       matched.push(modifier.text);
-      const range = (poolModifier.ranges || [])[0];
+      const rangeList = Array.isArray(poolModifier.ranges) ? poolModifier.ranges : [];
+      const range = rangeList.length === 1 ? rangeList[0] : null;
       const actualMatch = String(modifier.text || '').match(/-?\d+(?:\.\d+)?/);
       const actual = actualMatch ? Number(actualMatch[0]) : null;
       const min = Number.isFinite(range?.min) ? range.min : null;
@@ -70,7 +71,10 @@ function uniquePoolFacts(item, game) {
         min,
         max,
         quality: quality === null ? null : Math.round(quality * 1000) / 1000,
-        isMax: quality !== null && quality === 1
+        isMax: quality !== null && quality === 1,
+        rated: range !== null,
+        fixed: rangeList.length === 0,
+        complex: rangeList.length > 1
       });
   } else if (normalized) unknown.push(modifier.text);
   }
@@ -78,7 +82,8 @@ function uniquePoolFacts(item, game) {
   const rollSummary = {
     rated: ratedRolls.length,
     maxed: ratedRolls.filter((roll) => roll.isMax).length,
-    fixed: rolls.filter((roll) => roll.quality === null && roll.actual !== null).length,
+    fixed: rolls.filter((roll) => roll.fixed && roll.actual !== null).length,
+    complex: rolls.filter((roll) => roll.complex).length,
     averageQuality: ratedRolls.length
       ? Math.round((ratedRolls.reduce((sum, roll) => sum + roll.quality, 0) / ratedRolls.length) * 1000) / 1000
       : null

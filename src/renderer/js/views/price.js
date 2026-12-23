@@ -1187,7 +1187,9 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
          ${knownRolls.map((roll) => {
            const values = roll.min !== null && roll.max !== null
              ? `${esc(roll.actual)} / ${esc(roll.min)}–${esc(roll.max)}${roll.isMax ? ' · MAX' : ''}`
-             : `${esc(roll.actual)} fixed`;
+             : roll.fixed
+               ? `${esc(roll.actual)} fixed`
+               : `${esc(roll.complex ? 'complex line' : 'unrated')} — not roll-rated`;
            return `<div class="unique-roll-row"><span class="unique-roll-text">${esc(roll.text)}</span><span class="unique-roll-values">${values}</span></div>`;
          }).join('')}
        </div>`
