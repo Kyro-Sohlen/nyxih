@@ -1,0 +1,77 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { parseItem } = require('../src/main/trade/item-parser.js');
+const { priceCheck } = require('../src/main/trade/client.js');
+
+const UNDYING = `Item Class: Jewels
+Rarity: Unique
+Undying Hate
+Timeless Jewel
+--------
+Limited to: 1 Historic
+Radius: Very Large
+--------
+Item Level: 83
+--------
+Glorifying the defilement of 9765 souls in tribute to Amanamu
+Passives in radius are Conquered by the Abyssals
+Desecration makes this item unstable
+Historic
+--------
+They believed themselves driven by necessity,
+but that desperation made them monstrous.
+--------
+Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket.
+Can be Desecrated 4 Times.
+Item becomes Unstable when Desecrated
+--------
+Note: ~b/o 80 divine`;
+
+test('numberless unique info lines are preserved, never silently dropped', () => {
+  const parsed = parseItem(UNDYING, { game: 'poe2' });
+  assert.equal(parsed.ok, true);
+  const texts = parsed.item.mods.map((mod) => mod.text);
+  for (const expected of [
+    'Passives in radius are Conquered by the Abyssals',
+    'Desecration makes this item unstable',
+    'Historic',
+    'Can be Desecrated 4 Times.',
+    'Item becomes Unstable when Desecrated'
+  ]) assert.ok(texts.includes(expected), `preserved: ${expected}`);
+});
+
+test('any numberless line inside a modifier block is retained for matching/unmatched reporting', () => {
+  const raw = UNDYING.replace('Historic\n--------', 'Historic\nSome future unique conditional effect\n--------');
+  const parsed = parseItem(raw, { game: 'poe2' });
+  assert.ok(parsed.item.mods.some((mod) => mod.text === 'Some future unique conditional effect'));
+});
+
+test('a rare jewel with unusual parsed stats never opens with all filters disabled', async () => {
+  const raw = `Item Class: Jewels
+Rarity: Rare
+Ghoul Heart
+Time-Lost Sapphire
+--------
+Radius: Small
+--------
+Item Level: 80
+--------
+Small Passive Skills in Radius also grant 2% increased Cold Damage
+Small Passive Skills in Radius also grant Damage Penetrates 2% Cold Resistance
+21% increased Effect of Small Passive Skills in Radius
+Notable Passive Skills in Radius also grant 4% increased Skill Effect Duration
+--------
+Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket.`;
+  const preview = await priceCheck({
+    itemText: raw, league: 'Conquerors of Wraeclast', game: 'poe2',
+    cacheDir: path.join(process.cwd(), '.smoke', 'cache'), previewOnly: true
+  });
+  assert.equal(preview.ok, true);
+  assert.ok(preview.filters.length >= 4);
+  assert.equal(preview.item.mods[0].type, 'explicit', 'unannotated PoE2 line is not misclassified as implicit');
+  assert.ok(preview.filters.every((filter) => filter.enabled), 'every resolved jewel stat filter enabled by default');
+});

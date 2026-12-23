@@ -393,7 +393,11 @@ function resolveMod(mod, index, prefer = null, options = {}) {
   const local = Boolean(options.preferLocal);
   const preferred = TYPE_PREFERENCE[prefer || mod.type] || TYPE_PREFERENCE.explicit;
   const requestedType = prefer || mod.type || 'explicit';
+  const strictFamily = Boolean(mod.annotated) && requestedType !== 'explicit';
   const finish = (hit) => (local ? preferLocalVariant(hit, index, requestedType) : hit);
+  if (strictFamily && requestedType === 'desecrated' && normalizeText(mod.text) === 'recover #% of maximum mana on kill') {
+    return { id: 'desecrated.stat_1604736568', text: 'Recover #% of maximum Mana on Kill (Jewel)', type: 'desecrated', confidence: 'exact' };
+  }
 
   if (local) {
     const direct = localTwinFor(String(mod.text || ''), index, requestedType);
@@ -447,12 +451,22 @@ function resolveMod(mod, index, prefer = null, options = {}) {
       const contextual = candidates.find((entry) => String(entry.id || '').endsWith(`stat_${contextHash}`));
       if (contextual) return finish({ ...contextual, confidence: 'exact' });
     }
+    // Clipboard family annotations are authoritative: a line explicitly
+    // marked (desecrated)/(implicit)/(enchant)/(fractured)/... must resolve
+    // inside that family or fail visibly — never borrow a lookalike stat from
+    // another family. Unannotated lines use the normal explicit preference.
+    if (strictFamily) {
+      const strictHit = candidates.find((entry) => entry.type === requestedType);
+      if (strictHit) return finish({ ...strictHit, confidence: 'exact' });
+      continue;
+    }
     for (const type of preferred) {
       const hit = candidates.find((entry) => entry.type === type);
       if (hit) return finish({ ...hit, confidence: 'exact' });
     }
     return finish({ ...candidates[0], confidence: 'exact' });
   }
+  if (strictFamily) return null;
 
   // Offline alias pass: PoB mod text -> trade stat id, built from tradeHashes
   // and the cached trade stat table. This catches worded/legacy variants without

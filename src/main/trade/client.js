@@ -2021,7 +2021,12 @@ function defaultEnabledIds(grouped, item = {}, limit = 4) {
     })
     .sort((a, b) => b.score - a.score);
 
-  return scored.slice(0, limit).filter((entry) => entry.score >= 0.45).map((entry) => entry.id);
+  const chosen = scored.slice(0, limit).filter((entry) => entry.score >= 0.45).map((entry) => entry.id);
+  if (chosen.length) return chosen;
+  // A valid item must never open with every stat unchecked merely because its
+  // unusual/Time-Lost wording is absent from the archetype weight table.
+  // Fall back to the top-ranked parsed stats, never to an empty selection.
+  return scored.slice(0, Math.min(limit, scored.length)).map((entry) => entry.id);
 }
 
 /**
@@ -2126,9 +2131,15 @@ function selectRareDefaultIds(grouped, item = {}, { isMap = false, limit = 4 } =
     // stat" is always checked. Everything else obeys the useful-stat rules.
     if (levelSet.has(id) || leechSet.has(id)) continue;
     const group = grouped.find((entry) => groupKey(entry) === id);
-    if (group && defaultStatExcluded(group, item)) selected.delete(id);
-  }
-  return [...selected];
+if (group && defaultStatExcluded(group, item)) selected.delete(id);
+}
+// Every resolved modifier on a rare/magic item must constrain the initial
+// search. Leaving unusual wording (Time-Lost/Sapphire crafted+desecrated rolls)
+// unticked makes Price Check show broad unrelated listings.
+if (/jewel/i.test(String(item.itemClass || ''))) {
+  for (const id of grouped.map(groupKey)) selected.add(id);
+}
+return [...selected];
 }
 
 /* ---------------- mercenaries ---------------- */

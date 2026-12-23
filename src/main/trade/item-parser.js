@@ -654,6 +654,15 @@ function parseItem(raw, { game = 'poe1' } = {}) {
       // numberless corruption outcomes such as "Glancing Blows" survive even
       // when they sit alone in their own implicit block.
       if (!advanced && !/\d/.test(trimmed) && !/^[+-]/.test(trimmed)) {
+        // If a section contains at least one clear modifier line, every other
+        // line in that same mod block is part of the clipboard's stat block.
+        // Numberless lines (conditional rules, keyword lines, unique effects)
+        // must be carried through for resolution/visible-unmatched rather than
+        // silently discarded by the numeric heuristic.
+        const sectionHasModSignal = item.rarity === 'unique' && sections[index].some((candidate) => {
+          const lineText = candidate.trim();
+          return /\d/.test(lineText) || /^[+-]/.test(lineText) || NUMBERLESS_MOD.test(lineText);
+        });
         const knownPoe1Mod = game === 'poe1' && poeDb.classifyText(trimmed).length > 0;
         const corruptedImplicitBlock = Boolean(item.corrupted) && index === modStart;
         // Logbook areas can print numberless identity lines such as
@@ -661,11 +670,19 @@ function parseItem(raw, { game = 'poe1' } = {}) {
         // trade presence filter can be built.
         const logbookNumberless =
           game === 'poe1' && /^Area contains an additional .+/i.test(trimmed);
+        // PoE2 unique metadata/effect lines are printed inside the modifier
+        // block without numbers (Timeless jewels: Historic, Conquest,
+        // instability; desecration info). They are part of the clipboard
+        // information and must be retained for explicit matched/unmatched
+        // reporting instead of silently disappearing.
+        const uniqueInfoLine = /^(?:Passives in radius are Conquered by\b|Desecration makes this item unstable$|Historic$|Can be Desecrated \d+ Times\.?$|Item becomes Unstable when Desecrated$|Grants (?:Lesser|Moderate|Greater) .+ Affinity$)/i.test(trimmed);
         if (
           !NUMBERLESS_MOD.test(trimmed) &&
           !knownPoe1Mod &&
           !corruptedImplicitBlock &&
-          !logbookNumberless
+          !logbookNumberless &&
+          !uniqueInfoLine &&
+          !sectionHasModSignal
         ) {
           continue;
         }
@@ -702,7 +719,7 @@ function parseItem(raw, { game = 'poe1' } = {}) {
         (item.twiceCorrupted && implicitSection) ||
         (item.corrupted && implicitSection && !advanced) ||
         specialImplicit ||
-        (useBaseImplicit ? implicitLeft > 0 : firstModLine)
+        (useBaseImplicit ? implicitLeft > 0 : firstModLine && game !== 'poe2')
           ? 'implicit'
           : null;
       if (useBaseImplicit && implicitLeft > 0) implicitLeft -= 1;
@@ -718,6 +735,7 @@ function parseItem(raw, { game = 'poe1' } = {}) {
           suffixType ||
           sectionType ||
           (socketedSupport ? 'support' : currentHeader ? currentHeader.type : 'explicit'),
+        annotated: Boolean(suffixMatch),
         values,
         bounds,
         unscalable,
