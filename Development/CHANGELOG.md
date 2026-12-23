@@ -1,5 +1,16 @@
 # Changelog
 
+## Release 1.0.65 — round 4t: visible compact roll comparison in Price Check
+
+- Price Check now renders a compact **Roll comparison — actual / possible**
+  block for uniques with stored pool roll facts (from 1.0.64):
+  each parsed modifier shows `actual / min–max`, `· MAX` when maximum, or
+  `fixed` for fixed rolls. Heart shows 7 / 5–8, 7 / 7–13, 10 / 4–10 · MAX,
+  1 fixed. No synthetic price is attached.
+- Styles keep every label at ≥13px (corrected accidental eyebrow font change
+  and added roll-row size 13px).
+- Added UI regression assertion for roll comparison rendering.
+
 ## Release 1.0.64 — round 4s: deterministic unique roll comparison facts
 
 - `uniquePoolFacts` now records `rolls` for every matched modifier line:

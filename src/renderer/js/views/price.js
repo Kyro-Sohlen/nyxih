@@ -1163,6 +1163,20 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
   ]
     .filter(Boolean)
     .join('');
+  const knownRolls = Array.isArray(result.intelligence?.uniquePool?.rolls)
+    ? result.intelligence.uniquePool.rolls.filter((roll) => roll && roll.actual !== null)
+    : [];
+  const rollsHtml = knownRolls.length
+    ? `<div class="unique-roll-comparison" aria-label="Unique roll comparison">
+         <div class="stat-section-label">Roll comparison — actual / possible</div>
+         ${knownRolls.map((roll) => {
+           const values = roll.min !== null && roll.max !== null
+             ? `${esc(roll.actual)} / ${esc(roll.min)}–${esc(roll.max)}${roll.isMax ? ' · MAX' : ''}`
+             : `${esc(roll.actual)} fixed`;
+           return `<div class="unique-roll-row"><span class="unique-roll-text">${esc(roll.text)}</span><span class="unique-roll-values">${values}</span></div>`;
+         }).join('')}
+       </div>`
+    : '';
 
   return `
     <section class="card">
@@ -1177,6 +1191,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
         </div>
       </div>
       <div class="stat-divider"></div>
+      ${rollsHtml}
       <div class="stat-list">${rows}</div>
       ${
         Array.isArray(result.unmatched) && result.unmatched.length

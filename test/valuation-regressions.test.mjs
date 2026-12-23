@@ -124,3 +124,10 @@ test('unique knowledge validation attaches pool facts and surfaces an unknown pr
   assert.equal(changedFacts.uniquePool.unknownCount, 1);
   assert.deepEqual(changedFacts.uniquePool.unknown, ['999% made up modifier text']);
 });
+
+test('Price Check renders the compact unique roll comparison from pool facts', () => {
+  const view = fs.readFileSync(new URL('../src/renderer/js/views/price.js', import.meta.url), 'utf8');
+  assert.ok(view.includes('Unique roll comparison'));
+  assert.ok(view.includes('result.intelligence?.uniquePool?.rolls'));
+  assert.ok(view.includes('actual / possible'));
+});

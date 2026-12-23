@@ -4081,3 +4081,27 @@
   padding: 8px 10px;
   font-size: 13px;
 }
+
+/* Compact unique roll comparison (actual printed value vs stored pool range). */
+.unique-roll-comparison {
+  margin: 0 0 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--line, rgba(255,255,255,.12));
+  border-radius: 8px;
+  background: rgba(255,255,255,.025);
+}
+.unique-roll-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 0;
+  font-size: 13px;
+}
+.unique-roll-text { color: var(--muted, #aaa); min-width: 0; }
+.unique-roll-values {
+  flex: 0 0 auto;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
