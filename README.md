@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.96
+
+Released 2026-12-23.
+
+- **Flask enchant defaults:** enchant rows on flasks are no longer ticked by default unless the flask has the `Gains no Charges during Effect` enchant. Other flask defaults are unchanged.
+
 ## Status: 1.0.95
 
 Released 2026-12-23.

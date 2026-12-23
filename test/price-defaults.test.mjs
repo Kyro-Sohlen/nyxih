@@ -41,6 +41,32 @@ test('rune values resolve to the right rune tier', () => {
   assert.equal(ambiguous.tier, 'ambiguous');
 });
 
+test('flask enchant defaults require an Enkindling enchant', () => {
+  const item = { itemClass: 'Life Flasks', baseType: 'Divine Life Flask', rarity: 'rare' };
+  const topTier = group('explicit.stat_flask_life', '#% increased effect', {
+    tier: 1,
+    roll: 25,
+    mods: [{ type: 'explicit', label: 'prefix' }]
+  });
+  const enchant = group('enchant.stat_instilled', 'Used when Charges reach full', {
+    roll: 1,
+    mods: [{ type: 'enchant', label: 'enchant' }]
+  });
+  const enkindling = group('enchant.stat_4123533923', 'Gains no Charges during Effect', {
+    roll: 0,
+    mods: [{ type: 'enchant', label: 'enchant' }]
+  });
+  const withoutEnkindling = new Set(
+    selectRareDefaultIds([topTier, enchant], item)
+  );
+  assert.equal(withoutEnkindling.has('enchant.stat_instilled'), false);
+  assert.equal(withoutEnkindling.has('explicit.stat_flask_life'), true);
+  const withEnkindling = new Set(
+    selectRareDefaultIds([topTier, enchant, enkindling], item)
+  );
+  assert.equal(withEnkindling.has('enchant.stat_instilled'), true);
+});
+
 test('basic rune stats are not default-ticked; high-tier runes and soul cores are', () => {
   const low = group('rune-low', 'Adds # to # Lightning Damage', {
     runeInfo: { name: 'Lesser Storm Rune', tier: 'lesser' },

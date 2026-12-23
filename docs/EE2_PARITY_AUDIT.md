@@ -83,6 +83,9 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   clipboard carries them;
 - normal (white) PoE2 Charms now default-enable every resolved implicit filter,
   matching the category-style all-filters behaviour for Charms;
+- flask enchant rows are excluded from the default selection unless the
+  flask carries the Enkindling-style `Gains no Charges during Effect` enchant
+  (`enchant.stat_4123533923`); other flask defaults stay unchanged;
 - trailing advanced option text in parentheses (for example a Timeless
   tribute ending `Amanamu(Amanamu-Ulaman)`) now falls back to the exact
   official optionized stat stem after the full parenthesised text fails;
@@ -122,9 +125,10 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   trailing option-parenthesis fallback and the most common worded rules above,
   but not every EE2 matcher.
 - **Pseudo/category detail gaps:** full pseudo aggregation (attribute→life/
-  mana conversion and multi-pseudo sources), map default rules, flask
-  enchant gating, cluster-jewel passive count brackets and ilvl brackets,
-  property-row enable gates and the Mageblood unique preset are not ported.
+  mana conversion and multi-pseudo sources), map default rules, remaining
+  flask default rules beyond enchant gating, cluster-jewel passive count
+  brackets and ilvl brackets, property-row enable gates and the Mageblood
+  unique preset are not ported.
 - **Full parser/filter diff** of `advanced-mod-desc.ts`, `Parser.ts`,
   `create-stat-filters.ts` and pseudo modules remains to be completed. No
   full-EE2-parity claim is made.

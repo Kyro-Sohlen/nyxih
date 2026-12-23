@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.95 (2026-12-23)
+**Status:** current as of 1.0.96 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.96 highlights (2026-12-23)
+
+- **Flask enchant default gating:** flask enchant rows stay unticked unless an
+  Enkindling-style `Gains no Charges during Effect` enchant is present.
 
 ## 1.0.95 highlights (2026-12-23)
 

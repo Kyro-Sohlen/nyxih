@@ -2136,10 +2136,27 @@ if (group && defaultStatExcluded(group, item)) selected.delete(id);
 // Every resolved modifier on a rare/magic item must constrain the initial
 // search. Leaving unusual wording (Time-Lost/Sapphire crafted+desecrated rolls)
 // unticked makes Price Check show broad unrelated listings.
-if (/jewel|flask|charm|relic/i.test(String(item.itemClass || ''))) {
-  for (const id of grouped.map(groupKey)) selected.add(id);
-}
-return [...selected];
+  if (/jewel|flask|charm|relic/i.test(String(item.itemClass || ''))) {
+    for (const id of grouped.map(groupKey)) selected.add(id);
+  }
+  // Flask enchantments (instilling/harvest) are not meaningful unless the
+  // flask has an Enkindling-style "Gains no Charges during Effect" enchant.
+  // Keep the rest of the flask defaults; only drop enchant rows.
+  if (/flask/i.test(String(item.itemClass || ''))) {
+    const usedEnkindling = grouped.some(
+      (group) =>
+        group.id === 'enchant.stat_4123533923' ||
+        (group.mods || []).some((mod) => /^Gains no Charges during Effect$/i.test(mod.text || ''))
+    );
+    if (!usedEnkindling) {
+      for (const group of grouped) {
+        if ((group.mods || []).some((mod) => mod.type === 'enchant')) {
+          selected.delete(groupKey(group));
+        }
+      }
+    }
+  }
+  return [...selected];
 }
 
 /* ---------------- mercenaries ---------------- */

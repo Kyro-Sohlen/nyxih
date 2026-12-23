@@ -1,5 +1,15 @@
 # Changelog
 
+## Release 1.0.96 — flask enchant default gating
+
+- Flask enchant rows (instilling/harvest) are now excluded from the default
+  selection unless the flask has an Enkindling-style
+  `Gains no Charges during Effect` enchant (`enchant.stat_4123533923`). The
+  rest of the flask defaults (including all resolved jewel/flask rows) are
+  unchanged.
+- Added a `selectRareDefaultIds` regression with and without Enkindling.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.0.95 — conditional Deflection wording alias
 
 - Added the conditional wording `#% to amount of Damage Prevented by
