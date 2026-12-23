@@ -1,9 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.1.3** — published 2026-12-23 21:14:41 UTC; release commit **`e187fb27`**, annotated tag **`v1.1.3`**. CI run **51438653309** succeeded.
-**Published assets:** `Nyxih-1.1.3-setup.exe` **183,132,523 bytes**, `Nyxih-1.1.3-portable.exe` **166,648,296 bytes**, blockmap 192,342, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.3>.
-**Installed app:** **1.1.3.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.3-setup.exe` (183,117,793 bytes). Fresh isolated smoke: exit 0, `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 246/44 ms; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.1.4** — published 2026-12-23 21:31:22 UTC; release commit **`3d4f0017`**, annotated tag **`v1.1.4`**. CI run **51441785954** succeeded.
+**Published assets:** `Nyxih-1.1.4-setup.exe` **183,133,972 bytes**, `Nyxih-1.1.4-portable.exe` **166,652,546 bytes**, blockmap 192,389, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.4>.
+**Installed app:** **1.1.4.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.4-setup.exe` (183,119,046 bytes). First fresh-profile smoke hit Builds-import timing flake; fresh-profile rerun passed `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 200/32 ms; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.1.4: second stat-handling audit
+
+- Fixed subagent-confirmed PoE2 gaps: Flask/Charm `(Flask)`/`(Charm)` Duration qualifiers and context; **Overseer Tablet** Strongbox and Azmeri Spirit vs ordinary bulk-count; Tower Augmentation Gold/Rarity/Experience selectors; 7 negated wordings (lose life/mana on block, life on kill, treat resistance higher, removes life per enemy hit, fewer enemies to surround, shorter timing window) with negative rolls.
+- Fixed PoE1 pseudo gaps: All Resistances (3× elemental, 1× chaos), fire/cold/lightning+chaos dual contributions, All Attributes/Strength+Dexterity+Intelligence hybrids feeding individual totals, and PoE1 0.5× Life/Mana per Strength/Intelligence (PoE2 keeps 2×).
+- **Verified:** 778/778 tests, audit 129/129, validate 2/31 warnings, live 9481/9481 + 18459/18459 zero gaps; CI 51441785954 success; setup 183,133,972 matches latest.yml; local 183,119,046 installed 1.1.4.0; smoke rerun `SMOKE_OK`, 0 renderer errors; state restored.
+- **Remaining known:** 55 EE2 negate matchers (mostly map-mod alternate wordings) still exact-miss and stay unmatched, not mis-signed; Mageblood preset/map-flask defaults remain. Release notes neutral.
 
 ## 2026-12-23 — Release 1.1.3: stat-handling double-check
 

@@ -18,8 +18,25 @@
   Elemental and 1× to total Chaos; elemental+Chaos hybrids feed both totals;
   all-Attributes and attribute hybrids feed individual attribute totals;
   Strength/Intelligence add 0.5 Life/Mana in PoE1 (2× remains PoE2-only).
-- Added context, negated-wording and PoE1 pseudo regressions. **Verification
-  and release record appended below.** No full parity claim.
+- Added context, negated-wording and PoE1 pseudo regressions.
+- **Verification (pre-release):** full suite **778/778**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 9481/9481 and PoE1 18459/18459, zero gaps. Second audit
+  closed all subagent high findings; 55 EE2 negate matchers remain exact
+  misses (documented).
+- **Release record:** release commit **`3d4f0017`**; tag **`v1.1.4`**; CI
+  run [51441785954](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51441785954)
+  succeeded; release published 2026-12-23 21:31:22 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.4>. Assets: setup
+  **183,133,972 bytes** SHA-512
+  `RgZyY5KOGsf2IGUaMCuTP5d6s29ZvpX4F+a1ZAJIfiZkkeeZ3+MRzf/Y/R2CSYBxN+bQ1mNyE7OhFOZb3OJnmQ==`
+  (matches latest.yml), portable **166,652,546 bytes**, blockmap **192,389**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,119,046 bytes** installed
+  1.1.4.0; packaged stats.js/pseudo.js/client.js byte-match. First fresh-profile
+  smoke hit the known Builds-import timing flake; a fresh-profile rerun passed
+  `SMOKE_OK`, no `SMOKE_FAIL`, 0 renderer errors, Price 200/32 ms; state
+  restored Regex 2 files and settings byte-identical. No full parity claim.
 
 ## Release 1.1.3 — stat-handling double-check and official-template round-trip audit
 

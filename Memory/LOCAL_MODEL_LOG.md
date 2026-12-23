@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.1.4: second stat-handling audit
+- **Task / why:** Follow-up audit found concrete PoE2 context and wording gaps and PoE1 pseudo gaps; fixed all high findings.
+- **Changed:** stats.js class-qualified Flask/Charm durations; Overseer Strongbox/Azmeri selectors; Tower Augmentation selectors; 7 negate wordings. pseudo.js/client.js: All Resistances→elemental/chaos, elemental+chaos dual, attribute hybrids, PoE1 .5 life/mana per attribute. Added context, negate and PoE1 pseudo regressions.
+- **Verified:** full **778/778**, audit **129/129**, validate 2/31, live 9481/9481+18459/18459 zero gaps. CI 51441785954 success; setup 183,133,972 matches latest.yml, portable 166,652,546, blockmap 192,389; local 183,119,046 installed 1.1.4.0; packaged files match; rerun smoke `SMOKE_OK`, rendererErrors [], Price 200/32 ms; state restored.
+- **Commit / push:** release **`3d4f0017`**, tag **`v1.1.4`**, pushed; record follows.
+- **Open:** 55 unresolved EE2 negate matchers (mostly map alternate wordings, unmatched not mis-signed); Mageblood preset/map-flask defaults.
+
 ## 2026-12-23 — Release 1.1.3: stat-handling double-check
 - **Task / why:** Round-trip every official stat template and compare stat handling both games.
 - **Changed:** `stats.js` canonical-equal OR alternatives widened to case/plus variants; socketed support fallback respects implicit/scourge family and attaches same-family alternatives; added `sanctum` preference. Added 2 synthetic tests and dictionary audit doc.
