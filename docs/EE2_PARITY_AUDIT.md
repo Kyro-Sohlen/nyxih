@@ -55,7 +55,8 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
 - additional EE2 `select` twins are context-exact: weapon vs non-weapon
   Attack Speed, Critical Hit Chance, Accuracy and all Attributes; armour vs
   other Armour/Evasion/Energy Shield/Block; Flask/Charm Duration; and
-  Overseer Tablet vs general additional Essence/Shrine;
+  Overseer Tablet vs general additional Essence/Shrine; Belt vs non-Belt
+  `Has # Charm Slot(s)`;
 - common worded fixed values (`Always Poison on Hit`, `Blind Enemies on Hit`,
   `Avoid <element> Damage from Hits`, `Gain a Power Charge on Critical Hit`)
   and a wider set of EE2 100%-chance aliases (Maim, Fork, Exposure, charge

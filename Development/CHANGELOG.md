@@ -1,5 +1,12 @@
 # Changelog
 
+## Release 1.0.88 — Belt vs non-Belt Charm Slot context selector
+
+- `Has # Charm Slot(s)` now uses EE2's context-exact stats: Belt
+  `explicit.stat_2582079000`, every other item class `explicit.stat_1416292992`.
+- Added synthetic regression assertions.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.0.87 — expanded EE2 worded fixed-value aliases
 
 - Extended `wordedValueStat` with additional EE2 100%-chance wordings:

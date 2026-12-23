@@ -515,7 +515,9 @@ test('weapon/armour/flask/tablet context selectors pick EE2-exact duplicate stat
     { id: 'explicit.stat_1256719186', text: '#% increased Duration' },
     { id: 'explicit.stat_2541588185', text: '#% increased Duration' },
     { id: 'explicit.stat_2162684861', text: 'Map contains an additional Essence' },
-    { id: 'explicit.stat_395808938', text: 'Map contains an additional Essence' }
+    { id: 'explicit.stat_395808938', text: 'Map contains an additional Essence' },
+    { id: 'explicit.stat_2582079000', text: 'Has # Charm Slot' },
+    { id: 'explicit.stat_1416292992', text: 'Has # Charm Slot' }
   ];
   const index = buildIndex([{ id: 'explicit', entries }]).byText;
   const resolve = (text, options) =>
@@ -534,4 +536,6 @@ test('weapon/armour/flask/tablet context selectors pick EE2-exact duplicate stat
     resolve('Map contains an additional Essence', { itemClass: 'Maps', baseType: 'Strand Map' }),
     'explicit.stat_395808938'
   );
+  assert.equal(resolve('Has 3 Charm Slots', { itemClass: 'Belts' }), 'explicit.stat_2582079000');
+  assert.equal(resolve('Has 3 Charm Slots', { itemClass: 'Rings' }), 'explicit.stat_1416292992');
 });
