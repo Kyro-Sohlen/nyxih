@@ -82,3 +82,27 @@ Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to r
   assert.equal(preview.item.mods[0].type, 'explicit', 'unannotated PoE2 line is not misclassified as implicit');
   assert.ok(preview.filters.every((filter) => filter.enabled), 'every resolved jewel stat filter enabled by default');
 });
+
+test('Heroic Tragedy Kalguur/Olroth combined stat resolves to optionized ID with deed minimum', async () => {
+  const raw = `Item Class: Jewels
+Rarity: Unique
+Heroic Tragedy
+Timeless Jewel
+--------
+Limited to: 1 Historic
+Radius: Very Large
+--------
+Item Level: 81
+--------
+Remembrancing 6179 songworthy deeds by the line of Olroth
+Passives in radius are Conquered by the Kalguur
+Historic
+--------
+Corrupted`;
+  const preview = await priceCheck({ itemText: raw, league: 'Conquerors of Wraeclast', game: 'poe2', cacheDir: path.join(process.cwd(), '.smoke', 'cache'), previewOnly: true });
+  assert.deepEqual(preview.filters.map((filter) => filter.id), ['explicit.stat_3418580811|23', 'explicit.stat_3787436548']);
+  assert.deepEqual(preview.unmatched, []);
+  const body = buildQuery(preview.item, preview.filters, { game: 'poe2', category: preview.category, exactBase: preview.exactBase });
+  const sent = body.query.stats.flatMap((group) => group.filters || []);
+  assert.deepEqual(sent.find((entry) => entry.id === 'explicit.stat_3418580811|23').value, { min: 6179 });
+});
