@@ -9,7 +9,23 @@
   when `# to maximum Mana` is present. Primary attribute rows remain.
 - Added a composite pseudo regression covering life, strength, mana and
   intelligence.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **773/773**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 9481/9481 and PoE1 18459/18459, zero gaps.
+- **Release record:** release commit **`090bdc7d`**; tag **`v1.1.2`**; CI
+  run [51434005691](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51434005691)
+  succeeded; release published 2026-12-23 20:50:49 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.2>. Assets: setup
+  **183,132,273 bytes** SHA-512
+  `emdqyGQhuXr7tss1KllQJgbtjUvOeTIKrno23rtHCZ1V1V54wnTpyJ19JcYJ08xc2AE3gcHx6SDDr+Nk2cgN9w==`
+  (matches latest.yml), portable **166,650,470 bytes**, blockmap **192,316**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,117,539 bytes** installed
+  1.1.2.0; packaged client.js/pseudo.js byte-match. First fresh-profile smoke
+  hit the known `SMOKE_FAIL N lens ignored a real click while the focus poll
+  was stale` timing flake; a corrected rerun on a recreated fresh profile
+  passed `SMOKE_OK`, 0 renderer errors, Price 219/40 ms (stderr 24,207 bytes).
+  State restored after the runs: Regex 2 files and settings byte-identical.
 
 ## Release 1.1.1 — reference-style property-row default gates
 

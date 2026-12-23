@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.1.2: PoE2 attribute-to-life/mana composite pseudo totals
+- **Task / why:** Implement composite pseudo conversion (Strength→Life, Intelligence→Mana).
+- **Changed:** `pseudo.js` adds `attributePseudoContributions`; `groupFilters` counts contributions in first pass and adds rolls to existing total Life/Mana pseudo groups in PoE2. Synthetic regression added.
+- **Verified:** full **773/773**, overlay audit **129/129**, validate 2/31 warnings, live dict 9481/9481+18459/18459 zero gaps, notes/diff clean. CI **51434005691** success; setup 183,132,273 SHA-512 matches latest.yml, portable 166,650,470, blockmap 192,316. Local NSIS 183,117,539 installed 1.1.2.0; client.js/pseudo.js match. First smoke hit N-lens timing flake; corrected fresh-profile rerun passed `SMOKE_OK`, rendererErrors [], Price 219/40 ms; state restored Regex/settings identical.
+- **Commit / push:** release **`090bdc7d`**, tag **`v1.1.2`**, pushed; record follows. Release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.2.
+- **Open:** Mageblood preset, remaining map/flask defaults. No backend change.
+
 ## 2026-12-23 — Release 1.1.1: reference-style property-row default gates
 - **Task / why:** Align property-row default enable gates with reference behavior.
 - **Changed:** `propertyFilterRows`: Block and Runic Ward false by default; weapon APS/Crit false; PDPS enabled only at >=67% total, EDPS at >=15%; attack-weapon Total DPS still on. Updated weapon-defaults and price-ggg tests; docs audit.

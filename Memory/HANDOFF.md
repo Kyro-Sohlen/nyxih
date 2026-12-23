@@ -1,9 +1,15 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.1.1** — published 2026-12-23 20:37:13 UTC; release commit **`36789997`**, annotated tag **`v1.1.1`**. CI run **51431391927** succeeded.
-**Published assets:** `Nyxih-1.1.1-setup.exe` **183,131,767 bytes**, `Nyxih-1.1.1-portable.exe` **166,650,706 bytes**, blockmap 192,361, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.1>.
-**Installed app:** **1.1.1.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.1-setup.exe` (183,116,970 bytes). Fresh isolated smoke: exit 0, `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 284/50 ms; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.1.2** — published 2026-12-23 20:50:49 UTC; release commit **`090bdc7d`**, annotated tag **`v1.1.2`**. CI run **51434005691** succeeded.
+**Published assets:** `Nyxih-1.1.2-setup.exe` **183,132,273 bytes**, `Nyxih-1.1.2-portable.exe` **166,650,470 bytes**, blockmap 192,316, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.2>.
+**Installed app:** **1.1.2.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.2-setup.exe` (183,117,539 bytes). First fresh-profile smoke flaked with the N-lens focus timing failure; corrected fresh-profile rerun passed `SMOKE_OK`, `rendererErrors: []`, Price 219/40 ms; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.1.2: PoE2 attribute-to-life/mana composite pseudo totals
+
+- `pseudo.js attributePseudoContributions` + `groupFilters` now add Strength (including Strength hybrids/all Attributes) at 2 Life per point to total Life and Intelligence (including hybrids/all Attributes) at 2 Mana per point to total Mana when the required `# to maximum Life`/`# to maximum Mana` pseudo group exists. Primary attribute rows remain.
+- Added synthetic composite pseudo test (life 50 + strength 20*2 = 90; mana 30 + intelligence 10*2 = 50). **Verified:** 773/773 tests, audit 129/129, validate 2/31 known warnings, live dictionaries 9481/9481 and 18459/18459 zero gaps; CI 51434005691 success; setup 183,132,273 hash matches latest.yml; local NSIS 183,117,539 installed 1.1.2.0; packaged client.js/pseudo.js match; rerun smoke `SMOKE_OK`, 0 renderer errors; state restored.
+- **Remaining:** Mageblood preset, remaining map/flask default details. Release notes neutral.
 
 ## 2026-12-23 — Release 1.1.1: reference-style property-row default gates
 
