@@ -248,8 +248,9 @@ function parseItem(raw, { game = 'poe1' } = {}) {
     typeLine: '',
     itemLevel: null,
     quality: null,
-    corrupted: false,
-    mirrored: false,
+  corrupted: false,
+  mirrored: false,
+  sanctified: false,
     sockets: [],
     socketGroups: [],
     links: 0,
@@ -540,7 +541,8 @@ function parseItem(raw, { game = 'poe1' } = {}) {
       item.corrupted = true;
       item.twiceCorrupted = true;
     }
-    if (/^Mirrored$/i.test(trimmed)) item.mirrored = true;
+  if (/^Mirrored$/i.test(trimmed)) item.mirrored = true;
+  if (/^Sanctified$/i.test(trimmed)) item.sanctified = true;
     const hiveblood = /^Requires\s+(\d+)\s*(?:\(unmet\)\s*)?Hiveblood/i.exec(trimmed);
     if (hiveblood) item.hiveblood = Number(hiveblood[1]);
     const grows = /Can grow into an? (.+?) item on the Genesis Tree/i.exec(trimmed);

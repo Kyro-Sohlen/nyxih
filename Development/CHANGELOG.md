@@ -1,5 +1,14 @@
 # Changelog
 
+## Release 1.0.84 — Sanctified and Mirrored item-state flags
+
+- PoE2's item-level `Sanctified` line is parsed into `item.sanctified` and sent
+  as `misc_filters.filters.sanctified: { option: "true" }`.
+- A parsed `Mirrored` item now sends `misc_filters.filters.mirrored: { option:
+  "true" }` in both games.
+- Added parser/query regression tests; **verification and release record
+  appended below**. No full parity claim.
+
 ## Release 1.0.83 — expanded EE2-aligned pseudo aggregation
 
 - `pseudo.js` now recognizes Strength, Dexterity, Intelligence, all-Attributes,

@@ -427,3 +427,40 @@ test('pseudo aggregation recognizes attribute, ES%, movement and chaos-combo rul
   assert.equal(pseudoFor('#% increased Movement Speed')?.id, 'pseudo.pseudo_increased_movement_speed');
   assert.equal(pseudoFor('#% to Fire and Chaos Resistances')?.id, 'pseudo.pseudo_total_chaos_resistance');
 });
+
+test('PoE2 item-level Sanctified flag is parsed and sent in the trade query', () => {
+  const parsed = parseItem(
+    [
+      'Item Class: Rings',
+      'Rarity: Rare',
+      'Test Band',
+      'Iron Ring',
+      '--------',
+      'Item Level: 80',
+      '--------',
+      'Sanctified',
+      '--------',
+      '10% increased Rarity of Items found'
+    ].join('\n'),
+    { game: 'poe2' }
+  );
+  assert.equal(parsed.item.sanctified, true);
+  const body = buildQuery(parsed.item, [], { game: 'poe2', category: 'accessory.ring' });
+  assert.deepEqual(body.query.filters?.misc_filters?.filters?.sanctified, { option: 'true' });
+});
+
+test('Mirrored item state is sent as a true misc filter', () => {
+  const body = buildQuery(
+    {
+      rarity: 'unique',
+      itemClass: 'Rings',
+      baseType: 'Ring',
+      name: "Kalandra's Touch",
+      mirrored: true,
+      mods: []
+    },
+    [],
+    { game: 'poe1', category: 'accessory.ring' }
+  );
+  assert.deepEqual(body.query.filters?.misc_filters?.filters?.mirrored, { option: 'true' });
+});

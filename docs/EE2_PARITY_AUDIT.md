@@ -58,6 +58,9 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
 - pseudo aggregation now also recognizes Strength, Dexterity, Intelligence,
   all-Attributes, increased maximum Energy Shield, increased Movement Speed
   and elemental+Chaos combination resistances (matching EE2's pseudo ids);
+- item-level `Sanctified` (PoE2) and `Mirrored` flags are parsed and sent as
+  true misc filters (`misc_filters.filters.sanctified` / `.mirrored`) when the
+  clipboard carries them;
 - `defaultAllSelected` is now a false-by-default Price Check setting wired
   through Settings → main IPC → `priceCheck`; when enabled every resolved stat
   filter is selected, matching EE2's opt-in behaviour;
@@ -78,8 +81,10 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   EE2 has exact vs pseudo presets and category-specific default gates. Nyxih
   still ticks every resolved unique group, more rare T1–T7 groups, and has
   different defaults for maps, enchant/anointment rows and flask rules. EE2
-  also filters clean/fractured, corrupted, mirrored and sanctified item
-  states differently. Changing those is a deliberate query-policy change.
+  also sends explicit clean/fractured/corrupted false filters and derives
+  state flags from more contexts; Nyxih only auto-sends true for parsed
+  Veiled, Sanctified (PoE2) and Mirrored, leaving the other state defaults
+  as a deliberate query-policy change.
 - **Ambiguous same-text stats still need context.** Several official stat IDs
   share a normalized text (for example PoE2 Spirit by item class, Dazes on
   Hit, Shield Mana on Kill, Allocates option pairs). EE2 disambiguates with

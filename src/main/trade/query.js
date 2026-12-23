@@ -230,6 +230,8 @@ function buildQuery(
   // one-click filter when the item actually carries the flag.
   if (miscFilters) {
     if (item.isVeiled) misc.veiled = { option: 'true' };
+    if (game === 'poe2' && item.sanctified) misc.sanctified = { option: 'true' };
+    if (item.mirrored) misc.mirrored = { option: 'true' };
     if (fracturedOnly) misc.fractured_item = { option: 'true' };
     if (nonCorruptedOnly) {
       misc.corrupted = { option: 'false' };
