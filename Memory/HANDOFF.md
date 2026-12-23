@@ -1,9 +1,15 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.1.0** — published 2026-12-23 20:24:09 UTC; release commit **`1585752b`**, annotated tag **`v1.1.0`**. CI run **51428848855** succeeded.
-**Published assets:** `Nyxih-1.1.0-setup.exe` **183,131,634 bytes**, `Nyxih-1.1.0-portable.exe` **166,651,312 bytes**, blockmap 192,385, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.0>.
-**Installed app:** **1.1.0.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.0-setup.exe` (183,116,882 bytes). Fresh isolated smoke: exit 0, `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 271/43 ms; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.1.1** — published 2026-12-23 20:37:13 UTC; release commit **`36789997`**, annotated tag **`v1.1.1`**. CI run **51431391927** succeeded.
+**Published assets:** `Nyxih-1.1.1-setup.exe` **183,131,767 bytes**, `Nyxih-1.1.1-portable.exe` **166,650,706 bytes**, blockmap 192,361, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.1>.
+**Installed app:** **1.1.1.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.1-setup.exe` (183,116,970 bytes). Fresh isolated smoke: exit 0, `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 284/50 ms; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.1.1: reference-style property-row default gates
+
+- Property rows now follow reference gates: Block and Runic Ward off by default; weapon Attack Speed/Crit off; physical DPS on only at >=67% of total and elemental DPS at >=15%; attack-weapon Total DPS stays on. Updated weapon-default and magic-weapon test expectations.
+- **Verified:** 772/772 tests, audit 129/129, validate 2/31 known warnings, live dictionaries 9481/9481 and 18459/18459 zero gaps; CI 51431391927 success; setup 183,131,767 hash matches latest.yml; local NSIS 183,116,970 installed 1.1.1.0; smoke contains `SMOKE_OK` and no `SMOKE_FAIL`, 0 renderer errors; state restored Regex/settings identical.
+- **Remaining:** composite pseudo (attribute→life/mana), Mageblood preset, remaining map/flask default details. Release notes neutral.
 
 ## 2026-12-23 — Release 1.1.0: reference-style unique default selection
 

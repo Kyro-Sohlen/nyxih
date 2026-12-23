@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.1.1: reference-style property-row default gates
+- **Task / why:** Align property-row default enable gates with reference behavior.
+- **Changed:** `propertyFilterRows`: Block and Runic Ward false by default; weapon APS/Crit false; PDPS enabled only at >=67% total, EDPS at >=15%; attack-weapon Total DPS still on. Updated weapon-defaults and price-ggg tests; docs audit.
+- **Verified:** full **772/772**, overlay audit **129/129**, validate 2/31 warnings, live dict 9481/9481+18459/18459 zero gaps, notes/diff clean. CI **51431391927** success; setup 183,131,767 SHA-512 matches latest.yml, portable 166,650,706, blockmap 192,361. Local NSIS 183,116,970 installed 1.1.1.0; client.js match; smoke fresh profile `SMOKE_OK` present/no SMOKE_FAIL, rendererErrors [], Price 284/50 ms; state restored Regex/settings identical.
+- **Commit / push:** release **`36789997`**, tag **`v1.1.1`**, pushed; record follows. Release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.1.
+- **Open:** composite pseudo, Mageblood, remaining map/flask detail defaults. No backend change.
+
 ## 2026-12-23 — Release 1.1.0: reference-style unique default selection
 - **Task / why:** Extend the authorized reference default-selection model to unique items.
 - **Changed:** `selectUniqueDefaultIds`: <=3 groups all enabled; larger unique uses `selectRareDefaultIds` with implicit inclusion. Updated corrupted unique test (now explicitly queries all explicit+enabled rows instead of relying on all-on unique default) and overlay audit contracts/docs.

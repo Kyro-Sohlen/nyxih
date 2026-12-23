@@ -7,7 +7,22 @@
   physical DPS defaults on only when it is at least 67% of total DPS and
   elemental DPS at least 15%; attack-weapon Total DPS remains on.
 - Updated weapon-default and magic-weapon tests to the new gates.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **772/772**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 9481/9481 and PoE1 18459/18459, zero gaps.
+- **Release record:** release commit **`36789997`**; tag **`v1.1.1`**; CI
+  run [51431391927](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51431391927)
+  succeeded; release published 2026-12-23 20:37:13 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.1>. Assets: setup
+  **183,131,767 bytes** SHA-512
+  `vB2BB9LC2Q3X3/pb8e8EdTCYodmvvlmsD/aGjShdrdH7BntSQUmp6RTrYu/dtXvcOz/Y+BuwWdcolpsBnoM6Xg==`
+  (matches latest.yml), portable **166,650,706 bytes**, blockmap **192,361**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,116,970 bytes** installed
+  1.1.1.0; packaged client.js byte-matches; fresh isolated smoke exit 0,
+  `SMOKE_OK` present, no `SMOKE_FAIL`, 0 renderer errors, Price 284/50 ms;
+  state restored Regex 2 files and settings byte-identical. No full parity
+  claim.
 
 ## Release 1.1.0 — reference-style unique default selection
 
