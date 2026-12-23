@@ -49,7 +49,7 @@ function sequenceFamily(mods) {
   if (!Array.isArray(mods) || !mods.length) return null;
   let annotatedType = null;
   for (const mod of mods) {
-    if (!mod || mod.condition || mod.unscalable) return null;
+    if (!mod || mod.condition) return null;
     const type = typeOf(mod);
     if (type === 'unknown' || type === 'corrupted') return null;
     if (mod.annotated) {
@@ -81,7 +81,7 @@ function sequenceFamily(mods) {
  */
 function ambiguousUnannotatedFamily(mods) {
   if (!Array.isArray(mods) || !mods.length) return null;
-  if (mods.some((mod) => mod.annotated || mod.condition || mod.unscalable)) return null;
+  if (mods.some((mod) => mod.annotated || mod.condition)) return null;
   const types = new Set(mods.map(typeOf));
   if (types.size < 2 || [...types].some((type) => type !== 'explicit' && type !== 'implicit')) {
     return null;
@@ -125,6 +125,11 @@ function joinSequence(mods, family) {
         ? first.label
         : family.type
       : first.label,
+    // "— Unscalable Value" is a property of the completed roll, not permission
+    // to ignore the printed stat. The parser strips that suffix before matching;
+    // carry its presence to the joined span so the resulting filter is a
+    // presence constraint with no numeric threshold.
+    unscalable: mods.some((mod) => Boolean(mod.unscalable)),
     values,
     bounds,
     boundsFromLayout: false,

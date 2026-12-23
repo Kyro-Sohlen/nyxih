@@ -193,10 +193,11 @@ test('span families respect annotated clipboard families and never cross them', 
     { text: 'a', type: 'explicit', condition: 'While ...' },
     { text: 'b', type: 'explicit' }
   ]), null, 'conditional context lines are not stat spans');
-  assert.equal(sequenceFamily([
+  assert.deepEqual(sequenceFamily([
     { text: 'a', type: 'explicit', unscalable: true },
     { text: 'b', type: 'explicit' }
-  ]), null);
+  ]), { type: 'explicit', annotated: false },
+  'Unscalable Value marks a presence-only roll after suffix removal, not an unmatched span');
   assert.equal(sequenceFamily([
     { text: 'a', type: 'unknown' },
     { text: 'b', type: 'unknown' }
@@ -307,6 +308,14 @@ test('joined spans keep printed values and drop layout-only bands inherited from
     { type: 'desecrated', annotated: true }
   );
   assert.equal(annotated.label, 'desecrated', 'an authoritative suffix overrides an earlier header label');
+  const unscalable = joinSequence(
+    [
+      { text: 'First line', type: 'explicit', values: [], unscalable: false },
+      { text: 'Last line', type: 'explicit', values: [], unscalable: true }
+    ],
+    { type: 'explicit', annotated: false }
+  );
+  assert.equal(unscalable.unscalable, true, 'the final line marks the whole joined stat as presence-only');
 });
 
 /* ---------------- real official-data regressions ---------------- */
@@ -692,5 +701,63 @@ test(
     assert.deepEqual(sent.find((entry) => entry.id === 'explicit.stat_3418580811|25').value, {
       min: 23566
     });
+  }
+);
+
+test(
+  'Greentusk: the final Unscalable Value line does not block its three-line official unique stat',
+  needsPoe2,
+  async () => {
+    const raw = fs.readFileSync(
+      new URL('./fixtures/items/greentusk.txt', import.meta.url),
+      'utf8'
+    );
+    const parsed = parseItem(raw, { game: 'poe2' });
+    assert.equal(parsed.ok, true);
+    assert.deepEqual(
+      parsed.item.mods.slice(-3).map((mod) => mod.text),
+      [
+        'Engage applies Parried on Hit while in Off-hand',
+        'Hits do not remove the Parried Debuff while in your Main Hand',
+        'All Hits count as Consuming the Parried Debuff while in your Main Hand'
+      ],
+      'all three printed lines stay in the parsed item'
+    );
+    assert.deepEqual(
+      parsed.item.mods.slice(-3).map((mod) => Boolean(mod.unscalable)),
+      [false, false, true]
+    );
+
+    const preview = await previewPoe2(raw);
+    assert.equal(preview.ok, true);
+    assert.deepEqual(preview.unmatched, []);
+    const combined = preview.filters.find((filter) => filter.id === 'explicit.stat_1811098987');
+    assert.ok(combined, 'the official three-line Parried stat is used');
+    assert.equal(combined.enabled, true);
+    assert.equal(combined.presence, true, 'the stat has no numeric threshold');
+    assert.equal(combined.min, null);
+    assert.equal(combined.max, null);
+    assert.match(
+      combined.text,
+      /^Engage applies Parried on Hit while in Off-hand\s+Hits do not remove the Parried Debuff while in your Main Hand\s+All Hits count as Consuming the Parried Debuff while in your Main Hand$/
+    );
+    for (const line of [
+      'Engage applies Parried on Hit while in Off-hand',
+      'Hits do not remove the Parried Debuff while in your Main Hand',
+      'All Hits count as Consuming the Parried Debuff while in your Main Hand'
+    ]) {
+      assert.equal(preview.filters.some((filter) => filter.text === line), false);
+    }
+
+    const body = buildQuery(preview.item, preview.filters, {
+      game: 'poe2',
+      category: preview.category,
+      exactBase: preview.exactBase
+    });
+    const sent = body.query.stats.flatMap((group) => group.filters || []);
+    const entry = sent.find((filter) => filter.id === 'explicit.stat_1811098987');
+    assert.ok(entry);
+    assert.equal(entry.disabled, false);
+    assert.equal(entry.value, undefined, 'a numberless presence stat must not require a roll');
   }
 );

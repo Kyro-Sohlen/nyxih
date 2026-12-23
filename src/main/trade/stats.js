@@ -287,6 +287,28 @@ function signVariants(text) {
     'Map contains an additional Rare Chest'
   );
   if (rareChests !== String(text || '')) variants.push(normalizeText(rareChests));
+  // The game prints plural units for rolls above one while some official trade
+  // stat templates are singular (and vice versa): "Parried lasts for an
+  // additional # seconds" vs "... # second". Try simple singular/plural forms
+  // for one word at a time so ordinary text still resolves to the official
+  // template without maintaining a list of per-stat wording exceptions.
+  // Dictionary lookup remains authoritative; these variants never invent an id.
+  for (const match of key.matchAll(/[a-z]{3,}/g)) {
+    const word = match[0];
+    const forms = new Set();
+    if (word.endsWith('ies')) forms.add(`${word.slice(0, -3)}y`);
+    if (word.endsWith('es')) forms.add(word.slice(0, -2));
+    if (word.endsWith('s') && !word.endsWith('ss')) forms.add(word.slice(0, -1));
+    if (!word.endsWith('s')) {
+      forms.add(/[^aeiou]y$/.test(word) ? `${word.slice(0, -1)}ies` : `${word}s`);
+      if (/(?:s|x|z|ch|sh)$/.test(word)) forms.add(`${word}es`);
+    }
+    for (const form of forms) {
+      if (form && form !== word) {
+        variants.push(`${key.slice(0, match.index)}${form}${key.slice(match.index + word.length)}`);
+      }
+    }
+  }
   return [...new Set(variants)];
 }
 
