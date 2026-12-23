@@ -7,7 +7,21 @@
   Lightning-and-Chaos resistance combinations, mapping them to the official
   EE2 pseudo stat ids when multiple sources aggregate.
 - Added parity regression coverage for the new pseudo rules.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **758/758**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 9477/9477 and PoE1 18459/18459, zero gaps.
+- **Release record:** release commit **`d292a460`**; tag **`v1.0.83`**; CI
+  run [51384180561](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51384180561)
+  succeeded; release published 2026-12-23 16:44:46 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.83>. Assets: setup
+  **183,128,095 bytes** SHA-512
+  `gM43i9iStMxtZH/xlUDh3guO/M6mSV/bjJoD/y9M3UccNYjFSYIw/EPrZVQHzC6T7V0BXzTcMSJll4OyHeGTxQ==`
+  (matches latest.yml), portable **166,650,233 bytes**, blockmap **192,458**
+  bytes. Notes published; URLs 200.
+- **Installed verification:** local setup **183,113,224 bytes** installed
+  1.0.83.0; packaged pseudo.js byte-matches; fresh isolated smoke exit 0
+  `SMOKE_OK`, 0 renderer errors, Price 231/45 ms; state restored Regex
+  2 files byte-identical and settings identical. No full parity claim.
 
 ## Release 1.0.82 — EE2 context-exact duplicate stat selectors
 

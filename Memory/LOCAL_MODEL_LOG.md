@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.0.83: expanded EE2 pseudo aggregation
+- **Task / why:** Continue parity work; expand pseudo rules to EE2 attribute/defence/resistance stat ids.
+- **Changed:** `src/main/trade/pseudo.js` adds Strength/Dexterity/Intelligence/all-Attributes, increased maximum Energy Shield, increased Movement Speed, and elemental+Chaos dual-resistance rules; parity test added.
+- **Verified:** full **758/758**, overlay audit **129/129**, validate 2 valid/31 warnings, live dict 9477/9477+18459/18459 zero gaps, notes/diff clean. CI **51384180561** success; setup 183,128,095 SHA-512 matches latest.yml, portable 166,650,233, blockmap 192,458; notes/URLs 200. Local NSIS 183,113,224 installed 1.0.83.0; packaged pseudo.js matches; smoke fresh profile `SMOKE_OK`, rendererErrors [], Price 231/45 ms; state restored Regex/settings identical.
+- **Commit / push:** release **`d292a460`**, tag **`v1.0.83`**, pushed; record follows. Release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.83.
+- **Open:** default/preset policy, fuller pseudo conversion, category detail, remaining worded aliases, Mageblood, remaining context twins. No backend change.
+
 ## 2026-12-23 — Release 1.0.82: EE2 context-exact duplicate stat selectors
 - **Task / why:** Continue closing duplicate-stat context gaps with EE2/APT-derived rules.
 - **Changed:** `src/main/trade/stats.js` `contextualStatHash` adds Spirit-by-Sceptre, Dazes-by-weapon, Body Armour rune Spirit, Shrine-buff-by-Two-Hand-Mace, and unique-name Blinded Presence selections; parity tests extended.

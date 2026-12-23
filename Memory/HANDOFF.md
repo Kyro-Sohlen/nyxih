@@ -1,9 +1,15 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.82** — published 2026-12-23 16:32:30 UTC; release commit **`c5e9796d`**, annotated tag **`v1.0.82`**. CI run **51381564919** succeeded.
-**Published assets:** `Nyxih-1.0.82-setup.exe` **183,127,995 bytes**, `Nyxih-1.0.82-portable.exe` **166,652,129 bytes**, blockmap 192,468, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.82>.
-**Installed app:** **1.0.82.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.82-setup.exe` (183,113,012 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.0.83** — published 2026-12-23 16:44:46 UTC; release commit **`d292a460`**, annotated tag **`v1.0.83`**. CI run **51384180561** succeeded.
+**Published assets:** `Nyxih-1.0.83-setup.exe` **183,128,095 bytes**, `Nyxih-1.0.83-portable.exe` **166,650,233 bytes**, blockmap 192,458, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.83>.
+**Installed app:** **1.0.83.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.83-setup.exe` (183,113,224 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.0.83: expanded EE2-aligned pseudo aggregation
+
+- `src/main/trade/pseudo.js` adds pseudo rules for Strength, Dexterity, Intelligence, all Attributes, increased maximum Energy Shield, increased Movement Speed, and Fire/Cold/Lightning-and-Chaos resistance combinations using official EE2 pseudo ids. Added parity regression.
+- **Verified:** 758/758 tests, audit 129/129, validate 2/31 known warnings, live dictionaries 9477/9477 and 18459/18459 zero gaps; CI 51384180561 success; setup 183,128,095 hash matches latest.yml; local NSIS 183,113,224 installed 1.0.83.0; smoke fresh profile `SMOKE_OK`, 0 renderer errors, Price 231/45 ms; state restored Regex/settings identical.
+- **Remaining:** preset/default policy (maps/flasks/rare/unique/anointment/state flags), fuller pseudo (attribute→life/mana, multi-pseudo sources), category detail rules, remaining worded aliases, Mageblood. No full parity claim.
 
 ## 2026-12-23 — Release 1.0.82: EE2 context-exact duplicate stat selectors
 
