@@ -27,6 +27,8 @@ const { loadStats, resolveMod, normalizeText } = require('./stats');
 const { buildQuery, tradeUrl } = require('./query');
 const { TtlCache } = require('./cache');
 const { summarizeMarket } = require('./market-summary');
+const { getItemIntelligence } = require('./intelligence');
+const { summarizeComparableRolls } = require('./comparable-rolls');
 const { categoryFor, isEquipment, isEndgameClass, normalizeClass } = require('./categories');
 const { weaponKind } = require('./weapon-types');
 const { pseudoFor, withValue } = require('./pseudo');
@@ -6028,7 +6030,8 @@ async function priceCheck({
     widenLevel: level,
     canWiden,
     statsCount: stats.count,
-    marketSummary: null
+    marketSummary: null,
+    comparableRolls: null
   };
 
   if (!ids.length) return { ...base, listings: [] };
@@ -6081,6 +6084,8 @@ async function priceCheck({
     }
   }
   const icon = await resolveResultIcon(item, presentation, { league, cacheDir, game });
+  const uniquePool = getItemIntelligence(item, { game }).uniquePool;
+  const comparableRolls = summarizeComparableRolls(listings, uniquePool?.rolls || []);
   return {
     ...base,
     cached: Boolean(search.__cached) || Boolean(fetched.cached),
@@ -6088,6 +6093,7 @@ async function priceCheck({
     priceSummary: presentation.priceSummary,
     listingOrder: ordered.ordering,
     marketSummary: summarizeMarket(listings, { convertedValues: ordered.convertedValues }),
+    comparableRolls,
     listings
   };
 }

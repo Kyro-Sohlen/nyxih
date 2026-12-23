@@ -1,5 +1,20 @@
 # Changelog
 
+## Release 1.0.71 — round 4z: comparable listing printed-roll classification
+
+- Added `comparable-rolls.js` and attach `result.comparableRolls` after listing
+  fetch, plus per-listing `rollComparison`:
+  - matches listing explicit/desecrated/crafted/fractured rows by normalized
+    text against the priced item's unique-pool roll facts;
+  - classifies numeric direction `same`, `higher`, `lower`, `mixed`, `partial`
+    (some target rolls missing/unmatched) or `unmatched`;
+  - stores counts higher/lower/equal/unmatched/compared.
+- Direction describes printed numbers only, not desirability (e.g. reduced
+  penalty may be desirable in the opposite direction); explicitly labelled
+  “Numeric direction only, not a value ranking.”
+- Market UI note shows counts among returned asking-price listings.
+- Regressions cover same/higher/lower/mixed/partial and count aggregation.
+
 ## Release 1.0.70 — round 4y: chaos-equivalent market summary only from cached GGG rates
 
 - `orderListingsByChaos` now returns the explicit convertedValues Map when it

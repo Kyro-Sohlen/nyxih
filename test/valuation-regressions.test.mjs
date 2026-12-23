@@ -9,6 +9,7 @@ const { parseItem } = require('../src/main/trade/item-parser.js');
 const { buildQuery } = require('../src/main/trade/query.js');
 const { buildItemIntelligence } = require('../src/main/trade/intelligence.js');
 const { summarizeMarket } = require('../src/main/trade/market-summary.js');
+const { compareListingRolls, summarizeComparableRolls } = require('../src/main/trade/comparable-rolls.js');
 
 const raw = fs.readFileSync(
   new URL('./fixtures/items/heart-of-the-well-desecrated.txt', import.meta.url),
@@ -201,4 +202,30 @@ test('market summary uses explicit cached chaos-equivalent conversion only when 
   const raw = summarizeMarket(listings);
   assert.equal(raw.currency, 'divine');
   assert.equal(raw.normalized, false);
+});
+
+test('comparable listing rolls classify printed numbers without claiming desirability', () => {
+  const target = [
+    { text: '7% increased Attack Speed while a Rare or Unique Enemy is in your Presence', actual: 7 },
+    { text: 'Gain 7% of Damage as Extra Chaos Damage', actual: 7 }
+  ];
+  const listing = (id, first, second) => ({
+    id,
+    mods: [
+      { type: 'desecrated', text: target[0].text, value: first },
+      ...(second === undefined ? [] : [{ type: 'desecrated', text: target[1].text, value: second }])
+    ]
+  });
+  assert.equal(compareListingRolls(listing('same', 7, 7), target).status, 'same');
+  assert.equal(compareListingRolls(listing('higher', 8, 9), target).status, 'higher');
+  assert.equal(compareListingRolls(listing('lower', 6, 7), target).status, 'lower');
+  assert.equal(compareListingRolls(listing('mixed', 8, 6), target).status, 'mixed');
+  assert.equal(compareListingRolls(listing('partial', 7), target).status, 'partial');
+  const summary = summarizeComparableRolls([
+    listing('same', 7, 7), listing('higher', 8, 9), listing('lower', 6, 7), listing('mixed', 8, 6)
+  ], target);
+  assert.deepEqual(
+    { compared: summary.compared, same: summary.same, higher: summary.higher, lower: summary.lower, mixed: summary.mixed },
+    { compared: 4, same: 1, higher: 1, lower: 1, mixed: 1 }
+  );
 });

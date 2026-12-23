@@ -1190,6 +1190,9 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
            <span>Q1–Q3 ${esc(market.q1)}–${esc(market.q3)}</span>
            <span>${esc(market.sampleSize)} listing${market.sampleSize === 1 ? '' : 's'} · ${esc(market.confidence)}</span>
          </div>
+         ${result.comparableRolls && result.comparableRolls.compared
+           ? `<div class="market-summary-note">Printed-roll comparison vs this item: ${esc(result.comparableRolls.same)} same · ${esc(result.comparableRolls.higher)} higher · ${esc(result.comparableRolls.lower)} lower${result.comparableRolls.mixed ? ` · ${esc(result.comparableRolls.mixed)} mixed` : ''}${result.comparableRolls.partial ? ` · ${esc(result.comparableRolls.partial)} partial` : ''}${result.comparableRolls.unmatched ? ` · ${esc(result.comparableRolls.unmatched)} unmatched` : ''}. Numeric direction only, not a value ranking.</div>`
+           : ''}
          ${market.outlierCount ? `<div class="market-summary-note">${esc(market.outlierCount)} IQR outlier${market.outlierCount === 1 ? '' : 's'} not removed from the displayed asking prices</div>` : ''}
          ${market.mixedCurrencies
            ? market.normalized
