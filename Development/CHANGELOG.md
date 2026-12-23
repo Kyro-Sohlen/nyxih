@@ -11,7 +11,21 @@
   (`Strike True` and `Sanguine Rite`, each explicit and crafted) missing from
   the matrix. Rebuilt the PoE2 DB; coverage is now **9481/9481** with zero
   missing/stale.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (post-refresh):** full suite **764/764**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 9481/9481 and PoE1 18459/18459, zero gaps.
+- **Release record:** release commit **`46b725af`**; tag **`v1.0.91`**; CI
+  run [51404440364](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51404440364)
+  succeeded; release published 2026-12-23 18:21:08 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.91>. Assets: setup
+  **183,129,176 bytes** SHA-512
+  `d1PWVIi4ZPMSx9lyiq6cyk5I/xuf8ncp5vzN+TC3SnzNqwmz/QNSxLMVJKLT8kfi9QQAtsg/eMGqMif91hubbw==`
+  (matches latest.yml), portable **166,652,421 bytes**, blockmap **192,390**
+  bytes. Notes published; URLs 200.
+- **Installed verification:** local setup **183,114,404 bytes** installed
+  1.0.91.0; packaged stats.js and updated PoE2 DB byte-match; fresh isolated
+  smoke exit 0 `SMOKE_OK`, 0 renderer errors, Price 262/49 ms; state restored
+  Regex 2 files byte-identical and settings identical. No full parity claim.
 
 ## Release 1.0.90 — completed EE2 100%-chance worded aliases
 

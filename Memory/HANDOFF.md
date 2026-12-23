@@ -1,9 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.90** — published 2026-12-23 18:08:54 UTC; release commit **`fd252697`**, annotated tag **`v1.0.90`**. CI run **51401796571** succeeded.
-**Published assets:** `Nyxih-1.0.90-setup.exe` **183,130,935 bytes**, `Nyxih-1.0.90-portable.exe` **166,654,691 bytes**, blockmap 192,467, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.90>.
-**Installed app:** **1.0.90.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.90-setup.exe` (183,116,102 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.0.91** — published 2026-12-23 18:21:08 UTC; release commit **`46b725af`**, annotated tag **`v1.0.91`**. CI run **51404440364** succeeded.
+**Published assets:** `Nyxih-1.0.91-setup.exe` **183,129,176 bytes**, `Nyxih-1.0.91-portable.exe` **166,652,421 bytes**, blockmap 192,390, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.91>.
+**Installed app:** **1.0.91.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.91-setup.exe` (183,114,404 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.0.91: Rarity non-stacking context selector + refreshed PoE2 dictionary
+
+- `contextualStatHash` now selects `explicit.stat_2261942307` for Body Armour/Gloves and `explicit.stat_1602191394` otherwise for the two-line non-stacking Rarity of Items found stat (EE2 select group). Synthetic multi-line regression added.
+- Live audit during release gates found 4 new PoE2 Allocates IDs: `Strike True` and `Sanguine Rite` (explicit + crafted). Rebuilt PoE2 matrix DB; coverage is now **PoE2 9481/9481**, PoE1 18459/18459, zero missing/stale.
+- **Verified:** 764/764 tests, audit 129/129, validate 2/31 known warnings, notes/diff clean; CI 51404440364 success; setup 183,129,176 hash matches latest.yml; local NSIS 183,114,404 installed 1.0.91.0; smoke fresh profile `SMOKE_OK`, 0 renderer errors, Price 262/49 ms; packaged stats.js and PoE2 DB match source; state restored Regex/settings identical.
+- **Remaining:** full preset/default policy, composite pseudo conversion, category details, Mageblood. No full parity claim.
 
 ## 2026-12-23 — Release 1.0.90: completed EE2 100%-chance worded aliases
 

@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.0.91: Rarity non-stacking context selector + refreshed PoE2 dictionary
+- **Task / why:** Close remaining EE2 select context group (non-stacking Rarity) and sync live dictionary drift found during gates.
+- **Changed:** `stats.js` context rule Body Armour/Gloves vs general; synthetic multi-line test. Live audit found 4 missing IDs (Strike True/Sanguine Rite explicit+crafted), rebuilt PoE2 matrix DB (coverage 9481/9481), updated counts/docs.
+- **Verified:** full **764/764**, overlay audit **129/129**, validate 2/31 warnings, live dict 9481/9481+18459/18459 zero gaps, notes/diff clean. CI **51404440364** success; setup 183,129,176 SHA-512 matches latest.yml, portable 166,652,421, blockmap 192,390; notes/URLs 200. Local NSIS 183,114,404 installed 1.0.91.0; packaged stats.js/DB match; smoke fresh profile `SMOKE_OK`, rendererErrors [], Price 262/49 ms; state restored Regex/settings identical.
+- **Commit / push:** release **`46b725af`**, tag **`v1.0.91`**, pushed; record follows. Release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.91.
+- **Open:** default/preset policy, composite pseudo, category details, Mageblood. No backend change.
+
 ## 2026-12-23 — Release 1.0.90: completed EE2 100%-chance worded aliases
 - **Task / why:** Add remaining EE2 English 100%-chance worded fixed-value mappings.
 - **Changed:** `wordedValueStat` map expanded with the final EE2 alias set (Glory, trigger refund, Keys, Shocked Ground, Bleeding, Affliction, Infusion, Frenzy, Breach/Abyss, monster theft, projectile volley, corrupted-gem conversion); synthetic trigger alias test.
