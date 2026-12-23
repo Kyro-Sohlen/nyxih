@@ -6,7 +6,21 @@
   `explicit.stat_1030153674` for shields and the Jewel-suffixed official twin
   `explicit.stat_1604736568` for every other item class, matching EE2.
 - Added a synthetic context regression.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **763/763**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 9477/9477 and PoE1 18459/18459, zero gaps.
+- **Release record:** release commit **`a80115f5`**; tag **`v1.0.89`**; CI
+  run [51398873173](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51398873173)
+  succeeded; release published 2026-12-23 17:54:34 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.89>. Assets: setup
+  **183,130,543 bytes** SHA-512
+  `xdWGDe9abRBPxXzvoUOXOvO1PF6piuvGs718b10p94kAIJycjfdnzAHBtl0gkmeZoeYa92dWe4xL83xcoaVIRA==`
+  (matches latest.yml), portable **166,655,447 bytes**, blockmap **192,405**
+  bytes. Notes published; URLs 200.
+- **Installed verification:** local setup **183,115,608 bytes** installed
+  1.0.89.0; packaged stats.js byte-matches; fresh isolated smoke exit 0
+  `SMOKE_OK`, 0 renderer errors, Price 24/46 ms; state restored Regex
+  2 files byte-identical and settings identical. No full parity claim.
 
 ## Release 1.0.88 — Belt vs non-Belt Charm Slot context selector
 

@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.0.89: Mana on Kill Shield vs Jewel context selector
+- **Task / why:** Complete EE2 select context for Recover maximum Mana on Kill.
+- **Changed:** `stats.js` resolves Shield 1030153674 vs other classes via the official `(Jewel)` twin 1604736568; synthetic regression added.
+- **Verified:** full **763/763**, overlay audit **129/129**, validate 2/31 warnings, live dict 9477/9477+18459/18459 zero gaps, notes/diff clean. CI **51398873173** success; setup 183,130,543 SHA-512 matches latest.yml, portable 166,655,447, blockmap 192,405; notes/URLs 200. Local NSIS 183,115,608 installed 1.0.89.0; stats.js match; smoke fresh profile `SMOKE_OK`, rendererErrors [], Price 24/46 ms; state restored Regex/settings identical.
+- **Commit / push:** release **`a80115f5`**, tag **`v1.0.89`**, pushed; record follows. Release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.89.
+- **Open:** default/preset policy, composite pseudo, category details, remaining advanced matcher coverage, Mageblood. No backend change.
+
 ## 2026-12-23 — Release 1.0.88: Belt vs non-Belt Charm Slot context selector
 - **Task / why:** Add remaining EE2 select context group for Has # Charm Slot(s).
 - **Changed:** `stats.js` chooses Belt-specific 2582079000 vs other 1416292992; synthetic assertions added.

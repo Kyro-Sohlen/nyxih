@@ -1,9 +1,15 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.88** — published 2026-12-23 17:43:32 UTC; release commit **`25a67a82`**, annotated tag **`v1.0.88`**. CI run **51396473608** succeeded.
-**Published assets:** `Nyxih-1.0.88-setup.exe` **183,130,225 bytes**, `Nyxih-1.0.88-portable.exe` **166,654,240 bytes**, blockmap 192,396, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.88>.
-**Installed app:** **1.0.88.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.88-setup.exe` (183,115,353 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.0.89** — published 2026-12-23 17:54:34 UTC; release commit **`a80115f5`**, annotated tag **`v1.0.89`**. CI run **51398873173** succeeded.
+**Published assets:** `Nyxih-1.0.89-setup.exe` **183,130,543 bytes**, `Nyxih-1.0.89-portable.exe` **166,655,447 bytes**, blockmap 192,405, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.89>.
+**Installed app:** **1.0.89.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.89-setup.exe` (183,115,608 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.0.89: Mana on Kill Shield vs Jewel context selector
+
+- `Recover #% of maximum Mana on Kill` chooses Shield `explicit.stat_1030153674` for shields and the Jewel-suffixed `explicit.stat_1604736568` for all other classes, resolving through the `(Jewel)` official key.
+- **Verified:** 763/763 tests, audit 129/129, validate 2/31 known warnings, live dictionaries 9477/9477 and 18459/18459 zero gaps; CI 51398873173 success; setup 183,130,543 hash matches latest.yml; local NSIS 183,115,608 installed 1.0.89.0; smoke fresh profile `SMOKE_OK`, 0 renderer errors, Price 24/46 ms; state restored Regex/settings identical.
+- **Remaining:** full preset/default policy, composite pseudo conversion, category details, remaining advanced matcher coverage, Mageblood. No full parity claim.
 
 ## 2026-12-23 — Release 1.0.88: Belt vs non-Belt Charm Slot context selector
 
