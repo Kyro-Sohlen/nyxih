@@ -231,7 +231,7 @@ test('specific implicit and socketable headers keep their label', () => {
 });
 
 
-test('wrapped unique modifier stays one line', () => {
+test('wrapped unique modifier lines stay separate for the official-stat sequence matcher', () => {
   const text = [
     'Item Class: Rings', 'Rarity: Unique', 'The Taming', 'Prismatic Ring', '--------', 'Item Level: 78', '--------',
     '{ Unique Modifier — Damage, Elemental — 20% Increased }',
@@ -241,9 +241,15 @@ test('wrapped unique modifier stays one line', () => {
     'Corrupted'
   ].join('\n');
   const parsed = parseItem(text);
-  const mod = parsed.item.mods.find((entry) => entry.text.includes('each type'));
-  assert.ok(mod);
-  assert.match(mod.text, /for\neach type of Elemental Ailment on Enemy/);
+  assert.deepEqual(
+    parsed.item.mods.map((entry) => entry.text),
+    [
+      '40% increased Elemental Damage with Hits and Ailments for',
+      'each type of Elemental Ailment on Enemy'
+    ]
+  );
+  assert.equal(parsed.item.advanced, true);
+  assert.ok(parsed.item.mods.every((entry) => entry.type === 'explicit'));
 });
 
 test('hybrid numeric stat lines stay separate', () => {

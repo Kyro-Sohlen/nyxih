@@ -748,37 +748,10 @@ function parseItem(raw, { game = 'poe1' } = {}) {
     }
   }
 
-  // A single modifier can wrap onto a second printed line (The Taming's
-  // "…for / each type of Elemental Ailment…"). Join only obvious continuation
-  // lines; hybrid affixes keep their separate numeric stat lines.
-  //
-  // Other multi-line official stat texts (Timeless Jewel conquest lines, long
-  // unique modifiers, wrapped runes…) are deliberately left as separate parsed
-  // lines: the resolver's generic sequence matcher joins them against the
-  // official trade stat index, so the parser does not need a rule per shape.
-  const mergedMods = [];
-  for (const mod of item.mods) {
-    const previous = mergedMods[mergedMods.length - 1];
-    const sameAffix =
-      previous &&
-      mod.affixId !== null &&
-      previous.affixId === mod.affixId &&
-      previous.type === mod.type &&
-      previous.label === mod.label;
-    const startsLower = /^[a-z]/.test(String(mod.text || '').trim());
-    const previousOpen = /(?:for|with|and|or|to|of|in|on|per|when|while|if|that|by|from)$/i.test(
-      String(previous?.text || '').trim()
-    );
-    if (sameAffix && (startsLower || previousOpen) && !/^[+-]/.test(String(mod.text || '').trim())) {
-      previous.text = `${previous.text}\n${mod.text}`;
-      previous.display = `${previous.display} ${mod.display}`;
-      previous.values = [...(previous.values || []), ...(mod.values || [])];
-      if (!previous.bounds && mod.bounds) previous.bounds = mod.bounds;
-      continue;
-    }
-    mergedMods.push(mod);
-  }
-  item.mods = mergedMods;
+  // Every printed modifier line stays separate here, including wrapped
+  // modifier text and hybrid affixes. The resolver's data-driven sequence
+  // matcher joins only spans that match an official trade stat; the parser
+  // must not guess continuations from punctuation, casing or affix headers.
 
   item.fractured = item.mods.some((mod) => mod.type === 'fractured');
 

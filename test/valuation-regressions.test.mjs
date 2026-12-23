@@ -15,6 +15,10 @@ const raw = fs.readFileSync(
   new URL('./fixtures/items/heart-of-the-well-desecrated.txt', import.meta.url),
   'utf8'
 );
+const fiveModRaw = fs.readFileSync(
+  new URL('./fixtures/items/heart-of-the-well-five-desecrated.txt', import.meta.url),
+  'utf8'
+);
 const cacheDir = process.env.APPDATA ? `${process.env.APPDATA}/Nyxih/cache` : undefined;
 
 test('regression lab: Heart of the Well keeps all four desecrated stat identities', async () => {
@@ -67,6 +71,46 @@ test('regression lab: Heart of the Well keeps all four desecrated stat identitie
   for (const filter of preview.filters) {
     assert.ok(sent.some((entry) => entry.id === filter.id), `${filter.id} stays in the trade query`);
   }
+});
+
+test('regression lab: a five-mod Heart of the Well keeps every annotated desecrated ID, including Mana on Kill', async () => {
+  const parsed = parseItem(fiveModRaw, { game: 'poe2' });
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.item.mods.length, 5);
+  assert.ok(parsed.item.mods.every((mod) => mod.type === 'desecrated' && mod.annotated));
+
+  const preview = await priceCheck({
+    itemText: fiveModRaw,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir: '.smoke/cache'
+  });
+  assert.equal(preview.ok, true);
+  assert.deepEqual(
+    preview.filters.map((filter) => filter.id),
+    [
+      'desecrated.stat_2505884597',
+      'desecrated.stat_3398787959',
+      'desecrated.stat_3556824919',
+      'desecrated.stat_1604736568',
+      'desecrated.stat_2709367754'
+    ]
+  );
+  assert.ok(preview.filters.every((filter) => filter.enabled && filter.label === 'desecrated'));
+  assert.deepEqual(preview.unmatched, []);
+
+  const body = buildQuery(preview.item, preview.filters, {
+    game: 'poe2',
+    category: preview.category,
+    exactBase: preview.exactBase
+  });
+  const sent = body.query.stats.flatMap((group) => group.filters || []);
+  assert.deepEqual(
+    sent.map((entry) => entry.id),
+    preview.filters.map((filter) => filter.id),
+    'the generic explicit Mana-on-Kill twin is never substituted for the desecrated Jewel stat'
+  );
 });
 
 test('knowledge DB: PoE2DB Heart of the Well pool has 73 possible modifiers and exact stat mappings where available', () => {

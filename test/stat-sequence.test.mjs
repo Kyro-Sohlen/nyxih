@@ -266,6 +266,14 @@ test('joined spans keep printed values and drop layout-only bands inherited from
   assert.deepEqual(joined.bounds, { min: 2, max: 12 });
   assert.equal(joined.sequence.lines, 2);
   assert.equal(MAX_SEQUENCE_LINES >= 8, true);
+  const annotated = joinSequence(
+    [
+      { text: 'First #', type: 'explicit', label: 'unique', values: [5] },
+      { text: 'Second #', type: 'desecrated', annotated: true, label: 'desecrated', values: [] }
+    ],
+    { type: 'desecrated', annotated: true }
+  );
+  assert.equal(annotated.label, 'desecrated', 'an authoritative suffix overrides an earlier header label');
 });
 
 /* ---------------- real official-data regressions ---------------- */
@@ -576,6 +584,36 @@ test(
     assert.equal(combined.length, 1, 'the two half-lines become one filter, not two duplicate alias rows');
     assert.equal(combined[0].roll, 6);
     assert.match(combined[0].text, /dealing #% of\ntheir Life as Lightning Damage which cannot Shock/);
+    assert.deepEqual(preview.unmatched, []);
+  }
+);
+
+test(
+  'PoE1 The Taming: advanced wrapped lines are joined only by the official-stat matcher',
+  needsPoe1,
+  async () => {
+    const raw = [
+      'Item Class: Rings',
+      'Rarity: Unique',
+      'The Taming',
+      'Prismatic Ring',
+      '--------',
+      'Item Level: 78',
+      '--------',
+      '{ Unique Modifier — Damage, Elemental — 20% Increased }',
+      '40(30-40)% increased Elemental Damage with Hits and Ailments for',
+      'each type of Elemental Ailment on Enemy',
+      '--------',
+      'Corrupted'
+    ].join('\n');
+    const parsed = parseItem(raw, { game: 'poe1' });
+    assert.equal(parsed.item.mods.length, 2, 'the parser no longer guesses which lines form one stat');
+    const preview = await previewPoe1(raw);
+    assert.equal(preview.ok, true);
+    const combined = preview.filters.find((filter) => filter.id === 'explicit.stat_2605663324');
+    assert.ok(combined, 'the official two-line stat id is used');
+    assert.equal(combined.roll, 40);
+    assert.match(combined.text, /Hits and Ailments for\neach type of Elemental Ailment on Enemy/);
     assert.deepEqual(preview.unmatched, []);
   }
 );
