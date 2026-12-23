@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.0.86: broader EE2 context-select stat twins
+- **Task / why:** Add remaining EE2 `select` context groups for common duplicate stats.
+- **Changed:** `stats.js` adds weapon twins (Attack Speed, Critical Hit Chance, Accuracy, all Attributes), armour (Armour/Evasion/ES/Block), Flask/Charm Duration, Overseer Tablet Essence/Shrine. Context candidates are now restricted to requested family (fixes annotated crafted regression); added synthetic context tests.
+- **Verified:** full **762/762**, overlay audit **129/129**, validate 2/31 warnings, live dict 9477/9477+18459/18459 zero gaps, notes/diff clean. CI **51391825662** success; setup 183,129,229 SHA-512 matches latest.yml, portable 166,653,332, blockmap 192,424; notes/URLs 200. Local NSIS 183,114,362 installed 1.0.86.0; stats.js match; smoke fresh profile `SMOKE_OK`, rendererErrors [], Price 270/67 ms; state restored Regex/settings identical.
+- **Commit / push:** release **`4aa78b49`**, tag **`v1.0.86`**, pushed; record follows. Release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.86.
+- **Open:** preset/default policy, composite pseudo, category details, remaining worded/advanced aliases, Mageblood. No backend change.
+
 ## 2026-12-23 — Release 1.0.85: advanced option-parenthesis stat fallback
 - **Task / why:** Continue EE2/APT parity for advanced optionized stat matching.
 - **Changed:** `stats.js` adds trailing-parenthetical fallback after exact lookup failures, testing stem and first hyphenated option; synthetic regression added.

@@ -6,8 +6,24 @@
   Chance, Accuracy and all Attributes; armour vs other Armour/Evasion/Energy
   Shield/Block; Flask/Charm Duration; and Overseer Tablet vs general
   additional Essence/Shrine.
-- Added synthetic regression coverage.
-- **Verification and release record appended below.** No full parity claim.
+- Added synthetic regression coverage. Context selection now also requires the
+  candidate's family to equal the requested family, so annotated crafted/
+  desecrated lines keep their authoritative source family.
+- **Verification (pre-release):** full suite **762/762**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 9477/9477 and PoE1 18459/18459, zero gaps.
+- **Release record:** release commit **`4aa78b49`**; tag **`v1.0.86`**; CI
+  run [51391825662](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51391825662)
+  succeeded; release published 2026-12-23 17:20:32 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.86>. Assets: setup
+  **183,129,229 bytes** SHA-512
+  `4Fz+Gqi35BpTGANaPKCjVPvs6iR8rhqYkyD6pUsiLo8JX+q3YI5KPx+Buf+NCJVqZv4YJlC8toDV1BudUV3aBQ==`
+  (matches latest.yml), portable **166,653,332 bytes**, blockmap **192,424**
+  bytes. Notes published; URLs 200.
+- **Installed verification:** local setup **183,114,362 bytes** installed
+  1.0.86.0; packaged stats.js byte-matches; fresh isolated smoke exit 0
+  `SMOKE_OK`, 0 renderer errors, Price 270/67 ms; state restored Regex
+  2 files byte-identical and settings identical. No full parity claim.
 
 ## Release 1.0.85 — advanced option-parenthesis stat fallback
 

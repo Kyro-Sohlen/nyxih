@@ -1,9 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.85** — published 2026-12-23 17:09:11 UTC; release commit **`a2971449`**, annotated tag **`v1.0.85`**. CI run **51389229513** succeeded.
-**Published assets:** `Nyxih-1.0.85-setup.exe` **183,128,766 bytes**, `Nyxih-1.0.85-portable.exe` **166,652,956 bytes**, blockmap 192,443, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.85>.
-**Installed app:** **1.0.85.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.85-setup.exe` (183,113,888 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.0.86** — published 2026-12-23 17:20:32 UTC; release commit **`4aa78b49`**, annotated tag **`v1.0.86`**. CI run **51391825662** succeeded.
+**Published assets:** `Nyxih-1.0.86-setup.exe` **183,129,229 bytes**, `Nyxih-1.0.86-portable.exe` **166,653,332 bytes**, blockmap 192,424, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.86>.
+**Installed app:** **1.0.86.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.86-setup.exe` (183,114,362 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.0.86: broader EE2 context-select stat twins
+
+- Added context selection for weapon vs non-weapon Attack Speed, Critical Hit Chance, Accuracy and all Attributes; armour vs other Armour/Evasion/Energy Shield/Block; Flask/Charm Duration; Overseer Tablet vs general additional Essence/Shrine.
+- Context selection now requires candidate type === requested type, preserving authoritative crafted/desecrated source families (regression surfaced and fixed before release).
+- **Verified:** 762/762 tests, audit 129/129, validate 2/31 known warnings, live dictionaries 9477/9477 and 18459/18459 zero gaps; CI 51391825662 success; setup 183,129,229 hash matches latest.yml; local NSIS 183,114,362 installed 1.0.86.0; smoke fresh profile `SMOKE_OK`, 0 renderer errors, Price 270/67 ms; state restored Regex/settings identical.
+- **Remaining:** full preset/default policy, composite pseudo conversion, category details, more worded/advanced aliases, Mageblood. No full parity claim.
 
 ## 2026-12-23 — Release 1.0.85: advanced option-parenthesis stat fallback
 
