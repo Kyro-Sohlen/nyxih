@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.1.6: remaining negate wordings closed
+- **Task / why:** Finish the 6 remaining EE2 negate matcher misses and absorb further official dictionary growth.
+- **Changed:** stats.js numberless luck/unlucky presence aliases + Abyssal suffix mapping; test for them. Rebuilt PoE2 DB twice (9484 then 9497 official IDs).
+- **Verified:** full **779/779**, audit **129/129**, validate 2/31, live **9497/9497** + **18459/18459** zero gaps; CI **51448273839** success; setup 183,136,023 SHA-512 matches latest.yml, portable 166,653,316, blockmap 192,625; local 183,121,191 installed 1.1.6.0; packaged stats/DB match; smoke first hit Builds-import flake, retry `SMOKE_OK`, rendererErrors [], Price 214/43 ms; state restored. EE2 negate 733/733 exact.
+- **Commit / push:** release **`bfe2275b`**, tag **`v1.1.6`**, pushed; record follows.
+- **Open:** Mageblood preset, remaining map/flask defaults.
+
 ## 2026-12-23 — Release 1.1.5: expanded negated wording aliases
 - **Task / why:** Follow-up to reduce the 55 unresolved EE2 negate matchers and recheck official dictionary.
 - **Changed:** added `negated-wording-aliases.json` (49 area-mod printed→official templates) and pattern use in `wordedValueStat` (negative rolls). Rebuilt PoE2 DB for 3 new official IDs. Extended negate test cases. Updated docs.

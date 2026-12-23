@@ -1,9 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.1.5** — published 2026-12-23 21:48:31 UTC; release commit **`ad54011c`**, annotated tag **`v1.1.5`**. CI run **51445022062** succeeded.
-**Published assets:** `Nyxih-1.1.5-setup.exe` **183,138,905 bytes**, `Nyxih-1.1.5-portable.exe` **166,652,476 bytes**, blockmap 192,371, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.5>.
-**Installed app:** **1.1.5.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.5-setup.exe` (183,124,098 bytes). First two fresh-profile smoke attempts hit the N-lens focus timing flake; third passed `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 198/37 ms; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.1.6** — published 2026-12-23 22:06:27 UTC; release commit **`bfe2275b`**, annotated tag **`v1.1.6`**. CI run **51448273839** succeeded.
+**Published assets:** `Nyxih-1.1.6-setup.exe` **183,136,023 bytes**, `Nyxih-1.1.6-portable.exe` **166,653,316 bytes**, blockmap 192,625, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.6>.
+**Installed app:** **1.1.6.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.6-setup.exe` (183,121,191 bytes). First fresh-profile smoke hit the Builds-import timing flake; one recreated-profile retry passed `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 214/43 ms; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.1.6: remaining negate wordings closed
+
+- Added numberless luck/unlucky presence mappings (5) and the Abyssal `up to 100%` suffix alias. EE2 negate probe: **733/733 exact-resolve**, zero misses. Extended parity test.
+- Live gate caught another official PoE2 dictionary growth 9484 → 9497 (13 extra IDs); rebuilt PoE2 DB again. Coverage **9497/9497** PoE2, **18459/18459** PoE1, zero gaps.
+- **Verified:** 779/779 tests, audit 129/129, validate 2/31 warnings, live 9497/9497 + 18459/18459 zero gaps; CI 51448273839 success; setup 183,136,023 hash matches latest.yml; local 183,121,191 installed 1.1.6.0; packaged stats/DB match; smoke retry `SMOKE_OK`, 0 renderer errors; state restored.
+- **Remaining:** Mageblood preset and some map/flask default details. Release notes neutral.
 
 ## 2026-12-23 — Release 1.1.5: expanded negated wording aliases
 

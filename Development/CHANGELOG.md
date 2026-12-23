@@ -13,7 +13,24 @@
   release (9484 → **9497** IDs: 13 new explicit/fractured/skill entries);
   rebuilt `data/poe2/db/nyxih-poe2.sqlite` again. Coverage is now PoE2
   **9497/9497**, PoE1 **18459/18459**, zero gaps.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **779/779**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean;
+  live dictionaries PoE2 **9497/9497**, PoE1 **18459/18459**, zero gaps;
+  EE2 negate-matcher probe **733/733 exact** (zero misses).
+- **Release record:** release commit **`bfe2275b`**; tag **`v1.1.6`**; CI run
+  [51448273839](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51448273839)
+  succeeded; release published 2026-12-23 22:06:27 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.6>. Assets: setup
+  **183,136,023 bytes** SHA-512
+  `EnKzppSYGHFaX9xWUqXthmgY5Foiq+3EKdRQbvImePG1O72jMADY64Q2FA5Uu0dLgaHwb26dvvJW1lmaJ5nHvg==`
+  (matches latest.yml), portable **166,653,316 bytes**, blockmap **192,625**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,121,191 bytes** installed
+  1.1.6.0; packaged stats.js and PoE2 DB byte-match. First fresh-profile smoke
+  hit the Builds-import timing flake; one retry on a recreated fresh profile
+  passed `SMOKE_OK`, no `SMOKE_FAIL`, 0 renderer errors, Price 214/43 ms;
+  state restored Regex 2 files and settings byte-identical. No full parity
+  claim.
 
 ## Release 1.1.5 — expanded negated wording aliases
 
