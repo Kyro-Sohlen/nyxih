@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Grip_of_Kulemak",
-  "fetchedAt": "2026-12-23T00:29:38.085Z",
+  "fetchedAt": "2026-12-23T00:38:12.901Z",
   "slug": "Grip_of_Kulemak",
   "unique": "Grip of Kulemak",
   "poolFamily": "mixed",
@@ -140,7 +140,16 @@
           "tradeStats": []
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3451259830",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "#% chance to gain onslaught for # seconds when you kill an enemy affected by abyssal wasting"
+      ],
+      "mappingVariant": "#% chance to gain onslaught for # seconds when you kill an enemy affected by abyssal wasting"
     },
     {
       "slot": "Amanamu's Fracturing",
@@ -394,10 +403,22 @@
               "max": 25
             }
           ],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_3044685077"
+          ],
+          "mappingVariant": "# to spirit while you have at least # strength"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3044685077",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "# to spirit while you have at least # strength"
+      ],
+      "mappingVariant": "# to spirit while you have at least # strength"
     },
     {
       "slot": "Amanamu's Fracturing",
@@ -1003,10 +1024,27 @@
           "text": "+1 to Maximum Endurance Charges",
           "normalized": "+1 to maximum endurance charges",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "enchant.stat_1515657623",
+            "explicit.stat_1515657623"
+          ],
+          "mappingVariant": "# to maximum endurance charges"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "enchant.stat_1515657623",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_1515657623",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "# to maximum endurance charges"
+      ],
+      "mappingVariant": "# to maximum endurance charges"
     },
     {
       "slot": "Amanamu's Fracturing",
@@ -1538,7 +1576,16 @@
           "tradeStats": []
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_19819865",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "#% chance to revive one of your persistent minions when you kill an enemy affected by abyssal wasting"
+      ],
+      "mappingVariant": "#% chance to revive one of your persistent minions when you kill an enemy affected by abyssal wasting"
     },
     {
       "slot": "Kurgal's Grip",
@@ -1916,10 +1963,22 @@
               "max": 25
             }
           ],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_1282318918"
+          ],
+          "mappingVariant": "# to spirit while you have at least # intelligence"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1282318918",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "# to spirit while you have at least # intelligence"
+      ],
+      "mappingVariant": "# to spirit while you have at least # intelligence"
     },
     {
       "slot": "Kurgal's Grip",
@@ -2549,10 +2608,32 @@
           "text": "+1 to Maximum Power Charges",
           "normalized": "+1 to maximum power charges",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "rune.stat_227523295",
+            "enchant.stat_227523295",
+            "explicit.stat_227523295"
+          ],
+          "mappingVariant": "# to maximum power charges"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "rune.stat_227523295",
+          "type": "augment"
+        },
+        {
+          "id": "enchant.stat_227523295",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_227523295",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "# to maximum power charges"
+      ],
+      "mappingVariant": "# to maximum power charges"
     },
     {
       "slot": "Kurgal's Grip",
@@ -2812,7 +2893,16 @@
           "tradeStats": []
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2051332707",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "enemies you kill while they are affected by abyssal wasting grant #% increased flask charges"
+      ],
+      "mappingVariant": "enemies you kill while they are affected by abyssal wasting grant #% increased flask charges"
     },
     {
       "slot": "Ulaman's Storm",
@@ -3165,10 +3255,22 @@
               "max": 25
             }
           ],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_2694614739"
+          ],
+          "mappingVariant": "# to spirit while you have at least # dexterity"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2694614739",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "# to spirit while you have at least # dexterity"
+      ],
+      "mappingVariant": "# to spirit while you have at least # dexterity"
     },
     {
       "slot": "Ulaman's Storm",
@@ -3856,10 +3958,27 @@
           "text": "+1 to Maximum Frenzy Charges",
           "normalized": "+1 to maximum frenzy charges",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "enchant.stat_4078695",
+            "explicit.stat_4078695"
+          ],
+          "mappingVariant": "# to maximum frenzy charges"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "enchant.stat_4078695",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_4078695",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "# to maximum frenzy charges"
+      ],
+      "mappingVariant": "# to maximum frenzy charges"
     },
     {
       "slot": "Ulaman's Storm",

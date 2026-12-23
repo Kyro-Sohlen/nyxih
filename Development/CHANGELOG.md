@@ -1,5 +1,20 @@
 # Changelog
 
+## Release 1.0.59 — round 4n: combined-template fallback for presentational line breaks; mapping 351/381
+
+- Added numeric-placeholder variant after stripping leading `+` (maps
+  Cursecarver's `+4 to Level of … Skills` to official `# to Level…`).
+- Some PoE2DB rows split a single sentence with a presentational `<br>` while
+  the official normalized template has a space. Added a combined normalized
+  template pass in addition to per-part mapping; maps Grip of Kulemak and
+  Sunsplinter multi-line rows.
+- Re-ingested 14 pools: **351/381 mapped** (up from 326), **29 unmapped** plus
+  one empty Undying Hate row. Per-pool: Grip 91/92, Loreweave 83/97,
+  Cursecarver 5/5, Sunsplinter 9/9, Heart 73/73.
+- Remaining 29 are unique-specific/legacy wordings (Against the Darkness
+  passive-node grants, Loreweave special mechanics, Rite of Passage random
+  Spirit, The Unborn Lich skill grants) that need source-verified identities.
+
 ## Release 1.0.58 — round 4m: negative ranges + fixed-numeric exact variants; mapping reaches 326/381
 
 - Normalized signed/negative ranges such as `(-15--10)%`, `(100--100)%` and

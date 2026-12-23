@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Sunsplinter",
-  "fetchedAt": "2026-12-23T00:29:40.336Z",
+  "fetchedAt": "2026-12-23T00:38:15.473Z",
   "slug": "Sunsplinter",
   "unique": "Sunsplinter",
   "poolFamily": "mixed",
@@ -18,22 +18,64 @@
           "text": "+1 to Level of all Fire Skills",
           "normalized": "+1 to level of all fire skills",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_599749213"
+          ],
+          "mappingVariant": "# to level of all fire skills"
         },
         {
           "text": "+1 to Level of all Cold Skills",
           "normalized": "+1 to level of all cold skills",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_599749213",
+            "explicit.stat_1078455967",
+            "implicit.stat_1078455967"
+          ],
+          "mappingVariant": "# to level of all cold skills"
         },
         {
           "text": "+2 to Level of all Lightning Skills",
           "normalized": "+2 to level of all lightning skills",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_599749213",
+            "explicit.stat_1078455967",
+            "implicit.stat_1078455967",
+            "rune.stat_1147690586",
+            "explicit.stat_1147690586"
+          ],
+          "mappingVariant": "# to level of all lightning skills"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "rune.stat_1147690586",
+          "type": "augment"
+        },
+        {
+          "id": "explicit.stat_1078455967",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1147690586",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_599749213",
+          "type": "explicit"
+        },
+        {
+          "id": "implicit.stat_1078455967",
+          "type": "implicit"
+        }
+      ],
+      "mappingVariants": [
+        "# to level of all fire skills",
+        "# to level of all cold skills",
+        "# to level of all lightning skills"
+      ],
+      "mappingVariant": "# to level of all fire skills"
     },
     {
       "slot": "",
@@ -45,22 +87,64 @@
           "text": "+1 to Level of all Fire Skills",
           "normalized": "+1 to level of all fire skills",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_599749213"
+          ],
+          "mappingVariant": "# to level of all fire skills"
         },
         {
           "text": "+2 to Level of all Cold Skills",
           "normalized": "+2 to level of all cold skills",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_599749213",
+            "explicit.stat_1078455967",
+            "implicit.stat_1078455967"
+          ],
+          "mappingVariant": "# to level of all cold skills"
         },
         {
           "text": "+1 to Level of all Lightning Skills",
           "normalized": "+1 to level of all lightning skills",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_599749213",
+            "explicit.stat_1078455967",
+            "implicit.stat_1078455967",
+            "rune.stat_1147690586",
+            "explicit.stat_1147690586"
+          ],
+          "mappingVariant": "# to level of all lightning skills"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "rune.stat_1147690586",
+          "type": "augment"
+        },
+        {
+          "id": "explicit.stat_1078455967",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1147690586",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_599749213",
+          "type": "explicit"
+        },
+        {
+          "id": "implicit.stat_1078455967",
+          "type": "implicit"
+        }
+      ],
+      "mappingVariants": [
+        "# to level of all fire skills",
+        "# to level of all cold skills",
+        "# to level of all lightning skills"
+      ],
+      "mappingVariant": "# to level of all fire skills"
     },
     {
       "slot": "",
@@ -72,22 +156,64 @@
           "text": "+2 to Level of all Fire Skills",
           "normalized": "+2 to level of all fire skills",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_599749213"
+          ],
+          "mappingVariant": "# to level of all fire skills"
         },
         {
           "text": "+1 to Level of all Cold Skills",
           "normalized": "+1 to level of all cold skills",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_599749213",
+            "explicit.stat_1078455967",
+            "implicit.stat_1078455967"
+          ],
+          "mappingVariant": "# to level of all cold skills"
         },
         {
           "text": "+1 to Level of all Lightning Skills",
           "normalized": "+1 to level of all lightning skills",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_599749213",
+            "explicit.stat_1078455967",
+            "implicit.stat_1078455967",
+            "rune.stat_1147690586",
+            "explicit.stat_1147690586"
+          ],
+          "mappingVariant": "# to level of all lightning skills"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "rune.stat_1147690586",
+          "type": "augment"
+        },
+        {
+          "id": "explicit.stat_1078455967",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1147690586",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_599749213",
+          "type": "explicit"
+        },
+        {
+          "id": "implicit.stat_1078455967",
+          "type": "implicit"
+        }
+      ],
+      "mappingVariants": [
+        "# to level of all fire skills",
+        "# to level of all cold skills",
+        "# to level of all lightning skills"
+      ],
+      "mappingVariant": "# to level of all fire skills"
     },
     {
       "slot": "",

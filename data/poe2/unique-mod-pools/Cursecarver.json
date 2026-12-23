@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Cursecarver",
-  "fetchedAt": "2026-12-23T00:29:36.802Z",
+  "fetchedAt": "2026-12-23T00:38:11.313Z",
   "slug": "Cursecarver",
   "unique": "Cursecarver",
   "poolFamily": "mixed",
@@ -18,10 +18,22 @@
           "text": "+4 to Level of Elemental Weakness Skills",
           "normalized": "+4 to level of elemental weakness skills",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_3709513762"
+          ],
+          "mappingVariant": "# to level of elemental weakness skills"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3709513762",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "# to level of elemental weakness skills"
+      ],
+      "mappingVariant": "# to level of elemental weakness skills"
     },
     {
       "slot": "",
@@ -33,10 +45,22 @@
           "text": "+4 to Level of Despair Skills",
           "normalized": "+4 to level of despair skills",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_2157870819"
+          ],
+          "mappingVariant": "# to level of despair skills"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2157870819",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "# to level of despair skills"
+      ],
+      "mappingVariant": "# to level of despair skills"
     },
     {
       "slot": "",
@@ -48,10 +72,22 @@
           "text": "+4 to Level of Enfeeble Skills",
           "normalized": "+4 to level of enfeeble skills",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_3948285912"
+          ],
+          "mappingVariant": "# to level of enfeeble skills"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3948285912",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "# to level of enfeeble skills"
+      ],
+      "mappingVariant": "# to level of enfeeble skills"
     },
     {
       "slot": "",
@@ -63,10 +99,22 @@
           "text": "+4 to Level of Temporal Chains Skills",
           "normalized": "+4 to level of temporal chains skills",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_1042153418"
+          ],
+          "mappingVariant": "# to level of temporal chains skills"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1042153418",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "# to level of temporal chains skills"
+      ],
+      "mappingVariant": "# to level of temporal chains skills"
     },
     {
       "slot": "",
@@ -78,10 +126,22 @@
           "text": "+4 to Level of Vulnerability Skills",
           "normalized": "+4 to level of vulnerability skills",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_3507701584"
+          ],
+          "mappingVariant": "# to level of vulnerability skills"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3507701584",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "# to level of vulnerability skills"
+      ],
+      "mappingVariant": "# to level of vulnerability skills"
     }
   ]
 }

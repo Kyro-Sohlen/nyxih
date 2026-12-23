@@ -46,22 +46,23 @@ and stores every unique page that exposes a possible-modifier pool. Fixed
 uniques without a random pool table are reported as skipped, not invented.
 
 Latest batch snapshot (after correcting one-cell tables, `<br>` line parts,
-PoE2DB taxonomy badge removal, negative-range normalization and explicit
-numeric-placeholder variants):
+PoE2DB taxonomy badge removal, negative-range normalization, explicit
+numeric-placeholder variants, and combined-template fallback for presentational
+line breaks):
 
 - 509 unique pages processed
 - 14 pages with a random modifier pool stored
 - 495 fixed/no-pool pages skipped
 - 381 possible modifiers captured
-- **326 of 381** templates currently have exact official stat-ID mappings
-- **54** remain unmapped + one empty Undying Hate row with no printed text (page row
+- **351 of 381** templates currently have exact official stat-ID mappings
+- **29** remain unmapped + one empty Undying Hate row with no printed text (page row
   with no mod description) and stays explicit/invalid for mapping, not guessed.
 
-The 14 stored pools include Heart of the Well (73/73), Loreweave (75/97),
-Grip of Kulemak (82/92), Against the Darkness (17/25), Undying Hate (18/19),
+The 14 stored pools include Heart of the Well (73/73), Loreweave (83/97),
+Grip of Kulemak (91/92), Against the Darkness (17/25), Undying Hate (18/19),
 The Unborn Lich (6/11), The Watcher in the Dark (11/11), Morior Invictus
-(10/10), Rite of Passage (9/10), Sunsplinter (6/9), Glimpse of Chaos (8/8),
-Flesh Crucible (6/6), Cursecarver (0/5) and Headhunter (5/5).
+(10/10), Rite of Passage (9/10), Sunsplinter (9/9), Glimpse of Chaos (8/8),
+Flesh Crucible (6/6), Cursecarver (5/5) and Headhunter (5/5).
 
-The 54 unmapped templates are now the next explicit trade-mapping correction
+The 29 unmapped templates are now the next explicit trade-mapping correction
 queue; no fuzzy matching or silent guesses are used for them.

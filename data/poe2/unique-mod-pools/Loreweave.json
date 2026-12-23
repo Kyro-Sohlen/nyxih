@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Loreweave",
-  "fetchedAt": "2026-12-23T00:29:39.367Z",
+  "fetchedAt": "2026-12-23T00:38:14.485Z",
   "slug": "Loreweave",
   "unique": "Loreweave",
   "poolFamily": "mixed",
@@ -69,6 +69,14 @@
         {
           "id": "enchant.stat_3917489142",
           "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_1602191394",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2261942307",
+          "type": "explicit"
         },
         {
           "id": "explicit.stat_3917489142",
@@ -178,6 +186,14 @@
           "type": "enchant"
         },
         {
+          "id": "explicit.stat_1602191394",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2261942307",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_3917489142",
           "type": "explicit"
         },
@@ -231,7 +247,12 @@
           "tradeStats": []
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2626360934",
+          "type": "explicit"
+        }
+      ]
     },
     {
       "slot": "Berek's Respite",
@@ -632,7 +653,20 @@
           "tradeStats": []
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3314057862",
+          "type": "explicit"
+        },
+        {
+          "id": "implicit.stat_3314057862",
+          "type": "implicit"
+        }
+      ],
+      "mappingVariants": [
+        "ignites you inflict spread to other enemies that stay within # metres for # seconds"
+      ],
+      "mappingVariant": "ignites you inflict spread to other enemies that stay within # metres for # seconds"
     },
     {
       "slot": "Death Rush",
@@ -1664,10 +1698,22 @@
               "max": 25
             }
           ],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_3044685077"
+          ],
+          "mappingVariant": "# to spirit while you have at least # strength"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3044685077",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "# to spirit while you have at least # strength"
+      ],
+      "mappingVariant": "# to spirit while you have at least # strength"
     },
     {
       "slot": "Grip of Kulemak",
@@ -1689,10 +1735,22 @@
               "max": 40
             }
           ],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_3044685077"
+          ],
+          "mappingVariant": "# to spirit while you have at least # strength"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3044685077",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "# to spirit while you have at least # strength"
+      ],
+      "mappingVariant": "# to spirit while you have at least # strength"
     },
     {
       "slot": "Grip of Kulemak",
@@ -1714,10 +1772,22 @@
               "max": 25
             }
           ],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_1282318918"
+          ],
+          "mappingVariant": "# to spirit while you have at least # intelligence"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1282318918",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "# to spirit while you have at least # intelligence"
+      ],
+      "mappingVariant": "# to spirit while you have at least # intelligence"
     },
     {
       "slot": "Grip of Kulemak",
@@ -1739,10 +1809,22 @@
               "max": 40
             }
           ],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_1282318918"
+          ],
+          "mappingVariant": "# to spirit while you have at least # intelligence"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1282318918",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "# to spirit while you have at least # intelligence"
+      ],
+      "mappingVariant": "# to spirit while you have at least # intelligence"
     },
     {
       "slot": "Grip of Kulemak",
@@ -1764,10 +1846,22 @@
               "max": 25
             }
           ],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_2694614739"
+          ],
+          "mappingVariant": "# to spirit while you have at least # dexterity"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2694614739",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "# to spirit while you have at least # dexterity"
+      ],
+      "mappingVariant": "# to spirit while you have at least # dexterity"
     },
     {
       "slot": "Grip of Kulemak",
@@ -1789,10 +1883,22 @@
               "max": 40
             }
           ],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_2694614739"
+          ],
+          "mappingVariant": "# to spirit while you have at least # dexterity"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2694614739",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "# to spirit while you have at least # dexterity"
+      ],
+      "mappingVariant": "# to spirit while you have at least # dexterity"
     },
     {
       "slot": "Heartbound Loop",

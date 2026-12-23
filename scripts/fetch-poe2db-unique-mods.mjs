@@ -139,7 +139,9 @@ for (const slug of slugs) {
           }
           // Fixed numeric literals are compared only as an exact normalized
           // placeholder variant; ranges/rolled values remain in `ranges`.
-          variants.add(part.normalized.replace(/\b\d+(?:\.\d+)?\b/g, '#'));
+          const numericPlaceholder = part.normalized.replace(/\b\d+(?:\.\d+)?\b/g, '#');
+          variants.add(numericPlaceholder);
+          variants.add(numericPlaceholder.replace(/^\+/, ''));
           if (/^\d+(?:\.\d+)?%/.test(part.normalized)) {
             // Fixed printed percentages such as 10% / 25% / 3% can be "#%"
             // in the official dictionary (e.g. Headhunter, Loreweave).
@@ -171,6 +173,22 @@ for (const slug of slugs) {
           if (partMatched && partMatched !== part.normalized) matchedVariants.push(partMatched);
           part.mappingVariant = partMatched && partMatched !== part.normalized ? partMatched : undefined;
           part.tradeStats = [...mapped.values()].map((entry) => entry.id);
+        }
+        // Some PoE2DB rows insert a presentational <br> mid-sentence where the
+        // official template has a newline that normalized to a space. Try the
+        // combined normalized template as well as its individual lines.
+        if (modifier.parts.length > 1) {
+          const fullVariants = new Set([modifier.normalized]);
+          const numericFull = modifier.normalized.replace(/\b\d+(?:\.\d+)?\b/g, '#');
+          fullVariants.add(numericFull);
+          fullVariants.add(numericFull.replace(/^\+/, ''));
+          fullVariants.add(modifier.normalized.replace(/^\+/, ''));
+          for (const variant of fullVariants) {
+            const rows = statement.all(variant);
+            if (!rows.length) continue;
+            if (variant !== modifier.normalized) matchedVariants.push(variant);
+            for (const row of rows) mapped.set(row.stat_id, { id: row.stat_id, type: row.stat_type });
+          }
         }
         const entries = [...mapped.values()].sort((a, b) => a.type.localeCompare(b.type) || a.id.localeCompare(b.id));
         // This unique's pool is four custom Desecrated modifiers. The trade
