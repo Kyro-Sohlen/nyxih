@@ -5,7 +5,21 @@
 - `Has # Charm Slot(s)` now uses EE2's context-exact stats: Belt
   `explicit.stat_2582079000`, every other item class `explicit.stat_1416292992`.
 - Added synthetic regression assertions.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **762/762**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 9477/9477 and PoE1 18459/18459, zero gaps.
+- **Release record:** release commit **`25a67a82`**; tag **`v1.0.88`**; CI
+  run [51396473608](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51396473608)
+  succeeded; release published 2026-12-23 17:43:32 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.88>. Assets: setup
+  **183,130,225 bytes** SHA-512
+  `wYA1Dv8EWpsibspZwCvz08CxPf/j3byJYzYqkm77INB45q+Me6dHD0gHSyyZqQPUSQdvE1uE+6y3CS7oMFou4Q==`
+  (matches latest.yml), portable **166,654,240 bytes**, blockmap **192,396**
+  bytes. Notes published; URLs 200.
+- **Installed verification:** local setup **183,115,353 bytes** installed
+  1.0.88.0; packaged stats.js byte-matches; fresh isolated smoke exit 0
+  `SMOKE_OK`, 0 renderer errors, Price 275/51 ms; state restored Regex
+  2 files byte-identical and settings identical. No full parity claim.
 
 ## Release 1.0.87 — expanded EE2 worded fixed-value aliases
 

@@ -1,9 +1,15 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.87** — published 2026-12-23 17:31:31 UTC; release commit **`6e8f9b80`**, annotated tag **`v1.0.87`**. CI run **51394156314** succeeded.
-**Published assets:** `Nyxih-1.0.87-setup.exe` **183,130,131 bytes**, `Nyxih-1.0.87-portable.exe` **166,653,680 bytes**, blockmap 192,481, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.87>.
-**Installed app:** **1.0.87.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.87-setup.exe` (183,115,256 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.0.88** — published 2026-12-23 17:43:32 UTC; release commit **`25a67a82`**, annotated tag **`v1.0.88`**. CI run **51396473608** succeeded.
+**Published assets:** `Nyxih-1.0.88-setup.exe` **183,130,225 bytes**, `Nyxih-1.0.88-portable.exe` **166,654,240 bytes**, blockmap 192,396, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.88>.
+**Installed app:** **1.0.88.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.88-setup.exe` (183,115,353 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.0.88: Belt vs non-Belt Charm Slot context selector
+
+- `Has # Charm Slot(s)` now chooses `explicit.stat_2582079000` for Belts and `explicit.stat_1416292992` for other classes (EE2 select group).
+- **Verified:** 762/762 tests, audit 129/129, validate 2/31 known warnings, live dictionaries 9477/9477 and 18459/18459 zero gaps; CI 51396473608 success; setup 183,130,225 hash matches latest.yml; local NSIS 183,115,353 installed 1.0.88.0; smoke fresh profile `SMOKE_OK`, 0 renderer errors, Price 275/51 ms; state restored Regex/settings identical.
+- **Remaining:** full preset/default policy, composite pseudo conversion, category details, remaining worded/advanced aliases, Mageblood. No full parity claim.
 
 ## 2026-12-23 — Release 1.0.87: expanded EE2 worded fixed-value aliases
 

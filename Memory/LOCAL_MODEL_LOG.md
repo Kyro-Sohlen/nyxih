@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.0.88: Belt vs non-Belt Charm Slot context selector
+- **Task / why:** Add remaining EE2 select context group for Has # Charm Slot(s).
+- **Changed:** `stats.js` chooses Belt-specific 2582079000 vs other 1416292992; synthetic assertions added.
+- **Verified:** full **762/762**, overlay audit **129/129**, validate 2/31 warnings, live dict 9477/9477+18459/18459 zero gaps, notes/diff clean. CI **51396473608** success; setup 183,130,225 SHA-512 matches latest.yml, portable 166,654,240, blockmap 192,396; notes/URLs 200. Local NSIS 183,115,353 installed 1.0.88.0; stats.js match; smoke fresh profile `SMOKE_OK`, rendererErrors [], Price 275/51 ms; state restored Regex/settings identical.
+- **Commit / push:** release **`25a67a82`**, tag **`v1.0.88`**, pushed; record follows. Release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.88.
+- **Open:** default/preset policy, composite pseudo, category details, remaining worded/advanced aliases, Mageblood. No backend change.
+
 ## 2026-12-23 — Release 1.0.87: expanded EE2 worded fixed-value aliases
 - **Task / why:** Cover more EE2 worded 100%-chance matcher aliases.
 - **Changed:** `wordedValueStat` map expanded (~40 common stems), synthetic assertions for Maim/Fork.
