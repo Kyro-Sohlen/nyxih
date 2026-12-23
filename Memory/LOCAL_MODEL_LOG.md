@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.1.0: reference-style unique default selection
+- **Task / why:** Extend the authorized reference default-selection model to unique items.
+- **Changed:** `selectUniqueDefaultIds`: <=3 groups all enabled; larger unique uses `selectRareDefaultIds` with implicit inclusion. Updated corrupted unique test (now explicitly queries all explicit+enabled rows instead of relying on all-on unique default) and overlay audit contracts/docs.
+- **Verified:** full **772/772**, overlay audit **129/129**, validate 2/31 warnings, live dict 9481/9481+18459/18459 zero gaps, notes/diff clean. CI **51428848855** success; setup 183,131,634 SHA-512 matches latest.yml, portable 166,651,312, blockmap 192,385. Local NSIS 183,116,882 installed 1.1.0.0; client.js match; smoke fresh profile `SMOKE_OK` present/no SMOKE_FAIL, rendererErrors [], Price 271/43 ms; state restored Regex/settings identical.
+- **Commit / push:** release **`1585752b`**, tag **`v1.1.0`**, pushed; record follows. Release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.0.
+- **Open:** property-row defaults, composite pseudo, Mageblood. No backend change.
+
 ## 2026-12-23 — Release 1.0.99: reference-style clean-state filters
 - **Task / why:** Apply clean-item false state filters after user authorized reference default policy.
 - **Changed:** `query.js` adds clean parsed-item defaults: corrupted=false (non-map, unless sanctified/toggles), mirrored=false and PoE2 sanctified=false for normal/magic/rare, fractured_item=false when not fractured. Updated Zana's Ingenuity expectation and added a clean parsed-item state regression.

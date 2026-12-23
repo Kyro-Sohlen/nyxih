@@ -1,9 +1,15 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.99** — published 2026-12-23 20:10:17 UTC; release commit **`6df6f792`**, annotated tag **`v1.0.99`**. CI run **51426249709** succeeded.
-**Published assets:** `Nyxih-1.0.99-setup.exe` **183,131,513 bytes**, `Nyxih-1.0.99-portable.exe` **166,651,138 bytes**, blockmap 192,370, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.99>.
-**Installed app:** **1.0.99.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.99-setup.exe` (183,116,746 bytes). Fresh isolated smoke: exit 0, `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 283/58 ms; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.1.0** — published 2026-12-23 20:24:09 UTC; release commit **`1585752b`**, annotated tag **`v1.1.0`**. CI run **51428848855** succeeded.
+**Published assets:** `Nyxih-1.1.0-setup.exe` **183,131,634 bytes**, `Nyxih-1.1.0-portable.exe` **166,651,312 bytes**, blockmap 192,385, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.0>.
+**Installed app:** **1.1.0.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.0-setup.exe` (183,116,882 bytes). Fresh isolated smoke: exit 0, `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 271/43 ms; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.1.0: reference-style unique default selection
+
+- Unique defaults now use the reference visible-window rule: <=3 resolved groups enable every row; larger uniques use the same exact rules as rares (`selectUniqueDefaultIds`, including non-base implicits for small windows). Updated corrupted-unique test to explicitly include all explicit rows when verifying ranges; overlay audit contract updated. Docs/audit updated.
+- **Verified:** 772/772 tests, audit 129/129, validate 2/31 known warnings, live dictionaries 9481/9481 and 18459/18459 zero gaps; CI 51428848855 success; setup 183,131,634 hash matches latest.yml; local NSIS 183,116,882 installed 1.1.0.0; smoke stdout contains `SMOKE_OK` and stderr has no `SMOKE_FAIL`, 0 renderer errors; state restored Regex/settings identical.
+- **Remaining:** property-row enable gates, composite pseudo (attribute→life/mana), Mageblood preset. Release notes neutral.
 
 ## 2026-12-23 — Release 1.0.99: reference-style clean-state filters
 

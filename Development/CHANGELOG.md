@@ -9,7 +9,22 @@
   matching the visible-window threshold.
 - Updated the corrupted-unique query regression to include all explicit rows
   explicitly rather than relying on the old all-enabled unique default.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **772/772**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 9481/9481 and PoE1 18459/18459, zero gaps.
+- **Release record:** release commit **`1585752b`**; tag **`v1.1.0`**; CI
+  run [51428848855](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51428848855)
+  succeeded; release published 2026-12-23 20:24:09 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.0>. Assets: setup
+  **183,131,634 bytes** SHA-512
+  `moc+5UWuw5FYBAZ+WluHjZSqQCn4u2ERcqbz2wH3+6xyAqe8v3Jx0aKK4ZUI3aL7dx9vJt6/dnbHhQyDygK4Vg==`
+  (matches latest.yml), portable **166,651,312 bytes**, blockmap **192,385**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,116,882 bytes** installed
+  1.1.0.0; packaged client.js byte-matches; fresh isolated smoke exit 0,
+  `SMOKE_OK` present, no `SMOKE_FAIL`, 0 renderer errors, Price 271/43 ms;
+  state restored Regex 2 files and settings byte-identical. No full parity
+  claim.
 
 ## Release 1.0.99 — reference-style clean-state filters
 
