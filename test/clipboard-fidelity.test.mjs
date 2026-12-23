@@ -32,19 +32,33 @@ Item becomes Unstable when Desecrated
 --------
 Note: ~b/o 80 divine`;
 
-test('numberless unique info lines are preserved and Timeless Jewel combined stat maps to its optionized GGG ID', async () => {
+test('numberless unique info lines are preserved and the generic multi-line matcher resolves the Timeless Jewel combined stat', async () => {
   const parsed = parseItem(UNDYING, { game: 'poe2' });
   assert.equal(parsed.ok, true);
   const texts = parsed.item.mods.map((mod) => mod.text);
-  assert.ok(texts.includes('Glorifying the defilement of 9765 souls in tribute to Amanamu\nPassives in radius are Conquered by the Abyssals\nDesecration makes this item unstable'));
   for (const expected of [
+    // The parser keeps the printed lines separate; joining against the official
+    // stat index happens in the resolver, not in an item-specific parser rule.
+    'Glorifying the defilement of 9765 souls in tribute to Amanamu',
+    'Passives in radius are Conquered by the Abyssals',
+    'Desecration makes this item unstable',
     'Historic',
     'Can be Desecrated 4 Times.',
     'Item becomes Unstable when Desecrated'
   ]) assert.ok(texts.includes(expected), `preserved: ${expected}`);
   const preview = await priceCheck({ itemText: UNDYING, league: 'Conquerors of Wraeclast', game: 'poe2', cacheDir: path.join(process.cwd(), '.smoke', 'cache'), previewOnly: true });
-  assert.ok(preview.filters.some((filter) => filter.id === 'explicit.stat_3418580811|24'));
-  assert.ok(preview.filters.some((filter) => filter.id === 'explicit.stat_3787436548'));
+  assert.deepEqual(
+    preview.filters.map((filter) => filter.id),
+    ['explicit.stat_3418580811|24', 'explicit.stat_3787436548'],
+    'the three printed conquest lines become one optionized stat; Historic stays its own stat'
+  );
+  const combined = preview.filters.find((filter) => filter.id === 'explicit.stat_3418580811|24');
+  assert.match(combined.text, /Amanamu/, 'the official index text for the selected tribute is kept');
+  assert.equal(combined.roll, 9765);
+  assert.deepEqual(preview.unmatched, [
+    'Can be Desecrated 4 Times.',
+    'Item becomes Unstable when Desecrated'
+  ]);
   const body = buildQuery(preview.item, preview.filters, { game: 'poe2', category: preview.category, exactBase: preview.exactBase });
   const sent = body.query.stats.flatMap((group) => group.filters || []);
   const timeless = sent.find((entry) => entry.id === 'explicit.stat_3418580811|24');

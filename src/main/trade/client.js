@@ -24,6 +24,7 @@ const { uniqueDust } = require('./dust');
 const { isClusterJewel, buildClusterPlan } = require('./cluster');
 const poeDb = require('../data/poe-db');
 const { loadStats, resolveMod, normalizeText } = require('./stats');
+const { resolveModSequence } = require('./stat-sequence');
 const { buildQuery, tradeUrl } = require('./query');
 const { TtlCache } = require('./cache');
 const { summarizeMarket } = require('./market-summary');
@@ -4900,10 +4901,14 @@ async function priceCheck({
     }
   }
 
-  let resolutions = isWarrant || fixedConditionalUnique
+  // Ordered modifier lines eligible for stat resolution. A line may resolve on
+  // its own, or consecutive lines may describe one official multi-line stat.
+  // The generic sequence matcher decides that after the normal single-line
+  // resolver has run; a matched span consumes its lines and takes the official
+  // id/type from the index.
+  const eligibleMods = isWarrant || fixedConditionalUnique
     ? []
-    : item.mods
-        .filter((mod) => {
+    : item.mods.filter((mod) => {
           // Tablet implicits are the base's fixed mechanic plus its remaining
           // uses. The base pin covers the mechanic and the property row below
           // covers uses; keeping either as a stat filter produces an unfilterable
@@ -4926,8 +4931,9 @@ async function priceCheck({
             return false;
           }
           return true;
-        })
-        .map((mod) => {
+        });
+
+  const resolveModEntry = (mod, { exactOnly = false } = {}) => {
           let effective = normalSearchMod(mod, { exactBase, game });
           // Pale Sovereign's Demand prints its random affinity grants as plain
           // lines without an advanced-tooltip header. The parser can only guess
@@ -4969,7 +4975,8 @@ async function priceCheck({
               preferLocal: preferLocalStat(item.itemClass, effective.text, 'rune', game),
               game,
               ocr: fromOcr,
-              fuzzyPool: ocrFuzzyPool
+              fuzzyPool: ocrFuzzyPool,
+              exactOnly
             });
             if (runeStat) {
               let rune = effective.matrix?.rune || null;
@@ -5051,21 +5058,32 @@ async function priceCheck({
                     fuzzyPool: ocrFuzzyPool,
                     itemClass: item.itemClass || null,
                     baseType: item.baseType || null,
-                    itemName: item.name || item.tradeName || null
+                    itemName: item.name || item.tradeName || null,
+                    exactOnly
                   });
                 })()
           };
-        })
-        // Local defence rolls are already baked into the armour/evasion/ES property
-        // values. Listing them again would double-count them and lets a low local
-        // percentage distort a high absolute defence roll.
-        .filter(({ stat }) => {
-          if (!stat || !/\(Local\)/i.test(stat.text || '')) return true;
-          // Unique local defence lines are still searchable and are sometimes
-          // the only way to distinguish a high-roll copy. Keep them for uniques.
-          if (item.rarity === 'unique') return true;
-          return !/(Armour|Evasion|Energy Shield|Ward)/i.test(stat.text);
-        });
+  };
+
+  let resolutions = eligibleMods.length
+    ? resolveModSequence(eligibleMods, {
+        resolveLine: (mod) => resolveModEntry(mod),
+        // A joined span is only accepted from the official index (or an exact
+        // matrix mapping): offline aliases and fuzzy guesses must not assemble a
+        // multi-line stat that GGG does not list.
+        resolveSpan: (joined) => resolveModEntry(joined, { exactOnly: true })
+      })
+    : [];
+  // Local defence rolls are already baked into the armour/evasion/ES property
+  // values. Listing them again would double-count them and lets a low local
+  // percentage distort a high absolute defence roll.
+  resolutions = resolutions.filter(({ stat }) => {
+    if (!stat || !/\(Local\)/i.test(stat.text || '')) return true;
+    // Unique local defence lines are still searchable and are sometimes
+    // the only way to distinguish a high-roll copy. Keep them for uniques.
+    if (item.rarity === 'unique') return true;
+    return !/(Armour|Evasion|Energy Shield|Ward)/i.test(stat.text);
+  });
 
   // A base implicit the trade stat table cannot express (e.g. Obsidian Dagger's
   // "Ambushing Hits with this weapon inflict Bleeding") is not "unfilterable":

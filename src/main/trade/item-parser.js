@@ -25,7 +25,7 @@ const poeDb = require('../data/poe-db');
 // Benevolence flask line). Flavour text is excluded by requiring modifier-ish
 // words rather than a digit.
 const NUMBERLESS_MOD =
-  /\b(cannot|can not|unaffected|avoid|avoids|immune|ignores?|apply|applies|linked|non-unique|utility|you use|reach|always|never|grants?|counts as|treated as|instead|no |all |enemies|enemy|monsters?|skills?|attacks?|spells?|projectiles?|chained|reflects?|suppress\w*|steals?|leech\w*|penetrat\w*|block\w*|movement|aura|curse|charges?|flasks?|totems?|minions?|trigger|maximum|minimum|resistances?)\b/i;
+  /\b(cannot|can not|unaffected|avoid|avoids|immune|ignores?|apply|applies|linked|non-unique|utility|you use|reach|always|never|grants?|allocates?|counts as|treated as|instead|no |all |enemies|enemy|monsters?|skills?|attacks?|spells?|projectiles?|chained|reflects?|suppress\w*|steals?|leech\w*|penetrat\w*|block\w*|movement|aura|curse|charges?|flasks?|totems?|minions?|trigger|maximum|minimum|resistances?)\b/i;
 
 const METADATA = [
   /^Item Class:/i,
@@ -751,27 +751,13 @@ function parseItem(raw, { game = 'poe1' } = {}) {
   // A single modifier can wrap onto a second printed line (The Taming's
   // "…for / each type of Elemental Ailment…"). Join only obvious continuation
   // lines; hybrid affixes keep their separate numeric stat lines.
+  //
+  // Other multi-line official stat texts (Timeless Jewel conquest lines, long
+  // unique modifiers, wrapped runes…) are deliberately left as separate parsed
+  // lines: the resolver's generic sequence matcher joins them against the
+  // official trade stat index, so the parser does not need a rule per shape.
   const mergedMods = [];
-  for (let modIndex = 0; modIndex < item.mods.length; modIndex += 1) {
-    let mod = item.mods[modIndex];
-    // Historic Timeless Jewels print their official trade stat across adjacent
-    // clipboard lines (remembering text + conquest; Abyssal variants also
-    // include the instability line). Join them for one optionized stat while
-    // keeping "Historic" as its own official stat.
-    if (/^(?:Remembrancing |Glorifying the defilement of )/.test(mod.text || '')) {
-      const joined = [mod.text];
-      let nextIndex = modIndex + 1;
-      if (/^Passives in radius are Conquered by the (?:Kalguur|Abyssals)$/.test(item.mods[nextIndex]?.text || '')) {
-        joined.push(item.mods[nextIndex].text);
-        nextIndex += 1;
-        if (/^Desecration makes this item unstable$/.test(item.mods[nextIndex]?.text || '')) {
-          joined.push(item.mods[nextIndex].text);
-          nextIndex += 1;
-        }
-        mod = { ...mod, text: joined.join('\n'), display: joined.join(' ') };
-        modIndex = nextIndex - 1;
-      }
-    }
+  for (const mod of item.mods) {
     const previous = mergedMods[mergedMods.length - 1];
     const sameAffix =
       previous &&

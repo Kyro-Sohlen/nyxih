@@ -348,6 +348,10 @@ function applyLayout(item, layout, ocrMods) {
             }))
           : mod.parts,
       bounds: entry.bounds || mod.bounds,
+      // A band learned from a unique layout applies to this printed line. The
+      // multi-line stat matcher must not treat it as a range printed for a
+      // larger joined stat, so record where the band came from.
+      boundsFromLayout: Boolean(entry.bounds),
       statId: entry.statId || mod.statId
     };
   });
