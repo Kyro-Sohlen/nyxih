@@ -1,9 +1,15 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.94** — published 2026-12-23 18:58:25 UTC; release commit **`add1089f`**, annotated tag **`v1.0.94`**. CI run **51411811355** succeeded.
-**Published assets:** `Nyxih-1.0.94-setup.exe` **183,130,855 bytes**, `Nyxih-1.0.94-portable.exe` **166,651,273 bytes**, blockmap 192,412, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.94>.
-**Installed app:** **1.0.94.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.94-setup.exe` (183,116,080 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.0.95** — published 2026-12-23 19:12:10 UTC; release commit **`1baa70f1`**, annotated tag **`v1.0.95`**. CI run **51414532207** succeeded.
+**Published assets:** `Nyxih-1.0.95-setup.exe` **183,131,039 bytes**, `Nyxih-1.0.95-portable.exe` **166,651,891 bytes**, blockmap 192,414, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.95>.
+**Installed app:** **1.0.95.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.95-setup.exe` (183,116,270 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.0.95: conditional Deflection wording alias
+
+- Added `#% to amount of Damage Prevented by Deflection if you haven't Deflected a Hit Recently` → official rune stat `rune.stat_967155385` with sign inversion for the inverse wording. Synthetic sign-inversion regression added.
+- **Verified:** 769/769 tests, audit 129/129, validate 2/31 known warnings, live dictionaries 9481/9481 and 18459/18459 zero gaps; CI 51414532207 success; setup 183,131,039 hash matches latest.yml; local NSIS 183,116,270 installed 1.0.95.0; smoke fresh profile `SMOKE_OK`, 0 renderer errors, Price 273/47 ms; state restored Regex/settings identical.
+- **Release notes:** neutral.
 
 ## 2026-12-23 — Release 1.0.94: Idol of Uldurn Spirit context + The Biting Gale Deflection wording
 

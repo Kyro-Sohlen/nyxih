@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.0.95: conditional Deflection wording alias
+- **Task / why:** Extend the Deflection wording fix to the conditional rune variant.
+- **Changed:** `stats.js` maps conditional wording to `rune.stat_967155385` and inverts sign; synthetic regression.
+- **Verified:** full **769/769**, overlay audit **129/129**, validate 2/31 warnings, live dict 9481/9481+18459/18459 zero gaps, notes/diff clean. CI **51414532207** success; setup 183,131,039 SHA-512 matches latest.yml, portable 166,651,891, blockmap 192,414. Local NSIS 183,116,270 installed 1.0.95.0; stats.js match; smoke fresh profile `SMOKE_OK`, rendererErrors [], Price 273/47 ms; state restored Regex/settings identical.
+- **Commit / push:** release **`1baa70f1`**, tag **`v1.0.95`**, pushed; record follows. Release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.95.
+- **Open:** default/preset policy, composite pseudo, category details, Mageblood. No backend change.
+
 ## 2026-12-23 — Release 1.0.94: Idol of Uldurn Spirit context + The Biting Gale Deflection wording
 - **Task / why:** User reported two real items: Idol of Uldurn amulet chooses wrong increased Spirit stat and finds nothing; The Biting Gale's `-10% to amount of Damage Prevented by Deflection` is unmatched.
 - **Changed:** `client.js` matrix hint must not override `contextualStatHash`; `stats.js` exports contextualStatHash and adds Deflection wording alias to explicit.stat_3552135623 preserving negative roll. Added both reported fixtures and preview regressions.

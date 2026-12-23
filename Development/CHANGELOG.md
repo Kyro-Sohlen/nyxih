@@ -7,7 +7,21 @@
   rune stat `rune.stat_967155385` (`Prevent #% of Damage from Deflected Hits
   if you've Deflected no Hits Recently`) and inverts the signed roll.
 - Added a synthetic regression for the sign inversion.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **769/769**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 9481/9481 and PoE1 18459/18459, zero gaps.
+- **Release record:** release commit **`1baa70f1`**; tag **`v1.0.95`**; CI
+  run [51414532207](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51414532207)
+  succeeded; release published 2026-12-23 19:12:10 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.95>. Assets: setup
+  **183,131,039 bytes** SHA-512
+  `8k8XSkZvtCWDhzjf9j+1MCUSWShJa1Wo2B5h81WcDN/IErjo+fekvVXebsdIm+lxc6elKlZaE7CRhuULM9hF8A==`
+  (matches latest.yml), portable **166,651,891 bytes**, blockmap **192,414**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,116,270 bytes** installed
+  1.0.95.0; packaged stats.js byte-matches; fresh isolated smoke exit 0
+  `SMOKE_OK`, 0 renderer errors, Price 273/47 ms; state restored Regex
+  2 files byte-identical and settings identical. No full parity claim.
 
 ## Release 1.0.94 — Idol of Uldurn Spirit context and Biting Gale Deflection wording
 
