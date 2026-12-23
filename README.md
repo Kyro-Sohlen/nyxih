@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.78
+
+Released 2026-12-23.
+
+- **Price Check reads multi-line items properly:** a data-driven greedy matcher now resolves wrapped modifiers, Timeless Jewel tribute blocks, wrapped runes and other multi-line text against GGG's official stat table. Exact optionized IDs keep their numeric roll bounds, and unmatched text remains visible.
+- **Clipboard families stay authoritative:** `(desecrated)`, `(implicit)`, `(rune)` and other annotations resolve only in their family, including across a wrapped stat. A five-mod Heart of the Well and Corrupted Timeless Jewel regression cover the tricky cases.
+- **Fresh official trade-stat coverage:** the live dictionaries are fully represented for both games, including four newly published PoE2 Allocates options.
+
 ## Status: 1.0.77
 
 Released 2026-12-22.

@@ -1,5 +1,39 @@
 # Changelog
 
+## Release 1.0.78 — independent greedy multi-line stat matcher + live coverage refresh
+
+- Replaced the Timeless-specific parser/resolver special cases with an
+  independent, data-driven greedy multi-line official-stat matcher
+  (`src/main/trade/stat-sequence.js`). It tries an exact single line first;
+  otherwise it tries cumulative next-line spans (up to the eight-line official
+  maximum) against the official trade-stat index and consumes the first exact
+  match as one stat. Unmatched lines stay in order and visible.
+- The parser now keeps every printed modifier line separate, including
+  wrapped/hybrid lines that were previously joined by casing or punctuation
+  guesses. Joined spans retain all printed values and exact official template;
+  layout-only roll bands do not leak across a joined span.
+- Clipboard annotations remain authoritative inside joined spans: an annotated
+  implicit/desecrated span can no longer enter the PoE2 implicit-to-rune
+  fallback or borrow an explicit twin. Only an exact official match may join a
+  parser-guessed mixed unannotated explicit/implicit span (for example a
+  Corrupted Timeless Jewel after a partial parser/layout classification).
+- Permanent regressions now cover all five Undying Hate Abyssal tributes and
+  all three Heroic Tragedy Kalguur lines (exact optionized IDs and numeric
+  `value.min`), Megalomaniac Allocates, The Black Doubt, a three-line rune,
+  PoE1 Inpulsa's Broken Heart and The Taming, annotated desecrated spans,
+  Corrupted Timeless Jewel mixed-family handling, and a five-mod Heart of the
+  Well copy whose Mana-on-Kill line stays `desecrated.stat_1604736568`.
+- Refreshed both official trade-stat dictionaries live on 2026-12-23. Four new
+  PoE2 Allocates option IDs were absent from the previous local table; rebuilt
+  the PoE2 matrix database with them. Coverage is now PoE2 **9472/9472** and
+  PoE1 **18459/18459**, zero missing/stale.
+- **Verification (pre-release):** full suite **742/742**; overlay audit
+  **129/129**; `git diff --check` clean. Live GGG retests: Heroic Tragedy
+  Olroth 6,179 sent `explicit.stat_3418580811|23` with `value.min: 6179` and
+  returned 45 listings; Undying Hate Kulemak 23,566 sent the exact `|25` ID
+  with `value.min: 23566` and returned 8 current listings. Release build,
+  install, installed smoke and CI record appended below.
+
 ## Release 1.0.77 — clipboard fidelity + Timeless Jewel/optionized trade query fixes
 
 - Family annotations in clipboard text are authoritative: explicitly annotated

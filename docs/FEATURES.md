@@ -1,10 +1,24 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.32 (2026-12-22), plus unreleased fixes after 1.0.32
+**Status:** current as of 1.0.78 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.78 highlights (2026-12-23)
+
+- **Multi-line Price Check recognition:** an independent, data-driven greedy
+  matcher resolves consecutive printed lines against the official trade-stat
+  index (wrapped modifiers, Timeless Jewel tribute blocks, wrapped runes and
+  other multi-line templates). Unmatched lines stay visible and in order.
+- **Strict clipboard families:** annotations like `(desecrated)`, `(implicit)`
+  and `(rune)` stay authoritative inside joined spans. Exact optionized IDs
+  retain numeric value bounds, including all Undying Hate and Heroic Tragedy
+  variants, Heart of the Well five-mod copies and wrapped PoE1/PoE2 stats.
+- **Fresh trade-stat coverage:** live dictionary audit is zero-gap for PoE2
+  (9,472/9,472) and PoE1 (18,459/18,459); the four newly published PoE2
+  Allocates options are present in the local matrix.
 
 ## Unreleased after 1.0.32
 

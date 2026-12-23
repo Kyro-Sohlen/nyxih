@@ -32,5 +32,29 @@ permanent fixture under `test/fixtures/items/` and assertions in
 - Regression: `valuation-regressions.test.mjs` checks parser identity, bounds,
   stat IDs, enabled flags and that all four IDs stay in the built query.
 
+### Heart of the Well — five listed desecrated modifiers
+
+- Fixture: `test/fixtures/items/heart-of-the-well-five-desecrated.txt`
+- Exact IDs, all enabled: `desecrated.stat_2505884597` (Cold),
+  `desecrated.stat_3398787959` (Chaos), `desecrated.stat_3556824919`
+  (Critical Damage Bonus), `desecrated.stat_1604736568`
+  (Recover maximum Mana on Kill, Jewel variant), and
+  `desecrated.stat_2709367754` (Rage on Melee Hit).
+- Regression: `valuation-regressions.test.mjs` also checks the built query
+  never substitutes `explicit.stat_1030153674` for the annotated Jewel stat.
+
+### Multi-line official stats
+
+- `test/stat-sequence.test.mjs` guards the generic greedy matcher:
+  exact multi-line spans consume their lines, fuzzy/offline-alias single-line
+  guesses do not preempt a longer official match, annotated families never
+  cross, parser-guessed unannotated explicit/implicit splits need an exact
+  official match, and unmatched lines stay in order.
+- End-to-end live-dictionary regressions cover all five Undying Hate Abyssal
+  tributes, all three Heroic Tragedy Kalguur lines, Megalomaniac numberless
+  Allocates lines, wrapped The Black Doubt, a wrapped rune, PoE1 Inpulsa's
+  Broken Heart, The Taming, annotated desecrated spans and a Corrupted
+  Timeless Jewel with mixed parser guess families.
+
 Add new fixtures here whenever a real bad price is discovered; do not fix a
 single example only in ad-hoc code.
