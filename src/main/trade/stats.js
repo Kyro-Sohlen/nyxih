@@ -57,6 +57,7 @@ const TYPE_PREFERENCE = {
   enchant: ['enchant', 'implicit'],
   rune: ['rune', 'implicit', 'explicit'],
   desecrated: ['desecrated', 'explicit'],
+  sanctum: ['sanctum', 'explicit'],
   sanctified: ['sanctum', 'explicit'],
   fractured: ['fractured', 'explicit', 'crafted'],
   crafted: ['crafted', 'explicit'],
@@ -686,11 +687,31 @@ function resolveMod(mod, index, prefer = null, options = {}) {
   if (/^Socketed Gems are Supported by Level/i.test(String(mod.text || '').trim())) {
     const supportKey = normalizeText(mod.text);
     const supportCandidates = index.get(supportKey) || [];
+    const sameFamily = supportCandidates.filter((entry) => entry.type === requestedType);
     const support =
-      supportCandidates.find((entry) => /^explicit\.effect_/.test(entry.id)) ||
-      supportCandidates.find((entry) => /^explicit\.indexable_support_/.test(entry.id)) ||
-      supportCandidates.find((entry) => entry.type === 'explicit');
-    if (support) return finish({ ...support, confidence: 'exact' });
+      requestedType === 'explicit'
+        ? supportCandidates.find((entry) => /^explicit\.effect_/.test(entry.id)) ||
+          supportCandidates.find((entry) => /^explicit\.indexable_support_/.test(entry.id)) ||
+          supportCandidates.find((entry) => entry.type === 'explicit')
+        : sameFamily.find((entry) => /\.effect_/.test(entry.id)) || sameFamily[0];
+    if (support) {
+      const supportAlternatives = [
+        ...new Set(
+          supportCandidates
+            .filter(
+              (entry) =>
+                entry.type === support.type &&
+                normalizeLiteralText(entry.text) === normalizeLiteralText(support.text)
+            )
+            .map((entry) => entry.id)
+        )
+      ];
+      return finish({
+        ...support,
+        confidence: 'exact',
+        ...(supportAlternatives.length > 1 ? { alternatives: supportAlternatives } : {})
+      });
+    }
   }
 
   // EE2 selects the Shield stat for "Recover #% of maximum Mana on Kill" and
@@ -745,7 +766,11 @@ function resolveMod(mod, index, prefer = null, options = {}) {
     const alternatives = [
       ...new Set(
         candidates
-          .filter((entry) => entry.type === hit.type && entry.text === hit.text)
+          .filter(
+            (entry) =>
+              entry.type === hit.type &&
+              normalizeLiteralText(entry.text) === normalizeLiteralText(hit.text)
+          )
           .map((entry) => entry.id)
       )
     ];

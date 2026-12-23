@@ -1,10 +1,18 @@
 # Nyxih — Features
 
-**Status:** current as of 1.1.2 (2026-12-23)
+**Status:** current as of 1.1.3 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.1.3 highlights (2026-12-23)
+
+- **Full template round-trip check:** both official dictionaries were run
+  through the exact resolver; PoE1 real templates all resolve to themselves or
+  an OR-equivalent twin, and PoE2's remaining nil-context results are the
+  documented context-selector twins. Canonical duplicate alternatives and
+  family-aware support-socket wording fixed on the way.
 
 ## 1.1.2 highlights (2026-12-23)
 

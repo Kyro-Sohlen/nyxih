@@ -1,5 +1,23 @@
 # Changelog
 
+## Release 1.1.3 — stat-handling double-check and official-template round-trip audit
+
+- Ran every cached official stat template through the exact resolver in its own
+  family (number→10, no item context) for both games. PoE1: all real stat
+  templates resolve to themselves or an OR-equivalent official twin; only 29
+  virtual `pseudo.*` group templates remain. PoE2: only the known context-selector
+  twins (21) and one virtual pseudo template remain without item context.
+- Duplicate alternatives now include all canonically equal templates, covering
+  official duplicates that differ only by case or an optional `+` prefix
+  (`+#% Chance to Block Attack Damage` / `#% Chance to Block Attack Damage`).
+- The socketed-support special resolver now respects the requested source
+  family (`implicit.effect` / `scourge.effect` etc.) instead of always
+  selecting the explicit variant, and attaches all equivalent same-family
+  support ids as OR alternatives. Added `sanctum` to the type preference map.
+- Added synthetic regressions for canonical-equal OR alternatives and
+  family-aware socketed support wording.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.1.2 — PoE2 attribute-to-life/mana composite pseudo totals
 
 - Added PoE2 attribute contributions to total Life/Mana pseudo totals:

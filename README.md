@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.1.3
+
+Released 2026-12-23.
+
+- **Stat-handling re-audit:** every cached official template was round-tripped through the exact resolver for both games. Duplicate alternatives now OR-merge canonical-equal templates (case/optional-plus variants), and the socketed-support resolver respects the item's source family. PoE1 real stat templates all resolve to themselves or an OR-equivalent twin.
+
 ## Status: 1.1.2
 
 Released 2026-12-23.

@@ -112,6 +112,26 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   IDs were imported into the local matrix dictionary, including the four
   Strike True / Sanguine Rite explicit+crafted IDs found at 1.0.91.
 
+## Dictionary round-trip check (2026-12-23)
+
+- Every cached official stat template was passed through the exact resolver in
+  its own family (`#` → `10`, no item context) for both games.
+- **PoE1 (18,678 entries):** every real item-stat template resolves to itself
+  or to an OR-equivalent official twin. The only remaining non-self results
+  are 29 `pseudo.*` group-only virtual templates (pseudo groups are not item
+  mod types; they are query aggregates), so PoE1 source-template handling is
+  clean on this check.
+- **PoE2 (9,557 entries):** the only remaining non-self results are the 21
+  context-selector twins (Spirit, Dazes, weapon/armour, Charm Slot, Grants
+  Skill and similar) plus one pseudo virtual template. With the appropriate
+  item context these resolve to the expected twin (covered by the context
+  regressions); a nil context intentionally falls back to the general twin.
+- Two additional fixes from this check: duplicate alternatives now OR-merge
+  every same-literal canonical template (case/optional-plus punctuation
+  variants such as block chance), and the socketed-support special resolver
+  respects the requested source family (implicit/scourge instead of always
+  falling back to explicit).
+
 ## Open parity gaps after this audit
 
 - **Default selection now follows the reference exact policy for rare/magic

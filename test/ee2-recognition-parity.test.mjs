@@ -765,3 +765,65 @@ test('PoE2 Strength and Intelligence contribute to total Life and Mana pseudo', 
   assert.equal(byId['explicit.str']?.roll, 20, 'the primary attribute row remains');
   assert.equal(byId['explicit.int']?.roll, 10);
 });
+
+test('canonical-equal duplicate templates OR-merge case/plus variants', () => {
+  const index = buildIndex([
+    {
+      id: 'explicit',
+      entries: [
+        { id: 'explicit.stat_test_plus_block', text: '+#% Chance to Block Attack Damage' },
+        { id: 'explicit.stat_test_block', text: '#% Chance to Block Attack Damage' }
+      ]
+    }
+  ]).byText;
+  const stat = resolveMod(
+    { text: '+10% Chance to Block Attack Damage', type: 'explicit' },
+    index,
+    'explicit',
+    { game: 'poe1' }
+  );
+  assert.ok(stat.alternatives?.includes('explicit.stat_test_plus_block'));
+  assert.ok(stat.alternatives?.includes('explicit.stat_test_block'));
+});
+
+test('socketed support wording keeps its requested source family', () => {
+  const index = buildIndex([
+    {
+      id: 'explicit',
+      entries: [
+        {
+          id: 'explicit.effect_test_support',
+          text: 'Socketed Gems are Supported by Level # Pierce'
+        }
+      ]
+    },
+    {
+      id: 'implicit',
+      entries: [
+        {
+          id: 'implicit.effect_test_support',
+          text: 'Socketed Gems are Supported by Level # Pierce'
+        }
+      ]
+    },
+    {
+      id: 'scourge',
+      entries: [
+        {
+          id: 'scourge.effect_test_support',
+          text: 'Socketed Gems are Supported by Level # Pierce'
+        }
+      ]
+    }
+  ]).byText;
+  const resolve = (type) =>
+    resolveMod(
+      { text: 'Socketed Gems are Supported by Level 10 Pierce', type, values: [10] },
+      index,
+      type,
+      { game: 'poe1' }
+    )?.id;
+  assert.equal(resolve('implicit'), 'implicit.effect_test_support');
+  assert.equal(resolve('scourge'), 'scourge.effect_test_support');
+  assert.equal(resolve('explicit'), 'explicit.effect_test_support');
+});
