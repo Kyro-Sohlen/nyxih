@@ -1018,7 +1018,7 @@ check(
       read('src/main/ipc.js').includes('switchGame') === false &&
       // Tests pin the intent: user ticks survive widening/unchecking; duplicate
       // stats use item context; corruption fallback keeps Twice Corrupted honest;
-      // defaults tick useful T1–T7 rolls, exact levels and high accuracy only.
+      // defaults follow the reference Tier 1–2 explicit policy.
       read('test/price-relax.test.mjs').includes('widened searches explain unapplied rows without changing ticks') &&
       read('test/price-relax.test.mjs').includes('without a warning paragraph') &&
       read('test/corrupted-unique-rolls.test.mjs').includes('These boxes keep the item’s rolled values') &&
@@ -1026,24 +1026,25 @@ check(
       read('test/poe1-pricing.test.mjs').includes('the user can untick a corruption outcome') &&
       read('test/poe1-pricing.test.mjs').includes('fallback without one does not force Twice Corrupted') &&
       read('test/poe2-stats.test.mjs').includes('duplicate "#% more Spell Damage"') &&
-      read('test/price-defaults.test.mjs').includes('rare defaults tick useful T1–T7 stats, high accuracy, exact skill levels and T1–T6 attributes; skip generic mana, stun and low accuracy') &&
-      read('test/price-defaults.test.mjs').includes('pseudo totals inherit default worth from their contributing T1–T7 mods') &&
-      read('docs/FEATURES.md').includes('Defaults tick useful **T1–T7** stats')
+      read('test/price-defaults.test.mjs').includes('reference rare defaults tick only useful Tier 1-2 explicit stats') &&
+      read('test/price-defaults.test.mjs').includes('reference defaults enable only the always-on pseudo totals') &&
+      read('docs/FEATURES.md').includes('Defaults now tick only useful **Tier 1–2** explicit stats')
     );
   })(),
   'explicit Search must supersede auto-checks; ticks, applied flags and default ticks use row keys (spec.key || spec.id / filter.key || filter.id); duplicate stats use item context; corruption fallback keeps Twice Corrupted consistent'
 );
 check(
-  'PoE2 default stats skip basic rune filler and tick Elemental Damage with Attacks',
+  'PoE2 default stats skip basic rune filler and use Tier 1-2 reference defaults',
   read('src/main/trade/client.js').includes('increased Elemental Damage with Attacks') &&
     read('src/main/trade/client.js').includes("DEFAULT_RUNE_TIERS = new Set(['greater', 'perfect', 'soulcore', 'special'])") &&
     read('src/main/trade/client.js').includes('selectRareDefaultIds') &&
     read('src/main/trade/client.js').includes('defaultRuneAllowed') &&
     read('src/main/data/matrix/engine.js').includes('runeInfo(text, values = [])') &&
     read('src/main/data/matrix/engine.js').includes('classification.rune = info') &&
-    read('test/price-defaults.test.mjs').includes('example PoE2 dagger ticks Elemental Damage with Attacks') &&
+    read('test/price-defaults.test.mjs').includes('example PoE2 dagger uses Tier 1-2 explicit defaults and skips the basic rune stat') &&
+    read('test/price-defaults.test.mjs').includes('reference rare defaults tick only useful Tier 1-2 explicit stats') &&
     read('test/price-defaults.test.mjs').includes('basic rune stats are not default-ticked'),
-  'basic/Lesser rune stats must stay unticked in default queries; high-tier runes/soul cores and Elemental Damage with Attacks are eligible'
+  'basic/Lesser rune stats must stay unticked in default queries; high-tier runes/soul cores remain eligible; explicit defaults are Tier 1-2 only'
 );
 check(
   'Trade Search stat ordering works: defined helpers and instant local reorder (no server stat sort)',

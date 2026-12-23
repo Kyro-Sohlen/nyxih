@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.98
+
+Released 2026-12-23.
+
+- **New reference-style default selection:** fresh Price Checks for rare, magic, map and non-unique weapon items now tick only **Tier 1–2 explicit affixes**, all non-explicit stat families, and the always-on pseudo totals (total elemental resistance, total life, remaining uses). Lower-tier explicit rows remain visible but unticked by default. Unique defaults and `defaultAllSelected` are unchanged.
+
 ## Status: 1.0.97
 
 Released 2026-12-23.
@@ -1153,11 +1159,11 @@ Screenshots: [budget text under Search](Documentation/media/price-budget-warning
   summed trade filter (e.g. pure 67% + hybrid 18% increased Physical Damage =
   `pseudo 85(80-103)%`, searched as one filter the trade site sums itself);
   row keys stop duplicate-stat inputs bleeding into each other, while hybrid
-  accuracy stays separate. Defaults now tick every useful T1–T7 stat, always
-  tick extra skill-level stats at their exact level (min-only/editable since
-  0.108.5),
-  tick flat accuracy only at 150+ (including high T8 rolls), and leave mana,
-  stun, attributes and low accuracy off. Rare jewellery no longer pins its
+  accuracy stays separate. Defaults now tick only useful Tier 1–2 explicit
+  stats and the always-on pseudo totals, keep non-explicit stat families
+  selected, and leave lower-tier explicit rows unticked but editable. The
+  existing exclusions for generic mana, stun, low accuracy and local defence
+  remain. Rare jewellery no longer pins its
   exact base unless asked; option-stat layouts such as Prism of Belief are not
   collapsed to one skill; copied/OCR mods without an Item Level line keep
   their advanced headers. The first checkbox toggle in a rate-limited preview
@@ -1362,8 +1368,9 @@ Screenshots: [Companion rail + neutral close](Documentation/media/companion-topb
     Meta Skill Gem; PoE1 Breachstones, Logbooks, Relics, Charts, Enshrouded
     Items, Blueprints, Contracts, Heist gear, Grafts, Idols, Corpses,
     Leaguestones, Fishing Rods, Pieces.
-  - Every explicit endgame mod defaults ticked; magic items default-tick their
-    valuable mods; PoE2 endgame implicits default-tick when trade indexes them.
+  - Every explicit endgame mod defaults ticked; magic and rare items default-tick
+    only their Tier 1–2 explicit affixes; PoE2 endgame implicits default-tick
+    when trade indexes them.
   - Full audit: PoE2 **69/96** classes supported (27 legacy/untradeable); PoE1
     **62/80** (18 legacy/untradeable). Unknown classes now fail with a clear
     message instead of a broad fallback search.

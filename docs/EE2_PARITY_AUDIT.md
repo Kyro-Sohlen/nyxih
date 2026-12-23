@@ -109,14 +109,16 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
 
 ## Open parity gaps after this audit
 
-- **Default selection/presets still differ beyond `defaultAllSelected`.**
-  EE2 has exact vs pseudo presets and category-specific default gates. Nyxih
-  still ticks every resolved unique group, more rare T1–T7 groups, and has
-  different defaults for maps, enchant/anointment rows and flask rules. EE2
-  also sends explicit clean/fractured/corrupted false filters and derives
-  state flags from more contexts; Nyxih only auto-sends true for parsed
-  Veiled, Sanctified (PoE2) and Mirrored, leaving the other state defaults
-  as a deliberate query-policy change.
+- **Default selection now follows the reference exact policy for rare/magic
+  items, maps and non-unique weapons:** only Tier 1–2 explicit affixes start
+  ticked; other non-explicit families, all always-on pseudo totals (`total
+  elemental resistance`, `total life`, remaining uses) and the existing
+  low-accuracy/generic-mana/stun/local-defence exclusions are retained.
+  Uniques still default-enable all resolved groups (chosen as the safer
+  Nyxih behaviour), and EE2's explicit clean/fractured/corrupted false
+  state filters plus property-row enable gates are still deliberate
+  differences. The optional `defaultAllSelected` setting still selects
+  everything.
 - **Context selectors now cover the documented select groups.** EE2 `select`
   groups are context-exact (Spirit, Dazes, Shrine, Body-Armour rune, Blinded,
   weapon/armour, Flask/Charm, tablet, Rarity, Recover Mana on Kill, and

@@ -107,7 +107,7 @@ test('basic rune stats are not default-ticked; high-tier runes and soul cores ar
   assert.equal(defaultRuneAllowed(normal), true);
 });
 
-test('example PoE2 dagger ticks Elemental Damage with Attacks and skips the basic rune stat', () => {
+test('example PoE2 dagger uses Tier 1-2 explicit defaults and skips the basic rune stat', () => {
   const groups = [
     group('rune-low', 'Adds # to # Lightning Damage', {
       roll: 5,
@@ -149,18 +149,15 @@ test('example PoE2 dagger ticks Elemental Damage with Attacks and skips the basi
   ];
   const item = { itemClass: 'Daggers', baseType: 'Skinning Knife', rarity: 'rare' };
   const selected = new Set(selectRareDefaultIds(groups, item));
-  assert.equal(selected.has('ele-attacks'), true, 'increased Elemental Damage with Attacks');
-  assert.equal(selected.has('adds-phys'), true);
-  assert.equal(selected.has('inc-phys'), true);
-  assert.equal(selected.has('attack-speed'), true);
+  for (const id of ['ele-attacks', 'adds-phys', 'inc-phys', 'attack-speed', 'accuracy', 'life-hit']) {
+    assert.equal(selected.has(id), false, `${id} is below Tier 2 and no longer default-ticked`);
+  }
   assert.equal(selected.has('rune-low'), false, 'basic rune stat');
-  assert.equal(selected.has('accuracy'), false);
-  assert.equal(selected.has('life-hit'), true, 'useful T4 stat (better than T8)');
   // The low rune is excluded from the scored defaults too.
   assert.equal(defaultEnabledIds(groups, item, 4).includes('rune-low'), false);
 });
 
-test('rare defaults tick useful T1–T7 stats, high accuracy, exact skill levels and T1–T6 attributes; skip generic mana, stun and low accuracy', () => {
+test('reference rare defaults tick only useful Tier 1-2 explicit stats and still skip generic mana, stun and low accuracy', () => {
   const groups = [
     group('inc-phys', '#% increased Physical Damage', { tier: 7, roll: 60, bounds: { min: 55, max: 64 } }),
     group('adds-phys', 'Adds # to # Physical Damage', { tier: 7, roll: 8, bounds: { min: 5.5, max: 8.5 } }),
@@ -181,23 +178,30 @@ test('rare defaults tick useful T1–T7 stats, high accuracy, exact skill levels
   ];
   const item = { itemClass: 'Two Hand Swords', baseType: 'Ritual Sword', rarity: 'rare' };
   const selected = new Set(selectRareDefaultIds(groups, item));
-  for (const id of ['inc-phys', 'adds-phys', 'crit', 'speed', 'life-hit']) {
-    assert.equal(selected.has(id), true, `${id} should be ticked`);
+  for (const id of [
+    'inc-phys',
+    'adds-phys',
+    'crit',
+    'speed',
+    'life-hit',
+    'weapon-t8',
+    'accuracy-low',
+    'accuracy-149',
+    'accuracy-150',
+    'accuracy-high-t8',
+    'strength-t7',
+    'melee-level',
+    'spell-level'
+  ]) {
+    assert.equal(selected.has(id), false, `${id} is below Tier 2 and not default-ticked`);
   }
-  assert.equal(selected.has('weapon-t8'), false, 'low-value T8 stat is not auto-ticked');
-  assert.equal(selected.has('accuracy-low'), false, 'accuracy 46 is not useful');
-  assert.equal(selected.has('accuracy-149'), false, 'accuracy below 150 is not useful');
-  assert.equal(selected.has('accuracy-150'), true, 'accuracy 150+ is useful');
-  assert.equal(selected.has('accuracy-high-t8'), true, 'high accuracy is useful even on T8');
-  for (const id of ['mana', 'stun', 'strength-t7']) {
-    assert.equal(selected.has(id), false, `${id} is excluded`);
+  for (const id of ['mana', 'stun']) {
+    assert.equal(selected.has(id), false, `${id} stays excluded even at Tier 2`);
   }
-  assert.equal(selected.has('strength'), true, 'T2 Strength is better than T7 and auto-ticked');
-  assert.equal(selected.has('melee-level'), true, 'exact +level is always ticked regardless of tier');
-  assert.equal(selected.has('spell-level'), true, 'every extra skill level is ticked');
+  assert.equal(selected.has('strength'), true, 'T2 Strength is auto-ticked');
 });
 
-test('life and mana leech are always default-ticked; generic mana is not', () => {
+test('reference defaults keep Tier 1-2 leech but not lower tiers; generic mana is not ticked', () => {
   const groups = [
     group('leech-mana', 'Leech #% of Physical Attack Damage as Mana', { tier: 1, roll: 6.85 }),
     group('leech-life', 'Leech #% of Physical Attack Damage as Life', { tier: 8, roll: 2.5 }),
@@ -207,14 +211,14 @@ test('life and mana leech are always default-ticked; generic mana is not', () =>
   ];
   const item = { itemClass: 'Rings', baseType: 'Emerald Ring', rarity: 'rare' };
   const selected = new Set(selectRareDefaultIds(groups, item));
-  for (const id of ['leech-mana', 'leech-life', 'leech-mana-tier7']) {
-    assert.equal(selected.has(id), true, `${id} should be auto-ticked`);
-  }
+  assert.equal(selected.has('leech-mana'), true, 'Tier 1 leech is auto-ticked');
+  assert.equal(selected.has('leech-life'), false, 'Tier 8 leech is not auto-ticked');
+  assert.equal(selected.has('leech-mana-tier7'), false, 'Tier 7 leech is not auto-ticked');
   assert.equal(selected.has('mana'), false, 'generic mana stays excluded');
   assert.equal(selected.has('life'), true, 'high-tier life remains default-ticked');
 });
 
-test('pseudo totals inherit default worth from their contributing T1–T7 mods', () => {
+test('reference defaults enable only the always-on pseudo totals, not every contributing pseudo', () => {
   const groups = [
     {
       ...group('explicit.stat_1509134228', '#% increased Physical Damage', {
@@ -249,7 +253,8 @@ test('pseudo totals inherit default worth from their contributing T1–T7 mods',
   ];
   const item = { itemClass: 'Rings', baseType: 'Sapphire Ring', rarity: 'rare' };
   const selected = new Set(selectRareDefaultIds(groups, item));
-  assert.equal(selected.has('explicit.stat_1509134228'), true, 'T6 pure + T8 hybrid inc phys is ticked');
+  assert.equal(selected.has('explicit.stat_1509134228'), false, 'non-always-on pseudo is not default-ticked');
+  assert.equal(selected.has('pseudo.pseudo_total_life'), true, 'total life is always-on');
   assert.equal(selected.has('pseudo.pseudo_total_mana'), false, 'mana pseudo stays off');
 });
 

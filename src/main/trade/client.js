@@ -2033,109 +2033,57 @@ function defaultEnabledIds(grouped, item = {}, limit = 4) {
  * Default ticks for a rare/magic grown item. Kept separate from priceCheck so
  * the exact selection can be unit-tested without network metadata.
  */
-function selectRareDefaultIds(grouped, item = {}, { isMap = false, limit = 4 } = {}) {
-  const ids = defaultEnabledIds(grouped, item, isMap ? 2 : limit).filter((id) => {
-    const group = grouped.find((entry) => groupKey(entry) === id);
-    return !group || !defaultStatExcluded(group, item);
-  });
-  // Every useful T1–T7 roll is part of what makes the item worth pricing.
-  // Mana, attributes, stun and low accuracy are deliberately left unchecked.
-  const highTier = grouped
-    .filter((group) => {
-      if (group.tier === null || group.tier === undefined) return false;
-      const tier = Number(group.tier);
-      return Number.isFinite(tier) && tier >= 1 && tier <= 7 && !defaultStatExcluded(group, item);
-    })
-    .map(groupKey);
-  // Extra skill/level rolls are always worth constraining, regardless of tier:
-  // +1/+2 to a skill is a different product, so they default to the printed level.
-  const levelIds = grouped
-    .filter((group) => exactLevelRoll(group) !== null)
-    .map(groupKey);
-  // High flat accuracy is meaningful even when it sits on a T8 hybrid stat;
-  // low accuracy is excluded above.
-  const usefulAccuracy = grouped.filter(isUsefulAccuracyGroup).map(groupKey);
-  // Life/mana leech is always worth constraining; include it even if a tier
-  // is missing or outside the regular T1–T7 bucket.
-  const leechIds = grouped.filter(isLifeManaLeechGroup).map(groupKey);
-  // Pseudo totals inherit their worth from the mods they combine (e.g. pure +
-  // hybrid increased Physical Damage with a T6 pure roll). Include them when
-  // at least one contributing mod is useful by tier.
-  const pseudoUseful = grouped
-    .filter((group) => {
-      if (!group.pseudo || defaultStatExcluded(group, item)) return false;
-      return (group.mods || []).some((mod) => {
-        const tier = Number(mod?.tier);
-        return Number.isFinite(tier) && tier >= 1 && tier <= 7;
-      });
-    })
-    .map(groupKey);
-  // Fractured and corruption mods are part of the item identity.
-  const identity = grouped
-    .filter((group) =>
-      (group.mods || []).some(
-        (mod) => mod.sourceType === 'fractured' || /^corrupted/i.test(String(mod.label || ''))
-      )
-    )
-    .map(groupKey);
-  // High-tier rune / soul-core stats are few and valuable, so keep them even
-  // when they fall outside the top-N affix cap.
-  const strongRunes = grouped
-    .filter((group) => {
-      const isRune =
-        Boolean(group.rune) ||
-        (group.mods || []).some((mod) => mod.type === 'rune' || mod.label === 'rune');
-      if (!isRune) return false;
-      const info = runeInfoForGroup(group);
-      return Boolean(info && DEFAULT_RUNE_TIERS.has(info.tier));
-    })
-    .map(groupKey);
-  // Total elemental resistance is always worth constraining by default, even
-  // when the item's only resistance roll is an implicit (which is otherwise
-  // left unticked) or a single explicit roll.
-  const pseudoResistance = isMap
-    ? []
-    : grouped
-        .filter(
-          (group) =>
-            group.pseudo &&
-            group.id === 'pseudo.pseudo_total_elemental_resistance' &&
-            (group.roll > 0 || group.bounds)
-        )
-        .map(groupKey);
-  // Enchantments (instilled / Enhancement allocations such as Twisted Amulet's
-  // two "Allocates ..." lines) are part of the item's identity. They are
-  // usually numberless presence filters, so the value-based top-N would drop
-  // them; always keep them ticked.
-  const enchantIds = grouped
-    .filter((group) => (group.mods || []).some((mod) => mod.type === 'enchant'))
-    .map(groupKey);
-  const selected = new Set([
-    ...new Set([
-      ...enchantIds,
-      ...identity,
-      ...ids,
-      ...highTier,
-      ...strongRunes,
-      ...pseudoResistance,
-      ...pseudoUseful,
-      ...usefulAccuracy,
-      ...levelIds,
-      ...leechIds
-    ])
+function selectRareDefaultIds(grouped, item = {}, { isMap = false, limit = 4, isBaseImplicit = () => false } = {}) {
+  // Reference-style default selection: a fresh price check enables every
+  // non-explicit stat family (implicit, enchant, crafted, fractured, rune,
+  // desecrated, ...), but only Tier 1–2 explicit affixes. Pseudo totals stay
+  // off except the two universally useful ones (elemental resistance and
+  // total life) plus remaining uses. This replaces the old wide T1–T7/leech/
+  // accuracy heuristic, which over-constrained the initial query.
+  const selected = new Set();
+  const alwaysOnPseudo = new Set([
+    'pseudo.pseudo_total_elemental_resistance',
+    'pseudo.pseudo_total_life',
+    'pseudo.pseudo_number_of_uses_remaining'
   ]);
-  const levelSet = new Set(levelIds);
-  const leechSet = new Set(leechIds);
-  for (const id of [...selected]) {
-    // Level rolls override the exclusions: "any kind of extra level
-    // stat" is always checked. Everything else obeys the useful-stat rules.
-    if (levelSet.has(id) || leechSet.has(id)) continue;
-    const group = grouped.find((entry) => groupKey(entry) === id);
-if (group && defaultStatExcluded(group, item)) selected.delete(id);
-}
-// Every resolved modifier on a rare/magic item must constrain the initial
-// search. Leaving unusual wording (Time-Lost/Sapphire crafted+desecrated rolls)
-// unticked makes Price Check show broad unrelated listings.
+  for (const group of grouped) {
+    const id = groupKey(group);
+    if (group.pseudo) {
+      if (alwaysOnPseudo.has(group.id)) selected.add(id);
+      continue;
+    }
+    const mods = group.mods || [];
+    const allImplicit = mods.length > 0 && mods.every((mod) => mod.type === 'implicit');
+    // Implicits are handled after selection: base-guaranteed ones stay off,
+    // while rolled/endgame/corrupted implicits are added by the existing
+    // randomImplicitIds/rolledBaseImplicitIds/corruptedIds passes below.
+    if (allImplicit) continue;
+    const explicitOnly =
+      mods.length > 0 &&
+      mods.every(
+        (mod) =>
+          mod.type === 'explicit' &&
+          mod.sourceType !== 'fractured' &&
+          !/^corrupted/i.test(String(mod.label || ''))
+      );
+    if (!explicitOnly) {
+      if (!defaultStatExcluded(group, item) && (!group.rune || defaultRuneAllowed(group))) {
+        selected.add(id);
+      }
+      continue;
+    }
+    const tiers = mods.map((mod) => Number(mod.tier)).filter(Number.isFinite);
+    if (!tiers.length && Number.isFinite(Number(group.tier))) tiers.push(Number(group.tier));
+    if (
+      tiers.length &&
+      Math.min(...tiers) <= 2 &&
+      !defaultStatExcluded(group, item)
+    ) {
+      selected.add(id);
+    }
+  }
+  // These categories are defined by their resolved modifiers, not by a tier
+  // cutoff: keep all of them selected (flask enchant gating still applies).
   if (/jewel|flask|charm|relic/i.test(String(item.itemClass || ''))) {
     for (const id of grouped.map(groupKey)) selected.add(id);
   }
@@ -5316,8 +5264,10 @@ async function priceCheck({
   const enchantedBase = item.rarity === 'normal' && item.mods.some((mod) => mod.type === 'enchant');
   const rolledMap = isMap && item.mods.some((mod) => mod.type === 'explicit');
   const weaponFamily = weaponKind(item, game);
-  const weaponAffixDefaults =
-    enabledIds === undefined && Boolean(weaponFamily) && item.rarity !== 'unique';
+  // Reference default policy: non-unique weapons use the same Tier 1–2
+  // explicit + non-explicit-family rules as every other rare/magic item.
+  // Their weapon summary properties are still enabled separately above.
+  const weaponAffixDefaults = false;
   let defaultIds =
     enabledIds === undefined
       ? allStats && item.rarity !== 'unique'
@@ -5343,7 +5293,7 @@ async function priceCheck({
               grownBase ||
               rolledMap ||
               enchantedBase
-            ? selectRareDefaultIds(grouped, item, { isMap })
+            ? selectRareDefaultIds(grouped, item, { isMap, isBaseImplicit })
             : []
       : enabledIds;
   // Endgame items (waystones, logbooks, relics, tablets, ultimatums, …) are

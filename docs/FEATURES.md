@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.97 (2026-12-23)
+**Status:** current as of 1.0.98 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.98 highlights (2026-12-23)
+
+- **Reference-style default selection:** rare, magic, map and non-unique
+  weapon price checks default-select only Tier 1–2 explicit rolls, all
+  non-explicit stat families, and always-on pseudo totals. Lower-tier rows
+  stay visible but unticked.
 
 ## 1.0.97 highlights (2026-12-23)
 
@@ -1078,9 +1085,10 @@ market ratio and region handling described below.)*
   handling.
 - **Price Check:** PoE2 same-stat explicit mods combine into one summed
   pseudo-style row/query filter (e.g. 67% + hybrid 18% inc phys = 85%); unique
-  row keys prevent duplicate-stat input bleed; useful T1–T7 stats default-tick;
-  every extra skill-level stat is always ticked and searched exactly; flat
-  accuracy only defaults at 150+; mana/stun/attributes/low accuracy stay off;
+  row keys prevent duplicate-stat input bleed; rare/magic/map/weapon defaults
+  now tick only useful Tier 1–2 explicit affixes, all non-explicit families
+  and the always-on pseudo totals; lower tiers stay unticked but editable;
+  mana/stun/attributes/low accuracy/local-defence exclusions remain;
   rare jewellery stops pinning exact base by default; option-stat layouts
   (Prism of Belief) are not collapsed; advanced headers without an Item Level
   line keep their mods; rate-limited preview toggles no longer clear defaults.
@@ -1258,11 +1266,12 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   filter (pure + hybrid increased Physical Damage = 85%, searched as one
   filter the trade site sums itself); hybrid accuracy stays separate. Each
   row has a unique key so duplicate stat ids cannot overwrite each other's
-  input. Defaults tick useful **T1–T7** stats, always tick extra skill-level
-  stats with an exact **minimum** (no auto max; editable), tick flat accuracy
-  only at **150+**, and
-  leave mana, stun, attributes and low accuracy off; pseudo totals inherit
-  worth from their T1–T7 contributors. A lone 67% inc-phys roll stays a normal
+  input. Defaults now tick only useful **Tier 1–2** explicit stats, keep every
+  non-explicit stat family, and enable only the always-on pseudo totals
+  (elemental resistance, total life, remaining uses); lower-tier explicit
+  stats stay visible and editable but unticked. The existing exclusions for
+  generic mana, stun, low accuracy and local defence rows remain. A lone 67%
+  inc-phys roll stays a normal
   explicit row; PoE1 uses its real total-inc-phys pseudo. Rate-limited preview
   toggles preserve the other defaults. Rare jewellery no longer pins exact
   base unless requested; option-stat layouts such as Prism of Belief are not

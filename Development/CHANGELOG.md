@@ -1,5 +1,20 @@
 # Changelog
 
+## Release 1.0.98 — reference-style default selection for rare, magic, map and weapon items
+
+- Replaced the old wide rare/magic default heuristic (T1–T7, useful accuracy,
+  exact skill levels, leech, pseudo worth propagation) with reference-style
+  exact defaults: only Tier 1–2 explicit affixes, all non-explicit stat
+  families, and the always-on pseudo totals (`total elemental resistance`,
+  `total life`, remaining uses) start ticked. Existing exclusions for generic
+  mana, stun, low accuracy, basic runes and local defence rows are retained.
+- Non-unique weapons now use the same reference default selection instead of
+  the curated weapon affix defaults; weapon summary property rows are
+  unchanged. Maps use the same T1–T2 rule. Unique defaults remain all-on, and
+  the optional `defaultAllSelected` setting still selects everything.
+- Updated the coupled default-selector tests to the new policy; full suite
+  green before release. **Verification and release record appended below.**
+
 ## Release 1.0.97 — cluster-jewel passive-count brackets aligned
 
 - Cluster jewel `Adds # Passive Skills` filters now follow the established
