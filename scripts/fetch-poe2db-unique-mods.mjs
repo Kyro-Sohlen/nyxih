@@ -61,7 +61,7 @@ function modifierParts(html) {
 }
 
 function rangesFor(text) {
-  return [...String(text).matchAll(/\((\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)\)/g)].map((match) => ({
+  return [...String(text).matchAll(/\((-?\d+(?:\.\d+)?)\s*[-–—]\s*(-?\d+(?:\.\d+)?)\)/g)].map((match) => ({
     min: Number(match[1]),
     max: Number(match[2])
   }));
@@ -69,7 +69,7 @@ function rangesFor(text) {
 
 function normalizedText(text) {
   return String(text)
-    .replace(/\((\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)\)/g, '#')
+    .replace(/\((-?\d+(?:\.\d+)?)\s*[-–—]\s*(-?\d+(?:\.\d+)?)\)/g, '#')
     .replace(/\(\s*#\s*\)/g, '#')
     .replace(/\s+/g, ' ')
     .trim()
@@ -137,6 +137,9 @@ for (const slug of slugs) {
           if (/^\+\d+(?:\.\d+)?%/.test(part.normalized)) {
             variants.add(part.normalized.replace(/^\+\d+(?:\.\d+)?%/, '#%'));
           }
+          // Fixed numeric literals are compared only as an exact normalized
+          // placeholder variant; ranges/rolled values remain in `ranges`.
+          variants.add(part.normalized.replace(/\b\d+(?:\.\d+)?\b/g, '#'));
           if (/^\d+(?:\.\d+)?%/.test(part.normalized)) {
             // Fixed printed percentages such as 10% / 25% / 3% can be "#%"
             // in the official dictionary (e.g. Headhunter, Loreweave).

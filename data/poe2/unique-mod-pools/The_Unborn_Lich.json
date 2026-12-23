@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/The_Unborn_Lich",
-  "fetchedAt": "2026-12-23T00:23:28.794Z",
+  "fetchedAt": "2026-12-23T00:29:40.659Z",
   "slug": "The_Unborn_Lich",
   "unique": "The Unborn Lich",
   "poolFamily": "desecrated",
@@ -74,11 +74,15 @@
     {
       "slot": "",
       "text": "(100-160)% increased Chaos Damage Enemies you Curse have (-8--5)% to Chaos Resistance",
-      "normalized": "#% increased chaos damage enemies you curse have (-8--5)% to chaos resistance",
+      "normalized": "#% increased chaos damage enemies you curse have #% to chaos resistance",
       "ranges": [
         {
           "min": 100,
           "max": 160
+        },
+        {
+          "min": -8,
+          "max": -5
         }
       ],
       "parts": [
@@ -101,18 +105,30 @@
         },
         {
           "text": "Enemies you Curse have (-8--5)% to Chaos Resistance",
-          "normalized": "enemies you curse have (-8--5)% to chaos resistance",
-          "ranges": [],
+          "normalized": "enemies you curse have #% to chaos resistance",
+          "ranges": [
+            {
+              "min": -8,
+              "max": -5
+            }
+          ],
           "tradeStats": [
             "crafted.stat_736967255",
             "desecrated.stat_736967255",
             "explicit.stat_736967255",
             "fractured.stat_736967255",
-            "implicit.stat_736967255"
+            "implicit.stat_736967255",
+            "rune.stat_1772929282",
+            "desecrated.stat_1772929282",
+            "explicit.stat_1772929282"
           ]
         }
       ],
       "tradeStats": [
+        {
+          "id": "desecrated.stat_1772929282",
+          "type": "desecrated"
+        },
         {
           "id": "desecrated.stat_736967255",
           "type": "desecrated"

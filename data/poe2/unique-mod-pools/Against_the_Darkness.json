@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Against_the_Darkness",
-  "fetchedAt": "2026-12-23T00:23:23.991Z",
+  "fetchedAt": "2026-12-23T00:29:36.478Z",
   "slug": "Against_the_Darkness",
   "unique": "Against the Darkness",
   "poolFamily": "mixed",
@@ -387,10 +387,22 @@
           "text": "Small Passive Skills in Radius also grant 1% increased maximum Life",
           "normalized": "small passive skills in radius also grant 1% increased maximum life",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_1809641701"
+          ],
+          "mappingVariant": "small passive skills in radius also grant #% increased maximum life"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1809641701",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "small passive skills in radius also grant #% increased maximum life"
+      ],
+      "mappingVariant": "small passive skills in radius also grant #% increased maximum life"
     },
     {
       "slot": "",
@@ -439,10 +451,22 @@
           "text": "Small Passive Skills in Radius also grant 1% increased maximum Mana",
           "normalized": "small passive skills in radius also grant 1% increased maximum mana",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_1247628870"
+          ],
+          "mappingVariant": "small passive skills in radius also grant #% increased maximum mana"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1247628870",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "small passive skills in radius also grant #% increased maximum mana"
+      ],
+      "mappingVariant": "small passive skills in radius also grant #% increased maximum mana"
     },
     {
       "slot": "",

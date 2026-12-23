@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Grip_of_Kulemak",
-  "fetchedAt": "2026-12-23T00:23:25.915Z",
+  "fetchedAt": "2026-12-23T00:29:38.085Z",
   "slug": "Grip_of_Kulemak",
   "unique": "Grip of Kulemak",
   "poolFamily": "mixed",
@@ -194,17 +194,34 @@
     {
       "slot": "Amanamu's Fracturing",
       "text": "Abyssal Wasting also applies (-15--10)% to Fire Resistance",
-      "normalized": "abyssal wasting also applies (-15--10)% to fire resistance",
-      "ranges": [],
+      "normalized": "abyssal wasting also applies #% to fire resistance",
+      "ranges": [
+        {
+          "min": -15,
+          "max": -10
+        }
+      ],
       "parts": [
         {
           "text": "Abyssal Wasting also applies (-15--10)% to Fire Resistance",
-          "normalized": "abyssal wasting also applies (-15--10)% to fire resistance",
-          "ranges": [],
-          "tradeStats": []
+          "normalized": "abyssal wasting also applies #% to fire resistance",
+          "ranges": [
+            {
+              "min": -15,
+              "max": -10
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_2991563371"
+          ]
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2991563371",
+          "type": "explicit"
+        }
+      ]
     },
     {
       "slot": "Amanamu's Fracturing",
@@ -1431,10 +1448,22 @@
           "text": "Abyssal Wasting you inflict also gives targets 10% chance to explode on death, dealing a tenth of their life as Physical Damage",
           "normalized": "abyssal wasting you inflict also gives targets 10% chance to explode on death, dealing a tenth of their life as physical damage",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_3134931479"
+          ],
+          "mappingVariant": "abyssal wasting you inflict also gives targets #% chance to explode on death, dealing a tenth of their life as physical damage"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3134931479",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "abyssal wasting you inflict also gives targets #% chance to explode on death, dealing a tenth of their life as physical damage"
+      ],
+      "mappingVariant": "abyssal wasting you inflict also gives targets #% chance to explode on death, dealing a tenth of their life as physical damage"
     },
     {
       "slot": "Kurgal's Grip",
@@ -1461,17 +1490,34 @@
     {
       "slot": "Kurgal's Grip",
       "text": "Abyssal Wasting also applies (-15--10)% to Cold Resistance",
-      "normalized": "abyssal wasting also applies (-15--10)% to cold resistance",
-      "ranges": [],
+      "normalized": "abyssal wasting also applies #% to cold resistance",
+      "ranges": [
+        {
+          "min": -15,
+          "max": -10
+        }
+      ],
       "parts": [
         {
           "text": "Abyssal Wasting also applies (-15--10)% to Cold Resistance",
-          "normalized": "abyssal wasting also applies (-15--10)% to cold resistance",
-          "ranges": [],
-          "tradeStats": []
+          "normalized": "abyssal wasting also applies #% to cold resistance",
+          "ranges": [
+            {
+              "min": -15,
+              "max": -10
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_3979226081"
+          ]
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3979226081",
+          "type": "explicit"
+        }
+      ]
     },
     {
       "slot": "Kurgal's Grip",
@@ -2570,10 +2616,22 @@
           "text": "2% increased Cast Speed per 20 Spirit",
           "normalized": "2% increased cast speed per 20 spirit",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_34174842"
+          ],
+          "mappingVariant": "#% increased cast speed per # spirit"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_34174842",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "#% increased cast speed per # spirit"
+      ],
+      "mappingVariant": "#% increased cast speed per # spirit"
     },
     {
       "slot": "Kurgal's Grip",
@@ -2823,17 +2881,34 @@
     {
       "slot": "Ulaman's Storm",
       "text": "Abyssal Wasting also applies (-15--10)% to Lightning Resistance",
-      "normalized": "abyssal wasting also applies (-15--10)% to lightning resistance",
-      "ranges": [],
+      "normalized": "abyssal wasting also applies #% to lightning resistance",
+      "ranges": [
+        {
+          "min": -15,
+          "max": -10
+        }
+      ],
       "parts": [
         {
           "text": "Abyssal Wasting also applies (-15--10)% to Lightning Resistance",
-          "normalized": "abyssal wasting also applies (-15--10)% to lightning resistance",
-          "ranges": [],
-          "tradeStats": []
+          "normalized": "abyssal wasting also applies #% to lightning resistance",
+          "ranges": [
+            {
+              "min": -15,
+              "max": -10
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_1726353460"
+          ]
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1726353460",
+          "type": "explicit"
+        }
+      ]
     },
     {
       "slot": "Ulaman's Storm",
@@ -3858,10 +3933,22 @@
           "text": "1% increased Attack Speed per 20 Spirit",
           "normalized": "1% increased attack speed per 20 spirit",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_324579579"
+          ],
+          "mappingVariant": "#% increased attack speed per # spirit"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_324579579",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "#% increased attack speed per # spirit"
+      ],
+      "mappingVariant": "#% increased attack speed per # spirit"
     },
     {
       "slot": "Ulaman's Storm",

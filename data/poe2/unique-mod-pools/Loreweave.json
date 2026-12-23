@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Loreweave",
-  "fetchedAt": "2026-12-23T00:23:27.491Z",
+  "fetchedAt": "2026-12-23T00:29:39.367Z",
   "slug": "Loreweave",
   "unique": "Loreweave",
   "poolFamily": "mixed",
@@ -87,13 +87,23 @@
     {
       "slot": "Andvarius",
       "text": "(100--100)% reduced Rarity of Items found Your other Modifiers to Rarity of Items found do not apply",
-      "normalized": "(100--100)% reduced rarity of items found your other modifiers to rarity of items found do not apply",
-      "ranges": [],
+      "normalized": "#% reduced rarity of items found your other modifiers to rarity of items found do not apply",
+      "ranges": [
+        {
+          "min": 100,
+          "max": -100
+        }
+      ],
       "parts": [
         {
           "text": "(100--100)% reduced Rarity of Items found",
-          "normalized": "(100--100)% reduced rarity of items found",
-          "ranges": [],
+          "normalized": "#% reduced rarity of items found",
+          "ranges": [
+            {
+              "min": 100,
+              "max": -100
+            }
+          ],
           "tradeStats": []
         },
         {
@@ -320,10 +330,22 @@
           "text": "25% chance to Intimidate Enemies for 4 seconds on Hit",
           "normalized": "25% chance to intimidate enemies for 4 seconds on hit",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_78985352"
+          ],
+          "mappingVariant": "#% chance to intimidate enemies for # seconds on hit"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_78985352",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "#% chance to intimidate enemies for # seconds on hit"
+      ],
+      "mappingVariant": "#% chance to intimidate enemies for # seconds on hit"
     },
     {
       "slot": "Blackheart",
@@ -716,17 +738,34 @@
     {
       "slot": "Eshtera's Path",
       "text": "(-15-15)% to Fire and Cold Resistances per Equipped Item with a Lightning Resistance Modifier",
-      "normalized": "(-15-15)% to fire and cold resistances per equipped item with a lightning resistance modifier",
-      "ranges": [],
+      "normalized": "#% to fire and cold resistances per equipped item with a lightning resistance modifier",
+      "ranges": [
+        {
+          "min": -15,
+          "max": 15
+        }
+      ],
       "parts": [
         {
           "text": "(-15-15)% to Fire and Cold Resistances per Equipped Item with a Lightning Resistance Modifier",
-          "normalized": "(-15-15)% to fire and cold resistances per equipped item with a lightning resistance modifier",
-          "ranges": [],
-          "tradeStats": []
+          "normalized": "#% to fire and cold resistances per equipped item with a lightning resistance modifier",
+          "ranges": [
+            {
+              "min": -15,
+              "max": 15
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_4032948616"
+          ]
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_4032948616",
+          "type": "explicit"
+        }
+      ]
     },
     {
       "slot": "Eshtera's Path",
@@ -839,10 +878,22 @@
           "text": "Using a Mana Flask grants Guard equal to 100% of Flask's recovery amount for 4 seconds",
           "normalized": "using a mana flask grants guard equal to 100% of flask's recovery amount for 4 seconds",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_2777675751"
+          ],
+          "mappingVariant": "using a mana flask grants guard equal to #% of flask's recovery amount for # seconds"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2777675751",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "using a mana flask grants guard equal to #% of flask's recovery amount for # seconds"
+      ],
+      "mappingVariant": "using a mana flask grants guard equal to #% of flask's recovery amount for # seconds"
     },
     {
       "slot": "Glowswarm",
@@ -864,10 +915,22 @@
               "max": 200
             }
           ],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_2777675751"
+          ],
+          "mappingVariant": "using a mana flask grants guard equal to #% of flask's recovery amount for # seconds"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2777675751",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "using a mana flask grants guard equal to #% of flask's recovery amount for # seconds"
+      ],
+      "mappingVariant": "using a mana flask grants guard equal to #% of flask's recovery amount for # seconds"
     },
     {
       "slot": "Grip of Kulemak",
@@ -1840,13 +1903,23 @@
     {
       "slot": "Heartbound Loop",
       "text": "Minions Revive (25--25)% slower",
-      "normalized": "minions revive (25--25)% slower",
-      "ranges": [],
+      "normalized": "minions revive #% slower",
+      "ranges": [
+        {
+          "min": 25,
+          "max": -25
+        }
+      ],
       "parts": [
         {
           "text": "Minions Revive (25--25)% slower",
-          "normalized": "minions revive (25--25)% slower",
-          "ranges": [],
+          "normalized": "minions revive #% slower",
+          "ranges": [
+            {
+              "min": 25,
+              "max": -25
+            }
+          ],
           "tradeStats": []
         }
       ],
@@ -2062,10 +2135,22 @@
           "text": "Chaos Resistance of Enemies in your Presence is 0",
           "normalized": "chaos resistance of enemies in your presence is 0",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_992803088"
+          ],
+          "mappingVariant": "chaos resistance of enemies in your presence is #"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_992803088",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "chaos resistance of enemies in your presence is #"
+      ],
+      "mappingVariant": "chaos resistance of enemies in your presence is #"
     },
     {
       "slot": "Perandus Seal",
@@ -2122,13 +2207,23 @@
     {
       "slot": "Perandus Seal",
       "text": "(30--30)% reduced Quantity of Gold Dropped by Slain Enemies",
-      "normalized": "(30--30)% reduced quantity of gold dropped by slain enemies",
-      "ranges": [],
+      "normalized": "#% reduced quantity of gold dropped by slain enemies",
+      "ranges": [
+        {
+          "min": 30,
+          "max": -30
+        }
+      ],
       "parts": [
         {
           "text": "(30--30)% reduced Quantity of Gold Dropped by Slain Enemies",
-          "normalized": "(30--30)% reduced quantity of gold dropped by slain enemies",
-          "ranges": [],
+          "normalized": "#% reduced quantity of gold dropped by slain enemies",
+          "ranges": [
+            {
+              "min": 30,
+              "max": -30
+            }
+          ],
           "tradeStats": []
         }
       ],
@@ -2260,17 +2355,34 @@
     {
       "slot": "Safrin's Resolve",
       "text": "(-15-15)% to Cold and Lightning Resistances per Equipped Item with a Fire Resistance Modifier",
-      "normalized": "(-15-15)% to cold and lightning resistances per equipped item with a fire resistance modifier",
-      "ranges": [],
+      "normalized": "#% to cold and lightning resistances per equipped item with a fire resistance modifier",
+      "ranges": [
+        {
+          "min": -15,
+          "max": 15
+        }
+      ],
       "parts": [
         {
           "text": "(-15-15)% to Cold and Lightning Resistances per Equipped Item with a Fire Resistance Modifier",
-          "normalized": "(-15-15)% to cold and lightning resistances per equipped item with a fire resistance modifier",
-          "ranges": [],
-          "tradeStats": []
+          "normalized": "#% to cold and lightning resistances per equipped item with a fire resistance modifier",
+          "ranges": [
+            {
+              "min": -15,
+              "max": 15
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_2381897042"
+          ]
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2381897042",
+          "type": "explicit"
+        }
+      ]
     },
     {
       "slot": "Safrin's Resolve",
@@ -2395,10 +2507,22 @@
           "text": "Projectiles from Spells Chain +1 times",
           "normalized": "projectiles from spells chain +1 times",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_1517628125"
+          ],
+          "mappingVariant": "projectiles from spells chain +# times"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1517628125",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "projectiles from spells chain +# times"
+      ],
+      "mappingVariant": "projectiles from spells chain +# times"
     },
     {
       "slot": "Snakepit",
@@ -2488,13 +2612,23 @@
     {
       "slot": "Thief's Torment",
       "text": "(100--100)% reduced Duration of Curses on you",
-      "normalized": "(100--100)% reduced duration of curses on you",
-      "ranges": [],
+      "normalized": "#% reduced duration of curses on you",
+      "ranges": [
+        {
+          "min": 100,
+          "max": -100
+        }
+      ],
       "parts": [
         {
           "text": "(100--100)% reduced Duration of Curses on you",
-          "normalized": "(100--100)% reduced duration of curses on you",
-          "ranges": [],
+          "normalized": "#% reduced duration of curses on you",
+          "ranges": [
+            {
+              "min": 100,
+              "max": -100
+            }
+          ],
           "tradeStats": []
         }
       ],
@@ -2510,10 +2644,22 @@
           "text": "Curses you inflict spread to enemies within 3 metres when Cursed enemy dies",
           "normalized": "curses you inflict spread to enemies within 3 metres when cursed enemy dies",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_986616727"
+          ],
+          "mappingVariant": "curses you inflict spread to enemies within # metres when cursed enemy dies"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_986616727",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "curses you inflict spread to enemies within # metres when cursed enemy dies"
+      ],
+      "mappingVariant": "curses you inflict spread to enemies within # metres when cursed enemy dies"
     },
     {
       "slot": "Veilpiercer",
@@ -2719,17 +2865,34 @@
     {
       "slot": "Zaida's Longevity",
       "text": "(-15-15)% to Fire and Lightning Resistances per Equipped Item with a Cold Resistance Modifier",
-      "normalized": "(-15-15)% to fire and lightning resistances per equipped item with a cold resistance modifier",
-      "ranges": [],
+      "normalized": "#% to fire and lightning resistances per equipped item with a cold resistance modifier",
+      "ranges": [
+        {
+          "min": -15,
+          "max": 15
+        }
+      ],
       "parts": [
         {
           "text": "(-15-15)% to Fire and Lightning Resistances per Equipped Item with a Cold Resistance Modifier",
-          "normalized": "(-15-15)% to fire and lightning resistances per equipped item with a cold resistance modifier",
-          "ranges": [],
-          "tradeStats": []
+          "normalized": "#% to fire and lightning resistances per equipped item with a cold resistance modifier",
+          "ranges": [
+            {
+              "min": -15,
+              "max": 15
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_3753008264"
+          ]
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3753008264",
+          "type": "explicit"
+        }
+      ]
     },
     {
       "slot": "Zaida's Longevity",

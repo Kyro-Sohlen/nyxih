@@ -1,5 +1,18 @@
 # Changelog
 
+## Release 1.0.58 — round 4m: negative ranges + fixed-numeric exact variants; mapping reaches 326/381
+
+- Normalized signed/negative ranges such as `(-15--10)%`, `(100--100)%` and
+  descending `(8-5)%` to the official `#` placeholder; rangesFor now records
+  their signed min/max.
+- Added exact normalized variants replacing fixed numeric literals with `#`
+  for matching officially templated values (still exact lookup, never fuzzy).
+- Re-ingested 14 pools: **326/381 mapped** (up from 309), **54 unmapped** plus
+  one empty Undying Hate row. Notable gains: Grip of Kulemak 82/92,
+  Loreweave 75/97, Against the Darkness 17/25.
+- Remaining 54 are item-specific wording/mechanics not present in the current
+  official trade templates; next targets for source verification.
+
 ## Release 1.0.57 — round 4l: parse PoE2DB badges/multi-line parts; unique mapping reaches 309/381
 
 - Fixed PoE2DB taxonomy badge text (`Curse`, `Fire`, `Attribute`, …) being
