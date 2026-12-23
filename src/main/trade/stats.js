@@ -21,6 +21,20 @@ const CACHE_FILE = 'trade-stats-poe1.json';
 const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 let aliasesCache = null;
 
+// Printed area-mod wordings that the official table spells differently (often
+// with a sign flip and an "in Map"/"in Area" suffix). Each pair is template to
+// official template with one numeric placeholder; the printed roll is negated.
+const NEGATED_WORDING_PATTERNS = require('./negated-wording-aliases.json').map(
+  ([from, to]) => {
+    const parts = from.split('#');
+    const escaped = parts.map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    return {
+      pattern: new RegExp(`^${escaped[0]}(-?\\d+(?:\\.\\d+)?)${escaped[1]}$`, 'i'),
+      to
+    };
+  }
+);
+
 /** Offline aliases generated from PoB mods + the trade stat table. */
 function loadAliases() {
   if (aliasesCache) return aliasesCache;
@@ -289,6 +303,10 @@ function wordedValueStat(text) {
   for (const [pattern, build] of negated) {
     const hit = pattern.exec(value);
     if (hit) return build(hit);
+  }
+  for (const { pattern, to } of NEGATED_WORDING_PATTERNS) {
+    const hit = pattern.exec(value);
+    if (hit) return { text: to.replace(/#/g, hit[1]), value: -Number(hit[1]) };
   }
   return null;
 }

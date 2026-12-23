@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.1.4",
+  "latestAppVersion": "1.1.5",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-23",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.1.4 — second stat-handling audit: PoE2 Flask/Charm durations, Overseer and Tower Augmentation selectors, negated wordings, and PoE1 resistance/attribute pseudo conversions.",
+  "notes": "Nyxih 1.1.5 — expanded negated wording aliases: 49 more area-mod alternate wordings now resolve to their official stats with negated rolls.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.1.4-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.1.4-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.1.5-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.1.5-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

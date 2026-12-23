@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.1.5
+
+Released 2026-12-23.
+
+- **Expanded negated wording coverage:** 49 more area-mod alternate wordings now resolve to their official stats with negated rolls. EE2 negate matcher misses are down from 55 to 6 (the remaining six are binary lucky/unlucky or suffix-only wordings).
+- **Dictionary refreshed:** live coverage is now PoE2 **9484/9484** and PoE1 **18459/18459**, absorbing three newly published PoE2 stat IDs.
+
 ## Status: 1.1.4
 
 Released 2026-12-23.

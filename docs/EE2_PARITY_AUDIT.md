@@ -107,10 +107,13 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   Tragedy, Pale Sovereign variants, rare Time-Lost jewels, wrapped
   unique/rune stats, five-mod Heart copies, Greentusk, veiled placeholders,
   headerless enchants, Relic promotion, category mappings and polarity queries;
-- live dictionary audit at 2026-12-23: PoE2 **9481/9481**, PoE1
+- live dictionary audit at 2026-12-23: PoE2 **9484/9484**, PoE1
   **18459/18459**, zero missing/stale; newly published PoE2 Allocates option
   IDs were imported into the local matrix dictionary, including the four
-  Strike True / Sanguine Rite explicit+crafted IDs found at 1.0.91.
+  Strike True / Sanguine Rite explicit+crafted IDs found at 1.0.91. The
+  1.1.5 gate also picked up three newly published PoE2 stats (explicit and
+  fractured `Allies in your Presence Regenerate # Rage per second…` and
+  `skill.kinetic_overload`) and rebuilt the local matrix dictionary.
 
 ## Dictionary round-trip check (2026-12-23)
 
@@ -152,8 +155,11 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   "treat Fire/Cold/Lightning Resistance as higher", Removes Life per Enemy Hit,
   fewer enemies to be Surrounded, and shorter Perfect Timing window. They
   resolve to the official positive-wording stat with a negative roll.
-  55 further EE2 negate matchers (mostly map-mod alternate wordings) still
-  miss exactly and fail visibly as unmatched rather than being mis-signed.
+  The next pass added a curated alias table for 49 further area-mod alternate
+  wordings (e.g. `#% reduced Pack Size` → official `#% increased Pack Size in
+  Map`, with negated rolls), reducing exact misses to 6: five binary
+  lucky/unlucky wordings and one wording that differs by an `up to 100%`
+  suffix. These remain visibly unmatched rather than being mis-signed.
 - **PoE1 pseudo totals:** `+#% to All Resistances` now contributes 3× to
   total Elemental Resistance and 1× to total Chaos Resistance; single-element
   + Chaos hybrids contribute to both pseudo totals; all-Attributes and

@@ -1,0 +1,198 @@
+[
+  [
+    "#% reduced Attack Damage against Rare or Unique",
+    "#% increased Attack Damage against Rare or Unique Enemies"
+  ],
+  [
+    "#% reduced Attack Speed while a Rare or Unique is in your Presence",
+    "#% increased Attack Speed while a Rare or Unique Enemy is in your Presence"
+  ],
+  [
+    "#% reduced Charges per use. -1% to this value when used",
+    "#% increased Charges per use"
+  ],
+  [
+    "#% reduced Effect of Remnants in your Maps",
+    "#% increased Effect of Remnants in Area"
+  ],
+  [
+    "#% reduced Effectiveness of Rare Breach Monsters",
+    "#% increased Effectiveness of Rare Breach Monsters in Map"
+  ],
+  [
+    "#% reduced Magnitude of Imaples inflicted with Spells",
+    "#% increased Magnitude of Impales inflicted with Spells"
+  ],
+  [
+    "#% reduced Pack Size",
+    "#% increased Pack Size in Map"
+  ],
+  [
+    "#% reduced Quantity of Breach Splinters dropped by Breach Monsters in your Maps",
+    "#% increased Quantity of Breach Splinters dropped by Breach Monsters in Area"
+  ],
+  [
+    "#% reduced Quantity of Hiveblood found",
+    "#% increased Quantity of Hiveblood found in Map"
+  ],
+  [
+    "#% reduced Quantity of Items found",
+    "#% increased Quantity of Items found in Map"
+  ],
+  [
+    "#% reduced Quantity of Wombgifts found",
+    "#% increased Quantity of Wombgifts found in Map"
+  ],
+  [
+    "#% reduced Stack size of Simulacrum Splinters found in your Maps",
+    "#% increased Stack size of Simulacrum Splinters found in Area"
+  ],
+  [
+    "#% reduced chance Vaal Beacons summon additional Monsters",
+    "#% increased chance Vaal Beacons summon additional Monsters in Map"
+  ],
+  [
+    "#% reduced chance for Abyssal monsters to have Abyssal Modifiers",
+    "#% increased chance for Abyssal monsters in Map to have Abyssal Modifiers"
+  ],
+  [
+    "#% reduced chance to find Desecrated Currency",
+    "#% increased chance for Desecrated Currency from Abysses in Map"
+  ],
+  [
+    "#% reduced number of Monster Packs in your Maps",
+    "#% increased number of Monster Packs"
+  ],
+  [
+    "#% reduced number of Rare Expedition Monsters",
+    "#% increased number of Rare Expedition Monsters in Area"
+  ],
+  [
+    "#% reduced quantity of Artifacts dropped by Monsters in your Maps",
+    "#% increased quantity of Artifacts dropped by Monsters"
+  ],
+  [
+    "Abyss monsters in your Maps grant #% reduced Experience",
+    "Abyssal Monsters grant #% increased Experience"
+  ],
+  [
+    "Abyssal Monsters have #% reduced Effectiveness for each closed Pit",
+    "Abyssal Monsters have #% increased Effectiveness for each closed Pit, up to 100%"
+  ],
+  [
+    "Abysses have #% reduced chance to lead to an Abyssal Depths",
+    "Abysses in Area have #% increased chance to lead to an Abyssal Depths"
+  ],
+  [
+    "Breaches have #% reduced Pack Size",
+    "Breaches have #% increased Monster density"
+  ],
+  [
+    "Breaches in your Maps open and close #% slower",
+    "Breaches open and close #% faster"
+  ],
+  [
+    "Breaches in your Maps spawn #% reduced Magic Monsters",
+    "Breaches in Area spawn #% increased Magic Monsters"
+  ],
+  [
+    "#% less Immobilisation buildup",
+    "Cannot cause Immobilisation buildup"
+  ],
+  [
+    "Deferring Favours at Ritual Altars costs #% reduced Tribute",
+    "Deferring Favours at Ritual Altars in Area costs #% increased Tribute"
+  ],
+  [
+    "#% reduced chance to manifest additional Unique Boss Shards within Delirium Fog",
+    "Delirium Encounters in Area are #% more likely to spawn Unique Bosses"
+  ],
+  [
+    "Delirium Fog in your Maps applies #% reduced Deliriousness to Players",
+    "Delirium Fog in Area applies #% increased Deliriousness to Players"
+  ],
+  [
+    "Delirium Fog dissipates #% slower",
+    "Delirium Fog in Area dissipates #% faster"
+  ],
+  [
+    "#% reduced Fracturing Mirrors manifested within Delirium Fog",
+    "Delirium Fog in Area spawns #% increased Fracturing Mirrors"
+  ],
+  [
+    "Delirium Monsters in your Maps have #% reduced Pack Size",
+    "Delirium Monsters in Area have #% increased Pack Size"
+  ],
+  [
+    "Enemies Hindered by you take #% reduced Elemental",
+    "Enemies Hindered by you take #% increased Elemental Damage"
+  ],
+  [
+    "Every 3 seconds, Consume a nearby Corpse to Lose #% of maximum Life",
+    "Every 3 seconds, Consume a nearby Corpse to Recover #% of maximum Life"
+  ],
+  [
+    "#% reduced number of Runic Monster Markers",
+    "Area contains #% increased number of Runic Monster Markers"
+  ],
+  [
+    "#% reduced chance of Azmeri Spirits",
+    "Area has #% increased chance to contain Azmeri Spirits"
+  ],
+  [
+    "#% reduced chance of Essences",
+    "Area has #% increased chance to contain Essences"
+  ],
+  [
+    "#% reduced chance of Rogue Exiles",
+    "Area has #% increased chance to contain Rogue Exiles"
+  ],
+  [
+    "#% reduced chance of Shrines",
+    "Area has #% increased chance to contain Shrines"
+  ],
+  [
+    "#% reduced chance of Strongboxes",
+    "Area has #% increased chance to contain Strongboxes"
+  ],
+  [
+    "#% reduced chance of Summoning Circles",
+    "Area has #% increased chance to contain a Summoning Circle"
+  ],
+  [
+    "Monsters Sacrificed at Ritual Altars grant #% reduced Tribute",
+    "Monsters Sacrificed at Ritual Altars in Area grant #% increased Tribute"
+  ],
+  [
+    "Lose # Runic Ward when a Charm is used",
+    "Recover # Runic Ward when a Charm is used"
+  ],
+  [
+    "Lose # Runic Ward when you Block",
+    "Recover # Runic Ward when you Block"
+  ],
+  [
+    "Lose #% of maximum Life when you Block",
+    "Recover #% of maximum Life when you Block"
+  ],
+  [
+    "Lose #% of your maximum Mana when you Block",
+    "Recover #% of your maximum Mana when you Block"
+  ],
+  [
+    "Rerolling Favours at Ritual Altars costs #% reduced Tribute",
+    "Rerolling Favours at Ritual Altars in Area costs #% increased Tribute"
+  ],
+  [
+    "Revived Monsters from Ritual Altars have #% reduced chance to be Magic",
+    "Revived Monsters from Ritual Altars in Area have #% increased chance to be Magic"
+  ],
+  [
+    "Revived Monsters from Ritual Altars have #% reduced chance to be Rare",
+    "Revived Monsters from Ritual Altars in Area have #% increased chance to be Rare"
+  ],
+  [
+    "Ritual Favours in your Maps have #% reduced chance to be Omens",
+    "Ritual Favours in Area have #% increased chance to be Omens"
+  ]
+]

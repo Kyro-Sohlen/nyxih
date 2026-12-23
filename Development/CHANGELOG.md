@@ -1,5 +1,22 @@
 # Changelog
 
+## Release 1.1.5 — expanded negated wording aliases
+
+- Added a curated alias table of 49 area-mod alternate printed wordings that
+  map to different official templates (e.g. `10% reduced Pack Size` →
+  `#% increased Pack Size in Map`, with a negated roll). All carry the
+  official stat text and negative roll.
+- Re-ran the EE2 negate-matcher probe: unresolved exact misses fall from 55 to
+  6 (five binary lucky/unlucky wordings and one wording differing only by an
+  `up to 100%` suffix). Unmatched, not mis-signed.
+- Extended the negated-wording regression with area-mod examples.
+- The release gate picked up three newly published official PoE2 stat IDs
+  (explicit+fractured `Allies in your Presence Regenerate # Rage per second…`
+  and `skill.kinetic_overload`); rebuilt `data/poe2/db/nyxih-poe2.sqlite`.
+  Live coverage is now PoE2 **9484/9484**, PoE1 **18459/18459**, both zero
+  missing/stale.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.1.4 — second stat-handling audit: context selectors, negated wordings and PoE1 pseudo totals
 
 - **PoE2 class-qualified durations:** `#% increased Duration` now looks up the

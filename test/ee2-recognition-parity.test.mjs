@@ -949,7 +949,10 @@ test('EE2 negated alternate wordings resolve with negative rolls', () => {
     ['explicit', 'explicit.stat_2653955271', 'Damage Penetrates #% Fire Resistance', 'Your Hits treat Fire Resistance as 10% higher than actual value'],
     ['explicit', 'explicit.stat_821021828', 'Grants # Life per Enemy Hit', 'Removes 10 of your Life per Enemy Hit'],
     ['explicit', 'explicit.stat_2267564181', 'Require # additional enemies to be Surrounded', 'Require 10 fewer enemies to be Surrounded'],
-    ['explicit', 'explicit.stat_1373370443', 'Skills have a #% longer Perfect Timing window', 'Skills have a 10% shorter Perfect Timing window']
+    ['explicit', 'explicit.stat_1373370443', 'Skills have a #% longer Perfect Timing window', 'Skills have a 10% shorter Perfect Timing window'],
+    ['explicit', 'explicit.stat_2017682521', '#% increased Pack Size in Map', '10% reduced Pack Size'],
+    ['explicit', 'explicit.stat_2390685262', '#% increased Quantity of Items found in Map', '10% reduced Quantity of Items found'],
+    ['explicit', 'explicit.stat_689816330', 'Area has #% increased chance to contain Shrines', '10% reduced chance of Shrines']
   ];
   const groups = new Map();
   for (const [type, id, official] of cases) {

@@ -1,10 +1,18 @@
 # Nyxih — Features
 
-**Status:** current as of 1.1.4 (2026-12-23)
+**Status:** current as of 1.1.5 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.1.5 highlights (2026-12-23)
+
+- **Negated wording coverage:** 49 more area-mod alternate wordings map to
+  their official stats with negated rolls; only 6 of 733 EE2 negate matchers
+  remain visible exact misses.
+- **Official dictionary refreshed:** PoE2 now covers 9484/9484 official stat
+  ids (three newly published entries); PoE1 remains 18459/18459.
 
 ## 1.1.4 highlights (2026-12-23)
 
