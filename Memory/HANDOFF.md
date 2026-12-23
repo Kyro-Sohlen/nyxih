@@ -1,9 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.81** — published 2026-12-23 16:20:11 UTC; release commit **`58da0fac`**, annotated tag **`v1.0.81`**. CI run **51378778312** succeeded.
-**Published assets:** `Nyxih-1.0.81-setup.exe` **183,127,557 bytes**, `Nyxih-1.0.81-portable.exe` **166,650,122 bytes**, blockmap 192,337, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.81>.
-**Installed app:** **1.0.81.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.81-setup.exe` (183,112,665 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.0.82** — published 2026-12-23 16:32:30 UTC; release commit **`c5e9796d`**, annotated tag **`v1.0.82`**. CI run **51381564919** succeeded.
+**Published assets:** `Nyxih-1.0.82-setup.exe` **183,127,995 bytes**, `Nyxih-1.0.82-portable.exe` **166,652,129 bytes**, blockmap 192,468, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.82>.
+**Installed app:** **1.0.82.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.82-setup.exe` (183,113,012 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.0.82: EE2 context-exact duplicate stat selectors
+
+- Added context selection rules to `stats.js`: `#% increased Spirit` (Sceptre 3984865854 vs other 1416406066), `Dazes on Hit` (weapon 2933846633 vs other 3146310524), rune `# to Spirit` on Body Armour 2704225257 vs other rune 3981240776, random Shrine buff on Two Hand Maces 2879778895 vs other 2625554454, and Blinded Presence by unique name (Sandstorm Visage 1464727508, Vestige of Darkness 2080373320).
+- Remaining same-text twins keep the 1.0.81 OR-count fallback. Added parity tests for these selectors.
+- **Verified:** 757/757 tests, audit 129/129, validate 2/31 known warnings, live dictionaries 9477/9477 and 18459/18459 zero gaps; CI 51381564919 success; setup 183,127,995 hash matches latest.yml; local NSIS 183,113,012 installed 1.0.82.0; smoke fresh profile `SMOKE_OK`, 0 renderer errors, Price 240/51 ms; state restored Regex/settings identical.
+- **Remaining:** full preset/default policy (maps/flasks/rare/unique/anointment/state flags), full pseudo/category detail rules, complete worded aliases, Mageblood preset, remaining ambiguous context ids. See `docs/EE2_PARITY_AUDIT.md`; no full parity claim.
 
 ## 2026-12-23 — Release 1.0.81: duplicate-stat OR groups, worded values, defaultAllSelected
 

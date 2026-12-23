@@ -9,8 +9,21 @@
   stats for Sandstorm Visage and Vestige of Darkness.
 - Remaining same-text duplicate ids still OR-merge through the count group
   added in 1.0.81; no arbitrary first-id pick.
-- **Verification (pre-release):** full suite and all release gates recorded
-  below. No full EE2 parity claim.
+- **Verification (pre-release):** full suite **757/757**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionary PoE2 9477/9477, PoE1 18459/18459, zero gaps.
+- **Release record:** release commit **`c5e9796d`**; tag **`v1.0.82`**; CI
+  run [51381564919](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51381564919)
+  succeeded; release published 2026-12-23 16:32:30 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.82>. Assets: setup
+  **183,127,995 bytes** SHA-512
+  `G1eg++AJ4XDsnyso143sxKJNatx4cTY7EdKLy49iX99rD43vTkry0kbKKvC79FkCosNxe3M7wxgGmqxRzb/+zA==`
+  (matches latest.yml), portable **166,652,129 bytes**, blockmap **192,468**
+  bytes. Notes published; URLs 200.
+- **Installed verification:** local setup **183,113,012 bytes** installed
+  1.0.82.0; packaged stats fixture byte-match; fresh isolated smoke exit 0
+  `SMOKE_OK`, 0 renderer errors, Price 240/51 ms; state restored Regex
+  2 files byte-identical and settings identical.
 
 ## Release 1.0.81 — duplicate-stat OR groups, worded values, defaultAllSelected
 

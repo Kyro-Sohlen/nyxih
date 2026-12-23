@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.0.82: EE2 context-exact duplicate stat selectors
+- **Task / why:** Continue closing duplicate-stat context gaps with EE2/APT-derived rules.
+- **Changed:** `src/main/trade/stats.js` `contextualStatHash` adds Spirit-by-Sceptre, Dazes-by-weapon, Body Armour rune Spirit, Shrine-buff-by-Two-Hand-Mace, and unique-name Blinded Presence selections; parity tests extended.
+- **Verified:** full **757/757**, overlay audit **129/129**, validate 2 valid/31 warnings, live dict 9477/9477+18459/18459 zero gaps, notes/diff clean. CI **51381564919** success; setup 183,127,995 SHA-512 matches latest.yml, portable 166,652,129, blockmap 192,468; notes/URLs 200. Local NSIS 183,113,012 installed 1.0.82.0; smoke fresh profile `SMOKE_OK`, rendererErrors [], Price 240/51 ms; state restored Regex/settings identical.
+- **Commit / push:** release **`c5e9796d`**, tag **`v1.0.82`**, pushed; record follows. Release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.82.
+- **Open:** preset/default policy, pseudo/category detail, complete worded aliases, Mageblood, other ambiguous context ids. No backend change.
+
 ## 2026-12-23 — Release 1.0.81: duplicate-stat OR groups, worded values, defaultAllSelected
 - **Task / why:** Continue closing EE2/APT parity gaps after 1.0.80, using EE2 and Awakened PoE Trade source as references.
 - **Changed:** `stats.js` adds `alternatives` for same-text same-type duplicate ids and a small worded fixed-value table; `client.js` carries alternatives as `orIds` (existing query count-group support OR-merges them); `settings.js`/settings view add false-by-default `trade.defaultAllSelected`, `ipc.js` passes it into `allStats`; new parity tests cover all.
