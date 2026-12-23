@@ -1,10 +1,18 @@
 # Nyxih — Features
 
-**Status:** current as of 1.1.5 (2026-12-23)
+**Status:** current as of 1.1.6 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.1.6 highlights (2026-12-23)
+
+- **Negate wording completion:** the last 5 numberless luck/unlucky wordings
+  resolve as presence stats and the Abyssal area-mod suffix wording resolves;
+  all 733 EE2 negate matchers now exact-resolve.
+- **Official dictionary refreshed again:** PoE2 **9497/9497**, PoE1
+  **18459/18459**.
 
 ## 1.1.5 highlights (2026-12-23)
 

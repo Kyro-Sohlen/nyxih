@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.1.6
+
+Released 2026-12-23.
+
+- **All EE2 negate matchers resolve:** added the remaining numberless luck/unlucky wordings as presence stats and the Abyssal area-mod wording with its `up to 100%` suffix. The 733-matcher probe now has zero exact misses.
+- **Dictionary refreshed again:** live coverage is now PoE2 **9497/9497** and PoE1 **18459/18459**, absorbing 13 additional official PoE2 IDs.
+
 ## Status: 1.1.5
 
 Released 2026-12-23.

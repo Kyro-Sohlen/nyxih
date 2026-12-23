@@ -967,3 +967,47 @@ test('EE2 negated alternate wordings resolve with negative rolls', () => {
     assert.deepEqual(mod.values, [-10], `${printed} keeps the negated roll`);
   }
 });
+
+test('numberless negated luck wordings and the Abyssal suffix wording resolve', () => {
+  const index = buildIndex([
+    {
+      id: 'explicit',
+      entries: [
+        { id: 'explicit.stat_2957287092', text: 'Chance to Block Damage is Lucky' },
+        { id: 'explicit.stat_4224965099', text: 'Lightning Damage of Enemies Hitting you is Lucky' },
+        { id: 'explicit.stat_3246948616', text: 'Lightning Damage of Enemies Hitting you is Lucky during effect' },
+        { id: 'explicit.stat_2424163939', text: 'Physical Damage of Enemies Hitting you is Lucky' },
+        {
+          id: 'explicit.stat_664606484',
+          text: 'Abyssal Monsters have #% increased Effectiveness for each closed Pit, up to 100%'
+        }
+      ]
+    },
+    {
+      id: 'rune',
+      entries: [
+        {
+          id: 'rune.stat_935518591',
+          text: 'Critical Hit chance is Lucky against Parried enemies'
+        }
+      ]
+    }
+  ]).byText;
+  const cases = [
+    ['explicit', 'explicit.stat_2957287092', 'Chance to Block Attack Damage is Unlucky'],
+    ['explicit', 'explicit.stat_4224965099', 'Lightning Damage of Enemies Hitting you is Unlucky'],
+    ['explicit', 'explicit.stat_3246948616', 'Lightning Damage of Enemies Hitting you is Unlucky during effect'],
+    ['explicit', 'explicit.stat_2424163939', 'Physical Damage of Enemies Hitting you is Unlucky'],
+    ['rune', 'rune.stat_935518591', 'Critical Hit chance is Unlucky against Parried enemies']
+  ];
+  for (const [type, id, printed] of cases) {
+    const mod = { text: printed, type };
+    const stat = resolveMod(mod, index, type, { game: 'poe2', exactOnly: true });
+    assert.equal(stat?.id, id, printed);
+    assert.equal((mod.values || []).length, 0, `${printed} is a numberless presence`);
+  }
+  const abyss = { text: 'Abyssal Monsters have 10% increased Effectiveness for each closed Pit', type: 'explicit' };
+  const stat = resolveMod(abyss, index, 'explicit', { game: 'poe2', exactOnly: true });
+  assert.equal(stat?.id, 'explicit.stat_664606484');
+  assert.deepEqual(abyss.values, [10]);
+});

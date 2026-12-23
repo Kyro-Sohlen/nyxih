@@ -268,6 +268,25 @@ function wordedValueStat(text) {
       value: 100
     };
   }
+  const numberlessNegated = new Map([
+    ['chance to block attack damage is unlucky', 'Chance to Block Damage is Lucky'],
+    ['critical hit chance is unlucky against parried enemies', 'Critical Hit chance is Lucky against Parried enemies'],
+    ['lightning damage of enemies hitting you is unlucky', 'Lightning Damage of Enemies Hitting you is Lucky'],
+    ['lightning damage of enemies hitting you is unlucky during effect', 'Lightning Damage of Enemies Hitting you is Lucky during effect'],
+    ['physical damage of enemies hitting you is unlucky', 'Physical Damage of Enemies Hitting you is Lucky']
+  ]);
+  const numberless = numberlessNegated.get(value.toLowerCase());
+  if (numberless) return { text: numberless };
+  const abyssEffectiveness =
+    /^Abyssal Monsters have (\d+(?:\.\d+)?)% increased Effectiveness for each closed Pit$/i.exec(
+      value
+    );
+  if (abyssEffectiveness) {
+    return {
+      text: 'Abyssal Monsters have #% increased Effectiveness for each closed Pit, up to 100%',
+      value: Number(abyssEffectiveness[1])
+    };
+  }
   // EE2's negate matchers: the printed wording is the opposite of the official
   // trade stat, so the numeric roll is sent negated.
   const negated = [
@@ -936,7 +955,12 @@ function resolveMod(mod, index, prefer = null, options = {}) {
   if (worded) {
     const hit = chooseExact(index.get(normalizeText(worded.text)) || []);
     if (hit) {
-      if (!Array.isArray(mod.values) || !mod.values.length) mod.values = [worded.value];
+      if (
+        worded.value !== undefined &&
+        (!Array.isArray(mod.values) || !mod.values.length)
+      ) {
+        mod.values = [worded.value];
+      }
       return finish(hit);
     }
   }

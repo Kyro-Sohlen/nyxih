@@ -1,5 +1,20 @@
 # Changelog
 
+## Release 1.1.6 — closing the remaining negate-matcher misses
+
+- Added numberless presence mappings for the five luck/unlucky wordings
+  (Block Chance, Critical Hit against Parried enemies, Lightning/Physical
+  Damage of Enemies Hitting you, and the Charm-during-effect variant).
+- Added the Abyssal Monsters `#% increased Effectiveness for each closed Pit`
+  wording mapping to the official `…, up to 100%` template.
+- Re-ran the EE2 negate-matcher probe: **733/733** now exact-resolve (zero
+  misses). Extended the negated-wording regression.
+- The live gate caught another official PoE2 dictionary growth during this
+  release (9484 → **9497** IDs: 13 new explicit/fractured/skill entries);
+  rebuilt `data/poe2/db/nyxih-poe2.sqlite` again. Coverage is now PoE2
+  **9497/9497**, PoE1 **18459/18459**, zero gaps.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.1.5 — expanded negated wording aliases
 
 - Added a curated alias table of 49 area-mod alternate printed wordings that

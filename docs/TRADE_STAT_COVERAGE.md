@@ -1,6 +1,6 @@
 # Official trade-stat coverage
 
-Generated: 2026-12-23T21:42:23.995Z
+Generated: 2026-12-23T22:00:25.362Z
 
 Source: official GGG trade stat dictionaries compared against each local
 `trade_stat_texts` SQLite table. This is an audit report — gaps are listed,
@@ -15,7 +15,7 @@ never automatically guessed or filled.
 
 ## POE2
 
-- Official IDs: **9484**
-- Local IDs: **9484**
+- Official IDs: **9497**
+- Local IDs: **9497**
 - Missing official IDs: **0**
 - Stale local IDs: **0**
