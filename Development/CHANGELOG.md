@@ -7,7 +7,21 @@
   charge-gain variants, damage reduction from ES/Evasion, Attack/rune Bleeding
   wording, map Breach/Abyss chance lines and other common fixed-value stems.
 - Added synthetic worded-stat regression checks.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **762/762**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 9477/9477 and PoE1 18459/18459, zero gaps.
+- **Release record:** release commit **`6e8f9b80`**; tag **`v1.0.87`**; CI
+  run [51394156314](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51394156314)
+  succeeded; release published 2026-12-23 17:31:31 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.87>. Assets: setup
+  **183,130,131 bytes** SHA-512
+  `sJojs4Iei9GOP+c/g2hHI8qn0t+0E3VVCQ9moHGLViPFennTRpPgV8f9Bm8NtRN7K0D6TTTfyz95c8dZuB3X/Q==`
+  (matches latest.yml), portable **166,653,680 bytes**, blockmap **192,481**
+  bytes. Notes published; URLs 200.
+- **Installed verification:** local setup **183,115,256 bytes** installed
+  1.0.87.0; packaged stats.js byte-matches; fresh isolated smoke exit 0
+  `SMOKE_OK`, 0 renderer errors, Price 264/56 ms; state restored Regex
+  2 files byte-identical and settings identical. No full parity claim.
 
 ## Release 1.0.86 — broader EE2 context-select stat twins
 

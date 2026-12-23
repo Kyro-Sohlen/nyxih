@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.0.87: expanded EE2 worded fixed-value aliases
+- **Task / why:** Cover more EE2 worded 100%-chance matcher aliases.
+- **Changed:** `wordedValueStat` map expanded (~40 common stems), synthetic assertions for Maim/Fork.
+- **Verified:** full **762/762**, overlay audit **129/129**, validate 2/31 warnings, live dict 9477/9477+18459/18459 zero gaps, notes/diff clean. CI **51394156314** success; setup 183,130,131 SHA-512 matches latest.yml, portable 166,653,680, blockmap 192,481; notes/URLs 200. Local NSIS 183,115,256 installed 1.0.87.0; stats.js match; smoke fresh profile `SMOKE_OK`, rendererErrors [], Price 264/56 ms; state restored Regex/settings identical.
+- **Commit / push:** release **`6e8f9b80`**, tag **`v1.0.87`**, pushed; record follows. Release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.87.
+- **Open:** default/preset policy, composite pseudo, category details, remaining worded/advanced aliases, Mageblood. No backend change.
+
 ## 2026-12-23 — Release 1.0.86: broader EE2 context-select stat twins
 - **Task / why:** Add remaining EE2 `select` context groups for common duplicate stats.
 - **Changed:** `stats.js` adds weapon twins (Attack Speed, Critical Hit Chance, Accuracy, all Attributes), armour (Armour/Evasion/ES/Block), Flask/Charm Duration, Overseer Tablet Essence/Shrine. Context candidates are now restricted to requested family (fixes annotated crafted regression); added synthetic context tests.

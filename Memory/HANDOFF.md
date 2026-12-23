@@ -1,9 +1,15 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.86** — published 2026-12-23 17:20:32 UTC; release commit **`4aa78b49`**, annotated tag **`v1.0.86`**. CI run **51391825662** succeeded.
-**Published assets:** `Nyxih-1.0.86-setup.exe` **183,129,229 bytes**, `Nyxih-1.0.86-portable.exe` **166,653,332 bytes**, blockmap 192,424, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.86>.
-**Installed app:** **1.0.86.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.86-setup.exe` (183,114,362 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.0.87** — published 2026-12-23 17:31:31 UTC; release commit **`6e8f9b80`**, annotated tag **`v1.0.87`**. CI run **51394156314** succeeded.
+**Published assets:** `Nyxih-1.0.87-setup.exe` **183,130,131 bytes**, `Nyxih-1.0.87-portable.exe` **166,653,680 bytes**, blockmap 192,481, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.87>.
+**Installed app:** **1.0.87.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.87-setup.exe` (183,115,256 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.0.87: expanded EE2 worded fixed-value aliases
+
+- `wordedValueStat` expanded with EE2 100%-chance wordings: Maim, Fork, Exposure, Arcane Surge, Intimidate, charge-gain variants, ES/Evasion damage reduction, attack/rune Bleeding, Breach/Abyss map lines and other common stems.
+- **Verified:** 762/762 tests, audit 129/129, validate 2/31 known warnings, live dictionaries 9477/9477 and 18459/18459 zero gaps; CI 51394156314 success; setup 183,130,131 hash matches latest.yml; local NSIS 183,115,256 installed 1.0.87.0; smoke fresh profile `SMOKE_OK`, 0 renderer errors, Price 264/56 ms; state restored Regex/settings identical.
+- **Remaining:** full preset/default policy, composite pseudo conversion, category details, remaining worded/advanced aliases, Mageblood. No full parity claim.
 
 ## 2026-12-23 — Release 1.0.86: broader EE2 context-select stat twins
 
