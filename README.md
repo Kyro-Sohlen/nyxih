@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.1.0
+
+Released 2026-12-23.
+
+- **Reference unique default selection:** uniques with three or fewer resolved groups still enable every row; larger uniques now use the same exact rules as rare items — Tier 1–2 explicit affixes, non-explicit families and always-on pseudo totals. Their remaining rows stay visible and editable.
+
 ## Status: 1.0.99
 
 Released 2026-12-23.

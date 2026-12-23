@@ -81,7 +81,7 @@ test('corrupted unique preview keeps Vaal rolls outside normal ranges as editabl
   const armourKey = byId['explicit.stat_3321629045'].key;
 
   const specs = result.filters
-    .filter((filter) => filter.enabled)
+    .filter((filter) => filter.enabled || filter.id.startsWith('explicit.'))
     .map((filter) => ({ id: filter.id, min: filter.min, max: filter.max }));
   const body = buildQuery(result.item, specs, {
     game: 'poe2',

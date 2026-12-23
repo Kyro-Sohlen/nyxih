@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.99 (2026-12-23)
+**Status:** current as of 1.1.0 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.1.0 highlights (2026-12-23)
+
+- **Reference unique defaults:** small unique windows (<=3 resolved groups)
+  enable all rows; larger uniques use the same Tier 1–2 exact default rules
+  as rares.
 
 ## 1.0.99 highlights (2026-12-23)
 

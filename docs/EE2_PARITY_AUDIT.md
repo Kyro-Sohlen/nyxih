@@ -114,8 +114,9 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   ticked; other non-explicit families, all always-on pseudo totals (`total
   elemental resistance`, `total life`, remaining uses) and the existing
   low-accuracy/generic-mana/stun/local-defence exclusions are retained.
-  Uniques still default-enable all resolved groups (chosen as the safer
-  Nyxih behaviour), and property-row enable gates remain deliberate
+  Uniques with more than three resolved groups use the same exact rules;
+  uniques with three or fewer groups enable every row (the reference
+  visible-window rule). Property-row enable gates remain deliberate
   differences. Parsed clean items now send the reference-style false state
   filters (`corrupted`, `mirrored` for normal/magic/rare, `sanctified` for
   PoE2 normal/magic/rare, and `fractured_item` when not fractured); the

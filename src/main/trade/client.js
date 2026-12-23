@@ -2033,7 +2033,11 @@ function defaultEnabledIds(grouped, item = {}, limit = 4) {
  * Default ticks for a rare/magic grown item. Kept separate from priceCheck so
  * the exact selection can be unit-tested without network metadata.
  */
-function selectRareDefaultIds(grouped, item = {}, { isMap = false, limit = 4, isBaseImplicit = () => false } = {}) {
+function selectRareDefaultIds(
+  grouped,
+  item = {},
+  { isMap = false, limit = 4, isBaseImplicit = () => false, includeImplicit = false } = {}
+) {
   // Reference-style default selection: a fresh price check enables every
   // non-explicit stat family (implicit, enchant, crafted, fractured, rune,
   // desecrated, ...), but only Tier 1–2 explicit affixes. Pseudo totals stay
@@ -2057,7 +2061,10 @@ function selectRareDefaultIds(grouped, item = {}, { isMap = false, limit = 4, is
     // Implicits are handled after selection: base-guaranteed ones stay off,
     // while rolled/endgame/corrupted implicits are added by the existing
     // randomImplicitIds/rolledBaseImplicitIds/corruptedIds passes below.
-    if (allImplicit) continue;
+    if (allImplicit) {
+      if (includeImplicit) selected.add(id);
+      continue;
+    }
     const explicitOnly =
       mods.length > 0 &&
       mods.every(
@@ -2105,6 +2112,14 @@ function selectRareDefaultIds(grouped, item = {}, { isMap = false, limit = 4, is
     }
   }
   return [...selected];
+}
+
+/** Unique-window default: the same exact filter rules as rares, but when the
+ * item has only a few resolved rows every row is enabled (reference
+ * finalFilterTweaks visibility threshold). */
+function selectUniqueDefaultIds(grouped, item = {}, { isBaseImplicit = () => false } = {}) {
+  if (grouped.length <= 3) return grouped.map(groupKey);
+  return selectRareDefaultIds(grouped, item, { isBaseImplicit, includeImplicit: true });
 }
 
 /* ---------------- mercenaries ---------------- */
@@ -5278,13 +5293,9 @@ async function priceCheck({
           // Trade Search; nothing is removed before they see it.
           grouped.map(groupKey)
         : item.rarity === 'unique'
-        ? // Every resolved unique modifier is searchable and can define the
-          // price: numberless presence lines ("Elemental Resistances cannot be
-          // Penetrated"), choice-pool lines (Zana's Ingenuity), fixed lines and
-          // corruption implicits all matter. Marking all of them by default is
-          // safer than guessing which fixed row is actually a random variant;
-          // users can untick rows they don't care about.
-          grouped.map(groupKey)
+        ? // Reference unique defaults: exact-family rules for items with many
+          // rows, all rows for small unique windows (<=3).
+          selectUniqueDefaultIds(grouped, item, { isBaseImplicit })
         : weaponAffixDefaults
           ? selectWeaponDefaultIds(grouped, item, game)
           : item.rarity === 'rare' ||

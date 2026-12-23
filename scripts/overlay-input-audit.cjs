@@ -782,15 +782,17 @@ check(
     const priceRelaxTest = read('test/price-relax.test.mjs');
     return (
       // Rows are identified by key, not stat id: PoE2 hybrid/pure pairs can share
-      // one stat id. Every resolved unique row — numberless presence lines,
-      // choice-pool rolls, fixed lines and corruption implicits — is ticked by
-      // default rather than guessing which fixed row is a variant.
+      // one stat id. Unique defaults use the reference visible-window rule:
+      // <=3 resolved groups tick every row; larger uniques use the T1-2 exact
+      // selection.
       client.includes('function groupKey(group)') &&
       client.includes("return (group && (group.key || group.id)) || '';") &&
       client.includes('grouped.map(groupKey)') &&
       client.includes('grouped.map((group) => group.id)') === false &&
       client.includes("item.rarity === 'unique'") &&
-      client.includes('Every resolved unique modifier is searchable') &&
+      client.includes('function selectUniqueDefaultIds') &&
+      client.includes('if (grouped.length <= 3) return grouped.map(groupKey);') &&
+      client.includes('selectUniqueDefaultIds(grouped, item, { isBaseImplicit })') &&
       client.includes('const fixed = () => false;') &&
       client.includes('fixedUnique') === false &&
       // PoE2 explicit stats that GGG sums (pure + hybrid increased Physical
@@ -834,7 +836,7 @@ check(
       read('docs/FEATURES.md').includes('Hybrid stats + default ticks (0.108.4)')
     );
   })(),
-  'unique filters must include numberless/choice-pool lines, classify variants, aggregate PoE2 pure+hybrid stats by key and preserve presence/stable/exact-level rows when widening'
+  'unique filters must use the reference <=3 visible-window default, classify variants, aggregate PoE2 pure+hybrid stats by key and preserve presence/stable/exact-level rows when widening'
 );
 check(
   'corruption states are labelled, auto-ticked and queried correctly',

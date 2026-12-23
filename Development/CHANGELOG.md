@@ -1,5 +1,16 @@
 # Changelog
 
+## Release 1.1.0 — reference-style unique default selection
+
+- Unique items with more than three resolved stat groups now use the same
+  reference exact defaults as rare items (Tier 1–2 explicit affixes,
+  non-explicit families, always-on pseudo totals, with base implicits included
+  for uniques). Uniques with three or fewer groups keep every row enabled,
+  matching the visible-window threshold.
+- Updated the corrupted-unique query regression to include all explicit rows
+  explicitly rather than relying on the old all-enabled unique default.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.0.99 — reference-style clean-state filters
 
 - Parsed clean items now send explicit false state filters by default:
