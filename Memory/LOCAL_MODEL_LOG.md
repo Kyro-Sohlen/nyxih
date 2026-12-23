@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.0.90: completed EE2 100%-chance worded aliases
+- **Task / why:** Add remaining EE2 English 100%-chance worded fixed-value mappings.
+- **Changed:** `wordedValueStat` map expanded with the final EE2 alias set (Glory, trigger refund, Keys, Shocked Ground, Bleeding, Affliction, Infusion, Frenzy, Breach/Abyss, monster theft, projectile volley, corrupted-gem conversion); synthetic trigger alias test.
+- **Verified:** full **763/763**, overlay audit **129/129**, validate 2/31 warnings, live dict 9477/9477+18459/18459 zero gaps, notes/diff clean. CI **51401796571** success; setup 183,130,935 SHA-512 matches latest.yml, portable 166,654,691, blockmap 192,467; notes/URLs 200. Local NSIS 183,116,102 installed 1.0.90.0; stats.js match; smoke fresh profile `SMOKE_OK`, rendererErrors [], Price 298/46 ms; state restored Regex/settings identical.
+- **Commit / push:** release **`fd252697`**, tag **`v1.0.90`**, pushed; record follows. Release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.90.
+- **Open:** default/preset policy, composite pseudo, category details, Mageblood. No backend change.
+
 ## 2026-12-23 — Release 1.0.89: Mana on Kill Shield vs Jewel context selector
 - **Task / why:** Complete EE2 select context for Recover maximum Mana on Kill.
 - **Changed:** `stats.js` resolves Shield 1030153674 vs other classes via the official `(Jewel)` twin 1604736568; synthetic regression added.

@@ -8,7 +8,21 @@
   additional Breach/Abyss variants, monster charge theft, projectile volleys
   and corrupted-gem mana cost conversion.
 - Added a synthetic trigger-refund alias regression.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **763/763**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 9477/9477 and PoE1 18459/18459, zero gaps.
+- **Release record:** release commit **`fd252697`**; tag **`v1.0.90`**; CI
+  run [51401796571](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51401796571)
+  succeeded; release published 2026-12-23 18:08:54 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.90>. Assets: setup
+  **183,130,935 bytes** SHA-512
+  `2RupZ6+Iml3GWamDBXXRW/wQHhpSRXhWZwmoS+HBGr/eGoLpr/qfGbHveXPBOiyjKzGQha5r0T4UkCuRJTn8Gw==`
+  (matches latest.yml), portable **166,654,691 bytes**, blockmap **192,467**
+  bytes. Notes published; URLs 200.
+- **Installed verification:** local setup **183,116,102 bytes** installed
+  1.0.90.0; packaged stats.js byte-matches; fresh isolated smoke exit 0
+  `SMOKE_OK`, 0 renderer errors, Price 298/46 ms; state restored Regex
+  2 files byte-identical and settings identical. No full parity claim.
 
 ## Release 1.0.89 — Mana on Kill Shield vs Jewel context selector
 
