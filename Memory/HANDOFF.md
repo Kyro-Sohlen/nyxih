@@ -1,9 +1,17 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.1.6** — published 2026-12-23 22:06:27 UTC; release commit **`bfe2275b`**, annotated tag **`v1.1.6`**. CI run **51448273839** succeeded.
-**Published assets:** `Nyxih-1.1.6-setup.exe` **183,136,023 bytes**, `Nyxih-1.1.6-portable.exe` **166,653,316 bytes**, blockmap 192,625, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.6>.
-**Installed app:** **1.1.6.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.6-setup.exe` (183,121,191 bytes). First fresh-profile smoke hit the Builds-import timing flake; one recreated-profile retry passed `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 214/43 ms; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.1.7** — published 2026-12-23 22:26:07 UTC; release commit **`8577b075`**, annotated tag **`v1.1.7`**. CI run **51452065095** succeeded.
+**Published assets:** `Nyxih-1.1.7-setup.exe` **183,140,771 bytes**, `Nyxih-1.1.7-portable.exe` **166,655,277 bytes**, blockmap 192,495, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.7>.
+**Installed app:** **1.1.7.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.7-setup.exe` (183,125,875 bytes). First fresh-profile smoke hit the N-lens focus timing flake; second recreated-profile run passed `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 207/41 ms; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.1.7: Mageblood legacy/duplicate preset
+
+- Added `Duplicates` property row for Mageblood seeded 4 − selected legacy lines (0–3), including `meta.mageblood_duplicates` meta state (never sent as stat). Query.js now removes legacy lines from normal AND and builds reference count constraints: 4 known plain; 3 known+1 dup count min7 over 9 value states; 2+2 count min4 over 6; 1+3 legacy min4; hard partial cases over 14 legacy ids (min2 for dup1, min1 for dup2). Invalid counts clamp.
+- Added `test/mageblood-preset.test.mjs` + `test/fixtures/mageblood-legacy.txt`.
+- Live gate caught official PoE2 dictionary growth 9497 → 9504 (7 new IDs) and rebuilt DB; PoE1 unchanged 18459.
+- **Verified:** 781/781 tests, audit 129/129, validate 2/31 warnings, live 9504/9504 + 18459/18459 zero gaps; CI 51452065095 success; setup 183,140,771 hash matches latest.yml; local 183,125,875 installed 1.1.7.0; packaged client/query/DB match; second smoke `SMOKE_OK`, 0 renderer errors; state restored.
+- **Remaining:** map default rules and flask defaults beyond enchant gating. Release notes neutral.
 
 ## 2026-12-23 — Release 1.1.6: remaining negate wordings closed
 

@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.1.7: Mageblood legacy/duplicate preset
+- **Task / why:** Implement the Mageblood legacy/duplicate special preset and keep official dictionary current.
+- **Changed:** `client.js` adds `meta.mageblood_duplicates` property row seeded from active legacy groups; `query.js` removes legacy filters from normal AND and adds reference count groups for 4 easy cases + partial hard cases (all 14 legacy option ids), never leaks meta id. New test file/fixture. Rebuilt PoE2 DB for 7 new official IDs.
+- **Verified:** full **781/781**, audit **129/129**, validate 2/31, live **9504/9504** + **18459/18459** zero gaps; CI **51452065095** success; setup 183,140,771 SHA-512 matches latest.yml, portable 166,655,277, blockmap 192,495; local 183,125,875 installed 1.1.7.0; packaged client/query/DB match; smoke first hit N-lens flake, second `SMOKE_OK`, rendererErrors [], Price 207/41 ms; state restored.
+- **Commit / push:** release **`8577b075`**, tag **`v1.1.7`**, pushed; record follows.
+- **Open:** remaining map default rules and flask defaults beyond enchant gating.
+
 ## 2026-12-23 — Release 1.1.6: remaining negate wordings closed
 - **Task / why:** Finish the 6 remaining EE2 negate matcher misses and absorb further official dictionary growth.
 - **Changed:** stats.js numberless luck/unlucky presence aliases + Abyssal suffix mapping; test for them. Rebuilt PoE2 DB twice (9484 then 9497 official IDs).

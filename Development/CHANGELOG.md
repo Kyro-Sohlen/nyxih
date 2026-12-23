@@ -14,7 +14,23 @@
 - The live gate picked up 7 further official PoE2 stat IDs (9497 → **9504**);
   rebuilt the PoE2 matrix dictionary. Coverage is now 9504/9504 PoE2 and
   18459/18459 PoE1, zero gaps.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **781/781**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean;
+  live dictionaries PoE2 **9504/9504**, PoE1 **18459/18459**, zero gaps.
+- **Release record:** release commit **`8577b075`**; tag **`v1.1.7`**; CI run
+  [51452065095](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51452065095)
+  succeeded; release published 2026-12-23 22:26:07 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.7>. Assets: setup
+  **183,140,771 bytes** SHA-512
+  `rVVydYQjfirCea09gtnpR2KPNeqR0AkbxBcDZAb/SAuzG16szEQjT6mTGEBRYJCIbuRFY7Lfui+iWbsaa+ufLA==`
+  (matches latest.yml), portable **166,655,277 bytes**, blockmap **192,495**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,125,875 bytes** installed
+  1.1.7.0; packaged client.js/query.js and PoE2 DB byte-match. First
+  fresh-profile smoke hit the N-lens focus timing flake; the second recreated
+  profile run passed `SMOKE_OK`, no `SMOKE_FAIL`, 0 renderer errors, Price
+  207/41 ms; state restored Regex 2 files and settings byte-identical. No
+  full parity claim.
 
 ## Release 1.1.6 — closing the remaining negate-matcher misses
 
