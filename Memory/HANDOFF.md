@@ -1,9 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.84** — published 2026-12-23 16:57:16 UTC; release commit **`150ff8a5`**, annotated tag **`v1.0.84`**. CI run **51386807683** succeeded.
-**Published assets:** `Nyxih-1.0.84-setup.exe` **183,128,414 bytes**, `Nyxih-1.0.84-portable.exe` **166,650,905 bytes**, blockmap 192,394, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.84>.
-**Installed app:** **1.0.84.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.84-setup.exe` (183,113,591 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.0.85** — published 2026-12-23 17:09:11 UTC; release commit **`a2971449`**, annotated tag **`v1.0.85`**. CI run **51389229513** succeeded.
+**Published assets:** `Nyxih-1.0.85-setup.exe` **183,128,766 bytes**, `Nyxih-1.0.85-portable.exe` **166,652,956 bytes**, blockmap 192,443, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.85>.
+**Installed app:** **1.0.85.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.85-setup.exe` (183,113,888 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.0.85: advanced option-parenthesis stat fallback
+
+- After exact official lookup fails, `stats.js` strips a trailing parenthesised advanced option label (e.g. Timeless `Amanamu(Amanamu-Ulaman)`) and tries the exact stem/first option name, selecting `explicit.stat_3418580811|24` instead of a fuzzy neighbouring option.
+- Added a synthetic optionized-stat regression.
+- **Verified:** 761/761 tests, audit 129/129, validate 2/31 known warnings, live dictionaries 9477/9477 and 18459/18459 zero gaps; CI 51389229513 success; setup 183,128,766 hash matches latest.yml; local NSIS 183,113,888 installed 1.0.85.0; smoke fresh profile `SMOKE_OK`, 0 renderer errors, Price 237/47 ms; state restored Regex/settings identical.
+- **Remaining:** full preset/default policy, composite pseudo conversion, category details, more worded/advanced aliases, Mageblood. No full parity claim.
 
 ## 2026-12-23 — Release 1.0.84: Sanctified and Mirrored item-state flags
 

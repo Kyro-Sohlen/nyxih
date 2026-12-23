@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.0.85: advanced option-parenthesis stat fallback
+- **Task / why:** Continue EE2/APT parity for advanced optionized stat matching.
+- **Changed:** `stats.js` adds trailing-parenthetical fallback after exact lookup failures, testing stem and first hyphenated option; synthetic regression added.
+- **Verified:** full **761/761**, overlay audit **129/129**, validate 2/31 warnings, live dict 9477/9477+18459/18459 zero gaps, notes/diff clean. CI **51389229513** success; setup 183,128,766 SHA-512 matches latest.yml, portable 166,652,956, blockmap 192,443; notes/URLs 200. Local NSIS 183,113,888 installed 1.0.85.0; packaged stats.js match; smoke fresh profile `SMOKE_OK`, rendererErrors [], Price 237/47 ms; state restored Regex/settings identical.
+- **Commit / push:** release **`a2971449`**, tag **`v1.0.85`**, pushed; record follows. Release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.85.
+- **Open:** default/preset policy, composite pseudo, category details, remaining worded/advanced aliases, Mageblood. No backend change.
+
 ## 2026-12-23 — Release 1.0.84: Sanctified and Mirrored item-state flags
 - **Task / why:** Continue EE2 state-filter parity from documented remaining gaps.
 - **Changed:** `item-parser.js` parses standalone `Sanctified` into `item.sanctified`; `query.js` sends `misc_filters.filters.sanctified: { option: 'true' }` (PoE2 only where official) and `mirrored: { option: 'true' }` when flag set; parity tests added.

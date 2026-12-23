@@ -7,7 +7,21 @@
   and the exact stem / first hyphenated option name is tried. This picks the
   correct optionized stat instead of fuzzy-matching a neighbouring option.
 - Added a synthetic optionized-stat regression.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **761/761**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 9477/9477 and PoE1 18459/18459, zero gaps.
+- **Release record:** release commit **`a2971449`**; tag **`v1.0.85`**; CI
+  run [51389229513](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51389229513)
+  succeeded; release published 2026-12-23 17:09:11 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.85>. Assets: setup
+  **183,128,766 bytes** SHA-512
+  `UntTCJv6FGX3hn3d8Ga3BXA/lgZuju0MyY77Ah88D3bzoo2XMXfCIvwB9iwzANVgoZ7J/suSV1xOb3O3nMCSyQ==`
+  (matches latest.yml), portable **166,652,956 bytes**, blockmap **192,443**
+  bytes. Notes published; URLs 200.
+- **Installed verification:** local setup **183,113,888 bytes** installed
+  1.0.85.0; packaged stats.js byte-matches; fresh isolated smoke exit 0
+  `SMOKE_OK`, 0 renderer errors, Price 237/47 ms; state restored Regex
+  2 files byte-identical and settings identical. No full parity claim.
 
 ## Release 1.0.84 — Sanctified and Mirrored item-state flags
 
