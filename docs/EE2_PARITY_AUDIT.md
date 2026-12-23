@@ -13,6 +13,13 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   other multi-line stat templates now resolve without per-item regexes or
   parser-side continuation guesses; the old Timeless-specific resolver and
   parser merge special cases were removed;
+- `— Unscalable Value` is carried as a roll property of the joined stat (the
+  suffix is stripped before matching), not as a reason to skip it; Greentusk's
+  three-line Parried block becomes one enabled presence filter with no numeric
+  bound;
+- simple singular/plural unit variants are tried against the official index
+  (for example printed `seconds` vs official `second`), while only an exact
+  dictionary match can resolve;
 - annotated families stay strict across joined spans too (`(desecrated)`,
   `(implicit)`, `(rune)`, etc.), while only an exact official match may bridge
   inconsistent parser-guessed unannotated explicit/implicit families;
@@ -22,8 +29,8 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
 - permanent regressions for Heart, Megalomaniac, Undying Hate, Heroic Tragedy,
   Pale Sovereign variants, rare Time-Lost jewels, wrapped unique/rune stats
   and five-mod Heart of the Well copies;
-- live dictionary audit at 2026-12-23: PoE2 **9472/9472**, PoE1
-  **18459/18459**, zero missing/stale; the four newly published PoE2
+- live dictionary audit at 2026-12-23: PoE2 **9477/9477**, PoE1
+  **18459/18459**, zero missing/stale; nine newly published PoE2
   Allocates option IDs were imported into the local matrix dictionary.
 
 ## Open parity gaps

@@ -1,5 +1,30 @@
 # Changelog
 
+## Release 1.0.79 — Greentusk Unscalable Value multi-line stat + plural wording
+
+- Fixed Greentusk's three-line Parried unique modifier after a user report.
+  `— Unscalable Value` is now treated as a property of the completed roll (the
+  parser already removes the suffix), not as a reason to reject the span. The
+  greedy matcher joins all three lines to the official presence stat
+  `explicit.stat_1811098987`, enabled with no min/max and no numeric value in
+  the GGG query. Joined spans also carry the unscalable flag forward.
+- Added generic simple singular/plural wording variants to the official-stat
+  lookup (`seconds`/`second`, `modifiers`/`modifier`, `metres`/`metre`,
+  `uses`/`use`, etc.). Greentusk's printed `Parried lasts for an additional
+  +2 seconds` now resolves to `implicit.stat_2427429583` against the official
+  singular template even without a cached unique layout (a fresh profile).
+- Added a permanent `test/fixtures/items/greentusk.txt` regression covering
+  parse preservation, the exact combined presence filter, null bounds, no
+  unmatched lines, and absence of `value` in the built query.
+- Refreshed live trade dictionaries again: five newly published PoE2 Allocates
+  options (Heart of the Brave, Torturer's Thrill, Hail) appeared; rebuilt the
+  PoE2 matrix. Coverage is now PoE2 **9477/9477** and PoE1 **18459/18459**,
+  zero missing/stale.
+- **Verification (pre-release):** full suite **743/743**; overlay audit
+  **129/129**; data validation 2 valid / 31 known warnings; release notes
+  checker and `git diff --check` clean. Build/install/smoke and CI record
+  appended below.
+
 ## Release 1.0.78 — independent greedy multi-line stat matcher + live coverage refresh
 
 - Replaced the Timeless-specific parser/resolver special cases with an

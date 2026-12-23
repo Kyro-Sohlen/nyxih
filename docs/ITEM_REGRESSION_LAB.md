@@ -56,5 +56,21 @@ permanent fixture under `test/fixtures/items/` and assertions in
   Broken Heart, The Taming, annotated desecrated spans and a Corrupted
   Timeless Jewel with mixed parser guess families.
 
+### Greentusk — Unscalable Value three-line unique modifier
+
+- Fixture: `test/fixtures/items/greentusk.txt`
+- The final line's `— Unscalable Value` suffix is a property of the completed
+  unique block, not a signal to skip matching.
+- All three printed lines stay separate in the parsed item; the matcher joins
+  them against the official template and resolves one enabled presence filter:
+  `explicit.stat_1811098987` (no `min`/`max`, no `value` sent).
+- The printed plural `Parried lasts for an additional +2(1-2) seconds` also
+  resolves to `implicit.stat_2427429583` against the official singular
+  `second` template without needing a cached unique layout, via the matcher's
+  generic singular/plural wording variants.
+- Regression: `stat-sequence.test.mjs` checks parse preservation, the exact
+  combined ID, presence flag, null bounds, zero unmatched lines and that the
+  query contains no numeric value for the numberless stat.
+
 Add new fixtures here whenever a real bad price is discovered; do not fix a
 single example only in ad-hoc code.

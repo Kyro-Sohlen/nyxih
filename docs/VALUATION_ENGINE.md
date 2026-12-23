@@ -37,9 +37,9 @@ query construction**, not an opinionated price oracle.
 1. **Official trade-stat coverage**
    - live GGG dictionaries imported into PoE1/PoE2 matrix DBs;
    - `npm run audit:trade-stats` always fetches live unless `--offline`;
-   - last verified live: PoE2 9,472/9,472, PoE1 18,459/18,459, zero missing/stale
-     (2026-12-23). The four newly published PoE2 Allocates option IDs were
-     included in the PoE2 matrix rebuild.
+   - last verified live: PoE2 9,477/9,477, PoE1 18,459/18,459, zero missing/stale
+     (2026-12-23). Nine newly published PoE2 Allocates option IDs were included
+     in the two PoE2 matrix rebuilds.
 2. **Unique mod knowledge / permanent lab**
    - 14 PoE2 unique pools, 381 possible modifiers, 366 mapped official IDs,
      14 explicitly unmapped + one empty page row;
@@ -50,9 +50,13 @@ query construction**, not an opinionated price oracle.
      greedy multi-line matcher (`stat-sequence.js`) joins consecutive lines only
      when their combined text matches an official trade stat, consuming the
      span as one id/type/value. Unmatched lines remain visible;
-   - annotated families stay strict inside joined spans; only exact official
+  - annotated families stay strict inside joined spans; only exact official
      matches may bridge inconsistent parser-guessed unannotated explicit and
      implicit lines;
+   - an `— Unscalable Value` suffix marks a presence-only roll property of the
+     matched span (for example Greentusk's three-line Parried modifier) rather
+     than blocking matching; simple singular/plural wording variants are tried
+     against the official template index.
    - Heart four/five-mod fixtures, Timeless Jewel tribute variants, wrapped
      unique/rune stats and PoE1 wrapped stats assert exact ids and bound values.
 4. **Runtime unique facts**

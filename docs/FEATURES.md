@@ -1,10 +1,25 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.78 (2026-12-23)
+**Status:** current as of 1.0.79 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.79 highlights (2026-12-23)
+
+- **Greentusk multi-line presence stat:** a final `— Unscalable Value` suffix
+  no longer blocks the greedy multi-line matcher. The three-line Greentusk
+  unique modifier resolves as one official presence filter
+  (`explicit.stat_1811098987`) with no numeric minimum or maximum and no
+  unmatched lines.
+- **Plural wording parity:** the official-stat matcher now tries simple
+  singular/plural forms one word at a time. Printed "Parried lasts for an
+  additional +2 seconds" resolves to `implicit.stat_2427429583` against the
+  official singular "second" template, even without a cached unique layout.
+- **Refreshed trade-stat coverage:** five more newly published PoE2 Allocates
+  options were imported live. Coverage is now PoE2 **9,477/9,477** and PoE1
+  **18,459/18,459**, zero missing/stale.
 
 ## 1.0.78 highlights (2026-12-23)
 

@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.79
+
+Released 2026-12-23.
+
+- **Greentusk's three-line modifier is now searched:** `— Unscalable Value` is treated as a presence-only roll property, not as a reason to skip matching. The three Parried lines resolve to their single official filter with no numeric threshold and no unmatched rows.
+- **Plural game wording matches the official stat:** printed units such as `seconds`, `modifiers`, `metres` and `uses` now try simple singular/plural forms against the official trade dictionary, so items resolve even without a cached unique layout.
+- **Fresh official trade-stat coverage:** live audit now shows PoE2 **9477/9477** and PoE1 **18459/18459**, with zero missing or stale IDs.
+
 ## Status: 1.0.78
 
 Released 2026-12-23.
