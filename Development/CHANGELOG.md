@@ -1,5 +1,21 @@
 # Changelog
 
+## Release 1.1.7 — Mageblood legacy/duplicate preset
+
+- Mageblood preview now exposes a `Duplicates` row seeded as
+  `4 - selected legacy lines` (0–3). The query removes legacy rows from the
+  normal AND group and builds the reference-style duplicate constraints:
+  4 known → plain presence; 3 known + 1 duplicate → count `min 7` over the
+  3 legacy ids × 3 value states; 2 + 2 → count `min 4`; 1 + 3 → legacy `min 4`;
+  partial hard cases use the 14 legacy option ids. Invalid counts clamp to
+  the four-legacy total; the meta filter never leaks into the trade query.
+- Added `mageblood-preset.test.mjs` and fixture coverage for zero, easy and
+  hard duplicate cases.
+- The live gate picked up 7 further official PoE2 stat IDs (9497 → **9504**);
+  rebuilt the PoE2 matrix dictionary. Coverage is now 9504/9504 PoE2 and
+  18459/18459 PoE1, zero gaps.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.1.6 — closing the remaining negate-matcher misses
 
 - Added numberless presence mappings for the five luck/unlucky wordings

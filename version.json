@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.1.6",
+  "latestAppVersion": "1.1.7",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-23",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.1.6 — all 733 EE2 negate matchers now resolve: added numberless luck-unlucky aliases and the Abyssal area-mod suffix wording.",
+  "notes": "Nyxih 1.1.7 — Mageblood now exposes the Duplicates control and sends reference-style legacy duplicate count constraints.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.1.6-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.1.6-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.1.7-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.1.7-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

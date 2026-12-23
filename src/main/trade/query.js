@@ -78,12 +78,13 @@ function buildQuery(
     if (Object.keys(value).length) heist[filter.id] = value;
   }
 
-  const statFilters = filters
+  let statFilters = filters
     .filter(
       (filter) =>
         !/^heist_/.test(filter.id) &&
         !/^misc\./.test(filter.id) &&
-        !/^(armour|weapon|socket)\./.test(filter.id)
+        !/^(armour|weapon|socket)\./.test(filter.id) &&
+        !/^meta\./.test(filter.id)
     );
 
   const makeStatEntry = (filter, id = filter.id) => {
@@ -106,6 +107,79 @@ function buildQuery(
 
   const andEntries = [];
   const orGroups = [];
+  let magebloodGroups = [];
+  if (/^mageblood$/i.test(String(item.name || '').trim())) {
+    const duplicate = filters.find((filter) => filter.id === 'meta.mageblood_duplicates');
+    const legacySpecs = statFilters.filter((filter) =>
+      /^explicit\.stat_264262054\|\d+$/.test(String(filter.id || ''))
+    );
+    if (duplicate && legacySpecs.length) {
+      statFilters = statFilters.filter(
+        (filter) => !/^explicit\.stat_264262054\|\d+$/.test(String(filter.id || ''))
+      );
+      const rawDuplicates = Number.isFinite(duplicate.min)
+        ? duplicate.min
+        : Number.isFinite(duplicate.max)
+          ? duplicate.max
+          : 4 - legacySpecs.length;
+      let duplicates = Math.max(0, Math.min(3, Math.round(rawDuplicates)));
+      if (legacySpecs.length + duplicates > 4) {
+        duplicates = Math.max(0, 4 - legacySpecs.length);
+      }
+      const plainLegacy = () => legacySpecs.map((filter) => makeStatEntry(filter));
+      const legacyWithValue = (value) =>
+        legacySpecs.map((filter) => ({
+          id: filter.id,
+          disabled: false,
+          hide: false,
+          value: { ...value }
+        }));
+      if (duplicates === 0) {
+        andEntries.push(...plainLegacy());
+      } else if (legacySpecs.length + duplicates === 4) {
+        if (duplicates === 3) {
+          andEntries.push(...legacyWithValue({ min: 4 }));
+        } else {
+          andEntries.push(...plainLegacy());
+          const values =
+            duplicates === 2
+              ? [{ min: 1 }, { min: 2 }, { min: 3 }]
+              : [{ min: 1 }, { min: 2 }, { max: 2 }];
+          magebloodGroups.push({
+            type: 'count',
+            value: { min: duplicates === 2 ? 4 : 7 },
+            filters: legacySpecs.flatMap((filter) =>
+              values.map((value) => ({
+                id: filter.id,
+                disabled: false,
+                hide: false,
+                value: { ...value }
+              }))
+            )
+          });
+        }
+      } else {
+        // EE2 hard cases: at least one legacy among all 14 has the required
+        // copy count. For one duplicate the copy needs two listings; for two
+        // duplicates one listing of any legacy type is enough.
+        andEntries.push(...plainLegacy());
+        const allLegacyIds = Array.from(
+          { length: 14 },
+          (_, index) => `explicit.stat_264262054|${index + 1}`
+        );
+        magebloodGroups.push({
+          type: 'count',
+          value: { min: 1 },
+          filters: allLegacyIds.map((id) => ({
+            id,
+            disabled: false,
+            hide: false,
+            value: duplicates === 1 ? { min: 2 } : { min: 1 }
+          }))
+        });
+      }
+    }
+  }
   for (const filter of statFilters) {
     const altIds = Array.isArray(filter.orIds)
       ? filter.orIds.filter((id) => id && id !== filter.id)
@@ -126,6 +200,7 @@ function buildQuery(
   const statGroups = [];
   if (andEntries.length || !orGroups.length) statGroups.push({ type: 'and', filters: andEntries });
   statGroups.push(...orGroups);
+  statGroups.push(...magebloodGroups);
 
   const query = {
     status: { option: STATUS },

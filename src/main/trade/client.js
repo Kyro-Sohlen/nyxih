@@ -5484,6 +5484,44 @@ async function priceCheck({
     game
   };
   const propertyRows = propertyFilterRows(item, { enabledIds, mins, maxs, ocr: fromOcr, game });
+  // Mageblood's "Legacy of ..." lines can repeat; the trade site encodes the
+  // duplicate count indirectly through a count group. Show the same Duplicates
+  // row as the reference, seeded from the selected legacy lines.
+  if (item.rarity === 'unique' && /^mageblood$/i.test(String(item.name || '').trim())) {
+    const duplicateKey = 'meta.mageblood_duplicates';
+    const activeLegacy = active.filter((group) =>
+      /^explicit\.stat_264262054\|\d+$/.test(group.id)
+    );
+    const duplicateDefault = Math.max(0, 4 - activeLegacy.length);
+    const duplicateMin = Number.isFinite(mins[duplicateKey])
+      ? Math.max(0, Math.min(3, Math.round(mins[duplicateKey])))
+      : duplicateDefault;
+    const duplicateMax = Number.isFinite(maxs[duplicateKey])
+      ? Math.max(0, Math.min(3, Math.round(maxs[duplicateKey])))
+      : duplicateDefault;
+    propertyRows.push({
+      id: duplicateKey,
+      key: duplicateKey,
+      text: 'Duplicates',
+      display: `Duplicates: ${duplicateDefault}`,
+      roll: duplicateDefault,
+      rollText: String(duplicateDefault),
+      enabled: enabledIds === undefined ? true : enabledIds.includes(duplicateKey),
+      min: duplicateMin,
+      max: duplicateMax,
+      bounds: { roll: duplicateDefault, min: 0, max: 3 },
+      tier: null,
+      pseudo: false,
+      implicit: false,
+      fractured: false,
+      mercenary: null,
+      linkGroup: null,
+      property: true,
+      footer: false,
+      minOnly: false,
+      step: 1
+    });
+  }
   const groupSpecsFor = (groups, { margin = attempt.margin, rangeMin = attempt.rangeMin } = {}) =>
     groups.map((group) => {
       const key = groupKey(group);

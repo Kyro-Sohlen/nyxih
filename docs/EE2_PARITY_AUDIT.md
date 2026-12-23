@@ -107,13 +107,13 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   Tragedy, Pale Sovereign variants, rare Time-Lost jewels, wrapped
   unique/rune stats, five-mod Heart copies, Greentusk, veiled placeholders,
   headerless enchants, Relic promotion, category mappings and polarity queries;
-- live dictionary audit at 2026-12-23: PoE2 **9497/9497**, PoE1
+- live dictionary audit at 2026-12-23: PoE2 **9504/9504**, PoE1
   **18459/18459**, zero missing/stale; newly published PoE2 Allocates option
   IDs were imported into the local matrix dictionary, including the four
   Strike True / Sanguine Rite explicit+crafted IDs found at 1.0.91. The
-  1.1.5 and 1.1.6 gates picked up 16 newly published PoE2 stats (explicit and
+  1.1.5–1.1.7 gates picked up 23 newly published PoE2 stats (explicit and
   fractured `Allies in your Presence Regenerate # Rage per second…` and
-  `skill.kinetic_overload`, plus a further 13 entries) and rebuilt the local
+  `skill.kinetic_overload`, plus a further 20 entries) and rebuilt the local
   matrix dictionary.
 
 ## Dictionary round-trip check (2026-12-23)
@@ -195,8 +195,15 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   more advanced matcher strings and worded fixed values; Nyxih now handles
   trailing option-parenthesis fallback and the most common worded rules above,
   but not every EE2 matcher.
-- **Pseudo/category detail gaps:** remaining map default rules, flask default
-  rules beyond enchant gating and the Mageblood unique preset are not ported.
+- **Mageblood preset:** the preview now exposes a `Duplicates` row seeded as
+  `4 - selected legacy lines` (0–3); legacy lines are removed from the normal
+  AND block and encoded as reference-style count constraints: 4 known → plain
+  presence; 3 known + 1 duplicate → count `min 7` over the 3×3 value set;
+  2 + 2 → count `min 4` over 2×3; 1 + 3 → legacy `min 4`; partial hard cases
+  use the 14 legacy option ids (min 2 for one duplicate, min 1 for two).
+  The meta filter never leaks into the trade query.
+- **Pseudo/category detail gaps:** remaining map default rules and flask
+  default rules beyond enchant gating are not ported.
 - **Full parser/filter diff** of `advanced-mod-desc.ts`, `Parser.ts`,
   `create-stat-filters.ts` and pseudo modules remains to be completed. No
   full-EE2-parity claim is made.
