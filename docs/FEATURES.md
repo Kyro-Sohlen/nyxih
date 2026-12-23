@@ -1,10 +1,18 @@
 # Nyxih — Features
 
-**Status:** current as of 1.1.8 (2026-12-23)
+**Status:** current as of 1.1.9 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.1.9 highlights (2026-12-23)
+
+- **Reference map defaults:** no map mods ticked initially; map-bonus rows
+  shown unticked; only ticked properties are sent; zero-result map bonus
+  relaxation handles only ticked property specs.
+- **Official dictionary refreshed again:** PoE2 **9508/9508**, PoE1
+  **18459/18459**.
 
 ## 1.1.8 highlights (2026-12-23)
 

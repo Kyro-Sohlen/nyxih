@@ -1,5 +1,21 @@
 # Changelog
 
+## Release 1.1.9 — reference map default rules
+
+- Rare maps now start with **no explicit or pseudo stat ticked** (Builds
+  Trade's `allStats` import still selects every row).
+- Map bonus properties are now shown as unticked property rows (Item Quantity,
+  Item Rarity, Monster Pack Size, Map Bonus, Magic Monsters, Rare Monsters)
+  and are sent only when ticked. The previous automatic `mapBonuses` floors
+  are disabled in Price Check; the zero-result relaxation removes only map
+  property specs the user actually ticked.
+- Added `test/map-defaults.test.mjs` covering the empty default selection,
+  disabled map rows, and property translation into `map_filters`.
+- Live gate picked up 3 further official PoE2 stat IDs (9505 → **9508**);
+  rebuilt the PoE2 matrix dictionary. Coverage is now 9508/9508 PoE2 and
+  18459/18459 PoE1, zero gaps.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.1.8 — flask quality default
 
 - Added `defaultFlaskQualityMins`: a flask above 20% quality now starts with

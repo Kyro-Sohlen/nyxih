@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.1.9
+
+Released 2026-12-23.
+
+- **Reference map defaults:** rare maps start with no explicit or pseudo mod ticked; Item Quantity, Item Rarity, Pack Size and other map-bonus properties are shown unticked and are only sent when ticked. The old automatic map-bonus floors are gone; Builds Trade still imports all rows.
+- **Dictionary refreshed again:** live coverage is now PoE2 **9508/9508** and PoE1 **18459/18459**.
+
 ## Status: 1.1.8
 
 Released 2026-12-23.

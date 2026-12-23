@@ -44,6 +44,7 @@ function buildQuery(
   const heist = {};
   const misc = {};
   const propertyGroups = { armour: {}, weapon: {}, socket: {} };
+  const mapPropertyFilters = {};
   let typeIlvl = null;
   let typeQuality = null;
   for (const filter of filters) {
@@ -71,6 +72,14 @@ function buildQuery(
       }
       continue;
     }
+    const mapProperty = /^map\.([a-z_]+)$/.exec(filter.id);
+    if (mapProperty) {
+      const value = {};
+      if (Number.isFinite(filter.min)) value.min = filter.min;
+      if (Number.isFinite(filter.max)) value.max = filter.max;
+      if (Object.keys(value).length) mapPropertyFilters[mapProperty[1]] = value;
+      continue;
+    }
     if (!/^heist_/.test(filter.id)) continue;
     const value = {};
     if (Number.isFinite(filter.min)) value.min = filter.min;
@@ -83,6 +92,7 @@ function buildQuery(
       (filter) =>
         !/^heist_/.test(filter.id) &&
         !/^misc\./.test(filter.id) &&
+        !/^map\./.test(filter.id) &&
         !/^(armour|weapon|socket)\./.test(filter.id) &&
         !/^meta\./.test(filter.id)
     );
@@ -270,7 +280,7 @@ function buildQuery(
   // Maps are their tier and their rolls. The printed "Map (Tier N)" line is not a trade
   // type; tier and bonuses live under map_filters.
   if (isMap || isWaystone || isLogbook || isHeistMission || isChart || isSanctumResearch) {
-    const mapFilters = {};
+    const mapFilters = { ...mapPropertyFilters };
     if (Number.isFinite(item.mapTier)) mapFilters.map_tier = { min: item.mapTier, max: item.mapTier };
     if (
       (isLogbook || isHeistMission || isChart || isSanctumResearch) &&

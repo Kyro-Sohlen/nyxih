@@ -109,13 +109,13 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   Tragedy, Pale Sovereign variants, rare Time-Lost jewels, wrapped
   unique/rune stats, five-mod Heart copies, Greentusk, veiled placeholders,
   headerless enchants, Relic promotion, category mappings and polarity queries;
-- live dictionary audit at 2026-12-23: PoE2 **9505/9505**, PoE1
+- live dictionary audit at 2026-12-23: PoE2 **9508/9508**, PoE1
   **18459/18459**, zero missing/stale; newly published PoE2 Allocates option
   IDs were imported into the local matrix dictionary, including the four
   Strike True / Sanguine Rite explicit+crafted IDs found at 1.0.91. The
-  1.1.5–1.1.8 gates picked up 24 newly published PoE2 stats (explicit and
+  1.1.5–1.1.9 gates picked up 27 newly published PoE2 stats (explicit and
   fractured `Allies in your Presence Regenerate # Rage per second…` and
-  `skill.kinetic_overload`, plus a further 21 entries) and rebuilt the local
+  `skill.kinetic_overload`, plus a further 24 entries) and rebuilt the local
   matrix dictionary.
 
 ## Dictionary round-trip check (2026-12-23)
@@ -204,8 +204,12 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   2 + 2 → count `min 4` over 2×3; 1 + 3 → legacy `min 4`; partial hard cases
   use the 14 legacy option ids (min 2 for one duplicate, min 1 for two).
   The meta filter never leaks into the trade query.
-- **Pseudo/category detail gaps:** remaining map default rules are not ported
-  (map property rows remain auto-applied by Nyxih rather than shown disabled).
+- **Map default rules (1.1.9):** a rare map preview starts with no explicit or
+  pseudo stat ticked; map-bonus properties are shown as unticked rows and are
+  only sent when the user ticks them. The old automatic map-bonus floors are
+  no longer applied by default; the zero-result bonus relaxation only removes
+  map-property specs that were actually ticked. Builds Trade's `allStats` mode
+  still imports every row as before.
 - **Full parser/filter diff** of `advanced-mod-desc.ts`, `Parser.ts`,
   `create-stat-filters.ts` and pseudo modules remains to be completed. No
   full-EE2-parity claim is made.

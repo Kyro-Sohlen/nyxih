@@ -507,6 +507,29 @@ function propertyFilterRows(item, { enabledIds, mins = {}, maxs = {}, ocr = fals
     defaultMin: weaponRateDefaultMin
   });
 
+  // Reference map properties default to disabled: they are shown for a
+  // deliberate user tick, but a preview starts with only the tier constraint.
+  if (/^maps$/i.test(String(item.itemClass || ''))) {
+    const mapBonusLabels = {
+      map_iiq: 'Item Quantity',
+      map_iir: 'Item Rarity',
+      map_packsize: 'Monster Pack Size',
+      map_bonus: 'Map Bonus',
+      map_magic_monsters: 'Magic Monsters',
+      map_rare_monsters: 'Rare Monsters'
+    };
+    for (const [key, label] of Object.entries(mapBonusLabels)) {
+      const value = Number(item.mapBonus?.[key]);
+      if (!Number.isFinite(value) || value < 0) continue;
+      add(`map.${key}`, label, value, false, {
+        factor: 1,
+        step: 1,
+        minValue: value,
+        format: (v) => `${v}%`
+      });
+    }
+  }
+
   const affixes = item.affixes || {};
   if (affixes.maxPrefixes) {
     add(
@@ -5442,6 +5465,9 @@ async function priceCheck({
   // Support gems follow their skill in the clipboard when it prints links, but the
   // order is not guaranteed; never drop a support from the query because its skill
   // is unticked — the user's ticks are the truth.
+  // Map defaults mirror the reference map branch: no explicit/pseudo stat is
+  // ticked on first view (Builds Trade's allStats mode keeps every row).
+  if (enabledIds === undefined && isMap && !allStats) defaultIds = [];
   const active = grouped.filter((group) => defaultIds.includes(groupKey(group)));
   // Endgame implicits that GGG does not index as stats (tablet mechanic/uses,
   // logbook biome, Inscribed Ultimatum/Trial Coin/Breachstone level lines) are
@@ -5497,6 +5523,7 @@ async function priceCheck({
     : null;
   const searchOptions = {
     exactBase: useExactBase,
+    mapBonuses: false,
     fracturedOnly,
     corruptedOnly: effectiveCorruptedOnly,
     nonCorruptedOnly,
@@ -5990,13 +6017,11 @@ async function priceCheck({
   // leave nothing. Retry with the stat rolls but without the bonus floors.
   let mapRelaxed = false;
   let rareStatsRelaxed = false;
-  if (
-    !exactSelection &&
-    (search.total || 0) === 0 &&
-    isMap &&
-    item.mapBonus &&
-    Object.keys(item.mapBonus).length
-  ) {
+  const mapBonusSpecs = isMap
+    ? appliedSpecs.filter((spec) => /^map\./.test(String(spec.id || '')))
+    : [];
+  if (!exactSelection && (search.total || 0) === 0 && mapBonusSpecs.length) {
+    appliedSpecs = appliedSpecs.filter((spec) => !/^map\./.test(String(spec.id || '')));
     search = await runSearch(item, appliedSpecs, league, category, {
       ...searchOptions,
       mapBonuses: false
