@@ -10,7 +10,24 @@
 - Context selection now allows a same-family skill candidate when every
   candidate in the bucket is that type. Added synthetic skill context
   regressions and a real-cache preview probe.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **765/765**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 9481/9481 and PoE1 18459/18459, zero gaps. The actual
+  `.smoke` cache preview for an Amulet Lightning Bolt resolved
+  `skill.unique_breach_lightning_bolt` enabled, with no unmatched rows.
+- **Release record:** release commit **`98dd7c56`**; tag **`v1.0.92`**; CI
+  run [51406713544](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51406713544)
+  succeeded; release published 2026-12-23 18:32:44 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.92>. Assets: setup
+  **183,129,424 bytes** SHA-512
+  `NOwtmmLIMZDh3AF0PNhS9wmcPqlZVCzU5N/FJdJdEX1j+lKiAqfrJE3wpLoZ9tF+5H0WttHstwum7xs1ZHVCAw==`
+  (matches latest.yml), portable **166,649,351 bytes**, blockmap **192,352**
+  bytes. Notes published; setup/portable URLs 200. Post-publication release
+  bodies for 1.0.81–1.0.92 were scrubbed of external app names per user request.
+- **Installed verification:** local setup **183,114,539 bytes** installed
+  1.0.92.0; packaged stats.js byte-matches; fresh isolated smoke exit 0
+  `SMOKE_OK`, 0 renderer errors, Price 303/56 ms; state restored Regex
+  2 files byte-identical and settings identical. No full parity claim.
 
 ## Release 1.0.91 — non-stacking Rarity context selector
 

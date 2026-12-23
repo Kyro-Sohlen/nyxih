@@ -22,6 +22,14 @@
 
 ---
 
+## 2026-12-23 — Release 1.0.92: Grants Skill context-exact selectors
+- **Task / why:** Close the remaining EE2 select groups for Grants Skill.
+- **Changed:** `stats.js` context rules for Lightning Bolt/Amulet, Blink/Body Armour, Decompose/Boots; context candidate allows homogeneous skill-family buckets; synthetic tests and real-cache preview.
+- **Verified:** full **765/765**, overlay audit **129/129**, validate 2/31 warnings, live dict 9481/9481+18459/18459 zero gaps, notes/diff clean. CI **51406713544** success; setup 183,129,424 SHA-512 matches latest.yml, portable 166,649,351, blockmap 192,352. Local NSIS 183,114,539 installed 1.0.92.0; stats.js match; smoke fresh profile `SMOKE_OK`, rendererErrors [], Price 303/56 ms; state restored Regex/settings identical.
+- **Commit / push:** release **`98dd7c56`**, tag **`v1.0.92`**, pushed; record follows. Release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.92.
+- **Post-release user request:** removed Exiled Exchange/EE2/APT app mentions from GitHub release notes for affected releases v1.0.81–v1.0.92 via `gh release edit`/scrubbed `.smoke/release-notes-1.0.*.md`; current version.json note scrubbed. Avoid app names in future GitHub release notes.
+- **Open:** default/preset policy, composite pseudo, category details, Mageblood. No backend change.
+
 ## 2026-12-23 — Release 1.0.91: Rarity non-stacking context selector + refreshed PoE2 dictionary
 - **Task / why:** Close remaining EE2 select context group (non-stacking Rarity) and sync live dictionary drift found during gates.
 - **Changed:** `stats.js` context rule Body Armour/Gloves vs general; synthetic multi-line test. Live audit found 4 missing IDs (Strike True/Sanguine Rite explicit+crafted), rebuilt PoE2 matrix DB (coverage 9481/9481), updated counts/docs.

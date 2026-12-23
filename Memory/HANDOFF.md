@@ -1,9 +1,17 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.91** — published 2026-12-23 18:21:08 UTC; release commit **`46b725af`**, annotated tag **`v1.0.91`**. CI run **51404440364** succeeded.
-**Published assets:** `Nyxih-1.0.91-setup.exe` **183,129,176 bytes**, `Nyxih-1.0.91-portable.exe` **166,652,421 bytes**, blockmap 192,390, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.91>.
-**Installed app:** **1.0.91.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.91-setup.exe` (183,114,404 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.0.92** — published 2026-12-23 18:32:44 UTC; release commit **`98dd7c56`**, annotated tag **`v1.0.92`**. CI run **51406713544** succeeded.
+**Published assets:** `Nyxih-1.0.92-setup.exe` **183,129,424 bytes**, `Nyxih-1.0.92-portable.exe` **166,649,351 bytes**, blockmap 192,352, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.92>.
+**Installed app:** **1.0.92.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.92-setup.exe` (183,114,539 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.0.92: Grants Skill context-exact selectors
+
+- Added EE2 select-group context for Grants Skill: Amulet Lightning Bolt → `skill.unique_breach_lightning_bolt` vs `skill.lightning_bolt`; Body Armour Blink → `skill.blink` vs `skill.blink_reservation`; Boots Decompose → `skill.corpse_cloud_triggered` vs `skill.corpse_cloud`. Context selection allows same-family skill candidates when all candidates in the bucket are that type.
+- Verified with synthetic tests and a real-cache Amulet preview (`skill.unique_breach_lightning_bolt`, enabled, no unmatched).
+- **Verified:** 765/765 tests, audit 129/129, validate 2/31 known warnings, live dictionaries 9481/9481 and 18459/18459 zero gaps; CI 51406713544 success; setup 183,129,424 hash matches latest.yml; local NSIS 183,114,539 installed 1.0.92.0; smoke fresh profile `SMOKE_OK`, 0 renderer errors, Price 303/56 ms; state restored Regex/settings identical.
+- **Post-release note per user request:** GitHub release bodies for v1.0.81, 1.0.83, 1.0.86, 1.0.88, 1.0.89, 1.0.91 and 1.0.92 were scrubbed of external application names via `gh release edit`; `.smoke` note files updated. Do not mention EE2/APT/other apps in GitHub release notes. Current `version.json` updater note scrubbed too.
+- **Remaining:** full preset/default policy, composite pseudo conversion, category details, Mageblood. No full parity claim.
 
 ## 2026-12-23 — Release 1.0.91: Rarity non-stacking context selector + refreshed PoE2 dictionary
 
