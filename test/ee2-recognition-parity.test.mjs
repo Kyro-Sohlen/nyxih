@@ -613,3 +613,20 @@ test('Grants Skill context selects the EE2-exact skill stat twin', () => {
   assert.equal(resolve('Grants Skill: Level 15 Decompose', 'Boots'), 'skill.corpse_cloud_triggered');
   assert.equal(resolve('Grants Skill: Level 15 Decompose', 'Gloves'), 'skill.corpse_cloud');
 });
+
+test('normal PoE2 Charm implicit filters are enabled by default', async () => {
+  const raw = [
+    'Item Class: Charms',
+    'Rarity: Normal',
+    'Thawing Charm',
+    '--------',
+    'Item Level: 80',
+    '--------',
+    '{ Implicit Modifier }',
+    'Used when you become Frozen'
+  ].join('\n');
+  const preview = await previewPoe2(raw);
+  assert.equal(preview.ok, true);
+  const implicit = preview.filters.find((filter) => filter.id === 'implicit.stat_1691862754');
+  assert.equal(implicit?.enabled, true);
+});

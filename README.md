@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.93
+
+Released 2026-12-23.
+
+- **Normal Charm defaults:** a normal (white) PoE2 Charm now selects all resolved implicit filters by default, so its effect is part of the initial search instead of being unticked.
+
 ## Status: 1.0.92
 
 Released 2026-12-23.

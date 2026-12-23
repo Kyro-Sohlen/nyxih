@@ -5212,6 +5212,7 @@ async function priceCheck({
   // array (even empty) is the user's own choice.
   const viscera = /^viscera$/i.test(item.itemClass || '');
   const isMap = /^maps$/i.test(item.itemClass || '');
+  const isCharm = game === 'poe2' && /^charms?$/i.test(String(item.itemClass || ''));
   const endgameItem =
     isEndgameClass(item.itemClass, game) ||
     Boolean(matrixBase && isEndgameClass(matrixBase.class_name, game)) ||
@@ -5324,6 +5325,11 @@ async function priceCheck({
       .filter((group) => (group.mods || []).some((mod) => mod.type !== 'implicit'))
       .map(groupKey);
     defaultIds = [...new Set([...defaultIds, ...endgameMods])];
+  }
+  // Charms are a property-style category: their implicit effect defines the
+  // product, so enable every resolved row even for a normal (white) charm.
+  if (enabledIds === undefined && !weaponAffixDefaults && isCharm) {
+    defaultIds = [...new Set([...defaultIds, ...grouped.map(groupKey)])];
   }
   // Corruption implicits are part of the item's identity even on magic/rare/map
   // items; keep them ticked regardless of the normal rarity defaults.

@@ -71,6 +71,8 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
 - item-level `Sanctified` (PoE2) and `Mirrored` flags are parsed and sent as
   true misc filters (`misc_filters.filters.sanctified` / `.mirrored`) when the
   clipboard carries them;
+- normal (white) PoE2 Charms now default-enable every resolved implicit filter,
+  matching the category-style all-filters behaviour for Charms;
 - trailing advanced option text in parentheses (for example a Timeless
   tribute ending `Amanamu(Amanamu-Ulaman)`) now falls back to the exact
   official optionized stat stem after the full parenthesised text fails;

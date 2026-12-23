@@ -1,5 +1,13 @@
 # Changelog
 
+## Release 1.0.93 — normal Charm implicit filters default-enabled
+
+- Normal (white) PoE2 Charms now enable every resolved implicit filter by
+  default, matching the category-style "all filters" behaviour used for
+  Charms (the rest of the item defaults are unchanged).
+- Added a regression test using a normal Thawing Charm preview.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.0.92 — Grants Skill context-exact selectors
 
 - `contextualStatHash` now handles EE2's Grants Skill select groups:
