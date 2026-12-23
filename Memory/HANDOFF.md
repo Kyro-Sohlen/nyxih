@@ -1,9 +1,17 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.80** — published 2026-12-23 15:49:46 UTC; release commit **`d38a1c13`**, annotated tag **`v1.0.80`**. CI run **51372510624** succeeded.
-**Published assets:** `Nyxih-1.0.80-setup.exe` **183,126,570 bytes**, `Nyxih-1.0.80-portable.exe` **166,650,538 bytes**, blockmap 192,445, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.80>.
-**Installed app:** **1.0.80.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.80-setup.exe` (183,111,694 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.0.81** — published 2026-12-23 16:20:11 UTC; release commit **`58da0fac`**, annotated tag **`v1.0.81`**. CI run **51378778312** succeeded.
+**Published assets:** `Nyxih-1.0.81-setup.exe` **183,127,557 bytes**, `Nyxih-1.0.81-portable.exe` **166,650,122 bytes**, blockmap 192,337, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.81>.
+**Installed app:** **1.0.81.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.81-setup.exe` (183,112,665 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.0.81: duplicate-stat OR groups, worded values, defaultAllSelected
+
+- Same-text same-family duplicate official stat ids now carry an `alternatives` list; `groupFilters` attaches them as `orIds`, and `buildQuery` already OR-groups them through GGG count groups instead of silently choosing the first cache id. Regressed with duplicate Spirit-style synthetic stat.
+- Added small worded fixed-value rules (`Always Poison on Hit`, poisoned-with-Attacks/this-weapon, `Blind Enemies on Hit`, `Avoid <element> Damage from Hits`, `Gain a Power Charge on Critical Hit`) resolving to official 100% chance stats with value 100.
+- Added false-by-default Settings → Price Check `defaultAllSelected` switch (`trade.defaultAllSelected`), wired through main IPC to `priceCheck(..., allStats)`, so users can opt into selecting every resolved stat without changing existing defaults when off.
+- **Verified:** full suite **756/756**, overlay audit **129/129**, validate 2 valid/31 known warnings, notes/diff check clean; live dict audit PoE2 **9477/9477** / PoE1 **18459/18459**, zero missing/stale. CI 51378778312 success; setup 183,127,557 hash matches latest.yml; portable 166,650,122; local NSIS 183,112,665 installed 1.0.81.0; installed smoke fresh profile `SMOKE_OK`, 0 renderer errors, Price 249/50 ms; state restored Regex/settings identical.
+- **Open:** context-exact selection remains (currently OR-merged), complete worded aliases, preset/default policies (map/flask/rare/unique/anointment/state flags), pseudo/category detail rules and Mageblood preset. See `docs/EE2_PARITY_AUDIT.md`; no full parity claim.
 
 ## 2026-12-23 — Release 1.0.80: EE2-aligned stat recognition, modifier families and category queries
 

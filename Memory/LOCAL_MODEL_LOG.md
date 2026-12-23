@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.0.81: duplicate-stat OR groups, worded values, defaultAllSelected
+- **Task / why:** Continue closing EE2/APT parity gaps after 1.0.80, using EE2 and Awakened PoE Trade source as references.
+- **Changed:** `stats.js` adds `alternatives` for same-text same-type duplicate ids and a small worded fixed-value table; `client.js` carries alternatives as `orIds` (existing query count-group support OR-merges them); `settings.js`/settings view add false-by-default `trade.defaultAllSelected`, `ipc.js` passes it into `allStats`; new parity tests cover all.
+- **Verified:** full **756/756**, overlay audit **129/129**, validate 2 valid/31 known warnings, notes/diff clean; live dict 9477/9477 + 18459/18459 zero gaps. CI **51378778312** success; setup 183,127,557 SHA-512 matches latest.yml, portable 166,650,122, blockmap 192,337; custom notes/URLs 200. Local NSIS 183,112,665 installed 1.0.81.0; packaged files match; installed smoke fresh profile `SMOKE_OK`, 0 renderer errors, Price 249/50 ms; state restored Regex/settings identical.
+- **Commit / push:** release **`58da0fac`**, tag **`v1.0.81`**, pushed; record commit follows. Release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.81.
+- **Open:** context-exact duplicate selection (currently OR-merged), broader worded aliases, EE2 preset/default policy (map/flask/rare/unique/anointment/state flags), pseudo/category detail rules and Mageblood preset. No full parity claim; no backend change.
+
 ## 2026-12-23 — Release 1.0.80: EE2-aligned recognition audit (literals, polarity, veiled, sources, categories)
 - **Task / why:** User asked to compare EE2 category-by-category and modifier positions/families with Nyxih and fix old logic. Performed read-only EE2 parser/filter audits, verified failures with probes, and implemented the high-confidence fixes.
 - **Changed:** `stats.js` literal-preserving index + numeric masking, Global/plural variants, more/less/faster/slower/gain/lose polarity; `client.js` opposite-polarity negation and source/relic/category wiring; `item-parser.js` veiled placeholders, headerless annotated lines, added-rune suffix, Relic explicit→sanctified; `query.js` veiled flag and crossbow NOT group; categories/cluster mappings; new `test/ee2-recognition-parity.test.mjs` (10 tests) plus docs/audit updates.

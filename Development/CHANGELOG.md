@@ -20,7 +20,24 @@
 - **Verification (pre-release):** full suite **756/756**; overlay audit
   **129/129**; data validation 2 valid / 31 known warnings; release notes
   checker and `git diff --check` clean. Live dictionary audit and release
-  build/install/smoke/CI record appended below.
+  build/install/smoke/CI record follow.
+- **Release record:** release commit **`58da0fac`**; annotated tag
+  **`v1.0.81`**; CI run
+  [51378778312](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51378778312)
+  succeeded. GitHub release published 2026-12-23 16:20:11 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.81>. Assets: setup
+  **183,127,557 bytes** SHA-512
+  `ChLGb0nca7lvOhg5t/6VQj9GAyafFtJZtyksGG893Sq8pW4ZgcSJsZ7ZOPLFcnvJ01Q2japZWYa0rAMveKplvw==`
+  (matches `latest.yml`), portable **166,650,122 bytes** (`MZ`), blockmap
+  **192,337 bytes**, `latest.yml` 342 bytes. Custom notes published; setup
+  and portable URLs returned HTTP 200.
+- **Installed verification:** local setup **183,112,665 bytes** installed
+  1.0.81.0 silently. Packaged stats/client/ipc/settings and settings-view
+  files byte-match source. Installed smoke on a fresh isolated profile
+  exited 0 with `SMOKE_OK`, `rendererErrors: []`, Price Check open
+  249/50 ms; stderr was 26,955 bytes of benign registry/fresh-profile
+  icon-cache warnings. State restored: settings byte-identical, Regex 2 files
+  byte-identical.
 - Remaining gaps (`defaultAllSelected` now exists, but EE2 preset/default
   policy beyond that, context-exact duplicate selection, complete worded
   aliases, pseudo/category detail rules and Mageblood) remain in
