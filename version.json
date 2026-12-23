@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.53",
+  "latestAppVersion": "1.0.54",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-22",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.53 — Heart of the Well unique pool mapping improved to 71/73 using explicit stored normalization variants; two unresolved templates remain visibly documented.",
+  "notes": "Nyxih 1.0.54 — Refreshes stale official trade stats to 9,468 live IDs and maps all 73 Heart of the Well modifiers to their official Desecrated stat IDs.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.53-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.53-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.54-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.54-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

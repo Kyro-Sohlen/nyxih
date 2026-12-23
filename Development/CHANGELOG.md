@@ -1,5 +1,24 @@
 # Changelog
 
+## Release 1.0.54 — round 4h: refresh stale official stats; Heart pool reaches 73/73 Desecrated mappings
+
+- Root cause of the final two unresolved Heart templates: local official
+  trade-stat cache was ~9h old and missing **6 new live IDs** (9,462 cached vs
+  9,468 live), including `desecrated.stat_3161573445` (Life Flask regen) and
+  new Slowing Potency rows. The audit script didn't enforce cache freshness.
+- Fixed coverage audit: refreshes official dictionaries after 6h (or explicit
+  `--offline`); refreshed live GGG trade2 cache and rebuilt PoE2 matrix DB:
+  **9,468 official / 9,468 local**, 0 missing / 0 stale. PoE1 remains
+  18,459/18,459, 0/0.
+- Heart of the Well pool now maps **73/73** modifiers to official
+  **Desecrated** stat IDs only (the unique's pool is custom Desecrated mods;
+  generic explicit duplicates removed from this knowledge pool). Ten stored
+  normalization variants cover plus-sign, fixed Rage, normalized timer,
+  Charm-Recently suffix, and Jewel-only `(Jewel)` stat text.
+- **Verification 1.0.54:** full tests **711/711**, audit129; local NSIS **182,837,573 bytes** installed1.0.54.0; installed smoke `installed-smoke-round4h.out` exit0 SMOKE_OK; live audit 9,468/9,468 and 18,459/18,459, zero missing/stale.
+- Regression updated: 73/73, all entries type desecrated, 10 variants, exact
+  IDs for Rage / max-cold / Life Flask regen / Slow Potency / Mana-on-Kill.
+
 ## Release 1.0.53 — round 4g: resolve 8 of 10 unmatched Heart modifier templates with explicit normalization variants
 
 - Heart of the Well knowledge mapping improved from 63/73 to **71/73**:

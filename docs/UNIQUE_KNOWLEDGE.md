@@ -2,33 +2,38 @@
 
 ## Heart of the Well
 
-- Source: https://poe2db.tw/us/Heart_of_the_Well (fetched 2026-12-22/23).
+- Source: https://poe2db.tw/us/Heart_of_the_Well.
 - Script: `node scripts/fetch-poe2db-unique-mods.mjs Heart_of_the_Well`.
 - Local file: `data/poe2/unique-mod-pools/Heart_of_the_Well.json`.
 - Possible modifiers: **73** (PoE2DB tab count checked against parsed rows).
-- Each row stores slot (Prefix/Suffix), printed template, normalized template,
-  roll ranges, all exact official trade stat IDs, and `mappingVariant` when a
-  documented normalization was required.
-- Exact trade stat mapping: **71/73**.
-  - 63 matched directly.
-  - 8 matched through explicit, stored normalization variants:
-    - strip printed leading `+` for Surpassing Pierce / Thorns crit chance /
-      max cold/fire/lightning/all-elemental resistance / minion all-resistance;
-    - canonicalize fixed `Gain 1 Rage on Melee Hit` to official `Gain # Rage…`.
-  - **2 remain unresolved, intentionally with no fuzzy guess:**
-    - `Regenerate (1-1.5)% of maximum Life per Second if you've used a Life Flask in the past 10 seconds`
-    - `(10-5)% reduced Slowing Potency of Debuffs on You`
+- Pool family: **desecrated** — all four modifiers on Heart of the Well are
+  custom Desecrated modifiers, so the knowledge rows map only to official
+  **Desecrated** trade stat IDs (the earlier explicit-family duplicates were
+  removed from this pool).
+- Exact trade stat mapping: **73/73** official Desecrated IDs.
+  - 63 matched directly after the live official dictionary was refreshed.
+  - 10 matched through explicit stored normalization variants:
+    - strip printed leading `+` for Surpassing Pierce, Thorns crit chance,
+      maximum cold/fire/lightning/all-elemental resistances and minion
+      all-resistance;
+    - canonicalize fixed `Gain 1 Rage on Melee Hit` to `Gain # Rage on Melee Hit`;
+    - `Regenerate … Life Flask … past 10 seconds` → official normalized
+      `past # seconds` (official normalized template also marks the fixed window
+      as a placeholder);
+    - unconditionally printed reduced Slow Potency → official Desecrated
+      template with the `if you've used a Charm Recently` condition;
+    - Jewel-only official text `Recover #% of maximum Mana on Kill (Jewel)`.
 
-The two remaining templates need verified trade-data investigation. The
-official dictionary has related but not equivalent stats:
+### Why two templates looked missing
 
-- generic / conditional-on-charm / low-life `Regenerate #% of maximum Life per
-  second`, but not this "Life Flask in the past 10 seconds" wording;
-- `#% increased Slowing Potency…` and conditional `#% reduced … if you've used
-  a Charm Recently`, but not the unconditional reduced template.
+The local GGG trade-stat cache was **9 hours old and missing 6 newly published
+IDs** (9,462 vs 9,468 live): including
+`desecrated.stat_3161573445` (Life Flask regeneration) and new Slowing Potency
+rows. The coverage audit was using the cached dictionary without enforcing
+freshness. It now refreshes after 6 hours (or `--offline` explicitly), the
+dictionary was refreshed from live GGG, and the PoE2 matrix DB rebuilt to
+9,468 official / 9,468 local IDs with 0 missing / 0 stale.
 
-Do not map either until the correct official identity is verified.
-
-The regression test verifies 73 rows, the 71/2 mapping split, Attack Speed 5–8
-→ explicit + desecrated IDs, Extra Chaos 7–13, max-cold variant mapping and
-fixed Rage mapping.
+The regression test verifies 73 rows, 73/73 Desecrated mappings, the 10 stored
+normalization variants, and key ranges/IDs for Attack Speed, Chaos, max-cold,
+Rage, Life Flask regen and Slow Potency.

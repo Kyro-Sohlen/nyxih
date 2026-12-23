@@ -2,9 +2,10 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Heart_of_the_Well",
-  "fetchedAt": "2026-12-22T23:52:42.426Z",
+  "fetchedAt": "2026-12-23T00:00:32.521Z",
   "slug": "Heart_of_the_Well",
   "unique": "Heart of the Well",
+  "poolFamily": "desecrated",
   "modifierCount": 73,
   "modifiers": [
     {
@@ -21,10 +22,6 @@
         {
           "id": "desecrated.stat_2705185939",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_2705185939",
-          "type": "explicit"
         }
       ]
     },
@@ -42,10 +39,6 @@
         {
           "id": "desecrated.stat_314741699",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_314741699",
-          "type": "explicit"
         }
       ]
     },
@@ -63,10 +56,6 @@
         {
           "id": "desecrated.stat_1015576579",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_1015576579",
-          "type": "explicit"
         }
       ]
     },
@@ -84,22 +73,6 @@
         {
           "id": "desecrated.stat_2321178454",
           "type": "desecrated"
-        },
-        {
-          "id": "enchant.stat_2321178454",
-          "type": "enchant"
-        },
-        {
-          "id": "explicit.stat_2321178454",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_2321178454",
-          "type": "fractured"
-        },
-        {
-          "id": "implicit.stat_2321178454",
-          "type": "implicit"
         }
       ],
       "mappingVariant": "#% surpassing chance to pierce a target"
@@ -118,10 +91,6 @@
         {
           "id": "desecrated.stat_1949851472",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_1949851472",
-          "type": "explicit"
         }
       ]
     },
@@ -139,14 +108,6 @@
         {
           "id": "desecrated.stat_3480095574",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_3480095574",
-          "type": "explicit"
-        },
-        {
-          "id": "implicit.stat_3480095574",
-          "type": "implicit"
         }
       ]
     },
@@ -164,10 +125,6 @@
         {
           "id": "desecrated.stat_4121454694",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_4121454694",
-          "type": "explicit"
         }
       ]
     },
@@ -185,10 +142,6 @@
         {
           "id": "desecrated.stat_2830644599",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_2830644599",
-          "type": "explicit"
         }
       ]
     },
@@ -204,24 +157,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_3278136794",
-          "type": "augment"
-        },
-        {
-          "id": "crafted.stat_3278136794",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_3278136794",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_3278136794",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_3278136794",
-          "type": "fractured"
         }
       ]
     },
@@ -237,28 +174,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_3398787959",
-          "type": "augment"
-        },
-        {
-          "id": "crafted.stat_3398787959",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_3398787959",
           "type": "desecrated"
-        },
-        {
-          "id": "enchant.stat_3398787959",
-          "type": "enchant"
-        },
-        {
-          "id": "explicit.stat_3398787959",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_3398787959",
-          "type": "fractured"
         }
       ]
     },
@@ -274,24 +191,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_3015669065",
-          "type": "augment"
-        },
-        {
-          "id": "crafted.stat_3015669065",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_3015669065",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_3015669065",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_3015669065",
-          "type": "fractured"
         }
       ]
     },
@@ -307,24 +208,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_2505884597",
-          "type": "augment"
-        },
-        {
-          "id": "crafted.stat_2505884597",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_2505884597",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_2505884597",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_2505884597",
-          "type": "fractured"
         }
       ]
     },
@@ -342,10 +227,6 @@
         {
           "id": "desecrated.stat_693180608",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_693180608",
-          "type": "explicit"
         }
       ]
     },
@@ -361,24 +242,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_2074866941",
-          "type": "augment"
-        },
-        {
-          "id": "crafted.stat_2074866941",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_2074866941",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_2074866941",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_2074866941",
-          "type": "fractured"
         }
       ]
     },
@@ -396,10 +261,6 @@
         {
           "id": "desecrated.stat_3509362078",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_3509362078",
-          "type": "explicit"
         }
       ]
     },
@@ -413,7 +274,13 @@
           "max": 1.5
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_3161573445",
+          "type": "desecrated"
+        }
+      ],
+      "mappingVariant": "regenerate #% of maximum life per second if you've used a life flask in the past # seconds"
     },
     {
       "slot": "Prefix",
@@ -427,32 +294,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_1004011302",
-          "type": "augment"
-        },
-        {
-          "id": "crafted.stat_1004011302",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_1004011302",
           "type": "desecrated"
-        },
-        {
-          "id": "enchant.stat_1004011302",
-          "type": "enchant"
-        },
-        {
-          "id": "explicit.stat_1004011302",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_1004011302",
-          "type": "fractured"
-        },
-        {
-          "id": "implicit.stat_1004011302",
-          "type": "implicit"
         }
       ]
     },
@@ -470,10 +313,6 @@
         {
           "id": "desecrated.stat_3274422940",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_3274422940",
-          "type": "explicit"
         }
       ]
     },
@@ -489,20 +328,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_970213192",
-          "type": "augment"
-        },
-        {
           "id": "desecrated.stat_970213192",
           "type": "desecrated"
-        },
-        {
-          "id": "enchant.stat_970213192",
-          "type": "enchant"
-        },
-        {
-          "id": "explicit.stat_970213192",
-          "type": "explicit"
         }
       ]
     },
@@ -520,10 +347,6 @@
         {
           "id": "desecrated.stat_2466011626",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_2466011626",
-          "type": "explicit"
         }
       ]
     },
@@ -539,20 +362,8 @@
       ],
       "tradeStats": [
         {
-          "id": "crafted.stat_4101445926",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_4101445926",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_4101445926",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_4101445926",
-          "type": "fractured"
         }
       ]
     },
@@ -570,10 +381,6 @@
         {
           "id": "desecrated.stat_1327522346",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_1327522346",
-          "type": "explicit"
         }
       ]
     },
@@ -584,28 +391,8 @@
       "ranges": [],
       "tradeStats": [
         {
-          "id": "rune.stat_1978899297",
-          "type": "augment"
-        },
-        {
           "id": "desecrated.stat_1978899297",
           "type": "desecrated"
-        },
-        {
-          "id": "enchant.stat_1978899297",
-          "type": "enchant"
-        },
-        {
-          "id": "explicit.stat_1978899297",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_1978899297",
-          "type": "fractured"
-        },
-        {
-          "id": "implicit.stat_1978899297",
-          "type": "implicit"
         }
       ],
       "mappingVariant": "#% to all maximum elemental resistances"
@@ -622,16 +409,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_1195319608",
-          "type": "augment"
-        },
-        {
           "id": "desecrated.stat_1195319608",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_1195319608",
-          "type": "explicit"
         }
       ]
     },
@@ -649,10 +428,6 @@
         {
           "id": "desecrated.stat_943702197",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_943702197",
-          "type": "explicit"
         }
       ]
     },
@@ -670,10 +445,6 @@
         {
           "id": "desecrated.stat_2479683456",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_2479683456",
-          "type": "explicit"
         }
       ]
     },
@@ -691,14 +462,6 @@
         {
           "id": "desecrated.stat_2639966148",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_2639966148",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_2639966148",
-          "type": "fractured"
         }
       ]
     },
@@ -716,10 +479,6 @@
         {
           "id": "desecrated.stat_3561837752",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_3561837752",
-          "type": "explicit"
         }
       ]
     },
@@ -735,16 +494,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_1374654984",
-          "type": "augment"
-        },
-        {
           "id": "desecrated.stat_1374654984",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_1374654984",
-          "type": "explicit"
         }
       ]
     },
@@ -760,16 +511,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_2363593824",
-          "type": "augment"
-        },
-        {
           "id": "desecrated.stat_2363593824",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_2363593824",
-          "type": "explicit"
         }
       ]
     },
@@ -787,10 +530,6 @@
         {
           "id": "desecrated.stat_1781372024",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_1781372024",
-          "type": "explicit"
         }
       ]
     },
@@ -806,28 +545,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_3377888098",
-          "type": "augment"
-        },
-        {
-          "id": "crafted.stat_3377888098",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_3377888098",
           "type": "desecrated"
-        },
-        {
-          "id": "enchant.stat_3377888098",
-          "type": "enchant"
-        },
-        {
-          "id": "explicit.stat_3377888098",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_3377888098",
-          "type": "fractured"
         }
       ]
     },
@@ -843,16 +562,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_2715190555",
-          "type": "augment"
-        },
-        {
           "id": "desecrated.stat_2715190555",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_2715190555",
-          "type": "explicit"
         }
       ],
       "mappingVariant": "#% to thorns critical hit chance"
@@ -871,10 +582,6 @@
         {
           "id": "desecrated.stat_1793740180",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_1793740180",
-          "type": "explicit"
         }
       ]
     },
@@ -892,10 +599,6 @@
         {
           "id": "desecrated.stat_599320227",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_599320227",
-          "type": "explicit"
         }
       ]
     },
@@ -913,14 +616,6 @@
         {
           "id": "desecrated.stat_1772247089",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_1772247089",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_1772247089",
-          "type": "fractured"
         }
       ]
     },
@@ -938,14 +633,6 @@
         {
           "id": "desecrated.stat_3248607513",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_3248607513",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_3248607513",
-          "type": "fractured"
         }
       ]
     },
@@ -961,20 +648,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_2174054121",
-          "type": "augment"
-        },
-        {
           "id": "desecrated.stat_2174054121",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_2174054121",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_2174054121",
-          "type": "fractured"
         }
       ]
     },
@@ -992,14 +667,6 @@
         {
           "id": "desecrated.stat_795138349",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_795138349",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_795138349",
-          "type": "fractured"
         }
       ]
     },
@@ -1015,36 +682,12 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_587431675",
-          "type": "augment"
-        },
-        {
-          "id": "crafted.stat_2375316951",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_2375316951",
           "type": "desecrated"
         },
         {
           "id": "desecrated.stat_587431675",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_2375316951",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_587431675",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_2375316951",
-          "type": "fractured"
-        },
-        {
-          "id": "fractured.stat_587431675",
-          "type": "fractured"
         }
       ]
     },
@@ -1060,24 +703,8 @@
       ],
       "tradeStats": [
         {
-          "id": "crafted.stat_3556824919",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_3556824919",
           "type": "desecrated"
-        },
-        {
-          "id": "enchant.stat_3556824919",
-          "type": "enchant"
-        },
-        {
-          "id": "explicit.stat_3556824919",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_3556824919",
-          "type": "fractured"
         }
       ]
     },
@@ -1093,28 +720,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_458438597",
-          "type": "augment"
-        },
-        {
-          "id": "crafted.stat_458438597",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_458438597",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_458438597",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_458438597",
-          "type": "fractured"
-        },
-        {
-          "id": "implicit.stat_458438597",
-          "type": "implicit"
         }
       ]
     },
@@ -1130,20 +737,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_1238227257",
-          "type": "augment"
-        },
-        {
           "id": "desecrated.stat_1238227257",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_1238227257",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_1238227257",
-          "type": "fractured"
         }
       ]
     },
@@ -1161,14 +756,6 @@
         {
           "id": "desecrated.stat_538241406",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_538241406",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_538241406",
-          "type": "fractured"
         }
       ]
     },
@@ -1186,14 +773,6 @@
         {
           "id": "desecrated.stat_3741323227",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_3741323227",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_3741323227",
-          "type": "fractured"
         }
       ]
     },
@@ -1209,20 +788,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_3292710273",
-          "type": "augment"
-        },
-        {
           "id": "desecrated.stat_3292710273",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_3292710273",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_3292710273",
-          "type": "fractured"
         }
       ]
     },
@@ -1238,32 +805,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_1004011302",
-          "type": "augment"
-        },
-        {
-          "id": "crafted.stat_1004011302",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_1004011302",
           "type": "desecrated"
-        },
-        {
-          "id": "enchant.stat_1004011302",
-          "type": "enchant"
-        },
-        {
-          "id": "explicit.stat_1004011302",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_1004011302",
-          "type": "fractured"
-        },
-        {
-          "id": "implicit.stat_1004011302",
-          "type": "implicit"
         }
       ]
     },
@@ -1279,24 +822,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_3544800472",
-          "type": "augment"
-        },
-        {
           "id": "desecrated.stat_3544800472",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_3544800472",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_3544800472",
-          "type": "fractured"
-        },
-        {
-          "id": "implicit.stat_3544800472",
-          "type": "implicit"
         }
       ]
     },
@@ -1312,28 +839,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_681332047",
-          "type": "augment"
-        },
-        {
-          "id": "crafted.stat_681332047",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_681332047",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_681332047",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_681332047",
-          "type": "fractured"
-        },
-        {
-          "id": "implicit.stat_681332047",
-          "type": "implicit"
         }
       ]
     },
@@ -1349,32 +856,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_2891184298",
-          "type": "augment"
-        },
-        {
-          "id": "crafted.stat_2891184298",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_2891184298",
           "type": "desecrated"
-        },
-        {
-          "id": "enchant.stat_2891184298",
-          "type": "enchant"
-        },
-        {
-          "id": "explicit.stat_2891184298",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_2891184298",
-          "type": "fractured"
-        },
-        {
-          "id": "implicit.stat_2891184298",
-          "type": "implicit"
         }
       ]
     },
@@ -1392,18 +875,6 @@
         {
           "id": "desecrated.stat_1836676211",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_1836676211",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_1836676211",
-          "type": "fractured"
-        },
-        {
-          "id": "implicit.stat_1836676211",
-          "type": "implicit"
         }
       ]
     },
@@ -1421,22 +892,6 @@
         {
           "id": "desecrated.stat_680068163",
           "type": "desecrated"
-        },
-        {
-          "id": "enchant.stat_680068163",
-          "type": "enchant"
-        },
-        {
-          "id": "explicit.stat_680068163",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_680068163",
-          "type": "fractured"
-        },
-        {
-          "id": "implicit.stat_680068163",
-          "type": "implicit"
         }
       ]
     },
@@ -1452,28 +907,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_2480498143",
-          "type": "augment"
-        },
-        {
-          "id": "crafted.stat_2480498143",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_2480498143",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_2480498143",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_2480498143",
-          "type": "fractured"
-        },
-        {
-          "id": "implicit.stat_2480498143",
-          "type": "implicit"
         }
       ]
     },
@@ -1489,32 +924,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_1444556985",
-          "type": "augment"
-        },
-        {
-          "id": "crafted.stat_1444556985",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_1444556985",
           "type": "desecrated"
-        },
-        {
-          "id": "enchant.stat_1444556985",
-          "type": "enchant"
-        },
-        {
-          "id": "explicit.stat_1444556985",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_1444556985",
-          "type": "fractured"
-        },
-        {
-          "id": "implicit.stat_1444556985",
-          "type": "implicit"
         }
       ]
     },
@@ -1530,28 +941,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_44972811",
-          "type": "augment"
-        },
-        {
-          "id": "crafted.stat_44972811",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_44972811",
           "type": "desecrated"
-        },
-        {
-          "id": "enchant.stat_44972811",
-          "type": "enchant"
-        },
-        {
-          "id": "explicit.stat_44972811",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_44972811",
-          "type": "fractured"
         }
       ]
     },
@@ -1567,12 +958,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_1030153674",
-          "type": "augment"
-        },
-        {
-          "id": "explicit.stat_1030153674",
-          "type": "explicit"
+          "id": "desecrated.stat_1604736568",
+          "type": "desecrated"
         }
       ]
     },
@@ -1588,32 +975,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_789117908",
-          "type": "augment"
-        },
-        {
-          "id": "crafted.stat_789117908",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_789117908",
           "type": "desecrated"
-        },
-        {
-          "id": "enchant.stat_789117908",
-          "type": "enchant"
-        },
-        {
-          "id": "explicit.stat_789117908",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_789117908",
-          "type": "fractured"
-        },
-        {
-          "id": "implicit.stat_789117908",
-          "type": "implicit"
         }
       ]
     },
@@ -1624,32 +987,8 @@
       "ranges": [],
       "tradeStats": [
         {
-          "id": "rune.stat_3676141501",
-          "type": "augment"
-        },
-        {
-          "id": "crafted.stat_3676141501",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_3676141501",
           "type": "desecrated"
-        },
-        {
-          "id": "enchant.stat_3676141501",
-          "type": "enchant"
-        },
-        {
-          "id": "explicit.stat_3676141501",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_3676141501",
-          "type": "fractured"
-        },
-        {
-          "id": "implicit.stat_3676141501",
-          "type": "implicit"
         }
       ],
       "mappingVariant": "#% to maximum cold resistance"
@@ -1661,28 +1000,8 @@
       "ranges": [],
       "tradeStats": [
         {
-          "id": "rune.stat_4095671657",
-          "type": "augment"
-        },
-        {
-          "id": "crafted.stat_4095671657",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_4095671657",
           "type": "desecrated"
-        },
-        {
-          "id": "enchant.stat_4095671657",
-          "type": "enchant"
-        },
-        {
-          "id": "explicit.stat_4095671657",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_4095671657",
-          "type": "fractured"
         }
       ],
       "mappingVariant": "#% to maximum fire resistance"
@@ -1699,24 +1018,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_2023107756",
-          "type": "augment"
-        },
-        {
-          "id": "crafted.stat_2023107756",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_2023107756",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_2023107756",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_2023107756",
-          "type": "fractured"
         }
       ]
     },
@@ -1727,28 +1030,8 @@
       "ranges": [],
       "tradeStats": [
         {
-          "id": "rune.stat_1011760251",
-          "type": "augment"
-        },
-        {
-          "id": "crafted.stat_1011760251",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_1011760251",
           "type": "desecrated"
-        },
-        {
-          "id": "enchant.stat_1011760251",
-          "type": "enchant"
-        },
-        {
-          "id": "explicit.stat_1011760251",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_1011760251",
-          "type": "fractured"
         }
       ],
       "mappingVariant": "#% to maximum lightning resistance"
@@ -1765,20 +1048,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_3091578504",
-          "type": "augment"
-        },
-        {
           "id": "desecrated.stat_3091578504",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_3091578504",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_3091578504",
-          "type": "fractured"
         }
       ]
     },
@@ -1796,14 +1067,6 @@
         {
           "id": "desecrated.stat_491450213",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_491450213",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_491450213",
-          "type": "fractured"
         }
       ]
     },
@@ -1821,14 +1084,6 @@
         {
           "id": "desecrated.stat_1423639565",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_1423639565",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_1423639565",
-          "type": "fractured"
         }
       ],
       "mappingVariant": "minions have #% to all elemental resistances"
@@ -1847,14 +1102,6 @@
         {
           "id": "desecrated.stat_3119612865",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_3119612865",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_3119612865",
-          "type": "fractured"
         }
       ]
     },
@@ -1870,40 +1117,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_2250533757",
-          "type": "augment"
-        },
-        {
-          "id": "crafted.stat_2250533757",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_2250533757",
           "type": "desecrated"
-        },
-        {
-          "id": "enchant.stat_2250533757",
-          "type": "enchant"
-        },
-        {
-          "id": "explicit.stat_2250533757",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_2250533757",
-          "type": "fractured"
-        },
-        {
-          "id": "implicit.stat_2250533757",
-          "type": "implicit"
-        },
-        {
-          "id": "pseudo.pseudo_increased_movement_speed",
-          "type": "pseudo"
-        },
-        {
-          "id": "sanctum.stat_1416455556",
-          "type": "sanctum"
         }
       ]
     },
@@ -1914,24 +1129,8 @@
       "ranges": [],
       "tradeStats": [
         {
-          "id": "rune.stat_2709367754",
-          "type": "augment"
-        },
-        {
-          "id": "crafted.stat_2709367754",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_2709367754",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_2709367754",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_2709367754",
-          "type": "fractured"
         }
       ],
       "mappingVariant": "gain # rage on melee hit"
@@ -1948,28 +1147,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_3377888098",
-          "type": "augment"
-        },
-        {
-          "id": "crafted.stat_3377888098",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_3377888098",
           "type": "desecrated"
-        },
-        {
-          "id": "enchant.stat_3377888098",
-          "type": "enchant"
-        },
-        {
-          "id": "explicit.stat_3377888098",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_3377888098",
-          "type": "fractured"
         }
       ]
     },
@@ -1983,7 +1162,13 @@
           "max": 5
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_3839676903",
+          "type": "desecrated"
+        }
+      ],
+      "mappingVariant": "#% reduced slowing potency of debuffs on you if you've used a charm recently"
     },
     {
       "slot": "Suffix",
@@ -1997,28 +1182,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_737908626",
-          "type": "augment"
-        },
-        {
-          "id": "crafted.stat_737908626",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_737908626",
           "type": "desecrated"
-        },
-        {
-          "id": "enchant.stat_737908626",
-          "type": "enchant"
-        },
-        {
-          "id": "explicit.stat_737908626",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_737908626",
-          "type": "fractured"
         }
       ]
     },
@@ -2034,20 +1199,8 @@
       ],
       "tradeStats": [
         {
-          "id": "crafted.stat_274716455",
-          "type": "crafted"
-        },
-        {
           "id": "desecrated.stat_274716455",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_274716455",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_274716455",
-          "type": "fractured"
         }
       ]
     },
@@ -2065,18 +1218,6 @@
         {
           "id": "desecrated.stat_239367161",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_239367161",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_239367161",
-          "type": "fractured"
-        },
-        {
-          "id": "implicit.stat_239367161",
-          "type": "implicit"
         }
       ]
     },
@@ -2092,20 +1233,8 @@
       ],
       "tradeStats": [
         {
-          "id": "rune.stat_3102607795",
-          "type": "augment"
-        },
-        {
           "id": "desecrated.stat_3102607795",
           "type": "desecrated"
-        },
-        {
-          "id": "explicit.stat_3102607795",
-          "type": "explicit"
-        },
-        {
-          "id": "fractured.stat_3102607795",
-          "type": "fractured"
         }
       ]
     }

@@ -73,19 +73,28 @@ test('knowledge DB: PoE2DB Heart of the Well pool has 73 possible modifiers and 
   assert.equal(pool.unique, 'Heart of the Well');
   assert.equal(pool.modifierCount, 73);
   assert.equal(pool.modifiers.length, 73);
-  assert.equal(pool.modifiers.filter((modifier) => modifier.tradeStats?.length).length, 71);
-  assert.equal(pool.modifiers.filter((modifier) => !modifier.tradeStats?.length).length, 2);
+  assert.equal(pool.modifiers.filter((modifier) => modifier.tradeStats?.length).length, 73);
+  assert.equal(pool.modifiers.filter((modifier) => !modifier.tradeStats?.length).length, 0);
+  assert.equal(pool.modifiers.filter((modifier) => modifier.mappingVariant).length, 10);
+  assert.equal(pool.poolFamily, 'desecrated');
+  assert.ok(pool.modifiers.every((modifier) => modifier.tradeStats.every((entry) => entry.type === 'desecrated')));
   const attackSpeed = pool.modifiers.find((modifier) => modifier.normalized === '#% increased attack speed while a rare or unique enemy is in your presence');
   assert.deepEqual(attackSpeed.ranges, [{ min: 5, max: 8 }]);
   assert.deepEqual(
     attackSpeed.tradeStats.map((entry) => entry.id),
-    ['desecrated.stat_314741699', 'explicit.stat_314741699']
+    ['desecrated.stat_314741699']
   );
   const chaos = pool.modifiers.find((modifier) => modifier.normalized === 'gain #% of damage as extra chaos damage');
   assert.deepEqual(chaos.ranges, [{ min: 7, max: 13 }]);
   const maxCold = pool.modifiers.find((modifier) => modifier.normalized === '+1% to maximum cold resistance');
-  assert.ok(maxCold.tradeStats.some((entry) => entry.id === 'explicit.stat_3676141501'));
+  assert.ok(maxCold.tradeStats.some((entry) => entry.id === 'desecrated.stat_3676141501'));
   assert.equal(maxCold.mappingVariant, '#% to maximum cold resistance');
   const rage = pool.modifiers.find((modifier) => modifier.normalized === 'gain 1 rage on melee hit');
   assert.ok(rage.tradeStats.some((entry) => entry.id === 'desecrated.stat_2709367754'));
+  const regen = pool.modifiers.find((modifier) => modifier.normalized.startsWith('regenerate #% of maximum life per second'));
+  assert.ok(regen.tradeStats.some((entry) => entry.id === 'desecrated.stat_3161573445'));
+  assert.match(regen.mappingVariant, /past # seconds$/);
+  const slowing = pool.modifiers.find((modifier) => modifier.normalized === '#% reduced slowing potency of debuffs on you');
+  assert.ok(slowing.tradeStats.some((entry) => entry.id === 'desecrated.stat_3839676903'));
+  assert.match(slowing.mappingVariant, /charm recently$/);
 });
