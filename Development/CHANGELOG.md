@@ -14,7 +14,22 @@
 - Live gate picked up 3 further official PoE2 stat IDs (9505 → **9508**);
   rebuilt the PoE2 matrix dictionary. Coverage is now 9508/9508 PoE2 and
   18459/18459 PoE1, zero gaps.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **784/784**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 **9508/9508**, PoE1 **18459/18459**, zero gaps.
+- **Release record:** release commit **`9f21a116`**; tag **`v1.1.9`**; CI run
+  [51457490484](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51457490484)
+  succeeded; release published 2026-12-23 22:56:49 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.9>. Assets: setup
+  **183,142,123 bytes** SHA-512
+  `c/B8oxnONDnwLT+GU6u/hi8s2bj5gQe4zCX5Dmi6PGl/3iFaNcFhIBRYDwBWOK1gyGXPgvfnzv6SdoSMmoZ4oA==`
+  (matches latest.yml), portable **166,656,758 bytes**, blockmap **192,467**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,127,238 bytes** installed
+  1.1.9.0; packaged client.js/query.js and PoE2 DB byte-match. Fresh-profile
+  smoke passed on the first try: `SMOKE_OK`, no `SMOKE_FAIL`, 0 renderer
+  errors, Price 262/49 ms (stderr 24,105 bytes); state restored Regex 2 files
+  and settings byte-identical. No full parity claim.
 
 ## Release 1.1.8 — flask quality default
 

@@ -1,9 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.1.8** — published 2026-12-23 22:40:53 UTC; release commit **`4173d6af`**, annotated tag **`v1.1.8`**. CI run **51454755881** succeeded.
-**Published assets:** `Nyxih-1.1.8-setup.exe` **183,139,507 bytes**, `Nyxih-1.1.8-portable.exe` **166,654,542 bytes**, blockmap 192,564, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.8>.
-**Installed app:** **1.1.8.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.8-setup.exe` (183,124,616 bytes). First fresh-profile smoke hit the Builds-import timing flake; second recreated-profile run passed `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 211/40 ms; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.1.9** — published 2026-12-23 22:56:49 UTC; release commit **`9f21a116`**, annotated tag **`v1.1.9`**. CI run **51457490484** succeeded.
+**Published assets:** `Nyxih-1.1.9-setup.exe` **183,142,123 bytes**, `Nyxih-1.1.9-portable.exe` **166,656,758 bytes**, blockmap 192,467, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.9>.
+**Installed app:** **1.1.9.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.9-setup.exe` (183,127,238 bytes). Fresh isolated smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 262/49 ms; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.1.9: reference map default rules
+
+- Rare map preview now starts with **no explicit/pseudo stat ticked** (Builds `allStats` still all). `propertyFilterRows` exposes map-bonus rows (map_iiq, map_iir, map_packsize, map_bonus, map_magic_monsters, map_rare_monsters) disabled by default. Price Check sets `mapBonuses:false`; only ticked `map.*` property specs go into `query.filters.map_filters`; map bonus relaxation removes only ticked map specs. New `test/map-defaults.test.mjs`.
+- Live gate absorbed 3 more official PoE2 IDs 9505 → **9508**; rebuilt DB.
+- **Verified:** 784/784 tests, audit 129/129, validate 2/31 warnings, live 9508/9508 + 18459/18459 zero gaps; CI 51457490484 success; setup 183,142,123 hash matches latest.yml; local 183,127,238 installed 1.1.9.0; packaged client/query/DB match; smoke first try `SMOKE_OK`, 0 renderer errors; state restored.
+- **Remaining:** none on the tracked map/flask-default list or Mageblood preset. Overall no full-EE2-parity claim (see audit for broader unported matcher areas). Release notes neutral.
 
 ## 2026-12-23 — Release 1.1.8: flask quality default
 

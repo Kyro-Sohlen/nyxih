@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.1.9: reference map default rules
+- **Task / why:** Close the last default-detail item: map mods and map-bonus properties default off.
+- **Changed:** propertyFilterRows adds map-bonus rows (disabled default); defaultIds cleared for maps unless allStats; client search sets mapBonuses:false and only ticked `map.*` specs feed map_filters; map relax drops only ticked map specs. New map-defaults test. Rebuilt PoE2 DB for 3 new official IDs.
+- **Verified:** full **784/784**, audit **129/129**, validate 2/31, live **9508/9508** + **18459/18459** zero gaps; CI **51457490484** success; setup 183,142,123 SHA-512 matches latest.yml, portable 166,656,758, blockmap 192,467; local 183,127,238 installed 1.1.9.0; packaged client/query/DB match; smoke first try `SMOKE_OK`, rendererErrors [], Price 262/49 ms; state restored.
+- **Commit / push:** release **`9f21a116`**, tag **`v1.1.9`**, pushed; record follows.
+- **Open:** none on the tracked Mageblood/map/flask-default list; broader unported matcher areas remain per audit.
+
 ## 2026-12-23 — Release 1.1.8: flask quality default
 - **Task / why:** Align remaining flask quality default with reference.
 - **Changed:** `defaultFlaskQualityMins` exported/used in priceCheck; renderer syncs default into mins after result; test added. Rebuilt PoE2 DB for one new official ID.
