@@ -1,5 +1,15 @@
 # Changelog
 
+## Release 1.0.72 — round 5a: show printed-roll direction on each listing row
+
+- Listing rows now show a compact chip from `rollComparison` when comparable
+  rolls exist and aren't all equal: `printed rolls higher`, `printed rolls
+  lower`, `printed rolls mixed`, or `N rolls compared` for partial compares.
+  Tooltip repeats numeric-direction-only/not-desirability ranking caveat.
+- Same listings remain unlabelled; no claim that higher printed numbers mean
+  higher value. Useful quick triage among asking-price comparables.
+- Added UI regression assertions for the per-listing label.
+
 ## Release 1.0.71 — round 4z: comparable listing printed-roll classification
 
 - Added `comparable-rolls.js` and attach `result.comparableRolls` after listing

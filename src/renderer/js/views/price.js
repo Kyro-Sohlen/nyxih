@@ -173,7 +173,18 @@ function listingHtml(listing, openSet, game = 'poe1') {
   const stateLabel = showState && listing.corrupted ? 'Corrupted' : '';
   const middleBits = [
     qualityLabel ? `<span class="listing-quality">${esc(qualityLabel)}</span>` : '',
-    cardLabel ? `<span class="listing-quality">${esc(cardLabel)}</span>` : ''
+    cardLabel ? `<span class="listing-quality">${esc(cardLabel)}</span>` : '',
+    listing.rollComparison?.compared && listing.rollComparison.status !== 'same'
+      ? `<span class="listing-quality listing-roll-dir" title="Printed numeric roll direction vs your item — not a desirability or value ranking">${
+          listing.rollComparison.status === 'higher'
+            ? 'printed rolls higher'
+            : listing.rollComparison.status === 'lower'
+              ? 'printed rolls lower'
+              : listing.rollComparison.status === 'mixed'
+                ? 'printed rolls mixed'
+                : `${esc(listing.rollComparison.compared)} rolls compared`
+        }</span>`
+      : ''
   ].filter(Boolean);
 
   return `

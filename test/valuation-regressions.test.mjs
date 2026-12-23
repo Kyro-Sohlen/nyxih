@@ -228,4 +228,8 @@ test('comparable listing rolls classify printed numbers without claiming desirab
     { compared: summary.compared, same: summary.same, higher: summary.higher, lower: summary.lower, mixed: summary.mixed },
     { compared: 4, same: 1, higher: 1, lower: 1, mixed: 1 }
   );
+  const view = fs.readFileSync(new URL('../src/renderer/js/views/price.js', import.meta.url), 'utf8');
+  assert.ok(view.includes('listing.rollComparison?.compared'));
+  assert.ok(view.includes('printed rolls higher'));
+  assert.ok(view.includes('not a desirability or value ranking'));
 });
