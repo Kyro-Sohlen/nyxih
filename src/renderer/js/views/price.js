@@ -1177,6 +1177,20 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
          }).join('')}
        </div>`
     : '';
+  const market = result.marketSummary;
+  const marketHtml = market && Number.isFinite(Number(market.sampleSize))
+    ? `<div class="market-summary-block" aria-label="Market asking-price distribution">
+         <div class="stat-section-label">Market asking prices — ${esc(market.currency)}</div>
+         <div class="market-summary-line">
+           <span>median <strong>${esc(market.median)}</strong></span>
+           <span>Q1–Q3 ${esc(market.q1)}–${esc(market.q3)}</span>
+           <span>${esc(market.sampleSize)} listing${market.sampleSize === 1 ? '' : 's'} · ${esc(market.confidence)}</span>
+         </div>
+         ${market.outlierCount ? `<div class="market-summary-note">${esc(market.outlierCount)} IQR outlier${market.outlierCount === 1 ? '' : 's'} not removed from the displayed asking prices</div>` : ''}
+         ${market.mixedCurrencies ? `<div class="market-summary-note">Mixed currencies · summary uses dominant ${esc(market.currency)} group only</div>` : ''}
+         <div class="market-summary-note">Asking prices, not confirmed completed sales.</div>
+       </div>`
+    : '';
 
   return `
     <section class="card">
@@ -1192,6 +1206,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       </div>
       <div class="stat-divider"></div>
       ${rollsHtml}
+      ${marketHtml}
       <div class="stat-list">${rows}</div>
       ${
         Array.isArray(result.unmatched) && result.unmatched.length

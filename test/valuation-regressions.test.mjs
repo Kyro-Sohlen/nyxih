@@ -153,3 +153,12 @@ test('market summary reports asking-price distribution, dominant currency and IQ
   assert.deepEqual(summary.otherCurrencies, [{ currency: 'chaos', count: 1 }]);
   assert.equal(summarizeMarket([]), null);
 });
+
+test('Price Check renders asking-price market summary with explicit non-sale caveat', () => {
+  const view = fs.readFileSync(new URL('../src/renderer/js/views/price.js', import.meta.url), 'utf8');
+  assert.ok(view.includes('Market asking prices —'));
+  assert.ok(view.includes('result.marketSummary'));
+  assert.ok(view.includes('Asking prices, not confirmed completed sales.'));
+  assert.ok(view.includes('IQR outlier'));
+  assert.ok(view.includes('summary uses dominant'));
+});

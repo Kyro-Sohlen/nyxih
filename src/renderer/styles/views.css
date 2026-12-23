@@ -4105,3 +4105,23 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
+.market-summary-block {
+  margin: 0 0 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--line, rgba(255,255,255,.12));
+  border-radius: 8px;
+  background: rgba(255,255,255,.025);
+}
+.market-summary-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.market-summary-note {
+  margin-top: 3px;
+  color: var(--muted, #aaa);
+  font-size: 13px;
+}

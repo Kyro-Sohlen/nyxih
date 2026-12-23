@@ -1,5 +1,18 @@
 # Changelog
 
+## Release 1.0.67 — round 4v: visible market asking-price distribution block
+
+- Price Check now renders the 1.0.66 `marketSummary` compactly below the roll
+  comparison when listings exist:
+  - `Market asking prices — <currency>`
+  - median, Q1–Q3, sample count and confidence (`thin`/`limited`/`reasonable`)
+  - IQR outlier count note (outliers are not silently removed from displayed
+    listing prices)
+  - mixed-currency note when other currency groups exist
+  - explicit **“Asking prices, not confirmed completed sales.”**
+- Styled at ≥13px; added UI regression assertion. No change to prices shown
+  in the listing rows or to trade queries.
+
 ## Release 1.0.66 — round 4u: deterministic market distribution/confidence summary attached to results
 
 - Added `src/main/trade/market-summary.js` and attach `result.marketSummary`
