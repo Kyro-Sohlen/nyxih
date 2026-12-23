@@ -22,6 +22,14 @@
 
 ---
 
+## 2026-12-23 — Release 1.0.79: Greentusk three-line Unscalable Value stat + plural wording
+- **Task / why:** User's Greentusk screenshot showed the three-line unique Parried block under “NOT SEARCHED — NO MATCHING TRADE FILTER”. Adopted the EE2 lesson that `— Unscalable Value` is a roll property after suffix stripping, not a reason to stop matching.
+- **Changed:** `stat-sequence.js` allows unscalable lines in spans and propagates `unscalable`; `stats.js` adds simple singular/plural one-word variants; added `test/fixtures/items/greentusk.txt` and a 17th stat-sequence regression. Greentusk now resolves `explicit.stat_1811098987` presence-only (min/max null, no value sent) and `implicit.stat_2427429583` even without a cached layout; no unmatched lines.
+- **Verified:** full tests **743/743**, overlay audit **129/129**, validate:data 2 valid/31 known warnings, notes checker/diff check clean. Live audit 2026-12-23 15:11Z: PoE2 **9477/9477**, PoE1 **18459/18459**, zero missing/stale; rebuilt PoE2 DB for 5 new Allocates options. CI **51365736092** success; setup 183,124,085 (SHA-512 matches latest.yml), portable 166,646,646, blockmap 192,413; custom notes published; URLs 200. Local NSIS 183,109,200 installed 1.0.79.0; packaged files/DB byte-match source; installed smoke fresh profile exit 0 `SMOKE_OK`, rendererErrors [], Price 234/44 ms; packaged preview confirmed Greentusk; restore settings/Regex identical.
+- **Commit / push:** release commit **`7be9ae7c`**, tag **`v1.0.79`**, pushed; record commit follows. Release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.79.
+- **Open / next:** remaining EE2 gaps accurate in `docs/EE2_PARITY_AUDIT.md` (defaultAllSelected toggle, category rules, unique presets, full parser/filter diff). No backend change.
+- **Notes:** fresh-profile installed smoke stderr is benign registry + icon-cache warnings. State restored, Regex 2 files byte-identical; relaunch installed 1.0.79.
+
 ## 2026-12-23 — Release 1.0.78: independent greedy multi-line stat matcher + live dictionary refresh
 - **Task / why:** Make Price Check resolve full multi-line copied items through the official GGG stat index without per-item parser regex special cases, keep annotated families strict, preserve unmatched lines, and release after live audit/build/install/smoke.
 - **Changed:** added `src/main/trade/stat-sequence.js`; updated `client.js`, `item-parser.js`, `stats.js`, `unique-layouts.js`; removed Timeless-specific regexes/merge and parser continuation heuristics; exact official spans only, annotated family label carried, parser-guessed mixed unannotated explicit/implicit allowed only via exact official match. Added `test/stat-sequence.test.mjs` (16 tests) and five-mod Heart fixture. Tracked previously untracked `comparable-rolls.js` and `market-summary.js`.

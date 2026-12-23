@@ -23,7 +23,26 @@
 - **Verification (pre-release):** full suite **743/743**; overlay audit
   **129/129**; data validation 2 valid / 31 known warnings; release notes
   checker and `git diff --check` clean. Build/install/smoke and CI record
-  appended below.
+  follow.
+- **Release record:** release commit **`7be9ae7c`**; annotated tag
+  **`v1.0.79`**; CI run
+  [51365736092](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51365736092)
+  succeeded. GitHub release published 2026-12-23 15:18:02 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.79>. Assets: setup
+  **183,124,085 bytes** SHA-512
+  `KlfeOXf2hWucxPH0ZpFAvBmm6ALSLwBsFqpk03id7JsEmpKv4/QzbePtxQCA2sp7uifg3p4qTVoWN0akKF6FGg==`
+  (matches `latest.yml`), portable **166,646,646 bytes** (`MZ`), blockmap
+  **192,413 bytes**, `latest.yml` **342 bytes**. Custom notes published;
+  setup/portable URLs returned HTTP 200.
+- **Installed verification:** local setup **183,109,200 bytes** installed
+  **1.0.79.0** silently. Packaged item-parser/stats/stat-sequence/client,
+  PoE2 DB and build manifest byte-match source. Installed smoke on a fresh
+  isolated profile exited 0 with `SMOKE_OK`, `rendererErrors: []`, Price Check
+  open 234/44 ms; stderr was 24,220 bytes of benign registry-key and
+  fresh-profile icon-cache warnings. The installed packaged `priceCheck`
+  module also resolved the Greentusk fixture with the implicit stat and the
+  combined presence stat enabled, null bounds and no unmatched lines. State
+  restored: settings byte-identical, Regex 2 files byte-identical.
 
 ## Release 1.0.78 — independent greedy multi-line stat matcher + live coverage refresh
 

@@ -1,9 +1,18 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.78** — published 2026-12-23 05:54:39 UTC; release commit **`ed85ad8a`**, annotated tag **`v1.0.78`**. CI run **51259629756** succeeded.
-**Published assets:** `Nyxih-1.0.78-setup.exe` **183,121,653 bytes**, `Nyxih-1.0.78-portable.exe` **166,645,849 bytes**, blockmap 192,339, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.78>.
-**Installed app:** **1.0.78.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.78-setup.exe` (183,106,719 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.0.79** — published 2026-12-23 15:18:02 UTC; release commit **`7be9ae7c`**, annotated tag **`v1.0.79`**. CI run **51365736092** succeeded.
+**Published assets:** `Nyxih-1.0.79-setup.exe` **183,124,085 bytes**, `Nyxih-1.0.79-portable.exe` **166,646,646 bytes**, blockmap 192,413, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.79>.
+**Installed app:** **1.0.79.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.79-setup.exe` (183,109,200 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.0.79: Greentusk `Unscalable Value` three-line stat + plural wording
+
+- User screenshot of Greentusk showed its three-line unique Parried modifier as NOT SEARCHED. Root cause: `— Unscalable Value` was treated as a matcher blocker even though it is a property of the completed roll; the parser already strips the suffix. `sequenceFamily`/`ambiguousUnannotatedFamily` now allow unscalable lines, and `joinSequence` propagates `unscalable` to the joined span.
+- Greentusk now resolves all three lines against `explicit.stat_1811098987`, enabled presence-only filter (min/max null, no `value` sent), no unmatched lines. Added `test/fixtures/items/greentusk.txt` and permanent test.
+- Added generic singular/plural one-word variants to `stats.signVariants` (e.g. `seconds`/`second`, `modifiers`/`modifier`, `metres`/`metre`, `uses`/`use`); Greentusk's implicit `Parried lasts for an additional +2 seconds` resolves to `implicit.stat_2427429583` against the official singular template without a cached layout.
+- Live dictionary refresh at 15:11 UTC found 5 more PoE2 Allocates option IDs (Heart of the Brave, Torturer's Thrill, Hail); rebuilt PoE2 DB. Coverage **PoE2 9477/9477, PoE1 18459/18459**, zero missing/stale.
+- **Verified:** full tests **743/743**, overlay audit **129/129**, validate:data 2 valid/31 known warnings, notes checker and diff check clean; packaged module preview for Greentusk has no unmatched lines and includes both correct filters. CI 51365736092 success; assets/hash verified; local NSIS 183,109,200 installed 1.0.79.0; installed smoke fresh profile `SMOKE_OK`, 0 renderer errors, Price 234/44 ms; state restored, Regex byte-identical.
+- **Open:** EE2 parity gaps remain (configurable `defaultAllSelected`, category-specific rules, Mageblood-style presets, full parser/filter diff). No backend change.
 
 ## 2026-12-23 — Release 1.0.78: independent greedy multi-line official-stat matcher
 
