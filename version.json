@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.88",
+  "latestAppVersion": "1.0.89",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-23",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.88 — Belt vs non-Belt Has # Charm Slot context-exact stat selection.",
+  "notes": "Nyxih 1.0.89 — Recover maximum Mana on Kill selects the Shield stat or the Jewel-suffixed official twin by item context.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.88-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.88-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.89-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.89-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

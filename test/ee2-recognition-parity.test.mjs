@@ -539,3 +539,24 @@ test('weapon/armour/flask/tablet context selectors pick EE2-exact duplicate stat
   assert.equal(resolve('Has 3 Charm Slots', { itemClass: 'Belts' }), 'explicit.stat_2582079000');
   assert.equal(resolve('Has 3 Charm Slots', { itemClass: 'Rings' }), 'explicit.stat_1416292992');
 });
+
+test('Recover Mana on Kill selects Shield vs Jewel-suffixed official stat by context', () => {
+  const index = buildIndex([
+    {
+      id: 'explicit',
+      entries: [
+        { id: 'explicit.stat_1030153674', text: 'Recover #% of maximum Mana on Kill' },
+        { id: 'explicit.stat_1604736568', text: 'Recover #% of maximum Mana on Kill (Jewel)' }
+      ]
+    }
+  ]).byText;
+  const resolve = (itemClass) =>
+    resolveMod(
+      { text: 'Recover 5% of maximum Mana on Kill', type: 'explicit' },
+      index,
+      'explicit',
+      { game: 'poe2', itemClass }
+    )?.id;
+  assert.equal(resolve('Shields'), 'explicit.stat_1030153674');
+  assert.equal(resolve('Jewels'), 'explicit.stat_1604736568');
+});

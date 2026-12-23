@@ -661,6 +661,19 @@ function resolveMod(mod, index, prefer = null, options = {}) {
     if (support) return finish({ ...support, confidence: 'exact' });
   }
 
+  // EE2 selects the Shield stat for "Recover #% of maximum Mana on Kill" and
+  // the jewel-suffixed twin for every other class. The jewel twin's official
+  // text carries " (Jewel)", so look it up explicitly when the printed line
+  // omits that qualifier.
+  if (
+    requestedType === 'explicit' &&
+    normalizeText(mod.text) === 'recover #% of maximum mana on kill' &&
+    !/(?:shield|targe)/i.test(String(options.itemClass || ''))
+  ) {
+    const jewelCandidates = index.get(normalizeText(`${mod.text} (Jewel)`)) || [];
+    const jewelHit = jewelCandidates.find((entry) => entry.type === 'explicit');
+    if (jewelHit) return finish({ ...jewelHit, confidence: 'exact' });
+  }
   const contextHash = contextualStatHash(mod.text, { ...options, requestedType });
   const chooseExact = (candidates) => {
     if (!candidates.length) return null;

@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.89
+
+Released 2026-12-23.
+
+- **Mana on Kill context:** `Recover #% of maximum Mana on Kill` uses the Shield stat for shields and the Jewel-suffixed official stat for all other item classes.
+
 ## Status: 1.0.88
 
 Released 2026-12-23.

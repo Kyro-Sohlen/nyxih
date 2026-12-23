@@ -1,5 +1,13 @@
 # Changelog
 
+## Release 1.0.89 — Mana on Kill Shield vs Jewel context selector
+
+- `Recover #% of maximum Mana on Kill` selects the Shield stat
+  `explicit.stat_1030153674` for shields and the Jewel-suffixed official twin
+  `explicit.stat_1604736568` for every other item class, matching EE2.
+- Added a synthetic context regression.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.0.88 — Belt vs non-Belt Charm Slot context selector
 
 - `Has # Charm Slot(s)` now uses EE2's context-exact stats: Belt

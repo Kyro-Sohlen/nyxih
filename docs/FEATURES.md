@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.88 (2026-12-23)
+**Status:** current as of 1.0.89 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.89 highlights (2026-12-23)
+
+- **Mana on Kill context selector:** Shield vs Jewel-suffixed official
+  `Recover #% of maximum Mana on Kill` stat.
 
 ## 1.0.88 highlights (2026-12-23)
 
