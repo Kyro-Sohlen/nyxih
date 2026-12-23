@@ -1,9 +1,15 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.1.2** — published 2026-12-23 20:50:49 UTC; release commit **`090bdc7d`**, annotated tag **`v1.1.2`**. CI run **51434005691** succeeded.
-**Published assets:** `Nyxih-1.1.2-setup.exe` **183,132,273 bytes**, `Nyxih-1.1.2-portable.exe` **166,650,470 bytes**, blockmap 192,316, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.2>.
-**Installed app:** **1.1.2.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.2-setup.exe` (183,117,539 bytes). First fresh-profile smoke flaked with the N-lens focus timing failure; corrected fresh-profile rerun passed `SMOKE_OK`, `rendererErrors: []`, Price 219/40 ms; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.1.3** — published 2026-12-23 21:14:41 UTC; release commit **`e187fb27`**, annotated tag **`v1.1.3`**. CI run **51438653309** succeeded.
+**Published assets:** `Nyxih-1.1.3-setup.exe` **183,132,523 bytes**, `Nyxih-1.1.3-portable.exe` **166,648,296 bytes**, blockmap 192,342, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.3>.
+**Installed app:** **1.1.3.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.3-setup.exe` (183,117,793 bytes). Fresh isolated smoke: exit 0, `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 246/44 ms; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.1.3: stat-handling double-check
+
+- Official-template round-trip audit both games; canonical-equal OR alternatives widened; socketed-support special resolver now obeys source family and adds same-family OR alternatives; added `sanctum` preference. New tests (2). Docs: dictionary check section.
+- **Verified:** 775/775 tests, audit 129/129, validate 2/31 warnings, live 9481/9481 + 18459/18459 zero gaps; CI 51438653309 success; setup 183,132,523 matches latest.yml; local 183,117,793 installed 1.1.3.0; smoke `SMOKE_OK`, 0 renderer errors; state restored.
+- **New audit findings after release (to fix next):** PoE2 Flask/Charm duration qualifier & context wrong; missing Overseer Strongbox/Azmeri selectors; Tower Augment selectors; several negate wording gaps. PoE1: missing All Resistances/fire-chaos dual contributions, attribute hybrid totals, PoE1 attribute→life/mana conversion at 0.5. See subagent reports in session.
 
 ## 2026-12-23 — Release 1.1.2: PoE2 attribute-to-life/mana composite pseudo totals
 

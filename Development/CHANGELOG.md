@@ -16,7 +16,24 @@
   support ids as OR alternatives. Added `sanctum` to the type preference map.
 - Added synthetic regressions for canonical-equal OR alternatives and
   family-aware socketed support wording.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **775/775**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 9481/9481 and PoE1 18459/18459, zero gaps. Dictionary
+  round-trip: PoE1 only 29 virtual pseudo templates remain; PoE2 only 21
+  context-selector templates plus 1 pseudo remain without item context.
+- **Release record:** release commit **`e187fb27`**; tag **`v1.1.3`**; CI
+  run [51438653309](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51438653309)
+  succeeded; release published 2026-12-23 21:14:41 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.3>. Assets: setup
+  **183,132,523 bytes** SHA-512
+  `Hlc68kBGvMCeCbwAfzbdnY0M7DS9zt2mKd07NdF5Me+c5cn8D5TnSFVsKbtpvxO4dgr0HVVMMJNbvaL4WiHxlg==`
+  (matches latest.yml), portable **166,648,296 bytes**, blockmap **192,342**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,117,793 bytes** installed
+  1.1.3.0; packaged stats.js byte-matches; fresh isolated smoke exit 0,
+  `SMOKE_OK` present, no `SMOKE_FAIL`, 0 renderer errors, Price 246/44 ms;
+  state restored Regex 2 files and settings byte-identical. No full parity
+  claim.
 
 ## Release 1.1.2 — PoE2 attribute-to-life/mana composite pseudo totals
 

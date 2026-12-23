@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.1.3: stat-handling double-check
+- **Task / why:** Round-trip every official stat template and compare stat handling both games.
+- **Changed:** `stats.js` canonical-equal OR alternatives widened to case/plus variants; socketed support fallback respects implicit/scourge family and attaches same-family alternatives; added `sanctum` preference. Added 2 synthetic tests and dictionary audit doc.
+- **Verified:** full **775/775**, audit **129/129**, validate 2/31 warnings, live dict 9481/9481 + 18459/18459 zero gaps. CI 51438653309 success; setup 183,132,523 matches latest.yml, portable 166,648,296, blockmap 192,342; local NSIS 183,117,793 installed 1.1.3.0; packaged stats.js match; smoke `SMOKE_OK` no SMOKE_FAIL, rendererErrors [], Price 246/44 ms; state restored Regex/settings identical.
+- **Commit / push:** release **`e187fb27`**, tag **`v1.1.3`**, pushed; record follows.
+- **Open:** subagent re-audit found more gaps: Flask/Charm duration, Overseer Strongbox/Azmeri, Tower Augment selectors, negate wordings; PoE1 All Resistances dual pseudo, attribute hybrid totals, PoE1 .5 attribute-to-life/mana. Fix in 1.1.4.
+
 ## 2026-12-23 — Release 1.1.2: PoE2 attribute-to-life/mana composite pseudo totals
 - **Task / why:** Implement composite pseudo conversion (Strength→Life, Intelligence→Mana).
 - **Changed:** `pseudo.js` adds `attributePseudoContributions`; `groupFilters` counts contributions in first pass and adds rolls to existing total Life/Mana pseudo groups in PoE2. Synthetic regression added.
