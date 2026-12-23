@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.81
+
+Released 2026-12-23.
+
+- **No more arbitrary duplicate-stat pick:** when several official stat IDs share the exact same text, Price Check OR-merges them in a count group instead of taking whichever ID appears first. This covers context-split twins such as Spirit, Dazes on Hit and Mana on Kill.
+- **Worded fixed values:** lines such as `Always Poison on Hit`, `Blind Enemies on Hit`, `Avoid Cold Damage from Hits` and `Gain a Power Charge on Critical Hit` resolve to their official 100% chance stats.
+- **Opt-in select-all:** Settings → Price Check now has `Select all stats by default` (`defaultAllSelected`, off by default), wired through to every price check.
+
 ## Status: 1.0.80
 
 Released 2026-12-23.

@@ -1,6 +1,6 @@
 # Official trade-stat coverage
 
-Generated: 2026-12-23T15:43:44.053Z
+Generated: 2026-12-23T16:13:36.917Z
 
 Source: official GGG trade stat dictionaries compared against each local
 `trade_stat_texts` SQLite table. This is an audit report — gaps are listed,

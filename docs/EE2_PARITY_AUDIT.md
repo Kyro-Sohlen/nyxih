@@ -44,6 +44,16 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
 - PoE2 crossbows emit the EE2-style NOT group for
   `implicit.stat_3663551379` (`Cannot load or fire Ammunition`), except for
   Trarthan Cannon itself;
+- same-type official stat IDs with identical text are OR-merged in a count
+  group instead of silently taking whichever ID appears first (this covers
+  context-split twins such as Spirit/Dazes/Mana-on-Kill, though it does not
+  yet select the context-exact ID);
+- common worded fixed values (`Always Poison on Hit`, `Blind Enemies on Hit`,
+  `Avoid <element> Damage from Hits`, `Gain a Power Charge on Critical Hit`)
+  resolve to their official 100% chance stat with value 100;
+- `defaultAllSelected` is now a false-by-default Price Check setting wired
+  through Settings → main IPC → `priceCheck`; when enabled every resolved stat
+  filter is selected, matching EE2's opt-in behaviour;
 - annotated families, unknown lines and unsupported classes stay visible;
   combined optionized Timeless IDs retain numeric value bounds; all resolved
   filters are enabled for jewels/flasks/charms/relics;
@@ -57,22 +67,21 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
 
 ## Open parity gaps after this audit
 
-- **Default selection/presets differ materially.** EE2 has exact vs pseudo
-  presets and opt-in `defaultAllSelected`. Nyxih still ticks every resolved
-  unique group, more rare T1–T7 groups, and has different defaults for maps,
-  enchant/anointment rows and flask rules. EE2 also filters clean/fractured,
-  corrupted, mirrored and sanctified item states differently. Changing these
-  is a deliberate query-policy change and is not part of this recognition pass.
+- **Default selection/presets still differ beyond `defaultAllSelected`.**
+  EE2 has exact vs pseudo presets and category-specific default gates. Nyxih
+  still ticks every resolved unique group, more rare T1–T7 groups, and has
+  different defaults for maps, enchant/anointment rows and flask rules. EE2
+  also filters clean/fractured, corrupted, mirrored and sanctified item
+  states differently. Changing those is a deliberate query-policy change.
 - **Ambiguous same-text stats still need context.** Several official stat IDs
   share a normalized text (for example PoE2 Spirit by item class, Dazes on
   Hit, Shield Mana on Kill, Allocates option pairs). EE2 disambiguates with
-  category/rarity/ref data; Nyxih currently uses official type preference and
-  does not yet carry a general context-aware selector.
+  category/rarity/ref data; Nyxih OR-merges those same-text twins rather than
+  choosing a context-exact ID.
 - **Parenthesised advanced option text and fixed worded values.** EE2 matches
-  advanced matcher strings/options and worded values (`Always Poison on Hit`
-  → 100% chance, `an additional time` variants, etc.); Nyxih still has a
-  small exception list plus numeric placeholder matching. Trivial duplicate
-  stat ids are not yet OR-merged.
+  advanced matcher strings/options and many more worded fixed values; Nyxih
+  has only the most common worded rules above plus numeric placeholder
+  matching.
 - **Pseudo/category detail gaps:** full pseudo aggregation (attribute→life/
   mana, all-res/chaos combinations, increased ES), map default rules, flask
   enchant gating, cluster-jewel passive count brackets and ilvl brackets,

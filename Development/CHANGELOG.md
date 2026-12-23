@@ -1,5 +1,31 @@
 # Changelog
 
+## Release 1.0.81 — duplicate-stat OR groups, worded values, defaultAllSelected
+
+- **Same-text duplicate stats are OR-merged.** When several official stat IDs
+  share identical text and family (e.g. context-split Spirit, Dazes on Hit,
+  Shield Mana on Kill), the resolver now attaches all alternatives; filter
+  grouping/query construction emits a GGG `count` OR group with every ID
+  instead of silently choosing whichever id appeared first in the cache.
+- **Common worded fixed values:** `Always Poison on Hit` (and Attacks/this
+  weapon variants), `Blind Enemies on Hit`, `Avoid <element> Damage from Hits`
+  and `Gain a Power Charge on Critical Hit` resolve to their official 100%
+  chance stat with value 100.
+- **`defaultAllSelected` setting:** false-by-default Settings → Price Check
+  switch wired through main IPC to every price check; when enabled every
+  resolved stat is selected, matching EE2's opt-in behaviour. Existing
+  defaults remain unchanged when off.
+- Added regressions for duplicate OR groups, worded values, and the setting
+  wiring in `test/ee2-recognition-parity.test.mjs`.
+- **Verification (pre-release):** full suite **756/756**; overlay audit
+  **129/129**; data validation 2 valid / 31 known warnings; release notes
+  checker and `git diff --check` clean. Live dictionary audit and release
+  build/install/smoke/CI record appended below.
+- Remaining gaps (`defaultAllSelected` now exists, but EE2 preset/default
+  policy beyond that, context-exact duplicate selection, complete worded
+  aliases, pseudo/category detail rules and Mageblood) remain in
+  `docs/EE2_PARITY_AUDIT.md`; no full parity claim.
+
 ## Release 1.0.80 — EE2-aligned stat matching, source families and category queries
 
 - Audited EE2's parser, modifier-family and price-filter logic against Nyxih

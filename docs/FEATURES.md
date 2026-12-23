@@ -1,10 +1,22 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.80 (2026-12-23)
+**Status:** current as of 1.0.81 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.81 highlights (2026-12-23)
+
+- **Duplicate stat twin handling:** identical same-type official stat IDs are
+  OR-merged through a GGG count group rather than silently choosing one; this
+  covers Spirit, Dazes on Hit, Shield Mana on Kill and similar context twins.
+- **Worded fixed values:** common worded 100% chance lines (`Always Poison on
+  Hit`, `Blind Enemies on Hit`, `Avoid <element> Damage from Hits`, `Gain a
+  Power Charge on Critical Hit`) now resolve to their official numeric stat.
+- **`defaultAllSelected` setting:** Settings → Price Check → “Select all stats by
+  default” (false by default) enables every resolved stat filter on new checks,
+  matching EE2's opt-in setting.
 
 ## 1.0.80 highlights (2026-12-23)
 
