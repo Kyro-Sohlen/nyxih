@@ -8,7 +8,21 @@
   rest of the flask defaults (including all resolved jewel/flask rows) are
   unchanged.
 - Added a `selectRareDefaultIds` regression with and without Enkindling.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **770/770**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 9481/9481 and PoE1 18459/18459, zero gaps.
+- **Release record:** release commit **`e1d7129d`**; tag **`v1.0.96`**; CI
+  run [51417086301](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51417086301)
+  succeeded; release published 2026-12-23 19:23:31 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.96>. Assets: setup
+  **183,131,224 bytes** SHA-512
+  `y7/ZcwEDgBAWYe/MFyliLBz6kkQiGRYrX8YKDz6up7rMDQTETazF4pvf81iU8jZdnLIsBXgs58nQKjY7wdbEmw==`
+  (matches latest.yml), portable **166,651,362 bytes**, blockmap **192,405**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,116,441 bytes** installed
+  1.0.96.0; packaged client.js byte-matches; fresh isolated smoke exit 0
+  `SMOKE_OK`, 0 renderer errors, Price 341/54 ms; state restored Regex
+  2 files byte-identical and settings identical. No full parity claim.
 
 ## Release 1.0.95 — conditional Deflection wording alias
 

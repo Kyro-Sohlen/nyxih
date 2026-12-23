@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.0.96: flask enchant default gating
+- **Task / why:** Implement remaining flask default rule: enchant filters should not be default-ticked without an Enkindling enchant.
+- **Changed:** `selectRareDefaultIds` in `client.js` drops enchant-type flask groups unless `Gains no Charges during Effect` / `enchant.stat_4123533923` exists; regression added to `price-defaults.test.mjs`.
+- **Verified:** full **770/770**, overlay audit **129/129**, validate 2/31 warnings, live dict 9481/9481+18459/18459 zero gaps, notes/diff clean. CI **51417086301** success; setup 183,131,224 SHA-512 matches latest.yml, portable 166,651,362, blockmap 192,405. Local NSIS 183,116,441 installed 1.0.96.0; client.js match; smoke fresh profile `SMOKE_OK`, rendererErrors [], Price 341/54 ms; state restored Regex/settings identical.
+- **Commit / push:** release **`e1d7129d`**, tag **`v1.0.96`**, pushed; record follows. Release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.96.
+- **Open:** default/preset policy beyond flask/charm, composite pseudo, category details, Mageblood. No backend change.
+
 ## 2026-12-23 — Release 1.0.95: conditional Deflection wording alias
 - **Task / why:** Extend the Deflection wording fix to the conditional rune variant.
 - **Changed:** `stats.js` maps conditional wording to `rune.stat_967155385` and inverts sign; synthetic regression.

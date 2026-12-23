@@ -1,9 +1,15 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.95** — published 2026-12-23 19:12:10 UTC; release commit **`1baa70f1`**, annotated tag **`v1.0.95`**. CI run **51414532207** succeeded.
-**Published assets:** `Nyxih-1.0.95-setup.exe` **183,131,039 bytes**, `Nyxih-1.0.95-portable.exe` **166,651,891 bytes**, blockmap 192,414, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.95>.
-**Installed app:** **1.0.95.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.95-setup.exe` (183,116,270 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.0.96** — published 2026-12-23 19:23:31 UTC; release commit **`e1d7129d`**, annotated tag **`v1.0.96`**. CI run **51417086301** succeeded.
+**Published assets:** `Nyxih-1.0.96-setup.exe` **183,131,224 bytes**, `Nyxih-1.0.96-portable.exe` **166,651,362 bytes**, blockmap 192,405, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.96>.
+**Installed app:** **1.0.96.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.96-setup.exe` (183,116,441 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.0.96: flask enchant default gating
+
+- `selectRareDefaultIds` now disables flask enchant rows unless the flask has Enkindling-style `Gains no Charges during Effect` (`enchant.stat_4123533923`). Added unit regression with/without Enkindling.
+- **Verified:** 770/770 tests, audit 129/129, validate 2/31 known warnings, live dictionaries 9481/9481 and 18459/18459 zero gaps; CI 51417086301 success; setup 183,131,224 hash matches latest.yml; local NSIS 183,116,441 installed 1.0.96.0; smoke fresh profile `SMOKE_OK`, 0 renderer errors, Price 341/54 ms; state restored Regex/settings identical.
+- **Release notes:** neutral; no other app names.
 
 ## 2026-12-23 — Release 1.0.95: conditional Deflection wording alias
 
