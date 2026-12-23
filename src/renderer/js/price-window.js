@@ -55,6 +55,9 @@ const ctx = {
   widenLevel: 0,
   statsRelaxPercent: 0,
   statRelaxClicks: 0,
+  genericRef: null,
+  genericBusy: false,
+  genericError: null,
   listingLimit: 20,
   dirty: false,
   mode: 'stats',
@@ -72,6 +75,7 @@ const ctx = {
   searchNow,
   widen,
   relaxStats,
+  loadGenericReference,
   toggleFilter,
   toggleRarityFilter,
   toggleMaxIlvlFilter,
@@ -1459,6 +1463,9 @@ function priceCheck(overrides = {}) {
   ctx.gemSocketsEnabled = true;
   ctx.statsRelaxPercent = 0;
   ctx.statRelaxClicks = 0;
+  ctx.genericRef = null;
+  ctx.genericBusy = false;
+  ctx.genericError = null;
   applyOptions(overrides);
   if (overrides.immediate) {
     // A new item supersedes whatever check is still running. The old result is
@@ -1504,6 +1511,40 @@ function relaxStats() {
   ctx.statRelaxClicks = (ctx.statRelaxClicks || 0) + 1;
   ctx.statsRelaxPercent = Math.round((1 - Math.pow(0.9, ctx.statRelaxClicks)) * 100);
   void runCheck({ exactSelection: true, force: true });
+}
+
+async function loadGenericReference() {
+  if (ctx.genericBusy || !ctx.trade?.item || !ctx.lastItemText) return;
+  ctx.genericBusy = true;
+  ctx.genericError = null;
+  draw();
+  try {
+    const result = await window.nyxih.priceCheck({
+      requestId: `${Date.now()}-${Math.random().toString(36).slice(2)}-generic-reference`,
+      itemText: ctx.lastItemText,
+      league: ctx.league || undefined,
+      enabledIds: [],
+      ignoreStats: true,
+      mins: {},
+      maxs: {},
+      exactSelection: true,
+      listingLimit: 20,
+      exactBase: false,
+      corruptedOnly: ctx.corruptedOnly,
+      nonCorruptedOnly: ctx.nonCorruptedOnly === true
+    });
+    if (!result?.ok) throw new Error(result?.message || 'Generic reference search failed.');
+    ctx.genericRef = {
+      total: Number(result.total) || 0,
+      listings: Array.isArray(result.listings) ? result.listings.slice(0, 3) : [],
+      searchUrl: result.url || null
+    };
+  } catch (error) {
+    ctx.genericError = error.message || 'Generic reference search failed.';
+  } finally {
+    ctx.genericBusy = false;
+    draw();
+  }
 }
 
 function toggleFilter(id) {

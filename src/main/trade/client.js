@@ -4158,6 +4158,7 @@ async function priceCheck({
   game = 'poe1',
   uniqueName,
   exactSelection = false,
+  ignoreStats = false,
   onProgress = () => {},
   enabledIds,
   widenLevel = 0,
@@ -5205,6 +5206,7 @@ async function priceCheck({
   // renderer state. For uniques that means "use the defaults", not "price with
   // no filters"; a real manual search has values or a non-empty selection.
   if (
+    !ignoreStats &&
     item.rarity === 'unique' &&
     Array.isArray(enabledIds) &&
     enabledIds.length === 0 &&

@@ -1195,6 +1195,21 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
          <div class="market-summary-note">Asking prices, not confirmed completed sales.</div>
        </div>`
     : '';
+  const genericRefHtml = result.item && result.rarity === 'unique' && !result.previewOnly && !result.currency && Number.isFinite(result.total)
+    ? `<div class="generic-ref-block">
+         <button class="btn btn-ghost btn-generic-ref" type="button" data-action="generic-reference" ${ctx.genericBusy ? 'disabled' : ''}
+           title="Ask GGG for the same unique name/base with NO modifier filters. This is a separate generic market reference, never this item's price.">
+           ${ctx.genericBusy ? 'Loading generic reference…' : 'Show generic name/base reference'}
+         </button>
+         ${ctx.genericRef
+           ? `<div class="generic-ref-result">
+                <strong>Generic reference only — not this item's price.</strong>
+                ${ctx.genericRef.listings?.[0]?.price ? `Cheapest ${priceHtml(ctx.genericRef.listings[0].price)} of ${esc(ctx.genericRef.total)} listing${ctx.genericRef.total === 1 ? '' : 's'}; no modifier filters applied.` : `No priced generic listings in the returned matches (${esc(ctx.genericRef.total)} total).`}
+              </div>`
+           : ''}
+         ${ctx.genericError ? `<div class="generic-ref-error">${esc(ctx.genericError)}</div>` : ''}
+       </div>`
+    : '';
 
   return `
     <section class="card">
@@ -1211,6 +1226,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       <div class="stat-divider"></div>
       ${rollsHtml}
       ${marketHtml}
+      ${genericRefHtml}
       <div class="stat-list">${rows}</div>
       ${
         Array.isArray(result.unmatched) && result.unmatched.length
@@ -1816,6 +1832,10 @@ export function bind(panel, ctx) {
 
   panel.querySelectorAll('[data-action="relax-stats"]').forEach((button) => {
     button.addEventListener('click', () => ctx.relaxStats && ctx.relaxStats());
+  });
+
+  panel.querySelectorAll('[data-action="generic-reference"]').forEach((button) => {
+    button.addEventListener('click', () => ctx.loadGenericReference && ctx.loadGenericReference());
   });
 
 

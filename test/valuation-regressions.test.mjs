@@ -168,3 +168,16 @@ test('Price Check renders asking-price market summary with explicit non-sale cav
   assert.ok(view.includes('IQR outlier'));
   assert.ok(view.includes('summary uses dominant'));
 });
+
+test('generic name/base reference is explicit opt-in with no filters and is labelled not this item price', () => {
+  const client = fs.readFileSync(new URL('../src/main/trade/client.js', import.meta.url), 'utf8');
+  const win = fs.readFileSync(new URL('../src/renderer/js/price-window.js', import.meta.url), 'utf8');
+  const view = fs.readFileSync(new URL('../src/renderer/js/views/price.js', import.meta.url), 'utf8');
+  assert.ok(client.includes('ignoreStats = false'));
+  assert.ok(client.includes('!ignoreStats &&'));
+  assert.ok(win.includes('async function loadGenericReference()'));
+  assert.ok(win.includes('ignoreStats: true'));
+  assert.ok(win.includes('enabledIds: []'));
+  assert.ok(view.includes("Generic reference only — not this item's price."));
+  assert.ok(view.includes('data-action="generic-reference"'));
+});

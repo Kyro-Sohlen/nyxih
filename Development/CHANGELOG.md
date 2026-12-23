@@ -1,5 +1,21 @@
 # Changelog
 
+## Release 1.0.69 — round 4x: explicit opt-in generic name/base market reference (never this item's price)
+
+- Added an explicit **Show generic name/base reference** button in Price Check
+  for unique results. It is the only path that asks GGG for the same unique
+  name/base with **no modifier filters** (`ignoreStats:true`, `enabledIds:[]`,
+  mins/maxs empty).
+- Client skips its legacy empty-selection-defaults rule only when
+  `ignoreStats === true`; normal fresh clipboard reads still select defaults.
+  Generic search is a separate request, stores its result in `ctx.genericRef`
+  and never replaces the exact query/result price or ticks.
+- Result block explicitly says **“Generic reference only — not this item's
+  price.”**, shows cheapest generic asking price + listing count, or no priced
+  listings. No automatic generic fallback exists; exact zero stays not priced.
+- Generic reference state resets per new item; button wired through renderer
+  handler and compact styled block.
+
 ## Release 1.0.68 — round 4w: aggregate roll-quality summary in Price Check
 
 - `uniquePool.rollSummary` now reports rated roll count, maxed count, fixed

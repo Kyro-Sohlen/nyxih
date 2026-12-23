@@ -819,6 +819,7 @@ function registerIpc(ctx) {
           game,
           uniqueName,
           exactSelection,
+          ignoreStats: payload.ignoreStats === true,
           cacheDir,
           fromOcr: payload.fromOcr === true,
           enabledIds,

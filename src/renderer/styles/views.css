@@ -4125,3 +4125,13 @@
   color: var(--muted, #aaa);
   font-size: 13px;
 }
+.generic-ref-block {
+  margin: 0 0 8px;
+}
+.generic-ref-result, .generic-ref-error {
+  margin-top: 5px;
+  color: var(--muted, #aaa);
+  font-size: 13px;
+}
+.generic-ref-result strong { color: var(--text); }
+.generic-ref-error { color: var(--bad, #e07a7a); }
