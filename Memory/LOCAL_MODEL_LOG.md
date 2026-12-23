@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.0.99: reference-style clean-state filters
+- **Task / why:** Apply clean-item false state filters after user authorized reference default policy.
+- **Changed:** `query.js` adds clean parsed-item defaults: corrupted=false (non-map, unless sanctified/toggles), mirrored=false and PoE2 sanctified=false for normal/magic/rare, fractured_item=false when not fractured. Updated Zana's Ingenuity expectation and added a clean parsed-item state regression.
+- **Verified:** full **772/772**, overlay audit **129/129**, validate 2/31 warnings, live dict 9481/9481+18459/18459 zero gaps, notes/diff clean. CI **51426249709** success; setup 183,131,513 SHA-512 matches latest.yml, portable 166,651,138, blockmap 192,370. Local NSIS 183,116,746 installed 1.0.99.0; query.js match; smoke fresh profile exit 0, `SMOKE_OK` present and no `SMOKE_FAIL`, rendererErrors [], Price 283/58 ms; state restored Regex/settings identical.
+- **Commit / push:** release **`6df6f792`**, tag **`v1.0.99`**, pushed; record follows. Release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.99.
+- **Open:** property-row defaults, composite pseudo, Mageblood. No backend change.
+
 ## 2026-12-23 — Release 1.0.98: reference-style default selection
 - **Task / why:** User authorized replacing default selection policy with the reference preset approach.
 - **Changed:** `client.js selectRareDefaultIds` now T1–T2 explicit only + all non-explicit stat families (implicits handled by existing passes) + always-on pseudo totals (elemental resistance, total life, remaining uses), retaining exclusions. `weaponAffixDefaults=false` routes non-unique weapons to same selector. Rewrote/updated default tests and docs/overlay audit checks. Unique all-on and defaultAllSelected unchanged.

@@ -11,7 +11,22 @@
   reference price-check model. Added a clean parsed-item state regression and
   updated the Zana's Ingenuity query expectation for the new `corrupted:false`
   and `fractured_item:false` filters.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **772/772**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 9481/9481 and PoE1 18459/18459, zero gaps.
+- **Release record:** release commit **`6df6f792`**; tag **`v1.0.99`**; CI
+  run [51426249709](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51426249709)
+  succeeded; release published 2026-12-23 20:10:17 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.99>. Assets: setup
+  **183,131,513 bytes** SHA-512
+  `nANlfmnHQxTkFAZQImYpjTrPrkoNI3qUMVxA6tGoMftnvujgkDHBg/tL2e4VtV1Dog2xNw7JMGAgiCyDCNsU8A==`
+  (matches latest.yml), portable **166,651,138 bytes**, blockmap **192,370**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,116,746 bytes** installed
+  1.0.99.0; packaged query.js byte-matches; fresh isolated smoke exit 0,
+  `SMOKE_OK` present, no `SMOKE_FAIL`, 0 renderer errors, Price 283/58 ms;
+  state restored Regex 2 files and settings byte-identical. No full parity
+  claim.
 
 ## Release 1.0.98 — reference-style default selection for rare, magic, map and weapon items
 

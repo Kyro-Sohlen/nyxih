@@ -1,9 +1,15 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.98** — published 2026-12-23 19:54:46 UTC; release commit **`1835378b`**, annotated tag **`v1.0.98`**. CI run **51423233685** succeeded.
-**Published assets:** `Nyxih-1.0.98-setup.exe` **183,131,114 bytes**, `Nyxih-1.0.98-portable.exe` **166,651,443 bytes**, blockmap 192,450, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.98>.
-**Installed app:** **1.0.98.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.98-setup.exe` (183,116,336 bytes). First fresh-profile smoke flaked with `SMOKE_FAIL N lens ignored a real click while the focus poll was stale`; rerun with a recreated fresh profile passed `SMOKE_OK`, `rendererErrors: []`, Price 207/49 ms. State restored after both runs, Regex byte-identical.
+**Current published release:** **Nyxih 1.0.99** — published 2026-12-23 20:10:17 UTC; release commit **`6df6f792`**, annotated tag **`v1.0.99`**. CI run **51426249709** succeeded.
+**Published assets:** `Nyxih-1.0.99-setup.exe` **183,131,513 bytes**, `Nyxih-1.0.99-portable.exe` **166,651,138 bytes**, blockmap 192,370, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.99>.
+**Installed app:** **1.0.99.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.99-setup.exe` (183,116,746 bytes). Fresh isolated smoke: exit 0, `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 283/58 ms; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.0.99: reference-style clean-state filters
+
+- Parsed clean items now send false state filters by default: `corrupted` for non-map items (unless user/sanctified overrides), `mirrored` and PoE2 `sanctified` for normal/magic/rare, and `fractured_item` when not fractured. Explicit true flags and toggles unchanged.
+- Updated `poe1-pricing` Zana's Ingenuity expectation and added a clean parsed-item state regression. **Verified:** 772/772 tests, audit 129/129, validate 2/31 warnings, live dictionaries 9481/9481 and 18459/18459 zero gaps; CI 51426249709 success; setup 183,131,513 hash matches latest.yml; local NSIS 183,116,746 installed 1.0.99.0; smoke `SMOKE_OK` verified in stdout and no SMOKE_FAIL in stderr; state restored.
+- **Remaining:** property-row enable gates, composite pseudo (attribute→life/mana), Mageblood preset. Unique default all-on remains intentional. Release notes neutral.
 
 ## 2026-12-23 — Release 1.0.98: reference-style default selection
 
