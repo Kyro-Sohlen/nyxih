@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.0.97: cluster-jewel passive-count brackets aligned
+- **Task / why:** Apply current optimal-count bracket rules to cluster jewel passive filters.
+- **Changed:** `cluster.js passiveRule`: 4→[4,5], 5 exact, 2/8/9 exact, 3/6/10/11/12 min-only; `high` pin retained. Added parity bracket regression.
+- **Verified:** full **771/771**, overlay audit **129/129**, validate 2/31 warnings, live dict 9481/9481+18459/18459 zero gaps, notes/diff clean. CI **51419323112** success; setup 183,131,319 SHA-512 matches latest.yml, portable 166,651,835, blockmap 192,393. Local NSIS 183,116,532 installed 1.0.97.0; cluster.js match; smoke fresh profile `SMOKE_OK`, rendererErrors [], Price 272/45 ms; state restored Regex/settings identical.
+- **Commit / push:** release **`5a10d75b`**, tag **`v1.0.97`**, pushed; record follows. Release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.97.
+- **Open:** default/preset policy beyond flask/charm, composite pseudo, property defaults, Mageblood. No backend change.
+
 ## 2026-12-23 — Release 1.0.96: flask enchant default gating
 - **Task / why:** Implement remaining flask default rule: enchant filters should not be default-ticked without an Enkindling enchant.
 - **Changed:** `selectRareDefaultIds` in `client.js` drops enchant-type flask groups unless `Gains no Charges during Effect` / `enchant.stat_4123533923` exists; regression added to `price-defaults.test.mjs`.

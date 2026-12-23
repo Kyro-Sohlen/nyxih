@@ -6,7 +6,21 @@
   optimal-count brackets: Large 8/9 exact, 10/11/12 minimum-only; Medium
   4 → [4,5], 5 exact, 6 minimum-only; Small 2 exact, 3 minimum-only.
 - Added bracket regression coverage across Large/Medium/Small sizes.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **771/771**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 9481/9481 and PoE1 18459/18459, zero gaps.
+- **Release record:** release commit **`5a10d75b`**; tag **`v1.0.97`**; CI
+  run [51419323112](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51419323112)
+  succeeded; release published 2026-12-23 19:35:12 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.97>. Assets: setup
+  **183,131,319 bytes** SHA-512
+  `PTI9RnFxA+Lz9608kHUdEd9vKk7ZxiDEhuPwVdw0HcMosgIrGMHwxA4qUVIuN+3l1QjZ41I6v0X7iwfafPQVlA==`
+  (matches latest.yml), portable **166,651,835 bytes**, blockmap **192,393**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,116,532 bytes** installed
+  1.0.97.0; packaged cluster.js byte-matches; fresh isolated smoke exit 0
+  `SMOKE_OK`, 0 renderer errors, Price 272/45 ms; state restored Regex
+  2 files byte-identical and settings identical. No full parity claim.
 
 ## Release 1.0.96 — flask enchant default gating
 
