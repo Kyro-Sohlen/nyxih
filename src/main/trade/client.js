@@ -2136,7 +2136,7 @@ if (group && defaultStatExcluded(group, item)) selected.delete(id);
 // Every resolved modifier on a rare/magic item must constrain the initial
 // search. Leaving unusual wording (Time-Lost/Sapphire crafted+desecrated rolls)
 // unticked makes Price Check show broad unrelated listings.
-if (/jewel/i.test(String(item.itemClass || ''))) {
+if (/jewel|flask|charm|relic/i.test(String(item.itemClass || ''))) {
   for (const id of grouped.map(groupKey)) selected.add(id);
 }
 return [...selected];
