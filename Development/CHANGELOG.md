@@ -1,5 +1,15 @@
 # Changelog
 
+## Release 1.0.75 — round 5d: visible unique-pool incompleteness warning
+
+- `uniquePoolFacts` now carries mappedCount/unmappedCount alongside complete.
+- Price Check shows a visible chip **“unique pool incomplete — N unmapped”**
+  whenever an item's stored pool still has templates without official trade
+  mappings. Tooltip explains knowledge-data gaps and that they are not guessed
+  stats. Heart pool complete (73/73) shows nothing; incomplete pools surface
+  their exact gap count without changing trade queries or dropping stats.
+- Regression asserts Heart mapped73/unmapped0 and UI incompleteness source.
+
 ## Release 1.0.74 — round 5c: whole-corpus unique knowledge regression gate
 
 - Added `test/unique-knowledge.test.mjs` covering every stored unique pool:

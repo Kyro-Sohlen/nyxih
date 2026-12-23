@@ -109,6 +109,8 @@ test('unique knowledge validation attaches pool facts and surfaces an unknown pr
   assert.equal(facts.uniquePool.matchedCount, 4);
   assert.equal(facts.uniquePool.unknownCount, 0);
   assert.equal(facts.uniquePool.complete, true);
+  assert.equal(facts.uniquePool.mappedCount, 73);
+  assert.equal(facts.uniquePool.unmappedCount, 0);
   assert.deepEqual(facts.uniquePool.rollSummary, {
     rated: 3,
     maxed: 1,
@@ -182,6 +184,8 @@ test('generic name/base reference is explicit opt-in with no filters and is labe
   assert.ok(win.includes('enabledIds: []'));
   assert.ok(view.includes("Generic reference only — not this item's price."));
   assert.ok(view.includes('data-action="generic-reference"'));
+  assert.ok(view.includes('unique pool incomplete'));
+  assert.ok(view.includes('unmappedCount'));
 });
 
 test('market summary uses explicit cached chaos-equivalent conversion only when supplied', () => {

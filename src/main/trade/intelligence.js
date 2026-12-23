@@ -93,6 +93,8 @@ function uniquePoolFacts(item, game) {
     sourceUrl: pool.sourceUrl || null,
     possibleModifierCount: pool.modifiers?.length || 0,
     acceptedTemplateCount: accepted.size,
+    mappedCount: (pool.modifiers || []).filter((modifier) => modifier.tradeStats?.length).length,
+    unmappedCount: (pool.modifiers || []).filter((modifier) => !modifier.tradeStats?.length).length,
     matchedCount: matched.length,
     unknownCount: unknown.length,
     unknown,

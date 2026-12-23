@@ -1148,6 +1148,9 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
     result.intelligence?.uniquePool?.unknownCount
       ? `<span class="chip chip-warn" title="${esc(result.intelligence.uniquePool.unknownCount)} modifier line(s) were not found in the stored ${esc(result.intelligence.uniquePool.source)} unique pool. They were still kept in the trade search — this is a knowledge-data warning, not a substitute search.">${esc(result.intelligence.uniquePool.unknownCount)} modifier${result.intelligence.uniquePool.unknownCount === 1 ? '' : 's'} not in known unique pool</span>`
       : '',
+    result.intelligence?.uniquePool && !result.intelligence.uniquePool.complete
+      ? `<span class="chip chip-warn" title="${esc(result.intelligence.uniquePool.unmappedCount)} of ${esc(result.intelligence.uniquePool.possibleModifierCount)} possible modifier templates in this stored unique pool have no official trade-stat mapping yet. They are knowledge-data gaps, not silently guessed stats.">unique pool incomplete — ${esc(result.intelligence.uniquePool.unmappedCount)} unmapped</span>`
+      : '',
     result.rarityUnion
       ? '<span class="chip" title="Two rarity searches were merged for these results. Select one rarity to use the trade-site shortcut.">rarities merged</span>'
       : '',
