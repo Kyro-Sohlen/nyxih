@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.1.4
+
+Released 2026-12-23.
+
+- **Second stat-handling audit:** fixes PoE2 class-qualified Flask/Charm durations, Overseer Strongbox/Azmeri and Tower Augmentation selectors, seven negated alternate wordings, and PoE1 all-resistance/attribute hybrid/life-mana pseudo conversions.
+
 ## Status: 1.1.3
 
 Released 2026-12-23.

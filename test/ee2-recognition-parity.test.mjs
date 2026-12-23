@@ -547,8 +547,8 @@ test('weapon/armour/flask/tablet context selectors pick EE2-exact duplicate stat
     { id: 'explicit.stat_681332047', text: '#% increased Attack Speed' },
     { id: 'explicit.stat_4052037485', text: '# to maximum Energy Shield' },
     { id: 'explicit.stat_3489782002', text: '# to maximum Energy Shield' },
-    { id: 'explicit.stat_1256719186', text: '#% increased Duration' },
-    { id: 'explicit.stat_2541588185', text: '#% increased Duration' },
+    { id: 'explicit.stat_1256719186', text: '#% increased Duration (Flask)' },
+    { id: 'explicit.stat_2541588185', text: '#% increased Duration (Charm)' },
     { id: 'explicit.stat_2162684861', text: 'Map contains an additional Essence' },
     { id: 'explicit.stat_395808938', text: 'Map contains an additional Essence' },
     { id: 'explicit.stat_2582079000', text: 'Has # Charm Slot' },
@@ -561,8 +561,9 @@ test('weapon/armour/flask/tablet context selectors pick EE2-exact duplicate stat
   assert.equal(resolve('17% increased Attack Speed', { itemClass: 'Rings' }), 'explicit.stat_681332047');
   assert.equal(resolve('+50 to maximum Energy Shield', { itemClass: 'Body Armours' }), 'explicit.stat_4052037485');
   assert.equal(resolve('+50 to maximum Energy Shield', { itemClass: 'Rings' }), 'explicit.stat_3489782002');
-  assert.equal(resolve('20% increased Duration', { itemClass: 'Flasks' }), 'explicit.stat_1256719186');
-  assert.equal(resolve('20% increased Duration', { itemClass: 'Rings' }), 'explicit.stat_2541588185');
+  assert.equal(resolve('20% increased Duration', { itemClass: 'Life Flasks' }), 'explicit.stat_1256719186');
+  assert.equal(resolve('20% increased Duration', { itemClass: 'Charms' }), 'explicit.stat_2541588185');
+  assert.equal(resolve('20% increased Duration', { itemClass: 'Rings' }), undefined);
   assert.equal(
     resolve('Map contains an additional Essence', { itemClass: 'Tablets', baseType: 'Overseer Tablet' }),
     'explicit.stat_2162684861'
@@ -573,6 +574,57 @@ test('weapon/armour/flask/tablet context selectors pick EE2-exact duplicate stat
   );
   assert.equal(resolve('Has 3 Charm Slots', { itemClass: 'Belts' }), 'explicit.stat_2582079000');
   assert.equal(resolve('Has 3 Charm Slots', { itemClass: 'Rings' }), 'explicit.stat_1416292992');
+});
+
+test('PoE2 tablet, Tower Augmentation and class-qualified duration selectors use official texts', () => {
+  const entries = [
+    { id: 'explicit.stat_1256719186', text: '#% increased Duration (Flask)' },
+    { id: 'explicit.stat_2541588185', text: '#% increased Duration (Charm)' },
+    { id: 'explicit.stat_3040603554', text: 'Map contains an additional Strongbox' },
+    { id: 'explicit.stat_3240183538', text: 'Map contains # additional Strongboxes' },
+    { id: 'explicit.stat_775597083', text: 'Map contains an additional Azmeri Spirit' },
+    { id: 'explicit.stat_358129101', text: 'Map contains # additional Azmeri Spirit' },
+    { id: 'explicit.stat_1276056105', text: '#% increased Gold found in this Area (Gold Piles)' },
+    { id: 'explicit.stat_1133965702', text: '#% increased Gold found in this Area' },
+    { id: 'explicit.stat_2306002879', text: '#% increased Rarity of Items found in Map' },
+    { id: 'explicit.stat_3917489142', text: '#% increased Rarity of Items found' },
+    { id: 'explicit.stat_57434274', text: '#% increased Experience gain' },
+    { id: 'explicit.stat_3666934677', text: '#% increased Experience gain' }
+  ];
+  const index = buildIndex([{ id: 'explicit', entries }]).byText;
+  const resolve = (text, options = {}) =>
+    resolveMod({ text, type: 'explicit' }, index, 'explicit', { game: 'poe2', ...options })?.id;
+  assert.equal(resolve('20% increased Duration', { itemClass: 'Utility Flasks' }), 'explicit.stat_1256719186');
+  assert.equal(resolve('20% increased Duration', { itemClass: 'Charms' }), 'explicit.stat_2541588185');
+  assert.equal(
+    resolve('Map contains an additional Strongbox', { itemClass: 'Waystones', baseType: 'Strand' }),
+    'explicit.stat_3240183538'
+  );
+  assert.equal(
+    resolve('Map contains an additional Strongbox', {
+      itemClass: 'Tablets',
+      baseType: 'Overseer Tablet'
+    }),
+    'explicit.stat_3040603554'
+  );
+  assert.equal(
+    resolve('Map contains an additional Azmeri Spirit', { itemClass: 'Waystones' }),
+    'explicit.stat_358129101'
+  );
+  assert.equal(
+    resolve('Map contains an additional Azmeri Spirit', {
+      itemClass: 'Tablets',
+      baseType: 'Overseer Tablet'
+    }),
+    'explicit.stat_775597083'
+  );
+  const tower = { itemClass: 'TowerAugmentation' };
+  assert.equal(resolve('10% increased Gold found in this Area', tower), 'explicit.stat_1276056105');
+  assert.equal(resolve('10% increased Gold found in this Area', { itemClass: 'Waystones' }), 'explicit.stat_1133965702');
+  assert.equal(resolve('10% increased Rarity of Items found', tower), 'explicit.stat_2306002879');
+  assert.equal(resolve('10% increased Rarity of Items found', { itemClass: 'Waystones' }), 'explicit.stat_3917489142');
+  assert.equal(resolve('10% increased Experience gain', tower), 'explicit.stat_57434274');
+  assert.equal(resolve('10% increased Experience gain', { itemClass: 'Waystones' }), 'explicit.stat_3666934677');
 });
 
 test('Recover Mana on Kill selects Shield vs Jewel-suffixed official stat by context', () => {
@@ -826,4 +878,89 @@ test('socketed support wording keeps its requested source family', () => {
   assert.equal(resolve('implicit'), 'implicit.effect_test_support');
   assert.equal(resolve('scourge'), 'scourge.effect_test_support');
   assert.equal(resolve('explicit'), 'explicit.effect_test_support');
+});
+
+test('PoE1 pseudo totals cover all-resistance and attribute conversions', () => {
+  const pseudoText = {
+    'pseudo.pseudo_total_elemental_resistance': '+#% total Elemental Resistance',
+    'pseudo.pseudo_total_chaos_resistance': '+#% total Chaos Resistance',
+    'pseudo.pseudo_total_life': '+# total maximum Life',
+    'pseudo.pseudo_total_mana': '+# total maximum Mana',
+    'pseudo.pseudo_total_strength': '+# total Strength',
+    'pseudo.pseudo_total_dexterity': '+# total Dexterity',
+    'pseudo.pseudo_total_intelligence': '+# total Intelligence',
+    'pseudo.pseudo_total_all_attributes': '+# total to all Attributes'
+  };
+  const stats = {
+    byId: new Map(Object.entries(pseudoText).map(([id, text]) => [id, { text }]))
+  };
+  let seq = 0;
+  const mod = (text, value) => ({
+    mod: { text: text.replace('#', value), values: [value], type: 'explicit', label: 'explicit' },
+    stat: { id: `explicit.test_${seq++}`, text, type: 'explicit' }
+  });
+  const rolls = (resolutions) =>
+    Object.fromEntries(
+      groupFilters(resolutions, stats, { pseudo: true, game: 'poe1' }).map((group) => [
+        group.id,
+        group.roll
+      ])
+    );
+
+  const allRes = rolls([
+    mod('+#% to All Resistances', 20),
+    mod('+#% to Cold Resistance', 30)
+  ]);
+  assert.equal(allRes['pseudo.pseudo_total_elemental_resistance'], 90);
+  assert.equal(allRes['pseudo.pseudo_total_chaos_resistance'], 20);
+
+  const fireChaos = rolls([
+    mod('+#% to Fire and Chaos Resistances', 20),
+    mod('+#% to Cold Resistance', 30)
+  ]);
+  assert.equal(fireChaos['pseudo.pseudo_total_elemental_resistance'], 50);
+  assert.equal(fireChaos['pseudo.pseudo_total_chaos_resistance'], 20);
+
+  const life = rolls([
+    mod('+# to maximum Life', 80),
+    mod('+# to Strength', 20),
+    mod('+# to maximum Mana', 30),
+    mod('+# to Intelligence', 10)
+  ]);
+  assert.equal(life['pseudo.pseudo_total_life'], 90, '80 life + 20 strength * 0.5');
+  assert.equal(life['pseudo.pseudo_total_mana'], 35, '30 mana + 10 intelligence * 0.5');
+
+  const attributes = rolls([
+    mod('+# to all Attributes', 20),
+    mod('+# to Strength', 30)
+  ]);
+  assert.equal(attributes['pseudo.pseudo_total_strength'], 50, '30 strength + 20 all attributes');
+  assert.ok(
+    Object.keys(attributes).some((id) => id.startsWith('explicit.test_')),
+    'the All Attributes raw source remains'
+  );
+});
+
+test('EE2 negated alternate wordings resolve with negative rolls', () => {
+  const cases = [
+    ['enchant', 'enchant.stat_762600725', '# Life gained when you Block', 'Lose 10 Life when you Block'],
+    ['enchant', 'enchant.stat_2122183138', '# Mana gained when you Block', 'Lose 10 Mana when you Block'],
+    ['explicit', 'explicit.stat_2023107756', 'Recover #% of maximum Life on Kill', 'Lose 10% of maximum Life on Kill'],
+    ['explicit', 'explicit.stat_2653955271', 'Damage Penetrates #% Fire Resistance', 'Your Hits treat Fire Resistance as 10% higher than actual value'],
+    ['explicit', 'explicit.stat_821021828', 'Grants # Life per Enemy Hit', 'Removes 10 of your Life per Enemy Hit'],
+    ['explicit', 'explicit.stat_2267564181', 'Require # additional enemies to be Surrounded', 'Require 10 fewer enemies to be Surrounded'],
+    ['explicit', 'explicit.stat_1373370443', 'Skills have a #% longer Perfect Timing window', 'Skills have a 10% shorter Perfect Timing window']
+  ];
+  const groups = new Map();
+  for (const [type, id, official] of cases) {
+    if (!groups.has(type)) groups.set(type, { id: type, entries: [] });
+    groups.get(type).entries.push({ id, text: official });
+  }
+  const index = buildIndex([...groups.values()]).byText;
+  for (const [type, id, , printed] of cases) {
+    const mod = { text: printed, type };
+    const stat = resolveMod(mod, index, type, { game: 'poe2', exactOnly: true });
+    assert.equal(stat?.id, id, printed);
+    assert.deepEqual(mod.values, [-10], `${printed} keeps the negated roll`);
+  }
 });

@@ -132,6 +132,35 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   respects the requested source family (implicit/scourge instead of always
   falling back to explicit).
 
+## Second stat-handling re-audit (1.1.4)
+
+- **PoE2 class-qualified durations fixed:** Flask and Charm prints of
+  `#% increased Duration` now look up the official `(Flask)` / `(Charm)`
+  templates and select the correct id by item class (`Life Flasks`, `Utility
+  Flasks`, `Charms`). Other classes no longer borrow the Charm id. The old
+  synthetic test had used fake bare texts; it now uses the authentic official
+  suffixed templates.
+- **PoE2 tablet selectors completed:** non-Overseer `Map contains an additional
+  Strongbox` / `Azmeri Spirit` now resolve to the bulk-count stats
+  (`3240183538` / `358129101`); Overseer Tablets keep the powerful-map-boss
+  twins (`3040603554` / `775597083`).
+- **PoE2 Tower Augmentation selectors added:** Tower Augmentation items select
+  the map-specific Experience/Gold/Rarity stats (`57434274` / `1276056105` /
+  `2306002879`), while ordinary map items use the general twins.
+- **PoE2 negated alternate wordings:** added six EE2 negate matchers plus the
+  Mana-on-Block twin — Lose Life/Mana on Block, Lose maximum Life on Kill,
+  "treat Fire/Cold/Lightning Resistance as higher", Removes Life per Enemy Hit,
+  fewer enemies to be Surrounded, and shorter Perfect Timing window. They
+  resolve to the official positive-wording stat with a negative roll.
+  55 further EE2 negate matchers (mostly map-mod alternate wordings) still
+  miss exactly and fail visibly as unmatched rather than being mis-signed.
+- **PoE1 pseudo totals:** `+#% to All Resistances` now contributes 3× to
+  total Elemental Resistance and 1× to total Chaos Resistance; single-element
+  + Chaos hybrids contribute to both pseudo totals; all-Attributes and
+  Strength/Dexterity/Intelligence hybrids feed the individual attribute
+  totals; PoE1 Strength/Intelligence now add 0.5 Life/Mana per point to total
+  Life/Mana when the direct stat exists (PoE2 keeps the 2× multipliers).
+
 ## Open parity gaps after this audit
 
 - **Default selection now follows the reference exact policy for rare/magic

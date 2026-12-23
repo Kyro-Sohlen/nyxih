@@ -25,6 +25,8 @@ const PSEUDO_RULES = [
   { id: 'pseudo.pseudo_total_strength', match: /to Strength$/i, factor: 1 },
   { id: 'pseudo.pseudo_total_dexterity', match: /to Dexterity$/i, factor: 1 },
   { id: 'pseudo.pseudo_total_intelligence', match: /to Intelligence$/i, factor: 1 },
+  { id: 'pseudo.pseudo_total_strength', match: /to Strength and (?:Dexterity|Intelligence)$/i, factor: 1 },
+  { id: 'pseudo.pseudo_total_dexterity', match: /to Dexterity and Intelligence$/i, factor: 1 },
   { id: 'pseudo.pseudo_total_all_attributes', match: /to all Attributes$/i, factor: 1 },
   { id: 'pseudo.pseudo_increased_energy_shield', match: /^#% increased maximum Energy Shield$/i, factor: 1 },
   { id: 'pseudo.pseudo_increased_movement_speed', match: /^#% increased Movement Speed$/i, factor: 1 },
@@ -35,6 +37,11 @@ const PSEUDO_RULES = [
   {
     id: 'pseudo.pseudo_total_elemental_resistance',
     match: /to all Elemental Resistances?$/i,
+    factor: 3
+  },
+  {
+    id: 'pseudo.pseudo_total_elemental_resistance',
+    match: /to All Resistances$/i,
     factor: 3
   },
   {
@@ -91,9 +98,66 @@ function attributePseudoContributions(statText) {
   return contributions;
 }
 
+/**
+ * Additional pseudo targets for a source stat that mainly feeds another pseudo.
+ * Awakened PoE Trade treats all-attributes, attribute hybrids and all-resistance
+ * hybrids this way. Resistances carry `create` because their secondary pseudo
+ * may have no primary contributor (e.g. all-res also feeds total chaos).
+ */
+function secondaryPseudoContributions(statText, game = 'poe2') {
+  const text = String(statText || '').trim();
+  if (EXCLUDED_FROM_PSEUDO.test(text)) return [];
+  const primary = pseudoFor(text);
+  const contributions = [];
+  const add = (id, factor, create = false) => {
+    if (primary && primary.id === id) return;
+    if (!contributions.some((entry) => entry.id === id)) {
+      contributions.push({ id, factor, ...(create ? { create: true } : {}) });
+    }
+  };
+  const lower = text.toLowerCase().replace(/^\+\s*/, '');
+  const hasStrength =
+    lower === '# to strength' ||
+    lower === '# to all attributes' ||
+    lower === '# to strength and dexterity' ||
+    lower === '# to strength and intelligence';
+  const hasDexterity =
+    lower === '# to dexterity' ||
+    lower === '# to all attributes' ||
+    lower === '# to strength and dexterity' ||
+    lower === '# to dexterity and intelligence';
+  const hasIntelligence =
+    lower === '# to intelligence' ||
+    lower === '# to all attributes' ||
+    lower === '# to strength and intelligence' ||
+    lower === '# to dexterity and intelligence';
+  if (hasStrength) {
+    add('pseudo.pseudo_total_strength', 1);
+    add('pseudo.pseudo_total_life', game === 'poe1' ? 0.5 : 2);
+  }
+  if (hasDexterity) add('pseudo.pseudo_total_dexterity', 1);
+  if (hasIntelligence) {
+    add('pseudo.pseudo_total_intelligence', 1);
+    add('pseudo.pseudo_total_mana', game === 'poe1' ? 0.5 : 2);
+  }
+  if (/to All Resistances$/i.test(text)) {
+    add('pseudo.pseudo_total_chaos_resistance', 1, true);
+  }
+  if (/to (?:Fire|Cold|Lightning) and Chaos Resistances?$/i.test(text)) {
+    add('pseudo.pseudo_total_elemental_resistance', 1, true);
+  }
+  return contributions;
+}
+
 /** "+#% total Attack Speed" + 7 → "+7% total Attack Speed" */
 function withValue(statText, value) {
   return String(statText || '').replace('#', value);
 }
 
-module.exports = { pseudoFor, attributePseudoContributions, withValue, PSEUDO_RULES };
+module.exports = {
+  pseudoFor,
+  attributePseudoContributions,
+  secondaryPseudoContributions,
+  withValue,
+  PSEUDO_RULES
+};

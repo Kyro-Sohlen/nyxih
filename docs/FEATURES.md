@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.1.3 (2026-12-23)
+**Status:** current as of 1.1.4 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.1.4 highlights (2026-12-23)
+
+- **Second stat-handling audit:** class-qualified Flask/Charm duration
+  templates; Overseer Strongbox/Azmeri and Tower Augmentation selectors;
+  seven negated alternate wordings; and PoE1 All-Resistance/attribute-hybrid
+  and life/mana pseudo conversions.
 
 ## 1.1.3 highlights (2026-12-23)
 

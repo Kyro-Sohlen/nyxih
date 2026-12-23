@@ -1,5 +1,26 @@
 # Changelog
 
+## Release 1.1.4 — second stat-handling audit: context selectors, negated wordings and PoE1 pseudo totals
+
+- **PoE2 class-qualified durations:** `#% increased Duration` now looks up the
+  official `(Flask)` / `(Charm)` templates; only flasks and Charms resolve to
+  their respective ids.
+- **PoE2 context selectors:** added Overseer Strongbox/Azmeri Spirits vs
+  ordinary bulk-count stats, and Tower Augmentation Gold/Rarity/Experience
+  stats vs general twins.
+- **PoE2 negated wordings:** added EE2 negate matchers for Lose Life/Mana when
+  you Block, Lose maximum Life on Kill, "treat Fire/Cold/Lightning Resistance
+  as higher", Removes Life per Enemy Hit, fewer enemies to be Surrounded and
+  shorter Perfect Timing window. They resolve to the positive official stat
+  with a negative roll. 55 further map-heavy negate matchers remain exact
+  misses and stay visibly unmatched (not mis-signed).
+- **PoE1 pseudo totals:** All Resistances now contributes 3× to total
+  Elemental and 1× to total Chaos; elemental+Chaos hybrids feed both totals;
+  all-Attributes and attribute hybrids feed individual attribute totals;
+  Strength/Intelligence add 0.5 Life/Mana in PoE1 (2× remains PoE2-only).
+- Added context, negated-wording and PoE1 pseudo regressions. **Verification
+  and release record appended below.** No full parity claim.
+
 ## Release 1.1.3 — stat-handling double-check and official-template round-trip audit
 
 - Ran every cached official stat template through the exact resolver in its own

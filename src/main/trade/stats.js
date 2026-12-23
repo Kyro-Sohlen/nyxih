@@ -254,6 +254,42 @@ function wordedValueStat(text) {
       value: 100
     };
   }
+  // EE2's negate matchers: the printed wording is the opposite of the official
+  // trade stat, so the numeric roll is sent negated.
+  const negated = [
+    [
+      /^Lose (\d+(?:\.\d+)?) Life when you Block$/i,
+      (m) => ({ text: '# Life gained when you Block', value: -Number(m[1]) })
+    ],
+    [
+      /^Lose (\d+(?:\.\d+)?) Mana when you Block$/i,
+      (m) => ({ text: '# Mana gained when you Block', value: -Number(m[1]) })
+    ],
+    [
+      /^Lose (\d+(?:\.\d+)?)% of maximum Life on Kill$/i,
+      (m) => ({ text: 'Recover #% of maximum Life on Kill', value: -Number(m[1]) })
+    ],
+    [
+      /^Your Hits treat (Fire|Cold|Lightning) Resistance as (\d+(?:\.\d+)?)% higher than actual value$/i,
+      (m) => ({ text: `Damage Penetrates #% ${m[1]} Resistance`, value: -Number(m[2]) })
+    ],
+    [
+      /^Removes (\d+(?:\.\d+)?) of your Life per Enemy Hit$/i,
+      (m) => ({ text: 'Grants # Life per Enemy Hit', value: -Number(m[1]) })
+    ],
+    [
+      /^Require (\d+(?:\.\d+)?) fewer enemies to be Surrounded$/i,
+      (m) => ({ text: 'Require # additional enemies to be Surrounded', value: -Number(m[1]) })
+    ],
+    [
+      /^Skills have a (\d+(?:\.\d+)?)% shorter Perfect Timing window$/i,
+      (m) => ({ text: 'Skills have a #% longer Perfect Timing window', value: -Number(m[1]) })
+    ]
+  ];
+  for (const [pattern, build] of negated) {
+    const hit = pattern.exec(value);
+    if (hit) return build(hit);
+  }
   return null;
 }
 
@@ -566,13 +602,31 @@ function contextualStatHash(text, options = {}) {
   };
   if (armourTwins[normalized]) return armourTwins[normalized][armourClass ? 0 : 1];
   if (normalized === '#% increased duration') {
-    return /^(?:flasks?|charms?)$/i.test(classText) ? '1256719186' : '2541588185';
+    if (/flasks?$/i.test(classText)) return '1256719186';
+    if (/^charms?$/i.test(classText)) return '2541588185';
+    return null;
   }
   if (normalized === 'map contains an additional essence') {
     return /overseer tablet/i.test(String(options.baseType || '')) ? '2162684861' : '395808938';
   }
   if (normalized === 'map contains an additional shrine') {
     return /overseer tablet/i.test(String(options.baseType || '')) ? '3042527515' : '1468737867';
+  }
+  if (normalized === 'map contains an additional strongbox') {
+    return /overseer tablet/i.test(String(options.baseType || '')) ? '3040603554' : '3240183538';
+  }
+  if (normalized === 'map contains an additional azmeri spirit') {
+    return /overseer tablet/i.test(String(options.baseType || '')) ? '775597083' : '358129101';
+  }
+  const towerAugmentation = /^toweraugment(?:ation)?$/i.test(classText);
+  if (normalized === '#% increased experience gain') {
+    return towerAugmentation ? '57434274' : '3666934677';
+  }
+  if (normalized === '#% increased rarity of items found' && towerAugmentation) {
+    return '2306002879';
+  }
+  if (normalized === '#% increased gold found in this area' && towerAugmentation) {
+    return '1276056105';
   }
   if (/^has # charm slots?$/.test(normalized)) {
     return /^belts?$/i.test(classText) ? '2582079000' : '1416292992';
@@ -780,6 +834,51 @@ function resolveMod(mod, index, prefer = null, options = {}) {
       ...(resolvedByContext || alternatives.length < 2 ? {} : { alternatives })
     };
   };
+  // Class-qualified official duration templates: flasks and charms both print
+  // "#% increased Duration", but the trade stats carry " (Flask)" / " (Charm)".
+  {
+    const normalized = normalizeText(mod.text);
+    const classText = String(options.itemClass || '');
+    let qualifier = null;
+    if (normalized === '#% increased duration') {
+      if (/flasks?$/i.test(classText)) qualifier = ' (Flask)';
+      else if (/^charms?$/i.test(classText)) qualifier = ' (Charm)';
+    }
+    if (qualifier) {
+      const hit = chooseExact(index.get(normalizeText(`${mod.text}${qualifier}`)) || []);
+      if (hit) return finish(hit);
+    }
+  }
+  // Tower Augmentation area mods use different trade stats from ordinary map
+  // mods; two of them only exist in the official table with a qualifier.
+  if (/^toweraugment(?:ation)?$/i.test(String(options.itemClass || ''))) {
+    const normalized = normalizeText(mod.text);
+    const towerText =
+      normalized === '#% increased gold found in this area'
+        ? '#% increased Gold found in this Area (Gold Piles)'
+        : normalized === '#% increased rarity of items found'
+          ? '#% increased Rarity of Items found in Map'
+          : null;
+    if (towerText) {
+      const hit = chooseExact(index.get(normalizeText(towerText)) || []);
+      if (hit) return finish(hit);
+    }
+  }
+  // Non-Overseer maps use the "contains # additional ..." bulk-count stat,
+  // which cannot be reached from the singular printed wording by literal key.
+  if (!/overseer tablet/i.test(String(options.baseType || ''))) {
+    const normalized = normalizeText(mod.text);
+    const bulkText =
+      normalized === 'map contains an additional strongbox'
+        ? 'Map contains # additional Strongboxes'
+        : normalized === 'map contains an additional azmeri spirit'
+          ? 'Map contains # additional Azmeri Spirit'
+          : null;
+    if (bulkText) {
+      const hit = chooseExact(index.get(normalizeText(bulkText)) || []);
+      if (hit) return finish(hit);
+    }
+  }
   // Deflection wording changed in the game UI: current items print
   // "#% to amount of Damage Prevented by Deflection" while the official trade
   // stat is still "Prevent #% of Damage from Deflected Hits". Keep the signed

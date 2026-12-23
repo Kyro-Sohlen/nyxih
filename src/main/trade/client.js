@@ -32,7 +32,7 @@ const { getItemIntelligence } = require('./intelligence');
 const { summarizeComparableRolls } = require('./comparable-rolls');
 const { categoryFor, isEquipment, isEndgameClass, normalizeClass } = require('./categories');
 const { weaponKind } = require('./weapon-types');
-const { pseudoFor, attributePseudoContributions, withValue } = require('./pseudo');
+const { pseudoFor, secondaryPseudoContributions, withValue } = require('./pseudo');
 const { loadItems, baseFromName, loadCurrencyIcons, loadStaticData, currencyIdFor, currencyMetaFor } = require('./items-data');
 const { ninjaPrice, ninjaChaosRates, readCachedNinjaChaosRates } = require('./ninja');
 const {
@@ -2278,11 +2278,9 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
       if (rule && stats.byId.has(rule.id)) {
         pseudoCounts.set(rule.id, (pseudoCounts.get(rule.id) || 0) + 1);
       }
-      if (game === 'poe2') {
-        for (const contribution of attributePseudoContributions(stat.text)) {
-          if (!stats.byId.has(contribution.id)) continue;
-          pseudoCounts.set(contribution.id, (pseudoCounts.get(contribution.id) || 0) + 1);
-        }
+      for (const contribution of secondaryPseudoContributions(stat.text, game)) {
+        if (!stats.byId.has(contribution.id)) continue;
+        pseudoCounts.set(contribution.id, (pseudoCounts.get(contribution.id) || 0) + 1);
       }
     }
   }
@@ -2302,7 +2300,10 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
       pseudoRule?.id === 'pseudo.pseudo_total_life' &&
       mod.type !== 'explicit';
     const alwaysAggregate =
-      pseudoRule?.id === 'pseudo.pseudo_total_elemental_resistance' || sourceSpecificLife;
+      pseudoRule?.id === 'pseudo.pseudo_total_elemental_resistance' ||
+      (pseudoRule?.id === 'pseudo.pseudo_total_chaos_resistance' &&
+        /to (?:Fire|Cold|Lightning) and Chaos Resistances?$/i.test(stat.text)) ||
+      sourceSpecificLife;
     const pseudoId =
       pseudoRule &&
       stats.byId.has(pseudoRule.id) &&
@@ -2374,13 +2375,33 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
     if (stat.confidence === 'ocr-fuzzy') group.fuzzy = true;
   }
 
-  if (usePseudoGrouping && game === 'poe2') {
+  if (usePseudoGrouping) {
     for (const { mod, stat } of resolutions) {
       if (!stat) continue;
       if (mod.type === 'rune' || mod.label === 'rune' || String(stat.id).startsWith('rune.')) continue;
-      for (const contribution of attributePseudoContributions(stat.text)) {
-        const group = groups.get(contribution.id);
-        if (!group) continue;
+      for (const contribution of secondaryPseudoContributions(stat.text, game)) {
+        let group = groups.get(contribution.id);
+        if (!group) {
+          if (!contribution.create) continue;
+          const targetStat = stats.byId.get(contribution.id);
+          if (!targetStat) continue;
+          group = {
+            id: contribution.id,
+            key: contribution.id,
+            pseudo: true,
+            aggregatedExplicit: false,
+            text: targetStat.text,
+            display: null,
+            tier: null,
+            mercenary: null,
+            linkGroup: null,
+            rolls: [],
+            bands: [],
+            parts: [],
+            mods: []
+          };
+          groups.set(contribution.id, group);
+        }
         const matchedRolls = tradeStatRolls(mod.text, stat.text);
         const values = matchedRolls.length
           ? matchedRolls
@@ -2397,6 +2418,7 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
             max: mod.bounds.max * contribution.factor
           });
         }
+        if (Array.isArray(mod.parts) && mod.parts.length) group.parts.push(...mod.parts);
         group.mods.push(mod);
       }
     }
