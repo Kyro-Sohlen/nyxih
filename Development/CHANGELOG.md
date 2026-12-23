@@ -14,7 +14,22 @@
   `explicit.stat_3552135623` and preserves the signed -10 roll. Added the
   reported clipboard as `test/fixtures/items/the-biting-gale.txt` and a preview
   regression (no unmatched rows, `min`/`roll` = -10).
-- **Verification and release record appended below.**
+- **Verification (pre-release):** full suite **768/768**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 9481/9481 and PoE1 18459/18459, zero gaps. Both reported
+  clipboard texts were added as fixtures and pass preview regressions.
+- **Release record:** release commit **`add1089f`**; tag **`v1.0.94`**; CI
+  run [51411811355](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51411811355)
+  succeeded; release published 2026-12-23 18:58:25 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.94>. Assets: setup
+  **183,130,855 bytes** SHA-512
+  `KmiIzIPbjAAh+Qy0RNjJeb1PSAoqQmlwsfoIjOic21oxkx+ie+T20d6xSXNfl2wjhKsZbjVbCDoXUyv9GsF1vw==`
+  (matches latest.yml), portable **166,651,273 bytes**, blockmap **192,412**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,116,080 bytes** installed
+  1.0.94.0; packaged stats.js/client.js byte-match; fresh isolated smoke exit 0
+  `SMOKE_OK`, 0 renderer errors, Price 306/53 ms; state restored Regex
+  2 files byte-identical and settings identical. No full parity claim.
 
 ## Release 1.0.93 — normal Charm implicit filters default-enabled
 

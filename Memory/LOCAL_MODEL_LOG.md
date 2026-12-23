@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.0.94: Idol of Uldurn Spirit context + The Biting Gale Deflection wording
+- **Task / why:** User reported two real items: Idol of Uldurn amulet chooses wrong increased Spirit stat and finds nothing; The Biting Gale's `-10% to amount of Damage Prevented by Deflection` is unmatched.
+- **Changed:** `client.js` matrix hint must not override `contextualStatHash`; `stats.js` exports contextualStatHash and adds Deflection wording alias to explicit.stat_3552135623 preserving negative roll. Added both reported fixtures and preview regressions.
+- **Verified:** full **768/768**, overlay audit **129/129**, validate 2/31 warnings, live dict 9481/9481+18459/18459 zero gaps, notes/diff clean. CI **51411811355** success; setup 183,130,855 SHA-512 matches latest.yml, portable 166,651,273, blockmap 192,412. Local NSIS 183,116,080 installed 1.0.94.0; stats/client match; smoke fresh profile `SMOKE_OK`, rendererErrors [], Price 306/53 ms; state restored Regex/settings identical.
+- **Commit / push:** release **`add1089f`**, tag **`v1.0.94`**, pushed; record follows. Release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.94.
+- **Open:** default/preset policy, composite pseudo, category details, Mageblood. No backend change.
+
 ## 2026-12-23 — Release 1.0.93: normal Charm implicit filters default-enabled
 - **Task / why:** Close category-default gap: normal PoE2 Charm implicit filters were unticked.
 - **Changed:** `client.js` `isCharm` default branch enables all resolved charm rows (other defaults unchanged); real-cache Thawing Charm regression in parity test.

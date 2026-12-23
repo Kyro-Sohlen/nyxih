@@ -1,9 +1,17 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.93** — published 2026-12-23 18:44:04 UTC; release commit **`32da55a1`**, annotated tag **`v1.0.93`**. CI run **51409288068** succeeded.
-**Published assets:** `Nyxih-1.0.93-setup.exe` **183,129,534 bytes**, `Nyxih-1.0.93-portable.exe` **166,652,778 bytes**, blockmap 192,411, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.93>.
-**Installed app:** **1.0.93.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.93-setup.exe` (183,114,654 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.0.94** — published 2026-12-23 18:58:25 UTC; release commit **`add1089f`**, annotated tag **`v1.0.94`**. CI run **51411811355** succeeded.
+**Published assets:** `Nyxih-1.0.94-setup.exe` **183,130,855 bytes**, `Nyxih-1.0.94-portable.exe` **166,651,273 bytes**, blockmap 192,412, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.94>.
+**Installed app:** **1.0.94.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.94-setup.exe` (183,116,080 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.0.94: Idol of Uldurn Spirit context + The Biting Gale Deflection wording
+
+- **Idol of Uldurn**: unique-data `matrix.tradeStatId` (Sceptre twin `explicit.stat_3984865854`) overrode context selection for Amulet `13% increased Spirit`. `resolveModEntry` now ignores a matrix hint that conflicts with `contextualStatHash`; Spirit resolves the non-Sceptre `explicit.stat_1416406066` (EE2 select group).
+- **The Biting Gale**: `-10% to amount of Damage Prevented by Deflection` now aliases official `Prevent #% of Damage from Deflected Hits` (`explicit.stat_3552135623`) preserving signed roll; filter min/roll -10, no unmatched.
+- Added reported texts as fixtures `idol-of-uldurn.txt`, `the-biting-gale.txt` and preview regressions. Live audit refreshed: PoE2 9481/9481, PoE1 18459/18459, zero gaps.
+- **Verified:** 768/768 tests, audit 129/129, validate 2/31 known warnings; CI 51411811355 success; setup 183,130,855 hash matches latest.yml; local NSIS 183,116,080 installed 1.0.94.0; smoke fresh profile `SMOKE_OK`, 0 renderer errors, Price 306/53 ms; state restored Regex/settings identical.
+- **Release notes:** neutral; no other app names. No full parity claim.
 
 ## 2026-12-23 — Release 1.0.93: normal Charm implicit filters default-enabled
 
