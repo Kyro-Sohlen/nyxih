@@ -152,7 +152,8 @@ test('worded fixed values resolve to their official 100% chance stats', () => {
       entries: [
         { id: 'explicit.stat_test_poison', text: '#% chance to Poison on Hit' },
         { id: 'explicit.stat_test_avoid_cold', text: '#% chance to Avoid Cold Damage from Hits' },
-        { id: 'explicit.stat_test_fork', text: 'Projectiles have #% chance to Fork' }
+        { id: 'explicit.stat_test_fork', text: 'Projectiles have #% chance to Fork' },
+        { id: 'explicit.stat_test_trigger', text: '#% chance for Trigger skills to refund half of Energy Spent' }
       ]
     },
     {
@@ -177,6 +178,10 @@ test('worded fixed values resolve to their official 100% chance stats', () => {
   const fork = { text: 'Projectiles Fork', type: 'explicit', values: [] };
   assert.equal(resolveMod(fork, index, 'explicit', { game: 'poe2' })?.id, 'explicit.stat_test_fork');
   assert.deepEqual(fork.values, [100]);
+
+  const trigger = { text: 'Trigger skills refund half of Energy spent', type: 'explicit', values: [] };
+  assert.equal(resolveMod(trigger, index, 'explicit', { game: 'poe2' })?.id, 'explicit.stat_test_trigger');
+  assert.deepEqual(trigger.values, [100]);
 });
 
 test('EE2 context selectors choose the exact Spirit, Dazes and Shrine stat twin', () => {

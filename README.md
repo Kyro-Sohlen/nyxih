@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.90
+
+Released 2026-12-23.
+
+- **Completed the EE2 100%-chance worded aliases:** added the remaining common fixed-value wordings for trigger/charge effects, mana-cost conversion, Infusion interactions, map Breach/Abyss variants, monster charge theft and related stats.
+
 ## Status: 1.0.89
 
 Released 2026-12-23.

@@ -225,7 +225,24 @@ function wordedValueStat(text) {
     ['map contains four additional abysses', 'Map has #% chance to contain four additional Abysses'],
     ['map contains three additional breaches', 'Map has #% chance to contain three additional Breaches'],
     ['abyss cracks spawn all monsters as at least magic', 'Abyss Cracks have #% chance to spawn all Monsters as at least Magic'],
-    ['abyss pits spawn all monsters as at least magic', 'Abyss Pits have #% chance to spawn all Monsters as at least Magic']
+    ['abyss pits spawn all monsters as at least magic', 'Abyss Pits have #% chance to spawn all Monsters as at least Magic'],
+    ['skills to retain 40% of glory on use', '#% chance for Skills to retain 40% of Glory on use'],
+    ['trigger skills refund half of energy spent', '#% chance for Trigger skills to refund half of Energy Spent'],
+    ['your keys to upgrade on completing a floor', '#% chance for each of your Keys to upgrade on completing a Floor'],
+    ['shocking enemies creates shocked ground', '#% chance on Shocking Enemies to created Shocked Ground'],
+    ['aggravate bleeding on targets you critically hit with attacks', '#% chance to Aggravate Bleeding on targets you Critically Hit with Attacks'],
+    ['cannot gain afflictions', '#% chance to Avoid gaining an Affliction'],
+    ['when collecting an elemental infusion, gain an additional elemental infusion of the same type', '#% chance when collecting an Elemental Infusion to gain an additional Elemental Infusion of the same type'],
+    ['when collecting an elemental infusion, gain another different elemental infusion', '#% chance when collecting an Elemental Infusion to gain another different Elemental Infusion'],
+    ['benefits from consuming frenzy charges for your skills are doubled', 'Benefits from consuming Frenzy Charges for your Skills have #% chance to be doubled'],
+    ['areas which contain breaches contain an additional breach', 'Map has #% chance to contain an additional Breach'],
+    ['your maps which contain breaches contain an additional breach', 'Map has #% chance to contain an additional Breach'],
+    ['area contains four additional abysses', 'Map has #% chance to contain four additional Abysses'],
+    ['areas which contain breaches contain three additional breaches', 'Map has #% chance to contain three additional Breaches'],
+    ['your maps which contain breaches contain three additional breaches', 'Map has #% chance to contain three additional Breaches'],
+    ['monsters steal power, frenzy and endurance charges on hit', 'Monsters have #% chance to steal Power, Frenzy and Endurance charges on Hit'],
+    ['projectile attacks fire two additional projectiles while moving', 'Projectile Attacks have a #% chance to fire two additional Projectiles while moving'],
+    ['skills from corrupted gems have mana costs converted to life costs', 'Skills from Corrupted Gems have #% of Mana Costs Converted to Life Costs']
   ]);
   const hit = fixed.get(value.toLowerCase());
   if (hit) return { text: hit, value: 100 };

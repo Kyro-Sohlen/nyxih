@@ -60,9 +60,9 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   Jewel-suffixed twin;
 - common worded fixed values (`Always Poison on Hit`, `Blind Enemies on Hit`,
   `Avoid <element> Damage from Hits`, `Gain a Power Charge on Critical Hit`)
-  and a wider set of EE2 100%-chance aliases (Maim, Fork, Exposure, charge
-  gain, damage reduction, Breach/Abyss map chance wording and others) resolve
-  to their official stat with value 100;
+  and the remaining EE2 English 100%-chance wording aliases (Maim, Fork,
+  Exposure, charge gain, damage reduction, map Breach/Abyss wording, Infusion
+  conversion and others) resolve to their official stat with value 100;
 - pseudo aggregation now also recognizes Strength, Dexterity, Intelligence,
   all-Attributes, increased maximum Energy Shield, increased Movement Speed
   and elemental+Chaos combination resistances (matching EE2's pseudo ids);

@@ -1,5 +1,15 @@
 # Changelog
 
+## Release 1.0.90 — completed EE2 100%-chance worded aliases
+
+- Added the remaining EE2 English 100%-chance wordings: Glory retention,
+  trigger refunds, Key upgrade, Shocking Ground, Aggravated Bleeding,
+  Affliction avoidance, Elemental Infusion conversion, doubled Frenzy benefits,
+  additional Breach/Abyss variants, monster charge theft, projectile volleys
+  and corrupted-gem mana cost conversion.
+- Added a synthetic trigger-refund alias regression.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.0.89 — Mana on Kill Shield vs Jewel context selector
 
 - `Recover #% of maximum Mana on Kill` selects the Shield stat
