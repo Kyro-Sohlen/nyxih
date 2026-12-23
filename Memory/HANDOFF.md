@@ -1,9 +1,19 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.79** — published 2026-12-23 15:18:02 UTC; release commit **`7be9ae7c`**, annotated tag **`v1.0.79`**. CI run **51365736092** succeeded.
-**Published assets:** `Nyxih-1.0.79-setup.exe` **183,124,085 bytes**, `Nyxih-1.0.79-portable.exe` **166,646,646 bytes**, blockmap 192,413, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.79>.
-**Installed app:** **1.0.79.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.79-setup.exe` (183,109,200 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.0.80** — published 2026-12-23 15:49:46 UTC; release commit **`d38a1c13`**, annotated tag **`v1.0.80`**. CI run **51372510624** succeeded.
+**Published assets:** `Nyxih-1.0.80-setup.exe` **183,126,570 bytes**, `Nyxih-1.0.80-portable.exe` **166,650,538 bytes**, blockmap 192,445, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.80>.
+**Installed app:** **1.0.80.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.80-setup.exe` (183,111,694 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.0.80: EE2-aligned stat recognition, modifier families and category queries
+
+- User asked to audit EE2 category-by-category and for modifier positions (prefix/suffix/implicit/corrupted/desecrated/influenced). Read-only audits of EE2 parser/filters and Nyxih found the highest-impact mismatches fixed here.
+- **Literal constants:** `stats.js` now attaches a literal-preserving index to the existing by-text Map and tries masked-number keys (preferring most literal digits) before the old all-`#` key; fixes `per 10/20/25 Dexterity`, `4s/10s`, level 3/4/5 Jobs, `100%/150% Arcane Might`, Crucible tiers. Adds `(Global)` suffix and plural forms (`5 Charm Slots`).
+- **Polarity:** word variants now include `more/less`, `faster/slower`, `gain/lose` in addition to `increased/reduced`; `groupFilters` marks opposite wording negated in both directions and queries send the signed bound.
+- **Parser/families:** veiled placeholder lines under `Prefix/Suffix Modifier "Veiled"` are stored as `veiled` placeholders + counts (not fake Desecrated stats), excluded from stat resolution and sent via `misc_filters.veiled`; headerless `(enchant)` lines survive advanced headers; `(added rune)` maps to rune; Relic explicit rolls map to `sanctified`/`sanctum` family (both games), matrix lookup only accepts sanctum for that type.
+- **Categories:** PoE2 Tower/Crest Shields/Targes use dedicated `armour.towershield|crestshield|targe`; PoE1 `Memories`→`memoryline`, `Sanctified Relics`→`sanctum.relic`; cluster query uses `jewel.cluster`; PoE2 non-Trarthan crossbows get the NOT group for `implicit.stat_3663551379`.
+- **Verified:** full suite **753/753**, overlay audit **129/129**, validate 2/31 known warnings, release notes checker/diff check clean; live audit PoE2 **9477/9477**, PoE1 **18459/18459**, zero missing/stale. CI 51372510624 success; setup 183,126,570 SHA-512 matches latest.yml; installed 1.0.80.0; smoke fresh profile `SMOKE_OK`, 0 renderer errors, Price 239/43 ms; packaged files/DB match; installed module preview checks pass; state restored Regex/settings identical.
+- **Open:** default selection/preset policy differences (`defaultAllSelected`, unique/rare/map/enchant defaults, state flags), category/rarity context disambiguation for ambiguous same-text stats, advanced option text, worded fixed values, pseudo/category detail rules (cluster brackets, flask gates, property defaults, Mageblood). See `docs/EE2_PARITY_AUDIT.md`; no full parity claim, no backend change.
 
 ## 2026-12-23 — Release 1.0.79: Greentusk `Unscalable Value` three-line stat + plural wording
 

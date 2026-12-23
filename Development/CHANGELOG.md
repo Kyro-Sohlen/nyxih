@@ -33,7 +33,26 @@
   **129/129**; data validation 2 valid / 31 known warnings; release notes
   checker and `git diff --check` clean. Live dictionary audit 2026-12-23:
   PoE2 **9477/9477**, PoE1 **18459/18459**, zero missing/stale. Build,
-  install, installed smoke and CI record appended below.
+  install, installed smoke and CI record follow.
+- **Release record:** release commit **`d38a1c13`**; annotated tag
+  **`v1.0.80`**; CI run
+  [51372510624](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51372510624)
+  succeeded. GitHub release published 2026-12-23 15:49:46 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.80>. Assets: setup
+  **183,126,570 bytes** SHA-512
+  `NnoQF6/J3pHFXD2HU4hXyOOaUB9ILFkJRiHuuCzj5Oyjml9K+fTfvDBgjRbKwc5uHwaPu4EzZpLIRjlJRPFH8Q==`
+  (matches `latest.yml`), portable **166,650,538 bytes** (`MZ`), blockmap
+  **192,445 bytes**, `latest.yml` **342 bytes**. Custom notes published;
+  setup/portable URLs returned HTTP 200.
+- **Installed verification:** local setup **183,111,694 bytes** installed
+  **1.0.80.0** silently. Packaged item-parser/stats/stat-sequence/client/
+  query/categories/cluster and PoE2 DB byte-match source. Installed smoke on
+  a fresh isolated profile exited 0 with `SMOKE_OK`, `rendererErrors: []`,
+  Price Check open 239/43 ms; stderr was 24,457 bytes of benign registry-key
+  and fresh-profile icon-cache warnings. The installed module previewed
+  Greentusk with no unmatched rows, recognized the veiled placeholder and
+  resolved the Relic stat to `sanctum.stat_1200789871`. State restored:
+  settings byte-identical, Regex 2 files byte-identical.
 - **Remaining gaps are documented honestly in `docs/EE2_PARITY_AUDIT.md`:**
   default-selection/preset differences (including `defaultAllSelected`),
   context-disambiguated duplicate stats/options, worded fixed values,

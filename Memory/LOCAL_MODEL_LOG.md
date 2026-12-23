@@ -22,6 +22,14 @@
 
 ---
 
+## 2026-12-23 — Release 1.0.80: EE2-aligned recognition audit (literals, polarity, veiled, sources, categories)
+- **Task / why:** User asked to compare EE2 category-by-category and modifier positions/families with Nyxih and fix old logic. Performed read-only EE2 parser/filter audits, verified failures with probes, and implemented the high-confidence fixes.
+- **Changed:** `stats.js` literal-preserving index + numeric masking, Global/plural variants, more/less/faster/slower/gain/lose polarity; `client.js` opposite-polarity negation and source/relic/category wiring; `item-parser.js` veiled placeholders, headerless annotated lines, added-rune suffix, Relic explicit→sanctified; `query.js` veiled flag and crossbow NOT group; categories/cluster mappings; new `test/ee2-recognition-parity.test.mjs` (10 tests) plus docs/audit updates.
+- **Verified:** full **753/753**, overlay audit **129/129**, validate 2 valid/31 known warnings, notes/diff clean; live dictionaries PoE2 **9477/9477**, PoE1 **18459/18459**, zero missing/stale. CI **51372510624** success; setup 183,126,570 (SHA-512 matches latest.yml), portable 166,650,538, blockmap 192,445; custom notes/URLs 200. Local NSIS 183,111,694 installed 1.0.80.0; packaged files/DB match; installed module previews Greentusk/veiled/Relic correctly; installed smoke fresh profile `SMOKE_OK`, rendererErrors [], Price 239/43 ms; state restored Regex/settings identical.
+- **Commit / push:** release commit **`d38a1c13`**, tag **`v1.0.80`**, pushed; record commit follows. Release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.80.
+- **Open / next:** remaining gaps in `docs/EE2_PARITY_AUDIT.md`: default/preset selection differences, context-aware duplicate stat selection, advanced option text/worded fixed values, pseudo/category detail rules and Mageblood. No full parity claim; no backend change.
+- **Notes:** new audit tests use `.smoke/cache` and `test/.cache`; synthetic tests cover literal collisions/polarity. Fresh-profile smoke stderr remains benign registry/icon-cache warnings. State restored, Regex 2 files byte-identical; relaunch 1.0.80.
+
 ## 2026-12-23 — Release 1.0.79: Greentusk three-line Unscalable Value stat + plural wording
 - **Task / why:** User's Greentusk screenshot showed the three-line unique Parried block under “NOT SEARCHED — NO MATCHING TRADE FILTER”. Adopted the EE2 lesson that `— Unscalable Value` is a roll property after suffix stripping, not a reason to stop matching.
 - **Changed:** `stat-sequence.js` allows unscalable lines in spans and propagates `unscalable`; `stats.js` adds simple singular/plural one-word variants; added `test/fixtures/items/greentusk.txt` and a 17th stat-sequence regression. Greentusk now resolves `explicit.stat_1811098987` presence-only (min/max null, no value sent) and `implicit.stat_2427429583` even without a cached layout; no unmatched lines.
