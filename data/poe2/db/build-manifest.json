@@ -3,7 +3,7 @@
   "schemaVersion": 3,
   "dataEra": "1.0",
   "gameDataVersion": "1.0.0c",
-  "builtAt": "2026-12-23T05:38:30.616Z",
+  "builtAt": "2026-12-23T15:12:05.920Z",
   "source": {
     "repository": "PathOfBuildingCommunity/PathOfBuilding-PoE2 v0.26.0 src/Data + preserved local unique layouts",
     "commit": "3d6df1a6600976d50131baa5698e606f31e51db5",
@@ -57,19 +57,19 @@
     "items": {
       "mode": "cache",
       "file": "../../../Users/Kyro/AppData/Roaming/Nyxih/cache/trade-items-poe2.json",
-      "sha256": "3b3ea2712934230562db99b7cdffe5993179aca2add026a49a5b77f8fbcc8e37",
-      "fetchedAt": 1797991481498,
-      "fetchedAtIso": "2026-12-23T02:04:41.498Z",
+      "sha256": "959a8ffc22c67715faab2faf024f2b7fc198ee8541e6fc82805c3bbd9f8fae8f",
+      "fetchedAt": 1798038298872,
+      "fetchedAtIso": "2026-12-23T15:04:58.872Z",
       "entries": 4381,
       "groups": 10
     },
     "stats": {
       "mode": "cache",
       "file": "../../../Users/Kyro/AppData/Roaming/Nyxih/cache/trade-stats-poe2.json",
-      "sha256": "6d8c037419eba1b0915ec4ae5c96edb65629868c9365df83bc1315f8f87c59a0",
-      "fetchedAt": 1798004274581,
-      "fetchedAtIso": "2026-12-23T05:37:54.581Z",
-      "entries": 9552,
+      "sha256": "02d333e41eea3d53a9e1c3ce5ea9a4e0c3a20b41b20825bb8a671f868d18dee1",
+      "fetchedAt": 1798038699366,
+      "fetchedAtIso": "2026-12-23T15:11:39.366Z",
+      "entries": 9557,
       "groups": 10
     }
   },
@@ -101,5 +101,5 @@
       "Zalatl's Ire"
     ]
   },
-  "databaseSha256": "9b22ccf30369210400da14463eae4a40529e3eeb455498b605bb9c91ff3459c9"
+  "databaseSha256": "cdae1fdbbad5fcc248712f02cd4bd4c0b92917654636ce003f4b1da8ec7075fb"
 }
