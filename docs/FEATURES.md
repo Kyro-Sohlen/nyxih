@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.98 (2026-12-23)
+**Status:** current as of 1.0.99 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.99 highlights (2026-12-23)
+
+- **Clean-state filters:** parsed clean items now send false `corrupted`,
+  `fractured_item`, `mirrored` and PoE2 `sanctified` state filters by default
+  (with the existing map/cheap-market exceptions).
 
 ## 1.0.98 highlights (2026-12-23)
 

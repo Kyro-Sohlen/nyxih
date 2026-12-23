@@ -240,8 +240,9 @@ test("Zana's Ingenuity presence-only query sends both price-defining mods unvalu
     ['explicit.stat_1025863792', 'explicit.stat_1643688236']
   );
   assert.ok(body.query.stats[0].filters.every((filter) => filter.value === undefined));
-  assert.equal(body.query.filters.misc_filters?.filters?.corrupted, undefined);
+  assert.equal(body.query.filters.misc_filters?.filters?.corrupted?.option, 'false');
   assert.equal(body.query.filters.misc_filters?.filters?.twice_corrupted, undefined);
+  assert.equal(body.query.filters.misc_filters?.filters?.fractured_item?.option, 'false');
   assert.equal(body.query.filters.type_filters.filters.rarity.option, 'unique');
 });
 

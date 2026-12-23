@@ -1,5 +1,18 @@
 # Changelog
 
+## Release 1.0.99 — reference-style clean-state filters
+
+- Parsed clean items now send explicit false state filters by default:
+  `corrupted` for non-map items, `mirrored` and PoE2 `sanctified` for
+  normal/magic/rare items, and `fractured_item` for non-fractured items.
+  Existing explicit true flags (Mirrored, Sanctified, Veiled) and the user's
+  corrupted/fractured toggles remain intact.
+- This replaces the old broad-market state defaults, in line with the
+  reference price-check model. Added a clean parsed-item state regression and
+  updated the Zana's Ingenuity query expectation for the new `corrupted:false`
+  and `fractured_item:false` filters.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.0.98 — reference-style default selection for rare, magic, map and weapon items
 
 - Replaced the old wide rare/magic default heuristic (T1–T7, useful accuracy,

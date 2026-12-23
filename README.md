@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.99
+
+Released 2026-12-23.
+
+- **Clean-state filters:** parsed clean items now send explicit false state filters — `corrupted` for non-map items, `mirrored` and PoE2 `sanctified` for normal/magic/rare items, and `fractured_item` when the item is not fractured. Existing cheap-market and map exceptions remain.
+
 ## Status: 1.0.98
 
 Released 2026-12-23.

@@ -246,6 +246,31 @@ function buildQuery(
       if (requireTwice) misc.twice_corrupted = { option: 'true' };
       else if (!item.twiceCorrupted) misc.twice_corrupted = { option: 'false' };
     }
+    // Reference-style clean-state defaults. Only parsed items carry these
+    // booleans (false means explicitly clean), so synthetic queries that omit
+    // them keep their old broad-market behaviour. Maps deliberately leave the
+    // corrupted filter open; the remaining states use the ordinary rarity
+    // gates. Explicit user state toggles above always win.
+    const rarity = String(item.rarity || '').toLowerCase();
+    const isMapClass = /^maps?$/i.test(String(item.itemClass || ''));
+    if (
+      item.corrupted === false &&
+      !isMapClass &&
+      !corruptedOnly &&
+      !nonCorruptedOnly &&
+      !item.sanctified
+    ) {
+      misc.corrupted = { option: 'false' };
+    }
+    if (item.mirrored === false && /^(?:normal|magic|rare)$/.test(rarity)) {
+      misc.mirrored = { option: 'false' };
+    }
+    if (game === 'poe2' && item.sanctified === false && /^(?:normal|magic|rare)$/.test(rarity)) {
+      misc.sanctified = { option: 'false' };
+    }
+    if (item.fractured === false && !fracturedOnly) {
+      misc.fractured_item = { option: 'false' };
+    }
   }
 
   // Rarity: an explicit selection wins for non-unique items. Without one, keep

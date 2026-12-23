@@ -115,10 +115,11 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   elemental resistance`, `total life`, remaining uses) and the existing
   low-accuracy/generic-mana/stun/local-defence exclusions are retained.
   Uniques still default-enable all resolved groups (chosen as the safer
-  Nyxih behaviour), and EE2's explicit clean/fractured/corrupted false
-  state filters plus property-row enable gates are still deliberate
-  differences. The optional `defaultAllSelected` setting still selects
-  everything.
+  Nyxih behaviour), and property-row enable gates remain deliberate
+  differences. Parsed clean items now send the reference-style false state
+  filters (`corrupted`, `mirrored` for normal/magic/rare, `sanctified` for
+  PoE2 normal/magic/rare, and `fractured_item` when not fractured); the
+  optional `defaultAllSelected` setting still selects everything.
 - **Context selectors now cover the documented select groups.** EE2 `select`
   groups are context-exact (Spirit, Dazes, Shrine, Body-Armour rune, Blinded,
   weapon/armour, Flask/Charm, tablet, Rarity, Recover Mana on Kill, and

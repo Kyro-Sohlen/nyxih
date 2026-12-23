@@ -709,3 +709,23 @@ test('conditional Deflection wording maps to the rune Prevent stat with inverted
   assert.equal(stat?.id, 'rune.stat_967155385');
   assert.deepEqual(mod.values, [5]);
 });
+
+test('clean parsed items send reference-style false state filters by default', () => {
+  const item = parseItem(
+    [
+      'Item Class: Rings',
+      'Rarity: Rare',
+      'Dread Loop',
+      'Iron Ring',
+      '--------',
+      'Item Level: 80'
+    ].join('\n'),
+    { game: 'poe2' }
+  ).item;
+  const body = buildQuery(item, [], { game: 'poe2', category: 'accessory.ring' });
+  const misc = body.query.filters.misc_filters.filters;
+  assert.deepEqual(misc.corrupted, { option: 'false' });
+  assert.deepEqual(misc.fractured_item, { option: 'false' });
+  assert.deepEqual(misc.mirrored, { option: 'false' });
+  assert.deepEqual(misc.sanctified, { option: 'false' });
+});
