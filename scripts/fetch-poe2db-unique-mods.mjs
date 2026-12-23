@@ -163,6 +163,16 @@ for (const slug of slugs) {
           if (/^regenerate #% of maximum life per second if you've used a life flask in the past 10 seconds$/.test(part.normalized)) {
             variants.add(part.normalized.replace('past 10 seconds', 'past # seconds'));
           }
+          // Verified official wording aliases for legacy Loreweave rolls.
+          if (part.normalized === 'you can apply an additional curse') {
+            variants.add('you can apply # additional curses');
+          }
+          if (part.normalized === 'you can only socket 1 sapphire jewel in this item') {
+            variants.add('you can only socket sapphire jewels in this item');
+          }
+          if (part.normalized === 'you can only socket 1 emerald jewel in this item') {
+            variants.add('you can only socket emerald jewels in this item');
+          }
           let partMatched = null;
           for (const variant of variants) {
             const rows = statement.all(variant);

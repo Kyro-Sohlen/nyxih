@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Loreweave",
-  "fetchedAt": "2026-12-23T00:46:46.439Z",
+  "fetchedAt": "2026-12-23T01:05:28.123Z",
   "slug": "Loreweave",
   "unique": "Loreweave",
   "poolFamily": "mixed",
@@ -705,10 +705,27 @@
           "text": "You can apply an additional Curse",
           "normalized": "you can apply an additional curse",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_30642521",
+            "implicit.stat_30642521"
+          ],
+          "mappingVariant": "you can apply # additional curses"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_30642521",
+          "type": "explicit"
+        },
+        {
+          "id": "implicit.stat_30642521",
+          "type": "implicit"
+        }
+      ],
+      "mappingVariants": [
+        "you can apply # additional curses"
+      ],
+      "mappingVariant": "you can apply # additional curses"
     },
     {
       "slot": "Dream Fragments",
@@ -811,10 +828,22 @@
           "text": "You can only Socket 1 Sapphire Jewel in this item",
           "normalized": "you can only socket 1 sapphire jewel in this item",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_21302430"
+          ],
+          "mappingVariant": "you can only socket sapphire jewels in this item"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_21302430",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "you can only socket sapphire jewels in this item"
+      ],
+      "mappingVariant": "you can only socket sapphire jewels in this item"
     },
     {
       "slot": "Evergrasping Ring",
@@ -3022,10 +3051,22 @@
           "text": "You can only Socket 1 Emerald Jewel in this item",
           "normalized": "you can only socket 1 emerald jewel in this item",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_3598729471"
+          ],
+          "mappingVariant": "you can only socket emerald jewels in this item"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3598729471",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "you can only socket emerald jewels in this item"
+      ],
+      "mappingVariant": "you can only socket emerald jewels in this item"
     }
   ]
 }

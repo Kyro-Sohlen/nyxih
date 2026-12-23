@@ -75,7 +75,7 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 1.0.61
+## Status: 1.0.62
 
 Released 2026-12-22.
 

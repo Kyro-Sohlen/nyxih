@@ -1,5 +1,19 @@
 # Changelog
 
+## Release 1.0.62 — round 4q: verified Loreweave wording aliases; mapping 361/381
+
+- Added explicit verified aliases for legacy Loreweave official wording:
+  - `You can apply an additional Curse` → `You can apply # additional Curses`
+  - `You can only Socket 1 Sapphire Jewel in this item` → official plural
+    `… Sapphire Jewels in this item`
+  - same Emerald Jewel → Emerald Jewels
+- Re-ingested 14 pools: **361/381 mapped**, **19 unmapped** plus one empty
+  Undying Hate row. Loreweave improves 84→87/97.
+- Remaining 19 are not present as equivalent official trade templates and
+  stay explicitly unresolved (no semantic guesses): lore/legacy mechanics for
+  Loreweave, Against the Darkness node-grant rules, Rite of Passage random
+  Spirit and The Unborn Lich skill grants.
+
 ## Release 1.0.61 — round 4p: runtime unique-pool validation in item intelligence + visible warning
 
 - Added `uniquePoolFacts` to `intelligence.js`: for PoE2 uniques with a stored
