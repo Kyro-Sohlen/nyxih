@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.86
+
+Released 2026-12-23.
+
+- **More context-exact stat twins:** weapon vs non-weapon Attack Speed, Critical Hit Chance, Accuracy and all Attributes; armour vs other defence rolls; Flask/Charm Duration; Overseer Tablet vs general additional Essence/Shrine.
+
 ## Status: 1.0.85
 
 Released 2026-12-23.

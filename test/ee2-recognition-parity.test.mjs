@@ -492,3 +492,33 @@ test('advanced trailing option text in parentheses selects the exact optionized 
   );
   assert.equal(stat?.id, 'explicit.stat_test_tribute|24');
 });
+
+test('weapon/armour/flask/tablet context selectors pick EE2-exact duplicate stats', () => {
+  const entries = [
+    { id: 'explicit.stat_210067635', text: '#% increased Attack Speed' },
+    { id: 'explicit.stat_681332047', text: '#% increased Attack Speed' },
+    { id: 'explicit.stat_4052037485', text: '# to maximum Energy Shield' },
+    { id: 'explicit.stat_3489782002', text: '# to maximum Energy Shield' },
+    { id: 'explicit.stat_1256719186', text: '#% increased Duration' },
+    { id: 'explicit.stat_2541588185', text: '#% increased Duration' },
+    { id: 'explicit.stat_2162684861', text: 'Map contains an additional Essence' },
+    { id: 'explicit.stat_395808938', text: 'Map contains an additional Essence' }
+  ];
+  const index = buildIndex([{ id: 'explicit', entries }]).byText;
+  const resolve = (text, options) =>
+    resolveMod({ text, type: 'explicit' }, index, 'explicit', { game: 'poe2', ...options })?.id;
+  assert.equal(resolve('17% increased Attack Speed', { itemClass: 'Wands' }), 'explicit.stat_210067635');
+  assert.equal(resolve('17% increased Attack Speed', { itemClass: 'Rings' }), 'explicit.stat_681332047');
+  assert.equal(resolve('+50 to maximum Energy Shield', { itemClass: 'Body Armours' }), 'explicit.stat_4052037485');
+  assert.equal(resolve('+50 to maximum Energy Shield', { itemClass: 'Rings' }), 'explicit.stat_3489782002');
+  assert.equal(resolve('20% increased Duration', { itemClass: 'Flasks' }), 'explicit.stat_1256719186');
+  assert.equal(resolve('20% increased Duration', { itemClass: 'Rings' }), 'explicit.stat_2541588185');
+  assert.equal(
+    resolve('Map contains an additional Essence', { itemClass: 'Tablets', baseType: 'Overseer Tablet' }),
+    'explicit.stat_2162684861'
+  );
+  assert.equal(
+    resolve('Map contains an additional Essence', { itemClass: 'Maps', baseType: 'Strand Map' }),
+    'explicit.stat_395808938'
+  );
+});

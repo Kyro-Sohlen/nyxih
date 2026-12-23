@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.85 (2026-12-23)
+**Status:** current as of 1.0.86 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.86 highlights (2026-12-23)
+
+- **More context-exact duplicate selectors:** weapon vs non-weapon offensive
+  stats, armour vs other defence stats, Flask/Charm Duration and Overseer
+  Tablet Essence/Shrine stats.
 
 ## 1.0.85 highlights (2026-12-23)
 

@@ -494,6 +494,31 @@ function contextualStatHash(text, options = {}) {
     if (name === 'sandstorm visage') return '1464727508';
     if (name === 'vestige of darkness') return '2080373320';
   }
+  const weaponTwins = {
+    '#% increased attack speed': ['210067635', '681332047'],
+    '# to accuracy rating': ['691932474', '803737631'],
+    '# to all attributes': ['2897413282', '1379411836'],
+    '#% increased critical hit chance': ['2375316951', '587431675']
+  };
+  if (weaponTwins[normalized]) return weaponTwins[normalized][weaponClass ? 0 : 1];
+  const armourClass =
+    /^(?:body armours?|helmets?|gloves?|boots?|(?:tower |crest )?shields?|targes?)$/i.test(classText);
+  const armourTwins = {
+    '# to armour': ['3484657501', '809229260'],
+    '# to evasion rating': ['53045048', '2144192055'],
+    '# to maximum energy shield': ['4052037485', '3489782002'],
+    '#% increased block chance': ['2481353198', '4147897060']
+  };
+  if (armourTwins[normalized]) return armourTwins[normalized][armourClass ? 0 : 1];
+  if (normalized === '#% increased duration') {
+    return /^(?:flasks?|charms?)$/i.test(classText) ? '1256719186' : '2541588185';
+  }
+  if (normalized === 'map contains an additional essence') {
+    return /overseer tablet/i.test(String(options.baseType || '')) ? '2162684861' : '395808938';
+  }
+  if (normalized === 'map contains an additional shrine') {
+    return /overseer tablet/i.test(String(options.baseType || '')) ? '3042527515' : '1468737867';
+  }
   // Unique-only exceptions where the printed class does not match the trade
   // stat's class bucket (verified against PoB 1.0 trade hashes / 1.0 data):
   // Dusk Vigil (Ashen Staff) uses the wand "more Spell Damage" stat, and the
@@ -602,7 +627,11 @@ function resolveMod(mod, index, prefer = null, options = {}) {
     let hit = null;
     let resolvedByContext = false;
     if (contextHash) {
-      const contextual = candidates.find((entry) => String(entry.id || '').endsWith(`stat_${contextHash}`));
+      const contextual = candidates.find(
+        (entry) =>
+          String(entry.id || '').endsWith(`stat_${contextHash}`) &&
+          entry.type === requestedType
+      );
       if (contextual) {
         hit = contextual;
         resolvedByContext = true;

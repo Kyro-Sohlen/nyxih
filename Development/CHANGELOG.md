@@ -1,5 +1,14 @@
 # Changelog
 
+## Release 1.0.86 — broader EE2 context-select stat twins
+
+- Extended context selection: weapon vs non-weapon Attack Speed, Critical Hit
+  Chance, Accuracy and all Attributes; armour vs other Armour/Evasion/Energy
+  Shield/Block; Flask/Charm Duration; and Overseer Tablet vs general
+  additional Essence/Shrine.
+- Added synthetic regression coverage.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.0.85 — advanced option-parenthesis stat fallback
 
 - After exact official stats fail to match, a trailing parenthesised advanced
