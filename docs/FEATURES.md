@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.96 (2026-12-23)
+**Status:** current as of 1.0.97 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.97 highlights (2026-12-23)
+
+- **Cluster passive-count brackets:** optimal-count ranges now drive cluster
+  jewel passive filters (4–5 bracket, exact 5 and 2/8/9, minimum-only
+  3/6/10/11/12).
 
 ## 1.0.96 highlights (2026-12-23)
 

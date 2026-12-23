@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.97
+
+Released 2026-12-23.
+
+- **Cluster jewel passive brackets:** passive-count filters now use the established optimal-count ranges: 4 accepts 4–5, 5 is exact, 8/9/2 are exact, and 3/6/10/11/12 are minimum-only brackets.
+
 ## Status: 1.0.96
 
 Released 2026-12-23.

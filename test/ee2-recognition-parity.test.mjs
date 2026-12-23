@@ -438,6 +438,36 @@ test('PoE2 crossbows exclude the Trarthan Cannon implicit with EE2\'s NOT group'
   assert.equal(cannon.query.stats.some((group) => group.type === 'not'), false);
 });
 
+test('cluster passive count brackets follow the current optimal-count rules', () => {
+  const cluster = (size, count) =>
+    buildClusterPlan(
+      {
+        itemClass: 'Jewels',
+        rarity: 'rare',
+        baseType: `${size} Cluster Jewel`,
+        itemLevel: 84,
+        raw: `Adds ${count} Passive Skills`,
+        mods: []
+      },
+      { index: new Map() },
+      {}
+    );
+  const bounds = (size, count) => {
+    const filter = cluster(size, count).filters.find(
+      (entry) => entry.id === 'enchant.stat_3086156145'
+    );
+    return [filter?.min, filter?.max ?? null];
+  };
+  assert.deepEqual(bounds('Large', 8), [8, 8]);
+  assert.deepEqual(bounds('Large', 10), [10, null]);
+  assert.deepEqual(bounds('Large', 12), [12, null]);
+  assert.deepEqual(bounds('Medium', 4), [4, 5]);
+  assert.deepEqual(bounds('Medium', 5), [5, 5]);
+  assert.deepEqual(bounds('Medium', 6), [6, null]);
+  assert.deepEqual(bounds('Small', 2), [2, 2]);
+  assert.deepEqual(bounds('Small', 3), [3, null]);
+});
+
 test('pseudo aggregation recognizes attribute, ES%, movement and chaos-combo rules', () => {
   assert.equal(pseudoFor('# to Strength')?.id, 'pseudo.pseudo_total_strength');
   assert.equal(pseudoFor('# to all Attributes')?.id, 'pseudo.pseudo_total_all_attributes');

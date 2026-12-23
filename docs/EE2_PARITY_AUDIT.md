@@ -86,6 +86,9 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
 - flask enchant rows are excluded from the default selection unless the
   flask carries the Enkindling-style `Gains no Charges during Effect` enchant
   (`enchant.stat_4123533923`); other flask defaults stay unchanged;
+- cluster-jewel passive-count brackets follow the current optimal-count rules:
+  4 → [4,5], 5 exact, 2/8/9 exact, and 3/6/10/11/12 are minimum-only brackets
+  (the existing iLvl-84 high-base pin logic is retained);
 - trailing advanced option text in parentheses (for example a Timeless
   tribute ending `Amanamu(Amanamu-Ulaman)`) now falls back to the exact
   official optionized stat stem after the full parenthesised text fails;
@@ -126,9 +129,8 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   but not every EE2 matcher.
 - **Pseudo/category detail gaps:** full pseudo aggregation (attribute→life/
   mana conversion and multi-pseudo sources), map default rules, remaining
-  flask default rules beyond enchant gating, cluster-jewel passive count
-  brackets and ilvl brackets, property-row enable gates and the Mageblood
-  unique preset are not ported.
+  flask default rules beyond enchant gating, property-row enable gates and
+  the Mageblood unique preset are not ported.
 - **Full parser/filter diff** of `advanced-mod-desc.ts`, `Parser.ts`,
   `create-stat-filters.ts` and pseudo modules remains to be completed. No
   full-EE2-parity claim is made.

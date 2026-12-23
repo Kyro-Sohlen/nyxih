@@ -1,5 +1,13 @@
 # Changelog
 
+## Release 1.0.97 — cluster-jewel passive-count brackets aligned
+
+- Cluster jewel `Adds # Passive Skills` filters now follow the established
+  optimal-count brackets: Large 8/9 exact, 10/11/12 minimum-only; Medium
+  4 → [4,5], 5 exact, 6 minimum-only; Small 2 exact, 3 minimum-only.
+- Added bracket regression coverage across Large/Medium/Small sizes.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.0.96 — flask enchant default gating
 
 - Flask enchant rows (instilling/harvest) are now excluded from the default

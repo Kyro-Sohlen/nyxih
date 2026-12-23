@@ -57,21 +57,25 @@ function resolveNotable(stats, name) {
 function passiveRule(size, count) {
   if (!Number.isFinite(count)) return null;
   if (size === 'large') {
-    // Large clusters are priced by their exact passives. 8 is the optimized
-    // notable base; 9/10/11 need an extra point and are a completely different
-    // (much cheaper) market. 12 is the iLvl-84 effect base.
-    if (count >= 12) return { min: 12, max: 12, high: true, archetype: '12-passive effect stacker' };
+    // EE2 bracket rules: 8/9 exact; 10/11/12 are "at least" brackets; 12 is
+    // the iLvl-84 effect base.
+    if (count >= 12) return { min: 12, max: null, high: true, archetype: '12-passive effect stacker' };
+    if (count === 10 || count === 11) {
+      return { min: count, max: null, archetype: `${count}-passive large or more` };
+    }
     if (count === 8) return { min: 8, max: 8, archetype: '8-passive notable stacker' };
+    if (count === 9) return { min: 9, max: 9, archetype: '9-passive notable stacker' };
     return { min: count, max: count, archetype: `${count}-passive large` };
   }
   if (size === 'medium') {
-    if (count >= 6) return { min: 6, max: 6, high: true, archetype: '6-passive effect stacker' };
-    // 4 and 5 passives both take 4 points for 2 notables + 1 socket.
-    if (count === 4 || count === 5) return { min: 4, max: 5, archetype: '4/5-passive notable stacker' };
+    if (count >= 6) return { min: 6, max: null, high: true, archetype: '6-passive effect stacker' };
+    // 4 is [4,5]; 5 is exact.
+    if (count === 4) return { min: 4, max: 5, archetype: '4-passive (5 bracket)' };
+    if (count === 5) return { min: 5, max: 5, archetype: '5-passive notable stacker' };
     return { min: count, max: count, archetype: `${count}-passive medium` };
   }
   if (size === 'small') {
-    if (count >= 3) return { min: 3, max: 3, high: true, archetype: '3-passive effect stacker' };
+    if (count >= 3) return { min: 3, max: null, high: true, archetype: '3-passive effect stacker' };
     return { min: count, max: count, archetype: `${count}-passive small` };
   }
   return null;
