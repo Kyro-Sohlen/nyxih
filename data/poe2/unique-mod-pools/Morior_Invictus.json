@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Morior_Invictus",
+  "fetchedAt": "2026-12-23T00:09:59.741Z",
+  "slug": "Morior_Invictus",
+  "unique": "Morior Invictus",
+  "poolFamily": "mixed",
+  "modifierCount": 10,
+  "modifiers": [
+    {
+      "slot": "+(5—7) to all Attributes per Socket filled",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "+(8—10)% to all Elemental Resistances per Socket filled Elemental Fire Cold Lightning Resistance",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "+(45—60) to maximum Life per Socket filled",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "+(50—60) to maximum Mana per Socket filled",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "+(10—13)% to Chaos Resistance per Socket filled",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "(9—12)% increased Global Armour, Evasion and Energy Shield per Socket filled",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "(8—12) Life Regeneration per second per Socket filled",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Hits against you have (15—20)% reduced Critical Damage Bonus per Socket filled",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "+(10—14) to Spirit per Socket filled",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "+(70—90) to Stun Threshold per Socket filled",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    }
+  ]
+}

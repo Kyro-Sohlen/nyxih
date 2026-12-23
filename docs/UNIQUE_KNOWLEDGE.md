@@ -38,3 +38,26 @@ was refreshed from live GGG, and the PoE2 matrix DB rebuilt to
 The regression test verifies 73 rows, 73/73 Desecrated mappings, the 10 stored
 normalization variants, and key ranges/IDs for Attack Speed, Chaos, max-cold,
 Rage, Life Flask regen and Slow Potency.
+
+## Batch index ingest
+
+`node scripts/fetch-poe2db-unique-mods.mjs --all` walks the PoE2DB unique index
+and stores every unique page that exposes a possible-modifier pool. Fixed
+uniques without a random pool table are reported as skipped, not invented.
+
+Latest batch snapshot:
+
+- 509 unique pages processed
+- 14 pages with a random modifier pool stored
+- 495 fixed/no-pool pages skipped
+- 381 possible modifiers captured
+- 190 of 381 templates currently have exact official stat-ID mappings
+
+The 14 stored pools include Heart of the Well, Loreweave (97 mods, 56 mapped),
+Grip of Kulemak (92 mods, 61 mapped), Against the Darkness (25), Undying Hate
+(19), The Unborn Lich (11), The Watcher in the Dark (11), Morior Invictus (10),
+Rite of Passage (10), Sunsplinter (9), Glimpse of Chaos (8), Flesh Crucible (6),
+Cursecarver (5) and Headhunter (5).
+
+The 191 unmapped templates are now the next explicit trade-mapping correction
+queue; no fuzzy matching or silent guesses are used for them.

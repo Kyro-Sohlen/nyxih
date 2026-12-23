@@ -10,7 +10,22 @@ import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const slugs = process.argv.slice(2).filter((value) => /^[A-Za-z0-9_]+$/.test(value));
+const args = process.argv.slice(2);
+const allIndex = args.includes('--all');
+const limitArg = args.find((value) => /^--limit=\d+$/.test(value));
+const limit = limitArg ? Number(limitArg.split('=')[1]) : 0;
+let slugs = args.filter((value) => /^[A-Za-z0-9_]+$/.test(value));
+if (allIndex) {
+  const indexResponse = await fetch('https://poe2db.tw/us/Unique_item', {
+    headers: { 'User-Agent': 'Nyxih knowledge-db ingest (+https://github.com/Kyro-Sohlen/nyxih)' }
+  });
+  if (!indexResponse.ok) throw new Error(`unique index returned ${indexResponse.status}`);
+  const indexHtml = await indexResponse.text();
+  slugs = [...new Set([...indexHtml.matchAll(/<a class="UniqueItems UniqueItem"[^>]*href="([^"]+)"/g)]
+    .map((match) => match[1])
+    .filter((value) => /^[A-Za-z0-9_]+$/.test(value)))];
+  if (limit) slugs = slugs.slice(0, limit);
+}
 if (!slugs.length) slugs.push('Heart_of_the_Well');
 
 function decode(value) {
@@ -53,7 +68,12 @@ for (const slug of slugs) {
   if (!response.ok) throw new Error(`${slug}: poe2db returned ${response.status}`);
   const html = await response.text();
   const tab = html.match(/<div id="([^"]+Modifiers)" class="tab-pane[^>]*>[\s\S]*?<h5[^>]*>([\s\S]*?)\s*\/\s*(\d+)\s*<\/h5>[\s\S]*?<tbody[^>]*>([\s\S]*?)<\/tbody>/i);
-  if (!tab) throw new Error(`${slug}: modifier pool table not found`);
+  if (!tab) {
+    // Many fixed uniques have no random modifier pool tab. Nothing to ingest
+    // for those pages — report and continue the batch.
+    console.log(JSON.stringify({ slug, skipped: 'no modifier pool table' }));
+    continue;
+  }
   const declaredCount = Number(tab[3]);
   const desecratedPool = /\[Custom Desecrated/i.test(html);
   const rows = [...tab[4].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)];

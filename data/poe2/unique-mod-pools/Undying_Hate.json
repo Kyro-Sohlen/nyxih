@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Undying_Hate",
+  "fetchedAt": "2026-12-23T00:11:08.768Z",
+  "slug": "Undying_Hate",
+  "unique": "Undying Hate",
+  "poolFamily": "mixed",
+  "modifierCount": 19,
+  "modifiers": [
+    {
+      "slot": "Conquered Attribute Passive Skills also grant +(2—3) to all Attributes Attribute",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Conquered Attribute Passive Skills also grant +(4—8) to Dexterity Attribute",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Conquered Attribute Passive Skills also grant +(4—8) to Intelligence Attribute",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Conquered Attribute Passive Skills also grant +(4—8) to Strength Attribute",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Conquered Attribute Passive Skills also grant +(2—5) to Tribute",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Conquered Small Passive Skills also grant (2—4)% increased Armour Armour",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Conquered Small Passive Skills also grant (3—5)% increased Attack damage Damage Attack",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Conquered Small Passive Skills also grant (3—5)% increased Chaos damage Damage Chaos",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Conquered Small Passive Skills also grant (3—6)% increased Elemental Ailment Threshold Elemental Fire Cold Lightning Ailment",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Conquered Small Passive Skills also grant (3—5)% increased Elemental Damage Damage Elemental Fire Cold Lightning",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Conquered Small Passive Skills also grant (2—4)% increased Energy Shield Energy Shield",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Conquered Small Passive Skills also grant (2—4)% increased Evasion Rating Evasion",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Conquered Small Passive Skills also grant (2—3)% increased Life Regeneration rate Life",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Conquered Small Passive Skills also grant (2—3)% increased Mana Regeneration rate Mana",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Conquered Small Passive Skills also grant Minions deal (3—5)% increased damage Damage Minion",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Conquered Small Passive Skills also grant (3—5)% increased Physical damage Damage Physical",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Conquered Small Passive Skills also grant (3—5)% increased Spell damage Damage Caster",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Conquered Small Passive Skills also grant (3—6)% increased Stun Threshold",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    }
+  ]
+}

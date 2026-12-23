@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Watcher_in_the_Dark",
+  "fetchedAt": "2026-12-23T00:08:54.053Z",
+  "slug": "The_Watcher_in_the_Dark",
+  "unique": "The Watcher in the Dark",
+  "poolFamily": "mixed",
+  "modifierCount": 11,
+  "modifiers": [
+    {
+      "slot": "(12—16)% increased Spirit Reservation Efficiency of Skills",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "(12—16)% increased Mana Cost Efficiency Mana",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "(11—21)% increased Area of Effect of Curses Curse",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "(11—18)% increased Curse Magnitudes Curse",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Minions have (41—50)% increased maximum Life Life Minion",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "(46—55)% increased Presence Area of Effect Aura",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "(68—91)% increased Mana Regeneration Rate Mana",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Allies in your Presence have (8—15)% increased Cast Speed Caster Aura",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Allies in your Presence have +(11—18)% to all Elemental Resistances Elemental Resistance Aura",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Allies in your Presence Regenerate (29.1—33) Life per second Life Aura",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Allies in your Presence have (26—41)% increased Critical Hit Chance Critical Aura",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    }
+  ]
+}

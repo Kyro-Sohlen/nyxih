@@ -1,0 +1,1910 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Grip_of_Kulemak",
+  "fetchedAt": "2026-12-23T00:10:45.650Z",
+  "slug": "Grip_of_Kulemak",
+  "unique": "Grip of Kulemak",
+  "poolFamily": "mixed",
+  "modifierCount": 92,
+  "modifiers": [
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "Targets affected by Abyssal Wasting in your Presence have double Power",
+      "normalized": "targets affected by abyssal wasting in your presence have double power",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1153919467",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "Targets affected by Abyssal Wasting you inflict are Hindered",
+      "normalized": "targets affected by abyssal wasting you inflict are hindered",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_4097102799",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "(60-100)% increased Magnitude of Abyssal Wasting you inflict",
+      "normalized": "#% increased magnitude of abyssal wasting you inflict",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_4043376133",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_4043376133",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "Abyssal Wasting you inflict has Infinite Duration",
+      "normalized": "abyssal wasting you inflict has infinite duration",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1679776108",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "(10-20)% chance to gain Onslaught for 3 seconds when you kill an enemy affected by Abyssal Wasting",
+      "normalized": "#% chance to gain onslaught for 3 seconds when you kill an enemy affected by abyssal wasting",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "Abyssal Wasting you inflict also prevents targets from dealing Critical Hits",
+      "normalized": "abyssal wasting you inflict also prevents targets from dealing critical hits",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1986082444",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "Gain 1 Rage when you kill an enemy affected by Abyssal Wasting",
+      "normalized": "gain 1 rage when you kill an enemy affected by abyssal wasting",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "Abyssal Wasting also applies (-15--10)% to Fire Resistance",
+      "normalized": "abyssal wasting also applies (-15--10)% to fire resistance",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "+(20-30)% of Armour also applies to Elemental Damage",
+      "normalized": "+#% of armour also applies to elemental damage",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_3362812763",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_3362812763",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_3362812763",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3362812763",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_3362812763",
+          "type": "implicit"
+        }
+      ],
+      "mappingVariant": "#% of armour also applies to elemental damage"
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "Gain (8-12)% of Damage as Extra Fire Damage",
+      "normalized": "gain #% of damage as extra fire damage",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 12
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_3015669065",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_3015669065",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_3015669065",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_3015669065",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3015669065",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "(20-10)% faster Curse Activation",
+      "normalized": "#% faster curse activation",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 10
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_1104825894",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_1104825894",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_1104825894",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "+(20-25) to Spirit while you have at least 200 Strength",
+      "normalized": "+# to spirit while you have at least 200 strength",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 25
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "(30-40)% increased Armour+(20-30)% of Armour also applies to Elemental Damage",
+      "normalized": "#% increased armour+#% of armour also applies to elemental damage",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        },
+        {
+          "min": 20,
+          "max": 30
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "Debuffs you inflict have (12-20)% increased Slow Magnitude(20-10)% reduced Slowing Potency of Debuffs on You",
+      "normalized": "debuffs you inflict have #% increased slow magnitude#% reduced slowing potency of debuffs on you",
+      "ranges": [
+        {
+          "min": 12,
+          "max": 20
+        },
+        {
+          "min": 20,
+          "max": 10
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "Gain (8-12)% of Damage as Extra Fire Damage(4-6)% increased Strength",
+      "normalized": "gain #% of damage as extra fire damage#% increased strength",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 12
+        },
+        {
+          "min": 4,
+          "max": 6
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "(30-40)% increased Ignite Magnitude",
+      "normalized": "#% increased ignite magnitude",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_3791899485",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_3791899485",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_3791899485",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_3791899485",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3791899485",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_3791899485",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "(30-40)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "crafted.stat_2866361420",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_2866361420",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_2866361420",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_2866361420",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_2866361420",
+          "type": "fractured"
+        },
+        {
+          "id": "sanctum.stat_1737465970",
+          "type": "sanctum"
+        }
+      ]
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "(15-25)% increased Area of Effect of Curses",
+      "normalized": "#% increased area of effect of curses",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_153777645",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_153777645",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_153777645",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_153777645",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "Debuffs you inflict have (12-20)% increased Slow Magnitude",
+      "normalized": "debuffs you inflict have #% increased slow magnitude",
+      "ranges": [
+        {
+          "min": 12,
+          "max": 20
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "enchant.stat_3650992555",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_3650992555",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "(6-10)% increased Spirit",
+      "normalized": "#% increased spirit",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 10
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_1416406066",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_3984865854",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_1416406066",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_3984865854",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_3984865854",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_1416406066",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3984865854",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_1416406066",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_3984865854",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_1416406066",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "(4-6)% increased Strength",
+      "normalized": "#% increased strength",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 6
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "crafted.stat_734614379",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_734614379",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_734614379",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_734614379",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "+1 to Maximum Endurance Charges",
+      "normalized": "+1 to maximum endurance charges",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "Hits against you have (20-30)% reduced Critical Damage Bonus",
+      "normalized": "hits against you have #% reduced critical damage bonus",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_3855016469",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_3855016469",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_3855016469",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_3855016469",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3855016469",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_3855016469",
+          "type": "implicit"
+        },
+        {
+          "id": "sanctum.stat_2948404493",
+          "type": "sanctum"
+        }
+      ]
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "(20-10)% reduced Slowing Potency of Debuffs on You",
+      "normalized": "#% reduced slowing potency of debuffs on you",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 10
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_3839676903",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_3839676903",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariant": "#% reduced slowing potency of debuffs on you if you've used a charm recently"
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "(8-5)% reduced Movement Speed Penalty from using Skills while moving",
+      "normalized": "#% reduced movement speed penalty from using skills while moving",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 5
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "(10-16)% increased Skill Effect Duration",
+      "normalized": "#% increased skill effect duration",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 16
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_3377888098",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_3377888098",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_3377888098",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_3377888098",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_3377888098",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3377888098",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "(6-10)% increased Spirit Reservation Efficiency of Skills",
+      "normalized": "#% increased spirit reservation efficiency of skills",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 10
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_53386210",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_53386210",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "(80-100)% increased Thorns damage if you've consumed an Endurance Charge Recently",
+      "normalized": "#% increased thorns damage if you've consumed an endurance charge recently",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 100
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_806994543",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "You and Allies in your Presence have +(17-23)% to Chaos Resistance",
+      "normalized": "you and allies in your presence have +#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 17,
+          "max": 23
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1404134612",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariant": "you and allies in your presence have #% to chaos resistance"
+    },
+    {
+      "slot": "Amanamu's Fracturing",
+      "text": "You and Allies in your Presence have (10-14)% increased Cooldown Recovery Rate",
+      "normalized": "you and allies in your presence have #% increased cooldown recovery rate",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 14
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_36954843",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "(30-40)% increased Accuracy Rating",
+      "normalized": "#% increased accuracy rating",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_624954515",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_624954515",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_624954515",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_624954515",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_624954515",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "Targets affected by Abyssal Wasting you inflict are Debilitated",
+      "normalized": "targets affected by abyssal wasting you inflict are debilitated",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2668499289",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "(20-30)% of Mana Leeched from targets affected by Abyssal Wasting is Instant",
+      "normalized": "#% of mana leeched from targets affected by abyssal wasting is instant",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_546201303",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "Abyssal Wasting you inflict also gives targets 10% chance to explode on death, dealing a tenth of their life as Physical Damage",
+      "normalized": "abyssal wasting you inflict also gives targets 10% chance to explode on death, dealing a tenth of their life as physical damage",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "Abyssal Wasting you inflict also prevents targets from inflicting Elemental Ailments",
+      "normalized": "abyssal wasting you inflict also prevents targets from inflicting elemental ailments",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_4149923257",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "Abyssal Wasting also applies (-15--10)% to Cold Resistance",
+      "normalized": "abyssal wasting also applies (-15--10)% to cold resistance",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "10% chance to revive one of your Persistent Minions when you kill an enemy affected by Abyssal Wasting",
+      "normalized": "10% chance to revive one of your persistent minions when you kill an enemy affected by abyssal wasting",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "Gain 1 Volatility when you kill an enemy affected by Abyssal Wasting",
+      "normalized": "gain 1 volatility when you kill an enemy affected by abyssal wasting",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "(5-10)% chance to inflict Withered with Hits against targets affected by Abyssal Wasting",
+      "normalized": "#% chance to inflict withered with hits against targets affected by abyssal wasting",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2614251226",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "(30-40)% increased Magnitude of Chill you inflict",
+      "normalized": "#% increased magnitude of chill you inflict",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_828179689",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "(25-40)% increased Critical Hit Chance",
+      "normalized": "#% increased critical hit chance",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 40
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_587431675",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_2375316951",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_2375316951",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_587431675",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_2375316951",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_587431675",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_2375316951",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_587431675",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "Gain (8-12)% of Damage as Extra Cold Damage",
+      "normalized": "gain #% of damage as extra cold damage",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 12
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_2505884597",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_2505884597",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_2505884597",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_2505884597",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_2505884597",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "(10-14)% of Damage is taken from Mana before Life",
+      "normalized": "#% of damage is taken from mana before life",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 14
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_458438597",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_458438597",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_458438597",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_458438597",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_458438597",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_458438597",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "Recover (3-5)% of your maximum Mana when an Enemy dies in your Presence",
+      "normalized": "recover #% of your maximum mana when an enemy dies in your presence",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 5
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2456226238",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "(15-25)% faster start of Energy Shield Recharge",
+      "normalized": "#% faster start of energy shield recharge",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_1782086450",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_1782086450",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_1782086450",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_1782086450",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_1782086450",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_1782086450",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "+(20-25) to Spirit while you have at least 200 Intelligence",
+      "normalized": "+# to spirit while you have at least 200 intelligence",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 25
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "Gain Arcane Surge when a Minion Dies",
+      "normalized": "gain arcane surge when a minion dies",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3625518318",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "Gain Arcane Surge when a Minion DiesYou and Allies in your Presence have (11-16)% increased Cast Speed",
+      "normalized": "gain arcane surge when a minion diesyou and allies in your presence have #% increased cast speed",
+      "ranges": [
+        {
+          "min": 11,
+          "max": 16
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "(30-40)% increased maximum Energy Shield(15-25)% faster start of Energy Shield Recharge",
+      "normalized": "#% increased maximum energy shield#% faster start of energy shield recharge",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        },
+        {
+          "min": 15,
+          "max": 25
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "Gain (8-12)% of Damage as Extra Cold Damage(4-6)% increased Intelligence",
+      "normalized": "gain #% of damage as extra cold damage#% increased intelligence",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 12
+        },
+        {
+          "min": 4,
+          "max": 6
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "(5-10)% increased maximum Mana(10-14)% of Damage is taken from Mana before Life",
+      "normalized": "#% increased maximum mana#% of damage is taken from mana before life",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        },
+        {
+          "min": 10,
+          "max": 14
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "(30-40)% increased maximum Energy Shield",
+      "normalized": "#% increased maximum energy shield",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "crafted.stat_2482852589",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_2482852589",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_2482852589",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_2482852589",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_2482852589",
+          "type": "fractured"
+        },
+        {
+          "id": "sanctum.stat_1707887759",
+          "type": "sanctum"
+        }
+      ]
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "(4-6)% increased Intelligence",
+      "normalized": "#% increased intelligence",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 6
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "crafted.stat_656461285",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_656461285",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_656461285",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_656461285",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "Spell Skills have (12-18)% increased Area of Effect",
+      "normalized": "spell skills have #% increased area of effect",
+      "ranges": [
+        {
+          "min": 12,
+          "max": 18
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "crafted.stat_1967040409",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_1967040409",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_1967040409",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_1967040409",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "(40-60)% increased Mana Regeneration Rate while Surrounded",
+      "normalized": "#% increased mana regeneration rate while surrounded",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1895238057",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "(5-10)% increased maximum Mana",
+      "normalized": "#% increased maximum mana",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_2748665614",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_2748665614",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_2748665614",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_2748665614",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_2748665614",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_2748665614",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "+1 to Maximum Power Charges",
+      "normalized": "+1 to maximum power charges",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "Meta Skills gain (10-16)% increased Energy",
+      "normalized": "meta skills gain #% increased energy",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 16
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_4236566306",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_4236566306",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_4236566306",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_4236566306",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_4236566306",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "2% increased Cast Speed per 20 Spirit",
+      "normalized": "2% increased cast speed per 20 spirit",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "(10-20)% increased Cost Efficiency of Skills if you've consumed a Power Charge Recently",
+      "normalized": "#% increased cost efficiency of skills if you've consumed a power charge recently",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2369495153",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "Triggered Spells deal (25-40)% increased Spell Damage",
+      "normalized": "triggered spells deal #% increased spell damage",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 40
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_3067892458",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_3067892458",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3067892458",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Kurgal's Grip",
+      "text": "You and Allies in your Presence have (11-16)% increased Cast Speed",
+      "normalized": "you and allies in your presence have #% increased cast speed",
+      "ranges": [
+        {
+          "min": 11,
+          "max": 16
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_281990982",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "(40-50)% increased chance to inflict Ailments against Enemies affected by Abyssal Wasting",
+      "normalized": "#% increased chance to inflict ailments against enemies affected by abyssal wasting",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 50
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2760643568",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "Targets affected by Abyssal Wasting you inflict are Blinded",
+      "normalized": "targets affected by abyssal wasting you inflict are blinded",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3963171183",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "Enemies you kill while they are affected by Abyssal Wasting grant 100% increased Flask Charges",
+      "normalized": "enemies you kill while they are affected by abyssal wasting grant 100% increased flask charges",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "(30-40)% increased Immobilisation buildup against targets affected by Abyssal Wasting",
+      "normalized": "#% increased immobilisation buildup against targets affected by abyssal wasting",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3893409915",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "(20-30)% of Life Leeched from targets affected by Abyssal Wasting is Instant",
+      "normalized": "#% of life leeched from targets affected by abyssal wasting is instant",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3658708511",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "Abyssal Wasting also applies (-15--10)% to Lightning Resistance",
+      "normalized": "abyssal wasting also applies (-15--10)% to lightning resistance",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "Projectiles have (40-50)% chance for an additional Projectile when Forking",
+      "normalized": "projectiles have #% chance for an additional projectile when forking",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 50
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_3003542304",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_3003542304",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3003542304",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_3003542304",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "(15-25)% increased Critical Damage Bonus",
+      "normalized": "#% increased critical damage bonus",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "crafted.stat_3556824919",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_3556824919",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_3556824919",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_3556824919",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3556824919",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "Gain (8-12)% of Damage as Extra Lightning Damage",
+      "normalized": "gain #% of damage as extra lightning damage",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 12
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_3278136794",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_3278136794",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_3278136794",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_3278136794",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3278136794",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "Recover (2-3)% of your maximum Life when an Enemy dies in your Presence",
+      "normalized": "recover #% of your maximum life when an enemy dies in your presence",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3503117295",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "Gain Deflection Rating equal to (10-20)% of Evasion Rating",
+      "normalized": "gain deflection rating equal to #% of evasion rating",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_3033371881",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_3033371881",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_3033371881",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3033371881",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_3033371881",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "+(20-25) to Spirit while you have at least 200 Dexterity",
+      "normalized": "+# to spirit while you have at least 200 dexterity",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 25
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "Gain Onslaught for 4 seconds when a Minion Dies",
+      "normalized": "gain onslaught for 4 seconds when a minion dies",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "Gain Onslaught for 4 seconds when a Minion DiesYou and Allies in your Presence have (7-12)% increased Attack Speed",
+      "normalized": "gain onslaught for 4 seconds when a minion diesyou and allies in your presence have #% increased attack speed",
+      "ranges": [
+        {
+          "min": 7,
+          "max": 12
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "Projectiles have (40-50)% chance for an additional Projectile when ForkingProjectiles have (15-20)% chance to Chain an additional time from terrain",
+      "normalized": "projectiles have #% chance for an additional projectile when forkingprojectiles have #% chance to chain an additional time from terrain",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 50
+        },
+        {
+          "min": 15,
+          "max": 20
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "Gain (8-12)% of Damage as Extra Lightning Damage(4-6)% increased Dexterity",
+      "normalized": "gain #% of damage as extra lightning damage#% increased dexterity",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 12
+        },
+        {
+          "min": 4,
+          "max": 6
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "(30-40)% increased Evasion RatingGain Deflection Rating equal to (10-20)% of Evasion Rating",
+      "normalized": "#% increased evasion ratinggain deflection rating equal to #% of evasion rating",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        },
+        {
+          "min": 10,
+          "max": 20
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "(5-10)% increased maximum LifeRecover (2-3)% of your maximum Life when an Enemy dies in your Presence",
+      "normalized": "#% increased maximum liferecover #% of your maximum life when an enemy dies in your presence",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        },
+        {
+          "min": 2,
+          "max": 3
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "(12-18)% increased Area of Effect for Attacks",
+      "normalized": "#% increased area of effect for attacks",
+      "ranges": [
+        {
+          "min": 12,
+          "max": 18
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "crafted.stat_1840985759",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_1840985759",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_1840985759",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_1840985759",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_1840985759",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "(4-6)% increased Dexterity",
+      "normalized": "#% increased dexterity",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 6
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "crafted.stat_4139681126",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_4139681126",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_4139681126",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_4139681126",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "(30-40)% increased Evasion Rating",
+      "normalized": "#% increased evasion rating",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "crafted.stat_2106365538",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_2106365538",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_2106365538",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_2106365538",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_2106365538",
+          "type": "fractured"
+        },
+        {
+          "id": "sanctum.stat_3882471944",
+          "type": "sanctum"
+        }
+      ]
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "(20-30)% increased amount of Life Leeched if you've consumed a Frenzy Charge Recently",
+      "normalized": "#% increased amount of life leeched if you've consumed a frenzy charge recently",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3843204146",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "(30-40)% increased Life Regeneration rate while Surrounded",
+      "normalized": "#% increased life regeneration rate while surrounded",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3084372306",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "+1 to Maximum Frenzy Charges",
+      "normalized": "+1 to maximum frenzy charges",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "(5-10)% increased maximum Life",
+      "normalized": "#% increased maximum life",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_983749596",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_983749596",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_983749596",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_983749596",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_983749596",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_983749596",
+          "type": "implicit"
+        },
+        {
+          "id": "sanctum.stat_1200789871",
+          "type": "sanctum"
+        }
+      ]
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "1% increased Attack Speed per 20 Spirit",
+      "normalized": "1% increased attack speed per 20 spirit",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "Projectiles have (10-16)% chance to Chain an additional time from terrain",
+      "normalized": "projectiles have #% chance to chain an additional time from terrain",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 16
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_4081947835",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_4081947835",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_4081947835",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_4081947835",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_4081947835",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "(30-40)% increased Magnitude of Shock you inflict",
+      "normalized": "#% increased magnitude of shock you inflict",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_2527686725",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_2527686725",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_2527686725",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_2527686725",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_2527686725",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_2527686725",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "You and Allies in your Presence have (20-28)% increased Accuracy Rating",
+      "normalized": "you and allies in your presence have #% increased accuracy rating",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 28
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3429986699",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Ulaman's Storm",
+      "text": "You and Allies in your Presence have (7-12)% increased Attack Speed",
+      "normalized": "you and allies in your presence have #% increased attack speed",
+      "ranges": [
+        {
+          "min": 7,
+          "max": 12
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3408222535",
+          "type": "explicit"
+        }
+      ]
+    }
+  ]
+}

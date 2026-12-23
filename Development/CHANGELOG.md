@@ -1,5 +1,21 @@
 # Changelog
 
+## Release 1.0.55 — round 4j: batch unique modifier-pool ingest (14 pools / 381 possible modifiers)
+
+- Extended `fetch-poe2db-unique-mods.mjs` with `--all` / `--limit=N` index
+  discovery; pages without a random modifier pool table are reported skipped.
+- Ran the batch across PoE2DB: 509 unique pages processed, **14 pools stored**
+  (495 fixed/no-pool pages skipped), **381 possible modifiers**, 190 exact
+  official trade-stat-ID mappings. Heart of the Well remains 73/73.
+- New pools: Loreweave (97/56 mapped), Grip of Kulemak (92/61), Against the
+  Darkness (25/0), Undying Hate (19/0), The Unborn Lich (11/0), The Watcher in
+  the Dark (11/0), Morior Invictus (10/0), Rite of Passage (10/0), Sunsplinter
+  (9/0), Glimpse of Chaos (8/0), Flesh Crucible (6/0), Cursecarver (5/0),
+  Headhunter (5/0).
+- **Verification 1.0.55:** full tests **711/711**, audit129; local NSIS **182,850,963 bytes** installed1.0.55.0; installed smoke `installed-smoke-round4j.out` exit0 SMOKE_OK.
+- 191 captured templates remain unmapped and are the next mapping-correction
+  queue; no fuzzy guesses.
+
 ## Tooling correction — round 4i: audit is a release-gate tool; always fetch live official stats by default
 
 - Clarification: the trade-stat coverage audit is a **developer/build-time

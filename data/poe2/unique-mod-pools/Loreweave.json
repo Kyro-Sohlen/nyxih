@@ -1,0 +1,1327 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Loreweave",
+  "fetchedAt": "2026-12-23T00:09:51.134Z",
+  "slug": "Loreweave",
+  "unique": "Loreweave",
+  "poolFamily": "mixed",
+  "modifierCount": 97,
+  "modifiers": [
+    {
+      "slot": "Andvarius",
+      "text": "(50-70)% increased Rarity of Items foundYour other Modifiers to Rarity of Items found do not apply",
+      "normalized": "#% increased rarity of items foundyour other modifiers to rarity of items found do not apply",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 70
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Andvarius",
+      "text": "(100--100)% reduced Rarity of Items foundYour other Modifiers to Rarity of Items found do not apply",
+      "normalized": "(100--100)% reduced rarity of items foundyour other modifiers to rarity of items found do not apply",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Andvarius",
+      "text": "(56-85)% increased Rarity of Items foundYour other Modifiers to Rarity of Items found do not apply",
+      "normalized": "#% increased rarity of items foundyour other modifiers to rarity of items found do not apply",
+      "ranges": [
+        {
+          "min": 56,
+          "max": 85
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Berek's Grip",
+      "text": "Wind Skills which can be boosted by Elemental Ground Surfaces countas being boosted by Shocked Ground",
+      "normalized": "wind skills which can be boosted by elemental ground surfaces countas being boosted by shocked ground",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Berek's Pass",
+      "text": "Wind Skills which can be boosted by Elemental Ground Surfaces countas being boosted by Chilled Ground",
+      "normalized": "wind skills which can be boosted by elemental ground surfaces countas being boosted by chilled ground",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Berek's Respite",
+      "text": "Wind Skills which can be boosted by Elemental Ground Surfaces countas being boosted by Ignited Ground",
+      "normalized": "wind skills which can be boosted by elemental ground surfaces countas being boosted by ignited ground",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Blackflame",
+      "text": "Ignite you inflict deals Chaos Damage instead of Fire Damage",
+      "normalized": "ignite you inflict deals chaos damage instead of fire damage",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_983582600",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Blackflame",
+      "text": "Withered you inflict also increases Fire Hit Damage Taken",
+      "normalized": "withered you inflict also increases fire hit damage taken",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3194290915",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Blackflame",
+      "text": "Withered does not expire on Enemies Ignited by you",
+      "normalized": "withered does not expire on enemies ignited by you",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_279110104",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Blackheart",
+      "text": "25% chance to Intimidate Enemies for 4 seconds on Hit",
+      "normalized": "25% chance to intimidate enemies for 4 seconds on hit",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Blackheart",
+      "text": "Intimidate Enemies for 4 seconds on Hit",
+      "normalized": "intimidate enemies for 4 seconds on hit",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Blackheart",
+      "text": "+(10-20)% of Armour also applies to Chaos Damage",
+      "normalized": "+#% of armour also applies to chaos damage",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_3972229254",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_3972229254",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_3972229254",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariant": "#% of armour also applies to chaos damage"
+    },
+    {
+      "slot": "Blackheart",
+      "text": "+(0-30)% of Armour also applies to Chaos Damage",
+      "normalized": "+#% of armour also applies to chaos damage",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 30
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_3972229254",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_3972229254",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_3972229254",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariant": "#% of armour also applies to chaos damage"
+    },
+    {
+      "slot": "Blistering Bond",
+      "text": "You take Fire Damage instead of Physical Damage from Bleeding",
+      "normalized": "you take fire damage instead of physical damage from bleeding",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2022332470",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Blistering Bond",
+      "text": "Bleeding you inflict deals Fire Damage instead of Physical Damage",
+      "normalized": "bleeding you inflict deals fire damage instead of physical damage",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1016759424",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Blistering Bond",
+      "text": "Fire Damage also Contributes to Bleeding Magnitude",
+      "normalized": "fire damage also contributes to bleeding magnitude",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1221641885",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Bursting Decay",
+      "text": "Attacks have added Physical damage equal to 3% of maximum Life",
+      "normalized": "attacks have added physical damage equal to 3% of maximum life",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Bursting Decay",
+      "text": "Attacks have added Physical damage equal to (0-5)% of maximum Life",
+      "normalized": "attacks have added physical damage equal to #% of maximum life",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 5
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2723294374",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Call of the Brotherhood",
+      "text": "100% of Lightning Damage Converted to Cold Damage",
+      "normalized": "100% of lightning damage converted to cold damage",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Cracklecreep",
+      "text": "Ignites you inflict spread to other Enemies thatstay within 1.5 metres for 0.5 seconds",
+      "normalized": "ignites you inflict spread to other enemies thatstay within 1.5 metres for 0.5 seconds",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Death Rush",
+      "text": "You gain Onslaught for 4 seconds on Kill",
+      "normalized": "you gain onslaught for 4 seconds on kill",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Doedre's Damning",
+      "text": "You can apply an additional Curse",
+      "normalized": "you can apply an additional curse",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Dream Fragments",
+      "text": "You cannot be Chilled or Frozen",
+      "normalized": "you cannot be chilled or frozen",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2996245527",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Eshtera's Path",
+      "text": "+(5-10)% to Fire and Cold Resistances per Equipped Item with a Lightning Resistance Modifier",
+      "normalized": "+#% to fire and cold resistances per equipped item with a lightning resistance modifier",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_4032948616",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariant": "#% to fire and cold resistances per equipped item with a lightning resistance modifier"
+    },
+    {
+      "slot": "Eshtera's Path",
+      "text": "(-15-15)% to Fire and Cold Resistances per Equipped Item with a Lightning Resistance Modifier",
+      "normalized": "(-15-15)% to fire and cold resistances per equipped item with a lightning resistance modifier",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Eshtera's Path",
+      "text": "You can only Socket 1 Sapphire Jewel in this item",
+      "normalized": "you can only socket 1 sapphire jewel in this item",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Evergrasping Ring",
+      "text": "Allies in your Presence Gain (8-15)% of Damage as Extra Chaos Damage",
+      "normalized": "allies in your presence gain #% of damage as extra chaos damage",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 15
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_4258251165",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Evergrasping Ring",
+      "text": "Allies in your Presence Gain (1-25)% of Damage as Extra Chaos Damage",
+      "normalized": "allies in your presence gain #% of damage as extra chaos damage",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 25
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_4258251165",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Gifts from Above",
+      "text": "You have Consecrated Ground around you while stationary",
+      "normalized": "you have consecrated ground around you while stationary",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1736538865",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Glowswarm",
+      "text": "Using a Mana Flask grants Guard equal to 100% of Flask's recovery amount for 4 seconds",
+      "normalized": "using a mana flask grants guard equal to 100% of flask's recovery amount for 4 seconds",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Glowswarm",
+      "text": "Using a Mana Flask grants Guard equal to (1-200)% of Flask's recovery amount for 4 seconds",
+      "normalized": "using a mana flask grants guard equal to #% of flask's recovery amount for 4 seconds",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 200
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "Inflict Abyssal Wasting on Hit",
+      "normalized": "inflict abyssal wasting on hit",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2646093132",
+          "type": "explicit"
+        },
+        {
+          "id": "implicit.stat_2646093132",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "Projectiles have (10-16)% chance to Chain an additional time from terrain",
+      "normalized": "projectiles have #% chance to chain an additional time from terrain",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 16
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_4081947835",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_4081947835",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_4081947835",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_4081947835",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_4081947835",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "Projectiles have (0-30)% chance to Chain an additional time from terrain",
+      "normalized": "projectiles have #% chance to chain an additional time from terrain",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 30
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_4081947835",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_4081947835",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_4081947835",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_4081947835",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_4081947835",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "You and Allies in your Presence have (10-14)% increased Cooldown Recovery Rate",
+      "normalized": "you and allies in your presence have #% increased cooldown recovery rate",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 14
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_36954843",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "You and Allies in your Presence have (0-25)% increased Cooldown Recovery Rate",
+      "normalized": "you and allies in your presence have #% increased cooldown recovery rate",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 25
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_36954843",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "You and Allies in your Presence have +(17-23)% to Chaos Resistance",
+      "normalized": "you and allies in your presence have +#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 17,
+          "max": 23
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1404134612",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariant": "you and allies in your presence have #% to chaos resistance"
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "You and Allies in your Presence have +(1-37)% to Chaos Resistance",
+      "normalized": "you and allies in your presence have +#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 37
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1404134612",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariant": "you and allies in your presence have #% to chaos resistance"
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "You and Allies in your Presence have (11-16)% increased Cast Speed",
+      "normalized": "you and allies in your presence have #% increased cast speed",
+      "ranges": [
+        {
+          "min": 11,
+          "max": 16
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_281990982",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "You and Allies in your Presence have (0-25)% increased Cast Speed",
+      "normalized": "you and allies in your presence have #% increased cast speed",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 25
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_281990982",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "You and Allies in your Presence have (7-12)% increased Attack Speed",
+      "normalized": "you and allies in your presence have #% increased attack speed",
+      "ranges": [
+        {
+          "min": 7,
+          "max": 12
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3408222535",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "You and Allies in your Presence have (0-20)% increased Attack Speed",
+      "normalized": "you and allies in your presence have #% increased attack speed",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 20
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3408222535",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "You and Allies in your Presence have (20-28)% increased Accuracy Rating",
+      "normalized": "you and allies in your presence have #% increased accuracy rating",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 28
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3429986699",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "You and Allies in your Presence have (0-50)% increased Accuracy Rating",
+      "normalized": "you and allies in your presence have #% increased accuracy rating",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 50
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3429986699",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "Gain Arcane Surge when a Minion Dies",
+      "normalized": "gain arcane surge when a minion dies",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3625518318",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "Recover (3-5)% of your maximum Life when an Enemy dies in your Presence",
+      "normalized": "recover #% of your maximum life when an enemy dies in your presence",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 5
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3503117295",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "Recover (0-10)% of your maximum Life when an Enemy dies in your Presence",
+      "normalized": "recover #% of your maximum life when an enemy dies in your presence",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 10
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3503117295",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "Recover (3-5)% of your maximum Mana when an Enemy dies in your Presence",
+      "normalized": "recover #% of your maximum mana when an enemy dies in your presence",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 5
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2456226238",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "Recover (0-10)% of your maximum Mana when an Enemy dies in your Presence",
+      "normalized": "recover #% of your maximum mana when an enemy dies in your presence",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 10
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2456226238",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "(6-10)% increased Spirit Reservation Efficiency of Skills",
+      "normalized": "#% increased spirit reservation efficiency of skills",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 10
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_53386210",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_53386210",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "(0-20)% increased Spirit Reservation Efficiency of Skills",
+      "normalized": "#% increased spirit reservation efficiency of skills",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 20
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_53386210",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_53386210",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "Gain Onslaught for 4 seconds when a Minion Dies",
+      "normalized": "gain onslaught for 4 seconds when a minion dies",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "+(20-25) to Spirit while you have at least 200 Strength",
+      "normalized": "+# to spirit while you have at least 200 strength",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 25
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "+(0-40) to Spirit while you have at least 200 Strength",
+      "normalized": "+# to spirit while you have at least 200 strength",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 40
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "+(20-25) to Spirit while you have at least 200 Intelligence",
+      "normalized": "+# to spirit while you have at least 200 intelligence",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 25
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "+(0-40) to Spirit while you have at least 200 Intelligence",
+      "normalized": "+# to spirit while you have at least 200 intelligence",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 40
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "+(20-25) to Spirit while you have at least 200 Dexterity",
+      "normalized": "+# to spirit while you have at least 200 dexterity",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 25
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Grip of Kulemak",
+      "text": "+(0-40) to Spirit while you have at least 200 Dexterity",
+      "normalized": "+# to spirit while you have at least 200 dexterity",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 40
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "Heartbound Loop",
+      "text": "(200-300) Physical Damage taken on Minion Death",
+      "normalized": "# physical damage taken on minion death",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 300
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_4176970656",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Heartbound Loop",
+      "text": "(1-1000) Physical Damage taken on Minion Death",
+      "normalized": "# physical damage taken on minion death",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 1000
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_4176970656",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Heartbound Loop",
+      "text": "Minions Revive (10-15)% faster",
+      "normalized": "minions revive #% faster",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_2639966148",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_2639966148",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_2639966148",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Heartbound Loop",
+      "text": "Minions Revive (25--25)% slower",
+      "normalized": "minions revive (25--25)% slower",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Icefang Orbit",
+      "text": "All Damage from Hits against Poisoned targets Contributes to Chill Magnitude",
+      "normalized": "all damage from hits against poisoned targets contributes to chill magnitude",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1375667591",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Icefang Orbit",
+      "text": "All Damage taken from Hits while Poisoned Contributes to Magnitude of Chill on you",
+      "normalized": "all damage taken from hits while poisoned contributes to magnitude of chill on you",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1291285202",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Levinstone",
+      "text": "Lightning Skills Chain +1 times",
+      "normalized": "lightning skills chain +1 times",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Ming's Heart",
+      "text": "Gain (10-15)% of Damage as Extra Chaos Damage",
+      "normalized": "gain #% of damage as extra chaos damage",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_3398787959",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_3398787959",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_3398787959",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_3398787959",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_3398787959",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3398787959",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Ming's Heart",
+      "text": "Gain (0-25)% of Damage as Extra Chaos Damage",
+      "normalized": "gain #% of damage as extra chaos damage",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 25
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_3398787959",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_3398787959",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_3398787959",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_3398787959",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_3398787959",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3398787959",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Original Sin",
+      "text": "100% of Elemental Damage Converted to Chaos Damage",
+      "normalized": "100% of elemental damage converted to chaos damage",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Original Sin",
+      "text": "Chaos Resistance of Enemies in your Presence is 0",
+      "normalized": "chaos resistance of enemies in your presence is 0",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Perandus Seal",
+      "text": "(10-15)% increased Quantity of Gold Dropped by Slain Enemies",
+      "normalized": "#% increased quantity of gold dropped by slain enemies",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_3175163625",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_3175163625",
+          "type": "crafted"
+        },
+        {
+          "id": "enchant.stat_3175163625",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_3175163625",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3175163625",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "slot": "Perandus Seal",
+      "text": "(30--30)% reduced Quantity of Gold Dropped by Slain Enemies",
+      "normalized": "(30--30)% reduced quantity of gold dropped by slain enemies",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Polcirkeln",
+      "text": "Enemies Chilled by your Hits can be Shattered as though Frozen",
+      "normalized": "enemies chilled by your hits can be shattered as though frozen",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3119292058",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Prized Pain",
+      "text": "(15-25)% chance to deal your Thorns Damage to Enemies you Hit with Melee Attacks",
+      "normalized": "#% chance to deal your thorns damage to enemies you hit with melee attacks",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2880019685",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Prized Pain",
+      "text": "(0-50)% chance to deal your Thorns Damage to Enemies you Hit with Melee Attacks",
+      "normalized": "#% chance to deal your thorns damage to enemies you hit with melee attacks",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 50
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2880019685",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Safrin's Resolve",
+      "text": "+(5-10)% to Cold and Lightning Resistances per Equipped Item with a Fire Resistance Modifier",
+      "normalized": "+#% to cold and lightning resistances per equipped item with a fire resistance modifier",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2381897042",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariant": "#% to cold and lightning resistances per equipped item with a fire resistance modifier"
+    },
+    {
+      "slot": "Safrin's Resolve",
+      "text": "(-15-15)% to Cold and Lightning Resistances per Equipped Item with a Fire Resistance Modifier",
+      "normalized": "(-15-15)% to cold and lightning resistances per equipped item with a fire resistance modifier",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Safrin's Resolve",
+      "text": "You can only Socket 1 Ruby Jewel in this item",
+      "normalized": "you can only socket 1 ruby jewel in this item",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Seed of Cataclysm",
+      "text": "(15-30)% chance for Spell Damage with Critical Hits to be Lucky",
+      "normalized": "#% chance for spell damage with critical hits to be lucky",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 30
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1133346493",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Seed of Cataclysm",
+      "text": "(0-60)% chance for Spell Damage with Critical Hits to be Lucky",
+      "normalized": "#% chance for spell damage with critical hits to be lucky",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 60
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1133346493",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Snakepit",
+      "text": "Projectiles from Spells Fork",
+      "normalized": "projectiles from spells fork",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1199718219",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Snakepit",
+      "text": "Projectiles from Spells Chain +1 times",
+      "normalized": "projectiles from spells chain +1 times",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Snakepit",
+      "text": "Projectiles from Spells cannot Pierce",
+      "normalized": "projectiles from spells cannot pierce",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3826125995",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "The Burrower",
+      "text": "Lightning Damage of Enemies Hitting you is Unlucky",
+      "normalized": "lightning damage of enemies hitting you is unlucky",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "The Taming",
+      "text": "Wind Skills which can be boosted by Elemental Ground Surfaces have:33% chance to count as being boosted by Ignited Ground,33% chance to count as being boosted by Shocked Ground,33% chance to count as being boosted by Chilled Ground",
+      "normalized": "wind skills which can be boosted by elemental ground surfaces have:33% chance to count as being boosted by ignited ground,33% chance to count as being boosted by shocked ground,33% chance to count as being boosted by chilled ground",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Thief's Torment",
+      "text": "50% reduced Duration of Curses on you",
+      "normalized": "50% reduced duration of curses on you",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Thief's Torment",
+      "text": "(100--100)% reduced Duration of Curses on you",
+      "normalized": "(100--100)% reduced duration of curses on you",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Veilpiercer",
+      "text": "Curses you inflict spread to enemies within 3 metres when Cursed enemy dies",
+      "normalized": "curses you inflict spread to enemies within 3 metres when cursed enemy dies",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Veilpiercer",
+      "text": "Gain 1 Dark Whisper every second there is a Cursed Enemy in your Presence",
+      "normalized": "gain 1 dark whisper every second there is a cursed enemy in your presence",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Veilpiercer",
+      "text": "Curses you inflict can affect Hexproof Enemies",
+      "normalized": "curses you inflict can affect hexproof enemies",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1367119630",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Venopuncture",
+      "text": "All Damage from Hits against Bleeding targets Contributes to Chill Magnitude",
+      "normalized": "all damage from hits against bleeding targets contributes to chill magnitude",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1717295693",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Venopuncture",
+      "text": "All Damage taken from Hits while Bleeding Contributes to Magnitude of Chill on you",
+      "normalized": "all damage taken from hits while bleeding contributes to magnitude of chill on you",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2420248029",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Venopuncture",
+      "text": "Bleeding Enemies you Kill with Hits Shatter",
+      "normalized": "bleeding enemies you kill with hits shatter",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_881917501",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Vigilant View",
+      "text": "Enemies have an Accuracy Penalty against you based on Distance",
+      "normalized": "enemies have an accuracy penalty against you based on distance",
+      "ranges": [],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3868746097",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "Whisper of the Brotherhood",
+      "text": "100% of Cold Damage Converted to Lightning Damage",
+      "normalized": "100% of cold damage converted to lightning damage",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Zaida's Longevity",
+      "text": "+(5-10)% to Fire and Lightning Resistances per Equipped Item with a Cold Resistance Modifier",
+      "normalized": "+#% to fire and lightning resistances per equipped item with a cold resistance modifier",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3753008264",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariant": "#% to fire and lightning resistances per equipped item with a cold resistance modifier"
+    },
+    {
+      "slot": "Zaida's Longevity",
+      "text": "(-15-15)% to Fire and Lightning Resistances per Equipped Item with a Cold Resistance Modifier",
+      "normalized": "(-15-15)% to fire and lightning resistances per equipped item with a cold resistance modifier",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Zaida's Longevity",
+      "text": "You can only Socket 1 Emerald Jewel in this item",
+      "normalized": "you can only socket 1 emerald jewel in this item",
+      "ranges": [],
+      "tradeStats": []
+    }
+  ]
+}

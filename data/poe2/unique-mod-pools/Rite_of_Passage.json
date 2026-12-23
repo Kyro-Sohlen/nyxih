@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Rite_of_Passage",
+  "fetchedAt": "2026-12-23T00:11:05.005Z",
+  "slug": "Rite_of_Passage",
+  "unique": "Rite of Passage",
+  "poolFamily": "mixed",
+  "modifierCount": 10,
+  "modifiers": [
+    {
+      "slot": "Possessed by Spirit Of The Bear for (10—20) seconds on use Charm",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Possessed by Spirit Of The Boar for (10—20) seconds on use Charm",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Possessed by Spirit Of The Cat for (10—20) seconds on use Charm",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Possessed by Spirit Of The Owl for (10—20) seconds on use Charm",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Possessed by Spirit Of The Ox for (10—20) seconds on use Charm",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Possessed by Spirit Of The Primate for (10—20) seconds on use Charm",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Possessed by a random Spirit for 20 seconds on use Charm",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Possessed by Spirit Of The Serpent for (10—20) seconds on use Charm",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Possessed by Spirit Of The Stag for (10—20) seconds on use Charm",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Possessed by Spirit Of The Wolf for (10—20) seconds on use Charm",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    }
+  ]
+}

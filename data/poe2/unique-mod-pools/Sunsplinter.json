@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Sunsplinter",
+  "fetchedAt": "2026-12-23T00:11:17.666Z",
+  "slug": "Sunsplinter",
+  "unique": "Sunsplinter",
+  "poolFamily": "mixed",
+  "modifierCount": 9,
+  "modifiers": [
+    {
+      "slot": "+1 to Level of all Fire Skills+1 to Level of all Cold Skills+2 to Level of all Lightning Skills Elemental Fire Cold Lightning",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "+1 to Level of all Fire Skills+2 to Level of all Cold Skills+1 to Level of all Lightning Skills Elemental Fire Cold Lightning",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "+2 to Level of all Fire Skills+1 to Level of all Cold Skills+1 to Level of all Lightning Skills Elemental Fire Cold Lightning",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "+1% to Maximum Fire Resistance+2% to Maximum Cold Resistance+3% to Maximum Lightning Resistance Elemental Fire Cold Lightning Resistance",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "+1% to Maximum Fire Resistance+3% to Maximum Cold Resistance+2% to Maximum Lightning Resistance Elemental Fire Cold Lightning Resistance",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "+2% to Maximum Fire Resistance+1% to Maximum Cold Resistance+3% to Maximum Lightning Resistance Elemental Fire Cold Lightning Resistance",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "+2% to Maximum Fire Resistance+3% to Maximum Cold Resistance+1% to Maximum Lightning Resistance Elemental Fire Cold Lightning Resistance",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "+3% to Maximum Fire Resistance+1% to Maximum Cold Resistance+2% to Maximum Lightning Resistance Elemental Fire Cold Lightning Resistance",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "+3% to Maximum Fire Resistance+2% to Maximum Cold Resistance+1% to Maximum Lightning Resistance Elemental Fire Cold Lightning Resistance",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Cursecarver",
+  "fetchedAt": "2026-12-23T00:08:39.304Z",
+  "slug": "Cursecarver",
+  "unique": "Cursecarver",
+  "poolFamily": "mixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "slot": "+4 to Level of Elemental Weakness Skills Curse",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "+4 to Level of Despair Skills Curse",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "+4 to Level of Enfeeble Skills Curse",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "+4 to Level of Temporal Chains Skills Curse",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "+4 to Level of Vulnerability Skills Curse",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    }
+  ]
+}

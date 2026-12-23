@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Glimpse_of_Chaos",
+  "fetchedAt": "2026-12-23T00:10:12.786Z",
+  "slug": "Glimpse_of_Chaos",
+  "unique": "Glimpse of Chaos",
+  "poolFamily": "mixed",
+  "modifierCount": 8,
+  "modifiers": [
+    {
+      "slot": "(15—25)% increased Area of Effect",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "(8—12)% increased Cooldown Recovery Rate",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "(5—10)% increased Curse Magnitudes Caster Curse",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Gain (5—8)% of Damage as Extra Chaos Damage Damage Chaos",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "Meta Skills gain (20—30)% increased Energy",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "(15—25)% increased Presence Area of Effect Aura",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "(15—25)% increased Skill Effect Duration",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "(15—25)% increased Warcry Speed Speed",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Flesh_Crucible",
+  "fetchedAt": "2026-12-23T00:11:09.427Z",
+  "slug": "Flesh_Crucible",
+  "unique": "Flesh Crucible",
+  "poolFamily": "mixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "slot": "(20—10)% less Damage Damage",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "(20—10)% less Armour, Evasion and Energy Shield",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "(20—10)% less maximum Life Life",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "(20—10)% less maximum Mana Mana",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "(20—10)% less Movement Speed Speed",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "(20—10)% less Spirit",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    }
+  ]
+}

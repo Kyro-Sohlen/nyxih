@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Headhunter",
+  "fetchedAt": "2026-12-23T00:10:54.869Z",
+  "slug": "Headhunter",
+  "unique": "Headhunter",
+  "poolFamily": "mixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "slot": "When stealing (1—73), instead gain a random Abyss Modifier for 20 seconds",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "When stealing (1—73), instead become possessed by a random Azmerian Spirit for 20 seconds",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "When stealing (1—73), instead gain a random Rare Monster Modifier for 20 seconds",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "When stealing (1—73), instead gain a random Runic Modifier for 20 seconds",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    },
+    {
+      "slot": "When stealing (1—73), instead gain a random Shrine buff for 20 seconds",
+      "text": "",
+      "normalized": "",
+      "ranges": [],
+      "tradeStats": []
+    }
+  ]
+}
