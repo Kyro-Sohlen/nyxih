@@ -46,6 +46,20 @@ function plainText(html) {
     .trim();
 }
 
+function modifierParts(html) {
+  // Badges like "Elemental", "Fire", "Curse" are taxonomy labels, not printed
+  // mod text. Remove them before extracting; split separate printed lines on
+  // <br> so a multi-stat unique row keeps its individual identities.
+  const cleaned = String(html || '').replace(
+    /<span[^>]*class="[^"]*\bbadge\b[^"]*"[^>]*>[\s\S]*?<\/span>/gi,
+    ' '
+  );
+  return cleaned
+    .split(/<br\s*\/?>/gi)
+    .map((part) => plainText(part).replace(/\s*[—–]\s*/g, '-'))
+    .filter(Boolean);
+}
+
 function rangesFor(text) {
   return [...String(text).matchAll(/\((\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)\)/g)].map((match) => ({
     min: Number(match[1]),
@@ -78,18 +92,24 @@ for (const slug of slugs) {
   const desecratedPool = /\[Custom Desecrated/i.test(html);
   const rows = [...tab[4].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)];
   const modifiers = rows.map((row) => {
-    const cells = [...row[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((cell) => plainText(cell[1]));
+    const cells = [...row[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((cell) => cell[1]);
     // Tables vary: Heart has [Prefix/Suffix, template], Loreweave has
     // [unique variant, template], Against the Darkness has a single template
     // cell. Never mistake a one-cell template for a slot name.
     const hasLabel = cells.length > 1;
-    const slot = hasLabel ? cells[0] || '' : '';
-    const text = (hasLabel ? cells.slice(1).join(' ') : cells[0] || '').replace(/\s*[—–]\s*/g, '-');
+    const slot = hasLabel ? plainText(cells[0] || '') : '';
+    const parts = modifierParts((hasLabel ? cells.slice(1).join(' ') : cells[0] || '')).map((text) => ({
+      text,
+      normalized: normalizedText(text),
+      ranges: rangesFor(text)
+    }));
+    const text = parts.map((part) => part.text).join(' ');
     return {
       slot,
       text,
       normalized: normalizedText(text),
-      ranges: rangesFor(text)
+      ranges: rangesFor(text),
+      parts
     };
   });
   if (modifiers.length !== declaredCount) {
@@ -104,36 +124,50 @@ for (const slug of slugs) {
     try {
       const statement = db.prepare('select stat_id, stat_type from trade_stat_texts where normalized = ? order by stat_type, stat_id');
       for (const modifier of modifiers) {
-        const variants = new Set([modifier.normalized]);
-        if (desecratedPool) variants.add(`${modifier.normalized} (jewel)`);
-        // PoE2DB prints a leading "+" on some positive rolls while the official
-        // trade template omits it. Also canonicalize a fixed printed 1 into the
-        // official "#" placeholder for the specific fixed-value Rage template.
-        variants.add(modifier.normalized.replace(/^\+/, ''));
-        variants.add(modifier.normalized.replace(/\+#/g, '#'));
-        if (/^\+\d+(?:\.\d+)?%/.test(modifier.normalized)) {
-          variants.add(modifier.normalized.replace(/^\+\d+(?:\.\d+)?%/, '#%'));
-        }
-        if (/^gain \d+ rage on melee hit$/.test(modifier.normalized)) {
-          variants.add(modifier.normalized.replace(/^gain \d+ rage/, 'gain # rage'));
-        }
-        if (modifier.normalized === '#% reduced slowing potency of debuffs on you') {
-          // PoE2DB abbreviates the source template; the live official stat row
-          // shown by the trade site includes the Charm-Recently condition.
-          variants.add("#% reduced slowing potency of debuffs on you if you've used a charm recently");
-        }
-        if (/^regenerate #% of maximum life per second if you've used a life flask in the past 10 seconds$/.test(modifier.normalized)) {
-          // Official normalization also turns the fixed "past 10 seconds"
-          // window into "# seconds" even though the printed text says 10.
-          variants.add(modifier.normalized.replace('past 10 seconds', 'past # seconds'));
-        }
         const mapped = new Map();
-        let matchedVariant = null;
-        for (const variant of variants) {
-          const rows = statement.all(variant);
-          if (!rows.length) continue;
-          if (matchedVariant === null) matchedVariant = variant;
-          for (const row of rows) mapped.set(row.stat_id, { id: row.stat_id, type: row.stat_type });
+        const matchedVariants = [];
+        for (const part of modifier.parts) {
+          const variants = new Set([part.normalized]);
+          if (desecratedPool) variants.add(`${part.normalized} (jewel)`);
+          // PoE2DB prints a leading "+" on some positive rolls while the
+          // official trade template omits it; also canonicalize a fixed
+          // printed 1 into the official "#" placeholder for Rage.
+          variants.add(part.normalized.replace(/^\+/, ''));
+          variants.add(part.normalized.replace(/\+#/g, '#'));
+          if (/^\+\d+(?:\.\d+)?%/.test(part.normalized)) {
+            variants.add(part.normalized.replace(/^\+\d+(?:\.\d+)?%/, '#%'));
+          }
+          if (/^\d+(?:\.\d+)?%/.test(part.normalized)) {
+            // Fixed printed percentages such as 10% / 25% / 3% can be "#%"
+            // in the official dictionary (e.g. Headhunter, Loreweave).
+            variants.add(part.normalized.replace(/^\d+(?:\.\d+)?%/, '#%'));
+          }
+          if (/^(?:gain|when stealing|you gain|attacks have added|ignites you inflict|you can|minions have|allies in your presence).*\b\d+(?:\.\d+)?\b/i.test(part.normalized)) {
+            // Only fixed numeric literals in known fixed-value templates are
+            // tried as placeholders; the resulting lookup is still an exact
+            // normalized match, never fuzzy.
+            variants.add(part.normalized.replace(/\b\d+(?:\.\d+)?\b/g, '#'));
+          }
+          if (/^gain \d+ rage on melee hit$/.test(part.normalized)) {
+            variants.add(part.normalized.replace(/^gain \d+ rage/, 'gain # rage'));
+          }
+          if (part.normalized === '#% reduced slowing potency of debuffs on you') {
+            variants.add("#% reduced slowing potency of debuffs on you if you've used a charm recently");
+          }
+          if (/^regenerate #% of maximum life per second if you've used a life flask in the past 10 seconds$/.test(part.normalized)) {
+            variants.add(part.normalized.replace('past 10 seconds', 'past # seconds'));
+          }
+          let partMatched = null;
+          for (const variant of variants) {
+            const rows = statement.all(variant);
+            if (!rows.length) continue;
+            if (partMatched === null) partMatched = variant;
+            for (const row of rows) mapped.set(row.stat_id, { id: row.stat_id, type: row.stat_type });
+          }
+          part.tradeStats = [];
+          if (partMatched && partMatched !== part.normalized) matchedVariants.push(partMatched);
+          part.mappingVariant = partMatched && partMatched !== part.normalized ? partMatched : undefined;
+          part.tradeStats = [...mapped.values()].map((entry) => entry.id);
         }
         const entries = [...mapped.values()].sort((a, b) => a.type.localeCompare(b.type) || a.id.localeCompare(b.id));
         // This unique's pool is four custom Desecrated modifiers. The trade
@@ -142,7 +176,10 @@ for (const slug of slugs) {
         modifier.tradeStats = desecratedPool
           ? entries.filter((entry) => entry.type === 'desecrated')
           : entries;
-        if (matchedVariant && matchedVariant !== modifier.normalized) modifier.mappingVariant = matchedVariant;
+        if (matchedVariants.length) {
+          modifier.mappingVariants = [...new Set(matchedVariants)];
+          modifier.mappingVariant = modifier.mappingVariants[0];
+        }
       }
     } finally {
       db.close();

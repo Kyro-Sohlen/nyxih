@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/The_Watcher_in_the_Dark",
-  "fetchedAt": "2026-12-23T00:17:27.160Z",
+  "fetchedAt": "2026-12-23T00:23:29.120Z",
   "slug": "The_Watcher_in_the_Dark",
   "unique": "The Watcher in the Dark",
   "poolFamily": "mixed",
@@ -18,6 +18,22 @@
           "max": 16
         }
       ],
+      "parts": [
+        {
+          "text": "(12-16)% increased Spirit Reservation Efficiency of Skills",
+          "normalized": "#% increased spirit reservation efficiency of skills",
+          "ranges": [
+            {
+              "min": 12,
+              "max": 16
+            }
+          ],
+          "tradeStats": [
+            "desecrated.stat_53386210",
+            "explicit.stat_53386210"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "desecrated.stat_53386210",
@@ -31,123 +47,513 @@
     },
     {
       "slot": "",
-      "text": "(12-16)% increased Mana Cost Efficiency Mana",
-      "normalized": "#% increased mana cost efficiency mana",
+      "text": "(12-16)% increased Mana Cost Efficiency",
+      "normalized": "#% increased mana cost efficiency",
       "ranges": [
         {
           "min": 12,
           "max": 16
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "(12-16)% increased Mana Cost Efficiency",
+          "normalized": "#% increased mana cost efficiency",
+          "ranges": [
+            {
+              "min": 12,
+              "max": 16
+            }
+          ],
+          "tradeStats": [
+            "crafted.stat_4101445926",
+            "desecrated.stat_4101445926",
+            "explicit.stat_4101445926",
+            "fractured.stat_4101445926"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "crafted.stat_4101445926",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_4101445926",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_4101445926",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_4101445926",
+          "type": "fractured"
+        }
+      ]
     },
     {
       "slot": "",
-      "text": "(11-21)% increased Area of Effect of Curses Curse",
-      "normalized": "#% increased area of effect of curses curse",
+      "text": "(11-21)% increased Area of Effect of Curses",
+      "normalized": "#% increased area of effect of curses",
       "ranges": [
         {
           "min": 11,
           "max": 21
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "(11-21)% increased Area of Effect of Curses",
+          "normalized": "#% increased area of effect of curses",
+          "ranges": [
+            {
+              "min": 11,
+              "max": 21
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_153777645",
+            "desecrated.stat_153777645",
+            "explicit.stat_153777645",
+            "fractured.stat_153777645"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_153777645",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_153777645",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_153777645",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_153777645",
+          "type": "fractured"
+        }
+      ]
     },
     {
       "slot": "",
-      "text": "(11-18)% increased Curse Magnitudes Curse",
-      "normalized": "#% increased curse magnitudes curse",
+      "text": "(11-18)% increased Curse Magnitudes",
+      "normalized": "#% increased curse magnitudes",
       "ranges": [
         {
           "min": 11,
           "max": 18
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "(11-18)% increased Curse Magnitudes",
+          "normalized": "#% increased curse magnitudes",
+          "ranges": [
+            {
+              "min": 11,
+              "max": 18
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_2353576063",
+            "desecrated.stat_2353576063",
+            "enchant.stat_2353576063",
+            "explicit.stat_2353576063",
+            "fractured.stat_2353576063"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_2353576063",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_2353576063",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_2353576063",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_2353576063",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_2353576063",
+          "type": "fractured"
+        }
+      ]
     },
     {
       "slot": "",
-      "text": "Minions have (41-50)% increased maximum Life Life Minion",
-      "normalized": "minions have #% increased maximum life life minion",
+      "text": "Minions have (41-50)% increased maximum Life",
+      "normalized": "minions have #% increased maximum life",
       "ranges": [
         {
           "min": 41,
           "max": 50
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "Minions have (41-50)% increased maximum Life",
+          "normalized": "minions have #% increased maximum life",
+          "ranges": [
+            {
+              "min": 41,
+              "max": 50
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_770672621",
+            "desecrated.stat_770672621",
+            "explicit.stat_770672621",
+            "fractured.stat_770672621"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_770672621",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_770672621",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_770672621",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_770672621",
+          "type": "fractured"
+        }
+      ]
     },
     {
       "slot": "",
-      "text": "(46-55)% increased Presence Area of Effect Aura",
-      "normalized": "#% increased presence area of effect aura",
+      "text": "(46-55)% increased Presence Area of Effect",
+      "normalized": "#% increased presence area of effect",
       "ranges": [
         {
           "min": 46,
           "max": 55
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "(46-55)% increased Presence Area of Effect",
+          "normalized": "#% increased presence area of effect",
+          "ranges": [
+            {
+              "min": 46,
+              "max": 55
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_101878827",
+            "crafted.stat_101878827",
+            "desecrated.stat_101878827",
+            "enchant.stat_101878827",
+            "explicit.stat_101878827",
+            "fractured.stat_101878827"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_101878827",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_101878827",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_101878827",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_101878827",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_101878827",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_101878827",
+          "type": "fractured"
+        }
+      ]
     },
     {
       "slot": "",
-      "text": "(68-91)% increased Mana Regeneration Rate Mana",
-      "normalized": "#% increased mana regeneration rate mana",
+      "text": "(68-91)% increased Mana Regeneration Rate",
+      "normalized": "#% increased mana regeneration rate",
       "ranges": [
         {
           "min": 68,
           "max": 91
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "(68-91)% increased Mana Regeneration Rate",
+          "normalized": "#% increased mana regeneration rate",
+          "ranges": [
+            {
+              "min": 68,
+              "max": 91
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_789117908",
+            "crafted.stat_789117908",
+            "desecrated.stat_789117908",
+            "enchant.stat_789117908",
+            "explicit.stat_789117908",
+            "fractured.stat_789117908",
+            "implicit.stat_789117908"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_789117908",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_789117908",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_789117908",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_789117908",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_789117908",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_789117908",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_789117908",
+          "type": "implicit"
+        }
+      ]
     },
     {
       "slot": "",
-      "text": "Allies in your Presence have (8-15)% increased Cast Speed Caster Aura",
-      "normalized": "allies in your presence have #% increased cast speed caster aura",
+      "text": "Allies in your Presence have (8-15)% increased Cast Speed",
+      "normalized": "allies in your presence have #% increased cast speed",
       "ranges": [
         {
           "min": 8,
           "max": 15
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "Allies in your Presence have (8-15)% increased Cast Speed",
+          "normalized": "allies in your presence have #% increased cast speed",
+          "ranges": [
+            {
+              "min": 8,
+              "max": 15
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_289128254",
+            "desecrated.stat_289128254",
+            "enchant.stat_289128254",
+            "explicit.stat_289128254",
+            "fractured.stat_289128254"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_289128254",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_289128254",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_289128254",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_289128254",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_289128254",
+          "type": "fractured"
+        }
+      ]
     },
     {
       "slot": "",
-      "text": "Allies in your Presence have +(11-18)% to all Elemental Resistances Elemental Resistance Aura",
-      "normalized": "allies in your presence have +#% to all elemental resistances elemental resistance aura",
+      "text": "Allies in your Presence have +(11-18)% to all Elemental Resistances",
+      "normalized": "allies in your presence have +#% to all elemental resistances",
       "ranges": [
         {
           "min": 11,
           "max": 18
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "Allies in your Presence have +(11-18)% to all Elemental Resistances",
+          "normalized": "allies in your presence have +#% to all elemental resistances",
+          "ranges": [
+            {
+              "min": 11,
+              "max": 18
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_3850614073",
+            "desecrated.stat_3850614073",
+            "explicit.stat_3850614073",
+            "fractured.stat_3850614073"
+          ],
+          "mappingVariant": "allies in your presence have #% to all elemental resistances"
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_3850614073",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_3850614073",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_3850614073",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3850614073",
+          "type": "fractured"
+        }
+      ],
+      "mappingVariants": [
+        "allies in your presence have #% to all elemental resistances"
+      ],
+      "mappingVariant": "allies in your presence have #% to all elemental resistances"
     },
     {
       "slot": "",
-      "text": "Allies in your Presence Regenerate (29.1-33) Life per second Life Aura",
-      "normalized": "allies in your presence regenerate # life per second life aura",
+      "text": "Allies in your Presence Regenerate (29.1-33) Life per second",
+      "normalized": "allies in your presence regenerate # life per second",
       "ranges": [
         {
           "min": 29.1,
           "max": 33
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "Allies in your Presence Regenerate (29.1-33) Life per second",
+          "normalized": "allies in your presence regenerate # life per second",
+          "ranges": [
+            {
+              "min": 29.1,
+              "max": 33
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_4010677958",
+            "desecrated.stat_4010677958",
+            "explicit.stat_4010677958",
+            "fractured.stat_4010677958"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_4010677958",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_4010677958",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_4010677958",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_4010677958",
+          "type": "fractured"
+        }
+      ]
     },
     {
       "slot": "",
-      "text": "Allies in your Presence have (26-41)% increased Critical Hit Chance Critical Aura",
-      "normalized": "allies in your presence have #% increased critical hit chance critical aura",
+      "text": "Allies in your Presence have (26-41)% increased Critical Hit Chance",
+      "normalized": "allies in your presence have #% increased critical hit chance",
       "ranges": [
         {
           "min": 26,
           "max": 41
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "Allies in your Presence have (26-41)% increased Critical Hit Chance",
+          "normalized": "allies in your presence have #% increased critical hit chance",
+          "ranges": [
+            {
+              "min": 26,
+              "max": 41
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_1250712710",
+            "desecrated.stat_1250712710",
+            "explicit.stat_1250712710",
+            "fractured.stat_1250712710"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_1250712710",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_1250712710",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_1250712710",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_1250712710",
+          "type": "fractured"
+        }
+      ]
     }
   ]
 }

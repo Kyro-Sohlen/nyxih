@@ -1,5 +1,22 @@
 # Changelog
 
+## Release 1.0.57 — round 4l: parse PoE2DB badges/multi-line parts; unique mapping reaches 309/381
+
+- Fixed PoE2DB taxonomy badge text (`Curse`, `Fire`, `Attribute`, …) being
+  concatenated into modifiers; stripped badge spans.
+- Split `<br>`-separated printed lines into `parts` with their own normalized
+  templates/ranges while retaining the combined printed `text` and union
+  `tradeStats`.
+- Added exact-lookup normalization variants for fixed printed numbers in
+  known template families (Headhunter, Loreweave, etc.) and the remaining
+  Heart variants. Still no fuzzy mapping.
+- Re-ingested 14 pools: **309/381 mapped**, 72 unmapped, one no-text row.
+  New per-pool mapping: Against the Darkness 15/25, Cursecarver 0/5,
+  Flesh Crucible 6/6, Glimpse of Chaos 8/8, Grip of Kulemak 76/92,
+  Headhunter 5/5, Heart 73/73, Loreweave 66/97, Morior Invictus 10/10,
+  Rite of Passage 9/10, Sunsplinter 6/9, The Unborn Lich 6/11,
+  The Watcher in the Dark 11/11, Undying Hate 18/19.
+
 ## Release 1.0.56 — round 4k: fix generic PoE2DB unique table parsing; mapping rises to 212/381
 
 - Fixed pool ingestion for non-Heart table shapes:

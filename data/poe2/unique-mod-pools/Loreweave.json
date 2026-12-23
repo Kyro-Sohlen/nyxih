@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Loreweave",
-  "fetchedAt": "2026-12-23T00:17:25.509Z",
+  "fetchedAt": "2026-12-23T00:23:27.491Z",
   "slug": "Loreweave",
   "unique": "Loreweave",
   "poolFamily": "mixed",
@@ -18,14 +18,69 @@
           "max": 70
         }
       ],
+      "parts": [
+        {
+          "text": "(50-70)% increased Rarity of Items found",
+          "normalized": "#% increased rarity of items found",
+          "ranges": [
+            {
+              "min": 50,
+              "max": 70
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_3917489142",
+            "crafted.stat_3917489142",
+            "desecrated.stat_3917489142",
+            "enchant.stat_3917489142",
+            "explicit.stat_3917489142",
+            "fractured.stat_3917489142",
+            "implicit.stat_3917489142"
+          ]
+        },
+        {
+          "text": "Your other Modifiers to Rarity of Items found do not apply",
+          "normalized": "your other modifiers to rarity of items found do not apply",
+          "ranges": [],
+          "tradeStats": [
+            "rune.stat_3917489142",
+            "crafted.stat_3917489142",
+            "desecrated.stat_3917489142",
+            "enchant.stat_3917489142",
+            "explicit.stat_3917489142",
+            "fractured.stat_3917489142",
+            "implicit.stat_3917489142"
+          ]
+        }
+      ],
       "tradeStats": [
         {
-          "id": "explicit.stat_1602191394",
+          "id": "rune.stat_3917489142",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_3917489142",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_3917489142",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_3917489142",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_3917489142",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2261942307",
-          "type": "explicit"
+          "id": "fractured.stat_3917489142",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_3917489142",
+          "type": "implicit"
         }
       ]
     },
@@ -34,6 +89,20 @@
       "text": "(100--100)% reduced Rarity of Items found Your other Modifiers to Rarity of Items found do not apply",
       "normalized": "(100--100)% reduced rarity of items found your other modifiers to rarity of items found do not apply",
       "ranges": [],
+      "parts": [
+        {
+          "text": "(100--100)% reduced Rarity of Items found",
+          "normalized": "(100--100)% reduced rarity of items found",
+          "ranges": [],
+          "tradeStats": []
+        },
+        {
+          "text": "Your other Modifiers to Rarity of Items found do not apply",
+          "normalized": "your other modifiers to rarity of items found do not apply",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -46,14 +115,69 @@
           "max": 85
         }
       ],
+      "parts": [
+        {
+          "text": "(56-85)% increased Rarity of Items found",
+          "normalized": "#% increased rarity of items found",
+          "ranges": [
+            {
+              "min": 56,
+              "max": 85
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_3917489142",
+            "crafted.stat_3917489142",
+            "desecrated.stat_3917489142",
+            "enchant.stat_3917489142",
+            "explicit.stat_3917489142",
+            "fractured.stat_3917489142",
+            "implicit.stat_3917489142"
+          ]
+        },
+        {
+          "text": "Your other Modifiers to Rarity of Items found do not apply",
+          "normalized": "your other modifiers to rarity of items found do not apply",
+          "ranges": [],
+          "tradeStats": [
+            "rune.stat_3917489142",
+            "crafted.stat_3917489142",
+            "desecrated.stat_3917489142",
+            "enchant.stat_3917489142",
+            "explicit.stat_3917489142",
+            "fractured.stat_3917489142",
+            "implicit.stat_3917489142"
+          ]
+        }
+      ],
       "tradeStats": [
         {
-          "id": "explicit.stat_1602191394",
+          "id": "rune.stat_3917489142",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_3917489142",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_3917489142",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_3917489142",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_3917489142",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2261942307",
-          "type": "explicit"
+          "id": "fractured.stat_3917489142",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_3917489142",
+          "type": "implicit"
         }
       ]
     },
@@ -62,6 +186,20 @@
       "text": "Wind Skills which can be boosted by Elemental Ground Surfaces count as being boosted by Shocked Ground",
       "normalized": "wind skills which can be boosted by elemental ground surfaces count as being boosted by shocked ground",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Wind Skills which can be boosted by Elemental Ground Surfaces count",
+          "normalized": "wind skills which can be boosted by elemental ground surfaces count",
+          "ranges": [],
+          "tradeStats": []
+        },
+        {
+          "text": "as being boosted by Shocked Ground",
+          "normalized": "as being boosted by shocked ground",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -69,18 +207,41 @@
       "text": "Wind Skills which can be boosted by Elemental Ground Surfaces count as being boosted by Chilled Ground",
       "normalized": "wind skills which can be boosted by elemental ground surfaces count as being boosted by chilled ground",
       "ranges": [],
-      "tradeStats": [
+      "parts": [
         {
-          "id": "explicit.stat_2626360934",
-          "type": "explicit"
+          "text": "Wind Skills which can be boosted by Elemental Ground Surfaces count",
+          "normalized": "wind skills which can be boosted by elemental ground surfaces count",
+          "ranges": [],
+          "tradeStats": []
+        },
+        {
+          "text": "as being boosted by Chilled Ground",
+          "normalized": "as being boosted by chilled ground",
+          "ranges": [],
+          "tradeStats": []
         }
-      ]
+      ],
+      "tradeStats": []
     },
     {
       "slot": "Berek's Respite",
       "text": "Wind Skills which can be boosted by Elemental Ground Surfaces count as being boosted by Ignited Ground",
       "normalized": "wind skills which can be boosted by elemental ground surfaces count as being boosted by ignited ground",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Wind Skills which can be boosted by Elemental Ground Surfaces count",
+          "normalized": "wind skills which can be boosted by elemental ground surfaces count",
+          "ranges": [],
+          "tradeStats": []
+        },
+        {
+          "text": "as being boosted by Ignited Ground",
+          "normalized": "as being boosted by ignited ground",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -88,6 +249,16 @@
       "text": "Ignite you inflict deals Chaos Damage instead of Fire Damage",
       "normalized": "ignite you inflict deals chaos damage instead of fire damage",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Ignite you inflict deals Chaos Damage instead of Fire Damage",
+          "normalized": "ignite you inflict deals chaos damage instead of fire damage",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_983582600"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_983582600",
@@ -100,6 +271,16 @@
       "text": "Withered you inflict also increases Fire Hit Damage Taken",
       "normalized": "withered you inflict also increases fire hit damage taken",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Withered you inflict also increases Fire Hit Damage Taken",
+          "normalized": "withered you inflict also increases fire hit damage taken",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_3194290915"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_3194290915",
@@ -112,6 +293,16 @@
       "text": "Withered does not expire on Enemies Ignited by you",
       "normalized": "withered does not expire on enemies ignited by you",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Withered does not expire on Enemies Ignited by you",
+          "normalized": "withered does not expire on enemies ignited by you",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_279110104"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_279110104",
@@ -124,6 +315,14 @@
       "text": "25% chance to Intimidate Enemies for 4 seconds on Hit",
       "normalized": "25% chance to intimidate enemies for 4 seconds on hit",
       "ranges": [],
+      "parts": [
+        {
+          "text": "25% chance to Intimidate Enemies for 4 seconds on Hit",
+          "normalized": "25% chance to intimidate enemies for 4 seconds on hit",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -131,6 +330,14 @@
       "text": "Intimidate Enemies for 4 seconds on Hit",
       "normalized": "intimidate enemies for 4 seconds on hit",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Intimidate Enemies for 4 seconds on Hit",
+          "normalized": "intimidate enemies for 4 seconds on hit",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -141,6 +348,24 @@
         {
           "min": 10,
           "max": 20
+        }
+      ],
+      "parts": [
+        {
+          "text": "+(10-20)% of Armour also applies to Chaos Damage",
+          "normalized": "+#% of armour also applies to chaos damage",
+          "ranges": [
+            {
+              "min": 10,
+              "max": 20
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_3972229254",
+            "desecrated.stat_3972229254",
+            "explicit.stat_3972229254"
+          ],
+          "mappingVariant": "#% of armour also applies to chaos damage"
         }
       ],
       "tradeStats": [
@@ -156,6 +381,9 @@
           "id": "explicit.stat_3972229254",
           "type": "explicit"
         }
+      ],
+      "mappingVariants": [
+        "#% of armour also applies to chaos damage"
       ],
       "mappingVariant": "#% of armour also applies to chaos damage"
     },
@@ -169,6 +397,24 @@
           "max": 30
         }
       ],
+      "parts": [
+        {
+          "text": "+(0-30)% of Armour also applies to Chaos Damage",
+          "normalized": "+#% of armour also applies to chaos damage",
+          "ranges": [
+            {
+              "min": 0,
+              "max": 30
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_3972229254",
+            "desecrated.stat_3972229254",
+            "explicit.stat_3972229254"
+          ],
+          "mappingVariant": "#% of armour also applies to chaos damage"
+        }
+      ],
       "tradeStats": [
         {
           "id": "rune.stat_3972229254",
@@ -183,6 +429,9 @@
           "type": "explicit"
         }
       ],
+      "mappingVariants": [
+        "#% of armour also applies to chaos damage"
+      ],
       "mappingVariant": "#% of armour also applies to chaos damage"
     },
     {
@@ -190,6 +439,16 @@
       "text": "You take Fire Damage instead of Physical Damage from Bleeding",
       "normalized": "you take fire damage instead of physical damage from bleeding",
       "ranges": [],
+      "parts": [
+        {
+          "text": "You take Fire Damage instead of Physical Damage from Bleeding",
+          "normalized": "you take fire damage instead of physical damage from bleeding",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_2022332470"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_2022332470",
@@ -202,6 +461,16 @@
       "text": "Bleeding you inflict deals Fire Damage instead of Physical Damage",
       "normalized": "bleeding you inflict deals fire damage instead of physical damage",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Bleeding you inflict deals Fire Damage instead of Physical Damage",
+          "normalized": "bleeding you inflict deals fire damage instead of physical damage",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_1016759424"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_1016759424",
@@ -214,6 +483,16 @@
       "text": "Fire Damage also Contributes to Bleeding Magnitude",
       "normalized": "fire damage also contributes to bleeding magnitude",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Fire Damage also Contributes to Bleeding Magnitude",
+          "normalized": "fire damage also contributes to bleeding magnitude",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_1221641885"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_1221641885",
@@ -226,7 +505,27 @@
       "text": "Attacks have added Physical damage equal to 3% of maximum Life",
       "normalized": "attacks have added physical damage equal to 3% of maximum life",
       "ranges": [],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "Attacks have added Physical damage equal to 3% of maximum Life",
+          "normalized": "attacks have added physical damage equal to 3% of maximum life",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_2723294374"
+          ],
+          "mappingVariant": "attacks have added physical damage equal to #% of maximum life"
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2723294374",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "attacks have added physical damage equal to #% of maximum life"
+      ],
+      "mappingVariant": "attacks have added physical damage equal to #% of maximum life"
     },
     {
       "slot": "Bursting Decay",
@@ -236,6 +535,21 @@
         {
           "min": 0,
           "max": 5
+        }
+      ],
+      "parts": [
+        {
+          "text": "Attacks have added Physical damage equal to (0-5)% of maximum Life",
+          "normalized": "attacks have added physical damage equal to #% of maximum life",
+          "ranges": [
+            {
+              "min": 0,
+              "max": 5
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_2723294374"
+          ]
         }
       ],
       "tradeStats": [
@@ -250,13 +564,52 @@
       "text": "100% of Lightning Damage Converted to Cold Damage",
       "normalized": "100% of lightning damage converted to cold damage",
       "ranges": [],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "100% of Lightning Damage Converted to Cold Damage",
+          "normalized": "100% of lightning damage converted to cold damage",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_3627052716",
+            "implicit.stat_3627052716"
+          ],
+          "mappingVariant": "#% of lightning damage converted to cold damage"
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3627052716",
+          "type": "explicit"
+        },
+        {
+          "id": "implicit.stat_3627052716",
+          "type": "implicit"
+        }
+      ],
+      "mappingVariants": [
+        "#% of lightning damage converted to cold damage"
+      ],
+      "mappingVariant": "#% of lightning damage converted to cold damage"
     },
     {
       "slot": "Cracklecreep",
       "text": "Ignites you inflict spread to other Enemies that stay within 1.5 metres for 0.5 seconds",
       "normalized": "ignites you inflict spread to other enemies that stay within 1.5 metres for 0.5 seconds",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Ignites you inflict spread to other Enemies that",
+          "normalized": "ignites you inflict spread to other enemies that",
+          "ranges": [],
+          "tradeStats": []
+        },
+        {
+          "text": "stay within 1.5 metres for 0.5 seconds",
+          "normalized": "stay within 1.5 metres for 0.5 seconds",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -264,13 +617,41 @@
       "text": "You gain Onslaught for 4 seconds on Kill",
       "normalized": "you gain onslaught for 4 seconds on kill",
       "ranges": [],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "You gain Onslaught for 4 seconds on Kill",
+          "normalized": "you gain onslaught for 4 seconds on kill",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_1195849808"
+          ],
+          "mappingVariant": "you gain onslaught for # seconds on kill"
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1195849808",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "you gain onslaught for # seconds on kill"
+      ],
+      "mappingVariant": "you gain onslaught for # seconds on kill"
     },
     {
       "slot": "Doedre's Damning",
       "text": "You can apply an additional Curse",
       "normalized": "you can apply an additional curse",
       "ranges": [],
+      "parts": [
+        {
+          "text": "You can apply an additional Curse",
+          "normalized": "you can apply an additional curse",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -278,6 +659,16 @@
       "text": "You cannot be Chilled or Frozen",
       "normalized": "you cannot be chilled or frozen",
       "ranges": [],
+      "parts": [
+        {
+          "text": "You cannot be Chilled or Frozen",
+          "normalized": "you cannot be chilled or frozen",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_2996245527"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_2996245527",
@@ -295,11 +686,30 @@
           "max": 10
         }
       ],
+      "parts": [
+        {
+          "text": "+(5-10)% to Fire and Cold Resistances per Equipped Item with a Lightning Resistance Modifier",
+          "normalized": "+#% to fire and cold resistances per equipped item with a lightning resistance modifier",
+          "ranges": [
+            {
+              "min": 5,
+              "max": 10
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_4032948616"
+          ],
+          "mappingVariant": "#% to fire and cold resistances per equipped item with a lightning resistance modifier"
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_4032948616",
           "type": "explicit"
         }
+      ],
+      "mappingVariants": [
+        "#% to fire and cold resistances per equipped item with a lightning resistance modifier"
       ],
       "mappingVariant": "#% to fire and cold resistances per equipped item with a lightning resistance modifier"
     },
@@ -308,6 +718,14 @@
       "text": "(-15-15)% to Fire and Cold Resistances per Equipped Item with a Lightning Resistance Modifier",
       "normalized": "(-15-15)% to fire and cold resistances per equipped item with a lightning resistance modifier",
       "ranges": [],
+      "parts": [
+        {
+          "text": "(-15-15)% to Fire and Cold Resistances per Equipped Item with a Lightning Resistance Modifier",
+          "normalized": "(-15-15)% to fire and cold resistances per equipped item with a lightning resistance modifier",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -315,6 +733,14 @@
       "text": "You can only Socket 1 Sapphire Jewel in this item",
       "normalized": "you can only socket 1 sapphire jewel in this item",
       "ranges": [],
+      "parts": [
+        {
+          "text": "You can only Socket 1 Sapphire Jewel in this item",
+          "normalized": "you can only socket 1 sapphire jewel in this item",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -325,6 +751,21 @@
         {
           "min": 8,
           "max": 15
+        }
+      ],
+      "parts": [
+        {
+          "text": "Allies in your Presence Gain (8-15)% of Damage as Extra Chaos Damage",
+          "normalized": "allies in your presence gain #% of damage as extra chaos damage",
+          "ranges": [
+            {
+              "min": 8,
+              "max": 15
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_4258251165"
+          ]
         }
       ],
       "tradeStats": [
@@ -344,6 +785,21 @@
           "max": 25
         }
       ],
+      "parts": [
+        {
+          "text": "Allies in your Presence Gain (1-25)% of Damage as Extra Chaos Damage",
+          "normalized": "allies in your presence gain #% of damage as extra chaos damage",
+          "ranges": [
+            {
+              "min": 1,
+              "max": 25
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_4258251165"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_4258251165",
@@ -356,6 +812,16 @@
       "text": "You have Consecrated Ground around you while stationary",
       "normalized": "you have consecrated ground around you while stationary",
       "ranges": [],
+      "parts": [
+        {
+          "text": "You have Consecrated Ground around you while stationary",
+          "normalized": "you have consecrated ground around you while stationary",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_1736538865"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_1736538865",
@@ -368,6 +834,14 @@
       "text": "Using a Mana Flask grants Guard equal to 100% of Flask's recovery amount for 4 seconds",
       "normalized": "using a mana flask grants guard equal to 100% of flask's recovery amount for 4 seconds",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Using a Mana Flask grants Guard equal to 100% of Flask's recovery amount for 4 seconds",
+          "normalized": "using a mana flask grants guard equal to 100% of flask's recovery amount for 4 seconds",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -380,6 +854,19 @@
           "max": 200
         }
       ],
+      "parts": [
+        {
+          "text": "Using a Mana Flask grants Guard equal to (1-200)% of Flask's recovery amount for 4 seconds",
+          "normalized": "using a mana flask grants guard equal to #% of flask's recovery amount for 4 seconds",
+          "ranges": [
+            {
+              "min": 1,
+              "max": 200
+            }
+          ],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -387,6 +874,17 @@
       "text": "Inflict Abyssal Wasting on Hit",
       "normalized": "inflict abyssal wasting on hit",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Inflict Abyssal Wasting on Hit",
+          "normalized": "inflict abyssal wasting on hit",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_2646093132",
+            "implicit.stat_2646093132"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_2646093132",
@@ -406,6 +904,25 @@
         {
           "min": 10,
           "max": 16
+        }
+      ],
+      "parts": [
+        {
+          "text": "Projectiles have (10-16)% chance to Chain an additional time from terrain",
+          "normalized": "projectiles have #% chance to chain an additional time from terrain",
+          "ranges": [
+            {
+              "min": 10,
+              "max": 16
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_4081947835",
+            "desecrated.stat_4081947835",
+            "enchant.stat_4081947835",
+            "explicit.stat_4081947835",
+            "fractured.stat_4081947835"
+          ]
         }
       ],
       "tradeStats": [
@@ -441,6 +958,25 @@
           "max": 30
         }
       ],
+      "parts": [
+        {
+          "text": "Projectiles have (0-30)% chance to Chain an additional time from terrain",
+          "normalized": "projectiles have #% chance to chain an additional time from terrain",
+          "ranges": [
+            {
+              "min": 0,
+              "max": 30
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_4081947835",
+            "desecrated.stat_4081947835",
+            "enchant.stat_4081947835",
+            "explicit.stat_4081947835",
+            "fractured.stat_4081947835"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "rune.stat_4081947835",
@@ -474,6 +1010,21 @@
           "max": 14
         }
       ],
+      "parts": [
+        {
+          "text": "You and Allies in your Presence have (10-14)% increased Cooldown Recovery Rate",
+          "normalized": "you and allies in your presence have #% increased cooldown recovery rate",
+          "ranges": [
+            {
+              "min": 10,
+              "max": 14
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_36954843"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_36954843",
@@ -489,6 +1040,21 @@
         {
           "min": 0,
           "max": 25
+        }
+      ],
+      "parts": [
+        {
+          "text": "You and Allies in your Presence have (0-25)% increased Cooldown Recovery Rate",
+          "normalized": "you and allies in your presence have #% increased cooldown recovery rate",
+          "ranges": [
+            {
+              "min": 0,
+              "max": 25
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_36954843"
+          ]
         }
       ],
       "tradeStats": [
@@ -508,11 +1074,30 @@
           "max": 23
         }
       ],
+      "parts": [
+        {
+          "text": "You and Allies in your Presence have +(17-23)% to Chaos Resistance",
+          "normalized": "you and allies in your presence have +#% to chaos resistance",
+          "ranges": [
+            {
+              "min": 17,
+              "max": 23
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_1404134612"
+          ],
+          "mappingVariant": "you and allies in your presence have #% to chaos resistance"
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_1404134612",
           "type": "explicit"
         }
+      ],
+      "mappingVariants": [
+        "you and allies in your presence have #% to chaos resistance"
       ],
       "mappingVariant": "you and allies in your presence have #% to chaos resistance"
     },
@@ -526,11 +1111,30 @@
           "max": 37
         }
       ],
+      "parts": [
+        {
+          "text": "You and Allies in your Presence have +(1-37)% to Chaos Resistance",
+          "normalized": "you and allies in your presence have +#% to chaos resistance",
+          "ranges": [
+            {
+              "min": 1,
+              "max": 37
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_1404134612"
+          ],
+          "mappingVariant": "you and allies in your presence have #% to chaos resistance"
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_1404134612",
           "type": "explicit"
         }
+      ],
+      "mappingVariants": [
+        "you and allies in your presence have #% to chaos resistance"
       ],
       "mappingVariant": "you and allies in your presence have #% to chaos resistance"
     },
@@ -542,6 +1146,21 @@
         {
           "min": 11,
           "max": 16
+        }
+      ],
+      "parts": [
+        {
+          "text": "You and Allies in your Presence have (11-16)% increased Cast Speed",
+          "normalized": "you and allies in your presence have #% increased cast speed",
+          "ranges": [
+            {
+              "min": 11,
+              "max": 16
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_281990982"
+          ]
         }
       ],
       "tradeStats": [
@@ -561,6 +1180,21 @@
           "max": 25
         }
       ],
+      "parts": [
+        {
+          "text": "You and Allies in your Presence have (0-25)% increased Cast Speed",
+          "normalized": "you and allies in your presence have #% increased cast speed",
+          "ranges": [
+            {
+              "min": 0,
+              "max": 25
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_281990982"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_281990982",
@@ -576,6 +1210,21 @@
         {
           "min": 7,
           "max": 12
+        }
+      ],
+      "parts": [
+        {
+          "text": "You and Allies in your Presence have (7-12)% increased Attack Speed",
+          "normalized": "you and allies in your presence have #% increased attack speed",
+          "ranges": [
+            {
+              "min": 7,
+              "max": 12
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_3408222535"
+          ]
         }
       ],
       "tradeStats": [
@@ -595,6 +1244,21 @@
           "max": 20
         }
       ],
+      "parts": [
+        {
+          "text": "You and Allies in your Presence have (0-20)% increased Attack Speed",
+          "normalized": "you and allies in your presence have #% increased attack speed",
+          "ranges": [
+            {
+              "min": 0,
+              "max": 20
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_3408222535"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_3408222535",
@@ -610,6 +1274,21 @@
         {
           "min": 20,
           "max": 28
+        }
+      ],
+      "parts": [
+        {
+          "text": "You and Allies in your Presence have (20-28)% increased Accuracy Rating",
+          "normalized": "you and allies in your presence have #% increased accuracy rating",
+          "ranges": [
+            {
+              "min": 20,
+              "max": 28
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_3429986699"
+          ]
         }
       ],
       "tradeStats": [
@@ -629,6 +1308,21 @@
           "max": 50
         }
       ],
+      "parts": [
+        {
+          "text": "You and Allies in your Presence have (0-50)% increased Accuracy Rating",
+          "normalized": "you and allies in your presence have #% increased accuracy rating",
+          "ranges": [
+            {
+              "min": 0,
+              "max": 50
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_3429986699"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_3429986699",
@@ -641,6 +1335,16 @@
       "text": "Gain Arcane Surge when a Minion Dies",
       "normalized": "gain arcane surge when a minion dies",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Gain Arcane Surge when a Minion Dies",
+          "normalized": "gain arcane surge when a minion dies",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_3625518318"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_3625518318",
@@ -656,6 +1360,21 @@
         {
           "min": 3,
           "max": 5
+        }
+      ],
+      "parts": [
+        {
+          "text": "Recover (3-5)% of your maximum Life when an Enemy dies in your Presence",
+          "normalized": "recover #% of your maximum life when an enemy dies in your presence",
+          "ranges": [
+            {
+              "min": 3,
+              "max": 5
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_3503117295"
+          ]
         }
       ],
       "tradeStats": [
@@ -675,6 +1394,21 @@
           "max": 10
         }
       ],
+      "parts": [
+        {
+          "text": "Recover (0-10)% of your maximum Life when an Enemy dies in your Presence",
+          "normalized": "recover #% of your maximum life when an enemy dies in your presence",
+          "ranges": [
+            {
+              "min": 0,
+              "max": 10
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_3503117295"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_3503117295",
@@ -690,6 +1424,21 @@
         {
           "min": 3,
           "max": 5
+        }
+      ],
+      "parts": [
+        {
+          "text": "Recover (3-5)% of your maximum Mana when an Enemy dies in your Presence",
+          "normalized": "recover #% of your maximum mana when an enemy dies in your presence",
+          "ranges": [
+            {
+              "min": 3,
+              "max": 5
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_2456226238"
+          ]
         }
       ],
       "tradeStats": [
@@ -709,6 +1458,21 @@
           "max": 10
         }
       ],
+      "parts": [
+        {
+          "text": "Recover (0-10)% of your maximum Mana when an Enemy dies in your Presence",
+          "normalized": "recover #% of your maximum mana when an enemy dies in your presence",
+          "ranges": [
+            {
+              "min": 0,
+              "max": 10
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_2456226238"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_2456226238",
@@ -724,6 +1488,22 @@
         {
           "min": 6,
           "max": 10
+        }
+      ],
+      "parts": [
+        {
+          "text": "(6-10)% increased Spirit Reservation Efficiency of Skills",
+          "normalized": "#% increased spirit reservation efficiency of skills",
+          "ranges": [
+            {
+              "min": 6,
+              "max": 10
+            }
+          ],
+          "tradeStats": [
+            "desecrated.stat_53386210",
+            "explicit.stat_53386210"
+          ]
         }
       ],
       "tradeStats": [
@@ -747,6 +1527,22 @@
           "max": 20
         }
       ],
+      "parts": [
+        {
+          "text": "(0-20)% increased Spirit Reservation Efficiency of Skills",
+          "normalized": "#% increased spirit reservation efficiency of skills",
+          "ranges": [
+            {
+              "min": 0,
+              "max": 20
+            }
+          ],
+          "tradeStats": [
+            "desecrated.stat_53386210",
+            "explicit.stat_53386210"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "desecrated.stat_53386210",
@@ -763,7 +1559,27 @@
       "text": "Gain Onslaught for 4 seconds when a Minion Dies",
       "normalized": "gain onslaught for 4 seconds when a minion dies",
       "ranges": [],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "Gain Onslaught for 4 seconds when a Minion Dies",
+          "normalized": "gain onslaught for 4 seconds when a minion dies",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_3605616594"
+          ],
+          "mappingVariant": "gain onslaught for # seconds when a minion dies"
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3605616594",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "gain onslaught for # seconds when a minion dies"
+      ],
+      "mappingVariant": "gain onslaught for # seconds when a minion dies"
     },
     {
       "slot": "Grip of Kulemak",
@@ -773,6 +1589,19 @@
         {
           "min": 20,
           "max": 25
+        }
+      ],
+      "parts": [
+        {
+          "text": "+(20-25) to Spirit while you have at least 200 Strength",
+          "normalized": "+# to spirit while you have at least 200 strength",
+          "ranges": [
+            {
+              "min": 20,
+              "max": 25
+            }
+          ],
+          "tradeStats": []
         }
       ],
       "tradeStats": []
@@ -787,6 +1616,19 @@
           "max": 40
         }
       ],
+      "parts": [
+        {
+          "text": "+(0-40) to Spirit while you have at least 200 Strength",
+          "normalized": "+# to spirit while you have at least 200 strength",
+          "ranges": [
+            {
+              "min": 0,
+              "max": 40
+            }
+          ],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -797,6 +1639,19 @@
         {
           "min": 20,
           "max": 25
+        }
+      ],
+      "parts": [
+        {
+          "text": "+(20-25) to Spirit while you have at least 200 Intelligence",
+          "normalized": "+# to spirit while you have at least 200 intelligence",
+          "ranges": [
+            {
+              "min": 20,
+              "max": 25
+            }
+          ],
+          "tradeStats": []
         }
       ],
       "tradeStats": []
@@ -811,6 +1666,19 @@
           "max": 40
         }
       ],
+      "parts": [
+        {
+          "text": "+(0-40) to Spirit while you have at least 200 Intelligence",
+          "normalized": "+# to spirit while you have at least 200 intelligence",
+          "ranges": [
+            {
+              "min": 0,
+              "max": 40
+            }
+          ],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -821,6 +1689,19 @@
         {
           "min": 20,
           "max": 25
+        }
+      ],
+      "parts": [
+        {
+          "text": "+(20-25) to Spirit while you have at least 200 Dexterity",
+          "normalized": "+# to spirit while you have at least 200 dexterity",
+          "ranges": [
+            {
+              "min": 20,
+              "max": 25
+            }
+          ],
+          "tradeStats": []
         }
       ],
       "tradeStats": []
@@ -835,6 +1716,19 @@
           "max": 40
         }
       ],
+      "parts": [
+        {
+          "text": "+(0-40) to Spirit while you have at least 200 Dexterity",
+          "normalized": "+# to spirit while you have at least 200 dexterity",
+          "ranges": [
+            {
+              "min": 0,
+              "max": 40
+            }
+          ],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -845,6 +1739,21 @@
         {
           "min": 200,
           "max": 300
+        }
+      ],
+      "parts": [
+        {
+          "text": "(200-300) Physical Damage taken on Minion Death",
+          "normalized": "# physical damage taken on minion death",
+          "ranges": [
+            {
+              "min": 200,
+              "max": 300
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_4176970656"
+          ]
         }
       ],
       "tradeStats": [
@@ -864,6 +1773,21 @@
           "max": 1000
         }
       ],
+      "parts": [
+        {
+          "text": "(1-1000) Physical Damage taken on Minion Death",
+          "normalized": "# physical damage taken on minion death",
+          "ranges": [
+            {
+              "min": 1,
+              "max": 1000
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_4176970656"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_4176970656",
@@ -879,6 +1803,23 @@
         {
           "min": 10,
           "max": 15
+        }
+      ],
+      "parts": [
+        {
+          "text": "Minions Revive (10-15)% faster",
+          "normalized": "minions revive #% faster",
+          "ranges": [
+            {
+              "min": 10,
+              "max": 15
+            }
+          ],
+          "tradeStats": [
+            "desecrated.stat_2639966148",
+            "explicit.stat_2639966148",
+            "fractured.stat_2639966148"
+          ]
         }
       ],
       "tradeStats": [
@@ -901,6 +1842,14 @@
       "text": "Minions Revive (25--25)% slower",
       "normalized": "minions revive (25--25)% slower",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Minions Revive (25--25)% slower",
+          "normalized": "minions revive (25--25)% slower",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -908,6 +1857,16 @@
       "text": "All Damage from Hits against Poisoned targets Contributes to Chill Magnitude",
       "normalized": "all damage from hits against poisoned targets contributes to chill magnitude",
       "ranges": [],
+      "parts": [
+        {
+          "text": "All Damage from Hits against Poisoned targets Contributes to Chill Magnitude",
+          "normalized": "all damage from hits against poisoned targets contributes to chill magnitude",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_1375667591"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_1375667591",
@@ -920,6 +1879,16 @@
       "text": "All Damage taken from Hits while Poisoned Contributes to Magnitude of Chill on you",
       "normalized": "all damage taken from hits while poisoned contributes to magnitude of chill on you",
       "ranges": [],
+      "parts": [
+        {
+          "text": "All Damage taken from Hits while Poisoned Contributes to Magnitude of Chill on you",
+          "normalized": "all damage taken from hits while poisoned contributes to magnitude of chill on you",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_1291285202"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_1291285202",
@@ -932,6 +1901,14 @@
       "text": "Lightning Skills Chain +1 times",
       "normalized": "lightning skills chain +1 times",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Lightning Skills Chain +1 times",
+          "normalized": "lightning skills chain +1 times",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -942,6 +1919,26 @@
         {
           "min": 10,
           "max": 15
+        }
+      ],
+      "parts": [
+        {
+          "text": "Gain (10-15)% of Damage as Extra Chaos Damage",
+          "normalized": "gain #% of damage as extra chaos damage",
+          "ranges": [
+            {
+              "min": 10,
+              "max": 15
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_3398787959",
+            "crafted.stat_3398787959",
+            "desecrated.stat_3398787959",
+            "enchant.stat_3398787959",
+            "explicit.stat_3398787959",
+            "fractured.stat_3398787959"
+          ]
         }
       ],
       "tradeStats": [
@@ -981,6 +1978,26 @@
           "max": 25
         }
       ],
+      "parts": [
+        {
+          "text": "Gain (0-25)% of Damage as Extra Chaos Damage",
+          "normalized": "gain #% of damage as extra chaos damage",
+          "ranges": [
+            {
+              "min": 0,
+              "max": 25
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_3398787959",
+            "crafted.stat_3398787959",
+            "desecrated.stat_3398787959",
+            "enchant.stat_3398787959",
+            "explicit.stat_3398787959",
+            "fractured.stat_3398787959"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "rune.stat_3398787959",
@@ -1013,13 +2030,41 @@
       "text": "100% of Elemental Damage Converted to Chaos Damage",
       "normalized": "100% of elemental damage converted to chaos damage",
       "ranges": [],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "100% of Elemental Damage Converted to Chaos Damage",
+          "normalized": "100% of elemental damage converted to chaos damage",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_2295988214"
+          ],
+          "mappingVariant": "#% of elemental damage converted to chaos damage"
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2295988214",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "#% of elemental damage converted to chaos damage"
+      ],
+      "mappingVariant": "#% of elemental damage converted to chaos damage"
     },
     {
       "slot": "Original Sin",
       "text": "Chaos Resistance of Enemies in your Presence is 0",
       "normalized": "chaos resistance of enemies in your presence is 0",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Chaos Resistance of Enemies in your Presence is 0",
+          "normalized": "chaos resistance of enemies in your presence is 0",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -1030,6 +2075,25 @@
         {
           "min": 10,
           "max": 15
+        }
+      ],
+      "parts": [
+        {
+          "text": "(10-15)% increased Quantity of Gold Dropped by Slain Enemies",
+          "normalized": "#% increased quantity of gold dropped by slain enemies",
+          "ranges": [
+            {
+              "min": 10,
+              "max": 15
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_3175163625",
+            "crafted.stat_3175163625",
+            "enchant.stat_3175163625",
+            "explicit.stat_3175163625",
+            "fractured.stat_3175163625"
+          ]
         }
       ],
       "tradeStats": [
@@ -1060,6 +2124,14 @@
       "text": "(30--30)% reduced Quantity of Gold Dropped by Slain Enemies",
       "normalized": "(30--30)% reduced quantity of gold dropped by slain enemies",
       "ranges": [],
+      "parts": [
+        {
+          "text": "(30--30)% reduced Quantity of Gold Dropped by Slain Enemies",
+          "normalized": "(30--30)% reduced quantity of gold dropped by slain enemies",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -1067,6 +2139,16 @@
       "text": "Enemies Chilled by your Hits can be Shattered as though Frozen",
       "normalized": "enemies chilled by your hits can be shattered as though frozen",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Enemies Chilled by your Hits can be Shattered as though Frozen",
+          "normalized": "enemies chilled by your hits can be shattered as though frozen",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_3119292058"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_3119292058",
@@ -1082,6 +2164,21 @@
         {
           "min": 15,
           "max": 25
+        }
+      ],
+      "parts": [
+        {
+          "text": "(15-25)% chance to deal your Thorns Damage to Enemies you Hit with Melee Attacks",
+          "normalized": "#% chance to deal your thorns damage to enemies you hit with melee attacks",
+          "ranges": [
+            {
+              "min": 15,
+              "max": 25
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_2880019685"
+          ]
         }
       ],
       "tradeStats": [
@@ -1101,6 +2198,21 @@
           "max": 50
         }
       ],
+      "parts": [
+        {
+          "text": "(0-50)% chance to deal your Thorns Damage to Enemies you Hit with Melee Attacks",
+          "normalized": "#% chance to deal your thorns damage to enemies you hit with melee attacks",
+          "ranges": [
+            {
+              "min": 0,
+              "max": 50
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_2880019685"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_2880019685",
@@ -1118,11 +2230,30 @@
           "max": 10
         }
       ],
+      "parts": [
+        {
+          "text": "+(5-10)% to Cold and Lightning Resistances per Equipped Item with a Fire Resistance Modifier",
+          "normalized": "+#% to cold and lightning resistances per equipped item with a fire resistance modifier",
+          "ranges": [
+            {
+              "min": 5,
+              "max": 10
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_2381897042"
+          ],
+          "mappingVariant": "#% to cold and lightning resistances per equipped item with a fire resistance modifier"
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_2381897042",
           "type": "explicit"
         }
+      ],
+      "mappingVariants": [
+        "#% to cold and lightning resistances per equipped item with a fire resistance modifier"
       ],
       "mappingVariant": "#% to cold and lightning resistances per equipped item with a fire resistance modifier"
     },
@@ -1131,6 +2262,14 @@
       "text": "(-15-15)% to Cold and Lightning Resistances per Equipped Item with a Fire Resistance Modifier",
       "normalized": "(-15-15)% to cold and lightning resistances per equipped item with a fire resistance modifier",
       "ranges": [],
+      "parts": [
+        {
+          "text": "(-15-15)% to Cold and Lightning Resistances per Equipped Item with a Fire Resistance Modifier",
+          "normalized": "(-15-15)% to cold and lightning resistances per equipped item with a fire resistance modifier",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -1138,7 +2277,27 @@
       "text": "You can only Socket 1 Ruby Jewel in this item",
       "normalized": "you can only socket 1 ruby jewel in this item",
       "ranges": [],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "You can only Socket 1 Ruby Jewel in this item",
+          "normalized": "you can only socket 1 ruby jewel in this item",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_853326030"
+          ],
+          "mappingVariant": "you can only socket # ruby jewel in this item"
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_853326030",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "you can only socket # ruby jewel in this item"
+      ],
+      "mappingVariant": "you can only socket # ruby jewel in this item"
     },
     {
       "slot": "Seed of Cataclysm",
@@ -1148,6 +2307,21 @@
         {
           "min": 15,
           "max": 30
+        }
+      ],
+      "parts": [
+        {
+          "text": "(15-30)% chance for Spell Damage with Critical Hits to be Lucky",
+          "normalized": "#% chance for spell damage with critical hits to be lucky",
+          "ranges": [
+            {
+              "min": 15,
+              "max": 30
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_1133346493"
+          ]
         }
       ],
       "tradeStats": [
@@ -1167,6 +2341,21 @@
           "max": 60
         }
       ],
+      "parts": [
+        {
+          "text": "(0-60)% chance for Spell Damage with Critical Hits to be Lucky",
+          "normalized": "#% chance for spell damage with critical hits to be lucky",
+          "ranges": [
+            {
+              "min": 0,
+              "max": 60
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_1133346493"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_1133346493",
@@ -1179,6 +2368,16 @@
       "text": "Projectiles from Spells Fork",
       "normalized": "projectiles from spells fork",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Projectiles from Spells Fork",
+          "normalized": "projectiles from spells fork",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_1199718219"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_1199718219",
@@ -1191,6 +2390,14 @@
       "text": "Projectiles from Spells Chain +1 times",
       "normalized": "projectiles from spells chain +1 times",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Projectiles from Spells Chain +1 times",
+          "normalized": "projectiles from spells chain +1 times",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -1198,6 +2405,16 @@
       "text": "Projectiles from Spells cannot Pierce",
       "normalized": "projectiles from spells cannot pierce",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Projectiles from Spells cannot Pierce",
+          "normalized": "projectiles from spells cannot pierce",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_3826125995"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_3826125995",
@@ -1210,6 +2427,14 @@
       "text": "Lightning Damage of Enemies Hitting you is Unlucky",
       "normalized": "lightning damage of enemies hitting you is unlucky",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Lightning Damage of Enemies Hitting you is Unlucky",
+          "normalized": "lightning damage of enemies hitting you is unlucky",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -1217,6 +2442,32 @@
       "text": "Wind Skills which can be boosted by Elemental Ground Surfaces have: 33% chance to count as being boosted by Ignited Ground, 33% chance to count as being boosted by Shocked Ground, 33% chance to count as being boosted by Chilled Ground",
       "normalized": "wind skills which can be boosted by elemental ground surfaces have: 33% chance to count as being boosted by ignited ground, 33% chance to count as being boosted by shocked ground, 33% chance to count as being boosted by chilled ground",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Wind Skills which can be boosted by Elemental Ground Surfaces have:",
+          "normalized": "wind skills which can be boosted by elemental ground surfaces have:",
+          "ranges": [],
+          "tradeStats": []
+        },
+        {
+          "text": "33% chance to count as being boosted by Ignited Ground,",
+          "normalized": "33% chance to count as being boosted by ignited ground,",
+          "ranges": [],
+          "tradeStats": []
+        },
+        {
+          "text": "33% chance to count as being boosted by Shocked Ground,",
+          "normalized": "33% chance to count as being boosted by shocked ground,",
+          "ranges": [],
+          "tradeStats": []
+        },
+        {
+          "text": "33% chance to count as being boosted by Chilled Ground",
+          "normalized": "33% chance to count as being boosted by chilled ground",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -1224,6 +2475,14 @@
       "text": "50% reduced Duration of Curses on you",
       "normalized": "50% reduced duration of curses on you",
       "ranges": [],
+      "parts": [
+        {
+          "text": "50% reduced Duration of Curses on you",
+          "normalized": "50% reduced duration of curses on you",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -1231,6 +2490,14 @@
       "text": "(100--100)% reduced Duration of Curses on you",
       "normalized": "(100--100)% reduced duration of curses on you",
       "ranges": [],
+      "parts": [
+        {
+          "text": "(100--100)% reduced Duration of Curses on you",
+          "normalized": "(100--100)% reduced duration of curses on you",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -1238,6 +2505,14 @@
       "text": "Curses you inflict spread to enemies within 3 metres when Cursed enemy dies",
       "normalized": "curses you inflict spread to enemies within 3 metres when cursed enemy dies",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Curses you inflict spread to enemies within 3 metres when Cursed enemy dies",
+          "normalized": "curses you inflict spread to enemies within 3 metres when cursed enemy dies",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -1245,13 +2520,43 @@
       "text": "Gain 1 Dark Whisper every second there is a Cursed Enemy in your Presence",
       "normalized": "gain 1 dark whisper every second there is a cursed enemy in your presence",
       "ranges": [],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "Gain 1 Dark Whisper every second there is a Cursed Enemy in your Presence",
+          "normalized": "gain 1 dark whisper every second there is a cursed enemy in your presence",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_2482970488"
+          ],
+          "mappingVariant": "gain # dark whisper every second there is a cursed enemy in your presence"
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2482970488",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "gain # dark whisper every second there is a cursed enemy in your presence"
+      ],
+      "mappingVariant": "gain # dark whisper every second there is a cursed enemy in your presence"
     },
     {
       "slot": "Veilpiercer",
       "text": "Curses you inflict can affect Hexproof Enemies",
       "normalized": "curses you inflict can affect hexproof enemies",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Curses you inflict can affect Hexproof Enemies",
+          "normalized": "curses you inflict can affect hexproof enemies",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_1367119630"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_1367119630",
@@ -1264,6 +2569,16 @@
       "text": "All Damage from Hits against Bleeding targets Contributes to Chill Magnitude",
       "normalized": "all damage from hits against bleeding targets contributes to chill magnitude",
       "ranges": [],
+      "parts": [
+        {
+          "text": "All Damage from Hits against Bleeding targets Contributes to Chill Magnitude",
+          "normalized": "all damage from hits against bleeding targets contributes to chill magnitude",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_1717295693"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_1717295693",
@@ -1276,6 +2591,16 @@
       "text": "All Damage taken from Hits while Bleeding Contributes to Magnitude of Chill on you",
       "normalized": "all damage taken from hits while bleeding contributes to magnitude of chill on you",
       "ranges": [],
+      "parts": [
+        {
+          "text": "All Damage taken from Hits while Bleeding Contributes to Magnitude of Chill on you",
+          "normalized": "all damage taken from hits while bleeding contributes to magnitude of chill on you",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_2420248029"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_2420248029",
@@ -1288,6 +2613,16 @@
       "text": "Bleeding Enemies you Kill with Hits Shatter",
       "normalized": "bleeding enemies you kill with hits shatter",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Bleeding Enemies you Kill with Hits Shatter",
+          "normalized": "bleeding enemies you kill with hits shatter",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_881917501"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_881917501",
@@ -1300,6 +2635,16 @@
       "text": "Enemies have an Accuracy Penalty against you based on Distance",
       "normalized": "enemies have an accuracy penalty against you based on distance",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Enemies have an Accuracy Penalty against you based on Distance",
+          "normalized": "enemies have an accuracy penalty against you based on distance",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_3868746097"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_3868746097",
@@ -1312,7 +2657,27 @@
       "text": "100% of Cold Damage Converted to Lightning Damage",
       "normalized": "100% of cold damage converted to lightning damage",
       "ranges": [],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "100% of Cold Damage Converted to Lightning Damage",
+          "normalized": "100% of cold damage converted to lightning damage",
+          "ranges": [],
+          "tradeStats": [
+            "explicit.stat_1686824704"
+          ],
+          "mappingVariant": "#% of cold damage converted to lightning damage"
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1686824704",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "#% of cold damage converted to lightning damage"
+      ],
+      "mappingVariant": "#% of cold damage converted to lightning damage"
     },
     {
       "slot": "Zaida's Longevity",
@@ -1324,11 +2689,30 @@
           "max": 10
         }
       ],
+      "parts": [
+        {
+          "text": "+(5-10)% to Fire and Lightning Resistances per Equipped Item with a Cold Resistance Modifier",
+          "normalized": "+#% to fire and lightning resistances per equipped item with a cold resistance modifier",
+          "ranges": [
+            {
+              "min": 5,
+              "max": 10
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_3753008264"
+          ],
+          "mappingVariant": "#% to fire and lightning resistances per equipped item with a cold resistance modifier"
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_3753008264",
           "type": "explicit"
         }
+      ],
+      "mappingVariants": [
+        "#% to fire and lightning resistances per equipped item with a cold resistance modifier"
       ],
       "mappingVariant": "#% to fire and lightning resistances per equipped item with a cold resistance modifier"
     },
@@ -1337,6 +2721,14 @@
       "text": "(-15-15)% to Fire and Lightning Resistances per Equipped Item with a Cold Resistance Modifier",
       "normalized": "(-15-15)% to fire and lightning resistances per equipped item with a cold resistance modifier",
       "ranges": [],
+      "parts": [
+        {
+          "text": "(-15-15)% to Fire and Lightning Resistances per Equipped Item with a Cold Resistance Modifier",
+          "normalized": "(-15-15)% to fire and lightning resistances per equipped item with a cold resistance modifier",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -1344,6 +2736,14 @@
       "text": "You can only Socket 1 Emerald Jewel in this item",
       "normalized": "you can only socket 1 emerald jewel in this item",
       "ranges": [],
+      "parts": [
+        {
+          "text": "You can only Socket 1 Emerald Jewel in this item",
+          "normalized": "you can only socket 1 emerald jewel in this item",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     }
   ]

@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Flesh_Crucible",
-  "fetchedAt": "2026-12-23T00:17:23.216Z",
+  "fetchedAt": "2026-12-23T00:23:24.946Z",
   "slug": "Flesh_Crucible",
   "unique": "Flesh Crucible",
   "poolFamily": "mixed",
@@ -10,15 +10,35 @@
   "modifiers": [
     {
       "slot": "",
-      "text": "(20-10)% less Damage Damage",
-      "normalized": "#% less damage damage",
+      "text": "(20-10)% less Damage",
+      "normalized": "#% less damage",
       "ranges": [
         {
           "min": 20,
           "max": 10
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "(20-10)% less Damage",
+          "normalized": "#% less damage",
+          "ranges": [
+            {
+              "min": 20,
+              "max": 10
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_1274947822"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1274947822",
+          "type": "explicit"
+        }
+      ]
     },
     {
       "slot": "",
@@ -30,6 +50,21 @@
           "max": 10
         }
       ],
+      "parts": [
+        {
+          "text": "(20-10)% less Armour, Evasion and Energy Shield",
+          "normalized": "#% less armour, evasion and energy shield",
+          "ranges": [
+            {
+              "min": 20,
+              "max": 10
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_1803659985"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_1803659985",
@@ -39,39 +74,104 @@
     },
     {
       "slot": "",
-      "text": "(20-10)% less maximum Life Life",
-      "normalized": "#% less maximum life life",
+      "text": "(20-10)% less maximum Life",
+      "normalized": "#% less maximum life",
       "ranges": [
         {
           "min": 20,
           "max": 10
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "(20-10)% less maximum Life",
+          "normalized": "#% less maximum life",
+          "ranges": [
+            {
+              "min": 20,
+              "max": 10
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_1020945697",
+            "explicit.stat_1633735772"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_1020945697",
+          "type": "augment"
+        },
+        {
+          "id": "explicit.stat_1633735772",
+          "type": "explicit"
+        }
+      ]
     },
     {
       "slot": "",
-      "text": "(20-10)% less maximum Mana Mana",
-      "normalized": "#% less maximum mana mana",
+      "text": "(20-10)% less maximum Mana",
+      "normalized": "#% less maximum mana",
       "ranges": [
         {
           "min": 20,
           "max": 10
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "(20-10)% less maximum Mana",
+          "normalized": "#% less maximum mana",
+          "ranges": [
+            {
+              "min": 20,
+              "max": 10
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_3045154261"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3045154261",
+          "type": "explicit"
+        }
+      ]
     },
     {
       "slot": "",
-      "text": "(20-10)% less Movement Speed Speed",
-      "normalized": "#% less movement speed speed",
+      "text": "(20-10)% less Movement Speed",
+      "normalized": "#% less movement speed",
       "ranges": [
         {
           "min": 20,
           "max": 10
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "(20-10)% less Movement Speed",
+          "normalized": "#% less movement speed",
+          "ranges": [
+            {
+              "min": 20,
+              "max": 10
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_2146799605"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2146799605",
+          "type": "explicit"
+        }
+      ]
     },
     {
       "slot": "",
@@ -81,6 +181,21 @@
         {
           "min": 20,
           "max": 10
+        }
+      ],
+      "parts": [
+        {
+          "text": "(20-10)% less Spirit",
+          "normalized": "#% less spirit",
+          "ranges": [
+            {
+              "min": 20,
+              "max": 10
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_537850431"
+          ]
         }
       ],
       "tradeStats": [

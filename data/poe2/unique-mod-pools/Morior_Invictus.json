@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Morior_Invictus",
-  "fetchedAt": "2026-12-23T00:17:25.844Z",
+  "fetchedAt": "2026-12-23T00:23:27.818Z",
   "slug": "Morior_Invictus",
   "unique": "Morior Invictus",
   "poolFamily": "mixed",
@@ -18,25 +18,69 @@
           "max": 7
         }
       ],
+      "parts": [
+        {
+          "text": "+(5-7) to all Attributes per Socket filled",
+          "normalized": "+# to all attributes per socket filled",
+          "ranges": [
+            {
+              "min": 5,
+              "max": 7
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_3474271079"
+          ],
+          "mappingVariant": "# to all attributes per socket filled"
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_3474271079",
           "type": "explicit"
         }
       ],
+      "mappingVariants": [
+        "# to all attributes per socket filled"
+      ],
       "mappingVariant": "# to all attributes per socket filled"
     },
     {
       "slot": "",
-      "text": "+(8-10)% to all Elemental Resistances per Socket filled Elemental Fire Cold Lightning Resistance",
-      "normalized": "+#% to all elemental resistances per socket filled elemental fire cold lightning resistance",
+      "text": "+(8-10)% to all Elemental Resistances per Socket filled",
+      "normalized": "+#% to all elemental resistances per socket filled",
       "ranges": [
         {
           "min": 8,
           "max": 10
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "+(8-10)% to all Elemental Resistances per Socket filled",
+          "normalized": "+#% to all elemental resistances per socket filled",
+          "ranges": [
+            {
+              "min": 8,
+              "max": 10
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_2593651571"
+          ],
+          "mappingVariant": "#% to all elemental resistances per socket filled"
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2593651571",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "#% to all elemental resistances per socket filled"
+      ],
+      "mappingVariant": "#% to all elemental resistances per socket filled"
     },
     {
       "slot": "",
@@ -48,11 +92,30 @@
           "max": 60
         }
       ],
+      "parts": [
+        {
+          "text": "+(45-60) to maximum Life per Socket filled",
+          "normalized": "+# to maximum life per socket filled",
+          "ranges": [
+            {
+              "min": 45,
+              "max": 60
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_150391334"
+          ],
+          "mappingVariant": "# to maximum life per socket filled"
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_150391334",
           "type": "explicit"
         }
+      ],
+      "mappingVariants": [
+        "# to maximum life per socket filled"
       ],
       "mappingVariant": "# to maximum life per socket filled"
     },
@@ -66,11 +129,30 @@
           "max": 60
         }
       ],
+      "parts": [
+        {
+          "text": "+(50-60) to maximum Mana per Socket filled",
+          "normalized": "+# to maximum mana per socket filled",
+          "ranges": [
+            {
+              "min": 50,
+              "max": 60
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_1036267537"
+          ],
+          "mappingVariant": "# to maximum mana per socket filled"
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_1036267537",
           "type": "explicit"
         }
+      ],
+      "mappingVariants": [
+        "# to maximum mana per socket filled"
       ],
       "mappingVariant": "# to maximum mana per socket filled"
     },
@@ -84,11 +166,30 @@
           "max": 13
         }
       ],
+      "parts": [
+        {
+          "text": "+(10-13)% to Chaos Resistance per Socket filled",
+          "normalized": "+#% to chaos resistance per socket filled",
+          "ranges": [
+            {
+              "min": 10,
+              "max": 13
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_1123023256"
+          ],
+          "mappingVariant": "#% to chaos resistance per socket filled"
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_1123023256",
           "type": "explicit"
         }
+      ],
+      "mappingVariants": [
+        "#% to chaos resistance per socket filled"
       ],
       "mappingVariant": "#% to chaos resistance per socket filled"
     },
@@ -100,6 +201,21 @@
         {
           "min": 9,
           "max": 12
+        }
+      ],
+      "parts": [
+        {
+          "text": "(9-12)% increased Global Armour, Evasion and Energy Shield per Socket filled",
+          "normalized": "#% increased global armour, evasion and energy shield per socket filled",
+          "ranges": [
+            {
+              "min": 9,
+              "max": 12
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_933768533"
+          ]
         }
       ],
       "tradeStats": [
@@ -119,6 +235,21 @@
           "max": 12
         }
       ],
+      "parts": [
+        {
+          "text": "(8-12) Life Regeneration per second per Socket filled",
+          "normalized": "# life regeneration per second per socket filled",
+          "ranges": [
+            {
+              "min": 8,
+              "max": 12
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_332337290"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_332337290",
@@ -134,6 +265,21 @@
         {
           "min": 15,
           "max": 20
+        }
+      ],
+      "parts": [
+        {
+          "text": "Hits against you have (15-20)% reduced Critical Damage Bonus per Socket filled",
+          "normalized": "hits against you have #% reduced critical damage bonus per socket filled",
+          "ranges": [
+            {
+              "min": 15,
+              "max": 20
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_701923421"
+          ]
         }
       ],
       "tradeStats": [
@@ -153,11 +299,30 @@
           "max": 14
         }
       ],
+      "parts": [
+        {
+          "text": "+(10-14) to Spirit per Socket filled",
+          "normalized": "+# to spirit per socket filled",
+          "ranges": [
+            {
+              "min": 10,
+              "max": 14
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_4163415912"
+          ],
+          "mappingVariant": "# to spirit per socket filled"
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_4163415912",
           "type": "explicit"
         }
+      ],
+      "mappingVariants": [
+        "# to spirit per socket filled"
       ],
       "mappingVariant": "# to spirit per socket filled"
     },
@@ -171,11 +336,30 @@
           "max": 90
         }
       ],
+      "parts": [
+        {
+          "text": "+(70-90) to Stun Threshold per Socket filled",
+          "normalized": "+# to stun threshold per socket filled",
+          "ranges": [
+            {
+              "min": 70,
+              "max": 90
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_3679769182"
+          ],
+          "mappingVariant": "# to stun threshold per socket filled"
+        }
+      ],
       "tradeStats": [
         {
           "id": "explicit.stat_3679769182",
           "type": "explicit"
         }
+      ],
+      "mappingVariants": [
+        "# to stun threshold per socket filled"
       ],
       "mappingVariant": "# to stun threshold per socket filled"
     }

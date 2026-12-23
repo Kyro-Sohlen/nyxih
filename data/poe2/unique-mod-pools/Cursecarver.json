@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Cursecarver",
-  "fetchedAt": "2026-12-23T00:17:22.601Z",
+  "fetchedAt": "2026-12-23T00:23:24.314Z",
   "slug": "Cursecarver",
   "unique": "Cursecarver",
   "poolFamily": "mixed",
@@ -10,37 +10,77 @@
   "modifiers": [
     {
       "slot": "",
-      "text": "+4 to Level of Elemental Weakness Skills Curse",
-      "normalized": "+4 to level of elemental weakness skills curse",
+      "text": "+4 to Level of Elemental Weakness Skills",
+      "normalized": "+4 to level of elemental weakness skills",
       "ranges": [],
+      "parts": [
+        {
+          "text": "+4 to Level of Elemental Weakness Skills",
+          "normalized": "+4 to level of elemental weakness skills",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
       "slot": "",
-      "text": "+4 to Level of Despair Skills Curse",
-      "normalized": "+4 to level of despair skills curse",
+      "text": "+4 to Level of Despair Skills",
+      "normalized": "+4 to level of despair skills",
       "ranges": [],
+      "parts": [
+        {
+          "text": "+4 to Level of Despair Skills",
+          "normalized": "+4 to level of despair skills",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
       "slot": "",
-      "text": "+4 to Level of Enfeeble Skills Curse",
-      "normalized": "+4 to level of enfeeble skills curse",
+      "text": "+4 to Level of Enfeeble Skills",
+      "normalized": "+4 to level of enfeeble skills",
       "ranges": [],
+      "parts": [
+        {
+          "text": "+4 to Level of Enfeeble Skills",
+          "normalized": "+4 to level of enfeeble skills",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
       "slot": "",
-      "text": "+4 to Level of Temporal Chains Skills Curse",
-      "normalized": "+4 to level of temporal chains skills curse",
+      "text": "+4 to Level of Temporal Chains Skills",
+      "normalized": "+4 to level of temporal chains skills",
       "ranges": [],
+      "parts": [
+        {
+          "text": "+4 to Level of Temporal Chains Skills",
+          "normalized": "+4 to level of temporal chains skills",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
       "slot": "",
-      "text": "+4 to Level of Vulnerability Skills Curse",
-      "normalized": "+4 to level of vulnerability skills curse",
+      "text": "+4 to Level of Vulnerability Skills",
+      "normalized": "+4 to level of vulnerability skills",
       "ranges": [],
+      "parts": [
+        {
+          "text": "+4 to Level of Vulnerability Skills",
+          "normalized": "+4 to level of vulnerability skills",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     }
   ]

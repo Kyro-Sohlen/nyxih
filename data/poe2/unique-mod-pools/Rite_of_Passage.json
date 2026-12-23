@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Rite_of_Passage",
-  "fetchedAt": "2026-12-23T00:17:26.175Z",
+  "fetchedAt": "2026-12-23T00:23:28.140Z",
   "slug": "Rite_of_Passage",
   "unique": "Rite of Passage",
   "poolFamily": "mixed",
@@ -10,118 +10,306 @@
   "modifiers": [
     {
       "slot": "",
-      "text": "Possessed by Spirit Of The Bear for (10-20) seconds on use Charm",
-      "normalized": "possessed by spirit of the bear for # seconds on use charm",
+      "text": "Possessed by Spirit Of The Bear for (10-20) seconds on use",
+      "normalized": "possessed by spirit of the bear for # seconds on use",
       "ranges": [
         {
           "min": 10,
           "max": 20
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "Possessed by Spirit Of The Bear for (10-20) seconds on use",
+          "normalized": "possessed by spirit of the bear for # seconds on use",
+          "ranges": [
+            {
+              "min": 10,
+              "max": 20
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_3403424702"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3403424702",
+          "type": "explicit"
+        }
+      ]
     },
     {
       "slot": "",
-      "text": "Possessed by Spirit Of The Boar for (10-20) seconds on use Charm",
-      "normalized": "possessed by spirit of the boar for # seconds on use charm",
+      "text": "Possessed by Spirit Of The Boar for (10-20) seconds on use",
+      "normalized": "possessed by spirit of the boar for # seconds on use",
       "ranges": [
         {
           "min": 10,
           "max": 20
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "Possessed by Spirit Of The Boar for (10-20) seconds on use",
+          "normalized": "possessed by spirit of the boar for # seconds on use",
+          "ranges": [
+            {
+              "min": 10,
+              "max": 20
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_1685559578"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1685559578",
+          "type": "explicit"
+        }
+      ]
     },
     {
       "slot": "",
-      "text": "Possessed by Spirit Of The Cat for (10-20) seconds on use Charm",
-      "normalized": "possessed by spirit of the cat for # seconds on use charm",
+      "text": "Possessed by Spirit Of The Cat for (10-20) seconds on use",
+      "normalized": "possessed by spirit of the cat for # seconds on use",
       "ranges": [
         {
           "min": 10,
           "max": 20
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "Possessed by Spirit Of The Cat for (10-20) seconds on use",
+          "normalized": "possessed by spirit of the cat for # seconds on use",
+          "ranges": [
+            {
+              "min": 10,
+              "max": 20
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_2839557359"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2839557359",
+          "type": "explicit"
+        }
+      ]
     },
     {
       "slot": "",
-      "text": "Possessed by Spirit Of The Owl for (10-20) seconds on use Charm",
-      "normalized": "possessed by spirit of the owl for # seconds on use charm",
+      "text": "Possessed by Spirit Of The Owl for (10-20) seconds on use",
+      "normalized": "possessed by spirit of the owl for # seconds on use",
       "ranges": [
         {
           "min": 10,
           "max": 20
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "Possessed by Spirit Of The Owl for (10-20) seconds on use",
+          "normalized": "possessed by spirit of the owl for # seconds on use",
+          "ranges": [
+            {
+              "min": 10,
+              "max": 20
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_300107724"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_300107724",
+          "type": "explicit"
+        }
+      ]
     },
     {
       "slot": "",
-      "text": "Possessed by Spirit Of The Ox for (10-20) seconds on use Charm",
-      "normalized": "possessed by spirit of the ox for # seconds on use charm",
+      "text": "Possessed by Spirit Of The Ox for (10-20) seconds on use",
+      "normalized": "possessed by spirit of the ox for # seconds on use",
       "ranges": [
         {
           "min": 10,
           "max": 20
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "Possessed by Spirit Of The Ox for (10-20) seconds on use",
+          "normalized": "possessed by spirit of the ox for # seconds on use",
+          "ranges": [
+            {
+              "min": 10,
+              "max": 20
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_3463873033"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3463873033",
+          "type": "explicit"
+        }
+      ]
     },
     {
       "slot": "",
-      "text": "Possessed by Spirit Of The Primate for (10-20) seconds on use Charm",
-      "normalized": "possessed by spirit of the primate for # seconds on use charm",
+      "text": "Possessed by Spirit Of The Primate for (10-20) seconds on use",
+      "normalized": "possessed by spirit of the primate for # seconds on use",
       "ranges": [
         {
           "min": 10,
           "max": 20
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "Possessed by Spirit Of The Primate for (10-20) seconds on use",
+          "normalized": "possessed by spirit of the primate for # seconds on use",
+          "ranges": [
+            {
+              "min": 10,
+              "max": 20
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_3763491818"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3763491818",
+          "type": "explicit"
+        }
+      ]
     },
     {
       "slot": "",
-      "text": "Possessed by a random Spirit for 20 seconds on use Charm",
-      "normalized": "possessed by a random spirit for 20 seconds on use charm",
+      "text": "Possessed by a random Spirit for 20 seconds on use",
+      "normalized": "possessed by a random spirit for 20 seconds on use",
       "ranges": [],
-      "tradeStats": []
-    },
-    {
-      "slot": "",
-      "text": "Possessed by Spirit Of The Serpent for (10-20) seconds on use Charm",
-      "normalized": "possessed by spirit of the serpent for # seconds on use charm",
-      "ranges": [
+      "parts": [
         {
-          "min": 10,
-          "max": 20
+          "text": "Possessed by a random Spirit for 20 seconds on use",
+          "normalized": "possessed by a random spirit for 20 seconds on use",
+          "ranges": [],
+          "tradeStats": []
         }
       ],
       "tradeStats": []
     },
     {
       "slot": "",
-      "text": "Possessed by Spirit Of The Stag for (10-20) seconds on use Charm",
-      "normalized": "possessed by spirit of the stag for # seconds on use charm",
+      "text": "Possessed by Spirit Of The Serpent for (10-20) seconds on use",
+      "normalized": "possessed by spirit of the serpent for # seconds on use",
       "ranges": [
         {
           "min": 10,
           "max": 20
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "Possessed by Spirit Of The Serpent for (10-20) seconds on use",
+          "normalized": "possessed by spirit of the serpent for # seconds on use",
+          "ranges": [
+            {
+              "min": 10,
+              "max": 20
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_3181677174"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3181677174",
+          "type": "explicit"
+        }
+      ]
     },
     {
       "slot": "",
-      "text": "Possessed by Spirit Of The Wolf for (10-20) seconds on use Charm",
-      "normalized": "possessed by spirit of the wolf for # seconds on use charm",
+      "text": "Possessed by Spirit Of The Stag for (10-20) seconds on use",
+      "normalized": "possessed by spirit of the stag for # seconds on use",
       "ranges": [
         {
           "min": 10,
           "max": 20
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "Possessed by Spirit Of The Stag for (10-20) seconds on use",
+          "normalized": "possessed by spirit of the stag for # seconds on use",
+          "ranges": [
+            {
+              "min": 10,
+              "max": 20
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_3685424517"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3685424517",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "",
+      "text": "Possessed by Spirit Of The Wolf for (10-20) seconds on use",
+      "normalized": "possessed by spirit of the wolf for # seconds on use",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ],
+      "parts": [
+        {
+          "text": "Possessed by Spirit Of The Wolf for (10-20) seconds on use",
+          "normalized": "possessed by spirit of the wolf for # seconds on use",
+          "ranges": [
+            {
+              "min": 10,
+              "max": 20
+            }
+          ],
+          "tradeStats": [
+            "explicit.stat_3504441212"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3504441212",
+          "type": "explicit"
+        }
+      ]
     }
   ]
 }

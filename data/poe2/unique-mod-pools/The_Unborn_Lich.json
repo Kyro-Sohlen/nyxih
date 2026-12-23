@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/The_Unborn_Lich",
-  "fetchedAt": "2026-12-23T00:17:26.834Z",
+  "fetchedAt": "2026-12-23T00:23:28.794Z",
   "slug": "The_Unborn_Lich",
   "unique": "The Unborn Lich",
   "poolFamily": "desecrated",
@@ -22,7 +22,54 @@
           "max": 10
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "(100-160)% increased Chaos Damage",
+          "normalized": "#% increased chaos damage",
+          "ranges": [
+            {
+              "min": 100,
+              "max": 160
+            }
+          ],
+          "tradeStats": [
+            "crafted.stat_736967255",
+            "desecrated.stat_736967255",
+            "explicit.stat_736967255",
+            "fractured.stat_736967255",
+            "implicit.stat_736967255"
+          ]
+        },
+        {
+          "text": "Enemies you kill have a (5-10)% chance to explode, dealing a quarter of their maximum Life as Chaos damage",
+          "normalized": "enemies you kill have a #% chance to explode, dealing a quarter of their maximum life as chaos damage",
+          "ranges": [
+            {
+              "min": 5,
+              "max": 10
+            }
+          ],
+          "tradeStats": [
+            "crafted.stat_736967255",
+            "desecrated.stat_736967255",
+            "explicit.stat_736967255",
+            "fractured.stat_736967255",
+            "implicit.stat_736967255",
+            "desecrated.stat_1776945532",
+            "explicit.stat_1776945532"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_1776945532",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_736967255",
+          "type": "desecrated"
+        }
+      ]
     },
     {
       "slot": "",
@@ -34,7 +81,43 @@
           "max": 160
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "(100-160)% increased Chaos Damage",
+          "normalized": "#% increased chaos damage",
+          "ranges": [
+            {
+              "min": 100,
+              "max": 160
+            }
+          ],
+          "tradeStats": [
+            "crafted.stat_736967255",
+            "desecrated.stat_736967255",
+            "explicit.stat_736967255",
+            "fractured.stat_736967255",
+            "implicit.stat_736967255"
+          ]
+        },
+        {
+          "text": "Enemies you Curse have (-8--5)% to Chaos Resistance",
+          "normalized": "enemies you curse have (-8--5)% to chaos resistance",
+          "ranges": [],
+          "tradeStats": [
+            "crafted.stat_736967255",
+            "desecrated.stat_736967255",
+            "explicit.stat_736967255",
+            "fractured.stat_736967255",
+            "implicit.stat_736967255"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_736967255",
+          "type": "desecrated"
+        }
+      ]
     },
     {
       "slot": "",
@@ -50,13 +133,64 @@
           "max": 160
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "(10-20)% increased Duration of Elemental Ailments on Enemies",
+          "normalized": "#% increased duration of elemental ailments on enemies",
+          "ranges": [
+            {
+              "min": 10,
+              "max": 20
+            }
+          ],
+          "tradeStats": [
+            "desecrated.stat_2604619892",
+            "explicit.stat_2604619892"
+          ]
+        },
+        {
+          "text": "(100-160)% increased Elemental Damage",
+          "normalized": "#% increased elemental damage",
+          "ranges": [
+            {
+              "min": 100,
+              "max": 160
+            }
+          ],
+          "tradeStats": [
+            "desecrated.stat_2604619892",
+            "explicit.stat_2604619892",
+            "crafted.stat_3141070085",
+            "desecrated.stat_3141070085",
+            "explicit.stat_3141070085",
+            "fractured.stat_3141070085"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_2604619892",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_3141070085",
+          "type": "desecrated"
+        }
+      ]
     },
     {
       "slot": "",
       "text": "Grants Skill: His Foul Emergence",
       "normalized": "grants skill: his foul emergence",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Grants Skill: His Foul Emergence",
+          "normalized": "grants skill: his foul emergence",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -64,6 +198,14 @@
       "text": "Grants Skill: His Grave Command",
       "normalized": "grants skill: his grave command",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Grants Skill: His Grave Command",
+          "normalized": "grants skill: his grave command",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -71,6 +213,14 @@
       "text": "Grants Skill: His Scattering Calamity",
       "normalized": "grants skill: his scattering calamity",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Grants Skill: His Scattering Calamity",
+          "normalized": "grants skill: his scattering calamity",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -78,6 +228,14 @@
       "text": "Grants Skill: His Vile Intrusion",
       "normalized": "grants skill: his vile intrusion",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Grants Skill: His Vile Intrusion",
+          "normalized": "grants skill: his vile intrusion",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -85,6 +243,14 @@
       "text": "Grants Skill: His Winnowing Flame",
       "normalized": "grants skill: his winnowing flame",
       "ranges": [],
+      "parts": [
+        {
+          "text": "Grants Skill: His Winnowing Flame",
+          "normalized": "grants skill: his winnowing flame",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
@@ -101,7 +267,51 @@
           "max": 50
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "(100-160)% increased Spell Physical Damage",
+          "normalized": "#% increased spell physical damage",
+          "ranges": [
+            {
+              "min": 100,
+              "max": 160
+            }
+          ],
+          "tradeStats": [
+            "desecrated.stat_2768835289",
+            "explicit.stat_2768835289",
+            "fractured.stat_2768835289"
+          ]
+        },
+        {
+          "text": "(40-50)% increased Pin Buildup",
+          "normalized": "#% increased pin buildup",
+          "ranges": [
+            {
+              "min": 40,
+              "max": 50
+            }
+          ],
+          "tradeStats": [
+            "desecrated.stat_2768835289",
+            "explicit.stat_2768835289",
+            "fractured.stat_2768835289",
+            "desecrated.stat_3473929743",
+            "explicit.stat_3473929743",
+            "fractured.stat_3473929743"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_2768835289",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_3473929743",
+          "type": "desecrated"
+        }
+      ]
     },
     {
       "slot": "",
@@ -117,7 +327,75 @@
           "max": 10
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "+(40-60) to Spirit",
+          "normalized": "+# to spirit",
+          "ranges": [
+            {
+              "min": 40,
+              "max": 60
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_2704225257",
+            "rune.stat_3981240776",
+            "crafted.stat_3981240776",
+            "desecrated.stat_2704225257",
+            "desecrated.stat_3981240776",
+            "enchant.stat_3981240776",
+            "explicit.stat_2704225257",
+            "explicit.stat_3981240776",
+            "fractured.stat_2704225257",
+            "fractured.stat_3981240776",
+            "implicit.stat_3981240776"
+          ],
+          "mappingVariant": "# to spirit"
+        },
+        {
+          "text": "(6-10)% increased Spirit Reservation Efficiency of Skills",
+          "normalized": "#% increased spirit reservation efficiency of skills",
+          "ranges": [
+            {
+              "min": 6,
+              "max": 10
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_2704225257",
+            "rune.stat_3981240776",
+            "crafted.stat_3981240776",
+            "desecrated.stat_2704225257",
+            "desecrated.stat_3981240776",
+            "enchant.stat_3981240776",
+            "explicit.stat_2704225257",
+            "explicit.stat_3981240776",
+            "fractured.stat_2704225257",
+            "fractured.stat_3981240776",
+            "implicit.stat_3981240776",
+            "desecrated.stat_53386210",
+            "explicit.stat_53386210"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_2704225257",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_3981240776",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_53386210",
+          "type": "desecrated"
+        }
+      ],
+      "mappingVariants": [
+        "# to spirit"
+      ],
+      "mappingVariant": "# to spirit"
     },
     {
       "slot": "",
@@ -129,7 +407,43 @@
           "max": 56
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "(28-56)% increased Magnitude of Unholy Might buffs you grant",
+          "normalized": "#% increased magnitude of unholy might buffs you grant",
+          "ranges": [
+            {
+              "min": 28,
+              "max": 56
+            }
+          ],
+          "tradeStats": [
+            "desecrated.stat_2725205297",
+            "explicit.stat_2725205297"
+          ]
+        },
+        {
+          "text": "You have Unholy Might",
+          "normalized": "you have unholy might",
+          "ranges": [],
+          "tradeStats": [
+            "desecrated.stat_2725205297",
+            "explicit.stat_2725205297",
+            "desecrated.stat_3007552094",
+            "explicit.stat_3007552094"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_2725205297",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_3007552094",
+          "type": "desecrated"
+        }
+      ]
     }
   ]
 }

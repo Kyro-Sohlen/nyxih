@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Headhunter",
-  "fetchedAt": "2026-12-23T00:17:24.532Z",
+  "fetchedAt": "2026-12-23T00:23:26.527Z",
   "slug": "Headhunter",
   "unique": "Headhunter",
   "poolFamily": "mixed",
@@ -18,7 +18,32 @@
           "max": 73
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "When stealing (1-73), instead gain a random Abyss Modifier for 20 seconds",
+          "normalized": "when stealing #, instead gain a random abyss modifier for 20 seconds",
+          "ranges": [
+            {
+              "min": 1,
+              "max": 73
+            }
+          ],
+          "tradeStats": [
+            "enchant.stat_3139889462"
+          ],
+          "mappingVariant": "when stealing #, instead gain a random abyss modifier for # seconds"
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "enchant.stat_3139889462",
+          "type": "enchant"
+        }
+      ],
+      "mappingVariants": [
+        "when stealing #, instead gain a random abyss modifier for # seconds"
+      ],
+      "mappingVariant": "when stealing #, instead gain a random abyss modifier for # seconds"
     },
     {
       "slot": "",
@@ -30,7 +55,32 @@
           "max": 73
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "When stealing (1-73), instead become possessed by a random Azmerian Spirit for 20 seconds",
+          "normalized": "when stealing #, instead become possessed by a random azmerian spirit for 20 seconds",
+          "ranges": [
+            {
+              "min": 1,
+              "max": 73
+            }
+          ],
+          "tradeStats": [
+            "enchant.stat_4029996157"
+          ],
+          "mappingVariant": "when stealing #, instead become possessed by a random azmerian spirit for # seconds"
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "enchant.stat_4029996157",
+          "type": "enchant"
+        }
+      ],
+      "mappingVariants": [
+        "when stealing #, instead become possessed by a random azmerian spirit for # seconds"
+      ],
+      "mappingVariant": "when stealing #, instead become possessed by a random azmerian spirit for # seconds"
     },
     {
       "slot": "",
@@ -42,7 +92,32 @@
           "max": 73
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "When stealing (1-73), instead gain a random Rare Monster Modifier for 20 seconds",
+          "normalized": "when stealing #, instead gain a random rare monster modifier for 20 seconds",
+          "ranges": [
+            {
+              "min": 1,
+              "max": 73
+            }
+          ],
+          "tradeStats": [
+            "enchant.stat_1030618737"
+          ],
+          "mappingVariant": "when stealing #, instead gain a random rare monster modifier for # seconds"
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "enchant.stat_1030618737",
+          "type": "enchant"
+        }
+      ],
+      "mappingVariants": [
+        "when stealing #, instead gain a random rare monster modifier for # seconds"
+      ],
+      "mappingVariant": "when stealing #, instead gain a random rare monster modifier for # seconds"
     },
     {
       "slot": "",
@@ -54,7 +129,32 @@
           "max": 73
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "When stealing (1-73), instead gain a random Runic Modifier for 20 seconds",
+          "normalized": "when stealing #, instead gain a random runic modifier for 20 seconds",
+          "ranges": [
+            {
+              "min": 1,
+              "max": 73
+            }
+          ],
+          "tradeStats": [
+            "enchant.stat_507999380"
+          ],
+          "mappingVariant": "when stealing #, instead gain a random runic modifier for # seconds"
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "enchant.stat_507999380",
+          "type": "enchant"
+        }
+      ],
+      "mappingVariants": [
+        "when stealing #, instead gain a random runic modifier for # seconds"
+      ],
+      "mappingVariant": "when stealing #, instead gain a random runic modifier for # seconds"
     },
     {
       "slot": "",
@@ -66,7 +166,32 @@
           "max": 73
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "When stealing (1-73), instead gain a random Shrine buff for 20 seconds",
+          "normalized": "when stealing #, instead gain a random shrine buff for 20 seconds",
+          "ranges": [
+            {
+              "min": 1,
+              "max": 73
+            }
+          ],
+          "tradeStats": [
+            "enchant.stat_1263439668"
+          ],
+          "mappingVariant": "when stealing #, instead gain a random shrine buff for # seconds"
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "enchant.stat_1263439668",
+          "type": "enchant"
+        }
+      ],
+      "mappingVariants": [
+        "when stealing #, instead gain a random shrine buff for # seconds"
+      ],
+      "mappingVariant": "when stealing #, instead gain a random shrine buff for # seconds"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Sunsplinter",
-  "fetchedAt": "2026-12-23T00:17:26.505Z",
+  "fetchedAt": "2026-12-23T00:23:28.471Z",
   "slug": "Sunsplinter",
   "unique": "Sunsplinter",
   "poolFamily": "mixed",
@@ -10,66 +10,1008 @@
   "modifiers": [
     {
       "slot": "",
-      "text": "+1 to Level of all Fire Skills +1 to Level of all Cold Skills +2 to Level of all Lightning Skills Elemental Fire Cold Lightning",
-      "normalized": "+1 to level of all fire skills +1 to level of all cold skills +2 to level of all lightning skills elemental fire cold lightning",
+      "text": "+1 to Level of all Fire Skills +1 to Level of all Cold Skills +2 to Level of all Lightning Skills",
+      "normalized": "+1 to level of all fire skills +1 to level of all cold skills +2 to level of all lightning skills",
       "ranges": [],
+      "parts": [
+        {
+          "text": "+1 to Level of all Fire Skills",
+          "normalized": "+1 to level of all fire skills",
+          "ranges": [],
+          "tradeStats": []
+        },
+        {
+          "text": "+1 to Level of all Cold Skills",
+          "normalized": "+1 to level of all cold skills",
+          "ranges": [],
+          "tradeStats": []
+        },
+        {
+          "text": "+2 to Level of all Lightning Skills",
+          "normalized": "+2 to level of all lightning skills",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
       "slot": "",
-      "text": "+1 to Level of all Fire Skills +2 to Level of all Cold Skills +1 to Level of all Lightning Skills Elemental Fire Cold Lightning",
-      "normalized": "+1 to level of all fire skills +2 to level of all cold skills +1 to level of all lightning skills elemental fire cold lightning",
+      "text": "+1 to Level of all Fire Skills +2 to Level of all Cold Skills +1 to Level of all Lightning Skills",
+      "normalized": "+1 to level of all fire skills +2 to level of all cold skills +1 to level of all lightning skills",
       "ranges": [],
+      "parts": [
+        {
+          "text": "+1 to Level of all Fire Skills",
+          "normalized": "+1 to level of all fire skills",
+          "ranges": [],
+          "tradeStats": []
+        },
+        {
+          "text": "+2 to Level of all Cold Skills",
+          "normalized": "+2 to level of all cold skills",
+          "ranges": [],
+          "tradeStats": []
+        },
+        {
+          "text": "+1 to Level of all Lightning Skills",
+          "normalized": "+1 to level of all lightning skills",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
       "slot": "",
-      "text": "+2 to Level of all Fire Skills +1 to Level of all Cold Skills +1 to Level of all Lightning Skills Elemental Fire Cold Lightning",
-      "normalized": "+2 to level of all fire skills +1 to level of all cold skills +1 to level of all lightning skills elemental fire cold lightning",
+      "text": "+2 to Level of all Fire Skills +1 to Level of all Cold Skills +1 to Level of all Lightning Skills",
+      "normalized": "+2 to level of all fire skills +1 to level of all cold skills +1 to level of all lightning skills",
       "ranges": [],
+      "parts": [
+        {
+          "text": "+2 to Level of all Fire Skills",
+          "normalized": "+2 to level of all fire skills",
+          "ranges": [],
+          "tradeStats": []
+        },
+        {
+          "text": "+1 to Level of all Cold Skills",
+          "normalized": "+1 to level of all cold skills",
+          "ranges": [],
+          "tradeStats": []
+        },
+        {
+          "text": "+1 to Level of all Lightning Skills",
+          "normalized": "+1 to level of all lightning skills",
+          "ranges": [],
+          "tradeStats": []
+        }
+      ],
       "tradeStats": []
     },
     {
       "slot": "",
-      "text": "+1% to Maximum Fire Resistance +2% to Maximum Cold Resistance +3% to Maximum Lightning Resistance Elemental Fire Cold Lightning Resistance",
-      "normalized": "+1% to maximum fire resistance +2% to maximum cold resistance +3% to maximum lightning resistance elemental fire cold lightning resistance",
+      "text": "+1% to Maximum Fire Resistance +2% to Maximum Cold Resistance +3% to Maximum Lightning Resistance",
+      "normalized": "+1% to maximum fire resistance +2% to maximum cold resistance +3% to maximum lightning resistance",
       "ranges": [],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "+1% to Maximum Fire Resistance",
+          "normalized": "+1% to maximum fire resistance",
+          "ranges": [],
+          "tradeStats": [
+            "rune.stat_4095671657",
+            "crafted.stat_4095671657",
+            "desecrated.stat_4095671657",
+            "enchant.stat_4095671657",
+            "explicit.stat_4095671657",
+            "fractured.stat_4095671657"
+          ],
+          "mappingVariant": "#% to maximum fire resistance"
+        },
+        {
+          "text": "+2% to Maximum Cold Resistance",
+          "normalized": "+2% to maximum cold resistance",
+          "ranges": [],
+          "tradeStats": [
+            "rune.stat_4095671657",
+            "crafted.stat_4095671657",
+            "desecrated.stat_4095671657",
+            "enchant.stat_4095671657",
+            "explicit.stat_4095671657",
+            "fractured.stat_4095671657",
+            "rune.stat_3676141501",
+            "crafted.stat_3676141501",
+            "desecrated.stat_3676141501",
+            "enchant.stat_3676141501",
+            "explicit.stat_3676141501",
+            "fractured.stat_3676141501",
+            "implicit.stat_3676141501"
+          ],
+          "mappingVariant": "#% to maximum cold resistance"
+        },
+        {
+          "text": "+3% to Maximum Lightning Resistance",
+          "normalized": "+3% to maximum lightning resistance",
+          "ranges": [],
+          "tradeStats": [
+            "rune.stat_4095671657",
+            "crafted.stat_4095671657",
+            "desecrated.stat_4095671657",
+            "enchant.stat_4095671657",
+            "explicit.stat_4095671657",
+            "fractured.stat_4095671657",
+            "rune.stat_3676141501",
+            "crafted.stat_3676141501",
+            "desecrated.stat_3676141501",
+            "enchant.stat_3676141501",
+            "explicit.stat_3676141501",
+            "fractured.stat_3676141501",
+            "implicit.stat_3676141501",
+            "rune.stat_1011760251",
+            "crafted.stat_1011760251",
+            "desecrated.stat_1011760251",
+            "enchant.stat_1011760251",
+            "explicit.stat_1011760251",
+            "fractured.stat_1011760251"
+          ],
+          "mappingVariant": "#% to maximum lightning resistance"
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_1011760251",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_3676141501",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_4095671657",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_1011760251",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_3676141501",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_4095671657",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_1011760251",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_3676141501",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_4095671657",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_1011760251",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_3676141501",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_4095671657",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_1011760251",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3676141501",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4095671657",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_1011760251",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_3676141501",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_4095671657",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_3676141501",
+          "type": "implicit"
+        }
+      ],
+      "mappingVariants": [
+        "#% to maximum fire resistance",
+        "#% to maximum cold resistance",
+        "#% to maximum lightning resistance"
+      ],
+      "mappingVariant": "#% to maximum fire resistance"
     },
     {
       "slot": "",
-      "text": "+1% to Maximum Fire Resistance +3% to Maximum Cold Resistance +2% to Maximum Lightning Resistance Elemental Fire Cold Lightning Resistance",
-      "normalized": "+1% to maximum fire resistance +3% to maximum cold resistance +2% to maximum lightning resistance elemental fire cold lightning resistance",
+      "text": "+1% to Maximum Fire Resistance +3% to Maximum Cold Resistance +2% to Maximum Lightning Resistance",
+      "normalized": "+1% to maximum fire resistance +3% to maximum cold resistance +2% to maximum lightning resistance",
       "ranges": [],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "+1% to Maximum Fire Resistance",
+          "normalized": "+1% to maximum fire resistance",
+          "ranges": [],
+          "tradeStats": [
+            "rune.stat_4095671657",
+            "crafted.stat_4095671657",
+            "desecrated.stat_4095671657",
+            "enchant.stat_4095671657",
+            "explicit.stat_4095671657",
+            "fractured.stat_4095671657"
+          ],
+          "mappingVariant": "#% to maximum fire resistance"
+        },
+        {
+          "text": "+3% to Maximum Cold Resistance",
+          "normalized": "+3% to maximum cold resistance",
+          "ranges": [],
+          "tradeStats": [
+            "rune.stat_4095671657",
+            "crafted.stat_4095671657",
+            "desecrated.stat_4095671657",
+            "enchant.stat_4095671657",
+            "explicit.stat_4095671657",
+            "fractured.stat_4095671657",
+            "rune.stat_3676141501",
+            "crafted.stat_3676141501",
+            "desecrated.stat_3676141501",
+            "enchant.stat_3676141501",
+            "explicit.stat_3676141501",
+            "fractured.stat_3676141501",
+            "implicit.stat_3676141501"
+          ],
+          "mappingVariant": "#% to maximum cold resistance"
+        },
+        {
+          "text": "+2% to Maximum Lightning Resistance",
+          "normalized": "+2% to maximum lightning resistance",
+          "ranges": [],
+          "tradeStats": [
+            "rune.stat_4095671657",
+            "crafted.stat_4095671657",
+            "desecrated.stat_4095671657",
+            "enchant.stat_4095671657",
+            "explicit.stat_4095671657",
+            "fractured.stat_4095671657",
+            "rune.stat_3676141501",
+            "crafted.stat_3676141501",
+            "desecrated.stat_3676141501",
+            "enchant.stat_3676141501",
+            "explicit.stat_3676141501",
+            "fractured.stat_3676141501",
+            "implicit.stat_3676141501",
+            "rune.stat_1011760251",
+            "crafted.stat_1011760251",
+            "desecrated.stat_1011760251",
+            "enchant.stat_1011760251",
+            "explicit.stat_1011760251",
+            "fractured.stat_1011760251"
+          ],
+          "mappingVariant": "#% to maximum lightning resistance"
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_1011760251",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_3676141501",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_4095671657",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_1011760251",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_3676141501",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_4095671657",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_1011760251",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_3676141501",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_4095671657",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_1011760251",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_3676141501",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_4095671657",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_1011760251",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3676141501",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4095671657",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_1011760251",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_3676141501",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_4095671657",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_3676141501",
+          "type": "implicit"
+        }
+      ],
+      "mappingVariants": [
+        "#% to maximum fire resistance",
+        "#% to maximum cold resistance",
+        "#% to maximum lightning resistance"
+      ],
+      "mappingVariant": "#% to maximum fire resistance"
     },
     {
       "slot": "",
-      "text": "+2% to Maximum Fire Resistance +1% to Maximum Cold Resistance +3% to Maximum Lightning Resistance Elemental Fire Cold Lightning Resistance",
-      "normalized": "+2% to maximum fire resistance +1% to maximum cold resistance +3% to maximum lightning resistance elemental fire cold lightning resistance",
+      "text": "+2% to Maximum Fire Resistance +1% to Maximum Cold Resistance +3% to Maximum Lightning Resistance",
+      "normalized": "+2% to maximum fire resistance +1% to maximum cold resistance +3% to maximum lightning resistance",
       "ranges": [],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "+2% to Maximum Fire Resistance",
+          "normalized": "+2% to maximum fire resistance",
+          "ranges": [],
+          "tradeStats": [
+            "rune.stat_4095671657",
+            "crafted.stat_4095671657",
+            "desecrated.stat_4095671657",
+            "enchant.stat_4095671657",
+            "explicit.stat_4095671657",
+            "fractured.stat_4095671657"
+          ],
+          "mappingVariant": "#% to maximum fire resistance"
+        },
+        {
+          "text": "+1% to Maximum Cold Resistance",
+          "normalized": "+1% to maximum cold resistance",
+          "ranges": [],
+          "tradeStats": [
+            "rune.stat_4095671657",
+            "crafted.stat_4095671657",
+            "desecrated.stat_4095671657",
+            "enchant.stat_4095671657",
+            "explicit.stat_4095671657",
+            "fractured.stat_4095671657",
+            "rune.stat_3676141501",
+            "crafted.stat_3676141501",
+            "desecrated.stat_3676141501",
+            "enchant.stat_3676141501",
+            "explicit.stat_3676141501",
+            "fractured.stat_3676141501",
+            "implicit.stat_3676141501"
+          ],
+          "mappingVariant": "#% to maximum cold resistance"
+        },
+        {
+          "text": "+3% to Maximum Lightning Resistance",
+          "normalized": "+3% to maximum lightning resistance",
+          "ranges": [],
+          "tradeStats": [
+            "rune.stat_4095671657",
+            "crafted.stat_4095671657",
+            "desecrated.stat_4095671657",
+            "enchant.stat_4095671657",
+            "explicit.stat_4095671657",
+            "fractured.stat_4095671657",
+            "rune.stat_3676141501",
+            "crafted.stat_3676141501",
+            "desecrated.stat_3676141501",
+            "enchant.stat_3676141501",
+            "explicit.stat_3676141501",
+            "fractured.stat_3676141501",
+            "implicit.stat_3676141501",
+            "rune.stat_1011760251",
+            "crafted.stat_1011760251",
+            "desecrated.stat_1011760251",
+            "enchant.stat_1011760251",
+            "explicit.stat_1011760251",
+            "fractured.stat_1011760251"
+          ],
+          "mappingVariant": "#% to maximum lightning resistance"
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_1011760251",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_3676141501",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_4095671657",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_1011760251",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_3676141501",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_4095671657",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_1011760251",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_3676141501",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_4095671657",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_1011760251",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_3676141501",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_4095671657",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_1011760251",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3676141501",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4095671657",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_1011760251",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_3676141501",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_4095671657",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_3676141501",
+          "type": "implicit"
+        }
+      ],
+      "mappingVariants": [
+        "#% to maximum fire resistance",
+        "#% to maximum cold resistance",
+        "#% to maximum lightning resistance"
+      ],
+      "mappingVariant": "#% to maximum fire resistance"
     },
     {
       "slot": "",
-      "text": "+2% to Maximum Fire Resistance +3% to Maximum Cold Resistance +1% to Maximum Lightning Resistance Elemental Fire Cold Lightning Resistance",
-      "normalized": "+2% to maximum fire resistance +3% to maximum cold resistance +1% to maximum lightning resistance elemental fire cold lightning resistance",
+      "text": "+2% to Maximum Fire Resistance +3% to Maximum Cold Resistance +1% to Maximum Lightning Resistance",
+      "normalized": "+2% to maximum fire resistance +3% to maximum cold resistance +1% to maximum lightning resistance",
       "ranges": [],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "+2% to Maximum Fire Resistance",
+          "normalized": "+2% to maximum fire resistance",
+          "ranges": [],
+          "tradeStats": [
+            "rune.stat_4095671657",
+            "crafted.stat_4095671657",
+            "desecrated.stat_4095671657",
+            "enchant.stat_4095671657",
+            "explicit.stat_4095671657",
+            "fractured.stat_4095671657"
+          ],
+          "mappingVariant": "#% to maximum fire resistance"
+        },
+        {
+          "text": "+3% to Maximum Cold Resistance",
+          "normalized": "+3% to maximum cold resistance",
+          "ranges": [],
+          "tradeStats": [
+            "rune.stat_4095671657",
+            "crafted.stat_4095671657",
+            "desecrated.stat_4095671657",
+            "enchant.stat_4095671657",
+            "explicit.stat_4095671657",
+            "fractured.stat_4095671657",
+            "rune.stat_3676141501",
+            "crafted.stat_3676141501",
+            "desecrated.stat_3676141501",
+            "enchant.stat_3676141501",
+            "explicit.stat_3676141501",
+            "fractured.stat_3676141501",
+            "implicit.stat_3676141501"
+          ],
+          "mappingVariant": "#% to maximum cold resistance"
+        },
+        {
+          "text": "+1% to Maximum Lightning Resistance",
+          "normalized": "+1% to maximum lightning resistance",
+          "ranges": [],
+          "tradeStats": [
+            "rune.stat_4095671657",
+            "crafted.stat_4095671657",
+            "desecrated.stat_4095671657",
+            "enchant.stat_4095671657",
+            "explicit.stat_4095671657",
+            "fractured.stat_4095671657",
+            "rune.stat_3676141501",
+            "crafted.stat_3676141501",
+            "desecrated.stat_3676141501",
+            "enchant.stat_3676141501",
+            "explicit.stat_3676141501",
+            "fractured.stat_3676141501",
+            "implicit.stat_3676141501",
+            "rune.stat_1011760251",
+            "crafted.stat_1011760251",
+            "desecrated.stat_1011760251",
+            "enchant.stat_1011760251",
+            "explicit.stat_1011760251",
+            "fractured.stat_1011760251"
+          ],
+          "mappingVariant": "#% to maximum lightning resistance"
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_1011760251",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_3676141501",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_4095671657",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_1011760251",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_3676141501",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_4095671657",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_1011760251",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_3676141501",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_4095671657",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_1011760251",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_3676141501",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_4095671657",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_1011760251",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3676141501",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4095671657",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_1011760251",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_3676141501",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_4095671657",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_3676141501",
+          "type": "implicit"
+        }
+      ],
+      "mappingVariants": [
+        "#% to maximum fire resistance",
+        "#% to maximum cold resistance",
+        "#% to maximum lightning resistance"
+      ],
+      "mappingVariant": "#% to maximum fire resistance"
     },
     {
       "slot": "",
-      "text": "+3% to Maximum Fire Resistance +1% to Maximum Cold Resistance +2% to Maximum Lightning Resistance Elemental Fire Cold Lightning Resistance",
-      "normalized": "+3% to maximum fire resistance +1% to maximum cold resistance +2% to maximum lightning resistance elemental fire cold lightning resistance",
+      "text": "+3% to Maximum Fire Resistance +1% to Maximum Cold Resistance +2% to Maximum Lightning Resistance",
+      "normalized": "+3% to maximum fire resistance +1% to maximum cold resistance +2% to maximum lightning resistance",
       "ranges": [],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "+3% to Maximum Fire Resistance",
+          "normalized": "+3% to maximum fire resistance",
+          "ranges": [],
+          "tradeStats": [
+            "rune.stat_4095671657",
+            "crafted.stat_4095671657",
+            "desecrated.stat_4095671657",
+            "enchant.stat_4095671657",
+            "explicit.stat_4095671657",
+            "fractured.stat_4095671657"
+          ],
+          "mappingVariant": "#% to maximum fire resistance"
+        },
+        {
+          "text": "+1% to Maximum Cold Resistance",
+          "normalized": "+1% to maximum cold resistance",
+          "ranges": [],
+          "tradeStats": [
+            "rune.stat_4095671657",
+            "crafted.stat_4095671657",
+            "desecrated.stat_4095671657",
+            "enchant.stat_4095671657",
+            "explicit.stat_4095671657",
+            "fractured.stat_4095671657",
+            "rune.stat_3676141501",
+            "crafted.stat_3676141501",
+            "desecrated.stat_3676141501",
+            "enchant.stat_3676141501",
+            "explicit.stat_3676141501",
+            "fractured.stat_3676141501",
+            "implicit.stat_3676141501"
+          ],
+          "mappingVariant": "#% to maximum cold resistance"
+        },
+        {
+          "text": "+2% to Maximum Lightning Resistance",
+          "normalized": "+2% to maximum lightning resistance",
+          "ranges": [],
+          "tradeStats": [
+            "rune.stat_4095671657",
+            "crafted.stat_4095671657",
+            "desecrated.stat_4095671657",
+            "enchant.stat_4095671657",
+            "explicit.stat_4095671657",
+            "fractured.stat_4095671657",
+            "rune.stat_3676141501",
+            "crafted.stat_3676141501",
+            "desecrated.stat_3676141501",
+            "enchant.stat_3676141501",
+            "explicit.stat_3676141501",
+            "fractured.stat_3676141501",
+            "implicit.stat_3676141501",
+            "rune.stat_1011760251",
+            "crafted.stat_1011760251",
+            "desecrated.stat_1011760251",
+            "enchant.stat_1011760251",
+            "explicit.stat_1011760251",
+            "fractured.stat_1011760251"
+          ],
+          "mappingVariant": "#% to maximum lightning resistance"
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_1011760251",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_3676141501",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_4095671657",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_1011760251",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_3676141501",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_4095671657",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_1011760251",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_3676141501",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_4095671657",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_1011760251",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_3676141501",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_4095671657",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_1011760251",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3676141501",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4095671657",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_1011760251",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_3676141501",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_4095671657",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_3676141501",
+          "type": "implicit"
+        }
+      ],
+      "mappingVariants": [
+        "#% to maximum fire resistance",
+        "#% to maximum cold resistance",
+        "#% to maximum lightning resistance"
+      ],
+      "mappingVariant": "#% to maximum fire resistance"
     },
     {
       "slot": "",
-      "text": "+3% to Maximum Fire Resistance +2% to Maximum Cold Resistance +1% to Maximum Lightning Resistance Elemental Fire Cold Lightning Resistance",
-      "normalized": "+3% to maximum fire resistance +2% to maximum cold resistance +1% to maximum lightning resistance elemental fire cold lightning resistance",
+      "text": "+3% to Maximum Fire Resistance +2% to Maximum Cold Resistance +1% to Maximum Lightning Resistance",
+      "normalized": "+3% to maximum fire resistance +2% to maximum cold resistance +1% to maximum lightning resistance",
       "ranges": [],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "+3% to Maximum Fire Resistance",
+          "normalized": "+3% to maximum fire resistance",
+          "ranges": [],
+          "tradeStats": [
+            "rune.stat_4095671657",
+            "crafted.stat_4095671657",
+            "desecrated.stat_4095671657",
+            "enchant.stat_4095671657",
+            "explicit.stat_4095671657",
+            "fractured.stat_4095671657"
+          ],
+          "mappingVariant": "#% to maximum fire resistance"
+        },
+        {
+          "text": "+2% to Maximum Cold Resistance",
+          "normalized": "+2% to maximum cold resistance",
+          "ranges": [],
+          "tradeStats": [
+            "rune.stat_4095671657",
+            "crafted.stat_4095671657",
+            "desecrated.stat_4095671657",
+            "enchant.stat_4095671657",
+            "explicit.stat_4095671657",
+            "fractured.stat_4095671657",
+            "rune.stat_3676141501",
+            "crafted.stat_3676141501",
+            "desecrated.stat_3676141501",
+            "enchant.stat_3676141501",
+            "explicit.stat_3676141501",
+            "fractured.stat_3676141501",
+            "implicit.stat_3676141501"
+          ],
+          "mappingVariant": "#% to maximum cold resistance"
+        },
+        {
+          "text": "+1% to Maximum Lightning Resistance",
+          "normalized": "+1% to maximum lightning resistance",
+          "ranges": [],
+          "tradeStats": [
+            "rune.stat_4095671657",
+            "crafted.stat_4095671657",
+            "desecrated.stat_4095671657",
+            "enchant.stat_4095671657",
+            "explicit.stat_4095671657",
+            "fractured.stat_4095671657",
+            "rune.stat_3676141501",
+            "crafted.stat_3676141501",
+            "desecrated.stat_3676141501",
+            "enchant.stat_3676141501",
+            "explicit.stat_3676141501",
+            "fractured.stat_3676141501",
+            "implicit.stat_3676141501",
+            "rune.stat_1011760251",
+            "crafted.stat_1011760251",
+            "desecrated.stat_1011760251",
+            "enchant.stat_1011760251",
+            "explicit.stat_1011760251",
+            "fractured.stat_1011760251"
+          ],
+          "mappingVariant": "#% to maximum lightning resistance"
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_1011760251",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_3676141501",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_4095671657",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_1011760251",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_3676141501",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_4095671657",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_1011760251",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_3676141501",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_4095671657",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_1011760251",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_3676141501",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_4095671657",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_1011760251",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3676141501",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4095671657",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_1011760251",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_3676141501",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_4095671657",
+          "type": "fractured"
+        },
+        {
+          "id": "implicit.stat_3676141501",
+          "type": "implicit"
+        }
+      ],
+      "mappingVariants": [
+        "#% to maximum fire resistance",
+        "#% to maximum cold resistance",
+        "#% to maximum lightning resistance"
+      ],
+      "mappingVariant": "#% to maximum fire resistance"
     }
   ]
 }

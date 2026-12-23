@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Glimpse_of_Chaos",
-  "fetchedAt": "2026-12-23T00:17:23.556Z",
+  "fetchedAt": "2026-12-23T00:23:25.271Z",
   "slug": "Glimpse_of_Chaos",
   "unique": "Glimpse of Chaos",
   "poolFamily": "mixed",
@@ -16,6 +16,26 @@
         {
           "min": 15,
           "max": 25
+        }
+      ],
+      "parts": [
+        {
+          "text": "(15-25)% increased Area of Effect",
+          "normalized": "#% increased area of effect",
+          "ranges": [
+            {
+              "min": 15,
+              "max": 25
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_280731498",
+            "crafted.stat_280731498",
+            "desecrated.stat_280731498",
+            "enchant.stat_280731498",
+            "explicit.stat_280731498",
+            "fractured.stat_280731498"
+          ]
         }
       ],
       "tradeStats": [
@@ -55,6 +75,27 @@
           "max": 12
         }
       ],
+      "parts": [
+        {
+          "text": "(8-12)% increased Cooldown Recovery Rate",
+          "normalized": "#% increased cooldown recovery rate",
+          "ranges": [
+            {
+              "min": 8,
+              "max": 12
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_1004011302",
+            "crafted.stat_1004011302",
+            "desecrated.stat_1004011302",
+            "enchant.stat_1004011302",
+            "explicit.stat_1004011302",
+            "fractured.stat_1004011302",
+            "implicit.stat_1004011302"
+          ]
+        }
+      ],
       "tradeStats": [
         {
           "id": "rune.stat_1004011302",
@@ -88,27 +129,112 @@
     },
     {
       "slot": "",
-      "text": "(5-10)% increased Curse Magnitudes Caster Curse",
-      "normalized": "#% increased curse magnitudes caster curse",
+      "text": "(5-10)% increased Curse Magnitudes",
+      "normalized": "#% increased curse magnitudes",
       "ranges": [
         {
           "min": 5,
           "max": 10
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "(5-10)% increased Curse Magnitudes",
+          "normalized": "#% increased curse magnitudes",
+          "ranges": [
+            {
+              "min": 5,
+              "max": 10
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_2353576063",
+            "desecrated.stat_2353576063",
+            "enchant.stat_2353576063",
+            "explicit.stat_2353576063",
+            "fractured.stat_2353576063"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_2353576063",
+          "type": "augment"
+        },
+        {
+          "id": "desecrated.stat_2353576063",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_2353576063",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_2353576063",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_2353576063",
+          "type": "fractured"
+        }
+      ]
     },
     {
       "slot": "",
-      "text": "Gain (5-8)% of Damage as Extra Chaos Damage Damage Chaos",
-      "normalized": "gain #% of damage as extra chaos damage damage chaos",
+      "text": "Gain (5-8)% of Damage as Extra Chaos Damage",
+      "normalized": "gain #% of damage as extra chaos damage",
       "ranges": [
         {
           "min": 5,
           "max": 8
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "Gain (5-8)% of Damage as Extra Chaos Damage",
+          "normalized": "gain #% of damage as extra chaos damage",
+          "ranges": [
+            {
+              "min": 5,
+              "max": 8
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_3398787959",
+            "crafted.stat_3398787959",
+            "desecrated.stat_3398787959",
+            "enchant.stat_3398787959",
+            "explicit.stat_3398787959",
+            "fractured.stat_3398787959"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_3398787959",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_3398787959",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_3398787959",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_3398787959",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_3398787959",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_3398787959",
+          "type": "fractured"
+        }
+      ]
     },
     {
       "slot": "",
@@ -118,6 +244,25 @@
         {
           "min": 20,
           "max": 30
+        }
+      ],
+      "parts": [
+        {
+          "text": "Meta Skills gain (20-30)% increased Energy",
+          "normalized": "meta skills gain #% increased energy",
+          "ranges": [
+            {
+              "min": 20,
+              "max": 30
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_4236566306",
+            "desecrated.stat_4236566306",
+            "enchant.stat_4236566306",
+            "explicit.stat_4236566306",
+            "fractured.stat_4236566306"
+          ]
         }
       ],
       "tradeStats": [
@@ -145,15 +290,60 @@
     },
     {
       "slot": "",
-      "text": "(15-25)% increased Presence Area of Effect Aura",
-      "normalized": "#% increased presence area of effect aura",
+      "text": "(15-25)% increased Presence Area of Effect",
+      "normalized": "#% increased presence area of effect",
       "ranges": [
         {
           "min": 15,
           "max": 25
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "(15-25)% increased Presence Area of Effect",
+          "normalized": "#% increased presence area of effect",
+          "ranges": [
+            {
+              "min": 15,
+              "max": 25
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_101878827",
+            "crafted.stat_101878827",
+            "desecrated.stat_101878827",
+            "enchant.stat_101878827",
+            "explicit.stat_101878827",
+            "fractured.stat_101878827"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "rune.stat_101878827",
+          "type": "augment"
+        },
+        {
+          "id": "crafted.stat_101878827",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_101878827",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_101878827",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_101878827",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_101878827",
+          "type": "fractured"
+        }
+      ]
     },
     {
       "slot": "",
@@ -163,6 +353,26 @@
         {
           "min": 15,
           "max": 25
+        }
+      ],
+      "parts": [
+        {
+          "text": "(15-25)% increased Skill Effect Duration",
+          "normalized": "#% increased skill effect duration",
+          "ranges": [
+            {
+              "min": 15,
+              "max": 25
+            }
+          ],
+          "tradeStats": [
+            "rune.stat_3377888098",
+            "crafted.stat_3377888098",
+            "desecrated.stat_3377888098",
+            "enchant.stat_3377888098",
+            "explicit.stat_3377888098",
+            "fractured.stat_3377888098"
+          ]
         }
       ],
       "tradeStats": [
@@ -194,15 +404,55 @@
     },
     {
       "slot": "",
-      "text": "(15-25)% increased Warcry Speed Speed",
-      "normalized": "#% increased warcry speed speed",
+      "text": "(15-25)% increased Warcry Speed",
+      "normalized": "#% increased warcry speed",
       "ranges": [
         {
           "min": 15,
           "max": 25
         }
       ],
-      "tradeStats": []
+      "parts": [
+        {
+          "text": "(15-25)% increased Warcry Speed",
+          "normalized": "#% increased warcry speed",
+          "ranges": [
+            {
+              "min": 15,
+              "max": 25
+            }
+          ],
+          "tradeStats": [
+            "crafted.stat_1316278494",
+            "desecrated.stat_1316278494",
+            "enchant.stat_1316278494",
+            "explicit.stat_1316278494",
+            "fractured.stat_1316278494"
+          ]
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "crafted.stat_1316278494",
+          "type": "crafted"
+        },
+        {
+          "id": "desecrated.stat_1316278494",
+          "type": "desecrated"
+        },
+        {
+          "id": "enchant.stat_1316278494",
+          "type": "enchant"
+        },
+        {
+          "id": "explicit.stat_1316278494",
+          "type": "explicit"
+        },
+        {
+          "id": "fractured.stat_1316278494",
+          "type": "fractured"
+        }
+      ]
     }
   ]
 }
