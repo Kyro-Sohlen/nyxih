@@ -31,17 +31,19 @@ Item becomes Unstable when Desecrated
 --------
 Note: ~b/o 80 divine`;
 
-test('numberless unique info lines are preserved, never silently dropped', () => {
+test('numberless unique info lines are preserved and Timeless Jewel combined stat maps to its optionized GGG ID', async () => {
   const parsed = parseItem(UNDYING, { game: 'poe2' });
   assert.equal(parsed.ok, true);
   const texts = parsed.item.mods.map((mod) => mod.text);
+  assert.ok(texts.includes('Glorifying the defilement of 9765 souls in tribute to Amanamu\nPassives in radius are Conquered by the Abyssals\nDesecration makes this item unstable'));
   for (const expected of [
-    'Passives in radius are Conquered by the Abyssals',
-    'Desecration makes this item unstable',
     'Historic',
     'Can be Desecrated 4 Times.',
     'Item becomes Unstable when Desecrated'
   ]) assert.ok(texts.includes(expected), `preserved: ${expected}`);
+  const preview = await priceCheck({ itemText: UNDYING, league: 'Conquerors of Wraeclast', game: 'poe2', cacheDir: path.join(process.cwd(), '.smoke', 'cache'), previewOnly: true });
+  assert.ok(preview.filters.some((filter) => filter.id === 'explicit.stat_3418580811|24'));
+  assert.ok(preview.filters.some((filter) => filter.id === 'explicit.stat_3787436548'));
 });
 
 test('any numberless line inside a modifier block is retained for matching/unmatched reporting', () => {

@@ -752,7 +752,26 @@ function parseItem(raw, { game = 'poe1' } = {}) {
   // "…for / each type of Elemental Ailment…"). Join only obvious continuation
   // lines; hybrid affixes keep their separate numeric stat lines.
   const mergedMods = [];
-  for (const mod of item.mods) {
+  for (let modIndex = 0; modIndex < item.mods.length; modIndex += 1) {
+    let mod = item.mods[modIndex];
+    // Historic Timeless Jewels print their official trade stat across adjacent
+    // clipboard lines (remembering text + conquest; Abyssal variants also
+    // include the instability line). Join them for one optionized stat while
+    // keeping "Historic" as its own official stat.
+    if (/^(?:Remembrancing |Glorifying the defilement of )/.test(mod.text || '')) {
+      const joined = [mod.text];
+      let nextIndex = modIndex + 1;
+      if (/^Passives in radius are Conquered by the (?:Kalguur|Abyssals)$/.test(item.mods[nextIndex]?.text || '')) {
+        joined.push(item.mods[nextIndex].text);
+        nextIndex += 1;
+        if (/^Desecration makes this item unstable$/.test(item.mods[nextIndex]?.text || '')) {
+          joined.push(item.mods[nextIndex].text);
+          nextIndex += 1;
+        }
+        mod = { ...mod, text: joined.join('\n'), display: joined.join(' ') };
+        modIndex = nextIndex - 1;
+      }
+    }
     const previous = mergedMods[mergedMods.length - 1];
     const sameAffix =
       previous &&

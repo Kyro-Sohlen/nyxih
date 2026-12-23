@@ -395,6 +395,17 @@ function resolveMod(mod, index, prefer = null, options = {}) {
   const requestedType = prefer || mod.type || 'explicit';
   const strictFamily = Boolean(mod.annotated) && requestedType !== 'explicit';
   const finish = (hit) => (local ? preferLocalVariant(hit, index, requestedType) : hit);
+  const timelessText = normalizeText(mod.text);
+  const kalguur = timelessText.match(/^remembrancing # songworthy deeds by the line of (olroth|vorana|medved) passives in radius are conquered by the kalguur$/);
+  if (kalguur) {
+    const option = { olroth: 23, vorana: 21, medved: 22 }[kalguur[1]];
+    return { id: `explicit.stat_3418580811|${option}`, text: 'Remembrancing # songworthy deeds by the line of Olroth\nPassives in radius are Conquered by the Kalguur', type: 'explicit', confidence: 'exact' };
+  }
+  const abyssal = timelessText.match(/^glorifying the defilement of # souls in tribute to (kulemak|amanamu|kurgal|ulaman|tecrod) passives in radius are conquered by the abyssals desecration makes this item unstable$/);
+  if (abyssal) {
+    const option = { kulemak: 25, amanamu: 24, kurgal: 26, ulaman: 28, tecrod: 27 }[abyssal[1]];
+    return { id: `explicit.stat_3418580811|${option}`, text: 'Glorifying the defilement of # souls in tribute to Kulemak\nPassives in radius are Conquered by the Abyssals\nDesecration makes this item unstable', type: 'explicit', confidence: 'exact' };
+  }
   if (strictFamily && requestedType === 'desecrated' && normalizeText(mod.text) === 'recover #% of maximum mana on kill') {
     return { id: 'desecrated.stat_1604736568', text: 'Recover #% of maximum Mana on Kill (Jewel)', type: 'desecrated', confidence: 'exact' };
   }
