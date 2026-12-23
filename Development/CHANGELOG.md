@@ -1,5 +1,14 @@
 # Changelog
 
+## Release 1.1.1 — reference-style property-row default gates
+
+- Property rows now follow the reference default gates: Block and Runic Ward
+  stay off by default; weapon Attack Speed and Critical Hit Chance stay off;
+  physical DPS defaults on only when it is at least 67% of total DPS and
+  elemental DPS at least 15%; attack-weapon Total DPS remains on.
+- Updated weapon-default and magic-weapon tests to the new gates.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.1.0 — reference-style unique default selection
 
 - Unique items with more than three resolved stat groups now use the same

@@ -430,10 +430,10 @@ function propertyFilterRows(item, { enabledIds, mins = {}, maxs = {}, ocr = fals
   add('armour.es', 'Energy Shield', defences.energyShield, !ocr, {
     format: (v) => Number(v).toLocaleString('en-US')
   });
-  add('armour.ward', 'Ward', defences.ward, !ocr, {
+  add('armour.ward', 'Ward', defences.ward, false, {
     format: (v) => Number(v).toLocaleString('en-US')
   });
-  add('armour.block', 'Block', defences.block, !ocr, {
+  add('armour.block', 'Block', defences.block, false, {
     format: (v) => `${v}%`
   });
 
@@ -464,9 +464,11 @@ function propertyFilterRows(item, { enabledIds, mins = {}, maxs = {}, ocr = fals
   const weaponSummaryDefault = weaponFamily
     ? weaponFamily === 'attackWeapon' && !ocr
     : weaponDefault;
-  const weaponSplitDefault = weaponFamily
-    ? weaponFamily === 'attackWeapon' && !ocr
-    : false;
+  const weaponDps = Number(weapon.dps) > 0 ? Number(weapon.dps) : 0;
+  const weaponSplitDefault =
+    weaponSummaryDefault && weaponDps > 0 && Number(weapon.edps || 0) / weaponDps >= 0.15;
+  const weaponPhysicalDefault =
+    weaponSummaryDefault && weaponDps > 0 && Number(weapon.pdps || 0) / weaponDps >= 0.67;
   // Weapon summary values start 7% below the printed roll: whole-number DPS,
   // one-decimal speed/crit. A corrupted unique keeps the printed value.
   const weaponDpsDefaultMin = (value) =>
@@ -482,7 +484,7 @@ function propertyFilterRows(item, { enabledIds, mins = {}, maxs = {}, ocr = fals
     step: 0.01,
     defaultMin: weaponDpsDefaultMin
   });
-  add('weapon.pdps', 'Phys. DPS', weapon.pdps, weaponSplitDefault, {
+  add('weapon.pdps', 'Phys. DPS', weapon.pdps, weaponPhysicalDefault, {
     factor: 1,
     step: 0.01,
     defaultMin: weaponDpsDefaultMin
@@ -492,13 +494,13 @@ function propertyFilterRows(item, { enabledIds, mins = {}, maxs = {}, ocr = fals
     step: 0.01,
     defaultMin: weaponDpsDefaultMin
   });
-  add('weapon.aps', 'Atk. Speed', weapon.aps, weaponSummaryDefault, {
+  add('weapon.aps', 'Atk. Speed', weapon.aps, false, {
     factor: 1,
     step: 0.01,
     format: (v) => String(v),
     defaultMin: weaponRateDefaultMin
   });
-  add('weapon.crit', 'Crit. Chance', weapon.crit, weaponSummaryDefault, {
+  add('weapon.crit', 'Crit. Chance', weapon.crit, false, {
     factor: 1,
     step: 0.01,
     format: (v) => `${v}%`,

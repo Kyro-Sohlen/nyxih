@@ -159,8 +159,11 @@ test('attack weapons default to DPS rows plus levels and extra projectiles only'
       { game: 'poe2' }
     ).map((row) => [row.id, row])
   );
-  for (const id of ['weapon.dps', 'weapon.pdps', 'weapon.edps', 'weapon.aps', 'weapon.crit']) {
+  for (const id of ['weapon.dps', 'weapon.pdps', 'weapon.edps']) {
     assert.equal(rows[id].enabled, true, id);
+  }
+  for (const id of ['weapon.aps', 'weapon.crit']) {
+    assert.equal(rows[id].enabled, false, `${id} follows the reference off-by-default gate`);
   }
 });
 
@@ -250,8 +253,11 @@ test('PoE1 uses the same rule with its own attack/caster staves', () => {
       { game: 'poe1' }
     ).map((row) => [row.id, row])
   );
-  for (const id of ['weapon.dps', 'weapon.pdps', 'weapon.edps', 'weapon.aps', 'weapon.crit']) {
+  for (const id of ['weapon.dps', 'weapon.pdps', 'weapon.edps']) {
     assert.equal(attackRows[id].enabled, true, id);
+  }
+  for (const id of ['weapon.aps', 'weapon.crit']) {
+    assert.equal(attackRows[id].enabled, false, id);
   }
   const casterRows = Object.fromEntries(
     propertyFilterRows(

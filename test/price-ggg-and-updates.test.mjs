@@ -97,8 +97,10 @@ Ambushing Hits with this Weapon inflict Bleeding
   );
   assert.equal(phys?.id, 'explicit.stat_1509134228');
   assert.equal(phys.enabled, false);
-  for (const id of ['weapon.pdps', 'weapon.aps', 'weapon.crit']) {
-    assert.equal(result.filters.find((filter) => filter.id === id)?.enabled, true, id);
+  assert.equal(result.filters.find((filter) => filter.id === 'weapon.dps')?.enabled, true);
+  assert.equal(result.filters.find((filter) => filter.id === 'weapon.pdps')?.enabled, true);
+  for (const id of ['weapon.aps', 'weapon.crit']) {
+    assert.equal(result.filters.find((filter) => filter.id === id)?.enabled, false, id);
   }
 });
 

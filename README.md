@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.1.1
+
+Released 2026-12-23.
+
+- **Reference property-row defaults:** Block and Runic Ward stay unticked by default; weapon Attack Speed and Critical Chance stay unticked; physical DPS defaults only at 67%+ of total DPS and elemental DPS at 15%+; attack-weapon Total DPS remains ticked.
+
 ## Status: 1.1.0
 
 Released 2026-12-23.

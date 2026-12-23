@@ -116,8 +116,11 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   low-accuracy/generic-mana/stun/local-defence exclusions are retained.
   Uniques with more than three resolved groups use the same exact rules;
   uniques with three or fewer groups enable every row (the reference
-  visible-window rule). Property-row enable gates remain deliberate
-  differences. Parsed clean items now send the reference-style false state
+  visible-window rule). Property-row gates now follow the reference: Block
+  and Runic Ward stay off by default, weapon attack speed/crit stay off,
+  physical DPS is on only at >=67% of total DPS and elemental DPS at >=15%;
+  attack-weapon Total DPS remains on. Parsed clean items now send the
+  reference-style false state
   filters (`corrupted`, `mirrored` for normal/magic/rare, `sanctified` for
   PoE2 normal/magic/rare, and `fractured_item` when not fractured); the
   optional `defaultAllSelected` setting still selects everything.
@@ -133,8 +136,8 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   but not every EE2 matcher.
 - **Pseudo/category detail gaps:** full pseudo aggregation (attribute→life/
   mana conversion and multi-pseudo sources), map default rules, remaining
-  flask default rules beyond enchant gating, property-row enable gates and
-  the Mageblood unique preset are not ported.
+  flask default rules beyond enchant gating and the Mageblood unique preset
+  are not ported.
 - **Full parser/filter diff** of `advanced-mod-desc.ts`, `Parser.ts`,
   `create-stat-filters.ts` and pseudo modules remains to be completed. No
   full-EE2-parity claim is made.
