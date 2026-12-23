@@ -90,9 +90,6 @@ function buildQuery(
     // Option stats carry their option in a "|N" suffix. GGG accepts the full
     // qualified id, and some stats (e.g. Prism of Belief skill choices) ONLY
     // match that way; the older base-id + value.option form returned 0 there.
-    if (String(id).includes('|')) {
-      return { id: String(id), disabled: false, hide: false };
-    }
     const entry = { id, disabled: false, hide: false };
     const value = {};
     if (filter.negated) {

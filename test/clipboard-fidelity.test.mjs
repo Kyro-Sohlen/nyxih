@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { parseItem } = require('../src/main/trade/item-parser.js');
 const { priceCheck } = require('../src/main/trade/client.js');
+const { buildQuery } = require('../src/main/trade/query.js');
 
 const UNDYING = `Item Class: Jewels
 Rarity: Unique
@@ -44,6 +45,10 @@ test('numberless unique info lines are preserved and Timeless Jewel combined sta
   const preview = await priceCheck({ itemText: UNDYING, league: 'Conquerors of Wraeclast', game: 'poe2', cacheDir: path.join(process.cwd(), '.smoke', 'cache'), previewOnly: true });
   assert.ok(preview.filters.some((filter) => filter.id === 'explicit.stat_3418580811|24'));
   assert.ok(preview.filters.some((filter) => filter.id === 'explicit.stat_3787436548'));
+  const body = buildQuery(preview.item, preview.filters, { game: 'poe2', category: preview.category, exactBase: preview.exactBase });
+  const sent = body.query.stats.flatMap((group) => group.filters || []);
+  const timeless = sent.find((entry) => entry.id === 'explicit.stat_3418580811|24');
+  assert.ok(timeless?.value && Number.isFinite(timeless.value.min), 'optionized combined stat preserves numeric min in GGG query');
 });
 
 test('any numberless line inside a modifier block is retained for matching/unmatched reporting', () => {

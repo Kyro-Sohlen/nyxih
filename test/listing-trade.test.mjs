@@ -220,7 +220,8 @@ test('Prism of Belief skill option keeps its pipe id so GGG matches listings', (
   assert.deepEqual(body.query.stats[0].filters[0], {
     id: 'explicit.stat_448592698|116',
     disabled: false,
-    hide: false
+    hide: false,
+    value: { min: 1, max: 1 }
   });
 });
 
