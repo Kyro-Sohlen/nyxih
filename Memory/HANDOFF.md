@@ -1,9 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.1.4** — published 2026-12-23 21:31:22 UTC; release commit **`3d4f0017`**, annotated tag **`v1.1.4`**. CI run **51441785954** succeeded.
-**Published assets:** `Nyxih-1.1.4-setup.exe` **183,133,972 bytes**, `Nyxih-1.1.4-portable.exe` **166,652,546 bytes**, blockmap 192,389, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.4>.
-**Installed app:** **1.1.4.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.4-setup.exe` (183,119,046 bytes). First fresh-profile smoke hit Builds-import timing flake; fresh-profile rerun passed `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 200/32 ms; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.1.5** — published 2026-12-23 21:48:31 UTC; release commit **`ad54011c`**, annotated tag **`v1.1.5`**. CI run **51445022062** succeeded.
+**Published assets:** `Nyxih-1.1.5-setup.exe` **183,138,905 bytes**, `Nyxih-1.1.5-portable.exe` **166,652,476 bytes**, blockmap 192,371, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.5>.
+**Installed app:** **1.1.5.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.5-setup.exe` (183,124,098 bytes). First two fresh-profile smoke attempts hit the N-lens focus timing flake; third passed `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 198/37 ms; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.1.5: expanded negated wording aliases
+
+- Added curated `negated-wording-aliases.json` with 49 area-mod wording templates → official opposite-wording templates; `wordedValueStat` compiles patterns and returns negative roll. EE2 negate unresolved exact misses 55 → 6 (five binary lucky/unlucky + one suffix-only).
+- Release gate found official PoE2 stats grew 9481 → 9484 (new explicit+fractured Rage regen, skill.kinetic_overload); rebuilt `data/poe2/db/nyxih-poe2.sqlite` + manifest via `build-poe2-matrix-db.mjs`. Coverage now **9484/9484**, PoE1 **18459/18459** zero gaps.
+- **Verified:** 778/778 tests, audit 129/129, validate 2/31 warnings, live 9484/9484 + 18459/18459 zero gaps; CI 51445022062 success; setup 183,138,905 hash matches latest.yml; local 183,124,098 installed 1.1.5.0; packaged stats/aliases/DB match; third smoke `SMOKE_OK`, 0 renderer errors; state restored.
+- **Remaining:** 6 EE2 negate exact misses, Mageblood preset, remaining map/flask defaults. Release notes neutral.
 
 ## 2026-12-23 — Release 1.1.4: second stat-handling audit
 

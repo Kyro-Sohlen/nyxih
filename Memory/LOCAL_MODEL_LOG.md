@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.1.5: expanded negated wording aliases
+- **Task / why:** Follow-up to reduce the 55 unresolved EE2 negate matchers and recheck official dictionary.
+- **Changed:** added `negated-wording-aliases.json` (49 area-mod printed→official templates) and pattern use in `wordedValueStat` (negative rolls). Rebuilt PoE2 DB for 3 new official IDs. Extended negate test cases. Updated docs.
+- **Verified:** full **778/778**, audit **129/129**, validate 2/31, live **9484/9484** + **18459/18459** zero gaps; CI **51445022062** success; setup 183,138,905 SHA-512 matches latest.yml, portable 166,652,476, blockmap 192,371; local 183,124,098 installed 1.1.5.0; packaged stats/aliases/DB match; first two smokes hit N-lens flake, third `SMOKE_OK`, rendererErrors [], Price 198/37 ms; state restored. EE2 negate exact misses now 6.
+- **Commit / push:** release **`ad54011c`**, tag **`v1.1.5`**, pushed; record follows.
+- **Open:** 6 negate matcher misses (mostly binary lucky/unlucky), Mageblood preset, remaining map/flask defaults.
+
 ## 2026-12-23 — Release 1.1.4: second stat-handling audit
 - **Task / why:** Follow-up audit found concrete PoE2 context and wording gaps and PoE1 pseudo gaps; fixed all high findings.
 - **Changed:** stats.js class-qualified Flask/Charm durations; Overseer Strongbox/Azmeri selectors; Tower Augmentation selectors; 7 negate wordings. pseudo.js/client.js: All Resistances→elemental/chaos, elemental+chaos dual, attribute hybrids, PoE1 .5 life/mana per attribute. Added context, negate and PoE1 pseudo regressions.
