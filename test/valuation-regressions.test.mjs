@@ -181,3 +181,24 @@ test('generic name/base reference is explicit opt-in with no filters and is labe
   assert.ok(view.includes("Generic reference only — not this item's price."));
   assert.ok(view.includes('data-action="generic-reference"'));
 });
+
+test('market summary uses explicit cached chaos-equivalent conversion only when supplied', () => {
+  const listings = [
+    { id: 'a', price: { amount: 1, currency: 'divine' } },
+    { id: 'b', price: { amount: 100, currency: 'chaos' } },
+    { id: 'c', price: { amount: 2, currency: 'divine' } }
+  ];
+  const converted = summarizeMarket(listings, {
+    convertedValues: new Map([['a', 100], ['b', 100], ['c', 200]])
+  });
+  assert.equal(converted.currency, 'chaos-equivalent');
+  assert.equal(converted.normalized, true);
+  assert.equal(converted.conversionBasis, 'cached-chaos-rates');
+  assert.equal(converted.sampleSize, 3);
+  assert.equal(converted.median, 100);
+  assert.equal(converted.mostExpensive, 200);
+  assert.equal(converted.mixedCurrencies, true);
+  const raw = summarizeMarket(listings);
+  assert.equal(raw.currency, 'divine');
+  assert.equal(raw.normalized, false);
+});

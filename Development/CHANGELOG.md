@@ -1,5 +1,20 @@
 # Changelog
 
+## Release 1.0.70 — round 4y: chaos-equivalent market summary only from cached GGG rates
+
+- `orderListingsByChaos` now returns the explicit convertedValues Map when it
+  actually has cached rates; `summarizeMarket(listings,{convertedValues})`
+  uses them to describe all listings in `chaos-equivalent` units:
+  `normalized:true`, `conversionBasis:'cached-chaos-rates'`, same quartiles/
+  median/IQR/confidence. Never estimates or invents a missing rate.
+- Without cached conversion values summary stays unchanged: dominant currency
+  only, `normalized:false`, mixed-currency warning.
+- UI note now distinguishes: normalized mixed currencies → “Mixed currencies
+  normalized to chaos-equivalent using cached exchange rates”; unnormalized
+  mixed → “summary uses dominant … group only”.
+- Regression: explicit map [100,100,200] → chaos-equivalent median100/max200,
+  normalized true; no-map stays divine normalized false.
+
 ## Release 1.0.69 — round 4x: explicit opt-in generic name/base market reference (never this item's price)
 
 - Added an explicit **Show generic name/base reference** button in Price Check

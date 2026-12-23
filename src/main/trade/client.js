@@ -3166,7 +3166,13 @@ async function orderListingsByChaos(listings, options = {}) {
     if (aKnown !== bKnown) return aKnown ? -1 : 1;
     return a.index - b.index;
   });
-  return { listings: indexed.map((entry) => entry.listing), ordering: 'chaos-value' };
+  return {
+    listings: indexed.map((entry) => entry.listing),
+    ordering: 'chaos-value',
+    convertedValues: new Map(
+      indexed.filter((entry) => Number.isFinite(entry.value)).map((entry) => [entry.listing.id, entry.value])
+    )
+  };
 }
 
 
@@ -6081,7 +6087,7 @@ async function priceCheck({
     icon,
     priceSummary: presentation.priceSummary,
     listingOrder: ordered.ordering,
-    marketSummary: summarizeMarket(listings),
+    marketSummary: summarizeMarket(listings, { convertedValues: ordered.convertedValues }),
     listings
   };
 }

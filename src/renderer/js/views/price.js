@@ -1191,7 +1191,11 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
            <span>${esc(market.sampleSize)} listing${market.sampleSize === 1 ? '' : 's'} · ${esc(market.confidence)}</span>
          </div>
          ${market.outlierCount ? `<div class="market-summary-note">${esc(market.outlierCount)} IQR outlier${market.outlierCount === 1 ? '' : 's'} not removed from the displayed asking prices</div>` : ''}
-         ${market.mixedCurrencies ? `<div class="market-summary-note">Mixed currencies · summary uses dominant ${esc(market.currency)} group only</div>` : ''}
+         ${market.mixedCurrencies
+           ? market.normalized
+             ? '<div class="market-summary-note">Mixed currencies normalized to chaos-equivalent using cached exchange rates</div>'
+             : `<div class="market-summary-note">Mixed currencies · summary uses dominant ${esc(market.currency)} group only</div>`
+           : ''}
          <div class="market-summary-note">Asking prices, not confirmed completed sales.</div>
        </div>`
     : '';
