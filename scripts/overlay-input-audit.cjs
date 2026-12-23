@@ -841,7 +841,7 @@ check(
   read('src/main/trade/client.js').includes("mod.label = 'corrupted'") &&
     read('src/main/trade/client.js').includes('twiceCorruptedOnly') &&
     read('src/main/trade/query.js').includes('twice_corrupted = { option: \'false\' }') &&
-    read('src/renderer/js/views/price.js').includes('Corrupted implicit') &&
+    read('src/renderer/js/views/price.js').includes('corrupted-mod-list') &&
     read('src/renderer/js/views/price.js').includes('function displayLabel') &&
     read('src/renderer/js/views/price.js').includes('twice corrupted'),
   'corrupt implicits need C/I badges, a section, default ticks and single/twice query semantics'

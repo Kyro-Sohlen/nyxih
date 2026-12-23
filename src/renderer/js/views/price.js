@@ -933,7 +933,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
                data-min="${esc(fid)}" placeholder="min" ${enabled ? '' : 'disabled'}
                title="${levelDefault ? `Level default — starts at +${esc(String(value))}; edit it freely (lowering it widens the search)` : filter.highRoll ? 'High roll — starts at the exact printed value; edit it freely (lowering it widens the search)' : outsideBand ? (filter.corrupted ? 'Corrupted roll outside the normal range — the search still uses this value' : 'Outside this affix tier — the search still uses this value') : propertyRollText ? `Minimum accepted value — item value ${esc(propertyRollText)} (default is at most 5% below it)` : 'Minimum accepted value'}" />
              ${
-               filter.minOnly
+               filter.minOnly || filter.property
                  ? ''
                  : `<input class="stat-number" type="number" step="${filter.step || 1}" value="${Number.isFinite(maxValue) ? maxValue : ''}"
                data-max="${esc(fid)}" placeholder="MAX" ${enabled ? '' : 'disabled'} title="Maximum accepted value (leave empty for unlimited)" />`
@@ -1119,7 +1119,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
   }
   const modifierRows = modifierParts.join('');
   const corruptedRows = corruptedFilters.length
-    ? `<div class="stat-section-label corrupted-section-label">Corrupted implicit</div><div class="stat-list corrupted-mod-list">${corruptedFilters.map(rowHtml).join('')}</div>`
+    ? `<div class="stat-list corrupted-mod-list">${corruptedFilters.map(rowHtml).join('')}</div>`
     : '';
   const footerRows = footerFilters.length
     ? `<div class="stat-divider"></div><div class="affix-footer">${footerFilters.map(rowHtml).join('')}</div>`
@@ -1197,27 +1197,6 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
          }).join('')}
        </div>`
     : '';
-  const market = result.marketSummary;
-  const marketHtml = market && Number.isFinite(Number(market.sampleSize))
-    ? `<div class="market-summary-block" aria-label="Market asking-price distribution">
-         <div class="stat-section-label">Market asking prices — ${esc(market.currency)}</div>
-         <div class="market-summary-line">
-           <span>median <strong>${esc(market.median)}</strong></span>
-           <span>Q1–Q3 ${esc(market.q1)}–${esc(market.q3)}</span>
-           <span>${esc(market.sampleSize)} listing${market.sampleSize === 1 ? '' : 's'} · ${esc(market.confidence)}</span>
-         </div>
-         ${result.comparableRolls && result.comparableRolls.compared
-           ? `<div class="market-summary-note">Printed-roll comparison vs this item: ${esc(result.comparableRolls.same)} same · ${esc(result.comparableRolls.higher)} higher · ${esc(result.comparableRolls.lower)} lower${result.comparableRolls.mixed ? ` · ${esc(result.comparableRolls.mixed)} mixed` : ''}${result.comparableRolls.partial ? ` · ${esc(result.comparableRolls.partial)} partial` : ''}${result.comparableRolls.unmatched ? ` · ${esc(result.comparableRolls.unmatched)} unmatched` : ''}. Numeric direction only, not a value ranking.</div>`
-           : ''}
-         ${market.outlierCount ? `<div class="market-summary-note">${esc(market.outlierCount)} IQR outlier${market.outlierCount === 1 ? '' : 's'} not removed from the displayed asking prices</div>` : ''}
-         ${market.mixedCurrencies
-           ? market.normalized
-             ? '<div class="market-summary-note">Mixed currencies normalized to chaos-equivalent using cached exchange rates</div>'
-             : `<div class="market-summary-note">Mixed currencies · summary uses dominant ${esc(market.currency)} group only</div>`
-           : ''}
-         <div class="market-summary-note">Asking prices, not confirmed completed sales.</div>
-       </div>`
-    : '';
   const genericRefHtml = result.item && result.rarity === 'unique' && !result.previewOnly && !result.currency && Number.isFinite(result.total)
     ? `<div class="generic-ref-block">
          <button class="btn btn-ghost btn-generic-ref" type="button" data-action="generic-reference" ${ctx.genericBusy ? 'disabled' : ''}
@@ -1248,7 +1227,6 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       </div>
       <div class="stat-divider"></div>
       ${rollsHtml}
-      ${marketHtml}
       ${genericRefHtml}
       <div class="stat-list">${rows}</div>
       ${

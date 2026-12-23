@@ -1,5 +1,22 @@
 # Changelog
 
+## Release 1.0.76 — round 5e: declutter Price Check (user feedback)
+
+- Removed the market asking-prices summary block from the Price Check panel:
+  it is noise because the live listing rows below already show actual current
+  prices. Backend `marketSummary` facts remain available; UI no longer renders
+  them (roll-comparison facts stay).
+- Removed the redundant blue `CORRUPTED IMPLICIT` section heading. Corrupted
+  rows still carry their C/I badges and are still separated/auto-ticked; the
+  red C already identifies them.
+- Property rows at the top (Total DPS, Phys DPS, Attack Speed, Crit Chance,
+  Armour, ES, etc.) now show ONLY the editable minimum input — no MAX field.
+  `filter.property` uses the same single-field rendering as `minOnly`; the
+  user can edit the minimum or use Relax −10%. Affix/stat rows keep their
+  max fields where applicable.
+- Updated affected regression assertions and overlay audit; backend trade
+  queries, stats and no-fallback behavior unchanged.
+
 ## Release 1.0.75 — round 5d: visible unique-pool incompleteness warning
 
 - `uniquePoolFacts` now carries mappedCount/unmappedCount alongside complete.

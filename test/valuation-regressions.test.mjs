@@ -164,13 +164,12 @@ test('market summary reports asking-price distribution, dominant currency and IQ
   assert.equal(summarizeMarket([]), null);
 });
 
-test('Price Check renders asking-price market summary with explicit non-sale caveat', () => {
+test('Price Check no longer renders the noisy asking-price summary block or redundant corrupted heading', () => {
   const view = fs.readFileSync(new URL('../src/renderer/js/views/price.js', import.meta.url), 'utf8');
-  assert.ok(view.includes('Market asking prices —'));
-  assert.ok(view.includes('result.marketSummary'));
-  assert.ok(view.includes('Asking prices, not confirmed completed sales.'));
-  assert.ok(view.includes('IQR outlier'));
-  assert.ok(view.includes('summary uses dominant'));
+  assert.ok(!view.includes('${marketHtml}'));
+  assert.ok(!view.includes('Market asking prices —'));
+  assert.ok(!view.includes('corrupted-section-label">Corrupted implicit'));
+  assert.ok(view.includes("filter.minOnly || filter.property"));
 });
 
 test('generic name/base reference is explicit opt-in with no filters and is labelled not this item price', () => {

@@ -346,10 +346,11 @@ test('renderer shows editable 110/119/19 minimums and the corrupted-roll hint af
         `${id} shows the smart capped max ${value}`
       );
     }
-    // Corrupted defence properties stay at the printed value with an empty max.
+    // Top property rows (Armour/ES/DPS/etc.) show only the editable minimum.
     assert.match(html, /value="52"\s+data-min="armour\.ar"/);
-    assert.match(html, /value=""\s+data-max="armour\.ar"/);
     assert.match(html, /value="34"\s+data-min="armour\.es"/);
+    assert.doesNotMatch(html, /data-max="armour\.ar"/);
+    assert.doesNotMatch(html, /data-max="armour\.es"/);
     assert.match(html, /data-min="explicit\.stat_3981240776"[^>]*title="Corrupted roll outside the normal range/);
     assert.match(html, /corrupted-roll-hint/);
     assert.match(html, /These boxes keep the item’s rolled values/);
