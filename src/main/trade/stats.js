@@ -582,6 +582,15 @@ function contextualStatHash(text, options = {}) {
   ) {
     return /^(?:body armours?|gloves?)$/i.test(classText) ? '2261942307' : '1602191394';
   }
+  if (normalized === 'grants skill: level # lightning bolt') {
+    return /^amulets?$/i.test(classText) ? 'skill.unique_breach_lightning_bolt' : 'skill.lightning_bolt';
+  }
+  if (normalized === 'grants skill: level # blink') {
+    return /^body armours?$/i.test(classText) ? 'skill.blink' : 'skill.blink_reservation';
+  }
+  if (normalized === 'grants skill: level # decompose') {
+    return /^boots?$/i.test(classText) ? 'skill.corpse_cloud_triggered' : 'skill.corpse_cloud';
+  }
   // Unique-only exceptions where the printed class does not match the trade
   // stat's class bucket (verified against PoB 1.0 trade hashes / 1.0 data):
   // Dusk Vigil (Ashen Staff) uses the wand "more Spell Damage" stat, and the
@@ -705,8 +714,9 @@ function resolveMod(mod, index, prefer = null, options = {}) {
     if (contextHash) {
       const contextual = candidates.find(
         (entry) =>
-          String(entry.id || '').endsWith(`stat_${contextHash}`) &&
-          entry.type === requestedType
+          (String(entry.id || '') === contextHash ||
+            String(entry.id || '').endsWith(`stat_${contextHash}`)) &&
+          (entry.type === requestedType || candidates.every((other) => other.type === entry.type))
       );
       if (contextual) {
         hit = contextual;

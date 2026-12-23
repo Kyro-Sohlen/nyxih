@@ -58,7 +58,8 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   Overseer Tablet vs general additional Essence/Shrine; Belt vs non-Belt
   `Has # Charm Slot(s)`; Shield `Recover #% of maximum Mana on Kill` vs the
   Jewel-suffixed twin; and the non-stacking Rarity of Items found line for
-  Body Armour/Gloves vs other items;
+  Body Armour/Gloves vs other items; and Grants Skill Lightning Bolt (Amulet),
+  Blink (Body Armour) and Decompose (Boots) context-exact skill stats;
 - common worded fixed values (`Always Poison on Hit`, `Blind Enemies on Hit`,
   `Avoid <element> Damage from Hits`, `Gain a Power Charge on Critical Hit`)
   and the remaining EE2 English 100%-chance wording aliases (Maim, Fork,

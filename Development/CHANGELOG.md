@@ -1,5 +1,17 @@
 # Changelog
 
+## Release 1.0.92 — Grants Skill context-exact selectors
+
+- `contextualStatHash` now handles EE2's Grants Skill select groups:
+  Amulet Lightning Bolt → `skill.unique_breach_lightning_bolt` vs
+  `skill.lightning_bolt`; Body Armour Blink → `skill.blink` vs
+  `skill.blink_reservation`; Boots Decompose → `skill.corpse_cloud_triggered`
+  vs `skill.corpse_cloud`.
+- Context selection now allows a same-family skill candidate when every
+  candidate in the bucket is that type. Added synthetic skill context
+  regressions and a real-cache preview probe.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.0.91 — non-stacking Rarity context selector
 
 - The two-line `#% increased Rarity of Items found / Your other Modifiers to

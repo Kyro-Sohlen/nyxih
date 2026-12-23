@@ -586,3 +586,30 @@ test('Rarity of Items found non-stacking context selects Body Armour/Gloves twin
   assert.equal(resolve('Gloves'), 'explicit.stat_2261942307');
   assert.equal(resolve('Rings'), 'explicit.stat_1602191394');
 });
+
+test('Grants Skill context selects the EE2-exact skill stat twin', () => {
+  const index = buildIndex([
+    {
+      id: 'skill',
+      entries: [
+        { id: 'skill.unique_breach_lightning_bolt', text: 'Grants Skill: Level # Lightning Bolt' },
+        { id: 'skill.lightning_bolt', text: 'Grants Skill: Level # Lightning Bolt' },
+        { id: 'skill.blink', text: 'Grants Skill: Level # Blink' },
+        { id: 'skill.blink_reservation', text: 'Grants Skill: Level # Blink' },
+        { id: 'skill.corpse_cloud_triggered', text: 'Grants Skill: Level # Decompose' },
+        { id: 'skill.corpse_cloud', text: 'Grants Skill: Level # Decompose' }
+      ]
+    }
+  ]).byText;
+  const resolve = (text, itemClass) =>
+    resolveMod({ text, type: 'implicit' }, index, 'implicit', { game: 'poe2', itemClass })?.id;
+  assert.equal(
+    resolve('Grants Skill: Level 20 Lightning Bolt', 'Amulets'),
+    'skill.unique_breach_lightning_bolt'
+  );
+  assert.equal(resolve('Grants Skill: Level 20 Lightning Bolt', 'Rings'), 'skill.lightning_bolt');
+  assert.equal(resolve('Grants Skill: Level 15 Blink', 'Body Armours'), 'skill.blink');
+  assert.equal(resolve('Grants Skill: Level 15 Blink', 'Boots'), 'skill.blink_reservation');
+  assert.equal(resolve('Grants Skill: Level 15 Decompose', 'Boots'), 'skill.corpse_cloud_triggered');
+  assert.equal(resolve('Grants Skill: Level 15 Decompose', 'Gloves'), 'skill.corpse_cloud');
+});

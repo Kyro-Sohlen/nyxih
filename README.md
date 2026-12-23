@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.92
+
+Released 2026-12-23.
+
+- **Grants Skill context selectors:** Lightning Bolt on Amulets, Blink on Body Armour, and Decompose on Boots now select EE2's exact `skill.*` stat rather than its generic twin.
+
 ## Status: 1.0.91
 
 Released 2026-12-23.

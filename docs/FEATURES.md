@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.91 (2026-12-23)
+**Status:** current as of 1.0.92 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.92 highlights (2026-12-23)
+
+- **Grants Skill context selectors:** exact Lightning Bolt/Amulet, Blink/Body
+  Armour and Decompose/Boots `skill.*` stats.
 
 ## 1.0.91 highlights (2026-12-23)
 
