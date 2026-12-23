@@ -603,3 +603,33 @@ test(
     assert.ok(corrupted.every((filter) => filter.enabled), 'corruption outcomes start ticked');
   }
 );
+
+test('Twyzel added Physical Damage uses its local trade stat, not the global matrix twin', async () => {
+  const raw = fs.readFileSync(
+    new URL('./fixtures/twyzel-physical.txt', import.meta.url),
+    'utf8'
+  );
+  const result = await priceCheck({
+    itemText: raw,
+    league: 'Standard',
+    game: 'poe1',
+    cacheDir,
+    previewOnly: true
+  });
+  assert.equal(result.ok, true);
+  const added = result.filters.find((filter) => filter.id === 'explicit.stat_1940865751');
+  assert.ok(added, 'the local adds-physical stat is the filter');
+  assert.equal(added.min, 11, '7-15 averages to 11');
+  assert.equal(added.enabled, true);
+  assert.equal(
+    result.filters.some((filter) => filter.id === 'explicit.stat_960081730'),
+    false,
+    'the global adds-physical stat is not sent'
+  );
+  const body = buildQuery(
+    result.item,
+    [],
+    { game: 'poe1', category: result.category, exactBase: result.exactBase }
+  );
+  assert.equal(body.query.name, 'Twyzel');
+});

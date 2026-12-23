@@ -1,0 +1,18 @@
+Item Class: Wands
+Rarity: Unique
+Twyzel
+Blasting Wand
+--------
+Item Level: 85
+Quality: +20%
+--------
+{ Implicit Modifier }
+Cannot roll Caster Modifiers
+--------
+{ Unique Modifier }
+122% increased Physical Damage
+Adds 7 to 15 Physical Damage
+8% increased Attack Speed
+17% increased Critical Strike Chance
+Attacks fire 1 additional Projectile when in Off Hand
+Attacks have 50% increased Area of Effect when in Main Hand

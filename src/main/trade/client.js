@@ -5155,9 +5155,17 @@ async function priceCheck({
               String(matrixEntry?.id || '').endsWith(`stat_${contextHash}`);
             const preserveSearchSource =
               game === 'poe2' && SOURCE_SPECIFIC_SEARCH_TYPES.has(effective.type);
+            // Unique-layout/matrix trade ids are sometimes the global twin
+            // (Twyzel's "Adds # to # Physical Damage" is the clearest case).
+            // A weapon's own damage, speed, accuracy and leech must resolve
+            // through the local twin first, so do not let a non-local matrix
+            // hint bypass the local-aware text resolver.
+            const matrixNeedsLocalTwin =
+              preferLocal && !/\(Local\)/i.test(String(matrixEntry?.text || ''));
             if (
               !preserveSearchSource &&
               !contextOnlyName &&
+              !matrixNeedsLocalTwin &&
               matrixEntry &&
               matrixContextMatch &&
               matrixEntryAllowed(effective, matrixEntry) &&

@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.1.10
+
+Released 2026-12-24.
+
+- **Twyzel local Physical Damage fix:** a matrix trade-id hint for a weapon no longer bypasses the local-aware resolver. Twyzel's `Adds 7 to 15 Physical Damage` now queries `explicit.stat_1940865751` (the local stat) instead of the global `explicit.stat_960081730`, which returned no listings.
+- **Dictionary refreshed again:** live coverage is now PoE2 **9515/9515** and PoE1 **18459/18459**.
+
 ## Status: 1.1.9
 
 Released 2026-12-23.

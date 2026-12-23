@@ -1,10 +1,19 @@
 # Nyxih — Features
 
-**Status:** current as of 1.1.9 (2026-12-23)
+**Status:** current as of 1.1.10 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.1.10 highlights (2026-12-24)
+
+- **Twyzel local Physical Damage:** matrix hints no longer override the local
+  twin for weapon damage, speed, accuracy or leech. `Adds 7 to 15 Physical
+  Damage` now searches local `explicit.stat_1940865751` with its averaged min
+  and returns listings again.
+- **Official dictionary refreshed again:** PoE2 **9515/9515**, PoE1
+  **18459/18459**.
 
 ## 1.1.9 highlights (2026-12-23)
 

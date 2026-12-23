@@ -1,5 +1,20 @@
 # Changelog
 
+## Release 1.1.10 — Twyzel local Physical Damage fix
+
+- A matrix/unique-layout `tradeStatId` hint for a weapon no longer bypasses
+  the local-aware resolver when it points at the non-local twin.
+- Twyzel `Adds 7 to 15 Physical Damage` now resolves to
+  `explicit.stat_1940865751` (local, averaged min 11) instead of
+  `explicit.stat_960081730` (global). Live Standard check on the fixture:
+  only-added filter 0 → **849** listings; all default filters 0 → **40**.
+- Added `test/fixtures/twyzel-physical.txt` and a regression in
+  `test/poe1-pricing.test.mjs`.
+- Live gate picked up 7 further official PoE2 stat IDs (9508 → **9515**);
+  rebuilt the PoE2 matrix dictionary. Coverage is now 9515/9515 PoE2 and
+  18459/18459 PoE1, zero gaps.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.1.9 — reference map default rules
 
 - Rare maps now start with **no explicit or pseudo stat ticked** (Builds

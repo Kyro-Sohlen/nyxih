@@ -109,13 +109,13 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   Tragedy, Pale Sovereign variants, rare Time-Lost jewels, wrapped
   unique/rune stats, five-mod Heart copies, Greentusk, veiled placeholders,
   headerless enchants, Relic promotion, category mappings and polarity queries;
-- live dictionary audit at 2026-12-23: PoE2 **9508/9508**, PoE1
+- live dictionary audit at 2026-12-24: PoE2 **9515/9515**, PoE1
   **18459/18459**, zero missing/stale; newly published PoE2 Allocates option
   IDs were imported into the local matrix dictionary, including the four
   Strike True / Sanguine Rite explicit+crafted IDs found at 1.0.91. The
-  1.1.5–1.1.9 gates picked up 27 newly published PoE2 stats (explicit and
+  1.1.5–1.1.10 gates picked up 34 newly published PoE2 stats (explicit and
   fractured `Allies in your Presence Regenerate # Rage per second…` and
-  `skill.kinetic_overload`, plus a further 24 entries) and rebuilt the local
+  `skill.kinetic_overload`, plus a further 31 entries) and rebuilt the local
   matrix dictionary.
 
 ## Dictionary round-trip check (2026-12-23)
@@ -169,6 +169,13 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   Strength/Dexterity/Intelligence hybrids feed the individual attribute
   totals; PoE1 Strength/Intelligence now add 0.5 Life/Mana per point to total
   Life/Mana when the direct stat exists (PoE2 keeps the 2× multipliers).
+
+- **Local-stat matrix-hint fix (1.1.10):** a unique-layout/matrix `tradeStatId`
+  for a weapon no longer bypasses the local-aware resolver when it points at
+  the non-local twin. Twyzel's `Adds 7 to 15 Physical Damage` now resolves to
+  local `explicit.stat_1940865751` (and lists), not global
+  `explicit.stat_960081730` (which returned zero). The guard applies to all
+  weapon-local stats: damage, speed, accuracy and leech.
 
 ## Open parity gaps after this audit
 
