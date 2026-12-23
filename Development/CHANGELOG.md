@@ -1,5 +1,45 @@
 # Changelog
 
+## Release 1.0.80 — EE2-aligned stat matching, source families and category queries
+
+- Audited EE2's parser, modifier-family and price-filter logic against Nyxih
+  and fixed the highest-impact gaps. The greedy multi-line matcher remains
+  unchanged in shape; the resolver beneath it is now materially closer to EE2.
+- **Literal constants are protected in stat lookup.** The old all-`#` key
+  collided distinct official stats (`per 10` vs `per 20 Dexterity`,
+  `for 4s` vs `10s`, `level 4/5 Jobs`, `100%` vs `150% Arcane Might`, Crucible
+  tiers). Lookup now tries literal-preserving, masked-number keys before the
+  generic index. Also supports `(Global)`-qualified templates and singular /
+  plural wording (e.g. `5 Charm Slots` → `# Charm Slot (Global)`).
+- **Polarity opposites are negated correctly.** Printed `increased` versus
+  official `reduced` (and `more`/`less`, `faster`/`slower`, `gain`/`lose`) now
+  sets the filter's negated flag; e.g. `15% increased Mana Cost of Skills`
+  resolves `#% reduced Mana Cost of Skills` and queries `value.max: -15`
+  instead of the wrong positive bound.
+- **Veiled affix placeholders fixed.** `Desecrated Prefix/Suffix` under a
+  `Veiled` header is no longer parsed/searched as a Desecrated modifier. Item
+  mods/veiled counts are preserved, the placeholder is excluded from stat text,
+  and the query uses `misc_filters.filters.veiled: { option: "true" }`.
+- **Source-family parser fixes:** headerless `(enchant)` lines before the
+  first advanced header are retained; `(added rune)` is normalized to Rune;
+  plain explicit rolls on Relic bases route to Sanctum (`sanctum.*`) in both
+  games, preferring the exclusive Sanctum twin when texts collide.
+- **Category mappings/rules:** PoE2 Tower Shields / Crest Shields / Targes use
+  `armour.towershield` / `armour.crestshield` / `armour.targe`; PoE1 Memories
+  map to `memoryline`; PoE1 Sanctified Relics map to `sanctum.relic`; cluster
+  queries use `jewel.cluster`; PoE2 non-Cannon crossbows emit the EE2-style
+  NOT group for `implicit.stat_3663551379` (`Cannot load or fire Ammunition`).
+- **Verification (pre-release):** full suite **753/753**; overlay audit
+  **129/129**; data validation 2 valid / 31 known warnings; release notes
+  checker and `git diff --check` clean. Live dictionary audit 2026-12-23:
+  PoE2 **9477/9477**, PoE1 **18459/18459**, zero missing/stale. Build,
+  install, installed smoke and CI record appended below.
+- **Remaining gaps are documented honestly in `docs/EE2_PARITY_AUDIT.md`:**
+  default-selection/preset differences (including `defaultAllSelected`),
+  context-disambiguated duplicate stats/options, worded fixed values,
+  pseudo/category detail rules and the Mageblood preset. No full-EE2-parity
+  claim is made.
+
 ## Release 1.0.79 — Greentusk Unscalable Value multi-line stat + plural wording
 
 - Fixed Greentusk's three-line Parried unique modifier after a user report.

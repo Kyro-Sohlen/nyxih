@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.80
+
+Released 2026-12-23.
+
+- **EE2-aligned stat matching:** literal numbers in official templates are no longer collapsed into placeholders, so `per 20 Dexterity`/`for 10 seconds`/`100% Arcane Might` resolve to the exact stat instead of another roll with the same shape. Polarity opposites (`increased`/`reduced`, `more`/`less`, etc.) now send the correct negative query bounds.
+- **Source-family fixes from the EE2 audit:** veiled prefix/suffix placeholders are recognized as veiled instead of fake Desecrated mods; headerless `(enchant)`/`(added rune)` lines survive advanced headers; Relic explicit mods use the Sanctum family; PoE1 Memories and Sanctified Relics are mapped.
+- **Correct category queries:** PoE2 Tower Shields, Crest Shields and Targes use their exact shield categories; cluster jewels search `jewel.cluster`; PoE2 crossbows exclude the Trarthan Cannon ammunition implicit with the EE2-style NOT group.
+
 ## Status: 1.0.79
 
 Released 2026-12-23.

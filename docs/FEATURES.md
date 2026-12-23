@@ -1,10 +1,24 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.79 (2026-12-23)
+**Status:** current as of 1.0.80 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.80 highlights (2026-12-23)
+
+- **EE2-aligned stat matching:** official literal constants are preserved
+  during lookup (avoiding `per 10`/`per 20`, `4s`/`10s` and `100%` collisions),
+  opposite polarity wording is negated in the query, and `(Global)` and simple
+  plural variants are tried against the official dictionary.
+- **Modifier-family parity:** veiled placeholders are recorded as veiled and
+  sent via the veiled filter; headerless `(enchant)`/`(added rune)` lines are
+  not dropped; Relic explicit rolls resolve to Sanctum stats; source-tagged
+  lines and annotated spans keep their authoritative families.
+- **Category parity:** PoE2 shield subtype categories, PoE1 Memories and
+  Sanctified Relics, `jewel.cluster` for clusters, and the crossbow ammunition
+  NOT filter now match EE2's category logic.
 
 ## 1.0.79 highlights (2026-12-23)
 
