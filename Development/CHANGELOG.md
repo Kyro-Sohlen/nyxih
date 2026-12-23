@@ -1,5 +1,15 @@
 # Changelog
 
+## Release 1.0.74 — round 5c: whole-corpus unique knowledge regression gate
+
+- Added `test/unique-knowledge.test.mjs` covering every stored unique pool:
+  14 files / unique names, modifierCount equals parsed rows, parts arrays,
+  mapped tradeStats shape, 381 total rows, 366 mapped, 14 unmapped, exactly
+  one empty row (Undying Hate), and explicit per-pool complete checks.
+- This prevents silent coverage drift: any newly unmapped or malformed row
+  makes the suite fail with named expectations instead of being quietly lost.
+  No pricing/query behavior changed.
+
 ## Release 1.0.73 — round 5b: correctness guard for multi-range unique roll display
 
 - Fixed misleading valuation facts for multi-part/multi-range unique lines:
