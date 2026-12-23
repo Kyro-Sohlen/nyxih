@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.81 (2026-12-23)
+**Status:** current as of 1.0.82 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.82 highlights (2026-12-23)
+
+- **EE2 context selectors:** exact stat-twin selection for Sceptre Spirit,
+  weapon Dazes on Hit, Body Armour rune Spirit, Two Hand Mace Shrine buff and
+  the Sandstorm Visage/Vestige of Darkness Blinded Presence stats.
+- Unmapped same-text duplicates continue to use an OR group fallback.
 
 ## 1.0.81 highlights (2026-12-23)
 

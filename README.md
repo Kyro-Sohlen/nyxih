@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.82
+
+Released 2026-12-23.
+
+- **Context-exact duplicate stat selection:** `#% increased Spirit` now distinguishes Sceptres from other items, `Dazes on Hit` distinguishes weapons from other gear, Body Armour rune `# to Spirit` uses its item-specific rune stat, the random Shrine buff distinguishes Two Hand Maces, and Blinded Presence uses the correct unique-specific stat where EE2 does.
+- Remaining same-text official duplicates still fall back to an OR group rather than choosing one arbitrarily.
+
 ## Status: 1.0.81
 
 Released 2026-12-23.

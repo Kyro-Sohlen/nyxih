@@ -1,5 +1,17 @@
 # Changelog
 
+## Release 1.0.82 — EE2 context-exact duplicate stat selectors
+
+- Extended `contextualStatHash` with EE2-verified context rules: `#% increased
+  Spirit` (Sceptre vs all other items), `Dazes on Hit` (all weapon classes vs
+  other gear), rune `# to Spirit` on Body Armour, the random non-damaging
+  Shrine buff on Two Hand Maces, and the unique-specific Blinded Presence
+  stats for Sandstorm Visage and Vestige of Darkness.
+- Remaining same-text duplicate ids still OR-merge through the count group
+  added in 1.0.81; no arbitrary first-id pick.
+- **Verification (pre-release):** full suite and all release gates recorded
+  below. No full EE2 parity claim.
+
 ## Release 1.0.81 — duplicate-stat OR groups, worded values, defaultAllSelected
 
 - **Same-text duplicate stats are OR-merged.** When several official stat IDs

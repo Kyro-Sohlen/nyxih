@@ -470,6 +470,30 @@ function localTwinFor(text, index, requestedType) {
 function contextualStatHash(text, options = {}) {
   const normalized = normalizeText(text).replace(/\(#+\)/g, '#').replace(/#+-#+/g, '#');
   const name = String(options.itemName || '').trim().toLowerCase();
+  const classText = String(options.itemClass || '').trim().toLowerCase();
+  const weaponClass =
+    /^(?:bows?|claws?|crossbows?|daggers?|flails?|one hand (?:axes?|maces?|swords?)|quarterstaves?|sceptres?|spears?|staves?|talismans?|two hand (?:axes?|maces?|swords?)|wands?|fishing rods?)$/i.test(
+      classText
+    );
+  if (normalized === '#% increased spirit') {
+    return /\bsceptres?\b/.test(classText) ? '3984865854' : '1416406066';
+  }
+  if (normalized === 'dazes on hit') {
+    return weaponClass ? '2933846633' : '3146310524';
+  }
+  if (normalized === '# to spirit' && options.requestedType === 'rune') {
+    return /\bbody armours?\b/.test(classText) ? '2704225257' : '3981240776';
+  }
+  if (
+    normalized ===
+    'every # seconds, gain a random non-damaging shrine buff for # seconds'
+  ) {
+    return /\btwo hand maces?\b/.test(classText) ? '2879778895' : '2625554454';
+  }
+  if (normalized === 'enemies in your presence are blinded') {
+    if (name === 'sandstorm visage') return '1464727508';
+    if (name === 'vestige of darkness') return '2080373320';
+  }
   // Unique-only exceptions where the printed class does not match the trade
   // stat's class bucket (verified against PoB 1.0 trade hashes / 1.0 data):
   // Dusk Vigil (Ashen Staff) uses the wand "more Spell Damage" stat, and the
@@ -572,7 +596,7 @@ function resolveMod(mod, index, prefer = null, options = {}) {
     if (support) return finish({ ...support, confidence: 'exact' });
   }
 
-  const contextHash = contextualStatHash(mod.text, options);
+  const contextHash = contextualStatHash(mod.text, { ...options, requestedType });
   const chooseExact = (candidates) => {
     if (!candidates.length) return null;
     let hit = null;

@@ -48,6 +48,10 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   group instead of silently taking whichever ID appears first (this covers
   context-split twins such as Spirit/Dazes/Mana-on-Kill, though it does not
   yet select the context-exact ID);
+- EE2-style context selectors now choose exact twins where the rule is explicit:
+  `#% increased Spirit` by Sceptre, `Dazes on Hit` by weapon class, `# to
+  Spirit` rune on Body Armour, the random Shrine buff by Two Hand Mace, and
+  Blinded Presence by the two unique names;
 - common worded fixed values (`Always Poison on Hit`, `Blind Enemies on Hit`,
   `Avoid <element> Damage from Hits`, `Gain a Power Charge on Critical Hit`)
   resolve to their official 100% chance stat with value 100;
@@ -76,8 +80,9 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
 - **Ambiguous same-text stats still need context.** Several official stat IDs
   share a normalized text (for example PoE2 Spirit by item class, Dazes on
   Hit, Shield Mana on Kill, Allocates option pairs). EE2 disambiguates with
-  category/rarity/ref data; Nyxih OR-merges those same-text twins rather than
-  choosing a context-exact ID.
+  category/rarity/ref data; Nyxih now context-selects the common Spirit,
+  Dazes, Shrine, Body-Armour rune and Blinded cases, and OR-merges remaining
+  same-text twins rather than choosing an arbitrary ID.
 - **Parenthesised advanced option text and fixed worded values.** EE2 matches
   advanced matcher strings/options and many more worded fixed values; Nyxih
   has only the most common worded rules above plus numeric placeholder

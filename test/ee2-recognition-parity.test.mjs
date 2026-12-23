@@ -165,6 +165,69 @@ test('worded fixed values resolve to their official 100% chance stats', () => {
   assert.deepEqual(avoid.values, [100]);
 });
 
+test('EE2 context selectors choose the exact Spirit, Dazes and Shrine stat twin', () => {
+  const index = buildIndex([
+    {
+      id: 'explicit',
+      entries: [
+        { id: 'explicit.stat_3984865854', text: '#% increased Spirit' },
+        { id: 'explicit.stat_1416406066', text: '#% increased Spirit' },
+        { id: 'explicit.stat_2933846633', text: 'Dazes on Hit' },
+        { id: 'explicit.stat_3146310524', text: 'Dazes on Hit' },
+        {
+          id: 'explicit.stat_2879778895',
+          text: 'Every 10 seconds, gain a random non-damaging Shrine buff for 20 seconds'
+        },
+        {
+          id: 'explicit.stat_2625554454',
+          text: 'Every 10 seconds, gain a random non-damaging Shrine buff for 20 seconds'
+        }
+      ]
+    },
+    {
+      id: 'rune',
+      entries: [
+        { id: 'rune.stat_2704225257', text: '# to Spirit' },
+        { id: 'rune.stat_3981240776', text: '# to Spirit' }
+      ]
+    }
+  ]).byText;
+  const resolve = (text, type, options) =>
+    resolveMod({ text, type }, index, type, { game: 'poe2', ...options })?.id;
+  assert.equal(
+    resolve('5% increased Spirit', 'explicit', { itemClass: 'Sceptres' }),
+    'explicit.stat_3984865854'
+  );
+  assert.equal(
+    resolve('5% increased Spirit', 'explicit', { itemClass: 'Rings' }),
+    'explicit.stat_1416406066'
+  );
+  assert.equal(
+    resolve('Dazes on Hit', 'explicit', { itemClass: 'Two Hand Maces' }),
+    'explicit.stat_2933846633'
+  );
+  assert.equal(
+    resolve('Dazes on Hit', 'explicit', { itemClass: 'Rings' }),
+    'explicit.stat_3146310524'
+  );
+  assert.equal(
+    resolve('Every 10 seconds, gain a random non-damaging Shrine buff for 20 seconds', 'explicit', {
+      itemClass: 'Two Hand Maces'
+    }),
+    'explicit.stat_2879778895'
+  );
+  assert.equal(
+    resolve('Every 10 seconds, gain a random non-damaging Shrine buff for 20 seconds', 'explicit', {
+      itemClass: 'Rings'
+    }),
+    'explicit.stat_2625554454'
+  );
+  assert.equal(
+    resolve('+5 to Spirit', 'rune', { itemClass: 'Body Armours' }),
+    'rune.stat_2704225257'
+  );
+});
+
 test('defaultAllSelected is a false-by-default setting wired to price checks', () => {
   const settings = fs.readFileSync(new URL('../src/main/settings.js', import.meta.url), 'utf8');
   const ipc = fs.readFileSync(new URL('../src/main/ipc.js', import.meta.url), 'utf8');
