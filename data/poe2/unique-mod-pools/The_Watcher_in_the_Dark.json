@@ -2,87 +2,151 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/The_Watcher_in_the_Dark",
-  "fetchedAt": "2026-12-23T00:08:54.053Z",
+  "fetchedAt": "2026-12-23T00:17:27.160Z",
   "slug": "The_Watcher_in_the_Dark",
   "unique": "The Watcher in the Dark",
   "poolFamily": "mixed",
   "modifierCount": 11,
   "modifiers": [
     {
-      "slot": "(12—16)% increased Spirit Reservation Efficiency of Skills",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "(12-16)% increased Spirit Reservation Efficiency of Skills",
+      "normalized": "#% increased spirit reservation efficiency of skills",
+      "ranges": [
+        {
+          "min": 12,
+          "max": 16
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_53386210",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_53386210",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "",
+      "text": "(12-16)% increased Mana Cost Efficiency Mana",
+      "normalized": "#% increased mana cost efficiency mana",
+      "ranges": [
+        {
+          "min": 12,
+          "max": 16
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "(12—16)% increased Mana Cost Efficiency Mana",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "(11-21)% increased Area of Effect of Curses Curse",
+      "normalized": "#% increased area of effect of curses curse",
+      "ranges": [
+        {
+          "min": 11,
+          "max": 21
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "(11—21)% increased Area of Effect of Curses Curse",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "(11-18)% increased Curse Magnitudes Curse",
+      "normalized": "#% increased curse magnitudes curse",
+      "ranges": [
+        {
+          "min": 11,
+          "max": 18
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "(11—18)% increased Curse Magnitudes Curse",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Minions have (41-50)% increased maximum Life Life Minion",
+      "normalized": "minions have #% increased maximum life life minion",
+      "ranges": [
+        {
+          "min": 41,
+          "max": 50
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Minions have (41—50)% increased maximum Life Life Minion",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "(46-55)% increased Presence Area of Effect Aura",
+      "normalized": "#% increased presence area of effect aura",
+      "ranges": [
+        {
+          "min": 46,
+          "max": 55
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "(46—55)% increased Presence Area of Effect Aura",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "(68-91)% increased Mana Regeneration Rate Mana",
+      "normalized": "#% increased mana regeneration rate mana",
+      "ranges": [
+        {
+          "min": 68,
+          "max": 91
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "(68—91)% increased Mana Regeneration Rate Mana",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Allies in your Presence have (8-15)% increased Cast Speed Caster Aura",
+      "normalized": "allies in your presence have #% increased cast speed caster aura",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 15
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Allies in your Presence have (8—15)% increased Cast Speed Caster Aura",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Allies in your Presence have +(11-18)% to all Elemental Resistances Elemental Resistance Aura",
+      "normalized": "allies in your presence have +#% to all elemental resistances elemental resistance aura",
+      "ranges": [
+        {
+          "min": 11,
+          "max": 18
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Allies in your Presence have +(11—18)% to all Elemental Resistances Elemental Resistance Aura",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Allies in your Presence Regenerate (29.1-33) Life per second Life Aura",
+      "normalized": "allies in your presence regenerate # life per second life aura",
+      "ranges": [
+        {
+          "min": 29.1,
+          "max": 33
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Allies in your Presence Regenerate (29.1—33) Life per second Life Aura",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
-      "tradeStats": []
-    },
-    {
-      "slot": "Allies in your Presence have (26—41)% increased Critical Hit Chance Critical Aura",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Allies in your Presence have (26-41)% increased Critical Hit Chance Critical Aura",
+      "normalized": "allies in your presence have #% increased critical hit chance critical aura",
+      "ranges": [
+        {
+          "min": 26,
+          "max": 41
+        }
+      ],
       "tradeStats": []
     }
   ]

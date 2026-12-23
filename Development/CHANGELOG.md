@@ -1,5 +1,22 @@
 # Changelog
 
+## Release 1.0.56 — round 4k: fix generic PoE2DB unique table parsing; mapping rises to 212/381
+
+- Fixed pool ingestion for non-Heart table shapes:
+  - rows with a single `<td>` (Against the Darkness etc.) are now treated as
+    the template, not as a slot with empty text;
+  - multi-line `<br>` text is separated instead of concatenated
+    (`foundYour` → `found Your`), fixing Loreweave variant rows;
+  - two-cell tables still store their first cell as slot/variant label.
+- Re-ingested the 14 stored pools: 381 modifiers, **212 mapped** (up from 190),
+  **169 unmapped**, one Undying Hate row with no printed text left explicit.
+- Mapping per pool now includes Loreweave 59/97, Morior Invictus 9/10,
+  Glimpse of Chaos 4/8, Flesh Crucible 2/6, Against the Darkness 1/25,
+  Undying Hate 2/19, The Watcher in the Dark 1/11, Heart 73/73.
+- **Verification 1.0.56:** full tests **711/711**; local NSIS **182,853,123 bytes** installed1.0.56.0; installed smoke `installed-smoke-round4k.out` exit0 SMOKE_OK.
+- Next queue: resolve the 169 remaining wording/identity mismatches by official
+  stat lookup; no fuzzy guesses.
+
 ## Release 1.0.55 — round 4j: batch unique modifier-pool ingest (14 pools / 381 possible modifiers)
 
 - Extended `fetch-poe2db-unique-mods.mjs` with `--all` / `--limit=N` index

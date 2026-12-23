@@ -40,7 +40,7 @@ function decode(value) {
 }
 
 function plainText(html) {
-  return decode(String(html || '').replace(/<[^>]*>/g, ''))
+  return decode(String(html || '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, ''))
     .replace(/[\u200B-\u200D\uFEFF]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
@@ -79,8 +79,12 @@ for (const slug of slugs) {
   const rows = [...tab[4].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)];
   const modifiers = rows.map((row) => {
     const cells = [...row[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((cell) => plainText(cell[1]));
-    const slot = cells[0] || '';
-    const text = (cells[1] || '').replace(/\s*[—–]\s*/g, '-');
+    // Tables vary: Heart has [Prefix/Suffix, template], Loreweave has
+    // [unique variant, template], Against the Darkness has a single template
+    // cell. Never mistake a one-cell template for a slot name.
+    const hasLabel = cells.length > 1;
+    const slot = hasLabel ? cells[0] || '' : '';
+    const text = (hasLabel ? cells.slice(1).join(' ') : cells[0] || '').replace(/\s*[—–]\s*/g, '-');
     return {
       slot,
       text,

@@ -2,186 +2,267 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Against_the_Darkness",
-  "fetchedAt": "2026-12-23T00:11:08.448Z",
+  "fetchedAt": "2026-12-23T00:17:22.271Z",
   "slug": "Against_the_Darkness",
   "unique": "Against the Darkness",
   "poolFamily": "mixed",
   "modifierCount": 25,
   "modifiers": [
     {
-      "slot": "Allocated Small Passive Skills in Radius grant nothing",
-      "text": "",
-      "normalized": "",
+      "slot": "",
+      "text": "Allocated Small Passive Skills in Radius grant nothing",
+      "normalized": "allocated small passive skills in radius grant nothing",
       "ranges": [],
       "tradeStats": []
     },
     {
-      "slot": "Small Passive Skills in Radius also grant +(2—3)% to Chaos Resistance Chaos Resistance",
-      "text": "",
-      "normalized": "",
+      "slot": "",
+      "text": "Small Passive Skills in Radius also grant +(2-3)% to Chaos Resistance Chaos Resistance",
+      "normalized": "small passive skills in radius also grant +#% to chaos resistance chaos resistance",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "",
+      "text": "Small Passive Skills in Radius also grant +(2-4)% to Cold Resistance Elemental Cold Resistance",
+      "normalized": "small passive skills in radius also grant +#% to cold resistance elemental cold resistance",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 4
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "",
+      "text": "Notable Passive Skills in Radius also grant Gain (2-4)% of Damage as Extra Chaos Damage Damage Chaos",
+      "normalized": "notable passive skills in radius also grant gain #% of damage as extra chaos damage damage chaos",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 4
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "",
+      "text": "Notable Passive Skills in Radius also grant Gain (2-4)% of Damage as Extra Cold Damage Damage Elemental Cold",
+      "normalized": "notable passive skills in radius also grant gain #% of damage as extra cold damage damage elemental cold",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 4
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "",
+      "text": "Notable Passive Skills in Radius also grant Gain (2-4)% of Damage as Extra Fire Damage Damage Elemental Fire",
+      "normalized": "notable passive skills in radius also grant gain #% of damage as extra fire damage damage elemental fire",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 4
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "",
+      "text": "Notable Passive Skills in Radius also grant Gain (2-4)% of Damage as Extra Lightning Damage Damage Elemental Lightning",
+      "normalized": "notable passive skills in radius also grant gain #% of damage as extra lightning damage damage elemental lightning",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 4
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "",
+      "text": "Small Passive Skills in Radius also grant +(2-4)% to Fire Resistance Elemental Fire Resistance",
+      "normalized": "small passive skills in radius also grant +#% to fire resistance elemental fire resistance",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 4
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "",
+      "text": "Small Passive Skills in Radius also grant (4-6)% reduced Freeze Duration on you Elemental Cold Ailment",
+      "normalized": "small passive skills in radius also grant #% reduced freeze duration on you elemental cold ailment",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 6
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "",
+      "text": "Grants all bonuses of Unallocated Small Passive Skills in Radius local jewel effect base radius [1000]",
+      "normalized": "grants all bonuses of unallocated small passive skills in radius local jewel effect base radius [1000]",
       "ranges": [],
       "tradeStats": []
     },
     {
-      "slot": "Small Passive Skills in Radius also grant +(2—4)% to Cold Resistance Elemental Cold Resistance",
-      "text": "",
-      "normalized": "",
+      "slot": "",
+      "text": "Small Passive Skills in Radius also grant (4-6)% reduced Ignite Duration on you Elemental Fire Ailment",
+      "normalized": "small passive skills in radius also grant #% reduced ignite duration on you elemental fire ailment",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 6
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "",
+      "text": "Small Passive Skills in Radius also grant +8 to maximum Life Life",
+      "normalized": "small passive skills in radius also grant +8 to maximum life life",
       "ranges": [],
       "tradeStats": []
     },
     {
-      "slot": "Notable Passive Skills in Radius also grant Gain (2—4)% of Damage as Extra Chaos Damage Damage Chaos",
-      "text": "",
-      "normalized": "",
+      "slot": "",
+      "text": "Small Passive Skills in Radius also grant +8 to maximum Mana Mana",
+      "normalized": "small passive skills in radius also grant +8 to maximum mana mana",
       "ranges": [],
       "tradeStats": []
     },
     {
-      "slot": "Notable Passive Skills in Radius also grant Gain (2—4)% of Damage as Extra Cold Damage Damage Elemental Cold",
-      "text": "",
-      "normalized": "",
+      "slot": "",
+      "text": "Small Passive Skills in Radius also grant 1% increased maximum Life Life",
+      "normalized": "small passive skills in radius also grant 1% increased maximum life life",
       "ranges": [],
       "tradeStats": []
     },
     {
-      "slot": "Notable Passive Skills in Radius also grant Gain (2—4)% of Damage as Extra Fire Damage Damage Elemental Fire",
-      "text": "",
-      "normalized": "",
+      "slot": "",
+      "text": "Small Passive Skills in Radius also grant +(2-4)% to Lightning Resistance Elemental Lightning Resistance",
+      "normalized": "small passive skills in radius also grant +#% to lightning resistance elemental lightning resistance",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 4
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "",
+      "text": "Small Passive Skills in Radius also grant 1% increased maximum Mana Mana",
+      "normalized": "small passive skills in radius also grant 1% increased maximum mana mana",
       "ranges": [],
       "tradeStats": []
     },
     {
-      "slot": "Notable Passive Skills in Radius also grant Gain (2—4)% of Damage as Extra Lightning Damage Damage Elemental Lightning",
-      "text": "",
-      "normalized": "",
+      "slot": "",
+      "text": "Notable Passive Skills in Radius also grant +1% to Maximum Chaos Resistance Chaos Resistance",
+      "normalized": "notable passive skills in radius also grant +1% to maximum chaos resistance chaos resistance",
       "ranges": [],
       "tradeStats": []
     },
     {
-      "slot": "Small Passive Skills in Radius also grant +(2—4)% to Fire Resistance Elemental Fire Resistance",
-      "text": "",
-      "normalized": "",
+      "slot": "",
+      "text": "Notable Passive Skills in Radius also grant +1% to Maximum Cold Resistance Elemental Cold Resistance",
+      "normalized": "notable passive skills in radius also grant +1% to maximum cold resistance elemental cold resistance",
       "ranges": [],
       "tradeStats": []
     },
     {
-      "slot": "Small Passive Skills in Radius also grant (4—6)% reduced Freeze Duration on you Elemental Cold Ailment",
-      "text": "",
-      "normalized": "",
+      "slot": "",
+      "text": "Notable Passive Skills in Radius also grant +1% to Maximum Fire Resistance Elemental Fire Resistance",
+      "normalized": "notable passive skills in radius also grant +1% to maximum fire resistance elemental fire resistance",
       "ranges": [],
       "tradeStats": []
     },
     {
-      "slot": "Grants all bonuses of Unallocated Small Passive Skills in Radiuslocal jewel effect base radius [1000]",
-      "text": "",
-      "normalized": "",
+      "slot": "",
+      "text": "Notable Passive Skills in Radius also grant +1% to Maximum Lightning Resistance Elemental Lightning Resistance",
+      "normalized": "notable passive skills in radius also grant +1% to maximum lightning resistance elemental lightning resistance",
       "ranges": [],
       "tradeStats": []
     },
     {
-      "slot": "Small Passive Skills in Radius also grant (4—6)% reduced Ignite Duration on you Elemental Fire Ailment",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Notable Passive Skills in Radius also grant (2-3)% increased Dexterity Attribute",
+      "normalized": "notable passive skills in radius also grant #% increased dexterity attribute",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Small Passive Skills in Radius also grant +8 to maximum Life Life",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Notable Passive Skills in Radius also grant (2-3)% increased Intelligence Attribute",
+      "normalized": "notable passive skills in radius also grant #% increased intelligence attribute",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Small Passive Skills in Radius also grant +8 to maximum Mana Mana",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Notable Passive Skills in Radius also grant (2-3)% increased Strength Attribute",
+      "normalized": "notable passive skills in radius also grant #% increased strength attribute",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Small Passive Skills in Radius also grant 1% increased maximum Life Life",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Small Passive Skills in Radius also grant (4-6)% reduced Shock duration on you Elemental Lightning Ailment",
+      "normalized": "small passive skills in radius also grant #% reduced shock duration on you elemental lightning ailment",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 6
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Small Passive Skills in Radius also grant +(2—4)% to Lightning Resistance Elemental Lightning Resistance",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
-      "tradeStats": []
-    },
-    {
-      "slot": "Small Passive Skills in Radius also grant 1% increased maximum Mana Mana",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
-      "tradeStats": []
-    },
-    {
-      "slot": "Notable Passive Skills in Radius also grant +1% to Maximum Chaos Resistance Chaos Resistance",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
-      "tradeStats": []
-    },
-    {
-      "slot": "Notable Passive Skills in Radius also grant +1% to Maximum Cold Resistance Elemental Cold Resistance",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
-      "tradeStats": []
-    },
-    {
-      "slot": "Notable Passive Skills in Radius also grant +1% to Maximum Fire Resistance Elemental Fire Resistance",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
-      "tradeStats": []
-    },
-    {
-      "slot": "Notable Passive Skills in Radius also grant +1% to Maximum Lightning Resistance Elemental Lightning Resistance",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
-      "tradeStats": []
-    },
-    {
-      "slot": "Notable Passive Skills in Radius also grant (2—3)% increased Dexterity Attribute",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
-      "tradeStats": []
-    },
-    {
-      "slot": "Notable Passive Skills in Radius also grant (2—3)% increased Intelligence Attribute",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
-      "tradeStats": []
-    },
-    {
-      "slot": "Notable Passive Skills in Radius also grant (2—3)% increased Strength Attribute",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
-      "tradeStats": []
-    },
-    {
-      "slot": "Small Passive Skills in Radius also grant (4—6)% reduced Shock duration on you Elemental Lightning Ailment",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
-      "tradeStats": []
-    },
-    {
-      "slot": "Notable Passive Skills in Radius also grant +(6—8) to Spirit",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
-      "tradeStats": []
+      "slot": "",
+      "text": "Notable Passive Skills in Radius also grant +(6-8) to Spirit",
+      "normalized": "notable passive skills in radius also grant +# to spirit",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 8
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_3991877392",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariant": "notable passive skills in radius also grant # to spirit"
     }
   ]
 }

@@ -2,53 +2,93 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Flesh_Crucible",
-  "fetchedAt": "2026-12-23T00:11:09.427Z",
+  "fetchedAt": "2026-12-23T00:17:23.216Z",
   "slug": "Flesh_Crucible",
   "unique": "Flesh Crucible",
   "poolFamily": "mixed",
   "modifierCount": 6,
   "modifiers": [
     {
-      "slot": "(20—10)% less Damage Damage",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "(20-10)% less Damage Damage",
+      "normalized": "#% less damage damage",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 10
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "(20—10)% less Armour, Evasion and Energy Shield",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "(20-10)% less Armour, Evasion and Energy Shield",
+      "normalized": "#% less armour, evasion and energy shield",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 10
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1803659985",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "slot": "",
+      "text": "(20-10)% less maximum Life Life",
+      "normalized": "#% less maximum life life",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 10
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "(20—10)% less maximum Life Life",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "(20-10)% less maximum Mana Mana",
+      "normalized": "#% less maximum mana mana",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 10
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "(20—10)% less maximum Mana Mana",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "(20-10)% less Movement Speed Speed",
+      "normalized": "#% less movement speed speed",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 10
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "(20—10)% less Movement Speed Speed",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
-      "tradeStats": []
-    },
-    {
-      "slot": "(20—10)% less Spirit",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
-      "tradeStats": []
+      "slot": "",
+      "text": "(20-10)% less Spirit",
+      "normalized": "#% less spirit",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 10
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "explicit.stat_537850431",
+          "type": "explicit"
+        }
+      ]
     }
   ]
 }

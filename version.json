@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.55",
+  "latestAppVersion": "1.0.56",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-22",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.55 — Batch-ingests 14 PoE2DB unique modifier pools (381 possible modifiers, 190 exact mapped), with Heart of the Well at 73/73.",
+  "notes": "Nyxih 1.0.56 — Fixes generic PoE2DB unique table parsing (single-cell rows, multi-line mods); unique mapping rises to 212/381.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.55-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.55-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.56-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.56-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

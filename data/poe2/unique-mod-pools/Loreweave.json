@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Loreweave",
-  "fetchedAt": "2026-12-23T00:09:51.134Z",
+  "fetchedAt": "2026-12-23T00:17:25.509Z",
   "slug": "Loreweave",
   "unique": "Loreweave",
   "poolFamily": "mixed",
@@ -10,53 +10,76 @@
   "modifiers": [
     {
       "slot": "Andvarius",
-      "text": "(50-70)% increased Rarity of Items foundYour other Modifiers to Rarity of Items found do not apply",
-      "normalized": "#% increased rarity of items foundyour other modifiers to rarity of items found do not apply",
+      "text": "(50-70)% increased Rarity of Items found Your other Modifiers to Rarity of Items found do not apply",
+      "normalized": "#% increased rarity of items found your other modifiers to rarity of items found do not apply",
       "ranges": [
         {
           "min": 50,
           "max": 70
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1602191394",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2261942307",
+          "type": "explicit"
+        }
+      ]
     },
     {
       "slot": "Andvarius",
-      "text": "(100--100)% reduced Rarity of Items foundYour other Modifiers to Rarity of Items found do not apply",
-      "normalized": "(100--100)% reduced rarity of items foundyour other modifiers to rarity of items found do not apply",
+      "text": "(100--100)% reduced Rarity of Items found Your other Modifiers to Rarity of Items found do not apply",
+      "normalized": "(100--100)% reduced rarity of items found your other modifiers to rarity of items found do not apply",
       "ranges": [],
       "tradeStats": []
     },
     {
       "slot": "Andvarius",
-      "text": "(56-85)% increased Rarity of Items foundYour other Modifiers to Rarity of Items found do not apply",
-      "normalized": "#% increased rarity of items foundyour other modifiers to rarity of items found do not apply",
+      "text": "(56-85)% increased Rarity of Items found Your other Modifiers to Rarity of Items found do not apply",
+      "normalized": "#% increased rarity of items found your other modifiers to rarity of items found do not apply",
       "ranges": [
         {
           "min": 56,
           "max": 85
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1602191394",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2261942307",
+          "type": "explicit"
+        }
+      ]
     },
     {
       "slot": "Berek's Grip",
-      "text": "Wind Skills which can be boosted by Elemental Ground Surfaces countas being boosted by Shocked Ground",
-      "normalized": "wind skills which can be boosted by elemental ground surfaces countas being boosted by shocked ground",
+      "text": "Wind Skills which can be boosted by Elemental Ground Surfaces count as being boosted by Shocked Ground",
+      "normalized": "wind skills which can be boosted by elemental ground surfaces count as being boosted by shocked ground",
       "ranges": [],
       "tradeStats": []
     },
     {
       "slot": "Berek's Pass",
-      "text": "Wind Skills which can be boosted by Elemental Ground Surfaces countas being boosted by Chilled Ground",
-      "normalized": "wind skills which can be boosted by elemental ground surfaces countas being boosted by chilled ground",
+      "text": "Wind Skills which can be boosted by Elemental Ground Surfaces count as being boosted by Chilled Ground",
+      "normalized": "wind skills which can be boosted by elemental ground surfaces count as being boosted by chilled ground",
       "ranges": [],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2626360934",
+          "type": "explicit"
+        }
+      ]
     },
     {
       "slot": "Berek's Respite",
-      "text": "Wind Skills which can be boosted by Elemental Ground Surfaces countas being boosted by Ignited Ground",
-      "normalized": "wind skills which can be boosted by elemental ground surfaces countas being boosted by ignited ground",
+      "text": "Wind Skills which can be boosted by Elemental Ground Surfaces count as being boosted by Ignited Ground",
+      "normalized": "wind skills which can be boosted by elemental ground surfaces count as being boosted by ignited ground",
       "ranges": [],
       "tradeStats": []
     },
@@ -231,8 +254,8 @@
     },
     {
       "slot": "Cracklecreep",
-      "text": "Ignites you inflict spread to other Enemies thatstay within 1.5 metres for 0.5 seconds",
-      "normalized": "ignites you inflict spread to other enemies thatstay within 1.5 metres for 0.5 seconds",
+      "text": "Ignites you inflict spread to other Enemies that stay within 1.5 metres for 0.5 seconds",
+      "normalized": "ignites you inflict spread to other enemies that stay within 1.5 metres for 0.5 seconds",
       "ranges": [],
       "tradeStats": []
     },
@@ -1191,8 +1214,8 @@
     },
     {
       "slot": "The Taming",
-      "text": "Wind Skills which can be boosted by Elemental Ground Surfaces have:33% chance to count as being boosted by Ignited Ground,33% chance to count as being boosted by Shocked Ground,33% chance to count as being boosted by Chilled Ground",
-      "normalized": "wind skills which can be boosted by elemental ground surfaces have:33% chance to count as being boosted by ignited ground,33% chance to count as being boosted by shocked ground,33% chance to count as being boosted by chilled ground",
+      "text": "Wind Skills which can be boosted by Elemental Ground Surfaces have: 33% chance to count as being boosted by Ignited Ground, 33% chance to count as being boosted by Shocked Ground, 33% chance to count as being boosted by Chilled Ground",
+      "normalized": "wind skills which can be boosted by elemental ground surfaces have: 33% chance to count as being boosted by ignited ground, 33% chance to count as being boosted by shocked ground, 33% chance to count as being boosted by chilled ground",
       "ranges": [],
       "tradeStats": []
     },

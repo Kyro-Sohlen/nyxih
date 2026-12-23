@@ -45,19 +45,23 @@ Rage, Life Flask regen and Slow Potency.
 and stores every unique page that exposes a possible-modifier pool. Fixed
 uniques without a random pool table are reported as skipped, not invented.
 
-Latest batch snapshot:
+Latest batch snapshot (after correcting one-cell tables, Loreweave variant
+tables and `<br>` line breaks during re-ingest):
 
 - 509 unique pages processed
 - 14 pages with a random modifier pool stored
 - 495 fixed/no-pool pages skipped
 - 381 possible modifiers captured
-- 190 of 381 templates currently have exact official stat-ID mappings
+- **212 of 381** templates currently have exact official stat-ID mappings
+- **169** remain unmapped; one Undying Hate row has no printed text (page row
+  with no mod description) and stays explicit/invalid for mapping, not guessed.
 
-The 14 stored pools include Heart of the Well, Loreweave (97 mods, 56 mapped),
-Grip of Kulemak (92 mods, 61 mapped), Against the Darkness (25), Undying Hate
-(19), The Unborn Lich (11), The Watcher in the Dark (11), Morior Invictus (10),
+The 14 stored pools include Heart of the Well, Loreweave (97 mods, 59 mapped),
+Grip of Kulemak (92 mods, 61 mapped), Against the Darkness (25, 1 mapped),
+Undying Hate (19, 2 mapped), The Unborn Lich (11), The Watcher in the Dark
+(11, 1 mapped), Morior Invictus (10, 9 mapped),
 Rite of Passage (10), Sunsplinter (9), Glimpse of Chaos (8), Flesh Crucible (6),
 Cursecarver (5) and Headhunter (5).
 
-The 191 unmapped templates are now the next explicit trade-mapping correction
+The 169 unmapped templates are now the next explicit trade-mapping correction
 queue; no fuzzy matching or silent guesses are used for them.

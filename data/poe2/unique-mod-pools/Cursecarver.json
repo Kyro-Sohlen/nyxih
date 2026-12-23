@@ -2,44 +2,44 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Cursecarver",
-  "fetchedAt": "2026-12-23T00:08:39.304Z",
+  "fetchedAt": "2026-12-23T00:17:22.601Z",
   "slug": "Cursecarver",
   "unique": "Cursecarver",
   "poolFamily": "mixed",
   "modifierCount": 5,
   "modifiers": [
     {
-      "slot": "+4 to Level of Elemental Weakness Skills Curse",
-      "text": "",
-      "normalized": "",
+      "slot": "",
+      "text": "+4 to Level of Elemental Weakness Skills Curse",
+      "normalized": "+4 to level of elemental weakness skills curse",
       "ranges": [],
       "tradeStats": []
     },
     {
-      "slot": "+4 to Level of Despair Skills Curse",
-      "text": "",
-      "normalized": "",
+      "slot": "",
+      "text": "+4 to Level of Despair Skills Curse",
+      "normalized": "+4 to level of despair skills curse",
       "ranges": [],
       "tradeStats": []
     },
     {
-      "slot": "+4 to Level of Enfeeble Skills Curse",
-      "text": "",
-      "normalized": "",
+      "slot": "",
+      "text": "+4 to Level of Enfeeble Skills Curse",
+      "normalized": "+4 to level of enfeeble skills curse",
       "ranges": [],
       "tradeStats": []
     },
     {
-      "slot": "+4 to Level of Temporal Chains Skills Curse",
-      "text": "",
-      "normalized": "",
+      "slot": "",
+      "text": "+4 to Level of Temporal Chains Skills Curse",
+      "normalized": "+4 to level of temporal chains skills curse",
       "ranges": [],
       "tradeStats": []
     },
     {
-      "slot": "+4 to Level of Vulnerability Skills Curse",
-      "text": "",
-      "normalized": "",
+      "slot": "",
+      "text": "+4 to Level of Vulnerability Skills Curse",
+      "normalized": "+4 to level of vulnerability skills curse",
       "ranges": [],
       "tradeStats": []
     }

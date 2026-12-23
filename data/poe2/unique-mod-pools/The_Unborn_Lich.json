@@ -2,87 +2,133 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/The_Unborn_Lich",
-  "fetchedAt": "2026-12-23T00:08:53.317Z",
+  "fetchedAt": "2026-12-23T00:17:26.834Z",
   "slug": "The_Unborn_Lich",
   "unique": "The Unborn Lich",
   "poolFamily": "desecrated",
   "modifierCount": 11,
   "modifiers": [
     {
-      "slot": "(100—160)% increased Chaos DamageEnemies you kill have a (5—10)% chance to explode, dealing a quarter of their maximum Life as Chaos damage",
-      "text": "",
-      "normalized": "",
+      "slot": "",
+      "text": "(100-160)% increased Chaos Damage Enemies you kill have a (5-10)% chance to explode, dealing a quarter of their maximum Life as Chaos damage",
+      "normalized": "#% increased chaos damage enemies you kill have a #% chance to explode, dealing a quarter of their maximum life as chaos damage",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 160
+        },
+        {
+          "min": 5,
+          "max": 10
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "",
+      "text": "(100-160)% increased Chaos Damage Enemies you Curse have (-8--5)% to Chaos Resistance",
+      "normalized": "#% increased chaos damage enemies you curse have (-8--5)% to chaos resistance",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 160
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "",
+      "text": "(10-20)% increased Duration of Elemental Ailments on Enemies (100-160)% increased Elemental Damage",
+      "normalized": "#% increased duration of elemental ailments on enemies #% increased elemental damage",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        },
+        {
+          "min": 100,
+          "max": 160
+        }
+      ],
+      "tradeStats": []
+    },
+    {
+      "slot": "",
+      "text": "Grants Skill: His Foul Emergence",
+      "normalized": "grants skill: his foul emergence",
       "ranges": [],
       "tradeStats": []
     },
     {
-      "slot": "(100—160)% increased Chaos DamageEnemies you Curse have (-8—-5)% to Chaos Resistance",
-      "text": "",
-      "normalized": "",
+      "slot": "",
+      "text": "Grants Skill: His Grave Command",
+      "normalized": "grants skill: his grave command",
       "ranges": [],
       "tradeStats": []
     },
     {
-      "slot": "(10—20)% increased Duration of Elemental Ailments on Enemies(100—160)% increased Elemental Damage",
-      "text": "",
-      "normalized": "",
+      "slot": "",
+      "text": "Grants Skill: His Scattering Calamity",
+      "normalized": "grants skill: his scattering calamity",
       "ranges": [],
       "tradeStats": []
     },
     {
-      "slot": "Grants Skill: His Foul Emergence",
-      "text": "",
-      "normalized": "",
+      "slot": "",
+      "text": "Grants Skill: His Vile Intrusion",
+      "normalized": "grants skill: his vile intrusion",
       "ranges": [],
       "tradeStats": []
     },
     {
-      "slot": "Grants Skill: His Grave Command",
-      "text": "",
-      "normalized": "",
+      "slot": "",
+      "text": "Grants Skill: His Winnowing Flame",
+      "normalized": "grants skill: his winnowing flame",
       "ranges": [],
       "tradeStats": []
     },
     {
-      "slot": "Grants Skill: His Scattering Calamity",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "(100-160)% increased Spell Physical Damage (40-50)% increased Pin Buildup",
+      "normalized": "#% increased spell physical damage #% increased pin buildup",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 160
+        },
+        {
+          "min": 40,
+          "max": 50
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Grants Skill: His Vile Intrusion",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "+(40-60) to Spirit (6-10)% increased Spirit Reservation Efficiency of Skills",
+      "normalized": "+# to spirit #% increased spirit reservation efficiency of skills",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        },
+        {
+          "min": 6,
+          "max": 10
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Grants Skill: His Winnowing Flame",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
-      "tradeStats": []
-    },
-    {
-      "slot": "(100—160)% increased Spell Physical Damage(40—50)% increased Pin Buildup",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
-      "tradeStats": []
-    },
-    {
-      "slot": "+(40—60) to Spirit(6—10)% increased Spirit Reservation Efficiency of Skills",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
-      "tradeStats": []
-    },
-    {
-      "slot": "(28—56)% increased Magnitude of Unholy Might buffs you grantYou have Unholy Might",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "(28-56)% increased Magnitude of Unholy Might buffs you grant You have Unholy Might",
+      "normalized": "#% increased magnitude of unholy might buffs you grant you have unholy might",
+      "ranges": [
+        {
+          "min": 28,
+          "max": 56
+        }
+      ],
       "tradeStats": []
     }
   ]

@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Grip_of_Kulemak",
-  "fetchedAt": "2026-12-23T00:10:45.650Z",
+  "fetchedAt": "2026-12-23T00:17:23.897Z",
   "slug": "Grip_of_Kulemak",
   "unique": "Grip of Kulemak",
   "poolFamily": "mixed",
@@ -209,8 +209,8 @@
     },
     {
       "slot": "Amanamu's Fracturing",
-      "text": "(30-40)% increased Armour+(20-30)% of Armour also applies to Elemental Damage",
-      "normalized": "#% increased armour+#% of armour also applies to elemental damage",
+      "text": "(30-40)% increased Armour +(20-30)% of Armour also applies to Elemental Damage",
+      "normalized": "#% increased armour +#% of armour also applies to elemental damage",
       "ranges": [
         {
           "min": 30,
@@ -225,8 +225,8 @@
     },
     {
       "slot": "Amanamu's Fracturing",
-      "text": "Debuffs you inflict have (12-20)% increased Slow Magnitude(20-10)% reduced Slowing Potency of Debuffs on You",
-      "normalized": "debuffs you inflict have #% increased slow magnitude#% reduced slowing potency of debuffs on you",
+      "text": "Debuffs you inflict have (12-20)% increased Slow Magnitude (20-10)% reduced Slowing Potency of Debuffs on You",
+      "normalized": "debuffs you inflict have #% increased slow magnitude #% reduced slowing potency of debuffs on you",
       "ranges": [
         {
           "min": 12,
@@ -241,8 +241,8 @@
     },
     {
       "slot": "Amanamu's Fracturing",
-      "text": "Gain (8-12)% of Damage as Extra Fire Damage(4-6)% increased Strength",
-      "normalized": "gain #% of damage as extra fire damage#% increased strength",
+      "text": "Gain (8-12)% of Damage as Extra Fire Damage (4-6)% increased Strength",
+      "normalized": "gain #% of damage as extra fire damage #% increased strength",
       "ranges": [
         {
           "min": 8,
@@ -984,8 +984,8 @@
     },
     {
       "slot": "Kurgal's Grip",
-      "text": "Gain Arcane Surge when a Minion DiesYou and Allies in your Presence have (11-16)% increased Cast Speed",
-      "normalized": "gain arcane surge when a minion diesyou and allies in your presence have #% increased cast speed",
+      "text": "Gain Arcane Surge when a Minion Dies You and Allies in your Presence have (11-16)% increased Cast Speed",
+      "normalized": "gain arcane surge when a minion dies you and allies in your presence have #% increased cast speed",
       "ranges": [
         {
           "min": 11,
@@ -996,8 +996,8 @@
     },
     {
       "slot": "Kurgal's Grip",
-      "text": "(30-40)% increased maximum Energy Shield(15-25)% faster start of Energy Shield Recharge",
-      "normalized": "#% increased maximum energy shield#% faster start of energy shield recharge",
+      "text": "(30-40)% increased maximum Energy Shield (15-25)% faster start of Energy Shield Recharge",
+      "normalized": "#% increased maximum energy shield #% faster start of energy shield recharge",
       "ranges": [
         {
           "min": 30,
@@ -1012,8 +1012,8 @@
     },
     {
       "slot": "Kurgal's Grip",
-      "text": "Gain (8-12)% of Damage as Extra Cold Damage(4-6)% increased Intelligence",
-      "normalized": "gain #% of damage as extra cold damage#% increased intelligence",
+      "text": "Gain (8-12)% of Damage as Extra Cold Damage (4-6)% increased Intelligence",
+      "normalized": "gain #% of damage as extra cold damage #% increased intelligence",
       "ranges": [
         {
           "min": 8,
@@ -1028,8 +1028,8 @@
     },
     {
       "slot": "Kurgal's Grip",
-      "text": "(5-10)% increased maximum Mana(10-14)% of Damage is taken from Mana before Life",
-      "normalized": "#% increased maximum mana#% of damage is taken from mana before life",
+      "text": "(5-10)% increased maximum Mana (10-14)% of Damage is taken from Mana before Life",
+      "normalized": "#% increased maximum mana #% of damage is taken from mana before life",
       "ranges": [
         {
           "min": 5,
@@ -1540,8 +1540,8 @@
     },
     {
       "slot": "Ulaman's Storm",
-      "text": "Gain Onslaught for 4 seconds when a Minion DiesYou and Allies in your Presence have (7-12)% increased Attack Speed",
-      "normalized": "gain onslaught for 4 seconds when a minion diesyou and allies in your presence have #% increased attack speed",
+      "text": "Gain Onslaught for 4 seconds when a Minion Dies You and Allies in your Presence have (7-12)% increased Attack Speed",
+      "normalized": "gain onslaught for 4 seconds when a minion dies you and allies in your presence have #% increased attack speed",
       "ranges": [
         {
           "min": 7,
@@ -1552,8 +1552,8 @@
     },
     {
       "slot": "Ulaman's Storm",
-      "text": "Projectiles have (40-50)% chance for an additional Projectile when ForkingProjectiles have (15-20)% chance to Chain an additional time from terrain",
-      "normalized": "projectiles have #% chance for an additional projectile when forkingprojectiles have #% chance to chain an additional time from terrain",
+      "text": "Projectiles have (40-50)% chance for an additional Projectile when Forking Projectiles have (15-20)% chance to Chain an additional time from terrain",
+      "normalized": "projectiles have #% chance for an additional projectile when forking projectiles have #% chance to chain an additional time from terrain",
       "ranges": [
         {
           "min": 40,
@@ -1568,8 +1568,8 @@
     },
     {
       "slot": "Ulaman's Storm",
-      "text": "Gain (8-12)% of Damage as Extra Lightning Damage(4-6)% increased Dexterity",
-      "normalized": "gain #% of damage as extra lightning damage#% increased dexterity",
+      "text": "Gain (8-12)% of Damage as Extra Lightning Damage (4-6)% increased Dexterity",
+      "normalized": "gain #% of damage as extra lightning damage #% increased dexterity",
       "ranges": [
         {
           "min": 8,
@@ -1584,8 +1584,8 @@
     },
     {
       "slot": "Ulaman's Storm",
-      "text": "(30-40)% increased Evasion RatingGain Deflection Rating equal to (10-20)% of Evasion Rating",
-      "normalized": "#% increased evasion ratinggain deflection rating equal to #% of evasion rating",
+      "text": "(30-40)% increased Evasion Rating Gain Deflection Rating equal to (10-20)% of Evasion Rating",
+      "normalized": "#% increased evasion rating gain deflection rating equal to #% of evasion rating",
       "ranges": [
         {
           "min": 30,
@@ -1600,8 +1600,8 @@
     },
     {
       "slot": "Ulaman's Storm",
-      "text": "(5-10)% increased maximum LifeRecover (2-3)% of your maximum Life when an Enemy dies in your Presence",
-      "normalized": "#% increased maximum liferecover #% of your maximum life when an enemy dies in your presence",
+      "text": "(5-10)% increased maximum Life Recover (2-3)% of your maximum Life when an Enemy dies in your Presence",
+      "normalized": "#% increased maximum life recover #% of your maximum life when an enemy dies in your presence",
       "ranges": [
         {
           "min": 5,

@@ -2,46 +2,81 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Undying_Hate",
-  "fetchedAt": "2026-12-23T00:11:08.768Z",
+  "fetchedAt": "2026-12-23T00:17:27.487Z",
   "slug": "Undying_Hate",
   "unique": "Undying Hate",
   "poolFamily": "mixed",
   "modifierCount": 19,
   "modifiers": [
     {
-      "slot": "Conquered Attribute Passive Skills also grant +(2—3) to all Attributes Attribute",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Conquered Attribute Passive Skills also grant +(2-3) to all Attributes Attribute",
+      "normalized": "conquered attribute passive skills also grant +# to all attributes attribute",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Conquered Attribute Passive Skills also grant +(4—8) to Dexterity Attribute",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Conquered Attribute Passive Skills also grant +(4-8) to Dexterity Attribute",
+      "normalized": "conquered attribute passive skills also grant +# to dexterity attribute",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 8
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Conquered Attribute Passive Skills also grant +(4—8) to Intelligence Attribute",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Conquered Attribute Passive Skills also grant +(4-8) to Intelligence Attribute",
+      "normalized": "conquered attribute passive skills also grant +# to intelligence attribute",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 8
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Conquered Attribute Passive Skills also grant +(4—8) to Strength Attribute",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Conquered Attribute Passive Skills also grant +(4-8) to Strength Attribute",
+      "normalized": "conquered attribute passive skills also grant +# to strength attribute",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 8
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Conquered Attribute Passive Skills also grant +(2—5) to Tribute",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
-      "tradeStats": []
+      "slot": "",
+      "text": "Conquered Attribute Passive Skills also grant +(2-5) to Tribute",
+      "normalized": "conquered attribute passive skills also grant +# to tribute",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 5
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_1119086588",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_1119086588",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariant": "conquered attribute passive skills also grant # to tribute"
     },
     {
       "slot": "",
@@ -51,95 +86,169 @@
       "tradeStats": []
     },
     {
-      "slot": "Conquered Small Passive Skills also grant (2—4)% increased Armour Armour",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Conquered Small Passive Skills also grant (2-4)% increased Armour Armour",
+      "normalized": "conquered small passive skills also grant #% increased armour armour",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 4
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Conquered Small Passive Skills also grant (3—5)% increased Attack damage Damage Attack",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Conquered Small Passive Skills also grant (3-5)% increased Attack damage Damage Attack",
+      "normalized": "conquered small passive skills also grant #% increased attack damage damage attack",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 5
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Conquered Small Passive Skills also grant (3—5)% increased Chaos damage Damage Chaos",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Conquered Small Passive Skills also grant (3-5)% increased Chaos damage Damage Chaos",
+      "normalized": "conquered small passive skills also grant #% increased chaos damage damage chaos",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 5
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Conquered Small Passive Skills also grant (3—6)% increased Elemental Ailment Threshold Elemental Fire Cold Lightning Ailment",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Conquered Small Passive Skills also grant (3-6)% increased Elemental Ailment Threshold Elemental Fire Cold Lightning Ailment",
+      "normalized": "conquered small passive skills also grant #% increased elemental ailment threshold elemental fire cold lightning ailment",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 6
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Conquered Small Passive Skills also grant (3—5)% increased Elemental Damage Damage Elemental Fire Cold Lightning",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Conquered Small Passive Skills also grant (3-5)% increased Elemental Damage Damage Elemental Fire Cold Lightning",
+      "normalized": "conquered small passive skills also grant #% increased elemental damage damage elemental fire cold lightning",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 5
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Conquered Small Passive Skills also grant (2—4)% increased Energy Shield Energy Shield",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Conquered Small Passive Skills also grant (2-4)% increased Energy Shield Energy Shield",
+      "normalized": "conquered small passive skills also grant #% increased energy shield energy shield",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 4
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Conquered Small Passive Skills also grant (2—4)% increased Evasion Rating Evasion",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Conquered Small Passive Skills also grant (2-4)% increased Evasion Rating Evasion",
+      "normalized": "conquered small passive skills also grant #% increased evasion rating evasion",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 4
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Conquered Small Passive Skills also grant (2—3)% increased Life Regeneration rate Life",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Conquered Small Passive Skills also grant (2-3)% increased Life Regeneration rate Life",
+      "normalized": "conquered small passive skills also grant #% increased life regeneration rate life",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Conquered Small Passive Skills also grant (2—3)% increased Mana Regeneration rate Mana",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Conquered Small Passive Skills also grant (2-3)% increased Mana Regeneration rate Mana",
+      "normalized": "conquered small passive skills also grant #% increased mana regeneration rate mana",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Conquered Small Passive Skills also grant Minions deal (3—5)% increased damage Damage Minion",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Conquered Small Passive Skills also grant Minions deal (3-5)% increased damage Damage Minion",
+      "normalized": "conquered small passive skills also grant minions deal #% increased damage damage minion",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 5
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Conquered Small Passive Skills also grant (3—5)% increased Physical damage Damage Physical",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Conquered Small Passive Skills also grant (3-5)% increased Physical damage Damage Physical",
+      "normalized": "conquered small passive skills also grant #% increased physical damage damage physical",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 5
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Conquered Small Passive Skills also grant (3—5)% increased Spell damage Damage Caster",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
+      "slot": "",
+      "text": "Conquered Small Passive Skills also grant (3-5)% increased Spell damage Damage Caster",
+      "normalized": "conquered small passive skills also grant #% increased spell damage damage caster",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 5
+        }
+      ],
       "tradeStats": []
     },
     {
-      "slot": "Conquered Small Passive Skills also grant (3—6)% increased Stun Threshold",
-      "text": "",
-      "normalized": "",
-      "ranges": [],
-      "tradeStats": []
+      "slot": "",
+      "text": "Conquered Small Passive Skills also grant (3-6)% increased Stun Threshold",
+      "normalized": "conquered small passive skills also grant #% increased stun threshold",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 6
+        }
+      ],
+      "tradeStats": [
+        {
+          "id": "desecrated.stat_2475870935",
+          "type": "desecrated"
+        },
+        {
+          "id": "explicit.stat_2475870935",
+          "type": "explicit"
+        }
+      ]
     }
   ]
 }
