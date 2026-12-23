@@ -30,8 +30,9 @@ The local GGG trade-stat cache was **9 hours old and missing 6 newly published
 IDs** (9,462 vs 9,468 live): including
 `desecrated.stat_3161573445` (Life Flask regeneration) and new Slowing Potency
 rows. The coverage audit was using the cached dictionary without enforcing
-freshness. It now refreshes after 6 hours (or `--offline` explicitly), the
-dictionary was refreshed from live GGG, and the PoE2 matrix DB rebuilt to
+freshness. The release-gate audit now **always fetches the live official
+dictionary** unless the operator explicitly passes `--offline`; the dictionary
+was refreshed from live GGG, and the PoE2 matrix DB rebuilt to
 9,468 official / 9,468 local IDs with 0 missing / 0 stale.
 
 The regression test verifies 73 rows, 73/73 Desecrated mappings, the 10 stored

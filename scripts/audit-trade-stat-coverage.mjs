@@ -8,7 +8,6 @@ import { DatabaseSync } from 'node:sqlite';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cacheDir = process.env.NYXIH_CACHE_DIR || path.join(process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming'), 'Nyxih', 'cache');
 const offline = process.argv.includes('--offline');
-const MAX_CACHE_AGE_MS = 6 * 60 * 60 * 1000;
 const DATA = {
   poe1: 'https://www.pathofexile.com/api/trade/data/stats',
   poe2: 'https://www.pathofexile.com/api/trade2/data/stats'
@@ -18,11 +17,10 @@ async function officialGroups(game) {
   const cached = path.join(cacheDir, `trade-stats-${game}.json`);
   if (fs.existsSync(cached)) {
     const parsed = JSON.parse(fs.readFileSync(cached, 'utf8'));
-    if (
-      Array.isArray(parsed.groups) &&
-      parsed.groups.length &&
-      (offline || Date.now() - Number(parsed.fetchedAt) < MAX_CACHE_AGE_MS)
-    ) return parsed.groups;
+    // Release-gate audit: always compare against the live official dictionary
+    // by default. Cache is used only when the operator explicitly passes
+    // --offline; a time-based shortcut can miss newly published stat IDs.
+    if (offline && Array.isArray(parsed.groups) && parsed.groups.length) return parsed.groups;
   }
   const response = await fetch(DATA[game], {
     headers: { 'User-Agent': 'Nyxih trade-stat coverage audit (+https://github.com/Kyro-Sohlen/nyxih)' }

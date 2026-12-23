@@ -1,5 +1,19 @@
 # Changelog
 
+## Tooling correction — round 4i: audit is a release-gate tool; always fetch live official stats by default
+
+- Clarification: the trade-stat coverage audit is a **developer/build-time
+  release-gate script**, not an end-user updater. The previous 6h cache age
+  only controlled whether the operator's script re-fetched GGG before
+  comparing; it never updated installed apps. Users get the rebuilt bundled
+  matrix DB only from a new Nyxih release they install.
+- Changed `audit-trade-stat-coverage.mjs` to always fetch live official
+  dictionaries unless `--offline` is explicitly passed. A time-based cache
+  shortcut can miss newly published stats and must not gate releases.
+- Runtime `stats.js` can still refresh the live trade-site API cache for price
+  searches, but that is separate from the bundled knowledge DB and does not
+  rebuild it locally.
+
 ## Release 1.0.54 — round 4h: refresh stale official stats; Heart pool reaches 73/73 Desecrated mappings
 
 - Root cause of the final two unresolved Heart templates: local official
