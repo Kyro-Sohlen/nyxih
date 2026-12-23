@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Silks_of_Veneration",
+  "fetchedAt": "2026-12-23T04:10:07.820Z",
+  "slug": "Silks_of_Veneration",
+  "unique": "Silks of Veneration",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(150-200)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "+(30-50) to Spirit",
+      "normalized": "+# to spirit",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(30-50)% increased Energy Shield Recharge Rate",
+      "normalized": "#% increased energy shield recharge rate",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Current Energy Shield also grants Elemental Damage reduction",
+      "normalized": "current energy shield also grants elemental damage reduction",
+      "ranges": []
+    }
+  ]
+}

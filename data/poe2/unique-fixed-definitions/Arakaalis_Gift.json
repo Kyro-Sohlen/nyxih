@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Arakaalis_Gift",
+  "fetchedAt": "2026-12-23T04:11:11.761Z",
+  "slug": "Arakaalis_Gift",
+  "unique": "Arakaalis Gift",
+  "kind": "fixed",
+  "modifierCount": 2,
+  "modifiers": [
+    {
+      "text": "Recover Life equal to (40-60)% of Mana Flask's Recovery Amount when used",
+      "normalized": "recover life equal to #% of mana flask's recovery amount when used",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "Recover Mana equal to (15-20)% of Life Flask's Recovery Amount when used",
+      "normalized": "recover mana equal to #% of life flask's recovery amount when used",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    }
+  ]
+}

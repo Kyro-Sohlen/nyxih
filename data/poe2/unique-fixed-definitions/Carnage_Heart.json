@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Carnage_Heart",
+  "fetchedAt": "2026-12-23T04:10:32.558Z",
+  "slug": "Carnage_Heart",
+  "unique": "Carnage Heart",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "20% reduced maximum Life",
+      "normalized": "20% reduced maximum life",
+      "ranges": []
+    },
+    {
+      "text": "+(10-20) to all Attributes",
+      "normalized": "+# to all attributes",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(10-20)% to all Elemental Resistances",
+      "normalized": "+#% to all elemental resistances",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Leech 25% of Physical Attack Damage as Life",
+      "normalized": "leech 25% of physical attack damage as life",
+      "ranges": []
+    },
+    {
+      "text": "50% increased Damage while Leeching",
+      "normalized": "50% increased damage while leeching",
+      "ranges": []
+    }
+  ]
+}

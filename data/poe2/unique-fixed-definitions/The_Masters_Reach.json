@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Masters_Reach",
+  "fetchedAt": "2026-12-23T04:09:35.293Z",
+  "slug": "The_Masters_Reach",
+  "unique": "The Masters Reach",
+  "kind": "fixed",
+  "modifierCount": 15,
+  "modifiers": [
+    {
+      "text": "(200-300)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "+(75-125) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 75,
+          "max": 125
+        }
+      ]
+    },
+    {
+      "text": "+(15-25) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Reveal Weaknesses against Rare and Unique enemies",
+      "normalized": "reveal weaknesses against rare and unique enemies",
+      "ranges": []
+    },
+    {
+      "text": "Eat a Soul when you Hit an enemy with an Open Weakness",
+      "normalized": "eat a soul when you hit an enemy with an open weakness",
+      "ranges": []
+    },
+    {
+      "text": "(80-100)% of damage taken from enemies with an Open Weakness Recouped as Life",
+      "normalized": "#% of damage taken from enemies with an open weakness recouped as life",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "unique reveal weakness art variation [1]",
+      "normalized": "unique reveal weakness art variation [1]",
+      "ranges": []
+    },
+    {
+      "text": "(20-25)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "(13-8)% less damage taken while on Low Life",
+      "normalized": "#% less damage taken while on low life",
+      "ranges": [
+        {
+          "min": 13,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "text": "(15-25)% increased Cooldown Recovery Rate",
+      "normalized": "#% increased cooldown recovery rate",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Reveal Weaknesses against Rare and Unique enemies",
+      "normalized": "reveal weaknesses against rare and unique enemies",
+      "ranges": []
+    },
+    {
+      "text": "Eat a Soul when you Hit an enemy with an Open Weakness",
+      "normalized": "eat a soul when you hit an enemy with an open weakness",
+      "ranges": []
+    },
+    {
+      "text": "(55-65)% of damage taken from enemies with an Open Weakness Recouped as Life and Energy Shield",
+      "normalized": "#% of damage taken from enemies with an open weakness recouped as life and energy shield",
+      "ranges": [
+        {
+          "min": 55,
+          "max": 65
+        }
+      ]
+    },
+    {
+      "text": "unique reveal weakness art variation [1]",
+      "normalized": "unique reveal weakness art variation [1]",
+      "ranges": []
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Burden_of_Leadership",
+  "fetchedAt": "2026-12-23T04:11:22.006Z",
+  "slug": "The_Burden_of_Leadership",
+  "unique": "The Burden of Leadership",
+  "kind": "fixed",
+  "modifierCount": 3,
+  "modifiers": [
+    {
+      "text": "Zarokh, the Temporal drops Sekhema's Resolve",
+      "normalized": "zarokh, the temporal drops sekhema's resolve",
+      "ranges": []
+    },
+    {
+      "text": "Rooms are unknown on the Trial Map",
+      "normalized": "rooms are unknown on the trial map",
+      "ranges": []
+    },
+    {
+      "text": "This item is destroyed when applied to a Trial",
+      "normalized": "this item is destroyed when applied to a trial",
+      "ranges": []
+    }
+  ]
+}

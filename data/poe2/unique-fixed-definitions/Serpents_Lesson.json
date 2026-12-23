@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Serpents_Lesson",
+  "fetchedAt": "2026-12-23T04:11:20.401Z",
+  "slug": "Serpents_Lesson",
+  "unique": "Serpents Lesson",
+  "kind": "fixed",
+  "modifierCount": 8,
+  "modifiers": [
+    {
+      "text": "+(60-100) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(60-100) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "You count as on Low Life while at 35% of maximum Mana or below",
+      "normalized": "you count as on low life while at 35% of maximum mana or below",
+      "ranges": []
+    },
+    {
+      "text": "You count as on Low Mana while at 35% of maximum Life or below",
+      "normalized": "you count as on low mana while at 35% of maximum life or below",
+      "ranges": []
+    },
+    {
+      "text": "+(60-100) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(60-100) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "You count as on Low Life while at 35% of maximum Mana or below",
+      "normalized": "you count as on low life while at 35% of maximum mana or below",
+      "ranges": []
+    },
+    {
+      "text": "You count as on Low Mana while at 35% of maximum Life or below",
+      "normalized": "you count as on low mana while at 35% of maximum life or below",
+      "ranges": []
+    }
+  ]
+}

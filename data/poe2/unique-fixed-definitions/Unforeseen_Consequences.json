@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Unforeseen_Consequences",
+  "fetchedAt": "2026-12-23T04:11:28.804Z",
+  "slug": "Unforeseen_Consequences",
+  "unique": "Unforeseen Consequences",
+  "kind": "fixed",
+  "modifierCount": 3,
+  "modifiers": [
+    {
+      "text": "Map contains (14-18) additional Abysses",
+      "normalized": "map contains # additional abysses",
+      "ranges": [
+        {
+          "min": 14,
+          "max": 18
+        }
+      ]
+    },
+    {
+      "text": "Map is overrun by the Abyssal",
+      "normalized": "map is overrun by the abyssal",
+      "ranges": []
+    },
+    {
+      "text": "map abyss tower augment quantity +% final from overrun unique tablet [-75]",
+      "normalized": "map abyss tower augment quantity +% final from overrun unique tablet [-75]",
+      "ranges": []
+    }
+  ]
+}

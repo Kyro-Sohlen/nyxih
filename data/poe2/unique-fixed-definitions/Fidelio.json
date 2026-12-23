@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Fidelio",
+  "fetchedAt": "2026-12-23T04:10:25.117Z",
+  "slug": "Fidelio",
+  "unique": "Fidelio",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(100-120)% increased Evasion and Energy Shield",
+      "normalized": "#% increased evasion and energy shield",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to Dexterity and Intelligence",
+      "normalized": "+# to dexterity and intelligence",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Chance to Deflect Hits is Lucky if Stealth has broken Recently",
+      "normalized": "chance to deflect hits is lucky if stealth has broken recently",
+      "ranges": []
+    },
+    {
+      "text": "Surprise enemies in your Presence when you break Stealth",
+      "normalized": "surprise enemies in your presence when you break stealth",
+      "ranges": []
+    },
+    {
+      "text": "Trigger Curtain Call when your Marks Activate",
+      "normalized": "trigger curtain call when your marks activate",
+      "ranges": []
+    },
+    {
+      "text": "spotlight marked targets and self while not in stealth [1]",
+      "normalized": "spotlight marked targets and self while not in stealth [1]",
+      "ranges": []
+    }
+  ]
+}

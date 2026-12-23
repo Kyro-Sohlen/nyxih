@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Hyrris_Ire",
+  "fetchedAt": "2026-12-23T04:10:09.091Z",
+  "slug": "Hyrris_Ire",
+  "unique": "Hyrris Ire",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(100-150)% increased Evasion Rating",
+      "normalized": "#% increased evasion rating",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "Gain (10-20)% of Damage as Extra Cold Damage",
+      "normalized": "gain #% of damage as extra cold damage",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(30-40) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "25% increased Freeze Duration on Enemies",
+      "normalized": "25% increased freeze duration on enemies",
+      "ranges": []
+    },
+    {
+      "text": "Evasion Rating is doubled if you have not been Hit Recently",
+      "normalized": "evasion rating is doubled if you have not been hit recently",
+      "ranges": []
+    }
+  ]
+}

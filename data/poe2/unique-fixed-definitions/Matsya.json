@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Matsya",
+  "fetchedAt": "2026-12-23T04:09:12.981Z",
+  "slug": "Matsya",
+  "unique": "Matsya",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "Adds (6-9) to (10-15) Cold Damage",
+      "normalized": "adds # to # cold damage",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 9
+        },
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Adds 1 to (19-29) Lightning Damage",
+      "normalized": "adds 1 to # lightning damage",
+      "ranges": [
+        {
+          "min": 19,
+          "max": 29
+        }
+      ]
+    },
+    {
+      "text": "+(3-5)% to Critical Hit Chance",
+      "normalized": "+#% to critical hit chance",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "text": "(15-20)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(25-40)% increased Mana Regeneration Rate",
+      "normalized": "#% increased mana regeneration rate",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "Skills reserve 50% less Spirit",
+      "normalized": "skills reserve 50% less spirit",
+      "ranges": []
+    }
+  ]
+}

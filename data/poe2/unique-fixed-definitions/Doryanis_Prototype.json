@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Doryanis_Prototype",
+  "fetchedAt": "2026-12-23T04:09:57.326Z",
+  "slug": "Doryanis_Prototype",
+  "unique": "Doryanis Prototype",
+  "kind": "fixed",
+  "modifierCount": 10,
+  "modifiers": [
+    {
+      "text": "(50-100)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(60-80) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "+100% of Armour also applies to Lightning Damage",
+      "normalized": "+100% of armour also applies to lightning damage",
+      "ranges": []
+    },
+    {
+      "text": "Enemies in your Presence have Lightning Resistance equal to yours",
+      "normalized": "enemies in your presence have lightning resistance equal to yours",
+      "ranges": []
+    },
+    {
+      "text": "Lightning Resistance does not affect Lightning damage taken",
+      "normalized": "lightning resistance does not affect lightning damage taken",
+      "ranges": []
+    },
+    {
+      "text": "(50-100)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(60-80) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "+100% of Armour also applies to Lightning Damage",
+      "normalized": "+100% of armour also applies to lightning damage",
+      "ranges": []
+    },
+    {
+      "text": "Lightning Resistance does not affect Lightning damage taken",
+      "normalized": "lightning resistance does not affect lightning damage taken",
+      "ranges": []
+    },
+    {
+      "text": "Enemies in your Presence have Lightning Resistance equal to yours",
+      "normalized": "enemies in your presence have lightning resistance equal to yours",
+      "ranges": []
+    }
+  ]
+}

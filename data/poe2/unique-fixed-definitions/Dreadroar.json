@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Dreadroar",
+  "fetchedAt": "2026-12-23T04:10:36.448Z",
+  "slug": "Dreadroar",
+  "unique": "Dreadroar",
+  "kind": "fixed",
+  "modifierCount": 7,
+  "modifiers": [
+    {
+      "text": "Adds (8-13) to (17-22) Physical Damage to Attacks",
+      "normalized": "adds # to # physical damage to attacks",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 13
+        },
+        {
+          "min": 17,
+          "max": 22
+        }
+      ]
+    },
+    {
+      "text": "(30-40)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "+(60-80) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "(30-40)% increased Stun Buildup",
+      "normalized": "#% increased stun buildup",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "Lose all Rage when you use a Warcry to empower 1 additional Attack per 15 Rage Lost",
+      "normalized": "lose all rage when you use a warcry to empower 1 additional attack per 15 rage lost",
+      "ranges": []
+    },
+    {
+      "text": "Recover 1% of maximum Life per maximum Rage over 4 seconds when you Warcry while at maximum Rage",
+      "normalized": "recover 1% of maximum life per maximum rage over 4 seconds when you warcry while at maximum rage",
+      "ranges": []
+    },
+    {
+      "text": "Feral",
+      "normalized": "feral",
+      "ranges": []
+    }
+  ]
+}

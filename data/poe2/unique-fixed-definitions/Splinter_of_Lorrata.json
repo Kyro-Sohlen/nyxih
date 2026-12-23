@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Splinter_of_Lorrata",
+  "fetchedAt": "2026-12-23T04:09:14.574Z",
+  "slug": "Splinter_of_Lorrata",
+  "unique": "Splinter of Lorrata",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "Adds (2-3) to (6-8) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        },
+        {
+          "min": 6,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "text": "Deal no Elemental Damage",
+      "normalized": "deal no elemental damage",
+      "ranges": []
+    },
+    {
+      "text": "20% increased Melee Strike Range with this weapon",
+      "normalized": "20% increased melee strike range with this weapon",
+      "ranges": []
+    },
+    {
+      "text": "Poison inflicted with this weapon is Necrotic",
+      "normalized": "poison inflicted with this weapon is necrotic",
+      "ranges": []
+    },
+    {
+      "text": "Always Poison on Hit with this weapon",
+      "normalized": "always poison on hit with this weapon",
+      "ranges": []
+    }
+  ]
+}

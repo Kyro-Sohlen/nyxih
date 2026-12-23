@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Freedom_of_Faith",
+  "fetchedAt": "2026-12-23T04:11:27.338Z",
+  "slug": "Freedom_of_Faith",
+  "unique": "Freedom of Faith",
+  "kind": "fixed",
+  "modifierCount": 2,
+  "modifiers": [
+    {
+      "text": "Favours at Ritual Altars in Area costs (10-15)% increased Tribute",
+      "normalized": "favours at ritual altars in area costs #% increased tribute",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Can Reroll Favours at Ritual Altars in your Maps twice as many times",
+      "normalized": "can reroll favours at ritual altars in your maps twice as many times",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Wondertrap",
+  "fetchedAt": "2026-12-23T04:09:40.053Z",
+  "slug": "Wondertrap",
+  "unique": "Wondertrap",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(10-20)% increased Movement Speed",
+      "normalized": "#% increased movement speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(30-50) to maximum Energy Shield",
+      "normalized": "+# to maximum energy shield",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "50% increased Rarity of Items found when on Low Life",
+      "normalized": "50% increased rarity of items found when on low life",
+      "ranges": []
+    }
+  ]
+}

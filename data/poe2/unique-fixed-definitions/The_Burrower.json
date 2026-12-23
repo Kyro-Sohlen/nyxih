@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Burrower",
+  "fetchedAt": "2026-12-23T04:10:46.437Z",
+  "slug": "The_Burrower",
+  "unique": "The Burrower",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "-10% to Cold Resistance",
+      "normalized": "-10% to cold resistance",
+      "ranges": []
+    },
+    {
+      "text": "+(20-30)% to Lightning Resistance",
+      "normalized": "+#% to lightning resistance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(30-50)% increased Mana Regeneration Rate",
+      "normalized": "#% increased mana regeneration rate",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Lightning Damage of Enemies Hitting you is Unlucky",
+      "normalized": "lightning damage of enemies hitting you is unlucky",
+      "ranges": []
+    }
+  ]
+}

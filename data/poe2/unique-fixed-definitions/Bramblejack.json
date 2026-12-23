@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Bramblejack",
+  "fetchedAt": "2026-12-23T04:09:46.467Z",
+  "slug": "Bramblejack",
+  "unique": "Bramblejack",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(60-100) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(60-100) to Stun Threshold",
+      "normalized": "+# to stun threshold",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "Cannot Evade Enemy Attacks",
+      "normalized": "cannot evade enemy attacks",
+      "ranges": []
+    },
+    {
+      "text": "250% of Melee Physical Damage taken reflected to Attacker",
+      "normalized": "250% of melee physical damage taken reflected to attacker",
+      "ranges": []
+    },
+    {
+      "text": "Regenerate 5% of maximum Life per second while Surrounded",
+      "normalized": "regenerate 5% of maximum life per second while surrounded",
+      "ranges": []
+    }
+  ]
+}

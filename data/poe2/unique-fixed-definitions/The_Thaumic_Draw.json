@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Thaumic_Draw",
+  "fetchedAt": "2026-12-23T04:10:56.723Z",
+  "slug": "The_Thaumic_Draw",
+  "unique": "The Thaumic Draw",
+  "kind": "fixed",
+  "modifierCount": 7,
+  "modifiers": [
+    {
+      "text": "+(150-250) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 250
+        }
+      ]
+    },
+    {
+      "text": "(10-16)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 16
+        }
+      ]
+    },
+    {
+      "text": "Leeches (8-10)% of Physical Damage as Mana",
+      "normalized": "leeches #% of physical damage as mana",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "(80-100)% increased Mana Recovery from Flasks",
+      "normalized": "#% increased mana recovery from flasks",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "Benefits granted by Archmage also apply to Attacks",
+      "normalized": "benefits granted by archmage also apply to attacks",
+      "ranges": []
+    },
+    {
+      "text": "Mana Leech recovers based on Lightning Damage as well as Physical Damage",
+      "normalized": "mana leech recovers based on lightning damage as well as physical damage",
+      "ranges": []
+    },
+    {
+      "text": "Benefits granted by Mana Tempest also apply to Attacks",
+      "normalized": "benefits granted by mana tempest also apply to attacks",
+      "ranges": []
+    }
+  ]
+}

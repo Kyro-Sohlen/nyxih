@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Carrion_Call",
+  "fetchedAt": "2026-12-23T04:11:20.077Z",
+  "slug": "Carrion_Call",
+  "unique": "Carrion Call",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(30-40) to maximum Energy Shield",
+      "normalized": "+# to maximum energy shield",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "Minions have (20-30)% increased maximum Life",
+      "normalized": "minions have #% increased maximum life",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Mana Regeneration Rate",
+      "normalized": "#% increased mana regeneration rate",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Minions deal (20-30)% increased Damage",
+      "normalized": "minions deal #% increased damage",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Minions' Resistances are equal to yours",
+      "normalized": "minions' resistances are equal to yours",
+      "ranges": []
+    }
+  ]
+}

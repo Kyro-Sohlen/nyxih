@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Deaths_Hand",
+  "fetchedAt": "2026-12-23T04:09:11.377Z",
+  "slug": "Deaths_Hand",
+  "unique": "Deaths Hand",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(30-50)% increased Spirit",
+      "normalized": "#% increased spirit",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Minions have (30-15)% reduced maximum Life",
+      "normalized": "minions have #% reduced maximum life",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Gain Unholy Might for 10 seconds when your Minions Revive",
+      "normalized": "gain unholy might for 10 seconds when your minions revive",
+      "ranges": []
+    },
+    {
+      "text": "Your Minions Gain Unholy Might for 10 seconds when they Revive",
+      "normalized": "your minions gain unholy might for 10 seconds when they revive",
+      "ranges": []
+    },
+    {
+      "text": "All Damage dealt by Minions Contributes to Freeze Buildup",
+      "normalized": "all damage dealt by minions contributes to freeze buildup",
+      "ranges": []
+    },
+    {
+      "text": "Minions Revive (15-25)% faster",
+      "normalized": "minions revive #% faster",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    }
+  ]
+}

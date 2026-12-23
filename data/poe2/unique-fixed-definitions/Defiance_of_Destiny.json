@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Defiance_of_Destiny",
+  "fetchedAt": "2026-12-23T04:10:34.179Z",
+  "slug": "Defiance_of_Destiny",
+  "unique": "Defiance of Destiny",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(6-10)% increased maximum Life",
+      "normalized": "#% increased maximum life",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(25-40)% increased Mana Regeneration Rate",
+      "normalized": "#% increased mana regeneration rate",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "Recover (20-30)% of Missing Life before being Hit by an Enemy",
+      "normalized": "recover #% of missing life before being hit by an enemy",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    }
+  ]
+}

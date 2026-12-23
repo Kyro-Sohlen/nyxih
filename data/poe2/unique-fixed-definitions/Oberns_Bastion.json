@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Oberns_Bastion",
+  "fetchedAt": "2026-12-23T04:09:41.999Z",
+  "slug": "Oberns_Bastion",
+  "unique": "Oberns Bastion",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(150-200)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "(20-25) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "200% increased Stun Recovery",
+      "normalized": "200% increased stun recovery",
+      "ranges": []
+    },
+    {
+      "text": "(30-50)% reduced Chill Duration on you",
+      "normalized": "#% reduced chill duration on you",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "(30-50)% reduced Freeze Duration on you",
+      "normalized": "#% reduced freeze duration on you",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "(30-50)% reduced Shock duration on you",
+      "normalized": "#% reduced shock duration on you",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    }
+  ]
+}

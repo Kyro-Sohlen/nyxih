@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Bluetongue",
+  "fetchedAt": "2026-12-23T04:08:48.326Z",
+  "slug": "Bluetongue",
+  "unique": "Bluetongue",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "Adds (6-8) to (10-12) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 8
+        },
+        {
+          "min": 10,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "text": "+10% to Critical Hit Chance",
+      "normalized": "+10% to critical hit chance",
+      "ranges": []
+    },
+    {
+      "text": "10% increased Attack Speed",
+      "normalized": "10% increased attack speed",
+      "ranges": []
+    },
+    {
+      "text": "Insufficient Mana doesn't prevent your Sword Skills",
+      "normalized": "insufficient mana doesn't prevent your sword skills",
+      "ranges": []
+    },
+    {
+      "text": "100% increased Damage while on Low Mana",
+      "normalized": "100% increased damage while on low mana",
+      "ranges": []
+    },
+    {
+      "text": "bluetongue sword glows blue [1]",
+      "normalized": "bluetongue sword glows blue [1]",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Solerais_Radiance",
+  "fetchedAt": "2026-12-23T04:11:00.584Z",
+  "slug": "Solerais_Radiance",
+  "unique": "Solerais Radiance",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "+(30-50)% to Fire Resistance",
+      "normalized": "+#% to fire resistance",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "(10-20)% increased Light Radius",
+      "normalized": "#% increased light radius",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Ignites you inflict on Blinded targets deal Damage (80-100)% faster",
+      "normalized": "ignites you inflict on blinded targets deal damage #% faster",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "Targets Blinded by you cannot inflict Damaging Ailments",
+      "normalized": "targets blinded by you cannot inflict damaging ailments",
+      "ranges": []
+    }
+  ]
+}

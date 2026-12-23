@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Ventors_Gamble",
+  "fetchedAt": "2026-12-23T04:10:52.878Z",
+  "slug": "Ventors_Gamble",
+  "unique": "Ventors Gamble",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "+(0-80) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "+(0-20) to Spirit",
+      "normalized": "+# to spirit",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(25--25)% reduced Rarity of Items found",
+      "normalized": "#% reduced rarity of items found",
+      "ranges": [
+        {
+          "min": 25,
+          "max": -25
+        }
+      ]
+    },
+    {
+      "text": "(-40-40)% to Fire Resistance",
+      "normalized": "#% to fire resistance",
+      "ranges": [
+        {
+          "min": -40,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "(-40-40)% to Cold Resistance",
+      "normalized": "#% to cold resistance",
+      "ranges": [
+        {
+          "min": -40,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "(-40-40)% to Lightning Resistance",
+      "normalized": "#% to lightning resistance",
+      "ranges": [
+        {
+          "min": -40,
+          "max": 40
+        }
+      ]
+    }
+  ]
+}

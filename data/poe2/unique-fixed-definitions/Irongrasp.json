@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Irongrasp",
+  "fetchedAt": "2026-12-23T04:09:58.600Z",
+  "slug": "Irongrasp",
+  "unique": "Irongrasp",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(100-150)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "+100 to Strength",
+      "normalized": "+100 to strength",
+      "ranges": []
+    },
+    {
+      "text": "+(100-150) to Stun Threshold",
+      "normalized": "+# to stun threshold",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "Iron Grip",
+      "normalized": "iron grip",
+      "ranges": []
+    },
+    {
+      "text": "Iron Will",
+      "normalized": "iron will",
+      "ranges": []
+    }
+  ]
+}

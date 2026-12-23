@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Font_of_Power",
+  "fetchedAt": "2026-12-23T04:09:09.472Z",
+  "slug": "Font_of_Power",
+  "unique": "Font of Power",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(30-50)% increased Spirit",
+      "normalized": "#% increased spirit",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "+(40-60) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Mana Regeneration Rate",
+      "normalized": "#% increased mana regeneration rate",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "When a Party Member in your Presence Casts a Spell, you Sacrifice 20% of Mana and they Leech that Mana",
+      "normalized": "when a party member in your presence casts a spell, you sacrifice 20% of mana and they leech that mana",
+      "ranges": []
+    }
+  ]
+}

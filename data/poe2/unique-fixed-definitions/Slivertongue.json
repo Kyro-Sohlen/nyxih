@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Slivertongue",
+  "fetchedAt": "2026-12-23T04:08:55.622Z",
+  "slug": "Slivertongue",
+  "unique": "Slivertongue",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "Adds (40-48) to (65-72) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 48
+        },
+        {
+          "min": 65,
+          "max": 72
+        }
+      ]
+    },
+    {
+      "text": "+(4-6)% to Critical Hit Chance",
+      "normalized": "+#% to critical hit chance",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "text": "Leeches (5-8)% of Physical Damage as Life",
+      "normalized": "leeches #% of physical damage as life",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "text": "Leeches (4-7)% of Physical Damage as Mana",
+      "normalized": "leeches #% of physical damage as mana",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 7
+        }
+      ]
+    },
+    {
+      "text": "Arrows Fork",
+      "normalized": "arrows fork",
+      "ranges": []
+    },
+    {
+      "text": "Arrows Pierce all targets after Forking",
+      "normalized": "arrows pierce all targets after forking",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Trenchtimbre",
+  "fetchedAt": "2026-12-23T04:08:50.240Z",
+  "slug": "Trenchtimbre",
+  "unique": "Trenchtimbre",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "Adds (13-15) to (22-25) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 13,
+          "max": 15
+        },
+        {
+          "min": 22,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+(1-2) to Level of all Minion Skills",
+      "normalized": "+# to level of all minion skills",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "text": "Increases and Reductions to Minion Attack Speed also affect you",
+      "normalized": "increases and reductions to minion attack speed also affect you",
+      "ranges": []
+    }
+  ]
+}

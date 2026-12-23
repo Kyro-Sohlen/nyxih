@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Stalwart_Ode",
+  "fetchedAt": "2026-12-23T04:11:25.404Z",
+  "slug": "Stalwart_Ode",
+  "unique": "Stalwart Ode",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(80-120) to maximum Energy Shield",
+      "normalized": "+# to maximum energy shield",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "(80-120)% increased Evasion Rating",
+      "normalized": "#% increased evasion rating",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "+(10-15)% to all Elemental Resistances",
+      "normalized": "+#% to all elemental resistances",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Prevent +(5-10)% of Damage from Deflected Hits while you have a Magic Barrier",
+      "normalized": "prevent +#% of damage from deflected hits while you have a magic barrier",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "Gain 1 Magic Barrier when you inflict Parried",
+      "normalized": "gain 1 magic barrier when you inflict parried",
+      "ranges": []
+    }
+  ]
+}

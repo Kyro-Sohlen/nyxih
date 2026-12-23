@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Reins_of_the_Lord",
+  "fetchedAt": "2026-12-23T04:10:40.961Z",
+  "slug": "Reins_of_the_Lord",
+  "unique": "Reins of the Lord",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(25-50)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "+(175-225) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 175,
+          "max": 225
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Magnitude of Bleeding you inflict",
+      "normalized": "#% increased magnitude of bleeding you inflict",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Losing Life causes you to gain that much Corrupted Blood",
+      "normalized": "losing life causes you to gain that much corrupted blood",
+      "ranges": []
+    },
+    {
+      "text": "(100-25)% reduced additional Life Loss from Corrupted Blood",
+      "normalized": "#% reduced additional life loss from corrupted blood",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "When Corrupted Blood reaches half your maximum Life, remove it to gain Petrified Blood",
+      "normalized": "when corrupted blood reaches half your maximum life, remove it to gain petrified blood",
+      "ranges": []
+    }
+  ]
+}

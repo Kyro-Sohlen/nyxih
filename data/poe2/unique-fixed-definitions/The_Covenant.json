@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Covenant",
+  "fetchedAt": "2026-12-23T04:09:57.655Z",
+  "slug": "The_Covenant",
+  "unique": "The Covenant",
+  "kind": "fixed",
+  "modifierCount": 7,
+  "modifiers": [
+    {
+      "text": "(100-150)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "+(100-150) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "10% of Spell Damage Leeched as Life",
+      "normalized": "10% of spell damage leeched as life",
+      "ranges": []
+    },
+    {
+      "text": "Skills Gain 100% of Mana Cost as Extra Life Cost",
+      "normalized": "skills gain 100% of mana cost as extra life cost",
+      "ranges": []
+    },
+    {
+      "text": "Skills Gain 100% of Mana Cost as Extra Life Cost",
+      "normalized": "skills gain 100% of mana cost as extra life cost",
+      "ranges": []
+    },
+    {
+      "text": "10% of Spell Damage Leeched as Life",
+      "normalized": "10% of spell damage leeched as life",
+      "ranges": []
+    },
+    {
+      "text": "+(100-150) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    }
+  ]
+}

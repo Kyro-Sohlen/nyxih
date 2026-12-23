@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Melting_Maelstrom",
+  "fetchedAt": "2026-12-23T04:10:29.965Z",
+  "slug": "Melting_Maelstrom",
+  "unique": "Melting Maelstrom",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "Effect is not removed when Unreserved Mana is Filled",
+      "normalized": "effect is not removed when unreserved mana is filled",
+      "ranges": []
+    },
+    {
+      "text": "(200-250)% increased Duration",
+      "normalized": "#% increased duration",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 250
+        }
+      ]
+    },
+    {
+      "text": "Every 3 seconds during Effect, deal 100% of Mana spent in those seconds as Chaos Damage to Enemies within 3 metres",
+      "normalized": "every 3 seconds during effect, deal 100% of mana spent in those seconds as chaos damage to enemies within 3 metres",
+      "ranges": []
+    },
+    {
+      "text": "Deals 25% of current Mana as Chaos Damage to you when Effect ends",
+      "normalized": "deals 25% of current mana as chaos damage to you when effect ends",
+      "ranges": []
+    }
+  ]
+}

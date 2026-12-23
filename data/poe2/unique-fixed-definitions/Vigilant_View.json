@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Vigilant_View",
+  "fetchedAt": "2026-12-23T04:10:48.689Z",
+  "slug": "Vigilant_View",
+  "unique": "Vigilant View",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "+(100-150) to Accuracy Rating",
+      "normalized": "+# to accuracy rating",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "+(100-150) to Evasion Rating",
+      "normalized": "+# to evasion rating",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "(10-20)% increased Rarity of Items found",
+      "normalized": "#% increased rarity of items found",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Enemies have an Accuracy Penalty against you based on Distance",
+      "normalized": "enemies have an accuracy penalty against you based on distance",
+      "ranges": []
+    },
+    {
+      "text": "Maximum Chance to Evade is 50%",
+      "normalized": "maximum chance to evade is 50%",
+      "ranges": []
+    }
+  ]
+}

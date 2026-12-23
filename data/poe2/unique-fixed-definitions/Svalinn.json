@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Svalinn",
+  "fetchedAt": "2026-12-23T04:11:08.214Z",
+  "slug": "Svalinn",
+  "unique": "Svalinn",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "+(50-100) to maximum Runic Ward",
+      "normalized": "+# to maximum runic ward",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "(200-300)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "Chance to Block Damage is Lucky",
+      "normalized": "chance to block damage is lucky",
+      "ranges": []
+    },
+    {
+      "text": "You take (0-20)% of damage from Blocked Hits",
+      "normalized": "you take #% of damage from blocked hits",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 20
+        }
+      ]
+    }
+  ]
+}

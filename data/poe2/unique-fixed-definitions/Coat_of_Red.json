@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Coat_of_Red",
+  "fetchedAt": "2026-12-23T04:09:46.780Z",
+  "slug": "Coat_of_Red",
+  "unique": "Coat of Red",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(80-100)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(80-100) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(75-150) to Stun Threshold",
+      "normalized": "+# to stun threshold",
+      "ranges": [
+        {
+          "min": 75,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "25% chance to be inflicted with Bleeding when Hit",
+      "normalized": "25% chance to be inflicted with bleeding when hit",
+      "ranges": []
+    }
+  ]
+}

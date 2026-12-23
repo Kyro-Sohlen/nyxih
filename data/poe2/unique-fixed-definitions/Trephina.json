@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Trephina",
+  "fetchedAt": "2026-12-23T04:09:05.323Z",
+  "slug": "Trephina",
+  "unique": "Trephina",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "Adds (12-15) to (22-25) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 12,
+          "max": 15
+        },
+        {
+          "min": 22,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "(10-15)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Causes (30-50)% increased Stun Buildup",
+      "normalized": "causes #% increased stun buildup",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Always deals Critical Hits against Heavy Stunned Enemies",
+      "normalized": "always deals critical hits against heavy stunned enemies",
+      "ranges": []
+    }
+  ]
+}

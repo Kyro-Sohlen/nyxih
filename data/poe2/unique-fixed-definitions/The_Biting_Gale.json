@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Biting_Gale",
+  "fetchedAt": "2026-12-23T04:09:55.738Z",
+  "slug": "The_Biting_Gale",
+  "unique": "The Biting Gale",
+  "kind": "fixed",
+  "modifierCount": 7,
+  "modifiers": [
+    {
+      "text": "(70-100)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 70,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(60-80) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "+(10-15)% to all Elemental Resistances",
+      "normalized": "+#% to all elemental resistances",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Deflect all Hits you take while you have Endurance Charges",
+      "normalized": "deflect all hits you take while you have endurance charges",
+      "ranges": []
+    },
+    {
+      "text": "-10% to amount of Damage Prevented by Deflection",
+      "normalized": "-10% to amount of damage prevented by deflection",
+      "ranges": []
+    },
+    {
+      "text": "Lose 1 Endurance Charge when you take Damage from a Deflected Hit",
+      "normalized": "lose 1 endurance charge when you take damage from a deflected hit",
+      "ranges": []
+    },
+    {
+      "text": "unique kingsguard endurance art variation [1]",
+      "normalized": "unique kingsguard endurance art variation [1]",
+      "ranges": []
+    }
+  ]
+}

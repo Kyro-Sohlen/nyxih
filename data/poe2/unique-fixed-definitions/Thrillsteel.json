@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Thrillsteel",
+  "fetchedAt": "2026-12-23T04:10:16.465Z",
+  "slug": "Thrillsteel",
+  "unique": "Thrillsteel",
+  "kind": "fixed",
+  "modifierCount": 1,
+  "modifiers": [
+    {
+      "text": "Onslaught",
+      "normalized": "onslaught",
+      "ranges": []
+    }
+  ]
+}

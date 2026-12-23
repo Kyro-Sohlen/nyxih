@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Essentia_Sanguis",
+  "fetchedAt": "2026-12-23T04:09:32.396Z",
+  "slug": "Essentia_Sanguis",
+  "unique": "Essentia Sanguis",
+  "kind": "fixed",
+  "modifierCount": 12,
+  "modifiers": [
+    {
+      "text": "(50-70)% increased Evasion and Energy Shield",
+      "normalized": "#% increased evasion and energy shield",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 70
+        }
+      ]
+    },
+    {
+      "text": "Adds 1 to (30-50) Lightning damage to Attacks",
+      "normalized": "adds 1 to # lightning damage to attacks",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "+(15-25) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "+(25-35)% to Lightning Resistance",
+      "normalized": "+#% to lightning resistance",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 35
+        }
+      ]
+    },
+    {
+      "text": "Life Leech is Converted to Energy Shield Leech",
+      "normalized": "life leech is converted to energy shield leech",
+      "ranges": []
+    },
+    {
+      "text": "(15-20)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Attacks Gain (17-21)% of Damage as Extra Lightning Damage",
+      "normalized": "attacks gain #% of damage as extra lightning damage",
+      "ranges": [
+        {
+          "min": 17,
+          "max": 21
+        }
+      ]
+    },
+    {
+      "text": "+2% to Maximum Lightning Resistance",
+      "normalized": "+2% to maximum lightning resistance",
+      "ranges": []
+    },
+    {
+      "text": "+(25-35)% to Lightning Resistance",
+      "normalized": "+#% to lightning resistance",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 35
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Cooldown Recovery Rate",
+      "normalized": "#% increased cooldown recovery rate",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Mana Leech effects also Recover Energy Shield",
+      "normalized": "mana leech effects also recover energy shield",
+      "ranges": []
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

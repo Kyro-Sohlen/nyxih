@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Seeing_Stars",
+  "fetchedAt": "2026-12-23T04:08:52.430Z",
+  "slug": "Seeing_Stars",
+  "unique": "Seeing Stars",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "Adds (24-31) to (36-46) Cold Damage",
+      "normalized": "adds # to # cold damage",
+      "ranges": [
+        {
+          "min": 24,
+          "max": 31
+        },
+        {
+          "min": 36,
+          "max": 46
+        }
+      ]
+    },
+    {
+      "text": "Adds (1-5) to (66-90) Lightning Damage",
+      "normalized": "adds # to # lightning damage",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 5
+        },
+        {
+          "min": 66,
+          "max": 90
+        }
+      ]
+    },
+    {
+      "text": "(10-20)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Energy Generation is doubled",
+      "normalized": "energy generation is doubled",
+      "ranges": []
+    }
+  ]
+}

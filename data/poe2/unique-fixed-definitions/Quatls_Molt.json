@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Quatls_Molt",
+  "fetchedAt": "2026-12-23T04:09:56.375Z",
+  "slug": "Quatls_Molt",
+  "unique": "Quatls Molt",
+  "kind": "fixed",
+  "modifierCount": 12,
+  "modifiers": [
+    {
+      "text": "(60-80)% increased Evasion Rating",
+      "normalized": "#% increased evasion rating",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "+(60-80) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "+(17-31)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 17,
+          "max": 31
+        }
+      ]
+    },
+    {
+      "text": "Gain Deflection Rating equal to (40-60)% of Evasion Rating",
+      "normalized": "gain deflection rating equal to #% of evasion rating",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "(10-20) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Cannot be Poisoned",
+      "normalized": "cannot be poisoned",
+      "ranges": []
+    },
+    {
+      "text": "(60-80)% increased Evasion Rating",
+      "normalized": "#% increased evasion rating",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "+(60-80) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "+(17-31)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 17,
+          "max": 31
+        }
+      ]
+    },
+    {
+      "text": "(10-20) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Cannot be Poisoned",
+      "normalized": "cannot be poisoned",
+      "ranges": []
+    },
+    {
+      "text": "Gain Deflection Rating equal to (40-60)% of Evasion Rating",
+      "normalized": "gain deflection rating equal to #% of evasion rating",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    }
+  ]
+}

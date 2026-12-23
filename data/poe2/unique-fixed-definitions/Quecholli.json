@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Quecholli",
+  "fetchedAt": "2026-12-23T04:09:06.921Z",
+  "slug": "Quecholli",
+  "unique": "Quecholli",
+  "kind": "fixed",
+  "modifierCount": 9,
+  "modifiers": [
+    {
+      "text": "(100-150)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "+(10-15) to all Attributes",
+      "normalized": "+# to all attributes",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Gain 30 Life per enemy killed",
+      "normalized": "gain 30 life per enemy killed",
+      "ranges": []
+    },
+    {
+      "text": "Hits with this Weapon have no Critical Damage Bonus",
+      "normalized": "hits with this weapon have no critical damage bonus",
+      "ranges": []
+    },
+    {
+      "text": "This Weapon's Critical Hit Chance is 100%",
+      "normalized": "this weapon's critical hit chance is 100%",
+      "ranges": []
+    },
+    {
+      "text": "+(10-15) to all Attributes",
+      "normalized": "+# to all attributes",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Gain 30 Life per enemy killed",
+      "normalized": "gain 30 life per enemy killed",
+      "ranges": []
+    },
+    {
+      "text": "(100-150)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "This Weapon's Critical Hit Chance is 100%",
+      "normalized": "this weapon's critical hit chance is 100%",
+      "ranges": []
+    }
+  ]
+}

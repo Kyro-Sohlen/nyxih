@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Changing_Seasons",
+  "fetchedAt": "2026-12-23T04:11:22.330Z",
+  "slug": "The_Changing_Seasons",
+  "unique": "The Changing Seasons",
+  "kind": "fixed",
+  "modifierCount": 3,
+  "modifiers": [
+    {
+      "text": "Zarokh, the Temporal drops Sandstorm Visage",
+      "normalized": "zarokh, the temporal drops sandstorm visage",
+      "ranges": []
+    },
+    {
+      "text": "Cannot restore Honour",
+      "normalized": "cannot restore honour",
+      "ranges": []
+    },
+    {
+      "text": "This item is destroyed when applied to a Trial",
+      "normalized": "this item is destroyed when applied to a trial",
+      "ranges": []
+    }
+  ]
+}

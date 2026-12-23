@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Nascent_Hope",
+  "fetchedAt": "2026-12-23T04:11:11.109Z",
+  "slug": "Nascent_Hope",
+  "unique": "Nascent Hope",
+  "kind": "fixed",
+  "modifierCount": 2,
+  "modifiers": [
+    {
+      "text": "(20-25)% Chance to gain a charge when you kill an enemy",
+      "normalized": "#% chance to gain a charge when you kill an enemy",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Energy Shield Recharge starts on use",
+      "normalized": "energy shield recharge starts on use",
+      "ranges": []
+    }
+  ]
+}

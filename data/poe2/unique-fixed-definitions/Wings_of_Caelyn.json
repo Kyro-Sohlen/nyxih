@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Wings_of_Caelyn",
+  "fetchedAt": "2026-12-23T04:10:10.366Z",
+  "slug": "Wings_of_Caelyn",
+  "unique": "Wings of Caelyn",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+20 to Armour",
+      "normalized": "+20 to armour",
+      "ranges": []
+    },
+    {
+      "text": "(5-15)% increased Rarity of Items found",
+      "normalized": "#% increased rarity of items found",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Gain 1 Rage on Melee Hit",
+      "normalized": "gain 1 rage on melee hit",
+      "ranges": []
+    },
+    {
+      "text": "Every Rage also grants 1% increased Stun Threshold",
+      "normalized": "every rage also grants 1% increased stun threshold",
+      "ranges": []
+    }
+  ]
+}

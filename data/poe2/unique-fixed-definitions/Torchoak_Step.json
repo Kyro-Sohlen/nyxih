@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Torchoak_Step",
+  "fetchedAt": "2026-12-23T04:09:42.958Z",
+  "slug": "Torchoak_Step",
+  "unique": "Torchoak Step",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(15-20)% increased Movement Speed",
+      "normalized": "#% increased movement speed",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(60-80)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "+(15-25)% to Fire Resistance",
+      "normalized": "+#% to fire resistance",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Totem Placement speed",
+      "normalized": "#% increased totem placement speed",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Totems gain Fire Thorns damage equal to (80-100)% of their maximum Life",
+      "normalized": "totems gain fire thorns damage equal to #% of their maximum life",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "Your Totems Ignite Enemies within a radius of 2 metres as though dealing Base Fire Damage equal to (160-200)% of their maximum Life",
+      "normalized": "your totems ignite enemies within a radius of 2 metres as though dealing base fire damage equal to #% of their maximum life",
+      "ranges": [
+        {
+          "min": 160,
+          "max": 200
+        }
+      ]
+    }
+  ]
+}

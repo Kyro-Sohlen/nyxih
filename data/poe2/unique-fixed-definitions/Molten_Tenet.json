@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Molten_Tenet",
+  "fetchedAt": "2026-12-23T04:11:00.259Z",
+  "slug": "Molten_Tenet",
+  "unique": "Molten Tenet",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "Gain 10% of Physical Damage as Extra Fire Damage",
+      "normalized": "gain 10% of physical damage as extra fire damage",
+      "ranges": []
+    },
+    {
+      "text": "+(10-20) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(25-50)% to Fire Resistance",
+      "normalized": "+#% to fire resistance",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "+(25-50)% of Armour also applies to Fire Damage",
+      "normalized": "+#% of armour also applies to fire damage",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Enemies in your Presence Gain 10% of their Physical Damage as Extra Fire Damage",
+      "normalized": "enemies in your presence gain 10% of their physical damage as extra fire damage",
+      "ranges": []
+    },
+    {
+      "text": "10% of Fire Damage prevented Recouped as Life",
+      "normalized": "10% of fire damage prevented recouped as life",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Bitterbloom",
+  "fetchedAt": "2026-12-23T04:09:48.384Z",
+  "slug": "Bitterbloom",
+  "unique": "Bitterbloom",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(50-100)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(50-100) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "50% increased Energy Shield Recharge Rate",
+      "normalized": "50% increased energy shield recharge rate",
+      "ranges": []
+    },
+    {
+      "text": "Energy Shield Recharge starts when you use a Mana Flask",
+      "normalized": "energy shield recharge starts when you use a mana flask",
+      "ranges": []
+    }
+  ]
+}

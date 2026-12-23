@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Blistering_Bond",
+  "fetchedAt": "2026-12-23T04:10:45.151Z",
+  "slug": "Blistering_Bond",
+  "unique": "Blistering Bond",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "+(40-60) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "+(20-30)% to Fire Resistance",
+      "normalized": "+#% to fire resistance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(-15--10)% to Cold Resistance",
+      "normalized": "#% to cold resistance",
+      "ranges": [
+        {
+          "min": -15,
+          "max": -10
+        }
+      ]
+    },
+    {
+      "text": "You take Fire Damage instead of Physical Damage from Bleeding",
+      "normalized": "you take fire damage instead of physical damage from bleeding",
+      "ranges": []
+    },
+    {
+      "text": "Fire Damage also Contributes to Bleeding Magnitude",
+      "normalized": "fire damage also contributes to bleeding magnitude",
+      "ranges": []
+    },
+    {
+      "text": "Bleeding you inflict deals Fire Damage instead of Physical Damage",
+      "normalized": "bleeding you inflict deals fire damage instead of physical damage",
+      "ranges": []
+    }
+  ]
+}

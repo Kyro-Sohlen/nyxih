@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Penance",
+  "fetchedAt": "2026-12-23T04:09:19.963Z",
+  "slug": "Penance",
+  "unique": "Penance",
+  "kind": "fixed",
+  "modifierCount": 7,
+  "modifiers": [
+    {
+      "text": "(250-300)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 250,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "(30-50)% increased Projectile Speed",
+      "normalized": "#% increased projectile speed",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "(30-20)% reduced Attack Speed",
+      "normalized": "#% reduced attack speed",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "You can apply +(10-15) Maximum Impales on targets",
+      "normalized": "you can apply +# maximum impales on targets",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Inactive Ammunition Skills Overload a bolt every second",
+      "normalized": "inactive ammunition skills overload a bolt every second",
+      "ranges": []
+    },
+    {
+      "text": "Enemies killed with this Weapon explode, dealing 1% of their maximum Life as Physical Damage per Impale on them to targets within 2 metres",
+      "normalized": "enemies killed with this weapon explode, dealing 1% of their maximum life as physical damage per impale on them to targets within 2 metres",
+      "ranges": []
+    },
+    {
+      "text": "current_number_of_attached_magma_pustules",
+      "normalized": "current_number_of_attached_magma_pustules",
+      "ranges": []
+    }
+  ]
+}

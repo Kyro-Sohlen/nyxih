@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Uhtreds_Chalice",
+  "fetchedAt": "2026-12-23T04:10:29.637Z",
+  "slug": "Uhtreds_Chalice",
+  "unique": "Uhtreds Chalice",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(200-300)% increased Amount Recovered",
+      "normalized": "#% increased amount recovered",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "70% reduced Recovery rate",
+      "normalized": "70% reduced recovery rate",
+      "ranges": []
+    },
+    {
+      "text": "(60-50)% reduced maximum Charges",
+      "normalized": "#% reduced maximum charges",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Lose 5% Life per second while you have no Runic Ward during Effect",
+      "normalized": "lose 5% life per second while you have no runic ward during effect",
+      "ranges": []
+    },
+    {
+      "text": "Mana Recovery from Flasks can Overflow maximum Mana during Effect",
+      "normalized": "mana recovery from flasks can overflow maximum mana during effect",
+      "ranges": []
+    }
+  ]
+}

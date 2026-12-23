@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Death_Rush",
+  "fetchedAt": "2026-12-23T04:10:49.012Z",
+  "slug": "Death_Rush",
+  "unique": "Death Rush",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "+(75-125) to Accuracy Rating",
+      "normalized": "+# to accuracy rating",
+      "ranges": [
+        {
+          "min": 75,
+          "max": 125
+        }
+      ]
+    },
+    {
+      "text": "+(75-125) to Evasion Rating",
+      "normalized": "+# to evasion rating",
+      "ranges": [
+        {
+          "min": 75,
+          "max": 125
+        }
+      ]
+    },
+    {
+      "text": "Leech 5% of Physical Attack Damage as Life",
+      "normalized": "leech 5% of physical attack damage as life",
+      "ranges": []
+    },
+    {
+      "text": "You gain Onslaught for 4 seconds on Kill",
+      "normalized": "you gain onslaught for 4 seconds on kill",
+      "ranges": []
+    }
+  ]
+}

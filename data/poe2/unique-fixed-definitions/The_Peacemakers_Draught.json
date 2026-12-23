@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Peacemakers_Draught",
+  "fetchedAt": "2026-12-23T04:11:21.687Z",
+  "slug": "The_Peacemakers_Draught",
+  "unique": "The Peacemakers Draught",
+  "kind": "fixed",
+  "modifierCount": 3,
+  "modifiers": [
+    {
+      "text": "Zarokh, the Temporal drops 1 additional Baryas",
+      "normalized": "zarokh, the temporal drops 1 additional baryas",
+      "ranges": []
+    },
+    {
+      "text": "Your Armour, Evasion and Energy Shield are zero",
+      "normalized": "your armour, evasion and energy shield are zero",
+      "ranges": []
+    },
+    {
+      "text": "This item is destroyed when applied to a Trial",
+      "normalized": "this item is destroyed when applied to a trial",
+      "ranges": []
+    }
+  ]
+}

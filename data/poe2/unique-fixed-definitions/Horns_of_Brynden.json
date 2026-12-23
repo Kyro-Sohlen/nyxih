@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Horns_of_Brynden",
+  "fetchedAt": "2026-12-23T04:10:10.687Z",
+  "slug": "Horns_of_Brynden",
+  "unique": "Horns of Brynden",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+20 to Armour",
+      "normalized": "+20 to armour",
+      "ranges": []
+    },
+    {
+      "text": "(5-15)% increased Rarity of Items found",
+      "normalized": "#% increased rarity of items found",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Every Rage also grants 1% increased Armour",
+      "normalized": "every rage also grants 1% increased armour",
+      "ranges": []
+    },
+    {
+      "text": "Gain 1 Rage on Melee Hit",
+      "normalized": "gain 1 rage on melee hit",
+      "ranges": []
+    }
+  ]
+}

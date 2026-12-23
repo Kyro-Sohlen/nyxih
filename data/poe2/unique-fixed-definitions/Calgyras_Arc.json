@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Calgyras_Arc",
+  "fetchedAt": "2026-12-23T04:11:25.727Z",
+  "slug": "Calgyras_Arc",
+  "unique": "Calgyras Arc",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(60-100)% increased Evasion Rating",
+      "normalized": "#% increased evasion rating",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(60-100) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Infinite Parry Range",
+      "normalized": "infinite parry range",
+      "ranges": []
+    },
+    {
+      "text": "50% increased Parried Debuff Duration",
+      "normalized": "50% increased parried debuff duration",
+      "ranges": []
+    },
+    {
+      "text": "parry skill art variation from item [1]",
+      "normalized": "parry skill art variation from item [1]",
+      "ranges": []
+    }
+  ]
+}

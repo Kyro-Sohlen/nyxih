@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Brain_Rattler",
+  "fetchedAt": "2026-12-23T04:09:05.644Z",
+  "slug": "Brain_Rattler",
+  "unique": "Brain Rattler",
+  "kind": "fixed",
+  "modifierCount": 3,
+  "modifiers": [
+    {
+      "text": "Adds 1 to (110-115) Lightning Damage",
+      "normalized": "adds 1 to # lightning damage",
+      "ranges": [
+        {
+          "min": 110,
+          "max": 115
+        }
+      ]
+    },
+    {
+      "text": "(10-15)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "All damage with this Weapon causes Electrocution buildup",
+      "normalized": "all damage with this weapon causes electrocution buildup",
+      "ranges": []
+    }
+  ]
+}

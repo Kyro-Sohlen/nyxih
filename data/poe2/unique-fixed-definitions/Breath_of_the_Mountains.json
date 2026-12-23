@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Breath_of_the_Mountains",
+  "fetchedAt": "2026-12-23T04:11:09.825Z",
+  "slug": "Breath_of_the_Mountains",
+  "unique": "Breath of the Mountains",
+  "kind": "fixed",
+  "modifierCount": 2,
+  "modifiers": [
+    {
+      "text": "(15-10)% reduced Charges per use",
+      "normalized": "#% reduced charges per use",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "Grants a Power Charge on use",
+      "normalized": "grants a power charge on use",
+      "ranges": []
+    }
+  ]
+}

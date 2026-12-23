@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Ervigs_Cane",
+  "fetchedAt": "2026-12-23T04:08:58.844Z",
+  "slug": "Ervigs_Cane",
+  "unique": "Ervigs Cane",
+  "kind": "fixed",
+  "modifierCount": 8,
+  "modifiers": [
+    {
+      "text": "+20 Strength Requirement",
+      "normalized": "+20 strength requirement",
+      "ranges": []
+    },
+    {
+      "text": "(49-61)% more Spell Physical Damage",
+      "normalized": "#% more spell physical damage",
+      "ranges": [
+        {
+          "min": 49,
+          "max": 61
+        }
+      ]
+    },
+    {
+      "text": "(5-10)% increased Cast Speed",
+      "normalized": "#% increased cast speed",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "(70-100)% increased Stun Buildup",
+      "normalized": "#% increased stun buildup",
+      "ranges": [
+        {
+          "min": 70,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "(10-20)% increased Area of Effect",
+      "normalized": "#% increased area of effect",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Cannot be Light Stunned while Channeling",
+      "normalized": "cannot be light stunned while channeling",
+      "ranges": []
+    },
+    {
+      "text": "Enemies you Heavy Stun are permanently Crushed",
+      "normalized": "enemies you heavy stun are permanently crushed",
+      "ranges": []
+    },
+    {
+      "text": "Enemies you Hinder are Dazed",
+      "normalized": "enemies you hinder are dazed",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Lioneyes_Glare",
+  "fetchedAt": "2026-12-23T04:08:56.935Z",
+  "slug": "Lioneyes_Glare",
+  "unique": "Lioneyes Glare",
+  "kind": "fixed",
+  "modifierCount": 8,
+  "modifiers": [
+    {
+      "text": "(150-240)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 240
+        }
+      ]
+    },
+    {
+      "text": "+(300-500) to Accuracy Rating",
+      "normalized": "+# to accuracy rating",
+      "ranges": [
+        {
+          "min": 300,
+          "max": 500
+        }
+      ]
+    },
+    {
+      "text": "10% increased Attack Speed",
+      "normalized": "10% increased attack speed",
+      "ranges": []
+    },
+    {
+      "text": "+(20-30) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+2 metres to Dodge Roll distance if you haven't Dodge Rolled Recently",
+      "normalized": "+2 metres to dodge roll distance if you haven't dodge rolled recently",
+      "ranges": []
+    },
+    {
+      "text": "-1 metre to Dodge Roll distance if you've Dodge Rolled Recently",
+      "normalized": "-1 metre to dodge roll distance if you've dodge rolled recently",
+      "ranges": []
+    },
+    {
+      "text": "Repeatable Attacks with this Bow Repeat +2 times if no enemies are in your Presence",
+      "normalized": "repeatable attacks with this bow repeat +2 times if no enemies are in your presence",
+      "ranges": []
+    },
+    {
+      "text": "enable lioneyes glow task [1]",
+      "normalized": "enable lioneyes glow task [1]",
+      "ranges": []
+    }
+  ]
+}

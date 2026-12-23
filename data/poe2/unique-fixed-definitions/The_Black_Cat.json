@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Black_Cat",
+  "fetchedAt": "2026-12-23T04:11:12.404Z",
+  "slug": "The_Black_Cat",
+  "unique": "The Black Cat",
+  "kind": "fixed",
+  "modifierCount": 2,
+  "modifiers": [
+    {
+      "text": "(10-20)% increased Duration",
+      "normalized": "#% increased duration",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Lightning Damage of Enemies Hitting you is Unlucky during effect",
+      "normalized": "lightning damage of enemies hitting you is unlucky during effect",
+      "ranges": []
+    }
+  ]
+}

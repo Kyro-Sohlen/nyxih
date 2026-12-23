@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Nightscale",
+  "fetchedAt": "2026-12-23T04:09:31.116Z",
+  "slug": "Nightscale",
+  "unique": "Nightscale",
+  "kind": "fixed",
+  "modifierCount": 13,
+  "modifiers": [
+    {
+      "text": "(60-100)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "(30-40)% increased Critical Hit Chance",
+      "normalized": "#% increased critical hit chance",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(20-30)% to Cold Resistance",
+      "normalized": "+#% to cold resistance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently",
+      "normalized": "100% increased mana regeneration rate if you've dealt a critical hit recently",
+      "ranges": []
+    },
+    {
+      "text": "(15-25)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "(40-60)% increased Critical Hit Chance",
+      "normalized": "#% increased critical hit chance",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "+2% to Maximum Cold Resistance",
+      "normalized": "+2% to maximum cold resistance",
+      "ranges": []
+    },
+    {
+      "text": "+(20-30)% to Cold Resistance",
+      "normalized": "+#% to cold resistance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "You have no Mana Regeneration",
+      "normalized": "you have no mana regeneration",
+      "ranges": []
+    },
+    {
+      "text": "15% increased Cooldown Recovery Rate",
+      "normalized": "15% increased cooldown recovery rate",
+      "ranges": []
+    },
+    {
+      "text": "100% increased amount of Mana Leeched if you've dealt a Critical Hit Recently",
+      "normalized": "100% increased amount of mana leeched if you've dealt a critical hit recently",
+      "ranges": []
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

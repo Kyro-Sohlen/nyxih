@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Skysliver",
+  "fetchedAt": "2026-12-23T04:09:15.529Z",
+  "slug": "Skysliver",
+  "unique": "Skysliver",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "No Physical Damage",
+      "normalized": "no physical damage",
+      "ranges": []
+    },
+    {
+      "text": "Adds 1 to (80-120) Lightning Damage",
+      "normalized": "adds 1 to # lightning damage",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "(15-30)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(50-100)% increased chance to Shock",
+      "normalized": "#% increased chance to shock",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "Rolls only the minimum or maximum Damage value for each Damage Type",
+      "normalized": "rolls only the minimum or maximum damage value for each damage type",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Mist_Whisper",
+  "fetchedAt": "2026-12-23T04:09:18.367Z",
+  "slug": "Mist_Whisper",
+  "unique": "Mist Whisper",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "Adds (8-10) to (13-15) Cold Damage",
+      "normalized": "adds # to # cold damage",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 10
+        },
+        {
+          "min": 13,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Gain 5 Mana per enemy killed",
+      "normalized": "gain 5 mana per enemy killed",
+      "ranges": []
+    },
+    {
+      "text": "(30-50)% increased Freeze Buildup",
+      "normalized": "#% increased freeze buildup",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "30% increased Chill Duration on Enemies",
+      "normalized": "30% increased chill duration on enemies",
+      "ranges": []
+    },
+    {
+      "text": "Attacks Chain 2 additional times",
+      "normalized": "attacks chain 2 additional times",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Wandering_Reliquary",
+  "fetchedAt": "2026-12-23T04:09:53.511Z",
+  "slug": "Wandering_Reliquary",
+  "unique": "Wandering Reliquary",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(50-100)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(40-60) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(60-80) to Stun Threshold",
+      "normalized": "+# to stun threshold",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "50% of Physical Damage prevented Recouped as Life",
+      "normalized": "50% of physical damage prevented recouped as life",
+      "ranges": []
+    }
+  ]
+}

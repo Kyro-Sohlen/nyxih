@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Idle_Hands",
+  "fetchedAt": "2026-12-23T04:09:27.600Z",
+  "slug": "Idle_Hands",
+  "unique": "Idle Hands",
+  "kind": "fixed",
+  "modifierCount": 25,
+  "modifiers": [
+    {
+      "text": "+(30-50) to Evasion Rating",
+      "normalized": "+# to evasion rating",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "+(30-50) to maximum Energy Shield",
+      "normalized": "+# to maximum energy shield",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "+(15-25) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "You count as on Full Mana while at 90% of maximum Mana or above",
+      "normalized": "you count as on full mana while at 90% of maximum mana or above",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Skill Speed while on Full Mana",
+      "normalized": "12% increased skill speed while on full mana",
+      "ranges": []
+    },
+    {
+      "text": "(40-60)% increased Evasion Rating",
+      "normalized": "#% increased evasion rating",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "You count as on Full Mana while at 90% of maximum Mana or above",
+      "normalized": "you count as on full mana while at 90% of maximum mana or above",
+      "ranges": []
+    },
+    {
+      "text": "25% increased Attack Speed while on Full Mana",
+      "normalized": "25% increased attack speed while on full mana",
+      "ranges": []
+    },
+    {
+      "text": "+(15-25) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "+(60-100) to Accuracy Rating",
+      "normalized": "+# to accuracy rating",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "Create a Puppet every (16-14.1) seconds",
+      "normalized": "create a puppet every # seconds",
+      "ranges": [
+        {
+          "min": 16,
+          "max": 14.1
+        }
+      ]
+    },
+    {
+      "text": "Modifiers to Cooldown Recovery Rate also apply to Puppet frequency",
+      "normalized": "modifiers to cooldown recovery rate also apply to puppet frequency",
+      "ranges": []
+    },
+    {
+      "text": "20% more Puppet frequency per Spell Puppets could cast",
+      "normalized": "20% more puppet frequency per spell puppets could cast",
+      "ranges": []
+    },
+    {
+      "text": "You gain 3% increased Skill Speed per different Spell your Puppets have cast in the past 20 seconds",
+      "normalized": "you gain 3% increased skill speed per different spell your puppets have cast in the past 20 seconds",
+      "ranges": []
+    },
+    {
+      "text": "base deal no damage [1]",
+      "normalized": "base deal no damage [1]",
+      "ranges": []
+    },
+    {
+      "text": "hide minion frame [1]",
+      "normalized": "hide minion frame [1]",
+      "ranges": []
+    },
+    {
+      "text": "skill does not pathfind [1]",
+      "normalized": "skill does not pathfind [1]",
+      "ranges": []
+    },
+    {
+      "text": "Create a Puppet every 16 seconds10162315.93615.841015.751415.661815.572215.482615.393115.2103615.1114115124614.9135214.8145814.7156414.6166614.5177214.4187814.3198414.2209014.121142213.92313.82413.72513.62613.52713.42813.32913.23013.131133212.93312.83412.73512.63612.53712.43812.33912.24012.1",
+      "normalized": "create a puppet every 16 seconds10162315.93615.841015.751415.661815.572215.482615.393115.2103615.1114115124614.9135214.8145814.7156414.6166614.5177214.4187814.3198414.2209014.121142213.92313.82413.72513.62613.52713.42813.32913.23013.131133212.93312.83412.73512.63612.53712.43812.33912.24012.1",
+      "ranges": []
+    },
+    {
+      "text": "skill_speed_+%",
+      "normalized": "skill_speed_+%",
+      "ranges": []
+    },
+    {
+      "text": "(10-15)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "25% more Attack damage while on Low Mana",
+      "normalized": "25% more attack damage while on low mana",
+      "ranges": []
+    },
+    {
+      "text": "(10-15)% increased Cooldown Recovery Rate",
+      "normalized": "#% increased cooldown recovery rate",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(10-20)% chance to Blind Enemies on Hit with Attacks",
+      "normalized": "#% chance to blind enemies on hit with attacks",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "You are considered on Low Mana while at 50% of maximum Mana or below instead",
+      "normalized": "you are considered on low mana while at 50% of maximum mana or below instead",
+      "ranges": []
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

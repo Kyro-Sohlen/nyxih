@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Hyssegs_Claw",
+  "fetchedAt": "2026-12-23T04:09:21.243Z",
+  "slug": "Hyssegs_Claw",
+  "unique": "Hyssegs Claw",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(70-100)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 70,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "5% increased Movement Speed",
+      "normalized": "5% increased movement speed",
+      "ranges": []
+    },
+    {
+      "text": "+(8-15) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "+(8-15) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(5-8)% increased Damage per Minion",
+      "normalized": "#% increased damage per minion",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 8
+        }
+      ]
+    }
+  ]
+}

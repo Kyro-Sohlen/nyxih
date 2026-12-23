@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Pledge_of_Absolution",
+  "fetchedAt": "2026-12-23T04:09:32.078Z",
+  "slug": "Pledge_of_Absolution",
+  "unique": "Pledge of Absolution",
+  "kind": "fixed",
+  "modifierCount": 15,
+  "modifiers": [
+    {
+      "text": "(80-120)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "(8-14)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 14
+        }
+      ]
+    },
+    {
+      "text": "Gain Deflection Rating equal to 100% of Missing Armour",
+      "normalized": "gain deflection rating equal to 100% of missing armour",
+      "ranges": []
+    },
+    {
+      "text": "(80-100)% increased Armour Break Duration",
+      "normalized": "#% increased armour break duration",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "Break your Armour equal to 1% of Physical Damage you deal with Hits",
+      "normalized": "break your armour equal to 1% of physical damage you deal with hits",
+      "ranges": []
+    },
+    {
+      "text": "You have Divine Strikes while your Armour is Fully Broken",
+      "normalized": "you have divine strikes while your armour is fully broken",
+      "ranges": []
+    },
+    {
+      "text": "Hits against you Break Armour equal to (40-60)% of Physical Damage",
+      "normalized": "hits against you break armour equal to #% of physical damage",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "(10-15)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "10% chance to gain Onslaught for 4 seconds on Hit",
+      "normalized": "10% chance to gain onslaught for 4 seconds on hit",
+      "ranges": []
+    },
+    {
+      "text": "+150 to Deflection Rating per 50 missing Energy Shield",
+      "normalized": "+150 to deflection rating per 50 missing energy shield",
+      "ranges": []
+    },
+    {
+      "text": "Damage Penetrates (20-30)% Lightning Resistance",
+      "normalized": "damage penetrates #% lightning resistance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Sacrifice 10% of maximum Energy Shield when you Attack",
+      "normalized": "sacrifice 10% of maximum energy shield when you attack",
+      "ranges": []
+    },
+    {
+      "text": "You have Divine Strikes while on Low Energy Shield",
+      "normalized": "you have divine strikes while on low energy shield",
+      "ranges": []
+    },
+    {
+      "text": "Sacrificing Energy Shield does not interrupt Recharge",
+      "normalized": "sacrificing energy shield does not interrupt recharge",
+      "ranges": []
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

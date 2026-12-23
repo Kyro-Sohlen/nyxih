@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Demon_Stitcher",
+  "fetchedAt": "2026-12-23T04:09:28.553Z",
+  "slug": "Demon_Stitcher",
+  "unique": "Demon Stitcher",
+  "kind": "fixed",
+  "modifierCount": 13,
+  "modifiers": [
+    {
+      "text": "+(40-60) to maximum Energy Shield",
+      "normalized": "+# to maximum energy shield",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "+(80-120) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "(6-12)% increased Cast Speed",
+      "normalized": "#% increased cast speed",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "text": "Sacrifice (5-15)% of maximum Life to gain that much Energy Shield when you Cast a Spell",
+      "normalized": "sacrifice #% of maximum life to gain that much energy shield when you cast a spell",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "+(40-60) to maximum Energy Shield",
+      "normalized": "+# to maximum energy shield",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "(6-12)% increased Cast Speed",
+      "normalized": "#% increased cast speed",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "text": "+(80-120) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "Sacrifice (5-15)% of maximum Life to gain that much Energy Shield when you Cast a Spell",
+      "normalized": "sacrifice #% of maximum life to gain that much energy shield when you cast a spell",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "+(60-80) to maximum Runic Ward",
+      "normalized": "+# to maximum runic ward",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "+(130-160) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 130,
+          "max": 160
+        }
+      ]
+    },
+    {
+      "text": "(9-15)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 9,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Sacrifice (10-30)% of maximum Life to gain half that much Runic Ward when you Attack",
+      "normalized": "sacrifice #% of maximum life to gain half that much runic ward when you attack",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

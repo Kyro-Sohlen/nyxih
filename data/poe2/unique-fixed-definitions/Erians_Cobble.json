@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Erians_Cobble",
+  "fetchedAt": "2026-12-23T04:10:13.274Z",
+  "slug": "Erians_Cobble",
+  "unique": "Erians Cobble",
+  "kind": "fixed",
+  "modifierCount": 14,
+  "modifiers": [
+    {
+      "text": "+(0-40) to Armour",
+      "normalized": "+# to armour",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "+(0-30) to Evasion Rating",
+      "normalized": "+# to evasion rating",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+(0-20) to maximum Energy Shield",
+      "normalized": "+# to maximum energy shield",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(0-60) to Accuracy Rating",
+      "normalized": "+# to accuracy rating",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "+(0-30) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+(0-20) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(0-20)% increased Rarity of Items found",
+      "normalized": "#% increased rarity of items found",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(0-30)% increased Critical Hit Chance",
+      "normalized": "#% increased critical hit chance",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+(0-10) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "+(0-10) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "+(0-10) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "+(0-10)% to Fire Resistance",
+      "normalized": "+#% to fire resistance",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "+(0-10)% to Lightning Resistance",
+      "normalized": "+#% to lightning resistance",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "(0-6) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 6
+        }
+      ]
+    }
+  ]
+}

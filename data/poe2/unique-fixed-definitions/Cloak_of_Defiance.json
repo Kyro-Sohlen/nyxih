@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Cloak_of_Defiance",
+  "fetchedAt": "2026-12-23T04:10:04.979Z",
+  "slug": "Cloak_of_Defiance",
+  "unique": "Cloak of Defiance",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(50-100)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(100-150) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "(50-100)% increased Mana Regeneration Rate",
+      "normalized": "#% increased mana regeneration rate",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "50% of Damage is taken from Mana before Life",
+      "normalized": "50% of damage is taken from mana before life",
+      "ranges": []
+    }
+  ]
+}

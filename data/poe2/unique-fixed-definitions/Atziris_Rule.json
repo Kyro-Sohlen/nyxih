@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Atziris_Rule",
+  "fetchedAt": "2026-12-23T04:09:01.410Z",
+  "slug": "Atziris_Rule",
+  "unique": "Atziris Rule",
+  "kind": "fixed",
+  "modifierCount": 10,
+  "modifiers": [
+    {
+      "text": "(10-20)% increased maximum Life",
+      "normalized": "#% increased maximum life",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(3-5) to Level of all Corrupted Spell Skill Gems",
+      "normalized": "+# to level of all corrupted spell skill gems",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "text": "(10-20)% increased Cast Speed",
+      "normalized": "#% increased cast speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Spells which cost Life Gain (80-120)% of Damage as Extra Physical Damage",
+      "normalized": "spells which cost life gain #% of damage as extra physical damage",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "(10-20)% increased maximum Life",
+      "normalized": "#% increased maximum life",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(3-5) to Level of all Corrupted Spell Skill Gems",
+      "normalized": "+# to level of all corrupted spell skill gems",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "text": "(10-20)% increased Cast Speed",
+      "normalized": "#% increased cast speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Spells which cost Life Gain (80-120)% of Damage as Extra Physical Damage",
+      "normalized": "spells which cost life gain #% of damage as extra physical damage",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    }
+  ]
+}

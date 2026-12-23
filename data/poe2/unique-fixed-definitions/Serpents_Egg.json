@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Serpents_Egg",
+  "fetchedAt": "2026-12-23T04:10:39.993Z",
+  "slug": "Serpents_Egg",
+  "unique": "Serpents Egg",
+  "kind": "fixed",
+  "modifierCount": 8,
+  "modifiers": [
+    {
+      "text": "+(10-20) to all Attributes",
+      "normalized": "+# to all attributes",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(17-23)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 17,
+          "max": 23
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Mana Regeneration Rate",
+      "normalized": "#% increased mana regeneration rate",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Gain an additional Charge when you gain a Charge",
+      "normalized": "gain an additional charge when you gain a charge",
+      "ranges": []
+    },
+    {
+      "text": "Gain an additional Charge when you gain a Charge",
+      "normalized": "gain an additional charge when you gain a charge",
+      "ranges": []
+    },
+    {
+      "text": "+(17-23)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 17,
+          "max": 23
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to all Attributes",
+      "normalized": "+# to all attributes",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Mana Regeneration Rate",
+      "normalized": "#% increased mana regeneration rate",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    }
+  ]
+}

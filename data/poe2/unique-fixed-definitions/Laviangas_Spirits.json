@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Laviangas_Spirits",
+  "fetchedAt": "2026-12-23T04:10:29.316Z",
+  "slug": "Laviangas_Spirits",
+  "unique": "Laviangas Spirits",
+  "kind": "fixed",
+  "modifierCount": 2,
+  "modifiers": [
+    {
+      "text": "This Flask cannot be Used but applies its Effect constantly",
+      "normalized": "this flask cannot be used but applies its effect constantly",
+      "ranges": []
+    },
+    {
+      "text": "(80-70)% reduced Amount Recovered",
+      "normalized": "#% reduced amount recovered",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 70
+        }
+      ]
+    }
+  ]
+}

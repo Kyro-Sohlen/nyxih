@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Goldrim",
+  "fetchedAt": "2026-12-23T04:10:12.000Z",
+  "slug": "Goldrim",
+  "unique": "Goldrim",
+  "kind": "fixed",
+  "modifierCount": 3,
+  "modifiers": [
+    {
+      "text": "+(30-50) to Evasion Rating",
+      "normalized": "+# to evasion rating",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "10% increased Rarity of Items found",
+      "normalized": "10% increased rarity of items found",
+      "ranges": []
+    },
+    {
+      "text": "+(25-35)% to all Elemental Resistances",
+      "normalized": "+#% to all elemental resistances",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 35
+        }
+      ]
+    }
+  ]
+}

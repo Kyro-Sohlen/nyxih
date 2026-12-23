@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Vile_Communion",
+  "fetchedAt": "2026-12-23T04:10:34.828Z",
+  "slug": "Vile_Communion",
+  "unique": "Vile Communion",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+1 to Level of all Chaos Spell Skills",
+      "normalized": "+1 to level of all chaos spell skills",
+      "ranges": []
+    },
+    {
+      "text": "Mana Flasks gain 0.5 charges per Second",
+      "normalized": "mana flasks gain 0.5 charges per second",
+      "ranges": []
+    },
+    {
+      "text": "When you cast a Spell, set a Mana Flask with greater than 50% of maximum Charges remaining to 50% That Spell deals 2% more Chaos Damage over Time per Flask Charge removed this way",
+      "normalized": "when you cast a spell, set a mana flask with greater than 50% of maximum charges remaining to 50% that spell deals 2% more chaos damage over time per flask charge removed this way",
+      "ranges": []
+    },
+    {
+      "text": "Consume all Power Charges every 8 seconds to cause Mana Flasks to gain 20 Flask Charges per Power Charge Consumed",
+      "normalized": "consume all power charges every 8 seconds to cause mana flasks to gain 20 flask charges per power charge consumed",
+      "ranges": []
+    },
+    {
+      "text": "feast of entropy surge [1]",
+      "normalized": "feast of entropy surge [1]",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Flesh_Poppet",
+  "fetchedAt": "2026-12-23T04:09:21.556Z",
+  "slug": "The_Flesh_Poppet",
+  "unique": "The Flesh Poppet",
+  "kind": "fixed",
+  "modifierCount": 10,
+  "modifiers": [
+    {
+      "text": "(90-120)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 90,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "(7-13)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 7,
+          "max": 13
+        }
+      ]
+    },
+    {
+      "text": "+(7-13) to all Attributes",
+      "normalized": "+# to all attributes",
+      "ranges": [
+        {
+          "min": 7,
+          "max": 13
+        }
+      ]
+    },
+    {
+      "text": "(40-30)% reduced Presence Area of Effect",
+      "normalized": "#% reduced presence area of effect",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Copy a random Modifier from each enemy in your Presence when you Shapeshift to an Animal form Modifiers gained this way are lost after 30 seconds or when you next Shapeshift",
+      "normalized": "copy a random modifier from each enemy in your presence when you shapeshift to an animal form modifiers gained this way are lost after 30 seconds or when you next shapeshift",
+      "ranges": []
+    },
+    {
+      "text": "(90-120)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 90,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "(7-13)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 7,
+          "max": 13
+        }
+      ]
+    },
+    {
+      "text": "+(7-13) to all Attributes",
+      "normalized": "+# to all attributes",
+      "ranges": [
+        {
+          "min": 7,
+          "max": 13
+        }
+      ]
+    },
+    {
+      "text": "(40-30)% reduced Presence Area of Effect",
+      "normalized": "#% reduced presence area of effect",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Copy a random Modifier from each enemy in your Presence when you Shapeshift to an Animal form Modifiers gained this way are lost after 30 seconds or when you next Shapeshift",
+      "normalized": "copy a random modifier from each enemy in your presence when you shapeshift to an animal form modifiers gained this way are lost after 30 seconds or when you next shapeshift",
+      "ranges": []
+    }
+  ]
+}

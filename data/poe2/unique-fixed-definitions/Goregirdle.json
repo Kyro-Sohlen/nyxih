@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Goregirdle",
+  "fetchedAt": "2026-12-23T04:10:59.937Z",
+  "slug": "Goregirdle",
+  "unique": "Goregirdle",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "+(20-30) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(10-20) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Defend with 200% of Armour",
+      "normalized": "defend with 200% of armour",
+      "ranges": []
+    },
+    {
+      "text": "Maximum Physical Damage Reduction is 50%",
+      "normalized": "maximum physical damage reduction is 50%",
+      "ranges": []
+    }
+  ]
+}

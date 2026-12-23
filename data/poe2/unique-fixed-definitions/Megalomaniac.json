@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Megalomaniac",
+  "fetchedAt": "2026-12-23T04:11:13.704Z",
+  "slug": "Megalomaniac",
+  "unique": "Megalomaniac",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "Allocates Passive Skill",
+      "normalized": "allocates passive skill",
+      "ranges": []
+    },
+    {
+      "text": "Allocates Passive Skill",
+      "normalized": "allocates passive skill",
+      "ranges": []
+    },
+    {
+      "text": "Allocates Passive Skill",
+      "normalized": "allocates passive skill",
+      "ranges": []
+    },
+    {
+      "text": "Allocates Passive Skill",
+      "normalized": "allocates passive skill",
+      "ranges": []
+    },
+    {
+      "text": "Allocates Passive Skill",
+      "normalized": "allocates passive skill",
+      "ranges": []
+    }
+  ]
+}

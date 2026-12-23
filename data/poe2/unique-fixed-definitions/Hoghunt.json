@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Hoghunt",
+  "fetchedAt": "2026-12-23T04:09:04.682Z",
+  "slug": "Hoghunt",
+  "unique": "Hoghunt",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "Adds (16-20) to (23-27) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 16,
+          "max": 20
+        },
+        {
+          "min": 23,
+          "max": 27
+        }
+      ]
+    },
+    {
+      "text": "+15% to Critical Hit Chance",
+      "normalized": "+15% to critical hit chance",
+      "ranges": []
+    },
+    {
+      "text": "10% reduced Attack Speed",
+      "normalized": "10% reduced attack speed",
+      "ranges": []
+    },
+    {
+      "text": "+10 to Strength",
+      "normalized": "+10 to strength",
+      "ranges": []
+    },
+    {
+      "text": "Maim on Critical Hit",
+      "normalized": "maim on critical hit",
+      "ranges": []
+    }
+  ]
+}

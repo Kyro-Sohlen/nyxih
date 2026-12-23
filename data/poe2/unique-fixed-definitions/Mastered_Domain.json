@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Mastered_Domain",
+  "fetchedAt": "2026-12-23T04:11:29.125Z",
+  "slug": "Mastered_Domain",
+  "unique": "Mastered Domain",
+  "kind": "fixed",
+  "modifierCount": 2,
+  "modifiers": [
+    {
+      "text": "Map also counts as a Water Map",
+      "normalized": "map also counts as a water map",
+      "ranges": []
+    },
+    {
+      "text": "Map also counts as a Water Map Map also counts as a Mountain Map Map also counts as a Grass Map Map also counts as a Forest Map Map also counts as a Swamp Map Map also counts as a Desert Map",
+      "normalized": "map also counts as a water map map also counts as a mountain map map also counts as a grass map map also counts as a forest map map also counts as a swamp map map also counts as a desert map",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Dreadfist",
+  "fetchedAt": "2026-12-23T04:09:26.970Z",
+  "slug": "Dreadfist",
+  "unique": "Dreadfist",
+  "kind": "fixed",
+  "modifierCount": 10,
+  "modifiers": [
+    {
+      "text": "(60-100)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Critical Damage Bonus",
+      "normalized": "#% increased critical damage bonus",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Critical Hits Impale 1 times",
+      "normalized": "critical hits impale 1 times",
+      "ranges": []
+    },
+    {
+      "text": "(20-31) to (32-49) Physical Thorns damage",
+      "normalized": "# to # physical thorns damage",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 31
+        },
+        {
+          "min": 32,
+          "max": 49
+        }
+      ]
+    },
+    {
+      "text": "(15-20)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(1.5-2)% to Critical Hit Chance",
+      "normalized": "+#% to critical hit chance",
+      "ranges": [
+        {
+          "min": 1.5,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "text": "(25-35)% increased Thorns Critical Damage Bonus",
+      "normalized": "#% increased thorns critical damage bonus",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 35
+        }
+      ]
+    },
+    {
+      "text": "Deal your Thorns damage to enemies you Critically Hit with Melee Attacks",
+      "normalized": "deal your thorns damage to enemies you critically hit with melee attacks",
+      "ranges": []
+    },
+    {
+      "text": "(24-35) to (36-57) Cold Thorns damage",
+      "normalized": "# to # cold thorns damage",
+      "ranges": [
+        {
+          "min": 24,
+          "max": 35
+        },
+        {
+          "min": 36,
+          "max": 57
+        }
+      ]
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

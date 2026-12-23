@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Periphery",
+  "fetchedAt": "2026-12-23T04:08:57.252Z",
+  "slug": "Periphery",
+  "unique": "Periphery",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "Adds (48-59) to (75-97) Fire Damage",
+      "normalized": "adds # to # fire damage",
+      "ranges": [
+        {
+          "min": 48,
+          "max": 59
+        },
+        {
+          "min": 75,
+          "max": 97
+        }
+      ]
+    },
+    {
+      "text": "Adds (35-53) to (65-80) Cold Damage",
+      "normalized": "adds # to # cold damage",
+      "ranges": [
+        {
+          "min": 35,
+          "max": 53
+        },
+        {
+          "min": 65,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "Adds (1-8) to (123-152) Lightning Damage",
+      "normalized": "adds # to # lightning damage",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 8
+        },
+        {
+          "min": 123,
+          "max": 152
+        }
+      ]
+    },
+    {
+      "text": "(8-14)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 14
+        }
+      ]
+    },
+    {
+      "text": "Elemental Damage from Hits Contributes to Flammability, Ignite, and Chill Magnitudes, Freeze Buildup, and Shock Chance",
+      "normalized": "elemental damage from hits contributes to flammability, ignite, and chill magnitudes, freeze buildup, and shock chance",
+      "ranges": []
+    }
+  ]
+}

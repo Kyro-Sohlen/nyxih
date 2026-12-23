@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Belmunds_Bane",
+  "fetchedAt": "2026-12-23T04:08:44.172Z",
+  "slug": "Belmunds_Bane",
+  "unique": "Belmunds Bane",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(200-300)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "+(5-7.5)% to Critical Hit Chance",
+      "normalized": "+#% to critical hit chance",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 7.5
+        }
+      ]
+    },
+    {
+      "text": "Hits with this Weapon Impale 5 times",
+      "normalized": "hits with this weapon impale 5 times",
+      "ranges": []
+    },
+    {
+      "text": "Extracting Impales causes you to recover 1% of Extracted damage as life over 4 seconds",
+      "normalized": "extracting impales causes you to recover 1% of extracted damage as life over 4 seconds",
+      "ranges": []
+    },
+    {
+      "text": "Targets you have Extracted Impale from cannot ever recover life",
+      "normalized": "targets you have extracted impale from cannot ever recover life",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Nightfall",
+  "fetchedAt": "2026-12-23T04:11:08.858Z",
+  "slug": "Nightfall",
+  "unique": "Nightfall",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "+150 Strength Requirement",
+      "normalized": "+150 strength requirement",
+      "ranges": []
+    },
+    {
+      "text": "(10-20)% increased Block chance",
+      "normalized": "#% increased block chance",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(350-450)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 350,
+          "max": 450
+        }
+      ]
+    },
+    {
+      "text": "+(30-40)% to Cold Resistance",
+      "normalized": "+#% to cold resistance",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "(10-20)% of Fire damage taken as Cold damage",
+      "normalized": "#% of fire damage taken as cold damage",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(10-20)% of Lightning damage taken as Cold damage",
+      "normalized": "#% of lightning damage taken as cold damage",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    }
+  ]
+}

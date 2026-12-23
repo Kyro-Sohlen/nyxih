@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Agnar",
+  "fetchedAt": "2026-12-23T04:09:02.369Z",
+  "slug": "Agnar",
+  "unique": "Agnar",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "Hits with this Weapon have (2-4) to (5-7) Added Cold Damage per Player Level",
+      "normalized": "hits with this weapon have # to # added cold damage per player level",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 4
+        },
+        {
+          "min": 5,
+          "max": 7
+        }
+      ]
+    },
+    {
+      "text": "+(5-8)% to Critical Hit Chance",
+      "normalized": "+#% to critical hit chance",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "text": "+(10-20)% to Critical Damage Bonus",
+      "normalized": "+#% to critical damage bonus",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Hits with this Weapon Penetrate 50% Cold Resistance against Frozen Enemies",
+      "normalized": "hits with this weapon penetrate 50% cold resistance against frozen enemies",
+      "ranges": []
+    },
+    {
+      "text": "(50-100)% increased Immobilisation Buildup",
+      "normalized": "#% increased immobilisation buildup",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "Life Leech recovers based on your Cold damage as well as Physical damage",
+      "normalized": "life leech recovers based on your cold damage as well as physical damage",
+      "ranges": []
+    }
+  ]
+}

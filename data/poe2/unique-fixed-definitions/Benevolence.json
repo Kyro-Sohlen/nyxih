@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Benevolence",
+  "fetchedAt": "2026-12-23T04:08:49.281Z",
+  "slug": "Benevolence",
+  "unique": "Benevolence",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(10-15)% to Critical Hit Chance",
+      "normalized": "+#% to critical hit chance",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Adds (73-157) to (271-367) Chaos damage",
+      "normalized": "adds # to # chaos damage",
+      "ranges": [
+        {
+          "min": 73,
+          "max": 157
+        },
+        {
+          "min": 271,
+          "max": 367
+        }
+      ]
+    },
+    {
+      "text": "(200-300)% increased Magnitude of Ignite inflicted with this weapon",
+      "normalized": "#% increased magnitude of ignite inflicted with this weapon",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "Chaos Incarnate",
+      "normalized": "chaos incarnate",
+      "ranges": []
+    },
+    {
+      "text": "play makoto chaos slash effects on strikes [1]",
+      "normalized": "play makoto chaos slash effects on strikes [1]",
+      "ranges": []
+    }
+  ]
+}

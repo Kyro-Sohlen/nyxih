@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Chernobogs_Pillar",
+  "fetchedAt": "2026-12-23T04:11:08.534Z",
+  "slug": "Chernobogs_Pillar",
+  "unique": "Chernobogs Pillar",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(100-150)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "Gain 1% of damage as Fire damage per 1% Chance to Block",
+      "normalized": "gain 1% of damage as fire damage per 1% chance to block",
+      "ranges": []
+    },
+    {
+      "text": "+(30-40)% to Fire Resistance",
+      "normalized": "+#% to fire resistance",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "+(23-29)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 23,
+          "max": 29
+        }
+      ]
+    },
+    {
+      "text": "+(150-200) to Stun Threshold",
+      "normalized": "+# to stun threshold",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 200
+        }
+      ]
+    }
+  ]
+}

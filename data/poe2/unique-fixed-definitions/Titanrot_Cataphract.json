@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Titanrot_Cataphract",
+  "fetchedAt": "2026-12-23T04:09:51.598Z",
+  "slug": "Titanrot_Cataphract",
+  "unique": "Titanrot Cataphract",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(400-500)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 400,
+          "max": 500
+        }
+      ]
+    },
+    {
+      "text": "(15-30)% increased Strength",
+      "normalized": "#% increased strength",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "10% reduced Dexterity",
+      "normalized": "10% reduced dexterity",
+      "ranges": []
+    },
+    {
+      "text": "10% reduced Intelligence",
+      "normalized": "10% reduced intelligence",
+      "ranges": []
+    },
+    {
+      "text": "You have no Life Regeneration",
+      "normalized": "you have no life regeneration",
+      "ranges": []
+    },
+    {
+      "text": "Cannot be Light Stunned",
+      "normalized": "cannot be light stunned",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Ungils_Harmony",
+  "fetchedAt": "2026-12-23T04:10:31.587Z",
+  "slug": "Ungils_Harmony",
+  "unique": "Ungils Harmony",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(30-50) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "+(30-50) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "(100-200)% increased Critical Hit Chance",
+      "normalized": "#% increased critical hit chance",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "+(60-100) to Stun Threshold",
+      "normalized": "+# to stun threshold",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "You have no Critical Damage Bonus",
+      "normalized": "you have no critical damage bonus",
+      "ranges": []
+    }
+  ]
+}

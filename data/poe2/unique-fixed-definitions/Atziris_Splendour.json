@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Atziris_Splendour",
+  "fetchedAt": "2026-12-23T04:10:07.189Z",
+  "slug": "Atziris_Splendour",
+  "unique": "Atziris Splendour",
+  "kind": "fixed",
+  "modifierCount": 21,
+  "modifiers": [
+    {
+      "text": "Only Soul Cores can be Socketed in this item",
+      "normalized": "only soul cores can be socketed in this item",
+      "ranges": []
+    },
+    {
+      "text": "Has no Attribute Requirements",
+      "normalized": "has no attribute requirements",
+      "ranges": []
+    },
+    {
+      "text": "(80-120)% increased Armour, Evasion and Energy Shield",
+      "normalized": "#% increased armour, evasion and energy shield",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "+(10-20)% to all Elemental Resistances",
+      "normalized": "+#% to all elemental resistances",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Skills from Corrupted Gems have 50% of Mana Costs Converted to Life Costs",
+      "normalized": "skills from corrupted gems have 50% of mana costs converted to life costs",
+      "ranges": []
+    },
+    {
+      "text": "This item gains bonuses from Socketed Soul Cores as though it was also a [Random socketable equipment type]",
+      "normalized": "this item gains bonuses from socketed soul cores as though it was also a [random socketable equipment type]",
+      "ranges": []
+    },
+    {
+      "text": "Has 6 Augment Sockets (Hidden)",
+      "normalized": "has 6 augment sockets (hidden)",
+      "ranges": []
+    },
+    {
+      "text": "This item gains bonuses from Socketed Soul Cores as though it was also a Helmet",
+      "normalized": "this item gains bonuses from socketed soul cores as though it was also a helmet",
+      "ranges": []
+    },
+    {
+      "text": "This item gains bonuses from Socketed Soul Cores as though it was also Gloves",
+      "normalized": "this item gains bonuses from socketed soul cores as though it was also gloves",
+      "ranges": []
+    },
+    {
+      "text": "This item gains bonuses from Socketed Soul Cores as though it was also Boots",
+      "normalized": "this item gains bonuses from socketed soul cores as though it was also boots",
+      "ranges": []
+    },
+    {
+      "text": "This item gains bonuses from Socketed Soul Cores as though it was also a Shield",
+      "normalized": "this item gains bonuses from socketed soul cores as though it was also a shield",
+      "ranges": []
+    },
+    {
+      "text": "(200-300)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "(200-300)% increased Evasion Rating",
+      "normalized": "#% increased evasion rating",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "(200-300)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "(120-180)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 120,
+          "max": 180
+        }
+      ]
+    },
+    {
+      "text": "(120-180)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 120,
+          "max": 180
+        }
+      ]
+    },
+    {
+      "text": "(120-180)% increased Evasion and Energy Shield",
+      "normalized": "#% increased evasion and energy shield",
+      "ranges": [
+        {
+          "min": 120,
+          "max": 180
+        }
+      ]
+    },
+    {
+      "text": "(80-120)% increased Armour, Evasion and Energy Shield",
+      "normalized": "#% increased armour, evasion and energy shield",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "+(10-20)% to all Elemental Resistances",
+      "normalized": "+#% to all elemental resistances",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Skills from Corrupted Gems have 50% of Mana Costs Converted to Life Costs",
+      "normalized": "skills from corrupted gems have 50% of mana costs converted to life costs",
+      "ranges": []
+    },
+    {
+      "text": "Has no Attribute Requirements",
+      "normalized": "has no attribute requirements",
+      "ranges": []
+    }
+  ]
+}

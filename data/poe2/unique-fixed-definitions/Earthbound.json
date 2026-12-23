@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Earthbound",
+  "fetchedAt": "2026-12-23T04:08:58.518Z",
+  "slug": "Earthbound",
+  "unique": "Earthbound",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(51-62)% more Spell Damage",
+      "normalized": "#% more spell damage",
+      "ranges": [
+        {
+          "min": 51,
+          "max": 62
+        }
+      ]
+    },
+    {
+      "text": "(10-20)% increased Cast Speed",
+      "normalized": "#% increased cast speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Mana Regeneration Rate",
+      "normalized": "#% increased mana regeneration rate",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(20-40)% increased chance to Shock",
+      "normalized": "#% increased chance to shock",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "Trigger Lightning Bolt Skill on Critical Hit",
+      "normalized": "trigger lightning bolt skill on critical hit",
+      "ranges": []
+    },
+    {
+      "text": "Trigger Spark Skill on killing a Shocked Enemy",
+      "normalized": "trigger spark skill on killing a shocked enemy",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Reverie",
+  "fetchedAt": "2026-12-23T04:09:54.468Z",
+  "slug": "Reverie",
+  "unique": "Reverie",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(100-150)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "-10% to Fire Resistance",
+      "normalized": "-10% to fire resistance",
+      "ranges": []
+    },
+    {
+      "text": "+(17-23)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 17,
+          "max": 23
+        }
+      ]
+    },
+    {
+      "text": "Cannot use Life Flasks Non-Unique Life Flasks apply their Effects constantly Recovery from Life Flasks cannot be Instant Recovery from your Life Flasks cannot be applied to anything other than you",
+      "normalized": "cannot use life flasks non-unique life flasks apply their effects constantly recovery from life flasks cannot be instant recovery from your life flasks cannot be applied to anything other than you",
+      "ranges": []
+    },
+    {
+      "text": "(70-60)% less Life Flask Recovery",
+      "normalized": "#% less life flask recovery",
+      "ranges": [
+        {
+          "min": 70,
+          "max": 60
+        }
+      ]
+    }
+  ]
+}

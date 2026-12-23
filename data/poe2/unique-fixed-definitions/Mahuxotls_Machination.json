@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Mahuxotls_Machination",
+  "fetchedAt": "2026-12-23T04:11:31.696Z",
+  "slug": "Mahuxotls_Machination",
+  "unique": "Mahuxotls Machination",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(66-333)% increased effect of Socketed Soul Cores",
+      "normalized": "#% increased effect of socketed soul cores",
+      "ranges": [
+        {
+          "min": 66,
+          "max": 333
+        }
+      ]
+    },
+    {
+      "text": "(333-666)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 333,
+          "max": 666
+        }
+      ]
+    },
+    {
+      "text": "Everlasting Sacrifice",
+      "normalized": "everlasting sacrifice",
+      "ranges": []
+    },
+    {
+      "text": "(66-333)% increased effect of Socketed Soul Cores",
+      "normalized": "#% increased effect of socketed soul cores",
+      "ranges": [
+        {
+          "min": 66,
+          "max": 333
+        }
+      ]
+    },
+    {
+      "text": "(333-666)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 333,
+          "max": 666
+        }
+      ]
+    },
+    {
+      "text": "Everlasting Sacrifice",
+      "normalized": "everlasting sacrifice",
+      "ranges": []
+    }
+  ]
+}

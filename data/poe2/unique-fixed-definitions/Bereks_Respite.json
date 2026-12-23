@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Bereks_Respite",
+  "fetchedAt": "2026-12-23T04:10:51.587Z",
+  "slug": "Bereks_Respite",
+  "unique": "Bereks Respite",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "+(10-20) to Strength and Dexterity",
+      "normalized": "+# to strength and dexterity",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(10-20)% to Fire and Lightning Resistances",
+      "normalized": "+#% to fire and lightning resistances",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(15-25)% increased Critical Damage Bonus while Shocked",
+      "normalized": "#% increased critical damage bonus while shocked",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Wind Skills which can be boosted by Elemental Ground Surfaces count as being boosted by Ignited Ground",
+      "normalized": "wind skills which can be boosted by elemental ground surfaces count as being boosted by ignited ground",
+      "ranges": []
+    }
+  ]
+}

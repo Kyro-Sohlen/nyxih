@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Ngamahus_Chosen",
+  "fetchedAt": "2026-12-23T04:11:09.504Z",
+  "slug": "Ngamahus_Chosen",
+  "unique": "Ngamahus Chosen",
+  "kind": "fixed",
+  "modifierCount": 2,
+  "modifiers": [
+    {
+      "text": "(30-40)% increased maximum Charges",
+      "normalized": "#% increased maximum charges",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "Grants up to your maximum Rage on use",
+      "normalized": "grants up to your maximum rage on use",
+      "ranges": []
+    }
+  ]
+}

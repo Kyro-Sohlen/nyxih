@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Foxshade",
+  "fetchedAt": "2026-12-23T04:09:47.740Z",
+  "slug": "Foxshade",
+  "unique": "Foxshade",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "+(80-120) to Evasion Rating",
+      "normalized": "+# to evasion rating",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "20% increased Movement Speed when on Full Life",
+      "normalized": "20% increased movement speed when on full life",
+      "ranges": []
+    },
+    {
+      "text": "100% increased Evasion Rating when on Full Life",
+      "normalized": "100% increased evasion rating when on full life",
+      "ranges": []
+    }
+  ]
+}

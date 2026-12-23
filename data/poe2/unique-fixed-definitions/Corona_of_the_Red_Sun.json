@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Corona_of_the_Red_Sun",
+  "fetchedAt": "2026-12-23T04:10:20.589Z",
+  "slug": "Corona_of_the_Red_Sun",
+  "unique": "Corona of the Red Sun",
+  "kind": "fixed",
+  "modifierCount": 12,
+  "modifiers": [
+    {
+      "text": "(40-60)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "+(60-80) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "+(20-25)% to Fire Resistance",
+      "normalized": "+#% to fire resistance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "25% increased Light Radius",
+      "normalized": "25% increased light radius",
+      "ranges": []
+    },
+    {
+      "text": "Leech (5-15)% of Physical Attack Damage as Life against Ignited Enemies",
+      "normalized": "leech #% of physical attack damage as life against ignited enemies",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Life Leech recovers based on your Fire damage as well as Physical damage",
+      "normalized": "life leech recovers based on your fire damage as well as physical damage",
+      "ranges": []
+    },
+    {
+      "text": "Leeching Life from your Hits causes Allies in your Presence to also Leech the same amount of Life",
+      "normalized": "leeching life from your hits causes allies in your presence to also leech the same amount of life",
+      "ranges": []
+    },
+    {
+      "text": "+(60-80) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "+(100-150) to Accuracy Rating",
+      "normalized": "+# to accuracy rating",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "25% increased Light Radius",
+      "normalized": "25% increased light radius",
+      "ranges": []
+    },
+    {
+      "text": "Leeching Life from your Hits causes Allies in your Presence to also Leech the same amount of Life",
+      "normalized": "leeching life from your hits causes allies in your presence to also leech the same amount of life",
+      "ranges": []
+    },
+    {
+      "text": "+(20-25)% to Fire Resistance",
+      "normalized": "+#% to fire resistance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 25
+        }
+      ]
+    }
+  ]
+}

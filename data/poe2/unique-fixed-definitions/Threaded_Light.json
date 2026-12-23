@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Threaded_Light",
+  "fetchedAt": "2026-12-23T04:11:19.438Z",
+  "slug": "Threaded_Light",
+  "unique": "Threaded Light",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(50-70)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 70
+        }
+      ]
+    },
+    {
+      "text": "(30-40)% increased Mana Regeneration Rate",
+      "normalized": "#% increased mana regeneration rate",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "20% increased Light Radius",
+      "normalized": "20% increased light radius",
+      "ranges": []
+    },
+    {
+      "text": "(8-12)% increased Spell Damage per 10 Spirit",
+      "normalized": "#% increased spell damage per 10 spirit",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 12
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Shackles_of_the_Wretched",
+  "fetchedAt": "2026-12-23T04:09:26.025Z",
+  "slug": "Shackles_of_the_Wretched",
+  "unique": "Shackles of the Wretched",
+  "kind": "fixed",
+  "modifierCount": 18,
+  "modifiers": [
+    {
+      "text": "(30-50)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "You cannot be Chilled for 6 seconds after being Chilled",
+      "normalized": "you cannot be chilled for 6 seconds after being chilled",
+      "ranges": []
+    },
+    {
+      "text": "You cannot be Frozen for 6 seconds after being Frozen",
+      "normalized": "you cannot be frozen for 6 seconds after being frozen",
+      "ranges": []
+    },
+    {
+      "text": "You cannot be Ignited for 6 seconds after being Ignited",
+      "normalized": "you cannot be ignited for 6 seconds after being ignited",
+      "ranges": []
+    },
+    {
+      "text": "You cannot be Shocked for 6 seconds after being Shocked",
+      "normalized": "you cannot be shocked for 6 seconds after being shocked",
+      "ranges": []
+    },
+    {
+      "text": "Curses you inflict are reflected back to you",
+      "normalized": "curses you inflict are reflected back to you",
+      "ranges": []
+    },
+    {
+      "text": "(30-50)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "You cannot be Chilled for 6 seconds after being Chilled",
+      "normalized": "you cannot be chilled for 6 seconds after being chilled",
+      "ranges": []
+    },
+    {
+      "text": "You cannot be Frozen for 6 seconds after being Frozen",
+      "normalized": "you cannot be frozen for 6 seconds after being frozen",
+      "ranges": []
+    },
+    {
+      "text": "You cannot be Ignited for 6 seconds after being Ignited",
+      "normalized": "you cannot be ignited for 6 seconds after being ignited",
+      "ranges": []
+    },
+    {
+      "text": "You cannot be Shocked for 6 seconds after being Shocked",
+      "normalized": "you cannot be shocked for 6 seconds after being shocked",
+      "ranges": []
+    },
+    {
+      "text": "Curses you inflict are reflected back to you",
+      "normalized": "curses you inflict are reflected back to you",
+      "ranges": []
+    },
+    {
+      "text": "(10-15)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(6-4)% reduced Movement Speed while Cursed",
+      "normalized": "#% reduced movement speed while cursed",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 4
+        }
+      ]
+    },
+    {
+      "text": "Enemies you Curse take (20-30)% increased Damage",
+      "normalized": "enemies you curse take #% increased damage",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Curses you inflict are reflected back to you",
+      "normalized": "curses you inflict are reflected back to you",
+      "ranges": []
+    },
+    {
+      "text": "(15-20)% more damage taken while Cursed",
+      "normalized": "#% more damage taken while cursed",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

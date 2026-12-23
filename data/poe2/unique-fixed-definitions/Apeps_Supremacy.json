@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Apeps_Supremacy",
+  "fetchedAt": "2026-12-23T04:11:21.043Z",
+  "slug": "Apeps_Supremacy",
+  "unique": "Apeps Supremacy",
+  "kind": "fixed",
+  "modifierCount": 10,
+  "modifiers": [
+    {
+      "text": "(100-200)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "(30-50)% increased Energy Shield Recharge Rate",
+      "normalized": "#% increased energy shield recharge rate",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "20% of Elemental damage from Hits taken as Chaos damage",
+      "normalized": "20% of elemental damage from hits taken as chaos damage",
+      "ranges": []
+    },
+    {
+      "text": "+25% chance to be Poisoned",
+      "normalized": "+25% chance to be poisoned",
+      "ranges": []
+    },
+    {
+      "text": "100% chance to Poison on Hit with Spell Damage",
+      "normalized": "100% chance to poison on hit with spell damage",
+      "ranges": []
+    },
+    {
+      "text": "(100-200)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "20% of Elemental damage from Hits taken as Chaos damage",
+      "normalized": "20% of elemental damage from hits taken as chaos damage",
+      "ranges": []
+    },
+    {
+      "text": "+25% chance to be Poisoned",
+      "normalized": "+25% chance to be poisoned",
+      "ranges": []
+    },
+    {
+      "text": "(30-50)% faster start of Energy Shield Recharge",
+      "normalized": "#% faster start of energy shield recharge",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "(30-50)% increased Energy Shield Recharge Rate",
+      "normalized": "#% increased energy shield recharge rate",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    }
+  ]
+}

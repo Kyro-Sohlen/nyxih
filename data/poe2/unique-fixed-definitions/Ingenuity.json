@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Ingenuity",
+  "fetchedAt": "2026-12-23T04:11:04.675Z",
+  "slug": "Ingenuity",
+  "unique": "Ingenuity",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(20--20)% reduced Charm Charges gained",
+      "normalized": "#% reduced charm charges gained",
+      "ranges": [
+        {
+          "min": 20,
+          "max": -20
+        }
+      ]
+    },
+    {
+      "text": "(10--10)% reduced Charm Charges used",
+      "normalized": "#% reduced charm charges used",
+      "ranges": [
+        {
+          "min": 10,
+          "max": -10
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased bonuses gained from left Equipped Ring",
+      "normalized": "#% increased bonuses gained from left equipped ring",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased bonuses gained from right Equipped Ring",
+      "normalized": "#% increased bonuses gained from right equipped ring",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Opportunity",
+  "fetchedAt": "2026-12-23T04:10:28.997Z",
+  "slug": "Opportunity",
+  "unique": "Opportunity",
+  "kind": "fixed",
+  "modifierCount": 7,
+  "modifiers": [
+    {
+      "text": "Effect is not removed when Unreserved Life is Filled",
+      "normalized": "effect is not removed when unreserved life is filled",
+      "ranges": []
+    },
+    {
+      "text": "Cannot be Used manually",
+      "normalized": "cannot be used manually",
+      "ranges": []
+    },
+    {
+      "text": "Used when you release a skill with Perfect Timing",
+      "normalized": "used when you release a skill with perfect timing",
+      "ranges": []
+    },
+    {
+      "text": "Skills have (80-120)% longer Perfect Timing window during effect",
+      "normalized": "skills have #% longer perfect timing window during effect",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "(100-150)% increased Amount Recovered",
+      "normalized": "#% increased amount recovered",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "(50-25)% reduced Recovery rate",
+      "normalized": "#% reduced recovery rate",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "(75-50)% reduced Charges per use",
+      "normalized": "#% reduced charges per use",
+      "ranges": [
+        {
+          "min": 75,
+          "max": 50
+        }
+      ]
+    }
+  ]
+}

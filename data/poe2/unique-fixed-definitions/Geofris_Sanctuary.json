@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Geofris_Sanctuary",
+  "fetchedAt": "2026-12-23T04:10:05.293Z",
+  "slug": "Geofris_Sanctuary",
+  "unique": "Geofris Sanctuary",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(150-200)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "+(10-20)% to all Elemental Resistances",
+      "normalized": "+#% to all elemental resistances",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Your maximum Energy Shield is equal to (200-300)% of your Strength",
+      "normalized": "your maximum energy shield is equal to #% of your strength",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "Maximum Energy Shield cannot be Converted",
+      "normalized": "maximum energy shield cannot be converted",
+      "ranges": []
+    },
+    {
+      "text": "Regenerate 2 Life per second for every 10 Intelligence",
+      "normalized": "regenerate 2 life per second for every 10 intelligence",
+      "ranges": []
+    },
+    {
+      "text": "Zealot's Oath",
+      "normalized": "zealot's oath",
+      "ranges": []
+    }
+  ]
+}

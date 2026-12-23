@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Fairgraves_Curse",
+  "fetchedAt": "2026-12-23T04:08:55.952Z",
+  "slug": "Fairgraves_Curse",
+  "unique": "Fairgraves Curse",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "Adds (76-98) to (126-193) Fire Damage",
+      "normalized": "adds # to # fire damage",
+      "ranges": [
+        {
+          "min": 76,
+          "max": 98
+        },
+        {
+          "min": 126,
+          "max": 193
+        }
+      ]
+    },
+    {
+      "text": "(200-300)% increased Flammability Magnitude",
+      "normalized": "#% increased flammability magnitude",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "(75-100)% increased Ignite Magnitude",
+      "normalized": "#% increased ignite magnitude",
+      "ranges": [
+        {
+          "min": 75,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "30% reduced Life Recovery rate",
+      "normalized": "30% reduced life recovery rate",
+      "ranges": []
+    },
+    {
+      "text": "-30 Physical Damage taken from Hits",
+      "normalized": "-30 physical damage taken from hits",
+      "ranges": []
+    },
+    {
+      "text": "Attack Hits inflict Spectral Fire for 8 seconds",
+      "normalized": "attack hits inflict spectral fire for 8 seconds",
+      "ranges": []
+    }
+  ]
+}

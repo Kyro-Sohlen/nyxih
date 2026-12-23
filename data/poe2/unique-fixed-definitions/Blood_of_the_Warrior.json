@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Blood_of_the_Warrior",
+  "fetchedAt": "2026-12-23T04:10:28.350Z",
+  "slug": "Blood_of_the_Warrior",
+  "unique": "Blood of the Warrior",
+  "kind": "fixed",
+  "modifierCount": 9,
+  "modifiers": [
+    {
+      "text": "90% less Life Recovered",
+      "normalized": "90% less life recovered",
+      "ranges": []
+    },
+    {
+      "text": "Effect is not removed when Unreserved Life is Filled",
+      "normalized": "effect is not removed when unreserved life is filled",
+      "ranges": []
+    },
+    {
+      "text": "(15-30)% of Damage taken during effect Recouped as Life",
+      "normalized": "#% of damage taken during effect recouped as life",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Gain (3-5) Rage when Hit by an Enemy during effect",
+      "normalized": "gain # rage when hit by an enemy during effect",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "text": "No Inherent loss of Rage during effect",
+      "normalized": "no inherent loss of rage during effect",
+      "ranges": []
+    },
+    {
+      "text": "(25-50)% increased Duration",
+      "normalized": "#% increased duration",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "damage_taken_goes_to_life_over_4_seconds_%",
+      "normalized": "damage_taken_goes_to_life_over_4_seconds_%",
+      "ranges": []
+    },
+    {
+      "text": "no_inherent_rage_loss",
+      "normalized": "no_inherent_rage_loss",
+      "ranges": []
+    },
+    {
+      "text": "gain_x_rage_when_hit",
+      "normalized": "gain_x_rage_when_hit",
+      "ranges": []
+    }
+  ]
+}

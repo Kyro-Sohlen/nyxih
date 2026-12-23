@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Heroic_Tragedy",
+  "fetchedAt": "2026-12-23T04:11:14.319Z",
+  "slug": "Heroic_Tragedy",
+  "unique": "Heroic Tragedy",
+  "kind": "fixed",
+  "modifierCount": 2,
+  "modifiers": [
+    {
+      "text": "Remembrancing (100-8000) songworthy deeds by the line of Vorana Passives in radius are Conquered by the Kalguur",
+      "normalized": "remembrancing # songworthy deeds by the line of vorana passives in radius are conquered by the kalguur",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 8000
+        }
+      ]
+    },
+    {
+      "text": "Historic",
+      "normalized": "historic",
+      "ranges": []
+    }
+  ]
+}

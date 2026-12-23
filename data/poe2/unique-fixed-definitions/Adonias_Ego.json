@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Adonias_Ego",
+  "fetchedAt": "2026-12-23T04:08:45.445Z",
+  "slug": "Adonias_Ego",
+  "unique": "Adonias Ego",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "+(100-150) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "+3 to Level of all Spell Skills",
+      "normalized": "+3 to level of all spell skills",
+      "ranges": []
+    },
+    {
+      "text": "(15-30)% increased Cast Speed",
+      "normalized": "#% increased cast speed",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "-10% to all Elemental Resistances per Power Charge",
+      "normalized": "-10% to all elemental resistances per power charge",
+      "ranges": []
+    },
+    {
+      "text": "power siphon unique elemental art variation [1]",
+      "normalized": "power siphon unique elemental art variation [1]",
+      "ranges": []
+    },
+    {
+      "text": "visual use power charges elemental epk [1]",
+      "normalized": "visual use power charges elemental epk [1]",
+      "ranges": []
+    }
+  ]
+}

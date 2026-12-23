@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Nebuloch",
+  "fetchedAt": "2026-12-23T04:08:52.749Z",
+  "slug": "Nebuloch",
+  "unique": "Nebuloch",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "Adds (39-48) to (69-79) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 39,
+          "max": 48
+        },
+        {
+          "min": 69,
+          "max": 79
+        }
+      ]
+    },
+    {
+      "text": "+(20-30)% to Critical Damage Bonus",
+      "normalized": "+#% to critical damage bonus",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Adds (25-36) to (44-55) Chaos damage",
+      "normalized": "adds # to # chaos damage",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 36
+        },
+        {
+          "min": 44,
+          "max": 55
+        }
+      ]
+    },
+    {
+      "text": "(40-75)% increased Critical Hit Chance",
+      "normalized": "#% increased critical hit chance",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 75
+        }
+      ]
+    },
+    {
+      "text": "Damaging Attacks which do not already consume Endurance Charges consume an Endurance Charges if able to Gain 150% of damage as Chaos damage",
+      "normalized": "damaging attacks which do not already consume endurance charges consume an endurance charges if able to gain 150% of damage as chaos damage",
+      "ranges": []
+    },
+    {
+      "text": "Take 100 Chaos damage per second per Endurance Charge",
+      "normalized": "take 100 chaos damage per second per endurance charge",
+      "ranges": []
+    }
+  ]
+}

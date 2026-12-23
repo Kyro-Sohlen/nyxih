@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Valakos_Vice",
+  "fetchedAt": "2026-12-23T04:09:31.432Z",
+  "slug": "Valakos_Vice",
+  "unique": "Valakos Vice",
+  "kind": "fixed",
+  "modifierCount": 13,
+  "modifiers": [
+    {
+      "text": "(50-100)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "100% of Fire damage Converted to Lightning damage",
+      "normalized": "100% of fire damage converted to lightning damage",
+      "ranges": []
+    },
+    {
+      "text": "(5-10)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+(30-50)% to Lightning Resistance",
+      "normalized": "+#% to lightning resistance",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "(10-15)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Gain (15-25)% of Lightning damage as Extra Cold damage",
+      "normalized": "gain #% of lightning damage as extra cold damage",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "100% of Lightning Damage Converted to Cold Damage",
+      "normalized": "100% of lightning damage converted to cold damage",
+      "ranges": []
+    },
+    {
+      "text": "10% chance to gain Onslaught for 4 seconds on Hit",
+      "normalized": "10% chance to gain onslaught for 4 seconds on hit",
+      "ranges": []
+    },
+    {
+      "text": "(10-14)% increased Area of Effect for Attacks",
+      "normalized": "#% increased area of effect for attacks",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 14
+        }
+      ]
+    },
+    {
+      "text": "+(25-50)% Surpassing chance to fire an additional Projectile",
+      "normalized": "+#% surpassing chance to fire an additional projectile",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

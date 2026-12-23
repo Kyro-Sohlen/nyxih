@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Visage_of_Ayah",
+  "fetchedAt": "2026-12-23T04:10:14.871Z",
+  "slug": "Visage_of_Ayah",
+  "unique": "Visage of Ayah",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(50-80)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "(10-15)% increased Rarity of Items found",
+      "normalized": "#% increased rarity of items found",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Critical Hit Chance",
+      "normalized": "#% increased critical hit chance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+(10-20)% to Lightning Resistance",
+      "normalized": "+#% to lightning resistance",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Eldritch Battery",
+      "normalized": "eldritch battery",
+      "ranges": []
+    }
+  ]
+}

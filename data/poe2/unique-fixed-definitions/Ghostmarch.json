@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Ghostmarch",
+  "fetchedAt": "2026-12-23T04:09:38.454Z",
+  "slug": "Ghostmarch",
+  "unique": "Ghostmarch",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "15% increased Movement Speed",
+      "normalized": "15% increased movement speed",
+      "ranges": []
+    },
+    {
+      "text": "(100-150)% increased Evasion and Energy Shield",
+      "normalized": "#% increased evasion and energy shield",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "+(30-50) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "+(17-23)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 17,
+          "max": 23
+        }
+      ]
+    },
+    {
+      "text": "Dodge Roll passes through Enemies",
+      "normalized": "dodge roll passes through enemies",
+      "ranges": []
+    }
+  ]
+}

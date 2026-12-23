@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Nightwalker",
+  "fetchedAt": "2026-12-23T04:09:36.241Z",
+  "slug": "Nightwalker",
+  "unique": "Nightwalker",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "10% increased Movement Speed",
+      "normalized": "10% increased movement speed",
+      "ranges": []
+    },
+    {
+      "text": "+(20-30) to Evasion Rating",
+      "normalized": "+# to evasion rating",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+(15-25) to maximum Energy Shield",
+      "normalized": "+# to maximum energy shield",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Damage with Ambushing Skills",
+      "normalized": "#% increased damage with ambushing skills",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "10% increased Movement Speed while in Stealth",
+      "normalized": "10% increased movement speed while in stealth",
+      "ranges": []
+    },
+    {
+      "text": "unique shadowstep [1]",
+      "normalized": "unique shadowstep [1]",
+      "ranges": []
+    }
+  ]
+}

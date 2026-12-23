@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Snakepit",
+  "fetchedAt": "2026-12-23T04:10:49.975Z",
+  "slug": "Snakepit",
+  "unique": "Snakepit",
+  "kind": "fixed",
+  "modifierCount": 14,
+  "modifiers": [
+    {
+      "text": "(20-30)% increased Spell Damage",
+      "normalized": "#% increased spell damage",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(10-15)% increased Cast Speed",
+      "normalized": "#% increased cast speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Left ring slot: Projectiles from Spells cannot Chain",
+      "normalized": "left ring slot: projectiles from spells cannot chain",
+      "ranges": []
+    },
+    {
+      "text": "Left ring slot: Projectiles from Spells Fork",
+      "normalized": "left ring slot: projectiles from spells fork",
+      "ranges": []
+    },
+    {
+      "text": "Right ring slot: Projectiles from Spells Chain +1 times",
+      "normalized": "right ring slot: projectiles from spells chain +1 times",
+      "ranges": []
+    },
+    {
+      "text": "Right ring slot: Projectiles from Spells cannot Fork",
+      "normalized": "right ring slot: projectiles from spells cannot fork",
+      "ranges": []
+    },
+    {
+      "text": "Projectiles from Spells cannot Pierce",
+      "normalized": "projectiles from spells cannot pierce",
+      "ranges": []
+    },
+    {
+      "text": "(20-30)% increased Spell Damage",
+      "normalized": "#% increased spell damage",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Left ring slot: Projectiles from Spells Fork",
+      "normalized": "left ring slot: projectiles from spells fork",
+      "ranges": []
+    },
+    {
+      "text": "Left ring slot: Projectiles from Spells cannot Chain",
+      "normalized": "left ring slot: projectiles from spells cannot chain",
+      "ranges": []
+    },
+    {
+      "text": "Right ring slot: Projectiles from Spells Chain +1 times",
+      "normalized": "right ring slot: projectiles from spells chain +1 times",
+      "ranges": []
+    },
+    {
+      "text": "Right ring slot: Projectiles from Spells cannot Fork",
+      "normalized": "right ring slot: projectiles from spells cannot fork",
+      "ranges": []
+    },
+    {
+      "text": "Projectiles from Spells cannot Pierce",
+      "normalized": "projectiles from spells cannot pierce",
+      "ranges": []
+    },
+    {
+      "text": "(10-15)% increased Cast Speed",
+      "normalized": "#% increased cast speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    }
+  ]
+}

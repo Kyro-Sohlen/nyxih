@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Ligurium_Talisman",
+  "fetchedAt": "2026-12-23T04:10:31.913Z",
+  "slug": "Ligurium_Talisman",
+  "unique": "Ligurium Talisman",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "+(30-40) to maximum Energy Shield",
+      "normalized": "+# to maximum energy shield",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "+(30-35) to Spirit",
+      "normalized": "+# to spirit",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 35
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Life Regeneration is applied to Energy Shield instead",
+      "normalized": "life regeneration is applied to energy shield instead",
+      "ranges": []
+    }
+  ]
+}

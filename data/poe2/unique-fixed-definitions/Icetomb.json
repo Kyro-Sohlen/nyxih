@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Icetomb",
+  "fetchedAt": "2026-12-23T04:09:50.316Z",
+  "slug": "Icetomb",
+  "unique": "Icetomb",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(120-160)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 120,
+          "max": 160
+        }
+      ]
+    },
+    {
+      "text": "+(60-100) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+75% to Cold Resistance",
+      "normalized": "+75% to cold resistance",
+      "ranges": []
+    }
+  ]
+}

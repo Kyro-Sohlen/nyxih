@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Season_of_the_Hunt",
+  "fetchedAt": "2026-12-23T04:11:26.699Z",
+  "slug": "Season_of_the_Hunt",
+  "unique": "Season of the Hunt",
+  "kind": "fixed",
+  "modifierCount": 1,
+  "modifiers": [
+    {
+      "text": "Map Bosses are Hunted by Azmeri Spirits",
+      "normalized": "map bosses are hunted by azmeri spirits",
+      "ranges": []
+    }
+  ]
+}

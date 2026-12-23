@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Nazirs_Judgement",
+  "fetchedAt": "2026-12-23T04:09:13.295Z",
+  "slug": "Nazirs_Judgement",
+  "unique": "Nazirs Judgement",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "Adds (30-36) to (75-81) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 36
+        },
+        {
+          "min": 75,
+          "max": 81
+        }
+      ]
+    },
+    {
+      "text": "+(50-100) to Accuracy Rating",
+      "normalized": "+# to accuracy rating",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "(10-20)% increased Stun Duration",
+      "normalized": "#% increased stun duration",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Dazes on Hit",
+      "normalized": "dazes on hit",
+      "ranges": []
+    },
+    {
+      "text": "(35-50)% increased Melee Damage against Heavy Stunned enemies",
+      "normalized": "#% increased melee damage against heavy stunned enemies",
+      "ranges": [
+        {
+          "min": 35,
+          "max": 50
+        }
+      ]
+    }
+  ]
+}

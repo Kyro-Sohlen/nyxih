@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Liminal_Coil",
+  "fetchedAt": "2026-12-23T04:08:47.370Z",
+  "slug": "Liminal_Coil",
+  "unique": "Liminal Coil",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "Spell Hits Gain (23-31)% of Damage as Extra Chaos Damage per Curse on target",
+      "normalized": "spell hits gain #% of damage as extra chaos damage per curse on target",
+      "ranges": [
+        {
+          "min": 23,
+          "max": 31
+        }
+      ]
+    },
+    {
+      "text": "Spell Hits Gain (23-31)% of Damage as Extra Physical Damage per Curse on target",
+      "normalized": "spell hits gain #% of damage as extra physical damage per curse on target",
+      "ranges": [
+        {
+          "min": 23,
+          "max": 31
+        }
+      ]
+    },
+    {
+      "text": "(43-53)% more Spell Damage",
+      "normalized": "#% more spell damage",
+      "ranges": [
+        {
+          "min": 43,
+          "max": 53
+        }
+      ]
+    },
+    {
+      "text": "(7-13)% increased Cast Speed",
+      "normalized": "#% increased cast speed",
+      "ranges": [
+        {
+          "min": 7,
+          "max": 13
+        }
+      ]
+    },
+    {
+      "text": "Magnitudes of Curses you inflict are zero",
+      "normalized": "magnitudes of curses you inflict are zero",
+      "ranges": []
+    },
+    {
+      "text": "Curses you inflict ignore Curse limit",
+      "normalized": "curses you inflict ignore curse limit",
+      "ranges": []
+    }
+  ]
+}

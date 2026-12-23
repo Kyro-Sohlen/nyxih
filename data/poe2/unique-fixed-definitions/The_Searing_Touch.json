@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Searing_Touch",
+  "fetchedAt": "2026-12-23T04:08:59.161Z",
+  "slug": "The_Searing_Touch",
+  "unique": "The Searing Touch",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(51-62)% more Spell Fire Damage",
+      "normalized": "#% more spell fire damage",
+      "ranges": [
+        {
+          "min": 51,
+          "max": 62
+        }
+      ]
+    },
+    {
+      "text": "(10-20)% increased Cast Speed",
+      "normalized": "#% increased cast speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "100% increased Flammability Magnitude",
+      "normalized": "100% increased flammability magnitude",
+      "ranges": []
+    },
+    {
+      "text": "100% increased Ignite Magnitude",
+      "normalized": "100% increased ignite magnitude",
+      "ranges": []
+    },
+    {
+      "text": "Ignites you inflict spread to other Enemies that stay within 1.5 metres for 0.5 seconds",
+      "normalized": "ignites you inflict spread to other enemies that stay within 1.5 metres for 0.5 seconds",
+      "ranges": []
+    }
+  ]
+}

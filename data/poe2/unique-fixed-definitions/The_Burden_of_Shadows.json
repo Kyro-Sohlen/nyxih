@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Burden_of_Shadows",
+  "fetchedAt": "2026-12-23T04:08:59.800Z",
+  "slug": "The_Burden_of_Shadows",
+  "unique": "The Burden of Shadows",
+  "kind": "fixed",
+  "modifierCount": 3,
+  "modifiers": [
+    {
+      "text": "Skills Gain 1% of Damage as Chaos Damage per 3 Life Cost",
+      "normalized": "skills gain 1% of damage as chaos damage per 3 life cost",
+      "ranges": []
+    },
+    {
+      "text": "(20-30)% increased Cast Speed",
+      "normalized": "#% increased cast speed",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Skill Mana Costs Converted to Life Costs",
+      "normalized": "skill mana costs converted to life costs",
+      "ranges": []
+    }
+  ]
+}

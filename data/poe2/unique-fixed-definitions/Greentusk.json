@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Greentusk",
+  "fetchedAt": "2026-12-23T04:08:48.650Z",
+  "slug": "Greentusk",
+  "unique": "Greentusk",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "Adds (8-12) to (14-20) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 12
+        },
+        {
+          "min": 14,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(10-15)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Engage applies Parried on Hit while in Off-hand Hits do not remove the Parried Debuff while in your Main Hand All Hits count as Consuming the Parried Debuff while in your Main Hand",
+      "normalized": "engage applies parried on hit while in off-hand hits do not remove the parried debuff while in your main hand all hits count as consuming the parried debuff while in your main hand",
+      "ranges": []
+    }
+  ]
+}

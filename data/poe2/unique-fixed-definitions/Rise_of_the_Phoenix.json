@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Rise_of_the_Phoenix",
+  "fetchedAt": "2026-12-23T04:11:32.036Z",
+  "slug": "Rise_of_the_Phoenix",
+  "unique": "Rise of the Phoenix",
+  "kind": "fixed",
+  "modifierCount": 10,
+  "modifiers": [
+    {
+      "text": "+5% to Maximum Fire Resistance",
+      "normalized": "+5% to maximum fire resistance",
+      "ranges": []
+    },
+    {
+      "text": "+(20-25)% to Fire Resistance",
+      "normalized": "+#% to fire resistance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "+25% to Fire Resistance while on Low Life",
+      "normalized": "+25% to fire resistance while on low life",
+      "ranges": []
+    },
+    {
+      "text": "Regenerate 3% of maximum Life per second",
+      "normalized": "regenerate 3% of maximum life per second",
+      "ranges": []
+    },
+    {
+      "text": "Regenerate 3% of maximum Life per second while on Low Life",
+      "normalized": "regenerate 3% of maximum life per second while on low life",
+      "ranges": []
+    },
+    {
+      "text": "+(20-25)% to Fire Resistance",
+      "normalized": "+#% to fire resistance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "+5% to Maximum Fire Resistance",
+      "normalized": "+5% to maximum fire resistance",
+      "ranges": []
+    },
+    {
+      "text": "Regenerate 3% of maximum Life per second",
+      "normalized": "regenerate 3% of maximum life per second",
+      "ranges": []
+    },
+    {
+      "text": "Regenerate 3% of maximum Life per second while on Low Life",
+      "normalized": "regenerate 3% of maximum life per second while on low life",
+      "ranges": []
+    },
+    {
+      "text": "+25% to Fire Resistance while on Low Life",
+      "normalized": "+25% to fire resistance while on low life",
+      "ranges": []
+    }
+  ]
+}

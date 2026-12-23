@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Last_Lament",
+  "fetchedAt": "2026-12-23T04:09:20.287Z",
+  "slug": "The_Last_Lament",
+  "unique": "The Last Lament",
+  "kind": "fixed",
+  "modifierCount": 7,
+  "modifiers": [
+    {
+      "text": "(250-300)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 250,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "(10-20)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(60-40)% reduced Reload speed",
+      "normalized": "#% reduced reload speed",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "Leeches (5-10)% of Physical Damage as Life",
+      "normalized": "leeches #% of physical damage as life",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "(10-20)% chance to load a bolt into all Crossbow skills on Kill",
+      "normalized": "#% chance to load a bolt into all crossbow skills on kill",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Sacrifice 300 Life to not consume the last bolt when firing",
+      "normalized": "sacrifice 300 life to not consume the last bolt when firing",
+      "ranges": []
+    },
+    {
+      "text": "enable grand design clip handling [1]",
+      "normalized": "enable grand design clip handling [1]",
+      "ranges": []
+    }
+  ]
+}

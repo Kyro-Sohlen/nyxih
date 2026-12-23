@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/For_Utopia",
+  "fetchedAt": "2026-12-23T04:11:10.466Z",
+  "slug": "For_Utopia",
+  "unique": "For Utopia",
+  "kind": "fixed",
+  "modifierCount": 1,
+  "modifiers": [
+    {
+      "text": "Defend with 200% of Armour during effect",
+      "normalized": "defend with 200% of armour during effect",
+      "ranges": []
+    }
+  ]
+}

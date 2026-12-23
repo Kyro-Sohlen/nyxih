@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Tangletongue",
+  "fetchedAt": "2026-12-23T04:09:16.162Z",
+  "slug": "Tangletongue",
+  "unique": "Tangletongue",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "Adds (14-18) to (30-36) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 14,
+          "max": 18
+        },
+        {
+          "min": 30,
+          "max": 36
+        }
+      ]
+    },
+    {
+      "text": "+(4-6)% to Critical Hit Chance",
+      "normalized": "+#% to critical hit chance",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "text": "+(15-25) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Bifurcates Critical Hits",
+      "normalized": "bifurcates critical hits",
+      "ranges": []
+    },
+    {
+      "text": "10% of Skill Mana Costs Converted to Life Costs",
+      "normalized": "10% of skill mana costs converted to life costs",
+      "ranges": []
+    }
+  ]
+}

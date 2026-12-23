@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Belly_of_the_Beast",
+  "fetchedAt": "2026-12-23T04:09:56.057Z",
+  "slug": "Belly_of_the_Beast",
+  "unique": "Belly of the Beast",
+  "kind": "fixed",
+  "modifierCount": 12,
+  "modifiers": [
+    {
+      "text": "(100-150)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "+(100-150) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "+(100-150) to Stun Threshold",
+      "normalized": "+# to stun threshold",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "Life Recovery from Flasks can Overflow Maximum Life",
+      "normalized": "life recovery from flasks can overflow maximum life",
+      "ranges": []
+    },
+    {
+      "text": "Life Recovery from Flasks is instant",
+      "normalized": "life recovery from flasks is instant",
+      "ranges": []
+    },
+    {
+      "text": "(25-30) to (35-40) Physical Thorns damage",
+      "normalized": "# to # physical thorns damage",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 30
+        },
+        {
+          "min": 35,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "(100-150)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "+(100-150) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "(100-150)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "+(100-150) to Stun Threshold",
+      "normalized": "+# to stun threshold",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "Life Recovery from Flasks is instant",
+      "normalized": "life recovery from flasks is instant",
+      "ranges": []
+    },
+    {
+      "text": "(25-30) to (35-40) Physical Thorns damage",
+      "normalized": "# to # physical thorns damage",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 30
+        },
+        {
+          "min": 35,
+          "max": 40
+        }
+      ]
+    }
+  ]
+}

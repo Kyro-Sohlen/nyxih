@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Keeper_of_the_Arc",
+  "fetchedAt": "2026-12-23T04:10:21.880Z",
+  "slug": "Keeper_of_the_Arc",
+  "unique": "Keeper of the Arc",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(240-340)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 240,
+          "max": 340
+        }
+      ]
+    },
+    {
+      "text": "(15-25) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "(15-25)% increased Mana Regeneration Rate",
+      "normalized": "#% increased mana regeneration rate",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Runic Influx",
+      "normalized": "runic influx",
+      "ranges": []
+    },
+    {
+      "text": "trickster_hit_damage_taken_+%_final",
+      "normalized": "trickster_hit_damage_taken_+%_final",
+      "ranges": []
+    },
+    {
+      "text": "trickster_damage_over_time_taken_+%_final",
+      "normalized": "trickster_damage_over_time_taken_+%_final",
+      "ranges": []
+    }
+  ]
+}

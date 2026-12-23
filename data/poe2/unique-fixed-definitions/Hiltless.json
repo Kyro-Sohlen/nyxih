@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Hiltless",
+  "fetchedAt": "2026-12-23T04:09:02.694Z",
+  "slug": "Hiltless",
+  "unique": "Hiltless",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(90-130)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 90,
+          "max": 130
+        }
+      ]
+    },
+    {
+      "text": "(8-12)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "text": "You are Blood-Soaked",
+      "normalized": "you are blood-soaked",
+      "ranges": []
+    },
+    {
+      "text": "Attacks that consume Blood-Soaked deal 3 to 6 Added Physical Damage per 10 Blood Loss on you",
+      "normalized": "attacks that consume blood-soaked deal 3 to 6 added physical damage per 10 blood loss on you",
+      "ranges": []
+    },
+    {
+      "text": "Take Physical Damage equal to 8% of your maximum Life when you use an Attack Physical damage taken this way causes Blood Loss",
+      "normalized": "take physical damage equal to 8% of your maximum life when you use an attack physical damage taken this way causes blood loss",
+      "ranges": []
+    }
+  ]
+}

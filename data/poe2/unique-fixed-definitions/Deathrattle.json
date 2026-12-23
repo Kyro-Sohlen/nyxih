@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Deathrattle",
+  "fetchedAt": "2026-12-23T04:11:19.117Z",
+  "slug": "Deathrattle",
+  "unique": "Deathrattle",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "+(10-20) to maximum Energy Shield",
+      "normalized": "+# to maximum energy shield",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(13-16)% more Spell Damage",
+      "normalized": "#% more spell damage",
+      "ranges": [
+        {
+          "min": 13,
+          "max": 16
+        }
+      ]
+    },
+    {
+      "text": "+(5-10) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "20% chance for Energy Shield Recharge to start when you Kill an Enemy",
+      "normalized": "20% chance for energy shield recharge to start when you kill an enemy",
+      "ranges": []
+    }
+  ]
+}

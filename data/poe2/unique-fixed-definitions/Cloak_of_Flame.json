@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Cloak_of_Flame",
+  "fetchedAt": "2026-12-23T04:09:51.917Z",
+  "slug": "Cloak_of_Flame",
+  "unique": "Cloak of Flame",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(30-50) to maximum Energy Shield",
+      "normalized": "+# to maximum energy shield",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "+(30-50)% to Fire Resistance",
+      "normalized": "+#% to fire resistance",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "(30-50)% reduced Ignite Duration on you",
+      "normalized": "#% reduced ignite duration on you",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "50% of Physical Damage taken as Fire Damage",
+      "normalized": "50% of physical damage taken as fire damage",
+      "ranges": []
+    },
+    {
+      "text": "25 to 35 Fire Thorns damage",
+      "normalized": "25 to 35 fire thorns damage",
+      "ranges": []
+    }
+  ]
+}

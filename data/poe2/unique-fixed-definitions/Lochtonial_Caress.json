@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Lochtonial_Caress",
+  "fetchedAt": "2026-12-23T04:09:25.384Z",
+  "slug": "Lochtonial_Caress",
+  "unique": "Lochtonial Caress",
+  "kind": "fixed",
+  "modifierCount": 14,
+  "modifiers": [
+    {
+      "text": "(10-15)% increased Skill Speed",
+      "normalized": "#% increased skill speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "+(15-25) to Armour",
+      "normalized": "+# to armour",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "+(40-60) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "(15-10)% reduced maximum Mana",
+      "normalized": "#% reduced maximum mana",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "Share Charges with Allies in your Presence",
+      "normalized": "share charges with allies in your presence",
+      "ranges": []
+    },
+    {
+      "text": "Has +1 to Evasion Rating per 2 player levels",
+      "normalized": "has +1 to evasion rating per 2 player levels",
+      "ranges": []
+    },
+    {
+      "text": "Has +1 to maximum Energy Shield per 2 player levels",
+      "normalized": "has +1 to maximum energy shield per 2 player levels",
+      "ranges": []
+    },
+    {
+      "text": "(9-7)% less damage taken while on Low Life",
+      "normalized": "#% less damage taken while on low life",
+      "ranges": [
+        {
+          "min": 9,
+          "max": 7
+        }
+      ]
+    },
+    {
+      "text": "(13-20)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 13,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Cannot Leech Mana",
+      "normalized": "cannot leech mana",
+      "ranges": []
+    },
+    {
+      "text": "(5-10)% chance to grant a Endurance Charge to Allies in your Presence on Hit",
+      "normalized": "#% chance to grant a endurance charge to allies in your presence on hit",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "(5-10)% chance to grant a Frenzy Charge to Allies in your Presence on Hit",
+      "normalized": "#% chance to grant a frenzy charge to allies in your presence on hit",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "(5-10)% chance to grant a Power Charge to Allies in your Presence on Hit",
+      "normalized": "#% chance to grant a power charge to allies in your presence on hit",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

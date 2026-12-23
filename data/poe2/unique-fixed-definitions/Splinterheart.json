@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Splinterheart",
+  "fetchedAt": "2026-12-23T04:08:54.666Z",
+  "slug": "Splinterheart",
+  "unique": "Splinterheart",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(120-160)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 120,
+          "max": 160
+        }
+      ]
+    },
+    {
+      "text": "+(50-70) to Accuracy Rating",
+      "normalized": "+# to accuracy rating",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 70
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Projectile Speed",
+      "normalized": "#% increased projectile speed",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Projectiles Split towards +2 targets",
+      "normalized": "projectiles split towards +2 targets",
+      "ranges": []
+    }
+  ]
+}

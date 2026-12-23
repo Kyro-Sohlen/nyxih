@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Ashrend",
+  "fetchedAt": "2026-12-23T04:09:49.668Z",
+  "slug": "Ashrend",
+  "unique": "Ashrend",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(40-60) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(30-40)% to Fire Resistance",
+      "normalized": "+#% to fire resistance",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "Cannot be Ignited",
+      "normalized": "cannot be ignited",
+      "ranges": []
+    },
+    {
+      "text": "-10 Physical Damage taken from Attack Hits",
+      "normalized": "-10 physical damage taken from attack hits",
+      "ranges": []
+    }
+  ]
+}

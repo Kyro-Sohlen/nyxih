@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Gnashing_Sash",
+  "fetchedAt": "2026-12-23T04:10:59.293Z",
+  "slug": "The_Gnashing_Sash",
+  "unique": "The Gnashing Sash",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(15-35)% increased Flask Life Recovery rate",
+      "normalized": "#% increased flask life recovery rate",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 35
+        }
+      ]
+    },
+    {
+      "text": "+(17-23)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 17,
+          "max": 23
+        }
+      ]
+    },
+    {
+      "text": "Lose 5% of maximum Life per second",
+      "normalized": "lose 5% of maximum life per second",
+      "ranges": []
+    },
+    {
+      "text": "Life Recovery from Flasks can Overflow Maximum Life",
+      "normalized": "life recovery from flasks can overflow maximum life",
+      "ranges": []
+    }
+  ]
+}

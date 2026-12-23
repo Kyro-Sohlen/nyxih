@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Sandstorm_Visage",
+  "fetchedAt": "2026-12-23T04:10:16.149Z",
+  "slug": "Sandstorm_Visage",
+  "unique": "Sandstorm Visage",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "+(80-120) to maximum Energy Shield",
+      "normalized": "+# to maximum energy shield",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Enemies in your Presence are Blinded",
+      "normalized": "enemies in your presence are blinded",
+      "ranges": []
+    },
+    {
+      "text": "Every second, inflicts Critical Weakness on enemies in your Presence for (15-20) seconds",
+      "normalized": "every second, inflicts critical weakness on enemies in your presence for # seconds",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    }
+  ]
+}

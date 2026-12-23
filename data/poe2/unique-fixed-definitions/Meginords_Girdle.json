@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Meginords_Girdle",
+  "fetchedAt": "2026-12-23T04:10:57.365Z",
+  "slug": "Meginords_Girdle",
+  "unique": "Meginords Girdle",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "+(40-50) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "+(30-45)% to Cold Resistance",
+      "normalized": "+#% to cold resistance",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 45
+        }
+      ]
+    },
+    {
+      "text": "50% increased Flask Charges used",
+      "normalized": "50% increased flask charges used",
+      "ranges": []
+    },
+    {
+      "text": "100% increased Flask Charges gained",
+      "normalized": "100% increased flask charges gained",
+      "ranges": []
+    },
+    {
+      "text": "Gain (5-30) Rage when any Life Flask effect ends if you have at least 200 Strength",
+      "normalized": "gain # rage when any life flask effect ends if you have at least 200 strength",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Skills which require Glory generate 10 Glory every second if you have used a Life Flask Recently",
+      "normalized": "skills which require glory generate 10 glory every second if you have used a life flask recently",
+      "ranges": []
+    }
+  ]
+}

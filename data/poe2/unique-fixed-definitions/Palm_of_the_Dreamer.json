@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Palm_of_the_Dreamer",
+  "fetchedAt": "2026-12-23T04:09:11.063Z",
+  "slug": "Palm_of_the_Dreamer",
+  "unique": "Palm of the Dreamer",
+  "kind": "fixed",
+  "modifierCount": 7,
+  "modifiers": [
+    {
+      "text": "100% reduced Spirit",
+      "normalized": "100% reduced spirit",
+      "ranges": []
+    },
+    {
+      "text": "Gain 27% of Damage as Extra Chaos Damage",
+      "normalized": "gain 27% of damage as extra chaos damage",
+      "ranges": []
+    },
+    {
+      "text": "Allies in your Presence deal (13-17) to (25-37) added Attack Chaos Damage",
+      "normalized": "allies in your presence deal # to # added attack chaos damage",
+      "ranges": [
+        {
+          "min": 13,
+          "max": 17
+        },
+        {
+          "min": 25,
+          "max": 37
+        }
+      ]
+    },
+    {
+      "text": "+(7-13) to all Attributes",
+      "normalized": "+# to all attributes",
+      "ranges": [
+        {
+          "min": 7,
+          "max": 13
+        }
+      ]
+    },
+    {
+      "text": "23% reduced Light Radius",
+      "normalized": "23% reduced light radius",
+      "ranges": []
+    },
+    {
+      "text": "(13--13)% reduced Skill Effect Duration",
+      "normalized": "#% reduced skill effect duration",
+      "ranges": [
+        {
+          "min": 13,
+          "max": -13
+        }
+      ]
+    },
+    {
+      "text": "Grants effect of Dreaming Gloom Shrine",
+      "normalized": "grants effect of dreaming gloom shrine",
+      "ranges": []
+    }
+  ]
+}

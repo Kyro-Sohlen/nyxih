@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Sorrowshroud",
+  "fetchedAt": "2026-12-23T04:10:01.785Z",
+  "slug": "Sorrowshroud",
+  "unique": "Sorrowshroud",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(180-240)% increased Evasion and Energy Shield",
+      "normalized": "#% increased evasion and energy shield",
+      "ranges": [
+        {
+          "min": 180,
+          "max": 240
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(30-50)% increased Critical Hit chance with Ambushing Skills",
+      "normalized": "#% increased critical hit chance with ambushing skills",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Shades cannot be damaged by enemies while you have no Equipped Helmet",
+      "normalized": "shades cannot be damaged by enemies while you have no equipped helmet",
+      "ranges": []
+    },
+    {
+      "text": "Shade duration is infinite",
+      "normalized": "shade duration is infinite",
+      "ranges": []
+    }
+  ]
+}

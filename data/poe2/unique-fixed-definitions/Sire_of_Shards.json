@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Sire_of_Shards",
+  "fetchedAt": "2026-12-23T04:08:59.477Z",
+  "slug": "Sire_of_Shards",
+  "unique": "Sire of Shards",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(50-60)% more Spell Damage",
+      "normalized": "#% more spell damage",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "(10-20)% increased Cast Speed",
+      "normalized": "#% increased cast speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(5-10)% to all Elemental Resistances",
+      "normalized": "+#% to all elemental resistances",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "20% increased Light Radius",
+      "normalized": "20% increased light radius",
+      "ranges": []
+    },
+    {
+      "text": "Spells fire 4 additional Projectiles Spells fire Projectiles in a circle",
+      "normalized": "spells fire 4 additional projectiles spells fire projectiles in a circle",
+      "ranges": []
+    }
+  ]
+}

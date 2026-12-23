@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Thiefs_Torment",
+  "fetchedAt": "2026-12-23T04:10:49.334Z",
+  "slug": "Thiefs_Torment",
+  "unique": "Thiefs Torment",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(30-40)% increased Rarity of Items found",
+      "normalized": "#% increased rarity of items found",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "+(10-15)% to all Elemental Resistances",
+      "normalized": "+#% to all elemental resistances",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Gain 25 Life per Enemy Hit with Attacks",
+      "normalized": "gain 25 life per enemy hit with attacks",
+      "ranges": []
+    },
+    {
+      "text": "Can't use other Rings",
+      "normalized": "can't use other rings",
+      "ranges": []
+    },
+    {
+      "text": "Gain 15 Mana per Enemy Hit with Attacks",
+      "normalized": "gain 15 mana per enemy hit with attacks",
+      "ranges": []
+    },
+    {
+      "text": "50% reduced Duration of Curses on you",
+      "normalized": "50% reduced duration of curses on you",
+      "ranges": []
+    }
+  ]
+}

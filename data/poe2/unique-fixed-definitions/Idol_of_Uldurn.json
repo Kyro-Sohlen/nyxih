@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Idol_of_Uldurn",
+  "fetchedAt": "2026-12-23T04:10:30.940Z",
+  "slug": "Idol_of_Uldurn",
+  "unique": "Idol of Uldurn",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(60-80) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(40-20)% reduced Presence Area of Effect",
+      "normalized": "#% reduced presence area of effect",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(10-15)% increased Spirit",
+      "normalized": "#% increased spirit",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Skills have +1 to Limit",
+      "normalized": "skills have +1 to limit",
+      "ranges": []
+    }
+  ]
+}

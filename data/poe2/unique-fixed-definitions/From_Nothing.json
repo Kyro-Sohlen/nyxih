@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/From_Nothing",
+  "fetchedAt": "2026-12-23T04:11:14.640Z",
+  "slug": "From_Nothing",
+  "unique": "From Nothing",
+  "kind": "fixed",
+  "modifierCount": 1,
+  "modifiers": [
+    {
+      "text": "Passives in Radius of Passive Skill can be Allocated without being connected to your tree",
+      "normalized": "passives in radius of passive skill can be allocated without being connected to your tree",
+      "ranges": []
+    }
+  ]
+}

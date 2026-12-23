@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Sculpted_Suffering",
+  "fetchedAt": "2026-12-23T04:08:50.565Z",
+  "slug": "Sculpted_Suffering",
+  "unique": "Sculpted Suffering",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "Adds (21-26) to (25-31) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 21,
+          "max": 26
+        },
+        {
+          "min": 25,
+          "max": 31
+        }
+      ]
+    },
+    {
+      "text": "(10-15)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Breaks Armour equal to 40% of damage from Hits with this weapon",
+      "normalized": "breaks armour equal to 40% of damage from hits with this weapon",
+      "ranges": []
+    },
+    {
+      "text": "Fully Armour Broken enemies you kill with Hits Shatter",
+      "normalized": "fully armour broken enemies you kill with hits shatter",
+      "ranges": []
+    }
+  ]
+}

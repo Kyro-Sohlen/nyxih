@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Gifts_from_Above",
+  "fetchedAt": "2026-12-23T04:10:50.620Z",
+  "slug": "Gifts_from_Above",
+  "unique": "Gifts from Above",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(20-30)% increased Critical Hit Chance",
+      "normalized": "#% increased critical hit chance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Light Radius",
+      "normalized": "#% increased light radius",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Rarity of Items Dropped by Enemies killed with a Critical Hit",
+      "normalized": "#% increased rarity of items dropped by enemies killed with a critical hit",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "You have Consecrated Ground around you while stationary",
+      "normalized": "you have consecrated ground around you while stationary",
+      "ranges": []
+    }
+  ]
+}

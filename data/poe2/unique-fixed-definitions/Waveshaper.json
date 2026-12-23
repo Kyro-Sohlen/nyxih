@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Waveshaper",
+  "fetchedAt": "2026-12-23T04:10:01.462Z",
+  "slug": "Waveshaper",
+  "unique": "Waveshaper",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "+(100-200) to maximum Energy Shield",
+      "normalized": "+# to maximum energy shield",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "+(20-40) to Spirit",
+      "normalized": "+# to spirit",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "+(25-35)% to Fire Resistance",
+      "normalized": "+#% to fire resistance",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 35
+        }
+      ]
+    },
+    {
+      "text": "+(25-35)% to Cold Resistance",
+      "normalized": "+#% to cold resistance",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 35
+        }
+      ]
+    },
+    {
+      "text": "Increases and Reductions to Mana Regeneration Rate also apply to Energy Shield Recharge Rate",
+      "normalized": "increases and reductions to mana regeneration rate also apply to energy shield recharge rate",
+      "ranges": []
+    },
+    {
+      "text": "Gain (30-50)% of Maximum Mana as Armour",
+      "normalized": "gain #% of maximum mana as armour",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    }
+  ]
+}

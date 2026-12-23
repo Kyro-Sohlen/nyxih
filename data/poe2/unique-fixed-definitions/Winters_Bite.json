@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Winters_Bite",
+  "fetchedAt": "2026-12-23T04:08:43.210Z",
+  "slug": "Winters_Bite",
+  "unique": "Winters Bite",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "No Physical Damage",
+      "normalized": "no physical damage",
+      "ranges": []
+    },
+    {
+      "text": "Adds (8-10) to (15-18) Cold Damage",
+      "normalized": "adds # to # cold damage",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 10
+        },
+        {
+          "min": 15,
+          "max": 18
+        }
+      ]
+    },
+    {
+      "text": "Hits with this Weapon Impale Frozen Enemies 5 times",
+      "normalized": "hits with this weapon impale frozen enemies 5 times",
+      "ranges": []
+    },
+    {
+      "text": "Treat Cold Damage as though it was Physical for determining Impale Magnitude",
+      "normalized": "treat cold damage as though it was physical for determining impale magnitude",
+      "ranges": []
+    },
+    {
+      "text": "Freezes targets with Opening Blows",
+      "normalized": "freezes targets with opening blows",
+      "ranges": []
+    },
+    {
+      "text": "(50-40)% less Freeze Duration on Enemies",
+      "normalized": "#% less freeze duration on enemies",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 40
+        }
+      ]
+    }
+  ]
+}

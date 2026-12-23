@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Necromantle",
+  "fetchedAt": "2026-12-23T04:09:50.952Z",
+  "slug": "Necromantle",
+  "unique": "Necromantle",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(40-60) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "+(30-50) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Minions gain (20-30)% of their maximum Life as Extra maximum Energy Shield",
+      "normalized": "minions gain #% of their maximum life as extra maximum energy shield",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Minions have +(17-23)% to Chaos Resistance",
+      "normalized": "minions have +#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 17,
+          "max": 23
+        }
+      ]
+    },
+    {
+      "text": "Minions Revive 50% faster",
+      "normalized": "minions revive 50% faster",
+      "ranges": []
+    }
+  ]
+}

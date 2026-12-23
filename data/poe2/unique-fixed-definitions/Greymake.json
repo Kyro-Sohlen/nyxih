@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Greymake",
+  "fetchedAt": "2026-12-23T04:10:11.000Z",
+  "slug": "Greymake",
+  "unique": "Greymake",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(30-50) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "+(30-50) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "+(30-50) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "-1 to all Attributes per Level",
+      "normalized": "-1 to all attributes per level",
+      "ranges": []
+    },
+    {
+      "text": "Has 4 Augment Sockets (Hidden)",
+      "normalized": "has 4 augment sockets (hidden)",
+      "ranges": []
+    }
+  ]
+}

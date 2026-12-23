@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Waistgate",
+  "fetchedAt": "2026-12-23T04:11:02.201Z",
+  "slug": "Waistgate",
+  "unique": "Waistgate",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(50-80) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "+(50-80) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Flask Life Recovery rate",
+      "normalized": "#% increased flask life recovery rate",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Flask Mana Recovery rate",
+      "normalized": "#% increased flask mana recovery rate",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Life and Mana Flasks can be equipped in either slot",
+      "normalized": "life and mana flasks can be equipped in either slot",
+      "ranges": []
+    }
+  ]
+}

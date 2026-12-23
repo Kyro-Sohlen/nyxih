@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Astramentis",
+  "fetchedAt": "2026-12-23T04:10:36.770Z",
+  "slug": "Astramentis",
+  "unique": "Astramentis",
+  "kind": "fixed",
+  "modifierCount": 2,
+  "modifiers": [
+    {
+      "text": "+(50-100) to all Attributes",
+      "normalized": "+# to all attributes",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "-4 Physical Damage taken from Attack Hits",
+      "normalized": "-4 physical damage taken from attack hits",
+      "ranges": []
+    }
+  ]
+}

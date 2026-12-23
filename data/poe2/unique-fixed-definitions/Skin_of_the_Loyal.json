@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Skin_of_the_Loyal",
+  "fetchedAt": "2026-12-23T04:09:47.097Z",
+  "slug": "Skin_of_the_Loyal",
+  "unique": "Skin of the Loyal",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(5-40)% to all Elemental Resistances",
+      "normalized": "+#% to all elemental resistances",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "Elemental Ailment Threshold is increased by Uncapped Chaos Resistance",
+      "normalized": "elemental ailment threshold is increased by uncapped chaos resistance",
+      "ranges": []
+    },
+    {
+      "text": "Armour is increased by Uncapped Fire Resistance",
+      "normalized": "armour is increased by uncapped fire resistance",
+      "ranges": []
+    },
+    {
+      "text": "Energy Shield is increased by Uncapped Cold Resistance",
+      "normalized": "energy shield is increased by uncapped cold resistance",
+      "ranges": []
+    },
+    {
+      "text": "Evasion Rating is increased by Uncapped Lightning Resistance",
+      "normalized": "evasion rating is increased by uncapped lightning resistance",
+      "ranges": []
+    }
+  ]
+}

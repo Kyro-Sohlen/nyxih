@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Safrins_Resolve",
+  "fetchedAt": "2026-12-23T04:10:43.862Z",
+  "slug": "Safrins_Resolve",
+  "unique": "Safrins Resolve",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "You can only Socket Ruby Jewels in this item",
+      "normalized": "you can only socket ruby jewels in this item",
+      "ranges": []
+    },
+    {
+      "text": "(10-20)% increased Rarity of Items found",
+      "normalized": "#% increased rarity of items found",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to all Attributes",
+      "normalized": "+# to all attributes",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(5-10)% to Cold and Lightning Resistances per Equipped Item with a Fire Resistance Modifier",
+      "normalized": "+#% to cold and lightning resistances per equipped item with a fire resistance modifier",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "Has 1 Jewel Socket (Hidden)",
+      "normalized": "has 1 jewel socket (hidden)",
+      "ranges": []
+    }
+  ]
+}

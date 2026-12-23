@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Grip_of_Winter",
+  "fetchedAt": "2026-12-23T04:09:24.748Z",
+  "slug": "Grip_of_Winter",
+  "unique": "Grip of Winter",
+  "kind": "fixed",
+  "modifierCount": 12,
+  "modifiers": [
+    {
+      "text": "(30-50)% increased Evasion Rating",
+      "normalized": "#% increased evasion rating",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Adds (3-5) to (6-8) Cold damage to Attacks",
+      "normalized": "adds # to # cold damage to attacks",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 5
+        },
+        {
+          "min": 6,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "text": "+(20-30)% to Cold Resistance",
+      "normalized": "+#% to cold resistance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(40-50)% increased Freeze Buildup",
+      "normalized": "#% increased freeze buildup",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Magnitude of Chill you inflict",
+      "normalized": "#% increased magnitude of chill you inflict",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(10-15)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Attacks Gain (10-15)% of Damage as Extra Cold Damage",
+      "normalized": "attacks gain #% of damage as extra cold damage",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "+(2-3)% to Maximum Cold Resistance",
+      "normalized": "+#% to maximum cold resistance",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        }
+      ]
+    },
+    {
+      "text": "+(15-25)% to Cold Resistance",
+      "normalized": "+#% to cold resistance",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "All Damage from Hits Contributes to Chill Magnitude",
+      "normalized": "all damage from hits contributes to chill magnitude",
+      "ranges": []
+    },
+    {
+      "text": "All Damage from Hits Contributes to Freeze Buildup",
+      "normalized": "all damage from hits contributes to freeze buildup",
+      "ranges": []
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

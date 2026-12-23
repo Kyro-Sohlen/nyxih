@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Vipers_Pledge",
+  "fetchedAt": "2026-12-23T04:08:43.853Z",
+  "slug": "Vipers_Pledge",
+  "unique": "Vipers Pledge",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(120-140)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 120,
+          "max": 140
+        }
+      ]
+    },
+    {
+      "text": "+(3-6)% to Critical Hit Chance",
+      "normalized": "+#% to critical hit chance",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "text": "Regenerate 0.33 Life per second per 10 Corrupted Blood removed by your Hits Recently",
+      "normalized": "regenerate 0.33 life per second per 10 corrupted blood removed by your hits recently",
+      "ranges": []
+    },
+    {
+      "text": "(30-60)% increased Presence Area of Effect",
+      "normalized": "#% increased presence area of effect",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "50% chance to inflict Bleeding on Hit",
+      "normalized": "50% chance to inflict bleeding on hit",
+      "ranges": []
+    },
+    {
+      "text": "Projectiles from Dagger Skills can Chain from any number of Bleeding targets",
+      "normalized": "projectiles from dagger skills can chain from any number of bleeding targets",
+      "ranges": []
+    }
+  ]
+}

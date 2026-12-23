@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Leopolds_Applause",
+  "fetchedAt": "2026-12-23T04:09:32.719Z",
+  "slug": "Leopolds_Applause",
+  "unique": "Leopolds Applause",
+  "kind": "fixed",
+  "modifierCount": 11,
+  "modifiers": [
+    {
+      "text": "(60-100)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(60-100) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "(10-15)% increased Rarity of Items found",
+      "normalized": "#% increased rarity of items found",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Damage Penetrates 10% Elemental Resistances",
+      "normalized": "damage penetrates 10% elemental resistances",
+      "ranges": []
+    },
+    {
+      "text": "Your Hits can Penetrate Elemental Resistances down to a minimum of -50%",
+      "normalized": "your hits can penetrate elemental resistances down to a minimum of -50%",
+      "ranges": []
+    },
+    {
+      "text": "(15-20)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(15-25)% more Attack damage while on Low Mana",
+      "normalized": "#% more attack damage while on low mana",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "+(15-25)% to all Elemental Resistances",
+      "normalized": "+#% to all elemental resistances",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Elemental Damage from your Hits is Resisted by the enemy's lowest Elemental Resistance",
+      "normalized": "elemental damage from your hits is resisted by the enemy's lowest elemental resistance",
+      "ranges": []
+    },
+    {
+      "text": "(15-25)% increased Quantity of Gold Dropped by Slain Enemies",
+      "normalized": "#% increased quantity of gold dropped by slain enemies",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

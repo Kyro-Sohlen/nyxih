@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Cospris_Will",
+  "fetchedAt": "2026-12-23T04:10:09.405Z",
+  "slug": "Cospris_Will",
+  "unique": "Cospris Will",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(150-200)% increased Evasion and Energy Shield",
+      "normalized": "#% increased evasion and energy shield",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "+(23-29)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 23,
+          "max": 29
+        }
+      ]
+    },
+    {
+      "text": "Curses you inflict have infinite Duration",
+      "normalized": "curses you inflict have infinite duration",
+      "ranges": []
+    },
+    {
+      "text": "Curses you inflict can affect Hexproof Enemies",
+      "normalized": "curses you inflict can affect hexproof enemies",
+      "ranges": []
+    },
+    {
+      "text": "Withered you inflict has infinite Duration",
+      "normalized": "withered you inflict has infinite duration",
+      "ranges": []
+    }
+  ]
+}

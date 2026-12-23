@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Hateforge",
+  "fetchedAt": "2026-12-23T04:09:29.192Z",
+  "slug": "Hateforge",
+  "unique": "Hateforge",
+  "kind": "fixed",
+  "modifierCount": 16,
+  "modifiers": [
+    {
+      "text": "(300-400)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 300,
+          "max": 400
+        }
+      ]
+    },
+    {
+      "text": "Gain (3-6) Rage on Hit",
+      "normalized": "gain # rage on hit",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "text": "Gain a random Charge on reaching Maximum Rage, no more than once every (3-6) seconds",
+      "normalized": "gain a random charge on reaching maximum rage, no more than once every # seconds",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "text": "Lose all Rage on reaching Maximum Rage",
+      "normalized": "lose all rage on reaching maximum rage",
+      "ranges": []
+    },
+    {
+      "text": "(-10-10) to Maximum Rage",
+      "normalized": "# to maximum rage",
+      "ranges": [
+        {
+          "min": -10,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "(300-400)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 300,
+          "max": 400
+        }
+      ]
+    },
+    {
+      "text": "(-10-10) to Maximum Rage",
+      "normalized": "# to maximum rage",
+      "ranges": [
+        {
+          "min": -10,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "Gain a random Charge on reaching Maximum Rage, no more than once every (3-6) seconds",
+      "normalized": "gain a random charge on reaching maximum rage, no more than once every # seconds",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "text": "Lose all Rage on reaching Maximum Rage",
+      "normalized": "lose all rage on reaching maximum rage",
+      "ranges": []
+    },
+    {
+      "text": "Gain (3-6) Rage on Hit",
+      "normalized": "gain # rage on hit",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "text": "+(70-100) to maximum Runic Ward",
+      "normalized": "+# to maximum runic ward",
+      "ranges": [
+        {
+          "min": 70,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "Gain (6-8) Rage on Hit",
+      "normalized": "gain # rage on hit",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "text": "Lose all Rage on reaching Maximum Rage",
+      "normalized": "lose all rage on reaching maximum rage",
+      "ranges": []
+    },
+    {
+      "text": "(-10-10) to Maximum Rage",
+      "normalized": "# to maximum rage",
+      "ranges": [
+        {
+          "min": -10,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "Recover (3-5)% of maximum Runic Ward on reaching Maximum Rage",
+      "normalized": "recover #% of maximum runic ward on reaching maximum rage",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

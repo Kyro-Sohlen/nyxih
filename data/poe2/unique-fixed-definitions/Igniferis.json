@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Igniferis",
+  "fetchedAt": "2026-12-23T04:10:30.615Z",
+  "slug": "Igniferis",
+  "unique": "Igniferis",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(10-20)% to Fire Resistance",
+      "normalized": "+#% to fire resistance",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Mana Regeneration Rate",
+      "normalized": "#% increased mana regeneration rate",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "25% increased Light Radius",
+      "normalized": "25% increased light radius",
+      "ranges": []
+    },
+    {
+      "text": "Life Recovery from Regeneration is not applied",
+      "normalized": "life recovery from regeneration is not applied",
+      "ranges": []
+    },
+    {
+      "text": "Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Regeneration",
+      "normalized": "every 4 seconds, recover 4 life for every 0.5 life recovery per second from regeneration",
+      "ranges": []
+    }
+  ]
+}

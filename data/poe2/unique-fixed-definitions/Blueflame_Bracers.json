@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Blueflame_Bracers",
+  "fetchedAt": "2026-12-23T04:09:29.823Z",
+  "slug": "Blueflame_Bracers",
+  "unique": "Blueflame Bracers",
+  "kind": "fixed",
+  "modifierCount": 13,
+  "modifiers": [
+    {
+      "text": "(120-160)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 120,
+          "max": 160
+        }
+      ]
+    },
+    {
+      "text": "100% of Fire Damage Converted to Cold Damage",
+      "normalized": "100% of fire damage converted to cold damage",
+      "ranges": []
+    },
+    {
+      "text": "+(20-30)% to Fire Resistance",
+      "normalized": "+#% to fire resistance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+(20-30)% to Cold Resistance",
+      "normalized": "+#% to cold resistance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Cold Damage from Hits also Contributes to Flammability and Ignite Magnitudes",
+      "normalized": "cold damage from hits also contributes to flammability and ignite magnitudes",
+      "ranges": []
+    },
+    {
+      "text": "Has +1 to Evasion Rating per 2 player levels",
+      "normalized": "has +1 to evasion rating per 2 player levels",
+      "ranges": []
+    },
+    {
+      "text": "Has +1 to maximum Energy Shield per 2 player levels",
+      "normalized": "has +1 to maximum energy shield per 2 player levels",
+      "ranges": []
+    },
+    {
+      "text": "Gain (10-20)% of Fire damage as Extra Lightning damage",
+      "normalized": "gain #% of fire damage as extra lightning damage",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "100% of Fire damage Converted to Lightning damage",
+      "normalized": "100% of fire damage converted to lightning damage",
+      "ranges": []
+    },
+    {
+      "text": "+2% to Maximum Fire Resistance",
+      "normalized": "+2% to maximum fire resistance",
+      "ranges": []
+    },
+    {
+      "text": "+(20-30)% to Fire Resistance",
+      "normalized": "+#% to fire resistance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(10-15)% increased Cooldown Recovery Rate",
+      "normalized": "#% increased cooldown recovery rate",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Sadists_Mercy",
+  "fetchedAt": "2026-12-23T04:08:53.389Z",
+  "slug": "Sadists_Mercy",
+  "unique": "Sadists Mercy",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(240-300)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 240,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "+(5-8)% to Critical Hit Chance",
+      "normalized": "+#% to critical hit chance",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "text": "(14-22)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 14,
+          "max": 22
+        }
+      ]
+    },
+    {
+      "text": "Hits with this Weapon inflict (2-5) Gruelling Madness",
+      "normalized": "hits with this weapon inflict # gruelling madness",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "text": "Enemies in your Presence have additional Power equal to their Gruelling Madness",
+      "normalized": "enemies in your presence have additional power equal to their gruelling madness",
+      "ranges": []
+    }
+  ]
+}

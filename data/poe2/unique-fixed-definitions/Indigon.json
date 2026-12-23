@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Indigon",
+  "fetchedAt": "2026-12-23T04:10:27.058Z",
+  "slug": "Indigon",
+  "unique": "Indigon",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(100-140)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 140
+        }
+      ]
+    },
+    {
+      "text": "+(80-120) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "(5-10)% increased Cost of Skills for each 200 total Mana Spent Recently",
+      "normalized": "#% increased cost of skills for each 200 total mana spent recently",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "(10-15)% increased Spell damage for each 200 total Mana you have Spent Recently",
+      "normalized": "#% increased spell damage for each 200 total mana you have spent recently",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Mana Recovery other than Regeneration cannot Recover Mana",
+      "normalized": "mana recovery other than regeneration cannot recover mana",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Chober_Chaber",
+  "fetchedAt": "2026-12-23T04:09:06.606Z",
+  "slug": "Chober_Chaber",
+  "unique": "Chober Chaber",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "+100 Intelligence Requirement",
+      "normalized": "+100 intelligence requirement",
+      "ranges": []
+    },
+    {
+      "text": "Adds (58-65) to (102-110) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 58,
+          "max": 65
+        },
+        {
+          "min": 102,
+          "max": 110
+        }
+      ]
+    },
+    {
+      "text": "+(80-100) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+50 to Spirit",
+      "normalized": "+50 to spirit",
+      "ranges": []
+    },
+    {
+      "text": "+(2-3) to Level of all Minion Skills",
+      "normalized": "+# to level of all minion skills",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        }
+      ]
+    },
+    {
+      "text": "Increases and Reductions to Minion Damage also affect you",
+      "normalized": "increases and reductions to minion damage also affect you",
+      "ranges": []
+    }
+  ]
+}

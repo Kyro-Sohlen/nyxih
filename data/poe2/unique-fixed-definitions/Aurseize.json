@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Aurseize",
+  "fetchedAt": "2026-12-23T04:09:25.706Z",
+  "slug": "Aurseize",
+  "unique": "Aurseize",
+  "kind": "fixed",
+  "modifierCount": 7,
+  "modifiers": [
+    {
+      "text": "(40-60)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "(40-50)% increased Rarity of Items found",
+      "normalized": "#% increased rarity of items found",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Lose 2% of maximum Life on Kill",
+      "normalized": "lose 2% of maximum life on kill",
+      "ranges": []
+    },
+    {
+      "text": "(15-20)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Lose 2% of maximum Life on Kill",
+      "normalized": "lose 2% of maximum life on kill",
+      "ranges": []
+    },
+    {
+      "text": "(50-80)% increased Quantity of Gold Dropped by Slain Enemies",
+      "normalized": "#% increased quantity of gold dropped by slain enemies",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

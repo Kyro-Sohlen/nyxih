@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Blackflame",
+  "fetchedAt": "2026-12-23T04:10:48.047Z",
+  "slug": "Blackflame",
+  "unique": "Blackflame",
+  "kind": "fixed",
+  "modifierCount": 9,
+  "modifiers": [
+    {
+      "text": "(15-30)% increased Mana Regeneration Rate",
+      "normalized": "#% increased mana regeneration rate",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Ignite you inflict deals Chaos Damage instead of Fire Damage",
+      "normalized": "ignite you inflict deals chaos damage instead of fire damage",
+      "ranges": []
+    },
+    {
+      "text": "(80-100)% increased Ignite Magnitude",
+      "normalized": "#% increased ignite magnitude",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "(75-60)% reduced Ignite Duration on Enemies",
+      "normalized": "#% reduced ignite duration on enemies",
+      "ranges": [
+        {
+          "min": 75,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "Withered you inflict also increases Fire Hit Damage Taken",
+      "normalized": "withered you inflict also increases fire hit damage taken",
+      "ranges": []
+    },
+    {
+      "text": "Withered does not expire on Enemies Ignited by you",
+      "normalized": "withered does not expire on enemies ignited by you",
+      "ranges": []
+    },
+    {
+      "text": "use unique blackflame ignite effect [1]",
+      "normalized": "use unique blackflame ignite effect [1]",
+      "ranges": []
+    },
+    {
+      "text": "cannot_recover_life",
+      "normalized": "cannot_recover_life",
+      "ranges": []
+    },
+    {
+      "text": "base_no_energy_shield_recovery",
+      "normalized": "base_no_energy_shield_recovery",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Yoke_of_Suffering",
+  "fetchedAt": "2026-12-23T04:10:36.125Z",
+  "slug": "Yoke_of_Suffering",
+  "unique": "Yoke of Suffering",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "+(10-15)% to all Elemental Resistances",
+      "normalized": "+#% to all elemental resistances",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(15-30)% increased Elemental Damage",
+      "normalized": "#% increased elemental damage",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Enemies take (15-20)% increased Damage for each Elemental Ailment type among your Ailments on them",
+      "normalized": "enemies take #% increased damage for each elemental ailment type among your ailments on them",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(40-30)% reduced Duration of Ignite, Shock and Chill on Enemies",
+      "normalized": "#% reduced duration of ignite, shock and chill on enemies",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 30
+        }
+      ]
+    }
+  ]
+}

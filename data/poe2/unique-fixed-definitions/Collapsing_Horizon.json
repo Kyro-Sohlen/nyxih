@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Collapsing_Horizon",
+  "fetchedAt": "2026-12-23T04:09:13.934Z",
+  "slug": "Collapsing_Horizon",
+  "unique": "Collapsing Horizon",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "+(3-6)% to Critical Hit Chance",
+      "normalized": "+#% to critical hit chance",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "text": "+(2-4) to Level of all Elemental Skills",
+      "normalized": "+# to level of all elemental skills",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 4
+        }
+      ]
+    },
+    {
+      "text": "100% increased Elemental Damage",
+      "normalized": "100% increased elemental damage",
+      "ranges": []
+    },
+    {
+      "text": "Trigger skills refund half of Energy spent",
+      "normalized": "trigger skills refund half of energy spent",
+      "ranges": []
+    }
+  ]
+}

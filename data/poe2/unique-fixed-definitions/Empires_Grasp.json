@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Empires_Grasp",
+  "fetchedAt": "2026-12-23T04:09:33.036Z",
+  "slug": "Empires_Grasp",
+  "unique": "Empires Grasp",
+  "kind": "fixed",
+  "modifierCount": 11,
+  "modifiers": [
+    {
+      "text": "(150-200)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Gain (30-50) Life per enemy killed",
+      "normalized": "gain # life per enemy killed",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Knockback direction is reversed",
+      "normalized": "knockback direction is reversed",
+      "ranges": []
+    },
+    {
+      "text": "Inflict Sundered Armour on Knocking back enemies with Fully Broken Armour",
+      "normalized": "inflict sundered armour on knocking back enemies with fully broken armour",
+      "ranges": []
+    },
+    {
+      "text": "(15-20)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Recover 3% of maximum Life on Kill",
+      "normalized": "recover 3% of maximum life on kill",
+      "ranges": []
+    },
+    {
+      "text": "Break 40% of Armour on Heavy Stunning an Enemy",
+      "normalized": "break 40% of armour on heavy stunning an enemy",
+      "ranges": []
+    },
+    {
+      "text": "Knockback direction is reversed",
+      "normalized": "knockback direction is reversed",
+      "ranges": []
+    },
+    {
+      "text": "(15-22)% increased Area of Effect for Attacks",
+      "normalized": "#% increased area of effect for attacks",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 22
+        }
+      ]
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

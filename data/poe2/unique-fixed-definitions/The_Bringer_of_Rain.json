@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Bringer_of_Rain",
+  "fetchedAt": "2026-12-23T04:10:24.795Z",
+  "slug": "The_Bringer_of_Rain",
+  "unique": "The Bringer of Rain",
+  "kind": "fixed",
+  "modifierCount": 8,
+  "modifiers": [
+    {
+      "text": "(600-800)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 600,
+          "max": 800
+        }
+      ]
+    },
+    {
+      "text": "+(200-300) to Accuracy Rating",
+      "normalized": "+# to accuracy rating",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "100% increased Critical Hit Chance",
+      "normalized": "100% increased critical hit chance",
+      "ranges": []
+    },
+    {
+      "text": "(30-60) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "Can't use Body Armour",
+      "normalized": "can't use body armour",
+      "ranges": []
+    },
+    {
+      "text": "You can wield Two-Handed Axes, Maces and Swords in one hand",
+      "normalized": "you can wield two-handed axes, maces and swords in one hand",
+      "ranges": []
+    },
+    {
+      "text": "This item gains bonuses from Socketed Items as though it was a Body Armour",
+      "normalized": "this item gains bonuses from socketed items as though it was a body armour",
+      "ranges": []
+    },
+    {
+      "text": "Has 4 Augment Sockets (Hidden)",
+      "normalized": "has 4 augment sockets (hidden)",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Rathpith_Globe",
+  "fetchedAt": "2026-12-23T04:11:21.367Z",
+  "slug": "Rathpith_Globe",
+  "unique": "Rathpith Globe",
+  "kind": "fixed",
+  "modifierCount": 11,
+  "modifiers": [
+    {
+      "text": "(60-100)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(60-100) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "Non-Channelling Spells cost an additional 6% of your maximum Life",
+      "normalized": "non-channelling spells cost an additional 6% of your maximum life",
+      "ranges": []
+    },
+    {
+      "text": "Non-Channelling Skills have 3% increased Spell Critical Hit Chance per 100 maximum Life",
+      "normalized": "non-channelling skills have 3% increased spell critical hit chance per 100 maximum life",
+      "ranges": []
+    },
+    {
+      "text": "Non-Channelling Skills deal 6% increased Spell Damage per 100 maximum Life",
+      "normalized": "non-channelling skills deal 6% increased spell damage per 100 maximum life",
+      "ranges": []
+    },
+    {
+      "text": "rathpith surge [3]",
+      "normalized": "rathpith surge [3]",
+      "ranges": []
+    },
+    {
+      "text": "(60-100)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(60-100) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "Non-Channelling Spells cost an additional 6% of your maximum Life rathpith surge [1]",
+      "normalized": "non-channelling spells cost an additional 6% of your maximum life rathpith surge [1]",
+      "ranges": []
+    },
+    {
+      "text": "Non-Channelling Skills deal 6% increased Spell Damage per 100 maximum Life rathpith surge [1]",
+      "normalized": "non-channelling skills deal 6% increased spell damage per 100 maximum life rathpith surge [1]",
+      "ranges": []
+    },
+    {
+      "text": "Non-Channelling Skills have 3% increased Spell Critical Hit Chance per 100 maximum Life rathpith surge [1]",
+      "normalized": "non-channelling skills have 3% increased spell critical hit chance per 100 maximum life rathpith surge [1]",
+      "ranges": []
+    }
+  ]
+}

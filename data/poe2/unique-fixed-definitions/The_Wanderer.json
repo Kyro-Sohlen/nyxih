@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Wanderer",
+  "fetchedAt": "2026-12-23T04:09:47.424Z",
+  "slug": "The_Wanderer",
+  "unique": "The Wanderer",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "+(100-150) to Ailment Threshold",
+      "normalized": "+# to ailment threshold",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "20% increased Experience gain",
+      "normalized": "20% increased experience gain",
+      "ranges": []
+    },
+    {
+      "text": "1% reduced Experience gained per 5 Player levels",
+      "normalized": "1% reduced experience gained per 5 player levels",
+      "ranges": []
+    },
+    {
+      "text": "Ignore all Movement Penalties from Armour",
+      "normalized": "ignore all movement penalties from armour",
+      "ranges": []
+    },
+    {
+      "text": "You cannot increase the Rarity of Items found",
+      "normalized": "you cannot increase the rarity of items found",
+      "ranges": []
+    },
+    {
+      "text": "Wayfarer",
+      "normalized": "wayfarer",
+      "ranges": []
+    }
+  ]
+}

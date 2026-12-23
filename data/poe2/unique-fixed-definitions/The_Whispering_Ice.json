@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Whispering_Ice",
+  "fetchedAt": "2026-12-23T04:09:01.733Z",
+  "slug": "The_Whispering_Ice",
+  "unique": "The Whispering Ice",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(5-7) to Level of all Cold Spell Skills",
+      "normalized": "+# to level of all cold spell skills",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 7
+        }
+      ]
+    },
+    {
+      "text": "(20-10)% reduced Cast Speed",
+      "normalized": "#% reduced cast speed",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "(5-10)% increased Intelligence",
+      "normalized": "#% increased intelligence",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "2% increased Spell Damage per 10 Intelligence",
+      "normalized": "2% increased spell damage per 10 intelligence",
+      "ranges": []
+    },
+    {
+      "text": "Inflict Elemental Exposure on Hit, lowering Total Elemental Resistances by (50-60)%",
+      "normalized": "inflict elemental exposure on hit, lowering total elemental resistances by #%",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 60
+        }
+      ]
+    }
+  ]
+}

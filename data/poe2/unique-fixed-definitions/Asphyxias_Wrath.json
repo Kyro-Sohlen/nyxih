@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Asphyxias_Wrath",
+  "fetchedAt": "2026-12-23T04:10:54.155Z",
+  "slug": "Asphyxias_Wrath",
+  "unique": "Asphyxias Wrath",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "Adds (3-4) to (5-8) Cold damage to Attacks",
+      "normalized": "adds # to # cold damage to attacks",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 4
+        },
+        {
+          "min": 5,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "text": "Attacks Gain (5-10)% of Damage as Extra Cold Damage",
+      "normalized": "attacks gain #% of damage as extra cold damage",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "(5-10)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "+(5-10)% to Cold Resistance",
+      "normalized": "+#% to cold resistance",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "Enemies Chilled by your Hits increase damage taken by Chill Magnitude",
+      "normalized": "enemies chilled by your hits increase damage taken by chill magnitude",
+      "ranges": []
+    }
+  ]
+}

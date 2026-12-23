@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Riptide",
+  "fetchedAt": "2026-12-23T04:09:17.090Z",
+  "slug": "Riptide",
+  "unique": "Riptide",
+  "kind": "fixed",
+  "modifierCount": 16,
+  "modifiers": [
+    {
+      "text": "Adds (118-138) to (212-242) Cold Damage",
+      "normalized": "adds # to # cold damage",
+      "ranges": [
+        {
+          "min": 118,
+          "max": 138
+        },
+        {
+          "min": 212,
+          "max": 242
+        }
+      ]
+    },
+    {
+      "text": "Gain (15-25)% of Damage as Extra Cold Damage against Frozen targets",
+      "normalized": "gain #% of damage as extra cold damage against frozen targets",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "+(5-7)% to Critical Hit Chance",
+      "normalized": "+#% to critical hit chance",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 7
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(200-300)% increased Freeze Buildup inflicted on Parried targets",
+      "normalized": "#% increased freeze buildup inflicted on parried targets",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "Converts 40% of Physical damage to Cold damage",
+      "normalized": "converts 40% of physical damage to cold damage",
+      "ranges": []
+    },
+    {
+      "text": "action attack or cast time uses animation length [1]",
+      "normalized": "action attack or cast time uses animation length [1]",
+      "ranges": []
+    },
+    {
+      "text": "projectile uses contact position [1]",
+      "normalized": "projectile uses contact position [1]",
+      "ranges": []
+    },
+    {
+      "text": "skill can fire wand projectiles [1]",
+      "normalized": "skill can fire wand projectiles [1]",
+      "ranges": []
+    },
+    {
+      "text": "use scaled contact offset [1]",
+      "normalized": "use scaled contact offset [1]",
+      "ranges": []
+    },
+    {
+      "text": "Converts 35% of Physical damage to Cold damage",
+      "normalized": "converts 35% of physical damage to cold damage",
+      "ranges": []
+    },
+    {
+      "text": "action attack or cast time uses animation length [1]",
+      "normalized": "action attack or cast time uses animation length [1]",
+      "ranges": []
+    },
+    {
+      "text": "attack maximum action distance + [15]",
+      "normalized": "attack maximum action distance + [15]",
+      "ranges": []
+    },
+    {
+      "text": "projectile uses contact position [1]",
+      "normalized": "projectile uses contact position [1]",
+      "ranges": []
+    },
+    {
+      "text": "skill can fire wand projectiles [1]",
+      "normalized": "skill can fire wand projectiles [1]",
+      "ranges": []
+    },
+    {
+      "text": "use scaled contact offset [1]",
+      "normalized": "use scaled contact offset [1]",
+      "ranges": []
+    }
+  ]
+}

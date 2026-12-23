@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Edyrns_Tusks",
+  "fetchedAt": "2026-12-23T04:09:49.994Z",
+  "slug": "Edyrns_Tusks",
+  "unique": "Edyrns Tusks",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(120-160)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 120,
+          "max": 160
+        }
+      ]
+    },
+    {
+      "text": "Cannot be Heavy Stunned while Sprinting",
+      "normalized": "cannot be heavy stunned while sprinting",
+      "ranges": []
+    },
+    {
+      "text": "Possessed by Spirit Of The Boar",
+      "normalized": "possessed by spirit of the boar",
+      "ranges": []
+    },
+    {
+      "text": "(15-20) to (25-30) Physical Thorns damage",
+      "normalized": "# to # physical thorns damage",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        },
+        {
+          "min": 25,
+          "max": 30
+        }
+      ]
+    }
+  ]
+}

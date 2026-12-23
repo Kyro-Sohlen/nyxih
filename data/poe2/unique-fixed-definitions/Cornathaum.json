@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Cornathaum",
+  "fetchedAt": "2026-12-23T04:10:19.935Z",
+  "slug": "Cornathaum",
+  "unique": "Cornathaum",
+  "kind": "fixed",
+  "modifierCount": 8,
+  "modifiers": [
+    {
+      "text": "(10-20)% increased Rarity of Items found",
+      "normalized": "#% increased rarity of items found",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(40-50) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "30% increased Light Radius",
+      "normalized": "30% increased light radius",
+      "ranges": []
+    },
+    {
+      "text": "5% increased Experience gain",
+      "normalized": "5% increased experience gain",
+      "ranges": []
+    },
+    {
+      "text": "+(40-50) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "(10-20)% increased Rarity of Items found",
+      "normalized": "#% increased rarity of items found",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "5% increased Experience gain",
+      "normalized": "5% increased experience gain",
+      "ranges": []
+    },
+    {
+      "text": "30% increased Light Radius",
+      "normalized": "30% increased light radius",
+      "ranges": []
+    }
+  ]
+}

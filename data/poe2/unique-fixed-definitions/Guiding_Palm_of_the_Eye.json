@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Guiding_Palm_of_the_Eye",
+  "fetchedAt": "2026-12-23T04:09:10.423Z",
+  "slug": "Guiding_Palm_of_the_Eye",
+  "unique": "Guiding Palm of the Eye",
+  "kind": "fixed",
+  "modifierCount": 7,
+  "modifiers": [
+    {
+      "text": "50% reduced Spirit",
+      "normalized": "50% reduced spirit",
+      "ranges": []
+    },
+    {
+      "text": "Gain 25% of Damage as Extra Cold Damage",
+      "normalized": "gain 25% of damage as extra cold damage",
+      "ranges": []
+    },
+    {
+      "text": "Allies in your Presence deal (15-23) to (28-35) added Attack Cold Damage",
+      "normalized": "allies in your presence deal # to # added attack cold damage",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 23
+        },
+        {
+          "min": 28,
+          "max": 35
+        }
+      ]
+    },
+    {
+      "text": "50% of your Base Life Regeneration is granted to Allies in your Presence",
+      "normalized": "50% of your base life regeneration is granted to allies in your presence",
+      "ranges": []
+    },
+    {
+      "text": "+(20-30) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "25% increased Light Radius",
+      "normalized": "25% increased light radius",
+      "ranges": []
+    },
+    {
+      "text": "Grants effect of Guided Freezing Shrine",
+      "normalized": "grants effect of guided freezing shrine",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Doomfletch",
+  "fetchedAt": "2026-12-23T04:08:54.990Z",
+  "slug": "Doomfletch",
+  "unique": "Doomfletch",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "Adds (5-7) to (10-12) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 7
+        },
+        {
+          "min": 10,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "text": "+10 to Dexterity",
+      "normalized": "+10 to dexterity",
+      "ranges": []
+    },
+    {
+      "text": "(30-50)% increased Mana Regeneration Rate",
+      "normalized": "#% increased mana regeneration rate",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Attacks with this Weapon Gain 100% of Physical damage as extra damage of each Element",
+      "normalized": "attacks with this weapon gain 100% of physical damage as extra damage of each element",
+      "ranges": []
+    }
+  ]
+}

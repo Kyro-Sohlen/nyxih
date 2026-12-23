@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Shyaba",
+  "fetchedAt": "2026-12-23T04:09:06.285Z",
+  "slug": "Shyaba",
+  "unique": "Shyaba",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "+50 Dexterity Requirement",
+      "normalized": "+50 dexterity requirement",
+      "ranges": []
+    },
+    {
+      "text": "-15 Strength Requirement",
+      "normalized": "-15 strength requirement",
+      "ranges": []
+    },
+    {
+      "text": "(80-120)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "50% increased Attack Speed",
+      "normalized": "50% increased attack speed",
+      "ranges": []
+    },
+    {
+      "text": "(15-25)% increased Light Radius",
+      "normalized": "#% increased light radius",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Always Hits",
+      "normalized": "always hits",
+      "ranges": []
+    }
+  ]
+}

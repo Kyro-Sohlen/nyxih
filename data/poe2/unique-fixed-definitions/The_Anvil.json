@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Anvil",
+  "fetchedAt": "2026-12-23T04:10:35.803Z",
+  "slug": "The_Anvil",
+  "unique": "The Anvil",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "10% reduced Movement Speed",
+      "normalized": "10% reduced movement speed",
+      "ranges": []
+    },
+    {
+      "text": "10% reduced Skill Speed",
+      "normalized": "10% reduced skill speed",
+      "ranges": []
+    },
+    {
+      "text": "(25-50)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "25% increased Block chance",
+      "normalized": "25% increased block chance",
+      "ranges": []
+    },
+    {
+      "text": "+(5-10)% to maximum Block chance",
+      "normalized": "+#% to maximum block chance",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    }
+  ]
+}

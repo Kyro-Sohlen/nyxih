@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Three_Dragons",
+  "fetchedAt": "2026-12-23T04:10:22.205Z",
+  "slug": "The_Three_Dragons",
+  "unique": "The Three Dragons",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(40-60)% increased Evasion and Energy Shield",
+      "normalized": "#% increased evasion and energy shield",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "+(10-20)% to all Elemental Resistances",
+      "normalized": "+#% to all elemental resistances",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Fire Damage from Hits Contributes to Shock Chance instead of Flammability and Ignite Magnitudes",
+      "normalized": "fire damage from hits contributes to shock chance instead of flammability and ignite magnitudes",
+      "ranges": []
+    },
+    {
+      "text": "Cold Damage from Hits Contributes to Flammability and Ignite Magnitudes instead of Chill Magnitude or Freeze Buildup",
+      "normalized": "cold damage from hits contributes to flammability and ignite magnitudes instead of chill magnitude or freeze buildup",
+      "ranges": []
+    },
+    {
+      "text": "Lightning Damage from Hits Contributes to Freeze Buildup instead of Shock Chance",
+      "normalized": "lightning damage from hits contributes to freeze buildup instead of shock chance",
+      "ranges": []
+    }
+  ]
+}

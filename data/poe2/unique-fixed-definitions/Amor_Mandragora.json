@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Amor_Mandragora",
+  "fetchedAt": "2026-12-23T04:09:20.605Z",
+  "slug": "Amor_Mandragora",
+  "unique": "Amor Mandragora",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "Adds (16-20) to (23-27) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 16,
+          "max": 20
+        },
+        {
+          "min": 23,
+          "max": 27
+        }
+      ]
+    },
+    {
+      "text": "+(8-15) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(10-15)% increased Skill Effect Duration",
+      "normalized": "#% increased skill effect duration",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Enemies in your Presence are Hindered",
+      "normalized": "enemies in your presence are hindered",
+      "ranges": []
+    },
+    {
+      "text": "Gain 1 Druidic Prowess for every 20 total Rage spent",
+      "normalized": "gain 1 druidic prowess for every 20 total rage spent",
+      "ranges": []
+    }
+  ]
+}

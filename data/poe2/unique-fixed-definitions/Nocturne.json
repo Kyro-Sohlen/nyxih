@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Nocturne",
+  "fetchedAt": "2026-12-23T04:11:23.793Z",
+  "slug": "Nocturne",
+  "unique": "Nocturne",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "+(60-80) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "+(10-15)% to all Elemental Resistances",
+      "normalized": "+#% to all elemental resistances",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "20% increased Accuracy Rating",
+      "normalized": "20% increased accuracy rating",
+      "ranges": []
+    },
+    {
+      "text": "Parried enemies take more Spell Damage instead of more Attack Damage",
+      "normalized": "parried enemies take more spell damage instead of more attack damage",
+      "ranges": []
+    },
+    {
+      "text": "100% increased Parried Debuff Duration",
+      "normalized": "100% increased parried debuff duration",
+      "ranges": []
+    },
+    {
+      "text": "parry skill art variation from item [2]",
+      "normalized": "parry skill art variation from item [2]",
+      "ranges": []
+    }
+  ]
+}

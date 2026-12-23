@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Ghostwrithe",
+  "fetchedAt": "2026-12-23T04:09:45.509Z",
+  "slug": "Ghostwrithe",
+  "unique": "Ghostwrithe",
+  "kind": "fixed",
+  "modifierCount": 3,
+  "modifiers": [
+    {
+      "text": "+100 to maximum Energy Shield",
+      "normalized": "+100 to maximum energy shield",
+      "ranges": []
+    },
+    {
+      "text": "+(29-37)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 29,
+          "max": 37
+        }
+      ]
+    },
+    {
+      "text": "35% of Maximum Life Converted to Energy Shield",
+      "normalized": "35% of maximum life converted to energy shield",
+      "ranges": []
+    }
+  ]
+}

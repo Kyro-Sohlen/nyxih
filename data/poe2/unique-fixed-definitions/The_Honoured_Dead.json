@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Honoured_Dead",
+  "fetchedAt": "2026-12-23T04:10:23.177Z",
+  "slug": "The_Honoured_Dead",
+  "unique": "The Honoured Dead",
+  "kind": "fixed",
+  "modifierCount": 7,
+  "modifiers": [
+    {
+      "text": "10% increased Movement Speed",
+      "normalized": "10% increased movement speed",
+      "ranges": []
+    },
+    {
+      "text": "(100-150)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "+(115-155) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 115,
+          "max": 155
+        }
+      ]
+    },
+    {
+      "text": "+(11-17)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 11,
+          "max": 17
+        }
+      ]
+    },
+    {
+      "text": "Targets you Fully Armour Break count as on Full Life",
+      "normalized": "targets you fully armour break count as on full life",
+      "ranges": []
+    },
+    {
+      "text": "Critical Hits Break (500-750) Armour",
+      "normalized": "critical hits break # armour",
+      "ranges": [
+        {
+          "min": 500,
+          "max": 750
+        }
+      ]
+    },
+    {
+      "text": "banished knight armour break art variation [1]",
+      "normalized": "banished knight armour break art variation [1]",
+      "ranges": []
+    }
+  ]
+}

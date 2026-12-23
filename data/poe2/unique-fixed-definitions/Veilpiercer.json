@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Veilpiercer",
+  "fetchedAt": "2026-12-23T04:10:48.368Z",
+  "slug": "Veilpiercer",
+  "unique": "Veilpiercer",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "+(60-100) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(15-25) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Curses you inflict can affect Hexproof Enemies",
+      "normalized": "curses you inflict can affect hexproof enemies",
+      "ranges": []
+    },
+    {
+      "text": "Curses you inflict spread to enemies within 3 metres when Cursed enemy dies",
+      "normalized": "curses you inflict spread to enemies within 3 metres when cursed enemy dies",
+      "ranges": []
+    },
+    {
+      "text": "Gain 1 Dark Whisper every second there is a Cursed Enemy in your Presence",
+      "normalized": "gain 1 dark whisper every second there is a cursed enemy in your presence",
+      "ranges": []
+    },
+    {
+      "text": "(20-40)% increased Damage with Hits against targets in your Presence",
+      "normalized": "#% increased damage with hits against targets in your presence",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 40
+        }
+      ]
+    }
+  ]
+}

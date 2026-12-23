@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Bronzebeard",
+  "fetchedAt": "2026-12-23T04:10:12.316Z",
+  "slug": "Bronzebeard",
+  "unique": "Bronzebeard",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "10% reduced Movement Speed",
+      "normalized": "10% reduced movement speed",
+      "ranges": []
+    },
+    {
+      "text": "(50-100)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+100 to maximum Life",
+      "normalized": "+100 to maximum life",
+      "ranges": []
+    },
+    {
+      "text": "(50-35)% reduced Effect of Chill on you",
+      "normalized": "#% reduced effect of chill on you",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 35
+        }
+      ]
+    },
+    {
+      "text": "(50-35)% reduced Magnitude of Ignite on you",
+      "normalized": "#% reduced magnitude of ignite on you",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 35
+        }
+      ]
+    },
+    {
+      "text": "(50-35)% reduced effect of Shock on you",
+      "normalized": "#% reduced effect of shock on you",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 35
+        }
+      ]
+    }
+  ]
+}

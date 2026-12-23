@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Murkshaft",
+  "fetchedAt": "2026-12-23T04:10:55.440Z",
+  "slug": "Murkshaft",
+  "unique": "Murkshaft",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "Adds (6-10) to (13-17) Physical Damage to Attacks",
+      "normalized": "adds # to # physical damage to attacks",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 10
+        },
+        {
+          "min": 13,
+          "max": 17
+        }
+      ]
+    },
+    {
+      "text": "Gain (10-15) Mana per enemy killed",
+      "normalized": "gain # mana per enemy killed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(10-20)% increased Poison Duration",
+      "normalized": "#% increased poison duration",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% chance to Poison on Hit with Attacks",
+      "normalized": "#% chance to poison on hit with attacks",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Blind Targets when you Poison them",
+      "normalized": "blind targets when you poison them",
+      "ranges": []
+    },
+    {
+      "text": "local display triggers level x toad on kill [1]",
+      "normalized": "local display triggers level x toad on kill [1]",
+      "ranges": []
+    }
+  ]
+}

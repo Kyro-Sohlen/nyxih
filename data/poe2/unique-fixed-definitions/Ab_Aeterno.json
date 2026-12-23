@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Ab_Aeterno",
+  "fetchedAt": "2026-12-23T04:09:43.918Z",
+  "slug": "Ab_Aeterno",
+  "unique": "Ab Aeterno",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "30% increased Movement Speed",
+      "normalized": "30% increased movement speed",
+      "ranges": []
+    },
+    {
+      "text": "(200-250)% increased Armour, Evasion and Energy Shield",
+      "normalized": "#% increased armour, evasion and energy shield",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 250
+        }
+      ]
+    },
+    {
+      "text": "Dodge Roll avoids all Hits",
+      "normalized": "dodge roll avoids all hits",
+      "ranges": []
+    },
+    {
+      "text": "Gain Overencumbrance for 4 seconds when you Dodge Roll",
+      "normalized": "gain overencumbrance for 4 seconds when you dodge roll",
+      "ranges": []
+    },
+    {
+      "text": "Your speed is unaffected by Slows while Sprinting",
+      "normalized": "your speed is unaffected by slows while sprinting",
+      "ranges": []
+    }
+  ]
+}

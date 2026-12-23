@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Redemption",
+  "fetchedAt": "2026-12-23T04:09:19.648Z",
+  "slug": "Redemption",
+  "unique": "Redemption",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(300-400)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 300,
+          "max": 400
+        }
+      ]
+    },
+    {
+      "text": "Hits with this Weapon have no Critical Damage Bonus",
+      "normalized": "hits with this weapon have no critical damage bonus",
+      "ranges": []
+    },
+    {
+      "text": "(40-20)% reduced Cooldown Recovery Rate",
+      "normalized": "#% reduced cooldown recovery rate",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Gain 1 Explosive Rhythm every (1-2) time you use a Grenade Skill Remove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds",
+      "normalized": "gain 1 explosive rhythm every # time you use a grenade skill remove all explosive rhythm on reaching 10 to gain explosive fervour for 10 seconds",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Jarngreipr",
+  "fetchedAt": "2026-12-23T04:09:24.110Z",
+  "slug": "Jarngreipr",
+  "unique": "Jarngreipr",
+  "kind": "fixed",
+  "modifierCount": 11,
+  "modifiers": [
+    {
+      "text": "50% increased Armour and Evasion",
+      "normalized": "50% increased armour and evasion",
+      "ranges": []
+    },
+    {
+      "text": "Adds (2-3) to (5-6) Physical Damage to Attacks",
+      "normalized": "adds # to # physical damage to attacks",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        },
+        {
+          "min": 5,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "text": "+(30-50) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "(4-8)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "text": "Strength can satisfy other Attribute Requirements of Melee Weapons and Melee Skills",
+      "normalized": "strength can satisfy other attribute requirements of melee weapons and melee skills",
+      "ranges": []
+    },
+    {
+      "text": "(15-20)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Attacks Gain (10-15)% of Damage as Extra Physical Damage",
+      "normalized": "attacks gain #% of damage as extra physical damage",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(6-8)% more damage taken while on Low Life",
+      "normalized": "#% more damage taken while on low life",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "text": "(10-15)% chance to gain Onslaught for 4 seconds on Hit",
+      "normalized": "#% chance to gain onslaught for 4 seconds on hit",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Dexterity can satisfy other Attribute Requirements of Melee Weapons and Melee Skills",
+      "normalized": "dexterity can satisfy other attribute requirements of melee weapons and melee skills",
+      "ranges": []
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

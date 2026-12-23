@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Auspex",
+  "fetchedAt": "2026-12-23T04:10:05.936Z",
+  "slug": "The_Auspex",
+  "unique": "The Auspex",
+  "kind": "fixed",
+  "modifierCount": 11,
+  "modifiers": [
+    {
+      "text": "(210-240)% increased Evasion Rating",
+      "normalized": "#% increased evasion rating",
+      "ranges": [
+        {
+          "min": 210,
+          "max": 240
+        }
+      ]
+    },
+    {
+      "text": "+(70-120) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 70,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "100% increased Attribute Requirements",
+      "normalized": "100% increased attribute requirements",
+      "ranges": []
+    },
+    {
+      "text": "Chance to Deflect is Lucky while on Low Life",
+      "normalized": "chance to deflect is lucky while on low life",
+      "ranges": []
+    },
+    {
+      "text": "Enemies in your Presence gain 1 Gruelling Madness each second",
+      "normalized": "enemies in your presence gain 1 gruelling madness each second",
+      "ranges": []
+    },
+    {
+      "text": "(210-240)% increased Evasion Rating",
+      "normalized": "#% increased evasion rating",
+      "ranges": [
+        {
+          "min": 210,
+          "max": 240
+        }
+      ]
+    },
+    {
+      "text": "+(70-120) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 70,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "100% increased Attribute Requirements",
+      "normalized": "100% increased attribute requirements",
+      "ranges": []
+    },
+    {
+      "text": "Chance to Deflect is Lucky while on Low Life",
+      "normalized": "chance to deflect is lucky while on low life",
+      "ranges": []
+    },
+    {
+      "text": "Enemies in your Presence gain 1 Gruelling Madness each second",
+      "normalized": "enemies in your presence gain 1 gruelling madness each second",
+      "ranges": []
+    },
+    {
+      "text": "Raven-Touched",
+      "normalized": "raven-touched",
+      "ranges": []
+    }
+  ]
+}

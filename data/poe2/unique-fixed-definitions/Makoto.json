@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Makoto",
+  "fetchedAt": "2026-12-23T04:09:03.653Z",
+  "slug": "Makoto",
+  "unique": "Makoto",
+  "kind": "fixed",
+  "modifierCount": 8,
+  "modifiers": [
+    {
+      "text": "(300-350)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 300,
+          "max": 350
+        }
+      ]
+    },
+    {
+      "text": "(13-23)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 13,
+          "max": 23
+        }
+      ]
+    },
+    {
+      "text": "Take 100 Chaos Damage per second per Entropic Wasting while not on Low Life",
+      "normalized": "take 100 chaos damage per second per entropic wasting while not on low life",
+      "ranges": []
+    },
+    {
+      "text": "Gain 1 Entropic Wasting every 1 seconds if you haven't Perfectly Timed a Skill Recently",
+      "normalized": "gain 1 entropic wasting every 1 seconds if you haven't perfectly timed a skill recently",
+      "ranges": []
+    },
+    {
+      "text": "Lose all Entropic Wasting when you Perfectly Time a Skill",
+      "normalized": "lose all entropic wasting when you perfectly time a skill",
+      "ranges": []
+    },
+    {
+      "text": "Sword Skills Convert 73% of Physical Damage to Chaos Damage",
+      "normalized": "sword skills convert 73% of physical damage to chaos damage",
+      "ranges": []
+    },
+    {
+      "text": "local sheath displays as if one handed [1]",
+      "normalized": "local sheath displays as if one handed [1]",
+      "ranges": []
+    },
+    {
+      "text": "play makoto chaos slash effects on strikes [1]",
+      "normalized": "play makoto chaos slash effects on strikes [1]",
+      "ranges": []
+    }
+  ]
+}

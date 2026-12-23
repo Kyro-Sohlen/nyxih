@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Dream_Fragments",
+  "fetchedAt": "2026-12-23T04:10:45.795Z",
+  "slug": "Dream_Fragments",
+  "unique": "Dream Fragments",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(10-15)% increased maximum Mana",
+      "normalized": "#% increased maximum mana",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(30-50)% increased Mana Regeneration Rate",
+      "normalized": "#% increased mana regeneration rate",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "You cannot be Chilled or Frozen",
+      "normalized": "you cannot be chilled or frozen",
+      "ranges": []
+    },
+    {
+      "text": "(10-15)% increased maximum Mana",
+      "normalized": "#% increased maximum mana",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(30-50)% increased Mana Regeneration Rate",
+      "normalized": "#% increased mana regeneration rate",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "You cannot be Chilled or Frozen",
+      "normalized": "you cannot be chilled or frozen",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Nighthowl",
+  "fetchedAt": "2026-12-23T04:10:35.150Z",
+  "slug": "Nighthowl",
+  "unique": "Nighthowl",
+  "kind": "fixed",
+  "modifierCount": 7,
+  "modifiers": [
+    {
+      "text": "Adds (8-13) to (19-25) Cold damage to Attacks",
+      "normalized": "adds # to # cold damage to attacks",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 13
+        },
+        {
+          "min": 19,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "+(40-60) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "+(30-42)% to Cold Resistance",
+      "normalized": "+#% to cold resistance",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 42
+        }
+      ]
+    },
+    {
+      "text": "Hits that Freeze targets always inflict Bleeding",
+      "normalized": "hits that freeze targets always inflict bleeding",
+      "ranges": []
+    },
+    {
+      "text": "Every Rage also Grants 2% increased Freeze Buildup",
+      "normalized": "every rage also grants 2% increased freeze buildup",
+      "ranges": []
+    },
+    {
+      "text": "10% increased Movement Speed while Sprinting",
+      "normalized": "10% increased movement speed while sprinting",
+      "ranges": []
+    },
+    {
+      "text": "Feral",
+      "normalized": "feral",
+      "ranges": []
+    }
+  ]
+}

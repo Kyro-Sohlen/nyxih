@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Unleashed",
+  "fetchedAt": "2026-12-23T04:10:05.623Z",
+  "slug": "The_Unleashed",
+  "unique": "The Unleashed",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(150-250)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 250
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to Strength and Intelligence",
+      "normalized": "+# to strength and intelligence",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(15-25)% of Damage taken from Hits bypasses Energy Shield if Energy Shield is below half",
+      "normalized": "#% of damage taken from hits bypasses energy shield if energy shield is below half",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Gain 1 Runic Binding on Hit with Spells, no more than once every 0.5 seconds Lose all Runic Bindings when you Shapeshift to gain that much Unbound Potential",
+      "normalized": "gain 1 runic binding on hit with spells, no more than once every 0.5 seconds lose all runic bindings when you shapeshift to gain that much unbound potential",
+      "ranges": []
+    }
+  ]
+}

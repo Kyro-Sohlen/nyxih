@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Sunken_Vessel",
+  "fetchedAt": "2026-12-23T04:10:00.196Z",
+  "slug": "The_Sunken_Vessel",
+  "unique": "The Sunken Vessel",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(120-180)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 120,
+          "max": 180
+        }
+      ]
+    },
+    {
+      "text": "+(80-120) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "30% reduced Life Recovery rate",
+      "normalized": "30% reduced life recovery rate",
+      "ranges": []
+    },
+    {
+      "text": "33% chance to avoid Projectiles",
+      "normalized": "33% chance to avoid projectiles",
+      "ranges": []
+    },
+    {
+      "text": "Physical Damage of Enemies Hitting you is Unlucky",
+      "normalized": "physical damage of enemies hitting you is unlucky",
+      "ranges": []
+    },
+    {
+      "text": "Convert All Armour to Evasion Rating",
+      "normalized": "convert all armour to evasion rating",
+      "ranges": []
+    }
+  ]
+}

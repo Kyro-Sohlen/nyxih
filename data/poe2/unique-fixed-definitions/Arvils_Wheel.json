@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Arvils_Wheel",
+  "fetchedAt": "2026-12-23T04:11:29.446Z",
+  "slug": "Arvils_Wheel",
+  "unique": "Arvils Wheel",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(60-100)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(40-60) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "+(40-60) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "Lose 1% of maximum Life on Kill",
+      "normalized": "lose 1% of maximum life on kill",
+      "ranges": []
+    },
+    {
+      "text": "Lose 1% of maximum Mana on Kill",
+      "normalized": "lose 1% of maximum mana on kill",
+      "ranges": []
+    },
+    {
+      "text": "(30-50)% increased Skill Effect Duration",
+      "normalized": "#% increased skill effect duration",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    }
+  ]
+}

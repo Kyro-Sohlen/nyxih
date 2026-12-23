@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Decree_of_Flight",
+  "fetchedAt": "2026-12-23T04:09:44.556Z",
+  "slug": "Decree_of_Flight",
+  "unique": "Decree of Flight",
+  "kind": "fixed",
+  "modifierCount": 7,
+  "modifiers": [
+    {
+      "text": "30% increased Movement Speed",
+      "normalized": "30% increased movement speed",
+      "ranges": []
+    },
+    {
+      "text": "(150-200)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% faster Dodge Roll",
+      "normalized": "#% faster dodge roll",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Gain Guard equal to (10-20)% of missing Energy Shield for 4 seconds when you Dodge Roll",
+      "normalized": "gain guard equal to #% of missing energy shield for 4 seconds when you dodge roll",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Maximum amount of Guard is based on maximum Energy Shield instead",
+      "normalized": "maximum amount of guard is based on maximum energy shield instead",
+      "ranges": []
+    },
+    {
+      "text": "Divine Flight",
+      "normalized": "divine flight",
+      "ranges": []
+    },
+    {
+      "text": "base is floating [1]",
+      "normalized": "base is floating [1]",
+      "ranges": []
+    }
+  ]
+}

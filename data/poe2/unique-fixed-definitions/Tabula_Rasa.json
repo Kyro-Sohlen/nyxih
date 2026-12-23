@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Tabula_Rasa",
+  "fetchedAt": "2026-12-23T04:09:45.825Z",
+  "slug": "Tabula_Rasa",
+  "unique": "Tabula Rasa",
+  "kind": "fixed",
+  "modifierCount": 1,
+  "modifiers": [
+    {
+      "text": "Has 6 Jewel Sockets (Hidden)",
+      "normalized": "has 6 jewel sockets (hidden)",
+      "ranges": []
+    }
+  ]
+}

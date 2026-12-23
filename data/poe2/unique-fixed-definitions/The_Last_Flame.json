@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Last_Flame",
+  "fetchedAt": "2026-12-23T04:11:22.649Z",
+  "slug": "The_Last_Flame",
+  "unique": "The Last Flame",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "Zarokh, the Temporal drops Temporalis",
+      "normalized": "zarokh, the temporal drops temporalis",
+      "ranges": []
+    },
+    {
+      "text": "Damage taken cannot be Absorbed",
+      "normalized": "damage taken cannot be absorbed",
+      "ranges": []
+    },
+    {
+      "text": "Maximum Honour is 1",
+      "normalized": "maximum honour is 1",
+      "ranges": []
+    },
+    {
+      "text": "Cannot be used with Trials below level 80",
+      "normalized": "cannot be used with trials below level 80",
+      "ranges": []
+    },
+    {
+      "text": "This item is destroyed when applied to a Trial",
+      "normalized": "this item is destroyed when applied to a trial",
+      "ranges": []
+    }
+  ]
+}

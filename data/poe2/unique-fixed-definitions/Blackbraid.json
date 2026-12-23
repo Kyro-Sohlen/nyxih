@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Blackbraid",
+  "fetchedAt": "2026-12-23T04:09:48.059Z",
+  "slug": "Blackbraid",
+  "unique": "Blackbraid",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "+(40-60) to Armour",
+      "normalized": "+# to armour",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "+(5-15) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "+(5-15) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "+10% to all Elemental Resistances",
+      "normalized": "+10% to all elemental resistances",
+      "ranges": []
+    },
+    {
+      "text": "+(100-150)% of Armour also applies to Elemental Damage",
+      "normalized": "+#% of armour also applies to elemental damage",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "+(40-60) to Stun Threshold",
+      "normalized": "+# to stun threshold",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    }
+  ]
+}

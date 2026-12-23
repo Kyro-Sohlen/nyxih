@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Drillneck",
+  "fetchedAt": "2026-12-23T04:10:56.079Z",
+  "slug": "Drillneck",
+  "unique": "Drillneck",
+  "kind": "fixed",
+  "modifierCount": 12,
+  "modifiers": [
+    {
+      "text": "+(60-90) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 90
+        }
+      ]
+    },
+    {
+      "text": "(8-12)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "text": "Gain Deflection Rating equal to (24-32)% of Evasion Rating",
+      "normalized": "gain deflection rating equal to #% of evasion rating",
+      "ranges": [
+        {
+          "min": 24,
+          "max": 32
+        }
+      ]
+    },
+    {
+      "text": "Attack Projectiles Return if they Pierced at least (2-4) times",
+      "normalized": "attack projectiles return if they pierced at least # times",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 4
+        }
+      ]
+    },
+    {
+      "text": "Projectiles deal (42-64)% increased Damage with Hits for each time they have Pierced",
+      "normalized": "projectiles deal #% increased damage with hits for each time they have pierced",
+      "ranges": [
+        {
+          "min": 42,
+          "max": 64
+        }
+      ]
+    },
+    {
+      "text": "Projectiles have (42-64)% increased Critical Hit chance for each time they have Pierced",
+      "normalized": "projectiles have #% increased critical hit chance for each time they have pierced",
+      "ranges": [
+        {
+          "min": 42,
+          "max": 64
+        }
+      ]
+    },
+    {
+      "text": "+(60-90) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 90
+        }
+      ]
+    },
+    {
+      "text": "(8-12)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "text": "Gain Deflection Rating equal to (24-32)% of Evasion Rating",
+      "normalized": "gain deflection rating equal to #% of evasion rating",
+      "ranges": [
+        {
+          "min": 24,
+          "max": 32
+        }
+      ]
+    },
+    {
+      "text": "Attack Projectiles Return if they Pierced at least (2-4) times",
+      "normalized": "attack projectiles return if they pierced at least # times",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 4
+        }
+      ]
+    },
+    {
+      "text": "Projectiles deal (42-64)% increased Damage with Hits for each time they have Pierced",
+      "normalized": "projectiles deal #% increased damage with hits for each time they have pierced",
+      "ranges": [
+        {
+          "min": 42,
+          "max": 64
+        }
+      ]
+    },
+    {
+      "text": "Projectiles have (42-64)% increased Critical Hit chance for each time they have Pierced",
+      "normalized": "projectiles have #% increased critical hit chance for each time they have pierced",
+      "ranges": [
+        {
+          "min": 42,
+          "max": 64
+        }
+      ]
+    }
+  ]
+}

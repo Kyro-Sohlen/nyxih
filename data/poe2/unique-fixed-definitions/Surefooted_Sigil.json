@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Surefooted_Sigil",
+  "fetchedAt": "2026-12-23T04:10:32.883Z",
+  "slug": "Surefooted_Sigil",
+  "unique": "Surefooted Sigil",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(40-60) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "+(10-15) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "+1 metre to Dodge Roll distance",
+      "normalized": "+1 metre to dodge roll distance",
+      "ranges": []
+    },
+    {
+      "text": "50% increased Evasion Rating if you've Dodge Rolled Recently",
+      "normalized": "50% increased evasion rating if you've dodge rolled recently",
+      "ranges": []
+    },
+    {
+      "text": "Skills which leap into the air grant Agility when you land",
+      "normalized": "skills which leap into the air grant agility when you land",
+      "ranges": []
+    }
+  ]
+}

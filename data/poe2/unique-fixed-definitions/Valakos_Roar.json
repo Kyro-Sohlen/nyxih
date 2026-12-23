@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Valakos_Roar",
+  "fetchedAt": "2026-12-23T04:11:10.145Z",
+  "slug": "Valakos_Roar",
+  "unique": "Valakos Roar",
+  "kind": "fixed",
+  "modifierCount": 2,
+  "modifiers": [
+    {
+      "text": "(30-40)% increased Charges gained",
+      "normalized": "#% increased charges gained",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "Grants a Frenzy Charge on use",
+      "normalized": "grants a frenzy charge on use",
+      "ranges": []
+    }
+  ]
+}

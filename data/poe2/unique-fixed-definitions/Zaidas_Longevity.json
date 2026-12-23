@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Zaidas_Longevity",
+  "fetchedAt": "2026-12-23T04:10:44.508Z",
+  "slug": "Zaidas_Longevity",
+  "unique": "Zaidas Longevity",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "You can only Socket Emerald Jewels in this item",
+      "normalized": "you can only socket emerald jewels in this item",
+      "ranges": []
+    },
+    {
+      "text": "(10-20)% increased Rarity of Items found",
+      "normalized": "#% increased rarity of items found",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to all Attributes",
+      "normalized": "+# to all attributes",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(5-10)% to Fire and Lightning Resistances per Equipped Item with a Cold Resistance Modifier",
+      "normalized": "+#% to fire and lightning resistances per equipped item with a cold resistance modifier",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "Has 1 Jewel Socket (Hidden)",
+      "normalized": "has 1 jewel socket (hidden)",
+      "ranges": []
+    }
+  ]
+}

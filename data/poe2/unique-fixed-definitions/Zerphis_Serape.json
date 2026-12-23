@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Zerphis_Serape",
+  "fetchedAt": "2026-12-23T04:10:04.340Z",
+  "slug": "Zerphis_Serape",
+  "unique": "Zerphis Serape",
+  "kind": "fixed",
+  "modifierCount": 11,
+  "modifiers": [
+    {
+      "text": "(210-270)% increased Evasion and Energy Shield",
+      "normalized": "#% increased evasion and energy shield",
+      "ranges": [
+        {
+          "min": 210,
+          "max": 270
+        }
+      ]
+    },
+    {
+      "text": "Lose 1% of maximum Life per second while you have a Soul",
+      "normalized": "lose 1% of maximum life per second while you have a soul",
+      "ranges": []
+    },
+    {
+      "text": "Life Regeneration can Overflow Maximum Life",
+      "normalized": "life regeneration can overflow maximum life",
+      "ranges": []
+    },
+    {
+      "text": "(50-0)% less Life Regeneration Rate",
+      "normalized": "#% less life regeneration rate",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 0
+        }
+      ]
+    },
+    {
+      "text": "(2-4)% increased Life Regeneration rate per Soul",
+      "normalized": "#% increased life regeneration rate per soul",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 4
+        }
+      ]
+    },
+    {
+      "text": "Soul Eater",
+      "normalized": "soul eater",
+      "ranges": []
+    },
+    {
+      "text": "(30--30)% reduced Life Regeneration rate",
+      "normalized": "#% reduced life regeneration rate",
+      "ranges": [
+        {
+          "min": 30,
+          "max": -30
+        }
+      ]
+    },
+    {
+      "text": "(30--30)% reduced Mana Regeneration Rate",
+      "normalized": "#% reduced mana regeneration rate",
+      "ranges": [
+        {
+          "min": 30,
+          "max": -30
+        }
+      ]
+    },
+    {
+      "text": "+(40-60) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "50% increased Attribute Requirements",
+      "normalized": "50% increased attribute requirements",
+      "ranges": []
+    },
+    {
+      "text": "Soul Eater",
+      "normalized": "soul eater",
+      "ranges": []
+    }
+  ]
+}

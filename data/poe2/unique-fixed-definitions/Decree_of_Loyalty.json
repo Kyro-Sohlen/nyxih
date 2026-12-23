@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Decree_of_Loyalty",
+  "fetchedAt": "2026-12-23T04:10:08.452Z",
+  "slug": "Decree_of_Loyalty",
+  "unique": "Decree of Loyalty",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(100-200)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "+(15-25) to Strength and Intelligence",
+      "normalized": "+# to strength and intelligence",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "+(1-5)% to Maximum Chaos Resistance",
+      "normalized": "+#% to maximum chaos resistance",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "text": "Convert 1% of maximum Life to twice as much Armour per 1% Chaos Resistance above 0%",
+      "normalized": "convert 1% of maximum life to twice as much armour per 1% chaos resistance above 0%",
+      "ranges": []
+    },
+    {
+      "text": "Defend with (150-200)% of Armour while you have Energy Shield",
+      "normalized": "defend with #% of armour while you have energy shield",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "Damage over Time cannot bypass your Energy Shield",
+      "normalized": "damage over time cannot bypass your energy shield",
+      "ranges": []
+    }
+  ]
+}

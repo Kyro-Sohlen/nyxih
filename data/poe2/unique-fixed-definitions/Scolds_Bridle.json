@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Scolds_Bridle",
+  "fetchedAt": "2026-12-23T04:10:23.825Z",
+  "slug": "Scolds_Bridle",
+  "unique": "Scolds Bridle",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(75-150) to maximum Energy Shield",
+      "normalized": "+# to maximum energy shield",
+      "ranges": [
+        {
+          "min": 75,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "(60-100)% increased Spell Damage",
+      "normalized": "#% increased spell damage",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(80-100) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "15% reduced Cast Speed",
+      "normalized": "15% reduced cast speed",
+      "ranges": []
+    },
+    {
+      "text": "Take (25-100)% of Mana Costs you pay for Skills as Physical Damage",
+      "normalized": "take #% of mana costs you pay for skills as physical damage",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 100
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Split_Personality",
+  "fetchedAt": "2026-12-23T04:11:18.176Z",
+  "slug": "Split_Personality",
+  "unique": "Split Personality",
+  "kind": "fixed",
+  "modifierCount": 2,
+  "modifiers": [
+    {
+      "text": "Can Allocate Passive Skills from the Sorceress's starting point",
+      "normalized": "can allocate passive skills from the sorceress's starting point",
+      "ranges": []
+    },
+    {
+      "text": "Can Allocate Passive Skills from the Warrior's starting point Can Allocate Passive Skills from the Ranger's starting point Can Allocate Passive Skills from the Sorceress's starting point Can Allocate Passive Skills from the Mercenary's starting point Can Allocate Passive Skills from the Templar's starting point Can Allocate Passive Skills from the Shadow's starting point Item acquisition Drop by The Raven Trickster",
+      "normalized": "can allocate passive skills from the warrior's starting point can allocate passive skills from the ranger's starting point can allocate passive skills from the sorceress's starting point can allocate passive skills from the mercenary's starting point can allocate passive skills from the templar's starting point can allocate passive skills from the shadow's starting point item acquisition drop by the raven trickster",
+      "ranges": []
+    }
+  ]
+}

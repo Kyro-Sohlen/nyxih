@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Powertread",
+  "fetchedAt": "2026-12-23T04:09:41.008Z",
+  "slug": "Powertread",
+  "unique": "Powertread",
+  "kind": "fixed",
+  "modifierCount": 11,
+  "modifiers": [
+    {
+      "text": "(15-20)% increased Movement Speed",
+      "normalized": "#% increased movement speed",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(60-80)% increased Evasion and Energy Shield",
+      "normalized": "#% increased evasion and energy shield",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+1 to Maximum Power Charges",
+      "normalized": "+1 to maximum power charges",
+      "ranges": []
+    },
+    {
+      "text": "20% chance when you spawn a Remnant for it to be a Power Charge Remnant instead",
+      "normalized": "20% chance when you spawn a remnant for it to be a power charge remnant instead",
+      "ranges": []
+    },
+    {
+      "text": "+(10-20) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(60-80)% increased Evasion and Energy Shield",
+      "normalized": "#% increased evasion and energy shield",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "(15-20)% increased Movement Speed",
+      "normalized": "#% increased movement speed",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+1 to Maximum Power Charges",
+      "normalized": "+1 to maximum power charges",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Critical Damage Bonus per Power Charge",
+      "normalized": "12% increased critical damage bonus per power charge",
+      "ranges": []
+    },
+    {
+      "text": "(210-270)% increased Evasion and Energy Shield",
+      "normalized": "#% increased evasion and energy shield",
+      "ranges": [
+        {
+          "min": 210,
+          "max": 270
+        }
+      ]
+    }
+  ]
+}

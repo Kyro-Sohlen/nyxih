@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Hrimnors_Hymn",
+  "fetchedAt": "2026-12-23T04:09:04.999Z",
+  "slug": "Hrimnors_Hymn",
+  "unique": "Hrimnors Hymn",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(80-120)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "+(10-15) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Gain (10-20) Life per enemy killed",
+      "normalized": "gain # life per enemy killed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Slam Skills you use yourself cause an additional Aftershock",
+      "normalized": "slam skills you use yourself cause an additional aftershock",
+      "ranges": []
+    }
+  ]
+}

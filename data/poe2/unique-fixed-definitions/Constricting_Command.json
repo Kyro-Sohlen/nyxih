@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Constricting_Command",
+  "fetchedAt": "2026-12-23T04:10:20.912Z",
+  "slug": "Constricting_Command",
+  "unique": "Constricting Command",
+  "kind": "fixed",
+  "modifierCount": 8,
+  "modifiers": [
+    {
+      "text": "+(80-120) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "+(10-15) to all Attributes",
+      "normalized": "+# to all attributes",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(8-12) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "text": "Require (4-2) fewer enemies to be Surrounded",
+      "normalized": "require # fewer enemies to be surrounded",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "text": "+(80-120) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "+(10-15) to all Attributes",
+      "normalized": "+# to all attributes",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(8-12) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "text": "Require (4-2) fewer enemies to be Surrounded",
+      "normalized": "require # fewer enemies to be surrounded",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 2
+        }
+      ]
+    }
+  ]
+}

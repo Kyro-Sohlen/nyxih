@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Cadiros_Gambit",
+  "fetchedAt": "2026-12-23T04:10:55.760Z",
+  "slug": "Cadiros_Gambit",
+  "unique": "Cadiros Gambit",
+  "kind": "fixed",
+  "modifierCount": 1,
+  "modifiers": [
+    {
+      "text": "Each Arrow fired is a Crescendo, Splinter, Reversing, Diamond, Covetous, or Blunt Arrow",
+      "normalized": "each arrow fired is a crescendo, splinter, reversing, diamond, covetous, or blunt arrow",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Spire_of_Ire",
+  "fetchedAt": "2026-12-23T04:09:17.406Z",
+  "slug": "Spire_of_Ire",
+  "unique": "Spire of Ire",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(15-20)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Leeches (10-20)% of Physical Damage as Life",
+      "normalized": "leeches #% of physical damage as life",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Adds (167-201) to (267-333) Chaos damage",
+      "normalized": "adds # to # chaos damage",
+      "ranges": [
+        {
+          "min": 167,
+          "max": 201
+        },
+        {
+          "min": 267,
+          "max": 333
+        }
+      ]
+    },
+    {
+      "text": "When you Consume a Charge Trigger Chaotic Surge to gain 2 Chaos Surges",
+      "normalized": "when you consume a charge trigger chaotic surge to gain 2 chaos surges",
+      "ranges": []
+    },
+    {
+      "text": "Life Leech recovers based on your Chaos damage instead of Physical damage",
+      "normalized": "life leech recovers based on your chaos damage instead of physical damage",
+      "ranges": []
+    }
+  ]
+}

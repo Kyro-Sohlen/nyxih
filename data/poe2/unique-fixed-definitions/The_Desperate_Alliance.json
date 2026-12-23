@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Desperate_Alliance",
+  "fetchedAt": "2026-12-23T04:11:23.149Z",
+  "slug": "The_Desperate_Alliance",
+  "unique": "The Desperate Alliance",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "Zarokh, the Temporal drops Against the Darkness",
+      "normalized": "zarokh, the temporal drops against the darkness",
+      "ranges": []
+    },
+    {
+      "text": "Zarokh, the Temporal deals 100% more Damage",
+      "normalized": "zarokh, the temporal deals 100% more damage",
+      "ranges": []
+    },
+    {
+      "text": "Zarokh, the Temporal takes 75% less Damage",
+      "normalized": "zarokh, the temporal takes 75% less damage",
+      "ranges": []
+    },
+    {
+      "text": "This item is destroyed when applied to a Trial",
+      "normalized": "this item is destroyed when applied to a trial",
+      "ranges": []
+    }
+  ]
+}

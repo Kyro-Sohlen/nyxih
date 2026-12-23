@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Quill_Rain",
+  "fetchedAt": "2026-12-23T04:08:54.025Z",
+  "slug": "Quill_Rain",
+  "unique": "Quill Rain",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "100% increased Attack Speed",
+      "normalized": "100% increased attack speed",
+      "ranges": []
+    },
+    {
+      "text": "+(10-20) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(50-100)% increased Arrow Speed",
+      "normalized": "#% increased arrow speed",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "40% less Attack Damage",
+      "normalized": "40% less attack damage",
+      "ranges": []
+    }
+  ]
+}

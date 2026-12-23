@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Vow_of_Naoma",
+  "fetchedAt": "2026-12-23T04:09:53.834Z",
+  "slug": "Vow_of_Naoma",
+  "unique": "Vow of Naoma",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(150-200)% increased Evasion and Energy Shield",
+      "normalized": "#% increased evasion and energy shield",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "+(20-30)% to Lightning Resistance",
+      "normalized": "+#% to lightning resistance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "20% less Damage taken if you have not been Hit Recently",
+      "normalized": "20% less damage taken if you have not been hit recently",
+      "ranges": []
+    },
+    {
+      "text": "100% increased Evasion Rating if you have been Hit Recently",
+      "normalized": "100% increased evasion rating if you have been hit recently",
+      "ranges": []
+    }
+  ]
+}

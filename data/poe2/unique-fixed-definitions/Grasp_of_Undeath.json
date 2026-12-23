@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Grasp_of_Undeath",
+  "fetchedAt": "2026-12-23T04:08:46.086Z",
+  "slug": "Grasp_of_Undeath",
+  "unique": "Grasp of Undeath",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+2 to Level of all Spell Skills",
+      "normalized": "+2 to level of all spell skills",
+      "ranges": []
+    },
+    {
+      "text": "15% increased Cast Speed",
+      "normalized": "15% increased cast speed",
+      "ranges": []
+    },
+    {
+      "text": "Minions have 50% reduced maximum Life",
+      "normalized": "minions have 50% reduced maximum life",
+      "ranges": []
+    },
+    {
+      "text": "Spells you cast remove 100% of your maximum Life from a nearby Minion to deal (40-60)% more Damage",
+      "normalized": "spells you cast remove 100% of your maximum life from a nearby minion to deal #% more damage",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "Trigger Raise Husk if a Minion is killed this way",
+      "normalized": "trigger raise husk if a minion is killed this way",
+      "ranges": []
+    }
+  ]
+}

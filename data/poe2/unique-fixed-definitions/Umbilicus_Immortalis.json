@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Umbilicus_Immortalis",
+  "fetchedAt": "2026-12-23T04:10:58.330Z",
+  "slug": "Umbilicus_Immortalis",
+  "unique": "Umbilicus Immortalis",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "+(20-30) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Minions have (20-30)% increased maximum Life",
+      "normalized": "minions have #% increased maximum life",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Your Life Flask also applies to your Minions",
+      "normalized": "your life flask also applies to your minions",
+      "ranges": []
+    },
+    {
+      "text": "Life Flasks gain 0.5 charges per Second",
+      "normalized": "life flasks gain 0.5 charges per second",
+      "ranges": []
+    },
+    {
+      "text": "Undead Minions cannot be killed",
+      "normalized": "undead minions cannot be killed",
+      "ranges": []
+    },
+    {
+      "text": "Undead Minions deal 5% less damage per 5% of maximum Life they have missing",
+      "normalized": "undead minions deal 5% less damage per 5% of maximum life they have missing",
+      "ranges": []
+    }
+  ]
+}

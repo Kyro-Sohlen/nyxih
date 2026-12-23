@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Fellflight",
+  "fetchedAt": "2026-12-23T04:10:38.058Z",
+  "slug": "Fellflight",
+  "unique": "Fellflight",
+  "kind": "fixed",
+  "modifierCount": 7,
+  "modifiers": [
+    {
+      "text": "Adds (5-8) to (11-15) Fire damage to Attacks",
+      "normalized": "adds # to # fire damage to attacks",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 8
+        },
+        {
+          "min": 11,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Adds 1 to (17-21) Lightning damage to Attacks",
+      "normalized": "adds 1 to # lightning damage to attacks",
+      "ranges": [
+        {
+          "min": 17,
+          "max": 21
+        }
+      ]
+    },
+    {
+      "text": "(30-40)% increased Flammability Magnitude",
+      "normalized": "#% increased flammability magnitude",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased chance to Shock",
+      "normalized": "#% increased chance to shock",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Gain a Power Charge every 3 seconds while Sprinting",
+      "normalized": "gain a power charge every 3 seconds while sprinting",
+      "ranges": []
+    },
+    {
+      "text": "Gain 2 Rage per second while Sprinting",
+      "normalized": "gain 2 rage per second while sprinting",
+      "ranges": []
+    },
+    {
+      "text": "Feral",
+      "normalized": "feral",
+      "ranges": []
+    }
+  ]
+}

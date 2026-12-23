@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Lethal_Draw",
+  "fetchedAt": "2026-12-23T04:10:54.799Z",
+  "slug": "The_Lethal_Draw",
+  "unique": "The Lethal Draw",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(5-10)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "Gain 5 Life per Enemy Hit with Attacks",
+      "normalized": "gain 5 life per enemy hit with attacks",
+      "ranges": []
+    },
+    {
+      "text": "+(15-25)% Surpassing chance to Pierce a target",
+      "normalized": "+#% surpassing chance to pierce a target",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Bow Attacks consume 10% of your maximum Life Flask Charges if possible to deal added Physical damage equal to (5-10)% of Flask's Life Recovery amount",
+      "normalized": "bow attacks consume 10% of your maximum life flask charges if possible to deal added physical damage equal to #% of flask's life recovery amount",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    }
+  ]
+}

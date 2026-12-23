@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Hinekoras_Will",
+  "fetchedAt": "2026-12-23T04:10:38.380Z",
+  "slug": "Hinekoras_Will",
+  "unique": "Hinekoras Will",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+1 to Level of all Spell Skills",
+      "normalized": "+1 to level of all spell skills",
+      "ranges": []
+    },
+    {
+      "text": "(20-30)% of Damage taken Recouped as Life",
+      "normalized": "#% of damage taken recouped as life",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% of Damage taken Recouped as Mana",
+      "normalized": "#% of damage taken recouped as mana",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Skills have 33% chance to not expend their Cooldowns when used",
+      "normalized": "skills have 33% chance to not expend their cooldowns when used",
+      "ranges": []
+    },
+    {
+      "text": "33% chance for Recouped Life or Mana to have 1000% increased Recoup Speed",
+      "normalized": "33% chance for recouped life or mana to have 1000% increased recoup speed",
+      "ranges": []
+    }
+  ]
+}

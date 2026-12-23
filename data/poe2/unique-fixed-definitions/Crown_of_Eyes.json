@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Crown_of_Eyes",
+  "fetchedAt": "2026-12-23T04:10:22.528Z",
+  "slug": "Crown_of_Eyes",
+  "unique": "Crown of Eyes",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(100-140)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 140
+        }
+      ]
+    },
+    {
+      "text": "+(150-200) to Accuracy Rating",
+      "normalized": "+# to accuracy rating",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "+(10-15) to all Attributes",
+      "normalized": "+# to all attributes",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "-10% to Fire Resistance",
+      "normalized": "-10% to fire resistance",
+      "ranges": []
+    },
+    {
+      "text": "Increases and Reductions to Spell damage also apply to Attacks",
+      "normalized": "increases and reductions to spell damage also apply to attacks",
+      "ranges": []
+    }
+  ]
+}

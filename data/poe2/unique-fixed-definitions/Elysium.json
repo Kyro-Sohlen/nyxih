@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Elysium",
+  "fetchedAt": "2026-12-23T04:08:48.967Z",
+  "slug": "Elysium",
+  "unique": "Elysium",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "Adds (26-32) to (40-48) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 26,
+          "max": 32
+        },
+        {
+          "min": 40,
+          "max": 48
+        }
+      ]
+    },
+    {
+      "text": "+(200-300) to Accuracy Rating",
+      "normalized": "+# to accuracy rating",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "(10-15)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Area of Effect",
+      "normalized": "#% increased area of effect",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Gain Sand-Ingrained after using a Skill from Ready Stance",
+      "normalized": "gain sand-ingrained after using a skill from ready stance",
+      "ranges": []
+    },
+    {
+      "text": "Breaks (100-150) Armour on Hit",
+      "normalized": "breaks # armour on hit",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    }
+  ]
+}

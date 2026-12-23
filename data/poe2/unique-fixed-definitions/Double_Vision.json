@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Double_Vision",
+  "fetchedAt": "2026-12-23T04:09:19.002Z",
+  "slug": "Double_Vision",
+  "unique": "Double Vision",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "Adds (14-21) to (25-37) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 14,
+          "max": 21
+        },
+        {
+          "min": 25,
+          "max": 37
+        }
+      ]
+    },
+    {
+      "text": "+5% to Critical Hit Chance",
+      "normalized": "+5% to critical hit chance",
+      "ranges": []
+    },
+    {
+      "text": "(15-25)% increased Reload speed",
+      "normalized": "#% increased reload speed",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "When you Reload, triggers Gemini Surge to alternately gain (2-6) Cold Surges or (2-6) Fire Surges",
+      "normalized": "when you reload, triggers gemini surge to alternately gain # cold surges or # fire surges",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 6
+        },
+        {
+          "min": 2,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "text": "trigger reload infusion on reload [1]",
+      "normalized": "trigger reload infusion on reload [1]",
+      "ranges": []
+    }
+  ]
+}

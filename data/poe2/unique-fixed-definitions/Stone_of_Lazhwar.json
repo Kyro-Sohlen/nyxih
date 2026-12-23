@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Stone_of_Lazhwar",
+  "fetchedAt": "2026-12-23T04:10:34.503Z",
+  "slug": "Stone_of_Lazhwar",
+  "unique": "Stone of Lazhwar",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(50-100) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "(15-25)% increased Cast Speed",
+      "normalized": "#% increased cast speed",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Mana Cost Efficiency",
+      "normalized": "#% increased mana cost efficiency",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+5% to Block chance per 10% of maximum Mana you have",
+      "normalized": "+5% to block chance per 10% of maximum mana you have",
+      "ranges": []
+    },
+    {
+      "text": "Lose 10% of your maximum Mana when you Block",
+      "normalized": "lose 10% of your maximum mana when you block",
+      "ranges": []
+    }
+  ]
+}

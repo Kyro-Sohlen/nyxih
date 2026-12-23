@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Cracklecreep",
+  "fetchedAt": "2026-12-23T04:10:44.830Z",
+  "slug": "Cracklecreep",
+  "unique": "Cracklecreep",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(20-30)% increased Fire Damage",
+      "normalized": "#% increased fire damage",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(3.1-6) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 3.1,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Mana Regeneration Rate",
+      "normalized": "#% increased mana regeneration rate",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Ignites you inflict spread to other Enemies that stay within 1.5 metres for 0.5 seconds",
+      "normalized": "ignites you inflict spread to other enemies that stay within 1.5 metres for 0.5 seconds",
+      "ranges": []
+    }
+  ]
+}

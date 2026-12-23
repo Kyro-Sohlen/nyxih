@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Mask_of_the_Stitched_Demon",
+  "fetchedAt": "2026-12-23T04:10:18.391Z",
+  "slug": "Mask_of_the_Stitched_Demon",
+  "unique": "Mask of the Stitched Demon",
+  "kind": "fixed",
+  "modifierCount": 7,
+  "modifiers": [
+    {
+      "text": "(120-160)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 120,
+          "max": 160
+        }
+      ]
+    },
+    {
+      "text": "+(17-23)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 17,
+          "max": 23
+        }
+      ]
+    },
+    {
+      "text": "Cannot have Energy Shield",
+      "normalized": "cannot have energy shield",
+      "ranges": []
+    },
+    {
+      "text": "Regenerate 0.05 Life per second per Maximum Energy Shield",
+      "normalized": "regenerate 0.05 life per second per maximum energy shield",
+      "ranges": []
+    },
+    {
+      "text": "(120-160)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 120,
+          "max": 160
+        }
+      ]
+    },
+    {
+      "text": "Regenerate 0.05 Life per second per Maximum Energy Shield",
+      "normalized": "regenerate 0.05 life per second per maximum energy shield",
+      "ranges": []
+    },
+    {
+      "text": "+(17-23)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 17,
+          "max": 23
+        }
+      ]
+    }
+  ]
+}

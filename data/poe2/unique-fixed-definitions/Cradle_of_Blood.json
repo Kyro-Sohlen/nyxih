@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Cradle_of_Blood",
+  "fetchedAt": "2026-12-23T04:10:30.290Z",
+  "slug": "Cradle_of_Blood",
+  "unique": "Cradle of Blood",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "No Mana Recovery",
+      "normalized": "no mana recovery",
+      "ranges": []
+    },
+    {
+      "text": "Gains (2-5) Charges when you use a skill per 1% of maximum Life in that Skill's Upfront Cost",
+      "normalized": "gains # charges when you use a skill per 1% of maximum life in that skill's upfront cost",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "text": "(200-400)% increased maximum Charges",
+      "normalized": "#% increased maximum charges",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 400
+        }
+      ]
+    },
+    {
+      "text": "Requires no charge to use",
+      "normalized": "requires no charge to use",
+      "ranges": []
+    },
+    {
+      "text": "Consumes all charges when used to grant Bloodwell for (8-12) seconds",
+      "normalized": "consumes all charges when used to grant bloodwell for # seconds",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 12
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Window_to_Paradise",
+  "fetchedAt": "2026-12-23T04:11:07.250Z",
+  "slug": "Window_to_Paradise",
+  "unique": "Window to Paradise",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(60-120)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "+(60-100) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(10-15)% to all Elemental Resistances",
+      "normalized": "+#% to all elemental resistances",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Inflict Elemental Exposure to enemies 3 metres in front of you for 4 seconds, every 0.25 seconds while Raised",
+      "normalized": "inflict elemental exposure to enemies 3 metres in front of you for 4 seconds, every 0.25 seconds while raised",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Darkness_Enthroned",
+  "fetchedAt": "2026-12-23T04:11:05.963Z",
+  "slug": "Darkness_Enthroned",
+  "unique": "Darkness Enthroned",
+  "kind": "fixed",
+  "modifierCount": 3,
+  "modifiers": [
+    {
+      "text": "(50-100)% increased effect of Socketed Augment Items",
+      "normalized": "#% increased effect of socketed augment items",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "This item gains bonuses from Socketed Items as though it was a Body Armour",
+      "normalized": "this item gains bonuses from socketed items as though it was a body armour",
+      "ranges": []
+    },
+    {
+      "text": "Has 2 Augment Sockets (Hidden)",
+      "normalized": "has 2 augment sockets (hidden)",
+      "ranges": []
+    }
+  ]
+}

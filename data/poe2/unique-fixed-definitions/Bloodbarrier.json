@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Bloodbarrier",
+  "fetchedAt": "2026-12-23T04:11:24.438Z",
+  "slug": "Bloodbarrier",
+  "unique": "Bloodbarrier",
+  "kind": "fixed",
+  "modifierCount": 9,
+  "modifiers": [
+    {
+      "text": "(10-15)% increased Block chance",
+      "normalized": "#% increased block chance",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "+(13-17)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 13,
+          "max": 17
+        }
+      ]
+    },
+    {
+      "text": "(5-10) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "Inflict Corrupted Blood equal to 200% of your maximum Life when you Block",
+      "normalized": "inflict corrupted blood equal to 200% of your maximum life when you block",
+      "ranges": []
+    },
+    {
+      "text": "Deal Physical damage equal to 5% of target's Corrupted Blood when inflicting Parried",
+      "normalized": "deal physical damage equal to 5% of target's corrupted blood when inflicting parried",
+      "ranges": []
+    },
+    {
+      "text": "(10-15)% increased Block chance",
+      "normalized": "#% increased block chance",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(5-10) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "+(13-17)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 13,
+          "max": 17
+        }
+      ]
+    },
+    {
+      "text": "Inflict Corrupted Blood equal to 200% of your maximum Life when you Block",
+      "normalized": "inflict corrupted blood equal to 200% of your maximum life when you block",
+      "ranges": []
+    }
+  ]
+}

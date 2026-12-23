@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Saithas_Spear",
+  "fetchedAt": "2026-12-23T04:09:16.485Z",
+  "slug": "Saithas_Spear",
+  "unique": "Saithas Spear",
+  "kind": "fixed",
+  "modifierCount": 10,
+  "modifiers": [
+    {
+      "text": "Adds (14-26) to (27-32) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 14,
+          "max": 26
+        },
+        {
+          "min": 27,
+          "max": 32
+        }
+      ]
+    },
+    {
+      "text": "Adds (33-41) to (47-53) Fire Damage",
+      "normalized": "adds # to # fire damage",
+      "ranges": [
+        {
+          "min": 33,
+          "max": 41
+        },
+        {
+          "min": 47,
+          "max": 53
+        }
+      ]
+    },
+    {
+      "text": "(15-25)% chance to inflict Bleeding on Hit",
+      "normalized": "#% chance to inflict bleeding on hit",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Aggravating any Bleeding with this Weapon also Aggravates all Ignites on the target",
+      "normalized": "aggravating any bleeding with this weapon also aggravates all ignites on the target",
+      "ranges": []
+    },
+    {
+      "text": "(25-40)% chance to Aggravate Bleeding on Hit",
+      "normalized": "#% chance to aggravate bleeding on hit",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "Adds (14-26) to (27-32) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 14,
+          "max": 26
+        },
+        {
+          "min": 27,
+          "max": 32
+        }
+      ]
+    },
+    {
+      "text": "Adds (33-41) to (47-53) Fire Damage",
+      "normalized": "adds # to # fire damage",
+      "ranges": [
+        {
+          "min": 33,
+          "max": 41
+        },
+        {
+          "min": 47,
+          "max": 53
+        }
+      ]
+    },
+    {
+      "text": "(15-25)% chance to inflict Bleeding on Hit",
+      "normalized": "#% chance to inflict bleeding on hit",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Aggravating any Bleeding with this Weapon also Aggravates all Ignites on the target",
+      "normalized": "aggravating any bleeding with this weapon also aggravates all ignites on the target",
+      "ranges": []
+    },
+    {
+      "text": "(25-40)% chance to Aggravate Bleeding on Hit",
+      "normalized": "#% chance to aggravate bleeding on hit",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 40
+        }
+      ]
+    }
+  ]
+}

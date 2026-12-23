@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Kitokos_Current",
+  "fetchedAt": "2026-12-23T04:09:26.653Z",
+  "slug": "Kitokos_Current",
+  "unique": "Kitokos Current",
+  "kind": "fixed",
+  "modifierCount": 9,
+  "modifiers": [
+    {
+      "text": "(30-50)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(15-10)% reduced Attack and Cast Speed",
+      "normalized": "#% reduced attack and cast speed",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "Lightning damage from Hits Contributes to Electrocution Buildup",
+      "normalized": "lightning damage from hits contributes to electrocution buildup",
+      "ranges": []
+    },
+    {
+      "text": "(10-15)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(15-10)% reduced Attack and Cast Speed",
+      "normalized": "#% reduced attack and cast speed",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "All damage with Attacks Contributes to Electrocution Buildup",
+      "normalized": "all damage with attacks contributes to electrocution buildup",
+      "ranges": []
+    },
+    {
+      "text": "+(20-40)% Surpassing chance to fire an additional Projectile",
+      "normalized": "+#% surpassing chance to fire an additional projectile",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

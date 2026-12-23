@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Kaoms_Heart",
+  "fetchedAt": "2026-12-23T04:10:07.505Z",
+  "slug": "Kaoms_Heart",
+  "unique": "Kaoms Heart",
+  "kind": "fixed",
+  "modifierCount": 2,
+  "modifiers": [
+    {
+      "text": "+1500 to maximum Life",
+      "normalized": "+1500 to maximum life",
+      "ranges": []
+    },
+    {
+      "text": "You have no Spirit",
+      "normalized": "you have no spirit",
+      "ranges": []
+    }
+  ]
+}

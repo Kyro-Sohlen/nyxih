@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Ironbound",
+  "fetchedAt": "2026-12-23T04:08:54.348Z",
+  "slug": "Ironbound",
+  "unique": "Ironbound",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "+(100-150) to Armour",
+      "normalized": "+# to armour",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "(5-10)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "+12% to Block chance",
+      "normalized": "+12% to block chance",
+      "ranges": []
+    },
+    {
+      "text": "(3-5)% increased Block chance per 100 total Item Armour on Equipped Armour Items",
+      "normalized": "#% increased block chance per 100 total item armour on equipped armour items",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "text": "Hits with this weapon have (1-2) to (4-5) Added Physical Damage per 1% Block Chance",
+      "normalized": "hits with this weapon have # to # added physical damage per 1% block chance",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 2
+        },
+        {
+          "min": 4,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "text": "Arrows Return if they have Pierced a target which had Fully Broken Armour",
+      "normalized": "arrows return if they have pierced a target which had fully broken armour",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Polcirkeln",
+  "fetchedAt": "2026-12-23T04:10:45.473Z",
+  "slug": "Polcirkeln",
+  "unique": "Polcirkeln",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(20-30)% increased Cold Damage",
+      "normalized": "#% increased cold damage",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+(40-60) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "+(10-15) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Enemies Chilled by your Hits can be Shattered as though Frozen",
+      "normalized": "enemies chilled by your hits can be shattered as though frozen",
+      "ranges": []
+    }
+  ]
+}

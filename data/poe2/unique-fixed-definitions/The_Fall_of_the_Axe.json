@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Fall_of_the_Axe",
+  "fetchedAt": "2026-12-23T04:11:10.789Z",
+  "slug": "The_Fall_of_the_Axe",
+  "unique": "The Fall of the Axe",
+  "kind": "fixed",
+  "modifierCount": 1,
+  "modifiers": [
+    {
+      "text": "Grants Onslaught during effect",
+      "normalized": "grants onslaught during effect",
+      "ranges": []
+    }
+  ]
+}

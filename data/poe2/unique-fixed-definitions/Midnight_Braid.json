@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Midnight_Braid",
+  "fetchedAt": "2026-12-23T04:10:57.686Z",
+  "slug": "Midnight_Braid",
+  "unique": "Midnight Braid",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "+(30-50) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "+(10-15)% to all Elemental Resistances",
+      "normalized": "+#% to all elemental resistances",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "50% of Damage taken Recouped as Mana",
+      "normalized": "50% of damage taken recouped as mana",
+      "ranges": []
+    },
+    {
+      "text": "Gain Arcane Surge when you use a Mana Flask",
+      "normalized": "gain arcane surge when you use a mana flask",
+      "ranges": []
+    }
+  ]
+}

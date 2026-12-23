@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Wake_of_Destruction",
+  "fetchedAt": "2026-12-23T04:09:39.416Z",
+  "slug": "Wake_of_Destruction",
+  "unique": "Wake of Destruction",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "10% increased Movement Speed",
+      "normalized": "10% increased movement speed",
+      "ranges": []
+    },
+    {
+      "text": "(30-60)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "Adds 1 to (30-50) Lightning damage to Attacks",
+      "normalized": "adds 1 to # lightning damage to attacks",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Drop Shocked Ground while moving, lasting 8 seconds",
+      "normalized": "drop shocked ground while moving, lasting 8 seconds",
+      "ranges": []
+    }
+  ]
+}

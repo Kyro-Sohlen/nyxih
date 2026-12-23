@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Ancestral_Arbalest",
+  "fetchedAt": "2026-12-23T04:09:19.328Z",
+  "slug": "Ancestral_Arbalest",
+  "unique": "Ancestral Arbalest",
+  "kind": "fixed",
+  "modifierCount": 8,
+  "modifiers": [
+    {
+      "text": "(75-110)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 75,
+          "max": 110
+        }
+      ]
+    },
+    {
+      "text": "+(30-50) to Spirit",
+      "normalized": "+# to spirit",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "(25-50)% increased Totem Life",
+      "normalized": "#% increased totem life",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Hits with this weapon have (1-2) to (3-4) Added Physical Damage per 10 Spirit",
+      "normalized": "hits with this weapon have # to # added physical damage per 10 spirit",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 2
+        },
+        {
+          "min": 3,
+          "max": 4
+        }
+      ]
+    },
+    {
+      "text": "100% increased Reservation Efficiency of Totem Skills",
+      "normalized": "100% increased reservation efficiency of totem skills",
+      "ranges": []
+    },
+    {
+      "text": "Place up to your Totem Limit when placing a Ballista Totem",
+      "normalized": "place up to your totem limit when placing a ballista totem",
+      "ranges": []
+    },
+    {
+      "text": "Ancestral Bond",
+      "normalized": "ancestral bond",
+      "ranges": []
+    },
+    {
+      "text": "totem art variation from ancestral commander unique [10]",
+      "normalized": "totem art variation from ancestral commander unique [10]",
+      "ranges": []
+    }
+  ]
+}

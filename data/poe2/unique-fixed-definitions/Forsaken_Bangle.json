@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Forsaken_Bangle",
+  "fetchedAt": "2026-12-23T04:11:12.727Z",
+  "slug": "Forsaken_Bangle",
+  "unique": "Forsaken Bangle",
+  "kind": "fixed",
+  "modifierCount": 2,
+  "modifiers": [
+    {
+      "text": "(15-25)% increased Duration",
+      "normalized": "#% increased duration",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "50% of Chaos damage you prevent when Hit Recouped as Life and Mana during effect",
+      "normalized": "50% of chaos damage you prevent when hit recouped as life and mana during effect",
+      "ranges": []
+    }
+  ]
+}

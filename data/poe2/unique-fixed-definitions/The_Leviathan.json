@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Leviathan",
+  "fetchedAt": "2026-12-23T04:10:00.832Z",
+  "slug": "The_Leviathan",
+  "unique": "The Leviathan",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(150-300)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "+30 to Spirit",
+      "normalized": "+30 to spirit",
+      "ranges": []
+    },
+    {
+      "text": "+(35-50)% to Fire and Cold Resistances",
+      "normalized": "+#% to fire and cold resistances",
+      "ranges": [
+        {
+          "min": 35,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Gain 1 Leviathan Scale every 4 seconds",
+      "normalized": "gain 1 leviathan scale every 4 seconds",
+      "ranges": []
+    },
+    {
+      "text": "Gain 3 Leviathan Scales for each Endurance Charge you consume",
+      "normalized": "gain 3 leviathan scales for each endurance charge you consume",
+      "ranges": []
+    },
+    {
+      "text": "You have no Lightning Resistance",
+      "normalized": "you have no lightning resistance",
+      "ranges": []
+    }
+  ]
+}

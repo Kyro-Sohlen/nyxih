@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Crown_of_the_Pale_King",
+  "fetchedAt": "2026-12-23T04:10:15.191Z",
+  "slug": "Crown_of_the_Pale_King",
+  "unique": "Crown of the Pale King",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(50-100)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(40-80) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "10% increased Rarity of Items found",
+      "normalized": "10% increased rarity of items found",
+      "ranges": []
+    },
+    {
+      "text": "(10-15) to (20-25) Physical Thorns damage",
+      "normalized": "# to # physical thorns damage",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        },
+        {
+          "min": 20,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Thorns can Retaliate against all Hits",
+      "normalized": "thorns can retaliate against all hits",
+      "ranges": []
+    }
+  ]
+}

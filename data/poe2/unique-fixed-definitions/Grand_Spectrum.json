@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Grand_Spectrum",
+  "fetchedAt": "2026-12-23T04:11:13.369Z",
+  "slug": "Grand_Spectrum",
+  "unique": "Grand Spectrum",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "2% increased Maximum Life per socketed Grand Spectrum",
+      "normalized": "2% increased maximum life per socketed grand spectrum",
+      "ranges": []
+    },
+    {
+      "text": "number of stackable unique jewels [1]",
+      "normalized": "number of stackable unique jewels [1]",
+      "ranges": []
+    },
+    {
+      "text": "2% increased Spirit per socketed Grand Spectrum",
+      "normalized": "2% increased spirit per socketed grand spectrum",
+      "ranges": []
+    },
+    {
+      "text": "number of stackable unique jewels [1]",
+      "normalized": "number of stackable unique jewels [1]",
+      "ranges": []
+    },
+    {
+      "text": "+6% to all Elemental Resistances per socketed Grand Spectrum",
+      "normalized": "+6% to all elemental resistances per socketed grand spectrum",
+      "ranges": []
+    },
+    {
+      "text": "number of stackable unique jewels [1]",
+      "normalized": "number of stackable unique jewels [1]",
+      "ranges": []
+    }
+  ]
+}

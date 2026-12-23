@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Couture_of_Crimson",
+  "fetchedAt": "2026-12-23T04:10:02.101Z",
+  "slug": "Couture_of_Crimson",
+  "unique": "Couture of Crimson",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(50-100)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "(10-15)% increased maximum Life",
+      "normalized": "#% increased maximum life",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(60-40)% reduced Duration of Bleeding on You",
+      "normalized": "#% reduced duration of bleeding on you",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "Life Leech can Overflow maximum Life",
+      "normalized": "life leech can overflow maximum life",
+      "ranges": []
+    }
+  ]
+}

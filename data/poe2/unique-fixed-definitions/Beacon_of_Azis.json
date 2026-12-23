@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Beacon_of_Azis",
+  "fetchedAt": "2026-12-23T04:10:38.708Z",
+  "slug": "Beacon_of_Azis",
+  "unique": "Beacon of Azis",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "+(60-100) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+30 to Spirit",
+      "normalized": "+30 to spirit",
+      "ranges": []
+    },
+    {
+      "text": "30% increased Light Radius",
+      "normalized": "30% increased light radius",
+      "ranges": []
+    },
+    {
+      "text": "Critical Hits ignore Enemy Monster Elemental Resistances",
+      "normalized": "critical hits ignore enemy monster elemental resistances",
+      "ranges": []
+    }
+  ]
+}

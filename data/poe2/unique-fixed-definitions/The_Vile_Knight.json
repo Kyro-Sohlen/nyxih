@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Vile_Knight",
+  "fetchedAt": "2026-12-23T04:10:18.724Z",
+  "slug": "The_Vile_Knight",
+  "unique": "The Vile Knight",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(60-100)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(75-125) to Accuracy Rating",
+      "normalized": "+# to accuracy rating",
+      "ranges": [
+        {
+          "min": 75,
+          "max": 125
+        }
+      ]
+    },
+    {
+      "text": "(10-15) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Deal 4% increased Damage with Hits to Rare or Unique Enemies for each second they've ever been in your Presence, up to a maximum of 200%",
+      "normalized": "deal 4% increased damage with hits to rare or unique enemies for each second they've ever been in your presence, up to a maximum of 200%",
+      "ranges": []
+    }
+  ]
+}

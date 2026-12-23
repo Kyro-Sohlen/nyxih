@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Crown_of_Thorns",
+  "fetchedAt": "2026-12-23T04:10:10.044Z",
+  "slug": "Crown_of_Thorns",
+  "unique": "Crown of Thorns",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "+(100-150) to maximum Energy Shield",
+      "normalized": "+# to maximum energy shield",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "Lose 5 Life when you use a Skill",
+      "normalized": "lose 5 life when you use a skill",
+      "ranges": []
+    },
+    {
+      "text": "(3-5) to (6-10) Physical Thorns damage",
+      "normalized": "# to # physical thorns damage",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 5
+        },
+        {
+          "min": 6,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "Pain Attunement",
+      "normalized": "pain attunement",
+      "ranges": []
+    }
+  ]
+}

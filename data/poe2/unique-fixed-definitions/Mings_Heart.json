@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Mings_Heart",
+  "fetchedAt": "2026-12-23T04:10:47.400Z",
+  "slug": "Mings_Heart",
+  "unique": "Mings Heart",
+  "kind": "fixed",
+  "modifierCount": 3,
+  "modifiers": [
+    {
+      "text": "Gain (30-40)% of Damage as Extra Chaos Damage",
+      "normalized": "gain #% of damage as extra chaos damage",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "20% reduced maximum Life",
+      "normalized": "20% reduced maximum life",
+      "ranges": []
+    },
+    {
+      "text": "30% reduced Global Armour, Evasion and Energy Shield",
+      "normalized": "30% reduced global armour, evasion and energy shield",
+      "ranges": []
+    }
+  ]
+}

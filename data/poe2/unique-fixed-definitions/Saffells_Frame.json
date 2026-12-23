@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Saffells_Frame",
+  "fetchedAt": "2026-12-23T04:11:31.056Z",
+  "slug": "Saffells_Frame",
+  "unique": "Saffells Frame",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(15-25)% to Fire Resistance",
+      "normalized": "+#% to fire resistance",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "+(15-25)% to Cold Resistance",
+      "normalized": "+#% to cold resistance",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "+(15-25)% to Lightning Resistance",
+      "normalized": "+#% to lightning resistance",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Cannot Block",
+      "normalized": "cannot block",
+      "ranges": []
+    },
+    {
+      "text": "Modifiers to Maximum Block Chance instead apply to Maximum Resistances",
+      "normalized": "modifiers to maximum block chance instead apply to maximum resistances",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Edge_of_Confluence",
+  "fetchedAt": "2026-12-23T04:09:03.011Z",
+  "slug": "Edge_of_Confluence",
+  "unique": "Edge of Confluence",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(80-120)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "(10-20)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Hits from your Sand Disks inflict 1 Wind Blades",
+      "normalized": "hits from your sand disks inflict 1 wind blades",
+      "ranges": []
+    },
+    {
+      "text": "Hits which inflict Wind Blades on Unique targets inflict +1 Wind Blades",
+      "normalized": "hits which inflict wind blades on unique targets inflict +1 wind blades",
+      "ranges": []
+    },
+    {
+      "text": "Gain Sand-Ingrained after inflicting a total of 50 Wind Blades",
+      "normalized": "gain sand-ingrained after inflicting a total of 50 wind blades",
+      "ranges": []
+    }
+  ]
+}

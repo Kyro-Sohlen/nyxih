@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Sanguis_Heroum",
+  "fetchedAt": "2026-12-23T04:11:11.440Z",
+  "slug": "Sanguis_Heroum",
+  "unique": "Sanguis Heroum",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "Gains (0.15-0.2) Charges per Second",
+      "normalized": "gains # charges per second",
+      "ranges": [
+        {
+          "min": 0.15,
+          "max": 0.2
+        }
+      ]
+    },
+    {
+      "text": "Creates Consecrated Ground on use",
+      "normalized": "creates consecrated ground on use",
+      "ranges": []
+    },
+    {
+      "text": "charm create consecrated ground when used duration ms [4000]",
+      "normalized": "charm create consecrated ground when used duration ms [4000]",
+      "ranges": []
+    },
+    {
+      "text": "charm create consecrated ground when used radius [14]",
+      "normalized": "charm create consecrated ground when used radius [14]",
+      "ranges": []
+    }
+  ]
+}

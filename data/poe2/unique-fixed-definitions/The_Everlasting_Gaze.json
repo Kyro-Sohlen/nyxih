@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Everlasting_Gaze",
+  "fetchedAt": "2026-12-23T04:10:31.262Z",
+  "slug": "The_Everlasting_Gaze",
+  "unique": "The Everlasting Gaze",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(40-60) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "(4-6) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "text": "(40-60)% increased Mana Regeneration Rate",
+      "normalized": "#% increased mana regeneration rate",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "Gain (4-6)% of maximum Mana as Extra maximum Energy Shield",
+      "normalized": "gain #% of maximum mana as extra maximum energy shield",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "text": "Zealot's Oath",
+      "normalized": "zealot's oath",
+      "ranges": []
+    }
+  ]
+}

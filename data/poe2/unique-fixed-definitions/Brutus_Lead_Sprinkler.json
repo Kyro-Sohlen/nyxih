@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Brutus_Lead_Sprinkler",
+  "fetchedAt": "2026-12-23T04:08:50.882Z",
+  "slug": "Brutus_Lead_Sprinkler",
+  "unique": "Brutus Lead Sprinkler",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "Hits with this Weapon have 5% chance to Trigger Molten Shower per 25 Strength",
+      "normalized": "hits with this weapon have 5% chance to trigger molten shower per 25 strength",
+      "ranges": []
+    },
+    {
+      "text": "(80-120)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "(5-10)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "+(15-25) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "5 to 10 Added Attack Fire Damage per 25 Strength",
+      "normalized": "5 to 10 added attack fire damage per 25 strength",
+      "ranges": []
+    },
+    {
+      "text": "local display grants level X molten shower [1]",
+      "normalized": "local display grants level x molten shower [1]",
+      "ranges": []
+    }
+  ]
+}

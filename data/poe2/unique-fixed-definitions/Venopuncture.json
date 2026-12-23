@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Venopuncture",
+  "fetchedAt": "2026-12-23T04:10:43.218Z",
+  "slug": "Venopuncture",
+  "unique": "Venopuncture",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "Adds (5-7) to (9-13) Physical Damage to Attacks",
+      "normalized": "adds # to # physical damage to attacks",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 7
+        },
+        {
+          "min": 9,
+          "max": 13
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(15-25)% increased Magnitude of Bleeding you inflict",
+      "normalized": "#% increased magnitude of bleeding you inflict",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "All Damage taken from Hits while Bleeding Contributes to Magnitude of Chill on you",
+      "normalized": "all damage taken from hits while bleeding contributes to magnitude of chill on you",
+      "ranges": []
+    },
+    {
+      "text": "All Damage from Hits against Bleeding targets Contributes to Chill Magnitude",
+      "normalized": "all damage from hits against bleeding targets contributes to chill magnitude",
+      "ranges": []
+    },
+    {
+      "text": "Bleeding Enemies you Kill with Hits Shatter",
+      "normalized": "bleeding enemies you kill with hits shatter",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Blood_Thorn",
+  "fetchedAt": "2026-12-23T04:09:12.019Z",
+  "slug": "The_Blood_Thorn",
+  "unique": "The Blood Thorn",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "Adds (8-12) to (16-18) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 12
+        },
+        {
+          "min": 16,
+          "max": 18
+        }
+      ]
+    },
+    {
+      "text": "+(10-15) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Inflicts Bleeding on Hit",
+      "normalized": "inflicts bleeding on hit",
+      "ranges": []
+    },
+    {
+      "text": "(4-5) to (8-10) Physical Thorns damage",
+      "normalized": "# to # physical thorns damage",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 5
+        },
+        {
+          "min": 8,
+          "max": 10
+        }
+      ]
+    }
+  ]
+}

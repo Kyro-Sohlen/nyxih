@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Fallen_Formation",
+  "fetchedAt": "2026-12-23T04:10:02.746Z",
+  "slug": "The_Fallen_Formation",
+  "unique": "The Fallen Formation",
+  "kind": "fixed",
+  "modifierCount": 16,
+  "modifiers": [
+    {
+      "text": "(90-125)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 90,
+          "max": 125
+        }
+      ]
+    },
+    {
+      "text": "+60 to Spirit",
+      "normalized": "+60 to spirit",
+      "ranges": []
+    },
+    {
+      "text": "+(10-20) to Strength and Dexterity",
+      "normalized": "+# to strength and dexterity",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(8-12) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "text": "Allies in your Presence Regenerate Life equal to (2-4)% of your maximum Life per second",
+      "normalized": "allies in your presence regenerate life equal to #% of your maximum life per second",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 4
+        }
+      ]
+    },
+    {
+      "text": "Allies in your Presence Regenerate Mana equal to (2-4)% of your maximum Mana per second",
+      "normalized": "allies in your presence regenerate mana equal to #% of your maximum mana per second",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 4
+        }
+      ]
+    },
+    {
+      "text": "(90-125)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 90,
+          "max": 125
+        }
+      ]
+    },
+    {
+      "text": "+60 to Spirit",
+      "normalized": "+60 to spirit",
+      "ranges": []
+    },
+    {
+      "text": "+(10-20) to Strength and Dexterity",
+      "normalized": "+# to strength and dexterity",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(8-12) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "text": "Allies in your Presence gain (15-25)% of the total Armour on your equipped Armour Items Allies in your Presence gain (15-25)% of the total Evasion on your equipped Armour Items",
+      "normalized": "allies in your presence gain #% of the total armour on your equipped armour items allies in your presence gain #% of the total evasion on your equipped armour items",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        },
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "(90-125)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 90,
+          "max": 125
+        }
+      ]
+    },
+    {
+      "text": "+60 to Spirit",
+      "normalized": "+60 to spirit",
+      "ranges": []
+    },
+    {
+      "text": "+(10-20) to Strength and Dexterity",
+      "normalized": "+# to strength and dexterity",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(8-12) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "text": "Allies in your Presence gain added Attack Damage equal to (10-15)% of your main hand Weapon's damage",
+      "normalized": "allies in your presence gain added attack damage equal to #% of your main hand weapon's damage",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    }
+  ]
+}

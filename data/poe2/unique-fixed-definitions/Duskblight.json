@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Duskblight",
+  "fetchedAt": "2026-12-23T04:09:43.603Z",
+  "slug": "Duskblight",
+  "unique": "Duskblight",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(20-25)% increased Movement Speed",
+      "normalized": "#% increased movement speed",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "(120-150)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 120,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Light Radius",
+      "normalized": "#% increased light radius",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+(40-50)% of Armour also applies to Chaos Damage",
+      "normalized": "+#% of armour also applies to chaos damage",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "(40-50)% of Evasion Rating also grants Chaos Damage reduction",
+      "normalized": "#% of evasion rating also grants chaos damage reduction",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Grants Skill: Impurity",
+      "normalized": "grants skill: impurity",
+      "ranges": []
+    }
+  ]
+}

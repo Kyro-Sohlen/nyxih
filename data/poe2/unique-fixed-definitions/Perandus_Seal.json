@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Perandus_Seal",
+  "fetchedAt": "2026-12-23T04:10:52.232Z",
+  "slug": "Perandus_Seal",
+  "unique": "Perandus Seal",
+  "kind": "fixed",
+  "modifierCount": 3,
+  "modifiers": [
+    {
+      "text": "+(30-50) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "+(5-10) to all Attributes",
+      "normalized": "+# to all attributes",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "(10-15)% increased Quantity of Gold Dropped by Slain Enemies",
+      "normalized": "#% increased quantity of gold dropped by slain enemies",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    }
+  ]
+}

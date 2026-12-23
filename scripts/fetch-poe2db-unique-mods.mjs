@@ -83,9 +83,21 @@ for (const slug of slugs) {
   const html = await response.text();
   const tab = html.match(/<div id="([^"]+Modifiers)" class="tab-pane[^>]*>[\s\S]*?<h5[^>]*>([\s\S]*?)\s*\/\s*(\d+)\s*<\/h5>[\s\S]*?<tbody[^>]*>([\s\S]*?)<\/tbody>/i);
   if (!tab) {
-    // Many fixed uniques have no random modifier pool tab. Nothing to ingest
-    // for those pages — report and continue the batch.
-    console.log(JSON.stringify({ slug, skipped: 'no modifier pool table' }));
+    const fixedMods = [...html.matchAll(/class="explicitMod"[^>]*>([\s\S]*?)<\/div>/g)]
+      .map((match) => plainText(match[1]).replace(/\s*[—–]\s*/g, '-'))
+      .filter(Boolean);
+    if (fixedMods.length) {
+      const fixedDir = path.join(root, 'data', 'poe2', 'unique-fixed-definitions');
+      fs.mkdirSync(fixedDir, { recursive: true });
+      fs.writeFileSync(path.join(fixedDir, `${slug}.json`), JSON.stringify({
+        schema: 1, source: 'poe2db.tw', sourceUrl: url, fetchedAt: new Date().toISOString(),
+        slug, unique: slug.replace(/_/g, ' '), kind: 'fixed', modifierCount: fixedMods.length,
+        modifiers: fixedMods.map((text) => ({ text, normalized: normalizedText(text), ranges: rangesFor(text) }))
+      }, null, 2) + '\n', 'utf8');
+      console.log(JSON.stringify({ slug, kind: 'fixed', modifiers: fixedMods.length }));
+    } else {
+      console.log(JSON.stringify({ slug, skipped: 'no modifier pool or explicitMod definitions' }));
+    }
     continue;
   }
   const declaredCount = Number(tab[3]);

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Wraeclast_Besieged",
+  "fetchedAt": "2026-12-23T04:11:27.657Z",
+  "slug": "Wraeclast_Besieged",
+  "unique": "Wraeclast Besieged",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "Breach Hives in Map have (2-5) additional waves of Hiveborn Monsters",
+      "normalized": "breach hives in map have # additional waves of hiveborn monsters",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "text": "Breaches in Map have (20--10)% reduced Pack Size",
+      "normalized": "breaches in map have #% reduced pack size",
+      "ranges": [
+        {
+          "min": 20,
+          "max": -10
+        }
+      ]
+    },
+    {
+      "text": "Unstable Breaches in Map take 120 additional seconds to collapse after timer is filled",
+      "normalized": "unstable breaches in map take 120 additional seconds to collapse after timer is filled",
+      "ranges": []
+    },
+    {
+      "text": "Unstable Breaches in Map spawn (2-5) additional Rare Monsters when Stabilised",
+      "normalized": "unstable breaches in map spawn # additional rare monsters when stabilised",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 5
+        }
+      ]
+    }
+  ]
+}

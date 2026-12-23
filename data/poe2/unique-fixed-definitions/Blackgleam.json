@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Blackgleam",
+  "fetchedAt": "2026-12-23T04:10:54.480Z",
+  "slug": "Blackgleam",
+  "unique": "Blackgleam",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "Adds (3-5) to (6-9) Fire damage to Attacks",
+      "normalized": "adds # to # fire damage to attacks",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 5
+        },
+        {
+          "min": 6,
+          "max": 9
+        }
+      ]
+    },
+    {
+      "text": "Attacks Gain (5-10)% of Damage as Extra Fire Damage",
+      "normalized": "attacks gain #% of damage as extra fire damage",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "+(30-50) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "50% increased Flammability Magnitude",
+      "normalized": "50% increased flammability magnitude",
+      "ranges": []
+    },
+    {
+      "text": "Projectiles Pierce all Ignited enemies",
+      "normalized": "projectiles pierce all ignited enemies",
+      "ranges": []
+    }
+  ]
+}

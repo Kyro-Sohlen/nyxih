@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Belmunds_Bandolier",
+  "fetchedAt": "2026-12-23T04:11:05.322Z",
+  "slug": "Belmunds_Bandolier",
+  "unique": "Belmunds Bandolier",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "+(15-25) to Strength and Dexterity",
+      "normalized": "+# to strength and dexterity",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "+(200-300) to Armour and Evasion Rating",
+      "normalized": "+# to armour and evasion rating",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "25% chance when you Reload an empty clip for that Crossbow skill to not expend Ammunition for 4 seconds",
+      "normalized": "25% chance when you reload an empty clip for that crossbow skill to not expend ammunition for 4 seconds",
+      "ranges": []
+    },
+    {
+      "text": "(50-75)% increased Crossbow Reload speed",
+      "normalized": "#% increased crossbow reload speed",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 75
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Windscream",
+  "fetchedAt": "2026-12-23T04:09:41.349Z",
+  "slug": "Windscream",
+  "unique": "Windscream",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(15-20)% increased Movement Speed",
+      "normalized": "#% increased movement speed",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(50-100)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Curse Skills have (10-20)% increased Cast Speed",
+      "normalized": "curse skills have #% increased cast speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Curses have no Activation Delay",
+      "normalized": "curses have no activation delay",
+      "ranges": []
+    },
+    {
+      "text": "Whispers of Doom",
+      "normalized": "whispers of doom",
+      "ranges": []
+    }
+  ]
+}

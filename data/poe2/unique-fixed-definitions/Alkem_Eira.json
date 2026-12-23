@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Alkem_Eira",
+  "fetchedAt": "2026-12-23T04:11:30.414Z",
+  "slug": "Alkem_Eira",
+  "unique": "Alkem Eira",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(15-20)% increased Block chance",
+      "normalized": "#% increased block chance",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(30-50)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "+(50-70) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 70
+        }
+      ]
+    },
+    {
+      "text": "Damage Blocked is Recouped as Mana",
+      "normalized": "damage blocked is recouped as mana",
+      "ranges": []
+    }
+  ]
+}

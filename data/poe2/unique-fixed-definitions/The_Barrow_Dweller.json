@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Barrow_Dweller",
+  "fetchedAt": "2026-12-23T04:09:49.353Z",
+  "slug": "The_Barrow_Dweller",
+  "unique": "The Barrow Dweller",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(60-100)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "(-20--10)% to Fire Resistance",
+      "normalized": "#% to fire resistance",
+      "ranges": [
+        {
+          "min": -20,
+          "max": -10
+        }
+      ]
+    },
+    {
+      "text": "+50% to Cold Resistance",
+      "normalized": "+50% to cold resistance",
+      "ranges": []
+    },
+    {
+      "text": "Damage of Enemies Hitting you is Unlucky while you are on Low Life",
+      "normalized": "damage of enemies hitting you is unlucky while you are on low life",
+      "ranges": []
+    },
+    {
+      "text": "50% chance to Avoid Death from Hits",
+      "normalized": "50% chance to avoid death from hits",
+      "ranges": []
+    }
+  ]
+}

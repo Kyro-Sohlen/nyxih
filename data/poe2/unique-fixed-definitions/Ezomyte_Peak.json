@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Ezomyte_Peak",
+  "fetchedAt": "2026-12-23T04:10:13.592Z",
+  "slug": "Ezomyte_Peak",
+  "unique": "Ezomyte Peak",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(50-100)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(50-80) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "(3-6) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "text": "(15-25)% increased Area of Effect",
+      "normalized": "#% increased area of effect",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Unwavering Stance",
+      "normalized": "unwavering stance",
+      "ranges": []
+    }
+  ]
+}

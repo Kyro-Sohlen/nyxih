@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Revered_Resin",
+  "fetchedAt": "2026-12-23T04:10:32.236Z",
+  "slug": "Revered_Resin",
+  "unique": "Revered Resin",
+  "kind": "fixed",
+  "modifierCount": 3,
+  "modifiers": [
+    {
+      "text": "+(40-60) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Flask Life Recovery rate",
+      "normalized": "#% increased flask life recovery rate",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Life Flasks gain (0.3-0.5) charges per Second",
+      "normalized": "life flasks gain # charges per second",
+      "ranges": [
+        {
+          "min": 0.3,
+          "max": 0.5
+        }
+      ]
+    }
+  ]
+}

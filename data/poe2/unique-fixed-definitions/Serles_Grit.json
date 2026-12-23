@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Serles_Grit",
+  "fetchedAt": "2026-12-23T04:08:51.208Z",
+  "slug": "Serles_Grit",
+  "unique": "Serles Grit",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "Maximum Quality is 40%",
+      "normalized": "maximum quality is 40%",
+      "ranges": []
+    },
+    {
+      "text": "Adds (23-30) to (35-55) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 23,
+          "max": 30
+        },
+        {
+          "min": 35,
+          "max": 55
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Skills which Empower an Attack have (10-20)% chance to not count that Attack",
+      "normalized": "skills which empower an attack have #% chance to not count that attack",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(40-50) to (80-100) added Physical Thorns damage per Runic Plate",
+      "normalized": "# to # added physical thorns damage per runic plate",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 50
+        },
+        {
+          "min": 80,
+          "max": 100
+        }
+      ]
+    }
+  ]
+}

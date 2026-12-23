@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Eternal_Spark",
+  "fetchedAt": "2026-12-23T04:11:20.722Z",
+  "slug": "The_Eternal_Spark",
+  "unique": "The Eternal Spark",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(50-70)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 70
+        }
+      ]
+    },
+    {
+      "text": "+5% to Maximum Lightning Resistance",
+      "normalized": "+5% to maximum lightning resistance",
+      "ranges": []
+    },
+    {
+      "text": "+(20-30)% to Lightning Resistance",
+      "normalized": "+#% to lightning resistance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "40% increased Mana Regeneration Rate",
+      "normalized": "40% increased mana regeneration rate",
+      "ranges": []
+    },
+    {
+      "text": "100% more Mana Recovery from Flasks",
+      "normalized": "100% more mana recovery from flasks",
+      "ranges": []
+    }
+  ]
+}

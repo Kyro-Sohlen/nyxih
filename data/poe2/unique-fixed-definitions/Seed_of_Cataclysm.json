@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Seed_of_Cataclysm",
+  "fetchedAt": "2026-12-23T04:10:42.895Z",
+  "slug": "Seed_of_Cataclysm",
+  "unique": "Seed of Cataclysm",
+  "kind": "fixed",
+  "modifierCount": 9,
+  "modifiers": [
+    {
+      "text": "(25-40)% increased Critical Hit Chance for Spells",
+      "normalized": "#% increased critical hit chance for spells",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "5% reduced Critical Spell Damage Bonus per Critical Hit you've dealt with Spells Recently",
+      "normalized": "5% reduced critical spell damage bonus per critical hit you've dealt with spells recently",
+      "ranges": []
+    },
+    {
+      "text": "+(13-17)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 13,
+          "max": 17
+        }
+      ]
+    },
+    {
+      "text": "10% increased Mana Cost of Skills",
+      "normalized": "10% increased mana cost of skills",
+      "ranges": []
+    },
+    {
+      "text": "(15-30)% chance for Spell Damage with Critical Hits to be Lucky",
+      "normalized": "#% chance for spell damage with critical hits to be lucky",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(25-40)% increased Critical Hit Chance for Spells",
+      "normalized": "#% increased critical hit chance for spells",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "(30-50)% increased Critical Spell Damage Bonus",
+      "normalized": "#% increased critical spell damage bonus",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "10% increased Mana Cost of Skills",
+      "normalized": "10% increased mana cost of skills",
+      "ranges": []
+    },
+    {
+      "text": "+(13-17)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 13,
+          "max": 17
+        }
+      ]
+    }
+  ]
+}

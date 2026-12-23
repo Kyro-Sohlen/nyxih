@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Kaltenhalt",
+  "fetchedAt": "2026-12-23T04:11:24.758Z",
+  "slug": "Kaltenhalt",
+  "unique": "Kaltenhalt",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(80-120)% increased Evasion Rating",
+      "normalized": "#% increased evasion rating",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "+5% to Maximum Cold Resistance",
+      "normalized": "+5% to maximum cold resistance",
+      "ranges": []
+    },
+    {
+      "text": "+40% to Cold Resistance",
+      "normalized": "+40% to cold resistance",
+      "ranges": []
+    },
+    {
+      "text": "Modifiers to Stun Buildup apply to Freeze Buildup instead for Parry",
+      "normalized": "modifiers to stun buildup apply to freeze buildup instead for parry",
+      "ranges": []
+    },
+    {
+      "text": "100% of Parry Physical Damage Converted to Cold Damage",
+      "normalized": "100% of parry physical damage converted to cold damage",
+      "ranges": []
+    },
+    {
+      "text": "25 to 35 Cold Thorns damage",
+      "normalized": "25 to 35 cold thorns damage",
+      "ranges": []
+    }
+  ]
+}

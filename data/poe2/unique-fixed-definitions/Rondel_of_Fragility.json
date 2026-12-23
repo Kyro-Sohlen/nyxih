@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Rondel_of_Fragility",
+  "fetchedAt": "2026-12-23T04:10:35.477Z",
+  "slug": "Rondel_of_Fragility",
+  "unique": "Rondel of Fragility",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "10% increased Skill Speed",
+      "normalized": "10% increased skill speed",
+      "ranges": []
+    },
+    {
+      "text": "(12-15)% increased Critical Hit Chance",
+      "normalized": "#% increased critical hit chance",
+      "ranges": [
+        {
+          "min": 12,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "-10% to all Elemental Resistances",
+      "normalized": "-10% to all elemental resistances",
+      "ranges": []
+    },
+    {
+      "text": "(20-30)% increased Damage",
+      "normalized": "#% increased damage",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Incubating a New Modifier",
+      "normalized": "incubating a new modifier",
+      "ranges": []
+    }
+  ]
+}

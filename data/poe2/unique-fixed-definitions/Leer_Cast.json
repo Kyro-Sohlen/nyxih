@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Leer_Cast",
+  "fetchedAt": "2026-12-23T04:10:14.549Z",
+  "slug": "Leer_Cast",
+  "unique": "Leer Cast",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(30-50) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "+(30-50) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Allies in your Presence deal 50% increased Damage",
+      "normalized": "allies in your presence deal 50% increased damage",
+      "ranges": []
+    },
+    {
+      "text": "+(10-20) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "25% reduced Damage",
+      "normalized": "25% reduced damage",
+      "ranges": []
+    }
+  ]
+}

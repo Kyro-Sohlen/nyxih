@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Rampart_Raptor",
+  "fetchedAt": "2026-12-23T04:09:18.687Z",
+  "slug": "Rampart_Raptor",
+  "unique": "Rampart Raptor",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(40-60)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "(30-40)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "30% reduced Reload speed",
+      "normalized": "30% reduced reload speed",
+      "ranges": []
+    },
+    {
+      "text": "Bolts fired by Crossbow Attacks have 100% chance to not expend Ammunition if you've Reloaded Recently",
+      "normalized": "bolts fired by crossbow attacks have 100% chance to not expend ammunition if you've reloaded recently",
+      "ranges": []
+    }
+  ]
+}

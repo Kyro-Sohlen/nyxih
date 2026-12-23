@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Fireflower",
+  "fetchedAt": "2026-12-23T04:10:39.030Z",
+  "slug": "Fireflower",
+  "unique": "Fireflower",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(10-15)% increased Rarity of Items found",
+      "normalized": "#% increased rarity of items found",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "+(1-4) to Level of all Fire Skills",
+      "normalized": "+# to level of all fire skills",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 4
+        }
+      ]
+    },
+    {
+      "text": "(30-40)% increased Mana Regeneration Rate",
+      "normalized": "#% increased mana regeneration rate",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "Take 100 Fire Damage when you Ignite an Enemy",
+      "normalized": "take 100 fire damage when you ignite an enemy",
+      "ranges": []
+    }
+  ]
+}

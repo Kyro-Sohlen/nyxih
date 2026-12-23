@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Pandemonius",
+  "fetchedAt": "2026-12-23T04:10:33.857Z",
+  "slug": "The_Pandemonius",
+  "unique": "The Pandemonius",
+  "kind": "fixed",
+  "modifierCount": 3,
+  "modifiers": [
+    {
+      "text": "+(50-100)% to Cold Resistance",
+      "normalized": "+#% to cold resistance",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "Hits treat Frozen Enemy Monster Elemental Resistance values as inverted",
+      "normalized": "hits treat frozen enemy monster elemental resistance values as inverted",
+      "ranges": []
+    },
+    {
+      "text": "Blind Chilled enemies on Hit",
+      "normalized": "blind chilled enemies on hit",
+      "ranges": []
+    }
+  ]
+}

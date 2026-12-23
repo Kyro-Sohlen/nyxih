@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Corpsewade",
+  "fetchedAt": "2026-12-23T04:09:36.895Z",
+  "slug": "Corpsewade",
+  "unique": "Corpsewade",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "10% increased Movement Speed",
+      "normalized": "10% increased movement speed",
+      "ranges": []
+    },
+    {
+      "text": "(30-50)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "+(5-10) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "Grants Skill: Decompose",
+      "normalized": "grants skill: decompose",
+      "ranges": []
+    },
+    {
+      "text": "Trigger Decompose every 1.2 metres travelled",
+      "normalized": "trigger decompose every 1.2 metres travelled",
+      "ranges": []
+    }
+  ]
+}

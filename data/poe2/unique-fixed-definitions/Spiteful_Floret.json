@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Spiteful_Floret",
+  "fetchedAt": "2026-12-23T04:09:20.919Z",
+  "slug": "Spiteful_Floret",
+  "unique": "Spiteful Floret",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(60-90)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 90
+        }
+      ]
+    },
+    {
+      "text": "(6-10)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "+(7-14) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 7,
+          "max": 14
+        }
+      ]
+    },
+    {
+      "text": "50% chance to inflict Bleeding on Hit",
+      "normalized": "50% chance to inflict bleeding on hit",
+      "ranges": []
+    },
+    {
+      "text": "Every 5 Rage also grants 5% of Damage taken Recouped as Life",
+      "normalized": "every 5 rage also grants 5% of damage taken recouped as life",
+      "ranges": []
+    }
+  ]
+}

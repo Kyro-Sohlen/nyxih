@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Duality",
+  "fetchedAt": "2026-12-23T04:09:14.251Z",
+  "slug": "Duality",
+  "unique": "Duality",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(200-300)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "+(20-30)% to Critical Damage Bonus",
+      "normalized": "+#% to critical damage bonus",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(12-22)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 12,
+          "max": 22
+        }
+      ]
+    },
+    {
+      "text": "Gain Finality for 0.5 seconds per Combo expended when using Skills",
+      "normalized": "gain finality for 0.5 seconds per combo expended when using skills",
+      "ranges": []
+    },
+    {
+      "text": "Gain (500-1000) Guard for 0.5 seconds per Combo expended when using Skills",
+      "normalized": "gain # guard for 0.5 seconds per combo expended when using skills",
+      "ranges": [
+        {
+          "min": 500,
+          "max": 1000
+        }
+      ]
+    }
+  ]
+}

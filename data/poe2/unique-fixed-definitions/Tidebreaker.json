@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Tidebreaker",
+  "fetchedAt": "2026-12-23T04:09:07.245Z",
+  "slug": "Tidebreaker",
+  "unique": "Tidebreaker",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(140-180)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 140,
+          "max": 180
+        }
+      ]
+    },
+    {
+      "text": "+(2-3) to Level of all Melee Skills",
+      "normalized": "+# to level of all melee skills",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Causes (150-200)% increased Stun Buildup",
+      "normalized": "causes #% increased stun buildup",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "All Damage from Hits with this Weapon Contributes to Chill Magnitude",
+      "normalized": "all damage from hits with this weapon contributes to chill magnitude",
+      "ranges": []
+    },
+    {
+      "text": "Trigger Anchor Drop Skill when you Heavy Stun Rare and Unique Enemies",
+      "normalized": "trigger anchor drop skill when you heavy stun rare and unique enemies",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Hand_of_Wisdom_and_Action",
+  "fetchedAt": "2026-12-23T04:09:29.505Z",
+  "slug": "Hand_of_Wisdom_and_Action",
+  "unique": "Hand of Wisdom and Action",
+  "kind": "fixed",
+  "modifierCount": 9,
+  "modifiers": [
+    {
+      "text": "+(15-25) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "+(15-25) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "1% increased Attack Speed per 20 Dexterity",
+      "normalized": "1% increased attack speed per 20 dexterity",
+      "ranges": []
+    },
+    {
+      "text": "Adds 1 to 10 Lightning Damage to Attacks per 20 Intelligence",
+      "normalized": "adds 1 to 10 lightning damage to attacks per 20 intelligence",
+      "ranges": []
+    },
+    {
+      "text": "(11-13)% increased Dexterity",
+      "normalized": "#% increased dexterity",
+      "ranges": [
+        {
+          "min": 11,
+          "max": 13
+        }
+      ]
+    },
+    {
+      "text": "(5-10)% increased Intelligence",
+      "normalized": "#% increased intelligence",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "1% increased Area of Effect per 20 Intelligence",
+      "normalized": "1% increased area of effect per 20 intelligence",
+      "ranges": []
+    },
+    {
+      "text": "Adds 6 to 8 Cold Damage to Attacks per 20 Dexterity",
+      "normalized": "adds 6 to 8 cold damage to attacks per 20 dexterity",
+      "ranges": []
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

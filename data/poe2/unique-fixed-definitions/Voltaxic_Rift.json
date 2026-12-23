@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Voltaxic_Rift",
+  "fetchedAt": "2026-12-23T04:08:57.565Z",
+  "slug": "Voltaxic_Rift",
+  "unique": "Voltaxic Rift",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "Adds 1 to (300-500) Lightning Damage",
+      "normalized": "adds 1 to # lightning damage",
+      "ranges": [
+        {
+          "min": 300,
+          "max": 500
+        }
+      ]
+    },
+    {
+      "text": "100% of Lightning Damage Converted to Chaos Damage",
+      "normalized": "100% of lightning damage converted to chaos damage",
+      "ranges": []
+    },
+    {
+      "text": "(10-15)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Chaos Damage from Hits also Contributes to Shock Chance",
+      "normalized": "chaos damage from hits also contributes to shock chance",
+      "ranges": []
+    }
+  ]
+}

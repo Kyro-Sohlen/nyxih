@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Sands_of_Time",
+  "fetchedAt": "2026-12-23T04:09:11.700Z",
+  "slug": "The_Sands_of_Time",
+  "unique": "The Sands of Time",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "70% reduced Spirit",
+      "normalized": "70% reduced spirit",
+      "ranges": []
+    },
+    {
+      "text": "(4-6)% increased Cast Speed for each different Non-Instant Spell you've Cast Recently",
+      "normalized": "#% increased cast speed for each different non-instant spell you've cast recently",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "text": "(3-4)% increased Mana Regeneration Rate per 10 Reserved Spirit",
+      "normalized": "#% increased mana regeneration rate per 10 reserved spirit",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 4
+        }
+      ]
+    },
+    {
+      "text": "10% increased Spell Damage per 10 Unreserved Spirit",
+      "normalized": "10% increased spell damage per 10 unreserved spirit",
+      "ranges": []
+    },
+    {
+      "text": "Trigger Suspend in Time on casting a Spell",
+      "normalized": "trigger suspend in time on casting a spell",
+      "ranges": []
+    }
+  ]
+}

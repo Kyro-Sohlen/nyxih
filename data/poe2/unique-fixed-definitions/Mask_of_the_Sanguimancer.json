@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Mask_of_the_Sanguimancer",
+  "fetchedAt": "2026-12-23T04:10:12.954Z",
+  "slug": "Mask_of_the_Sanguimancer",
+  "unique": "Mask of the Sanguimancer",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "+(20-25) to Evasion Rating",
+      "normalized": "+# to evasion rating",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "+(10-15) to maximum Energy Shield",
+      "normalized": "+# to maximum energy shield",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(20-40)% increased Critical Hit Chance for Spells",
+      "normalized": "#% increased critical hit chance for spells",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Blood Magic",
+      "normalized": "blood magic",
+      "ranges": []
+    }
+  ]
+}

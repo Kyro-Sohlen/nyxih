@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Spinehail",
+  "fetchedAt": "2026-12-23T04:10:56.401Z",
+  "slug": "Spinehail",
+  "unique": "Spinehail",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "Minions Revive (60-80)% faster",
+      "normalized": "minions revive #% faster",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "(40-60)% increased Reservation Efficiency of Minion Skills",
+      "normalized": "#% increased reservation efficiency of minion skills",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "Bow Attacks Sacrifice a random Reviving Minion to fire (2-3) additional Arrows",
+      "normalized": "bow attacks sacrifice a random reviving minion to fire # additional arrows",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        }
+      ]
+    },
+    {
+      "text": "Bow Attacks that Sacrifice a Minion are Pinning",
+      "normalized": "bow attacks that sacrifice a minion are pinning",
+      "ranges": []
+    },
+    {
+      "text": "Bow Attacks that Sacrifice a Minion Gain (30-40)% of Damage as Extra Physical Damage",
+      "normalized": "bow attacks that sacrifice a minion gain #% of damage as extra physical damage",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    }
+  ]
+}

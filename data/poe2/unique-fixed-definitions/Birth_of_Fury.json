@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Birth_of_Fury",
+  "fetchedAt": "2026-12-23T04:09:41.686Z",
+  "slug": "Birth_of_Fury",
+  "unique": "Birth of Fury",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "20% increased Movement Speed",
+      "normalized": "20% increased movement speed",
+      "ranges": []
+    },
+    {
+      "text": "+(40-60) to Armour",
+      "normalized": "+# to armour",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "+(40-60) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "+(20-30)% to Fire Resistance",
+      "normalized": "+#% to fire resistance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+25% of Armour also applies to Fire Damage",
+      "normalized": "+25% of armour also applies to fire damage",
+      "ranges": []
+    },
+    {
+      "text": "Flammability cannot be inflicted on you",
+      "normalized": "flammability cannot be inflicted on you",
+      "ranges": []
+    }
+  ]
+}

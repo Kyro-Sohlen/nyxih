@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Redblade_Banner",
+  "fetchedAt": "2026-12-23T04:11:07.892Z",
+  "slug": "Redblade_Banner",
+  "unique": "Redblade Banner",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(20-30)% increased Block chance",
+      "normalized": "#% increased block chance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(80-120)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+(100-150) to Stun Threshold",
+      "normalized": "+# to stun threshold",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "Enemies in your Presence have double Power",
+      "normalized": "enemies in your presence have double power",
+      "ranges": []
+    },
+    {
+      "text": "Gain Redblade Ferocity for 8 seconds when your Warcry counts at least 20 Power",
+      "normalized": "gain redblade ferocity for 8 seconds when your warcry counts at least 20 power",
+      "ranges": []
+    }
+  ]
+}

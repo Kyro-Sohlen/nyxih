@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Kaoms_Roots",
+  "fetchedAt": "2026-12-23T04:09:43.277Z",
+  "slug": "Kaoms_Roots",
+  "unique": "Kaoms Roots",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "+(200-350) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 350
+        }
+      ]
+    },
+    {
+      "text": "Cannot be Knocked Back",
+      "normalized": "cannot be knocked back",
+      "ranges": []
+    },
+    {
+      "text": "Cannot be Light Stunned",
+      "normalized": "cannot be light stunned",
+      "ranges": []
+    },
+    {
+      "text": "Your speed is unaffected by Slows",
+      "normalized": "your speed is unaffected by slows",
+      "ranges": []
+    },
+    {
+      "text": "Gain 1 Crushing Pressure every 0.25 seconds while stationary, up to a maximum of 15",
+      "normalized": "gain 1 crushing pressure every 0.25 seconds while stationary, up to a maximum of 15",
+      "ranges": []
+    },
+    {
+      "text": "Consume 1 Crushing Pressure to Trigger Mountain's Wake every 0.2 seconds while moving",
+      "normalized": "consume 1 crushing pressure to trigger mountain's wake every 0.2 seconds while moving",
+      "ranges": []
+    }
+  ]
+}

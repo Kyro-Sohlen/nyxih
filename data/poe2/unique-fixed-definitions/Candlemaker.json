@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Candlemaker",
+  "fetchedAt": "2026-12-23T04:09:25.065Z",
+  "slug": "Candlemaker",
+  "unique": "Candlemaker",
+  "kind": "fixed",
+  "modifierCount": 14,
+  "modifiers": [
+    {
+      "text": "(50-80)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "(30-50)% increased Fire Damage",
+      "normalized": "#% increased fire damage",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "(20-10)% reduced Cold Damage",
+      "normalized": "#% reduced cold damage",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "+(20-40)% to Fire Resistance",
+      "normalized": "+#% to fire resistance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "(-20--10)% to Cold Resistance",
+      "normalized": "#% to cold resistance",
+      "ranges": [
+        {
+          "min": -20,
+          "max": -10
+        }
+      ]
+    },
+    {
+      "text": "Flammability Magnitude is doubled",
+      "normalized": "flammability magnitude is doubled",
+      "ranges": []
+    },
+    {
+      "text": "(10-15)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Attacks Gain (4-7)% of Damage as Extra Fire Damage",
+      "normalized": "attacks gain #% of damage as extra fire damage",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 7
+        }
+      ]
+    },
+    {
+      "text": "Attacks Gain (4-7)% of Damage as Extra Cold Damage",
+      "normalized": "attacks gain #% of damage as extra cold damage",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 7
+        }
+      ]
+    },
+    {
+      "text": "+(2-3)% to Maximum Fire Resistance",
+      "normalized": "+#% to maximum fire resistance",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        }
+      ]
+    },
+    {
+      "text": "+(15-25)% to Fire Resistance",
+      "normalized": "+#% to fire resistance",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "(50-30)% increased Chill Duration on you",
+      "normalized": "#% increased chill duration on you",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Enemies Ignited or Chilled by you have (-25--15)% to Elemental Resistances",
+      "normalized": "enemies ignited or chilled by you have #% to elemental resistances",
+      "ranges": [
+        {
+          "min": -25,
+          "max": -15
+        }
+      ]
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Immaculate_Adherence",
+  "fetchedAt": "2026-12-23T04:10:39.350Z",
+  "slug": "Immaculate_Adherence",
+  "unique": "Immaculate Adherence",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "100% of Damage is taken from Mana before Life",
+      "normalized": "100% of damage is taken from mana before life",
+      "ranges": []
+    },
+    {
+      "text": "Cannot have Energy Shield",
+      "normalized": "cannot have energy shield",
+      "ranges": []
+    },
+    {
+      "text": "Convert 100% of maximum Energy Shield to maximum Divinity",
+      "normalized": "convert 100% of maximum energy shield to maximum divinity",
+      "ranges": []
+    },
+    {
+      "text": "(0-100)% increased maximum Divinity",
+      "normalized": "#% increased maximum divinity",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "50% reduced maximum Divinity per Corrupted Item Equipped",
+      "normalized": "50% reduced maximum divinity per corrupted item equipped",
+      "ranges": []
+    },
+    {
+      "text": "Skills Cost Divinity instead of Mana or Life",
+      "normalized": "skills cost divinity instead of mana or life",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Beyond_Reach",
+  "fetchedAt": "2026-12-23T04:10:57.043Z",
+  "slug": "Beyond_Reach",
+  "unique": "Beyond Reach",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "Attacks Gain (10-20)% of Physical Damage as extra Chaos Damage",
+      "normalized": "attacks gain #% of physical damage as extra chaos damage",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(15-10)% reduced Attack Speed",
+      "normalized": "#% reduced attack speed",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "Chaos Damage from Hits also Contributes to Freeze Buildup",
+      "normalized": "chaos damage from hits also contributes to freeze buildup",
+      "ranges": []
+    },
+    {
+      "text": "Chaos Damage from Hits also Contributes to Electrocute Buildup",
+      "normalized": "chaos damage from hits also contributes to electrocute buildup",
+      "ranges": []
+    }
+  ]
+}

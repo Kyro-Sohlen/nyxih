@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Bursting_Decay",
+  "fetchedAt": "2026-12-23T04:10:53.834Z",
+  "slug": "Bursting_Decay",
+  "unique": "Bursting Decay",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(15-25)% increased Rarity of Items found",
+      "normalized": "#% increased rarity of items found",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "+(17-23)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 17,
+          "max": 23
+        }
+      ]
+    },
+    {
+      "text": "Lose 5% of maximum Life per second",
+      "normalized": "lose 5% of maximum life per second",
+      "ranges": []
+    },
+    {
+      "text": "Attacks have added Physical damage equal to 3% of maximum Life",
+      "normalized": "attacks have added physical damage equal to 3% of maximum life",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Black_Sun_Crest",
+  "fetchedAt": "2026-12-23T04:10:13.915Z",
+  "slug": "Black_Sun_Crest",
+  "unique": "Black Sun Crest",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(50-80)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "(5-15)% increased Strength",
+      "normalized": "#% increased strength",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(5-15)% increased Dexterity",
+      "normalized": "#% increased dexterity",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(5-15)% increased Intelligence",
+      "normalized": "#% increased intelligence",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "20% reduced Light Radius",
+      "normalized": "20% reduced light radius",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Frostbreath",
+  "fetchedAt": "2026-12-23T04:08:49.923Z",
+  "slug": "Frostbreath",
+  "unique": "Frostbreath",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "Adds (8-12) to (16-20) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 12
+        },
+        {
+          "min": 16,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Adds (8-12) to (16-20) Cold Damage",
+      "normalized": "adds # to # cold damage",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 12
+        },
+        {
+          "min": 16,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+5% to Critical Hit Chance",
+      "normalized": "+5% to critical hit chance",
+      "ranges": []
+    },
+    {
+      "text": "All Damage from Hits with this Weapon Contributes to Freeze Buildup",
+      "normalized": "all damage from hits with this weapon contributes to freeze buildup",
+      "ranges": []
+    },
+    {
+      "text": "Culling Strike against Frozen Enemies",
+      "normalized": "culling strike against frozen enemies",
+      "ranges": []
+    }
+  ]
+}

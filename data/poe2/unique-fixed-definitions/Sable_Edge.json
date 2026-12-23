@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Sable_Edge",
+  "fetchedAt": "2026-12-23T04:09:03.971Z",
+  "slug": "Sable_Edge",
+  "unique": "Sable Edge",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(250-350)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 250,
+          "max": 350
+        }
+      ]
+    },
+    {
+      "text": "+(2-3) to Level of all Melee Skills",
+      "normalized": "+# to level of all melee skills",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Strength and Dexterity",
+      "normalized": "+# to strength and dexterity",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Bleeding you inflict deals damage 100% faster",
+      "normalized": "bleeding you inflict deals damage 100% faster",
+      "ranges": []
+    },
+    {
+      "text": "25% increased Attack Speed while Leeching",
+      "normalized": "25% increased attack speed while leeching",
+      "ranges": []
+    },
+    {
+      "text": "Life Leech effects are not removed when Unreserved Life is Filled",
+      "normalized": "life leech effects are not removed when unreserved life is filled",
+      "ranges": []
+    }
+  ]
+}

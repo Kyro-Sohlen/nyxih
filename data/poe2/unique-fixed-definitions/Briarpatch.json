@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Briarpatch",
+  "fetchedAt": "2026-12-23T04:09:37.501Z",
+  "slug": "Briarpatch",
+  "unique": "Briarpatch",
+  "kind": "fixed",
+  "modifierCount": 14,
+  "modifiers": [
+    {
+      "text": "(10-20)% increased Movement Speed",
+      "normalized": "#% increased movement speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(40-60) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "+(60-80) to Stun Threshold",
+      "normalized": "+# to stun threshold",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "+25% to Thorns Critical Hit Chance",
+      "normalized": "+25% to thorns critical hit chance",
+      "ranges": []
+    },
+    {
+      "text": "(10-15) to (20-25) Physical Thorns damage",
+      "normalized": "# to # physical thorns damage",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        },
+        {
+          "min": 20,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Modifiers to Thorns damage apply to this Skill's Spell damage",
+      "normalized": "modifiers to thorns damage apply to this skill's spell damage",
+      "ranges": []
+    },
+    {
+      "text": "Stores 1% of Physical Attack damage dealt, up to (20-256)",
+      "normalized": "stores 1% of physical attack damage dealt, up to #",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 256
+        }
+      ]
+    },
+    {
+      "text": "Thorny Ground radius is 3 metres",
+      "normalized": "thorny ground radius is 3 metres",
+      "ranges": []
+    },
+    {
+      "text": "Limit 1 patch of Thorny Ground",
+      "normalized": "limit 1 patch of thorny ground",
+      "ranges": []
+    },
+    {
+      "text": "Thorny Ground duration is 6 seconds",
+      "normalized": "thorny ground duration is 6 seconds",
+      "ranges": []
+    },
+    {
+      "text": "Cannot create more than one patch of Thorny Ground every 8 seconds",
+      "normalized": "cannot create more than one patch of thorny ground every 8 seconds",
+      "ranges": []
+    },
+    {
+      "text": "Overgrown Thorny Ground deals damage 50% more frequently and expires 50% slower",
+      "normalized": "overgrown thorny ground deals damage 50% more frequently and expires 50% slower",
+      "ranges": []
+    },
+    {
+      "text": "is area damage [1]",
+      "normalized": "is area damage [1]",
+      "ranges": []
+    },
+    {
+      "text": "Stores 1% of Physical Attack damage dealt, up to 941013131, 2051417171, 2661820201, 3272224241, 3882628281, 4693132321, 54103637371, 64114141411, 74124646461, 86135251511, 100145857571, 115156462621, 132166664641, 151177270701, 173187875751, 197198480801, 224209086861, 256211, 291221, 330231, 375241, 426251, 484261, 549271, 624281, 709291, 805301, 916311, 1041321, 1185331, 1349341, 1538351, 1753361, 2001371, 2285381, 2613391, 2990401, 3424",
+      "normalized": "stores 1% of physical attack damage dealt, up to 941013131, 2051417171, 2661820201, 3272224241, 3882628281, 4693132321, 54103637371, 64114141411, 74124646461, 86135251511, 100145857571, 115156462621, 132166664641, 151177270701, 173187875751, 197198480801, 224209086861, 256211, 291221, 330231, 375241, 426251, 484261, 549271, 624281, 709291, 805301, 916311, 1041321, 1185331, 1349341, 1538351, 1753361, 2001371, 2285381, 2613391, 2990401, 3424",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Gloomform",
+  "fetchedAt": "2026-12-23T04:09:49.030Z",
+  "slug": "Gloomform",
+  "unique": "Gloomform",
+  "kind": "fixed",
+  "modifierCount": 7,
+  "modifiers": [
+    {
+      "text": "(100-150)% increased Evasion and Energy Shield",
+      "normalized": "#% increased evasion and energy shield",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(10-20)% to Fire Resistance",
+      "normalized": "+#% to fire resistance",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "20% reduced Light Radius",
+      "normalized": "20% reduced light radius",
+      "ranges": []
+    },
+    {
+      "text": "Evasion Rating is doubled while Sprinting",
+      "normalized": "evasion rating is doubled while sprinting",
+      "ranges": []
+    },
+    {
+      "text": "Enemies in your Presence are Blinded",
+      "normalized": "enemies in your presence are blinded",
+      "ranges": []
+    },
+    {
+      "text": "has gloomform visuals [1]",
+      "normalized": "has gloomform visuals [1]",
+      "ranges": []
+    }
+  ]
+}

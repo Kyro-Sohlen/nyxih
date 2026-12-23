@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Facebreaker",
+  "fetchedAt": "2026-12-23T04:09:23.153Z",
+  "slug": "Facebreaker",
+  "unique": "Facebreaker",
+  "kind": "fixed",
+  "modifierCount": 14,
+  "modifiers": [
+    {
+      "text": "Has 8 to 12 Physical damage, +3 to +4 per Boss's Face Broken",
+      "normalized": "has 8 to 12 physical damage, +3 to +4 per boss's face broken",
+      "ranges": []
+    },
+    {
+      "text": "(30-50)% increased Stun Buildup",
+      "normalized": "#% increased stun buildup",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "1% more Unarmed Damage per 5 Strength",
+      "normalized": "1% more unarmed damage per 5 strength",
+      "ranges": []
+    },
+    {
+      "text": "+0.3 metres to Melee Strike Range while Unarmed",
+      "normalized": "+0.3 metres to melee strike range while unarmed",
+      "ranges": []
+    },
+    {
+      "text": "+1 to Armour per Strength",
+      "normalized": "+1 to armour per strength",
+      "ranges": []
+    },
+    {
+      "text": "Can Attack as though using a One Handed Mace while both of your hand slots are empty Unarmed Attacks that would use an Equipped One Hand Mace's damage use this Item's damage",
+      "normalized": "can attack as though using a one handed mace while both of your hand slots are empty unarmed attacks that would use an equipped one hand mace's damage use this item's damage",
+      "ranges": []
+    },
+    {
+      "text": "local display facebreaker damage imitation weapon [1]",
+      "normalized": "local display facebreaker damage imitation weapon [1]",
+      "ranges": []
+    },
+    {
+      "text": "Has 9 to 14 Fire damage, +3 to +5 per Boss's Face Broken",
+      "normalized": "has 9 to 14 fire damage, +3 to +5 per boss's face broken",
+      "ranges": []
+    },
+    {
+      "text": "Gain 1% of Unarmed Damage as extra Fire damage per 5 Intelligence",
+      "normalized": "gain 1% of unarmed damage as extra fire damage per 5 intelligence",
+      "ranges": []
+    },
+    {
+      "text": "+0.3 metres to Melee Strike Range while Unarmed",
+      "normalized": "+0.3 metres to melee strike range while unarmed",
+      "ranges": []
+    },
+    {
+      "text": "1% increased Area of Effect for Unarmed Attacks per 10 Intelligence",
+      "normalized": "1% increased area of effect for unarmed attacks per 10 intelligence",
+      "ranges": []
+    },
+    {
+      "text": "Can Attack as though using a One Handed Mace while both of your hand slots are empty Unarmed Attacks that would use an Equipped One Hand Mace's damage use this Item's damage",
+      "normalized": "can attack as though using a one handed mace while both of your hand slots are empty unarmed attacks that would use an equipped one hand mace's damage use this item's damage",
+      "ranges": []
+    },
+    {
+      "text": "local display facebreaker damage imitation weapon [1]",
+      "normalized": "local display facebreaker damage imitation weapon [1]",
+      "ranges": []
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

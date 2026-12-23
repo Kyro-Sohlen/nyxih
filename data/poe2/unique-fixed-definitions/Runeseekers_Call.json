@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Runeseekers_Call",
+  "fetchedAt": "2026-12-23T04:08:47.696Z",
+  "slug": "Runeseekers_Call",
+  "unique": "Runeseekers Call",
+  "kind": "fixed",
+  "modifierCount": 3,
+  "modifiers": [
+    {
+      "text": "Only Runes can be Socketed in this item",
+      "normalized": "only runes can be socketed in this item",
+      "ranges": []
+    },
+    {
+      "text": "100% increased effect of Socketed Runes",
+      "normalized": "100% increased effect of socketed runes",
+      "ranges": []
+    },
+    {
+      "text": "Has 5 Augment Sockets (Hidden)",
+      "normalized": "has 5 augment sockets (hidden)",
+      "ranges": []
+    }
+  ]
+}

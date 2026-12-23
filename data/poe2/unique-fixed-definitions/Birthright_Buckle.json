@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Birthright_Buckle",
+  "fetchedAt": "2026-12-23T04:10:58.650Z",
+  "slug": "Birthright_Buckle",
+  "unique": "Birthright Buckle",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(100-150) to Armour",
+      "normalized": "+# to armour",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "(15-10)% reduced Flask Charges used",
+      "normalized": "#% reduced flask charges used",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Flask Charges gained",
+      "normalized": "#% increased flask charges gained",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Life Flasks used while on Low Life apply Recovery Instantly",
+      "normalized": "life flasks used while on low life apply recovery instantly",
+      "ranges": []
+    },
+    {
+      "text": "Mana Flasks used while on Low Mana apply Recovery Instantly",
+      "normalized": "mana flasks used while on low mana apply recovery instantly",
+      "ranges": []
+    }
+  ]
+}

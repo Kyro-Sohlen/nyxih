@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Maligaros_Virtuosity",
+  "fetchedAt": "2026-12-23T04:09:30.462Z",
+  "slug": "Maligaros_Virtuosity",
+  "unique": "Maligaros Virtuosity",
+  "kind": "fixed",
+  "modifierCount": 12,
+  "modifiers": [
+    {
+      "text": "(60-80)% increased Evasion Rating",
+      "normalized": "#% increased evasion rating",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Critical Hit Chance",
+      "normalized": "#% increased critical hit chance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "5% increased Attack Speed",
+      "normalized": "5% increased attack speed",
+      "ranges": []
+    },
+    {
+      "text": "+(10-20) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Your Critical Hit Chance cannot be Rerolled",
+      "normalized": "your critical hit chance cannot be rerolled",
+      "ranges": []
+    },
+    {
+      "text": "Your Critical Damage Bonus is 250%",
+      "normalized": "your critical damage bonus is 250%",
+      "ranges": []
+    },
+    {
+      "text": "(10-15)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Critical Damage Bonus",
+      "normalized": "#% increased critical damage bonus",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "10% chance to gain Onslaught for 4 seconds on Hit",
+      "normalized": "10% chance to gain onslaught for 4 seconds on hit",
+      "ranges": []
+    },
+    {
+      "text": "Critical Hit chance for Attacks is (25-30)%",
+      "normalized": "critical hit chance for attacks is #%",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+(45-60)% Surpassing chance to fire an additional Projectile",
+      "normalized": "+#% surpassing chance to fire an additional projectile",
+      "ranges": [
+        {
+          "min": 45,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

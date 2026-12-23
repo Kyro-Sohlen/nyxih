@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Bonemeld",
+  "fetchedAt": "2026-12-23T04:10:40.315Z",
+  "slug": "Bonemeld",
+  "unique": "Bonemeld",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(1-2) to Level of all Minion Skills",
+      "normalized": "+# to level of all minion skills",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "text": "+(10-15) to all Attributes",
+      "normalized": "+# to all attributes",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "+1% Chance to Block per Undead Minion",
+      "normalized": "+1% chance to block per undead minion",
+      "ranges": []
+    },
+    {
+      "text": "Minions Revive (50-30)% slower",
+      "normalized": "minions revive #% slower",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+50 to Armour per Undead Minion",
+      "normalized": "+50 to armour per undead minion",
+      "ranges": []
+    }
+  ]
+}

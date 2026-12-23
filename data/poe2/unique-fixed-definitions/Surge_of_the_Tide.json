@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Surge_of_the_Tide",
+  "fetchedAt": "2026-12-23T04:09:21.882Z",
+  "slug": "Surge_of_the_Tide",
+  "unique": "Surge of the Tide",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(250-300)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 250,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "(30-50)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "(15-10)% reduced Attack Speed",
+      "normalized": "#% reduced attack speed",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Every second Slam Skill you use while Shapeshifted is Ancestrally Boosted Every second Strike Skill you use while Shapeshifted is Ancestrally Boosted",
+      "normalized": "every second slam skill you use while shapeshifted is ancestrally boosted every second strike skill you use while shapeshifted is ancestrally boosted",
+      "ranges": []
+    }
+  ]
+}

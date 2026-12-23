@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Prisoners_Manacles",
+  "fetchedAt": "2026-12-23T04:09:31.761Z",
+  "slug": "The_Prisoners_Manacles",
+  "unique": "The Prisoners Manacles",
+  "kind": "fixed",
+  "modifierCount": 16,
+  "modifiers": [
+    {
+      "text": "(200-300)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "+100 to maximum Life",
+      "normalized": "+100 to maximum life",
+      "ranges": []
+    },
+    {
+      "text": "100% increased Attribute Requirements",
+      "normalized": "100% increased attribute requirements",
+      "ranges": []
+    },
+    {
+      "text": "+(20-40)% to Lightning Resistance",
+      "normalized": "+#% to lightning resistance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "(15-30) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Debuffs you inflict have (20-30)% increased Slow Magnitude",
+      "normalized": "debuffs you inflict have #% increased slow magnitude",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Cannot Immobilise enemies",
+      "normalized": "cannot immobilise enemies",
+      "ranges": []
+    },
+    {
+      "text": "(20-25)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "(12-10)% less damage taken while on Low Life",
+      "normalized": "#% less damage taken while on low life",
+      "ranges": [
+        {
+          "min": 12,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "100% increased Attribute Requirements",
+      "normalized": "100% increased attribute requirements",
+      "ranges": []
+    },
+    {
+      "text": "+(2-3)% to Maximum Lightning Resistance",
+      "normalized": "+#% to maximum lightning resistance",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        }
+      ]
+    },
+    {
+      "text": "+(15-25)% to Lightning Resistance",
+      "normalized": "+#% to lightning resistance",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Your Hits cannot Stun enemies",
+      "normalized": "your hits cannot stun enemies",
+      "ranges": []
+    },
+    {
+      "text": "Regenerate (1.5-3)% of maximum Life per second",
+      "normalized": "regenerate #% of maximum life per second",
+      "ranges": [
+        {
+          "min": 1.5,
+          "max": 3
+        }
+      ]
+    },
+    {
+      "text": "(25-50)% increased Immobilisation Buildup",
+      "normalized": "#% increased immobilisation buildup",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

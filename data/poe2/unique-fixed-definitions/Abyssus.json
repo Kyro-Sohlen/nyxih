@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Abyssus",
+  "fetchedAt": "2026-12-23T04:10:26.084Z",
+  "slug": "Abyssus",
+  "unique": "Abyssus",
+  "kind": "fixed",
+  "modifierCount": 7,
+  "modifiers": [
+    {
+      "text": "(200-300)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "(30-40)% increased Critical Hit Chance",
+      "normalized": "#% increased critical hit chance",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to all Attributes",
+      "normalized": "+# to all attributes",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Every Rage also grants 1 to 3 Added Physical Damage to Melee Attacks",
+      "normalized": "every rage also grants 1 to 3 added physical damage to melee attacks",
+      "ranges": []
+    },
+    {
+      "text": "Every Rage also grants 1% increased physical Damage Taken",
+      "normalized": "every rage also grants 1% increased physical damage taken",
+      "ranges": []
+    },
+    {
+      "text": "Every Rage also grants 1 Life gained per enemy killed",
+      "normalized": "every rage also grants 1 life gained per enemy killed",
+      "ranges": []
+    },
+    {
+      "text": "Extra gore",
+      "normalized": "extra gore",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Bristleboar",
+  "fetchedAt": "2026-12-23T04:09:44.870Z",
+  "slug": "Bristleboar",
+  "unique": "Bristleboar",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "50% reduced Evasion Rating",
+      "normalized": "50% reduced evasion rating",
+      "ranges": []
+    },
+    {
+      "text": "+(40-60) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "Every Rage also grants 1 Life Regeneration per second",
+      "normalized": "every rage also grants 1 life regeneration per second",
+      "ranges": []
+    },
+    {
+      "text": "Gain 5 Rage when Hit by an Enemy",
+      "normalized": "gain 5 rage when hit by an enemy",
+      "ranges": []
+    },
+    {
+      "text": "Gain 30 Rage when Critically Hit by an Enemy",
+      "normalized": "gain 30 rage when critically hit by an enemy",
+      "ranges": []
+    },
+    {
+      "text": "+(15-20) to Maximum Rage",
+      "normalized": "+# to maximum rage",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    }
+  ]
+}

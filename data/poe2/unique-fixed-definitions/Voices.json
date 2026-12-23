@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Voices",
+  "fetchedAt": "2026-12-23T04:11:17.853Z",
+  "slug": "Voices",
+  "unique": "Voices",
+  "kind": "fixed",
+  "modifierCount": 3,
+  "modifiers": [
+    {
+      "text": "Allocates 2 Sinister Jewel sockets",
+      "normalized": "allocates 2 sinister jewel sockets",
+      "ranges": []
+    },
+    {
+      "text": "Allocates 3 Sinister Jewel sockets",
+      "normalized": "allocates 3 sinister jewel sockets",
+      "ranges": []
+    },
+    {
+      "text": "Allocates 4 Sinister Jewel sockets",
+      "normalized": "allocates 4 sinister jewel sockets",
+      "ranges": []
+    }
+  ]
+}

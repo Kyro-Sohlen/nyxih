@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Tyrannys_Grip",
+  "fetchedAt": "2026-12-23T04:09:14.891Z",
+  "slug": "Tyrannys_Grip",
+  "unique": "Tyrannys Grip",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(150-200)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "(15-10)% reduced Attack Speed",
+      "normalized": "#% reduced attack speed",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "+(15-30) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Strikes deal Splash Damage",
+      "normalized": "strikes deal splash damage",
+      "ranges": []
+    },
+    {
+      "text": "Knocks Back Enemies on Hit",
+      "normalized": "knocks back enemies on hit",
+      "ranges": []
+    },
+    {
+      "text": "Cannot use Projectile Attacks",
+      "normalized": "cannot use projectile attacks",
+      "ranges": []
+    }
+  ]
+}

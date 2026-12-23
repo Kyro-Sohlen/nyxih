@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Shiversting",
+  "fetchedAt": "2026-12-23T04:09:02.051Z",
+  "slug": "Shiversting",
+  "unique": "Shiversting",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(60-90)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 90
+        }
+      ]
+    },
+    {
+      "text": "Adds (15-20) to (30-40) Cold Damage",
+      "normalized": "adds # to # cold damage",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        },
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "Leeches (8-10)% of Physical Damage as Mana",
+      "normalized": "leeches #% of physical damage as mana",
+      "ranges": [
+        {
+          "min": 8,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "50% increased Freeze Buildup",
+      "normalized": "50% increased freeze buildup",
+      "ranges": []
+    },
+    {
+      "text": "Cannot be Frozen",
+      "normalized": "cannot be frozen",
+      "ranges": []
+    }
+  ]
+}

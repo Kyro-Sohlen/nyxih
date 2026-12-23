@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Mind_of_the_Council",
+  "fetchedAt": "2026-12-23T04:10:26.734Z",
+  "slug": "Mind_of_the_Council",
+  "unique": "Mind of the Council",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(150-200)% increased Evasion and Energy Shield",
+      "normalized": "#% increased evasion and energy shield",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "+(60-90) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 90
+        }
+      ]
+    },
+    {
+      "text": "+(20-30)% to Lightning Resistance",
+      "normalized": "+#% to lightning resistance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Attacks cost an additional 6% of your maximum Mana",
+      "normalized": "attacks cost an additional 6% of your maximum mana",
+      "ranges": []
+    },
+    {
+      "text": "Attacks have Added maximum Lightning Damage equal to (6-9)% of maximum Mana",
+      "normalized": "attacks have added maximum lightning damage equal to #% of maximum mana",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 9
+        }
+      ]
+    }
+  ]
+}

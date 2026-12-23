@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Pillar_of_the_Caged_God",
+  "fetchedAt": "2026-12-23T04:09:12.337Z",
+  "slug": "Pillar_of_the_Caged_God",
+  "unique": "Pillar of the Caged God",
+  "kind": "fixed",
+  "modifierCount": 3,
+  "modifiers": [
+    {
+      "text": "1% increased Area of Effect for Attacks per 10 Intelligence",
+      "normalized": "1% increased area of effect for attacks per 10 intelligence",
+      "ranges": []
+    },
+    {
+      "text": "1% increased Attack Speed per 10 Dexterity",
+      "normalized": "1% increased attack speed per 10 dexterity",
+      "ranges": []
+    },
+    {
+      "text": "10% increased Weapon Damage per 10 Strength",
+      "normalized": "10% increased weapon damage per 10 strength",
+      "ranges": []
+    }
+  ]
+}

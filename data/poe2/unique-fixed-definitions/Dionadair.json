@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Dionadair",
+  "fetchedAt": "2026-12-23T04:11:06.285Z",
+  "slug": "Dionadair",
+  "unique": "Dionadair",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(60-80)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "+(10-15) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(3-5) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "text": "20% reduced Stun Threshold",
+      "normalized": "20% reduced stun threshold",
+      "ranges": []
+    },
+    {
+      "text": "Stun Threshold is Doubled while Blocking",
+      "normalized": "stun threshold is doubled while blocking",
+      "ranges": []
+    }
+  ]
+}

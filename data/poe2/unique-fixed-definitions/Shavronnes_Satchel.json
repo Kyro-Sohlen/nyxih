@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Shavronnes_Satchel",
+  "fetchedAt": "2026-12-23T04:11:05.643Z",
+  "slug": "Shavronnes_Satchel",
+  "unique": "Shavronnes Satchel",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(30-20)% reduced Flask Life Recovery rate",
+      "normalized": "#% reduced flask life recovery rate",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Flask Charges gained",
+      "normalized": "#% increased flask charges gained",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Life Recovery from Flasks also applies to Energy Shield",
+      "normalized": "life recovery from flasks also applies to energy shield",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Elevore",
+  "fetchedAt": "2026-12-23T04:10:17.760Z",
+  "slug": "Elevore",
+  "unique": "Elevore",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(50-80)% increased Evasion Rating",
+      "normalized": "#% increased evasion rating",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "+(30-50) to maximum Life per Charm",
+      "normalized": "+# to maximum life per charm",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Use a Random Charm when you Deflect a Hit",
+      "normalized": "use a random charm when you deflect a hit",
+      "ranges": []
+    },
+    {
+      "text": "Charms use no Charges",
+      "normalized": "charms use no charges",
+      "ranges": []
+    }
+  ]
+}

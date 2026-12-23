@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Original_Sin",
+  "fetchedAt": "2026-12-23T04:10:47.723Z",
+  "slug": "Original_Sin",
+  "unique": "Original Sin",
+  "kind": "fixed",
+  "modifierCount": 3,
+  "modifiers": [
+    {
+      "text": "100% of Elemental Damage Converted to Chaos Damage",
+      "normalized": "100% of elemental damage converted to chaos damage",
+      "ranges": []
+    },
+    {
+      "text": "+(17-23)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 17,
+          "max": 23
+        }
+      ]
+    },
+    {
+      "text": "Chaos Resistance of Enemies in your Presence is 0",
+      "normalized": "chaos resistance of enemies in your presence is 0",
+      "ranges": []
+    }
+  ]
+}

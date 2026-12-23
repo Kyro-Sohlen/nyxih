@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Guiding_Palm_of_the_Mind",
+  "fetchedAt": "2026-12-23T04:09:10.744Z",
+  "slug": "Guiding_Palm_of_the_Mind",
+  "unique": "Guiding Palm of the Mind",
+  "kind": "fixed",
+  "modifierCount": 7,
+  "modifiers": [
+    {
+      "text": "50% reduced Spirit",
+      "normalized": "50% reduced spirit",
+      "ranges": []
+    },
+    {
+      "text": "Gain 25% of Damage as Extra Lightning Damage",
+      "normalized": "gain 25% of damage as extra lightning damage",
+      "ranges": []
+    },
+    {
+      "text": "Allies in your Presence deal 1 to (56-70) added Attack Lightning Damage",
+      "normalized": "allies in your presence deal 1 to # added attack lightning damage",
+      "ranges": [
+        {
+          "min": 56,
+          "max": 70
+        }
+      ]
+    },
+    {
+      "text": "50% of your Base Life Regeneration is granted to Allies in your Presence",
+      "normalized": "50% of your base life regeneration is granted to allies in your presence",
+      "ranges": []
+    },
+    {
+      "text": "+(20-30) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "25% increased Light Radius",
+      "normalized": "25% increased light radius",
+      "ranges": []
+    },
+    {
+      "text": "Grants effect of Guided Tempest Shrine",
+      "normalized": "grants effect of guided tempest shrine",
+      "ranges": []
+    }
+  ]
+}

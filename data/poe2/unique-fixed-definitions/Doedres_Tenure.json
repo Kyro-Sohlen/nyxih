@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Doedres_Tenure",
+  "fetchedAt": "2026-12-23T04:09:26.340Z",
+  "slug": "Doedres_Tenure",
+  "unique": "Doedres Tenure",
+  "kind": "fixed",
+  "modifierCount": 10,
+  "modifiers": [
+    {
+      "text": "+(20-30) to maximum Energy Shield",
+      "normalized": "+# to maximum energy shield",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "100% increased Spell Damage",
+      "normalized": "100% increased spell damage",
+      "ranges": []
+    },
+    {
+      "text": "+(10-15) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Spells have +0.1 seconds to Total Cast Time",
+      "normalized": "spells have +0.1 seconds to total cast time",
+      "ranges": []
+    },
+    {
+      "text": "Has +2 to Evasion Rating per 2 player levels",
+      "normalized": "has +2 to evasion rating per 2 player levels",
+      "ranges": []
+    },
+    {
+      "text": "Has +1 to maximum Energy Shield per 2 player levels",
+      "normalized": "has +1 to maximum energy shield per 2 player levels",
+      "ranges": []
+    },
+    {
+      "text": "(25-15)% reduced Attack Speed",
+      "normalized": "#% reduced attack speed",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "100% increased Attack Damage",
+      "normalized": "100% increased attack damage",
+      "ranges": []
+    },
+    {
+      "text": "15% increased Cooldown Recovery Rate",
+      "normalized": "15% increased cooldown recovery rate",
+      "ranges": []
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

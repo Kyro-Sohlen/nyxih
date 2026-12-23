@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Killjoy",
+  "fetchedAt": "2026-12-23T04:09:30.788Z",
+  "slug": "Killjoy",
+  "unique": "Killjoy",
+  "kind": "fixed",
+  "modifierCount": 11,
+  "modifiers": [
+    {
+      "text": "(70-100)% increased Evasion and Energy Shield",
+      "normalized": "#% increased evasion and energy shield",
+      "ranges": [
+        {
+          "min": 70,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(60-90) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 90
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Critical Damage Bonus",
+      "normalized": "#% increased critical damage bonus",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Flasks do not recover Life",
+      "normalized": "flasks do not recover life",
+      "ranges": []
+    },
+    {
+      "text": "On-Kill Effects happen twice",
+      "normalized": "on-kill effects happen twice",
+      "ranges": []
+    },
+    {
+      "text": "+(50-70) to maximum Runic Ward",
+      "normalized": "+# to maximum runic ward",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 70
+        }
+      ]
+    },
+    {
+      "text": "(7-6)% less damage taken while on Low Life",
+      "normalized": "#% less damage taken while on low life",
+      "ranges": [
+        {
+          "min": 7,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "text": "+(1-2)% to Critical Hit Chance",
+      "normalized": "+#% to critical hit chance",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "text": "On-Kill Effects happen twice",
+      "normalized": "on-kill effects happen twice",
+      "ranges": []
+    },
+    {
+      "text": "Recover 1% of maximum Runic Ward on Kill",
+      "normalized": "recover 1% of maximum runic ward on kill",
+      "ranges": []
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

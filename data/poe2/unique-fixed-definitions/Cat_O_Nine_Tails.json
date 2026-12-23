@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Cat_O_Nine_Tails",
+  "fetchedAt": "2026-12-23T04:11:03.463Z",
+  "slug": "Cat_O_Nine_Tails",
+  "unique": "Cat O Nine Tails",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(120-200) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 120,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "Regenerate 5% of maximum Life per second if you have been Hit Recently",
+      "normalized": "regenerate 5% of maximum life per second if you have been hit recently",
+      "ranges": []
+    },
+    {
+      "text": "(25-50)% increased Life Recovery rate",
+      "normalized": "#% increased life recovery rate",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Life Recovery other than Flasks cannot Recover Life to above Low Life",
+      "normalized": "life recovery other than flasks cannot recover life to above low life",
+      "ranges": []
+    },
+    {
+      "text": "Gain Physical Thorns damage equal to 8% - 12% of maximum Life",
+      "normalized": "gain physical thorns damage equal to 8% - 12% of maximum life",
+      "ranges": []
+    }
+  ]
+}

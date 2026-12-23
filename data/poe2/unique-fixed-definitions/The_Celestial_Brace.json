@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Celestial_Brace",
+  "fetchedAt": "2026-12-23T04:09:34.646Z",
+  "slug": "The_Celestial_Brace",
+  "unique": "The Celestial Brace",
+  "kind": "fixed",
+  "modifierCount": 11,
+  "modifiers": [
+    {
+      "text": "(140-200)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 140,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "Adds (12-16) to (24-30) Physical Damage to Attacks",
+      "normalized": "adds # to # physical damage to attacks",
+      "ranges": [
+        {
+          "min": 12,
+          "max": 16
+        },
+        {
+          "min": 24,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(10-15)% increased Block chance",
+      "normalized": "#% increased block chance",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Gain Fortified when you Block a Hit while your Shield is Raised",
+      "normalized": "gain fortified when you block a hit while your shield is raised",
+      "ranges": []
+    },
+    {
+      "text": "Your Armour cannot be Broken",
+      "normalized": "your armour cannot be broken",
+      "ranges": []
+    },
+    {
+      "text": "(15-20)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Adds (12-16) to (24-30) Physical Damage to Attacks",
+      "normalized": "adds # to # physical damage to attacks",
+      "ranges": [
+        {
+          "min": 12,
+          "max": 16
+        },
+        {
+          "min": 24,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+(10-20)% to Block chance",
+      "normalized": "+#% to block chance",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Gain Fortified when you Block a Hit while your Shield is Raised",
+      "normalized": "gain fortified when you block a hit while your shield is raised",
+      "ranges": []
+    },
+    {
+      "text": "Your Armour cannot be Broken",
+      "normalized": "your armour cannot be broken",
+      "ranges": []
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

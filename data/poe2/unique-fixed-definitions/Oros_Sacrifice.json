@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Oros_Sacrifice",
+  "fetchedAt": "2026-12-23T04:09:03.330Z",
+  "slug": "Oros_Sacrifice",
+  "unique": "Oros Sacrifice",
+  "kind": "fixed",
+  "modifierCount": 7,
+  "modifiers": [
+    {
+      "text": "No Physical Damage",
+      "normalized": "no physical damage",
+      "ranges": []
+    },
+    {
+      "text": "Adds (234-268) to (332-410) Fire Damage",
+      "normalized": "adds # to # fire damage",
+      "ranges": [
+        {
+          "min": 234,
+          "max": 268
+        },
+        {
+          "min": 332,
+          "max": 410
+        }
+      ]
+    },
+    {
+      "text": "(14-22)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 14,
+          "max": 22
+        }
+      ]
+    },
+    {
+      "text": "Hits with this Weapon always Ignite targets that are on Full Life",
+      "normalized": "hits with this weapon always ignite targets that are on full life",
+      "ranges": []
+    },
+    {
+      "text": "Gain 12% of Damage as Extra Fire Damage per Sacrificial Flame",
+      "normalized": "gain 12% of damage as extra fire damage per sacrificial flame",
+      "ranges": []
+    },
+    {
+      "text": "Gain 1 Frenzy Charge every 1 second while at maximum Sacrificial Flame",
+      "normalized": "gain 1 frenzy charge every 1 second while at maximum sacrificial flame",
+      "ranges": []
+    },
+    {
+      "text": "unique oros sacrifice frenzy art variation [1]",
+      "normalized": "unique oros sacrifice frenzy art variation [1]",
+      "ranges": []
+    }
+  ]
+}

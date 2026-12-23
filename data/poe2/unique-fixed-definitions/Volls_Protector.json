@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Volls_Protector",
+  "fetchedAt": "2026-12-23T04:10:04.027Z",
+  "slug": "Volls_Protector",
+  "unique": "Volls Protector",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(150-200)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "25% reduced maximum Mana",
+      "normalized": "25% reduced maximum mana",
+      "ranges": []
+    },
+    {
+      "text": "+(13-17)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 13,
+          "max": 17
+        }
+      ]
+    },
+    {
+      "text": "25% chance to gain a Power Charge on Critical Hit",
+      "normalized": "25% chance to gain a power charge on critical hit",
+      "ranges": []
+    }
+  ]
+}

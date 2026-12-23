@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Visions_of_Paradise",
+  "fetchedAt": "2026-12-23T04:11:28.298Z",
+  "slug": "Visions_of_Paradise",
+  "unique": "Visions of Paradise",
+  "kind": "fixed",
+  "modifierCount": 1,
+  "modifiers": [
+    {
+      "text": "If Map was not previously Irradiated, completing Map adds Irradiation instead",
+      "normalized": "if map was not previously irradiated, completing map adds irradiation instead",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Keelhaul",
+  "fetchedAt": "2026-12-23T04:10:58.008Z",
+  "slug": "Keelhaul",
+  "unique": "Keelhaul",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "50% reduced Flask Life Recovery rate",
+      "normalized": "50% reduced flask life recovery rate",
+      "ranges": []
+    },
+    {
+      "text": "50% reduced Flask Mana Recovery rate",
+      "normalized": "50% reduced flask mana recovery rate",
+      "ranges": []
+    },
+    {
+      "text": "Life Flasks gain (1-2) charges per Second",
+      "normalized": "life flasks gain # charges per second",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "text": "Mana Flasks gain (1-2) charges per Second",
+      "normalized": "mana flasks gain # charges per second",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "text": "Trigger Geyser Skill when you use a Flask",
+      "normalized": "trigger geyser skill when you use a flask",
+      "ranges": []
+    }
+  ]
+}

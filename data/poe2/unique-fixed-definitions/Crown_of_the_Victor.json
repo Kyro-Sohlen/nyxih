@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Crown_of_the_Victor",
+  "fetchedAt": "2026-12-23T04:10:11.326Z",
+  "slug": "Crown_of_the_Victor",
+  "unique": "Crown of the Victor",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(10-15)% increased Rarity of Items found",
+      "normalized": "#% increased rarity of items found",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "+1 to Level of all Skills",
+      "normalized": "+1 to level of all skills",
+      "ranges": []
+    },
+    {
+      "text": "Gain 10 Life per enemy killed",
+      "normalized": "gain 10 life per enemy killed",
+      "ranges": []
+    },
+    {
+      "text": "Gain 10 Mana per enemy killed",
+      "normalized": "gain 10 mana per enemy killed",
+      "ranges": []
+    }
+  ]
+}

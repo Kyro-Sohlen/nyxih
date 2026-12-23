@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Gloamgown",
+  "fetchedAt": "2026-12-23T04:09:59.880Z",
+  "slug": "Gloamgown",
+  "unique": "Gloamgown",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(100-140)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 140
+        }
+      ]
+    },
+    {
+      "text": "+(30-40) to Spirit",
+      "normalized": "+# to spirit",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "+(25-35)% to Cold Resistance",
+      "normalized": "+#% to cold resistance",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 35
+        }
+      ]
+    },
+    {
+      "text": "1000% increased Energy Shield Recharge Rate",
+      "normalized": "1000% increased energy shield recharge rate",
+      "ranges": []
+    },
+    {
+      "text": "Your base Energy Shield Recharge Delay is 10 seconds",
+      "normalized": "your base energy shield recharge delay is 10 seconds",
+      "ranges": []
+    }
+  ]
+}

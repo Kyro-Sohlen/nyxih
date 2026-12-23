@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Olroths_Resolve",
+  "fetchedAt": "2026-12-23T04:10:28.674Z",
+  "slug": "Olroths_Resolve",
+  "unique": "Olroths Resolve",
+  "kind": "fixed",
+  "modifierCount": 2,
+  "modifiers": [
+    {
+      "text": "(100-150)% increased Charges per use",
+      "normalized": "#% increased charges per use",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "Lose 50% of current Runic Ward when Effect ends to gain 200% of that amount as Guard for 10 seconds",
+      "normalized": "lose 50% of current runic ward when effect ends to gain 200% of that amount as guard for 10 seconds",
+      "ranges": []
+    }
+  ]
+}

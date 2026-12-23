@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Briskwrap",
+  "fetchedAt": "2026-12-23T04:09:52.234Z",
+  "slug": "Briskwrap",
+  "unique": "Briskwrap",
+  "kind": "fixed",
+  "modifierCount": 8,
+  "modifiers": [
+    {
+      "text": "(60-100)% increased Evasion Rating",
+      "normalized": "#% increased evasion rating",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+(20-30)% to Cold Resistance",
+      "normalized": "+#% to cold resistance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Gain Deflection Rating equal to (20-30)% of Evasion Rating",
+      "normalized": "gain deflection rating equal to #% of evasion rating",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Consume a Corpse in your Presence every 3 seconds",
+      "normalized": "consume a corpse in your presence every 3 seconds",
+      "ranges": []
+    },
+    {
+      "text": "25% chance to gain a Frenzy Charge when you Consume a Corpse",
+      "normalized": "25% chance to gain a frenzy charge when you consume a corpse",
+      "ranges": []
+    },
+    {
+      "text": "Gain (1-3) Life Flask Charges when you Consume a Corpse",
+      "normalized": "gain # life flask charges when you consume a corpse",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 3
+        }
+      ]
+    },
+    {
+      "text": "Gain (1-3) Mana Flask Charges when you Consume a Corpse",
+      "normalized": "gain # mana flask charges when you consume a corpse",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 3
+        }
+      ]
+    }
+  ]
+}

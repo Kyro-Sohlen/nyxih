@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Choir_of_the_Storm",
+  "fetchedAt": "2026-12-23T04:10:33.528Z",
+  "slug": "Choir_of_the_Storm",
+  "unique": "Choir of the Storm",
+  "kind": "fixed",
+  "modifierCount": 3,
+  "modifiers": [
+    {
+      "text": "+(50-100)% to Lightning Resistance",
+      "normalized": "+#% to lightning resistance",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "Critical Hits Ignore Enemy Monster Lightning Resistance",
+      "normalized": "critical hits ignore enemy monster lightning resistance",
+      "ranges": []
+    },
+    {
+      "text": "Trigger Lightning Bolt Skill on Critical Hit",
+      "normalized": "trigger lightning bolt skill on critical hit",
+      "ranges": []
+    }
+  ]
+}

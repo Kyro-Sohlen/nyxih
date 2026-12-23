@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Sentry",
+  "fetchedAt": "2026-12-23T04:09:12.664Z",
+  "slug": "The_Sentry",
+  "unique": "The Sentry",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "No Physical Damage",
+      "normalized": "no physical damage",
+      "ranges": []
+    },
+    {
+      "text": "Adds (25-32) to (40-50) Fire Damage",
+      "normalized": "adds # to # fire damage",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 32
+        },
+        {
+          "min": 40,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "+(20-30)% to Fire Resistance",
+      "normalized": "+#% to fire resistance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "100% increased Flammability Magnitude",
+      "normalized": "100% increased flammability magnitude",
+      "ranges": []
+    },
+    {
+      "text": "30% increased Light Radius",
+      "normalized": "30% increased light radius",
+      "ranges": []
+    },
+    {
+      "text": "Ignites you inflict deal Damage 10% faster per Ignite you have inflicted Recently, up to a maximum of 200%",
+      "normalized": "ignites you inflict deal damage 10% faster per ignite you have inflicted recently, up to a maximum of 200%",
+      "ranges": []
+    }
+  ]
+}

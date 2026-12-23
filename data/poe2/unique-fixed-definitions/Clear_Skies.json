@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Clear_Skies",
+  "fetchedAt": "2026-12-23T04:11:27.977Z",
+  "slug": "Clear_Skies",
+  "unique": "Clear Skies",
+  "kind": "fixed",
+  "modifierCount": 2,
+  "modifiers": [
+    {
+      "text": "Delirium Fog in your Maps never dissipates",
+      "normalized": "delirium fog in your maps never dissipates",
+      "ranges": []
+    },
+    {
+      "text": "Delirium Fog in Map applies (10--10)% reduced Deliriousness to Players",
+      "normalized": "delirium fog in map applies #% reduced deliriousness to players",
+      "ranges": [
+        {
+          "min": 10,
+          "max": -10
+        }
+      ]
+    }
+  ]
+}

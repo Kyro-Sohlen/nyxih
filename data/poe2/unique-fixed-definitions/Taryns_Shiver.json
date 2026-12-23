@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Taryns_Shiver",
+  "fetchedAt": "2026-12-23T04:08:58.204Z",
+  "slug": "Taryns_Shiver",
+  "unique": "Taryns Shiver",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(53-59)% more Spell Damage",
+      "normalized": "#% more spell damage",
+      "ranges": [
+        {
+          "min": 53,
+          "max": 59
+        }
+      ]
+    },
+    {
+      "text": "(10-20)% increased Cast Speed",
+      "normalized": "#% increased cast speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "30% increased Freeze Buildup",
+      "normalized": "30% increased freeze buildup",
+      "ranges": []
+    },
+    {
+      "text": "Enemies Frozen by you take 100% increased Damage",
+      "normalized": "enemies frozen by you take 100% increased damage",
+      "ranges": []
+    }
+  ]
+}

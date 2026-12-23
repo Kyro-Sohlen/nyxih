@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Ashcaller",
+  "fetchedAt": "2026-12-23T04:08:46.738Z",
+  "slug": "Ashcaller",
+  "unique": "Ashcaller",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "Gain 50% of Damage as Extra Fire Damage",
+      "normalized": "gain 50% of damage as extra fire damage",
+      "ranges": []
+    },
+    {
+      "text": "(49-59)% more Spell Fire Damage",
+      "normalized": "#% more spell fire damage",
+      "ranges": [
+        {
+          "min": 49,
+          "max": 59
+        }
+      ]
+    },
+    {
+      "text": "The next (2-3) Fire Spells you cast after gaining a Fire Infusion are Ancestrally Boosted",
+      "normalized": "the next # fire spells you cast after gaining a fire infusion are ancestrally boosted",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        }
+      ]
+    },
+    {
+      "text": "Ancestral Boost has (15-25)% increased effect on your skills per summoned Spirit of Ngamahu",
+      "normalized": "ancestral boost has #% increased effect on your skills per summoned spirit of ngamahu",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "+1 to maximum Fire Infusions",
+      "normalized": "+1 to maximum fire infusions",
+      "ranges": []
+    }
+  ]
+}

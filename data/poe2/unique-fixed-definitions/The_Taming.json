@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Taming",
+  "fetchedAt": "2026-12-23T04:10:51.910Z",
+  "slug": "The_Taming",
+  "unique": "The Taming",
+  "kind": "fixed",
+  "modifierCount": 3,
+  "modifiers": [
+    {
+      "text": "+(10-20)% to all Elemental Resistances",
+      "normalized": "+#% to all elemental resistances",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(10-20)% increased Damage for each type of Elemental Ailment on Enemy",
+      "normalized": "#% increased damage for each type of elemental ailment on enemy",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Wind Skills which can be boosted by Elemental Ground Surfaces have: (25-50)% chance to count as being boosted by Ignited Ground, (25-50)% chance to count as being boosted by Shocked Ground, (25-50)% chance to count as being boosted by Chilled Ground",
+      "normalized": "wind skills which can be boosted by elemental ground surfaces have: #% chance to count as being boosted by ignited ground, #% chance to count as being boosted by shocked ground, #% chance to count as being boosted by chilled ground",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 50
+        },
+        {
+          "min": 25,
+          "max": 50
+        },
+        {
+          "min": 25,
+          "max": 50
+        }
+      ]
+    }
+  ]
+}

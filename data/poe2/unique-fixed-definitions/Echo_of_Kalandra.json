@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Echo_of_Kalandra",
+  "fetchedAt": "2026-12-23T04:09:04.289Z",
+  "slug": "Echo_of_Kalandra",
+  "unique": "Echo of Kalandra",
+  "kind": "fixed",
+  "modifierCount": 11,
+  "modifiers": [
+    {
+      "text": "(150-200)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "Gain 10% of Physical Damage as Extra Fire Damage per Ruby Socketed",
+      "normalized": "gain 10% of physical damage as extra fire damage per ruby socketed",
+      "ranges": []
+    },
+    {
+      "text": "Gain 10% of Physical Damage as Extra Lightning Damage per Emerald Socketed",
+      "normalized": "gain 10% of physical damage as extra lightning damage per emerald socketed",
+      "ranges": []
+    },
+    {
+      "text": "Gain 10% of Physical Damage as Extra Cold Damage per Sapphire Socketed",
+      "normalized": "gain 10% of physical damage as extra cold damage per sapphire socketed",
+      "ranges": []
+    },
+    {
+      "text": "Gain 10% of Physical Damage as each Damage Types per Diamond Socketed",
+      "normalized": "gain 10% of physical damage as each damage types per diamond socketed",
+      "ranges": []
+    },
+    {
+      "text": "(10-15)% increased Rarity of Items found",
+      "normalized": "#% increased rarity of items found",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "15% increased Attack Speed",
+      "normalized": "15% increased attack speed",
+      "ranges": []
+    },
+    {
+      "text": "+(5-10) to Level of all Sword Skill Gems",
+      "normalized": "+# to level of all sword skill gems",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "+(10-15) to all Attributes",
+      "normalized": "+# to all attributes",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Can only be wielded in the Main Hand",
+      "normalized": "can only be wielded in the main hand",
+      "ranges": []
+    },
+    {
+      "text": "local level requirement override [90]",
+      "normalized": "local level requirement override [90]",
+      "ranges": []
+    }
+  ]
+}

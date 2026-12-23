@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Dusk_Vigil",
+  "fetchedAt": "2026-12-23T04:08:57.887Z",
+  "slug": "Dusk_Vigil",
+  "unique": "Dusk Vigil",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "Gain (30-50)% of Damage as Extra Fire Damage",
+      "normalized": "gain #% of damage as extra fire damage",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "(52-59)% more Spell Damage",
+      "normalized": "#% more spell damage",
+      "ranges": [
+        {
+          "min": 52,
+          "max": 59
+        }
+      ]
+    },
+    {
+      "text": "Gain (5-10) Life per enemy killed",
+      "normalized": "gain # life per enemy killed",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "25% increased Mana Regeneration Rate",
+      "normalized": "25% increased mana regeneration rate",
+      "ranges": []
+    },
+    {
+      "text": "Trigger Ember Fusillade Skill on casting a Spell",
+      "normalized": "trigger ember fusillade skill on casting a spell",
+      "ranges": []
+    }
+  ]
+}

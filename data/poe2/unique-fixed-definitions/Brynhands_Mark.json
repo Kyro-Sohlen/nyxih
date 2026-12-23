@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Brynhands_Mark",
+  "fetchedAt": "2026-12-23T04:08:49.607Z",
+  "slug": "Brynhands_Mark",
+  "unique": "Brynhands Mark",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "Adds (10-14) to (16-20) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 14
+        },
+        {
+          "min": 16,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(30-50) to Accuracy Rating",
+      "normalized": "+# to accuracy rating",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "20% reduced Attack Speed",
+      "normalized": "20% reduced attack speed",
+      "ranges": []
+    },
+    {
+      "text": "+(10-20) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Causes Double Stun Buildup",
+      "normalized": "causes double stun buildup",
+      "ranges": []
+    }
+  ]
+}

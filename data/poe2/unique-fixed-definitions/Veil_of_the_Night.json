@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Veil_of_the_Night",
+  "fetchedAt": "2026-12-23T04:10:16.794Z",
+  "slug": "Veil_of_the_Night",
+  "unique": "Veil of the Night",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "50% increased maximum Life",
+      "normalized": "50% increased maximum life",
+      "ranges": []
+    },
+    {
+      "text": "+(10-20) to all Attributes",
+      "normalized": "+# to all attributes",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "40% reduced Light Radius",
+      "normalized": "40% reduced light radius",
+      "ranges": []
+    },
+    {
+      "text": "You have no Elemental Resistances",
+      "normalized": "you have no elemental resistances",
+      "ranges": []
+    }
+  ]
+}

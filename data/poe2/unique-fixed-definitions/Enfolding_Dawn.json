@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Enfolding_Dawn",
+  "fetchedAt": "2026-12-23T04:09:46.144Z",
+  "slug": "Enfolding_Dawn",
+  "unique": "Enfolding Dawn",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(50-100)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+100 to Spirit",
+      "normalized": "+100 to spirit",
+      "ranges": []
+    },
+    {
+      "text": "+(10-20)% to all Elemental Resistances",
+      "normalized": "+#% to all elemental resistances",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Gain no inherent bonus from Intelligence",
+      "normalized": "gain no inherent bonus from intelligence",
+      "ranges": []
+    }
+  ]
+}

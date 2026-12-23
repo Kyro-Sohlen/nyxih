@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Treefingers",
+  "fetchedAt": "2026-12-23T04:09:24.424Z",
+  "slug": "Treefingers",
+  "unique": "Treefingers",
+  "kind": "fixed",
+  "modifierCount": 14,
+  "modifiers": [
+    {
+      "text": "(30-60)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "Adds (6-10) to (12-16) Physical Damage to Attacks",
+      "normalized": "adds # to # physical damage to attacks",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 10
+        },
+        {
+          "min": 12,
+          "max": 16
+        }
+      ]
+    },
+    {
+      "text": "5% reduced Attack Speed",
+      "normalized": "5% reduced attack speed",
+      "ranges": []
+    },
+    {
+      "text": "+(15-20) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Stun Buildup",
+      "normalized": "#% increased stun buildup",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Ignore Strength Requirements of main hand Weapon",
+      "normalized": "ignore strength requirements of main hand weapon",
+      "ranges": []
+    },
+    {
+      "text": "Giant's Blood",
+      "normalized": "giant's blood",
+      "ranges": []
+    },
+    {
+      "text": "(10-15)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Attacks Gain (10-15)% of Damage as Extra Physical Damage",
+      "normalized": "attacks gain #% of damage as extra physical damage",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "5% reduced Cast Speed",
+      "normalized": "5% reduced cast speed",
+      "ranges": []
+    },
+    {
+      "text": "(14-18)% increased Area of Effect for Attacks",
+      "normalized": "#% increased area of effect for attacks",
+      "ranges": [
+        {
+          "min": 14,
+          "max": 18
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Immobilisation Buildup",
+      "normalized": "#% increased immobilisation buildup",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Hollow Palm Technique",
+      "normalized": "hollow palm technique",
+      "ranges": []
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

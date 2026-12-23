@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Heartbound_Loop",
+  "fetchedAt": "2026-12-23T04:10:50.298Z",
+  "slug": "Heartbound_Loop",
+  "unique": "Heartbound Loop",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "Minions have (10-15)% increased maximum Life",
+      "normalized": "minions have #% increased maximum life",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(10-15) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(20-40)% increased Mana Regeneration Rate",
+      "normalized": "#% increased mana regeneration rate",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "300 Physical Damage taken on Minion Death",
+      "normalized": "300 physical damage taken on minion death",
+      "ranges": []
+    },
+    {
+      "text": "Minions Revive (10-15)% faster",
+      "normalized": "minions revive #% faster",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    }
+  ]
+}

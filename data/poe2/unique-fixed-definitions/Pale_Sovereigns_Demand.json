@@ -1,0 +1,2457 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Pale_Sovereigns_Demand",
+  "fetchedAt": "2026-12-23T04:11:18.794Z",
+  "slug": "Pale_Sovereigns_Demand",
+  "unique": "Pale Sovereigns Demand",
+  "kind": "fixed",
+  "modifierCount": 488,
+  "modifiers": [
+    {
+      "text": "Grants a random Lesser Affinity",
+      "normalized": "grants a random lesser affinity",
+      "ranges": []
+    },
+    {
+      "text": "Grants a random Moderate Affinity",
+      "normalized": "grants a random moderate affinity",
+      "ranges": []
+    },
+    {
+      "text": "Grants (0-1) random Greater Affinity",
+      "normalized": "grants # random greater affinity",
+      "ranges": [
+        {
+          "min": 0,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "text": "10% increased Fire Damage",
+      "normalized": "10% increased fire damage",
+      "ranges": []
+    },
+    {
+      "text": "+12% to Fire Resistance",
+      "normalized": "+12% to fire resistance",
+      "ranges": []
+    },
+    {
+      "text": "+1% to Maximum Fire Resistance",
+      "normalized": "+1% to maximum fire resistance",
+      "ranges": []
+    },
+    {
+      "text": "10% increased Cold Damage",
+      "normalized": "10% increased cold damage",
+      "ranges": []
+    },
+    {
+      "text": "+12% to Cold Resistance",
+      "normalized": "+12% to cold resistance",
+      "ranges": []
+    },
+    {
+      "text": "+1% to Maximum Cold Resistance",
+      "normalized": "+1% to maximum cold resistance",
+      "ranges": []
+    },
+    {
+      "text": "10% increased Lightning Damage",
+      "normalized": "10% increased lightning damage",
+      "ranges": []
+    },
+    {
+      "text": "+12% to Lightning Resistance",
+      "normalized": "+12% to lightning resistance",
+      "ranges": []
+    },
+    {
+      "text": "+1% to Maximum Lightning Resistance",
+      "normalized": "+1% to maximum lightning resistance",
+      "ranges": []
+    },
+    {
+      "text": "+11% to Chaos Resistance",
+      "normalized": "+11% to chaos resistance",
+      "ranges": []
+    },
+    {
+      "text": "+1% to Maximum Chaos Resistance",
+      "normalized": "+1% to maximum chaos resistance",
+      "ranges": []
+    },
+    {
+      "text": "5% of Physical Damage from Hits taken as Chaos Damage",
+      "normalized": "5% of physical damage from hits taken as chaos damage",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Physical Damage",
+      "normalized": "12% increased physical damage",
+      "ranges": []
+    },
+    {
+      "text": "20% increased Stun Buildup",
+      "normalized": "20% increased stun buildup",
+      "ranges": []
+    },
+    {
+      "text": "Opening Blows Crush targets",
+      "normalized": "opening blows crush targets",
+      "ranges": []
+    },
+    {
+      "text": "Minions have +12% to all Elemental Resistances",
+      "normalized": "minions have +12% to all elemental resistances",
+      "ranges": []
+    },
+    {
+      "text": "Minions deal 12% increased Damage",
+      "normalized": "minions deal 12% increased damage",
+      "ranges": []
+    },
+    {
+      "text": "Minions Revive 8% faster",
+      "normalized": "minions revive 8% faster",
+      "ranges": []
+    },
+    {
+      "text": "+30 to maximum Life",
+      "normalized": "+30 to maximum life",
+      "ranges": []
+    },
+    {
+      "text": "8% of Damage taken Recouped as Life",
+      "normalized": "8% of damage taken recouped as life",
+      "ranges": []
+    },
+    {
+      "text": "Regenerate 0.2% of maximum Life per second",
+      "normalized": "regenerate 0.2% of maximum life per second",
+      "ranges": []
+    },
+    {
+      "text": "+30 to maximum Mana",
+      "normalized": "+30 to maximum mana",
+      "ranges": []
+    },
+    {
+      "text": "8% of Damage taken Recouped as Mana",
+      "normalized": "8% of damage taken recouped as mana",
+      "ranges": []
+    },
+    {
+      "text": "20% increased Mana Regeneration Rate",
+      "normalized": "20% increased mana regeneration rate",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Armour",
+      "normalized": "12% increased armour",
+      "ranges": []
+    },
+    {
+      "text": "+100 to Armour",
+      "normalized": "+100 to armour",
+      "ranges": []
+    },
+    {
+      "text": "2% of Physical Damage prevented Recouped as Life",
+      "normalized": "2% of physical damage prevented recouped as life",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Evasion Rating",
+      "normalized": "12% increased evasion rating",
+      "ranges": []
+    },
+    {
+      "text": "+100 to Evasion Rating",
+      "normalized": "+100 to evasion rating",
+      "ranges": []
+    },
+    {
+      "text": "Gain Deflection Rating equal to 12% of Evasion Rating",
+      "normalized": "gain deflection rating equal to 12% of evasion rating",
+      "ranges": []
+    },
+    {
+      "text": "12% increased maximum Energy Shield",
+      "normalized": "12% increased maximum energy shield",
+      "ranges": []
+    },
+    {
+      "text": "+50 to maximum Energy Shield",
+      "normalized": "+50 to maximum energy shield",
+      "ranges": []
+    },
+    {
+      "text": "8% faster start of Energy Shield Recharge",
+      "normalized": "8% faster start of energy shield recharge",
+      "ranges": []
+    },
+    {
+      "text": "10% increased Critical Damage Bonus",
+      "normalized": "10% increased critical damage bonus",
+      "ranges": []
+    },
+    {
+      "text": "Hits against you have 15% reduced Critical Damage Bonus",
+      "normalized": "hits against you have 15% reduced critical damage bonus",
+      "ranges": []
+    },
+    {
+      "text": "8% increased Critical Hit Chance",
+      "normalized": "8% increased critical hit chance",
+      "ranges": []
+    },
+    {
+      "text": "4% increased Skill Speed",
+      "normalized": "4% increased skill speed",
+      "ranges": []
+    },
+    {
+      "text": "2% increased Movement Speed",
+      "normalized": "2% increased movement speed",
+      "ranges": []
+    },
+    {
+      "text": "8% increased Cooldown Recovery Rate",
+      "normalized": "8% increased cooldown recovery rate",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Presence Area of Effect",
+      "normalized": "12% increased presence area of effect",
+      "ranges": []
+    },
+    {
+      "text": "4% increased Reservation Efficiency of Aura Skills",
+      "normalized": "4% increased reservation efficiency of aura skills",
+      "ranges": []
+    },
+    {
+      "text": "Aura Skills have 8% increased Magnitudes",
+      "normalized": "aura skills have 8% increased magnitudes",
+      "ranges": []
+    },
+    {
+      "text": "8% increased Attack Damage",
+      "normalized": "8% increased attack damage",
+      "ranges": []
+    },
+    {
+      "text": "2% increased Attack Speed",
+      "normalized": "2% increased attack speed",
+      "ranges": []
+    },
+    {
+      "text": "8% increased Cost Efficiency of Attacks",
+      "normalized": "8% increased cost efficiency of attacks",
+      "ranges": []
+    },
+    {
+      "text": "2% increased Cast Speed",
+      "normalized": "2% increased cast speed",
+      "ranges": []
+    },
+    {
+      "text": "8% increased Spell Damage",
+      "normalized": "8% increased spell damage",
+      "ranges": []
+    },
+    {
+      "text": "8% increased Cost Efficiency of Spells",
+      "normalized": "8% increased cost efficiency of spells",
+      "ranges": []
+    },
+    {
+      "text": "+8% to all Elemental Resistances",
+      "normalized": "+8% to all elemental resistances",
+      "ranges": []
+    },
+    {
+      "text": "14% increased Elemental Ailment Threshold",
+      "normalized": "14% increased elemental ailment threshold",
+      "ranges": []
+    },
+    {
+      "text": "+11% to Chaos Resistance",
+      "normalized": "+11% to chaos resistance",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Duration of Damaging Ailments on Enemies",
+      "normalized": "12% increased duration of damaging ailments on enemies",
+      "ranges": []
+    },
+    {
+      "text": "8% increased chance to inflict Ailments",
+      "normalized": "8% increased chance to inflict ailments",
+      "ranges": []
+    },
+    {
+      "text": "Damaging Ailments deal damage 6% faster",
+      "normalized": "damaging ailments deal damage 6% faster",
+      "ranges": []
+    },
+    {
+      "text": "25% reduced effect of Curses on you",
+      "normalized": "25% reduced effect of curses on you",
+      "ranges": []
+    },
+    {
+      "text": "8% faster Curse Activation",
+      "normalized": "8% faster curse activation",
+      "ranges": []
+    },
+    {
+      "text": "10% increased Area of Effect of Curses",
+      "normalized": "10% increased area of effect of curses",
+      "ranges": []
+    },
+    {
+      "text": "+1% to Maximum Fire Resistance",
+      "normalized": "+1% to maximum fire resistance",
+      "ranges": []
+    },
+    {
+      "text": "20% reduced Magnitude of Ignite on you",
+      "normalized": "20% reduced magnitude of ignite on you",
+      "ranges": []
+    },
+    {
+      "text": "5% increased Attack and Cast Speed with Fire Skills",
+      "normalized": "5% increased attack and cast speed with fire skills",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Fire Damage",
+      "normalized": "12% increased fire damage",
+      "ranges": []
+    },
+    {
+      "text": "1% of Fire Damage prevented Recouped as Life",
+      "normalized": "1% of fire damage prevented recouped as life",
+      "ranges": []
+    },
+    {
+      "text": "+1% to Maximum Fire Resistance",
+      "normalized": "+1% to maximum fire resistance",
+      "ranges": []
+    },
+    {
+      "text": "20% reduced Magnitude of Ignite on you",
+      "normalized": "20% reduced magnitude of ignite on you",
+      "ranges": []
+    },
+    {
+      "text": "Ignites you inflict deal Damage 12% faster",
+      "normalized": "ignites you inflict deal damage 12% faster",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Ignite Duration on Enemies",
+      "normalized": "12% increased ignite duration on enemies",
+      "ranges": []
+    },
+    {
+      "text": "Enemies Ignited by you have -5% to Fire Resistance",
+      "normalized": "enemies ignited by you have -5% to fire resistance",
+      "ranges": []
+    },
+    {
+      "text": "+1% to Maximum Fire Resistance",
+      "normalized": "+1% to maximum fire resistance",
+      "ranges": []
+    },
+    {
+      "text": "20% reduced Magnitude of Ignite on you",
+      "normalized": "20% reduced magnitude of ignite on you",
+      "ranges": []
+    },
+    {
+      "text": "20% increased Elemental Infusion duration",
+      "normalized": "20% increased elemental infusion duration",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Fire Damage",
+      "normalized": "12% increased fire damage",
+      "ranges": []
+    },
+    {
+      "text": "+1 to maximum Fire Infusions",
+      "normalized": "+1 to maximum fire infusions",
+      "ranges": []
+    },
+    {
+      "text": "+1% to Maximum Cold Resistance",
+      "normalized": "+1% to maximum cold resistance",
+      "ranges": []
+    },
+    {
+      "text": "20% reduced Freeze Duration on you",
+      "normalized": "20% reduced freeze duration on you",
+      "ranges": []
+    },
+    {
+      "text": "20% increased Freeze Buildup",
+      "normalized": "20% increased freeze buildup",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Freeze Duration on Enemies",
+      "normalized": "12% increased freeze duration on enemies",
+      "ranges": []
+    },
+    {
+      "text": "Recover 1% of maximum Mana per second if you've Frozen a target in the past 8 seconds",
+      "normalized": "recover 1% of maximum mana per second if you've frozen a target in the past 8 seconds",
+      "ranges": []
+    },
+    {
+      "text": "+1% to Maximum Cold Resistance",
+      "normalized": "+1% to maximum cold resistance",
+      "ranges": []
+    },
+    {
+      "text": "20% reduced Effect of Chill on you",
+      "normalized": "20% reduced effect of chill on you",
+      "ranges": []
+    },
+    {
+      "text": "20% increased Chill Duration on Enemies",
+      "normalized": "20% increased chill duration on enemies",
+      "ranges": []
+    },
+    {
+      "text": "30% increased Magnitude of Chill you inflict",
+      "normalized": "30% increased magnitude of chill you inflict",
+      "ranges": []
+    },
+    {
+      "text": "Enemies permanently take 2% increased Damage for each second they've ever been Chilled by you, up to a maximum of 10%",
+      "normalized": "enemies permanently take 2% increased damage for each second they've ever been chilled by you, up to a maximum of 10%",
+      "ranges": []
+    },
+    {
+      "text": "+1% to Maximum Cold Resistance",
+      "normalized": "+1% to maximum cold resistance",
+      "ranges": []
+    },
+    {
+      "text": "20% reduced Freeze Duration on you",
+      "normalized": "20% reduced freeze duration on you",
+      "ranges": []
+    },
+    {
+      "text": "20% increased Elemental Infusion duration",
+      "normalized": "20% increased elemental infusion duration",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Cold Damage",
+      "normalized": "12% increased cold damage",
+      "ranges": []
+    },
+    {
+      "text": "+1 to maximum Cold Infusions",
+      "normalized": "+1 to maximum cold infusions",
+      "ranges": []
+    },
+    {
+      "text": "+1% to Maximum Lightning Resistance",
+      "normalized": "+1% to maximum lightning resistance",
+      "ranges": []
+    },
+    {
+      "text": "20% reduced effect of Shock on you",
+      "normalized": "20% reduced effect of shock on you",
+      "ranges": []
+    },
+    {
+      "text": "5% increased Attack and Cast Speed with Lightning Skills",
+      "normalized": "5% increased attack and cast speed with lightning skills",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Lightning Damage",
+      "normalized": "12% increased lightning damage",
+      "ranges": []
+    },
+    {
+      "text": "+5 to Evasion Rating per 50 Lightning Damage taken from Hits Recently",
+      "normalized": "+5 to evasion rating per 50 lightning damage taken from hits recently",
+      "ranges": []
+    },
+    {
+      "text": "+1% to Maximum Lightning Resistance",
+      "normalized": "+1% to maximum lightning resistance",
+      "ranges": []
+    },
+    {
+      "text": "20% reduced effect of Shock on you",
+      "normalized": "20% reduced effect of shock on you",
+      "ranges": []
+    },
+    {
+      "text": "20% increased chance to Shock",
+      "normalized": "20% increased chance to shock",
+      "ranges": []
+    },
+    {
+      "text": "20% increased Magnitude of Shock you inflict",
+      "normalized": "20% increased magnitude of shock you inflict",
+      "ranges": []
+    },
+    {
+      "text": "Enemies you Shock are Blinded for 4 seconds",
+      "normalized": "enemies you shock are blinded for 4 seconds",
+      "ranges": []
+    },
+    {
+      "text": "+1% to Maximum Lightning Resistance",
+      "normalized": "+1% to maximum lightning resistance",
+      "ranges": []
+    },
+    {
+      "text": "20% reduced effect of Shock on you",
+      "normalized": "20% reduced effect of shock on you",
+      "ranges": []
+    },
+    {
+      "text": "20% increased Elemental Infusion duration",
+      "normalized": "20% increased elemental infusion duration",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Lightning Damage",
+      "normalized": "12% increased lightning damage",
+      "ranges": []
+    },
+    {
+      "text": "+1 to maximum Lightning Infusions",
+      "normalized": "+1 to maximum lightning infusions",
+      "ranges": []
+    },
+    {
+      "text": "+1% to Maximum Chaos Resistance",
+      "normalized": "+1% to maximum chaos resistance",
+      "ranges": []
+    },
+    {
+      "text": "+13% to Chaos Resistance",
+      "normalized": "+13% to chaos resistance",
+      "ranges": []
+    },
+    {
+      "text": "23% increased Decay inflicted",
+      "normalized": "23% increased decay inflicted",
+      "ranges": []
+    },
+    {
+      "text": "11% increased Withered Magnitude",
+      "normalized": "11% increased withered magnitude",
+      "ranges": []
+    },
+    {
+      "text": "Withered you inflict has infinite Duration",
+      "normalized": "withered you inflict has infinite duration",
+      "ranges": []
+    },
+    {
+      "text": "25% chance for Attacks to Maim on Hit against Bleeding Enemies",
+      "normalized": "25% chance for attacks to maim on hit against bleeding enemies",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Physical Damage",
+      "normalized": "12% increased physical damage",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Magnitude of Bleeding you inflict",
+      "normalized": "12% increased magnitude of bleeding you inflict",
+      "ranges": []
+    },
+    {
+      "text": "Bleeding you inflict deals damage 12% faster",
+      "normalized": "bleeding you inflict deals damage 12% faster",
+      "ranges": []
+    },
+    {
+      "text": "Bleeding you inflict on Low Life targets is Aggravated",
+      "normalized": "bleeding you inflict on low life targets is aggravated",
+      "ranges": []
+    },
+    {
+      "text": "Maim targets you Extract Impale from for 4 seconds",
+      "normalized": "maim targets you extract impale from for 4 seconds",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Physical Damage",
+      "normalized": "12% increased physical damage",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Impale Magnitude",
+      "normalized": "12% increased impale magnitude",
+      "ranges": []
+    },
+    {
+      "text": "You can apply +3 Maximum Impales on targets",
+      "normalized": "you can apply +3 maximum impales on targets",
+      "ranges": []
+    },
+    {
+      "text": "50% Surpassing chance to extract an additional Impale",
+      "normalized": "50% surpassing chance to extract an additional impale",
+      "ranges": []
+    },
+    {
+      "text": "Enemies are Maimed for 4 seconds after becoming Unpinned",
+      "normalized": "enemies are maimed for 4 seconds after becoming unpinned",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Physical Damage",
+      "normalized": "12% increased physical damage",
+      "ranges": []
+    },
+    {
+      "text": "33% increased Pin Buildup",
+      "normalized": "33% increased pin buildup",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Pin Duration",
+      "normalized": "12% increased pin duration",
+      "ranges": []
+    },
+    {
+      "text": "Damage with Critical Hits against Pinned targets is Lucky",
+      "normalized": "damage with critical hits against pinned targets is lucky",
+      "ranges": []
+    },
+    {
+      "text": "Break 30% increased Armour",
+      "normalized": "break 30% increased armour",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Physical Damage",
+      "normalized": "12% increased physical damage",
+      "ranges": []
+    },
+    {
+      "text": "30% increased Stun Buildup",
+      "normalized": "30% increased stun buildup",
+      "ranges": []
+    },
+    {
+      "text": "20% increased effect of Fully Broken Armour",
+      "normalized": "20% increased effect of fully broken armour",
+      "ranges": []
+    },
+    {
+      "text": "Break 33% of Armour on Heavy Stunning an Enemy",
+      "normalized": "break 33% of armour on heavy stunning an enemy",
+      "ranges": []
+    },
+    {
+      "text": "10% increased Defiler Magnitude",
+      "normalized": "10% increased defiler magnitude",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Physical Damage",
+      "normalized": "12% increased physical damage",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Damage with Bone Skills",
+      "normalized": "12% increased damage with bone skills",
+      "ranges": []
+    },
+    {
+      "text": "+2 to maximum Defiler",
+      "normalized": "+2 to maximum defiler",
+      "ranges": []
+    },
+    {
+      "text": "10% chance to gain 1 Defiler when you Hit a Rare or Unique target with a Bone Skill",
+      "normalized": "10% chance to gain 1 defiler when you hit a rare or unique target with a bone skill",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Skill Effect Duration for Plant Skills",
+      "normalized": "12% increased skill effect duration for plant skills",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Physical Damage",
+      "normalized": "12% increased physical damage",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Damage with Plant Skills",
+      "normalized": "12% increased damage with plant skills",
+      "ranges": []
+    },
+    {
+      "text": "Plants have a 12% chance to immediately Overgrow",
+      "normalized": "plants have a 12% chance to immediately overgrow",
+      "ranges": []
+    },
+    {
+      "text": "Physical Damage with Plant Skills is Pinning",
+      "normalized": "physical damage with plant skills is pinning",
+      "ranges": []
+    },
+    {
+      "text": "Minions have 12% increased maximum Life",
+      "normalized": "minions have 12% increased maximum life",
+      "ranges": []
+    },
+    {
+      "text": "Minions have 15% additional Physical Damage Reduction",
+      "normalized": "minions have 15% additional physical damage reduction",
+      "ranges": []
+    },
+    {
+      "text": "Minions Regenerate 1% of maximum Life per second",
+      "normalized": "minions regenerate 1% of maximum life per second",
+      "ranges": []
+    },
+    {
+      "text": "Minions have +11% to Chaos Resistance",
+      "normalized": "minions have +11% to chaos resistance",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Reservation Efficiency of Minion Skills",
+      "normalized": "12% increased reservation efficiency of minion skills",
+      "ranges": []
+    },
+    {
+      "text": "20% increased Minion Duration",
+      "normalized": "20% increased minion duration",
+      "ranges": []
+    },
+    {
+      "text": "Minions have 12% increased Movement Speed",
+      "normalized": "minions have 12% increased movement speed",
+      "ranges": []
+    },
+    {
+      "text": "Temporary Minion Skills have +1 to Limit of Minions summoned",
+      "normalized": "temporary minion skills have +1 to limit of minions summoned",
+      "ranges": []
+    },
+    {
+      "text": "Minions deal 20% increased Damage",
+      "normalized": "minions deal 20% increased damage",
+      "ranges": []
+    },
+    {
+      "text": "Temporary Minion Skills have +2 to Limit of Minions summoned",
+      "normalized": "temporary minion skills have +2 to limit of minions summoned",
+      "ranges": []
+    },
+    {
+      "text": "Companions have 5% increased Movement Speed",
+      "normalized": "companions have 5% increased movement speed",
+      "ranges": []
+    },
+    {
+      "text": "Companions have +22% to all Elemental Resistances",
+      "normalized": "companions have +22% to all elemental resistances",
+      "ranges": []
+    },
+    {
+      "text": "Companions have 30% increased maximum Life",
+      "normalized": "companions have 30% increased maximum life",
+      "ranges": []
+    },
+    {
+      "text": "18% increased Reservation Efficiency of Companion Skills",
+      "normalized": "18% increased reservation efficiency of companion skills",
+      "ranges": []
+    },
+    {
+      "text": "Recover 15% of your maximum Life over 4 seconds when a Companion Revives",
+      "normalized": "recover 15% of your maximum life over 4 seconds when a companion revives",
+      "ranges": []
+    },
+    {
+      "text": "Minions deal 20% increased Damage with Command Skills",
+      "normalized": "minions deal 20% increased damage with command skills",
+      "ranges": []
+    },
+    {
+      "text": "20% increased Duration of each Puppet Master stack",
+      "normalized": "20% increased duration of each puppet master stack",
+      "ranges": []
+    },
+    {
+      "text": "35% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill",
+      "normalized": "35% surpassing chance to gain a puppet master stack whenever you use a command skill",
+      "ranges": []
+    },
+    {
+      "text": "Minions deal 12% increased Damage with Command Skills",
+      "normalized": "minions deal 12% increased damage with command skills",
+      "ranges": []
+    },
+    {
+      "text": "+1 maximum stacks of Puppet Master",
+      "normalized": "+1 maximum stacks of puppet master",
+      "ranges": []
+    },
+    {
+      "text": "Regenerate 0.5% of maximum Life per second",
+      "normalized": "regenerate 0.5% of maximum life per second",
+      "ranges": []
+    },
+    {
+      "text": "4% increased maximum Life",
+      "normalized": "4% increased maximum life",
+      "ranges": []
+    },
+    {
+      "text": "10% of Damage taken Recouped as Life",
+      "normalized": "10% of damage taken recouped as life",
+      "ranges": []
+    },
+    {
+      "text": "25% increased Life Regeneration rate",
+      "normalized": "25% increased life regeneration rate",
+      "ranges": []
+    },
+    {
+      "text": "You count as on Full Life while you are on Low Life",
+      "normalized": "you count as on full life while you are on low life",
+      "ranges": []
+    },
+    {
+      "text": "20% increased Life Recovery from Flasks",
+      "normalized": "20% increased life recovery from flasks",
+      "ranges": []
+    },
+    {
+      "text": "4% increased maximum Life",
+      "normalized": "4% increased maximum life",
+      "ranges": []
+    },
+    {
+      "text": "33% increased Life Flask Charges gained",
+      "normalized": "33% increased life flask charges gained",
+      "ranges": []
+    },
+    {
+      "text": "25% increased Life Regeneration rate",
+      "normalized": "25% increased life regeneration rate",
+      "ranges": []
+    },
+    {
+      "text": "Life Flasks gain 1 charges per Second",
+      "normalized": "life flasks gain 1 charges per second",
+      "ranges": []
+    },
+    {
+      "text": "33% increased amount of Life Leeched",
+      "normalized": "33% increased amount of life leeched",
+      "ranges": []
+    },
+    {
+      "text": "4% increased maximum Life",
+      "normalized": "4% increased maximum life",
+      "ranges": []
+    },
+    {
+      "text": "Recover 2% of maximum Life on Kill",
+      "normalized": "recover 2% of maximum life on kill",
+      "ranges": []
+    },
+    {
+      "text": "30% increased Damage while Leeching Life",
+      "normalized": "30% increased damage while leeching life",
+      "ranges": []
+    },
+    {
+      "text": "Leech Life 12% faster",
+      "normalized": "leech life 12% faster",
+      "ranges": []
+    },
+    {
+      "text": "25% of Spell Mana Cost Converted to Life Cost",
+      "normalized": "25% of spell mana cost converted to life cost",
+      "ranges": []
+    },
+    {
+      "text": "4% increased maximum Life",
+      "normalized": "4% increased maximum life",
+      "ranges": []
+    },
+    {
+      "text": "10% of Damage taken Recouped as Life",
+      "normalized": "10% of damage taken recouped as life",
+      "ranges": []
+    },
+    {
+      "text": "25% increased Life Regeneration rate",
+      "normalized": "25% increased life regeneration rate",
+      "ranges": []
+    },
+    {
+      "text": "20% increased Life Cost Efficiency",
+      "normalized": "20% increased life cost efficiency",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Mana Cost Efficiency",
+      "normalized": "12% increased mana cost efficiency",
+      "ranges": []
+    },
+    {
+      "text": "4% increased maximum Mana",
+      "normalized": "4% increased maximum mana",
+      "ranges": []
+    },
+    {
+      "text": "8% of Damage is taken from Mana before Life",
+      "normalized": "8% of damage is taken from mana before life",
+      "ranges": []
+    },
+    {
+      "text": "8% increased Mana Recovery rate",
+      "normalized": "8% increased mana recovery rate",
+      "ranges": []
+    },
+    {
+      "text": "You count as on Full Mana while you are on Low Mana",
+      "normalized": "you count as on full mana while you are on low mana",
+      "ranges": []
+    },
+    {
+      "text": "20% increased Mana Recovery from Flasks",
+      "normalized": "20% increased mana recovery from flasks",
+      "ranges": []
+    },
+    {
+      "text": "4% increased maximum Mana",
+      "normalized": "4% increased maximum mana",
+      "ranges": []
+    },
+    {
+      "text": "33% increased Mana Flask Charges gained",
+      "normalized": "33% increased mana flask charges gained",
+      "ranges": []
+    },
+    {
+      "text": "30% increased Mana Regeneration Rate",
+      "normalized": "30% increased mana regeneration rate",
+      "ranges": []
+    },
+    {
+      "text": "Mana Flasks gain 1 charges per Second",
+      "normalized": "mana flasks gain 1 charges per second",
+      "ranges": []
+    },
+    {
+      "text": "33% increased amount of Mana Leeched",
+      "normalized": "33% increased amount of mana leeched",
+      "ranges": []
+    },
+    {
+      "text": "4% increased maximum Mana",
+      "normalized": "4% increased maximum mana",
+      "ranges": []
+    },
+    {
+      "text": "Recover 2% of maximum Mana on Kill",
+      "normalized": "recover 2% of maximum mana on kill",
+      "ranges": []
+    },
+    {
+      "text": "30% increased Damage while Leeching Mana",
+      "normalized": "30% increased damage while leeching mana",
+      "ranges": []
+    },
+    {
+      "text": "Leech Mana 12% faster",
+      "normalized": "leech mana 12% faster",
+      "ranges": []
+    },
+    {
+      "text": "+12% of Armour also applies to Elemental Damage",
+      "normalized": "+12% of armour also applies to elemental damage",
+      "ranges": []
+    },
+    {
+      "text": "16% increased Armour",
+      "normalized": "16% increased armour",
+      "ranges": []
+    },
+    {
+      "text": "30% increased Stun Threshold",
+      "normalized": "30% increased stun threshold",
+      "ranges": []
+    },
+    {
+      "text": "30% increased Armour from Equipped Body Armour",
+      "normalized": "30% increased armour from equipped body armour",
+      "ranges": []
+    },
+    {
+      "text": "Defend with 150% of Armour while on Low Life",
+      "normalized": "defend with 150% of armour while on low life",
+      "ranges": []
+    },
+    {
+      "text": "Gain Deflection Rating equal to 16% of Evasion Rating",
+      "normalized": "gain deflection rating equal to 16% of evasion rating",
+      "ranges": []
+    },
+    {
+      "text": "16% increased Evasion Rating",
+      "normalized": "16% increased evasion rating",
+      "ranges": []
+    },
+    {
+      "text": "Prevent +1% of Damage from Deflected Hits",
+      "normalized": "prevent +1% of damage from deflected hits",
+      "ranges": []
+    },
+    {
+      "text": "30% increased Evasion Rating from Equipped Body Armour",
+      "normalized": "30% increased evasion rating from equipped body armour",
+      "ranges": []
+    },
+    {
+      "text": "Recover 2% of the total Evasion Rating on your Equipped Items as Life over 4 seconds when you Deflect a Hit",
+      "normalized": "recover 2% of the total evasion rating on your equipped items as life over 4 seconds when you deflect a hit",
+      "ranges": []
+    },
+    {
+      "text": "12% faster start of Energy Shield Recharge",
+      "normalized": "12% faster start of energy shield recharge",
+      "ranges": []
+    },
+    {
+      "text": "16% increased maximum Energy Shield",
+      "normalized": "16% increased maximum energy shield",
+      "ranges": []
+    },
+    {
+      "text": "Add 20% of maximum Energy Shield to your Ailment Threshold",
+      "normalized": "add 20% of maximum energy shield to your ailment threshold",
+      "ranges": []
+    },
+    {
+      "text": "Add 20% of maximum Energy Shield to your Stun Threshold",
+      "normalized": "add 20% of maximum energy shield to your stun threshold",
+      "ranges": []
+    },
+    {
+      "text": "10% of Physical Damage taken Recouped as Energy Shield",
+      "normalized": "10% of physical damage taken recouped as energy shield",
+      "ranges": []
+    },
+    {
+      "text": "Opening Blows have 15% increased Critical Damage Bonus",
+      "normalized": "opening blows have 15% increased critical damage bonus",
+      "ranges": []
+    },
+    {
+      "text": "Hits against you have 20% reduced Critical Damage Bonus",
+      "normalized": "hits against you have 20% reduced critical damage bonus",
+      "ranges": []
+    },
+    {
+      "text": "Opening Blows have 12% increased Critical Hit Chance",
+      "normalized": "opening blows have 12% increased critical hit chance",
+      "ranges": []
+    },
+    {
+      "text": "15% increased Critical Damage Bonus",
+      "normalized": "15% increased critical damage bonus",
+      "ranges": []
+    },
+    {
+      "text": "Opening Blows have +2% to Critical Hit Chance",
+      "normalized": "opening blows have +2% to critical hit chance",
+      "ranges": []
+    },
+    {
+      "text": "15% increased Effect of your Mark Skills",
+      "normalized": "15% increased effect of your mark skills",
+      "ranges": []
+    },
+    {
+      "text": "Hits against you have 20% reduced Critical Damage Bonus",
+      "normalized": "hits against you have 20% reduced critical damage bonus",
+      "ranges": []
+    },
+    {
+      "text": "15% increased Critical Damage Bonus",
+      "normalized": "15% increased critical damage bonus",
+      "ranges": []
+    },
+    {
+      "text": "+1% to Critical Hit Chance against Marked enemies",
+      "normalized": "+1% to critical hit chance against marked enemies",
+      "ranges": []
+    },
+    {
+      "text": "Your Marked targets take 7% increased Damage from Critical Hits",
+      "normalized": "your marked targets take 7% increased damage from critical hits",
+      "ranges": []
+    },
+    {
+      "text": "15% increased Critical Damage Bonus if you have Culled an Enemy Recently",
+      "normalized": "15% increased critical damage bonus if you have culled an enemy recently",
+      "ranges": []
+    },
+    {
+      "text": "Hits against you have 20% reduced Critical Damage Bonus",
+      "normalized": "hits against you have 20% reduced critical damage bonus",
+      "ranges": []
+    },
+    {
+      "text": "15% increased Critical Hit Chance if you have Culled an Enemy Recently",
+      "normalized": "15% increased critical hit chance if you have culled an enemy recently",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Culling Strike Threshold",
+      "normalized": "12% increased culling strike threshold",
+      "ranges": []
+    },
+    {
+      "text": "1% increased Critical Damage Bonus per 5% increased Culling Strike Threshold",
+      "normalized": "1% increased critical damage bonus per 5% increased culling strike threshold",
+      "ranges": []
+    },
+    {
+      "text": "15% increased Critical Damage Bonus with Ambushing Skills",
+      "normalized": "15% increased critical damage bonus with ambushing skills",
+      "ranges": []
+    },
+    {
+      "text": "Hits against you have 20% reduced Critical Damage Bonus",
+      "normalized": "hits against you have 20% reduced critical damage bonus",
+      "ranges": []
+    },
+    {
+      "text": "15% increased Critical Hit chance with Ambushing Skills",
+      "normalized": "15% increased critical hit chance with ambushing skills",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Critical Damage Bonus",
+      "normalized": "12% increased critical damage bonus",
+      "ranges": []
+    },
+    {
+      "text": "+2% to Critical Hit chance with Ambushing Skills",
+      "normalized": "+2% to critical hit chance with ambushing skills",
+      "ranges": []
+    },
+    {
+      "text": "3% increased Movement Speed",
+      "normalized": "3% increased movement speed",
+      "ranges": []
+    },
+    {
+      "text": "Buffs on you expire 5% slower",
+      "normalized": "buffs on you expire 5% slower",
+      "ranges": []
+    },
+    {
+      "text": "Remove a random Ailment when you start Sprinting",
+      "normalized": "remove a random ailment when you start sprinting",
+      "ranges": []
+    },
+    {
+      "text": "8% increased Movement Speed while Sprinting",
+      "normalized": "8% increased movement speed while sprinting",
+      "ranges": []
+    },
+    {
+      "text": "Cannot be Heavy Stunned while Sprinting if you've been Hit Recently",
+      "normalized": "cannot be heavy stunned while sprinting if you've been hit recently",
+      "ranges": []
+    },
+    {
+      "text": "3% increased Movement Speed",
+      "normalized": "3% increased movement speed",
+      "ranges": []
+    },
+    {
+      "text": "12% faster Dodge Roll if you haven't Dodge Rolled Recently",
+      "normalized": "12% faster dodge roll if you haven't dodge rolled recently",
+      "ranges": []
+    },
+    {
+      "text": "Remove a random Ailment when you Dodge Roll if you haven't Dodge Rolled Recently",
+      "normalized": "remove a random ailment when you dodge roll if you haven't dodge rolled recently",
+      "ranges": []
+    },
+    {
+      "text": "+1 metre to Dodge Roll distance if you haven't Dodge Rolled Recently",
+      "normalized": "+1 metre to dodge roll distance if you haven't dodge rolled recently",
+      "ranges": []
+    },
+    {
+      "text": "Your speed is unaffected by Slows while Dodge Rolling",
+      "normalized": "your speed is unaffected by slows while dodge rolling",
+      "ranges": []
+    },
+    {
+      "text": "3% increased Movement Speed",
+      "normalized": "3% increased movement speed",
+      "ranges": []
+    },
+    {
+      "text": "10% reduced Slowing Potency of Debuffs on You",
+      "normalized": "10% reduced slowing potency of debuffs on you",
+      "ranges": []
+    },
+    {
+      "text": "10% increased Cooldown Recovery Rate",
+      "normalized": "10% increased cooldown recovery rate",
+      "ranges": []
+    },
+    {
+      "text": "5% increased Cooldown Recovery Rate per different Skill with a Cooldown you've used Recently",
+      "normalized": "5% increased cooldown recovery rate per different skill with a cooldown you've used recently",
+      "ranges": []
+    },
+    {
+      "text": "10% increased Damage with Hits per different Skill on Cooldown",
+      "normalized": "10% increased damage with hits per different skill on cooldown",
+      "ranges": []
+    },
+    {
+      "text": "6% increased Reservation Efficiency of Aura Skills",
+      "normalized": "6% increased reservation efficiency of aura skills",
+      "ranges": []
+    },
+    {
+      "text": "Aura Skills have 12% increased Magnitudes",
+      "normalized": "aura skills have 12% increased magnitudes",
+      "ranges": []
+    },
+    {
+      "text": "Allies in your Presence have +11% to Chaos Resistance",
+      "normalized": "allies in your presence have +11% to chaos resistance",
+      "ranges": []
+    },
+    {
+      "text": "16% increased Presence Area of Effect",
+      "normalized": "16% increased presence area of effect",
+      "ranges": []
+    },
+    {
+      "text": "Allies in your Presence have +12% to all Elemental Resistances",
+      "normalized": "allies in your presence have +12% to all elemental resistances",
+      "ranges": []
+    },
+    {
+      "text": "6% increased Reservation Efficiency of Aura Skills",
+      "normalized": "6% increased reservation efficiency of aura skills",
+      "ranges": []
+    },
+    {
+      "text": "Aura Skills have 12% increased Magnitudes",
+      "normalized": "aura skills have 12% increased magnitudes",
+      "ranges": []
+    },
+    {
+      "text": "Regenerate 1% of maximum Life per second while an Ally is in your Presence",
+      "normalized": "regenerate 1% of maximum life per second while an ally is in your presence",
+      "ranges": []
+    },
+    {
+      "text": "16% increased Presence Area of Effect",
+      "normalized": "16% increased presence area of effect",
+      "ranges": []
+    },
+    {
+      "text": "Allies in your Presence Regenerate 1% of their Maximum Life per second",
+      "normalized": "allies in your presence regenerate 1% of their maximum life per second",
+      "ranges": []
+    },
+    {
+      "text": "6% increased Reservation Efficiency of Aura Skills",
+      "normalized": "6% increased reservation efficiency of aura skills",
+      "ranges": []
+    },
+    {
+      "text": "Aura Skills have 12% increased Magnitudes",
+      "normalized": "aura skills have 12% increased magnitudes",
+      "ranges": []
+    },
+    {
+      "text": "50% increased Mana Regeneration Rate while an Ally is in your Presence",
+      "normalized": "50% increased mana regeneration rate while an ally is in your presence",
+      "ranges": []
+    },
+    {
+      "text": "16% increased Presence Area of Effect",
+      "normalized": "16% increased presence area of effect",
+      "ranges": []
+    },
+    {
+      "text": "Allies in your Presence have 50% increased Mana Regeneration Rate",
+      "normalized": "allies in your presence have 50% increased mana regeneration rate",
+      "ranges": []
+    },
+    {
+      "text": "14% increased Attack Damage",
+      "normalized": "14% increased attack damage",
+      "ranges": []
+    },
+    {
+      "text": "+0.1 metres to Melee Strike Range",
+      "normalized": "+0.1 metres to melee strike range",
+      "ranges": []
+    },
+    {
+      "text": "4% increased Attack Speed",
+      "normalized": "4% increased attack speed",
+      "ranges": []
+    },
+    {
+      "text": "+0.2 metres to Melee Strike Range",
+      "normalized": "+0.2 metres to melee strike range",
+      "ranges": []
+    },
+    {
+      "text": "Strikes deal Splash Damage",
+      "normalized": "strikes deal splash damage",
+      "ranges": []
+    },
+    {
+      "text": "15% increased Block chance",
+      "normalized": "15% increased block chance",
+      "ranges": []
+    },
+    {
+      "text": "Your Heavy Stun buildup empties 25% faster",
+      "normalized": "your heavy stun buildup empties 25% faster",
+      "ranges": []
+    },
+    {
+      "text": "4% increased Attack Speed",
+      "normalized": "4% increased attack speed",
+      "ranges": []
+    },
+    {
+      "text": "+1% to maximum Block chance",
+      "normalized": "+1% to maximum block chance",
+      "ranges": []
+    },
+    {
+      "text": "30% increased Attack Damage if you've Blocked a Hit with a Blocking Skill Recently",
+      "normalized": "30% increased attack damage if you've blocked a hit with a blocking skill recently",
+      "ranges": []
+    },
+    {
+      "text": "Gain 5 Rage when Hit by an Enemy",
+      "normalized": "gain 5 rage when hit by an enemy",
+      "ranges": []
+    },
+    {
+      "text": "Gain 2 Rage on Hit",
+      "normalized": "gain 2 rage on hit",
+      "ranges": []
+    },
+    {
+      "text": "6% chance that if you would gain Rage on Hit, you instead gain up to your maximum Rage",
+      "normalized": "6% chance that if you would gain rage on hit, you instead gain up to your maximum rage",
+      "ranges": []
+    },
+    {
+      "text": "+3 to Maximum Rage",
+      "normalized": "+3 to maximum rage",
+      "ranges": []
+    },
+    {
+      "text": "6% increased Skill Speed while at maximum Rage",
+      "normalized": "6% increased skill speed while at maximum rage",
+      "ranges": []
+    },
+    {
+      "text": "Skills lose Combo 20% slower",
+      "normalized": "skills lose combo 20% slower",
+      "ranges": []
+    },
+    {
+      "text": "20% Chance to build an additional Combo on Hit",
+      "normalized": "20% chance to build an additional combo on hit",
+      "ranges": []
+    },
+    {
+      "text": "4% increased Attack Speed",
+      "normalized": "4% increased attack speed",
+      "ranges": []
+    },
+    {
+      "text": "Skills deal 4% increased Damage per Combo consumed",
+      "normalized": "skills deal 4% increased damage per combo consumed",
+      "ranges": []
+    },
+    {
+      "text": "Recover 1% of maximum Life over 4 seconds per Combo expended for skill use",
+      "normalized": "recover 1% of maximum life over 4 seconds per combo expended for skill use",
+      "ranges": []
+    },
+    {
+      "text": "Empowered Attacks deal 20% increased Damage",
+      "normalized": "empowered attacks deal 20% increased damage",
+      "ranges": []
+    },
+    {
+      "text": "12% increased total Power counted by Warcries",
+      "normalized": "12% increased total power counted by warcries",
+      "ranges": []
+    },
+    {
+      "text": "Warcries Empower 1 additional Attacks",
+      "normalized": "warcries empower 1 additional attacks",
+      "ranges": []
+    },
+    {
+      "text": "Warcry Skills have 20% increased Area of Effect",
+      "normalized": "warcry skills have 20% increased area of effect",
+      "ranges": []
+    },
+    {
+      "text": "Empowered Attacks Gain 8% of Damage as Extra Physical Damage",
+      "normalized": "empowered attacks gain 8% of damage as extra physical damage",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Cost Efficiency of Attacks",
+      "normalized": "12% increased cost efficiency of attacks",
+      "ranges": []
+    },
+    {
+      "text": "Attacks used by Totems have 6% increased Attack Speed",
+      "normalized": "attacks used by totems have 6% increased attack speed",
+      "ranges": []
+    },
+    {
+      "text": "6% increased Attack Speed while you have a Totem",
+      "normalized": "6% increased attack speed while you have a totem",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Attack Damage while you have a Totem",
+      "normalized": "12% increased attack damage while you have a totem",
+      "ranges": []
+    },
+    {
+      "text": "+1 to maximum number of Summoned Totems which use Attacks",
+      "normalized": "+1 to maximum number of summoned totems which use attacks",
+      "ranges": []
+    },
+    {
+      "text": "Spell Skills have 12% increased Area of Effect",
+      "normalized": "spell skills have 12% increased area of effect",
+      "ranges": []
+    },
+    {
+      "text": "4% increased Cast Speed",
+      "normalized": "4% increased cast speed",
+      "ranges": []
+    },
+    {
+      "text": "Area Skills have 20% chance to Knock Enemies Back on Hit",
+      "normalized": "area skills have 20% chance to knock enemies back on hit",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Spell Area Damage",
+      "normalized": "12% increased spell area damage",
+      "ranges": []
+    },
+    {
+      "text": "Spells have 30% increased Area of Effect if you haven't Cast a Spell Recently",
+      "normalized": "spells have 30% increased area of effect if you haven't cast a spell recently",
+      "ranges": []
+    },
+    {
+      "text": "15% increased Projectile Speed for Spell Skills",
+      "normalized": "15% increased projectile speed for spell skills",
+      "ranges": []
+    },
+    {
+      "text": "4% increased Cast Speed",
+      "normalized": "4% increased cast speed",
+      "ranges": []
+    },
+    {
+      "text": "15% chance for Spell Skills to fire 2 additional Projectiles",
+      "normalized": "15% chance for spell skills to fire 2 additional projectiles",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Spell Damage",
+      "normalized": "12% increased spell damage",
+      "ranges": []
+    },
+    {
+      "text": "Projectiles from Spells Chain +1 times",
+      "normalized": "projectiles from spells chain +1 times",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Cost Efficiency of Spells",
+      "normalized": "12% increased cost efficiency of spells",
+      "ranges": []
+    },
+    {
+      "text": "Spells Cast by Totems have 6% increased Cast Speed",
+      "normalized": "spells cast by totems have 6% increased cast speed",
+      "ranges": []
+    },
+    {
+      "text": "6% increased Cast Speed while you have a Totem",
+      "normalized": "6% increased cast speed while you have a totem",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Spell Damage while you have a Totem",
+      "normalized": "12% increased spell damage while you have a totem",
+      "ranges": []
+    },
+    {
+      "text": "+1 to maximum number of Summoned Totems which cast Spells",
+      "normalized": "+1 to maximum number of summoned totems which cast spells",
+      "ranges": []
+    },
+    {
+      "text": "Meta Skills gain 12% increased Energy",
+      "normalized": "meta skills gain 12% increased energy",
+      "ranges": []
+    },
+    {
+      "text": "Invocation Spells have 12% increased Critical Damage Bonus",
+      "normalized": "invocation spells have 12% increased critical damage bonus",
+      "ranges": []
+    },
+    {
+      "text": "Invocated Spells have 20% chance to consume half as much Energy",
+      "normalized": "invocated spells have 20% chance to consume half as much energy",
+      "ranges": []
+    },
+    {
+      "text": "Invocated Spells deal 12% increased Damage",
+      "normalized": "invocated spells deal 12% increased damage",
+      "ranges": []
+    },
+    {
+      "text": "Invocated skills have 20% increased Maximum Energy",
+      "normalized": "invocated skills have 20% increased maximum energy",
+      "ranges": []
+    },
+    {
+      "text": "+15% to Fire Resistance",
+      "normalized": "+15% to fire resistance",
+      "ranges": []
+    },
+    {
+      "text": "+1% to Maximum Fire Resistance",
+      "normalized": "+1% to maximum fire resistance",
+      "ranges": []
+    },
+    {
+      "text": "30% reduced Magnitude of Ignite on you",
+      "normalized": "30% reduced magnitude of ignite on you",
+      "ranges": []
+    },
+    {
+      "text": "16% increased Elemental Ailment Threshold",
+      "normalized": "16% increased elemental ailment threshold",
+      "ranges": []
+    },
+    {
+      "text": "5% of Cold and Lightning Damage taken as Fire",
+      "normalized": "5% of cold and lightning damage taken as fire",
+      "ranges": []
+    },
+    {
+      "text": "+15% to Cold Resistance",
+      "normalized": "+15% to cold resistance",
+      "ranges": []
+    },
+    {
+      "text": "+1% to Maximum Cold Resistance",
+      "normalized": "+1% to maximum cold resistance",
+      "ranges": []
+    },
+    {
+      "text": "30% reduced Effect of Chill on you",
+      "normalized": "30% reduced effect of chill on you",
+      "ranges": []
+    },
+    {
+      "text": "16% increased Elemental Ailment Threshold",
+      "normalized": "16% increased elemental ailment threshold",
+      "ranges": []
+    },
+    {
+      "text": "5% of Fire and Lightning Damage taken as Cold",
+      "normalized": "5% of fire and lightning damage taken as cold",
+      "ranges": []
+    },
+    {
+      "text": "+15% to Lightning Resistance",
+      "normalized": "+15% to lightning resistance",
+      "ranges": []
+    },
+    {
+      "text": "+1% to Maximum Lightning Resistance",
+      "normalized": "+1% to maximum lightning resistance",
+      "ranges": []
+    },
+    {
+      "text": "30% reduced effect of Shock on you",
+      "normalized": "30% reduced effect of shock on you",
+      "ranges": []
+    },
+    {
+      "text": "16% increased Elemental Ailment Threshold",
+      "normalized": "16% increased elemental ailment threshold",
+      "ranges": []
+    },
+    {
+      "text": "5% of Fire and Cold Damage taken as Lightning",
+      "normalized": "5% of fire and cold damage taken as lightning",
+      "ranges": []
+    },
+    {
+      "text": "+13% to Chaos Resistance",
+      "normalized": "+13% to chaos resistance",
+      "ranges": []
+    },
+    {
+      "text": "+1% to Maximum Chaos Resistance",
+      "normalized": "+1% to maximum chaos resistance",
+      "ranges": []
+    },
+    {
+      "text": "30% reduced effect of Withered on you",
+      "normalized": "30% reduced effect of withered on you",
+      "ranges": []
+    },
+    {
+      "text": "16% increased Elemental Ailment Threshold",
+      "normalized": "16% increased elemental ailment threshold",
+      "ranges": []
+    },
+    {
+      "text": "5% of Chaos Damage from Hits taken as Damage of a random Element",
+      "normalized": "5% of chaos damage from hits taken as damage of a random element",
+      "ranges": []
+    },
+    {
+      "text": "20% chance to Poison on Hit",
+      "normalized": "20% chance to poison on hit",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Poison Duration",
+      "normalized": "12% increased poison duration",
+      "ranges": []
+    },
+    {
+      "text": "8% increased Magnitude of Poison you inflict",
+      "normalized": "8% increased magnitude of poison you inflict",
+      "ranges": []
+    },
+    {
+      "text": "12% reduced duration of Ailments on you",
+      "normalized": "12% reduced duration of ailments on you",
+      "ranges": []
+    },
+    {
+      "text": "Targets can be affected by +1 of your Poisons at the same time",
+      "normalized": "targets can be affected by +1 of your poisons at the same time",
+      "ranges": []
+    },
+    {
+      "text": "Bleeding you inflict deals damage 8% faster",
+      "normalized": "bleeding you inflict deals damage 8% faster",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Bleeding Duration",
+      "normalized": "12% increased bleeding duration",
+      "ranges": []
+    },
+    {
+      "text": "8% increased Magnitude of Bleeding you inflict",
+      "normalized": "8% increased magnitude of bleeding you inflict",
+      "ranges": []
+    },
+    {
+      "text": "12% reduced duration of Ailments on you",
+      "normalized": "12% reduced duration of ailments on you",
+      "ranges": []
+    },
+    {
+      "text": "20% chance to Aggravate Bleeding on targets you Hit with Attacks",
+      "normalized": "20% chance to aggravate bleeding on targets you hit with attacks",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Mana Cost Efficiency of Curses",
+      "normalized": "12% increased mana cost efficiency of curses",
+      "ranges": []
+    },
+    {
+      "text": "Curse Skills have 12% increased Cast Speed",
+      "normalized": "curse skills have 12% increased cast speed",
+      "ranges": []
+    },
+    {
+      "text": "Enemies you Curse have -5% to all Resistances",
+      "normalized": "enemies you curse have -5% to all resistances",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Curse Magnitudes",
+      "normalized": "12% increased curse magnitudes",
+      "ranges": []
+    },
+    {
+      "text": "You can apply an additional Curse",
+      "normalized": "you can apply an additional curse",
+      "ranges": []
+    },
+    {
+      "text": "15% faster Curse Activation",
+      "normalized": "15% faster curse activation",
+      "ranges": []
+    },
+    {
+      "text": "Curse Skills have 12% increased Cast Speed",
+      "normalized": "curse skills have 12% increased cast speed",
+      "ranges": []
+    },
+    {
+      "text": "20% less Curse Duration",
+      "normalized": "20% less curse duration",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Curse Magnitudes",
+      "normalized": "12% increased curse magnitudes",
+      "ranges": []
+    },
+    {
+      "text": "Recover 1% of your maximum Mana per second if you inflicted a Curse Recently",
+      "normalized": "recover 1% of your maximum mana per second if you inflicted a curse recently",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Mana Cost Efficiency of Curses",
+      "normalized": "12% increased mana cost efficiency of curses",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Area of Effect of Curses",
+      "normalized": "12% increased area of effect of curses",
+      "ranges": []
+    },
+    {
+      "text": "Curse Skills have +1 to Limit",
+      "normalized": "curse skills have +1 to limit",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Curse Magnitudes",
+      "normalized": "12% increased curse magnitudes",
+      "ranges": []
+    },
+    {
+      "text": "You have Arcane Surge while on Cursed Ground",
+      "normalized": "you have arcane surge while on cursed ground",
+      "ranges": []
+    },
+    {
+      "text": "+20% to Fire Resistance",
+      "normalized": "+20% to fire resistance",
+      "ranges": []
+    },
+    {
+      "text": "33% reduced Magnitude of Ignite on you",
+      "normalized": "33% reduced magnitude of ignite on you",
+      "ranges": []
+    },
+    {
+      "text": "+1% to Maximum Fire Resistance",
+      "normalized": "+1% to maximum fire resistance",
+      "ranges": []
+    },
+    {
+      "text": "Gain 10% of Damage as Extra Fire Damage",
+      "normalized": "gain 10% of damage as extra fire damage",
+      "ranges": []
+    },
+    {
+      "text": "Hits Ignore enemy Fire Resistance",
+      "normalized": "hits ignore enemy fire resistance",
+      "ranges": []
+    },
+    {
+      "text": "Fire Skills Cover Enemies in Ash for 4 seconds on Hit",
+      "normalized": "fire skills cover enemies in ash for 4 seconds on hit",
+      "ranges": []
+    },
+    {
+      "text": "+1 to Level of all Fire Skills",
+      "normalized": "+1 to level of all fire skills",
+      "ranges": []
+    },
+    {
+      "text": "+20% to Cold Resistance",
+      "normalized": "+20% to cold resistance",
+      "ranges": []
+    },
+    {
+      "text": "33% reduced Freeze Duration on you",
+      "normalized": "33% reduced freeze duration on you",
+      "ranges": []
+    },
+    {
+      "text": "+1% to Maximum Cold Resistance",
+      "normalized": "+1% to maximum cold resistance",
+      "ranges": []
+    },
+    {
+      "text": "Gain 10% of Damage as Extra Cold Damage",
+      "normalized": "gain 10% of damage as extra cold damage",
+      "ranges": []
+    },
+    {
+      "text": "Hits Ignore enemy Cold Resistance",
+      "normalized": "hits ignore enemy cold resistance",
+      "ranges": []
+    },
+    {
+      "text": "Enemies Frozen by you take 12% increased Damage",
+      "normalized": "enemies frozen by you take 12% increased damage",
+      "ranges": []
+    },
+    {
+      "text": "+1 to Level of all Cold Skills",
+      "normalized": "+1 to level of all cold skills",
+      "ranges": []
+    },
+    {
+      "text": "+20% to Lightning Resistance",
+      "normalized": "+20% to lightning resistance",
+      "ranges": []
+    },
+    {
+      "text": "33% reduced effect of Shock on you",
+      "normalized": "33% reduced effect of shock on you",
+      "ranges": []
+    },
+    {
+      "text": "+1% to Maximum Lightning Resistance",
+      "normalized": "+1% to maximum lightning resistance",
+      "ranges": []
+    },
+    {
+      "text": "Gain 10% of Damage as Extra Lightning Damage",
+      "normalized": "gain 10% of damage as extra lightning damage",
+      "ranges": []
+    },
+    {
+      "text": "Hits Ignore enemy Lightning Resistance",
+      "normalized": "hits ignore enemy lightning resistance",
+      "ranges": []
+    },
+    {
+      "text": "Lightning Damage is Lucky against Electrocuted targets",
+      "normalized": "lightning damage is lucky against electrocuted targets",
+      "ranges": []
+    },
+    {
+      "text": "+1 to Level of all Lightning Skills",
+      "normalized": "+1 to level of all lightning skills",
+      "ranges": []
+    },
+    {
+      "text": "11% increased Withered Magnitude",
+      "normalized": "11% increased withered magnitude",
+      "ranges": []
+    },
+    {
+      "text": "+17% to Chaos Resistance",
+      "normalized": "+17% to chaos resistance",
+      "ranges": []
+    },
+    {
+      "text": "+1% to Maximum Chaos Resistance",
+      "normalized": "+1% to maximum chaos resistance",
+      "ranges": []
+    },
+    {
+      "text": "Gain 11% of Damage as Extra Chaos Damage",
+      "normalized": "gain 11% of damage as extra chaos damage",
+      "ranges": []
+    },
+    {
+      "text": "37% increased Decay inflicted",
+      "normalized": "37% increased decay inflicted",
+      "ranges": []
+    },
+    {
+      "text": "Chaos Resistance of Enemies in your Presence is 0",
+      "normalized": "chaos resistance of enemies in your presence is 0",
+      "ranges": []
+    },
+    {
+      "text": "+1 to Level of all Chaos Skills",
+      "normalized": "+1 to level of all chaos skills",
+      "ranges": []
+    },
+    {
+      "text": "50% reduced Duration of Bleeding on You",
+      "normalized": "50% reduced duration of bleeding on you",
+      "ranges": []
+    },
+    {
+      "text": "40% increased Stun Buildup",
+      "normalized": "40% increased stun buildup",
+      "ranges": []
+    },
+    {
+      "text": "20% increased Physical Damage",
+      "normalized": "20% increased physical damage",
+      "ranges": []
+    },
+    {
+      "text": "Gain 10% of Damage as Extra Physical Damage",
+      "normalized": "gain 10% of damage as extra physical damage",
+      "ranges": []
+    },
+    {
+      "text": "Hits have 20% chance to ignore Enemy Monster Physical Damage Reduction",
+      "normalized": "hits have 20% chance to ignore enemy monster physical damage reduction",
+      "ranges": []
+    },
+    {
+      "text": "30% increased Stun Threshold",
+      "normalized": "30% increased stun threshold",
+      "ranges": []
+    },
+    {
+      "text": "+1 to Level of all Physical Skills",
+      "normalized": "+1 to level of all physical skills",
+      "ranges": []
+    },
+    {
+      "text": "Minions have +20% to all Elemental Resistances",
+      "normalized": "minions have +20% to all elemental resistances",
+      "ranges": []
+    },
+    {
+      "text": "Minions have 16% increased maximum Life",
+      "normalized": "minions have 16% increased maximum life",
+      "ranges": []
+    },
+    {
+      "text": "Minions deal 18% increased Damage",
+      "normalized": "minions deal 18% increased damage",
+      "ranges": []
+    },
+    {
+      "text": "Minions Revive 12% faster",
+      "normalized": "minions revive 12% faster",
+      "ranges": []
+    },
+    {
+      "text": "Minions don't die until 4 seconds after their Life is reduced to 0",
+      "normalized": "minions don't die until 4 seconds after their life is reduced to 0",
+      "ranges": []
+    },
+    {
+      "text": "6% increased Reservation Efficiency of Minion Skills",
+      "normalized": "6% increased reservation efficiency of minion skills",
+      "ranges": []
+    },
+    {
+      "text": "Your Minions are Gigantic",
+      "normalized": "your minions are gigantic",
+      "ranges": []
+    },
+    {
+      "text": "+60 to maximum Life",
+      "normalized": "+60 to maximum life",
+      "ranges": []
+    },
+    {
+      "text": "12% of Damage taken Recouped as Life",
+      "normalized": "12% of damage taken recouped as life",
+      "ranges": []
+    },
+    {
+      "text": "Regenerate 1% of maximum Life per second",
+      "normalized": "regenerate 1% of maximum life per second",
+      "ranges": []
+    },
+    {
+      "text": "3% increased Life Recovery rate per 5% missing Unreserved Life",
+      "normalized": "3% increased life recovery rate per 5% missing unreserved life",
+      "ranges": []
+    },
+    {
+      "text": "6% increased maximum Life",
+      "normalized": "6% increased maximum life",
+      "ranges": []
+    },
+    {
+      "text": "2% chance to Recover all Life when you Kill an Enemy",
+      "normalized": "2% chance to recover all life when you kill an enemy",
+      "ranges": []
+    },
+    {
+      "text": "Recover 100% of your maximum Life on reaching Low Life, no more than once every 30 seconds",
+      "normalized": "recover 100% of your maximum life on reaching low life, no more than once every 30 seconds",
+      "ranges": []
+    },
+    {
+      "text": "+60 to maximum Mana",
+      "normalized": "+60 to maximum mana",
+      "ranges": []
+    },
+    {
+      "text": "20% of Damage taken Recouped as Mana",
+      "normalized": "20% of damage taken recouped as mana",
+      "ranges": []
+    },
+    {
+      "text": "12% of Damage is taken from Mana before Life",
+      "normalized": "12% of damage is taken from mana before life",
+      "ranges": []
+    },
+    {
+      "text": "3% increased Mana Regeneration Rate per 10% missing Mana",
+      "normalized": "3% increased mana regeneration rate per 10% missing mana",
+      "ranges": []
+    },
+    {
+      "text": "6% increased maximum Mana",
+      "normalized": "6% increased maximum mana",
+      "ranges": []
+    },
+    {
+      "text": "20% increased Mana Recovery rate",
+      "normalized": "20% increased mana recovery rate",
+      "ranges": []
+    },
+    {
+      "text": "Gain Arcane Surge for 8 seconds after spending a total of 100% of your maximum Mana",
+      "normalized": "gain arcane surge for 8 seconds after spending a total of 100% of your maximum mana",
+      "ranges": []
+    },
+    {
+      "text": "+20% of Armour also applies to Chaos Damage",
+      "normalized": "+20% of armour also applies to chaos damage",
+      "ranges": []
+    },
+    {
+      "text": "+200 to Armour",
+      "normalized": "+200 to armour",
+      "ranges": []
+    },
+    {
+      "text": "Ignore all Movement Penalties from Armour",
+      "normalized": "ignore all movement penalties from armour",
+      "ranges": []
+    },
+    {
+      "text": "+300 to Stun Threshold",
+      "normalized": "+300 to stun threshold",
+      "ranges": []
+    },
+    {
+      "text": "20% of Armour also applies to Elemental Damage for each of your Elemental Resistances which is below 50%",
+      "normalized": "20% of armour also applies to elemental damage for each of your elemental resistances which is below 50%",
+      "ranges": []
+    },
+    {
+      "text": "50% increased Armour from Equipped Body Armour",
+      "normalized": "50% increased armour from equipped body armour",
+      "ranges": []
+    },
+    {
+      "text": "Gain 6% of the total Armour on your Equipped Items as Guard for 8 seconds every 8 seconds",
+      "normalized": "gain 6% of the total armour on your equipped items as guard for 8 seconds every 8 seconds",
+      "ranges": []
+    },
+    {
+      "text": "30% increased Blind Effect",
+      "normalized": "30% increased blind effect",
+      "ranges": []
+    },
+    {
+      "text": "+200 to Evasion Rating",
+      "normalized": "+200 to evasion rating",
+      "ranges": []
+    },
+    {
+      "text": "10% increased Deflection Rating",
+      "normalized": "10% increased deflection rating",
+      "ranges": []
+    },
+    {
+      "text": "Prevent +2% of Damage from Deflected Hits",
+      "normalized": "prevent +2% of damage from deflected hits",
+      "ranges": []
+    },
+    {
+      "text": "5% increased Movement Speed if all Equipped Armour Items grant Evasion Rating",
+      "normalized": "5% increased movement speed if all equipped armour items grant evasion rating",
+      "ranges": []
+    },
+    {
+      "text": "50% increased Evasion Rating from Equipped Body Armour",
+      "normalized": "50% increased evasion rating from equipped body armour",
+      "ranges": []
+    },
+    {
+      "text": "+400 to Evasion Rating if you've Deflected a Hit Recently",
+      "normalized": "+400 to evasion rating if you've deflected a hit recently",
+      "ranges": []
+    },
+    {
+      "text": "15% of Elemental Damage taken Recouped as Energy Shield",
+      "normalized": "15% of elemental damage taken recouped as energy shield",
+      "ranges": []
+    },
+    {
+      "text": "+100 to maximum Energy Shield",
+      "normalized": "+100 to maximum energy shield",
+      "ranges": []
+    },
+    {
+      "text": "20% increased Energy Shield Recharge Rate",
+      "normalized": "20% increased energy shield recharge rate",
+      "ranges": []
+    },
+    {
+      "text": "16% faster start of Energy Shield Recharge",
+      "normalized": "16% faster start of energy shield recharge",
+      "ranges": []
+    },
+    {
+      "text": "-0.3 seconds to Energy Shield Recharge delay if all Equipped Armour Items grant Energy Shield",
+      "normalized": "-0.3 seconds to energy shield recharge delay if all equipped armour items grant energy shield",
+      "ranges": []
+    },
+    {
+      "text": "70% increased Energy Shield from Equipped Body Armour",
+      "normalized": "70% increased energy shield from equipped body armour",
+      "ranges": []
+    },
+    {
+      "text": "3% increased Energy Shield Recharge Rate per 5% missing Energy Shield",
+      "normalized": "3% increased energy shield recharge rate per 5% missing energy shield",
+      "ranges": []
+    },
+    {
+      "text": "Hits against you have 25% reduced Critical Damage Bonus",
+      "normalized": "hits against you have 25% reduced critical damage bonus",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Critical Hit Chance",
+      "normalized": "12% increased critical hit chance",
+      "ranges": []
+    },
+    {
+      "text": "20% increased Accuracy Rating",
+      "normalized": "20% increased accuracy rating",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Critical Damage Bonus",
+      "normalized": "12% increased critical damage bonus",
+      "ranges": []
+    },
+    {
+      "text": "1% increased Critical Damage Bonus per 333 Accuracy Rating",
+      "normalized": "1% increased critical damage bonus per 333 accuracy rating",
+      "ranges": []
+    },
+    {
+      "text": "+2% to Critical Hit Chance",
+      "normalized": "+2% to critical hit chance",
+      "ranges": []
+    },
+    {
+      "text": "Critical Strikes have Culling Strike",
+      "normalized": "critical strikes have culling strike",
+      "ranges": []
+    },
+    {
+      "text": "15% reduced Slowing Potency of Debuffs on You",
+      "normalized": "15% reduced slowing potency of debuffs on you",
+      "ranges": []
+    },
+    {
+      "text": "Debuffs on you expire 20% faster",
+      "normalized": "debuffs on you expire 20% faster",
+      "ranges": []
+    },
+    {
+      "text": "4% increased Movement Speed",
+      "normalized": "4% increased movement speed",
+      "ranges": []
+    },
+    {
+      "text": "Buffs on you expire 10% slower",
+      "normalized": "buffs on you expire 10% slower",
+      "ranges": []
+    },
+    {
+      "text": "Ignore all Movement Penalties from Armour",
+      "normalized": "ignore all movement penalties from armour",
+      "ranges": []
+    },
+    {
+      "text": "6% increased Skill Speed",
+      "normalized": "6% increased skill speed",
+      "ranges": []
+    },
+    {
+      "text": "When you stop Sprinting, gain Onslaught for 4 seconds if you were Sprinting for at least 4 seconds",
+      "normalized": "when you stop sprinting, gain onslaught for 4 seconds if you were sprinting for at least 4 seconds",
+      "ranges": []
+    },
+    {
+      "text": "Allies in your Presence have 50% reduced duration of Ailments on them",
+      "normalized": "allies in your presence have 50% reduced duration of ailments on them",
+      "ranges": []
+    },
+    {
+      "text": "20% increased Presence Area of Effect",
+      "normalized": "20% increased presence area of effect",
+      "ranges": []
+    },
+    {
+      "text": "Allies in your Presence have 50% increased Stun and Ailment Threshold",
+      "normalized": "allies in your presence have 50% increased stun and ailment threshold",
+      "ranges": []
+    },
+    {
+      "text": "8% increased Reservation Efficiency of Aura Skills",
+      "normalized": "8% increased reservation efficiency of aura skills",
+      "ranges": []
+    },
+    {
+      "text": "Allies in your Presence have +2% to maximum Elemental Resistances",
+      "normalized": "allies in your presence have +2% to maximum elemental resistances",
+      "ranges": []
+    },
+    {
+      "text": "Aura Skills have 16% increased Magnitudes",
+      "normalized": "aura skills have 16% increased magnitudes",
+      "ranges": []
+    },
+    {
+      "text": "+1 to Level of all Aura Skills",
+      "normalized": "+1 to level of all aura skills",
+      "ranges": []
+    },
+    {
+      "text": "16% increased Attack Damage",
+      "normalized": "16% increased attack damage",
+      "ranges": []
+    },
+    {
+      "text": "16% increased Cost Efficiency of Attacks",
+      "normalized": "16% increased cost efficiency of attacks",
+      "ranges": []
+    },
+    {
+      "text": "20% increased Accuracy Rating",
+      "normalized": "20% increased accuracy rating",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Area of Effect for Attacks",
+      "normalized": "12% increased area of effect for attacks",
+      "ranges": []
+    },
+    {
+      "text": "1% increased Attack per Attack used Recently, up to a maximum of 12%",
+      "normalized": "1% increased attack per attack used recently, up to a maximum of 12%",
+      "ranges": []
+    },
+    {
+      "text": "Cannot be Light Stunned while Attacking",
+      "normalized": "cannot be light stunned while attacking",
+      "ranges": []
+    },
+    {
+      "text": "+1 to Level of all Attack Skills",
+      "normalized": "+1 to level of all attack skills",
+      "ranges": []
+    },
+    {
+      "text": "16% increased Spell Damage",
+      "normalized": "16% increased spell damage",
+      "ranges": []
+    },
+    {
+      "text": "16% increased Cost Efficiency of Spells",
+      "normalized": "16% increased cost efficiency of spells",
+      "ranges": []
+    },
+    {
+      "text": "8% increased Cast Speed",
+      "normalized": "8% increased cast speed",
+      "ranges": []
+    },
+    {
+      "text": "16% increased Skill Effect Duration",
+      "normalized": "16% increased skill effect duration",
+      "ranges": []
+    },
+    {
+      "text": "4% increased Cast Speed for each different Spell you've Cast in the last eight seconds",
+      "normalized": "4% increased cast speed for each different spell you've cast in the last eight seconds",
+      "ranges": []
+    },
+    {
+      "text": "Every 7 seconds the next Spell you cast yourself ignores upfront Costs",
+      "normalized": "every 7 seconds the next spell you cast yourself ignores upfront costs",
+      "ranges": []
+    },
+    {
+      "text": "+1 to Level of all Spell Skills",
+      "normalized": "+1 to level of all spell skills",
+      "ranges": []
+    },
+    {
+      "text": "+12% to all Elemental Resistances",
+      "normalized": "+12% to all elemental resistances",
+      "ranges": []
+    },
+    {
+      "text": "20% increased Elemental Ailment Threshold",
+      "normalized": "20% increased elemental ailment threshold",
+      "ranges": []
+    },
+    {
+      "text": "+1% to all maximum Resistances",
+      "normalized": "+1% to all maximum resistances",
+      "ranges": []
+    },
+    {
+      "text": "30% reduced duration of Ailments on you",
+      "normalized": "30% reduced duration of ailments on you",
+      "ranges": []
+    },
+    {
+      "text": "Your Elemental Resistances cannot be lowered by Curses",
+      "normalized": "your elemental resistances cannot be lowered by curses",
+      "ranges": []
+    },
+    {
+      "text": "33% increased Elemental Resistances",
+      "normalized": "33% increased elemental resistances",
+      "ranges": []
+    },
+    {
+      "text": "5% of Physical Damage from Hits taken as Damage of a Random Element",
+      "normalized": "5% of physical damage from hits taken as damage of a random element",
+      "ranges": []
+    },
+    {
+      "text": "18% reduced duration of Ailments on you",
+      "normalized": "18% reduced duration of ailments on you",
+      "ranges": []
+    },
+    {
+      "text": "Damaging Ailments deal damage 10% faster",
+      "normalized": "damaging ailments deal damage 10% faster",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Duration of Damaging Ailments on Enemies",
+      "normalized": "12% increased duration of damaging ailments on enemies",
+      "ranges": []
+    },
+    {
+      "text": "20% increased chance to inflict Ailments against Rare or Unique Enemies",
+      "normalized": "20% increased chance to inflict ailments against rare or unique enemies",
+      "ranges": []
+    },
+    {
+      "text": "33% increased Magnitude of Damaging Ailments you inflict with Opening Blows",
+      "normalized": "33% increased magnitude of damaging ailments you inflict with opening blows",
+      "ranges": []
+    },
+    {
+      "text": "Remove all Damaging Ailments when you reach Low Life",
+      "normalized": "remove all damaging ailments when you reach low life",
+      "ranges": []
+    },
+    {
+      "text": "33% increased Magnitude of Damaging Ailments you inflict on targets which are on Low Life",
+      "normalized": "33% increased magnitude of damaging ailments you inflict on targets which are on low life",
+      "ranges": []
+    },
+    {
+      "text": "15% increased Mana Cost Efficiency of Curses",
+      "normalized": "15% increased mana cost efficiency of curses",
+      "ranges": []
+    },
+    {
+      "text": "35% reduced effect of Curses on you",
+      "normalized": "35% reduced effect of curses on you",
+      "ranges": []
+    },
+    {
+      "text": "12% increased Curse Magnitudes",
+      "normalized": "12% increased curse magnitudes",
+      "ranges": []
+    },
+    {
+      "text": "Corpses of enemies you Curse are Destroyed on kill",
+      "normalized": "corpses of enemies you curse are destroyed on kill",
+      "ranges": []
+    },
+    {
+      "text": "18% increased Area of Effect of Curses",
+      "normalized": "18% increased area of effect of curses",
+      "ranges": []
+    },
+    {
+      "text": "Curses have no Activation Delay while you are on Low Mana",
+      "normalized": "curses have no activation delay while you are on low mana",
+      "ranges": []
+    },
+    {
+      "text": "+1 to Level of all Curse Skills",
+      "normalized": "+1 to level of all curse skills",
+      "ranges": []
+    }
+  ]
+}

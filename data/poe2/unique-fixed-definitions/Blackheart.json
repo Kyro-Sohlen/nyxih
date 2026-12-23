@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Blackheart",
+  "fetchedAt": "2026-12-23T04:10:41.606Z",
+  "slug": "Blackheart",
+  "unique": "Blackheart",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(3-6) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "text": "Adds (4-6) to (8-10) Chaos Damage to Attacks",
+      "normalized": "adds # to # chaos damage to attacks",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 6
+        },
+        {
+          "min": 8,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "+(10-20)% of Armour also applies to Chaos Damage",
+      "normalized": "+#% of armour also applies to chaos damage",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "25% chance to Intimidate Enemies for 4 seconds on Hit",
+      "normalized": "25% chance to intimidate enemies for 4 seconds on hit",
+      "ranges": []
+    }
+  ]
+}

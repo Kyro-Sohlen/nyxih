@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Hammer_of_Faith",
+  "fetchedAt": "2026-12-23T04:09:07.878Z",
+  "slug": "The_Hammer_of_Faith",
+  "unique": "The Hammer of Faith",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(300-350)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 300,
+          "max": 350
+        }
+      ]
+    },
+    {
+      "text": "10% reduced Attack Speed",
+      "normalized": "10% reduced attack speed",
+      "ranges": []
+    },
+    {
+      "text": "+10% to all Elemental Resistances",
+      "normalized": "+10% to all elemental resistances",
+      "ranges": []
+    },
+    {
+      "text": "50% increased Mana Regeneration Rate",
+      "normalized": "50% increased mana regeneration rate",
+      "ranges": []
+    },
+    {
+      "text": "Every 10 seconds, gain a random non-damaging Shrine buff for 20 seconds",
+      "normalized": "every 10 seconds, gain a random non-damaging shrine buff for 20 seconds",
+      "ranges": []
+    }
+  ]
+}

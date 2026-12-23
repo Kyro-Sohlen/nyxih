@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Yriels_Fostering",
+  "fetchedAt": "2026-12-23T04:10:02.420Z",
+  "slug": "Yriels_Fostering",
+  "unique": "Yriels Fostering",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(100-150)% increased Evasion Rating",
+      "normalized": "#% increased evasion rating",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "+(80-120) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "+(10-30) to Spirit",
+      "normalized": "+# to spirit",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(60-40)% reduced Duration of Bleeding on You",
+      "normalized": "#% reduced duration of bleeding on you",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "(60-40)% reduced Poison Duration on you",
+      "normalized": "#% reduced poison duration on you",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "You can have two Companions of different types",
+      "normalized": "you can have two companions of different types",
+      "ranges": []
+    }
+  ]
+}

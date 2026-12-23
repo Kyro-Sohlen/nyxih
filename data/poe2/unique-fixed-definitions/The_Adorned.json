@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Adorned",
+  "fetchedAt": "2026-12-23T04:11:15.903Z",
+  "slug": "The_Adorned",
+  "unique": "The Adorned",
+  "kind": "fixed",
+  "modifierCount": 2,
+  "modifiers": [
+    {
+      "text": "(13-127)% increased Effect of Jewel Socket Passive Skills containing Corrupted Magic Jewels",
+      "normalized": "#% increased effect of jewel socket passive skills containing corrupted magic jewels",
+      "ranges": [
+        {
+          "min": 13,
+          "max": 127
+        }
+      ]
+    },
+    {
+      "text": "(13-127)% increased Effect of Jewel Socket Passive Skills containing Corrupted Magic Jewels",
+      "normalized": "#% increased effect of jewel socket passive skills containing corrupted magic jewels",
+      "ranges": [
+        {
+          "min": 13,
+          "max": 127
+        }
+      ]
+    }
+  ]
+}

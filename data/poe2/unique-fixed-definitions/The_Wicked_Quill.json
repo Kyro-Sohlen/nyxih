@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Wicked_Quill",
+  "fetchedAt": "2026-12-23T04:08:44.485Z",
+  "slug": "The_Wicked_Quill",
+  "unique": "The Wicked Quill",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(31-41)% more Spell Damage",
+      "normalized": "#% more spell damage",
+      "ranges": [
+        {
+          "min": 31,
+          "max": 41
+        }
+      ]
+    },
+    {
+      "text": "+(60-100) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(7-13)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 7,
+          "max": 13
+        }
+      ]
+    },
+    {
+      "text": "Spells have a 25% chance to inflict Withered for 4 seconds on Hit",
+      "normalized": "spells have a 25% chance to inflict withered for 4 seconds on hit",
+      "ranges": []
+    }
+  ]
+}

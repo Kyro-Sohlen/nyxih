@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Deathblow",
+  "fetchedAt": "2026-12-23T04:09:28.870Z",
+  "slug": "Deathblow",
+  "unique": "Deathblow",
+  "kind": "fixed",
+  "modifierCount": 12,
+  "modifiers": [
+    {
+      "text": "(100-150)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "(5-10)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "Gain (20-30) Life per enemy killed",
+      "normalized": "gain # life per enemy killed",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Gain (20-30) Mana per enemy killed",
+      "normalized": "gain # mana per enemy killed",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Gain 1 Reaper's Touch per Power of slain Rare or Unique Enemies",
+      "normalized": "gain 1 reaper's touch per power of slain rare or unique enemies",
+      "ranges": []
+    },
+    {
+      "text": "Culling Strike",
+      "normalized": "culling strike",
+      "ranges": []
+    },
+    {
+      "text": "(15-20)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Recover 3% of maximum Life on Kill",
+      "normalized": "recover 3% of maximum life on kill",
+      "ranges": []
+    },
+    {
+      "text": "Recover 3% of maximum Mana on Kill",
+      "normalized": "recover 3% of maximum mana on kill",
+      "ranges": []
+    },
+    {
+      "text": "Culling Strike",
+      "normalized": "culling strike",
+      "ranges": []
+    },
+    {
+      "text": "(30-40)% increased Culling Strike Threshold if you've dealt a Culling Strike Recently",
+      "normalized": "#% increased culling strike threshold if you've dealt a culling strike recently",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

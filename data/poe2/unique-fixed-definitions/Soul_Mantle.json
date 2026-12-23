@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Soul_Mantle",
+  "fetchedAt": "2026-12-23T04:09:56.697Z",
+  "slug": "Soul_Mantle",
+  "unique": "Soul Mantle",
+  "kind": "fixed",
+  "modifierCount": 12,
+  "modifiers": [
+    {
+      "text": "(80-120)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "+75 to Spirit",
+      "normalized": "+75 to spirit",
+      "ranges": []
+    },
+    {
+      "text": "+10 to Strength",
+      "normalized": "+10 to strength",
+      "ranges": []
+    },
+    {
+      "text": "+15 to Intelligence",
+      "normalized": "+15 to intelligence",
+      "ranges": []
+    },
+    {
+      "text": "+1 to maximum number of Summoned Totems",
+      "normalized": "+1 to maximum number of summoned totems",
+      "ranges": []
+    },
+    {
+      "text": "Inflicts a random Curse on you when your Totems die, ignoring Curse limit",
+      "normalized": "inflicts a random curse on you when your totems die, ignoring curse limit",
+      "ranges": []
+    },
+    {
+      "text": "(80-120)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "(30-20)% reduced Totem Life",
+      "normalized": "#% reduced totem life",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+1 to maximum number of Summoned Totems",
+      "normalized": "+1 to maximum number of summoned totems",
+      "ranges": []
+    },
+    {
+      "text": "Inflicts a random Curse on you when your Totems die, ignoring Curse limit",
+      "normalized": "inflicts a random curse on you when your totems die, ignoring curse limit",
+      "ranges": []
+    },
+    {
+      "text": "+10 to Strength",
+      "normalized": "+10 to strength",
+      "ranges": []
+    },
+    {
+      "text": "+15 to Intelligence",
+      "normalized": "+15 to intelligence",
+      "ranges": []
+    }
+  ]
+}

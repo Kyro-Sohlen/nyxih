@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Beetlebite",
+  "fetchedAt": "2026-12-23T04:09:39.731Z",
+  "slug": "Beetlebite",
+  "unique": "Beetlebite",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(15-20)% increased Movement Speed",
+      "normalized": "#% increased movement speed",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(60-120)% increased Evasion and Energy Shield",
+      "normalized": "#% increased evasion and energy shield",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "Adds (5-7) to (10-14) Physical Damage to Attacks",
+      "normalized": "adds # to # physical damage to attacks",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 7
+        },
+        {
+          "min": 10,
+          "max": 14
+        }
+      ]
+    },
+    {
+      "text": "Aggravate Bleeding on Enemies when they Enter your Presence",
+      "normalized": "aggravate bleeding on enemies when they enter your presence",
+      "ranges": []
+    },
+    {
+      "text": "50% chance to Knock Back Bleeding Enemies with Hits",
+      "normalized": "50% chance to knock back bleeding enemies with hits",
+      "ranges": []
+    }
+  ]
+}

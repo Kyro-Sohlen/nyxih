@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Mageblood",
+  "fetchedAt": "2026-12-23T04:11:04.998Z",
+  "slug": "Mageblood",
+  "unique": "Mageblood",
+  "kind": "fixed",
+  "modifierCount": 11,
+  "modifiers": [
+    {
+      "text": "Legacy of Mage's Legacy",
+      "normalized": "legacy of mage's legacy",
+      "ranges": []
+    },
+    {
+      "text": "Legacy of Mage's Legacy",
+      "normalized": "legacy of mage's legacy",
+      "ranges": []
+    },
+    {
+      "text": "Legacy of Mage's Legacy",
+      "normalized": "legacy of mage's legacy",
+      "ranges": []
+    },
+    {
+      "text": "Legacy of Mage's Legacy",
+      "normalized": "legacy of mage's legacy",
+      "ranges": []
+    },
+    {
+      "text": "All Mage's Legacies have (25-50)% increased effect per duplicate Mage's Legacy you have",
+      "normalized": "all mage's legacies have #% increased effect per duplicate mage's legacy you have",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Legacy of Mage's Legacy",
+      "normalized": "legacy of mage's legacy",
+      "ranges": []
+    },
+    {
+      "text": "Legacy of Mage's Legacy",
+      "normalized": "legacy of mage's legacy",
+      "ranges": []
+    },
+    {
+      "text": "Legacy of Mage's Legacy",
+      "normalized": "legacy of mage's legacy",
+      "ranges": []
+    },
+    {
+      "text": "Legacy of Mage's Legacy",
+      "normalized": "legacy of mage's legacy",
+      "ranges": []
+    },
+    {
+      "text": "All Mage's Legacies have (25-50)% increased effect per duplicate Mage's Legacy you have",
+      "normalized": "all mage's legacies have #% increased effect per duplicate mage's legacy you have",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Legacy of Mage's Legacy",
+      "normalized": "legacy of mage's legacy",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Rondel_de_Ezo",
+  "fetchedAt": "2026-12-23T04:11:24.116Z",
+  "slug": "Rondel_de_Ezo",
+  "unique": "Rondel de Ezo",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(50-150)% increased Evasion Rating",
+      "normalized": "#% increased evasion rating",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "5 Life Regeneration per second",
+      "normalized": "5 life regeneration per second",
+      "ranges": []
+    },
+    {
+      "text": "100% increased Block chance against Projectiles",
+      "normalized": "100% increased block chance against projectiles",
+      "ranges": []
+    },
+    {
+      "text": "Curse Enemies with Enfeeble on Block",
+      "normalized": "curse enemies with enfeeble on block",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Painters_Servant",
+  "fetchedAt": "2026-12-23T04:09:22.835Z",
+  "slug": "Painters_Servant",
+  "unique": "Painters Servant",
+  "kind": "fixed",
+  "modifierCount": 11,
+  "modifiers": [
+    {
+      "text": "Gain (5-10)% of Elemental Damage as Extra Fire Damage",
+      "normalized": "gain #% of elemental damage as extra fire damage",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "Gain (5-10)% of Elemental Damage as Extra Lightning Damage",
+      "normalized": "gain #% of elemental damage as extra lightning damage",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "Gain (5-10)% of Elemental Damage as Extra Cold Damage",
+      "normalized": "gain #% of elemental damage as extra cold damage",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "33% of Elemental Damage Converted to Fire Damage",
+      "normalized": "33% of elemental damage converted to fire damage",
+      "ranges": []
+    },
+    {
+      "text": "33% of Elemental Damage Converted to Lightning Damage",
+      "normalized": "33% of elemental damage converted to lightning damage",
+      "ranges": []
+    },
+    {
+      "text": "33% of Elemental Damage Converted to Cold Damage",
+      "normalized": "33% of elemental damage converted to cold damage",
+      "ranges": []
+    },
+    {
+      "text": "Gain (6-15)% of Fire damage as Extra Physical damage",
+      "normalized": "gain #% of fire damage as extra physical damage",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Gain (6-15)% of Lightning damage as Extra Physical damage",
+      "normalized": "gain #% of lightning damage as extra physical damage",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Gain (6-15)% of Cold damage as Extra Physical damage",
+      "normalized": "gain #% of cold damage as extra physical damage",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Physical damage from Hits Contributes to Flammability and Ignite Magnitudes, Freeze Buildup, and Shock Chance",
+      "normalized": "physical damage from hits contributes to flammability and ignite magnitudes, freeze buildup, and shock chance",
+      "ranges": []
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

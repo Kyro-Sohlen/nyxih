@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Eyes_of_the_Runefather",
+  "fetchedAt": "2026-12-23T04:11:30.091Z",
+  "slug": "Eyes_of_the_Runefather",
+  "unique": "Eyes of the Runefather",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(300-400)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 300,
+          "max": 400
+        }
+      ]
+    },
+    {
+      "text": "+(40-50)% to Cold Resistance",
+      "normalized": "+#% to cold resistance",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Off-hand Hits inflict Runefather's Challenge",
+      "normalized": "off-hand hits inflict runefather's challenge",
+      "ranges": []
+    },
+    {
+      "text": "Inflicts Runefather's Challenge on enemies 6 metres in front of you when Raised, no more than once every 2 seconds",
+      "normalized": "inflicts runefather's challenge on enemies 6 metres in front of you when raised, no more than once every 2 seconds",
+      "ranges": []
+    },
+    {
+      "text": "Gain 1 Runefather's Boast per Power of targets affected by Runefather's Challenge you kill",
+      "normalized": "gain 1 runefather's boast per power of targets affected by runefather's challenge you kill",
+      "ranges": []
+    }
+  ]
+}

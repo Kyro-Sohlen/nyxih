@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Northpaw",
+  "fetchedAt": "2026-12-23T04:09:22.512Z",
+  "slug": "Northpaw",
+  "unique": "Northpaw",
+  "kind": "fixed",
+  "modifierCount": 10,
+  "modifiers": [
+    {
+      "text": "+(15-25) to Evasion Rating",
+      "normalized": "+# to evasion rating",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Adds (3-5) to (8-10) Physical Damage to Attacks",
+      "normalized": "adds # to # physical damage to attacks",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 5
+        },
+        {
+          "min": 8,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "(10-15)% increased Critical Damage Bonus",
+      "normalized": "#% increased critical damage bonus",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Base Critical Hit Chance for Attacks with Weapons is 7%",
+      "normalized": "base critical hit chance for attacks with weapons is 7%",
+      "ranges": []
+    },
+    {
+      "text": "Has +2 to Evasion Rating per 2 player levels",
+      "normalized": "has +2 to evasion rating per 2 player levels",
+      "ranges": []
+    },
+    {
+      "text": "Has +1 to maximum Energy Shield per 2 player levels",
+      "normalized": "has +1 to maximum energy shield per 2 player levels",
+      "ranges": []
+    },
+    {
+      "text": "Attacks Gain (11-15)% of Damage as Extra Physical Damage",
+      "normalized": "attacks gain #% of damage as extra physical damage",
+      "ranges": [
+        {
+          "min": 11,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(15-20)% increased Critical Damage Bonus",
+      "normalized": "#% increased critical damage bonus",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(3-6)% to Unarmed Melee Attack Critical Hit Chance",
+      "normalized": "+#% to unarmed melee attack critical hit chance",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

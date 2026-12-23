@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Evergrasping_Ring",
+  "fetchedAt": "2026-12-23T04:10:49.654Z",
+  "slug": "Evergrasping_Ring",
+  "unique": "Evergrasping Ring",
+  "kind": "fixed",
+  "modifierCount": 3,
+  "modifiers": [
+    {
+      "text": "+(60-100) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "Allies in your Presence Gain (15-25)% of Damage as Extra Chaos Damage",
+      "normalized": "allies in your presence gain #% of damage as extra chaos damage",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Enemies in your Presence Gain (6-12)% of Damage as Extra Chaos Damage",
+      "normalized": "enemies in your presence gain #% of damage as extra chaos damage",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 12
+        }
+      ]
+    }
+  ]
+}

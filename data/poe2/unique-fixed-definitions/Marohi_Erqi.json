@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Marohi_Erqi",
+  "fetchedAt": "2026-12-23T04:09:07.564Z",
+  "slug": "Marohi_Erqi",
+  "unique": "Marohi Erqi",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "+150 Strength Requirement",
+      "normalized": "+150 strength requirement",
+      "ranges": []
+    },
+    {
+      "text": "(600-700)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 600,
+          "max": 700
+        }
+      ]
+    },
+    {
+      "text": "(-300--200) to Accuracy Rating",
+      "normalized": "# to accuracy rating",
+      "ranges": [
+        {
+          "min": -300,
+          "max": -200
+        }
+      ]
+    },
+    {
+      "text": "35% reduced Attack Speed",
+      "normalized": "35% reduced attack speed",
+      "ranges": []
+    },
+    {
+      "text": "Causes (40-60)% increased Stun Buildup",
+      "normalized": "causes #% increased stun buildup",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "Heavy Stuns targets with Opening Blows",
+      "normalized": "heavy stuns targets with opening blows",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Snakebite",
+  "fetchedAt": "2026-12-23T04:09:28.239Z",
+  "slug": "Snakebite",
+  "unique": "Snakebite",
+  "kind": "fixed",
+  "modifierCount": 17,
+  "modifiers": [
+    {
+      "text": "(40-60)% increased Evasion Rating",
+      "normalized": "#% increased evasion rating",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "+(7-17)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 7,
+          "max": 17
+        }
+      ]
+    },
+    {
+      "text": "(6-10) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% chance to Poison on Hit",
+      "normalized": "#% chance to poison on hit",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Targets can be affected by +1 of your Poisons at the same time",
+      "normalized": "targets can be affected by +1 of your poisons at the same time",
+      "ranges": []
+    },
+    {
+      "text": "(40-60)% increased Evasion Rating",
+      "normalized": "#% increased evasion rating",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "+(7-17)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 7,
+          "max": 17
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% chance to Poison on Hit",
+      "normalized": "#% chance to poison on hit",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Targets can be affected by +1 of your Poisons at the same time",
+      "normalized": "targets can be affected by +1 of your poisons at the same time",
+      "ranges": []
+    },
+    {
+      "text": "(6-10) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "(10-15)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "+1% to Maximum Chaos Resistance",
+      "normalized": "+1% to maximum chaos resistance",
+      "ranges": []
+    },
+    {
+      "text": "+(7-17)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 7,
+          "max": 17
+        }
+      ]
+    },
+    {
+      "text": "Regenerate (0.5-1.5)% of maximum Life per second",
+      "normalized": "regenerate #% of maximum life per second",
+      "ranges": [
+        {
+          "min": 0.5,
+          "max": 1.5
+        }
+      ]
+    },
+    {
+      "text": "Targets can be affected by two of your Chills at the same time",
+      "normalized": "targets can be affected by two of your chills at the same time",
+      "ranges": []
+    },
+    {
+      "text": "(20-30)% increased Magnitude of Chill you inflict",
+      "normalized": "#% increased magnitude of chill you inflict",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

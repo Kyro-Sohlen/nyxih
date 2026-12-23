@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Sine_Aequo",
+  "fetchedAt": "2026-12-23T04:09:34.966Z",
+  "slug": "Sine_Aequo",
+  "unique": "Sine Aequo",
+  "kind": "fixed",
+  "modifierCount": 9,
+  "modifiers": [
+    {
+      "text": "(10-15)% increased Skill Speed",
+      "normalized": "#% increased skill speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(150-200)% increased Armour, Evasion and Energy Shield",
+      "normalized": "#% increased armour, evasion and energy shield",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "Immobilise enemies at 50% buildup instead of 100%",
+      "normalized": "immobilise enemies at 50% buildup instead of 100%",
+      "ranges": []
+    },
+    {
+      "text": "(30-50)% increased Damage against Immobilised Enemies",
+      "normalized": "#% increased damage against immobilised enemies",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "(15-20)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(15-25)% increased Attack Speed if you've dealt a Critical Hit Recently",
+      "normalized": "#% increased attack speed if you've dealt a critical hit recently",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "(25-35)% Surpassing chance per enemy Power to gain Mountain's Teachings on Immobilising an enemy if you have the [AscendancyMonk1Notable6|Way of the Mountain] Ascendancy Passive Skill",
+      "normalized": "#% surpassing chance per enemy power to gain mountain's teachings on immobilising an enemy if you have the [ascendancymonk1notable6|way of the mountain] ascendancy passive skill",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 35
+        }
+      ]
+    },
+    {
+      "text": "Immobilise enemies at 50% buildup instead of 100%",
+      "normalized": "immobilise enemies at 50% buildup instead of 100%",
+      "ranges": []
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

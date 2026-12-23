@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Hand_of_Weeping_Black",
+  "fetchedAt": "2026-12-23T04:09:08.841Z",
+  "slug": "Hand_of_Weeping_Black",
+  "unique": "Hand of Weeping Black",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "Has No Spirit",
+      "normalized": "has no spirit",
+      "ranges": []
+    },
+    {
+      "text": "Allies in your Presence deal (6-10) to (12-17) added Attack Physical Damage",
+      "normalized": "allies in your presence deal # to # added attack physical damage",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 10
+        },
+        {
+          "min": 12,
+          "max": 17
+        }
+      ]
+    },
+    {
+      "text": "Raise Zombie does not Consume a Corpse or Power Charge",
+      "normalized": "raise zombie does not consume a corpse or power charge",
+      "ranges": []
+    },
+    {
+      "text": "Take Physical Damage equal to 20% of your maximum Life plus maximum Energy Shield when you Raise a Zombie",
+      "normalized": "take physical damage equal to 20% of your maximum life plus maximum energy shield when you raise a zombie",
+      "ranges": []
+    },
+    {
+      "text": "Raised Zombies are always empowered",
+      "normalized": "raised zombies are always empowered",
+      "ranges": []
+    },
+    {
+      "text": "Raised Zombies have infinite Duration",
+      "normalized": "raised zombies have infinite duration",
+      "ranges": []
+    }
+  ]
+}

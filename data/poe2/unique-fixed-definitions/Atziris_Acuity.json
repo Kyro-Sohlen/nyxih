@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Atziris_Acuity",
+  "fetchedAt": "2026-12-23T04:09:27.917Z",
+  "slug": "Atziris_Acuity",
+  "unique": "Atziris Acuity",
+  "kind": "fixed",
+  "modifierCount": 15,
+  "modifiers": [
+    {
+      "text": "(150-200)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "+(100-150) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "Leech 10% of Physical Attack Damage as Life",
+      "normalized": "leech 10% of physical attack damage as life",
+      "ranges": []
+    },
+    {
+      "text": "10% of Physical damage dealt by your Hits causes Blood Loss",
+      "normalized": "10% of physical damage dealt by your hits causes blood loss",
+      "ranges": []
+    },
+    {
+      "text": "Vaal Pact",
+      "normalized": "vaal pact",
+      "ranges": []
+    },
+    {
+      "text": "(150-200)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "+(100-150) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "10% of Physical damage dealt by your Hits causes Blood Loss",
+      "normalized": "10% of physical damage dealt by your hits causes blood loss",
+      "ranges": []
+    },
+    {
+      "text": "(20-25)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "(15-12)% less damage taken while on Low Life",
+      "normalized": "#% less damage taken while on low life",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "text": "Leech (13-17)% of Physical Attack Damage as Life",
+      "normalized": "leech #% of physical attack damage as life",
+      "ranges": [
+        {
+          "min": 13,
+          "max": 17
+        }
+      ]
+    },
+    {
+      "text": "Leech Life (25-20)% slower",
+      "normalized": "leech life #% slower",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "10% of Physical damage dealt by your Hits causes Blood Loss",
+      "normalized": "10% of physical damage dealt by your hits causes blood loss",
+      "ranges": []
+    },
+    {
+      "text": "Eternal Youth",
+      "normalized": "eternal youth",
+      "ranges": []
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

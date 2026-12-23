@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Cowards_Legacy",
+  "fetchedAt": "2026-12-23T04:11:01.560Z",
+  "slug": "Cowards_Legacy",
+  "unique": "Cowards Legacy",
+  "kind": "fixed",
+  "modifierCount": 10,
+  "modifiers": [
+    {
+      "text": "5% increased Movement Speed",
+      "normalized": "5% increased movement speed",
+      "ranges": []
+    },
+    {
+      "text": "(-20--10) to Strength",
+      "normalized": "# to strength",
+      "ranges": [
+        {
+          "min": -20,
+          "max": -10
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(30-40)% increased Life and Mana Recovery from Flasks",
+      "normalized": "#% increased life and mana recovery from flasks",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "You are Cursed with Despair",
+      "normalized": "you are cursed with despair",
+      "ranges": []
+    },
+    {
+      "text": "You count as on Low Life",
+      "normalized": "you count as on low life",
+      "ranges": []
+    },
+    {
+      "text": "(30-40)% increased Life and Mana Recovery from Flasks",
+      "normalized": "#% increased life and mana recovery from flasks",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "(-20--10) to Strength",
+      "normalized": "# to strength",
+      "ranges": [
+        {
+          "min": -20,
+          "max": -10
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "You are considered on Low Life while at 75% of maximum Life or below instead",
+      "normalized": "you are considered on low life while at 75% of maximum life or below instead",
+      "ranges": []
+    }
+  ]
+}

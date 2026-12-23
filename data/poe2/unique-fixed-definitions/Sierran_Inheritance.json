@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Sierran_Inheritance",
+  "fetchedAt": "2026-12-23T04:09:51.272Z",
+  "slug": "Sierran_Inheritance",
+  "unique": "Sierran Inheritance",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(50-80)% increased Evasion and Energy Shield",
+      "normalized": "#% increased evasion and energy shield",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "-15% to Cold Resistance",
+      "normalized": "-15% to cold resistance",
+      "ranges": []
+    },
+    {
+      "text": "+(30-40)% to Lightning Resistance",
+      "normalized": "+#% to lightning resistance",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "(15-30)% increased Energy Shield Recharge Rate",
+      "normalized": "#% increased energy shield recharge rate",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "All Damage taken from Hits Contributes to Magnitude of Chill inflicted on you",
+      "normalized": "all damage taken from hits contributes to magnitude of chill inflicted on you",
+      "ranges": []
+    },
+    {
+      "text": "The Effect of Chill on you is reversed",
+      "normalized": "the effect of chill on you is reversed",
+      "ranges": []
+    }
+  ]
+}

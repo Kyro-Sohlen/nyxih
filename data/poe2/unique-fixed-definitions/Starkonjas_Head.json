@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Starkonjas_Head",
+  "fetchedAt": "2026-12-23T04:10:23.501Z",
+  "slug": "Starkonjas_Head",
+  "unique": "Starkonjas Head",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(100-200)% increased Evasion Rating",
+      "normalized": "#% increased evasion rating",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "(15-25)% increased Critical Hit Chance",
+      "normalized": "#% increased critical hit chance",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "+(30-40) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "150% increased Global Evasion Rating when on Low Life",
+      "normalized": "150% increased global evasion rating when on low life",
+      "ranges": []
+    },
+    {
+      "text": "15% of Damage from Hits is taken from your Damageable Companion's Life before you",
+      "normalized": "15% of damage from hits is taken from your damageable companion's life before you",
+      "ranges": []
+    }
+  ]
+}

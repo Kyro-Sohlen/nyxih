@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Soul_Tether",
+  "fetchedAt": "2026-12-23T04:10:59.616Z",
+  "slug": "Soul_Tether",
+  "unique": "Soul Tether",
+  "kind": "fixed",
+  "modifierCount": 8,
+  "modifiers": [
+    {
+      "text": "+(40-60) to maximum Energy Shield",
+      "normalized": "+# to maximum energy shield",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "You lose 5% of maximum Energy Shield per second",
+      "normalized": "you lose 5% of maximum energy shield per second",
+      "ranges": []
+    },
+    {
+      "text": "Excess Life Recovery from Leech is applied to Energy Shield",
+      "normalized": "excess life recovery from leech is applied to energy shield",
+      "ranges": []
+    },
+    {
+      "text": "+(20-30) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "You lose 5% of maximum Energy Shield per second",
+      "normalized": "you lose 5% of maximum energy shield per second",
+      "ranges": []
+    },
+    {
+      "text": "+(40-60) to maximum Energy Shield",
+      "normalized": "+# to maximum energy shield",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "Excess Life Recovery from Leech is applied to Energy Shield",
+      "normalized": "excess life recovery from leech is applied to energy shield",
+      "ranges": []
+    }
+  ]
+}

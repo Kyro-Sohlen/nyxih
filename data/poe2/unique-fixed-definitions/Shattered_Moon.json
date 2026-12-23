@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Shattered_Moon",
+  "fetchedAt": "2026-12-23T04:08:47.058Z",
+  "slug": "Shattered_Moon",
+  "unique": "Shattered Moon",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "Trigger Blood Moon Crystals on Hitting a Bleeding and Frozen target",
+      "normalized": "trigger blood moon crystals on hitting a bleeding and frozen target",
+      "ranges": []
+    },
+    {
+      "text": "(51-63)% more Spell Cold Damage",
+      "normalized": "#% more spell cold damage",
+      "ranges": [
+        {
+          "min": 51,
+          "max": 63
+        }
+      ]
+    },
+    {
+      "text": "(25-50)% chance to inflict Bleeding on Critical Hit with Spells",
+      "normalized": "#% chance to inflict bleeding on critical hit with spells",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Cold Damage also Contributes to Bleeding Magnitude",
+      "normalized": "cold damage also contributes to bleeding magnitude",
+      "ranges": []
+    },
+    {
+      "text": "Aggravate Bleeding on targets you Freeze",
+      "normalized": "aggravate bleeding on targets you freeze",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Grand_Project",
+  "fetchedAt": "2026-12-23T04:11:26.378Z",
+  "slug": "The_Grand_Project",
+  "unique": "The Grand Project",
+  "kind": "fixed",
+  "modifierCount": 1,
+  "modifiers": [
+    {
+      "text": "Can only be applied to Precursor Tower Maps Completing the Tower makes all nearby Maps accessible",
+      "normalized": "can only be applied to precursor tower maps completing the tower makes all nearby maps accessible",
+      "ranges": []
+    }
+  ]
+}

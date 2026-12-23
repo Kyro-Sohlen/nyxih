@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Xophs_Blood",
+  "fetchedAt": "2026-12-23T04:10:33.205Z",
+  "slug": "Xophs_Blood",
+  "unique": "Xophs Blood",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(10-20)% increased maximum Life",
+      "normalized": "#% increased maximum life",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(50-100)% to Fire Resistance",
+      "normalized": "+#% to fire resistance",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "(10-20)% of Non-Fire Damage is taken as Fire damage",
+      "normalized": "#% of non-fire damage is taken as fire damage",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Enemies in your Presence have -25% to Fire Resistance",
+      "normalized": "enemies in your presence have -25% to fire resistance",
+      "ranges": []
+    },
+    {
+      "text": "Avatar of Fire",
+      "normalized": "avatar of fire",
+      "ranges": []
+    }
+  ]
+}

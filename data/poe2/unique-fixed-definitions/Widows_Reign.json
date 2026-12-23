@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Widows_Reign",
+  "fetchedAt": "2026-12-23T04:09:58.925Z",
+  "slug": "Widows_Reign",
+  "unique": "Widows Reign",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(100-150)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "+(100-150) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "+(17-23)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 17,
+          "max": 23
+        }
+      ]
+    },
+    {
+      "text": "+(200-300) to Ailment Threshold",
+      "normalized": "+# to ailment threshold",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "Life that would be lost by taking Damage is instead Reserved until you take no Damage to Life for 3 seconds",
+      "normalized": "life that would be lost by taking damage is instead reserved until you take no damage to life for 3 seconds",
+      "ranges": []
+    }
+  ]
+}

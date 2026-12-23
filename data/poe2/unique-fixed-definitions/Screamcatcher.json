@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Screamcatcher",
+  "fetchedAt": "2026-12-23T04:09:00.116Z",
+  "slug": "Screamcatcher",
+  "unique": "Screamcatcher",
+  "kind": "fixed",
+  "modifierCount": 8,
+  "modifiers": [
+    {
+      "text": "(83-97)% more Spell Damage",
+      "normalized": "#% more spell damage",
+      "ranges": [
+        {
+          "min": 83,
+          "max": 97
+        }
+      ]
+    },
+    {
+      "text": "+30 to Intelligence",
+      "normalized": "+30 to intelligence",
+      "ranges": []
+    },
+    {
+      "text": "+3 to Level of all Physical Spell Skills",
+      "normalized": "+3 to level of all physical spell skills",
+      "ranges": []
+    },
+    {
+      "text": "Debuffs you inflict have (20-30)% increased Slow Magnitude",
+      "normalized": "debuffs you inflict have #% increased slow magnitude",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Deal no Elemental Damage",
+      "normalized": "deal no elemental damage",
+      "ranges": []
+    },
+    {
+      "text": "Enemies Pinned by you are Pacified",
+      "normalized": "enemies pinned by you are pacified",
+      "ranges": []
+    },
+    {
+      "text": "50% increased Pin Buildup",
+      "normalized": "50% increased pin buildup",
+      "ranges": []
+    },
+    {
+      "text": "Trigger Eternal Screams when you Pin a target",
+      "normalized": "trigger eternal screams when you pin a target",
+      "ranges": []
+    }
+  ]
+}

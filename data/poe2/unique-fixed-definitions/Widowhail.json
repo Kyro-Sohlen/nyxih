@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Widowhail",
+  "fetchedAt": "2026-12-23T04:08:53.705Z",
+  "slug": "Widowhail",
+  "unique": "Widowhail",
+  "kind": "fixed",
+  "modifierCount": 1,
+  "modifiers": [
+    {
+      "text": "(150-250)% increased bonuses gained from Equipped Quiver",
+      "normalized": "#% increased bonuses gained from equipped quiver",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 250
+        }
+      ]
+    }
+  ]
+}

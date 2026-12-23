@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Fixation_of_Yix",
+  "fetchedAt": "2026-12-23T04:10:37.094Z",
+  "slug": "Fixation_of_Yix",
+  "unique": "Fixation of Yix",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "+100 to maximum Life",
+      "normalized": "+100 to maximum life",
+      "ranges": []
+    },
+    {
+      "text": "Allies in your Presence have (30-50)% increased Critical Hit Chance",
+      "normalized": "allies in your presence have #% increased critical hit chance",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Allies in your Presence have (30-50)% increased Critical Damage Bonus",
+      "normalized": "allies in your presence have #% increased critical damage bonus",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Allies in your Presence have (10-20)% increased Attack Speed",
+      "normalized": "allies in your presence have #% increased attack speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Allies in your Presence have (10-20)% increased Cast Speed",
+      "normalized": "allies in your presence have #% increased cast speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "50% reduced Presence Area of Effect",
+      "normalized": "50% reduced presence area of effect",
+      "ranges": []
+    }
+  ]
+}

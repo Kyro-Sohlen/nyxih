@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Horrors_Flight",
+  "fetchedAt": "2026-12-23T04:09:34.331Z",
+  "slug": "Horrors_Flight",
+  "unique": "Horrors Flight",
+  "kind": "fixed",
+  "modifierCount": 17,
+  "modifiers": [
+    {
+      "text": "(200-300)% increased Evasion Rating",
+      "normalized": "#% increased evasion rating",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "(7-17)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 7,
+          "max": 17
+        }
+      ]
+    },
+    {
+      "text": "+(13-23) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 13,
+          "max": 23
+        }
+      ]
+    },
+    {
+      "text": "Adds (19-23) to (31-37) Chaos Damage to Attacks",
+      "normalized": "adds # to # chaos damage to attacks",
+      "ranges": [
+        {
+          "min": 19,
+          "max": 23
+        },
+        {
+          "min": 31,
+          "max": 37
+        }
+      ]
+    },
+    {
+      "text": "Gain 1 Fear Incarnate when you Cull a target",
+      "normalized": "gain 1 fear incarnate when you cull a target",
+      "ranges": []
+    },
+    {
+      "text": "(200-300)% increased Evasion Rating",
+      "normalized": "#% increased evasion rating",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "(7-17)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 7,
+          "max": 17
+        }
+      ]
+    },
+    {
+      "text": "+(13-23) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 13,
+          "max": 23
+        }
+      ]
+    },
+    {
+      "text": "Adds (19-23) to (31-37) Chaos Damage to Attacks",
+      "normalized": "adds # to # chaos damage to attacks",
+      "ranges": [
+        {
+          "min": 19,
+          "max": 23
+        },
+        {
+          "min": 31,
+          "max": 37
+        }
+      ]
+    },
+    {
+      "text": "Gain 1 Fear Incarnate when you Cull a target",
+      "normalized": "gain 1 fear incarnate when you cull a target",
+      "ranges": []
+    },
+    {
+      "text": "Raven-Touched",
+      "normalized": "raven-touched",
+      "ranges": []
+    },
+    {
+      "text": "(20-25)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Attacks Gain (17-23)% of Damage as extra Chaos Damage",
+      "normalized": "attacks gain #% of damage as extra chaos damage",
+      "ranges": [
+        {
+          "min": 17,
+          "max": 23
+        }
+      ]
+    },
+    {
+      "text": "(10-20)% chance to gain Onslaught for 4 seconds on Hit",
+      "normalized": "#% chance to gain onslaught for 4 seconds on hit",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(25-35)% Surpassing chance to fire an additional Projectile",
+      "normalized": "+#% surpassing chance to fire an additional projectile",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 35
+        }
+      ]
+    },
+    {
+      "text": "Gain 1 Fear Overwhelming when you Cull a target",
+      "normalized": "gain 1 fear overwhelming when you cull a target",
+      "ranges": []
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

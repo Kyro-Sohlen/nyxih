@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Vestige_of_Darkness",
+  "fetchedAt": "2026-12-23T04:10:28.030Z",
+  "slug": "Vestige_of_Darkness",
+  "unique": "Vestige of Darkness",
+  "kind": "fixed",
+  "modifierCount": 19,
+  "modifiers": [
+    {
+      "text": "(150-200)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Strength and Intelligence",
+      "normalized": "+# to strength and intelligence",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Physical damage from Hits Contributes to Chill Magnitude and Freeze Buildup",
+      "normalized": "physical damage from hits contributes to chill magnitude and freeze buildup",
+      "ranges": []
+    },
+    {
+      "text": "Enemies in your Presence are Blinded",
+      "normalized": "enemies in your presence are blinded",
+      "ranges": []
+    },
+    {
+      "text": "The Bodach haunts your Presence",
+      "normalized": "the bodach haunts your presence",
+      "ranges": []
+    },
+    {
+      "text": "the wendigo manifestation delay randomisation ms [500]",
+      "normalized": "the wendigo manifestation delay randomisation ms [500]",
+      "ranges": []
+    },
+    {
+      "text": "the wendigo manifests +% faster per enemy power in your presence [5]",
+      "normalized": "the wendigo manifests +% faster per enemy power in your presence [5]",
+      "ranges": []
+    },
+    {
+      "text": "Deals 11871 to 17807 Physical Damage",
+      "normalized": "deals 11871 to 17807 physical damage",
+      "ranges": []
+    },
+    {
+      "text": "is area damage [1]",
+      "normalized": "is area damage [1]",
+      "ranges": []
+    },
+    {
+      "text": "Deals 11871 to 17807 Physical Damage",
+      "normalized": "deals 11871 to 17807 physical damage",
+      "ranges": []
+    },
+    {
+      "text": "is area damage [1]",
+      "normalized": "is area damage [1]",
+      "ranges": []
+    },
+    {
+      "text": "Deals 11871 to 17807 Physical Damage",
+      "normalized": "deals 11871 to 17807 physical damage",
+      "ranges": []
+    },
+    {
+      "text": "is area damage [1]",
+      "normalized": "is area damage [1]",
+      "ranges": []
+    },
+    {
+      "text": "Deals 23742 to 35613 Physical Damage",
+      "normalized": "deals 23742 to 35613 physical damage",
+      "ranges": []
+    },
+    {
+      "text": "is area damage [1]",
+      "normalized": "is area damage [1]",
+      "ranges": []
+    },
+    {
+      "text": "Deals 17807 to 26710 Physical Damage",
+      "normalized": "deals 17807 to 26710 physical damage",
+      "ranges": []
+    },
+    {
+      "text": "is area damage [1]",
+      "normalized": "is area damage [1]",
+      "ranges": []
+    },
+    {
+      "text": "Deals 29678 to 44516 Physical Damage",
+      "normalized": "deals 29678 to 44516 physical damage",
+      "ranges": []
+    },
+    {
+      "text": "is area damage [1]",
+      "normalized": "is area damage [1]",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Prism_Guardian",
+  "fetchedAt": "2026-12-23T04:11:32.683Z",
+  "slug": "Prism_Guardian",
+  "unique": "Prism Guardian",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(150-200)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "+50 to Spirit",
+      "normalized": "+50 to spirit",
+      "ranges": []
+    },
+    {
+      "text": "+(20-30) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+(10-20)% to all Elemental Resistances",
+      "normalized": "+#% to all elemental resistances",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "1% increased Spirit Reservation Efficiency of Buff Skills per 100 Maximum Life",
+      "normalized": "1% increased spirit reservation efficiency of buff skills per 100 maximum life",
+      "ranges": []
+    }
+  ]
+}

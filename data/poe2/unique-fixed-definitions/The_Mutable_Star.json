@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Mutable_Star",
+  "fetchedAt": "2026-12-23T04:09:59.241Z",
+  "slug": "The_Mutable_Star",
+  "unique": "The Mutable Star",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(100-150)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "(50-100)% increased Energy Shield Recharge Rate",
+      "normalized": "#% increased energy shield recharge rate",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "(25-35) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 35
+        }
+      ]
+    },
+    {
+      "text": "(50-30)% reduced Duration of Bleeding on You",
+      "normalized": "#% reduced duration of bleeding on you",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(30-50)% reduced Ignite Duration on you",
+      "normalized": "#% reduced ignite duration on you",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Defend against Hits as though you had 1% more Armour per 1% current Energy Shield",
+      "normalized": "defend against hits as though you had 1% more armour per 1% current energy shield",
+      "ranges": []
+    }
+  ]
+}

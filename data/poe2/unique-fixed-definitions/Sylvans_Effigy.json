@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Sylvans_Effigy",
+  "fetchedAt": "2026-12-23T04:09:09.159Z",
+  "slug": "Sylvans_Effigy",
+  "unique": "Sylvans Effigy",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(50-75)% increased Spirit",
+      "normalized": "#% increased spirit",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 75
+        }
+      ]
+    },
+    {
+      "text": "Allies in your Presence Regenerate (50-100) Life per second",
+      "normalized": "allies in your presence regenerate # life per second",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(6-12) to all Attributes",
+      "normalized": "+# to all attributes",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "text": "Companions deal (50-100)% increased damage to your Marked targets",
+      "normalized": "companions deal #% increased damage to your marked targets",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "You can have any number of Companions of different types",
+      "normalized": "you can have any number of companions of different types",
+      "ranges": []
+    },
+    {
+      "text": "discipline art variation [1]",
+      "normalized": "discipline art variation [1]",
+      "ranges": []
+    }
+  ]
+}

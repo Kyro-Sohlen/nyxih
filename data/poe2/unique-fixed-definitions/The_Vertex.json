@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Vertex",
+  "fetchedAt": "2026-12-23T04:10:18.076Z",
+  "slug": "The_Vertex",
+  "unique": "The Vertex",
+  "kind": "fixed",
+  "modifierCount": 14,
+  "modifiers": [
+    {
+      "text": "Has no Attribute Requirements",
+      "normalized": "has no attribute requirements",
+      "ranges": []
+    },
+    {
+      "text": "(100-150)% increased Evasion and Energy Shield",
+      "normalized": "#% increased evasion and energy shield",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Critical Hit Chance",
+      "normalized": "#% increased critical hit chance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+(13-17)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 13,
+          "max": 17
+        }
+      ]
+    },
+    {
+      "text": "Skill Gems have no Attribute Requirements",
+      "normalized": "skill gems have no attribute requirements",
+      "ranges": []
+    },
+    {
+      "text": "Has no Attribute Requirements",
+      "normalized": "has no attribute requirements",
+      "ranges": []
+    },
+    {
+      "text": "(100-150)% increased Evasion and Energy Shield",
+      "normalized": "#% increased evasion and energy shield",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Critical Hit Chance",
+      "normalized": "#% increased critical hit chance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+(13-17)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 13,
+          "max": 17
+        }
+      ]
+    },
+    {
+      "text": "Equipment has no Attribute Requirements",
+      "normalized": "equipment has no attribute requirements",
+      "ranges": []
+    },
+    {
+      "text": "(20-30)% increased Critical Hit Chance",
+      "normalized": "#% increased critical hit chance",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+(13-17)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 13,
+          "max": 17
+        }
+      ]
+    },
+    {
+      "text": "(100-150)% increased Evasion and Energy Shield",
+      "normalized": "#% increased evasion and energy shield",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "Equipment and Skill Gems have 50% reduced Attribute Requirements",
+      "normalized": "equipment and skill gems have 50% reduced attribute requirements",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Devouring_Diadem",
+  "fetchedAt": "2026-12-23T04:10:12.631Z",
+  "slug": "The_Devouring_Diadem",
+  "unique": "The Devouring Diadem",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(60-100)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(40-60) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to Intelligence",
+      "normalized": "+# to intelligence",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "+(13-19)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 13,
+          "max": 19
+        }
+      ]
+    },
+    {
+      "text": "Every 3 seconds, Consume a nearby Corpse to Recover 20% of maximum Life",
+      "normalized": "every 3 seconds, consume a nearby corpse to recover 20% of maximum life",
+      "ranges": []
+    }
+  ]
+}

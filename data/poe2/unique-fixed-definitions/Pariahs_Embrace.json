@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Pariahs_Embrace",
+  "fetchedAt": "2026-12-23T04:09:53.184Z",
+  "slug": "Pariahs_Embrace",
+  "unique": "Pariahs Embrace",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(50-80)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "+50 to Spirit",
+      "normalized": "+50 to spirit",
+      "ranges": []
+    },
+    {
+      "text": "+(10-15) to all Attributes",
+      "normalized": "+# to all attributes",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(10-15) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "(20-40)% increased Mana Cost Efficiency",
+      "normalized": "#% increased mana cost efficiency",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 40
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Daressos_Defiance",
+  "fetchedAt": "2026-12-23T04:10:03.710Z",
+  "slug": "Daressos_Defiance",
+  "unique": "Daressos Defiance",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(120-160)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 120,
+          "max": 160
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to Strength and Dexterity",
+      "normalized": "+# to strength and dexterity",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Gain 1 Daresso's Dance whenever you Consume a Frenzy Charge",
+      "normalized": "gain 1 daresso's dance whenever you consume a frenzy charge",
+      "ranges": []
+    },
+    {
+      "text": "Lose 1 Daresso's Dance when you take damage from a Hit",
+      "normalized": "lose 1 daresso's dance when you take damage from a hit",
+      "ranges": []
+    },
+    {
+      "text": "+5% of Armour also applies to Elemental Damage per 5% Chance to Deflect that Hit",
+      "normalized": "+5% of armour also applies to elemental damage per 5% chance to deflect that hit",
+      "ranges": []
+    }
+  ]
+}

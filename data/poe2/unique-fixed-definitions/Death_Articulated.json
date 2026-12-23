@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Death_Articulated",
+  "fetchedAt": "2026-12-23T04:09:33.682Z",
+  "slug": "Death_Articulated",
+  "unique": "Death Articulated",
+  "kind": "fixed",
+  "modifierCount": 14,
+  "modifiers": [
+    {
+      "text": "(100-150)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "(5-10)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "+(17-23)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 17,
+          "max": 23
+        }
+      ]
+    },
+    {
+      "text": "Lose 5% of maximum Life per second",
+      "normalized": "lose 5% of maximum life per second",
+      "ranges": []
+    },
+    {
+      "text": "Regenerate 5 Rage per second",
+      "normalized": "regenerate 5 rage per second",
+      "ranges": []
+    },
+    {
+      "text": "No Inherent loss of Rage",
+      "normalized": "no inherent loss of rage",
+      "ranges": []
+    },
+    {
+      "text": "(15-20)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(10-15)% chance to gain Onslaught for 4 seconds on Hit",
+      "normalized": "#% chance to gain onslaught for 4 seconds on hit",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "+2% to Maximum Chaos Resistance",
+      "normalized": "+2% to maximum chaos resistance",
+      "ranges": []
+    },
+    {
+      "text": "+(17-23)% to Chaos Resistance",
+      "normalized": "+#% to chaos resistance",
+      "ranges": [
+        {
+          "min": 17,
+          "max": 23
+        }
+      ]
+    },
+    {
+      "text": "Regenerate 5 Rage per second",
+      "normalized": "regenerate 5 rage per second",
+      "ranges": []
+    },
+    {
+      "text": "Lose 5% of maximum Mana per Second",
+      "normalized": "lose 5% of maximum mana per second",
+      "ranges": []
+    },
+    {
+      "text": "No Inherent loss of Rage",
+      "normalized": "no inherent loss of rage",
+      "ranges": []
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

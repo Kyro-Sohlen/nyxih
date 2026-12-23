@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Hallowed_Monarch",
+  "fetchedAt": "2026-12-23T04:10:25.440Z",
+  "slug": "The_Hallowed_Monarch",
+  "unique": "The Hallowed Monarch",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(150-200)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "+(10-15) to all Attributes",
+      "normalized": "+# to all attributes",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "+(10-15)% to all Elemental Resistances",
+      "normalized": "+#% to all elemental resistances",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "50% increased Light Radius",
+      "normalized": "50% increased light radius",
+      "ranges": []
+    },
+    {
+      "text": "On Killing a Rare monster, a random Linked Minion gains its Modifiers for 60 seconds",
+      "normalized": "on killing a rare monster, a random linked minion gains its modifiers for 60 seconds",
+      "ranges": []
+    }
+  ]
+}

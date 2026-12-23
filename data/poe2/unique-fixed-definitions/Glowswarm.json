@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Glowswarm",
+  "fetchedAt": "2026-12-23T04:10:42.571Z",
+  "slug": "Glowswarm",
+  "unique": "Glowswarm",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "+(40-60) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Flask Mana Recovery rate",
+      "normalized": "#% increased flask mana recovery rate",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Mana Flasks gain (0.3-0.5) charges per Second",
+      "normalized": "mana flasks gain # charges per second",
+      "ranges": [
+        {
+          "min": 0.3,
+          "max": 0.5
+        }
+      ]
+    },
+    {
+      "text": "Using a Mana Flask grants Guard equal to 100% of Flask's recovery amount for 4 seconds",
+      "normalized": "using a mana flask grants guard equal to 100% of flask's recovery amount for 4 seconds",
+      "ranges": []
+    }
+  ]
+}

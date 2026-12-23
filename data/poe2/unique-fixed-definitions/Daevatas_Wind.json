@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Daevatas_Wind",
+  "fetchedAt": "2026-12-23T04:09:15.848Z",
+  "slug": "Daevatas_Wind",
+  "unique": "Daevatas Wind",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "Adds (10-15) to (21-26) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        },
+        {
+          "min": 21,
+          "max": 26
+        }
+      ]
+    },
+    {
+      "text": "+100 to Evasion Rating",
+      "normalized": "+100 to evasion rating",
+      "ranges": []
+    },
+    {
+      "text": "(10-20)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(30-60)% increased Melee Damage if you've dealt a Projectile Attack Hit in the past eight seconds",
+      "normalized": "#% increased melee damage if you've dealt a projectile attack hit in the past eight seconds",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "(30-60)% increased Projectile Damage if you've dealt a Melee Hit in the past eight seconds",
+      "normalized": "#% increased projectile damage if you've dealt a melee hit in the past eight seconds",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 60
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Siegebreaker",
+  "fetchedAt": "2026-12-23T04:11:01.227Z",
+  "slug": "Siegebreaker",
+  "unique": "Siegebreaker",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(60-100) to maximum Life",
+      "normalized": "+# to maximum life",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Minions have (20-30)% increased maximum Life",
+      "normalized": "minions have #% increased maximum life",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Minions Regenerate (1-2)% of maximum Life per second",
+      "normalized": "minions regenerate #% of maximum life per second",
+      "ranges": [
+        {
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "text": "-1.5 seconds to Minion Revival timer when you cast Bunkerbuster",
+      "normalized": "-1.5 seconds to minion revival timer when you cast bunkerbuster",
+      "ranges": []
+    }
+  ]
+}

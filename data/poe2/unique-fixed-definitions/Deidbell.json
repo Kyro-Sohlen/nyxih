@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Deidbell",
+  "fetchedAt": "2026-12-23T04:10:17.432Z",
+  "slug": "Deidbell",
+  "unique": "Deidbell",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(60-100)% increased Armour",
+      "normalized": "#% increased armour",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(10-20) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(20-30)% increased Warcry Speed",
+      "normalized": "#% increased warcry speed",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Warcries Explode Corpses dealing 10% of their Life as Physical Damage",
+      "normalized": "warcries explode corpses dealing 10% of their life as physical damage",
+      "ranges": []
+    },
+    {
+      "text": "Warcry Skills have (20-30)% increased Area of Effect",
+      "normalized": "warcry skills have #% increased area of effect",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Seskes_Spoon",
+  "fetchedAt": "2026-12-23T04:08:43.526Z",
+  "slug": "Seskes_Spoon",
+  "unique": "Seskes Spoon",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "Adds (6-9) to (11-16) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 9
+        },
+        {
+          "min": 11,
+          "max": 16
+        }
+      ]
+    },
+    {
+      "text": "+8% to Critical Hit Chance",
+      "normalized": "+8% to critical hit chance",
+      "ranges": []
+    },
+    {
+      "text": "100% increased Critical Hit chance with Ambushing Skills",
+      "normalized": "100% increased critical hit chance with ambushing skills",
+      "ranges": []
+    },
+    {
+      "text": "Hits Daze enemies that are on full life",
+      "normalized": "hits daze enemies that are on full life",
+      "ranges": []
+    },
+    {
+      "text": "Recover (22-33) Mana when you Kill an Enemy with a Critical Hit",
+      "normalized": "recover # mana when you kill an enemy with a critical hit",
+      "ranges": [
+        {
+          "min": 22,
+          "max": 33
+        }
+      ]
+    }
+  ]
+}

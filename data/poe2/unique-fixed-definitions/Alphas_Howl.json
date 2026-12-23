@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Alphas_Howl",
+  "fetchedAt": "2026-12-23T04:10:26.408Z",
+  "slug": "Alphas_Howl",
+  "unique": "Alphas Howl",
+  "kind": "fixed",
+  "modifierCount": 8,
+  "modifiers": [
+    {
+      "text": "(80-100)% increased Evasion Rating",
+      "normalized": "#% increased evasion rating",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+60 to Spirit",
+      "normalized": "+60 to spirit",
+      "ranges": []
+    },
+    {
+      "text": "+(50-75)% to Cold Resistance",
+      "normalized": "+#% to cold resistance",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 75
+        }
+      ]
+    },
+    {
+      "text": "Presence Radius is doubled",
+      "normalized": "presence radius is doubled",
+      "ranges": []
+    },
+    {
+      "text": "Packleader",
+      "normalized": "packleader",
+      "ranges": []
+    },
+    {
+      "text": "can have unlimited pack companions [1]",
+      "normalized": "can have unlimited pack companions [1]",
+      "ranges": []
+    },
+    {
+      "text": "pack companion damage +% final per parent melee attack [6]",
+      "normalized": "pack companion damage +% final per parent melee attack [6]",
+      "ranges": []
+    },
+    {
+      "text": "pack companion damage +% final per parent melee attack max [30]",
+      "normalized": "pack companion damage +% final per parent melee attack max [30]",
+      "ranges": []
+    }
+  ]
+}

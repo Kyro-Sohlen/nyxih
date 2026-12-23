@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Controlled_Metamorphosis",
+  "fetchedAt": "2026-12-23T04:11:14.964Z",
+  "slug": "Controlled_Metamorphosis",
+  "unique": "Controlled Metamorphosis",
+  "kind": "fixed",
+  "modifierCount": 3,
+  "modifiers": [
+    {
+      "text": "Only affects Passives in Medium-Large Ring",
+      "normalized": "only affects passives in medium-large ring",
+      "ranges": []
+    },
+    {
+      "text": "Passives in Radius can be Allocated without being connected to your tree",
+      "normalized": "passives in radius can be allocated without being connected to your tree",
+      "ranges": []
+    },
+    {
+      "text": "(-20--5)% to all Elemental Resistances",
+      "normalized": "#% to all elemental resistances",
+      "ranges": [
+        {
+          "min": -20,
+          "max": -5
+        }
+      ]
+    }
+  ]
+}

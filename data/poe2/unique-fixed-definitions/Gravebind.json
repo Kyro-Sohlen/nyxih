@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Gravebind",
+  "fetchedAt": "2026-12-23T04:09:23.793Z",
+  "slug": "Gravebind",
+  "unique": "Gravebind",
+  "kind": "fixed",
+  "modifierCount": 13,
+  "modifiers": [
+    {
+      "text": "(40-60)% increased Armour and Energy Shield",
+      "normalized": "#% increased armour and energy shield",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "20% increased Rarity of Items found Your other Modifiers to Rarity of Items found do not apply",
+      "normalized": "20% increased rarity of items found your other modifiers to rarity of items found do not apply",
+      "ranges": []
+    },
+    {
+      "text": "+(10-15)% to Cold Resistance",
+      "normalized": "+#% to cold resistance",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "Gain (7-10) Life per enemy killed",
+      "normalized": "gain # life per enemy killed",
+      "ranges": [
+        {
+          "min": 7,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "Gain (4-6) Mana per enemy killed",
+      "normalized": "gain # mana per enemy killed",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "text": "Enemies in your Presence killed by anyone count as being killed by you instead",
+      "normalized": "enemies in your presence killed by anyone count as being killed by you instead",
+      "ranges": []
+    },
+    {
+      "text": "(15-20)% more Global Evasion Rating and Energy Shield",
+      "normalized": "#% more global evasion rating and energy shield",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "20% increased Rarity of Items found Your other Modifiers to Rarity of Items found do not apply",
+      "normalized": "20% increased rarity of items found your other modifiers to rarity of items found do not apply",
+      "ranges": []
+    },
+    {
+      "text": "Recover 3% of maximum Life on Kill",
+      "normalized": "recover 3% of maximum life on kill",
+      "ranges": []
+    },
+    {
+      "text": "Recover 3% of maximum Mana on Kill",
+      "normalized": "recover 3% of maximum mana on kill",
+      "ranges": []
+    },
+    {
+      "text": "Enemies in your Presence killed by anyone count as being killed by you instead",
+      "normalized": "enemies in your presence killed by anyone count as being killed by you instead",
+      "ranges": []
+    },
+    {
+      "text": "(30-50)% chance to gain Volatility on Kill",
+      "normalized": "#% chance to gain volatility on kill",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "Unmodifiable",
+      "normalized": "unmodifiable",
+      "ranges": []
+    }
+  ]
+}

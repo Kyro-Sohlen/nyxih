@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Bijouborne",
+  "fetchedAt": "2026-12-23T04:11:01.879Z",
+  "slug": "Bijouborne",
+  "unique": "Bijouborne",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(50-100) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "(50-10)% reduced Charm Effect Duration",
+      "normalized": "#% reduced charm effect duration",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "text": "+(15-25) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Has +2 Charm Slots",
+      "normalized": "has +2 charm slots",
+      "ranges": []
+    },
+    {
+      "text": "(20-30)% increased Charm Charges gained",
+      "normalized": "#% increased charm charges gained",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Byrnabas",
+  "fetchedAt": "2026-12-23T04:10:58.971Z",
+  "slug": "Byrnabas",
+  "unique": "Byrnabas",
+  "kind": "fixed",
+  "modifierCount": 10,
+  "modifiers": [
+    {
+      "text": "+(40-60) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "+(30-40)% to Lightning Resistance",
+      "normalized": "+#% to lightning resistance",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "(7-12) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 7,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "text": "Cannot be Shocked",
+      "normalized": "cannot be shocked",
+      "ranges": []
+    },
+    {
+      "text": "Storm Skills have +1 to Limit",
+      "normalized": "storm skills have +1 to limit",
+      "ranges": []
+    },
+    {
+      "text": "+(40-60) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "+(30-40)% to Cold Resistance",
+      "normalized": "+#% to cold resistance",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "(7-12) Life Regeneration per second",
+      "normalized": "# life regeneration per second",
+      "ranges": [
+        {
+          "min": 7,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "text": "Cannot be Chilled",
+      "normalized": "cannot be chilled",
+      "ranges": []
+    },
+    {
+      "text": "Storm Skills have +1 to Limit",
+      "normalized": "storm skills have +1 to limit",
+      "ranges": []
+    }
+  ]
+}

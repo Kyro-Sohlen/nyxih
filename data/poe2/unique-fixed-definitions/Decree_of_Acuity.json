@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Decree_of_Acuity",
+  "fetchedAt": "2026-12-23T04:10:27.705Z",
+  "slug": "Decree_of_Acuity",
+  "unique": "Decree of Acuity",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(150-250)% increased Armour and Evasion",
+      "normalized": "#% increased armour and evasion",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 250
+        }
+      ]
+    },
+    {
+      "text": "+(25-35) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 35
+        }
+      ]
+    },
+    {
+      "text": "Gain (15-30)% of Evasion Rating as extra Armour",
+      "normalized": "gain #% of evasion rating as extra armour",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "You are Blind",
+      "normalized": "you are blind",
+      "ranges": []
+    },
+    {
+      "text": "The Effect of Blind on you is reversed",
+      "normalized": "the effect of blind on you is reversed",
+      "ranges": []
+    }
+  ]
+}

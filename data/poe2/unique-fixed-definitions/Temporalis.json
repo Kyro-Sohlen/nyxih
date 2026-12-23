@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Temporalis",
+  "fetchedAt": "2026-12-23T04:09:52.555Z",
+  "slug": "Temporalis",
+  "unique": "Temporalis",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(100-150) to maximum Energy Shield",
+      "normalized": "+# to maximum energy shield",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "+(10-20)% to all Elemental Resistances",
+      "normalized": "+#% to all elemental resistances",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "(5-30)% of Damage taken Recouped as Life",
+      "normalized": "#% of damage taken recouped as life",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(5-30)% of Damage taken Recouped as Mana",
+      "normalized": "#% of damage taken recouped as mana",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Skills have (-2--1) seconds to Cooldown",
+      "normalized": "skills have # seconds to cooldown",
+      "ranges": [
+        {
+          "min": -2,
+          "max": -1
+        }
+      ]
+    }
+  ]
+}

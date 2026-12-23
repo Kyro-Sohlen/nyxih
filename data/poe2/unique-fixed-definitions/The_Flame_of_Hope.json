@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Flame_of_Hope",
+  "fetchedAt": "2026-12-23T04:08:56.292Z",
+  "slug": "The_Flame_of_Hope",
+  "unique": "The Flame of Hope",
+  "kind": "fixed",
+  "modifierCount": 7,
+  "modifiers": [
+    {
+      "text": "Adds (152-195) to (449-517) Fire Damage",
+      "normalized": "adds # to # fire damage",
+      "ranges": [
+        {
+          "min": 152,
+          "max": 195
+        },
+        {
+          "min": 449,
+          "max": 517
+        }
+      ]
+    },
+    {
+      "text": "(13-18)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 13,
+          "max": 18
+        }
+      ]
+    },
+    {
+      "text": "Ignites inflicted with this Weapon Spread to other Enemies that stay within 2 metres for 0.5 seconds",
+      "normalized": "ignites inflicted with this weapon spread to other enemies that stay within 2 metres for 0.5 seconds",
+      "ranges": []
+    },
+    {
+      "text": "Modifiers which make Ignite deal damage faster also affect how quickly it Spreads",
+      "normalized": "modifiers which make ignite deal damage faster also affect how quickly it spreads",
+      "ranges": []
+    },
+    {
+      "text": "Ignites you inflict deal Damage (50-100)% faster",
+      "normalized": "ignites you inflict deal damage #% faster",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "Avatar of Fire",
+      "normalized": "avatar of fire",
+      "ranges": []
+    },
+    {
+      "text": "visual flaming arrows [1]",
+      "normalized": "visual flaming arrows [1]",
+      "ranges": []
+    }
+  ]
+}

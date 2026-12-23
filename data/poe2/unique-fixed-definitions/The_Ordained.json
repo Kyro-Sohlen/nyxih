@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/The_Ordained",
+  "fetchedAt": "2026-12-23T04:09:18.050Z",
+  "slug": "The_Ordained",
+  "unique": "The Ordained",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "(100-150)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 100,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "text": "Adds 1 to (200-300) Lightning Damage",
+      "normalized": "adds 1 to # lightning damage",
+      "ranges": [
+        {
+          "min": 200,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "text": "+(3-7)% to Critical Hit Chance",
+      "normalized": "+#% to critical hit chance",
+      "ranges": [
+        {
+          "min": 3,
+          "max": 7
+        }
+      ]
+    },
+    {
+      "text": "Life Leech recovers based on your Lightning damage as well as Physical damage",
+      "normalized": "life leech recovers based on your lightning damage as well as physical damage",
+      "ranges": []
+    },
+    {
+      "text": "Create a Fragment of Divinity in your Presence every 4 seconds",
+      "normalized": "create a fragment of divinity in your presence every 4 seconds",
+      "ranges": []
+    }
+  ]
+}

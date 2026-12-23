@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Sacred_Flame",
+  "fetchedAt": "2026-12-23T04:09:09.795Z",
+  "slug": "Sacred_Flame",
+  "unique": "Sacred Flame",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "50% reduced Spirit",
+      "normalized": "50% reduced spirit",
+      "ranges": []
+    },
+    {
+      "text": "Gain (40-60)% of Damage as Extra Fire Damage",
+      "normalized": "gain #% of damage as extra fire damage",
+      "ranges": [
+        {
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "text": "Allies in your Presence Regenerate (2-3)% of their Maximum Life per second",
+      "normalized": "allies in your presence regenerate #% of their maximum life per second",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 3
+        }
+      ]
+    },
+    {
+      "text": "Allies in your Presence Gain (20-30)% of Damage as Extra Fire Damage",
+      "normalized": "allies in your presence gain #% of damage as extra fire damage",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Enemies in your Presence Resist Elemental Damage based on their Lowest Resistance",
+      "normalized": "enemies in your presence resist elemental damage based on their lowest resistance",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Redbeak",
+  "fetchedAt": "2026-12-23T04:08:48.012Z",
+  "slug": "Redbeak",
+  "unique": "Redbeak",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "Adds (13-16) to (21-24) Physical Damage",
+      "normalized": "adds # to # physical damage",
+      "ranges": [
+        {
+          "min": 13,
+          "max": 16
+        },
+        {
+          "min": 21,
+          "max": 24
+        }
+      ]
+    },
+    {
+      "text": "+5% to Critical Hit Chance",
+      "normalized": "+5% to critical hit chance",
+      "ranges": []
+    },
+    {
+      "text": "10% increased Attack Speed",
+      "normalized": "10% increased attack speed",
+      "ranges": []
+    },
+    {
+      "text": "You count as on Low Life if you reached Low Life in the past 20 seconds",
+      "normalized": "you count as on low life if you reached low life in the past 20 seconds",
+      "ranges": []
+    },
+    {
+      "text": "100% increased Damage while on Low Life",
+      "normalized": "100% increased damage while on low life",
+      "ranges": []
+    },
+    {
+      "text": "redbeak sword glows red [1]",
+      "normalized": "redbeak sword glows red [1]",
+      "ranges": []
+    }
+  ]
+}

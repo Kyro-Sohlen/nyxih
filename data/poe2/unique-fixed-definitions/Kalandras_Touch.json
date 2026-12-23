@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Kalandras_Touch",
+  "fetchedAt": "2026-12-23T04:10:43.540Z",
+  "slug": "Kalandras_Touch",
+  "unique": "Kalandras Touch",
+  "kind": "fixed",
+  "modifierCount": 1,
+  "modifiers": [
+    {
+      "text": "Reflects opposite Ring",
+      "normalized": "reflects opposite ring",
+      "ranges": []
+    }
+  ]
+}

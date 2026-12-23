@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Deaths_Harp",
+  "fetchedAt": "2026-12-23T04:08:55.308Z",
+  "slug": "Deaths_Harp",
+  "unique": "Deaths Harp",
+  "kind": "fixed",
+  "modifierCount": 5,
+  "modifiers": [
+    {
+      "text": "+(20-25)% to Critical Damage Bonus",
+      "normalized": "+#% to critical damage bonus",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Gain (20-30) Life per enemy killed",
+      "normalized": "gain # life per enemy killed",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Gain (12-18) Mana per enemy killed",
+      "normalized": "gain # mana per enemy killed",
+      "ranges": [
+        {
+          "min": 12,
+          "max": 18
+        }
+      ]
+    },
+    {
+      "text": "Bow Attacks have +(250-330)% Surpassing chance to fire an additional Projectile",
+      "normalized": "bow attacks have +#% surpassing chance to fire an additional projectile",
+      "ranges": [
+        {
+          "min": 250,
+          "max": 330
+        }
+      ]
+    },
+    {
+      "text": "Projectile Attacks with this weapon advance Death's Chords",
+      "normalized": "projectile attacks with this weapon advance death's chords",
+      "ranges": []
+    }
+  ]
+}

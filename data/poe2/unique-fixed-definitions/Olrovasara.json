@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Olrovasara",
+  "fetchedAt": "2026-12-23T04:08:53.065Z",
+  "slug": "Olrovasara",
+  "unique": "Olrovasara",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "Adds 1 to (60-80) Lightning Damage",
+      "normalized": "adds 1 to # lightning damage",
+      "ranges": [
+        {
+          "min": 60,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "text": "+(300-400) to Accuracy Rating",
+      "normalized": "+# to accuracy rating",
+      "ranges": [
+        {
+          "min": 300,
+          "max": 400
+        }
+      ]
+    },
+    {
+      "text": "(5-30)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 5,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "On Hitting an enemy, gains maximum added Lightning damage equal to the enemy's Power for 20 seconds, up to a total of 500",
+      "normalized": "on hitting an enemy, gains maximum added lightning damage equal to the enemy's power for 20 seconds, up to a total of 500",
+      "ranges": []
+    }
+  ]
+}

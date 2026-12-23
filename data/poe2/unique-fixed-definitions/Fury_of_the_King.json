@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Fury_of_the_King",
+  "fetchedAt": "2026-12-23T04:09:22.198Z",
+  "slug": "Fury_of_the_King",
+  "unique": "Fury of the King",
+  "kind": "fixed",
+  "modifierCount": 7,
+  "modifiers": [
+    {
+      "text": "Adds (503-589) to (647-713) Fire Damage",
+      "normalized": "adds # to # fire damage",
+      "ranges": [
+        {
+          "min": 503,
+          "max": 589
+        },
+        {
+          "min": 647,
+          "max": 713
+        }
+      ]
+    },
+    {
+      "text": "Bear Skills Convert 80% of Physical Damage to Fire Damage",
+      "normalized": "bear skills convert 80% of physical damage to fire damage",
+      "ranges": []
+    },
+    {
+      "text": "(20-15)% reduced Attack Speed",
+      "normalized": "#% reduced attack speed",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "+(30-40) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "text": "Skills which require Glory generate (2-5) Glory every 2 seconds",
+      "normalized": "skills which require glory generate # glory every 2 seconds",
+      "ranges": [
+        {
+          "min": 2,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "text": "Enemies in your Presence have Exposure",
+      "normalized": "enemies in your presence have exposure",
+      "ranges": []
+    },
+    {
+      "text": "exposure art variation [1]",
+      "normalized": "exposure art variation [1]",
+      "ranges": []
+    }
+  ]
+}

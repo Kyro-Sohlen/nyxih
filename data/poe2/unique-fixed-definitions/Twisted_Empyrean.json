@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Twisted_Empyrean",
+  "fetchedAt": "2026-12-23T04:09:08.200Z",
+  "slug": "Twisted_Empyrean",
+  "unique": "Twisted Empyrean",
+  "kind": "fixed",
+  "modifierCount": 8,
+  "modifiers": [
+    {
+      "text": "(80-100)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "Adds (150-200) to (350-400) Cold Damage",
+      "normalized": "adds # to # cold damage",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 200
+        },
+        {
+          "min": 350,
+          "max": 400
+        }
+      ]
+    },
+    {
+      "text": "+(300-400) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 300,
+          "max": 400
+        }
+      ]
+    },
+    {
+      "text": "+(4-6)% to Critical Hit Chance",
+      "normalized": "+#% to critical hit chance",
+      "ranges": [
+        {
+          "min": 4,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "text": "(10-20)% of Damage is taken from Mana before Life",
+      "normalized": "#% of damage is taken from mana before life",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "text": "Attacks with this Weapon have Added Cold Damage equal to (6-8)% to (10-12)% of maximum Mana",
+      "normalized": "attacks with this weapon have added cold damage equal to #% to #% of maximum mana",
+      "ranges": [
+        {
+          "min": 6,
+          "max": 8
+        },
+        {
+          "min": 10,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "text": "Convert 100% of Fire Damage with Mace Skills to Cold Damage",
+      "normalized": "convert 100% of fire damage with mace skills to cold damage",
+      "ranges": []
+    },
+    {
+      "text": "mace fire skills are blue [1]",
+      "normalized": "mace fire skills are blue [1]",
+      "ranges": []
+    }
+  ]
+}

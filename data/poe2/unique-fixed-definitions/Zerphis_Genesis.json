@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Zerphis_Genesis",
+  "fetchedAt": "2026-12-23T04:11:03.140Z",
+  "slug": "Zerphis_Genesis",
+  "unique": "Zerphis Genesis",
+  "kind": "fixed",
+  "modifierCount": 10,
+  "modifiers": [
+    {
+      "text": "(25-50)% increased Corrupted Charms effect duration",
+      "normalized": "#% increased corrupted charms effect duration",
+      "ranges": [
+        {
+          "min": 25,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "50% of Charges consumed by used Charms are granted to your Life Flasks",
+      "normalized": "50% of charges consumed by used charms are granted to your life flasks",
+      "ranges": []
+    },
+    {
+      "text": "50% of Charges consumed by used Life Flasks are granted to your Charms",
+      "normalized": "50% of charges consumed by used life flasks are granted to your charms",
+      "ranges": []
+    },
+    {
+      "text": "+(10-30) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Skills from Corrupted Gems have (15-25)% increased Cost Efficiency during any Flask Effect",
+      "normalized": "skills from corrupted gems have #% increased cost efficiency during any flask effect",
+      "ranges": [
+        {
+          "min": 15,
+          "max": 25
+        }
+      ]
+    },
+    {
+      "text": "Corrupted Blood cannot be inflicted on you",
+      "normalized": "corrupted blood cannot be inflicted on you",
+      "ranges": []
+    },
+    {
+      "text": "(10-30)% increased Charm Charges used",
+      "normalized": "#% increased charm charges used",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+(10-30) to Strength",
+      "normalized": "+# to strength",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "50% of Charges consumed by used Charms are granted to your Life Flasks",
+      "normalized": "50% of charges consumed by used charms are granted to your life flasks",
+      "ranges": []
+    },
+    {
+      "text": "Corrupted Blood cannot be inflicted on you",
+      "normalized": "corrupted blood cannot be inflicted on you",
+      "ranges": []
+    }
+  ]
+}

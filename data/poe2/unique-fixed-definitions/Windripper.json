@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Windripper",
+  "fetchedAt": "2026-12-23T04:08:56.608Z",
+  "slug": "Windripper",
+  "unique": "Windripper",
+  "kind": "fixed",
+  "modifierCount": 7,
+  "modifiers": [
+    {
+      "text": "(80-120)% increased Physical Damage",
+      "normalized": "#% increased physical damage",
+      "ranges": [
+        {
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "text": "Gain (20-30)% of Damage as Extra Lightning Damage",
+      "normalized": "gain #% of damage as extra lightning damage",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "Gain (20-30)% of Damage as Extra Cold Damage",
+      "normalized": "gain #% of damage as extra cold damage",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "(12-18)% increased Attack Speed",
+      "normalized": "#% increased attack speed",
+      "ranges": [
+        {
+          "min": 12,
+          "max": 18
+        }
+      ]
+    },
+    {
+      "text": "Hits with this weapon Penetrate infinite Lightning Resistance of Shocked monsters",
+      "normalized": "hits with this weapon penetrate infinite lightning resistance of shocked monsters",
+      "ranges": []
+    },
+    {
+      "text": "Hits with this weapon Penetrate infinite Cold Resistance of Chilled monsters",
+      "normalized": "hits with this weapon penetrate infinite cold resistance of chilled monsters",
+      "ranges": []
+    },
+    {
+      "text": "(30-50)% increased Magnitude of Non-Damaging Ailments you inflict",
+      "normalized": "#% increased magnitude of non-damaging ailments you inflict",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    }
+  ]
+}

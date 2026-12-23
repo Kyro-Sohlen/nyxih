@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Sanguine_Diviner",
+  "fetchedAt": "2026-12-23T04:08:45.132Z",
+  "slug": "Sanguine_Diviner",
+  "unique": "Sanguine Diviner",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(35-45)% more Spell Damage",
+      "normalized": "#% more spell damage",
+      "ranges": [
+        {
+          "min": 35,
+          "max": 45
+        }
+      ]
+    },
+    {
+      "text": "Gain (10-15) Life per enemy killed",
+      "normalized": "gain # life per enemy killed",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "25% chance to inflict Bleeding",
+      "normalized": "25% chance to inflict bleeding",
+      "ranges": []
+    },
+    {
+      "text": "25% of Spell Mana Cost Converted to Life Cost",
+      "normalized": "25% of spell mana cost converted to life cost",
+      "ranges": []
+    }
+  ]
+}

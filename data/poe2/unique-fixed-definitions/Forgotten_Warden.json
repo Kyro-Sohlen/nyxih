@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Forgotten_Warden",
+  "fetchedAt": "2026-12-23T04:10:08.774Z",
+  "slug": "Forgotten_Warden",
+  "unique": "Forgotten Warden",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "(150-200)% increased Evasion and Energy Shield",
+      "normalized": "#% increased evasion and energy shield",
+      "ranges": [
+        {
+          "min": 150,
+          "max": 200
+        }
+      ]
+    },
+    {
+      "text": "+(20-30) to Dexterity",
+      "normalized": "+# to dexterity",
+      "ranges": [
+        {
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "text": "+(70-100) to Deflection Rating per 50 missing Energy Shield",
+      "normalized": "+# to deflection rating per 50 missing energy shield",
+      "ranges": [
+        {
+          "min": 70,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "Companions have (30-50)% increased maximum Life",
+      "normalized": "companions have #% increased maximum life",
+      "ranges": [
+        {
+          "min": 30,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "text": "(10-15)% of Damage from Deflected Hits is taken from Damageable Companion's Life before you",
+      "normalized": "#% of damage from deflected hits is taken from damageable companion's life before you",
+      "ranges": [
+        {
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "text": "enable ancient order task [1]",
+      "normalized": "enable ancient order task [1]",
+      "ranges": []
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Vis_Mortis",
+  "fetchedAt": "2026-12-23T04:10:03.374Z",
+  "slug": "Vis_Mortis",
+  "unique": "Vis Mortis",
+  "kind": "fixed",
+  "modifierCount": 4,
+  "modifiers": [
+    {
+      "text": "(70-100)% increased Energy Shield",
+      "normalized": "#% increased energy shield",
+      "ranges": [
+        {
+          "min": 70,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "+(70-100) to maximum Mana",
+      "normalized": "+# to maximum mana",
+      "ranges": [
+        {
+          "min": 70,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "text": "Minions have 50% reduced maximum Life",
+      "normalized": "minions have 50% reduced maximum life",
+      "ranges": []
+    },
+    {
+      "text": "Minions have Unholy Might",
+      "normalized": "minions have unholy might",
+      "ranges": []
+    }
+  ]
+}

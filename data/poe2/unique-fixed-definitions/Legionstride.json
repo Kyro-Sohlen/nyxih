@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "poe2db.tw",
+  "sourceUrl": "https://poe2db.tw/us/Legionstride",
+  "fetchedAt": "2026-12-23T04:09:35.608Z",
+  "slug": "Legionstride",
+  "unique": "Legionstride",
+  "kind": "fixed",
+  "modifierCount": 6,
+  "modifiers": [
+    {
+      "text": "+(50-70) to Armour",
+      "normalized": "+# to armour",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 70
+        }
+      ]
+    },
+    {
+      "text": "+(50-70) to Stun Threshold",
+      "normalized": "+# to stun threshold",
+      "ranges": [
+        {
+          "min": 50,
+          "max": 70
+        }
+      ]
+    },
+    {
+      "text": "+10% to Block chance",
+      "normalized": "+10% to block chance",
+      "ranges": []
+    },
+    {
+      "text": "-10 Physical damage taken from Projectile Attacks",
+      "normalized": "-10 physical damage taken from projectile attacks",
+      "ranges": []
+    },
+    {
+      "text": "100% increased Block chance while Sprinting",
+      "normalized": "100% increased block chance while sprinting",
+      "ranges": []
+    },
+    {
+      "text": "20% increased Movement Speed while Sprinting",
+      "normalized": "20% increased movement speed while sprinting",
+      "ranges": []
+    }
+  ]
+}
