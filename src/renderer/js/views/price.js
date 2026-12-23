@@ -1168,7 +1168,11 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
     : [];
   const rollsHtml = knownRolls.length
     ? `<div class="unique-roll-comparison" aria-label="Unique roll comparison">
-         <div class="stat-section-label">Roll comparison — actual / possible</div>
+         <div class="stat-section-label">Roll comparison — actual / possible${
+           result.intelligence.uniquePool.rollSummary?.rated
+             ? ` · avg ${Math.round(result.intelligence.uniquePool.rollSummary.averageQuality * 100)}% · ${result.intelligence.uniquePool.rollSummary.maxed}/${result.intelligence.uniquePool.rollSummary.rated} max`
+             : ''
+         }</div>
          ${knownRolls.map((roll) => {
            const values = roll.min !== null && roll.max !== null
              ? `${esc(roll.actual)} / ${esc(roll.min)}–${esc(roll.max)}${roll.isMax ? ' · MAX' : ''}`

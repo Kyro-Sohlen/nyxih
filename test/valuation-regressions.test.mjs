@@ -108,6 +108,12 @@ test('unique knowledge validation attaches pool facts and surfaces an unknown pr
   assert.equal(facts.uniquePool.matchedCount, 4);
   assert.equal(facts.uniquePool.unknownCount, 0);
   assert.equal(facts.uniquePool.complete, true);
+  assert.deepEqual(facts.uniquePool.rollSummary, {
+    rated: 3,
+    maxed: 1,
+    fixed: 1,
+    averageQuality: 0.556
+  });
   assert.deepEqual(
     facts.uniquePool.rolls.map((roll) => ({ actual: roll.actual, min: roll.min, max: roll.max, isMax: roll.isMax })),
     [

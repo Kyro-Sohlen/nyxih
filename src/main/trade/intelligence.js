@@ -72,8 +72,17 @@ function uniquePoolFacts(item, game) {
         quality: quality === null ? null : Math.round(quality * 1000) / 1000,
         isMax: quality !== null && quality === 1
       });
-    } else if (normalized) unknown.push(modifier.text);
+  } else if (normalized) unknown.push(modifier.text);
   }
+  const ratedRolls = rolls.filter((roll) => roll.quality !== null);
+  const rollSummary = {
+    rated: ratedRolls.length,
+    maxed: ratedRolls.filter((roll) => roll.isMax).length,
+    fixed: rolls.filter((roll) => roll.quality === null && roll.actual !== null).length,
+    averageQuality: ratedRolls.length
+      ? Math.round((ratedRolls.reduce((sum, roll) => sum + roll.quality, 0) / ratedRolls.length) * 1000) / 1000
+      : null
+  };
   return {
     source: pool.source || 'poe2db.tw',
     sourceUrl: pool.sourceUrl || null,
@@ -83,6 +92,7 @@ function uniquePoolFacts(item, game) {
     unknownCount: unknown.length,
     unknown,
     rolls,
+    rollSummary,
     /**
      * False means some official trade-mapped templates still need verification;
      * unknown item lines are still kept in the trade search, never dropped.

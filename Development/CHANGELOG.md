@@ -1,5 +1,16 @@
 # Changelog
 
+## Release 1.0.68 — round 4w: aggregate roll-quality summary in Price Check
+
+- `uniquePool.rollSummary` now reports rated roll count, maxed count, fixed
+  count and average normalized quality. Heart fixture: rated3, maxed1, fixed1,
+  averageQuality 0.556.
+- Roll comparison heading now shows the aggregate: e.g.
+  `Roll comparison — actual / possible · avg 56% · 1/3 max`. Fixed rolls are
+  excluded from the average and counted separately.
+- Deterministic backend fact + compact visible label; no pricing heuristic or
+  trade-query change.
+
 ## Release 1.0.67 — round 4v: visible market asking-price distribution block
 
 - Price Check now renders the 1.0.66 `marketSummary` compactly below the roll
