@@ -2,6 +2,23 @@
 
 This is an extension of the existing Price Check, not a replacement.
 
+## Scope decision (2026-12-23)
+
+The critical path is **deterministic item understanding and exact GGG trade
+query construction**, not an opinionated price oracle.
+
+- Nyxih must recognize every existing modifier/stat and use the official GGG
+  stat ID/type correctly.
+- Unknown or ambiguous lines must be visible; never guessed, dropped or
+  silently substituted.
+- Rare-item desirability weights, “expert” price suggestions and static
+  valuation heuristics are **out of scope**. They depend on live meta/build
+  popularity (which can change overnight) and stale advice is dangerous.
+- Market observations currently shown are descriptive facts from live fetched
+  listings (asking prices, caveat explicit), not predicted or suggested values.
+- Any future price-suggestion feature would require live up-to-date market and
+  meta awareness and must not be presented as reliable without it.
+
 ## Non-negotiable correctness rules
 
 - Clipboard identity/modifiers are authoritative.
@@ -48,11 +65,18 @@ This is an extension of the existing Price Check, not a replacement.
    - explicit separate generic name/base reference button;
    - visible unknown-mod and incomplete-pool warnings.
 
-## Not yet complete
+## Critical-path work still needed
 
+- Resolver/query-fidelity audit over real fixtures for every item class;
 - resolve the remaining 14 unmapped unique templates from authoritative sources;
-- ingest fixed-unique definitions and more item classes/rare modifier weights;
+- ingest fixed-unique definitions and additional item classes;
+- verify generated query fields/flags against GGG for every special case.
+
+## Optional / explicitly not planned as core
+
 - roll-aware comparable buckets driving deterministic price bands (current
-  direction facts are descriptive only);
-- rare item valuation policy, tier awareness, crafted/socket weighting;
+  direction facts are descriptive only) — not a price oracle;
+- rare item valuation policy, tier awareness, crafted/socket weighting —
+  would be stale without live meta awareness and is not required for an
+  accurate Price Check;
 - full market history / stale-listing checks beyond current fetch metadata.
