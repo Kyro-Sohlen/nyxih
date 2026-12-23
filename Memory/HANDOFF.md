@@ -1,9 +1,15 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.1.9** — published 2026-12-23 22:56:49 UTC; release commit **`9f21a116`**, annotated tag **`v1.1.9`**. CI run **51457490484** succeeded.
-**Published assets:** `Nyxih-1.1.9-setup.exe` **183,142,123 bytes**, `Nyxih-1.1.9-portable.exe` **166,656,758 bytes**, blockmap 192,467, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.9>.
-**Installed app:** **1.1.9.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.9-setup.exe` (183,127,238 bytes). Fresh isolated smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 262/49 ms; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.1.10** — published 2026-12-23 23:29:00 UTC; release commit **`b8ef5738`**, annotated tag **`v1.1.10`**. CI run **51462902061** succeeded.
+**Published assets:** `Nyxih-1.1.10-setup.exe` **183,141,452 bytes**, `Nyxih-1.1.10-portable.exe` **166,659,559 bytes**, blockmap 192,321, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.10>.
+**Installed app:** **1.1.10.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.10-setup.exe` (183,126,507 bytes). First fresh-profile smoke hit the N-lens focus timing flake; second recreated-profile run passed `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 213/38 ms; state restored, Regex byte-identical.
+
+## 2026-12-24 — Release 1.1.10: Twyzel local Physical Damage fix
+
+- User report: Twyzel `Adds 7 to 15 Physical Damage` filter found nothing. Root cause: unique-layout matrix hint `tradeStatId=explicit.stat_960081730` (global twin) bypassed local-aware resolver, so weapon local added damage searched the global stat (no listings). Fix in `client.js`: matrixEntry bypass is skipped when `preferLocal` and matrixEntry text lacks `(Local)`; resolver then returns `explicit.stat_1940865751` local, min 11. Applies to weapon local damage/speed/accuracy/leech.
+- Live check (Standard, fixture): only-added filter before 0 → after **849**; all default filters before 0 → after **40**. Added `test/fixtures/twyzel-physical.txt` + regression in `poe1-pricing.test.mjs`. Live gate absorbed 7 new PoE2 IDs (9508 → 9515) and rebuilt DB.
+- **Verified:** 785/785 tests, audit 129/129, validate 2/31 warnings, live 9515/9515 + 18459/18459 zero gaps; CI 51462902061 success; setup 183,141,452 hash matches latest.yml; local 183,126,507 installed 1.1.10.0; packaged client/DB match; smoke second try `SMOKE_OK`, 0 renderer errors; state restored.
 
 ## 2026-12-23 — Release 1.1.9: reference map default rules
 

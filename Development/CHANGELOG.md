@@ -13,7 +13,23 @@
 - Live gate picked up 7 further official PoE2 stat IDs (9508 → **9515**);
   rebuilt the PoE2 matrix dictionary. Coverage is now 9515/9515 PoE2 and
   18459/18459 PoE1, zero gaps.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **785/785**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 **9515/9515**, PoE1 **18459/18459**, zero gaps.
+- **Release record:** release commit **`b8ef5738`**; tag **`v1.1.10`**; CI run
+  [51462902061](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51462902061)
+  succeeded; release published 2026-12-23 23:29:00 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.10>. Assets: setup
+  **183,141,452 bytes** SHA-512
+  `Zwl3uQ0S8VnAppfcizuK7X/GhroD2VMARzJRTsYMTLwGdS1G9OOcUYLfpXjQ0xXLqWOTS9nojbiz4sbleokw6g==`
+  (matches latest.yml), portable **166,659,559 bytes**, blockmap **192,321**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,126,507 bytes** installed
+  1.1.10.0; packaged client.js and PoE2 DB byte-match. First fresh-profile
+  smoke hit the N-lens focus timing flake; the second recreated-profile run
+  passed `SMOKE_OK`, no `SMOKE_FAIL`, 0 renderer errors, Price 213/38 ms;
+  state restored Regex 2 files and settings byte-identical. No full parity
+  claim.
 
 ## Release 1.1.9 — reference map default rules
 

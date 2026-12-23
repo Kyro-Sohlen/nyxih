@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-24 — Release 1.1.10: Twyzel local Physical Damage fix
+- **Task / why:** User reported Twyzel added Physical Damage filter returns nothing.
+- **Root cause / fix:** unique-layout matrix tradeStatId pointed at global `explicit.stat_960081730` and bypassed `preferLocal`. In client.js, skip matrix bypass when preferLocal and matrix text has no `(Local)`; resolver picks local `explicit.stat_1940865751`. Applies to all weapon-local stats.
+- **Live check:** Standard fixture: only-added 0 → 849; all defaults 0 → 40. Added fixture + regression. Rebuilt DB for 7 new official PoE2 stats (9508→9515).
+- **Verified:** 785/785 tests, audit 129/129, validate 2/31, live 9515/9515+18459/18459 zero gaps; CI 51462902061 success; setup 183,141,452 SHA matches latest.yml, portable 166,659,559, blockmap 192,321; local 183,126,507 installed 1.1.10.0; packaged files match; smoke second try `SMOKE_OK`, rendererErrors [], Price 213/38 ms; state restored.
+- **Commit / push:** release **`b8ef5738`**, tag **`v1.1.10`**, pushed; record follows.
+
 ## 2026-12-23 — Release 1.1.9: reference map default rules
 - **Task / why:** Close the last default-detail item: map mods and map-bonus properties default off.
 - **Changed:** propertyFilterRows adds map-bonus rows (disabled default); defaultIds cleared for maps unless allStats; client search sets mapBonuses:false and only ticked `map.*` specs feed map_filters; map relax drops only ticked map specs. New map-defaults test. Rebuilt PoE2 DB for 3 new official IDs.
