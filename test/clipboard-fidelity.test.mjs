@@ -106,3 +106,29 @@ Corrupted`;
   const sent = body.query.stats.flatMap((group) => group.filters || []);
   assert.deepEqual(sent.find((entry) => entry.id === 'explicit.stat_3418580811|23').value, { min: 6179 });
 });
+
+test('Pale Sovereign affinity variants all resolve as optionized explicit stats', async () => {
+  const variants = [
+    ['Grants Lesser Defiance Affinity', 'Grants Moderate Resilience Affinity', 'Grants Greater Leadership Affinity'],
+    ['Grants Lesser Assault Affinity', 'Grants Moderate Conduction Affinity', 'Grants Greater Defiance Affinity'],
+    ['Grants Lesser Bewitchment Affinity', 'Grants Moderate Scorching Affinity'],
+    ['Grants Lesser Aegis Affinity', 'Grants Moderate Ruination Affinity', 'Grants Greater Aegis Affinity']
+  ];
+  for (const lines of variants) {
+    const raw = `Item Class: Jewels
+Rarity: Unique
+Pale Sovereign's Demand
+Diamond
+--------
+Limited to: 1
+--------
+Item Level: 82
+--------
+${lines.join('\n')}`;
+    const preview = await priceCheck({ itemText: raw, league: 'Conquerors of Wraeclast', game: 'poe2', cacheDir: path.join(process.cwd(), '.smoke', 'cache'), previewOnly: true });
+    assert.deepEqual(preview.unmatched, [], `unmatched empty for ${lines[0]}`);
+    assert.equal(preview.filters.length, lines.length);
+    assert.ok(preview.filters.every((filter) => filter.id.startsWith('explicit.stat_') && filter.id.includes('|')));
+    assert.ok(preview.filters.every((filter) => filter.enabled));
+  }
+});
