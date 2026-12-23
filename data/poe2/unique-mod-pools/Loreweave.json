@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Loreweave",
-  "fetchedAt": "2026-12-23T00:38:14.485Z",
+  "fetchedAt": "2026-12-23T00:46:46.439Z",
   "slug": "Loreweave",
   "unique": "Loreweave",
   "poolFamily": "mixed",
@@ -2085,10 +2085,22 @@
           "text": "Lightning Skills Chain +1 times",
           "normalized": "lightning skills chain +1 times",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_4123841473"
+          ],
+          "mappingVariant": "lightning skills chain # times"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_4123841473",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "lightning skills chain # times"
+      ],
+      "mappingVariant": "lightning skills chain # times"
     },
     {
       "slot": "Ming's Heart",

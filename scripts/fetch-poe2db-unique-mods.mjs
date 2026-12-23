@@ -142,6 +142,7 @@ for (const slug of slugs) {
           const numericPlaceholder = part.normalized.replace(/\b\d+(?:\.\d+)?\b/g, '#');
           variants.add(numericPlaceholder);
           variants.add(numericPlaceholder.replace(/^\+/, ''));
+          variants.add(numericPlaceholder.replace(/\+#/g, '#'));
           if (/^\d+(?:\.\d+)?%/.test(part.normalized)) {
             // Fixed printed percentages such as 10% / 25% / 3% can be "#%"
             // in the official dictionary (e.g. Headhunter, Loreweave).
@@ -182,6 +183,7 @@ for (const slug of slugs) {
           const numericFull = modifier.normalized.replace(/\b\d+(?:\.\d+)?\b/g, '#');
           fullVariants.add(numericFull);
           fullVariants.add(numericFull.replace(/^\+/, ''));
+          fullVariants.add(numericFull.replace(/\+#/g, '#'));
           fullVariants.add(modifier.normalized.replace(/^\+/, ''));
           for (const variant of fullVariants) {
             const rows = statement.all(variant);

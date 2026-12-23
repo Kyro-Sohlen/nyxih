@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/Against_the_Darkness",
-  "fetchedAt": "2026-12-23T00:38:10.979Z",
+  "fetchedAt": "2026-12-23T00:46:42.964Z",
   "slug": "Against_the_Darkness",
   "unique": "Against the Darkness",
   "poolFamily": "mixed",
@@ -357,10 +357,22 @@
           "text": "Small Passive Skills in Radius also grant +8 to maximum Life",
           "normalized": "small passive skills in radius also grant +8 to maximum life",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_1316656343"
+          ],
+          "mappingVariant": "small passive skills in radius also grant # to maximum life"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1316656343",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "small passive skills in radius also grant # to maximum life"
+      ],
+      "mappingVariant": "small passive skills in radius also grant # to maximum life"
     },
     {
       "slot": "",
@@ -372,10 +384,22 @@
           "text": "Small Passive Skills in Radius also grant +8 to maximum Mana",
           "normalized": "small passive skills in radius also grant +8 to maximum mana",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_1294464552"
+          ],
+          "mappingVariant": "small passive skills in radius also grant # to maximum mana"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1294464552",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "small passive skills in radius also grant # to maximum mana"
+      ],
+      "mappingVariant": "small passive skills in radius also grant # to maximum mana"
     },
     {
       "slot": "",
@@ -478,10 +502,22 @@
           "text": "Notable Passive Skills in Radius also grant +1% to Maximum Chaos Resistance",
           "normalized": "notable passive skills in radius also grant +1% to maximum chaos resistance",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_1731760476"
+          ],
+          "mappingVariant": "notable passive skills in radius also grant #% to maximum chaos resistance"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1731760476",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "notable passive skills in radius also grant #% to maximum chaos resistance"
+      ],
+      "mappingVariant": "notable passive skills in radius also grant #% to maximum chaos resistance"
     },
     {
       "slot": "",
@@ -493,10 +529,22 @@
           "text": "Notable Passive Skills in Radius also grant +1% to Maximum Cold Resistance",
           "normalized": "notable passive skills in radius also grant +1% to maximum cold resistance",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_1862508014"
+          ],
+          "mappingVariant": "notable passive skills in radius also grant #% to maximum cold resistance"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_1862508014",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "notable passive skills in radius also grant #% to maximum cold resistance"
+      ],
+      "mappingVariant": "notable passive skills in radius also grant #% to maximum cold resistance"
     },
     {
       "slot": "",
@@ -508,10 +556,22 @@
           "text": "Notable Passive Skills in Radius also grant +1% to Maximum Fire Resistance",
           "normalized": "notable passive skills in radius also grant +1% to maximum fire resistance",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_4151994709"
+          ],
+          "mappingVariant": "notable passive skills in radius also grant #% to maximum fire resistance"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_4151994709",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "notable passive skills in radius also grant #% to maximum fire resistance"
+      ],
+      "mappingVariant": "notable passive skills in radius also grant #% to maximum fire resistance"
     },
     {
       "slot": "",
@@ -523,10 +583,22 @@
           "text": "Notable Passive Skills in Radius also grant +1% to Maximum Lightning Resistance",
           "normalized": "notable passive skills in radius also grant +1% to maximum lightning resistance",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "explicit.stat_2217513089"
+          ],
+          "mappingVariant": "notable passive skills in radius also grant #% to maximum lightning resistance"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "explicit.stat_2217513089",
+          "type": "explicit"
+        }
+      ],
+      "mappingVariants": [
+        "notable passive skills in radius also grant #% to maximum lightning resistance"
+      ],
+      "mappingVariant": "notable passive skills in radius also grant #% to maximum lightning resistance"
     },
     {
       "slot": "",

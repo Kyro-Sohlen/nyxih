@@ -1,5 +1,17 @@
 # Changelog
 
+## Release 1.0.60 — round 4o: strip internal plus before placeholders; mapping 358/381
+
+- Added placeholder variant removing `+` before `#` anywhere (not just at
+  string start). This maps official templates like `Small Passive Skills in
+  Radius also grant # to maximum Life` and `Lightning Skills Chain # times`.
+- Re-ingested 14 pools: **358/381 mapped**, **22 unmapped** plus one empty row.
+  Gains: Against the Darkness 17→23/25, Loreweave 83→84/97.
+- 22 remaining are special legacy/unique mechanics (Loreweave exclusive
+  effects, Rite of Passage random Spirit, The Unborn Lich skill grants, two
+  Against the Darkness node-grant templates, one Grip wording) not present as
+  searchable official templates — still explicitly unmapped.
+
 ## Release 1.0.59 — round 4n: combined-template fallback for presentational line breaks; mapping 351/381
 
 - Added numeric-placeholder variant after stripping leading `+` (maps
