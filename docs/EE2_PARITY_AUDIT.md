@@ -109,13 +109,12 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   state flags from more contexts; Nyxih only auto-sends true for parsed
   Veiled, Sanctified (PoE2) and Mirrored, leaving the other state defaults
   as a deliberate query-policy change.
-- **Ambiguous same-text stats still need context.** Several official stat IDs
-  share a normalized text (for example PoE2 Spirit by item class, Dazes on
-  Hit, Shield Mana on Kill, Allocates option pairs). EE2 disambiguates with
-  category/rarity/ref data; Nyxih now context-selects the common Spirit,
-  Dazes, Shrine, Body-Armour rune, Blinded, weapon/armour, Flask/Charm and
-  tablet cases, and OR-merges remaining same-text twins rather than choosing
-  an arbitrary ID.
+- **Context selectors now cover the documented select groups.** EE2 `select`
+  groups are context-exact (Spirit, Dazes, Shrine, Body-Armour rune, Blinded,
+  weapon/armour, Flask/Charm, tablet, Rarity, Recover Mana on Kill, and
+  Lightning Bolt/Blink/Decompose Grants Skill). Same-text IDs outside those
+  groups still OR-merge rather than choosing an arbitrary ID; a conflicting
+  unique-data matrix hint no longer overrides a context selector.
 - **Advanced matcher strings and complete worded values.** EE2 matches many
   more advanced matcher strings and worded fixed values; Nyxih now handles
   trailing option-parenthesis fallback and the most common worded rules above,
