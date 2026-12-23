@@ -565,3 +565,24 @@ test('Recover Mana on Kill selects Shield vs Jewel-suffixed official stat by con
   assert.equal(resolve('Shields'), 'explicit.stat_1030153674');
   assert.equal(resolve('Jewels'), 'explicit.stat_1604736568');
 });
+
+test('Rarity of Items found non-stacking context selects Body Armour/Gloves twin', () => {
+  const text =
+    '#% increased Rarity of Items found\nYour other Modifiers to Rarity of Items found do not apply';
+  const index = buildIndex([
+    {
+      id: 'explicit',
+      entries: [
+        { id: 'explicit.stat_2261942307', text },
+        { id: 'explicit.stat_1602191394', text }
+      ]
+    }
+  ]).byText;
+  const printed =
+    '30% increased Rarity of Items found\nYour other Modifiers to Rarity of Items found do not apply';
+  const resolve = (itemClass) =>
+    resolveMod({ text: printed, type: 'explicit' }, index, 'explicit', { game: 'poe2', itemClass })?.id;
+  assert.equal(resolve('Body Armours'), 'explicit.stat_2261942307');
+  assert.equal(resolve('Gloves'), 'explicit.stat_2261942307');
+  assert.equal(resolve('Rings'), 'explicit.stat_1602191394');
+});

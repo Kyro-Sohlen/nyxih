@@ -1,5 +1,18 @@
 # Changelog
 
+## Release 1.0.91 — non-stacking Rarity context selector
+
+- The two-line `#% increased Rarity of Items found / Your other Modifiers to
+  Rarity of Items found do not apply` stat now selects
+  `explicit.stat_2261942307` on Body Armour/Gloves and
+  `explicit.stat_1602191394` on every other class, matching EE2's select rule.
+- Added a synthetic multi-line context regression.
+- Live dictionary audit found four newly published PoE2 Allocates option IDs
+  (`Strike True` and `Sanguine Rite`, each explicit and crafted) missing from
+  the matrix. Rebuilt the PoE2 DB; coverage is now **9481/9481** with zero
+  missing/stale.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.0.90 — completed EE2 100%-chance worded aliases
 
 - Added the remaining EE2 English 100%-chance wordings: Glory retention,

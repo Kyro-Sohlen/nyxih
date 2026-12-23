@@ -576,6 +576,12 @@ function contextualStatHash(text, options = {}) {
   if (/^has # charm slots?$/.test(normalized)) {
     return /^belts?$/i.test(classText) ? '2582079000' : '1416292992';
   }
+  if (
+    normalized ===
+    '#% increased rarity of items found your other modifiers to rarity of items found do not apply'
+  ) {
+    return /^(?:body armours?|gloves?)$/i.test(classText) ? '2261942307' : '1602191394';
+  }
   // Unique-only exceptions where the printed class does not match the trade
   // stat's class bucket (verified against PoB 1.0 trade hashes / 1.0 data):
   // Dusk Vigil (Ashen Staff) uses the wand "more Spell Damage" stat, and the

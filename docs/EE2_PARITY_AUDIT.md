@@ -57,7 +57,8 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   other Armour/Evasion/Energy Shield/Block; Flask/Charm Duration; and
   Overseer Tablet vs general additional Essence/Shrine; Belt vs non-Belt
   `Has # Charm Slot(s)`; Shield `Recover #% of maximum Mana on Kill` vs the
-  Jewel-suffixed twin;
+  Jewel-suffixed twin; and the non-stacking Rarity of Items found line for
+  Body Armour/Gloves vs other items;
 - common worded fixed values (`Always Poison on Hit`, `Blind Enemies on Hit`,
   `Avoid <element> Damage from Hits`, `Gain a Power Charge on Critical Hit`)
   and the remaining EE2 English 100%-chance wording aliases (Maim, Fork,
@@ -82,9 +83,10 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   Tragedy, Pale Sovereign variants, rare Time-Lost jewels, wrapped
   unique/rune stats, five-mod Heart copies, Greentusk, veiled placeholders,
   headerless enchants, Relic promotion, category mappings and polarity queries;
-- live dictionary audit at 2026-12-23: PoE2 **9477/9477**, PoE1
-  **18459/18459**, zero missing/stale; nine newly published PoE2 Allocates
-  option IDs were imported into the local matrix dictionary.
+- live dictionary audit at 2026-12-23: PoE2 **9481/9481**, PoE1
+  **18459/18459**, zero missing/stale; newly published PoE2 Allocates option
+  IDs were imported into the local matrix dictionary, including the four
+  Strike True / Sanguine Rite explicit+crafted IDs found at 1.0.91.
 
 ## Open parity gaps after this audit
 

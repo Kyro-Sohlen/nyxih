@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.91
+
+Released 2026-12-23.
+
+- **Non-stacking Rarity context:** the two-line `Rarity of Items found` wording now uses the Body Armour/Gloves official stat twin for those classes and the general twin elsewhere.
+
 ## Status: 1.0.90
 
 Released 2026-12-23.

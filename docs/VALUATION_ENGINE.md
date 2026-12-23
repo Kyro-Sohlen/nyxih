@@ -37,9 +37,10 @@ query construction**, not an opinionated price oracle.
 1. **Official trade-stat coverage**
    - live GGG dictionaries imported into PoE1/PoE2 matrix DBs;
    - `npm run audit:trade-stats` always fetches live unless `--offline`;
-   - last verified live: PoE2 9,477/9,477, PoE1 18,459/18,459, zero missing/stale
-     (2026-12-23). Nine newly published PoE2 Allocates option IDs were included
-     in the two PoE2 matrix rebuilds.
+   - last verified live: PoE2 9,481/9,481, PoE1 18,459/18,459, zero missing/stale
+     (2026-12-23). Newly published PoE2 Allocates option IDs, including four
+     from the 1.0.91 audit (Strike True and Sanguine Rite), were included in
+     the PoE2 matrix rebuilds.
 2. **Unique mod knowledge / permanent lab**
    - 14 PoE2 unique pools, 381 possible modifiers, 366 mapped official IDs,
      14 explicitly unmapped + one empty page row;
