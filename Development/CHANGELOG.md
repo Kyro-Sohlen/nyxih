@@ -32,7 +32,23 @@
   Olroth 6,179 sent `explicit.stat_3418580811|23` with `value.min: 6179` and
   returned 45 listings; Undying Hate Kulemak 23,566 sent the exact `|25` ID
   with `value.min: 23566` and returned 8 current listings. Release build,
-  install, installed smoke and CI record appended below.
+  install, installed smoke and CI record follow.
+- **Release record:** release commit **`ed85ad8a`**; annotated tag **`v1.0.78`**;
+  CI run [51259629756](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51259629756)
+  succeeded. GitHub release published 2026-12-23 05:54:39 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.78>. Assets: setup
+  **183,121,653 bytes** SHA-512
+  `VUNI68kv4MjEQdP4IwFIu7VHc/JHMdVyA/eg0YR9UbW9VMzheKhITepY7tBbZultOeAO6xrLTIyUxZmmHGGtuQ==`
+  (matches `latest.yml`), portable **166,645,849 bytes** (`MZ`), blockmap
+  **192,339 bytes**, `latest.yml` **342 bytes**. Custom notes published; setup,
+  portable and README URLs returned HTTP 200.
+- **Installed verification:** local setup **183,106,719 bytes** installed
+  **1.0.78.0** silently. Packaged item-parser/stats/stat-sequence/client/
+  unique-layouts, PoE2 DB and build manifest byte-match source. Installed
+  smoke on a fresh isolated profile exited 0 with `SMOKE_OK`,
+  `rendererErrors: []`, Price Check open 253/45 ms; stderr was benign registry
+  lookup and fresh-profile icon-cache warnings. State restored: settings
+  byte-identical, Regex 2 files byte-identical.
 
 ## Release 1.0.77 — clipboard fidelity + Timeless Jewel/optionized trade query fixes
 
