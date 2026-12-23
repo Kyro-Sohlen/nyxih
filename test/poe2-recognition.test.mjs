@@ -71,9 +71,9 @@ test('PoE2 gem bases and new 1.0 shield classes are recognised', () => {
   const engine = getEngine('poe2');
   assert.equal(engine.base('Ice Nova')?.class_name, 'Skill Gems');
   assert.equal(engine.base('Lightning Mastery')?.class_name, 'Support Gems');
-  assert.equal(categoryFor('Tower Shields', null, 'poe2'), 'armour.shield');
-  assert.equal(categoryFor('Crest Shields', null, 'poe2'), 'armour.shield');
-  assert.equal(categoryFor('Targes', null, 'poe2'), 'armour.shield');
+  assert.equal(categoryFor('Tower Shields', null, 'poe2'), 'armour.towershield');
+  assert.equal(categoryFor('Crest Shields', null, 'poe2'), 'armour.crestshield');
+  assert.equal(categoryFor('Targes', null, 'poe2'), 'armour.targe');
 });
 
 test('classifies a PoE2 corruption enhancement as corruption, not an implicit', () => {

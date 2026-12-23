@@ -1,0 +1,289 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { parseItem } = require('../src/main/trade/item-parser.js');
+const { buildIndex, resolveMod } = require('../src/main/trade/stats.js');
+const {
+  priceCheck,
+  groupFilters,
+  normalSearchMod,
+  matrixEntryAllowed
+} = require('../src/main/trade/client.js');
+const { buildQuery } = require('../src/main/trade/query.js');
+const { categoryFor, isEndgameClass } = require('../src/main/trade/categories.js');
+const { buildClusterPlan } = require('../src/main/trade/cluster.js');
+
+const POE2_CACHE = path.join(process.cwd(), '.smoke', 'cache');
+const POE1_CACHE = path.join(process.cwd(), 'test', '.cache');
+
+const previewPoe2 = (itemText) =>
+  priceCheck({
+    itemText,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir: POE2_CACHE
+  });
+
+const previewPoe1 = (itemText) =>
+  priceCheck({
+    itemText,
+    league: 'Standard',
+    game: 'poe1',
+    previewOnly: true,
+    cacheDir: POE1_CACHE
+  });
+
+test('literal numbers in official stat templates are not collapsed into placeholders', () => {
+  const index = buildIndex([
+    {
+      id: 'explicit',
+      entries: [
+        {
+          id: 'explicit.stat_test_per_10',
+          text: '#% increased Attack Speed per 10 Dexterity'
+        },
+        {
+          id: 'explicit.stat_test_per_20',
+          text: '#% increased Attack Speed per 20 Dexterity'
+        }
+      ]
+    }
+  ]).byText;
+  const resolve = (text) =>
+    resolveMod({ text, type: 'explicit' }, index, 'explicit', { game: 'poe2' })?.id;
+  assert.equal(resolve('5% increased Attack Speed per 20 Dexterity'), 'explicit.stat_test_per_20');
+  assert.equal(resolve('5% increased Attack Speed per 10 Dexterity'), 'explicit.stat_test_per_10');
+});
+
+test('printed plural charm wording resolves the official (Global) template', () => {
+  const index = buildIndex([
+    {
+      id: 'explicit',
+      entries: [{ id: 'explicit.stat_test_charm_slots', text: '# Charm Slot (Global)' }]
+    }
+  ]).byText;
+  assert.equal(
+    resolveMod({ text: '5 Charm Slots', type: 'explicit' }, index, 'explicit', { game: 'poe2' })?.id,
+    'explicit.stat_test_charm_slots'
+  );
+});
+
+test('opposite increased/reduced wording is negated in the generated trade query', () => {
+  const index = buildIndex([
+    {
+      id: 'explicit',
+      entries: [
+        {
+          id: 'explicit.stat_test_mana_cost',
+          text: '#% reduced Mana Cost of Skills'
+        }
+      ]
+    }
+  ]);
+  const mod = {
+    text: '15% increased Mana Cost of Skills',
+    type: 'explicit',
+    values: [15],
+    display: '15% increased Mana Cost of Skills'
+  };
+  const stat = resolveMod(mod, index.byText, 'explicit', { game: 'poe2' });
+  assert.equal(stat?.id, 'explicit.stat_test_mana_cost');
+  assert.equal(stat?.text, '#% reduced Mana Cost of Skills');
+  const groups = groupFilters([{ mod, stat }], { byText: index.byText, byId: index.byId }, {
+    pseudo: false,
+    game: 'poe2'
+  });
+  assert.equal(groups.length, 1);
+  assert.equal(groups[0].negated, true, 'increased printed versus reduced official wording flips the numeric sign');
+  const body = buildQuery(
+    { rarity: 'rare', itemClass: 'Rings', baseType: 'Iron Ring', name: 'Dread Loop' },
+    [{ id: groups[0].id, min: groups[0].roll, negated: groups[0].negated }],
+    { game: 'poe2', category: 'accessory.ring' }
+  );
+  assert.deepEqual(body.query.stats[0].filters[0].value, { max: -15 });
+});
+
+test('veiled prefix/suffix placeholders are recorded as veiled, not searched as Desecrated stats', async () => {
+  const raw = [
+    'Item Class: Jewels',
+    'Rarity: Unique',
+    'Heart of the Well',
+    'Diamond',
+    '--------',
+    'Limited to: 1',
+    '--------',
+    'Item Level: 73',
+    '--------',
+    '{ Prefix Modifier "Veiled" }',
+    'Desecrated Prefix',
+    '{ Prefix Modifier "Veiled" }',
+    'Desecrated Prefix',
+    '{ Suffix Modifier "Veiled" }',
+    'Desecrated Suffix',
+    '{ Suffix Modifier "Veiled" }',
+    'Desecrated Suffix',
+    '{ Suffix Modifier "Veiled" }',
+    'Desecrated Suffix'
+  ].join('\n');
+  const parsed = parseItem(raw, { game: 'poe2' });
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.item.isVeiled, true);
+  assert.deepEqual(parsed.item.veiledMods, ['prefix', 'prefix', 'suffix', 'suffix', 'suffix']);
+  assert.equal(parsed.item.mods.length, 5);
+  assert.ok(parsed.item.mods.every((mod) => mod.type === 'veiled'));
+
+  const preview = await previewPoe2(raw);
+  assert.equal(preview.ok, true);
+  assert.deepEqual(preview.filters, []);
+  assert.deepEqual(preview.unmatched, [], 'placeholder text is not reported as an unmatched modifier');
+  const body = buildQuery(preview.item, preview.filters, {
+    game: 'poe2',
+    category: preview.category,
+    exactBase: preview.exactBase
+  });
+  assert.deepEqual(body.query.filters?.misc_filters?.filters?.veiled, { option: 'true' });
+});
+
+test('a headerless (enchant) line before the first advanced header is kept and resolved', async () => {
+  const raw = [
+    'Item Class: Amulets',
+    'Rarity: Rare',
+    'Dread Locket',
+    'Gold Amulet',
+    '--------',
+    'Item Level: 80',
+    '--------',
+    'Allocates Cooked (enchant)',
+    '--------',
+    '{ Implicit Modifier }',
+    '18(12-20)% increased Rarity of Items found'
+  ].join('\n');
+  const parsed = parseItem(raw, { game: 'poe2' });
+  assert.deepEqual(parsed.item.mods.map((mod) => mod.type), ['enchant', 'implicit']);
+  assert.equal(parsed.item.mods[0].text, 'Allocates Cooked');
+  const preview = await previewPoe2(raw);
+  assert.equal(preview.ok, true);
+  assert.ok(preview.filters.some((filter) => filter.id === 'enchant.stat_2954116742|56776'));
+  assert.ok(preview.filters.some((filter) => filter.id === 'implicit.stat_3917489142'));
+  assert.deepEqual(preview.unmatched, []);
+});
+
+test('(added rune) is normalized to the Rune trade family', () => {
+  const parsed = parseItem(
+    [
+      'Item Class: Gloves',
+      'Rarity: Rare',
+      'Test Gloves',
+      'Silk Gloves',
+      '--------',
+      'Item Level: 80',
+      '--------',
+      'Adds 1 to 10 Lightning Damage (added rune)'
+    ].join('\n'),
+    { game: 'poe2' }
+  );
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.item.mods[0].type, 'rune');
+  assert.equal(parsed.item.mods[0].text, 'Adds 1 to 10 Lightning Damage');
+});
+
+test('plain explicit mods on Relic bases resolve in the Sanctum trade family', async () => {
+  const raw = [
+    'Item Class: Relics',
+    'Rarity: Rare',
+    'Test Relic',
+    'Urn Relic',
+    '--------',
+    'Item Level: 80',
+    '--------',
+    '{ Prefix Modifier "Rotund" (Tier: 1) — Life }',
+    '20% increased maximum Life'
+  ].join('\n');
+  const parsed = parseItem(raw, { game: 'poe2' });
+  assert.equal(parsed.item.mods[0].type, 'sanctified');
+  const preview = await previewPoe2(raw);
+  assert.ok(preview.filters.some((filter) => filter.id === 'sanctum.stat_1200789871'));
+  assert.equal(preview.filters.some((filter) => filter.id === 'explicit.stat_983749596'), false);
+  assert.equal(normalSearchMod({ type: 'sanctified' }, { game: 'poe2', exactBase: false }).type, 'sanctified');
+  assert.equal(matrixEntryAllowed({ type: 'sanctified' }, { type: 'explicit' }), false);
+  assert.equal(matrixEntryAllowed({ type: 'sanctified' }, { type: 'sanctum' }), true);
+});
+
+test('PoE1 Relic explicit mods choose the exclusive Sanctum twin when both families exist', async () => {
+  const raw = [
+    'Item Class: Relics',
+    'Rarity: Rare',
+    'Test Relic',
+    'Urn Relic',
+    '--------',
+    'Item Level: 80',
+    '--------',
+    '{ Prefix Modifier "Rotund" (Tier: 1) — Damage }',
+    'Monsters take 10% increased Damage'
+  ].join('\n');
+  const preview = await previewPoe1(raw);
+  assert.equal(preview.ok, true);
+  assert.ok(preview.filters.some((filter) => filter.id === 'sanctum.stat_2549512259'));
+  assert.equal(preview.filters.some((filter) => filter.id === 'explicit.stat_3007862517'), false);
+});
+
+test('PoE2 shield subtypes, PoE1 Memories and Cluster Jewels use their dedicated categories', () => {
+  assert.equal(categoryFor('Tower Shields', null, 'poe2'), 'armour.towershield');
+  assert.equal(categoryFor('Crest Shields', null, 'poe2'), 'armour.crestshield');
+  assert.equal(categoryFor('Targes', null, 'poe2'), 'armour.targe');
+  assert.equal(categoryFor('Memories', null, 'poe1'), 'memoryline');
+  assert.equal(categoryFor('Sanctified Relics', null, 'poe1'), 'sanctum.relic');
+  assert.equal(isEndgameClass('Memories', 'poe1'), true);
+  assert.equal(isEndgameClass('Sanctified Relics', 'poe1'), true);
+  assert.equal(isEndgameClass('Memories', 'poe2'), false);
+
+  const item = {
+    itemClass: 'Jewels',
+    rarity: 'rare',
+    baseType: 'Large Cluster Jewel',
+    itemLevel: 84,
+    raw: 'Adds 8 Passive Skills',
+    mods: []
+  };
+  const plan = buildClusterPlan(item, { index: new Map() }, {});
+  assert.equal(plan.query.filters.type_filters.filters.category.option, 'jewel.cluster');
+});
+
+test('PoE2 crossbows exclude the Trarthan Cannon implicit with EE2\'s NOT group', () => {
+  const body = buildQuery(
+    {
+      rarity: 'rare',
+      itemClass: 'Crossbows',
+      baseType: 'Dyad Crossbow',
+      tradeBase: 'Dyad Crossbow',
+      name: 'Dread Stringer'
+    },
+    [],
+    { game: 'poe2', category: 'weapon.crossbow' }
+  );
+  const notGroup = body.query.stats.find((group) => group.type === 'not');
+  assert.deepEqual(notGroup, {
+    type: 'not',
+    disabled: false,
+    filters: [
+      { id: 'implicit.stat_3663551379', disabled: false, hide: false }
+    ]
+  });
+
+  const cannon = buildQuery(
+    {
+      rarity: 'rare',
+      itemClass: 'Crossbows',
+      baseType: 'Trarthan Cannon',
+      tradeBase: 'Trarthan Cannon',
+      name: 'Dread Cannon'
+    },
+    [],
+    { game: 'poe2', category: 'weapon.crossbow' }
+  );
+  assert.equal(cannon.query.stats.some((group) => group.type === 'not'), false);
+});

@@ -52,6 +52,8 @@ const CATEGORY_BY_CLASS = {
   Maps: 'map',
   Tinctures: 'tincture',
   'Sanctum Relics': 'sanctum.relic',
+  'Sanctified Relics': 'sanctum.relic',
+  Memories: 'memoryline',
   Wombgifts: 'wombgift',
 
   // Tradeable endgame / league item classes (categories verified against the
@@ -150,9 +152,9 @@ const POE2_CATEGORY_BY_CLASS = {
   Boots: 'armour.boots',
   Quivers: 'armour.quiver',
   Shields: 'armour.shield',
-  'Tower Shields': 'armour.shield',
-  'Crest Shields': 'armour.shield',
-  Targes: 'armour.shield',
+  'Tower Shields': 'armour.towershield',
+  'Crest Shields': 'armour.crestshield',
+  Targes: 'armour.targe',
   Foci: 'armour.focus',
   Bucklers: 'armour.buckler',
   Amulets: 'accessory.amulet',
@@ -247,7 +249,7 @@ function categoryFor(itemClass, visceraSlot, game = 'poe1') {
 const POE2_IDENTITY_CLASS =
   /^(?:tablets?|waystones?|(?:expedition\s+)?logbooks?|breachstones?|baryas?|trial coins?|pinnacle keys?|inscribed ultimatums?|(?:sanctified\s+)?relics?|wombgifts?|coins?|uncut\s+(?:skill|spirit|support)\s+gems?)$/i;
 const POE1_IDENTITY_CLASS =
-  /^(?:breachstones?|(?:expedition\s+)?logbooks?|relics?|charts?|enshrouded items?|blueprints?|contracts?|heist (?:gear|tools?|cloaks?|brooches?|targets?)|grafts?|idols?|corpses?|leaguestones?|fishing rods?|sanctum research)$/i;
+  /^(?:breachstones?|(?:expedition\s+)?logbooks?|(?:sanctified\s+)?relics?|memories?|charts?|enshrouded items?|blueprints?|contracts?|heist (?:gear|tools?|cloaks?|brooches?|targets?)|grafts?|idols?|corpses?|leaguestones?|fishing rods?|sanctum research)$/i;
 
 function isEndgameClass(itemClass, game = 'poe1') {
   const normalized = normalizeClass(itemClass);

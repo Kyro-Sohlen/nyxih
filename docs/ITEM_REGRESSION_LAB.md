@@ -72,5 +72,18 @@ permanent fixture under `test/fixtures/items/` and assertions in
   combined ID, presence flag, null bounds, zero unmatched lines and that the
   query contains no numeric value for the numberless stat.
 
+### EE2 source/category parity probes
+
+- `test/ee2-recognition-parity.test.mjs` guards literal-number stat
+  disambiguation (`per 20 Dexterity`, `for 10 seconds`), opposite wording
+  polarity (`increased` vs official `reduced` sends a negative query bound),
+  veiled prefix/suffix placeholders (recorded as veiled, sent with the veiled
+  flag, never shown as unmatched Desecrated text), headerless `(enchant)` and
+  `(added rune)` lines, Relic explicit → Sanctum families (both games),
+  PoE2 shield subtype categories, PoE1 Memories/Sanctified Relics, cluster
+  `jewel.cluster` queries and the crossbow ammunition NOT group.
+- PoE2 and PoE1 official caches are used for the end-to-end preview cases;
+  the literal-key and polarity checks also use small synthetic indexes.
+
 Add new fixtures here whenever a real bad price is discovered; do not fix a
 single example only in ad-hoc code.

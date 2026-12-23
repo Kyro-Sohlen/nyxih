@@ -122,6 +122,11 @@ test('cluster jewels use the inline item level in the query', () => {
   };
   const plan = buildClusterPlan(item, { index: new Map() }, { mins: { 'misc.ilvl': 85 } });
   assert.equal(plan.query.type, 'Large Cluster Jewel');
+  assert.equal(
+    plan.query.filters.type_filters.filters.category.option,
+    'jewel.cluster',
+    'cluster jewels use the dedicated trade category, never the generic jewel market'
+  );
   assert.equal(plan.query.filters.misc_filters.filters.ilvl.min, 85);
 });
 

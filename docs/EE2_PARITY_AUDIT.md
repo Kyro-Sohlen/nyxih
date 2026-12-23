@@ -10,7 +10,7 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   official trade-stat index; consumes a matched span as one stat and preserves
   unmatched lines in order;
 - wrapped modifiers, Timeless Jewel tribute/conquest blocks, wrapped runes and
-  other multi-line stat templates now resolve without per-item regexes or
+  other multi-line stat templates resolve without per-item regexes or
   parser-side continuation guesses; the old Timeless-specific resolver and
   parser merge special cases were removed;
 - `— Unscalable Value` is carried as a roll property of the joined stat (the
@@ -18,39 +18,72 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   three-line Parried block becomes one enabled presence filter with no numeric
   bound;
 - simple singular/plural unit variants are tried against the official index
-  (for example printed `seconds` vs official `second`), while only an exact
-  dictionary match can resolve;
+  (for example printed `seconds` vs official `second`), and trailing
+  `(Global)` templates are tried when the clipboard omits that qualifier;
+- literal constants are preserved before generic placeholder matching
+  (`per 20 Dexterity`, `for 10 seconds`, `100% Arcane Might`, crucible Tier);
+  this prevents different official stats from colliding on an all-`#` key;
+- opposite polarity wording (`increased`/`reduced`, `more`/`less`,
+  `faster`/`slower`, `gain`/`lose`) is recognized and the query value is
+  negated when the printed wording is the inverse of the official stat;
 - annotated families stay strict across joined spans too (`(desecrated)`,
   `(implicit)`, `(rune)`, etc.), while only an exact official match may bridge
   inconsistent parser-guessed unannotated explicit/implicit families;
-- authoritative annotated families, unknown lines preserved visibly;
-- combined optionized Timeless stat IDs with numeric value bounds;
-- all resolved filters enabled for jewels/flasks/charms/relics;
-- permanent regressions for Heart, Megalomaniac, Undying Hate, Heroic Tragedy,
-  Pale Sovereign variants, rare Time-Lost jewels, wrapped unique/rune stats
-  and five-mod Heart of the Well copies;
+- source-tagged headerless lines (`(enchant)`, `(rune)`, `(added rune)`, …)
+  are accepted before the first advanced header; `(added rune)` maps to the
+  Rune trade family;
+- veiled placeholders (`Desecrated Prefix` / `Desecrated Suffix` under a
+  `Veiled` header) are recorded as veiled, excluded from stat text, and sent
+  with the trade site's veiled flag rather than searched as Desecrated stats;
+- plain explicit modifiers on Relic bases resolve in the Sanctum trade family
+  (PoE2 and PoE1), and the exclusivity-aware resolver picks the Sanctum twin
+  when both families share the same text;
+- PoE2 Tower Shields, Crest Shields and Targes use their dedicated official
+  trade categories; PoE1 Memories and Sanctified Relics map to `memoryline`
+  and `sanctum.relic`; cluster-jewel queries use `jewel.cluster`;
+- PoE2 crossbows emit the EE2-style NOT group for
+  `implicit.stat_3663551379` (`Cannot load or fire Ammunition`), except for
+  Trarthan Cannon itself;
+- annotated families, unknown lines and unsupported classes stay visible;
+  combined optionized Timeless IDs retain numeric value bounds; all resolved
+  filters are enabled for jewels/flasks/charms/relics;
+- permanent regressions cover Heart, Megalomaniac, Undying Hate, Heroic
+  Tragedy, Pale Sovereign variants, rare Time-Lost jewels, wrapped
+  unique/rune stats, five-mod Heart copies, Greentusk, veiled placeholders,
+  headerless enchants, Relic promotion, category mappings and polarity queries;
 - live dictionary audit at 2026-12-23: PoE2 **9477/9477**, PoE1
-  **18459/18459**, zero missing/stale; nine newly published PoE2
-  Allocates option IDs were imported into the local matrix dictionary.
+  **18459/18459**, zero missing/stale; nine newly published PoE2 Allocates
+  option IDs were imported into the local matrix dictionary.
 
-## Open parity gaps
+## Open parity gaps after this audit
 
-- EE2 `defaultAllSelected` is a user-configurable setting (default false);
-  Nyxih has no equivalent settings toggle yet. Nyxih already enables all
-  resolved filters for uniques and jewels/flasks/charms/relics, but not as a
-  general user preference for other categories.
-- EE2 category-specific rule modules: Cluster Jewel rules, Flask rules,
-  Crossbow rules, pseudo-filter modules (anointments, fractured, reflection,
-  maps, item properties).
-- EE2 exact filters auto-enable for Memory Lines / Sanctum Relics / Charms /
-  Relics; Nyxih now does jewels/flasks/charms/relics by itemClass only.
-- EE2 unknown modifier UI pipeline vs Nyxih's unmatched list needs item-by-item
-  comparison for non-unique classes.
-- Unique-specific presets (EE2 implements Mageblood preset) are not ported.
+- **Default selection/presets differ materially.** EE2 has exact vs pseudo
+  presets and opt-in `defaultAllSelected`. Nyxih still ticks every resolved
+  unique group, more rare T1–T7 groups, and has different defaults for maps,
+  enchant/anointment rows and flask rules. EE2 also filters clean/fractured,
+  corrupted, mirrored and sanctified item states differently. Changing these
+  is a deliberate query-policy change and is not part of this recognition pass.
+- **Ambiguous same-text stats still need context.** Several official stat IDs
+  share a normalized text (for example PoE2 Spirit by item class, Dazes on
+  Hit, Shield Mana on Kill, Allocates option pairs). EE2 disambiguates with
+  category/rarity/ref data; Nyxih currently uses official type preference and
+  does not yet carry a general context-aware selector.
+- **Parenthesised advanced option text and fixed worded values.** EE2 matches
+  advanced matcher strings/options and worded values (`Always Poison on Hit`
+  → 100% chance, `an additional time` variants, etc.); Nyxih still has a
+  small exception list plus numeric placeholder matching. Trivial duplicate
+  stat ids are not yet OR-merged.
+- **Pseudo/category detail gaps:** full pseudo aggregation (attribute→life/
+  mana, all-res/chaos combinations, increased ES), map default rules, flask
+  enchant gating, cluster-jewel passive count brackets and ilvl brackets,
+  property-row enable gates and the Mageblood unique preset are not ported.
+- **Full parser/filter diff** of `advanced-mod-desc.ts`, `Parser.ts`,
+  `create-stat-filters.ts` and pseudo modules remains to be completed. No
+  full-EE2-parity claim is made.
 
 ## Next
 
-Implement the default-all-selected setting and category-rule parity; continue
-source-level diff of parser `advanced-mod-desc.ts` and `create-stat-filters.ts`.
-The greedy multi-line matcher itself is implemented and verified; this audit
-does not claim full EE2 parity.
+Continue the remaining resolver/category policy work above, with a shared
+context-aware official-stat selector and EE2-aligned preset/default-selection
+model. The greedy multi-line matcher, source-family parsing and the category
+mappings listed as verified are implemented and tested.

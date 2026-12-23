@@ -128,7 +128,7 @@ function matrixEntryAllowed(mod, entry) {
   if (type === 'crafted') return entryType === 'crafted' || entryType === 'explicit';
   if (type === 'fractured') return entryType === 'fractured' || entryType === 'explicit';
   if (type === 'desecrated') return entryType === 'explicit';
-  if (type === 'sanctified') return entryType === 'explicit' || entryType === 'sanctum';
+  if (type === 'sanctified') return entryType === 'sanctum';
   if (type === 'veiled') return entryType === 'veiled' || entryType === 'explicit';
   if (type === 'scourge') return entryType === 'scourge' || entryType === 'explicit';
   // effective.type is already normalised to explicit for crafted/fractured/
@@ -1434,7 +1434,6 @@ const SOURCE_SPECIFIC_SEARCH_TYPES = new Set([
   'crafted',
   'fractured',
   'desecrated',
-  'sanctified',
   'essence'
 ]);
 
@@ -2255,6 +2254,23 @@ function aggregateExplicitDisplay(group) {
  * Collapse resolved mods into filter rows. Aggregatable stats become one pseudo
  * filter (sum of every matching roll); everything else stays explicit.
  */
+const STAT_POLARITY_PAIRS = [
+  ['increased', 'reduced'],
+  ['more', 'less'],
+  ['faster', 'slower'],
+  ['gain', 'lose']
+];
+
+function statPolarityOpposed(printedText, officialText) {
+  const printed = String(printedText || '');
+  const official = String(officialText || '');
+  return STAT_POLARITY_PAIRS.some(([left, right]) => {
+    const l = new RegExp(`\\b${left}\\b`, 'i');
+    const r = new RegExp(`\\b${right}\\b`, 'i');
+    return (l.test(printed) && r.test(official)) || (r.test(printed) && l.test(official));
+  });
+}
+
 function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fixedTexts = null, game = 'poe1' } = {}) {
   const groups = new Map();
   let explicitIndex = 0;
@@ -2391,8 +2407,7 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
     // query needs a negative value range; the UI keeps the printed text.
     group.negated =
       group.mods.length > 0 &&
-      group.mods.every((mod) => /\breduced\b/i.test(mod.text)) &&
-      /\bincreased\b/i.test(group.text || '');
+      group.mods.every((mod) => statPolarityOpposed(mod.text, group.text));
     group.roll = Math.round(group.rolls.reduce((sum, value) => sum + value, 0));
     group.bounds =
       group.bands.length && group.bands.length === group.mods.length
@@ -4909,6 +4924,9 @@ async function priceCheck({
   const eligibleMods = isWarrant || fixedConditionalUnique
     ? []
     : item.mods.filter((mod) => {
+        // Veiled placeholders are not stat text; the trade query represents
+        // them with the veiled flag (and they remain recorded on item.mods).
+        if (mod.type === 'veiled') return false;
         // Tablet implicits are the base's fixed mechanic plus its remaining
         // uses. The base pin covers the mechanic and the property row below
         // covers uses; keeping either as a stat filter produces an unfilterable

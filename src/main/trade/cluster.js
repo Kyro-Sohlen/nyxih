@@ -310,7 +310,7 @@ function buildClusterPlan(item, stats, { enabledIds, mins = {}, maxs = {}, baseM
     type: item.baseType,
     stats: [{ type: 'and', filters: statFilters }],
     filters: {
-      type_filters: { filters: { category: { option: 'jewel' } } },
+      type_filters: { filters: { category: { option: 'jewel.cluster' } } },
       ...(Object.keys(miscFilters).length ? { misc_filters: { filters: miscFilters } } : {})
     }
   };

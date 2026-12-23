@@ -50,9 +50,15 @@ query construction**, not an opinionated price oracle.
      greedy multi-line matcher (`stat-sequence.js`) joins consecutive lines only
      when their combined text matches an official trade stat, consuming the
      span as one id/type/value. Unmatched lines remain visible;
-  - annotated families stay strict inside joined spans; only exact official
+   - annotated families stay strict inside joined spans; only exact official
      matches may bridge inconsistent parser-guessed unannotated explicit and
      implicit lines;
+   - source-tagged headerless lines, `(added rune)`, veiled placeholders,
+     Relic → Sanctum families and PoE1 Memories/Sanctified Relics are parsed
+     into the correct official families/categories;
+   - official literal numbers are preserved during lookup, polarity opposites
+     are negated in the query, and common singular/plural or `(Global)`
+     wording differences are tried against the dictionary;
    - an `— Unscalable Value` suffix marks a presence-only roll property of the
      matched span (for example Greentusk's three-line Parried modifier) rather
      than blocking matching; simple singular/plural wording variants are tried

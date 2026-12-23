@@ -229,6 +229,7 @@ function buildQuery(
   // excluded by default — the whole market shows first, and the popup offers a
   // one-click filter when the item actually carries the flag.
   if (miscFilters) {
+    if (item.isVeiled) misc.veiled = { option: 'true' };
     if (fracturedOnly) misc.fractured_item = { option: 'true' };
     if (nonCorruptedOnly) {
       misc.corrupted = { option: 'false' };
@@ -316,6 +317,29 @@ function buildQuery(
 
   // Corruption is deliberately NOT filtered: it would hide most of the market.
   // Listings carry a corrupted badge instead.
+
+  // PoE2 crossbows share a category with Trarthan Cannon, whose exclusive
+  // implicit means "Cannot load or fire Ammunition". The ordinary crossbow
+  // market is the inverse of that stat; excluding it reproduces EE2's
+  // category-specific rule and prevents cannons polluting the crossbow market.
+  if (
+    game === 'poe2' &&
+    /^crossbows?$/i.test(String(item.itemClass || '').trim()) &&
+    !/trarthan\s+cannon/i.test(
+      [item.tradeBase, item.baseType, item.typeLine].filter(Boolean).join(' ')
+    ) &&
+    !query.stats.some(
+      (group) =>
+        group.type === 'not' &&
+        (group.filters || []).some((entry) => entry.id === 'implicit.stat_3663551379')
+    )
+  ) {
+    query.stats.push({
+      type: 'not',
+      disabled: false,
+      filters: [{ id: 'implicit.stat_3663551379', disabled: false, hide: false }]
+    });
+  }
 
   return { query, sort: { price: 'asc' } };
 }

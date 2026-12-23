@@ -80,6 +80,102 @@ function normalizeText(text) {
     .trim();
 }
 
+/**
+ * Same canonical punctuation/spacing as normalizeText, but keeps literal
+ * numbers. Official templates contain both editable "#" placeholders and
+ * literal constants ("per 20 Dexterity", "for 10 seconds"); turning both into
+ * "#" creates avoidable collisions between different stats.
+ */
+function normalizeLiteralText(text) {
+  return String(text || '')
+    .replace(/[\u200B-\u200D\uFEFF]/g, '')
+    .toLowerCase()
+    .replace(/[-+](?=\d|#)/g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([%:])\s*/g, '$1 ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function addSimpleWordVariants(variants, key) {
+  if (/\breduced\b/.test(key)) variants.push(key.replace(/\breduced\b/, 'increased'));
+  if (/\bincreased\b/.test(key)) variants.push(key.replace(/\bincreased\b/, 'reduced'));
+  if (/\bmore\b/.test(key)) variants.push(key.replace(/\bmore\b/g, 'less'));
+  if (/\bless\b/.test(key)) variants.push(key.replace(/\bless\b/g, 'more'));
+  if (/\bfaster\b/.test(key)) variants.push(key.replace(/\bfaster\b/g, 'slower'));
+  if (/\bslower\b/.test(key)) variants.push(key.replace(/\bslower\b/g, 'faster'));
+  if (/\bgain\b/.test(key)) variants.push(key.replace(/\bgain\b/g, 'lose'));
+  if (/\blose\b/.test(key)) variants.push(key.replace(/\blose\b/g, 'gain'));
+  if (/\battack skills\b/.test(key)) variants.push(key.replace(/\battack skills\b/g, 'attacks'));
+  if (/\battacks\b/.test(key)) variants.push(key.replace(/\battacks\b/g, 'attack skills'));
+  // The game prints plural units for rolls above one while some official trade
+  // stat templates are singular (and vice versa). Try simple forms for one
+  // word at a time; dictionary lookup remains authoritative.
+  for (const match of key.matchAll(/[a-z]{3,}/g)) {
+    const word = match[0];
+    const forms = new Set();
+    if (word.endsWith('ies')) forms.add(`${word.slice(0, -3)}y`);
+    if (word.endsWith('es')) forms.add(word.slice(0, -2));
+    if (word.endsWith('s') && !word.endsWith('ss')) forms.add(word.slice(0, -1));
+    if (!word.endsWith('s')) {
+      forms.add(/[^aeiou]y$/.test(word) ? `${word.slice(0, -1)}ies` : `${word}s`);
+      if (/(?:s|x|z|ch|sh)$/.test(word)) forms.add(`${word}es`);
+    }
+    for (const form of forms) {
+      if (form && form !== word) {
+        variants.push(`${key.slice(0, match.index)}${form}${key.slice(match.index + word.length)}`);
+      }
+    }
+  }
+}
+
+function maskedNumericKeys(key) {
+  const matches = [...key.matchAll(/\d+(?:\.\d+)?/g)];
+  if (!matches.length || matches.length > 6) return [key];
+  const out = [];
+  for (let mask = 0; mask < 1 << matches.length; mask += 1) {
+    let candidate = key;
+    for (let index = matches.length - 1; index >= 0; index -= 1) {
+      if (!(mask & (1 << index))) continue;
+      const match = matches[index];
+      candidate = `${candidate.slice(0, match.index)}#${candidate.slice(match.index + match[0].length)}`;
+    }
+    out.push(candidate);
+  }
+  // Prefer preserving the most literal constants before masking them. This is
+  // what distinguishes "per 20 Dexterity" from "per 10 Dexterity" while still
+  // allowing a true placeholder match when no literal template exists.
+  return [...new Set(out)].sort(
+    (a, b) => (b.match(/\d/g) || []).length - (a.match(/\d/g) || []).length
+  );
+}
+
+/**
+ * Lookup candidates that keep literal numbers where possible. A printed number
+ * may be either a roll placeholder or a literal constant; try masked forms in
+ * descending literal specificity and let the official index decide.
+ */
+function literalKeyVariants(text) {
+  const raw = String(text || '')
+    .replace(/[\u200B-\u200D\uFEFF]/g, '')
+    .replace(/\(\s*-?\d+(?:\.\d+)?\s*-\s*-?\d+(?:\.\d+)?\s*\)/g, '#')
+    .replace(/\(\s*\d+(?:\.\d+)?\s*\)/g, '');
+  const key = normalizeLiteralText(raw);
+  const variants = [key];
+  addSimpleWordVariants(variants, key);
+  const worded = raw.replace(
+    /\b\d+(?:\s*\([^)]*\))?\s+additional times?\b/i,
+    'an additional time'
+  );
+  if (worded !== raw) variants.push(normalizeLiteralText(worded));
+  const rareChests = raw.replace(
+    /\bMap contains\s+\d+(?:\s*\([^)]*\))?\s+additional Rare Chests\b/i,
+    'Map contains an additional Rare Chest'
+  );
+  if (rareChests !== raw) variants.push(normalizeLiteralText(rareChests));
+  return [...new Set(variants.flatMap(maskedNumericKeys))];
+}
+
 function tokenSet(text) {
   return new Set(normalizeText(text).split(/[^a-z#%:]+/).filter(Boolean));
 }
@@ -162,16 +258,28 @@ function buildMercenaryIndex(groups) {
 
 function buildIndex(groups) {
   const byText = new Map();
+  const byLiteral = new Map();
   const byId = new Map();
   for (const group of groups) {
     for (const entry of group.entries || []) {
       byId.set(entry.id, { ...entry, type: group.id });
       const key = normalizeText(entry.text);
-      if (!key) continue;
-      if (!byText.has(key)) byText.set(key, []);
-      byText.get(key).push({ id: entry.id, text: entry.text, type: group.id });
+      const candidate = { id: entry.id, text: entry.text, type: group.id };
+      if (key) {
+        if (!byText.has(key)) byText.set(key, []);
+        byText.get(key).push(candidate);
+      }
+      const literalKey = normalizeLiteralText(entry.text);
+      if (literalKey) {
+        if (!byLiteral.has(literalKey)) byLiteral.set(literalKey, []);
+        byLiteral.get(literalKey).push(candidate);
+      }
     }
   }
+  // resolveMod historically receives only the by-text Map. Attach the literal
+  // index to it so existing callers gain disambiguation without changing their
+  // signature or copying every entry.
+  byText.literalIndex = byLiteral;
   return { byText, byId, mercenary: buildMercenaryIndex(groups) };
 }
 
@@ -262,15 +370,7 @@ function signVariants(text) {
   if (collapsed !== key) variants.push(collapsed);
   if (key.startsWith('+')) variants.push(key.slice(1).trim());
   else variants.push(`+${key}`);
-  // "15% reduced Attribute Requirements" is the same trade stat as
-  // "15% increased Attribute Requirements", with a negative value.
-  if (/\breduced\b/.test(key)) variants.push(key.replace(/\breduced\b/, 'increased'));
-  if (/\bincreased\b/.test(key)) variants.push(key.replace(/\bincreased\b/, 'reduced'));
-  // PoE2 prints "increased Elemental Damage with Attack Skills" on some
-  // uniques while the trade stat text is "... with Attacks". Treat them as the
-  // same stat before fuzzy matching (jaccard otherwise falls below the cutoff).
-  if (/\battack skills\b/.test(key)) variants.push(key.replace(/\battack skills\b/g, 'attacks'));
-  if (/\battacks\b/.test(key)) variants.push(key.replace(/\battacks\b/g, 'attack skills'));
+  addSimpleWordVariants(variants, key);
   // Fixed-count stats can be worded differently on the trade site: the Ritual
   // Tablet "of Prayers" suffix prints "3(1-3) additional times" while the trade
   // stat is "an additional time" (no editable # value).
@@ -287,28 +387,6 @@ function signVariants(text) {
     'Map contains an additional Rare Chest'
   );
   if (rareChests !== String(text || '')) variants.push(normalizeText(rareChests));
-  // The game prints plural units for rolls above one while some official trade
-  // stat templates are singular (and vice versa): "Parried lasts for an
-  // additional # seconds" vs "... # second". Try simple singular/plural forms
-  // for one word at a time so ordinary text still resolves to the official
-  // template without maintaining a list of per-stat wording exceptions.
-  // Dictionary lookup remains authoritative; these variants never invent an id.
-  for (const match of key.matchAll(/[a-z]{3,}/g)) {
-    const word = match[0];
-    const forms = new Set();
-    if (word.endsWith('ies')) forms.add(`${word.slice(0, -3)}y`);
-    if (word.endsWith('es')) forms.add(word.slice(0, -2));
-    if (word.endsWith('s') && !word.endsWith('ss')) forms.add(word.slice(0, -1));
-    if (!word.endsWith('s')) {
-      forms.add(/[^aeiou]y$/.test(word) ? `${word.slice(0, -1)}ies` : `${word}s`);
-      if (/(?:s|x|z|ch|sh)$/.test(word)) forms.add(`${word}es`);
-    }
-    for (const form of forms) {
-      if (form && form !== word) {
-        variants.push(`${key.slice(0, match.index)}${form}${key.slice(match.index + word.length)}`);
-      }
-    }
-  }
   return [...new Set(variants)];
 }
 
@@ -468,13 +546,12 @@ function resolveMod(mod, index, prefer = null, options = {}) {
     if (support) return finish({ ...support, confidence: 'exact' });
   }
 
-  for (const key of signVariants(mod.text)) {
-    const candidates = index.get(key) || [];
-    if (!candidates.length) continue;
-    const contextHash = contextualStatHash(mod.text, options);
+  const contextHash = contextualStatHash(mod.text, options);
+  const chooseExact = (candidates) => {
+    if (!candidates.length) return null;
     if (contextHash) {
       const contextual = candidates.find((entry) => String(entry.id || '').endsWith(`stat_${contextHash}`));
-      if (contextual) return finish({ ...contextual, confidence: 'exact' });
+      if (contextual) return { ...contextual, confidence: 'exact' };
     }
     // Clipboard family annotations are authoritative: a line explicitly
     // marked (desecrated)/(implicit)/(enchant)/(fractured)/... must resolve
@@ -482,14 +559,35 @@ function resolveMod(mod, index, prefer = null, options = {}) {
     // another family. Unannotated lines use the normal explicit preference.
     if (strictFamily) {
       const strictHit = candidates.find((entry) => entry.type === requestedType);
-      if (strictHit) return finish({ ...strictHit, confidence: 'exact' });
-      continue;
+      return strictHit ? { ...strictHit, confidence: 'exact' } : null;
     }
     for (const type of preferred) {
       const hit = candidates.find((entry) => entry.type === type);
-      if (hit) return finish({ ...hit, confidence: 'exact' });
+      if (hit) return { ...hit, confidence: 'exact' };
     }
-    return finish({ ...candidates[0], confidence: 'exact' });
+    return { ...candidates[0], confidence: 'exact' };
+  };
+  // Prefer templates that preserve literal constants ("per 20 Dexterity",
+  // "for 10 seconds", "100% Arcane Might") before the fully #-generalized
+  // index. The old all-# key made different official stats collide and select
+  // whichever id happened to appear first in the cache.
+  if (index.literalIndex && /\d/.test(String(mod.text || ''))) {
+    for (const key of literalKeyVariants(mod.text)) {
+      const keys = / \((?:global|local)\)$/.test(key) ? [key] : [key, `${key} (global)`];
+      let hit = null;
+      for (const candidateKey of keys) {
+        hit = chooseExact(index.literalIndex.get(candidateKey) || []);
+        if (hit) break;
+      }
+      if (hit) return finish(hit);
+    }
+  }
+  for (const key of signVariants(mod.text)) {
+    const keys = / \((?:global|local)\)$/.test(key) ? [key] : [key, `${key} (global)`];
+    for (const candidateKey of keys) {
+      const hit = chooseExact(index.get(candidateKey) || []);
+      if (hit) return finish(hit);
+    }
   }
   if (strictFamily) return null;
 

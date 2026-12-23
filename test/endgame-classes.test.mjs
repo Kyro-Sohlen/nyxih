@@ -124,13 +124,11 @@ const POE1_UNSUPPORTED = new Set([
   'Instance Local Items',
   'Labyrinth Items',
   'Labyrinth Trinkets',
-  'Memories',
   'Metamorph Samples',
   'Microtransactions',
   'Pantheon Souls',
   'Quest Items',
   'RemovedItem',
-  'Sanctified Relics',
   'Sentinels',
   'Vault Keys'
 ]);
@@ -191,7 +189,7 @@ test('every matrix item class is accounted for: tradeable classes supported, leg
   assert.deepEqual(unsupportedPoe2.sort(), [...POE2_UNSUPPORTED].sort());
   assert.deepEqual(unsupportedPoe1.sort(), [...POE1_UNSUPPORTED].sort());
   assert.equal(poe2.length - unsupportedPoe2.length, 69, 'PoE2 supported classes');
-  assert.equal(poe1.length - unsupportedPoe1.length, 62, 'PoE1 supported classes');
+  assert.equal(poe1.length - unsupportedPoe1.length, 64, 'PoE1 supported classes');
 });
 
 test('endgame classes map to the verified trade categories (including plural/singular clipboard forms)', () => {
@@ -710,7 +708,7 @@ test('currency/bulk routing covers PoE2 Vault Keys/Idols/Omens/Runes/Augments an
     );
   }
   // Legacy/untradeable classes must NOT claim a currency route or category.
-  for (const itemClass of ['Gold', 'Metamorph Samples', 'Vault Keys', 'Sanctified Relics', 'Memories']) {
+  for (const itemClass of ['Gold', 'Metamorph Samples', 'Vault Keys']) {
     assert.equal(shouldPriceAsCurrency({ itemClass, rarity: 'normal' }, 'poe1'), false, itemClass);
     assert.equal(categoryFor(itemClass, null, 'poe1'), null, itemClass);
     assert.equal(isEndgameClass(itemClass, 'poe1'), false, itemClass);

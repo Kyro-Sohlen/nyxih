@@ -108,11 +108,12 @@ legacy.**
   Quest Items, Sentinels, Transcendent Arm, Transcendent Leg,
   UncutReservationGem_OLD, UncutSkillGem_OLD, UncutSupportGem_OLD.
 
-**PoE1 — 80 classes in local data: 62 supported, 18 explicitly unsupported /
+**PoE1 — 80 classes in local data: 64 supported, 16 explicitly unsupported /
 legacy / unverified.**
 
 - **Mapped:** Breachstones (`map.breachstone`), Expedition Logbooks (`logbook`),
-  Relics (`sanctum.relic`), Sanctum Research (`sanctum.research`), Charts
+  Relics and Sanctified Relics (`sanctum.relic`), Memories (`memoryline`),
+  Sanctum Research (`sanctum.research`), Charts
   (`chart`), Enshrouded Items (`enshrouded`), Blueprints
   (`heistmission.blueprint`), Contracts (`heistmission.contract`), Heist
   Gear/Tools/Cloaks/Brooches/Targets, Graft (`graft`), Idols (`idol`), Corpses
@@ -146,13 +147,13 @@ legacy / unverified.**
   Ducat and Embers of the Allflame route by class/rarity to the currency path.
 - **Explicitly unsupported PoE1 classes:** Archnemesis Mods, Atlas Upgrade
   Items, GiftBox, Gold, Hidden Items, Incursion Items, Instance Local Items,
-  Labyrinth Items, Labyrinth Trinkets, Memories, Metamorph Samples,
-  Microtransactions, Pantheon Souls, Quest Items, RemovedItem, Sanctified
-  Relics, Sentinels, Vault Keys.
-  - `Gold`, `Metamorph Samples` are not tradeable; `Vault Keys`, `Sanctified
-    Relics` and `Memories` had no matching trade types in the cached data/live
-    probes; `RemovedItem` is internal (Fleshgraft/Growing Wombgift print as
-    Graft/Wombgifts and are handled under those classes).
+  Labyrinth Items, Labyrinth Trinkets, Metamorph Samples, Microtransactions,
+  Pantheon Souls, Quest Items, RemovedItem, Sentinels, Vault Keys.
+  - `Gold`, `Metamorph Samples` are not tradeable; `Vault Keys` has no matching
+    trade type; `RemovedItem` is internal (Fleshgraft/Growing Wombgift print as
+    Graft/Wombgifts and are handled under those classes). PoE1 `Memories` and
+    `Sanctified Relics` now use the official `memoryline` and `sanctum.relic`
+    categories after the EE2 category audit.
   - PoE1 **Charms** are absent from the local 80-class matrix and have no trade
     category in the current filter metadata; they are not supported until the
     PoE1 data refresh adds them.
@@ -177,12 +178,14 @@ category-less broad search that could show unrelated items.
   Breachstone, Pinnacle Key, Wombgift, Coin, PoE1 logbook/blueprint, plus
   unsupported-class guard and currency routing.
 - **Class coverage lock:** `test/endgame-classes.test.mjs` enumerates every
-  local matrix class for both games; **69/96 PoE2** and **62/80 PoE1** are
+  local matrix class for both games; **69/96 PoE2** and **64/80 PoE1** are
   supported and the remainder exactly matches the documented unsupported lists.
 - **PoE1 live probes** (temporary rate budget, Covens): Forbidden Tome in
   `sanctum.research` → 2,396; Prismatic Tincture in `tincture` → 4,028.
-  `Sanctified Relic`, `Kirac's Memory`, `Timeworn Reliquary Key` and the
-  `Aegis Tulgraft` probe returned 0, matching their unmapped/legacy handling.
+  Earlier `Sanctified Relic`/`Kirac's Memory` probes returned 0 before the
+  EE2 category audit; those classes now map to `sanctum.relic`/`memoryline`
+  and are covered by local preview/query tests. `Timeworn Reliquary Key` and
+  `Aegis Tulgraft` remain unmapped/legacy probes.
 - **PoE1 preview/query tests:** logbook area/faction/Underground/area-level,
   chest-marker singularisation, blueprint/contract area level + jobs, tincture/
   heist equipment/Graft rolled implicits, Idol fixed implicit stays optional,

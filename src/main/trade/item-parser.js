@@ -15,7 +15,7 @@
  */
 
 const SEPARATOR = /^-{4,}$/;
-const MOD_SUFFIX = /\((implicit|crafted|enchant|fractured|scourge|veiled|delve|perfect|rune|augment|sanctified|desecrated|soul\s*core)\)\s*$/i;
+const MOD_SUFFIX = /\((implicit|crafted|enchant|fractured|scourge|veiled|delve|perfect|rune|augment|added\s+rune|sanctified|desecrated|soul\s*core)\)\s*$/i;
 const RANGE = /^(.*?)\((\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)\)(.*)$/;
 const ADVANCED_HEADER = /^\{.*\}$/;
 const { classifyModHeader } = require('./mod-headers');
@@ -257,6 +257,7 @@ function parseItem(raw, { game = 'poe1' } = {}) {
     influences: [],
     flags: [],
     grantedSkills: [],
+    veiledMods: [],
     blueprint: null,
     defences: null,
     weapon: null
@@ -609,18 +610,21 @@ function parseItem(raw, { game = 'poe1' } = {}) {
 
   for (let index = modStart; index < sections.length; index += 1) {
     let currentHeader = null;
+    let veiledBlock = false;
     for (const line of sections[index]) {
       const trimmed = line.trim();
       if (!trimmed || isMetadata(trimmed)) continue;
       if (/^(Shaper|Elder|Crusader|Hunter|Redeemer|Warlord|Searing Exarch|Eater of Worlds) Item$/i.test(trimmed)) continue;
       if (/^(Place into|Right click|Can be exchanged|This item|Grand Spectrum)/i.test(trimmed)) continue;
       const socketedSupport = /^Socketed Gems are Supported by Level \d+/i.test(trimmed);
-      // Rune lines can sit before the first advanced header (a socketed rune's
-      // explicit stat, e.g. "48% increased Physical Damage (rune)").
-      const socketedRune = /\(rune\)\s*$/i.test(trimmed);
+      // Annotated lines can sit before the first advanced header (a socketed
+      // rune or instilled enchant, e.g. "48% increased Physical Damage (rune)").
+      // Do not discard any source-tagged line merely because it lacks a header.
+      const socketedRune = MOD_SUFFIX.test(trimmed);
 
       if (ADVANCED_HEADER.test(trimmed)) {
         currentHeader = { ...parseAdvancedHeader(trimmed), group: affixGroup++ };
+        veiledBlock = currentHeader.type === 'veiled';
         pendingCondition = null;
         inParenthetical = false;
         continue;
@@ -634,6 +638,39 @@ function parseItem(raw, { game = 'poe1' } = {}) {
         inParenthetical = !/\)\s*$/.test(trimmed);
         continue;
       }
+
+      // Veiled affixes are printed as one or more "Desecrated Prefix/Suffix"
+      // placeholders under a "Veiled" header. They are not stat text and must
+      // not be matched as Desecrated modifiers; preserve their count and let
+      // the query use the trade site's veiled/unrevealed filter instead.
+      const veiledMarker = /^Desecrated\s+(Prefix|Suffix)$/i.exec(trimmed);
+      if (veiledMarker) {
+        const side = veiledMarker[1].toLowerCase();
+        item.mods.push({
+          text: trimmed,
+          display: trimmed,
+          condition: null,
+          type: 'veiled',
+          annotated: false,
+          values: [],
+          bounds: null,
+          unscalable: true,
+          tier: currentHeader ? currentHeader.tier : null,
+          affix: currentHeader ? currentHeader.affix : 'Veiled',
+          affixType: currentHeader ? currentHeader.affixType : side,
+          affixId: currentHeader && currentHeader.group !== undefined ? currentHeader.group : null,
+          label: 'veiled',
+          veiled: true
+        });
+        item.veiledMods.push(side);
+        veiledBlock = true;
+        if (currentHeader) {
+          currentHeader.type = 'veiled';
+          currentHeader.label = 'veiled';
+        }
+        continue;
+      }
+      if (veiledBlock) continue;
 
       // Conditional unique modifiers print a condition line followed by the
       // actual stat (Pure Talent). The condition is context, not a filter.
@@ -725,7 +762,9 @@ function parseItem(raw, { game = 'poe1' } = {}) {
       if (useBaseImplicit && implicitLeft > 0) implicitLeft -= 1;
       const suffixLabel = suffixMatch ? suffixMatch[1].toLowerCase().replace(/\s+/g, '') : null;
       const suffixType =
-        suffixLabel === 'soulcore' || suffixLabel === 'augment' ? 'rune' : suffixLabel;
+        suffixLabel === 'soulcore' || suffixLabel === 'augment' || suffixLabel === 'addedrune'
+          ? 'rune'
+          : suffixLabel;
       if (firstModLine) firstModLine = false;
       item.mods.push({
         text,
@@ -754,6 +793,15 @@ function parseItem(raw, { game = 'poe1' } = {}) {
   // must not guess continuations from punctuation, casing or affix headers.
 
   item.fractured = item.mods.some((mod) => mod.type === 'fractured');
+  item.isVeiled = item.veiledMods.length > 0 || item.mods.some((mod) => mod.type === 'veiled');
+  // Explicit modifiers on Relic bases use GGG's Sanctum stat family. Keep
+  // implicit/crafted/fractured sources untouched; only plain explicit rolls on
+  // this item class are rerouted by category, as in EE2.
+  if (/^(?:Sanctified\s+)?Relics?$/i.test(String(item.itemClass || '').trim())) {
+    for (const mod of item.mods) {
+      if (mod.type === 'explicit') mod.type = 'sanctified';
+    }
+  }
 
   // Open affix slots matter for rares and magics. Only advanced headers name the
   // prefix/suffix, so leave this unknown when the copy has no affix metadata.

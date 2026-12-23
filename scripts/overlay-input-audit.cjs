@@ -2212,11 +2212,11 @@ check(
       coverageTest.includes('POE2_UNSUPPORTED') &&
       coverageTest.includes('POE1_UNSUPPORTED') &&
       coverageTest.includes('69, \'PoE2 supported classes\'') &&
-      coverageTest.includes('62, \'PoE1 supported classes\'') &&
+      coverageTest.includes('64, \'PoE1 supported classes\'') &&
       coverageTest.includes('unsupported-class') &&
       read('docs/ENDGAME-ITEM-SUPPORT.md').includes('69 supported') &&
-      read('docs/ENDGAME-ITEM-SUPPORT.md').includes('62 supported') &&
-      read('docs/ENDGAME-ITEM-SUPPORT.md').includes('18 explicitly unsupported') &&
+      read('docs/ENDGAME-ITEM-SUPPORT.md').includes('64 supported') &&
+      read('docs/ENDGAME-ITEM-SUPPORT.md').includes('16 explicitly unsupported') &&
       read('docs/ENDGAME-ITEM-SUPPORT.md').includes('Logbooks (edge-case pass)') &&
       read('docs/ENDGAME-ITEM-SUPPORT.md').includes('Charms') &&
       read('docs/ENDGAME-ITEM-SUPPORT.md').includes('No silent fallback')
@@ -2330,15 +2330,15 @@ check(
       query.includes('mapFilters.area_level') &&
       categories.includes("'Sanctum Research': 'sanctum.research'") &&
       categories.includes("Pieces: 'currency.piece'") &&
-      !categories.includes("Memories: 'memoryline'") &&
-      !categories.includes("Sanctified Relics: 'sanctum.relic'") &&
+      categories.includes("Memories: 'memoryline'") &&
+      categories.includes("'Sanctified Relics': 'sanctum.relic'") &&
       read('src/main/trade/items-data.js').includes('displayToType') &&
       client.includes('displayToType') &&
       tests.includes('PoE1 logbooks pin area/faction/Underground identity') &&
       tests.includes('PoE1 rolled implicits tick by default') &&
       tests.includes('PoE1 Relic random implicits default-tick') &&
       tests.includes('PoE1 Contracts send area level') &&
-      tests.includes('62, \'PoE1 supported classes\'') &&
+      tests.includes('64, \'PoE1 supported classes\'') &&
       read('docs/ENDGAME-ITEM-SUPPORT.md').includes('Logbooks (edge-case pass)') &&
       read('docs/ENDGAME-ITEM-SUPPORT.md').includes('Charts:') &&
       read('docs/ENDGAME-ITEM-SUPPORT.md').includes('Charms')
