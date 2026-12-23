@@ -176,6 +176,32 @@ function literalKeyVariants(text) {
   return [...new Set(variants.flatMap(maskedNumericKeys))];
 }
 
+/**
+ * Common worded fixed values from the game that the trade site stores as a
+ * numeric 100% chance. These are small independent wording rules, not a copy
+ * of EE2's generated matcher table.
+ */
+function wordedValueStat(text) {
+  const value = String(text || '').trim();
+  const fixed = new Map([
+    ['always poison on hit', '#% chance to Poison on Hit'],
+    ['always poison on hit with attacks', '#% chance to Poison on Hit with Attacks'],
+    ['always poison on hit with this weapon', '#% chance to Poison on Hit with this weapon'],
+    ['blind enemies on hit', '#% Global chance to Blind Enemies on Hit'],
+    ['gain a power charge on critical hit', '#% chance to gain a Power Charge on Critical Hit']
+  ]);
+  const hit = fixed.get(value.toLowerCase());
+  if (hit) return { text: hit, value: 100 };
+  const avoid = /^Avoid (Chaos|Cold|Fire|Lightning|Physical) Damage from Hits$/i.exec(value);
+  if (avoid) {
+    return {
+      text: `#% chance to Avoid ${avoid[1]} Damage from Hits`,
+      value: 100
+    };
+  }
+  return null;
+}
+
 function tokenSet(text) {
   return new Set(normalizeText(text).split(/[^a-z#%:]+/).filter(Boolean));
 }
@@ -549,24 +575,55 @@ function resolveMod(mod, index, prefer = null, options = {}) {
   const contextHash = contextualStatHash(mod.text, options);
   const chooseExact = (candidates) => {
     if (!candidates.length) return null;
+    let hit = null;
+    let resolvedByContext = false;
     if (contextHash) {
       const contextual = candidates.find((entry) => String(entry.id || '').endsWith(`stat_${contextHash}`));
-      if (contextual) return { ...contextual, confidence: 'exact' };
+      if (contextual) {
+        hit = contextual;
+        resolvedByContext = true;
+      }
     }
     // Clipboard family annotations are authoritative: a line explicitly
     // marked (desecrated)/(implicit)/(enchant)/(fractured)/... must resolve
     // inside that family or fail visibly — never borrow a lookalike stat from
     // another family. Unannotated lines use the normal explicit preference.
-    if (strictFamily) {
+    if (!hit && strictFamily) {
       const strictHit = candidates.find((entry) => entry.type === requestedType);
-      return strictHit ? { ...strictHit, confidence: 'exact' } : null;
+      if (strictHit) hit = strictHit;
+      else return null;
     }
-    for (const type of preferred) {
-      const hit = candidates.find((entry) => entry.type === type);
-      if (hit) return { ...hit, confidence: 'exact' };
+    if (!hit) {
+      for (const type of preferred) {
+        const preferredHit = candidates.find((entry) => entry.type === type);
+        if (preferredHit) {
+          hit = preferredHit;
+          break;
+        }
+      }
     }
-    return { ...candidates[0], confidence: 'exact' };
+    if (!hit) hit = candidates[0];
+    const alternatives = [
+      ...new Set(
+        candidates
+          .filter((entry) => entry.type === hit.type && entry.text === hit.text)
+          .map((entry) => entry.id)
+      )
+    ];
+    return {
+      ...hit,
+      confidence: 'exact',
+      ...(resolvedByContext || alternatives.length < 2 ? {} : { alternatives })
+    };
   };
+  const worded = wordedValueStat(mod.text);
+  if (worded) {
+    const hit = chooseExact(index.get(normalizeText(worded.text)) || []);
+    if (hit) {
+      if (!Array.isArray(mod.values) || !mod.values.length) mod.values = [worded.value];
+      return finish(hit);
+    }
+  }
   // Prefer templates that preserve literal constants ("per 20 Dexterity",
   // "for 10 seconds", "100% Arcane Might") before the fully #-generalized
   // index. The old all-# key made different official stats collide and select

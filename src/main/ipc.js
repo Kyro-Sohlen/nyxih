@@ -838,6 +838,7 @@ function registerIpc(ctx) {
           gemSocketsEnabled,
           socketEnabled,
           previewOnly,
+          allStats: payload.allStats === true || settings.trade?.defaultAllSelected === true,
           rarities: requestedRarities,
           onProgress: (stage, extra = {}) => {
             if (superseded()) {

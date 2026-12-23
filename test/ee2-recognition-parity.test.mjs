@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 
@@ -105,6 +106,73 @@ test('opposite increased/reduced wording is negated in the generated trade query
     { game: 'poe2', category: 'accessory.ring' }
   );
   assert.deepEqual(body.query.stats[0].filters[0].value, { max: -15 });
+});
+
+test('same-text duplicate official stat ids are OR-merged instead of arbitrarily choosing one', () => {
+  const index = buildIndex([
+    {
+      id: 'explicit',
+      entries: [
+        { id: 'explicit.stat_test_spirit_a', text: '#% increased Spirit' },
+        { id: 'explicit.stat_test_spirit_b', text: '#% increased Spirit' }
+      ]
+    }
+  ]);
+  const mod = {
+    text: '5% increased Spirit',
+    type: 'explicit',
+    values: [5],
+    display: '5% increased Spirit'
+  };
+  const stat = resolveMod(mod, index.byText, 'explicit', { game: 'poe2' });
+  assert.deepEqual(stat.alternatives, [
+    'explicit.stat_test_spirit_a',
+    'explicit.stat_test_spirit_b'
+  ]);
+  const groups = groupFilters([{ mod, stat }], { byId: index.byId }, { pseudo: false, game: 'poe2' });
+  assert.deepEqual(groups[0].orIds, stat.alternatives);
+  const body = buildQuery(
+    { rarity: 'rare', itemClass: 'Rings', baseType: 'Iron Ring', name: 'Dread Loop' },
+    [{ id: groups[0].id, min: groups[0].roll, orIds: groups[0].orIds }],
+    { game: 'poe2', category: 'accessory.ring' }
+  );
+  const group = body.query.stats.find((entry) => entry.type === 'count');
+  assert.deepEqual(
+    group.filters.map((entry) => entry.id),
+    ['explicit.stat_test_spirit_a', 'explicit.stat_test_spirit_b']
+  );
+  assert.deepEqual(group.value, { min: 1 });
+});
+
+test('worded fixed values resolve to their official 100% chance stats', () => {
+  const index = buildIndex([
+    {
+      id: 'explicit',
+      entries: [
+        { id: 'explicit.stat_test_poison', text: '#% chance to Poison on Hit' },
+        { id: 'explicit.stat_test_avoid_cold', text: '#% chance to Avoid Cold Damage from Hits' }
+      ]
+    }
+  ]).byText;
+  const poison = { text: 'Always Poison on Hit', type: 'explicit', values: [] };
+  const poisonStat = resolveMod(poison, index, 'explicit', { game: 'poe2' });
+  assert.equal(poisonStat?.id, 'explicit.stat_test_poison');
+  assert.deepEqual(poison.values, [100]);
+
+  const avoid = { text: 'Avoid Cold Damage from Hits', type: 'explicit', values: [] };
+  const avoidStat = resolveMod(avoid, index, 'explicit', { game: 'poe2' });
+  assert.equal(avoidStat?.id, 'explicit.stat_test_avoid_cold');
+  assert.deepEqual(avoid.values, [100]);
+});
+
+test('defaultAllSelected is a false-by-default setting wired to price checks', () => {
+  const settings = fs.readFileSync(new URL('../src/main/settings.js', import.meta.url), 'utf8');
+  const ipc = fs.readFileSync(new URL('../src/main/ipc.js', import.meta.url), 'utf8');
+  const view = fs.readFileSync(new URL('../src/renderer/js/views/settings.js', import.meta.url), 'utf8');
+  assert.match(settings, /defaultAllSelected:\s*false/);
+  assert.match(ipc, /settings\.trade\?\.defaultAllSelected === true/);
+  assert.match(view, /id="default-all-selected"/);
+  assert.match(view, /trade:\s*\{\s*defaultAllSelected:\s*defaultAllSelected\.checked\s*\}/);
 });
 
 test('veiled prefix/suffix placeholders are recorded as veiled, not searched as Desecrated stats', async () => {

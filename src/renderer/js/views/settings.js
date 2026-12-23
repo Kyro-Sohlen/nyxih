@@ -237,6 +237,16 @@ export function render(ctx) {
             <span class="track"></span>
           </label>
         </div>
+        <div class="row-between" style="margin-top:10px">
+          <div>
+            <div>Select all stats by default</div>
+            <div class="muted small">Tick every resolved stat filter when a price check opens, including rare and magic items (Exiled Exchange's defaultAllSelected behaviour).</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="default-all-selected" ${settings.trade.defaultAllSelected ? 'checked' : ''} />
+            <span class="track"></span>
+          </label>
+        </div>
       </section>
 
       <section class="card">
@@ -519,6 +529,13 @@ export function bind(panel, ctx) {
   const hideOnBlur = panel.querySelector('#hide-on-blur');
   if (hideOnBlur) {
     hideOnBlur.addEventListener('change', () => ctx.save({ trade: { hideOnBlur: hideOnBlur.checked } }));
+  }
+
+  const defaultAllSelected = panel.querySelector('#default-all-selected');
+  if (defaultAllSelected) {
+    defaultAllSelected.addEventListener('change', () =>
+      ctx.save({ trade: { defaultAllSelected: defaultAllSelected.checked } })
+    );
   }
 
   const showLens = panel.querySelector('#show-lens');

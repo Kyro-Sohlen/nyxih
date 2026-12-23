@@ -2338,6 +2338,7 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
       group = {
         id: usePseudo ? pseudoId : stat.id,
         key: id,
+        ...(Array.isArray(stat.alternatives) ? { orIds: [...stat.alternatives] } : {}),
         pseudo: usePseudo,
         aggregatedExplicit: aggregateExplicit,
         text: usePseudo ? stats.byId.get(pseudoId).text : stat.text,
@@ -2369,6 +2370,12 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
     if (mod.bounds) group.bands.push({ min: mod.bounds.min * factor, max: mod.bounds.max * factor });
     if (Array.isArray(mod.parts) && mod.parts.length) group.parts.push(...mod.parts);
     group.mods.push(mod);
+    if (group.orIds) {
+      const sameAlternatives = Array.isArray(stat.alternatives) &&
+        stat.alternatives.length === group.orIds.length &&
+        stat.alternatives.every((entry) => group.orIds.includes(entry));
+      if (!sameAlternatives) group.orIds = null;
+    }
     if (stat.id.startsWith('rune.')) group.rune = true;
     if (presence) group.presence = true;
     // A trade stat with no roll placeholder is a presence check even when the

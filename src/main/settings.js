@@ -97,6 +97,7 @@ const DEFAULTS = {
     leagues: { poe1: '', poe2: '' },
     restoreClipboard: true,
     hideOnBlur: true,
+    defaultAllSelected: false,
     layout: 'split'
   },
   updates: { manifestUrl: '', checkedAt: null }
