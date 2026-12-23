@@ -177,6 +177,13 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   `explicit.stat_960081730` (which returned zero). The guard applies to all
   weapon-local stats: damage, speed, accuracy and leech.
 
+- **Choice-flag/UI cleanup (1.1.11):** patch-history variants (`Current`,
+  `Pre x.y.z`, bare version labels) are no longer treated as random choice
+  options. Twyzel's current modifiers are all `choice: false`; genuine random
+  pools (Zana's Ingenuity, Tombfist option rows, etc.) remain `choice: true`.
+  The yellow `choice` badge was removed from the price view; the internal flag
+  still drives default selection and unique relaxation.
+
 ## Open parity gaps after this audit
 
 - **Default selection now follows the reference exact policy for rare/magic

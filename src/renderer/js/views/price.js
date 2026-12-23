@@ -1008,9 +1008,6 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       filter.mercenary === 'support' ? '<span class="stat-tier" title="Support">support</span>' : '',
       filter.fuzzy
         ? '<span class="stat-tier stat-tier-warn" title="OCR text was fuzzy-matched to this stat. Check the roll.">fuzzy OCR</span>'
-        : '',
-      filter.choice
-        ? '<span class="stat-tier stat-tier-choice" title="Random choice/pool modifier — it can differ between copies and changes the price. Kept ticked by default.">choice</span>'
         : ''
     ]
       .filter(Boolean)

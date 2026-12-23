@@ -224,6 +224,30 @@ test("Zana's Ingenuity matrix metadata flags random pool rows as choices", () =>
   assert.equal(implicit?.variable, true);
 });
 
+test('Twyzel patch-history variants do not mark current modifiers as random choices', () => {
+  const { getEngine } = require('../src/main/data/matrix/engine.js');
+  const engine = getEngine('poe1');
+  const twyzel = engine.searchUniques('Twyzel', 1)[0];
+  const details = engine.uniqueDetails(twyzel.id);
+  const current = details.rows.filter((row) => row.text.startsWith('(80-140)%'));
+  assert.ok(current.length > 0);
+  assert.ok(current.every((row) => row.choice === false));
+  for (const text of [
+    '(80-140)% increased Physical Damage',
+    'Attacks fire (1-2) additional Projectile when in Off Hand',
+    'Attacks have (40-60)% increased Area of Effect when in Main Hand'
+  ]) {
+    const row = details.rows.find((entry) => entry.text === text);
+    assert.equal(row?.choice, false, `${text} is not a random pool roll`);
+  }
+  // Genuine random option pools remain classified as choices.
+  const zana = engine.uniqueDetails(1087);
+  assert.equal(
+    zana.rows.find((row) => row.text === 'Elemental Resistances cannot be Penetrated')?.choice,
+    true
+  );
+});
+
 test("Zana's Ingenuity presence-only query sends both price-defining mods unvalued", () => {
   const parsed = parseItem(ZANAS_TEXT);
   const item = { ...parsed.item, tradeBase: parsed.item.baseType || 'Prismatic Ring' };

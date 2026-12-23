@@ -819,10 +819,11 @@ check(
       client.includes('const corruptGroupIds = new Set(corruptImplicitGroups.map(groupKey));') &&
       client.includes('add(groups.filter((group) => !corruptGroupIds.has(groupKey(group))));') &&
       // Variant/choice classification and preservation on the UI side.
-      read('src/main/data/matrix/engine.js').includes('choice: variantCount > 1') &&
+      read('src/main/data/matrix/engine.js').includes('choice: !isVersionRow && variantCount > 1') &&
+      read('src/main/data/matrix/engine.js').includes('versionVariantIds') &&
       read('src/main/trade/item-parser.js').includes('unaffected') &&
       priceView.includes('stats relaxed') &&
-      priceView.includes('stat-tier-choice') &&
+      priceView.includes('stat-tier-choice') === false &&
       // Tests pin the intent: every unique mod ticked (incl. numberless choice
       // pool), fallback keeps presence/stable rolls, hybrid aggregation, widened
       // rows stay visible without a warning paragraph.

@@ -1005,6 +1005,21 @@ class MatrixEngine {
     if (!unique) return null;
     const variantCount =
       this.db.prepare('SELECT COUNT(*) AS c FROM unique_variants WHERE unique_id = ?').get(uniqueId)?.c || 1;
+    const variantLabels = this.db
+      .prepare('SELECT id, label FROM unique_variants WHERE unique_id = ?')
+      .all(uniqueId);
+    // Patch-history variants are not random choices. A current item prints
+    // the "Current" version's rows even when older/patch variants had other
+    // bases, ranges or entirely different modifiers (Twyzel's 80-140 vs
+    // 80-120 Physical Damage is the canonical example). Only rows belonging
+    // to choice/option variants should be compared for the choice flag.
+    const versionVariantIds = new Set(
+      variantLabels
+        .filter((variant) =>
+          /^(?:Current|Pre\b|\d+(?:\.\d+)+)/i.test(String(variant.label || '').trim())
+        )
+        .map((variant) => variant.id)
+    );
     const rawRows = this.db
       .prepare(
         `SELECT text, normalized, implicit, condition, min_value, max_value, variable,
@@ -1025,12 +1040,13 @@ class MatrixEngine {
     }
     const rows = rawRows.map((row) => {
       const key = `${row.normalized || ''}|${row.condition || ''}|${row.parts_json || ''}`;
-      const appearsInAll = (variantSets.get(key)?.size || 0) >= variantCount;
+      const isVersionRow = versionVariantIds.has(row.variant_id);
+      const appearsInAll = isVersionRow || (variantSets.get(key)?.size || 0) >= variantCount;
       return {
         ...row,
         variantCount,
         appearsInAll,
-        choice: variantCount > 1 && !appearsInAll,
+        choice: !isVersionRow && variantCount > 1 && !appearsInAll,
         alwaysFixed: appearsInAll && !row.variable,
         variable: Boolean(row.variable)
       };

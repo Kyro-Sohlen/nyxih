@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.1.10 (2026-12-24)
+**Status:** current as of 1.1.11 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.1.11 highlights (2026-12-24)
+
+- **Choice cleanup:** patch-history variants no longer mark fixed modifiers as
+  random choices, and the noisy yellow `choice` badge is removed from the
+  price view. Genuine random-pool metadata still drives selection/relaxation.
 
 ## 1.1.10 highlights (2026-12-24)
 

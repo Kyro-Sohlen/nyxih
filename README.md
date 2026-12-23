@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.1.11
+
+Released 2026-12-24.
+
+- **Choice flags corrected and badge removed:** patch-history variants such as `Current` and `Pre 2.x` no longer mark their fixed modifiers as random choices (Twyzel's Physical Damage, projectile and area modifiers are no longer mislabeled). Genuine random option pools remain internally flagged, and the yellow `choice` badge is no longer shown in the price view.
+
 ## Status: 1.1.10
 
 Released 2026-12-24.

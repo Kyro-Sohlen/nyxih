@@ -1,5 +1,18 @@
 # Changelog
 
+## Release 1.1.11 — choice classification and badge cleanup
+
+- Matrix `uniqueDetails` no longer treats patch-history variants (`Current`,
+  `Pre x.y.z`, bare version labels) as random choice pools: rows belonging to
+  those variants set `choice: false`. Twyzel's current Physical Damage,
+  attack projectile and area-of-effect rows now report `choice: false`, while
+  genuine option pools such as Zana's Ingenuity and Tombfist remain choices.
+- Removed the visible yellow `choice` badge from the price view; the internal
+  choice flag remains for default ticks and unique relaxation.
+- Added engine/Twyzel and rendered-price regressions; updated the overlay
+  audit contract to require the badge to be absent.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.1.10 — Twyzel local Physical Damage fix
 
 - A matrix/unique-layout `tradeStatId` hint for a weapon no longer bypasses

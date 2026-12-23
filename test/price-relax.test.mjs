@@ -55,6 +55,7 @@ test('widened unique results keep the ticked row visible without a warning parag
     property: false,
     pseudo: false
   };
+  es.choice = true;
   const html = renderPrice({
     state: { settings: { hotkeys: { priceCheck: 'Alt+Q' } } },
     compact: false,
@@ -82,6 +83,7 @@ test('widened unique results keep the ticked row visible without a warning parag
   assert.doesNotMatch(html, /relax-note/);
   assert.doesNotMatch(html, /not applied/);
   assert.match(html, /stats relaxed/);
+  assert.doesNotMatch(html, /stat-tier-choice/, 'the internal choice flag is not shown as a badge');
   assert.match(html, /20% increased maximum Energy Shield/);
   // The row stays ticked: the checkbox is pressed and the row is not marked off.
   const esRow = html.slice(html.indexOf('explicit.stat_2482852589'), html.indexOf('explicit.stat_1643688236'));
