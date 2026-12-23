@@ -8,6 +8,7 @@ const { priceCheck } = require('../src/main/trade/client.js');
 const { parseItem } = require('../src/main/trade/item-parser.js');
 const { buildQuery } = require('../src/main/trade/query.js');
 const { buildItemIntelligence } = require('../src/main/trade/intelligence.js');
+const { summarizeMarket } = require('../src/main/trade/market-summary.js');
 
 const raw = fs.readFileSync(
   new URL('./fixtures/items/heart-of-the-well-desecrated.txt', import.meta.url),
@@ -130,4 +131,25 @@ test('Price Check renders the compact unique roll comparison from pool facts', (
   assert.ok(view.includes('Unique roll comparison'));
   assert.ok(view.includes('result.intelligence?.uniquePool?.rolls'));
   assert.ok(view.includes('actual / possible'));
+});
+
+test('market summary reports asking-price distribution, dominant currency and IQR outliers without inventing sales', () => {
+  const summary = summarizeMarket([
+    { price: { amount: 8, currency: 'divine' } },
+    { price: { amount: 35, currency: 'divine' } },
+    { price: { amount: 38, currency: 'divine' } },
+    { price: { amount: 40, currency: 'divine' } },
+    { price: { amount: 250, currency: 'divine' } },
+    { price: { amount: 2, currency: 'chaos' } }
+  ]);
+  assert.equal(summary.sampleSize, 5);
+  assert.equal(summary.currency, 'divine');
+  assert.equal(summary.cheapest, 8);
+  assert.equal(summary.median, 38);
+  assert.equal(summary.outlierCount, 2);
+  assert.equal(summary.confidence, 'limited');
+  assert.equal(summary.evidence, 'asking-prices-not-completed-sales');
+  assert.equal(summary.mixedCurrencies, true);
+  assert.deepEqual(summary.otherCurrencies, [{ currency: 'chaos', count: 1 }]);
+  assert.equal(summarizeMarket([]), null);
 });

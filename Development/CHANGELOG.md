@@ -1,5 +1,23 @@
 # Changelog
 
+## Release 1.0.66 — round 4u: deterministic market distribution/confidence summary attached to results
+
+- Added `src/main/trade/market-summary.js` and attach `result.marketSummary`
+  after listing fetch. It summarizes asking prices already returned, never
+  invents completed sales or currency conversions:
+  - dominant-currency sample size, currency, cheapest, Q1, median, Q3,
+    most expensive;
+  - IQR outlier count (requires ≥5 listings; both unusually cheap and
+    expensive observations count);
+  - confidence `thin` (<4), `limited` (<10), `reasonable` (≥10);
+  - mixed-currency flag and other-currency group counts;
+  - evidence `asking-prices-not-completed-sales`.
+- Heart-style example [8,35,38,40,250] divine gives median38, IQR outlier
+  count2 (8 and250), sample5 limited; empty market returns null.
+- Added regression for distribution/outlier/currency-mixing. No UI price
+  calculation changed; summary remains descriptive until comparable valuation
+  engine consumes it.
+
 ## Release 1.0.65 — round 4t: visible compact roll comparison in Price Check
 
 - Price Check now renders a compact **Roll comparison — actual / possible**

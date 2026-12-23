@@ -26,6 +26,7 @@ const poeDb = require('../data/poe-db');
 const { loadStats, resolveMod, normalizeText } = require('./stats');
 const { buildQuery, tradeUrl } = require('./query');
 const { TtlCache } = require('./cache');
+const { summarizeMarket } = require('./market-summary');
 const { categoryFor, isEquipment, isEndgameClass, normalizeClass } = require('./categories');
 const { weaponKind } = require('./weapon-types');
 const { pseudoFor, withValue } = require('./pseudo');
@@ -6018,7 +6019,8 @@ async function priceCheck({
     relaxedFilters,
     widenLevel: level,
     canWiden,
-    statsCount: stats.count
+    statsCount: stats.count,
+    marketSummary: null
   };
 
   if (!ids.length) return { ...base, listings: [] };
@@ -6077,6 +6079,7 @@ async function priceCheck({
     icon,
     priceSummary: presentation.priceSummary,
     listingOrder: ordered.ordering,
+    marketSummary: summarizeMarket(listings),
     listings
   };
 }
