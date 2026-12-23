@@ -10,7 +10,23 @@
 - Live gate picked up one further official PoE2 stat ID (9504 → **9505**);
   rebuilt the PoE2 matrix dictionary. Coverage is now 9505/9505 PoE2 and
   18459/18459 PoE1, zero gaps.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **782/782**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 **9505/9505**, PoE1 **18459/18459**, zero gaps.
+- **Release record:** release commit **`4173d6af`**; tag **`v1.1.8`**; CI run
+  [51454755881](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51454755881)
+  succeeded; release published 2026-12-23 22:40:53 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.8>. Assets: setup
+  **183,139,507 bytes** SHA-512
+  `hQFWY5wJMubEiEqOMJZmJqID4phBXvvQeVSRDKnDeApZAJ3iA4EHIj4/Pr6rPFl2rD67v1Fn4E9LkI3RyQS+2w==`
+  (matches latest.yml), portable **166,654,542 bytes**, blockmap **192,564**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,124,616 bytes** installed
+  1.1.8.0; packaged client.js/price-window.js and PoE2 DB byte-match. First
+  fresh-profile smoke hit the Builds-import timing flake; the second recreated
+  profile run passed `SMOKE_OK`, no `SMOKE_FAIL`, 0 renderer errors, Price
+  211/40 ms; state restored Regex 2 files and settings byte-identical. No
+  full parity claim.
 
 ## Release 1.1.7 — Mageblood legacy/duplicate preset
 

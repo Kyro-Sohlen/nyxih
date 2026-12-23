@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.1.8: flask quality default
+- **Task / why:** Align remaining flask quality default with reference.
+- **Changed:** `defaultFlaskQualityMins` exported/used in priceCheck; renderer syncs default into mins after result; test added. Rebuilt PoE2 DB for one new official ID.
+- **Verified:** full **782/782**, audit **129/129**, validate 2/31, live **9505/9505** + **18459/18459** zero gaps; CI **51454755881** success; setup 183,139,507 SHA-512 matches latest.yml, portable 166,654,542, blockmap 192,564; local 183,124,616 installed 1.1.8.0; packaged client/price-window/DB match; smoke second try `SMOKE_OK`, rendererErrors [], Price 211/40 ms; state restored.
+- **Commit / push:** release **`4173d6af`**, tag **`v1.1.8`**, pushed; record follows.
+- **Open:** map default rules (auto map bonuses + map explicit defaults).
+
 ## 2026-12-23 — Release 1.1.7: Mageblood legacy/duplicate preset
 - **Task / why:** Implement the Mageblood legacy/duplicate special preset and keep official dictionary current.
 - **Changed:** `client.js` adds `meta.mageblood_duplicates` property row seeded from active legacy groups; `query.js` removes legacy filters from normal AND and adds reference count groups for 4 easy cases + partial hard cases (all 14 legacy option ids), never leaks meta id. New test file/fixture. Rebuilt PoE2 DB for 7 new official IDs.

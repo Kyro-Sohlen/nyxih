@@ -1,9 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.1.7** — published 2026-12-23 22:26:07 UTC; release commit **`8577b075`**, annotated tag **`v1.1.7`**. CI run **51452065095** succeeded.
-**Published assets:** `Nyxih-1.1.7-setup.exe` **183,140,771 bytes**, `Nyxih-1.1.7-portable.exe` **166,655,277 bytes**, blockmap 192,495, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.7>.
-**Installed app:** **1.1.7.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.7-setup.exe` (183,125,875 bytes). First fresh-profile smoke hit the N-lens focus timing flake; second recreated-profile run passed `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 207/41 ms; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.1.8** — published 2026-12-23 22:40:53 UTC; release commit **`4173d6af`**, annotated tag **`v1.1.8`**. CI run **51454755881** succeeded.
+**Published assets:** `Nyxih-1.1.8-setup.exe` **183,139,507 bytes**, `Nyxih-1.1.8-portable.exe` **166,654,542 bytes**, blockmap 192,564, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.8>.
+**Installed app:** **1.1.8.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.8-setup.exe` (183,124,616 bytes). First fresh-profile smoke hit the Builds-import timing flake; second recreated-profile run passed `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 211/40 ms; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.1.8: flask quality default
+
+- Added `defaultFlaskQualityMins`: flasks >20 quality start with `misc.quality` enabled at printed quality; exactly 20 left off; explicit caller values (incl 0) win. Renderer syncs default into mins after result. Test + source assertions in price-quality-jewels.
+- Live gate absorbed another official PoE2 ID 9504 → 9505; rebuilt DB.
+- **Verified:** 782/782 tests, audit 129/129, validate 2/31 warnings, live 9505/9505 + 18459/18459 zero gaps; CI 51454755881 success; setup 183,139,507 hash matches latest.yml; local 183,124,616 installed 1.1.8.0; packaged client/price-window/DB match; smoke second try `SMOKE_OK`, 0 renderer errors; state restored.
+- **Remaining:** map default rules (Nyxih auto-applies map bonuses rather than showing disabled property rows; map explicit mods default selection differs from EE2). Release notes neutral.
 
 ## 2026-12-23 — Release 1.1.7: Mageblood legacy/duplicate preset
 
