@@ -39,6 +39,11 @@ The regression test verifies 73 rows, 73/73 Desecrated mappings, the 10 stored
 normalization variants, and key ranges/IDs for Attack Speed, Chaos, max-cold,
 Rage, Life Flask regen and Slow Potency.
 
+Runtime `intelligence.uniquePool.rolls` also compares each parsed modifier's
+actual printed value with the stored pool range: `{ actual, min, max, quality,
+isMax }`. Heart regression checks 7 [5–8] = 0.667, 7 [7–13] = 0, 10 [4–10] = 1
+isMax and fixed Rage 1 with null range.
+
 ## Batch index ingest
 
 `node scripts/fetch-poe2db-unique-mods.mjs --all` walks the PoE2DB unique index

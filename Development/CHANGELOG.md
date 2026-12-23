@@ -1,5 +1,17 @@
 # Changelog
 
+## Release 1.0.64 — round 4s: deterministic unique roll comparison facts
+
+- `uniquePoolFacts` now records `rolls` for every matched modifier line:
+  actual first printed value, pool min/max range, normalized quality 0..1 and
+  isMax. Fixed-value lines have null min/max/quality and retain actual value.
+- Heart of the Well regression now asserts:
+  Attack Speed 7 [5–8] quality 0.667; Extra Chaos 7 [7–13] quality 0;
+  ES→Stun Threshold 10 [4–10] quality 1 isMax; Rage 1 fixed null range.
+- This is deterministic backend valuation data for future comparable/roll
+  pricing; Price Check does not invent a price from it and the existing trade
+  query/Relax/no-fallback behavior is unchanged.
+
 ## Release 1.0.63 — round 4r: GGG official skill-grant stats for The Unborn Lich; mapping 366/381
 
 - Checked live GGG trade dictionary for the remaining grants: official skill

@@ -34,22 +34,45 @@ function uniquePoolFacts(item, game) {
   if (game !== 'poe2' || item.rarity !== 'unique') return null;
   const pool = uniquePools().get(item.name);
   if (!pool) return null;
-  const accepted = new Set();
+  const accepted = new Map();
+  const accept = (key, modifier) => {
+    if (!key) return;
+    if (!accepted.has(key)) accepted.set(key, modifier);
+  };
   for (const modifier of pool.modifiers || []) {
-    if (modifier.normalized) accepted.add(modifier.normalized);
+    accept(modifier.normalized, modifier);
     for (const variant of modifier.mappingVariants || (modifier.mappingVariant ? [modifier.mappingVariant] : [])) {
-      if (variant) accepted.add(variant);
+      accept(variant, modifier);
     }
     for (const part of modifier.parts || []) {
-      if (part.normalized) accepted.add(part.normalized);
+      accept(part.normalized, modifier);
     }
   }
   const matched = [];
   const unknown = [];
+  const rolls = [];
   for (const modifier of item.mods || []) {
     const normalized = normalizeText(modifier?.text || '');
-    if (normalized && accepted.has(normalized)) matched.push(modifier.text);
-    else if (normalized) unknown.push(modifier.text);
+    const poolModifier = normalized ? accepted.get(normalized) : null;
+    if (poolModifier) {
+      matched.push(modifier.text);
+      const range = (poolModifier.ranges || [])[0];
+      const actualMatch = String(modifier.text || '').match(/-?\d+(?:\.\d+)?/);
+      const actual = actualMatch ? Number(actualMatch[0]) : null;
+      const min = Number.isFinite(range?.min) ? range.min : null;
+      const max = Number.isFinite(range?.max) ? range.max : null;
+      const quality = actual !== null && min !== null && max !== null && max > min
+        ? Math.max(0, Math.min(1, (actual - min) / (max - min)))
+        : null;
+      rolls.push({
+        text: modifier.text,
+        actual,
+        min,
+        max,
+        quality: quality === null ? null : Math.round(quality * 1000) / 1000,
+        isMax: quality !== null && quality === 1
+      });
+    } else if (normalized) unknown.push(modifier.text);
   }
   return {
     source: pool.source || 'poe2db.tw',
@@ -59,6 +82,7 @@ function uniquePoolFacts(item, game) {
     matchedCount: matched.length,
     unknownCount: unknown.length,
     unknown,
+    rolls,
     /**
      * False means some official trade-mapped templates still need verification;
      * unknown item lines are still kept in the trade search, never dropped.

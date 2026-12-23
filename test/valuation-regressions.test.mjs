@@ -107,6 +107,15 @@ test('unique knowledge validation attaches pool facts and surfaces an unknown pr
   assert.equal(facts.uniquePool.matchedCount, 4);
   assert.equal(facts.uniquePool.unknownCount, 0);
   assert.equal(facts.uniquePool.complete, true);
+  assert.deepEqual(
+    facts.uniquePool.rolls.map((roll) => ({ actual: roll.actual, min: roll.min, max: roll.max, isMax: roll.isMax })),
+    [
+      { actual: 7, min: 5, max: 8, isMax: false },
+      { actual: 7, min: 7, max: 13, isMax: false },
+      { actual: 10, min: 4, max: 10, isMax: true },
+      { actual: 1, min: null, max: null, isMax: false }
+    ]
+  );
 
   const changed = structuredClone(parsed.item);
   changed.mods[0].text = '999% made up modifier text';
