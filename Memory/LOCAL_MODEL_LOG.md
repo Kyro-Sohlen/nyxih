@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-23 — Release 1.0.93: normal Charm implicit filters default-enabled
+- **Task / why:** Close category-default gap: normal PoE2 Charm implicit filters were unticked.
+- **Changed:** `client.js` `isCharm` default branch enables all resolved charm rows (other defaults unchanged); real-cache Thawing Charm regression in parity test.
+- **Verified:** full **766/766**, overlay audit **129/129**, validate 2/31 warnings, live dict 9481/9481+18459/18459 zero gaps, notes/diff clean. CI **51409288068** success; setup 183,129,534 SHA-512 matches latest.yml, portable 166,652,778, blockmap 192,411. Local NSIS 183,114,654 installed 1.0.93.0; client.js match; smoke fresh profile `SMOKE_OK`, rendererErrors [], Price 292/54 ms; state restored Regex/settings identical.
+- **Commit / push:** release **`32da55a1`**, tag **`v1.0.93`**, pushed; record follows. Release https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.93.
+- **Open:** default/preset policy, composite pseudo, category details, Mageblood. No backend change.
+
 ## 2026-12-23 — Release 1.0.92: Grants Skill context-exact selectors
 - **Task / why:** Close the remaining EE2 select groups for Grants Skill.
 - **Changed:** `stats.js` context rules for Lightning Bolt/Amulet, Blink/Body Armour, Decompose/Boots; context candidate allows homogeneous skill-family buckets; synthetic tests and real-cache preview.

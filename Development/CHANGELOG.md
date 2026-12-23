@@ -6,7 +6,21 @@
   default, matching the category-style "all filters" behaviour used for
   Charms (the rest of the item defaults are unchanged).
 - Added a regression test using a normal Thawing Charm preview.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **766/766**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 9481/9481 and PoE1 18459/18459, zero gaps.
+- **Release record:** release commit **`32da55a1`**; tag **`v1.0.93`**; CI
+  run [51409288068](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51409288068)
+  succeeded; release published 2026-12-23 18:44:04 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.93>. Assets: setup
+  **183,129,534 bytes** SHA-512
+  `uN5BYkkVie8xu2n5ml8VghpR4DWn0VuLueWpwDqMGv6WLOZ8SoK5N12ssFS6UmZt/dBp2N3g2MhxBBzcXjL2Qw==`
+  (matches latest.yml), portable **166,652,778 bytes**, blockmap **192,411**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,114,654 bytes** installed
+  1.0.93.0; packaged client.js byte-matches; fresh isolated smoke exit 0
+  `SMOKE_OK`, 0 renderer errors, Price 292/54 ms; state restored Regex
+  2 files byte-identical and settings identical. No full parity claim.
 
 ## Release 1.0.92 — Grants Skill context-exact selectors
 

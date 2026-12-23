@@ -1,9 +1,15 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.92** — published 2026-12-23 18:32:44 UTC; release commit **`98dd7c56`**, annotated tag **`v1.0.92`**. CI run **51406713544** succeeded.
-**Published assets:** `Nyxih-1.0.92-setup.exe` **183,129,424 bytes**, `Nyxih-1.0.92-portable.exe` **166,649,351 bytes**, blockmap 192,352, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.92>.
-**Installed app:** **1.0.92.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.92-setup.exe` (183,114,539 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.0.93** — published 2026-12-23 18:44:04 UTC; release commit **`32da55a1`**, annotated tag **`v1.0.93`**. CI run **51409288068** succeeded.
+**Published assets:** `Nyxih-1.0.93-setup.exe` **183,129,534 bytes**, `Nyxih-1.0.93-portable.exe` **166,652,778 bytes**, blockmap 192,411, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.93>.
+**Installed app:** **1.0.93.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.93-setup.exe` (183,114,654 bytes). Installed smoke on fresh isolated profile: exit 0, `SMOKE_OK`, `rendererErrors: []`; state restored, Regex byte-identical.
+
+## 2026-12-23 — Release 1.0.93: normal Charm implicit filters default-enabled
+
+- PoE2 normal (white) Charms now enable every resolved implicit filter by default (`isCharm` block after endgame defaults). Added a real-cache Thawing Charm preview regression.
+- **Verified:** 766/766 tests, audit 129/129, validate 2/31 known warnings, live dictionaries 9481/9481 and 18459/18459 zero gaps; CI 51409288068 success; setup 183,129,534 hash matches latest.yml; local NSIS 183,114,654 installed 1.0.93.0; smoke fresh profile `SMOKE_OK`, 0 renderer errors, Price 292/54 ms; state restored Regex/settings identical.
+- **Release note policy:** 1.0.93 notes are neutral (no other app names).
 
 ## 2026-12-23 — Release 1.0.92: Grants Skill context-exact selectors
 
