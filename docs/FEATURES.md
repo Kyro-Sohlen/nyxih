@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.1.7 (2026-12-23)
+**Status:** current as of 1.1.8 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.1.8 highlights (2026-12-23)
+
+- **Flask quality default:** above 20% starts enabled; exactly 20% is shown but
+  unticked; explicit caller values win.
+- **Official dictionary refreshed again:** PoE2 **9505/9505**, PoE1
+  **18459/18459**.
 
 ## 1.1.7 highlights (2026-12-23)
 

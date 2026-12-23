@@ -1,5 +1,17 @@
 # Changelog
 
+## Release 1.1.8 — flask quality default
+
+- Added `defaultFlaskQualityMins`: a flask above 20% quality now starts with
+  `misc.quality` enabled at the item's printed quality; exactly 20% stays shown
+  but unticked; an explicit caller value (including zero) wins. The renderer
+  syncs the same default into its min state after a result.
+- Added quality-default regression cases in `price-quality-jewels.test.mjs`.
+- Live gate picked up one further official PoE2 stat ID (9504 → **9505**);
+  rebuilt the PoE2 matrix dictionary. Coverage is now 9505/9505 PoE2 and
+  18459/18459 PoE1, zero gaps.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.1.7 — Mageblood legacy/duplicate preset
 
 - Mageblood preview now exposes a `Duplicates` row seeded as

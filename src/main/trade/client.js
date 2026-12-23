@@ -4232,6 +4232,24 @@ function isImportantBase(item, game) {
   return false;
 }
 
+/**
+ * Reference flask quality default: a >20% quality flask starts with the
+ * minimum-quality filter enabled; exactly 20% stays shown but unticked, and an
+ * explicit caller value always wins.
+ */
+function defaultFlaskQualityMins(item, mins = {}) {
+  if (
+    mins &&
+    typeof mins === 'object' &&
+    !Object.prototype.hasOwnProperty.call(mins, 'misc.quality') &&
+    /flasks?$/i.test(String(item?.itemClass || '')) &&
+    Number(item?.quality) > 20
+  ) {
+    return { ...mins, 'misc.quality': Number(item.quality) };
+  }
+  return mins;
+}
+
 async function priceCheck({
   itemText,
   league,
@@ -4268,6 +4286,9 @@ async function priceCheck({
 
   const item = parsed.item;
   item.game = game;
+  // Reference flask quality default: a >20% quality flask starts with the
+  // minimum-quality filter enabled; exactly 20% stays shown but unticked.
+  mins = defaultFlaskQualityMins(item, mins);
   onProgress('parsed');
   // Foulborn/Vestigial are printed as a name prefix on PoE1 uniques, while the
   // trade item keeps the original unique name and exposes the variant through a
@@ -6411,6 +6432,7 @@ module.exports = {
   widenSteps,
   uniqueRelaxationGroups,
   defaultCorruptedOnly,
+  defaultFlaskQualityMins,
   twiceCorruptedQueryFlag,
   twiceCorruptedForSpecs,
   filterRelaxationInfo,

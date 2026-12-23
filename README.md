@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.1.8
+
+Released 2026-12-23.
+
+- **Flask quality default:** flasks above 20% quality start with the minimum-quality filter enabled; exactly 20% stays shown but unticked, and explicit caller quality values always win.
+- **Dictionary refreshed again:** live coverage is now PoE2 **9505/9505** and PoE1 **18459/18459**.
+
 ## Status: 1.1.7
 
 Released 2026-12-23.

@@ -90,7 +90,9 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   matching the category-style all-filters behaviour for Charms;
 - flask enchant rows are excluded from the default selection unless the
   flask carries the Enkindling-style `Gains no Charges during Effect` enchant
-  (`enchant.stat_4123533923`); other flask defaults stay unchanged;
+  (`enchant.stat_4123533923`); a flask above 20% quality now starts with the
+  minimum-quality filter enabled, while exactly 20% stays shown but unticked;
+  explicit caller quality values always win;
 - cluster-jewel passive-count brackets follow the current optimal-count rules:
   4 → [4,5], 5 exact, 2/8/9 exact, and 3/6/10/11/12 are minimum-only brackets
   (the existing iLvl-84 high-base pin logic is retained);
@@ -107,13 +109,13 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   Tragedy, Pale Sovereign variants, rare Time-Lost jewels, wrapped
   unique/rune stats, five-mod Heart copies, Greentusk, veiled placeholders,
   headerless enchants, Relic promotion, category mappings and polarity queries;
-- live dictionary audit at 2026-12-23: PoE2 **9504/9504**, PoE1
+- live dictionary audit at 2026-12-23: PoE2 **9505/9505**, PoE1
   **18459/18459**, zero missing/stale; newly published PoE2 Allocates option
   IDs were imported into the local matrix dictionary, including the four
   Strike True / Sanguine Rite explicit+crafted IDs found at 1.0.91. The
-  1.1.5–1.1.7 gates picked up 23 newly published PoE2 stats (explicit and
+  1.1.5–1.1.8 gates picked up 24 newly published PoE2 stats (explicit and
   fractured `Allies in your Presence Regenerate # Rage per second…` and
-  `skill.kinetic_overload`, plus a further 20 entries) and rebuilt the local
+  `skill.kinetic_overload`, plus a further 21 entries) and rebuilt the local
   matrix dictionary.
 
 ## Dictionary round-trip check (2026-12-23)
@@ -202,8 +204,8 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   2 + 2 → count `min 4` over 2×3; 1 + 3 → legacy `min 4`; partial hard cases
   use the 14 legacy option ids (min 2 for one duplicate, min 1 for two).
   The meta filter never leaks into the trade query.
-- **Pseudo/category detail gaps:** remaining map default rules and flask
-  default rules beyond enchant gating are not ported.
+- **Pseudo/category detail gaps:** remaining map default rules are not ported
+  (map property rows remain auto-applied by Nyxih rather than shown disabled).
 - **Full parser/filter diff** of `advanced-mod-desc.ts`, `Parser.ts`,
   `create-stat-filters.ts` and pseudo modules remains to be completed. No
   full-EE2-parity claim is made.

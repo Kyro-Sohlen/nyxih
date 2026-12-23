@@ -1383,6 +1383,14 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
     }
     if (result.ok && !result.needsUnique && Array.isArray(result.filters)) {
       ctx.enabledIds = result.filters.filter((filter) => filter.enabled).map((filter) => filter.key || filter.id);
+      if (
+        result.item &&
+        /flasks?$/i.test(String(result.item.itemClass || '')) &&
+        Number(result.item.quality) > 20 &&
+        !Number.isFinite(ctx.mins['misc.quality'])
+      ) {
+        ctx.mins = { ...ctx.mins, 'misc.quality': Number(result.item.quality) };
+      }
       if (ctx.mode === 'base') {
         const fractured = result.filters
           .filter((filter) => filter.fractured || /fractured/i.test(`${filter.label || ''} ${filter.display || ''}`))

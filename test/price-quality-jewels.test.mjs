@@ -6,7 +6,7 @@ import { render as renderPrice } from '../src/renderer/js/views/price.js';
 
 const require = createRequire(import.meta.url);
 const { buildQuery } = require('../src/main/trade/query.js');
-const { repairUniqueName } = require('../src/main/trade/client.js');
+const { repairUniqueName, defaultFlaskQualityMins } = require('../src/main/trade/client.js');
 const { getEngine } = require('../src/main/data/matrix/engine.js');
 const { parseItem } = require('../src/main/trade/item-parser.js');
 const { norm } = require('../src/main/ocr/item-text.js');
@@ -87,6 +87,23 @@ test('Price Check exposes a checkable quality filter for a 14% quality flask', (
     }
   });
   assert.doesNotMatch(gem, /data-action="quality-filter"/);
+});
+
+test('flask quality defaults enable only above 20 and respect explicit caller values', () => {
+  assert.deepEqual(defaultFlaskQualityMins(flaskItem, {}), {});
+  assert.deepEqual(defaultFlaskQualityMins({ ...flaskItem, quality: 20 }, {}), {});
+  assert.deepEqual(defaultFlaskQualityMins({ ...flaskItem, quality: 21 }, {}), {
+    'misc.quality': 21
+  });
+  assert.deepEqual(
+    defaultFlaskQualityMins({ ...flaskItem, quality: 21 }, { 'misc.quality': 0 }),
+    { 'misc.quality': 0 },
+    'a caller decision (including disabled zero) wins'
+  );
+  assert.deepEqual(defaultFlaskQualityMins({ ...flaskItem, itemClass: 'Rings', quality: 21 }, {}), {});
+  const windowSource = read('src/renderer/js/price-window.js');
+  assert.ok(windowSource.includes("'misc.quality': Number(result.item.quality)"));
+  assert.ok(windowSource.includes('Number(result.item.quality) > 20'));
 });
 
 test('apostrophe-dropped Pale Sovereign names are normalised and repaired', () => {
