@@ -23,7 +23,7 @@ const {
 const { uniqueDust } = require('./dust');
 const { isClusterJewel, buildClusterPlan } = require('./cluster');
 const poeDb = require('../data/poe-db');
-const { loadStats, resolveMod, normalizeText } = require('./stats');
+const { loadStats, resolveMod, normalizeText, contextualStatHash } = require('./stats');
 const { resolveModSequence } = require('./stat-sequence');
 const { buildQuery, tradeUrl } = require('./query');
 const { TtlCache } = require('./cache');
@@ -5059,12 +5059,24 @@ async function priceCheck({
               String(item.name || item.tradeName || '').trim()
             );
             const matrixEntry = matrixId ? stats.byId.get(matrixId) : null;
+            const contextHash = contextualStatHash(effective.text, {
+              itemClass: item.itemClass || null,
+              baseType: item.baseType || null,
+              itemName: item.name || item.tradeName || null,
+              itemTags: item.tags || null,
+              requestedType: effective.type
+            });
+            const matrixContextMatch =
+              !contextHash ||
+              matrixEntry?.id === contextHash ||
+              String(matrixEntry?.id || '').endsWith(`stat_${contextHash}`);
             const preserveSearchSource =
               game === 'poe2' && SOURCE_SPECIFIC_SEARCH_TYPES.has(effective.type);
             if (
               !preserveSearchSource &&
               !contextOnlyName &&
               matrixEntry &&
+              matrixContextMatch &&
               matrixEntryAllowed(effective, matrixEntry) &&
               normalizeStat(matrixEntry.text) === normalizeStat(effective.text)
             ) {

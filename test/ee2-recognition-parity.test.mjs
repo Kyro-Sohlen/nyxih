@@ -630,3 +630,30 @@ test('normal PoE2 Charm implicit filters are enabled by default', async () => {
   const implicit = preview.filters.find((filter) => filter.id === 'implicit.stat_1691862754');
   assert.equal(implicit?.enabled, true);
 });
+
+test("Idol of Uldurn's Amulet increased Spirit uses the non-Sceptre official twin", async () => {
+  const raw = fs.readFileSync(
+    path.join(process.cwd(), 'test', 'fixtures', 'items', 'idol-of-uldurn.txt'),
+    'utf8'
+  );
+  const preview = await previewPoe2(raw);
+  assert.equal(preview.ok, true);
+  const spirit = preview.filters.find((filter) => /increased Spirit/i.test(filter.display || ''));
+  assert.equal(spirit?.id, 'explicit.stat_1416406066');
+  assert.notEqual(spirit?.id, 'explicit.stat_3984865854');
+  assert.deepEqual(preview.unmatched, []);
+});
+
+test("The Biting Gale's negative Deflection line maps to the official Prevent stat with its sign", async () => {
+  const raw = fs.readFileSync(
+    path.join(process.cwd(), 'test', 'fixtures', 'items', 'the-biting-gale.txt'),
+    'utf8'
+  );
+  const preview = await previewPoe2(raw);
+  assert.equal(preview.ok, true);
+  const prevented = preview.filters.find((filter) => filter.id === 'explicit.stat_3552135623');
+  assert.equal(prevented?.display, '-10% to amount of Damage Prevented by Deflection');
+  assert.equal(prevented?.roll, -10);
+  assert.equal(prevented?.min, -10);
+  assert.deepEqual(preview.unmatched, []);
+});

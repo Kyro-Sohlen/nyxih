@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.94
+
+Released 2026-12-23.
+
+- **Idol of Uldurn:** the Amulet's `increased Spirit` now uses the correct non-Sceptre official stat. A conflicting unique-data stat hint can no longer override a known context selector.
+- **The Biting Gale:** `-10% to amount of Damage Prevented by Deflection` is now recognized as the official `Prevent #% of Damage from Deflected Hits` stat, with the negative roll preserved.
+
 ## Status: 1.0.93
 
 Released 2026-12-23.

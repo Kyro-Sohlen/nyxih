@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.93",
+  "latestAppVersion": "1.0.94",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-23",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.93 — normal PoE2 Charms now select their resolved implicit filters by default.",
+  "notes": "Nyxih 1.0.94 — fixes Idol of Uldurn increased Spirit selection and maps The Biting Gale's signed Deflection modifier.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.93-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.93-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.94-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.94-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

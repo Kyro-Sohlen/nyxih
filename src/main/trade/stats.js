@@ -755,6 +755,20 @@ function resolveMod(mod, index, prefer = null, options = {}) {
       ...(resolvedByContext || alternatives.length < 2 ? {} : { alternatives })
     };
   };
+  // Deflection wording changed in the game UI: current items print
+  // "#% to amount of Damage Prevented by Deflection" while the official trade
+  // stat is still "Prevent #% of Damage from Deflected Hits". Keep the signed
+  // numeric roll (a negative value is a real reduced-deflection roll).
+  const deflected = /^(-?\d+(?:\.\d+)?)% to amount of Damage Prevented by Deflection$/i.exec(
+    String(mod.text || '').trim()
+  );
+  if (deflected) {
+    const hit = chooseExact(index.get(normalizeText('Prevent #% of Damage from Deflected Hits')) || []);
+    if (hit) {
+      if (!Array.isArray(mod.values) || !mod.values.length) mod.values = [Number(deflected[1])];
+      return finish(hit);
+    }
+  }
   const worded = wordedValueStat(mod.text);
   if (worded) {
     const hit = chooseExact(index.get(normalizeText(worded.text)) || []);
@@ -879,4 +893,12 @@ function resolveMod(mod, index, prefer = null, options = {}) {
   return null;
 }
 
-module.exports = { loadStats, resolveMod, normalizeText, buildIndex, CACHE_FILE, MAX_AGE_MS };
+module.exports = {
+  loadStats,
+  resolveMod,
+  normalizeText,
+  buildIndex,
+  contextualStatHash,
+  CACHE_FILE,
+  MAX_AGE_MS
+};

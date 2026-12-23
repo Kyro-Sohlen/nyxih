@@ -1,10 +1,19 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.93 (2026-12-23)
+**Status:** current as of 1.0.94 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.94 highlights (2026-12-23)
+
+- **Idol of Uldurn context fix:** the Amulet's increased Spirit now uses the
+  correct non-Sceptre stat; conflicting unique-data hints no longer override
+  context selectors.
+- **Deflection wording:** The Biting Gale's `-10% to amount of Damage
+  Prevented by Deflection` now maps to the official Prevent stat with the
+  negative roll preserved.
 
 ## 1.0.93 highlights (2026-12-23)
 

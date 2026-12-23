@@ -1,0 +1,25 @@
+Item Class: Amulets
+Rarity: Unique
+Idol of Uldurn
+Crimson Amulet
+--------
+Requires: Level 24
+--------
+Item Level: 72
+--------
+{ Implicit Modifier — Life }
+3.5(2-4) Life Regeneration per second
+--------
+{ Unique Modifier — Life }
++79(60-80) to maximum Life
+{ Unique Modifier — Attribute }
++14(10-20) to Dexterity
+{ Unique Modifier — Aura }
+23(40-20)% reduced Presence Area of Effect
+{ Unique Modifier }
+13(10-15)% increased Spirit
+{ Unique Modifier }
+Skills have +1 to Limit
+--------
+Worship of house gods was tolerated
+in Oriath, so long as it remained private.

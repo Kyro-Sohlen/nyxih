@@ -1,0 +1,28 @@
+Item Class: Body Armours
+Rarity: Unique
+The Biting Gale
+Full Plate
+--------
+Armour: 489 (augmented)
+--------
+Requires: Level 33, 54 Str
+--------
+Item Level: 66
+--------
+{ Unique Modifier — Armour }
+81(70-100)% increased Armour
+{ Unique Modifier — Life }
++66(60-80) to maximum Life
+{ Unique Modifier — Elemental, Fire, Cold, Lightning, Resistance }
++11(10-15)% to all Elemental Resistances
+{ Unique Modifier }
+Deflect all Hits you take while you have Endurance Charges — Unscalable Value
+{ Unique Modifier }
+-10% to amount of Damage Prevented by Deflection
+{ Unique Modifier }
+Lose 1 Endurance Charge when you take Damage from a Deflected Hit
+--------
+The caravan swayed over uneven snow. Iyaad turned his gaze
+towards the mountains. His grandfather descended those 
+peaks, in this very armour. Those Mutewind were
+now the greatest threat to safe passage.

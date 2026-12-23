@@ -1,5 +1,21 @@
 # Changelog
 
+## Release 1.0.94 — Idol of Uldurn Spirit context and Biting Gale Deflection wording
+
+- **Idol of Uldurn:** a PoB/unique-data matrix `tradeStatId` hint (Sceptre
+  Twin `explicit.stat_3984865854`) was overriding the normal context selection
+  for an Amulet. Matrix hints now yield to a conflicting context hash, so the
+  Amulet's `13% increased Spirit` resolves the non-Sceptre twin
+  `explicit.stat_1416406066` as intended. Added the reported clipboard as
+  `test/fixtures/items/idol-of-uldurn.txt` and a preview regression.
+- **The Biting Gale:** current wording `-10% to amount of Damage Prevented by
+  Deflection` did not match the official stat text `Prevent #% of Damage from
+  Deflected Hits`. The resolver now aliases that wording to
+  `explicit.stat_3552135623` and preserves the signed -10 roll. Added the
+  reported clipboard as `test/fixtures/items/the-biting-gale.txt` and a preview
+  regression (no unmatched rows, `min`/`roll` = -10).
+- **Verification and release record appended below.**
+
 ## Release 1.0.93 — normal Charm implicit filters default-enabled
 
 - Normal (white) PoE2 Charms now enable every resolved implicit filter by
