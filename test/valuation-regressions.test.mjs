@@ -7,6 +7,7 @@ const require = createRequire(import.meta.url);
 const { priceCheck } = require('../src/main/trade/client.js');
 const { parseItem } = require('../src/main/trade/item-parser.js');
 const { buildQuery } = require('../src/main/trade/query.js');
+const { buildItemIntelligence } = require('../src/main/trade/intelligence.js');
 
 const raw = fs.readFileSync(
   new URL('./fixtures/items/heart-of-the-well-desecrated.txt', import.meta.url),
@@ -97,4 +98,20 @@ test('knowledge DB: PoE2DB Heart of the Well pool has 73 possible modifiers and 
   const slowing = pool.modifiers.find((modifier) => modifier.normalized === '#% reduced slowing potency of debuffs on you');
   assert.ok(slowing.tradeStats.some((entry) => entry.id === 'desecrated.stat_3839676903'));
   assert.match(slowing.mappingVariant, /charm recently$/);
+});
+
+test('unique knowledge validation attaches pool facts and surfaces an unknown printed modifier without dropping it', () => {
+  const parsed = parseItem(raw, { game: 'poe2' });
+  const facts = buildItemIntelligence(parsed.item, { game: 'poe2' });
+  assert.equal(facts.uniquePool.possibleModifierCount, 73);
+  assert.equal(facts.uniquePool.matchedCount, 4);
+  assert.equal(facts.uniquePool.unknownCount, 0);
+  assert.equal(facts.uniquePool.complete, true);
+
+  const changed = structuredClone(parsed.item);
+  changed.mods[0].text = '999% made up modifier text';
+  const changedFacts = buildItemIntelligence(changed, { game: 'poe2' });
+  assert.equal(changedFacts.uniquePool.matchedCount, 3);
+  assert.equal(changedFacts.uniquePool.unknownCount, 1);
+  assert.deepEqual(changedFacts.uniquePool.unknown, ['999% made up modifier text']);
 });

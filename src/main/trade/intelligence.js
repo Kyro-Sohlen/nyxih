@@ -1,5 +1,9 @@
 'use strict';
 
+const fs = require('node:fs');
+const path = require('node:path');
+const { normalizeText } = require('./stats');
+
 /**
  * Deterministic, side-effect-free facts about an already parsed item.
  * This layer adds explanations and comparability warnings; it never replaces
@@ -8,6 +12,60 @@
 
 const MAX_CACHE = 100;
 const cache = new Map();
+let poolIndex = null;
+
+function uniquePools() {
+  if (poolIndex) return poolIndex;
+  poolIndex = new Map();
+  const dir = path.join(__dirname, '..', '..', '..', 'data', 'poe2', 'unique-mod-pools');
+  try {
+    for (const file of fs.readdirSync(dir)) {
+      if (!file.endsWith('.json')) continue;
+      const pool = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+      if (pool && pool.unique) poolIndex.set(pool.unique, pool);
+    }
+  } catch {
+    // Missing pool data must not break pricing or pretend a pool was known.
+  }
+  return poolIndex;
+}
+
+function uniquePoolFacts(item, game) {
+  if (game !== 'poe2' || item.rarity !== 'unique') return null;
+  const pool = uniquePools().get(item.name);
+  if (!pool) return null;
+  const accepted = new Set();
+  for (const modifier of pool.modifiers || []) {
+    if (modifier.normalized) accepted.add(modifier.normalized);
+    for (const variant of modifier.mappingVariants || (modifier.mappingVariant ? [modifier.mappingVariant] : [])) {
+      if (variant) accepted.add(variant);
+    }
+    for (const part of modifier.parts || []) {
+      if (part.normalized) accepted.add(part.normalized);
+    }
+  }
+  const matched = [];
+  const unknown = [];
+  for (const modifier of item.mods || []) {
+    const normalized = normalizeText(modifier?.text || '');
+    if (normalized && accepted.has(normalized)) matched.push(modifier.text);
+    else if (normalized) unknown.push(modifier.text);
+  }
+  return {
+    source: pool.source || 'poe2db.tw',
+    sourceUrl: pool.sourceUrl || null,
+    possibleModifierCount: pool.modifiers?.length || 0,
+    acceptedTemplateCount: accepted.size,
+    matchedCount: matched.length,
+    unknownCount: unknown.length,
+    unknown,
+    /**
+     * False means some official trade-mapped templates still need verification;
+     * unknown item lines are still kept in the trade search, never dropped.
+     */
+    complete: (pool.modifiers || []).every((modifier) => modifier.tradeStats?.length)
+  };
+}
 
 function bool(value) {
   return value === true;
@@ -104,6 +162,7 @@ function buildItemIntelligence(item = {}, { game = 'poe1' } = {}) {
     affixes,
     sockets,
     gem,
+    uniquePool: uniquePoolFacts(item, normalizedGame),
     warnings,
     unverified
   };

@@ -1,5 +1,23 @@
 # Changelog
 
+## Release 1.0.61 — round 4p: runtime unique-pool validation in item intelligence + visible warning
+
+- Added `uniquePoolFacts` to `intelligence.js`: for PoE2 uniques with a stored
+  pool JSON, validates every parsed modifier line against the pool's
+  normalized templates (including stored mapping variants and multi-part
+  templates). Result carries source, possibleModifierCount,
+  acceptedTemplateCount, matchedCount, unknownCount, unknown lines and
+  `complete` (all pool rows mapped).
+- Unknown handling: an item line not found in the stored pool adds a visible
+  top Price Check warning chip `N modifiers not in known unique pool`. It is
+  explicitly a knowledge-data warning, not a fallback: the line remains in the
+  trade search. Known Heart of the Well (4 mods) reports 4 matched / 0 unknown.
+- Added regression: Heart pool facts 73 possible / 4 matched / complete true;
+  a deliberately unknown modified line gives 3 matched / 1 unknown with exact
+  line retained in `unknown`.
+- This is the first runtime consumption of the knowledge pools; pricing itself
+  still uses official stat IDs and never drops/retypes recognized stats.
+
 ## Release 1.0.60 — round 4o: strip internal plus before placeholders; mapping 358/381
 
 - Added placeholder variant removing `+` before `#` anywhere (not just at
