@@ -1,5 +1,16 @@
 # Changelog
 
+## Release 1.1.2 — PoE2 attribute-to-life/mana composite pseudo totals
+
+- Added PoE2 attribute contributions to total Life/Mana pseudo totals:
+  Strength (including Strength/Dexterity, Strength/Intelligence and all
+  Attributes) adds **2 Life per point** when `# to maximum Life` is present;
+  Intelligence (including hybrids and all Attributes) adds **2 Mana per point**
+  when `# to maximum Mana` is present. Primary attribute rows remain.
+- Added a composite pseudo regression covering life, strength, mana and
+  intelligence.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.1.1 — reference-style property-row default gates
 
 - Property rows now follow the reference default gates: Block and Runic Ward

@@ -78,6 +78,11 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
 - pseudo aggregation now also recognizes Strength, Dexterity, Intelligence,
   all-Attributes, increased maximum Energy Shield, increased Movement Speed
   and elemental+Chaos combination resistances (matching EE2's pseudo ids);
+- PoE2 attribute-to-life/mana contributions are aggregated when the required
+  `# to maximum Life`/`# to maximum Mana` source exists: Strength (and
+  Strength hybrids/all Attributes) adds 2 Life per point, Intelligence (and
+  Intelligence hybrids/all Attributes) adds 2 Mana per point; the primary
+  attribute rows remain queryable;
 - item-level `Sanctified` (PoE2) and `Mirrored` flags are parsed and sent as
   true misc filters (`misc_filters.filters.sanctified` / `.mirrored`) when the
   clipboard carries them;
@@ -134,10 +139,8 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   more advanced matcher strings and worded fixed values; Nyxih now handles
   trailing option-parenthesis fallback and the most common worded rules above,
   but not every EE2 matcher.
-- **Pseudo/category detail gaps:** full pseudo aggregation (attribute→life/
-  mana conversion and multi-pseudo sources), map default rules, remaining
-  flask default rules beyond enchant gating and the Mageblood unique preset
-  are not ported.
+- **Pseudo/category detail gaps:** remaining map default rules, flask default
+  rules beyond enchant gating and the Mageblood unique preset are not ported.
 - **Full parser/filter diff** of `advanced-mod-desc.ts`, `Parser.ts`,
   `create-stat-filters.ts` and pseudo modules remains to be completed. No
   full-EE2-parity claim is made.

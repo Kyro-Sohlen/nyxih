@@ -729,3 +729,39 @@ test('clean parsed items send reference-style false state filters by default', (
   assert.deepEqual(misc.mirrored, { option: 'false' });
   assert.deepEqual(misc.sanctified, { option: 'false' });
 });
+
+test('PoE2 Strength and Intelligence contribute to total Life and Mana pseudo', () => {
+  const stats = {
+    byId: new Map([
+      ['pseudo.pseudo_total_life', { text: '+# total maximum Life' }],
+      ['pseudo.pseudo_total_mana', { text: '+# total maximum Mana' }]
+    ])
+  };
+  const groups = groupFilters(
+    [
+      {
+        mod: { text: '+50 to maximum Life', values: [50], type: 'explicit', label: 'prefix' },
+        stat: { id: 'explicit.life', text: '+# to maximum Life', type: 'explicit' }
+      },
+      {
+        mod: { text: '+20 to Strength', values: [20], type: 'explicit', label: 'suffix' },
+        stat: { id: 'explicit.str', text: '+# to Strength', type: 'explicit' }
+      },
+      {
+        mod: { text: '+30 to maximum Mana', values: [30], type: 'explicit', label: 'prefix' },
+        stat: { id: 'explicit.mana', text: '+# to maximum Mana', type: 'explicit' }
+      },
+      {
+        mod: { text: '+10 to Intelligence', values: [10], type: 'explicit', label: 'suffix' },
+        stat: { id: 'explicit.int', text: '+# to Intelligence', type: 'explicit' }
+      }
+    ],
+    stats,
+    { pseudo: true, game: 'poe2' }
+  );
+  const byId = Object.fromEntries(groups.map((group) => [group.id, group]));
+  assert.equal(byId['pseudo.pseudo_total_life']?.roll, 90, '50 life + 20 strength * 2');
+  assert.equal(byId['pseudo.pseudo_total_mana']?.roll, 50, '30 mana + 10 intelligence * 2');
+  assert.equal(byId['explicit.str']?.roll, 20, 'the primary attribute row remains');
+  assert.equal(byId['explicit.int']?.roll, 10);
+});

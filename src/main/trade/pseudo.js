@@ -67,9 +67,33 @@ function pseudoFor(statText) {
   return null;
 }
 
+/**
+ * PoE2 attribute contributions to the larger life/mana pseudo totals. Strength
+ * and Intelligence grant two Life/Mana per point; these are additional pseudo
+ * contributions that EE2's pseudo rules add only when the required base life
+ * or mana stat is present (handled by groupFilters).
+ */
+function attributePseudoContributions(statText) {
+  const text = String(statText || '').trim().toLowerCase().replace(/^\+\s*/, '');
+  const hasStrength =
+    text === '# to strength' ||
+    text === '# to all attributes' ||
+    text === '# to strength and dexterity' ||
+    text === '# to strength and intelligence';
+  const hasIntelligence =
+    text === '# to intelligence' ||
+    text === '# to all attributes' ||
+    text === '# to strength and intelligence' ||
+    text === '# to dexterity and intelligence';
+  const contributions = [];
+  if (hasStrength) contributions.push({ id: 'pseudo.pseudo_total_life', factor: 2 });
+  if (hasIntelligence) contributions.push({ id: 'pseudo.pseudo_total_mana', factor: 2 });
+  return contributions;
+}
+
 /** "+#% total Attack Speed" + 7 → "+7% total Attack Speed" */
 function withValue(statText, value) {
   return String(statText || '').replace('#', value);
 }
 
-module.exports = { pseudoFor, withValue, PSEUDO_RULES };
+module.exports = { pseudoFor, attributePseudoContributions, withValue, PSEUDO_RULES };

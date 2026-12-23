@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.1.2
+
+Released 2026-12-23.
+
+- **Attribute-to-life/mana pseudo totals:** in PoE2, Strength (and its attribute combinations/all Attributes) contributes 2 Life per point to the total Life pseudo, and Intelligence contributes 2 Mana per point to total Mana, whenever the corresponding life/mana stat is present.
+
 ## Status: 1.1.1
 
 Released 2026-12-23.

@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.1.1 (2026-12-23)
+**Status:** current as of 1.1.2 (2026-12-23)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.1.2 highlights (2026-12-23)
+
+- **Composite pseudo totals:** PoE2 Strength adds 2 Life per point and
+  Intelligence adds 2 Mana per point into the total Life/Mana pseudo when the
+  required life/mana stat is present.
 
 ## 1.1.1 highlights (2026-12-23)
 

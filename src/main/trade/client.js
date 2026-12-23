@@ -32,7 +32,7 @@ const { getItemIntelligence } = require('./intelligence');
 const { summarizeComparableRolls } = require('./comparable-rolls');
 const { categoryFor, isEquipment, isEndgameClass, normalizeClass } = require('./categories');
 const { weaponKind } = require('./weapon-types');
-const { pseudoFor, withValue } = require('./pseudo');
+const { pseudoFor, attributePseudoContributions, withValue } = require('./pseudo');
 const { loadItems, baseFromName, loadCurrencyIcons, loadStaticData, currencyIdFor, currencyMetaFor } = require('./items-data');
 const { ninjaPrice, ninjaChaosRates, readCachedNinjaChaosRates } = require('./ninja');
 const {
@@ -2275,8 +2275,15 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
       // stay as their own top filter and must not inflate total resistance/life.
       if (mod.type === 'rune' || mod.label === 'rune' || String(stat.id).startsWith('rune.')) continue;
       const rule = pseudoFor(stat.text);
-      if (!rule || !stats.byId.has(rule.id)) continue;
-      pseudoCounts.set(rule.id, (pseudoCounts.get(rule.id) || 0) + 1);
+      if (rule && stats.byId.has(rule.id)) {
+        pseudoCounts.set(rule.id, (pseudoCounts.get(rule.id) || 0) + 1);
+      }
+      if (game === 'poe2') {
+        for (const contribution of attributePseudoContributions(stat.text)) {
+          if (!stats.byId.has(contribution.id)) continue;
+          pseudoCounts.set(contribution.id, (pseudoCounts.get(contribution.id) || 0) + 1);
+        }
+      }
     }
   }
 
@@ -2365,6 +2372,34 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
     // times, while the trade stat says "an additional time").
     if (!/#/.test(String(stat.text || ''))) group.presence = true;
     if (stat.confidence === 'ocr-fuzzy') group.fuzzy = true;
+  }
+
+  if (usePseudoGrouping && game === 'poe2') {
+    for (const { mod, stat } of resolutions) {
+      if (!stat) continue;
+      if (mod.type === 'rune' || mod.label === 'rune' || String(stat.id).startsWith('rune.')) continue;
+      for (const contribution of attributePseudoContributions(stat.text)) {
+        const group = groups.get(contribution.id);
+        if (!group) continue;
+        const matchedRolls = tradeStatRolls(mod.text, stat.text);
+        const values = matchedRolls.length
+          ? matchedRolls
+          : Array.isArray(mod.values)
+            ? mod.values
+            : [];
+        const roll = values.length
+          ? Math.floor(values.reduce((sum, value) => sum + value, 0) / values.length)
+          : 0;
+        group.rolls.push(roll * contribution.factor);
+        if (mod.bounds) {
+          group.bands.push({
+            min: mod.bounds.min * contribution.factor,
+            max: mod.bounds.max * contribution.factor
+          });
+        }
+        group.mods.push(mod);
+      }
+    }
   }
 
   const list = [...groups.values()];
