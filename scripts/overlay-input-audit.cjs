@@ -628,8 +628,8 @@ check(
       // Price Check / Open in trade: makeStatEntry keeps "stat|N" untouched, adds
       // no numeric roll and never converts to base id + value.option.
       query.includes('const makeStatEntry = (filter, id = filter.id) => {') &&
-      query.includes("if (String(id).includes('|')) {") &&
-      query.includes('return { id: String(id), disabled: false, hide: false };') &&
+      !query.includes("if (String(id).includes('|')) {") &&
+      !query.includes('return { id: String(id), disabled: false, hide: false };') &&
       query.includes('value: { option }') === false &&
       // Trade Search: statFilter keeps the full option-qualified id, and every
       // group type (AND/NOT/COUNT/IF/WEIGHTED SUM) goes through it.

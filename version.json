@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.76",
+  "latestAppVersion": "1.0.77",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-22",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.76 — Declutters Price Check: removes market asking-price summary text and redundant corrupted heading, and removes MAX inputs from top property values so only editable minimums remain.",
+  "notes": "Nyxih 1.0.77 — Clipboard-authoritative stat families, combined Timeless Jewel optionized stats with numeric roll bounds, preserved unmatched info lines, default-all for jewels/flasks/charms/relics, and full fixed-unique knowledge import.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.76-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.76-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.77-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.77-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

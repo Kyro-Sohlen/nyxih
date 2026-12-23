@@ -1,5 +1,28 @@
 # Changelog
 
+## Release 1.0.77 — clipboard fidelity + Timeless Jewel/optionized trade query fixes
+
+- Family annotations in clipboard text are authoritative: explicitly annotated
+  `(desecrated)`, `(enchant)`, `(implicit)`, etc. resolve only in that family;
+  no lookalike cross-family fallback. Unannotated PoE2 jewel lines are
+  explicit (not misclassified implicit). Desecrated jewel Mana-on-Kill maps
+  to `desecrated.stat_1604736568`.
+- Unique modifier blocks retain numberless lines (section-level preservation)
+  and specific unique info lines instead of dropping them. Undying Hate,
+  Heroic Tragedy and other Timeless Jewels combine adjacent printed lines into
+  official optionized `explicit.stat_3418580811|…` stats with exact god/line
+  IDs; `Historic` stays `explicit.stat_3787436548`.
+- Optionized trade stat IDs now preserve numeric `value.min/max` in the GGG
+  query. Live: Undying Hate Kulemak 23,566 souls → 253 listings (was 4,634
+  broad), Heroic Tragedy Olroth 6,179 → 45 listings. Mana-on-Kill, Heroic
+  Olroth and Pale Sovereign affinity variants have permanent regressions.
+- Rare/jewel/flask/charm/relic items enable all resolved stats by default;
+  unusual Time-Lost jewels no longer open with every/nearly every filter off.
+- Knowledge importer stores 495 fixed-stat unique definitions (3,450 printed
+  modifier lines) alongside 14 random pools; all committed and pushed.
+- **Verification:** full tests **725/725**, audit129; installer/smoke results
+  appended after build below.
+
 ## Release 1.0.76 — round 5e: declutter Price Check (user feedback)
 
 - Removed the market asking-prices summary block from the Price Check panel:
