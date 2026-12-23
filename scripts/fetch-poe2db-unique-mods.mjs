@@ -173,6 +173,11 @@ for (const slug of slugs) {
           if (part.normalized === 'you can only socket 1 emerald jewel in this item') {
             variants.add('you can only socket emerald jewels in this item');
           }
+          if (/^grants skill: his /.test(part.normalized)) {
+            // GGG's official skill-grant stats include the skill-level
+            // placeholder even when the item line omits a level number.
+            variants.add(part.normalized.replace(/^grants skill: /, 'grants skill: level # '));
+          }
           let partMatched = null;
           for (const variant of variants) {
             const rows = statement.all(variant);
@@ -207,7 +212,7 @@ for (const slug of slugs) {
         // site may also expose identical generic explicit templates, but the
         // item's actual family is Desecrated — prefer those official rows.
         modifier.tradeStats = desecratedPool
-          ? entries.filter((entry) => entry.type === 'desecrated')
+          ? entries.filter((entry) => entry.type === 'desecrated' || entry.type === 'skill')
           : entries;
         if (matchedVariants.length) {
           modifier.mappingVariants = [...new Set(matchedVariants)];

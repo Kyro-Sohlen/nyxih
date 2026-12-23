@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "poe2db.tw",
   "sourceUrl": "https://poe2db.tw/us/The_Unborn_Lich",
-  "fetchedAt": "2026-12-23T01:05:29.423Z",
+  "fetchedAt": "2026-12-23T01:14:47.211Z",
   "slug": "The_Unborn_Lich",
   "unique": "The Unborn Lich",
   "poolFamily": "desecrated",
@@ -204,10 +204,22 @@
           "text": "Grants Skill: His Foul Emergence",
           "normalized": "grants skill: his foul emergence",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "skill.his_foul_emergence"
+          ],
+          "mappingVariant": "grants skill: level # his foul emergence"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "skill.his_foul_emergence",
+          "type": "skill"
+        }
+      ],
+      "mappingVariants": [
+        "grants skill: level # his foul emergence"
+      ],
+      "mappingVariant": "grants skill: level # his foul emergence"
     },
     {
       "slot": "",
@@ -219,10 +231,22 @@
           "text": "Grants Skill: His Grave Command",
           "normalized": "grants skill: his grave command",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "skill.grave_command"
+          ],
+          "mappingVariant": "grants skill: level # his grave command"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "skill.grave_command",
+          "type": "skill"
+        }
+      ],
+      "mappingVariants": [
+        "grants skill: level # his grave command"
+      ],
+      "mappingVariant": "grants skill: level # his grave command"
     },
     {
       "slot": "",
@@ -234,10 +258,22 @@
           "text": "Grants Skill: His Scattering Calamity",
           "normalized": "grants skill: his scattering calamity",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "skill.scattering_calamity"
+          ],
+          "mappingVariant": "grants skill: level # his scattering calamity"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "skill.scattering_calamity",
+          "type": "skill"
+        }
+      ],
+      "mappingVariants": [
+        "grants skill: level # his scattering calamity"
+      ],
+      "mappingVariant": "grants skill: level # his scattering calamity"
     },
     {
       "slot": "",
@@ -249,10 +285,22 @@
           "text": "Grants Skill: His Vile Intrusion",
           "normalized": "grants skill: his vile intrusion",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "skill.vile_disruption"
+          ],
+          "mappingVariant": "grants skill: level # his vile intrusion"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "skill.vile_disruption",
+          "type": "skill"
+        }
+      ],
+      "mappingVariants": [
+        "grants skill: level # his vile intrusion"
+      ],
+      "mappingVariant": "grants skill: level # his vile intrusion"
     },
     {
       "slot": "",
@@ -264,10 +312,22 @@
           "text": "Grants Skill: His Winnowing Flame",
           "normalized": "grants skill: his winnowing flame",
           "ranges": [],
-          "tradeStats": []
+          "tradeStats": [
+            "skill.his_winnowing_flame"
+          ],
+          "mappingVariant": "grants skill: level # his winnowing flame"
         }
       ],
-      "tradeStats": []
+      "tradeStats": [
+        {
+          "id": "skill.his_winnowing_flame",
+          "type": "skill"
+        }
+      ],
+      "mappingVariants": [
+        "grants skill: level # his winnowing flame"
+      ],
+      "mappingVariant": "grants skill: level # his winnowing flame"
     },
     {
       "slot": "",

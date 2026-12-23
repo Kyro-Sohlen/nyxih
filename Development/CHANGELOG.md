@@ -1,5 +1,21 @@
 # Changelog
 
+## Release 1.0.63 — round 4r: GGG official skill-grant stats for The Unborn Lich; mapping 366/381
+
+- Checked live GGG trade dictionary for the remaining grants: official skill
+  stats exist as `grants skill: level # his …` (not ordinary explicit mods).
+  Added explicit normalization variant for `Grants Skill: His …` → official
+  `Grants Skill: Level # His …` and allowed `skill` type rows for pool entries
+  whose page is Desecrated-family (skill grants are not Desecrated stat rows).
+- The Unborn Lich now maps all five skill grants to their exact GGG IDs:
+  `skill.his_foul_emergence`, `skill.grave_command`,
+  `skill.scattering_calamity`, `skill.vile_disruption`,
+  `skill.his_winnowing_flame`. Pool 11/11.
+- Totals: **366/381 mapped**, **14 unmapped** plus one empty row. Remaining
+  14 are Loreweave legacy wording/mechanics, two Against the Darkness node
+  grants, one Grip wording and Rite of Passage random Spirit; live official
+  dictionary searches found no equivalent rows for these in this pass.
+
 ## Release 1.0.62 — round 4q: verified Loreweave wording aliases; mapping 361/381
 
 - Added explicit verified aliases for legacy Loreweave official wording:

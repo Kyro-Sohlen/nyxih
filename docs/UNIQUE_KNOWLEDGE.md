@@ -54,15 +54,15 @@ line breaks):
 - 14 pages with a random modifier pool stored
 - 495 fixed/no-pool pages skipped
 - 381 possible modifiers captured
-- **361 of 381** templates currently have exact official stat-ID mappings
-- **19** remain unmapped + one empty Undying Hate row with no printed text (page row
+- **366 of 381** templates currently have exact official stat-ID mappings
+- **14** remain unmapped + one empty Undying Hate row with no printed text (page row
   with no mod description) and stays explicit/invalid for mapping, not guessed.
 
 The 14 stored pools include Heart of the Well (73/73), Loreweave (87/97),
 Grip of Kulemak (91/92), Against the Darkness (23/25), Undying Hate (18/19),
-The Unborn Lich (6/11), The Watcher in the Dark (11/11), Morior Invictus
+The Unborn Lich (11/11), The Watcher in the Dark (11/11), Morior Invictus
 (10/10), Rite of Passage (9/10), Sunsplinter (9/9), Glimpse of Chaos (8/8),
 Flesh Crucible (6/6), Cursecarver (5/5) and Headhunter (5/5).
 
-The 19 unmapped templates are now the next explicit trade-mapping correction
+The 14 unmapped templates are now the next explicit trade-mapping correction
 queue; no fuzzy matching or silent guesses are used for them.
