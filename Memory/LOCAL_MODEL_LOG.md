@@ -5,6 +5,9 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Tablet secondary-resistance pseudo guard (pending local)
+- `9e92e2cd`: client.js endgame all-mods default excludes the four secondary resistance pseudo ids (fire/cold/lightning/all-element min). Tablet with +22% Cold keeps generic elemental enabled, Cold-specific unticked. Added endgame test. Tests 802. Local ahead 7; no release.
+
 ## 2026-12-24 — Local-twin pseudo matching (pending local)
 - `309dd209`: pseudoFor/secondaryPseudoContributions strip trailing `(Local)` before matching; local defence/ES twin now feeds pseudo totals. Added regression (local +32 ES → total ES32). Tests 801. Local ahead 5; no release.
 
