@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1229
+
+Released 2026-12-25.
+
+- **Listing price clickable:** the displayed price on each listing is now a button that sorts the whole filtered search by price, cheapest first on first click, then toggles descending. It shows the sort arrow/active border. All other sort behavior is unchanged.
+
 ## Status: 1.0.1228
 
 Released 2026-12-24.

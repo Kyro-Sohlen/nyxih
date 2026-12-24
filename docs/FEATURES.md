@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1228 (2026-12-24)
+**Status:** current as of 1.0.1229 (2026-12-25)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1229 highlights (2026-12-25)
+
+- **Clickable listing price:** `.ggg-price` is now a `<button data-sort-key="price">`. Listing data-sort-key price starts ascending (`sortDir=1`) so the first click shows cheapest→highest; clicking again flips direction. Existing header Price button unchanged. CSS adds pointer/active/hover states and arrow.
+- **Deliberately unchanged:** Spirit/pseudo modifier sorting and the official trade behavior are left as they were.
+- **Verification:** tests/overlay/smoke pending.
 
 ## 1.0.1228 highlights (2026-12-24)
 

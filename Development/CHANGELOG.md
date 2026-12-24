@@ -1,5 +1,11 @@
 # Changelog
 
+## Release 1.0.1229 — clickable listing price ordering
+
+- **Price unclickable:** listing `.ggg-price` was a plain div. Replaced with `<button class="ggg-price is-sortable ... " data-sort-key="price">`, with arrow and active/hover border. The generic data-sort-key handler now starts price sorts ascending (cheapest first), then toggles; header Price button still works. CSS button reset/hover/sorted added.
+- **Scope:** after initial work on Spirit total sorting, user asked to leave Spirit/pseudo and official behavior untouched; reverted all those helper/service/import changes. This release only adds the listing-price sort click and its styling/test.
+- **Verification:** tests pending.
+
 ## Release 1.0.1228 — fix in-place tree-version layout and first-switch hydration
 
 - **User report:** after 1.0.1227 the 4th tree was badly rendered, position lost/flashes. Root cause: the in-place path kept the old `.pb-tree-frame` `aspect-ratio` from the previous tree version (e.g. 1_0 is 1000/888 vs older 1000/1030–1038), so the new version stretched/clipped. Also the very first visit to an uncached version still fell back to `renderMain` + loading screen -> page rebuild/flash.

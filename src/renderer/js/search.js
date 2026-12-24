@@ -2183,6 +2183,8 @@ function renderResults(result) {
       ? `<div class="ggg-description">${esc(description)}</div>`
       : '';
     const listed = listedAgo(listing.indexed);
+    const priceSortActive = state.sortKey === 'price';
+    const priceArrow = priceSortActive ? (state.sortDir < 0 ? ' ↓' : ' ↑') : '';
     const buyoutLine =
       Number.isFinite(Number(listing.price?.amount)) && listing.price?.currency
         ? `<div class="ggg-buyout">${esc(`-B/O ${listing.price.amount} ${buyoutCurrency}`)}</div>`
@@ -2231,7 +2233,7 @@ function renderResults(result) {
         <aside class="ggg-side">
           <div class="ggg-pricebox">
             <div class="ggg-side-label">${esc('Negotiable Price:')}</div>
-            <div class="ggg-price" title="${esc(`${listing.price.amount}x ${priceCurrency}`)}"><strong>${esc(listing.price.amount)}x</strong>${coin}<span class="ggg-currency">${esc(priceCurrency)}</span></div>
+            <button class="ggg-price is-sortable${priceSortActive ? ' is-sorted' : ''}" type="button" data-sort-key="price" title="Sort by price · ${priceSortActive ? (state.sortDir > 0 ? 'lowest to highest' : 'highest to lowest') : 'lowest first'}"><strong>${esc(listing.price.amount)}x</strong>${coin}<span class="ggg-currency">${esc(priceCurrency)}</span>${priceArrow ? `<span class="ggg-price-arrow">${priceArrow}</span>` : ''}</button>
           </div>
           ${Number.isFinite(listing.goldFee)
             ? `<div class="ggg-fee">${esc('Fee:')} <strong>${Number(listing.goldFee).toLocaleString()}</strong> ${esc('gold')}</div>`
@@ -2263,7 +2265,7 @@ function renderResults(result) {
       if (state.sortKey === key) state.sortDir *= -1;
       else {
         state.sortKey = key;
-        state.sortDir = -1;
+        state.sortDir = key === 'price' ? 1 : -1;
         state.sortModKey = '';
         state.sortModStatId = '';
       }

@@ -689,16 +689,22 @@
   align-items: center;
   justify-content: center;
   gap: 3px;
+  width: 100%;
   min-width: 0;
   overflow: hidden;
   margin-top: 2px;
   padding: 2px 0;
+  border: 0;
   background: transparent;
   border-radius: 0;
   color: var(--poe-rarity-currency);
   font: 14.5px/1.25 var(--ggg-font);
   white-space: nowrap;
 }
+.ggg-price.is-sortable { cursor: pointer; }
+.ggg-price.is-sortable:hover { box-shadow: inset 0 0 0 1px var(--stroke-strong); background: color-mix(in srgb, var(--text) 5%, transparent); }
+.ggg-price.is-sorted { box-shadow: inset 0 0 0 1px var(--stroke-strong); }
+.ggg-price-arrow { flex: none; color: var(--muted); font-size: 13px; }
 .ggg-price strong { flex: none; font-weight: 400; color: var(--poe-rarity-currency); font-size: 20px; line-height: 1; }
 .ggg-price .coin { flex: none; width: 20px; height: 20px; }
 .ggg-currency {
