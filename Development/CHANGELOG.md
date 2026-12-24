@@ -14,7 +14,22 @@
 - Added parser/preview/query regression coverage for all four labels.
 - Updated the parity audit: property-label finding is resolved; classless
   Meta Skill Gems and the pseudo/optionized/roll-default findings remain open.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **790/790**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 **9517/9517**, PoE1 **18459/18459**, zero gaps.
+- **Release record:** release commit **`5f1ed515`**; tag **`v1.1.16`**; CI run
+  [51480388375](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51480388375)
+  succeeded; release published 2026-12-24 01:19:54 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.16>. Assets: setup
+  **183,145,288 bytes** SHA-512
+  `zgAfYKRuFJLSNZB/JgfjHlz1t5h2NNkRdSKR8ItwGwqwAjPc476es+EH1R34dlKXF5Dzl67DoBDu2zmz9+BZVQ==`
+  (matches latest.yml), portable **166,661,694 bytes**, blockmap **192,504**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,130,369 bytes** installed
+  1.1.16.0; packaged client.js and item-parser.js byte-match. Fresh-profile
+  smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, 0 renderer errors,
+  Price 257/52 ms; state restored Regex 2 files and settings byte-identical.
+  No full parity claim.
 
 ## Release 1.1.15 — tablet clamp correction, Grants Skill filters
 

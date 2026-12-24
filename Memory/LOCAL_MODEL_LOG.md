@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-24 — Release 1.1.16: PoE2 property labels
+- **Task / why:** Round 4 — address parser-diff finding for current PoE2 property labels (Spirit etc.).
+- **Changed:** item-parser.js parses Spirit, Block chance, Runic Ward, Reload Time; client property rows add `armour.spirit` default enabled, suppress `#% increased Spirit` stat when property present, add optional `weapon.reload_time` max row (0.60 → 0.61). Test added to parity for parse/preview/query + block/ward/reload parse. Audit open finding marked resolved.
+- **Verified:** 790/790 tests, audit 129/129, validate 2/31, live 9517/9517 + 18459/18459 zero gaps; CI 51480388375 success; setup 183,145,288 SHA matches latest.yml, portable 166,661,694, blockmap 192,504; local 183,130,369 installed 1.1.16.0; packaged client/item-parser match; smoke first try `SMOKE_OK`, rendererErrors [], Price 257/52 ms; state restored.
+- **Commit / push:** release **`5f1ed515`**, tag **`v1.1.16`**, pushed; record follows.
+- **Open next:** remaining open filter/parser findings (single-source pseudo aggregation, extra pseudo rules, per-element pseudos, optionized OR, roll defaults, classless Meta Skill Gems); 27 unresolved wordings; APT audit not started; deeper tablet live.
+
 ## 2026-12-24 — Release 1.1.15: tablet clamp correction, Grants Skill filters
 - **Task / why:** Round 3 — finish wording pass, correct prior tablet behavior after filter diff, parse Grants Skill in advanced text.
 - **Changed:** client.js tablet default now one-sided better clamp (min=roll for positive, max only for negative); item-parser.js keeps headerless Grants Skill lines as skill mods; positive alias JSON adds charge-use; docs/audit records 6 filter diff findings + parser findings (property labels + classless meta gem open); tests updated (tablet min max), new Grants Skill regression.

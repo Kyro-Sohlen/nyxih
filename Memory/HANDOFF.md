@@ -1,9 +1,15 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.1.15** — published 2026-12-24 01:06:25 UTC; release commit **`36d2adfb`**, annotated tag **`v1.1.15`**. CI run **51478305567** succeeded.
-**Published assets:** `Nyxih-1.1.15-setup.exe` **183,144,928 bytes**, `Nyxih-1.1.15-portable.exe` **166,663,651 bytes**, blockmap 192,404, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.15>.
-**Installed app:** **1.1.15.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.15-setup.exe` (183,129,956 bytes). Fresh-profile smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 253/48 ms; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.1.16** — published 2026-12-24 01:19:54 UTC; release commit **`5f1ed515`**, annotated tag **`v1.1.16`**. CI run **51480388375** succeeded.
+**Published assets:** `Nyxih-1.1.16-setup.exe` **183,145,288 bytes**, `Nyxih-1.1.16-portable.exe` **166,661,694 bytes**, blockmap 192,504, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.16>.
+**Installed app:** **1.1.16.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.16-setup.exe` (183,130,369 bytes). Fresh-profile smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 257/52 ms; state restored, Regex byte-identical.
+
+## 2026-12-24 — Release 1.1.16: PoE2 property labels
+
+- Parser now recognises `Spirit:`, `Block chance:`, `Runic Ward:` and `Reload Time:`. `Spirit` stored in item.defences.spirit; adds default-enabled property row `armour.spirit` (sample 152 min144) sent to `equipment_filters.filters.spirit`; removes local `#% increased Spirit` stat row while property present. Block chance maps block, Runic Ward maps ward; reload is optional disabled row `weapon.reload_time` default max 0.61 for 0.60.
+- Added parser/preview/query regression. Property-label open finding marked resolved; classless Meta Skill Gems and pseudo/optionized/roll-default findings still open.
+- **Verified:** 790/790 tests, audit 129/129, validate 2/31 warnings, live 9517/9517 + 18459/18459 zero gaps; CI 51480388375 success; setup 183,145,288 hash matches latest.yml; local 183,130,369 installed 1.1.16.0; packaged client/item-parser match; smoke first try `SMOKE_OK`, 0 renderer errors; state restored.
 
 ## 2026-12-24 — Release 1.1.15: tablet clamp correction, Grants Skill filters
 
