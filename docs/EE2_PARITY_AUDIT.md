@@ -730,4 +730,5 @@ rows remain hidden. A corrupted Biting Gale `-8%` now exposes
 still rounds to a single value and stays hidden. The EE2 reference oracle
 still hides the -8 row, so this is an intentional, game-evidence-backed
 departure from that reference gap. Regression coverage is in
-`test/ee2-recognition-parity.test.mjs`.
+`test/ee2-recognition-parity.test.mjs`. Shipped in Nyxih **1.0.1210**
+(release commit `8162d480`, tag `v1.0.1210`, CI `51600939967`).

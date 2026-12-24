@@ -13,9 +13,13 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
-## 2026-12-24 — Vaal-altered fixed unique numeric row fix (post-1.0.1209, unreleased)
+## 2026-12-24 — Released Nyxih 1.0.1210
+- Release commit `8162d480`, tag `v1.0.1210`, CI `51600939967` success. Setup 183,367,476 (SHA-512 matches latest.yml), portable 166,848,569, blockmap 193,091, latest.yml 348 at <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1210>; all URLs 200, minimal player notes published.
+- Gates: 826/826 tests, combined differential 12,064 cases / 11,835 clean / 229 explained skips / 0 mismatches, overlay 129, validate 2 valid + 31 known warnings, notes checker ok, diff check clean. Source smoke and installed smoke both `SMOKE_OK`, 95 captures, 0 renderer errors (price 241/64 ms source, 287/73 ms installed); state restored, Regex byte-identical, app running on 1.0.1210.
+
+## 2026-12-24 — Vaal-altered fixed unique numeric row fix (released in 1.0.1210)
 - User/game evidence disproved EE2's blanket `hide_const_roll` for unique numeric rows: corrupted The Biting Gale shows `-8%` where uncorrupted shows fixed `-10%`. Nyxih now derives baseline literals from `data/poe2/unique-fixed-definitions` and exposes rounded 0.78–1.22x Vaal ranges for corrupted numeric fixed rows, while leaving uncorrupted fixed rows hidden and rounding-invariant values (Lose 1) hidden.
-- Changed `src/main/trade/client.js`; added corrupted Biting Gale regression assertions in `test/ee2-recognition-parity.test.mjs`; documented the intentional EE2 correction in `docs/EE2_PARITY_AUDIT.md`. Verified: full tests 826/826, fixture differential 58/58 clean (23 explained skips), overlay 129/129, diff check clean. No release/tag yet for this follow-up.
+- Changed `src/main/trade/client.js`; added corrupted Biting Gale regression assertions in `test/ee2-recognition-parity.test.mjs`; documented the intentional EE2 correction in `docs/EE2_PARITY_AUDIT.md`. Verified: full tests 826/826, fixture differential 58/58 clean (23 explained skips), overlay 129/129, diff check clean. Shipped in 1.0.1210.
 
 ## 2026-12-24 — Released Nyxih 1.0.1209
 - Release commit `2a1849d3`, tag `v1.0.1209`, CI `51594530171` success. Published setup 183,366,949 (SHA-512 matches latest.yml), portable 166,847,979, blockmap 193,032, latest.yml 348 at <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1209>. Minimal player-facing notes published; all URLs 200.

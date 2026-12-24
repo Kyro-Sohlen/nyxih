@@ -16,7 +16,20 @@
   11,835 compared/clean, 229 explained skips, zero mismatches; overlay input
   audit 129; `validate:data` 2 valid / 31 known warnings; `git diff --check`
   clean.
-- **Release record:** pending CI and published asset verification.
+- **Release record:** release commit **`8162d480`**; tag **`v1.0.1210`**; CI
+  run [51600939967](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51600939967)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1210>.
+  Assets: setup **183,367,476 bytes** SHA-512
+  `wcME20uL2TqBvcGj6HN85OMrwmnRt/mtnwobniNOvzw2h8v29yZn///HA9AnhT+MhpwOI48Az5DepNPe3+dYAw==`
+  (matches latest.yml), portable **166,848,569 bytes**, blockmap **193,091**
+  bytes, latest.yml 348. Player-facing notes published; all release URLs
+  returned HTTP 200.
+- **Installed verification:** downloaded CI setup (183,367,476 bytes) installed
+  1.0.1210.0; packaged client/helper files match source ignoring checkout
+  line endings. Source smoke passed `SMOKE_OK` (95 captures, 0 renderer errors,
+  price 241/64 ms); installed smoke passed `SMOKE_OK` (95 captures, 0 renderer
+  errors, price 287/73 ms). State restored; Regex files byte-identical; app
+  running on 1.0.1210.
 
 ## Release 1.0.1209 — broad Price Check recognition pass
 
