@@ -5,6 +5,9 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Multi-placeholder wording aliases (pending local)
+- `1fd327e3`: stats.js handles Facebreaker Fire→Physical wording, Gemini Surge plural→singular, Runic Ward Guard wording with values override [seconds]; wordedValueStat call site honors `worded.values`. Added 3 regression cases. Matcher probe 27→24 unresolved (8 no IDs; 16 targets: 12 jewel-colour options + 4 wind-chance lines). Tests 798. Local ahead 3; no version bump/release.
+
 ## 2026-12-24 — Per-element resistance pseudos (pending local)
 - `dcadaf2d`: `pseudo.js` secondaryPseudoContributions now exposes `pseudo_total_fire/cold/lightning_resistance` for single/hybrid/all-element resist rolls (generic elemental total stays primary/default; per-element rows unticked). Added pure regression and updated cold-ring expectation. Tests 797. Local branch ahead 1; no version bump/release.
 - Open: all-element minimum pseudo still not implemented; rest of pending parity findings unchanged.
