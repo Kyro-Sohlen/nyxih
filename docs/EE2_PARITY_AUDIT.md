@@ -511,6 +511,13 @@ without the flag merge.
   while other items keep explicit.stat_3675300253. This closes the remaining
   select-context items from the post-1.0.1202 audit, with real-cache
   verification for the newly added rules.
+- **APT `trivial-merge` verification (post-1.0.1202):** probed all groups
+  against the real PoE1 cache across explicit/implicit/fractured/crafted/enchant
+  (67 multi-ID matcher/type cases). After handling APT's plain value-100
+  Onslaught wording (`Gain Onslaught for 4 seconds on Kill` →
+  explicit.stat_3023957681, alternatives include stat_665823128, value 100),
+  zero unresolved cases remain. Trivial-merge groups otherwise correspond to
+  the existing same-text OR-merge behavior.
 - **Advanced matcher strings and complete worded values.** The no-context
   matcher probe now resolves every one of the 5,483 strings that have a trade
   target; the 8 left have no trade stat IDs. Nyxih also handles trailing

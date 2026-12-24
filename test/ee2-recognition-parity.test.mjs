@@ -382,6 +382,23 @@ test('same-text PoE1 curse-effect enchant picks APT option 55 instead of OR-merg
   assert.equal(stat.alternatives, undefined);
 });
 
+test('APT plain Onslaught-on-Kill wording resolves the 100% chance stat pair', () => {
+  const index = buildIndex([
+    {
+      id: 'explicit',
+      entries: [
+        { id: 'explicit.stat_3023957681', text: '#% chance to gain Onslaught for 4 seconds on Kill' },
+        { id: 'explicit.stat_665823128', text: '#% chance to gain Onslaught for 4 seconds on Kill' }
+      ]
+    }
+  ]).byText;
+  const mod = { text: 'Gain Onslaught for 4 seconds on Kill', type: 'explicit' };
+  const stat = resolveMod(mod, index, 'explicit', { game: 'poe1' });
+  assert.equal(stat.id, 'explicit.stat_3023957681');
+  assert.ok(stat.alternatives.includes('explicit.stat_665823128'));
+  assert.deepEqual(mod.values, [100]);
+});
+
 test('worded fixed values resolve to their official 100% chance stats', () => {
   const index = buildIndex([
     {

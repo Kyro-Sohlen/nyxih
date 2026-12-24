@@ -834,6 +834,17 @@ function resolveMod(mod, index, prefer = null, options = {}) {
   if (/^Spells have\s+[+-]?\d+(?:\.\d+)?\s+seconds to Total Cast Time$/i.test(String(mod.text || '').trim())) {
     mod = { ...mod, text: String(mod.text).replace(/\bseconds\b/i, 'second') };
   }
+  if (
+    options.game !== 'poe2' &&
+    normalizeText(mod.text) === 'gain onslaught for # seconds on kill'
+  ) {
+    // APT's value-100 matcher for the chance-to-gain Onslaught wording.
+    if (!Array.isArray(mod.values) || !mod.values.length) mod.values = [100];
+    mod = {
+      ...mod,
+      text: '#% chance to gain Onslaught for 4 seconds on Kill'
+    };
+  }
   const local = Boolean(options.preferLocal);
   const preferred = TYPE_PREFERENCE[prefer || mod.type] || TYPE_PREFERENCE.explicit;
   const requestedType = prefer || mod.type || 'explicit';
