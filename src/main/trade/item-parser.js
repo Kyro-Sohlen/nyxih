@@ -278,13 +278,29 @@ function parseItem(raw, { game = 'poe1' } = {}) {
 
   const header = sections[0] || [];
   const nameLines = [];
+  let unusableWarning = false;
 
   for (const line of header) {
     const trimmed = line.trim();
     if (!trimmed) continue;
     if (/^Item Class:/i.test(trimmed)) item.itemClass = trimmed.replace(/^Item Class:\s*/i, '').trim();
     else if (/^Rarity:/i.test(trimmed)) item.rarity = trimmed.replace(/^Rarity:\s*/i, '').trim().toLowerCase();
+    else if (/^You cannot use this item\b/i.test(trimmed)) unusableWarning = true;
     else nameLines.push(trimmed);
+  }
+
+  // A requirement failure inserts this warning into the header's separator
+  // section, before the actual name/base lines in the following section.
+  // Promote those two lines so the warning can never become the unique name.
+  if (unusableWarning && nameLines.length === 0) {
+    const following = sections[1] || [];
+    let promoted = 0;
+    for (let index = 0; index < following.length && promoted < 2; index++) {
+      if (!following[index].trim()) continue;
+      nameLines.push(following[index].trim());
+      following[index] = '';
+      promoted++;
+    }
   }
 
   if (item.rarity === 'rare' || item.rarity === 'unique' || item.rarity === 'magic') {

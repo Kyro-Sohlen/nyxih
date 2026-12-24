@@ -40,6 +40,50 @@ const previewPoe1 = (itemText) =>
     cacheDir: POE1_CACHE
   });
 
+test('the unusable-item warning is never parsed as the unique name', () => {
+  const raw = `Item Class: Helmets
+Rarity: Unique
+You cannot use this item. Its stats will be ignored
+--------
+Constricting Command
+Viper Cap
+--------
+Evasion Rating: 179
+--------
+Requires: Level 38, 54 (unmet) Dex
+--------
+Item Level: 80
+--------
+{ Corruption Enhancement }
++23(20-30) to Spirit
+--------
++18% to Fire Resistance (rune)
+--------
+{ Unique Modifier — Life }
++93(80-120) to maximum Life
+--------
+Corrupted`;
+  const parsed = parseItem(raw, { game: 'poe2' });
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.item.name, 'Constricting Command');
+  assert.equal(parsed.item.baseType, 'Viper Cap');
+  assert.equal(parsed.item.itemLevel, 80);
+
+  const withoutWarning = parseItem(
+    `Item Class: Helmets
+Rarity: Unique
+Constricting Command
+Viper Cap
+--------
+Evasion Rating: 179
+--------
+Item Level: 80`,
+    { game: 'poe2' }
+  );
+  assert.equal(withoutWarning.item.name, 'Constricting Command');
+  assert.equal(withoutWarning.item.baseType, 'Viper Cap');
+});
+
 test('literal numbers in official stat templates are not collapsed into placeholders', () => {
   const index = buildIndex([
     {
