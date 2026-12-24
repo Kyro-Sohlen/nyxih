@@ -5,7 +5,24 @@
 - **Root cause of missing routes:** Mobalytics PoB2 export contained tree specs at versions `0_3`, `0_4`, `0_5`, `1_0`. Only `passive-tree-dots.json` (1_0) was bundled, so `pob-data.passiveTree` silently fell back to 1_0 geometry for earlier versions. Generated per-version layouts from installed PoB2 TreeData for `0_1`–`0_5` and from PoB1 TreeData for `3_25`–`3_28` (new; `3_29` default and `3_30` already existed). Updated both generators to accept the version and write version-suffixed files. Verified the four Mobalytics specs: allocated nodes missing 0 / edges 100,111,108,132 respectively (Tree 1..4).
 - **Lost left-side stats:** switching tree spec made `isActiveCombination` false, and `renderStatsSidebar` returned only an Off preset note. It now keeps displaying the cached imported stats with the existing note + Off preset tag. Verified 25 visible stat rows across all four PoE2 trees (previously blank) and 26 on the PoE1 guide.
 - **Slow tree switching:** new global `treeWorldCaches` LRU (8) reuse rendered whole-tree bitmaps across UI rerenders, keyed by build id/importedAt/spec id/treeVersion/game + canvas size. Lowered world cache pixel cap to 8M. Live timings after this: PoE2 4-tree cycle 0.33/0.25/0.26/0.39 s and second 0.39/0.40/0.39/0.48 s; PoE1 Fubgun 7-tree guide 0.17–0.27 s (previous PoE2 cycle 1.46–1.79 s / 3.18 s before cache adjustments).
-- **Tests:** added legacy-version data + cache/stats regression test (expected new total pending full run).
+- **Verification:** 833/833 tests; overlay 129; notes checker OK; diff clean.
+  Live UI tests imported the supplied Mobalytics PoE2 guide and verified its
+  four trees have 103/112/109/130 allocated nodes with 100/111/108/132
+  allocated edges and 25 visible sidebar stats each (previously missing old
+  routes/stat blanking). After the cache changes the four switched in
+  0.33/0.25/0.26/0.39 s, then 0.39/0.40/0.39/0.48 s on a second cycle.
+  PoE1 Fubgun guide's seven trees switched in 0.17–0.27 s with 26 stats.
+  Source smoke `SMOKE_OK` (96 captures, 0 errors, price 244/64 ms); installed
+  smoke `SMOKE_OK` (96 captures, 0 errors, price 312/73 ms).
+- **Release record:** release commit **`f279d5e9`**; tag **`v1.0.1226`**; CI
+  run [51676906670](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51676906670)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1226>.
+  Assets: setup **192,086,264 bytes** SHA-512
+  `+5AgaMVG+QUOrF6cfHw5gnkNAM+lfzW3IuMIcJ6ZXJQyPBwGf/AwNFGbdPcMOaHANjPFkx1mW+wLN+CFfCAIow==`
+  (matches latest.yml), portable **174,702,954 bytes**, blockmap **201,673**
+  bytes, latest.yml 348. Player-facing notes published.
+- **State:** installed 1.0.1226.0; restored clean pre-smoke state
+  (`weathered`, `showLens=false`); app running.
 
 ## Release 1.0.1225 — Mobalytics imports, compact Builds controls, valuable-roll defaults
 
