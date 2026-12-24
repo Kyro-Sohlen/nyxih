@@ -397,6 +397,33 @@ test('APT plain Onslaught-on-Kill wording resolves the 100% chance stat pair', (
   assert.equal(stat.id, 'explicit.stat_3023957681');
   assert.ok(stat.alternatives.includes('explicit.stat_665823128'));
   assert.deepEqual(mod.values, [100]);
+  const index10 = buildIndex([
+    {
+      id: 'explicit',
+      entries: [
+        { id: 'explicit.stat_2453026567', text: '#% chance to gain Onslaught for 10 seconds on Kill' }
+      ]
+    }
+  ]).byText;
+  const mod10 = { text: 'Gain Onslaught for 10 seconds on Kill', type: 'explicit' };
+  const stat10 = resolveMod(mod10, index10, 'explicit', { game: 'poe1' });
+  assert.equal(stat10.id, 'explicit.stat_2453026567');
+  assert.deepEqual(mod10.values, [100]);
+});
+
+test('APT fixed-value Projectiles Pierce wording keeps the requested source family', () => {
+  for (const type of ['implicit', 'fractured', 'crafted', 'enchant']) {
+    const index = buildIndex([
+      { id: type, entries: [{ id: `${type}.stat_2067062068`, text: 'Projectiles Pierce # additional Targets' }] }
+    ]).byText;
+    const stat = resolveMod(
+      { text: 'Projectiles Pierce an additional Target', type },
+      index,
+      type,
+      { game: 'poe1' }
+    );
+    assert.equal(stat.id, `${type}.stat_2067062068`, type);
+  }
 });
 
 test('worded fixed values resolve to their official 100% chance stats', () => {

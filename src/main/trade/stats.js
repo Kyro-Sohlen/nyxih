@@ -60,6 +60,17 @@ const OPTIONIZED_STAT_PREFERENCE = new Map([
   ['added small passive skills grant: #% increased effect of your curses', '55']
 ]);
 
+let aptFixedValueWordingsCache = null;
+function loadAptFixedValueWordings() {
+  if (aptFixedValueWordingsCache) return aptFixedValueWordingsCache;
+  try {
+    aptFixedValueWordingsCache = require('./apt-fixed-value-wordings.json').entries || {};
+  } catch {
+    aptFixedValueWordingsCache = {};
+  }
+  return aptFixedValueWordingsCache;
+}
+
 /** Offline aliases generated from PoB mods + the trade stat table. */
 function loadAliases() {
   if (aliasesCache) return aliasesCache;
@@ -834,15 +845,15 @@ function resolveMod(mod, index, prefer = null, options = {}) {
   if (/^Spells have\s+[+-]?\d+(?:\.\d+)?\s+seconds to Total Cast Time$/i.test(String(mod.text || '').trim())) {
     mod = { ...mod, text: String(mod.text).replace(/\bseconds\b/i, 'second') };
   }
-  if (
-    options.game !== 'poe2' &&
-    normalizeText(mod.text) === 'gain onslaught for # seconds on kill'
-  ) {
+  const onslaughtKill = /^Gain Onslaught for (4|10) seconds on Kill$/i.exec(
+    String(mod.text || '').trim()
+  );
+  if (options.game !== 'poe2' && onslaughtKill) {
     // APT's value-100 matcher for the chance-to-gain Onslaught wording.
     if (!Array.isArray(mod.values) || !mod.values.length) mod.values = [100];
     mod = {
       ...mod,
-      text: '#% chance to gain Onslaught for 4 seconds on Kill'
+      text: `#% chance to gain Onslaught for ${onslaughtKill[1]} seconds on Kill`
     };
   }
   const local = Boolean(options.preferLocal);
@@ -861,7 +872,10 @@ function resolveMod(mod, index, prefer = null, options = {}) {
 
   // The game prints some integer mods as words. The trade site indexes the
   // numeric template, so "an additional Target" is "# additional Targets" (1).
-  if (/^Projectiles Pierce an additional Target$/i.test(String(mod.text || '').trim())) {
+  if (
+    requestedType === 'explicit' &&
+    /^Projectiles Pierce an additional Target$/i.test(String(mod.text || '').trim())
+  ) {
     if (!Array.isArray(mod.values) || !mod.values.length) mod.values = [1];
     return {
       id: 'explicit.stat_2067062068',
@@ -948,6 +962,19 @@ function resolveMod(mod, index, prefer = null, options = {}) {
       ) || []
     ).find((entry) => entry.type === 'explicit');
     if (tinctureHit) return finish({ ...tinctureHit, confidence: 'exact' });
+  }
+  if (options.game !== 'poe2') {
+    const aptFixed = loadAptFixedValueWordings()[normalizeText(mod.text)];
+    if (aptFixed) {
+      const type =
+        [requestedType, ...preferred].find((candidate) => aptFixed.ids[candidate]?.length) ||
+        Object.keys(aptFixed.ids).find((candidate) => aptFixed.ids[candidate]?.length);
+      const id = type ? aptFixed.ids[type][0] : null;
+      if (id) {
+        if (!Array.isArray(mod.values) || !mod.values.length) mod.values = [aptFixed.value];
+        return finish({ id, text: mod.text, type, confidence: 'exact' });
+      }
+    }
   }
   const chooseExact = (candidates) => {
     if (!candidates.length) return null;

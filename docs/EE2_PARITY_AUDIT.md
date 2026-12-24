@@ -518,17 +518,18 @@ without the flag merge.
   explicit.stat_3023957681, alternatives include stat_665823128, value 100),
   zero unresolved cases remain. Trivial-merge groups otherwise correspond to
   the existing same-text OR-merge behavior.
-- **APT fixed-value wording audit — newly found large gap (post-1.0.1202):**
-  probed APT's non-group matchers that have a concrete `value` and no `#`
-  placeholder across explicit/implicit/fractured/crafted/enchant against the
-  real PoE1 cache: **412 of 1,135** matcher/type cases select the expected
-  stat numeric hash, **723 need investigation**. Confirmed genuine example:
-  `Traps Trigger an additional time` (APT `value: 100`) →
-  explicit.stat_1087710344 is currently unresolved (null), while APT maps it
-  to `#% Chance for Traps to Trigger an additional time`. This is a likely
-  large systematic missing family of value-worded matchers, including Heist
-  reward wordings and 100%-chance display aliases, and is now the top open
-  reliability gap for the next round.
+- **APT fixed-value wording audit — resolved (post-1.0.1202):** generated
+  `src/main/trade/apt-fixed-value-wordings.json` from APT's English
+  `stats.ndjson` (775 unambiguous fixed-value wordings; four conflicting-value
+  entries retained only via normal resolver behavior). The resolver applies
+  these aliases before generic lookup, assigns the fixed value only when the
+  printed wording has no numeric roll, and preserves requested source family.
+  Extended the two special cases found by the probe: Onslaught on Kill 10s →
+  explicit.stat_2453026567 (4s remains stat_3023957681) and Projectiles Pierce
+  an additional Target keeps implicit/fractured/crafted/enchant families.
+  Re-probe: **1,135 of 1,135** fixed-value matcher/type cases now select the
+  expected official stat, up from 412. Generator:
+  `scripts/build-apt-fixed-value-wordings.mjs`.
 - **Advanced matcher strings and complete worded values.** The no-context
   matcher probe now resolves every one of the 5,483 strings that have a trade
   target; the 8 left have no trade stat IDs. Nyxih also handles trailing
