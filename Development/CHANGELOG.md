@@ -1,5 +1,17 @@
 # Changelog
 
+## Release 1.0.1204 — APT unique fixedStats preset classification
+
+- **APT unique preset:** extracted APT `unique.fixedStats` metadata for 49
+  unique names and wired it into `selectUniqueDefaultIds`.
+- For PoE1 uniques with more than three visible rows, explicit rows absent from
+  the fixedStats list now tick; fixedStats-listed rows stay unticked.
+  Metadata-less uniques now tick all explicit rows under the same APT
+  generation/Variant behavior.
+- Updated Zana’s Ingenuity default regression to 3 enabled / 5 explicit rows
+  and added a metadata-less unique regression.
+- **Tests:** suite **818/818 passing**.
+
 ## Release 1.0.1203 — APT wording, select, merge and dictionary batch
 
 - **APT wording coverage:** generated fixed-value wording aliases (775 entries)

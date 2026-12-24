@@ -827,7 +827,7 @@ check(
       // Tests pin the intent: every unique mod ticked (incl. numberless choice
       // pool), fallback keeps presence/stable rolls, hybrid aggregation, widened
       // rows stay visible without a warning paragraph.
-      poe1PricingTest.includes('unique price check hides the ordinary base implicit but marks the remaining choice-pool lines') &&
+      poe1PricingTest.includes('unique price check hides the ordinary base implicit and ticks only fixedStats-excluded rows') &&
       poe1PricingTest.includes('twice-corrupted unique marks and selects its corruption implicits') &&
       poe1PricingTest.includes('unique fallback keeps presence and stable rolls, dropping random choice-pool rolls') &&
       modQueryTest.includes('PoE2 sums pure and hybrid increased Physical Damage into one explicit stat filter') &&
