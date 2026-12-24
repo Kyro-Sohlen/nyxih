@@ -1,9 +1,9 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-24 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.1206** — release commit **`d4b79d0c`**, tag **`v1.0.1206`**; CI **51513142295** succeeded.
-**Published assets:** setup **183,304,148 bytes**, portable **166,801,851 bytes**, blockmap **192,814**, latest.yml 348; setup SHA-512 `ePCvr4xSg2ksSSww0Jevd3Xb9OfKURRFp3HMOwDqvuZm847GYZVgrqzB+lBA15b7eZb583ncuh6eyz/wyEHvHg==` matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1206>.
-**Installed app:** **1.0.1206.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, local setup **183,289,231 bytes**. First smoke hit unrelated manual-editor-click flake; retry passed `SMOKE_OK`, rendererErrors []; state restored.
+**Current published release:** **Nyxih 1.0.1207** — release commit **`a4a3d6bb`**, tag **`v1.0.1207`**; CI **51516547387** succeeded.
+**Published assets:** setup **183,304,435 bytes**, portable **166,803,610 bytes**, blockmap **192,857**, latest.yml 348; setup SHA-512 `f3zRCT+kvtpYNwOK+H7qvzpBLnvO0zDJSufFwkRzIQmi8mGIiYvVK58mEMlD9IZHtiMVLv8qp/7PK1ZVlNGDcw==` matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1207>.
+**Installed app:** **1.0.1207.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, local setup **183,289,507 bytes**. First smoke hit known N-lens focus flake; retry passed `SMOKE_OK`, rendererErrors []; state restored.
 **Post-release main:** no pending unreleased code changes; tests 819. Known remaining gap: corrupted-unique roll formula edge cases.
 
 **Shipped in 1.0.1202 (previous pending notes, now released):** `8ebfb07e` resolves the last 16 targetable matcher strings — 12 jewel-color wordings → `explicit.stat_853326030`, 4 Wind chance variants → `explicit.stat_1555892157`; probe now 8 unresolved of 5,491, all 8 have no trade IDs. Suite **800/800**. `wordedValueStat` is now exported for tests.

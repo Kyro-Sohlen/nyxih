@@ -11,6 +11,16 @@
   empty instead of restoring the automatic corrupted-unique cap; typed max
   values still win.
 - Added a regression for the signed query and clear-max behavior; suite **821**.
+- **Release record:** release commit **`a4a3d6bb`**; tag **`v1.0.1207`**; CI run
+  [51516547387](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51516547387)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1207>.
+  Assets: setup **183,304,435 bytes** SHA-512
+  `f3zRCT+kvtpYNwOK+H7qvzpBLnvO0zDJSufFwkRzIQmi8mGIiYvVK58mEMlD9IZHtiMVLv8qp/7PK1ZVlNGDcw==`
+  (matches latest.yml), portable **166,803,610 bytes**, blockmap **192,857**
+  bytes. Neutral notes published.
+- **Installed verification:** local setup **183,289,507 bytes** installed
+  1.0.1207.0. First smoke hit the known N-lens stale-focus flake; retry passed
+  `SMOKE_OK`, `rendererErrors: []`; state restored.
 
 ## Release 1.0.1206 — unusable-item warning parser hotfix
 
