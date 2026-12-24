@@ -5,6 +5,9 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — PoE2 active pseudo-preset correction (pending local)
+- `c9d46da7`: switch selectRareDefaultIds to active EE2 pseudo preset for both games (previous only PoE1). Nonunique ordinary raws disabled incl T1–2, implicits, crafted/desecrated and nonoption runes; optionized ids `|`, max-level skills, pseudo rows enabled. Updated 8 tests: level-roll-exact, price-defaults (several), price-ggg-and-updates cold ring, price-parse-fixes fracture. Tests 805. Local ahead 29; no release. Uniques still old visible-window/exact selection.
+
 ## 2026-12-24 — Unrevealed-mod count for unique veiled (pending local)
 - `526328e8`: buildQuery appends pseudo_number_of_unrevealed_mods min=veiledMods.length for PoE2 unique isVeiled; added assertion to existing unique veiled fixture. Tests 805. Local ahead 27; no release.
 
