@@ -393,6 +393,41 @@ test('movement speed pseudo defaults on except when its only source is implicit'
   );
 });
 
+test('PoE2 active pseudo preset keeps pseudo, optionized and max-level skill rows enabled', () => {
+  const item = { itemClass: 'Rings', baseType: 'Iron Ring', rarity: 'rare', game: 'poe2' };
+  const groups = [
+    group('explicit-tier2', '+# to maximum Life', { tier: 2, roll: 50 }),
+    {
+      ...group('pseudo.pseudo_total_life', '+# total maximum Life', {
+        roll: 50,
+        mods: [{ type: 'explicit' }]
+      }),
+      pseudo: true
+    },
+    {
+      id: 'enchant.stat_option|42',
+      key: 'enchant.stat_option|42',
+      text: 'Allocates Something',
+      roll: 1,
+      mods: [{ type: 'enchant', label: 'enchant' }]
+    },
+    group('skill.chaosbolt', 'Grants Skill: Level 20 Chaos Bolt', {
+      roll: 20,
+      mods: [{ type: 'skill' }]
+    }),
+    group('skill.low', 'Grants Skill: Level 12 Chaos Bolt', {
+      roll: 12,
+      mods: [{ type: 'skill' }]
+    })
+  ];
+  const selected = new Set(selectRareDefaultIds(groups, item));
+  assert.equal(selected.has('explicit-tier2'), false);
+  assert.equal(selected.has('pseudo.pseudo_total_life'), true);
+  assert.equal(selected.has('enchant.stat_option|42'), true);
+  assert.equal(selected.has('skill.chaosbolt'), true);
+  assert.equal(selected.has('skill.low'), false);
+});
+
 test('PoE2 pseudo-preset defaults leave rune and soul-core rows unticked', () => {
   const groups = [
     group('rune-low', 'Adds # to # Lightning Damage', {

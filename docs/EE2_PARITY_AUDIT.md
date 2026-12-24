@@ -431,7 +431,8 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   implicits, crafted/desecrated and non-option rune/soul-core rows stay
   unticked. Optionized rows (`tradeId|N`) and granted skills at level >=19
   remain enabled. About eight old regression expectations were updated; suite
-  stays 805 tests. Uniques still retain the previous visible-window rule.
+  is 806 tests with an added direct pseudo-preset regression. Uniques still
+  retain the previous visible-window rule.
 
 ## Open parity gaps after this audit
 
