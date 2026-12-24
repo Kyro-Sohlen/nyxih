@@ -27,8 +27,19 @@
   assertions), overlay 129, validate 2/31, notes checker OK, diff clean.
   Source smoke `SMOKE_OK` with Weathered Stone (96 captures, 0 renderer errors,
   price 227/39 ms). Source Builds window inspected live (Pconc: 2,366 visible
-  nodes, 74 allocated, 66 allocated edges, background on). Release record
-  pending.
+  nodes, 74 allocated, 66 allocated edges, background on).
+- **Release record:** release commit **`7a4970cc`**; tag **`v1.0.1216`**; CI
+  run [51633111784](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51633111784)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1216>.
+  Assets: setup **181,890,162 bytes** SHA-512
+  `3L8fzZT3lE0r7XqMJ7HqtUWQr3bmRrhCH1mtTab3oIBP0RfTN2lSnvYOSs+BBHyBN0yRPdHBtdp8/NSfviegmA==`
+  (matches latest.yml), portable **165,294,180 bytes**, blockmap **191,480**
+  bytes, latest.yml 348. Player-facing notes published.
+- **Installed verification:** downloaded CI setup installed 1.0.1216.0; theme,
+  IPC, PoB library/data, Builds renderer/CSS, and 3_30 data files match source.
+  Installed smoke `SMOKE_OK` (96 captures, 0 renderer errors, price 300/74 ms;
+  builds/search/theme flags true). State restored: saved `weathered`,
+  `showLens` false; Regex files byte-identical; app relaunched and running.
 
 ## Release 1.0.1215 — truly neutral Weathered Stone
 

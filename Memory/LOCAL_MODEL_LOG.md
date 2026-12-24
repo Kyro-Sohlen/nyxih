@@ -13,6 +13,13 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Released Nyxih 1.0.1216
+- **PoE1 tree:** rebuilt from PoB 3_29 (2,915 nodes / 2,856 connectors; was 3_27 2,808/2,748, with 107 missing and 61 moved nodes); regenerated art manifest; version-aware renderer/data API also loads `passive-tree-dots-3_30.json` (2,909/2,856; 3_29 art reuse, 3,441/3,469 icons). World-cache capped at 16M px for lag. Verified live source Builds Pconc: 2,366 visible / 74 allocated / 66 allocated edges.
+- **Builds:** Locate folder opens `openDirectory`, accepts Builds or parent, stores `pob-library.json.buildPaths`; Auto-detect (`pob:auto`) rescans defaults only; inline default path hint; tree summary 36px.
+- **Theme lifted:** bg `#0b0d0e`, panel `#151718`, elevated `#222527`, text `#b4b7b8`, muted `#919596`, title `#d4caa7`, accent `#b6a76d`, button `#2c3032`, borders `#34383a`/`#5a6062`.
+- Release commit `7a4970cc`, tag `v1.0.1216`, CI `51633111784` success; setup 181,890,162 (SHA-512 matches latest.yml), portable 165,294,180, blockmap 191,480, latest.yml 348; notes published.
+- Gates: 829/829 tests (new folder test), overlay 129, validate 2/31, notes ok, diff clean. Source smoke `SMOKE_OK` (96 captures, 0 errors, 227/39 ms); installed smoke `SMOKE_OK` (96 captures, 0 errors, 300/74 ms; flags true). State restored (`weathered`, `showLens=false`), Regex byte-identical, app running 1.0.1216.
+
 ## 2026-12-24 — Released Nyxih 1.0.1215
 - **Truly neutral Weathered Stone:** after 1.0.1214 still read brown, replaced warm tokens and warm-derived glows with cool neutral greys: bg `#07090a`, panel `#0e0f10`, elevated `#181a1c`, top `#191b1e`, text `#a9acad`, muted `#878b8d`, faint `#666a6c`, accent `#b4a56c`, title `#cfc6a5`, borders `#292c2e`/`#4e5355`, button `#232628` text `#d1c8a8`, button lines `#474b4d`/`#8d7c52`, neutral button sheen/bevel. Added optional spec `glow1` override; weathered uses `#788387`/`#454b4d` so glows no longer tint surfaces gold. Item colours/trade sorting untouched.
 - Release commit `e67e8871`, tag `v1.0.1215`, CI `51627342151` success; setup 183,369,235 (SHA-512 matches latest.yml), portable 166,849,598, blockmap 192,999, latest.yml 348; notes published.
