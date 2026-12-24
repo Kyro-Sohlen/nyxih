@@ -5,6 +5,9 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Rare veiled item-level default (pending local)
+- `42a8ec94`: new defaultVeiledItemLevelMins (exported) sets misc.ilvl for nonunique PoE2 veiled; query.js only sets misc.veiled for unique PoE2 or non-PoE2. Added helper/query checks. Live Standard query 19 results, ilvl min78, no veiled. Missing unrevealed mod count remains. Tests 805. Local ahead 25; no release.
+
 ## 2026-12-24 — Physical DPS allow-list (pending local)
 - `78beb48d`: pdps default now gated to EE2 `isPdpsImportant` categories (axes/swords/maces/bow/warstaff/crossbow/spear/flail/trap); dagger/claw/talisman off. PoE1 attack staves explicitly allowed when weaponFamily attackWeapon+staff category. Updated Obsidian Dagger expectation. Tests 805. Local ahead 23; no release.
 
