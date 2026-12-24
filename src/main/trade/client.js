@@ -2121,6 +2121,11 @@ function selectRareDefaultIds(
             String(soleSource.label || '').toLowerCase() === 'augment');
         if (!soleCraftedPoE1 && !soleAugmentPoE2) selected.add(id);
       }
+      else if (group.id === 'pseudo.pseudo_increased_movement_speed') {
+        const sources = group.mods || [];
+        const soleImplicit = sources.length === 1 && sources[0].type === 'implicit';
+        if (!soleImplicit) selected.add(id);
+      }
       continue;
     }
     // APT's default PoE1 rare preset is the pseudo preset: exact numeric

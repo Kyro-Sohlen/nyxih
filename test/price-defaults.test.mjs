@@ -363,6 +363,36 @@ test('crafted and desecrated modifiers start unticked in the PoE2 rare default',
   assert.equal(selected.has(explicit.key || explicit.id), true);
 });
 
+test('movement speed pseudo defaults on except when its only source is implicit', () => {
+  const item = { itemClass: 'Boots', baseType: 'Expert Vaal Greaves', rarity: 'rare', game: 'poe2' };
+  const movement = (mods) => ({
+    id: 'pseudo.pseudo_increased_movement_speed',
+    key: 'pseudo.pseudo_increased_movement_speed',
+    text: '#% increased Movement Speed',
+    pseudo: true,
+    mods
+  });
+  assert.equal(
+    selectRareDefaultIds([movement([{ type: 'explicit' }])], item).includes(
+      'pseudo.pseudo_increased_movement_speed'
+    ),
+    true
+  );
+  assert.equal(
+    selectRareDefaultIds([movement([{ type: 'implicit' }])], item).includes(
+      'pseudo.pseudo_increased_movement_speed'
+    ),
+    false
+  );
+  assert.equal(
+    selectRareDefaultIds(
+      [movement([{ type: 'implicit' }, { type: 'explicit' }])],
+      item
+    ).includes('pseudo.pseudo_increased_movement_speed'),
+    true
+  );
+});
+
 test('high-tier rune and soul-core groups are kept in rare defaults', () => {
   const groups = [
     group('rune-low', 'Adds # to # Lightning Damage', {

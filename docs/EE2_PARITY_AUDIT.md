@@ -398,13 +398,19 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   The same threshold is mirrored in the price window so the visible quality
   toggle matches the sent query. Added regression; suite 804.
 
+- **Movement-speed pseudo default (pending post-1.0.1201 batch):** the movement
+  speed pseudo now defaults on unless its only source is an implicit; explicit
+  and mixed sources tick it. Added regression; suite 805.
+
 ## Open parity gaps after this audit
 
-- **PoE2 default selection now follows the reference exact policy for
-  rare/magic items, maps and non-unique weapons:** only Tier 1–2 explicit affixes start
-  ticked; other non-explicit families, all always-on pseudo totals (`total
-  elemental resistance`, `total life`, remaining uses) and the existing
-  low-accuracy/generic-mana/stun/local-defence exclusions are retained.
+- **PoE2 default selection — open correction (rechecked 2026-12-24):** Nyxih
+  currently uses exact-style rules (Tier 1–2 explicit ticks, non-explicit
+  families, always-on pseudos). EE2's `createPresets` actually supplies
+  `initUiModFilters` for ordinary rare/magic and leaves even Tier 1–2 raw
+  explicit rows disabled. PoE1 was switched to the pseudo preset in 1.0.1200;
+  doing the same for PoE2 remains an open behavior change (about 10 existing
+  regression expectations depend on the old selection).
   Uniques with more than three resolved groups use the same exact rules;
   uniques with three or fewer groups enable every row (the reference
   visible-window rule). Property-row gates now follow the reference: Block
