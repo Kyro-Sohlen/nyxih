@@ -1185,6 +1185,14 @@ function resolveMod(mod, index, prefer = null, options = {}) {
     if (hit) {
       if (Array.isArray(worded.values)) {
         mod.values = worded.values.slice();
+      } else if (worded.value !== undefined && worded.value < 0) {
+        // "Require 3 fewer enemies..." (and the other negated wordings) must
+        // replace the positive printed roll, not only fill an empty values
+        // array; the parser has already extracted the printed 3.
+        mod.values = [worded.value];
+        if (mod.bounds) {
+          mod.bounds = { min: -Number(mod.bounds.max), max: -Number(mod.bounds.min) };
+        }
       } else if (
         worded.value !== undefined &&
         (!Array.isArray(mod.values) || !mod.values.length)

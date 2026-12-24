@@ -1676,7 +1676,7 @@ function setMinLive(id, value) {
 function setMax(id, value) {
   const next = { ...ctx.maxs };
   if (Number.isFinite(value)) next[id] = Math.round(value * 100) / 100;
-  else delete next[id];
+  else next[id] = null;
   ctx.maxs = next;
   markDirtyLight();
 }
@@ -1684,7 +1684,7 @@ function setMax(id, value) {
 function setMaxLive(id, value) {
   const next = { ...ctx.maxs };
   if (Number.isFinite(value)) next[id] = Math.round(value * 100) / 100;
-  else delete next[id];
+  else next[id] = null;
   ctx.maxs = next;
   markDirtyLight();
 }

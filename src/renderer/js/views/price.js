@@ -833,12 +833,17 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       ? ctx.enabledIds.includes(fid)
       : Boolean(filter.enabled);
     const pendingMin = ctx.mins && Number.isFinite(ctx.mins[fid]) ? ctx.mins[fid] : null;
-    const pendingMax = ctx.maxs && Number.isFinite(ctx.maxs[fid]) ? ctx.maxs[fid] : null;
+    const hasPendingMax = Boolean(
+      ctx.maxs && Object.prototype.hasOwnProperty.call(ctx.maxs, fid)
+    );
+    const pendingMax = hasPendingMax ? ctx.maxs[fid] : null;
     // Extra skill-level rows default their minimum to the printed level, but
     // stay fully editable and never write a max unless the user types one.
     const levelDefault = Boolean(filter.exact);
     const minValue = pendingMin === null ? filter.min : pendingMin;
-    const maxValue = pendingMax === null ? filter.max : pendingMax;
+    const maxValue = hasPendingMax
+      ? Number.isFinite(pendingMax) ? pendingMax : ''
+      : filter.max;
 
     // Presence filters (mercenary skills/supports, "Cannot be Frozen") have no
     // value to set — showing min/max boxes full of zeros is noise.

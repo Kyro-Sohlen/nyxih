@@ -370,3 +370,56 @@ test('expanded listing renders CORRUPTED in red like the in-game tooltip', () =>
   assert.match(READ('src/renderer/js/views/price.js'), /<div class="ggg-corrupt">Corrupted<\/div>/);
   assert.match(READ('src/renderer/js/search.js'), /class="ggg-corrupt"/);
 });
+
+test('Surrounded fewer-enemies wording is sent negative and clearing max sticks', async () => {
+  const raw = `Item Class: Helmets
+Rarity: Unique
+You cannot use this item. Its stats will be ignored
+--------
+Constricting Command
+Viper Cap
+--------
+Evasion Rating: 179
+--------
+Item Level: 80
+--------
+{ Unique Modifier }
+Require 3(4-2) fewer enemies to be Surrounded
+--------
+Corrupted`;
+  const result = await priceCheck({
+    itemText: raw,
+    game: 'poe2',
+    league: 'Conquerors of Wraeclast',
+    previewOnly: true,
+    cacheDir: '.smoke/cache'
+  });
+  assert.equal(result.ok, true);
+  const filter = result.filters.find((row) => /Surrounded/i.test(row.text || ''));
+  assert.equal(filter.id, 'explicit.stat_2267564181');
+  assert.equal(filter.roll, -3);
+  assert.equal(filter.min, -3);
+  assert.equal(filter.max, null);
+  assert.deepEqual(filter.bounds, { roll: -3, min: -4, max: -2 });
+  assert.equal(filter.negated, false);
+  const query = buildQuery(result.item, [filter], {
+    game: 'poe2',
+    category: result.category
+  }).query;
+  const serialized = query.stats.flatMap((group) => group.filters || []).find(
+    (entry) => entry.id === filter.id
+  );
+  assert.deepEqual(serialized.value, { min: -3 });
+
+  const capped = {
+    id: 'explicit.stat_1',
+    key: 'explicit.stat_1',
+    text: '#% to maximum Life',
+    roll: 92,
+    normalBounds: { min: 50, max: 100 },
+    corrupted: true
+  };
+  assert.equal(groupMax(capped, {}), 100);
+  assert.equal(groupMax(capped, { 'explicit.stat_1': null }), null, 'a cleared max must stay unlimited');
+  assert.equal(groupMax(capped, { 'explicit.stat_1': 130 }), 130, 'a typed max still wins');
+});

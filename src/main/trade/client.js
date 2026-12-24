@@ -2955,9 +2955,12 @@ function groupMax(group, maxs = {}) {
   if (!group) return null;
   if (group.text && !/#/.test(String(group.text))) return null;
   const key = groupKey(group);
-  if (maxs && Number.isFinite(maxs[key])) return Math.round(maxs[key]);
+  if (maxs && Object.prototype.hasOwnProperty.call(maxs, key)) {
+    return Number.isFinite(maxs[key]) ? Math.round(maxs[key]) : null;
+  }
   if (exactLevelRoll(group) !== null) return null;
   if (!group.corrupted || group.presence) return null;
+  if (group.roll < 0) return null;
   return corruptedUniqueDefaultMax(group.roll, group.normalBounds);
 }
 
