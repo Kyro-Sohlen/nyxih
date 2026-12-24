@@ -5,6 +5,10 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — PoE2 total Chaos default (pending local)
+- `fd67a85d`: default selector ticks total Chaos Resistance for PoE2 too; PoE1 remains sole-crafted exception, PoE2 sole-augment exception, mixed sources enabled. Extended default test. Docs stale pending labels cleaned. Tests 802. Local ahead 9; no release.
+- Note: extra subagent findings (ordinary PoE2 implicits, crafted/desecrated, quality, caster DPS) were **not** applied pending source confirmation; treat with caution because exact-vs-pseudo preset semantics differ.
+
 ## 2026-12-24 — Tablet secondary-resistance pseudo guard (pending local)
 - `9e92e2cd`: client.js endgame all-mods default excludes the four secondary resistance pseudo ids (fire/cold/lightning/all-element min). Tablet with +22% Cold keeps generic elemental enabled, Cold-specific unticked. Added endgame test. Tests 802. Local ahead 7; no release.
 
