@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1226 (2026-12-24)
+**Status:** current as of 1.0.1227 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1227 highlights (2026-12-24)
+
+- **In-place tree switching:** `applyTreeSpecInPlace` handles the `data-tree-spec` change when the target version is already loaded and the tree canvas exists. It keeps the whole Builds view, replacing only the canvas node to detach old listeners, then rewires the tree runtime from the cached version-matched scene and updates the sidebar, select label and tree tab count. It no longer calls `renderMain` (which rebuilt the page and full tree DOM) for normal tree progress switches. Cold first loads of a version still hydrate that version; subsequent switches update in place.
+- **Measured:** after a page reload the supplied PoE2 build's four tree versions loaded in 347/253/306/203 ms; following switches took 30/36/40/28 ms (second cycle 27–34 ms). The PoE1 Fubgun seven-tree guide switched in 86–114 ms first pass, then 16–27 ms. Stats (25 PoE2 / 26 PoE1 rows), labels, tab counts and allocation edges all update correctly in place.
 
 ## 1.0.1226 highlights (2026-12-24)
 

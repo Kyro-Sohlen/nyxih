@@ -1271,6 +1271,31 @@ function renderTree(build) {
   return renderTreeArtView(build, spec, tree, art);
 }
 
+/**
+ * Switch a tree spec without replacing the Builds view. The DOM canvas is
+ * cloned only to drop its old listeners; then the existing tree runtime and
+ * the cached, version-matched scene are reused for the allocation update.
+ */
+function applyTreeSpecInPlace(build, nextSpec) {
+  if (!build || state.tab !== 'tree' || treeRuntime?.mode !== 'art') return false;
+  const canvas = byId('pb-tree-art');
+  if (!canvas || !canvas.isConnected) return false;
+  const game = build.data?.game === 'poe1' ? 'poe1' : 'poe2';
+  if (!treeDataCache.has(treeDataCacheKey(game, nextSpec.treeVersion))) return false;
+  state.treeSpecId = nextSpec.id;
+  const fresh = canvas.cloneNode(false);
+  canvas.replaceWith(fresh);
+  wireTreeArt(build);
+  if (!treeRuntime || treeRuntime.mode !== 'art') return false;
+  renderStatsSidebar(build);
+  const select = document.querySelector('[data-tree-spec]');
+  const label = select?.closest('.pb-select-field')?.querySelector('.pb-select-value');
+  if (label) label.textContent = select.selectedOptions[0]?.textContent.trim() || nextSpec.title;
+  const count = document.querySelector('[data-build-tab="tree"] .pb-tabs-count');
+  if (count) count.textContent = String(nextSpec.nodeCount || nextSpec.nodeIds?.length || 0);
+  return true;
+}
+
 function renderTreeArtView(build, spec, tree, art) {
   const bounds = tree.bounds || { minX: -1, minY: -1, maxX: 1, maxY: 1 };
   const width = 1000;
@@ -4672,6 +4697,9 @@ function bindEvents() {
     }
     const treeSpec = event.target.closest?.('[data-tree-spec]');
     if (treeSpec) {
+      const build = selectedBuild();
+      const nextSpec = build?.data?.treeSpecs?.find((spec) => spec.id === treeSpec.value);
+      if (nextSpec && applyTreeSpecInPlace(build, nextSpec)) return;
       state.treeSpecId = treeSpec.value;
       renderMain();
       return;

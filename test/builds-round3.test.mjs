@@ -256,4 +256,7 @@ test('PoE1/PoE2 legacy tree-version data is bundled and tree-switch rendering is
   assert.match(script, /const treeWorldCaches = new Map\(\)/, 'rendered tree world bitmaps survive spec switches');
   assert.match(script, /const cacheKey = `\$\{runtime\.cacheKey\}\|\$\{worldKey\}`/);
   assert.match(script, /Cached stats belong to the exporter/, 'off-preset tree switches keep cached stats visible with note');
+  assert.match(script, /function applyTreeSpecInPlace\(/, 'tree spec switches can update in place');
+  assert.match(script, /if \(nextSpec && applyTreeSpecInPlace\(build, nextSpec\)\) return;/, 'tree spec change uses the in-place path before fallback rendering');
+  assert.match(script, /const fresh = canvas\.cloneNode\(false\);\s*\n\s*canvas\.replaceWith\(fresh\);/, 'the canvas is the only node replaced, just to drop old listeners');
 });

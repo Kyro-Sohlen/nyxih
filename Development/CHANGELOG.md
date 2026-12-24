@@ -1,5 +1,12 @@
 # Changelog
 
+## Release 1.0.1227 — in-place tree-progress switching
+
+- **Problem:** selecting another Tree preset still called `renderMain`, replacing the complete Builds HTML and rebuilding the tree runtime/entries even when switching between already-loaded tree versions. The cached world bitmap made this about 0.25–0.5 s but it still visibly reloaded the view.
+- **Fix:** new `applyTreeSpecInPlace(build,nextSpec)`. When on the tree tab with the target version already cached, it sets `state.treeSpecId`, clones only the `<canvas id="pb-tree-art">` node to detach old listeners, calls `wireTreeArt(build)` against the cached target entry set/world scene, and updates `renderStatsSidebar`, the custom select label and the tree tab count. The `data-tree-spec` change handler tries this first; otherwise falls back to renderMain. Shared presets and tabs keep their existing flow.
+- **Measured:** PoE2 Mobalytics build (4 versions), reloaded then first switch/cycle 347/253/306/203 ms (cold load of each version), following warm switches 30/36/40/28 ms, second 27–34 ms. PoE1 Fubgun guide seven trees: first pass 86–114 ms, second 16–27 ms. Allocated edges 100/111/108/132 (PoE2) and stats 25/26 stayed correct.
+- **Verification:** tests pending.
+
 ## Release 1.0.1226 — version-exact trees, retained stats, faster tree switching
 
 - **Root cause of missing routes:** Mobalytics PoB2 export contained tree specs at versions `0_3`, `0_4`, `0_5`, `1_0`. Only `passive-tree-dots.json` (1_0) was bundled, so `pob-data.passiveTree` silently fell back to 1_0 geometry for earlier versions. Generated per-version layouts from installed PoB2 TreeData for `0_1`–`0_5` and from PoB1 TreeData for `3_25`–`3_28` (new; `3_29` default and `3_30` already existed). Updated both generators to accept the version and write version-suffixed files. Verified the four Mobalytics specs: allocated nodes missing 0 / edges 100,111,108,132 respectively (Tree 1..4).

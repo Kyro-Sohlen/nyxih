@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1227
+
+Released 2026-12-24.
+
+- **Smooth progress-tree switching:** changing the Tree preset now keeps the Builds view and tree canvas in place. It swaps to the cached scene for that tree spec and updates only the allocation-dependent view; the previous full `renderMain` rebuild on every tree switch is gone. Warm switches measured 16–40 ms (was ~0.25–0.5 s).
+
 ## Status: 1.0.1226
 
 Released 2026-12-24.
