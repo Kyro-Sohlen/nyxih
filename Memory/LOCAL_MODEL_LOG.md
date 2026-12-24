@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-24 — Release 1.1.18: single-source pseudo replacement, APT audit
+- **Task / why:** Round 6 — address filter-diff finding single-source pseudo parity; begin APT PoE1 audit.
+- **Changed:** client.js EE2_SINGLE_SOURCE_PSEUDO set for PoE2 (11 pseudo rules; excludes attack speed/phys); alwaysAggregate includes it. Updated mod-query single-life test to expect pseudo total life; full suite 791. Docs record APT audit six findings. Live dictionary refreshed 9517→9520, rebuilt DB.
+- **Verified:** 791/791 tests, audit 129/129, validate 2/31, live 9520/9520+18459/18459, CI 51484861251 success, setup 183,146,469 SHA matches latest.yml, portable 166,661,074, blockmap 192,496; local 183,131,520 installed 1.1.18.0; packaged client/DB match; smoke first try SMOKE_OK Price269/57.
+- **Commit / push:** release **`bbf93cc0`**, tag **`v1.1.18`**, pushed; record follows.
+- **Open next:** remaining filter findings (extra pseudo rules, per-element pseudos, optionized OR, roll defaults) plus APT differences; 27 unresolved wordings; deeper tablet live.
+
 ## 2026-12-24 — Release 1.1.17: classless Meta Skill Gem parsing
 - **Task / why:** Round 5 — close parser-diff finding for `Rarity: Gem` clipboard without Item Class.
 - **Changed:** item-parser.js infers `Meta Skill Gems`, includes rarity gem in isGem so Level parsed, skips mod parsing for classless gem descriptions. Test added (gemLevel14, no bogus mod, category gem.metagem). Audit open finding marked resolved.

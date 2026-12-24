@@ -1,9 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.1.17** — published 2026-12-24 01:32:52 UTC; release commit **`a5ef421b`**, annotated tag **`v1.1.17`**. CI run **51482542899** succeeded.
-**Published assets:** `Nyxih-1.1.17-setup.exe` **183,145,558 bytes**, `Nyxih-1.1.17-portable.exe` **166,660,965 bytes**, blockmap 192,474, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.17>.
-**Installed app:** **1.1.17.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.17-setup.exe` (183,130,597 bytes). Fresh-profile smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 266/53 ms; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.1.18** — published 2026-12-24 01:48:25 UTC; release commit **`bbf93cc0`**, annotated tag **`v1.1.18`**. CI run **51484861251** succeeded.
+**Published assets:** `Nyxih-1.1.18-setup.exe` **183,146,469 bytes**, `Nyxih-1.1.18-portable.exe` **166,661,074 bytes**, blockmap 192,496, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.18>.
+**Installed app:** **1.1.18.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.18-setup.exe` (183,131,520 bytes). Fresh-profile smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 269/57 ms; state restored, Regex byte-identical.
+
+## 2026-12-24 — Release 1.1.18: single-source pseudo replacement, APT audit
+
+- PoE2 `groupFilters` now always replaces single matching sources for EE2 pseudo list (life/mana/ES/strength/dex/int/all attr/inc ES/movement/total ele res/total chaos res). Attack speed and phys remain multi-source. Updated existing Life regression (single explicit +37 => pseudo total life37, pseudo true); full suite stays 791.
+- Live dict bumped 9517→9520 (+3 official), rebuilt PoE2 DB. Docs current count 9520/9520.
+- **APT PoE1 read-only audit (no code fixes yet)** recorded in docs/EE2_PARITY_AUDIT.md: rare default should use pseudo preset not T1–2 exact; total Chaos pseudo default (except single crafted); APT 10% roll vs Nyxih 5%; unique formula 10% range width; merged stat-wording OR/div_by_100 etc; unique preset Variant/hiding. All reproduced offline except #6 source-traced. Need reconcile EE2 vs APT policies.
+- **Verified:** 791/791 tests, audit 129/129, validate 2/31, live 9520/9520 + 18459/18459; CI 51484861251; setup 183,146,469 SHA matches latest.yml; local 183,131,520 installed 1.1.18.0; packaged client/DB match; smoke first try `SMOKE_OK`, 0 renderer errors; state restored.
 
 ## 2026-12-24 — Release 1.1.17: classless Meta Skill Gem parsing
 
