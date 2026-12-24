@@ -296,7 +296,7 @@ function registerIpc(ctx) {
   });
 
   ipcMain.handle('nyxih:pob:gem-info', (_event, payload = {}) => gemInfo(payload.game));
-  ipcMain.handle('nyxih:pob:passive-tree', (_event, payload = {}) => passiveTree(payload.game));
+  ipcMain.handle('nyxih:pob:passive-tree', (_event, payload = {}) => passiveTree(payload.game, payload.version));
   ipcMain.handle('nyxih:pob:tree-art', (_event, payload = {}) => treeArt(payload.game));
 
   const scanPobFolders = ({ includeManual = true } = {}) => {

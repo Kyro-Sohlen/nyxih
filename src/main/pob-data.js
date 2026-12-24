@@ -34,9 +34,12 @@ function gemInfo(game = 'poe2') {
   return { ok: true, game: normalizedGame, gems };
 }
 
-function passiveTree(game = 'poe2') {
+function passiveTree(game = 'poe2', treeVersion = '') {
   const normalizedGame = game === 'poe1' ? 'poe1' : 'poe2';
-  const tree = readManifest(normalizedGame, 'passive-tree-dots.json');
+  const safeVersion = String(treeVersion || '').replace(/[^0-9a-zA-Z_]/g, '');
+  const tree =
+    (safeVersion && readManifest(normalizedGame, `passive-tree-dots-${safeVersion}.json`)) ||
+    readManifest(normalizedGame, 'passive-tree-dots.json');
   if (!tree) {
     return { ok: false, game: normalizedGame, message: 'Passive node details are unavailable.' };
   }

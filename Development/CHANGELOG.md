@@ -7,7 +7,10 @@
   `data/poe1/passive-tree-dots.json` and `tree-art.json`/`src/renderer/assets/tree-poe1`
   from PoB Community `3_29`: 2,915 nodes, 2,856 connectors (was 2,808/2,748;
   107 missing nodes, 61 moved nodes). The live Pconc preview now renders
-  connected allocated paths; smoke dataset checks updated.
+  connected allocated paths; smoke dataset checks updated. Also added
+  version-aware loading and `passive-tree-dots-3_30.json` (2,909 nodes /
+  2,856 connectors) generated from PoB's newer Lua table format; `3_30`
+  reuses the 3_29 art sheets for now (3,441/3,469 icons resolve).
 - **PoE1 zoom/first-paint lag:** `buildTreeWorldCache` now caps its world
   bitmap at 16M pixels (the fitted PoE1 zoom was allocating ~38M pixels /
   150MB at a maximized window).
@@ -20,10 +23,12 @@
   `#222527`, top `#25282b`, text `#b4b7b8`, muted `#919596`, faint `#6f7375`,
   title `#d4caa7`, button `#2c3032`, borders `#34383a`/`#5a6062`; glow1
   `#7b878b`, glow2 `#4a5154`.
-- **Verification:** targeted theme/tree/library tests passed; source build
-  viewed through the real Builds window (Pconc: 2,366 visible nodes, 74
-  allocated, 66 allocated edges, background on). Final full gates and release
-  record pending.
+- **Verification:** 829/829 tests (including new folder persistence and 3_30
+  assertions), overlay 129, validate 2/31, notes checker OK, diff clean.
+  Source smoke `SMOKE_OK` with Weathered Stone (96 captures, 0 renderer errors,
+  price 227/39 ms). Source Builds window inspected live (Pconc: 2,366 visible
+  nodes, 74 allocated, 66 allocated edges, background on). Release record
+  pending.
 
 ## Release 1.0.1215 — truly neutral Weathered Stone
 

@@ -8,7 +8,7 @@
 
 ## 1.0.1216 highlights (2026-12-24)
 
-- **PoE1 passive tree fixed:** regenerated `data/poe1/passive-tree-dots.json` and `tree-art.json` from Path of Building's 3_29 TreeData — the 3_27 layout was missing 107 nodes, had 61 moved nodes and dropped newer links. 2,915 nodes / 2,856 connectors now resolve. The world-cache bitmap is capped at 16M pixels to stop the PoE1 zoom/first-paint stall. The tall tree summary card is now a compact 36px strip.
+- **PoE1 passive tree fixed:** regenerated `data/poe1/passive-tree-dots.json` and `tree-art.json` from Path of Building's 3_29 TreeData — the 3_27 layout was missing 107 nodes, had 61 moved nodes and dropped newer links. 2,915 nodes / 2,856 connectors now resolve. Version-aware loading also adds TreeData 3_30 (`passive-tree-dots-3_30.json`, 2,909 nodes / 2,856 connectors; 3_29 art reused for the handful of new icons). The world-cache bitmap is capped at 16M pixels to stop the PoE1 zoom/first-paint stall. The tall tree summary card is now a compact 36px strip.
 - **Builds folder workflow:** **Locate folder** opens a directory picker (accepts the Builds folder or its parent), remembers the chosen folder, and scans it. **Auto-detect** reruns default/community discovery, and the usual `Documents\Path of Building\Builds` / `Documents\Path of Building (PoE2)\Builds` paths are shown inline.
 - **Weathered Stone slightly lifted:** bg `#0b0d0e`, panels `#151718`, elevated `#222527`, text `#b4b7b8`, muted `#919596`, title `#d4caa7`; borders/buttons lifted to match. Still neutral grey + muted old gold.
 

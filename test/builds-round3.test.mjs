@@ -88,6 +88,15 @@ test('PoE1 ships the full PoB/GGG passive tree design: art sheets, class backgro
   assert.equal(poe2.connectorAssets.CharacterAscendancyLineConnectorActive.width > 0, true);
   const maxEdge2 = Math.max(...tree2.edges.map(([a, b]) => Math.hypot(byId2.get(a)[1] - byId2.get(b)[1], byId2.get(a)[2] - byId2.get(b)[2])));
   assert.ok(maxEdge2 < 3500, `no old 22,000-unit garbage connectors (max ${maxEdge2})`);
+
+  const tree30 = json('data/poe1/passive-tree-dots-3_30.json');
+  assert.equal(tree30.treeVersion, '3_30');
+  assert.equal(tree30.nodes.length, 2909, '3_30 visible nodes');
+  assert.equal(tree30.edges.length, 2856, '3_30 connectors');
+  assert.equal(tree30.nodes.filter((node) => tree30.kinds[node[3]] === 'ascendancy-start').length, 37);
+  assert.equal(tree30.nodes.filter((node) => tree30.kinds[node[3]] === 'class-start').length, 7);
+  const byId30 = new Map(tree30.nodes.map((node) => [node[0], node]));
+  assert.equal(tree30.edges.some(([a, b]) => Math.hypot(byId30.get(a)[1] - byId30.get(b)[1], byId30.get(a)[2] - byId30.get(b)[2]) > 3000), false);
 });
 
 test('PoE1 flask sheets are composited into the real in-game bottle and resolved locally', async () => {

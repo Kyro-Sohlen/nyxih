@@ -4,7 +4,14 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const { scanPobLibrary, readPobLibraryBuild, settingsBuildPath } = await import(
+const {
+  scanPobLibrary,
+  readPobLibraryBuild,
+  settingsBuildPath,
+  rememberManualBuildPath,
+  rememberManualExe,
+  manualBuildPaths
+} = await import(
   '../src/main/pob-library.js'
 );
 const XML = '<?xml version="1.0"?><PathOfBuilding2><Build level="90" className="Monk"></Build></PathOfBuilding2>';
@@ -115,6 +122,44 @@ test('Settings.xml parser handles missing Misc/buildPath without throwing', () =
     put(file, '<PathOfBuilding2><Misc /></PathOfBuilding2>');
     assert.equal(settingsBuildPath(file), '');
     assert.equal(settingsBuildPath(path.join(root, 'missing.xml')), '');
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('manual Builds folder is remembered, scanned directly, and excluded from Auto-detect', async () => {
+  const root = tempRoot();
+  try {
+    const userDataDir = path.join(root, 'userdata');
+    const custom = path.join(root, 'My PoB Builds');
+    put(path.join(custom, 'Folder Build.xml'), XML);
+    rememberManualBuildPath(userDataDir, custom);
+    rememberManualExe(userDataDir, path.join(root, 'Path of Building.exe'));
+    assert.deepEqual(manualBuildPaths(userDataDir), [custom]);
+    const scanned = await scanPobLibrary({
+      documentsDir: '',
+      userDataDir,
+      appDataDir: '',
+      localAppDataDir: '',
+      detectRunning: false,
+      manualExePaths: [],
+      runningExePaths: []
+    });
+    assert.equal(scanned.builds.some((build) => build.label === 'Folder Build'), true);
+    assert.equal(scanned.sources.some((source) => source.label === 'Selected builds folder'), true);
+    assert.equal(scanned.sources.some((source) => source.manual), true);
+    const auto = await scanPobLibrary({
+      documentsDir: '',
+      userDataDir,
+      appDataDir: '',
+      localAppDataDir: '',
+      detectRunning: false,
+      includeManual: false,
+      manualExePaths: [],
+      runningExePaths: []
+    });
+    assert.equal(auto.sources.length, 0);
+    assert.equal(auto.builds.length, 0);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }

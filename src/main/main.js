@@ -10561,7 +10561,8 @@ let priceTrapOk = false;
           buildsPobAuto.hasBigTitle === false &&
           buildsPobAuto.singleLine &&
           buildsPobAuto.toolbarButtons.includes('Refresh') &&
-          buildsPobAuto.toolbarButtons.includes('Locate PoB') &&
+          buildsPobAuto.toolbarButtons.includes('Locate folder') &&
+          buildsPobAuto.toolbarButtons.includes('Auto-detect') &&
           buildsPobAuto.toolbarButtons.includes('Import build') &&
           buildsPobAuto.savedOptions >= 2 &&
           !buildsPobAuto.hasSavedList &&

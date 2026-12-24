@@ -941,19 +941,31 @@ const TREE_KIND_NAMES = [
 
 function hydrateTreeData(build) {
   const game = build?.data?.game === 'poe1' ? 'poe1' : 'poe2';
-  if (treeDataCache.has(game) || treeDataPending.has(game)) return;
+  const version = String(currentTreeSpec(build?.data || {})?.treeVersion || '');
+  const cacheKey = treeDataCacheKey(game, version);
+  if (treeDataCache.has(cacheKey) || treeDataPending.has(cacheKey)) return;
   const task = (async () => {
     try {
-      const result = await window.nyxih?.pobPassiveTree?.({ game });
-      treeDataCache.set(game, result?.ok && Array.isArray(result.nodes) ? result : null);
+      const result = await window.nyxih?.pobPassiveTree?.({ game, version });
+      treeDataCache.set(cacheKey, result?.ok && Array.isArray(result.nodes) ? result : null);
     } catch {
-      treeDataCache.set(game, null);
+      treeDataCache.set(cacheKey, null);
     } finally {
-      treeDataPending.delete(game);
-      if (selectedBuild()?.data?.game === game && state.tab === 'tree') renderMain();
+      treeDataPending.delete(cacheKey);
+      if (treeDataKeyFor(selectedBuild()) === cacheKey && state.tab === 'tree') renderMain();
     }
   })();
-  treeDataPending.set(game, task);
+  treeDataPending.set(cacheKey, task);
+}
+
+function treeDataCacheKey(game, version) {
+  const safeVersion = String(version || '').replace(/[^a-zA-Z0-9_]/g, '');
+  return safeVersion ? `${game}:${safeVersion}` : game;
+}
+
+function treeDataKeyFor(build) {
+  const game = build?.data?.game === 'poe1' ? 'poe1' : 'poe2';
+  return treeDataCacheKey(game, currentTreeSpec(build?.data || {})?.treeVersion || '');
 }
 
 function treeSummaryHtml(build, spec) {
@@ -979,12 +991,13 @@ function renderTreeDotsView(build) {
   const spec = currentTreeSpec(data);
   if (!spec) return '<div class="pb-empty-note">This build has no passive tree spec.</div>';
   const game = data.game === 'poe1' ? 'poe1' : 'poe2';
-  if (!treeDataCache.has(game)) {
+  const cacheKey = treeDataCacheKey(game, spec.treeVersion);
+  if (!treeDataCache.has(cacheKey)) {
     void hydrateTreeData(build);
     return `<div class="pb-tree-top"><div class="pb-tree-cards">${treeSummaryHtml(build, spec)}</div></div>
       <div class="pb-tree-loading">Loading passive node map…</div>`;
   }
-  const tree = treeDataCache.get(game);
+  const tree = treeDataCache.get(cacheKey);
   if (!tree) return '<div class="pb-empty-note">The passive node map for this game is unavailable.</div>';
 
   const bounds = tree.bounds || { minX: -1, minY: -1, maxX: 1, maxY: 1 };
@@ -1195,10 +1208,11 @@ function renderTree(build) {
   const spec = currentTreeSpec(data);
   if (!spec) return '<div class="pb-empty-note">This build has no passive tree spec.</div>';
   const game = data.game === 'poe1' ? 'poe1' : 'poe2';
+  const cacheKey = treeDataCacheKey(game, spec.treeVersion);
   if (treeArtFailedGames.has(game)) return renderTreeDotsView(build);
-  const tree = treeDataCache.get(game);
+  const tree = treeDataCache.get(cacheKey);
   if (!tree) {
-    if (!treeDataCache.has(game)) void hydrateTreeData(build);
+    if (!treeDataCache.has(cacheKey)) void hydrateTreeData(build);
     return renderTreeLoadingView(build, spec, 'Loading passive tree art…');
   }
   const art = treeArtManifests.get(game);
@@ -1348,7 +1362,7 @@ function wireTree(build) {
     return;
   }
   const game = build?.data?.game === 'poe1' ? 'poe1' : 'poe2';
-  const tree = treeDataCache.get(game);
+  const tree = treeDataCache.get(treeDataKeyFor(build));
   if (!tree) {
     treeRuntime = null;
     return;
@@ -1461,7 +1475,7 @@ function wireTreeArt(build) {
   const canvas = byId('pb-tree-art');
   const game = build?.data?.game === 'poe1' ? 'poe1' : 'poe2';
   const art = treeArtManifests.get(game);
-  const tree = treeDataCache.get(game);
+  const tree = treeDataCache.get(treeDataKeyFor(build));
   if (!canvas || !art || !tree) {
     treeRuntime = null;
     return;

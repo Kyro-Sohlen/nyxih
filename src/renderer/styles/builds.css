@@ -272,7 +272,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .pb-pob-picker { flex: 1 1 300px; width: auto; min-width: 200px; max-width: 360px; }
 .pb-pob-picker .pb-select-trigger { height: 30px; color: var(--title); font-size: 15px; font-weight: 600; }
 .pb-pobbar .pb-btn { flex: none; height: 30px; padding: 0 9px; }
-.pb-pob-hint { flex: 1 1 180px; min-width: 0; overflow: hidden; color: var(--muted); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.pb-pob-hint { display: flex; flex: 1 1 180px; align-items: center; height: 30px; min-width: 0; overflow: hidden; color: var(--muted); font-size: 13px; line-height: 30px; text-overflow: ellipsis; white-space: nowrap; }
 .pb-build-meta { align-items: center; }
 .pb-build-meta .pb-build-sub { margin-top: 0; }
 
