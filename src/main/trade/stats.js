@@ -82,6 +82,18 @@ function loadAptMatcherWordings() {
   return aptMatcherWordingsCache;
 }
 
+let aptNegatedPolarityWordingsCache = null;
+function loadAptNegatedPolarityWordings() {
+  if (aptNegatedPolarityWordingsCache) return aptNegatedPolarityWordingsCache;
+  try {
+    aptNegatedPolarityWordingsCache =
+      require('./apt-negated-polarity-wordings.json').entries || {};
+  } catch {
+    aptNegatedPolarityWordingsCache = {};
+  }
+  return aptNegatedPolarityWordingsCache;
+}
+
 // APT uses these alternate wordings for an official stat whose text differs;
 // generic matching otherwise picks another similar line. Verified by the
 // all-APT-matcher probe (12,881 concrete matcher/type cases).
@@ -1402,6 +1414,17 @@ function resolveMod(mod, index, prefer = null, options = {}) {
     }
   }
   if (options.game !== 'poe2') {
+    // APT's reduced/removes/lose alternate wordings that collide with another
+    // official template. The table stores the official opposite-polarity text,
+    // so the normal group.negated path supplies the sign exactly once.
+    const polarityAlt = loadAptNegatedPolarityWordings()[normalizeText(mod.text)];
+    if (polarityAlt) {
+      const type =
+        [requestedType, ...preferred].find((candidate) => polarityAlt.ids[candidate]) ||
+        Object.keys(polarityAlt.ids)[0];
+      const id = type ? polarityAlt.ids[type] : null;
+      if (id) return finish({ id, text: polarityAlt.text, type, confidence: 'exact' });
+    }
     const aptMatcher = loadAptMatcherWordings()[normalizeText(mod.text)];
     if (aptMatcher) {
       const type =
