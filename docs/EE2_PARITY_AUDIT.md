@@ -200,6 +200,15 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   additional/fewer Curses ±1). The EE2 matcher probe is now **37 unresolved
   strings out of 5,491**.
 
+- **Wording follow-up (1.1.14):** added 9 exact wordings (wind-ground variants,
+  Opening Blows full official text, flask no-charge text, damage-of-enemies
+  luck). The matcher probe is down to **28 unresolved of 5,491**: **8 have no
+  trade stat in EE2 at all** (3 grant-skill lines and 5 logbook-faction
+  labels), leaving **20 with a trade target** (12 jewel-color socket options,
+  4 multi-placeholder wind-chance lines, and 4 exotic local/unique lines).
+  Tablet live validation: the rare Ritual sample's exact-roll request returned
+  0, while individual filters returned thousands and widen level 1 returned 21.
+
 ## Open parity gaps after this audit
 
 - **Default selection now follows the reference exact policy for rare/magic

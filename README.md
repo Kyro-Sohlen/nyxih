@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.1.14
+
+Released 2026-12-24.
+
+- **Final wording-alias batch:** added wind-ground, Opening Blows, flask no-charge and damaged-enemy luck wordings. The matcher probe is down to **28 unresolved** (8 have no trade stat at all; 20 remain). Tablet widening validated live: exact roll sample 0 listings, widen level 1 returns 21.
+
 ## Status: 1.1.13
 
 Released 2026-12-24.

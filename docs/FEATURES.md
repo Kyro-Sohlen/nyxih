@@ -1,10 +1,18 @@
 # Nyxih — Features
 
-**Status:** current as of 1.1.13 (2026-12-24)
+**Status:** current as of 1.1.14 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.1.14 highlights (2026-12-24)
+
+- **Wording aliases:** 9 exact templates (wind-ground variants, Opening Blows,
+  flask no-charge, damage-of-enemies luck) added; matcher probe now 28
+  unresolved, 8 without any trade stat.
+- **Tablet live validation:** exact roll filters return a narrow market; the
+  widen step returns results (sample: 0 exact → 21 at widen level 1).
 
 ## 1.1.13 highlights (2026-12-24)
 

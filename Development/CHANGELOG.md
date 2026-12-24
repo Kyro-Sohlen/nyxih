@@ -1,5 +1,19 @@
 # Changelog
 
+## Release 1.1.14 — wording follow-up and tablet widening check
+
+- Extended positive wording aliases to 155 with 9 exact lines: six wind-ground
+  variants, Opening Blows official text, flask no-charge wording and
+  damage-of-enemies luck wording.
+- EE2 matcher probe: **28 unresolved of 5,491**, of which 8 have no trade stat
+  at all (3 grant-skill lines, 5 logbook-faction labels), leaving **20 with a
+  trade target** (12 jewel-color options, 4 multi-placeholder wind chances and
+  4 exotic local/unique lines).
+- Live tablet validation: individual rare Ritual Tablet roll filters returned
+  thousands; the exact combined sample returned 0 at widen 0 and **21** at
+  widen level 1, confirming the explicit widening fallback.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.1.13 — second wording alias batch
 
 - Extended `positive-wording-aliases.json` from 113 to **146** entries (33

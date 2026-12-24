@@ -582,5 +582,41 @@
   [
     "#% of your current Energy Shield is added to your Armour for\ndetermining your Physical Damage Reduction from Armour",
     "Your current Energy Shield is added to your Armour for\ndetermining your Physical Damage Reduction from Armour"
+  ],
+  [
+    "Damage of Enemies Hitting you is Lucky while you are on Low Life",
+    "Damage of Enemies Hitting you is Unlucky while you are on Low Life"
+  ],
+  [
+    "Freezes targets with Opening Blows",
+    "Freezes targets with Opening Blows, no more than once per enemy"
+  ],
+  [
+    "Requires no charge to use",
+    "Requires no charge to use\nCannot be used more than once per second"
+  ],
+  [
+    "Wind Skills which can be boosted by Elemental Ground Surfaces count\nas being boosted by Ignited Ground",
+    "Wind Skills which can be boosted by Elemental Ground Surfaces count\nas being boosted by Chilled Ground"
+  ],
+  [
+    "Wind Skills which can be boosted by Elemental Ground Surfaces count\nas being boosted by Shocked Ground",
+    "Wind Skills which can be boosted by Elemental Ground Surfaces count\nas being boosted by Chilled Ground"
+  ],
+  [
+    "Wind Skills which can be boosted by Elemental Ground Surfaces count\nas being boosted by Ignited and Chilled Ground",
+    "Wind Skills which can be boosted by Elemental Ground Surfaces count\nas being boosted by Chilled Ground"
+  ],
+  [
+    "Wind Skills which can be boosted by Elemental Ground Surfaces count\nas being boosted by Shocked and Chilled Ground",
+    "Wind Skills which can be boosted by Elemental Ground Surfaces count\nas being boosted by Chilled Ground"
+  ],
+  [
+    "Wind Skills which can be boosted by Elemental Ground Surfaces count\nas being boosted by Ignited and Shocked Ground",
+    "Wind Skills which can be boosted by Elemental Ground Surfaces count\nas being boosted by Chilled Ground"
+  ],
+  [
+    "Wind Skills which can be boosted by Elemental Ground Surfaces count\nas being boosted by Ignited, Shocked, and Chilled Ground",
+    "Wind Skills which can be boosted by Elemental Ground Surfaces count\nas being boosted by Chilled Ground"
   ]
 ]
