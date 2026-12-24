@@ -16,6 +16,8 @@ import { orbitAngleRadians } from './passive-tree-orbit.js';
 const STORAGE_KEY = 'nyxih.pobBuilds.v1';
 const SELECTED_KEY = 'nyxih.pobBuilds.selected';
 const LAST_POB_KEY = 'nyxih.pobLibrary.lastSelected';
+const BUILD_GAME_KEY = 'nyxih.pobBuilds.game';
+const BUILD_GAME_LAST_KEY = 'nyxih.pobBuilds.lastByGame';
 const MAX_BUILDS = 30;
 const statsAutoRefreshTried = new Set();
 
@@ -90,6 +92,14 @@ const STAT_SECTIONS = [
 const state = {
   builds: [],
   selectedId: null,
+  buildGame: (() => {
+    try {
+      const stored = localStorage.getItem(BUILD_GAME_KEY);
+      return stored === 'poe1' || stored === 'poe2' ? stored : '';
+    } catch {
+      return '';
+    }
+  })(),
   tab: 'items',
   itemSetId: null,
   skillSetId: null,
@@ -207,6 +217,10 @@ function loadBuilds() {
   if (!state.builds.some((build) => build.id === state.selectedId)) {
     state.selectedId = state.builds[0]?.id || null;
   }
+  if (!state.buildGame && !readLastPobSelection()) {
+    const selected = state.builds.find((build) => build.id === state.selectedId);
+    if (selected) state.buildGame = buildGameOf(selected);
+  }
 }
 
 function persistBuilds() {
@@ -227,8 +241,23 @@ function persistSelected() {
 }
 
 function selectedBuild() {
-  if (state.pobCurrent) return state.pobCurrent;
-  return state.builds.find((build) => build.id === state.selectedId) || null;
+  const build = state.pobCurrent || state.builds.find((entry) => entry.id === state.selectedId) || null;
+  if (build && state.buildGame && buildGameOf(build) !== state.buildGame) return null;
+  return build;
+}
+
+function buildGameOf(build) {
+  return (build?.data?.game || build?.game) === 'poe1' ? 'poe1' : 'poe2';
+}
+
+function rememberBuildGame(game) {
+  if (game !== 'poe1' && game !== 'poe2') return;
+  state.buildGame = game;
+  try {
+    localStorage.setItem(BUILD_GAME_KEY, game);
+  } catch {
+    /* preference is optional */
+  }
 }
 
 function gameLabel(game) {
@@ -463,7 +492,9 @@ function buildHeader(build) {
 
 function renderSourceBar() {
   const sources = Array.isArray(state.pobSources) ? state.pobSources : [];
-  const builds = Array.isArray(state.pobBuilds) ? state.pobBuilds : [];
+  const currentGame = state.buildGame || 'poe2';
+  const builds = (Array.isArray(state.pobBuilds) ? state.pobBuilds : [])
+    .filter((build) => buildGameOf(build) === currentGame);
   const groups = [];
   let selectedLabel = '';
   for (const source of sources) {
@@ -480,9 +511,10 @@ function renderSourceBar() {
         .join('')}</optgroup>`
     );
   }
-  if (state.builds.length) {
+  const localBuilds = state.builds.filter((build) => buildGameOf(build) === currentGame);
+  if (localBuilds.length) {
     groups.push(
-      `<optgroup label="Imported into Nyxih">${state.builds
+      `<optgroup label="Imported into Nyxih">${localBuilds
         .map((build) => {
           const value = `local:${build.id}`;
           const selected = !state.pobCurrent && state.selectedId === build.id;
@@ -496,7 +528,11 @@ function renderSourceBar() {
     ? groups.join('')
     : '<option value="">No saved Path of Building builds found</option>';
   if (!selectedLabel) selectedLabel = groups.length ? 'Choose a build' : 'No saved Path of Building builds found';
-  return `<section class="pb-pobbar" aria-label="Build chooser">
+  const gameTabs = `<nav class="pb-game-tabs" role="tablist" aria-label="Game libraries">
+    <button type="button" role="tab" data-build-game="poe1" aria-selected="${currentGame === 'poe1'}" class="${currentGame === 'poe1' ? 'is-active' : ''}">Path of Exile 1</button>
+    <button type="button" role="tab" data-build-game="poe2" aria-selected="${currentGame === 'poe2'}" class="${currentGame === 'poe2' ? 'is-active' : ''}">Path of Exile 2</button>
+  </nav>`;
+  return `${gameTabs}<section class="pb-pobbar" aria-label="${esc(gameLabel(currentGame))} build chooser">
     <div class="pb-pob-picker pb-select-control">
       <select class="pb-select pb-pob-select pb-select-native" id="pb-pob-select" aria-label="Build picker"${
         groups.length ? '' : ' disabled'
@@ -511,7 +547,7 @@ function renderSourceBar() {
     <button class="pb-btn" type="button" data-pob-refresh title="Rescan Path of Building folders">Refresh</button>
     <button class="pb-btn" type="button" data-pob-locate title="Choose the Path of Building Builds folder">Locate folder</button>
     <button class="pb-btn" type="button" data-pob-auto title="Find the default Path of Building build folders again">Auto-detect</button>
-    <span class="pb-pob-hint" title="Default build folders">(usually Documents\\Path of Building\\Builds · Documents\\Path of Building (PoE2)\\Builds)</span>
+    <span class="pb-pob-hint" title="Build folders for this game">${currentGame === 'poe1' ? 'Path of Building · PoE 1 builds only' : 'Path of Building (PoE2) · PoE 2 builds only'}</span>
     <button class="pb-btn pb-btn-accent" id="pb-import-open" type="button" data-open-import title="Import a build code or web link">Import build</button>
   </section>`;
 }
@@ -1124,7 +1160,7 @@ function treeArtFilesFor(build, manifest) {
   const poe1UsedSheets = new Set([
     'background', 'normalActive', 'normalInactive', 'notableActive', 'notableInactive',
     'keystoneActive', 'keystoneInactive', 'mastery', 'masteryInactive', 'masteryActiveSelected', 'line',
-    'ascendancy', 'startNode', 'groupBackground', 'frame'
+    'ascendancy', 'startNode', 'groupBackground', 'frame', 'jewel'
   ]);
   for (const [sheetName, sheet] of Object.entries(manifest?.sheets || {})) {
     if (game === 'poe1' && !poe1UsedSheets.has(sheetName) && !/bloodline/i.test(sheetName)) continue;
@@ -1142,6 +1178,9 @@ function treeArtFilesFor(build, manifest) {
   if (game === 'poe1') {
     for (const connector of Object.values(manifest?.legacyConnectors || {})) {
       if (connector?.file && !files.includes(connector.file)) files.push(connector.file);
+    }
+    for (const file of Object.values(manifest?.jewelRings || {})) {
+      if (file && !files.includes(file)) files.push(file);
     }
   }
   return files;
@@ -1466,6 +1505,50 @@ const TREE_ART_FRAMES = [
   { allocated: 'PSSkillFrameActive', normal: 'PSSkillFrame' }
 ];
 
+// PoB's Modules/Data.lua jewelRadii["3_16"] (used for 3_29/3_30).
+// Index 0..4 are the fixed labelled radii; 5..9 are the five Variable-ring
+// suffixes (Small Ring, Medium Ring, ... Massive Ring) in Tooltip order.
+const POE1_JEWEL_RADIUS_LABELS = ['Small', 'Medium', 'Large', 'Very Large', 'Massive'];
+const POE1_JEWEL_RADII = [
+  { inner: 0, outer: 960 }, { inner: 0, outer: 1440 }, { inner: 0, outer: 1800 },
+  { inner: 0, outer: 2400 }, { inner: 0, outer: 2880 },
+  { inner: 960, outer: 1320 }, { inner: 1320, outer: 1680 }, { inner: 1680, outer: 2040 },
+  { inner: 2040, outer: 2400 }, { inner: 2400, outer: 2880 }
+];
+
+function poe1JewelInfo(raw) {
+  const text = String(raw || '').replace(/\r/g, '');
+  if (!text) return null;
+  const summary = summarizePobItem(text);
+  const baseType = String(summary.baseType || '');
+  let socketOverlay = null;
+  if (baseType === 'Crimson Jewel') socketOverlay = 'JewelSocketActiveRed';
+  else if (baseType === 'Viridian Jewel') socketOverlay = 'JewelSocketActiveGreen';
+  else if (baseType === 'Cobalt Jewel') socketOverlay = 'JewelSocketActiveBlue';
+  else if (baseType === 'Prismatic Jewel') socketOverlay = 'JewelSocketActivePrismatic';
+  else if (baseType === 'Timeless Jewel') socketOverlay = 'JewelSocketActiveLegion';
+  else if (baseType === 'Large Cluster Jewel') socketOverlay = 'JewelSocketActiveAltPurple';
+  else if (baseType === 'Medium Cluster Jewel') socketOverlay = 'JewelSocketActiveAltBlue';
+  else if (baseType === 'Small Cluster Jewel') socketOverlay = 'JewelSocketActiveAltRed';
+  const radiusLabel = (/^Radius:\s*(.+?)\s*$/mi.exec(text) || [])[1] || '';
+  let radiusIndex = POE1_JEWEL_RADIUS_LABELS.indexOf(radiusLabel);
+  if (radiusIndex < 0 && radiusLabel === 'Variable') {
+    const ringName = (/Only affects Passives in (Small|Medium|Large|Very Large|Massive) Ring/i.exec(text) || [])[1] || '';
+    const suffixIndex = POE1_JEWEL_RADIUS_LABELS.indexOf(ringName);
+    if (suffixIndex >= 0) radiusIndex = 5 + suffixIndex;
+  }
+  const impossibleEscapeKeystones = summary.name === 'Impossible Escape'
+    ? [...text.matchAll(/Passive Skills in Radius of ([^\n]+?) can be Allocated/g)].map((m) => m[1].trim())
+    : [];
+  return {
+    title: summary.name,
+    baseType,
+    socketOverlay,
+    radiusIndex,
+    impossibleEscapeKeystones
+  };
+}
+
 function treeArtNodeScreenRect(entry) {
   if (!treeRuntime?.canvas) return null;
   const rect = treeRuntime.canvas.getBoundingClientRect();
@@ -1757,6 +1840,49 @@ function wireTreeArt(build) {
   }
   const nodeByHash = new Map();
   for (const entry of entries) nodeByHash.set(entry.hash, entry);
+  const jewelRingImages = {};
+  const jewelRadiusDraws = [];
+  if (isPoe1) {
+    for (const [name, file] of Object.entries(art.jewelRings || {})) {
+      jewelRingImages[name] = imageFor(file);
+    }
+    for (const jewel of spec?.jewels || []) {
+      const entry = nodeByHash.get(Number(jewel.nodeId));
+      const info = poe1JewelInfo(jewel.raw);
+      if (!entry || !info) continue;
+      if (entry.allocated && info.socketOverlay) {
+        const sprite = art.sheets.jewel?.sprites?.[info.socketOverlay] || null;
+        if (sprite && imagesBySheet.jewel) {
+          entry.jewelOverlaySprite = sprite;
+          entry.jewelOverlayImage = imagesBySheet.jewel;
+        }
+      }
+      if (!entry.allocated || info.radiusIndex < 0) continue;
+      const radius = POE1_JEWEL_RADII[info.radiusIndex];
+      if (!radius) continue;
+      if (info.impossibleEscapeKeystones.length) {
+        const drawn = new Set();
+        for (const keystoneName of info.impossibleEscapeKeystones) {
+          for (const keystone of entries) {
+            if (keystone.kind !== 2 || drawn.has(keystone.index)) continue;
+            if (String(keystone.node[4] || '').toLowerCase() !== keystoneName.toLowerCase()) continue;
+            drawn.add(keystone.index);
+            jewelRadiusDraws.push({
+              x: keystone.x, y: keystone.y,
+              outer: radius.outer * scale,
+              inner: 150 * scale
+            });
+          }
+        }
+      } else {
+        jewelRadiusDraws.push({
+          x: entry.x, y: entry.y,
+          outer: radius.outer * scale,
+          inner: radius.inner * scale * 1.06
+        });
+      }
+    }
+  }
   const edgePath = new Path2D();
   const allocatedPath = new Path2D();
   const addEdge = (path, fromIndex, toIndex, connectionOrbit) => {
@@ -2017,6 +2143,8 @@ function wireTreeArt(build) {
     centerBackground,
     ascendPortraits,
     groupBackgrounds,
+    jewelRingImages,
+    jewelRadiusDraws,
     ringSprite: art.sheets.groupBackground?.sprites?.BGTreeActive || null
   };
   canvas.dataset.nodes = String(entries.length);
@@ -2024,6 +2152,8 @@ function wireTreeArt(build) {
   canvas.dataset.allocatedEdges = String(allocatedEdgeCount);
   canvas.dataset.iconSprites = String(entries.filter((entry) => entry.iconSprite).length);
   canvas.dataset.masteryArt = String(entries.filter((entry) => entry.activeSprite || (isPoe1 && entry.kind === 3 && entry.iconSprite)).length);
+  canvas.dataset.jewelOverlays = String(entries.filter((entry) => entry.jewelOverlaySprite).length);
+  canvas.dataset.jewelRings = String(jewelRadiusDraws.length);
   canvas.dataset.ascendancyPortraits = String(ascendPortraits.length);
   canvas.dataset.ascendancySelected = String(ascendPortraits.filter((portrait) => portrait.selected).length);
   canvas.dataset.background = backgroundDef ? '1' : '0';
@@ -2878,6 +3008,35 @@ function buildTreeWorldCache(cw, ch) {
   return runtime.worldCache;
 }
 
+function drawPoe1JewelRings(ctx, runtime) {
+  const rings = runtime.jewelRadiusDraws;
+  if (!rings?.length) return;
+  const images = runtime.jewelRingImages || {};
+  const tint = 0.7;
+  const t = performance.now() * 0.00003;
+  ctx.save();
+  for (const ring of rings) {
+    const layers = [
+      [images.ShadedOuterRing, ring.outer, -0.7],
+      [images.ShadedOuterRingFlipped, ring.outer, 0.7]
+    ];
+    if (ring.inner > 0) {
+      layers.push([images.ShadedInnerRing, ring.inner, -0.7]);
+      layers.push([images.ShadedInnerRingFlipped, ring.inner, 0.7]);
+    }
+    for (const [image, size, angle] of layers) {
+      if (!image?.naturalWidth || !(size > 0)) continue;
+      ctx.save();
+      ctx.globalAlpha = tint;
+      ctx.translate(ring.x, ring.y);
+      ctx.rotate(angle * t);
+      ctx.drawImage(image, -size, -size, size * 2, size * 2);
+      ctx.restore();
+    }
+  }
+  ctx.restore();
+}
+
 function drawTreeArt() {
   const runtime = treeRuntime;
   if (!runtime || runtime.mode !== 'art' || (!runtime._buildingWorld && !runtime.canvas?.isConnected)) return;
@@ -3125,6 +3284,17 @@ function drawTreeArt() {
           frameDim
         );
       }
+      if (entry.jewelOverlaySprite && entry.jewelOverlayImage) {
+        drawTreeArtCrop(
+          ctx,
+          entry.jewelOverlayImage,
+          entry.jewelOverlaySprite,
+          entry.x,
+          entry.y,
+          scale * entry.assetScale,
+          1
+        );
+      }
     } else {
       const frame = entry.isQuestReward ? null : poe2Frame;
       if (frame) {
@@ -3142,6 +3312,7 @@ function drawTreeArt() {
       }
     }
   }
+  drawPoe1JewelRings(ctx, runtime);
   }
   if (!cachedScene) {
     const snapshot = document.createElement('canvas');
@@ -3494,6 +3665,69 @@ function writeLastPobSelection(id) {
   }
 }
 
+function readGameSelectionMap() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(BUILD_GAME_LAST_KEY) || '{}');
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeGameSelection(game, value) {
+  if (game !== 'poe1' && game !== 'poe2') return;
+  try {
+    const map = readGameSelectionMap();
+    if (value) map[game] = value;
+    else delete map[game];
+    localStorage.setItem(BUILD_GAME_LAST_KEY, JSON.stringify(map));
+  } catch {
+    /* selection memory is optional */
+  }
+}
+
+function switchBuildGame(game) {
+  if (game !== 'poe1' && game !== 'poe2') return;
+  hideMenu();
+  rememberBuildGame(game);
+  const remembered = readGameSelectionMap()[game] || '';
+  if (remembered.startsWith('local:')) {
+    const id = remembered.slice(6);
+    if (state.builds.some((build) => build.id === id && buildGameOf(build) === game)) {
+      state.pobCurrent = null;
+      state.selectedId = id;
+      persistSelected();
+      resetPresetState(selectedBuild().data);
+      renderAll();
+      return;
+    }
+  }
+  if (remembered.startsWith('pob:')) {
+    const id = remembered.slice(4);
+    if (state.pobBuilds.some((build) => build.id === id && buildGameOf(build) === game)) {
+      void loadPobBuild(id, { silent: true });
+      return;
+    }
+  }
+  const pob = state.pobBuilds.find((build) => buildGameOf(build) === game);
+  if (pob) {
+    void loadPobBuild(pob.id, { silent: true });
+    return;
+  }
+  const local = state.builds.find((build) => buildGameOf(build) === game);
+  if (local) {
+    state.pobCurrent = null;
+    state.selectedId = local.id;
+    persistSelected();
+    resetPresetState(local.data);
+    renderAll();
+    return;
+  }
+  state.pobCurrent = null;
+  renderAll();
+  showToast(`No ${gameLabel(game)} builds found. Import one or locate that game's build folder.`, { tone: 'error', duration: 4200 });
+}
+
 async function loadPobBuild(id, { silent = false } = {}) {
   const build = state.pobBuilds.find((entry) => entry.id === id);
   if (!build) return false;
@@ -3523,6 +3757,8 @@ async function loadPobBuild(id, { silent = false } = {}) {
       pobSourceId: build.sourceId || ''
     };
     state.pobCurrent = entry;
+    rememberBuildGame(buildGameOf(entry));
+    writeGameSelection(buildGameOf(entry), `pob:${id}`);
     resetPresetState(data);
     writeLastPobSelection(id);
     renderAll();
@@ -3555,16 +3791,38 @@ async function refreshPobSources({ initial = false, reloadCurrent = false, prefe
     state.pobSources = Array.isArray(result.sources) ? result.sources : [];
     state.pobBuilds = Array.isArray(result.builds) ? result.builds : [];
     state.pobExePaths = Array.isArray(result.exePaths) ? result.exePaths : [];
+    if (!state.buildGame) {
+      const last = readLastPobSelection();
+      const inferred =
+        state.pobBuilds.find((build) => build.id === last) ||
+        state.pobBuilds[0] ||
+        state.builds[0];
+      rememberBuildGame(inferred ? buildGameOf(inferred) : 'poe1');
+    }
+    if (
+      (initial || preferFirst) &&
+      state.pobBuilds.length &&
+      !state.pobBuilds.some((build) => buildGameOf(build) === state.buildGame)
+    ) {
+      // A fresh/reset library (or a folder that now only has the other
+      // game's files) should land on a populated library rather than the
+      // empty tab remembered from an earlier session.
+      rememberBuildGame(buildGameOf(state.pobBuilds[0]));
+    }
+    const currentGame = state.buildGame;
     const currentId = state.pobCurrent?.pobBuildId;
     if (reloadCurrent && currentId && state.pobBuilds.some((build) => build.id === currentId)) {
       return await loadPobBuild(currentId, { silent: true });
     }
     if (initial || preferFirst || !selectedBuild()) {
       const last = readLastPobSelection();
-      const preferred = state.pobBuilds.find((build) => build.id === last);
+      const preferred = state.pobBuilds.find(
+        (build) => build.id === last && buildGameOf(build) === currentGame
+      );
       if (preferred) return await loadPobBuild(preferred.id, { silent: true });
-      if ((preferFirst || !selectedBuild()) && state.pobBuilds.length) {
-        return await loadPobBuild(state.pobBuilds[0].id, { silent: true });
+      const firstForGame = state.pobBuilds.find((build) => buildGameOf(build) === currentGame);
+      if ((preferFirst || !selectedBuild()) && firstForGame) {
+        return await loadPobBuild(firstForGame.id, { silent: true });
       }
     }
     renderAll();
@@ -4091,6 +4349,8 @@ async function submitImport() {
     state.selectedId = entry.id;
     persistSelected();
     writeLastPobSelection('');
+    rememberBuildGame(buildGameOf(entry));
+    writeGameSelection(buildGameOf(entry), `local:${entry.id}`);
     resetPresetState(data);
     closeImportModal();
     renderAll();
@@ -4104,10 +4364,13 @@ async function submitImport() {
 
 function selectBuild(id) {
   if (!state.builds.some((build) => build.id === id)) return;
+  const build = state.builds.find((entry) => entry.id === id);
   state.pobCurrent = null;
   state.selectedId = id;
   persistSelected();
   writeLastPobSelection('');
+  rememberBuildGame(buildGameOf(build));
+  writeGameSelection(buildGameOf(build), `local:${id}`);
   hideMenu();
   resetPresetState(selectedBuild().data);
   renderAll();
@@ -4152,6 +4415,8 @@ async function updateBuildFromSource(button, { silent = false } = {}) {
     state.pobCurrent = null;
     state.selectedId = updated.id;
     persistSelected();
+    rememberBuildGame(buildGameOf(updated));
+    writeGameSelection(buildGameOf(updated), `local:${updated.id}`);
     resetPresetState(data);
     renderAll();
     if (!silent) showToast(`Updated “${updated.name}” from source.`);
@@ -4219,6 +4484,11 @@ function bindEvents() {
     const nativeSelectTrigger = event.target.closest?.('[data-open-native-select]');
     if (nativeSelectTrigger) {
       openNativeSelect(nativeSelectTrigger);
+      return;
+    }
+    const gameTab = event.target.closest?.('[data-build-game]');
+    if (gameTab) {
+      switchBuildGame(gameTab.dataset.buildGame);
       return;
     }
     const menuAction = event.target.closest?.('[data-menu-action]');
@@ -4461,7 +4731,11 @@ function bindEvents() {
   );
   document.addEventListener(
     'scroll',
-    () => {
+    (event) => {
+      // The build/select menu is itself scrollable. A document-level capture
+      // listener sees its scroll events too; closing the menu here made long
+      // pickers vanish mid-scroll so the next click landed on the page.
+      if (event.target?.closest?.('#pb-menu')) return;
       hideMenu();
       hideArtTip();
     },

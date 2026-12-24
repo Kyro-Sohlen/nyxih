@@ -86,7 +86,7 @@ export function summarizePobItem(raw) {
     !/^(Adds|Grants|Has|You |Skills |Trigger |Allocates |Corrupted)/i.test(second) &&
     !second.includes('%') &&
     !second.includes(':');
-  if (rarity === 'rare' || rarity === 'magic' || rarity === 'unique') {
+  if (rarity === 'rare' || rarity === 'magic' || rarity === 'unique' || rarity === 'relic') {
     return {
       rarity,
       name: firstName,

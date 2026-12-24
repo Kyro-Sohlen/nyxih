@@ -114,6 +114,21 @@ for (const state of ['Normal', 'Intermediate', 'Active']) {
   }
 }
 
+// PoB's allocated-jewel radius rings (blue annuli) are the animated
+// Shaded*Ring images from its Assets folder. They are not in the 3_29
+// jewel-radius atlas that GGG uses for the in-game hover ring.
+const jewelRings = {};
+for (const name of ['ShadedOuterRing', 'ShadedOuterRingFlipped', 'ShadedInnerRing', 'ShadedInnerRingFlipped']) {
+  const source = path.join(pobRoot, '..', 'Assets', `${name}.png`);
+  if (!fs.existsSync(source)) {
+    console.error(`Missing PoB1 jewel ring ${source}`);
+    process.exit(1);
+  }
+  const file = `${name}.png`;
+  fs.copyFileSync(source, path.join(outDir, file));
+  jewelRings[name] = file;
+}
+
 // PoB's alternate_ascendancies title -> id aliases (e.g. "Chaos Bloodline"
 // -> "Trialmaster"); normal ascendancy ids are already their own sprite keys.
 const treeLua = fs.readFileSync(path.join(srcDir, 'tree.lua'), 'utf8');
@@ -127,6 +142,7 @@ const manifest = {
   source: `Path of Building Community TreeData ${version} (GGG PoE1 official art)`,
   sheets,
   legacyConnectors,
+  jewelRings,
   classBackgrounds,
   ascendancyAliases
 };

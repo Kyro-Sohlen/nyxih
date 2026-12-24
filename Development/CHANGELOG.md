@@ -1,5 +1,13 @@
 # Changelog
 
+## Release 1.0.1222 — socketed jewel visuals, PoE1/PoE2 Builds libraries, scroll-safe picker
+
+- **Socketed jewel art:** PoB `GetJewelSocketOverlay` parity for allocated PoE1 sockets — color overlay keyed by item base type (Crimson/Viridian/Cobalt/Prismatic/Timeless and cluster jewel bases). Added `poe1JewelInfo`, jewel overlay draw after the socket frame. Fixed RELIC base type parsing (Impossible Escape is a Viridian Jewel).
+- **Jewel radius rings:** added PoB's four blue `Shaded*Ring` assets to the PoE1 manifest (`jewelRings`); compute 3_16 radii (Small 960, Medium 1440, Large 1800, Very Large 2400, Massive 2880; Variable inner/outer pairs). Thread of Hope's "Massive Ring" maps to 10th tuple; Impossible Escape draws at Iron Reflexes with inner 150; all others draw at the socket. Ring layer alpha 0.7, added after nodes before scene snapshot/world cache. Live Hexblast dot dataset: `jewelOverlays=4`, `jewelRings=3`; source screenshot shows blue radius rings.
+- **Dedicated game libraries:** added PoE1/PoE2 tabs in the Builds chooser (`data-build-game`), `buildGameOf`, per-game last selection (`nyxih.pobBuilds.lastByGame`), persisted `nyxih.pobBuilds.game`; `renderSourceBar` and initial reload filter state.pobBuilds/state.builds to the active game. Boot infers initial game from last POB selection.
+- **Dropdown fix:** document capture `scroll` handler used to call hideMenu for any scroll, including the menu itself, so long build pickers closed mid-scroll. It now returns for `event.target.closest('#pb-menu')`. Verified live: PoE2 picker 31 options scrollHeight 1029/client 418 stayed open at scrollTop 160 and clicked "Shadow · Cluster Trap"; switching tabs showed 7 PoE1 options vs 31 PoE2 options.
+- **Tests:** 829/829; assertions for jewel assets/info and game tabs/scroll guard. Smoke/CI pending.
+
 ## Release 1.0.1221 — tile long PoE1 straight connectors (same fix as PoE2)
 
 - **Remaining gap root cause:** PoE1 straight connectors longer than their

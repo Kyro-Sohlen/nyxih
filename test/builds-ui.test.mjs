@@ -116,6 +116,11 @@ test('every Builds dropdown uses a short themed popup instead of the native Wind
   assert.match(script, /state\.menu = \{ kind: 'native-select', select \}/);
   assert.match(script, /target\.kind === 'native-select'/);
   assert.match(script, /dispatchEvent\(new Event\('change', \{ bubbles: true \}\)\)/);
+  assert.ok(script.includes("if (event.target?.closest?.('#pb-menu')) return;"), 'scrolling the menu must not close it');
+  assert.match(script, /data-build-game="poe1"/, 'PoE1 has its own library tab');
+  assert.match(script, /data-build-game="poe2"/, 'PoE2 has its own library tab');
+  assert.match(script, /function switchBuildGame\(game\)/);
+  assert.match(script, /buildGameOf\(build\) === currentGame/, 'the source picker only shows the selected game');
   assert.match(script, /wireTreeArt|wireTree/);
   assert.match(css, /\.pb-select-native\s*\{[^}]*pointer-events:\s*none/s);
   assert.match(css, /\.pb-menu\.is-native-select\s*\{[^}]*max-width:\s*330px/s);

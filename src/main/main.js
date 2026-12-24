@@ -10126,7 +10126,7 @@ let priceTrapOk = false;
       fs.utimesSync(pobSmokeSecond, pobNow, new Date(pobNow.getTime() - 60000));
       process.env.NYXIH_POB_DOCUMENTS_DIR = pobSmokeDocs;
       await companionWindow.webContents.executeJavaScript(
-        "localStorage.removeItem('nyxih.pobBuilds.v1'); localStorage.removeItem('nyxih.pobBuilds.selected'); localStorage.removeItem('nyxih.pobLibrary.lastSelected'); true"
+        "localStorage.removeItem('nyxih.pobBuilds.v1'); localStorage.removeItem('nyxih.pobBuilds.selected'); localStorage.removeItem('nyxih.pobLibrary.lastSelected'); localStorage.removeItem('nyxih.pobBuilds.game'); localStorage.removeItem('nyxih.pobBuilds.lastByGame'); true"
       );
     } catch (error) {
       console.log('SMOKE_BUILDS fixture setup failed', error?.message || String(error));

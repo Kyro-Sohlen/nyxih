@@ -28,6 +28,15 @@ test('PoE1 ships the full PoB/GGG passive tree design: art sheets, class backgro
     [131, 327, 736],
     'connector geometry uses PoB legacy PNG sizes, not 3_29 line-atlas rect sizes'
   );
+  assert.equal(Object.keys(art.jewelRings || {}).length, 4, 'PoB1 blue jewel-radius ring images');
+  for (const file of Object.values(art.jewelRings || {})) {
+    const asset = path.join(root, 'src', 'renderer', 'assets', 'tree-poe1', file);
+    assert.ok(fs.existsSync(asset) && fs.statSync(asset).size > 1000, `jewel ring asset ${file}`);
+  }
+  const script = read('src/renderer/js/builds.js');
+  assert.match(script, /function poe1JewelInfo\(raw\)/, 'jewel socket colors and radius indices come from item text');
+  assert.match(script, /jewelRadiusDraws/, 'allocated jewel radius rings are drawn on the tree');
+  assert.match(script, /jewelOverlaySprite/, 'allocated socket jewel color overlays are drawn');
   assert.ok(art.sheets.ascendancy.sprites.ClassesOccultist, 'selected ascendancy portrait is mapped');
   assert.ok(art.sheets.ascendancy.sprites.ClassesAscendant);
   for (const cls of ['marauder', 'ranger', 'witch', 'duelist', 'templar', 'shadow']) {

@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1221 (2026-12-24)
+**Status:** current as of 1.0.1222 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1222 highlights (2026-12-24)
+
+- **Socketed jewels & radius rings:** allocated socket nodes now get PoB's color overlay from their jewel base type. Jewel radius indices come from `Radius:` (including Thread of Hope Variable rings and Impossible Escape keystone placement); the allocated blue rings use PoB's `Shaded*Ring` images at PoB's 3_16 radii (Small 960 → Massive 2880). The Hexblast fixture renders 4 jewel overlays and 3 radius rings.
+- **Separate game libraries:** PoE1 and PoE2 Builds have dedicated tabs; the build chooser only lists saved POB and imported builds for the active game, with per-game remembered selection.
+- **Dropdown scroll/click fix:** the document-level capture scroll listener now ignores scroll events originating inside `#pb-menu`; previously it hid the popup on the first scroll so the next click missed.
 
 ## 1.0.1221 highlights (2026-12-24)
 

@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1222
+
+Released 2026-12-24.
+
+- **PoE1 socketed-jewel visuals:** allocated sockets now show their jewel color overlays (red/green/blue/prismatic/cluster), and jeweled sockets with an area effect draw PoB's blue radius rings. Impossible Escape renders its ring at the affected keystone; Thread of Hope's variable ring maps to its named ring size.
+- **Builds libraries separated:** dedicated Path of Exile 1 and Path of Exile 2 tabs filter both the saved PoB picker and imported builds by game.
+- **Build picker fix:** scrolling the popup no longer closes it, so long file lists can be scrolled and clicked normally.
+
 ## Status: 1.0.1221
 
 Released 2026-12-24.
