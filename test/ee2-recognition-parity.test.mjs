@@ -366,6 +366,22 @@ test('same-text skill-level options pick the first EE2 matcher option without OR
   }
 });
 
+test('same-text PoE1 curse-effect enchant picks APT option 55 instead of OR-merging 25/55', () => {
+  const text = 'Added Small Passive Skills grant: 2% increased Effect of your Curses';
+  const index = buildIndex([
+    {
+      id: 'enchant',
+      entries: [
+        { id: 'enchant.stat_3948993189|25', text },
+        { id: 'enchant.stat_3948993189|55', text }
+      ]
+    }
+  ]).byText;
+  const stat = resolveMod({ text, type: 'enchant' }, index, 'enchant', { game: 'poe1' });
+  assert.equal(stat.id, 'enchant.stat_3948993189|55');
+  assert.equal(stat.alternatives, undefined);
+});
+
 test('worded fixed values resolve to their official 100% chance stats', () => {
   const index = buildIndex([
     {

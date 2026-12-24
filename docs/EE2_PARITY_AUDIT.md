@@ -258,10 +258,11 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   EE2 option ID instead of OR-merging the legacy duplicate. The three
   same-text skill-level collisions now pick EE2's first matcher value
   (Skeletal Sniper → `|160`, Herald of Blood → `|186`, Tamed Companion →
-  `|193`). One PoE1 curse-effect duplicate (`Added Small Passive Skills
-  grant: 2% increased Effect of your Curses`, options 25/55) still OR-merges
-  because both official IDs share the same printed text and EE2 has no
-  matching English matcher entry to disambiguate it.
+  `|193`). The remaining PoE1 curse-effect duplicate (`Added Small Passive
+  Skills grant: 2% increased Effect of your Curses`) now picks APT's option
+  **55** instead of OR-merging 25/55; APT's en stats table names that exact
+  option ID. All current optionized same-text collisions are therefore
+  resolved.
 - Rare/magic roll defaults still use Nyxih's 5% headroom/high-roll-to-exact
   policy; EE2 uses 2% of the roll and band-relative rules.
 - ~~PoE2 property labels `Spirit:`, `Block chance:`, `Runic Ward:` and

@@ -56,7 +56,8 @@ const OPTIONIZED_STAT_PREFERENCE = new Map([
   ['allocates devastation', '48006'],
   ['# to level of all skeletal sniper skills', '160'],
   ['# to level of all herald of blood skills', '186'],
-  ['# to level of all tamed companion skills', '193']
+  ['# to level of all tamed companion skills', '193'],
+  ['added small passive skills grant: #% increased effect of your curses', '55']
 ]);
 
 /** Offline aliases generated from PoB mods + the trade stat table. */
