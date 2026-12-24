@@ -5,6 +5,10 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Matrix refresh + class/unique list upkeep (pending local)
+- Live audit found one new stat → rebuilt PoE2 DB: tradeItems 824→853, uniques 831→862, stats 9526/9526. Added new generic classes Accessories/Armour/Weapons to POE2_UNSUPPORTED and adjusted supported count 69→70; added 4 no-mod unique names to runtime-only layout set. Tests 804.
+- Commit `15f02aae`; local ahead 17; no release.
+
 ## 2026-12-24 — Non-flask quality defaults (pending local)
 - `3bd95224`: defaultFlaskQualityMins generalized to weapon/armour/flask/charm/tincture threshold rules (nonrare weapons/armour >20; flasks any rarity >20; charms >=10; rare weapons/armour off; caller override wins). Renderer mirrors thresholds. Added regression; updated source-check strings. Tests 804. Local ahead 15; no release.
 
