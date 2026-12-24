@@ -18,7 +18,18 @@
   long links).
 - **Regression:** builds-round3 asserts the PoE1 connector function includes
   the `endS > 1.0001` / `Math.ceil(endS)` tiling branch.
-- **Verification:** pending final test/smoke/CI.
+- **Verification:** 829/829 tests; overlay 129; notes checker OK; diff clean.
+  Source smoke `SMOKE_OK` (96 captures, 0 errors, price 260/53 ms); installed
+  smoke `SMOKE_OK` (96 captures, 0 errors, price 312/53 ms).
+- **Release record:** release commit **`bc6c9101`**; tag **`v1.0.1221`**; CI
+  run [51652573802](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51652573802)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1221>.
+  Assets: setup **190,516,639 bytes** SHA-512
+  `GJGjBd4Wwnn0x0fLddOpomy5C7nATI/+ltHEJ97BTPoVB10rHoiRG8tvQHRyt7eBTQ6oT+xaGn+2EQduVAdXqw==`
+  (matches latest.yml), portable **173,944,256 bytes**, blockmap **199,134**
+  bytes, latest.yml 348. Player-facing notes published.
+- **State:** installed 1.0.1221.0; restored `weathered` / `showLens=false`;
+  Regex byte-identical; app running.
 
 ## Release 1.0.1220 — use PoB's actual single-arc connector images
 

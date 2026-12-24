@@ -13,6 +13,11 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Released Nyxih 1.0.1221 (tile long PoE1 straight connectors)
+- User marked remaining gaps after 1.0.1220. Checked (read-only) the old PoE2 solution: post-1.0.32 round-3j fixed the same symptom — Canvas2D doesn't wrap UVs for finite straight LineConnector textures, so tile ceil(endS) quads. PoE1 data: 82 of 1,298 straight connectors have endS>1 (max 2.45).
+- Implemented same tiling in `buildPoe1TexturedConnectors` using PoE2's `along` interpolation into `ceil(endS)` full-texture 0..1 quads; short straights/arcs unchanged. Before/after canvas diff ~8,364 changed px at expected long links; crop shows the mid-air line now reaches its plus node. Added builds-round3 source assertions.
+- Release commit `bc6c9101`, tag `v1.0.1221`, CI `51652573802` success; setup 190,516,639 (sha512 matches latest.yml), portable 173,944,256, blockmap 199,134, latest.yml 348. 829 tests, overlay 129; source smoke OK 260/53, installed smoke OK 312/53; state restored weathered/showLens=false; installed 1.0.1221 running.
+
 ## 2026-12-24 — Released Nyxih 1.0.1220 (use PoB's actual connector images)
 - **Key discovery:** compared old single-arc `TreeData/Orbit3Normal.png` (131) against 3_29 atlas `Orbit3Normal` crop (130) — atlas has 3 concentric arcs, legacy has 1. PoB's BuildArc uses legacy `self.assets` single-arc images (all 21: normal/intermediate/active × LineConnector, Orbit1..6) and matches reference screenshot. Our 3_29 atlas connector path was unfixable because wrong artwork.
 - **Change:** `scripts/build-poe1-tree-art-manifest.mjs` copies 21 legacy connector PNGs and records actual dimensions (`legacyConnectors`); `treeArtFilesFor` includes them; wireTreeArt builds `connectorImages[name]`; `buildPoe1TexturedConnectors` uses those images with affine `drawTreeArtTexturedQuad` and PoB geometry (no atlas, no homography). Manifest 21 legacy entries (Orbit3Normal 131, Orbit6Normal 327, LineConnectorNormal 736). Added test assertions. Source screenshot `.smoke/poe1-tree-pob-legacy-png.png` visually matches PoB lines; user noted source view differed from installed app — because 1220 was not yet installed.
