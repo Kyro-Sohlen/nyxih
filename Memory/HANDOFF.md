@@ -1,16 +1,17 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.1.19** — published 2026-12-24 02:02:08 UTC; release commit **`83d23ffd`**, annotated tag **`v1.1.19`**. CI run **51486804598** succeeded.
-**Published assets:** `Nyxih-1.1.19-setup.exe` **183,147,692 bytes**, `Nyxih-1.1.19-portable.exe` **166,665,833 bytes**, blockmap 192,416, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.19>.
-**Installed app:** **1.1.19.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.19-setup.exe` (183,132,742 bytes). Fresh-profile smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 270/49 ms; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.0.1200** — published 2026-12-24 02:22:44 UTC; release commit **`24a97bf0`**, annotated tag **`v1.0.1200`**. CI run **51490025344** succeeded.
+**Published assets:** `Nyxih-1.0.1200-setup.exe` **183,148,694 bytes**, `Nyxih-1.0.1200-portable.exe` **166,666,885 bytes**, blockmap 192,544, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1200>.
+**Installed app:** **1.0.1200.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.1200-setup.exe` (183,133,761 bytes). Fresh-profile smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 270/58 ms; state restored, Regex byte-identical.
 
-**Unpublished pending batch (local main ahead 2, do NOT push/release per user request to batch 5–10 fixes):**
-- `4178b914` APT PoE1 roll defaults: `item.game==='poe1'` initial ranges 10% of roll; unique 10% of range width; perfect unique exact; no PoE1 T1 high-roll exact; PoE2 unchanged.
-- `0961a872` APT PoE1 pseudo preset + single-source pseudos for PoE1: ordinary PoE1 rares/magics tick only pseudo rows (life, ele res, total chaos with sole-crafted exception, uses); explicit T1–2/implicits unticked; uniques unchanged. Extended EE2 single-source pseudo list to PoE1 (single ES/all-attrs consumed). Suite 794.
-- `42c82b9e` EE2 extra pseudo rules: attack speed + increased physical damage pseudo now PoE1-only; PoE2 keeps explicit IDs (still one grouped explicit display when several rolls). Suite 795.
-- `1a7ae2a6` user changed versioning policy: future releases stay on **1.0.xxxxx** (not 1.1.x minor bumps). Added `updater.allowDowngrade = true` so installed 1.1.x builds accept the next lower-semver 1.0.x batch; tested. Planned next version **1.0.1200** (not bumped yet). Suite 796.
-- Current source version files remain 1.1.19. Next release can be 1.0.1200 when enough fixes accumulated; docs/EE2_PARITY_AUDIT already marks these pending.
+## 2026-12-24 — Release 1.0.1200: APT PoE1 parity batch and version-line return
+
+- Batch includes the local commits `4178b914`, `0961a872`, `42c82b9e`, `1a7ae2a6` (pushed together with release commit `24a97bf0`).
+- APT PoE1 10% roll defaults; PoE1 pseudo preset; PoE1 single-source pseudos; PoE2 extra attack-speed/physical pseudo rules gated to PoE1; future releases stay on 1.0.x.
+- Updater `allowDowngrade=true` lets installed 1.1.x clients accept this lower-semver 1.0.1200 batch. Suites: **796/796**.
+- Live gate picked up one new PoE2 stat (9521→**9522**), rebuilt DB; live coverage 9522/9522 PoE2 + 18459/18459 PoE1.
+- **Verified:** audit 129/129, validate 2/31 warnings, notes/diff clean; CI 51490025344 success; setup 183,148,694 SHA matches latest.yml; portable 166,666,885, blockmap 192,544; local install 183,133,761 → installed 1.0.1200.0; packaged client/pseudo/updater/DB match; smoke first try `SMOKE_OK`, Price 270/58 ms; state restored.
 
 ## 2026-12-24 — Release 1.1.19: APT PoE1 total Chaos Resistance parity
 

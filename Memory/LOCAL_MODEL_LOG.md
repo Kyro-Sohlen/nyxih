@@ -5,13 +5,12 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
-## 2026-12-24 — Pending APT PoE1 batch (no release yet)
-- User requested fewer, batched releases. Published/installed/source version remains **1.1.19**; local main ahead 2.
-- `4178b914`: APT PoE1 10% roll defaults, unique 10% range-width formula, high-roll shortcut disabled for PoE1, PoE2 unchanged. Tests 793.
-- `0961a872`: APT PoE1 pseudo preset for rare/magic (not unique); no explicit T1–2/implicit default ticks; single-source pseudo list extended to PoE1; updated ES/All-Attributes/PoE1 +level tests; tests 794.
-- `42c82b9e`: attack-speed / increased Physical Damage pseudo rules gated to PoE1; PoE2 keeps explicit IDs; new regression; tests 795.
-- `1a7ae2a6`: user requires future version numbers remain on 1.0.xxxxx; added updater.allowDowngrade=true to install next lower-semver 1.0.x line from 1.1.19; planned next release 1.0.1200; tests 796.
-- Next: continue batch, no version bump/tag/push until 5–10 meaningful fixes. Docs audit marks both pending 1.0.1200.
+## 2026-12-24 — Release 1.0.1200: APT PoE1 parity batch and version-line return
+- User requested batched releases and future versions stay on 1.0.xxxxx. Seven local commits were pushed together with release commit **`24a97bf0`**, tag **`v1.0.1200`**; CI **51490025344** succeeded.
+- Batch: `4178b914` APT PoE1 10% roll defaults/unique width formula (tests 793); `0961a872` APT PoE1 pseudo preset + PoE1 single-source pseudos (794); `42c82b9e` attack-speed/physical pseudo rules gated to PoE1 (795); `1a7ae2a6` updater.allowDowngrade=true for 1.1.19→1.0.1200 (796); notes commits a1bda14f/f28cab7f/42581eef.
+- Live gate picked up one new PoE2 stat (9521→**9522**), rebuilt DB. Final: 796/796 tests, audit 129/129, validate 2/31, live 9522/9522+18459/18459 zero gaps.
+- Release assets setup 183,148,694 SHA matches latest.yml, portable 166,666,885, blockmap 192,544; local 183,133,761 installed 1.0.1200.0; packaged client/pseudo/updater/DB match; smoke first try SMOKE_OK Price270/58; state restored.
+- Next: continue open parity items and batch; published/installed now **1.0.1200**.
 - Include: date, task, changed files/behaviour, exact verification (or "not verified — why"), commit/push, open items.
 - Record docs-only and small jobs too. Keep entries short.
 - If changes affect current state/open items, also update `Memory/HANDOFF.md`; if a release, update `Development/CHANGELOG.md` and the coupled version files.

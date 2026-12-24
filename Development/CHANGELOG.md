@@ -20,7 +20,22 @@
   = true` lets installed 1.1.x builds install this lower-semver 1.0.1200 batch.
 - The live gate picked up 1 more official PoE2 stat ID (9521 → **9522**) and
   rebuilt the matrix dictionary; coverage 9522/9522 PoE2 and 18459/18459 PoE1.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **796/796**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 **9522/9522**, PoE1 **18459/18459**, zero gaps.
+- **Release record:** release commit **`24a97bf0`**; tag **`v1.0.1200`**; CI run
+  [51490025344](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51490025344)
+  succeeded; release published 2026-12-24 02:22:44 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1200>. Assets: setup
+  **183,148,694 bytes** SHA-512
+  `M8niqEoAlAOdx0nzr4Dy1T91+Emk2+S7HUMgY/yoe6heuv3OL+S4hQ7/qU0YMHaeHe99RhyiJMkRkEOA+p+I5g==`
+  (matches latest.yml), portable **166,666,885 bytes**, blockmap **192,544**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,133,761 bytes** installed
+  1.0.1200.0; packaged client.js, pseudo.js, updater.js and PoE2 DB byte-match.
+  Fresh-profile smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, 0
+  renderer errors, Price 270/58 ms; state restored Regex 2 files and settings
+  byte-identical. No full parity claim.
 
 ## Release 1.1.19 — APT PoE1 total Chaos Resistance parity
 
