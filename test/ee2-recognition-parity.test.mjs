@@ -988,6 +988,43 @@ test('per-element resistance pseudos are offered as separate secondary pseudo to
   }
 });
 
+test('all-element resistance minimum uses all-res rolls plus the lowest individual element total', () => {
+  const stats = {
+    byId: new Map([
+      ['pseudo.pseudo_total_all_elemental_resistances', { text: '+#% total to all Elemental Resistances' }],
+      ['pseudo.pseudo_total_elemental_resistance', { text: '+#% total Elemental Resistance' }],
+      ['pseudo.pseudo_total_fire_resistance', { text: '+#% total to Fire Resistance' }],
+      ['pseudo.pseudo_total_cold_resistance', { text: '+#% total to Cold Resistance' }],
+      ['pseudo.pseudo_total_lightning_resistance', { text: '+#% total to Lightning Resistance' }]
+    ])
+  };
+  const mod = (text, value) => ({
+    mod: { text: text.replace('#', value), values: [value], type: 'explicit' },
+    stat: { id: `explicit.stat_${text}`, text, type: 'explicit' }
+  });
+  const groups = groupFilters(
+    [
+      mod('+#% to all Elemental Resistances', 15),
+      mod('+#% to Fire Resistance', 10),
+      mod('+#% to Cold Resistance', 20),
+      mod('+#% to Lightning Resistance', 30)
+    ],
+    stats,
+    { game: 'poe2' }
+  );
+  assert.equal(
+    groups.find((group) => group.id === 'pseudo.pseudo_total_all_elemental_resistances')?.roll,
+    25
+  );
+  const allOnly = groupFilters([mod('+#% to all Elemental Resistances', 15)], stats, {
+    game: 'poe2'
+  });
+  assert.equal(
+    allOnly.find((group) => group.id === 'pseudo.pseudo_total_all_elemental_resistances')?.roll,
+    15
+  );
+});
+
 test('EE2 negated alternate wordings resolve with negative rolls', () => {
   const cases = [
     ['enchant', 'enchant.stat_762600725', '# Life gained when you Block', 'Lose 10 Life when you Block'],

@@ -242,7 +242,7 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
 - ~~EE2's per-element resistance pseudos (`total Fire/Cold/Lightning`) are not
   implemented; Nyxih only has the generic total-elemental sum.~~ — exposed as
   secondary pseudo totals in the pending post-1.0.1200 batch. The all-element
-  minimum pseudo remains unimplemented.
+  minimum pseudo follows in that batch too.
 - Same-text optionized entries are OR-merged; EE2 selects the parsed option
   (`tradeId|option.value`) for allocations and same-text level options.
 - Rare/magic roll defaults still use Nyxih's 5% headroom/high-roll-to-exact
@@ -339,7 +339,13 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   gives Cold 22, all-elements 15 gives Fire/Cold/Lightning 15 each while the
   generic elemental total stays 45. Per-element rows stay unticked by default;
   the generic total remains the default. Added a pure regression; suite is
-  797 tests. The all-element minimum pseudo is still open.
+  797 tests.
+
+- **All-element minimum pseudo (pending post-1.0.1200 batch):** added
+  `pseudo.pseudo_total_all_elemental_resistances` synthesis using EE2's formula
+  — all-resistance contributions plus the lowest individual element total (all
+  15 + Fire 10 + Cold 20 + Lightning 30 → 25; all 15 only → 15; a single Cold
+  22 and no other element produces no minimum row). Added regression; suite 799.
 
 ## Open parity gaps after this audit
 

@@ -2551,6 +2551,56 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
       group.display = withValue(group.text, group.roll);
     }
   }
+  if (usePseudoGrouping && stats.byId.has('pseudo.pseudo_total_all_elemental_resistances')) {
+    // EE2's all-element pseudo is the minimum total after all-element sources:
+    // all-resistance rolls count for every element, then the lowest individual
+    // element total is added. Sources covering all three elements are kept out
+    // of the per-element buckets so they are not counted twice.
+    let allRoll = 0;
+    const elementRoll = { fire: 0, cold: 0, lightning: 0 };
+    for (const { mod, stat } of resolutions) {
+      if (!stat || mod.type === 'rune' || mod.label === 'rune') continue;
+      const text = String(stat.text || '');
+      const isAll = /to (?:all (?:Elemental )?Resistances?|All Resistances?)$/i.test(text);
+      const named = /to ((?:Fire|Cold|Lightning)(?:(?:,? and |, )?(?:Fire|Cold|Lightning))*) Resistances?$/i.exec(text);
+      if (!isAll && !named) continue;
+      const matched = tradeStatRolls(mod.text, stat.text);
+      const values = matched.length
+        ? matched
+        : Array.isArray(mod.values)
+          ? mod.values
+          : [];
+      const roll = values.length
+        ? Math.floor(values.reduce((sum, value) => sum + value, 0) / values.length)
+        : 0;
+      if (isAll) allRoll += roll;
+      else {
+        for (const match of named[1].matchAll(/Fire|Cold|Lightning/gi)) {
+          elementRoll[match[0].toLowerCase()] += roll;
+        }
+      }
+    }
+    const total = allRoll + Math.min(elementRoll.fire, elementRoll.cold, elementRoll.lightning);
+    if (total > 0) {
+      const target = stats.byId.get('pseudo.pseudo_total_all_elemental_resistances');
+      list.push({
+        id: 'pseudo.pseudo_total_all_elemental_resistances',
+        key: 'pseudo.pseudo_total_all_elemental_resistances',
+        pseudo: true,
+        text: target.text,
+        display: withValue(target.text, total),
+        tier: null,
+        mercenary: null,
+        linkGroup: null,
+        rolls: [total],
+        bands: [],
+        parts: [],
+        mods: [],
+        roll: total,
+        bounds: null
+      });
+    }
+  }
   return list;
 }
 
