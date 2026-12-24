@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.1.16
+
+Released 2026-12-24.
+
+- **PoE2 current property labels:** `Spirit:`, `Block chance:`, `Runic Ward:` and `Reload Time:` now parse. A printed Spirit total creates a default-enabled Spirit property filter (152 → min 144) and suppresses the redundant `#% increased Spirit` stat row. Block feeds `item.block`, Runic Ward feeds `ward`, and Reload Time is an optional maximum-bounded property.
+
 ## Status: 1.1.15
 
 Released 2026-12-24.

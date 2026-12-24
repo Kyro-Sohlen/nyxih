@@ -1110,3 +1110,87 @@ test('advanced Grants Skill lines stay as skill modifiers and become filters', a
   assert.equal(skill.enabled, true);
   assert.equal(skill.min, 20);
 });
+
+test('current PoE2 property labels parse and the Spirit total becomes the default property filter', async () => {
+  const spiritRaw = [
+    'Item Class: Sceptres',
+    'Rarity: Rare',
+    'Skull Song',
+    'Shrine Sceptre',
+    '--------',
+    'Spirit: 152 (augmented)',
+    '--------',
+    'Item Level: 79',
+    '--------',
+    'Grants Skill: Level 17 Purity of Lightning',
+    '--------',
+    '{ Prefix Modifier "Duke\'s" (Tier: 3) }',
+    '52(51-55)% increased Spirit'
+  ].join('\n');
+  const parsed = parseItem(spiritRaw, { game: 'poe2' });
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.item.defences?.spirit, 152);
+  const result = await priceCheck({
+    itemText: spiritRaw,
+    league: 'Standard',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir: POE2_CACHE
+  });
+  assert.equal(result.ok, true);
+  const spirit = result.filters.find((filter) => filter.id === 'armour.spirit');
+  assert.ok(spirit, 'printed Spirit is exposed as a property filter');
+  assert.equal(spirit.enabled, true);
+  assert.equal(spirit.min, 144);
+  assert.equal(
+    result.filters.some((filter) => /increased Spirit$/.test(String(filter.display || ''))),
+    false,
+    'the percentage roll is folded into the printed Spirit property'
+  );
+  const query = buildQuery(result.item, result.filters, {
+    game: 'poe2',
+    category: result.category,
+    exactBase: result.exactBase
+  });
+  assert.equal(query.query.filters.equipment_filters.filters.spirit.min, 144);
+
+  const blockRaw = [
+    'Item Class: Targes',
+    'Rarity: Normal',
+    'Polished Targe',
+    '--------',
+    'Block chance: 25%',
+    'Armour: 71',
+    '--------',
+    'Item Level: 54'
+  ].join('\n');
+  assert.equal(parseItem(blockRaw, { game: 'poe2' }).item.defences?.block, 25);
+  const wardRaw = [
+    'Item Class: Body Armours',
+    'Rarity: Rare',
+    'Test',
+    'Test Vest',
+    '--------',
+    'Runic Ward: 88',
+    '--------',
+    'Item Level: 70',
+    '--------',
+    '10% increased Stun Threshold'
+  ].join('\n');
+  assert.equal(parseItem(wardRaw, { game: 'poe2' }).item.defences?.ward, 88);
+  const reloadRaw = [
+    'Item Class: Crossbows',
+    'Rarity: Rare',
+    'Test',
+    'Test Crossbow',
+    '--------',
+    'Physical Damage: 10-20',
+    'Attacks per Second: 2.00',
+    'Reload Time: 0.60 (augmented)',
+    '--------',
+    'Item Level: 70',
+    '--------',
+    '10% increased Physical Damage'
+  ].join('\n');
+  assert.equal(parseItem(reloadRaw, { game: 'poe2' }).item.weapon?.reload, 0.6);
+});

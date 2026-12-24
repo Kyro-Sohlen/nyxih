@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.1.15 (2026-12-24)
+**Status:** current as of 1.1.16 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.1.16 highlights (2026-12-24)
+
+- **PoE2 properties:** recognizes printed `Spirit:`, `Block chance:`,
+  `Runic Ward:` and `Reload Time:`. Spirit is a default-enabled equipment
+  property and folds the redundant increased-Spirit roll into itself.
+- **Tests:** added parser/preview/query regression coverage for these labels.
 
 ## 1.1.15 highlights (2026-12-24)
 

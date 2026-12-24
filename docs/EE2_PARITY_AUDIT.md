@@ -235,11 +235,18 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   (`tradeId|option.value`) for allocations and same-text level options.
 - Rare/magic roll defaults still use Nyxih's 5% headroom/high-roll-to-exact
   policy; EE2 uses 2% of the roll and band-relative rules.
-- PoE2 property labels `Spirit:`, `Block chance:`, `Runic Ward:` and
-  `Reload Time:` are not parsed yet (so there is no default `item.spirit`
-  property filter and no optional shield/crossbow property rows).
+- ~~PoE2 property labels `Spirit:`, `Block chance:`, `Runic Ward:` and
+  `Reload Time:` are not parsed yet~~ — resolved in 1.1.16 below.
 - Classless `Rarity: Gem` Meta Skill Gems lose `Level:`, are priced as active
   gems and can treat the instruction paragraph as a modifier.
+
+- **PoE2 property labels (1.1.16):** `Spirit:`, `Block chance:`, `Runic Ward:`
+  and `Reload Time:` now parse. A printed Spirit total becomes the default
+  enabled `equipment_filters.filters.spirit` property (sample 152 → min 144),
+  and the local `#% increased Spirit` roll is suppressed while that property is
+  present (EE2's `removeUsedStats`). Block chance feeds `item.block`, Runic Ward
+  feeds `ward`, Reload Time is an optional disabled property with a maximum
+  (0.60 → 0.61) so lower is treated as better. Regression added.
 
 ## Open parity gaps after this audit
 

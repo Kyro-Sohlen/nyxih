@@ -1,5 +1,21 @@
 # Changelog
 
+## Release 1.1.16 — PoE2 Spirit, Block chance, Runic Ward and Reload Time
+
+- Parser now recognizes current PoE2 labels `Spirit:`, `Block chance:`,
+  `Runic Ward:` and `Reload Time:`. Previous regexes only understood older
+  `Block:`/`Ward:` labels and never stored Spirit or reload.
+- Printed Spirit becomes a default-enabled `armour.spirit` property row sent
+  as `equipment_filters.filters.spirit` (sample 152 → min 144); while that
+  property is present the local `#% increased Spirit` stat row is removed
+  (reference `removeUsedStats`). Block chance feeds the block property,
+  Runic Ward feeds ward, and Reload Time is an optional disabled property
+  whose default is a maximum (0.60 → 0.61, lower is better).
+- Added parser/preview/query regression coverage for all four labels.
+- Updated the parity audit: property-label finding is resolved; classless
+  Meta Skill Gems and the pseudo/optionized/roll-default findings remain open.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.1.15 — tablet clamp correction, Grants Skill filters
 
 - **Corrected the 1.1.12 tablet roll clamp:** EE2's `searchInRange=0` sets a

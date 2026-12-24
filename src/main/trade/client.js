@@ -436,6 +436,9 @@ function propertyFilterRows(item, { enabledIds, mins = {}, maxs = {}, ocr = fals
   add('armour.block', 'Block', defences.block, false, {
     format: (v) => `${v}%`
   });
+  if (game === 'poe2') {
+    add('armour.spirit', 'Spirit', defences.spirit, !ocr);
+  }
 
   // Links only matter where a five- or six-link is possible. A one-hand weapon,
   // gloves, helmet or boots cannot produce that market; the row is just noise.
@@ -506,6 +509,18 @@ function propertyFilterRows(item, { enabledIds, mins = {}, maxs = {}, ocr = fals
     format: (v) => `${v}%`,
     defaultMin: weaponRateDefaultMin
   });
+  add('weapon.reload_time', 'Reload Time', weapon.reload, false, {
+    factor: 1,
+    step: 0.01,
+    format: (v) => String(v)
+  });
+  const reloadRow = rows[rows.length - 1];
+  if (reloadRow && Number.isFinite(weapon.reload)) {
+    reloadRow.min = null;
+    reloadRow.max = Number.isFinite(maxs['weapon.reload_time'])
+      ? maxs['weapon.reload_time']
+      : Math.round(weapon.reload * 1.02 * 100) / 100;
+  }
 
   // Reference map properties default to disabled: they are shown for a
   // deliberate user tick, but a preview starts with only the tier constraint.
@@ -5212,6 +5227,13 @@ async function priceCheck({
     if (item.rarity === 'unique') return true;
     return !/(Armour|Evasion|Energy Shield|Ward)/i.test(stat.text);
   });
+  if (game === 'poe2' && Number.isFinite(Number(item.defences?.spirit))) {
+    // The printed Spirit total is the property filter. Keeping the local
+    // "#% increased Spirit" roll as well would double-filter the same value.
+    resolutions = resolutions.filter(
+      ({ stat }) => !/^#% increased spirit$/i.test(String(stat?.text || ''))
+    );
+  }
 
   // A base implicit the trade stat table cannot express (e.g. Obsidian Dagger's
   // "Ambushing Hits with this weapon inflict Bleeding") is not "unfilterable":

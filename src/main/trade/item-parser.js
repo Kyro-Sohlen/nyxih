@@ -421,8 +421,12 @@ function parseItem(raw, { game = 'poe1' } = {}) {
     if (match) defences.energyShield = integer(match[1]);
     match = /^Ward:\s*([\d,]+)/i.exec(trimmed);
     if (match) defences.ward = integer(match[1]);
-    match = /^(?:Chance to Block|Block):\s*(\d+(?:\.\d+)?)/i.exec(trimmed);
+    match = /^Runic Ward:\s*([\d,]+)/i.exec(trimmed);
+    if (match) defences.ward = integer(match[1]);
+    match = /^(?:Chance to Block|Block(?: chance)?):\s*(\d+(?:\.\d+)?)/i.exec(trimmed);
     if (match) defences.block = Number(match[1]);
+    match = /^Spirit:\s*([\d,]+)/i.exec(trimmed);
+    if (match) defences.spirit = integer(match[1]);
     match = /^Physical Damage:\s*(.+)$/i.exec(trimmed);
     if (match) weapon.physical.push(...damagePairs(match[1]));
     // PoE2 prints either one combined "Elemental Damage" line or separate
@@ -433,12 +437,14 @@ function parseItem(raw, { game = 'poe1' } = {}) {
     if (match) weapon.chaos.push(...damagePairs(match[1]));
     match = /^Attacks per Second:\s*(\d+(?:\.\d+)?)/i.exec(trimmed);
     if (match) weapon.aps = Number(match[1]);
+    match = /^Reload Time:\s*(\d+(?:\.\d+)?)/i.exec(trimmed);
+    if (match) weapon.reload = Number(match[1]);
     match = /^Critical (?:Strike|Hit) Chance:\s*(\d+(?:\.\d+)?)%/i.exec(trimmed);
     if (match) weapon.crit = Number(match[1]);
   }
 
   if (Object.keys(defences).length) item.defences = defences;
-  if (weapon.physical.length || weapon.elemental.length || weapon.chaos.length) {
+  if (weapon.physical.length || weapon.elemental.length || weapon.chaos.length || Number.isFinite(weapon.reload)) {
     const buildWeapon = (physicalPairs) => {
       const pairSum = (pairs) =>
         pairs.reduce((sum, [min, max]) => sum + (min + max) / 2, 0);
@@ -454,6 +460,7 @@ function parseItem(raw, { game = 'poe1' } = {}) {
         chaos: weapon.chaos,
         aps,
         crit: weapon.crit,
+        reload: weapon.reload,
         dps: round((physicalDpsValue + elemental) * aps),
         pdps: round(physicalDpsValue * aps),
         edps: round(elemental * aps),
