@@ -264,7 +264,11 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   option ID. All current optionized same-text collisions are therefore
   resolved.
 - Rare/magic roll defaults still use Nyxih's 5% headroom/high-roll-to-exact
-  policy; EE2 uses 2% of the roll and band-relative rules.
+  policy. EE2 nuance rechecked round 28: `createExactStatFilters` caps the
+  percent range at `min(2, searchStatRange)` (so the exact preset uses 2%),
+  while the active `initUiModFilters` pseudo preset passes the configured
+  `searchStatRange` (helper default **10**) for its rows. The correct port
+  therefore needs preset-aware ranges, not a global 5%→2% replacement.
 - ~~PoE2 property labels `Spirit:`, `Block chance:`, `Runic Ward:` and
   `Reload Time:` are not parsed yet~~ — resolved in 1.1.16 below.
 - ~~Classless `Rarity: Gem` Meta Skill Gems lose `Level:`, are priced as active
