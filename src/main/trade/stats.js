@@ -908,6 +908,31 @@ function contextualStatHash(text, options = {}) {
  *   It is used when extending a candidate across several printed lines.
  */
 function resolveMod(mod, index, prefer = null, options = {}) {
+  const jewelSocket = /^You can only Socket (Emerald|Ruby|Sapphire) Jewels in this item$/i.exec(
+    String(mod.text || '').trim()
+  );
+  if (options.game === 'poe2' && jewelSocket) {
+    const ids = {
+      Emerald: 'explicit.stat_3598729471',
+      Ruby: 'explicit.stat_4031148736',
+      Sapphire: 'explicit.stat_21302430'
+    };
+    return {
+      id: ids[jewelSocket[1]],
+      text: String(mod.text).trim(),
+      type: 'explicit',
+      confidence: 'exact'
+    };
+  }
+  const hitsBreak = /^Hits Break (\d+(?:\.\d+)?) Armour$/i.exec(String(mod.text || '').trim());
+  if (options.game === 'poe2' && hitsBreak) {
+    return {
+      id: 'explicit.stat_289086688',
+      text: 'Breaks # Armour on Hit',
+      type: 'explicit',
+      confidence: 'exact'
+    };
+  }
   // PoE2 trap bases print "Trap Rearm time is 4 seconds", while the trade
   // implicit template is singular ("Trap Rearm time is # second").
   if (/^Trap Rearm time is\s+\d+(?:\.\d+)?\s+seconds$/i.test(String(mod.text || '').trim())) {
