@@ -16,6 +16,16 @@
 - **PoE2 dictionary:** refreshed to **9528/9528**; PoE1 remains
   **18459/18459**.
 - **Tests:** suite **817/817 passing** before release.
+- **Release record:** release commit **`984d3e9b`**; tag **`v1.0.1203`**; CI run
+  [51506854285](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51506854285)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1203>.
+  Assets: setup **183,303,309 bytes** SHA-512
+  `rclqLC8vbs7mir/W/i0PrO5CI2CA5+9Jkqb4J8yMRH1PEz/l3fCOt4HPoEzlsaD2NraKtZaNK1cT/DIv3WDbaQ==`
+  (matches latest.yml), portable **166,797,859 bytes**, blockmap **192,872**
+  bytes. Neutral notes published.
+- **Installed verification:** local setup **183,288,384 bytes** installed
+  1.0.1203.0; fresh-profile installed smoke passed `SMOKE_OK`,
+  `rendererErrors: []`; original state restored.
 
 ## Release 1.0.1202 — parity batch: wording closure, pseudo preset, defaults
 
