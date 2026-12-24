@@ -53,7 +53,10 @@ const POSITIVE_WORDING_PATTERNS = require('./positive-wording-aliases.json').map
 // current PoE2 trade dictionary (the other option IDs are legacy duplicates).
 const OPTIONIZED_STAT_PREFERENCE = new Map([
   ['allocates strike true', '45177'],
-  ['allocates devastation', '48006']
+  ['allocates devastation', '48006'],
+  ['# to level of all skeletal sniper skills', '160'],
+  ['# to level of all herald of blood skills', '186'],
+  ['# to level of all tamed companion skills', '193']
 ]);
 
 /** Offline aliases generated from PoB mods + the trade stat table. */

@@ -343,6 +343,29 @@ test('same-text optionized allocations pick the EE2 option ID instead of OR-merg
   }
 });
 
+test('same-text skill-level options pick the first EE2 matcher option without OR-merging', () => {
+  for (const [text, optionId, otherId] of [
+    ['+# to Level of all Skeletal Sniper Skills', '160', '161'],
+    ['+# to Level of all Herald of Blood Skills', '186', '199'],
+    ['+# to Level of all Tamed Companion Skills', '193', '201']
+  ]) {
+    const index = buildIndex([
+      {
+        id: 'explicit',
+        entries: [
+          { id: `explicit.stat_448592698|${otherId}`, text },
+          { id: `explicit.stat_448592698|${optionId}`, text }
+        ]
+      }
+    ]).byText;
+    const stat = resolveMod({ text, type: 'explicit', values: [5] }, index, 'explicit', {
+      game: 'poe2'
+    });
+    assert.equal(stat.id, `explicit.stat_448592698|${optionId}`, text);
+    assert.equal(stat.alternatives, undefined, `${text}: selected option is not OR-merged`);
+  }
+});
+
 test('worded fixed values resolve to their official 100% chance stats', () => {
   const index = buildIndex([
     {
