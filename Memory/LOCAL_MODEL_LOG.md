@@ -5,6 +5,9 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Physical DPS allow-list (pending local)
+- `78beb48d`: pdps default now gated to EE2 `isPdpsImportant` categories (axes/swords/maces/bow/warstaff/crossbow/spear/flail/trap); dagger/claw/talisman off. PoE1 attack staves explicitly allowed when weaponFamily attackWeapon+staff category. Updated Obsidian Dagger expectation. Tests 805. Local ahead 23; no release.
+
 ## 2026-12-24 — Granted-skill default level gate (pending local)
 - `4908e689`: selectRareDefaultIds handles skill groups before preset skip; only level>=19 ticked, low-level visible unticked. Added low-level test. Tests 805. Broad PoE2 active-pseudo preset switch attempted again and reverted due 9 existing expectation conflicts; remains open documented.
 
