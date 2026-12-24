@@ -229,7 +229,7 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   targets remain** — 12 jewel-color socket options and 4 multi-placeholder
   wind-chance lines. Suite 798 tests.
 
-- **Final wording pass (pending post-1.0.1201 batch):** the 12 jewel-color
+- **Final wording pass (1.0.1202 batch):** the 12 jewel-color
   socket wordings (Emerald/Sapphire/juggling variants) and 4 multi-placeholder
   Wind Skills chance variants now resolve to their official single stats
   (`explicit.stat_853326030` and `explicit.stat_1555892157`). The matcher probe
@@ -307,7 +307,7 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   poison/percentage conversions). Nyxih resolves only its primary ID.
 - APT unique preset classification (Variant/fixedStats and hiding non-corrupted
   unique implicits) is only partially ported: the implicit hiding landed in the
-  pending post-1.0.1201 batch; the Variant/fixedStats row classification remains
+  1.0.1202 batch; the Variant/fixedStats row classification remains
   open and was source-traced only.
 
 - **APT total Chaos Resistance (1.1.19):** in PoE1 a single explicit, implicit
@@ -357,75 +357,75 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   15 + Fire 10 + Cold 20 + Lightning 30 → 25; all 15 only → 15; a single Cold
   22 and no other element produces no minimum row). Added regression; suite 799.
 
-- **APT unique implicit hiding (pending post-1.0.1201 batch):** for normal
+- **APT unique implicit hiding (1.0.1202 batch):** for normal
   (non-corrupted) PoE1 uniques, ordinary implicit-only groups no longer default
   tick, following APT's finalFilterTweaks. Corrupted uniques and unique jewels
   keep their implicits. Zana's Ingenuity now has 5 of 6 rows ticked (the base
   implicit unticked); updated that regression. The Variant/fixedStats half of
   APT's unique preset classification remains open. Suite 800.
 
-- **Local-twin pseudo matching (pending post-1.0.1201 batch):** pseudo lookup
+- **Local-twin pseudo matching (1.0.1202 batch):** pseudo lookup
   and secondary contributions now strip a trailing `(Local)` before matching.
   Local increased Energy Shield/defence twins therefore feed their pseudo
   totals (single `+32 to maximum Energy Shield (Local)` → total Energy Shield
   32); a regression was added. Suite 801.
 
-- **Tablet secondary-resistance guard (pending post-1.0.1201 batch):** the new
+- **Tablet secondary-resistance guard (1.0.1202 batch):** the new
   per-element/all-element resistance pseudos are excluded from the endgame
   "tick every mod" pass. A Tablet with `+22% to Cold Resistance` now keeps the
   generic elemental total enabled and leaves the Cold-specific pseudo unticked;
   added regression. Suite 802.
 
-- **PoE2 total Chaos Resistance default (pending post-1.0.1201 batch):** the
+- **PoE2 total Chaos Resistance default (1.0.1202 batch):** the
   default tick now applies to both games. PoE1 keeps the sole-crafted
   exception; PoE2 follows EE2 by hiding a sole augment source (an augment plus
   another source remains enabled). Added regression. Suite 802.
 
-- **Crafted/desecrated default rows (pending post-1.0.1201 batch):** groups made
+- **Crafted/desecrated default rows (1.0.1202 batch):** groups made
   solely of crafted or desecrated modifiers no longer auto-tick in the rare
   default selection. Ordinary Tier-2 explicit affixes still tick. Added a
   regression; suite 803.
 
-- **PoE2 elemental caster-weapon DPS defaults (pending post-1.0.1201 batch):**
+- **PoE2 elemental caster-weapon DPS defaults (1.0.1202 batch):**
   Wands/Sceptres/Staves with elemental damage now tick Total DPS, and tick
   Elemental DPS when it is at least 15% of total. Physical DPS, attack speed
   and crit remain unticked for casters. Updated the caster weapon-default
   regression; suite 803.
 
-- **Non-flask quality defaults (pending post-1.0.1201 batch):** quality >20 now
+- **Non-flask quality defaults (1.0.1202 batch):** quality >20 now
   defaults on for non-rare weapons/armour (and remains on for flasks even when
   rare); charms default on at quality >=10, and rare weapons/armour stay off.
   The same threshold is mirrored in the price window so the visible quality
   toggle matches the sent query. Added regression; suite 804.
 
-- **Movement-speed pseudo default (pending post-1.0.1201 batch):** the movement
+- **Movement-speed pseudo default (1.0.1202 batch):** the movement
   speed pseudo now defaults on unless its only source is an implicit; explicit
   and mixed sources tick it. Added regression; suite 805.
 
-- **Granted-skill default level gate (pending post-1.0.1201 batch):** granted
+- **Granted-skill default level gate (1.0.1202 batch):** granted
   skill rows now default only at level >=19; lower-level grants remain visible
   but unticked (EE2 finalFilterTweaks). Extended the Grants Skill regression
   with a Level 12 Chaos Bolt case. Suite 805.
 
-- **Physical DPS category allow-list (pending post-1.0.1201 batch):** EE2 only
+- **Physical DPS category allow-list (1.0.1202 batch):** EE2 only
   defaults physical DPS for axes/swords/maces, bows, warstaves, crossbows,
   spears, flails and traps. Daggers, claws and talismans now keep the row
   unticked (Twyzel/Obsidian Dagger regression updated); PoE1 attack staves
   stay allowed by their warstaff tag. Suite 805.
 
-- **Veiled rare/magic defaults (pending post-1.0.1201 batch):** PoE2 non-unique
+- **Veiled rare/magic defaults (1.0.1202 batch):** PoE2 non-unique
   veiled items now default to their item level (`misc.ilvl` from the printed
   item level) instead of forcing `misc.veiled=true`; the veiled flag remains for
   unique veiled items. A live query for a rare ilvl 78 veiled ring produced
   19 listings with `ilvl:{min:78}` and no veiled flag. Added checks; suite 805.
 
-- **Unrevealed modifier count (pending post-1.0.1201 batch):** unique PoE2
+- **Unrevealed modifier count (1.0.1202 batch):** unique PoE2
   veiled items now also send
   `pseudo.pseudo_number_of_unrevealed_mods` with the count of printed veiled
   prefix/suffix placeholders (fixture: 5), matching EE2's count alongside the
   veiled flag. Non-unique veiled items do not send the count. Suite 805.
 
-- **PoE2 active pseudo-preset correction (pending post-1.0.1201 batch):**
+- **PoE2 active pseudo-preset correction (1.0.1202 batch):**
   ordinary PoE2 rare/magic defaults now use the same `initUiModFilters`-style
   pseudo preset as PoE1 in the reference tool: raw explicit T1–2, ordinary
   implicits, crafted/desecrated and non-option rune/soul-core rows stay
@@ -436,8 +436,7 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
 
 ## Open parity gaps after this audit
 
-- **PoE2/PoE1 default selection now uses the active pseudo preset (pending
-  post-1.0.1201 batch):** ordinary rare/magic items tick pseudos (life,
+- **PoE2/PoE1 default selection now uses the active pseudo preset (1.0.1202 batch):** ordinary rare/magic items tick pseudos (life,
   elemental/chaos resistance, movement, uses) plus optionized and max-level
   granted-skill rows; raw explicit tiers (even T1–2), ordinary implicits,
   crafted/desecrated rows and non-option rune/soul-core rows stay unticked.
