@@ -5,7 +5,20 @@
 - **Problem:** selecting another Tree preset still called `renderMain`, replacing the complete Builds HTML and rebuilding the tree runtime/entries even when switching between already-loaded tree versions. The cached world bitmap made this about 0.25–0.5 s but it still visibly reloaded the view.
 - **Fix:** new `applyTreeSpecInPlace(build,nextSpec)`. When on the tree tab with the target version already cached, it sets `state.treeSpecId`, clones only the `<canvas id="pb-tree-art">` node to detach old listeners, calls `wireTreeArt(build)` against the cached target entry set/world scene, and updates `renderStatsSidebar`, the custom select label and the tree tab count. The `data-tree-spec` change handler tries this first; otherwise falls back to renderMain. Shared presets and tabs keep their existing flow.
 - **Measured:** PoE2 Mobalytics build (4 versions), reloaded then first switch/cycle 347/253/306/203 ms (cold load of each version), following warm switches 30/36/40/28 ms, second 27–34 ms. PoE1 Fubgun guide seven trees: first pass 86–114 ms, second 16–27 ms. Allocated edges 100/111/108/132 (PoE2) and stats 25/26 stayed correct.
-- **Verification:** tests pending.
+- **Verification:** 833/833 tests; overlay 129; notes checker OK; diff clean.
+  Source smoke `SMOKE_OK` (96 captures, 0 errors, price 270/48 ms); installed
+  smoke `SMOKE_OK` (96 captures, 0 errors, price 397/83 ms). Screenshot/UI
+  data checks confirmed the fast path left the stats sidebar, tab count and
+  select label updated, with 25/26 stat rows still visible.
+- **Release record:** release commit **`06683ce7`**; tag **`v1.0.1227`**; CI
+  run [51680982312](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51680982312)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1227>.
+  Assets: setup **192,086,658 bytes** SHA-512
+  `IUHLgktxVlgpS3MekIMTb4aVrDvivZy2NMpabuPt4iuall3Lz5WzNLL90UpxykidUExbmbt4AaiY/ZpAvZObFQ==`
+  (matches latest.yml), portable **174,699,150 bytes**, blockmap **201,602**
+  bytes, latest.yml 348. Player-facing notes published.
+- **State:** installed 1.0.1227.0; restored clean pre-smoke state
+  (`weathered`, `showLens=false`); app running.
 
 ## Release 1.0.1226 — version-exact trees, retained stats, faster tree switching
 
