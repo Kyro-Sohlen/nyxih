@@ -80,7 +80,7 @@ Updates** also lets you check and install manually at any time.
 Released 2026-12-24.
 
 - **Parity batch:** all 5,483 matcher strings with a trade target now resolve; PoE2 rare/magic defaults use the active pseudo preset; movement-speed pseudo, quality, veiled, caster DPS and physical-DPS defaults were aligned. See `Development/CHANGELOG.md`.
-- **Dictionary:** PoE2 **9526/9526**, PoE1 **18459/18459**.
+- **Dictionary:** PoE2 **9528/9528**, PoE1 **18459/18459**.
 
 ## Status: 1.0.1201
 

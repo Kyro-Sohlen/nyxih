@@ -3,7 +3,7 @@
   "schemaVersion": 3,
   "dataEra": "1.0",
   "gameDataVersion": "1.0.0c",
-  "builtAt": "2026-12-24T03:13:55.966Z",
+  "builtAt": "2026-12-24T03:43:34.506Z",
   "source": {
     "repository": "PathOfBuildingCommunity/PathOfBuilding-PoE2 v0.26.0 src/Data + preserved local unique layouts",
     "commit": "3d6df1a6600976d50131baa5698e606f31e51db5",
@@ -66,10 +66,10 @@
     "stats": {
       "mode": "cache",
       "file": "../../../Users/Kyro/AppData/Roaming/Nyxih/cache/trade-stats-poe2.json",
-      "sha256": "7ea089886039d502f58d410e6505df0ed45128cd48aea6ecbddebacacedd3765",
-      "fetchedAt": 1798082009375,
-      "fetchedAtIso": "2026-12-24T03:13:29.375Z",
-      "entries": 9606,
+      "sha256": "2e9553cc5bc5208dcfc24f1984f5920505cfbfe16474491de68aaee3ef2ad75d",
+      "fetchedAt": 1798083791937,
+      "fetchedAtIso": "2026-12-24T03:43:11.937Z",
+      "entries": 9608,
       "groups": 10
     }
   },
@@ -99,5 +99,5 @@
       "Silver Wolves Heirloom"
     ]
   },
-  "databaseSha256": "b696d516690dd967b31c7e059f89b313eef01ebd02cf6e8f3b17a01869b82216"
+  "databaseSha256": "c800d6e943b77eef34e3ecd3460c455eb7524f8c85232b4e71688921645e46a1"
 }
