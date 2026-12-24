@@ -1308,16 +1308,20 @@ test("The Biting Gale's negative Deflection line is fixed on normal copies, but 
   const altered = corrupted.filters.find((filter) => filter.id === 'explicit.stat_3552135623');
   assert.ok(altered, 'the Vaal-altered numeric value is not hidden as a constant roll');
   assert.equal(altered.roll, -8);
-  assert.equal(altered.min, -8);
+  assert.equal(altered.min, -9);
   assert.equal(altered.max, null);
-  assert.deepEqual(altered.bounds, { roll: -8, min: -12, max: -8 });
+  assert.deepEqual(altered.bounds, { roll: -8, min: -12.2, max: -7.8 });
   assert.equal(altered.corrupted, true);
-  assert.equal(altered.enabled, false, 'a corrupted unique with four visible rows starts unticked');
-  assert.equal(
-    corrupted.filters.some((filter) => filter.id === 'explicit.stat_502237650'),
-    false,
-    'the Lose 1 Endurance Charge value cannot change after rounding and stays hidden'
+  assert.equal(altered.enabled, false, 'a corrupted unique with five visible rows starts unticked');
+  const charge = corrupted.filters.find(
+    (filter) => filter.id === 'explicit.stat_502237650'
   );
+  assert.ok(charge, 'Vaal can scale even a base value of 1 into a decimal range');
+  assert.equal(charge.roll, 1);
+  assert.equal(charge.min, 0);
+  assert.equal(charge.max, null);
+  assert.deepEqual(charge.bounds, { roll: 1, min: 0.78, max: 1.22 });
+  assert.equal(charge.enabled, false);
 });
 
 test('conditional Deflection wording maps to the rune Prevent stat with inverted sign', () => {

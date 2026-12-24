@@ -1,5 +1,22 @@
 # Changelog
 
+## Release 1.0.1211 — decimal Vaal-modified unique bounds
+
+- **Fixed:** Vaal-adjusted unique numeric ranges keep the stat's own decimal
+  precision. Corrupted Death Rush prints Leech `5.75(5)%` and Onslaught
+  `3.4(4)` seconds; 1.0.1210's derived bounds had rounded Vaal ranges to whole
+  numbers, which hid a valid normally fixed numeric row for a base value of 1
+  (for example `Lose 1 Endurance Charge…`). Nyxih now derives unrounded
+  0.78–1.22× bounds from `data/poe2/unique-fixed-definitions`.
+- **Example:** corrupted Biting Gale `-8%` Deflection row bounds
+  `-12.2..-7.8` with default minimum `-9`; the Lose 1 charge row appears with
+  bounds `0.78..1.22`. Uncorrupted fixed rows remain hidden.
+- **Verification:** 826/826 tests; fixture differential 58/58 clean (23
+  explained skips); full combined audit clean (12,064 cases, 11,835
+  compared/clean, 229 explained skips, zero mismatches); overlay 129;
+  `validate:data` 2 valid / 31 known warnings; `git diff --check` clean.
+- **Release record:** pending CI and published asset verification.
+
 ## Release 1.0.1210 — Vaal-altered corrupted unique numeric stats
 
 - **Fixed:** a Vaal Orb can apply its 0.78–1.22× magnitude multiplier to

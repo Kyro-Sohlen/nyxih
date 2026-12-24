@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1211
+
+Released 2026-12-24.
+
+- **Vaal-modified unique stats:** Vaal-adjusted ranges now keep decimal values such as Leech 5.75% or Onslaught 3.4 seconds, including stats whose base value is 1. Truly fixed stats stay hidden.
+
 ## Status: 1.0.1210
 
 Released 2026-12-24.

@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1210 (2026-12-24)
+**Status:** current as of 1.0.1211 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1211 highlights (2026-12-24)
+
+- Decimal Vaal roll bounds are preserved (e.g. Leech 5.75%, Onslaught 3.4 seconds); a base value of 1 shows a usable `0.78..1.22` range on corrupted copies. Uncorrupted fixed rows remain hidden.
 
 ## 1.0.1210 highlights (2026-12-24)
 

@@ -3205,8 +3205,9 @@ function poe2UniqueFixedDefinitionModifiers(name) {
 
 /**
  * Vaal corruption multiplies unique explicit modifier magnitudes by 0.78–1.22
- * and rounds to integers. A normally fixed numeric unique line therefore has
- * no "variable" range, but a corrupted copy can still show a different value.
+ * while preserving the stat's decimal precision. A normally fixed numeric
+ * unique line therefore has no "variable" range, but a corrupted copy can
+ * still show a different value.
  * Recover the base literal from the unique's fixed definition and expose the
  * attainable Vaal range so corrupted rows are not hidden as constant stats.
  */
@@ -3229,8 +3230,11 @@ function poe2VaalFixedRollBounds(item, group) {
     .filter((value) => Number.isFinite(value));
   if (numbers.length !== 1 || numbers[0] === 0) return null;
   const base = numbers[0];
-  const a = Math.round(base * 0.78);
-  const b = Math.round(base * 1.22);
+  // Stats keep their own decimal precision (Vaal rolls such as Leech 5.75%
+  // and Onslaught 3.4 seconds are valid), so do not round the attainable range
+  // to integers: a base value of 1 can become 0.78–1.22 as well.
+  const a = Number((base * 0.78).toFixed(4));
+  const b = Number((base * 1.22).toFixed(4));
   const min = Math.min(a, b);
   const max = Math.max(a, b);
   if (!(max > min)) return null;

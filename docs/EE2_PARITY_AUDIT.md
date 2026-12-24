@@ -719,16 +719,20 @@ as constant. That is incomplete for current PoE2: a Vaal Orb can apply its
 the normal tooltip prints a fixed value without a range. In-game evidence:
 a corrupted **The Biting Gale** can print
 `-8% to amount of Damage Prevented by Deflection` where an uncorrupted copy
-prints `-10%` without parentheses.
+prints `-10%` without parentheses; corrupted **Death Rush** prints Leech
+`5.75(5)%` and Onslaught `3.4(4)` seconds, confirming Vaal ranges keep the
+stat's own decimal precision rather than rounding to integers.
 
 Nyxih now reads the normal fixed value from
-`data/poe2/unique-fixed-definitions`, computes the rounded Vaal range, and
-exposes a corrupted row when that range is non-singleton. Uncorrupted fixed
-rows remain hidden. A corrupted Biting Gale `-8%` now exposes
-`explicit.stat_3552135623` with roll `-8` and editable bounds `-12..-8`
-(fourth visible corrupted row, unticked by default); the `Lose 1` charge row
-still rounds to a single value and stays hidden. The EE2 reference oracle
-still hides the -8 row, so this is an intentional, game-evidence-backed
-departure from that reference gap. Regression coverage is in
-`test/ee2-recognition-parity.test.mjs`. Shipped in Nyxih **1.0.1210**
-(release commit `8162d480`, tag `v1.0.1210`, CI `51600939967`).
+`data/poe2/unique-fixed-definitions`, computes the unrounded decimal Vaal
+range, and exposes a corrupted row when that range is non-singleton.
+Uncorrupted fixed rows remain hidden. A corrupted Biting Gale `-8%` exposes
+`explicit.stat_3552135623` with roll `-8` and editable bounds `-12.2..-7.8`
+(default minimum `-9`); `Lose 1 Endurance Charge` also becomes visible with
+bounds `0.78..1.22`. The EE2 reference oracle still hides these rows, so this
+is an intentional, game-evidence-backed departure from that reference gap.
+Regression coverage is in `test/ee2-recognition-parity.test.mjs`.
+
+Nyxih **1.0.1210** shipped this fix with integer-rounded derived bounds
+(release commit `8162d480`, tag `v1.0.1210`, CI `51600939967`). The decimal
+correction followed in **1.0.1211**.
