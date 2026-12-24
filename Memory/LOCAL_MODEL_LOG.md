@@ -13,6 +13,11 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Released Nyxih 1.0.1212
+- **Weathered Stone** added as the 16th premade theme and official default for fresh installs: charcoal stone surfaces (`#111316`, panel `#1b1d20`, elevated `#292b2e`), warm text (`#aca89d`, headings `#d0c8b5`), cool grey (`#858d92`), restrained bronze (`#95835d`), stone button `#686b6d` with `#f4efe4` text, base/strong borders `#2d3033`/`#454648`, stone-family gradients and soft cool glow. Nyxih Blue stays selectable; existing explicit choices remain. Theme chrome only; PoE item/rarity/mod/tier tokens unchanged. Updated theme catalogue, settings copy, smoke assertions, docs/THEMES, README/FEATURES and tests to 16 themes / 827 tests.
+- Release commit `a89a715d`, tag `v1.0.1212`, CI `51612493447` success; setup 183,368,021 (SHA-512 matches latest.yml), portable 166,849,620, blockmap 193,016, latest.yml 348; all URLs 200; minimal notes published.
+- Gates: 827/827 tests, overlay 129, validate 2 valid + 31 known warnings, notes checker ok, diff check clean. Source smoke with Weathered Stone `SMOKE_OK` (96 captures, 0 renderer errors, 217/62 ms); installed smoke with Weathered Stone `SMOKE_OK` (96 captures, 0 renderer errors, 281/77 ms); state restored, Regex byte-identical, app running 1.0.1212.
+
 ## 2026-12-24 — Released Nyxih 1.0.1211
 - Decimal-precision Vaal range correction: the 1.0.1210 helper rounded derived bounds to integers, which missed stats whose fractional rolls are valid (user: `3.4` seconds, Leech `5.75%`, base `1` can become `0.8`/`1.2`). `poe2VaalFixedRollBounds` now uses unrounded 0.78–1.22x bounds. Corrupted Biting Gale -8 has bounds -12.2..-7.8/min -9; Lose 1 row now appears with 0.78..1.22. Tests updated.
 - Release commit `40eae74c`, tag `v1.0.1211`, CI `51606556103` success; setup 183,367,695 (SHA-512 matches latest.yml), portable 166,849,722, blockmap 192,977, latest.yml 348; all URLs 200; minimal notes published.

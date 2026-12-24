@@ -15,7 +15,21 @@
 - **Verification:** 827/827 tests; overlay input audit 129; source smoke
   `SMOKE_OK` with 96 captures and 0 renderer errors, including the new theme
   screenshot. `git diff --check` clean.
-- **Release record:** pending CI and published asset verification.
+- **Release record:** release commit **`a89a715d`**; tag **`v1.0.1212`**; CI
+  run [51612493447](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51612493447)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1212>.
+  Assets: setup **183,368,021 bytes** SHA-512
+  `1PKMEYNy5xL0Jl7MPe8rrEjuV/Gjsw/XpgTopkJ89Tk9haeH61I42olYjN75Y0YRyQM1LfgoiJJK/k5O5FXAcA==`
+  (matches latest.yml), portable **166,849,620 bytes**, blockmap **193,016**
+  bytes, latest.yml 348. Player-facing notes published; all release URLs
+  returned HTTP 200.
+- **Installed verification:** downloaded CI setup (183,368,021 bytes) installed
+  1.0.1212.0; shared theme, settings and trade client files match source
+  ignoring checkout line endings. Source smoke passed `SMOKE_OK` with
+  Weathered Stone selected (96 captures, 0 renderer errors, price 217/62 ms);
+  installed smoke passed `SMOKE_OK` with Weathered Stone (96 captures,
+  0 renderer errors, price 281/77 ms). State restored; Regex files
+  byte-identical; app running on 1.0.1212.
 
 ## Release 1.0.1211 — decimal Vaal-modified unique bounds
 

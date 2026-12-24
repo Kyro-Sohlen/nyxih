@@ -1,9 +1,9 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-24 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.1211** — release commit **`40eae74c`**, tag **`v1.0.1211`**; CI **51606556103** succeeded.
-**Published assets:** setup **183,367,695 bytes**, portable **166,849,722 bytes**, blockmap **192,977**, latest.yml 348; setup SHA-512 `UUTjMYhc5tjgw9mOrJc0f3UesAu09Jt2SZjnhoADhz209qsgEoCQuqjJSc7iP8oHbINzYTBYnhBvI8OGMUsL/A==` matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1211>.
-**Installed app:** **1.0.1211.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from downloaded CI setup (183,367,695 bytes). Source smoke passed `SMOKE_OK` (239/77 ms); installed smoke passed `SMOKE_OK` on retry after a transient Builds-import timing miss (231/56 ms); 95 captures, 0 renderer errors. State restored, Regex files byte-identical, app running.
+**Current published release:** **Nyxih 1.0.1212** — release commit **`a89a715d`**, tag **`v1.0.1212`**; CI **51612493447** succeeded.
+**Published assets:** setup **183,368,021 bytes**, portable **166,849,620 bytes**, blockmap **193,016**, latest.yml 348; setup SHA-512 `1PKMEYNy5xL0Jl7MPe8rrEjuV/Gjsw/XpgTopkJ89Tk9haeH61I42olYjN75Y0YRyQM1LfgoiJJK/k5O5FXAcA==` matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1212>.
+**Installed app:** **1.0.1212.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from downloaded CI setup (183,368,021 bytes). Source smoke passed `SMOKE_OK` with Weathered Stone (96 captures, 0 renderer errors, 217/62 ms); installed smoke passed `SMOKE_OK` with Weathered Stone (96 captures, 0 renderer errors, 281/77 ms). State restored, Regex files byte-identical, app running.
 **Post-release main:** clean; tests **826**. Known follow-up: the full EE2 behavioral differential still has 229 explicitly explained skips (mostly synthetic contexts EE2 cannot instantiate, stale option mappings and legacy fixture formats); do not run pre-tag installed smoke before the remote latest release catches up — updater `allowDowngrade` can replace a newer local build with the prior latest.
 
 **In 1.0.1209:** broad PoE2 price-check parity pass: two consecutive combined EE2 differential audits clean (12,064 cases, 11,835 compared/clean, 229 explained skips, zero mismatches), 826 tests, overlay 129, validate 2/31. Added `ee2-poe2-oracle` + wording/stat differential harnesses, EE2 `uniqueFixedStats` variant tagging, active-preset/range/source-family/empty-modifier/property fixes, and Relax max-only widening. Public notes are intentionally short and player-facing.
@@ -11,6 +11,8 @@
 **In 1.0.1210:** Vaal Orb-modified corrupted unique numeric stats (e.g. The Biting Gale `-8%` Deflection line) now appear in Price Check with an editable Vaal range; unchanged fixed rows stay hidden. This corrects EE2's stale `hide_const_roll` gap while keeping the normal copy behaviour. Release notes stay minimal and player-facing.
 
 **In 1.0.1211:** Vaal ranges now keep decimal precision (Leech `5.75%`, Onslaught `3.4s`); 1.0.1210's integer-rounded derived bounds were corrected to unrounded 0.78–1.22× ranges, so a base value of 1 can show its `0.78..1.22` bounds too.
+
+**In 1.0.1212:** **Weathered Stone** is the official default theme (16th premade theme): charcoal stone chrome, warm grey text, stone-grey buttons, restrained bronze accents, matching stone-family gradients, base/strong borders `#2d3033`/`#454648`, stone button `#686b6d` with near-ivory text. Nyxih Blue stays optional; existing explicit theme choices remain. No editor/item/mod colours changed. `.smoke/nyxih-theme-weathered.png` is the visual capture.
 
 **Shipped in 1.0.1202 (previous pending notes, now released):** `8ebfb07e` resolves the last 16 targetable matcher strings — 12 jewel-color wordings → `explicit.stat_853326030`, 4 Wind chance variants → `explicit.stat_1555892157`; probe now 8 unresolved of 5,491, all 8 have no trade IDs. Suite **800/800**. `wordedValueStat` is now exported for tests.
 `4a8d354e` APT unique implicit hiding: non-corrupted PoE1 uniques leave ordinary implicit-only groups unticked (Zana 5/6 enabled); corrupted uniques and unique jewels keep implicits. Variant/fixedStats classification remains open. Suite 800.
