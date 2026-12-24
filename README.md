@@ -75,6 +75,15 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.1.15
+
+Released 2026-12-24.
+
+- **Tablet roll correction:** tablet modifiers now clamp only the better side — a positive roll sends min = printed roll and no maximum, so better rolls still match (a 26% sample accepts 27–35%). Negative rolls clamp the maximum only. The earlier two-sided clamp was removed.
+- **Grants Skill filters:** headerless `Grants Skill:` lines in advanced item text now become enabled skill filters (e.g. Chaos Bolt level 20 → `skill.chaosbolt`). Added regression.
+- **Wording:** the flask charge-use line is now aliased; matcher probe is **27 unresolved**, 19 with trade targets.
+- **Parser/filter diff documented:** the new audit findings are recorded in `docs/EE2_PARITY_AUDIT.md`.
+
 ## Status: 1.1.14
 
 Released 2026-12-24.

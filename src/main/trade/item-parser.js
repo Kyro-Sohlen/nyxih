@@ -623,6 +623,7 @@ function parseItem(raw, { game = 'poe1' } = {}) {
       // rune or instilled enchant, e.g. "48% increased Physical Damage (rune)").
       // Do not discard any source-tagged line merely because it lacks a header.
       const socketedRune = MOD_SUFFIX.test(trimmed);
+      const grantedSkill = /^Grants Skill:/i.test(trimmed);
 
       if (ADVANCED_HEADER.test(trimmed)) {
         currentHeader = { ...parseAdvancedHeader(trimmed), group: affixGroup++ };
@@ -683,7 +684,7 @@ function parseItem(raw, { game = 'poe1' } = {}) {
 
       // Socketed support lines are printed without an advanced header even in
       // advanced item text. Keep them; they are real trade stats.
-      if (advanced && !currentHeader && !socketedSupport && !socketedRune) continue;
+      if (advanced && !currentHeader && !socketedSupport && !socketedRune && !grantedSkill) continue;
       if (/^["']/.test(trimmed)) continue;
 
       // Without advanced descriptions there is no reliable way to tell a mod
@@ -775,7 +776,13 @@ function parseItem(raw, { game = 'poe1' } = {}) {
         type:
           suffixType ||
           sectionType ||
-          (socketedSupport ? 'support' : currentHeader ? currentHeader.type : 'explicit'),
+          (socketedSupport
+            ? 'support'
+            : grantedSkill
+              ? 'skill'
+              : currentHeader
+                ? currentHeader.type
+                : 'explicit'),
         annotated: Boolean(suffixMatch),
         values,
         bounds,

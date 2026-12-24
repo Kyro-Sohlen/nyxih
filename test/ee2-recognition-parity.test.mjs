@@ -1077,3 +1077,36 @@ test('fixed-value and additional-count wording aliases resolve with their numeri
   );
   assert.deepEqual(arrows.values, [2]);
 });
+
+test('advanced Grants Skill lines stay as skill modifiers and become filters', async () => {
+  const raw = [
+    'Item Class: Wands',
+    'Rarity: Rare',
+    'Doom Bite',
+    'Withered Wand',
+    '--------',
+    'Item Level: 82',
+    '--------',
+    'Grants Skill: Level 20 Chaos Bolt',
+    '--------',
+    '{ Prefix Modifier "Malignant" (Tier: 4) — Damage, Chaos }',
+    '71(65-74)% increased Chaos Damage',
+    '{ Suffix Modifier "of the Hearth" (Tier: 1) — Mana }',
+    '22(18-22)% increased Mana Regeneration Rate'
+  ].join('\n');
+  const parsed = parseItem(raw, { game: 'poe2' });
+  assert.equal(parsed.ok, true);
+  assert.ok(parsed.item.mods.some((mod) => mod.type === 'skill' && /Chaos Bolt/.test(mod.text)));
+  const result = await priceCheck({
+    itemText: raw,
+    league: 'Standard',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir: POE2_CACHE
+  });
+  assert.equal(result.ok, true);
+  const skill = result.filters.find((filter) => filter.id === 'skill.chaosbolt');
+  assert.ok(skill, 'the granted-skill line is filterable');
+  assert.equal(skill.enabled, true);
+  assert.equal(skill.min, 20);
+});

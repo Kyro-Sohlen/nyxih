@@ -189,9 +189,11 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
 - **Wording and tablet-roll follow-up (1.1.12):** 113 positive alternate
   wording templates now resolve (the EE2 matcher probe drops from 190 to 77
   unresolved strings). Tablet-class selectors now match the real clipboard
-  class, and tablet modifier filters default to the exact printed roll as both
-  min and max (widen steps still drop to band floors). This is the reference
-  `searchInRange=0` behavior for tablets.
+  class, and tablet modifier filters clamp the better side to the printed roll
+  (widen steps still drop to band floors). The initial two-sided clamp was a
+  mistake, corrected in 1.1.15: the reference `searchInRange=0` creates a
+  default roll range of value=value, but `filterFillMinMax` only keeps the
+  better side, so positive tablet mods send a minimum with no maximum.
 
 - **Wording follow-up (1.1.13):** added 33 one-placeholder → presence-template
   aliases (mostly map/tablet and skill/impale/exposure wordings) and 7 fixed
@@ -208,6 +210,36 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   4 multi-placeholder wind-chance lines, and 4 exotic local/unique lines).
   Tablet live validation: the rare Ritual sample's exact-roll request returned
   0, while individual filters returned thousands and widen level 1 returned 21.
+
+- **Wording + tablet clamp correction (1.1.15):** added the flask charge-use
+  alias, leaving **27 unresolved of 5,491** (8 no trade IDs, **19 with trade
+  targets**). Corrected the tablet positive-roll default: minimum = printed
+  roll, maximum remains open (negative rolls get the max clamp only). This
+  allows better 27–35% tablet rolls to match a 26% sample.
+- **Advanced Grants Skill filter (1.1.15):** headerless `Grants Skill:` lines
+  are no longer discarded in advanced item text. They become `skill` modifiers
+  and resolve to their skill stat (e.g. `Grants Skill: Level 20 Chaos Bolt` →
+  `skill.chaosbolt`, enabled, min 20). Regression added.
+
+### Filter/parser diff findings after 1.1.15 (open)
+
+- EE2 replaces any matching source with its pseudo filter, including a single
+  explicit maximum-Life roll, movement implicit, or single resistance line;
+  Nyxih still requires multiple sources for many pseudo rules.
+- Nyxih has attack-speed and increased-physical-damage pseudo rules that EE2
+  keeps commented out; those can merge distinct local/global explicit IDs.
+- EE2's per-element resistance pseudos (`total Fire/Cold/Lightning`) and
+  all-element minimum pseudo are not implemented; Nyxih only has the generic
+  total-elemental sum.
+- Same-text optionized entries are OR-merged; EE2 selects the parsed option
+  (`tradeId|option.value`) for allocations and same-text level options.
+- Rare/magic roll defaults still use Nyxih's 5% headroom/high-roll-to-exact
+  policy; EE2 uses 2% of the roll and band-relative rules.
+- PoE2 property labels `Spirit:`, `Block chance:`, `Runic Ward:` and
+  `Reload Time:` are not parsed yet (so there is no default `item.spirit`
+  property filter and no optional shield/crossbow property rows).
+- Classless `Rarity: Gem` Meta Skill Gems lose `Level:`, are priced as active
+  gems and can treat the instruction paragraph as a modifier.
 
 ## Open parity gaps after this audit
 

@@ -1,10 +1,19 @@
 # Nyxih — Features
 
-**Status:** current as of 1.1.14 (2026-12-24)
+**Status:** current as of 1.1.15 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.1.15 highlights (2026-12-24)
+
+- **Tablet roll clamp corrected:** positive tablet modifiers use a minimum at
+  the printed roll and no upper cap (negative rolls cap the maximum only).
+- **Advanced Grants Skill:** `Grants Skill:` lines now become enabled skill
+  filters instead of being dropped.
+- **Wording:** final charge-use alias; 27 unresolved matcher strings, 19 with
+  trade targets. Parser/filter diff findings appended to the audit.
 
 ## 1.1.14 highlights (2026-12-24)
 

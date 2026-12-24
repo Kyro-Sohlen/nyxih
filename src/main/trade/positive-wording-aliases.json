@@ -618,5 +618,9 @@
   [
     "Wind Skills which can be boosted by Elemental Ground Surfaces count\nas being boosted by Ignited, Shocked, and Chilled Ground",
     "Wind Skills which can be boosted by Elemental Ground Surfaces count\nas being boosted by Chilled Ground"
+  ],
+  [
+    "#% increased Charges per use. -1% to this value when used",
+    "#% increased Charges per use"
   ]
 ]

@@ -5591,11 +5591,11 @@ async function priceCheck({
           ? Math.round(group.roll)
           : null;
       const min =
-        exactTabletRoll !== null && !Number.isFinite(mins[key])
+        exactTabletRoll !== null && group.roll >= 0 && !Number.isFinite(mins[key])
           ? exactTabletRoll
           : groupMin(group, item, mins, margin, rangeMin);
       const max =
-        exactTabletRoll !== null && !Number.isFinite(maxs[key])
+        exactTabletRoll !== null && group.roll < 0 && !Number.isFinite(maxs[key])
           ? exactTabletRoll
           : groupMax(group, maxs);
       // Timeless jewels are identified by their seed; a range would mix outcomes.
@@ -5802,11 +5802,11 @@ async function priceCheck({
           ? Number.isFinite(mins[groupKey(group)])
             ? Math.round(mins[groupKey(group)])
             : group.roll
-          : tabletExactRoll !== null && !Number.isFinite(mins[groupKey(group)])
+          : tabletExactRoll !== null && roll >= 0 && !Number.isFinite(mins[groupKey(group)])
             ? tabletExactRoll
             : groupMin(group, item, mins, attempt.margin, attempt.rangeMin),
         max:
-          tabletExactRoll !== null && !Number.isFinite(maxs[groupKey(group)])
+          tabletExactRoll !== null && roll < 0 && !Number.isFinite(maxs[groupKey(group)])
             ? tabletExactRoll
             : groupMax(group, maxs),
         exact: exactRoll !== null,

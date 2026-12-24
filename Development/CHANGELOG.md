@@ -1,5 +1,24 @@
 # Changelog
 
+## Release 1.1.15 — tablet clamp correction, Grants Skill filters
+
+- **Corrected the 1.1.12 tablet roll clamp:** EE2's `searchInRange=0` sets a
+  default value=value range but `filterFillMinMax` keeps only the better side.
+  Nyxih had started sending min=max; positive tablet modifiers now send
+  min=printed roll with no upper cap (negative rolls get the max clamp only).
+  Updated the Ritual Tablet test accordingly (26/18 min, null max).
+- **Grants Skill filter restored:** advanced item lines beginning with
+  `Grants Skill:` were discarded before the resolver. They now become `skill`
+  modifiers; `Grants Skill: Level 20 Chaos Bolt` resolves to enabled
+  `skill.chaosbolt` min 20. Added a regression using the advanced wand layout.
+- Added the flask charge-use wording alias: matcher probe now **27 unresolved**
+  of 5,491 (8 have no trade ID, **19 with trade targets**).
+- Recorded round-3 parser/filter diff findings in `docs/EE2_PARITY_AUDIT.md`
+  (open: single-source pseudo aggregation, extra non-EE2 pseudo rules, missing
+  per-element resistance pseudos, optionized same-text OR merge, rare/magic
+  roll defaults, new PoE2 property labels, classless Meta Skill Gems).
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.1.14 — wording follow-up and tablet widening check
 
 - Extended positive wording aliases to 155 with 9 exact lines: six wind-ground
