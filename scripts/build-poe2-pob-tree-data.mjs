@@ -19,7 +19,8 @@ import os from 'node:os';
 
 const root = path.join(import.meta.dirname, '..');
 const appData = process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming');
-const source = path.join(appData, 'Path of Building Community (PoE2)', 'TreeData', '1_0', 'tree.lua');
+const treeVersion = String(process.argv[2] || '1_0');
+const source = path.join(appData, 'Path of Building Community (PoE2)', 'TreeData', treeVersion, 'tree.lua');
 if (!fs.existsSync(source)) {
   console.error(`Missing PoB2 tree.lua: ${source}`);
   process.exit(1);
@@ -252,8 +253,8 @@ const packed = list.map((node) => [
 ]);
 const output = {
   game: 'poe2',
-  treeVersion: '1_0',
-  source: 'Path of Building v0.26.0 TreeData/1_0 tree.lua (exact groups, orbits and connections)',
+  treeVersion,
+  source: `Path of Building TreeData/${treeVersion}/tree.lua (exact groups, orbits and connections)`,
   bounds: { minX, minY, maxX, maxY },
   kinds,
   groups: groups.map((group) => (group ? [Number(group.x.toFixed(3)), Number(group.y.toFixed(3))] : null)),
@@ -263,7 +264,10 @@ const output = {
   edges: [...edges.values()],
   connectionRows
 };
-const outFile = path.join(root, 'data', 'poe2', 'passive-tree-dots.json');
+const outFile = path.join(
+  root, 'data', 'poe2',
+  treeVersion === '1_0' ? 'passive-tree-dots.json' : `passive-tree-dots-${treeVersion}.json`
+);
 fs.writeFileSync(outFile, `${JSON.stringify(output)}\n`, 'utf8');
 const kindCounts = {};
 for (const node of list) kindCounts[kinds[node.kind]] = (kindCounts[kinds[node.kind]] || 0) + 1;

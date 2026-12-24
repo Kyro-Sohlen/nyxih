@@ -1,5 +1,12 @@
 # Changelog
 
+## Release 1.0.1226 — version-exact trees, retained stats, faster tree switching
+
+- **Root cause of missing routes:** Mobalytics PoB2 export contained tree specs at versions `0_3`, `0_4`, `0_5`, `1_0`. Only `passive-tree-dots.json` (1_0) was bundled, so `pob-data.passiveTree` silently fell back to 1_0 geometry for earlier versions. Generated per-version layouts from installed PoB2 TreeData for `0_1`–`0_5` and from PoB1 TreeData for `3_25`–`3_28` (new; `3_29` default and `3_30` already existed). Updated both generators to accept the version and write version-suffixed files. Verified the four Mobalytics specs: allocated nodes missing 0 / edges 100,111,108,132 respectively (Tree 1..4).
+- **Lost left-side stats:** switching tree spec made `isActiveCombination` false, and `renderStatsSidebar` returned only an Off preset note. It now keeps displaying the cached imported stats with the existing note + Off preset tag. Verified 25 visible stat rows across all four PoE2 trees (previously blank) and 26 on the PoE1 guide.
+- **Slow tree switching:** new global `treeWorldCaches` LRU (8) reuse rendered whole-tree bitmaps across UI rerenders, keyed by build id/importedAt/spec id/treeVersion/game + canvas size. Lowered world cache pixel cap to 8M. Live timings after this: PoE2 4-tree cycle 0.33/0.25/0.26/0.39 s and second 0.39/0.40/0.39/0.48 s; PoE1 Fubgun 7-tree guide 0.17–0.27 s (previous PoE2 cycle 1.46–1.79 s / 3.18 s before cache adjustments).
+- **Tests:** added legacy-version data + cache/stats regression test (expected new total pending full run).
+
 ## Release 1.0.1225 — Mobalytics imports, compact Builds controls, valuable-roll defaults
 
 - **Mobalytics import (both games):** new `parseMobalyticsUrl` and `fetchMobalyticsPob` in `src/main/pob.js`, wired before the generic URL paths. Supports `/poe-2/builds/<slug>`, `/poe/builds/<slug>`, and `/poe[-2]/profile/<author>/builds/<slug-or-UUID>` (public guides). Uses the public Mobalytics GraphQL endpoint with a compact self-authored document query, reads `data.pobCode`, decodes it through the existing PoB decoder, and returns `source: 'mobalytics'`, `url`, title and game. Verified live: supplied profile UUID build decodes to a PoB2 build (58,047-char XML, 1 item/skill set, 4 tree specs); PoE1 Fubgun guide decodes to a PoB1 build (7 item/skill sets and tree specs). Live API rejects no-PoB guides with a clear message.

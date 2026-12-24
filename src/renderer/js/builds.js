@@ -135,6 +135,7 @@ const treeDataPending = new Map();
 const treeArtManifests = new Map();
 const treeArtManifestPending = new Map();
 const treeArtFailedGames = new Set();
+const treeWorldCaches = new Map();
 let treeArtReadyKey = '';
 const treeArtLoading = new Set();
 const treeImageCache = new Map();
@@ -578,11 +579,9 @@ function renderStatsSidebar(build) {
   }
   const active = isActiveCombination(data);
   if (tag) tag.textContent = active ? 'Active' : 'Off preset';
-  if (!active) {
-    host.innerHTML =
-      '<div class="pb-side-note">Cached stats belong to the exporter\'s active preset. Switching a set here does not recalculate them.</div>';
-    return;
-  }
+  const note = active
+    ? ''
+    : '<div class="pb-side-note">Cached stats belong to the exporter\'s active preset. Switching a set here does not recalculate them.</div>';
   const stats = data.build?.stats || {};
   const sections = [];
   for (const section of STAT_SECTIONS) {
@@ -609,8 +608,8 @@ function renderStatsSidebar(build) {
     );
   }
   host.innerHTML = sections.length
-    ? sections.join('')
-    : '<div class="pb-side-note">This export does not include cached stats.</div>';
+    ? `${note}${sections.join('')}`
+    : `${note}<div class="pb-side-note">This export does not include cached stats.</div>`;
 }
 
 function slotsWithIndex(slots) {
@@ -2118,6 +2117,7 @@ function wireTreeArt(build) {
   }
   treeRuntime = {
     mode: 'art',
+    cacheKey: `${build.id}|${build.importedAt || ''}|${spec?.id || ''}|${spec?.treeVersion || ''}|${game}`,
     game,
     tree,
     entries,
@@ -2964,10 +2964,10 @@ function buildTreeWorldCache(cw, ch) {
   // step). Panning and zooming only transform this bitmap afterwards.
   // The fitted canvas is large on a maximized window; multiplying its pixel
   // dimensions by the initial PoE1 focus zoom can ask for a ~6000×6500 bitmap
-  // (150+ MB) and stall the first paint. Cap the cache at ~16M pixels and let
+  // (150+ MB) and stall the first paint. Cap the cache at ~8M pixels and let
   // the compositor scale that bitmap for deeper zoom steps.
   const desiredK = treeView.k >= 2.6 && treeView.k <= 4.001 ? treeView.k : 2.6;
-  const areaK = Math.sqrt(16_000_000 / Math.max(1, cw * ch));
+  const areaK = Math.sqrt(8_000_000 / Math.max(1, cw * ch));
   const k = Math.max(1, Math.min(desiredK, areaK));
   const worldCanvas = document.createElement('canvas');
   worldCanvas.width = Math.max(1, Math.round(cw * k));
@@ -3052,7 +3052,23 @@ function drawTreeArt() {
   if (!runtime._buildingWorld && treeView.k <= 4.001) {
     const worldKey = `${cw}x${ch}`;
     let world = runtime.worldCache;
-    if (!world || world.key !== worldKey) world = buildTreeWorldCache(cw, ch);
+    if (!world || world.key !== worldKey) {
+      const cacheKey = `${runtime.cacheKey}|${worldKey}`;
+      world = treeWorldCaches.get(cacheKey) || null;
+      if (world) {
+        treeWorldCaches.delete(cacheKey);
+        treeWorldCaches.set(cacheKey, world);
+      } else {
+        world = buildTreeWorldCache(cw, ch);
+        if (world) {
+          treeWorldCaches.set(cacheKey, world);
+          while (treeWorldCaches.size > 8) {
+            treeWorldCaches.delete(treeWorldCaches.keys().next().value);
+          }
+        }
+      }
+      runtime.worldCache = world;
+    }
     if (world && world.key === worldKey) {
       // Full-tree world-space bitmap at the current zoom. Panning only shifts
       // this complete tree image: no blank regions, no re-rendering while

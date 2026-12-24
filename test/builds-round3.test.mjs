@@ -234,3 +234,26 @@ test('PoE1 cluster jewels generate their socket, small, notable and mastery subg
   assert.match(script, /applyPoe1ClusterJewels\(tree, spec, tree\.clusterJewels\)/, 'cluster graph is wired before tree drawing');
   assert.match(script, /scale \* 1\.33,\s*\n\s*portrait\.selected \? 1 : 0\.5/, 'PoE1 ascendancy portraits use PoB DrawAsset scale');
 });
+
+test('PoE1/PoE2 legacy tree-version data is bundled and tree-switch rendering is cached', () => {
+  for (const [game, version, expectedMinNodes] of [
+    ['poe2', '0_1', 3000], ['poe2', '0_2', 3300], ['poe2', '0_3', 4000],
+    ['poe2', '0_4', 4600], ['poe2', '0_5', 4800], ['poe2', '1_0', 5400],
+    ['poe1', '3_25', 2600], ['poe1', '3_26', 2600], ['poe1', '3_27', 2800],
+    ['poe1', '3_28', 2800], ['poe1', '3_29', 2900], ['poe1', '3_30', 2900]
+  ]) {
+    const file = game === 'poe2' && version === '1_0'
+      ? 'data/poe2/passive-tree-dots.json'
+      : game === 'poe1' && version === '3_29'
+        ? 'data/poe1/passive-tree-dots.json'
+        : `data/${game}/passive-tree-dots-${version}.json`;
+    const data = json(file);
+    assert.equal(data.treeVersion, version, `${game} ${version} data is version-specific`);
+    assert.ok(data.nodes.length >= expectedMinNodes, `${game} ${version} has its own node set (${data.nodes.length})`);
+    assert.ok(data.edges.length >= 2000, `${game} ${version} has its own connectors`);
+  }
+  const script = read('src/renderer/js/builds.js');
+  assert.match(script, /const treeWorldCaches = new Map\(\)/, 'rendered tree world bitmaps survive spec switches');
+  assert.match(script, /const cacheKey = `\$\{runtime\.cacheKey\}\|\$\{worldKey\}`/);
+  assert.match(script, /Cached stats belong to the exporter/, 'off-preset tree switches keep cached stats visible with note');
+});

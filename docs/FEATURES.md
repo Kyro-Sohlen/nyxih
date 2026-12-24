@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1225 (2026-12-24)
+**Status:** current as of 1.0.1226 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1226 highlights (2026-12-24)
+
+- **Tree-spec versions:** Mobalytics PoB exports can carry multiple `<Spec>` trees for old game versions. PoE2 now bundles exact `passive-tree-dots` data for `0_1`, `0_2`, `0_3`, `0_4`, `0_5`, `1_0`; PoE1 bundles `3_25`, `3_26`, `3_27`, `3_28`, `3_29`, `3_30`. PoE2 `0_3`–`0_5` and PoE1 `3_25`–`3_28` are new. The generator takes a treeVersion argument and writes a suffix.
+- **No more lost stats while switching:** `renderStatsSidebar` still renders the imported cached stats when the selected preset differs from the exporter's active combination, with the existing "Off preset" tag and explanatory note. Switching tree specs no longer blanks the sidebar.
+- **Faster tree switches:** complete rendered tree bitmaps are cached in a global LRU (`treeWorldCaches`, up to 8) keyed by build/importedAt/spec/treeVersion/game and canvas size. World bitmap cap lowered from 16M to 8M pixels. Live CDP measurements: PoE2 four-tree switches ~0.33–0.48 s (was ~1.5–3.2 s); PoE1 seven-tree guide switches ~0.17–0.27 s.
 
 ## 1.0.1225 highlights (2026-12-24)
 

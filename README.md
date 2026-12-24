@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1226
+
+Released 2026-12-24.
+
+- **Older build versions:** tree data is now bundled per version — PoE2 `0_1`–`1_0` and PoE1 `3_25`–`3_30` — so switching between a build's old/current tree specs uses the exact nodes and connectors for that version.
+- **Stats stay visible:** switching to a non-active tree/preset keeps the cached stats in the sidebar and labels them as belonging to the builder's active preset.
+- **Faster tree switching:** rendered whole-tree bitmaps are cached across switches (within a bounded memory budget), cutting the measured switch time to roughly 0.2–0.5 s.
+
 ## Status: 1.0.1225
 
 Released 2026-12-24.

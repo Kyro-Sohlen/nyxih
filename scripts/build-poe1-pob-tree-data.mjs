@@ -242,7 +242,10 @@ const output = {
   nodes: packed,
   edges: [...edges.values()]
 };
-const outFile = path.join(root, 'data', 'poe1', 'passive-tree-dots.json');
+const outFile = path.join(
+  root, 'data', 'poe1',
+  treeVersion === '3_29' ? 'passive-tree-dots.json' : `passive-tree-dots-${treeVersion}.json`
+);
 fs.writeFileSync(outFile, `${JSON.stringify(output)}\n`, 'utf8');
 const kindCounts = {};
 for (const node of list) kindCounts[kinds[node.kind]] = (kindCounts[kinds[node.kind]] || 0) + 1;
