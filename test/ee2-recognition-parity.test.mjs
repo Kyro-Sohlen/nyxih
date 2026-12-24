@@ -297,6 +297,10 @@ test('veiled prefix/suffix placeholders are recorded as veiled, not searched as 
     exactBase: preview.exactBase
   });
   assert.deepEqual(body.query.filters?.misc_filters?.filters?.veiled, { option: 'true' });
+  const unrevealed = body.query.stats
+    .flatMap((group) => group.filters || [])
+    .find((filter) => filter.id === 'pseudo.pseudo_number_of_unrevealed_mods');
+  assert.equal(unrevealed?.value?.min, 5, 'unique veiled items also require the unrevealed-modifier count');
   assert.deepEqual(
     defaultVeiledItemLevelMins({ ...preview.item, rarity: 'rare', itemLevel: 78 }, {}, {}),
     { 'misc.ilvl': 78 },

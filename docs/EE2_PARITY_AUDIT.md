@@ -417,8 +417,13 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   veiled items now default to their item level (`misc.ilvl` from the printed
   item level) instead of forcing `misc.veiled=true`; the veiled flag remains for
   unique veiled items. A live query for a rare ilvl 78 veiled ring produced
-  19 listings with `ilvl:{min:78}` and no veiled flag. The unrevealed modifier
-  count pseudo is still not implemented. Added checks; suite 805.
+  19 listings with `ilvl:{min:78}` and no veiled flag. Added checks; suite 805.
+
+- **Unrevealed modifier count (pending post-1.0.1201 batch):** unique PoE2
+  veiled items now also send
+  `pseudo.pseudo_number_of_unrevealed_mods` with the count of printed veiled
+  prefix/suffix placeholders (fixture: 5), matching EE2's count alongside the
+  veiled flag. Non-unique veiled items do not send the count. Suite 805.
 
 ## Open parity gaps after this audit
 

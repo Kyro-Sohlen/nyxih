@@ -96,6 +96,15 @@ function buildQuery(
         !/^(armour|weapon|socket)\./.test(filter.id) &&
         !/^meta\./.test(filter.id)
     );
+  if (game === 'poe2' && item.isVeiled && item.rarity === 'unique') {
+    const count = Array.isArray(item.veiledMods) ? item.veiledMods.length : 0;
+    if (count > 0) {
+      statFilters = [
+        ...statFilters,
+        { id: 'pseudo.pseudo_number_of_unrevealed_mods', min: count }
+      ];
+    }
+  }
 
   const makeStatEntry = (filter, id = filter.id) => {
     // Option stats carry their option in a "|N" suffix. GGG accepts the full
