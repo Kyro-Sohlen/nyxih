@@ -509,7 +509,7 @@ Gain 6 Life per Enemy Killed
   assert.equal(pseudo.enabled, true, 'pseudo resist is checked by default');
   assert.equal(pseudo.roll, 22);
   assert.equal(pseudo.display, '+22% total Elemental Resistance');
-  assert.equal(pseudo.min, 21, 'pseudo default min starts 5% below the roll, never below the band floor');
+  assert.equal(pseudo.min, 19, 'EE2 pseudo default uses the configured 10% range (22 → floor 19.8)');
   assert.equal(pseudo.pseudoCount, 1);
   const coldSpecific = cold.filters.find(
     (filter) => filter.id === 'pseudo.pseudo_total_cold_resistance'

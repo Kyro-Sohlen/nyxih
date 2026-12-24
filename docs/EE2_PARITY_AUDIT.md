@@ -268,10 +268,12 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   (`floor(roll - abs(roll)*0.02)`, clamped to band floor) and the Tier-1
   high-roll-to-exact shortcut is disabled for those rows. Relic/Tablet rows
   keep EE2's zero-range exact floor. Updated four old 5% expectations
-  (e.g. roll 15 → min14, roll 10 → min9). Still open: PoE2 pseudo/default
-  preset rows use the configured 10% range in EE2 (`initUiModFilters`), and
-  PoE2 unique/range-width defaults have their own EE2 formula; Nyxih's
-  pseudo/unique paths still use the older headroom policy.
+  (e.g. roll 15 → min14, roll 10 → min9). PoE2 non-unique non-pseudo rows
+  also use the configured **10%** active-pseudo range for pseudo rows now
+  (roll22 → min19; updated cold-ring regression). Still open: PoE2 unique
+  range-width defaults and unique/relic/tablet pseudo-range edge cases have
+  their own EE2 formula; those Nyxih paths still use the older headroom
+  policy.
 - ~~PoE2 property labels `Spirit:`, `Block chance:`, `Runic Ward:` and
   `Reload Time:` are not parsed yet~~ — resolved in 1.1.16 below.
 - ~~Classless `Rarity: Gem` Meta Skill Gems lose `Level:`, are priced as active

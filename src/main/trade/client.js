@@ -2910,7 +2910,9 @@ function groupMin(group, item, mins, margin, rangeMin) {
   if (rangeMin) return null;
 
   if (group.pseudo) {
-    if (aptPoe1) return Math.max(1, Math.floor(group.roll - Math.abs(group.roll) * 0.1));
+    if (aptPoe1 || ee2Poe2) {
+      return Math.max(1, Math.floor(group.roll - Math.abs(group.roll) * 0.1));
+    }
     if (group.roll < 0) return Math.floor(group.roll * 0.95);
     return Math.max(1, Math.ceil(group.roll * 0.95));
   }
