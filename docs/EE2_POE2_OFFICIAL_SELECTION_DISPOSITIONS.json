@@ -1,0 +1,159 @@
+{
+  "authority": "current official PoE2 trade dictionary",
+  "dispositions": [
+    {
+      "type": "explicit",
+      "text": "# Charm Slots",
+      "ee2Target": "explicit.stat_2582079000",
+      "officialSelection": "explicit.stat_554899692",
+      "reason": "Both targets exist; current official wording/context selects Nyxih target (exact printed wording, current map/area qualification, or context-specific twin). EE2 target is older/coarser reference wording. Accepted under official-PoE2-dictionary authority."
+    },
+    {
+      "type": "explicit",
+      "text": "# Charm Slot",
+      "ee2Target": "explicit.stat_2582079000",
+      "officialSelection": "explicit.stat_554899692",
+      "reason": "Both targets exist; current official wording/context selects Nyxih target (exact printed wording, current map/area qualification, or context-specific twin). EE2 target is older/coarser reference wording. Accepted under official-PoE2-dictionary authority."
+    },
+    {
+      "type": "explicit",
+      "text": "Slam Skills you use yourself cause an additional Aftershock",
+      "ee2Target": "explicit.stat_2045949233",
+      "officialSelection": "explicit.stat_2940260479",
+      "reason": "Both targets exist; current official wording/context selects Nyxih target (exact printed wording, current map/area qualification, or context-specific twin). EE2 target is older/coarser reference wording. Accepted under official-PoE2-dictionary authority."
+    },
+    {
+      "type": "explicit",
+      "text": "#% chance to inflict Bleeding on Hit",
+      "ee2Target": "explicit.stat_2174054121",
+      "officialSelection": "explicit.stat_1519615863",
+      "reason": "Both targets exist; current official wording/context selects Nyxih target (exact printed wording, current map/area qualification, or context-specific twin). EE2 target is older/coarser reference wording. Accepted under official-PoE2-dictionary authority."
+    },
+    {
+      "type": "fractured",
+      "text": "#% chance to inflict Bleeding on Hit",
+      "ee2Target": "fractured.stat_2174054121",
+      "officialSelection": "explicit.stat_1519615863",
+      "reason": "Both targets exist; current official wording/context selects Nyxih target (exact printed wording, current map/area qualification, or context-specific twin). EE2 target is older/coarser reference wording. Accepted under official-PoE2-dictionary authority."
+    },
+    {
+      "type": "desecrated",
+      "text": "#% chance to inflict Bleeding on Hit",
+      "ee2Target": "desecrated.stat_2174054121",
+      "officialSelection": "explicit.stat_1519615863",
+      "reason": "Both targets exist; current official wording/context selects Nyxih target (exact printed wording, current map/area qualification, or context-specific twin). EE2 target is older/coarser reference wording. Accepted under official-PoE2-dictionary authority."
+    },
+    {
+      "type": "explicit",
+      "text": "#% increased Experience gain in Map",
+      "ee2Target": "explicit.stat_3666934677",
+      "officialSelection": "explicit.stat_57434274",
+      "reason": "Both targets exist; current official wording/context selects Nyxih target (exact printed wording, current map/area qualification, or context-specific twin). EE2 target is older/coarser reference wording. Accepted under official-PoE2-dictionary authority."
+    },
+    {
+      "type": "rune",
+      "text": "#% increased Experience gain in Map",
+      "ee2Target": "rune.stat_3666934677",
+      "officialSelection": "explicit.stat_57434274",
+      "reason": "Both targets exist; current official wording/context selects Nyxih target (exact printed wording, current map/area qualification, or context-specific twin). EE2 target is older/coarser reference wording. Accepted under official-PoE2-dictionary authority."
+    },
+    {
+      "type": "explicit",
+      "text": "#% reduced Experience gain in Map",
+      "ee2Target": "explicit.stat_3666934677",
+      "officialSelection": "explicit.stat_57434274",
+      "reason": "Both targets exist; current official wording/context selects Nyxih target (exact printed wording, current map/area qualification, or context-specific twin). EE2 target is older/coarser reference wording. Accepted under official-PoE2-dictionary authority."
+    },
+    {
+      "type": "rune",
+      "text": "#% reduced Experience gain in Map",
+      "ee2Target": "rune.stat_3666934677",
+      "officialSelection": "explicit.stat_57434274",
+      "reason": "Both targets exist; current official wording/context selects Nyxih target (exact printed wording, current map/area qualification, or context-specific twin). EE2 target is older/coarser reference wording. Accepted under official-PoE2-dictionary authority."
+    },
+    {
+      "type": "explicit",
+      "text": "#% increased Gold found in Map",
+      "ee2Target": "explicit.stat_1133965702",
+      "officialSelection": "explicit.stat_1276056105",
+      "reason": "Both targets exist; current official wording/context selects Nyxih target (exact printed wording, current map/area qualification, or context-specific twin). EE2 target is older/coarser reference wording. Accepted under official-PoE2-dictionary authority."
+    },
+    {
+      "type": "fractured",
+      "text": "#% increased Gold found in this Area",
+      "ee2Target": "fractured.stat_1276056105",
+      "officialSelection": "explicit.stat_1133965702",
+      "reason": "Both targets exist; current official wording/context selects Nyxih target (exact printed wording, current map/area qualification, or context-specific twin). EE2 target is older/coarser reference wording. Accepted under official-PoE2-dictionary authority."
+    },
+    {
+      "type": "fractured",
+      "text": "#% reduced Gold found in this Area",
+      "ee2Target": "fractured.stat_1276056105",
+      "officialSelection": "explicit.stat_1133965702",
+      "reason": "Both targets exist; current official wording/context selects Nyxih target (exact printed wording, current map/area qualification, or context-specific twin). EE2 target is older/coarser reference wording. Accepted under official-PoE2-dictionary authority."
+    },
+    {
+      "type": "explicit",
+      "text": "Map contains an additional Abyss",
+      "ee2Target": "explicit.stat_3490187949",
+      "officialSelection": "explicit.stat_1070816711",
+      "reason": "Both targets exist; current official wording/context selects Nyxih target (exact printed wording, current map/area qualification, or context-specific twin). EE2 target is older/coarser reference wording. Accepted under official-PoE2-dictionary authority."
+    },
+    {
+      "type": "desecrated",
+      "text": "Map contains an additional Abyss",
+      "ee2Target": "desecrated.stat_3490187949",
+      "officialSelection": "explicit.stat_1070816711",
+      "reason": "Both targets exist; current official wording/context selects Nyxih target (exact printed wording, current map/area qualification, or context-specific twin). EE2 target is older/coarser reference wording. Accepted under official-PoE2-dictionary authority."
+    },
+    {
+      "type": "explicit",
+      "text": "Area contains an additional Abyss",
+      "ee2Target": "explicit.stat_3490187949",
+      "officialSelection": "explicit.stat_1070816711",
+      "reason": "Both targets exist; current official wording/context selects Nyxih target (exact printed wording, current map/area qualification, or context-specific twin). EE2 target is older/coarser reference wording. Accepted under official-PoE2-dictionary authority."
+    },
+    {
+      "type": "desecrated",
+      "text": "Area contains an additional Abyss",
+      "ee2Target": "desecrated.stat_3490187949",
+      "officialSelection": "explicit.stat_1070816711",
+      "reason": "Both targets exist; current official wording/context selects Nyxih target (exact printed wording, current map/area qualification, or context-specific twin). EE2 target is older/coarser reference wording. Accepted under official-PoE2-dictionary authority."
+    },
+    {
+      "type": "explicit",
+      "text": "Areas with Powerful Map Bosses contain an additional Azmeri Spirit",
+      "ee2Target": "explicit.stat_358129101",
+      "officialSelection": "explicit.stat_775597083",
+      "reason": "Both targets exist; current official wording/context selects Nyxih target (exact printed wording, current map/area qualification, or context-specific twin). EE2 target is older/coarser reference wording. Accepted under official-PoE2-dictionary authority."
+    },
+    {
+      "type": "explicit",
+      "text": "Recover #% of maximum Mana on Kill",
+      "ee2Target": "explicit.stat_1030153674",
+      "officialSelection": "explicit.stat_1604736568",
+      "reason": "Both targets exist; current official wording/context selects Nyxih target (exact printed wording, current map/area qualification, or context-specific twin). EE2 target is older/coarser reference wording. Accepted under official-PoE2-dictionary authority."
+    },
+    {
+      "type": "fractured",
+      "text": "Recover #% of maximum Mana on Kill",
+      "ee2Target": "fractured.stat_1604736568",
+      "officialSelection": "explicit.stat_1030153674",
+      "reason": "Both targets exist; current official wording/context selects Nyxih target (exact printed wording, current map/area qualification, or context-specific twin). EE2 target is older/coarser reference wording. Accepted under official-PoE2-dictionary authority."
+    },
+    {
+      "type": "desecrated",
+      "text": "Recover #% of maximum Mana on Kill",
+      "ee2Target": "desecrated.stat_1604736568",
+      "officialSelection": "explicit.stat_1030153674",
+      "reason": "Both targets exist; current official wording/context selects Nyxih target (exact printed wording, current map/area qualification, or context-specific twin). EE2 target is older/coarser reference wording. Accepted under official-PoE2-dictionary authority."
+    },
+    {
+      "type": "explicit",
+      "text": "Areas with Powerful Map Bosses contain an additional Strongbox",
+      "ee2Target": "explicit.stat_3240183538",
+      "officialSelection": "explicit.stat_3040603554",
+      "reason": "Both targets exist; current official wording/context selects Nyxih target (exact printed wording, current map/area qualification, or context-specific twin). EE2 target is older/coarser reference wording. Accepted under official-PoE2-dictionary authority."
+    }
+  ]
+}

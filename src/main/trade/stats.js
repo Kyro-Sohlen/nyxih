@@ -933,6 +933,29 @@ function resolveMod(mod, index, prefer = null, options = {}) {
       confidence: 'exact'
     };
   }
+  if (options.game === 'poe2') {
+    const exact = String(mod.text || '').trim();
+    const requested = prefer || mod.type || "explicit";
+    const type = ["explicit", "fractured", "desecrated"].includes(requested)
+      ? requested
+      : "explicit";
+    if (/^\d+(?:\.\d+)?% to Monster Critical Damage Bonus$/i.test(exact)) {
+      return {
+        id: `${type}.stat_57326096`,
+        text: "Monsters have #% Critical Damage Bonus",
+        type,
+        confidence: "exact"
+      };
+    }
+    if (/^\d+(?:\.\d+)? to maximum number of Summoned Ballista Totems$/i.test(exact)) {
+      return {
+        id: `${type}.stat_1823942939`,
+        text: "# to Ballista Totem Limit",
+        type,
+        confidence: "exact"
+      };
+    }
+  }
   // PoE2 trap bases print "Trap Rearm time is 4 seconds", while the trade
   // implicit template is singular ("Trap Rearm time is # second").
   if (/^Trap Rearm time is\s+\d+(?:\.\d+)?\s+seconds$/i.test(String(mod.text || '').trim())) {

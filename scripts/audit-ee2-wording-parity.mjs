@@ -14,6 +14,12 @@ const cacheFile = path.join(root, '.smoke', 'cache', 'trade-stats-poe2.json');
 const cached = JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
 const index = buildIndex(cached.groups || cached.result || []).byText;
 const lines = fs.readFileSync(ee2File, 'utf8').trim().split('\n').map(JSON.parse);
+const dispositionFile = path.join(root, 'docs', 'EE2_POE2_OFFICIAL_SELECTION_DISPOSITIONS.json');
+const dispositions = JSON.parse(fs.readFileSync(dispositionFile, 'utf8')).dispositions || [];
+const dispositionKeys = new Set(
+  dispositions.map((entry) => `${entry.type}\u0000${entry.text}\u0000${entry.ee2Target}\u0000${entry.officialSelection}`)
+);
+let acceptedOfficialSelection = 0;
 const num = (id) => String(id).replace(/^.*?\./, '').split('|')[0];
 const officialText = new Map();
 for (const group of cached.groups || cached.result || []) {
@@ -53,6 +59,11 @@ for (const stat of lines) {
             ))
         ) {
           if (num(result.id) !== num(expected)) equivalentText++;
+        } else if (
+          result &&
+          dispositionKeys.has(`${type}\u0000${matcher.string}\u0000${expected}\u0000${result.id}`)
+        ) {
+          acceptedOfficialSelection++;
         } else if (!expectedText) {
           excluded.push({
             text: matcher.string,
@@ -80,6 +91,7 @@ const report = {
   reference: 'Exiled Exchange 2 only (not APT)',
   total,
   equivalentText,
+  acceptedOfficialSelection,
   excluded,
   matched: total - mismatches.length - excluded.length,
   mismatches
