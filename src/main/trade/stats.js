@@ -1043,6 +1043,18 @@ function resolveMod(mod, index, prefer = null, options = {}) {
         {
           plain: 'Your Chaos Damage Poisons Enemies',
           percent: 'Your Chaos Damage has #% chance to Poison Enemies'
+        },
+        {
+          plain: 'Gain a Flask Charge when you deal a Critical Strike',
+          percent: '#% chance to gain a Flask Charge when you deal a Critical Strike'
+        },
+        {
+          plain: 'Gain a Frenzy Charge on Critical Strike',
+          percent: '#% chance to gain a Frenzy Charge on Critical Strike'
+        },
+        {
+          plain: 'Curse Enemies with Vulnerability on Hit',
+          percent: '#% chance to Curse Enemies with Vulnerability on Hit'
         }
       ].find((entry) =>
         normalizeText(mod.text) === normalizeText(entry.plain)

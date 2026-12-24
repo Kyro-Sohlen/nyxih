@@ -219,7 +219,10 @@ function buildQuery(
         // (`{empty_if_100}`).
         const emptyIf100Alt =
           (filter.id === 'explicit.stat_2503377690' && id === 'explicit.stat_1526933524') ||
-          (filter.id === 'explicit.stat_2894297982' && id === 'explicit.stat_3549040753');
+          (filter.id === 'explicit.stat_2894297982' && id === 'explicit.stat_3549040753') ||
+          (filter.id === 'explicit.stat_3738001379' && id === 'explicit.stat_1546046884') ||
+          (filter.id === 'explicit.stat_3032585258' && id === 'explicit.stat_398702949') ||
+          (filter.id === 'explicit.stat_2213584313' && id === 'explicit.stat_3967845372');
         if (emptyIf100Alt) {
           return { id, disabled: false, hide: false };
         }

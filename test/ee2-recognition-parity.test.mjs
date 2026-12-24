@@ -104,6 +104,35 @@ test('APT Instant Recovery merges the percent-recovery stat at value 100', () =>
   );
   assert.equal(poison.id, 'explicit.stat_2894297982');
   assert.ok(poison.alternatives.includes('explicit.stat_3549040753'));
+  for (const [plain, percent, primaryId, altId] of [
+    [
+      'Gain a Flask Charge when you deal a Critical Strike',
+      '#% chance to gain a Flask Charge when you deal a Critical Strike',
+      'explicit.stat_3738001379',
+      'explicit.stat_1546046884'
+    ],
+    [
+      'Gain a Frenzy Charge on Critical Strike',
+      '#% chance to gain a Frenzy Charge on Critical Strike',
+      'explicit.stat_3032585258',
+      'explicit.stat_398702949'
+    ],
+    [
+      'Curse Enemies with Vulnerability on Hit',
+      '#% chance to Curse Enemies with Vulnerability on Hit',
+      'explicit.stat_2213584313',
+      'explicit.stat_3967845372'
+    ]
+  ]) {
+    const mergeIndex = buildIndex([
+      { id: 'explicit', entries: [{ id: primaryId, text: percent }, { id: altId, text: plain }] }
+    ]).byText;
+    const merged = resolveMod({ text: plain, type: 'explicit' }, mergeIndex, 'explicit', {
+      game: 'poe1'
+    });
+    assert.equal(merged.id, primaryId, plain);
+    assert.ok(merged.alternatives.includes(altId), plain);
+  }
 });
 
 test('printed plural charm wording resolves the official (Global) template', () => {
