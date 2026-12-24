@@ -1284,6 +1284,16 @@ test('advanced Grants Skill lines stay as skill modifiers and become filters', a
   assert.ok(skill, 'the granted-skill line is filterable');
   assert.equal(skill.enabled, true);
   assert.equal(skill.min, 20);
+  const lowSkillResult = await priceCheck({
+    itemText: raw.replace('Level 20 Chaos Bolt', 'Level 12 Chaos Bolt'),
+    league: 'Standard',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir: POE2_CACHE
+  });
+  const lowSkill = lowSkillResult.filters.find((filter) => filter.id === 'skill.chaosbolt');
+  assert.ok(lowSkill, 'the low-level granted skill is still shown');
+  assert.equal(lowSkill.enabled, false, 'EE2 only default-ticks granted skills at level 19+');
 });
 
 test('current PoE2 property labels parse and the Spirit total becomes the default property filter', async () => {

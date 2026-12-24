@@ -402,6 +402,11 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   speed pseudo now defaults on unless its only source is an implicit; explicit
   and mixed sources tick it. Added regression; suite 805.
 
+- **Granted-skill default level gate (pending post-1.0.1201 batch):** granted
+  skill rows now default only at level >=19; lower-level grants remain visible
+  but unticked (EE2 finalFilterTweaks). Extended the Grants Skill regression
+  with a Level 12 Chaos Bolt case. Suite 805.
+
 ## Open parity gaps after this audit
 
 - **PoE2 default selection — open correction (rechecked 2026-12-24):** Nyxih

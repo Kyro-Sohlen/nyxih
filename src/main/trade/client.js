@@ -2128,11 +2128,15 @@ function selectRareDefaultIds(
       }
       continue;
     }
-    // APT's default PoE1 rare preset is the pseudo preset: exact numeric
-    // affixes and ordinary implicits start disabled. (Jewel/flask/charm/relic
-    // categories still enable their relevant rows below.)
-    if (item.game === 'poe1' && item.rarity !== 'unique') continue;
     const mods = group.mods || [];
+    // EE2's active rare/magic preset is the pseudo preset: exact numeric
+    // affixes and ordinary implicits start disabled. Grants Skill is the one
+    // exception: max-level grants (>=19) are enabled by finalFilterTweaks.
+    if (mods.length > 0 && mods.every((mod) => mod.type === 'skill')) {
+      if (Number(group.roll) >= 19) selected.add(id);
+      continue;
+    }
+    if (item.game === 'poe1' && item.rarity !== 'unique') continue;
     const allImplicit = mods.length > 0 && mods.every((mod) => mod.type === 'implicit');
     // Implicits are handled after selection: base-guaranteed ones stay off,
     // while rolled/endgame/corrupted implicits are added by the existing
