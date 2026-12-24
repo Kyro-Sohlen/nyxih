@@ -852,3 +852,10 @@ test('the ready toast is armed on every launch, not only after an update', () =>
   assert.match(mainSrc, /const wasRunning = gameRunning;[\s\S]{0,160}gameRunning = status\.running;/);
   assert.match(mainSrc, /if \(wasRunning && !gameRunning\) readyToastShown = false;/);
 });
+
+test('the updater accepts the controlled return from 1.1.x to the 1.0.x patch line', () => {
+  const updaterSrc = fs.readFileSync(new URL('../src/main/updater.js', import.meta.url), 'utf8');
+  assert.match(updaterSrc, /updater\.autoDownload = false/);
+  assert.match(updaterSrc, /updater\.allowDowngrade = true/);
+  assert.match(updaterSrc, /Versioning returns to the 1\.0\.x patch line/);
+});

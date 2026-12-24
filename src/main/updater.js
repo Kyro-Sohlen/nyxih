@@ -383,6 +383,10 @@ function initUpdater() {
 
   updater.autoDownload = false;
   updater.autoInstallOnAppQuit = false;
+  // Versioning returns to the 1.0.x patch line after the short 1.1.x run.
+  // Semver sees 1.0.x as lower; allow that controlled downgrade so installed
+  // 1.1.x builds can pick up the next batch normally.
+  updater.allowDowngrade = true;
 
   updater.on('checking-for-update', () => {
     setState({ status: 'checking', message: 'Checking for updates…' });
