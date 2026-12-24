@@ -5,6 +5,9 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Granted-skill default level gate (pending local)
+- `4908e689`: selectRareDefaultIds handles skill groups before preset skip; only level>=19 ticked, low-level visible unticked. Added low-level test. Tests 805. Broad PoE2 active-pseudo preset switch attempted again and reverted due 9 existing expectation conflicts; remains open documented.
+
 ## 2026-12-24 — Movement-speed pseudo default + corrected preset audit (pending local)
 - `588b216b`: add pseudo_increased_movement_speed to default when not sole implicit (explicit/mixed enabled). Regression. Tests 805. Local ahead 19; no release.
 - Correction from follow-up audit: ordinary PoE2 rare/magic active EE2 default is initUiModFilters pseudo preset, so T1–2 raw explicit should also be disabled. Our PoE2 still exact-style (PoE1 uses pseudo since 1.0.1200); naive switch broke 10 tests and was reverted. Documented as open correction. Other new findings (skill level<19, veiled rarity, pdps allow-list) not yet applied.
