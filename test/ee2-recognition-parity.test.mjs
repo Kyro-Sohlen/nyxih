@@ -1046,3 +1046,34 @@ test('positive map/tablet wording aliases resolve to the official stat with the 
   );
   assert.deepEqual(packSize.values, [12]);
 });
+
+test('fixed-value and additional-count wording aliases resolve with their numeric semantics', () => {
+  const index = buildIndex([
+    {
+      id: 'explicit',
+      entries: [
+        { id: 'explicit.stat_1509134228', text: '#% increased Physical Damage' },
+        { id: 'explicit.stat_30642521', text: 'You can apply # additional Curses' },
+        { id: 'explicit.stat_3423006863', text: 'Arrows Pierce an additional Target' }
+      ]
+    }
+  ]).byText;
+  const noPhysical = { text: 'No Physical Damage', type: 'explicit' };
+  assert.equal(
+    resolveMod(noPhysical, index, 'explicit', { game: 'poe2', exactOnly: true })?.id,
+    'explicit.stat_1509134228'
+  );
+  assert.deepEqual(noPhysical.values, [-100]);
+  const curse = { text: 'You can apply an additional Curse', type: 'explicit' };
+  assert.equal(
+    resolveMod(curse, index, 'explicit', { game: 'poe2', exactOnly: true })?.id,
+    'explicit.stat_30642521'
+  );
+  assert.deepEqual(curse.values, [1]);
+  const arrows = { text: 'Arrows Pierce 2 additional Targets', type: 'explicit' };
+  assert.equal(
+    resolveMod(arrows, index, 'explicit', { game: 'poe2', exactOnly: true })?.id,
+    'explicit.stat_3423006863'
+  );
+  assert.deepEqual(arrows.values, [2]);
+});

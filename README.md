@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.1.13
+
+Released 2026-12-24.
+
+- **More wording coverage:** 33 additional one-placeholder templates and 7 fixed-value aliases (No Physical Damage, No Strength Requirement, curse magnitude, Bleeding, Instilled Modifier, additional Curses). Matcher probe unresolved wordings: **77 → 37**.
+- **Dictionary refreshed again:** live coverage is now PoE2 **9517/9517** and PoE1 **18459/18459**.
+
 ## Status: 1.1.12
 
 Released 2026-12-24.

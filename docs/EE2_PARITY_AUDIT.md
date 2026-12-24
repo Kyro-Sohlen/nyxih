@@ -109,11 +109,11 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   Tragedy, Pale Sovereign variants, rare Time-Lost jewels, wrapped
   unique/rune stats, five-mod Heart copies, Greentusk, veiled placeholders,
   headerless enchants, Relic promotion, category mappings and polarity queries;
-- live dictionary audit at 2026-12-24: PoE2 **9515/9515**, PoE1
+- live dictionary audit at 2026-12-24: PoE2 **9517/9517**, PoE1
   **18459/18459**, zero missing/stale; newly published PoE2 Allocates option
   IDs were imported into the local matrix dictionary, including the four
   Strike True / Sanguine Rite explicit+crafted IDs found at 1.0.91. The
-  1.1.5–1.1.10 gates picked up 34 newly published PoE2 stats (explicit and
+  1.1.5–1.1.13 gates picked up 36 newly published PoE2 stats (explicit and
   fractured `Allies in your Presence Regenerate # Rage per second…` and
   `skill.kinetic_overload`, plus a further 31 entries) and rebuilt the local
   matrix dictionary.
@@ -192,6 +192,13 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   class, and tablet modifier filters default to the exact printed roll as both
   min and max (widen steps still drop to band floors). This is the reference
   `searchInRange=0` behavior for tablets.
+
+- **Wording follow-up (1.1.13):** added 33 one-placeholder → presence-template
+  aliases (mostly map/tablet and skill/impale/exposure wordings) and 7 fixed
+  value mappings (No Physical Damage −100, No Strength Requirement −100, curse
+  magnitudes zero −100, cannot inflict Bleeding 0, second Instilled Modifier 1,
+  additional/fewer Curses ±1). The EE2 matcher probe is now **37 unresolved
+  strings out of 5,491**.
 
 ## Open parity gaps after this audit
 

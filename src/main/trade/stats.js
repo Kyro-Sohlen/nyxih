@@ -274,6 +274,17 @@ function wordedValueStat(text) {
   ]);
   const hit = fixed.get(value.toLowerCase());
   if (hit) return { text: hit, value: 100 };
+  const fixedValue = new Map([
+    ['no physical damage', { text: '#% increased Physical Damage', value: -100 }],
+    ['no strength requirement', { text: '#% increased Strength Requirement', value: -100 }],
+    ['magnitudes of curses you inflict are zero', { text: '#% more Curse Magnitudes', value: -100 }],
+    ['attacks cannot inflict bleeding', { text: 'Attacks have #% chance to inflict Bleeding', value: 0 }],
+    ['can have a second instilled modifier', { text: 'Can have # additional Instilled Modifiers', value: 1 }],
+    ['you can apply one fewer curse', { text: 'You can apply # additional Curses', value: -1 }],
+    ['you can apply an additional curse', { text: 'You can apply # additional Curses', value: 1 }]
+  ]);
+  const special = fixedValue.get(value.toLowerCase());
+  if (special) return special;
   const avoid = /^Avoid (Chaos|Cold|Fire|Lightning|Physical) Damage from Hits$/i.exec(value);
   if (avoid) {
     return {

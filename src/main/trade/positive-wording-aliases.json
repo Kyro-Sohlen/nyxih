@@ -450,5 +450,137 @@
   [
     "Zarokh, the Temporal drops # additional Baryas",
     "Zarokh, the Temporal drops an additional Barya"
+  ],
+  [
+    "1% to Maximum Cold Resistance per # Blue Support Gems Socketed",
+    "+1% to Maximum Cold Resistance per Blue Support Gem Socketed"
+  ],
+  [
+    "1% to Maximum Fire Resistance per # Red Support Gems Socketed",
+    "+1% to Maximum Fire Resistance per Red Support Gem Socketed"
+  ],
+  [
+    "1% to Maximum Lightning Resistance per # Green Support Gems Socketed",
+    "+1% to Maximum Lightning Resistance per Green Support Gem Socketed"
+  ],
+  [
+    "Adapt # times to the highest Elemental Damage Type of each Hit you take",
+    "Adapt to the highest Elemental Damage Type of each Hit you take"
+  ],
+  [
+    "Ambushing Hits inflict Corrupted Blood equal to #% of Damage",
+    "Ambushing Hits are Corrupting"
+  ],
+  [
+    "Ambushing Hits with this Weapon inflict Corrupted Blood on\nHit equal to #% of Damage dealt",
+    "Ambushing Hits with this Weapon are Corrupting"
+  ],
+  [
+    "# additional Rooms are revealed on the Trial Map",
+    "An additional Room is revealed on the Trial Map"
+  ],
+  [
+    "Arrows Pierce # additional Targets",
+    "Arrows Pierce an additional Target"
+  ],
+  [
+    "#% chance for Attack Hits to apply Incision",
+    "Attack Hits apply Incision"
+  ],
+  [
+    "#% chance to Blind Chilled enemies on Hit",
+    "Blind Chilled enemies on Hit"
+  ],
+  [
+    "#% more Immobilisation buildup",
+    "Cannot cause Immobilisation buildup"
+  ],
+  [
+    "Critical Hits Impale # times",
+    "Critical Hits Impale"
+  ],
+  [
+    "#% of damage Blocked is Recouped as Mana",
+    "Damage Blocked is Recouped as Mana"
+  ],
+  [
+    "Eat a Soul when you Hit a Unique Enemy, no more than once every # seconds",
+    "Eat a Soul when you Hit a Unique Enemy, no more than once every second"
+  ],
+  [
+    "Every # seconds, gain a Verisium Infusion",
+    "Every second, gain a Verisium Infusion"
+  ],
+  [
+    "Extracts up to # additional Impales on Hit",
+    "Extracts an additional Impale on Hit"
+  ],
+  [
+    "#% Surpassing Chance for Fissures to Branch an additional time",
+    "Fissures Branch an additional time"
+  ],
+  [
+    "#% chance to grant Volatility on Critical Hit",
+    "Gain Volatility on Critical Hit"
+  ],
+  [
+    "Grenade Skills Fire # additional Projectiles",
+    "Grenade Skills Fire an additional Projectile"
+  ],
+  [
+    "Hits with Empowered Attacks Impale # times",
+    "Hits with Empowered Attacks Impale"
+  ],
+  [
+    "Hits with this Weapon Impale # times",
+    "Hits with this Weapon Impale"
+  ],
+  [
+    "Hits with this Weapon Impale Frozen Enemies # times",
+    "Hits with this Weapon Impale Frozen Enemies"
+  ],
+  [
+    "Inactive Ammunition Skills Overload a bolt every # seconds",
+    "Inactive Ammunition Skills Overload a bolt every second"
+  ],
+  [
+    "Inflict Cold Exposure on Hit, lowering Total Cold Resistance by #%",
+    "Inflict Cold Exposure on Hit"
+  ],
+  [
+    "Inflict Elemental Exposure on Hit, lowering Total Elemental Resistances by #%",
+    "Inflict Elemental Exposure on Hit"
+  ],
+  [
+    "Intimidate enemies for # seconds when they Hit you",
+    "Intimidate enemies when they Hit you"
+  ],
+  [
+    "Loads # additional bolts",
+    "Loads an additional bolt"
+  ],
+  [
+    "#% chance to Purify on Killing Blow",
+    "Purifies on Killing Blow"
+  ],
+  [
+    "Rain Skills fire # additional Projectiles",
+    "Rain Skills fire an additional Projectile"
+  ],
+  [
+    "The Merchant has # additional Choices",
+    "The Merchant has an additional Choice"
+  ],
+  [
+    "Warcries Empower # additional Attacks",
+    "Warcries Empower an additional Attack"
+  ],
+  [
+    "You can Socket # additional copies of each Lineage Support Gem, in different Skills",
+    "You can Socket an additional copy of each Lineage Support Gem, in different Skills"
+  ],
+  [
+    "#% of your current Energy Shield is added to your Armour for\ndetermining your Physical Damage Reduction from Armour",
+    "Your current Energy Shield is added to your Armour for\ndetermining your Physical Damage Reduction from Armour"
   ]
 ]

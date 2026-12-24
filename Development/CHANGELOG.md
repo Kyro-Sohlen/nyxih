@@ -1,5 +1,19 @@
 # Changelog
 
+## Release 1.1.13 — second wording alias batch
+
+- Extended `positive-wording-aliases.json` from 113 to **146** entries (33
+  one-placeholder-to-presence templates) and added fixed-value mappings for
+  No Physical Damage (-100), No Strength Requirement (-100), zero Curse
+  Magnitudes (-100), cannot inflict Bleeding (0), a second Instilled Modifier
+  (1), and additional/fewer Curses (+1/-1).
+- EE2 matcher wording probe: **77 → 37 unresolved strings out of 5,491**.
+- Added fixed-value/additional-count wording regressions.
+- The live gate picked up 2 more official PoE2 stat IDs (9515 → **9517**);
+  rebuilt the PoE2 matrix dictionary. Coverage is 9517/9517 PoE2 and
+  18459/18459 PoE1, zero gaps.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.1.12 — wording aliases and tablet roll coverage
 
 - Added `positive-wording-aliases.json` with 113 printed→official templates
