@@ -258,7 +258,7 @@ test('reference defaults enable only the always-on pseudo totals, not every cont
   assert.equal(selected.has('pseudo.pseudo_total_mana'), false, 'mana pseudo stays off');
 });
 
-test('APT PoE1 defaults tick total Chaos Resistance except a sole crafted source', () => {
+test('PoE1/PoE2 defaults tick total Chaos Resistance with crafted/augment exceptions', () => {
   const item = { itemClass: 'Rings', baseType: 'Amethyst Ring', rarity: 'rare', game: 'poe1' };
   const chaos = (mods) => ({
     id: 'pseudo.pseudo_total_chaos_resistance',
@@ -283,6 +283,28 @@ test('APT PoE1 defaults tick total Chaos Resistance except a sole crafted source
     selectRareDefaultIds([chaos([{ type: 'crafted' }, { type: 'explicit' }])], item).includes(
       'pseudo.pseudo_total_chaos_resistance'
     ),
+    true
+  );
+  const poe2 = { ...item, game: 'poe2' };
+  assert.equal(
+    selectRareDefaultIds([chaos([{ type: 'explicit' }])], poe2).includes(
+      'pseudo.pseudo_total_chaos_resistance'
+    ),
+    true,
+    'EE2 enables total chaos for an ordinary PoE2 source'
+  );
+  assert.equal(
+    selectRareDefaultIds([chaos([{ type: 'rune', label: 'augment' }])], poe2).includes(
+      'pseudo.pseudo_total_chaos_resistance'
+    ),
+    false,
+    'EE2 hides a sole augment-sourced total chaos pseudo'
+  );
+  assert.equal(
+    selectRareDefaultIds(
+      [chaos([{ type: 'rune', label: 'augment' }, { type: 'explicit' }])],
+      poe2
+    ).includes('pseudo.pseudo_total_chaos_resistance'),
     true
   );
 });
