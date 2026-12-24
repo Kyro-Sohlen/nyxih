@@ -5,7 +5,23 @@
 - **Mobalytics import (both games):** new `parseMobalyticsUrl` and `fetchMobalyticsPob` in `src/main/pob.js`, wired before the generic URL paths. Supports `/poe-2/builds/<slug>`, `/poe/builds/<slug>`, and `/poe[-2]/profile/<author>/builds/<slug-or-UUID>` (public guides). Uses the public Mobalytics GraphQL endpoint with a compact self-authored document query, reads `data.pobCode`, decodes it through the existing PoB decoder, and returns `source: 'mobalytics'`, `url`, title and game. Verified live: supplied profile UUID build decodes to a PoB2 build (58,047-char XML, 1 item/skill set, 4 tree specs); PoE1 Fubgun guide decodes to a PoB1 build (7 item/skill sets and tree specs). Live API rejects no-PoB guides with a clear message.
 - **Builds header:** removed the big PoE1/PoE2 tabs; added a small inline `PoE 1 | PoE 2` switch before the build picker. Builds boot defaults `state.buildGame` from `getState().settings.gameProfile` (manual switch still filters the list; import auto-selects its own game via existing `rememberBuildGame`). `Locate folder` is now `Locate PoB 1 Folder` / `Locate PoB 2 Folder`; `Import build` is `Import from website`; the whole tree summary strip is removed; tree search moved into the Items/Tree/Skills preset row, same height, right after the selectors; `Update build from Source` is now immediately before the search field. Import dialog copy lists Mobalytics.
 - **Price Checker defaults:** `selectRareDefaultIds` now calls `isValuableDefaultRoll` and ticks valuable explicit stat families regardless of tier: increased/more damage, damage over time, +level of skills/gems, critical chance/multiplier/damage bonus, maximum life, resistance, attack speed/cast speed; armour items also tick added damage. Crafted/enchant/rune/implicit rows stay governed by existing rules. Updated affected price-default tests and the overlay audit wording.
-- **Verification:** 832 tests; overlay audit pending after wording update; source/installed smoke pending.
+- **Verification:** 832/832 tests; overlay 129; notes checker OK; diff clean.
+  Live endpoint checks decoded the supplied PoE2 profile build (58,047-char XML,
+  1 item/skill set, 4 tree specs) and PoE1 Fubgun guide (294,649-char XML,
+  7 item/skill/tree sets). Source smoke `SMOKE_OK` after updating old
+  tree-summary/label smoke expectations (96 captures, 0 errors, price
+  255/60 ms). Installed smoke `SMOKE_OK` on retry (96 captures, 0 errors,
+  price 276/71 ms; first attempt hit the known cross-window
+  Trade Search import-follow timing probe).
+- **Release record:** release commit **`5d1eecda`**; tag **`v1.0.1225`**; CI
+  run [51672701662](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51672701662)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1225>.
+  Assets: setup **191,003,745 bytes** SHA-512
+  `oTkDv8e9knfUAbe45vMUyWrefV9dVuP4+8s6BHw/ubior4QY1dIEkO8kMma7doroxOjOwmaDBCw8vl9iWbFDlA==`
+  (matches latest.yml), portable **174,425,989 bytes**, blockmap **200,085**
+  bytes, latest.yml 348. Player-facing notes published.
+- **State:** installed 1.0.1225.0; restored clean pre-smoke state
+  (`weathered`, `showLens=false`); app running.
 
 ## Release 1.0.1224 — socket jewel tooltips + balanced tree summary
 
