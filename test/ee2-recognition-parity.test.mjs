@@ -1274,7 +1274,7 @@ test("Idol of Uldurn's Amulet increased Spirit uses the non-Sceptre official twi
   assert.deepEqual(preview.unmatched, []);
 });
 
-test("The Biting Gale's negative Deflection line maps to the official Prevent stat with its sign but is hidden as a constant roll", async () => {
+test("The Biting Gale's negative Deflection line is fixed on normal copies, but Vaal-altered -8 is filtered", async () => {
   const raw = fs.readFileSync(
     path.join(process.cwd(), 'test', 'fixtures', 'items', 'the-biting-gale.txt'),
     'utf8'
@@ -1298,6 +1298,26 @@ test("The Biting Gale's negative Deflection line maps to the official Prevent st
   );
   assert.equal(stat?.id, 'explicit.stat_3552135623');
   assert.equal(stat?.text, 'Prevent #% of Damage from Deflected Hits');
+
+  const corruptedRaw = raw
+    .replace('-10% to amount', '-8% to amount')
+    .replace('\n--------\nThe caravan', '\n--------\nCorrupted\n--------\nThe caravan');
+  const corrupted = await previewPoe2(corruptedRaw);
+  assert.equal(corrupted.ok, true);
+  assert.equal(corrupted.item.corrupted, true);
+  const altered = corrupted.filters.find((filter) => filter.id === 'explicit.stat_3552135623');
+  assert.ok(altered, 'the Vaal-altered numeric value is not hidden as a constant roll');
+  assert.equal(altered.roll, -8);
+  assert.equal(altered.min, -8);
+  assert.equal(altered.max, null);
+  assert.deepEqual(altered.bounds, { roll: -8, min: -12, max: -8 });
+  assert.equal(altered.corrupted, true);
+  assert.equal(altered.enabled, false, 'a corrupted unique with four visible rows starts unticked');
+  assert.equal(
+    corrupted.filters.some((filter) => filter.id === 'explicit.stat_502237650'),
+    false,
+    'the Lose 1 Endurance Charge value cannot change after rounding and stays hidden'
+  );
 });
 
 test('conditional Deflection wording maps to the rune Prevent stat with inverted sign', () => {

@@ -710,3 +710,24 @@ Parity changes landed in this round include:
 - Test expectations updated to these verified reference behaviours; suite
   **826/826 passing**. Shipped in Nyxih **1.0.1209** (release commit
   `2a1849d3`, tag `v1.0.1209`, CI `51594530171`).
+
+### Post-release correction — Vaal-altered fixed unique stats
+
+EE2's `hideNotVariableStat` treats a unique explicit row with no parsed bounds
+as constant. That is incomplete for current PoE2: a Vaal Orb can apply its
+0.78–1.22× magnitude multiplier to numeric unique explicit modifiers even when
+the normal tooltip prints a fixed value without a range. In-game evidence:
+a corrupted **The Biting Gale** can print
+`-8% to amount of Damage Prevented by Deflection` where an uncorrupted copy
+prints `-10%` without parentheses.
+
+Nyxih now reads the normal fixed value from
+`data/poe2/unique-fixed-definitions`, computes the rounded Vaal range, and
+exposes a corrupted row when that range is non-singleton. Uncorrupted fixed
+rows remain hidden. A corrupted Biting Gale `-8%` now exposes
+`explicit.stat_3552135623` with roll `-8` and editable bounds `-12..-8`
+(fourth visible corrupted row, unticked by default); the `Lose 1` charge row
+still rounds to a single value and stays hidden. The EE2 reference oracle
+still hides the -8 row, so this is an intentional, game-evidence-backed
+departure from that reference gap. Regression coverage is in
+`test/ee2-recognition-parity.test.mjs`.

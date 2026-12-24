@@ -3174,6 +3174,69 @@ function ee2Poe2HiddenUniqueGroup(group, item = {}) {
   return false;
 }
 
+let poe2UniqueFixedDefinitionIndex = null;
+
+function poe2UniqueFixedDefinitionModifiers(name) {
+  const key = String(name || '').trim().toLowerCase();
+  if (!key) return null;
+  if (!poe2UniqueFixedDefinitionIndex) {
+    poe2UniqueFixedDefinitionIndex = new Map();
+    const dir = path.join(__dirname, '..', '..', '..', 'data', 'poe2', 'unique-fixed-definitions');
+    try {
+      for (const file of fs.readdirSync(dir)) {
+        if (!file.endsWith('.json')) continue;
+        try {
+          const doc = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+          const names = [doc.unique, file.replace(/\.json$/i, '').replace(/_/g, ' ')];
+          for (const uniqueName of names) {
+            const lookup = String(uniqueName || '').trim().toLowerCase();
+            if (lookup) poe2UniqueFixedDefinitionIndex.set(lookup, doc.modifiers || []);
+          }
+        } catch {
+          /* one unreadable unique definition must not break price checking */
+        }
+      }
+    } catch {
+      /* optional helper data unavailable */
+    }
+  }
+  return poe2UniqueFixedDefinitionIndex.get(key) || null;
+}
+
+/**
+ * Vaal corruption multiplies unique explicit modifier magnitudes by 0.78–1.22
+ * and rounds to integers. A normally fixed numeric unique line therefore has
+ * no "variable" range, but a corrupted copy can still show a different value.
+ * Recover the base literal from the unique's fixed definition and expose the
+ * attainable Vaal range so corrupted rows are not hidden as constant stats.
+ */
+function poe2VaalFixedRollBounds(item, group) {
+  if (!item || item.rarity !== 'unique' || !item.corrupted) return null;
+  if (group.bounds || group.pseudo) return null;
+  if (!Number.isFinite(Number(group.roll)) || !/#/.test(String(group.text || ''))) return null;
+  const mods = group.mods || [];
+  if (mods.length !== 1) return null;
+  const mod = mods[0];
+  if (mod.type !== 'explicit') return null;
+  const definitions = poe2UniqueFixedDefinitionModifiers(item.name || item.tradeName);
+  if (!definitions?.length) return null;
+  const definition = definitions.find(
+    (entry) => normalizeText(entry.text) === normalizeText(mod.text)
+  );
+  if (!definition || (Array.isArray(definition.ranges) && definition.ranges.length)) return null;
+  const numbers = [...String(definition.text || '').matchAll(/[+-]?\d+(?:\.\d+)?/g)]
+    .map((match) => Number(match[0]))
+    .filter((value) => Number.isFinite(value));
+  if (numbers.length !== 1 || numbers[0] === 0) return null;
+  const base = numbers[0];
+  const a = Math.round(base * 0.78);
+  const b = Math.round(base * 1.22);
+  const min = Math.min(a, b);
+  const max = Math.max(a, b);
+  if (!(max > min)) return null;
+  return { min, max };
+}
+
 function ee2Poe2EmptyModifierGroup(item, grouped, stats) {
   const rarity = String(item.rarity || '').toLowerCase();
   if (rarity !== 'magic' && rarity !== 'rare') return null;
@@ -6912,6 +6975,15 @@ async function priceCheck({
         }
       }
       if (sourceFamilyClones.length) grouped.push(...sourceFamilyClones);
+    }
+  }
+  if (game === 'poe2' && item.rarity === 'unique' && item.corrupted) {
+    for (const group of grouped) {
+      const vaalBounds = poe2VaalFixedRollBounds(item, group);
+      if (!vaalBounds) continue;
+      group.vaalVariant = true;
+      group.bounds = { ...vaalBounds };
+      group.ee2SignedBounds = { ...vaalBounds };
     }
   }
   if (game === 'poe2' && item.rarity === 'unique') {
