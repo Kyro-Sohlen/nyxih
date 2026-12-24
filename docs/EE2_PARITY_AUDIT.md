@@ -310,10 +310,11 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   value-100 matcher `Instant Recovery`; EE2 instead keeps
   explicit.stat_1526933524 for the plain Instant Recovery flag. This is an
   APT-only merge transform and was not ported in the 1.0.1202 batch.
-  Post-release work now handles the plain `Instant Recovery` matcher: value
-  100 is recorded plus an OR alternative to
-  explicit.stat_2503377690. Other APT merges (fractional/recovery transforms
-  beyond this case, flag/poison conversions) remain open.
+  Post-release work now handles the plain `Instant Recovery` matcher the APT
+  way: the primary becomes explicit.stat_2503377690 with value 100; the flag
+  stat explicit.stat_1526933524 is an unvalued OR alternative like APT's
+  `{empty_if_100}`. Other APT merges (fractional/recovery transforms beyond
+  this case, flag/poison conversions) remain open.
 - APT unique preset classification (Variant/fixedStats and hiding non-corrupted
   unique implicits) is only partially ported: the implicit hiding landed in the
   1.0.1202 batch; the Variant/fixedStats row classification remains

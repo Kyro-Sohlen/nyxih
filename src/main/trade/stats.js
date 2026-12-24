@@ -1041,14 +1041,15 @@ function resolveMod(mod, index, prefer = null, options = {}) {
     const hit = chooseExact(index.get(normalizeText('Instant Recovery')) || []);
     if (hit) {
       if (!Array.isArray(mod.values) || !mod.values.length) mod.values = [100];
-      const alt = (index.get(normalizeText('#% of Recovery applied Instantly')) || [])
+      const pct = (index.get(normalizeText('#% of Recovery applied Instantly')) || [])
         .find((entry) => entry.type === hit.type);
-      return finish({
-        ...hit,
-        ...(alt && alt.id !== hit.id
-          ? { alternatives: [...new Set([...(hit.alternatives || []), alt.id])] }
-          : {})
-      });
+      if (pct && pct.id !== hit.id) {
+        return finish({
+          ...pct,
+          confidence: 'exact',
+          alternatives: [...new Set([hit.id, ...(pct.alternatives || [])])]
+        });
+      }
     }
   }
   if (index.literalIndex && /\d/.test(String(mod.text || ''))) {

@@ -213,7 +213,18 @@ function buildQuery(
     orGroups.push({
       type: 'count',
       value: { min: 1 },
-      filters: [...new Set([filter.id, ...altIds])].map((id) => makeStatEntry(filter, id))
+      filters: [...new Set([filter.id, ...altIds])].map((id) => {
+        // APT's Instant Recovery percent-merge puts the value-100 OR on the
+        // percent stat while the flag stat is an unvalued OR alternative
+        // (`{empty_if_100}`).
+        if (
+          id === 'explicit.stat_1526933524' &&
+          filter.id === 'explicit.stat_2503377690'
+        ) {
+          return { id, disabled: false, hide: false };
+        }
+        return makeStatEntry(filter, id);
+      })
     });
   }
   const statGroups = [];

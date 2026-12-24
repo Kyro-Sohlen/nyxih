@@ -74,9 +74,19 @@ test('APT Instant Recovery merges the percent-recovery stat at value 100', () =>
   ]).byText;
   const mod = { text: 'Instant Recovery', type: 'explicit' };
   const stat = resolveMod(mod, index, 'explicit', { game: 'poe1' });
-  assert.equal(stat.id, 'explicit.stat_1526933524');
+  assert.equal(stat.id, 'explicit.stat_2503377690');
   assert.deepEqual(mod.values, [100]);
-  assert.ok(stat.alternatives.includes('explicit.stat_2503377690'));
+  assert.ok(stat.alternatives.includes('explicit.stat_1526933524'));
+  const query = buildQuery({}, [{ id: stat.id, min: 100, orIds: stat.alternatives }], {
+    game: 'poe1'
+  }).query;
+  const merged = query.stats.find((group) => group.type === 'count');
+  assert.deepEqual(merged.filters.find((entry) => entry.id === stat.id).value, { min: 100 });
+  assert.equal(
+    merged.filters.find((entry) => entry.id === 'explicit.stat_1526933524').value,
+    undefined,
+    'the flag alternative is unvalued, like APT {empty_if_100}'
+  );
 });
 
 test('printed plural charm wording resolves the official (Global) template', () => {
