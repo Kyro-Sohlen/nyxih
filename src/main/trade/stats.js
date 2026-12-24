@@ -383,12 +383,39 @@ function wordedValueStat(text) {
       (m) => ({ text: 'Recover #% of maximum Life on Kill', value: -Number(m[1]) })
     ],
     [
-      /^Your Hits treat (Fire|Cold|Lightning) Resistance as (\d+(?:\.\d+)?)% higher than actual value$/i,
-      (m) => ({ text: `Damage Penetrates #% ${m[1]} Resistance`, value: -Number(m[2]) })
+      /^Lose (\d+(?:\.\d+)?)% of Life when you Block$/i,
+      (m) => ({ text: 'Recover #% of Life when you Block', value: -Number(m[1]) })
+    ],
+    [
+      /^(While .*?, )?Your Hits treat (Fire|Cold|Lightning) Resistance as (\d+(?:\.\d+)?)% higher than actual value$/i,
+      (m) => ({
+        text: `${m[1] || ''}Damage Penetrates #% ${m[2]} Resistance`,
+        value: -Number(m[3])
+      })
     ],
     [
       /^Removes (\d+(?:\.\d+)?) of your Life per Enemy Hit$/i,
       (m) => ({ text: 'Grants # Life per Enemy Hit', value: -Number(m[1]) })
+    ],
+    [
+      /^Removes (\d+(?:\.\d+)?) of your Life and Mana per Enemy Hit$/i,
+      (m) => ({ text: 'Grants # Life and Mana per Enemy Hit', value: -Number(m[1]) })
+    ],
+    [
+      /^Removes (\d+(?:\.\d+)?) of your Mana per Enemy Hit$/i,
+      (m) => ({ text: 'Grants # Mana per Enemy Hit', value: -Number(m[1]) })
+    ],
+    [
+      /^Can have (\d+) fewer Traps? placed at a time$/i,
+      (m) => ({ text: 'Can have up to # additional Trap placed at a time', value: -Number(m[1]) })
+    ],
+    [
+      /^Retaliation Skills become Usable for (\d+(?:\.\d+)?)% shorter$/i,
+      (m) => ({ text: 'Retaliation Skills become Usable for #% longer', value: -Number(m[1]) })
+    ],
+    [
+      /^Alert Level reduces by (\d+(?:\.\d+)?)% per second$/i,
+      (m) => ({ text: 'Alert Level increases by #% per second', value: -Number(m[1]) })
     ],
     [
       /^Require (\d+(?:\.\d+)?) fewer enemies to be Surrounded$/i,

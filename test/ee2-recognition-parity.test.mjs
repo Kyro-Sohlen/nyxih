@@ -97,6 +97,22 @@ test('direct signed wording and polarity-based negation never double-negate', ()
   );
 });
 
+test('opposite direct wording families all carry their printed roll sign', () => {
+  for (const text of [
+    'Lose 3% of Life when you Block',
+    'Removes 3 of your Life and Mana per Enemy Hit',
+    'Removes 3 of your Mana per Enemy Hit',
+    'Can have 3 fewer Traps placed at a time',
+    'Retaliation Skills become Usable for 3% shorter',
+    'Alert Level reduces by 3% per second',
+    'While a Unique Enemy is in your Presence, Your Hits treat Fire Resistance as 3% higher than actual value'
+  ]) {
+    const worded = wordedValueStat(text);
+    assert.equal(worded?.value, -3, text);
+    assert.equal(worded?.negatesPrintedRoll, true, text);
+  }
+});
+
 test('literal numbers in official stat templates are not collapsed into placeholders', () => {
   const index = buildIndex([
     {
