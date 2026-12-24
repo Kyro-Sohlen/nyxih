@@ -524,10 +524,10 @@ Gain 6 Life per Enemy Killed
     false,
     'the single cold implicit is folded into pseudos, not left as a raw stat'
   );
-  // The selected explicit damage mod is still ticked alongside the pseudo row.
+  // In the active pseudo preset, raw explicit rows stay unticked.
   assert.equal(
     cold.filters.some((filter) => filter.enabled && /Lightning Damage to Attacks/i.test(filter.display || '')),
-    true
+    false
   );
 
   const chaos = await priceCheck({

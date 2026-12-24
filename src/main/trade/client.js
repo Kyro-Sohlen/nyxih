@@ -2110,12 +2110,10 @@ function selectRareDefaultIds(
   item = {},
   { isMap = false, limit = 4, isBaseImplicit = () => false, includeImplicit = false } = {}
 ) {
-  // Reference-style default selection: a fresh price check enables every
-  // non-explicit stat family (implicit, enchant, crafted, fractured, rune,
-  // desecrated, ...), but only Tier 1–2 explicit affixes. Pseudo totals stay
-  // off except the two universally useful ones (elemental resistance and
-  // total life) plus remaining uses. This replaces the old wide T1–T7/leech/
-  // accuracy heuristic, which over-constrained the initial query.
+  // EE2's active rare/magic default is the pseudo preset (initUiModFilters):
+  // only pseudo totals plus optionized/NotComparable rows start ticked. Raw
+  // explicit tiers, ordinary implicits, crafted/desecrated and normal rune
+  // rows stay unticked until the user selects the exact preset or ticks them.
   const selected = new Set();
   const alwaysOnPseudo = new Set([
     'pseudo.pseudo_total_elemental_resistance',
@@ -2158,7 +2156,11 @@ function selectRareDefaultIds(
       if (Number(group.roll) >= 19) selected.add(id);
       continue;
     }
-    if (item.game === 'poe1' && item.rarity !== 'unique') continue;
+    if (item.rarity !== 'unique') {
+      // EE2 optionized stats (tradeId|N) stay enabled in the pseudo preset.
+      if (String(group.id || '').includes('|')) selected.add(id);
+      continue;
+    }
     const allImplicit = mods.length > 0 && mods.every((mod) => mod.type === 'implicit');
     // Implicits are handled after selection: base-guaranteed ones stay off,
     // while rolled/endgame/corrupted implicits are added by the existing

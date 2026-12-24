@@ -425,15 +425,23 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   prefix/suffix placeholders (fixture: 5), matching EE2's count alongside the
   veiled flag. Non-unique veiled items do not send the count. Suite 805.
 
+- **PoE2 active pseudo-preset correction (pending post-1.0.1201 batch):**
+  ordinary PoE2 rare/magic defaults now use the same `initUiModFilters`-style
+  pseudo preset as PoE1 in the reference tool: raw explicit T1–2, ordinary
+  implicits, crafted/desecrated and non-option rune/soul-core rows stay
+  unticked. Optionized rows (`tradeId|N`) and granted skills at level >=19
+  remain enabled. About eight old regression expectations were updated; suite
+  stays 805 tests. Uniques still retain the previous visible-window rule.
+
 ## Open parity gaps after this audit
 
-- **PoE2 default selection — open correction (rechecked 2026-12-24):** Nyxih
-  currently uses exact-style rules (Tier 1–2 explicit ticks, non-explicit
-  families, always-on pseudos). EE2's `createPresets` actually supplies
-  `initUiModFilters` for ordinary rare/magic and leaves even Tier 1–2 raw
-  explicit rows disabled. PoE1 was switched to the pseudo preset in 1.0.1200;
-  doing the same for PoE2 remains an open behavior change (about 10 existing
-  regression expectations depend on the old selection).
+- **PoE2/PoE1 default selection now uses the active pseudo preset (pending
+  post-1.0.1201 batch):** ordinary rare/magic items tick pseudos (life,
+  elemental/chaos resistance, movement, uses) plus optionized and max-level
+  granted-skill rows; raw explicit tiers (even T1–2), ordinary implicits,
+  crafted/desecrated rows and non-option rune/soul-core rows stay unticked.
+  This corrects the earlier exact-style selection; the affected regressions
+  were updated.
   Uniques with more than three resolved groups use the same exact rules;
   uniques with three or fewer groups enable every row (the reference
   visible-window rule). Property-row gates now follow the reference: Block

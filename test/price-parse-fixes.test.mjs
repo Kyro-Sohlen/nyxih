@@ -151,7 +151,7 @@ test('post-fetch unique bands do not lower exact level or high-roll defaults', (
   assert.deepEqual(filters[2].bounds, { roll: 314, min: 250, max: 350 });
 });
 
-test('a PoE2 fractured suffix resolves to the explicit trade stat in Stat mode', async () => {
+test('a PoE2 fractured suffix resolves to the explicit trade stat but starts unticked in the pseudo preset', async () => {
   const result = await priceCheck({
     itemText: horrorLocket,
     league: 'Conquerors of Wraeclast',
@@ -164,7 +164,7 @@ test('a PoE2 fractured suffix resolves to the explicit trade stat in Stat mode',
   assert.ok(crit, 'the fractured suffix has a trade filter');
   assert.equal(crit.id, 'explicit.stat_587431675');
   assert.equal(crit.fractured, true, 'the UI can still mark the row as fractured');
-  assert.equal(crit.enabled, true);
+  assert.equal(crit.enabled, false);
   assert.equal(result.filters.some((filter) => String(filter.id).startsWith('fractured.')), false);
 });
 

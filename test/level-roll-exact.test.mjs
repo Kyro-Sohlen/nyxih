@@ -140,7 +140,7 @@ test('level rolls default their minimum to the printed level, widen without chan
   );
 });
 
-test('Price Check defaults +level rows to min-only and applies user min/max overrides', async () => {
+test('Price Check keeps +level rows min-only while the pseudo preset leaves raw explicit rows unticked', async () => {
   const result = await priceCheck({
     itemText: poe2LevelAmulet,
     league: 'Conquerors of Wraeclast',
@@ -156,7 +156,7 @@ test('Price Check defaults +level rows to min-only and applies user min/max over
   assert.equal(level.min, 3);
   assert.equal(level.max, null, 'the level row starts with an empty maximum');
   assert.equal(level.exact, true);
-  assert.equal(level.enabled, true, 'level rows are still ticked by default');
+  assert.equal(level.enabled, false, 'raw explicit level rows stay unticked in the pseudo preset');
 
   const rarity = result.filters.find((filter) => /Rarity of Items found/.test(filter.text || ''));
   assert.equal(rarity.min, 17, 'other rolls use the 5% roll / band-floor default');
