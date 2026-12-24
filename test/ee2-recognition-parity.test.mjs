@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { parseItem } = require('../src/main/trade/item-parser.js');
-const { buildIndex, resolveMod } = require('../src/main/trade/stats.js');
+const { buildIndex, resolveMod, wordedValueStat } = require('../src/main/trade/stats.js');
 const {
   priceCheck,
   groupFilters,
@@ -82,6 +82,19 @@ Item Level: 80`,
   );
   assert.equal(withoutWarning.item.name, 'Constricting Command');
   assert.equal(withoutWarning.item.baseType, 'Viper Cap');
+});
+
+test('direct signed wording and polarity-based negation never double-negate', () => {
+  const direct = wordedValueStat('Require 3 fewer enemies to be Surrounded');
+  assert.equal(direct.value, -3);
+  assert.equal(direct.negatesPrintedRoll, true);
+  const polarity = wordedValueStat('3% reduced Attack Damage against Rare or Unique');
+  assert.equal(polarity.value, -3);
+  assert.equal(
+    polarity.negatesPrintedRoll,
+    undefined,
+    'reduced→increased aliases rely on group.negated, not the direct signed-roll replacement'
+  );
 });
 
 test('literal numbers in official stat templates are not collapsed into placeholders', () => {

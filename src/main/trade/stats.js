@@ -389,7 +389,10 @@ function wordedValueStat(text) {
   ];
   for (const [pattern, build] of negated) {
     const hit = pattern.exec(value);
-    if (hit) return build(hit);
+    // These are direct semantic inversions where the printed number itself is
+    // the opposite sign ("3 fewer" → trade value -3), unlike the reduced →
+    // increased aliases below which are handled by group.negated.
+    if (hit) return { ...build(hit), negatesPrintedRoll: true };
   }
   for (const { pattern, to } of NEGATED_WORDING_PATTERNS) {
     const hit = pattern.exec(value);
@@ -1185,7 +1188,7 @@ function resolveMod(mod, index, prefer = null, options = {}) {
     if (hit) {
       if (Array.isArray(worded.values)) {
         mod.values = worded.values.slice();
-      } else if (worded.value !== undefined && worded.value < 0) {
+      } else if (worded.negatesPrintedRoll) {
         // "Require 3 fewer enemies..." (and the other negated wordings) must
         // replace the positive printed roll, not only fill an empty values
         // array; the parser has already extracted the printed 3.
