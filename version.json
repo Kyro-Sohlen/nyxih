@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1220",
+  "latestAppVersion": "1.0.1221",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-24",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1220 — use PoB's actual single-arc connector images for PoE1 tree.",
+  "notes": "Nyxih 1.0.1221 — tile long PoE1 straight connectors so lines reach both nodes.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1220-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1220-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1221-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1221-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

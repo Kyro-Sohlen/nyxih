@@ -178,4 +178,10 @@ test('Items and Skill Gems are one page and the Builds header is pinned above an
   assert.match(script, /entry\.isQuestReward && poe2Frame/, 'quest reward discs draw below their icons');
   assert.match(script, /function buildPoe2TexturedConnectors\(/, 'connector quads are generated from PoB2 connection data');
   assert.match(script, /function drawTreeArtTexturedQuad\(/, 'connector PNGs are texture-mapped like PoB2');
+  const poe1Connectors = script.slice(
+    script.indexOf('function buildPoe1TexturedConnectors'),
+    script.indexOf('function drawTreeArtTexturedQuad')
+  );
+  assert.match(poe1Connectors, /if \(endS > 1\.0001\)/, 'PoE1 long straight connectors tile their texture');
+  assert.match(poe1Connectors, /Math\.ceil\(endS\)/, 'PoE1 uses ceil(endS) seamless connector segments');
 });

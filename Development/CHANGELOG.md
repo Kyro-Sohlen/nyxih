@@ -1,5 +1,25 @@
 # Changelog
 
+## Release 1.0.1221 — tile long PoE1 straight connectors (same fix as PoE2)
+
+- **Remaining gap root cause:** PoE1 straight connectors longer than their
+  finite 736p width (`endS = dist / (736 * 1.33) > 1`) stopped short because
+  Canvas2D affine quad drawing does not wrap UVs. 82 of 1,298 straight
+  connectors qualify (max endS 2.45) — matching the remaining circled gaps.
+  PoE2 had already solved exactly this in the post-1.0.32 round-3j fix
+  (`buildPoe2TexturedConnectors` tiles `ceil(endS)` quads); PoE1 lacked that
+  branch.
+- **Fix:** `buildPoe1TexturedConnectors` now tiles long straight connectors
+  into `ceil(endS)` seamless full-texture 0..1 quads using the same `along`
+  interpolation as PoE2. Short straight connectors and arcs are unchanged.
+  Before/after canvas diff (`poe1-tree-pob-legacy-png.png` vs
+  `poe1-tree-tiled-longlines.png`) confirmed the mid-air line ends now extend
+  into their destination `+` node (8,364 changed pixels, only at expected
+  long links).
+- **Regression:** builds-round3 asserts the PoE1 connector function includes
+  the `endS > 1.0001` / `Math.ceil(endS)` tiling branch.
+- **Verification:** pending final test/smoke/CI.
+
 ## Release 1.0.1220 — use PoB's actual single-arc connector images
 
 - **Root cause found:** PoB does not use 3_29's `line-3.png` for connectors.

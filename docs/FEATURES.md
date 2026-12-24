@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1220 (2026-12-24)
+**Status:** current as of 1.0.1221 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1221 highlights (2026-12-24)
+
+- **PoE1 long connector tiling:** 82 of 1,298 straight connectors are longer than the 736px connector texture (`endS > 1`, up to 2.45). Canvas2D does not wrap UVs, so those stopped partway and left gaps. `buildPoe1TexturedConnectors` now uses the same `ceil(endS)` seamless tiled quad approach as PoE2, fixing the remaining unconnected-looking long links.
 
 ## 1.0.1220 highlights (2026-12-24)
 

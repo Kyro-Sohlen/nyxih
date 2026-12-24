@@ -2436,13 +2436,41 @@ function buildPoe1TexturedConnectors(tree, art, allocated, images, mapX, mapY) {
     const nx = vx * k;
     const ny = vy * k;
     const endS = dist / (normal.width * 1.33);
+    const vert = [
+      node1[1] - ny, node1[2] + nx,
+      node1[1] + ny, node1[2] - nx,
+      node2[1] + ny, node2[2] - nx,
+      node2[1] - ny, node2[2] + nx
+    ];
+    if (endS > 1.0001) {
+      // PoB's straight-line texture is finite and repeats when the
+      // connection is longer than the texture. Canvas2D does not wrap UVs,
+      // so tile the line exactly like the PoE2 connector renderer does:
+      // ceil(endS) seamless segments, each mapped to the full texture 0..1.
+      const count = Math.ceil(endS);
+      const along = (a, b, t) => [
+        vert[a] + (vert[b] - vert[a]) * t,
+        vert[a + 1] + (vert[b + 1] - vert[a + 1]) * t
+      ];
+      for (let i = 0; i < count; i += 1) {
+        const t0 = i / count;
+        const t1 = (i + 1) / count;
+        const a0 = along(0, 6, t0);
+        const a1 = along(2, 4, t0);
+        const b1 = along(2, 4, t1);
+        const b0 = along(0, 6, t1);
+        out.push({
+          image, state, from: Number(fromHash), to: Number(toHash),
+          c: [0, 1, 0, 0, 1, 0, 1, 1],
+          verts: toMapped([a0[0], a0[1], a1[0], a1[1], b1[0], b1[1], b0[0], b0[1]])
+        });
+      }
+      continue;
+    }
     out.push({
       image, state, from: Number(fromHash), to: Number(toHash),
       c: [0, 1, 0, 0, endS, 0, endS, 1],
-      verts: toMapped([
-        node1[1] - ny, node1[2] + nx, node1[1] + ny, node1[2] - nx,
-        node2[1] + ny, node2[2] - nx, node2[1] - ny, node2[2] + nx
-      ])
+      verts: toMapped(vert)
     });
   }
   return out;

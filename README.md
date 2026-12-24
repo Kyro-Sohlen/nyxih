@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1221
+
+Released 2026-12-24.
+
+- **PoE1 long connector gaps fixed:** long straight connections now tile the finite connector texture into `ceil(endS)` segments — the same fix already used by the PoE2 tree renderer. This closes the remaining gaps circled on 1.0.1220.
+
 ## Status: 1.0.1220
 
 Released 2026-12-24.
