@@ -632,23 +632,7 @@ without the flag merge.
   semantic inversions (the seven `negated` handlers) set
   `negatesPrintedRoll`; polarity aliases stay positive in `mod.values` and
   rely on `group.negated` once. Regression added; suite **822**.
-- **EE2 negate-matcher inventory (round 4):** all **594** EE2 English
-  `matcher.negate` strings classified by Nyxih route: 9 direct signed handlers
-  (including Surround), 16 generated negative wording aliases, 556 use the
-  polarity pairs (increased/reduced, more/less, faster/slower, gain/lose), and
-  13 special strings need individual review. Those 13 include Sanctum
-  mitigation/Honour lines, Lucky/Unlucky inversions, socketed-resistance
-  negation, Deflection prevention and attr-requirement flags; some already
-  have dedicated handlers (e.g. Deflection) and the numeric-none flags need
-  confirmation rather than blanket sign flipping.
-  Follow-up reconciliation (round 9): five APT IDs behind these strings
-  (`explicit.stat_2480151124`, `explicit.stat_4245256219`,
-  `explicit.stat_2593651571`, `explicit.stat_3552135623`) do **not exist** in
-  the current official PoE1 cache, and the Sanctum Honour-loss wording differs
-  from the current official text (official: "Avoid Resolve Loss from Enemy
-  Melee Hits", APT: "avoid Honour loss"). These are stale APT matcher entries,
-  not actionable Nyxih mapping gaps; do not guess aliases to nonexistent IDs.
-
+- **CORRECTED SCOPE (round 16):** EE2 is used only for PoE2 and APT only for PoE1. An earlier "EE2 negate-matcher inventory" was accidentally run against PoE1; that classification is invalid and discarded. The valid EE2/PoE2 differential (`scripts/audit-ee2-wording-parity.mjs`) currently matches 7,208 of 7,874 matcher/type cases after 15 official-text equivalences and 15 fixed-text synthetic exclusions; **651 candidates remain**. APT/PoE1 has two clean wording passes. Overall goal remains open.
 - **Full APT wording differential (round 6):** persistent harness
   `scripts/audit-apt-wording-parity.mjs` checks 13,431 non-negated and 2,577
   negated concrete APT matcher/type cases against the real PoE1 cache.
