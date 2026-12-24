@@ -988,9 +988,9 @@ const TREE_KIND_NAMES = [
   'class-start'
 ];
 
-function hydrateTreeData(build) {
+function hydrateTreeData(build, treeVersion = String(currentTreeSpec(build?.data || {})?.treeVersion || '')) {
   const game = build?.data?.game === 'poe1' ? 'poe1' : 'poe2';
-  const version = String(currentTreeSpec(build?.data || {})?.treeVersion || '');
+  const version = String(treeVersion || '');
   const cacheKey = treeDataCacheKey(game, version);
   if (treeDataCache.has(cacheKey) || treeDataPending.has(cacheKey)) return;
   const task = (async () => {
@@ -1001,7 +1001,15 @@ function hydrateTreeData(build) {
       treeDataCache.set(cacheKey, null);
     } finally {
       treeDataPending.delete(cacheKey);
-      if (treeDataKeyFor(selectedBuild()) === cacheKey && state.tab === 'tree') renderMain();
+      const active = selectedBuild();
+      const spec = currentTreeSpec(active?.data || {});
+      if (active && treeDataKeyFor(active) === cacheKey && state.tab === 'tree') {
+        if (spec && byId('pb-tree-art') && treeRuntime?.mode === 'art' && treeRuntime.canvas?.isConnected) {
+          if (!applyTreeSpecInPlace(active, spec)) renderMain();
+        } else {
+          renderMain();
+        }
+      }
     }
   })();
   treeDataPending.set(cacheKey, task);
@@ -1258,6 +1266,12 @@ function renderTree(build) {
   const game = data.game === 'poe1' ? 'poe1' : 'poe2';
   const cacheKey = treeDataCacheKey(game, spec.treeVersion);
   if (treeArtFailedGames.has(game)) return renderTreeDotsView(build);
+  // One tree version is visible now; fetch the other version-matched layouts
+  // in the background so later progress-tree switches can stay in place.
+  for (const treeSpec of Array.isArray(data.treeSpecs) ? data.treeSpecs : []) {
+    const version = String(treeSpec?.treeVersion || '');
+    if (version) void hydrateTreeData(build, version);
+  }
   const tree = treeDataCache.get(cacheKey);
   if (!tree) {
     if (!treeDataCache.has(cacheKey)) void hydrateTreeData(build);
@@ -1281,18 +1295,47 @@ function applyTreeSpecInPlace(build, nextSpec) {
   const canvas = byId('pb-tree-art');
   if (!canvas || !canvas.isConnected) return false;
   const game = build.data?.game === 'poe1' ? 'poe1' : 'poe2';
-  if (!treeDataCache.has(treeDataCacheKey(game, nextSpec.treeVersion))) return false;
+  const targetKey = treeDataCacheKey(game, nextSpec.treeVersion);
   state.treeSpecId = nextSpec.id;
-  const fresh = canvas.cloneNode(false);
-  canvas.replaceWith(fresh);
-  wireTreeArt(build);
-  if (!treeRuntime || treeRuntime.mode !== 'art') return false;
+  // These pieces never depend on the heavy canvas render; update them now so
+  // the selector, tab count and stats note agree immediately.
   renderStatsSidebar(build);
   const select = document.querySelector('[data-tree-spec]');
   const label = select?.closest('.pb-select-field')?.querySelector('.pb-select-value');
   if (label) label.textContent = select.selectedOptions[0]?.textContent.trim() || nextSpec.title;
   const count = document.querySelector('[data-build-tab="tree"] .pb-tabs-count');
   if (count) count.textContent = String(nextSpec.nodeCount || nextSpec.nodeIds?.length || 0);
+  const targetTree = treeDataCache.get(targetKey);
+  if (!targetTree) {
+    if (!treeDataCache.has(targetKey)) {
+      // Keep the current canvas visible while the target version hydrates; it
+      // will be swapped in place from hydrateTreeData's finally block.
+      void hydrateTreeData(build, nextSpec.treeVersion);
+      return true;
+    }
+    return false;
+  }
+  const oldWidth = treeRuntime.width;
+  const oldHeight = treeRuntime.height;
+  const bounds = targetTree.bounds || { minX: -1, minY: -1, maxX: 1, maxY: 1 };
+  const targetScale = 960 / Math.max(1, bounds.maxX - bounds.minX);
+  const targetHeight = Math.ceil(Math.max(1, bounds.maxY - bounds.minY) * targetScale + 40);
+  // Version changes can change the tree's height. Update the frame before
+  // wiring so canvas pixel sizing matches, and keep the same relative screen
+  // centre instead of dropping the user's pan/zoom.
+  const frame = byId('pb-tree-frame');
+  if (frame) frame.style.aspectRatio = `${oldWidth} / ${targetHeight}`;
+  if (oldWidth && oldHeight && targetHeight !== oldHeight) treeView.ty += (targetHeight - oldHeight) / 2;
+  const fresh = canvas.cloneNode(false);
+  canvas.replaceWith(fresh);
+  wireTreeArt(build);
+  if (!treeRuntime || treeRuntime.mode !== 'art') return false;
+  const legend = document.querySelector('.pb-tree-legend-tip');
+  if (legend) {
+    legend.textContent = `Scroll to zoom · drag to pan · hover for name and effect · ${treeRuntime.allocated.size} allocated`;
+  }
+  const aria = byId('pb-tree-art');
+  if (aria) aria.setAttribute('aria-label', `${gameLabel(game)} passive skill tree artwork, ${treeRuntime.allocated.size} allocated nodes`);
   return true;
 }
 

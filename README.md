@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1228
+
+Released 2026-12-24.
+
+- **Tree 4 / cross-version rendering fixed:** in-place switching now updates the frame’s aspect ratio for the target tree version and preserves the view’s relative screen centre. Previously the frame kept the old tree’s height, stretching the next version; this is why the 4th tree looked badly distorted.
+- **First progress switch is in-place too:** all unique tree versions are prefetched after opening the tree. Switching to a version that is still loading keeps the current canvas (no page rebuild); when it arrives, the tree swaps in place. Removed the last `renderMain` flash from normal tree-progress switches.
+- **Updated sidebar label/tab count/legend/aria** in the same in-place pass.
+
 ## Status: 1.0.1227
 
 Released 2026-12-24.

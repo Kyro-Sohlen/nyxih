@@ -1,5 +1,12 @@
 # Changelog
 
+## Release 1.0.1228 — fix in-place tree-version layout and first-switch hydration
+
+- **User report:** after 1.0.1227 the 4th tree was badly rendered, position lost/flashes. Root cause: the in-place path kept the old `.pb-tree-frame` `aspect-ratio` from the previous tree version (e.g. 1_0 is 1000/888 vs older 1000/1030–1038), so the new version stretched/clipped. Also the very first visit to an uncached version still fell back to `renderMain` + loading screen -> page rebuild/flash.
+- **Fix:** `applyTreeSpecInPlace` now computes target height from targetTree bounds/scale, sets `frame.style.aspectRatio` before wiring, and shifts `treeView.ty` by `(targetHeight-oldHeight)/2` to keep the same relative screen centre. Updates sidebar/label/tab count/legend/aria immediately. `hydrateTreeData(build, treeVersion)` can prefetch every unique version when the tree opens; when a pending current version resolves, its finally block calls `applyTreeSpecInPlace` when the existing tree canvas is alive (else renderMain). Uncached tree switch now leaves old canvas up and swaps in place once loaded.
+- **Verified live:** after reload PoE2 Mobalytics build: domKept=true on every switch, frame ratios 1000/1036, 1000/1038, 1000/1030, 1000/888; cold switches 297/221/407/243 ms, second pass 22–31 ms, stats25. The screenshot after reset (`builds-tree4-fixed-1227.png`) inspected.
+- **Verification:** tests pending.
+
 ## Release 1.0.1227 — in-place tree-progress switching
 
 - **Problem:** selecting another Tree preset still called `renderMain`, replacing the complete Builds HTML and rebuilding the tree runtime/entries even when switching between already-loaded tree versions. The cached world bitmap made this about 0.25–0.5 s but it still visibly reloaded the view.

@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1227 (2026-12-24)
+**Status:** current as of 1.0.1228 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1228 highlights (2026-12-24)
+
+- **Fixed distorted Tree 4 / wrong frame after in-place switches:** the fast path cloned the canvas inside `.pb-tree-frame` but left the old tree version’s `aspect-ratio`. Different PoE2 tree versions have different heights (1_0 frame `1000/888`, older versions `1000/1030–1038`), so the next version rendered stretched. `applyTreeSpecInPlace` now computes the target height from the target manifest and sets the frame ratio before wiring; it also adjusts `treeView.ty` by half the height delta so the relative screen centre/zoom is preserved.
+- **No more full `renderMain` on the first visit to a version:** `hydrateTreeData` accepts a version, background-prefetches every unique treeVersion when the tree opens, and when the current version finishes hydrates through `applyTreeSpecInPlace` if a live tree canvas exists. A switch to an uncached target now leaves the old canvas visible and swaps in place when data arrives. Also updates the legend count and canvas aria-label.
+- **Live verification:** PoE2 4-version switch after reload stayed at `domKept=true`; frame ratios 1000/1036, 1000/1038, 1000/1030, 1000/888; cold switches 297/221/407/243 ms, warm 22–31 ms. Screenshot `builds-tree4-fixed-1227.png` inspected after Reset.
 
 ## 1.0.1227 highlights (2026-12-24)
 
