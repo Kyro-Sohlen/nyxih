@@ -95,6 +95,17 @@ test('PoE2 non-corrupted uniques use EE2 10% range-width defaults', () => {
     groupMin(group({ roll: 75, bounds: { min: 50, max: 75 }, tier: null }), unique, {}, 0.95, false),
     75
   );
+  const pseudo = group({
+    pseudo: true,
+    text: '+#% total Elemental Resistance',
+    roll: 90,
+    bounds: null
+  });
+  assert.equal(groupMin(pseudo, unique, {}, 0.95, false), 81);
+  assert.equal(
+    groupMin(pseudo, { rarity: 'magic', game: 'poe2', itemClass: 'Relics' }, {}, 0.95, false),
+    81
+  );
 });
 
 test('a user minimum still wins over the high-roll default', () => {

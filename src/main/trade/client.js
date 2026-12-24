@@ -2873,6 +2873,11 @@ function groupMin(group, item, mins, margin, rangeMin) {
   // Numberless mods (e.g. "Increases and Reductions to your Evasion Rating …")
   // are presence filters: no threshold at all.
   if (!group.roll && !group.bounds) return null;
+  // EE2's active pseudo preset applies the configured 10% range to pseudo
+  // rows before unique-specific range-width handling.
+  if (group.pseudo && item?.game === 'poe2') {
+    return Math.max(1, Math.floor(group.roll - Math.abs(group.roll) * 0.1));
+  }
 
   // Unique rolls are fixed per item. Start at the item's own value, not the
   // tier's floor; the widen step can deliberately fall back to the band.
@@ -2922,7 +2927,7 @@ function groupMin(group, item, mins, margin, rangeMin) {
   if (rangeMin) return null;
 
   if (group.pseudo) {
-    if (aptPoe1 || ee2Poe2) {
+    if (aptPoe1 || item?.game === 'poe2') {
       return Math.max(1, Math.floor(group.roll - Math.abs(group.roll) * 0.1));
     }
     if (group.roll < 0) return Math.floor(group.roll * 0.95);

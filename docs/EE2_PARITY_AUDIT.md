@@ -273,8 +273,10 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   (roll22 → min19; updated cold-ring regression). PoE2 non-corrupted uniques
   now use EE2's 10%-of-range-width default (roll74 on 50–75 → min71;
   perfect roll unchanged) and no longer pin high rolls exactly. Added a
-  regression; suite 819. Still open: corrupted-unique caps/formula and
-  unique/relic/tablet pseudo-range edge cases.
+  regression; suite 819. All PoE2 pseudo rows (including unique, relic and
+  tablet items) now use EE2's active-preset 10% range before unique-specific
+  handling (roll 90 → min81); added assertions. Still open: corrupted-unique
+  caps/formula edge cases.
 - ~~PoE2 property labels `Spirit:`, `Block chance:`, `Runic Ward:` and
   `Reload Time:` are not parsed yet~~ — resolved in 1.1.16 below.
 - ~~Classless `Rarity: Gem` Meta Skill Gems lose `Level:`, are priced as active
