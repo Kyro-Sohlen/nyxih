@@ -5,6 +5,9 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — APT unique implicit hiding (pending local)
+- `4a8d354e`: selectUniqueDefaultIds for poe1 hides non-corrupted non-jewel implicit-only groups; uses visible window rule. Updated Zana test to 5 enabled + base implicit false. Other unique preset Variant/fixedStats not ported. Tests 800. Local ahead 3; no release.
+
 ## 2026-12-24 — Final jewel/wind matcher wordings (pending local)
 - `8ebfb07e`: mapped 12 jewel-color socket wordings to `explicit.stat_853326030` and 4 Wind Skills chance variants to `explicit.stat_1555892157` in `wordedValueStat`; added regression; exported wordedValueStat. Probe 24→**8** unresolved, all 8 no trade IDs (every targetable matcher now resolves). Tests 800. Local ahead 1 after 1.0.1201; no release.
 
