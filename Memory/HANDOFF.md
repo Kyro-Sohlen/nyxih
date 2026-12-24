@@ -1,10 +1,10 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-24 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.1203** — release commit **`984d3e9b`**, tag **`v1.0.1203`**; CI **51506854285** succeeded.
-**Published assets:** setup **183,303,309 bytes**, portable **166,797,859 bytes**, blockmap **192,872**, latest.yml 348; setup SHA-512 `rclqLC8vbs7mir/W/i0PrO5CI2CA5+9Jkqb4J8yMRH1PEz/l3fCOt4HPoEzlsaD2NraKtZaNK1cT/DIv3WDbaQ==` matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1203>.
-**Installed app:** **1.0.1203.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, local setup **183,288,384 bytes**. Fresh-profile installed smoke passed `SMOKE_OK`, `rendererErrors: []`; state restored.
-**Post-release main (future 1.0.1204):** post-1.0.1203 unique-preset work: extracted APT fixedStats metadata (49 names) and integrated it into selectUniqueDefaultIds; metadata-known PoE1 uniques keep fixedStats-listed explicit rows unticked and tick non-fixed explicit rows; metadata-less uniques tick all explicit rows when >3 visible. Zana Ingenuity now 3/5 enabled. Tests **818**. Published 1.0.1203 includes the APT wording/select/merge batch and dictionary 9528/9528, not these unique-default changes.
+**Current published release:** **Nyxih 1.0.1204** — release commit **`72847fee`**, tag **`v1.0.1204`**; CI **51508877917** succeeded.
+**Published assets:** setup **183,303,776 bytes**, portable **166,801,431 bytes**, blockmap **192,787**, latest.yml 348; setup SHA-512 `JrCJX5QwggBKpIpFLk5j2qwPhA8AxduhV6LxX5H+/3PJBbVD/uwAOgoLvkujsmmFVL5ojabL5pUfe9BcYj/pFA==` matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1204>.
+**Installed app:** **1.0.1204.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, local setup **183,288,724 bytes**. Fresh-profile installed smoke passed `SMOKE_OK`, `rendererErrors: []`; state restored.
+**Post-release main:** no pending code changes beyond the 1.0.1204 release. Known remaining gap: preset-aware PoE2 roll-default policy.
 
 **Shipped in 1.0.1202 (previous pending notes, now released):** `8ebfb07e` resolves the last 16 targetable matcher strings — 12 jewel-color wordings → `explicit.stat_853326030`, 4 Wind chance variants → `explicit.stat_1555892157`; probe now 8 unresolved of 5,491, all 8 have no trade IDs. Suite **800/800**. `wordedValueStat` is now exported for tests.
 `4a8d354e` APT unique implicit hiding: non-corrupted PoE1 uniques leave ordinary implicit-only groups unticked (Zana 5/6 enabled); corrupted uniques and unique jewels keep implicits. Variant/fixedStats classification remains open. Suite 800.

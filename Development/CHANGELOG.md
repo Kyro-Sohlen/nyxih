@@ -11,6 +11,16 @@
 - Updated Zana’s Ingenuity default regression to 3 enabled / 5 explicit rows
   and added a metadata-less unique regression.
 - **Tests:** suite **818/818 passing**.
+- **Release record:** release commit **`72847fee`**; tag **`v1.0.1204`**; CI run
+  [51508877917](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51508877917)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1204>.
+  Assets: setup **183,303,776 bytes** SHA-512
+  `JrCJX5QwggBKpIpFLk5j2qwPhA8AxduhV6LxX5H+/3PJBbVD/uwAOgoLvkujsmmFVL5ojabL5pUfe9BcYj/pFA==`
+  (matches latest.yml), portable **166,801,431 bytes**, blockmap **192,787**
+  bytes. Neutral notes published.
+- **Installed verification:** local setup **183,288,724 bytes** installed
+  1.0.1204.0; fresh-profile installed smoke passed `SMOKE_OK`,
+  `rendererErrors: []`; original state restored.
 
 ## Release 1.0.1203 — APT wording, select, merge and dictionary batch
 
