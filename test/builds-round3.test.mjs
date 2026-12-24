@@ -194,3 +194,39 @@ test('Items and Skill Gems are one page and the Builds header is pinned above an
   assert.match(poe1Connectors, /if \(endS > 1\.0001\)/, 'PoE1 long straight connectors tile their texture');
   assert.match(poe1Connectors, /Math\.ceil\(endS\)/, 'PoE1 uses ceil(endS) seamless connector segments');
 });
+
+test('PoE1 cluster jewels generate their socket, small, notable and mastery subgraph nodes with PoB-compatible ids', async () => {
+  const { parsePoe1ClusterJewel, applyPoe1ClusterJewels } = await import(
+    '../src/renderer/js/poe1-cluster-jewels.js'
+  );
+  const tree = json('data/poe1/passive-tree-dots.json');
+  const data = json('data/poe1/cluster-jewels.json');
+  const raw = [
+    'Rarity: RARE',
+    'Test Cluster',
+    'Large Cluster Jewel',
+    'Cluster Jewel Skill: affliction_elemental_damage',
+    'Cluster Jewel Node Count: 8',
+    'Implicits: 3',
+    'Adds 8 Passive Skills',
+    '2 Added Passive Skills are Jewel Sockets',
+    '{crafted}Added Small Passive Skills grant: 10% increased Elemental Damage',
+    '1 Added Passive Skill is Prismatic Heart',
+    '1 Added Passive Skill is Sadist',
+    '1 Added Passive Skill is Widespread Destruction'
+  ].join('\n');
+  const info = parsePoe1ClusterJewel(raw, data);
+  assert.deepEqual(info.notables, ['Sadist', 'Prismatic Heart', 'Widespread Destruction']);
+  assert.equal(info.socketCount, 2);
+  assert.equal(info.nodeCount, 8);
+  const merged = applyPoe1ClusterJewels(tree, { nodeIds: [7960], jewels: [{ nodeId: '7960', raw }] }, data);
+  assert.equal(merged.nodes.length, tree.nodes.length + 9, '8 cluster nodes plus the cluster mastery');
+  assert.equal(merged.edges.length, tree.edges.length + 9, 'cluster ring links + parent socket link');
+  for (const id of [9408, 29712, 65568, 65573, 65574, 65578, 65580]) {
+    assert.ok(merged.nodes.some((node) => node[0] === id), `generated cluster node ${id}`);
+  }
+  assert.equal(new Set(merged.nodes.map((node) => node[0])).size, merged.nodes.length, 'no duplicate generated ids');
+  const script = read('src/renderer/js/builds.js');
+  assert.match(script, /applyPoe1ClusterJewels\(tree, spec, tree\.clusterJewels\)/, 'cluster graph is wired before tree drawing');
+  assert.match(script, /scale \* 1\.33,\s*\n\s*portrait\.selected \? 1 : 0\.5/, 'PoE1 ascendancy portraits use PoB DrawAsset scale');
+});

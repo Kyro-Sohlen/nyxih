@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1222 (2026-12-24)
+**Status:** current as of 1.0.1223 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1223 highlights (2026-12-24)
+
+- **Ascendancy sizes fixed:** PoE1 portrait draws now multiply by PoB `DrawAsset`'s 1.33 factor (the nodes were already positioned for the larger medallion; the art was 25% small). The active ascendancy filter was removed for PoE1 so all class medallions and their node rings show, chosen one at full opacity and others at 0.5.
+- **Cluster-jewel subgraphs:** added `src/renderer/js/poe1-cluster-jewels.js` (port of PoB `PassiveSpec:BuildSubgraph` + notable/small index rules + orbit-index translations) and `data/poe1/cluster-jewels.json` (parsed `ClusterJewels.lua`, 300 cluster notables, 42 expansion socket templates, orbit offsets). Cluster items are parsed from `Cluster Jewel Skill/Node Count`, notable and Jewel Socket lines; generated nodes use PoB IDs/positions and link to parent sockets. Hexblast dot now renders 2,936 nodes / 130 allocated / 114 allocated edges / 8 jewel overlays (was 2,368 / 130 / 99 / 4).
 
 ## 1.0.1222 highlights (2026-12-24)
 

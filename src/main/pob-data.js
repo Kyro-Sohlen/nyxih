@@ -43,7 +43,9 @@ function passiveTree(game = 'poe2', treeVersion = '') {
   if (!tree) {
     return { ok: false, game: normalizedGame, message: 'Passive node details are unavailable.' };
   }
-  return { ok: true, ...tree };
+  const clusterJewels =
+    normalizedGame === 'poe1' ? readManifest('poe1', 'cluster-jewels.json') : null;
+  return { ok: true, ...tree, ...(clusterJewels ? { clusterJewels } : {}) };
 }
 
 function treeArt(game = 'poe2') {

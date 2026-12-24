@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1223
+
+Released 2026-12-24.
+
+- **PoE1 ascendancy medallions:** use PoB's `DrawAsset` 1.33× scale, fixing the too-small portrait with allocated points outside it. All ascendancy medallions and their nodes render again, with the imported build's chosen ascendancy bright and the others dimmed.
+- **Cluster jewels:** PoE1 now builds cluster-jewel subgraphs (small passives, notables, nested sockets and mastery) from the item definitions. The Hexblast dot build's 15 previously missing allocated nodes and 4 cluster sockets now render.
+
 ## Status: 1.0.1222
 
 Released 2026-12-24.

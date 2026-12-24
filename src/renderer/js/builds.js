@@ -12,6 +12,7 @@ import {
   weaponSlotInfo
 } from './weapon-sets.js';
 import { orbitAngleRadians } from './passive-tree-orbit.js';
+import { applyPoe1ClusterJewels } from './poe1-cluster-jewels.js';
 
 const STORAGE_KEY = 'nyxih.pobBuilds.v1';
 const SELECTED_KEY = 'nyxih.pobBuilds.selected';
@@ -1405,7 +1406,7 @@ function wireTree(build) {
     return;
   }
   const game = build?.data?.game === 'poe1' ? 'poe1' : 'poe2';
-  const tree = treeDataCache.get(treeDataKeyFor(build));
+  let tree = treeDataCache.get(treeDataKeyFor(build));
   if (!tree) {
     treeRuntime = null;
     return;
@@ -1562,7 +1563,7 @@ function wireTreeArt(build) {
   const canvas = byId('pb-tree-art');
   const game = build?.data?.game === 'poe1' ? 'poe1' : 'poe2';
   const art = treeArtManifests.get(game);
-  const tree = treeDataCache.get(treeDataKeyFor(build));
+  let tree = treeDataCache.get(treeDataKeyFor(build));
   if (!canvas || !art || !tree) {
     treeRuntime = null;
     return;
@@ -1581,6 +1582,7 @@ function wireTreeArt(build) {
   const spec = currentTreeSpec(build.data);
   const allocated = new Set((spec?.nodeIds || []).map(Number));
   const isPoe1 = game === 'poe1';
+  if (isPoe1 && tree.clusterJewels) tree = applyPoe1ClusterJewels(tree, spec, tree.clusterJewels);
   const buildClassName = String(build?.data?.build?.className || '');
   const buildClassIndex = ['Scion', 'Marauder', 'Ranger', 'Witch', 'Duelist', 'Templar', 'Shadow'].indexOf(buildClassName);
   const buildAscName = String(build?.data?.build?.ascendClassName || '');
@@ -1807,7 +1809,9 @@ function wireTreeArt(build) {
     const inferred = [...allocatedAscCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
     if (inferred) activeAscLower = inferred;
   }
-  entries = entries.filter((entry) => !entry.ascendancyName || entry.ascendancyName.toLowerCase() === activeAscLower);
+  if (!isPoe1) {
+    entries = entries.filter((entry) => !entry.ascendancyName || entry.ascendancyName.toLowerCase() === activeAscLower);
+  }
   // In game the chosen ascendancy tree is drawn around the central class
   // portrait, not at its raw far-away export wheel position. Re-centre its
   // start-anchored cluster on world origin (the class portrait centre).
@@ -2035,8 +2039,6 @@ function wireTreeArt(build) {
       const names = [...(groupNames.get(groupIndex) || [])];
       const label = groupLabels.get(groupIndex) || '';
       const candidates = [...names, ...(label ? [label] : [])];
-      // Only the imported build's chosen ascendancy is visible in game.
-      if (!activeAscLower || !candidates.some((name) => name.toLowerCase() === activeAscLower)) continue;
       const found = findAscPortrait(candidates);
       if (!found) continue;
       ascendPortraits.push({
@@ -2045,7 +2047,7 @@ function wireTreeArt(build) {
         y: mapY(group[1]),
         sprite: found.sprite,
         image: imagesBySheet[found.sheetName],
-        selected: true,
+        selected: candidates.some((name) => name.toLowerCase() === activeAscLower),
         key: found.key
       });
     }
@@ -3120,8 +3122,8 @@ function drawTreeArt() {
         portrait.sprite,
         portrait.x,
         portrait.y,
-        scale,
-        portrait.selected ? 1 : (isPoe1 ? 0.35 : 0.28)
+        scale * 1.33,
+        portrait.selected ? 1 : 0.5
       );
     }
     for (const group of runtime.groupBackgrounds) {
