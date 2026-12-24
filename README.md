@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.1.17
+
+Released 2026-12-24.
+
+- **Classless Meta Skill Gems:** a `Rarity: Gem` clipboard without `Item Class` is now treated as `Meta Skill Gems`. Its `Level:` is parsed (fixture: 14), its trade category is `gem.metagem`, and descriptive paragraphs no longer become modifiers.
+
 ## Status: 1.1.16
 
 Released 2026-12-24.

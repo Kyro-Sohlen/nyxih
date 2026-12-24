@@ -1,5 +1,18 @@
 # Changelog
 
+## Release 1.1.17 — classless Meta Skill Gem parsing
+
+- A `Rarity: Gem` clipboard with no `Item Class` is now assigned
+  `Meta Skill Gems`; its `Level:` property reaches `gemLevel` (fixture 14) and
+  the trade category maps to `gem.metagem`.
+- Classless gems no longer run their descriptive paragraphs through modifier
+  parsing, so the "Place one or more Skill Gems..." instruction is not emitted
+  as a bogus modifier.
+- Added a parser regression. The old EE2 `Mirage Archer` fixture is no longer
+  in the current official matrix/trade data; only parsing could be rechecked,
+  not a live listing search.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.1.16 — PoE2 Spirit, Block chance, Runic Ward and Reload Time
 
 - Parser now recognizes current PoE2 labels `Spirit:`, `Block chance:`,

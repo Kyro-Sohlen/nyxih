@@ -334,7 +334,12 @@ function parseItem(raw, { game = 'poe1' } = {}) {
   // Gems: the gem's own level is in the property block (section 2), before the
   // "Requirements:" block which may also print a bare "Level: N". Equipment has
   // no property block; section 2 is Requirements, so only gems may read this.
-  const isGem = /\bgems?\b/i.test(String(item.itemClass || ''));
+  const classlessGem = item.rarity === 'gem' && !item.itemClass;
+  // PoE2's classless "Rarity: Gem" clipboard form is used for Meta Skill Gems
+  // (Mirage Archer etc). Give them the trade class so pricing selects
+  // gem.metagem and keeps the property-derived gem level.
+  if (classlessGem) item.itemClass = 'Meta Skill Gems';
+  const isGem = /\bgems?\b/i.test(String(item.itemClass || '')) || item.rarity === 'gem';
   const properties = sections[1] || [];
   if (isGem) {
     let parsedLevel = null;
@@ -623,6 +628,9 @@ function parseItem(raw, { game = 'poe1' } = {}) {
     for (const line of sections[index]) {
       const trimmed = line.trim();
       if (!trimmed || isMetadata(trimmed)) continue;
+      // Classless Meta Skill Gems have descriptive paragraphs that are not
+      // modifiers. Their level/quality come from properties, not stat rows.
+      if (classlessGem) continue;
       if (/^(Shaper|Elder|Crusader|Hunter|Redeemer|Warlord|Searing Exarch|Eater of Worlds) Item$/i.test(trimmed)) continue;
       if (/^(Place into|Right click|Can be exchanged|This item|Grand Spectrum)/i.test(trimmed)) continue;
       const socketedSupport = /^Socketed Gems are Supported by Level \d+/i.test(trimmed);

@@ -237,8 +237,9 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   policy; EE2 uses 2% of the roll and band-relative rules.
 - ~~PoE2 property labels `Spirit:`, `Block chance:`, `Runic Ward:` and
   `Reload Time:` are not parsed yet~~ — resolved in 1.1.16 below.
-- Classless `Rarity: Gem` Meta Skill Gems lose `Level:`, are priced as active
-  gems and can treat the instruction paragraph as a modifier.
+- ~~Classless `Rarity: Gem` Meta Skill Gems lose `Level:`, are priced as active
+  gems and can treat the instruction paragraph as a modifier.~~ — parsing
+  resolved in 1.1.17 below.
 
 - **PoE2 property labels (1.1.16):** `Spirit:`, `Block chance:`, `Runic Ward:`
   and `Reload Time:` now parse. A printed Spirit total becomes the default
@@ -247,6 +248,13 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   present (EE2's `removeUsedStats`). Block chance feeds `item.block`, Runic Ward
   feeds `ward`, Reload Time is an optional disabled property with a maximum
   (0.60 → 0.61) so lower is treated as better. Regression added.
+
+- **Classless Meta Skill Gems (1.1.17):** a `Rarity: Gem` clipboard without
+  `Item Class` is inferred as `Meta Skill Gems`; its `Level:` property now
+  reaches `gemLevel` (fixture: 14) and descriptive paragraphs are no longer
+  parsed as modifiers. Trade category is `gem.metagem`. Regression added;
+  the old `Mirage Archer` fixture is no longer present in the current official
+  matrix/trade data, so only the parser regression is live-verifiable.
 
 ## Open parity gaps after this audit
 

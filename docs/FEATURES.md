@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.1.16 (2026-12-24)
+**Status:** current as of 1.1.17 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.1.17 highlights (2026-12-24)
+
+- **Meta Skill Gems:** classless `Rarity: Gem` items keep `Level:` (fixture 14),
+  use the `Meta Skill Gems` trade class (`gem.metagem`) and no longer parse
+  their instruction paragraphs as modifiers.
 
 ## 1.1.16 highlights (2026-12-24)
 

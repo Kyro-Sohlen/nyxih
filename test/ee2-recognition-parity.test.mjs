@@ -1194,3 +1194,27 @@ test('current PoE2 property labels parse and the Spirit total becomes the defaul
   ].join('\n');
   assert.equal(parseItem(reloadRaw, { game: 'poe2' }).item.weapon?.reload, 0.6);
 });
+
+test('classless Rarity: Gem Meta Skill Gems keep their level and do not parse instructions as mods', () => {
+  const raw = [
+    'Rarity: Gem',
+    'Mirage Archer',
+    '--------',
+    'Buff, Persistent, Trigger, Duration, Meta',
+    'Level: 14',
+    'Reservation: 60 Spirit',
+    '--------',
+    'Requires: Level 58, 103 Dex',
+    '--------',
+    'Sockets: G G G G',
+    '--------',
+    'Place one or more Skill Gems into this Meta Gem\'s sockets in the Skills Panel.'
+  ].join('\n');
+  const parsed = parseItem(raw, { game: 'poe2' });
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.item.rarity, 'gem');
+  assert.equal(parsed.item.gemLevel, 14);
+  assert.equal(parsed.item.itemClass, 'Meta Skill Gems');
+  assert.equal(parsed.item.mods.length, 0);
+  assert.equal(categoryFor(parsed.item.itemClass, null, 'poe2'), 'gem.metagem');
+});
