@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1202 (2026-12-24)
+**Status:** current as of 1.0.1203 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1203 highlights (2026-12-24)
+
+- APT select contexts, percent/flag merges, fixed-value wordings and broad matcher aliases; optionized same-text resolution; PoE1 wording probe 12,881/12,881 and PoE2 dictionary 9528/9528.
 
 ## 1.0.1202 highlights (2026-12-24)
 

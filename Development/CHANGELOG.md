@@ -1,5 +1,22 @@
 # Changelog
 
+## Release 1.0.1203 — APT wording, select, merge and dictionary batch
+
+- **APT wording coverage:** generated fixed-value wording aliases (775 entries)
+  and broad APT matcher wording aliases (10,688 entries). Probes now match
+  **1,135/1,135** fixed-value cases and **12,881/12,881** top-level
+  matcher/type cases in the real PoE1 cache.
+- **APT merges:** ported all 11 percent-merge and 5 flag-merge groups,
+  including same-text and cross-family choices, value-100 / exact-roll
+  primaries and unvalued alternatives; plain Onslaught value-100 wording added.
+- **APT select contexts:** weapon/armour/tincture, cross-family Heist/Sanctum
+  and Tincture splash contexts now choose exact stats.
+- **Optionized stats:** resolved all current same-text official option
+  collisions for allocations, skill-level options and the PoE1 curse enchant.
+- **PoE2 dictionary:** refreshed to **9528/9528**; PoE1 remains
+  **18459/18459**.
+- **Tests:** suite **817/817 passing** before release.
+
 ## Release 1.0.1202 — parity batch: wording closure, pseudo preset, defaults
 
 - **Matcher wording closure:** resolved the final 16 targetable wordings (12

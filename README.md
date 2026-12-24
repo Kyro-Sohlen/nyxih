@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1203
+
+Released 2026-12-24.
+
+- **Reliability batch:** APT select contexts, all 11 percent-merges and 5 flag-merges, fixed-value and broad matcher wording aliases, optionized collisions, and PoE1 dictionary audit to 12,881/12,881 concrete matchers. PoE2 dictionary 9528/9528.
+- See `Development/CHANGELOG.md`.
+
 ## Status: 1.0.1202
 
 Released 2026-12-24.
