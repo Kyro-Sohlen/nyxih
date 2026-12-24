@@ -4,7 +4,18 @@
 
 - **Price unclickable:** listing `.ggg-price` was a plain div. Replaced with `<button class="ggg-price is-sortable ... " data-sort-key="price">`, with arrow and active/hover border. The generic data-sort-key handler now starts price sorts ascending (cheapest first), then toggles; header Price button still works. CSS button reset/hover/sorted added.
 - **Scope:** after initial work on Spirit total sorting, user asked to leave Spirit/pseudo and official behavior untouched; reverted all those helper/service/import changes. This release only adds the listing-price sort click and its styling/test.
-- **Verification:** tests pending.
+- **Verification:** 834/834 tests; overlay 129; notes checker OK; diff clean.
+  Source smoke `SMOKE_OK` (96 captures, 0 errors, price 268/59 ms); installed
+  smoke `SMOKE_OK` (96 captures, 0 errors, price 286/56 ms).
+- **Release record:** release commit **`762425e5`**; tag **`v1.0.1229`**; CI
+  run [51687198366](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51687198366)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1229>.
+  Assets: setup **192,087,722 bytes** SHA-512
+  `njQcL6+KLoLVCzwREXR8bKKPFU7cPDACblquwatwNAEHviDWjqyAG/8sQXUNENMXp1fAUNHuEjAGiBgBjWE5Mw==`
+  (matches latest.yml), portable **174,701,633 bytes**, blockmap **201,640**
+  bytes, latest.yml 348. Player-facing notes published.
+- **State:** installed 1.0.1229.0; restored clean pre-smoke state
+  (`weathered`, `showLens=false`); app running.
 
 ## Release 1.0.1228 — fix in-place tree-version layout and first-switch hydration
 
