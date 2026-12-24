@@ -1,11 +1,10 @@
 # Nyxih — current handoff (for the next session)
 
-**Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.1201** — published 2026-12-24 02:39:24 UTC; release commit **`381380a6`**, annotated tag **`v1.0.1201`**. CI run **51492607298** succeeded.
-**Published assets:** `Nyxih-1.0.1201-setup.exe` **183,150,849 bytes**, `Nyxih-1.0.1201-portable.exe` **166,666,795 bytes**, blockmap 192,616, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1201>.
-**Installed app:** **1.0.1201.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.1201-setup.exe` (183,135,871 bytes). First fresh-profile smoke hit the known N-lens focus flake; second passed `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 222/44 ms; state restored, Regex byte-identical.
-
-**Pending local work after 1.0.1201 (do not release until ~50 small fixes):** `8ebfb07e` resolves the last 16 targetable matcher strings — 12 jewel-color wordings → `explicit.stat_853326030`, 4 Wind chance variants → `explicit.stat_1555892157`; probe now 8 unresolved of 5,491, all 8 have no trade IDs. Suite **800/800**. `wordedValueStat` is now exported for tests.
+**Last updated:** 2026-12-24 (Europe/Budapest)
+**Current published release:** **Nyxih 1.0.1202** — published 2026-12-24; release commit **`adfccb59`**, annotated tag **`v1.0.1202`**. CI run **51501195214** succeeded.
+**Published assets:** `Nyxih-1.0.1202-setup.exe` **183,153,395 bytes**, `Nyxih-1.0.1202-portable.exe` **166,669,383 bytes**, blockmap 192,499, latest.yml 348; setup SHA-512 `/EQp7PXqkAkk+Zmtm2gtAGj/GSmXDa4WSPVYw5HsXbqat6Dx7HmMjXGSgzN48edA3icm8YCU0+n6onNhuFqNmw==` matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1202>.
+**Installed app:** **1.0.1202.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.1202-setup.exe` (183,138,464 bytes). Fresh-profile installed smoke passed `SMOKE_OK`, `rendererErrors: []`; original APPDATA and Documents state restored.
+**Shipped in 1.0.1202 (previous pending notes, now released):** `8ebfb07e` resolves the last 16 targetable matcher strings — 12 jewel-color wordings → `explicit.stat_853326030`, 4 Wind chance variants → `explicit.stat_1555892157`; probe now 8 unresolved of 5,491, all 8 have no trade IDs. Suite **800/800**. `wordedValueStat` is now exported for tests.
 `4a8d354e` APT unique implicit hiding: non-corrupted PoE1 uniques leave ordinary implicit-only groups unticked (Zana 5/6 enabled); corrupted uniques and unique jewels keep implicits. Variant/fixedStats classification remains open. Suite 800.
 `309dd209` local-twin pseudo matching: strip trailing `(Local)` in pseudoFor/secondary contributions; local +ES twin feeds total ES. Regression added; suite **801**.
 `9e92e2cd` tablet guard: exclude per-element/all-element secondary resistance pseudos from endgame all-mods default; generic total stays enabled, Cold-specific unticked on a tablet test. Suite **802**.

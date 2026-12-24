@@ -1,5 +1,9 @@
 # Local model / maintenance log
 
+## 2026-12-24 — Released Nyxih 1.0.1202
+- Release commit `adfccb59`, tag `v1.0.1202`, CI 51501195214 success. Setup 183,153,395 / portable 166,669,383 / blockmap 192,499; setup SHA-512 matches latest.yml. Local setup 183,138,464 installed 1.0.1202.0; fresh-profile installed smoke `SMOKE_OK`, `rendererErrors: []`; state restored. Release notes published.
+- Pre-release gates: 806/806 tests, overlay 129/129, validate 2 valid/31 warnings, notes OK, diff clean.
+
 **Purpose:** every AI job (Bionic/Qwen or anyone else) appends a short entry here so the next session knows what happened. Newest at the top (below the rules). For release details the authoritative record is `Development/CHANGELOG.md`; this log is the quick operational trail.
 
 **Rules**

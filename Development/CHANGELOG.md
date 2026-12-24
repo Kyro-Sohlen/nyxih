@@ -20,6 +20,17 @@
 - **Dictionary:** PoE2 **9526/9526**, PoE1 **18459/18459**; new generic data
   classes and runtime-only uniques accounted for.
 - **Tests:** suite **806/806 passing**; direct pseudo-preset regression added.
+- **Release record:** release commit **`adfccb59`**; tag **`v1.0.1202`**; CI run
+  [51501195214](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51501195214)
+  succeeded; release published at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1202>. Assets: setup
+  **183,153,395 bytes** SHA-512
+  `/EQp7PXqkAkk+Zmtm2gtAGj/GSmXDa4WSPVYw5HsXbqat6Dx7HmMjXGSgzN48edA3icm8YCU0+n6onNhuFqNmw==`
+  (matches latest.yml), portable **166,669,383 bytes**, blockmap **192,499**
+  bytes. Neutral notes published.
+- **Installed verification:** local setup **183,138,464 bytes** installed
+  1.0.1202.0; fresh-profile installed smoke passed `SMOKE_OK`,
+  `rendererErrors: []`; original APPDATA and Documents state restored.
 
 ## Release 1.0.1201 — resistance pseudo coverage and multi-placeholder wordings
 
