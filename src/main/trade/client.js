@@ -2809,7 +2809,7 @@ function highRollExactRoll(group, item = {}) {
   if (item?.game === 'poe1') return null;
   // EE2's exact preset computes non-unique PoE2 floors with its 2% search
   // range instead of pinning Tier-1 high rolls to the exact print.
-  if (item?.game === 'poe2' && item?.rarity !== 'unique') return null;
+  if (item?.game === 'poe2') return null;
   const kind = String(group.label || group.type || '').toLowerCase();
   if (/rune|bonded|soulcore|augment|perfect/.test(kind)) return null;
   if (/\bstun\b/i.test(String(group.text || group.display || ''))) return null;
@@ -2880,6 +2880,18 @@ function groupMin(group, item, mins, margin, rangeMin) {
     if (rangeMin && group.bounds) return Math.floor(group.bounds.min);
     if (
       aptPoe1 &&
+      group.bounds &&
+      Number.isFinite(Number(group.bounds.min)) &&
+      Number.isFinite(Number(group.bounds.max))
+    ) {
+      const low = Number(group.bounds.min);
+      const high = Number(group.bounds.max);
+      if (group.roll >= high) return Math.round(group.roll);
+      return Math.min(high, Math.max(Math.floor(low), Math.floor(group.roll - (high - low) * 0.1)));
+    }
+    if (
+      item.game === 'poe2' &&
+      !group.corrupted &&
       group.bounds &&
       Number.isFinite(Number(group.bounds.min)) &&
       Number.isFinite(Number(group.bounds.max))

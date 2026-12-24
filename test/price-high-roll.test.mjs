@@ -82,6 +82,21 @@ test('APT PoE1 defaults use 10% of the roll and 10% of unique range width', () =
   assert.equal(groupMin(pseudo, rare, {}, 0.95, false), 81);
 });
 
+test('PoE2 non-corrupted uniques use EE2 10% range-width defaults', () => {
+  const unique = { rarity: 'unique', game: 'poe2' };
+  const band = group({ roll: 74, bounds: { min: 50, max: 75 }, tier: null });
+  assert.equal(highRollExactRoll(band, unique), null);
+  assert.equal(groupMin(band, unique, {}, 0.95, false), 71);
+  assert.equal(
+    groupMin(group({ roll: 60, bounds: { min: 50, max: 75 }, tier: null }), unique, {}, 0.95, false),
+    57
+  );
+  assert.equal(
+    groupMin(group({ roll: 75, bounds: { min: 50, max: 75 }, tier: null }), unique, {}, 0.95, false),
+    75
+  );
+});
+
 test('a user minimum still wins over the high-roll default', () => {
   const roll = group();
   assert.equal(groupMin(roll, { rarity: 'rare' }, { 'explicit.test': 70 }, 0.95, false), 70);
