@@ -5,6 +5,10 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Movement-speed pseudo default + corrected preset audit (pending local)
+- `588b216b`: add pseudo_increased_movement_speed to default when not sole implicit (explicit/mixed enabled). Regression. Tests 805. Local ahead 19; no release.
+- Correction from follow-up audit: ordinary PoE2 rare/magic active EE2 default is initUiModFilters pseudo preset, so T1–2 raw explicit should also be disabled. Our PoE2 still exact-style (PoE1 uses pseudo since 1.0.1200); naive switch broke 10 tests and was reverted. Documented as open correction. Other new findings (skill level<19, veiled rarity, pdps allow-list) not yet applied.
+
 ## 2026-12-24 — Matrix refresh + class/unique list upkeep (pending local)
 - Live audit found one new stat → rebuilt PoE2 DB: tradeItems 824→853, uniques 831→862, stats 9526/9526. Added new generic classes Accessories/Armour/Weapons to POE2_UNSUPPORTED and adjusted supported count 69→70; added 4 no-mod unique names to runtime-only layout set. Tests 804.
 - Commit `15f02aae`; local ahead 17; no release.

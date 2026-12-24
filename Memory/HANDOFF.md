@@ -14,6 +14,7 @@
 `f795c5cc` PoE2 elemental caster weapons (Wands/Sceptres/Staves) tick Total DPS and Edps at >=15%; Pdps/APS/crit stay unticked. Updated caster default test. Suite 803.
 `3bd95224` non-flask quality defaults: >20 for non-rare weapons/armour and all flasks, charms >=10, rare weapons/armour off; renderer mirrors thresholds. Regression added. Suite 804.
 `15f02aae` live DB refresh: one new stat 9526/9526; tradeItems 824→853, uniques 831→862. New generic data classes Accessories/Armour/Weapons added to PoE2 unsupported set (supported classes now 70); four new no-mod unique names added to runtime-only layout list. Tests 804.
+`588b216b` movement-speed pseudo now defaults on unless sole implicit; explicit/mixed sources tick. Tests 805. Docs note a newly discovered corrected reference reading: EE2 active rare/magic default is initUiModFilters pseudo preset (even Tier 1–2 raw explicit off), Nyxih still uses exact-style selection for PoE2 only; PoE2 switch to pseudo preset remains open.
 
 ## 2026-12-24 — Release 1.0.1201: resistance pseudos and multi-placeholder wordings
 
