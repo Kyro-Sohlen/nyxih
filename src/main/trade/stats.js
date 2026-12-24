@@ -1067,6 +1067,24 @@ function resolveMod(mod, index, prefer = null, options = {}) {
         {
           plain: 'Hits ignore Enemy Physical Damage Reduction',
           percent: 'Hits have #% chance to ignore Enemy Physical Damage Reduction'
+        },
+        {
+          plain: 'Curse Enemies with Flammability on Hit',
+          percent: '#% chance to Curse Enemies with Flammability on Hit',
+          explicitFlagId: 'explicit.stat_338121249',
+          explicitPrimaryId: 'explicit.stat_654274615'
+        },
+        {
+          plain: 'Curse Enemies with Temporal Chains on Hit',
+          percent: '#% chance to Curse Enemies with Temporal Chains on Hit',
+          explicitFlagId: 'explicit.stat_3433724931',
+          explicitPrimaryId: 'explicit.stat_4139135963'
+        },
+        {
+          plain: 'Chaos Damage taken does not bypass Energy Shield',
+          percent: '#% of Chaos Damage taken does not bypass Energy Shield',
+          explicitFlagId: 'explicit.stat_1119465199',
+          explicitPrimaryId: 'explicit.stat_1865744989'
         }
       ].find((entry) =>
         normalizeText(mod.text) === normalizeText(entry.plain)
@@ -1076,6 +1094,26 @@ function resolveMod(mod, index, prefer = null, options = {}) {
     const hit = chooseExact(index.get(normalizeText(aptPercentFlagMerge.plain)) || []);
     if (hit) {
       if (!Array.isArray(mod.values) || !mod.values.length) mod.values = [100];
+      if (
+        hit.type === 'explicit' &&
+        aptPercentFlagMerge.explicitFlagId === hit.id &&
+        aptPercentFlagMerge.explicitPrimaryId
+      ) {
+        const primary =
+          (index.get(normalizeText(aptPercentFlagMerge.plain)) || []).find(
+            (entry) => entry.id === aptPercentFlagMerge.explicitPrimaryId
+          ) ||
+          {
+            id: aptPercentFlagMerge.explicitPrimaryId,
+            text: aptPercentFlagMerge.plain,
+            type: 'explicit'
+          };
+        return finish({
+          ...primary,
+          confidence: 'exact',
+          alternatives: [...new Set([hit.id, ...(primary.alternatives || [])])]
+        });
+      }
       const pctCandidates = index.get(normalizeText(aptPercentFlagMerge.percent)) || [];
       const pct =
         pctCandidates.find((entry) => entry.type === hit.type) ||

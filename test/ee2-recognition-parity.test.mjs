@@ -163,6 +163,20 @@ test('APT Instant Recovery merges the percent-recovery stat at value 100', () =>
     assert.equal(merged.id, primaryId, plain);
     assert.ok(merged.alternatives.includes(altId), plain);
   }
+  for (const [text, primaryId, flagId] of [
+    ['Curse Enemies with Flammability on Hit', 'explicit.stat_654274615', 'explicit.stat_338121249'],
+    ['Curse Enemies with Temporal Chains on Hit', 'explicit.stat_4139135963', 'explicit.stat_3433724931'],
+    ['Chaos Damage taken does not bypass Energy Shield', 'explicit.stat_1865744989', 'explicit.stat_1119465199']
+  ]) {
+    const mergeIndex = buildIndex([
+      { id: 'explicit', entries: [{ id: flagId, text }, { id: primaryId, text }] }
+    ]).byText;
+    const merged = resolveMod({ text, type: 'explicit' }, mergeIndex, 'explicit', {
+      game: 'poe1'
+    });
+    assert.equal(merged.id, primaryId, `${text}: APT returns the percent primary`);
+    assert.ok(merged.alternatives.includes(flagId), `${text}: flag is the empty-if-100 alt`);
+  }
 });
 
 test('printed plural charm wording resolves the official (Global) template', () => {
