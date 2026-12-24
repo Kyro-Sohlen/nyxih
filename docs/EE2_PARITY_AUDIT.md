@@ -231,9 +231,10 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
 - ~~Nyxih has attack-speed and increased-physical-damage pseudo rules that EE2
   keeps commented out; those can merge distinct local/global explicit IDs.~~ —
   both rules are now PoE1-only in the 1.0.1200 batch below.
-- EE2's per-element resistance pseudos (`total Fire/Cold/Lightning`) and
-  all-element minimum pseudo are not implemented; Nyxih only has the generic
-  total-elemental sum.
+- ~~EE2's per-element resistance pseudos (`total Fire/Cold/Lightning`) are not
+  implemented; Nyxih only has the generic total-elemental sum.~~ — exposed as
+  secondary pseudo totals in the pending post-1.0.1200 batch. The all-element
+  minimum pseudo remains unimplemented.
 - Same-text optionized entries are OR-merged; EE2 selects the parsed option
   (`tradeId|option.value`) for allocations and same-text level options.
 - Rare/magic roll defaults still use Nyxih's 5% headroom/high-roll-to-exact
@@ -323,6 +324,14 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   as one *explicit* stat, not `pseudo.pseudo_total_attack_speed` /
   `pseudo.pseudo_increased_physical_damage`). PoE1 behavior unchanged; added
   regression. Suite 795 tests.
+
+- **Per-element resistance pseudos (pending post-1.0.1200 batch):** a Cold,
+  Fire, Lightning or all-elemental resistance roll now also exposes a
+  secondary `pseudo.pseudo_total_<element>_resistance` row: single cold 22
+  gives Cold 22, all-elements 15 gives Fire/Cold/Lightning 15 each while the
+  generic elemental total stays 45. Per-element rows stay unticked by default;
+  the generic total remains the default. Added a pure regression; suite is
+  797 tests. The all-element minimum pseudo is still open.
 
 ## Open parity gaps after this audit
 

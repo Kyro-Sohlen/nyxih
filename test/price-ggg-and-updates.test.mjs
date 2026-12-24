@@ -507,10 +507,18 @@ Gain 6 Life per Enemy Killed
   assert.equal(pseudo.display, '+22% total Elemental Resistance');
   assert.equal(pseudo.min, 21, 'pseudo default min starts 5% below the roll, never below the band floor');
   assert.equal(pseudo.pseudoCount, 1);
+  const coldSpecific = cold.filters.find(
+    (filter) => filter.id === 'pseudo.pseudo_total_cold_resistance'
+  );
+  assert.ok(coldSpecific, 'the per-element cold total is exposed as a secondary pseudo');
+  assert.equal(coldSpecific.roll, 22);
+  assert.equal(coldSpecific.enabled, false, 'the generic elemental pseudo is the checked default');
   assert.equal(
-    cold.filters.some((filter) => filter.id !== pseudo.id && /Cold Resistance/i.test(filter.text || '')),
+    cold.filters.some(
+      (filter) => filter.id.startsWith('implicit.') && /Cold Resistance/i.test(filter.text || '')
+    ),
     false,
-    'the single cold implicit is folded into the total, not required specifically'
+    'the single cold implicit is folded into pseudos, not left as a raw stat'
   );
   // The selected explicit damage mod is still ticked alongside the pseudo row.
   assert.equal(

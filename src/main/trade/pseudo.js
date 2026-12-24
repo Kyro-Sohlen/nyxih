@@ -152,6 +152,31 @@ function secondaryPseudoContributions(statText, game = 'poe2') {
   if (/to (?:Fire|Cold|Lightning) and Chaos Resistances?$/i.test(text)) {
     add('pseudo.pseudo_total_elemental_resistance', 1, true);
   }
+  // EE2 also exposes per-element totals for selected resistance rolls. They
+  // stay separated from the generic elemental total (they are secondary
+  // choices, not replacements for it).
+  const resistanceElements = new Set();
+  const elementWords = /(Fire|Cold|Lightning)/gi;
+  const addElementsFrom = (candidate) => {
+    for (const match of candidate.matchAll(elementWords)) {
+      resistanceElements.add(match[1].toLowerCase());
+    }
+  };
+  if (/to all (?:Elemental )?Resistances?$/i.test(text)) {
+    resistanceElements.add('fire');
+    resistanceElements.add('cold');
+    resistanceElements.add('lightning');
+  } else if (/to (Fire|Cold|Lightning) and Chaos Resistances?$/i.test(text)) {
+    const match = /to (Fire|Cold|Lightning) and Chaos Resistances?$/i.exec(text);
+    if (match) resistanceElements.add(match[1].toLowerCase());
+  } else if (
+    /to (?:Fire|Cold|Lightning)(?:,? (?:Fire|Cold|Lightning))*(?:,? and (?:Fire|Cold|Lightning))? Resistances?$/i.test(text)
+  ) {
+    addElementsFrom(text);
+  }
+  for (const element of resistanceElements) {
+    add(`pseudo.pseudo_total_${element}_resistance`, 1, true);
+  }
   return contributions;
 }
 

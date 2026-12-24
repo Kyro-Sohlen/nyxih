@@ -949,6 +949,45 @@ test('PoE1 pseudo totals cover all-resistance and attribute conversions', () => 
   );
 });
 
+test('per-element resistance pseudos are offered as separate secondary pseudo totals', () => {
+  const stats = {
+    byId: new Map([
+      ['pseudo.pseudo_total_elemental_resistance', { text: '+#% total Elemental Resistance' }],
+      ['pseudo.pseudo_total_fire_resistance', { text: '+#% total to Fire Resistance' }],
+      ['pseudo.pseudo_total_cold_resistance', { text: '+#% total to Cold Resistance' }],
+      ['pseudo.pseudo_total_lightning_resistance', { text: '+#% total to Lightning Resistance' }]
+    ])
+  };
+  const coldStat = { id: 'explicit.stat_cold_res', text: '+#% to Cold Resistance', type: 'explicit' };
+  const cold = groupFilters(
+    [{ mod: { text: '+22% to Cold Resistance', values: [22], type: 'explicit' }, stat: coldStat }],
+    stats,
+    { game: 'poe2' }
+  );
+  assert.equal(cold.find((group) => group.id === 'pseudo.pseudo_total_elemental_resistance')?.roll, 22);
+  assert.equal(cold.find((group) => group.id === 'pseudo.pseudo_total_cold_resistance')?.roll, 22);
+  assert.equal(cold.some((group) => group.id === 'pseudo.pseudo_total_fire_resistance'), false);
+  const allStat = {
+    id: 'explicit.stat_all_ele_res',
+    text: '+#% to all Elemental Resistances',
+    type: 'explicit'
+  };
+  const all = groupFilters(
+    [
+      {
+        mod: { text: '+15% to all Elemental Resistances', values: [15], type: 'explicit' },
+        stat: allStat
+      }
+    ],
+    stats,
+    { game: 'poe2' }
+  );
+  assert.equal(all.find((group) => group.id === 'pseudo.pseudo_total_elemental_resistance')?.roll, 45);
+  for (const element of ['fire', 'cold', 'lightning']) {
+    assert.equal(all.find((group) => group.id === `pseudo.pseudo_total_${element}_resistance`)?.roll, 15);
+  }
+});
+
 test('EE2 negated alternate wordings resolve with negative rolls', () => {
   const cases = [
     ['enchant', 'enchant.stat_762600725', '# Life gained when you Block', 'Lose 10 Life when you Block'],
