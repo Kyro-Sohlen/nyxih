@@ -1521,10 +1521,16 @@ function relaxStats() {
   for (const filter of filters) {
     const fid = filter.key || filter.id;
     if (!enabled.has(fid) || filter.presence || filter.exact) continue;
-    if (!Number.isFinite(Number(filter.min)) || Number(filter.min) <= 0) continue;
+    if (!Number.isFinite(Number(filter.min)) || Number(filter.min) === 0) continue;
     const base = Number.isFinite(Number(nextMins[fid])) ? Number(nextMins[fid]) : Number(filter.min);
-    if (!Number.isFinite(base) || base <= 0) continue;
-    nextMins[fid] = Math.round(base * 0.9 * 100) / 100;
+    if (!Number.isFinite(base) || base === 0) continue;
+    // Relaxing always lowers the minimum (toward the worse end): positive
+    // values shrink toward zero, negative values move farther from zero.
+    // Floor on the filter's step so a discrete stat actually crosses the next
+    // integer tier; rounding 3 → 2.7 would not add any listings.
+    const step = Number(filter.step) > 0 ? Number(filter.step) : 1;
+    const lowered = base - Math.max(Math.abs(base) * 0.1, step);
+    nextMins[fid] = Math.round(Math.floor(lowered / step + 1e-9) * step * 1e6) / 1e6;
     changed = true;
   }
   if (!changed) {

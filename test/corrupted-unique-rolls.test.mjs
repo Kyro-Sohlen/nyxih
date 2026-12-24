@@ -422,4 +422,13 @@ Corrupted`;
   assert.equal(groupMax(capped, {}), 100);
   assert.equal(groupMax(capped, { 'explicit.stat_1': null }), null, 'a cleared max must stay unlimited');
   assert.equal(groupMax(capped, { 'explicit.stat_1': 130 }), 130, 'a typed max still wins');
+
+  const priceWindow = READ('src/renderer/js/price-window.js');
+  assert.match(priceWindow, /Number\(filter\.min\) === 0/);
+  assert.match(priceWindow, /base - Math\.max\(Math\.abs\(base\) \* 0\.1, step\)/);
+  assert.match(
+    priceWindow,
+    /Math\.floor\(lowered \/ step/,
+    'integer thresholds must floor to the next lower tier when relaxing'
+  );
 });
