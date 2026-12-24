@@ -313,16 +313,21 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   Post-release work now handles the plain `Instant Recovery` matcher the APT
   way: the primary becomes explicit.stat_2503377690 with value 100; the flag
   stat explicit.stat_1526933524 is an unvalued OR alternative like APT's
-  `{empty_if_100}`. Other APT merges (fractional/recovery transforms beyond
-  this case, flag/poison conversions) remain open.
+  `{empty_if_100}`. The percent and flag merge groups are now both covered;
+  other APT stat `select`/`trivial-merge` groups are still only partially
+  audited.
 APT's `en/stats.ndjson` currently has 16 resolver groups: 11 `percent-merge`
 and 5 `flag-merge` (plus `trivial-merge`/`select` groups). All 11
 percent-merges now have their plain-matcher explicit path ported, each with a
 value-100 primary and an unvalued `{empty_if_100}` alternative. This includes
 the same-text ambiguous cases (Flammability, Temporal Chains, Chaos Damage
 bypass), handled by explicit primary/flag IDs. Cross-type merges pick the
-primary regardless of the flag source's family. All 5 flag-merges remain
-unported; examples include Maximum Effect of Shock and Fire Burst on Hit.
+primary regardless of the flag source's family. All 5 flag-merges are now
+ported too: when the exact flag roll matches (Maximum Effect of Shock 40,
+Fire Burst level 20, Frozen enemy damage 20%, Ignite immunity 4 seconds,
+Shock spread 1.5 metres), the value stat becomes primary with the flag stat as
+an unvalued `{empty}` OR alternative. Other rolls resolve the value stat
+without the flag merge.
 - APT unique preset classification (Variant/fixedStats and hiding non-corrupted
   unique implicits) is only partially ported: the implicit hiding landed in the
   1.0.1202 batch; the Variant/fixedStats row classification remains

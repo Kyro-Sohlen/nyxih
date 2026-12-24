@@ -179,6 +179,66 @@ test('APT Instant Recovery merges the percent-recovery stat at value 100', () =>
   }
 });
 
+test('APT flag-merges turn an exact roll into the value stat plus an empty flag alternative', () => {
+  for (const [exact, primary, value, expectedId, altId, type] of [
+    [
+      '+40% to Maximum Effect of Shock',
+      '+#% to Maximum Effect of Shock',
+      40,
+      'enchant.stat_4264358613',
+      'explicit.stat_4007740198',
+      'explicit'
+    ],
+    [
+      'Cast Level 20 Fire Burst on Hit',
+      'Cast Level # Fire Burst on Hit',
+      20,
+      'enchant.stat_1606553462',
+      'explicit.stat_1621470436',
+      'explicit'
+    ],
+    [
+      'Enemies Frozen by you take 20% increased Damage',
+      'Enemies Frozen by you take #% increased Damage',
+      20,
+      'explicit.stat_1588094148',
+      'explicit.stat_849085925',
+      'explicit'
+    ],
+    [
+      'Shocks you inflict spread to other Enemies within 1.5 metres',
+      'Shocks you inflict spread to other Enemies within # metre',
+      1.5,
+      'implicit.stat_424549222',
+      'implicit.stat_1640259660',
+      'implicit'
+    ],
+    [
+      'Grants Immunity to Ignite for 4 seconds if used while Ignited\nRemoves all Burning when used',
+      'Grants Immunity to Ignite for # seconds if used while Ignited\nRemoves all Burning when used',
+      4,
+      'explicit.stat_2361218755',
+      'explicit.stat_2695527599',
+      'explicit'
+    ]
+  ]) {
+    const primaryType = expectedId.split('.')[0];
+    const altType = altId.split('.')[0];
+    const groups = [];
+    for (const [id, text] of [[expectedId, primary], [altId, exact]]) {
+      const group = { id: id.split('.')[0], entries: [] };
+      const found = groups.find((entry) => entry.id === group.id);
+      (found || (groups.push(group), group)).entries.push({ id, text });
+    }
+    const mergeIndex = buildIndex(groups).byText;
+    const merged = resolveMod({ text: exact, type, values: [value] }, mergeIndex, type, {
+      game: 'poe1'
+    });
+    assert.equal(merged.id, expectedId, exact);
+    assert.ok(merged.alternatives.includes(altId), exact);
+  }
+});
+
 test('printed plural charm wording resolves the official (Global) template', () => {
   const index = buildIndex([
     {

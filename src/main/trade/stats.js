@@ -1127,6 +1127,70 @@ function resolveMod(mod, index, prefer = null, options = {}) {
       }
     }
   }
+  const aptFlagMerge = options.game !== 'poe2'
+    ? [
+        {
+          text: '+40% to Maximum Effect of Shock',
+          value: 40,
+          primary: '+#% to Maximum Effect of Shock',
+          primaryStat: '4264358613',
+          altStat: '4007740198'
+        },
+        {
+          text: 'Cast Level 20 Fire Burst on Hit',
+          value: 20,
+          primary: 'Cast Level # Fire Burst on Hit',
+          primaryStat: '1606553462',
+          altStat: '1621470436'
+        },
+        {
+          text: 'Enemies Frozen by you take 20% increased Damage',
+          value: 20,
+          primary: 'Enemies Frozen by you take #% increased Damage',
+          primaryStat: '1588094148',
+          altStat: '849085925'
+        },
+        {
+          text: 'Grants Immunity to Ignite for 4 seconds if used while Ignited\nRemoves all Burning when used',
+          value: 4,
+          primary: 'Grants Immunity to Ignite for # seconds if used while Ignited\nRemoves all Burning when used',
+          primaryStat: '2361218755',
+          altStat: '2695527599'
+        },
+        {
+          text: 'Shocks you inflict spread to other Enemies within 1.5 metres',
+          value: 1.5,
+          primary: 'Shocks you inflict spread to other Enemies within # metre',
+          primaryStat: '424549222',
+          altStat: '1640259660'
+        }
+      ].find((entry) => normalizeText(mod.text) === normalizeText(entry.text))
+    : null;
+  if (aptFlagMerge && Number(mod.values?.[0]) === aptFlagMerge.value) {
+    const allCandidates = [
+      ...(index.get(normalizeText(aptFlagMerge.text)) || []),
+      ...(index.get(normalizeText(aptFlagMerge.primary)) || [])
+    ];
+    const primaryCandidates = allCandidates
+      .filter((entry) => String(entry.id).endsWith(`stat_${aptFlagMerge.primaryStat}`));
+    const hit = allCandidates.find(
+      (entry) =>
+        String(entry.id).endsWith(`stat_${aptFlagMerge.altStat}`) &&
+        entry.type === requestedType
+    ) ||
+      allCandidates.find((entry) => String(entry.id).endsWith(`stat_${aptFlagMerge.altStat}`));
+    const primary =
+      primaryCandidates.find((entry) => entry.type === requestedType) ||
+      primaryCandidates.find((entry) => entry.type === hit?.type) ||
+      primaryCandidates[0];
+    if (hit && primary && primary.id !== hit.id) {
+      return finish({
+        ...primary,
+        confidence: 'exact',
+        alternatives: [...new Set([hit.id, ...(primary.alternatives || [])])]
+      });
+    }
+  }
   if (index.literalIndex && /\d/.test(String(mod.text || ''))) {
     for (const key of literalKeyVariants(mod.text)) {
       const keys = / \((?:global|local)\)$/.test(key) ? [key] : [key, `${key} (global)`];
