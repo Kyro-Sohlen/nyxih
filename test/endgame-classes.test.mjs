@@ -543,7 +543,7 @@ Item Level: 80
   const tinctureImplicit = tinctureResult.filters.find((filter) => filter.id === 'implicit.stat_503138266');
   assert.ok(tinctureImplicit);
   assert.equal(tinctureImplicit.enabled, true);
-  assert.equal(tinctureImplicit.min, 81);
+  assert.equal(tinctureImplicit.min, 76, 'PoE1 uses APT 10% roll headroom');
 
   const heistGear = `Item Class: Heist Gear
 Rarity: Normal

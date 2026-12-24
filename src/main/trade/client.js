@@ -2648,6 +2648,9 @@ function exactLevelRoll(group) {
  */
 function highRollExactRoll(group, item = {}) {
   if (!group || group.pseudo || group.rune) return null;
+  // APT applies a 10% roll/range-width default to PoE1 and only pins an exact
+  // value for a perfect unique roll. Its high-roll exact shortcut is not used.
+  if (item?.game === 'poe1') return null;
   const kind = String(group.label || group.type || '').toLowerCase();
   if (/rune|bonded|soulcore|augment|perfect/.test(kind)) return null;
   if (/\bstun\b/i.test(String(group.text || group.display || ''))) return null;
@@ -2700,6 +2703,9 @@ function groupMin(group, item, mins, margin, rangeMin) {
   // headroom. This also survives widen steps; the user can still edit min.
   const highRoll = highRollExactRoll(group, item);
   if (highRoll !== null) return highRoll;
+  // APT's default PoE1 range is 10% (searchStatRange). Its unique formula uses
+  // 10% of the range width; non-unique rows use 10% of the roll value.
+  const aptPoe1 = item?.game === 'poe1' && !rangeMin && margin >= 0.95;
 
   // Numberless mods (e.g. "Increases and Reductions to your Evasion Rating …")
   // are presence filters: no threshold at all.
@@ -2709,6 +2715,17 @@ function groupMin(group, item, mins, margin, rangeMin) {
   // tier's floor; the widen step can deliberately fall back to the band.
   if (item.rarity === 'unique') {
     if (rangeMin && group.bounds) return Math.floor(group.bounds.min);
+    if (
+      aptPoe1 &&
+      group.bounds &&
+      Number.isFinite(Number(group.bounds.min)) &&
+      Number.isFinite(Number(group.bounds.max))
+    ) {
+      const low = Number(group.bounds.min);
+      const high = Number(group.bounds.max);
+      if (group.roll >= high) return Math.round(group.roll);
+      return Math.min(high, Math.max(Math.floor(low), Math.floor(group.roll - (high - low) * 0.1)));
+    }
     return uniqueDefaultMin(group.roll, group.bounds, { corrupted: group.corrupted });
   }
 
@@ -2718,12 +2735,16 @@ function groupMin(group, item, mins, margin, rangeMin) {
   if (group.bounds) {
     if (rangeMin) return Math.floor(group.bounds.min);
     const floor = Math.floor(group.bounds.min);
+    if (aptPoe1) {
+      return Math.max(floor, Math.floor(group.roll - Math.abs(group.roll) * 0.1));
+    }
     if (group.roll < 0) return Math.max(floor, Math.floor(group.roll * 0.95));
     return Math.max(floor, Math.ceil(group.roll * 0.95));
   }
   if (rangeMin) return null;
 
   if (group.pseudo) {
+    if (aptPoe1) return Math.max(1, Math.floor(group.roll - Math.abs(group.roll) * 0.1));
     if (group.roll < 0) return Math.floor(group.roll * 0.95);
     return Math.max(1, Math.ceil(group.roll * 0.95));
   }
@@ -2732,6 +2753,7 @@ function groupMin(group, item, mins, margin, rangeMin) {
   if (group.roll < 0) return Math.floor(group.roll * margin);
   // The default margin is 5%; larger user-driven widen steps keep their old
   // rounding (floor) so widening still opens the market noticeably.
+  if (aptPoe1) return Math.max(1, Math.floor(group.roll - Math.abs(group.roll) * 0.1));
   if (margin >= 0.95) return Math.max(1, Math.ceil(group.roll * margin));
   return Math.max(1, Math.floor(group.roll * margin));
 }

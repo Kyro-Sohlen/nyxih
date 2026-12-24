@@ -46,6 +46,42 @@ test('T1 high rolls use the exact printed roll for every rarity; uniques count a
   assert.equal(groupMin(group({ roll: 89 }), { rarity: 'rare' }, {}, 0.95, false), 85);
 });
 
+test('APT PoE1 defaults use 10% of the roll and 10% of unique range width', () => {
+  const rare = { rarity: 'rare', game: 'poe1' };
+  const band = group({ roll: 78, bounds: { min: 70, max: 79 } });
+  assert.equal(highRollExactRoll(band, rare), null);
+  assert.equal(groupMin(band, rare, {}, 0.95, false), 70);
+  assert.equal(
+    groupMin(group({ roll: 75, bounds: { min: 70, max: 79 } }), rare, {}, 0.95, false),
+    70
+  );
+  assert.equal(
+    groupMin(group({ roll: 60, bounds: { min: 50, max: 80 } }), rare, {}, 0.95, false),
+    54
+  );
+
+  const unique = { rarity: 'unique', game: 'poe1' };
+  assert.equal(
+    groupMin(group({ roll: 74, bounds: { min: 50, max: 75 }, tier: null }), unique, {}, 0.95, false),
+    71
+  );
+  assert.equal(
+    groupMin(group({ roll: 60, bounds: { min: 50, max: 75 }, tier: null }), unique, {}, 0.95, false),
+    57
+  );
+  assert.equal(
+    groupMin(group({ roll: 75, bounds: { min: 50, max: 75 }, tier: null }), unique, {}, 0.95, false),
+    75
+  );
+  const pseudo = group({
+    pseudo: true,
+    text: '+#% total Elemental Resistance',
+    roll: 90,
+    bounds: null
+  });
+  assert.equal(groupMin(pseudo, rare, {}, 0.95, false), 81);
+});
+
 test('a user minimum still wins over the high-roll default', () => {
   const roll = group();
   assert.equal(groupMin(roll, { rarity: 'rare' }, { 'explicit.test': 70 }, 0.95, false), 70);

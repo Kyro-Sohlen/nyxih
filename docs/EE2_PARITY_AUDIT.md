@@ -277,12 +277,12 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   Nyxih only always-enables total elemental resistance, total life and uses
   remaining; total chaos stays unticked from one ordinary explicit.~~ —
   implemented in 1.1.19 below.
-- APT's PoE1 default stat range setting is 10% of the roll; Nyxih uses 5% and
+- ~~APT's PoE1 default stat range setting is 10% of the roll; Nyxih uses 5% and
   its T1 high-roll-to-exact shortcut. Example 70–79 band roll 78: APT min 70,
-  Nyxih min 78.
-- APT unique non-perfect rolls use 10% of the range width; Nyxih high-roll
+  Nyxih min 78.~~ — implemented in 1.1.20 below.
+- ~~APT unique non-perfect rolls use 10% of the range width; Nyxih high-roll
   exact shortcut or 3% of value. Example band 50–75 roll 74: APT min 71,
-  Nyxih min 74.
+  Nyxih min 74.~~ — implemented in 1.1.20 below.
 - APT merges equivalent wording groups into count(min 1) ORs and divides or
   converts values (Recovery applied Instantly, Instant Recovery, flag merges,
   poison/percentage conversions). Nyxih resolves only its primary ID.
@@ -295,6 +295,14 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   rare/magic default selector ticks that pseudo for PoE1 except when it comes
   solely from one crafted modifier. Updated the old "stays specific" test and
   added the default-selection regression (suite 792 tests).
+
+- **APT PoE1 roll defaults (1.1.20):** when `item.game === 'poe1'`, default
+  non-unique bounds use 10% of the roll (floor, clamped to band floor) and
+  unique non-perfect bounds use 10% of the range width (band 50–75, roll 74 →
+  71); a perfect unique roll stays exact. The T1 high-roll-exact shortcut is
+  disabled for PoE1. PoE2 defaults remain 5%/high-roll exact. Added regression
+  for rare, unique and pseudo rows; the old PoE1 tincture expectation changed
+  from 81 to 76. Suite 793 tests.
 
 ## Open parity gaps after this audit
 
