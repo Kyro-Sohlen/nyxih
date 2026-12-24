@@ -12,6 +12,16 @@
   preview resolves its enabled corruption/rune/explicit stat filters instead of
   falling into `unknown-item`. Added a regression with and without the warning.
 - **Tests:** suite **820/820 passing**.
+- **Release record:** release commit **`d4b79d0c`**; tag **`v1.0.1206`**; CI run
+  [51513142295](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51513142295)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1206>.
+  Assets: setup **183,304,148 bytes** SHA-512
+  `ePCvr4xSg2ksSSww0Jevd3Xb9OfKURRFp3HMOwDqvuZm847GYZVgrqzB+lBA15b7eZb583ncuh6eyz/wyEHvHg==`
+  (matches latest.yml), portable **166,801,851 bytes**, blockmap **192,814**
+  bytes. Neutral notes published.
+- **Installed verification:** local setup **183,289,231 bytes** installed
+  1.0.1206.0. First fresh-profile smoke hit unrelated manual result click did
+  not open editor; retry passed `SMOKE_OK`, `rendererErrors: []`; state restored.
 
 ## Release 1.0.1205 — EE2 PoE2 roll-default alignment
 
