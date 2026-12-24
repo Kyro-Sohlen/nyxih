@@ -1,5 +1,24 @@
 # Changelog
 
+## Release 1.0.1215 — truly neutral Weathered Stone
+
+- **Weathered Stone corrected again after user feedback:** the 1.0.1214 palette
+  still read brown in the app because the background, text, borders, glows and
+  button fills were warm-tinted. Replaced with cool neutral charcoal/stone
+  greys: bg `#07090a`, panels `#0e0f10`, elevated `#181a1c`, input `#07090a`,
+  top `#191b1e`, text `#a9acad`, muted `#878b8d`, faint `#666a6c`; borders
+  `#292c2e`/`#4e5355`, button `#232628` with `#d1c8a8` labels and
+  `#474b4d`/`#8d7c52` borders. Muted gold is restricted to headings
+  `#cfc6a5`, accent `#b4a56c` and small accent lines; the shell/glow tokens
+  use neutral stone colours (`#788387`/`#454b4d`) via a new optional spec
+  `glow1` override. Bevel/sheen gradient token layers stay. Item colours
+  untouched.
+- **Verification:** 828/828 tests; overlay 129; source smoke `SMOKE_OK` with
+  Weathered Stone (96 captures, 0 renderer errors, price 231/59 ms);
+  `git diff --check` clean. (Two unrelated smoke flakes occurred first:
+  Builds-import timing and the N-lens focus poll; retried cleanly.)
+- **Release record:** pending CI and published asset verification.
+
 ## Release 1.0.1214 — neutral Weathered Stone palette
 
 - **Weathered Stone corrected from the user's in-game reference images:** the

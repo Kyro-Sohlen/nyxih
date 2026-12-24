@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1215
+
+Released 2026-12-24.
+
+- **Weathered Stone now truly neutral:** cool charcoal backgrounds, stone-grey text and small muted old-gold accents. The warm tint was removed from panels, text, glows and button fills; gold stays on headings and small accent borders, with the beveled gradient buttons kept.
+
 ## Status: 1.0.1214
 
 Released 2026-12-24.

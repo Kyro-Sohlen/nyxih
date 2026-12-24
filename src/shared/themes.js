@@ -290,33 +290,34 @@
     {
       id: 'weathered',
       label: 'Weathered Stone',
-      description: 'Near-black soot, weathered grey stone and muted old-gold.',
+      description: 'Cool charcoal, weathered grey stone and muted old-gold.',
       mode: 'dark',
-      bg: '#070909',
-      panel: '#0e0e0e',
-      elevated: '#1c1c1b',
-      input: '#08090a',
-      top: '#1d1d1b',
-      bottom: '#070808',
-      rail: '#080909',
-      brandWell: '#1a1a19',
-      text: '#a9a597',
-      muted: '#8d897b',
-      faint: '#69665b',
-      title: '#d1c59b',
-      button: '#25231d',
-      buttonText: '#d6c8a0',
+      bg: '#07090a',
+      panel: '#0e0f10',
+      elevated: '#181a1c',
+      input: '#07090a',
+      top: '#191b1e',
+      bottom: '#070809',
+      rail: '#07090a',
+      brandWell: '#17191b',
+      text: '#a9acad',
+      muted: '#878b8d',
+      faint: '#666a6c',
+      title: '#cfc6a5',
+      button: '#232628',
+      buttonText: '#d1c8a8',
       highlight: '#b4a56c',
-      good: '#819684',
+      good: '#80988d',
       warn: '#b9a36e',
-      danger: '#b17e76',
-      stroke: '#2b2b2a',
-      strokeStrong: '#6c6654',
-      buttonLine: '#4a4537',
-      buttonLineStrong: '#8b7c56',
-      buttonImage: 'linear-gradient(180deg, rgba(215, 203, 165, 0.10), rgba(0, 0, 0, 0.22))',
-      buttonShadow: 'inset 0 1px 0 rgba(224, 213, 181, 0.14), inset 0 -1px 0 rgba(0, 0, 0, 0.36), 0 1px 2px rgba(0, 0, 0, 0.35)',
-      glow2: '#59564b'
+      danger: '#b17e79',
+      stroke: '#292c2e',
+      strokeStrong: '#4e5355',
+      buttonLine: '#474b4d',
+      buttonLineStrong: '#8d7c52',
+      buttonImage: 'linear-gradient(180deg, rgba(214, 216, 209, 0.10), rgba(0, 0, 0, 0.22))',
+      buttonShadow: 'inset 0 1px 0 rgba(227, 224, 211, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.36), 0 1px 2px rgba(0, 0, 0, 0.35)',
+      glow1: '#788387',
+      glow2: '#454b4d'
     },
     {
       id: 'blue',
@@ -626,7 +627,7 @@
     const selection = rgba(highlight, light ? 0.22 : 0.28);
     const stroke = spec.stroke || rgba(ink, light ? 0.14 : 0.08);
     const strokeStrong = spec.strokeStrong || rgba(ink, light ? 0.26 : 0.16);
-    const glow1 = rgba(highlight, light ? 0.1 : 0.08);
+    const glow1 = rgba(spec.glow1 || highlight, light ? 0.1 : 0.08);
     const glow2 = rgba(
       spec.glow2 || (light ? mixHex(highlight, '#ffffff', 0.35) : '#5c7092'),
       light ? 0.07 : 0.12
