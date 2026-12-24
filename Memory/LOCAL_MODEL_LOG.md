@@ -5,6 +5,10 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — All-element minimum resistance pseudo (pending local)
+- `318aace9`: client.js groupFilters post-process computes `pseudo_total_all_elemental_resistances` = all-element sources sum + min of individual element totals (excluding all-res from buckets). Added pure regression. Tests 799. Local ahead 5; no version bump/release.
+- Open: optionized same-text OR; APT merged wording; APT unique preset; 24 matcher strings (8 no IDs,16 target).
+
 ## 2026-12-24 — Multi-placeholder wording aliases (pending local)
 - `1fd327e3`: stats.js handles Facebreaker Fire→Physical wording, Gemini Surge plural→singular, Runic Ward Guard wording with values override [seconds]; wordedValueStat call site honors `worded.values`. Added 3 regression cases. Matcher probe 27→24 unresolved (8 no IDs; 16 targets: 12 jewel-colour options + 4 wind-chance lines). Tests 798. Local ahead 3; no version bump/release.
 

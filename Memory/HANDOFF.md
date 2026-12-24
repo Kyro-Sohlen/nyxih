@@ -7,6 +7,7 @@
 
 **Pending local work (not pushed):** `dcadaf2d` adds per-element Fire/Cold/Lightning resistance pseudo totals as secondary unticked rows (single Cold 22 → total cold 22; all-elements 15 → 15 each plus generic 45). `pseudo.js` secondary contributions; test suite **797**. No version bump yet; next batch remains on 1.0.x. The all-element minimum pseudo remains open.
 `1fd327e3` adds multi-placeholder wording handlers (Facebreaker Fire→Physical, Gemini Surge plural→singular, Runic Ward Guard seconds-only values); matcher probe 24 unresolved (8 no trade IDs, 16 targets = 12 jewel-colour options + 4 wind-chance lines). Suite **798**.
+`318aace9` adds `pseudo.pseudo_total_all_elemental_resistances` using EE2's all-res + min-individual formula (all15+fire10+cold20+lightning30 →25; all15 only→15). Suite **799**.
 
 ## 2026-12-24 — Release 1.0.1200: APT PoE1 parity batch and version-line return
 
