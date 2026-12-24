@@ -1,5 +1,19 @@
 # Changelog
 
+## Release 1.1.12 — wording aliases and tablet roll coverage
+
+- Added `positive-wording-aliases.json` with 113 printed→official templates
+  (map/tablet alternate wordings plus a few general game wording variants).
+  The EE2 matcher probe drops from **190** unresolved strings to **77**.
+- Fixed tablet class detection: `Tablet`/`Tablets` now selects the
+  tablet-specific Gold/Rarity/Experience stat twins; previously only the
+  internal `TowerAugmentation`/`TowerAugment` strings matched.
+- Rare/unique Tablet modifier filters now default to the exact printed roll as
+  both min and max; widen steps still fall back to band floors. Uses remaining
+  stays min-only as before.
+- Added positive-wording and tablet-class/exact-roll regressions.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.1.11 — choice classification and badge cleanup
 
 - Matrix `uniqueDetails` no longer treats patch-history variants (`Current`,

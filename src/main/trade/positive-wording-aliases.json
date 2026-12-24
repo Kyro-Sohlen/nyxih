@@ -1,0 +1,454 @@
+[
+  [
+    "#% increased Effect of Remnants in your Maps",
+    "#% increased Effect of Expedition Remnants in Map"
+  ],
+  [
+    "#% increased Effectiveness of Rare Breach Monsters",
+    "#% increased Effectiveness of Rare Breach Monsters in Map"
+  ],
+  [
+    "#% increased Pack Size",
+    "#% increased Pack Size in Map"
+  ],
+  [
+    "#% increased Quantity of Breach Splinters dropped by Breach Monsters in your Maps",
+    "#% increased Quantity of Breach Splinters dropped by Breach Monsters in Map"
+  ],
+  [
+    "#% increased Quantity of Hiveblood found",
+    "#% increased Quantity of Hiveblood found in Map"
+  ],
+  [
+    "#% increased Quantity of Items found",
+    "#% increased Quantity of Items found in Map"
+  ],
+  [
+    "#% increased Quantity of Waystones found",
+    "#% increased Quantity of Waystones found in Map"
+  ],
+  [
+    "#% increased Quantity of Wombgifts found",
+    "#% increased Quantity of Wombgifts found in Map"
+  ],
+  [
+    "#% increased Spirit Reservation Efficiency",
+    "#% increased Spirit Reservation Efficiency of Skills"
+  ],
+  [
+    "#% increased Stack size of Simulacrum Splinters found in your Maps",
+    "#% increased Stack size of Simulacrum Splinters found in Map"
+  ],
+  [
+    "#% increased Quantity of Tablets found",
+    "#% increased Tablets found in Area"
+  ],
+  [
+    "#% increased chance Vaal Beacons summon additional Monsters",
+    "#% increased chance Vaal Beacons summon additional Monsters in Map"
+  ],
+  [
+    "#% increased chance for Abyssal monsters to have Abyssal Modifiers",
+    "#% increased chance for Abyssal monsters in Map to have Abyssal Modifiers"
+  ],
+  [
+    "#% increased chance to find Desecrated Currency",
+    "#% increased chance for Desecrated Currency from Abysses in Map"
+  ],
+  [
+    "#% increased number of Monster Packs in your Maps",
+    "#% increased number of Monster Packs"
+  ],
+  [
+    "#% increased number of Rare Expedition Monsters",
+    "#% increased number of Rare Expedition Monsters in Map"
+  ],
+  [
+    "#% increased quantity of Artifacts dropped by Monsters in your Maps",
+    "#% increased quantity of Expedition Artifacts dropped by Monsters in Map"
+  ],
+  [
+    "Players have #% to All Resistances",
+    "#% to All Resistances"
+  ],
+  [
+    "Abyss Monsters in your Maps grant #% increased Experience",
+    "Abyssal Monsters grant #% increased Experience"
+  ],
+  [
+    "Abysses have #% increased chance to lead to an Abyssal Depths",
+    "Abysses in Map have #% increased chance to lead to an Abyssal Depths"
+  ],
+  [
+    "Expedition encounters in your Maps contain # additional Chest Markers",
+    "Area contains # additional Chest Marker"
+  ],
+  [
+    "Expedition encounters in your Maps contain # additional Chest Marker",
+    "Area contains # additional Chest Marker"
+  ],
+  [
+    "Your Maps have #% chance to contain a Shrine",
+    "Area has #% chance to contain a Shrine"
+  ],
+  [
+    "Your Maps have #% chance to contain a Strongbox",
+    "Area has #% chance to contain a Strongbox"
+  ],
+  [
+    "Your Maps have #% chance to contain an Essence",
+    "Area has #% chance to contain an Essence"
+  ],
+  [
+    "Breaches in your Maps expand to at least # metres in radius\nBreaches in your Maps remain open while there are alive Breach Monsters",
+    "Breaches expand to at least # metre in radius\nBreaches remain open while there are alive Breach Monsters"
+  ],
+  [
+    "Breaches in your Maps expand to at least # metre in radius\nBreaches in your Maps remain open while there are alive Breach Monsters",
+    "Breaches expand to at least # metre in radius\nBreaches remain open while there are alive Breach Monsters"
+  ],
+  [
+    "Breaches in your Maps contain # additional Clasped Hands",
+    "Breaches in Map contain # additional Clasped Hand"
+  ],
+  [
+    "Breaches in your Maps contain # additional Clasped Hand",
+    "Breaches in Map contain # additional Clasped Hand"
+  ],
+  [
+    "Breaches have #% increased Pack Size",
+    "Breaches in Map have #% increased Pack Size"
+  ],
+  [
+    "Breaches in your Maps open and close #% faster",
+    "Breaches in Map open and close #% faster"
+  ],
+  [
+    "Breaches in your Maps spawn #% increased Magic Monsters",
+    "Breaches in Map spawn #% increased Magic Monsters"
+  ],
+  [
+    "Cursed Enemies killed by you, or by Allies in your Presence, have a #% chance to explode, dealing a quarter of their maximum Life as Chaos damage",
+    "Cursed Enemies you kill have a #% chance to explode, dealing a quarter of their maximum Life as Chaos damage"
+  ],
+  [
+    "Cursed Enemies killed by Allies in your Presence have a #% chance to explode, dealing a quarter of their maximum Life as Chaos damage",
+    "Cursed Enemies you kill have a #% chance to explode, dealing a quarter of their maximum Life as Chaos damage"
+  ],
+  [
+    "Deferring Favours at Ritual Altars costs #% increased Tribute",
+    "Deferring Favours at Ritual Altars in Map costs #% increased Tribute"
+  ],
+  [
+    "Delirious Monsters killed in your Maps provide #% increased Reward Progress",
+    "Delirious Monsters Killed in Map provide #% increased Reward Progress"
+  ],
+  [
+    "#% increased chance to manifest additional Unique Boss Shards within Delirium Fog",
+    "Delirium Encounters in Map are #% more likely to spawn Unique Bosses"
+  ],
+  [
+    "Delirium Encounters in your Maps have #% chance to generate an additional Reward",
+    "Delirium Encounters in affected Map have #% chance to generate an additional Reward"
+  ],
+  [
+    "Delirium Fog in your Maps applies #% increased Deliriousness to Players",
+    "Delirium Fog in Map applies #% increased Deliriousness to Players"
+  ],
+  [
+    "Delirium Fog dissipates #% faster",
+    "Delirium Fog in Map dissipates #% faster"
+  ],
+  [
+    "#% increased Fracturing Mirrors manifested within Delirium Fog",
+    "Delirium Fog in Map spawns #% increased Fracturing Mirrors"
+  ],
+  [
+    "Delirium Monsters in your Maps have #% increased Pack Size",
+    "Delirium Monsters in Map have #% increased Pack Size"
+  ],
+  [
+    "Expeditions in your Maps have # Remnants",
+    "Expeditions in Map have # Remnant"
+  ],
+  [
+    "Expeditions in your Maps have # Remnant",
+    "Expeditions in Map have # Remnant"
+  ],
+  [
+    "Recover #% of damage Extracted from Impales as Life over 4 seconds",
+    "Extracting Impales causes you to recover #% of Extracted damage as life over 4 seconds"
+  ],
+  [
+    "Favours Deferred at Ritual Altars reappear #% sooner",
+    "Favours Deferred at Ritual Altars in Map reappear #% sooner"
+  ],
+  [
+    "Favours Rerolled at Ritual Altars in your Maps have #% chance to cost no Tribute",
+    "Favours Rerolled at Ritual Altars in Map have #% chance to cost no Tribute"
+  ],
+  [
+    "#% increased number of Runic Monster Markers",
+    "Map contains #% increased number of Runic Monster Markers"
+  ],
+  [
+    "Your Maps have # additional random Modifier",
+    "Map has # additional random Modifier"
+  ],
+  [
+    "Your Maps which contain Breaches have #% chance to contain an additional Breach",
+    "Map has #% chance to contain an additional Breach"
+  ],
+  [
+    "Abysses have a #% chance to contain 4 additional Pits",
+    "Map has #% chance to contain four additional Abysses"
+  ],
+  [
+    "Your Maps which contain Breaches have #% chance to contain three additional Breaches",
+    "Map has #% chance to contain three additional Breaches"
+  ],
+  [
+    "#% increased Magic Monsters",
+    "Map has #% increased Magic Monsters"
+  ],
+  [
+    "#% increased chance of Azmeri Spirits",
+    "Map has #% increased chance to contain Azmeri Spirits"
+  ],
+  [
+    "#% increased chance of Essences",
+    "Map has #% increased chance to contain Essences"
+  ],
+  [
+    "#% increased chance of Rogue Exiles",
+    "Map has #% increased chance to contain Rogue Exiles"
+  ],
+  [
+    "#% increased chance of Shrines",
+    "Map has #% increased chance to contain Shrines"
+  ],
+  [
+    "#% increased chance of Strongboxes",
+    "Map has #% increased chance to contain Strongboxes"
+  ],
+  [
+    "#% increased chance of Summoning Circles",
+    "Map has #% increased chance to contain a Summoning Circle"
+  ],
+  [
+    "#% increased Rare Monsters",
+    "Map has #% increased number of Rare Monsters"
+  ],
+  [
+    "Your Maps are inhabited by # additional Rogue Exiles",
+    "Map is inhabited by # additional Rogue Exile"
+  ],
+  [
+    "Your Maps are inhabited by # additional Rogue Exile",
+    "Map is inhabited by # additional Rogue Exile"
+  ],
+  [
+    "Monsters Sacrificed at Ritual Altars grant #% increased Tribute",
+    "Monsters Sacrificed at Ritual Altars in Map grant #% increased Tribute"
+  ],
+  [
+    "Players and Monsters fire # additional Projectiles",
+    "Monsters fire # additional Projectiles"
+  ],
+  [
+    "Players fire # additional Projectiles",
+    "Monsters fire # additional Projectiles"
+  ],
+  [
+    "#% increased Effectiveness of Monsters in your Maps",
+    "Monsters have #% increased Effectiveness"
+  ],
+  [
+    "#% reduced Effectiveness of Monsters in your Maps",
+    "Monsters have #% increased Effectiveness"
+  ],
+  [
+    "Rare Monsters in your Maps have # additional Modifiers",
+    "Rare Monsters have # additional Modifier"
+  ],
+  [
+    "Rare Monsters in your Maps have # additional Modifier",
+    "Rare Monsters have # additional Modifier"
+  ],
+  [
+    "Rare Monsters in your Maps have a #% Surpassing chance to have an additional Modifier",
+    "Rare Monsters in Map have a #% Surpassing chance to have an additional Modifier"
+  ],
+  [
+    "Remnants in your Maps have #% chance to have an additional Suffix Modifier",
+    "Remnants have #% chance to have an additional Suffix Modifier"
+  ],
+  [
+    "Rerolling Favours at Ritual Altars costs #% increased Tribute",
+    "Rerolling Favours at Ritual Altars in Map costs #% increased Tribute"
+  ],
+  [
+    "Revived Monsters from Ritual Altars have #% increased chance to be Magic",
+    "Revived Monsters from Ritual Altars in Map have #% increased chance to be Magic"
+  ],
+  [
+    "Revived Monsters from Ritual Altars have #% increased chance to be Rare",
+    "Revived Monsters from Ritual Altars in Map have #% increased chance to be Rare"
+  ],
+  [
+    "Ritual Favours in your Maps have #% increased chance to be Omens",
+    "Ritual Favours in Map have #% increased chance to be Omens"
+  ],
+  [
+    "The next # Fire Spells you cast after gaining a Fire Infusion are Ancestrally Boosted",
+    "The next # Fire Spell you cast after gaining a Fire Infusion is Ancestrally Boosted"
+  ],
+  [
+    "Unique Monsters in your Maps have # additional Rare Modifiers",
+    "Unique Monsters have # additional Rare Modifier"
+  ],
+  [
+    "Unique Monsters in your Maps have # additional Rare Modifier",
+    "Unique Monsters have # additional Rare Modifier"
+  ],
+  [
+    "Unstable Breaches have #% increased chance to contain Vruun, Marshal of Xesht",
+    "Unstable Breaches in Map have #% increased chance to contain Vruun, Marshal of Xesht"
+  ],
+  [
+    "Wind Skills which can be boosted by Elemental Ground Surfaces have #% chance\nto count as being boosted by Shocked Ground",
+    "Wind Skills which can be boosted by Elemental Ground Surfaces have #% chance\nto count as being boosted by Ignited Ground"
+  ],
+  [
+    "Wind Skills which can be boosted by Elemental Ground Surfaces have #% chance\nto count as being boosted by Chilled Ground",
+    "Wind Skills which can be boosted by Elemental Ground Surfaces have #% chance\nto count as being boosted by Ignited Ground"
+  ],
+  [
+    "Wombgifts have #% chance to drop one Level higher",
+    "Wombgifts have #% chance to drop one Level higher in Map"
+  ],
+  [
+    "Abyss Pits in Map are #% less likely to have no Rewards",
+    "Abyss Pits in Map are twice as likely to have Rewards"
+  ],
+  [
+    "Abyss Pits in Area are #% less likely to have no Rewards",
+    "Abyss Pits in Map are twice as likely to have Rewards"
+  ],
+  [
+    "Abyss Pits in Map always have Rewards",
+    "Abyss Pits in Map are twice as likely to have Rewards"
+  ],
+  [
+    "Abyss Pits in Area always have Rewards",
+    "Abyss Pits in Map are twice as likely to have Rewards"
+  ],
+  [
+    "Area contains # additional Incubator Queens",
+    "Area contains an additional Incubator Queen"
+  ],
+  [
+    "Area contains # additional Magic Chests",
+    "Area contains an additional Magic Chest"
+  ],
+  [
+    "Breach Hives have # additional waves of Hiveborn Monsters",
+    "Breach Hives in Map have an additional wave of Hiveborn Monsters"
+  ],
+  [
+    "Breach Hives in Map have # additional waves of Hiveborn Monsters",
+    "Breach Hives in Map have an additional wave of Hiveborn Monsters"
+  ],
+  [
+    "Breach Hives have an additional wave of Hiveborn Monsters",
+    "Breach Hives in Map have an additional wave of Hiveborn Monsters"
+  ],
+  [
+    "Breaches in Map spawn # additional Rare Monsters",
+    "Breaches in Map spawn an additional Rare Monster"
+  ],
+  [
+    "Breaches in Area spawn # additional Rare Monsters",
+    "Breaches in Map spawn an additional Rare Monster"
+  ],
+  [
+    "Breaches in your Maps spawn # additional Rare Monsters",
+    "Breaches in Map spawn an additional Rare Monster"
+  ],
+  [
+    "Breaches in your Maps spawn an additional Rare Monster",
+    "Breaches in Map spawn an additional Rare Monster"
+  ],
+  [
+    "Area contains # additional Rare Chests",
+    "Map contains an additional Rare Chest"
+  ],
+  [
+    "Your Maps contain # additional Rare Chests",
+    "Map contains an additional Rare Chest"
+  ],
+  [
+    "Your Maps contain an additional Rare Chest",
+    "Map contains an additional Rare Chest"
+  ],
+  [
+    "Map contains # additional Summoning Circles",
+    "Map contains an additional Summoning Circle"
+  ],
+  [
+    "Area contains a Summoning Circle\nArea contains # Reactivation Runes",
+    "Map contains an additional Summoning Circle"
+  ],
+  [
+    "Ritual Altars allow rerolling Favours # additional times",
+    "Ritual Altars in Map allow rerolling Favours an additional time"
+  ],
+  [
+    "Ritual Altars allow rerolling Favours an additional time",
+    "Ritual Altars in Map allow rerolling Favours an additional time"
+  ],
+  [
+    "Slaying Rare Monsters in your Maps pauses the Delirium Mirror Timer for # seconds",
+    "Slaying Rare Monsters in Map pauses the Delirium Mirror Timer for 1 second"
+  ],
+  [
+    "Slaying Rare Monsters in your Maps pauses the Delirium Mirror Timer for 1 second",
+    "Slaying Rare Monsters in Map pauses the Delirium Mirror Timer for 1 second"
+  ],
+  [
+    "The Herald of the Scourge drops # additional Invocations",
+    "The Herald of the Scourge drops an additional Invocation"
+  ],
+  [
+    "The first # unearthed Runic Monsters will be Rare Monsters in Map",
+    "The first unearthed Runic Monster will be a Rare Monster in Map"
+  ],
+  [
+    "Unstable Breaches spawn # additional Rare Monsters when Stabilised",
+    "Unstable Breaches in Map spawn an additional Rare Monster when Stabilised"
+  ],
+  [
+    "Unstable Breaches in Map spawn # additional Rare Monsters when Stabilised",
+    "Unstable Breaches in Map spawn an additional Rare Monster when Stabilised"
+  ],
+  [
+    "Unstable Breaches spawn an additional Rare Monster when Stabilised",
+    "Unstable Breaches in Map spawn an additional Rare Monster when Stabilised"
+  ],
+  [
+    "Unstable Breaches take # additional seconds to collapse after timer is filled",
+    "Unstable Breaches in Map take an additional second to collapse after timer is filled"
+  ],
+  [
+    "Unstable Breaches in Map take # additional seconds to collapse after timer is filled",
+    "Unstable Breaches in Map take an additional second to collapse after timer is filled"
+  ],
+  [
+    "Unstable Breaches take an additional second to collapse after timer is filled",
+    "Unstable Breaches in Map take an additional second to collapse after timer is filled"
+  ],
+  [
+    "Zarokh, the Temporal drops # additional Baryas",
+    "Zarokh, the Temporal drops an additional Barya"
+  ]
+]

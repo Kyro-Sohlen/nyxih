@@ -5582,8 +5582,22 @@ async function priceCheck({
     groups.map((group) => {
       const key = groupKey(group);
       const exact = exactLevelRoll(group);
-      const min = groupMin(group, item, mins, margin, rangeMin);
-      const max = groupMax(group, maxs);
+      const exactTabletRoll =
+        isTabletItem &&
+        !rangeMin &&
+        !group.presence &&
+        Number.isFinite(group.roll) &&
+        /#/.test(String(group.text || ''))
+          ? Math.round(group.roll)
+          : null;
+      const min =
+        exactTabletRoll !== null && !Number.isFinite(mins[key])
+          ? exactTabletRoll
+          : groupMin(group, item, mins, margin, rangeMin);
+      const max =
+        exactTabletRoll !== null && !Number.isFinite(maxs[key])
+          ? exactTabletRoll
+          : groupMax(group, maxs);
       // Timeless jewels are identified by their seed; a range would mix outcomes.
       if (/^explicit\.pseudo_timeless_jewel_/.test(group.id)) {
         return { id: group.id, key, min: group.roll, max: group.roll, exact: true };
@@ -5732,6 +5746,14 @@ async function priceCheck({
     ...grouped.map((group) => {
       const roll = group.roll;
       const exactRoll = exactLevelRoll(group);
+      const tabletExactRoll =
+        isTabletItem &&
+        !attempt.rangeMin &&
+        !group.presence &&
+        Number.isFinite(roll) &&
+        /#/.test(String(group.text || ''))
+          ? Math.round(roll)
+          : null;
       // OCR text has no affix ranges, so the UI would show a bare number box. Give
       // OCR-derived filters a visual band around the printed roll; the typed minimum
       // still controls the search.
@@ -5780,8 +5802,13 @@ async function priceCheck({
           ? Number.isFinite(mins[groupKey(group)])
             ? Math.round(mins[groupKey(group)])
             : group.roll
-          : groupMin(group, item, mins, attempt.margin, attempt.rangeMin),
-        max: groupMax(group, maxs),
+          : tabletExactRoll !== null && !Number.isFinite(mins[groupKey(group)])
+            ? tabletExactRoll
+            : groupMin(group, item, mins, attempt.margin, attempt.rangeMin),
+        max:
+          tabletExactRoll !== null && !Number.isFinite(maxs[groupKey(group)])
+            ? tabletExactRoll
+            : groupMax(group, maxs),
         exact: exactRoll !== null,
         highRoll: highRollExactRoll(group, item) !== null,
         bounds

@@ -1,10 +1,18 @@
 # Nyxih — Features
 
-**Status:** current as of 1.1.11 (2026-12-24)
+**Status:** current as of 1.1.12 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.1.12 highlights (2026-12-24)
+
+- **Tablets:** tablet-class context now selects the tablet-specific
+  Gold/Rarity/Experience stat twins; modifier rolls default to exact printed
+  min/max ranges, with widening still available as an explicit fallback.
+- **Wording coverage:** 113 additional map/tablet and other alternate wording
+  templates resolve; the matcher probe drops from 190 unresolved to 77.
 
 ## 1.1.11 highlights (2026-12-24)
 

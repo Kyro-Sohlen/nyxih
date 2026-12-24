@@ -619,11 +619,18 @@ test('PoE2 tablet, Tower Augmentation and class-qualified duration selectors use
     'explicit.stat_775597083'
   );
   const tower = { itemClass: 'TowerAugmentation' };
-  assert.equal(resolve('10% increased Gold found in this Area', tower), 'explicit.stat_1276056105');
+  const tablet = { itemClass: 'Tablet' };
+  for (const [label, context] of [['tower', tower], ['tablet', tablet]]) {
+    assert.equal(
+      resolve('10% increased Gold found in this Area', context),
+      'explicit.stat_1276056105',
+      label
+    );
+    assert.equal(resolve('10% increased Rarity of Items found', context), 'explicit.stat_2306002879', label);
+    assert.equal(resolve('10% increased Experience gain', context), 'explicit.stat_57434274', label);
+  }
   assert.equal(resolve('10% increased Gold found in this Area', { itemClass: 'Waystones' }), 'explicit.stat_1133965702');
-  assert.equal(resolve('10% increased Rarity of Items found', tower), 'explicit.stat_2306002879');
   assert.equal(resolve('10% increased Rarity of Items found', { itemClass: 'Waystones' }), 'explicit.stat_3917489142');
-  assert.equal(resolve('10% increased Experience gain', tower), 'explicit.stat_57434274');
   assert.equal(resolve('10% increased Experience gain', { itemClass: 'Waystones' }), 'explicit.stat_3666934677');
 });
 
@@ -1010,4 +1017,32 @@ test('numberless negated luck wordings and the Abyssal suffix wording resolve', 
   const stat = resolveMod(abyss, index, 'explicit', { game: 'poe2', exactOnly: true });
   assert.equal(stat?.id, 'explicit.stat_664606484');
   assert.deepEqual(abyss.values, [10]);
+});
+
+test('positive map/tablet wording aliases resolve to the official stat with the printed roll', () => {
+  const index = buildIndex([
+    {
+      id: 'explicit',
+      entries: [
+        {
+          id: 'explicit.stat_2388936716',
+          text: 'Area has #% chance to contain a Strongbox'
+        },
+        {
+          id: 'explicit.stat_2017682521',
+          text: '#% increased Pack Size in Map'
+        }
+      ]
+    }
+  ]).byText;
+  const strongbox = { text: 'Your Maps have 25% chance to contain a Strongbox', type: 'explicit' };
+  const hit = resolveMod(strongbox, index, 'explicit', { game: 'poe2', exactOnly: true });
+  assert.equal(hit?.id, 'explicit.stat_2388936716');
+  assert.deepEqual(strongbox.values, [25]);
+  const packSize = { text: '12% increased Pack Size', type: 'explicit' };
+  assert.equal(
+    resolveMod(packSize, index, 'explicit', { game: 'poe2', exactOnly: true })?.id,
+    'explicit.stat_2017682521'
+  );
+  assert.deepEqual(packSize.values, [12]);
 });

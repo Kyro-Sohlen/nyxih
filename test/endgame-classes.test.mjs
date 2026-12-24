@@ -281,6 +281,12 @@ test('Ritual Tablet: fixed "an additional time" suffix resolves as a presence fi
   assert.equal(suffix.min, null);
   assert.equal(suffix.max, null);
   assert.equal(suffix.roll, 3);
+  const gold = result.filters.find((filter) => filter.id === 'explicit.stat_1276056105');
+  assert.equal(gold.min, 26);
+  assert.equal(gold.max, 26, 'rare tablet rolls start as an exact roll range');
+  const experience = result.filters.find((filter) => filter.id === 'explicit.stat_57434274');
+  assert.equal(experience.min, 18);
+  assert.equal(experience.max, 18);
   const query = buildQuery(result.item, result.filters, {
     game: 'poe2',
     category: result.category,

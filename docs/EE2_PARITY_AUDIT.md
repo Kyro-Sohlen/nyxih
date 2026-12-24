@@ -150,9 +150,11 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   Strongbox` / `Azmeri Spirit` now resolve to the bulk-count stats
   (`3240183538` / `358129101`); Overseer Tablets keep the powerful-map-boss
   twins (`3040603554` / `775597083`).
-- **PoE2 Tower Augmentation selectors added:** Tower Augmentation items select
-  the map-specific Experience/Gold/Rarity stats (`57434274` / `1276056105` /
-  `2306002879`), while ordinary map items use the general twins.
+- **PoE2 tablet selectors added:** Tablet items (EE2's internal category is
+  `TowerAugment`) select the tablet-specific Experience/Gold/Rarity stats
+  (`57434274` / `1276056105` / `2306002879`), while ordinary map items use the
+  general twins. In 1.1.12 the clipboard class `Tablet`/`Tablets` is also
+  recognised directly; the earlier check only named the internal category.
 - **PoE2 negated alternate wordings:** added six EE2 negate matchers plus the
   Mana-on-Block twin — Lose Life/Mana on Block, Lose maximum Life on Kill,
   "treat Fire/Cold/Lightning Resistance as higher", Removes Life per Enemy Hit,
@@ -183,6 +185,13 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   pools (Zana's Ingenuity, Tombfist option rows, etc.) remain `choice: true`.
   The yellow `choice` badge was removed from the price view; the internal flag
   still drives default selection and unique relaxation.
+
+- **Wording and tablet-roll follow-up (1.1.12):** 113 positive alternate
+  wording templates now resolve (the EE2 matcher probe drops from 190 to 77
+  unresolved strings). Tablet-class selectors now match the real clipboard
+  class, and tablet modifier filters default to the exact printed roll as both
+  min and max (widen steps still drop to band floors). This is the reference
+  `searchInRange=0` behavior for tablets.
 
 ## Open parity gaps after this audit
 

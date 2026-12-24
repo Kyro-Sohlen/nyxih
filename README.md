@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.1.12
+
+Released 2026-12-24.
+
+- **Tablet coverage fixed:** Tablet-class items now select the tablet-specific Gold/Rarity/Experience stat twins (not ordinary-map twins). Tablet modifiers default to the exact printed roll as both min and max, matching the reference exact-roll behavior; widening still lowers the floor. Expanded wording aliases resolve 113 more map/tablet and item modifier lines (matcher misses 190 → 77).
+
 ## Status: 1.1.11
 
 Released 2026-12-24.

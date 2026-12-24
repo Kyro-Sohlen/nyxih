@@ -34,6 +34,19 @@ const NEGATED_WORDING_PATTERNS = require('./negated-wording-aliases.json').map(
     };
   }
 );
+const POSITIVE_WORDING_PATTERNS = require('./positive-wording-aliases.json').map(
+  ([from, to]) => {
+    const parts = from.split('#');
+    const escaped = parts.map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    return {
+      pattern:
+        parts.length === 1
+          ? new RegExp(`^${escaped[0]}$`, 'i')
+          : new RegExp(`^${escaped[0]}(-?\\d+(?:\\.\\d+)?)${escaped[1]}$`, 'i'),
+      to
+    };
+  }
+);
 
 /** Offline aliases generated from PoB mods + the trade stat table. */
 function loadAliases() {
@@ -326,6 +339,13 @@ function wordedValueStat(text) {
   for (const { pattern, to } of NEGATED_WORDING_PATTERNS) {
     const hit = pattern.exec(value);
     if (hit) return { text: to.replace(/#/g, hit[1]), value: -Number(hit[1]) };
+  }
+  for (const { pattern, to } of POSITIVE_WORDING_PATTERNS) {
+    const hit = pattern.exec(value);
+    if (hit) {
+      const amount = hit[1] === undefined ? 1 : Number(hit[1]);
+      return { text: to.replace(/#/g, String(amount)), value: amount };
+    }
   }
   return null;
 }
@@ -655,7 +675,9 @@ function contextualStatHash(text, options = {}) {
   if (normalized === 'map contains an additional azmeri spirit') {
     return /overseer tablet/i.test(String(options.baseType || '')) ? '775597083' : '358129101';
   }
-  const towerAugmentation = /^toweraugment(?:ation)?$/i.test(classText);
+  // EE2's ItemCategory.Tablet is named "TowerAugment"; the clipboard class is
+  // "Tablet"/"Tablets" (Nyxih's matrix category is "TowerAugmentation").
+  const towerAugmentation = /^(?:tablets?|toweraugment(?:ation)?)$/i.test(classText);
   if (normalized === '#% increased experience gain') {
     return towerAugmentation ? '57434274' : '3666934677';
   }
@@ -888,7 +910,7 @@ function resolveMod(mod, index, prefer = null, options = {}) {
   }
   // Tower Augmentation area mods use different trade stats from ordinary map
   // mods; two of them only exist in the official table with a qualifier.
-  if (/^toweraugment(?:ation)?$/i.test(String(options.itemClass || ''))) {
+  if (/^(?:tablets?|toweraugment(?:ation)?)$/i.test(String(options.itemClass || ''))) {
     const normalized = normalizeText(mod.text);
     const towerText =
       normalized === '#% increased gold found in this area'
