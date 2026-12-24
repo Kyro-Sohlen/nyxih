@@ -2108,6 +2108,10 @@ function selectRareDefaultIds(
       }
       continue;
     }
+    // APT's default PoE1 rare preset is the pseudo preset: exact numeric
+    // affixes and ordinary implicits start disabled. (Jewel/flask/charm/relic
+    // categories still enable their relevant rows below.)
+    if (item.game === 'poe1' && item.rarity !== 'unique') continue;
     const mods = group.mods || [];
     const allImplicit = mods.length > 0 && mods.every((mod) => mod.type === 'implicit');
     // Implicits are handled after selection: base-guaranteed ones stay off,
@@ -2371,7 +2375,7 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
         /to (?:Fire|Cold|Lightning) and Chaos Resistances?$/i.test(stat.text)) ||
       (game === 'poe1' && pseudoRule?.id === 'pseudo.pseudo_total_chaos_resistance') ||
       sourceSpecificLife ||
-      (game === 'poe2' && EE2_SINGLE_SOURCE_PSEUDO.has(pseudoRule?.id));
+      EE2_SINGLE_SOURCE_PSEUDO.has(pseudoRule?.id);
     const pseudoId =
       pseudoRule &&
       stats.byId.has(pseudoRule.id) &&

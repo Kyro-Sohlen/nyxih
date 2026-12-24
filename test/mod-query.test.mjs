@@ -177,14 +177,15 @@ test('fixed unique modifiers remain searchable', () => {
   assert.equal(grouped[0].id, 'explicit.fixed');
 });
 
-test('a single energy-shield roll stays explicit, not pseudo', () => {
+test('a single energy-shield roll becomes the total energy-shield pseudo', () => {
   const pseudoId = 'pseudo.pseudo_total_energy_shield';
   const stats = { byId: new Map([[pseudoId, { text: '+# total maximum Energy Shield' }]]) };
   const mod = { text: '+32 to maximum Energy Shield', values: [32], type: 'explicit' };
   const stat = { id: 'explicit.stat_es', text: '+# to maximum Energy Shield', type: 'explicit' };
   const [filter] = groupFilters([{ mod, stat }], stats);
-  assert.equal(filter.pseudo, false);
-  assert.equal(filter.id, 'explicit.stat_es');
+  assert.equal(filter.pseudo, true);
+  assert.equal(filter.id, pseudoId);
+  assert.equal(filter.roll, 32);
 });
 
 test('a single elemental resistance roll becomes a pseudo total', () => {

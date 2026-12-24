@@ -269,10 +269,11 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
 
 ### APT PoE1 audit findings (round 6, open)
 
-- APT's active default for an ordinary rare is the pseudo preset: exact numeric
-  affixes start disabled, with pseudo totals/properties enabled. Nyxih's
-  `selectRareDefaultIds` still ticks T1–2 explicit affixes and non-explicit
-  numeric families, so its default search can be much tighter than APT.
+- ~~APT's active default for an ordinary rare is the pseudo preset: exact
+  numeric affixes start disabled, with pseudo totals/properties enabled.
+  Nyxih's `selectRareDefaultIds` still ticks T1–2 explicit affixes and
+  non-explicit numeric families, so its default search can be much tighter
+  than APT.~~ — implemented in the pending 1.1.20 batch below.
 - ~~APT defaults total Chaos Resistance on (except a single crafted source).
   Nyxih only always-enables total elemental resistance, total life and uses
   remaining; total chaos stays unticked from one ordinary explicit.~~ —
@@ -304,10 +305,21 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   for rare, unique and pseudo rows; the old PoE1 tincture expectation changed
   from 81 to 76. Suite 793 tests.
 
+- **APT PoE1 pseudo preset + PoE1 single-source pseudos (pending 1.1.20
+  batch):** for ordinary PoE1 rares/magics (not uniques), the default now ticks
+  only pseudo rows — life, elemental resistance, total chaos with its
+  sole-crafted exception, and uses remaining. T1–2 explicit affixes and
+  ordinary implicits start unticked, matching APT's active pseudo preset.
+  PoE2 keeps its EE2 exact selection. The EE2 single-source pseudo list now
+  applies to PoE1 as well (single ES, all-attributes, etc. are consumed into
+  pseudos). Two old expectations changed: single ES is pseudo, All Attributes
+  raw source is consumed, and the PoE1 +level rare row is present but starts
+  unticked. Suite 794 tests.
+
 ## Open parity gaps after this audit
 
-- **Default selection now follows the reference exact policy for rare/magic
-  items, maps and non-unique weapons:** only Tier 1–2 explicit affixes start
+- **PoE2 default selection now follows the reference exact policy for
+  rare/magic items, maps and non-unique weapons:** only Tier 1–2 explicit affixes start
   ticked; other non-explicit families, all always-on pseudo totals (`total
   elemental resistance`, `total life`, remaining uses) and the existing
   low-accuracy/generic-mana/stun/local-defence exclusions are retained.
@@ -321,6 +333,8 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   filters (`corrupted`, `mirrored` for normal/magic/rare, `sanctified` for
   PoE2 normal/magic/rare, and `fractured_item` when not fractured); the
   optional `defaultAllSelected` setting still selects everything.
+  PoE1 ordinary rares/magics instead use the APT pseudo preset (pending
+  1.1.20 batch); uniques keep the visible-window rule.
 - **Context selectors now cover the documented select groups.** EE2 `select`
   groups are context-exact (Spirit, Dazes, Shrine, Body-Armour rune, Blinded,
   weapon/armour, Flask/Charm, tablet, Rarity, Recover Mana on Kill, and

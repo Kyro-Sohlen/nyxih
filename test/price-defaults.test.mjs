@@ -287,6 +287,39 @@ test('APT PoE1 defaults tick total Chaos Resistance except a sole crafted source
   );
 });
 
+test('APT PoE1 rare defaults tick pseudo totals, not explicit or ordinary implicit rows', () => {
+  const item = { itemClass: 'Rings', baseType: 'Amethyst Ring', rarity: 'rare', game: 'poe1' };
+  const groups = [
+    {
+      ...group('explicit.stat_life', '+# to maximum Life', { tier: 1, roll: 78 }),
+      mods: [{ type: 'explicit', label: 'prefix', tier: 1 }]
+    },
+    {
+      ...group('implicit.stat_res', '+#% to Cold Resistance', { roll: 12 }),
+      mods: [{ type: 'implicit' }]
+    },
+    {
+      id: 'pseudo.pseudo_total_life',
+      key: 'pseudo.pseudo_total_life',
+      text: '+# total maximum Life',
+      pseudo: true,
+      mods: [{ type: 'explicit', label: 'prefix' }]
+    },
+    {
+      id: 'pseudo.pseudo_total_elemental_resistance',
+      key: 'pseudo.pseudo_total_elemental_resistance',
+      text: '+#% total Elemental Resistance',
+      pseudo: true,
+      mods: [{ type: 'implicit' }]
+    }
+  ];
+  const selected = new Set(selectRareDefaultIds(groups, item));
+  assert.equal(selected.has('explicit.stat_life'), false);
+  assert.equal(selected.has('implicit.stat_res'), false);
+  assert.equal(selected.has('pseudo.pseudo_total_life'), true);
+  assert.equal(selected.has('pseudo.pseudo_total_elemental_resistance'), true);
+});
+
 test('high-tier rune and soul-core groups are kept in rare defaults', () => {
   const groups = [
     group('rune-low', 'Adds # to # Lightning Damage', {

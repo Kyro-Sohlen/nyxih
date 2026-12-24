@@ -942,9 +942,10 @@ test('PoE1 pseudo totals cover all-resistance and attribute conversions', () => 
     mod('+# to Strength', 30)
   ]);
   assert.equal(attributes['pseudo.pseudo_total_strength'], 50, '30 strength + 20 all attributes');
-  assert.ok(
+  assert.equal(
     Object.keys(attributes).some((id) => id.startsWith('explicit.test_')),
-    'the All Attributes raw source remains'
+    false,
+    'the All Attributes source is consumed by the pseudo total'
   );
 });
 
