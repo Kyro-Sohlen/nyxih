@@ -62,6 +62,23 @@ test('literal numbers in official stat templates are not collapsed into placehol
   assert.equal(resolve('5% increased Attack Speed per 10 Dexterity'), 'explicit.stat_test_per_10');
 });
 
+test('APT Instant Recovery merges the percent-recovery stat at value 100', () => {
+  const index = buildIndex([
+    {
+      id: 'explicit',
+      entries: [
+        { id: 'explicit.stat_1526933524', text: 'Instant Recovery' },
+        { id: 'explicit.stat_2503377690', text: '#% of Recovery applied Instantly' }
+      ]
+    }
+  ]).byText;
+  const mod = { text: 'Instant Recovery', type: 'explicit' };
+  const stat = resolveMod(mod, index, 'explicit', { game: 'poe1' });
+  assert.equal(stat.id, 'explicit.stat_1526933524');
+  assert.deepEqual(mod.values, [100]);
+  assert.ok(stat.alternatives.includes('explicit.stat_2503377690'));
+});
+
 test('printed plural charm wording resolves the official (Global) template', () => {
   const index = buildIndex([
     {
