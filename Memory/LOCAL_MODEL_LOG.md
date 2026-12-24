@@ -13,6 +13,12 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Released Nyxih 1.0.1222 (socketed jewels, game libraries, dropdown)
+- Added PoB jewel visuals: `poe1JewelInfo` maps raw jewel base/name/Radius text to socket overlay sprite (4 overlays in Hexblast dot) + radius index. `POE1_JEWEL_RADII` is PoB Data 3_16 table (Small960…Massive2880, variable pairs). Thread of Hope Massive→index9; Impossible Escape ring centered on Iron Reflexes with inner150; others center at socket. Copied PoB `Assets/Shaded{Outer,Inner}Ring[Flipped].png` to tree-poe1 via manifest `jewelRings`; added `drawPoe1JewelRings` (alpha .7, after nodes, included in scene/world cache). Dataset `jewelOverlays=4, jewelRings=3`; source screenshot confirmed 3 large blue rings.
+- Builds game separation: state.buildGame + localStorage `nyxih.pobBuilds.game`, per-game last selection `nyxih.pobBuilds.lastByGame`; tabs `[data-build-game]` in renderSourceBar, source/local lists filtered via `buildGameOf` (reads `build.game` for POB index entries and data.game for local). Boot infers game from last POB selection, falls back to populated library. Smoke setup clears new keys.
+- Dropdown bug root cause: document capture `scroll` handler called hideMenu for any scroll, including `#pb-menu` itself → long picker closed while scrolling. Now returns when scroll target inside menu. Live verified PoE2 picker 31 options scrollHeight1029/client418 stayed open at scrollTop160 then clicked.
+- Gates: 829 tests, overlay129. Source smoke OK 239/51, installed smoke OK 316/66, 96 captures/0 errors. Release commit `301a5b3e`, tag `v1.0.1222`, CI `51657115361` success; setup 190,982,504 (sha512 matches latest.yml), portable 174,415,080, blockmap 200,119. State restored weathered/showLens=false, installed 1.0.1222 running.
+
 ## 2026-12-24 — Released Nyxih 1.0.1221 (tile long PoE1 straight connectors)
 - User marked remaining gaps after 1.0.1220. Checked (read-only) the old PoE2 solution: post-1.0.32 round-3j fixed the same symptom — Canvas2D doesn't wrap UVs for finite straight LineConnector textures, so tile ceil(endS) quads. PoE1 data: 82 of 1,298 straight connectors have endS>1 (max 2.45).
 - Implemented same tiling in `buildPoe1TexturedConnectors` using PoE2's `along` interpolation into `ceil(endS)` full-texture 0..1 quads; short straights/arcs unchanged. Before/after canvas diff ~8,364 changed px at expected long links; crop shows the mid-air line now reaches its plus node. Added builds-round3 source assertions.
