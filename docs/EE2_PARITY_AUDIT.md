@@ -505,9 +505,12 @@ without the flag merge.
   Damage` (other items → explicit.stat_873692616). Explicit requests may now
   accept a unique context-selected ID from another trade family; the
   all-same-family Grants Skill path and source-specific crafted/desecrated
-  rules remain intact. Still open: the Tincture-only Melee Strike Skills
-  splash wording, whose APT short matcher (value 0) points at a differently
-  worded official stat (`..., with #% reduced Area of Effect`).
+  rules remain intact. The Tincture-only Melee Strike Skills splash selector
+  is now ported too: Tinctures use the official
+  `..., with #% reduced Area of Effect` stat (explicit.stat_1039536123),
+  while other items keep explicit.stat_3675300253. This closes the remaining
+  select-context items from the post-1.0.1202 audit, with real-cache
+  verification for the newly added rules.
 - **Advanced matcher strings and complete worded values.** The no-context
   matcher probe now resolves every one of the 5,483 strings that have a trade
   target; the 8 left have no trade stat IDs. Nyxih also handles trailing

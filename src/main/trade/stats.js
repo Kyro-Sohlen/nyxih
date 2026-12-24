@@ -921,6 +921,23 @@ function resolveMod(mod, index, prefer = null, options = {}) {
     if (jewelHit) return finish({ ...jewelHit, confidence: 'exact' });
   }
   const contextHash = contextualStatHash(mod.text, { ...options, requestedType });
+  if (
+    options.game !== 'poe2' &&
+    /^tinctures?$/i.test(String(options.itemClass || '')) &&
+    normalizeText(mod.text) ===
+      'melee strike skills deal splash damage to surrounding targets'
+  ) {
+    // APT's Tincture select uses the value-0 short matcher for the official
+    // longer #% reduced Area of Effect stat.
+    const tinctureHit = (
+      index.get(
+        normalizeText(
+          'Melee Strike Skills deal Splash Damage to surrounding targets, with #% reduced Area of Effect'
+        )
+      ) || []
+    ).find((entry) => entry.type === 'explicit');
+    if (tinctureHit) return finish({ ...tinctureHit, confidence: 'exact' });
+  }
   const chooseExact = (candidates) => {
     if (!candidates.length) return null;
     let hit = null;

@@ -904,6 +904,30 @@ test('APT select contexts can choose another trade family for Heist and Sanctum 
   assert.equal(resolve('Guards take 20% increased Damage', 'Rings'), 'explicit.stat_873692616');
 });
 
+test('APT Tincture-only Melee Strike splash selects the reduced-Area wording stat', () => {
+  const index = buildIndex([
+    {
+      id: 'explicit',
+      entries: [
+        { id: 'explicit.stat_3675300253', text: 'Melee Strike Skills deal Splash Damage to surrounding targets' },
+        {
+          id: 'explicit.stat_1039536123',
+          text: 'Melee Strike Skills deal Splash Damage to surrounding targets, with #% reduced Area of Effect'
+        }
+      ]
+    }
+  ]).byText;
+  const resolve = (itemClass) =>
+    resolveMod(
+      { text: 'Melee Strike Skills deal Splash Damage to surrounding targets', type: 'explicit' },
+      index,
+      'explicit',
+      { game: 'poe1', itemClass }
+    )?.id;
+  assert.equal(resolve('Tinctures'), 'explicit.stat_1039536123');
+  assert.equal(resolve('Rings'), 'explicit.stat_3675300253');
+});
+
 test('PoE2 tablet, Tower Augmentation and class-qualified duration selectors use official texts', () => {
   const entries = [
     { id: 'explicit.stat_1256719186', text: '#% increased Duration (Flask)' },
