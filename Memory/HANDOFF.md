@@ -7,6 +7,7 @@
 
 **Pending local work after 1.0.1201 (do not release until ~50 small fixes):** `8ebfb07e` resolves the last 16 targetable matcher strings — 12 jewel-color wordings → `explicit.stat_853326030`, 4 Wind chance variants → `explicit.stat_1555892157`; probe now 8 unresolved of 5,491, all 8 have no trade IDs. Suite **800/800**. `wordedValueStat` is now exported for tests.
 `4a8d354e` APT unique implicit hiding: non-corrupted PoE1 uniques leave ordinary implicit-only groups unticked (Zana 5/6 enabled); corrupted uniques and unique jewels keep implicits. Variant/fixedStats classification remains open. Suite 800.
+`309dd209` local-twin pseudo matching: strip trailing `(Local)` in pseudoFor/secondary contributions; local +ES twin feeds total ES. Regression added; suite **801**.
 
 ## 2026-12-24 — Release 1.0.1201: resistance pseudos and multi-placeholder wordings
 

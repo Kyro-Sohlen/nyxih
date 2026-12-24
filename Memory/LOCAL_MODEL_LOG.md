@@ -5,6 +5,9 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Local-twin pseudo matching (pending local)
+- `309dd209`: pseudoFor/secondaryPseudoContributions strip trailing `(Local)` before matching; local defence/ES twin now feeds pseudo totals. Added regression (local +32 ES → total ES32). Tests 801. Local ahead 5; no release.
+
 ## 2026-12-24 — APT unique implicit hiding (pending local)
 - `4a8d354e`: selectUniqueDefaultIds for poe1 hides non-corrupted non-jewel implicit-only groups; uses visible window rule. Updated Zana test to 5 enabled + base implicit false. Other unique preset Variant/fixedStats not ported. Tests 800. Local ahead 3; no release.
 
