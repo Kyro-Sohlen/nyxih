@@ -2135,6 +2135,12 @@ function selectRareDefaultIds(
           !/^corrupted/i.test(String(mod.label || ''))
       );
     if (!explicitOnly) {
+      if (
+        mods.length > 0 &&
+        mods.every((mod) => mod.type === 'crafted' || mod.type === 'desecrated')
+      ) {
+        continue;
+      }
       if (!defaultStatExcluded(group, item) && (!group.rune || defaultRuneAllowed(group))) {
         selected.add(id);
       }

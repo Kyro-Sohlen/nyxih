@@ -342,6 +342,27 @@ test('APT PoE1 rare defaults tick pseudo totals, not explicit or ordinary implic
   assert.equal(selected.has('pseudo.pseudo_total_elemental_resistance'), true);
 });
 
+test('crafted and desecrated modifiers start unticked in the PoE2 rare default', () => {
+  const item = { itemClass: 'Rings', baseType: 'Iron Ring', rarity: 'rare', game: 'poe2' };
+  const crafted = group('crafted.stat_983749596', '#% increased maximum Life', {
+    roll: 12,
+    mods: [{ type: 'crafted' }]
+  });
+  const desecrated = group('desecrated.stat_3299347043', '+# to maximum Life', {
+    roll: 30,
+    mods: [{ type: 'desecrated' }]
+  });
+  const explicit = group('explicit.stat_3299347043', '+# to maximum Life', {
+    tier: 2,
+    roll: 50,
+    mods: [{ type: 'explicit', tier: 2 }]
+  });
+  const selected = new Set(selectRareDefaultIds([crafted, desecrated, explicit], item));
+  assert.equal(selected.has(crafted.key || crafted.id), false);
+  assert.equal(selected.has(desecrated.key || desecrated.id), false);
+  assert.equal(selected.has(explicit.key || explicit.id), true);
+});
+
 test('high-tier rune and soul-core groups are kept in rare defaults', () => {
   const groups = [
     group('rune-low', 'Adds # to # Lightning Damage', {

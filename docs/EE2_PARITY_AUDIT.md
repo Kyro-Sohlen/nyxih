@@ -381,6 +381,11 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   exception; PoE2 follows EE2 by hiding a sole augment source (an augment plus
   another source remains enabled). Added regression. Suite 802.
 
+- **Crafted/desecrated default rows (pending post-1.0.1201 batch):** groups made
+  solely of crafted or desecrated modifiers no longer auto-tick in the rare
+  default selection. Ordinary Tier-2 explicit affixes still tick. Added a
+  regression; suite 803.
+
 ## Open parity gaps after this audit
 
 - **PoE2 default selection now follows the reference exact policy for
