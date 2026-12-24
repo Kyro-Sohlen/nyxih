@@ -641,6 +641,13 @@ without the flag merge.
   negation, Deflection prevention and attr-requirement flags; some already
   have dedicated handlers (e.g. Deflection) and the numeric-none flags need
   confirmation rather than blanket sign flipping.
+  Follow-up reconciliation (round 9): five APT IDs behind these strings
+  (`explicit.stat_2480151124`, `explicit.stat_4245256219`,
+  `explicit.stat_2593651571`, `explicit.stat_3552135623`) do **not exist** in
+  the current official PoE1 cache, and the Sanctum Honour-loss wording differs
+  from the current official text (official: "Avoid Resolve Loss from Enemy
+  Melee Hits", APT: "avoid Honour loss"). These are stale APT matcher entries,
+  not actionable Nyxih mapping gaps; do not guess aliases to nonexistent IDs.
 
 ## Next
 
