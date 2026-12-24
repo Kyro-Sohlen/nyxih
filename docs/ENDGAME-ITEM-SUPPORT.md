@@ -77,7 +77,7 @@ The audit compared every class in the local PoE2/PoE1 matrices against GGG's
 trade category metadata (`/api/trade2/data/filters` and
 `/api/trade/data/filters`) and the item-search pipeline:
 
-**PoE2 — 96 classes in local data: 69 supported, 27 explicitly unsupported /
+**PoE2 — 100 classes in local data: 70 supported, 30 explicitly unsupported /
 legacy.**
 
 - **Newly mapped endgame classes:** Tablet(s), Waystones, Expedition Logbook,

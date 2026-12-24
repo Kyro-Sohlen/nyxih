@@ -827,8 +827,8 @@ check(
       // Tests pin the intent: every unique mod ticked (incl. numberless choice
       // pool), fallback keeps presence/stable rolls, hybrid aggregation, widened
       // rows stay visible without a warning paragraph.
-      poe1PricingTest.includes('unique price check marks every resolved mod, including numberless choice-pool lines') &&
-      poe1PricingTest.includes('all six unique mods start enabled') &&
+      poe1PricingTest.includes('unique price check hides the ordinary base implicit but marks the remaining choice-pool lines') &&
+      poe1PricingTest.includes('twice-corrupted unique marks and selects its corruption implicits') &&
       poe1PricingTest.includes('unique fallback keeps presence and stable rolls, dropping random choice-pool rolls') &&
       modQueryTest.includes('PoE2 sums pure and hybrid increased Physical Damage into one explicit stat filter') &&
       modQueryTest.includes('PoE2 keeps the hybrid accuracy part as its own row with its own roll') &&
@@ -1029,7 +1029,7 @@ check(
       read('test/poe1-pricing.test.mjs').includes('the user can untick a corruption outcome') &&
       read('test/poe1-pricing.test.mjs').includes('fallback without one does not force Twice Corrupted') &&
       read('test/poe2-stats.test.mjs').includes('duplicate "#% more Spell Damage"') &&
-      read('test/price-defaults.test.mjs').includes('reference rare defaults tick only useful Tier 1-2 explicit stats') &&
+      read('test/price-defaults.test.mjs').includes('PoE2 pseudo-preset defaults leave raw explicit stats unticked regardless of tier') &&
       read('test/price-defaults.test.mjs').includes('reference defaults enable only the always-on pseudo totals') &&
       read('docs/FEATURES.md').includes('Defaults now tick only useful **Tier 1–2** explicit stats')
     );
@@ -1037,7 +1037,7 @@ check(
   'explicit Search must supersede auto-checks; ticks, applied flags and default ticks use row keys (spec.key || spec.id / filter.key || filter.id); duplicate stats use item context; corruption fallback keeps Twice Corrupted consistent'
 );
 check(
-  'PoE2 default stats skip basic rune filler and use Tier 1-2 reference defaults',
+  'PoE2 default stats use the active pseudo preset and skip basic rune filler',
   read('src/main/trade/client.js').includes('increased Elemental Damage with Attacks') &&
     read('src/main/trade/client.js').includes("DEFAULT_RUNE_TIERS = new Set(['greater', 'perfect', 'soulcore', 'special'])") &&
     read('src/main/trade/client.js').includes('selectRareDefaultIds') &&
@@ -1045,7 +1045,7 @@ check(
     read('src/main/data/matrix/engine.js').includes('runeInfo(text, values = [])') &&
     read('src/main/data/matrix/engine.js').includes('classification.rune = info') &&
     read('test/price-defaults.test.mjs').includes('example PoE2 dagger uses Tier 1-2 explicit defaults and skips the basic rune stat') &&
-    read('test/price-defaults.test.mjs').includes('reference rare defaults tick only useful Tier 1-2 explicit stats') &&
+    read('test/price-defaults.test.mjs').includes('PoE2 pseudo-preset defaults leave raw explicit stats unticked regardless of tier') &&
     read('test/price-defaults.test.mjs').includes('basic rune stats are not default-ticked'),
   'basic/Lesser rune stats must stay unticked in default queries; high-tier runes/soul cores remain eligible; explicit defaults are Tier 1-2 only'
 );
@@ -1366,7 +1366,7 @@ check(
     read('src/renderer/js/views/price.js').includes('readonly aria-readonly="true"') === false &&
     read('src/renderer/js/price-window.js').includes('function isExactPriceFilter') === false &&
     read('test/level-roll-exact.test.mjs').includes('level rolls default their minimum to the printed level, widen without changing it, and honor user edits') &&
-    read('test/level-roll-exact.test.mjs').includes('Price Check defaults +level rows to min-only and applies user min/max overrides') &&
+    read('test/level-roll-exact.test.mjs').includes('Price Check keeps +level rows min-only while the pseudo preset leaves raw explicit rows unticked') &&
     read('test/level-roll-exact.test.mjs').includes('PoE1 +level gem modifiers stay min-only editable rows but start unticked in the APT pseudo preset') &&
     read('test/level-roll-exact.test.mjs').includes('Price Check renders +level rows as editable min-only inputs'),
   'extra +level rows must default their min to the printed level with no auto max, remain editable, keep user min/max through widening/fallbacks, and never force min=max'
@@ -2215,10 +2215,10 @@ check(
       read('src/main/trade/query.js').includes('Waystones are pinned by type') &&
       coverageTest.includes('POE2_UNSUPPORTED') &&
       coverageTest.includes('POE1_UNSUPPORTED') &&
-      coverageTest.includes('69, \'PoE2 supported classes\'') &&
+      coverageTest.includes('70, \'PoE2 supported classes\'') &&
       coverageTest.includes('64, \'PoE1 supported classes\'') &&
       coverageTest.includes('unsupported-class') &&
-      read('docs/ENDGAME-ITEM-SUPPORT.md').includes('69 supported') &&
+      read('docs/ENDGAME-ITEM-SUPPORT.md').includes('70 supported') &&
       read('docs/ENDGAME-ITEM-SUPPORT.md').includes('64 supported') &&
       read('docs/ENDGAME-ITEM-SUPPORT.md').includes('16 explicitly unsupported') &&
       read('docs/ENDGAME-ITEM-SUPPORT.md').includes('Logbooks (edge-case pass)') &&
