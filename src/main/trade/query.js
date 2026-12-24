@@ -314,7 +314,9 @@ function buildQuery(
   // excluded by default — the whole market shows first, and the popup offers a
   // one-click filter when the item actually carries the flag.
   if (miscFilters) {
-    if (item.isVeiled) misc.veiled = { option: 'true' };
+    if (item.isVeiled && (game !== 'poe2' || item.rarity === 'unique')) {
+      misc.veiled = { option: 'true' };
+    }
     if (game === 'poe2' && item.sanctified) misc.sanctified = { option: 'true' };
     if (item.mirrored) misc.mirrored = { option: 'true' };
     if (fracturedOnly) misc.fractured_item = { option: 'true' };

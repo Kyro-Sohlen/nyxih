@@ -4475,6 +4475,22 @@ function defaultFlaskQualityMins(item, mins = {}) {
   return enabled ? { ...mins, 'misc.quality': quality } : mins;
 }
 
+function defaultVeiledItemLevelMins(item, mins = {}, maxs = {}) {
+  if (
+    item?.game === 'poe2' &&
+    item.isVeiled &&
+    item.rarity !== 'unique' &&
+    Number.isFinite(item.itemLevel) &&
+    !('misc.ilvl' in mins) &&
+    !('misc.ilvl' in maxs)
+  ) {
+    // EE2 leaves a rare/magic veiled item on the item-level market instead of
+    // requiring the veiled flag (which is reserved for unique veiled items).
+    return { ...mins, 'misc.ilvl': item.itemLevel };
+  }
+  return mins;
+}
+
 async function priceCheck({
   itemText,
   league,
@@ -4514,6 +4530,7 @@ async function priceCheck({
   // Reference flask quality default: a >20% quality flask starts with the
   // minimum-quality filter enabled; exactly 20% stays shown but unticked.
   mins = defaultFlaskQualityMins(item, mins);
+  mins = defaultVeiledItemLevelMins(item, mins, maxs);
   onProgress('parsed');
   // Foulborn/Vestigial are printed as a name prefix on PoE1 uniques, while the
   // trade item keeps the original unique name and exposes the variant through a
@@ -6712,6 +6729,7 @@ module.exports = {
   uniqueRelaxationGroups,
   defaultCorruptedOnly,
   defaultFlaskQualityMins,
+  defaultVeiledItemLevelMins,
   twiceCorruptedQueryFlag,
   twiceCorruptedForSpecs,
   filterRelaxationInfo,

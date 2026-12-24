@@ -413,6 +413,13 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   unticked (Twyzel/Obsidian Dagger regression updated); PoE1 attack staves
   stay allowed by their warstaff tag. Suite 805.
 
+- **Veiled rare/magic defaults (pending post-1.0.1201 batch):** PoE2 non-unique
+  veiled items now default to their item level (`misc.ilvl` from the printed
+  item level) instead of forcing `misc.veiled=true`; the veiled flag remains for
+  unique veiled items. A live query for a rare ilvl 78 veiled ring produced
+  19 listings with `ilvl:{min:78}` and no veiled flag. The unrevealed modifier
+  count pseudo is still not implemented. Added checks; suite 805.
+
 ## Open parity gaps after this audit
 
 - **PoE2 default selection — open correction (rechecked 2026-12-24):** Nyxih

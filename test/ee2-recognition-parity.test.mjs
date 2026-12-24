@@ -11,7 +11,8 @@ const {
   priceCheck,
   groupFilters,
   normalSearchMod,
-  matrixEntryAllowed
+  matrixEntryAllowed,
+  defaultVeiledItemLevelMins
 } = require('../src/main/trade/client.js');
 const { buildQuery } = require('../src/main/trade/query.js');
 const { categoryFor, isEndgameClass } = require('../src/main/trade/categories.js');
@@ -296,6 +297,23 @@ test('veiled prefix/suffix placeholders are recorded as veiled, not searched as 
     exactBase: preview.exactBase
   });
   assert.deepEqual(body.query.filters?.misc_filters?.filters?.veiled, { option: 'true' });
+  assert.deepEqual(
+    defaultVeiledItemLevelMins({ ...preview.item, rarity: 'rare', itemLevel: 78 }, {}, {}),
+    { 'misc.ilvl': 78 },
+    'non-unique veiled PoE2 items default to their item-level market'
+  );
+  assert.deepEqual(
+    defaultVeiledItemLevelMins(preview.item, {}, {}),
+    {},
+    'unique veiled items keep the veiled flag rather than the item-level default'
+  );
+  const rareBody = buildQuery(
+    { ...preview.item, rarity: 'rare' },
+    [{ id: 'misc.ilvl', min: 78 }],
+    { game: 'poe2', category: preview.category }
+  ).query;
+  assert.equal(rareBody.filters.misc_filters.filters.veiled, undefined);
+  assert.deepEqual(rareBody.filters.type_filters.filters.ilvl, { min: 78 });
 });
 
 test('a headerless (enchant) line before the first advanced header is kept and resolved', async () => {
