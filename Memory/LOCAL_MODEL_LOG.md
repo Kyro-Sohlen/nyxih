@@ -5,6 +5,10 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — PoE2 elemental caster DPS defaults (pending local)
+- `f795c5cc`: propertyFilterRows for poe2 casterWeapon with edps>0 enables Total DPS; Edps follows >=15% split; Pdps/APS/crit remain false. Updated weapon-defaults test. Tests 803. Local ahead 13; no release.
+- Still not applied/validated: ordinary PoE2 implicit default, quality row.
+
 ## 2026-12-24 — Crafted/desecrated default exclusion (pending local)
 - `7e470581`: selectRareDefaultIds skips groups whose mods are all crafted/desecrated; Tier2 explicit remains. Added default test. Tests 803. Local ahead 11; no release.
 - Kept cautious re subagent findings: ordinary PoE2 implicit, quality row, caster DPS not applied.
