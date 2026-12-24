@@ -1,10 +1,21 @@
 # Nyxih — Features
 
-**Status:** current as of 1.1.19 (2026-12-24)
+**Status:** current as of 1.0.1200 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1200 highlights (2026-12-24)
+
+- **APT PoE1 batch:** 10% roll defaults, 10% of range width for uniques,
+  pseudo preset for ordinary PoE1 rares/magics, single-source pseudo
+  replacement for PoE1, sole-crafted chaos exception.
+- **EE2 PoE2 correction:** attack-speed and increased Physical Damage no longer
+  use the two pseudo rules EE2 leaves disabled.
+- **Version line:** returns to 1.0.x; updater accepts the one-time lower
+  semver from 1.1.19.
+- **Dictionary refreshed:** PoE2 **9522/9522**, PoE1 **18459/18459**.
 
 ## 1.1.19 highlights (2026-12-24)
 

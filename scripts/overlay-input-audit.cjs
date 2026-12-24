@@ -1367,7 +1367,7 @@ check(
     read('src/renderer/js/price-window.js').includes('function isExactPriceFilter') === false &&
     read('test/level-roll-exact.test.mjs').includes('level rolls default their minimum to the printed level, widen without changing it, and honor user edits') &&
     read('test/level-roll-exact.test.mjs').includes('Price Check defaults +level rows to min-only and applies user min/max overrides') &&
-    read('test/level-roll-exact.test.mjs').includes('PoE1 +level gem modifiers default to min-only editable rows') &&
+    read('test/level-roll-exact.test.mjs').includes('PoE1 +level gem modifiers stay min-only editable rows but start unticked in the APT pseudo preset') &&
     read('test/level-roll-exact.test.mjs').includes('Price Check renders +level rows as editable min-only inputs'),
   'extra +level rows must default their min to the printed level with no auto max, remain editable, keep user min/max through widening/fallbacks, and never force min=max'
 );

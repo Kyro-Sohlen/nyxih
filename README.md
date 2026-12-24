@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1200
+
+Released 2026-12-24.
+
+- **APT PoE1 parity batch:** initial rolls use 10% of the roll (10% of range width for uniques, perfect uniques exact); ordinary rare/magic defaults use the pseudo preset; single-source pseudo replacement now applies to PoE1; PoE2 attack-speed/increased-Physical-Damage pseudo rules removed. Details in `Development/CHANGELOG.md`.
+- **Version line:** the project returns to 1.0.x patch numbering. The updater allows the one-time semver downgrade from 1.1.19 to this 1.0.1200 release.
+- **Dictionary refreshed:** PoE2 **9522/9522**, PoE1 **18459/18459**.
+
 ## Status: 1.1.19
 
 Released 2026-12-24.

@@ -1,5 +1,27 @@
 # Changelog
 
+## Release 1.0.1200 — APT PoE1 parity batch and version-line return
+
+- **PoE1 roll defaults (APT):** initial non-unique ranges use 10% of the roll
+  (band 70–79 roll 78 → min 70); unique non-perfect rolls use 10% of the range
+  width (50–75 roll 74 → 71); perfect uniques stay exact. The T1 high-roll
+  shortcut no longer applies to PoE1; PoE2 defaults are unchanged. Updated the
+  PoE1 tincture expectation from 81 to 76 and added rare/unique/pseudo tests.
+- **PoE1 default preset (APT):** ordinary rare/magic PoE1 items now tick the
+  pseudo preset (life, elemental resistance, total chaos with its sole-crafted
+  exception, uses remaining); explicit T1–2 affixes and ordinary implicits
+  start unticked. Uniques and PoE2 keep the previous exact selection.
+- **PoE1 single-source pseudos:** the EE2 single-source pseudo list now applies
+  to PoE1 too (single Energy Shield, all-Attributes etc. are consumed by the
+  pseudo). Updated affected expectations; suite now 796 tests.
+- **EE2 PoE2 correction:** attack-speed and increased Physical Damage pseudo
+  rules now require PoE1. PoE2 keeps the real explicit stat IDs.
+- **Version-line return:** future releases stay on 1.0.x. `updater.allowDowngrade
+  = true` lets installed 1.1.x builds install this lower-semver 1.0.1200 batch.
+- The live gate picked up 1 more official PoE2 stat ID (9521 → **9522**) and
+  rebuilt the matrix dictionary; coverage 9522/9522 PoE2 and 18459/18459 PoE1.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.1.19 — APT PoE1 total Chaos Resistance parity
 
 - PoE1 Chaos Resistance now always resolves to
