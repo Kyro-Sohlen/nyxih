@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-24 — Release 1.1.19: APT PoE1 total Chaos Resistance parity
+- **Task / why:** Round 7 — start implementing APT PoE1 findings; total chaos pseudo default/single-source.
+- **Changed:** client.js alwaysAggregate for PoE1 total chaos; rare default selects total chaos for item.game poe1 except sole crafted. Updated mod-query chaos test to pseudo; added price-defaults test (explicit/sole crafted/crafted+explicit). Tests792.
+- **Verified:** 792/792 tests, audit129/129, validate2/31, live9521/9521+18459/18459 zero gaps; CI51486804598 success; setup183,147,692 SHA matches latest.yml, portable166,665,833, blockmap192,416; local183,132,742 installed1.1.19.0; packaged client/DB match; smoke first try SMOKE_OK Price270/49; state restored.
+- **Commit / push:** release **`83d23ffd`**, tag **`v1.1.19`**, pushed; record follows.
+- **Open next:** APT findings 1,3,4,5,6 still open (preset, 10% roll, unique formula, wording merges, unique Variant); other EE2 filter diffs; 27 wordings; deeper tablet live.
+
 ## 2026-12-24 — Release 1.1.18: single-source pseudo replacement, APT audit
 - **Task / why:** Round 6 — address filter-diff finding single-source pseudo parity; begin APT PoE1 audit.
 - **Changed:** client.js EE2_SINGLE_SOURCE_PSEUDO set for PoE2 (11 pseudo rules; excludes attack speed/phys); alwaysAggregate includes it. Updated mod-query single-life test to expect pseudo total life; full suite 791. Docs record APT audit six findings. Live dictionary refreshed 9517→9520, rebuilt DB.

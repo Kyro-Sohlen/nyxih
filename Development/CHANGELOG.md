@@ -14,7 +14,22 @@
   explicit yes. Suite is 792 tests.
 - The live gate picked up 1 more official PoE2 stat ID (9520 → **9521**) and
   rebuilt the matrix dictionary; coverage 9521/9521 PoE2 and 18459/18459 PoE1.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **792/792**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 **9521/9521**, PoE1 **18459/18459**, zero gaps.
+- **Release record:** release commit **`83d23ffd`**; tag **`v1.1.19`**; CI run
+  [51486804598](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51486804598)
+  succeeded; release published 2026-12-24 02:02:08 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.19>. Assets: setup
+  **183,147,692 bytes** SHA-512
+  `mxRGqvd+ijC7wonva8dmFOwTBXUUxWQW/wiqhG0Cb5GR+vEV/uEx0jSVnDdJEPoKI0K9e7MSyJNae5Djd66CWQ==`
+  (matches latest.yml), portable **166,665,833 bytes**, blockmap **192,416**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,132,742 bytes** installed
+  1.1.19.0; packaged client.js and PoE2 DB byte-match. Fresh-profile smoke
+  passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, 0 renderer errors,
+  Price 270/49 ms; state restored Regex 2 files and settings byte-identical.
+  No full parity claim.
 
 ## Release 1.1.18 — single-source pseudo replacement
 

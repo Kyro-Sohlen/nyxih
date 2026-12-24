@@ -1,9 +1,16 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.1.18** — published 2026-12-24 01:48:25 UTC; release commit **`bbf93cc0`**, annotated tag **`v1.1.18`**. CI run **51484861251** succeeded.
-**Published assets:** `Nyxih-1.1.18-setup.exe` **183,146,469 bytes**, `Nyxih-1.1.18-portable.exe` **166,661,074 bytes**, blockmap 192,496, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.18>.
-**Installed app:** **1.1.18.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.18-setup.exe` (183,131,520 bytes). Fresh-profile smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 269/57 ms; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.1.19** — published 2026-12-24 02:02:08 UTC; release commit **`83d23ffd`**, annotated tag **`v1.1.19`**. CI run **51486804598** succeeded.
+**Published assets:** `Nyxih-1.1.19-setup.exe` **183,147,692 bytes**, `Nyxih-1.1.19-portable.exe` **166,665,833 bytes**, blockmap 192,416, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.19>.
+**Installed app:** **1.1.19.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.19-setup.exe` (183,132,742 bytes). Fresh-profile smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 270/49 ms; state restored, Regex byte-identical.
+
+## 2026-12-24 — Release 1.1.19: APT PoE1 total Chaos Resistance parity
+
+- PoE1 `alwaysAggregate` for total chaos pseudo (any source: explicit/implicit/hybrid). Previously only hybrid fire/cold/lightning + chaos aggregated. Never feeds elemental.
+- `selectRareDefaultIds`: for item.game==='poe1' total chaos pseudo ticked unless its sole source type is crafted (APT hide rule). Updated old test expecting specific; added default selection across explicit/sole crafted/crafted+explicit. Tests 792.
+- Live dict refreshed 9520→9521 (+1 official), rebuilt.
+- **Verified:** 792/792 tests, audit129, validate2/31, live 9521/9521 + 18459/18459 zero gaps; CI51486804598; setup183,147,692 SHA matches latest.yml; local183,132,742 installed1.1.19.0; packaged client/DB match; smoke first try SMOKE_OK Price270/49.
 
 ## 2026-12-24 — Release 1.1.18: single-source pseudo replacement, APT audit
 
