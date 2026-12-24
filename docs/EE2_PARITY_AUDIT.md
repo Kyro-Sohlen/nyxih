@@ -632,6 +632,15 @@ without the flag merge.
   semantic inversions (the seven `negated` handlers) set
   `negatesPrintedRoll`; polarity aliases stay positive in `mod.values` and
   rely on `group.negated` once. Regression added; suite **822**.
+- **EE2 negate-matcher inventory (round 4):** all **594** EE2 English
+  `matcher.negate` strings classified by Nyxih route: 9 direct signed handlers
+  (including Surround), 16 generated negative wording aliases, 556 use the
+  polarity pairs (increased/reduced, more/less, faster/slower, gain/lose), and
+  13 special strings need individual review. Those 13 include Sanctum
+  mitigation/Honour lines, Lucky/Unlucky inversions, socketed-resistance
+  negation, Deflection prevention and attr-requirement flags; some already
+  have dedicated handlers (e.g. Deflection) and the numeric-none flags need
+  confirmation rather than blanket sign flipping.
 
 ## Next
 
