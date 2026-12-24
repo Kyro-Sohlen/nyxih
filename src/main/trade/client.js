@@ -2344,7 +2344,7 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
       // Rune/soul-core rolls are socketed additions, not explicit affixes. They
       // stay as their own top filter and must not inflate total resistance/life.
       if (mod.type === 'rune' || mod.label === 'rune' || String(stat.id).startsWith('rune.')) continue;
-      const rule = pseudoFor(stat.text);
+      const rule = pseudoFor(stat.text, game);
       if (rule && stats.byId.has(rule.id)) {
         pseudoCounts.set(rule.id, (pseudoCounts.get(rule.id) || 0) + 1);
       }
@@ -2360,7 +2360,7 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
     if (!stat) continue;
 
     const isRune = mod.type === 'rune' || mod.label === 'rune' || String(stat.id).startsWith('rune.');
-    const pseudoRule = usePseudoGrouping && !isRune ? pseudoFor(stat.text) : null;
+    const pseudoRule = usePseudoGrouping && !isRune ? pseudoFor(stat.text, game) : null;
     // GGG's plain life family only matches ordinary explicit life. A single
     // desecrated/crafted/fractured/implicit life roll therefore has to search
     // pseudo total Life to be compared with normal life items; multiple life

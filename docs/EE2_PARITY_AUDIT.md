@@ -228,8 +228,9 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   Nyxih still requires multiple sources for many pseudo rules.~~ — implemented
   in 1.1.18 for EE2's listed pseudo rules; attack speed and physical damage
   remain multi-source because EE2 keeps those rules commented out.
-- Nyxih has attack-speed and increased-physical-damage pseudo rules that EE2
-  keeps commented out; those can merge distinct local/global explicit IDs.
+- ~~Nyxih has attack-speed and increased-physical-damage pseudo rules that EE2
+  keeps commented out; those can merge distinct local/global explicit IDs.~~ —
+  both rules are now PoE1-only in the pending 1.1.20 batch below.
 - EE2's per-element resistance pseudos (`total Fire/Cold/Lightning`) and
   all-element minimum pseudo are not implemented; Nyxih only has the generic
   total-elemental sum.
@@ -315,6 +316,13 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   pseudos). Two old expectations changed: single ES is pseudo, All Attributes
   raw source is consumed, and the PoE1 +level rare row is present but starts
   unticked. Suite 794 tests.
+
+- **PoE2 extra pseudo rules disabled (pending 1.1.20 batch):** attack speed and
+  increased Physical Damage pseudo rules now require `game === 'poe1'`.
+  PoE2 keeps the explicit IDs (two attack-speed or physical rolls still merge
+  as one *explicit* stat, not `pseudo.pseudo_total_attack_speed` /
+  `pseudo.pseudo_increased_physical_damage`). PoE1 behavior unchanged; added
+  regression. Suite 795 tests.
 
 ## Open parity gaps after this audit
 

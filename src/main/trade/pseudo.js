@@ -62,13 +62,19 @@ const PSEUDO_RULES = [
   }
 ];
 
+const POE1_ONLY_PSEUDO = new Set([
+  'pseudo.pseudo_total_attack_speed',
+  'pseudo.pseudo_increased_physical_damage'
+]);
+
 /** @returns {{id: string, factor: number}|null} */
 const EXCLUDED_FROM_PSEUDO = /exposure|enemies|monsters|minions/i;
 
-function pseudoFor(statText) {
+function pseudoFor(statText, game = 'poe1') {
   const text = String(statText || '');
   if (EXCLUDED_FROM_PSEUDO.test(text)) return null;
   for (const rule of PSEUDO_RULES) {
+    if (POE1_ONLY_PSEUDO.has(rule.id) && game !== 'poe1') continue;
     if (rule.match.test(text)) return { id: rule.id, factor: rule.factor };
   }
   return null;
@@ -107,7 +113,7 @@ function attributePseudoContributions(statText) {
 function secondaryPseudoContributions(statText, game = 'poe2') {
   const text = String(statText || '').trim();
   if (EXCLUDED_FROM_PSEUDO.test(text)) return [];
-  const primary = pseudoFor(text);
+  const primary = pseudoFor(text, game);
   const contributions = [];
   const add = (id, factor, create = false) => {
     if (primary && primary.id === id) return;

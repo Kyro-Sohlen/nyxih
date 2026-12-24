@@ -557,6 +557,39 @@ test('PoE1 uses the total increased Physical Damage pseudo stat for hybrid pairs
   assert.equal(groups[0].display, '85% total increased Physical Damage');
 });
 
+test('PoE2 attack speed and increased physical damage stay explicit (EE2 keeps those pseudo rules disabled)', () => {
+  const attack = { id: 'explicit.stat_attack_speed', text: '#% increased Attack Speed', type: 'explicit' };
+  const phys = { id: 'explicit.stat_physical', text: '#% increased Physical Damage', type: 'explicit' };
+  const stats = {
+    byId: new Map([
+      [attack.id, attack],
+      [phys.id, phys],
+      ['pseudo.pseudo_total_attack_speed', { text: '#% total Attack Speed' }],
+      ['pseudo.pseudo_increased_physical_damage', { text: '#% total increased Physical Damage' }]
+    ])
+  };
+  const attackGroups = groupFilters(
+    [10, 8].map((value) => ({
+      mod: { text: `${value}% increased Attack Speed`, values: [value], type: 'explicit' },
+      stat: attack
+    })),
+    stats,
+    { game: 'poe2' }
+  );
+  assert.equal(attackGroups.length, 1);
+  assert.match(attackGroups[0].id, /^explicit\.stat_attack_speed/);
+  const physGroups = groupFilters(
+    [60, 18].map((value) => ({
+      mod: { text: `${value}% increased Physical Damage`, values: [value], type: 'explicit' },
+      stat: phys
+    })),
+    stats,
+    { game: 'poe2' }
+  );
+  assert.equal(physGroups.length, 1);
+  assert.equal(physGroups[0].id, 'explicit.stat_physical');
+});
+
 test('duplicate rows that cannot be summed keep unique keys and independent minimums', () => {
   // Adds # to # Physical Damage is a two-placeholder stat, so rows stay
   // separate; their keys must still differ so inputs do not overwrite each other.
