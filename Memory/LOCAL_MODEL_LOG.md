@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-24 — Release 1.1.12: wording aliases and tablet roll coverage
+- **Task / why:** Start agreed parity order (close 190 matcher wordings) and fix high-value tablet handling.
+- **Changed:** `positive-wording-aliases.json` (113 entries) + compiler in stats.js (0-arity fixed1); tablet class regex includes `Tablet`/`Tablets` for stat twins; exact min=max printed roll for tablet modifier rows (UI + specs) with widen fallback; tests updated (positive alias test, Tablet class test, exact tablet rolls).
+- **Verified:** 787/787 tests, audit 129/129, validate 2/31, live 9515/9515+18459/18459; CI 51471220940 success; setup 183,144,424 SHA matches latest.yml, portable 166,659,322, blockmap 192,333; local 183,129,514 installed 1.1.12.0; packaged files match; smoke first try `SMOKE_OK`, rendererErrors [], Price 294/53 ms; state restored.
+- **Commit / push:** release **`dcf6986b`**, tag **`v1.1.12`**, pushed; record follows.
+- **Open next:** 77 unresolved EE2 matcher wordings; full parser/filter diff; APT matcher/preset/roll audit; deeper tablet live validation.
+
 ## 2026-12-24 — Release 1.1.11: choice classification and badge cleanup
 - **Task / why:** User said many unique modifiers falsely show "choice" and asked to remove the noisy badge.
 - **Root cause / fix:** engine.js `uniqueDetails` treated patch-history variant presence gaps as random choice. Added `versionVariantIds` (Current/Pre/version labels) so those rows get choice:false, appearsInAll:true. Genuine option pools remain choice. Removed `stat-tier-choice` badge from price.js; internal `choice` still drives relaxation. Added Twyzel engine regression + render absence regression; updated overlay audit contract.

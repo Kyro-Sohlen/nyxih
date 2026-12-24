@@ -1,9 +1,15 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.1.11** — published 2026-12-23 23:55:32 UTC; release commit **`e1018d0b`**, annotated tag **`v1.1.11`**. CI run **51467321002** succeeded.
-**Published assets:** `Nyxih-1.1.11-setup.exe` **183,141,698 bytes**, `Nyxih-1.1.11-portable.exe` **166,661,649 bytes**, blockmap 192,352, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.11>.
-**Installed app:** **1.1.11.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.11-setup.exe` (183,126,766 bytes). First fresh-profile smoke hit a game-profile-switch timing flake; second recreated-profile run passed `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 212/43 ms; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.1.12** — published 2026-12-24 00:21:23 UTC; release commit **`dcf6986b`**, annotated tag **`v1.1.12`**. CI run **51471220940** succeeded.
+**Published assets:** `Nyxih-1.1.12-setup.exe` **183,144,424 bytes**, `Nyxih-1.1.12-portable.exe` **166,659,322 bytes**, blockmap 192,333, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.12>.
+**Installed app:** **1.1.12.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.12-setup.exe` (183,129,514 bytes). Fresh-profile smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 294/53 ms; state restored, Regex byte-identical.
+
+## 2026-12-24 — Release 1.1.12: wording aliases and tablet roll coverage
+
+- **Wording aliases:** added `positive-wording-aliases.json` with 113 templates from residual EE2 matchers (82 same-arity map/general + 31 remaining map fixed-worded). `stats.js` compiles positive patterns; 0-arity entries use value 1. EE2 matcher probe unresolved 190 → **77**.
+- **Tablets (user emphasis):** fixed `towerAugmentation` context regex to also match clipboard `Tablet`/`Tablets`; tablet class now selects stats 1276056105 Gold, 2306002879 Rarity, 57434274 Experience (general map twins for Waystones remained unchanged). Added `exactTabletRoll` default for both UI filter list and groupSpecsFor: non-presence tablet modifier rows default min=max=printed roll; widening steps still drop to band floors. RITUAL_TABLET test now asserts 26/26 Gold and 18/18 Experience.
+- **Verified:** 787/787 tests, audit 129/129, validate 2/31 warnings, live dictionary 9515/9515 + 18459/18459 zero gaps; CI 51471220940 success; setup size/SHA matches latest.yml; local NSIS 183,129,514 installed 1.1.12.0; packaged stats/client/aliases match; smoke first try `SMOKE_OK`, 0 renderer errors; state restored. Live rare tablet sample: individual filters 3k–10k results; exact combined combination returned 0 naturally.
 
 ## 2026-12-24 — Release 1.1.11: choice classification and badge cleanup
 

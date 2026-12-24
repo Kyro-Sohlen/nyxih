@@ -12,7 +12,23 @@
   both min and max; widen steps still fall back to band floors. Uses remaining
   stays min-only as before.
 - Added positive-wording and tablet-class/exact-roll regressions.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **787/787**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 **9515/9515**, PoE1 **18459/18459**, zero gaps; matcher
+  probe **190 → 77** unresolved wordings (113 added templates).
+- **Release record:** release commit **`dcf6986b`**; tag **`v1.1.12`**; CI run
+  [51471220940](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51471220940)
+  succeeded; release published 2026-12-24 00:21:23 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.12>. Assets: setup
+  **183,144,424 bytes** SHA-512
+  `ibxNqBr485bHZEhiFdIEkuqNvyAhRF9HjuS9R0ag8NhiHekbedeMoS396t5INv2lyJUOCn6ItB54jMBYzQ7aFQ==`
+  (matches latest.yml), portable **166,659,322 bytes**, blockmap **192,333**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,129,514 bytes** installed
+  1.1.12.0; packaged stats.js/client.js and positive alias JSON byte-match.
+  Fresh-profile smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, 0
+  renderer errors, Price 294/53 ms; state restored Regex 2 files and settings
+  byte-identical. No full parity claim.
 
 ## Release 1.1.11 — choice classification and badge cleanup
 
