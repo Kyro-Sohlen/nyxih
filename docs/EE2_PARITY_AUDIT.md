@@ -341,7 +341,18 @@ without the flag merge.
 - APT unique preset classification (Variant/fixedStats and hiding non-corrupted
   unique implicits) is only partially ported: the implicit hiding landed in the
   1.0.1202 batch; the Variant/fixedStats row classification remains
-  open and was source-traced only.
+  open and was source-traced. Source detail (round 12): in
+  `calculatedStatToFilter`, all calculated stat rows start `disabled:true`
+  except `stat.trade.option` (enabled, tagged Enchant for enchants else
+  Variant) and NotComparable rows without oils (enabled, tagged Variant unless
+  Enchant). Unique explicit rows get tag Variant when `unique.fixedStats`
+  exists and excludes the statRef, or when fixedStats is absent and the source
+  modifier has a prefix/suffix generation; uniquely tagged Enchant keeps its
+  separate handling. `finalFilterTweaks` then enables every
+  Variant/Foulborn/Vestigial row (`filter.disabled=false`), so unique default
+  enabling is not simply EE2's <=3 visible-row rule. The existing Nyxih
+  unique selector is still the old visible-window/exact selection and needs a
+  larger careful port.
 
 - **APT total Chaos Resistance (1.1.19):** in PoE1 a single explicit, implicit
   or hybrid Chaos Resistance source now resolves to
