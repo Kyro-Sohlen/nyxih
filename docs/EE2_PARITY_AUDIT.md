@@ -230,7 +230,7 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   remain multi-source because EE2 keeps those rules commented out.
 - ~~Nyxih has attack-speed and increased-physical-damage pseudo rules that EE2
   keeps commented out; those can merge distinct local/global explicit IDs.~~ —
-  both rules are now PoE1-only in the pending 1.1.20 batch below.
+  both rules are now PoE1-only in the pending 1.0.1200 batch below.
 - EE2's per-element resistance pseudos (`total Fire/Cold/Lightning`) and
   all-element minimum pseudo are not implemented; Nyxih only has the generic
   total-elemental sum.
@@ -274,17 +274,17 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   numeric affixes start disabled, with pseudo totals/properties enabled.
   Nyxih's `selectRareDefaultIds` still ticks T1–2 explicit affixes and
   non-explicit numeric families, so its default search can be much tighter
-  than APT.~~ — implemented in the pending 1.1.20 batch below.
+  than APT.~~ — implemented in the pending 1.0.1200 batch below.
 - ~~APT defaults total Chaos Resistance on (except a single crafted source).
   Nyxih only always-enables total elemental resistance, total life and uses
   remaining; total chaos stays unticked from one ordinary explicit.~~ —
   implemented in 1.1.19 below.
 - ~~APT's PoE1 default stat range setting is 10% of the roll; Nyxih uses 5% and
   its T1 high-roll-to-exact shortcut. Example 70–79 band roll 78: APT min 70,
-  Nyxih min 78.~~ — implemented in 1.1.20 below.
+  Nyxih min 78.~~ — implemented in 1.0.1200 below.
 - ~~APT unique non-perfect rolls use 10% of the range width; Nyxih high-roll
   exact shortcut or 3% of value. Example band 50–75 roll 74: APT min 71,
-  Nyxih min 74.~~ — implemented in 1.1.20 below.
+  Nyxih min 74.~~ — implemented in 1.0.1200 below.
 - APT merges equivalent wording groups into count(min 1) ORs and divides or
   converts values (Recovery applied Instantly, Instant Recovery, flag merges,
   poison/percentage conversions). Nyxih resolves only its primary ID.
@@ -298,7 +298,7 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   solely from one crafted modifier. Updated the old "stays specific" test and
   added the default-selection regression (suite 792 tests).
 
-- **APT PoE1 roll defaults (1.1.20):** when `item.game === 'poe1'`, default
+- **APT PoE1 roll defaults (1.0.1200):** when `item.game === 'poe1'`, default
   non-unique bounds use 10% of the roll (floor, clamped to band floor) and
   unique non-perfect bounds use 10% of the range width (band 50–75, roll 74 →
   71); a perfect unique roll stays exact. The T1 high-roll-exact shortcut is
@@ -306,7 +306,7 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   for rare, unique and pseudo rows; the old PoE1 tincture expectation changed
   from 81 to 76. Suite 793 tests.
 
-- **APT PoE1 pseudo preset + PoE1 single-source pseudos (pending 1.1.20
+- **APT PoE1 pseudo preset + PoE1 single-source pseudos (pending 1.0.1200
   batch):** for ordinary PoE1 rares/magics (not uniques), the default now ticks
   only pseudo rows — life, elemental resistance, total chaos with its
   sole-crafted exception, and uses remaining. T1–2 explicit affixes and
@@ -317,7 +317,7 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   raw source is consumed, and the PoE1 +level rare row is present but starts
   unticked. Suite 794 tests.
 
-- **PoE2 extra pseudo rules disabled (pending 1.1.20 batch):** attack speed and
+- **PoE2 extra pseudo rules disabled (pending 1.0.1200 batch):** attack speed and
   increased Physical Damage pseudo rules now require `game === 'poe1'`.
   PoE2 keeps the explicit IDs (two attack-speed or physical rolls still merge
   as one *explicit* stat, not `pseudo.pseudo_total_attack_speed` /
@@ -342,7 +342,7 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   PoE2 normal/magic/rare, and `fractured_item` when not fractured); the
   optional `defaultAllSelected` setting still selects everything.
   PoE1 ordinary rares/magics instead use the APT pseudo preset (pending
-  1.1.20 batch); uniques keep the visible-window rule.
+  1.0.1200 batch); uniques keep the visible-window rule.
 - **Context selectors now cover the documented select groups.** EE2 `select`
   groups are context-exact (Spirit, Dazes, Shrine, Body-Armour rune, Blinded,
   weapon/armour, Flask/Charm, tablet, Rarity, Recover Mana on Kill, and

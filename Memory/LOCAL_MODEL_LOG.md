@@ -10,7 +10,8 @@
 - `4178b914`: APT PoE1 10% roll defaults, unique 10% range-width formula, high-roll shortcut disabled for PoE1, PoE2 unchanged. Tests 793.
 - `0961a872`: APT PoE1 pseudo preset for rare/magic (not unique); no explicit T1–2/implicit default ticks; single-source pseudo list extended to PoE1; updated ES/All-Attributes/PoE1 +level tests; tests 794.
 - `42c82b9e`: attack-speed / increased Physical Damage pseudo rules gated to PoE1; PoE2 keeps explicit IDs; new regression; tests 795.
-- Next: continue batch, no version bump/tag/push until 5–10 meaningful fixes. Docs audit marks both pending 1.1.20.
+- `1a7ae2a6`: user requires future version numbers remain on 1.0.xxxxx; added updater.allowDowngrade=true to install next lower-semver 1.0.x line from 1.1.19; planned next release 1.0.1200; tests 796.
+- Next: continue batch, no version bump/tag/push until 5–10 meaningful fixes. Docs audit marks both pending 1.0.1200.
 - Include: date, task, changed files/behaviour, exact verification (or "not verified — why"), commit/push, open items.
 - Record docs-only and small jobs too. Keep entries short.
 - If changes affect current state/open items, also update `Memory/HANDOFF.md`; if a release, update `Development/CHANGELOG.md` and the coupled version files.
