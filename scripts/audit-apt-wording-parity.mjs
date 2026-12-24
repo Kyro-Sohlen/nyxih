@@ -17,10 +17,16 @@ const cached = JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
 const index = buildIndex(cached.groups || cached.result || []).byText;
 const aptLines = fs.readFileSync(aptFile, 'utf8').trim().split('\n').map(JSON.parse);
 const num = (id) => String(id).replace(/^.*?\./, '').split('|')[0];
+const officialText = new Map();
+for (const group of cached.groups || cached.result || []) {
+  for (const entry of group.entries || []) officialText.set(entry.id, entry.text);
+}
 
 function probe(negated) {
   const bad = [];
   let total = 0;
+  const excluded = [];
+  let equivalentText = 0;
   for (const stat of aptLines) {
     if (stat.resolve) continue;
     for (const matcher of stat.matchers || []) {
@@ -41,13 +47,21 @@ function probe(negated) {
           });
         }
         const expected = stat.trade.ids[type][0];
-        if (!result || (num(result.id) !== num(expected) && !(result.alternatives || []).some((id) => num(id) === num(expected)))) {
+        const expectedText = officialText.get(expected);
+        const textMatches = (id) => officialText.get(id) === expectedText;
+        if (result && (num(result.id) === num(expected) || textMatches(result.id) || (result.alternatives || []).some((id) => num(id) === num(expected) || textMatches(id)))) {
+          if (num(result.id) !== num(expected)) equivalentText++;
+        } else if (matcher.string.includes('redcued')) {
+          excluded.push({ text: matcher.string, reason: 'APT typo; no official wording' });
+        } else if (expectedText && !expectedText.includes('#') && matcher.string.includes('#')) {
+          excluded.push({ text: matcher.string, reason: 'synthetic # substitution for a fixed-text official stat' });
+        } else {
           bad.push({ text: matcher.string, type, expected, actual: result?.id || null });
         }
       }
     }
   }
-  return { total, matched: total - bad.length, mismatches: bad };
+  return { total, matched: total - bad.length - excluded.length, equivalentText, excluded, mismatches: bad };
 }
 
 const report = {
