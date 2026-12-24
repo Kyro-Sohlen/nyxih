@@ -5,6 +5,10 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Crafted/desecrated default exclusion (pending local)
+- `7e470581`: selectRareDefaultIds skips groups whose mods are all crafted/desecrated; Tier2 explicit remains. Added default test. Tests 803. Local ahead 11; no release.
+- Kept cautious re subagent findings: ordinary PoE2 implicit, quality row, caster DPS not applied.
+
 ## 2026-12-24 — PoE2 total Chaos default (pending local)
 - `fd67a85d`: default selector ticks total Chaos Resistance for PoE2 too; PoE1 remains sole-crafted exception, PoE2 sole-augment exception, mixed sources enabled. Extended default test. Docs stale pending labels cleaned. Tests 802. Local ahead 9; no release.
 - Note: extra subagent findings (ordinary PoE2 implicits, crafted/desecrated, quality, caster DPS) were **not** applied pending source confirmation; treat with caution because exact-vs-pseudo preset semantics differ.

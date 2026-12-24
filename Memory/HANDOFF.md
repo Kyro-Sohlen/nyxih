@@ -10,6 +10,7 @@
 `309dd209` local-twin pseudo matching: strip trailing `(Local)` in pseudoFor/secondary contributions; local +ES twin feeds total ES. Regression added; suite **801**.
 `9e92e2cd` tablet guard: exclude per-element/all-element secondary resistance pseudos from endgame all-mods default; generic total stays enabled, Cold-specific unticked on a tablet test. Suite **802**.
 `fd67a85d` PoE2 total Chaos Resistance pseudo now ticked by default like PoE1; PoE1 sole-crafted and PoE2 sole-augment exceptions. Tests stay **802** (extended existing default regression). Docs label cleanup included.
+`7e470581` crafted/desecrated-only groups no longer default-tick in rare selection; Tier-2 explicit still ticks. Added regression. Suite **803**. Still not applied/validated: ordinary PoE2 implicit default, quality row, caster DPS.
 
 ## 2026-12-24 — Release 1.0.1201: resistance pseudos and multi-placeholder wordings
 
