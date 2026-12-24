@@ -22,6 +22,14 @@
 
 ---
 
+## 2026-12-24 — Release 1.1.17: classless Meta Skill Gem parsing
+- **Task / why:** Round 5 — close parser-diff finding for `Rarity: Gem` clipboard without Item Class.
+- **Changed:** item-parser.js infers `Meta Skill Gems`, includes rarity gem in isGem so Level parsed, skips mod parsing for classless gem descriptions. Test added (gemLevel14, no bogus mod, category gem.metagem). Audit open finding marked resolved.
+- **Limit:** EE2 Mirage Archer fixture no longer present in current matrix/trade API, so parser regression only, no live query.
+- **Verified:** 791/791 tests, audit 129/129, validate 2/31, live 9517/9517 + 18459/18459 zero gaps; CI 51482542899 success; setup 183,145,558 SHA matches latest.yml, portable 166,660,965, blockmap 192,474; local 183,130,597 installed 1.1.17.0; packaged item-parser match; smoke first try `SMOKE_OK`, rendererErrors [], Price 266/53 ms; state restored.
+- **Commit / push:** release **`a5ef421b`**, tag **`v1.1.17`**, pushed; record follows.
+- **Open next:** remaining filter findings (single-source pseudo aggregation, extra pseudo rules, per-element pseudos, optionized OR, roll defaults); 27 unresolved wordings; APT audit not started; deeper tablet live.
+
 ## 2026-12-24 — Release 1.1.16: PoE2 property labels
 - **Task / why:** Round 4 — address parser-diff finding for current PoE2 property labels (Spirit etc.).
 - **Changed:** item-parser.js parses Spirit, Block chance, Runic Ward, Reload Time; client property rows add `armour.spirit` default enabled, suppress `#% increased Spirit` stat when property present, add optional `weapon.reload_time` max row (0.60 → 0.61). Test added to parity for parse/preview/query + block/ward/reload parse. Audit open finding marked resolved.

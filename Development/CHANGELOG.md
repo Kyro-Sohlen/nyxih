@@ -11,7 +11,22 @@
 - Added a parser regression. The old EE2 `Mirage Archer` fixture is no longer
   in the current official matrix/trade data; only parsing could be rechecked,
   not a live listing search.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **791/791**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 **9517/9517**, PoE1 **18459/18459**, zero gaps.
+- **Release record:** release commit **`a5ef421b`**; tag **`v1.1.17`**; CI run
+  [51482542899](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51482542899)
+  succeeded; release published 2026-12-24 01:32:52 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.17>. Assets: setup
+  **183,145,558 bytes** SHA-512
+  `KfLXArqqYxrX7uuKEYiKJGDhof5LQXGRQ66CoW8UAdv7u5d9DOPDVNiKc+Ohm2pMqBJI91N2QlvGHSNX4BRtOg==`
+  (matches latest.yml), portable **166,660,965 bytes**, blockmap **192,474**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,130,597 bytes** installed
+  1.1.17.0; packaged item-parser.js byte-matches. Fresh-profile smoke passed
+  first try: `SMOKE_OK`, no `SMOKE_FAIL`, 0 renderer errors, Price 266/53 ms;
+  state restored Regex 2 files and settings byte-identical. No full parity
+  claim.
 
 ## Release 1.1.16 — PoE2 Spirit, Block chance, Runic Ward and Reload Time
 

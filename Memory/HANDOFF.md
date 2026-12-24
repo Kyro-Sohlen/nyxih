@@ -1,9 +1,15 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.1.16** — published 2026-12-24 01:19:54 UTC; release commit **`5f1ed515`**, annotated tag **`v1.1.16`**. CI run **51480388375** succeeded.
-**Published assets:** `Nyxih-1.1.16-setup.exe` **183,145,288 bytes**, `Nyxih-1.1.16-portable.exe` **166,661,694 bytes**, blockmap 192,504, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.16>.
-**Installed app:** **1.1.16.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.16-setup.exe` (183,130,369 bytes). Fresh-profile smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 257/52 ms; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.1.17** — published 2026-12-24 01:32:52 UTC; release commit **`a5ef421b`**, annotated tag **`v1.1.17`**. CI run **51482542899** succeeded.
+**Published assets:** `Nyxih-1.1.17-setup.exe` **183,145,558 bytes**, `Nyxih-1.1.17-portable.exe` **166,660,965 bytes**, blockmap 192,474, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.17>.
+**Installed app:** **1.1.17.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.17-setup.exe` (183,130,597 bytes). Fresh-profile smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 266/53 ms; state restored, Regex byte-identical.
+
+## 2026-12-24 — Release 1.1.17: classless Meta Skill Gem parsing
+
+- Parser: `Rarity: Gem` with no Item Class is inferred as `Meta Skill Gems` (including classless detection), parsed as gem so `Level:` becomes gemLevel; mod parsing skipped for classless gem so instruction paragraphs don't become mods. This makes price category gem.metagem. Fixture regression added.
+- Limits: old EE2 Mirage Archer fixture no longer exists in current matrix/trade data; parse regression only, live price query not validated.
+- **Verified:** 791/791 tests, audit 129/129, validate 2/31 warnings, live 9517/9517 + 18459/18459 zero gaps; CI 51482542899 success; setup 183,145,558 hash matches latest.yml; local 183,130,597 installed 1.1.17.0; packaged item-parser match; smoke first try `SMOKE_OK`, 0 renderer errors; state restored.
 
 ## 2026-12-24 — Release 1.1.16: PoE2 property labels
 
