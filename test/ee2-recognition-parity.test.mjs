@@ -1025,6 +1025,32 @@ test('all-element resistance minimum uses all-res rolls plus the lowest individu
   );
 });
 
+test('local stat twins feed their pseudo totals after stripping the Local suffix', () => {
+  const stats = {
+    byId: new Map([
+      ['pseudo.pseudo_total_energy_shield', { text: '+# total maximum Energy Shield' }]
+    ])
+  };
+  const stat = {
+    id: 'explicit.stat_es_local',
+    text: '+# to maximum Energy Shield (Local)',
+    type: 'explicit'
+  };
+  const [group] = groupFilters(
+    [
+      {
+        mod: { text: '+32 to maximum Energy Shield (Local)', values: [32], type: 'explicit' },
+        stat
+      }
+    ],
+    stats,
+    { game: 'poe2' }
+  );
+  assert.equal(group.id, 'pseudo.pseudo_total_energy_shield');
+  assert.equal(group.pseudo, true);
+  assert.equal(group.roll, 32);
+});
+
 test('EE2 negated alternate wordings resolve with negative rolls', () => {
   const cases = [
     ['enchant', 'enchant.stat_762600725', '# Life gained when you Block', 'Lose 10 Life when you Block'],

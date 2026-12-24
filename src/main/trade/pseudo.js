@@ -71,7 +71,7 @@ const POE1_ONLY_PSEUDO = new Set([
 const EXCLUDED_FROM_PSEUDO = /exposure|enemies|monsters|minions/i;
 
 function pseudoFor(statText, game = 'poe1') {
-  const text = String(statText || '');
+  const text = String(statText || '').replace(/\s*\(Local\)\s*$/i, '');
   if (EXCLUDED_FROM_PSEUDO.test(text)) return null;
   for (const rule of PSEUDO_RULES) {
     if (POE1_ONLY_PSEUDO.has(rule.id) && game !== 'poe1') continue;
@@ -111,7 +111,7 @@ function attributePseudoContributions(statText) {
  * may have no primary contributor (e.g. all-res also feeds total chaos).
  */
 function secondaryPseudoContributions(statText, game = 'poe2') {
-  const text = String(statText || '').trim();
+  const text = String(statText || '').trim().replace(/\s*\(Local\)\s*$/i, '');
   if (EXCLUDED_FROM_PSEUDO.test(text)) return [];
   const primary = pseudoFor(text, game);
   const contributions = [];

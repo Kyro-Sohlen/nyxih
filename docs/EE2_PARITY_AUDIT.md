@@ -364,6 +364,12 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   implicit unticked); updated that regression. The Variant/fixedStats half of
   APT's unique preset classification remains open. Suite 800.
 
+- **Local-twin pseudo matching (pending post-1.0.1201 batch):** pseudo lookup
+  and secondary contributions now strip a trailing `(Local)` before matching.
+  Local increased Energy Shield/defence twins therefore feed their pseudo
+  totals (single `+32 to maximum Energy Shield (Local)` → total Energy Shield
+  32); a regression was added. Suite 801.
+
 ## Open parity gaps after this audit
 
 - **PoE2 default selection now follows the reference exact policy for
