@@ -1,5 +1,22 @@
 # Changelog
 
+## Release 1.0.1220 — use PoB's actual single-arc connector images
+
+- **Root cause found:** PoB does not use 3_29's `line-3.png` for connectors.
+  Comparing the images showed the 3_29 atlas `Orbit3Normal` has three
+  concentric arcs, while the single-arc image PoB's font uses is the legacy
+  `TreeData/Orbit3Normal.png`. PoB's `tree.assets` still has those 3_19
+  connector images (with real sizes e.g. 131, 327, 736×16), and BuildArc uses
+  them. Our 3_29 atlas math and homography experiments were both based on the
+  wrong artwork.
+- **Fix:** manifest builder now copies all 21 legacy connector PNGs and records
+  their actual dimensions as `legacyConnectors`; `treeArtFilesFor` loads them;
+  `buildPoe1TexturedConnectors` uses their true dimensions and the affine
+  `drawTreeArtTexturedQuad` path. 3_29 atlas remains for node/mastery art.
+  Source capture (`poe1-tree-pob-legacy-png.png`) now matches PoB's single
+  curved line look and arcs meet nodes.
+- **Verification:** pending final smoke/CI/release record.
+
 ## Release 1.0.1219 — PoE1 connector hotfix (reverts wrong 1.0.1218 mapping)
 
 - **Correction:** 1.0.1218's homography was wrong for PoB1 connectors and

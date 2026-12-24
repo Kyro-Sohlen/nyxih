@@ -1139,6 +1139,11 @@ function treeArtFilesFor(build, manifest) {
   for (const connector of Object.values(manifest?.connectorAssets || {})) {
     if (connector?.file && !files.includes(connector.file)) files.push(connector.file);
   }
+  if (game === 'poe1') {
+    for (const connector of Object.values(manifest?.legacyConnectors || {})) {
+      if (connector?.file && !files.includes(connector.file)) files.push(connector.file);
+    }
+  }
   return files;
 }
 
@@ -1958,8 +1963,13 @@ function wireTreeArt(build) {
   for (const definition of Object.values(art.connectorAssets || {})) {
     if (definition?.file) connectorImages[definition.file] = imageFor(definition.file);
   }
+  if (isPoe1) {
+    for (const [name, definition] of Object.entries(art.legacyConnectors || {})) {
+      if (definition?.file) connectorImages[name] = imageFor(definition.file);
+    }
+  }
   let connectorRenders = isPoe1
-    ? buildPoe1TexturedConnectors(tree, art, allocated, imagesBySheet, mapX, mapY)
+    ? buildPoe1TexturedConnectors(tree, art, allocated, connectorImages, mapX, mapY)
     : buildPoe2TexturedConnectors(tree, art, allocated, connectorImages, mapX, mapY);
   {
     // Hide connector quads belonging to other-class ascendancy subgraphs too;
@@ -2334,25 +2344,13 @@ function buildPoe2TexturedConnectors(tree, art, allocated, images, mapX, mapY) {
 }
 
 function buildPoe1TexturedConnectors(tree, art, allocated, images, mapX, mapY) {
-  const sheet = art.sheets?.line;
-  const image = images.line;
-  if (!sheet?.sprites || !image) return [];
-  const sprites = sheet.sprites;
-  // PoB1's BuildArc/BuildConnector reads self.assets, whose legacy
-  // individual connector PNGs are still loaded for 3_29. LoadImage sets
-  // their width/height to the actual bitmap size (131 for Orbit3Normal,
-  // 327 for Orbit6Normal, 736x16 for LineConnector), which differs from
-  // the downsampled 3_29 atlas rectangles. Using the atlas rect sizes
-  // shifts every arc endpoint away from its nodes.
-  const poe1LegacyConnectorSize = {
-    Orbit1Normal: 34, Orbit1Active: 40,
-    Orbit2Normal: 64, Orbit2Active: 71,
-    Orbit3Normal: 131, Orbit3Active: 137,
-    Orbit4Normal: 191, Orbit4Active: 198,
-    Orbit5Normal: 256, Orbit5Active: 262,
-    Orbit6Normal: 327, Orbit6Active: 333,
-    LineConnectorNormal: 736, LineConnectorActive: 736
-  };
+  // Follow PoB's BuildArc/BuildConnector exactly: these are its legacy
+  // single-arc individual connector images, not the multi-arc 3_29 line
+  // atlas. `width`/`height` are the actual PNG dimensions PoB's LoadImage
+  // assigns. The 3_29 atlas Orbit3Normal contains three arcs at a different
+  // scale and does not meet the nodes at PoB's quad positions.
+  const legacy = art.legacyConnectors;
+  if (!legacy) return [];
   const angleOf = (node) =>
     orbitAngleRadians(tree.skillsPerOrbit?.[node[9]] || 1, node[10]);
   const toMapped = (verts) => [
@@ -2393,11 +2391,13 @@ function buildPoe1TexturedConnectors(tree, art, allocated, images, mapX, mapY) {
         }
         arcs.push({ angle: primaryAngle, mirrored: false });
         for (const part of arcs) {
-          const sprite = sprites[`Orbit${first[9]}${state}`] || sprites[`Orbit${first[9]}Normal`];
-          if (!sprite) continue;
+          const artName = `Orbit${first[9]}${state}`;
+          const definition = legacy[artName] || legacy[`Orbit${first[9]}Normal`];
+          const image = images[artName] || images[`Orbit${first[9]}Normal`];
+          if (!definition || !image) continue;
           const clipAngle = Math.PI / 4 - part.angle / 2;
           const p = 1 - Math.max(Math.tan(clipAngle), 0);
-          const size = (poe1LegacyConnectorSize[`Orbit${first[9]}${state}`] || sprite[2]) * 2 * 1.33;
+          const size = definition.width * 2 * 1.33;
           let angle = a1 - clipAngle;
           if (part.mirrored) angle += part.angle;
           const ox = size * Math.SQRT2 * Math.sin(angle + Math.PI / 4);
@@ -2416,28 +2416,28 @@ function buildPoe1TexturedConnectors(tree, art, allocated, images, mapX, mapY) {
             verts[6] = tx; verts[7] = ty;
           }
           out.push({
-            image, state, from: Number(fromHash), to: Number(toHash), sprite, c: [1, 1, 0, p, 0, 0, p, 0],
+            image, state, from: Number(fromHash), to: Number(toHash), c: [1, 1, 0, p, 0, 0, p, 0],
             verts: toMapped(verts)
           });
         }
         continue;
       }
     }
-    const normal = sprites.LineConnectorNormal;
-    const active = sprites.LineConnectorActive;
-    const use = state === 'Active' && active ? active : normal;
-    if (!normal || !use) continue;
+    const normal = legacy.LineConnectorNormal;
+    const artName = state === 'Active' && legacy.LineConnectorActive ? 'LineConnectorActive' : 'LineConnectorNormal';
+    const image = images[artName] || images.LineConnectorNormal;
+    if (!normal || !image) continue;
     const vx = node2[1] - node1[1];
     const vy = node2[2] - node1[2];
     const dist = Math.hypot(vx, vy);
     if (!dist) continue;
-    const thickness = 16 * 1.33;
+    const thickness = normal.height * 1.33;
     const k = thickness / dist;
     const nx = vx * k;
     const ny = vy * k;
-    const endS = dist / (736 * 1.33);
+    const endS = dist / (normal.width * 1.33);
     out.push({
-      image, state, from: Number(fromHash), to: Number(toHash), sprite: use,
+      image, state, from: Number(fromHash), to: Number(toHash),
       c: [0, 1, 0, 0, endS, 0, endS, 1],
       verts: toMapped([
         node1[1] - ny, node1[2] + nx, node1[1] + ny, node1[2] - nx,

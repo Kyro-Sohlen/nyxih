@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1220
+
+Released 2026-12-24.
+
+- **PoE1 connector art fixed properly:** switched to PoB's actual connector images — the individual single-arc legacy PNGs (`Orbit1..6` + `LineConnector`). The 3_29 `line-3.png` atlas contains a different multi-arc design that PoB does not use and was never going to align.
+
 ## Status: 1.0.1219
 
 Released 2026-12-24.

@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1219 (2026-12-24)
+**Status:** current as of 1.0.1220 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1220 highlights (2026-12-24)
+
+- **PoE1 connector renderer matches PoB:** PoB draws single-arc connector images from `TreeData/Orbit*.png` and `TreeData/LineConnector*.png` (21 legacy images), not the 3_29 multi-arc `line-3.png` atlas. The manifest now bundles those images and `buildPoe1TexturedConnectors` uses their actual widths/heights with PoB's affine quad math, so connectors visually match PoB.
 
 ## 1.0.1219 highlights (2026-12-24)
 

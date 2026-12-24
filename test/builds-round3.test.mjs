@@ -22,6 +22,12 @@ test('PoE1 ships the full PoB/GGG passive tree design: art sheets, class backgro
     assert.ok(fs.existsSync(file) && fs.statSync(file).size > 1000, `${sheet} art file exists`);
   }
   assert.ok(Object.keys(art.sheets).filter((name) => /bloodline/i.test(name)).length >= 10, 'alternate bloodline portraits');
+  assert.equal(Object.keys(art.legacyConnectors || {}).length, 21, 'PoB1 legacy single-arc connector images');
+  assert.deepEqual(
+    [art.legacyConnectors.Orbit3Normal.width, art.legacyConnectors.Orbit6Normal.width, art.legacyConnectors.LineConnectorNormal.width],
+    [131, 327, 736],
+    'connector geometry uses PoB legacy PNG sizes, not 3_29 line-atlas rect sizes'
+  );
   assert.ok(art.sheets.ascendancy.sprites.ClassesOccultist, 'selected ascendancy portrait is mapped');
   assert.ok(art.sheets.ascendancy.sprites.ClassesAscendant);
   for (const cls of ['marauder', 'ranger', 'witch', 'duelist', 'templar', 'shadow']) {

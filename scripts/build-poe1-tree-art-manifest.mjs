@@ -89,6 +89,31 @@ for (const definition of Object.values(classBackgrounds)) {
   fs.copyFileSync(source, path.join(outDir, definition.file));
 }
 
+// PoB's BuildArc/BuildConnector read these individual legacy connector
+// images from self.assets (loaded from TreeData/3_19/Assets.lua and cached
+// in the TreeData root). The 3_29 `line-3.png` atlas is a different,
+// multi-arc design that PoB does not use for these quads. Keep the exact
+// legacy single-arc images and their actual pixel sizes.
+function pngDimensions(file) {
+  const header = fs.readFileSync(file);
+  if (header.toString('ascii', 1, 4) !== 'PNG') throw new Error(`Not a PNG: ${file}`);
+  return { width: header.readUInt32BE(16), height: header.readUInt32BE(20) };
+}
+const legacyConnectors = {};
+for (const state of ['Normal', 'Intermediate', 'Active']) {
+  for (const type of ['LineConnector', ...Array.from({ length: 6 }, (_, i) => `Orbit${i + 1}`)]) {
+    const name = type + state;
+    const source = path.join(pobRoot, `${name}.png`);
+    if (!fs.existsSync(source)) {
+      console.error(`Missing PoB1 legacy connector ${source}`);
+      process.exit(1);
+    }
+    const file = `${name}.png`;
+    fs.copyFileSync(source, path.join(outDir, file));
+    legacyConnectors[name] = { file, ...pngDimensions(source) };
+  }
+}
+
 // PoB's alternate_ascendancies title -> id aliases (e.g. "Chaos Bloodline"
 // -> "Trialmaster"); normal ascendancy ids are already their own sprite keys.
 const treeLua = fs.readFileSync(path.join(srcDir, 'tree.lua'), 'utf8');
@@ -101,6 +126,7 @@ for (const item of altChunk.matchAll(/\["id"\]= "([^"]+)",\s*\["name"\]= "([^"]+
 const manifest = {
   source: `Path of Building Community TreeData ${version} (GGG PoE1 official art)`,
   sheets,
+  legacyConnectors,
   classBackgrounds,
   ascendancyAliases
 };
