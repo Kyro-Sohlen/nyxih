@@ -48,6 +48,14 @@ const POSITIVE_WORDING_PATTERNS = require('./positive-wording-aliases.json').map
   }
 );
 
+// EE2's stats.ndjson picks one option ID when GGG publishes several same-text
+// optionized entries. These are the unambiguous allocation collisions in the
+// current PoE2 trade dictionary (the other option IDs are legacy duplicates).
+const OPTIONIZED_STAT_PREFERENCE = new Map([
+  ['allocates strike true', '45177'],
+  ['allocates devastation', '48006']
+]);
+
 /** Offline aliases generated from PoB mods + the trade stat table. */
 function loadAliases() {
   if (aliasesCache) return aliasesCache;
@@ -918,6 +926,16 @@ function resolveMod(mod, index, prefer = null, options = {}) {
       }
     }
     if (!hit) hit = candidates[0];
+    const optionId = OPTIONIZED_STAT_PREFERENCE.get(normalizeText(hit.text));
+    if (optionId) {
+      const optionHit = candidates.find(
+        (entry) => entry.type === hit.type && String(entry.id).endsWith(`|${optionId}`)
+      );
+      if (optionHit) {
+        hit = optionHit;
+        resolvedByContext = true;
+      }
+    }
     const alternatives = [
       ...new Set(
         candidates

@@ -323,6 +323,26 @@ test('same-text duplicate official stat ids are OR-merged instead of arbitrarily
   assert.deepEqual(group.value, { min: 1 });
 });
 
+test('same-text optionized allocations pick the EE2 option ID instead of OR-merging duplicates', () => {
+  for (const [text, optionId] of [
+    ['Allocates Strike True', '45177'],
+    ['Allocates Devastation', '48006']
+  ]) {
+    const index = buildIndex([
+      {
+        id: 'explicit',
+        entries: [
+          { id: `explicit.stat_2954116742|${optionId === '45177' ? '19183' : '1155'}`, text },
+          { id: `explicit.stat_2954116742|${optionId}`, text }
+        ]
+      }
+    ]).byText;
+    const stat = resolveMod({ text, type: 'explicit' }, index, 'explicit', { game: 'poe2' });
+    assert.equal(stat.id, `explicit.stat_2954116742|${optionId}`, text);
+    assert.equal(stat.alternatives, undefined, `${text}: selected option is not OR-merged`);
+  }
+});
+
 test('worded fixed values resolve to their official 100% chance stats', () => {
   const index = buildIndex([
     {

@@ -251,8 +251,13 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   implemented; Nyxih only has the generic total-elemental sum.~~ — exposed as
   secondary pseudo totals in the 1.0.1201 batch. The all-element
   minimum pseudo follows in that batch too.
-- Same-text optionized entries are OR-merged; EE2 selects the parsed option
-  (`tradeId|option.value`) for allocations and same-text level options.
+- ~~Same-text optionized entries are OR-merged; EE2 selects the parsed option
+  (`tradeId|option.value`) for allocations and same-text level options.~~ —
+  post-1.0.1202: the two unambiguous PoE2 allocation collisions (`Allocates
+  Strike True` → `|45177`, `Allocates Devastation` → `|48006`) now choose the
+  EE2 option ID instead of OR-merging the legacy duplicate. Same-text level
+  options (values 160/161 etc.) and one PoE1 curse-effect duplicate still
+  OR-merge because both official IDs share the same printed text.
 - Rare/magic roll defaults still use Nyxih's 5% headroom/high-roll-to-exact
   policy; EE2 uses 2% of the roll and band-relative rules.
 - ~~PoE2 property labels `Spirit:`, `Block chance:`, `Runic Ward:` and
