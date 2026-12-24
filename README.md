@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1207
+
+Released 2026-12-24.
+
+- **Signed modifier hotfix:** `Require 3 fewer enemies to be Surrounded` becomes `-3` with bounds `-4…-2` and default `min:-3, max:null`; clearing any automatic max now persists. Tests 821/821.
+
 ## Status: 1.0.1206
 
 Released 2026-12-24.

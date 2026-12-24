@@ -1,5 +1,17 @@
 # Changelog
 
+## Release 1.0.1207 — signed Surround wording and clearable max bounds
+
+- **Fixed:** negated worded mods now replace the parser’s positive printed
+  value and invert its bounds. `Require 3(4-2) fewer enemies to be Surrounded`
+  now produces roll `-3`, bounds `-4…-2`, default `min:-3`, `max:null`, and
+  serializes as `value:{min:-3}` — matching EE2’s negated matcher.
+- **Fixed:** clearing an automatically suggested max now stores an explicit
+  unlimited sentinel instead of deleting the state. The server keeps the max
+  empty instead of restoring the automatic corrupted-unique cap; typed max
+  values still win.
+- Added a regression for the signed query and clear-max behavior; suite **821**.
+
 ## Release 1.0.1206 — unusable-item warning parser hotfix
 
 - **Fixed:** the PoE2 clipboard line `You cannot use this item. Its stats will be ignored`
