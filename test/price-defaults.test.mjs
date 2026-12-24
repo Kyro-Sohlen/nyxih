@@ -108,7 +108,7 @@ test('basic rune stats are not default-ticked; high-tier runes and soul cores ar
   assert.equal(defaultRuneAllowed(normal), true);
 });
 
-test('example PoE2 dagger uses Tier 1-2 explicit defaults and skips the basic rune stat', () => {
+test('example PoE2 dagger ticks valuable rolls regardless of tier and skips the basic rune stat', () => {
   const groups = [
     group('rune-low', 'Adds # to # Lightning Damage', {
       roll: 5,
@@ -150,15 +150,18 @@ test('example PoE2 dagger uses Tier 1-2 explicit defaults and skips the basic ru
   ];
   const item = { itemClass: 'Daggers', baseType: 'Skinning Knife', rarity: 'rare' };
   const selected = new Set(selectRareDefaultIds(groups, item));
-  for (const id of ['ele-attacks', 'adds-phys', 'inc-phys', 'attack-speed', 'accuracy', 'life-hit']) {
-    assert.equal(selected.has(id), false, `${id} is below Tier 2 and no longer default-ticked`);
+  for (const id of ['ele-attacks', 'inc-phys', 'attack-speed']) {
+    assert.equal(selected.has(id), true, `${id} is a valuable roll and is default-ticked regardless of tier`);
+  }
+  for (const id of ['adds-phys', 'accuracy', 'life-hit']) {
+    assert.equal(selected.has(id), false, `${id} is not a valuable-roll default on a weapon`);
   }
   assert.equal(selected.has('rune-low'), false, 'basic rune stat');
   // The low rune is excluded from the scored defaults too.
   assert.equal(defaultEnabledIds(groups, item, 4).includes('rune-low'), false);
 });
 
-test('PoE2 pseudo-preset defaults leave raw explicit stats unticked regardless of tier', () => {
+test('PoE2 pseudo-preset defaults tick valuable raw explicit rolls regardless of tier', () => {
   const groups = [
     group('inc-phys', '#% increased Physical Damage', { tier: 7, roll: 60, bounds: { min: 55, max: 64 } }),
     group('adds-phys', 'Adds # to # Physical Damage', { tier: 7, roll: 8, bounds: { min: 5.5, max: 8.5 } }),
@@ -194,7 +197,8 @@ test('PoE2 pseudo-preset defaults leave raw explicit stats unticked regardless o
     'melee-level',
     'spell-level'
   ]) {
-    assert.equal(selected.has(id), false, `${id} is below Tier 2 and not default-ticked`);
+    const expected = ['inc-phys', 'crit', 'speed', 'melee-level', 'spell-level'].includes(id);
+    assert.equal(selected.has(id), expected, `${id} ${expected ? 'is' : 'is not'} a valuable-roll default`);
   }
   for (const id of ['mana', 'stun']) {
     assert.equal(selected.has(id), false, `${id} stays excluded even at Tier 2`);
@@ -202,7 +206,7 @@ test('PoE2 pseudo-preset defaults leave raw explicit stats unticked regardless o
   assert.equal(selected.has('strength'), false, 'T2 Strength is raw explicit and stays unticked');
 });
 
-test('PoE2 pseudo-preset defaults do not tick raw leech or life rows', () => {
+test('PoE2 pseudo-preset defaults tick raw life but not leech or mana rows', () => {
   const groups = [
     group('leech-mana', 'Leech #% of Physical Attack Damage as Mana', { tier: 1, roll: 6.85 }),
     group('leech-life', 'Leech #% of Physical Attack Damage as Life', { tier: 8, roll: 2.5 }),
@@ -216,7 +220,7 @@ test('PoE2 pseudo-preset defaults do not tick raw leech or life rows', () => {
   assert.equal(selected.has('leech-life'), false, 'Tier 8 leech is not auto-ticked');
   assert.equal(selected.has('leech-mana-tier7'), false, 'Tier 7 leech is not auto-ticked');
   assert.equal(selected.has('mana'), false, 'generic mana stays excluded');
-  assert.equal(selected.has('life'), false, 'raw life stays unticked in the pseudo preset');
+  assert.equal(selected.has('life'), true, 'the raw maximum Life roll is valuable and default-ticked');
 });
 
 test('reference defaults enable only the always-on pseudo totals, not every contributing pseudo', () => {
@@ -310,7 +314,7 @@ test('PoE1/PoE2 defaults tick total Chaos Resistance with crafted/augment except
   );
 });
 
-test('APT PoE1 rare defaults tick pseudo totals, not explicit or ordinary implicit rows', () => {
+test('APT PoE1 rare defaults tick valuable explicit rolls alongside pseudo totals but not ordinary implicits', () => {
   const item = { itemClass: 'Rings', baseType: 'Amethyst Ring', rarity: 'rare', game: 'poe1' };
   const groups = [
     {
@@ -337,13 +341,13 @@ test('APT PoE1 rare defaults tick pseudo totals, not explicit or ordinary implic
     }
   ];
   const selected = new Set(selectRareDefaultIds(groups, item));
-  assert.equal(selected.has('explicit.stat_life'), false);
+  assert.equal(selected.has('explicit.stat_life'), true);
   assert.equal(selected.has('implicit.stat_res'), false);
   assert.equal(selected.has('pseudo.pseudo_total_life'), true);
   assert.equal(selected.has('pseudo.pseudo_total_elemental_resistance'), true);
 });
 
-test('PoE2 pseudo-preset defaults leave crafted, desecrated and ordinary explicit rows unticked', () => {
+test('PoE2 pseudo-preset defaults leave crafted/desecrated rows unticked but tick ordinary valuable explicit rows', () => {
   const item = { itemClass: 'Rings', baseType: 'Iron Ring', rarity: 'rare', game: 'poe2' };
   const crafted = group('crafted.stat_983749596', '#% increased maximum Life', {
     roll: 12,
@@ -361,7 +365,7 @@ test('PoE2 pseudo-preset defaults leave crafted, desecrated and ordinary explici
   const selected = new Set(selectRareDefaultIds([crafted, desecrated, explicit], item));
   assert.equal(selected.has(crafted.key || crafted.id), false);
   assert.equal(selected.has(desecrated.key || desecrated.id), false);
-  assert.equal(selected.has(explicit.key || explicit.id), false);
+  assert.equal(selected.has(explicit.key || explicit.id), true);
 });
 
 test('metadata-less PoE1 uniques tick all explicit rows when more than three are visible', () => {
@@ -413,7 +417,7 @@ test('movement speed pseudo defaults on except when its only source is implicit'
   );
 });
 
-test('PoE2 active pseudo preset keeps pseudo, optionized and max-level skill rows enabled', () => {
+test('PoE2 active pseudo preset keeps pseudo, optionized, valuable explicit and max-level skill rows enabled', () => {
   const item = { itemClass: 'Rings', baseType: 'Iron Ring', rarity: 'rare', game: 'poe2' };
   const groups = [
     group('explicit-tier2', '+# to maximum Life', { tier: 2, roll: 50 }),
@@ -441,7 +445,7 @@ test('PoE2 active pseudo preset keeps pseudo, optionized and max-level skill row
     })
   ];
   const selected = new Set(selectRareDefaultIds(groups, item));
-  assert.equal(selected.has('explicit-tier2'), false);
+  assert.equal(selected.has('explicit-tier2'), true);
   assert.equal(selected.has('pseudo.pseudo_total_life'), true);
   assert.equal(selected.has('enchant.stat_option|42'), true);
   assert.equal(selected.has('skill.chaosbolt'), true);
@@ -509,8 +513,8 @@ test('PoE2 pseudo-preset defaults leave raw local and global explicit rows untic
   assert.equal(selected.has('inc-es'), false, 'local increased Energy Shield is covered by the property');
   assert.equal(selected.has('flat-es'), false, 'local flat Energy Shield is covered by the property');
   assert.equal(selected.has('rune-es'), false, 'a local defence rune is covered by the property');
-  assert.equal(selected.has('life'), false);
-  assert.equal(selected.has('chaos'), false);
+  assert.equal(selected.has('life'), true);
+  assert.equal(selected.has('chaos'), true);
 
   // The same increased Energy Shield roll is a global, price-relevant stat on
   // jewellery (no defence property row), so it stays eligible there.
@@ -716,4 +720,24 @@ test('inferred unique property bounds clamp the 5% headroom to [band floor, roll
   assert.equal(filters[0].min, 90);
   assert.equal(filters[0].max, null);
   assert.deepEqual(filters[0].bounds, { roll: 90, min: 90, max: 100 });
+});
+
+test('valuable-roll defaults include DoT modifiers and added damage on armour', () => {
+  const ring = { itemClass: 'Rings', baseType: 'Iron Ring', rarity: 'rare', game: 'poe2' };
+  const ringGroups = [
+    group('dot-multiplier', '#% to Damage over Time Multiplier', { tier: 7, roll: 12 }),
+    group('increased-dot', '#% increased Damage over Time', { tier: 8, roll: 10 }),
+    group('burning', '#% increased Burning Damage', { tier: 8, roll: 20 }),
+    group('poison', '#% increased Poison Damage', { tier: 8, roll: 20 })
+  ];
+  const selected = new Set(selectRareDefaultIds(ringGroups, ring));
+  for (const id of ['dot-multiplier', 'increased-dot', 'burning', 'poison']) {
+    assert.equal(selected.has(id), true, `${id} is a valuable DoT roll regardless of tier`);
+  }
+  const armour = { itemClass: 'Helmets', baseType: 'Ancestral Tiara', rarity: 'rare', game: 'poe2' };
+  const added = group('added-fire', 'Adds # to # Fire Damage', { tier: 8, roll: 15 });
+  assert.equal(new Set(selectRareDefaultIds([added], armour)).has('added-fire'), true,
+    'added damage is default-ticked on armour');
+  assert.equal(new Set(selectRareDefaultIds([added], ring)).has('added-fire'), false,
+    'weapon added damage exclusion is unchanged');
 });

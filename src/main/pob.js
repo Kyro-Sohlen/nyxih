@@ -97,6 +97,102 @@ function parsePoeNinjaUrl(input) {
   return { game: 'poe2', league, account, name, url: url.href };
 }
 
+const MOBALYTICS_ORIGIN = 'https://mobalytics.gg';
+const MOBALYTICS_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Accept public Mobalytics build guides for either game. */
+function parseMobalyticsUrl(input) {
+  let url;
+  try {
+    url = new URL(String(input || '').trim());
+  } catch {
+    return null;
+  }
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+  if (url.hostname !== 'mobalytics.gg' && url.hostname !== 'www.mobalytics.gg') return null;
+  const parts = url.pathname.split('/').filter(Boolean).map((part) => {
+    try { return decodeURIComponent(part); } catch { return part; }
+  });
+  const gamePath = String(parts[0] || '').toLowerCase();
+  const game = gamePath === 'poe' || gamePath === 'poe-1' || gamePath === 'poe1' ? 'poe1'
+    : gamePath === 'poe-2' || gamePath === 'poe2' ? 'poe2' : '';
+  if (!game) return null;
+  let key = '';
+  if (parts[1] === 'builds' && parts[2]) key = parts[2];
+  else if (parts[1] === 'profile' && parts[3] === 'builds' && parts[4]) key = parts[4];
+  if (!key) return null;
+  if (MOBALYTICS_UUID.test(key)) {
+    return { game, kind: 'id', id: key.toLowerCase(), url: url.href };
+  }
+  if (!/^[A-Za-z0-9][A-Za-z0-9_-]{0,150}$/.test(key)) return null;
+  return { game, kind: 'slug', slug: key, url: url.href };
+}
+
+function mobalyticsDocumentRequest(ref) {
+  const root = ref.game === 'poe1' ? 'poe' : 'poe2';
+  const type = ref.game === 'poe1' ? 'PoeUserGeneratedDocument' : 'Poe2UserGeneratedDocument';
+  const inputType = ref.game === 'poe1' ? 'PoeUserGeneratedDocumentInputBy' : 'Poe2UserGeneratedDocumentInputBy';
+  const field = ref.kind === 'id' ? 'userGeneratedDocumentById' : 'userGeneratedDocumentBySlug';
+  const input = ref.kind === 'id' ? { id: ref.id } : { slug: ref.slug, type: 'builds' };
+  const inputTypeName = `${inputType}${ref.kind === 'id' ? 'Id' : 'Slug'}!`;
+  const query =
+    `query NyxihMobalyticsBuild($input: ${inputTypeName}) { ` +
+    `${root} { documents { ${field}(input: $input) { error errorMessage ` +
+    `data { ... on ${type} { id author { name } data { name pobCode } } } } } } }`;
+  return { query, variables: { input } };
+}
+
+async function fetchMobalyticsPob(ref, { fetchImpl = globalThis.fetch } = {}) {
+  if (typeof fetchImpl !== 'function') {
+    return { ok: false, message: 'This app cannot fetch Mobalytics links in this environment.' };
+  }
+  const { query, variables } = mobalyticsDocumentRequest(ref);
+  try {
+    const response = await fetchImpl(
+      `${MOBALYTICS_ORIGIN}/api/${ref.game === 'poe1' ? 'poe' : 'poe-2'}/v1/graphql/query`,
+      {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          'User-Agent': `Nyxih/${APP_VERSION} (Path of Exile companion; +https://github.com/Kyro-Sohlen/nyxih)`
+        },
+        body: JSON.stringify({ operationName: 'NyxihMobalyticsBuild', query, variables })
+      }
+    );
+    if (!response || !response.ok) {
+      return { ok: false, message: `Mobalytics returned ${response ? response.status : 'no response'} for that build.` };
+    }
+    const payload = await response.json();
+    if (Array.isArray(payload?.errors) && payload.errors.length) {
+      return { ok: false, message: `Mobalytics could not return that build: ${payload.errors[0]?.message || 'GraphQL error'}` };
+    }
+    const field = ref.kind === 'id' ? 'userGeneratedDocumentById' : 'userGeneratedDocumentBySlug';
+    const container = payload?.data?.[ref.game === 'poe1' ? 'poe' : 'poe2']?.documents?.[field];
+    if (!container || container.error) {
+      return { ok: false, message: 'Mobalytics could not open that build. It may be private or removed.' };
+    }
+    const doc = container.data;
+    const data = doc?.data || {};
+    const code = String(data.pobCode || '').trim();
+    if (!code) {
+      return { ok: false, message: 'This Mobalytics guide has no Path of Building export for its main build variant.' };
+    }
+    if (code.length > MAX_CODE_LENGTH) return { ok: false, message: 'The Mobalytics build code is too large.' };
+    const decoded = decodePobCode(code);
+    if (!decoded.ok) return decoded;
+    return {
+      ...decoded,
+      source: 'mobalytics',
+      url: ref.url,
+      name: typeof data.name === 'string' ? data.name : '',
+      game: ref.game
+    };
+  } catch (error) {
+    return { ok: false, message: `Could not fetch Mobalytics: ${error?.message || 'network error'}` };
+  }
+}
+
 function poeNinjaHeaders() {
   return {
     Accept: 'application/json',
@@ -433,6 +529,12 @@ async function decodePobInput(input, { fetchImpl = globalThis.fetch } = {}) {
     return { ok: false, message: 'Paste a poe.ninja PoE2 character page link (…/poe2/builds/<league>/character/<account>/<name> or …/poe2/profile/<account>/<league>/character/<name>).' };
   }
 
+  const mobalyticsRef = parseMobalyticsUrl(text);
+  if (mobalyticsRef) return await fetchMobalyticsPob(mobalyticsRef, { fetchImpl });
+  if (/^https?:\/\/(?:www\.)?mobalytics\.gg(?:\/|$)/i.test(text)) {
+    return { ok: false, message: 'Paste a public Mobalytics Path of Exile 1 or Path of Exile 2 build guide link.' };
+  }
+
   const slug = parsePobbSlug(text);
   if (slug) {
     if (typeof fetchImpl !== 'function') {
@@ -648,6 +750,8 @@ module.exports = {
   parsePobbSlug,
   parsePoeNinjaUrl,
   fetchPoeNinjaPob,
+  parseMobalyticsUrl,
+  fetchMobalyticsPob,
   decodePobCode,
   decodeSolvedCode,
   parseSolvedExileUrl,

@@ -2796,6 +2796,30 @@ function defaultStatExcluded(group, item = null) {
   return false;
 }
 
+// Price-check defaults should highlight rolls that change an item's value,
+// not require a specific affix tier. A low tier with a useful stat family is
+// still worth constraining; tier labels remain visible for context only.
+const DEFAULT_VALUE_ROLL_WORDS = [
+  /\b(?:increased|more)\b.*\bdamage\b/i,
+  /\bdamage over time\b/i,
+  /\+\s*(?:\d+|#)%?\s*to (?:all )?level of .*\b(?:skills?|gems?)\b/i,
+  /\bCrit(?:ical)?\b.*\b(?:Chance|Multiplier|Damage Bonus)\b/i,
+  /\bmaximum life\b/i,
+  /\bresistance\b/i,
+  /\battack speed\b/i,
+  /\bcast speed\b/i
+];
+
+function isValuableDefaultRoll(group, item = {}) {
+  const mods = Array.isArray(group?.mods) ? group.mods : [];
+  if (!mods.some((mod) => mod.type === 'explicit')) return false;
+  if (mods.some((mod) => ['implicit', 'crafted', 'enchant', 'rune'].includes(mod.type))) return false;
+  const text = String(group?.text || '');
+  if (DEFAULT_VALUE_ROLL_WORDS.some((pattern) => pattern.test(text))) return true;
+  const armour = /armour|body armour|helmet|gloves|boots|shield|focus/i.test(String(item?.itemClass || ''));
+  return armour && /\badds\b.*\bdamage\b/i.test(text);
+}
+
 function defaultEnabledIds(grouped, item = {}, limit = 4) {
   const archetype = archetypeFor(item);
   const scored = grouped
@@ -2882,6 +2906,7 @@ function selectRareDefaultIds(
     if (item.rarity !== 'unique') {
       // EE2 optionized stats (tradeId|N) stay enabled in the pseudo preset.
       if (String(group.id || '').includes('|')) selected.add(id);
+      else if (!defaultStatExcluded(group, item) && isValuableDefaultRoll(group, item)) selected.add(id);
       continue;
     }
     const allImplicit = mods.length > 0 && mods.every((mod) => mod.type === 'implicit');

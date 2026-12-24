@@ -217,7 +217,7 @@ test('Price Check keeps +level rows min-only while the pseudo preset leaves raw 
   assert.equal(maxedLevel.max, 99, 'typing only a maximum keeps the printed-level minimum');
 });
 
-test('PoE1 +level gem modifiers stay min-only editable rows but start unticked in the APT pseudo preset', async () => {
+test('PoE1 +level gem modifiers stay min-only editable rows and start ticked as a valuable roll', async () => {
   const result = await priceCheck({
     itemText: `Item Class: Body Armours
 Rarity: Rare
@@ -240,7 +240,7 @@ Item Level: 80
   assert.equal(level.min, 1);
   assert.equal(level.max, null);
   assert.equal(level.exact, true);
-  assert.equal(level.enabled, false);
+  assert.equal(level.enabled, true);
 });
 
 test('Open in Trade from a listing already keeps the printed level value exact', () => {

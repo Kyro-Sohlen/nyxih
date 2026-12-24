@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1224 (2026-12-24)
+**Status:** current as of 1.0.1225 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1225 highlights (2026-12-24)
+
+- **Mobalytics:** both games supported through the public Mobalytics GraphQL document endpoints (`/api/poe-2/...` and `/api/poe/...`), accepting featured guide slugs and public profile links including UUID-by-id links. The document's Path of Building export is decoded and imports through the normal path; decoded results include the title and game. Verified live with the supplied Poison Pathfinder profile build and a PoE 1 Fubgun guide.
+- **Builds layout:** replaced the two full-width game tabs with a compact inline `PoE 1 | PoE 2` switch before the build picker. The library defaults to `settings.gameProfile` at window boot; adding/importing a build still recognizes its game and selects that library. `Locate folder` now reads `Locate PoB 1 Folder` / `Locate PoB 2 Folder`; `Import build` is `Import from website`; removed the tree summary strip; the search field is inline after Items/Tree/Skills, with `Update build from Source` immediately before it.
+- **Price Checker defaults:** valuable explicit rolls tick by default regardless of tier: damage/spell damage, DoT, +level skills, critical chance/multiplier, maximum life, resistances, attack speed/cast speed, plus added damage on armour. Generic mana/stun, crafted/enchant/rune rows and low flat accuracy remain excluded.
 
 ## 1.0.1224 highlights (2026-12-24)
 
@@ -1540,10 +1546,10 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   filter (pure + hybrid increased Physical Damage = 85%, searched as one
   filter the trade site sums itself); hybrid accuracy stays separate. Each
   row has a unique key so duplicate stat ids cannot overwrite each other's
-  input. Defaults now tick only useful **Tier 1–2** explicit stats, keep every
+  input. Defaults now tick valuable explicit rolls regardless of tier, keep every
   non-explicit stat family, and enable only the always-on pseudo totals
   (elemental resistance, total life, remaining uses); lower-tier explicit
-  stats stay visible and editable but unticked. The existing exclusions for
+  stats stay visible and editable when not valuable. The existing exclusions for
   generic mana, stun, low accuracy and local defence rows remain. A lone 67%
   inc-phys roll stays a normal
   explicit row; PoE1 uses its real total-inc-phys pseudo. Rate-limited preview

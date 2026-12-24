@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1225
+
+Released 2026-12-24.
+
+- **Mobalytics import:** paste a public Mobalytics build guide link (featured `/poe-2/builds/…`, `/poe/builds/…`, or profile `/poe-2/profile/…/builds/…`, `/poe/profile/…/builds/…`) and Nyxih reads its bundled Path of Building export for the correct game.
+- **Compact Builds header:** the large game tabs are replaced by a small inline PoE 1 / PoE 2 switch. The selected game defaults from Settings; imported builds still auto-select their own game. Remove the tree summary strip; move search next to the selectors and rename Update to `Update build from Source`.
+- **Price Checker defaults:** valuable rolls are ticked regardless of tier — spell/damage, +levels, critical chance/multiplier, maximum life, resistances, attack speed, DoT, and added damage on armour.
+
 ## Status: 1.0.1224
 
 Released 2026-12-24.

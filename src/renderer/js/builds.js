@@ -432,7 +432,7 @@ function commonSelectHtml(titles, selectedTitle) {
   });
 }
 
-function renderPresets(data) {
+function renderPresets(data, build = selectedBuild()) {
   const items = data.itemSets;
   const skills = data.skillSets;
   const trees = data.treeSpecs;
@@ -445,11 +445,29 @@ function renderPresets(data) {
       ? item.title
       : '';
   const selectedCommon = common.includes(sharedTitle) ? sharedTitle : '';
-  return `<section class="pb-presets" aria-label="Build presets">
+  const isTree = state.tab === 'tree';
+  const canUpdate = Boolean(
+    build &&
+      ((build.rawInput && /^https?:\/\//i.test(build.rawInput)) ||
+        (build.source === 'pob-file' && build.pobBuildId))
+  );
+  const treeTools = isTree
+    ? `<button class="pb-btn pb-tree-update" type="button" data-update-build title="${canUpdate ? 'Fetch the latest version from the original source' : 'This build has no website source to update from'}"${canUpdate ? '' : ' disabled'}>Update build from Source</button>
+      <div class="pb-select-field is-small pb-tree-search-field">
+        <span>Search</span>
+        <label class="pb-tree-search-wrap" for="pb-tree-search">
+          <span class="pb-tree-search-icon" aria-hidden="true">⌕</span>
+          <input id="pb-tree-search" type="search" autocomplete="off" spellcheck="false"
+            value="${esc(state.treeSearch)}" placeholder="Search node names or effects" aria-label="Search passive nodes" />
+        </label>
+      </div>`
+    : '';
+  return `<section class="pb-presets${isTree ? ' is-tree' : ''}" aria-label="Build presets">
     ${common.length ? commonSelectHtml(common, selectedCommon) : ''}
     ${selectHtml('Items', 'data-item-set', items, state.itemSetId, items.length <= 1)}
     ${selectHtml('Tree', 'data-tree-spec', trees, state.treeSpecId, trees.length <= 1)}
     ${selectHtml('Skills', 'data-skill-set', skills, state.skillSetId, skills.length <= 1)}
+    ${treeTools}
   </section>`;
 }
 
@@ -466,11 +484,6 @@ function buildHeader(build) {
     const isLink = /^https:\/\//i.test(build.rawInput);
     sourceButtons.push(
       `<button class="pb-btn" type="button" data-copy-source>${isLink ? 'Copy link' : 'Copy build code'}</button>`
-    );
-  }
-  if ((build.rawInput && /^https?:\/\//i.test(build.rawInput)) || (build.source === 'pob-file' && build.pobBuildId)) {
-    sourceButtons.push(
-      `<button class="pb-btn" type="button" data-update-build title="Fetch the latest version from the original source">Update</button>`
     );
   }
   if (build.url) {
@@ -529,11 +542,11 @@ function renderSourceBar() {
     ? groups.join('')
     : '<option value="">No saved Path of Building builds found</option>';
   if (!selectedLabel) selectedLabel = groups.length ? 'Choose a build' : 'No saved Path of Building builds found';
-  const gameTabs = `<nav class="pb-game-tabs" role="tablist" aria-label="Game libraries">
-    <button type="button" role="tab" data-build-game="poe1" aria-selected="${currentGame === 'poe1'}" class="${currentGame === 'poe1' ? 'is-active' : ''}">Path of Exile 1</button>
-    <button type="button" role="tab" data-build-game="poe2" aria-selected="${currentGame === 'poe2'}" class="${currentGame === 'poe2' ? 'is-active' : ''}">Path of Exile 2</button>
-  </nav>`;
-  return `${gameTabs}<section class="pb-pobbar" aria-label="${esc(gameLabel(currentGame))} build chooser">
+  return `<section class="pb-pobbar" aria-label="${esc(gameLabel(currentGame))} build chooser">
+    <div class="pb-game-switch" role="tablist" aria-label="Build library game">
+      <button type="button" role="tab" data-build-game="poe1" aria-selected="${currentGame === 'poe1'}" class="${currentGame === 'poe1' ? 'is-active' : ''}">PoE 1</button>
+      <button type="button" role="tab" data-build-game="poe2" aria-selected="${currentGame === 'poe2'}" class="${currentGame === 'poe2' ? 'is-active' : ''}">PoE 2</button>
+    </div>
     <div class="pb-pob-picker pb-select-control">
       <select class="pb-select pb-pob-select pb-select-native" id="pb-pob-select" aria-label="Build picker"${
         groups.length ? '' : ' disabled'
@@ -546,10 +559,10 @@ function renderSourceBar() {
       </button>
     </div>
     <button class="pb-btn" type="button" data-pob-refresh title="Rescan Path of Building folders">Refresh</button>
-    <button class="pb-btn" type="button" data-pob-locate title="Choose the Path of Building Builds folder">Locate folder</button>
+    <button class="pb-btn" type="button" data-pob-locate title="Choose the Path of Building Builds folder">Locate PoB ${currentGame === 'poe1' ? '1' : '2'} Folder</button>
     <button class="pb-btn" type="button" data-pob-auto title="Find the default Path of Building build folders again">Auto-detect</button>
     <span class="pb-pob-hint" title="Build folders for this game">${currentGame === 'poe1' ? 'Path of Building · PoE 1 builds only' : 'Path of Building (PoE2) · PoE 2 builds only'}</span>
-    <button class="pb-btn pb-btn-accent" id="pb-import-open" type="button" data-open-import title="Import a build code or web link">Import build</button>
+    <button class="pb-btn pb-btn-accent" id="pb-import-open" type="button" data-open-import title="Import a build code or website link">Import from website</button>
   </section>`;
 }
 
@@ -1031,8 +1044,7 @@ function renderTreeDotsView(build) {
   const cacheKey = treeDataCacheKey(game, spec.treeVersion);
   if (!treeDataCache.has(cacheKey)) {
     void hydrateTreeData(build);
-    return `<div class="pb-tree-top"><div class="pb-tree-cards">${treeSummaryHtml(build, spec)}</div></div>
-      <div class="pb-tree-loading">Loading passive node map…</div>`;
+    return '<div class="pb-tree-loading">Loading passive node map…</div>';
   }
   const tree = treeDataCache.get(cacheKey);
   if (!tree) return '<div class="pb-empty-note">The passive node map for this game is unavailable.</div>';
@@ -1103,13 +1115,7 @@ function renderTreeDotsView(build) {
   const zoomLabel = Math.round((treeView.buildId === build.id ? treeView.k : 1) * 100);
   return `<div class="pb-tree-view">
     <div class="pb-tree-top">
-      <div class="pb-tree-cards">${treeSummaryHtml(build, spec)}</div>
       <div class="pb-tree-controls">
-        <label class="pb-tree-search-wrap" for="pb-tree-search">
-          <span class="pb-tree-search-icon" aria-hidden="true">⌕</span>
-          <input id="pb-tree-search" type="search" autocomplete="off" spellcheck="false"
-            value="${esc(state.treeSearch)}" placeholder="Search node names or effects" aria-label="Search passive nodes" />
-        </label>
         <div class="pb-tree-control-row">
           <span class="pb-tree-match-count" id="pb-tree-match-count" aria-live="polite"></span>
           <div class="pb-tree-zoom-controls" role="group" aria-label="Tree zoom">
@@ -1243,8 +1249,7 @@ function hydrateTreeArt(build) {
 }
 
 function renderTreeLoadingView(build, spec, message = 'Loading passive node map…') {
-  return `<div class="pb-tree-top"><div class="pb-tree-cards">${treeSummaryHtml(build, spec)}</div></div>
-    <div class="pb-tree-loading">${esc(message)}</div>`;
+  return `<div class="pb-tree-loading">${esc(message)}</div>`;
 }
 
 function renderTree(build) {
@@ -1278,13 +1283,7 @@ function renderTreeArtView(build, spec, tree, art) {
   const hasBackground = Boolean(art.classBackgrounds?.[cls]);
   return `<div class="pb-tree-view pb-tree-view-art">
     <div class="pb-tree-top">
-      <div class="pb-tree-cards">${treeSummaryHtml(build, spec)}</div>
       <div class="pb-tree-controls">
-        <label class="pb-tree-search-wrap" for="pb-tree-search">
-          <span class="pb-tree-search-icon" aria-hidden="true">⌕</span>
-          <input id="pb-tree-search" type="search" autocomplete="off" spellcheck="false"
-            value="${esc(state.treeSearch)}" placeholder="Search node names or effects" aria-label="Search passive nodes" />
-        </label>
         <div class="pb-tree-control-row">
           <span class="pb-tree-match-count" id="pb-tree-match-count" aria-live="polite"></span>
           <div class="pb-tree-zoom-controls" role="group" aria-label="Tree zoom">
@@ -3598,8 +3597,8 @@ function renderMain() {
     host.innerHTML = `${renderSourceBar()}<div class="pb-main-scroll"><div class="pb-empty">
       <div class="pb-empty-mark" aria-hidden="true">▤</div>
       <h2>Load a build</h2>
-    <p>Pick a saved build from your Path of Building folder above. You can also import a Path of Building code, pobb.in link, SolvedExile link or a poe.ninja PoE2 character page link.</p>
-      <button class="pb-btn pb-btn-accent" type="button" data-open-import>Import build</button>
+    <p>Pick a saved build from your Path of Building folder above. You can also import a Path of Building code or link, pobb.in, SolvedExile, Mobalytics (PoE 1 or PoE 2) or a poe.ninja PoE2 character page link.</p>
+      <button class="pb-btn pb-btn-accent" type="button" data-open-import>Import from website</button>
     </div></div>`;
     return;
   }
@@ -3620,7 +3619,7 @@ function renderMain() {
   renderStatsSidebar(build);
   host.innerHTML = `<div class="pb-main-top">${renderSourceBar()}
     ${buildHeader(build)}
-    ${renderPresets(data)}
+    ${renderPresets(data, build)}
     ${renderTabs(data)}</div>
     <div class="pb-main-scroll" id="pb-main-scroll"><section class="pb-content" role="tabpanel">${content}</section></div>`;
   if (state.tab === 'items') {
@@ -4330,7 +4329,7 @@ async function submitImport() {
   const submit = byId('pb-import-submit');
   const rawInput = input?.value.trim() || '';
   if (!rawInput) {
-    setImportStatus('Paste a Path of Building code, pobb.in link, SolvedExile link or poe.ninja character page link first.', 'error');
+    setImportStatus('Paste a Path of Building code, pobb.in, SolvedExile, Mobalytics or poe.ninja page link first.', 'error');
     input?.focus();
     return;
   }
@@ -4783,7 +4782,14 @@ function bindEvents() {
   });
 }
 
-function boot() {
+async function boot() {
+  try {
+    const appState = await window.nyxih?.getState?.();
+    const profileGame = appState?.settings?.gameProfile;
+    if (profileGame === 'poe1' || profileGame === 'poe2') state.buildGame = profileGame;
+  } catch {
+    /* keep the stored game when the settings snapshot is unavailable */
+  }
   loadBuilds();
   const build = selectedBuild();
   if (build) resetPresetState(build.data);
@@ -4793,4 +4799,4 @@ function boot() {
   void refreshPobSources({ initial: true });
 }
 
-boot();
+void boot();

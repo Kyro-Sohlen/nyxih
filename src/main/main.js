@@ -10442,7 +10442,11 @@ let priceTrapOk = false;
           hasSvg: Boolean(document.getElementById('pb-tree-svg')),
           canvasWidth: document.getElementById('pb-tree-art')?.width || 0,
           searchPlaceholder: document.getElementById('pb-tree-search')?.getAttribute('placeholder') || '',
-          similarToggle: Boolean(document.getElementById('pb-tree-hover-similar')?.checked)
+          similarToggle: Boolean(document.getElementById('pb-tree-hover-similar')?.checked),
+          summaryCards: document.querySelectorAll('.pb-tree-cards, .pb-tree-card, .pb-tree-summary').length,
+          searchInPresets: Boolean(document.querySelector('.pb-presets #pb-tree-search')),
+          updateLabel: document.querySelector('.pb-presets [data-update-build]')?.textContent.trim() || '',
+          gameSwitch: [...document.querySelectorAll('.pb-game-switch button')].map((button) => button.textContent.trim())
         })`);
         await capture(buildsWindow, 'builds-tree');
         const passiveTreeManifest = JSON.parse(
@@ -10561,9 +10565,9 @@ let priceTrapOk = false;
           buildsPobAuto.hasBigTitle === false &&
           buildsPobAuto.singleLine &&
           buildsPobAuto.toolbarButtons.includes('Refresh') &&
-          buildsPobAuto.toolbarButtons.includes('Locate folder') &&
+          buildsPobAuto.toolbarButtons.includes('Locate PoB 2 Folder') &&
           buildsPobAuto.toolbarButtons.includes('Auto-detect') &&
-          buildsPobAuto.toolbarButtons.includes('Import build') &&
+          buildsPobAuto.toolbarButtons.includes('Import from website') &&
           buildsPobAuto.savedOptions >= 2 &&
           !buildsPobAuto.hasSavedList &&
           buildsPobAuto.statRows >= 4 &&
@@ -10598,9 +10602,10 @@ let priceTrapOk = false;
           !buildsGemMenu.hidden &&
           buildsGemMenu.text.includes('Search gem on Trade') &&
           buildsGemMenu.actions.includes('trade') &&
-          buildsTree.title === 'Endgame' &&
-          buildsTree.count.includes('82') &&
-          buildsTree.mastery.includes('2 mastery selections') &&
+          buildsTree.summaryCards === 0 &&
+          buildsTree.searchInPresets === true &&
+          buildsTree.updateLabel === 'Update build from Source' &&
+          buildsTree.gameSwitch.join('|') === 'PoE 1|PoE 2' &&
           buildsTree.nodes > 4900 &&
           buildsTree.allocated === 82 &&
           buildsTree.allocatedEdges > 50 &&

@@ -15,6 +15,7 @@ const {
   decodePobInput,
   parsePobbSlug,
   parsePoeNinjaUrl,
+  parseMobalyticsUrl,
   gemItemText,
   inferPobItemClass,
   preparePobItemText
@@ -168,6 +169,61 @@ test('poe.ninja PoE2 character links resolve snapshot and decode the raw PoB exp
   assert.match(calls[1], /\/poe2\/api\/builds\/ver123\/character\?/);
   assert.match(calls[1], /overview=standard/);
   assert.match(calls[1], /account=Example%231234/);
+});
+
+test('Mobalytics guides import as PoB builds for both games, including profile-by-id URLs', async () => {
+  const xml = xmlWith();
+  const code = zlib.deflateSync(Buffer.from(xml, 'utf8')).toString('base64url');
+  const poe2Url = 'https://mobalytics.gg/poe-2/profile/fresh-robot-jjh1h3/builds/0c164d3a-a0da-497f-8eea-d76baf4455e6';
+  const poe1Url = 'https://mobalytics.gg/poe/profile/Fubgun/builds/275921a7-de1d-4d29-8bbb-c22893fa3350';
+  assert.equal(parseMobalyticsUrl(poe2Url)?.kind, 'id');
+  assert.equal(parseMobalyticsUrl(poe2Url)?.game, 'poe2');
+  assert.equal(parseMobalyticsUrl(poe1Url)?.game, 'poe1');
+  assert.equal(parseMobalyticsUrl('https://mobalytics.gg/poe-2/builds/bellshatter-martial-artist')?.kind, 'slug');
+  assert.equal(parseMobalyticsUrl('https://example.com/poe-2/builds/nope'), null);
+  const prepared = await decodePobInput(poe2Url, {
+    async fetchImpl(url, options) {
+      assert.equal(url, 'https://mobalytics.gg/api/poe-2/v1/graphql/query');
+      const body = JSON.parse(options.body);
+      assert.match(body.query, /Poe2UserGeneratedDocumentInputById!/);
+      assert.deepEqual(body.variables, { input: { id: '0c164d3a-a0da-497f-8eea-d76baf4455e6' } });
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          data: { poe2: { documents: { userGeneratedDocumentById: {
+            error: null,
+            data: { id: '0c164d3a-a0da-497f-8eea-d76baf4455e6', data: { name: 'Profile build', pobCode: code } }
+          } } } }
+        })
+      };
+    }
+  });
+  assert.equal(prepared.ok, true);
+  assert.equal(prepared.source, 'mobalytics');
+  assert.equal(prepared.game, 'poe2');
+  assert.equal(prepared.name, 'Profile build');
+  const poe1 = await decodePobInput('https://mobalytics.gg/poe/builds/fubgun-winter-orb-elementalist', {
+    async fetchImpl(url, options) {
+      assert.equal(url, 'https://mobalytics.gg/api/poe/v1/graphql/query');
+      const body = JSON.parse(options.body);
+      assert.match(body.query, /PoeUserGeneratedDocumentInputBySlug!/);
+      assert.deepEqual(body.variables, { input: { slug: 'fubgun-winter-orb-elementalist', type: 'builds' } });
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          data: { poe: { documents: { userGeneratedDocumentBySlug: {
+            error: null,
+            data: { id: 'x', data: { name: 'PoE1 guide', pobCode: code } }
+          } } } }
+        })
+      };
+    }
+  });
+  assert.equal(poe1.ok, true);
+  assert.equal(poe1.game, 'poe1');
+  assert.equal(poe1.name, 'PoE1 guide');
 });
 
 test('PoB gem details synthesize the clipboard shape used by the gem price checker', () => {
