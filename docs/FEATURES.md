@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1201 (2026-12-24)
+**Status:** current as of 1.0.1202 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1202 highlights (2026-12-24)
+
+- **Wording closure:** all 5,483 matcher strings with a trade target resolve.
+- **Pseudo preset:** PoE2 rare/magic defaults now match EE2's active preset.
+- **Defaults & pseudos:** movement, caster DPS, physical-DPS allow-list,
+  quality, unique implicit hiding, local-twin pseudo and veiled handling.
 
 ## 1.0.1201 highlights (2026-12-24)
 

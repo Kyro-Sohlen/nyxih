@@ -1,5 +1,26 @@
 # Changelog
 
+## Release 1.0.1202 — parity batch: wording closure, pseudo preset, defaults
+
+- **Matcher wording closure:** resolved the final 16 targetable wordings (12
+  jewel-color options + 4 wind-chance variants); all 5,483 strings with a
+  trade target resolve. Eight labels with no trade stat remain.
+- **PoE2 default preset:** ordinary rare/magic PoE2 items now use EE2's active
+  `initUiModFilters` pseudo preset (same as PoE1): raw explicit T1–2,
+  ordinary implicits, crafted/desecrated, normal rune/soul-core rows stay
+  unticked; optionized rows and granted skills at level >=19 remain enabled.
+- **Defaults:** movement-speed pseudo on except a sole implicit; PoE2 caster
+  elemental weapons tick Total/Elemental DPS; physical-DPS allow-list excludes
+  daggers/claws/talismans; quality defaults for non-rare weapons/armour and
+  charms; PoE2 total Chaos pseudo; crafted/desecrated and tablet secondary
+  resistance pseudos stay unticked.
+- **Pseudos & veiled:** local `(Local)` twins feed pseudo totals; ordinary
+  PoE1 unique implicits hidden; rare/magic PoE2 veiled items default to their
+  printed item level; unique veiled items also send the unrevealed-mod count.
+- **Dictionary:** PoE2 **9526/9526**, PoE1 **18459/18459**; new generic data
+  classes and runtime-only uniques accounted for.
+- **Tests:** suite **806/806 passing**; direct pseudo-preset regression added.
+
 ## Release 1.0.1201 — resistance pseudo coverage and multi-placeholder wordings
 
 - **Per-element resistance pseudos:** each single, hybrid or all-element
