@@ -8,6 +8,7 @@
 **Unpublished pending batch (local main ahead 2, do NOT push/release per user request to batch 5–10 fixes):**
 - `4178b914` APT PoE1 roll defaults: `item.game==='poe1'` initial ranges 10% of roll; unique 10% of range width; perfect unique exact; no PoE1 T1 high-roll exact; PoE2 unchanged.
 - `0961a872` APT PoE1 pseudo preset + single-source pseudos for PoE1: ordinary PoE1 rares/magics tick only pseudo rows (life, ele res, total chaos with sole-crafted exception, uses); explicit T1–2/implicits unticked; uniques unchanged. Extended EE2 single-source pseudo list to PoE1 (single ES/all-attrs consumed). Suite 794.
+- `42c82b9e` EE2 extra pseudo rules: attack speed + increased physical damage pseudo now PoE1-only; PoE2 keeps explicit IDs (still one grouped explicit display when several rolls). Suite 795.
 - Current source version files remain 1.1.19. Next release can be 1.1.20 when enough fixes accumulated; docs/EE2_PARITY_AUDIT already marks these pending.
 
 ## 2026-12-24 — Release 1.1.19: APT PoE1 total Chaos Resistance parity
