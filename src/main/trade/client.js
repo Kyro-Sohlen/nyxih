@@ -464,14 +464,24 @@ function propertyFilterRows(item, { enabledIds, mins = {}, maxs = {}, ocr = fals
   // Attack weapons default to every basic DPS/speed/crit row. Caster weapons
   // (and quivers, which have no weapon property rows) must not default to the
   // physical/attack rows; their offensive affixes are selected below instead.
-  const weaponSummaryDefault = weaponFamily
-    ? weaponFamily === 'attackWeapon' && !ocr
-    : weaponDefault;
   const weaponDps = Number(weapon.dps) > 0 ? Number(weapon.dps) : 0;
+  // EE2 still offers Total DPS on an elemental caster weapon (wand/sceptre/
+  // staff), while physical DPS, attack speed and crit stay disabled there.
+  const casterElementalSummary =
+    game === 'poe2' &&
+    weaponFamily === 'casterWeapon' &&
+    !ocr &&
+    Number(weapon.edps || 0) > 0;
+  const weaponSummaryDefault = weaponFamily
+    ? (weaponFamily === 'attackWeapon' && !ocr) || casterElementalSummary
+    : weaponDefault;
   const weaponSplitDefault =
     weaponSummaryDefault && weaponDps > 0 && Number(weapon.edps || 0) / weaponDps >= 0.15;
   const weaponPhysicalDefault =
-    weaponSummaryDefault && weaponDps > 0 && Number(weapon.pdps || 0) / weaponDps >= 0.67;
+    weaponFamily !== 'casterWeapon' &&
+    weaponSummaryDefault &&
+    weaponDps > 0 &&
+    Number(weapon.pdps || 0) / weaponDps >= 0.67;
   // Weapon summary values start 7% below the printed roll: whole-number DPS,
   // one-decimal speed/crit. A corrupted unique keeps the printed value.
   const weaponDpsDefaultMin = (value) =>

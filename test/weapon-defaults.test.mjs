@@ -183,7 +183,9 @@ test('caster weapons default to spell offence, levels and extra projectiles; no 
       { game: 'poe2' }
     ).map((row) => [row.id, row])
   );
-  for (const id of ['weapon.dps', 'weapon.pdps', 'weapon.edps', 'weapon.aps', 'weapon.crit']) {
+  assert.equal(rows['weapon.dps'].enabled, true, 'elemental caster Total DPS is enabled');
+  assert.equal(rows['weapon.edps'].enabled, true, 'elemental DPS is at least 15%');
+  for (const id of ['weapon.pdps', 'weapon.aps', 'weapon.crit']) {
     assert.equal(rows[id].enabled, false, id);
   }
 });

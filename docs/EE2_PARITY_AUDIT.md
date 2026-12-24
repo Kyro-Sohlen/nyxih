@@ -386,6 +386,12 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   default selection. Ordinary Tier-2 explicit affixes still tick. Added a
   regression; suite 803.
 
+- **PoE2 elemental caster-weapon DPS defaults (pending post-1.0.1201 batch):**
+  Wands/Sceptres/Staves with elemental damage now tick Total DPS, and tick
+  Elemental DPS when it is at least 15% of total. Physical DPS, attack speed
+  and crit remain unticked for casters. Updated the caster weapon-default
+  regression; suite 803.
+
 ## Open parity gaps after this audit
 
 - **PoE2 default selection now follows the reference exact policy for
