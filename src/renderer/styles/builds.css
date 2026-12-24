@@ -528,6 +528,16 @@ button { -webkit-tap-highlight-color: transparent; }
 .pb-tree-tip-state { margin-top: 5px; color: var(--faint); font-size: 13px; }
 .pb-tree-tip-state.is-allocated { color: var(--brass-bright); }
 .pb-tree-tip .pb-tree-tip-body { margin-top: 1px; }
+.pb-tree-jewel-tip { margin-top: 2px; padding: 8px 0 9px; border-bottom: 1px solid var(--stroke); }
+.pb-tree-jewel-rarity { color: var(--faint); font-size: 13px; letter-spacing: .07em; text-transform: uppercase; }
+.pb-tree-jewel-name { margin-top: 2px; color: var(--title); font-family: var(--font-display); font-size: 18px; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+.pb-tree-jewel-tip.is-unique .pb-tree-jewel-name { color: #d6a556; }
+.pb-tree-jewel-tip.is-rare .pb-tree-jewel-name { color: #e2c568; }
+.pb-tree-jewel-tip.is-magic .pb-tree-jewel-name { color: var(--poe-rarity-magic); }
+.pb-tree-jewel-base { margin-top: 1px; color: var(--muted); font-size: 13px; }
+.pb-tree-jewel-mods { margin-top: 6px; }
+.pb-tree-summary .pb-tree-facts { gap: 0; color: var(--muted); }
+.pb-tree-summary .pb-tree-facts > span + span::before { content: '·'; margin: 0 6px; color: var(--faint); }
 
 .pb-notes { margin: 0; padding: 15px 16px; border: 1px solid var(--stroke); border-radius: 7px; background: var(--surface-panel); color: var(--text); font: inherit; font-size: 13px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
 .pb-notes-empty { color: var(--faint); font-style: italic; }

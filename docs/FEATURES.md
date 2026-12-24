@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1223 (2026-12-24)
+**Status:** current as of 1.0.1224 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1224 highlights (2026-12-24)
+
+- **Socket jewel tooltip:** `showTreeTip` now attaches `entry.jewelRaw` and `treeJewelTooltipHtml` renders the jewel rarity, name, base type and modifiers (excluding item metadata), e.g. Watcher's Eye/Prismatic Jewel with its 5 mods, Thread of Hope with radius + penalties, cluster jewels with their enchant/skill and notable lines, Impossible Escape with radius and Iron Reflexes text. Verified via live pointer hover on all 8 sockets.
+- **Tree summary:** removed `.pb-pill` boxes from the `5 mastery selections` and `Tree 3_29` facts; they are now separated by a subtle dot.
 
 ## 1.0.1223 highlights (2026-12-24)
 

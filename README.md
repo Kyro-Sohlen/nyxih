@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1224
+
+Released 2026-12-24.
+
+- **Socketed jewel details:** hovering a jewel socket now shows the jewel's name, base type, rarity and modifiers below the socket's allocation state. Verified all 8 socketed jewels in Hexblast dot.
+- **Tree summary cleanup:** the mastery count and tree version are plain text separated by a dot; the pill outlines around them are removed.
+
 ## Status: 1.0.1223
 
 Released 2026-12-24.

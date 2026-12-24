@@ -37,6 +37,10 @@ test('PoE1 ships the full PoB/GGG passive tree design: art sheets, class backgro
   assert.match(script, /function poe1JewelInfo\(raw\)/, 'jewel socket colors and radius indices come from item text');
   assert.match(script, /jewelRadiusDraws/, 'allocated jewel radius rings are drawn on the tree');
   assert.match(script, /jewelOverlaySprite/, 'allocated socket jewel color overlays are drawn');
+  assert.match(script, /function treeJewelTooltipHtml\(raw\)/, 'socket tooltips parse the socketed jewel item text');
+  assert.match(script, /entry\.jewelRaw = jewel\.raw/, 'socket entries carry the jewel item details for hover');
+  const treeSummary = script.slice(script.indexOf('function treeSummaryHtml'), script.indexOf('function renderTreeDotsView'));
+  assert.doesNotMatch(treeSummary, /class="pb-pill"/, 'tree summary facts are plain text, not boxed pills');
   assert.ok(art.sheets.ascendancy.sprites.ClassesOccultist, 'selected ascendancy portrait is mapped');
   assert.ok(art.sheets.ascendancy.sprites.ClassesAscendant);
   for (const cls of ['marauder', 'ranger', 'witch', 'duelist', 'templar', 'shadow']) {

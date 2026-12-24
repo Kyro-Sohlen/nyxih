@@ -1017,8 +1017,8 @@ function treeSummaryHtml(build, spec) {
       <p>${esc(cls)}${esc(ascend)} · ${esc(gameLabel(data.game))}</p>
       <div class="pb-tree-count"><strong>${spec.nodeCount}</strong><span>allocated nodes</span></div>
       <div class="pb-tree-facts">
-        ${spec.masteryCount ? `<span class="pb-pill">${spec.masteryCount} mastery${spec.masteryCount === 1 ? '' : ' selections'}</span>` : ''}
-        ${spec.treeVersion ? `<span class="pb-pill">Tree ${esc(spec.treeVersion)}</span>` : ''}
+        ${spec.masteryCount ? `<span>${spec.masteryCount} mastery${spec.masteryCount === 1 ? '' : ' selections'}</span>` : ''}
+        ${spec.treeVersion ? `<span>Tree ${esc(spec.treeVersion)}</span>` : ''}
       </div>
     </article>`;
 }
@@ -1854,6 +1854,7 @@ function wireTreeArt(build) {
       const entry = nodeByHash.get(Number(jewel.nodeId));
       const info = poe1JewelInfo(jewel.raw);
       if (!entry || !info) continue;
+      entry.jewelRaw = jewel.raw;
       if (entry.allocated && info.socketOverlay) {
         const sprite = art.sheets.jewel?.sprites?.[info.socketOverlay] || null;
         if (sprite && imagesBySheet.jewel) {
@@ -3435,6 +3436,25 @@ function updateTreeHighlights() {
   }
 }
 
+function treeJewelTooltipHtml(raw) {
+  const text = String(raw || '').replace(/\r/g, '');
+  if (!text.trim()) return '';
+  const summary = summarizePobItem(text);
+  const name = String(summary.name || '').trim();
+  const baseType = String(summary.baseType || '').trim();
+  const skipped = /^(Rarity:|Unique ID:|Item Level:|LevelReq:|Requires Level|Implicits:|Version:|Variant:|Source:|League:|Selected Variant:|Note:)/i;
+  const mods = text
+    .split('\n')
+    .map((line) => line.trim().replace(/^\{[^}]+\}\s*/, ''))
+    .filter((line) => line && line !== name && line !== baseType && !skipped.test(line));
+  return `<div class="pb-tree-jewel-tip is-${esc(summary.rarity)}">
+    <div class="pb-tree-jewel-rarity">${esc(summary.rarity)} jewel</div>
+    <div class="pb-tree-jewel-name">${esc(name)}</div>
+    <div class="pb-tree-jewel-base">${esc(baseType)}</div>
+    ${mods.length ? `<div class="pb-tree-jewel-mods">${mods.map((line) => `<div class="pb-tip-line">${esc(line)}</div>`).join('')}</div>` : ''}
+  </div>`;
+}
+
 function showTreeTip(entry, anchorRect = null) {
   const tip = byId('pb-tip');
   if (!tip || !entry) return;
@@ -3451,11 +3471,13 @@ function showTreeTip(entry, anchorRect = null) {
     .filter(Boolean)
     .map((line) => `<div class="pb-tip-line is-prop">${esc(line)}</div>`)
     .join('');
+  const jewel = entry.jewelRaw ? treeJewelTooltipHtml(entry.jewelRaw) : '';
   tip.innerHTML = `<div class="pb-tip-rarity pb-tree-tip-head">
       <div class="pb-tip-kind">${esc(TREE_KIND_LABELS[kind])}${node[6] ? ` · ${esc(node[6])}` : ''}</div>
       <div class="pb-tip-name">${esc(node[4])}</div>
       <div class="pb-tree-tip-state${allocated ? ' is-allocated' : ''}">${allocated ? 'Allocated' : 'Not allocated'}</div>
     </div>
+    ${jewel}
     ${lines ? `<div class="pb-tip-body pb-tree-tip-body">${lines}</div>` : ''}
     ${reminder}`;
   tip.className = 'pb-item-tip pb-tree-tip';

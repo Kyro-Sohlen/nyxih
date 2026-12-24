@@ -1,5 +1,11 @@
 # Changelog
 
+## Release 1.0.1224 — socket jewel tooltips + balanced tree summary
+
+- **Jewel sockets only said “Large Jewel Socket / Allocated”.** `wireTreeArt` now attaches each parsed jewel's raw text to its socket entry; `showTreeTip` inserts `treeJewelTooltipHtml(raw)` below the socket header. It shows rarity, jewel name, base type and all meaningful raw mods/property lines (skips Rarity/IDs/Item Level/Implicits; strips `{crafted}`). Live hover verified all 8 Hexblast dot sockets: Blight Joy, Thread of Hope, Empyrean Solace, Impossible Escape, The Light of Meaning, Watcher's Eye, Soul Wound, Chimeric Wound.
+- **Tree summary boxes removed:** the last screenshot's `5 mastery selections` and `Tree 3_29` `.pb-pill` borders/backgrounds were the heavy graphics. They are plain text now with a `·` separator. Added source assertions for tooltip parsing and no `.pb-pill` in `treeSummaryHtml`.
+- **Verification:** 830 tests (prior run), targeted tests and source hover; full gates/smoke pending.
+
 ## Release 1.0.1223 — ascendancy medallion scale + PoE1 cluster-jewel subgraphs
 
 - **Ascendancy medallion too small:** PoB's `DrawAsset` multiplies art width by `scale * 1.33`; our PoE1 portrait draw passed only `scale` (all other node art already used `assetScale=1.33`). Fixed to `scale * 1.33`, so the allocated nodes now sit inside the medallion. Nonselected portraits dim to PoB's 0.5. Removed the PoE1 active-ascendancy entry filter so all medallions/nodes render (37 portraits, selected=1; screenshot at Reset verified); PoE2 retains its own filter.
