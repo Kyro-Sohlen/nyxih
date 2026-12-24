@@ -5,6 +5,8 @@
 **Published assets:** `Nyxih-1.0.1200-setup.exe` **183,148,694 bytes**, `Nyxih-1.0.1200-portable.exe` **166,666,885 bytes**, blockmap 192,544, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1200>.
 **Installed app:** **1.0.1200.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.1200-setup.exe` (183,133,761 bytes). Fresh-profile smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 270/58 ms; state restored, Regex byte-identical.
 
+**Pending local work (not pushed):** `dcadaf2d` adds per-element Fire/Cold/Lightning resistance pseudo totals as secondary unticked rows (single Cold 22 → total cold 22; all-elements 15 → 15 each plus generic 45). `pseudo.js` secondary contributions; test suite **797**. No version bump yet; next batch remains on 1.0.x. The all-element minimum pseudo remains open.
+
 ## 2026-12-24 — Release 1.0.1200: APT PoE1 parity batch and version-line return
 
 - Batch includes the local commits `4178b914`, `0961a872`, `42c82b9e`, `1a7ae2a6` (pushed together with release commit `24a97bf0`).

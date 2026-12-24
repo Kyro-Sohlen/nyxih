@@ -5,6 +5,10 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Per-element resistance pseudos (pending local)
+- `dcadaf2d`: `pseudo.js` secondaryPseudoContributions now exposes `pseudo_total_fire/cold/lightning_resistance` for single/hybrid/all-element resist rolls (generic elemental total stays primary/default; per-element rows unticked). Added pure regression and updated cold-ring expectation. Tests 797. Local branch ahead 1; no version bump/release.
+- Open: all-element minimum pseudo still not implemented; rest of pending parity findings unchanged.
+
 ## 2026-12-24 — Release 1.0.1200: APT PoE1 parity batch and version-line return
 - User requested batched releases and future versions stay on 1.0.xxxxx. Seven local commits were pushed together with release commit **`24a97bf0`**, tag **`v1.0.1200`**; CI **51490025344** succeeded.
 - Batch: `4178b914` APT PoE1 10% roll defaults/unique width formula (tests 793); `0961a872` APT PoE1 pseudo preset + PoE1 single-source pseudos (794); `42c82b9e` attack-speed/physical pseudo rules gated to PoE1 (795); `1a7ae2a6` updater.allowDowngrade=true for 1.1.19→1.0.1200 (796); notes commits a1bda14f/f28cab7f/42581eef.
