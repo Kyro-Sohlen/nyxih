@@ -87,6 +87,23 @@ test('APT Instant Recovery merges the percent-recovery stat at value 100', () =>
     undefined,
     'the flag alternative is unvalued, like APT {empty_if_100}'
   );
+  const poisonIndex = buildIndex([
+    {
+      id: 'explicit',
+      entries: [
+        { id: 'explicit.stat_2894297982', text: 'Your Chaos Damage has #% chance to Poison Enemies' },
+        { id: 'explicit.stat_3549040753', text: 'Your Chaos Damage Poisons Enemies' }
+      ]
+    }
+  ]).byText;
+  const poison = resolveMod(
+    { text: 'Your Chaos Damage Poisons Enemies', type: 'explicit' },
+    poisonIndex,
+    'explicit',
+    { game: 'poe1' }
+  );
+  assert.equal(poison.id, 'explicit.stat_2894297982');
+  assert.ok(poison.alternatives.includes('explicit.stat_3549040753'));
 });
 
 test('printed plural charm wording resolves the official (Global) template', () => {

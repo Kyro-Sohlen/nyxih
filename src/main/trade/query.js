@@ -217,10 +217,10 @@ function buildQuery(
         // APT's Instant Recovery percent-merge puts the value-100 OR on the
         // percent stat while the flag stat is an unvalued OR alternative
         // (`{empty_if_100}`).
-        if (
-          id === 'explicit.stat_1526933524' &&
-          filter.id === 'explicit.stat_2503377690'
-        ) {
+        const emptyIf100Alt =
+          (filter.id === 'explicit.stat_2503377690' && id === 'explicit.stat_1526933524') ||
+          (filter.id === 'explicit.stat_2894297982' && id === 'explicit.stat_3549040753');
+        if (emptyIf100Alt) {
           return { id, disabled: false, hide: false };
         }
         return makeStatEntry(filter, id);

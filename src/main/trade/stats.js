@@ -1034,14 +1034,25 @@ function resolveMod(mod, index, prefer = null, options = {}) {
   // "for 10 seconds", "100% Arcane Might") before the fully #-generalized
   // index. The old all-# key made different official stats collide and select
   // whichever id happened to appear first in the cache.
-  if (
-    options.game !== 'poe2' &&
-    /^Instant Recovery$/i.test(String(mod.text || '').trim())
-  ) {
-    const hit = chooseExact(index.get(normalizeText('Instant Recovery')) || []);
+  const aptPercentFlagMerge = options.game !== 'poe2'
+    ? [
+        {
+          plain: 'Instant Recovery',
+          percent: '#% of Recovery applied Instantly'
+        },
+        {
+          plain: 'Your Chaos Damage Poisons Enemies',
+          percent: 'Your Chaos Damage has #% chance to Poison Enemies'
+        }
+      ].find((entry) =>
+        normalizeText(mod.text) === normalizeText(entry.plain)
+      )
+    : null;
+  if (aptPercentFlagMerge) {
+    const hit = chooseExact(index.get(normalizeText(aptPercentFlagMerge.plain)) || []);
     if (hit) {
       if (!Array.isArray(mod.values) || !mod.values.length) mod.values = [100];
-      const pct = (index.get(normalizeText('#% of Recovery applied Instantly')) || [])
+      const pct = (index.get(normalizeText(aptPercentFlagMerge.percent)) || [])
         .find((entry) => entry.type === hit.type);
       if (pct && pct.id !== hit.id) {
         return finish({
