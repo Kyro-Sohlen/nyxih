@@ -5,6 +5,9 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Final jewel/wind matcher wordings (pending local)
+- `8ebfb07e`: mapped 12 jewel-color socket wordings to `explicit.stat_853326030` and 4 Wind Skills chance variants to `explicit.stat_1555892157` in `wordedValueStat`; added regression; exported wordedValueStat. Probe 24→**8** unresolved, all 8 no trade IDs (every targetable matcher now resolves). Tests 800. Local ahead 1 after 1.0.1201; no release.
+
 ## 2026-12-24 — Release 1.0.1201: resistance pseudos and multi-placeholder wordings
 - Released per-element resistance pseudos (`dcadaf2d`), three multi-placeholder wording aliases (`1fd327e3`), and all-element minimum pseudo (`318aace9`) together with version bump. Release commit **`381380a6`**, tag **`v1.0.1201`**, CI **51492607298** success.
 - 799/799 tests, audit129/129, validate2/31; live gate picked up 3 more PoE2 stats 9522→**9525**, rebuilt DB. Setup 183,150,849 SHA matches latest.yml, portable166,666,795, blockmap192,616; local183,135,871 installed1.0.1201.0; packaged client/pseudo/stats/DB match. First fresh smoke hit N-lens focus flake; second passed SMOKE_OK Price222/44, state restored.

@@ -5,6 +5,8 @@
 **Published assets:** `Nyxih-1.0.1201-setup.exe` **183,150,849 bytes**, `Nyxih-1.0.1201-portable.exe` **166,666,795 bytes**, blockmap 192,616, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1201>.
 **Installed app:** **1.0.1201.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.1201-setup.exe` (183,135,871 bytes). First fresh-profile smoke hit the known N-lens focus flake; second passed `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 222/44 ms; state restored, Regex byte-identical.
 
+**Pending local work after 1.0.1201 (do not release until ~50 small fixes):** `8ebfb07e` resolves the last 16 targetable matcher strings — 12 jewel-color wordings → `explicit.stat_853326030`, 4 Wind chance variants → `explicit.stat_1555892157`; probe now 8 unresolved of 5,491, all 8 have no trade IDs. Suite **800/800**. `wordedValueStat` is now exported for tests.
+
 ## 2026-12-24 — Release 1.0.1201: resistance pseudos and multi-placeholder wordings
 
 - Released batch: `dcadaf2d` per-element Fire/Cold/Lightning resistance secondary pseudos; `1fd327e3` three multi-placeholder wording aliases; `318aace9` all-element minimum pseudo (formula all-res + lowest individual element). Matcher probe 27→**24** unresolved (8 no trade IDs, 16 targets = 12 jewel colours + 4 wind chances). Suite **799/799**.
