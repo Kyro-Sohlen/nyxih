@@ -306,7 +306,9 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   converts values (Recovery applied Instantly, Instant Recovery, flag merges,
   poison/percentage conversions). Nyxih resolves only its primary ID.
 - APT unique preset classification (Variant/fixedStats and hiding non-corrupted
-  unique implicits) is not fully ported; this finding was source-traced only.
+  unique implicits) is only partially ported: the implicit hiding landed in the
+  pending post-1.0.1201 batch; the Variant/fixedStats row classification remains
+  open and was source-traced only.
 
 - **APT total Chaos Resistance (1.1.19):** in PoE1 a single explicit, implicit
   or hybrid Chaos Resistance source now resolves to
@@ -354,6 +356,13 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   — all-resistance contributions plus the lowest individual element total (all
   15 + Fire 10 + Cold 20 + Lightning 30 → 25; all 15 only → 15; a single Cold
   22 and no other element produces no minimum row). Added regression; suite 799.
+
+- **APT unique implicit hiding (pending post-1.0.1201 batch):** for normal
+  (non-corrupted) PoE1 uniques, ordinary implicit-only groups no longer default
+  tick, following APT's finalFilterTweaks. Corrupted uniques and unique jewels
+  keep their implicits. Zana's Ingenuity now has 5 of 6 rows ticked (the base
+  implicit unticked); updated that regression. The Variant/fixedStats half of
+  APT's unique preset classification remains open. Suite 800.
 
 ## Open parity gaps after this audit
 

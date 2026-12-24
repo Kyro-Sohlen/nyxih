@@ -478,7 +478,7 @@ const dbFile = path.join(process.cwd(), 'data', 'poe1', 'db', 'nyxih-poe1.sqlite
 const canPreview = fs.existsSync(statsFile) && fs.existsSync(dbFile);
 
 test(
-  'unique price check marks every resolved mod, including numberless choice-pool lines',
+  'unique price check hides the ordinary base implicit but marks the remaining choice-pool lines',
   { skip: canPreview ? false : 'requires the local trade-stat cache and PoE1 matrix DB' },
   async () => {
     const result = await priceCheck({
@@ -491,7 +491,12 @@ test(
     assert.equal(result.ok, true);
     assert.equal(result.item.name, "Zana's Ingenuity");
     assert.equal(result.filters.length, 6);
-    assert.ok(result.filters.every((filter) => filter.enabled), 'all six unique mods start enabled');
+    assert.equal(result.filters.filter((filter) => filter.enabled).length, 5);
+    assert.equal(
+      result.filters.find((filter) => filter.implicit)?.enabled,
+      false,
+      'APT hides the non-corrupted unique base implicit'
+    );
     const penetration = result.filters.find((filter) => filter.id === 'explicit.stat_1025863792');
     const burning = result.filters.find((filter) => filter.id === 'explicit.stat_1643688236');
     assert.ok(penetration, 'Elemental Resistances cannot be Penetrated is present');

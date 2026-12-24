@@ -2174,6 +2174,21 @@ function selectRareDefaultIds(
  * item has only a few resolved rows every row is enabled (reference
  * finalFilterTweaks visibility threshold). */
 function selectUniqueDefaultIds(grouped, item = {}, { isBaseImplicit = () => false } = {}) {
+  if (item.game === 'poe1') {
+    // APT hides ordinary unique implicits (unless corrupted or a jewel): the
+    // pinned base already carries them. Keep the same window rule on the
+    // remaining visible rows, then apply its exact-family defaults.
+    const hideImplicit =
+      !item.corrupted && !/jewel/i.test(String(item.itemClass || ''));
+    const visible = hideImplicit
+      ? grouped.filter(
+          (group) =>
+            !((group.mods || []).length && (group.mods || []).every((mod) => mod.type === 'implicit'))
+        )
+      : grouped;
+    if (visible.length <= 3) return visible.map(groupKey);
+    return selectRareDefaultIds(visible, item, { isBaseImplicit, includeImplicit: false });
+  }
   if (grouped.length <= 3) return grouped.map(groupKey);
   return selectRareDefaultIds(grouped, item, { isBaseImplicit, includeImplicit: true });
 }
