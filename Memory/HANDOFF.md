@@ -17,7 +17,8 @@
 `588b216b` movement-speed pseudo now defaults on unless sole implicit; explicit/mixed sources tick. Tests 805. Docs note a newly discovered corrected reference reading: EE2 active rare/magic default is initUiModFilters pseudo preset (even Tier 1–2 raw explicit off), Nyxih still uses exact-style selection for PoE2 only; PoE2 switch to pseudo preset remains open.
 `4908e689` granted skill default gate: only level>=19 skill rows tick; lower-level stays visible unticked. Extended Grants Skill regression. Tests 805. Tried broad PoE2 pseudo-preset switch again (10 tests conflict) and reverted; documented open.
 `78beb48d` physical DPS default allow-list: daggers/claws/talismans keep pdps unticked; PoE1 attack staves allowed via warstaff tag. Twyzel test updated. Tests 805.
-`42a8ec94` veiled defaults: PoE2 rare/magic veiled gets `misc.ilvl` = printed ilvl by default (helper defaultVeiledItemLevelMins), no veiled flag; unique keeps veiled flag. Added tests; actual Standard query showed 19 results with ilvl78 no veiled. Missing unrevealed-mod count pseudo still open. Suite 805.
+`42a8ec94` veiled defaults: PoE2 rare/magic veiled gets `misc.ilvl` = printed ilvl by default (helper defaultVeiledItemLevelMins), no veiled flag; unique keeps veiled flag. Added tests; actual Standard query showed 19 results with ilvl78 no veiled. Then `526328e8` added the unrevealed-mod count pseudo. Suite 805.
+`526328e8` unique veiled PoE2 now sends `pseudo.pseudo_number_of_unrevealed_mods` min=count of `item.veiledMods` (fixture 5) alongside veiled flag; nonunique no count. Regression added. Suite 805.
 
 ## 2026-12-24 — Release 1.0.1201: resistance pseudos and multi-placeholder wordings
 
