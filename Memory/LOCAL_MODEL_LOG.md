@@ -5,6 +5,9 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Non-flask quality defaults (pending local)
+- `3bd95224`: defaultFlaskQualityMins generalized to weapon/armour/flask/charm/tincture threshold rules (nonrare weapons/armour >20; flasks any rarity >20; charms >=10; rare weapons/armour off; caller override wins). Renderer mirrors thresholds. Added regression; updated source-check strings. Tests 804. Local ahead 15; no release.
+
 ## 2026-12-24 — PoE2 elemental caster DPS defaults (pending local)
 - `f795c5cc`: propertyFilterRows for poe2 casterWeapon with edps>0 enables Total DPS; Edps follows >=15% split; Pdps/APS/crit remain false. Updated weapon-defaults test. Tests 803. Local ahead 13; no release.
 - Still not applied/validated: ordinary PoE2 implicit default, quality row.

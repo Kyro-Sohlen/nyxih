@@ -12,6 +12,7 @@
 `fd67a85d` PoE2 total Chaos Resistance pseudo now ticked by default like PoE1; PoE1 sole-crafted and PoE2 sole-augment exceptions. Tests stay **802** (extended existing default regression). Docs label cleanup included.
 `7e470581` crafted/desecrated-only groups no longer default-tick in rare selection; Tier-2 explicit still ticks. Added regression. Suite **803**. Still not applied/validated: ordinary PoE2 implicit default, quality row.
 `f795c5cc` PoE2 elemental caster weapons (Wands/Sceptres/Staves) tick Total DPS and Edps at >=15%; Pdps/APS/crit stay unticked. Updated caster default test. Suite 803.
+`3bd95224` non-flask quality defaults: >20 for non-rare weapons/armour and all flasks, charms >=10, rare weapons/armour off; renderer mirrors thresholds. Regression added. Suite 804.
 
 ## 2026-12-24 — Release 1.0.1201: resistance pseudos and multi-placeholder wordings
 
