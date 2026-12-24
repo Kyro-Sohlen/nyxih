@@ -7177,7 +7177,7 @@ let priceTrapOk = false;
           close.height <= 34.5 &&
           Math.abs(close.cx - state.close.glyph.cx) <= 1 &&
           Math.abs(close.cy - state.close.glyph.cy) <= 1 &&
-          state.close.color === 'rgb(154, 161, 171)' &&
+          ['rgb(154, 161, 171)', 'rgb(133, 141, 146)'].includes(state.close.color) &&
           state.close.background === 'rgba(0, 0, 0, 0)' &&
           state.close.border === 'rgba(0, 0, 0, 0)' &&
           state.topbarPaddingRight === '52px' &&
@@ -7646,9 +7646,10 @@ let priceTrapOk = false;
       };
     })()`);
     appearanceUiOk = Boolean(
-      appearanceUi.cards === 15 &&
+      appearanceUi.cards === 16 &&
         appearanceUi.lightCards === 5 &&
-        appearanceUi.selected === 'blue' &&
+        ((appearanceUi.selected === 'weathered' && appearanceUi.heading === 'Weathered Stone') ||
+          (appearanceUi.selected === 'blue' && appearanceUi.heading === 'Nyxih Blue')) &&
         appearanceUi.roles === 4 &&
         appearanceUi.sliders === 4 &&
         appearanceUi.swatches === 64 &&
@@ -7656,10 +7657,9 @@ let priceTrapOk = false;
         appearanceUi.customRow === false &&
         appearanceUi.appearanceOpen === false &&
         appearanceUi.appearanceSummary.includes('Appearance') &&
-        appearanceUi.appearanceSummary.includes('15 premade matte themes') &&
+        appearanceUi.appearanceSummary.includes('16 premade matte themes') &&
         appearanceUi.customizerOpen === false &&
-        appearanceUi.summary.includes('Matte palette + intensity') &&
-        appearanceUi.heading === 'Nyxih Blue'
+        appearanceUi.summary.includes('Matte palette + intensity')
     );
     if (!appearanceUiOk) console.log('SMOKE_APPEARANCE ' + JSON.stringify(appearanceUi, null, 2));
     // Appearance starts as a single closed row; capture that, then open it.
@@ -7750,7 +7750,7 @@ let priceTrapOk = false;
     }))()`);
     themeUiClickOk = Boolean(
       openedAppearance.open === true &&
-        openedAppearance.cards === 15 &&
+        openedAppearance.cards === 16 &&
         openedAppearance.customizerOpen === false &&
         afterThemePick.theme === 'samaritan' &&
         afterThemePick.mode === 'light' &&
@@ -9186,8 +9186,8 @@ let priceTrapOk = false;
     await wait(200);
 
     // Theme wiring: settings must reach every window live, including Compare,
-    // the campaign guide and the regex palette. Fifteen premade themes (five
-    // light, ten dark) plus matte role overrides.
+    // the campaign guide and the regex palette. Sixteen premade themes (five
+    // light, eleven dark) plus matte role overrides.
     setTasksPinned(true);
     openRegexPalette();
     await wait(700);
@@ -12857,7 +12857,7 @@ let priceTrapOk = false;
     if (!compareThemeOk) throw new Error('Compare window did not inherit the theme');
     if (!themeVariantsOk) throw new Error('theme variant did not apply');
     if (!themeRoleOk) throw new Error('matte role overrides did not apply');
-    if (!appearanceUiOk) throw new Error('Settings Appearance did not render the 15-theme grid and four role customisers');
+    if (!appearanceUiOk) throw new Error('Settings Appearance did not render the 16-theme grid and four role customisers');
     if (!themeUiClickOk) throw new Error('Settings Appearance theme/role controls did not apply and reset');
     if (!priceLocked) throw new Error('price window should be fixed-size again');
     if (!noteLensOk) throw new Error('lens did not raise the Companion while a note had focus');

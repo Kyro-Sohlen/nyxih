@@ -1,6 +1,6 @@
 # Themes & matte colour customisation
 
-Nyxih 0.110.0 replaces the old pick-any-colour custom theme with **15 premade
+Nyxih 0.110.0 replaces the old pick-any-colour custom theme with **16 premade
 matte themes** and a restrained customiser for four roles: **Titles & headings**,
 **Body text**, **Buttons** and **Highlights**.
 
@@ -11,10 +11,12 @@ even the game-colour family is tuned down to sit calmly beside the chrome.
 
 ![Samaritan theme in the Companion](Documentation/media/theme-samaritan.png)
 
-## The 15 themes
+## The 16 themes
 
-Light themes are listed first, then dark. `Nyxih Blue` remains the default for
-existing users. **Samaritan** is the white / charcoal / signal-red reference
+Light themes are listed first, then dark. **Weathered Stone** is the default
+for fresh installs: charcoal stone surfaces, warm grey text and restrained
+stone-grey buttons with subtle bronze accents. `Nyxih Blue` remains available
+and anyone who explicitly chose it keeps it. **Samaritan** is the white / charcoal / signal-red reference
 theme: paper-white surfaces, ink panels, matte red accents and a dark rail.
 Nyxih Blue uses matte blue buttons, the in-game currency tone for highlights and
 currency numbers, matte orange warnings (including AFK), green positive/acceptance
@@ -27,6 +29,7 @@ actions and red decline/delete/negative actions.
 | **Porcelain** | `porcelain` | Light | Cool pale grey, slate ink and dusty navy. | `#dde0e3` · `#f3f5f6` · `#263038` · `#4b6577` |
 | **Sage** | `sage` | Light | Pale stone green, moss ink and olive accent. | `#dde1d8` · `#f3f5ef` · `#2c3525` · `#5f7448` |
 | **Frost** | `frost` | Light | Icy grey-white, charcoal blue and muted teal. | `#dde2e6` · `#f2f5f7` · `#23333b` · `#426b7a` |
+| **Weathered Stone** | `weathered` | Dark | Weathered charcoal, warm stone text and restrained bronze. | `#111316` · `#1b1d20` · `#686b6d` · `#95835d` |
 | **Nyxih Blue** | `blue` | Dark | Deep slate blue with matte blue buttons and currency-toned highlights. | `#07080a` · `#101318` · `#476c90` · `#a99c80` |
 | **Graphite** | `graphite` | Dark | Neutral charcoal layers and muted silver. | `#0d0f10` · `#181b1e` · `#8d989f` · `#aab4bc` |
 | **Noir** | `noir` | Dark | Near-black monochrome, bone text, quiet silver. | `#080808` · `#121212` · `#a8a49b` · `#b8b4ab` |
@@ -42,6 +45,12 @@ Light themes keep the rail dark in every case, so the N mark, rail icons,
 Discord mark and white Ko-fi cup stay readable and the chrome matches the
 dark-chrome / paper-page look of the reference artwork.
 
+Nyxih's Weathered Stone surfaces use `#292b2e` elevated panels, `#2d3033` base
+dividers and `#454648` strong borders. Its body text is `#aca89d` (one step
+brighter than `#aaa69b` to clear 7:1 contrast on the panel), with `#d0c8b5`
+headings, `#858d92` cool-grey secondary text and the stone button `#686b6d`
+with near-ivory labels. Soft gradients follow the same charcoal/stone family.
+
 Dark themes and the fixed GGG trade cards use the in-game rarity palette: magic
 `#7996fc`, rare `#fcdf54`, unique `#ee6815` and currency `#a99c80`. Currency
 amounts and labels use the currency tone throughout; compact Price Check rows
@@ -51,9 +60,9 @@ cards keep their coin icons.
 ## Appearance in Settings
 
 **Settings → Appearance** is a single collapsed row by default, showing the
-current theme chip and "15 premade matte themes · optional colour controls".
+current theme chip and "16 premade matte themes · optional colour controls".
 Clicking it opens the full section: *Light & paper* and *Dark & ink* groups of
-15 swatch cards, plus the optional colour controls. It starts collapsed every
+16 swatch cards, plus the optional colour controls. It starts collapsed every
 time Settings is opened, stays open while you pick a theme (the in-place
 re-render keeps its open state), and can be closed again by clicking the
 summary. Leaving Settings resets it to collapsed.
@@ -99,7 +108,7 @@ new mode.
 
 ![Appearance with the customiser open on Samaritan](Documentation/media/theme-settings.png)
 
-![All 15 themes in the Companion](Documentation/media/theme-gallery.png)
+![Themes in the Companion](Documentation/media/theme-gallery.png)
 
 Light themes are tokenised across every window, not just the Companion:
 [Trade Search on Samaritan](Documentation/media/theme-search.png) ·
@@ -126,7 +135,7 @@ at the settings-store level too.
 
 ## How it is built
 
-- **`src/shared/themes.js`** is the single source of truth. It holds the 15
+- **`src/shared/themes.js`** is the single source of truth. It holds the 16
   theme specs, the two 16-colour matte palettes, the four roles, the color-mix
   and contrast helpers, legacy migration, validation and `resolveTheme()`.
   It is CommonJS for main/tests, a classic script (`window.NyxihThemes`) for the
@@ -167,7 +176,7 @@ at the settings-store level too.
 
 ### Contrast and readability
 
-All 15 themes are checked in `test/theme.test.mjs`: body text and titles are at
+All 16 themes are checked in `test/theme.test.mjs`: body text and titles are at
 least 7:1 on their card surface, muted text at least 4.5:1, button labels at
 least 4.5:1, rail text at least 7:1 and highlighted accents at least 4.2:1.
 Light themes' faint hint text is at least 4.5:1. PoE mod/tier colours get a
@@ -177,7 +186,7 @@ themes keep the familiar item hues slightly muted.
 The test also enforces that every palette colour and role default is matte
 (HSL saturation capped), that legacy ids migrate, that role colours must belong
 to the active mode's palette, and that the Settings view still renders exactly
-15 theme cards, four role rows and no colour picker.
+16 theme cards, four role rows and no colour picker.
 
 ## Verification
 
@@ -188,7 +197,7 @@ to the active mode's palette, and that the Settings view still renders exactly
 - `test/theme.test.mjs` also pins the opaque square outer shells, the
   transparent rounded shells (Compare/tasks) and the absence of non-lens native
   window regions.
-- Source smoke — all 15 themes applied in the Companion, tasks window and regex
+- Source smoke — all themes applied in the Companion, tasks window and regex
   palette; Compare inheritance; role overrides; Settings theme-card click,
   collapsed-by-default Appearance, opening it, theme pick keeping it open,
   collapsed-by-default customiser, open summary, title swatch, Reset all (which

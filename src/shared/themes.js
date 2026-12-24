@@ -6,7 +6,7 @@
  *   - renderer Settings: classic <script> sets window.NyxihThemes
  *   - node tests: require or globalThis
  *
- * One source of truth for the 15 premade themes, the matte role palettes and
+ * One source of truth for the 16 premade themes, the matte role palettes and
  * the resolved CSS variables applied by the preload.
  */
 (function themeModule(root, factory) {
@@ -16,7 +16,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function buildThemes() {
   'use strict';
 
-  const DEFAULT_THEME = 'blue';
+  const DEFAULT_THEME = 'weathered';
   const LEGACY_THEME_IDS = {
     custom: 'blue',
     light: 'samaritan',
@@ -286,6 +286,33 @@
       good: '#4b7a6d',
       warn: '#866b3c',
       danger: '#9a4b46'
+    },
+    {
+      id: 'weathered',
+      label: 'Weathered Stone',
+      description: 'Weathered charcoal, warm stone text and restrained bronze.',
+      mode: 'dark',
+      bg: '#111316',
+      panel: '#1b1d20',
+      elevated: '#292b2e',
+      input: '#141619',
+      top: '#292b2e',
+      bottom: '#0c0e11',
+      rail: '#0f1114',
+      brandWell: '#222529',
+      text: '#aca89d',
+      muted: '#858d92',
+      faint: '#6c7378',
+      title: '#d0c8b5',
+      button: '#686b6d',
+      buttonText: '#f4efe4',
+      highlight: '#95835d',
+      good: '#8ca58e',
+      warn: '#c29a63',
+      danger: '#bd7e78',
+      stroke: '#2d3033',
+      strokeStrong: '#454648',
+      glow2: '#858d92'
     },
     {
       id: 'blue',
@@ -591,10 +618,13 @@
     const railFaint = spec.railFaint || '#7e7a73';
     const railActive = light ? mixHex(highlight, '#ffffff', 0.42) : highlightBright;
     const selection = rgba(highlight, light ? 0.22 : 0.28);
-    const stroke = rgba(ink, light ? 0.14 : 0.08);
-    const strokeStrong = rgba(ink, light ? 0.26 : 0.16);
+    const stroke = spec.stroke || rgba(ink, light ? 0.14 : 0.08);
+    const strokeStrong = spec.strokeStrong || rgba(ink, light ? 0.26 : 0.16);
     const glow1 = rgba(highlight, light ? 0.1 : 0.08);
-    const glow2 = rgba(light ? mixHex(highlight, '#ffffff', 0.35) : '#5c7092', light ? 0.07 : 0.12);
+    const glow2 = rgba(
+      spec.glow2 || (light ? mixHex(highlight, '#ffffff', 0.35) : '#5c7092'),
+      light ? 0.07 : 0.12
+    );
     return {
       '--bg': spec.bg,
       '--glass': rgba(panel, light ? 0.94 : 0.88),
@@ -606,8 +636,8 @@
       '--surface-top': top,
       '--surface-bottom': bottom,
       '--surface-well': mixHex(spec.input, spec.bg, light ? 0.2 : 0.35),
-      '--surface-panel-2': mixHex(panel, top, 0.35),
-      '--surface-panel-3': mixHex(panel, top, 0.58),
+      '--surface-panel-2': spec.elevated || mixHex(panel, top, 0.35),
+      '--surface-panel-3': spec.elevated || mixHex(panel, top, 0.58),
       '--surface-deep': mixHex(panel, bottom, 0.55),
       '--surface-brand-well': spec.brandWell,
       '--surface-glow': glow1,

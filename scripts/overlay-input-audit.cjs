@@ -685,7 +685,7 @@ check(
   'stat/mod type labels should look like the trade-site labels'
 );
 check(
-  'all window themes are wired through the shared 15-theme resolver, matte roles and Compare',
+  'all window themes are wired through the shared 16-theme resolver, matte roles and Compare',
   (() => {
     const tokens = read('src/renderer/styles/tokens.css');
     const shared = read('src/shared/themes.js');
@@ -738,12 +738,12 @@ check(
         read('docs/FEATURES.md').includes('Samaritan') &&
         read('docs/FEATURES.md').includes('the **rail footer** below Settings') &&
         read('docs/FEATURES.md').includes('neutral hover') &&
-        read('docs/THEMES.md').includes('15 themes') &&
-        read('test/theme.test.mjs').includes('theme catalogue has 15 premade themes') &&
+        read('docs/THEMES.md').includes('16 themes') &&
+        read('test/theme.test.mjs').includes('theme catalogue has 16 premade themes') &&
         read('test/theme.test.mjs').includes('matte role overrides blend toward selected palette colours')
     );
   })(),
-  'theme tokens, the shared 15-theme resolver, matte role validation, preload application, the Appearance cards/role controls and Compare token usage must stay in sync'
+  'theme tokens, the shared 16-theme resolver, matte role validation, preload application, the Appearance cards/role controls and Compare token usage must stay in sync'
 );
 check(
   'theme changes broadcast live to mini windows and startup smoke verifies every current theme and role override',
@@ -770,7 +770,7 @@ check(
     read('src/main/main.js').includes('theme-ivory') === false &&
     read('src/main/main.js').includes('compare-ivory') === false &&
     read('src/main/main.js').includes('#e9e5df') === false,
-  'settings save must broadcast state; mini regex palette must use theme tokens; startup smoke must switch to Amethyst, verify Compare inherits it, cycle all 15 themes, exercise matte role overrides and the Appearance controls'
+  'settings save must broadcast state; mini regex palette must use theme tokens; startup smoke must switch to Amethyst, verify Compare inherits it, cycle all 16 themes, exercise matte role overrides and the Appearance controls'
 );
 check(
   'uniques mark all resolved stats and widen price-aware when a combo is absent',

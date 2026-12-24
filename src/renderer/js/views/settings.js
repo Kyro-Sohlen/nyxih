@@ -112,7 +112,7 @@ function appearanceHtml(themeId, overrides, open = false) {
       <summary class="appearance-summary">
         <span class="appearance-summary-copy">
           <span class="eyebrow">Appearance</span>
-          <span class="muted small appearance-summary-hint">15 premade matte themes · optional colour controls</span>
+          <span class="muted small appearance-summary-hint">16 premade matte themes · optional colour controls</span>
         </span>
         <span class="appearance-summary-meta">
           <span class="chip chip-brass" id="theme-current">${esc(theme.label)}</span>
@@ -120,7 +120,7 @@ function appearanceHtml(themeId, overrides, open = false) {
         </span>
       </summary>
       <div class="appearance-body">
-        <p class="muted small appearance-intro">15 premade matte themes. Pick one, then optionally tune titles, text, buttons and highlights with the matte palette and intensity.</p>
+        <p class="muted small appearance-intro">16 premade matte themes. Pick one, then optionally tune titles, text, buttons and highlights with the matte palette and intensity.</p>
         <details class="theme-customizer" id="theme-customizer"${overridesCount ? ' open' : ''}>
           <summary class="theme-customizer-head">
             <span class="theme-customizer-copy">

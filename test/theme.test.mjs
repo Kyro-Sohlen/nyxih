@@ -50,14 +50,14 @@ function hslSaturation(hex) {
   return lightness > 0.5 ? (max - min) / (2 - max - min) : (max - min) / (max + min);
 }
 
-test('theme catalogue has 15 premade themes with five light and ten dark, all matte', () => {
-  assert.equal(ThemeKit.THEMES.length, 15);
-  assert.equal(new Set(ThemeKit.THEMES.map((theme) => theme.id)).size, 15);
-  assert.equal(new Set(ThemeKit.THEMES.map((theme) => theme.label)).size, 15);
+test('theme catalogue has 16 premade themes with five light and eleven dark, all matte', () => {
+  assert.equal(ThemeKit.THEMES.length, 16);
+  assert.equal(new Set(ThemeKit.THEMES.map((theme) => theme.id)).size, 16);
+  assert.equal(new Set(ThemeKit.THEMES.map((theme) => theme.label)).size, 16);
   assert.equal(ThemeKit.THEMES.filter((theme) => theme.mode === 'light').length, 5);
-  assert.equal(ThemeKit.THEMES.filter((theme) => theme.mode === 'dark').length, 10);
-  assert.equal(ThemeKit.DEFAULT_THEME, 'blue');
-  for (const required of ['samaritan', 'paper', 'porcelain', 'sage', 'frost', 'blue', 'graphite', 'noir', 'brass', 'wraeclast', 'amethyst', 'ember', 'forest', 'copper', 'wine']) {
+  assert.equal(ThemeKit.THEMES.filter((theme) => theme.mode === 'dark').length, 11);
+  assert.equal(ThemeKit.DEFAULT_THEME, 'weathered');
+  for (const required of ['samaritan', 'paper', 'porcelain', 'sage', 'frost', 'weathered', 'blue', 'graphite', 'noir', 'brass', 'wraeclast', 'amethyst', 'ember', 'forest', 'copper', 'wine']) {
     assert.ok(ThemeKit.THEME_IDS.includes(required), `${required} theme exists`);
   }
   const samaritan = ThemeKit.THEMES.find((theme) => theme.id === 'samaritan');
@@ -87,8 +87,8 @@ test('legacy theme selections migrate to the new catalogue', () => {
   assert.equal(ThemeKit.migrateThemeId('light'), 'samaritan');
   assert.equal(ThemeKit.migrateThemeId('ivory'), 'samaritan');
   assert.equal(ThemeKit.migrateThemeId('amethyst'), 'amethyst');
-  assert.equal(ThemeKit.migrateThemeId('nonsense'), 'blue');
-  assert.equal(ThemeKit.normalizeThemeId('nonsense'), 'blue');
+  assert.equal(ThemeKit.migrateThemeId('nonsense'), 'weathered');
+  assert.equal(ThemeKit.normalizeThemeId('nonsense'), 'weathered');
 });
 
 test('Nyxih Blue uses matte blue buttons, currency-toned highlights, matte orange warnings, green positives and red negatives', () => {
@@ -103,6 +103,29 @@ test('Nyxih Blue uses matte blue buttons, currency-toned highlights, matte orang
   assert.equal(vars['--warn'], '#c9855a');
   assert.equal(vars['--good'], '#86b892');
   assert.equal(vars['--danger'], '#c47c7c');
+});
+
+test('Weathered Stone is the default stone-and-bronze chrome while keeping PoE item colours untouched', () => {
+  assert.equal(ThemeKit.DEFAULT_THEME, 'weathered');
+  const vars = ThemeKit.resolveTheme('weathered', {}).vars;
+  assert.equal(vars['--bg'], '#111316');
+  assert.equal(vars['--surface-panel'], '#1b1d20');
+  assert.equal(vars['--surface-panel-2'], '#292b2e');
+  assert.equal(vars['--surface-panel-3'], '#292b2e');
+  assert.equal(vars['--stroke'], '#2d3033');
+  assert.equal(vars['--stroke-strong'], '#454648');
+  assert.equal(vars['--text'], '#aca89d');
+  assert.equal(vars['--title'], '#d0c8b5');
+  assert.equal(vars['--muted'], '#858d92');
+  assert.equal(vars['--highlight'], '#95835d');
+  assert.equal(vars['--button-bg'], '#686b6d');
+  assert.equal(vars['--button-fg'], '#f4efe4');
+  assert.equal(vars['--poe-rarity-magic'], '#7996fc');
+  assert.equal(vars['--poe-rarity-rare'], '#fcdf54');
+  assert.equal(vars['--poe-rarity-unique'], '#ee6815');
+  assert.equal(vars['--poe-mod-explicit'], '#8c8ce8');
+  assert.equal(vars['--poe-tier-1'], '#e8c46a');
+  assert.equal(ThemeKit.resolveTheme('blue', {}).vars['--button-bg'], '#476c90', 'blue stays selectable');
 });
 
 test('every resolved theme keeps readable contrast and light themes are genuinely light', () => {
@@ -196,15 +219,16 @@ test('matte role overrides blend toward selected palette colours and validate by
   assert.equal(ThemeKit.nearestPaletteColor('samaritan', 'highlight').hex, '#9e3a34');
 });
 
-test('Settings renders 15 theme cards and four matte role customisers, with no custom colour picker', () => {
+test('Settings renders 16 theme cards and four matte role customisers, with no custom colour picker', () => {
   const html = renderSettings(SETTINGS_FIXTURE);
   const cards = [...html.matchAll(/class="theme-card"[^>]*data-theme="([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(cards, ThemeKit.THEMES.map((theme) => theme.id));
   assert.match(html, /Light &amp; paper/);
   assert.match(html, /Dark &amp; ink/);
-  assert.match(html, /data-theme="blue" aria-selected="true"/);
+  assert.match(html, /data-theme="weathered" aria-selected="true"/);
+  assert.match(html, /data-theme="blue" aria-selected="false"/);
   assert.match(html, /data-theme="samaritan" aria-selected="false"/);
-  assert.match(html, /15 premade matte themes/);
+  assert.match(html, /16 premade matte themes/);
   assert.equal((html.match(/class="theme-role"/g) || []).length, 4);
   for (const role of ['title', 'text', 'button', 'highlight']) {
     assert.match(html, new RegExp(`data-role="${role}"`));
@@ -213,7 +237,7 @@ test('Settings renders 15 theme cards and four matte role customisers, with no c
   assert.match(html, /data-color="#d8d2c6"/, 'dark palette swatches are rendered for the default theme');
   assert.match(html, /id="theme-roles-reset"[^>]*disabled/);
   assert.match(html, /<details class="appearance-disclosure" id="appearance-disclosure">/, 'Appearance section starts collapsed');
-  assert.match(html, /<summary class="appearance-summary">[\s\S]*?15 premade matte themes · optional colour controls[\s\S]*?id="theme-current">Nyxih Blue</);
+  assert.match(html, /<summary class="appearance-summary">[\s\S]*?16 premade matte themes · optional colour controls[\s\S]*?id="theme-current">Weathered Stone</);
   assert.match(html, /<details class="theme-customizer" id="theme-customizer">/, 'colour customiser starts collapsed');
   assert.match(html, /<summary class="theme-customizer-head">[\s\S]*?Customise colours[\s\S]*?Matte palette \+ intensity for titles, text, buttons and highlights/);
   assert.doesNotMatch(html, /type="color"|theme-custom-row|theme-custom-color|Custom colour/);

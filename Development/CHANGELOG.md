@@ -1,5 +1,22 @@
 # Changelog
 
+## Release 1.0.1212 — Weathered Stone default theme
+
+- **New official default theme:** **Weathered Stone** uses a 85/10/5 mix:
+  charcoal stone surfaces (`#111316`, panels `#1b1d20`, elevated `#292b2e`),
+  warm grey text (`#aca89d`, headings `#d0c8b5`, cool-grey `#858d92`) and
+  restrained bronze accents (`#95835d`). Primary buttons are stone grey
+  (`#686b6d` with near-ivory `#f4efe4` text), replacing the blue button.
+  Gradients and glows follow the same charcoal/stone family.
+- **Scope:** theme tokens change Nyxih chrome only (windows, panels, inputs,
+  buttons, tabs, rails); in-game item/rarity/mod/tier colours stay untouched.
+  Nyxih Blue remains selectable. Fresh installs default to Weathered Stone;
+  existing explicit theme choices are preserved.
+- **Verification:** 827/827 tests; overlay input audit 129; source smoke
+  `SMOKE_OK` with 96 captures and 0 renderer errors, including the new theme
+  screenshot. `git diff --check` clean.
+- **Release record:** pending CI and published asset verification.
+
 ## Release 1.0.1211 — decimal Vaal-modified unique bounds
 
 - **Fixed:** Vaal-adjusted unique numeric ranges keep the stat's own decimal
