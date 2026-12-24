@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1209 (2026-12-24)
+**Status:** current as of 1.0.1210 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1210 highlights (2026-12-24)
+
+- Corrupted unique numeric modifiers changed by a Vaal Orb now appear in Price Check, using the normal unique value to expose a usable range. Truly fixed stats stay hidden.
 
 ## 1.0.1209 highlights (2026-12-24)
 

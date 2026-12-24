@@ -1,5 +1,23 @@
 # Changelog
 
+## Release 1.0.1210 — Vaal-altered corrupted unique numeric stats
+
+- **Fixed:** a Vaal Orb can apply its 0.78–1.22× magnitude multiplier to
+  numeric unique explicit modifiers, including normally fixed value lines.
+  EE2's `hideNotVariableStat` hid those rows because no range was printed.
+  Nyxih now reads the normal value from `data/poe2/unique-fixed-definitions`
+  and exposes a corrupted unique row when its rounded Vaal range has more than
+  one possible value. The Biting Gale `-8%` Deflection row now appears; the
+  uncorrupted fixed `-10%` row stays hidden; `Lose 1` stays hidden after
+  rounding. Uncorrupted unique defaults are unchanged.
+- **Regression:** corrupted Biting Gale checks the -8 roll, editable
+  `-12..-8` bounds, unticked corrupted default and the absent Lose-1 row.
+- **Verification:** 826/826 tests; combined differential 12,064 cases,
+  11,835 compared/clean, 229 explained skips, zero mismatches; overlay input
+  audit 129; `validate:data` 2 valid / 31 known warnings; `git diff --check`
+  clean.
+- **Release record:** pending CI and published asset verification.
+
 ## Release 1.0.1209 — broad Price Check recognition pass
 
 - **Most items fixed:** a broad price-check pass covers item parsing, item

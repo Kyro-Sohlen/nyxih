@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1210
+
+Released 2026-12-24.
+
+- **Vaal-modified unique stats:** Price Check now shows numeric stats that a Vaal Orb has changed on corrupted uniques. Truly fixed stats stay hidden; some uncommon cases may still be discovered later.
+
 ## Status: 1.0.1209
 
 Released 2026-12-24.
