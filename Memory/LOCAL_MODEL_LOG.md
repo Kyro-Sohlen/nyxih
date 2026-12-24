@@ -13,6 +13,11 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Released Nyxih 1.0.1218
+- **PoE1 connector fix:** after 1.0.1217 user reported unchanged tree. Root cause: PoB1 `line-3.png` line/orbit quads need projective mapping; our affine 2-triangle helper distorted arcs (and after 1.0.1217 they were disabled). Implemented `unitSquareHomography`, `mapUnitSquare`, `drawTreeArtProjectiveQuad` (4×4 tessellation), re-enabled `buildPoe1TexturedConnectors`, loaded `line` sheet, and filtered to visible ascendancy. Live source CDP capture `poe1-tree-projective-actual.png` inspected — connected official arcs.
+- Release commit `151c394c`, tag `v1.0.1218`, CI `51641565781` success; setup 190,262,986 (SHA-512 matches latest.yml), portable 173,693,671, blockmap 198,937, latest.yml 348; notes published.
+- Gates: 829/829 tests, overlay 129, diff clean; source smoke `SMOKE_OK` (96 captures, 0 errors, 258/57 ms); installed smoke `SMOKE_OK` (96 captures, 0 errors, 290/104 ms). State restored (`weathered`, `showLens=false`, Regex byte-identical), app running 1.0.1218. Also opened installed PoB to confirm reference tree screenshot (closed afterward).
+
 ## 2026-12-24 — Released Nyxih 1.0.1217
 - **PoE1 tree:** after 1.0.1216 user still saw missing mastery art/unconnected dots. Added `inactiveIcon`/`activeIcon` fields to 3_29 + 3_30 data and official `masteryInactive`/`masteryActiveSelected` rendering (315/315 resolve). Rebuilt art manifest with mastery/jewel/tattoo/line/jewel-radius sheets. Tried PoB1 textured connector quads; Canvas2D affine approximation floated arcs, so disabled PoE1 connectorRenders and restored orbit/group-derived vector arcs filtered to active ascendancy. Wrote 3_30 builder with generic Lua table parser. Verified source canvas capture `poe1-tree-vector-connected.png`.
 - Release commit `f8a22575`, tag `v1.0.1217`, CI `51638601740` success; setup 190,262,310 (SHA-512 matches latest.yml), portable 173,696,752, blockmap 198,959, latest.yml 348; notes published.

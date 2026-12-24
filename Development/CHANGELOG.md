@@ -9,8 +9,19 @@
   maps PoB's official `LineConnector*` and `Orbit*` sprites onto the tree.
   Connectors remain filtered to the active ascendancy and connected curves
   are drawn with the official art instead of the vector fallback.
-- **Verification:** 829/829 tests; live source CDP capture inspected
-  (`poe1-tree-projective-actual.png`). Final smoke/CI/release record pending.
+- **Verification:** 829/829 tests; overlay 129; notes checker OK; diff clean.
+  Source smoke `SMOKE_OK` (96 captures, 0 errors, price 258/57 ms); installed
+  smoke `SMOKE_OK` (96 captures, 0 errors, price 290/104 ms). Live source CDP
+  capture inspected (`poe1-tree-projective-actual.png`).
+- **Release record:** release commit **`151c394c`**; tag **`v1.0.1218`**; CI
+  run [51641565781](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51641565781)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1218>.
+  Assets: setup **190,262,986 bytes** SHA-512
+  `lPUkCK80ANazCUsopZZJnWDYF6s6fVw6ARIkDgnn2Pz8uLg7c4aizFEeXX9L8BQ0F+vFuf6rhE0th6SEQS88Vg==`
+  (matches latest.yml), portable **173,693,671 bytes**, blockmap **198,937**
+  bytes, latest.yml 348. Player-facing notes published.
+- **State:** installed 1.0.1218.0; restored `weathered` / `showLens=false`;
+  Regex byte-identical; app running.
 
 ## Release 1.0.1217 — official PoE1 mastery art and connected curves
 
