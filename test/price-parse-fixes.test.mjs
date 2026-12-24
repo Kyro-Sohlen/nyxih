@@ -63,7 +63,7 @@ Spells have +0.1 seconds to Total Cast Time
 While Doedre lacked Maligaro's sense of style,
 she surpassed her master in pure malevolence.`;
 
-test('PoE2 fractured mods use the explicit stat family in Stat mode, but fractured in Base mode', () => {
+test('PoE2 fractured, crafted and desecrated mods use the explicit stat family in Stat mode, but keep their source family in Base mode', () => {
   const stat = normalSearchMod(
     { type: 'fractured', label: 'fractured', text: '#% increased Critical Hit Chance' },
     { exactBase: false, game: 'poe2' }
@@ -79,12 +79,29 @@ test('PoE2 fractured mods use the explicit stat family in Stat mode, but fractur
   assert.equal(base.type, 'fractured');
   assert.equal(base.sourceType, undefined);
 
-  // Other PoE2 source families still keep their own trade families in Stat mode.
-  const crafted = normalSearchMod(
-    { type: 'crafted', label: 'crafted', text: '#% increased Critical Hit Chance' },
+  // Crafted and desecrated roll calculations follow the same EE2 pseudo-preset
+  // remap to the explicit family; only the Base-mode query keeps the source
+  // family. Families without that remap (essence) stay as they are.
+  for (const family of ['crafted', 'desecrated']) {
+    const statMode = normalSearchMod(
+      { type: family, label: family, text: '#% increased Critical Hit Chance' },
+      { exactBase: false, game: 'poe2' }
+    );
+    assert.equal(statMode.type, 'explicit', family);
+    assert.equal(statMode.sourceType, family);
+    assert.equal(statMode.label, family);
+    const baseMode = normalSearchMod(
+      { type: family, label: family, text: '#% increased Critical Hit Chance' },
+      { exactBase: true, game: 'poe2' }
+    );
+    assert.equal(baseMode.type, family);
+    assert.equal(baseMode.sourceType, undefined);
+  }
+  const essence = normalSearchMod(
+    { type: 'essence', label: 'essence', text: '#% increased Critical Hit Chance' },
     { exactBase: false, game: 'poe2' }
   );
-  assert.equal(crafted.type, 'crafted');
+  assert.equal(essence.type, 'essence');
 });
 
 test('post-fetch unique bands do not lower exact level or high-roll defaults', () => {
@@ -168,7 +185,7 @@ test('a PoE2 fractured suffix resolves to the explicit trade stat but starts unt
   assert.equal(result.filters.some((filter) => String(filter.id).startsWith('fractured.')), false);
 });
 
-test('Doedre\'s Tenure cast-time unique modifier resolves to the explicit stat', async () => {
+test('Doedre\'s Tenure hides fixed unique modifiers under the EE2 pseudo preset while keeping ranged rolls', async () => {
   const result = await priceCheck({
     itemText: doedresTenure,
     league: 'Conquerors of Wraeclast',
@@ -178,8 +195,19 @@ test('Doedre\'s Tenure cast-time unique modifier resolves to the explicit stat',
   });
   assert.equal(result.ok, true);
   const castTime = result.filters.find((filter) => /Total Cast Time/.test(filter.text || ''));
-  assert.ok(castTime, 'the unique modifier has a trade filter');
-  assert.equal(castTime.id, 'explicit.stat_2624631072');
-  assert.equal(castTime.enabled, true);
-  assert.equal(result.unmatched.includes('Spells have +0.1 seconds to Total Cast Time'), false);
+  assert.equal(castTime, undefined, 'a fixed unique roll is hidden, not exposed as a stat filter');
+  assert.equal(
+    result.unmatched.includes('Spells have +0.1 seconds to Total Cast Time'),
+    false
+  );
+  assert.ok(
+    result.item.mods.some((mod) => mod.text === 'Spells have +0.1 seconds to Total Cast Time'),
+    'the parsed unique line is still available on the item'
+  );
+  const ranged = result.filters.filter((filter) => filter.label === 'unique');
+  assert.deepEqual(
+    ranged.map((filter) => filter.id),
+    ['explicit.stat_4052037485', 'explicit.stat_328541901']
+  );
+  assert.ok(ranged.every((filter) => filter.enabled));
 });

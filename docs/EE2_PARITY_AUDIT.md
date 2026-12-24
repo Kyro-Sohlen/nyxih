@@ -650,3 +650,62 @@ Continue the remaining resolver/category policy work above, with a shared
 context-aware official-stat selector and EE2-aligned preset/default-selection
 model. The greedy multi-line matcher, source-family parsing and the category
 mappings listed as verified are implemented and tested.
+
+## Full PoE2 price-check behavioral differential (final audit)
+
+The differential now runs the unmodified Exiled Exchange 2 parser, presets and
+trade-request builder from `.tools/Exiled-Exchange-2` through the test-only
+oracle in `scripts/ee2-poe2-oracle/`. It compares EE2's active-preset rows,
+search identity and final trade query against Nyxih `priceCheck` (preview mode)
+plus `buildQuery`. No network requests are made.
+
+Commands:
+
+```powershell
+node scripts/ee2-poe2-oracle/build.mjs
+node scripts/build-ee2-poe2-stat-metadata.mjs
+node scripts/audit-ee2-poe2-price-behavior.mjs --suite=all --out=.smoke/behavior-audit-all-final-C.json
+node scripts/audit-ee2-poe2-price-behavior.mjs --suite=all --out=.smoke/behavior-audit-all-final-D.json
+```
+
+Final combined run (two consecutive clean runs; exit code 0 with zero
+mismatches): **12,064 cases**, **11,835 compared and clean**, **229 explained
+skips**, zero search/query/row mismatches. Components:
+
+- **Synthetic stat corpus (11,983 matcher/context cases):** 11,777 compared
+  and clean. Skips: 16 Nyxih no-mod parses, 8 EE2 parse failures, 71 synthetic
+  contexts where EE2 does not instantiate the target stat (the wording is
+  covered by the wording corpus), 103 EE2 option mappings whose option is
+  absent or points to different current official text (the current official
+  GGG dictionary is authoritative), and 8 EE2 query-path bounds errors.
+- **Fixture/state corpus (81 fixture and inline cases):** 58 compared and
+  clean. Skips: 12 EE2 parser failures, 4 No-market-data items (Uncut
+  Skill/Spirit gems), and 7 explicitly listed Nyxih-only legacy inline
+  fixtures. The legacy inputs have no advanced modifier headers or use older
+  `Waystone Tier:`/no-Area-Level labels, so EE2 produces zero modifiers,
+  undefined map metadata or an empty area filter for them; they are excluded
+  only as `ee2-legacy-fixture-format` entries with reasons in the report.
+
+Parity changes landed in this round include:
+
+- EE2 active preset/default selection for PoE2: pseudo grouping only for
+  pseudo-preset items (plus the exact-tablet pseudo exception), optionized
+  rows, unique small-window rules, and unique `fixedStats` variant tagging
+  (variant rows bypass EE2's const-roll hide and remain visible; fixed
+  constants such as `Historic` stay hidden).
+- Pseudo-preset source-family conversion of crafted/fractured/desecrated
+  stats to the explicit family when that family exists, preserving the source
+  label and exposing source-family clones only where EE2 does.
+- Signed range semantics: EE2 `better` direction, inverted trade ranges,
+  DP-aware/raw-average default ranges (e.g. 3.5 → roll 3 but default range 3,
+  not 2.7), ambiguous negative-value bounds, and corrupted/fixed-roll bound
+  expansion (e.g. `+119(100)`) plus parenthesized unique bounds.
+- Empty-modifier counts and option mapping, exact-tablet pseudo rows, tierless
+  explicit default gating, weapon property consumption (local crit and flat
+  Spirit stat ownership), exact base/category pinning, and metadata-driven
+  alternative/OR rows.
+- `Relax −10%` now also raises max-only EE2 lower-is-better thresholds (and
+  preserves the existing signed/step-floored min relaxation) via the pure
+  `src/renderer/js/relax-stats.js` helper with regression tests.
+- Test expectations updated to these verified reference behaviours; suite
+  **826/826 passing**. No release, tag or commit was made for this goal.

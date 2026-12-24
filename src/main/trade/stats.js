@@ -48,12 +48,25 @@ const POSITIVE_WORDING_PATTERNS = require('./positive-wording-aliases.json').map
   }
 );
 
+let ee2Poe2MetadataCache = null;
+function ee2Poe2MetadataForResolver() {
+  if (ee2Poe2MetadataCache) return ee2Poe2MetadataCache;
+  try {
+    ee2Poe2MetadataCache = require('./ee2-poe2-stat-metadata.json');
+  } catch {
+    ee2Poe2MetadataCache = {};
+  }
+  return ee2Poe2MetadataCache;
+}
+
 // EE2's stats.ndjson picks one option ID when GGG publishes several same-text
 // optionized entries. These are the unambiguous allocation collisions in the
 // current PoE2 trade dictionary (the other option IDs are legacy duplicates).
 const OPTIONIZED_STAT_PREFERENCE = new Map([
-  ['allocates strike true', '45177'],
-  ['allocates devastation', '48006'],
+  // EE2 resolves duplicate matcher strings with Array.find(), so the first
+  // matcher value wins. Its renderer table lists |19183 / |1155 first.
+  ['allocates strike true', '19183'],
+  ['allocates devastation', '1155'],
   ['# to level of all skeletal sniper skills', '160'],
   ['# to level of all herald of blood skills', '186'],
   ['# to level of all tamed companion skills', '193'],
@@ -756,7 +769,11 @@ function localTwinFor(text, index, requestedType) {
  * available. Returns the numeric stat hash or null.
  */
 function contextualStatHash(text, options = {}) {
-  const normalized = normalizeText(text).replace(/\(#+\)/g, '#').replace(/#+-#+/g, '#');
+  const normalized = normalizeText(text)
+    .replace(/\(#+\)/g, '#')
+    .replace(/#+-#+/g, '#')
+    .replace(/\breduced\b/g, 'increased')
+    .replace(/\bless\b/g, 'more');
   const name = String(options.itemName || '').trim().toLowerCase();
   const classText = String(options.itemClass || '').trim().toLowerCase();
   const weaponClass =
@@ -765,6 +782,9 @@ function contextualStatHash(text, options = {}) {
     );
   if (normalized === '#% increased spirit') {
     return /\bsceptres?\b/.test(classText) ? '3984865854' : '1416406066';
+  }
+  if (normalized === 'recover #% of maximum mana on kill') {
+    return /^(?:shields?|targes?)$/i.test(classText) ? '1030153674' : '1604736568';
   }
   if (normalized === 'dazes on hit') {
     return weaponClass ? '2933846633' : '3146310524';
@@ -829,18 +849,6 @@ function contextualStatHash(text, options = {}) {
   if (normalized === 'guards take #% increased damage') {
     return /relics?$/i.test(classText) ? '408585189' : '873692616';
   }
-  if (normalized === 'map contains an additional essence') {
-    return /overseer tablet/i.test(String(options.baseType || '')) ? '2162684861' : '395808938';
-  }
-  if (normalized === 'map contains an additional shrine') {
-    return /overseer tablet/i.test(String(options.baseType || '')) ? '3042527515' : '1468737867';
-  }
-  if (normalized === 'map contains an additional strongbox') {
-    return /overseer tablet/i.test(String(options.baseType || '')) ? '3040603554' : '3240183538';
-  }
-  if (normalized === 'map contains an additional azmeri spirit') {
-    return /overseer tablet/i.test(String(options.baseType || '')) ? '775597083' : '358129101';
-  }
   // EE2's ItemCategory.Tablet is named "TowerAugment"; the clipboard class is
   // "Tablet"/"Tablets" (Nyxih's matrix category is "TowerAugmentation").
   const towerAugmentation = /^(?:tablets?|toweraugment(?:ation)?)$/i.test(classText);
@@ -850,8 +858,12 @@ function contextualStatHash(text, options = {}) {
   if (normalized === '#% increased rarity of items found' && towerAugmentation) {
     return '2306002879';
   }
-  if (normalized === '#% increased gold found in this area' && towerAugmentation) {
-    return '1276056105';
+  if (
+    normalized === '#% increased gold found in this area' ||
+    normalized === '#% increased gold found in map' ||
+    normalized === '#% increased gold found in your maps'
+  ) {
+    return towerAugmentation ? '1276056105' : '1133965702';
   }
   if (/^has # charm slots?$/.test(normalized)) {
     return /^belts?$/i.test(classText) ? '2582079000' : '1416292992';
@@ -876,7 +888,7 @@ function contextualStatHash(text, options = {}) {
   // Dusk Vigil (Ashen Staff) uses the wand "more Spell Damage" stat, and the
   // two "more Spell Fire Damage" uniques use different IDs.
   if (normalized === '#% more spell damage' && name === 'dusk vigil') return '586295982';
-  if (normalized === '#% more spell fire damage') {
+  if (normalized === '#% more spell fire damage' || normalized === '#% less spell fire damage') {
     if (name === 'ashcaller') return '1727490735';
     if (name === 'the searing touch') return '2819922232';
     const fireHints = [options.itemClass, options.baseType, ...(options.itemTags || [])]
@@ -887,7 +899,7 @@ function contextualStatHash(text, options = {}) {
     if (/\b(?:staff|staves|stave)\b/.test(fireHints)) return '2819922232';
     return null;
   }
-  if (normalized !== '#% more spell damage') return null;
+  if (normalized !== '#% more spell damage' && normalized !== '#% less spell damage') return null;
   const hints = [options.itemClass, options.baseType, ...(options.itemTags || [])]
     .filter(Boolean)
     .join(' ')
@@ -908,6 +920,14 @@ function contextualStatHash(text, options = {}) {
  *   It is used when extending a candidate across several printed lines.
  */
 function resolveMod(mod, index, prefer = null, options = {}) {
+  if (
+    options.game === 'poe2' &&
+    normalizeText(mod.text) === '#% chance to daze on hit'
+  ) {
+    // EE2's generated matcher table accepts the chance wording for the
+    // numberless "Dazes on Hit" trade stat.
+    mod = { ...mod, text: 'Dazes on Hit' };
+  }
   const jewelSocket = /^You can only Socket (Emerald|Ruby|Sapphire) Jewels in this item$/i.exec(
     String(mod.text || '').trim()
   );
@@ -982,6 +1002,25 @@ function resolveMod(mod, index, prefer = null, options = {}) {
   const local = Boolean(options.preferLocal);
   const preferred = TYPE_PREFERENCE[prefer || mod.type] || TYPE_PREFERENCE.explicit;
   const requestedType = prefer || mod.type || 'explicit';
+  if (options.game === 'poe2' && ['sanctum', 'sanctified'].includes(requestedType)) {
+    const sanctumAliases = {
+      '#% increased monster damage': 'sanctum.stat_1890519597',
+      '#% maximum player resistances': 'sanctum.stat_3376488707',
+      '#% increased movement speed': 'sanctum.stat_1416455556',
+      '#% reduced movement speed': 'sanctum.stat_1416455556',
+      'players have #% increased movement speed': 'sanctum.stat_1416455556',
+      'players have #% reduced movement speed': 'sanctum.stat_1416455556'
+    };
+    const aliasId = sanctumAliases[normalizeText(mod.text)];
+    if (aliasId) {
+      return {
+        id: aliasId,
+        text: index.get(normalizeText(mod.text))?.find((entry) => entry.id === aliasId)?.text || mod.text,
+        type: 'sanctum',
+        confidence: 'exact'
+      };
+    }
+  }
   const strictFamily = Boolean(mod.annotated) && requestedType !== 'explicit';
   const finish = (hit) => (local ? preferLocalVariant(hit, index, requestedType) : hit);
   if (
@@ -1184,17 +1223,22 @@ function resolveMod(mod, index, prefer = null, options = {}) {
         resolvedByContext = true;
       }
     }
-    const alternatives = [
-      ...new Set(
-        candidates
-          .filter(
-            (entry) =>
-              entry.type === hit.type &&
-              normalizeLiteralText(entry.text) === normalizeLiteralText(hit.text)
-          )
-          .map((entry) => entry.id)
-      )
-    ];
+    const alternatives =
+      options.game === 'poe2'
+        ? ee2Poe2MetadataForResolver().tradeIdAlternatives?.[
+            `${hit.type}:${hit.id}`
+          ] || []
+        : [
+            ...new Set(
+              candidates
+                .filter(
+                  (entry) =>
+                    entry.type === hit.type &&
+                    normalizeLiteralText(entry.text) === normalizeLiteralText(hit.text)
+                )
+                .map((entry) => entry.id)
+            )
+          ];
     return {
       ...hit,
       confidence: 'exact',
@@ -1219,7 +1263,9 @@ function resolveMod(mod, index, prefer = null, options = {}) {
   // Tower Augmentation area mods use different trade stats from ordinary map
   // mods; two of them only exist in the official table with a qualifier.
   if (/^(?:tablets?|toweraugment(?:ation)?)$/i.test(String(options.itemClass || ''))) {
-    const normalized = normalizeText(mod.text);
+    const normalized = normalizeText(mod.text)
+      .replace(/\breduced\b/g, 'increased')
+      .replace(/\bless\b/g, 'more');
     const towerText =
       normalized === '#% increased gold found in this area'
         ? '#% increased Gold found in this Area (Gold Piles)'
@@ -1278,6 +1324,7 @@ function resolveMod(mod, index, prefer = null, options = {}) {
       }
       // This printed wording is inverse of the positive "Prevent" stat.
       mod.values = mod.values.map((value) => -value);
+      mod.signApplied = true;
       return finish(hit);
     }
   }
@@ -1295,6 +1342,7 @@ function resolveMod(mod, index, prefer = null, options = {}) {
         if (mod.bounds) {
           mod.bounds = { min: -Number(mod.bounds.max), max: -Number(mod.bounds.min) };
         }
+        mod.signApplied = true;
       } else if (
         worded.value !== undefined &&
         (!Array.isArray(mod.values) || !mod.values.length)
@@ -1465,6 +1513,90 @@ function resolveMod(mod, index, prefer = null, options = {}) {
       });
     }
   }
+  if (options.game === 'poe2') {
+    if (/^Your Maps contain\b.*\bStrongbox(?:es)?\b/i.test(String(mod.text || '').trim())) {
+      const strongboxHit = chooseExact(
+        index.get(normalizeText('Map contains # additional Strongboxes')) || []
+      );
+      if (strongboxHit) return finish({ ...strongboxHit, confidence: 'exact' });
+    }
+    const numericMapCount = /^(.*?) (\d+(?:\.\d+)?) additional (Essences?|Shrines?|Strongbox(?:es)?|Abyss(?:es)?|Azmeri Spirits?)$/i.exec(
+      String(mod.text || '').trim()
+    );
+    if (numericMapCount) {
+      const singular = {
+        Essences: 'Essence',
+        Essence: 'Essence',
+        Shrines: 'Shrine',
+        Shrine: 'Shrine',
+        Strongboxes: 'Strongbox',
+        Strongbox: 'Strongbox',
+        Abysses: 'Abyss',
+        Abyss: 'Abyss',
+        'Azmeri Spirits': 'Azmeri Spirit',
+        'Azmeri Spirit': 'Azmeri Spirit'
+      }[numericMapCount[3].replace(/\b(essences|shrines|strongboxes|abysses|azmeri spirits)\b/i, (value) => {
+        const lower = value.toLowerCase();
+        return lower === 'azmeri spirits'
+          ? 'Azmeri Spirits'
+          : lower[0].toUpperCase() + lower.slice(1);
+      })];
+      const prefix = numericMapCount[1]
+        .replace(/\bArea contains\b/i, 'Map contains')
+        .replace(/\bYour Maps contain\b/i, 'Map contains');
+      if (
+        /^azmeri spirits?$/i.test(numericMapCount[3]) &&
+        !/overseer tablet/i.test(String(options.baseType || ''))
+      ) {
+        const azmeriHit = chooseExact(
+          index.get(
+            normalizeText(
+              `${prefix} ${numericMapCount[2]} additional Azmeri Spirit`
+            )
+          ) || []
+        );
+        if (azmeriHit) {
+          const { alternatives: _azmeriAlternatives, ...azmeriClean } = azmeriHit;
+          return finish({ ...azmeriClean, confidence: 'exact' });
+        }
+      }
+      const mapCountHit =
+        numericMapCount[3].toLowerCase().startsWith('strongbox')
+          ? null
+          : chooseExact(
+              index.get(normalizeText(`${prefix} an additional ${singular}`)) || []
+            );
+      if (mapCountHit) {
+        const { alternatives: _mapAlternatives, ...mapCountClean } = mapCountHit;
+        return finish({ ...mapCountClean, confidence: 'exact' });
+      }
+    }
+  }
+  if (contextHash && options.game === 'poe2') {
+    const contextualKey = normalizeText(
+      String(mod.text || '')
+        .replace(/\breduced\b/gi, 'increased')
+        .replace(/\bless\b/gi, 'more')
+    );
+    const contextualHit = (index.get(contextualKey) || []).find(
+      (entry) =>
+        entry.type === requestedType &&
+        String(entry.id || '') === String(contextHash) ||
+        (entry.type === requestedType &&
+          String(entry.id || '').endsWith(`stat_${contextHash}`))
+    );
+    if (contextualHit) return finish({ ...contextualHit, confidence: 'exact' });
+  }
+  if (
+    options.game === 'poe2' &&
+    requestedType === 'implicit' &&
+    normalizeText(mod.text) === 'culling strike'
+  ) {
+    const cullingHit = (index.get(normalizeText('Culling Strike (Local)')) || []).find(
+      (entry) => entry.type === 'implicit'
+    );
+    if (cullingHit) return finish({ ...cullingHit, confidence: 'exact' });
+  }
   if (index.literalIndex && /\d/.test(String(mod.text || ''))) {
     for (const key of literalKeyVariants(mod.text)) {
       const keys = / \((?:global|local)\)$/.test(key) ? [key] : [key, `${key} (global)`];
@@ -1481,6 +1613,73 @@ function resolveMod(mod, index, prefer = null, options = {}) {
     for (const candidateKey of keys) {
       const hit = chooseExact(index.get(candidateKey) || []);
       if (hit) return finish(hit);
+    }
+  }
+  if (options.game === 'poe2') {
+    // EE2's generated matcher table carries additional wordings for map and
+    // gold area mods ("in your Maps", "in Map", reduced polarity, and the
+    // "(Gold Piles)" official suffix). Only use these after the official
+    // exact wording above did not resolve, so distinct official stats that
+    // share the plain wording keep their normal identity.
+    const aliWorded = String(mod.text || '')
+      .replace(/\bin your Maps\b/gi, 'in Map')
+      .replace(/\bin this Area\b/gi, 'in Map')
+      .replace(/\bYour Maps contain\b/gi, 'Map contains')
+      .replace(/\bArea contains\b/gi, 'Map contains')
+      .replace(/\buses remaining\b/gi, 'use remaining')
+      .replace(/\.\s*-?1% to this value when used\s*$/i, '')
+      .replace(/\breduced\b/gi, 'increased')
+      .replace(/\bless\b/gi, 'more');
+    const attempts = new Set();
+    if (aliWorded !== String(mod.text || '')) attempts.add(aliWorded);
+    {
+      const worded = /^(.*?) (\d+(?:\.\d+)?) additional (Essences|Shrines|Strongboxes|Abysses|Azmeri Spirits)$/i.exec(
+        aliWorded
+      );
+      if (worded) {
+        const singular = {
+          Essences: 'Essence',
+          Shrines: 'Shrine',
+          Strongboxes: 'Strongbox',
+          Abysses: 'Abyss',
+          'Azmeri Spirits': 'Azmeri Spirit'
+        }[worded[3]];
+        const prefix = worded[1]
+          .replace(/\bArea contains\b/i, 'Map contains')
+          .replace(/\bYour Maps contain\b/i, 'Map contains');
+        attempts.add(`${prefix} an additional ${singular}`);
+      }
+    }
+    if (aliWorded !== String(mod.text || '')) {
+      const className = String(options.itemClass || '');
+      if (/flasks?$/i.test(className)) attempts.add(`${aliWorded} (Flask)`);
+      if (/^charms?$/i.test(className)) attempts.add(`${aliWorded} (Charm)`);
+    }
+    if (/\b(?:increased|reduced)\s+Gold\s+found\s+in\b/i.test(String(mod.text || ''))) {
+      const goldText = String(mod.text || '')
+        .replace(/\bin your Maps\b/gi, 'in Map')
+        .replace(/\bin this Area\b/gi, 'in Map')
+        .replace(/\breduced\b/gi, 'increased');
+      if (/^(?:tablets?|toweraugment(?:ation)?)$/i.test(String(options.itemClass || ''))) {
+        attempts.add(`${goldText} (Gold Piles)`);
+      } else {
+        attempts.add(goldText.replace(/\bin Map\b/i, 'in this Area'));
+      }
+    }
+    if (/^Lose\s+\d+(?:\.\d+)?% of maximum Mana on Kill$/i.test(String(mod.text || '').trim())) {
+      attempts.add(String(mod.text).replace(/^Lose\b/i, 'Recover'));
+    }
+    if (
+      requestedType === 'implicit' &&
+      normalizeText(mod.text) === 'culling strike'
+    ) {
+      attempts.add(`${mod.text} (Local)`);
+    }
+    for (const aliasText of attempts) {
+      if (aliasText === String(mod.text || '')) continue;
+      const aliasCandidates = index.get(normalizeText(aliasText)) || [];
+      const aliasHit = chooseExact(aliasCandidates);
+      if (aliasHit) return finish({ ...aliasHit, confidence: 'exact' });
     }
   }
   // Some advanced clipboard lines append the chosen option in parentheses,
@@ -1620,6 +1819,8 @@ module.exports = {
   resolveMod,
   wordedValueStat,
   normalizeText,
+  normalizeLiteralText,
+  literalKeyVariants,
   buildIndex,
   contextualStatHash,
   CACHE_FILE,

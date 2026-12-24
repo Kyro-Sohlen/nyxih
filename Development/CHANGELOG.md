@@ -1,5 +1,19 @@
 # Changelog
 
+## Release 1.0.1209 — broad Price Check recognition pass
+
+- **Most items fixed:** a broad price-check pass covers item parsing, item
+  states, modifier wording, option rows, property handling, ranges/signs, and
+  query construction for PoE1/PoE2. It also includes the pending wording fixes
+  committed since 1.0.1208. Most item types now resolve with consistent
+  details, filters, and ranges; uncommon cases may be discovered later.
+- **Relax −10%:** also widens upper-bound (lower-is-better) filters.
+- **Verification:** 826/826 tests; two consecutive combined behavior audits
+  clean (12,064 cases, 11,835 compared/clean, 229 explained skips, zero
+  mismatches); overlay input audit 129; `validate:data` 2 valid / 31 known
+  warnings; `git diff --check` clean.
+- **Release record:** pending CI and published asset verification.
+
 ## Release 1.0.1208 — sign-aware Relax and double-negation guard
 
 - **Relax −10%:** no longer skips negative minima; lowers positive values toward

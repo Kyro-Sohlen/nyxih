@@ -50,7 +50,7 @@ http.request = async (url, options = {}) => {
 
 const { priceCheck } = require('../src/main/trade/client.js');
 
-test('Pale Sovereign Demand price check filters its affinities as unique explicit mods and leaves the corrupted state open', async () => {
+test("Pale Sovereign's Demand prices by unique name and Diamond base; variant affinity rows stay visible and corrupted copies stay open", async () => {
   searches.length = 0;
   const cacheDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nyxih-pale-'));
   const text = `Item Class: Jewels
@@ -78,23 +78,28 @@ Corrupted
   assert.equal(result.ok, true);
   const filters = result.filters || [];
   assert.deepEqual(
-    filters.map((filter) => ({ id: filter.id, label: filter.label, enabled: filter.enabled })),
-    [
-      { id: 'explicit.stat_1867001943|18', label: 'unique', enabled: true },
-      { id: 'explicit.stat_3850797892|16', label: 'unique', enabled: true }
-    ]
+    filters.map((filter) => filter.id),
+    ['explicit.stat_1867001943|18', 'explicit.stat_3850797892|16'],
+    'EE2 fixedStats=[] tags the affinity rows as variants rather than hiding them'
+  );
+  assert.ok(filters.every((filter) => filter.enabled && filter.label === 'unique'));
+  assert.deepEqual(result.unmatched, [], 'the affinity lines are still read, not unmatched');
+  assert.deepEqual(
+    result.item.mods.map((mod) => mod.text),
+    ['Grants Lesser Wasting Affinity', 'Grants Moderate Root Affinity']
   );
   assert.equal(searches.length, 1);
   const query = searches[0].query;
   assert.equal(query.name, "Pale Sovereign's Demand");
   assert.equal(query.type, 'Diamond');
-  assert.equal(query.filters.misc_filters?.filters?.corrupted, undefined);
-  assert.equal(query.filters.misc_filters?.filters?.twice_corrupted, undefined);
   assert.deepEqual(
     query.stats[0].filters.map((filter) => filter.id),
-    ['explicit.stat_1867001943|18', 'explicit.stat_3850797892|16']
+    ['explicit.stat_1867001943|18', 'explicit.stat_3850797892|16'],
+    'the visible variant affinity rows are sent in the default query'
   );
-  assert.equal(filters.some((filter) => filter.label === 'rune'), false);
-  assert.equal(searches[0].query.misc_filters, undefined);
+  const misc = query.filters.misc_filters.filters;
+  assert.equal(misc.corrupted, undefined, 'corrupted copies are not excluded');
+  assert.deepEqual(misc.twice_corrupted, { option: 'false' }, 'single-corrupted copies stay in the market');
+  assert.deepEqual(Object.keys(misc), ['twice_corrupted']);
   fs.rmSync(cacheDir, { recursive: true, force: true });
 });

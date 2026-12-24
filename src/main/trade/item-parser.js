@@ -200,6 +200,15 @@ function splitRange(text) {
 function effectiveStatBounds(bands, values, text) {
   if (!Array.isArray(bands) || !bands.length) return null;
   if (values.length === 1) return bands[0];
+  if (values.length === 2 && bands.length >= 2) {
+    // EE2 averages the two endpoint rolls (and each endpoint's bounds)
+    // regardless of the printed wording; "Adds" is not the only two-roll
+    // template ("Allies in your Presence deal # to # …", "Trigger Level # …").
+    return {
+      min: (bands[0].min + bands[1].min) / 2,
+      max: (bands[0].max + bands[1].max) / 2
+    };
+  }
   if (values.length === 2 && /^Adds\b/i.test(text)) {
     if (bands.length >= 2) {
       return {
@@ -422,9 +431,9 @@ function parseItem(raw, { game = 'poe1' } = {}) {
   const integer = (text) => Number(String(text).replace(/,/g, ''));
   const damagePairs = (text) => {
     const pairs = [];
-    for (const match of String(text).matchAll(/(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)/g)) {
-      const min = Number(match[1]);
-      const max = Number(match[2]);
+    for (const match of String(text).matchAll(/(\d[\d,]*(?:\.\d+)?)\s*-\s*(\d[\d,]*(?:\.\d+)?)/g)) {
+      const min = Number(match[1].replace(/,/g, ''));
+      const max = Number(match[2].replace(/,/g, ''));
       if (Number.isFinite(min) && Number.isFinite(max)) pairs.push([min, max]);
     }
     return pairs;
@@ -595,8 +604,13 @@ function parseItem(raw, { game = 'poe1' } = {}) {
     if (mapArea) item.mapArea = mapArea[1].trim();
     const reward = /^Reward:\s*(.+)$/i.exec(trimmed);
     if (reward) item.reward = reward[1].trim();
-    if (/^(Split|Unidentified|Synthesised Item|Unmodifiable)$/i.test(trimmed)) item.flags.push(trimmed);
+    if (/^(Split|Unidentified|Unidentified \(Tier \d+\)|Synthesised Item|Unmodifiable)$/i.test(trimmed)) item.flags.push(trimmed);
     if (/^Unidentified$/i.test(trimmed)) item.unidentified = true;
+    const unidentifiedTier = /^Unidentified\s*\(Tier\s+(\d+)\)$/i.exec(trimmed);
+    if (unidentifiedTier) {
+      item.unidentified = true;
+      item.unidentifiedTier = Number(unidentifiedTier[1]);
+    }
     if (/^Fractured Item$/i.test(trimmed)) item.fractured = true;
   }
 
@@ -777,7 +791,17 @@ function parseItem(raw, { game = 'poe1' } = {}) {
 
       const { text, bands } = splitRange(cleaned);
       const values = unscalable ? [] : extractValues(text);
-      const bounds = unscalable ? null : effectiveStatBounds(bands, values, text);
+      let bounds = unscalable ? null : effectiveStatBounds(bands, values, text);
+      if (!bounds && !unscalable && item.rarity === 'unique') {
+        // Old unique advanced lines use "(100)" for a fixed parenthesized
+        // range value (e.g. "+119(100) to Spirit"). EE2 expands that source
+        // bound to the higher printed roll.
+        const fixedBand = /\(\s*(-?\d+(?:\.\d+)?)\s*\)/.exec(cleaned);
+        if (fixedBand) {
+          const value = Number(fixedBand[1]);
+          if (Number.isFinite(value)) bounds = { min: value, max: value };
+        }
+      }
       // A twice-corrupted item prints both corruption outcomes in the first mod
       // block. They are both implicit, not one implicit followed by an explicit.
       const implicitSection = !advanced && index === modStart;
@@ -809,7 +833,7 @@ function parseItem(raw, { game = 'poe1' } = {}) {
           sectionType ||
           (socketedSupport
             ? 'support'
-            : grantedSkill
+            : grantedSkill && !currentHeader
               ? 'skill'
               : currentHeader
                 ? currentHeader.type

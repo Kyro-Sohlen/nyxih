@@ -171,7 +171,7 @@ test('Exceptional extra-socket bases use the socket filter and Normal rarity', a
     );
     assert.equal(body.query.type, 'Knight Armour');
     assert.equal(body.query.filters.type_filters.filters.rarity.option, 'normal');
-    assert.equal(body.query.filters.equipment_filters.filters.total_augment_sockets.min, 3);
+    assert.equal(body.query.filters.equipment_filters.filters.rune_sockets.min, 3);
   } finally {
     fs.rmSync(cacheDir, { recursive: true, force: true });
   }

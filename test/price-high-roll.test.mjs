@@ -82,7 +82,7 @@ test('APT PoE1 defaults use 10% of the roll and 10% of unique range width', () =
   assert.equal(groupMin(pseudo, rare, {}, 0.95, false), 81);
 });
 
-test('PoE2 non-corrupted uniques use EE2 10% range-width defaults', () => {
+test('PoE2 non-corrupted uniques use EE2 10% range-width defaults; fixed-value pseudo rows keep the printed roll', () => {
   const unique = { rarity: 'unique', game: 'poe2' };
   const band = group({ roll: 74, bounds: { min: 50, max: 75 }, tier: null });
   assert.equal(highRollExactRoll(band, unique), null);
@@ -101,10 +101,13 @@ test('PoE2 non-corrupted uniques use EE2 10% range-width defaults', () => {
     roll: 90,
     bounds: null
   });
-  assert.equal(groupMin(pseudo, unique, {}, 0.95, false), 81);
+  // An unbounded pseudo row has a zero-width band: EE2's 10% range width
+  // contributes nothing, so the minimum stays on the printed 90 rather than
+  // dropping 10% below it.
+  assert.equal(groupMin(pseudo, unique, {}, 0.95, false), 90);
   assert.equal(
     groupMin(pseudo, { rarity: 'magic', game: 'poe2', itemClass: 'Relics' }, {}, 0.95, false),
-    81
+    90
   );
 });
 
@@ -239,11 +242,18 @@ test('a real rare preview does not flag a high roll from a lower/unknown tier', 
   });
   assert.equal(result.ok, true);
   const physical = result.filters.find((filter) => filter.id === 'explicit.stat_1940865751');
-  // This fixture has no resolved affix tier; it must not be treated as T1.
-  assert.equal(physical.highRoll, false);
-  assert.equal(physical.roll, 10);
-  assert.equal(physical.min, 9);
+  // The added Physical Damage roll is folded into the EE2 physical-DPS
+  // property row instead of remaining a raw explicit stat row.
+  assert.equal(physical, undefined);
+  const pdps = result.filters.find((filter) => filter.id === 'weapon.pdps');
+  assert.ok(pdps, 'the physical-DPS property row is present');
+  assert.equal(pdps.enabled, true);
+  assert.equal(pdps.min, 12);
+  assert.equal(Number(pdps.roll.toFixed(2)), 14.04);
+  // This fixture has no resolved affix tier; no row may be treated as T1.
+  assert.equal(result.filters.some((filter) => filter.highRoll), false);
   const accuracy = result.filters.find((filter) => filter.id === 'explicit.stat_691932474');
+  assert.ok(accuracy, 'the local accuracy suffix resolves');
   assert.equal(accuracy.highRoll, false);
   assert.equal(accuracy.min, 16);
 });

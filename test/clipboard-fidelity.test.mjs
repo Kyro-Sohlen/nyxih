@@ -49,8 +49,8 @@ test('numberless unique info lines are preserved and the generic multi-line matc
   const preview = await priceCheck({ itemText: UNDYING, league: 'Conquerors of Wraeclast', game: 'poe2', cacheDir: path.join(process.cwd(), '.smoke', 'cache'), previewOnly: true });
   assert.deepEqual(
     preview.filters.map((filter) => filter.id),
-    ['explicit.stat_3418580811|24', 'explicit.stat_3787436548'],
-    'the three printed conquest lines become one optionized stat; Historic stays its own stat'
+    ['explicit.stat_3418580811|24'],
+    'the three printed conquest lines become one optionized stat; EE2 hides the fixed-value Historic row'
   );
   const combined = preview.filters.find((filter) => filter.id === 'explicit.stat_3418580811|24');
   assert.match(combined.text, /Amanamu/, 'the official index text for the selected tribute is kept');
@@ -71,7 +71,7 @@ test('any numberless line inside a modifier block is retained for matching/unmat
   assert.ok(parsed.item.mods.some((mod) => mod.text === 'Some future unique conditional effect'));
 });
 
-test('a rare jewel with unusual parsed stats never opens with all filters disabled', async () => {
+test('a rare jewel with unusual parsed stats resolves them and leaves EE2\'s optional stats unticked until selected', async () => {
   const raw = `Item Class: Jewels
 Rarity: Rare
 Ghoul Heart
@@ -94,7 +94,14 @@ Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to r
   assert.equal(preview.ok, true);
   assert.ok(preview.filters.length >= 4);
   assert.equal(preview.item.mods[0].type, 'explicit', 'unannotated PoE2 line is not misclassified as implicit');
-  assert.ok(preview.filters.every((filter) => filter.enabled), 'every resolved jewel stat filter enabled by default');
+  assert.deepEqual(preview.unmatched, []);
+  assert.ok(preview.filters.every((filter) => filter.enabled === false), 'EE2 pseudo preset leaves these optional stats unticked by default');
+  const selected = await priceCheck({
+    itemText: raw, league: 'Conquerors of Wraeclast', game: 'poe2',
+    cacheDir: path.join(process.cwd(), '.smoke', 'cache'), previewOnly: true,
+    enabledIds: preview.filters.map((filter) => filter.key)
+  });
+  assert.ok(selected.filters.every((filter) => filter.enabled), 'the user can tick every resolved jewel stat');
 });
 
 test('Heroic Tragedy Kalguur/Olroth combined stat resolves to optionized ID with deed minimum', async () => {
@@ -114,7 +121,7 @@ Historic
 --------
 Corrupted`;
   const preview = await priceCheck({ itemText: raw, league: 'Conquerors of Wraeclast', game: 'poe2', cacheDir: path.join(process.cwd(), '.smoke', 'cache'), previewOnly: true });
-  assert.deepEqual(preview.filters.map((filter) => filter.id), ['explicit.stat_3418580811|23', 'explicit.stat_3787436548']);
+  assert.deepEqual(preview.filters.map((filter) => filter.id), ['explicit.stat_3418580811|23']);
   assert.deepEqual(preview.unmatched, []);
   const body = buildQuery(preview.item, preview.filters, { game: 'poe2', category: preview.category, exactBase: preview.exactBase });
   const sent = body.query.stats.flatMap((group) => group.filters || []);

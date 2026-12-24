@@ -83,7 +83,11 @@ test('rarity overrides win over legacy defaults and explicit any removes the rar
     rarityOverride: 'magic'
   });
   assert.equal(unidentifiedOverride.query.filters.type_filters.filters.rarity.option, 'magic');
-  assert.equal(unidentifiedOverride.query.filters.misc_filters.filters.identified.option, 'false');
+  assert.equal(
+    unidentifiedOverride.query.filters.misc_filters?.filters?.identified,
+    undefined,
+    'PoE2 does not add identified=false for an unidentified non-unique item'
+  );
 
   const unidentifiedAny = buildQuery({ ...unidentified, rarity: 'rare' }, [], {
     category: 'armour.chest',
@@ -91,7 +95,18 @@ test('rarity overrides win over legacy defaults and explicit any removes the rar
     rarityOverride: 'any'
   });
   assert.equal(unidentifiedAny.query.filters?.type_filters?.filters?.rarity, undefined);
-  assert.equal(unidentifiedAny.query.filters.misc_filters.filters.identified.option, 'false');
+  assert.equal(unidentifiedAny.query.filters?.misc_filters?.filters?.identified, undefined);
+
+  const unidentifiedUnique = buildQuery(
+    { ...exceptional, rarity: 'unique', unidentified: true },
+    [],
+    { category: 'armour.chest', game: 'poe2', rarityOverride: 'any' }
+  );
+  assert.equal(
+    unidentifiedUnique.query.filters.misc_filters.filters.identified.option,
+    'false',
+    'unidentified uniques keep the identified=false gate on PoE2'
+  );
 
   const nonunique = buildQuery({ ...exceptional, rarity: 'rare' }, [], {
     category: 'armour.chest',

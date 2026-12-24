@@ -62,7 +62,9 @@ test('Twisted Amulet: both Enhancement allocations are filterable, ticked by def
   assert.ok(allocations.every((filter) => filter.min === null && filter.max === null));
   const implicit = result.filters.find((filter) => filter.id === 'implicit.stat_3182714256');
   assert.ok(implicit);
-  assert.equal(implicit.enabled, false);
+  // The EE2 exact preset ticks the implicit as well as both Enhancement
+  // allocations on this enchanted normal base.
+  assert.equal(implicit.enabled, true);
   // "-1 Prefix Modifier allowed" must search at -1, not clamp to +1.
   assert.equal(implicit.min, -1);
 });

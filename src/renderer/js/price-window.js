@@ -16,6 +16,7 @@ import {
 } from './views/manual.js';
 import { toast, esc } from './lib.js';
 import { budgetDisplay, RATE_BUDGET_TOOLTIP } from './rate-budget.js';
+import { relaxFilterValues } from './relax-stats.js';
 
 const root = document.getElementById('price-root');
 const topItemName = document.getElementById('price-item-name');
@@ -1516,28 +1517,18 @@ function relaxStats() {
   const filters = ctx.trade?.filters || [];
   if (!filters.length) return;
   const enabled = enabledFilterIds();
-  const nextMins = { ...ctx.mins };
-  let changed = false;
-  for (const filter of filters) {
-    const fid = filter.key || filter.id;
-    if (!enabled.has(fid) || filter.presence || filter.exact) continue;
-    if (!Number.isFinite(Number(filter.min)) || Number(filter.min) === 0) continue;
-    const base = Number.isFinite(Number(nextMins[fid])) ? Number(nextMins[fid]) : Number(filter.min);
-    if (!Number.isFinite(base) || base === 0) continue;
-    // Relaxing always lowers the minimum (toward the worse end): positive
-    // values shrink toward zero, negative values move farther from zero.
-    // Floor on the filter's step so a discrete stat actually crosses the next
-    // integer tier; rounding 3 → 2.7 would not add any listings.
-    const step = Number(filter.step) > 0 ? Number(filter.step) : 1;
-    const lowered = base - Math.max(Math.abs(base) * 0.1, step);
-    nextMins[fid] = Math.round(Math.floor(lowered / step + 1e-9) * step * 1e6) / 1e6;
-    changed = true;
-  }
+  const { mins: nextMins, maxs: nextMaxs, changed } = relaxFilterValues(
+    filters,
+    enabled,
+    ctx.mins,
+    ctx.maxs
+  );
   if (!changed) {
     toast('No numeric stat minimums to relax.', 'error');
     return;
   }
   ctx.mins = nextMins;
+  ctx.maxs = nextMaxs;
   ctx.enabledIds = [...enabled];
   ctx.statRelaxClicks = (ctx.statRelaxClicks || 0) + 1;
   ctx.statsRelaxPercent = Math.round((1 - Math.pow(0.9, ctx.statRelaxClicks)) * 100);

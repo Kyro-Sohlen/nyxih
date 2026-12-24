@@ -73,6 +73,11 @@ const EXCLUDED_FROM_PSEUDO = /exposure|enemies|monsters|minions/i;
 function pseudoFor(statText, game = 'poe1') {
   const text = String(statText || '').replace(/\s*\(Local\)\s*$/i, '');
   if (EXCLUDED_FROM_PSEUDO.test(text)) return null;
+  // PoE2's official totals are attached to the standalone "+# ..." modifier
+  // lines. Phrases such as "Allies in your Presence have #% to all Elemental
+  // Resistances" or "Notable Passive Skills in Radius also grant #% to Cold
+  // Resistance" merely end in the same words; EE2 does not aggregate those.
+  if (game === 'poe2' && !/^[+-]?#/.test(text.trim())) return null;
   for (const rule of PSEUDO_RULES) {
     if (POE1_ONLY_PSEUDO.has(rule.id) && game !== 'poe1') continue;
     if (rule.match.test(text)) return { id: rule.id, factor: rule.factor };
@@ -122,6 +127,7 @@ function secondaryPseudoContributions(statText, game = 'poe2') {
     }
   };
   const lower = text.toLowerCase().replace(/^\+\s*/, '');
+  const isAllAttributes = /to all attributes$/i.test(lower);
   const hasStrength =
     lower === '# to strength' ||
     lower === '# to all attributes' ||
@@ -138,12 +144,12 @@ function secondaryPseudoContributions(statText, game = 'poe2') {
     lower === '# to strength and intelligence' ||
     lower === '# to dexterity and intelligence';
   if (hasStrength) {
-    add('pseudo.pseudo_total_strength', 1);
+    add('pseudo.pseudo_total_strength', 1, !isAllAttributes);
     add('pseudo.pseudo_total_life', game === 'poe1' ? 0.5 : 2);
   }
-  if (hasDexterity) add('pseudo.pseudo_total_dexterity', 1);
+  if (hasDexterity) add('pseudo.pseudo_total_dexterity', 1, !isAllAttributes);
   if (hasIntelligence) {
-    add('pseudo.pseudo_total_intelligence', 1);
+    add('pseudo.pseudo_total_intelligence', 1, !isAllAttributes);
     add('pseudo.pseudo_total_mana', game === 'poe1' ? 0.5 : 2);
   }
   if (/to All Resistances$/i.test(text)) {

@@ -34,6 +34,23 @@ function groups() {
 
 const selected = (ids) => new Set(ids);
 
+// The parser now keeps the printed damage bands as [low, high] pairs; DPS is
+// derived from those, the attack speed/crit properties and the local affixes.
+// This rare weapon has 20% quality, 60 average physical and 15 average
+// elemental damage at 1.2 aps: 86.4 pDPS, 18 eDPS, 104.4 total DPS.
+const poe2WeaponItem = (base) => ({
+  game: 'poe2',
+  rarity: 'rare',
+  itemClass: base.class_name,
+  baseTags: base.tags,
+  weapon: {
+    aps: 1.2,
+    crit: 5,
+    physical: [[50, 70]],
+    elemental: [[10, 20]]
+  }
+});
+
 test('PoE2 weapon families use the game-sized weapon classes', () => {
   const expected = [
     ['Warmonger Bow', 'attackWeapon'],
@@ -155,7 +172,7 @@ test('attack weapons default to DPS rows plus levels and extra projectiles only'
 
   const rows = Object.fromEntries(
     propertyFilterRows(
-      { rarity: 'rare', itemClass: base.class_name, baseTags: base.tags, weapon: { dps: 100, pdps: 80, edps: 20, aps: 1.2, crit: 5 } },
+      poe2WeaponItem(base),
       { game: 'poe2' }
     ).map((row) => [row.id, row])
   );
@@ -179,7 +196,7 @@ test('caster weapons default to spell offence, levels and extra projectiles; no 
   }
   const rows = Object.fromEntries(
     propertyFilterRows(
-      { rarity: 'rare', itemClass: base.class_name, baseTags: base.tags, weapon: { dps: 100, pdps: 80, edps: 20, aps: 1.2, crit: 5 } },
+      poe2WeaponItem(base),
       { game: 'poe2' }
     ).map((row) => [row.id, row])
   );

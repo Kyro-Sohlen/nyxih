@@ -21,7 +21,7 @@ const fiveModRaw = fs.readFileSync(
 );
 const cacheDir = process.env.APPDATA ? `${process.env.APPDATA}/Nyxih/cache` : undefined;
 
-test('regression lab: Heart of the Well keeps all four desecrated stat identities', async () => {
+test('regression lab: Heart of the Well keeps all four desecrated identities through explicit variant rows', async () => {
   const parsed = parseItem(raw, { game: 'poe2' });
   assert.equal(parsed.ok, true);
   assert.equal(parsed.item.rarity, 'unique');
@@ -54,26 +54,25 @@ test('regression lab: Heart of the Well keeps all four desecrated stat identitie
   assert.deepEqual(
     preview.filters.map((filter) => filter.id),
     [
-      'desecrated.stat_314741699',
-      'desecrated.stat_3398787959',
-      'desecrated.stat_3102607795',
-      'desecrated.stat_2709367754'
+      'explicit.stat_314741699',
+      'explicit.stat_3398787959',
+      'explicit.stat_3102607795',
+      'explicit.stat_2709367754'
     ]
   );
-  assert.ok(preview.filters.every((filter) => filter.enabled));
+  assert.ok(preview.filters.every((filter) => !filter.enabled && filter.label === 'desecrated'));
+  assert.equal(preview.filters.filter((filter) => filter.enabled).length, 0);
 
-  const body = buildQuery(preview.item, preview.filters, {
+  const body = buildQuery(preview.item, preview.filters.filter((filter) => filter.enabled), {
     game: 'poe2',
     category: preview.category,
     exactBase: preview.exactBase
   });
   const sent = body.query.stats.flatMap((group) => group.filters || []);
-  for (const filter of preview.filters) {
-    assert.ok(sent.some((entry) => entry.id === filter.id), `${filter.id} stays in the trade query`);
-  }
+  assert.deepEqual(sent, [], 'all four variant rows start unticked in EE2');
 });
 
-test('regression lab: a five-mod Heart of the Well keeps every annotated desecrated ID, including Mana on Kill', async () => {
+test('regression lab: a five-mod Heart of the Well maps every annotated desecrated ID to an explicit variant', async () => {
   const parsed = parseItem(fiveModRaw, { game: 'poe2' });
   assert.equal(parsed.ok, true);
   assert.equal(parsed.item.mods.length, 5);
@@ -90,14 +89,14 @@ test('regression lab: a five-mod Heart of the Well keeps every annotated desecra
   assert.deepEqual(
     preview.filters.map((filter) => filter.id),
     [
-      'desecrated.stat_2505884597',
-      'desecrated.stat_3398787959',
-      'desecrated.stat_3556824919',
-      'desecrated.stat_1604736568',
-      'desecrated.stat_2709367754'
+      'explicit.stat_2505884597',
+      'explicit.stat_3398787959',
+      'explicit.stat_3556824919',
+      'explicit.stat_1604736568',
+      'explicit.stat_2709367754'
     ]
   );
-  assert.ok(preview.filters.every((filter) => filter.enabled && filter.label === 'desecrated'));
+  assert.ok(preview.filters.every((filter) => !filter.enabled && filter.label === 'desecrated'));
   assert.deepEqual(preview.unmatched, []);
 
   const body = buildQuery(preview.item, preview.filters, {
@@ -109,7 +108,7 @@ test('regression lab: a five-mod Heart of the Well keeps every annotated desecra
   assert.deepEqual(
     sent.map((entry) => entry.id),
     preview.filters.map((filter) => filter.id),
-    'the generic explicit Mana-on-Kill twin is never substituted for the desecrated Jewel stat'
+    'when selected, every desecrated source maps to its explicit trade id including Mana on Kill'
   );
 });
 

@@ -43,6 +43,29 @@ const previewPoe1 = (itemText) =>
     cacheDir: POE1_CACHE
   });
 
+// EE2's default-filter rules can hide a resolved row from the visible filter
+// list. Resolve the parsed lines against the same cached official index so the
+// matcher coverage is kept even when the UI row is hidden.
+let poe2StatIndex;
+function resolvePoe2Item(parsed) {
+  if (!poe2StatIndex) {
+    const cached = JSON.parse(
+      fs.readFileSync(path.join(POE2_CACHE, 'trade-stats-poe2.json'), 'utf8')
+    );
+    poe2StatIndex = buildIndex(cached.groups).byText;
+  }
+  return resolveModSequence(parsed.item.mods, {
+    resolveLine: (mod) => ({
+      mod,
+      stat: resolveMod(mod, poe2StatIndex, mod.type, { game: 'poe2' })
+    }),
+    resolveSpan: (mod) => ({
+      mod,
+      stat: resolveMod(mod, poe2StatIndex, mod.type, { game: 'poe2', exactOnly: true })
+    })
+  });
+}
+
 /* ---------------- matcher unit tests ---------------- */
 
 function indexFrom(entries, extraGroups = []) {
@@ -339,7 +362,7 @@ const tributeItem = (uniqueName, firstLine, conquest, extra = []) =>
   ].join('\n');
 
 test(
-  'Undying Hate: all five Abyssal tributes resolve through the official index, Historic stays separate',
+  'Undying Hate: all five Abyssal tributes resolve through the official index; Historic is a hidden fixedStats constant',
   needsPoe2,
   async () => {
     const variants = [
@@ -364,16 +387,17 @@ test(
       assert.equal(combined.roll, 9765);
       assert.deepEqual(
         preview.filters.map((filter) => filter.id),
-        [`explicit.stat_3418580811|${option}`, 'explicit.stat_3787436548'],
-        `${name}: three printed conquest lines are one stat; Historic is its own`
+        [`explicit.stat_3418580811|${option}`],
+        `${name}: the variant conquest row stays visible without bounds; Historic is hidden as a fixedStats constant`
       );
+      assert.equal(combined.enabled, true, 'the only visible variant row is enabled by the small-window rule');
       assert.deepEqual(preview.unmatched, []);
     }
   }
 );
 
 test(
-  'Heroic Tragedy: all three Kalguur lines resolve through the official index with a numeric deed minimum',
+  'Heroic Tragedy: all three Kalguur lines resolve through the official index; Historic is hidden',
   needsPoe2,
   async () => {
     const variants = [
@@ -395,7 +419,7 @@ test(
       assert.equal(combined.roll, 6179);
       assert.deepEqual(
         preview.filters.map((filter) => filter.id),
-        [`explicit.stat_3418580811|${option}`, 'explicit.stat_3787436548']
+        [`explicit.stat_3418580811|${option}`]
       );
       assert.deepEqual(preview.unmatched, []);
       const body = buildQuery(preview.item, preview.filters, {
@@ -495,13 +519,34 @@ test(
       'the parser keeps the wrapped lines separate for the resolver to join'
     );
 
+    const resolved = resolvePoe2Item(parsed);
+    const combined = resolved.find((entry) => entry.stat?.id === 'explicit.stat_2894895028');
+    assert.ok(combined, 'the official two-line stat id is resolved');
+    assert.equal(combined.mod.sequence?.lines, 2, 'the two printed lines are joined as one stat');
+    assert.deepEqual(combined.mod.values, [10], 'the roll printed on the second line is kept');
+    assert.match(
+      combined.mod.text,
+      /Damage over Time bypasses your Energy Shield\nWhile not on Full Life/
+    );
+
     const preview = await previewPoe2(raw);
     assert.equal(preview.ok, true);
-    const combined = preview.filters.find((filter) => filter.id === 'explicit.stat_2894895028');
-    assert.ok(combined, 'the official two-line stat id is used');
-    assert.equal(combined.roll, 10);
-    assert.equal(combined.min, 10);
-    assert.match(combined.text, /Damage over Time bypasses your Energy Shield\nWhile not on Full Life/);
+    // EE2 hides a constant-roll unique explicit row (no roll bounds); the
+    // three variable rows are then the only visible rows (<=3) and are ticked.
+    assert.deepEqual(
+      preview.filters.map((filter) => filter.id),
+      [
+        'explicit.stat_4015621042',
+        'explicit.stat_328541901',
+        'explicit.stat_4220027924'
+      ]
+    );
+    assert.ok(preview.filters.every((filter) => filter.enabled));
+    assert.equal(
+      preview.filters.some((filter) => filter.id === 'explicit.stat_2894895028'),
+      false,
+      'the resolved wrapped stat is hidden as a non-variable unique row'
+    );
     assert.equal(
       preview.filters.some((filter) => filter.text === 'Damage over Time bypasses your Energy Shield'),
       false,
@@ -512,7 +557,7 @@ test(
 );
 
 test(
-  'PoE2 annotated spans: a desecrated two-line stat resolves in its family; a mislabelled span never borrows explicit',
+  'PoE2 annotated spans: a desecrated two-line stat resolves in its family; the pseudo preset remaps it to the explicit twin',
   needsPoe2,
   async () => {
     const desecrated = [
@@ -534,16 +579,31 @@ test(
       [['explicit', false], ['desecrated', true]],
       'the suffix belongs to the second line only'
     );
+    assert.deepEqual(
+      resolvePoe2Item(parsedDesecrated).map((entry) => entry.stat?.id),
+      ['desecrated.stat_436406826'],
+      'the annotated span resolves inside the desecrated family'
+    );
     const previewDesecrated = await previewPoe2(desecrated);
     assert.equal(previewDesecrated.ok, true);
-    assert.deepEqual(previewDesecrated.filters.map((filter) => filter.id), ['desecrated.stat_436406826']);
+    assert.deepEqual(
+      previewDesecrated.filters.map((filter) => filter.id),
+      ['explicit.stat_436406826'],
+      'EE2 remaps a desecrated row to its explicit twin when one exists'
+    );
     assert.equal(previewDesecrated.filters[0].roll, 4);
-    assert.equal(previewDesecrated.filters[0].enabled, true, 'rare jewel filters are all enabled by default');
+    assert.equal(
+      previewDesecrated.filters[0].enabled,
+      false,
+      'the PoE2 pseudo preset leaves ordinary explicit rows unticked'
+    );
     assert.equal(previewDesecrated.filters[0].label, 'desecrated');
     assert.deepEqual(previewDesecrated.unmatched, []);
 
-    // The same official text exists only in the explicit family. Marking the
-    // second line (desecrated) must fail visibly instead of borrowing it.
+    // The same official text exists only in the explicit family. The raw
+    // resolver stays strict, but EE2's PoE2 pseudo preset converts a
+    // desecrated row to the explicit family (initUiModFilters) before it
+    // resolves, so this span reaches the explicit twin through that remap.
     const crossFamily = [
       'Item Class: Jewels',
       'Rarity: Rare',
@@ -557,13 +617,23 @@ test(
       '--------',
       'Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket.'
     ].join('\n');
+    const parsedCross = parseItem(crossFamily, { game: 'poe2' });
+    assert.deepEqual(
+      resolvePoe2Item(parsedCross).map((entry) => entry.stat?.id ?? null),
+      [null, null],
+      'without the preset family remap the annotated span does not borrow the explicit twin'
+    );
     const previewCross = await previewPoe2(crossFamily);
     assert.equal(previewCross.ok, true);
-    assert.deepEqual(previewCross.filters, [], 'no explicit stat is silently borrowed for a desecrated span');
-    assert.deepEqual(previewCross.unmatched, [
-      'Spells fire 4 additional Projectiles',
-      'Spells fire Projectiles in a circle'
-    ]);
+    assert.deepEqual(
+      previewCross.filters.map((filter) => filter.id),
+      ['explicit.stat_1013492127'],
+      'the desecrated-to-explicit preset remap resolves the combined stat'
+    );
+    assert.equal(previewCross.filters[0].label, 'desecrated');
+    assert.equal(previewCross.filters[0].roll, 4);
+    assert.equal(previewCross.filters[0].enabled, false);
+    assert.deepEqual(previewCross.unmatched, []);
   }
 );
 
@@ -686,8 +756,8 @@ test(
     assert.equal(preview.ok, true);
     assert.deepEqual(
       preview.filters.map((filter) => filter.id),
-      ['explicit.stat_3418580811|25', 'explicit.stat_3787436548'],
-      'a partial parser/layout family guess must not block the exact three-line official stat'
+      ['explicit.stat_3418580811|25'],
+      'a partial parser/layout family guess must not block the exact three-line official variant stat'
     );
     assert.equal(preview.filters[0].roll, 23566);
     assert.equal(preview.filters[0].label, 'explicit');
@@ -728,18 +798,49 @@ test(
       [false, false, true]
     );
 
+    const resolved = resolvePoe2Item(parsed);
+    const combined = resolved.find((entry) => entry.stat?.id === 'explicit.stat_1811098987');
+    assert.ok(combined, 'the official three-line Parried stat is resolved');
+    assert.equal(combined.mod.sequence?.lines, 3, 'the three printed lines become one stat');
+    assert.equal(
+      combined.mod.unscalable,
+      true,
+      'the final Unscalable Value line makes the whole joined stat presence-only'
+    );
+    assert.match(
+      combined.stat.text,
+      /^Engage applies Parried on Hit while in Off-hand\s+Hits do not remove the Parried Debuff while in your Main Hand\s+All Hits count as Consuming the Parried Debuff while in your Main Hand$/
+    );
+
     const preview = await previewPoe2(raw);
     assert.equal(preview.ok, true);
     assert.deepEqual(preview.unmatched, []);
-    const combined = preview.filters.find((filter) => filter.id === 'explicit.stat_1811098987');
-    assert.ok(combined, 'the official three-line Parried stat is used');
-    assert.equal(combined.enabled, true);
-    assert.equal(combined.presence, true, 'the stat has no numeric threshold');
-    assert.equal(combined.min, null);
-    assert.equal(combined.max, null);
-    assert.match(
-      combined.text,
-      /^Engage applies Parried on Hit while in Off-hand\s+Hits do not remove the Parried Debuff while in your Main Hand\s+All Hits count as Consuming the Parried Debuff while in your Main Hand$/
+    // EE2 hides a constant-roll unique explicit row: the joined Parried stat
+    // has no roll bounds, so it is resolved but not part of the visible rows.
+    assert.deepEqual(
+      preview.filters.map((filter) => filter.id),
+      [
+        'socket.count',
+        'implicit.stat_2427429583',
+        'enchant.stat_1509134228',
+        'explicit.stat_1940865751',
+        'explicit.stat_210067635',
+        'explicit.stat_3261801346'
+      ]
+    );
+    assert.equal(
+      preview.filters.some((filter) => filter.id === 'explicit.stat_1811098987'),
+      false,
+      'the resolved three-line stat is hidden as a non-variable unique row'
+    );
+    assert.ok(
+      preview.filters.filter((filter) => !filter.property).every((filter) => filter.enabled === false),
+      'EE2 leaves the visible unique stat rows unticked'
+    );
+    assert.equal(
+      preview.filters.find((filter) => filter.id === 'socket.count')?.enabled,
+      true,
+      'the corrupted socket count property stays enabled'
     );
     for (const line of [
       'Engage applies Parried on Hit while in Off-hand',
@@ -749,7 +850,11 @@ test(
       assert.equal(preview.filters.some((filter) => filter.text === line), false);
     }
 
-    const body = buildQuery(preview.item, preview.filters, {
+    // The hidden row is a presence-only stat: selecting it must not invent a
+    // numeric threshold.
+    const body = buildQuery(preview.item, [
+      { id: 'explicit.stat_1811098987', min: null, max: null }
+    ], {
       game: 'poe2',
       category: preview.category,
       exactBase: preview.exactBase

@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1209
+
+Released 2026-12-24.
+
+- **Price Check improvements:** most items are now recognised correctly with more consistent filters and ranges. Some uncommon items or modifiers may still be discovered and fixed in later updates.
+
 ## Status: 1.0.1208
 
 Released 2026-12-24.

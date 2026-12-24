@@ -271,7 +271,7 @@ test('Delirium Tablet: mechanic and uses are read, base pinned, and uses become 
   assert.equal(result.filters.some((filter) => filter.label === 'implicit'), false);
 });
 
-test('Ritual Tablet: fixed "an additional time" suffix resolves as a presence filter', async () => {
+test('Ritual Tablet: "additional times" suffix sends its printed roll as a numeric exact-preset filter', async () => {
   const result = await preview(RITUAL_TABLET);
   assert.equal(result.ok, true);
   assert.equal(result.category, 'map.tablet');
@@ -281,7 +281,7 @@ test('Ritual Tablet: fixed "an additional time" suffix resolves as a presence fi
   assert.ok(suffix, 'the of Prayers suffix is filterable');
   assert.equal(suffix.enabled, true);
   assert.equal(suffix.presence, true);
-  assert.equal(suffix.min, null);
+  assert.equal(suffix.min, 3);
   assert.equal(suffix.max, null);
   assert.equal(suffix.roll, 3);
   const gold = result.filters.find((filter) => filter.id === 'explicit.stat_1276056105');
@@ -299,7 +299,7 @@ test('Ritual Tablet: fixed "an additional time" suffix resolves as a presence fi
     (entry) => entry.id === 'explicit.stat_120737942'
   );
   assert.ok(stat, 'the stat is sent to GGG');
-  assert.equal(stat.value, undefined, 'fixed presence stats send no numeric value');
+  assert.deepEqual(stat.value, { min: 3 }, 'EE2 exact tablet sends the printed roll');
 });
 
 test('Ritual Tablet: printed additional Rare Chests count resolves to GGG singular presence stat', async () => {
@@ -328,7 +328,7 @@ Can be used in a personal Map Device to add modifiers to a Map.`;
   assert.equal(filter.enabled, true);
 });
 
-test('Tablet secondary resistance pseudos stay unticked while the generic total remains enabled', async () => {
+test('Tablet resistance pseudos aggregate both the generic and cold totals', async () => {
   const raw = `Item Class: Tablet
 Rarity: Rare
 Eerie Design
@@ -356,10 +356,12 @@ Can be used in a personal Map Device to add modifiers to a Map.`;
     (filter) => filter.id === 'pseudo.pseudo_total_cold_resistance'
   );
   assert.ok(cold, 'the secondary cold pseudo is offered');
-  assert.equal(cold.enabled, false, 'tablet all-mods default must not tick secondary resistance pseudos');
+  assert.equal(cold.enabled, true, 'EE2 exact tablet preset ticks its pseudo aggregation rows');
+  assert.equal(cold.min, 22);
+  assert.equal(generic.min, 22);
 });
 
-test('unique tablets use the unique name, keep the base and uses, and expose unique modifiers', async () => {
+test('unique tablets use the unique name, keep the uses filter, and hide fixed-roll unique modifiers', async () => {
   const raw = `Item Class: Tablet
 Rarity: Unique
 Clear Skies
@@ -375,46 +377,55 @@ Adds a Mirror of Delirium to a Map
 Delirium Encounters in Map are 30% more likely to spawn Unique Bosses`;
   const result = await preview(raw);
   assert.equal(result.ok, true);
-  assert.equal(result.exactBase, true);
+  assert.equal(result.exactBase, false);
   assert.equal(result.category, null);
   assert.deepEqual(result.unmatched, []);
   assert.equal(result.item.tabletUses, 10);
   assert.equal(result.filters.find((filter) => filter.id === 'pseudo.pseudo_number_of_uses_remaining')?.enabled, true);
-  const uniqueMod = result.filters.find((filter) => filter.id === 'explicit.stat_3962960008');
-  assert.ok(uniqueMod);
-  assert.equal(uniqueMod.enabled, true);
+  // EE2 hides unique modifiers whose roll is constant; the uses property is
+  // explicitly kept visible for tablets, including unique ones.
+  assert.deepEqual(result.filters.map((filter) => filter.id), ['pseudo.pseudo_number_of_uses_remaining']);
+  const body = buildQuery(result.item, [], {
+    game: 'poe2',
+    category: result.category,
+    exactBase: result.exactBase
+  });
+  assert.equal(body.query.name, 'Clear Skies');
+  assert.equal(body.query.type, 'Delirium Tablet');
 });
 
-test('Waystones pin tier, tick every explicit mod, and send only tier + mods (no derived map_filters)', async () => {
+test('Waystones pin tier and use the EE2 exact map preset: explicit mods are hidden and the query sends category + tier only', async () => {
   const result = await preview(WAYSTONE);
   assert.equal(result.ok, true);
   assert.equal(result.category, 'map.waystone');
-  assert.equal(result.exactBase, true);
+  assert.equal(result.exactBase, false);
+  assert.equal(result.ee2Exact, true);
   assert.deepEqual(result.unmatched, []);
   assert.equal(result.item.mapTier, 16);
   assert.equal(result.item.mapRevives, 2);
   assert.equal(result.item.mapBonus.map_packsize, 25);
-  const explicit = result.filters.filter((filter) => filter.id.startsWith('explicit.'));
-  assert.equal(explicit.length, 1);
-  assert.equal(explicit[0].enabled, true);
+  assert.deepEqual(result.filters, [], 'EE2 exact waystone hides every explicit stat row');
   const body = buildQuery(
     result.item,
-    result.filters
-      .filter((filter) => filter.enabled)
-      .map((filter) => ({ id: filter.id, min: filter.min, max: filter.max })),
-    { game: 'poe2', category: result.category, exactBase: result.exactBase }
+    [],
+    {
+      game: 'poe2',
+      category: result.category,
+      exactBase: result.exactBase,
+      rarityOverride: result.raritySelection,
+      ee2Exact: result.ee2Exact
+    }
   );
-  assert.equal(body.query.type, 'Waystone (Tier 16)');
-  assert.deepEqual(body.query.filters.map_filters.filters, {
-    map_tier: { min: 16, max: 16 }
+  assert.equal(body.query.type, undefined);
+  assert.deepEqual(body.query.filters.type_filters.filters, {
+    category: { option: 'map' },
+    rarity: { option: 'nonunique' }
   });
-  assert.deepEqual(
-    body.query.stats[0].filters.map((filter) => filter.id),
-    ['explicit.stat_3909654181']
-  );
+  assert.deepEqual(body.query.filters.map_filters.filters, { map_tier: { min: 16, max: 16 } });
+  assert.deepEqual(body.query.stats[0].filters, []);
 });
 
-test('Logbook biome implicit is base identity (not unfilterable); explicit mods default-tick', async () => {
+test('Logbook biome implicit is base identity (not unfilterable); explicit mods stay available but unticked', async () => {
   const result = await preview(LOG_BOOK);
   assert.equal(result.ok, true);
   assert.equal(result.category, 'map.logbook');
@@ -422,7 +433,7 @@ test('Logbook biome implicit is base identity (not unfilterable); explicit mods 
   assert.deepEqual(result.unmatched, []);
   const explicit = result.filters.filter((filter) => filter.id.startsWith('explicit.'));
   assert.equal(explicit.length, 1);
-  assert.equal(explicit[0].enabled, true);
+  assert.equal(explicit[0].enabled, false);
   // Biome lines are not trade stats; they must not appear as unmatched or
   // as a broken filter row.
   assert.equal(result.filters.some((filter) => /Biome/i.test(filter.display || '')), false);

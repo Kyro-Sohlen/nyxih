@@ -13,6 +13,11 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Full PoE2 EE2 price-check behavioral differential (pending local)
+- Built a test-only oracle from `.tools/Exiled-Exchange-2` and an automated `scripts/audit-ee2-poe2-price-behavior.mjs` differential (`--suite=stats|fixtures|all`): EE2 presets, search and trade query versus Nyxih `priceCheck` preview + `buildQuery`.
+- Fixed confirmed differences in `src/main/trade/{stats,client,item-parser,pseudo,query}.js`, regenerated `ee2-poe2-stat-metadata.json` (now includes EE2 `uniqueFixedStats` variant tagging), and ported EE2 active-preset/range/source-family/fixed-roll/property/empty-modifier semantics. Added `relax-stats.js` so Relax −10% also widens max-only lower-is-better filters.
+- Verification: two consecutive combined audits clean (11,835 compared/clean, 229 explained skips; see `docs/EE2_PARITY_AUDIT.md`); full suite **826/826**; tests updated only where EE2 parity changed old expectations. No release, tag, install, service/backend touch, or commit. Working tree otherwise uncommitted on purpose.
+
 ## 2026-12-24 — Direct pseudo-preset regression (pending local)
 - `d0c48562` added regression for active preset enabled/disallowed rows. Tests 806. Local ahead 31; no release.
 

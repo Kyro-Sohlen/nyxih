@@ -414,7 +414,9 @@ test('unidentified uniques resolve their fixed unique name (or ask which one)', 
   assert.equal(moriorQuery.query.name, 'Morior Invictus');
   assert.equal(moriorQuery.query.type, 'Grand Regalia');
   assert.equal(moriorQuery.query.filters.misc_filters.filters.identified.option, 'false');
-  assert.equal(moriorQuery.query.filters.type_filters.filters.rarity.option, 'unique');
+  // EE2's PoE2 unique search identifies the item by unique name + base and
+  // does not add a rarity filter.
+  assert.equal(moriorQuery.query.filters.type_filters?.filters?.rarity, undefined);
 
   const stellarText = [
     'Item Class: Amulets',

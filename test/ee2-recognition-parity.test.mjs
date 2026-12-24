@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { parseItem } = require('../src/main/trade/item-parser.js');
-const { buildIndex, resolveMod, wordedValueStat } = require('../src/main/trade/stats.js');
+const { buildIndex, resolveMod, wordedValueStat, loadStats } = require('../src/main/trade/stats.js');
 const {
   priceCheck,
   groupFilters,
@@ -360,7 +360,7 @@ test('opposite increased/reduced wording is negated in the generated trade query
   assert.deepEqual(body.query.stats[0].filters[0].value, { max: -15 });
 });
 
-test('same-text duplicate official stat ids are OR-merged instead of arbitrarily choosing one', () => {
+test('same-text duplicate synthetic stats follow EE2 matcher order instead of OR-merging', () => {
   const index = buildIndex([
     {
       id: 'explicit',
@@ -377,9 +377,45 @@ test('same-text duplicate official stat ids are OR-merged instead of arbitrarily
     display: '5% increased Spirit'
   };
   const stat = resolveMod(mod, index.byText, 'explicit', { game: 'poe2' });
+  assert.equal(stat.id, 'explicit.stat_test_spirit_a');
+  assert.equal(stat.alternatives, undefined, 'unknown duplicate ids have no EE2 metadata alternatives');
+  const groups = groupFilters([{ mod, stat }], { byId: index.byId }, { pseudo: false, game: 'poe2' });
+  assert.equal(groups[0].orIds, undefined);
+  const body = buildQuery(
+    { rarity: 'rare', itemClass: 'Rings', baseType: 'Iron Ring', name: 'Dread Loop' },
+    [{ id: groups[0].id, min: groups[0].roll, orIds: groups[0].orIds }],
+    { game: 'poe2', category: 'accessory.ring' }
+  );
+  assert.equal(body.query.stats.length, 1);
+  assert.equal(body.query.stats[0].type, 'and');
+  assert.deepEqual(
+    body.query.stats[0].filters.map((entry) => entry.id),
+    ['explicit.stat_test_spirit_a']
+  );
+  assert.deepEqual(body.query.stats[0].filters[0].value, { min: 5 });
+});
+
+test('same-text duplicate trade ids listed together in EE2 metadata are OR-merged', () => {
+  const index = buildIndex([
+    {
+      id: 'explicit',
+      entries: [
+        { id: 'explicit.stat_3336230913', text: '# to maximum Runic Ward' },
+        { id: 'explicit.stat_774059442', text: '# to maximum Runic Ward' }
+      ]
+    }
+  ]);
+  const mod = {
+    text: '50 to maximum Runic Ward',
+    type: 'explicit',
+    values: [50],
+    display: '50 to maximum Runic Ward'
+  };
+  const stat = resolveMod(mod, index.byText, 'explicit', { game: 'poe2' });
+  assert.equal(stat.id, 'explicit.stat_3336230913');
   assert.deepEqual(stat.alternatives, [
-    'explicit.stat_test_spirit_a',
-    'explicit.stat_test_spirit_b'
+    'explicit.stat_3336230913',
+    'explicit.stat_774059442'
   ]);
   const groups = groupFilters([{ mod, stat }], { byId: index.byId }, { pseudo: false, game: 'poe2' });
   assert.deepEqual(groups[0].orIds, stat.alternatives);
@@ -391,21 +427,21 @@ test('same-text duplicate official stat ids are OR-merged instead of arbitrarily
   const group = body.query.stats.find((entry) => entry.type === 'count');
   assert.deepEqual(
     group.filters.map((entry) => entry.id),
-    ['explicit.stat_test_spirit_a', 'explicit.stat_test_spirit_b']
+    ['explicit.stat_3336230913', 'explicit.stat_774059442']
   );
   assert.deepEqual(group.value, { min: 1 });
 });
 
 test('same-text optionized allocations pick the EE2 option ID instead of OR-merging duplicates', () => {
-  for (const [text, optionId] of [
-    ['Allocates Strike True', '45177'],
-    ['Allocates Devastation', '48006']
+  for (const [text, optionId, otherId] of [
+    ['Allocates Strike True', '19183', '45177'],
+    ['Allocates Devastation', '1155', '48006']
   ]) {
     const index = buildIndex([
       {
         id: 'explicit',
         entries: [
-          { id: `explicit.stat_2954116742|${optionId === '45177' ? '19183' : '1155'}`, text },
+          { id: `explicit.stat_2954116742|${otherId}`, text },
           { id: `explicit.stat_2954116742|${optionId}`, text }
         ]
       }
@@ -673,7 +709,7 @@ test('veiled prefix/suffix placeholders are recorded as veiled, not searched as 
   assert.deepEqual(rareBody.filters.type_filters.filters.ilvl, { min: 78 });
 });
 
-test('a headerless (enchant) line before the first advanced header is kept and resolved', async () => {
+test('a headerless (enchant) high-value anointment before the first advanced header is kept and resolved', async () => {
   const raw = [
     'Item Class: Amulets',
     'Rarity: Rare',
@@ -682,17 +718,19 @@ test('a headerless (enchant) line before the first advanced header is kept and r
     '--------',
     'Item Level: 80',
     '--------',
-    'Allocates Cooked (enchant)',
+    'Allocates Spaghettification (enchant)',
     '--------',
     '{ Implicit Modifier }',
     '18(12-20)% increased Rarity of Items found'
   ].join('\n');
   const parsed = parseItem(raw, { game: 'poe2' });
   assert.deepEqual(parsed.item.mods.map((mod) => mod.type), ['enchant', 'implicit']);
-  assert.equal(parsed.item.mods[0].text, 'Allocates Cooked');
+  assert.equal(parsed.item.mods[0].text, 'Allocates Spaghettification');
   const preview = await previewPoe2(raw);
   assert.equal(preview.ok, true);
-  assert.ok(preview.filters.some((filter) => filter.id === 'enchant.stat_2954116742|56776'));
+  const anointment = preview.filters.find((filter) => filter.id === 'enchant.stat_2954116742|34473');
+  assert.ok(anointment);
+  assert.equal(anointment.enabled, true, 'EE2 keeps high-value anointments visible and ticked');
   assert.ok(preview.filters.some((filter) => filter.id === 'implicit.stat_3917489142'));
   assert.deepEqual(preview.unmatched, []);
 });
@@ -851,7 +889,7 @@ test('pseudo aggregation recognizes attribute, ES%, movement and chaos-combo rul
   assert.equal(pseudoFor('#% to Fire and Chaos Resistances')?.id, 'pseudo.pseudo_total_chaos_resistance');
 });
 
-test('PoE2 item-level Sanctified flag is parsed and sent in the trade query', () => {
+test('PoE2 item-level Sanctified flag is parsed but not sent as a misc filter', () => {
   const parsed = parseItem(
     [
       'Item Class: Rings',
@@ -869,7 +907,21 @@ test('PoE2 item-level Sanctified flag is parsed and sent in the trade query', ()
   );
   assert.equal(parsed.item.sanctified, true);
   const body = buildQuery(parsed.item, [], { game: 'poe2', category: 'accessory.ring' });
-  assert.deepEqual(body.query.filters?.misc_filters?.filters?.sanctified, { option: 'true' });
+  assert.equal(
+    body.query.filters?.misc_filters?.filters?.sanctified,
+    undefined,
+    'EE2 parity: the PoE2 trade query has no sanctified flag'
+  );
+  const poe1 = buildQuery(
+    { rarity: 'rare', itemClass: 'Rings', baseType: 'Iron Ring', name: 'Test Band', sanctified: true, mods: [] },
+    [],
+    { game: 'poe1', category: 'accessory.ring' }
+  );
+  assert.deepEqual(
+    poe1.query.filters?.misc_filters?.filters?.sanctified,
+    { option: 'true' },
+    'the PoE1 sanctified filter still maps the parsed flag'
+  );
 });
 
 test('Mirrored item state is sent as a true misc filter', () => {
@@ -916,7 +968,7 @@ test('advanced trailing option text in parentheses selects the exact optionized 
   assert.equal(stat?.id, 'explicit.stat_test_tribute|24');
 });
 
-test('weapon/armour/flask/tablet context selectors pick EE2-exact duplicate stats', () => {
+test('weapon/armour/flask context selectors pick EE2-exact duplicate stats; tablet/map essence wording shares the official twin', () => {
   const entries = [
     { id: 'explicit.stat_210067635', text: '#% increased Attack Speed' },
     { id: 'explicit.stat_681332047', text: '#% increased Attack Speed' },
@@ -924,8 +976,8 @@ test('weapon/armour/flask/tablet context selectors pick EE2-exact duplicate stat
     { id: 'explicit.stat_3489782002', text: '# to maximum Energy Shield' },
     { id: 'explicit.stat_1256719186', text: '#% increased Duration (Flask)' },
     { id: 'explicit.stat_2541588185', text: '#% increased Duration (Charm)' },
-    { id: 'explicit.stat_2162684861', text: 'Map contains an additional Essence' },
     { id: 'explicit.stat_395808938', text: 'Map contains an additional Essence' },
+    { id: 'explicit.stat_2162684861', text: 'Map contains an additional Essence' },
     { id: 'explicit.stat_2582079000', text: 'Has # Charm Slot' },
     { id: 'explicit.stat_1416292992', text: 'Has # Charm Slot' }
   ];
@@ -939,9 +991,13 @@ test('weapon/armour/flask/tablet context selectors pick EE2-exact duplicate stat
   assert.equal(resolve('20% increased Duration', { itemClass: 'Life Flasks' }), 'explicit.stat_1256719186');
   assert.equal(resolve('20% increased Duration', { itemClass: 'Charms' }), 'explicit.stat_2541588185');
   assert.equal(resolve('20% increased Duration', { itemClass: 'Rings' }), undefined);
+  // EE2's "select" test checks the item category against "Overseer Tablet",
+  // which never matches the parser's TowerAugment category. Maps and tablets
+  // therefore both fall through to the same candidate (395808938 comes first
+  // in the official table order).
   assert.equal(
     resolve('Map contains an additional Essence', { itemClass: 'Tablets', baseType: 'Overseer Tablet' }),
-    'explicit.stat_2162684861'
+    'explicit.stat_395808938'
   );
   assert.equal(
     resolve('Map contains an additional Essence', { itemClass: 'Maps', baseType: 'Strand Map' }),
@@ -1218,7 +1274,7 @@ test("Idol of Uldurn's Amulet increased Spirit uses the non-Sceptre official twi
   assert.deepEqual(preview.unmatched, []);
 });
 
-test("The Biting Gale's negative Deflection line maps to the official Prevent stat with its sign", async () => {
+test("The Biting Gale's negative Deflection line maps to the official Prevent stat with its sign but is hidden as a constant roll", async () => {
   const raw = fs.readFileSync(
     path.join(process.cwd(), 'test', 'fixtures', 'items', 'the-biting-gale.txt'),
     'utf8'
@@ -1226,10 +1282,22 @@ test("The Biting Gale's negative Deflection line maps to the official Prevent st
   const preview = await previewPoe2(raw);
   assert.equal(preview.ok, true);
   const prevented = preview.filters.find((filter) => filter.id === 'explicit.stat_3552135623');
-  assert.equal(prevented?.display, '-10% to amount of Damage Prevented by Deflection');
-  assert.equal(prevented?.roll, -10);
-  assert.equal(prevented?.min, -10);
+  assert.equal(prevented, undefined, 'EE2 hides the fixed-value unique modifier (hide_const_roll)');
   assert.deepEqual(preview.unmatched, []);
+  const mod = preview.item.mods.find(
+    (entry) => entry.text === '-10% to amount of Damage Prevented by Deflection'
+  );
+  assert.ok(mod, 'the printed negative line is still parsed');
+  assert.deepEqual(mod.values, [-10], 'the printed negative roll keeps its sign');
+  const stats = await loadStats({ cacheDir: POE2_CACHE, game: 'poe2' });
+  const stat = resolveMod(
+    { ...mod, values: [...mod.values] },
+    stats.index,
+    'explicit',
+    { game: 'poe2', itemClass: preview.item.itemClass, baseType: preview.item.baseType }
+  );
+  assert.equal(stat?.id, 'explicit.stat_3552135623');
+  assert.equal(stat?.text, 'Prevent #% of Damage from Deflected Hits');
 });
 
 test('conditional Deflection wording maps to the rune Prevent stat with inverted sign', () => {
@@ -1254,7 +1322,7 @@ test('conditional Deflection wording maps to the rune Prevent stat with inverted
   assert.deepEqual(mod.values, [5]);
 });
 
-test('clean parsed items send reference-style false state filters by default', () => {
+test('clean parsed items send reference-style false state filters by default, with fractured only in EE2 exact mode', () => {
   const item = parseItem(
     [
       'Item Class: Rings',
@@ -1269,9 +1337,15 @@ test('clean parsed items send reference-style false state filters by default', (
   const body = buildQuery(item, [], { game: 'poe2', category: 'accessory.ring' });
   const misc = body.query.filters.misc_filters.filters;
   assert.deepEqual(misc.corrupted, { option: 'false' });
-  assert.deepEqual(misc.fractured_item, { option: 'false' });
+  assert.equal(misc.fractured_item, undefined, 'PoE2 pseudo preset does not send fractured_item=false');
   assert.deepEqual(misc.mirrored, { option: 'false' });
   assert.deepEqual(misc.sanctified, { option: 'false' });
+  const exact = buildQuery(item, [], { game: 'poe2', category: 'accessory.ring', ee2Exact: true });
+  assert.deepEqual(
+    exact.query.filters.misc_filters.filters.fractured_item,
+    { option: 'false' },
+    'the EE2 exact preset adds the fractured false state'
+  );
 });
 
 test('PoE2 Strength and Intelligence contribute to total Life and Mana pseudo', () => {
@@ -1777,8 +1851,8 @@ test('advanced Grants Skill lines stay as skill modifiers and become filters', a
     cacheDir: POE2_CACHE
   });
   const lowSkill = lowSkillResult.filters.find((filter) => filter.id === 'skill.chaosbolt');
-  assert.ok(lowSkill, 'the low-level granted skill is still shown');
-  assert.equal(lowSkill.enabled, false, 'EE2 only default-ticks granted skills at level 19+');
+  assert.equal(lowSkill, undefined, 'EE2 hides granted skills below level 19 (filters.hide_not_max_level)');
+  assert.deepEqual(lowSkillResult.unmatched, []);
 });
 
 test('current PoE2 property labels parse and the Spirit total becomes the default property filter', async () => {
@@ -1811,7 +1885,7 @@ test('current PoE2 property labels parse and the Spirit total becomes the defaul
   const spirit = result.filters.find((filter) => filter.id === 'armour.spirit');
   assert.ok(spirit, 'printed Spirit is exposed as a property filter');
   assert.equal(spirit.enabled, true);
-  assert.equal(spirit.min, 144);
+  assert.equal(spirit.min, 151);
   assert.equal(
     result.filters.some((filter) => /increased Spirit$/.test(String(filter.display || ''))),
     false,
@@ -1822,7 +1896,7 @@ test('current PoE2 property labels parse and the Spirit total becomes the defaul
     category: result.category,
     exactBase: result.exactBase
   });
-  assert.equal(query.query.filters.equipment_filters.filters.spirit.min, 144);
+  assert.equal(query.query.filters.equipment_filters.filters.spirit.min, 151);
 
   const blockRaw = [
     'Item Class: Targes',

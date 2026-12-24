@@ -38,7 +38,8 @@ function buildQuery(
     twiceCorruptedOnly = null,
     mapBonuses = true,
     rarityOverride = null,
-    game = 'poe1'
+    game = 'poe1',
+    ee2Exact = false
   } = {}
 ) {
   const heist = {};
@@ -66,7 +67,7 @@ function buildQuery(
       if (Number.isFinite(filter.max)) value.max = filter.max;
       if (Object.keys(value).length) {
         const key = game === 'poe2' && property[1] === 'socket' && property[2] === 'count'
-          ? 'total_augment_sockets'
+          ? 'rune_sockets'
           : property[2];
         propertyGroups[property[1]][key] = value;
       }
@@ -200,6 +201,22 @@ function buildQuery(
     }
   }
   for (const filter of statFilters) {
+    if (/^item\.has_empty_modifier(?:\||$)/.test(String(filter.id || ''))) {
+      const option = Number(String(filter.id).split('|')[1] || 0);
+      const emptyId =
+        option === 1
+          ? 'pseudo.pseudo_number_of_empty_prefix_mods'
+          : option === 2
+            ? 'pseudo.pseudo_number_of_empty_suffix_mods'
+            : 'pseudo.pseudo_number_of_empty_affix_mods';
+      const entryValue = Number.isFinite(filter.min) ? { min: filter.min } : {};
+      orGroups.push({
+        type: 'count',
+        value: { min: 1, max: 1 },
+        filters: [{ id: emptyId, value: entryValue, disabled: false, hide: false }]
+      });
+      continue;
+    }
     const altIds = Array.isArray(filter.orIds)
       ? filter.orIds.filter((id) => id && id !== filter.id)
       : [];
@@ -302,7 +319,9 @@ function buildQuery(
     // just like unidentified uniques; never widen to the whole item category.
     query.type = tradeBase;
   } else if (category) {
-    query.filters = { type_filters: { filters: { category: { option: category } } } };
+    const categoryOption =
+      game === 'poe2' && category === 'map.waystone' ? 'map' : category;
+    query.filters = { type_filters: { filters: { category: { option: categoryOption } } } };
   } else if (tradeBase) {
     query.type = tradeBase;
   }
@@ -354,8 +373,8 @@ function buildQuery(
     if (item.isVeiled && (game !== 'poe2' || item.rarity === 'unique')) {
       misc.veiled = { option: 'true' };
     }
-    if (game === 'poe2' && item.sanctified) misc.sanctified = { option: 'true' };
-    if (item.mirrored) misc.mirrored = { option: 'true' };
+    if (game !== 'poe2' && item.sanctified) misc.sanctified = { option: 'true' };
+    if (game !== 'poe2' && item.mirrored) misc.mirrored = { option: 'true' };
     if (fracturedOnly) misc.fractured_item = { option: 'true' };
     if (nonCorruptedOnly) {
       misc.corrupted = { option: 'false' };
@@ -377,9 +396,12 @@ function buildQuery(
     // gates. Explicit user state toggles above always win.
     const rarity = String(item.rarity || '').toLowerCase();
     const isMapClass = /^maps?$/i.test(String(item.itemClass || ''));
+    const isMapMarket =
+      isMapClass || (game === 'poe2' && /^waystones?$/i.test(String(item.itemClass || '')));
     if (
       item.corrupted === false &&
-      !isMapClass &&
+      !isMapMarket &&
+      /^(?:normal|magic|rare|unique)$/.test(rarity) &&
       !corruptedOnly &&
       !nonCorruptedOnly &&
       !item.sanctified
@@ -389,11 +411,27 @@ function buildQuery(
     if (item.mirrored === false && /^(?:normal|magic|rare)$/.test(rarity)) {
       misc.mirrored = { option: 'false' };
     }
-    if (game === 'poe2' && item.sanctified === false && /^(?:normal|magic|rare)$/.test(rarity)) {
+    if (
+      game === 'poe2' &&
+      item.sanctified === false &&
+      /^(?:normal|magic|rare)$/.test(rarity) &&
+      (isMapMarket || (!item.corrupted && !item.twiceCorrupted))
+    ) {
       misc.sanctified = { option: 'false' };
     }
-    if (item.fractured === false && !fracturedOnly) {
+    if ((game !== 'poe2' || ee2Exact) && item.fractured === false && !fracturedOnly) {
       misc.fractured_item = { option: 'false' };
+    }
+    if (
+      game === 'poe2' &&
+      item.corrupted === true &&
+      !item.twiceCorrupted &&
+      !isMapMarket &&
+      /^(?:normal|magic|rare|unique)$/.test(rarity) &&
+      !corruptedOnly &&
+      !nonCorruptedOnly
+    ) {
+      misc.twice_corrupted = { option: 'false' };
     }
   }
 
@@ -402,7 +440,7 @@ function buildQuery(
   // copies and exact-base Exceptional equipment). The price pipeline itself supplies
   // the item's rarity by default so a white/blue/yellow item prices its own market.
   if (item.rarity === 'unique') {
-    setRarity('unique');
+    if (game !== 'poe2') setRarity('unique');
   } else if (rarityOverride && rarityOverride !== 'any') {
     setRarity(rarityOverride);
   }
@@ -423,8 +461,15 @@ function buildQuery(
   // Unidentified items are their own market, and on uniques it can be the more
   // valuable one. Never let an unidentified item mix with identified listings.
   if (item.unidentified) {
-    misc.identified = { option: 'false' };
-    if (!rarityOverride) {
+    if (game === 'poe2') {
+      if (item.rarity === 'unique') misc.identified = { option: 'false' };
+      if (Number(item.unidentifiedTier) >= 5) {
+        misc.unidentified_tier = { min: Number(item.unidentifiedTier) };
+      }
+    } else {
+      misc.identified = { option: 'false' };
+    }
+    if (!rarityOverride && game !== 'poe2') {
       const rarity = String(item.rarity || '').toLowerCase();
       if (!isMap && ['unique', 'rare', 'magic', 'normal'].includes(rarity)) {
         setRarity(rarity);

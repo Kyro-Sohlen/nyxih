@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1208 (2026-12-24)
+**Status:** current as of 1.0.1209 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1209 highlights (2026-12-24)
+
+- Broad Price Check item-recognition pass: most items now resolve with consistent details, filters, and ranges. Some uncommon cases may still be discovered and fixed later. Relax −10% also widens upper-bound filters.
 
 ## 1.0.1208 highlights (2026-12-24)
 

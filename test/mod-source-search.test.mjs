@@ -14,9 +14,9 @@ const {
 const { buildQuery } = require('../src/main/trade/query.js');
 
 // Regression for the Crimson Amulet: a desecrated +106 to maximum Life is a
-// normal Life roll for players. The display keeps its D3 source badge; the
-// PoE2 search keeps the desecrated stat family (the trade2 listing hashes use
-// it), while PoE1 still normalizes normal roll sources to the explicit family.
+// normal Life roll for players. The display keeps its source badge; EE2's
+// PoE2 pseudo preset remaps it to the explicit stat family (the source stays
+// in sourceType/label), then price grouping aggregates it as pseudo total Life.
 const amuletWithDesecratedLife = `Item Class: Amulets
 Rarity: Rare
 Tempest Braid
@@ -59,6 +59,10 @@ function lifeStats() {
     {
       id: 'rune',
       entries: [{ id: 'rune.stat_3336890334', text: 'Adds # to # Lightning Damage' }]
+    },
+    {
+      id: 'pseudo',
+      entries: [{ id: 'pseudo.pseudo_total_life', text: '# to maximum Life' }]
     }
   ]);
 }
@@ -145,14 +149,24 @@ test('normal Life rolls resolve to explicit before desecrated/implicit fallbacks
   assert.equal(resolved?.type, 'explicit');
 });
 
-test('PoE2 keeps source-specific search families for crafted and desecrated mods', () => {
+test('PoE2 pseudo-preset searches remap crafted, fractured and desecrated mods to the explicit family', () => {
   const source = {
     type: 'crafted',
     label: 'crafted',
     text: '46% increased Critical Hit Chance'
   };
-  assert.equal(normalSearchMod(source, { game: 'poe2' }).type, 'crafted');
+  const remapped = normalSearchMod(source, { game: 'poe2' });
+  assert.equal(remapped.type, 'explicit');
+  assert.equal(remapped.sourceType, 'crafted');
+  assert.equal(remapped.label, 'crafted');
+  assert.equal(normalSearchMod(source, { game: 'poe2', exactBase: true }).type, 'crafted');
   assert.equal(normalSearchMod(source, { game: 'poe1' }).type, 'explicit');
+  for (const type of ['crafted', 'fractured', 'desecrated']) {
+    const mapped = normalSearchMod({ type, label: type, text: source.text }, { game: 'poe2' });
+    assert.equal(mapped.type, 'explicit', type);
+    assert.equal(mapped.sourceType, type, type);
+    assert.equal(mapped.label, type, type);
+  }
 
   const stats = buildIndex([
     {
@@ -180,27 +194,30 @@ test('PoE2 keeps source-specific search families for crafted and desecrated mods
   ]).byText;
 
   const crit = resolveMod(
-    { text: source.text, type: 'crafted', values: [46] },
+    normalSearchMod({ text: source.text, type: 'crafted', values: [46] }, { game: 'poe2' }),
     stats,
-    'crafted',
+    'explicit',
     { game: 'poe2' }
   );
-  assert.equal(crit?.id, 'crafted.stat_2375316951');
+  assert.equal(crit?.type, 'explicit');
+  assert.ok(['explicit.stat_587431675', 'explicit.stat_2375316951'].includes(crit?.id));
 
   const companion = resolveMod(
-    {
+    normalSearchMod({
       text: '12% increased Attack Speed while your Companion is in your Presence',
       type: 'desecrated',
       values: [12]
-    },
+    }, { game: 'poe2' }),
     stats,
-    'desecrated',
+    'explicit',
     { game: 'poe2' }
   );
+  // No explicit twin exists for this stat, so the explicit preference falls
+  // back to its desecrated family.
   assert.equal(companion?.id, 'desecrated.stat_299996');
 });
 
-test('desecrated Life keeps its source family in raw searches; price grouping uses pseudo total Life', () => {
+test('desecrated Life remaps to explicit in the PoE2 pseudo preset; price grouping uses pseudo total Life', () => {
   const parsed = parseItem(amuletWithDesecratedLife, { game: 'poe2' });
   assert.equal(parsed.ok, true);
   const mod = parsed.item.mods.find((entry) => /maximum Life/i.test(entry.text));
@@ -208,21 +225,23 @@ test('desecrated Life keeps its source family in raw searches; price grouping us
   assert.equal(mod.label, 'desecrated');
 
   const stats = lifeStats();
-  // PoE2 keeps the source family in raw resolution; the price check's default
-  // pseudo grouping then turns a single source-specific life roll into
-  // pseudo_total_life so it can compare with ordinary explicit life.
+  // EE2's initUiModFilters converts desecrated/crafted/fractured calculations
+  // to the explicit family when the explicit twin exists. The original source
+  // stays on the mod for the display badge.
   const effective = normalSearchMod(mod, { game: 'poe2' });
-  assert.equal(effective, mod);
-  assert.equal(effective.type, 'desecrated');
-  const resolved = resolveMod(effective, stats.byText, 'desecrated', { game: 'poe2' });
-  assert.equal(resolved?.id, 'desecrated.stat_3299347043');
+  assert.equal(effective.type, 'explicit');
+  assert.equal(effective.sourceType, 'desecrated');
+  assert.equal(effective.label, 'desecrated');
+  const resolved = resolveMod(effective, stats.byText, effective.type, { game: 'poe2' });
+  assert.equal(resolved?.id, 'explicit.stat_3299347043');
+  assert.equal(resolved?.type, 'explicit');
   const rows = groupFilters(
     [{ mod: effective, stat: resolved }],
     { byId: stats.byId },
-    { pseudo: false }
+    { pseudo: false, game: 'poe2' }
   );
   assert.equal(rows.length, 1);
-  assert.equal(rows[0].id, 'desecrated.stat_3299347043');
+  assert.equal(rows[0].id, 'explicit.stat_3299347043');
   assert.equal(rows[0].label, 'desecrated');
   assert.equal(rows[0].implicitOnly, false);
   assert.equal(rows[0].orIds, undefined);
@@ -233,8 +252,28 @@ test('desecrated Life keeps its source family in raw searches; price grouping us
   });
   assert.equal(body.query.stats.some((group) => group.type === 'count'), false);
   const andGroup = body.query.stats.find((group) => group.type === 'and');
-  assert.deepEqual(andGroup.filters.map((filter) => filter.id), ['desecrated.stat_3299347043']);
+  assert.deepEqual(andGroup.filters.map((filter) => filter.id), ['explicit.stat_3299347043']);
   assert.equal(andGroup.filters.some((filter) => /implicit/.test(filter.id)), false);
+
+  // The price preset still aggregates the single source-specific Life roll
+  // into pseudo total Life so it compares with ordinary explicit Life.
+  const pseudoRows = groupFilters(
+    [{ mod: effective, stat: resolved }],
+    { byId: stats.byId },
+    { game: 'poe2' }
+  );
+  assert.equal(pseudoRows.length, 1);
+  assert.equal(pseudoRows[0].id, 'pseudo.pseudo_total_life');
+  assert.equal(pseudoRows[0].pseudo, true);
+  assert.equal(pseudoRows[0].roll, 106);
+  const pseudoBody = buildQuery(parsed.item, [{ id: pseudoRows[0].id, min: 100 }], {
+    category: 'accessory.amulet',
+    game: 'poe2'
+  });
+  assert.deepEqual(
+    pseudoBody.query.stats.find((group) => group.type === 'and').filters.map((filter) => filter.id),
+    ['pseudo.pseudo_total_life']
+  );
 });
 
 test('rune and soul-core rows search the Rune stat family, not explicit', () => {

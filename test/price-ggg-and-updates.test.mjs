@@ -40,7 +40,9 @@ test('Obsidian Dagger base implicit is treated as base-guaranteed, not unfiltera
   });
   assert.equal(result.ok, true);
   assert.equal(result.previewOnly, true);
-  assert.equal(result.exactBase, true);
+  assert.equal(result.exactBase, false);
+  assert.equal(result.category, 'weapon.dagger');
+  assert.equal(result.raritySelection, 'nonunique');
   assert.equal(result.baseImplicit, 'Ambushing Hits with this weapon inflict Bleeding');
   assert.equal(result.baseImplicitBase, 'Obsidian Dagger');
   assert.deepEqual(result.unmatched, []);
@@ -80,7 +82,9 @@ Ambushing Hits with this Weapon inflict Bleeding
   });
   assert.equal(result.ok, true);
   assert.equal(result.item?.baseType, 'Obsidian Dagger');
-  assert.equal(result.exactBase, true);
+  assert.equal(result.exactBase, false);
+  assert.equal(result.category, 'weapon.dagger');
+  assert.equal(result.raritySelection, 'nonunique');
   assert.equal(result.baseImplicit, 'Ambushing Hits with this weapon inflict Bleeding');
   assert.deepEqual(result.unmatched, []);
   const crit = result.filters.find((filter) =>
@@ -88,27 +92,29 @@ Ambushing Hits with this Weapon inflict Bleeding
   );
   assert.ok(crit, 'the 15% increased Critical Hit Chance suffix resolves');
   assert.equal(crit.id, 'explicit.stat_2375316951', 'local weapon crit stat, not the global twin');
-  assert.equal(crit.min, 14, 'PoE2 2% floor: floor(15 * 0.98)');
-  // The attack weapon defaults are the basic property rows now; individual
-  // affixes stay available but unchecked.
+  assert.equal(crit.min, 13, 'EE2 pseudo preset: floor(15 * 0.9)');
   assert.equal(crit.enabled, false);
-  const phys = result.filters.find((filter) =>
-    /increased Physical Damage/i.test(filter.display || '')
-  );
-  assert.equal(phys?.id, 'explicit.stat_1509134228');
-  assert.equal(phys.enabled, false);
-  assert.equal(result.filters.find((filter) => filter.id === 'weapon.dps')?.enabled, true);
+  // EE2 folds increased Physical Damage into the physical-DPS property row,
+  // so the raw explicit row is consumed instead of shown as a duplicate.
   assert.equal(
-    result.filters.find((filter) => filter.id === 'weapon.pdps')?.enabled,
-    false,
-    'EE2 physical-DPS allow-list omits daggers'
+    result.filters.some((filter) => filter.id === 'explicit.stat_1509134228'),
+    false
+  );
+  const pdps = result.filters.find((filter) => filter.id === 'weapon.pdps');
+  assert.equal(pdps?.enabled, false, 'EE2 physical-DPS allow-list omits daggers');
+  assert.equal(pdps?.roll, 71.28, 'physical DPS with EE2 20% quality scaling');
+  assert.equal(pdps?.min, 69);
+  assert.equal(
+    result.filters.find((filter) => filter.id === 'weapon.dps'),
+    undefined,
+    'a pure-physical dagger has no Total DPS row'
   );
   for (const id of ['weapon.aps', 'weapon.crit']) {
     assert.equal(result.filters.find((filter) => filter.id === id)?.enabled, false, id);
   }
 });
 
-test('multi-line Vaal base implicit also pins the base and stays out of unmatched', async () => {
+test('multi-line Vaal base implicit stays reported and out of unmatched under the EE2 pseudo preset', async () => {
   const result = await priceCheck({
     itemText: `Item Class: Daggers
 Rarity: Rare
@@ -133,8 +139,10 @@ Adds 10 to 15 Physical Damage
     cacheDir: process.env.APPDATA ? `${process.env.APPDATA}/Nyxih/cache` : undefined
   });
   assert.equal(result.ok, true);
-  assert.equal(result.exactBase, true);
+  assert.equal(result.exactBase, false);
+  assert.equal(result.category, 'weapon.dagger');
   assert.match(result.baseImplicit, /Corrupted Blood/);
+  assert.equal(result.baseImplicitBase, 'Bloodletting Dagger');
   assert.deepEqual(result.unmatched, []);
 });
 
@@ -173,7 +181,7 @@ ${implicits}
 +10 to maximum Life
 `;
 
-test('shared base grants (traps, shields, spears, Parry weapons) do not pin the exact base', async () => {
+test('base grants (shared and base-specific) stay on the category under the EE2 pseudo preset', async () => {
   const cacheDir = process.env.APPDATA ? `${process.env.APPDATA}/Nyxih/cache` : undefined;
   const preview = (itemText) =>
     priceCheck({
@@ -226,14 +234,18 @@ test('shared base grants (traps, shields, spears, Parry weapons) do not pin the 
   );
   assert.equal(shortsword.exactBase, false);
 
-  // Base-specific grants still pin the base (Parrying Dagger is the only
-  // dagger granting Parry; Withered Wand grants Chaos Bolt).
+  // The EE2 pseudo preset leaves even base-specific grants on the category
+  // (Parrying Dagger is the only dagger granting Parry; Withered Wand grants
+  // Chaos Bolt). Exact base stays available as the explicit option exercised
+  // above.
   const parrying = await preview(RARE_WEAPON('Daggers', 'Parrying Dagger', 'Grants Skill: Parry'));
-  assert.equal(parrying.exactBase, true);
+  assert.equal(parrying.exactBase, false);
+  assert.equal(parrying.category, 'weapon.dagger');
   const wand = await preview(
     RARE_WEAPON('Wands', 'Withered Wand', 'Grants Skill: Level 20 Chaos Bolt')
   );
-  assert.equal(wand.exactBase, true);
+  assert.equal(wand.exactBase, false);
+  assert.equal(wand.category, 'weapon.wand');
 
   // Engine data behind the decision: 22/22 traps share the Shrapnel Trap grant.
   const engine = getEngine('poe2');
@@ -509,14 +521,21 @@ Gain 6 Life per Enemy Killed
   assert.equal(pseudo.enabled, true, 'pseudo resist is checked by default');
   assert.equal(pseudo.roll, 22);
   assert.equal(pseudo.display, '+22% total Elemental Resistance');
-  assert.equal(pseudo.min, 19, 'EE2 pseudo default uses the configured 10% range (22 → floor 19.8)');
+  assert.equal(pseudo.min, 22, 'EE2 clamps the 10% default minimum to the parsed roll bound (22)');
+  assert.equal(pseudo.max, null);
   assert.equal(pseudo.pseudoCount, 1);
-  const coldSpecific = cold.filters.find(
-    (filter) => filter.id === 'pseudo.pseudo_total_cold_resistance'
-  );
-  assert.ok(coldSpecific, 'the per-element cold total is exposed as a secondary pseudo');
-  assert.equal(coldSpecific.roll, 22);
-  assert.equal(coldSpecific.enabled, false, 'the generic elemental pseudo is the checked default');
+  for (const id of [
+    'pseudo.pseudo_total_fire_resistance',
+    'pseudo.pseudo_total_cold_resistance',
+    'pseudo.pseudo_total_lightning_resistance',
+    'pseudo.pseudo_total_all_elemental_resistances'
+  ]) {
+    assert.equal(
+      cold.filters.some((filter) => filter.id === id),
+      false,
+      `EE2 hides the secondary resistance pseudo ${id}`
+    );
+  }
   assert.equal(
     cold.filters.some(
       (filter) => filter.id.startsWith('implicit.') && /Cold Resistance/i.test(filter.text || '')
@@ -544,7 +563,7 @@ Gain 6 Life per Enemy Killed
   );
 });
 
-test('a desecrated added-physical mod keeps the desecrated added-physical stat', async () => {
+test('a desecrated added-physical mod searches the explicit stat family in the PoE2 pseudo preset', async () => {
   const result = await priceCheck({
     itemText: `Item Class: Daggers
 Rarity: Rare
@@ -569,8 +588,13 @@ Adds 2(1-2) to 5(4-5) Physical Damage
     (filter) => filter.label === 'desecrated' && /Adds .* Physical Damage/i.test(filter.display || '')
   );
   assert.ok(row, 'desecrated added physical row is present');
-  assert.equal(row.id, 'desecrated.stat_1940865751');
+  assert.equal(row.id, 'explicit.stat_1940865751');
+  assert.equal(row.label, 'desecrated');
   assert.equal(row.orIds, null);
+  assert.equal(
+    result.filters.some((filter) => String(filter.id).startsWith('desecrated.')),
+    false
+  );
 });
 
 test('price listing rows stay compact and expand into the GGG item description', () => {

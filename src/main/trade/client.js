@@ -23,7 +23,14 @@ const {
 const { uniqueDust } = require('./dust');
 const { isClusterJewel, buildClusterPlan } = require('./cluster');
 const poeDb = require('../data/poe-db');
-const { loadStats, resolveMod, normalizeText, contextualStatHash } = require('./stats');
+const {
+  loadStats,
+  resolveMod,
+  normalizeText,
+  normalizeLiteralText,
+  literalKeyVariants,
+  contextualStatHash
+} = require('./stats');
 const { resolveModSequence } = require('./stat-sequence');
 const { buildQuery, tradeUrl } = require('./query');
 const { TtlCache } = require('./cache');
@@ -45,6 +52,7 @@ const {
 } = require('./unique-layouts');
 const { getEngine: getMatrixEngine, normalizeStat } = require('../data/matrix/engine');
 const { gameConfig, normalizeGame } = require('./game');
+const EE2_POE2_STAT_METADATA = require('./ee2-poe2-stat-metadata.json');
 
 // These PoE2 uniques are intentionally runtime-only in the local matrix (their
 // tooltip is a random affinity/keystone/notable roll, not fixed item text).
@@ -71,6 +79,271 @@ const NON_LOCAL_ARMOUR_RE = /Attack Speed|Cast Speed|Accuracy Rating|Damage|Leec
 const PROPERTY_WEAPON_HEADROOM = 0.93;
 const PROPERTY_DEFENCE_HEADROOM = 0.95;
 
+// EE2's PoE2 range math (create-stat-filters.ts + util.ts). This is used by
+// the PoE2 pseudo preset; exact presets (maps, unidentified uniques, etc.) have
+// their own rules and stay on the older non-default paths.
+function ee2DecimalPlaces(value, dp) {
+  if (typeof dp === 'number') return dp;
+  if (!dp || Math.abs(value) >= 10) return 0;
+  return Math.abs(value) < 2.3 ? 2 : 1;
+}
+
+function ee2RoundRoll(value, dp) {
+  const rounding = 10 ** ee2DecimalPlaces(value, dp);
+  return Math.trunc(value * rounding) / rounding;
+}
+
+function ee2PercentRoll(value, percent, method, dp = false) {
+  const result = value + (Math.abs(value) * percent) / 100;
+  const rounding = 10 ** ee2DecimalPlaces(value, dp);
+  return method((result + Number.EPSILON) * rounding) / rounding;
+}
+
+function ee2PercentRollDelta(value, delta, percent, method, dp = false) {
+  const result = value + (delta * percent) / 100;
+  const rounding = 10 ** ee2DecimalPlaces(value, dp);
+  return method((result + Number.EPSILON) * rounding) / rounding;
+}
+
+function ee2Poe2GroupMetadata(group) {
+  const baseId = String(group?.id || '').replace(/\|.*$/, '');
+  const exception = EE2_POE2_STAT_METADATA.exceptions[baseId] || {};
+  return {
+    better: exception.better ?? EE2_POE2_STAT_METADATA.defaults.better,
+    dp: exception.dp ?? EE2_POE2_STAT_METADATA.defaults.dp,
+    inverted: exception.inverted ?? EE2_POE2_STAT_METADATA.defaults.inverted,
+    negatedWordings: EE2_POE2_STAT_METADATA.negatedWordings[baseId] || []
+  };
+}
+
+function ee2Poe2IsTradeOptionId(id) {
+  const baseId = String(id || '').replace(/\|.*$/, '');
+  return (
+    Array.isArray(EE2_POE2_STAT_METADATA.tradeOptionStatIds) &&
+    EE2_POE2_STAT_METADATA.tradeOptionStatIds.includes(baseId)
+  );
+}
+
+function ee2Poe2IsNonPseudoStat(stat) {
+  if (!stat) return false;
+  const id = String(stat.id || "").replace(/\|.*$/, "");
+  return (
+    Array.isArray(EE2_POE2_STAT_METADATA.nonPseudoStatIds) &&
+    EE2_POE2_STAT_METADATA.nonPseudoStatIds.includes(id)
+  );
+}
+
+function ee2Poe2Preset(item) {
+  if (!item || item.game !== 'poe2') return 'non-poe2';
+  const rarity = String(item.rarity || '').toLowerCase();
+  if (item.unidentified) return 'exact';
+  if (rarity === 'unique') {
+    return /^mageblood$/i.test(String(item.tradeName || item.name || '').trim())
+      ? 'mageblood'
+      : 'pseudo';
+  }
+  if (rarity === 'normal') return 'exact';
+  const category = categoryFor(item.itemClass, item.visceraSlot, 'poe2') || '';
+  if (category === 'flask' || /^flask\.(?!charm$)/.test(category)) return 'exact';
+  if (
+    ['tincture', 'map.tablet', 'map.logbook', 'map.waystone', 'map.breachstone',
+      'map.barya', 'map.bosskey', 'map.ultimatum', 'sanctum.relic', 'wombgift'].includes(category) ||
+    /tincture/i.test(String(item.itemClass || '')) ||
+    isEndgameClass(item.itemClass, 'poe2')
+  ) {
+    return 'exact';
+  }
+  return 'pseudo';
+}
+
+function ee2Poe2SearchPercent(item) {
+  const preset = ee2Poe2Preset(item);
+  if (preset !== 'exact' && preset !== 'mageblood') return 10;
+  const category = categoryFor(item.itemClass, item.visceraSlot, 'poe2') || '';
+  if (preset === 'mageblood') return 2;
+  if (category === 'map.tablet' || category === 'sanctum.relic') return 0;
+  if (category === 'map.waystone') return 10;
+  return 2;
+}
+
+function poe2AdjustedTradeCategory(item, game) {
+  let category = categoryFor(item.itemClass, item.visceraSlot, game);
+  if (game === 'poe2' && category === 'armour.shield') {
+    const base = String(item.tradeBase || item.baseType || '');
+    if (/tower shield/i.test(base)) category = 'armour.towershield';
+    else if (/crest shield/i.test(base)) category = 'armour.crestshield';
+    else if (/\btarge\b/i.test(base)) category = 'armour.targe';
+    else if (/buckler/i.test(base)) category = 'armour.buckler';
+  }
+  return category;
+}
+
+function ee2Poe2GetMaxSockets(item) {
+  const name = String(item?.name || item?.tradeName || '').trim();
+  const special = {
+    "Atziri's Splendour": 6,
+    "Runeseeker's Call": 5,
+    Greymake: 4,
+    'Morior Invictus': 4,
+    'The Bringer of Rain': 4,
+    "Serle's Grit": 3,
+    'Darkness Enthroned': 2,
+    "Mahuxotl's Machination": 2,
+    'Grasping Ring': 1,
+    'Corona Amulet': 1,
+    'Stalking Belt': 1
+  };
+  if (special[name] !== undefined) return special[name];
+  const category = categoryFor(item?.itemClass, item?.visceraSlot, 'poe2') || '';
+  if (
+    ['armour.chest', 'weapon.twoaxe', 'weapon.twomace', 'weapon.twosword',
+      'weapon.crossbow', 'weapon.bow', 'weapon.warstaff', 'weapon.staff',
+      'weapon.talisman', 'weapon.trap'].includes(category)
+  ) {
+    return 2;
+  }
+  if (
+    ['armour.helmet', 'armour.gloves', 'armour.boots', 'weapon.oneaxe',
+      'weapon.onemace', 'weapon.onesword', 'weapon.claw', 'weapon.dagger',
+      'armour.focus', 'weapon.spear', 'weapon.flail', 'weapon.wand',
+      'armour.buckler', 'weapon.sceptre', 'armour.towershield', 'armour.targe',
+      'armour.crestshield'].includes(category)
+  ) {
+    return 1;
+  }
+  return 0;
+}
+
+function ee2Poe2SignedGroupRoll(group) {
+  if (Number.isFinite(group?.ee2SignedRoll)) {
+    return {
+      value: group.ee2SignedRoll,
+      bounds: group.ee2SignedBounds
+        ? { min: Number(group.ee2SignedBounds.min), max: Number(group.ee2SignedBounds.max) }
+        : Number.isFinite(group.ee2SignedRoll) && !group.zeroRange
+          ? { min: group.ee2SignedRoll, max: group.ee2SignedRoll }
+          : null
+    };
+  }
+  let value = Number(group.roll);
+  let bounds = group.bounds
+    ? { min: Number(group.bounds.min), max: Number(group.bounds.max) }
+    : Number.isFinite(value)
+      ? { min: value, max: value }
+      : null;
+  const alreadySigned = (group.mods || []).some((mod) => mod.signApplied === true);
+  const meta = ee2Poe2GroupMetadata(group);
+  const wordingNegated = meta.negatedWordings.some((pattern) =>
+    (group.mods || []).some((mod) => normalizeText(mod.text) === pattern)
+  );
+  if (!alreadySigned && (group.negated || wordingNegated)) {
+    value = -value;
+    if (bounds) {
+      const oldMin = bounds.min;
+      const oldMax = bounds.max;
+      bounds = { min: -oldMax, max: -oldMin };
+    }
+  }
+  return { value, bounds };
+}
+
+function ee2Poe2ModWordingSign(mod, stat) {
+  if (mod.signApplied === true) return 1;
+  const meta = ee2Poe2GroupMetadata({ id: stat.id });
+  const normalized = normalizeText(mod.text);
+  if (meta.negatedWordings.includes(normalized)) return -1;
+  if (
+    Array.isArray(EE2_POE2_STAT_METADATA.nonNegatedPolarityWordings) &&
+    EE2_POE2_STAT_METADATA.nonNegatedPolarityWordings.includes(normalized)
+  ) {
+    return 1;
+  }
+  if (statPolarityOpposed(mod.text, stat.text)) return -1;
+  return 1;
+}
+
+/**
+ * Effective trade-API min/max for a PoE2 pseudo-preset stat row at the
+ * untouched default settings (searchStatRange=10). Mirrors EE2's
+ * calculatedStatToFilter -> filterFillMinMax -> getMinMax path, starting from
+ * the signed (printed-wording-resolved) roll and its roll bounds.
+ */
+function ee2Poe2DefaultApiRange(group, item = {}) {
+  const meta = ee2Poe2GroupMetadata(group);
+  const signed = ee2Poe2SignedGroupRoll(group);
+  if (group.zeroRange && signed && !signed.bounds) {
+    signed.bounds = { min: signed.value, max: signed.value };
+  }
+  if (!signed.bounds || !Number.isFinite(signed.value)) return { min: null, max: null };
+  if (group.optionOnly) return { min: null, max: null };
+  if (!/#/.test(String(group.text || '')) && !group.roll && !group.bounds) {
+    return { min: null, max: null };
+  }
+  if (group.presence && !group.roll && !group.bounds) return { min: null, max: null };
+
+  const value = signed.value;
+  const bounds = signed.bounds;
+  const rawValue = Number.isFinite(group.ee2RawSignedRoll)
+    ? group.ee2RawSignedRoll
+    : value;
+  const dp = meta.dp || group.dp || false;
+  const rarity = String(item.rarity || '').toLowerCase();
+  let percent = ee2Poe2SearchPercent(item);
+  if (group.zeroRange) percent = 0;
+  const modifiable =
+    !item.corrupted && !item.mirrored && !item.sanctified && !item.isUnmodifiable;
+  if (rarity === 'magic' && !modifiable) percent = 0;
+  if (/^Has # Charm Slots?$/i.test(String(group.text || '').trim())) percent = 0;
+  const category = categoryFor(item.itemClass, item.visceraSlot, 'poe2') || '';
+  const isPerfectWindowItem =
+    rarity === 'unique' ||
+    (rarity === 'magic' && (category === 'jewel' || category === 'map.tablet')) ||
+    (group.mods || []).some(
+      (mod) => Number(mod.tier) === 1 && (mod.type === 'fractured' || mod.label === 'fractured')
+    );
+  if (isPerfectWindowItem) {
+    const perfect =
+      meta.better === -1 ? value <= bounds.min : value >= bounds.max;
+    if (perfect) percent = 0;
+  }
+
+  const filterBoundMin = ee2PercentRoll(bounds.min, -0, Math.floor, dp);
+  const filterBoundMax = ee2PercentRoll(bounds.max, +0, Math.ceil, dp);
+  let defaultMin;
+  let defaultMax;
+  if (meta.better === 0) {
+    defaultMin = ee2RoundRoll(value, dp);
+    defaultMax = defaultMin;
+  } else if (rarity === 'unique' || dp === 2) {
+    defaultMin = ee2PercentRollDelta(value, bounds.max - bounds.min, -percent, Math.floor, dp);
+    defaultMax = ee2PercentRollDelta(value, bounds.max - bounds.min, +percent, Math.ceil, dp);
+  } else {
+    defaultMin = ee2PercentRoll(rawValue, -percent, Math.floor, dp);
+    defaultMax = ee2PercentRoll(rawValue, +percent, Math.ceil, dp);
+  }
+  defaultMin = Math.max(defaultMin, filterBoundMin);
+  defaultMax = Math.min(defaultMax, filterBoundMax);
+
+  let thresholdMin = null;
+  let thresholdMax = null;
+  if (meta.better === 1) thresholdMin = defaultMin;
+  else if (meta.better === -1) thresholdMax = defaultMax;
+  else {
+    thresholdMin = defaultMin;
+    thresholdMax = defaultMax;
+  }
+  if (meta.inverted) {
+    return {
+      min: thresholdMax == null ? null : -thresholdMax,
+      max: thresholdMin == null ? null : -thresholdMin
+    };
+  }
+  return {
+    min: thresholdMin == null ? null : thresholdMin,
+    max: thresholdMax == null ? null : thresholdMax
+  };
+}
+
 /**
  * Extract the printed numbers that correspond to the trade stat's "#" slots.
  *
@@ -85,9 +358,31 @@ function tradeStatRolls(printedText, statText) {
   let template = String(statText || '').trim();
   if (!template.includes('#')) return [];
   template = template.replace(/\s*\(Local\)\s*$/i, '');
+  // Advanced clipboard lines can contain embedded newlines from wrapped game
+  // tooltips; whitespace is not part of a stat template.
+  template = template.replace(/\s+/g, ' ').trim();
+  template = template.replace(/\+/g, '');
+  template = template.replace(/\btimes\b/gi, 'time');
+  const printed = String(printedText || '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/\+/g, '')
+    .replace(/\btimes\b/gi, 'time');
   const escaped = template.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const pattern = escaped.replace(/#/g, '(-?\\d+(?:\\.\\d+)?)');
-  const match = new RegExp(`^\\s*${pattern}\\s*$`, 'i').exec(String(printedText || '').trim());
+  let pattern = escaped.replace(/#/g, '(-?\\d+(?:\\.\\d+)?)');
+  pattern = pattern
+    .replace(/\b(increased|reduced)\b/gi, '(?:increased|reduced)')
+    .replace(/\b(more|less)\b/gi, '(?:more|less)')
+    .replace(/\b(faster|slower)\b/gi, '(?:faster|slower)')
+    .replace(/\b(gain|lose)\b/gi, '(?:gain|lose)');
+  let match = new RegExp(`^\\s*${pattern}\\s*$`, 'i').exec(printed);
+  if (!match) {
+    // Some resolved wordings append a clause after the trade template
+    // ("... Charges per use. -1% to this value when used"). The template's
+    // placeholders still identify the correct rolls; do not average the
+    // trailing literal numbers into the trade value.
+    match = new RegExp(`^\\s*${pattern}`, 'i').exec(printed);
+  }
   if (!match) return [];
   return match.slice(1).map(Number).filter((value) => Number.isFinite(value));
 }
@@ -360,8 +655,431 @@ function selectWeaponDefaultIds(grouped, item, game) {
   return selected;
 }
 
+const EE2_ARMOUR_PROPERTY_REFS = {
+  ar: {
+    flat: ['# to Armour'],
+    incr: ['#% increased Armour', '#% increased Armour and Energy Shield',
+      '#% increased Armour and Evasion', '#% increased Armour, Evasion and Energy Shield']
+  },
+  ev: {
+    flat: ['# to Evasion Rating'],
+    incr: ['#% increased Evasion Rating', '#% increased Armour and Evasion',
+      '#% increased Evasion and Energy Shield', '#% increased Armour, Evasion and Energy Shield']
+  },
+  es: {
+    flat: ['# to maximum Energy Shield'],
+    incr: ['#% increased Energy Shield', '#% increased Armour and Energy Shield',
+      '#% increased Evasion and Energy Shield', '#% increased Armour, Evasion and Energy Shield']
+  },
+  ward: {
+    flat: ['# to maximum Runic Ward'],
+    incr: ['#% increased Runic Ward']
+  },
+  block: { flat: [], incr: ['#% increased Block chance'] }
+};
+const EE2_WEAPON_PROPERTY_REFS = {
+  physFlat: ['Adds # to # Physical Damage'],
+  physIncr: ['#% increased Physical Damage'],
+  attackSpeed: ['#% increased Attack Speed'],
+  critFlat: ['#% to Critical Hit Chance'],
+  critIncr: ['#% increased Critical Hit Chance'],
+  fireFlat: ['Adds # to # Fire Damage'],
+  coldFlat: ['Adds # to # Cold Damage'],
+  lightningFlat: ['Adds # to # Lightning Damage'],
+  spiritFlat: ['# to Spirit'],
+  spiritIncr: ['#% increased Spirit']
+};
+
+function ee2Poe2PropertyRef(text) {
+  return normalizeText(String(text || '').replace(/\s*\(Local\)\s*$/i, ''));
+}
+
+function ee2Poe2ResolutionRoll(entry) {
+  const { mod, stat } = entry;
+  if (!stat) return null;
+  const captured = tradeStatRolls(mod.text, stat.text);
+  const values = captured.length
+    ? captured
+    : Array.isArray(mod.values)
+      ? mod.values
+      : [];
+  if (!values.length) return null;
+  let value = values.reduce((sum, entryValue) => sum + entryValue, 0) / values.length;
+  let min = mod.bounds ? Number(mod.bounds.min) : value;
+  let max = mod.bounds ? Number(mod.bounds.max) : value;
+  const sign = ee2Poe2ModWordingSign(mod, stat);
+  if (sign < 0) {
+    value = -value;
+    const oldMin = min;
+    const oldMax = max;
+    min = -oldMax;
+    max = -oldMin;
+  }
+  return { value, min, max };
+}
+
+function ee2Poe2PropertySums(resolutions, references, item) {
+  const wanted = new Set(references.map(ee2Poe2PropertyRef));
+  const sums = { value: 0, min: 0, max: 0 };
+  for (const entry of resolutions || []) {
+    if (!entry?.stat) continue;
+    if (!wanted.has(ee2Poe2PropertyRef(entry.stat.text))) continue;
+    const roll = ee2Poe2ResolutionRoll(entry, item);
+    if (!roll) continue;
+    sums.value += roll.value;
+    sums.min += roll.min;
+    sums.max += roll.max;
+  }
+  return sums;
+}
+
+function ee2Poe2PropAt20Quality(total, refs, item, resolutions) {
+  const flat = ee2Poe2PropertySums(resolutions, refs.flat, item);
+  const incr = ee2Poe2PropertySums(resolutions, refs.incr, item);
+  const quality = Number(item.quality) || 0;
+  const modifiable =
+    !item.corrupted && !item.twiceCorrupted && !item.mirrored && !item.sanctified;
+  const qualityForTrade = modifiable ? Math.max(20, quality) : quality;
+  const base = total / (1 + incr.value / 100) / (1 + quality / 100) - flat.value;
+  return {
+    value: (base + flat.value) * (1 + incr.value / 100) * (1 + qualityForTrade / 100),
+    min: (base + flat.min) * (1 + incr.min / 100) * (1 + qualityForTrade / 100),
+    max: (base + flat.max) * (1 + incr.max / 100) * (1 + qualityForTrade / 100)
+  };
+}
+
+function ee2Poe2CalcPropBounds(total, refs, item, resolutions, inverted = false) {
+  const flat = ee2Poe2PropertySums(resolutions, refs.flat, item);
+  const incr = ee2Poe2PropertySums(resolutions, refs.incr, item);
+  if (inverted) {
+    const base = total * (1 + incr.value / 100) - flat.value;
+    return {
+      value: total,
+      min: (base + flat.min) / (1 + incr.min / 100),
+      max: (base + flat.max) / (1 + incr.max / 100)
+    };
+  }
+  const base = total / (1 + incr.value / 100) - flat.value;
+  return {
+    value: total,
+    min: (base + flat.min) * (1 + incr.min / 100),
+    max: (base + flat.max) * (1 + incr.max / 100)
+  };
+}
+
+function ee2Poe2PropertyRange(roll, { better = 1, dp = false, percent = 10 } = {}) {
+  if (!roll || !Number.isFinite(roll.value)) return { min: null, max: null };
+  const bounds = {
+    min: Number.isFinite(roll.min) ? roll.min : roll.value,
+    max: Number.isFinite(roll.max) ? roll.max : roll.value
+  };
+  const bMin = ee2PercentRoll(bounds.min, -0, Math.floor, dp);
+  const bMax = ee2PercentRoll(bounds.max, +0, Math.ceil, dp);
+  let dMin;
+  let dMax;
+  if (better === 0) {
+    dMin = ee2RoundRoll(roll.value, dp);
+    dMax = dMin;
+  } else if (dp === 2) {
+    dMin = ee2PercentRollDelta(roll.value, bounds.max - bounds.min, -percent, Math.floor, dp);
+    dMax = ee2PercentRollDelta(roll.value, bounds.max - bounds.min, +percent, Math.ceil, dp);
+  } else {
+    dMin = ee2PercentRoll(roll.value, -percent, Math.floor, dp);
+    dMax = ee2PercentRoll(roll.value, +percent, Math.ceil, dp);
+  }
+  dMin = Math.max(dMin, bMin);
+  dMax = Math.min(dMax, bMax);
+  return {
+    min: better >= 0 ? dMin : null,
+    max: better <= 0 ? dMax : null
+  };
+}
+
+function ee2Poe2PropertyMultiplier(roll, multiplier) {
+  return {
+    value: roll.value * multiplier.value,
+    min: roll.min * multiplier.min,
+    max: roll.max * multiplier.max
+  };
+}
+
+function ee2Poe2PropertySumRolls(...rolls) {
+  return {
+    value: rolls.reduce((sum, roll) => sum + roll.value, 0),
+    min: rolls.reduce((sum, roll) => sum + roll.min, 0),
+    max: rolls.reduce((sum, roll) => sum + roll.max, 0)
+  };
+}
+
+/**
+ * PoE2 properties: EE2 computes quality-adjusted armour/weapon ranges from the
+ * contributing local affix bounds, then converts them to trade-api bounds. It
+ * only does this in the pseudo preset (identified non-unique craftable gear);
+ * exact-preset items and identified uniques do not receive these rows.
+ */
+function poe2PropertyFilterRows(
+  item,
+  resolutions = [],
+  { enabledIds, mins = {}, maxs = {}, game = 'poe2' } = {}
+) {
+  const preset = ee2Poe2Preset(item);
+  const category = categoryFor(item.itemClass, item.visceraSlot, 'poe2') || '';
+  const weapon = item.weapon || null;
+  const defences = item.defences || {};
+  const rows = [];
+
+  const add = (
+    id,
+    text,
+    roll,
+    enabledByDefault,
+    { better = 1, dp = false, step = 1, format = (value) => String(value) } = {}
+  ) => {
+    if (!roll || !Number.isFinite(roll.value)) return;
+    const enabled =
+      enabledIds === undefined ? enabledByDefault : enabledIds.includes(id);
+    const range = ee2Poe2PropertyRange(roll, { better, dp, percent: 10 });
+    rows.push({
+      id,
+      key: id,
+      text,
+      display: text,
+      roll: roll.value,
+      rollText: format(roll.value),
+      enabled,
+      min: Number.isFinite(mins[id]) ? mins[id] : range.min,
+      max: Number.isFinite(maxs[id]) ? maxs[id] : range.max,
+      bounds: null,
+      tier: null,
+      pseudo: false,
+      implicit: false,
+      fractured: false,
+      mercenary: null,
+      linkGroup: null,
+      property: true,
+      footer: false,
+      minOnly: better > 0,
+      step
+    });
+  };
+
+  if (game === 'poe2') {
+    const socketCount = Array.isArray(item.sockets) ? item.sockets.length : 0;
+    if (socketCount > 0) {
+      let socketLimit = 2;
+      try {
+        const base = getMatrixEngine('poe2').base(
+          item.tradeBase || cleanBaseForLookup(item.baseType || item.typeLine)
+        );
+        if (Number.isFinite(Number(base?.socket_limit)) && Number(base.socket_limit) > 0) {
+          socketLimit = Number(base.socket_limit);
+        }
+      } catch {
+        /* default capacity */
+      }
+      add(
+        'socket.count',
+        'Rune Sockets',
+        { value: socketCount, min: socketCount, max: socketCount },
+        socketCount > socketLimit || Boolean(item.corrupted),
+        { step: 1 }
+      );
+    }
+    if (
+      Number.isFinite(item.tabletUses) &&
+      item.tabletUses >= 0 &&
+      !/^Temple Tablet$/i.test(String(item.baseType || item.tradeBase || ''))
+    ) {
+      const uses = {
+        value: item.tabletUses,
+        min: item.tabletUses,
+        max: item.tabletUses
+      };
+      add('pseudo.pseudo_number_of_uses_remaining', 'Uses remaining', uses, true, {
+        step: 1
+      });
+      const usesBounds = (item.mods || []).find((mod) =>
+        /^\d+\s+uses? remaining$/i.test(String(mod.text || '').trim())
+      )?.bounds;
+      if (usesBounds) {
+        rows[rows.length - 1].signedBounds = {
+          min: usesBounds.min,
+          max: usesBounds.max
+        };
+      }
+    }
+    if (preset !== 'pseudo' || item.rarity === 'unique') return rows;
+
+    if (category.startsWith('armour.')) {
+      const fields = [
+        ['ar', 'Armour', defences.armour, true, true],
+        ['ev', 'Evasion Rating', defences.evasion, true, true],
+        ['es', 'Energy Shield', defences.energyShield, true, true],
+        ['ward', 'Runic Ward', defences.ward, false, false],
+        ['block', 'Block', defences.block, false, false]
+      ];
+      const hasArmourProperty = fields.some(([, , total]) => total);
+      if (hasArmourProperty) {
+        for (const [key, label, total, enabledByDefault, qualityAdjusted] of fields) {
+          if (!Number.isFinite(Number(total)) || Number(total) === 0) continue;
+          const roll = qualityAdjusted
+            ? ee2Poe2PropAt20Quality(
+                Number(total),
+                EE2_ARMOUR_PROPERTY_REFS[key],
+                item,
+                resolutions
+              )
+            : ee2Poe2CalcPropBounds(
+                Number(total),
+                EE2_ARMOUR_PROPERTY_REFS[key],
+                item,
+                resolutions
+              );
+          add(`armour.${key}`, label, roll, enabledByDefault, { step: 1 });
+        }
+      }
+    }
+
+    if (category.startsWith('weapon.') && weapon) {
+      const aps = ee2Poe2CalcPropBounds(
+        Number(weapon.aps) || 0,
+        { flat: [], incr: EE2_WEAPON_PROPERTY_REFS.attackSpeed },
+        item,
+        resolutions
+      );
+      const physicalAverage = (weapon.physical || []).reduce(
+        (sum, [low, high]) => sum + (Number(low) + Number(high)) / 2,
+        0
+      );
+      const elementalAverage = (weapon.elemental || []).reduce(
+        (sum, [low, high]) => sum + (Number(low) + Number(high)) / 2,
+        0
+      );
+      const physAt20 = ee2Poe2PropAt20Quality(
+        physicalAverage,
+        {
+          flat: EE2_WEAPON_PROPERTY_REFS.physFlat,
+          incr: EE2_WEAPON_PROPERTY_REFS.physIncr
+        },
+        item,
+        resolutions
+      );
+      const pdps = ee2Poe2PropertyMultiplier(physAt20, aps);
+      const elementalHit = ee2Poe2CalcPropBounds(
+        elementalAverage,
+        {
+          flat: [
+            ...EE2_WEAPON_PROPERTY_REFS.fireFlat,
+            ...EE2_WEAPON_PROPERTY_REFS.coldFlat,
+            ...EE2_WEAPON_PROPERTY_REFS.lightningFlat
+          ],
+          incr: []
+        },
+        item,
+        resolutions
+      );
+      const edps = ee2Poe2PropertyMultiplier(elementalHit, aps);
+      const total = ee2Poe2PropertySumRolls(pdps, edps);
+
+      if (elementalAverage > 0 && total.value > 0) {
+        add('weapon.dps', 'Total DPS', total, true, { step: 0.01 });
+        add(
+          'weapon.edps',
+          'Ele. DPS',
+          edps,
+          edps.value / total.value >= 0.15,
+          { step: 0.01 }
+        );
+      }
+      if (physicalAverage > 0) {
+        const physicalImportant = new Set([
+          'weapon.oneaxe', 'weapon.twoaxe', 'weapon.onesword', 'weapon.twosword',
+          'weapon.onemace', 'weapon.twomace', 'weapon.bow', 'weapon.warstaff',
+          'weapon.crossbow', 'weapon.spear', 'weapon.flail', 'weapon.trap'
+        ]).has(category);
+        add(
+          'weapon.pdps',
+          'Phys. DPS',
+          pdps,
+          physicalImportant && total.value > 0 && pdps.value / total.value >= 0.67,
+          { step: 0.01 }
+        );
+      }
+      if (Number.isFinite(Number(weapon.aps)) && Number(weapon.aps) > 0) {
+        add('weapon.aps', 'Atk. Speed', aps, false, { step: 0.01 });
+      }
+      if (Number.isFinite(Number(weapon.crit)) && Number(weapon.crit) > 0) {
+        const crit = ee2Poe2CalcPropBounds(
+          Number(weapon.crit),
+          {
+            flat: EE2_WEAPON_PROPERTY_REFS.critFlat,
+            incr: EE2_WEAPON_PROPERTY_REFS.critIncr
+          },
+          item,
+          resolutions
+        );
+        add('weapon.crit', 'Crit. Chance', crit, false, {
+          step: 0.01,
+          dp: 2,
+          format: (value) => `${value}%`
+        });
+      }
+      if (Number.isFinite(Number(weapon.reload)) && Number(weapon.reload) > 0) {
+        const reload = ee2Poe2CalcPropBounds(
+          Number(weapon.reload),
+          { flat: [], incr: EE2_WEAPON_PROPERTY_REFS.attackSpeed },
+          item,
+          resolutions,
+          true
+        );
+        add('weapon.reload_time', 'Reload Time', reload, false, {
+          better: -1,
+          step: 0.01
+        });
+      }
+      if (Number.isFinite(Number(defences.spirit)) && Number(defences.spirit) > 0) {
+        const spirit = ee2Poe2CalcPropBounds(
+          Number(defences.spirit),
+          {
+            flat: EE2_WEAPON_PROPERTY_REFS.spiritFlat,
+            incr: EE2_WEAPON_PROPERTY_REFS.spiritIncr
+          },
+          item,
+          resolutions
+        );
+        add('armour.spirit', 'Spirit', spirit, true, { step: 1 });
+      }
+    }
+    if (
+      category.startsWith('weapon.') &&
+      !rows.some((row) => row.id === 'armour.spirit') &&
+      Number.isFinite(Number(defences.spirit)) &&
+      Number(defences.spirit) > 0
+    ) {
+      const spirit = ee2Poe2CalcPropBounds(
+        Number(defences.spirit),
+        {
+          flat: EE2_WEAPON_PROPERTY_REFS.spiritFlat,
+          incr: EE2_WEAPON_PROPERTY_REFS.spiritIncr
+        },
+        item,
+        resolutions
+      );
+      add('armour.spirit', 'Spirit', spirit, true, { step: 1 });
+    }
+    return rows;
+  }
+  return null;
+}
+
 /** Defence/weapon properties are trade filters, not stat ids. */
-function propertyFilterRows(item, { enabledIds, mins = {}, maxs = {}, ocr = false, game = 'poe1' } = {}) {
+function propertyFilterRows(
+  item,
+  { enabledIds, mins = {}, maxs = {}, ocr = false, game = 'poe1', resolutions = [] } = {}
+) {
+  if (game === 'poe2') {
+    return poe2PropertyFilterRows(item, resolutions, { enabledIds, mins, maxs, game });
+  }
   const rows = [];
   // PoE2 Vaal corruption rerolls unique values (including defence totals), so a
   // corrupted unique's property rows stay at the printed value. Normal uniques
@@ -1519,12 +2237,17 @@ const SOURCE_SPECIFIC_SEARCH_TYPES = new Set([
  * is part of the base's identity. PoE 1's normal search uses the explicit
  * family, as before.
  */
-function normalSearchMod(mod, { exactBase = false, game = 'poe1' } = {}) {
+function normalSearchMod(mod, { exactBase = false, game = 'poe1', mapFractured = true } = {}) {
   if (exactBase === true || !SOURCE_SPECIFIC_SEARCH_TYPES.has(mod.type)) {
     return mod;
   }
-  if (game === 'poe2' && mod.type !== 'fractured') {
-    return mod;
+  if (game === 'poe2') {
+    if (
+      !mapFractured ||
+      !['fractured', 'desecrated', 'crafted'].includes(mod.type)
+    ) {
+      return mod;
+    }
   }
   return {
     ...mod,
@@ -2280,6 +3003,243 @@ function selectUniqueDefaultIds(grouped, item = {}, { isBaseImplicit = () => fal
   return selectRareDefaultIds(grouped, item, { isBaseImplicit, includeImplicit: true });
 }
 
+/**
+ * PoE2 pseudo-preset defaults (identified uniques and rare/magic gear).
+ * Mirrors EE2 initUiModFilters: pseudo totals selected by its pseudo rules,
+ * optionized rows, max-level granted skills; uniques also enable every
+ * visible row when their window has at most three rows.
+ */
+function selectPoe2PseudoDefaultIds(grouped, item = {}) {
+  const selected = new Set();
+  for (const group of grouped) {
+    const id = groupKey(group);
+    if (
+      Array.isArray(EE2_POE2_STAT_METADATA.enabledJewelKeystoneOptionIds) &&
+      EE2_POE2_STAT_METADATA.enabledJewelKeystoneOptionIds.includes(String(group.id))
+    ) {
+      selected.add(id);
+      continue;
+    }
+    if (group.pseudo) {
+      if (
+        group.id === 'pseudo.pseudo_total_elemental_resistance' ||
+        group.id === 'pseudo.pseudo_total_life' ||
+        group.id === 'pseudo.pseudo_number_of_uses_remaining'
+      ) {
+        selected.add(id);
+      } else if (group.id === 'pseudo.pseudo_total_chaos_resistance') {
+        const sources = group.mods || [];
+        const soleSource = sources.length === 1 ? sources[0] : null;
+        const soleAugment =
+          soleSource &&
+          (soleSource.type === 'augment' ||
+            soleSource.sourceType === 'augment' ||
+            soleSource.type === 'rune' ||
+            soleSource.sourceType === 'rune' ||
+            String(soleSource.label || '').toLowerCase() === 'augment');
+        if (!soleAugment) selected.add(id);
+      } else if (group.id === 'pseudo.pseudo_increased_movement_speed') {
+        const sources = group.mods || [];
+        if (!(sources.length === 1 && sources[0].type === 'implicit')) selected.add(id);
+      }
+      continue;
+    }
+    const mods = group.mods || [];
+    if (mods.length > 0 && mods.every((mod) => mod.type === 'skill')) {
+      if (Number(group.roll) >= 19) selected.add(id);
+      continue;
+    }
+    if (
+      String(group.id || '').includes('|') &&
+      ee2Poe2IsTradeOptionId(group.id) &&
+      !String(group.id).startsWith('explicit.stat_3831171903')
+    ) {
+      selected.add(id);
+    }
+  }
+  if (
+    (item.rarity === 'unique' || item.rarity === 'relic') &&
+    grouped.length <= 3
+  ) {
+    return grouped.map(groupKey);
+  }
+  return [...selected];
+}
+
+/**
+ * PoE2 exact-preset defaults: normal items, unidentified uniques, flasks,
+ * waystones, tablets, relics and other endgame bases. Follows EE2
+ * createExactStatFilters's tier/source enablement and category tweaks.
+ */
+function selectPoe2ExactDefaultIds(grouped, item = {}, { category = '' } = {}) {
+  if (item.unidentified && item.rarity === 'unique') {
+    return grouped
+      .filter((group) => (group.mods || []).length && (group.mods || []).every((mod) => mod.type === 'implicit'))
+      .map(groupKey);
+  }
+  if (category === 'map.waystone') {
+    return grouped
+      .filter((group) => group.id === 'pseudo.pseudo_number_of_affix_mods')
+      .map(groupKey);
+  }
+  if (category === 'sanctum.relic') {
+    return grouped.map(groupKey);
+  }
+  const selected = new Set();
+  for (const group of grouped) {
+    const mods = group.mods || [];
+    if (!mods.length) {
+      if (group.id.startsWith('item.has_empty_modifier|')) selected.add(groupKey(group));
+      continue;
+    }
+    const types = new Set(mods.map((mod) => mod.type));
+    const allImplicit = mods.every((mod) => mod.type === 'implicit');
+    if (category === 'map.tablet' && allImplicit) continue;
+    if (category === 'map.tablet') {
+      selected.add(groupKey(group));
+      continue;
+    }
+    if (item.fractured && mods.every((mod) => mod.type === 'explicit')) continue;
+    if (mods.every((mod) => mod.type === 'explicit')) {
+      if (
+        mods.some(
+          (mod) =>
+            mod.tier !== null &&
+            mod.tier !== undefined &&
+            Number.isFinite(Number(mod.tier)) &&
+            Number(mod.tier) <= 2
+        )
+      ) {
+        selected.add(groupKey(group));
+      }
+      continue;
+    }
+    if (
+      mods.every(
+        (mod) => mod.type === 'desecrated' || mod.type === 'crafted'
+      )
+    ) {
+      continue;
+    }
+    selected.add(groupKey(group));
+  }
+  if (/flask/i.test(String(item.itemClass || '')) && !/charm/i.test(String(item.itemClass || ''))) {
+    const usedEnkindling = grouped.some(
+      (group) =>
+        group.id === 'enchant.stat_4123533923' ||
+        (group.mods || []).some((mod) => /^Gains no Charges during Effect$/i.test(mod.text || ''))
+    );
+    if (!usedEnkindling) {
+      for (const group of grouped) {
+        if ((group.mods || []).some((mod) => mod.type === 'enchant')) {
+          selected.delete(groupKey(group));
+        }
+      }
+    }
+  }
+  return [...selected];
+}
+
+function ee2Poe2HiddenUniqueGroup(group, item = {}) {
+  if (item.rarity !== 'unique') return false;
+  const mods = group.mods || [];
+  const tag = group.pseudo
+    ? 'pseudo'
+    : mods.length && mods.every((mod) => mod.type === 'implicit')
+      ? 'implicit'
+      : mods.length && mods.every((mod) => mod.type === 'explicit')
+        ? 'explicit'
+        : null;
+  if (tag === 'implicit' && /jewel/i.test(String(item.itemClass || ''))) return false;
+  if (!tag) return false;
+  const uniqueName = String(item.name || item.tradeName || '').trim();
+  const fixedStats = EE2_POE2_STAT_METADATA.uniqueFixedStats?.[uniqueName];
+  if (Array.isArray(fixedStats)) {
+    const fixed = new Set(fixedStats.map((text) => normalizeText(text)));
+    const statRef = normalizeText(group.text || '');
+    if (tag === 'explicit' && !fixed.has(statRef)) return false;
+    if (
+      tag === 'implicit' &&
+      /^Runemastered/i.test(String(item.baseType || item.tradeName || '')) &&
+      !fixed.has(statRef)
+    ) {
+      return false;
+    }
+  }
+  if (tag === 'pseudo' && mods.some((mod) => mod.type === 'enchant')) return false;
+  if (/^# uses remaining$/i.test(String(group.text || ''))) return false;
+  if (group.optionOnly) return true;
+  if (!group.roll && !group.bounds) return true;
+  if (!group.bounds || Number(group.bounds.max) === Number(group.bounds.min)) return true;
+  return false;
+}
+
+function ee2Poe2EmptyModifierGroup(item, grouped, stats) {
+  const rarity = String(item.rarity || '').toLowerCase();
+  if (rarity !== 'magic' && rarity !== 'rare') return null;
+  if (item.corrupted || item.twiceCorrupted || item.mirrored || item.sanctified) return null;
+  const category = categoryFor(item.itemClass, item.visceraSlot, 'poe2') || '';
+  if (category === 'map.waystone' || category === 'map.logbook') return null;
+  const modifiable = !item.isUnmodifiable;
+  if (!modifiable) return null;
+  const explicitTypes = new Set([
+    'explicit', 'fractured', 'veiled', 'desecrated', 'crafted', 'sanctum', 'sanctified'
+  ]);
+  const explicitMods = (item.mods || []).filter((mod) => explicitTypes.has(mod.type));
+  const total = explicitMods.length;
+  const base =
+    rarity === 'magic'
+      ? 1
+      : ['jewel', 'map.tablet', 'sanctum.relic'].includes(category) ||
+          /relic/i.test(String(item.itemClass || ''))
+        ? 2
+        : 3;
+  let maxAny = base * 2;
+  let maxPrefix = base;
+  let maxSuffix = base;
+  for (const group of grouped) {
+    if (group.id === 'explicit.stat_1950806024' || /^# Prefix Modifier allowed$/i.test(group.text || '')) {
+      maxPrefix += Number(group.roll) || 0;
+    } else if (
+      group.id === 'explicit.stat_3610266019' ||
+      /^# Suffix Modifier allowed$/i.test(group.text || '')
+    ) {
+      maxSuffix += Number(group.roll) || 0;
+    }
+  }
+  maxPrefix = Math.max(0, maxPrefix);
+  maxSuffix = Math.max(0, maxSuffix);
+  maxAny = maxPrefix + maxSuffix;
+  if (total === 0 || total === maxAny) return null;
+  const prefixes = explicitMods.filter((mod) => mod.affixType === 'prefix').length;
+  const suffixes = explicitMods.filter((mod) => mod.affixType === 'suffix').length;
+  const option =
+    suffixes === maxSuffix ? 1 : prefixes === maxPrefix ? 2 : 0;
+  const counts = [maxAny - total, maxPrefix - prefixes, maxSuffix - suffixes];
+  const value = counts[option];
+  const id = `item.has_empty_modifier|${option}`;
+  return {
+    id,
+    key: id,
+    pseudo: true,
+    aggregatedExplicit: false,
+    text: '# Empty Modifier',
+    display: '# Empty Modifier',
+    tier: null,
+    mercenary: null,
+    linkGroup: null,
+    rolls: [value],
+    bands: [],
+    parts: [],
+    mods: [],
+    roll: value,
+    ee2SignedRoll: value,
+    ee2SignedBounds: null,
+    bounds: null,
+    zeroRange: true
+  };
+}
+
 /* ---------------- mercenaries ---------------- */
 
 /**
@@ -2445,12 +3405,19 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
       if (!stat) continue;
       // Rune/soul-core rolls are socketed additions, not explicit affixes. They
       // stay as their own top filter and must not inflate total resistance/life.
-      if (mod.type === 'rune' || mod.label === 'rune' || String(stat.id).startsWith('rune.')) continue;
-      const rule = pseudoFor(stat.text, game);
+      if (
+        game !== 'poe2' &&
+        (mod.type === 'rune' || mod.label === 'rune' || String(stat.id).startsWith('rune.'))
+      ) {
+        continue;
+      }
+      const rule = ee2Poe2IsNonPseudoStat(stat) ? null : pseudoFor(stat.text, game);
       if (rule && stats.byId.has(rule.id)) {
         pseudoCounts.set(rule.id, (pseudoCounts.get(rule.id) || 0) + 1);
       }
-      for (const contribution of secondaryPseudoContributions(stat.text, game)) {
+      for (const contribution of ee2Poe2IsNonPseudoStat(stat)
+        ? []
+        : secondaryPseudoContributions(stat.text, game)) {
         if (!stats.byId.has(contribution.id)) continue;
         pseudoCounts.set(contribution.id, (pseudoCounts.get(contribution.id) || 0) + 1);
       }
@@ -2462,7 +3429,12 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
     if (!stat) continue;
 
     const isRune = mod.type === 'rune' || mod.label === 'rune' || String(stat.id).startsWith('rune.');
-    const pseudoRule = usePseudoGrouping && !isRune ? pseudoFor(stat.text, game) : null;
+    const pseudoRule =
+      usePseudoGrouping &&
+      (game === 'poe2' || !isRune) &&
+      !ee2Poe2IsNonPseudoStat(stat)
+        ? pseudoFor(stat.text, game)
+        : null;
     // GGG's plain life family only matches ordinary explicit life. A single
     // desecrated/crafted/fractured/implicit life roll therefore has to search
     // pseudo total Life to be compared with normal life items; multiple life
@@ -2512,6 +3484,8 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
         linkGroup: mod.linkGroup === undefined ? null : mod.linkGroup,
         rolls: [],
         bands: [],
+        ee2SignedRolls: [],
+        ee2SignedBands: [],
         parts: [],
         mods: []
       };
@@ -2521,17 +3495,90 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
     // "Adds 4 to 73 Lightning Damage" is one stat whose trade value is the
     // average roll (this is how the site compares it), not the high number.
     const matchedRolls = tradeStatRolls(mod.text, stat.text);
-    const values = matchedRolls.length
+    let values = matchedRolls.length
       ? matchedRolls
       : Array.isArray(mod.values)
         ? mod.values
         : [];
-    const roll = values.length
-      ? Math.floor(values.reduce((sum, value) => sum + value, 0) / values.length)
+    if (!matchedRolls.length && game === 'poe2' && mod.bounds) {
+      const inBand = values.filter(
+        (value) => value >= mod.bounds.min && value <= mod.bounds.max
+      );
+      if (inBand.length) values = inBand;
+    }
+    const averageRoll = values.length
+      ? values.reduce((sum, value) => sum + value, 0) / values.length
       : 0;
+    let roll = values.length
+      ? game === 'poe2'
+        ? averageRoll
+        : Math.floor(averageRoll)
+      : 0;
+    const fixedMatcherValue =
+      game === 'poe2'
+        ? EE2_POE2_STAT_METADATA.fixedMatcherValuesByStat?.[
+            String(stat.id || '').replace(/\|.*$/, '')
+          ]?.[normalizeText(mod.text)]
+        : undefined;
+    if (fixedMatcherValue !== undefined) {
+      roll = Number(fixedMatcherValue);
+      if (roll === 0) group.presence = true;
+      group.fixedMatcherValueApplied = true;
+      const optionSuffix = /\|(\d+)$/.exec(String(stat.id || ''));
+      if (
+        optionSuffix &&
+        Number(optionSuffix[1]) === roll &&
+        ee2Poe2IsTradeOptionId(stat.id)
+      ) {
+        group.optionOnly = true;
+      }
+    }
+    if (
+      game === 'poe2' &&
+      fixedMatcherValue === undefined &&
+      Array.isArray(EE2_POE2_STAT_METADATA.staticWordings) &&
+      EE2_POE2_STAT_METADATA.staticWordings.includes(normalizeLiteralText(mod.text))
+    ) {
+      group.staticPresenceOnly = true;
+    }
     // A multi-element resistance counts once per element in the total.
     group.rolls.push(roll * factor);
     if (mod.bounds) group.bands.push({ min: mod.bounds.min * factor, max: mod.bounds.max * factor });
+    if (game === 'poe2') {
+      const sign = ee2Poe2ModWordingSign(mod, stat);
+      group.ee2SignedRolls.push(roll * factor * sign);
+      if (mod.bounds) {
+        const statBaseId = String(stat.id || '').replace(/\|.*$/, '');
+        let low;
+        let high;
+        if (sign < 0) {
+          low = -mod.bounds.max;
+          high = -mod.bounds.min;
+        } else if (
+          mod.signApplied === true &&
+          roll < 0 &&
+          mod.bounds.min >= 0
+        ) {
+          low = -mod.bounds.max;
+          high = -mod.bounds.min;
+        } else if (
+          roll < 0 &&
+          Array.isArray(EE2_POE2_STAT_METADATA.ambiguousNegationStatIds) &&
+          EE2_POE2_STAT_METADATA.ambiguousNegationStatIds.includes(statBaseId)
+        ) {
+          // EE2 falls back to the positive matcher for these negative prints:
+          // the printed negative value becomes the lower edge, not -max.
+          low = Math.min(mod.bounds.min, roll);
+          high = mod.bounds.max;
+        } else {
+          low = mod.bounds.min;
+          high = mod.bounds.max;
+        }
+        group.ee2SignedBands.push({ min: low * factor, max: high * factor });
+      } else {
+        group.ee2SignedBands.push({ min: roll * factor * sign, max: roll * factor * sign });
+      }
+    }
     if (Array.isArray(mod.parts) && mod.parts.length) group.parts.push(...mod.parts);
     group.mods.push(mod);
     if (group.orIds) {
@@ -2553,7 +3600,9 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
     for (const { mod, stat } of resolutions) {
       if (!stat) continue;
       if (mod.type === 'rune' || mod.label === 'rune' || String(stat.id).startsWith('rune.')) continue;
-      for (const contribution of secondaryPseudoContributions(stat.text, game)) {
+      for (const contribution of ee2Poe2IsNonPseudoStat(stat)
+        ? []
+        : secondaryPseudoContributions(stat.text, game)) {
         let group = groups.get(contribution.id);
         if (!group) {
           if (!contribution.create) continue;
@@ -2571,21 +3620,51 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
             linkGroup: null,
             rolls: [],
             bands: [],
+            ee2SignedRolls: [],
+            ee2SignedBands: [],
             parts: [],
             mods: []
           };
           groups.set(contribution.id, group);
         }
         const matchedRolls = tradeStatRolls(mod.text, stat.text);
-        const values = matchedRolls.length
+        let values = matchedRolls.length
           ? matchedRolls
           : Array.isArray(mod.values)
             ? mod.values
             : [];
+        if (!matchedRolls.length && game === 'poe2' && mod.bounds) {
+          const inBand = values.filter(
+            (value) => value >= mod.bounds.min && value <= mod.bounds.max
+          );
+          if (inBand.length) values = inBand;
+        }
+        const averageRoll = values.length
+          ? values.reduce((sum, value) => sum + value, 0) / values.length
+          : 0;
         const roll = values.length
-          ? Math.floor(values.reduce((sum, value) => sum + value, 0) / values.length)
+          ? game === 'poe2'
+            ? averageRoll
+            : Math.floor(averageRoll)
           : 0;
         group.rolls.push(roll * contribution.factor);
+        if (game === 'poe2') {
+          const sign = ee2Poe2ModWordingSign(mod, stat);
+          group.ee2SignedRolls.push(roll * contribution.factor * sign);
+          if (mod.bounds) {
+            const low = sign < 0 ? -mod.bounds.max : mod.bounds.min;
+            const high = sign < 0 ? -mod.bounds.min : mod.bounds.max;
+            group.ee2SignedBands.push({
+              min: low * contribution.factor,
+              max: high * contribution.factor
+            });
+          } else {
+            group.ee2SignedBands.push({
+              min: roll * contribution.factor * sign,
+              max: roll * contribution.factor * sign
+            });
+          }
+        }
         if (mod.bounds) {
           group.bands.push({
             min: mod.bounds.min * contribution.factor,
@@ -2628,7 +3707,27 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
     group.negated =
       group.mods.length > 0 &&
       group.mods.every((mod) => statPolarityOpposed(mod.text, group.text));
-    group.roll = Math.round(group.rolls.reduce((sum, value) => sum + value, 0));
+    const summedRoll = group.rolls.reduce((sum, value) => sum + value, 0);
+    if (game === 'poe2') {
+      const meta = ee2Poe2GroupMetadata(group);
+      const hasDecimal = group.mods.some((mod) =>
+        (mod.values || []).some(
+          (value) => Number.isFinite(value) && Math.abs(value - Math.round(value)) > 1e-9
+        )
+      );
+      group.dp = meta.dp || hasDecimal;
+      group.roll = ee2RoundRoll(summedRoll, group.dp);
+      const optionMatch = /\|(\d+)$/.exec(String(group.id || ''));
+      if (
+        optionMatch &&
+        Number(group.roll) === Number(optionMatch[1]) &&
+        ee2Poe2IsTradeOptionId(group.id)
+      ) {
+        group.optionOnly = true;
+      }
+    } else {
+      group.roll = Math.round(summedRoll);
+    }
     group.bounds =
       group.bands.length && group.bands.length === group.mods.length
         ? {
@@ -2636,6 +3735,40 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
             max: group.bands.reduce((sum, band) => sum + band.max, 0)
           }
         : null;
+    if (game === 'poe2') {
+      group.ee2RawSignedRoll = group.ee2SignedRolls.reduce(
+        (sum, value) => sum + value,
+        0
+      );
+      group.ee2SignedRoll = ee2RoundRoll(
+        group.ee2RawSignedRoll,
+        group.dp
+      );
+      group.ee2SignedBounds = group.ee2SignedBands.length
+        ? {
+            min: group.ee2SignedBands.reduce((sum, band) => sum + band.min, 0),
+            max: group.ee2SignedBands.reduce((sum, band) => sum + band.max, 0)
+          }
+        : null;
+      if (group.staticPresenceOnly && !group.optionOnly) {
+        group.roll = 0;
+        group.ee2SignedRoll = 0;
+        group.ee2SignedBounds = null;
+        group.bounds = null;
+      }
+      if (group.bounds && Number.isFinite(group.roll)) {
+        group.bounds = {
+          min: Math.min(group.bounds.min, group.roll),
+          max: Math.max(group.bounds.max, group.roll)
+        };
+      }
+      if (group.ee2SignedBounds && Number.isFinite(group.ee2SignedRoll)) {
+        group.ee2SignedBounds = {
+          min: Math.min(group.ee2SignedBounds.min, group.ee2SignedRoll),
+          max: Math.max(group.ee2SignedBounds.max, group.ee2SignedRoll)
+        };
+      }
+    }
     group.exactRoll = isExactLevelRollText(group.text);
     if (group.aggregatedExplicit) {
       if (group.mods.length > 1) {
@@ -2672,8 +3805,13 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
         : Array.isArray(mod.values)
           ? mod.values
           : [];
+      const averageRoll = values.length
+        ? values.reduce((sum, value) => sum + value, 0) / values.length
+        : 0;
       const roll = values.length
-        ? Math.floor(values.reduce((sum, value) => sum + value, 0) / values.length)
+        ? game === 'poe2'
+          ? averageRoll
+          : Math.floor(averageRoll)
         : 0;
       if (isAll) allRoll += roll;
       else {
@@ -2699,6 +3837,8 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
         parts: [],
         mods: [],
         roll: total,
+        ee2SignedRoll: total,
+        ee2SignedBounds: null,
         bounds: null
       });
     }
@@ -2839,15 +3979,9 @@ function highRollExactRoll(group, item = {}) {
 }
 
 function groupMin(group, item, mins, margin, rangeMin) {
-  if (group.text && !/#/.test(String(group.text))) return null;
+  if (group.text && !/#/.test(String(group.text)) && !(item?.game === 'poe2' && (group.roll || group.bounds))) return null;
+  if (group.optionOnly) return null;
   const override = mins && mins[groupKey(group)];
-  // +Level rolls default to the printed level and keep that value through
-  // margins, tier floors, widening and unique fallbacks. Both inputs are
-  // editable now, so a finite user minimum (including a lower one) always wins.
-  const exact = exactLevelRoll(group);
-  if (exact !== null) {
-    return Number.isFinite(override) ? Math.round(override) : exact;
-  }
   if (Number.isFinite(override)) {
     // A negative unique roll cannot be "at least 0". An empty number input
     // serializes as 0; treat that as "use the item's negative roll" instead of
@@ -2857,6 +3991,23 @@ function groupMin(group, item, mins, margin, rangeMin) {
     }
     return Math.round(override);
   }
+
+  // PoE2's active preset is EE2's pseudo preset (10%) or its exact preset
+  // (2%; 0% on Tablets/Relics; 10% on Maps). The range uses the row's `better`
+  // direction and original trade sign and is clamped to the parsed bounds.
+  if (item?.game === 'poe2' && !rangeMin && margin >= 0.95) {
+    const range = ee2Poe2DefaultApiRange(group, item);
+    const value = group.negated
+      ? range.max == null ? null : -range.max
+      : range.min == null ? null : range.min;
+    return value == null ? null : Math.round(value * 1e6) / 1e6;
+  }
+
+  // +Level rolls default to the printed level and keep that value through
+  // widening and unique fallbacks. Both inputs are editable, so a finite user
+  // minimum (including a lower one) always wins.
+  const exact = exactLevelRoll(group);
+  if (exact !== null) return exact;
 
   // High rolls are priced from the exact printed roll, never the 5%/3%
   // headroom. This also survives widen steps; the user can still edit min.
@@ -2951,12 +4102,20 @@ function groupMin(group, item, mins, margin, rangeMin) {
  * - Corrupted unique rolls get a smart cap from their original printed band
  *   (see corruptedUniqueDefaultMax); every other row stays open-ended.
  */
-function groupMax(group, maxs = {}) {
+function groupMax(group, maxs = {}, item = {}, { rangeMin = false } = {}) {
   if (!group) return null;
-  if (group.text && !/#/.test(String(group.text))) return null;
+  if (group.text && !/#/.test(String(group.text)) && !(item?.game === 'poe2' && (group.roll || group.bounds))) return null;
+  if (group.optionOnly) return null;
   const key = groupKey(group);
   if (maxs && Object.prototype.hasOwnProperty.call(maxs, key)) {
     return Number.isFinite(maxs[key]) ? Math.round(maxs[key]) : null;
+  }
+  if (item?.game === 'poe2' && !rangeMin) {
+    const range = ee2Poe2DefaultApiRange(group, item);
+    const value = group.negated
+      ? range.min == null ? null : -range.min
+      : range.max == null ? null : range.max;
+    return value == null ? null : Math.round(value * 1e6) / 1e6;
   }
   if (exactLevelRoll(group) !== null) return null;
   if (!group.corrupted || group.presence) return null;
@@ -3124,6 +4283,7 @@ function uniqueRelaxationGroups(groups) {
  *  - uncorrupted items: no forced state.
  */
 function defaultCorruptedOnly(item) {
+  if (item?.game === 'poe2') return false;
   // Pale's corrupted variants do not add or change the affinity rolls that set
   // its value. Include both states by default so the search reflects the rolls
   // the buyer wants; the user can still tick "non-corrupted" explicitly.
@@ -4543,6 +5703,37 @@ function defaultFlaskQualityMins(item, mins = {}) {
   return enabled ? { ...mins, 'misc.quality': quality } : mins;
 }
 
+function defaultPoe2ExactItemLevelMins(item, mins = {}, maxs = {}) {
+  if (item?.game !== 'poe2' || ee2Poe2Preset(item) !== 'exact') return mins;
+  if (!mins || typeof mins !== 'object') return mins;
+  if (
+    Object.prototype.hasOwnProperty.call(mins, 'misc.ilvl') ||
+    Object.prototype.hasOwnProperty.call(maxs || {}, 'misc.ilvl')
+  ) {
+    return mins;
+  }
+  const itemLevel = Number(item.itemLevel);
+  if (!Number.isFinite(itemLevel) || itemLevel <= 0) return mins;
+  const category = categoryFor(item.itemClass, item.visceraSlot, 'poe2') || '';
+  if (
+    category === 'map.waystone' ||
+    category === 'map.tablet' ||
+    category === 'jewel' ||
+    category === 'map.logbook' ||
+    category === 'flask' ||
+    /^flask\./.test(category) ||
+    category === 'flask.charm'
+  ) {
+    return mins;
+  }
+  const maxUseful = category === 'weapon.wand' || category === 'weapon.staff'
+    ? 81
+    : category === 'sanctum.relic'
+      ? 80
+      : 82;
+  return { ...mins, 'misc.ilvl': Math.min(itemLevel, maxUseful) };
+}
+
 function defaultVeiledItemLevelMins(item, mins = {}, maxs = {}) {
   if (
     item?.game === 'poe2' &&
@@ -4599,6 +5790,7 @@ async function priceCheck({
   // minimum-quality filter enabled; exactly 20% stays shown but unticked.
   mins = defaultFlaskQualityMins(item, mins);
   mins = defaultVeiledItemLevelMins(item, mins, maxs);
+  mins = defaultPoe2ExactItemLevelMins(item, mins, maxs);
   onProgress('parsed');
   // Foulborn/Vestigial are printed as a name prefix on PoE1 uniques, while the
   // trade item keeps the original unique name and exposes the variant through a
@@ -5304,24 +6496,35 @@ async function priceCheck({
         // Veiled placeholders are not stat text; the trade query represents
         // them with the veiled flag (and they remain recorded on item.mods).
         if (mod.type === 'veiled') return false;
+        if (
+          game === 'poe2' &&
+          specialBase &&
+          mod.type === 'implicit' &&
+          baseImplicitKeys.length &&
+          baseImplicitKeys.includes(baseImplicitKey(mod.text)) &&
+          String(mod.text || '').includes('this Weapon')
+        ) {
+          // EE2's matcher is case-sensitive for this legacy base implicit;
+          // the capitalized "this Weapon" line stays unmatched.
+          return false;
+        }
         // Tablet implicits are the base's fixed mechanic plus its remaining
         // uses. The base pin covers the mechanic and the property row below
-        // covers uses; keeping either as a stat filter produces an unfilterable
-        // line (or a redundant base-implicit row).
+        // covers uses; EE2 hides these from the exact tablet preset.
         if (
           isTabletItem &&
           mod.type === 'implicit' &&
+          !/^Temple Tablet$/i.test(String(item.baseType || item.tradeBase || '')) &&
           !/^corrupted/i.test(String(mod.label || ''))
         ) {
           return false;
         }
         if (
+          game !== 'poe2' &&
           specialBase &&
-          (game === 'poe2'
-            ? baseImplicitKeys.length && baseImplicitKeys.includes(baseImplicitKey(mod.text))
-            : mod.type === 'implicit' &&
-              baseImplicitText &&
-              baseImplicitKey(mod.text) === baseImplicitText)
+          mod.type === 'implicit' &&
+          baseImplicitText &&
+          baseImplicitKey(mod.text) === baseImplicitText
         ) {
           return false;
         }
@@ -5329,7 +6532,8 @@ async function priceCheck({
       });
 
   const resolveModEntry = (mod, { exactOnly = false } = {}) => {
-    let effective = normalSearchMod(mod, { exactBase, game });
+    const mapFractured = game !== 'poe2' || ee2Poe2Preset(item) === 'pseudo';
+    let effective = normalSearchMod(mod, { exactBase, game, mapFractured });
     // Pale Sovereign's Demand prints its random affinity grants as plain
     // lines without an advanced-tooltip header. The parser can only guess
     // "implicit"; without a bundled unique layout the PoE2 rune fallback
@@ -5345,6 +6549,28 @@ async function priceCheck({
       effective = { ...effective, type: 'explicit', label: 'unique', domain: 'unique_explicit' };
     }
     const preferLocal = preferLocalStat(item.itemClass, effective.text, effective.type, game);
+    if (
+      game === 'poe2' &&
+      /jewel/i.test(String(item.itemClass || '')) &&
+      effective.type === 'explicit'
+    ) {
+      const keystoneOption =
+        EE2_POE2_STAT_METADATA.jewelKeystoneOptionWordings?.[
+          normalizeText(effective.text)
+        ];
+      if (keystoneOption) {
+        return {
+          mod: effective,
+          presence: false,
+          stat: {
+            id: keystoneOption.id,
+            text: effective.text,
+            type: 'explicit',
+            confidence: 'exact'
+          }
+        };
+      }
+    }
 
     if (effective.condition) {
       return { mod: effective, stat: null };
@@ -5456,14 +6682,25 @@ async function priceCheck({
               matrixEntry &&
               matrixContextMatch &&
               matrixEntryAllowed(effective, matrixEntry) &&
-              normalizeStat(matrixEntry.text) === normalizeStat(effective.text)
+              normalizeStat(matrixEntry.text) === normalizeStat(effective.text) &&
+              (game !== 'poe2' ||
+                literalKeyVariants(effective.text).includes(normalizeLiteralText(matrixEntry.text)))
             ) {
               const entry = matrixEntry;
+              const duplicateAlternatives =
+                effective.sourceType
+                  ? []
+                  : EE2_POE2_STAT_METADATA.tradeIdAlternatives?.[
+                      `${entry.type || effective.type}:${entry.id}`
+                    ] || [];
               return {
                 id: entry.id,
                 text: entry.text,
                 type: entry.type || effective.type,
-                confidence: 'exact'
+                confidence: 'exact',
+                ...(duplicateAlternatives.length > 1
+                  ? { alternatives: duplicateAlternatives }
+                  : {})
               };
             }
             return resolveMod(effective, stats.index, effective.type, {
@@ -5489,6 +6726,17 @@ async function priceCheck({
         resolveSpan: (joined) => resolveModEntry(joined, { exactOnly: true })
       })
     : [];
+  const propertyResolutions = resolutions.slice();
+  const poe2DefenceProps = item.defences || {};
+  const poe2WeaponProps = item.weapon || {};
+  const hasPoe2ParsedProperties =
+    ['armour', 'evasion', 'energyShield', 'ward', 'block'].some(
+      (key) => Number(poe2DefenceProps[key]) > 0
+    ) ||
+    (Array.isArray(poe2WeaponProps.physical) && poe2WeaponProps.physical.length > 0) ||
+    (Array.isArray(poe2WeaponProps.elemental) && poe2WeaponProps.elemental.length > 0) ||
+    Number(poe2WeaponProps.aps) > 0 ||
+    Number(poe2WeaponProps.crit) > 0;
   // Local defence rolls are already baked into the armour/evasion/ES property
   // values. Listing them again would double-count them and lets a low local
   // percentage distort a high absolute defence roll.
@@ -5497,6 +6745,10 @@ async function priceCheck({
     // Unique local defence lines are still searchable and are sometimes
     // the only way to distinguish a high-roll copy. Keep them for uniques.
     if (item.rarity === 'unique') return true;
+    // EE2 only removes these sources once filterItemProp has produced the
+    // corresponding property rows from parsed item property values. Synthetic
+    // or incomplete clipboards without property lines keep the stat row.
+    if (game === 'poe2' && !hasPoe2ParsedProperties) return true;
     return !/(Armour|Evasion|Energy Shield|Ward)/i.test(stat.text);
   });
   if (game === 'poe2' && Number.isFinite(Number(item.defences?.spirit))) {
@@ -5561,14 +6813,275 @@ async function priceCheck({
   }
 
   const fixedTexts = new Set();
-  const grouped = groupFilters(resolutions, stats, {
-    // PoE2 exposes the same pseudo aggregate ids (total elemental resistance,
-    // total life, etc.). Only uniques are excluded because they are searched by
-    // name/roll instead of by comparable rare affixes.
-    pseudo: item.rarity !== 'unique',
+  const poe2PresetForGrouping = game === 'poe2' ? ee2Poe2Preset(item) : null;
+  const poe2GroupingCategory =
+    game === 'poe2' ? categoryFor(item.itemClass, item.visceraSlot, 'poe2') || '' : '';
+  const poe2TabletExact =
+    poe2PresetForGrouping === 'exact' && poe2GroupingCategory === 'map.tablet';
+  let grouped = groupFilters(resolutions, stats, {
+    // PoE2's active preset decides whether pseudo aggregation exists at all:
+    // the pseudo preset (rare/magic, identified uniques) gets it; exact-preset
+    // categories (normal items, flasks, waystones, tablets, relics) do not.
+    pseudo:
+      game === 'poe2'
+        ? (poe2PresetForGrouping === 'pseudo' &&
+            !(item.rarity === 'unique' && ee2Poe2GetMaxSockets(item) > 0)) ||
+          poe2TabletExact
+        : item.rarity !== 'unique',
     fixedTexts,
     game
   });
+  if (game === 'poe2' && ee2Poe2Preset(item) === 'pseudo') {
+    // initUiModFilters converts Fractured/Desecrated/Crafted calculations to
+    // the Explicit family whenever that family exists for the same stat. GGG's
+    // trade site then sums them with ordinary explicit rolls of that stat.
+    const modifiableForEe2 =
+      !item.corrupted && !item.twiceCorrupted && !item.mirrored && !item.sanctified;
+    const remappedGroups = [];
+    for (const group of grouped) {
+      const match = /^(fractured|desecrated|crafted)\.(.*)$/.exec(String(group.id || ''));
+      if (!match) {
+        remappedGroups.push(group);
+        continue;
+      }
+      const explicitId = `explicit.${match[2]}`;
+      if (!stats.byId.has(explicitId)) {
+        remappedGroups.push(group);
+        continue;
+      }
+      const oldKey = group.key;
+      const mappedOrIds = group.orIds?.map((entry) => {
+          const alt = /^(fractured|desecrated|crafted)\.(.*)$/.exec(String(entry || ''));
+          const mapped = alt ? `explicit.${alt[2]}` : entry;
+          return stats.byId.has(mapped) ? mapped : entry;
+        });
+      const mappedKey =
+        oldKey && oldKey.startsWith(`${match[1]}.`)
+          ? `explicit.${oldKey.slice(match[1].length + 1)}`
+          : oldKey === match[0]
+            ? explicitId
+            : explicitId;
+      if (modifiableForEe2 && String(group.id || '').includes('|')) {
+        // initUiModFilters keeps BOTH the mapped explicit calculation and the
+        // original Fractured/Desecrated/Crafted source calculation for a
+        // modifiable item.
+        remappedGroups.push(group);
+        remappedGroups.push({
+          ...group,
+          id: explicitId,
+          key: mappedKey,
+          ...(mappedOrIds ? { orIds: mappedOrIds } : {})
+        });
+      } else {
+        group.id = explicitId;
+        if (mappedOrIds) group.orIds = mappedOrIds;
+        group.key = mappedKey;
+        remappedGroups.push(group);
+      }
+    }
+    grouped = remappedGroups;
+    if (modifiableForEe2) {
+      const sourceFamilyClones = [];
+      for (const group of grouped) {
+        if (
+          !String(group.id || '').startsWith('explicit.') ||
+          !String(group.id || '').includes('|')
+        ) {
+          continue;
+        }
+        const families = new Set(
+          (group.mods || [])
+            .map((mod) => mod.sourceType)
+            .filter((family) => ['fractured', 'desecrated', 'crafted'].includes(family))
+        );
+        for (const family of families) {
+          const originalId = `${family}.${String(group.id).slice('explicit.'.length)}`;
+          if (!stats.byId.has(originalId)) continue;
+          if (grouped.some((candidate) => candidate.id === originalId)) continue;
+          const originalOrIds = group.orIds?.map((entry) => {
+            if (!String(entry).startsWith('explicit.')) return entry;
+            const candidate = `${family}.${String(entry).slice('explicit.'.length)}`;
+            return stats.byId.has(candidate) ? candidate : entry;
+          });
+          sourceFamilyClones.push({
+            ...group,
+            id: originalId,
+            key: `${family}${String(group.key || '').slice('explicit'.length)}`,
+            ...(originalOrIds ? { orIds: originalOrIds } : {})
+          });
+        }
+      }
+      if (sourceFamilyClones.length) grouped.push(...sourceFamilyClones);
+    }
+  }
+  if (game === 'poe2' && item.rarity === 'unique') {
+    const keepUniqueAugments = /^(?:Morior Invictus|Darkness Enthroned)$/i.test(
+      String(item.name || item.tradeName || '').trim()
+    );
+    grouped = grouped.filter((group) => {
+      if (
+        /^mageblood$/i.test(String(item.name || item.tradeName || '').trim()) &&
+        /^explicit\.stat_264262054(?:\||$)/.test(String(group.id || ''))
+      ) {
+        return true;
+      }
+      if (
+        !keepUniqueAugments &&
+        (group.rune ||
+          (group.mods || []).some((mod) => mod.type === 'rune' || mod.label === 'rune')) &&
+        !/^Destroys all Augment Sockets/i.test(String(group.text || ''))
+      ) {
+        return false;
+      }
+      return !ee2Poe2HiddenUniqueGroup(group, item);
+    });
+  }
+  if (game === 'poe2') {
+    const groupCategory = categoryFor(item.itemClass, item.visceraSlot, 'poe2') || '';
+    if (groupCategory === 'map.waystone') {
+      const explicitMods = (item.mods || [])
+        .map((mod, index) => ({ mod, index }))
+        .filter(({ mod }) => mod.type === 'explicit' || mod.type === 'fractured');
+      const explicitCount = new Set(
+        explicitMods.map(({ mod, index }) =>
+          mod.affixId !== null && mod.affixId !== undefined
+            ? `affix:${mod.affixId}:${mod.affix || ''}`
+            : `line:${index}`
+        )
+      ).size;
+      if (explicitCount >= 8) {
+        const id = 'pseudo.pseudo_number_of_affix_mods';
+        const target = stats.byId.get(id);
+        grouped.push({
+          id,
+          key: id,
+          pseudo: true,
+          aggregatedExplicit: false,
+          text: target?.text || '# Modifiers',
+          display: target ? withValue(target.text, explicitCount) : `${explicitCount} Modifiers`,
+          tier: null,
+          mercenary: null,
+          linkGroup: null,
+          rolls: [explicitCount],
+          bands: [],
+          parts: [],
+          mods: [],
+          roll: explicitCount,
+          ee2SignedRoll: explicitCount,
+          ee2SignedBounds: null,
+          bounds: null,
+          zeroRange: true
+        });
+      }
+      grouped = grouped.filter((group) => {
+        if (group.id === 'pseudo.pseudo_number_of_affix_mods') return true;
+        return (group.mods || []).some((mod) => mod.type === 'desecrated');
+      });
+    } else {
+      const secondaryResistancePseudos = new Set([
+        'pseudo.pseudo_total_fire_resistance',
+        'pseudo.pseudo_total_cold_resistance',
+        'pseudo.pseudo_total_lightning_resistance',
+        'pseudo.pseudo_total_all_elemental_resistances'
+      ]);
+      if (!poe2TabletExact) {
+        grouped = grouped.filter((group) => !secondaryResistancePseudos.has(group.id));
+      }
+      // EE2 hides a lone rune/augment chaos-resistance pseudo row
+      // ("filters.hide_crafted_chaos"); it is only the socketed addition.
+      grouped = grouped.filter(
+        (group) =>
+          !(
+            group.id === 'pseudo.pseudo_total_chaos_resistance' &&
+            (group.mods || []).length === 1 &&
+            (group.mods || []).every(
+              (mod) =>
+                mod.type === 'rune' ||
+                mod.label === 'rune' ||
+                mod.type === 'augment' ||
+                mod.type === 'addedAugment'
+            )
+          )
+      );
+      if (ee2Poe2Preset(item) === 'pseudo') {
+        grouped = grouped.filter((group) => {
+          const mods = group.mods || [];
+          const allSkill = mods.length > 0 && mods.every((mod) => mod.type === 'skill');
+          if (allSkill && Number(group.roll) < 19) return false;
+          const allEnchant = mods.length > 0 && mods.every((mod) => mod.type === 'enchant');
+          if (
+            allEnchant &&
+            /Allocates\b/i.test(String(group.text || '')) &&
+            (groupCategory === 'accessory.amulet' || groupCategory === 'accessory.ring') &&
+            !item.corrupted &&
+            !item.mirrored &&
+            !item.sanctified
+          ) {
+            const highValue = mods.some((mod) =>
+              EE2_POE2_STAT_METADATA.highValueAnointmentWordings.includes(normalizeText(mod.text))
+            );
+            if (!highValue) return false;
+          }
+          return true;
+        });
+      }
+    }
+  }
+  if (game === 'poe2' && ee2Poe2Preset(item) === 'exact') {
+    const emptyModifier = ee2Poe2EmptyModifierGroup(item, grouped, stats);
+    if (emptyModifier) grouped.push(emptyModifier);
+  }
+  const propertyRows = propertyFilterRows(item, {
+    enabledIds,
+    mins,
+    maxs,
+    ocr: fromOcr,
+    game,
+    resolutions: propertyResolutions
+  });
+  if (game === 'poe2' && propertyRows.length) {
+    const propertyIds = new Set(propertyRows.map((row) => row.id));
+    const refsFor = (objects) =>
+      new Set(
+        objects
+          .flatMap((object) => [...object.flat, ...object.incr])
+          .map(ee2Poe2PropertyRef)
+      );
+    const armourRefs = refsFor(Object.values(EE2_ARMOUR_PROPERTY_REFS));
+    const weaponRefs = refsFor([
+      {
+        flat: [
+          ...EE2_WEAPON_PROPERTY_REFS.physFlat,
+          ...EE2_WEAPON_PROPERTY_REFS.fireFlat,
+          ...EE2_WEAPON_PROPERTY_REFS.coldFlat,
+          ...EE2_WEAPON_PROPERTY_REFS.lightningFlat,
+          ...EE2_WEAPON_PROPERTY_REFS.critFlat
+        ],
+        incr: [
+          ...EE2_WEAPON_PROPERTY_REFS.physIncr,
+          ...EE2_WEAPON_PROPERTY_REFS.attackSpeed,
+          ...EE2_WEAPON_PROPERTY_REFS.spiritIncr
+        ]
+      }
+    ]);
+    const consumed = new Set();
+    if ([...propertyIds].some((id) => /^armour\.(?:ar|ev|es|ward|block)$/.test(id))) {
+      for (const ref of armourRefs) consumed.add(ref);
+    }
+    if ([...propertyIds].some((id) => /^weapon\./.test(id) || id === 'armour.spirit')) {
+      for (const ref of weaponRefs) consumed.add(ref);
+    }
+    if (consumed.size) {
+      const usesConsumedStats = (group) => {
+        if (group.pseudo) {
+          return (group.mods || []).length > 0 &&
+            group.mods.every((mod) => consumed.has(ee2Poe2PropertyRef(mod.text)));
+        }
+        return consumed.has(ee2Poe2PropertyRef(group.text));
+      };
+      grouped = grouped.filter((group) => !usesConsumedStats(group));
+    }
+  }
   const heistGroups = blueprintGroups(item);
   grouped.push(...heistGroups);
   const logbookGroups = game === 'poe1' ? poe1LogbookGroups(item, stats) : [];
@@ -5688,6 +7201,9 @@ async function priceCheck({
   // explicit + non-explicit-family rules as every other rare/magic item.
   // Their weapon summary properties are still enabled separately above.
   const weaponAffixDefaults = false;
+  const poe2PresetMode = game === 'poe2' ? ee2Poe2Preset(item) : null;
+  const poe2DefaultCategory =
+    game === 'poe2' ? categoryFor(item.itemClass, item.visceraSlot, 'poe2') || '' : '';
   let defaultIds =
     enabledIds === undefined
       ? allStats && item.rarity !== 'unique'
@@ -5697,7 +7213,15 @@ async function priceCheck({
           // modifiers from Builds searches. The user can still untick rows in
           // Trade Search; nothing is removed before they see it.
           grouped.map(groupKey)
-        : item.rarity === 'unique'
+        : game === 'poe2'
+          ? poe2PresetMode === 'pseudo'
+            ? selectPoe2PseudoDefaultIds(grouped, item)
+            : poe2PresetMode === 'exact'
+              ? selectPoe2ExactDefaultIds(grouped, item, { category: poe2DefaultCategory })
+              : poe2PresetMode === 'mageblood'
+                ? grouped.map(groupKey)
+                : []
+          : item.rarity === 'unique'
         ? // Reference unique defaults: exact-family rules for items with many
           // rows, all rows for small unique windows (<=3).
           selectUniqueDefaultIds(grouped, item, { isBaseImplicit })
@@ -5715,7 +7239,7 @@ async function priceCheck({
   // Endgame items (waystones, logbooks, relics, tablets, ultimatums, …) are
   // priced by every explicit modifier, not just the top-scored affixes. Keep
   // them all ticked by default; users can still untick individual rows.
-  if (enabledIds === undefined && !weaponAffixDefaults && endgameItem) {
+  if (game !== 'poe2' && enabledIds === undefined && !weaponAffixDefaults && endgameItem) {
     const secondaryResistancePseudos = new Set([
       'pseudo.pseudo_total_fire_resistance',
       'pseudo.pseudo_total_cold_resistance',
@@ -5733,27 +7257,27 @@ async function priceCheck({
   }
   // Charms are a property-style category: their implicit effect defines the
   // product, so enable every resolved row even for a normal (white) charm.
-  if (enabledIds === undefined && !weaponAffixDefaults && isCharm) {
+  if (game !== 'poe2' && enabledIds === undefined && !weaponAffixDefaults && isCharm) {
     defaultIds = [...new Set([...defaultIds, ...grouped.map(groupKey)])];
   }
   // Corruption implicits are part of the item's identity even on magic/rare/map
   // items; keep them ticked regardless of the normal rarity defaults.
-  if (enabledIds === undefined && !weaponAffixDefaults) {
+  if (game !== 'poe2' && enabledIds === undefined && !weaponAffixDefaults) {
     const corruptedIds = grouped
       .filter((group) => group.mods.some((mod) => /^corrupted/i.test(String(mod.label || ''))))
       .map(groupKey);
     defaultIds = [...new Set([...corruptedIds, ...defaultIds])];
   }
-  if (enabledIds === undefined && !weaponAffixDefaults && randomImplicitIds.length) {
+  if (game !== 'poe2' && enabledIds === undefined && !weaponAffixDefaults && randomImplicitIds.length) {
     defaultIds = [...new Set([...defaultIds, ...randomImplicitIds])];
   }
-  if (enabledIds === undefined && !weaponAffixDefaults && rolledBaseImplicitIds.length) {
+  if (game !== 'poe2' && enabledIds === undefined && !weaponAffixDefaults && rolledBaseImplicitIds.length) {
     defaultIds = [...new Set([...defaultIds, ...rolledBaseImplicitIds])];
   }
   // Logbook area/faction identity and the extra Underground Area are what the
   // buyer is shopping for; tick them by default. Rolled regional implicits stay
   // optional (a logbook prints several areas' rolls at once).
-  if (enabledIds === undefined && !weaponAffixDefaults && logbookGroups.length) {
+  if (game !== 'poe2' && enabledIds === undefined && !weaponAffixDefaults && logbookGroups.length) {
     const undergroundIds = grouped
       .filter((group) => group.id === 'implicit.stat_1160596338')
       .map(groupKey);
@@ -5763,7 +7287,7 @@ async function priceCheck({
   }
   // Elemental resistance is a default price dimension for every non-unique
   // item (magic rings included), even when the only roll is an implicit.
-  if (enabledIds === undefined && !weaponAffixDefaults && !isMap) {
+  if (game !== 'poe2' && enabledIds === undefined && !weaponAffixDefaults && !isMap) {
     const pseudoResistance = grouped
       .filter(
         (group) =>
@@ -5779,7 +7303,7 @@ async function priceCheck({
   // is unticked — the user's ticks are the truth.
   // Map defaults mirror the reference map branch: no explicit/pseudo stat is
   // ticked on first view (Builds Trade's allStats mode keeps every row).
-  if (enabledIds === undefined && isMap && !allStats) defaultIds = [];
+  if (game !== 'poe2' && enabledIds === undefined && isMap && !allStats) defaultIds = [];
   const active = grouped.filter((group) => defaultIds.includes(groupKey(group)));
   // Endgame implicits that GGG does not index as stats (tablet mechanic/uses,
   // logbook biome, Inscribed Ultimatum/Trial Coin/Breachstone level lines) are
@@ -5812,14 +7336,27 @@ async function priceCheck({
   const canWiden = level < steps.length - 1;
 
   const importantBase = isImportantBase(item, game);
-  const useExactBase = isMap
-    ? false
-    : exactBase === undefined
-      ? importantBase ||
-        specialBase ||
-        Boolean(item.specialBase)
-      : Boolean(exactBase);
-  const category = item.rarity === 'unique' ? null : categoryFor(item.itemClass, item.visceraSlot, game);
+  const category = item.rarity === 'unique' ? null : poe2AdjustedTradeCategory(item, game);
+  let useExactBase;
+  if (exactBase !== undefined) {
+    useExactBase = Boolean(exactBase);
+  } else if (game === 'poe2') {
+    const itemCategory = categoryFor(item.itemClass, item.visceraSlot, 'poe2') || '';
+    if (item.rarity === 'unique') {
+      useExactBase = false;
+    } else if (poe2PresetMode === 'exact') {
+      useExactBase = itemCategory !== 'map.waystone' && itemCategory !== 'map';
+    } else {
+      useExactBase =
+        /^trarthan\s+cannon$/i.test(String(item.tradeBase || item.baseType || '')) ||
+        /^charms?$/i.test(String(item.itemClass || '')) ||
+        itemCategory === 'jewel.cluster';
+    }
+  } else {
+    useExactBase = isMap
+      ? false
+      : importantBase || specialBase || Boolean(item.specialBase);
+  }
   const corruptImplicitGroups = grouped.filter((group) =>
     group.mods.some((mod) => /^corrupted/i.test(String(mod.label || '')))
   );
@@ -5830,8 +7367,23 @@ async function priceCheck({
   const rarityFilterable =
     !isWarrant && RARITY_FILTERS.includes(String(item.rarity || '').trim().toLowerCase());
   const maxIlvlFilterable = true;
+  let rarityDefault = String(item.rarity || '').trim().toLowerCase();
+  if (game === 'poe2') {
+    if (item.rarity === 'unique') rarityDefault = null;
+    else if (poe2PresetMode === 'pseudo') rarityDefault = 'nonunique';
+    else if (poe2PresetMode === 'exact') {
+      if (item.rarity === 'normal') rarityDefault = 'normal';
+      else if (item.rarity === 'magic') {
+        const itemCategory = categoryFor(item.itemClass, item.visceraSlot, 'poe2') || '';
+        rarityDefault =
+          itemCategory === 'flask' || /^flask\./.test(itemCategory) || itemCategory === 'tincture'
+            ? 'nonunique'
+            : 'magic';
+      } else rarityDefault = 'nonunique';
+    }
+  }
   const raritySelection = rarityFilterable
-    ? normalizeRarityOption(rarityOverride) || String(item.rarity || '').trim().toLowerCase()
+    ? normalizeRarityOption(rarityOverride) || rarityDefault
     : null;
   const searchOptions = {
     exactBase: useExactBase,
@@ -5841,9 +7393,9 @@ async function priceCheck({
     nonCorruptedOnly,
     twiceCorruptedOnly,
     rarityOverride: raritySelection,
+    ee2Exact: game === 'poe2' && (poe2PresetMode === 'exact' || poe2PresetMode === 'mageblood'),
     game
   };
-  const propertyRows = propertyFilterRows(item, { enabledIds, mins, maxs, ocr: fromOcr, game });
   // Mageblood's "Legacy of ..." lines can repeat; the trade site encodes the
   // duplicate count indirectly through a count group. Show the same Duplicates
   // row as the reference, seeded from the selected legacy lines.
@@ -5895,13 +7447,22 @@ async function priceCheck({
           ? Math.round(group.roll)
           : null;
       const min =
-        exactTabletRoll !== null && group.roll >= 0 && !Number.isFinite(mins[key])
+        exactTabletRoll !== null &&
+        !group.negated &&
+        group.roll >= 0 &&
+        !Number.isFinite(mins[key])
           ? exactTabletRoll
-          : groupMin(group, item, mins, margin, rangeMin);
+          : exactTabletRoll !== null && group.negated
+            ? null
+            : groupMin(group, item, mins, margin, rangeMin);
       const max =
-        exactTabletRoll !== null && group.roll < 0 && !Number.isFinite(maxs[key])
-          ? exactTabletRoll
-          : groupMax(group, maxs);
+        exactTabletRoll !== null && !Number.isFinite(maxs[key])
+          ? group.negated
+            ? Math.abs(exactTabletRoll)
+            : group.roll < 0
+              ? exactTabletRoll
+              : groupMax(group, maxs, item, { rangeMin: attempt.rangeMin })
+          : groupMax(group, maxs, item, { rangeMin: attempt.rangeMin });
       // Timeless jewels are identified by their seed; a range would mix outcomes.
       if (/^explicit\.pseudo_timeless_jewel_/.test(group.id)) {
         return { id: group.id, key, min: group.roll, max: group.roll, exact: true };
@@ -5999,7 +7560,7 @@ async function priceCheck({
               id: group.id,
               key,
               min: exact !== null ? groupMin(group, item, mins, 0.9, true) : null,
-              max: keepMax ? groupMax(group, maxs) : null,
+              max: keepMax ? groupMax(group, maxs, item, { rangeMin: true }) : null,
               negated: Boolean(group.negated),
               orIds: group.orIds || null,
               ...(exact !== null ? { exact: true } : {})
@@ -6049,6 +7610,7 @@ async function priceCheck({
     ...propertyRows,
     ...grouped.map((group) => {
       const roll = group.roll;
+      const signedGroup = game === 'poe2' ? ee2Poe2SignedGroupRoll(group) : null;
       const exactRoll = exactLevelRoll(group);
       const tabletExactRoll =
         isTabletItem &&
@@ -6078,6 +7640,12 @@ async function priceCheck({
         text: group.text,
         display: group.display,
         roll,
+        ...(signedGroup
+          ? {
+              signedRoll: signedGroup.value,
+              signedBounds: signedGroup.bounds
+            }
+          : {}),
         parts: group.parts,
         tier: group.tier,
         label: group.label || null,
@@ -6106,13 +7674,21 @@ async function priceCheck({
           ? Number.isFinite(mins[groupKey(group)])
             ? Math.round(mins[groupKey(group)])
             : group.roll
-          : tabletExactRoll !== null && roll >= 0 && !Number.isFinite(mins[groupKey(group)])
-            ? tabletExactRoll
-            : groupMin(group, item, mins, attempt.margin, attempt.rangeMin),
+          : tabletExactRoll !== null && group.negated
+            ? null
+            : tabletExactRoll !== null &&
+                roll >= 0 &&
+                !Number.isFinite(mins[groupKey(group)])
+              ? tabletExactRoll
+              : groupMin(group, item, mins, attempt.margin, attempt.rangeMin),
         max:
-          tabletExactRoll !== null && roll < 0 && !Number.isFinite(maxs[groupKey(group)])
-            ? tabletExactRoll
-            : groupMax(group, maxs),
+          tabletExactRoll !== null && !Number.isFinite(maxs[groupKey(group)])
+            ? group.negated
+              ? Math.abs(tabletExactRoll)
+              : roll < 0
+                ? tabletExactRoll
+                : groupMax(group, maxs, item, { rangeMin: attempt.rangeMin })
+            : groupMax(group, maxs, item, { rangeMin: attempt.rangeMin }),
         exact: exactRoll !== null,
         highRoll: highRollExactRoll(group, item) !== null,
         bounds
@@ -6173,6 +7749,8 @@ async function priceCheck({
       dust,
       dustUnknown,
       rarityFilterable,
+      raritySelection,
+      ee2Exact: game === 'poe2' && (poe2PresetMode === 'exact' || poe2PresetMode === 'mageblood'),
       maxIlvlFilterable,
       listingLimit,
       canLoadMore: false,
@@ -6797,6 +8375,7 @@ module.exports = {
   uniqueRelaxationGroups,
   defaultCorruptedOnly,
   defaultFlaskQualityMins,
+  defaultPoe2ExactItemLevelMins,
   defaultVeiledItemLevelMins,
   twiceCorruptedQueryFlag,
   twiceCorruptedForSpecs,

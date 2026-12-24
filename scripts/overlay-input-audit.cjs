@@ -1250,7 +1250,7 @@ check(
     read('src/main/trade/client.js').includes('baseGrant.sharedKeys.has(baseImplicitKey(entry.mod.text))') &&
     read('src/main/trade/client.js').includes('skillEnabled') === false &&
     read('src/main/data/matrix/engine.js').includes('baseImplicitShare(name, implicitLine)') &&
-    read('test/price-ggg-and-updates.test.mjs').includes('shared base grants (traps, shields, spears, Parry weapons) do not pin the exact base') &&
+    read('test/price-ggg-and-updates.test.mjs').includes('base grants (shared and base-specific) stay on the category under the EE2 pseudo preset') &&
     read('docs/BASE-AUTO-PIN.md').includes('Trap category') &&
     read('docs/BASE-AUTO-PIN.md').includes('Shrapnel Trap') &&
     read('src/main/ipc.js').includes("'price-result-basket-trap.json'") &&
@@ -1310,7 +1310,7 @@ check(
     read('test/mod-query.test.mjs').includes('a single elemental resistance roll becomes a pseudo total') &&
     read('test/mod-query.test.mjs').includes('desecrated mods keep their desecrated stat in the query') &&
     read('test/price-ggg-and-updates.test.mjs').includes('a cold-resist ring defaults to a checked pseudo total elemental resistance') &&
-    read('test/price-ggg-and-updates.test.mjs').includes('a desecrated added-physical mod keeps the desecrated added-physical stat') &&
+    read('test/price-ggg-and-updates.test.mjs').includes('a desecrated added-physical mod searches the explicit stat family in the PoE2 pseudo preset') &&
     read('src/renderer/styles/search-ggg.css').includes('.price-detail-ggg') &&
     read('src/renderer/styles/search-ggg.css').includes('.price-item-ggg') === false &&
     read('src/renderer/styles/search-ggg.css').includes('.price-ggg-list') === false &&
@@ -1347,7 +1347,7 @@ check(
     read('src/main/trade/client.js').includes('runeFamily') &&
     read('src/main/trade/client.js').includes("['rune', listingItem.runeMods]") &&
     read('src/main/trade/client.js').includes("['desecrated', listingItem.desecratedMods]") &&
-    read('test/mod-source-search.test.mjs').includes('desecrated Life keeps its source family in raw searches; price grouping uses pseudo total Life') &&
+    read('test/mod-source-search.test.mjs').includes('desecrated Life remaps to explicit in the PoE2 pseudo preset; price grouping uses pseudo total Life') &&
     read('test/mod-source-search.test.mjs').includes('rune and soul-core rows search the Rune stat family') &&
     read('test/listing-trade.test.mjs').includes('listing rows and Open in Trade keep rune/desecrated sources') &&
     read('test/support-parser.test.mjs').includes('{ Instilled Modifier — Notable }'),

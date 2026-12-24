@@ -54,29 +54,40 @@ test('corrupted unique preview keeps Vaal rolls outside normal ranges as editabl
   });
   assert.equal(result.ok, true);
   assert.equal(result.item.corrupted, true);
-  assert.equal(result.corruptedOnly, true);
+  assert.equal(
+    result.corruptedOnly,
+    false,
+    'EE2 parity does not force a corrupted-only market for PoE2 items'
+  );
   const byId = Object.fromEntries((result.filters || []).map((filter) => [filter.id, filter]));
-  // 110 > normal max 100; 119 > fixed 100; 19 is inside 10-20.
+  // EE2's pseudo-preset default range is 10% of the printed band width. Rolls
+  // at the band maximum stay exact (110, 119); 19 inside 10-20 starts at 18.
   assert.equal(byId['explicit.stat_3321629045'].min, 110);
   assert.equal(byId['explicit.stat_3981240776'].min, 119);
-  assert.equal(byId['explicit.stat_2901986750'].min, 19);
-  // Smart caps from the original printed bands: 110 on 50-100 and 119 on the
-  // fixed 100 both cap at 122 (the corruption reroll ceiling); 19 caps at 20.
-  assert.equal(byId['explicit.stat_3321629045'].max, 122);
-  assert.equal(byId['explicit.stat_3981240776'].max, 122);
-  assert.equal(byId['explicit.stat_2901986750'].max, 20);
+  assert.equal(byId['explicit.stat_2901986750'].min, 18);
+  // EE2's better=1 rows are minimum-only; the old Nyxih smart corrupted caps
+  // (122/122/20) are not sent in the PoE2 pseudo preset.
+  assert.equal(byId['explicit.stat_3321629045'].max, null);
+  assert.equal(byId['explicit.stat_3981240776'].max, null);
+  assert.equal(byId['explicit.stat_2901986750'].max, null);
   for (const id of ['explicit.stat_3321629045', 'explicit.stat_3981240776', 'explicit.stat_2901986750']) {
     assert.equal(byId[id].corrupted, true, `${id} is marked corrupted`);
-    assert.ok(byId[id].max >= byId[id].min, `${id} keeps min <= max`);
   }
-  // Corrupted defence properties stay exact as printed (no 5% headroom).
-  assert.equal(byId['armour.ar'].min, 52);
-  assert.equal(byId['armour.es'].min, 34);
+  // EE2 does not give identified uniques defence property rows. The parsed
+  // defence values stay on the item and the corrupted socket row is ticked.
+  assert.equal(result.item.defences.armour, 52);
+  assert.equal(result.item.defences.energyShield, 34);
+  assert.equal(byId['armour.ar'], undefined);
+  assert.equal(byId['armour.es'], undefined);
+  assert.equal(byId['socket.count'].min, 2);
+  assert.equal(byId['socket.count'].enabled, true);
   // The +119(100) Spirit row must be a real numeric row, not a hidden presence.
   assert.equal(byId['explicit.stat_3981240776'].roll, 119);
   assert.equal(byId['explicit.stat_3981240776'].presence, false);
-  // The numberless line stays open-ended.
-  assert.equal(byId['explicit.stat_4187571952'].max, null);
+  // EE2 hides fixed-value unique modifiers (hide_const_roll): the numberless
+  // line is still parsed on the item but is not a filter row.
+  assert.equal(byId['explicit.stat_4187571952'], undefined);
+  assert.ok(result.item.mods.some((mod) => mod.text === 'Gain no inherent bonus from Intelligence'));
   const spiritKey = byId['explicit.stat_3981240776'].key;
   const armourKey = byId['explicit.stat_3321629045'].key;
 
@@ -91,19 +102,18 @@ test('corrupted unique preview keeps Vaal rolls outside normal ranges as editabl
   const stats = Object.fromEntries(
     body.query.stats[0].filters.map((filter) => [filter.id, filter.value])
   );
-  assert.equal(stats['explicit.stat_3321629045'].min, 110);
-  assert.equal(stats['explicit.stat_3981240776'].min, 119);
-  assert.equal(stats['explicit.stat_2901986750'].min, 19);
-  assert.deepEqual(stats['explicit.stat_3321629045'], { min: 110, max: 122 });
-  assert.deepEqual(stats['explicit.stat_3981240776'], { min: 119, max: 122 });
-  assert.deepEqual(stats['explicit.stat_2901986750'], { min: 19, max: 20 });
+  assert.deepEqual(stats['explicit.stat_3321629045'], { min: 110 });
+  assert.deepEqual(stats['explicit.stat_3981240776'], { min: 119 });
+  assert.deepEqual(stats['explicit.stat_2901986750'], { min: 18 });
   assert.equal(
-    body.query.stats[0].filters.find((filter) => filter.id === 'explicit.stat_4187571952').value,
+    body.query.stats[0].filters.find((filter) => filter.id === 'explicit.stat_4187571952'),
     undefined,
-    'the numberless row sends no min/max'
+    'the hidden numberless unique row is not sent'
   );
-  assert.deepEqual(body.query.filters.equipment_filters.filters.ar, { min: 52 });
-  assert.deepEqual(body.query.filters.equipment_filters.filters.es, { min: 34 });
+  assert.deepEqual(body.query.filters.equipment_filters, {
+    filters: { rune_sockets: { min: 2 } }
+  });
+  assert.deepEqual(body.query.filters.misc_filters.filters.twice_corrupted, { option: 'false' });
 
   // A user-typed maximum overrides the smart cap; lowering the minimum keeps it.
   const customMax = await priceCheck({
@@ -135,9 +145,9 @@ test('corrupted unique preview keeps Vaal rolls outside normal ranges as editabl
     (filter) => filter.id === 'explicit.stat_3321629045'
   );
   assert.equal(customMinSpirit.min, 100);
-  assert.equal(customMinSpirit.max, 122, 'the smart cap survives a lowered minimum');
+  assert.equal(customMinSpirit.max, null, 'a lowered minimum stays open-ended like EE2');
   assert.equal(customMinArmour.min, 95);
-  assert.equal(customMinArmour.max, 122);
+  assert.equal(customMinArmour.max, null);
 });
 
 test('smart corrupted unique caps follow the printed band and handle signs safely', () => {
@@ -371,7 +381,7 @@ test('expanded listing renders CORRUPTED in red like the in-game tooltip', () =>
   assert.match(READ('src/renderer/js/search.js'), /class="ggg-corrupt"/);
 });
 
-test('Surrounded fewer-enemies wording is sent negative and clearing max sticks', async () => {
+test('Surrounded fewer-enemies wording keeps its negative roll with EE2 lower-is-better max and clearing max sticks', async () => {
   const raw = `Item Class: Helmets
 Rarity: Unique
 You cannot use this item. Its stats will be ignored
@@ -398,8 +408,8 @@ Corrupted`;
   const filter = result.filters.find((row) => /Surrounded/i.test(row.text || ''));
   assert.equal(filter.id, 'explicit.stat_2267564181');
   assert.equal(filter.roll, -3);
-  assert.equal(filter.min, -3);
-  assert.equal(filter.max, null);
+  assert.equal(filter.min, null);
+  assert.equal(filter.max, -2);
   assert.deepEqual(filter.bounds, { roll: -3, min: -4, max: -2 });
   assert.equal(filter.negated, false);
   const query = buildQuery(result.item, [filter], {
@@ -409,7 +419,7 @@ Corrupted`;
   const serialized = query.stats.flatMap((group) => group.filters || []).find(
     (entry) => entry.id === filter.id
   );
-  assert.deepEqual(serialized.value, { min: -3 });
+  assert.deepEqual(serialized.value, { max: -2 });
 
   const capped = {
     id: 'explicit.stat_1',
@@ -423,12 +433,18 @@ Corrupted`;
   assert.equal(groupMax(capped, { 'explicit.stat_1': null }), null, 'a cleared max must stay unlimited');
   assert.equal(groupMax(capped, { 'explicit.stat_1': 130 }), 130, 'a typed max still wins');
 
-  const priceWindow = READ('src/renderer/js/price-window.js');
-  assert.match(priceWindow, /Number\(filter\.min\) === 0/);
+  const priceWindow = READ('src/renderer/js/relax-stats.js');
+  assert.match(priceWindow, /Number\(filter\.min\) !== 0/);
   assert.match(priceWindow, /base - Math\.max\(Math\.abs\(base\) \* 0\.1, step\)/);
   assert.match(
     priceWindow,
     /Math\.floor\(lowered \/ step/,
     'integer thresholds must floor to the next lower tier when relaxing'
   );
+  assert.match(
+    priceWindow,
+    /base \+ Math\.max\(Math\.abs\(base\) \* 0\.1, step\)/,
+    'EE2 lower-is-better max-only rows are raised instead of skipped'
+  );
+  assert.match(priceWindow, /Math\.ceil\(raised \/ step/);
 });
