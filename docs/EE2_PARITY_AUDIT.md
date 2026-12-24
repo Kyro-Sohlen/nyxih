@@ -609,6 +609,30 @@ without the flag merge.
   `create-stat-filters.ts` and pseudo modules remains to be completed. No
   full-EE2-parity claim is made.
 
+## Signed-stat / Relax audit (post-1.0.1207, current goal)
+
+- **Direct negated wordings:** EE2's `matcher.negate` flips the parsed roll and
+  its bounds. Nyxih had set the mapped negative value only when `mod.values`
+  was empty; the parser always supplied the positive printed value, so
+  `Require 3 fewer enemies to be Surrounded` became `+3, max4`. Fixed to
+  replace values and invert bounds: roll `-3`, bounds `-4…-2`, default
+  `min:-3`, `max:null`. Live Conquerors of Wraeclast query returned **2**
+  listings and sent exactly `{\"min\":-3}`.
+- **Clearable maxima:** an empty max deleted the override; the server then
+  restored its automatic corrupted-unique cap. A null own-property sentinel is
+  now carried through the renderer/spec; an explicitly cleared max remains
+  absent, while typed max values win.
+- **Relax −10%:** previously skipped every minimum `<=0`, and rounded positive
+  results to decimals (3 → 2.7), which need not cross an integer tier. Now it
+  lowers positive values toward zero and negative values farther from zero,
+  floored on the filter's step. A live Relax of the Surround row sent
+  `min:-4` and returned **3** listings versus **2** at `-3`.
+- **Double-negation separation:** 42 of APT/EE2 wording aliases are
+  `reduced → increased` with polarity-based negation. Only the direct
+  semantic inversions (the seven `negated` handlers) set
+  `negatesPrintedRoll`; polarity aliases stay positive in `mod.values` and
+  rely on `group.negated` once. Regression added; suite **822**.
+
 ## Next
 
 Continue the remaining resolver/category policy work above, with a shared
