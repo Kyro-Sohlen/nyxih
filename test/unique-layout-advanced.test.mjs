@@ -103,13 +103,17 @@ test('the bundled seed covers PoE2 uniques that the SQLite snapshot lacks', () =
 
 test('every non-variable PoE2 unique without database mods has a local layout seed', () => {
   const runtimeOnly = new Set([
+    'anoint in blood',
     'against the darkness',
     'flesh crucible',
     'from nothing',
+    'gatecrasher',
+    'goldshaper',
     'heart of the well',
     'megalomaniac',
     "pale sovereign's demand",
-    'prism of belief'
+    'prism of belief',
+    "zalatl's ire"
   ]);
   const db = new DatabaseSync(new URL('../data/poe2/db/nyxih-poe2.sqlite', import.meta.url), {
     readOnly: true

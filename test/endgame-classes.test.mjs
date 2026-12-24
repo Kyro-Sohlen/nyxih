@@ -85,7 +85,9 @@ const preview = (itemText, game = 'poe2') =>
 // systems with no trade category. Everything else must have a category, a
 // gem/map route, an endgame base pin, or a currency route.
 const POE2_UNSUPPORTED = new Set([
+  'Accessories',
   'Archnemesis Mods',
+  'Armour',
   'Atlas Upgrade Items',
   'Blueprints',
   'Contracts',
@@ -111,7 +113,8 @@ const POE2_UNSUPPORTED = new Set([
   'Transcendent Leg',
   'UncutReservationGem_OLD',
   'UncutSkillGem_OLD',
-  'UncutSupportGem_OLD'
+  'UncutSupportGem_OLD',
+  'Weapons'
 ]);
 
 const POE1_UNSUPPORTED = new Set([
@@ -188,7 +191,7 @@ test('every matrix item class is accounted for: tradeable classes supported, leg
   const unsupportedPoe1 = poe1.filter((itemClass) => !isSupportedClass('poe1', itemClass));
   assert.deepEqual(unsupportedPoe2.sort(), [...POE2_UNSUPPORTED].sort());
   assert.deepEqual(unsupportedPoe1.sort(), [...POE1_UNSUPPORTED].sort());
-  assert.equal(poe2.length - unsupportedPoe2.length, 69, 'PoE2 supported classes');
+  assert.equal(poe2.length - unsupportedPoe2.length, 70, 'PoE2 supported classes');
   assert.equal(poe1.length - unsupportedPoe1.length, 64, 'PoE1 supported classes');
 });
 

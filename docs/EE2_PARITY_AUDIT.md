@@ -109,7 +109,7 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   Tragedy, Pale Sovereign variants, rare Time-Lost jewels, wrapped
   unique/rune stats, five-mod Heart copies, Greentusk, veiled placeholders,
   headerless enchants, Relic promotion, category mappings and polarity queries;
-- live dictionary audit at 2026-12-24: PoE2 **9525/9525**, PoE1
+- live dictionary audit at 2026-12-24: PoE2 **9526/9526**, PoE1
   **18459/18459**, zero missing/stale; newly published PoE2 Allocates option
   IDs were imported into the local matrix dictionary, including the four
   Strike True / Sanguine Rite explicit+crafted IDs found at 1.0.91. The
