@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1216
+
+Released 2026-12-24.
+
+- **PoE1 passive tree repaired:** rebuilt from the current Path of Building 3_29 tree data, fixing disconnected/stale nodes, and capped the oversized canvas cache that caused zoom lag. The tree summary bar is now compact.
+- **Builds folder selection:** **Locate folder** now chooses a Builds folder; **Auto-detect** rescans the default/community locations; the usual default paths are shown inline. The tree header is reduced to a normal-height strip.
+- **Weathered Stone lifted slightly:** neutral charcoal/stone-grey surfaces are a little lighter; no brown cast, with the same muted old-gold accents.
+
 ## Status: 1.0.1215
 
 Released 2026-12-24.

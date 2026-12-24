@@ -38,13 +38,13 @@ test('PoE1 ships the full PoB/GGG passive tree design: art sheets, class backgro
   const resolvedIcons = tree.nodes.filter((node) =>
     ['normalActive', 'notableActive', 'keystoneActive', 'mastery'].some((sheet) => art.sheets[sheet].sprites[node[11]])
   ).length;
-  assert.equal(tree.treeVersion, '3_27');
-  assert.equal(tree.nodes.length, 2808, 'PoB PassiveSpec visible-node count');
-  assert.equal(tree.edges.length, 2748, 'PoB connector count');
+  assert.equal(tree.treeVersion, '3_29');
+  assert.equal(tree.nodes.length, 2915, 'PoB PassiveSpec visible-node count');
+  assert.equal(tree.edges.length, 2856, 'PoB connector count');
   assert.equal(tree.kinds[tree.nodes.find((node) => node[0] === 53992)[3]], 'notable');
   assert.deepEqual(tree.nodes.find((node) => node[0] === 53992).slice(1, 3), [-7431.08, 6825], 'Path of the Shadow is at PoB group 66, not the old misplaced group');
   assert.deepEqual(tree.nodes.find((node) => node[0] === 56722).slice(1, 3), [-7939.146, 6693.01], 'Path of the Witch matches PoB');
-  assert.equal(tree.nodes.filter((node) => tree.kinds[node[3]] === 'ascendancy-start').length, 32);
+  assert.equal(tree.nodes.filter((node) => tree.kinds[node[3]] === 'ascendancy-start').length, 37);
   assert.equal(tree.nodes.filter((node) => tree.kinds[node[3]] === 'class-start').length, 7);
   assert.equal(tree.nodes.filter((node) => tree.kinds[node[3]] === 'class-start').every((node) => Number.isInteger(node[13])), true);
   const byId = new Map(tree.nodes.map((node) => [node[0], node]));

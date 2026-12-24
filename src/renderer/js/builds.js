@@ -509,7 +509,9 @@ function renderSourceBar() {
       </button>
     </div>
     <button class="pb-btn" type="button" data-pob-refresh title="Rescan Path of Building folders">Refresh</button>
-    <button class="pb-btn" type="button" data-pob-locate title="Select Path of Building.exe">Locate PoB</button>
+    <button class="pb-btn" type="button" data-pob-locate title="Choose the Path of Building Builds folder">Locate folder</button>
+    <button class="pb-btn" type="button" data-pob-auto title="Find the default Path of Building build folders again">Auto-detect</button>
+    <span class="pb-pob-hint" title="Default build folders">(usually Documents\\Path of Building\\Builds · Documents\\Path of Building (PoE2)\\Builds)</span>
     <button class="pb-btn pb-btn-accent" id="pb-import-open" type="button" data-open-import title="Import a build code or web link">Import build</button>
   </section>`;
 }
@@ -2586,7 +2588,13 @@ function buildTreeWorldCache(cw, ch) {
   if (!runtime || runtime.mode !== 'art' || runtime._buildingWorld) return null;
   // Render the full tree once at a fixed high resolution (not once per wheel
   // step). Panning and zooming only transform this bitmap afterwards.
-  const k = treeView.k >= 2.6 && treeView.k <= 4.001 ? treeView.k : 2.6;
+  // The fitted canvas is large on a maximized window; multiplying its pixel
+  // dimensions by the initial PoE1 focus zoom can ask for a ~6000×6500 bitmap
+  // (150+ MB) and stall the first paint. Cap the cache at ~16M pixels and let
+  // the compositor scale that bitmap for deeper zoom steps.
+  const desiredK = treeView.k >= 2.6 && treeView.k <= 4.001 ? treeView.k : 2.6;
+  const areaK = Math.sqrt(16_000_000 / Math.max(1, cw * ch));
+  const k = Math.max(1, Math.min(desiredK, areaK));
   const worldCanvas = document.createElement('canvas');
   worldCanvas.width = Math.max(1, Math.round(cw * k));
   worldCanvas.height = Math.max(1, Math.round(ch * k));
@@ -3286,7 +3294,7 @@ async function loadPobBuild(id, { silent = false } = {}) {
   }
 }
 
-async function refreshPobSources({ initial = false, reloadCurrent = false, preferFirst = false } = {}) {
+async function refreshPobSources({ initial = false, reloadCurrent = false, preferFirst = false, autoOnly = false } = {}) {
   const api = window.nyxih;
   if (!api?.pobSources) {
     renderAll();
@@ -3295,7 +3303,7 @@ async function refreshPobSources({ initial = false, reloadCurrent = false, prefe
   const seq = ++state.pobScanSeq;
   state.pobScanning = true;
   try {
-    const result = await api.pobSources();
+    const result = await (autoOnly && api.pobAutoDetect ? api.pobAutoDetect() : api.pobSources());
     if (seq !== state.pobScanSeq) return false;
     if (!result?.ok) throw new Error(result?.message || 'Path of Building folders could not be scanned.');
     state.pobSources = Array.isArray(result.sources) ? result.sources : [];
@@ -3991,6 +3999,11 @@ function bindEvents() {
     if (event.target.closest?.('[data-pob-locate]')) {
       hideMenu();
       void locatePobFolder();
+      return;
+    }
+    if (event.target.closest?.('[data-pob-auto]')) {
+      hideMenu();
+      void refreshPobSources({ autoOnly: true });
       return;
     }
     const remove = event.target.closest?.('[data-remove-build]');

@@ -26,7 +26,8 @@ const { gemInfo, passiveTree, treeArt } = require('./pob-data');
 const {
   scanPobLibrary,
   readPobLibraryBuild,
-  rememberManualExe
+  rememberManualExe,
+  rememberManualBuildPath
 } = require('./pob-library');
 const { fetchItemInfo } = require('./trade/item-info');
 const { cooldownFor, lastRateFor, tradeBudget } = require('./trade/http');
@@ -298,7 +299,7 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:pob:passive-tree', (_event, payload = {}) => passiveTree(payload.game));
   ipcMain.handle('nyxih:pob:tree-art', (_event, payload = {}) => treeArt(payload.game));
 
-  const scanPobFolders = () => {
+  const scanPobFolders = ({ includeManual = true } = {}) => {
     const documentsOverride = process.env.NYXIH_POB_DOCUMENTS_DIR || '';
     const isolated = Boolean(documentsOverride);
     return scanPobLibrary({
@@ -309,6 +310,7 @@ function registerIpc(ctx) {
       programDirs: isolated
         ? []
         : [process.env.ProgramFiles, process.env['ProgramFiles(x86)']].filter(Boolean),
+      includeManual,
       detectRunning: !isolated
     });
   };
@@ -316,6 +318,14 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:pob:sources', async () => {
     try {
       return await scanPobFolders();
+    } catch (error) {
+      return { ok: false, message: error?.message || 'Path of Building folders could not be scanned.' };
+    }
+  });
+
+  ipcMain.handle('nyxih:pob:auto', async () => {
+    try {
+      return await scanPobFolders({ includeManual: false });
     } catch (error) {
       return { ok: false, message: error?.message || 'Path of Building folders could not be scanned.' };
     }
@@ -331,19 +341,19 @@ function registerIpc(ctx) {
     try {
       const owner = BrowserWindow.fromWebContents(event.sender) || undefined;
       const picked = await dialog.showOpenDialog(owner, {
-        title: 'Locate Path of Building',
-        properties: ['openFile'],
-        filters: [{ name: 'Path of Building', extensions: ['exe'] }]
+        title: 'Choose Path of Building Builds folder',
+        properties: ['openDirectory']
       });
-      const exePath = picked && !picked.canceled ? picked.filePaths?.[0] : '';
-      if (!exePath) return { ok: false, canceled: true };
-      if (!/path.?of.?building/i.test(path.basename(exePath))) {
-        return {
-          ok: false,
-          message: "Choose Path of Building.exe from your Path of Building installation folder."
-        };
+      const pickedFolder = picked && !picked.canceled ? picked.filePaths?.[0] : '';
+      if (!pickedFolder) return { ok: false, canceled: true };
+      let folder = pickedFolder;
+      try {
+        const nested = path.join(pickedFolder, 'Builds');
+        if (fs.statSync(nested).isDirectory()) folder = nested;
+      } catch {
+        /* the user may have selected the Builds folder directly */
       }
-      rememberManualExe(app.getPath('userData'), exePath);
+      rememberManualBuildPath(app.getPath('userData'), folder);
       return await scanPobFolders();
     } catch (error) {
       return { ok: false, message: error?.message || 'Path of Building could not be located.' };

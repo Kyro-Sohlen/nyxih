@@ -156,6 +156,7 @@ contextBridge.exposeInMainWorld('nyxih', {
   pobSources: () => ipcRenderer.invoke('nyxih:pob:sources'),
   pobRead: (payload) => ipcRenderer.invoke('nyxih:pob:read', payload || {}),
   pobLocate: () => ipcRenderer.invoke('nyxih:pob:locate'),
+  pobAutoDetect: () => ipcRenderer.invoke('nyxih:pob:auto'),
   openServices: (payload) => ipcRenderer.invoke('nyxih:services:open', payload || {}),
   openGggAccount: () => ipcRenderer.invoke('nyxih:ggg:open-account'),
   closeServices: () => ipcRenderer.invoke('nyxih:services:close'),

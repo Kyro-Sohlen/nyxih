@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Convert Path of Building Community's PoE1 TreeData 3_27 sprite atlas into
+ * Convert Path of Building Community's PoE1 TreeData sprite atlas into
  * the compact art manifest used by the GGG-style canvas, and copy the needed
  * official GGG art sheets into src/renderer/assets/tree-poe1/.
  *
@@ -15,7 +15,7 @@ import os from 'node:os';
 const root = path.join(import.meta.dirname, '..');
 const appData = process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming');
 const pobRoot = path.join(appData, 'Path of Building Community', 'TreeData');
-const version = '3_27';
+const version = process.argv[2] || '3_29';
 const srcDir = path.join(pobRoot, version);
 const outDir = path.join(root, 'src', 'renderer', 'assets', 'tree-poe1');
 const spritesFile = path.join(srcDir, 'sprites.lua');

@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1215 (2026-12-24)
+**Status:** current as of 1.0.1216 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1216 highlights (2026-12-24)
+
+- **PoE1 passive tree fixed:** regenerated `data/poe1/passive-tree-dots.json` and `tree-art.json` from Path of Building's 3_29 TreeData — the 3_27 layout was missing 107 nodes, had 61 moved nodes and dropped newer links. 2,915 nodes / 2,856 connectors now resolve. The world-cache bitmap is capped at 16M pixels to stop the PoE1 zoom/first-paint stall. The tall tree summary card is now a compact 36px strip.
+- **Builds folder workflow:** **Locate folder** opens a directory picker (accepts the Builds folder or its parent), remembers the chosen folder, and scans it. **Auto-detect** reruns default/community discovery, and the usual `Documents\Path of Building\Builds` / `Documents\Path of Building (PoE2)\Builds` paths are shown inline.
+- **Weathered Stone slightly lifted:** bg `#0b0d0e`, panels `#151718`, elevated `#222527`, text `#b4b7b8`, muted `#919596`, title `#d4caa7`; borders/buttons lifted to match. Still neutral grey + muted old gold.
 
 ## 1.0.1215 highlights (2026-12-24)
 

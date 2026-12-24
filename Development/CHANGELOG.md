@@ -1,5 +1,30 @@
 # Changelog
 
+## Release 1.0.1216 — PoE1 tree repair, Builds folder picker, lightened grey
+
+- **PoE1 tree root cause:** the shipped tree was TreeData `3_27` while the
+  user's builds are `3_29` (e.g. the 74-node build in the report). Rebuilt
+  `data/poe1/passive-tree-dots.json` and `tree-art.json`/`src/renderer/assets/tree-poe1`
+  from PoB Community `3_29`: 2,915 nodes, 2,856 connectors (was 2,808/2,748;
+  107 missing nodes, 61 moved nodes). The live Pconc preview now renders
+  connected allocated paths; smoke dataset checks updated.
+- **PoE1 zoom/first-paint lag:** `buildTreeWorldCache` now caps its world
+  bitmap at 16M pixels (the fitted PoE1 zoom was allocating ~38M pixels /
+  150MB at a maximized window).
+- **Builds folder UI:** Locate PoB is now **Locate folder** with
+  `openDirectory` (accepts the Builds folder itself or its parent), stores
+  `buildPaths` in `pob-library.json`, and adds **Auto-detect** (`pob:auto`,
+  defaults-only rescan). The bar shows inline default path hints and the tree
+  summary card is compact (36px, smaller padding/count vs the old 68px).
+- **Weathered Stone lifted slightly:** bg `#0b0d0e`, panel `#151718`, elevated
+  `#222527`, top `#25282b`, text `#b4b7b8`, muted `#919596`, faint `#6f7375`,
+  title `#d4caa7`, button `#2c3032`, borders `#34383a`/`#5a6062`; glow1
+  `#7b878b`, glow2 `#4a5154`.
+- **Verification:** targeted theme/tree/library tests passed; source build
+  viewed through the real Builds window (Pconc: 2,366 visible nodes, 74
+  allocated, 66 allocated edges, background on). Final full gates and release
+  record pending.
+
 ## Release 1.0.1215 — truly neutral Weathered Stone
 
 - **Weathered Stone corrected again after user feedback:** the 1.0.1214 palette

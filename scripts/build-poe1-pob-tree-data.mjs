@@ -2,7 +2,7 @@
 
 /**
  * Build the PoE1 passive-tree data directly from Path of Building Community's
- * installed TreeData 3_27 tree.lua (the same file PoB renders that build
+ * installed TreeData tree.lua (the same file PoB renders that build
  * version from). RePoE's 3.27 snapshot places several Ascendant / alternate
  * ascendancy nodes in different groups, which produced a cluster of out-of-
  * place portraits and long crossing "random" connectors in our canvas.
@@ -18,7 +18,7 @@ import os from 'node:os';
 
 const root = path.join(import.meta.dirname, '..');
 const appData = process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming');
-const treeVersion = '3_27';
+const treeVersion = process.argv[2] || '3_29';
 const source = path.join(appData, 'Path of Building Community', 'TreeData', treeVersion, 'tree.lua');
 if (!fs.existsSync(source)) {
   console.error(`Missing PoB Community TreeData ${treeVersion}: ${source}`);

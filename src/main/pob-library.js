@@ -84,15 +84,39 @@ function manualPaths(userDataDir) {
   }
 }
 
+function manualBuildPaths(userDataDir) {
+  try {
+    const value = JSON.parse(fs.readFileSync(path.join(userDataDir, MANUAL_FILE), 'utf8'));
+    return Array.isArray(value.buildPaths) ? value.buildPaths.filter((entry) => typeof entry === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeManualLibrary(userDataDir, exePaths, buildPaths) {
+  try {
+    fs.mkdirSync(userDataDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(userDataDir, MANUAL_FILE),
+      JSON.stringify({ exePaths, buildPaths }, null, 2),
+      'utf8'
+    );
+  } catch {
+    /* locating a PoB library is best-effort */
+  }
+}
+
 function rememberManualExe(userDataDir, exePath) {
   const current = manualPaths(userDataDir);
   const next = [exePath, ...current.filter((entry) => entry.toLowerCase() !== exePath.toLowerCase())].slice(0, 8);
-  try {
-    fs.mkdirSync(userDataDir, { recursive: true });
-    fs.writeFileSync(path.join(userDataDir, MANUAL_FILE), JSON.stringify({ exePaths: next }, null, 2), 'utf8');
-  } catch {
-    /* locating a PoB executable is best-effort */
-  }
+  writeManualLibrary(userDataDir, next, manualBuildPaths(userDataDir));
+  return next;
+}
+
+function rememberManualBuildPath(userDataDir, folderPath) {
+  const current = manualBuildPaths(userDataDir);
+  const next = [folderPath, ...current.filter((entry) => entry.toLowerCase() !== folderPath.toLowerCase())].slice(0, 8);
+  writeManualLibrary(userDataDir, manualPaths(userDataDir), next);
   return next;
 }
 
@@ -221,7 +245,7 @@ function addUserDir(map, dir, game, label, exePath = '') {
 /**
  * @param {{documentsDir?:string, localAppDataDir?:string, appDataDir?:string, userDataDir?:string,
  *   programDirs?:string[], manualExePaths?:string[], runningExePaths?:string[],
- *   detectRunning?:boolean}} options
+ *   manualBuildPaths?:string[], includeManual?:boolean, detectRunning?:boolean}} options
  */
 async function scanPobLibrary(options = {}) {
   const {
@@ -232,10 +256,17 @@ async function scanPobLibrary(options = {}) {
     programDirs = [],
     manualExePaths: suppliedManual = [],
     runningExePaths: suppliedRunning = [],
+    manualBuildPaths: suppliedManualFolders = [],
+    includeManual = true,
     detectRunning = false
   } = options;
   const manualFileRoot = userDataDir || appDataDir;
-  const manual = [...new Set([...suppliedManual, ...manualPaths(manualFileRoot || '')])];
+  const manual = [
+    ...new Set([...suppliedManual, ...(includeManual ? manualPaths(manualFileRoot || '') : [])])
+  ];
+  const manualFolders = [
+    ...new Set([...suppliedManualFolders, ...(includeManual ? manualBuildPaths(manualFileRoot || '') : [])])
+  ];
   const running = [...new Set([...suppliedRunning, ...(detectRunning ? await runningPobExePaths() : [])])];
   const exeCandidates = candidateExePaths({
     localAppDataDir,
@@ -305,6 +336,44 @@ async function scanPobLibrary(options = {}) {
       lastBuilds.set(id, build);
     }
   }
+  for (const folder of manualFolders) {
+    if (!isDirectory(folder)) continue;
+    const buildPath = path.resolve(folder);
+    const sourceId = buildPath.toLowerCase();
+    if (sources.some((source) => source.id === sourceId)) continue;
+    const files = walkBuildFiles(buildPath);
+    const source = {
+      id: sourceId,
+      label: 'Selected builds folder',
+      game: gameFromPath(buildPath),
+      userDir: path.dirname(buildPath),
+      buildPath,
+      exePath: '',
+      settingsFile: '',
+      buildCount: files.length,
+      manual: true
+    };
+    sources.push(source);
+    for (const file of files) {
+      if (seenBuilds.has(file.path)) continue;
+      seenBuilds.add(file.path);
+      let relative = path.relative(buildPath, file.path).replace(/\\/g, '/').replace(/\.xml$/i, '');
+      if (!relative) relative = path.basename(file.path, path.extname(file.path));
+      const build = {
+        id: file.path,
+        path: file.path,
+        sourceId,
+        sourceLabel: source.label,
+        game: source.game,
+        label: relative,
+        fileName: path.basename(file.path),
+        modifiedAt: file.modifiedAt,
+        size: file.size
+      };
+      builds.push(build);
+      lastBuilds.set(build.id, build);
+    }
+  }
   builds.sort((left, right) => right.modifiedAt - left.modifiedAt || left.label.localeCompare(right.label));
   sources.sort((left, right) => right.buildCount - left.buildCount || left.label.localeCompare(right.label));
   return { ok: true, sources, builds, exePaths, scannedAt: Date.now() };
@@ -339,5 +408,7 @@ module.exports = {
   readPobLibraryBuild,
   settingsBuildPath,
   rememberManualExe,
+  rememberManualBuildPath,
+  manualBuildPaths,
   manualPaths
 };
