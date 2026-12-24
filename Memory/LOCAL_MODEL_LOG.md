@@ -13,7 +13,11 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
-## 2026-12-24 — Full PoE2 EE2 price-check behavioral differential (pending local)
+## 2026-12-24 — Released Nyxih 1.0.1209
+- Release commit `2a1849d3`, tag `v1.0.1209`, CI `51594530171` success. Published setup 183,366,949 (SHA-512 matches latest.yml), portable 166,847,979, blockmap 193,032, latest.yml 348 at <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1209>. Minimal player-facing notes published; all URLs 200.
+- Final gates: 826/826 tests, two consecutive combined audits clean (12,064 cases / 11,835 compared-clean / 229 explained skips), post-bump combined audit clean, overlay 129, validate 2 valid + 31 known warnings, release-notes checker ok, diff check clean. Source smoke and installed smoke both `SMOKE_OK`, 0 renderer errors, 95 captures (price 250/64 ms source, 266/70 ms installed); local state restored, Regex byte-identical, installed 1.0.1209 running. Note: user setting `showLens=false` made initial source smoke fail the lens check; temporarily enabling it for smoke and restoring state was required. Before post-release install verification, installed 1.0.1209 auto-downgraded to 1.0.1208 because remote latest was still 1.0.1208 with updater allowDowngrade; after tag/release, installed CI setup 1.0.1209, cleared updater pending cache and reran installed smoke successfully.
+
+## 2026-12-24 — Full PoE2 EE2 price-check behavioral differential (released in 1.0.1209)
 - Built a test-only oracle from `.tools/Exiled-Exchange-2` and an automated `scripts/audit-ee2-poe2-price-behavior.mjs` differential (`--suite=stats|fixtures|all`): EE2 presets, search and trade query versus Nyxih `priceCheck` preview + `buildQuery`.
 - Fixed confirmed differences in `src/main/trade/{stats,client,item-parser,pseudo,query}.js`, regenerated `ee2-poe2-stat-metadata.json` (now includes EE2 `uniqueFixedStats` variant tagging), and ported EE2 active-preset/range/source-family/fixed-roll/property/empty-modifier semantics. Added `relax-stats.js` so Relax −10% also widens max-only lower-is-better filters.
 - Verification: two consecutive combined audits clean (11,835 compared/clean, 229 explained skips; see `docs/EE2_PARITY_AUDIT.md`); full suite **826/826**; tests updated only where EE2 parity changed old expectations. No release, tag, install, service/backend touch, or commit. Working tree otherwise uncommitted on purpose.

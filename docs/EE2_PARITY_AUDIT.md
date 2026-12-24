@@ -708,4 +708,5 @@ Parity changes landed in this round include:
   preserves the existing signed/step-floored min relaxation) via the pure
   `src/renderer/js/relax-stats.js` helper with regression tests.
 - Test expectations updated to these verified reference behaviours; suite
-  **826/826 passing**. No release, tag or commit was made for this goal.
+  **826/826 passing**. Shipped in Nyxih **1.0.1209** (release commit
+  `2a1849d3`, tag `v1.0.1209`, CI `51594530171`).

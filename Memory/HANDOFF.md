@@ -1,10 +1,12 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-24 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.1208** — release commit **`ea81733e`**, tag **`v1.0.1208`**; CI **51518798750** succeeded.
-**Published assets:** setup **183,304,868 bytes**, portable **166,800,164 bytes**, blockmap **192,830**, latest.yml 348; setup SHA-512 `SBpDcAFyW6dfIaKaSpg/jGN5U0J86n6pxV3/VGMW/Itj0Kfaa+6QVWU/jBZvNjqdTiROzx80MOQ4nj1cg4oRKw==` matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1208>.
-**Installed app:** **1.0.1208.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, local setup **183,289,877 bytes**. Fresh-profile installed smoke passed `SMOKE_OK`, rendererErrors []; state restored.
-**Post-release main:** no pending unreleased code changes; tests 819. Known remaining gap: corrupted-unique roll formula edge cases.
+**Current published release:** **Nyxih 1.0.1209** — release commit **`2a1849d3`**, tag **`v1.0.1209`**; CI **51594530171** succeeded.
+**Published assets:** setup **183,366,949 bytes**, portable **166,847,979 bytes**, blockmap **193,032**, latest.yml 348; setup SHA-512 `AJWKpO3FmIsqinWELtPUkFz6DqYkk6iqnpXm1EjlgfS1uvXd7jBbKNSwUPvGdg0YCokW3yb+4VJAkgyClMirIQ==` matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1209>.
+**Installed app:** **1.0.1209.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from downloaded CI setup (183,366,949 bytes). Source smoke and installed smoke passed `SMOKE_OK`, 0 renderer errors, 95 captures; price 250/64 ms source, 266/70 ms installed. State restored, Regex files byte-identical, app running.
+**Post-release main:** no pending unreleased code changes; tests **826**. Known follow-up: the full EE2 behavioral differential still has 229 explicitly explained skips (mostly synthetic contexts EE2 cannot instantiate, stale option mappings and legacy fixture formats); do not run pre-tag installed smoke before the remote latest release catches up — updater `allowDowngrade` can replace a newer local build with the prior latest.
+
+**In 1.0.1209:** broad PoE2 price-check parity pass: two consecutive combined EE2 differential audits clean (12,064 cases, 11,835 compared/clean, 229 explained skips, zero mismatches), 826 tests, overlay 129, validate 2/31. Added `ee2-poe2-oracle` + wording/stat differential harnesses, EE2 `uniqueFixedStats` variant tagging, active-preset/range/source-family/empty-modifier/property fixes, and Relax max-only widening. Public notes are intentionally short and player-facing.
 
 **Shipped in 1.0.1202 (previous pending notes, now released):** `8ebfb07e` resolves the last 16 targetable matcher strings — 12 jewel-color wordings → `explicit.stat_853326030`, 4 Wind chance variants → `explicit.stat_1555892157`; probe now 8 unresolved of 5,491, all 8 have no trade IDs. Suite **800/800**. `wordedValueStat` is now exported for tests.
 `4a8d354e` APT unique implicit hiding: non-corrupted PoE1 uniques leave ordinary implicit-only groups unticked (Zana 5/6 enabled); corrupted uniques and unique jewels keep implicits. Variant/fixedStats classification remains open. Suite 800.

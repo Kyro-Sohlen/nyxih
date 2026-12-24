@@ -12,7 +12,20 @@
   clean (12,064 cases, 11,835 compared/clean, 229 explained skips, zero
   mismatches); overlay input audit 129; `validate:data` 2 valid / 31 known
   warnings; `git diff --check` clean.
-- **Release record:** pending CI and published asset verification.
+- **Release record:** release commit **`2a1849d3`**; tag **`v1.0.1209`**; CI
+  run [51594530171](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51594530171)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1209>.
+  Assets: setup **183,366,949 bytes** SHA-512
+  `AJWKpO3FmIsqinWELtPUkFz6DqYkk6iqnpXm1EjlgfS1uvXd7jBbKNSwUPvGdg0YCokW3yb+4VJAkgyClMirIQ==`
+  (matches latest.yml), portable **166,847,979 bytes**, blockmap **193,032**
+  bytes, latest.yml 348. Player-facing notes published; all release URLs
+  returned HTTP 200.
+- **Installed verification:** downloaded CI setup (183,366,949 bytes) installed
+  1.0.1209.0; key packaged files match source ignoring checkout line endings;
+  source smoke passed `SMOKE_OK` (95 captures, 0 renderer errors, price
+  250/64 ms) and installed smoke passed `SMOKE_OK` (95 captures, 0 renderer
+  errors, price 266/70 ms). State restored; Regex files byte-identical; app
+  running on 1.0.1209.
 
 ## Release 1.0.1208 — sign-aware Relax and double-negation guard
 
