@@ -1,5 +1,26 @@
 # Changelog
 
+## Release 1.1.18 — single-source pseudo replacement
+
+- PoE2 now replaces a single matching source with the EE2 pseudo filter for:
+  total life, mana, energy shield, strength, dexterity, intelligence, all
+  attributes, increased maximum energy shield, increased movement speed, total
+  elemental resistance and total chaos resistance. Previously those only
+  aggregated when two or more sources matched.
+- Attack speed and increased physical damage remain multi-source; EE2 keeps
+  those pseudo rules commented out. Unknown/extra rules still use counts.
+- Updated the existing single-Life regression: a plain explicit +37 Life roll
+  now yields `pseudo.pseudo_total_life` roll 37. A rare with 79 Life previews as
+  `+79 total maximum Life` (min 76) with no raw Life stat row.
+- The live gate picked up 3 more official PoE2 stat IDs (9517 → **9520**) and
+  rebuilt the PoE2 matrix dictionary. Coverage is 9520/9520 PoE2 and
+  18459/18459 PoE1, zero gaps.
+- Began the APT PoE1 audit: recorded six concrete differences in
+  `docs/EE2_PARITY_AUDIT.md` (rare default preset, auto total-chaos pseudo,
+  10% vs 5% roll headroom, unique range-width roll formula, merged wording
+  IDs/value transforms, unique preset classification).
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.1.17 — classless Meta Skill Gem parsing
 
 - A `Rarity: Gem` clipboard with no `Item Class` is now assigned

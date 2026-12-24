@@ -2291,6 +2291,23 @@ function statPolarityOpposed(printedText, officialText) {
   });
 }
 
+// EE2 creates these pseudo filters even when only one source matches and
+// removes the raw stat it replaces. Its attack-speed and physical-damage rules
+// remain commented out, so those two Nyxih rules stay multi-source only.
+const EE2_SINGLE_SOURCE_PSEUDO = new Set([
+  'pseudo.pseudo_total_life',
+  'pseudo.pseudo_total_mana',
+  'pseudo.pseudo_total_energy_shield',
+  'pseudo.pseudo_total_strength',
+  'pseudo.pseudo_total_dexterity',
+  'pseudo.pseudo_total_intelligence',
+  'pseudo.pseudo_total_all_attributes',
+  'pseudo.pseudo_increased_energy_shield',
+  'pseudo.pseudo_increased_movement_speed',
+  'pseudo.pseudo_total_elemental_resistance',
+  'pseudo.pseudo_total_chaos_resistance'
+]);
+
 function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fixedTexts = null, game = 'poe1' } = {}) {
   const groups = new Map();
   let explicitIndex = 0;
@@ -2300,11 +2317,10 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
   // narrow a single-variant market.
   const fixed = () => false;
 
-  // Most pseudo totals only make sense when they aggregate more than one roll
-  // (a single +32 maximum Energy Shield is an explicit affix, not a pseudo).
-  // Elemental resistance is the exception: a cold-resist ring is still a
-  // resistance ring, and pricing it against "any elemental resistance" avoids
-  // locking the search to one element/implicit.
+  // EE2 creates its listed pseudo totals even from one matching source (a
+  // single +32 maximum Life becomes total Life). Attack Speed and Physical
+  // Damage remain multi-source because EE2 keeps those rules commented out.
+  // Pseudo counts are still used for every unknown/extra rule.
   const pseudoCounts = new Map();
   if (usePseudoGrouping) {
     for (const { mod, stat } of resolutions) {
@@ -2341,7 +2357,8 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
       pseudoRule?.id === 'pseudo.pseudo_total_elemental_resistance' ||
       (pseudoRule?.id === 'pseudo.pseudo_total_chaos_resistance' &&
         /to (?:Fire|Cold|Lightning) and Chaos Resistances?$/i.test(stat.text)) ||
-      sourceSpecificLife;
+      sourceSpecificLife ||
+      (game === 'poe2' && EE2_SINGLE_SOURCE_PSEUDO.has(pseudoRule?.id));
     const pseudoId =
       pseudoRule &&
       stats.byId.has(pseudoRule.id) &&

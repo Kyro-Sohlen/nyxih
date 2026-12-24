@@ -297,7 +297,7 @@ test('multiple life rolls still combine into a pseudo total', () => {
   assert.equal(filter.id, pseudoId);
 });
 
-test('a single source-specific Life roll uses pseudo total Life in PoE2', () => {
+test('single Life rolls use pseudo total Life in PoE2, including plain explicit sources', () => {
   const pseudoId = 'pseudo.pseudo_total_life';
   const stats = {
     byId: new Map([
@@ -324,8 +324,9 @@ test('a single source-specific Life roll uses pseudo total Life in PoE2', () => 
     stats,
     { game: 'poe2' }
   );
-  assert.equal(plain.id, 'explicit.stat_3299347043');
-  assert.equal(plain.pseudo, false);
+  assert.equal(plain.id, pseudoId);
+  assert.equal(plain.pseudo, true);
+  assert.equal(plain.roll, 37);
 });
 
 test('normal modifiers keep positive ranges', () => {

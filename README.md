@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.1.18
+
+Released 2026-12-24.
+
+- **Single-source pseudo parity:** a single explicit maximum-Life roll (or mana/ES/attributes/movement/resistance) now becomes the appropriate EE2 pseudo total instead of a raw stat. Attack Speed and Physical Damage remain multi-source because EE2 leaves those rules disabled. A 79 Life rare now previews as `+79 total maximum Life` (min 76).
+- **Dictionary refreshed:** PoE2 **9520/9520**, PoE1 **18459/18459**, zero gaps.
+
 ## Status: 1.1.17
 
 Released 2026-12-24.

@@ -109,7 +109,7 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   Tragedy, Pale Sovereign variants, rare Time-Lost jewels, wrapped
   unique/rune stats, five-mod Heart copies, Greentusk, veiled placeholders,
   headerless enchants, Relic promotion, category mappings and polarity queries;
-- live dictionary audit at 2026-12-24: PoE2 **9517/9517**, PoE1
+- live dictionary audit at 2026-12-24: PoE2 **9520/9520**, PoE1
   **18459/18459**, zero missing/stale; newly published PoE2 Allocates option
   IDs were imported into the local matrix dictionary, including the four
   Strike True / Sanguine Rite explicit+crafted IDs found at 1.0.91. The
@@ -223,9 +223,11 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
 
 ### Filter/parser diff findings after 1.1.15 (open)
 
-- EE2 replaces any matching source with its pseudo filter, including a single
+- ~~EE2 replaces any matching source with its pseudo filter, including a single
   explicit maximum-Life roll, movement implicit, or single resistance line;
-  Nyxih still requires multiple sources for many pseudo rules.
+  Nyxih still requires multiple sources for many pseudo rules.~~ — implemented
+  in 1.1.18 for EE2's listed pseudo rules; attack speed and physical damage
+  remain multi-source because EE2 keeps those rules commented out.
 - Nyxih has attack-speed and increased-physical-damage pseudo rules that EE2
   keeps commented out; those can merge distinct local/global explicit IDs.
 - EE2's per-element resistance pseudos (`total Fire/Cold/Lightning`) and
@@ -255,6 +257,36 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   parsed as modifiers. Trade category is `gem.metagem`. Regression added;
   the old `Mirage Archer` fixture is no longer present in the current official
   matrix/trade data, so only the parser regression is live-verifiable.
+
+- **Single-source pseudo replacement (1.1.18):** for PoE2, a single matching
+  source now becomes the EE2 pseudo filter for total life/mana/energy shield,
+  strength/dexterity/intelligence/all attributes, increased maximum energy
+  shield, increased movement speed, total elemental resistance and total chaos
+  resistance. Attack speed and increased physical damage remain multi-source
+  because EE2's rules are commented out. The existing single-Life regression
+  was updated to expect `pseudo.pseudo_total_life` for a plain explicit roll
+  (roll 37); suite stays 791 tests.
+
+### APT PoE1 audit findings (round 6, open)
+
+- APT's active default for an ordinary rare is the pseudo preset: exact numeric
+  affixes start disabled, with pseudo totals/properties enabled. Nyxih's
+  `selectRareDefaultIds` still ticks T1–2 explicit affixes and non-explicit
+  numeric families, so its default search can be much tighter than APT.
+- APT defaults total Chaos Resistance on (except a single crafted source).
+  Nyxih only always-enables total elemental resistance, total life and uses
+  remaining; total chaos stays unticked from one ordinary explicit.
+- APT's PoE1 default stat range setting is 10% of the roll; Nyxih uses 5% and
+  its T1 high-roll-to-exact shortcut. Example 70–79 band roll 78: APT min 70,
+  Nyxih min 78.
+- APT unique non-perfect rolls use 10% of the range width; Nyxih high-roll
+  exact shortcut or 3% of value. Example band 50–75 roll 74: APT min 71,
+  Nyxih min 74.
+- APT merges equivalent wording groups into count(min 1) ORs and divides or
+  converts values (Recovery applied Instantly, Instant Recovery, flag merges,
+  poison/percentage conversions). Nyxih resolves only its primary ID.
+- APT unique preset classification (Variant/fixedStats and hiding non-corrupted
+  unique implicits) is not fully ported; this finding was source-traced only.
 
 ## Open parity gaps after this audit
 

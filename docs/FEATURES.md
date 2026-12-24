@@ -1,10 +1,18 @@
 # Nyxih — Features
 
-**Status:** current as of 1.1.17 (2026-12-24)
+**Status:** current as of 1.1.18 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.1.18 highlights (2026-12-24)
+
+- **Single-source pseudos:** PoE2 matches EE2 by replacing a single matching
+  source with its pseudo for life, mana, ES, attributes, movement, elemental
+  resistance and chaos resistance. Attack speed/physical damage stay multi-
+  source. Updated the existing single-Life regression.
+- **Dictionary refreshed:** PoE2 **9520/9520**, PoE1 **18459/18459**.
 
 ## 1.1.17 highlights (2026-12-24)
 
