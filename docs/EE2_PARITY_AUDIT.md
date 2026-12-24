@@ -357,6 +357,12 @@ without the flag merge.
   **49** unique names into `data/poe1/apt-unique-fixed-stats.json`. This gives
   the eventual selector the fixed-stat allow-list without adding an APT
   runtime dependency.
+  Name validation against the local PoE1 unique DB: **37/49** match directly;
+  12 are not DB rows (`Forbidden Shako`, `Megalomaniac`, `Pearl of Tsoatha`,
+  `Precursor's Emblem`, `Replica Dragonfang's Flight`, `Skin of the Lords`,
+  `Sublime Vision`, `The Balance of Terror`, `The First Crest`, `Twisted Wish`,
+  `Vorana's March`, `Watcher's Eye`). The selector must look these up by the
+  parsed item name rather than relying only on the unique DB join.
 
 - **APT total Chaos Resistance (1.1.19):** in PoE1 a single explicit, implicit
   or hybrid Chaos Resistance source now resolves to
