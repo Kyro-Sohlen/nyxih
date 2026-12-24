@@ -221,6 +221,14 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   and resolve to their skill stat (e.g. `Grants Skill: Level 20 Chaos Bolt` →
   `skill.chaosbolt`, enabled, min 20). Regression added.
 
+- **Multi-placeholder wording aliases (pending post-1.0.1200 batch):** added
+  special handlers for Facebreaker's Fire→Physical wording, Gemini Surge's
+  plural-to-singular Cold/Fire wording, and current Runic Ward Guard wording
+  (drops the percentage placeholder and keeps seconds). The matcher probe is
+  now **24 unresolved of 5,491**: 8 have no trade IDs, and **16 with trade
+  targets remain** — 12 jewel-color socket options and 4 multi-placeholder
+  wind-chance lines. Suite 798 tests.
+
 ### Filter/parser diff findings after 1.1.15 (open)
 
 - ~~EE2 replaces any matching source with its pseudo filter, including a single

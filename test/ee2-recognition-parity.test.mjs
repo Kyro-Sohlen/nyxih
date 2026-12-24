@@ -1118,6 +1118,44 @@ test('fixed-value and additional-count wording aliases resolve with their numeri
   assert.deepEqual(arrows.values, [2]);
 });
 
+test('three multi-placeholder unique wordings resolve to their official stat templates', () => {
+  const index = buildIndex([
+    {
+      id: 'explicit',
+      entries: [
+        {
+          id: 'explicit.stat_1955786041',
+          text: "Has # to # Physical damage, # to # per Boss's Face Broken"
+        },
+        {
+          id: 'explicit.stat_331648983',
+          text: 'When you Reload, triggers Gemini Surge to alternately\ngain # Cold Surge or # Fire Surge'
+        },
+        {
+          id: 'explicit.stat_3069759106',
+          text: 'Gain Guard equal to Current Runic Ward for # seconds when Effect ends'
+        }
+      ]
+    }
+  ]).byText;
+  const resolve = (text) => {
+    const mod = { text, type: 'explicit' };
+    const hit = resolveMod(mod, index, 'explicit', { game: 'poe2', exactOnly: true });
+    return { hit, mod };
+  };
+  const facebreaker = resolve("Has 7 to 15 Fire damage, 2 to 4 per Boss's Face Broken");
+  assert.equal(facebreaker.hit?.id, 'explicit.stat_1955786041');
+  const reload = resolve(
+    'When you Reload, triggers Gemini Surge to alternately\ngain 2 Cold Surges or 3 Fire Surges'
+  );
+  assert.equal(reload.hit?.id, 'explicit.stat_331648983');
+  const guard = resolve(
+    'Gain Guard equal to 25% of Current Runic Ward for 5 seconds when Effect ends'
+  );
+  assert.equal(guard.hit?.id, 'explicit.stat_3069759106');
+  assert.deepEqual(guard.mod.values, [5], 'only the seconds placeholder survives the official template');
+});
+
 test('advanced Grants Skill lines stay as skill modifiers and become filters', async () => {
   const raw = [
     'Item Class: Wands',

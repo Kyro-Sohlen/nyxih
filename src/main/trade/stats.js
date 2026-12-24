@@ -358,6 +358,25 @@ function wordedValueStat(text) {
       return { text: to.replace(/#/g, String(amount)), value: amount };
     }
   }
+  if (/^Has \d+(?:\.\d+)? to \d+(?:\.\d+)? Fire damage, \d+(?:\.\d+)? to \d+(?:\.\d+)? per Boss's Face Broken$/i.test(value)) {
+    return { text: value.replace(/Fire damage/i, 'Physical damage') };
+  }
+  if (
+    /^When you Reload, triggers Gemini Surge to alternately\s+gain \d+ Cold Surges or \d+ Fire Surges$/i.test(
+      value
+    )
+  ) {
+    return { text: value.replace(/\bSurges\b/g, 'Surge') };
+  }
+  const guard = /^Gain Guard equal to \d+(?:\.\d+)?% of Current Runic Ward for (\d+(?:\.\d+)?) seconds when Effect ends$/i.exec(
+    value
+  );
+  if (guard) {
+    return {
+      text: `Gain Guard equal to Current Runic Ward for ${guard[1]} seconds when Effect ends`,
+      values: [Number(guard[1])]
+    };
+  }
   return null;
 }
 
@@ -988,7 +1007,9 @@ function resolveMod(mod, index, prefer = null, options = {}) {
   if (worded) {
     const hit = chooseExact(index.get(normalizeText(worded.text)) || []);
     if (hit) {
-      if (
+      if (Array.isArray(worded.values)) {
+        mod.values = worded.values.slice();
+      } else if (
         worded.value !== undefined &&
         (!Array.isArray(mod.values) || !mod.values.length)
       ) {
