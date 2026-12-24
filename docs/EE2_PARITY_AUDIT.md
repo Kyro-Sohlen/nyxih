@@ -407,6 +407,12 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   but unticked (EE2 finalFilterTweaks). Extended the Grants Skill regression
   with a Level 12 Chaos Bolt case. Suite 805.
 
+- **Physical DPS category allow-list (pending post-1.0.1201 batch):** EE2 only
+  defaults physical DPS for axes/swords/maces, bows, warstaves, crossbows,
+  spears, flails and traps. Daggers, claws and talismans now keep the row
+  unticked (Twyzel/Obsidian Dagger regression updated); PoE1 attack staves
+  stay allowed by their warstaff tag. Suite 805.
+
 ## Open parity gaps after this audit
 
 - **PoE2 default selection — open correction (rechecked 2026-12-24):** Nyxih

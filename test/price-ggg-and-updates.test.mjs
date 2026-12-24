@@ -98,7 +98,11 @@ Ambushing Hits with this Weapon inflict Bleeding
   assert.equal(phys?.id, 'explicit.stat_1509134228');
   assert.equal(phys.enabled, false);
   assert.equal(result.filters.find((filter) => filter.id === 'weapon.dps')?.enabled, true);
-  assert.equal(result.filters.find((filter) => filter.id === 'weapon.pdps')?.enabled, true);
+  assert.equal(
+    result.filters.find((filter) => filter.id === 'weapon.pdps')?.enabled,
+    false,
+    'EE2 physical-DPS allow-list omits daggers'
+  );
   for (const id of ['weapon.aps', 'weapon.crit']) {
     assert.equal(result.filters.find((filter) => filter.id === id)?.enabled, false, id);
   }

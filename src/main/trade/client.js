@@ -477,8 +477,30 @@ function propertyFilterRows(item, { enabledIds, mins = {}, maxs = {}, ocr = fals
     : weaponDefault;
   const weaponSplitDefault =
     weaponSummaryDefault && weaponDps > 0 && Number(weapon.edps || 0) / weaponDps >= 0.15;
+  const physicalDpsCategory = String(
+    categoryFor(item.itemClass, item.visceraSlot, game) || ''
+  );
+  const physicalDpsImportant =
+    new Set([
+    'weapon.oneaxe',
+    'weapon.twoaxe',
+    'weapon.onesword',
+    'weapon.twosword',
+    'weapon.onemace',
+    'weapon.twomace',
+    'weapon.bow',
+    'weapon.warstaff',
+    'weapon.crossbow',
+    'weapon.spear',
+    'weapon.flail',
+      'weapon.trap'
+    ]).has(physicalDpsCategory) ||
+    // PoE1 attack staves share the printed class "Staves" with caster staves;
+    // the base's warstaff tag is what lifts them into EE2's allow-list.
+    (game === 'poe1' && weaponFamily === 'attackWeapon' && physicalDpsCategory === 'weapon.staff');
   const weaponPhysicalDefault =
     weaponFamily !== 'casterWeapon' &&
+    physicalDpsImportant &&
     weaponSummaryDefault &&
     weaponDps > 0 &&
     Number(weapon.pdps || 0) / weaponDps >= 0.67;
