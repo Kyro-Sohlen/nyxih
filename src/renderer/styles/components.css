@@ -127,6 +127,22 @@
   background: var(--button-bg-active);
 }
 
+/* Rich themes can supply a bevel layer without changing the base button
+   contract: every other theme resolves these to none. */
+.btn-primary,
+.btn-brass {
+  background-image: var(--button-image, none);
+  box-shadow: var(--button-shadow, none);
+}
+
+.btn-primary:hover,
+.btn-primary:active,
+.btn-brass:hover,
+.btn-brass:active {
+  background-image: var(--button-image, none);
+  box-shadow: var(--button-shadow, none);
+}
+
 .btn[disabled] {
   opacity: 0.45;
   cursor: default;

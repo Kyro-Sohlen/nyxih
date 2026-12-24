@@ -192,6 +192,7 @@ const {
   canonicalStatKey,
   serverSortPayload,
   sortListings,
+  statSortKey,
   statFiltersForMods
 } = window.NyxihSearchSort;
 const { modAffixes, modHoverText, listedAgo, artSizeFor } = window.NyxihSearchCard;
@@ -304,6 +305,7 @@ const state = {
   sortKey: '',
   sortDir: -1,
   sortModKey: '',
+  sortModStatId: '',
   lastPayloadKey: '',
   importedQuery: null,
   lastSearchPayload: null,
@@ -1831,7 +1833,8 @@ async function requestServerSort(sortKey) {
 }
 
 async function serverSortByKey(deepKey) {
-  const sortKey = SERVER_SORT_KEYS[deepKey];
+  const direct = String(deepKey || '').startsWith('stat.') ? String(deepKey) : '';
+  const sortKey = SERVER_SORT_KEYS[deepKey] || direct;
   if (!sortKey) return false;
   const requestSeq = ++sortRequestSeq;
   // A sort click often lands while Search or an import is still in flight.
@@ -1866,7 +1869,7 @@ async function serverSortByKey(deepKey) {
     stopSearchActivity('sort');
     state.lastResult = result;
     if (!state.importedQuery?.queryBody && state.lastSearchPayload) {
-      const nextSort = serverSortPayload(state.sortKey, state.sortDir);
+      const nextSort = serverSortPayload(state.sortKey, state.sortDir, state.sortModStatId);
       if (nextSort) state.lastSearchPayload = { ...state.lastSearchPayload, ...nextSort };
     }
     return true;
@@ -1936,7 +1939,7 @@ async function openRapidBuy() {
         state.lastSearchPayload ||
         {
           ...payloadState(),
-          ...(serverSortPayload(state.sortKey, state.sortDir) || {})
+          ...(serverSortPayload(state.sortKey, state.sortDir, state.sortModStatId) || {})
         };
       source = {
         type: 'filters',
@@ -1979,15 +1982,34 @@ function renderResults(result) {
   const rest = state.liveHitIds.size
     ? source.filter((listing) => !state.liveHitIds.has(listing.id))
     : source;
+  // GGG's price order uses each currency's trade value (not the raw amount),
+  // and a stat sort uses the trade stat's numeric value. Re-sorting those
+  // server-ordered rows with the lightweight local heuristics would corrupt
+  // the order, so preserve the server order as returned.
+  const serverIndexedSort =
+    state.sortKey === 'price' ||
+    (state.sortKey === 'mod' && Boolean(state.sortModStatId));
   const listings = [
     ...liveNew,
-    ...sortListings(rest, {
-      sortKey: state.sortKey,
-      sortDir: state.sortDir,
-      sortModKey: state.sortModKey
-    })
+    ...(serverIndexedSort
+      ? rest
+      : sortListings(rest, {
+          sortKey: state.sortKey,
+          sortDir: state.sortDir,
+          sortModKey: state.sortModKey
+        }))
   ];
   state.lastOrdered = listings;
+  const priceSortButton = document.getElementById('sort-price');
+  if (priceSortButton) {
+    const active = state.sortKey === 'price';
+    priceSortButton.classList.toggle('is-on', active);
+    priceSortButton.setAttribute('aria-pressed', String(active));
+    priceSortButton.textContent = active ? `Price ${state.sortDir < 0 ? '↓' : '↑'}` : 'Price';
+    priceSortButton.title = active
+      ? `Sorted by price ${state.sortDir < 0 ? 'high to low' : 'low to high'} across all results`
+      : 'Sort all results by price';
+  }
   const clearIgnored = document.getElementById('clear-ignored');
   if (clearIgnored) {
     clearIgnored.hidden = state.ignoredAccounts.size === 0;
@@ -2084,7 +2106,7 @@ function renderResults(result) {
       const hoverText = modHoverText(mod);
       const titleText = `${origin}${hoverText ? ` · ${hoverText}` : ''} · Click to sort`;
       const abyssClass = label === 'desecrated' ? ' ggg-mod-desecrated' : '';
-      return `<button class="ggg-mod is-sortable ${active ? 'is-sorted' : ''} ${newGroup ? 'ggg-mod-new-group' : ''}${abyssClass}" type="button" data-mod-key="${esc(mod.key)}" title="${esc(titleText)}">
+      return `<button class="ggg-mod is-sortable ${active ? 'is-sorted' : ''} ${newGroup ? 'ggg-mod-new-group' : ''}${abyssClass}" type="button" data-mod-key="${esc(mod.key)}" data-mod-stat-id="${esc(mod.statId || '')}" title="${esc(titleText)}">
         <span class="ggg-mod-tier">
           <span class="ggg-tier-base">${baseTier}</span>
           ${hoverTier ? `<span class="ggg-tier-hover">${hoverTier}</span>` : ''}
@@ -2243,6 +2265,7 @@ function renderResults(result) {
         state.sortKey = key;
         state.sortDir = -1;
         state.sortModKey = '';
+        state.sortModStatId = '';
       }
       state.liveHitIds.clear();
       const deepKey = canonicalStatKey(key.startsWith('prop:') ? key.slice(5) : key);
@@ -2260,19 +2283,27 @@ function renderResults(result) {
     });
   });
     resultsEl.querySelectorAll('[data-mod-key]').forEach((button) => {
-      button.addEventListener('click', () => {
+      button.addEventListener('click', async () => {
         sortRequestSeq += 1;
         const key = button.dataset.modKey;
-      if (state.sortKey === 'mod' && state.sortModKey === key) state.sortDir *= -1;
-      else {
-        state.sortKey = 'mod';
-        state.sortModKey = key;
-        state.sortDir = -1;
-      }
-      state.liveHitIds.clear();
-      renderResults();
+        const statId = button.dataset.modStatId || '';
+        if (state.sortKey === 'mod' && state.sortModKey === key) state.sortDir *= -1;
+        else {
+          state.sortKey = 'mod';
+          state.sortModKey = key;
+          state.sortDir = -1;
+        }
+        state.sortModStatId = statId;
+        state.liveHitIds.clear();
+        renderResults();
+        if (!statId) return;
+        try {
+          if (await serverSortByKey(statSortKey(statId))) renderResults();
+        } catch (error) {
+          note(error?.message || 'Server sort failed.');
+        }
+      });
     });
-  });
   resultsEl.querySelectorAll('[data-item-stats-index]').forEach((button) => {
     button.addEventListener('click', (event) => {
       event.stopPropagation();
@@ -3503,7 +3534,7 @@ async function runSearch(options = {}) {
   try {
     const requestPayload = {
       ...payloadState(),
-      ...(serverSortPayload(state.sortKey, state.sortDir) || {})
+      ...(serverSortPayload(state.sortKey, state.sortDir, state.sortModStatId) || {})
     };
     const result = await window.nyxih.tradeSearchRun(requestPayload);
     if (!result || result.ok === false) {
@@ -4028,6 +4059,22 @@ document.getElementById('open-trade').addEventListener('click', () => {
 });
 document.getElementById('open-rapid-buy')?.addEventListener('click', () => {
   void openRapidBuy();
+});
+document.getElementById('sort-price')?.addEventListener('click', async () => {
+  if (state.sortKey === 'price') state.sortDir *= -1;
+  else {
+    state.sortKey = 'price';
+    state.sortDir = 1;
+    state.sortModKey = '';
+    state.sortModStatId = '';
+  }
+  state.liveHitIds.clear();
+  renderResults();
+  try {
+    if (await serverSortByKey('price')) renderResults();
+  } catch (error) {
+    note(error?.message || 'Server sort failed.');
+  }
 });
 searchActivityClose?.addEventListener('click', () => {
   clearSearchError();

@@ -64,10 +64,11 @@ test('stat text normalisation matches listing keys to trade metadata', () => {
   assert.equal(findStatIdForModKey(META, 'unknown stat'), null);
 });
 
-test('server sort keys use the stat domain-qualified id, never a stat.* prefix', () => {
-  assert.equal(statSortKey('explicit.stat_387439868'), 'explicit.stat_387439868');
-  assert.equal(statSortKey('rune.stat_123'), 'rune.stat_123');
-  assert.equal(statSortKey('explicit.stat_387439868').startsWith('stat.'), false);
+test('server sort keys use the trade2 stat.<domain-qualified id> column and support price', () => {
+  assert.equal(statSortKey('explicit.stat_387439868'), 'stat.explicit.stat_387439868');
+  assert.equal(statSortKey('stat.explicit.stat_387439868'), 'stat.explicit.stat_387439868');
+  assert.equal(statSortKey('rune.stat_123'), 'stat.rune.stat_123');
+  assert.equal(statSortKey(''), '');
   assert.equal(canonicalStatKey('attacks-per-second'), 'aps');
   assert.equal(canonicalStatKey('critical-hit-chance'), 'crit');
   assert.equal(canonicalStatKey('energy-shield'), 'energyShield');
@@ -81,7 +82,19 @@ test('server sort keys use the stat domain-qualified id, never a stat.* prefix',
     sortKey: 'pdps',
     sortDirection: 'asc'
   });
+  assert.deepEqual(serverSortPayload('price', 1), {
+    sortKey: 'price',
+    sortDirection: 'asc'
+  });
+  assert.deepEqual(serverSortPayload('price', -1), {
+    sortKey: 'price',
+    sortDirection: 'desc'
+  });
   assert.equal(serverSortPayload('mod', -1), null);
+  assert.deepEqual(serverSortPayload('mod', -1, 'explicit.stat_387439868'), {
+    sortKey: 'stat.explicit.stat_387439868',
+    sortDirection: 'desc'
+  });
 });
 
 test('Filter by Item Stats maps every unique item modifier to a presence filter', () => {
@@ -231,11 +244,12 @@ test('the search window loads the helpers and no longer calls undefined sort fun
   assert.match(source, /window\.NyxihSearchSort/);
   assert.doesNotMatch(source, /function normalizeStatText\s*\(/);
   assert.doesNotMatch(source, /function canonicalStatKey\s*\(/);
-  assert.doesNotMatch(source, /sortKey:\s*`stat\.\$\{statId\}`/);
-  assert.doesNotMatch(source, /serverSortByModifier/);
-  assert.doesNotMatch(source, /statSortKey\(statId\)/);
+  assert.match(source, /data-mod-stat-id/);
+  assert.match(source, /serverSortByKey\(statSortKey\(statId\)\)/);
   assert.match(source, /renderResults\(\);\s*[\s\S]{0,220}serverSortByKey/);
-  assert.match(source, /serverSortPayload\(state\.sortKey, state\.sortDir\)/);
+  assert.match(source, /serverSortPayload\(state\.sortKey, state\.sortDir, state\.sortModStatId\)/);
+  assert.match(html, /id="sort-price"/);
+  assert.match(source, /serverSortByKey\('price'\)/);
   assert.match(source, /sortRequestSeq/);
   assert.match(
     source,

@@ -198,6 +198,11 @@
 /* Results-row controls: Search / Clear / filters toggle / Save search. */
 .results-head { flex-wrap: wrap; max-width: none; margin-left: 0; margin-right: 0; padding-left: 14px; padding-right: 14px; }
 .results-head .btn { margin-left: 0; }
+.results-head #sort-price.is-on {
+  border-color: var(--highlight-line);
+  color: var(--highlight-bright);
+  background: var(--highlight-soft);
+}
 .results-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; flex-wrap: wrap; }
 .search-main.filters-collapsed .stat-filter-block { display: none; }
 .search-main.filters-collapsed .results-head { margin-top: 0; border-top: 0; padding-top: 10px; }

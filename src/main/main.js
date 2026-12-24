@@ -7177,7 +7177,7 @@ let priceTrapOk = false;
           close.height <= 34.5 &&
           Math.abs(close.cx - state.close.glyph.cx) <= 1 &&
           Math.abs(close.cy - state.close.glyph.cy) <= 1 &&
-          ['rgb(154, 161, 171)', 'rgb(133, 141, 146)'].includes(state.close.color) &&
+          ['rgb(154, 161, 171)', 'rgb(133, 141, 146)', 'rgb(165, 154, 128)'].includes(state.close.color) &&
           state.close.background === 'rgba(0, 0, 0, 0)' &&
           state.close.border === 'rgba(0, 0, 0, 0)' &&
           state.topbarPaddingRight === '52px' &&
@@ -9373,7 +9373,8 @@ let priceTrapOk = false;
       return sorted[0]?.id === 'b' && statId === 'explicit.stat_test';
     })()`);
     searchCardOk = await searchWindow.webContents.executeJavaScript(`(async () => {
-      window.serverSortByKey = async () => false;
+      const sortCalls = [];
+      window.serverSortByKey = async (key) => { sortCalls.push(key); return false; };
       window.serverSortByModifier = async () => false;
       const tokenColor = (name) => {
         const probe = document.createElement('span');
@@ -9423,6 +9424,7 @@ let priceTrapOk = false;
           {
             text: phys + '% increased Physical Damage',
             key: '#% increased Physical Damage',
+            statId: 'explicit.stat_test_physical',
             label: 'explicit',
             type: 'explicit',
             affixes: [{ name: 'Heavy', tier: 'P8', level: 8, magnitudes: [{ min: '15', max: '19' }] }]
@@ -9470,9 +9472,12 @@ let priceTrapOk = false;
       const physicsRow = card?.querySelector('[data-mod-key="Adds # to # Physical Damage"]');
       const accuracyRow = card?.querySelector('[data-mod-key="+# to Accuracy Rating"]');
       return before === 'dread skewer,kraken song' &&
-        modDesc === 'kraken song,dread skewer' &&
+        modDesc === 'dread skewer,kraken song' &&
         modAsc === 'dread skewer,kraken song' &&
         dpsDesc === 'kraken song,dread skewer' &&
+        sortCalls[0] === 'stat.explicit.stat_test_physical' &&
+        sortCalls[2] === 'dps' &&
+        document.getElementById('sort-price')?.getAttribute('aria-pressed') === 'false' &&
         document.getElementById('query-status').value === 'securable' &&
         layout.split(' ').length === 3 &&
         !!card.querySelector('.ggg-item .result-icon-frame') &&

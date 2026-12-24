@@ -290,29 +290,33 @@
     {
       id: 'weathered',
       label: 'Weathered Stone',
-      description: 'Weathered charcoal, warm stone text and restrained bronze.',
+      description: 'Warm soot-brown surfaces, gold-edged controls and parchment text.',
       mode: 'dark',
-      bg: '#111316',
-      panel: '#1b1d20',
-      elevated: '#292b2e',
-      input: '#141619',
-      top: '#292b2e',
-      bottom: '#0c0e11',
-      rail: '#0f1114',
-      brandWell: '#222529',
-      text: '#aca89d',
-      muted: '#858d92',
-      faint: '#6c7378',
-      title: '#d0c8b5',
-      button: '#686b6d',
-      buttonText: '#f4efe4',
-      highlight: '#95835d',
-      good: '#8ca58e',
-      warn: '#c29a63',
-      danger: '#bd7e78',
-      stroke: '#2d3033',
-      strokeStrong: '#454648',
-      glow2: '#858d92'
+      bg: '#0a0a0a',
+      panel: '#15120e',
+      elevated: '#231c12',
+      input: '#0b0a08',
+      top: '#2b2114',
+      bottom: '#080808',
+      rail: '#0a0908',
+      brandWell: '#241c11',
+      text: '#d5c8a7',
+      muted: '#a59a80',
+      faint: '#7c745c',
+      title: '#ecdbb5',
+      button: '#3b2a17',
+      buttonText: '#f2e2bd',
+      highlight: '#c58a3f',
+      good: '#8fa87e',
+      warn: '#d4a157',
+      danger: '#c37d6a',
+      stroke: '#3c2d19',
+      strokeStrong: '#ad5e1c',
+      buttonLine: '#6e421c',
+      buttonLineStrong: '#ad5e1c',
+      buttonImage: 'linear-gradient(180deg, rgba(245, 220, 172, 0.16), rgba(120, 72, 28, 0.08) 48%, rgba(0, 0, 0, 0.18))',
+      buttonShadow: 'inset 0 1px 0 rgba(248, 225, 176, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.42), 0 1px 2px rgba(0, 0, 0, 0.35)',
+      glow2: '#5a3a1b'
     },
     {
       id: 'blue',
@@ -611,6 +615,8 @@
     const buttonFg = spec.buttonText || contrastInk(button);
     const buttonHover = light ? mixHex(button, '#000000', 0.1) : mixHex(button, '#ffffff', 0.1);
     const buttonActive = light ? mixHex(button, '#000000', 0.2) : mixHex(button, '#000000', 0.16);
+    const buttonLine = spec.buttonLine || rgba(button, light ? 0.42 : 0.38);
+    const buttonLineStrong = spec.buttonLineStrong || rgba(button, light ? 0.72 : 0.58);
     const highlight = spec.highlight;
     const highlightBright = light ? mixHex(highlight, '#000000', 0.12) : mixHex(highlight, '#ffffff', 0.18);
     const railText = spec.railText || '#dedbd4';
@@ -704,8 +710,10 @@
       '--button-fg': buttonFg,
       '--button-soft': rgba(button, light ? 0.13 : 0.16),
       '--button-soft-hover': rgba(button, light ? 0.2 : 0.24),
-      '--button-line': rgba(button, light ? 0.42 : 0.38),
-      '--button-line-strong': rgba(button, light ? 0.72 : 0.58),
+      '--button-line': buttonLine,
+      '--button-line-strong': buttonLineStrong,
+      '--button-image': spec.buttonImage || 'none',
+      '--button-shadow': spec.buttonShadow || 'none',
       '--rail-bg': spec.rail,
       '--rail-text': railText,
       '--rail-muted': railMuted,

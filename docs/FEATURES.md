@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1212 (2026-12-24)
+**Status:** current as of 1.0.1213 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1213 highlights (2026-12-24)
+
+- **Weathered Stone refined from the in-game market palette:** near-black soot background (`#0a0a0a`), warm brown panels (`#15120e` / elevated `#231c12`), parchment text (`#d5c8a7`, headings `#ecdbb5`), muted gold-grey (`#a59a80`), warm accent (`#c58a3f`), bronze-gold borders (`#ad5e1c`) and dark brown beveled buttons (`#3b2a17` with `#f2e2bd`). Button sheen/inset layers and gradients are theme tokens; item, rarity, modifier and tier colours remain unchanged. Nyxih Blue remains selectable.
+- **Server-wide Trade Search sorting:** a **Price** button sorts the full result set by price ascending/descending. Clicking a modifier row sends GGG's `stat.<domain-qualified-id>` sort column so the whole search is re-queried, with local sorting kept only as the fallback when a result has no stat id.
 
 ## 1.0.1212 highlights (2026-12-24)
 

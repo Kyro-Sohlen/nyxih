@@ -14,6 +14,7 @@
 
   // Trade API sort keys used by the official site / PoE Overlay.
   const SERVER_SORT_KEYS = {
+    price: 'price',
     evasion: 'ev',
     armour: 'ar',
     energyShield: 'es',
@@ -96,13 +97,21 @@
 
   /**
    * Translate a result-column sort into the trade API's sorted re-query payload.
-   * A local-only sort (a modifier row) returns null so the server keeps its
-   * default price order. Physical DPS must be sent as `pdps` even when the
-   * clicked column was the weapon's `Physical DPS` property row.
+   * A modifier row carries the item's domain-qualified trade stat id, which
+   * the trade API accepts as `stat.<id>` for a real server-side sort. Without
+   * an id (old listings / text without stat metadata) the modifier sort stays
+   * local and this returns null. Physical DPS must be sent as `pdps` even when
+   * the clicked column was the weapon's `Physical DPS` property row.
    */
-  function serverSortPayload(sortKey, sortDir) {
+  function serverSortPayload(sortKey, sortDir, statId = '') {
     const key = String(sortKey || '');
     if (!key) return null;
+    if (key === 'mod' && statId) {
+      return {
+        sortKey: statSortKey(statId),
+        sortDirection: Number(sortDir) < 0 ? 'desc' : 'asc'
+      };
+    }
     const deepKey = canonicalStatKey(key.startsWith('prop:') ? key.slice(5) : key);
     const serverKey = SERVER_SORT_KEYS[deepKey];
     if (!serverKey) return null;
@@ -113,12 +122,14 @@
   }
 
   /**
-   * Legacy stat-key normaliser. Individual-stat ordering is done locally:
-   * GGG rejects stat IDs like `explicit.stat_...` as server sort short keys
-   * ("Unknown short key"), so the search window never sends them.
+   * The trade API's stat sort column is `stat.<domain-qualified stat id>`
+   * (for example `stat.explicit.stat_1062208444`). Verified against trade2:
+   * `stat.nonsense` is rejected as an invalid stat; the prefixed id sorts the
+   * whole result set, not just the fetched page.
    */
   function statSortKey(statId) {
-    return String(statId || '').trim();
+    const id = String(statId || '').trim().replace(/^stat\./, '');
+    return id ? `stat.${id}` : '';
   }
 
   function modSortValue(listing, key) {

@@ -1050,20 +1050,24 @@ check(
   'basic/Lesser rune stats must stay unticked in default queries; high-tier runes/soul cores remain eligible; explicit defaults are Tier 1-2 only'
 );
 check(
-  'Trade Search stat ordering works: defined helpers and instant local reorder (no server stat sort)',
+  'Trade Search ordering uses server-side stat and price sorts with local fallback helpers',
   read('src/renderer/search.html').includes('./js/search-sort.js') &&
     read('src/renderer/search.html').indexOf('./js/search-sort.js') <
       read('src/renderer/search.html').indexOf('./js/search.js') &&
     read('src/renderer/js/search.js').includes('window.NyxihSearchSort') &&
     read('src/renderer/js/search.js').includes('serverSortByModifier') === false &&
-    read('src/renderer/js/search.js').includes('`stat.${statId}`') === false &&
+    read('src/renderer/js/search.js').includes('data-mod-stat-id') &&
+    read('src/renderer/js/search.js').includes('serverSortByKey(statSortKey(statId))') &&
+    read('src/renderer/search.html').includes('id="sort-price"') &&
+    read('src/renderer/js/search.js').includes("serverSortByKey('price')") &&
     read('src/renderer/js/search-sort.js').includes('function normalizeStatText') &&
     read('src/renderer/js/search-sort.js').includes('function canonicalStatKey') &&
     read('src/renderer/js/search-sort.js').includes('function statSortKey') &&
+    read('src/renderer/js/search-sort.js').includes('stat.${id}') &&
     read('src/renderer/js/search-sort.js').includes('function sortListings') &&
-    read('test/search-sort.test.mjs').includes('server sort keys use the stat domain-qualified id') &&
+    read('test/search-sort.test.mjs').includes('stat.<domain-qualified id> column and support price') &&
     read('test/search-sort.test.mjs').includes('sortListings reorders by stats, modifiers, properties and item level'),
-  'the missing normalizeStatText/canonicalStatKey helpers caused every stat click to throw before reordering; restore them and keep individual-stat ordering local because GGG rejects stat ID sort short keys'
+  'modifier clicks must send GGG the prefixed domain-qualified stat column for a server-wide sort, price sorting must use the price column, and list rows without a stat id must still fall back to local ordering'
 );
 check(
   'Trade Search cards match GGG: unframed art left, tooltip middle, trade panel right, hover affix tier/ranges',

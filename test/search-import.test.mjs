@@ -359,3 +359,13 @@ test('inactive Trade stat rows stay in the saved group but are sent disabled', (
   assert.equal(filters[1].disabled, false, 'active numeric stat remains enabled');
   assert.equal(filters[2].disabled, true, 'inactive option stat is kept but disabled');
 });
+
+test('buildBody sends server-wide price and domain-qualified stat sort columns', () => {
+  const price = buildBody({ sortKey: 'price', sortDirection: 'asc' }, { filters: [] });
+  assert.deepEqual(price.sort, { price: 'asc' });
+  const stat = buildBody(
+    { sortKey: 'stat.explicit.stat_1062208444', sortDirection: 'desc' },
+    { filters: [] }
+  );
+  assert.deepEqual(stat.sort, { 'stat.explicit.stat_1062208444': 'desc' });
+});

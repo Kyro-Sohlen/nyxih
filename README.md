@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1213
+
+Released 2026-12-24.
+
+- **Weathered Stone, retuned from the in-game market:** soot-black and warm brown surfaces, parchment text, gold-edged beveled buttons and bronze highlights, with matching gradients.
+- **Trade Search sorting:** sort all results by price from cheapest or most expensive first, and click a modifier to sort the whole search by that stat instead of only the loaded page.
+
 ## Status: 1.0.1212
 
 Released 2026-12-24.

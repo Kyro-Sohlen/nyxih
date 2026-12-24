@@ -1,5 +1,32 @@
 # Changelog
 
+## Release 1.0.1213 — market palette and server-wide trade sorting
+
+- **Weathered Stone palette retuned from the in-game market view:** `#0a0a0a`
+  soot background, `#15120e` panels, `#231c12` elevated panels, `#d5c8a7` body
+  text, `#ecdbb5` headings, `#a59a80` muted text, `#c58a3f` accent,
+  `#3c2d19`/`#ad5e1c` borders. Primary buttons are dark leather brown
+  `#3b2a17` with parchment `#f2e2bd` text, bronze-gold border tokens
+  (`#6e421c` / `#ad5e1c`) and optional theme token layers
+  `--button-image`/`--button-shadow` for the top sheen and inset bevel.
+  Warm soot/amber shell gradients replace the flat neutral-grey version.
+  Theme chrome only; item/rarity/mod/tier tokens remain unchanged.
+- **Trade Search price sorting:** new Price control in the Listings header
+  sorts server-wide ascending or descending via the trade2 `price` column.
+  Server order is preserved (no local raw-amount resort, which is wrong across
+  currencies).
+- **Trade Search modifier sorting is now server-wide:** mod rows carry the
+  fetched trade stat id (`data-mod-stat-id`), and clicking one re-queries with
+  the trade2 sort column `stat.<domain-qualified stat id>` (verified live:
+  `explicit.stat_1062208444` returns descending values 136…69; an invalid
+  stat is rejected by trade2). Clicking again toggles direction. The original
+  local sort remains the fallback when a listing lacks a stat id; rows for a
+  server-backed stat are not locally re-sorted afterwards.
+- **Verification:** 828/828 tests; overlay audit 129; source smoke `SMOKE_OK`
+  with Weathered Stone (96 captures, 0 renderer errors, price 219/58 ms).
+  `git diff --check` clean.
+- **Release record:** pending CI and published asset verification.
+
 ## Release 1.0.1212 — Weathered Stone default theme
 
 - **New official default theme:** **Weathered Stone** uses a 85/10/5 mix:
