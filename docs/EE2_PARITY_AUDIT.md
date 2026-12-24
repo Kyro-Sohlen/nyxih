@@ -315,6 +315,11 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   stat explicit.stat_1526933524 is an unvalued OR alternative like APT's
   `{empty_if_100}`. Other APT merges (fractional/recovery transforms beyond
   this case, flag/poison conversions) remain open.
+  APT's `en/stats.ndjson` currently has 16 resolver groups: 11 `percent-merge`
+  and 5 `flag-merge` (plus `trivial-merge`/`select` groups). After this one
+  case, 10 percent-merges and all 5 flag-merges remain unported; examples
+  include curse-on-hit chances, flask/frenzy charge chances, Maximum Effect of
+  Shock, and Fire Burst on Hit.
 - APT unique preset classification (Variant/fixedStats and hiding non-corrupted
   unique implicits) is only partially ported: the implicit hiding landed in the
   1.0.1202 batch; the Variant/fixedStats row classification remains
