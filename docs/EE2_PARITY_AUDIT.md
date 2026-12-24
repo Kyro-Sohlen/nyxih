@@ -363,6 +363,14 @@ without the flag merge.
   `Sublime Vision`, `The Balance of Terror`, `The First Crest`, `Twisted Wish`,
   `Vorana's March`, `Watcher's Eye`). The selector must look these up by the
   parsed item name rather than relying only on the unique DB join.
+  Selector integration (post-1.0.1203 main): for metadata-known PoE1 uniques
+  with >3 visible rows, explicit rows whose stat text is absent from fixedStats
+  are now ticked and fixedStats-listed explicit rows stay unticked (optionized
+  rows and the <=3 visible-row rule stay enabled). Zana's Ingenuity regression:
+  5 ticked → **3 ticked** (Attack Speed, cannot be Penetrated, Unaffected by
+  Burning Ground); fixed max ES and all-resistances stay unticked. Still open:
+  uniques without fixedStats metadata (generation-based Variant detection),
+  NotComparable/Foulborn/Vestigial tagging.
 
 - **APT total Chaos Resistance (1.1.19):** in PoE1 a single explicit, implicit
   or hybrid Chaos Resistance source now resolves to

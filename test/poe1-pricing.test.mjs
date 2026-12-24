@@ -478,7 +478,7 @@ const dbFile = path.join(process.cwd(), 'data', 'poe1', 'db', 'nyxih-poe1.sqlite
 const canPreview = fs.existsSync(statsFile) && fs.existsSync(dbFile);
 
 test(
-  'unique price check hides the ordinary base implicit but marks the remaining choice-pool lines',
+  'unique price check hides the ordinary base implicit and ticks only fixedStats-excluded rows',
   { skip: canPreview ? false : 'requires the local trade-stat cache and PoE1 matrix DB' },
   async () => {
     const result = await priceCheck({
@@ -491,7 +491,7 @@ test(
     assert.equal(result.ok, true);
     assert.equal(result.item.name, "Zana's Ingenuity");
     assert.equal(result.filters.length, 6);
-    assert.equal(result.filters.filter((filter) => filter.enabled).length, 5);
+    assert.equal(result.filters.filter((filter) => filter.enabled).length, 3);
     assert.equal(
       result.filters.find((filter) => filter.implicit)?.enabled,
       false,
@@ -501,6 +501,18 @@ test(
     const burning = result.filters.find((filter) => filter.id === 'explicit.stat_1643688236');
     assert.ok(penetration, 'Elemental Resistances cannot be Penetrated is present');
     assert.ok(burning, 'Unaffected by Burning Ground is present');
+    assert.equal(penetration.enabled, true, 'non-fixed explicit row is enabled by the unique preset');
+    assert.equal(burning.enabled, true, 'non-fixed explicit row is enabled by the unique preset');
+    assert.equal(
+      result.filters.find((filter) => filter.id === 'explicit.stat_2482852589').enabled,
+      false,
+      'fixedStats-listed maximum Energy Shield stays on the explicit default'
+    );
+    assert.equal(
+      result.filters.find((filter) => filter.id === 'explicit.stat_2901986750').enabled,
+      false,
+      'fixedStats-listed all-resistances stays on the explicit default'
+    );
     assert.equal(penetration.min, null);
     assert.equal(burning.min, null);
   }

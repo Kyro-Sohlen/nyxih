@@ -2241,7 +2241,39 @@ function selectUniqueDefaultIds(grouped, item = {}, { isBaseImplicit = () => fal
         )
       : grouped;
     if (visible.length <= 3) return visible.map(groupKey);
-    return selectRareDefaultIds(visible, item, { isBaseImplicit, includeImplicit: false });
+    const selected = new Set(
+      selectRareDefaultIds(visible, item, { isBaseImplicit, includeImplicit: false })
+    );
+    // APT tags every non-fixed unique explicit row Variant and enables it.
+    // Rows named by the unique's fixedStats allow-list keep the ordinary
+    // explicit default (unticked). Only metadata-known uniques take this path.
+    if (item.game === 'poe1') {
+      let fixedStats = null;
+      try {
+        fixedStats = require('../../../data/poe1/apt-unique-fixed-stats.json').uniques[item.name];
+      } catch {
+        /* metadata is optional */
+      }
+      if (Array.isArray(fixedStats)) {
+        const fixed = new Set(fixedStats.map((text) => normalizeText(text)));
+        for (const group of visible) {
+          const mods = group.mods || [];
+          const explicitOnly =
+            mods.length > 0 &&
+            mods.every(
+              (mod) =>
+                mod.type === 'explicit' &&
+                mod.sourceType !== 'fractured' &&
+                !/^corrupted/i.test(String(mod.label || ''))
+            );
+          if (!explicitOnly || String(group.id || '').includes('|')) continue;
+          const key = groupKey(group);
+          if (fixed.has(normalizeText(group.text || ''))) selected.delete(key);
+          else selected.add(key);
+        }
+      }
+    }
+    return [...selected];
   }
   if (grouped.length <= 3) return grouped.map(groupKey);
   return selectRareDefaultIds(grouped, item, { isBaseImplicit, includeImplicit: true });
