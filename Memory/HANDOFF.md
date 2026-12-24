@@ -1,10 +1,10 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-24 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.1204** — release commit **`72847fee`**, tag **`v1.0.1204`**; CI **51508877917** succeeded.
-**Published assets:** setup **183,303,776 bytes**, portable **166,801,431 bytes**, blockmap **192,787**, latest.yml 348; setup SHA-512 `JrCJX5QwggBKpIpFLk5j2qwPhA8AxduhV6LxX5H+/3PJBbVD/uwAOgoLvkujsmmFVL5ojabL5pUfe9BcYj/pFA==` matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1204>.
-**Installed app:** **1.0.1204.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, local setup **183,288,724 bytes**. Fresh-profile installed smoke passed `SMOKE_OK`, `rendererErrors: []`; state restored.
-**Post-release main:** no pending code changes beyond the 1.0.1204 release. Known remaining gap: preset-aware PoE2 roll-default policy.
+**Current published release:** **Nyxih 1.0.1205** — release commit **`4679799c`**, tag **`v1.0.1205`**; CI **51510881194** succeeded.
+**Published assets:** setup **183,303,955 bytes**, portable **166,799,625 bytes**, blockmap **192,831**, latest.yml 348; setup SHA-512 `JWFXP4jJtaHqmkHHwz8puvVZRJtNXOeq0H3FvVvKRL7P65yDaceMy693wX6w7XRmvyX7x8P3ee5TGXy170sNOA==` matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1205>.
+**Installed app:** **1.0.1205.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, local setup **183,288,985 bytes**. Fresh-profile installed smoke passed `SMOKE_OK`, `rendererErrors: []`; state restored.
+**Post-release main:** no pending unreleased code changes; tests 819. Known remaining gap: corrupted-unique roll formula edge cases.
 
 **Shipped in 1.0.1202 (previous pending notes, now released):** `8ebfb07e` resolves the last 16 targetable matcher strings — 12 jewel-color wordings → `explicit.stat_853326030`, 4 Wind chance variants → `explicit.stat_1555892157`; probe now 8 unresolved of 5,491, all 8 have no trade IDs. Suite **800/800**. `wordedValueStat` is now exported for tests.
 `4a8d354e` APT unique implicit hiding: non-corrupted PoE1 uniques leave ordinary implicit-only groups unticked (Zana 5/6 enabled); corrupted uniques and unique jewels keep implicits. Variant/fixedStats classification remains open. Suite 800.

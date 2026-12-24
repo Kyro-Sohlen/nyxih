@@ -12,6 +12,16 @@
   formula; perfect rolls stay exact and corrupted handling remains special.
 - Updated old 5% expectations and added range-width/pseudo regressions.
 - **Tests:** suite **819/819 passing**.
+- **Release record:** release commit **`4679799c`**; tag **`v1.0.1205`**; CI run
+  [51510881194](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51510881194)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1205>.
+  Assets: setup **183,303,955 bytes** SHA-512
+  `JWFXP4jJtaHqmkHHwz8puvVZRJtNXOeq0H3FvVvKRL7P65yDaceMy693wX6w7XRmvyX7x8P3ee5TGXy170sNOA==`
+  (matches latest.yml), portable **166,799,625 bytes**, blockmap **192,831**
+  bytes. Neutral notes published.
+- **Installed verification:** local setup **183,288,985 bytes** installed
+  1.0.1205.0; fresh-profile installed smoke passed `SMOKE_OK`,
+  `rendererErrors: []`; original state restored.
 
 ## Release 1.0.1204 — APT unique fixedStats preset classification
 
