@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1207 (2026-12-24)
+**Status:** current as of 1.0.1208 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1208 highlights (2026-12-24)
+
+- Sign-aware step-floored Relax −10% for negative/discrete stats; double-negation guard for polarity wording aliases. Tests 822.
 
 ## 1.0.1207 highlights (2026-12-24)
 

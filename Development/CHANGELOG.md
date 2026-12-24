@@ -1,5 +1,16 @@
 # Changelog
 
+## Release 1.0.1208 — sign-aware Relax and double-negation guard
+
+- **Relax −10%:** no longer skips negative minima; lowers positive values toward
+  zero and negative values farther from zero, floored on the filter's step so
+  discrete tiers actually widen. Live Surround query: min -3 → 2 listings,
+  relaxed min -4 → 3 listings.
+- **Double-negation guard:** only direct semantic inversions replace the
+  printed roll sign; 42 reduced→increased wording aliases stay on
+  `group.negated` once. Regression added.
+- **Tests:** suite **822/822 passing**.
+
 ## Release 1.0.1207 — signed Surround wording and clearable max bounds
 
 - **Fixed:** negated worded mods now replace the parser’s positive printed

@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1208
+
+Released 2026-12-24.
+
+- **Signed-stat Relax fix:** negative/discrete thresholds now relax in the permissive direction and floor to the next step. Guarded 42 polarity aliases against double negation. Tests 822/822.
+
 ## Status: 1.0.1207
 
 Released 2026-12-24.
