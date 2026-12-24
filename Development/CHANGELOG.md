@@ -15,7 +15,20 @@
   `drawTreeArtTexturedQuad` path. 3_29 atlas remains for node/mastery art.
   Source capture (`poe1-tree-pob-legacy-png.png`) now matches PoB's single
   curved line look and arcs meet nodes.
-- **Verification:** pending final smoke/CI/release record.
+- **Verification:** 829/829 tests; overlay 129; notes checker OK; diff clean.
+  Source smoke `SMOKE_OK` (96 captures, 0 errors, price 253/50 ms); installed
+  smoke passed on retry `SMOKE_OK` (96 captures, 0 errors, price 245/47 ms;
+  first bare-metal attempt hit the known transient lens-focus-poll flake).
+- **Release record:** release commit **`f3ad020a`**; tag **`v1.0.1220`**; CI
+  run [51648396607](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51648396607)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1220>.
+  Assets: setup **190,516,385 bytes** SHA-512
+  `XJ1SDTCMgpfe+c8RJpUmFHeTgWRU1h3UAIfjUFoVG4YDH44Bko+EH6G+QY6567eyjhMX9xRSfVeLmyB0UOBN8Q==`
+  (matches latest.yml), portable **173,944,963 bytes**, blockmap **199,317**
+  bytes, latest.yml 348. Player-facing notes published.
+- **State:** installed 1.0.1220.0; restored `weathered` / `showLens=false`;
+  Regex byte-identical; app running. The source screenshot was genuinely
+  different because 1.0.1220 had not been installed yet when the user saw it.
 
 ## Release 1.0.1219 — PoE1 connector hotfix (reverts wrong 1.0.1218 mapping)
 
