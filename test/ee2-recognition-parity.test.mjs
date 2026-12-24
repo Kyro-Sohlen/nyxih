@@ -834,6 +834,55 @@ test('weapon/armour/flask/tablet context selectors pick EE2-exact duplicate stat
   assert.equal(resolve('Has 3 Charm Slots', { itemClass: 'Rings' }), 'explicit.stat_1416292992');
 });
 
+test('APT weapon/armour/tincture select contexts choose the exact duplicate instead of OR-merging', () => {
+  const pairs = [
+    ['#% chance to Impale Enemies on Hit with Attacks', '725880290', '3739863694', '10% chance to Impale Enemies on Hit with Attacks'],
+    ['#% chance to Intimidate Enemies for 4 seconds on Hit', '2089652545', '78985352', '10% chance to Intimidate Enemies for 4 seconds on Hit'],
+    ['#% chance to Poison on Hit', '3885634897', '795138349', '10% chance to Poison on Hit'],
+    ['#% of Physical Attack Damage Leeched as Life', '55876295', '3593843976', '1% of Physical Attack Damage Leeched as Life'],
+    ['#% of Physical Attack Damage Leeched as Mana', '669069897', '3237948413', '1% of Physical Attack Damage Leeched as Mana'],
+    ['Adds # to # Chaos Damage', '2223678961', '3531280422', 'Adds 1 to 2 Chaos Damage'],
+    ['Adds # to # Cold Damage', '1037193709', '2387423236', 'Adds 1 to 2 Cold Damage'],
+    ['Adds # to # Fire Damage', '709508406', '321077055', 'Adds 1 to 2 Fire Damage'],
+    ['Adds # to # Lightning Damage', '3336890334', '1334060246', 'Adds 1 to 2 Lightning Damage'],
+    ['Adds # to # Physical Damage', '1940865751', '960081730', 'Adds 1 to 2 Physical Damage']
+  ];
+  const entries = [];
+  for (const [text, weaponId, otherId] of pairs) {
+    entries.push({ id: `explicit.stat_${weaponId}`, text }, { id: `explicit.stat_${otherId}`, text });
+  }
+  for (const [text, armourId, otherId] of [
+    ['#% increased Armour', '1062208444', '2866361420'],
+    ['#% increased Evasion Rating', '124859000', '2106365538']
+  ]) {
+    entries.push({ id: `explicit.stat_${armourId}`, text }, { id: `explicit.stat_${otherId}`, text });
+  }
+  entries.push(
+    { id: 'explicit.stat_239144', text: '#% increased Cooldown Recovery Rate' },
+    { id: 'explicit.stat_1004011302', text: '#% increased Cooldown Recovery Rate' },
+    { id: 'explicit.stat_3529940209', text: '#% increased effect' },
+    { id: 'explicit.stat_2448920197', text: '#% increased effect' }
+  );
+  const index = buildIndex([{ id: 'explicit', entries }]).byText;
+  const resolve = (text, itemClass) =>
+    resolveMod({ text, type: 'explicit' }, index, 'explicit', {
+      game: 'poe1',
+      itemClass
+    })?.id;
+  for (const [text, weaponId, otherId, sample] of pairs) {
+    assert.equal(resolve(sample, 'Wands'), `explicit.stat_${weaponId}`, `${text}: weapon`);
+    assert.equal(resolve(sample, 'Rings'), `explicit.stat_${otherId}`, `${text}: non-weapon`);
+  }
+  assert.equal(resolve('20% increased Armour', 'Body Armours'), 'explicit.stat_1062208444');
+  assert.equal(resolve('20% increased Armour', 'Rings'), 'explicit.stat_2866361420');
+  assert.equal(resolve('20% increased Evasion Rating', 'Helmets'), 'explicit.stat_124859000');
+  assert.equal(resolve('20% increased Evasion Rating', 'Rings'), 'explicit.stat_2106365538');
+  assert.equal(resolve('20% increased Cooldown Recovery Rate', 'Tinctures'), 'explicit.stat_239144');
+  assert.equal(resolve('20% increased Cooldown Recovery Rate', 'Rings'), 'explicit.stat_1004011302');
+  assert.equal(resolve('20% increased effect', 'Tinctures'), 'explicit.stat_3529940209');
+  assert.equal(resolve('20% increased effect', 'Rings'), 'explicit.stat_2448920197');
+});
+
 test('PoE2 tablet, Tower Augmentation and class-qualified duration selectors use official texts', () => {
   const entries = [
     { id: 'explicit.stat_1256719186', text: '#% increased Duration (Flask)' },

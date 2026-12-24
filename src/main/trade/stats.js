@@ -700,7 +700,17 @@ function contextualStatHash(text, options = {}) {
     '#% increased attack speed': ['210067635', '681332047'],
     '# to accuracy rating': ['691932474', '803737631'],
     '# to all attributes': ['2897413282', '1379411836'],
-    '#% increased critical hit chance': ['2375316951', '587431675']
+    '#% increased critical hit chance': ['2375316951', '587431675'],
+    '#% chance to impale enemies on hit with attacks': ['725880290', '3739863694'],
+    '#% chance to intimidate enemies for # seconds on hit': ['2089652545', '78985352'],
+    '#% chance to poison on hit': ['3885634897', '795138349'],
+    '#% of physical attack damage leeched as life': ['55876295', '3593843976'],
+    '#% of physical attack damage leeched as mana': ['669069897', '3237948413'],
+    'adds # to # chaos damage': ['2223678961', '3531280422'],
+    'adds # to # cold damage': ['1037193709', '2387423236'],
+    'adds # to # fire damage': ['709508406', '321077055'],
+    'adds # to # lightning damage': ['3336890334', '1334060246'],
+    'adds # to # physical damage': ['1940865751', '960081730']
   };
   if (weaponTwins[normalized]) return weaponTwins[normalized][weaponClass ? 0 : 1];
   const armourClass =
@@ -709,13 +719,21 @@ function contextualStatHash(text, options = {}) {
     '# to armour': ['3484657501', '809229260'],
     '# to evasion rating': ['53045048', '2144192055'],
     '# to maximum energy shield': ['4052037485', '3489782002'],
-    '#% increased block chance': ['2481353198', '4147897060']
+    '#% increased block chance': ['2481353198', '4147897060'],
+    '#% increased armour': ['1062208444', '2866361420'],
+    '#% increased evasion rating': ['124859000', '2106365538']
   };
   if (armourTwins[normalized]) return armourTwins[normalized][armourClass ? 0 : 1];
   if (normalized === '#% increased duration') {
     if (/flasks?$/i.test(classText)) return '1256719186';
     if (/^charms?$/i.test(classText)) return '2541588185';
     return null;
+  }
+  if (normalized === '#% increased cooldown recovery rate') {
+    return /^tinctures?$/i.test(classText) ? '239144' : '1004011302';
+  }
+  if (normalized === '#% increased effect') {
+    return /^tinctures?$/i.test(classText) ? '3529940209' : '2448920197';
   }
   if (normalized === 'map contains an additional essence') {
     return /overseer tablet/i.test(String(options.baseType || '')) ? '2162684861' : '395808938';

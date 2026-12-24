@@ -493,6 +493,15 @@ without the flag merge.
   Lightning Bolt/Blink/Decompose Grants Skill). Same-text IDs outside those
   groups still OR-merge rather than choosing an arbitrary ID; a conflicting
   unique-data matrix hint no longer overrides a context selector.
+- **APT weapon/armour/tincture select contexts (post-1.0.1202):** added the
+  remaining high-volume class-exact selectors: Impale, Intimidate, Poison on
+  Hit, life/mana physical attack leech, all five Added Damage weapon twins,
+  `#% increased Armour`, `#% increased Evasion Rating`, and the Tincture-only
+  Cooldown Recovery/increased Effect twins. Verified against the real PoE1
+  cache under the actual `preferLocalStat` path. Still OR-merged: the three
+  rare low-volume selectors for Heist Equipment / Sanctum Relic / Tincture
+  distinct wording (Time before Lockdown, Guards take increased Damage,
+  Melee Strike Skills splash).
 - **Advanced matcher strings and complete worded values.** The no-context
   matcher probe now resolves every one of the 5,483 strings that have a trade
   target; the 8 left have no trade stat IDs. Nyxih also handles trailing
