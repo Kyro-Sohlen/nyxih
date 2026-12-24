@@ -2254,23 +2254,24 @@ function selectUniqueDefaultIds(grouped, item = {}, { isBaseImplicit = () => fal
       } catch {
         /* metadata is optional */
       }
-      if (Array.isArray(fixedStats)) {
-        const fixed = new Set(fixedStats.map((text) => normalizeText(text)));
-        for (const group of visible) {
-          const mods = group.mods || [];
-          const explicitOnly =
-            mods.length > 0 &&
-            mods.every(
-              (mod) =>
-                mod.type === 'explicit' &&
-                mod.sourceType !== 'fractured' &&
-                !/^corrupted/i.test(String(mod.label || ''))
-            );
-          if (!explicitOnly || String(group.id || '').includes('|')) continue;
-          const key = groupKey(group);
-          if (fixed.has(normalizeText(group.text || ''))) selected.delete(key);
-          else selected.add(key);
-        }
+      // No fixedStats metadata means APT has no allow-list for this unique;
+      // its prefix/suffix-generated explicit rows all become Variant and tick.
+      if (!Array.isArray(fixedStats)) fixedStats = [];
+      const fixed = new Set(fixedStats.map((text) => normalizeText(text)));
+      for (const group of visible) {
+        const mods = group.mods || [];
+        const explicitOnly =
+          mods.length > 0 &&
+          mods.every(
+            (mod) =>
+              mod.type === 'explicit' &&
+              mod.sourceType !== 'fractured' &&
+              !/^corrupted/i.test(String(mod.label || ''))
+          );
+        if (!explicitOnly || String(group.id || '').includes('|')) continue;
+        const key = groupKey(group);
+        if (fixed.has(normalizeText(group.text || ''))) selected.delete(key);
+        else selected.add(key);
       }
     }
     return [...selected];
@@ -6788,6 +6789,7 @@ module.exports = {
   defaultEnabledIds,
   defaultRuneAllowed,
   selectRareDefaultIds,
+  selectUniqueDefaultIds,
   archetypeFor,
   uniqueDefaultMin,
   corruptedUniqueDefaultMax,

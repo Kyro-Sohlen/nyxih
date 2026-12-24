@@ -8,6 +8,7 @@ const {
   defaultRuneAllowed,
   defaultEnabledIds,
   selectRareDefaultIds,
+  selectUniqueDefaultIds,
   propertyFilterRows,
   augmentUniquePropertyBounds
 } = require('../src/main/trade/client.js');
@@ -361,6 +362,25 @@ test('PoE2 pseudo-preset defaults leave crafted, desecrated and ordinary explici
   assert.equal(selected.has(crafted.key || crafted.id), false);
   assert.equal(selected.has(desecrated.key || desecrated.id), false);
   assert.equal(selected.has(explicit.key || explicit.id), false);
+});
+
+test('metadata-less PoE1 uniques tick all explicit rows when more than three are visible', () => {
+  const groups = [
+    group('u-a', '+# to maximum Life', { tier: 6, roll: 80 }),
+    group('u-b', '+#% to Fire Resistance', { tier: 5, roll: 30 }),
+    group('u-c', '+#% to Cold Resistance', { tier: 4, roll: 30 }),
+    group('u-d', '+#% to Lightning Resistance', { tier: 3, roll: 30 })
+  ];
+  const item = {
+    game: 'poe1',
+    rarity: 'unique',
+    name: 'Test Metadata-less Unique',
+    itemClass: 'Rings'
+  };
+  assert.deepEqual(
+    new Set(selectUniqueDefaultIds(groups, item)),
+    new Set(['u-a', 'u-b', 'u-c', 'u-d'])
+  );
 });
 
 test('movement speed pseudo defaults on except when its only source is implicit', () => {

@@ -368,9 +368,12 @@ without the flag merge.
   are now ticked and fixedStats-listed explicit rows stay unticked (optionized
   rows and the <=3 visible-row rule stay enabled). Zana's Ingenuity regression:
   5 ticked → **3 ticked** (Attack Speed, cannot be Penetrated, Unaffected by
-  Burning Ground); fixed max ES and all-resistances stay unticked. Still open:
-  uniques without fixedStats metadata (generation-based Variant detection),
-  NotComparable/Foulborn/Vestigial tagging.
+  Burning Ground); fixed max ES and all-resistances stay unticked. Uniques
+  without fixedStats metadata now also take the APT path: with no allow-list,
+  their explicit only groups are all ticked when >3 visible rows (matching
+  APT's generated prefix/suffix → Variant → enabled rule). Still open:
+  NotComparable/Foulborn/Vestigial tagging and exact validation of which
+  non-fixed explicit rows APT would treat as having no generation metadata.
 
 - **APT total Chaos Resistance (1.1.19):** in PoE1 a single explicit, implicit
   or hybrid Chaos Resistance source now resolves to
