@@ -4,7 +4,22 @@
 
 - **Jewel sockets only said “Large Jewel Socket / Allocated”.** `wireTreeArt` now attaches each parsed jewel's raw text to its socket entry; `showTreeTip` inserts `treeJewelTooltipHtml(raw)` below the socket header. It shows rarity, jewel name, base type and all meaningful raw mods/property lines (skips Rarity/IDs/Item Level/Implicits; strips `{crafted}`). Live hover verified all 8 Hexblast dot sockets: Blight Joy, Thread of Hope, Empyrean Solace, Impossible Escape, The Light of Meaning, Watcher's Eye, Soul Wound, Chimeric Wound.
 - **Tree summary boxes removed:** the last screenshot's `5 mastery selections` and `Tree 3_29` `.pb-pill` borders/backgrounds were the heavy graphics. They are plain text now with a `·` separator. Added source assertions for tooltip parsing and no `.pb-pill` in `treeSummaryHtml`.
-- **Verification:** 830 tests (prior run), targeted tests and source hover; full gates/smoke pending.
+- **Verification:** 830/830 tests; overlay 129; notes checker OK; diff clean.
+  Live pointer hover on all 8 Hexblast dot sockets confirmed jewel details in
+  the tooltip; source summary has zero `.pb-pill` children. Source smoke
+  `SMOKE_OK` on retry (96 captures, 0 errors, price 315/50 ms; first run hit
+  an unrelated PoE1 price-check timeout). Installed smoke `SMOKE_OK` on third
+  attempt (96 captures, 0 errors, price 262/66 ms; first two hit known
+  navigation-hotkey / lens-focus timing flakes).
+- **Release record:** release commit **`1c8a4082`**; tag **`v1.0.1224`**; CI
+  run [51666175391](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51666175391)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1224>.
+  Assets: setup **191,001,892 bytes** SHA-512
+  `FhMpmMuzZbSwDh6/yR7w9Grve18kAH/vJM1JlcS5gI/gZhMYfjmJhWH4B2rri4wbcbQIUCPo8OfNPptvZ9xWbw==`
+  (matches latest.yml), portable **174,428,980 bytes**, blockmap **200,150**
+  bytes, latest.yml 348. Player-facing notes published.
+- **State:** installed 1.0.1224.0; restored clean pre-smoke state
+  (`weathered`, `showLens=false`); app running.
 
 ## Release 1.0.1223 — ascendancy medallion scale + PoE1 cluster-jewel subgraphs
 
