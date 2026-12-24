@@ -17,7 +17,23 @@
   (open: single-source pseudo aggregation, extra non-EE2 pseudo rules, missing
   per-element resistance pseudos, optionized same-text OR merge, rare/magic
   roll defaults, new PoE2 property labels, classless Meta Skill Gems).
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **789/789**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 **9517/9517**, PoE1 **18459/18459**, zero gaps; matcher
+  probe **27 unresolved** (8 without trade IDs, 19 with targets).
+- **Release record:** release commit **`36d2adfb`**; tag **`v1.1.15`**; CI run
+  [51478305567](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51478305567)
+  succeeded; release published 2026-12-24 01:06:25 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.15>. Assets: setup
+  **183,144,928 bytes** SHA-512
+  `vzSE9q2LJRSfgtDsZ6ydkVEBN3oraw3V49nkMrGB3nq/LDImO9lTpLqPPrQ6qp2RPeUi4tJ4S+Qt1MjSzd7nqg==`
+  (matches latest.yml), portable **166,663,651 bytes**, blockmap **192,404**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,129,956 bytes** installed
+  1.1.15.0; packaged client.js, item-parser.js and alias JSON byte-match.
+  Fresh-profile smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, 0
+  renderer errors, Price 253/48 ms; state restored Regex 2 files and settings
+  byte-identical. No full parity claim.
 
 ## Release 1.1.14 — wording follow-up and tablet widening check
 

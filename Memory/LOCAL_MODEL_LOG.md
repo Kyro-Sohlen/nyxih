@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-24 — Release 1.1.15: tablet clamp correction, Grants Skill filters
+- **Task / why:** Round 3 — finish wording pass, correct prior tablet behavior after filter diff, parse Grants Skill in advanced text.
+- **Changed:** client.js tablet default now one-sided better clamp (min=roll for positive, max only for negative); item-parser.js keeps headerless Grants Skill lines as skill mods; positive alias JSON adds charge-use; docs/audit records 6 filter diff findings + parser findings (property labels + classless meta gem open); tests updated (tablet min max), new Grants Skill regression.
+- **Verified:** 789/789 tests, audit 129/129, validate 2/31, live 9517/9517 + 18459/18459 zero gaps; CI 51478305567 success; setup 183,144,928 SHA matches latest.yml, portable 166,663,651, blockmap 192,404; local 183,129,956 installed 1.1.15.0; packaged client/item-parser/aliases match; smoke first try `SMOKE_OK`, rendererErrors [], Price 253/48 ms; state restored.
+- **Commit / push:** release **`36d2adfb`**, tag **`v1.1.15`**, pushed; record follows.
+- **Open next:** 27 unresolved wordings (8 no trade ids, 19 targets); open filter/parser gaps above (single-source pseudos, per-element res, optionized OR, roll defaults, Spirit/Block chance/Runic Ward/Reload Time, classless meta gems); APT audit still not started; deeper tablet live.
+
 ## 2026-12-24 — Release 1.1.14: wording follow-up and tablet widening check
 - **Task / why:** Round 2 of wording closure and user-requested live tablet verification.
 - **Changed:** positive alias JSON grew 146→155 (+9 exact wind/opening-blow/flask/luck templates). No code changes to stats resolver. Live tablet checks only (no code).

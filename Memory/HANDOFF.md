@@ -1,9 +1,17 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.1.14** — published 2026-12-24 00:46:34 UTC; release commit **`b2c082fe`**, annotated tag **`v1.1.14`**. CI run **51475358959** succeeded.
-**Published assets:** `Nyxih-1.1.14-setup.exe` **183,144,635 bytes**, `Nyxih-1.1.14-portable.exe` **166,659,812 bytes**, blockmap 192,474, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.14>.
-**Installed app:** **1.1.14.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.14-setup.exe` (183,129,640 bytes). Fresh-profile smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 278/50 ms; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.1.15** — published 2026-12-24 01:06:25 UTC; release commit **`36d2adfb`**, annotated tag **`v1.1.15`**. CI run **51478305567** succeeded.
+**Published assets:** `Nyxih-1.1.15-setup.exe` **183,144,928 bytes**, `Nyxih-1.1.15-portable.exe` **166,663,651 bytes**, blockmap 192,404, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.15>.
+**Installed app:** **1.1.15.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.15-setup.exe` (183,129,956 bytes). Fresh-profile smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 253/48 ms; state restored, Regex byte-identical.
+
+## 2026-12-24 — Release 1.1.15: tablet clamp correction, Grants Skill filters
+
+- **Critical correction:** 1.1.12's two-sided tablet roll clamp was wrong. EE2 searchInRange=0 sets value=value default, then filterFillMinMax keeps only the better side. Nyxih positive tablet modifiers now send min=printed roll, max=null; negative roll max clamp only. Test expects 26/18 min and null max. Allows better rolls to match (26 sample accepts 27–35).
+- **Grants Skill restored:** item-parser.js previously skipped headerless Grants Skill lines when advanced; now keeps them as type 'skill'. Real advanced wand sample maps `Grants Skill: Level 20 Chaos Bolt` to enabled `skill.chaosbolt` min20; new test. This may make other advanced items include grant filters.
+- Added final charge-use alias → matcher probe 27 unresolved (8 no trade ids, 19 targets).
+- **Round-3 filter/parser diff findings recorded in docs/EE2_PARITY_AUDIT.md**: open single-source pseudo aggregation (EE2 replaces single source too), Nyxih extra attack speed/phys pseudo rules EE2 has commented out, missing per-element resistance pseudos, same-text optionized OR-merge vs EE2 parsed option, rare/magic 5%/exact high-roll defaults vs EE2 2% band rule, unrecognized PoE2 Spirit/Block chance/Runic Ward/Reload Time property labels, classless Meta Skill Gem loses level/category.
+- **Verified:** 789/789 tests, audit 129/129, validate 2/31 warnings, live 9517/9517 + 18459/18459 zero gaps; CI 51478305567 success; setup 183,144,928 hash matches latest.yml; local 183,129,956 installed 1.1.15.0; packaged client/item-parser/aliases match; smoke first try `SMOKE_OK`, 0 renderer errors; state restored.
 
 ## 2026-12-24 — Release 1.1.14: wording follow-up and tablet widening check
 
