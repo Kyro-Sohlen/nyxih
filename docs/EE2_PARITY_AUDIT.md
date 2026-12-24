@@ -353,6 +353,10 @@ without the flag merge.
   enabling is not simply EE2's <=3 visible-row rule. The existing Nyxih
   unique selector is still the old visible-window/exact selection and needs a
   larger careful port.
+  Post-1.0.1202 data step: extracted APT's `unique.fixedStats` metadata for
+  **49** unique names into `data/poe1/apt-unique-fixed-stats.json`. This gives
+  the eventual selector the fixed-stat allow-list without adding an APT
+  runtime dependency.
 
 - **APT total Chaos Resistance (1.1.19):** in PoE1 a single explicit, implicit
   or hybrid Chaos Resistance source now resolves to
