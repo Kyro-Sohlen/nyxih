@@ -735,4 +735,5 @@ Regression coverage is in `test/ee2-recognition-parity.test.mjs`.
 
 Nyxih **1.0.1210** shipped this fix with integer-rounded derived bounds
 (release commit `8162d480`, tag `v1.0.1210`, CI `51600939967`). The decimal
-correction followed in **1.0.1211**.
+correction followed in **1.0.1211** (release commit `40eae74c`, tag
+`v1.0.1211`, CI `51606556103`).

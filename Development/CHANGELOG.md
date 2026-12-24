@@ -15,7 +15,20 @@
   explained skips); full combined audit clean (12,064 cases, 11,835
   compared/clean, 229 explained skips, zero mismatches); overlay 129;
   `validate:data` 2 valid / 31 known warnings; `git diff --check` clean.
-- **Release record:** pending CI and published asset verification.
+- **Release record:** release commit **`40eae74c`**; tag **`v1.0.1211`**; CI
+  run [51606556103](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51606556103)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1211>.
+  Assets: setup **183,367,695 bytes** SHA-512
+  `UUTjMYhc5tjgw9mOrJc0f3UesAu09Jt2SZjnhoADhz209qsgEoCQuqjJSc7iP8oHbINzYTBYnhBvI8OGMUsL/A==`
+  (matches latest.yml), portable **166,849,722 bytes**, blockmap **192,977**
+  bytes, latest.yml 348. Player-facing notes published; all release URLs
+  returned HTTP 200.
+- **Installed verification:** downloaded CI setup (183,367,695 bytes) installed
+  1.0.1211.0; packaged core files match source ignoring checkout line endings.
+  Source smoke passed `SMOKE_OK` (95 captures, 0 renderer errors, price
+  239/77 ms); installed smoke passed `SMOKE_OK` on retry after a transient
+  Builds-import timing miss (95 captures, 0 renderer errors, price 231/56 ms).
+  State restored; Regex files byte-identical; app running on 1.0.1211.
 
 ## Release 1.0.1210 — Vaal-altered corrupted unique numeric stats
 

@@ -13,6 +13,11 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Released Nyxih 1.0.1211
+- Decimal-precision Vaal range correction: the 1.0.1210 helper rounded derived bounds to integers, which missed stats whose fractional rolls are valid (user: `3.4` seconds, Leech `5.75%`, base `1` can become `0.8`/`1.2`). `poe2VaalFixedRollBounds` now uses unrounded 0.78–1.22x bounds. Corrupted Biting Gale -8 has bounds -12.2..-7.8/min -9; Lose 1 row now appears with 0.78..1.22. Tests updated.
+- Release commit `40eae74c`, tag `v1.0.1211`, CI `51606556103` success; setup 183,367,695 (SHA-512 matches latest.yml), portable 166,849,722, blockmap 192,977, latest.yml 348; all URLs 200; minimal notes published.
+- Gates: 826/826 tests, combined differential 12,064 cases / 11,835 clean / 229 explained skips / 0 mismatches, overlay 129, validate 2 valid + 31 known warnings, diff check clean. Source smoke `SMOKE_OK` (95 captures, 0 renderer errors, 239/77 ms). Installed smoke first attempt hit transient Builds-import timing miss; after restoring state and retrying, `SMOKE_OK` (95 captures, 0 renderer errors, 231/56 ms), installed remains 1.0.1211.0; state restored, Regex byte-identical, app running.
+
 ## 2026-12-24 — Released Nyxih 1.0.1210
 - Release commit `8162d480`, tag `v1.0.1210`, CI `51600939967` success. Setup 183,367,476 (SHA-512 matches latest.yml), portable 166,848,569, blockmap 193,091, latest.yml 348 at <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1210>; all URLs 200, minimal player notes published.
 - Gates: 826/826 tests, combined differential 12,064 cases / 11,835 clean / 229 explained skips / 0 mismatches, overlay 129, validate 2 valid + 31 known warnings, notes checker ok, diff check clean. Source smoke and installed smoke both `SMOKE_OK`, 95 captures, 0 renderer errors (price 241/64 ms source, 287/73 ms installed); state restored, Regex byte-identical, app running on 1.0.1210.
