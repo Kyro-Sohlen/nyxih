@@ -10,6 +10,16 @@
   printed roll sign; 42 reduced→increased wording aliases stay on
   `group.negated` once. Regression added.
 - **Tests:** suite **822/822 passing**.
+- **Release record:** release commit **`ea81733e`**; tag **`v1.0.1208`**; CI run
+  [51518798750](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51518798750)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1208>.
+  Assets: setup **183,304,868 bytes** SHA-512
+  `SBpDcAFyW6dfIaKaSpg/jGN5U0J86n6pxV3/VGMW/Itj0Kfaa+6QVWU/jBZvNjqdTiROzx80MOQ4nj1cg4oRKw==`
+  (matches latest.yml), portable **166,800,164 bytes**, blockmap **192,830**
+  bytes. Neutral notes published.
+- **Installed verification:** local setup **183,289,877 bytes** installed
+  1.0.1208.0; fresh-profile installed smoke passed `SMOKE_OK`,
+  `rendererErrors: []`; state restored.
 
 ## Release 1.0.1207 — signed Surround wording and clearable max bounds
 
