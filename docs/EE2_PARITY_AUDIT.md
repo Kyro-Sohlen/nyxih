@@ -498,10 +498,16 @@ without the flag merge.
   Hit, life/mana physical attack leech, all five Added Damage weapon twins,
   `#% increased Armour`, `#% increased Evasion Rating`, and the Tincture-only
   Cooldown Recovery/increased Effect twins. Verified against the real PoE1
-  cache under the actual `preferLocalStat` path. Still OR-merged: the three
-  rare low-volume selectors for Heist Equipment / Sanctum Relic / Tincture
-  distinct wording (Time before Lockdown, Guards take increased Damage,
-  Melee Strike Skills splash).
+  cache under the actual `preferLocalStat` path. Also added the cross-family
+  APT select choices: Heist Equipment → explicit.stat_2435922859 for
+  `#% increased time before Lockdown` (other items → enchant.stat_429193272),
+  and Sanctum Relics → sanctum.stat_408585189 for `Guards take #% increased
+  Damage` (other items → explicit.stat_873692616). Explicit requests may now
+  accept a unique context-selected ID from another trade family; the
+  all-same-family Grants Skill path and source-specific crafted/desecrated
+  rules remain intact. Still open: the Tincture-only Melee Strike Skills
+  splash wording, whose APT short matcher (value 0) points at a differently
+  worded official stat (`..., with #% reduced Area of Effect`).
 - **Advanced matcher strings and complete worded values.** The no-context
   matcher probe now resolves every one of the 5,483 strings that have a trade
   target; the 8 left have no trade stat IDs. Nyxih also handles trailing

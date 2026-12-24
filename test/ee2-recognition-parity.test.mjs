@@ -883,6 +883,27 @@ test('APT weapon/armour/tincture select contexts choose the exact duplicate inst
   assert.equal(resolve('20% increased effect', 'Rings'), 'explicit.stat_2448920197');
 });
 
+test('APT select contexts can choose another trade family for Heist and Sanctum items', () => {
+  const index = buildIndex([
+    {
+      id: 'explicit',
+      entries: [
+        { id: 'explicit.stat_2435922859', text: '#% increased time before Lockdown' },
+        { id: 'explicit.stat_4004160031', text: '#% increased time before Lockdown' },
+        { id: 'explicit.stat_873692616', text: 'Guards take #% increased Damage' }
+      ]
+    },
+    { id: 'enchant', entries: [{ id: 'enchant.stat_429193272', text: '#% increased time before Lockdown' }] },
+    { id: 'sanctum', entries: [{ id: 'sanctum.stat_408585189', text: 'Guards take #% increased Damage' }] }
+  ]).byText;
+  const resolve = (text, itemClass) =>
+    resolveMod({ text, type: 'explicit' }, index, 'explicit', { game: 'poe1', itemClass })?.id;
+  assert.equal(resolve('20% increased time before Lockdown', 'Heist Gear'), 'explicit.stat_2435922859');
+  assert.equal(resolve('20% increased time before Lockdown', 'Rings'), 'enchant.stat_429193272');
+  assert.equal(resolve('Guards take 20% increased Damage', 'Sanctum Relics'), 'sanctum.stat_408585189');
+  assert.equal(resolve('Guards take 20% increased Damage', 'Rings'), 'explicit.stat_873692616');
+});
+
 test('PoE2 tablet, Tower Augmentation and class-qualified duration selectors use official texts', () => {
   const entries = [
     { id: 'explicit.stat_1256719186', text: '#% increased Duration (Flask)' },

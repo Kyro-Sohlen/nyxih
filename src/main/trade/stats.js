@@ -735,6 +735,14 @@ function contextualStatHash(text, options = {}) {
   if (normalized === '#% increased effect') {
     return /^tinctures?$/i.test(classText) ? '3529940209' : '2448920197';
   }
+  if (normalized === '#% increased time before lockdown') {
+    return /^heist (?:gear|tools?|cloaks?|brooches?)$/i.test(classText)
+      ? '2435922859'
+      : '429193272';
+  }
+  if (normalized === 'guards take #% increased damage') {
+    return /relics?$/i.test(classText) ? '408585189' : '873692616';
+  }
   if (normalized === 'map contains an additional essence') {
     return /overseer tablet/i.test(String(options.baseType || '')) ? '2162684861' : '395808938';
   }
@@ -918,12 +926,29 @@ function resolveMod(mod, index, prefer = null, options = {}) {
     let hit = null;
     let resolvedByContext = false;
     if (contextHash) {
-      const contextual = candidates.find(
+      const contextualCandidates = candidates.filter(
         (entry) =>
-          (String(entry.id || '') === contextHash ||
-            String(entry.id || '').endsWith(`stat_${contextHash}`)) &&
-          (entry.type === requestedType || candidates.every((other) => other.type === entry.type))
+          String(entry.id || '') === contextHash ||
+          String(entry.id || '').endsWith(`stat_${contextHash}`)
       );
+      let contextual = contextualCandidates.find((entry) => entry.type === requestedType);
+      // APT select groups can deliberately choose another trade family for a
+      // context (Guard damage on a relic → sanctum.stat_*, non-heist
+      // Lockdown → enchant.stat_*). Accept a unique matching context ID then.
+      if (
+        !contextual &&
+        requestedType === 'explicit' &&
+        contextualCandidates.length === 1
+      ) {
+        contextual = contextualCandidates[0];
+      }
+      if (
+        !contextual &&
+        contextualCandidates.length > 0 &&
+        candidates.every((other) => other.type === contextualCandidates[0].type)
+      ) {
+        contextual = contextualCandidates[0];
+      }
       if (contextual) {
         hit = contextual;
         resolvedByContext = true;
