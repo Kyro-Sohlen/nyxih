@@ -94,6 +94,18 @@ function loadAptNegatedPolarityWordings() {
   return aptNegatedPolarityWordingsCache;
 }
 
+let ee2Poe2FallbackWordingsCache = null;
+function loadEe2Poe2FallbackWordings() {
+  if (ee2Poe2FallbackWordingsCache) return ee2Poe2FallbackWordingsCache;
+  try {
+    ee2Poe2FallbackWordingsCache =
+      require('./ee2-poe2-fallback-wordings.json').entries || {};
+  } catch {
+    ee2Poe2FallbackWordingsCache = {};
+  }
+  return ee2Poe2FallbackWordingsCache;
+}
+
 // APT uses these alternate wordings for an official stat whose text differs;
 // generic matching otherwise picks another similar line. Verified by the
 // all-APT-matcher probe (12,881 concrete matcher/type cases).
@@ -1459,6 +1471,23 @@ function resolveMod(mod, index, prefer = null, options = {}) {
         Object.keys(aptMatcher.ids).find((candidate) => aptMatcher.ids[candidate]?.length);
       const id = type ? aptMatcher.ids[type][0] : null;
       if (id) return finish({ id, text: mod.text, type, confidence: 'exact' });
+    }
+  }
+  if (options.game === 'poe2' && !options.itemClass) {
+    // Only as a context-free fallback after exact/worded resolution failed.
+    // With an item class, selecting a class-qualified twin (for example Flask
+    // vs Charm Duration) is the caller's decision, not a wording alias.
+    const alt = loadEe2Poe2FallbackWordings()[normalizeText(mod.text)];
+    if (alt) {
+      const type = alt.ids[requestedType] ? requestedType : null;
+      const id = type ? alt.ids[type] : null;
+      if (id) {
+        const worded = wordedValueStat(mod.text);
+        if (worded?.value !== undefined && (!Array.isArray(mod.values) || !mod.values.length)) {
+          mod.values = [worded.value];
+        }
+        return { id, text: alt.text, type, confidence: 'exact' };
+      }
     }
   }
   if (strictFamily) return null;
