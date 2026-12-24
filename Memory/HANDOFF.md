@@ -5,6 +5,11 @@
 **Published assets:** `Nyxih-1.1.19-setup.exe` **183,147,692 bytes**, `Nyxih-1.1.19-portable.exe` **166,665,833 bytes**, blockmap 192,416, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.19>.
 **Installed app:** **1.1.19.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.19-setup.exe` (183,132,742 bytes). Fresh-profile smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 270/49 ms; state restored, Regex byte-identical.
 
+**Unpublished pending batch (local main ahead 2, do NOT push/release per user request to batch 5–10 fixes):**
+- `4178b914` APT PoE1 roll defaults: `item.game==='poe1'` initial ranges 10% of roll; unique 10% of range width; perfect unique exact; no PoE1 T1 high-roll exact; PoE2 unchanged.
+- `0961a872` APT PoE1 pseudo preset + single-source pseudos for PoE1: ordinary PoE1 rares/magics tick only pseudo rows (life, ele res, total chaos with sole-crafted exception, uses); explicit T1–2/implicits unticked; uniques unchanged. Extended EE2 single-source pseudo list to PoE1 (single ES/all-attrs consumed). Suite 794.
+- Current source version files remain 1.1.19. Next release can be 1.1.20 when enough fixes accumulated; docs/EE2_PARITY_AUDIT already marks these pending.
+
 ## 2026-12-24 — Release 1.1.19: APT PoE1 total Chaos Resistance parity
 
 - PoE1 `alwaysAggregate` for total chaos pseudo (any source: explicit/implicit/hybrid). Previously only hybrid fire/cold/lightning + chaos aggregated. Never feeds elemental.

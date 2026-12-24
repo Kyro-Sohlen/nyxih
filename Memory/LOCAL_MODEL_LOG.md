@@ -4,6 +4,12 @@
 
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
+
+## 2026-12-24 — Pending APT PoE1 batch (no release yet)
+- User requested fewer, batched releases. Published/installed/source version remains **1.1.19**; local main ahead 2.
+- `4178b914`: APT PoE1 10% roll defaults, unique 10% range-width formula, high-roll shortcut disabled for PoE1, PoE2 unchanged. Tests 793.
+- `0961a872`: APT PoE1 pseudo preset for rare/magic (not unique); no explicit T1–2/implicit default ticks; single-source pseudo list extended to PoE1; updated ES/All-Attributes/PoE1 +level tests; tests 794.
+- Next: continue batch, no version bump/tag/push until 5–10 meaningful fixes. Docs audit marks both pending 1.1.20.
 - Include: date, task, changed files/behaviour, exact verification (or "not verified — why"), commit/push, open items.
 - Record docs-only and small jobs too. Keep entries short.
 - If changes affect current state/open items, also update `Memory/HANDOFF.md`; if a release, update `Development/CHANGELOG.md` and the coupled version files.
