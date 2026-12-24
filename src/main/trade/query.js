@@ -222,7 +222,10 @@ function buildQuery(
           (filter.id === 'explicit.stat_2894297982' && id === 'explicit.stat_3549040753') ||
           (filter.id === 'explicit.stat_3738001379' && id === 'explicit.stat_1546046884') ||
           (filter.id === 'explicit.stat_3032585258' && id === 'explicit.stat_398702949') ||
-          (filter.id === 'explicit.stat_2213584313' && id === 'explicit.stat_3967845372');
+          (filter.id === 'explicit.stat_2213584313' && id === 'explicit.stat_3967845372') ||
+          (filter.id === 'enchant.stat_636057969' && id === 'explicit.stat_2028847114') ||
+          (filter.id === 'enchant.stat_1516661546' && id === 'implicit.stat_1625819882') ||
+          (filter.id === 'explicit.stat_2839577586' && id === 'enchant.stat_942531362');
         if (emptyIf100Alt) {
           return { id, disabled: false, hide: false };
         }

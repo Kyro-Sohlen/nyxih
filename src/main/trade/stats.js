@@ -1055,6 +1055,18 @@ function resolveMod(mod, index, prefer = null, options = {}) {
         {
           plain: 'Curse Enemies with Vulnerability on Hit',
           percent: '#% chance to Curse Enemies with Vulnerability on Hit'
+        },
+        {
+          plain: 'Curse Enemies with Elemental Weakness on Hit',
+          percent: '#% chance to Curse Enemies with Elemental Weakness on Hit'
+        },
+        {
+          plain: 'Curse Enemies with Enfeeble on Hit',
+          percent: '#% chance to Curse Enemies with Enfeeble on Hit'
+        },
+        {
+          plain: 'Hits ignore Enemy Physical Damage Reduction',
+          percent: 'Hits have #% chance to ignore Enemy Physical Damage Reduction'
         }
       ].find((entry) =>
         normalizeText(mod.text) === normalizeText(entry.plain)
@@ -1064,8 +1076,10 @@ function resolveMod(mod, index, prefer = null, options = {}) {
     const hit = chooseExact(index.get(normalizeText(aptPercentFlagMerge.plain)) || []);
     if (hit) {
       if (!Array.isArray(mod.values) || !mod.values.length) mod.values = [100];
-      const pct = (index.get(normalizeText(aptPercentFlagMerge.percent)) || [])
-        .find((entry) => entry.type === hit.type);
+      const pctCandidates = index.get(normalizeText(aptPercentFlagMerge.percent)) || [];
+      const pct =
+        pctCandidates.find((entry) => entry.type === hit.type) ||
+        pctCandidates.find((entry) => entry.id !== hit.id);
       if (pct && pct.id !== hit.id) {
         return finish({
           ...pct,

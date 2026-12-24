@@ -316,13 +316,15 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   `{empty_if_100}`. Other APT merges (fractional/recovery transforms beyond
   this case, flag/poison conversions) remain open.
 APT's `en/stats.ndjson` currently has 16 resolver groups: 11 `percent-merge`
- and 5 `flag-merge` (plus `trivial-merge`/`select` groups). Five percent
-  merges are ported (Instant Recovery, chaos-poison wording, flask/frenzy
-  charge on critical strike, and Vulnerability curse on hit), each with a
-  value-100 primary and an unvalued `{empty_if_100}` alternative. Six
-  percent-merges and all 5 flag-merges remain unported; examples include
-  Elemental Weakness/Enfeeble/Flammability curse-on-hit, Maximum Effect of
-  Shock, and Fire Burst on Hit.
+and 5 `flag-merge` (plus `trivial-merge`/`select` groups). Eight percent
+merges are ported (Instant Recovery, chaos poison, flask/frenzy charge on
+critical strike, Vulnerability/Elemental Weakness/Enfeeble curse-on-hit, and
+Hits ignore Enemy Physical Damage Reduction), each with a value-100 primary
+and an unvalued `{empty_if_100}` alternative; cross-type merges pick the
+primary regardless of the flag source's family. Three percent-merges
+(Flammability and Temporal Chains curse-on-hit, Chaos Damage bypass) and all
+5 flag-merges remain unported. Flag-merge examples include Maximum Effect of
+Shock and Fire Burst on Hit.
 - APT unique preset classification (Variant/fixedStats and hiding non-corrupted
   unique implicits) is only partially ported: the implicit hiding landed in the
   1.0.1202 batch; the Variant/fixedStats row classification remains

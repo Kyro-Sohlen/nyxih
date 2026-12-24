@@ -133,6 +133,36 @@ test('APT Instant Recovery merges the percent-recovery stat at value 100', () =>
     assert.equal(merged.id, primaryId, plain);
     assert.ok(merged.alternatives.includes(altId), plain);
   }
+  for (const [plain, percent, primaryId, altId] of [
+    [
+      'Curse Enemies with Elemental Weakness on Hit',
+      '#% chance to Curse Enemies with Elemental Weakness on Hit',
+      'enchant.stat_636057969',
+      'explicit.stat_2028847114'
+    ],
+    [
+      'Curse Enemies with Enfeeble on Hit',
+      '#% chance to Curse Enemies with Enfeeble on Hit',
+      'enchant.stat_1516661546',
+      'implicit.stat_1625819882'
+    ],
+    [
+      'Hits ignore Enemy Physical Damage Reduction',
+      'Hits have #% chance to ignore Enemy Physical Damage Reduction',
+      'explicit.stat_2839577586',
+      'enchant.stat_942531362'
+    ]
+  ]) {
+    const mergeIndex = buildIndex([
+      { id: primaryId.split('.')[0], entries: [{ id: primaryId, text: percent }] },
+      { id: altId.split('.')[0], entries: [{ id: altId, text: plain }] }
+    ]).byText;
+    const merged = resolveMod({ text: plain, type: altId.split('.')[0] }, mergeIndex, altId.split('.')[0], {
+      game: 'poe1'
+    });
+    assert.equal(merged.id, primaryId, plain);
+    assert.ok(merged.alternatives.includes(altId), plain);
+  }
 });
 
 test('printed plural charm wording resolves the official (Global) template', () => {
