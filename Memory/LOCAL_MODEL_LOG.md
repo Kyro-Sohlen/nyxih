@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-24 — Release 1.1.14: wording follow-up and tablet widening check
+- **Task / why:** Round 2 of wording closure and user-requested live tablet verification.
+- **Changed:** positive alias JSON grew 146→155 (+9 exact wind/opening-blow/flask/luck templates). No code changes to stats resolver. Live tablet checks only (no code).
+- **Verified:** 788/788 tests, audit 129/129, validate 2/31, live 9517/9517+18459/18459 zero gaps; CI 51475358959 success; setup 183,144,635 SHA matches latest.yml, portable 166,659,812, blockmap 192,474; local 183,129,640 installed 1.1.14.0; alias JSON match; smoke first try `SMOKE_OK`, rendererErrors [], Price 278/50 ms; state restored. Live rare tablet: widen0 0, widen1 21; individual mods 3k–10k.
+- **Commit / push:** release **`b2c082fe`**, tag **`v1.1.14`**, pushed; record follows.
+- **Open next:** 28 unresolved EE2 matcher wordings (8 no trade ids, 20 targets); full parser/filter diff; APT matcher/preset/roll audit; deeper tablet live validation.
+
 ## 2026-12-24 — Release 1.1.13: second wording alias batch
 - **Task / why:** Continue closing unresolved EE2 matcher wordings from 77.
 - **Changed:** positive alias JSON grew 113→146 (+33 one-placeholder→presence templates); added 7 fixed-value mappings in stats.js wordedValueStat; added alias regressions. Live dictionary refresh 9515→9517 rebuilt DB.

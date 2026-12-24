@@ -1,9 +1,15 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.1.13** — published 2026-12-24 00:34:44 UTC; release commit **`74bf0037`**, annotated tag **`v1.1.13`**. CI run **51473399706** succeeded.
-**Published assets:** `Nyxih-1.1.13-setup.exe` **183,144,368 bytes**, `Nyxih-1.1.13-portable.exe` **166,660,306 bytes**, blockmap 192,461, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.13>.
-**Installed app:** **1.1.13.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.13-setup.exe` (183,129,394 bytes). Fresh-profile smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 243/54 ms; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.1.14** — published 2026-12-24 00:46:34 UTC; release commit **`b2c082fe`**, annotated tag **`v1.1.14`**. CI run **51475358959** succeeded.
+**Published assets:** `Nyxih-1.1.14-setup.exe` **183,144,635 bytes**, `Nyxih-1.1.14-portable.exe` **166,659,812 bytes**, blockmap 192,474, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.14>.
+**Installed app:** **1.1.14.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.14-setup.exe` (183,129,640 bytes). Fresh-profile smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 278/50 ms; state restored, Regex byte-identical.
+
+## 2026-12-24 — Release 1.1.14: wording follow-up and tablet widening check
+
+- Added 9 exact wording aliases (6 wind-ground, Opening Blows actual text with suffix, flask no-charge actual two-line text, damage-of-enemies luck). Positive alias table now 155 entries. EE2 matcher probe 37→28 unresolved; 8 no trade ids; 20 with trade targets remain (12 jewel-color options, 4 multi-placeholder wind chance lines, 4 exotic local/unique lines).
+- Live tablet check: individual rare ritual roll filters 3k–10k results; exact combined roll 0 at widen0, widen1 returns 21; confirms widening fallback.
+- **Verified:** 788/788 tests, audit 129/129, validate 2/31 warnings, live 9517/9517 + 18459/18459 zero gaps; CI 51475358959 success; setup 183,144,635 hash matches latest.yml; local 183,129,640 installed 1.1.14.0; packaged aliases match; smoke first try `SMOKE_OK`, 0 renderer errors; state restored.
 
 ## 2026-12-24 — Release 1.1.13: second wording alias batch
 

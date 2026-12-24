@@ -12,7 +12,23 @@
 - Live tablet validation: individual rare Ritual Tablet roll filters returned
   thousands; the exact combined sample returned 0 at widen 0 and **21** at
   widen level 1, confirming the explicit widening fallback.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **788/788**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 **9517/9517**, PoE1 **18459/18459**, zero gaps; matcher
+  probe **28 unresolved** (8 without trade IDs, 20 with targets).
+- **Release record:** release commit **`b2c082fe`**; tag **`v1.1.14`**; CI run
+  [51475358959](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51475358959)
+  succeeded; release published 2026-12-24 00:46:34 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.14>. Assets: setup
+  **183,144,635 bytes** SHA-512
+  `0i+0KRM7MpdkauuqGSWgtW66fRMZks81k23BdAqc+Chr27xKpD+83NJqhvQyWNgjLO3vNLSu6BOg1yeCxCcqww==`
+  (matches latest.yml), portable **166,659,812 bytes**, blockmap **192,474**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,129,640 bytes** installed
+  1.1.14.0; packaged positive wording alias JSON byte-matches. Fresh-profile
+  smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, 0 renderer errors,
+  Price 278/50 ms; state restored Regex 2 files and settings byte-identical.
+  No full parity claim.
 
 ## Release 1.1.13 — second wording alias batch
 
