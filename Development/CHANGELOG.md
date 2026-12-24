@@ -1,5 +1,17 @@
 # Changelog
 
+## Release 1.0.1218 — projective PoE1 connector rendering
+
+- **PoE1 connector art actually fixed:** re-enabled the official PoB1 `line`
+  atlas after implementing projective texture mapping (`unitSquareHomography`,
+  `drawTreeArtProjectiveQuad`). The earlier 2-triangle affine mapping
+  distorted/fragmented the curved connectors; the tessellated homography now
+  maps PoB's official `LineConnector*` and `Orbit*` sprites onto the tree.
+  Connectors remain filtered to the active ascendancy and connected curves
+  are drawn with the official art instead of the vector fallback.
+- **Verification:** 829/829 tests; live source CDP capture inspected
+  (`poe1-tree-projective-actual.png`). Final smoke/CI/release record pending.
+
 ## Release 1.0.1217 — official PoE1 mastery art and connected curves
 
 - **Official mastery art:** 3_29/3_30 node data now carries `inactiveIcon` and

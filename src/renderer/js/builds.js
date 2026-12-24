@@ -1123,7 +1123,7 @@ function treeArtFilesFor(build, manifest) {
   const files = [];
   const poe1UsedSheets = new Set([
     'background', 'normalActive', 'normalInactive', 'notableActive', 'notableInactive',
-    'keystoneActive', 'keystoneInactive', 'mastery', 'masteryInactive', 'masteryActiveSelected',
+    'keystoneActive', 'keystoneInactive', 'mastery', 'masteryInactive', 'masteryActiveSelected', 'line',
     'ascendancy', 'startNode', 'groupBackground', 'frame'
   ]);
   for (const [sheetName, sheet] of Object.entries(manifest?.sheets || {})) {
@@ -1959,7 +1959,7 @@ function wireTreeArt(build) {
     if (definition?.file) connectorImages[definition.file] = imageFor(definition.file);
   }
   let connectorRenders = isPoe1
-    ? []
+    ? buildPoe1TexturedConnectors(tree, art, allocated, imagesBySheet, mapX, mapY)
     : buildPoe2TexturedConnectors(tree, art, allocated, connectorImages, mapX, mapY);
   {
     // Hide connector quads belonging to other-class ascendancy subgraphs too;
@@ -2401,7 +2401,7 @@ function buildPoe1TexturedConnectors(tree, art, allocated, images, mapX, mapY) {
             verts[6] = tx; verts[7] = ty;
           }
           out.push({
-            image, state, from: Number(fromHash), to: Number(toHash), sprite, c: [1, 1, 0, p, 0, 0, p, 0],
+            image, state, from: Number(fromHash), to: Number(toHash), sprite, projective: true, c: [1, 1, 0, p, 0, 0, p, 0],
             verts: toMapped(verts)
           });
         }
@@ -2483,6 +2483,72 @@ function drawTreeArtTexturedQuad(ctx, image, verts, c, sourceRect = null) {
     ctx.transform(a, b, cc, dd, ee, ff);
     ctx.drawImage(image, 0, 0);
     ctx.restore();
+  }
+}
+
+function unitSquareHomography(points) {
+  const u = [0, 0, 1, 1];
+  const v = [0, 1, 1, 0];
+  const a = [];
+  for (let i = 0; i < 4; i += 1) {
+    const [x, y] = points[i];
+    a.push([u[i], v[i], 1, 0, 0, 0, -u[i] * x, -v[i] * x, x]);
+    a.push([0, 0, 0, u[i], v[i], 1, -u[i] * y, -v[i] * y, y]);
+  }
+  for (let col = 0; col < 8; col += 1) {
+    let pivot = col;
+    for (let row = col + 1; row < 8; row += 1) {
+      if (Math.abs(a[row][col]) > Math.abs(a[pivot][col])) pivot = row;
+    }
+    if (Math.abs(a[pivot][col]) < 1e-10) return null;
+    [a[col], a[pivot]] = [a[pivot], a[col]];
+    const div = a[col][col];
+    for (let j = col; j < 9; j += 1) a[col][j] /= div;
+    for (let row = 0; row < 8; row += 1) {
+      if (row === col) continue;
+      const k = a[row][col];
+      for (let j = col; j < 9; j += 1) a[row][j] -= k * a[col][j];
+    }
+  }
+  return a.map((row) => row[8]);
+}
+
+function mapUnitSquare(h, u, v) {
+  const d = h[6] * u + h[7] * v + 1;
+  return [
+    (h[0] * u + h[1] * v + h[2]) / d,
+    (h[3] * u + h[4] * v + h[5]) / d
+  ];
+}
+
+function drawTreeArtProjectiveQuad(ctx, image, verts, c, sourceRect = null, steps = 4) {
+  if (!image?.naturalWidth) return;
+  const destH = unitSquareHomography([
+    [verts[0], verts[1]], [verts[2], verts[3]], [verts[4], verts[5]], [verts[6], verts[7]]
+  ]);
+  const texH = unitSquareHomography([
+    [c[0], c[1]], [c[2], c[3]], [c[4], c[5]], [c[6], c[7]]
+  ]);
+  if (!destH || !texH) {
+    drawTreeArtTexturedQuad(ctx, image, verts, c, sourceRect);
+    return;
+  }
+  // Canvas2D has affine transforms only. Tessellate the homography so each
+  // PoB1 orbit quad's curved texture remains attached to its two nodes.
+  for (let i = 0; i < steps; i += 1) {
+    for (let j = 0; j < steps; j += 1) {
+      const u0 = i / steps, u1 = (i + 1) / steps;
+      const v0 = j / steps, v1 = (j + 1) / steps;
+      const d = [
+        mapUnitSquare(destH, u0, v0), mapUnitSquare(destH, u1, v0),
+        mapUnitSquare(destH, u1, v1), mapUnitSquare(destH, u0, v1)
+      ].flat();
+      const t = [
+        mapUnitSquare(texH, u0, v0), mapUnitSquare(texH, u1, v0),
+        mapUnitSquare(texH, u1, v1), mapUnitSquare(texH, u0, v1)
+      ].flat();
+      drawTreeArtTexturedQuad(ctx, image, d, t, sourceRect);
+    }
   }
 }
 
@@ -2900,7 +2966,7 @@ function drawTreeArt() {
   }
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
-  if (!isPoe1 && runtime.connectorRenders?.length) {
+  if (runtime.connectorRenders?.length) {
     // Exact PoB connector polygons mapped to official line/orbit textures.
     // PoB1 uses the `line` sprite atlas (same math as PoB2's connector art),
     // which keeps its tapered/ornate arcs attached to every node.
@@ -2908,7 +2974,11 @@ function drawTreeArt() {
     ctx.imageSmoothingQuality = 'high';
     for (const connector of runtime.connectorRenders) {
       ctx.globalAlpha = isPoe1 ? 1 : connector.state === 'Active' ? 1 : 0.32;
-      drawTreeArtTexturedQuad(ctx, connector.image, connector.verts, connector.c, connector.sprite || null);
+      if (connector.projective) {
+        drawTreeArtProjectiveQuad(ctx, connector.image, connector.verts, connector.c, connector.sprite || null);
+      } else {
+        drawTreeArtTexturedQuad(ctx, connector.image, connector.verts, connector.c, connector.sprite || null);
+      }
     }
     ctx.globalAlpha = 1;
     ctx.imageSmoothingQuality = 'low';

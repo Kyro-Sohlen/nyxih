@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1218
+
+Released 2026-12-24.
+
+- **PoE1 connector art fixed:** the official line/orbit atlas is now mapped with correct projective tessellation, so the tree renders PoB’s gold curved connectors instead of the simplified vector stand-in.
+
 ## Status: 1.0.1217
 
 Released 2026-12-24.
