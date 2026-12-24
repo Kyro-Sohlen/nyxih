@@ -5,6 +5,12 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Release 1.0.1201: resistance pseudos and multi-placeholder wordings
+- Released per-element resistance pseudos (`dcadaf2d`), three multi-placeholder wording aliases (`1fd327e3`), and all-element minimum pseudo (`318aace9`) together with version bump. Release commit **`381380a6`**, tag **`v1.0.1201`**, CI **51492607298** success.
+- 799/799 tests, audit129/129, validate2/31; live gate picked up 3 more PoE2 stats 9522→**9525**, rebuilt DB. Setup 183,150,849 SHA matches latest.yml, portable166,666,795, blockmap192,616; local183,135,871 installed1.0.1201.0; packaged client/pseudo/stats/DB match. First fresh smoke hit N-lens focus flake; second passed SMOKE_OK Price222/44, state restored.
+- **User feedback:** 1.0.1201 still too soon / inefficient. Next releases must batch about **50 small fixes**, not every 3-5. Hold release/tag/push until a much larger batch. Version line remains **1.0.x**.
+- Next target: accumulate local commits; no release until ~50 meaningful small fixes or a genuinely big change. Remaining: optionized same-text OR, APT merged wording, APT unique preset; 24 wording strings (8 no IDs, 16 optionized/wind).
+
 ## 2026-12-24 — All-element minimum resistance pseudo (pending local)
 - `318aace9`: client.js groupFilters post-process computes `pseudo_total_all_elemental_resistances` = all-element sources sum + min of individual element totals (excluding all-res from buckets). Added pure regression. Tests 799. Local ahead 5; no version bump/release.
 - Open: optionized same-text OR; APT merged wording; APT unique preset; 24 matcher strings (8 no IDs,16 target).

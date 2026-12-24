@@ -19,7 +19,24 @@
   per-element row. Suite **799 tests**.
 - The live gate picked up 3 more official PoE2 stat IDs (9522 → **9525**) and
   rebuilt the matrix dictionary; coverage 9525/9525 PoE2 and 18459/18459 PoE1.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **799/799**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 **9525/9525**, PoE1 **18459/18459**, zero gaps.
+- **Release record:** release commit **`381380a6`**; tag **`v1.0.1201`**; CI run
+  [51492607298](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51492607298)
+  succeeded; release published 2026-12-24 02:39:24 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1201>. Assets: setup
+  **183,150,849 bytes** SHA-512
+  `Fub8K/1BKB4bZVqprP0BK3Dzaxq7+GG05TqFj87vjsjeRF7ikHq9yfjR7GaRv3nv4i/QZuxZcqgDev6f8NfIEg==`
+  (matches latest.yml), portable **166,666,795 bytes**, blockmap **192,616**
+  bytes. Neutral notes published.
+- **Installed verification:** local setup **183,135,871 bytes** installed
+  1.0.1201.0; packaged client.js, pseudo.js, stats.js and PoE2 DB byte-match.
+  First fresh-profile smoke hit the known N-lens focus flake
+  (`SMOKE_FAIL N lens ignored a real click while the focus poll was stale`);
+  second fresh-profile run passed `SMOKE_OK`, no `SMOKE_FAIL`, 0 renderer
+  errors, Price 222/44 ms. State restored Regex 2 files and settings
+  byte-identical. No full parity claim.
 
 ## Release 1.0.1200 — APT PoE1 parity batch and version-line return
 

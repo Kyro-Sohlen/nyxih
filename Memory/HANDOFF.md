@@ -1,13 +1,18 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.1200** — published 2026-12-24 02:22:44 UTC; release commit **`24a97bf0`**, annotated tag **`v1.0.1200`**. CI run **51490025344** succeeded.
-**Published assets:** `Nyxih-1.0.1200-setup.exe` **183,148,694 bytes**, `Nyxih-1.0.1200-portable.exe` **166,666,885 bytes**, blockmap 192,544, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1200>.
-**Installed app:** **1.0.1200.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.1200-setup.exe` (183,133,761 bytes). Fresh-profile smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 270/58 ms; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.0.1201** — published 2026-12-24 02:39:24 UTC; release commit **`381380a6`**, annotated tag **`v1.0.1201`**. CI run **51492607298** succeeded.
+**Published assets:** `Nyxih-1.0.1201-setup.exe` **183,150,849 bytes**, `Nyxih-1.0.1201-portable.exe` **166,666,795 bytes**, blockmap 192,616, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1201>.
+**Installed app:** **1.0.1201.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.0.1201-setup.exe` (183,135,871 bytes). First fresh-profile smoke hit the known N-lens focus flake; second passed `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 222/44 ms; state restored, Regex byte-identical.
 
-**Pending local work (not pushed):** `dcadaf2d` adds per-element Fire/Cold/Lightning resistance pseudo totals as secondary unticked rows (single Cold 22 → total cold 22; all-elements 15 → 15 each plus generic 45). `pseudo.js` secondary contributions; test suite **797**. No version bump yet; next batch remains on 1.0.x. The all-element minimum pseudo remains open.
-`1fd327e3` adds multi-placeholder wording handlers (Facebreaker Fire→Physical, Gemini Surge plural→singular, Runic Ward Guard seconds-only values); matcher probe 24 unresolved (8 no trade IDs, 16 targets = 12 jewel-colour options + 4 wind-chance lines). Suite **798**.
-`318aace9` adds `pseudo.pseudo_total_all_elemental_resistances` using EE2's all-res + min-individual formula (all15+fire10+cold20+lightning30 →25; all15 only→15). Suite **799**.
+## 2026-12-24 — Release 1.0.1201: resistance pseudos and multi-placeholder wordings
+
+- Released batch: `dcadaf2d` per-element Fire/Cold/Lightning resistance secondary pseudos; `1fd327e3` three multi-placeholder wording aliases; `318aace9` all-element minimum pseudo (formula all-res + lowest individual element). Matcher probe 27→**24** unresolved (8 no trade IDs, 16 targets = 12 jewel colours + 4 wind chances). Suite **799/799**.
+- Live gate picked up 3 new PoE2 stats (9522→**9525**), rebuilt DB; coverage 9525/9525 PoE2 + 18459/18459 PoE1.
+- First fresh-profile smoke failed with known N-lens stale focus flake; second fresh profile passed SMOKE_OK / 0 `rendererErrors: []` / Price 222/44, state restored.
+- **Verified:** audit129/129, validate2/31, notes/diff clean; CI 51492607298 success; setup 183,150,849 SHA matches latest.yml; portable166,666,795 blockmap192,616; local183,135,871 installed1.0.1201.0; packaged client/pseudo/stats/DB match.
+
+**Batching policy update (2026-12-24):** 1.0.1201 was still too early for the user. Do **not** cut/push another release until roughly **50 small fixes** are accumulated (or there is a genuinely major change). Continue accumulating local commits; keep the published version at 1.0.1201 until then.
 
 ## 2026-12-24 — Release 1.0.1200: APT PoE1 parity batch and version-line return
 
