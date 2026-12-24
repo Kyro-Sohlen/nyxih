@@ -2338,6 +2338,21 @@ function buildPoe1TexturedConnectors(tree, art, allocated, images, mapX, mapY) {
   const image = images.line;
   if (!sheet?.sprites || !image) return [];
   const sprites = sheet.sprites;
+  // PoB1's BuildArc/BuildConnector reads self.assets, whose legacy
+  // individual connector PNGs are still loaded for 3_29. LoadImage sets
+  // their width/height to the actual bitmap size (131 for Orbit3Normal,
+  // 327 for Orbit6Normal, 736x16 for LineConnector), which differs from
+  // the downsampled 3_29 atlas rectangles. Using the atlas rect sizes
+  // shifts every arc endpoint away from its nodes.
+  const poe1LegacyConnectorSize = {
+    Orbit1Normal: 34, Orbit1Active: 40,
+    Orbit2Normal: 64, Orbit2Active: 71,
+    Orbit3Normal: 131, Orbit3Active: 137,
+    Orbit4Normal: 191, Orbit4Active: 198,
+    Orbit5Normal: 256, Orbit5Active: 262,
+    Orbit6Normal: 327, Orbit6Active: 333,
+    LineConnectorNormal: 736, LineConnectorActive: 736
+  };
   const angleOf = (node) =>
     orbitAngleRadians(tree.skillsPerOrbit?.[node[9]] || 1, node[10]);
   const toMapped = (verts) => [
@@ -2382,7 +2397,7 @@ function buildPoe1TexturedConnectors(tree, art, allocated, images, mapX, mapY) {
           if (!sprite) continue;
           const clipAngle = Math.PI / 4 - part.angle / 2;
           const p = 1 - Math.max(Math.tan(clipAngle), 0);
-          const size = sprite[2] * 2 * 1.33;
+          const size = (poe1LegacyConnectorSize[`Orbit${first[9]}${state}`] || sprite[2]) * 2 * 1.33;
           let angle = a1 - clipAngle;
           if (part.mirrored) angle += part.angle;
           const ox = size * Math.SQRT2 * Math.sin(angle + Math.PI / 4);
@@ -2401,7 +2416,7 @@ function buildPoe1TexturedConnectors(tree, art, allocated, images, mapX, mapY) {
             verts[6] = tx; verts[7] = ty;
           }
           out.push({
-            image, state, from: Number(fromHash), to: Number(toHash), sprite, projective: true, c: [1, 1, 0, p, 0, 0, p, 0],
+            image, state, from: Number(fromHash), to: Number(toHash), sprite, c: [1, 1, 0, p, 0, 0, p, 0],
             verts: toMapped(verts)
           });
         }
@@ -2416,11 +2431,11 @@ function buildPoe1TexturedConnectors(tree, art, allocated, images, mapX, mapY) {
     const vy = node2[2] - node1[2];
     const dist = Math.hypot(vx, vy);
     if (!dist) continue;
-    const thickness = normal[3] * 1.33;
+    const thickness = 16 * 1.33;
     const k = thickness / dist;
     const nx = vx * k;
     const ny = vy * k;
-    const endS = dist / (normal[2] * 1.33);
+    const endS = dist / (736 * 1.33);
     out.push({
       image, state, from: Number(fromHash), to: Number(toHash), sprite: use,
       c: [0, 1, 0, 0, endS, 0, endS, 1],

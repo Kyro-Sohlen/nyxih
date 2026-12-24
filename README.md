@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1219
+
+Released 2026-12-24.
+
+- **PoE1 connector hotfix:** 1.0.1218's projective remap was wrong and made the arcs worse. Reverted to PoB's actual two-triangle affine mapping and restored the legacy connector dimensions that PoB uses (the 3_29 atlas rects are downsampled, shifting arc endpoints away from nodes).
+
 ## Status: 1.0.1218
 
 Released 2026-12-24.

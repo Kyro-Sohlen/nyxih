@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1218 (2026-12-24)
+**Status:** current as of 1.0.1219 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1219 highlights (2026-12-24)
+
+- **PoE1 connector alignment hotfix:** PoB actually rasterizes connector quads with two affine triangles (not a homography). The real mismatch was using the 3_29 atlas rectangle widths (e.g. 130 for Orbit3Normal) where PoB's BuildArc uses the legacy connector PNG dimensions (131; 327 for Orbit6Normal; 736×16 for LineConnector). 1.0.1219 uses the affine mapping plus those legacy dimensions, bringing official arcs back to the nodes.
 
 ## 1.0.1218 highlights (2026-12-24)
 

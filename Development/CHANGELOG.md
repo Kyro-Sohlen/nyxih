@@ -1,8 +1,24 @@
 # Changelog
 
+## Release 1.0.1219 — PoE1 connector hotfix (reverts wrong 1.0.1218 mapping)
+
+- **Correction:** 1.0.1218's homography was wrong for PoB1 connectors and
+  visibly detached the arcs. PoB's `DrawImageQuad` itself uses two affine
+  triangles (`{0,1,2,0,2,3}`), which is what the original helper implements.
+  The actual discrepancy was asset size: PoB's `BuildArc/BuildConnector`
+  read `self.assets` legacy connector PNG dimensions (Orbit1 34 → Orbit6
+  327; LineConnector 736×16), not the downsampled 3_29 `line-3.png` sprite
+  rects (130 → 322; 368×13). The legacy widths shift arc endpoints enough
+  to leave gaps against the nodes.
+- **Fix:** removed the projective routing for PoE1 connectors and use
+  two-triangle affine quads with PoB's legacy connector sizes for geometry;
+  the official 3_29 atlas supplies the texture. Verified by zoomed source
+  canvas capture: arcs meet node frames (`poe1-legacy-node-markers.png`).
+- **Verification:** pending final smoke/CI.
+
 ## Release 1.0.1218 — projective PoE1 connector rendering
 
-- **PoE1 connector art actually fixed:** re-enabled the official PoB1 `line`
+- **Superseded by 1.0.1219 — this projective change was wrong.** Re-enabled the official PoB1 `line`
   atlas after implementing projective texture mapping (`unitSquareHomography`,
   `drawTreeArtProjectiveQuad`). The earlier 2-triangle affine mapping
   distorted/fragmented the curved connectors; the tessellated homography now
