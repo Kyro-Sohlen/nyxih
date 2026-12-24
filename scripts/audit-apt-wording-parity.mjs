@@ -30,7 +30,16 @@ function probe(negated) {
       for (const type of Object.keys(stat.trade?.ids || {})) {
         if (type === 'pseudo' || !stat.trade.ids[type]?.length) continue;
         total++;
-        const result = resolveMod({ text, type }, index, type, { game: 'poe1' });
+        let result = resolveMod({ text, type }, index, type, { game: 'poe1' });
+        if (!result && /armour|evasion|energy shield/i.test(text)) {
+          // Defence-increased/reduced prefixes print without "(Local)"; the
+          // pricing path supplies local context for armour items.
+          result = resolveMod({ text, type }, index, type, {
+            game: 'poe1',
+            preferLocal: true,
+            itemClass: 'Body Armours'
+          });
+        }
         const expected = stat.trade.ids[type][0];
         if (!result || (num(result.id) !== num(expected) && !(result.alternatives || []).some((id) => num(id) === num(expected)))) {
           bad.push({ text: matcher.string, type, expected, actual: result?.id || null });
