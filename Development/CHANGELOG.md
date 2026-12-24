@@ -25,7 +25,20 @@
 - **Verification:** 828/828 tests; overlay audit 129; source smoke `SMOKE_OK`
   with Weathered Stone (96 captures, 0 renderer errors, price 219/58 ms).
   `git diff --check` clean.
-- **Release record:** pending CI and published asset verification.
+- **Release record:** release commit **`24e85c61`**; tag **`v1.0.1213`**; CI
+  run [51619535427](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51619535427)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1213>.
+  Assets: setup **183,369,202 bytes** SHA-512
+  `oMT3DUvZZlfhtvZiaQxntGIVQou8UangL9XDatBOIt7DwRfrFlWZ8LF3G6lwMAKbe1vJjToS2WOsjCFYNmnxFQ==`
+  (matches latest.yml), portable **166,846,099 bytes**, blockmap **193,078**
+  bytes, latest.yml 348. Player-facing notes published.
+- **Installed verification:** downloaded CI setup (183,369,202 bytes) installed
+  1.0.1213.0; shared theme/search/style/HTML files match source ignoring line
+  endings. Source smoke `SMOKE_OK` with Weathered Stone (96 captures,
+  0 renderer errors, price 219/58 ms); installed smoke `SMOKE_OK` with
+  Weathered Stone (96 captures, 0 renderer errors, price 296/74 ms;
+  `searchCardOk`, `themeWiringOk`, `appearanceUiOk` all true). State restored;
+  Regex files byte-identical; app running on 1.0.1213.
 
 ## Release 1.0.1212 — Weathered Stone default theme
 
