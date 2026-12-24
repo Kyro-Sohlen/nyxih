@@ -229,6 +229,14 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   targets remain** — 12 jewel-color socket options and 4 multi-placeholder
   wind-chance lines. Suite 798 tests.
 
+- **Final wording pass (pending post-1.0.1201 batch):** the 12 jewel-color
+  socket wordings (Emerald/Sapphire/juggling variants) and 4 multi-placeholder
+  Wind Skills chance variants now resolve to their official single stats
+  (`explicit.stat_853326030` and `explicit.stat_1555892157`). The matcher probe
+  is **8 unresolved of 5,491, and all 8 have no trade stat IDs at all**
+  (3 Grants Skill labels + 5 logbook-faction labels). Every matcher string with
+  a trade target now resolves in the no-context probe. Suite 800 tests.
+
 ### Filter/parser diff findings after 1.1.15 (open)
 
 - ~~EE2 replaces any matching source with its pseudo filter, including a single
@@ -372,10 +380,12 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   Lightning Bolt/Blink/Decompose Grants Skill). Same-text IDs outside those
   groups still OR-merge rather than choosing an arbitrary ID; a conflicting
   unique-data matrix hint no longer overrides a context selector.
-- **Advanced matcher strings and complete worded values.** EE2 matches many
-  more advanced matcher strings and worded fixed values; Nyxih now handles
-  trailing option-parenthesis fallback and the most common worded rules above,
-  but not every EE2 matcher.
+- **Advanced matcher strings and complete worded values.** The no-context
+  matcher probe now resolves every one of the 5,483 strings that have a trade
+  target; the 8 left have no trade stat IDs. Nyxih also handles trailing
+  option-parenthesis fallback and the worded rules documented above. Matching
+  a matcher string still does not by itself prove every context/allowed-option
+  case has exact roll semantics.
 - **Mageblood preset:** the preview now exposes a `Duplicates` row seeded as
   `4 - selected legacy lines` (0–3); legacy lines are removed from the normal
   AND block and encoded as reference-style count constraints: 4 known → plain

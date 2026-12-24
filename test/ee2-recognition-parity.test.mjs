@@ -1193,6 +1193,40 @@ test('three multi-placeholder unique wordings resolve to their official stat tem
   assert.deepEqual(guard.mod.values, [5], 'only the seconds placeholder survives the official template');
 });
 
+test('jewel-color and wind-chance wording variants map to their single official stat', () => {
+  const index = buildIndex([
+    {
+      id: 'explicit',
+      entries: [
+        {
+          id: 'explicit.stat_853326030',
+          text: 'You can only Socket # Ruby Jewel in this item'
+        },
+        {
+          id: 'explicit.stat_1555892157',
+          text: 'Wind Skills which can be boosted by Elemental Ground Surfaces have #% chance\nto count as being boosted by Ignited Ground'
+        }
+      ]
+    }
+  ]).byText;
+  const jewel = {
+    text: 'You can only Socket 2 Emerald and 1 Sapphire Jewels in this item',
+    type: 'explicit'
+  };
+  assert.equal(
+    resolveMod(jewel, index, 'explicit', { game: 'poe2', exactOnly: true })?.id,
+    'explicit.stat_853326030'
+  );
+  const wind = {
+    text: 'Wind Skills which can be boosted by Elemental Ground Surfaces have:\n10% chance to count as being boosted by Ignited Ground,\n10% chance to count as being boosted by Shocked Ground',
+    type: 'explicit'
+  };
+  assert.equal(
+    resolveMod(wind, index, 'explicit', { game: 'poe2', exactOnly: true })?.id,
+    'explicit.stat_1555892157'
+  );
+});
+
 test('advanced Grants Skill lines stay as skill modifiers and become filters', async () => {
   const raw = [
     'Item Class: Wands',

@@ -377,6 +377,18 @@ function wordedValueStat(text) {
       values: [Number(guard[1])]
     };
   }
+  if (/^You can only Socket .+ Jewels? in this item$/i.test(value) && /\b(?:Ruby|Emerald|Sapphire)\b/i.test(value)) {
+    return { text: 'You can only Socket # Ruby Jewel in this item' };
+  }
+  if (
+    /^Wind Skills which can be boosted by Elemental Ground Surfaces have:\s*\d+(?:\.\d+)?% chance to count as being boosted by /i.test(
+      value
+    )
+  ) {
+    return {
+      text: 'Wind Skills which can be boosted by Elemental Ground Surfaces have #% chance\nto count as being boosted by Ignited Ground'
+    };
+  }
   return null;
 }
 
@@ -1137,6 +1149,7 @@ function resolveMod(mod, index, prefer = null, options = {}) {
 module.exports = {
   loadStats,
   resolveMod,
+  wordedValueStat,
   normalizeText,
   buildIndex,
   contextualStatHash,
