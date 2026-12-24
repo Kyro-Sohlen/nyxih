@@ -305,6 +305,11 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
 - APT merges equivalent wording groups into count(min 1) ORs and divides or
   converts values (Recovery applied Instantly, Instant Recovery, flag merges,
   poison/percentage conversions). Nyxih resolves only its primary ID.
+  Source-traced example: APT's `en/stats.ndjson` uses a `percent-merge` group
+  for `#% of Recovery applied Instantly` (explicit.stat_2503377690) plus the
+  value-100 matcher `Instant Recovery`; EE2 instead keeps
+  explicit.stat_1526933524 for the plain Instant Recovery flag. This is an
+  APT-only merge transform and was not ported in the 1.0.1202 batch.
 - APT unique preset classification (Variant/fixedStats and hiding non-corrupted
   unique implicits) is only partially ported: the implicit hiding landed in the
   1.0.1202 batch; the Variant/fixedStats row classification remains
