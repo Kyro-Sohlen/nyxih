@@ -159,7 +159,7 @@ test('Price Check keeps +level rows min-only while the pseudo preset leaves raw 
   assert.equal(level.enabled, false, 'raw explicit level rows stay unticked in the pseudo preset');
 
   const rarity = result.filters.find((filter) => /Rarity of Items found/.test(filter.text || ''));
-  assert.equal(rarity.min, 17, 'other rolls use the 5% roll / band-floor default');
+  assert.equal(rarity.min, 16, 'other PoE2 rolls use the 2% EE2 exact-preset floor');
   assert.equal(rarity.exact, false);
 
   const body = buildQuery(result.item, [{ id: level.id, min: level.min, max: level.max }], {

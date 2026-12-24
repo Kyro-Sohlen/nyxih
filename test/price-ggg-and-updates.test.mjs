@@ -88,7 +88,7 @@ Ambushing Hits with this Weapon inflict Bleeding
   );
   assert.ok(crit, 'the 15% increased Critical Hit Chance suffix resolves');
   assert.equal(crit.id, 'explicit.stat_2375316951', 'local weapon crit stat, not the global twin');
-  assert.equal(crit.min, 15);
+  assert.equal(crit.min, 14, 'PoE2 2% floor: floor(15 * 0.98)');
   // The attack weapon defaults are the basic property rows now; individual
   // affixes stay available but unchecked.
   assert.equal(crit.enabled, false);

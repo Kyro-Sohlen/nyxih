@@ -216,8 +216,8 @@ test('a real rare preview does not flag a high roll from a lower/unknown tier', 
   // This fixture has no resolved affix tier; it must not be treated as T1.
   assert.equal(physical.highRoll, false);
   assert.equal(physical.roll, 10);
-  assert.equal(physical.min, 10);
+  assert.equal(physical.min, 9);
   const accuracy = result.filters.find((filter) => filter.id === 'explicit.stat_691932474');
   assert.equal(accuracy.highRoll, false);
-  assert.equal(accuracy.min, 17);
+  assert.equal(accuracy.min, 16);
 });

@@ -263,12 +263,15 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   **55** instead of OR-merging 25/55; APT's en stats table names that exact
   option ID. All current optionized same-text collisions are therefore
   resolved.
-- Rare/magic roll defaults still use Nyxih's 5% headroom/high-roll-to-exact
-  policy. EE2 nuance rechecked round 28: `createExactStatFilters` caps the
-  percent range at `min(2, searchStatRange)` (so the exact preset uses 2%),
-  while the active `initUiModFilters` pseudo preset passes the configured
-  `searchStatRange` (helper default **10**) for its rows. The correct port
-  therefore needs preset-aware ranges, not a global 5%→2% replacement.
+- Rare/magic roll defaults were ported for PoE2 non-unique non-pseudo rows
+  after 1.0.1204: `groupMin` now uses EE2's exact-preset **2%** range
+  (`floor(roll - abs(roll)*0.02)`, clamped to band floor) and the Tier-1
+  high-roll-to-exact shortcut is disabled for those rows. Relic/Tablet rows
+  keep EE2's zero-range exact floor. Updated four old 5% expectations
+  (e.g. roll 15 → min14, roll 10 → min9). Still open: PoE2 pseudo/default
+  preset rows use the configured 10% range in EE2 (`initUiModFilters`), and
+  PoE2 unique/range-width defaults have their own EE2 formula; Nyxih's
+  pseudo/unique paths still use the older headroom policy.
 - ~~PoE2 property labels `Spirit:`, `Block chance:`, `Runic Ward:` and
   `Reload Time:` are not parsed yet~~ — resolved in 1.1.16 below.
 - ~~Classless `Rarity: Gem` Meta Skill Gems lose `Level:`, are priced as active

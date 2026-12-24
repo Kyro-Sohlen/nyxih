@@ -2807,6 +2807,9 @@ function highRollExactRoll(group, item = {}) {
   // APT applies a 10% roll/range-width default to PoE1 and only pins an exact
   // value for a perfect unique roll. Its high-roll exact shortcut is not used.
   if (item?.game === 'poe1') return null;
+  // EE2's exact preset computes non-unique PoE2 floors with its 2% search
+  // range instead of pinning Tier-1 high rolls to the exact print.
+  if (item?.game === 'poe2' && item?.rarity !== 'unique') return null;
   const kind = String(group.label || group.type || '').toLowerCase();
   if (/rune|bonded|soulcore|augment|perfect/.test(kind)) return null;
   if (/\bstun\b/i.test(String(group.text || group.display || ''))) return null;
@@ -2862,6 +2865,10 @@ function groupMin(group, item, mins, margin, rangeMin) {
   // APT's default PoE1 range is 10% (searchStatRange). Its unique formula uses
   // 10% of the range width; non-unique rows use 10% of the roll value.
   const aptPoe1 = item?.game === 'poe1' && !rangeMin && margin >= 0.95;
+  const ee2Poe2 =
+    item?.game === 'poe2' &&
+    item?.rarity !== 'unique' &&
+    !/relic|tablet/i.test(String(item?.itemClass || ''));
 
   // Numberless mods (e.g. "Increases and Reductions to your Evasion Rating …")
   // are presence filters: no threshold at all.
@@ -2894,6 +2901,9 @@ function groupMin(group, item, mins, margin, rangeMin) {
     if (aptPoe1) {
       return Math.max(floor, Math.floor(group.roll - Math.abs(group.roll) * 0.1));
     }
+    if (ee2Poe2) {
+      return Math.max(floor, Math.floor(group.roll - Math.abs(group.roll) * 0.02));
+    }
     if (group.roll < 0) return Math.max(floor, Math.floor(group.roll * 0.95));
     return Math.max(floor, Math.ceil(group.roll * 0.95));
   }
@@ -2910,6 +2920,7 @@ function groupMin(group, item, mins, margin, rangeMin) {
   // The default margin is 5%; larger user-driven widen steps keep their old
   // rounding (floor) so widening still opens the market noticeably.
   if (aptPoe1) return Math.max(1, Math.floor(group.roll - Math.abs(group.roll) * 0.1));
+  if (ee2Poe2) return Math.max(1, Math.floor(group.roll - Math.abs(group.roll) * 0.02));
   if (margin >= 0.95) return Math.max(1, Math.ceil(group.roll * margin));
   return Math.max(1, Math.floor(group.roll * margin));
 }
