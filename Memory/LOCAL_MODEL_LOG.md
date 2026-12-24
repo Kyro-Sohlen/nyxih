@@ -5,6 +5,9 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Direct pseudo-preset regression (pending local)
+- `d0c48562` added regression for active preset enabled/disallowed rows. Tests 806. Local ahead 31; no release.
+
 ## 2026-12-24 — PoE2 active pseudo-preset correction (pending local)
 - `c9d46da7`: switch selectRareDefaultIds to active EE2 pseudo preset for both games (previous only PoE1). Nonunique ordinary raws disabled incl T1–2, implicits, crafted/desecrated and nonoption runes; optionized ids `|`, max-level skills, pseudo rows enabled. Updated 8 tests: level-roll-exact, price-defaults (several), price-ggg-and-updates cold ring, price-parse-fixes fracture. Tests 805. Local ahead 29; no release. Uniques still old visible-window/exact selection.
 

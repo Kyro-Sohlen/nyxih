@@ -20,6 +20,7 @@
 `42a8ec94` veiled defaults: PoE2 rare/magic veiled gets `misc.ilvl` = printed ilvl by default (helper defaultVeiledItemLevelMins), no veiled flag; unique keeps veiled flag. Added tests; actual Standard query showed 19 results with ilvl78 no veiled. Then `526328e8` added the unrevealed-mod count pseudo. Suite 805.
 `526328e8` unique veiled PoE2 now sends `pseudo.pseudo_number_of_unrevealed_mods` min=count of `item.veiledMods` (fixture 5) alongside veiled flag; nonunique no count. Regression added. Suite 805.
 `c9d46da7` major correction: PoE2 ordinary rare/magic defaults now use the EE2 active `initUiModFilters` pseudo preset for both games. Raw explicit T1–2, ordinary implicits, crafted/desecrated, normal rune/soul-core rows stay unticked; optionized (`tradeId|N`) and granted skills >=19 remain selected. Updated ~8 old regression expectations. Uniques still previous visible-window rule. Suite 805.
+`d0c48562` adds a direct pseudo-preset regression covering pseudo life, optionized allocates, max-level skill vs low-level skill, raw explicit tier2 disabled. Suite **806**.
 
 ## 2026-12-24 — Release 1.0.1201: resistance pseudos and multi-placeholder wordings
 
