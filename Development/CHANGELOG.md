@@ -1,5 +1,18 @@
 # Changelog
 
+## Release 1.0.1206 — unusable-item warning parser hotfix
+
+- **Fixed:** the PoE2 clipboard line `You cannot use this item. Its stats will be ignored`
+  (shown when requirements are unmet, for example on a corrupted unique helmet)
+  was inserted before the item name and was parsed as the item name/base type.
+  The header parser now ignores that warning and promotes the actual name/base
+  lines from the following section.
+- **Verified:** the supplied `Constricting Command` / `Viper Cap` clipboard now
+  parses to name `Constricting Command`, base `Viper Cap`, item level 80, and
+  preview resolves its enabled corruption/rune/explicit stat filters instead of
+  falling into `unknown-item`. Added a regression with and without the warning.
+- **Tests:** suite **820/820 passing**.
+
 ## Release 1.0.1205 — EE2 PoE2 roll-default alignment
 
 - **PoE2 exact explicit defaults:** non-unique non-pseudo rows now use EE2's
