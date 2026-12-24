@@ -5,7 +5,18 @@
 - **User report:** after 1.0.1227 the 4th tree was badly rendered, position lost/flashes. Root cause: the in-place path kept the old `.pb-tree-frame` `aspect-ratio` from the previous tree version (e.g. 1_0 is 1000/888 vs older 1000/1030–1038), so the new version stretched/clipped. Also the very first visit to an uncached version still fell back to `renderMain` + loading screen -> page rebuild/flash.
 - **Fix:** `applyTreeSpecInPlace` now computes target height from targetTree bounds/scale, sets `frame.style.aspectRatio` before wiring, and shifts `treeView.ty` by `(targetHeight-oldHeight)/2` to keep the same relative screen centre. Updates sidebar/label/tab count/legend/aria immediately. `hydrateTreeData(build, treeVersion)` can prefetch every unique version when the tree opens; when a pending current version resolves, its finally block calls `applyTreeSpecInPlace` when the existing tree canvas is alive (else renderMain). Uncached tree switch now leaves old canvas up and swaps in place once loaded.
 - **Verified live:** after reload PoE2 Mobalytics build: domKept=true on every switch, frame ratios 1000/1036, 1000/1038, 1000/1030, 1000/888; cold switches 297/221/407/243 ms, second pass 22–31 ms, stats25. The screenshot after reset (`builds-tree4-fixed-1227.png`) inspected.
-- **Verification:** tests pending.
+- **Verification:** 833/833 tests; overlay 129; notes checker OK; diff clean.
+  Source smoke `SMOKE_OK` (96 captures, 0 errors, price 247/58 ms); installed
+  smoke `SMOKE_OK` (96 captures, 0 errors, price 303/58 ms).
+- **Release record:** release commit **`0d8468ed`**; tag **`v1.0.1228`**; CI
+  run [51683458822](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51683458822)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1228>.
+  Assets: setup **192,087,501 bytes** SHA-512
+  `5m3hsy8dlHl8EfJFze30uNaBRn7nG/PLDIEOwQbQjoYSSQkvin7/ZTLanpCoPPbUbvQnxaxmDv74dKJG/Tr9pw==`
+  (matches latest.yml), portable **174,701,457 bytes**, blockmap **201,610**
+  bytes, latest.yml 348. Player-facing notes published.
+- **State:** installed 1.0.1228.0; restored clean pre-smoke state
+  (`weathered`, `showLens=false`); app running.
 
 ## Release 1.0.1227 — in-place tree-progress switching
 
