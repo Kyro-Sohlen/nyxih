@@ -1,5 +1,24 @@
 # Changelog
 
+## Release 1.0.1214 — neutral Weathered Stone palette
+
+- **Weathered Stone corrected from the user's in-game reference images:** the
+  warm-brown 1.0.1213 palette was replaced with near-black neutral soot
+  `#070909`, charcoal panels `#0e0e0e` (`#1c1c1b` elevated), weathered
+  stone-grey text `#a9a597`, headings `#d1c59b`, muted text `#8d897b`, faint
+  `#69665b`, accent `#b4a56c`, base/strong borders `#2b2b2a`/`#6c6654`, and
+  dark stone buttons `#25231d` with `#d6c8a0` labels and
+  `#4a4537`/`#8b7c56` borders. Gradients/sheen/inset bevel stay, now in
+  neutral charcoal and muted old gold; surfaces are matte. Item/rarity/mod/tier
+  colours are unchanged.
+- **Smoke fix:** the Community/SLIM topbar close-color smoke assertion now
+  compares against the resolved `--muted` token instead of hard-coded theme
+  colors, so legitimate theme changes do not produce false smoke failures.
+- **Verification:** 828/828 tests; overlay audit 129; source smoke `SMOKE_OK`
+  with the neutral Weathered Stone theme (96 captures, 0 renderer errors,
+  price 245/65 ms); `git diff --check` clean.
+- **Release record:** pending CI and published asset verification.
+
 ## Release 1.0.1213 — market palette and server-wide trade sorting
 
 - **Weathered Stone palette retuned from the in-game market view:** `#0a0a0a`

@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1214
+
+Released 2026-12-24.
+
+- **Weathered Stone palette corrected:** near-black neutral charcoal and light stone greys with restrained old-gold accents. The brown wash is gone; the beveled, gold-edged buttons and gradients stay.
+
 ## Status: 1.0.1213
 
 Released 2026-12-24.

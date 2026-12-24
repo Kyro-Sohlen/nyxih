@@ -7038,6 +7038,11 @@ let priceTrapOk = false;
           return { left: round(r.left), right: round(r.right), top: round(r.top), bottom: round(r.bottom), width: round(r.width), height: round(r.height), cx: round(r.left + r.width / 2), cy: round(r.top + r.height / 2) };
         })();
         const closeStyle = close ? getComputedStyle(close) : null;
+        const mutedProbe = document.createElement('span');
+        mutedProbe.style.color = 'var(--muted)';
+        document.body.appendChild(mutedProbe);
+        const themeMutedColor = getComputedStyle(mutedProbe).color;
+        mutedProbe.remove();
         const hitAt = (el) => {
           if (!el) return null;
           const r = el.getBoundingClientRect();
@@ -7081,6 +7086,7 @@ let priceTrapOk = false;
             border: closeStyle.borderColor,
             glyph: closeGlyph
           } : null,
+          themeMutedColor,
           gaps: {
             settingsToSeparator: gap(settingsRect, separatorRect),
             separatorToDiscord: gap(separatorRect, discordRect),
@@ -7177,7 +7183,7 @@ let priceTrapOk = false;
           close.height <= 34.5 &&
           Math.abs(close.cx - state.close.glyph.cx) <= 1 &&
           Math.abs(close.cy - state.close.glyph.cy) <= 1 &&
-          ['rgb(154, 161, 171)', 'rgb(133, 141, 146)', 'rgb(165, 154, 128)'].includes(state.close.color) &&
+          state.close.color === state.themeMutedColor &&
           state.close.background === 'rgba(0, 0, 0, 0)' &&
           state.close.border === 'rgba(0, 0, 0, 0)' &&
           state.topbarPaddingRight === '52px' &&

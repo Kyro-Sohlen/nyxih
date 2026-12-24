@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1213 (2026-12-24)
+**Status:** current as of 1.0.1214 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1214 highlights (2026-12-24)
+
+- **Weathered Stone is now neutral:** near-black `#070909` soot, charcoal panels `#0e0e0e` / elevated `#1c1c1b`, lighter stone-grey text `#a9a597`, muted old-gold headings `#d1c59b` and accents `#b4a56c`. Primary buttons stay dark stone `#25231d` with `#d6c8a0` labels, `#4a4537`/`#8b7c56` borders and the beveled gradient. The previous warm-brown surfaces were replaced; item/rarity/mod/tier colours remain unchanged.
 
 ## 1.0.1213 highlights (2026-12-24)
 

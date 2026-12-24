@@ -14,8 +14,8 @@ even the game-colour family is tuned down to sit calmly beside the chrome.
 ## The 16 themes
 
 Light themes are listed first, then dark. **Weathered Stone** is the default
-for fresh installs: warm soot-brown surfaces, parchment text and gold-edged
-beveled controls modelled on the in-game market view. `Nyxih Blue` remains available
+for fresh installs: near-black charcoal, weathered grey stone and muted
+old-gold accents, modelled on the in-game market view. `Nyxih Blue` remains available
 and anyone who explicitly chose it keeps it. **Samaritan** is the white / charcoal / signal-red reference
 theme: paper-white surfaces, ink panels, matte red accents and a dark rail.
 Nyxih Blue uses matte blue buttons, the in-game currency tone for highlights and
@@ -29,7 +29,7 @@ actions and red decline/delete/negative actions.
 | **Porcelain** | `porcelain` | Light | Cool pale grey, slate ink and dusty navy. | `#dde0e3` · `#f3f5f6` · `#263038` · `#4b6577` |
 | **Sage** | `sage` | Light | Pale stone green, moss ink and olive accent. | `#dde1d8` · `#f3f5ef` · `#2c3525` · `#5f7448` |
 | **Frost** | `frost` | Light | Icy grey-white, charcoal blue and muted teal. | `#dde2e6` · `#f2f5f7` · `#23333b` · `#426b7a` |
-| **Weathered Stone** | `weathered` | Dark | Warm soot-brown surfaces, gold-edged controls and parchment text. | `#0a0a0a` · `#15120e` · `#3b2a17` · `#c58a3f` |
+| **Weathered Stone** | `weathered` | Dark | Near-black soot, weathered grey stone and muted old-gold. | `#070909` · `#0e0e0e` · `#25231d` · `#b4a56c` |
 | **Nyxih Blue** | `blue` | Dark | Deep slate blue with matte blue buttons and currency-toned highlights. | `#07080a` · `#101318` · `#476c90` · `#a99c80` |
 | **Graphite** | `graphite` | Dark | Neutral charcoal layers and muted silver. | `#0d0f10` · `#181b1e` · `#8d989f` · `#aab4bc` |
 | **Noir** | `noir` | Dark | Near-black monochrome, bone text, quiet silver. | `#080808` · `#121212` · `#a8a49b` · `#b8b4ab` |
@@ -45,13 +45,15 @@ Light themes keep the rail dark in every case, so the N mark, rail icons,
 Discord mark and white Ko-fi cup stay readable and the chrome matches the
 dark-chrome / paper-page look of the reference artwork.
 
-Weathered Stone's palette is sampled from the official market view: near-black
-`#0a0a0a` background, soot-brown panels `#15120e` and elevated panels `#231c12`,
-parchment body text `#d5c8a7`, headings `#ecdbb5`, muted gold-grey `#a59a80`
-and warm accent `#c58a3f`. Primary buttons use dark leather-brown `#3b2a17`
-with `#f2e2bd` labels, `#6e421c`/`#ad5e1c` bronze-gold borders, a soft top
-sheen and an inset bevel. Base/strong borders are `#3c2d19`/`#ad5e1c`; the
-shell gradients and glow layers use the same warm soot and amber family.
+Weathered Stone's palette comes from the in-game market references: near-black
+neutral background `#070909`, charcoal panels `#0e0e0e` and elevated panels
+`#1c1c1b`, weathered grey body text `#a9a597`, muted old-gold headings
+`#d1c59b`, stone-grey secondary text `#8d897b`, faint text `#69665b` and
+accent `#b4a56c`. Primary buttons are dark warm stone `#25231d` with `#d6c8a0`
+labels, `#4a4537`/`#8b7c56` muted-gold borders, a soft top sheen and an inset
+bevel. Base/strong borders are `#2b2b2a`/`#6c6654`; the shell gradients and
+glow layers use the same charcoal and weathered-grey family. Surfaces stay
+matte and neutral; only the muted old-gold accents carry visible colour.
 The extra `--button-image` and `--button-shadow` token layers are `none` on
 other themes, so their buttons keep the original flat matte styling.
 
