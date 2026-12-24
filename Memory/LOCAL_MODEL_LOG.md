@@ -13,6 +13,12 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Released Nyxih 1.0.1215
+- **Truly neutral Weathered Stone:** after 1.0.1214 still read brown, replaced warm tokens and warm-derived glows with cool neutral greys: bg `#07090a`, panel `#0e0f10`, elevated `#181a1c`, top `#191b1e`, text `#a9acad`, muted `#878b8d`, faint `#666a6c`, accent `#b4a56c`, title `#cfc6a5`, borders `#292c2e`/`#4e5355`, button `#232628` text `#d1c8a8`, button lines `#474b4d`/`#8d7c52`, neutral button sheen/bevel. Added optional spec `glow1` override; weathered uses `#788387`/`#454b4d` so glows no longer tint surfaces gold. Item colours/trade sorting untouched.
+- Release commit `e67e8871`, tag `v1.0.1215`, CI `51627342151` success; setup 183,369,235 (SHA-512 matches latest.yml), portable 166,849,598, blockmap 192,999, latest.yml 348; notes published.
+- Gates: 828/828 tests, overlay 129, validate 2 valid + 31 warnings, notes ok, diff clean. Source smoke `SMOKE_OK` (96 captures, 0 errors, 231/59 ms); installed smoke `SMOKE_OK` on retry (96 captures, 0 errors, 247/61 ms; flags true). Restored pre-smoke backup state (`weathered`, `showLens=false`), Regex byte-identical, relaunched 1.0.1215.
+- **Important:** the smoke harness finishes by selecting `blue`; without restoring the backup the user sees Blue. After installed smoke I had left `ui.theme=blue`; restored backup immediately after user noticed. For future runs always restore and verify `ui.theme=weathered` before handing back.
+
 ## 2026-12-24 — Released Nyxih 1.0.1214
 - **Palette correction:** user supplied in-game references (dark panel/background, gray strip, king portrait, gold strip) and rejected 1.0.1213's brown wash. Replaced with neutral soot `#070909`, panel `#0e0e0e`, elevated `#1c1c1b`, text `#a9a597`, title `#d1c59b`, muted `#8d897b`, faint `#69665b`, highlight `#b4a56c`, borders `#2b2b2a`/`#6c6654`, button `#25231d` with `#d6c8a0`, button lines `#4a4537`/`#8b7c56`, gray-gold button sheen/bevel. No brown surfaces. Item/rarity/mod/tier colours and trade sorting from 1.0.1213 unchanged.
 - Made the smoke topbar close-color assertion compare against resolved `--muted` (removed hard-coded theme-color allowlist).

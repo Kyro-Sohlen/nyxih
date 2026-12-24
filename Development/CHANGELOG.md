@@ -17,7 +17,20 @@
   Weathered Stone (96 captures, 0 renderer errors, price 231/59 ms);
   `git diff --check` clean. (Two unrelated smoke flakes occurred first:
   Builds-import timing and the N-lens focus poll; retried cleanly.)
-- **Release record:** pending CI and published asset verification.
+- **Release record:** release commit **`e67e8871`**; tag **`v1.0.1215`**; CI
+  run [51627342151](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51627342151)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1215>.
+  Assets: setup **183,369,235 bytes** SHA-512
+  `TotsuyX2tEVz2GI3nQSXvM1+oTKNUcaat6gjQ+ACvlsJGCR/qnChsp+I760OetE1vAnzDgz7GQ1mygm2nUynNA==`
+  (matches latest.yml), portable **166,849,598 bytes**, blockmap **192,999**
+  bytes, latest.yml 348. Player-facing notes published.
+- **Installed verification:** downloaded CI setup (183,369,235 bytes) installed
+  1.0.1215.0; shared theme/main/search files match source ignoring line endings.
+  Installed smoke passed on retry after a transient Builds-import timing miss
+  (`SMOKE_OK`, 96 captures, 0 renderer errors, price 247/61 ms;
+  `searchCardOk`, `themeWiringOk`, `appearanceUiOk` all true). State restored
+  from the pre-smoke backup: saved theme `weathered`, `showLens` false;
+  Regex files byte-identical; app relaunched and running on 1.0.1215.
 
 ## Release 1.0.1214 — neutral Weathered Stone palette
 
