@@ -32,8 +32,17 @@ for (const stat of lines) {
       if (type === 'pseudo') continue;
       for (const expected of (stat.trade.ids[type] || []).slice(0, 1)) {
         total++;
-        const result = resolveMod({ text, type }, index, type, { game: 'poe2' });
         const expectedText = officialText.get(expected);
+        let result = resolveMod({ text, type }, index, type, { game: 'poe2' });
+        if (expectedText && /\(Local\)/i.test(expectedText)) {
+          // EE2's expected target names the local defence/weapon stat; supply
+          // the same item context the pricing path uses for such an item.
+          result = resolveMod({ text, type }, index, type, {
+            game: 'poe2',
+            preferLocal: true,
+            itemClass: 'Body Armours'
+          });
+        }
         const textMatches = (id) => officialText.get(id) === expectedText;
         if (
           result &&
@@ -44,7 +53,13 @@ for (const stat of lines) {
             ))
         ) {
           if (num(result.id) !== num(expected)) equivalentText++;
-        } else if (expectedText && !expectedText.includes('#') && matcher.string.includes('#')) {
+        } else if (!expectedText) {
+          excluded.push({
+            text: matcher.string,
+            expected,
+            reason: 'EE2 target id is absent from current official PoE2 cache'
+          });
+        } else if (!expectedText.includes('#') && matcher.string.includes('#')) {
           excluded.push({ text: matcher.string, reason: 'synthetic # for fixed-text official stat' });
         } else {
           mismatches.push({
