@@ -370,6 +370,12 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   totals (single `+32 to maximum Energy Shield (Local)` → total Energy Shield
   32); a regression was added. Suite 801.
 
+- **Tablet secondary-resistance guard (pending post-1.0.1201 batch):** the new
+  per-element/all-element resistance pseudos are excluded from the endgame
+  "tick every mod" pass. A Tablet with `+22% to Cold Resistance` now keeps the
+  generic elemental total enabled and leaves the Cold-specific pseudo unticked;
+  added regression. Suite 802.
+
 ## Open parity gaps after this audit
 
 - **PoE2 default selection now follows the reference exact policy for

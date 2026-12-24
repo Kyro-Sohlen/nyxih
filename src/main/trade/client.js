@@ -5565,8 +5565,18 @@ async function priceCheck({
   // priced by every explicit modifier, not just the top-scored affixes. Keep
   // them all ticked by default; users can still untick individual rows.
   if (enabledIds === undefined && !weaponAffixDefaults && endgameItem) {
+    const secondaryResistancePseudos = new Set([
+      'pseudo.pseudo_total_fire_resistance',
+      'pseudo.pseudo_total_cold_resistance',
+      'pseudo.pseudo_total_lightning_resistance',
+      'pseudo.pseudo_total_all_elemental_resistances'
+    ]);
     const endgameMods = grouped
-      .filter((group) => (group.mods || []).some((mod) => mod.type !== 'implicit'))
+      .filter(
+        (group) =>
+          (group.mods || []).some((mod) => mod.type !== 'implicit') &&
+          !secondaryResistancePseudos.has(group.id)
+      )
       .map(groupKey);
     defaultIds = [...new Set([...defaultIds, ...endgameMods])];
   }

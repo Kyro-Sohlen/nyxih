@@ -325,6 +325,37 @@ Can be used in a personal Map Device to add modifiers to a Map.`;
   assert.equal(filter.enabled, true);
 });
 
+test('Tablet secondary resistance pseudos stay unticked while the generic total remains enabled', async () => {
+  const raw = `Item Class: Tablet
+Rarity: Rare
+Eerie Design
+Ritual Tablet
+--------
+Item Level: 75
+--------
+{ Implicit Modifier }
+Adds Ritual Altars to a Map
+10 uses remaining
+--------
+{ Prefix Modifier "Bountiful" (Tier: 1) }
+26(25-35)% increased Gold found in Map
+{ Suffix Modifier "of the Warmth" (Tier: 1) }
++22% to Cold Resistance
+--------
+Can be used in a personal Map Device to add modifiers to a Map.`;
+  const result = await preview(raw);
+  assert.equal(result.ok, true);
+  const generic = result.filters.find(
+    (filter) => filter.id === 'pseudo.pseudo_total_elemental_resistance'
+  );
+  assert.equal(generic?.enabled, true);
+  const cold = result.filters.find(
+    (filter) => filter.id === 'pseudo.pseudo_total_cold_resistance'
+  );
+  assert.ok(cold, 'the secondary cold pseudo is offered');
+  assert.equal(cold.enabled, false, 'tablet all-mods default must not tick secondary resistance pseudos');
+});
+
 test('unique tablets use the unique name, keep the base and uses, and expose unique modifiers', async () => {
   const raw = `Item Class: Tablet
 Rarity: Unique
