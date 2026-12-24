@@ -102,8 +102,29 @@ test('flask quality defaults enable only above 20 and respect explicit caller va
   );
   assert.deepEqual(defaultFlaskQualityMins({ ...flaskItem, itemClass: 'Rings', quality: 21 }, {}), {});
   const windowSource = read('src/renderer/js/price-window.js');
-  assert.ok(windowSource.includes("'misc.quality': Number(result.item.quality)"));
-  assert.ok(windowSource.includes('Number(result.item.quality) > 20'));
+  assert.ok(windowSource.includes("'misc.quality': qualityValue"));
+  assert.ok(windowSource.includes('qualityValue > 20'));
+});
+
+test('non-flask quality defaults follow the reference rarity/category thresholds', () => {
+  const armour = { itemClass: 'Body Armours', rarity: 'magic', quality: 22, game: 'poe2' };
+  assert.deepEqual(defaultFlaskQualityMins(armour, {}), { 'misc.quality': 22 });
+  assert.deepEqual(defaultFlaskQualityMins({ ...armour, rarity: 'rare' }, {}), {});
+  assert.deepEqual(defaultFlaskQualityMins({ ...armour, itemClass: 'Rings' }, {}), {});
+  assert.deepEqual(defaultFlaskQualityMins({ ...armour, quality: 20 }, {}), {});
+  assert.deepEqual(
+    defaultFlaskQualityMins({ itemClass: 'Charms', rarity: 'magic', quality: 10, game: 'poe2' }, {}),
+    { 'misc.quality': 10 }
+  );
+  assert.deepEqual(
+    defaultFlaskQualityMins({ itemClass: 'Charms', rarity: 'magic', quality: 9, game: 'poe2' }, {}),
+    {}
+  );
+  assert.deepEqual(
+    defaultFlaskQualityMins(armour, { 'misc.quality': 0 }),
+    { 'misc.quality': 0 },
+    'an explicit caller decision wins'
+  );
 });
 
 test('apostrophe-dropped Pale Sovereign names are normalised and repaired', () => {

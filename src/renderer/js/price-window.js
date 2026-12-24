@@ -1383,13 +1383,30 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
     }
     if (result.ok && !result.needsUnique && Array.isArray(result.filters)) {
       ctx.enabledIds = result.filters.filter((filter) => filter.enabled).map((filter) => filter.key || filter.id);
+      const qualityItem = result.item;
+      const qualityValue = Number(qualityItem?.quality);
+      const qualityCategory = String(result.category || '');
+      const qualityClass = String(qualityItem?.itemClass || '');
+      const qualityFlask =
+        /flasks?$/i.test(qualityClass) || qualityCategory === 'flask';
+      const qualityCharm =
+        qualityCategory === 'flask.charm' || /^charms?$/i.test(qualityClass);
+      const qualityUseful =
+        qualityFlask ||
+        qualityCharm ||
+        /^(?:weapon\.|armour\.|flask\.|tincture$)/.test(qualityCategory);
+      const qualityDefaultOn =
+        Number.isFinite(qualityValue) &&
+        ((qualityCharm && qualityValue >= 10) ||
+          (qualityValue > 20 &&
+            qualityUseful &&
+            (qualityFlask || qualityItem?.rarity !== 'rare')));
       if (
-        result.item &&
-        /flasks?$/i.test(String(result.item.itemClass || '')) &&
-        Number(result.item.quality) > 20 &&
+        qualityItem &&
+        qualityDefaultOn &&
         !Number.isFinite(ctx.mins['misc.quality'])
       ) {
-        ctx.mins = { ...ctx.mins, 'misc.quality': Number(result.item.quality) };
+        ctx.mins = { ...ctx.mins, 'misc.quality': qualityValue };
       }
       if (ctx.mode === 'base') {
         const fractured = result.filters

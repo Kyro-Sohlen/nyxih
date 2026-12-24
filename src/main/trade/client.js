@@ -4419,15 +4419,29 @@ function isImportantBase(item, game) {
  */
 function defaultFlaskQualityMins(item, mins = {}) {
   if (
-    mins &&
-    typeof mins === 'object' &&
-    !Object.prototype.hasOwnProperty.call(mins, 'misc.quality') &&
-    /flasks?$/i.test(String(item?.itemClass || '')) &&
-    Number(item?.quality) > 20
+    !mins ||
+    typeof mins !== 'object' ||
+    Object.prototype.hasOwnProperty.call(mins, 'misc.quality') ||
+    !item
   ) {
-    return { ...mins, 'misc.quality': Number(item.quality) };
+    return mins;
   }
-  return mins;
+  const quality = Number(item.quality);
+  if (!Number.isFinite(quality) || quality <= 0) return mins;
+  const category = String(
+    categoryFor(item.itemClass, item.visceraSlot, item.game || 'poe1') || ''
+  );
+  const isFlask = /flasks?$/i.test(String(item.itemClass || '')) || category === 'flask';
+  const isCharm = category === 'flask.charm' || /^charms?$/i.test(String(item.itemClass || ''));
+  const usefulQualityCategory =
+    isFlask ||
+    isCharm ||
+    /^(?:weapon\.|armour\.|flask\.|tincture$)/.test(category);
+  let enabled = false;
+  if (isCharm) enabled = quality >= 10;
+  else if (quality > 20 && usefulQualityCategory && isFlask) enabled = true;
+  else if (quality > 20 && usefulQualityCategory && item.rarity !== 'rare') enabled = true;
+  return enabled ? { ...mins, 'misc.quality': quality } : mins;
 }
 
 async function priceCheck({

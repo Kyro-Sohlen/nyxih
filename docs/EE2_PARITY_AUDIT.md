@@ -392,6 +392,12 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   and crit remain unticked for casters. Updated the caster weapon-default
   regression; suite 803.
 
+- **Non-flask quality defaults (pending post-1.0.1201 batch):** quality >20 now
+  defaults on for non-rare weapons/armour (and remains on for flasks even when
+  rare); charms default on at quality >=10, and rare weapons/armour stay off.
+  The same threshold is mirrored in the price window so the visible quality
+  toggle matches the sent query. Added regression; suite 804.
+
 ## Open parity gaps after this audit
 
 - **PoE2 default selection now follows the reference exact policy for
