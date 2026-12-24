@@ -17,7 +17,19 @@
 - **Verification:** 828/828 tests; overlay audit 129; source smoke `SMOKE_OK`
   with the neutral Weathered Stone theme (96 captures, 0 renderer errors,
   price 245/65 ms); `git diff --check` clean.
-- **Release record:** pending CI and published asset verification.
+- **Release record:** release commit **`430b8004`**; tag **`v1.0.1214`**; CI
+  run [51623586232](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51623586232)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1214>.
+  Assets: setup **183,369,112 bytes** SHA-512
+  `wtqXrFGsjr3m2y3sc8vbNz7BWzUODNj4uM7xav1l+lBgdToJB6V7b4znPuM3d+BF2lNzANRlgkl1EKT347LzQQ==`
+  (matches latest.yml), portable **166,846,015 bytes**, blockmap **192,974**
+  bytes, latest.yml 348. Player-facing notes published.
+- **Installed verification:** downloaded CI setup (183,369,112 bytes) installed
+  1.0.1214.0; shared theme/main/search files match source ignoring line endings.
+  Source smoke `SMOKE_OK` (96 captures, 0 renderer errors, price 245/65 ms);
+  installed smoke `SMOKE_OK` (96 captures, 0 renderer errors, price 290/66 ms;
+  `searchCardOk`, `themeWiringOk`, `appearanceUiOk` all true). State restored;
+  Regex files byte-identical; app running on 1.0.1214.
 
 ## Release 1.0.1213 — market palette and server-wide trade sorting
 

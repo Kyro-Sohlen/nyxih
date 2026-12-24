@@ -13,6 +13,12 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Released Nyxih 1.0.1214
+- **Palette correction:** user supplied in-game references (dark panel/background, gray strip, king portrait, gold strip) and rejected 1.0.1213's brown wash. Replaced with neutral soot `#070909`, panel `#0e0e0e`, elevated `#1c1c1b`, text `#a9a597`, title `#d1c59b`, muted `#8d897b`, faint `#69665b`, highlight `#b4a56c`, borders `#2b2b2a`/`#6c6654`, button `#25231d` with `#d6c8a0`, button lines `#4a4537`/`#8b7c56`, gray-gold button sheen/bevel. No brown surfaces. Item/rarity/mod/tier colours and trade sorting from 1.0.1213 unchanged.
+- Made the smoke topbar close-color assertion compare against resolved `--muted` (removed hard-coded theme-color allowlist).
+- Release commit `430b8004`, tag `v1.0.1214`, CI `51623586232` success; setup 183,369,112 (SHA-512 matches latest.yml), portable 166,846,015, blockmap 192,974, latest.yml 348; notes published.
+- Gates: 828/828 tests, overlay 129, validate 2 valid + 31 known warnings, notes ok, diff check clean. Source smoke `SMOKE_OK` (96 captures, 0 errors, 245/65 ms); installed smoke `SMOKE_OK` (96 captures, 0 errors, 290/66 ms; search/theme flags true). State restored, Regex byte-identical, app running 1.0.1214; saved theme `weathered`.
+
 ## 2026-12-24 — Released Nyxih 1.0.1213
 - **Theme:** Weathered Stone retuned from the user's in-game market screenshot: soot near-black background `#0a0a0a`, brown panels `#15120e` / elevated `#231c12`, parchment text `#d5c8a7`, headings `#ecdbb5`, muted `#a59a80`, accent `#c58a3f`, base/strong borders `#3c2d19`/`#ad5e1c`, dark leather-brown button `#3b2a17` with `#f2e2bd` text, gold border tokens `#6e421c`/`#ad5e1c`, new optional `--button-image`/`--button-shadow` layers for sheen/bevel, warm shell gradients. Item/rarity/mod/tier colours unchanged; default id/name and 16-theme catalogue unchanged.
 - **Trade Search sorting:** Added a Price button in the Listings header (server-wide `price` asc/desc). Modifier click now sends GGG's `stat.<domain-qualified stat id>` sort column; clicked row's fetched `statId` is stored in `data-mod-stat-id`, first click desc, second asc. Local sort stays fallback when no statId. Live trade2 probes: `stat.explicit.stat_1062208444` sort returned descending values (136,108,100,71,69), `stat.nonsense` 400 `Invalid stat provided`; `buildBody` tests cover price/stat sort. Avoid local post-sort of server-price/stat rows (currency values/local heuristics would corrupt).
