@@ -12,7 +12,23 @@
 - The live gate picked up 2 more official PoE2 stat IDs (9515 → **9517**);
   rebuilt the PoE2 matrix dictionary. Coverage is 9517/9517 PoE2 and
   18459/18459 PoE1, zero gaps.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **788/788**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 **9517/9517**, PoE1 **18459/18459**, zero gaps; matcher
+  probe **77 → 37** unresolved wordings.
+- **Release record:** release commit **`74bf0037`**; tag **`v1.1.13`**; CI run
+  [51473399706](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51473399706)
+  succeeded; release published 2026-12-24 00:34:44 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.13>. Assets: setup
+  **183,144,368 bytes** SHA-512
+  `rYGTWKFUWiBpn1P1fwegYRvdpuZZW7VKDFx64uwV7vXIMqYC+x7081TWMkvK51StHElDgDlQn9vvI5AGATRB7w==`
+  (matches latest.yml), portable **166,660,306 bytes**, blockmap **192,461**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,129,394 bytes** installed
+  1.1.13.0; packaged stats.js, aliases JSON and PoE2 DB byte-match. Fresh
+  profile smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, 0 renderer
+  errors, Price 243/54 ms; state restored Regex 2 files and settings
+  byte-identical. No full parity claim.
 
 ## Release 1.1.12 — wording aliases and tablet roll coverage
 

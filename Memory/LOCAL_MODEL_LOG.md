@@ -22,6 +22,13 @@
 
 ---
 
+## 2026-12-24 — Release 1.1.13: second wording alias batch
+- **Task / why:** Continue closing unresolved EE2 matcher wordings from 77.
+- **Changed:** positive alias JSON grew 113→146 (+33 one-placeholder→presence templates); added 7 fixed-value mappings in stats.js wordedValueStat; added alias regressions. Live dictionary refresh 9515→9517 rebuilt DB.
+- **Verified:** 788/788 tests, audit 129/129, validate 2/31, live 9517/9517 + 18459/18459 zero gaps; CI 51473399706 success; setup 183,144,368 SHA matches latest.yml, portable 166,660,306, blockmap 192,461; local 183,129,394 installed 1.1.13.0; packaged stats/aliases/DB match; smoke first try `SMOKE_OK`, rendererErrors [], Price 243/54 ms; state restored.
+- **Commit / push:** release **`74bf0037`**, tag **`v1.1.13`**, pushed; record follows.
+- **Open next:** 37 unresolved EE2 matcher wordings; full parser/filter diff; APT matcher/preset/roll audit; deeper tablet live validation.
+
 ## 2026-12-24 — Release 1.1.12: wording aliases and tablet roll coverage
 - **Task / why:** Start agreed parity order (close 190 matcher wordings) and fix high-value tablet handling.
 - **Changed:** `positive-wording-aliases.json` (113 entries) + compiler in stats.js (0-arity fixed1); tablet class regex includes `Tablet`/`Tablets` for stat twins; exact min=max printed roll for tablet modifier rows (UI + specs) with widen fallback; tests updated (positive alias test, Tablet class test, exact tablet rolls).

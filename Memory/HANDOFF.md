@@ -1,9 +1,15 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.1.12** — published 2026-12-24 00:21:23 UTC; release commit **`dcf6986b`**, annotated tag **`v1.1.12`**. CI run **51471220940** succeeded.
-**Published assets:** `Nyxih-1.1.12-setup.exe` **183,144,424 bytes**, `Nyxih-1.1.12-portable.exe` **166,659,322 bytes**, blockmap 192,333, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.12>.
-**Installed app:** **1.1.12.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.12-setup.exe` (183,129,514 bytes). Fresh-profile smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 294/53 ms; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.1.13** — published 2026-12-24 00:34:44 UTC; release commit **`74bf0037`**, annotated tag **`v1.1.13`**. CI run **51473399706** succeeded.
+**Published assets:** `Nyxih-1.1.13-setup.exe` **183,144,368 bytes**, `Nyxih-1.1.13-portable.exe` **166,660,306 bytes**, blockmap 192,461, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.13>.
+**Installed app:** **1.1.13.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.13-setup.exe` (183,129,394 bytes). Fresh-profile smoke passed first try: `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 243/54 ms; state restored, Regex byte-identical.
+
+## 2026-12-24 — Release 1.1.13: second wording alias batch
+
+- Extended positive wording aliases 113→146 (33 one-placeholder→presence templates) and added 7 fixed-value mappings (No Physical Damage -100, No Strength Requirement -100, curse magnitudes zero -100, cannot inflict Bleeding 0, second Instilled Modifier 1, additional/fewer Curses +1/-1). EE2 matcher probe 77→37 unresolved of 5,491.
+- Live gate absorbed two more official PoE2 IDs 9515→9517; rebuilt DB.
+- **Verified:** 788/788 tests, audit 129/129, validate 2/31 warnings, live 9517/9517 + 18459/18459 zero gaps; CI 51473399706 success; setup 183,144,368 hash matches latest.yml; local 183,129,394 installed 1.1.13.0; packaged stats/alias JSON/DB match; smoke first try `SMOKE_OK`, 0 renderer errors; state restored.
 
 ## 2026-12-24 — Release 1.1.12: wording aliases and tablet roll coverage
 
