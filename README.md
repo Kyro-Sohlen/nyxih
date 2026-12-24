@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1205
+
+Released 2026-12-24.
+
+- **PoE2 roll defaults:** EE2 2% exact non-unique floors, 10% pseudo ranges for every PoE2 item class, and 10% range-width non-corrupted unique defaults. Tests 819/819.
+
 ## Status: 1.0.1204
 
 Released 2026-12-24.

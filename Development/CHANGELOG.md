@@ -1,5 +1,18 @@
 # Changelog
 
+## Release 1.0.1205 — EE2 PoE2 roll-default alignment
+
+- **PoE2 exact explicit defaults:** non-unique non-pseudo rows now use EE2's
+  2% roll floor (`floor(roll - abs(roll)*0.02)`) clamped to the band floor;
+  Tier-1 high rolls no longer pin exactly. Relic/Tablet keep zero-range floors.
+- **PoE2 pseudo ranges:** all PoE2 pseudo rows — including unique, relic and
+  tablet items — use EE2's active-preset configured 10% range before
+  unique-specific logic.
+- **PoE2 unique defaults:** non-corrupted uniques use EE2's 10%-of-range-width
+  formula; perfect rolls stay exact and corrupted handling remains special.
+- Updated old 5% expectations and added range-width/pseudo regressions.
+- **Tests:** suite **819/819 passing**.
+
 ## Release 1.0.1204 — APT unique fixedStats preset classification
 
 - **APT unique preset:** extracted APT `unique.fixedStats` metadata for 49
