@@ -15,9 +15,20 @@
   ascendancy, and keeps the official node/mastery art. Live source capture
   confirmed the 130-node build draws connected paths and official mastery
   icons.
-- **Verification:** 829/829 tests; targeted tree/UI/data tests passed.
-  Source CDP capture inspected (`poe1-tree-vector-connected.png`).
-  Release record pending, final smoke/CI pending.
+- **Verification:** 829/829 tests; overlay 129; validate 2/31; notes checker OK;
+  diff clean. Source smoke `SMOKE_OK` (96 captures, 0 errors, price 246/49 ms);
+  installed smoke `SMOKE_OK` (96 captures, 0 errors, price 293/56 ms;
+  builds/search/theme flags true). Source CDP capture inspected
+  (`poe1-tree-vector-connected.png`).
+- **Release record:** release commit **`f8a22575`**; tag **`v1.0.1217`**; CI
+  run [51638601740](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51638601740)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1217>.
+  Assets: setup **190,262,310 bytes** SHA-512
+  `gYeSKab+XZTaWlqLDZhbDf6JARxA57kJSnSR8vYK3GNQyL3F4LtplVYo+f9uhMBfmXtLewXmtFmqd5uPTFLAvA==`
+  (matches latest.yml), portable **173,696,752 bytes**, blockmap **198,959**
+  bytes, latest.yml 348. Player-facing notes published.
+- **State:** installed 1.0.1217.0; restored `weathered` / `showLens=false`;
+  Regex byte-identical; app running.
 
 ## Release 1.0.1216 — PoE1 tree repair, Builds folder picker, lightened grey
 

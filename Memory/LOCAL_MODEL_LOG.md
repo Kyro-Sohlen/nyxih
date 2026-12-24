@@ -13,6 +13,11 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Released Nyxih 1.0.1217
+- **PoE1 tree:** after 1.0.1216 user still saw missing mastery art/unconnected dots. Added `inactiveIcon`/`activeIcon` fields to 3_29 + 3_30 data and official `masteryInactive`/`masteryActiveSelected` rendering (315/315 resolve). Rebuilt art manifest with mastery/jewel/tattoo/line/jewel-radius sheets. Tried PoB1 textured connector quads; Canvas2D affine approximation floated arcs, so disabled PoE1 connectorRenders and restored orbit/group-derived vector arcs filtered to active ascendancy. Wrote 3_30 builder with generic Lua table parser. Verified source canvas capture `poe1-tree-vector-connected.png`.
+- Release commit `f8a22575`, tag `v1.0.1217`, CI `51638601740` success; setup 190,262,310 (SHA-512 matches latest.yml), portable 173,696,752, blockmap 198,959, latest.yml 348; notes published.
+- Gates: 829/829 tests, overlay 129, validate 2/31, notes ok, diff clean. Source smoke `SMOKE_OK` (96 captures, 0 errors, 246/49 ms); installed smoke `SMOKE_OK` (96 captures, 0 errors, 293/56 ms; flags true). State restored (`weathered`, `showLens=false`), Regex byte-identical, app running 1.0.1217.
+
 ## 2026-12-24 — Released Nyxih 1.0.1216
 - **PoE1 tree:** rebuilt from PoB 3_29 (2,915 nodes / 2,856 connectors; was 3_27 2,808/2,748, with 107 missing and 61 moved nodes); regenerated art manifest; version-aware renderer/data API also loads `passive-tree-dots-3_30.json` (2,909/2,856; 3_29 art reuse, 3,441/3,469 icons). World-cache capped at 16M px for lag. Verified live source Builds Pconc: 2,366 visible / 74 allocated / 66 allocated edges.
 - **Builds:** Locate folder opens `openDirectory`, accepts Builds or parent, stores `pob-library.json.buildPaths`; Auto-detect (`pob:auto`) rescans defaults only; inline default path hint; tree summary 36px.
