@@ -1,5 +1,26 @@
 # Changelog
 
+## Release 1.0.1201 — resistance pseudo coverage and multi-placeholder wordings
+
+- **Per-element resistance pseudos:** each single, hybrid or all-element
+  resistance roll now exposes a secondary unticked
+  `pseudo.pseudo_total_<fire|cold|lightning>_resistance` row; the generic
+  elemental total remains the checked default. Single Cold 22 → Cold 22;
+  all-elements 15 → each element 15 while generic total stays 45.
+- **All-element minimum pseudo:** added
+  `pseudo.pseudo_total_all_elemental_resistances` using EE2's formula of
+  all-resistance contributions plus the lowest individual element total.
+  All 15 + Fire 10 + Cold 20 + Lightning 30 → 25; all 15 only → 15.
+- **Wording aliases:** special handlers for Facebreaker Fire→Physical,
+  Gemini Surge plural→singular, and Runic Ward Guard wording (seconds-only
+  values). Matcher probe 27 → **24 unresolved** of 5,491: 8 no trade IDs,
+  16 targets (12 jewel-color options, 4 wind-chance multi-placeholder lines).
+- Added pure regressions; updated the cold-ring test for the deliberate new
+  per-element row. Suite **799 tests**.
+- The live gate picked up 3 more official PoE2 stat IDs (9522 → **9525**) and
+  rebuilt the matrix dictionary; coverage 9525/9525 PoE2 and 18459/18459 PoE1.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.0.1200 — APT PoE1 parity batch and version-line return
 
 - **PoE1 roll defaults (APT):** initial non-unique ranges use 10% of the roll

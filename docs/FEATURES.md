@@ -1,10 +1,19 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1200 (2026-12-24)
+**Status:** current as of 1.0.1201 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1201 highlights (2026-12-24)
+
+- **Resistance pseudos:** per-element Fire/Cold/Lightning totals (unticked
+  secondary rows) and the all-element minimum pseudo (all-res contribution +
+  lowest individual element total; all15 + fire10 + cold20 + lightning30 =25).
+- **Wording:** 3 multi-placeholder unique aliases; remaining probe 24 unresolved
+  (8 no trade IDs; 16 optionized/wind-chance).
+- **Dictionary refreshed:** PoE2 **9525/9525**, PoE1 **18459/18459**.
 
 ## 1.0.1200 highlights (2026-12-24)
 

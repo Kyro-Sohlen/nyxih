@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1201
+
+Released 2026-12-24.
+
+- **Resistance pseudos:** added per-element Fire/Cold/Lightning totals as unticked secondary rows and the all-element minimum pseudo (all-res contribution plus lowest individual element total).
+- **Wording aliases:** Facebreaker Fire→Physical, Gemini Surge singular wording, and Runic Ward Guard wording (seconds only). Matcher probe now 24 unresolved (8 no trade IDs; 16 optionized/multi-placeholder).
+- **Dictionary refreshed:** PoE2 **9525/9525**, PoE1 **18459/18459**.
+
 ## Status: 1.0.1200
 
 Released 2026-12-24.

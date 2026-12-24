@@ -109,7 +109,7 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   Tragedy, Pale Sovereign variants, rare Time-Lost jewels, wrapped
   unique/rune stats, five-mod Heart copies, Greentusk, veiled placeholders,
   headerless enchants, Relic promotion, category mappings and polarity queries;
-- live dictionary audit at 2026-12-24: PoE2 **9522/9522**, PoE1
+- live dictionary audit at 2026-12-24: PoE2 **9525/9525**, PoE1
   **18459/18459**, zero missing/stale; newly published PoE2 Allocates option
   IDs were imported into the local matrix dictionary, including the four
   Strike True / Sanguine Rite explicit+crafted IDs found at 1.0.91. The
@@ -221,7 +221,7 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   and resolve to their skill stat (e.g. `Grants Skill: Level 20 Chaos Bolt` →
   `skill.chaosbolt`, enabled, min 20). Regression added.
 
-- **Multi-placeholder wording aliases (pending post-1.0.1200 batch):** added
+- **Multi-placeholder wording aliases (pending 1.0.1201 batch):** added
   special handlers for Facebreaker's Fire→Physical wording, Gemini Surge's
   plural-to-singular Cold/Fire wording, and current Runic Ward Guard wording
   (drops the percentage placeholder and keeps seconds). The matcher probe is
@@ -241,7 +241,7 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   both rules are now PoE1-only in the 1.0.1200 batch below.
 - ~~EE2's per-element resistance pseudos (`total Fire/Cold/Lightning`) are not
   implemented; Nyxih only has the generic total-elemental sum.~~ — exposed as
-  secondary pseudo totals in the pending post-1.0.1200 batch. The all-element
+  secondary pseudo totals in the pending 1.0.1201 batch. The all-element
   minimum pseudo follows in that batch too.
 - Same-text optionized entries are OR-merged; EE2 selects the parsed option
   (`tradeId|option.value`) for allocations and same-text level options.
@@ -333,7 +333,7 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   `pseudo.pseudo_increased_physical_damage`). PoE1 behavior unchanged; added
   regression. Suite 795 tests.
 
-- **Per-element resistance pseudos (pending post-1.0.1200 batch):** a Cold,
+- **Per-element resistance pseudos (pending 1.0.1201 batch):** a Cold,
   Fire, Lightning or all-elemental resistance roll now also exposes a
   secondary `pseudo.pseudo_total_<element>_resistance` row: single cold 22
   gives Cold 22, all-elements 15 gives Fire/Cold/Lightning 15 each while the
@@ -341,7 +341,7 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   the generic total remains the default. Added a pure regression; suite is
   797 tests.
 
-- **All-element minimum pseudo (pending post-1.0.1200 batch):** added
+- **All-element minimum pseudo (pending 1.0.1201 batch):** added
   `pseudo.pseudo_total_all_elemental_resistances` synthesis using EE2's formula
   — all-resistance contributions plus the lowest individual element total (all
   15 + Fire 10 + Cold 20 + Lightning 30 → 25; all 15 only → 15; a single Cold
