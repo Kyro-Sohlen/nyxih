@@ -258,6 +258,35 @@ test('reference defaults enable only the always-on pseudo totals, not every cont
   assert.equal(selected.has('pseudo.pseudo_total_mana'), false, 'mana pseudo stays off');
 });
 
+test('APT PoE1 defaults tick total Chaos Resistance except a sole crafted source', () => {
+  const item = { itemClass: 'Rings', baseType: 'Amethyst Ring', rarity: 'rare', game: 'poe1' };
+  const chaos = (mods) => ({
+    id: 'pseudo.pseudo_total_chaos_resistance',
+    key: 'pseudo.pseudo_total_chaos_resistance',
+    text: '+#% total Chaos Resistance',
+    pseudo: true,
+    mods
+  });
+  assert.equal(
+    selectRareDefaultIds([chaos([{ type: 'explicit' }])], item).includes(
+      'pseudo.pseudo_total_chaos_resistance'
+    ),
+    true
+  );
+  assert.equal(
+    selectRareDefaultIds([chaos([{ type: 'crafted' }])], item).includes(
+      'pseudo.pseudo_total_chaos_resistance'
+    ),
+    false
+  );
+  assert.equal(
+    selectRareDefaultIds([chaos([{ type: 'crafted' }, { type: 'explicit' }])], item).includes(
+      'pseudo.pseudo_total_chaos_resistance'
+    ),
+    true
+  );
+});
+
 test('high-tier rune and soul-core groups are kept in rare defaults', () => {
   const groups = [
     group('rune-low', 'Adds # to # Lightning Damage', {

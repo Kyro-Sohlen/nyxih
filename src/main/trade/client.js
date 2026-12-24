@@ -2094,6 +2094,18 @@ function selectRareDefaultIds(
     const id = groupKey(group);
     if (group.pseudo) {
       if (alwaysOnPseudo.has(group.id)) selected.add(id);
+      else if (
+        item.game === 'poe1' &&
+        group.id === 'pseudo.pseudo_total_chaos_resistance'
+      ) {
+        // APT ticks total Chaos Resistance unless it comes solely from one
+        // crafted modifier (which its own UI hides behind a setting).
+        const sources = group.mods || [];
+        const soleCrafted =
+          sources.length === 1 &&
+          (sources[0].type === 'crafted' || sources[0].sourceType === 'crafted');
+        if (!soleCrafted) selected.add(id);
+      }
       continue;
     }
     const mods = group.mods || [];
@@ -2357,6 +2369,7 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
       pseudoRule?.id === 'pseudo.pseudo_total_elemental_resistance' ||
       (pseudoRule?.id === 'pseudo.pseudo_total_chaos_resistance' &&
         /to (?:Fire|Cold|Lightning) and Chaos Resistances?$/i.test(stat.text)) ||
+      (game === 'poe1' && pseudoRule?.id === 'pseudo.pseudo_total_chaos_resistance') ||
       sourceSpecificLife ||
       (game === 'poe2' && EE2_SINGLE_SOURCE_PSEUDO.has(pseudoRule?.id));
     const pseudoId =

@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.1.18 (2026-12-24)
+**Status:** current as of 1.1.19 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.1.19 highlights (2026-12-24)
+
+- **APT Chaos Resistance:** single PoE1 Chaos Resistance sources resolve to the
+  total-chaos pseudo; rare defaults tick it unless the only source is crafted.
+- **Dictionary refreshed:** PoE2 **9521/9521**, PoE1 **18459/18459**.
 
 ## 1.1.18 highlights (2026-12-24)
 

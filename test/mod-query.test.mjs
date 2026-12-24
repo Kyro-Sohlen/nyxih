@@ -205,7 +205,7 @@ test('a single elemental resistance roll becomes a pseudo total', () => {
   assert.equal(filter.implicitOnly, true);
 });
 
-test('chaos resistance stays specific and never becomes elemental resistance', () => {
+test('PoE1 chaos resistance becomes total chaos pseudo, never elemental resistance', () => {
   const elementalId = 'pseudo.pseudo_total_elemental_resistance';
   const stats = {
     byId: new Map([
@@ -216,8 +216,8 @@ test('chaos resistance stays specific and never becomes elemental resistance', (
   const mod = { text: '+22% to Chaos Resistance', values: [22], type: 'implicit' };
   const stat = { id: 'implicit.stat_chaos_resistance', text: '+#% to Chaos Resistance', type: 'implicit' };
   const [filter] = groupFilters([{ mod, stat }], stats);
-  assert.equal(filter.pseudo, false);
-  assert.equal(filter.id, 'implicit.stat_chaos_resistance');
+  assert.equal(filter.pseudo, true);
+  assert.equal(filter.id, 'pseudo.pseudo_total_chaos_resistance');
   assert.notEqual(filter.id, elementalId);
 });
 

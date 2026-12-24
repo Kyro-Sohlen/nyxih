@@ -1,5 +1,21 @@
 # Changelog
 
+## Release 1.1.19 — APT PoE1 total Chaos Resistance parity
+
+- PoE1 Chaos Resistance now always resolves to
+  `pseudo.pseudo_total_chaos_resistance` from a single explicit, implicit or
+  hybrid source; it never feeds elemental resistance. Previously only some
+  hybrid chaos sources aggregated.
+- The rare/magic default selector now ticks total Chaos Resistance for PoE1,
+  except when its only source is a crafted modifier (APT's hide-crafted rule).
+  This extends the `alwaysOnPseudo` set only for `item.game === 'poe1'`.
+- Updated the previous "chaos stays specific" regression and added coverage
+  for default ticking: ordinary/explicit yes, sole crafted no, crafted plus
+  explicit yes. Suite is 792 tests.
+- The live gate picked up 1 more official PoE2 stat ID (9520 → **9521**) and
+  rebuilt the matrix dictionary; coverage 9521/9521 PoE2 and 18459/18459 PoE1.
+- **Verification and release record appended below.** No full parity claim.
+
 ## Release 1.1.18 — single-source pseudo replacement
 
 - PoE2 now replaces a single matching source with the EE2 pseudo filter for:

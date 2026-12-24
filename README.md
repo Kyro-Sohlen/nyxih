@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.1.19
+
+Released 2026-12-24.
+
+- **APT PoE1 chaos-resistance parity:** a single explicit, implicit or hybrid Chaos Resistance roll now becomes `pseudo.pseudo_total_chaos_resistance` (never elemental). The rare default selector ticks it for PoE1 except when it comes solely from one crafted modifier.
+- **Dictionary refreshed:** PoE2 **9521/9521**, PoE1 **18459/18459**.
+
 ## Status: 1.1.18
 
 Released 2026-12-24.

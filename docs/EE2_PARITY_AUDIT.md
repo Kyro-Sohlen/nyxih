@@ -109,7 +109,7 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   Tragedy, Pale Sovereign variants, rare Time-Lost jewels, wrapped
   unique/rune stats, five-mod Heart copies, Greentusk, veiled placeholders,
   headerless enchants, Relic promotion, category mappings and polarity queries;
-- live dictionary audit at 2026-12-24: PoE2 **9520/9520**, PoE1
+- live dictionary audit at 2026-12-24: PoE2 **9521/9521**, PoE1
   **18459/18459**, zero missing/stale; newly published PoE2 Allocates option
   IDs were imported into the local matrix dictionary, including the four
   Strike True / Sanguine Rite explicit+crafted IDs found at 1.0.91. The
@@ -273,9 +273,10 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   affixes start disabled, with pseudo totals/properties enabled. Nyxih's
   `selectRareDefaultIds` still ticks T1–2 explicit affixes and non-explicit
   numeric families, so its default search can be much tighter than APT.
-- APT defaults total Chaos Resistance on (except a single crafted source).
+- ~~APT defaults total Chaos Resistance on (except a single crafted source).
   Nyxih only always-enables total elemental resistance, total life and uses
-  remaining; total chaos stays unticked from one ordinary explicit.
+  remaining; total chaos stays unticked from one ordinary explicit.~~ —
+  implemented in 1.1.19 below.
 - APT's PoE1 default stat range setting is 10% of the roll; Nyxih uses 5% and
   its T1 high-roll-to-exact shortcut. Example 70–79 band roll 78: APT min 70,
   Nyxih min 78.
@@ -287,6 +288,13 @@ Source checkout: `.tools/Exiled-Exchange-2` (github.com/Kvan7/Exiled-Exchange-2)
   poison/percentage conversions). Nyxih resolves only its primary ID.
 - APT unique preset classification (Variant/fixedStats and hiding non-corrupted
   unique implicits) is not fully ported; this finding was source-traced only.
+
+- **APT total Chaos Resistance (1.1.19):** in PoE1 a single explicit, implicit
+  or hybrid Chaos Resistance source now resolves to
+  `pseudo.pseudo_total_chaos_resistance` (never to elemental resistance). The
+  rare/magic default selector ticks that pseudo for PoE1 except when it comes
+  solely from one crafted modifier. Updated the old "stays specific" test and
+  added the default-selection regression (suite 792 tests).
 
 ## Open parity gaps after this audit
 
