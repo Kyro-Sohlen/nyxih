@@ -1,9 +1,15 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-23 (Europe/Budapest)
-**Current published release:** **Nyxih 1.1.10** — published 2026-12-23 23:29:00 UTC; release commit **`b8ef5738`**, annotated tag **`v1.1.10`**. CI run **51462902061** succeeded.
-**Published assets:** `Nyxih-1.1.10-setup.exe` **183,141,452 bytes**, `Nyxih-1.1.10-portable.exe` **166,659,559 bytes**, blockmap 192,321, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.10>.
-**Installed app:** **1.1.10.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.10-setup.exe` (183,126,507 bytes). First fresh-profile smoke hit the N-lens focus timing flake; second recreated-profile run passed `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 213/38 ms; state restored, Regex byte-identical.
+**Current published release:** **Nyxih 1.1.11** — published 2026-12-23 23:55:32 UTC; release commit **`e1018d0b`**, annotated tag **`v1.1.11`**. CI run **51467321002** succeeded.
+**Published assets:** `Nyxih-1.1.11-setup.exe` **183,141,698 bytes**, `Nyxih-1.1.11-portable.exe` **166,661,649 bytes**, blockmap 192,352, latest.yml 342; setup SHA-512 matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.11>.
+**Installed app:** **1.1.11.0** at `%LOCALAPPDATA%\Programs\Nyxih\Nyxih.exe`, installed from local `dist\Nyxih-1.1.11-setup.exe` (183,126,766 bytes). First fresh-profile smoke hit a game-profile-switch timing flake; second recreated-profile run passed `SMOKE_OK`, no `SMOKE_FAIL`, `rendererErrors: []`, Price 212/43 ms; state restored, Regex byte-identical.
+
+## 2026-12-24 — Release 1.1.11: choice classification and badge cleanup
+
+- User screenshot: Twyzel current mods had yellow `choice` badges (136% increased Physical Damage, extra projectile, area-of-effect) though they are fixed current mods. Root cause: `uniqueDetails` computed `choice = variantCount > 1 && !appearsInAll`; patch-history variants (Pre 2.x/Current) were treated as random choices.
+- Fix: `versionVariantIds` detects Current/Pre/version labels; rows from those variants get `choice:false`, `appearsInAll:true` (so `alwaysFixed = !variable`). Genuine option pools (e.g. Zana's Ingenuity 18, Tombfist 8) stay choice. Removed `stat-tier-choice` badge from price.js entirely; internal flag remains for relaxation. Updated overlay audit check/contract. Added engine/Twyzel regression (Twyzel 0 choice rows) and render regression with forced `choice:true` asserting no badge.
+- **Verified:** 786/786 tests, audit 129/129, live coverage 9515/9515 PoE2 + 18459/18459 PoE1 zero gaps; CI 51467321002 success; setup 183,141,698 hash matches latest.yml; local 183,126,766 installed 1.1.11.0; packaged engine/price match; second smoke `SMOKE_OK`, 0 renderer errors.
 
 ## 2026-12-24 — Release 1.1.10: Twyzel local Physical Damage fix
 

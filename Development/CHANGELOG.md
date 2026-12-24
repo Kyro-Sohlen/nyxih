@@ -11,7 +11,23 @@
   choice flag remains for default ticks and unique relaxation.
 - Added engine/Twyzel and rendered-price regressions; updated the overlay
   audit contract to require the badge to be absent.
-- **Verification and release record appended below.** No full parity claim.
+- **Verification (pre-release):** full suite **786/786**, overlay audit
+  **129/129**, validate 2 valid / 31 known warnings, notes/diff clean; live
+  dictionaries PoE2 **9515/9515**, PoE1 **18459/18459**, zero gaps.
+- **Release record:** release commit **`e1018d0b`**; tag **`v1.1.11`**; CI run
+  [51467321002](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51467321002)
+  succeeded; release published 2026-12-23 23:55:32 UTC at
+  <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.1.11>. Assets: setup
+  **183,141,698 bytes** SHA-512
+  `vOpfZXJ2r9E3y3dk1Gu7M7UUq9YicL6KFQIW6WJCbNQtaXRKFYKzF/D6ilMc7cfDFLKco04Y1xsv9UMRRx0lgg==`
+  (matches latest.yml), portable **166,661,649 bytes**, blockmap **192,352**
+  bytes. Neutral notes published; URLs 200.
+- **Installed verification:** local setup **183,126,766 bytes** installed
+  1.1.11.0; packaged engine.js and price.js byte-match. First fresh-profile
+  smoke hit a game-profile-switch timing flake; second recreated-profile run
+  passed `SMOKE_OK`, no `SMOKE_FAIL`, 0 renderer errors, Price 212/43 ms;
+  state restored Regex 2 files and settings byte-identical. No full parity
+  claim.
 
 ## Release 1.1.10 — Twyzel local Physical Damage fix
 

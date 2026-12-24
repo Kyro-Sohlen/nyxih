@@ -22,6 +22,12 @@
 
 ---
 
+## 2026-12-24 — Release 1.1.11: choice classification and badge cleanup
+- **Task / why:** User said many unique modifiers falsely show "choice" and asked to remove the noisy badge.
+- **Root cause / fix:** engine.js `uniqueDetails` treated patch-history variant presence gaps as random choice. Added `versionVariantIds` (Current/Pre/version labels) so those rows get choice:false, appearsInAll:true. Genuine option pools remain choice. Removed `stat-tier-choice` badge from price.js; internal `choice` still drives relaxation. Added Twyzel engine regression + render absence regression; updated overlay audit contract.
+- **Verified:** 786/786 tests, audit 129/129, live 9515/9515 + 18459/18459 zero gaps; CI 51467321002 success; setup 183,141,698 SHA matches latest.yml, portable 166,661,649, blockmap 192,352; local 183,126,766 installed 1.1.11.0; packaged files match; smoke second try `SMOKE_OK`, rendererErrors [], Price 212/43 ms; state restored.
+- **Commit / push:** release **`e1018d0b`**, tag **`v1.1.11`**, pushed; record follows.
+
 ## 2026-12-24 — Release 1.1.10: Twyzel local Physical Damage fix
 - **Task / why:** User reported Twyzel added Physical Damage filter returns nothing.
 - **Root cause / fix:** unique-layout matrix tradeStatId pointed at global `explicit.stat_960081730` and bypassed `preferLocal`. In client.js, skip matrix bypass when preferLocal and matrix text has no `(Local)`; resolver picks local `explicit.stat_1940865751`. Applies to all weapon-local stats.
