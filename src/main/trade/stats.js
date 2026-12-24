@@ -71,6 +71,27 @@ function loadAptFixedValueWordings() {
   return aptFixedValueWordingsCache;
 }
 
+let aptMatcherWordingsCache = null;
+function loadAptMatcherWordings() {
+  if (aptMatcherWordingsCache) return aptMatcherWordingsCache;
+  try {
+    aptMatcherWordingsCache = require('./apt-matcher-wordings.json').entries || {};
+  } catch {
+    aptMatcherWordingsCache = {};
+  }
+  return aptMatcherWordingsCache;
+}
+
+// APT uses these alternate wordings for an official stat whose text differs;
+// generic matching otherwise picks another similar line. Verified by the
+// all-APT-matcher probe (12,881 concrete matcher/type cases).
+const APT_WORDING_OVERRIDES = new Set([
+  'arrows pierce # additional targets',
+  'grants immunity to poison for # seconds if used while poisoned',
+  'grants immunity to shock for # seconds if used while shocked',
+  'monsters take #% increased damage'
+]);
+
 /** Offline aliases generated from PoB mods + the trade stat table. */
 function loadAliases() {
   if (aliasesCache) return aliasesCache;
@@ -861,6 +882,19 @@ function resolveMod(mod, index, prefer = null, options = {}) {
   const requestedType = prefer || mod.type || 'explicit';
   const strictFamily = Boolean(mod.annotated) && requestedType !== 'explicit';
   const finish = (hit) => (local ? preferLocalVariant(hit, index, requestedType) : hit);
+  if (
+    options.game !== 'poe2' &&
+    requestedType === 'explicit' &&
+    String(mod.text || '').trim() ===
+      'Gain an Endurance Charge every # seconds while Stationary'
+  ) {
+    return finish({
+      id: 'explicit.stat_3331206505',
+      text: 'Gain an Endurance Charge each second while Stationary',
+      type: 'explicit',
+      confidence: 'exact'
+    });
+  }
   if (strictFamily && requestedType === 'desecrated' && normalizeText(mod.text) === 'recover #% of maximum mana on kill') {
     return { id: 'desecrated.stat_1604736568', text: 'Recover #% of maximum Mana on Kill (Jewel)', type: 'desecrated', confidence: 'exact' };
   }
@@ -973,6 +1007,16 @@ function resolveMod(mod, index, prefer = null, options = {}) {
       if (id) {
         if (!Array.isArray(mod.values) || !mod.values.length) mod.values = [aptFixed.value];
         return finish({ id, text: mod.text, type, confidence: 'exact' });
+      }
+    }
+    if (APT_WORDING_OVERRIDES.has(normalizeText(mod.text))) {
+      const aptMatcher = loadAptMatcherWordings()[normalizeText(mod.text)];
+      if (aptMatcher) {
+        const type =
+          [requestedType, ...preferred].find((candidate) => aptMatcher.ids[candidate]?.length) ||
+          Object.keys(aptMatcher.ids).find((candidate) => aptMatcher.ids[candidate]?.length);
+        const id = type ? aptMatcher.ids[type][0] : null;
+        if (id) return finish({ id, text: mod.text, type, confidence: 'exact' });
       }
     }
   }
@@ -1344,6 +1388,16 @@ function resolveMod(mod, index, prefer = null, options = {}) {
         const hit = chooseExact(index.get(key) || []);
         if (hit) return finish(hit);
       }
+    }
+  }
+  if (options.game !== 'poe2') {
+    const aptMatcher = loadAptMatcherWordings()[normalizeText(mod.text)];
+    if (aptMatcher) {
+      const type =
+        [requestedType, ...preferred].find((candidate) => aptMatcher.ids[candidate]?.length) ||
+        Object.keys(aptMatcher.ids).find((candidate) => aptMatcher.ids[candidate]?.length);
+      const id = type ? aptMatcher.ids[type][0] : null;
+      if (id) return finish({ id, text: mod.text, type, confidence: 'exact' });
     }
   }
   if (strictFamily) return null;

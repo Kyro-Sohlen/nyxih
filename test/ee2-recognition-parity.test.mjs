@@ -972,6 +972,22 @@ test('APT Tincture-only Melee Strike splash selects the reduced-Area wording sta
   assert.equal(resolve('Rings'), 'explicit.stat_3675300253');
 });
 
+test('APT broad wording aliases override similar official texts and keep the requested family', () => {
+  const index = buildIndex([]).byText;
+  assert.equal(
+    resolveMod({ text: 'Arrows Pierce # additional Targets', type: 'explicit' }, index, 'explicit', { game: 'poe1' })?.id,
+    'explicit.stat_3423006863'
+  );
+  assert.equal(
+    resolveMod({ text: 'Arrows Pierce # additional Targets', type: 'implicit' }, index, 'implicit', { game: 'poe1' })?.id,
+    'implicit.stat_3423006863'
+  );
+  assert.equal(
+    resolveMod({ text: 'Gain an Endurance Charge every # seconds while Stationary', type: 'explicit' }, index, 'explicit', { game: 'poe1' })?.id,
+    'explicit.stat_3331206505'
+  );
+});
+
 test('PoE2 tablet, Tower Augmentation and class-qualified duration selectors use official texts', () => {
   const entries = [
     { id: 'explicit.stat_1256719186', text: '#% increased Duration (Flask)' },

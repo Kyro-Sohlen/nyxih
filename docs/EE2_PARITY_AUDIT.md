@@ -530,6 +530,18 @@ without the flag merge.
   Re-probe: **1,135 of 1,135** fixed-value matcher/type cases now select the
   expected official stat, up from 412. Generator:
   `scripts/build-apt-fixed-value-wordings.mjs`.
+- **APT broad wording aliases (post-1.0.1202):** generated
+  `src/main/trade/apt-matcher-wordings.json` from all top-level APT English
+  matcher strings (10,688 unambiguous entries; 18 conflicting entries skipped).
+  Used only as a late fallback after exact/context resolution, except for the
+  small set of wordings where the probe proved another official text was
+  chosen wrongly (Arrows Pierce additional Targets, immunity wordings,
+  Monsters take increased Damage, Endurance Charge each second). Probe:
+  **12,881 of 12,881** concrete matcher/type cases now match the expected
+  APT stat. The literal 4-second Endurance Charge wording still selects
+  stat_2156210979; only the raw `# seconds` APT placeholder uses the
+  each-second stat_3331206505 override. Generator:
+  `scripts/build-apt-matcher-wordings.mjs`.
 - **Advanced matcher strings and complete worded values.** The no-context
   matcher probe now resolves every one of the 5,483 strings that have a trade
   target; the 8 left have no trade stat IDs. Nyxih also handles trailing
