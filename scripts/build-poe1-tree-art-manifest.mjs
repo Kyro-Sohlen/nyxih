@@ -40,7 +40,9 @@ while ((match = groupRe.exec(section))) {
 const wanted = new Set([
   'normalActive', 'normalInactive', 'notableActive', 'notableInactive',
   'keystoneActive', 'keystoneInactive', 'mastery', 'frame',
-  'groupBackground', 'startNode', 'ascendancy', 'background'
+  'groupBackground', 'startNode', 'ascendancy', 'background',
+  'masteryConnected', 'masteryActiveSelected', 'masteryInactive', 'masteryActiveEffect',
+  'tattooActiveEffect', 'jewel', 'line', 'jewelRadius'
 ]);
 const sheets = {};
 const copied = new Set();

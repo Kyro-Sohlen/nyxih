@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1217
+
+Released 2026-12-24.
+
+- **PoE1 tree art corrected:** mastery nodes now use the official active/inactive mastery icons instead of legacy placeholders, and connectors are constrained to the selected ascendancy with connected orbit-derived curves.
+
 ## Status: 1.0.1216
 
 Released 2026-12-24.

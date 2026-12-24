@@ -1,5 +1,24 @@
 # Changelog
 
+## Release 1.0.1217 — official PoE1 mastery art and connected curves
+
+- **Official mastery art:** 3_29/3_30 node data now carries `inactiveIcon` and
+  `activeIcon` from PoB's TreeData; the PoE1 renderer picks
+  `masteryInactive` / `masteryActiveSelected` sprites for each mastery node
+  instead of the legacy `mastery` sheet. All 315 masteries resolve in both
+  snapshots. Added the official mastery, jewel, tattoo, line and jewel-radius
+  sheets to the 3_29 art manifest/assets.
+- **Connected curves:** the experimental PoB1 textured line/orbit quads did not
+  land correctly with Canvas2D's affine two-triangle approximation and were
+  removed from the PoE1 render path. The tree uses its exact official
+  group/orbit geometry for vector arcs, filters connectors to the active
+  ascendancy, and keeps the official node/mastery art. Live source capture
+  confirmed the 130-node build draws connected paths and official mastery
+  icons.
+- **Verification:** 829/829 tests; targeted tree/UI/data tests passed.
+  Source CDP capture inspected (`poe1-tree-vector-connected.png`).
+  Release record pending, final smoke/CI pending.
+
 ## Release 1.0.1216 — PoE1 tree repair, Builds folder picker, lightened grey
 
 - **PoE1 tree root cause:** the shipped tree was TreeData `3_27` while the

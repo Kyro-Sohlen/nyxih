@@ -1117,24 +1117,23 @@ function treeArtKey(build) {
 function treeArtFilesFor(build, manifest) {
   const game = build?.data?.game === 'poe1' ? 'poe1' : 'poe2';
   const cls = String(build?.data?.build?.className || '').toLowerCase();
-  if (game === 'poe1') {
-    const files = [
-      'skills-3.jpg', 'skills-disabled-3.jpg', 'frame-3.png', 'group-background-3.png',
-      'mastery-3.png', 'ascendancy-3.webp', 'bloodline-3.webp', 'background-3.png'
-    ];
-    const background = manifest?.classBackgrounds?.[cls];
-    if (background?.file) files.push(background.file);
-    return files;
-  }
-  // PoB2's DDS-derived manifest has a variable set of atlas files (icons,
-  // round frames, mastery patterns, BGTree ring). Load every sheet listed by
-  // the manifest, plus all class background sheets (all ascendancy portraits
-  // are drawn around the wheel).
+  // Load every sheet listed by the manifest. PoE1 now also includes its
+  // official line/orbit atlas and mastery/jewel/tattoo sheets; PoE2 has the
+  // DDS-derived icon/frame/mastery/BGTree sheets.
   const files = [];
-  for (const sheet of Object.values(manifest?.sheets || {})) {
+  const poe1UsedSheets = new Set([
+    'background', 'normalActive', 'normalInactive', 'notableActive', 'notableInactive',
+    'keystoneActive', 'keystoneInactive', 'mastery', 'masteryInactive', 'masteryActiveSelected',
+    'ascendancy', 'startNode', 'groupBackground', 'frame'
+  ]);
+  for (const [sheetName, sheet] of Object.entries(manifest?.sheets || {})) {
+    if (game === 'poe1' && !poe1UsedSheets.has(sheetName) && !/bloodline/i.test(sheetName)) continue;
     if (sheet?.file && !files.includes(sheet.file)) files.push(sheet.file);
   }
-  for (const definition of Object.values(manifest?.classBackgrounds || {})) {
+  const backgrounds = game === 'poe1'
+    ? [manifest?.classBackgrounds?.[cls]].filter(Boolean)
+    : Object.values(manifest?.classBackgrounds || {});
+  for (const definition of backgrounds) {
     if (definition?.file && !files.includes(definition.file)) files.push(definition.file);
   }
   for (const connector of Object.values(manifest?.connectorAssets || {})) {
@@ -1521,14 +1520,28 @@ function wireTreeArt(build) {
     let iconSprite = null;
     let iconImage = null;
     let activeSprite = null;
+    let masteryEffectSprite = null;
+    let masteryEffectImage = null;
     let frameSprite = null;
     let frameImage = null;
     let startSprite = null;
     const socketArtFlag = !isPoe1 && Boolean(node[14]);
     if (isPoe1) {
       if (kind === 3) {
-        iconSprite = art.sheets.mastery?.sprites?.[icon] || null;
-        iconImage = imagesBySheet.mastery;
+        const masterySheet = isAllocated ? 'masteryActiveSelected' : 'masteryInactive';
+        const masteryIcon = String((isAllocated ? node[15] : node[14]) || '');
+        const selected =
+          (masteryIcon && art.sheets[masterySheet]?.sprites?.[masteryIcon]) ||
+          art.sheets.mastery?.sprites?.[icon] ||
+          null;
+        iconSprite = selected;
+        iconImage = selected === art.sheets.mastery?.sprites?.[icon]
+          ? imagesBySheet.mastery
+          : imagesBySheet[masterySheet];
+        if (isAllocated && node[12]) {
+          masteryEffectSprite = art.sheets.masteryActiveEffect?.sprites?.[node[12]] || null;
+          masteryEffectImage = imagesBySheet.masteryActiveEffect;
+        }
       } else if (kind === 7) {
         // PoB draws the selected class's large centre artwork on its class
         // start node; every other class start uses the inactive background.
@@ -1668,6 +1681,8 @@ function wireTreeArt(build) {
       iconSprite,
       activeSprite,
       iconImage,
+      masteryEffectSprite,
+      masteryEffectImage,
       frameAlloc,
       frameNormal,
       frameSprite,
@@ -1946,9 +1961,9 @@ function wireTreeArt(build) {
   let connectorRenders = isPoe1
     ? []
     : buildPoe2TexturedConnectors(tree, art, allocated, connectorImages, mapX, mapY);
-  if (!isPoe1) {
+  {
     // Hide connector quads belonging to other-class ascendancy subgraphs too;
-    // their nodes are filtered out above.
+    // their nodes are filtered out above. This applies to both games.
     const visibleHashes = new Set(entries.map((entry) => entry.hash));
     const ascHashes = activeAscLower
       ? new Set(entries.filter((entry) => entry.ascendancyName.toLowerCase() === activeAscLower).map((entry) => entry.hash))
@@ -1956,7 +1971,7 @@ function wireTreeArt(build) {
     connectorRenders = connectorRenders
       .filter((connector) => visibleHashes.has(connector.from) && visibleHashes.has(connector.to))
       .map((connector) => {
-        if (!activeAscShift || (!ascHashes.has(connector.from) && !ascHashes.has(connector.to))) return connector;
+        if (isPoe1 || !activeAscShift || (!ascHashes.has(connector.from) && !ascHashes.has(connector.to))) return connector;
         return {
           ...connector,
           verts: connector.verts.map((value, index) => value + (index % 2 === 0 ? activeAscShift.x : activeAscShift.y))
@@ -2318,13 +2333,117 @@ function buildPoe2TexturedConnectors(tree, art, allocated, images, mapX, mapY) {
   return out;
 }
 
-function drawTreeArtTexturedQuad(ctx, image, verts, c) {
+function buildPoe1TexturedConnectors(tree, art, allocated, images, mapX, mapY) {
+  const sheet = art.sheets?.line;
+  const image = images.line;
+  if (!sheet?.sprites || !image) return [];
+  const sprites = sheet.sprites;
+  const angleOf = (node) =>
+    orbitAngleRadians(tree.skillsPerOrbit?.[node[9]] || 1, node[10]);
+  const toMapped = (verts) => [
+    mapX(verts[0]), mapY(verts[1]), mapX(verts[2]), mapY(verts[3]),
+    mapX(verts[4]), mapY(verts[5]), mapX(verts[6]), mapY(verts[7])
+  ];
+  const out = [];
+  const nodeByHash = new Map(tree.nodes.map((node) => [Number(node[0]), node]));
+  for (const [fromHash, toHash] of tree.edges || []) {
+    const node1 = nodeByHash.get(Number(fromHash));
+    const node2 = nodeByHash.get(Number(toHash));
+    if (!node1 || !node2) continue;
+    const state = allocated.has(Number(fromHash)) && allocated.has(Number(toHash)) ? 'Active' : 'Normal';
+    const c = [1, 1, 0, 0, 0, 0, 0, 0];
+    if (node1[8] === node2[8] && node1[9] === node2[9]) {
+      let first = node1;
+      let second = node2;
+      let a1 = angleOf(first);
+      let a2 = angleOf(second);
+      if (a1 > a2) {
+        [first, second] = [second, first];
+        [a1, a2] = [a2, a1];
+      }
+      let arcAngle = a2 - a1;
+      if (arcAngle >= Math.PI) {
+        [first, second] = [second, first];
+        [a1, a2] = [a2, a1];
+        arcAngle = Math.PI * 2 - arcAngle;
+      }
+      if (arcAngle <= Math.PI && arcAngle > 0) {
+        const group = tree.groups?.[first[8]];
+        if (!group) continue;
+        const arcs = [];
+        let primaryAngle = arcAngle;
+        if (arcAngle > Math.PI / 2) {
+          primaryAngle = arcAngle / 2;
+          arcs.push({ angle: primaryAngle, mirrored: true });
+        }
+        arcs.push({ angle: primaryAngle, mirrored: false });
+        for (const part of arcs) {
+          const sprite = sprites[`Orbit${first[9]}${state}`] || sprites[`Orbit${first[9]}Normal`];
+          if (!sprite) continue;
+          const clipAngle = Math.PI / 4 - part.angle / 2;
+          const p = 1 - Math.max(Math.tan(clipAngle), 0);
+          const size = sprite[2] * 2 * 1.33;
+          let angle = a1 - clipAngle;
+          if (part.mirrored) angle += part.angle;
+          const ox = size * Math.SQRT2 * Math.sin(angle + Math.PI / 4);
+          const oy = size * Math.SQRT2 * -Math.cos(angle + Math.PI / 4);
+          const cx = group[0] + ox;
+          const cy = group[1] + oy;
+          const verts = [
+            group[0], group[1],
+            cx + (size * Math.sin(angle) - ox) * p, cy + (size * -Math.cos(angle) - oy) * p,
+            cx, cy,
+            cx + (size * Math.cos(angle) - ox) * p, cy + (size * Math.sin(angle) - oy) * p
+          ];
+          if (part.mirrored) {
+            const tx = verts[2], ty = verts[3];
+            verts[2] = verts[6]; verts[3] = verts[7];
+            verts[6] = tx; verts[7] = ty;
+          }
+          out.push({
+            image, state, from: Number(fromHash), to: Number(toHash), sprite, c: [1, 1, 0, p, 0, 0, p, 0],
+            verts: toMapped(verts)
+          });
+        }
+        continue;
+      }
+    }
+    const normal = sprites.LineConnectorNormal;
+    const active = sprites.LineConnectorActive;
+    const use = state === 'Active' && active ? active : normal;
+    if (!normal || !use) continue;
+    const vx = node2[1] - node1[1];
+    const vy = node2[2] - node1[2];
+    const dist = Math.hypot(vx, vy);
+    if (!dist) continue;
+    const thickness = normal[3] * 1.33;
+    const k = thickness / dist;
+    const nx = vx * k;
+    const ny = vy * k;
+    const endS = dist / (normal[2] * 1.33);
+    out.push({
+      image, state, from: Number(fromHash), to: Number(toHash), sprite: use,
+      c: [0, 1, 0, 0, endS, 0, endS, 1],
+      verts: toMapped([
+        node1[1] - ny, node1[2] + nx, node1[1] + ny, node1[2] - nx,
+        node2[1] + ny, node2[2] - nx, node2[1] - ny, node2[2] + nx
+      ])
+    });
+  }
+  return out;
+}
+
+function drawTreeArtTexturedQuad(ctx, image, verts, c, sourceRect = null) {
   if (!image?.naturalWidth) return;
   const w = image.naturalWidth;
   const h = image.naturalHeight;
+  const sx = sourceRect ? sourceRect[0] : 0;
+  const sy = sourceRect ? sourceRect[1] : 0;
+  const sw = sourceRect ? sourceRect[2] : w;
+  const sh = sourceRect ? sourceRect[3] : h;
   const uv = [
-    [c[0] * w, c[1] * h], [c[2] * w, c[3] * h],
-    [c[4] * w, c[5] * h], [c[6] * w, c[7] * h]
+    [sx + c[0] * sw, sy + c[1] * sh], [sx + c[2] * sw, sy + c[3] * sh],
+    [sx + c[4] * sw, sy + c[5] * sh], [sx + c[6] * sw, sy + c[7] * sh]
   ];
   const pts = [[verts[0], verts[1]], [verts[2], verts[3]], [verts[4], verts[5]], [verts[6], verts[7]]];
   // Canvas2D has no native textured quad: draw the two triangles with an
@@ -2782,14 +2901,14 @@ function drawTreeArt() {
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   if (!isPoe1 && runtime.connectorRenders?.length) {
-    // Exact PoB2 connector polygons mapped to the official Character/
-    // CharacterAscendancy LineConnector + Orbit1..9 Normal/Active PNG
-    // textures. No hand-drawn approximation of line thickness/taper/glow.
+    // Exact PoB connector polygons mapped to official line/orbit textures.
+    // PoB1 uses the `line` sprite atlas (same math as PoB2's connector art),
+    // which keeps its tapered/ornate arcs attached to every node.
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     for (const connector of runtime.connectorRenders) {
-      ctx.globalAlpha = connector.state === 'Active' ? 1 : 0.32;
-      drawTreeArtTexturedQuad(ctx, connector.image, connector.verts, connector.c);
+      ctx.globalAlpha = isPoe1 ? 1 : connector.state === 'Active' ? 1 : 0.32;
+      drawTreeArtTexturedQuad(ctx, connector.image, connector.verts, connector.c, connector.sprite || null);
     }
     ctx.globalAlpha = 1;
     ctx.imageSmoothingQuality = 'low';

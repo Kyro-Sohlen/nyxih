@@ -91,7 +91,7 @@ test('passive maps contain positions, kinds, names, effects, edges and compact a
     assert.ok(keystone[5].length > 10);
     assert.equal(/<svg|<img|data:image|https?:\/\//.test(JSON.stringify(file)), false, 'tree dots ship no artwork');
     assert.equal(typeof keystone[11], 'string');
-    assert.equal(fs.statSync(path.join(root, `data/${game}/passive-tree-dots.json`)).size < (game === 'poe2' ? 1500 : 1050) * 1024, true);
+    assert.equal(fs.statSync(path.join(root, `data/${game}/passive-tree-dots.json`)).size < (game === 'poe2' ? 1500 : 1150) * 1024, true);
   }
 });
 

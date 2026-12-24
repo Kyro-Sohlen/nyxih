@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1216 (2026-12-24)
+**Status:** current as of 1.0.1217 (2026-12-24)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1217 highlights (2026-12-24)
+
+- **PoE1 official mastery art:** each mastery node now loads its real active/inactive mastery sprite from TreeData 3_29 (and 3_30) instead of the legacy `mastery` placeholder; extra official mastery effect/jewel/connector sheets are bundled. Connectors use the exact official orbit/group geometry, filtered to the selected ascendancy; the textured PoB line quad was inaccurate in Canvas2D and is not used.
 
 ## 1.0.1216 highlights (2026-12-24)
 

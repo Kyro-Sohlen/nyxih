@@ -132,6 +132,8 @@ for (const match of nodesText.matchAll(/\n        \[(\d+)\]= \{([\s\S]*?)\n     
   const stats = stringTokens(tableText(body, 'stats')).join('\n');
   const reminder = stringTokens(tableText(body, 'reminderText')).join('\n');
   const activeEffect = scalar(body, 'activeEffectImage') || '';
+  const inactiveIcon = scalar(body, 'inactiveIcon') || '';
+  const activeIcon = scalar(body, 'activeIcon') || '';
   const out = stringTokens(tableText(body, 'out')).map(Number).filter(Number.isFinite);
   nodes.set(hash, {
     hash,
@@ -145,6 +147,8 @@ for (const match of nodesText.matchAll(/\n        \[(\d+)\]= \{([\s\S]*?)\n     
     stats,
     reminder,
     activeEffect,
+    inactiveIcon,
+    activeIcon,
     classStartIndex: Number.isInteger(classStartIndex) ? classStartIndex : null,
     isProxy,
     isBlighted: body.includes('\n            ["isBlighted"]= true,'),
@@ -220,7 +224,9 @@ const packed = list.map((node) => [
   node.position,
   node.icon,
   node.activeEffect,
-  node.classStartIndex
+  node.classStartIndex,
+  node.inactiveIcon,
+  node.activeIcon
 ]);
 
 const kinds = ['small', 'notable', 'keystone', 'mastery', 'jewel', 'ascendancy-start', 'attribute', 'class-start'];

@@ -35,6 +35,20 @@ test('PoE1 ships the full PoB/GGG passive tree design: art sheets, class backgro
   const kinds = tree.kinds;
   const masteries = tree.nodes.filter((node) => kinds[node[3]] === 'mastery');
   assert.ok(masteries.every((node) => art.sheets.mastery.sprites[node[11]]), 'all PoE1 mastery icons resolve');
+  assert.ok(
+    masteries.every(
+      (node) =>
+        node[14] &&
+        node[15] &&
+        art.sheets.masteryInactive.sprites[node[14]] &&
+        art.sheets.masteryActiveSelected.sprites[node[15]]
+    ),
+    'all PoE1 mastery nodes use the official active/inactive mastery art'
+  );
+  assert.ok(
+    masteries.some((node) => node[12] && art.sheets.masteryActiveEffect.sprites[node[12]]),
+    'PoE1 mastery effect artwork is in the manifest'
+  );
   const resolvedIcons = tree.nodes.filter((node) =>
     ['normalActive', 'notableActive', 'keystoneActive', 'mastery'].some((sheet) => art.sheets[sheet].sprites[node[11]])
   ).length;
