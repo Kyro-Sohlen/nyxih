@@ -13,6 +13,12 @@
 **Rules**
 - Never write secrets, cookies, tokens, real account discriminators/emails, or private personal data.
 
+## 2026-12-24 — Released Nyxih 1.0.1219 (connector hotfix)
+- **User feedback:** 1.0.1218 broke the tree worse: arcs not connected. Investigated PoB's actual `SimpleGraphic` Quad implementation (source downloaded to `.smoke/pob-r_main.cpp`): `DrawImageQuad` = two affine triangles `{0,1,2,0,2,3}` — no homography. So 1218's `unitSquareHomography` remap was wrong; removed projective routing for PoE1 connectors.
+- **Real cause:** PoB's BuildArc uses `self.assets` legacy individual connector PNG dimensions (Orbit1 34, Orbit2 64, Orbit3 131, Orbit4 191, Orbit5 256, Orbit6 327; Active 40/71/137/198/262/333; LineConnector 736×16), not 3_29 atlas rect widths (130/322; 368×13). Now `buildPoe1TexturedConnectors` passes legacy sizes while sampling the official 3_29 atlas with `drawTreeArtTexturedQuad` (affine). Screenshot `.smoke/poe1-legacy-dims.png` and node-center marked `.smoke/poe1-legacy-node-markers.png` inspected.
+- Release commit `8d82a095`, tag `v1.0.1219`, CI `51644973410` success; setup 190,263,352 (SHA-512 matches latest.yml), portable 173,696,219, blockmap 199,049, latest.yml 348; notes published.
+- Gates: 829 tests, overlay 129, diff clean; source `SMOKE_OK` (232/56 ms), installed `SMOKE_OK` (289/54 ms), 96 captures/0 errors. State restored (`weathered`, `showLens=false`), installed 1.0.1219 running.
+
 ## 2026-12-24 — Released Nyxih 1.0.1218
 - **PoE1 connector fix:** after 1.0.1217 user reported unchanged tree. Root cause: PoB1 `line-3.png` line/orbit quads need projective mapping; our affine 2-triangle helper distorted arcs (and after 1.0.1217 they were disabled). Implemented `unitSquareHomography`, `mapUnitSquare`, `drawTreeArtProjectiveQuad` (4×4 tessellation), re-enabled `buildPoe1TexturedConnectors`, loaded `line` sheet, and filtered to visible ascendancy. Live source CDP capture `poe1-tree-projective-actual.png` inspected — connected official arcs.
 - Release commit `151c394c`, tag `v1.0.1218`, CI `51641565781` success; setup 190,262,986 (SHA-512 matches latest.yml), portable 173,693,671, blockmap 198,937, latest.yml 348; notes published.

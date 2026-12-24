@@ -14,7 +14,20 @@
   two-triangle affine quads with PoB's legacy connector sizes for geometry;
   the official 3_29 atlas supplies the texture. Verified by zoomed source
   canvas capture: arcs meet node frames (`poe1-legacy-node-markers.png`).
-- **Verification:** pending final smoke/CI.
+- **Verification:** 829/829 tests; overlay 129; notes checker OK; diff clean.
+  Source smoke `SMOKE_OK` (96 captures, 0 errors, price 232/56 ms); installed
+  smoke `SMOKE_OK` (96 captures, 0 errors, price 289/54 ms). Source CDP capture
+  with node-center markers inspected (`poe1-legacy-dims.png`,
+  `poe1-legacy-node-markers.png`).
+- **Release record:** release commit **`8d82a095`**; tag **`v1.0.1219`**; CI
+  run [51644973410](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51644973410)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1219>.
+  Assets: setup **190,263,352 bytes** SHA-512
+  `CKuLfO7Z6gHMAub8ZwV42e9RfDYrVCzt0Q+knDq8t5YrZjce+K1LvjCqpeh0QVntGatOaRaYhAnKSICFCwcdVg==`
+  (matches latest.yml), portable **173,696,219 bytes**, blockmap **199,049**
+  bytes, latest.yml 348. Player-facing notes published.
+- **State:** installed 1.0.1219.0; restored `weathered` / `showLens=false`;
+  Regex byte-identical; app running.
 
 ## Release 1.0.1218 — projective PoE1 connector rendering
 
