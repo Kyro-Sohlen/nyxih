@@ -1,5 +1,11 @@
 # Changelog
 
+## Release 1.0.1246 — filters stay visible; Search and Clear move to filter-column footer
+
+- **Reported after 1.0.1245:** all filters are now visible together, so the Hide/Show filters button is no longer needed. Removed `toggle-filters`, `setFiltersCollapsed`, the `filters-collapsed` CSS/state, and the `keepFiltersOpen` option; searches and imports no longer auto-hide the stat filters.
+- **Search/Clear moved:** both buttons now live in `.filters-actions` at the bottom center of the left filter column, after the stat-filter block. The right results header now begins with Save search + separator + Listings/count (left) and Live/Rapid Buy (right). Removed the first separator from that header.
+- **Tests/source smoke:** search-card, search-feedback, search-folders-layout and overlay-audit updated; source smoke `SMOKE_OK` and `.smoke/nyxih-search-card.png` confirm Search/Clear centered at the bottom of the left column and no Hide filters button. Verification pending installed smoke/CI.
+
 ## Release 1.0.1245 — stat filters with the other filters; compact header beside Listings
 
 - **Reported after 1.0.1244:** the additional Stat Filters block was still above Listings on the right. Moved `#stat-filter-block` into the left `#filters-pane` after `#filters-groups` so they sit together below the regular filter groups; the right `.stats-pane` now has only the results header, activity/live strip and listings.

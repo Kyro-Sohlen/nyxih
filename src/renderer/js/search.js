@@ -1407,7 +1407,7 @@ function filterByItemStats(listing) {
   renderStats();
   updateDirtyIndicator();
   note(`${added.length} item stat${added.length === 1 ? '' : 's'} added to the default filter group.`);
-  if (!searchOperationActive()) void runSearch({ keepFiltersOpen: true });
+  if (!searchOperationActive()) void runSearch();
 }
 
 let statGroupMenuState = null;
@@ -2466,19 +2466,6 @@ function updateDirtyIndicator() {
   button.title = dirty ? 'Filters changed — run the search' : 'Run the search';
 }
 
-function setFiltersCollapsed(collapsed) {
-  const main = document.querySelector('.search-main');
-  if (!main) return;
-  main.classList.toggle('filters-collapsed', Boolean(collapsed));
-  const button = document.getElementById('toggle-filters');
-  if (button) {
-    button.textContent = collapsed ? 'Show filters' : 'Hide filters';
-    button.title = collapsed
-      ? 'Show the top stat filters'
-      : 'Hide the top stat filters (side filters stay visible)';
-    button.setAttribute('aria-expanded', String(!collapsed));
-  }
-}
 
 function applyState(saved) {
   if (!saved) return;
@@ -2496,7 +2483,6 @@ function applyState(saved) {
   queryNameEl.value = saved.type || saved.name || '';
   document.getElementById('query-status').value = saved.status || 'securable';
   syncSelects();
-  setFiltersCollapsed(false);
   renderFilters();
   renderStats();
   resultsEl.innerHTML = '<p class="muted small">Saved filters loaded. Press Search.</p>';
@@ -3503,7 +3489,7 @@ if (window.nyxih.onTradeSearchLiveSettings) {
   window.nyxih.onTradeSearchLiveSettings((settings) => applyLiveSettings(settings));
 }
 
-async function runSearch(options = {}) {
+async function runSearch() {
   if (state.live.active || state.live.visible) await stopLive({ silent: true });
   if (searchOperationActive()) return;
   // A new search will carry the active sort in its payload, so any queued sort
@@ -3531,10 +3517,6 @@ async function runSearch(options = {}) {
     state.lastSearchPayload = JSON.parse(JSON.stringify(requestPayload));
     state.lastPayloadKey = searchPayloadKey();
     state.lastSearchLabel = queryNameEl.value.trim() || state.league;
-    setFiltersCollapsed(
-      !options.keepFiltersOpen &&
-        (Number(result.total) || 0) > 0
-    );
     renderResults(result);
     setLiveUi();
     note('');
@@ -4021,10 +4003,6 @@ saveDialog.addEventListener('mousedown', (event) => {
   if (event.target === saveDialog) closeSaveDialog();
 });
 
-document.getElementById('toggle-filters').addEventListener('click', () => {
-  const main = document.querySelector('.search-main');
-  setFiltersCollapsed(!main?.classList.contains('filters-collapsed'));
-});
 
 document.getElementById('open-rapid-buy')?.addEventListener('click', () => {
   void openRapidBuy();
@@ -4142,7 +4120,6 @@ document.getElementById('clear-filters').addEventListener('click', async () => {
   state.importedQuery = null;
   state.lastSearchPayload = null;
   state.lastSearchLabel = '';
-  setFiltersCollapsed(false);
   clearSearchError();
   updateDirtyIndicator();
   setLiveUi();
@@ -4249,7 +4226,6 @@ async function adoptImportedSearchGame(next, preferredLeague = '') {
     (settings.trade?.game === next ? settings.trade?.league : '') ||
     '';
   await loadLeagues(next);
-  setFiltersCollapsed(false);
   renderStats();
   enhanceSelects(document.querySelector('.search-fields'));
   syncSelects();
@@ -4357,9 +4333,6 @@ async function runImportedQuery(payload) {
     state.sortKey = '';
     state.sortDir = -1;
     state.sortModKey = '';
-    // Keep the selected stat rows visible on import (the old behaviour collapsed
-    // them, which made "Open in Trade" look like it dropped every stat).
-    setFiltersCollapsed(false);
     renderResults(result);
     setLiveUi();
     note(payload.label ? `Opened in Trade: ${payload.label}` : 'Search opened from Price Check.');
@@ -4546,7 +4519,6 @@ async function initializeSearch(payload = null) {
       (settings.trade?.game === state.game ? settings.trade?.league : '') ||
       '';
     await loadLeagues(state.game);
-    setFiltersCollapsed(false);
     renderStats();
     enhanceSelects(document.querySelector('.search-fields'));
     syncSelects();

@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1246
+
+Released 2026-12-25.
+
+- **Filters are always visible:** removed the Hide filters/Show filters button and its collapse state because all filters now live together in the left column. **Search** and **Clear** moved to a centered row at the bottom of that filter column. The right header now starts with Save search + Listings count on the left, with Live and Rapid Buy on the right.
+
 ## Status: 1.0.1245
 
 Released 2026-12-25.

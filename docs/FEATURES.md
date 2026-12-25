@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1245 (2026-12-25)
+**Status:** current as of 1.0.1246 (2026-12-25)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1246 highlights (2026-12-25)
+
+- **Always-visible filters:** removed `toggle-filters`, `setFiltersCollapsed`, all `filters-collapsed` CSS/state and `keepFiltersOpen`; searches and imports no longer hide the stat filters. No Hide filters/Show filters control exists.
+- **Search/Clear moved:** both buttons are now left-aligned in `.filters-actions` at the bottom center of the left filter column after the stat-filter block. Right results header now has Save search + separator + Listings/count on the left, Live/Rapid Buy right. Filters remain in the left column with all other groups.
+- **Tests/source smoke:** search-card, search-feedback, search-folders-layout and overlay-audit updated. 855 tests; source smoke `SMOKE_OK`; actual `.smoke/nyxih-search-card.png` confirms Search/Clear at bottom centered and no Hide filters button. Verification pending installed smoke/CI.
 
 ## 1.0.1245 highlights (2026-12-25)
 

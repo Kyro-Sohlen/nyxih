@@ -204,7 +204,6 @@
   background: var(--highlight-soft);
 }
 .results-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; flex-wrap: wrap; }
-.search-main.filters-collapsed .stat-filter-block { display: none; }
 /* The results header stays in place; only the top stat filters collapse. */
 /* Saved-search row actions: run and the overflow menu. */
 .saved-item-run { margin-right: 0; }

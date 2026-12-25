@@ -1199,13 +1199,14 @@ check(
     read('src/renderer/js/search.js').includes('ggg-grant-icon') &&
     read('src/renderer/styles/search-ggg.css').includes('.ggg-mod.ggg-grant') &&
     read('src/renderer/styles/search-ggg.css').includes('.rarity-frame-unique .ggg-title') &&
-    read('src/renderer/styles/search-ggg.css').includes('.search-main.filters-collapsed') &&
+    read('src/renderer/styles/search-ggg.css').includes('filters-collapsed') === false &&
     read('src/renderer/styles/search-ggg.css').includes('font: 400 20px/1.12 var(--ggg-sc-font)') &&
     read('src/renderer/search.html').includes('class="results-head-main"') &&
     read('src/renderer/search.html').includes('class="results-head-end"') &&
-    read('src/renderer/search.html').includes('id="toggle-filters"') &&
+    read('src/renderer/search.html').includes('id="toggle-filters"') === false &&
+    read('src/renderer/search.html').includes('class="filters-actions"') &&
     read('src/renderer/search.html').includes('id="delete-search"') === false &&
-    read('src/renderer/js/search.js').includes('function setFiltersCollapsed') &&
+    read('src/renderer/js/search.js').includes('setFiltersCollapsed') === false &&
     read('src/renderer/js/search.js').includes('data-saved-menu') &&
     read('src/renderer/js/search.js').includes('data-saved-action="update"') &&
     read('src/renderer/js/search.js').includes('tradeSearchUpdate') &&
@@ -1323,7 +1324,7 @@ check(
     read('src/renderer/styles/search-ggg.css').includes('.price-detail-ggg') &&
     read('src/renderer/styles/search-ggg.css').includes('.price-item-ggg') === false &&
     read('src/renderer/styles/search-ggg.css').includes('.price-ggg-list') === false &&
-    read('src/renderer/styles/search-ggg.css').includes('.search-main.filters-collapsed') &&
+    read('src/renderer/styles/search-ggg.css').includes('filters-collapsed') === false &&
     read('src/renderer/styles/search-ggg.css').includes('.results-head { max-width: none; margin-left: 0; margin-right: 0; padding-left: 14px; padding-right: 14px; }') &&
     read('src/main/updater.js').includes('async function autoUpdateOnStartup') &&
     read('src/main/updater.js').includes('Math.max(0, 5000 - elapsed)') &&

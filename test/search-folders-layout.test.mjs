@@ -67,5 +67,5 @@ test('Trade Search keeps the single stat-filter layout without a Layout toggle',
   assert.match(css, /\.filters-pane > \.stat-filter-block/);
   assert.match(css, /\.stat-filter-block \.stat-search/);
   assert.doesNotMatch(css, /\.search-main\.layout-stacked|\.trade-layout-btn/);
-  assert.match(gggCss, /\.search-main\.filters-collapsed \.stat-filter-block \{ display: none; \}/);
+  assert.doesNotMatch(gggCss, /filters-collapsed/);
 });

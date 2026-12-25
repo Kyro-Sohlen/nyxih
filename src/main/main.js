@@ -9483,13 +9483,15 @@ let priceTrapOk = false;
         dpsDesc === 'kraken song,dread skewer' &&
         sortCalls[0] === 'stat.explicit.stat_test_physical' &&
         sortCalls[2] === 'dps' &&
-        !!document.querySelector('.results-head-main #run-search') &&
+        !!document.querySelector('.filters-actions #run-search') &&
+        !!document.querySelector('.filters-actions #clear-filters') &&
         !!document.querySelector('.results-head-main #results-count') &&
         !!document.querySelector('.results-head-end #toggle-live') &&
         !!document.querySelector('.results-head-end #open-rapid-buy') &&
         document.getElementById('sort-price') === null &&
         document.getElementById('open-trade') === null &&
         document.getElementById('trade-layout-toggle') === null &&
+        document.getElementById('toggle-filters') === null &&
         document.getElementById('query-status').value === 'securable' &&
         layout.split(' ').length === 3 &&
         !!card.querySelector('.ggg-item .result-icon-frame') &&

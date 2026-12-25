@@ -1761,3 +1761,16 @@ html, body { font-size: 14px; }
 @media (max-width: 860px) {
   .results-head { flex-wrap: wrap; }
 }
+
+/* Primary filter actions live at the bottom of the left filter column. */
+.filters-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0 4px;
+}
+.filters-actions .btn {
+  min-width: 82px;
+  margin-left: 0;
+}

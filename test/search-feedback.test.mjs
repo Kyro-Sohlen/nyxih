@@ -34,13 +34,15 @@ test('Trade Search renders a visible activity strip, loading card and busy Searc
   assert.match(html, /id="search-activity-text"/);
   assert.match(html, /id="search-activity-elapsed"/);
   assert.match(html, /id="search-activity-close"/);
-  // Search now shares the results header with Listings; the activity strip
-  // sits immediately below that header and before the results/loading area.
+  // Search lives at the bottom of the left filter column. The right activity
+  // strip sits below the results header and before the results/loading area.
   const resultsHeadAt = html.indexOf('class="results-head"');
   const activityAt = html.indexOf('id="search-activity"');
+  const statsAt = html.indexOf('<section class="stats-pane">');
+  const searchAt = html.indexOf('id="run-search"');
   assert.ok(resultsHeadAt > 0 && activityAt > resultsHeadAt, 'activity strip follows the Listings heading');
   assert.ok(activityAt < html.indexOf('id="results"'), 'activity strip precedes the results/loading area');
-  assert.ok(html.indexOf('id="run-search"') > resultsHeadAt && html.indexOf('id="run-search"') < activityAt, 'Search sits in the results header before the activity strip');
+  assert.ok(searchAt > 0 && searchAt < statsAt && statsAt < activityAt, 'Search sits in the filter pane before the results activity strip');
   assert.ok(html.indexOf('js/search-activity.js') > 0);
   assert.ok(html.indexOf('js/search-activity.js') < html.indexOf('js/search.js'));
 

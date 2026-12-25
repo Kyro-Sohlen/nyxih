@@ -506,22 +506,31 @@ test('Search controls sit above the Listings count, filters collapse after searc
   const searchCss = fs.readFileSync(new URL('../src/renderer/styles/search.css', import.meta.url), 'utf8');
   const source = fs.readFileSync(new URL('../src/renderer/js/search.js', import.meta.url), 'utf8');
 
-  // One results header: left side = Search / Clear / Hide filters / Save search
-  // then the Listings count; right side = Live and Rapid Buy. The old Layout,
-  // Price and Open on site buttons are gone.
+  // One results header: left side = Save search then the Listings count;
+  // right side = Live and Rapid Buy. The old Layout, Price, Open on site and
+  // Hide filters buttons are gone.
   const resultsHead = html.indexOf('class="results-head"');
   const activity = html.indexOf('id="search-activity"', resultsHead);
   assert.ok(resultsHead > 0 && activity > resultsHead, 'the results header precedes the activity strip');
   const resultsHeadHtml = html.slice(resultsHead, activity);
   assert.doesNotMatch(html, /id="trade-layout-toggle"|id="open-trade"|id="sort-price"/);
-  assert.doesNotMatch(html, />\s*(?:Layout|Price|Open on site)\s*</);
+  assert.doesNotMatch(html, />\s*(?:Layout|Price|Open on site|Hide filters|Show filters)\s*</);
+  assert.doesNotMatch(html, /id="toggle-filters"/);
   assert.match(
     resultsHeadHtml,
-    /<div class="results-head-main">[\s\S]*?id="run-search"[\s\S]*?id="clear-filters"[\s\S]*?id="toggle-filters"[\s\S]*?id="save-search"[\s\S]*?<span class="eyebrow">Listings<\/span>[\s\S]*?id="results-count"[\s\S]*?id="clear-ignored"[\s\S]*?<\/div>[\s\S]*?<div class="results-head-end">[\s\S]*?id="toggle-live"[\s\S]*?id="open-rapid-buy"/
+    /<div class="results-head-main">[\s\S]*?id="save-search"[\s\S]*?<span class="eyebrow">Listings<\/span>[\s\S]*?id="results-count"[\s\S]*?id="clear-ignored"[\s\S]*?<\/div>[\s\S]*?<div class="results-head-end">[\s\S]*?id="toggle-live"[\s\S]*?id="open-rapid-buy"/
   );
+  assert.doesNotMatch(resultsHeadHtml, /id="(?:run-search|clear-filters|toggle-filters)"/);
   assert.ok(resultsHeadHtml.indexOf('id="save-search"') < resultsHeadHtml.indexOf('id="results-count"'));
   assert.ok(resultsHeadHtml.indexOf('id="results-count"') < resultsHeadHtml.indexOf('id="toggle-live"'));
-  assert.ok(html.indexOf('id="run-search"') > html.indexOf('</header>'));
+  const filtersStart = html.indexOf('<aside class="filters-pane"');
+  const statsStart = html.indexOf('<section class="stats-pane">');
+  const filtersHtml = html.slice(filtersStart, statsStart);
+  assert.ok(filtersStart > 0 && statsStart > filtersStart);
+  assert.match(
+    filtersHtml,
+    /id="selected-stats"[\s\S]*?<\/div>[\s\S]*?<div class="filters-actions">[\s\S]*?id="run-search"[\s\S]*?id="clear-filters"[\s\S]*?<\/div>[\s\S]*?<\/aside>/
+  );
   assert.ok(!html.includes('id="delete-search"'));
   assert.ok(!html.includes('id="save-name"'));
   assert.doesNotMatch(html, /class="trade-toolbar"/);
@@ -541,18 +550,13 @@ test('Search controls sit above the Listings count, filters collapse after searc
   assert.match(source, /resultsCount\.textContent = `\$\{Number\(result\?\.total \|\| state\.lastResult\?\.total \|\| 0\)\.toLocaleString\(\)\} found · \$\{Number\(result\?\.travelReady \|\| state\.lastResult\?\.travelReady \|\| 0\)\} travel-ready`/);
   assert.doesNotMatch(source, /resultLeague \? ` · \$\{resultLeague\}`/);
 
-  // Only the TOP stat controls hide after a successful search; side filters stay.
-  assert.doesNotMatch(css, /\.search-main\.filters-collapsed\s*\{[\s\S]*?grid-template-columns:/);
-  assert.doesNotMatch(css, /\.search-main\.filters-collapsed \.filters-pane\s*\{\s*display:\s*none/);
-  assert.match(css, /\.search-main\.filters-collapsed \.stat-filter-block \{\s*display:\s*none;\s*\}/);
-  assert.match(source, /function setFiltersCollapsed/);
-  assert.match(source, /!options\.keepFiltersOpen &&[\s\S]{0,80}?\(Number\(result\.total\) \|\| 0\) > 0/);
-  assert.match(source, /runSearch\(\{ keepFiltersOpen: true \}\)/);
-  // Toggling uses the current collapsed state; resets expand the filters again.
-  assert.match(source, /setFiltersCollapsed\(!main\?\.classList\.contains\('filters-collapsed'\)\)/);
-  assert.match(source, /setFiltersCollapsed\(false\)/);
-  assert.match(source, /toggle-filters/);
-  assert.match(source, /button\.textContent = collapsed \? 'Show filters' : 'Hide filters'/);
+  // Filters are always visible now; Search/Clear live centered at the bottom of
+  // the left filter column and no collapse state remains in source or CSS.
+  assert.match(searchCss, /\.filters-actions\s*\{[\s\S]*?justify-content:\s*center;/);
+  assert.match(searchCss, /\.filters-actions \.btn\s*\{[\s\S]*?min-width:\s*82px;/);
+  assert.doesNotMatch(css, /filters-collapsed/);
+  assert.doesNotMatch(searchCss, /filters-collapsed/);
+  assert.doesNotMatch(source, /setFiltersCollapsed|filters-collapsed|toggle-filters|keepFiltersOpen/);
 
   // Saved searches have the run affordance plus an overflow menu, notes and drag/drop.
   assert.match(source, /data-saved-menu/);
