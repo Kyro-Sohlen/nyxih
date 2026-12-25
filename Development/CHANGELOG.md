@@ -4,7 +4,18 @@
 
 - **User live-tested Freythorn:** after King in the Mists, Finn gives only the charm choice — no Vagrant's Brew/+10 maximum Life. Current Game8 1.0 side-quest list (Charms only) and Playermanual 1.0 checklist agree; older RaidDex/wiki entries remained stale. Trust live 1.0.
 - **Data:** Freythorn Finn step title → "Return to Finn in Clearfell Encampment to choose a charm"; direction → choice of Ruby, Sapphire or Topaz Charm (normal, ilvl 11); rewardText → "Ruby/Sapphire/Topaz Charm". Master guide tip updated to charm-only. Notes append correction; dataVersion 9; updated date 2026-12-25. Tests assert the stale reward is absent.
-- **Tests:** expected 850; verification pending.
+- **Verification:** 850/850 tests; overlay 129; notes checker OK; diff clean.
+  Source smoke `SMOKE_OK` (96 captures, 0 errors, price 273/61 ms; library
+  saved1/restored1). Installed smoke `SMOKE_OK` (96 captures, 0 errors, price
+  297/85 ms; library saved1/restored1). Restored snapshot and confirmed the
+  installed guide reads `1.0-guide-nyxih-9` with the charm-only Finn step.
+- **Release record:** release commit **`8f58905f`**; tag **`v1.0.1240`**; CI
+  run [51821547856](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51821547856)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1240>.
+  Assets: setup **192,433,929 bytes** SHA-512
+  `r5WYKtHbf1091L2hWV2Hmq9YBRYfq08P5YQ0w9uapehnxoH1WAZts3zbx5J85m8aikvmr7fyL3OcpXzfwjJORw==`
+  (matches latest.yml), portable **174,964,528 bytes**, blockmap **201,952**
+  bytes, latest.yml 348. Player-facing notes published.
 
 ## Release 1.0.1239 — actionable Forged in Blood guide
 
