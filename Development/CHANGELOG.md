@@ -5,7 +5,19 @@
 - **Reported:** the Mausoleum optional row said "defeat the extra enemy" but never said what or where. Replaced its title with "Optional: Forged in Blood — open the Rite of Blood room, then use the Blood Basin" and direction with the full verified sequence: pillar switch just outside the sealed room marked Rite of Blood → Blood Basin → Sanguar Acolyte (rare) → Reforging Hammer → give to Varric in Clearfell Encampment → rare weapon from Weapon Cache → Crimson Copper at Reforging Bench. Reward text "Reforging Bench · rare weapon".
 - **Sources (2026-12-25, 1.0):** Game8 Forged in Blood walkthrough, OutputLag Blood Basin guide, Gamer.org; details agree. Guide dataVersion bumped `1.0-guide-nyxih-7` → `8`; test asserts the concrete switch/enemy/Hammer/Varric chain.
 - **Audit note:** scanned guide rows; 54 remain flagged as short-context optional/exploration steps (e.g. "Look for …" with no direction). Only the example got verified edits in this release; do not invent missing details.
-- **Tests:** 850 expected. Verification pending.
+- **Verification:** 850/850 tests; overlay 129; notes checker OK; diff clean.
+  Source smoke `SMOKE_OK` (96 captures, 0 errors, price 247/64 ms; library
+  saved1/restored1). Installed smoke first run hit the same unrelated transient
+  “N lens ignored a real click while the focus poll was stale” check; retry
+  passed `SMOKE_OK` (96 captures, 0 errors, price 244/60 ms; library
+  saved1/restored1). Snapshot restored and app relaunched.
+- **Release record:** release commit **`1aaa560b`**; tag **`v1.0.1239`**; CI
+  run [51816657742](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51816657742)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1239>.
+  Assets: setup **192,433,818 bytes** SHA-512
+  `F0hZrjeHFpd8ysnMOyuCE1nk4MMJ9cqSOxQvZoZ0dFC3WsviroqQvE2uRoLAyi6vN/n6HfZpjNWxlvJ7flmAAQ==`
+  (matches latest.yml), portable **174,968,692 bytes**, blockmap **202,144**
+  bytes, latest.yml 348. Player-facing notes published.
 
 ## Release 1.0.1238 — return travel proof requires source area
 
