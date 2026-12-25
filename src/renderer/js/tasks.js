@@ -5,8 +5,11 @@
 const listEl = document.getElementById('tasks-list');
 const zoneEl = document.getElementById('tasks-zone');
 const actEl = document.getElementById('tasks-act');
+const shellEl = document.getElementById('tasks-shell');
 
 let state = null;
+let collapsed = false;
+let justExpandedAt = 0;
 
 function esc(value) {
   return String(value == null ? '' : value).replace(/[&<>"']/g, (character) => {
@@ -33,6 +36,12 @@ function fit() {
     setTimeout(measure, 80);
     setTimeout(measure, 240);
   });
+}
+
+function syncCollapsed() {
+  if (!shellEl) return;
+  shellEl.classList.toggle('is-collapsed', collapsed);
+  shellEl.title = collapsed ? 'Click to reopen the guide' : '';
 }
 
 function updateHeader(zone, steps = []) {
@@ -87,6 +96,7 @@ function reminderHtml() {
 }
 
 function render() {
+  syncCollapsed();
   if (!state || state.ok === false) {
     listEl.innerHTML = '<li class="tasks-empty">Campaign unavailable.</li>';
     fit();
@@ -130,7 +140,7 @@ function render() {
             .filter(Boolean)
             .join(' ');
           const taskId = step.id ? ` data-task-id="${esc(step.id)}"` : '';
-          return `<li class="${classes}"${taskId}>
+          return `<li class="${classes}"${taskId} title="${step.done ? 'Click to mark not done' : 'Click to mark done'}">
             <span class="tasks-dot" aria-hidden="true"></span>
             <span class="tasks-body">
               <span class="tasks-text">${esc(step.title || step.text)}</span>
@@ -148,8 +158,18 @@ function render() {
   fit();
 }
 
-document.querySelector('[data-action="minimize"]').addEventListener('click', () => {
-  window.nyxih.tasksUnpin();
+document.querySelector('[data-action="minimize"]').addEventListener('click', (event) => {
+  event.stopPropagation();
+  collapsed = true;
+  syncCollapsed();
+  fit();
+});
+
+shellEl.addEventListener('click', (event) => {
+  if (!collapsed || event.target.closest('button')) return;
+  justExpandedAt = Date.now();
+  collapsed = false;
+  render();
 });
 
 document.getElementById('tasks-list').addEventListener('click', async (event) => {
@@ -160,14 +180,17 @@ document.getElementById('tasks-list').addEventListener('click', async (event) =>
     render();
     return;
   }
-  const button = event.target.closest('[data-task-id]');
-  if (!button) return;
+  const item = event.target.closest('[data-task-id]');
+  if (!item) return;
   event.stopPropagation();
-  state = (await window.nyxih.campaignToggle({ objectiveId: button.dataset.taskId, done: true })) || state;
+  const nextDone = !item.classList.contains('is-done');
+  await window.nyxih.campaignToggle({ objectiveId: item.dataset.taskId, done: nextDone });
+  state = (await window.nyxih.campaignState()) || state;
   render();
 });
 
-document.getElementById('tasks-shell').addEventListener('dblclick', (event) => {
+shellEl.addEventListener('dblclick', (event) => {
+  if (Date.now() - justExpandedAt < 500) return;
   if (event.target.closest('button')) return;
   window.nyxih.tasksExpand();
 });

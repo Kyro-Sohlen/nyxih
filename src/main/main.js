@@ -2052,7 +2052,7 @@ function fitTasksWindow(height) {
   if (!Number.isFinite(value)) return;
   const [width] = tasksWindow.getSize();
   const [x, y] = tasksWindow.getPosition();
-  const next = Math.max(140, Math.min(640, value));
+  const next = Math.max(48, Math.min(640, value));
   const bounds = tasksWindow.getBounds();
   if (bounds.height === next) return;
   tasksWindow.setBounds({ x, y, width, height: next });

@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1234 (2026-12-25)
+**Status:** current as of 1.0.1235 (2026-12-25)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1235 highlights (2026-12-25)
+
+- **Helper collapse:** local `collapsed` state + `.is-collapsed` shell hides zone/act/tools/list via CSS while keeping the “Nyxih Helper” title. `fit()` reports the shorter measured height and `fitTasksWindow` min lowered 140→48. Collapsed header is `-webkit-app-region: no-drag` and clickable; click reopens. `justExpandedAt` avoids the old double-click Companion shortcut firing on the reopening click.
+- **Manual every-step ticks:** every non-divider guide row has its id already from buildZoneIndex; `tasks.js` now adds a title and is clickable. Clicking toggles `done` via `campaignToggle`, refetches `campaignState` (the toggle IPC returns only `{ok,done}`, not full state), then renders; done stays visible with line-through. This works for optional/required/auto-detected steps and PoE1 objective rows.
+- **Live verified via CDP:** Helper height 379→61 collapsed, title only, list/zone display none, click reopened at 379. Clicking `Defeat Beira`: before `done:false`, after click `done:true`, computed `text-decoration: line-through`, title `Click to mark not done`; second click back to false. CDP source app was stopped and state snapshot will be restored before final smoke.
 
 ## 1.0.1234 highlights (2026-12-25)
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## Release 1.0.1235 — Helper collapses in place + manual guide ticks
+
+- **Minimize semantics:** Helper minimize no longer unpins/hides the guide. It sets local `collapsed`, applies `.is-collapsed`, hides zone/act/tools/list, shows just `Nyxih Helper`, shrinks to measured header height (min 48), stays visible. The collapsed header is no-drag and clicking it reopens. A just-expanded timestamp suppresses the old double-click Companion action on reopen. Existing expanded double-click still opens Companion.
+- **Manual marking:** every guide/objective row with an id is now a click target (cursor pointer, title "Click to mark done"); click toggles, calls campaignToggle then campaignState (IPC toggle returns only `{ok,done}`), re-renders with the crossed-out style. Click again to undo. Auto flags are cleared on undoing.
+- **Tracking unchanged in this release:** evidence-based automatic marks remain the 1.0.1233 set (travel destinations + exact Weapon Set point rewards); boss kills without a log signal stay manual.
+- **Tests:** new `test/helper-interactions.test.mjs`; full suite 845 expected.
+- **Verification:** pending.
+
 ## Release 1.0.1234 — build rename/remove + stop smoke fixtures leaking
 
 - **Cause of the list:** 30 saved builds were 29 exact `Shadow · Cluster Trap` xml smoke fixtures plus `asd`. Smoke cleared localStorage and imported the fixture every run without restoring; repeated runs filled the 30-build cap.

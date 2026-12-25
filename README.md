@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1235
+
+Released 2026-12-25.
+
+- **Collapse Helper, not vanish:** the minimize button now collapses the existing Helper to just its “Nyxih Helper” header. Click the header to reopen it at the same spot.
+- **Manual guide ticks:** click any visible guide row to mark it done (crossed out) or click it again to undo. Automatic evidence (travel and exact Weapon Set point rewards) still applies; clicking does not require waiting for a log event.
+
 ## Status: 1.0.1234
 
 Released 2026-12-25.
