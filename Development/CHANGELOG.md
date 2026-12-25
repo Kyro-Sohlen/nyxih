@@ -6,7 +6,25 @@
 - **Same seller marking:** consecutive visible listings with the same non-empty `account` (case-insensitive) run ≥2 become one `.rb-seller-group` frame (subtle brass border/background); no color set on group so `.rb-name` rarity colors still apply. Original order and button indexes unchanged.
 - **Free resize:** RapidBuy `minWidth/minHeight` 340/180/900 caps removed (1/1, no max). CSS: ≤190px name/price hidden and actions centered; ≤130px header title hidden; ≤76px header refresh/open hidden and action icons 22px. Live CDP: 120px hides name/price, actions51px; 70→OS-clamped 100px, header title hidden, all actions present.
 - **Tracker stale-zone bug:** user entered The Grim Tangle at 16:42 then level7 at16:49; restart prime() only replayed zones after last level so store stayed Grelwood. Fixed by tracking latest zone over tail and #visit when no after-level zone. Live after source restart: active Kyro_V The Grim Tangle, done10 auto4.
-- **Tests:** 849 expected. Verification pending.
+- **Verification:** 849/849 tests; overlay 129; release-notes checker OK; diff
+  clean. Source smoke `SMOKE_OK` (96 captures, 0 errors, price 250/70 ms;
+  library saved1/restored1) with Rapid Buy at 500px. Installed smoke `SMOKE_OK`
+  (96 captures, 0 errors, price 321/133 ms; library saved1/restored1). Live
+  checks: seller group wrapper for two consecutive seller_one rows (subtle
+  brass border/background; name colors unchanged: rare rgb(226,197,104), unique
+  rgb(215,163,80), magic rgb(121,150,252)); 120px viewport hides name/price
+  with 51px actions, 70→100px OS floor still shows six action buttons.
+- **Release record:** release commit **`cec92de6`**; tag **`v1.0.1237`**; CI
+  run [51811530725](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51811530725)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1237>.
+  Assets: setup **192,433,270 bytes** SHA-512
+  `QDAEceJzQt/apKt/EriKRayTYhJKkK07+GwyU5EUR8d0UxXJreMwNL7M/XUM33lfKNZ6HlrZVTI5HU4x6GEUEg==`
+  (matches latest.yml), portable **174,967,459 bytes**, blockmap **202,076**
+  bytes, latest.yml 348. Player-facing notes published.
+- **State:** installed 1.0.1237.0; rapidBuy width set to new 500px default.
+  After restoring the Grelwood snapshot and relaunching, fixed startup prime
+  caught up to the latest logged state (Kyro_V, level7, Cemetery of the
+  Eternals, done12, auto6). App running.
 
 ## Release 1.0.1236 — distinct active vs completed Helper text
 
