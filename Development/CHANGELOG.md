@@ -10,7 +10,23 @@ This is the batched patch after 1.0.1240. It folds in the remaining Finn quick-t
 - **PoE2 tips/checklist:** Act 1 vendors cap at item level 15 (no Grand flask there); checkpoint fast travel + Respawn reset can reroll random quest drops; Ctrl+click Hooded One identifies all. Post-campaign checklist adds Atlas point sources, four 10-rune Expedition boons and Mote of the Martyr's Power.
 - **Not added (unresolved sources):** PoE2 +5% chaos-res "book", fishing +1 point, Acts 1–3 Runestones; avoid these until live/authoritative confirmation. Left the contested Blind Beast Sulphite Potion wording unchanged.
 - **Finn quick-tip:** Act 1 quick tip no longer mentions the old +10 max Life brew; it says choose a Ruby/Sapphire/Topaz Charm from Finn. General tip group already corrected in 1.0.1240.
-- **Tests:** 852/852, overlay 129, data valid (31 expected duplicate-zone warnings). Source/installed smoke, CI, assets pending.
+- **Verification:** 852/852 tests; overlay 129; data valid 2 files with the
+  expected 31 duplicate-zone warnings; diff clean. Source smoke `SMOKE_OK`
+  (96 captures, 0 errors, price 300/86 ms; library saved1/restored1). Installed
+  smoke first run hit an unrelated UI-timing check (“Builds import did not
+  switch the already-open Trade Search to the imported game”); retry passed
+  `SMOKE_OK` (96 captures, 0 errors, price 269/74 ms; library saved1/restored1).
+  Snapshot restored, app relaunched. Installed package confirmed
+  `1.0-guide-nyxih-10` and Doryani’s combined first-Waystone/book reward.
+- **Release record:** release commit **`e8366dd2`**; tag **`v1.0.1241`**; CI
+  run [51824846095](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51824846095)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1241>.
+  Assets: setup **192,437,227 bytes** SHA-512
+  `q/2kSjMG6tLU6zmJsyuoRO1Apw9dr+cEelQVvMF6t5JshAjxkLHGf9n1BHYF6zLbsCiqojzR9LrV3QxyZ+lu7g==`
+  (matches latest.yml), portable **174,968,547 bytes**, blockmap **202,041**
+  bytes, latest.yml 348. Player-facing notes published. The two research
+  reports were preserved under `docs/GUIDE-RESEARCH-2026-12-25-POE1.md` and
+  `-POE2.md` in the follow-up record commit.
 
 ## Release 1.0.1240 — Finn reward correction
 
