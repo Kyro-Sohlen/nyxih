@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1237 (2026-12-25)
+**Status:** current as of 1.0.1238 (2026-12-25)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1238 highlights (2026-12-25)
+
+- **Return travel proof gate:** every generated guide step now carries `guideSource` (its zone). `#applyProofs` requires that source zone to exist in `character.visits` before a `provenBy` destination visit can mark it. This stops `Head back to Cemetery of the Eternals` from Mausoleum/Tomb being ticked on the first Cemetery visit; same for `Head back to town` from Red Vale. Forward travel still works after its origin has been visited.
+- **User cleanup:** for Kyro_V removed three premature ticks (`guide:act1:5:2`, `guide:act1:8:2`, `guide:act1:9:2`) from done/auto (backed up `.smoke/kyro-v-done-before-return-fix-1238.json`); done 12→9, auto 5→3. Other entries (including manual Grelwood marks) kept.
+- **Tests:** new return-travel regression in campaign-guide-progress: first Cemetery visit does not mark Mausoleum/Tomb; visit Mausoleum leaves its return pending; returning to Cemetery after it completes it.
 
 ## 1.0.1237 highlights (2026-12-25)
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## Release 1.0.1238 — return travel proof requires source area
+
+- **Reported:** in Tomb of the Consort, `Head back to Cemetery of the Eternals` was already crossed out on entry. Root cause: guide travel proofs only checked destination; an earlier Cemetery visit satisfied them from any source zone.
+- **Fix:** guide entries carry `guideSource`; `#applyProofs` requires the source zone to be in `character.visits` before the destination proof fires. Applies to all guide travel proofs and fixes Red Vale's `Head back to town` and both Mausoleum/Tomb return steps.
+- **User state cleanup:** backed up and removed premature Kyro_V done/auto IDs `guide:act1:5:2`, `guide:act1:8:2`, `guide:act1:9:2`; done12→9, auto5→3. Future auto matches will not recur.
+- **Tests:** campaign-guide-progress adds the return-step regression; 850 expected.
+- **Verification:** pending.
+
 ## Release 1.0.1237 — Rapid Buy readable/narrow/grouped + tracker startup catch-up
 
 - **Rapid Buy name/width:** default window width is derived from the two 24px action buttons (3×2 block in line =159px; default 500px) so names get the full remaining width instead of a premature ellipsis. Stored width 340 on this install will be reset to 500. Row keeps flex `.rb-name` min-width0; price/actions stay visible while there is room.

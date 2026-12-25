@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1238
+
+Released 2026-12-25.
+
+- **Return travel steps fixed:** `Head back…` guide lines can no longer be marked from an earlier visit to the destination. The guide’s source area must have been visited first. Cleared the three premature ticks on Kyro_V (`Head back to town` from Red Vale, and both `Head back to Cemetery` steps from Mausoleum and Tomb).
+
 ## Status: 1.0.1237
 
 Released 2026-12-25.

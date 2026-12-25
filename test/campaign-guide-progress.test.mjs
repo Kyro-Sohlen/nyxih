@@ -83,3 +83,18 @@ test('prime uses the latest logged area even when the last level-up came after e
   assert.equal(after.zone.name, 'The Grim Tangle');
   assert.ok(tracker.store.characters['kyro-v'].done.includes(step.id));
 });
+
+test('returning to a familiar area is not proven before the guide origin area was visited', () => {
+  const tracker = newHero();
+  visit(tracker, 'The Grelwood', 'G1_4', 5);
+  visit(tracker, 'Cemetery of the Eternals', 'G1_7', 6);
+  const afterFirstCemetery = tracker.store.characters['kyro-v'];
+  assert.ok(!afterFirstCemetery.done.includes('guide:act1:8:2'), 'Mausoleum return is not marked from the earlier visit');
+  assert.ok(!afterFirstCemetery.done.includes('guide:act1:9:2'), 'Tomb return is not marked from the earlier visit');
+
+  visit(tracker, 'Mausoleum of the Praetor', 'G1_8', 6);
+  const inMausoleum = tracker.state().guide.find((entry) => entry.title === 'Head back to Cemetery of the Eternals');
+  assert.equal(inMausoleum.done, false);
+  visit(tracker, 'Cemetery of the Eternals', 'G1_7', 6);
+  assert.ok(tracker.store.characters['kyro-v'].done.includes(inMausoleum.id), 'the return completes after leaving its source area');
+});

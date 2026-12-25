@@ -186,6 +186,7 @@ function buildZoneIndex(campaign) {
         return {
           ...step,
           id,
+          guideSource: zone.name,
           ...(provenBy ? { provenBy: Array.isArray(provenBy) ? provenBy : [provenBy] } : {}),
           ...(pointReward ? { pointReward } : {})
         };
@@ -665,6 +666,18 @@ class CampaignTracker {
       for (const objective of [...entry.objectives, ...(entry.guide || [])]) {
         if (!objective.provenBy) continue;
         if (!objective.provenBy.some((zone) => normalizeZone(zone) === proofKey)) continue;
+        // A forward travel proof is valid once the area that asked for it has
+        // been visited. Without this, "Head back to Cemetery" from the Tomb
+        // would already tick while first passing through the Cemetery before
+        // ever reaching the Tomb.
+        if (
+          objective.guideSource &&
+          !(character.visits || []).some(
+            (visit) => normalizeZone(visit?.zone) === normalizeZone(objective.guideSource)
+          )
+        ) {
+          continue;
+        }
         matched = true;
         if (!done.has(objective.id)) {
           done.add(objective.id);
