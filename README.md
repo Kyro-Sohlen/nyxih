@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1248
+
+Released 2026-12-26.
+
+- **Builds item previews match Trade/Price Check:** gear hover cards now use the same shared GGG item-detail renderer and stylesheet (dark framed card, rarity header, item-blue modifiers, properties/requirements/description). Path of Building markup such as `<b>`, `<rgb(...)>` and `{...}` is stripped into readable text; the final guide paragraphs become the description instead of fake modifiers. Long drawn-out mod lists now break into clean actual-mod and note blocks.
+
 ## Status: 1.0.1247
 
 Released 2026-12-25.

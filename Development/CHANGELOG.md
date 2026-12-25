@@ -1,5 +1,13 @@
 # Changelog
 
+## Release 1.0.1248 — Builds gear previews use the shared GGG renderer
+
+- **Reported with Reckoner Jacket screenshot:** Builds gear tooltips showed literal `<b>`, `<rgb(...)>`, `{...}` markup and long guide prose inside the custom PB panel instead of the nicer Trade/Price Check tooltip style.
+- **Shared renderer:** exported `gggListingDetailHtml` from `views/price.js`; new `build-item-preview.js` converts a PoB raw item to a listing preview (rarity/name/typeLine, properties, requirements, item level, displayMods, description). `builds.js` imports `search-card.js`, the shared renderer and the new converter; `builds.html` loads `search-ggg.css`; `artTooltipHtml` now returns `gggListingDetailHtml(pobItemPreviewListing(entry))`; popup uses `pb-ggg-tip`.
+- **Markup cleanup:** `<b>`, `<u>`, `<rgb(...)>`, `{}` and known annotation tags are stripped into readable text; actual implicit/explicit lines remain modifiers; trailing guide prose is placed in `.ggg-description`; `crafted` markers become mod type and aren't leaked into text; properties (`Quality`, `Armour`, `Sockets` …), `LevelReq`, item level preserved.
+- **Scoping/visual:** Builds’ `pb-ggg-tip` wraps the shared `.price-detail-ggg` in a dark rarity-accented frame; smoke now captures `builds-item-tooltip` after hover; screenshot showed Mjölner in the shared GGG card. Gem/tree tooltips keep their existing styles.
+- **Tests:** new `build-item-preview.test.mjs` (3 tests: Reckoner-style markup, properties/LevelReq/crafted, shared imports/css); 859 reported passing in earlier targeted/full checks. Source smoke passed after retry. Full gates and installed smoke pending.
+
 ## Release 1.0.1247 — Mobalytics profile build URLs
 
 - **Reported:** importer said “Mobalytics could not open that build. It may be private or removed.” for a live `/poe-2/profile/787prada/builds/1-0-the-infinite-eclipse-reapers-touch-assassin-end-game-build-guide` link.

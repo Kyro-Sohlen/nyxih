@@ -893,6 +893,35 @@ button { -webkit-tap-highlight-color: transparent; }
 .pb-tip-item-foot strong { color: #bab29f; font-weight: 500; }
 .pb-item-tooltip .pb-tip-hint { margin-top: 7px; padding-top: 7px; border-top: 1px solid rgb(186 159 108 / .16); color: #777063; text-align: center; }
 
+/* Builds gear uses the same GGG item-detail renderer as Trade Search and
+   Price Check. The PB tooltip element only positions that shared panel. */
+.pb-item-tip.pb-ggg-tip {
+  width: min(430px, calc(100vw - 16px));
+  max-height: min(640px, calc(100vh - 16px));
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--tip-line, #8a806d) 68%, #201b14);
+  border-left: 2px solid var(--tip-line, #b6a27e);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #131210 0%, #0c0c0d 100%);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.pb-ggg-tip .price-detail-ggg {
+  margin-top: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.pb-ggg-tip .price-detail-ggg .ggg-mod {
+  padding-right: 4px;
+  padding-left: 4px;
+  cursor: default;
+}
+.pb-ggg-tip .price-detail-ggg .ggg-mod:hover {
+  background: transparent;
+  box-shadow: none;
+}
+
 @media (max-width: 980px) {
   .pb-pobbar .pb-btn { padding: 0 6px; }
 }

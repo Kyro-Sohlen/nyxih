@@ -561,7 +561,7 @@ function gggModRowsHtml(mods) {
  * art + rarity-tinted tooltip + price/actions panel. Data comes from the
  * enriched listing (preview/stats/displayMods/runes) built in priceCheck.
  */
-function gggListingDetailHtml(listing) {
+export function gggListingDetailHtml(listing) {
   const rarity = gggRarity(listing.rarity);
   const preview = listing.preview || {};
   const isGem =

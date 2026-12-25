@@ -13,6 +13,9 @@ import {
 } from './weapon-sets.js';
 import { orbitAngleRadians } from './passive-tree-orbit.js';
 import { applyPoe1ClusterJewels } from './poe1-cluster-jewels.js';
+import './search-card.js';
+import { gggListingDetailHtml } from './views/price.js';
+import { pobItemPreviewListing } from './build-item-preview.js';
 
 const STORAGE_KEY = 'nyxih.pobBuilds.v1';
 const SELECTED_KEY = 'nyxih.pobBuilds.selected';
@@ -4213,108 +4216,7 @@ async function handleMenuAction(action) {
 }
 
 function artTooltipHtml(entry) {
-  const summary = entry.summary;
-  const lines = String(entry.raw || '')
-    .replace(/\r/g, '')
-    .split('\n')
-    .map((line) => line.trim())
-    .filter(Boolean);
-  const rarityIndex = lines.findIndex((line) => /^Rarity:/i.test(line));
-  const after = lines.slice(rarityIndex >= 0 ? rarityIndex + 1 : 0);
-  let cursor = 0;
-  if (after[cursor] === summary.name) cursor += 1;
-  if (summary.baseType !== summary.name && after[cursor] === summary.baseType) cursor += 1;
-  const tail = after.slice(cursor).filter((line) => line !== '--------' && !/^Item Class:/i.test(line));
-  const implicitHeader = tail.findIndex((line) => /^Implicits:\s*\d+\s*$/i.test(line));
-  const implicitCount =
-    implicitHeader >= 0 ? Math.max(0, Number(tail[implicitHeader].replace(/^Implicits:\s*/i, '')) || 0) : 0;
-  const metadataLines = implicitHeader >= 0 ? tail.slice(0, implicitHeader) : tail;
-  const modCandidates = implicitHeader >= 0 ? tail.slice(implicitHeader + 1) : [];
-  const flags = [];
-  const flagPattern = /^(Corrupted|Mirrored|Unidentified|Twice Corrupted|Split|Fractured Item|Synthesised Item)$/i;
-  const properties = [];
-  let itemLevel = '';
-  for (const line of metadataLines) {
-    if (flagPattern.test(line)) {
-      if (!flags.includes(line)) flags.push(line);
-    } else if (/^Item Level:\s*\d+/i.test(line)) {
-      itemLevel = line.replace(/^Item Level:\s*/i, '');
-    } else if (/^Unique ID:|^Base ID:|^(?:Prefix|Suffix|Rune ID):/i.test(line)) {
-      // PoB bookkeeping, not part of GGG's item panel.
-    } else if (/^LevelReq:\s*\d+/i.test(line)) {
-      properties.push(`Requires Level ${line.replace(/^LevelReq:\s*/i, '')}`);
-    } else if (/^Quality:\s*[+-]?\d+/i.test(line)) {
-      const q = Number((line.match(/Quality:\s*([+-]?\d+)/i) || [])[1]);
-      if (q) properties.push(`Quality: +${q}%`);
-    } else if (/^Sockets:/i.test(line)) {
-      properties.push(`@@SOCKETS@@${line.replace(/^Sockets:\s*/i, '')}`);
-    } else if (/^(Armour|Evasion|Energy Shield|Ward|Damage|Critical Strike Chance|Attacks per Second|Weapon Range|Stack Size):/i.test(line)) {
-      properties.push(line);
-    }
-  }
-  const mods = modCandidates.filter((line) => !flagPattern.test(line));
-  for (const line of modCandidates) if (flagPattern.test(line) && !flags.includes(line)) flags.push(line);
-  const implicitLines = mods.slice(0, implicitCount);
-  const explicitLines = mods.slice(implicitCount);
-  const modTagColors = {
-    crafted: 'crafted',
-    enchant: 'enchant',
-    enchanted: 'enchant',
-    fractured: 'fractured',
-    scourge: 'scourge',
-    veiled: 'veiled',
-    delve: 'delve',
-    rune: 'rune',
-    augment: 'rune',
-    soulcore: 'rune',
-    desecrated: 'desecrated',
-    sanctified: 'sanctified',
-    perfect: 'perfect'
-  };
-  const renderMod = (line, fallbackClass = 'explicit') => {
-    let text = line.trim();
-    const tags = [...text.matchAll(/\{([^{}]+)\}/g)].map((match) => match[1].toLowerCase());
-    text = text.replace(/\{[^{}]+\}/g, '').trim();
-    const suffix = (text.match(/\(([^()]+)\)\s*$/) || [])[1]?.toLowerCase() || '';
-    const tagClass = tags.map((tag) => modTagColors[tag]).find(Boolean) || modTagColors[suffix] || '';
-    if (tagClass && modTagColors[suffix]) text = text.replace(/\s*\([^()]+\)\s*$/, '');
-    const valueHtml = esc(text).replace(/([+-]?\d+(?:\.\d+)?%?)/g, '<span class="pb-tip-value">$1</span>');
-    return `<div class="pb-tip-mod is-${tagClass || fallbackClass}">${valueHtml}</div>`;
-  };
-  const socketColors = { R: 'str', G: 'dex', B: 'int', W: 'white', A: 'white', D: 'white' };
-  const propertiesHtml = properties
-    .map((line) => {
-      if (line.startsWith('@@SOCKETS@@')) {
-        const value = line.slice('@@SOCKETS@@'.length);
-        const colored = value
-          .split('')
-          .map((char) =>
-            socketColors[char]
-              ? `<span class="pb-tip-socket is-${socketColors[char]}">${char}</span>`
-              : esc(char)
-          )
-          .join('');
-        return `<div class="pb-tip-prop pb-tip-prop-sockets">Sockets: ${colored}</div>`;
-      }
-      return `<div class="pb-tip-prop">${esc(line)}</div>`;
-    })
-    .join('');
-  const implicitHtml = implicitLines.map((line) => renderMod(line, 'implicit')).join('');
-  const explicitHtml = explicitLines.map((line) => renderMod(line, 'explicit')).join('');
-  const flagsHtml = flags
-    .map((flag) => `<div class="pb-tip-flag${/corrupt/i.test(flag) ? ' is-corrupted' : ''}">${esc(flag)}</div>`)
-    .join('');
-  return `<div class="pb-tip-rarity rarity-${esc(summary.rarity)}">
-      <div class="pb-tip-kind">${esc(entry.slotName)}</div>
-      <div class="pb-tip-name">${esc(summary.name)}</div>
-      ${summary.baseType !== summary.name ? `<div class="pb-tip-base">${esc(summary.baseType)}</div>` : ''}
-    </div>
-    ${propertiesHtml ? `<div class="pb-tip-section pb-tip-properties">${propertiesHtml}</div>` : ''}
-    ${implicitHtml ? `<div class="pb-tip-section pb-tip-implicits">${implicitHtml}</div>` : ''}
-    ${explicitHtml ? `<div class="pb-tip-section pb-tip-explicits">${explicitHtml}</div>` : ''}
-    ${flagsHtml ? `<div class="pb-tip-section pb-tip-flags">${flagsHtml}</div>` : ''}
-    ${itemLevel ? `<div class="pb-tip-item-foot"><span>Item Level: <strong>${esc(itemLevel)}</strong></span></div>` : ''}
-    <div class="pb-tip-hint">Right-click to search Trade</div>`;
+  return gggListingDetailHtml(pobItemPreviewListing(entry));
 }
 
 const GEM_COLOR_LABELS = {
@@ -4383,7 +4285,7 @@ function showArtTip(art) {
     return;
   }
   tip.innerHTML = artTooltipHtml(entry);
-  tip.className = `pb-item-tip pb-item-tooltip rarity-${esc(entry.summary.rarity)}`;
+  tip.className = `pb-item-tip pb-ggg-tip rarity-${esc(entry.summary.rarity)}`;
   tip.hidden = false;
   const rect = art.getBoundingClientRect();
   const width = tip.offsetWidth;

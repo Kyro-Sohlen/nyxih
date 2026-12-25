@@ -10390,6 +10390,7 @@ let priceTrapOk = false;
           hidden: document.getElementById('pb-tip')?.hidden ?? true,
           text: document.getElementById('pb-tip')?.textContent.replace(/\\s+/g, ' ').trim() || ''
         })`);
+        await capture(buildsWindow, 'builds-item-tooltip');
         await buildsWindow.webContents.executeJavaScript(
           "document.querySelector('#pb-main [data-art-item]')?.dispatchEvent(new MouseEvent('mouseout', { bubbles: true })); true"
         );
