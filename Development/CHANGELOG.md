@@ -6,7 +6,21 @@
 - **Fix:** guide entries carry `guideSource`; `#applyProofs` requires the source zone to be in `character.visits` before the destination proof fires. Applies to all guide travel proofs and fixes Red Vale's `Head back to town` and both Mausoleum/Tomb return steps.
 - **User state cleanup:** backed up and removed premature Kyro_V done/auto IDs `guide:act1:5:2`, `guide:act1:8:2`, `guide:act1:9:2`; done12→9, auto5→3. Future auto matches will not recur.
 - **Tests:** campaign-guide-progress adds the return-step regression; 850 expected.
-- **Verification:** pending.
+- **Verification:** 850/850 tests; overlay 129; notes checker OK; diff clean.
+  Source smoke `SMOKE_OK` (96 captures, 0 errors, price 280/68 ms; library
+  saved1/restored1). Installed smoke first run hit the unrelated transient
+  “N lens ignored a real click while the focus poll was stale” check; a retry
+  passed `SMOKE_OK` (96 captures, 0 errors, price 249/61 ms; library
+  saved1/restored1). Snapshot restored, app relaunched. Post-relaunch state:
+  Kyro_V in Mausoleum of the Praetor, level 9, done 9, auto 3, all three false
+  return IDs absent.
+- **Release record:** release commit **`34767877`**; tag **`v1.0.1238`**; CI
+  run [51814020148](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51814020148)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1238>.
+  Assets: setup **192,433,526 bytes** SHA-512
+  `xrONvwxMemM8o4LiM53kna2zLq7pMJj1+nOC2he+/2eaPhFEaydrFpvXDj3mwXXklULsFQdhhTxF8sIRXIqVlQ==`
+  (matches latest.yml), portable **174,969,842 bytes**, blockmap **202,044**
+  bytes, latest.yml 348. Player-facing notes published.
 
 ## Release 1.0.1237 — Rapid Buy readable/narrow/grouped + tracker startup catch-up
 
