@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1233
+
+Released 2026-12-25.
+
+- **Campaign guide progress:** the existing minipanel guide keeps its layout. Steps proven by observed travel or exact Weapon Set reward lines are marked done with a crossed-out text line. Nothing is inferred from reaching a later area, so an untracked boss objective stays open rather than being guessed.
+- **Campaign Review fix:** the review is now only shown outside known campaign zones, so a new character no longer sees the old character's endgame reminder while at The Riverbank.
+
 ## Status: 1.0.1232
 
 Released 2026-12-25.

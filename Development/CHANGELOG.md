@@ -1,5 +1,12 @@
 # Changelog
 
+## Release 1.0.1233 — evidence-based guide completion + Campaign Review gating
+
+- **Guide tracking:** generated stable IDs and runtime evidence on PoE2 guide steps; travel-only routes get `provenBy` from the resolved destination, Weapon Set point reward lines now parse and complete the matching step in the current area (`auto=true`). `#applyProofs` includes guide entries. Done guide steps are returned with `done`; minipanel shows them in place with a crossed-out `.is-done` line. No later-area or boss-kill assumptions.
+- **New-character Campaign Review bug:** `reviewUnlocked` now requires endgameSeen AND not being in a known campaign zone. A new character whose log has not yet identified it no longer inherits the previous character's review while at The Riverbank. `main.js` no longer overwrites it for campaign zones.
+- **Tests:** new campaign-guide-progress test (travel proof, no boss inference, Weapon Set points, review gating); 841/841 expected.
+- **Verification:** pending.
+
 ## Release 1.0.1232 — package Maxroll game lookup
 
 - **Reported installed error:** `Could not fetch Maxroll planner: ENOENT ... resources\app\data\poe2\game\base_items.min.json`. The Maxroll converter opened the full game-data snapshots, which are excluded from the installer.

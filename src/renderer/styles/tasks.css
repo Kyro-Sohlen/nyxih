@@ -188,9 +188,11 @@ body {
 }
 .tasks-dot { width: 6px; height: 6px; margin-top: 6px; }
 .tasks-item.is-optional .tasks-dot { opacity: .55; }
+.tasks-item.is-done .tasks-dot { opacity: .35; }
 .tasks-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .tasks-text { color: var(--text); }
 .tasks-item.is-optional .tasks-text { color: var(--muted); }
+.tasks-item.is-done .tasks-text { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1.5px; }
 .tasks-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .tasks-optional {
   padding: 0 4px; border: 1px solid var(--stroke); border-radius: 3px;

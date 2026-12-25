@@ -115,7 +115,7 @@ function render() {
   }
 
   const guide = Array.isArray(state.guide) ? state.guide : [];
-  const here = Array.isArray(state.here) ? state.here.filter((objective) => !objective.done) : [];
+  const here = Array.isArray(state.here) ? state.here : [];
   const steps = guide.length ? guide : here;
   updateHeader(zone, steps);
 
@@ -126,7 +126,11 @@ function render() {
             return `<li class="tasks-divider"><span></span><em>${esc(step.title || '')}</em><span></span></li>`;
           }
           const tags = rewardTags(step);
-          return `<li class="tasks-item ${step.optional ? 'is-optional' : ''}">
+          const classes = ['tasks-item', step.optional ? 'is-optional' : '', step.done ? 'is-done' : '']
+            .filter(Boolean)
+            .join(' ');
+          const taskId = step.id ? ` data-task-id="${esc(step.id)}"` : '';
+          return `<li class="${classes}"${taskId}>
             <span class="tasks-dot" aria-hidden="true"></span>
             <span class="tasks-body">
               <span class="tasks-text">${esc(step.title || step.text)}</span>

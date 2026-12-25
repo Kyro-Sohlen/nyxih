@@ -69,6 +69,32 @@ function normalizeDialogue(value) {
     .toLowerCase();
 }
 
+/** Add tracking metadata to the richer area guide without touching its text. */
+function guideTravelDestination(title, town, zoneNames) {
+  const text = String(title || '').trim();
+  if (!text || !/^(?:Head|Travel|Go|Sail|Take|Board|Enter|Continue|Proceed|Move|Make your way|Descend|Climb|Cross)\b/i.test(text)) {
+    return null;
+  }
+  if (/\b(?:Defeat|Kill|Talk|Use|Open|Pick|Find|Complete|Clear|Claim|Collect|Interact|Investigate|Search|Follow|Look|Choose|Locate|Sacrifice|Turn in|Finish)\b/i.test(text)) {
+    return null;
+  }
+  const target = /\b(?:to|into|towards?)\s+(.+)$/i.exec(text)?.[1]?.toLowerCase() || '';
+  let best = null;
+  for (const name of zoneNames) {
+    const loweredName = name.toLowerCase();
+    if (target.includes(loweredName) && (!best || loweredName.length > best.toLowerCase().length)) best = name;
+  }
+  if (best) return best;
+  if (/\btown\b/i.test(target) && town) return town;
+  return null;
+}
+
+function guidePointReward(rewardText) {
+  const match = /(\d+)?\s*Weapon Set points?/i.exec(String(rewardText || ''));
+  if (!match) return null;
+  return { kind: 'weapon-set', count: Math.max(1, Number(match[1]) || 1) };
+}
+
 /** Permanent campaign rewards worth checking after the campaign. */
 function permanentRewardKind(text) {
   const value = String(text || '');
@@ -106,11 +132,11 @@ function parseLogLine(line) {
     };
   }
 
-  const points = /\]\s*:\s*You have received (a|\d+) Passive (Skill|Respec) Points?\./i.exec(line);
+  const points = /\]\s*:\s*You have received (a|\d+) (Weapon Set )?Passive (Skill|Respec) Points?\./i.exec(line);
   if (points) {
     return {
       type: 'points',
-      kind: points[2].toLowerCase(),
+      kind: points[2] ? 'weapon-set' : points[3].toLowerCase(),
       count: points[1].toLowerCase() === 'a' ? 1 : Number(points[1])
     };
   }
@@ -134,6 +160,9 @@ function parseLogLine(line) {
 function buildZoneIndex(campaign) {
   const byName = new Map();
   const acts = [];
+  const zoneNames = [...new Set(
+    (campaign.acts || []).flatMap((act) => (act.zones || []).map((zone) => String(zone.name || '')).filter(Boolean))
+  )];
 
   for (const [actIndex, act] of (campaign.acts || []).entries()) {
     const actEntry = {
@@ -148,6 +177,19 @@ function buildZoneIndex(campaign) {
     for (const [zoneIndex, zone] of (act.zones || []).entries()) {
       const key = normalizeZone(zone.name);
       if (!key) continue;
+      const rawGuide = Array.isArray(zone.guide) ? zone.guide : [];
+      const guide = rawGuide.map((step, stepIndex) => {
+        const id = step.id || `guide:${act.id}:${zoneIndex}:${stepIndex}`;
+        const provenBy = step.provenBy
+          || (step.divider ? null : guideTravelDestination(step.title, act.town || null, zoneNames));
+        const pointReward = step.pointReward || guidePointReward(step.rewardText);
+        return {
+          ...step,
+          id,
+          ...(provenBy ? { provenBy: Array.isArray(provenBy) ? provenBy : [provenBy] } : {}),
+          ...(pointReward ? { pointReward } : {})
+        };
+      });
       const entry = {
         name: zone.name,
         actId: act.id,
@@ -155,7 +197,7 @@ function buildZoneIndex(campaign) {
         actIndex,
         zoneIndex,
         town: act.town || null,
-        guide: Array.isArray(zone.guide) ? zone.guide : [],
+        guide,
         objectives: (zone.objectives || []).map((objective) => ({
           ...objective,
           actId: act.id,
@@ -552,6 +594,30 @@ class CampaignTracker {
     return true;
   }
 
+  /** Weapon-set points are tied to their named guide step by area and amount. */
+  #applyGuidePoints(character, event) {
+    const key = normalizeZone(character.currentZone);
+    if (!key) return false;
+    const done = new Set(character.done);
+    const auto = new Set(character.auto);
+    let changed = false;
+    for (const entry of this.index.byName.get(key) || []) {
+      for (const step of entry.guide || []) {
+        const reward = step.pointReward;
+        if (!reward || reward.kind !== event.kind || reward.count > event.count) continue;
+        if (done.has(step.id)) continue;
+        done.add(step.id);
+        auto.add(step.id);
+        changed = true;
+      }
+    }
+    if (!changed) return false;
+    character.done = [...done];
+    character.auto = [...auto];
+    this.#touch(character);
+    return true;
+  }
+
   #applyDialogue(character, event) {
     const key = `${event.speaker}:${event.text}`;
     if (character.triggers.includes(key)) return false;
@@ -596,7 +662,7 @@ class CampaignTracker {
 
     let matched = false;
     for (const entry of this.index.entries) {
-      for (const objective of entry.objectives) {
+      for (const objective of [...entry.objectives, ...(entry.guide || [])]) {
         if (!objective.provenBy) continue;
         if (!objective.provenBy.some((zone) => normalizeZone(zone) === proofKey)) continue;
         matched = true;
@@ -636,6 +702,8 @@ class CampaignTracker {
     if (event.type === 'points') {
       const active = this.store.activeId ? this.store.characters[this.store.activeId] : null;
       if (!active) return false;
+      if (this.#applyGuidePoints(active, event)) return true;
+      if (event.kind === 'weapon-set') return false;
       return this.#applyPoints(active, event);
     }
 
@@ -748,7 +816,10 @@ class CampaignTracker {
         } else if (event.type === 'dialogue') {
           if (index >= cutoff) this.#applyDialogue(character, event);
         } else if (event.type === 'points') {
-          if (index >= cutoff) this.#applyPoints(character, event);
+          if (index >= cutoff) {
+            this.#applyGuidePoints(character, event);
+            if (event.kind !== 'weapon-set') this.#applyPoints(character, event);
+          }
         } else if (event.type === 'passive-quest') {
           // /passives names claimed quests explicitly; replay it regardless of where
           // in the tail it appears.
@@ -1114,6 +1185,7 @@ class CampaignTracker {
         (zoneEntry && ((zoneEntry.guide || []).length > 0 || hereUndone > 0))
     );
 
+    const endgameSeen = this.hasEndgameVisit();
     const state = {
       ok: true,
       game: this.campaign?.game || null,
@@ -1162,8 +1234,15 @@ class CampaignTracker {
       areaClass,
       hasInfo,
       here,
-      guide: zoneEntry ? zoneEntry.guide : [],
-      endgameSeen: this.hasEndgameVisit(),
+      guide: zoneEntry
+        ? zoneEntry.guide.map((step) => ({
+            ...step,
+            done: done.has(step.id),
+            auto: Boolean(active && active.auto && active.auto.includes(step.id))
+          }))
+        : [],
+      endgameSeen,
+      reviewUnlocked: endgameSeen && !zoneEntry,
       permanentMisses: this.permanentMisses(),
       reminderDismissed: Boolean(active && active.reminderDismissed),
       forgotten: missed,

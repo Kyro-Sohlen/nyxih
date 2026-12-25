@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1232 (2026-12-25)
+**Status:** current as of 1.0.1233 (2026-12-25)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1233 highlights (2026-12-25)
+
+- **Evidence-based guide progress:** PoE2 guide entries get stable generated IDs (and existing PoE1 objective IDs) in `buildZoneIndex`. Travel-only guide lines get a proof zone only when the destination is resolvable from the title (longest known-zone match in the destination clause, town fallback), never for combat/talk/reward verbs. Weapon Set point reward steps get `pointReward`; parseLogLine now recognizes `You have received N Weapon Set Passive Skill Points.` at the current area and completes the matching guide step with `auto=true`. `#applyProofs` also scans guide entries. No boss kill is inferred from area progression.
+- **Crossed-out UI:** `state.guide` now includes `done`/`auto`; `here` keeps done objectives in the list; `tasks.js` adds `is-done` and `data-task-id`; `tasks.css` line-through styling. Existing labels/layout unchanged.
+- **Campaign Review false positive fixed:** `state.reviewUnlocked` is now `endgameSeen && !zoneEntry`, so a known campaign zone hides the reminder even when the previous active character's stored state has endgame visits. Fixes the new `Kyro_V` case where the old character was still active until the first level-up. main.js no longer re-enables it for campaign zones.
+- **Tests:** new `test/campaign-guide-progress.test.mjs` covers travel proof, no kill inference, Weapon Set auto completion, and review gating; suite 841/841.
 
 ## 1.0.1232 highlights (2026-12-25)
 

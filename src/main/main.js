@@ -1913,7 +1913,7 @@ function pushTasksState() {
   if (!tasksWindow || tasksWindow.isDestroyed()) return;
   const state = campaignService ? campaignService.state() : null;
   if (state) {
-    state.reviewUnlocked = Boolean(state.endgameSeen);
+    state.reviewUnlocked = Boolean(state.endgameSeen && state.reviewUnlocked);
   }
   const serialized = JSON.stringify(state);
   // Focus transitions call applyMiniSurfaces() repeatedly. Pushing identical
