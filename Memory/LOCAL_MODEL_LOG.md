@@ -91,6 +91,9 @@
 
 ## 2026-12-25 — Released Nyxih 1.0.1244 (Trade layout, smaller X, relic sources)
 - Trade header simplified (removed Layout/Price/Open on site, removed league suffix; left Search/Clear/Hide filters/Save/Listings count; right Live/Rapid Buy), Companion close X34→24 and topbar padding52→42, Ancient Vows relic sources noted. Tests/search smoke updated; source passed after retries; installed retry passed. Release b47c6527 tag1.0.1244 CI51845207286 setup192,448,038 sha oh/A... portable174,976,688 blockmap201,973. But user then noted stat filters still above listings as 1.0.1244 kept split placement.
+## 2026-12-25 — Released Nyxih 1.0.1246 (always-visible filters, Search/Clear footer)
+- User: filters are always visible now, so remove Hide/Show filters; move Search/Clear into filter block bottom center. Removed toggle-filters/setFiltersCollapsed/filters-collapsed/keepFiltersOpen and listeners/calls; added .filters-actions under stat-filter-block with Search+Clear centered; right header left now Save search + Listings/count, right Live/Rapid Buy. Tests updated; 855 pass, overlay129, validate. Source smoke OK259/84 screenshot verified; installed smoke OK289/88, installed HTML confirms location and no Hide control; snapshot restored. Release50804a77 tag1.0.1246 CI51854111590 setup192,447,843 sha1mS... portable174,973,811 blockmap201,984.
+
 ## 2026-12-25 — Released Nyxih 1.0.1245 (stat filters in left column)
 - Moved stat-filter-block into filters-pane after filters-groups, so stat filters sit with the other filter groups on left; stats-pane has only results. Kept 1.0.1244 header/24px X. 855 tests/129 overlay/validate. Source smoke OK260/63 screenshot confirmed left column, installed OK357/80. Release09360aec tag1.0.1245 CI51847142582 setup192,448,020 sha h0lj... portable174,974,998 blockmap201,862. Snapshot restored. This is the layout from user's screenshot.
 ## 2026-12-25 — Released Nyxih 1.0.1243 (Ogham Manor wording + permanent stat rewards)
