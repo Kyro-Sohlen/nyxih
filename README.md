@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1237
+
+Released 2026-12-25.
+
+- **Rapid Buy:** names get the full remaining row width instead of being cut early; the default width is now 500 px, measured from the two action buttons (a 3×2 button block). Consecutive rows from the same seller get one subtle shared frame — item-name colors still follow rarity. The window has no fixed size limit and becomes an action-button-only strip at very narrow widths.
+- **Tracker catch-up:** after startup, the latest logged area is applied even when the last level-up happened after entering it. Your Grelwood → The Grim Tangle step is now marked automatically.
+
 ## Status: 1.0.1236
 
 Released 2026-12-25.

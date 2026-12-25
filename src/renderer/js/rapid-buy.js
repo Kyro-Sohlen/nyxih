@@ -129,8 +129,7 @@
       listEl.innerHTML = '<div class="rb-empty">No listings. Use refresh or open Trade Search.</div>';
       return;
     }
-    listEl.innerHTML = state.rendered
-      .map(({ listing, regex }, index) => {
+    const rows = state.rendered.map(({ listing, regex }, index) => {
         const title = listingTitle(listing);
         const price = listingPrice(listing);
         const rarity = ['normal', 'magic', 'rare', 'unique'].includes(listing?.rarity)
@@ -155,8 +154,29 @@
               ${travelDisabled ? 'disabled aria-disabled="true"' : ''}>${ICON.travel}</button>
           </span>
         </article>`;
-      })
-      .join('');
+      });
+    // Consecutive listings from the same seller get one subtle shared frame.
+    // A lone listing stays plain; the original result order is never changed.
+    const groups = [];
+    for (let start = 0; start < rows.length; ) {
+      const account = String(state.rendered[start].listing?.account || '').trim();
+      let end = start + 1;
+      if (account) {
+        const key = account.toLowerCase();
+        while (end < rows.length && String(state.rendered[end].listing?.account || '').trim().toLowerCase() === key) {
+          end += 1;
+        }
+      }
+      if (end - start >= 2) {
+        groups.push(
+          `<section class="rb-seller-group" data-rb-seller="${esc(account)}" aria-label="${end - start} listings from ${esc(account)}">${rows.slice(start, end).join('')}</section>`
+        );
+      } else {
+        groups.push(rows[start]);
+      }
+      start = end;
+    }
+    listEl.innerHTML = groups.join('');
     // Keep the active highlight/visited classes after a row is re-rendered.
     for (const button of listEl.querySelectorAll('.rb-highlight')) {
       const entry = state.rendered[Number(button.dataset.rbHighlight)];

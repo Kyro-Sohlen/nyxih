@@ -58,3 +58,35 @@ test('Trade Search launches a compact Rapid Buy window from its listings', () =>
   assert.match(rapidJs, /rapidBuyHighlight/);
   assert.match(rapidJs, /rapidBuyFocusGame/);
 });
+
+test('Rapid Buy groups adjacent same-seller rows without touching rarity text colors', () => {
+  const rapidCss = read('src/renderer/styles/rapid-buy.css');
+  const rapidJs = read('src/renderer/js/rapid-buy.js');
+  const windowFactory = read('src/main/window.js');
+  const settings = read('src/main/settings.js');
+
+  assert.match(rapidJs, /class="rb-seller-group"/);
+  assert.match(rapidJs, /end - start >= 2/);
+  assert.match(rapidJs, /listing\?\.account/);
+  assert.match(rapidCss, /\.rb-seller-group\s*\{/);
+  const groupBlock = rapidCss.match(/\.rb-seller-group\s*\{([^}]*)\}/)?.[1] || '';
+  assert.doesNotMatch(groupBlock, /(?:^|[;{\s])color\s*:/, 'seller grouping may not set text color');
+  assert.match(rapidCss, /\.rb-row\.rarity-unique \.rb-name \{ color: #d7a350; \}/);
+  assert.match(rapidCss, /\.rb-row\.rarity-rare \.rb-name \{ color: #e2c568; \}/);
+  assert.match(rapidCss, /\.rb-row\.rarity-magic \.rb-name \{ color: var\(--poe-rarity-magic, #7996fc\); \}/);
+});
+
+test('Rapid Buy is freely resizable and becomes an action-only strip when narrow', () => {
+  const rapidCss = read('src/renderer/styles/rapid-buy.css');
+  const windowFactory = read('src/main/window.js');
+  const settings = read('src/main/settings.js');
+
+  assert.match(windowFactory, /const RAPID_BUY_ACTION_ROW = 6 \* 24 \+ 5 \* 3;/);
+  assert.match(windowFactory, /minWidth: 1, minHeight: 1/);
+  assert.doesNotMatch(windowFactory, /RAPID_BUY\.maxHeight/);
+  assert.match(settings, /rapidBuy: \{ x: null, y: null, width: 500, height: null \}/);
+  assert.match(rapidCss, /@media \(max-width: 190px\)/);
+  assert.match(rapidCss, /\.rb-name, \.rb-price \{ display: none; \}/);
+  assert.match(rapidCss, /@media \(max-width: 130px\)/);
+  assert.match(rapidCss, /@media \(max-width: 76px\)/);
+});

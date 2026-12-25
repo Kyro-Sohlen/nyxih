@@ -72,7 +72,12 @@ const ICON_SIZE = 56;
 const MINI_DEFAULT = { guideHeight: 310, chatReserve: 200, gap: 12, x: 12 };
 const PRICE = { width: 520, height: 840, minHeight: 560 };
 const REGEX_PALETTE = { width: 440, height: 440, minWidth: 140, minHeight: 220 };
-const RAPID_BUY = { width: 430, height: 420, minWidth: 340, minHeight: 180, maxHeight: 900 };
+// Sized from the two 24px row action buttons (3px gap): the width of six
+// buttons in line (a 3×2 block) × 3 gives the default list width, leaving
+// room for names instead of ellipsizing them. The window itself has no fixed
+// lower or upper limit; extremely narrow states collapse to the action icons.
+const RAPID_BUY_ACTION_ROW = 6 * 24 + 5 * 3;
+const RAPID_BUY = { width: RAPID_BUY_ACTION_ROW * 3 + 23, height: 420, minWidth: 1, minHeight: 1 };
 const COMPARE = { width: 940, height: 760, minWidth: 760, minHeight: 560 };
 const READY_TOAST = { width: 286, height: 58, bottomGap: 88 };
 
@@ -590,11 +595,10 @@ function createRegexPaletteWindow({ preloadPath, settings = {}, onBoundsChange =
 function createRapidBuyWindow({ preloadPath, height = RAPID_BUY.height, settings = {}, onBoundsChange = null }) {
   const area = screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).workArea;
   const stored = settings.rapidBuy || {};
-  const width = clamp(Math.round(stored.width || RAPID_BUY.width), RAPID_BUY.minWidth, 900);
-  const resolvedHeight = clamp(
-    Math.round(Number(stored.height) || Number(height) || RAPID_BUY.height),
+  const width = Math.max(RAPID_BUY.minWidth, Math.round(Number(stored.width) || RAPID_BUY.width));
+  const resolvedHeight = Math.max(
     RAPID_BUY.minHeight,
-    RAPID_BUY.maxHeight
+    Math.round(Number(stored.height) || Number(height) || RAPID_BUY.height)
   );
   const position = placeOnDisplay({
     x: stored.x,

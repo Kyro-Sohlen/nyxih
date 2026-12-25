@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1236 (2026-12-25)
+**Status:** current as of 1.0.1237 (2026-12-25)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1237 highlights (2026-12-25)
+
+- **Rapid Buy sizing/grouping:** `window.js` derives default width from the two 24px action buttons: a 3×2 block in line is 159px, default `RAPID_BUY.width = 159*3 + 23 = 500`; `minWidth/minHeight=1`, upper clamp removed. `settings.js` default rapidBuy width 500. CSS media queries: ≤190px hides name/price, centers actions; ≤130px hides title; ≤76px hides header refresh/open and shrinks action icons. Same-seller consecutive runs (`account` trim/lower) ≥2 wrap in `.rb-seller-group` with subtle brass-tinted frame; the group sets no `color` so `.rb-name` rarity rules remain unique/rare/magic. `.rb-row` index order and action data indexes unchanged.
+- **Tracker startup fix:** `prime()` collected only zones after last level-up, so a zone entered before the newest level-up was lost on restart. It now records the latest zone/hint/id across the tail and, when no after-level zone was replayed, calls `#visit` once for it. Verified live: after restart active Kyro_V is The Grim Tangle (level7) and done count rose 9→10 / auto 3→4 with `guide:act1:4:6` marked.
+- **Tests:** rapid-buy.test adds group/no-color checks + resizable narrow CSS; campaign-guide-progress adds prime catch-up test. 849 expected.
 
 ## 1.0.1236 highlights (2026-12-25)
 

@@ -53,7 +53,7 @@ const DEFAULTS = {
   miniTimer: { x: null, y: null },
   // Native trade-search window position.
   searchWindow: { x: null, y: null, width: 1400, height: 900 },
-  rapidBuy: { x: null, y: null, width: 430, height: null },
+  rapidBuy: { x: null, y: null, width: 500, height: null },
   marketWindow: { x: null, y: null, width: 1060, height: 760 },
   servicesWindow: { x: null, y: null, width: 1180, height: 820 },
   warAtlasWindow: { x: null, y: null, width: 1280, height: 860 },

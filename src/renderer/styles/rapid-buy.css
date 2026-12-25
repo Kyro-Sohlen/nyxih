@@ -133,6 +133,18 @@ button { font-family: var(--font); }
   -webkit-app-region: no-drag;
 }
 .rb-row:last-child { border-bottom: 0; }
+.rb-seller-group {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  margin: 3px 0;
+  border: 1px solid color-mix(in srgb, var(--brass-line, var(--brass)) 72%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--brass-soft) 58%, transparent);
+  overflow: hidden;
+}
+.rb-seller-group > .rb-row { padding-left: 9px; }
+.rb-seller-group > .rb-row:last-child { border-bottom: 0; }
 .rb-name {
   flex: 1 1 auto;
   min-width: 0;
@@ -205,4 +217,28 @@ button { font-family: var(--font); }
   color: var(--faint);
   font-size: 13px;
   text-align: center;
+}
+
+/* At extreme widths the list becomes an icon-only action strip. The two row
+   buttons remain visible and centered; name and price simply stop rendering
+   once there is no honest room left for them. */
+@media (max-width: 190px) {
+  .rb-list { padding-left: 2px; padding-right: 2px; }
+  .rb-row { justify-content: center; gap: 0; padding: 3px 4px; }
+  .rb-name, .rb-price { display: none; }
+  .rb-actions { margin-left: auto; margin-right: auto; }
+  .rb-sub { display: none; }
+}
+@media (max-width: 130px) {
+  .rb-head { justify-content: flex-end; padding: 4px 5px; }
+  .rb-title { display: none; }
+  .rb-head-actions { gap: 0; }
+  .rb-head-actions .rb-icon-btn { width: 22px; }
+}
+@media (max-width: 76px) {
+  .rb-head-actions #rb-refresh,
+  .rb-head-actions #rb-open-trade { display: none; }
+  .rb-action { width: 22px; height: 22px; }
+  .rb-actions { gap: 2px; }
+  .rb-action svg { width: 12px; height: 12px; }
 }

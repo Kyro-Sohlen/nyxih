@@ -786,6 +786,9 @@ class CampaignTracker {
     let anyZoneHint = false;
     let anyZone = null;
     let anyZoneId = null;
+    let latestZone = null;
+    let latestZoneHint = false;
+    let latestZoneId = null;
     this.liveAreaId = null;
     if (character) {
       for (const [index, line] of lines.entries()) {
@@ -806,6 +809,9 @@ class CampaignTracker {
           anyZoneHint = freshHint;
           anyZone = event.zone;
           anyZoneId = freshId;
+          latestZone = event.zone;
+          latestZoneHint = freshHint;
+          latestZoneId = freshId;
           mapHint = false;
           areaId = null;
           if (!afterLevel) continue;
@@ -825,6 +831,16 @@ class CampaignTracker {
           // in the tail it appears.
           this.#applyPassiveQuest(character, event);
         }
+      }
+      // The player may have changed area since the last level-up line. Those
+      // areas must still become the current position on startup; skipping
+      // historical visits above is about not inflating this run's visit list,
+      // not about ignoring where the log says the character is now.
+      if (!lastZone && latestZone) {
+        this.#visit(character, latestZone, latestZoneId);
+        lastZone = latestZone;
+        lastZoneHint = latestZoneHint;
+        lastZoneId = latestZoneId;
       }
     } else {
       const zones = [];

@@ -1,5 +1,13 @@
 # Changelog
 
+## Release 1.0.1237 — Rapid Buy readable/narrow/grouped + tracker startup catch-up
+
+- **Rapid Buy name/width:** default window width is derived from the two 24px action buttons (3×2 block in line =159px; default 500px) so names get the full remaining width instead of a premature ellipsis. Stored width 340 on this install will be reset to 500. Row keeps flex `.rb-name` min-width0; price/actions stay visible while there is room.
+- **Same seller marking:** consecutive visible listings with the same non-empty `account` (case-insensitive) run ≥2 become one `.rb-seller-group` frame (subtle brass border/background); no color set on group so `.rb-name` rarity colors still apply. Original order and button indexes unchanged.
+- **Free resize:** RapidBuy `minWidth/minHeight` 340/180/900 caps removed (1/1, no max). CSS: ≤190px name/price hidden and actions centered; ≤130px header title hidden; ≤76px header refresh/open hidden and action icons 22px. Live CDP: 120px hides name/price, actions51px; 70→OS-clamped 100px, header title hidden, all actions present.
+- **Tracker stale-zone bug:** user entered The Grim Tangle at 16:42 then level7 at16:49; restart prime() only replayed zones after last level so store stayed Grelwood. Fixed by tracking latest zone over tail and #visit when no after-level zone. Live after source restart: active Kyro_V The Grim Tangle, done10 auto4.
+- **Tests:** 849 expected. Verification pending.
+
 ## Release 1.0.1236 — distinct active vs completed Helper text
 
 - **Issue from Grelwood screenshot:** optional not-done and done rows both used `--muted`, so state looked the same apart from strike.

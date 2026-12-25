@@ -13,6 +13,10 @@ buying bot: every travel or highlight is one explicit user click.
    Search window. The compact window lists at most **20 rows**, showing only
    the listing title/name. There are no text action buttons — all controls are
    icons with accessible labels/tooltips.
+   Consecutive rows from the same seller are wrapped in one subtle shared frame
+   (no text-colour change — name colour still means rarity). The window can be
+   freely resized; at narrow widths the name and price hide and only the two
+   row action buttons remain, at a still narrower width the header title hides.
 3. Row actions:
    - **Travel to Hideout** (compass icon) sends the existing GGG hideout
      request for that listing. After a successful click the icon turns grey

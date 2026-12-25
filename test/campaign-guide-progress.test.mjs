@@ -64,3 +64,22 @@ test('Campaign review stays hidden in a campaign zone even when the stored activ
   assert.equal(state.reviewUnlocked, false);
   assert.ok(state.permanentMisses.length > 0, 'the review data can still exist without being shown in a campaign zone');
 });
+
+test('prime uses the latest logged area even when the last level-up came after entering it', () => {
+  const tracker = freshTracker();
+  const lines = [
+    '2026/12/25 14:50:01 1 [INFO Client 1] : Kyro_V (Shadow) is now level 2',
+    ...zoneLine('The Grelwood', 'G1_5', 5),
+    ...zoneLine('The Grim Tangle', 'G1_6', 6),
+    '2026/12/25 16:49:28 1 [INFO Client 1] : Kyro_V (Shadow) is now level 7'
+  ];
+  for (const line of lines.slice(0, 3)) tracker.applyLine(line);
+  const before = tracker.state();
+  assert.equal(before.zone.name, 'The Grelwood');
+  const step = before.guide.find((entry) => entry.title === 'Head to The Grim Tangle');
+  assert.equal(step.done, false);
+  tracker.prime(lines);
+  const after = tracker.state();
+  assert.equal(after.zone.name, 'The Grim Tangle');
+  assert.ok(tracker.store.characters['kyro-v'].done.includes(step.id));
+});
