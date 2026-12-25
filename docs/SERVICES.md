@@ -573,8 +573,8 @@ are the only outbound community/support links; the repository remains
   `.rail-sep` → 36px official Ko-fi cup button (`#rail-kofi`,
   `kofi-cup-white.png` displayed 22px tall, “Tip Nyxih on Ko-fi”). Icon-only,
   no visible text, no heart/Tip text button. The **topbar** keeps only the
-  34px close button (`#btn-close-companion`) with a neutral grey hover (no red
-  or pink, centred glyph) and 52px right padding so the title clears it at
+  24px close button (`#btn-close-companion`) with a neutral grey hover (no red
+  or pink, centred glyph) and 42px right padding so the title clears it at
   360–420px. This replaces the 0.108.3 topbar community layout.
 - **Settings → About:** a “Community & support” row with the official dark
   “Support me on Ko-fi” banner first (`#about-kofi`, `kofi-banner-dark.png`,

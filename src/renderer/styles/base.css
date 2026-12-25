@@ -244,9 +244,9 @@ body.transparent-window {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  /* Only the 34px close button sits at the right; leave it plus clearance so
+  /* Only the 24px close button sits at the right; leave it plus clearance so
      "Custom hotkeys" still fits at 360px. */
-  padding: 16px 52px 10px 16px;
+  padding: 16px 42px 10px 16px;
   -webkit-app-region: drag;
 }
 
@@ -297,13 +297,13 @@ body.transparent-window {
 .topbar .window-close-inline {
   display: grid;
   place-items: center;
-  width: 34px;
-  min-width: 34px;
-  height: 34px;
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
   padding: 0;
   border: 1px solid transparent;
-  border-radius: 9px;
-  font-size: 18px;
+  border-radius: 6px;
+  font-size: 14px;
   line-height: 1;
   color: var(--muted);
 }

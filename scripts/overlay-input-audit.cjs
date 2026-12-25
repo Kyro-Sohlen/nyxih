@@ -1061,8 +1061,9 @@ check(
     read('src/renderer/js/search.js').includes('serverSortByModifier') === false &&
     read('src/renderer/js/search.js').includes('data-mod-stat-id') &&
     read('src/renderer/js/search.js').includes('serverSortByKey(statSortKey(statId))') &&
-    read('src/renderer/search.html').includes('id="sort-price"') &&
-    read('src/renderer/js/search.js').includes("serverSortByKey('price')") &&
+    read('src/renderer/search.html').includes('id="sort-price"') === false &&
+    read('src/renderer/js/search.js').includes("serverSortByKey('price')") === false &&
+    read('src/renderer/js/search.js').includes('data-sort-key="price"') &&
     read('src/renderer/js/search-sort.js').includes('function normalizeStatText') &&
     read('src/renderer/js/search-sort.js').includes('function canonicalStatKey') &&
     read('src/renderer/js/search-sort.js').includes('function statSortKey') &&
@@ -1200,7 +1201,8 @@ check(
     read('src/renderer/styles/search-ggg.css').includes('.rarity-frame-unique .ggg-title') &&
     read('src/renderer/styles/search-ggg.css').includes('.search-main.filters-collapsed') &&
     read('src/renderer/styles/search-ggg.css').includes('font: 400 20px/1.12 var(--ggg-sc-font)') &&
-    read('src/renderer/search.html').includes('class="results-actions"') &&
+    read('src/renderer/search.html').includes('class="results-head-main"') &&
+    read('src/renderer/search.html').includes('class="results-head-end"') &&
     read('src/renderer/search.html').includes('id="toggle-filters"') &&
     read('src/renderer/search.html').includes('id="delete-search"') === false &&
     read('src/renderer/js/search.js').includes('function setFiltersCollapsed') &&
@@ -1322,7 +1324,7 @@ check(
     read('src/renderer/styles/search-ggg.css').includes('.price-item-ggg') === false &&
     read('src/renderer/styles/search-ggg.css').includes('.price-ggg-list') === false &&
     read('src/renderer/styles/search-ggg.css').includes('.search-main.filters-collapsed') &&
-    read('src/renderer/styles/search-ggg.css').includes('.results-head { flex-wrap: wrap; max-width: none;') &&
+    read('src/renderer/styles/search-ggg.css').includes('.results-head { max-width: none; margin-left: 0; margin-right: 0; padding-left: 14px; padding-right: 14px; }') &&
     read('src/main/updater.js').includes('async function autoUpdateOnStartup') &&
     read('src/main/updater.js').includes('Math.max(0, 5000 - elapsed)') &&
     read('src/main/updater.js').includes('createUpdateSplash') &&
@@ -1673,7 +1675,7 @@ check(
     read('src/main/main.js').includes("'settings|rail-sep|rail-discord|rail-kofi'") &&
     read('src/main/main.js').includes('topbarButtons === 2') &&
     read('src/main/main.js').includes('topbarCommunityButtons === 0') &&
-    read('src/main/main.js').includes("topbarPaddingRight === '52px'") &&
+    read('src/main/main.js').includes("topbarPaddingRight === '42px'") &&
     read('src/main/main.js').includes("centerHits.discord === 'rail-discord'") &&
     read('src/main/main.js').includes("centerHits.kofi === 'rail-kofi'") &&
     read('src/main/main.js').includes('rail-kofi') &&
@@ -2811,7 +2813,7 @@ check(
       railFoot.includes('<a ') === false &&
       railFoot.includes('autofocus') === false &&
       // Rail geometry and close-only topbar with neutral hover (no red).
-      baseCss.includes('padding: 16px 52px 10px 16px;') &&
+      baseCss.includes('padding: 16px 42px 10px 16px;') &&
       baseCss.includes('.rail-foot {') &&
       baseCss.includes('.rail-sep {') &&
       baseCss.includes('width: 20px;') &&
@@ -2827,7 +2829,8 @@ check(
       baseCss.includes('object-fit: contain;') &&
       baseCss.includes('.topbar .window-close-inline {') &&
       baseCss.includes('place-items: center;') &&
-      baseCss.includes('font-size: 18px;') &&
+      baseCss.includes('font-size: 14px;') &&
+      baseCss.includes('width: 24px;') &&
       baseCss.includes('@media (max-height: 560px)') &&
       closeHover.includes('border-color: var(--stroke-strong);') &&
       closeHover.includes('background: var(--hover-2);') &&
@@ -2915,7 +2918,7 @@ check(
       main.includes("'settings|rail-sep|rail-discord|rail-kofi'") &&
       main.includes('topbarButtons === 2') &&
       main.includes('topbarCommunityButtons === 0') &&
-      main.includes("topbarPaddingRight === '52px'") &&
+      main.includes("topbarPaddingRight === '42px'") &&
       main.includes("centerHits.discord === 'rail-discord'") &&
       main.includes("centerHits.kofi === 'rail-kofi'") &&
       main.includes("btn-close-companion") &&

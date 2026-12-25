@@ -34,16 +34,13 @@ test('Trade Search renders a visible activity strip, loading card and busy Searc
   assert.match(html, /id="search-activity-text"/);
   assert.match(html, /id="search-activity-elapsed"/);
   assert.match(html, /id="search-activity-close"/);
-  // Search lives in the top-right trade toolbar above the Listings heading;
-  // the activity strip sits in the listings column between the heading and the
-  // results/loading area.
+  // Search now shares the results header with Listings; the activity strip
+  // sits immediately below that header and before the results/loading area.
   const resultsHeadAt = html.indexOf('class="results-head"');
   const activityAt = html.indexOf('id="search-activity"');
-  const toolbarAt = html.indexOf('class="trade-toolbar"');
   assert.ok(resultsHeadAt > 0 && activityAt > resultsHeadAt, 'activity strip follows the Listings heading');
   assert.ok(activityAt < html.indexOf('id="results"'), 'activity strip precedes the results/loading area');
-  assert.ok(toolbarAt > 0 && toolbarAt < resultsHeadAt, 'the trade toolbar sits above the Listings heading');
-  assert.ok(html.indexOf('id="run-search"') > toolbarAt && html.indexOf('id="run-search"') < resultsHeadAt, 'Search sits above the Listings heading');
+  assert.ok(html.indexOf('id="run-search"') > resultsHeadAt && html.indexOf('id="run-search"') < activityAt, 'Search sits in the results header before the activity strip');
   assert.ok(html.indexOf('js/search-activity.js') > 0);
   assert.ok(html.indexOf('js/search-activity.js') < html.indexOf('js/search.js'));
 

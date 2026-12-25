@@ -7177,16 +7177,16 @@ let priceTrapOk = false;
           state.close.placeItems === 'center' &&
           state.close.glyph &&
           close &&
-          close.width >= 33.5 &&
-          close.width <= 34.5 &&
-          close.height >= 33.5 &&
-          close.height <= 34.5 &&
+          close.width >= 23.5 &&
+          close.width <= 24.5 &&
+          close.height >= 23.5 &&
+          close.height <= 24.5 &&
           Math.abs(close.cx - state.close.glyph.cx) <= 1 &&
           Math.abs(close.cy - state.close.glyph.cy) <= 1 &&
           state.close.color === state.themeMutedColor &&
           state.close.background === 'rgba(0, 0, 0, 0)' &&
           state.close.border === 'rgba(0, 0, 0, 0)' &&
-          state.topbarPaddingRight === '52px' &&
+          state.topbarPaddingRight === '42px' &&
           state.titleGap !== null &&
           state.titleGap >= 4 &&
           state.metaOverlapActions === false &&
@@ -9483,7 +9483,13 @@ let priceTrapOk = false;
         dpsDesc === 'kraken song,dread skewer' &&
         sortCalls[0] === 'stat.explicit.stat_test_physical' &&
         sortCalls[2] === 'dps' &&
-        document.getElementById('sort-price')?.getAttribute('aria-pressed') === 'false' &&
+        !!document.querySelector('.results-head-main #run-search') &&
+        !!document.querySelector('.results-head-main #results-count') &&
+        !!document.querySelector('.results-head-end #toggle-live') &&
+        !!document.querySelector('.results-head-end #open-rapid-buy') &&
+        document.getElementById('sort-price') === null &&
+        document.getElementById('open-trade') === null &&
+        document.getElementById('trade-layout-toggle') === null &&
         document.getElementById('query-status').value === 'securable' &&
         layout.split(' ').length === 3 &&
         !!card.querySelector('.ggg-item .result-icon-frame') &&

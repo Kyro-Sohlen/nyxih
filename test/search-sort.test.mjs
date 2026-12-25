@@ -248,8 +248,10 @@ test('the search window loads the helpers and no longer calls undefined sort fun
   assert.match(source, /serverSortByKey\(statSortKey\(statId\)\)/);
   assert.match(source, /renderResults\(\);\s*[\s\S]{0,220}serverSortByKey/);
   assert.match(source, /serverSortPayload\(state\.sortKey, state\.sortDir, state\.sortModStatId\)/);
-  assert.match(html, /id="sort-price"/);
-  assert.match(source, /serverSortByKey\('price'\)/);
+  assert.doesNotMatch(html, /id="sort-price"|>\s*Price\s*</);
+  assert.doesNotMatch(source, /getElementById\('sort-price'\)|serverSortByKey\('price'\)/);
+  assert.match(source, /data-sort-key="price"/);
+  assert.match(source, /serverSortByKey\(deepKey\)/);
   assert.match(source, /sortRequestSeq/);
   assert.match(
     source,

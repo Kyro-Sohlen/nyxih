@@ -75,7 +75,7 @@ test('community links: SLIM rail has Discord + official Ko-fi cup buttons below 
   assert.ok(index.includes(discordButton), 'rail Discord button must be the icon-only rail button with exact URL/title/aria');
   assert.ok(index.includes(kofiButton), 'rail Ko-fi button must use the official white cup PNG with no text');
   assert.ok(index.includes(divider), 'rail must have the hairline divider between Settings and the community pair');
-  assert.ok(index.includes(closeButton), 'close button stays the 34px window-close-inline');
+  assert.ok(index.includes(closeButton), 'close button stays the compact window-close-inline');
   assert.ok(index.includes('<symbol id="i-discord"'), 'index.html keeps the Discord sprite');
   assert.equal(index.includes('i-heart'), false, 'the heart/Tip icon is gone');
   assert.equal(index.includes('btn-tip'), false, 'the old Tip button is gone');
@@ -156,7 +156,7 @@ test('community links: SLIM rail has Discord + official Ko-fi cup buttons below 
   // SLIM rail CSS: 36px rail buttons, 22px Discord icon, transparent white cup,
   // hairline divider; close-only topbar with neutral (not red) hover.
   for (const snippet of [
-    'padding: 16px 52px 10px 16px;',
+    'padding: 16px 42px 10px 16px;',
     '.rail-foot {',
     'margin-top: auto;',
     'align-items: center;',
@@ -176,9 +176,9 @@ test('community links: SLIM rail has Discord + official Ko-fi cup buttons below 
     '.topbar .window-close-inline {',
     'display: grid;',
     'place-items: center;',
-    'width: 34px;',
-    'height: 34px;',
-    'font-size: 18px;',
+    'width: 24px;',
+    'height: 24px;',
+    'font-size: 14px;',
     '.topbar .window-close-inline:hover {',
     'border-color: var(--stroke-strong);',
     'background: var(--hover-2);',

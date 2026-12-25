@@ -45,29 +45,22 @@ test('saved searches support folders, navigation and moving categories', () => {
   assert.match(css, /\.saved-group-items \{[^}]*padding-left: 4px/);
 });
 
-test('Trade Search has a persisted two-state layout with the stat filters in the filter column', () => {
+test('Trade Search keeps the single stat-filter layout without a Layout toggle', () => {
   const html = read('src/renderer/search.html');
   const source = read('src/renderer/js/search.js');
   const css = read('src/renderer/styles/search.css');
   const gggCss = read('src/renderer/styles/search-ggg.css');
-  const settings = read('src/main/settings.js');
 
-  assert.match(html, /id="query-league"[\s\S]*?id="trade-layout-toggle"/);
+  assert.doesNotMatch(html, /trade-layout-toggle|trade-layout-btn/);
   assert.match(html, /id="filters-groups"/);
   assert.match(html, /id="stat-filter-block"/);
-  assert.match(html, /id="stat-filter-block"[\s\S]*?id="selected-stats"[\s\S]*?<\/div>\s*<div class="trade-toolbar"/);
+  assert.match(html, /id="stat-filter-block"[\s\S]*?id="selected-stats"[\s\S]*?<\/div>\s*<\/div>\s*<div class="results-head"/);
 
-  assert.match(source, /function normalizeTradeLayout/);
-  assert.match(source, /function applyTradeLayout/);
-  assert.match(source, /filtersPane\.appendChild\(statFilterBlock\)/);
-  assert.match(source, /statsPane\.insertBefore\(statFilterBlock, toolbar \|\| statsPane\.firstChild\)/);
-  assert.match(source, /applyTradeLayout\(settings\.trade\?\.layout\)/);
-  assert.match(source, /window\.nyxih\.updateSettings\?\.\(\{ trade: \{ layout: next \} \}\)/);
-  assert.match(settings, /layout: 'split'/);
-  assert.match(settings, /patch\.trade\.layout === 'split' \|\| patch\.trade\.layout === 'stacked'/);
+  assert.doesNotMatch(source, /normalizeTradeLayout|applyTradeLayout|state\.tradeLayout/);
+  assert.doesNotMatch(source, /trade-layout-toggle/);
 
   assert.match(css, /\.filters-pane > \.stat-filter-block/);
   assert.match(css, /\.stat-filter-block \.stat-search/);
-  assert.match(css, /\.search-main\.layout-stacked \.filters-pane \.stat-filter-block \.stat-suggestions \{[\s\S]*?bottom: 100%/);
+  assert.doesNotMatch(css, /\.search-main\.layout-stacked|\.trade-layout-btn/);
   assert.match(gggCss, /\.search-main\.filters-collapsed \.stat-filter-block \{ display: none; \}/);
 });

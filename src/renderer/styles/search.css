@@ -76,19 +76,6 @@ button, input, select { font-family: var(--font); }
 #query-type { display: none; }
 #query-status { width: 190px; }
 #query-league { width: 145px; }
-.trade-layout-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-  flex: none; padding: 0 8px;
-}
-.trade-layout-btn svg {
-  width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor;
-  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
-}
-.trade-layout-btn[aria-pressed="true"] {
-  border-color: var(--brass-line);
-  background: var(--brass-soft);
-  color: var(--brass-bright);
-}
 .window-btns #trade-login {
   width: auto; padding: 0 8px; border: 1px solid var(--stroke); border-radius: 5px;
    color: var(--muted);
@@ -233,14 +220,6 @@ button, input, select { font-family: var(--font); }
 .filters-pane .stat-filter-block .selected-stats {
   padding-left: 0;
   padding-right: 0;
-}
-/* The stat block can sit at the bottom of the filter column. Open its picker
-   upward there so the last rows are never clipped by the pane edge. */
-.search-main.layout-stacked .filters-pane .stat-filter-block .stat-suggestions {
-  top: auto;
-  bottom: 100%;
-  margin-top: 0;
-  margin-bottom: 3px;
 }
 .pane-empty { color: var(--faint);  padding: 20px; }
 .filter-group { margin-bottom: 10px; border: 1px solid var(--stroke); border-radius: 7px; overflow: hidden; }
@@ -1131,13 +1110,13 @@ html, body { font-size: 14px; }
   margin: 0 2px;
   background: var(--stroke-strong);
 }
-.results-actions #save-search {
+.results-head #save-search {
   border-color: var(--brass-line);
   background: var(--brass-soft);
   color: var(--brass-bright);
   box-shadow: var(--inset-hi);
 }
-.results-actions #save-search:hover {
+.results-head #save-search:hover {
   border-color: var(--brass-bright);
   background: color-mix(in srgb, var(--brass) 22%, transparent);
   color: var(--brass-bright);
@@ -1746,3 +1725,39 @@ html, body { font-size: 14px; }
   stroke-linecap: round;
 }
 .results-head .rapid-buy-open:disabled { opacity: .45; cursor: default; }
+
+/* Results header: left-side actions and Listings count, right-side Live and
+   Rapid Buy. Kept to one line at normal widths; the groups may wrap only when
+   a narrow window cannot fit both. */
+.results-head {
+  flex: none;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+  padding: 7px 14px 6px;
+  border-top: 0;
+  border-bottom: 1px solid var(--stroke);
+  background: color-mix(in srgb, var(--surface-panel) 82%, transparent);
+}
+.results-head-main,
+.results-head-end {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.results-head-main {
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.results-head-end {
+  flex: 0 0 auto;
+  justify-content: flex-end;
+}
+.results-head .btn { margin-left: 0; }
+@media (max-width: 860px) {
+  .results-head { flex-wrap: wrap; }
+}

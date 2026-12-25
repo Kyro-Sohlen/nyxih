@@ -73,7 +73,7 @@ test('1.0 area-name corrections are present', () => {
 });
 
 test('PoE2 campaign metadata records the verified Act 4-6 research and 1.0.0b', () => {
-  assert.equal(campaign.dataVersion, '1.0-guide-nyxih-11');
+  assert.equal(campaign.dataVersion, '1.0-guide-nyxih-12');
   assert.equal(campaign.updated, '2026-12-25');
   assert.match(campaign.notes, /POE2-ACT4-5-RESEARCH\.md/);
   assert.match(campaign.notes, /1\.0\.0b/);
@@ -441,7 +441,8 @@ test('Act 1-3 permanent rewards, charm choices and Weapon Set points match the 1
   assert.match(dekhara.direction, /Shambrin in the Ardura Caravan/);
   const ancientVows = a2.zones.find((entry) => entry.name === 'Valley of the Titans').guide.find((step) => /Ancient Vows/.test(step.title));
   assert.ok(ancientVows, 'Ancient Vows altar step exists');
-  assert.match(ancientVows.direction, /Kabala Clan Relic and Sun Clan Relic/);
+  assert.match(ancientVows.direction, /Kabala Clan Relic: random drop from serpent enemies in Keth or The Lost City/);
+  assert.match(ancientVows.direction, /Sun Clan Relic: random drop from Sun Clan \(hyena\) enemies in The Bone Pits/);
   assert.match(ancientVows.rewardText, /\+1 Charm Slot · choice of \+30% Charm Charges gained or \+30% Charm Effect Duration/);
   assert.ok(
     a2.zones.every((entry) => entry.guide.every((step) => step.rewardText !== '+1 charm slot')),

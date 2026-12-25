@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1243 (2026-12-25)
+**Status:** current as of 1.0.1244 (2026-12-25)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1244 highlights (2026-12-25)
+
+- **Trade Search one-line header:** `search.html` now has a single `.results-head` with `.results-head-main` (Search, Clear, Hide filters, separator, Save search, separator, Listings eyebrow, results-count, hidden ignored chip) left-aligned and `.results-head-end` (Live, Rapid Buy) right-aligned. Removed `trade-layout-toggle`, `sort-price`, `open-trade`, the entire `trade-toolbar` row, the count’s league suffix, and the layout-stacked code/state (settings field left inert for compatibility). Results count is just `N found · N travel-ready`; per-card price sorting still exists. Top stat filters still auto-collapse; only the old results-header collapse rule was removed.
+- **Companion close X:** `.topbar .window-close-inline` 34→24 px, font 18→14 px, radius 9→6, topbar right padding 52→42; smoke geometry updated. Actual `.smoke/nyxih-companion-topbar.png` capture shows the smaller control.
+- **Ancient Vows guide:** Valley of the Titans direction now names both relic sources (Kabala Clan Relic from serpent enemies in Keth/The Lost City; Sun Clan Relic from Sun Clan/hyena enemies in The Bone Pits). Keth, Bone Pits, Lost City steps carry matching source text. Data v1.0-guide-nyxih-12.
+- **Tests:** updated search-card, search-feedback, search-sort, folders/layout, topbar and overlay-audit expectations for the new one-line header and 24px X; added relic-source assertions. 855 tests, overlay129, validate data, source smoke `SMOKE_OK` with screenshot confirming layout + close X.
 
 ## 1.0.1243 highlights (2026-12-25)
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## Release 1.0.1244 — Trade Search one-line header, smaller Companion X, relic sources
+
+- **Trade Search controls (reported with screenshot):** removed Layout, Price and Open on site buttons plus the league suffix from the listings count. The single results header now has Search → Clear → Hide filters → separator → Save search → separator → Listings + `N found · N travel-ready` on the left; Live and Rapid Buy stay right-aligned. Removed the old two-row `trade-toolbar`, layout-stacked state/code and its auto-collapse exception; the settings field remains inert for compatibility. Per-listing price sorting remains; only the toolbar Price control was removed. `clear-ignored` stays next to the count when visible.
+- **Companion close X (same screenshot):** `.topbar .window-close-inline` changed 34px/18px → 24px/14px, radius 9→6, topbar right padding 52→42px. Smoke topbar geometry and CSS audits now expect 24px. Source smoke capture `.smoke/nyxih-companion-topbar.png` confirms the smaller control.
+- **Ancient Vows guide:** Valley of the Titans direction now says Kabala Clan Relic is a random drop from serpent enemies in Keth or The Lost City, and Sun Clan Relic is a random drop from Sun Clan (hyena) enemies in The Bone Pits. Keth, The Bone Pits and The Lost City steps now state their source/reward. Data v1.0-guide-nyxih-12; source: current Game8/Dotesports/GameSpot/forum cross-check (Keth+ Lost City for Kabala, Bone Pits for Sun).
+- **Tests:** search-card, search-feedback, search-sort, search-layout, topbar and overlay-audit expectations updated for the new one-line header and 24px X; relic-source assertions added. 855 tests, overlay129, validate2/31, source smoke `SMOKE_OK` (screenshot confirms left/right layout). Verification pending installed smoke/CI.
+
 ## Release 1.0.1243 — Ogham Manor directions and permanent stat rewards
 
 - **Reported:** the Ogham Manor guide said only “Defeat Count Geonor”, so it didn’t tell the player to keep going down. Updated the step to “Keep descending to the lowest floor and defeat Count Geonor”, with direction: follow the stairs down through all three floors; the Arena lift on the lowest floor leads to the boss arena.

@@ -31,10 +31,6 @@
           <option value="any">Any</option>
         </select>
         <select id="query-league" title="League"><option value="Standard">Standard</option></select>
-        <button id="trade-layout-toggle" class="btn trade-layout-btn" type="button" title="Move stat filters under the other filters" aria-label="Move stat filters under the other filters" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16M12 8h6M12 12h6M12 16h4" /></svg>
-          <span>Layout</span>
-        </button>
       </div>
       <div class="window-btns">
         <button id="trade-auth" type="button" title="GGG account">Login</button>
@@ -137,29 +133,25 @@
           </div>
           <div class="selected-stats" id="selected-stats"></div>
           </div>
-          <div class="trade-toolbar">
-            <div class="results-actions">
-              <button class="btn small live-toggle" id="toggle-live" type="button" title="Watch this search for new listings" aria-pressed="false" disabled>Live</button>
+          <div class="results-head">
+            <div class="results-head-main">
               <button class="btn small primary" id="run-search" type="button">Search</button>
               <button class="btn small" id="clear-filters" type="button">Clear</button>
               <button class="btn small" id="toggle-filters" type="button" title="Hide the top stat filters (side filters stay visible)">Hide filters</button>
               <span class="results-actions-sep" aria-hidden="true"></span>
               <button class="btn small" id="save-search" type="button" title="Save this search">Save search</button>
+              <span class="results-actions-sep" aria-hidden="true"></span>
+              <span class="eyebrow">Listings</span>
+              <span class="chip" id="results-count">No search yet</span>
+              <button class="btn small" id="clear-ignored" type="button" hidden>Ignored: 0</button>
             </div>
-            <button class="btn small open-trade-btn" id="open-trade" type="button" disabled title="Run a search first">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6" /><path d="M20 4 11 13" /><path d="M18 14v5H5V6h5" /></svg>
-              <span>Open on site</span>
-            </button>
-          </div>
-          <div class="results-head">
-            <span class="eyebrow">Listings</span>
-            <span class="chip" id="results-count">No search yet</span>
-            <button class="btn small price-sort" id="sort-price" type="button" aria-pressed="false" title="Sort all results by price">Price</button>
-            <button class="btn small rapid-buy-open" id="open-rapid-buy" type="button" title="Open the compact Rapid Buy list from these results" disabled>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13H11l-1 9 9-12h-6z" /></svg>
-              <span>Rapid Buy</span>
-            </button>
-            <button class="btn small" id="clear-ignored" type="button" hidden>Ignored: 0</button>
+            <div class="results-head-end">
+              <button class="btn small live-toggle" id="toggle-live" type="button" title="Watch this search for new listings" aria-pressed="false" disabled>Live</button>
+              <button class="btn small rapid-buy-open" id="open-rapid-buy" type="button" title="Open the compact Rapid Buy list from these results" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13H11l-1 9 9-12h-6z" /></svg>
+                <span>Rapid Buy</span>
+              </button>
+            </div>
           </div>
           <div class="search-activity" id="search-activity" role="status" aria-live="polite" hidden>
             <span class="search-activity-spinner" aria-hidden="true"></span>

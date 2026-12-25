@@ -58,9 +58,6 @@ const STAT_SECTION_ORDER = [
 
 const filtersPane = document.getElementById('filters-pane');
 const filtersGroupHost = document.getElementById('filters-groups');
-const statsPane = document.querySelector('.stats-pane');
-const statFilterBlock = document.getElementById('stat-filter-block');
-const tradeLayoutToggle = document.getElementById('trade-layout-toggle');
 const suggestionsEl = document.getElementById('stat-suggestions');
 const rowSuggestionsEl = document.getElementById('stat-row-suggestions');
 const statQueryEl = document.getElementById('stat-query');
@@ -293,7 +290,6 @@ const state = {
   folders: [],
   categoryFolders: {},
   currentFolderId: '',
-  tradeLayout: 'split',
   suppressCategoryToggle: false,
   collapsedCategories: new Set(),
   draggingSavedId: null,
@@ -1888,14 +1884,8 @@ async function serverSortByKey(deepKey) {
   }
 }
 
-/** Keep the pinned "Open on site" button in sync with the current result URL. */
+/** Keep the Rapid Buy action in sync with the current result listings. */
 function updateOpenTradeButton() {
-  const button = document.getElementById('open-trade');
-  if (button) {
-    const url = state.lastUrl || state.lastResult?.url || '';
-    button.disabled = !url;
-    button.title = url ? 'Open this search on pathofexile.com' : 'Run a search first';
-  }
   const rapid = document.getElementById('open-rapid-buy');
   if (!rapid) return;
   const available = (state.lastResult?.listings || []).some(
@@ -2000,23 +1990,12 @@ function renderResults(result) {
         }))
   ];
   state.lastOrdered = listings;
-  const priceSortButton = document.getElementById('sort-price');
-  if (priceSortButton) {
-    const active = state.sortKey === 'price';
-    priceSortButton.classList.toggle('is-on', active);
-    priceSortButton.setAttribute('aria-pressed', String(active));
-    priceSortButton.textContent = active ? `Price ${state.sortDir < 0 ? '↓' : '↑'}` : 'Price';
-    priceSortButton.title = active
-      ? `Sorted by price ${state.sortDir < 0 ? 'high to low' : 'low to high'} across all results`
-      : 'Sort all results by price';
-  }
   const clearIgnored = document.getElementById('clear-ignored');
   if (clearIgnored) {
     clearIgnored.hidden = state.ignoredAccounts.size === 0;
     clearIgnored.textContent = `Ignored: ${state.ignoredAccounts.size}`;
   }
-  const resultLeague = result?.league || state.lastResult?.league || state.league;
-  resultsCount.textContent = `${Number(result?.total || state.lastResult?.total || 0).toLocaleString()} found · ${Number(result?.travelReady || state.lastResult?.travelReady || 0)} travel-ready${resultLeague ? ` · ${resultLeague}` : ''}`;
+  resultsCount.textContent = `${Number(result?.total || state.lastResult?.total || 0).toLocaleString()} found · ${Number(result?.travelReady || state.lastResult?.travelReady || 0)} travel-ready`;
   state.lastUrl = result?.url || state.lastResult?.url || null;
   updateOpenTradeButton();
   if (!listings.length) {
@@ -3552,11 +3531,8 @@ async function runSearch(options = {}) {
     state.lastSearchPayload = JSON.parse(JSON.stringify(requestPayload));
     state.lastPayloadKey = searchPayloadKey();
     state.lastSearchLabel = queryNameEl.value.trim() || state.league;
-    // In the stacked layout the stat filters sit under the side filters and
-    // take no room from the listings, so a search must never auto-collapse them.
     setFiltersCollapsed(
-      state.tradeLayout !== 'stacked' &&
-        !options.keepFiltersOpen &&
+      !options.keepFiltersOpen &&
         (Number(result.total) || 0) > 0
     );
     renderResults(result);
@@ -4050,33 +4026,8 @@ document.getElementById('toggle-filters').addEventListener('click', () => {
   setFiltersCollapsed(!main?.classList.contains('filters-collapsed'));
 });
 
-tradeLayoutToggle?.addEventListener('click', () => {
-  const next = state.tradeLayout === 'stacked' ? 'split' : 'stacked';
-  applyTradeLayout(next);
-  void Promise.resolve(window.nyxih.updateSettings?.({ trade: { layout: next } })).catch(() => {});
-});
-
-document.getElementById('open-trade').addEventListener('click', () => {
-  if (state.lastUrl) window.nyxih.openExternal(state.lastUrl);
-});
 document.getElementById('open-rapid-buy')?.addEventListener('click', () => {
   void openRapidBuy();
-});
-document.getElementById('sort-price')?.addEventListener('click', async () => {
-  if (state.sortKey === 'price') state.sortDir *= -1;
-  else {
-    state.sortKey = 'price';
-    state.sortDir = 1;
-    state.sortModKey = '';
-    state.sortModStatId = '';
-  }
-  state.liveHitIds.clear();
-  renderResults();
-  try {
-    if (await serverSortByKey('price')) renderResults();
-  } catch (error) {
-    note(error?.message || 'Server sort failed.');
-  }
 });
 searchActivityClose?.addEventListener('click', () => {
   clearSearchError();
@@ -4569,33 +4520,6 @@ async function switchSearchGame(next) {
   note(`Switched to ${gameDisplayName(next)} trade.`);
 }
 
-function normalizeTradeLayout(value) {
-  return value === 'stacked' ? 'stacked' : 'split';
-}
-
-function applyTradeLayout(value = state.tradeLayout) {
-  state.tradeLayout = normalizeTradeLayout(value);
-  const stacked = state.tradeLayout === 'stacked';
-  if (!statFilterBlock || !statsPane || !filtersPane) return;
-  if (stacked) {
-    if (statFilterBlock.parentElement !== filtersPane) filtersPane.appendChild(statFilterBlock);
-  } else if (statFilterBlock.parentElement !== statsPane) {
-    const toolbar = statsPane.querySelector('.trade-toolbar');
-    statsPane.insertBefore(statFilterBlock, toolbar || statsPane.firstChild);
-  }
-  const main = document.querySelector('.search-main');
-  if (main) main.classList.toggle('layout-stacked', stacked);
-  if (stacked) setFiltersCollapsed(false);
-  if (tradeLayoutToggle) {
-    tradeLayoutToggle.setAttribute('aria-pressed', String(stacked));
-    const label = stacked
-      ? 'Move stat filters back to the right side'
-      : 'Move stat filters under the other filters';
-    tradeLayoutToggle.title = label;
-    tradeLayoutToggle.setAttribute('aria-label', label);
-  }
-}
-
 let searchInitialized = false;
 let pendingTradeOpen = null;
 async function initializeSearch(payload = null) {
@@ -4614,7 +4538,6 @@ async function initializeSearch(payload = null) {
     syncGameBranding();
     const saved = await window.nyxih.getState();
     const settings = saved?.settings || {};
-    applyTradeLayout(settings.trade?.layout);
     // No saved choice yet -> loadLeagues picks the first (current challenge)
     // league instead of silently searching Standard.
     state.league =
@@ -4690,11 +4613,6 @@ if (window.nyxih.onTradeSearchOpen) {
 // keeps searching the old game's database and a PoE2 gem looks "not found".
 if (window.nyxih.onState) {
   window.nyxih.onState((snapshot) => {
-    const nextLayout = snapshot?.settings?.trade?.layout;
-    if (nextLayout !== undefined) {
-      const normalized = normalizeTradeLayout(nextLayout);
-      if (normalized !== state.tradeLayout) applyTradeLayout(normalized);
-    }
     const next = snapshot?.settings?.gameProfile;
     if (next !== 'poe1' && next !== 'poe2') return;
     if (next === state.game) return;

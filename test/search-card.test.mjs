@@ -472,7 +472,8 @@ test('rarity tinting, centred rune sockets, granted skills, league default and O
   assert.doesNotMatch(source, /settings\.trade\?\.league \|\| 'Standard'/);
   assert.match(source, /settings\.trade\?\.leagues\?\.\[state\.game\]/);
   assert.match(main, /Remember the league the user searched with/);
-  assert.match(source, /resultsCount\.textContent = .*resultLeague/);
+  assert.match(source, /resultsCount\.textContent = .*travel-ready/);
+  assert.doesNotMatch(source, /resultsCount\.textContent = .*resultLeague/);
   assert.match(source, /updateDirtyIndicator/);
   assert.match(css, /#run-search\.is-dirty/);
 
@@ -505,62 +506,47 @@ test('Search controls sit above the Listings count, filters collapse after searc
   const searchCss = fs.readFileSync(new URL('../src/renderer/styles/search.css', import.meta.url), 'utf8');
   const source = fs.readFileSync(new URL('../src/renderer/js/search.js', import.meta.url), 'utf8');
 
-  // Search / Clear / Live / Hide filters / Save search sit in the top-right
-  // toolbar above the Listings count, with Open on site at the right edge; the
-  // results row only carries the Listings label, count and ignored-player chip.
+  // One results header: left side = Search / Clear / Hide filters / Save search
+  // then the Listings count; right side = Live and Rapid Buy. The old Layout,
+  // Price and Open on site buttons are gone.
   const resultsHead = html.indexOf('class="results-head"');
-  const toolbar = html.indexOf('class="trade-toolbar"');
-  const runSearch = html.indexOf('id="run-search"');
-  const clearFilters = html.indexOf('id="clear-filters"');
-  const toggleFilters = html.indexOf('id="toggle-filters"');
-  const saveSearch = html.indexOf('id="save-search"');
-  const toggleLive = html.indexOf('id="toggle-live"');
-  const openTrade = html.indexOf('id="open-trade"');
-  assert.ok(resultsHead > 0 && toolbar > 0 && resultsHead > toolbar, 'the toolbar precedes the results row');
-  for (const [name, at] of [
-    ['run-search', runSearch],
-    ['clear-filters', clearFilters],
-    ['toggle-filters', toggleFilters],
-    ['save-search', saveSearch],
-    ['toggle-live', toggleLive],
-    ['open-trade', openTrade]
-  ]) {
-    assert.ok(at > toolbar && at < resultsHead, `${name} lives in the toolbar above the Listings count`);
-  }
+  const activity = html.indexOf('id="search-activity"', resultsHead);
+  assert.ok(resultsHead > 0 && activity > resultsHead, 'the results header precedes the activity strip');
+  const resultsHeadHtml = html.slice(resultsHead, activity);
+  assert.doesNotMatch(html, /id="trade-layout-toggle"|id="open-trade"|id="sort-price"/);
+  assert.doesNotMatch(html, />\s*(?:Layout|Price|Open on site)\s*</);
+  assert.match(
+    resultsHeadHtml,
+    /<div class="results-head-main">[\s\S]*?id="run-search"[\s\S]*?id="clear-filters"[\s\S]*?id="toggle-filters"[\s\S]*?id="save-search"[\s\S]*?<span class="eyebrow">Listings<\/span>[\s\S]*?id="results-count"[\s\S]*?id="clear-ignored"[\s\S]*?<\/div>[\s\S]*?<div class="results-head-end">[\s\S]*?id="toggle-live"[\s\S]*?id="open-rapid-buy"/
+  );
+  assert.ok(resultsHeadHtml.indexOf('id="save-search"') < resultsHeadHtml.indexOf('id="results-count"'));
+  assert.ok(resultsHeadHtml.indexOf('id="results-count"') < resultsHeadHtml.indexOf('id="toggle-live"'));
   assert.ok(html.indexOf('id="run-search"') > html.indexOf('</header>'));
   assert.ok(!html.includes('id="delete-search"'));
   assert.ok(!html.includes('id="save-name"'));
-  // The controls are grouped in the toolbar: actions and Open on site at the
-  // right edge, above the count.
-  const toolbarHtml = html.slice(toolbar, resultsHead);
-  assert.match(toolbarHtml, /<div class="results-actions">[\s\S]*?id="toggle-live"[\s\S]*?id="run-search"[\s\S]*?id="clear-filters"[\s\S]*?id="toggle-filters"[\s\S]*?id="save-search"/);
-  assert.ok(toolbarHtml.indexOf('id="open-trade"') > toolbarHtml.indexOf('id="save-search"'));
+  assert.doesNotMatch(html, /class="trade-toolbar"/);
   assert.doesNotMatch(html, /class="trade-footer"/);
-  // The results row no longer contains Search/Clear/filter controls.
-  const resultsHeadHtml = html.slice(resultsHead, html.indexOf('id="search-activity"', resultsHead));
-  assert.doesNotMatch(resultsHeadHtml, /id="(?:run-search|clear-filters|toggle-filters|save-search|toggle-live|open-trade)"/);
-  assert.match(resultsHeadHtml, /id="results-count"/);
-  assert.match(resultsHeadHtml, /id="clear-ignored"/);
 
-  // Toolbar CSS: right-aligned, above the listings header; any old in-row
-  // results-actions are hidden.
-  assert.match(searchCss, /\.trade-toolbar\s*\{[\s\S]*?flex:\s*none;[\s\S]*?display:\s*flex;[\s\S]*?justify-content:\s*flex-end;/);
-  assert.match(searchCss, /\.trade-toolbar \.results-actions\s*\{\s*flex:\s*0 1 auto;\s*margin-left:\s*0;\s*\}/);
-  assert.match(searchCss, /\.trade-toolbar \.open-trade-btn\s*\{\s*margin-left:\s*0;\s*\}/);
-  assert.match(searchCss, /\.trade-toolbar \+ \.results-head\s*\{/);
-  assert.match(searchCss, /\.results-head \.results-actions\s*\{\s*display:\s*none;\s*\}/);
+  // The header is justified to opposite ends; the left group wraps first when
+  // narrow, while Live/Rapid Buy stay on the right.
+  assert.match(searchCss, /\.results-head\s*\{[\s\S]*?justify-content:\s*space-between;[\s\S]*?flex-wrap:\s*nowrap;/);
+  assert.match(searchCss, /\.results-head-main\s*\{[\s\S]*?justify-content:\s*flex-start;/);
+  assert.match(searchCss, /\.results-head-end\s*\{[\s\S]*?justify-content:\s*flex-end;/);
+  assert.match(searchCss, /\.results-head \.btn\s*\{\s*margin-left:\s*0;\s*\}/);
+  assert.match(searchCss, /\.results-head #save-search\s*\{/);
   assert.match(searchCss, /\.results-actions-sep\s*\{/);
-  assert.match(searchCss, /\.results-actions #save-search\s*\{/);
-  assert.match(css, /\.results-head \{ flex-wrap: wrap; max-width: none;/);
+  assert.match(css, /\.results-head \{ max-width: none; margin-left: 0; margin-right: 0; padding-left: 14px; padding-right: 14px; \}/);
+  assert.doesNotMatch(searchCss, /\.trade-layout-btn|\.search-main\.layout-stacked/);
+  assert.doesNotMatch(source, /applyTradeLayout|normalizeTradeLayout|state\.tradeLayout|trade-layout-toggle/);
+  assert.match(source, /resultsCount\.textContent = `\$\{Number\(result\?\.total \|\| state\.lastResult\?\.total \|\| 0\)\.toLocaleString\(\)\} found · \$\{Number\(result\?\.travelReady \|\| state\.lastResult\?\.travelReady \|\| 0\)\} travel-ready`/);
+  assert.doesNotMatch(source, /resultLeague \? ` · \$\{resultLeague\}`/);
 
   // Only the TOP stat controls hide after a successful search; side filters stay.
   assert.doesNotMatch(css, /\.search-main\.filters-collapsed\s*\{[\s\S]*?grid-template-columns:/);
   assert.doesNotMatch(css, /\.search-main\.filters-collapsed \.filters-pane\s*\{\s*display:\s*none/);
   assert.match(css, /\.search-main\.filters-collapsed \.stat-filter-block \{\s*display:\s*none;\s*\}/);
-  assert.match(css, /\.search-main\.filters-collapsed \.results-head \{\s*margin-top:\s*0;\s*border-top:\s*0;\s*padding-top:\s*10px;\s*\}/);
   assert.match(source, /function setFiltersCollapsed/);
-  assert.match(source, /state\.tradeLayout !== 'stacked' &&[\s\S]{0,180}?!options\.keepFiltersOpen/);
-  assert.match(source, /if \(stacked\) setFiltersCollapsed\(false\)/);
+  assert.match(source, /!options\.keepFiltersOpen &&[\s\S]{0,80}?\(Number\(result\.total\) \|\| 0\) > 0/);
   assert.match(source, /runSearch\(\{ keepFiltersOpen: true \}\)/);
   // Toggling uses the current collapsed state; resets expand the filters again.
   assert.match(source, /setFiltersCollapsed\(!main\?\.classList\.contains\('filters-collapsed'\)\)/);
@@ -760,7 +746,7 @@ test('Trade Search has per-item Filter by Item Stats and Enter runs the search',
   const sort = fs.readFileSync(new URL('../src/renderer/js/search-sort.js', import.meta.url), 'utf8');
   const css = fs.readFileSync(new URL('../src/renderer/styles/search-ggg.css', import.meta.url), 'utf8');
 
-  assert.match(html, /class="trade-toolbar"/);
+  assert.match(html, /class="results-head"/);
   assert.match(source, /function filterByItemStats\(listing\)/);
   assert.match(source, /statFiltersForMods\(listing\.mods, state\.meta, \{/);
   assert.match(source, /itemClass: listing\.itemClass \|\| listing\.preview\?\.itemClass/);

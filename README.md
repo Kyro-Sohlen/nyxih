@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1244
+
+Released 2026-12-25.
+
+- **Simpler Trade Search header:** removed the Layout, Price and Open on site buttons and the league suffix from the listings count. Search, Clear, Hide filters, Save search and Listings/count now sit left-aligned in one line; Live and Rapid Buy stay right-aligned. Only the top-stat filters collapse after a search.
+- **Smaller Companion close X:** the top-right hide button is 24px instead of 34px, with the topbar clearance reduced to match.
+- **Ancient Vows relic sources:** the Valley of the Titans row now names **Kabala Clan Relic** (random drop from serpent enemies in Keth or The Lost City) and **Sun Clan Relic** (random drop from Sun Clan/hyena enemies in The Bone Pits). Keth, Bone Pits and Lost City steps also state their sources.
+
 ## Status: 1.0.1243
 
 Released 2026-12-25.

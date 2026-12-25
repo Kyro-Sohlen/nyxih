@@ -48,7 +48,7 @@ test('PoE1 3.30 research batch: quest corrections and hidden campaign extras', (
 });
 
 test('PoE2 1.0.1 research batch: final book source and optional-encounter specifics', () => {
-  assert.equal(poe2.dataVersion, '1.0-guide-nyxih-11');
+  assert.equal(poe2.dataVersion, '1.0-guide-nyxih-12');
   const beast = poe2Step('Nexus of Nightmare', /Defeat The Beast/);
   assert.equal(beast.rewardText, undefined);
   assert.match(beast.direction, /Doryani/);

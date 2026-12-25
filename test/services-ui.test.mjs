@@ -3149,7 +3149,7 @@ test('Companion rail carries Discord and official Ko-fi cup buttons with a divid
   assert.ok(index.indexOf('./styles/base.css') < index.indexOf('./styles/components.css'), 'components.css loads after base.css');
   const topbarRule = baseCss.match(/\.topbar \{[\s\S]*?\n\}/)[0];
   const paddingRight = Number((topbarRule.match(/padding:\s*\d+px\s+(\d+)px\s+\d+px\s+\d+px/) || [])[1]);
-  assert.equal(paddingRight, 52, 'close-only topbar clears only the 34px close button + inset');
+  assert.equal(paddingRight, 42, 'close-only topbar clears only the 24px close button + inset');
   assert.match(
     baseCss,
     /@media \(max-width: 380px\) \{[\s\S]*?\.topbar \.ggg-account-btn \{\s*max-width: 110px;\s*\}/,
@@ -3177,10 +3177,10 @@ test('Companion rail carries Discord and official Ko-fi cup buttons with a divid
     '.topbar .window-close-inline {',
     'display: grid;',
     'place-items: center;',
-    'width: 34px;',
-    'min-width: 34px;',
-    'height: 34px;',
-    'font-size: 18px;',
+    'width: 24px;',
+    'min-width: 24px;',
+    'height: 24px;',
+    'font-size: 14px;',
     '.topbar .window-close-inline:hover {',
     'border-color: var(--stroke-strong);',
     'background: var(--hover-2);',
