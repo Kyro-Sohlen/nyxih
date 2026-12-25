@@ -73,7 +73,7 @@ test('1.0 area-name corrections are present', () => {
 });
 
 test('PoE2 campaign metadata records the verified Act 4-6 research and 1.0.0b', () => {
-  assert.equal(campaign.dataVersion, '1.0-guide-nyxih-10');
+  assert.equal(campaign.dataVersion, '1.0-guide-nyxih-11');
   assert.equal(campaign.updated, '2026-12-25');
   assert.match(campaign.notes, /POE2-ACT4-5-RESEARCH\.md/);
   assert.match(campaign.notes, /1\.0\.0b/);
@@ -425,6 +425,12 @@ test('Act 1-3 permanent rewards, charm choices and Weapon Set points match the 1
   assert.doesNotMatch(JSON.stringify(finn), /Vagrant|maximum Life/);
   const candlemass = a1.zones.find((entry) => entry.name === 'Ogham Manor').guide.find((step) => /Candlemass/.test(step.title));
   assert.equal(candlemass.rewardText, "Candlemass' Essence: +20 maximum Life");
+  assert.match(candlemass.direction, /Psalm of Madness at the Grotesque Altar/);
+  assert.match(candlemass.direction, /Right-click the Candlemass' Essence/);
+  const geonor = a1.zones.find((entry) => entry.name === 'Ogham Manor').guide.find((step) => /Count Geonor/.test(step.title));
+  assert.match(geonor.title, /lowest floor/);
+  assert.match(geonor.direction, /all three floors/);
+  assert.match(geonor.direction, /Arena lift/);
 
   const a2 = act('act2');
   const kabala = a2.zones.find((entry) => entry.name === 'Keth').guide.find((step) => /Kabala/.test(step.title));

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — clearer Ogham Manor descent
+
+- **Reported:** the Ogham Manor guide said only “Defeat Count Geonor”, so it didn’t tell the player to keep going down. Updated the step to “Keep descending to the lowest floor and defeat Count Geonor”, with direction: follow the stairs down through all three floors; the Arena lift on the lowest floor leads to the boss arena.
+- **Candlemass clarity:** first-floor step now says to use the Psalm of Madness at the Grotesque Altar to summon her, and right-click the Candlemass’ Essence she drops for the permanent +20 maximum Life. The encounter is still skippable/optional; the reward is real permanent Life. Awaiting user in-game check on whether permanent Life rewards should also lose the OPTIONAL badge.
+- **Data:** `1.0-guide-nyxih-11`; updated test assertions. 855 tests, data validation and overlay audit passed. No release/tag yet.
+
 ## Release 1.0.1242 — Spirit and point rewards are mandatory
 
 - **Reported:** Ogham Farmlands showed `OPTIONAL` on “Look for Lost Lute — 2 Weapon Set points”; Spirit and point rewards are permanent progression, not optional. Uncut gems and other loot remain optional.

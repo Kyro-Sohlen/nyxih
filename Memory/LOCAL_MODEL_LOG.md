@@ -85,6 +85,10 @@
 
 ## 2026-12-25 — Released Nyxih 1.0.1240 (Finn reward correction)
 - User live-tested: after King in the Mists, Finn gives only a Ruby/Sapphire/Topaz Charm — no Vagrant's Brew/+10 max Life. Current Game8 1.0 side-quest list and Playermanual 1.0 checklist agree; older RaidDex/wiki stale. Removed reward from data Freythorn Finn step, guide-tips Act1, notes note; dataVersion8→9 updated2026-12-25. Tests assert charm-only and no Vagrant. 850 tests. Source smoke273/61, installed297/85, library saved1/restored1. Release8f58905f tag1.0.1240 CI51821547856 setup192,433,929 sha r5WY... portable174,964,528 blockmap201,952. Snapshot restored, installed running.
+## 2026-12-25 — Unreleased: Ogham Manor descent wording
+- User screenshot showed only "Defeat Count Geonor" with no descent cue. Ogham Manor guide now says keep descending to the lowest floor; direction: stairs down through all three floors, then Arena lift on lowest floor. Candlemass first-floor step now says use Psalm of Madness at Grotesque Altar, then right-click Candlemass' Essence for permanent +20 maximum Life; optional flag remains pending user's in-game check of whether permanent Life reward should lose OPTIONAL.
+- Data v1.0-guide-nyxih-11; tests/overlay/data validation 855/129/valid. Not released/tagged; staged for next batch.
+
 ## 2026-12-25 — 1.0.1242 (Spirit and point rewards are mandatory; initially staged on main, then hotfix-released)
 - User corrected UI semantics: Spirit and point rewards are mandatory; uncut gems/loot stay optional. Do not rename the OPTIONAL badge (brief misunderstanding rejected).
 - tasks.js and feed.js: added isPermanentProgress/isOptionalStep/rewardClass; point types get gold is-passive, actual Spirit blue, Uncut Spirit Gem excluded from Spirit. Hidden optional badge/is-optional state for point/Spirit guide steps and type skill/trial/lab/respec objectives. Overlay bundles regenerated.
