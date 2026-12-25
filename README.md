@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1234
+
+Released 2026-12-25.
+
+- **Rename or remove imported builds:** the selected local build now has Rename and Remove buttons in the Builds header. Rename is inline (Enter saves, Escape cancels); Remove asks for confirmation. Source-folder PoB builds are not edited.
+- **Build library protection:** the smoke harness now saves and restores the build picker/local-library state, so its repeated `Shadow · Cluster Trap` fixtures no longer accumulate in the real library. The 29 existing fixtures on this install were backed up and removed, keeping `asd`.
+
 ## Status: 1.0.1233
 
 Released 2026-12-25.

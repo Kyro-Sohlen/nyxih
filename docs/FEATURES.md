@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1233 (2026-12-25)
+**Status:** current as of 1.0.1234 (2026-12-25)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1234 highlights (2026-12-25)
+
+- **Build management:** `buildHeader` adds Rename/Remove for local `state.builds` entries only. Rename toggles `state.renamingId`, renders an inline input (`#pb-build-name-input`) with Save/Cancel; Enter saves and Escape cancels; `renameBuild` trims/collapses whitespace, max 80, persists `nyxih.pobBuilds.v1`. Remove reuses the existing confirm + `removeBuild` path. CSS: `.pb-build-name-input`, `.pb-btn-danger`, `.pb-build-rename-row`.
+- **Smoke leak fixed:** smoke removed `nyxih.pobBuilds.v1` and related keys then imported its XML fixture on every run, never restoring. It now saves those 5 localStorage keys before clearing and restores them after closing the Builds window, so fixtures no longer accumulate. One-off cleanup of this profile removed 29 exact `Shadow · Cluster Trap` xml entries, kept `asd`, backed up to `.smoke/user-builds-before-cleanup-1234.json`.
+- **Tests:** new build-library-actions static checks; live UI CDP rename/delete/restore verified.
 
 ## 1.0.1233 highlights (2026-12-25)
 

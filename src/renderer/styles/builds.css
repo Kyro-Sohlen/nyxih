@@ -72,6 +72,8 @@ button { -webkit-tap-highlight-color: transparent; }
 .pb-btn:hover { border-color: var(--brass-line, var(--brass)); color: var(--brass-bright); background: var(--hover-1); }
 .pb-btn:disabled { opacity: .5; cursor: default; }
 .pb-btn-accent { color: var(--brass-bright); border-color: var(--brass-line, var(--brass)); background: var(--brass-soft); }
+.pb-btn-danger { color: var(--danger); }
+.pb-btn-danger:hover { border-color: var(--danger-line, var(--danger)); color: var(--danger); }
 .pb-icon-btn {
   width: 30px;
   height: 30px;
@@ -174,6 +176,12 @@ button { -webkit-tap-highlight-color: transparent; }
 .pb-pill.is-poe2 { color: var(--brass-bright); border-color: var(--brass-line, var(--brass)); background: var(--brass-soft); }
 .pb-head-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: 310px; }
 .pb-head-actions .pb-btn { height: 28px; padding: 0 10px; font-size: 13px; }
+.pb-build-rename-row { max-width: 390px; align-items: center; }
+.pb-build-name-input {
+  flex: 1 1 180px; min-width: 120px; height: 28px; padding: 0 8px;
+  border: 1px solid var(--brass-line, var(--brass)); border-radius: 5px;
+  background: var(--well-bg); color: var(--title); font: inherit; font-size: 13px;
+}
 
 .pb-stats { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
 .pb-stat {

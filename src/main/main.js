@@ -10103,6 +10103,7 @@ let priceTrapOk = false;
     // Builds: the rail button opens the standalone PoB viewer, a raw XML
     // import travels through the real preload/IPC decoder, and presets, items,
     // gems, tree summary and notes all render from the imported build.
+    let savedBuildLibrary = null;
     try {
       const pobSmokeDocs = path.join(app.getAppPath(), '.smoke', 'pob-smoke-documents');
       const pobSmokeBuilds = path.join(pobSmokeDocs, 'Path of Building (PoE2)', 'Builds');
@@ -10125,6 +10126,17 @@ let priceTrapOk = false;
       fs.utimesSync(pobSmokeFirst, pobNow, new Date(pobNow.getTime() + 2000));
       fs.utimesSync(pobSmokeSecond, pobNow, new Date(pobNow.getTime() - 60000));
       process.env.NYXIH_POB_DOCUMENTS_DIR = pobSmokeDocs;
+      savedBuildLibrary = await companionWindow.webContents.executeJavaScript(`
+        (() => {
+          const keys = ['nyxih.pobBuilds.v1', 'nyxih.pobBuilds.selected',
+            'nyxih.pobLibrary.lastSelected', 'nyxih.pobBuilds.game',
+            'nyxih.pobBuilds.lastByGame'];
+          return Object.fromEntries(keys.map((key) => [key, localStorage.getItem(key)]));
+        })()
+      `);
+      console.log('SMOKE_BUILDS_LIBRARY saved', Array.isArray(JSON.parse(savedBuildLibrary?.['nyxih.pobBuilds.v1'] || '[]'))
+        ? JSON.parse(savedBuildLibrary?.['nyxih.pobBuilds.v1'] || '[]').length
+        : -1);
       await companionWindow.webContents.executeJavaScript(
         "localStorage.removeItem('nyxih.pobBuilds.v1'); localStorage.removeItem('nyxih.pobBuilds.selected'); localStorage.removeItem('nyxih.pobLibrary.lastSelected'); localStorage.removeItem('nyxih.pobBuilds.game'); localStorage.removeItem('nyxih.pobBuilds.lastByGame'); true"
       );
@@ -10162,6 +10174,37 @@ let priceTrapOk = false;
       if (!buildsReady) {
         console.log('SMOKE_BUILDS renderer did not become ready');
       } else {
+        try {
+          await buildsWindow.webContents.executeJavaScript(`(() => {
+            for (const key of ['nyxih.pobBuilds.v1', 'nyxih.pobBuilds.selected',
+              'nyxih.pobLibrary.lastSelected', 'nyxih.pobBuilds.game',
+              'nyxih.pobBuilds.lastByGame']) localStorage.removeItem(key);
+            return true;
+          })()`);
+          await new Promise((resolve) => {
+            const done = () => {
+              clearTimeout(fallback);
+              resolve();
+            };
+            const fallback = setTimeout(done, 5000);
+            buildsWindow.webContents.once('did-finish-load', done);
+            buildsWindow.webContents.reload();
+          });
+          const resetStarted = Date.now();
+          let resetReady = false;
+          while (Date.now() - resetStarted < 7000 && !resetReady) {
+            await wait(100);
+            try {
+              resetReady = await buildsWindow.webContents.executeJavaScript(
+                "Boolean(document.getElementById('pb-import-open'))"
+              );
+            } catch {
+              resetReady = false;
+            }
+          }
+        } catch (error) {
+          console.log('SMOKE_BUILDS library reset failed', error?.message || String(error));
+        }
         let pobAutoTitle = '';
         const pobAutoStarted = Date.now();
         while (Date.now() - pobAutoStarted < 8000 && !pobAutoTitle) {
@@ -10657,8 +10700,51 @@ let priceTrapOk = false;
           buildsSmokeOk
         });
       }
+      if (savedBuildLibrary) {
+        try {
+          const restored = await buildsWindow.webContents.executeJavaScript(`
+            (() => {
+              const saved = JSON.parse(${JSON.stringify(JSON.stringify(savedBuildLibrary))});
+              for (const [key, value] of Object.entries(saved)) {
+                if (value === null) localStorage.removeItem(key);
+                else localStorage.setItem(key, value);
+              }
+              return {
+                count: JSON.parse(localStorage.getItem('nyxih.pobBuilds.v1') || '[]').length,
+                savedKeys: Object.keys(saved),
+                valueType: typeof saved['nyxih.pobBuilds.v1'],
+                valueLength: String(saved['nyxih.pobBuilds.v1'] || '').length
+              };
+            })()
+          `);
+          console.log('SMOKE_BUILDS_LIBRARY restored in builds', restored);
+        } catch (error) {
+          console.log('SMOKE_BUILDS_LIBRARY builds restore failed', error?.message || String(error));
+          /* restoring an optional pre-smoke build library must not fail smoke */
+        }
+      }
       closeBuildsWindow();
       await wait(300);
+    }
+    if (savedBuildLibrary) {
+      try {
+        await companionWindow.webContents.executeJavaScript(`
+          (() => {
+            const saved = JSON.parse(${JSON.stringify(JSON.stringify(savedBuildLibrary))});
+            for (const [key, value] of Object.entries(saved)) {
+              if (value === null) localStorage.removeItem(key);
+              else localStorage.setItem(key, value);
+            }
+            return true;
+          })()
+        `);
+        console.log('SMOKE_BUILDS_LIBRARY restored after close', await companionWindow.webContents.executeJavaScript(
+          "JSON.parse(localStorage.getItem('nyxih.pobBuilds.v1') || '[]').length"
+        ));
+      } catch (error) {
+        console.log('SMOKE_BUILDS_LIBRARY companion restore failed', error?.message || String(error));
+        /* restoring an optional pre-smoke build library must not fail smoke */
+      }
     }
 
     /* ---------------- Services: live wiring against the SMOKE transport ---------------- */

@@ -1,5 +1,14 @@
 # Changelog
 
+## Release 1.0.1234 — build rename/remove + stop smoke fixtures leaking
+
+- **Cause of the list:** 30 saved builds were 29 exact `Shadow · Cluster Trap` xml smoke fixtures plus `asd`. Smoke cleared localStorage and imported the fixture every run without restoring; repeated runs filled the 30-build cap.
+- **Cleanup:** backed up the library to `.smoke/user-builds-before-cleanup-1234.json`, removed only those 29 fixtures, kept `asd` selected.
+- **UI:** local builds in the Builds header now show Rename and Remove. Rename is inline (Enter saves, Escape cancels, trimmed max 80, persists); Remove asks confirmation. Source-folder PoB builds are untouched.
+- **Prevention:** smoke captures and restores the five build-library localStorage keys around its runtime.
+- **Tests:** new `test/build-library-actions.test.mjs`; full suite 843 expected. Live UI CDP tested rename to `asd renamed` and back, delete with confirm, restore asd and reload.
+- **Verification:** pending.
+
 ## Release 1.0.1233 — evidence-based guide completion + Campaign Review gating
 
 - **Guide tracking:** generated stable IDs and runtime evidence on PoE2 guide steps; travel-only routes get `provenBy` from the resolved destination, Weapon Set point reward lines now parse and complete the matching step in the current area (`auto=true`). `#applyProofs` includes guide entries. Done guide steps are returned with `done`; minipanel shows them in place with a crossed-out `.is-done` line. No later-area or boss-kill assumptions.

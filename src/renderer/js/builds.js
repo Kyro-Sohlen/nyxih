@@ -102,6 +102,7 @@ const state = {
     }
   })(),
   tab: 'items',
+  renamingId: null,
   itemSetId: null,
   skillSetId: null,
   treeSpecId: null,
@@ -481,6 +482,7 @@ function buildHeader(build) {
       : '';
   const level = data.build?.level ? `Level ${data.build.level}` : '';
   const sourceButtons = [];
+  const localBuild = state.builds.some((entry) => entry.id === build.id);
   if (build.rawInput) {
     const isLink = /^https:\/\//i.test(build.rawInput);
     sourceButtons.push(
@@ -490,6 +492,28 @@ function buildHeader(build) {
   if (build.url) {
     sourceButtons.push(
       `<button class="pb-btn" type="button" data-open-source>${esc(sourceOpenLabel(build.url))}</button>`
+    );
+  }
+  if (localBuild && state.renamingId === build.id) {
+    return `<header class="pb-build-head pb-build-meta">
+      <div class="pb-build-head-main">
+        <div class="pb-build-sub">
+          <span class="pb-pill${data.game === 'poe2' ? ' is-poe2' : ''}">${esc(gameLabel(data.game))}</span>
+          <span>${esc(cls)}${esc(ascend)}</span>
+          ${level ? `<span>${esc(level)}</span>` : ''}
+        </div>
+      </div>
+      <div class="pb-head-actions pb-build-rename-row">
+        <input class="pb-build-name-input" id="pb-build-name-input" type="text" maxlength="80" value="${esc(build.name)}" aria-label="Build name" autocomplete="off" spellcheck="false" />
+        <button class="pb-btn pb-btn-accent" type="button" data-save-build-name="${esc(build.id)}">Save</button>
+        <button class="pb-btn" type="button" data-cancel-build-rename>Cancel</button>
+      </div>
+    </header>`;
+  }
+  if (localBuild) {
+    sourceButtons.push(
+      `<button class="pb-btn" type="button" data-rename-build="${esc(build.id)}" title="Rename this build">Rename</button>`,
+      `<button class="pb-btn pb-btn-danger" type="button" data-remove-build="${esc(build.id)}" title="Remove this build">Remove</button>`
     );
   }
   return `<header class="pb-build-head pb-build-meta">
@@ -3676,6 +3700,9 @@ function renderMain() {
   const host = byId('pb-main');
   hideArtTip();
   const build = selectedBuild();
+  if (state.renamingId && (!build || build.id !== state.renamingId || !state.builds.some((entry) => entry.id === state.renamingId))) {
+    state.renamingId = null;
+  }
   if (!build) {
     renderStatsSidebar(null);
     host.innerHTML = `${renderSourceBar()}<div class="pb-main-scroll"><div class="pb-empty">
@@ -4546,6 +4573,27 @@ async function updateBuildFromSource(button, { silent = false } = {}) {
   }
 }
 
+function renameBuild(id, value) {
+  const build = state.builds.find((entry) => entry.id === id);
+  if (!build) return;
+  const name = String(value || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+  if (!name) {
+    showToast('Enter a build name.', { tone: 'error' });
+    return;
+  }
+  const previous = build.name;
+  build.name = name;
+  if (!persistBuilds()) {
+    build.name = previous;
+    showToast('The name could not be saved to local storage.', { tone: 'error' });
+    return;
+  }
+  state.renamingId = null;
+  hideMenu();
+  renderAll();
+  showToast(`Renamed build to “${name}”.`);
+}
+
 function removeBuild(id) {
   const build = state.builds.find((entry) => entry.id === id);
   if (!build) return;
@@ -4554,6 +4602,7 @@ function removeBuild(id) {
     if (!ok) return;
   }
   state.builds = state.builds.filter((entry) => entry.id !== id);
+  if (state.renamingId === id) state.renamingId = null;
   if (state.selectedId === id) {
     state.selectedId = state.builds[0]?.id || null;
     const next = selectedBuild();
@@ -4637,6 +4686,26 @@ function bindEvents() {
     if (event.target.closest?.('[data-pob-auto]')) {
       hideMenu();
       void refreshPobSources({ autoOnly: true });
+      return;
+    }
+    const rename = event.target.closest?.('[data-rename-build]');
+    if (rename) {
+      state.renamingId = rename.dataset.renameBuild;
+      hideMenu();
+      renderMain();
+      const input = byId('pb-build-name-input');
+      input?.focus();
+      input?.select();
+      return;
+    }
+    const saveRename = event.target.closest?.('[data-save-build-name]');
+    if (saveRename) {
+      renameBuild(saveRename.dataset.saveBuildName, byId('pb-build-name-input')?.value);
+      return;
+    }
+    if (event.target.closest?.('[data-cancel-build-rename]')) {
+      state.renamingId = null;
+      renderMain();
       return;
     }
     const remove = event.target.closest?.('[data-remove-build]');
@@ -4866,6 +4935,17 @@ function bindEvents() {
     hideArtTip();
   });
   document.addEventListener('keydown', (event) => {
+    if (event.target?.id === 'pb-build-name-input') {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        renameBuild(state.renamingId, event.target.value);
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        state.renamingId = null;
+        renderMain();
+      }
+      return;
+    }
     if (event.key !== 'Escape') return;
     if (state.menu) hideMenu();
     else if (!byId('pb-tip')?.hidden) hideArtTip();
