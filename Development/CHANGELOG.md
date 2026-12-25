@@ -1,5 +1,11 @@
 # Changelog
 
+## Release 1.0.1232 — package Maxroll game lookup
+
+- **Reported installed error:** `Could not fetch Maxroll planner: ENOENT ... resources\app\data\poe2\game\base_items.min.json`. The Maxroll converter opened the full game-data snapshots, which are excluded from the installer.
+- **Fix:** new generator `scripts/build-poe2-maxroll-game-meta.mjs` writes compact `data/poe2/maxroll-game-meta.json` (5500 bases, 14897 mods text+stat IDs, 514 uniques, 1492 gem names/types, 3164 KiB). `src/main/maxroll-native.js` now reads that normal shipped data file; conversion output for s66a8402 stays 70,797 chars, 5 presets, same node/item/gem counts, 0 unresolved mod placeholders.
+- **Verification:** pending.
+
 ## Release 1.0.1231 — Maxroll planner import + written guide notes
 
 - **Maxroll share links (`maxroll.gg/poe2/planner/<id>`):** the page embeds Remix loader data; `fetchMaxrollPlanner` parses it and `src/main/maxroll-native.js` converts all planner profiles to PoB-shaped viewer XML. Supports equipment variants, unique/rare/magic items rendered from bundled game base/mod data, socket gems via skill_gems, passive history (numbers plus add/remove/weapon-set operations), per-profile names/levels and activeProfile. No calculated stats are fabricated.

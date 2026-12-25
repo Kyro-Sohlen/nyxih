@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1231 (2026-12-25)
+**Status:** current as of 1.0.1232 (2026-12-25)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1232 highlights (2026-12-25)
+
+- **Installed Maxroll import ENOENT:** `maxroll-native.js` read the full `data/poe2/game/{base_items,mods,uniques,skill_gems}.min.json`, which are dev-only and not in the installer. Added `scripts/build-poe2-maxroll-game-meta.mjs` producing compact `data/poe2/maxroll-game-meta.json` (5500 base names, 14897 mod text+stat-id entries, 514 unique names, 1492 gem names/types, ~3.1 MiB). `gameData()` now reads this shipped file. Verified the real s66a8402 conversion unchanged: 70,797-char XML, 5 profiles, same counts, no unresolved range placeholders.
 
 ## 1.0.1231 highlights (2026-12-25)
 

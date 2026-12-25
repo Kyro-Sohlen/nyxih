@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1232
+
+Released 2026-12-25.
+
+- **Maxroll import packaging fix:** Maxroll planner conversion now uses a compact shipped lookup (`data/poe2/maxroll-game-meta.json`) for base item names, mod text, unique names and gem names instead of the dev-only `data/poe2/game` snapshots. The installed app no longer fails with ENOENT on `base_items.min.json`.
+- **Maxroll profiles & guide notes remain:** all profiles import with trees/items/gems, and Mobalytics/Maxroll guide text appears in Notes.
+
 ## Status: 1.0.1231
 
 Released 2026-12-25.

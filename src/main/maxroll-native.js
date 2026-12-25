@@ -10,16 +10,12 @@ const path = require('node:path');
 const { meta } = require('./mobalytics-native');
 const { slateToText } = require('./rich-text-notes');
 
-const GAME = path.join(__dirname, '..', '..', 'data', 'poe2', 'game');
 let cache = null;
 function gameData() {
   if (cache) return cache;
-  cache = {
-    bases: JSON.parse(fs.readFileSync(path.join(GAME, 'base_items.min.json'), 'utf8')),
-    mods: JSON.parse(fs.readFileSync(path.join(GAME, 'mods.min.json'), 'utf8')),
-    uniques: JSON.parse(fs.readFileSync(path.join(GAME, 'uniques.min.json'), 'utf8')),
-    gems: JSON.parse(fs.readFileSync(path.join(GAME, 'skill_gems.min.json'), 'utf8'))
-  };
+  cache = JSON.parse(
+    fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'poe2', 'maxroll-game-meta.json'), 'utf8')
+  );
   return cache;
 }
 
@@ -65,8 +61,8 @@ function modText(modId, values) {
   let text = cleanText(definition.text);
   let index = 0;
   text = text.replace(/\((-?\d+(?:\.\d+)?)\s*-\s*(-?\d+(?:\.\d+)?)\)/g, (_m, low, high) => {
-    const stat = definition.stats?.[index];
-    const value = stat ? values?.[stat.id] : undefined;
+    const statId = definition.stats?.[index];
+    const value = statId ? values?.[statId] : undefined;
     index += 1;
     return value === undefined ? `(${low}-${high})` : String(value);
   });
@@ -84,7 +80,7 @@ function modsCategory(item, category) {
 
 function uniqueName(unique) {
   const { uniques } = gameData();
-  return Object.values(uniques).find((entry) => entry?.visual_identity?.id === unique)?.name || '';
+  return uniques?.[unique] || '';
 }
 
 function itemText(item) {
@@ -123,7 +119,7 @@ function decodeHistory(history) {
 
 function gemName(id) {
   const { gems } = gameData();
-  return gems[id]?.base_item?.display_name || String(id || 'Gem').split('/').pop().replace(/^(?:SkillGem|SupportGem)/, '');
+  return gems[id]?.name || String(id || 'Gem').split('/').pop().replace(/^(?:SkillGem|SupportGem)/, '');
 }
 
 function guideNotes(raw) {
