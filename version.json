@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1238",
+  "latestAppVersion": "1.0.1239",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-24",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1238 — return travel steps only complete after the area that gave the instruction was visited, fixing premature Head back ticks.",
+  "notes": "Nyxih 1.0.1239 — clearer Forged in Blood guide: where the room is, the pillar switch, the Blood Basin enemy and the Reforging Bench reward.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1238-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1238-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1239-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1239-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

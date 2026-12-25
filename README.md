@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1239
+
+Released 2026-12-25.
+
+- **Clarified “Forged in Blood” optional guide step:** it now says exactly what the extra enemy is, where the encounter is and how to open it — pull the pillar switch just outside the sealed room marked **Rite of Blood** in the Mausoleum, use the **Blood Basin**, defeat the **Sanguar Acolyte** for the **Reforging Hammer**, then turn it in to Varric in Clearfell Encampment and use the Crimson Copper at his Reforging Bench. Guide data version `1.0-guide-nyxih-8`.
+
 ## Status: 1.0.1238
 
 Released 2026-12-25.

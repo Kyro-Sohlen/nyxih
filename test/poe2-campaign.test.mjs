@@ -73,7 +73,7 @@ test('1.0 area-name corrections are present', () => {
 });
 
 test('PoE2 campaign metadata records the verified Act 4-6 research and 1.0.0b', () => {
-  assert.equal(campaign.dataVersion, '1.0-guide-nyxih-7');
+  assert.equal(campaign.dataVersion, '1.0-guide-nyxih-8');
   assert.equal(campaign.updated, '2026-12-17');
   assert.match(campaign.notes, /POE2-ACT4-5-RESEARCH\.md/);
   assert.match(campaign.notes, /1\.0\.0b/);
@@ -154,6 +154,10 @@ test('1.0 guide audit: no old league-mechanic rewards; Vastiri and Zarka rewards
   assert.match(guideText(zone('act1', 'Clearfell')), /Free Varric and start A Call to Arms/);
   assert.match(guideText(zone('act1', 'The Grelwood')), /Defeat Areagne at the Witch Hut/);
   assert.match(guideText(zone('act1', 'Mausoleum of the Praetor')), /Forged in Blood/);
+  assert.match(
+    zone('act1', 'Mausoleum of the Praetor').guide.find((step) => /Forged in Blood/.test(step.title)).direction,
+    /switch on the pillar just outside the sealed room marked Rite of Blood[\s\S]*Sanguar Acolyte[\s\S]*Reforging Hammer[\s\S]*Varric/
+  );
   assert.match(guideText(zone('act3', 'Ziggurat Encampment')), /Varric's Act 3 missions/);
   assert.match(guideText(zone('act4', 'Kingsmarch')), /Varric's Act 4 missions/);
 });

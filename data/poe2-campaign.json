@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "game": "poe2",
-  "dataVersion": "1.0-guide-nyxih-7",
+  "dataVersion": "1.0-guide-nyxih-8",
   "league": null,
   "verified": true,
   "updated": "2026-12-17",
@@ -204,9 +204,9 @@
               "title": "Defeat Draven"
             },
             {
-              "title": "Optional: Forged in Blood — defeat the extra enemy, then take a rare weapon from Varric's cache",
-              "direction": "Forged in Blood starts in the Mausoleum and is part of the Conquerors league; the cache weapon is a real upgrade at area level 8.",
-              "rewardText": "Rare weapon",
+              "title": "Optional: Forged in Blood — open the Rite of Blood room, then use the Blood Basin",
+              "direction": "In the Mausoleum, pull the switch on the pillar just outside the sealed room marked Rite of Blood. Use the Blood Basin inside to summon the Sanguar Acolyte (rare enemy); defeat it for the Reforging Hammer. Give the Hammer to Varric in Clearfell Encampment, take a rare weapon from his Weapon Cache, then use the Crimson Copper at his Reforging Bench.",
+              "rewardText": "Reforging Bench · rare weapon",
               "optional": true
             },
             {

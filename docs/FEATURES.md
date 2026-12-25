@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1238 (2026-12-25)
+**Status:** current as of 1.0.1239 (2026-12-25)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1239 highlights (2026-12-25)
+
+- **Guide clarity — Forged in Blood:** replaced the vague “defeat the extra enemy” title and league-lore direction with the verified 1.0 flow from [Game8](https://game8.co/games/Path-of-Exile-2/archives/649441) and [OutputLag](https://outputlag.com/guides/path-of-exile-2-mausoleum-of-the-praetor-blood-basin-forged-in-blood/): sealed room marked **Rite of Blood**, switch on the pillar just outside, Blood Basin summons the rare **Sanguar Acolyte**, it drops the **Reforging Hammer**, then Varric in Clearfell Encampment unlocks the Reforging Bench / Weapon Cache / Crimson Copper. `dataVersion` 7→8; campaign test asserts these specifics.
 
 ## 1.0.1238 highlights (2026-12-25)
 

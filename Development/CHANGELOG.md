@@ -1,5 +1,12 @@
 # Changelog
 
+## Release 1.0.1239 — actionable Forged in Blood guide
+
+- **Reported:** the Mausoleum optional row said "defeat the extra enemy" but never said what or where. Replaced its title with "Optional: Forged in Blood — open the Rite of Blood room, then use the Blood Basin" and direction with the full verified sequence: pillar switch just outside the sealed room marked Rite of Blood → Blood Basin → Sanguar Acolyte (rare) → Reforging Hammer → give to Varric in Clearfell Encampment → rare weapon from Weapon Cache → Crimson Copper at Reforging Bench. Reward text "Reforging Bench · rare weapon".
+- **Sources (2026-12-25, 1.0):** Game8 Forged in Blood walkthrough, OutputLag Blood Basin guide, Gamer.org; details agree. Guide dataVersion bumped `1.0-guide-nyxih-7` → `8`; test asserts the concrete switch/enemy/Hammer/Varric chain.
+- **Audit note:** scanned guide rows; 54 remain flagged as short-context optional/exploration steps (e.g. "Look for …" with no direction). Only the example got verified edits in this release; do not invent missing details.
+- **Tests:** 850 expected. Verification pending.
+
 ## Release 1.0.1238 — return travel proof requires source area
 
 - **Reported:** in Tomb of the Consort, `Head back to Cemetery of the Eternals` was already crossed out on entry. Root cause: guide travel proofs only checked destination; an earlier Cemetery visit satisfied them from any source zone.
