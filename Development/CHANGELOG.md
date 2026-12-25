@@ -7,7 +7,15 @@
 - **Colors:** points now use the existing gold emphasis (`is-passive` also covers Skill/Weapon Set/Ascendancy/respec point rewards); actual Spirit stays blue. Uncut Spirit Gems no longer turn blue.
 - **Also covered:** PoE1 optional trial/skill/lab/respec objectives stop showing `optional`; their objective-type label remains. Source-data flags are unchanged; display is intentionally derived.
 - **Tests:** new guide-reward-semantics suite (pure Helper helpers + rendered Companion HTML + objectives); 855/855 tests, overlay129, data valid, source smoke `SMOKE_OK` (96 shots, 0 errors; actual Helper capture shows points gold without OPTIONAL, Uncut skill gem still OPTIONAL), snapshot restored.
-- **Hotfix reason:** the fix was initially staged on main without a release, but the user's screenshot showed the installed 1.0.1241 still labelled “2 Weapon Set points” OPTIONAL. Shipped 1.0.1242 so the installed Helper actually receives the correction. Verification: pending.
+- **Hotfix reason:** the fix was initially staged on main without a release, but the user's screenshot showed the installed 1.0.1241 still labelled “2 Weapon Set points” OPTIONAL. Shipped 1.0.1242 so the installed Helper actually receives the correction.
+- **Verification:** 855/855 tests; overlay 129; data valid; diff clean. Source smoke `SMOKE_OK` (96 captures, 0 errors, price 260/64 ms; library saved1/restored1). Installed smoke `SMOKE_OK` (96 captures, 0 errors, price 312/93 ms; library saved1/restored1). Snapshot restored. Installed unpacked `tasks.js` contains `isPermanentProgress`; `overlay-bundles.js` includes it too.
+- **Release record:** release commit **`c0d427da`**; tag **`v1.0.1242`**; CI run
+  [51831802370](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51831802370)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1242>.
+  Assets: setup **192,447,714 bytes** SHA-512
+  `y1MFeON6FMjlfzpRfGZ/EgSHr4S5BLzc515+q8aWNJ2yAsdU4l4k0hzrV01j/M6Q2X03ttEYiA3gx6P1yslhuw==`
+  (matches latest.yml), portable **174,973,453 bytes**, blockmap **201,973**
+  bytes, latest.yml 348. Player-facing notes published.
 
 ## Release 1.0.1241 — two-game guide research batch
 
