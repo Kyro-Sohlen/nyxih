@@ -904,7 +904,10 @@ check(
     read('src/renderer/js/guide-tips.js').includes('Weapons, flasks & links') &&
     read('src/renderer/js/guide-tips.js').includes('Crafting, vendors & loot') &&
     read('src/renderer/js/guide-tips.js').includes('Safe XP rule: full XP while the area is within floor(3 + character level / 16) levels') &&
-    read('src/renderer/js/guide-tips.js').includes('Town vendors sell Scrolls of Wisdom for gold') &&
+    read('src/renderer/js/guide-tips.js').includes('Since 3.27 the town caster/jewellery vendor identifies everything') &&
+    read('src/renderer/js/guide-tips.js').includes('Since 3.27 act vendors respec passive points for gold') &&
+    read('src/renderer/js/guide-tips.js').includes('Since 3.29 any gem fits any socket regardless of colour') &&
+    read('src/renderer/js/guide-tips.js').includes('Covens league: clear covenite packs') &&
     !read('src/renderer/js/guide-tips.js').includes('3.30 vendor/currency changes') &&
     read('src/renderer/js/guide-tips.js').includes('Act rewards to grab') &&
     read('data/poe1-act-steps.json').includes('Plan your bandit choice') &&

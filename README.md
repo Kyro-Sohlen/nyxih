@@ -75,6 +75,15 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1241
+
+Released 2026-12-25. A batched guide-research update for both games:
+
+- **PoE 1 quest fixes:** The Reliquary now names **The Teardrop**; Safe Passage moves to **The Cathedral Rooftop** and lists the flask reward; The Silver Locket moves to **The Broken Bridge**; duplicate Fetid Pool/Dread Thicket directions removed; Kitava’s penalty includes chaos; Garukhan’s rescue objective is stated.
+- **PoE 1 additions:** hidden Chemist’s Strongbox, Reliquary Vault Hoard, Grand Promenade Twilight’s End, Karui Fortress tattoo pack, Vastiri Desert Offering statues, Refinery Tunnels crafting recipe, Ossuary Facetor’s Lens + Elixir of Allure. Tips now cover free Identify, gold respecs, 3.29 socket colours, Covens and Faustus; after-campaign checklist covers Divine Vessel.
+- **PoE 2 corrections and specifics:** final Book of Specialisation comes from **Doryani**; Rafe’s Stash gives a level 13 Uncut Spirit Gem; Ring of Statues steps, Cassius loot, Estate hidden-room trigger and Well of Souls Abyss crafting explained. New tips cover Act 1 item-level cap, checkpoint travel/reset and Ctrl-click identify; checklist covers Atlas point sources, Expedition boons and the Martyr point.
+- **Finn quick-tip correction:** the Act 1 quick tip now says charm-only, matching the zone guide and live 1.0 result (no Vagrant’s Brew / +10 Life).
+
 ## Status: 1.0.1240
 
 Released 2026-12-25.

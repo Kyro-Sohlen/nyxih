@@ -1,10 +1,19 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1240 (2026-12-25)
+**Status:** current as of 1.0.1241 (2026-12-25)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1241 highlights (2026-12-25)
+
+- **Source sweep (2026-12-25):** research reports were collected in `.smoke/research-poe1.md` and `.smoke/research-poe2.md` from current poewiki/poe2wiki, official patch notes, Game8, OutputLag, Maxroll, RaidDex and other guide checks. Only high-confidence, non-conflicting additions went into this patch; single-source/disputed claims (PoE2 +5% chaos book, fishing point, Acts 1–3 Runestones) were left out.
+- **PoE 1 data (v3.30-campaign.8):** Reliquary → The Teardrop for Map to Tsoatha; Safe Passage moved from Torched Courts to Cathedral Rooftop with its flask choice; Silver Locket moved from Act 7 Crypt to Broken Bridge; wrong duplicate Fetid Pool/Dread Thicket directions removed; Act 10 Kitava penalty says chaos is included; Quarry now mentions rescuing Oyun. Added secrets: Upper Prison hidden Chemist’s Strongbox; Act 5 Reliquary vault keys/Vault Hoard; Grand Promenade Twilight’s End; Karui Fortress tattoo pack; Vastiri Desert Offering statues; Refinery Tunnels Trigger Socketed Spell; Ossuary hidden Facetor’s Lens (10M XP) and Elixir of Allure.
+- **PoE 1 tips/checklist:** free inventory Identify since 3.27; gold respec; 3.29 gem socket colours; 3.30 Covens; Faustus at Lioneye’s Watch; after-campaign Divine Vessel replaces the stale Pantheon line.
+- **PoE 2 data (v1.0-guide-nyxih-10):** Beast unlocks the final Book of Specialisation, which Doryani gives at The Ziggurat Refuge; Rafe’s Stash gives a level 13 Uncut Spirit Gem; Ring of Statues solution, Cassius loot marker bug, Estate Hidden Room bust/Exhibit orbs, and Well of Souls Abyss desecrated-modifier crafting. Added Act 1 vendor item-level cap, checkpoint travel/reset and Ctrl-click identify tips; checklist now lists Atlas point sources, Expedition boons and Mote of the Martyr’s Power.
+- **Finn quick-tip correction:** `POE2_ACT_TIPS[1]` now says charm-only, matching the corrected zone guide and live 1.0 result.
+- **Tests:** 852/852; overlay 129; data validation 2 valid/31 warnings.
 
 ## 1.0.1240 highlights (2026-12-25)
 

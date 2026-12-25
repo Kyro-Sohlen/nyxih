@@ -79,14 +79,14 @@
   },
   {
     "act": 1,
-    "zone": "The Fetid Pool (optional)",
+    "zone": "The Fetid Pool",
     "steps": [
       {
         "title": "Kill the Dripping Dead (A Dirty Job - optional)",
         "direction": "Side area in Mud Flats",
         "rewardText": "2 respec points (A Dirty Job)",
-        "bossTip": "",
-        "essential": true
+        "bossTip": "Dripping Dead — slow melee undead; keep moving and avoid its slam",
+        "essential": false
       }
     ]
   },
@@ -165,6 +165,13 @@
         "rewardText": "Support gem (The Caged Brute)",
         "bossTip": "Brutus - charges, ground slam, hook pull. Stay mid-range.",
         "essential": true
+      },
+      {
+        "title": "Hidden Chemist's Strongbox",
+        "direction": "In the hallway with the crucified skeleton, click the switch on the column to open a hidden room; loot the Chemist's Strongbox (empty in Ruthless).",
+        "rewardText": "Chemist's Strongbox (flasks)",
+        "bossTip": "",
+        "essential": false
       }
     ]
   },
@@ -243,19 +250,6 @@
         "rewardText": "The Siren's Cadence reward",
         "bossTip": "Merveil Phase 1: cold spells, geysers. Phase 2: spawns adds, ice nova. Bring cold res.",
         "essential": true
-      }
-    ]
-  },
-  {
-    "act": 1,
-    "zone": "The Fetid Pool",
-    "steps": [
-      {
-        "title": "Clear the Fetid Pool for the Dripping Dead (optional side area)",
-        "direction": "Side path off The Coast — follow the shoreline west and enter the Fetid Pool",
-        "rewardText": "2 respec points",
-        "bossTip": "Dripping Dead — slow melee undead; keep moving and avoid its slam",
-        "essential": false
       }
     ]
   },
@@ -502,14 +496,14 @@
   },
   {
     "act": 2,
-    "zone": "The Dread Thicket (optional)",
+    "zone": "The Dread Thicket",
     "steps": [
       {
-        "title": "Optional side area - no passive reward",
+        "title": "Explore the Act 2 Dread Thicket (optional side area)",
         "direction": "Side area from Northern Forest",
         "rewardText": "",
         "bossTip": "",
-        "essential": true
+        "essential": false
       }
     ]
   },
@@ -549,19 +543,6 @@
         "rewardText": "1 skill point · 2 respec points",
         "bossTip": "Archbishop Geofri the Abashed — cold/lightning caster; close the gap or break line of sight",
         "essential": true
-      }
-    ]
-  },
-  {
-    "act": 2,
-    "zone": "The Dread Thicket",
-    "steps": [
-      {
-        "title": "Optional side area — explore for waypoint progress and loot",
-        "direction": "Side exit from The Riverways",
-        "rewardText": "",
-        "bossTip": "",
-        "essential": false
       }
     ]
   },
@@ -1235,6 +1216,13 @@
         "rewardText": "Waypoint",
         "bossTip": "",
         "essential": true
+      },
+      {
+        "title": "Vault keys and the Vault Hoard",
+        "direction": "Two random chests hold the Key of Strength and Key of Devotion; open the vault near the waypoint for treasure piles and the Vault Hoard.",
+        "rewardText": "Vault Hoard (rares)",
+        "bossTip": "",
+        "essential": false
       }
     ]
   },
@@ -1339,6 +1327,13 @@
         "rewardText": "1 passive skill point (The Father of War)",
         "bossTip": "Tukohama - totems that buff him, fire damage. Destroy totems first.",
         "essential": true
+      },
+      {
+        "title": "Trial of the Ancestors pack",
+        "direction": "Cross the red totem bridge to the small central island; kill the pack for 1–2 random tattoos on its first kill.",
+        "rewardText": "1–2 random tattoos",
+        "bossTip": "",
+        "essential": false
       }
     ]
   },
@@ -1521,6 +1516,13 @@
         "rewardText": "",
         "bossTip": "",
         "essential": true
+      },
+      {
+        "title": "Find The Silver Locket for Weylam (optional)",
+        "direction": "In The Broken Bridge — look for a buried lockbox.",
+        "rewardText": "Flask choice (Diamond, Granite, Jade, Sulphur, Quartz, Aquamarine or Corundum)",
+        "bossTip": "",
+        "essential": false
       }
     ]
   },
@@ -1557,7 +1559,7 @@
       {
         "title": "Complete Cruel Trial of Ascendancy",
         "direction": "",
-        "rewardText": "Waypoint Cruel Trial 2 - Spinning blades Flask reward (The Silver Locket - optional)",
+        "rewardText": "Waypoint Cruel Trial 2 - Spinning blades",
         "bossTip": "",
         "essential": true
       }
@@ -1924,6 +1926,13 @@
         "rewardText": "Waypoint",
         "bossTip": "",
         "essential": true
+      },
+      {
+        "title": "Twilight's End riddle door",
+        "direction": "Step on the Solaris pressure plate in The Lunaris Temple Level 1 and the Lunaris plate in The Solaris Temple Level 1, then open the riddle door here; the 'Twilight's End' chest holds a random unique.",
+        "rewardText": "Random unique",
+        "bossTip": "",
+        "essential": false
       }
     ]
   },
@@ -1989,6 +1998,13 @@
         "rewardText": "Waypoint Storm Blade (quest item for Queen of the Sands)",
         "bossTip": "",
         "essential": true
+      },
+      {
+        "title": "Three Offering statues (rare jewels)",
+        "direction": "On the ruined platform north-east of The Descent entrance, click the Viridian, Crimson and Sapphire Offering statues for a rare jewel of each type.",
+        "rewardText": "3 rare jewels",
+        "bossTip": "",
+        "essential": false
       }
     ]
   },
@@ -2049,8 +2065,8 @@
     "zone": "The Quarry",
     "steps": [
       {
-        "title": "Kill Garukhan (The Ruler of Highgate), access Refinery and Belly of the Beast",
-        "direction": "From Tunnel",
+        "title": "Kill Kira, rescue Oyun, then kill Garukhan (The Ruler of Highgate) — access Refinery and Belly of the Beast",
+        "direction": "From Tunnel — enter the arena from its west or east side.",
         "rewardText": "Waypoint Crafting bench recipe 1 passive skill point (The Ruler of Highgate)",
         "bossTip": "",
         "essential": true
@@ -2067,6 +2083,13 @@
         "rewardText": "",
         "bossTip": "",
         "essential": true
+      },
+      {
+        "title": "Refinery Tunnels: Trigger Socketed Spell recipe",
+        "direction": "Click the sewer grate to enter the hidden bunker; the crafting recipe is inside.",
+        "rewardText": "Crafting recipe: Trigger a Socketed Spell when you Use a Skill",
+        "bossTip": "",
+        "essential": false
       }
     ]
   },
@@ -2127,6 +2150,13 @@
     "zone": "The Cathedral Rooftop",
     "steps": [
       {
+        "title": "Kill Plaguewing and rescue Bannon (Safe Passage)",
+        "direction": "In The Cathedral Rooftop; return to Lani and choose a flask: Divine Life, Divine Mana, Silver, Sulphur, Basalt, Stibnite, Quartz, Aquamarine or Corundum.",
+        "rewardText": "Flask choice (Safe Passage)",
+        "bossTip": "",
+        "essential": true
+      },
+      {
         "title": "Navigate to Ravaged Square",
         "direction": "From Oriath Docks",
         "rewardText": "",
@@ -2153,9 +2183,9 @@
     "zone": "The Torched Courts",
     "steps": [
       {
-        "title": "Kill Plaguewing, free Bannon (Safe Passage) - at Cathedral Rooftop",
-        "direction": "From Ravaged Square",
-        "rewardText": "Flask reward (Safe Passage)",
+        "title": "Pass through The Torched Courts",
+        "direction": "Reached from The Ravaged Square.",
+        "rewardText": "",
         "bossTip": "",
         "essential": true
       }
@@ -2171,6 +2201,20 @@
         "rewardText": "Trial 12 (Merciless) · 2 respec points (No Love for Old Ghosts) · Merciless Lab access",
         "bossTip": "Run Merciless Lab before Act 10 Kitava for your 6th campaign ascendancy point. Readiness ~65–70, 2.5–3k life, 75% elemental res; Izaro: sidestep slams, clear adds, click Darkshrines.",
         "essential": true
+      },
+      {
+        "title": "Hidden room: Facetor's Lens (10M stored XP)",
+        "direction": "In the Trial of Ascendancy, click the wall switch just before the zig-zag walls; the 'Hidden Gem' chest contains a Facetor's Lens with 10 million stored experience (once per character).",
+        "rewardText": "Facetor's Lens (10M XP)",
+        "bossTip": "",
+        "essential": false
+      },
+      {
+        "title": "Find the Elixir of Allure for Weylam (No Love for Old Ghosts)",
+        "direction": "Search The Ossuary, then return it for the reward.",
+        "rewardText": "2 respec points",
+        "bossTip": "",
+        "essential": false
       }
     ]
   },
@@ -2179,9 +2223,9 @@
     "zone": "The Reliquary",
     "steps": [
       {
-        "title": "Find Elixir of Allure (Map to Tsoatha)",
+        "title": "Find The Teardrop for Lilly's Map to Tsoatha",
         "direction": "From Ravaged Square",
-        "rewardText": "Waypoint",
+        "rewardText": "Map to Tsoatha",
         "bossTip": "",
         "essential": true
       }
@@ -2259,7 +2303,7 @@
       {
         "title": "Kill Kitava (final encounter)",
         "direction": "",
-        "rewardText": "-60% all elemental resistances, -30% chaos resistance (permanent) 2 passive skill points (An End to Hunger)",
+        "rewardText": "-60% to all resistances, including chaos (permanent) 2 passive skill points (An End to Hunger)",
         "bossTip": "Kitava - 5 attacks: arm sweeps, debris throws, shockwave slams, rune explosions, ground fire. Destroy Kitava's Heart to interrupt. Multiple phases.",
         "essential": true
       }

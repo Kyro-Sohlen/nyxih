@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
   "game": "poe1",
-  "dataVersion": "3.27-campaign.7",
+  "dataVersion": "3.30-campaign.8",
   "league": "Covens",
   "verified": false,
-  "updated": "2026-12-08",
-  "notes": "Zone route and steps parsed from Exile Companion act walkthroughs (data/poe1-act-steps.json). Zone names canonicalised against the Path of Exile wiki act zone lists; trials from the wiki Trial of Ascendancy page. Overridable from %APPDATA%/Nyxih/data/poe1-campaign.json.",
+  "updated": "2026-12-25",
+  "notes": "Zone route and steps parsed from Exile Companion act walkthroughs (data/poe1-act-steps.json). Zone names canonicalised against the Path of Exile wiki act zone lists; trials from the wiki Trial of Ascendancy page. Overridable from %APPDATA%/Nyxih/data/poe1-campaign.json. 2026-12-25 research corrections: Act 10 Reliquary now points to The Teardrop (Map to Tsoatha); Safe Passage moved to Cathedral Rooftop with flask choice; Silver Locket moved to Broken Bridge; wrong duplicate Fetid Pool/Dread Thicket directions removed; Kitava penalty includes chaos; Garukhan step notes rescuing Oyun. Added verified secrets for Upper Prison, Act 5 Reliquary, Grand Promenade, Karui Fortress, Vastiri Desert, Refinery and Ossuary, and Elixir of Allure in Ossuary.",
   "labs": [
     {
       "id": "normal",
@@ -1434,7 +1434,7 @@
             {
               "id": "a9-the-quarry-kill-garukhan-the-ruler-of-highgate-access-refinery-and-bell-0",
               "type": "skill",
-              "text": "Kill Garukhan (The Ruler of Highgate), access Refinery and Belly of the Beast — 1 skill point",
+              "text": "Kill Kira, rescue Oyun and kill Garukhan (The Ruler of Highgate) — 1 skill point",
               "dialogue": {
                 "speaker": "Irasha",
                 "text": "Not since the fall of Deshret has this akhara seen so sad a moment. Our gods are false. Ou"
@@ -1483,7 +1483,17 @@
         },
         {
           "name": "The Cathedral Rooftop",
-          "objectives": []
+          "objectives": [
+            {
+              "id": "a10-the-torched-courts-kill-plaguewing-free-bannon-safe-passage-at-cathedral-roofto-0",
+              "type": "quest",
+              "text": "Kill Plaguewing and rescue Bannon (Safe Passage) — reward: flask choice",
+              "dialogue": {
+                "speaker": "Lani",
+                "text": "Bannon is alive and well, in no small way thanks to you I would be willing to guess. Witho"
+              }
+            }
+          ]
         },
         {
           "name": "The Ravaged Square",
@@ -1491,17 +1501,7 @@
         },
         {
           "name": "The Torched Courts",
-          "objectives": [
-            {
-              "id": "a10-the-torched-courts-kill-plaguewing-free-bannon-safe-passage-at-cathedral-roofto-0",
-              "type": "quest",
-              "text": "Kill Plaguewing, free Bannon (Safe Passage) - at Cathedral Rooftop — reward: random flask",
-              "dialogue": {
-                "speaker": "Lani",
-                "text": "Bannon is alive and well, in no small way thanks to you I would be willing to guess. Witho"
-              }
-            }
-          ]
+          "objectives": []
         },
         {
           "name": "The Ossuary",
@@ -1521,7 +1521,7 @@
             {
               "id": "a10-the-reliquary-find-elixir-of-allure-map-to-tsoatha-0",
               "type": "quest",
-              "text": "Find Elixir of Allure (Map to Tsoatha)",
+              "text": "Find The Teardrop (Map to Tsoatha)",
               "dialogue": {
                 "speaker": "Lilly Roth",
                 "text": "Exile, you're a giant among men! You got no idea how long I have yearned to have this beau"

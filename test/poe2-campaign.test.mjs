@@ -73,7 +73,7 @@ test('1.0 area-name corrections are present', () => {
 });
 
 test('PoE2 campaign metadata records the verified Act 4-6 research and 1.0.0b', () => {
-  assert.equal(campaign.dataVersion, '1.0-guide-nyxih-9');
+  assert.equal(campaign.dataVersion, '1.0-guide-nyxih-10');
   assert.equal(campaign.updated, '2026-12-25');
   assert.match(campaign.notes, /POE2-ACT4-5-RESEARCH\.md/);
   assert.match(campaign.notes, /1\.0\.0b/);
@@ -380,7 +380,7 @@ test('Act 6 puts The Beast in the Nexus and the first Waystone in The Ziggurat R
   const nexus = zone('act6', 'Nexus of Nightmare');
   const beast = nexus.guide.find((step) => /Defeat The Beast/.test(step.title));
   assert.ok(beast, 'The Beast is in Nexus of Nightmare');
-  assert.match(beast.rewardText, /Book of Specialisation \(2 Weapon Set points\)/);
+  assert.ok(!beast.rewardText, 'The Beast unlocks the book rather than granting it directly');
   assert.match(beast.bossTip, /Three forms/);
   assert.match(guideText(nexus), /1\.0\.0b/);
   assert.match(beast.bossTip, /1\.0\.0c made phases 2–3 more challenging/);
@@ -390,6 +390,7 @@ test('Act 6 puts The Beast in the Nexus and the first Waystone in The Ziggurat R
   const ziggurat = zone('act6', 'The Ziggurat Refuge');
   assert.match(guideText(ziggurat), /Doryani/);
   assert.match(guideText(ziggurat), /first Waystone/i);
+  assert.match(guideText(ziggurat), /Book of Specialisation \(2 Weapon Set points\)/);
   assert.match(ziggurat.guide.find((step) => /Waystone/i.test(step.title)).rewardText, /First Waystone/);
 
   const oriana = zone('act6', "Oriana's Dream");

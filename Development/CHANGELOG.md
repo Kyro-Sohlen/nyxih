@@ -1,5 +1,17 @@
 # Changelog
 
+## Release 1.0.1241 — two-game guide research batch
+
+This is the batched patch after 1.0.1240. It folds in the remaining Finn quick-tip fix (the previous unpublished 1.0.1241 attempt was cancelled and not tagged) plus the verified findings from the 2026-12-25 PoE1/PoE2 source sweep.
+
+- **PoE1 data corrections:** Act 10 Reliquary → The Teardrop for Map to Tsoatha (Elixir of Allure belongs to Ossuary); Safe Passage moves from Torched Courts to Cathedral Rooftop with named flask choices; Silver Locket moves from Act 7 Crypt to Broken Bridge; remove duplicate wrong Fetid Pool (Coast→Mud Flats) and Dread Thicket (Riverways→Northern Forest) rows; Act 10 Kitava reward now says the −60% penalty includes chaos; Quarry title/direction states rescue Oyun and arena side entrances. Added secrets: Upper Prison Chemist's Strongbox; Act 5 Reliquary vault keys/Vault Hoard; Grand Promenade Twilight's End; Karui Fortress tattoos; Vastiri Desert Offering statues; Refinery Tunnels Trigger Socketed Spell recipe; Ossuary Facetor's Lens (10M XP) and Elixir of Allure. Data v3.30-campaign.8.
+- **PoE1 tips/checklist:** since 3.27 free town Identify and gold passive respec; since 3.29 any gem fits any socket (colour only adds +10% quality); Covens Fate/Viscera/Wickerman tip; Faustus in Act 6. After-campaign checklist replaces "Pantheon upgrades picked up" with 3.30 Divine Vessel → Deified Map → captured soul → Pantheon upgrade. Updated overlay audit expectations.
+- **PoE2 data corrections/details:** The Beast unlocks the final Book of Specialisation rather than granting it — Doryani at The Ziggurat Refuge gives it. Rafe's Stash (The Cisterns switch after talking to Rafe in The Undercroft) gives a level 13 Uncut Spirit Gem. Filled in Ring of Statues (statues 3/4/6/7 clockwise, repeat each), Cassius loot/marker bug, Estate hidden-room golden bust and Exhibit orbs, and Lightless Passage → The Well of Souls unlocks Abyss desecrated-modifier crafting. Data v1.0-guide-nyxih-10.
+- **PoE2 tips/checklist:** Act 1 vendors cap at item level 15 (no Grand flask there); checkpoint fast travel + Respawn reset can reroll random quest drops; Ctrl+click Hooded One identifies all. Post-campaign checklist adds Atlas point sources, four 10-rune Expedition boons and Mote of the Martyr's Power.
+- **Not added (unresolved sources):** PoE2 +5% chaos-res "book", fishing +1 point, Acts 1–3 Runestones; avoid these until live/authoritative confirmation. Left the contested Blind Beast Sulphite Potion wording unchanged.
+- **Finn quick-tip:** Act 1 quick tip no longer mentions the old +10 max Life brew; it says choose a Ruby/Sapphire/Topaz Charm from Finn. General tip group already corrected in 1.0.1240.
+- **Tests:** 852/852, overlay 129, data valid (31 expected duplicate-zone warnings). Source/installed smoke, CI, assets pending.
+
 ## Release 1.0.1240 — Finn reward correction
 
 - **User live-tested Freythorn:** after King in the Mists, Finn gives only the charm choice — no Vagrant's Brew/+10 maximum Life. Current Game8 1.0 side-quest list (Charms only) and Playermanual 1.0 checklist agree; older RaidDex/wiki entries remained stale. Trust live 1.0.

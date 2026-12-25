@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
   "game": "poe2",
-  "dataVersion": "1.0-guide-nyxih-9",
+  "dataVersion": "1.0-guide-nyxih-10",
   "league": null,
   "verified": true,
   "updated": "2026-12-25",
-  "notes": "Acts 1-3 area guidance began from PoE Overlay II 1.76.0 campaign data and was cross-checked against the PoE2 1.0 client; 2026-12-17 audit removed its stale 0.5 Runes of Aldur league-mechanic rows and corrected 1.0 rewards (docs/POE2-GUIDE-AUDIT-2026-12-17.md). Acts 4-6 were updated from the verified 1.0 research in docs/POE2-ACT4-5-RESEARCH.md (client build 27312575, wiki, PoE2DB, OutputLag, official hotfixes): Act 4 Matiki/weapon-piece gating and optional-island rewards, full Act 5 zone guidance with optional branches, and Act 6 The Beast/Nexus plus The Ziggurat Refuge epilogue and first Waystone. 1.0.0b (2026-12-14) fixed Act 5 supporting fire, Fallen Estates party progression and Paulius respawn plus the Act 6 phase-1 knockback; it added no areas, waypoints or route changes. 2026-12-16 follow-up (docs/GUIDE-RESEARCH-2026-12-16.md): all 12 Weapon Set point sources are labelled (24 total, including Act 2 Kabala and Tradition's Toll); Sacrificial Heart drop/dagger and Venom Crypts choice values corrected; Act 1 Finn reward (Vagrant's Brew and charm) and Act 3 Ignagduk charm choice added; Lumerius notes carried the 2026-12-16 Cannon-Fire telegraph announcement. 1.0.0c (2026-12-17) and its two Dec 17 hotfixes changed no campaign area, waypoint, route or reward: Lumerius phase-2 triple-pulse-slam tracking was reduced and recent hotfixes cut Cannon Fire/Beam Barrage tracking and phase-2 damage; The Beast's phases 2-3 were made more challenging with desync/no-cooldown/telegraph fixes. 10 new endgame maps and 3 hideouts were enabled, with Conquerors gold/troop/supply changes. 2026-12-17 guide audit (docs/POE2-GUIDE-AUDIT-2026-12-17.md): removed all 23 stale 'Run the league mechanic' rows plus Ngakanu's 'Finish the league mechanic encounter' row from Acts 1-4 (24 total) (including Vastiri Outskirts' level 5 Uncut Spirit Gem, which is not a 1.0 reward); added 1.0 Conquerors of Wraeclast supply-cache/mission guidance in Clearfell, the Mausoleum, Vastiri Outskirts, Ziggurat Encampment and Kingsmarch; corrected Vastiri (Zarka pays level 5 skill gem + 200 gold), Halani Gates/Buried Shrines/Bone Pits/Titan Grotto (Zarka quest rewards), Keth Kabala (2 points + level 6-7 skill gem), Rattlecage (spirit gem), Deshar's Final Letter turn-in, Molten Vault's Oswald turn-in, Isle of Kin (Blind Beast = Blank Greater Rune; Beast Pen = level 4 support + level 12 skill gem), Harano, Navali's Rest, Shrouded Falls, Egg Cave and Clawcrunch rewards. Informational guidance, not completion tracking. 2026-12-25 correction: live 1.0 play confirms Finn offers only the Ruby/Sapphire/Topaz Charm choice; Vagrant's Brew / +10 maximum Life is not granted in 1.0.",
+  "notes": "Acts 1-3 area guidance began from PoE Overlay II 1.76.0 campaign data and was cross-checked against the PoE2 1.0 client; 2026-12-17 audit removed its stale 0.5 Runes of Aldur league-mechanic rows and corrected 1.0 rewards (docs/POE2-GUIDE-AUDIT-2026-12-17.md). Acts 4-6 were updated from the verified 1.0 research in docs/POE2-ACT4-5-RESEARCH.md (client build 27312575, wiki, PoE2DB, OutputLag, official hotfixes): Act 4 Matiki/weapon-piece gating and optional-island rewards, full Act 5 zone guidance with optional branches, and Act 6 The Beast/Nexus plus The Ziggurat Refuge epilogue and first Waystone. 1.0.0b (2026-12-14) fixed Act 5 supporting fire, Fallen Estates party progression and Paulius respawn plus the Act 6 phase-1 knockback; it added no areas, waypoints or route changes. 2026-12-16 follow-up (docs/GUIDE-RESEARCH-2026-12-16.md): all 12 Weapon Set point sources are labelled (24 total, including Act 2 Kabala and Tradition's Toll); Sacrificial Heart drop/dagger and Venom Crypts choice values corrected; Act 1 Finn reward (Vagrant's Brew and charm) and Act 3 Ignagduk charm choice added; Lumerius notes carried the 2026-12-16 Cannon-Fire telegraph announcement. 1.0.0c (2026-12-17) and its two Dec 17 hotfixes changed no campaign area, waypoint, route or reward: Lumerius phase-2 triple-pulse-slam tracking was reduced and recent hotfixes cut Cannon Fire/Beam Barrage tracking and phase-2 damage; The Beast's phases 2-3 were made more challenging with desync/no-cooldown/telegraph fixes. 10 new endgame maps and 3 hideouts were enabled, with Conquerors gold/troop/supply changes. 2026-12-17 guide audit (docs/POE2-GUIDE-AUDIT-2026-12-17.md): removed all 23 stale 'Run the league mechanic' rows plus Ngakanu's 'Finish the league mechanic encounter' row from Acts 1-4 (24 total) (including Vastiri Outskirts' level 5 Uncut Spirit Gem, which is not a 1.0 reward); added 1.0 Conquerors of Wraeclast supply-cache/mission guidance in Clearfell, the Mausoleum, Vastiri Outskirts, Ziggurat Encampment and Kingsmarch; corrected Vastiri (Zarka pays level 5 skill gem + 200 gold), Halani Gates/Buried Shrines/Bone Pits/Titan Grotto (Zarka quest rewards), Keth Kabala (2 points + level 6-7 skill gem), Rattlecage (spirit gem), Deshar's Final Letter turn-in, Molten Vault's Oswald turn-in, Isle of Kin (Blind Beast = Blank Greater Rune; Beast Pen = level 4 support + level 12 skill gem), Harano, Navali's Rest, Shrouded Falls, Egg Cave and Clawcrunch rewards. Informational guidance, not completion tracking. 2026-12-25 correction: live 1.0 play confirms Finn offers only the Ruby/Sapphire/Topaz Charm choice; Vagrant's Brew / +10 maximum Life is not granted in 1.0. 2026-12-25 research batch (1.0.1 era): final Book of Specialisation attributed to Doryani in The Ziggurat Refuge; added Rafe’s Stash spirit-gem reward, Ring of Statues solution, Cassius and Estate hidden-room specifics, and clarified that The Well of Souls unlocks Abyss desecrated-modifier crafting.",
   "provenance": {
     "source": "PoE Overlay II 1.76.0 campaign guide (app.asar) + GGG PoE2 1.0 world_areas.json",
     "guideSource": "PoE Overlay II 1.76.0 master guide, extracted 2026-12-13",
@@ -623,7 +623,8 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Optional Abyss side area"
+              "title": "Optional: Lightless Passage → The Well of Souls (Abyss crafting)",
+              "direction": "Take this side path from Mastodon Badlands and use The Well of Souls to unlock Abyss desecrated-modifier reveal/crafting; it also adds a return waypoint."
             },
             {
               "title": "Check the Vessel of Kulemak encounter; attempt only when ready"
@@ -635,7 +636,9 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Optional Abyss side area — check the encounter and loot"
+              "title": "Use The Well of Souls to unlock Abyss desecrated-modifier crafting",
+              "direction": "Reached through Lightless Passage off Mastodon Badlands. The interaction unlocks desecrated modifier reveal/crafting and adds a waypoint you can return to.",
+              "optional": true
             }
           ]
         },
@@ -1714,8 +1717,10 @@
               "title": "Exit to the Plaza of Patrons"
             },
             {
-              "title": "Optional: Rafe and the Smugglers' Stashes",
-              "optional": true
+              "title": "Optional: Rafe's Stash",
+              "optional": true,
+              "direction": "After speaking to Rafe in The Undercroft, pull the hidden switch on the sewer wall near The Cisterns waypoint; Rafe’s Stash holds a guaranteed level 13 Uncut Spirit Gem.",
+              "rewardText": "Level 13 Uncut Spirit Gem"
             }
           ]
         },
@@ -1748,7 +1753,9 @@
             },
             {
               "title": "Optional: A Survivor (Cassius)",
-              "optional": true
+              "optional": true,
+              "direction": "Click Cassius, the Wounded, on the wall and loot every equipment piece he drops. The A Survivor...? marker can stay incomplete after looting — reset the instance if it does.",
+              "rewardText": "Random equipment set"
             }
           ]
         },
@@ -1762,7 +1769,8 @@
             },
             {
               "title": "Optional: Phanos and the Ring of Statues",
-              "optional": true
+              "optional": true,
+              "direction": "From each lowered statue, click it then the 3rd, 4th, 6th and 7th statues clockwise; that raises only the first, so repeat for every lowered statue. Raise all eight to open the sarcophagus."
             }
           ]
         },
@@ -1865,7 +1873,9 @@
             },
             {
               "title": "Optional: Exhibit of Wealth and the Hidden Room",
-              "optional": true
+              "optional": true,
+              "direction": "The Hidden Room opens from the golden bust on the table beside the golden wardrobe in Dominus’ Bedchamber (upper floor), not the four plinth busts. The Exhibit of Wealth is the five clickable orbs in the glass case — no switch is needed.",
+              "rewardText": "Hidden Room · Exhibit of Wealth"
             }
           ]
         },
@@ -1875,7 +1885,8 @@
           "guide": [
             {
               "title": "Talk to the Deranged Man about Rafe (The Rat Eater)",
-              "optional": true
+              "optional": true,
+              "direction": "Talk to Rafe in the Makeshift Prison, then return to The Cisterns for his stash."
             },
             {
               "title": "Exit to the Cradle of the Nine"
@@ -2044,8 +2055,8 @@
           "guide": [
             {
               "title": "Defeat The Beast",
-              "rewardText": "Book of Specialisation (2 Weapon Set points)",
-              "bossTip": "Three forms: leave the Retreat Beam line and Orbit Pulse rectangle, dodge elemental beams in phase 2, and roll through Orbital Pounce in phase 3. Open strongboxes first; 1.0.0b fixed the phase-1 knockback. 1.0.0c made phases 2–3 more challenging but fixed the phase-3 'invisible damage' desync and a main skill with no cooldown, and improved telegraphing — treat phases 2–3 as the real test."
+              "bossTip": "Three forms: leave the Retreat Beam line and Orbit Pulse rectangle, dodge elemental beams in phase 2, and roll through Orbital Pounce in phase 3. Open strongboxes first; 1.0.0b fixed the phase-1 knockback. 1.0.0c made phases 2–3 more challenging but fixed the phase-3 'invisible damage' desync and a main skill with no cooldown, and improved telegraphing — treat phases 2–3 as the real test.",
+              "direction": "The kill unlocks the final Book of Specialisation from Doryani in The Ziggurat Refuge."
             },
             {
               "title": "Talk to Doryani, then head to The Ziggurat Refuge"
@@ -2057,9 +2068,9 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Epilogue — talk to Doryani to claim the first Waystone",
-              "direction": "Endgame hub after the campaign; the first Waystone comes from Doryani here, not from the Domain of the Beast or the Nexus.",
-              "rewardText": "First Waystone (Tier 1)"
+              "title": "Epilogue — talk to Doryani to claim the first Waystone and final Book of Specialisation",
+              "direction": "Endgame hub after the campaign. Defeating The Beast unlocks Doryani’s Book of Specialisation here; take and use it along with the first Waystone.",
+              "rewardText": "First Waystone (Tier 1) · Book of Specialisation (2 Weapon Set points)"
             }
           ]
         }

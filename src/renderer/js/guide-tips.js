@@ -54,7 +54,10 @@ export const POE2_LEVELING_TIPS = {
         'Use transmutes, augments, essences, regals, exalts, runes and whetstones while leveling — do not hoard everything for endgame.',
         'Forgemaster\'s Bench (Act 3, after Treasures of Utzaal): trade 3 identified items of the same base type and rarity for 1; 3 Waystones of the same tier (any rarity) upgrade one tier, up to Tier 15. Open strongboxes before bosses.',
         'Act 4: Plunder\'s Point (four map pieces → Dannig → Makoru) unlocks Runeforging at the Verisium Anvil. Runeforging adds Runic Ward to armour and upgrades low-level unique weapons/armour to higher-level Runeforged/Runemastered bases; most unique weapons above level 55 can\'t be Runeforged. Not every unique has a Runeforging outcome yet — check the anvil before planning around a specific item.',
-        'The Hideaway (Act 5) has Salvage and Forgemaster\'s Benches plus the Hooded One for identify, gold respec and gem reshape; reshaping a skill gem with added support sockets drops its socket count to 2.'
+        'The Hideaway (Act 5) has Salvage and Forgemaster\'s Benches plus the Hooded One for identify, gold respec and gem reshape; reshaping a skill gem with added support sockets drops its socket count to 2.',
+        'Act 1 vendors cap at item level 15, so a Grand Life/Mana Flask cannot be bought there — the only source in Act 1 is a lucky Ogham Manor drop. Buy the tier in Act 2.',
+        'Click a discovered checkpoint to travel to any other checkpoint in the zone. "Respawn at Checkpoint" also resets the instance, which can reroll random-drop quest items such as Clan Relics or the Sacrificial Heart.',
+        'Ctrl+click The Hooded One to identify everything in your inventory at once (campaign shortcut).'
       ]
     },
     {
@@ -67,7 +70,7 @@ export const POE2_LEVELING_TIPS = {
         'Act 4 points: 4 Weapon Set points — Mist-shrouded Tome (Kedge Bay/Journey\'s End) and Tattoo of Hinekora (Trial of the Ancestors).',
         'Act 5: +40 Spirit and a level 14 Uncut Spirit Gem (Gemcrust Skull) plus a level 14 Uncut Skill Gem from Blighted Crypt; +5% Life from Elwynian after the Cisterns Waterwheel.',
         'Act 5 points: 4 Weapon Set points — Thrax (The Grand Arena; turn Veronica in at The Hideaway) and Armando (Den of Pleasure, also 5 Rogue\'s Markers). Slums has no waypoint; the Den branches off Fallen Estates or The Undercroft; Lumerius is the campaign wall — cap Lightning and Fire first.',
-        'Act 6: Oriana +2 Weapon Set points · The Beast in Nexus of Nightmare +2 Weapon Set points · first Waystone from Doryani in The Ziggurat Refuge. Re-check res for the −60% endgame penalty.',
+        'Act 6: Oriana +2 Weapon Set points · defeating The Beast unlocks the final Book of Specialisation from Doryani in The Ziggurat Refuge (+2 Weapon Set points) plus the first Waystone. Re-check res for the −60% endgame penalty.',
         'Permanent choice stats (A2–A3): Ancient Vows = +1 Charm Slot plus +30% Charm Charges gained or +30% Charm Effect Duration (changeable at the Valley of the Titans statue or a respec); Venom Crypts (Servi, Ziggurat Encampment) = +25% Stun Threshold, +30% Elemental Ailment Threshold or +25% Mana Regeneration Rate (changeable at a respec).',
         'Permanent choice stats (A4): Kaom\'s Lesson = +30% Armour, Evasion and Energy Shield; Rakiata\'s Lesson = 15% of Armour also applies to Elemental Damage, Deflection equal to 12% of Evasion, 12% faster ES recharge; Goddess of Justice = +30% flask Life or Mana recovery.'
       ]
@@ -83,6 +86,7 @@ export const POE1_LEVELING_TIPS = {
     {
       label: 'Bandits & passive points',
       items: [
+        'Since 3.27 act vendors respec passive points for gold (cost rises with allocated points); the tree also has a one-click full refund for gold. Ascendancy passives cost more gold; 20 quest respec points are no longer the only route.',
         '22 Book of Skill quests = 23 points. Kill all three bandits (Eramir) = 24; saving one bandit (Alira, Oak or Kraityn) = 23. Check /passives to audit.',
         '3.25+ bandit rewards: Alira +15% all res · Oak +40 life · Kraityn 8% movement speed · kill all = +1 skill point from Eramir.',
         'Change a bandit choice later for 20 Orbs of Regret + a matching bandit amulet (Jade/Kraityn, Lapis/Alira, Amber/Oak, Onyx/Eramir → Book of Reform).',
@@ -119,8 +123,9 @@ export const POE1_LEVELING_TIPS = {
     {
       label: 'Weapons, flasks & links',
       items: [
+        'Since 3.29 any gem fits any socket regardless of colour; matching the socket\'s colour only adds +10% gem quality. Sockets are white by default, so don\'t chase off-colour links on leveling gear.\n' +
         'Vendor socket recipes: a 6-linked item sells for 20 Orbs of Fusing, a 6-socket item for 7 Jeweller\'s Orbs, and linked red+green+blue sockets for 1 Chromatic Orb — check vendor stock.',
-        'Crafting bench: set all sockets on an item to white for 1 Orb of Scouring (Scouring + Vaal Orb if corrupted) — a cheap way to fix off-colour links.',
+        'Crafting bench: set all sockets on an item to white for 1 Orb of Scouring (Scouring + Vaal Orb if corrupted) — socket colour is never required for gem use since 3.29.',
         'Quicksilver Flask: The Great White Beast (The Den, Act 2) — Yeena offers a Quicksilver Flask (or a Magic Bismuth Flask); keep a spare for the movement-speed boots recipe.',
         'Physical weapon recipe: any weapon + magic/rare/unique Rustic Sash + Blacksmith\'s Whetstone = magic weapon with 40–84% increased Physical Damage.',
         'Caster weapon recipe: normal Rune Dagger/Sceptre/Wand (or staff) + 2 quality gems totalling 40% quality of one damage type = +1 to that element\'s Spell Skill Gems (+2 on staves).',
@@ -128,9 +133,15 @@ export const POE1_LEVELING_TIPS = {
       ]
     },
     {
+      label: 'Covens & secrets',
+      items: [
+        'Covens league: clear covenite packs around cauldrons to choose a Fate, then invoke it before the area\'s unique boss. Campaign Fates are tier 1; take any Viscera to town for your Wickerman (its third Fate slot opens in maps).',
+      ]
+    },
+    {
       label: 'Crafting, vendors & loot',
       items: [
-        'Town vendors sell Scrolls of Wisdom for gold and Orbs of Transmutation for Orbs of Augmentation — keep a stack of each while leveling.',
+        'Since 3.27 the town caster/jewellery vendor identifies everything in your inventory for free (Ctrl+Alt+LMB); Helena does it in your hideout. Scrolls of Wisdom are rare after Act 1, so don\'t hoard them. Town vendors still sell Orbs of Transmutation for Orbs of Augmentation.',
         'From Act 6 on, Magic and Rare drops can roll Item Tiers 2–5 — higher tiers mean better modifier tiers, higher base types, quality and more sockets/links. Higher monster Item Rarity improves the tier chance and unique rarity; player Item Rarity mainly affects tiered Magic/Rare drops.',
         'Vendor recipes worth using: Iron Ring + red/blue/green gem = Ruby/Sapphire/Topaz Ring; Onyx Amulet = any amulet + red + green + blue gems; Agate/Turquoise/Citrine Amulet = two amulets + Orb of Transmutation.',
         'Keep spares for recipes: a Quicksilver Flask, 40%-quality gems of each damage type, and Rustic Sashes. Use Whetstones, Armourer\'s Scraps and Glassblower\'s Baubles as you find them instead of hoarding.'
@@ -173,6 +184,7 @@ export const POE1_ACT_TIPS = {
   ],
   6: [
     'Cruel Trial 1 is in The Lower Prison; run Cruel Lab after Act 7’s trials.',
+    'Talk to Faustus in Lioneye\'s Watch to unlock Merchant\'s Tabs and asynchronous trade; he then moves to your hideout.',
     'Lilly Roth in Lioneye’s Watch sells all purchasable gems once Fallen from Grace is done (+2 respec); she then moves to your hideout.'
   ],
   7: [
@@ -198,7 +210,7 @@ export const POE1_ACT_TIPS = {
 
 export const POE2_ACT_TIPS = {
   1: [
-    'Claim Renly’s gem and the Abandoned Stash; Devourer, Beira (+10% cold), Candlemass (+20 max Life), Crowbell (+2 Weapon Set points), Freythorn (+30 Spirit, L4 Uncut Spirit Gem, Finn\'s +10 max Life brew and a free charm) and The Lost Lute (+2 Weapon Set points).',
+    'Claim Renly’s gem and the Abandoned Stash; Devourer, Beira (+10% cold), Candlemass (+20 max Life), Crowbell (+2 Weapon Set points), Freythorn (+30 Spirit, L4 Uncut Spirit Gem, then choose a Ruby/Sapphire/Topaz Charm from Finn) and The Lost Lute (+2 Weapon Set points).',
     'Get cold resistance/Sapphire Charm for Geonor; the Executioner’s red overhead slam is mostly fire.'
   ],
   2: [
@@ -220,9 +232,9 @@ export const POE2_ACT_TIPS = {
     'Blighted Crypt: Gemcrust Skull (+40 Spirit, level 14 Spirit Gem) and Elwynian\'s level 14 Skill Gem. Cap Lightning and Fire before Lumerius (Fire also drives the Scorching Blast burn); physical slams can\'t be blocked. Watch the triple-pulse slam; Cannon Fire and Beam Barrage don\'t lock onto your position, so keep moving.'
   ],
   6: [
-    '−50% resistance. Clear the three dreams, defeat Oriana (+2 Weapon Set points) and The Beast in Nexus of Nightmare (+2 Weapon Set points). The Beast\'s phases 2–3 are the real test.',
+    '−50% resistance. Clear the three dreams, defeat Oriana (+2 Weapon Set points) and The Beast in Nexus of Nightmare. The kill unlocks the final Book of Specialisation (+2 Weapon Set points) from Doryani in The Ziggurat Refuge. The Beast\'s phases 2–3 are the real test.',
     'Domain of the Beast is only the transition (Loose Membrane) — no Beast, points or Waystone there. Stack Life/armour for the mostly physical Beast but cap all res for phase 2.',
-    'First Waystone: talk to Doryani in The Ziggurat Refuge after the campaign. Re-check res for the −60% endgame penalty.'
+    'Talk to Doryani in The Ziggurat Refuge: take the first Waystone and the final Book of Specialisation (+2 Weapon Set points). Re-check res for the −60% endgame penalty.'
   ]
 };
 export function actQuickTips(game, actId) {

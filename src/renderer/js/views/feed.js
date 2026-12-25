@@ -181,6 +181,9 @@ function campaignChecklist(tracker, gameProfile) {
           'All three elemental resistances capped at 75% (−60% endgame penalty)',
           'Flasks and charms upgraded (up to 6 charm slots in 1.0)',
           'First Waystone unlocked; Atlas started',
+          'Atlas points: 75 total, earned only from Fortress-icon maps and quest objectives — not plain maps',
+          'Expedition permanent boons: 10-rune Verisium Remnants (level 78+) — Olroth +1 Weapon Set point · Vorana +5% all elemental resistances · Uhtred +10 Spirit · Medved +5% maximum Life and Mana',
+          'Mote of the Martyr’s Power: +1 passive point at the Site of the Chosen (foot of the Origin Tower) — already claimable in Conquerors softcore trade',
           'Weapon-set points / respecs checked'
         ]
       : [
@@ -188,7 +191,7 @@ function campaignChecklist(tracker, gameProfile) {
           'Ascendancy: 6 campaign lab points (Normal/Cruel/Merciless); Merciless Lab before A10 Kitava; Eternal Lab for 7–8',
           'Bandit choice: Alira +15% all res · Oak +40 life · Kraityn 8% movement speed · Eramir +1 point',
           'All 12 campaign trials completed (once per league)',
-          'Pantheon upgrades picked up',
+          'Divine Vessel: use it on a non-unique Map to make it Deified; kill the specific boss that drops a captured soul, then use the filled vessel to upgrade a Pantheon power',
           'Respec points checked',
           'Elemental resistances capped at 75% (−60% after Act 10); chaos resistance and spell suppression/armour checked',
           'Map regex ready (Regex Builder → Maps): Atlas Drops, pack size, rarity and dangerous mods'

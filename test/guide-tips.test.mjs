@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { POE1_LEVELING_TIPS, POE2_LEVELING_TIPS, POE2_ACT_TIPS } from '../src/renderer/js/guide-tips.js';
+import { POE1_LEVELING_TIPS, POE1_ACT_TIPS, POE2_LEVELING_TIPS, POE2_ACT_TIPS } from '../src/renderer/js/guide-tips.js';
 import { render } from '../src/renderer/js/views/feed.js';
 import { render as renderPrice } from '../src/renderer/js/views/price.js';
 
@@ -75,13 +75,15 @@ test('PoE2 Acts 4-6 carry verified 1.0 guidance', () => {
   const nexus = byName.get('act6|Nexus of Nightmare');
   const beast = nexus.guide.find((step) => /Defeat The Beast/.test(step.title));
   assert.ok(beast, 'The Beast is in Nexus of Nightmare');
-  assert.match(beast.rewardText, /Book of Specialisation \(2 Weapon Set points\)/);
+  assert.ok(!beast.rewardText, 'The Beast unlocks the book rather than granting it directly');
   assert.match(beast.bossTip, /Three forms/);
   assert.match(guideText(nexus), /1\.0\.0b/);
+  assert.match(guideText(nexus), /Book of Specialisation from Doryani/);
   const ziggurat = byName.get('act6|The Ziggurat Refuge');
   assert.ok(ziggurat, 'The Ziggurat Refuge epilogue zone exists');
   assert.match(guideText(ziggurat), /Doryani/);
   assert.match(guideText(ziggurat), /first Waystone/i);
+  assert.match(guideText(ziggurat), /Book of Specialisation \(2 Weapon Set points\)/);
   const oriana = byName.get("act6|Oriana's Dream");
   assert.ok(oriana.guide.some((step) => /use her book/i.test(step.title)));
   assert.match(oriana.guide[0].rewardText, /Book of Specialisation \(2 Weapon Set points\)/);
@@ -89,11 +91,14 @@ test('PoE2 Acts 4-6 carry verified 1.0 guidance', () => {
 
 test('PoE2 leveling tips carry the corrected Act 4-6 facts', () => {
   const allTips = POE2_LEVELING_TIPS.groups.flatMap((group) => group.items).join('\n');
+  const allActTips = Object.values(POE2_ACT_TIPS).flat().join('\n');
   assert.match(allTips, /Act 5 −40% throughout/);
   assert.doesNotMatch(allTips, /late Act 5|may read −50%/);
   assert.match(allTips, /Matiki in Volcanic Warrens/);
   assert.match(allTips, /Den of Pleasure/);
   assert.match(allTips, /Gemcrust Skull/);
+  assert.doesNotMatch(allActTips, /max Life brew|Vagrant's Brew/);
+  assert.match(allActTips, /choose a Ruby\/Sapphire\/Topaz Charm from Finn/);
   assert.match(allTips, /Ziggurat Refuge/);
   assert.match(allTips, /Slums has no waypoint/);
   assert.match(allTips, /Runeforging|Verisium Anvil/);
@@ -154,7 +159,8 @@ test('PoE2 leveling tips carry the 2026-12-16 reward, weapon-set and trial corre
   const act1 = POE2_ACT_TIPS[1].join(' ');
   assert.match(act1, /Candlemass \(\+20 max Life\)/);
   assert.match(act1, /Crowbell \(\+2 Weapon Set points\)/);
-  assert.match(act1, /Finn's \+10 max Life brew and a free charm/);
+  assert.match(act1, /choose a Ruby\/Sapphire\/Topaz Charm from Finn/);
+  assert.doesNotMatch(act1, /max Life brew|Vagrant's Brew/);
   const act2 = POE2_ACT_TIPS[2].join(' ');
   assert.match(act2, /Kabala \(Keth\) and Fallen Dekhara \(Deshar\) each give \+2 Weapon Set points/);
   assert.match(act2, /Embrace the Night \(Nightguard\) does not prevent Honour loss/);
@@ -213,7 +219,11 @@ test('PoE1 tips cover general weapons, recipes and act rewards for parity', () =
   assert.match(allTips, /Kitava applies −30% to all resistances \(including chaos\)/);
   assert.match(allTips, /Izaro: kill Essence golems before they bond with him/);
   assert.match(allTips, /Darkshrines are always beneficial/);
-  assert.match(allTips, /Town vendors sell Scrolls of Wisdom for gold and Orbs of Transmutation for Orbs of Augmentation/);
+  assert.match(allTips, /Since 3\.27 the town caster\/jewellery vendor identifies everything in your inventory for free/);
+  assert.match(allTips, /Since 3\.27 act vendors respec passive points for gold/);
+  assert.match(allTips, /Since 3\.29 any gem fits any socket regardless of colour/);
+  assert.match(allTips, /Covens league: clear covenite packs around cauldrons/);
+  assert.match(POE1_ACT_TIPS[6].join(' '), /Talk to Faustus in Lioneye's Watch to unlock Merchant's Tabs/);
   assert.match(allTips, /From Act 6 on, Magic and Rare drops can roll Item Tiers 2–5/);
   assert.match(allTips, /6-linked item sells for 20 Orbs of Fusing/);
   assert.match(allTips, /linked red\+green\+blue sockets for 1 Chromatic Orb/);
