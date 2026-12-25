@@ -5,7 +5,18 @@
 - **Maxroll share links (`maxroll.gg/poe2/planner/<id>`):** the page embeds Remix loader data; `fetchMaxrollPlanner` parses it and `src/main/maxroll-native.js` converts all planner profiles to PoB-shaped viewer XML. Supports equipment variants, unique/rare/magic items rendered from bundled game base/mod data, socket gems via skill_gems, passive history (numbers plus add/remove/weapon-set operations), per-profile names/levels and activeProfile. No calculated stats are fabricated.
 - **Written guide content:** new `src/main/rich-text-notes.js` flattens Slate trees. Mobalytics guide text fetched through the full document query (`src/main/mobalytics-document.graphql`) and extracted from rich-text widgets, variant descriptions and equipment/skill/passive notes. Maxroll notes extracted from `globalNotes` and per-profile `widgetNotes`. Decoder returns `guideNotes`; Builds import/update merges it into `data.notes`.
 - **Live verified:** Maxroll `s66a8402` = 70,797-char XML; 5 profiles: title/level and allocated nodes 97/127/146/149/132 (all hashes exist); items 15/15/16/19/10; skill groups 9/8/10/9/8; notes 5,060 chars; unresolved range placeholders 0. Mobalytics Screamheart guide notes 18,406 chars; Poison Pathfinder guide notes 390 chars; notes merged. 838 tests expected.
-- **Verification:** pending.
+- **Verification:** 838/838 tests; overlay 129; notes checker OK; diff clean.
+  Source smoke `SMOKE_OK` (96 captures, 0 errors, price 253/53 ms); installed
+  smoke `SMOKE_OK` (96 captures, 0 errors, price 298/62 ms).
+- **Release record:** release commit **`9ebf9d72`**; tag **`v1.0.1231`**; CI
+  run [51788716437](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51788716437)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1231>.
+  Assets: setup **192,132,490 bytes** SHA-512
+  `0GRokdULaI3AuvzEI83dPnxJ1w2cnPDnYtEQyoOpBMQCDImPNa4TQ5QtvX4B7ylz2INMc5CbK4cSP406R+GcbQ==`
+  (matches latest.yml), portable **174,744,663 bytes**, blockmap **201,533**
+  bytes, latest.yml 348. Player-facing notes published.
+- **State:** installed 1.0.1231.0; restored clean pre-smoke state
+  (`weathered`, `showLens=false`); app running.
 
 ## Release 1.0.1230 — native Mobalytics Build Planner import fallback
 
