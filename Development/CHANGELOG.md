@@ -4,7 +4,21 @@
 
 - **Reported installed error:** `Could not fetch Maxroll planner: ENOENT ... resources\app\data\poe2\game\base_items.min.json`. The Maxroll converter opened the full game-data snapshots, which are excluded from the installer.
 - **Fix:** new generator `scripts/build-poe2-maxroll-game-meta.mjs` writes compact `data/poe2/maxroll-game-meta.json` (5500 bases, 14897 mods text+stat IDs, 514 uniques, 1492 gem names/types, 3164 KiB). `src/main/maxroll-native.js` now reads that normal shipped data file; conversion output for s66a8402 stays 70,797 chars, 5 presets, same node/item/gem counts, 0 unresolved mod placeholders.
-- **Verification:** pending.
+- **Verification:** 838/838 tests; overlay 129; release-notes checker OK; diff
+  clean. Source smoke `SMOKE_OK` (96 captures, 0 errors, price 261/55 ms).
+  Installed **1.0.1232** checked directly: `data/poe2/maxroll-game-meta.json`
+  exists (3,239,461 bytes) and the packaged converter returned the complete
+  s66a8402 build (70,797-char XML, 5,060 notes, Phantom Kris included).
+  Installed smoke `SMOKE_OK` (96 captures, 0 errors, price 331/63 ms).
+- **Release record:** release commit **`bb32f1ee`**; tag **`v1.0.1232`**; CI
+  run [51791520102](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51791520102)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1232>.
+  Assets: setup **192,429,369 bytes** SHA-512
+  `gTZx6WGJV7/c5BLX3yGrc3EcgypnXWs1ML2Utlen+5s2Tq/jw0d2iV5GkeC1EoHZKED4r93LxbrUahX+98UgNQ==`
+  (matches latest.yml), portable **174,964,478 bytes**, blockmap **202,037**
+  bytes, latest.yml 348. Player-facing notes published.
+- **State:** installed 1.0.1232.0; restored clean pre-smoke state
+  (`weathered`, `showLens=false`); app running.
 
 ## Release 1.0.1231 — Maxroll planner import + written guide notes
 
