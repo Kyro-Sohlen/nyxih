@@ -1,5 +1,11 @@
 # Changelog
 
+## Release 1.0.1240 — Finn reward correction
+
+- **User live-tested Freythorn:** after King in the Mists, Finn gives only the charm choice — no Vagrant's Brew/+10 maximum Life. Current Game8 1.0 side-quest list (Charms only) and Playermanual 1.0 checklist agree; older RaidDex/wiki entries remained stale. Trust live 1.0.
+- **Data:** Freythorn Finn step title → "Return to Finn in Clearfell Encampment to choose a charm"; direction → choice of Ruby, Sapphire or Topaz Charm (normal, ilvl 11); rewardText → "Ruby/Sapphire/Topaz Charm". Master guide tip updated to charm-only. Notes append correction; dataVersion 9; updated date 2026-12-25. Tests assert the stale reward is absent.
+- **Tests:** expected 850; verification pending.
+
 ## Release 1.0.1239 — actionable Forged in Blood guide
 
 - **Reported:** the Mausoleum optional row said "defeat the extra enemy" but never said what or where. Replaced its title with "Optional: Forged in Blood — open the Rite of Blood room, then use the Blood Basin" and direction with the full verified sequence: pillar switch just outside the sealed room marked Rite of Blood → Blood Basin → Sanguar Acolyte (rare) → Reforging Hammer → give to Varric in Clearfell Encampment → rare weapon from Weapon Cache → Crimson Copper at Reforging Bench. Reward text "Reforging Bench · rare weapon".

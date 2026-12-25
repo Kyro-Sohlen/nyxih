@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1239 (2026-12-25)
+**Status:** current as of 1.0.1240 (2026-12-25)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1240 highlights (2026-12-25)
+
+- **Live correction — Finn’s Ominous Altars reward:** the +10 Life / Vagrant’s Brew claim is removed. In-game 1.0 result: Finn offers only one Ruby, Sapphire or Topaz Charm (normal, ilvl 11) after Freythorn. Current [Game8 1.0 side-quest list](https://game8.co/games/Path-of-Exile-2/archives/649675) and [Playermanual 1.0 checklist](https://playermanual.com/games/path-of-exile-2/campaign-boss-rewards-checklist/) agree; older wiki/RaidDex data still list Vagrant’s Brew, so don’t trust stale copies. Updated `data/poe2-campaign.json` title/direction/rewardText, master tips card, and tests; dataVersion 8→9, updated 2026-12-25.
 
 ## 1.0.1239 highlights (2026-12-25)
 

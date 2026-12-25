@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1240
+
+Released 2026-12-25.
+
+- **Corrected the Freythorn/Finn reward:** after the King in the Mists, Finn in Clearfell Encampment gives **a choice of Ruby, Sapphire or Topaz Charm only**. Removed the old Vagrant’s Brew / +10 maximum Life claim from the guide and the Act 1 tips card. Guide data version `1.0-guide-nyxih-9`.
+
 ## Status: 1.0.1239
 
 Released 2026-12-25.

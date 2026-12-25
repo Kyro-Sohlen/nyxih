@@ -60,7 +60,7 @@ export const POE2_LEVELING_TIPS = {
     {
       label: 'Act rewards to grab',
       items: [
-        'Act 1: Beira +10% cold · Candlemass +20 max Life · Crowbell +2 Weapon Set points · The Lost Lute (Ogham Farmlands) +2 Weapon Set points · Freythorn: +30 Spirit + L4 Uncut Spirit Gem, plus Finn\'s rewards: Vagrant\'s Brew (+10 max Life) and a Ruby/Sapphire/Topaz Charm.',
+        'Act 1: Beira +10% cold · Candlemass +20 max Life · Crowbell +2 Weapon Set points · The Lost Lute (Ogham Farmlands) +2 Weapon Set points · Freythorn: +30 Spirit + L4 Uncut Spirit Gem; then choose a Ruby/Sapphire/Topaz Charm from Finn in Clearfell Encampment.',
         'Act 2: Garukhan +10% lightning · Kabala (Keth) +2 Weapon Set points · Fallen Dekhara / Tradition\'s Toll (Deshar) +2 Weapon Set points · both clan relics: +1 Charm Slot and a charm bonus choice · Balbala\'s Barya unlocks Sekhemas.',
         'Act 3: Blackjaw +10% fire · Ignagduk +30 Spirit + L10 Uncut Spirit Gem + a charm choice · Silverfist +2 Weapon Set points · Sacrificial Heart +2 Weapon Set points (drops in Utzaal/Aggorat; sacrifice at the Aggorat altar) · Venom Crypts choice · Trial of Chaos for points 3–4.',
         'Act 4: free Matiki in Volcanic Warrens for Eye of Hinekora · Blind Beast Sulphite Potion +10% lightning · three Halls tattoos · +5% Mana at Navali\'s Rest · Shark Fin: Kaom\'s or Rakiata\'s Lesson; no Spirit or Charm Slot in Act 4.',

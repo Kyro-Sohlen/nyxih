@@ -73,8 +73,8 @@ test('1.0 area-name corrections are present', () => {
 });
 
 test('PoE2 campaign metadata records the verified Act 4-6 research and 1.0.0b', () => {
-  assert.equal(campaign.dataVersion, '1.0-guide-nyxih-8');
-  assert.equal(campaign.updated, '2026-12-17');
+  assert.equal(campaign.dataVersion, '1.0-guide-nyxih-9');
+  assert.equal(campaign.updated, '2026-12-25');
   assert.match(campaign.notes, /POE2-ACT4-5-RESEARCH\.md/);
   assert.match(campaign.notes, /1\.0\.0b/);
   assert.match(campaign.notes, /GUIDE-RESEARCH-2026-12-16\.md/);
@@ -419,8 +419,9 @@ test('Act 1-3 permanent rewards, charm choices and Weapon Set points match the 1
   );
   const finn = freythorn.find((step) => /Finn/.test(step.title));
   assert.ok(finn, 'Finn reward step exists');
-  assert.match(finn.direction, /Vagrant's Brew \(\+10 maximum Life\)/);
-  assert.match(finn.rewardText, /Vagrant's Brew \(\+10 max Life\) · Ruby\/Sapphire\/Topaz Charm/);
+  assert.match(finn.direction, /choice of Ruby, Sapphire or Topaz Charm/);
+  assert.equal(finn.rewardText, 'Ruby/Sapphire/Topaz Charm');
+  assert.doesNotMatch(JSON.stringify(finn), /Vagrant|maximum Life/);
   const candlemass = a1.zones.find((entry) => entry.name === 'Ogham Manor').guide.find((step) => /Candlemass/.test(step.title));
   assert.equal(candlemass.rewardText, "Candlemass' Essence: +20 maximum Life");
 

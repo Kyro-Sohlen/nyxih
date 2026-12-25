@@ -137,7 +137,8 @@ test('PoE2 leveling tips carry the 2026-12-16 reward, weapon-set and trial corre
   // Permanent campaign choice stats and corrected Act 1-3 rewards.
   assert.match(allTips, /Candlemass \+20 max Life/);
   assert.match(allTips, /The Lost Lute \(Ogham Farmlands\) \+2 Weapon Set points/);
-  assert.match(allTips, /Vagrant's Brew \(\+10 max Life\)/);
+  assert.doesNotMatch(allTips, /Vagrant's Brew/);
+  assert.match(allTips, /choose a Ruby\/Sapphire\/Topaz Charm from Finn in Clearfell Encampment/);
   assert.match(allTips, /Sacrificial Heart \+2 Weapon Set points \(drops in Utzaal\/Aggorat; sacrifice at the Aggorat altar\)/);
   assert.match(allTips, /Ancient Vows = \+1 Charm Slot plus \+30% Charm Charges gained or \+30% Charm Effect Duration/);
   assert.match(allTips, /Venom Crypts \(Servi, Ziggurat Encampment\) = \+25% Stun Threshold, \+30% Elemental Ailment Threshold or \+25% Mana Regeneration Rate/);
