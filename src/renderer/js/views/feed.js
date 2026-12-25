@@ -39,7 +39,16 @@ function isPermanentProgress(text) {
     /\bascendan(?:cy|t)\b/i.test(value) ||
     /\brespec\s+points?\b/i.test(value) ||
     /\bbook of (?:skill|speciali[sz]ation)\b/i.test(value) ||
-    /\bspirit\b/i.test(withoutUncutSpiritGems(value))
+    /\bspirit\b/i.test(withoutUncutSpiritGems(value)) ||
+    /\bmax(?:imum)?\s+(?:life|mana|energy shield|spirit)\b/i.test(value) ||
+    /\b\d+(?:\.\d+)?%\s+(?:to\s+)?(?:all\s+)?(?:elemental\s+)?(?:cold|fire|lightning|chaos)?\s*resistances?\b/i.test(value) ||
+    /\bcharm slot\b/i.test(value) ||
+    /\bstun threshold\b/i.test(value) ||
+    /\bailment threshold\b/i.test(value) ||
+    /\bmana regeneration rate\b/i.test(value) ||
+    /\btattoo choices?\b/i.test(value) ||
+    /(?:Kaom|Rakiata)['’]s Lesson/i.test(value) ||
+    /\bflask (?:life|mana) recovery\b/i.test(value)
   );
 }
 

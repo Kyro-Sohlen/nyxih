@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1243
+
+Released 2026-12-25.
+
+- **Ogham Manor directions:** the Count Geonor step now says to keep descending to the lowest floor; the direction says to follow the stairs down all three floors and take the Arena lift at the bottom. Candlemass now reads: use the Psalm of Madness at the Grotesque Altar, kill Candlemass, then right-click her Essence for the permanent +20 maximum Life.
+- **Permanent stat rewards are mandatory:** maximum Life/Mana/Energy Shield, percentage resistances, Charm Slots, threshold/regeneration choices, tattoo choices and flask-recovery/Kaom-or-Rakiata choices no longer show OPTIONAL. Uncut gems and ordinary gear still do.
+
 ## Status: 1.0.1242
 
 Released 2026-12-25.

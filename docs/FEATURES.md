@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1242 (2026-12-25)
+**Status:** current as of 1.0.1243 (2026-12-25)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1243 highlights (2026-12-25)
+
+- **Ogham Manor guidance:** Count Geonor step → “Keep descending to the lowest floor and defeat Count Geonor”; direction → follow the stairs through all three floors, take the Arena lift on the lowest floor. Candlemass direction now matches the user-confirmed action order: Psalm of Madness at the Grotesque Altar → kill Candlemass → right-click her Essence for permanent +20 maximum Life. Data v1.0-guide-nyxih-11.
+- **Permanent stat rewards are mandatory:** extends the display rule to maximum Life/Mana/ES, numeric percentage resistances, Charm Slots, Stun/Ailment Threshold and Mana Regeneration Rate choices, tattoo choices, flask-recovery choices and Kaom/Rakiata's Lesson. Item loot such as a resistance ring or 10%-quality ring stays optional. Tested in Helper helpers and Companion HTML; 855 tests.
 
 ## 1.0.1242 highlights (2026-12-25)
 

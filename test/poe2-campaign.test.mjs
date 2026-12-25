@@ -426,7 +426,8 @@ test('Act 1-3 permanent rewards, charm choices and Weapon Set points match the 1
   const candlemass = a1.zones.find((entry) => entry.name === 'Ogham Manor').guide.find((step) => /Candlemass/.test(step.title));
   assert.equal(candlemass.rewardText, "Candlemass' Essence: +20 maximum Life");
   assert.match(candlemass.direction, /Psalm of Madness at the Grotesque Altar/);
-  assert.match(candlemass.direction, /Right-click the Candlemass' Essence/);
+  assert.match(candlemass.direction, /Kill Candlemass/);
+  assert.match(candlemass.direction, /right-click her Essence/);
   const geonor = a1.zones.find((entry) => entry.name === 'Ogham Manor').guide.find((step) => /Count Geonor/.test(step.title));
   assert.match(geonor.title, /lowest floor/);
   assert.match(geonor.direction, /all three floors/);
