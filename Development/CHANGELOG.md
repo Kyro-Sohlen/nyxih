@@ -5,7 +5,22 @@
 - **Guide tracking:** generated stable IDs and runtime evidence on PoE2 guide steps; travel-only routes get `provenBy` from the resolved destination, Weapon Set point reward lines now parse and complete the matching step in the current area (`auto=true`). `#applyProofs` includes guide entries. Done guide steps are returned with `done`; minipanel shows them in place with a crossed-out `.is-done` line. No later-area or boss-kill assumptions.
 - **New-character Campaign Review bug:** `reviewUnlocked` now requires endgameSeen AND not being in a known campaign zone. A new character whose log has not yet identified it no longer inherits the previous character's review while at The Riverbank. `main.js` no longer overwrites it for campaign zones.
 - **Tests:** new campaign-guide-progress test (travel proof, no boss inference, Weapon Set points, review gating); 841/841 expected.
-- **Verification:** pending.
+- **Verification:** 841/841 tests; overlay 129; notes checker OK; diff clean.
+  Source smoke `SMOKE_OK` (96 captures, 0 errors, price 241/51 ms) on the clean
+  baseline (a first attempt against the user's saved `asd` build failed the
+  pre-existing smoke fixture check; no code regression). Installed smoke
+  `SMOKE_OK` (96 captures, 0 errors, price 398/73 ms). The user's current
+  snapshot was backed up and restored around both smoke runs; Kyro_V had no
+  log identity line yet at release time.
+- **Release record:** release commit **`2d3cec30`**; tag **`v1.0.1233`**; CI
+  run [51796615624](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51796615624)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1233>.
+  Assets: setup **192,430,395 bytes** SHA-512
+  `kfVhG7In04vtIcbDyzNUOPCam9PzhpFgFw8eaRWo8Z9poTNTFkkCUUUuHB5x1KCk7p8KHuFGmk51CbmuJ0WXBw==`
+  (matches latest.yml), portable **174,962,279 bytes**, blockmap **202,184**
+  bytes, latest.yml 348. Player-facing notes published.
+- **State:** installed 1.0.1233.0; restored the user's newest snapshot
+  (`weathered`, `showLens=false`); app running.
 
 ## Release 1.0.1232 — package Maxroll game lookup
 
