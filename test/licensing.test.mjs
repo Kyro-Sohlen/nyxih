@@ -102,6 +102,7 @@ test('Nyxih 1.0 licence, notices, privacy, security and release docs are present
   }
 
 const readme = read('README.md');
+assert.match(readme, /^## Status: 1\.0\.1236$/m);
 assert.match(readme, /^## Status: 1\.0\.1235$/m);
 assert.match(readme, /^## Status: 1\.0\.1234$/m);
 assert.match(readme, /^## Status: 1\.0\.1233$/m);
@@ -198,7 +199,8 @@ assert.match(readme, /^## Status: 1\.0\.1201$/m);
   assert.doesNotMatch(readme, /binary updates only ever \*notify\*|paste your `POESESSID`/i);
 
 const features = read('docs/FEATURES.md');
-assert.match(features, /current as of 1\.0\.1235/);
+assert.match(features, /current as of 1\.0\.1236/);
+assert.match(features, /## 1\.0\.1236 highlights/);
 assert.match(features, /## 1\.0\.1235 highlights/);
 assert.match(features, /## 1\.0\.1234 highlights/);
 assert.match(features, /## 1\.0\.1233 highlights/);
@@ -298,6 +300,7 @@ assert.match(features, /## 1\.0\.1208 highlights/);
   assert.match(features, /## 1\.0\.7 highlights/);
   assert.match(features, /## 1\.0\.6 highlights/);
   assert.match(read('Development/CHANGELOG.md'), /^## 1\.0\.29 - /m);
+  assert.match(read('Development/CHANGELOG.md'), /^## Release 1\.0\.1236 /m);
   assert.match(read('Development/CHANGELOG.md'), /^## Release 1\.0\.1235 /m);
   assert.match(read('Development/CHANGELOG.md'), /^## Release 1\.0\.1234 /m);
   assert.match(read('Development/CHANGELOG.md'), /^## Release 1\.0\.1233 /m);

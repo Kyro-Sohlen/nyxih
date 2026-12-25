@@ -1,5 +1,13 @@
 # Changelog
 
+## Release 1.0.1236 — distinct active vs completed Helper text
+
+- **Issue from Grelwood screenshot:** optional not-done and done rows both used `--muted`, so state looked the same apart from strike.
+- **Fix:** not-done `.tasks-text` now warm brass-tinted via `color-mix(72% --brass-bright, --title)`; optional not-done 64%; `.is-done` stays muted + line-through. Layout, size, content and auto/manual tracking unchanged.
+- **Live computed check:** not-done `Head to The Grim Tangle` color(srgb 0.783373 0.73851 0.564549) vs done rows rgb(145,149,150), done strikethrough.
+- **Tests:** helper-interactions adds color rule assertion; 846 expected.
+- **Verification:** pending.
+
 ## Release 1.0.1235 — Helper collapses in place + manual guide ticks
 
 - **Minimize semantics:** Helper minimize no longer unpins/hides the guide. It sets local `collapsed`, applies `.is-collapsed`, hides zone/act/tools/list, shows just `Nyxih Helper`, shrinks to measured header height (min 48), stays visible. The collapsed header is no-drag and clicking it reopens. A just-expanded timestamp suppresses the old double-click Companion action on reopen. Existing expanded double-click still opens Companion.

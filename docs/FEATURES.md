@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1235 (2026-12-25)
+**Status:** current as of 1.0.1236 (2026-12-25)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1236 highlights (2026-12-25)
+
+- **Helper step color states:** `.tasks-text` now uses `color-mix(in srgb, var(--brass-bright) 72%, var(--title))`; optional not-done steps use 64% brass; `.is-done .tasks-text` remains `var(--muted)` with line-through. This makes optional not-done steps visibly warmer/lighter than completed rows (computed in live Grelwood: not-done `color(srgb 0.783373 0.73851 0.564549)`, done `rgb(145, 149, 150)`).
+- **Tests:** helper interaction test now asserts the color rules.
 
 ## 1.0.1235 highlights (2026-12-25)
 

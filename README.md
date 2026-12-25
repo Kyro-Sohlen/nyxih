@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1236
+
+Released 2026-12-25.
+
+- **Clearer Helper step states:** not-done guide text now uses a lighter brass tint like the Nyxih Helper heading; completed lines stay muted and crossed out. Optional not-done steps get a slightly softer tint.
+
 ## Status: 1.0.1235
 
 Released 2026-12-25.

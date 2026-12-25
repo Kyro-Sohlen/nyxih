@@ -205,8 +205,8 @@ body {
 .tasks-item.is-optional .tasks-dot { opacity: .55; }
 .tasks-item.is-done .tasks-dot { opacity: .35; }
 .tasks-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.tasks-text { color: var(--text); }
-.tasks-item.is-optional .tasks-text { color: var(--muted); }
+.tasks-text { color: color-mix(in srgb, var(--brass-bright) 72%, var(--title)); }
+.tasks-item.is-optional .tasks-text { color: color-mix(in srgb, var(--brass-bright) 64%, var(--title)); }
 .tasks-item.is-done .tasks-text { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1.5px; }
 .tasks-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .tasks-optional {

@@ -25,3 +25,9 @@ test('every non-divider Helper step can be toggled manually and refreshes the re
   assert.match(tasks, /step\.done \? 'Click to mark not done' : 'Click to mark done'/);
   assert.match(styles, /\.tasks-item\[data-task-id\] \{ cursor: pointer; \}/);
 });
+
+test('not-done guide text is brass-tinted while done text stays muted and struck through', () => {
+  assert.match(styles, /\.tasks-text \{ color: color-mix\(in srgb, var\(--brass-bright\) 72%, var\(--title\)\); \}/);
+  assert.match(styles, /\.tasks-item\.is-optional \.tasks-text \{ color: color-mix\(in srgb, var\(--brass-bright\) 64%, var\(--title\)\); \}/);
+  assert.match(styles, /\.tasks-item\.is-done \.tasks-text \{ color: var\(--muted\); text-decoration: line-through;/);
+});
