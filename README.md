@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1245
+
+Released 2026-12-25.
+
+- **Trade Search layout fixed:** the Stat Filters block now lives in the left filter column with the other filter groups. Only the compact results header and Listings occupy the right column. All controls stay as in 1.0.1244: Search, Clear, Hide filters, Save search and Listings/count left; Live and Rapid Buy right.
+
 ## Status: 1.0.1244
 
 Released 2026-12-25.

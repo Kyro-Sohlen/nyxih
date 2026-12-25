@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1244 (2026-12-25)
+**Status:** current as of 1.0.1245 (2026-12-25)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1245 highlights (2026-12-25)
+
+- **Trade Search: combined filter column:** moved `#stat-filter-block` from `.stats-pane` into `.filters-pane` after `#filters-groups`, so stat filters sit beneath the other filter groups on the left, as in the user's original screenshot. `.stats-pane` now contains only the results header, activity strip and listings. Kept the 1.0.1244 single-line results header (left actions + count; right Live/Rapid Buy), 24px Companion X, and removed Layout/Price/Open-on-site controls. Source smoke screenshot confirms the combined column.
 
 ## 1.0.1244 highlights (2026-12-25)
 

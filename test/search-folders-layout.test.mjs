@@ -54,7 +54,12 @@ test('Trade Search keeps the single stat-filter layout without a Layout toggle',
   assert.doesNotMatch(html, /trade-layout-toggle|trade-layout-btn/);
   assert.match(html, /id="filters-groups"/);
   assert.match(html, /id="stat-filter-block"/);
-  assert.match(html, /id="stat-filter-block"[\s\S]*?id="selected-stats"[\s\S]*?<\/div>\s*<\/div>\s*<div class="results-head"/);
+  const filtersStart = html.indexOf('<aside class="filters-pane" id="filters-pane">');
+  const statsStart = html.indexOf('<section class="stats-pane">');
+  assert.ok(filtersStart > 0 && statsStart > filtersStart);
+  const filtersHtml = html.slice(filtersStart, statsStart);
+  assert.match(filtersHtml, /id="filters-groups"[\s\S]*?id="stat-filter-block"[\s\S]*?id="selected-stats"/);
+  assert.doesNotMatch(html.slice(statsStart, html.indexOf('</section>', statsStart)), /id="stat-filter-block"/);
 
   assert.doesNotMatch(source, /normalizeTradeLayout|applyTradeLayout|state\.tradeLayout/);
   assert.doesNotMatch(source, /trade-layout-toggle/);

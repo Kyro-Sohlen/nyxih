@@ -1,5 +1,11 @@
 # Changelog
 
+## Release 1.0.1245 — stat filters with the other filters; compact header beside Listings
+
+- **Reported after 1.0.1244:** the additional Stat Filters block was still above Listings on the right. Moved `#stat-filter-block` into the left `#filters-pane` after `#filters-groups` so they sit together below the regular filter groups; the right `.stats-pane` now has only the results header, activity/live strip and listings.
+- **Kept:** the 1.0.1244 one-line header (Search / Clear / Hide filters / Save search / Listings + count left; Live / Rapid Buy right), no Layout/Price/Open on site buttons, the smaller 24px Companion X, and Inset relic source guidance. `Hide filters` still collapses only the stat-filter block. Layout test now asserts DOM containment directly.
+- **Tests:** 855/855, overlay 129, data valid; source smoke `SMOKE_OK` and `.smoke/nyxih-search-card.png` confirms the filters in the left column with compact header/results on the right. Verification pending installed smoke/CI.
+
 ## Release 1.0.1244 — Trade Search one-line header, smaller Companion X, relic sources
 
 - **Trade Search controls (reported with screenshot):** removed Layout, Price and Open on site buttons plus the league suffix from the listings count. The single results header now has Search → Clear → Hide filters → separator → Save search → separator → Listings + `N found · N travel-ready` on the left; Live and Rapid Buy stay right-aligned. Removed the old two-row `trade-toolbar`, layout-stacked state/code and its auto-collapse exception; the settings field remains inert for compatibility. Per-listing price sorting remains; only the toolbar Price control was removed. `clear-ignored` stays next to the count when visible.
