@@ -226,6 +226,49 @@ test('Mobalytics guides import as PoB builds for both games, including profile-b
   assert.equal(poe1.name, 'PoE1 guide');
 });
 
+test('Mobalytics profile-by-slug build URLs use the author-aware lookup', async () => {
+  const url = 'https://mobalytics.gg/poe-2/profile/787prada/builds/1-0-the-infinite-eclipse-reapers-touch-assassin-end-game-build-guide';
+  const ref = parseMobalyticsUrl(url);
+  assert.deepEqual(ref, {
+    game: 'poe2',
+    kind: 'profileSlug',
+    slug: '1-0-the-infinite-eclipse-reapers-touch-assassin-end-game-build-guide',
+    author: '787prada',
+    url
+  });
+  const xml = xmlWith();
+  const code = zlib.deflateSync(Buffer.from(xml, 'utf8')).toString('base64url');
+  const prepared = await decodePobInput(url, {
+    async fetchImpl(endpoint, options) {
+      assert.equal(endpoint, 'https://mobalytics.gg/api/poe-2/v1/graphql/query');
+      const body = JSON.parse(options.body);
+      if (body.operationName !== 'NyxihMobalyticsBuild') throw new Error('not the document lookup');
+      assert.match(body.query, /NgfUserGeneratedDocumentInputBySlugifiedName!/);
+      assert.match(body.query, /userGeneratedDocumentBySlugifiedName/);
+      assert.deepEqual(body.variables, {
+        input: {
+          slugifiedName: '1-0-the-infinite-eclipse-reapers-touch-assassin-end-game-build-guide',
+          authorProfileName: '787prada'
+        }
+      });
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          data: { poe2: { documents: { userGeneratedDocumentBySlugifiedName: {
+            error: null,
+            data: { id: '3f5e14c9-de44-40a3-9ad8-95cf57ab6f2c', data: { name: 'Infinite Eclipse Assassin', pobCode: code } }
+          } } } }
+        })
+      };
+    }
+  });
+  assert.equal(prepared.ok, true);
+  assert.equal(prepared.source, 'mobalytics');
+  assert.equal(prepared.name, 'Infinite Eclipse Assassin');
+  assert.equal(prepared.game, 'poe2');
+});
+
 test('PoB gem details synthesize the clipboard shape used by the gem price checker', () => {
   const text = gemItemText({
     name: 'Brutality II',

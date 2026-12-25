@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1247
+
+Released 2026-12-25.
+
+- **Mobalytics profile build links fixed:** URLs of the form `/poe-2/profile/<author>/builds/<slug>` (and the PoE 1 counterpart) now use Mobalytics’ author-aware `userGeneratedDocumentBySlugifiedName` lookup instead of the featured-build slug query. This fixes the false “could not open that build” message for profile guides and imports their native build variants.
+
 ## Status: 1.0.1246
 
 Released 2026-12-25.

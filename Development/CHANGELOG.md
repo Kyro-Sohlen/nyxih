@@ -1,5 +1,12 @@
 # Changelog
 
+## Release 1.0.1247 — Mobalytics profile build URLs
+
+- **Reported:** importer said “Mobalytics could not open that build. It may be private or removed.” for a live `/poe-2/profile/787prada/builds/1-0-the-infinite-eclipse-reapers-touch-assassin-end-game-build-guide` link.
+- **Root cause:** `parseMobalyticsUrl` treated `/profile/<author>/builds/<slug>` the same as a featured `/builds/<slug>` and sent `userGeneratedDocumentBySlug(input:{slug,type:"builds"})`. Live API returns `NOT_FOUND` for that field with this URL although the page is public. Profile slugs need the author-aware field `userGeneratedDocumentBySlugifiedName` and input type `NgfUserGeneratedDocumentInputBySlugifiedName!` with `{ slugifiedName, authorProfileName }`.
+- **Fix:** parser now returns `{kind:'profileSlug',slug,author}` for profile slug URLs; `mobalyticsDocumentLookup` selects the correct field/input type/variables and response field for id, featured slug and profile slug. Existing profile-by-id and featured-build paths unchanged. After lookup the existing `pobCode` or native buildVariants/exportToGame + guide-notes pipeline runs; live probe returned native format, id `3f5e14c9-de44-40a3-9ad8-95cf57ab6f2c`, 23,787-byte XML, 15,000 chars notes, expected name.
+- **Tests:** new profile-by-slug regression in `test/pob-import.test.mjs` asserts parsed author/kind and request input type/field/variables; existing Mobalytics import/native suites pass. Live fetch checked against the actual build. Full gates/source smoke/CI/installed smoke pending.
+
 ## Release 1.0.1246 — filters stay visible; Search and Clear move to filter-column footer
 
 - **Reported after 1.0.1245:** all filters are now visible together, so the Hide/Show filters button is no longer needed. Removed `toggle-filters`, `setFiltersCollapsed`, the `filters-collapsed` CSS/state, and the `keepFiltersOpen` option; searches and imports no longer auto-hide the stat filters.

@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1246 (2026-12-25)
+**Status:** current as of 1.0.1247 (2026-12-25)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1247 highlights (2026-12-25)
+
+- **Mobalytics profile-slug import:** a live `/poe-2/profile/787prada/builds/1-0-the-infinite-eclipse-reapers-touch-assassin-end-game-build-guide` URL returned NOT_FOUND from the featured `userGeneratedDocumentBySlug` query even though the page exists. `parseMobalyticsUrl` now records `kind: 'profileSlug'` plus author; lookup uses `userGeneratedDocumentBySlugifiedName` with `NgfUserGeneratedDocumentInputBySlugifiedName!` and `{ slugifiedName, authorProfileName }`, then handles `pobCode` or the native `buildVariants` fallback with the returned document id. Public `/builds/<slug>` and profile-by-id paths stay unchanged.
+- **Verified live:** reported build returned id `3f5e14c9-de44-40a3-9ad8-95cf57ab6f2c`, native format, name `[1.0] THE INFINITE ECLIPSE REAPERS TOUCH ASSASSIN (END GAME BUILD GUIDE)`, 23,787-byte XML and 15,000 chars of guide notes; new mock regression asserts author-aware query/variables.
 
 ## 1.0.1246 highlights (2026-12-25)
 

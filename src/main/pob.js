@@ -176,23 +176,48 @@ function parseMobalyticsUrl(input) {
     : gamePath === 'poe-2' || gamePath === 'poe2' ? 'poe2' : '';
   if (!game) return null;
   let key = '';
+  let author = '';
   if (parts[1] === 'builds' && parts[2]) key = parts[2];
-  else if (parts[1] === 'profile' && parts[3] === 'builds' && parts[4]) key = parts[4];
+  else if (parts[1] === 'profile' && parts[3] === 'builds' && parts[4]) {
+    author = parts[2];
+    key = parts[4];
+  }
   if (!key) return null;
   if (MOBALYTICS_UUID.test(key)) {
     return { game, kind: 'id', id: key.toLowerCase(), url: url.href };
   }
   if (!/^[A-Za-z0-9][A-Za-z0-9_-]{0,150}$/.test(key)) return null;
+  if (author && !/^[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$/.test(author)) return null;
+  if (author) return { game, kind: 'profileSlug', slug: key, author, url: url.href };
   return { game, kind: 'slug', slug: key, url: url.href };
+}
+
+function mobalyticsDocumentLookup(ref) {
+  if (ref.kind === 'id') {
+    return {
+      field: 'userGeneratedDocumentById',
+      inputType: `${ref.game === 'poe1' ? 'Poe' : 'Poe2'}UserGeneratedDocumentInputById!`,
+      input: { id: ref.id }
+    };
+  }
+  if (ref.kind === 'profileSlug') {
+    return {
+      field: 'userGeneratedDocumentBySlugifiedName',
+      inputType: 'NgfUserGeneratedDocumentInputBySlugifiedName!',
+      input: { slugifiedName: ref.slug, authorProfileName: ref.author }
+    };
+  }
+  return {
+    field: 'userGeneratedDocumentBySlug',
+    inputType: `${ref.game === 'poe1' ? 'Poe' : 'Poe2'}UserGeneratedDocumentInputBySlug!`,
+    input: { slug: ref.slug, type: 'builds' }
+  };
 }
 
 function mobalyticsDocumentRequest(ref) {
   const root = ref.game === 'poe1' ? 'poe' : 'poe2';
   const type = ref.game === 'poe1' ? 'PoeUserGeneratedDocument' : 'Poe2UserGeneratedDocument';
-  const inputType = ref.game === 'poe1' ? 'PoeUserGeneratedDocumentInputBy' : 'Poe2UserGeneratedDocumentInputBy';
-  const field = ref.kind === 'id' ? 'userGeneratedDocumentById' : 'userGeneratedDocumentBySlug';
-  const input = ref.kind === 'id' ? { id: ref.id } : { slug: ref.slug, type: 'builds' };
-  const inputTypeName = `${inputType}${ref.kind === 'id' ? 'Id' : 'Slug'}!`;
+  const { field, inputType: inputTypeName, input } = mobalyticsDocumentLookup(ref);
   const query =
     `query NyxihMobalyticsBuild($input: ${inputTypeName}) { ` +
     `${root} { documents { ${field}(input: $input) { error errorMessage ` +
@@ -225,7 +250,7 @@ async function fetchMobalyticsPob(ref, { fetchImpl = globalThis.fetch } = {}) {
     if (Array.isArray(payload?.errors) && payload.errors.length) {
       return { ok: false, message: `Mobalytics could not return that build: ${payload.errors[0]?.message || 'GraphQL error'}` };
     }
-    const field = ref.kind === 'id' ? 'userGeneratedDocumentById' : 'userGeneratedDocumentBySlug';
+    const { field } = mobalyticsDocumentLookup(ref);
     const container = payload?.data?.[ref.game === 'poe1' ? 'poe' : 'poe2']?.documents?.[field];
     if (!container || container.error) {
       return { ok: false, message: 'Mobalytics could not open that build. It may be private or removed.' };
