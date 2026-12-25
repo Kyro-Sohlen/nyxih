@@ -20,7 +20,7 @@ const {
   listingSearchQuery
 } = require('./trade/client');
 const { getItemIntelligence } = require('./trade/intelligence');
-const { decodePobInput, gemItemText, preparePobItemText } = require('./pob');
+const { decodePobInput, gemItemText, preparePobItemText, pobItemDetails } = require('./pob');
 const { resolveBuildIcons } = require('./build-icons');
 const { gemInfo, passiveTree, treeArt } = require('./pob-data');
 const {
@@ -293,6 +293,11 @@ function registerIpc(ctx) {
     } catch {
       return { ok: true, icons: new Array(items.length).fill(null) };
     }
+  });
+
+  ipcMain.handle('nyxih:pob:item-details', (_event, payload = {}) => {
+    const game = payload.game === 'poe1' ? 'poe1' : 'poe2';
+    return { ok: true, details: pobItemDetails(payload.items, game) };
   });
 
   ipcMain.handle('nyxih:pob:gem-info', (_event, payload = {}) => gemInfo(payload.game));

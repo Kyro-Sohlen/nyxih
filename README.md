@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1249
+
+Released 2026-12-26.
+
+- **Builds item previews now use the complete Trade/Price Check item format:** item-class tag, properties and base stats, requirements, item level when present, implicit and explicit modifiers, and DPS stats. Missing structural fields in Mobalytics imports are filled from shipped base-item metadata — e.g. Plate Piercer becomes a Dagger with Physical Damage, Crit, Attacks per Second, requirements and DPS instead of just a title and mod list.
+- **Guide commentary is discarded:** long build comments in a PoB item block are not item information and no longer appear in the tooltip. Only real item properties and modifiers are shown.
+
 ## Status: 1.0.1248
 
 Released 2026-12-26.

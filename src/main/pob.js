@@ -50,6 +50,7 @@ const LOCAL_CLASS_ALIASES = {
   'Two Hand Axe': 'Two Hand Axes'
 };
 const baseClassMaps = new Map();
+const baseDetailMaps = new Map();
 
 function parsePobbSlug(input) {
   let url;
@@ -916,6 +917,36 @@ function inferPobItemClass(raw, game = 'poe2') {
   return LOCAL_CLASS_ALIASES[local] || normalizeClass(local);
 }
 
+/** Compact base-item metadata (class, base stats, requirements) for Builds previews. */
+function baseDetailMap(game = 'poe2') {
+  const normalizedGame = game === 'poe1' ? 'poe1' : 'poe2';
+  if (baseDetailMaps.has(normalizedGame)) return baseDetailMaps.get(normalizedGame);
+  let map = new Map();
+  try {
+    const file = path.join(__dirname, '..', '..', 'data', normalizedGame, 'base-details.json');
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    map = new Map(Object.entries(data));
+  } catch {
+    /* Older/custom data installs simply get the fields present in the item text. */
+  }
+  baseDetailMaps.set(normalizedGame, map);
+  return map;
+}
+
+function pobItemDetails(items = [], game = 'poe2') {
+  const map = baseDetailMap(game);
+  return (Array.isArray(items) ? items : []).slice(0, 80).map((item) => {
+    const key = String(item?.baseType || item?.name || '').trim().toLowerCase();
+    const detail = key ? map.get(key) : null;
+    if (!detail) return null;
+    return {
+      itemClass: detail.c || '',
+      properties: detail.p || {},
+      requirements: detail.r || {}
+    };
+  });
+}
+
 /**
  * Prepare a PoB item block for the existing price-check parser. Implicits: N
  * is PoB bookkeeping, not a trade modifier. The raw item on screen/copy is not
@@ -991,5 +1022,6 @@ module.exports = {
   decodePobInput,
   gemItemText,
   inferPobItemClass,
-  preparePobItemText
+  preparePobItemText,
+  pobItemDetails
 };

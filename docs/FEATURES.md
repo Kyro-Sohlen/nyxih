@@ -1,14 +1,19 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1248 (2026-12-26)
+**Status:** current as of 1.0.1249 (2026-12-26)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
 
+## 1.0.1249 highlights (2026-12-26)
+
+- **Corrected Builds item previews:** 1.0.1248’s first pass rendered only the title and raw mod list and put build-guide commentary in `.ggg-description`. 1.0.1249 removes that commentary entirely and supplies the complete listing fields to the shared Price Check renderer. Plate Piercer now shows `Dagger`, Physical Damage 78–153, Cold Damage 40–62, Critical Hit Chance 22.05%, Attacks per Second 2.21, Level 75 / 94 Dex / 74 Int requirements and DPS 368; Reckoner Jacket derives Evasion/ES, requirements and stats. Explicit raw values are still preferred when present; missing Mobalytics structural fields are filled from `data/<game>/base-details.json` via new `nyxih:pob:item-details` IPC.
+- **Format:** shared `.price-detail-ggg` now gets the same class tag/property/meta/modifier/stats sections as Trade and Price Check. Builds still omits seller price and affix-tier labels because those are not in PoB imports. Smoke capture `nyxih-builds-item-tooltip.png` now shows Mjölner as One Hand Mace with properties, requirements, implicit/explicit mods and DPS.
+
 ## 1.0.1248 highlights (2026-12-26)
 
-- **Builds item previews share Trade/Price Check rendering:** new `build-item-preview.js` converts a PoB raw item to the listing subset consumed by the exported `gggListingDetailHtml` (Price Check). Builds loads `search-card.js` and `search-ggg.css`, tags the popup `pb-ggg-tip`, and replaces the old bespoke `artTooltipHtml`. PoB formatting `<b>`, `<u>`, `<rgb(...)>`, `{}` becomes clean text; real implicit/explicit mods stay in `.ggg-mods`; trailing guide prose moves to `.ggg-description`; properties/requirements/item level/rarity framing are retained.
+- **Builds item previews share Trade/Price Check rendering:** new `build-item-preview.js` converts a PoB raw item to the listing subset consumed by the exported `gggListingDetailHtml` (Price Check). Builds loads `search-card.js` and `search-ggg.css`, tags the popup `pb-ggg-tip`, and replaces the old bespoke `artTooltipHtml`. PoB formatting `<b>`, `<u>`, `<rgb(...)>`, `{}` becomes clean text; real implicit/explicit mods stay in `.ggg-mods`; trailing guide prose was moved to `.ggg-description` in this release, then removed as non-item information in 1.0.1249; properties/requirements/item level/rarity framing are retained.
 - **Layout:** shared `.price-detail-ggg` sits inside a dark rarity-accented frame with the same typography/colours; old Builds tooltip CSS remains for gem/tree tips but art hover uses the shared panel. New smoke capture `nyxih-builds-item-tooltip.png` verified the framed GGG tooltip. New tests cover Reckoner markup, properties, annotated crafted affix, shared imports/renderer.
 
 ## 1.0.1247 highlights (2026-12-25)

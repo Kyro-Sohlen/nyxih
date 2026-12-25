@@ -1,5 +1,13 @@
 # Changelog
 
+## Release 1.0.1249 — Builds item panels get the complete listing structure
+
+- **Correction to 1.0.1248:** its first Builds tooltip showed only name + raw modifier text and rendered PoB guide commentary as a large description. User correctly rejected both: build-guide commentary is not item information, and a title+mod list is not the Trade/Price Check panel.
+- **Correct behavior:** discard commentary entirely; give `gggListingDetailHtml` a full listing. New optional base metadata fills fields missing from Mobalytics-native imports: item class tag (`Dagger`, `One Hand Mace`, etc.), weapon/defence properties, requirements. Raw properties/requirements/item level are still preferred when the PoB block contains them. Local implicit/explicit modifiers stay colored; weapon DPS/PDPS/EDPS computed from resulting properties; tags/properties/meta/stat rows now match the shared Price Check panel. No seller price or affix-tier labels (not available from PoB raw item text).
+- **Metadata:** `scripts/build-base-class-map.mjs` now also builds compact shipped `data/poe1/base-details.json` (973 bases, 153,702 B) and `data/poe2/base-details.json` (2,507 bases, 358,832 B) with class + base properties + requirements. `pob.js` export `pobItemDetails`, `nyxih:pob:item-details` IPC/preload `pobItemDetails`, Builds `artDetailCache`/`hydrateArtDetails` and `artTooltipHtml(entry, baseDetail)`.
+- **Worked example:** Mobalytics Plate Piercer raw (no property lines) now renders Dagger; Physical Damage 78–153, Cold Damage 40–62, Critical Hit Chance 22.05%, Attacks per Second 2.21; Level 75, 94 Dex, 74 Int; DPS 368 (PDPS 255.3, EDPS 112.7); its six real mods only, zero `ALERT ALERT` commentary. Reckoner Jacket derives Evasion 998 / ES 307 and Level 61 / 62 Dex / 62 Int. Smoke Mjölner capture shows One Hand Mace properties/requirements/DPS too.
+- **Verification so far:** **861/861 tests**, overlay audit129, data valid, source smoke `SMOKE_OK` (97 captures, 0 renderer errors, price 273/67 ms, library saved2/restored2); screenshot inspected. Snapshot restored. Release/CI/installed smoke pending.
+
 ## Release 1.0.1248 — Builds gear previews use the shared GGG renderer
 
 - **Reported with Reckoner Jacket screenshot:** Builds gear tooltips showed literal `<b>`, `<rgb(...)>`, `{...}` markup and long guide prose inside the custom PB panel instead of the nicer Trade/Price Check tooltip style.
