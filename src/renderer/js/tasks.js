@@ -53,7 +53,7 @@ function updateHeader(zone, steps = []) {
 
 function rewardTags(step) {
   const bits = [];
-  if (step.optional) bits.push('<span class="tasks-optional">optional</span>');
+  if (isOptionalStep(step)) bits.push('<span class="tasks-optional">optional</span>');
   if (step.direction) bits.push(`<span class="tasks-direction">${esc(step.direction)}</span>`);
   for (const reward of String(step.rewardText || '').split('·').map((value) => value.trim()).filter(Boolean)) {
     bits.push(`<span class="tasks-reward ${rewardClass(reward)}">${esc(reward)}</span>`);
@@ -61,9 +61,41 @@ function rewardTags(step) {
   return bits.join('');
 }
 
+function withoutUncutSpiritGems(text) {
+  return String(text || '').replace(/\buncut\s+spirit\s+gems?\b/gi, '');
+}
+
+// These rewards improve the character permanently, so an `optional` data flag
+// must not tone them down. Generators often mark quests side content even when
+// they award Spirit or skill points.
+function isPermanentProgress(text) {
+  const value = String(text || '');
+  return (
+    /\b(?:passive\s+)?skill\s+points?\b/i.test(value) ||
+    /\bweapon\s+set\s+points?\b/i.test(value) ||
+    /\bascendan(?:cy|t)\b/i.test(value) ||
+    /\brespec\s+points?\b/i.test(value) ||
+    /\bbook of (?:skill|speciali[sz]ation)\b/i.test(value) ||
+    /\bspirit\b/i.test(withoutUncutSpiritGems(value))
+  );
+}
+
+function isOptionalStep(step) {
+  return Boolean(step.optional) && !isPermanentProgress(step.rewardText);
+}
+
 function rewardClass(reward) {
-  if (/passive/i.test(reward)) return 'is-passive';
-  if (/spirit/i.test(reward)) return 'is-spirit';
+  if (/\bspirit\b/i.test(withoutUncutSpiritGems(reward))) return 'is-spirit';
+  if (
+    /\b(?:passive\s+)?skill\s+points?\b/i.test(reward) ||
+    /\bweapon\s+set\s+points?\b/i.test(reward) ||
+    /\bascendan(?:cy|t)\b/i.test(reward) ||
+    /\brespec\s+points?\b/i.test(reward) ||
+    /\bbook of (?:skill|speciali[sz]ation)\b/i.test(reward) ||
+    /\bpassive\b/i.test(reward)
+  ) {
+    return 'is-passive';
+  }
   return '';
 }
 
@@ -136,7 +168,7 @@ function render() {
             return `<li class="tasks-divider"><span></span><em>${esc(step.title || '')}</em><span></span></li>`;
           }
           const tags = rewardTags(step);
-          const classes = ['tasks-item', step.optional ? 'is-optional' : '', step.done ? 'is-done' : '']
+          const classes = ['tasks-item', isOptionalStep(step) ? 'is-optional' : '', step.done ? 'is-done' : '']
             .filter(Boolean)
             .join(' ');
           const taskId = step.id ? ` data-task-id="${esc(step.id)}"` : '';

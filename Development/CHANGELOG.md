@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — Spirit and point rewards are mandatory
+
+- **Reported:** Ogham Farmlands showed `OPTIONAL` on “Look for Lost Lute — 2 Weapon Set points”; Spirit and point rewards are permanent progression, not optional. Uncut gems and other loot remain optional.
+- **Renderer rule (Helper + Companion):** guide steps with reward text for passive skill points, Weapon Set points, Ascendancy points, respec points, books of Skill/Specialisation, or actual Spirit no longer get the optional badge/muted optional state. `Uncut Spirit Gem` is excluded from the Spirit check so it stays optional and neutral.
+- **Colors:** points now use the existing gold emphasis (`is-passive` also covers Skill/Weapon Set/Ascendancy/respec point rewards); actual Spirit stays blue. Uncut Spirit Gems no longer turn blue.
+- **Also covered:** PoE1 optional trial/skill/lab/respec objectives stop showing `optional`; their objective-type label remains. Source-data flags are unchanged; display is intentionally derived.
+- **Tests:** new guide-reward-semantics suite (pure Helper helpers + rendered Companion HTML + objectives); 855/855 tests, overlay129, data valid, source smoke `SMOKE_OK` (96 shots, 0 errors; actual Helper capture shows points gold without OPTIONAL, Uncut skill gem still OPTIONAL), snapshot restored. No release or tag: staged for the next batch per user preference.
+
 ## Release 1.0.1241 — two-game guide research batch
 
 This is the batched patch after 1.0.1240. It folds in the remaining Finn quick-tip fix (the previous unpublished 1.0.1241 attempt was cancelled and not tagged) plus the verified findings from the 2026-12-25 PoE1/PoE2 source sweep.

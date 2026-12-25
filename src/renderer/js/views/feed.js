@@ -18,11 +18,54 @@ function objectiveMeta(objective, showZone = false) {
   const bits = [];
   if (objective.type && objective.type !== 'quest') bits.push(TYPE_LABEL[objective.type] || objective.type);
   if (objective.lab) bits.push(`${objective.lab} lab`);
-  if (objective.optional) bits.push('optional');
+  if (isOptionalObjective(objective)) bits.push('optional');
   if (showZone) {
     bits.unshift([objective.actName, objective.zone].filter(Boolean).join(' · '));
   }
   return bits.filter(Boolean).join(' · ');
+}
+
+function withoutUncutSpiritGems(text) {
+  return String(text || '').replace(/\buncut\s+spirit\s+gems?\b/gi, '');
+}
+
+// Mirror of the pinned Helper rule: Spirit and point rewards are permanent
+// progress, even when the source data calls the quest optional.
+function isPermanentProgress(text) {
+  const value = String(text || '');
+  return (
+    /\b(?:passive\s+)?skill\s+points?\b/i.test(value) ||
+    /\bweapon\s+set\s+points?\b/i.test(value) ||
+    /\bascendan(?:cy|t)\b/i.test(value) ||
+    /\brespec\s+points?\b/i.test(value) ||
+    /\bbook of (?:skill|speciali[sz]ation)\b/i.test(value) ||
+    /\bspirit\b/i.test(withoutUncutSpiritGems(value))
+  );
+}
+
+function isOptionalObjective(objective) {
+  if (!objective.optional) return false;
+  if (['skill', 'trial', 'lab', 'respec'].includes(objective.type)) return false;
+  return !isPermanentProgress(objective.text);
+}
+
+function isOptionalStep(step) {
+  return Boolean(step.optional) && !isPermanentProgress(step.rewardText);
+}
+
+function rewardClass(reward) {
+  if (/\bspirit\b/i.test(withoutUncutSpiritGems(reward))) return 'is-spirit';
+  if (
+    /\b(?:passive\s+)?skill\s+points?\b/i.test(reward) ||
+    /\bweapon\s+set\s+points?\b/i.test(reward) ||
+    /\bascendan(?:cy|t)\b/i.test(reward) ||
+    /\brespec\s+points?\b/i.test(reward) ||
+    /\bbook of (?:skill|speciali[sz]ation)\b/i.test(reward) ||
+    /\bpassive\b/i.test(reward)
+  ) {
+    return 'is-passive';
+  }
+  return '';
 }
 
 function objectiveLine(objective, { showZone = false } = {}) {
@@ -42,14 +85,14 @@ function guideStep(step) {
     return `<li class="guide-divider"><span></span><em>${esc(step.title || '')}</em><span></span></li>`;
   }
   const tags = [];
-  if (step.optional) tags.push('<span class="guide-optional">optional</span>');
+  if (isOptionalStep(step)) tags.push('<span class="guide-optional">optional</span>');
   if (step.direction) tags.push(`<span class="guide-direction">${esc(step.direction)}</span>`);
   for (const reward of String(step.rewardText || '').split('·').map((value) => value.trim()).filter(Boolean)) {
-    const kind = /passive/i.test(reward) ? 'is-passive' : /spirit/i.test(reward) ? 'is-spirit' : '';
+    const kind = rewardClass(reward);
     tags.push(`<span class="guide-reward ${kind}">${esc(reward)}</span>`);
   }
   return `
-    <li class="guide-objective ${step.optional ? 'is-optional' : ''}">
+    <li class="guide-objective ${isOptionalStep(step) ? 'is-optional' : ''}">
       <span class="guide-dot" aria-hidden="true"></span>
       <div class="guide-objective-body">
         <span class="guide-objective-text">${esc(step.title || 'Continue through the area')}</span>

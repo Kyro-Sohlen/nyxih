@@ -1315,7 +1315,7 @@ button.hero-status {
 }
 .mini-map-row .switch { flex: none; }
 
-/* Permanent reward emphasis: passive = gold, spirit = blue. */
+/* Permanent reward emphasis: skill/Weapon Set/passive/respec points = gold, actual Spirit = blue. */
 .guide-reward.is-passive {
   color: var(--guide-passive);
   font-weight: 700;

@@ -255,7 +255,7 @@ body {
 
 .tasks-count { display: none !important; }
 
-/* Permanent reward emphasis: passive = gold, spirit = blue. */
+/* Permanent reward emphasis: skill/Weapon Set/passive/respec points = gold, actual Spirit = blue. */
 .tasks-reward.is-passive {
   color: #ffd166;
   font-weight: 700;
