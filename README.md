@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1230
+
+Released 2026-12-25.
+
+- **Mobalytics guides without PoB codes:** if a PoE2 Mobalytics guide only exposes native Build Planner variants, Nyxih now fetches those variants and converts their passive trees, equipment text and skill/support gems into the normal build viewer. This fixes the Screamheart Whirling Viper guide — six progress variants, each with its own tree, items and gems. Native planner exports have no calculated stats, and Nyxih says so in the sidebar.
+
 ## Status: 1.0.1229
 
 Released 2026-12-25.

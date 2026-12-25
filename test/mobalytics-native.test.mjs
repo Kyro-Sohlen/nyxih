@@ -1,0 +1,95 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { DOMParser } from '@xmldom/xmldom';
+
+globalThis.DOMParser = DOMParser;
+const require = createRequire(import.meta.url);
+const { parsePobBuild } = await import('../src/renderer/js/pob-parser.js');
+const { buildNativeMobalyticsXml } = require('../src/main/mobalytics-native.js');
+const { parseMobalyticsUrl, fetchMobalyticsPob } = require('../src/main/pob.js');
+
+const variant = (name, extraPassives = []) => ({
+  id: 'default-variant',
+  export: {
+    ascendancy: 'Shadow2',
+    name,
+    passives: [{ id: 'attack_speed25' }, { id: 'attack_speed25' }, ...extraPassives.map((id) => ({ id }))],
+    inventory_slots: [
+      { inventory_id: 'Weapon1', additional_text: 'Glass Shank\n1. 50% increased Physical Damage\n2. 5% increased Attack Speed' },
+      { inventory_id: 'Helm1', unique_name: "Belmund's Bane" },
+      { inventory_id: 'Flask1', slot_x: 0, additional_text: 'Lesser Life Flask' },
+      { inventory_id: 'Charm1', slot_x: 0, additional_text: 'Sapphire Charm' }
+    ],
+    skills: [
+      { id: 'Metadata/Items/Gems/SkillGemWhirlingBlades', support_skills: [{ id: 'Metadata/Items/Gems/SupportGemBrutalityTwo' }] }
+    ]
+  },
+  skillGems: { gems: [{ activeSkill: { name: 'Whirling Blades', level: 5 }, subSkills: [{ gemSlug: 'brutality-ii' }] }] }
+});
+
+test('native Mobalytics exports convert into viewer presets with mapped passives, items and gems', () => {
+  const xml = buildNativeMobalyticsXml([
+    variant('⭐Mapping'),
+    variant('🔰Levels 1-21', ['attack_damage1', 'lightning42'])
+  ]);
+  const data = parsePobBuild(xml);
+  assert.equal(data.game, 'poe2');
+  assert.equal(data.build.className, 'Shadow');
+  assert.equal(data.build.ascendClassName, 'Infiltrator');
+  assert.deepEqual(Object.keys(data.build.stats), []);
+  assert.equal(data.itemSets.length, 2);
+  assert.equal(data.skillSets.length, 2);
+  assert.equal(data.treeSpecs.length, 2);
+  assert.equal(data.itemSets[0].title, '⭐Mapping');
+  assert.deepEqual(data.itemSets[0].slots.map((slot) => slot.name), ['Weapon 1', 'Helmet', 'Flask 1', 'Charm 1']);
+  assert.match(data.itemSets[0].slots[0].raw, /^Rarity: RARE\nGlass Shank\nGlass Shank\nImplicits: 0\n50% increased Physical Damage/m);
+  assert.match(data.itemSets[0].slots[1].raw, /^Rarity: UNIQUE\nBelmund's Bane/m);
+  assert.equal(data.treeSpecs[0].treeVersion, '1_0');
+  assert.equal(data.treeSpecs[0].nodeCount, 1, 'duplicate native passive entries are de-duplicated');
+  assert.equal(data.treeSpecs[0].nodeIds[0], 10364, 'attack_speed25 maps to its PoE2 node hash');
+  assert.equal(data.treeSpecs[1].nodeCount, 3);
+  const gems = data.skillSets[0].groups[0].gems;
+  assert.deepEqual(gems.map((gem) => gem.name), ['Whirling Blades', 'Brutality II']);
+  assert.deepEqual(gems.map((gem) => gem.support), [false, true]);
+  assert.equal(gems[0].level, 5);
+});
+
+test('a guide without top-level PoB code falls back to native exportToGame variants', async () => {
+  const calls = [];
+  const fetchImpl = async (_url, options) => {
+    const body = JSON.parse(options.body);
+    calls.push(body.operationName);
+    if (body.operationName === 'NyxihMobalyticsBuild') {
+      return { ok: true, status: 200, json: async () => ({ data: { poe2: { documents: { userGeneratedDocumentBySlug: {
+        error: null,
+        data: { id: 'doc-1', data: { name: 'Native guide', pobCode: null } }
+      } } } } }) };
+    }
+    if (body.operationName === 'NyxihMobalyticsNative') {
+      return { ok: true, status: 200, json: async () => ({ data: { poe2: { documents: { userGeneratedDocumentById: {
+        error: null,
+        data: { data: { buildVariants: { values: [
+          { id: '3', skillGems: { gems: [{ activeSkill: { name: 'Whirling Blades', level: 5 }, subSkills: [{ gemSlug: 'brutality-ii' }] }] } }
+        ] } } }
+      } } } } }) };
+    }
+    if (body.operationName === 'ExportBuild') {
+      const exportJson = variant('⭐Mapping').export;
+      return { ok: true, status: 200, json: async () => ({ data: { poe2: { documents: { userGeneratedDocumentById: {
+        error: null, data: { exportToGame: JSON.stringify(exportJson) }
+      } } } } }) };
+    }
+    throw new Error(`unexpected operation ${body.operationName}`);
+  };
+  const result = await fetchMobalyticsPob(parseMobalyticsUrl('https://mobalytics.gg/poe-2/builds/native-guide-without-code'), { fetchImpl });
+  assert.equal(result.ok, true);
+  assert.equal(result.format, 'mobalytics-native');
+  assert.equal(result.source, 'mobalytics');
+  assert.equal(result.game, 'poe2');
+  assert.equal(calls[0], 'NyxihMobalyticsBuild');
+  assert.equal(calls[1], 'NyxihMobalyticsNative');
+  assert.ok(calls.includes('ExportBuild'));
+  const data = parsePobBuild(result.xml);
+  assert.equal(data.treeSpecs[0].nodeIds[0], 10364);
+});

@@ -12,6 +12,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { normalizeClass } = require('./trade/categories');
 const { version: APP_VERSION } = require('../../package.json');
+const { buildNativeMobalyticsXml } = require('./mobalytics-native');
 
 const MAX_CODE_LENGTH = 2_500_000;
 const MAX_XML_LENGTH = 12_000_000;
@@ -176,6 +177,10 @@ async function fetchMobalyticsPob(ref, { fetchImpl = globalThis.fetch } = {}) {
     const data = doc?.data || {};
     const code = String(data.pobCode || '').trim();
     if (!code) {
+      if (ref.game === 'poe2' && doc?.id) {
+        const native = await fetchNativeMobalyticsBuild(doc.id, ref, data, fetchImpl);
+        if (native) return native;
+      }
       return { ok: false, message: 'This Mobalytics guide has no Path of Building export for its main build variant.' };
     }
     if (code.length > MAX_CODE_LENGTH) return { ok: false, message: 'The Mobalytics build code is too large.' };
@@ -190,6 +195,77 @@ async function fetchMobalyticsPob(ref, { fetchImpl = globalThis.fetch } = {}) {
     };
   } catch (error) {
     return { ok: false, message: `Could not fetch Mobalytics: ${error?.message || 'network error'}` };
+  }
+}
+
+/**
+ * Guides without a top-level PoB code can still expose native Build Planner
+ * variants. Each variant has an exportToGame JSON string. Convert those six
+ * progress variants into our PoB-shaped viewer XML (trees/items/gems only;
+ * the native planner has no calculated stats).
+ */
+async function fetchNativeMobalyticsBuild(documentId, ref, data, fetchImpl) {
+  const endpoint = `${MOBALYTICS_ORIGIN}/api/poe-2/v1/graphql/query`;
+  const headers = {
+    Accept: 'application/json',
+    'Content-Type': 'application/json',
+    'User-Agent': `Nyxih/${APP_VERSION} (Path of Exile companion; +https://github.com/Kyro-Sohlen/nyxih)`
+  };
+  const graphql = async (body) => {
+    const response = await fetchImpl(endpoint, { method: 'POST', headers, body: JSON.stringify(body) });
+    if (!response?.ok) throw new Error(`Mobalytics returned ${response?.status || 'no response'}`);
+    return response.json();
+  };
+  const variantQuery = `query NyxihMobalyticsNative($input: Poe2UserGeneratedDocumentInputById!) {
+  poe2 { documents { userGeneratedDocumentById(input: $input) {
+    error errorMessage
+    data { ... on Poe2UserGeneratedDocument { data { buildVariants { values { id
+      skillGems { gems { activeSkill { name level } subSkills { gemSlug } } }
+    } } } } }
+  } } }
+}`;
+  try {
+    const listing = await graphql({ operationName: 'NyxihMobalyticsNative', query: variantQuery, variables: { input: { id: documentId } } });
+    if (Array.isArray(listing?.errors) && listing.errors.length) return null;
+    const listed = listing?.data?.poe2?.documents?.userGeneratedDocumentById?.data?.data?.buildVariants?.values;
+    if (!Array.isArray(listed) || !listed.length) return null;
+    const exportQuery =
+      'query ExportBuild($input: Poe2UserGeneratedDocumentInputById!, $variantId: String!) { ' +
+      'poe2 { documents { userGeneratedDocumentById(input: $input) { error errorMessage data { exportToGame(variantId: $variantId) } } } } }';
+    const settled = await Promise.all(listed.map(async (variant) => {
+      try {
+        const result = await graphql({
+          operationName: 'ExportBuild',
+          query: exportQuery,
+          variables: { input: { id: documentId }, variantId: String(variant.id) }
+        });
+        const raw = result?.data?.poe2?.documents?.userGeneratedDocumentById?.data?.exportToGame;
+        if (!raw) return null;
+        const exported = typeof raw === 'string' ? JSON.parse(raw) : raw;
+        return {
+          id: String(variant.id),
+          export: exported,
+          skillGems: variant.skillGems || { gems: [] }
+        };
+      } catch {
+        return null;
+      }
+    }));
+    const variants = settled.filter(Boolean);
+    if (!variants.length) return null;
+    const xml = buildNativeMobalyticsXml(variants, { name: data?.name || '' });
+    if (xml.length > MAX_XML_LENGTH) return { ok: false, message: 'The Mobalytics native build is too large.' };
+    return {
+      ok: true,
+      xml,
+      format: 'mobalytics-native',
+      source: 'mobalytics',
+      url: ref.url,
+      name: typeof data?.name === 'string' ? data.name : '',
+      game: 'poe2'
+    };
+  } catch {
+    return null;
   }
 }
 

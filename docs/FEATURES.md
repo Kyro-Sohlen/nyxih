@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1229 (2026-12-25)
+**Status:** current as of 1.0.1230 (2026-12-25)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1230 highlights (2026-12-25)
+
+- **Mobalytics native Build Planner fallback:** when a PoE2 guide has `pobCode: null`, `fetchMobalyticsPob` now reads the document's `buildVariants` and calls `exportToGame(variantId)` for every variant. New `src/main/mobalytics-native.js` converts the native `{ascendancy, inventory_slots, passives, skills}` JSON into PoB-shaped XML consumed by the normal parser. Passives map through `data/poe2/mobalytics-native-meta.json` (5,459 PoE2 `stringId`→node-hash entries + 27 ascendancy codes, generated from PoB2 TreeData 1_0); items use their native text/unique definitions; gem labels/icons come from the guide's skillGems GraphQL data and bundled gem-info. No stats are fabricated — native exports don't include them, and the sidebar says so.
+- **Verified on Screamheart's guide:** six presets imported with names `⭐Mapping`, `🔰Levels 1-21`, `🔰Levels 22-32`, `🔰Levels 33-40`, `🔰41-Maps`, `💀Min/Max`. Each got its own ItemSet/SkillSet/TreeSpec; node counts 156/38/62/84/123/156 with zero missing hashes; items 17/13/14/15/15/17; skills 10/6/5/5/6/12 groups. Class Shadow, ascendancy Infiltrator, target tree 1_0.
 
 ## 1.0.1229 highlights (2026-12-25)
 

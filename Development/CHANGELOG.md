@@ -1,5 +1,12 @@
 # Changelog
 
+## Release 1.0.1230 — native Mobalytics Build Planner import fallback
+
+- **Guide with no PoB code (Screamheart Whirling Viper):** top-level `pobCode` is null; only six native Build Planner variants exist. Added PoE2 fallback `fetchNativeMobalyticsBuild` in `pob.js`: fetch ordered variant ids + skillGems via GraphQL, call `exportToGame(variantId)` for all six, and convert with new `src/main/mobalytics-native.js`.
+- **Conversion:** new generated `data/poe2/mobalytics-native-meta.json` maps all 5,459 passive stringIds to their PoE2 1_0 node hashes and 27 ascendancy codes to class/ascendancy names (from installed PoB2 TreeData). Native variants become matching ItemSet/SkillSet/TreeSpec entries (`⭐Mapping`, Levels 1-21/22-32/33-40/41-Maps, Min/Max): rare item text from `additional_text`, uniques from bundled unique definitions, skills from GraphQL names, supports from gemSlug→gem-info names. Tool generates PoB-shaped XML so the existing parser/UI handles rendering. No stats included — notes and sidebar state this.
+- **Live verified:** 50,133-byte XML; 6 presets; tree node counts 156/38/62/84/123/156 all mapped (0 missing hashes); item slots 17/13/14/15/15/17; skill groups 10/6/5/5/6/12; Shadow/Infiltrator.
+- **Tests:** new `test/mobalytics-native.test.mjs` covers converter output and the no-code fallback with a fake fetch; full run pending.
+
 ## Release 1.0.1229 — clickable listing price ordering
 
 - **Price unclickable:** listing `.ggg-price` was a plain div. Replaced with `<button class="ggg-price is-sortable ... " data-sort-key="price">`, with arrow and active/hover border. The generic data-sort-key handler now starts price sorts ascending (cheapest first), then toggles; header Price button still works. CSS button reset/hover/sorted added.
