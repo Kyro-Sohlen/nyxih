@@ -88,7 +88,8 @@ test('a guide without top-level PoB code falls back to native exportToGame varia
   assert.equal(result.source, 'mobalytics');
   assert.equal(result.game, 'poe2');
   assert.equal(calls[0], 'NyxihMobalyticsBuild');
-  assert.equal(calls[1], 'NyxihMobalyticsNative');
+  assert.equal(calls[1], 'Poe2UgNormalDocumentByIdQuery', 'the guide notes query is attempted after the document lookup');
+  assert.ok(calls.includes('NyxihMobalyticsNative'));
   assert.ok(calls.includes('ExportBuild'));
   const data = parsePobBuild(result.xml);
   assert.equal(data.treeSpecs[0].nodeIds[0], 10364);

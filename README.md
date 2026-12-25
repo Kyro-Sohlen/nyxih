@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1231
+
+Released 2026-12-25.
+
+- **Maxroll planner imports:** the `https://maxroll.gg/poe2/planner/<id>` share link now imports all its profiles (e.g. leveling phases, live setup, final form) as Tree/Items/Skills presets. Passive histories, equipment stats, runes/charms, skills, supports and guide notes are read from the embedded planner state.
+- **Written guide notes:** Mobalytics import now also pulls the authored guide text into the Notes tab (rich-text sections, variant descriptions, equipment/skills/passive notes); Maxroll planner notes (overview and per-profile notes) are included the same way.
+
 ## Status: 1.0.1230
 
 Released 2026-12-25.

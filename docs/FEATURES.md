@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1230 (2026-12-25)
+**Status:** current as of 1.0.1231 (2026-12-25)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1231 highlights (2026-12-25)
+
+- **Maxroll PoE2 planner URLs:** `parseMaxrollPlannerUrl` + `fetchMaxrollPlanner` in `pob.js`; fetch the planner page, parse `window.__remixContext.state.loaderData['poe2-planner-by-id'].profile`, and convert its embedded JSON via new `src/main/maxroll-native.js`. Supports all 5 profiles in `s66a8402` (1.LVL60-78, 2.LVL79+, 3.LVL90+, live setup, Final Form) with passives (history operations add/remove/weapon-set ids), 259-item table text rendered from `data/poe2/game/{base_items,mods,skill_gems,uniques}.min.json`, skill/support groups, and notes. Active preset follows `activeProfile`; Shadow/Assassin/level95 for s66a8402.
+- **Written guide text:** `src/main/rich-text-notes.js` flattens Slate rich text. Mobalytics now fetches `mobalytics-document.graphql` (full doc query) and `extractMobalyticsGuideNotes` collects authored rich-text widgets/variant descriptions/equipment, skill and passive notes; merged into build notes in `submitImport` and `updateBuildFromSource`. Maxroll notes come from `globalNotes` and each profile's `widgetNotes` (intro/passives/skills/equipment). `guideNotes` from decoder merges into `data.notes`; native Mobalytics notes also stay.
+- **Live checks:** Maxroll `s66a8402` converted to 70,797-char XML; 5 presets with 97/127/146/149/132 allocated nodes, 15/15/16/19/10 items and 9/8/10/9/8 skill groups; notes 5,060 chars; zero unresolved mod placeholders. Mobalytics Screamheart guide guideNotes = 18,406 chars after paragraph-flatten fix.
 
 ## 1.0.1230 highlights (2026-12-25)
 

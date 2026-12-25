@@ -1,5 +1,12 @@
 # Changelog
 
+## Release 1.0.1231 — Maxroll planner import + written guide notes
+
+- **Maxroll share links (`maxroll.gg/poe2/planner/<id>`):** the page embeds Remix loader data; `fetchMaxrollPlanner` parses it and `src/main/maxroll-native.js` converts all planner profiles to PoB-shaped viewer XML. Supports equipment variants, unique/rare/magic items rendered from bundled game base/mod data, socket gems via skill_gems, passive history (numbers plus add/remove/weapon-set operations), per-profile names/levels and activeProfile. No calculated stats are fabricated.
+- **Written guide content:** new `src/main/rich-text-notes.js` flattens Slate trees. Mobalytics guide text fetched through the full document query (`src/main/mobalytics-document.graphql`) and extracted from rich-text widgets, variant descriptions and equipment/skill/passive notes. Maxroll notes extracted from `globalNotes` and per-profile `widgetNotes`. Decoder returns `guideNotes`; Builds import/update merges it into `data.notes`.
+- **Live verified:** Maxroll `s66a8402` = 70,797-char XML; 5 profiles: title/level and allocated nodes 97/127/146/149/132 (all hashes exist); items 15/15/16/19/10; skill groups 9/8/10/9/8; notes 5,060 chars; unresolved range placeholders 0. Mobalytics Screamheart guide notes 18,406 chars; Poison Pathfinder guide notes 390 chars; notes merged. 838 tests expected.
+- **Verification:** pending.
+
 ## Release 1.0.1230 — native Mobalytics Build Planner import fallback
 
 - **Guide with no PoB code (Screamheart Whirling Viper):** top-level `pobCode` is null; only six native Build Planner variants exist. Added PoE2 fallback `fetchNativeMobalyticsBuild` in `pob.js`: fetch ordered variant ids + skillGems via GraphQL, call `exportToGame(variantId)` for all six, and convert with new `src/main/mobalytics-native.js`.

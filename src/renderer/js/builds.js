@@ -4407,6 +4407,14 @@ function setImportStatus(message, tone = '') {
   status.className = `pb-import-status${tone ? ` is-${tone}` : ''}`;
 }
 
+function mergeImportedGuideNotes(data, decoded) {
+  const guide = String(decoded?.guideNotes || '').trim();
+  if (!guide) return data;
+  const existing = String(data.notes || '').trim();
+  data.notes = existing ? `${existing}\n\n──────────\n\n${guide}` : guide;
+  return data;
+}
+
 async function submitImport() {
   const input = byId('pb-import-input');
   const nameInput = byId('pb-import-name');
@@ -4430,6 +4438,7 @@ async function submitImport() {
       decoded.format === 'solved' || decoded.solved
         ? parseSolvedExileBuild(decoded.solved, decoded.meta || null)
         : parsePobBuild(decoded.xml);
+    mergeImportedGuideNotes(data, decoded);
     if (!data.itemSets.length && !data.skillSets.length && !data.treeSpecs.length) {
       throw new Error('This build has no item, skill or passive-tree data.');
     }
@@ -4507,6 +4516,7 @@ async function updateBuildFromSource(button, { silent = false } = {}) {
       decoded.format === 'solved' || decoded.solved
         ? parseSolvedExileBuild(decoded.solved, decoded.meta || null)
         : parsePobBuild(decoded.xml);
+    mergeImportedGuideNotes(data, decoded);
     if (!data.itemSets.length && !data.skillSets.length && !data.treeSpecs.length) {
       throw new Error('The source returned no item, skill or passive-tree data.');
     }

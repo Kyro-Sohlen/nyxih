@@ -13,6 +13,8 @@ const path = require('node:path');
 const { normalizeClass } = require('./trade/categories');
 const { version: APP_VERSION } = require('../../package.json');
 const { buildNativeMobalyticsXml } = require('./mobalytics-native');
+const { convertMaxrollPlanner } = require('./maxroll-native');
+const { slateToText } = require('./rich-text-notes');
 
 const MAX_CODE_LENGTH = 2_500_000;
 const MAX_XML_LENGTH = 12_000_000;
@@ -99,7 +101,62 @@ function parsePoeNinjaUrl(input) {
 }
 
 const MOBALYTICS_ORIGIN = 'https://mobalytics.gg';
+const MAXROLL_ORIGIN = 'https://maxroll.gg';
 const MOBALYTICS_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function parseMaxrollPlannerUrl(input) {
+  let url;
+  try {
+    url = new URL(String(input || '').trim());
+  } catch {
+    return null;
+  }
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+  if (url.hostname !== 'maxroll.gg' && url.hostname !== 'www.maxroll.gg') return null;
+  const parts = url.pathname.split('/').filter(Boolean);
+  if (parts[0] !== 'poe2' || parts[1] !== 'planner' || !parts[2]) return null;
+  if (parts[2] === 'community-builds') return null;
+  if (!/^[A-Za-z0-9_-]{4,40}$/.test(parts[2])) return null;
+  return { game: 'poe2', id: parts[2], url: url.href };
+}
+
+async function fetchMaxrollPlanner(ref, { fetchImpl = globalThis.fetch } = {}) {
+  if (typeof fetchImpl !== 'function') {
+    return { ok: false, message: 'This app cannot fetch Maxroll planner links in this environment.' };
+  }
+  try {
+    const response = await fetchImpl(ref.url, {
+      headers: {
+        Accept: 'text/html,application/xhtml+xml',
+        'User-Agent': `Nyxih/${APP_VERSION} (Path of Exile companion; +https://github.com/Kyro-Sohlen/nyxih)`
+      }
+    });
+    if (!response || !response.ok) {
+      return { ok: false, message: `Maxroll returned ${response ? response.status : 'no response'} for that planner.` };
+    }
+    const html = await response.text();
+    const match = /window\.__remixContext\s*=\s*(\{[\s\S]*?\});\s*<\/script>/.exec(html);
+    if (!match) return { ok: false, message: 'Maxroll did not return readable planner data for that link.' };
+    const context = JSON.parse(match[1]);
+    const loader = context?.state?.loaderData || {};
+    const route = loader['poe2-planner-by-id'] || Object.values(loader).find((entry) => entry?.profile);
+    const profile = route?.profile;
+    if (!profile) return { ok: false, message: 'Maxroll could not find that planner. It may be private or removed.' };
+    const converted = convertMaxrollPlanner(profile);
+    if (converted.xml.length > MAX_XML_LENGTH) return { ok: false, message: 'The Maxroll planner build is too large.' };
+    return {
+      ok: true,
+      xml: converted.xml,
+      format: 'maxroll-native',
+      source: 'maxroll',
+      url: ref.url,
+      name: String(profile.name || ''),
+      game: 'poe2'
+    };
+  } catch (error) {
+    return { ok: false, message: `Could not fetch Maxroll planner: ${error?.message || 'network error'}` };
+  }
+}
 
 /** Accept public Mobalytics build guides for either game. */
 function parseMobalyticsUrl(input) {
@@ -175,11 +232,13 @@ async function fetchMobalyticsPob(ref, { fetchImpl = globalThis.fetch } = {}) {
     }
     const doc = container.data;
     const data = doc?.data || {};
+    const guideNotes =
+      ref.game === 'poe2' && doc?.id ? await fetchMobalyticsGuideNotes(doc.id, fetchImpl) : '';
     const code = String(data.pobCode || '').trim();
     if (!code) {
       if (ref.game === 'poe2' && doc?.id) {
         const native = await fetchNativeMobalyticsBuild(doc.id, ref, data, fetchImpl);
-        if (native) return native;
+        if (native) return { ...native, guideNotes };
       }
       return { ok: false, message: 'This Mobalytics guide has no Path of Building export for its main build variant.' };
     }
@@ -191,10 +250,73 @@ async function fetchMobalyticsPob(ref, { fetchImpl = globalThis.fetch } = {}) {
       source: 'mobalytics',
       url: ref.url,
       name: typeof data.name === 'string' ? data.name : '',
-      game: ref.game
+      game: ref.game,
+      guideNotes
     };
   } catch (error) {
     return { ok: false, message: `Could not fetch Mobalytics: ${error?.message || 'network error'}` };
+  }
+}
+
+/**
+ * Flatten the authored Mobalytics guide (rich text blocks, descriptions and
+ * variant notes) into plain text for the Builds Notes tab. The full document
+ * query is shipped next to this module because the content union is large.
+ */
+function extractMobalyticsGuideNotes(doc) {
+  const sections = [];
+  const seen = new Set();
+  const add = (title, root) => {
+    const text = slateToText(root);
+    if (!text) return;
+    const key = `${title}\u0000${text}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    sections.push(title ? `${title}\n${text}` : text);
+  };
+  const walk = (value, title) => {
+    if (!value || typeof value !== 'object') return;
+    if (Array.isArray(value)) {
+      for (const entry of value) walk(entry, title);
+      return;
+    }
+    if (value.root && Array.isArray(value.root.children)) {
+      add(title, value.root);
+      return;
+    }
+    const nextTitle = typeof value.title === 'string' && value.title.trim() ? value.title.trim() : title;
+    for (const [key, child] of Object.entries(value)) {
+      if (key === 'title' || key === '__typename' || key === 'id' || key === 'root') continue;
+      if (child && typeof child === 'object') walk(child, nextTitle);
+    }
+  };
+  walk(doc?.content || [], '');
+  return sections.join('\n\n').trim();
+}
+
+async function fetchMobalyticsGuideNotes(documentId, fetchImpl) {
+  try {
+    const query = fs.readFileSync(path.join(__dirname, 'mobalytics-document.graphql'), 'utf8');
+    const response = await fetchImpl(`${MOBALYTICS_ORIGIN}/api/poe-2/v1/graphql/query`, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        'User-Agent': `Nyxih/${APP_VERSION} (Path of Exile companion; +https://github.com/Kyro-Sohlen/nyxih)`
+      },
+      body: JSON.stringify({
+        operationName: 'Poe2UgNormalDocumentByIdQuery',
+        query,
+        variables: { input: { id: documentId } }
+      })
+    });
+    if (!response?.ok) return '';
+    const payload = await response.json();
+    const container = payload?.data?.game?.documents?.userGeneratedDocumentById;
+    if (!container || container.error || !container.data) return '';
+    return extractMobalyticsGuideNotes(container.data);
+  } catch {
+    return '';
   }
 }
 
@@ -611,6 +733,12 @@ async function decodePobInput(input, { fetchImpl = globalThis.fetch } = {}) {
     return { ok: false, message: 'Paste a public Mobalytics Path of Exile 1 or Path of Exile 2 build guide link.' };
   }
 
+  const maxrollRef = parseMaxrollPlannerUrl(text);
+  if (maxrollRef) return await fetchMaxrollPlanner(maxrollRef, { fetchImpl });
+  if (/^https?:\/\/(?:www\.)?maxroll\.gg(?:\/|$)/i.test(text)) {
+    return { ok: false, message: 'Paste a Maxroll Path of Exile 2 planner share link (…/poe2/planner/<id>).' };
+  }
+
   const slug = parsePobbSlug(text);
   if (slug) {
     if (typeof fetchImpl !== 'function') {
@@ -828,6 +956,9 @@ module.exports = {
   fetchPoeNinjaPob,
   parseMobalyticsUrl,
   fetchMobalyticsPob,
+  extractMobalyticsGuideNotes,
+  parseMaxrollPlannerUrl,
+  fetchMaxrollPlanner,
   decodePobCode,
   decodeSolvedCode,
   parseSolvedExileUrl,
