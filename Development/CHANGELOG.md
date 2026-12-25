@@ -6,7 +6,22 @@
 - **Manual marking:** every guide/objective row with an id is now a click target (cursor pointer, title "Click to mark done"); click toggles, calls campaignToggle then campaignState (IPC toggle returns only `{ok,done}`), re-renders with the crossed-out style. Click again to undo. Auto flags are cleared on undoing.
 - **Tracking unchanged in this release:** evidence-based automatic marks remain the 1.0.1233 set (travel destinations + exact Weapon Set point rewards); boss kills without a log signal stay manual.
 - **Tests:** new `test/helper-interactions.test.mjs`; full suite 845 expected.
-- **Verification:** pending.
+- **Verification:** 845/845 tests; overlay 129; release-notes checker OK; diff
+  clean. Live CDP source check: Helper 379→61 px collapsed (only `Nyxih Helper`
+  header; zone/list display none), click reopened 61→379 px. Clicked `Defeat
+  Beira`: before done false, after click done true with computed
+  `text-decoration: line-through` and title `Click to mark not done`; second
+  click returned to false. Source smoke `SMOKE_OK` (96 captures, 0 errors,
+  price 274/70 ms; library saved1/restored1). Installed smoke `SMOKE_OK` (96
+  captures, 0 errors, price 317/110 ms; library saved1/restored1). User snapshot
+  restored, `weathered`/`showLens=false`, app running.
+- **Release record:** release commit **`69dfae09`**; tag **`v1.0.1235`**; CI
+  run [51806419446](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51806419446)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1235>.
+  Assets: setup **192,431,912 bytes** SHA-512
+  `Or4tBCfFXKZ/SVByN9vba1G4Gp0H/b4LqaNRokCZxtP/9DjanhJZ89gEQg1yxk1RpA83Ka0vEgF2k2to6gGU5Q==`
+  (matches latest.yml), portable **174,964,875 bytes**, blockmap **202,009**
+  bytes, latest.yml 348. Player-facing notes published.
 
 ## Release 1.0.1234 — build rename/remove + stop smoke fixtures leaking
 
