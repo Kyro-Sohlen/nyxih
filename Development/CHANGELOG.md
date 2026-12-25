@@ -6,7 +6,18 @@
 - **Fix:** not-done `.tasks-text` now warm brass-tinted via `color-mix(72% --brass-bright, --title)`; optional not-done 64%; `.is-done` stays muted + line-through. Layout, size, content and auto/manual tracking unchanged.
 - **Live computed check:** not-done `Head to The Grim Tangle` color(srgb 0.783373 0.73851 0.564549) vs done rows rgb(145,149,150), done strikethrough.
 - **Tests:** helper-interactions adds color rule assertion; 846 expected.
-- **Verification:** pending.
+- **Verification:** 846/846 tests; overlay 129; release-notes checker OK; diff
+  clean. Source smoke `SMOKE_OK` (96 captures, 0 errors, price 264/69 ms;
+  library saved1/restored1). Installed smoke `SMOKE_OK` (96 captures, 0 errors,
+  price 304/84 ms; library saved1/restored1). Current Grelwood snapshot restored
+  (`weathered`, `showLens=false`), app running.
+- **Release record:** release commit **`6575d804`**; tag **`v1.0.1236`**; CI
+  run [51809168951](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51809168951)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1236>.
+  Assets: setup **192,432,048 bytes** SHA-512
+  `vd1s+SaLJVxORElWtDvznh+fpv3K8fdAFzKUKi5VFDb6swl0kodTvDa/F3WYaruLUtG7F8qVF9lkodOhw1d8Cg==`
+  (matches latest.yml), portable **174,967,265 bytes**, blockmap **202,038**
+  bytes, latest.yml 348. Player-facing notes published.
 
 ## Release 1.0.1235 — Helper collapses in place + manual guide ticks
 
