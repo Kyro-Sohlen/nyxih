@@ -7,7 +7,26 @@
 - **UI:** local builds in the Builds header now show Rename and Remove. Rename is inline (Enter saves, Escape cancels, trimmed max 80, persists); Remove asks confirmation. Source-folder PoB builds are untouched.
 - **Prevention:** smoke captures and restores the five build-library localStorage keys around its runtime.
 - **Tests:** new `test/build-library-actions.test.mjs`; full suite 843 expected. Live UI CDP tested rename to `asd renamed` and back, delete with confirm, restore asd and reload.
-- **Verification:** pending.
+- **Verification:** 843/843 tests; overlay 129; release-notes checker OK; diff
+  clean. Live CDP UI test renamed `asd` → `asd renamed` → back, removed with
+  confirmation, restored `asd`, reloaded and verified the picker. Source smoke
+  `SMOKE_OK` on the cleaned user state; final logs: library `saved 1`,
+  `restored after close 1`, 96 captures, 0 errors, price 304/69 ms. Installed
+  smoke `SMOKE_OK`: library `saved 1`, `restored after close 1`, 96 captures,
+  0 errors, price 313/108 ms. Smoke's first attempts exposed that companion
+  localStorage clearing did not reset the already-open Builds renderer; now
+  the Builds window clears+reloads and restores both windows after checks.
+- **Cleanup backup:** `.smoke/user-builds-before-cleanup-1234.json` (30 entries);
+  live library after cleanup: one `asd` (Maxroll link) entry selected.
+- **Release record:** release commit **`a0ed209d`**; tag **`v1.0.1234`**; CI
+  run [51803965641](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51803965641)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1234>.
+  Assets: setup **192,431,559 bytes** SHA-512
+  `OWdECV8Ayy6/TRXpGD9HX7xqGBCuRD5SIKxb/7ax8VOnsQWxseN5kKaO3ILhFKadJPIe9zO5V7083CQEmNY7Sw==`
+  (matches latest.yml), portable **174,960,728 bytes**, blockmap **202,074**
+  bytes, latest.yml 348. Player-facing notes published.
+- **State:** installed 1.0.1234.0; restored the cleaned user snapshot
+  (`weathered`, `showLens=false`); app running.
 
 ## Release 1.0.1233 — evidence-based guide completion + Campaign Review gating
 
