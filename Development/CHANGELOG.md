@@ -5,7 +5,15 @@
 - **Reported:** the Ogham Manor guide said only “Defeat Count Geonor”, so it didn’t tell the player to keep going down. Updated the step to “Keep descending to the lowest floor and defeat Count Geonor”, with direction: follow the stairs down through all three floors; the Arena lift on the lowest floor leads to the boss arena.
 - **Candlemass wording:** corrected to the user-confirmed action order: use the Psalm of Madness at the Grotesque Altar → kill Candlemass → right-click her Essence for permanent +20 maximum Life. The Essence is a real permanent stat reward, so this row no longer shows OPTIONAL.
 - **Permanent stat rule:** `isPermanentProgress` now also catches maximum Life/Mana/Energy Shield, numeric percentage resistances, Charm Slot, Stun/Ailment Threshold, Mana Regeneration Rate, Tattoo choices, Kaom/Rakiata's Lesson, and flask recovery choices. Ordinary loot text such as “A resistance ring” or “10% quality” ring stays optional. Helper and Companion kept aligned, overlay rebuilt.
-- **Data:** `1.0-guide-nyxih-11`; updated test assertions and helper semantics coverage. 855 tests, data validation and overlay audit passed. Verification: pending.
+- **Data:** `1.0-guide-nyxih-11`; updated test assertions and helper semantics coverage.
+- **Verification:** 855/855 tests; overlay 129; data valid; diff clean. Source smoke first attempt hit the known transient “N lens ignored a real click while the focus poll was stale”; retry passed `SMOKE_OK` (96 captures, 0 errors, price 267/68 ms; library saved1/restored1). Installed smoke passed `SMOKE_OK` (96 captures, 0 errors, price 300/82 ms; library saved1/restored1). Snapshot restored. Installed package confirms `1.0-guide-nyxih-11`, both Ogham rows, and `isPermanentProgress` with the new maximum-Life/stat rules.
+- **Release record:** release commit **`8d911722`**; tag **`v1.0.1243`**; CI run
+  [51834484779](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51834484779)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1243>.
+  Assets: setup **192,448,548 bytes** SHA-512
+  `PT8NonWlGWu6s/pZZ0ZNj/6qyOZeEK6vay88jlB75vj6hSa/V5oq2f8bKrGFwniIA6sKeDUsXYDXqQMDDILG0g==`
+  (matches latest.yml), portable **174,977,145 bytes**, blockmap **201,921**
+  bytes, latest.yml 348.
 
 ## Release 1.0.1242 — Spirit and point rewards are mandatory
 

@@ -89,6 +89,10 @@
 - User screenshot showed only "Defeat Count Geonor" with no descent cue. Ogham Manor guide now says keep descending to the lowest floor; direction: stairs down through all three floors, then Arena lift on lowest floor. Candlemass first-floor step now says use Psalm of Madness at Grotesque Altar, then right-click Candlemass' Essence for permanent +20 maximum Life; optional flag remains pending user's in-game check of whether permanent Life reward should lose OPTIONAL.
 - Data v1.0-guide-nyxih-11; tests/overlay/data validation 855/129/valid. Not released/tagged; staged for next batch.
 
+## 2026-12-25 — Released Nyxih 1.0.1243 (Ogham Manor wording + permanent stat rewards)
+- User: Ogham Manor needs to say go down to the lowest floor; Candlemass action wording is Psalm of Madness → kill → right-click Essence. Confirmed permanent +20 max Life, so extended optional rule to permanent stat rewards (max Life/Mana/ES, numeric resistance %, Charm Slot, thresholds/regen, Tattoo choices, Kaom/Rakiata, flask recovery). Ordinary loot/resistance ring stays optional. data v1.0-guide-nyxih-11.
+- 855 tests, 129 overlay, data valid. Source first failed known N-lens focus flake, retry SMOKE_OK 267/68; installed SMOKE_OK 300/82; snapshot restored. Release8d911722 tag1.0.1243 CI51834484779 setup192,448,548 sha PT8N... portable174,977,145 blockmap201,921. Installed bundle/data verified.
+
 ## 2026-12-25 — 1.0.1242 (Spirit and point rewards are mandatory; initially staged on main, then hotfix-released)
 - User corrected UI semantics: Spirit and point rewards are mandatory; uncut gems/loot stay optional. Do not rename the OPTIONAL badge (brief misunderstanding rejected).
 - tasks.js and feed.js: added isPermanentProgress/isOptionalStep/rewardClass; point types get gold is-passive, actual Spirit blue, Uncut Spirit Gem excluded from Spirit. Hidden optional badge/is-optional state for point/Spirit guide steps and type skill/trial/lab/respec objectives. Overlay bundles regenerated.
