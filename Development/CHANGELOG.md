@@ -4,14 +4,35 @@
 
 - **Reported after 1.0.1244:** the additional Stat Filters block was still above Listings on the right. Moved `#stat-filter-block` into the left `#filters-pane` after `#filters-groups` so they sit together below the regular filter groups; the right `.stats-pane` now has only the results header, activity/live strip and listings.
 - **Kept:** the 1.0.1244 one-line header (Search / Clear / Hide filters / Save search / Listings + count left; Live / Rapid Buy right), no Layout/Price/Open on site buttons, the smaller 24px Companion X, and Inset relic source guidance. `Hide filters` still collapses only the stat-filter block. Layout test now asserts DOM containment directly.
-- **Tests:** 855/855, overlay 129, data valid; source smoke `SMOKE_OK` and `.smoke/nyxih-search-card.png` confirms the filters in the left column with compact header/results on the right. Verification pending installed smoke/CI.
+- **Verification:** 855/855 tests; overlay 129; data valid; diff clean.
+  Source smoke `SMOKE_OK` (96 captures, 0 errors, price 260/63 ms; library
+  saved1/restored1) and `.smoke/nyxih-search-card.png` confirms the filters in
+  the left column with compact header/results on the right. Installed smoke
+  `SMOKE_OK` (96 captures, 0 errors, price 357/80 ms; library
+  saved1/restored1). Snapshot restored. Installed `search.html` confirms
+  `stat-filter-block` is inside the filters pane and absent from the stats pane.
+- **Release record:** release commit **`09360aec`**; tag **`v1.0.1245`**; CI
+  run [51847142582](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51847142582)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1245>.
+  Assets: setup **192,448,020 bytes** SHA-512
+  `h0ljS8P3r+dZ7LF8WHotuuVransm0JuZiskOS/+9RcSPwAFZLcBSaZIdT0x1q70XL/6vXcRiDWCPOE1tM5uZbw==`
+  (matches latest.yml), portable **174,974,998 bytes**, blockmap **201,862**
+  bytes, latest.yml 348. Player-facing notes published.
 
 ## Release 1.0.1244 — Trade Search one-line header, smaller Companion X, relic sources
 
 - **Trade Search controls (reported with screenshot):** removed Layout, Price and Open on site buttons plus the league suffix from the listings count. The single results header now has Search → Clear → Hide filters → separator → Save search → separator → Listings + `N found · N travel-ready` on the left; Live and Rapid Buy stay right-aligned. Removed the old two-row `trade-toolbar`, layout-stacked state/code and its auto-collapse exception; the settings field remains inert for compatibility. Per-listing price sorting remains; only the toolbar Price control was removed. `clear-ignored` stays next to the count when visible.
 - **Companion close X (same screenshot):** `.topbar .window-close-inline` changed 34px/18px → 24px/14px, radius 9→6, topbar right padding 52→42px. Smoke topbar geometry and CSS audits now expect 24px. Source smoke capture `.smoke/nyxih-companion-topbar.png` confirms the smaller control.
 - **Ancient Vows guide:** Valley of the Titans direction now says Kabala Clan Relic is a random drop from serpent enemies in Keth or The Lost City, and Sun Clan Relic is a random drop from Sun Clan (hyena) enemies in The Bone Pits. Keth, The Bone Pits and The Lost City steps now state their source/reward. Data v1.0-guide-nyxih-12; source: current Game8/Dotesports/GameSpot/forum cross-check (Keth+ Lost City for Kabala, Bone Pits for Sun).
-- **Tests:** search-card, search-feedback, search-sort, search-layout, topbar and overlay-audit expectations updated for the new one-line header and 24px X; relic-source assertions added. 855 tests, overlay129, validate2/31, source smoke `SMOKE_OK` (screenshot confirms left/right layout). Verification pending installed smoke/CI.
+- **Tests:** search-card, search-feedback, search-sort, search-layout, topbar and overlay-audit expectations updated for the new one-line header and 24px X; relic-source assertions added. 855 tests, overlay129, validate2/31, source smoke `SMOKE_OK` (screenshot confirms left/right layout).
+- **Verification:** 855/855 tests; overlay129; data valid; diff clean. Source smoke required retries while fixing outdated smoke card/topbar assertions, then passed `SMOKE_OK` (96 captures, 0 errors, price 260/63 ms; library saved1/restored1). Installed smoke first attempt hit the transient lens WindowFromPoint check; retry passed `SMOKE_OK` (96 captures, 0 errors, price 270/73 ms; library saved1/restored1). Snapshot restored; installed package confirmed data v12 and new header/no old buttons.
+- **Release record:** release commit **`b47c6527`**; tag **`v1.0.1244`**; CI run
+  [51845207286](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51845207286)
+  succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1244>.
+  Assets: setup **192,448,038 bytes** SHA-512
+  `oh/Ai1pPjzlof+Ayq3mBKTtuSt32OmBtsuojmT24MCGPqPvE56vo5a/Gha4ACQcnMSHHt2MhPC0suUzpaPk1oQ==`
+  (matches latest.yml), portable **174,976,688 bytes**, blockmap **201,973**
+  bytes, latest.yml 348. Player-facing notes published.
 
 ## Release 1.0.1243 — Ogham Manor directions and permanent stat rewards
 
