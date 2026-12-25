@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1242
+
+Released 2026-12-25.
+
+- **Spirit and point rewards are mandatory:** guide rows with Spirit, passive/Weapon Set/Ascendancy/respec points or point books no longer show OPTIONAL. Point rewards are gold; Spirit stays blue; Uncut Spirit Gems remain neutral optional rewards. Applied in both the Helper and Companion guide, with matching optional-objective handling.
+
 ## Status: 1.0.1241
 
 Released 2026-12-25. A batched guide-research update for both games:

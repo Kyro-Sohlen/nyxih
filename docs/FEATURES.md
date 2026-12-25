@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1241 (2026-12-25)
+**Status:** current as of 1.0.1242 (2026-12-25)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1242 highlights (2026-12-25)
+
+- **Guide semantics — mandatory progression:** display derives `isPermanentProgress` from reward text instead of trusting the optional flag. Passive/Weapon Set/Ascendancy/respec point rewards, point books and actual Spirit get no `optional` badge and no muted optional state. Point rewards use the existing gold emphasis; actual Spirit stays blue. `Uncut Spirit Gem` is stripped before the Spirit check, so it stays optional and neutral in both Helper and Companion. PoE1 optional type skill/trial/lab/respec objectives likewise omit `optional`.
+- **Tests:** guide-reward-semantics covers the pure Helper helpers, Companion rendered HTML and permanent-progress objectives; 855 tests. Source smoke passed and `.smoke/nyxih-tasks.png` showed Ogham Farmlands with lost-lute points gold/no OPTIONAL while Crop Circle's Uncut skill gem stayed OPTIONAL.
 
 ## 1.0.1241 highlights (2026-12-25)
 
