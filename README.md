@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1269
+
+Released 2026-12-27.
+
+- **“Visible interface” now literally means visible:** startup no longer calls `ensureIconWindow()` unconditionally. If the lens is turned off, no lens renderer is created at all. The game watcher creates it only when `ui.showLens !== false`; changing the setting back on calls `revealLens()` which creates it on demand.
+- **Hidden Companion is never pre-created:** removed unconditional `ensureCompanionWindow()` from startup and `ensureCoreWindows()`. The full Companion is created only by `showCompanion()` (hotkey/button/navigation); in mini/helper mode only the actually visible Helper window is loaded. Smoke still explicitly pre-creates its required fixtures; real behavior is lazy.
+- **Measured source cold launch with lens off, real app:** after the no-hide-load changes,12s after launch:4 Electron processes (main,GPU,network,visible Helper renderer), **sumWS464.2 MB / sumPrivate313.5 MB**; no hidden companion/icon/GGG/price renderers were created (no reaper events needed). This refines1.0.1268's325MB/501MB by not even transiently loading disabled surfaces.
+
 ## Status: 1.0.1268
 
 Released 2026-12-27.

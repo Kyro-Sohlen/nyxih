@@ -1701,8 +1701,11 @@ function ensureLensPlacementMigration() {
 }
 
 function ensureCoreWindows() {
-  ensureCompanionWindow();
-  ensureIconWindow();
+  // Never create invisible core renderers. The full Companion is built only
+  // when showCompanion() is actually requested (hotkey/button/navigation), and
+  // the lens only when the user has it enabled. Both functions recreate their
+  // windows on demand after the hidden-window reaper has unloaded them.
+  if (settingsStore.get().ui?.showLens !== false) ensureIconWindow();
   applyNativeThemeBackgrounds();
 }
 
@@ -6427,7 +6430,6 @@ async function start() {
     mockPrice: SMOKE && !process.argv.includes('--live')
   });
 
-  ensureCompanionWindow();
 
   // Campaign tracking: Client.txt is watched for area/level lines, progress is per
   // character. Smoke runs do not tail the real log so screenshots stay deterministic.
@@ -6468,7 +6470,13 @@ async function start() {
   servicesBridge.start();
   servicesLogBridge.start();
   ensureLensPlacementMigration();
-  ensureIconWindow();
+  // Smoke drives both core surfaces directly and has no game watcher to create
+  // them lazily. In the real app the game watcher reveals the lens only when
+  // enabled, while showCompanion() creates the Companion on an explicit action.
+  if (SMOKE) {
+    ensureCompanionWindow();
+    ensureIconWindow();
+  }
   startHiddenWindowReaper();
   if (gameRunning && iconWindow && iconWindow.isVisible()) resolveLensGuideOverlap();
 

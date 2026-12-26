@@ -1,5 +1,13 @@
 # Changelog
 
+## Release 1.0.1269 — Disabled lens / hidden Companion are not created at startup at all
+
+- **User correction:** 1.0.1268 still unconditionally called `ensureCompanionWindow()` and `ensureIconWindow()` at startup, then relied on the reaper to unload the hidden lens after1s. With the lens turned off, that still transiently loaded a feature the user never uses.
+- **Fix:** startup no longer creates either core renderer except in SMOKE (which pre-creates its fixtures because it has no game watcher). `ensureCoreWindows()` (called when the game is detected) now creates the lens only when `ui.showLens !== false`; it never creates the Companion. `showCompanion()` and `revealLens()` already call their ensure functions, so hotkeys/buttons/settings still recreate windows lazily after reaping or when enabled later.
+- **Measured normal source cold launch with lens off:**12s after launch:4 processes only (main,GPU,network,visible tasks.html Helper renderer), sumWS464.2MB, sumPrivate313.5MB; no `hidden-window-reaped` events because hidden companion/icon weren't created. 1.0.1268 measured325MB/501MB after transient creation+reap. If the Helper is also disabled/hidden, only main/GPU/network remain.
+- **Retained:** no keeper/price warmup/automatic GGG login check; hidden window reap1–1.5s; Builds kills its window on close and unloads inactive tab caches.
+- **Tests:** window-lifecycle asserts no unconditional ensure calls in ensureCoreWindows/start outside the SMOKE fixture block; still guards enabled lens creation, showCompanion/revealLens demand paths, no warmup/keeper/auto GGG, fast reaper. Full suite **891/891**, audit129, validation/notes/build/diff pass. Source smoke after change: `buildsSmokeOk:true`, tree reopen/release true, price222/39, Builds close release208MB,0 renderer errors; overall again stops at known active-game lens-focus flake. Installed smoke/CI/assets recorded after release.
+
 ## Release 1.0.1268 — Lazy startup: no hidden warm windows; unload inactive Companion/lens/GGG readers
 
 - **Reported:** after simply launching1.0.1267 with no tools opened, Task Manager still showed Electron ~634 MB. This was not the Builds tree cache — it was startup eagerly creating renderers that were never shown.

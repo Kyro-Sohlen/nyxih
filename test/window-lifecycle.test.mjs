@@ -43,4 +43,10 @@ test('startup uses no blank keeper renderer, no hidden price warmup, and closes 
   const app = read('src/renderer/js/app.js');
   assert.doesNotMatch(app, /void refreshGggAccount\(\);/);
   assert.match(read('src/renderer/js/views/account.js'), /tradeSearchLoginStatus/);
+  // An off lens / hidden Companion must not be created and then reaped; only
+  // the smoke harness pre-creates them (it has no game watcher).
+  const core = source.slice(source.indexOf('function ensureCoreWindows() {'), source.indexOf('function ensureTasksWindow()'));
+  assert.doesNotMatch(core, /ensureCompanionWindow\(\)/);
+  assert.match(core, /if \(settingsStore\.get\(\)\.ui\?\.showLens !== false\) ensureIconWindow\(\);/);
+  assert.match(source, /if \(SMOKE\) \{\s*\n\s*ensureCompanionWindow\(\);\s*\n\s*ensureIconWindow\(\);/);
 });

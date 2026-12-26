@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1268 (2026-12-27)
+**Status:** current as of 1.0.1269 (2026-12-27)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1269 highlights (2026-12-27)
+
+- **Correction from user:** lens was turned off, so creating/reaping it at startup still violated “only load what’s used”. `start` no longer unconditionally calls ensureCompanionWindow/ensureIconWindow; only `if (SMOKE)` pre-creates both for tests.
+- **ensureCoreWindows:** only ensures icon when `ui.showLens !== false`; never creates Companion. Full Companion created only by explicit showCompanion; lens by revealLens when enabled. Hidden reaper stays as cleanup for after-use.
+- **Cold normal launch measurement with lens off:**4 processes only(main,GPU,network,visible tasks.html Helper), sumWS464.2MB, sumPrivate313.5MB; no hidden-window-reaped events logged (because unused windows were never created). Better than1.0.1268's325MB/501MB by removing transient work/GPU allocations.
+- All1.0.1268 lazy pricing/GGG/hidden-reap fixes retained.
 
 ## 1.0.1268 highlights (2026-12-27)
 
