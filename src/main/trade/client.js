@@ -2799,6 +2799,9 @@ function defaultStatExcluded(group, item = null) {
   // unchecked. Generic mana / stun remain excluded below.
   if (isLifeManaLeechGroup(group)) return false;
   if (isAttributeStatGroup(group)) return !attributeTierIsUseful(group);
+  if (/\bmana\b/i.test(String(group.text || '')) && /\b(?:regeneration|regenerat\w*|recovery rate|recouped|per enemy killed)\b/i.test(String(group.text || ''))) {
+    return false;
+  }
   if (DEFAULT_EXCLUDED_STAT.test(String(group.text || ''))) return true;
   if (isFlatAccuracyGroup(group) && !isUsefulAccuracyGroup(group)) return true;
   // Armour/evasion/ES/ward/block percentages already feed the printed defence
@@ -2808,18 +2811,26 @@ function defaultStatExcluded(group, item = null) {
   return false;
 }
 
-// Price-check defaults should highlight rolls that change an item's value,
-// not require a specific affix tier. A low tier with a useful stat family is
-// still worth constraining; tier labels remain visible for context only.
+// Price-check defaults highlight important rolls at Tier 5 or better. The
+// user-facing rule: T5–T0 valuable stats auto-tick; lower tiers stay visible
+// and selectable but start unticked.
 const DEFAULT_VALUE_ROLL_WORDS = [
   /\b(?:increased|more)\b.*\bdamage\b/i,
   /\bdamage over time\b/i,
+  /\badds\b.*\bdamage\b/i,
   /\+\s*(?:\d+|#)%?\s*to (?:all )?level of .*\b(?:skills?|gems?)\b/i,
   /\bCrit(?:ical)?\b.*\b(?:Chance|Multiplier|Damage Bonus)\b/i,
   /\bmaximum life\b/i,
   /\bresistance\b/i,
   /\battack speed\b/i,
-  /\bcast speed\b/i
+  /\bcast speed\b/i,
+  /\brarity\b/i,
+  /\b(?:mana|life)\s+(?:regeneration|recovery rate)\b|\bregenerat\w*\b.*\b(?:mana|life)\b|\b(?:mana|life)\b.*\bper enemy killed\b/i,
+  /\brecouped as (?:mana|life)\b/i,
+  /\bmaximum energy shield\b/i,
+  /\bincreased (?:armour|evasion rating)\b/i,
+  /\bdeflection rating\b/i,
+  /\bspirit\b/i
 ];
 
 function isValuableDefaultRoll(group, item = {}) {
@@ -2828,8 +2839,37 @@ function isValuableDefaultRoll(group, item = {}) {
   if (mods.some((mod) => ['implicit', 'crafted', 'enchant', 'rune'].includes(mod.type))) return false;
   const text = String(group?.text || '');
   if (DEFAULT_VALUE_ROLL_WORDS.some((pattern) => pattern.test(text))) return true;
-  const armour = /armour|body armour|helmet|gloves|boots|shield|focus/i.test(String(item?.itemClass || ''));
-  return armour && /\badds\b.*\bdamage\b/i.test(text);
+  return isUsefulAccuracyGroup(group);
+}
+
+const DEFAULT_VALUE_MAX_TIER = 5;
+
+function defaultValueTierAllowed(group) {
+  const tiers = [];
+  const groupTier = group?.tier;
+  if (groupTier !== null && groupTier !== undefined && groupTier !== '' && Number.isFinite(Number(groupTier))) {
+    tiers.push(Number(groupTier));
+  }
+  for (const mod of group?.mods || []) {
+    if (mod?.tier !== null && mod?.tier !== undefined && mod?.tier !== '' && Number.isFinite(Number(mod.tier))) {
+      tiers.push(Number(mod.tier));
+    }
+  }
+  return !tiers.length || Math.min(...tiers) <= DEFAULT_VALUE_MAX_TIER;
+}
+
+/**
+ * Valuable explicit rows to auto-tick at Tier 5 or better (which includes
+ * lower-numbered T4–T0). +Skill/+Spell levels are always included at their
+ * exact printed value, regardless of tier.
+ */
+function isDefaultValuableExplicit(group, item = {}) {
+  const mods = Array.isArray(group?.mods) ? group.mods : [];
+  if (!mods.length) return false;
+  if (exactLevelRoll(group) !== null) return true;
+  if (defaultStatExcluded(group, item)) return false;
+  if (!isValuableDefaultRoll(group, item)) return false;
+  return defaultValueTierAllowed(group);
 }
 
 function defaultEnabledIds(grouped, item = {}, limit = 4) {
@@ -2869,10 +2909,9 @@ function selectRareDefaultIds(
   item = {},
   { isMap = false, limit = 4, isBaseImplicit = () => false, includeImplicit = false } = {}
 ) {
-  // EE2's active rare/magic default is the pseudo preset (initUiModFilters):
-  // only pseudo totals plus optionized/NotComparable rows start ticked. Raw
-  // explicit tiers, ordinary implicits, crafted/desecrated and normal rune
-  // rows stay unticked until the user selects the exact preset or ticks them.
+  // EE2's active rare/magic default is the pseudo preset (initUiModFilters).
+  // Nyxih's requested override also ticks valuable explicit rolls at T5–T0;
+  // ordinary implicits, crafted/desecrated and basic rune rows stay unticked.
   const selected = new Set();
   const alwaysOnPseudo = new Set([
     'pseudo.pseudo_total_elemental_resistance',
@@ -2908,9 +2947,9 @@ function selectRareDefaultIds(
       continue;
     }
     const mods = group.mods || [];
-    // EE2's active rare/magic preset is the pseudo preset: exact numeric
-    // affixes and ordinary implicits start disabled. Grants Skill is the one
-    // exception: max-level grants (>=19) are enabled by finalFilterTweaks.
+    // EE2's pseudo preset starts ordinary explicit/implicit rows disabled.
+    // Nyxih ticks T5–T0 valuable rolls, exact +levels always, and max-level
+    // granted skills (>=19) as in EE2 finalFilterTweaks.
     if (mods.length > 0 && mods.every((mod) => mod.type === 'skill')) {
       if (Number(group.roll) >= 19) selected.add(id);
       continue;
@@ -2918,7 +2957,7 @@ function selectRareDefaultIds(
     if (item.rarity !== 'unique') {
       // EE2 optionized stats (tradeId|N) stay enabled in the pseudo preset.
       if (String(group.id || '').includes('|')) selected.add(id);
-      else if (!defaultStatExcluded(group, item) && isValuableDefaultRoll(group, item)) selected.add(id);
+      else if (isDefaultValuableExplicit(group, item)) selected.add(id);
       continue;
     }
     const allImplicit = mods.length > 0 && mods.every((mod) => mod.type === 'implicit');
@@ -2960,26 +2999,9 @@ function selectRareDefaultIds(
     }
   }
   // These categories are defined by their resolved modifiers, not by a tier
-  // cutoff: keep all of them selected (flask enchant gating still applies).
+  // cutoff: keep all of them selected.
   if (/jewel|flask|charm|relic/i.test(String(item.itemClass || ''))) {
     for (const id of grouped.map(groupKey)) selected.add(id);
-  }
-  // Flask enchantments (instilling/harvest) are not meaningful unless the
-  // flask has an Enkindling-style "Gains no Charges during Effect" enchant.
-  // Keep the rest of the flask defaults; only drop enchant rows.
-  if (/flask/i.test(String(item.itemClass || ''))) {
-    const usedEnkindling = grouped.some(
-      (group) =>
-        group.id === 'enchant.stat_4123533923' ||
-        (group.mods || []).some((mod) => /^Gains no Charges during Effect$/i.test(mod.text || ''))
-    );
-    if (!usedEnkindling) {
-      for (const group of grouped) {
-        if ((group.mods || []).some((mod) => mod.type === 'enchant')) {
-          selected.delete(groupKey(group));
-        }
-      }
-    }
   }
   return [...selected];
 }
@@ -3042,9 +3064,10 @@ function selectUniqueDefaultIds(grouped, item = {}, { isBaseImplicit = () => fal
 
 /**
  * PoE2 pseudo-preset defaults (identified uniques and rare/magic gear).
- * Mirrors EE2 initUiModFilters: pseudo totals selected by its pseudo rules,
- * optionized rows, max-level granted skills; uniques also enable every
- * visible row when their window has at most three rows.
+ * Mirrors EE2 initUiModFilters for pseudo totals/options/max-level grants;
+ * uniques also enable every visible row when their window has at most three
+ * rows. Nyxih additionally ticks T5–T0 valuable explicit rolls and always
+ * ticks exact +skill/+spell levels, per the user's default-search rules.
  */
 function selectPoe2PseudoDefaultIds(grouped, item = {}) {
   const selected = new Set();
@@ -3057,7 +3080,7 @@ function selectPoe2PseudoDefaultIds(grouped, item = {}) {
       selected.add(id);
       continue;
     }
-    if (group.pseudo) {
+    if (group.pseudo && !group.aggregatedExplicit) {
       if (
         group.id === 'pseudo.pseudo_total_elemental_resistance' ||
         group.id === 'pseudo.pseudo_total_life' ||
@@ -3092,6 +3115,15 @@ function selectPoe2PseudoDefaultIds(grouped, item = {}) {
       !String(group.id).startsWith('explicit.stat_3831171903')
     ) {
       selected.add(id);
+      continue;
+    }
+    if (item.rarity !== 'unique' && item.rarity !== 'relic') {
+      if (isDefaultValuableExplicit(group, item)) selected.add(id);
+    } else if (
+      exactLevelRoll(group) !== null ||
+      (item.rarity === 'unique' && uniqueHighRollExactValue(group, item) !== null)
+    ) {
+      selected.add(id);
     }
   }
   if (
@@ -3106,9 +3138,14 @@ function selectPoe2PseudoDefaultIds(grouped, item = {}) {
 /**
  * PoE2 exact-preset defaults: normal items, unidentified uniques, flasks,
  * waystones, tablets, relics and other endgame bases. Follows EE2
- * createExactStatFilters's tier/source enablement and category tweaks.
+ * createExactStatFilters's tier/source enablement plus Nyxih's requested
+ * exact-level and all-flask modifier checks.
  */
 function selectPoe2ExactDefaultIds(grouped, item = {}, { category = '' } = {}) {
+  const flaskItem =
+    /^flask\.(?!charm$)/.test(category) ||
+    (/flask/i.test(String(item.itemClass || '')) && !/charm/i.test(String(item.itemClass || '')));
+  if (flaskItem) return grouped.map(groupKey);
   if (item.unidentified && item.rarity === 'unique') {
     return grouped
       .filter((group) => (group.mods || []).length && (group.mods || []).every((mod) => mod.type === 'implicit'))
@@ -3136,6 +3173,10 @@ function selectPoe2ExactDefaultIds(grouped, item = {}, { category = '' } = {}) {
       selected.add(groupKey(group));
       continue;
     }
+    if (exactLevelRoll(group) !== null) {
+      selected.add(groupKey(group));
+      continue;
+    }
     if (item.fractured && mods.every((mod) => mod.type === 'explicit')) continue;
     if (mods.every((mod) => mod.type === 'explicit')) {
       if (
@@ -3159,20 +3200,6 @@ function selectPoe2ExactDefaultIds(grouped, item = {}, { category = '' } = {}) {
       continue;
     }
     selected.add(groupKey(group));
-  }
-  if (/flask/i.test(String(item.itemClass || '')) && !/charm/i.test(String(item.itemClass || ''))) {
-    const usedEnkindling = grouped.some(
-      (group) =>
-        group.id === 'enchant.stat_4123533923' ||
-        (group.mods || []).some((mod) => /^Gains no Charges during Effect$/i.test(mod.text || ''))
-    );
-    if (!usedEnkindling) {
-      for (const group of grouped) {
-        if ((group.mods || []).some((mod) => mod.type === 'enchant')) {
-          selected.delete(groupKey(group));
-        }
-      }
-    }
   }
   return [...selected];
 }
@@ -4040,6 +4067,40 @@ function exactLevelRoll(group) {
 }
 
 /**
+ * A Tier-1 (or better) explicit roll is a distinct price bucket even when the
+ * printed value sits at the low end of its range. Use that exact printed value
+ * as the default minimum, never the usual 2%/10%/5% headroom.
+ */
+function tierOneExactRoll(group, item = {}) {
+  if (!group || group.pseudo || group.rune) return null;
+  const kind = String(group.label || group.type || '').toLowerCase();
+  if (/rune|bonded|soulcore|augment|perfect/.test(kind)) return null;
+  const tiers = [];
+  if (
+    group.tier !== null &&
+    group.tier !== undefined &&
+    group.tier !== '' &&
+    Number.isFinite(Number(group.tier))
+  ) {
+    tiers.push(Number(group.tier));
+  }
+  for (const mod of group.mods || []) {
+    if (
+      mod?.tier !== null &&
+      mod?.tier !== undefined &&
+      mod?.tier !== '' &&
+      Number.isFinite(Number(mod.tier))
+    ) {
+      tiers.push(Number(mod.tier));
+    }
+  }
+  if (!tiers.length || Math.min(...tiers) > 1) return null;
+  const roll = Number(group.roll);
+  if (!Number.isFinite(roll) || roll === 0) return null;
+  return roll;
+}
+
+/**
  * A roll within 10% of its band maximum is a high roll. Price those from the
  * exact printed value instead of applying the normal headroom; this applies to
  * T1-or-better rolls on rare/magic/normal items, and unique rolls (which have no
@@ -4082,6 +4143,59 @@ function highRollExactRoll(group, item = {}) {
   return Math.round(roll);
 }
 
+/**
+ * Exact trade-API threshold for one canonical signed value, using EE2's
+ * `better` direction and `trade.inverted` flag. Positive-improvement stats
+ * constrain min; reverse/lower-is-better stats constrain max; inverted trade
+ * stats flip the sign and side exactly as ee2Poe2DefaultApiRange does.
+ * Direction is stat-wide: ordinary rolls, Tier-1 exact overrides and unique
+ * high-roll overrides all use the same EE2 better/inverted metadata.
+ */
+function ee2Poe2ExactThresholdAt(group, value) {
+  const meta = ee2Poe2GroupMetadata(group);
+  let min = null;
+  let max = null;
+  if (meta.better === -1) max = value;
+  else if (meta.better === 1) min = value;
+  else { min = value; max = value; }
+  if (meta.inverted) {
+    return {
+      min: max == null ? null : -max,
+      max: min == null ? null : -min
+    };
+  }
+  return { min, max };
+}
+
+/**
+ * PoE2 unique high roll, checked in EE2's signed/better space. For normal
+ * positive rolls the value must be within 10% of the upper bound. For
+ * NegativeRoll stats the lower bound is the good end, so the mirror check is
+ * used on the signed value. Inverted reverse rolls are then sign-flipped by
+ * ee2Poe2ExactThresholdAt (max on the signed side becomes min on trade API).
+ */
+function uniqueHighRollExactValue(group, item = {}) {
+  if (!group || group.pseudo || group.rune) return null;
+  if (item?.game !== 'poe2' || String(item?.rarity || '').toLowerCase() !== 'unique') return null;
+  const kind = String(group.label || group.type || '').toLowerCase();
+  if (/rune|bonded|soulcore|augment|perfect/.test(kind)) return null;
+  const meta = ee2Poe2GroupMetadata(group);
+  if (meta.better === 0) return null;
+  const signed = ee2Poe2SignedGroupRoll(group);
+  const bounds = signed?.bounds;
+  const value = Number(signed?.value);
+  if (!bounds || !Number.isFinite(value)) return null;
+  const min = Number(bounds.min);
+  const max = Number(bounds.max);
+  if (!Number.isFinite(min) || !Number.isFinite(max) || max <= min) return null;
+  if (meta.better === 1) {
+    const cutoff = max - Math.max(0.5, Math.abs(max) * 0.1);
+    return value >= cutoff - 1e-9 ? value : null;
+  }
+  const cutoff = min + Math.max(0.5, Math.abs(min) * 0.1);
+  return value <= cutoff + 1e-9 ? value : null;
+}
+
 function groupMin(group, item, mins, margin, rangeMin) {
   if (group.text && !/#/.test(String(group.text)) && !(item?.game === 'poe2' && (group.roll || group.bounds))) return null;
   if (group.optionOnly) return null;
@@ -4101,6 +4215,24 @@ function groupMin(group, item, mins, margin, rangeMin) {
   // finite user minimum (including a lower one) always wins above.
   const exact = exactLevelRoll(group);
   if (exact !== null) return exact;
+
+  // T1 (and better) rolls use the exact printed roll for the default search.
+  // PoE2 first converts to its canonical signed roll and EE2 better direction,
+  // so reverse/inverted rolls constrain max instead of getting a bogus min.
+  const tierOneExact = tierOneExactRoll(group, item);
+  if (tierOneExact !== null) {
+    if (item?.game === 'poe2') {
+      return ee2Poe2ExactThresholdAt(group, ee2Poe2SignedGroupRoll(group).value).min;
+    }
+    return tierOneExact;
+  }
+
+  // Unique rolls in the top 10% use their exact printed value too. Reverse
+  // rolls land on max-only; user-entered values still won at the top above.
+  if (item?.game === 'poe2') {
+    const uniqueHigh = uniqueHighRollExactValue(group, item);
+    if (uniqueHigh !== null) return ee2Poe2ExactThresholdAt(group, uniqueHigh).min;
+  }
 
   // PoE2's active preset is EE2's pseudo preset (10%) or its exact preset
   // (2%; 0% on Tablets/Relics; 10% on Maps). The range uses the row's `better`
@@ -4213,6 +4345,16 @@ function groupMax(group, maxs = {}, item = {}, { rangeMin = false } = {}) {
   const key = groupKey(group);
   if (maxs && Object.prototype.hasOwnProperty.call(maxs, key)) {
     return Number.isFinite(maxs[key]) ? Math.round(maxs[key]) : null;
+  }
+  if (item?.game === 'poe2') {
+    const exactLevel = exactLevelRoll(group);
+    if (exactLevel !== null) return null;
+    const tierOneExact = tierOneExactRoll(group, item);
+    if (tierOneExact !== null) {
+      return ee2Poe2ExactThresholdAt(group, ee2Poe2SignedGroupRoll(group).value).max;
+    }
+    const uniqueHigh = uniqueHighRollExactValue(group, item);
+    if (uniqueHigh !== null) return ee2Poe2ExactThresholdAt(group, uniqueHigh).max;
   }
   if (item?.game === 'poe2' && !rangeMin) {
     const range = ee2Poe2DefaultApiRange(group, item);
@@ -8523,6 +8665,9 @@ module.exports = {
   defaultEnabledIds,
   defaultRuneAllowed,
   selectRareDefaultIds,
+  selectPoe2PseudoDefaultIds,
+  selectPoe2ExactDefaultIds,
+  isDefaultValuableExplicit,
   selectUniqueDefaultIds,
   archetypeFor,
   uniqueDefaultMin,

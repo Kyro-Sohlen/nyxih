@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1259 (2026-12-26)
+**Status:** current as of 1.0.1260 (2026-12-26)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1260 highlights (2026-12-26)
+
+- **Latest user rule overrides pure EE2 default parity:** auto-check **T5 or better (T5–T0)** valuable explicit rolls: critical chance, critical multiplier/damage bonus, increased elemental/all damage, damage-over-time families, added damage any type (including gloves), attack speed including gloves, mana regen/on-kill/recoup, rarity, max life/resistances, ES/defence, Spirit. `DEFAULT_VALUE_MAX_TIER=5`, `defaultValueTierAllowed` uses min numeric tier; lower-tier rows remain visible and editable but unticked. Restored `isDefaultValuableExplicit` wired into actual PoE2 pseudo selector (incl aggregated-explicit rows) and PoE1 `selectRareDefaultIds`.
+- **Always exact/checked levels:** any `+# to Level` / skill spell level row (incl granted/skill special cases) is ticked regardless of tier; exact `groupMin` returns printed value before EE2 range logic, so Relax/widen never lowers it. Flasks tick every modifier including enchantments without Enkindling. (These are explicit user overrides, not upstream EE2 defaults.)
+- **Exact Tier 1 defaults:** `tierOneExactRoll(group,item)` runs after exact-level and before all range logic; any non-pseudo/non-rune explicit row whose best numeric tier is T1 (or T0) uses the exact printed roll as its default minimum even at the low end of the band (e.g.81 in80–100 stays81). Applies PoE1/PoE2 and survives widening arguments; user-typed mins still win. Relax itself remains a manual widening action.
+- **Only visibility deviation remains elemental:** added Fire/Cold/Lightning raw damage rows remain visible beside Total/Ele/Phys DPS instead of property consumption; they now follow the T5 rule (T5–T0 tick, lower visible/unticked). Physical added damage, weapon attack speed/crit and other EE2-consumed non-elemental rows remain hidden by their properties. Dedupe filters/secondary resistance pseudo hiding and source colors restored. 1.0.1258 all-tick/broad unhide remains reverted.
 
 ## 1.0.1259 highlights (2026-12-26)
 
@@ -1722,23 +1729,27 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - Automatically picks the current challenge league; remembers a league per game.
 - Parses rare/magic/normal/unique items, maps, gems, currency, fragments, runes, soul cores, essences, omens and similar tradeable items.
 - Auto-selects useful stat filters, respects tiers and roll ranges, and lets every row be toggled or edited.
-- **Hybrid stats + Exiled Exchange 2 default ticks (0.108.4; 1.0.1259):** PoE2 explicit mods that resolve
+- **Hybrid stats + user-requested default ticks (0.108.4; 1.0.1260):** PoE2 explicit mods that resolve
   to the same stat id are summed into one pseudo-style row and one summed trade
   filter (pure + hybrid increased Physical Damage = 85%, searched as one
   filter the trade site sums itself); hybrid accuracy stays separate. Each
   row has a unique key so duplicate stat ids cannot overwrite each other's
-  input. Default ticks follow Exiled Exchange 2 at commit
-  `a025aebee21c7cda8076186806df482bba791204`: the PoE2 pseudo preset ticks
-  only its default pseudo totals (total Elemental Resistance, total maximum
-  Life, total Chaos unless sole augment, Movement Speed unless sole implicit),
-  option rows and applicable property defaults; raw explicit affixes remain
-  visible and unticked. The exact preset ticks eligible explicit rows only at
-  Tier 1–2 and disables desecrated/crafted rows, with its map/flask rules.
-  The only intentional difference: raw added damage rows are never consumed
-  by the DPS summary, so Fire, Cold, Lightning and Physical damage remain
-  visible and selectable individually; they are not force-ticked. Secondary
-  per-element resistance pseudos stay hidden to avoid duplicates. Old curated
-  valuable-roll heuristics are no longer used. A lone 67%
+  input. Default ticks start from Exiled Exchange 2’s pseudo/exact behavior
+  (pseudo totals and option/property rows), plus the user-requested override:
+  valuable explicit rolls at **Tier 5 or better (T5–T0)** tick for critical
+  chance, critical multiplier/bonus, increased elemental/all damage,
+  damage-over-time families, attack speed including gloves, added damage any
+  type including gloves, mana regeneration/on-kill/recoup, rarity,
+  life/resistances, energy shield/defences and Spirit. Lower-tier explicit
+  rolls stay visible and editable but unticked. Exact +skill/+spell levels and
+  all flask modifiers tick as described below. The PoE2 exact preset also
+  keeps its normal Tier 1–2/map rules.
+  The only visibility difference: raw added Fire/Cold/Lightning damage rows
+  are never consumed by the DPS summary, so all elemental damage types remain
+  visible and selectable individually; they follow the T5–T0 cutoff rather
+  than being force-ticked. Physical added damage, weapon speed/crit and other
+  EE2-consumed non-elemental stats stay hidden by their properties. Secondary
+  per-element resistance pseudos stay hidden to avoid duplicates. A lone 67%
   inc-phys roll stays a normal
   explicit row; PoE1 uses its real total-inc-phys pseudo. Rate-limited preview
   toggles preserve the other defaults. Rare jewellery no longer pins exact
@@ -1761,12 +1772,14 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   **max empty**, and keeps both fields editable. Rows are always ticked by
   default; user min/max edits win and survive widening/unique fallbacks
   ([details](level-roll-exactness.md)).
-- **High-roll minimums:** a rolled modifier within 10% of its band maximum now
-  defaults its **min** to the exact printed roll instead of the usual 5%/3%
-  headroom when it is T1-or-better, across normal/magic/rare items of every class;
-  uniques count as T1. Lower non-unique tiers keep the old headroom, as do pseudo
-  totals, rune rows and stun rows. Max stays as before, user edits win, and the
-  exact default survives widen passes.
+- **Exact Tier 1 minimums and unique high rolls:** every T1/T0 explicit roll
+  (not pseudo/rune) uses its exact printed number as the default constraint,
+  regardless of where it sits in its band. For PoE2 uniques, a roll within 10%
+  of the best end of its band also auto-ticks at the exact number. Direction
+  uses EE2 `better` on canonical signed rolls: PositiveRoll near maximum
+  constrains **min**; NegativeRoll near minimum constrains **max**; inverted
+  stats flip the sign and threshold side. Other tiers/stats keep the normal
+  ranges, user edits win, and the exact default survives widen passes.
   - **Smarter defaults and corrupted uniques (0.108.5):**
   - Weapon summary stats get headroom: Total/Phys/Ele DPS `round(roll×0.93)`
     (`117.9→110`, `223.04→207`), Atk Speed and Crit Chance

@@ -60,11 +60,12 @@ test('corrupted unique preview keeps Vaal rolls outside normal ranges as editabl
     'EE2 parity does not force a corrupted-only market for PoE2 items'
   );
   const byId = Object.fromEntries((result.filters || []).map((filter) => [filter.id, filter]));
-  // EE2's pseudo-preset default range is 10% of the printed band width. Rolls
-  // at the band maximum stay exact (110, 119); 19 inside 10-20 starts at 18.
+  // EE2's pseudo-preset default range is 10% of the printed band width, but
+  // unique high rolls use their exact printed value: 110, 119 and 19 (the last
+  // is within 10% of the band maximum 20).
   assert.equal(byId['explicit.stat_3321629045'].min, 110);
   assert.equal(byId['explicit.stat_3981240776'].min, 119);
-  assert.equal(byId['explicit.stat_2901986750'].min, 18);
+  assert.equal(byId['explicit.stat_2901986750'].min, 19);
   // EE2's better=1 rows are minimum-only; the old Nyxih smart corrupted caps
   // (122/122/20) are not sent in the PoE2 pseudo preset.
   assert.equal(byId['explicit.stat_3321629045'].max, null);
@@ -104,7 +105,7 @@ test('corrupted unique preview keeps Vaal rolls outside normal ranges as editabl
   );
   assert.deepEqual(stats['explicit.stat_3321629045'], { min: 110 });
   assert.deepEqual(stats['explicit.stat_3981240776'], { min: 119 });
-  assert.deepEqual(stats['explicit.stat_2901986750'], { min: 18 });
+  assert.deepEqual(stats['explicit.stat_2901986750'], { min: 19 });
   assert.equal(
     body.query.stats[0].filters.find((filter) => filter.id === 'explicit.stat_4187571952'),
     undefined,

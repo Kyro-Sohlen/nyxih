@@ -60,8 +60,14 @@ test('regression lab: Heart of the Well keeps all four desecrated identities thr
       'explicit.stat_2709367754'
     ]
   );
-  assert.ok(preview.filters.every((filter) => !filter.enabled && filter.label === 'desecrated'));
-  assert.equal(preview.filters.filter((filter) => filter.enabled).length, 0);
+  assert.ok(preview.filters.every((filter) => filter.label === 'desecrated'));
+  const enabled = preview.filters.filter((filter) => filter.enabled);
+  assert.deepEqual(
+    enabled.map((filter) => filter.id),
+    ['explicit.stat_3102607795'],
+    'only the maximum 10% Energy Shield-to-Stun-Threshold roll is a unique high-roll default'
+  );
+  assert.equal(enabled[0].min, 10, 'the high-roll default uses the exact printed value');
 
   const body = buildQuery(preview.item, preview.filters.filter((filter) => filter.enabled), {
     game: 'poe2',
@@ -69,7 +75,11 @@ test('regression lab: Heart of the Well keeps all four desecrated identities thr
     exactBase: preview.exactBase
   });
   const sent = body.query.stats.flatMap((group) => group.filters || []);
-  assert.deepEqual(sent, [], 'all four variant rows start unticked in EE2');
+  assert.deepEqual(
+    sent.map((entry) => ({ id: entry.id, value: entry.value })),
+    [{ id: 'explicit.stat_3102607795', value: { min: 10 } }],
+    'only the high-roll desecrated variant is sent; the other three stay unticked'
+  );
 });
 
 test('regression lab: a five-mod Heart of the Well maps every annotated desecrated ID to an explicit variant', async () => {

@@ -833,10 +833,13 @@ test(
       false,
       'the resolved three-line stat is hidden as a non-variable unique row'
     );
-    assert.ok(
-      preview.filters.filter((filter) => !filter.property).every((filter) => filter.enabled === false),
-      'EE2 leaves the visible unique stat rows unticked'
+    const highRollNonProperties = preview.filters.filter((filter) => !filter.property && filter.enabled);
+    assert.deepEqual(
+      highRollNonProperties.map((filter) => filter.id),
+      ['implicit.stat_2427429583'],
+      'the maximum +2 Parried Duration roll auto-ticks; the other unique stat rows stay unticked'
     );
+    assert.equal(highRollNonProperties[0].min, 2, 'the unique high-roll default is exact');
     assert.equal(
       preview.filters.find((filter) => filter.id === 'socket.count')?.enabled,
       true,

@@ -1274,7 +1274,7 @@ test("Idol of Uldurn's Amulet increased Spirit uses the non-Sceptre official twi
   assert.deepEqual(preview.unmatched, []);
 });
 
-test("The Biting Gale's negative Deflection line is fixed on normal copies, but Vaal-altered -8 is filtered", async () => {
+test("The Biting Gale's negative Deflection line is fixed on normal copies, but Vaal-altered -8 and Charge 1 auto-tick as exact high rolls", async () => {
   const raw = fs.readFileSync(
     path.join(process.cwd(), 'test', 'fixtures', 'items', 'the-biting-gale.txt'),
     'utf8'
@@ -1308,20 +1308,20 @@ test("The Biting Gale's negative Deflection line is fixed on normal copies, but 
   const altered = corrupted.filters.find((filter) => filter.id === 'explicit.stat_3552135623');
   assert.ok(altered, 'the Vaal-altered numeric value is not hidden as a constant roll');
   assert.equal(altered.roll, -8);
-  assert.equal(altered.min, -9);
+  assert.equal(altered.min, -8, 'the Vaal-altered unique roll is near the best bound and uses its exact printed value');
   assert.equal(altered.max, null);
   assert.deepEqual(altered.bounds, { roll: -8, min: -12.2, max: -7.8 });
   assert.equal(altered.corrupted, true);
-  assert.equal(altered.enabled, false, 'a corrupted unique with five visible rows starts unticked');
+  assert.equal(altered.enabled, true, 'the unique high roll auto-ticks even beside other rows');
   const charge = corrupted.filters.find(
     (filter) => filter.id === 'explicit.stat_502237650'
   );
   assert.ok(charge, 'Vaal can scale even a base value of 1 into a decimal range');
   assert.equal(charge.roll, 1);
-  assert.equal(charge.min, 0);
+  assert.equal(charge.min, 1, 'charge 1 is a high roll inside its Vaal range 0.78–1.22');
   assert.equal(charge.max, null);
   assert.deepEqual(charge.bounds, { roll: 1, min: 0.78, max: 1.22 });
-  assert.equal(charge.enabled, false);
+  assert.equal(charge.enabled, true);
 });
 
 test('conditional Deflection wording maps to the rune Prevent stat with inverted sign', () => {

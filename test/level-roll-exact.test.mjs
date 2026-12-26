@@ -147,7 +147,7 @@ test('level rolls default their minimum to the printed level, widen without chan
   );
 });
 
-test('Price Check keeps +level rows min-only while the pseudo preset leaves raw explicit rows unticked', async () => {
+test('Price Check keeps +level rows min-only, ticks raw explicit levels, and Relax leaves them exact', async () => {
   const result = await priceCheck({
     itemText: poe2LevelAmulet,
     league: 'Conquerors of Wraeclast',
@@ -163,22 +163,26 @@ test('Price Check keeps +level rows min-only while the pseudo preset leaves raw 
   assert.equal(level.min, 3);
   assert.equal(level.max, null, 'the level row starts with an empty maximum');
   assert.equal(level.exact, true);
-  assert.equal(level.enabled, false, 'raw explicit level rows stay unticked in the pseudo preset');
+  assert.equal(level.enabled, true, '+level rows are always default-ticked in the PoE2 pseudo preset');
+
+  const rarity = result.filters.find((filter) => /Rarity of Items found/.test(filter.text || ''));
+  assert.equal(rarity.roll, 17);
+  assert.equal(rarity.min, 17, 'a Tier 1 valuable roll starts at its exact printed value, not the 2% EE2 range floor');
+  assert.equal(rarity.exact, false);
+  assert.equal(rarity.enabled, true, 'Tier 1 increased Rarity is an important explicit roll');
+
   const relaxed = relaxFilterValues(
     result.filters,
-    new Set([level.key || level.id]),
+    new Set(result.filters.filter((filter) => filter.enabled).map((filter) => filter.key || filter.id)),
     {},
     {}
   );
   assert.equal(
     Object.prototype.hasOwnProperty.call(relaxed.mins, level.key || level.id),
     false,
-    'Relax never changes a skill/spell level threshold'
+    'Relax changes other enabled numeric rows but never a skill/spell level row'
   );
-
-  const rarity = result.filters.find((filter) => /Rarity of Items found/.test(filter.text || ''));
-  assert.equal(rarity.min, 16, 'other PoE2 rolls use the 2% EE2 exact-preset floor');
-  assert.equal(rarity.exact, false);
+  assert.equal(relaxed.changed, true, 'other enabled value rows remain relaxable');
 
   const body = buildQuery(result.item, [{ id: level.id, min: level.min, max: level.max }], {
     category: 'accessory.amulet',

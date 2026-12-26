@@ -75,6 +75,16 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1260
+
+Released 2026-12-26.
+
+- **Requested auto-check rule reinstated:** valuable explicit rolls default-tick at **Tier 5 or better (T5–T0)** for critical chance, critical multiplier/bonus, increased elemental damage, damage-over-time families, attack speed (including gloves), added damage of any type, mana regeneration/on-kill/recoup, rarity, life/resistances, energy shield/defences and Spirit. +Skill/+Spell level modifiers are always checked at the exact printed value regardless of tier. Flasks tick all modifiers.
+- **Still all visible for elemental damage:** the separate added Fire, Cold and Lightning weapon-damage rows remain visible and individually selectable beside the Total/Ele DPS summary. Added damage follows the same T5-or-better cutoff as the other valuable families. Physical added damage, weapon attack speed/crit and other property-consumed non-elemental stats keep the restored Exiled Exchange layout.
+- **Exact Tier 1 defaults:** every Tier 1 (or better) explicit roll uses its exact printed value even at the low end of its affix range. A T1 `81(80–100)%` roll searches from 81, not from a rounded-down range floor. Reverse/lower-is-better rolls use EE2’s `better` direction and constrain the maximum side at their exact value; inverted stats flip the sign and side correctly. User-edited values still win and Relax remains manually editable.
+- **Unique high rolls:** a PoE2 unique roll within 10% of the best end of its band now auto-ticks with its exact printed number, even beside more than three visible rows. Positive rolls near the maximum use an exact minimum; reverse `NegativeRoll` stats near the minimum use an exact maximum; inverted reverse stats flip side/sign using EE2 semantics.
+- **Not the 1.0.1258 behavior:** this is selective. Low-tier rolls stay visible but unticked; duplicate per-element resistance pseudos stay hidden; the 1.0.1258 broad unhide/all-tick experiment remains reverted. One-decimal fields and Rapid Buy drag remain.
+
 ## Status: 1.0.1259
 
 Released 2026-12-26.

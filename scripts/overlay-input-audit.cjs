@@ -834,7 +834,7 @@ check(
       modQueryTest.includes('PoE2 keeps the hybrid accuracy part as its own row with its own roll') &&
       modQueryTest.includes('PoE1 uses the total increased Physical Damage pseudo stat for hybrid pairs') &&
       priceRelaxTest.includes('widened unique results keep the ticked row visible without a warning paragraph') &&
-      read('docs/FEATURES.md').includes('Hybrid stats + Exiled Exchange 2 default ticks (0.108.4; 1.0.1259)')
+      read('docs/FEATURES.md').includes('Hybrid stats + user-requested default ticks (0.108.4; 1.0.1260)')
     );
   })(),
   'unique filters must use the reference <=3 visible-window default, classify variants, aggregate PoE2 pure+hybrid stats by key and preserve presence/stable/exact-level rows when widening'
@@ -1024,7 +1024,7 @@ check(
       read('src/main/ipc.js').includes('switchGame') === false &&
       // Tests pin the intent: user ticks survive widening/unchecking; duplicate
       // stats use item context; corruption fallback keeps Twice Corrupted honest;
-      // defaults follow the reference Tier 1–2 explicit policy.
+      // valuable defaults follow the user-requested T5-or-better policy.
       read('test/price-relax.test.mjs').includes('widened searches explain unapplied rows without changing ticks') &&
       read('test/price-relax.test.mjs').includes('without a warning paragraph') &&
       read('test/corrupted-unique-rolls.test.mjs').includes('These boxes keep the item’s rolled values') &&
@@ -1032,9 +1032,9 @@ check(
       read('test/poe1-pricing.test.mjs').includes('the user can untick a corruption outcome') &&
       read('test/poe1-pricing.test.mjs').includes('fallback without one does not force Twice Corrupted') &&
       read('test/poe2-stats.test.mjs').includes('duplicate "#% more Spell Damage"') &&
-      read('test/price-defaults.test.mjs').includes('PoE2 pseudo-preset defaults tick valuable raw explicit rolls regardless of tier') &&
+      read('test/price-defaults.test.mjs').includes('PoE2 pseudo defaults tick Tier 5-or-better valuable rolls, including added damage only at Tier 5 or better') &&
       read('test/price-defaults.test.mjs').includes('reference defaults enable only the always-on pseudo totals') &&
-      read('docs/FEATURES.md').includes('Default ticks follow Exiled Exchange 2 at commit')
+      read('docs/FEATURES.md').includes('auto-check **T5 or better (T5–T0)** valuable explicit rolls')
     );
   })(),
   'explicit Search must supersede auto-checks; ticks, applied flags and default ticks use row keys (spec.key || spec.id / filter.key || filter.id); duplicate stats use item context; corruption fallback keeps Twice Corrupted consistent'
@@ -1047,10 +1047,10 @@ check(
     read('src/main/trade/client.js').includes('defaultRuneAllowed') &&
     read('src/main/data/matrix/engine.js').includes('runeInfo(text, values = [])') &&
     read('src/main/data/matrix/engine.js').includes('classification.rune = info') &&
-    read('test/price-defaults.test.mjs').includes('example PoE2 dagger ticks valuable rolls regardless of tier and skips the basic rune stat') &&
-    read('test/price-defaults.test.mjs').includes('PoE2 pseudo-preset defaults tick valuable raw explicit rolls regardless of tier') &&
+    read('test/price-defaults.test.mjs').includes('PoE2 pseudo defaults tick Tier 5-or-better valuable rolls, including added damage only at Tier 5 or better') &&
+    read('test/price-defaults.test.mjs').includes('PoE2 pseudo defaults apply the Tier 5 cutoff and always tick exact skill/spell levels') &&
     read('test/price-defaults.test.mjs').includes('basic rune stats are not default-ticked'),
-  'basic/Lesser rune stats stay unticked; high-tier/soul-core runes stay eligible; valuable explicit rolls tick regardless of tier'
+  'basic/Lesser rune stats stay unticked; high-tier/soul-core runes stay eligible; valuable explicit rolls tick at Tier 5 or better'
 );
 check(
   'Trade Search ordering uses server-side stat and price sorts with local fallback helpers',
@@ -1376,7 +1376,7 @@ check(
     read('src/renderer/js/views/price.js').includes('readonly aria-readonly="true"') === false &&
     read('src/renderer/js/price-window.js').includes('function isExactPriceFilter') === false &&
     read('test/level-roll-exact.test.mjs').includes('level rolls default their minimum to the printed level, widen without changing it, and honor user edits') &&
-    read('test/level-roll-exact.test.mjs').includes('Price Check keeps +level rows min-only while the pseudo preset leaves raw explicit rows unticked') &&
+    read('test/level-roll-exact.test.mjs').includes('Price Check keeps +level rows min-only, ticks raw explicit levels, and Relax leaves them exact') &&
     read('test/level-roll-exact.test.mjs').includes('PoE1 +level gem modifiers stay min-only editable rows and start ticked as a valuable roll') &&
     read('test/level-roll-exact.test.mjs').includes('Price Check renders +level rows as editable min-only inputs'),
   'extra +level rows must default their min to the printed level with no auto max, remain editable, keep user min/max through widening/fallbacks, and never force min=max'

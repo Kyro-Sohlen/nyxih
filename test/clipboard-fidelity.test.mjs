@@ -71,7 +71,7 @@ test('any numberless line inside a modifier block is retained for matching/unmat
   assert.ok(parsed.item.mods.some((mod) => mod.text === 'Some future unique conditional effect'));
 });
 
-test('a rare jewel with unusual parsed stats resolves them and leaves EE2\'s optional stats unticked until selected', async () => {
+test('a rare jewel with unusual parsed stats resolves them and ticks its valuable cold modifiers by default', async () => {
   const raw = `Item Class: Jewels
 Rarity: Rare
 Ghoul Heart
@@ -95,7 +95,12 @@ Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to r
   assert.ok(preview.filters.length >= 4);
   assert.equal(preview.item.mods[0].type, 'explicit', 'unannotated PoE2 line is not misclassified as implicit');
   assert.deepEqual(preview.unmatched, []);
-  assert.ok(preview.filters.every((filter) => filter.enabled === false), 'EE2 pseudo preset leaves these optional stats unticked by default');
+  for (const filter of preview.filters.filter((entry) => /increased Cold Damage|Damage Penetrates/.test(entry.text || ''))) {
+    assert.equal(filter.enabled, true, `${filter.text} is a valuable cold roll`);
+  }
+  for (const filter of preview.filters.filter((entry) => /increased Effect of Small Passive|Skill Effect Duration/.test(entry.text || ''))) {
+    assert.equal(filter.enabled, false, `${filter.text} is not one of the valuable default families`);
+  }
   const selected = await priceCheck({
     itemText: raw, league: 'Conquerors of Wraeclast', game: 'poe2',
     cacheDir: path.join(process.cwd(), '.smoke', 'cache'), previewOnly: true,

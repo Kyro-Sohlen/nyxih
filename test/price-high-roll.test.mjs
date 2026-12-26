@@ -4,7 +4,13 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { priceCheck, groupMin, groupMax, highRollExactRoll } = require('../src/main/trade/client.js');
+const {
+  priceCheck,
+  groupMin,
+  groupMax,
+  highRollExactRoll,
+  selectPoe2PseudoDefaultIds
+} = require('../src/main/trade/client.js');
 const { render: renderPrice } = await import('../src/renderer/js/views/price.js');
 
 function group(overrides = {}) {
@@ -20,7 +26,7 @@ function group(overrides = {}) {
   };
 }
 
-test('T1 high rolls use the exact printed roll for every rarity; uniques count as T1', () => {
+test('Tier 1 rolls use the exact printed roll for every rarity and every position in the band', () => {
   for (const rarity of ['normal', 'magic', 'rare']) {
     const roll = group();
     assert.equal(highRollExactRoll(roll, { rarity }), 92, rarity);
@@ -38,25 +44,35 @@ test('T1 high rolls use the exact printed roll for every rarity; uniques count a
   assert.equal(highRollExactRoll(lowTier, { rarity: 'rare' }), null);
   assert.equal(groupMin(lowTier, { rarity: 'rare' }, {}, 0.95, false), 88);
 
-  // Exactly 10% below the maximum still counts; just below it keeps the normal
-  // 5% headroom.
+  // The old high-roll display marker still starts at 10% below the maximum,
+  // but the default search threshold is exact for every Tier 1 roll.
   assert.equal(highRollExactRoll(group({ roll: 90 }), { rarity: 'rare' }), 90);
   assert.equal(groupMin(group({ roll: 90 }), { rarity: 'rare' }, {}, 0.95, false), 90);
   assert.equal(highRollExactRoll(group({ roll: 89 }), { rarity: 'rare' }), null);
-  assert.equal(groupMin(group({ roll: 89 }), { rarity: 'rare' }, {}, 0.95, false), 85);
+  assert.equal(groupMin(group({ roll: 89 }), { rarity: 'rare' }, {}, 0.95, false), 89);
+
+  // A low-end Tier 1 roll is a separate price point too: no range floor.
+  const lowEnd = group({ roll: 81 });
+  for (const item of [
+    { rarity: 'rare', game: 'poe2' },
+    { rarity: 'rare', game: 'poe1' }
+  ]) {
+    assert.equal(groupMin(lowEnd, item, {}, 0.95, false), 81, `${item.game} default`);
+    assert.equal(groupMin(lowEnd, item, {}, 0.7, true), 81, `${item.game} widen keeps T1 exact`);
+  }
 });
 
-test('APT PoE1 defaults use 10% of the roll and 10% of unique range width', () => {
+test('APT PoE1 lower-tier defaults use 10% of the roll and 10% of unique range width', () => {
   const rare = { rarity: 'rare', game: 'poe1' };
-  const band = group({ roll: 78, bounds: { min: 70, max: 79 } });
+  const band = group({ tier: 4, roll: 78, bounds: { min: 70, max: 79 } });
   assert.equal(highRollExactRoll(band, rare), null);
   assert.equal(groupMin(band, rare, {}, 0.95, false), 70);
   assert.equal(
-    groupMin(group({ roll: 75, bounds: { min: 70, max: 79 } }), rare, {}, 0.95, false),
+    groupMin(group({ tier: 4, roll: 75, bounds: { min: 70, max: 79 } }), rare, {}, 0.95, false),
     70
   );
   assert.equal(
-    groupMin(group({ roll: 60, bounds: { min: 50, max: 80 } }), rare, {}, 0.95, false),
+    groupMin(group({ tier: 4, roll: 60, bounds: { min: 50, max: 80 } }), rare, {}, 0.95, false),
     54
   );
 
@@ -82,11 +98,11 @@ test('APT PoE1 defaults use 10% of the roll and 10% of unique range width', () =
   assert.equal(groupMin(pseudo, rare, {}, 0.95, false), 81);
 });
 
-test('PoE2 non-corrupted uniques use EE2 10% range-width defaults; fixed-value pseudo rows keep the printed roll', () => {
+test('PoE2 non-corrupted uniques use exact high-roll defaults at the top of the band and EE2 10% range-width defaults below it', () => {
   const unique = { rarity: 'unique', game: 'poe2' };
   const band = group({ roll: 74, bounds: { min: 50, max: 75 }, tier: null });
   assert.equal(highRollExactRoll(band, unique), null);
-  assert.equal(groupMin(band, unique, {}, 0.95, false), 71);
+  assert.equal(groupMin(band, unique, {}, 0.95, false), 74, '74 is within 10% of the maximum 75, so it is exact');
   assert.equal(
     groupMin(group({ roll: 60, bounds: { min: 50, max: 75 }, tier: null }), unique, {}, 0.95, false),
     57
@@ -118,14 +134,15 @@ test('a user minimum still wins over the high-roll default', () => {
   assert.equal(groupMin(group({ roll: -14, bounds: { min: -15, max: -10 } }), { rarity: 'rare' }, {}, 0.95, false), -14);
 });
 
-test('pseudo totals, rune rows and stun rows keep their previous margins', () => {
+test('pseudo totals and rune rows keep their margins; Tier 1 stun rolls use the exact printed value', () => {
   const pseudo = group({ pseudo: true, text: '+#% total Elemental Resistance' });
   const rune = group({ rune: true, label: 'rune' });
   const stun = group({ text: '#% increased Stun Buildup' });
-  for (const row of [pseudo, rune, stun]) {
+  for (const row of [pseudo, rune]) {
     assert.equal(highRollExactRoll(row, { rarity: 'rare' }), null);
     assert.equal(groupMin(row, { rarity: 'rare' }, {}, 0.95, false), 88);
   }
+  assert.equal(groupMin(stun, { rarity: 'rare', game: 'poe2' }, {}, 0.95, false), 92);
 });
 
 test('renderer marks only high-tier high-roll rows; lower tiers, pseudo and rune rows stay unmarked', () => {
@@ -227,6 +244,94 @@ test('renderer marks only high-tier high-roll rows; lower tiers, pseudo and rune
   assert.doesNotMatch(row('explicit.tier4'), /stat-perfect/);
   assert.doesNotMatch(row('pseudo.high'), /stat-perfect/);
   assert.doesNotMatch(row('rune.high'), /stat-perfect/);
+});
+
+test('PoE2 uniques within 10% of their best roll auto-tick and use exact directional thresholds', () => {
+  const unique = { game: 'poe2', rarity: 'unique' };
+  const positive = group({
+    id: 'explicit.unique.positive',
+    text: 'Regenerate # Life per second',
+    tier: null
+  });
+  const positiveLow = group({
+    id: 'explicit.unique.positive',
+    text: 'Regenerate # Life per second',
+    tier: null,
+    roll: 89
+  });
+  const reverse = group({
+    id: 'explicit.stat_2267564181',
+    text: 'Require # additional enemies to be Surrounded',
+    tier: null,
+    roll: -14,
+    bounds: { min: -15, max: -10 }
+  });
+  const reverseLow = group({ ...reverse, roll: -12 });
+  // Real EE2 exception: #% reduced Flask Charges used is better=-1 and
+  // trade.inverted=true. Canonical signed -14 is on the good (lower) side.
+  const invertedReverse = group({
+    id: 'explicit.stat_644456512',
+    text: '#% reduced Flask Charges used',
+    tier: null,
+    roll: -14,
+    bounds: { min: -15, max: -10 },
+    ee2SignedRoll: -14,
+    ee2SignedBounds: { min: -15, max: -10 }
+  });
+  const selected = new Set(selectPoe2PseudoDefaultIds(
+    [positive, positiveLow, reverse, reverseLow, invertedReverse],
+    unique
+  ));
+  assert.equal(selected.has('explicit.unique.positive'), true, 'normal 92 in 80–100 is a high roll');
+  assert.equal(selected.has('explicit.stat_2267564181'), true, 'reverse/low-is-better -14 qualifies');
+  assert.equal(selected.has('explicit.stat_644456512'), true, 'inverted reverse -14 qualifies');
+
+  // Without a qualifying row, the same stat ids must not be ticked just
+  // because the large unique window is being priced.
+  const fillers = [1, 2, 3].map((index) => group({
+    id: `explicit.unique.filler${index}`,
+    text: 'Regenerate # Life per second',
+    tier: null,
+    roll: 1,
+    bounds: { min: 1, max: 100 }
+  }));
+  const lowSelected = new Set(selectPoe2PseudoDefaultIds(
+    [positiveLow, reverseLow, ...fillers],
+    unique
+  ));
+  assert.equal(lowSelected.has('explicit.unique.positive'), false, '89 is below the 10%-from-max cutoff');
+  assert.equal(lowSelected.has('explicit.stat_2267564181'), false, 'reverse -12 is outside the high band');
+
+  // The qualifying roll is exact and directional; the non-qualifiers keep the
+  // ordinary range default, not the exact high-roll threshold.
+  assert.equal(groupMin(positive, unique, {}, 0.95, false), 92);
+  assert.equal(groupMax(positive, {}, unique), null);
+  assert.equal(groupMin(reverse, unique, {}, 0.95, false), null);
+  assert.equal(groupMax(reverse, {}, unique), -14);
+  assert.equal(groupMin(invertedReverse, unique, {}, 0.95, false), 14);
+  assert.equal(groupMax(invertedReverse, {}, unique), null);
+});
+
+test('Tier 1 exact defaults respect EE2 reverse and inverted threshold direction', () => {
+  const rare = { game: 'poe2', rarity: 'rare' };
+  const reverse = group({
+    id: 'explicit.stat_2267564181',
+    text: 'Require # additional enemies to be Surrounded',
+    roll: -14,
+    bounds: { min: -15, max: -10 }
+  });
+  const invertedReverse = group({
+    id: 'explicit.stat_644456512',
+    text: '#% reduced Flask Charges used',
+    roll: -14,
+    bounds: { min: -15, max: -10 },
+    ee2SignedRoll: -14,
+    ee2SignedBounds: { min: -15, max: -10 }
+  });
+  assert.equal(groupMin(reverse, rare, {}, 0.95, false), null);
+  assert.equal(groupMax(reverse, {}, rare), -14);
+  assert.equal(groupMin(invertedReverse, rare, {}, 0.95, false), 14);
+  assert.equal(groupMax(invertedReverse, {}, rare), null);
 });
 
 test('a real rare preview does not flag a high roll from a lower/unknown tier', async () => {
