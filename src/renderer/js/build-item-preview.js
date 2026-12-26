@@ -80,18 +80,6 @@ function requirementValues(value) {
   return requirements;
 }
 
-function requirementList(requirements) {
-  const labels = [['level', 'Level'], ['strength', 'Str'], ['dexterity', 'Dex'], ['intelligence', 'Int']];
-  return labels
-    .filter(([key]) => Number.isFinite(Number(requirements?.[key])) && Number(requirements[key]) > 0)
-    .map(([key, name]) => ({ name, values: [String(requirements[key])] }));
-}
-
-function numericValue(value) {
-  if (value && typeof value === 'object') return Number(value.max ?? value.min) || 0;
-  return Number(value) || 0;
-}
-
 function averageRange(value) {
   const match = /(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)/.exec(String(value || '').replace(/,/g, ''));
   return match ? (Number(match[1]) + Number(match[2])) / 2 : null;
@@ -102,99 +90,6 @@ function propertyNumber(properties, pattern) {
   if (!property) return null;
   const number = /-?\d+(?:\.\d+)?/.exec(String(property.values?.[0] || '').replace(/,/g, ''));
   return number ? Number(number[0]) : null;
-}
-
-/**
- * Mobalytics' native export omits the clipboard's property lines, and PoB item
- * blocks have no "Item Class:" header. Fill those structural fields from the
- * shipped base-item metadata; keep any explicit values already in the item.
- */
-function addBaseProperties(properties, baseDetail, displayMods) {
-  if (!baseDetail) return;
-  const base = baseDetail.properties || {};
-  const texts = displayMods.map((mod) => mod.text);
-  const has = (pattern) => properties.some((property) => pattern.test(String(property.name || '')));
-  const add = (name, value) => { if (!has(new RegExp(`^${name}$`, 'i'))) properties.push({ name, values: [value] }); };
-  const hasWeaponProperties = has(/^(Physical Damage|Elemental Damage|Critical Hit Chance|Attacks per Second)$/i);
-
-  if (!hasWeaponProperties && (base.attack_time || base.physical_damage_max)) {
-    let increasedPhysical = 0;
-    let increasedAttackSpeed = 0;
-    let increasedCritical = 0;
-    const added = {
-      Physical: { min: 0, max: 0 },
-      Fire: { min: 0, max: 0 },
-      Cold: { min: 0, max: 0 },
-      Lightning: { min: 0, max: 0 },
-      Chaos: { min: 0, max: 0 }
-    };
-    for (const text of texts) {
-      let match = /^Adds\s+(\d+(?:\.\d+)?)\s+to\s+(\d+(?:\.\d+)?)\s+(Physical|Fire|Cold|Lightning|Chaos)\s+Damage$/i.exec(text);
-      if (match) {
-        const bucket = added[match[3][0].toUpperCase() + match[3].slice(1).toLowerCase()];
-        bucket.min += Number(match[1]);
-        bucket.max += Number(match[2]);
-        continue;
-      }
-      match = /^(\d+(?:\.\d+)?)%\s+increased\s+(Physical Damage|Attack Speed|Critical Hit Chance)$/i.exec(text);
-      if (!match) continue;
-      if (/physical/i.test(match[2])) increasedPhysical += Number(match[1]);
-      else if (/attack speed/i.test(match[2])) increasedAttackSpeed += Number(match[1]);
-      else increasedCritical += Number(match[1]);
-    }
-    const basePhysMin = numericValue(base.physical_damage_min);
-    const basePhysMax = numericValue(base.physical_damage_max);
-    if (basePhysMax) {
-      const minimum = Math.round((basePhysMin + added.Physical.min) * (1 + increasedPhysical / 100));
-      const maximum = Math.round((basePhysMax + added.Physical.max) * (1 + increasedPhysical / 100));
-      add('Physical Damage', `${minimum}-${maximum}`);
-    }
-    for (const [name, bucket] of Object.entries(added)) {
-      if (name === 'Physical' || !bucket.max) continue;
-      add(`${name} Damage`, `${Math.round(bucket.min)}-${Math.round(bucket.max)}`);
-    }
-    if (base.critical_strike_chance) {
-      const critical = (Number(base.critical_strike_chance) / 100) * (1 + increasedCritical / 100);
-      add('Critical Hit Chance', `${critical.toFixed(2)}%`);
-    }
-    if (base.attack_time) {
-      const attacks = (1000 / Number(base.attack_time)) * (1 + increasedAttackSpeed / 100);
-      add('Attacks per Second', attacks.toFixed(2));
-    }
-  }
-
-  const defenceBase = {
-    Armour: numericValue(base.armour),
-    'Evasion Rating': numericValue(base.evasion),
-    'Energy Shield': numericValue(base.energy_shield),
-    Ward: numericValue(base.ward)
-  };
-  if (Object.values(defenceBase).some(Boolean)) {
-    const flat = { Armour: 0, 'Evasion Rating': 0, 'Energy Shield': 0, Ward: 0 };
-    const increased = { Armour: 0, 'Evasion Rating': 0, 'Energy Shield': 0, Ward: 0 };
-    for (const text of texts) {
-      let match = /^\+(\d+(?:\.\d+)?)\s+to\s+(?:maximum\s+)?(Evasion Rating|Energy Shield|Ward|Armour)$/i.exec(text);
-      if (match) {
-        const key = Object.keys(flat).find((name) => name.toLowerCase() === match[2].toLowerCase());
-        if (key) flat[key] += Number(match[1]);
-        continue;
-      }
-      match = /^(\d+(?:\.\d+)?)%\s+increased\s+(.+)$/i.exec(text);
-      if (!match) continue;
-      const scope = match[2].toLowerCase();
-      if (!/(^|\b)(armour|evasion|energy shield|ward)/.test(scope) || /(damage|attack|critical)/.test(scope)) continue;
-      if (/armour/.test(scope)) increased.Armour += Number(match[1]);
-      if (/evasion/.test(scope)) increased['Evasion Rating'] += Number(match[1]);
-      if (/energy shield/.test(scope)) increased['Energy Shield'] += Number(match[1]);
-      if (/ward/.test(scope)) increased.Ward += Number(match[1]);
-    }
-    for (const [name, baseValue] of Object.entries(defenceBase)) {
-      if (!baseValue && !flat[name] && !increased[name]) continue;
-      const value = Math.round((baseValue + flat[name]) * (1 + increased[name] / 100));
-      if (value) add(name, String(value));
-    }
-  }
-  if (base.spirit && !has(/^Spirit$/i)) add('Spirit', String(base.spirit));
 }
 
 function statsFromProperties(properties) {
@@ -218,13 +113,71 @@ function statsFromProperties(properties) {
   return Object.keys(stats).length ? stats : undefined;
 }
 
+function mobalyticsModifierType(modifiers) {
+  const known = new Set(['rune', 'bonded', 'enchant', 'fractured', 'desecrated', 'crafted', 'forgemarked', 'sanctified']);
+  const found = (Array.isArray(modifiers) ? modifiers : [])
+    .map((value) => String(value || '').toLowerCase())
+    .find((value) => known.has(value));
+  return found || 'explicit';
+}
+
+/** Build the shared listing fields from Mobalytics' authoritative equipment data. */
+function mobalyticsPreviewFields(item) {
+  const properties = [];
+  const pendingDamage = new Map();
+  let ilvl;
+  for (const stat of Array.isArray(item.stats) ? item.stats : []) {
+    const originalName = String(stat?.name || '').trim();
+    const value = String(stat?.value ?? '').trim();
+    if (!originalName || !value) continue;
+    if (/^Item Level$/i.test(originalName)) {
+      const parsed = Number(value);
+      if (Number.isFinite(parsed)) ilvl = parsed;
+      continue;
+    }
+    let match = /^Minimum\s+(.+?)\s+Damage$/i.exec(originalName);
+    if (match) {
+      pendingDamage.set(match[1].toLowerCase(), { name: `${match[1]} Damage`, min: value });
+      continue;
+    }
+    match = /^Maximum\s+(.+?)\s+Damage$/i.exec(originalName);
+    if (match) {
+      const pending = pendingDamage.get(match[1].toLowerCase());
+      if (pending) {
+        properties.push({ name: pending.name, values: [`${pending.min}-${value}`] });
+        pendingDamage.delete(match[1].toLowerCase());
+        continue;
+      }
+    }
+    properties.push({ name: /^Quality\b/i.test(originalName) ? 'Quality' : originalName, values: [value] });
+  }
+  const requirements = (Array.isArray(item.requirements) ? item.requirements : [])
+    .map((entry) => ({ name: String(entry?.name || '').trim(), values: [String(entry?.value ?? '').trim()] }))
+    .filter((entry) => entry.name && entry.values[0]);
+  const descriptions = (list, fallbackType) =>
+    (Array.isArray(list) ? list : [])
+      .map((entry) => ({
+        text: plainPobItemText(entry?.description),
+        type: fallbackType === 'implicit' ? 'implicit' : mobalyticsModifierType(entry?.modifiers)
+      }))
+      .filter((entry) => entry.text);
+  return {
+    properties,
+    requirements,
+    ilvl,
+    implicitDescriptions: descriptions(item.implicitDescriptions, 'implicit'),
+    explicitDescriptions: descriptions(item.explicitDescriptions, 'explicit')
+  };
+}
+
 /**
  * Turn one PoB item into the listing view consumed by the shared Price Check
- * GGG item-detail renderer. Build-guide annotations after the actual mods are
- * not item information and are discarded. Optional baseDetail supplies the
- * base item's class/properties/requirements when the export omitted them.
+ * GGG item-detail renderer. `authoritative` is Mobalytics' equipment object
+ * (final stats/requirements/descriptions); it is preferred over raw text.
+ * `baseDetail` only contributes static type-label and base-implicit data.
+ * Build-guide commentary after the actual mods is never item information.
  */
-export function pobItemPreviewListing(entry, baseDetail = null) {
+export function pobItemPreviewListing(entry, { baseDetail = null, authoritative = null } = {}) {
   const summary = entry?.summary || summarizePobItem(entry?.raw || '');
   const lines = String(entry?.raw || '')
     .replace(/\r/g, '')
@@ -253,33 +206,33 @@ export function pobItemPreviewListing(entry, baseDetail = null) {
     modCandidates = tail.slice(firstSeparator + 1).filter((line) => line !== '--------');
   }
   const flags = [];
-  const properties = [];
-  const requirements = [];
-  let itemLevel;
+  const rawProperties = [];
+  const rawRequirements = [];
+  let rawItemLevel;
 
   for (const line of metadataLines) {
     if (FLAG_PATTERN.test(line)) {
       if (!flags.includes(line)) flags.push(line);
     } else if (/^Item Level:\s*\d+/i.test(line)) {
-      itemLevel = Number((line.match(/^Item Level:\s*(\d+)/i) || [])[1]);
+      rawItemLevel = Number((line.match(/^Item Level:\s*(\d+)/i) || [])[1]);
     } else if (/^Unique ID:|^Base ID:|^(?:Prefix|Suffix|Rune ID):/i.test(line)) {
       // PoB bookkeeping, not part of the item panel.
     } else if (/^LevelReq:\s*\d+/i.test(line)) {
-      requirements.push({ name: 'Level', values: [(line.match(/^LevelReq:\s*(\d+)/i) || [])[1]] });
+      rawRequirements.push({ name: 'Level', values: [(line.match(/^LevelReq:\s*(\d+)/i) || [])[1]] });
     } else if (/^(?:Requires:|Requires Level\s+)\s*\S/i.test(line)) {
       const value = line.replace(/^Requires:?\s*/i, '');
-      if (!requirements.length) requirements.push(...requirementValues(value));
+      if (!rawRequirements.length) rawRequirements.push(...requirementValues(value));
     } else if (/^Quality:\s*[+-]?\d+/i.test(line)) {
       const quality = Number((line.match(/Quality:\s*([+-]?\d+)/i) || [])[1]);
-      if (quality) properties.push({ name: 'Quality', values: [`+${quality}%`] });
+      if (quality) rawProperties.push({ name: 'Quality', values: [`+${quality}%`] });
     } else if (/^Sockets:/i.test(line)) {
-      properties.push({ name: 'Sockets', values: [line.replace(/^Sockets:\s*/i, '')] });
+      rawProperties.push({ name: 'Sockets', values: [line.replace(/^Sockets:\s*/i, '')] });
     } else {
       const colon = line.indexOf(':');
       if (colon > 0) {
         const name = line.slice(0, colon).trim();
         if (PROPERTY_PATTERN.test(name)) {
-          properties.push({ name, values: [cleanPropertyValue(line.slice(colon + 1))] });
+          rawProperties.push({ name, values: [cleanPropertyValue(line.slice(colon + 1))] });
         }
       }
     }
@@ -295,13 +248,29 @@ export function pobItemPreviewListing(entry, baseDetail = null) {
     type: modTypeFor(line, fallback),
     key: `pob-${fallback}-${index}`
   });
-  const displayMods = [
+  const rawDisplayMods = [
     ...implicitLines.map((line, index) => toDisplayMod(line, 'implicit', index)),
     ...explicitLines.map((line, index) => toDisplayMod(line, 'explicit', index))
   ].filter((mod) => mod.text);
-  addBaseProperties(properties, baseDetail, displayMods);
-  if (!requirements.length && baseDetail?.requirements) {
-    requirements.push(...requirementList(baseDetail.requirements));
+
+  const authoritativeMeta = authoritative ? mobalyticsPreviewFields(authoritative) : null;
+  const properties = authoritativeMeta ? authoritativeMeta.properties : rawProperties;
+  const requirements = authoritativeMeta ? authoritativeMeta.requirements : rawRequirements;
+  const itemLevel = authoritativeMeta?.ilvl ?? rawItemLevel;
+  let displayMods = authoritativeMeta
+    ? [
+        ...authoritativeMeta.implicitDescriptions,
+        ...authoritativeMeta.explicitDescriptions
+      ]
+    : rawDisplayMods;
+  if (authoritativeMeta && !displayMods.some((mod) => mod.type === 'implicit')) {
+    const implicitText = Array.isArray(baseDetail?.implicitText) ? baseDetail.implicitText : [];
+    if (implicitText.length) {
+      displayMods = [
+        ...implicitText.map((text) => ({ text: plainPobItemText(text), type: 'implicit' })).filter((mod) => mod.text),
+        ...displayMods
+      ];
+    }
   }
   const className = baseDetail?.itemClass || reportedClass.replace(/s$/, '');
   const tags = className && TYPE_TAG_CLASSES.has(className) ? [className] : [];

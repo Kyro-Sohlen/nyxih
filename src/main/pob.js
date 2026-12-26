@@ -12,7 +12,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { normalizeClass } = require('./trade/categories');
 const { version: APP_VERSION } = require('../../package.json');
-const { buildNativeMobalyticsXml } = require('./mobalytics-native');
+const { buildNativeMobalyticsXml, normalizeMobalyticsEquipment } = require('./mobalytics-native');
 const { convertMaxrollPlanner } = require('./maxroll-native');
 const { slateToText } = require('./rich-text-notes');
 
@@ -346,6 +346,85 @@ async function fetchMobalyticsGuideNotes(documentId, fetchImpl) {
   }
 }
 
+const MOBALYTICS_EQUIPMENT_FRAGMENTS = `
+fragment NyxihMobalyticsEquipmentItem on Poe2DocumentUgWidgetEquipmentCommonV1 {
+  slug isUnique isImported iconURL name itemClassSlug modifiers
+  explicitDescriptions { description modifiers mustHave }
+  implicitDescriptions { description modifiers mustHave }
+  prefixes { mustHave slug } suffixes { modifiers mustHave slug }
+  requirements { name value } stats { name value }
+}
+fragment NyxihMobalyticsEquipmentRune on Poe2DocumentUgWidgetEquipmentRuneV1 { slug iconUrl }`;
+
+function mobalyticsEquipmentQuery(ref) {
+  const { field, inputType } = mobalyticsDocumentLookup(ref);
+  return `query NyxihMobalyticsEquipment($input: ${inputType}) {
+  poe2 { documents { ${field}(input: $input) {
+    error errorMessage
+    data { ... on Poe2UserGeneratedDocument { data { name buildVariants { values { id equipment {
+      amulet { commonItem { ...NyxihMobalyticsEquipmentItem } }
+      belt { commonItem { ...NyxihMobalyticsEquipmentItem } }
+      body { commonItem { ...NyxihMobalyticsEquipmentItem } runes { ...NyxihMobalyticsEquipmentRune } }
+      boots { commonItem { ...NyxihMobalyticsEquipmentItem } runes { ...NyxihMobalyticsEquipmentRune } }
+      gloves { commonItem { ...NyxihMobalyticsEquipmentItem } runes { ...NyxihMobalyticsEquipmentRune } }
+      helmet { commonItem { ...NyxihMobalyticsEquipmentItem } runes { ...NyxihMobalyticsEquipmentRune } }
+      flask1 { commonItem { ...NyxihMobalyticsEquipmentItem } }
+      flask2 { commonItem { ...NyxihMobalyticsEquipmentItem } }
+      charm1 { commonItem { ...NyxihMobalyticsEquipmentItem } }
+      charm2 { commonItem { ...NyxihMobalyticsEquipmentItem } }
+      charm3 { commonItem { ...NyxihMobalyticsEquipmentItem } }
+      leftRing { commonItem { ...NyxihMobalyticsEquipmentItem } }
+      rightRing { commonItem { ...NyxihMobalyticsEquipmentItem } }
+      extraRing { commonItem { ...NyxihMobalyticsEquipmentItem } }
+      mainHand {
+        set1 { commonItem { ...NyxihMobalyticsEquipmentItem } runes { ...NyxihMobalyticsEquipmentRune } }
+        set2 { commonItem { ...NyxihMobalyticsEquipmentItem } runes { ...NyxihMobalyticsEquipmentRune } }
+      }
+      offHand {
+        set1 { commonItem { ...NyxihMobalyticsEquipmentItem } runes { ...NyxihMobalyticsEquipmentRune } }
+        set2 { commonItem { ...NyxihMobalyticsEquipmentItem } runes { ...NyxihMobalyticsEquipmentRune } }
+      }
+    } } } } } } }
+  } } }
+${MOBALYTICS_EQUIPMENT_FRAGMENTS}`;
+}
+
+/** Authoritative per-item stats/requirements/descriptions from Mobalytics' planner. */
+async function fetchMobalyticsEquipment(ref, { fetchImpl = globalThis.fetch } = {}) {
+  if (!ref || ref.game !== 'poe2' || typeof fetchImpl !== 'function') return { ok: false };
+  try {
+    const response = await fetchImpl(`${MOBALYTICS_ORIGIN}/api/poe-2/v1/graphql/query`, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        'User-Agent': `Nyxih/${APP_VERSION} (Path of Exile companion; +https://github.com/Kyro-Sohlen/nyxih)`
+      },
+      body: JSON.stringify({
+        operationName: 'NyxihMobalyticsEquipment',
+        query: mobalyticsEquipmentQuery(ref),
+        variables: { input: mobalyticsDocumentLookup(ref).input }
+      })
+    });
+    if (!response?.ok) return { ok: false };
+    const payload = await response.json();
+    if (Array.isArray(payload?.errors) && payload.errors.length) return { ok: false };
+    const { field } = mobalyticsDocumentLookup(ref);
+    const document = payload?.data?.poe2?.documents?.[field]?.data?.data;
+    const values = document?.buildVariants?.values;
+    if (!Array.isArray(values)) return { ok: false };
+    return {
+      ok: true,
+      variants: values.map((variant) => ({
+        id: String(variant.id),
+        slots: normalizeMobalyticsEquipment(variant.equipment || {})
+      }))
+    };
+  } catch {
+    return { ok: false };
+  }
+}
+
 /**
  * Guides without a top-level PoB code can still expose native Build Planner
  * variants. Each variant has an exportToGame JSON string. Convert those six
@@ -402,6 +481,10 @@ async function fetchNativeMobalyticsBuild(documentId, ref, data, fetchImpl) {
     const variants = settled.filter(Boolean);
     if (!variants.length) return null;
     const xml = buildNativeMobalyticsXml(variants, { name: data?.name || '' });
+    const equipment = await fetchMobalyticsEquipment(ref, { fetchImpl });
+    const equipmentByVariant = new Map(
+      (equipment.ok ? equipment.variants : []).map((variant) => [variant.id, variant.slots])
+    );
     if (xml.length > MAX_XML_LENGTH) return { ok: false, message: 'The Mobalytics native build is too large.' };
     return {
       ok: true,
@@ -410,7 +493,15 @@ async function fetchNativeMobalyticsBuild(documentId, ref, data, fetchImpl) {
       source: 'mobalytics',
       url: ref.url,
       name: typeof data?.name === 'string' ? data.name : '',
-      game: 'poe2'
+      game: 'poe2',
+      itemMetadata: equipment.ok
+        ? {
+            variants: variants.map((variant) => ({
+              id: String(variant.id),
+              slots: equipmentByVariant.get(String(variant.id)) || null
+            }))
+          }
+        : null
     };
   } catch {
     return null;
@@ -942,7 +1033,8 @@ function pobItemDetails(items = [], game = 'poe2') {
     return {
       itemClass: detail.c || '',
       properties: detail.p || {},
-      requirements: detail.r || {}
+      requirements: detail.r || {},
+      implicitText: detail.i || []
     };
   });
 }
@@ -1012,6 +1104,8 @@ module.exports = {
   fetchPoeNinjaPob,
   parseMobalyticsUrl,
   fetchMobalyticsPob,
+  fetchMobalyticsEquipment,
+  mobalyticsEquipmentQuery,
   extractMobalyticsGuideNotes,
   parseMaxrollPlannerUrl,
   fetchMaxrollPlanner,

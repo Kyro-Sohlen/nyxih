@@ -134,6 +134,7 @@ const artIconCache = new Map();
 const artIconPending = new Set();
 const artDetailCache = new Map();
 const artDetailPending = new Set();
+const mobalyticsEquipmentPending = new Set();
 const gemInfoCache = new Map();
 const gemInfoPending = new Map();
 const treeDataCache = new Map();
@@ -335,6 +336,12 @@ function ensureSelections(data) {
 
 function currentItemSet(data) {
   return data.itemSets.find((set) => set.id === state.itemSetId) || data.itemSets[0] || null;
+}
+
+function mobalyticsItemForSlot(data, slotName) {
+  const set = currentItemSet(data);
+  const index = set ? data.itemSets.indexOf(set) : -1;
+  return index >= 0 ? data.mobalyticsEquipment?.[index]?.[slotName] || null : null;
 }
 
 function currentSkillSet(data) {
@@ -925,6 +932,29 @@ async function hydrateArtDetails(build) {
   } finally {
     for (const [key] of missing) artDetailPending.delete(key);
     if (changed && state.tab === 'items' && selectedBuild()) renderMain();
+  }
+}
+
+async function hydrateMobalyticsEquipment(build) {
+  const data = build?.data;
+  const nativePlannerBuild = /^Imported from Mobalytics Build Planner\b/m.test(String(data?.notes || ''));
+  if (!data || data.mobalyticsEquipment || build.source !== 'mobalytics' || !nativePlannerBuild) return;
+  if (mobalyticsEquipmentPending.has(build.id)) return;
+  const url = String(build.rawInput || build.url || '');
+  if (!/^https?:\/\//i.test(url) || !window.nyxih?.pobMobalyticsEquipment) return;
+  mobalyticsEquipmentPending.add(build.id);
+  let changed = false;
+  try {
+    const result = await window.nyxih.pobMobalyticsEquipment({ url });
+    if (result?.ok && Array.isArray(result.variants)) {
+      mergeImportedItemMetadata(data, { itemMetadata: result });
+      changed = persistBuilds();
+    }
+  } catch {
+    /* The raw item text still supplies the fields it actually contains. */
+  } finally {
+    mobalyticsEquipmentPending.delete(build.id);
+    if (changed && state.tab === 'items' && selectedBuild() === build) renderMain();
   }
 }
 
@@ -3783,6 +3813,7 @@ function renderMain() {
   if (state.tab === 'items') {
     void hydrateArtIcons(build);
     void hydrateArtDetails(build);
+    void hydrateMobalyticsEquipment(build);
     void hydrateGemInfo(build);
   }
   if (state.tab === 'tree') wireTree(build);
@@ -4260,8 +4291,8 @@ async function handleMenuAction(action) {
   else if (action === 'copy') await copyText(gemClipboardText(gem), 'Gem text copied.');
 }
 
-function artTooltipHtml(entry, baseDetail = null) {
-  return gggListingDetailHtml(pobItemPreviewListing(entry, baseDetail));
+function artTooltipHtml(entry, baseDetail = null, authoritative = null) {
+  return gggListingDetailHtml(pobItemPreviewListing(entry, { baseDetail, authoritative }));
 }
 
 const GEM_COLOR_LABELS = {
@@ -4329,7 +4360,11 @@ function showArtTip(art) {
     hideArtTip();
     return;
   }
-  tip.innerHTML = artTooltipHtml(entry, artDetailFor(entry.summary, build.data.game));
+  tip.innerHTML = artTooltipHtml(
+    entry,
+    artDetailFor(entry.summary, build.data.game),
+    mobalyticsItemForSlot(build.data, entry.slotName)
+  );
   tip.className = `pb-item-tip pb-ggg-tip rarity-${esc(entry.summary.rarity)}`;
   tip.hidden = false;
   const rect = art.getBoundingClientRect();
@@ -4389,6 +4424,15 @@ function mergeImportedGuideNotes(data, decoded) {
   return data;
 }
 
+function mergeImportedItemMetadata(data, decoded) {
+  const variants = decoded?.itemMetadata?.variants;
+  if (!Array.isArray(variants) || !variants.length) return data;
+  data.mobalyticsEquipment = variants.map((variant) =>
+    variant?.slots && typeof variant.slots === 'object' ? variant.slots : {}
+  );
+  return data;
+}
+
 async function submitImport() {
   const input = byId('pb-import-input');
   const nameInput = byId('pb-import-name');
@@ -4413,6 +4457,7 @@ async function submitImport() {
         ? parseSolvedExileBuild(decoded.solved, decoded.meta || null)
         : parsePobBuild(decoded.xml);
     mergeImportedGuideNotes(data, decoded);
+    mergeImportedItemMetadata(data, decoded);
     if (!data.itemSets.length && !data.skillSets.length && !data.treeSpecs.length) {
       throw new Error('This build has no item, skill or passive-tree data.');
     }
@@ -4491,6 +4536,7 @@ async function updateBuildFromSource(button, { silent = false } = {}) {
         ? parseSolvedExileBuild(decoded.solved, decoded.meta || null)
         : parsePobBuild(decoded.xml);
     mergeImportedGuideNotes(data, decoded);
+    mergeImportedItemMetadata(data, decoded);
     if (!data.itemSets.length && !data.skillSets.length && !data.treeSpecs.length) {
       throw new Error('The source returned no item, skill or passive-tree data.');
     }

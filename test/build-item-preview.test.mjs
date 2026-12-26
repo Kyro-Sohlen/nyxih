@@ -21,6 +21,32 @@ const raw = [
   'I highly recommend <rgb(242, 191, 67)>{Chaos Inoculation} even if the tag is <u>{<b>{DOES NOT}} what you expect.'
 ].join('\n');
 
+const reckonerEquipment = {
+  stats: [
+    { name: 'Quality', value: '+20%' },
+    { name: 'Evasion Rating', value: '1433' },
+    { name: 'Energy Shield', value: '435' },
+    { name: 'Item Level', value: '82' }
+  ],
+  requirements: [
+    { name: 'Level', value: '62' },
+    { name: 'Dex', value: '62' },
+    { name: 'Int', value: '62' }
+  ],
+  explicitDescriptions: [
+    { description: 'Gain 8% of maximum Life as Extra maximum Energy Shield', modifiers: ['fractured'] },
+    { description: '+194 to Evasion Rating', modifiers: [] },
+    { description: '+58 to maximum Energy Shield', modifiers: [] },
+    { description: '139% increased Evasion and Energy Shield', modifiers: [] },
+    { description: '+28% to Lightning Resistance', modifiers: ['desecrated'] },
+    { description: 'Hits against you have 50% reduced Critical Damage Bonus', modifiers: ['crafted'] }
+  ],
+  implicitDescriptions: [],
+  runes: [{ slug: 'perfect-iron-rune' }, { slug: 'perfect-iron-rune' }]
+};
+
+const reckonerBase = { itemClass: 'Body Armour', implicitText: ['Gain 1 Tailwind when you enter Stealth'] };
+
 test('Builds item previews use the shared GGG Price Check item renderer, not raw PoB markup', () => {
   const summary = summarizePobItem(raw);
   const listing = pobItemPreviewListing({ summary, raw });
@@ -73,90 +99,144 @@ test('Builds GGG preview conversion keeps item properties and annotated affix ty
   assert.match(html, /style="color:var\(--poe-mod-explicit\)">\+50 to maximum Life/);
 });
 
-test('Builds fills Mobalytics-style omitted properties from shipped base-item metadata', () => {
-  const details = JSON.parse(fs.readFileSync(new URL('../data/poe2/base-details.json', import.meta.url), 'utf8'));
-  const baseDetail = (name) => {
-    const detail = details[name.toLowerCase()];
-    return detail ? { itemClass: detail.c, properties: detail.p, requirements: detail.r } : null;
-  };
-  const weaponRaw = [
-    'Rarity: RARE',
-    'Plate Piercer',
-    'Plate Piercer',
-    'Implicits: 0',
-    'Causes 31% increased Stun Buildup',
-    'Adds 40 to 62 Cold Damage',
-    '110% increased Physical Damage',
-    '23% increased Attack Speed',
-    'Adds 13 to 23 Physical Damage',
-    '47% increased Critical Hit Chance',
-    '<b>{ALERT ALERT ALERT}. This guide text is not an item modifier.'
-  ].join('\n');
-  const weapon = pobItemPreviewListing(
-    { summary: summarizePobItem(weaponRaw), raw: weaponRaw },
-    baseDetail('Plate Piercer')
-  );
-  assert.deepEqual(weapon.preview.tags, ['Dagger']);
-  assert.deepEqual(weapon.preview.properties, [
-    { name: 'Physical Damage', values: ['78-153'] },
-    { name: 'Cold Damage', values: ['40-62'] },
-    { name: 'Critical Hit Chance', values: ['22.05%'] },
-    { name: 'Attacks per Second', values: ['2.21'] }
-  ]);
-  assert.deepEqual(weapon.preview.requirements, [
-    { name: 'Level', values: ['75'] },
-    { name: 'Dex', values: ['94'] },
-    { name: 'Int', values: ['74'] }
-  ]);
-  assert.deepEqual(weapon.stats, { pdps: 255.3, edps: 112.7, dps: 368 });
-  const weaponHtml = gggListingDetailHtml(weapon);
-  assert.match(weaponHtml, /<div class="ggg-tags"><span class="ggg-tag">Dagger<\/span><\/div>/);
-  assert.match(weaponHtml, /Physical Damage:<\/span><strong class="ggg-val">78-153<\/strong>/);
-  assert.match(weaponHtml, /Cold Damage:<\/span><strong class="ggg-val-cold">40-62<\/strong>/);
-  assert.match(weaponHtml, /Attacks per Second:<\/span><strong class="ggg-val">2.21<\/strong>/);
-  assert.match(weaponHtml, /Requires: <strong>Level: 75, 94 Dex, 74 Int<\/strong>/);
-  assert.match(weaponHtml, /DPS:<\/span><strong>368<\/strong>/);
-  assert.doesNotMatch(weaponHtml, /ggg-description|This guide text is not an item modifier|ALERT ALERT/);
-
-  const armour = pobItemPreviewListing(
+test('Builds uses Mobalytics’ authoritative final defences, requirements and modifier descriptions', () => {
+  const listing = pobItemPreviewListing(
     { summary: summarizePobItem(raw), raw },
-    baseDetail('Reckoner Jacket')
+    { baseDetail: reckonerBase, authoritative: reckonerEquipment }
   );
-  assert.deepEqual(armour.preview.properties, [
-    { name: 'Evasion Rating', values: ['998'] },
-    { name: 'Energy Shield', values: ['307'] }
+  assert.deepEqual(listing.preview.properties, [
+    { name: 'Quality', values: ['+20%'] },
+    { name: 'Evasion Rating', values: ['1433'] },
+    { name: 'Energy Shield', values: ['435'] }
   ]);
-  assert.deepEqual(armour.preview.requirements.map((entry) => entry.name), ['Level', 'Dex', 'Int']);
+  assert.deepEqual(listing.preview.requirements, [
+    { name: 'Level', values: ['62'] },
+    { name: 'Dex', values: ['62'] },
+    { name: 'Int', values: ['62'] }
+  ]);
+  assert.equal(listing.ilvl, 82);
+  assert.deepEqual(listing.displayMods.map((mod) => [mod.type, mod.text]), [
+    ['implicit', 'Gain 1 Tailwind when you enter Stealth'],
+    ['fractured', 'Gain 8% of maximum Life as Extra maximum Energy Shield'],
+    ['explicit', '+194 to Evasion Rating'],
+    ['explicit', '+58 to maximum Energy Shield'],
+    ['explicit', '139% increased Evasion and Energy Shield'],
+    ['desecrated', '+28% to Lightning Resistance'],
+    ['crafted', 'Hits against you have 50% reduced Critical Damage Bonus']
+  ]);
+  const html = gggListingDetailHtml(listing);
+  assert.match(html, /Quality:<\/span><strong class="ggg-val">\+20%<\/strong>/);
+  assert.match(html, /Evasion Rating:<\/span><strong class="ggg-val">1433<\/strong>/);
+  assert.match(html, /Energy Shield:<\/span><strong class="ggg-val">435<\/strong>/);
+  assert.match(html, /Item Level: <strong>82<\/strong>/);
+  assert.match(html, /Requires: <strong>Level: 62, 62 Dex, 62 Int<\/strong>/);
+  assert.match(html, /Gain 1 Tailwind when you enter Stealth/);
+  assert.match(html, /color:var\(--poe-mod-fractured\)/);
+  assert.match(html, /color:var\(--poe-mod-desecrated\)/);
+  assert.doesNotMatch(html, />998<|>307</, 'must not show the previously fabricated derived defences');
+  assert.doesNotMatch(html, /ggg-description|This base is new|ALERT ALERT/);
 });
 
-test('main-process base detail lookup resolves base item metadata for both games', () => {
-  const require = createRequire(import.meta.url);
-  const { pobItemDetails } = require('../src/main/pob.js');
-  const [weapon, armour] = pobItemDetails(
-    [{ baseType: 'Plate Piercer' }, { baseType: 'Reckoner Jacket' }],
-    'poe2'
+test('Builds uses authoritative Mobalytics weapon damage, crit, attack speed, item level and DPS', () => {
+  const summary = summarizePobItem(raw.replace(/Reckoner Jacket/g, 'Plate Piercer'));
+  const equipment = {
+    stats: [
+      { name: 'Quality', value: '+20%' },
+      { name: 'Minimum Physical Damage', value: '119' },
+      { name: 'Maximum Physical Damage', value: '213' },
+      { name: 'Minimum Cold Damage', value: '49' },
+      { name: 'Maximum Cold Damage', value: '77' },
+      { name: 'Critical Hit Chance', value: '23.25%' },
+      { name: 'Attacks per Second', value: '2.23' },
+      { name: 'Item Level', value: '77' }
+    ],
+    requirements: [
+      { name: 'Level', value: '75' }, { name: 'Dex', value: '94' }, { name: 'Int', value: '74' }
+    ],
+    explicitDescriptions: [
+      { description: 'Adds 49 to 77 Cold Damage', modifiers: ['fractured'] },
+      { description: '125% increased Physical Damage', modifiers: [] },
+      { description: '24% increased Attack Speed', modifiers: [] },
+      { description: 'Causes 33% increased Stun Buildup', modifiers: [] },
+      { description: '55% increased Critical Hit Chance', modifiers: ['desecrated'] },
+      { description: 'Adds 20 to 29 Physical Damage', modifiers: ['crafted'] }
+    ],
+    implicitDescriptions: []
+  };
+  const listing = pobItemPreviewListing(
+    { summary, raw: raw.replace(/Reckoner Jacket/g, 'Plate Piercer') },
+    {
+      baseDetail: { itemClass: 'Dagger', implicitText: ['Ambushing Hits with this weapon Break (1500-2000) Armour'] },
+      authoritative: equipment
+    }
   );
-  assert.equal(weapon.itemClass, 'Dagger');
-  assert.equal(weapon.properties.attack_time, 556);
-  assert.equal(weapon.properties.physical_damage_min, 24);
-  assert.equal(armour.itemClass, 'Body Armour');
-  assert.deepEqual(armour.properties.evasion, { max: 234, min: 234 });
-  assert.equal(armour.requirements.dexterity, 62);
-  assert.equal(pobItemDetails([{ baseType: 'Two-Toned Boots' }], 'poe1')[0].itemClass, 'Boots');
+  assert.deepEqual(listing.preview.tags, ['Dagger']);
+  assert.deepEqual(listing.preview.properties, [
+    { name: 'Quality', values: ['+20%'] },
+    { name: 'Physical Damage', values: ['119-213'] },
+    { name: 'Cold Damage', values: ['49-77'] },
+    { name: 'Critical Hit Chance', values: ['23.25%'] },
+    { name: 'Attacks per Second', values: ['2.23'] }
+  ]);
+  assert.equal(listing.ilvl, 77);
+  assert.deepEqual(listing.stats, { pdps: 370.2, edps: 140.5, dps: 510.7 });
+  const html = gggListingDetailHtml(listing);
+  assert.match(html, /<div class="ggg-tags"><span class="ggg-tag">Dagger<\/span><\/div>/);
+  assert.match(html, /Physical Damage:<\/span><strong class="ggg-val">119-213<\/strong>/);
+  assert.match(html, /Cold Damage:<\/span><strong class="ggg-val-cold">49-77<\/strong>/);
+  assert.match(html, /Critical Hit Chance:<\/span><strong class="ggg-val">23.25%<\/strong>/);
+  assert.match(html, /Attacks per Second:<\/span><strong class="ggg-val">2.23<\/strong>/);
+  assert.match(html, /Item Level: <strong>77<\/strong>/);
+  assert.match(html, /Requires: <strong>Level: 75, 94 Dex, 74 Int<\/strong>/);
+  assert.match(html, /DPS:<\/span><strong>510.7<\/strong>/);
 });
 
-test('Builds loads the shared GGG styles/helper and its tooltip uses the shared renderer', () => {
+test('Mobalytics equipment normalization preserves stats and descriptions and attaches items to Builds slots', () => {
+  const require = createRequire(import.meta.url);
+  const { normalizeMobalyticsEquipment } = require('../src/main/mobalytics-native.js');
+  const { pobItemDetails } = require('../src/main/pob.js');
+  const slots = normalizeMobalyticsEquipment({
+    body: {
+      commonItem: {
+        name: 'Reckoner Jacket', slug: 'reckoner-jacket', itemClassSlug: 'body-armour',
+        stats: reckonerEquipment.stats, requirements: reckonerEquipment.requirements,
+        explicitDescriptions: reckonerEquipment.explicitDescriptions,
+        implicitDescriptions: null, poe2TradeRequest: { query: 'not stored' }
+      },
+      runes: [{ slug: 'perfect-iron-rune', iconUrl: 'https://example.invalid/rune.avif' }]
+    },
+    mainHand: { set1: { commonItem: { name: 'Plate Piercer', stats: [] } } },
+    leftRing: { commonItem: { name: 'Unset Ring' } },
+    rightRing: { commonItem: { name: 'Amethyst Ring' } }
+  });
+  assert.deepEqual(slots['Body Armour'].stats, reckonerEquipment.stats);
+  assert.equal(slots['Body Armour'].runes[0].slug, 'perfect-iron-rune');
+  assert.equal('poe2TradeRequest' in slots['Body Armour'], false);
+  assert.equal(slots['Weapon 1'].name, 'Plate Piercer');
+  assert.equal(slots['Ring 1'].name, 'Unset Ring');
+  assert.equal(slots['Ring 2'].name, 'Amethyst Ring');
+  const base = pobItemDetails([{ baseType: 'Reckoner Jacket' }], 'poe2')[0];
+  assert.equal(base.itemClass, 'Body Armour');
+  assert.deepEqual(base.implicitText, ['Gain 1 Tailwind when you enter Stealth']);
+  assert.equal(pobItemDetails([{ baseType: 'Wanderlust' }], 'poe1')[0], null);
+});
+
+test('Builds loads the shared GGG styles/helper and passes authoritative equipment metadata to its tooltip', () => {
   const html = fs.readFileSync(new URL('../src/renderer/builds.html', import.meta.url), 'utf8');
   const script = fs.readFileSync(new URL('../src/renderer/js/builds.js', import.meta.url), 'utf8');
+  const preview = fs.readFileSync(new URL('../src/renderer/js/build-item-preview.js', import.meta.url), 'utf8');
   const preload = fs.readFileSync(new URL('../src/preload/preload.js', import.meta.url), 'utf8');
   const ipc = fs.readFileSync(new URL('../src/main/ipc.js', import.meta.url), 'utf8');
   assert.match(html, /styles\/search-ggg\.css/);
   assert.match(script, /import '\.\/search-card\.js'/);
   assert.match(script, /import \{ gggListingDetailHtml \} from '\.\/views\/price\.js'/);
-  assert.match(script, /function artTooltipHtml\(entry, baseDetail = null\) \{\s*return gggListingDetailHtml\(pobItemPreviewListing\(entry, baseDetail\)\);/);
-  assert.match(script, /hydrateArtDetails\(build\)/);
+  assert.match(script, /function artTooltipHtml\(entry, baseDetail = null, authoritative = null\) \{\s*return gggListingDetailHtml\(pobItemPreviewListing\(entry, \{ baseDetail, authoritative \}\)\);/);
+  assert.match(script, /mobalyticsItemForSlot\(build\.data, entry\.slotName\)/);
+  assert.match(script, /hydrateMobalyticsEquipment\(build\)/);
+  assert.match(script, /mergeImportedItemMetadata\(data, decoded\)/);
   assert.match(script, /pb-item-tip pb-ggg-tip rarity-/);
   assert.doesNotMatch(script, /<div class="pb-tip-mod/);
-  assert.match(preload, /pobItemDetails: \(payload\) => ipcRenderer\.invoke\('nyxih:pob:item-details'/);
-  assert.match(ipc, /nyxih:pob:item-details/);
+  assert.doesNotMatch(preview, /addBaseProperties|derived properties/);
+  assert.match(preload, /pobMobalyticsEquipment: \(payload\) => ipcRenderer\.invoke\('nyxih:pob:mobalytics-equipment'/);
+  assert.match(ipc, /nyxih:pob:mobalytics-equipment/);
 });

@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1250
+
+Released 2026-12-26.
+
+- **Builds item panels now use Mobalytics’ real item values:** the native planner’s equipment data supplies final Evasion/Energy Shield/damage rolls, quality, item level, requirements and actual modifier descriptions. The reported Reckoner Jacket now shows Evasion Rating **1433** and Energy Shield **435** — not the incorrect 998/307 produced by 1.0.1249’s base-data estimates.
+- **No invented stats:** removed the 1.0.1249 base-data estimation entirely. Existing saved Mobalytics planner builds fetch this authoritative equipment data automatically when their Items tab is opened; newly imported or refreshed Mobalytics builds include it from the start. Items without this metadata show only the properties/requirements actually present in their item text.
+
 ## Status: 1.0.1249
 
 Released 2026-12-26.

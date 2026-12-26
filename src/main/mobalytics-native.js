@@ -217,4 +217,62 @@ function buildNativeMobalyticsXml(variants, options = {}) {
   ].join('\n');
 }
 
-module.exports = { buildNativeMobalyticsXml, meta };
+function cleanMobalyticsDescription(value) {
+  return String(value?.description || '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function normalizeDescriptionList(value) {
+  return (Array.isArray(value) ? value : [])
+    .map((entry) => ({
+      description: cleanMobalyticsDescription(entry),
+      modifiers: Array.isArray(entry?.modifiers) ? entry.modifiers.map(String) : []
+    }))
+    .filter((entry) => entry.description);
+}
+
+/**
+ * Compact Mobalytics' Build Planner equipment object into the slot-shaped
+ * authoritative item data Builds uses for its GGG-format previews. The API's
+ * `stats` are the final in-game defence/damage values; unlike the simplified
+ * exportToGame item block they include quality, item level and the current
+ * modifier rolls.
+ */
+function normalizeMobalyticsEquipment(equipment = {}) {
+  const out = {};
+  const add = (slotName, wrapped) => {
+    const item = wrapped?.commonItem;
+    if (!item) return;
+    out[slotName] = {
+      slug: String(item.slug || ''),
+      name: String(item.name || ''),
+      itemClassSlug: String(item.itemClassSlug || ''),
+      isUnique: Boolean(item.isUnique),
+      stats: (Array.isArray(item.stats) ? item.stats : [])
+        .map((entry) => ({ name: String(entry?.name || ''), value: String(entry?.value ?? '') }))
+        .filter((entry) => entry.name && entry.value),
+      requirements: (Array.isArray(item.requirements) ? item.requirements : [])
+        .map((entry) => ({ name: String(entry?.name || ''), value: String(entry?.value ?? '') }))
+        .filter((entry) => entry.name && entry.value),
+      explicitDescriptions: normalizeDescriptionList(item.explicitDescriptions),
+      implicitDescriptions: normalizeDescriptionList(item.implicitDescriptions),
+      runes: (Array.isArray(wrapped.runes) ? wrapped.runes : [])
+        .map((rune) => ({ slug: String(rune?.slug || ''), iconUrl: String(rune?.iconUrl || '') }))
+        .filter((rune) => rune.slug)
+    };
+  };
+  add('Weapon 1', equipment.mainHand?.set1);
+  add('Weapon 1 Swap', equipment.mainHand?.set2);
+  add('Weapon 2', equipment.offHand?.set1);
+  add('Weapon 2 Swap', equipment.offHand?.set2);
+  for (const [key, slotName] of [
+    ['helmet', 'Helmet'], ['body', 'Body Armour'], ['gloves', 'Gloves'], ['boots', 'Boots'],
+    ['amulet', 'Amulet'], ['belt', 'Belt'], ['leftRing', 'Ring 1'], ['rightRing', 'Ring 2'],
+    ['extraRing', 'Ring 3'], ['flask1', 'Flask 1'], ['flask2', 'Flask 2'], ['charm1', 'Charm 1'],
+    ['charm2', 'Charm 2'], ['charm3', 'Charm 3']
+  ]) add(slotName, equipment[key]);
+  return out;
+}
+
+module.exports = { buildNativeMobalyticsXml, normalizeMobalyticsEquipment, meta };

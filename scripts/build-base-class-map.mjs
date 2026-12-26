@@ -47,7 +47,8 @@ for (const [game, file] of Object.entries(sources)) {
       if (value.requirements?.[key]) requirements[key] = value.requirements[key];
     }
     if (Object.keys(properties).length || Object.keys(requirements).length) {
-      details.set(name, { c: itemClass, p: properties, r: requirements });
+      const implicitText = Array.isArray(value.implicit_text) ? value.implicit_text.filter(Boolean) : [];
+      details.set(name, { c: itemClass, p: properties, r: requirements, ...(implicitText.length ? { i: implicitText } : {}) });
     }
   }
   const sorted = Object.fromEntries([...classes.entries()].sort(([a], [b]) => a.localeCompare(b)));

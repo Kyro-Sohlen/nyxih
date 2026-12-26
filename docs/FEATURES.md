@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1249 (2026-12-26)
+**Status:** current as of 1.0.1250 (2026-12-26)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1250 highlights (2026-12-26)
+
+- **Authoritative item values (fixes 1.0.1249):** 1.0.1249 estimated missing Builds properties by applying simplified formulas to base-item data; this produced wrong Reckoner Jacket Evasion/ES (998/307 vs real 1433/435). Removed the estimator. Mobalytics native planner GraphQL now returns each variant’s `equipment` commonItem `stats`, `requirements`, `explicitDescriptions`/`implicitDescriptions`, plus `runes`. `fetchMobalyticsEquipment` fetches this by document slug; `fetchNativeMobalyticsBuild` now also returns `itemMetadata` (`{variants:[{id,slots}]}`) via `normalizeMobalyticsEquipment` to slot names.
+- **Persistence/refresh:** `mergeImportedItemMetadata` stores the variant slot metadata on the Builds item data during import/update/refresh. Old saved Mobalytics planner builds have no metadata snapshot; `hydrateMobalyticsEquipment` fetches it once automatically when the Items tab is active and persists it. Non-native Mobalytics (pobCode) and non-Mobalytics builds are excluded from that side-fetch; only their real raw item properties are shown. New `nyxih:pob:mobalytics-equipment` IPC/preload feeds the backfill.
+- **Preview:** `pobItemPreviewListing(entry,{baseDetail,authoritative})` prefers authoritative stats: combines Minimum/Maximum Damage pairs, reads quality/item level/requirements from metadata, uses actual descriptions with fractured/desecrated/crafted types and base implicit text. It never derives stats from base data. Shared `gggListingDetailHtml` now shows Reckoner Quality +20%, Evasion 1433, ES435, Item Level82, Level62/Dex62/Int62, implicit Tailwind and six rolled modifiers; Plate Piercer uses its authoritative Quality20, Physical119-213, Cold49-77, Crit23.25%, APS2.23, ilvl77, Level75/94Dex/74Int and DPS510.7. Mobalytics returns rune identities only; their effect text is not included in this source payload.
 
 ## 1.0.1249 highlights (2026-12-26)
 

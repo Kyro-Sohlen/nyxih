@@ -80,6 +80,22 @@ test('a guide without top-level PoB code falls back to native exportToGame varia
         error: null, data: { exportToGame: JSON.stringify(exportJson) }
       } } } } }) };
     }
+    if (body.operationName === 'NyxihMobalyticsEquipment') {
+      const data = { poe2: { documents: { userGeneratedDocumentBySlug: {
+        error: null,
+        data: { data: { buildVariants: { values: [{
+          id: '3',
+          equipment: { body: { commonItem: {
+            name: 'Reckoner Jacket', itemClassSlug: 'body-armour',
+            stats: [{ name: 'Evasion Rating', value: '1433' }, { name: 'Energy Shield', value: '435' }],
+            requirements: [{ name: 'Level', value: '62' }],
+            explicitDescriptions: [{ description: '+194 to Evasion Rating', modifiers: [] }],
+            implicitDescriptions: []
+          }, runes: [] } }
+        }] } } }
+      } } } };
+      return { ok: true, status: 200, json: async () => ({ data }) };
+    }
     throw new Error(`unexpected operation ${body.operationName}`);
   };
   const result = await fetchMobalyticsPob(parseMobalyticsUrl('https://mobalytics.gg/poe-2/builds/native-guide-without-code'), { fetchImpl });
@@ -91,6 +107,13 @@ test('a guide without top-level PoB code falls back to native exportToGame varia
   assert.equal(calls[1], 'Poe2UgNormalDocumentByIdQuery', 'the guide notes query is attempted after the document lookup');
   assert.ok(calls.includes('NyxihMobalyticsNative'));
   assert.ok(calls.includes('ExportBuild'));
+  assert.ok(calls.includes('NyxihMobalyticsEquipment'));
+  assert.equal(result.itemMetadata.variants.length, 1);
+  assert.equal(result.itemMetadata.variants[0].id, '3');
+  assert.deepEqual(result.itemMetadata.variants[0].slots['Body Armour'].stats, [
+    { name: 'Evasion Rating', value: '1433' },
+    { name: 'Energy Shield', value: '435' }
+  ]);
   const data = parsePobBuild(result.xml);
   assert.equal(data.treeSpecs[0].nodeIds[0], 10364);
 });
