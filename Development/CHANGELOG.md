@@ -1,5 +1,13 @@
 # Changelog
 
+## Release 1.0.1264 — Stats/base mode switch auto-searches immediately
+
+- **Requested UX:** switching between **stats** and **base** should perform the search itself, not just mark the view dirty and wait for an extra Search click.
+- **Fix:** `src/renderer/js/price-window.js` `switchToBase()` and `switchToStats()` now finish by calling `void runCheck({ exactSelection: true, force: true })` instead of `markDirty()`. The exact-mode state, saved stats selection, socket state, ilvl and fractured selection setup remain unchanged and occur before the call. `force` supersedes any in-flight check; re-clicking the already-active mode returns early without a request.
+- **Behavior retained:** Base mode still sends `baseMode:true` and exact base with only fractured-family IDs; Stats restores saved selections and sends explicit-family queries. Source smoke exercises the same renderer bundle.
+- **Tests:** added dynamic execution of the extracted switchToBase/switchToStats functions with fake ctx/runCheck: switching to Base immediately calls runCheck with `{exactSelection:true,force:true}` and mode base, selection fractured row/exactBase true; click active base no extra call; switch back Stats immediately calls runCheck restoring saved selection; click active stats no extra call. Expected suite880.
+- **Verification:** full suite **880/880**, overlay audit **129 checks**, data validation, release-note checker, diff and overlay build pass. Source smoke `SMOKE_OK`: 0 renderer errors, price246/73 ms, library saved3/restored3; current user snapshot restored. Installed smoke/CI/asset verification recorded after release.
+
 ## Release 1.0.1263 — Remove duplicate lower Rune Sockets row; header control is the only socket filter
 
 - **Reported from Runeforged Buckled Wraps / Silvertongue screenshots:** `Rune Sockets (N)` appeared both in the compact header socket control and again as a large checked property row below. The backend `socket.count` row was longstanding (used for default-on corrupted/over-cap state); enabling normal unique property rows made the duplicate obvious. Not limited to those two items.

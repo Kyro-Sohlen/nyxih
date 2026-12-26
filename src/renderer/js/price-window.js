@@ -1710,6 +1710,7 @@ function setMaxLive(id, value) {
  * what the base is.
  */
 function switchToBase() {
+  if (ctx.mode === 'base') return;
   const filters = ctx.trade && Array.isArray(ctx.trade.filters) ? ctx.trade.filters : [];
   if (ctx.mode !== 'base') {
     ctx.savedStats = Array.isArray(ctx.enabledIds) ? [...ctx.enabledIds] : null;
@@ -1742,10 +1743,13 @@ function switchToBase() {
       ctx.mins = { ...ctx.mins, 'socket.count': item.exceptionalSocketMin };
     }
   }
-  markDirty();
+  // Switching mode is itself the user's search action; do not require a
+  // second click on Search. Force it so it supersedes any in-flight check.
+  void runCheck({ exactSelection: true, force: true });
 }
 
 function switchToStats() {
+  if (ctx.mode === 'stats') return;
   const maxIlvl = ctx.maxs && ctx.maxs['misc.ilvl'];
   ctx.mode = 'stats';
   ctx.enabledIds = Array.isArray(ctx.savedStats) ? ctx.savedStats : undefined;
@@ -1755,7 +1759,7 @@ function switchToStats() {
   ctx.mins = {};
   ctx.maxs = Number.isFinite(maxIlvl) ? { 'misc.ilvl': maxIlvl } : {};
   ctx.parts = {};
-  markDirty();
+  void runCheck({ exactSelection: true, force: true });
 }
 
 function toggleCorrupted() {

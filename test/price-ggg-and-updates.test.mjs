@@ -716,6 +716,58 @@ test('rune sockets render only in the header for every PoE2 item class; the lowe
   );
 });
 
+test('clicking stats or base immediately starts a fresh search instead of only marking filters dirty', () => {
+  const source = fs.readFileSync(new URL('../src/renderer/js/price-window.js', import.meta.url), 'utf8');
+  const start = source.indexOf('function switchToBase() {');
+  const end = source.indexOf('function toggleCorrupted() {', start);
+  assert.ok(start >= 0 && end > start);
+  const makeSwitches = new Function(
+    'ctx',
+    'runCheck',
+    `${source.slice(start, end)}\nreturn { switchToBase, switchToStats };`
+  );
+  const ctx = {
+    mode: 'stats',
+    trade: {
+      item: { itemLevel: 80 },
+      filters: [{ id: 'fractured.stat_1', fractured: true, label: 'fractured', key: 'fractured.stat_1' }]
+    },
+    enabledIds: ['explicit.stat_1'],
+    socketEnabled: true,
+    savedStats: null,
+    savedSocketEnabled: false,
+    exactBase: false,
+    mins: {},
+    maxs: {},
+    parts: {}
+  };
+  const calls = [];
+  const switches = makeSwitches(ctx, (options) => {
+    calls.push({ ...options, mode: ctx.mode, exactBase: ctx.exactBase, enabledIds: [...ctx.enabledIds] });
+  });
+
+  switches.switchToBase();
+  assert.equal(calls.length, 1, 'mode switch starts the search without a second Search click');
+  assert.deepEqual(calls[0], {
+    exactSelection: true,
+    force: true,
+    mode: 'base',
+    exactBase: true,
+    enabledIds: ['fractured.stat_1']
+  });
+  switches.switchToBase();
+  assert.equal(calls.length, 1, 'clicking the already-active base mode does not spend another search');
+
+  switches.switchToStats();
+  assert.equal(calls.length, 2, 'switching back to stats also searches immediately');
+  assert.equal(calls[1].mode, 'stats');
+  assert.equal(calls[1].force, true);
+  assert.equal(calls[1].exactSelection, true);
+  assert.deepEqual(calls[1].enabledIds, ['explicit.stat_1']);
+  switches.switchToStats();
+  assert.equal(calls.length, 2, 'clicking the already-active stats mode is a no-op');
+});
+
 test('a desecrated added-physical mod searches the explicit stat family in the PoE2 pseudo preset', async () => {
   const result = await priceCheck({
     itemText: `Item Class: Daggers

@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1263 (2026-12-26)
+**Status:** current as of 1.0.1264 (2026-12-26)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1264 highlights (2026-12-26)
+
+- **Mode switch is the search action:** `price-window.js` `switchToBase()` and `switchToStats()` now end with `void runCheck({ exactSelection: true, force: true })` instead of only `markDirty()`. Switching from stats/base saves/restores enabledIds, socket state, ilvl and exactBase, then immediately launches the matching search, superseding any stale request. Re-clicking the active mode returns early. Tests dynamically execute the switch functions with fake ctx/runCheck and verify immediate call, options, state, saved selection restore, and active-mode no-op.
 
 ## 1.0.1263 highlights (2026-12-26)
 

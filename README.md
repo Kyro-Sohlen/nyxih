@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1264
+
+Released 2026-12-26.
+
+- **Stats/base mode switch now searches immediately:** clicking the inactive **stats** or **base** option saves/restores the appropriate selection, sets exact-base/fractured behavior, and starts a forced exact-selection price check right away. No second click on Search is needed. Clicking the already-active mode is a no-op, and an in-flight older check is superseded.
+- This composes with the existing behavior: Base mode pins the exact base and selects every fractured modifier in the fractured family; Stats restores the saved normal roll selection. All prior 1.0.1263 socket-control, 1.0.1262 reservation/base/pseudo, 1.0.1261 unique properties and 1.0.1260 default fixes remain.
+
 ## Status: 1.0.1263
 
 Released 2026-12-26.

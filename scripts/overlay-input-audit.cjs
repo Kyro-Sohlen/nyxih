@@ -1712,7 +1712,8 @@ check(
   read('src/renderer/js/price-window.js').includes('function markDirtyLight()') &&
     (read('src/renderer/js/price-window.js').match(/markDirtyLight\(\);/g) || []).length >= 4 &&
     (read('src/renderer/js/price-window.js').match(/void runCheck\(\{ exactSelection: true \}\)/g) || []).length === 2 &&
-    (read('src/renderer/js/price-window.js').match(/void runCheck\(\{ exactSelection: true, force: true \}\)/g) || []).length === 3 &&
+    // searchNow, widen, relaxStats, and the two explicit stats/base switches.
+    (read('src/renderer/js/price-window.js').match(/void runCheck\(\{ exactSelection: true, force: true \}\)/g) || []).length === 5 &&
     read('src/renderer/js/price-window.js').includes('function relaxStats()') &&
     read('src/renderer/js/price-window.js').includes('Filters changed — run the search') &&
     read('src/renderer/js/price-window.js').includes('markDirty();') &&
