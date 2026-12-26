@@ -34,6 +34,9 @@ button { font-family: var(--font); }
   border-bottom: 1px solid var(--stroke);
   background: linear-gradient(180deg, rgb(var(--surface-head-rgb) / .96), rgb(var(--surface-tail-rgb) / .96));
   -webkit-app-region: drag;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
 }
 .rb-title {
   display: flex;

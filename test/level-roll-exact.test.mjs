@@ -19,6 +19,7 @@ const {
 const { buildQuery } = require('../src/main/trade/query.js');
 const { buildIndex } = require('../src/main/trade/stats.js');
 const { render: renderPrice } = await import('../src/renderer/js/views/price.js');
+const { relaxFilterValues } = await import('../src/renderer/js/relax-stats.js');
 
 const cacheDir = process.env.APPDATA ? path.join(process.env.APPDATA, 'Nyxih', 'cache') : undefined;
 
@@ -73,6 +74,12 @@ test('level rolls default their minimum to the printed level, widen without chan
   assert.equal(groupMin(level, { rarity: 'rare' }, {}, 0.9, false), 3);
   assert.equal(groupMin(level, { rarity: 'rare' }, {}, 0.7, true), 3);
   assert.equal(groupMin(level, { rarity: 'unique' }, {}, 0.7, true), 3);
+  const boundedLevel = { ...level, bounds: { min: 1, max: 3 } };
+  assert.equal(
+    groupMin(boundedLevel, { game: 'poe2', rarity: 'rare' }, {}, 0.95, false),
+    3,
+    'the PoE2 default path keeps a bounded +level roll at its printed level, not 2 from EE2 range math'
+  );
   // No maximum is written automatically; a user-typed maximum is preserved.
   assert.equal(groupMax(level, {}), null);
   assert.equal(groupMax(level, { 'explicit.levels': 99 }), 99);
@@ -140,7 +147,7 @@ test('level rolls default their minimum to the printed level, widen without chan
   );
 });
 
-test('Price Check keeps +level rows min-only while the pseudo preset leaves raw explicit rows unticked', async () => {
+test('Price Check keeps +level rows min-only, ticks raw explicit levels, and Relax leaves them exact', async () => {
   const result = await priceCheck({
     itemText: poe2LevelAmulet,
     league: 'Conquerors of Wraeclast',
@@ -156,11 +163,25 @@ test('Price Check keeps +level rows min-only while the pseudo preset leaves raw 
   assert.equal(level.min, 3);
   assert.equal(level.max, null, 'the level row starts with an empty maximum');
   assert.equal(level.exact, true);
-  assert.equal(level.enabled, false, 'raw explicit level rows stay unticked in the pseudo preset');
+  assert.equal(level.enabled, true, '+level rows are always default-ticked in the PoE2 pseudo preset');
 
   const rarity = result.filters.find((filter) => /Rarity of Items found/.test(filter.text || ''));
   assert.equal(rarity.min, 16, 'other PoE2 rolls use the 2% EE2 exact-preset floor');
   assert.equal(rarity.exact, false);
+  assert.equal(rarity.enabled, true, 'Tier 1 increased Rarity is an important explicit roll');
+
+  const relaxed = relaxFilterValues(
+    result.filters,
+    new Set(result.filters.filter((filter) => filter.enabled).map((filter) => filter.key || filter.id)),
+    {},
+    {}
+  );
+  assert.equal(
+    Object.prototype.hasOwnProperty.call(relaxed.mins, level.key || level.id),
+    false,
+    'Relax changes other enabled numeric rows but never a skill/spell level row'
+  );
+  assert.equal(relaxed.changed, true, 'other enabled value rows remain relaxable');
 
   const body = buildQuery(result.item, [{ id: level.id, min: level.min, max: level.max }], {
     category: 'accessory.amulet',

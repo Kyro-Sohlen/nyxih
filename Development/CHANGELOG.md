@@ -1,5 +1,14 @@
 # Changelog
 
+## Release 1.0.1257 — Actual PoE2 Price Check defaults, one-decimal fields, Rapid Buy drag
+
+- **User screenshots:** Refined Trap, Charged Dirk, Topaz Ring, Engraved Bracers, Ultimate Life Flask showed valuable explicit rows unticked and flasks only partly ticked. Root: the actual PoE2 rare/magic path is `selectPoe2PseudoDefaultIds`, which only ticked pseudo totals/options and granted skills; the valuable-roll tests were calling `selectRareDefaultIds`, a different path. Also aggregated-explicit groups (e.g. T1+T3 rarity) become pseudo-marked and exited early.
+- **Defaults now applied to actual path:** `isDefaultValuableExplicit` wired into `selectPoe2PseudoDefaultIds` and aggregated-explicit groups allowed into it. Valuable explicit families are included at **Tier 5 or better**. Flat added damage (fire/cold/lightning/physical) is always included because type is build-defining, including gloves/rings; exact skill/spell `+# to Level` rows are always included. Values list expanded: mana regeneration/on kill, life recoup, rarity, maximum ES, armour/evasion increase, deflection, spirit, high accuracy. Flasks (PoE2 exact + PoE1 branch) tick every modifier including enchantments. PoE1 `selectRareDefaultIds` shares the same tier cutoff/helper.
+- **Exact levels not relaxed:** `groupMin` now checks `exactLevelRoll` before the PoE2 EE2 default-range branch; with `game:'poe2'` a bounded +3 could become2. Relax already skips `filter.exact`; new tests assert Relax leaves level mins unchanged. Exact level rows use roll as min and no auto max.
+- **User follow-up “never .xx, only .x”:** `concisePropertyRoll` now rounds labels to max1 decimal (461.47→461.5,108.05→108.1,19.95→20); renderer `oneDecimalDisplay` formats default input fields to one decimal without changing search values or user-entered text. `weapon.crit` EE2 default step0.1 and min floored19.81→19.8. Tests updated to expect one-decimal label20%.
+- **Rapid Buy drag:** `.rb-head` had drag region but no user-select suppression, so the title was selected. Added `-webkit-user-select:none; user-select:none; cursor:default`; actions stay no-drag. CSS regression added.
+- **Verification so far:** focused price/level/weapon/rapid/clipboard/ggg suites 67/67 pass after updating old assumptions (valuable regardless tier, levels unticked, fractured unticked, flask enchantment dropped, 15.0 two-decimal label). Full gates/smoke/CI/installed smoke pending.
+
 ## Release 1.0.1256 — Concise Price Check DPS roll labels
 
 - **User screenshot:** Price Check displayed `Total DPS (353.1041379310345)` and `Phys. DPS (67.92413793103448)`. These labels come from `filter.rollText` produced by `src/main/trade/client.js`; EE2 property rows passed raw computed floats through `String(value)`.

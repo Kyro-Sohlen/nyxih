@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1256 (2026-12-26)
+**Status:** current as of 1.0.1257 (2026-12-26)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1257 highlights (2026-12-26)
+
+- **The missing Price Check defaults were a wiring bug:** PoE 2 rare/magic items use `selectPoe2PseudoDefaultIds`, but it only handled pseudo totals/options and ignored `isValuableDefaultRoll`; tests exercised `selectRareDefaultIds` instead. Wired `isDefaultValuableExplicit` into the actual PoE 2 pseudo path, including aggregated-explicit pseudo rows (e.g. summed rarity) which previously exited in the pseudo branch. Tier cutoff is **T5 or better** for valuable families; flat added damage and exact +skill/spell levels are always included. `isValuableDefaultRoll` expanded to cover mana regeneration/on kill, life recoup, item rarity, maximum ES, armour/evasion increase, deflection and spirit; added damage no longer limited to armour. `selectPoe2ExactDefaultIds`/PoE1 flask branch now tick all modifiers incl enchantments.
+- **Exact skill levels:** moved `exactLevelRoll` before the PoE2 EE2 default-range branch in `groupMin`; previously a bounded +3 could become2 when the item had `game:'poe2'`. Relax already skips `filter.exact`; tests now verify this plus Relax leaves levels untouched. Regression includes bounded `{min:1,max:3}` roll at3.
+- **One-decimal number style (all Price Check fields):** `concisePropertyRoll` changed from max2 decimals to max1 with half-up correction (461.47→461.5, 108.05→108.1, 19.95→20); all property roll labels now use it. Renderer `oneDecimalDisplay` formats default min/max input values to one decimal without changing underlying filter thresholds or user-entered values. PoE2 EE2 crit row uses step0.1 and min floored to one decimal (19.81→19.8). Tests cover one-decimal labels and renderer formatting; old rollText19.95 expectation updated to20. Underlying precision/search values stay intact.
+- **Rapid Buy drag:** `.rb-head` had `-webkit-app-region: drag` but no user-select suppression, so clicking the title selected the "RAPID BUY..." text. Added `-webkit-user-select:none; user-select:none; cursor:default` to the existing drag header; action buttons remain no-drag. Regression CSS assertions added.
 
 ## 1.0.1256 highlights (2026-12-26)
 
@@ -1713,10 +1720,12 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   filter (pure + hybrid increased Physical Damage = 85%, searched as one
   filter the trade site sums itself); hybrid accuracy stays separate. Each
   row has a unique key so duplicate stat ids cannot overwrite each other's
-  input. Defaults now tick valuable explicit rolls regardless of tier, keep every
-  non-explicit stat family, and enable only the always-on pseudo totals
-  (elemental resistance, total life, remaining uses); lower-tier explicit
-  stats stay visible and editable when not valuable. The existing exclusions for
+  input. Defaults now tick valuable explicit rolls at Tier 5 or better on the
+  actual PoE2 pseudo path, always include flat added damage and exact
+  skill/spell levels, keep eligible non-explicit stat families, and enable
+  only the always-on pseudo totals (elemental resistance, total life,
+  remaining uses); lower-tier explicit stats stay visible and editable when
+  not valuable. Flasks tick every modifier. The existing exclusions for
   generic mana, stun, low accuracy and local defence rows remain. A lone 67%
   inc-phys roll stays a normal
   explicit row; PoE1 uses its real total-inc-phys pseudo. Rate-limited preview

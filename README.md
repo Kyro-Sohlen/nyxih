@@ -75,6 +75,15 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1257
+
+Released 2026-12-26.
+
+- **PoE 2 Price Check defaults fixed on the real path:** the active pseudo preset previously ticked only pseudo totals. It now ticks valuable explicit rolls at **Tier 5 or better (T1–T5)**: damage, critical chance/bonus, resistances, life, attack/cast speed, mana regeneration/on-kill, rarity, maximum Energy Shield/defences and spirit.
+- **Always included:** all skill and spell `+# to Level` rolls are ticked at every tier with the exact printed minimum; **Relax −10%**, widening and fallback never lower them. Flat added damage (fire/cold/lightning/physical) is always ticked because the damage type matters, including on gloves/rings. Flasks tick **every** modifier, enchantments included.
+- **One-decimal numbers throughout Price Check:** all computed property roll labels and default number fields use at most one decimal: 19.81 becomes **19.8**, and labels such as Total DPS (461.47) become **461.5**. Crit Chance’s field step is 0.1. Underlying precise roll and search values are retained. User-entered values are not reformatted.
+- **Rapid Buy dragging:** its header was missing `user-select: none`, so clicking the title selected text instead of moving the window. The title now behaves as a drag handle; window buttons remain no-drag.
+
 ## Status: 1.0.1256
 
 Released 2026-12-26.

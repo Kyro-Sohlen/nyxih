@@ -57,6 +57,12 @@ test('Trade Search launches a compact Rapid Buy window from its listings', () =>
   assert.match(rapidJs, /rapidBuyRefresh/);
   assert.match(rapidJs, /rapidBuyHighlight/);
   assert.match(rapidJs, /rapidBuyFocusGame/);
+  const headRule = rapidCss.match(/\.rb-head\s*\{([^}]*)\}/)?.[1] || '';
+  assert.match(headRule, /-webkit-app-region:\s*drag/, 'the Rapid Buy header is the window drag handle');
+  assert.match(headRule, /-webkit-user-select:\s*none/, 'dragging the title must not select its text');
+  assert.match(headRule, /user-select:\s*none/);
+  assert.match(rapidCss, /\.rb-title\b[^{]*\{[^}]*white-space:\s*nowrap/);
+  assert.match(rapidCss, /\.rb-head-actions\s*\{[^}]*-webkit-app-region:\s*no-drag/);
 });
 
 test('Rapid Buy groups adjacent same-seller rows without touching rarity text colors', () => {

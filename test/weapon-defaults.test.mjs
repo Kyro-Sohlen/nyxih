@@ -199,6 +199,17 @@ test('Price Check property roll labels stay concise without changing computed ra
   assert.equal(rows['weapon.dps'].min, 104, 'rounded default min is unchanged');
 });
 
+test('PoE2 Crit Chance starts on a clean one-decimal field value', () => {
+  const base = poe2.base('Bloodletting Dagger');
+  const item = poe2WeaponItem(base);
+  item.weapon.crit = 19.95;
+  const crit = propertyFilterRows(item, { game: 'poe2' }).find((row) => row.id === 'weapon.crit');
+  assert.equal(crit.step, 0.1);
+  assert.equal(crit.min, 19.9, 'the EE2 default minimum is floored to one decimal');
+  assert.equal(crit.rollText, '20%', 'roll labels also use the one-decimal display style');
+  assert.equal(Math.abs(crit.min * 10 - Math.round(crit.min * 10)) < 1e-9, true);
+});
+
 test('caster weapons default to spell offence, levels and extra projectiles; no attack rows', () => {
   const base = poe2.base('Withered Wand');
   const item = { itemClass: base.class_name, baseTags: base.tags };

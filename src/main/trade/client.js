@@ -811,10 +811,10 @@ function ee2Poe2PropertySumRolls(...rolls) {
   };
 }
 
-/** Keep computed rolls readable without changing the precise value used for ranges. */
+/** Keep computed roll labels to one decimal without changing the precise search value. */
 function concisePropertyRoll(value) {
   const number = Number(value);
-  return Number.isFinite(number) ? String(Number(number.toFixed(2))) : String(value);
+  return Number.isFinite(number) ? String(Math.round((number + Math.sign(number) * Number.EPSILON) * 10) / 10) : String(value);
 }
 
 /**
@@ -1025,10 +1025,16 @@ function poe2PropertyFilterRows(
           resolutions
         );
         add('weapon.crit', 'Crit. Chance', crit, false, {
-          step: 0.01,
+          step: 0.1,
           dp: 2,
           format: (value) => `${value}%`
         });
+        const critRow = rows[rows.length - 1];
+        if (critRow) {
+          // A minimum below the printed roll should not show hundredths the UI
+          // cannot step: 19.81 becomes the cleaner one-decimal default 19.8.
+          critRow.min = Math.floor(Number(critRow.min) * 10) / 10;
+        }
       }
       if (Number.isFinite(Number(weapon.reload)) && Number(weapon.reload) > 0) {
         const reload = ee2Poe2CalcPropBounds(
@@ -2793,6 +2799,9 @@ function defaultStatExcluded(group, item = null) {
   // unchecked. Generic mana / stun remain excluded below.
   if (isLifeManaLeechGroup(group)) return false;
   if (isAttributeStatGroup(group)) return !attributeTierIsUseful(group);
+  if (/\bmana\b/i.test(String(group.text || '')) && /\b(?:regeneration|regenerat\w*|recovery rate|recouped|per enemy killed)\b/i.test(String(group.text || ''))) {
+    return false;
+  }
   if (DEFAULT_EXCLUDED_STAT.test(String(group.text || ''))) return true;
   if (isFlatAccuracyGroup(group) && !isUsefulAccuracyGroup(group)) return true;
   // Armour/evasion/ES/ward/block percentages already feed the printed defence
@@ -2813,17 +2822,59 @@ const DEFAULT_VALUE_ROLL_WORDS = [
   /\bmaximum life\b/i,
   /\bresistance\b/i,
   /\battack speed\b/i,
-  /\bcast speed\b/i
+  /\bcast speed\b/i,
+  /\brarity\b/i,
+  /\b(?:mana|life)\s+(?:regeneration|recovery rate)\b|\bregenerat\w*\b.*\b(?:mana|life)\b|\b(?:mana|life)\b.*\bper enemy killed\b/i,
+  /\brecouped as (?:mana|life)\b/i,
+  /\bmaximum energy shield\b/i,
+  /\bincreased (?:armour|evasion rating)\b/i,
+  /\bdeflection rating\b/i,
+  /\bspirit\b/i
 ];
+
+// Flat added damage is build/type-defining even when its affix tier is low:
+// fire, cold, lightning and physical are not interchangeable on attack gear.
+const DEFAULT_ALWAYS_VALUE_ROLL_WORDS = [/\badds\b.*\bdamage\b/i];
 
 function isValuableDefaultRoll(group, item = {}) {
   const mods = Array.isArray(group?.mods) ? group.mods : [];
   if (!mods.some((mod) => mod.type === 'explicit')) return false;
   if (mods.some((mod) => ['implicit', 'crafted', 'enchant', 'rune'].includes(mod.type))) return false;
   const text = String(group?.text || '');
+  if (DEFAULT_ALWAYS_VALUE_ROLL_WORDS.some((pattern) => pattern.test(text))) return true;
   if (DEFAULT_VALUE_ROLL_WORDS.some((pattern) => pattern.test(text))) return true;
-  const armour = /armour|body armour|helmet|gloves|boots|shield|focus/i.test(String(item?.itemClass || ''));
-  return armour && /\badds\b.*\bdamage\b/i.test(text);
+  return isUsefulAccuracyGroup(group);
+}
+
+const DEFAULT_VALUE_MAX_TIER = 5;
+
+function defaultValueTierAllowed(group) {
+  const tiers = [];
+  const groupTier = group?.tier;
+  if (groupTier !== null && groupTier !== undefined && groupTier !== '' && Number.isFinite(Number(groupTier))) {
+    tiers.push(Number(groupTier));
+  }
+  for (const mod of group?.mods || []) {
+    if (mod?.tier !== null && mod?.tier !== undefined && mod?.tier !== '' && Number.isFinite(Number(mod.tier))) {
+      tiers.push(Number(mod.tier));
+    }
+  }
+  return !tiers.length || Math.min(...tiers) <= DEFAULT_VALUE_MAX_TIER;
+}
+
+/**
+ * Rare/magic explicit rows that are worth pricing by default. Skill/spell
+ * level rolls are always included (and are pinned exact elsewhere); other
+ * valuable families need Tier 5 or better (Tier 1–5).
+ */
+function isDefaultValuableExplicit(group, item = {}) {
+  const mods = Array.isArray(group?.mods) ? group.mods : [];
+  if (!mods.length) return false;
+  if (exactLevelRoll(group) !== null) return true;
+  if (defaultStatExcluded(group, item)) return false;
+  if (!isValuableDefaultRoll(group, item)) return false;
+  if (DEFAULT_ALWAYS_VALUE_ROLL_WORDS.some((pattern) => pattern.test(String(group?.text || '')))) return true;
+  return defaultValueTierAllowed(group);
 }
 
 function defaultEnabledIds(grouped, item = {}, limit = 4) {
@@ -2912,7 +2963,7 @@ function selectRareDefaultIds(
     if (item.rarity !== 'unique') {
       // EE2 optionized stats (tradeId|N) stay enabled in the pseudo preset.
       if (String(group.id || '').includes('|')) selected.add(id);
-      else if (!defaultStatExcluded(group, item) && isValuableDefaultRoll(group, item)) selected.add(id);
+      else if (isDefaultValuableExplicit(group, item)) selected.add(id);
       continue;
     }
     const allImplicit = mods.length > 0 && mods.every((mod) => mod.type === 'implicit');
@@ -2957,23 +3008,6 @@ function selectRareDefaultIds(
   // cutoff: keep all of them selected (flask enchant gating still applies).
   if (/jewel|flask|charm|relic/i.test(String(item.itemClass || ''))) {
     for (const id of grouped.map(groupKey)) selected.add(id);
-  }
-  // Flask enchantments (instilling/harvest) are not meaningful unless the
-  // flask has an Enkindling-style "Gains no Charges during Effect" enchant.
-  // Keep the rest of the flask defaults; only drop enchant rows.
-  if (/flask/i.test(String(item.itemClass || ''))) {
-    const usedEnkindling = grouped.some(
-      (group) =>
-        group.id === 'enchant.stat_4123533923' ||
-        (group.mods || []).some((mod) => /^Gains no Charges during Effect$/i.test(mod.text || ''))
-    );
-    if (!usedEnkindling) {
-      for (const group of grouped) {
-        if ((group.mods || []).some((mod) => mod.type === 'enchant')) {
-          selected.delete(groupKey(group));
-        }
-      }
-    }
   }
   return [...selected];
 }
@@ -3051,7 +3085,7 @@ function selectPoe2PseudoDefaultIds(grouped, item = {}) {
       selected.add(id);
       continue;
     }
-    if (group.pseudo) {
+    if (group.pseudo && !group.aggregatedExplicit) {
       if (
         group.id === 'pseudo.pseudo_total_elemental_resistance' ||
         group.id === 'pseudo.pseudo_total_life' ||
@@ -3086,6 +3120,12 @@ function selectPoe2PseudoDefaultIds(grouped, item = {}) {
       !String(group.id).startsWith('explicit.stat_3831171903')
     ) {
       selected.add(id);
+      continue;
+    }
+    if (item.rarity !== 'unique' && item.rarity !== 'relic') {
+      if (isDefaultValuableExplicit(group, item)) selected.add(id);
+    } else if (exactLevelRoll(group) !== null) {
+      selected.add(id);
     }
   }
   if (
@@ -3103,6 +3143,10 @@ function selectPoe2PseudoDefaultIds(grouped, item = {}) {
  * createExactStatFilters's tier/source enablement and category tweaks.
  */
 function selectPoe2ExactDefaultIds(grouped, item = {}, { category = '' } = {}) {
+  const flaskItem =
+    /^flask\.(?!charm$)/.test(category) ||
+    (/flask/i.test(String(item.itemClass || '')) && !/charm/i.test(String(item.itemClass || '')));
+  if (flaskItem) return grouped.map(groupKey);
   if (item.unidentified && item.rarity === 'unique') {
     return grouped
       .filter((group) => (group.mods || []).length && (group.mods || []).every((mod) => mod.type === 'implicit'))
@@ -3130,6 +3174,10 @@ function selectPoe2ExactDefaultIds(grouped, item = {}, { category = '' } = {}) {
       selected.add(groupKey(group));
       continue;
     }
+    if (exactLevelRoll(group) !== null) {
+      selected.add(groupKey(group));
+      continue;
+    }
     if (item.fractured && mods.every((mod) => mod.type === 'explicit')) continue;
     if (mods.every((mod) => mod.type === 'explicit')) {
       if (
@@ -3153,20 +3201,6 @@ function selectPoe2ExactDefaultIds(grouped, item = {}, { category = '' } = {}) {
       continue;
     }
     selected.add(groupKey(group));
-  }
-  if (/flask/i.test(String(item.itemClass || '')) && !/charm/i.test(String(item.itemClass || ''))) {
-    const usedEnkindling = grouped.some(
-      (group) =>
-        group.id === 'enchant.stat_4123533923' ||
-        (group.mods || []).some((mod) => /^Gains no Charges during Effect$/i.test(mod.text || ''))
-    );
-    if (!usedEnkindling) {
-      for (const group of grouped) {
-        if ((group.mods || []).some((mod) => mod.type === 'enchant')) {
-          selected.delete(groupKey(group));
-        }
-      }
-    }
   }
   return [...selected];
 }
@@ -4090,6 +4124,12 @@ function groupMin(group, item, mins, margin, rangeMin) {
     return Math.round(override);
   }
 
+  // +Level rolls default to the printed level and keep that value through
+  // widening, unique fallbacks and Relax. Both inputs are editable, so a
+  // finite user minimum (including a lower one) always wins above.
+  const exact = exactLevelRoll(group);
+  if (exact !== null) return exact;
+
   // PoE2's active preset is EE2's pseudo preset (10%) or its exact preset
   // (2%; 0% on Tablets/Relics; 10% on Maps). The range uses the row's `better`
   // direction and original trade sign and is clamped to the parsed bounds.
@@ -4100,12 +4140,6 @@ function groupMin(group, item, mins, margin, rangeMin) {
       : range.min == null ? null : range.min;
     return value == null ? null : Math.round(value * 1e6) / 1e6;
   }
-
-  // +Level rolls default to the printed level and keep that value through
-  // widening and unique fallbacks. Both inputs are editable, so a finite user
-  // minimum (including a lower one) always wins.
-  const exact = exactLevelRoll(group);
-  if (exact !== null) return exact;
 
   // High rolls are priced from the exact printed roll, never the 5%/3%
   // headroom. This also survives widen steps; the user can still edit min.
@@ -8508,6 +8542,9 @@ module.exports = {
   defaultEnabledIds,
   defaultRuneAllowed,
   selectRareDefaultIds,
+  selectPoe2PseudoDefaultIds,
+  selectPoe2ExactDefaultIds,
+  isDefaultValuableExplicit,
   selectUniqueDefaultIds,
   archetypeFor,
   uniqueDefaultMin,

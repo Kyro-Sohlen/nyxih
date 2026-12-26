@@ -31,6 +31,14 @@ function displayLabel(raw) {
   return label;
 }
 
+/** Price Check number fields use one decimal place at most (19.81 -> 19.8). */
+export function oneDecimalDisplay(value) {
+  if (value === '' || value === null || value === undefined) return '';
+  const number = Number(value);
+  if (!Number.isFinite(number)) return String(value ?? '');
+  return String(Math.round((number + Math.sign(number) * Number.EPSILON) * 10) / 10);
+}
+
 function commerceHtml(result, ctx = {}) {
   const found = Number.isFinite(result.total)
     ? `${result.total >= 10000 ? '10,000+' : esc(result.total)} buyable now${result.cached ? ' · cached' : ''}`
@@ -851,6 +859,10 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       !filter.presence &&
       (Number.isFinite(minValue) || Number.isFinite(maxValue) || Boolean(filter.bounds));
     const value = Number.isFinite(minValue) ? minValue : '';
+    const valueText = pendingMin === null ? oneDecimalDisplay(value) : String(value);
+    const maxValueText = hasPendingMax
+      ? Number.isFinite(maxValue) ? String(maxValue) : ''
+      : oneDecimalDisplay(maxValue);
     // Original item roll for property rows (Armour, Evasion, Energy Shield,
     // Ward, DPS, links, …); shown in parentheses next to the search label.
     const propertyRollText =
@@ -934,13 +946,13 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
           ? dualHandleInput
           : ''
         : `<span class="stat-range-fields ${filter.minOnly ? 'is-single' : ''}">
-             <input class="stat-number ${outsideBand ? 'is-custom' : ''}" type="number" step="${filter.step || 1}" value="${value}"
+             <input class="stat-number ${outsideBand ? 'is-custom' : ''}" type="number" step="${filter.step || 1}" value="${valueText}"
                data-min="${esc(fid)}" placeholder="min" ${enabled ? '' : 'disabled'}
                title="${levelDefault ? `Level default — starts at +${esc(String(value))}; edit it freely (lowering it widens the search)` : filter.highRoll ? 'High roll — starts at the exact printed value; edit it freely (lowering it widens the search)' : outsideBand ? (filter.corrupted ? 'Corrupted roll outside the normal range — the search still uses this value' : 'Outside this affix tier — the search still uses this value') : propertyRollText ? `Minimum accepted value — item value ${esc(propertyRollText)} (default is at most 5% below it)` : 'Minimum accepted value'}" />
              ${
                filter.minOnly || filter.property
                  ? ''
-                 : `<input class="stat-number" type="number" step="${filter.step || 1}" value="${Number.isFinite(maxValue) ? maxValue : ''}"
+                 : `<input class="stat-number" type="number" step="${filter.step || 1}" value="${maxValueText}"
                data-max="${esc(fid)}" placeholder="MAX" ${enabled ? '' : 'disabled'} title="Maximum accepted value (leave empty for unlimited)" />`
              }
            </span>`

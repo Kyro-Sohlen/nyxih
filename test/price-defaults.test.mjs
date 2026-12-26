@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { oneDecimalDisplay } from '../src/renderer/js/views/price.js';
 
 const require = createRequire(import.meta.url);
 const { getEngine } = require('../src/main/data/matrix/engine.js');
@@ -8,6 +9,8 @@ const {
   defaultRuneAllowed,
   defaultEnabledIds,
   selectRareDefaultIds,
+  selectPoe2PseudoDefaultIds,
+  selectPoe2ExactDefaultIds,
   selectUniqueDefaultIds,
   propertyFilterRows,
   augmentUniquePropertyBounds
@@ -42,7 +45,16 @@ test('rune values resolve to the right rune tier', () => {
   assert.equal(ambiguous.tier, 'ambiguous');
 });
 
-test('flask enchant defaults require an Enkindling enchant', () => {
+test('Price Check number-field display never goes past one decimal place', () => {
+  assert.equal(oneDecimalDisplay(19.81), '19.8');
+  assert.equal(oneDecimalDisplay(19.95), '20');
+  assert.equal(oneDecimalDisplay(108.05), '108.1');
+  assert.equal(oneDecimalDisplay(104.39999999999999), '104.4');
+  assert.equal(oneDecimalDisplay(18), '18');
+  assert.equal(oneDecimalDisplay(''), '');
+});
+
+test('flasks default-tick every modifier, including enchantments without Enkindling', () => {
   const item = { itemClass: 'Life Flasks', baseType: 'Divine Life Flask', rarity: 'rare' };
   const topTier = group('explicit.stat_flask_life', '#% increased effect', {
     tier: 1,
@@ -60,12 +72,16 @@ test('flask enchant defaults require an Enkindling enchant', () => {
   const withoutEnkindling = new Set(
     selectRareDefaultIds([topTier, enchant], item)
   );
-  assert.equal(withoutEnkindling.has('enchant.stat_instilled'), false);
+  assert.equal(withoutEnkindling.has('enchant.stat_instilled'), true);
   assert.equal(withoutEnkindling.has('explicit.stat_flask_life'), true);
   const withEnkindling = new Set(
     selectRareDefaultIds([topTier, enchant, enkindling], item)
   );
   assert.equal(withEnkindling.has('enchant.stat_instilled'), true);
+  const poe2Flask = { ...item, game: 'poe2' };
+  const exact = new Set(selectPoe2ExactDefaultIds([topTier, enchant], poe2Flask, { category: 'flask.life' }));
+  assert.equal(exact.has('enchant.stat_instilled'), true);
+  assert.equal(exact.has('explicit.stat_flask_life'), true);
 });
 
 test('basic rune stats are not default-ticked; high-tier runes and soul cores are', () => {
@@ -108,7 +124,7 @@ test('basic rune stats are not default-ticked; high-tier runes and soul cores ar
   assert.equal(defaultRuneAllowed(normal), true);
 });
 
-test('example PoE2 dagger ticks valuable rolls regardless of tier and skips the basic rune stat', () => {
+test('PoE2 pseudo defaults tick Tier 5-or-better valuable rolls, always-added damage and skip basic runes', () => {
   const groups = [
     group('rune-low', 'Adds # to # Lightning Damage', {
       roll: 5,
@@ -146,22 +162,26 @@ test('example PoE2 dagger ticks valuable rolls regardless of tier and skips the 
       roll: 5,
       bounds: { min: 5, max: 7 },
       mods: [{ type: 'explicit', label: 'suffix' }]
-    })
+    }),
+    group('crit-t4', '+#% to Critical Hit Chance', { tier: 4, roll: 19.95 }),
+    group('crit-bonus-t6', '+#% to Critical Damage Bonus', { tier: 6, roll: 10 }),
+    group('mana-regen', '#% increased Mana Regeneration Rate', { tier: 4, roll: 20 }),
+    group('rarity', '#% increased Rarity of Items found', { tier: 3, roll: 17 })
   ];
-  const item = { itemClass: 'Daggers', baseType: 'Skinning Knife', rarity: 'rare' };
-  const selected = new Set(selectRareDefaultIds(groups, item));
-  for (const id of ['ele-attacks', 'inc-phys', 'attack-speed']) {
-    assert.equal(selected.has(id), true, `${id} is a valuable roll and is default-ticked regardless of tier`);
+  const item = { itemClass: 'Daggers', baseType: 'Skinning Knife', rarity: 'rare', game: 'poe2' };
+  const selected = new Set(selectPoe2PseudoDefaultIds(groups, item));
+  for (const id of ['adds-phys', 'ele-attacks', 'crit-t4', 'mana-regen', 'rarity']) {
+    assert.equal(selected.has(id), true, `${id} is an important default roll in the actual PoE2 pseudo path`);
   }
-  for (const id of ['adds-phys', 'accuracy', 'life-hit']) {
-    assert.equal(selected.has(id), false, `${id} is not a valuable-roll default on a weapon`);
+  for (const id of ['inc-phys', 'accuracy', 'life-hit', 'attack-speed', 'crit-bonus-t6']) {
+    assert.equal(selected.has(id), false, `${id} is below the Tier 5 cutoff or not a valuable-roll family`);
   }
   assert.equal(selected.has('rune-low'), false, 'basic rune stat');
   // The low rune is excluded from the scored defaults too.
   assert.equal(defaultEnabledIds(groups, item, 4).includes('rune-low'), false);
 });
 
-test('PoE2 pseudo-preset defaults tick valuable raw explicit rolls regardless of tier', () => {
+test('PoE2 pseudo defaults apply the Tier 5 cutoff and always tick exact skill/spell levels', () => {
   const groups = [
     group('inc-phys', '#% increased Physical Damage', { tier: 7, roll: 60, bounds: { min: 55, max: 64 } }),
     group('adds-phys', 'Adds # to # Physical Damage', { tier: 7, roll: 8, bounds: { min: 5.5, max: 8.5 } }),
@@ -180,8 +200,8 @@ test('PoE2 pseudo-preset defaults tick valuable raw explicit rolls regardless of
     group('melee-level', '+# to Level of all Melee Skills', { tier: 8, roll: 2 }),
     group('spell-level', '+# to Level of all Spell Skills', { tier: 4, roll: 1 })
   ];
-  const item = { itemClass: 'Two Hand Swords', baseType: 'Ritual Sword', rarity: 'rare' };
-  const selected = new Set(selectRareDefaultIds(groups, item));
+  const item = { itemClass: 'Two Hand Swords', baseType: 'Ritual Sword', rarity: 'rare', game: 'poe2' };
+  const selected = new Set(selectPoe2PseudoDefaultIds(groups, item));
   for (const id of [
     'inc-phys',
     'adds-phys',
@@ -197,7 +217,7 @@ test('PoE2 pseudo-preset defaults tick valuable raw explicit rolls regardless of
     'melee-level',
     'spell-level'
   ]) {
-    const expected = ['inc-phys', 'crit', 'speed', 'melee-level', 'spell-level'].includes(id);
+    const expected = ['adds-phys', 'crit', 'melee-level', 'spell-level'].includes(id);
     assert.equal(selected.has(id), expected, `${id} ${expected ? 'is' : 'is not'} a valuable-roll default`);
   }
   for (const id of ['mana', 'stun']) {
@@ -215,12 +235,32 @@ test('PoE2 pseudo-preset defaults tick raw life but not leech or mana rows', () 
     group('life', '+# to maximum Life', { tier: 1, roll: 139 })
   ];
   const item = { itemClass: 'Rings', baseType: 'Emerald Ring', rarity: 'rare' };
-  const selected = new Set(selectRareDefaultIds(groups, item));
+  const selected = new Set(selectPoe2PseudoDefaultIds(groups, item));
   assert.equal(selected.has('leech-mana'), false, 'raw Tier 1 leech is unticked');
   assert.equal(selected.has('leech-life'), false, 'Tier 8 leech is not auto-ticked');
   assert.equal(selected.has('leech-mana-tier7'), false, 'Tier 7 leech is not auto-ticked');
   assert.equal(selected.has('mana'), false, 'generic mana stays excluded');
   assert.equal(selected.has('life'), true, 'the raw maximum Life roll is valuable and default-ticked');
+});
+
+test('real PoE2 pseudo defaults tick utility rolls, glove added physical, all elemental damage types and exact levels', () => {
+  const gloves = { itemClass: 'Gloves', baseType: 'Engraved Bracers', rarity: 'rare', game: 'poe2' };
+  const groups = [
+    group('added-phys', 'Adds # to # Physical Damage to Attacks', { tier: 2, roll: 20 }),
+    group('added-cold', 'Adds # to # Cold Damage to Attacks', { tier: 8, roll: 15 }),
+    group('added-lightning', 'Adds # to # Lightning Damage to Attacks', { tier: 8, roll: 15 }),
+    group('mana-kill', 'Gain # Mana per enemy killed', { tier: 4, roll: 15 }),
+    group('mana-regen', '#% increased Mana Regeneration Rate', { tier: 3, roll: 20 }),
+    group('rarity', '#% increased Rarity of Items found', { tier: 4, roll: 20 }),
+    group('attack-speed', '#% increased Attack Speed', { tier: 4, roll: 10 }),
+    group('spell-level', '+# to Level of all Spell Skills', { tier: 7, roll: 2 }),
+    group('mana-max', '+# to maximum Mana', { tier: 1, roll: 100 })
+  ];
+  const selected = new Set(selectPoe2PseudoDefaultIds(groups, gloves));
+  for (const id of ['added-phys', 'added-cold', 'added-lightning', 'mana-kill', 'mana-regen', 'rarity', 'attack-speed', 'spell-level']) {
+    assert.equal(selected.has(id), true, `${id} should be ticked by default`);
+  }
+  assert.equal(selected.has('mana-max'), false, 'generic maximum Mana remains excluded');
 });
 
 test('reference defaults enable only the always-on pseudo totals, not every contributing pseudo', () => {
@@ -722,22 +762,25 @@ test('inferred unique property bounds clamp the 5% headroom to [band floor, roll
   assert.deepEqual(filters[0].bounds, { roll: 90, min: 90, max: 100 });
 });
 
-test('valuable-roll defaults include DoT modifiers and added damage on armour', () => {
+test('valuable-roll defaults include Tier 5-or-better DoT rolls and flat added damage at any tier', () => {
   const ring = { itemClass: 'Rings', baseType: 'Iron Ring', rarity: 'rare', game: 'poe2' };
   const ringGroups = [
-    group('dot-multiplier', '#% to Damage over Time Multiplier', { tier: 7, roll: 12 }),
-    group('increased-dot', '#% increased Damage over Time', { tier: 8, roll: 10 }),
-    group('burning', '#% increased Burning Damage', { tier: 8, roll: 20 }),
+    group('dot-multiplier', '#% to Damage over Time Multiplier', { tier: 4, roll: 12 }),
+    group('increased-dot', '#% increased Damage over Time', { tier: 5, roll: 10 }),
+    group('burning', '#% increased Burning Damage', { tier: 6, roll: 20 }),
     group('poison', '#% increased Poison Damage', { tier: 8, roll: 20 })
   ];
-  const selected = new Set(selectRareDefaultIds(ringGroups, ring));
-  for (const id of ['dot-multiplier', 'increased-dot', 'burning', 'poison']) {
-    assert.equal(selected.has(id), true, `${id} is a valuable DoT roll regardless of tier`);
+  const selected = new Set(selectPoe2PseudoDefaultIds(ringGroups, ring));
+  for (const id of ['dot-multiplier', 'increased-dot']) {
+    assert.equal(selected.has(id), true, `${id} is a valuable DoT roll at Tier 5 or better`);
+  }
+  for (const id of ['burning', 'poison']) {
+    assert.equal(selected.has(id), false, `${id} is below the Tier 5 cutoff`);
   }
   const armour = { itemClass: 'Helmets', baseType: 'Ancestral Tiara', rarity: 'rare', game: 'poe2' };
   const added = group('added-fire', 'Adds # to # Fire Damage', { tier: 8, roll: 15 });
-  assert.equal(new Set(selectRareDefaultIds([added], armour)).has('added-fire'), true,
+  assert.equal(new Set(selectPoe2PseudoDefaultIds([added], armour)).has('added-fire'), true,
     'added damage is default-ticked on armour');
-  assert.equal(new Set(selectRareDefaultIds([added], ring)).has('added-fire'), false,
-    'weapon added damage exclusion is unchanged');
+  assert.equal(new Set(selectPoe2PseudoDefaultIds([added], ring)).has('added-fire'), true,
+    'added damage type is price-defining on rings too, even at a low tier');
 });
