@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1264 (2026-12-26)
+**Status:** current as of 1.0.1265 (2026-12-26)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1265 highlights (2026-12-26)
+
+- **Weapon-set passive rendering in Builds:** `pob-parser.js` now reads `WeaponSet1/2/3` child elements of each `<Spec>` into `weaponSetNodeIds` without changing the combined `nodeIds`/`nodeCount`. Maxroll `decodeHistoryState` keeps normal plain IDs separate from `{id,set:N}` and supports add/remove object lists; its converter emits the matching children. Mobalytics `buildNativeMobalyticsXml` reads `passive.weapon_set` (normal duplicate wins) and emits set children. SolvedExile `parseSolvedExileBuild` maps `trees.specs[].weaponSets` into the same field.
+- **Colors and visual treatment:** exact PoB2 palette: set I `#DD0022` red, II `#33FF77` green, III `#40A0FF` blue; normal allocated stays gold. SVG renderer uses `.is-weapon-set-N` fills plus separate colored edge paths. Official-art canvas draws black-backed glowing set-colored rings around nodes (baked into static scene/world cache) and draws colored connector paths over faint gold art connectors. Legend shows only used sets; tooltip state reads “Weapon Set II only”; cache key includes weapon-set nodes. Dataset fields `weaponSet{1,2,3}Nodes`, `weaponSet{1,2,3}Edges` support the smoke assertions.
+- **Source smoke coverage:** fixture gains real weapon-set children in its Endgame spec (2 set I, 2 set II, 1 set III; 16 colored edges across all three sets); smoke asserts counts, legend, and weapon-set hover tooltip. Screenshot visually confirms red/green/blue rings and connectors. Expected suite885.
+- **Preceding 1.0.1264 remains:** switching stats/base immediately searches; clicking the active mode is a no-op.
 
 ## 1.0.1264 highlights (2026-12-26)
 

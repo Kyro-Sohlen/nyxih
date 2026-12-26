@@ -332,15 +332,39 @@ function itemText(item) {
   return lines.join('\n');
 }
 
-function decodeHistory(history) {
-  const set = new Set();
+function decodeHistoryState(history) {
+  // Maxroll encodes a passive's allocation mode alongside its history op:
+  // plain IDs are normal passives, {id,set:1} is Weapon Set I and set:2 is
+  // Weapon Set II. Only the latest assignment for a node survives.
+  const modes = new Map();
+  const add = (entry, inheritedSet = 0) => {
+    const rawId = entry && typeof entry === 'object' ? entry.id : entry;
+    const id = Number(rawId);
+    if (!Number.isFinite(id)) return;
+    const rawSet = entry && typeof entry === 'object' && entry.set !== undefined
+      ? entry.set
+      : inheritedSet;
+    const set = Number(rawSet);
+    modes.set(id, Number.isInteger(set) && set >= 1 && set <= 3 ? set : 0);
+  };
+  const remove = (entry) => {
+    const rawId = entry && typeof entry === 'object' ? entry.id : entry;
+    const id = Number(rawId);
+    if (Number.isFinite(id)) modes.delete(id);
+  };
   for (const operation of Array.isArray(history) ? history : []) {
-    if (typeof operation === 'number') set.add(operation);
-    else if (Array.isArray(operation?.add)) for (const id of operation.add) set.add(id);
-    else if (Array.isArray(operation?.remove)) for (const id of operation.remove) set.delete(id);
-    else if (operation?.id !== undefined) set.add(operation.id);
+    if (typeof operation === 'number' || typeof operation === 'string') add(operation);
+    else if (Array.isArray(operation?.add)) {
+      const inheritedSet = Number(operation.set) || 0;
+      for (const entry of operation.add) add(entry, inheritedSet);
+    } else if (Array.isArray(operation?.remove)) for (const entry of operation.remove) remove(entry);
+    else if (operation?.id !== undefined) add(operation);
   }
-  return [...set];
+  return modes;
+}
+
+function decodeHistory(history) {
+  return [...decodeHistoryState(history).keys()];
 }
 
 function gemName(id) {
@@ -431,11 +455,25 @@ function convertMaxrollPlanner(profile) {
 
     const passives = profileData.passives?.variants?.[profileData.passives.active ?? 0]
       || profileData.passives?.variants?.[0] || { history: [] };
-    const nodes = decodeHistory(passives.history)
-      .map((id) => Number(meta.passiveIds?.[id] ?? id))
-      .filter((id, nodeIndex, all) => Number.isFinite(id) && all.indexOf(id) === nodeIndex);
+    const allocations = new Map();
+    for (const [historyId, weaponSet] of decodeHistoryState(passives.history)) {
+      const nodeId = Number(meta.passiveIds?.[historyId] ?? historyId);
+      if (!Number.isFinite(nodeId)) continue;
+      if (!allocations.has(nodeId) || weaponSet === 0) allocations.set(nodeId, weaponSet);
+    }
+    const nodes = [...allocations.keys()];
+    const weaponSetNodeIds = {};
+    for (const [nodeId, weaponSet] of allocations) {
+      if (!weaponSet) continue;
+      if (!weaponSetNodeIds[String(weaponSet)]) weaponSetNodeIds[String(weaponSet)] = [];
+      weaponSetNodeIds[String(weaponSet)].push(nodeId);
+    }
+    const weaponSetXml = Object.keys(weaponSetNodeIds)
+      .sort((left, right) => Number(left) - Number(right))
+      .map((set) => `      <WeaponSet${set} nodes="${weaponSetNodeIds[set].join(',')}"/>`)
+      .join('\n');
     specs.push(
-      `    <Spec title="${xml(title)}" treeVersion="${xml(meta.treeVersion || '1_0')}" classId="${xml(identity.classId || '')}" nodes="${nodes.join(',')}">\n      <URL></URL>\n    </Spec>`
+      `    <Spec title="${xml(title)}" treeVersion="${xml(meta.treeVersion || '1_0')}" classId="${xml(identity.classId || '')}" nodes="${nodes.join(',')}">\n      <URL></URL>${weaponSetXml ? `\n${weaponSetXml}` : ''}\n    </Spec>`
     );
   });
 
@@ -468,4 +506,4 @@ function convertMaxrollPlanner(profile) {
   };
 }
 
-module.exports = { convertMaxrollPlanner, decodeHistory, itemText, guideNotes, maxrollDefenceStats, maxrollItemMetadata };
+module.exports = { convertMaxrollPlanner, decodeHistory, decodeHistoryState, itemText, guideNotes, maxrollDefenceStats, maxrollItemMetadata };

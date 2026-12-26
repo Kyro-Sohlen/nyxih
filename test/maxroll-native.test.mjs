@@ -6,7 +6,7 @@ import { DOMParser } from '@xmldom/xmldom';
 globalThis.DOMParser = DOMParser;
 const require = createRequire(import.meta.url);
 const { parsePobBuild } = await import('../src/renderer/js/pob-parser.js');
-const { convertMaxrollPlanner, maxrollDefenceStats, maxrollItemMetadata } = require('../src/main/maxroll-native.js');
+const { convertMaxrollPlanner, decodeHistory, decodeHistoryState, maxrollDefenceStats, maxrollItemMetadata } = require('../src/main/maxroll-native.js');
 const { parseMaxrollPlannerUrl, extractMobalyticsGuideNotes } = require('../src/main/pob.js');
 
 const text = (value) => ({ type: 'text', text: value });
@@ -60,6 +60,7 @@ test('Maxroll planner profiles convert to build presets with passives, items, ge
   assert.deepEqual(data.treeSpecs.map((spec) => spec.title), ['Leveling', 'Maps']);
   assert.equal(data.treeSpecs[0].nodeCount, 2);
   assert.equal(data.treeSpecs[1].nodeCount, 2);
+  assert.deepEqual(data.treeSpecs[1].weaponSetNodeIds, { 1: [1053] }, 'set:1 is Weapon Set I, not a normal allocation');
   assert.deepEqual(data.itemSets[0].slots.map((slot) => slot.name), ['Weapon 1']);
   assert.equal(data.itemSets[1].slots.length, 2);
   assert.match(data.itemSets[0].slots[0].raw, /^Rarity: RARE\nPhantom Kris\nPhantom Kris\nItem Level: 50\nImplicits: 1\n\+7 to Maximum Darkness\n179% increased Physical Damage/m);
@@ -68,6 +69,24 @@ test('Maxroll planner profiles convert to build presets with passives, items, ge
   assert.equal(data.activeTreeSpecId, '2');
   assert.match(data.notes, /Planner introduction\./);
   assert.match(data.notes, /Leveling — Passives notes\nTake the defenses first\./);
+});
+
+test('Maxroll replay keeps set-tagged allocations separate through add/remove operations', () => {
+  const history = [
+    10,
+    { id: 20, set: 1 },
+    { add: [{ id: 30, set: 2 }, 40] },
+    { remove: [10, { id: 30, set: 2 }] },
+    { id: 40, set: 3 }
+  ];
+  assert.deepEqual([...decodeHistoryState(history)], [[20, 1], [40, 3]]);
+  assert.deepEqual(decodeHistory(history), [20, 40]);
+
+  const profile = JSON.parse(JSON.stringify(raw));
+  profile.profiles[1].passives.variants[0].history = history;
+  const data = parsePobBuild(convertMaxrollPlanner({ id: 'sets', name: 'Sets', data: JSON.stringify(profile) }).xml);
+  assert.deepEqual(data.treeSpecs[1].nodeIds, [20, 40]);
+  assert.deepEqual(data.treeSpecs[1].weaponSetNodeIds, { 1: [20], 3: [40] });
 });
 
 test('Maxroll planner links are validated and Mobalytics rich-text guide notes are flattened', () => {

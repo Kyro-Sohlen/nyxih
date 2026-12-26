@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1265
+
+Released 2026-12-26.
+
+- **Builds weapon-set passives are now visible and colour-coded:** ordinary allocated passives remain gold; **Weapon Set I is red**, **Weapon Set II green**, and **Weapon Set III blue**, matching Path of Building 2’s `WEAPONSET1/2/3` colours. Both the official-art canvas renderer and the SVG dot fallback draw set-coloured node rings/fills and connectors. The tree legend names each weapon set present, and hovering a set-only passive says e.g. **“Weapon Set II only”** instead of just “Allocated”.
+- **All build sources now preserve the separate allocations:** Path of Building 2 `WeaponSet1/2/3` child nodes; Maxroll passive history `{id,set:1}` / `set:2` (including add/remove replay); Mobalytics `passive.weapon_set` (with a normal duplicate overriding the set tag); and SolvedExile `trees.specs[].weaponSets`. PoB share codes/raw XML and Saved Builds use the same parser, so they get the same colours.
+- The tree cache key includes weapon-set membership so switching/re-importing builds cannot reuse a stale all-gold render. Normal allocations, combined node counts, ascendancy filtering, art loading and search/hover behave as before.
+
 ## Status: 1.0.1264
 
 Released 2026-12-26.

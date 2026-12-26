@@ -496,6 +496,9 @@ button { -webkit-tap-highlight-color: transparent; }
 .pb-tree-art-frame { background: #050608; }
 .pb-tree-edges { fill: none; stroke: rgb(111 131 161 / .28); stroke-width: .55px; shape-rendering: geometricPrecision; }
 .pb-tree-edges.is-allocated { stroke: #d8b35c; stroke-width: 1px; opacity: .95; }
+.pb-tree-edges.is-allocated.is-weapon-set-1 { stroke: #dd0022; opacity: 1; }
+.pb-tree-edges.is-allocated.is-weapon-set-2 { stroke: #33ff77; opacity: 1; }
+.pb-tree-edges.is-allocated.is-weapon-set-3 { stroke: #40a0ff; opacity: 1; }
 .pb-tree-node { stroke: transparent; stroke-width: 5px; shape-rendering: geometricPrecision; pointer-events: all; cursor: pointer; }
 .pb-tree-node.kind-small { fill: #4c5d75; }
 .pb-tree-node.kind-notable { fill: #90a7c2; }
@@ -506,6 +509,9 @@ button { -webkit-tap-highlight-color: transparent; }
 .pb-tree-node.kind-attribute { fill: #6e8f80; }
 .pb-tree-node.is-ascendancy:not(.is-allocated) { fill: #6f7185; }
 .pb-tree-node.is-allocated { fill: #f0ca72; }
+.pb-tree-node.is-allocated.is-weapon-set-1 { fill: #dd0022; stroke: #ff9eaa; stroke-width: .32px; }
+.pb-tree-node.is-allocated.is-weapon-set-2 { fill: #33ff77; stroke: #a6ffc5; stroke-width: .32px; }
+.pb-tree-node.is-allocated.is-weapon-set-3 { fill: #40a0ff; stroke: #a6d8ff; stroke-width: .32px; }
 .pb-tree-node.is-search-match { fill: #5ed7ff; stroke: #b4edff; stroke-width: .7px; }
 .pb-tree-node.is-similar { fill: #ffb357; stroke: #ffd795; stroke-width: .65px; }
 .pb-tree-node.is-hovered { stroke: #fff3c4; stroke-width: 1.4px; }
@@ -518,6 +524,10 @@ button { -webkit-tap-highlight-color: transparent; }
 .pb-tree-legend-dot.kind-mastery { width: 8px; height: 8px; background: #8d7dab; }
 .pb-tree-legend-dot.kind-jewel { width: 8px; height: 8px; background: #62b1bf; }
 .pb-tree-legend-dot.kind-ascendancy-start { width: 9px; height: 9px; background: #718bb2; }
+.pb-tree-legend-dot.kind-weapon-set-1 { width: 9px; height: 9px; background: #dd0022; box-shadow: 0 0 5px rgb(221 0 34 / .65); }
+.pb-tree-legend-dot.kind-weapon-set-2 { width: 9px; height: 9px; background: #33ff77; box-shadow: 0 0 5px rgb(51 255 119 / .55); }
+.pb-tree-legend-dot.kind-weapon-set-3 { width: 9px; height: 9px; background: #40a0ff; box-shadow: 0 0 5px rgb(64 160 255 / .6); }
+.pb-tree-legend-weapon-sets { gap: 12px !important; }
 .pb-tree-legend-tip { margin-left: auto; }
 .pb-tree-art-legend { justify-content: space-between; gap: 6px 18px; }
 .pb-tree-legend-art-note { color: var(--muted); }
@@ -539,6 +549,9 @@ button { -webkit-tap-highlight-color: transparent; }
 .pb-tree-loading { padding: 36px; border: 1px dashed var(--stroke); border-radius: 6px; color: var(--faint); text-align: center; }
 .pb-tree-tip-state { margin-top: 5px; color: var(--faint); font-size: 13px; }
 .pb-tree-tip-state.is-allocated { color: var(--brass-bright); }
+.pb-tree-tip-state.is-allocated.is-weapon-set-1 { color: #ff677c; }
+.pb-tree-tip-state.is-allocated.is-weapon-set-2 { color: #59f58d; }
+.pb-tree-tip-state.is-allocated.is-weapon-set-3 { color: #6bb8ff; }
 .pb-tree-tip .pb-tree-tip-body { margin-top: 1px; }
 .pb-tree-jewel-tip { margin-top: 2px; padding: 8px 0 9px; border-bottom: 1px solid var(--stroke); }
 .pb-tree-jewel-rarity { color: var(--faint); font-size: 13px; letter-spacing: .07em; text-transform: uppercase; }

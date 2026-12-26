@@ -10112,13 +10112,21 @@ let priceTrapOk = false;
     // import travels through the real preload/IPC decoder, and presets, items,
     // gems, tree summary and notes all render from the imported build.
     let savedBuildLibrary = null;
+    let pobSmokeXml = '';
     try {
       const pobSmokeDocs = path.join(app.getAppPath(), '.smoke', 'pob-smoke-documents');
       const pobSmokeBuilds = path.join(pobSmokeDocs, 'Path of Building (PoE2)', 'Builds');
       fs.mkdirSync(pobSmokeBuilds, { recursive: true });
-      const pobSmokeXml = fs.readFileSync(
+      const pobSmokeXmlRaw = fs.readFileSync(
         path.join(app.getAppPath(), 'test', 'fixtures', 'pob-smoke.xml'),
         'utf8'
+      );
+      // Give the active Endgame spec real WeaponSet1/2/3 child lists from
+      // nodes already in its combined allocation. The union/count is unchanged,
+      // but the viewer must now paint and label those branches by set.
+      pobSmokeXml = pobSmokeXmlRaw.replace(
+        ' masteryEffects="{5,77},{18,88}" />',
+        ' masteryEffects="{5,77},{18,88}"><URL></URL><WeaponSet1 nodes="11275,11433" /><WeaponSet2 nodes="25162,33452" /><WeaponSet3 nodes="1200" /></Spec>'
       );
       const pobSmokeFirst = path.join(pobSmokeBuilds, 'Shadow \u00b7 Cluster Trap.xml');
       const pobSmokeSecond = path.join(pobSmokeBuilds, 'Leveling Plan.xml');
@@ -10316,10 +10324,10 @@ let priceTrapOk = false;
           weaponTabs: buildsWeaponTabs,
           weaponTabsBack: buildsWeaponTabsBack
         };
-        const smokeBuildXml = fs.readFileSync(
-          path.join(app.getAppPath(), 'test', 'fixtures', 'pob-smoke.xml'),
-          'utf8'
-        );
+        // Import the same weapon-set fixture through the renderer's paste/import
+        // path too; otherwise the later tree checks would inspect the raw,
+        // unmodified test file rather than the library file written above.
+        const smokeBuildXml = pobSmokeXml;
         await buildsWindow.webContents.executeJavaScript(`(() => {
           document.getElementById('pb-import-open')?.click();
           const input = document.getElementById('pb-import-input');
@@ -10488,6 +10496,15 @@ let priceTrapOk = false;
           nodes: Number(document.getElementById('pb-tree-art')?.dataset.nodes || 0),
           allocated: Number(document.getElementById('pb-tree-art')?.dataset.allocated || 0),
           allocatedEdges: Number(document.getElementById('pb-tree-art')?.dataset.allocatedEdges || 0),
+          weaponSet1Nodes: Number(document.getElementById('pb-tree-art')?.dataset.weaponSet1Nodes || 0),
+          weaponSet2Nodes: Number(document.getElementById('pb-tree-art')?.dataset.weaponSet2Nodes || 0),
+          weaponSet3Nodes: Number(document.getElementById('pb-tree-art')?.dataset.weaponSet3Nodes || 0),
+          weaponSetEdges: Number(document.getElementById('pb-tree-art')?.dataset.weaponSetEdges || 0),
+          weaponSet1Edges: Number(document.getElementById('pb-tree-art')?.dataset.weaponSet1Edges || 0),
+          weaponSet2Edges: Number(document.getElementById('pb-tree-art')?.dataset.weaponSet2Edges || 0),
+          weaponSet3Edges: Number(document.getElementById('pb-tree-art')?.dataset.weaponSet3Edges || 0),
+          weaponSetLegend: [...document.querySelectorAll('.pb-tree-art-legend .pb-tree-legend-weapon-sets span')]
+            .map((node) => node.textContent.trim()).join('|'),
           iconSprites: Number(document.getElementById('pb-tree-art')?.dataset.iconSprites || 0),
           masteryArt: Number(document.getElementById('pb-tree-art')?.dataset.masteryArt || 0),
           background: document.getElementById('pb-tree-art')?.dataset.background || '',
@@ -10521,6 +10538,13 @@ let priceTrapOk = false;
             return true;
           })()`);
         };
+        const weaponSetNodeIndex = passiveTreeManifest.nodes.findIndex((node) => Number(node[0]) === 25162);
+        await moveArtPointer(weaponSetNodeIndex);
+        await wait(160);
+        const buildsWeaponSetTip = await buildsWindow.webContents.executeJavaScript(`({
+          hidden: document.getElementById('pb-tip')?.hidden ?? true,
+          text: document.getElementById('pb-tip')?.innerText.replace(/\\s+/g, ' ').trim() || ''
+        })`);
         const similarGroups = new Map();
         passiveTreeManifest.nodes.forEach((node, index) => {
           let key = String(node[5] || '')
@@ -10661,6 +10685,16 @@ let priceTrapOk = false;
           buildsTree.nodes > 4900 &&
           buildsTree.allocated === 82 &&
           buildsTree.allocatedEdges > 50 &&
+          buildsTree.weaponSet1Nodes === 2 &&
+          buildsTree.weaponSet2Nodes === 2 &&
+          buildsTree.weaponSet3Nodes === 1 &&
+          buildsTree.weaponSetEdges >= 3 &&
+          buildsTree.weaponSet1Edges > 0 &&
+          buildsTree.weaponSet2Edges > 0 &&
+          buildsTree.weaponSet3Edges > 0 &&
+          buildsTree.weaponSetLegend === 'Weapon Set I|Weapon Set II|Weapon Set III' &&
+          !buildsWeaponSetTip.hidden &&
+          buildsWeaponSetTip.text.includes('Weapon Set II only') &&
           buildsTree.hasSvg === false &&
           buildsTree.iconSprites > 4300 &&
           buildsTree.masteryArt > 300 &&
@@ -10698,6 +10732,7 @@ let priceTrapOk = false;
           buildsGemTip,
           buildsGemMenu,
           buildsTree,
+          buildsWeaponSetTip,
           buildsTreeHover,
           buildsTreeHoverOff,
           buildsTreeHoverOn,

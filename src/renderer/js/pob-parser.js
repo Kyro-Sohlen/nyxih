@@ -176,6 +176,20 @@ function parseTreeSpecs(treeRoot, rawItems) {
         raw
       });
     }
+    const weaponSetNodeIds = {};
+    for (const child of children(node)) {
+      const match = /^WeaponSet(\d+)$/.exec(String(child.tagName || ''));
+      if (!match) continue;
+      const set = Number(match[1]);
+      if (!Number.isInteger(set) || set < 1 || set > 3) continue;
+      const ids = attr(child, 'nodes', '')
+        .split(',')
+        .map((value) => value.trim())
+        .filter(Boolean)
+        .map(Number)
+        .filter((value) => Number.isFinite(value));
+      if (ids.length) weaponSetNodeIds[String(set)] = [...new Set(ids)];
+    }
     return {
       id: String(index + 1),
       title: attr(node, 'title', `Tree ${index + 1}`),
@@ -184,6 +198,7 @@ function parseTreeSpecs(treeRoot, rawItems) {
       ascClassId: attr(node, 'ascendClassId', ''),
       nodeCount: nodeIds.length,
       nodeIds,
+      weaponSetNodeIds,
       masteryCount: (masteryText.match(/\{\d+,\d+\}/g) || []).length,
       jewels: jewelItems,
       url: text(first(node, 'URL')).trim()

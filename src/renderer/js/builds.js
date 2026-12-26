@@ -1062,6 +1062,33 @@ const TREE_KIND_NAMES = [
   'class-start'
 ];
 
+// Path of Building 2's colorCodes.WEAPONSET1/2/3. Normal allocated passives
+// keep the gold treatment; weapon-set-only allocations use these set colours.
+const TREE_WEAPON_SET_COLORS = { 1: '#DD0022', 2: '#33FF77', 3: '#40A0FF' };
+const TREE_WEAPON_SET_LABELS = { 1: 'Weapon Set I', 2: 'Weapon Set II', 3: 'Weapon Set III' };
+
+function treeWeaponSetModes(spec) {
+  const modes = new Map();
+  for (const [key, ids] of Object.entries(spec?.weaponSetNodeIds || {})) {
+    const mode = Number(key);
+    if (!TREE_WEAPON_SET_COLORS[mode] || !Array.isArray(ids)) continue;
+    for (const id of ids) modes.set(Number(id), mode);
+  }
+  return modes;
+}
+
+function treeWeaponSetLegendHtml(modes) {
+  const used = [...new Set(modes.values())]
+    .filter((mode) => TREE_WEAPON_SET_COLORS[mode])
+    .sort((left, right) => left - right);
+  return used
+    .map(
+      (mode) =>
+        `<span><i class="pb-tree-legend-dot kind-weapon-set-${mode}"></i>${TREE_WEAPON_SET_LABELS[mode]}</span>`
+    )
+    .join('');
+}
+
 function hydrateTreeData(build, treeVersion = String(currentTreeSpec(build?.data || {})?.treeVersion || '')) {
   const game = build?.data?.game === 'poe1' ? 'poe1' : 'poe2';
   const version = String(treeVersion || '');
@@ -1145,8 +1172,10 @@ function renderTreeDotsView(build) {
     return [mapX(node[1]), mapY(node[2])];
   });
   const allocated = new Set((spec.nodeIds || []).map(Number));
+  const weaponSetModes = treeWeaponSetModes(spec);
   let allEdges = '';
   let allocatedEdges = '';
+  const weaponSetEdges = new Map();
   const edgeSegment = (fromIndex, toIndex) => {
     const fromNode = tree.nodes[fromIndex];
     const toNode = tree.nodes[toIndex];
@@ -1182,15 +1211,23 @@ function renderTreeDotsView(build) {
     if (fromIndex === undefined || toIndex === undefined) continue;
     const segment = edgeSegment(fromIndex, toIndex);
     allEdges += segment;
-    if (allocated.has(Number(from)) && allocated.has(Number(to))) allocatedEdges += segment;
+    if (allocated.has(Number(from)) && allocated.has(Number(to))) {
+      // A connected weapon-set branch takes that set's connector colour.
+      // Only a fully normal path keeps the gold connector treatment.
+      const mode = weaponSetModes.get(Number(from)) || weaponSetModes.get(Number(to)) || 0;
+      if (mode) weaponSetEdges.set(mode, (weaponSetEdges.get(mode) || '') + segment);
+      else allocatedEdges += segment;
+    }
   }
   const circles = tree.nodes
     .map((node, index) => {
       const kind = Math.max(0, Math.min(TREE_KIND_NAMES.length - 1, Number(node[3]) || 0));
       const point = nodePoints[index];
+      const weaponSetMode = allocated.has(Number(node[0])) ? weaponSetModes.get(Number(node[0])) || 0 : 0;
       const allocatedClass = allocated.has(Number(node[0])) ? ' is-allocated' : '';
+      const weaponSetClass = weaponSetMode ? ` is-weapon-set-${weaponSetMode}` : '';
       const ascendClass = node[6] ? ' is-ascendancy' : '';
-      return `<circle class="pb-tree-node kind-${TREE_KIND_NAMES[kind]}${allocatedClass}${ascendClass}" cx="${point[0]}" cy="${point[1]}" r="${TREE_NODE_RADIUS[kind]}" data-tree-index="${index}" />`;
+      return `<circle class="pb-tree-node kind-${TREE_KIND_NAMES[kind]}${allocatedClass}${weaponSetClass}${ascendClass}" cx="${point[0]}" cy="${point[1]}" r="${TREE_NODE_RADIUS[kind]}" data-tree-index="${index}" />`;
     })
     .join('');
   const zoomLabel = Math.round((treeView.buildId === build.id ? treeView.k : 1) * 100);
@@ -1217,6 +1254,13 @@ function renderTreeDotsView(build) {
         <g id="pb-tree-viewport">
           <path class="pb-tree-edges" d="${allEdges}" />
           ${allocatedEdges ? `<path class="pb-tree-edges is-allocated" d="${allocatedEdges}" />` : ''}
+          ${[...weaponSetEdges.entries()]
+            .sort(([left], [right]) => left - right)
+            .map(
+              ([mode, path]) =>
+                `<path class="pb-tree-edges is-allocated is-weapon-set-${mode}" data-weapon-set="${mode}" d="${path}" />`
+            )
+            .join('')}
           <g class="pb-tree-nodes">${circles}</g>
         </g>
       </svg>
@@ -1228,6 +1272,7 @@ function renderTreeDotsView(build) {
       <span><i class="pb-tree-legend-dot kind-mastery"></i>Mastery</span>
       <span><i class="pb-tree-legend-dot kind-jewel"></i>Jewel</span>
       <span><i class="pb-tree-legend-dot kind-ascendancy-start"></i>Ascendancy</span>
+      ${treeWeaponSetLegendHtml(weaponSetModes)}
       <span class="pb-tree-legend-tip">Hover for name and effect · ${allocated.size} allocated</span>
     </div>
   </div>`;
@@ -1420,6 +1465,7 @@ function renderTreeArtView(build, spec, tree, art) {
   const height = Math.ceil(Math.max(1, bounds.maxY - bounds.minY) * scale + 40);
   const zoomLabel = Math.round((treeView.buildId === build.id ? treeView.k : 1) * 100);
   const allocated = new Set((spec.nodeIds || []).map(Number));
+  const weaponSetLegend = treeWeaponSetLegendHtml(treeWeaponSetModes(spec));
   const cls = String(build?.data?.build?.className || '').toLowerCase();
   const hasBackground = Boolean(art.classBackgrounds?.[cls]);
   return `<div class="pb-tree-view pb-tree-view-art">
@@ -1447,6 +1493,7 @@ function renderTreeArtView(build, spec, tree, art) {
     </div>
     <div class="pb-tree-legend pb-tree-art-legend">
       <span class="pb-tree-legend-art-note"><i class="pb-tree-legend-live${hasBackground ? ' has-class-art' : ''}"></i>GGG/PoB tree art · official node frames &amp; mastery art</span>
+      ${weaponSetLegend ? `<span class="pb-tree-legend-weapon-sets">${weaponSetLegend}</span>` : ''}
       <span class="pb-tree-legend-tip">Scroll to zoom · drag to pan · hover for name and effect · ${allocated.size} allocated</span>
     </div>
   </div>`;
@@ -1552,6 +1599,7 @@ function wireTree(build) {
     return;
   }
   const circles = [...svg.querySelectorAll('.pb-tree-node')];
+  const entryWeaponSetModes = treeWeaponSetModes(currentTreeSpec(build.data));
   const entries = tree.nodes.map((node, index) => {
     let similarKey = String(node[5] || '')
       .toLowerCase()
@@ -1562,6 +1610,7 @@ function wireTree(build) {
     return {
       node,
       circle: circles[index],
+      weaponSet: entryWeaponSetModes.get(Number(node[0])) || 0,
       haystack: `${node[4] || ''} ${node[5] || ''} ${node[6] || ''}`.toLowerCase(),
       similarKey
     };
@@ -1572,12 +1621,14 @@ function wireTree(build) {
     groupMap.get(entry.similarKey).push(entry);
   }
   const spec = currentTreeSpec(build.data);
+  const weaponSetModes = treeWeaponSetModes(spec);
   treeRuntime = {
     game,
     tree,
     entries,
     groupMap,
     allocated: new Set((spec?.nodeIds || []).map(Number)),
+    weaponSetByNode: weaponSetModes,
     hoverIndex: null,
     svg,
     viewport: byId('pb-tree-viewport')
@@ -1722,6 +1773,7 @@ function wireTreeArt(build) {
   const spec = currentTreeSpec(build.data);
   const allocated = new Set((spec?.nodeIds || []).map(Number));
   const isPoe1 = game === 'poe1';
+  const weaponSetModes = treeWeaponSetModes(spec);
   if (isPoe1 && tree.clusterJewels) tree = applyPoe1ClusterJewels(tree, spec, tree.clusterJewels);
   const buildClassName = String(build?.data?.build?.className || '');
   const buildClassIndex = ['Scion', 'Marauder', 'Ranger', 'Witch', 'Duelist', 'Templar', 'Shadow'].indexOf(buildClassName);
@@ -1906,6 +1958,7 @@ function wireTreeArt(build) {
       x,
       y,
       allocated: isAllocated,
+      weaponSet: weaponSetModes.get(hash) || 0,
       icon,
       active,
       iconSprite,
@@ -2030,6 +2083,7 @@ function wireTreeArt(build) {
   }
   const edgePath = new Path2D();
   const allocatedPath = new Path2D();
+  const weaponSetPaths = {};
   const addEdge = (path, fromIndex, toIndex, connectionOrbit) => {
     const fromNode = tree.nodes[fromIndex];
     const toNode = tree.nodes[toIndex];
@@ -2102,13 +2156,21 @@ function wireTreeArt(build) {
     path.lineTo(toPoint.x, toPoint.y);
   };
   let allocatedEdgeCount = 0;
+  const weaponSetEdgeCounts = {};
   for (const [from, to, connectionOrbit] of tree.edges || []) {
     const fromEntry = nodeByHash.get(Number(from));
     const toEntry = nodeByHash.get(Number(to));
     if (!fromEntry || !toEntry) continue;
     addEdge(edgePath, fromEntry.sourceIndex, toEntry.sourceIndex, connectionOrbit);
     if (allocated.has(Number(from)) && allocated.has(Number(to))) {
-      addEdge(allocatedPath, fromEntry.sourceIndex, toEntry.sourceIndex, connectionOrbit);
+      const mode = weaponSetModes.get(Number(from)) || weaponSetModes.get(Number(to)) || 0;
+      if (mode) {
+        if (!weaponSetPaths[mode]) weaponSetPaths[mode] = new Path2D();
+        addEdge(weaponSetPaths[mode], fromEntry.sourceIndex, toEntry.sourceIndex, connectionOrbit);
+        weaponSetEdgeCounts[mode] = (weaponSetEdgeCounts[mode] || 0) + 1;
+      } else {
+        addEdge(allocatedPath, fromEntry.sourceIndex, toEntry.sourceIndex, connectionOrbit);
+      }
       allocatedEdgeCount += 1;
     }
   }
@@ -2250,21 +2312,31 @@ function wireTreeArt(build) {
     connectorRenders = connectorRenders
       .filter((connector) => visibleHashes.has(connector.from) && visibleHashes.has(connector.to))
       .map((connector) => {
-        if (isPoe1 || !activeAscShift || (!ascHashes.has(connector.from) && !ascHashes.has(connector.to))) return connector;
-        return {
-          ...connector,
-          verts: connector.verts.map((value, index) => value + (index % 2 === 0 ? activeAscShift.x : activeAscShift.y))
-        };
+        if (isPoe1) return connector;
+        let next = connector;
+        const mode = weaponSetModes.get(connector.from) || weaponSetModes.get(connector.to) || 0;
+        if (mode) next = { ...next, weaponSet: mode };
+        if (activeAscShift && (ascHashes.has(connector.from) || ascHashes.has(connector.to))) {
+          next = {
+            ...next,
+            verts: next.verts.map(
+              (value, index) => value + (index % 2 === 0 ? activeAscShift.x : activeAscShift.y)
+            )
+          };
+        }
+        return next;
       });
   }
   treeRuntime = {
     mode: 'art',
-    cacheKey: `${build.id}|${build.importedAt || ''}|${spec?.id || ''}|${spec?.treeVersion || ''}|${game}`,
+    cacheKey: `${build.id}|${build.importedAt || ''}|${spec?.id || ''}|${spec?.treeVersion || ''}|${game}|${JSON.stringify(spec?.weaponSetNodeIds || {})}`,
     game,
     tree,
     entries,
     groupMap,
     allocated,
+    weaponSetByNode: weaponSetModes,
+    weaponSetPaths,
     hoverIndex: null,
     searchMatches: new Set(),
     canvas,
@@ -2293,6 +2365,13 @@ function wireTreeArt(build) {
   };
   canvas.dataset.nodes = String(entries.length);
   canvas.dataset.allocated = String(allocated.size);
+  canvas.dataset.weaponSet1Nodes = String(entries.filter((entry) => entry.weaponSet === 1).length);
+  canvas.dataset.weaponSet2Nodes = String(entries.filter((entry) => entry.weaponSet === 2).length);
+  canvas.dataset.weaponSet3Nodes = String(entries.filter((entry) => entry.weaponSet === 3).length);
+  canvas.dataset.weaponSetEdges = String(Object.values(weaponSetEdgeCounts).reduce((sum, count) => sum + count, 0));
+  canvas.dataset.weaponSet1Edges = String(weaponSetEdgeCounts[1] || 0);
+  canvas.dataset.weaponSet2Edges = String(weaponSetEdgeCounts[2] || 0);
+  canvas.dataset.weaponSet3Edges = String(weaponSetEdgeCounts[3] || 0);
   canvas.dataset.allocatedEdges = String(allocatedEdgeCount);
   canvas.dataset.iconSprites = String(entries.filter((entry) => entry.iconSprite).length);
   canvas.dataset.masteryArt = String(entries.filter((entry) => entry.activeSprite || (isPoe1 && entry.kind === 3 && entry.iconSprite)).length);
@@ -3181,6 +3260,30 @@ function drawPoe1JewelRings(ctx, runtime) {
   ctx.restore();
 }
 
+function drawTreeWeaponSetRings(ctx, runtime) {
+  if (runtime.game === 'poe1') return;
+  for (const entry of runtime.entries) {
+    if (!entry.allocated || !entry.weaponSet) continue;
+    const color = TREE_WEAPON_SET_COLORS[entry.weaponSet];
+    if (!color) continue;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(entry.x, entry.y, entry.ringRadius * 1.06, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(4, 5, 8, 0.88)';
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(entry.x, entry.y, entry.ringRadius * 1.03, 0, Math.PI * 2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 0.95;
+    ctx.globalAlpha = 0.98;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 4.2;
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+
 function drawTreeArt() {
   const runtime = treeRuntime;
   if (!runtime || runtime.mode !== 'art' || (!runtime._buildingWorld && !runtime.canvas?.isConnected)) return;
@@ -3335,7 +3438,12 @@ function drawTreeArt() {
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     for (const connector of runtime.connectorRenders) {
-      ctx.globalAlpha = isPoe1 ? 1 : connector.state === 'Active' ? 1 : 0.32;
+      const weaponSetColor = !isPoe1 && TREE_WEAPON_SET_COLORS[connector.weaponSet];
+      // Keep a faint gold connector texture underneath and draw the bright
+      // set-coloured path below so weapon links read as red/green/blue.
+      ctx.globalAlpha = isPoe1 ? 1 : connector.state === 'Active'
+        ? (weaponSetColor ? 0.24 : 1)
+        : 0.32;
       if (connector.projective) {
         drawTreeArtProjectiveQuad(ctx, connector.image, connector.verts, connector.c, connector.sprite || null);
       } else {
@@ -3358,6 +3466,20 @@ function drawTreeArt() {
   ctx.lineWidth = 0.64;
   ctx.stroke(runtime.allocatedPath);
   ctx.restore();
+  }
+  if (!isPoe1) {
+    for (const [mode, path] of Object.entries(runtime.weaponSetPaths || {})) {
+      const color = TREE_WEAPON_SET_COLORS[mode];
+      if (!color) continue;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.05;
+      ctx.globalAlpha = 0.96;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 3.4;
+      ctx.stroke(path);
+      ctx.restore();
+    }
   }
   const fallbackColors = ['#758093', '#d7ae64', '#f28b4f', '#b17dff', '#5ec2ca', '#e2ac48', '#bc92ff', '#bda16b'];
   for (const entry of runtime.drawOrder) {
@@ -3472,6 +3594,7 @@ function drawTreeArt() {
       }
     }
   }
+  drawTreeWeaponSetRings(ctx, runtime);
   drawPoe1JewelRings(ctx, runtime);
   }
   if (!cachedScene) {
@@ -3618,6 +3741,8 @@ function showTreeTip(entry, anchorRect = null) {
   const node = entry.node;
   const kind = Math.max(0, Math.min(TREE_KIND_LABELS.length - 1, Number(node[3]) || 0));
   const allocated = treeRuntime?.allocated.has(Number(node[0]));
+  const weaponSet = allocated ? Number(entry.weaponSet) || 0 : 0;
+  const weaponSetLabel = TREE_WEAPON_SET_LABELS[weaponSet] || '';
   const lines = String(node[5] || '')
     .split('\n')
     .filter(Boolean)
@@ -3632,7 +3757,7 @@ function showTreeTip(entry, anchorRect = null) {
   tip.innerHTML = `<div class="pb-tip-rarity pb-tree-tip-head">
       <div class="pb-tip-kind">${esc(TREE_KIND_LABELS[kind])}${node[6] ? ` · ${esc(node[6])}` : ''}</div>
       <div class="pb-tip-name">${esc(node[4])}</div>
-      <div class="pb-tree-tip-state${allocated ? ' is-allocated' : ''}">${allocated ? 'Allocated' : 'Not allocated'}</div>
+      <div class="pb-tree-tip-state${allocated ? ' is-allocated' : ''}${weaponSet ? ` is-weapon-set-${weaponSet}` : ''}">${allocated ? (weaponSet ? `${weaponSetLabel} only` : 'Allocated') : 'Not allocated'}</div>
     </div>
     ${jewel}
     ${lines ? `<div class="pb-tip-body pb-tree-tip-body">${lines}</div>` : ''}

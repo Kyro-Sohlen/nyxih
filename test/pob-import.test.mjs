@@ -91,6 +91,19 @@ test('PoB2 XML becomes item, skill and tree presets with cached stats', () => {
   assert.equal(build.notes, 'Level with traps.');
 });
 
+test('PoB2 WeaponSet1/2/3 children survive as separate non-normal allocations', () => {
+  const xml = xmlWith().replace(
+    '<Sockets>',
+    '<WeaponSet1 nodes="1,2" /><WeaponSet2 nodes="3" /><WeaponSet3 nodes="4" /><Sockets>'
+  );
+  const build = parsePobBuild(xml);
+  const spec = build.treeSpecs.find((tree) => tree.title === 'Endgame');
+  assert.deepEqual(spec.nodeIds, [1, 2, 3, 4]);
+  assert.deepEqual(spec.weaponSetNodeIds, { 1: [1, 2], 2: [3], 3: [4] });
+  assert.equal(build.treeSpecs.find((tree) => tree.title === 'Leveling').weaponSetNodeIds &&
+    Object.keys(build.treeSpecs.find((tree) => tree.title === 'Leveling').weaponSetNodeIds).length, 0);
+});
+
 test('PoB1 roots remain readable and are labelled as PoE1', () => {
   const build = parsePobBuild(xmlWith({ root: 'PathOfBuilding' }));
   assert.equal(build.game, 'poe1');

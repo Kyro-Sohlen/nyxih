@@ -182,16 +182,29 @@ function buildNativeMobalyticsXml(variants, options = {}) {
       `    <SkillSet id="${setNumber}" title="${xml(title)}">\n${groups.join('\n')}\n    </SkillSet>`
     );
 
-    const nodes = [];
-    const seen = new Set();
+    const allocations = new Map();
     for (const passive of Array.isArray(exp.passives) ? exp.passives : []) {
       const id = meta.passiveIds?.[passive?.id];
-      if (!Number.isFinite(Number(id)) || seen.has(Number(id))) continue;
-      seen.add(Number(id));
-      nodes.push(Number(id));
+      if (!Number.isFinite(Number(id))) continue;
+      const set = Number(passive?.weapon_set ?? passive?.weaponSet ?? 0);
+      const validSet = Number.isInteger(set) && set >= 1 && set <= 3 ? set : 0;
+      const nodeId = Number(id);
+      // A node listed both normally and with weapon_set is a normal passive.
+      if (!allocations.has(nodeId) || validSet === 0) allocations.set(nodeId, validSet);
     }
+    const nodes = [...allocations.keys()];
+    const weaponSetNodeIds = {};
+    for (const [id, set] of allocations) {
+      if (!set) continue;
+      if (!weaponSetNodeIds[String(set)]) weaponSetNodeIds[String(set)] = [];
+      weaponSetNodeIds[String(set)].push(id);
+    }
+    const weaponSetXml = Object.keys(weaponSetNodeIds)
+      .sort((left, right) => Number(left) - Number(right))
+      .map((set) => `      <WeaponSet${set} nodes="${weaponSetNodeIds[set].join(',')}"/>`)
+      .join('\n');
     specs.push(
-      `    <Spec title="${xml(title)}" treeVersion="${xml(meta.treeVersion || '1_0')}" classId="${xml(identity.classId || '')}" ascClassId="${xml(identity.ascClassId || '')}" nodes="${nodes.join(',')}">\n      <URL></URL>\n    </Spec>`
+      `    <Spec title="${xml(title)}" treeVersion="${xml(meta.treeVersion || '1_0')}" classId="${xml(identity.classId || '')}" ascClassId="${xml(identity.ascClassId || '')}" nodes="${nodes.join(',')}">\n      <URL></URL>${weaponSetXml ? `\n${weaponSetXml}` : ''}\n    </Spec>`
     );
   });
 

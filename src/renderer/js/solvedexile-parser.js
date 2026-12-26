@@ -196,6 +196,15 @@ export function parseSolvedExileBuild(data, meta = null) {
     const nodeIds = (Array.isArray(spec.nodes) ? spec.nodes : [])
       .map((node) => Number(node))
       .filter((node) => Number.isFinite(node));
+    const weaponSetNodeIds = {};
+    for (const [key, ids] of Object.entries(spec.weaponSets || {})) {
+      const set = Number(key);
+      if (!Number.isInteger(set) || set < 1 || set > 3 || !Array.isArray(ids)) continue;
+      const setIds = ids
+        .map((node) => Number(node))
+        .filter((node) => Number.isFinite(node));
+      if (setIds.length) weaponSetNodeIds[String(set)] = [...new Set(setIds)];
+    }
     const masteries = spec.masteries;
     const masteryCount =
       masteries && typeof masteries === 'object'
@@ -224,6 +233,7 @@ export function parseSolvedExileBuild(data, meta = null) {
       ascClassId: String(spec.ascendClassId ?? ''),
       nodeCount: nodeIds.length,
       nodeIds,
+      weaponSetNodeIds,
       masteryCount,
       jewels,
       url: ''

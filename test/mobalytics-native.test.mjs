@@ -55,6 +55,20 @@ test('native Mobalytics exports convert into viewer presets with mapped passives
   assert.equal(gems[0].level, 5);
 });
 
+test('Mobalytics weapon_set passives keep their set; a normal duplicate overrides the set tag', () => {
+  const withSets = variant('Sets');
+  withSets.export.passives.push(
+    { id: 'attack_damage1', weapon_set: 1 },
+    { id: 'lightning42', weapon_set: 2 },
+    { id: 'attack_speed25', weapon_set: 1 }
+  );
+  const data = parsePobBuild(buildNativeMobalyticsXml([withSets]));
+  const spec = data.treeSpecs[0];
+  assert.deepEqual(spec.weaponSetNodeIds, { 1: [7576], 2: [36778] });
+  assert.ok(!spec.weaponSetNodeIds[1].includes(10364), 'attack_speed25 is already a normal passive');
+  assert.deepEqual(spec.nodeIds, [10364, 7576, 36778]);
+});
+
 test('a guide without top-level PoB code falls back to native exportToGame variants', async () => {
   const calls = [];
   const fetchImpl = async (_url, options) => {
