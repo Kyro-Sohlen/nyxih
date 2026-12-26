@@ -45,8 +45,6 @@ const reckonerEquipment = {
   runes: [{ slug: 'perfect-iron-rune' }, { slug: 'perfect-iron-rune' }]
 };
 
-const reckonerBase = { itemClass: 'Body Armour', implicitText: ['Gain 1 Tailwind when you enter Stealth'] };
-
 test('Builds item previews use the shared GGG Price Check item renderer, not raw PoB markup', () => {
   const summary = summarizePobItem(raw);
   const listing = pobItemPreviewListing({ summary, raw });
@@ -102,7 +100,7 @@ test('Builds GGG preview conversion keeps item properties and annotated affix ty
 test('Builds uses Mobalytics’ authoritative final defences, requirements and modifier descriptions', () => {
   const listing = pobItemPreviewListing(
     { summary: summarizePobItem(raw), raw },
-    { baseDetail: reckonerBase, authoritative: reckonerEquipment }
+    { authoritative: reckonerEquipment }
   );
   assert.deepEqual(listing.preview.properties, [
     { name: 'Quality', values: ['+20%'] },
@@ -116,7 +114,6 @@ test('Builds uses Mobalytics’ authoritative final defences, requirements and m
   ]);
   assert.equal(listing.ilvl, 82);
   assert.deepEqual(listing.displayMods.map((mod) => [mod.type, mod.text]), [
-    ['implicit', 'Gain 1 Tailwind when you enter Stealth'],
     ['fractured', 'Gain 8% of maximum Life as Extra maximum Energy Shield'],
     ['explicit', '+194 to Evasion Rating'],
     ['explicit', '+58 to maximum Energy Shield'],
@@ -130,16 +127,17 @@ test('Builds uses Mobalytics’ authoritative final defences, requirements and m
   assert.match(html, /Energy Shield:<\/span><strong class="ggg-val">435<\/strong>/);
   assert.match(html, /Item Level: <strong>82<\/strong>/);
   assert.match(html, /Requires: <strong>Level: 62, 62 Dex, 62 Int<\/strong>/);
-  assert.match(html, /Gain 1 Tailwind when you enter Stealth/);
   assert.match(html, /color:var\(--poe-mod-fractured\)/);
   assert.match(html, /color:var\(--poe-mod-desecrated\)/);
   assert.doesNotMatch(html, />998<|>307</, 'must not show the previously fabricated derived defences');
-  assert.doesNotMatch(html, /ggg-description|This base is new|ALERT ALERT/);
+  assert.doesNotMatch(html, /ggg-description|This base is new|ALERT ALERT|Tailwind/);
+  assert.doesNotMatch(html, /ggg-stats|DPS:/, 'no calculated DPS may be invented');
 });
 
 test('Builds uses authoritative Mobalytics weapon damage, crit, attack speed, item level and DPS', () => {
   const summary = summarizePobItem(raw.replace(/Reckoner Jacket/g, 'Plate Piercer'));
   const equipment = {
+    itemClassSlug: 'dagger',
     stats: [
       { name: 'Quality', value: '+20%' },
       { name: 'Minimum Physical Damage', value: '119' },
@@ -165,10 +163,7 @@ test('Builds uses authoritative Mobalytics weapon damage, crit, attack speed, it
   };
   const listing = pobItemPreviewListing(
     { summary, raw: raw.replace(/Reckoner Jacket/g, 'Plate Piercer') },
-    {
-      baseDetail: { itemClass: 'Dagger', implicitText: ['Ambushing Hits with this weapon Break (1500-2000) Armour'] },
-      authoritative: equipment
-    }
+    { authoritative: equipment }
   );
   assert.deepEqual(listing.preview.tags, ['Dagger']);
   assert.deepEqual(listing.preview.properties, [
@@ -179,7 +174,7 @@ test('Builds uses authoritative Mobalytics weapon damage, crit, attack speed, it
     { name: 'Attacks per Second', values: ['2.23'] }
   ]);
   assert.equal(listing.ilvl, 77);
-  assert.deepEqual(listing.stats, { pdps: 370.2, edps: 140.5, dps: 510.7 });
+  assert.equal('stats' in listing, false);
   const html = gggListingDetailHtml(listing);
   assert.match(html, /<div class="ggg-tags"><span class="ggg-tag">Dagger<\/span><\/div>/);
   assert.match(html, /Physical Damage:<\/span><strong class="ggg-val">119-213<\/strong>/);
@@ -188,13 +183,12 @@ test('Builds uses authoritative Mobalytics weapon damage, crit, attack speed, it
   assert.match(html, /Attacks per Second:<\/span><strong class="ggg-val">2.23<\/strong>/);
   assert.match(html, /Item Level: <strong>77<\/strong>/);
   assert.match(html, /Requires: <strong>Level: 75, 94 Dex, 74 Int<\/strong>/);
-  assert.match(html, /DPS:<\/span><strong>510.7<\/strong>/);
+  assert.doesNotMatch(html, /ggg-stats|DPS:/, 'no calculated DPS may be invented');
 });
 
 test('Mobalytics equipment normalization preserves stats and descriptions and attaches items to Builds slots', () => {
   const require = createRequire(import.meta.url);
   const { normalizeMobalyticsEquipment } = require('../src/main/mobalytics-native.js');
-  const { pobItemDetails } = require('../src/main/pob.js');
   const slots = normalizeMobalyticsEquipment({
     body: {
       commonItem: {
@@ -215,10 +209,6 @@ test('Mobalytics equipment normalization preserves stats and descriptions and at
   assert.equal(slots['Weapon 1'].name, 'Plate Piercer');
   assert.equal(slots['Ring 1'].name, 'Unset Ring');
   assert.equal(slots['Ring 2'].name, 'Amethyst Ring');
-  const base = pobItemDetails([{ baseType: 'Reckoner Jacket' }], 'poe2')[0];
-  assert.equal(base.itemClass, 'Body Armour');
-  assert.deepEqual(base.implicitText, ['Gain 1 Tailwind when you enter Stealth']);
-  assert.equal(pobItemDetails([{ baseType: 'Wanderlust' }], 'poe1')[0], null);
 });
 
 test('Builds loads the shared GGG styles/helper and passes authoritative equipment metadata to its tooltip', () => {
@@ -230,13 +220,17 @@ test('Builds loads the shared GGG styles/helper and passes authoritative equipme
   assert.match(html, /styles\/search-ggg\.css/);
   assert.match(script, /import '\.\/search-card\.js'/);
   assert.match(script, /import \{ gggListingDetailHtml \} from '\.\/views\/price\.js'/);
-  assert.match(script, /function artTooltipHtml\(entry, baseDetail = null, authoritative = null\) \{\s*return gggListingDetailHtml\(pobItemPreviewListing\(entry, \{ baseDetail, authoritative \}\)\);/);
+  assert.match(script, /function artTooltipHtml\(entry, authoritative = null\) \{\s*return gggListingDetailHtml\(pobItemPreviewListing\(entry, \{ authoritative \}\)\);/);
   assert.match(script, /mobalyticsItemForSlot\(build\.data, entry\.slotName\)/);
   assert.match(script, /hydrateMobalyticsEquipment\(build\)/);
   assert.match(script, /mergeImportedItemMetadata\(data, decoded\)/);
+  assert.doesNotMatch(script, /artDetailFor|hydrateArtDetails|pobItemDetails/);
+  assert.doesNotMatch(script, /artDetailCache/);
   assert.match(script, /pb-item-tip pb-ggg-tip rarity-/);
   assert.doesNotMatch(script, /<div class="pb-tip-mod/);
-  assert.doesNotMatch(preview, /addBaseProperties|derived properties/);
+  assert.doesNotMatch(preview, /addBaseProperties|derived properties|statsFromProperties|averageRange|baseDetail/);
+  assert.doesNotMatch(preload, /pobItemDetails|nyxih:pob:item-details/);
+  assert.doesNotMatch(ipc, /nyxih:pob:item-details/);
   assert.match(preload, /pobMobalyticsEquipment: \(payload\) => ipcRenderer\.invoke\('nyxih:pob:mobalytics-equipment'/);
   assert.match(ipc, /nyxih:pob:mobalytics-equipment/);
 });

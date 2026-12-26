@@ -132,8 +132,6 @@ const state = {
 
 const artIconCache = new Map();
 const artIconPending = new Set();
-const artDetailCache = new Map();
-const artDetailPending = new Set();
 const mobalyticsEquipmentPending = new Set();
 const gemInfoCache = new Map();
 const gemInfoPending = new Map();
@@ -889,48 +887,6 @@ async function hydrateArtIcons(build) {
     // in-flight response can still be the one that fills the current build's
     // cache after a quick selection/import, so redraw the current window rather
     // than tying the redraw to this particular data object.
-    if (changed && state.tab === 'items' && selectedBuild()) renderMain();
-  }
-}
-
-function artDetailFor(summary, game) {
-  return artDetailCache.get(artIconKey(summary, game)) || null;
-}
-
-async function hydrateArtDetails(build) {
-  const data = build?.data;
-  if (!data) return;
-  const descriptors = new Map();
-  for (const entry of collectArtEntries(data)) {
-    const summary = entry.summary;
-    const key = artIconKey(summary, data.game);
-    if (!descriptors.has(key)) descriptors.set(key, { name: summary.name, baseType: summary.baseType });
-  }
-  const missing = [...descriptors.entries()].filter(
-    ([key]) => !artDetailCache.has(key) && !artDetailPending.has(key)
-  );
-  if (!missing.length) return;
-  if (!window.nyxih?.pobItemDetails) {
-    for (const [key] of descriptors) if (!artDetailCache.has(key)) artDetailCache.set(key, null);
-    return;
-  }
-  for (const [key] of missing) artDetailPending.add(key);
-  let changed = false;
-  try {
-    const result = await window.nyxih.pobItemDetails({
-      game: data.game,
-      items: missing.map(([, descriptor]) => descriptor)
-    });
-    for (let index = 0; index < missing.length; index += 1) {
-      const [key] = missing[index];
-      const detail = result?.ok && Array.isArray(result.details) ? result.details[index] || null : null;
-      artDetailCache.set(key, detail);
-      if (detail) changed = true;
-    }
-  } catch {
-    for (const [key] of missing) artDetailCache.set(key, null);
-  } finally {
-    for (const [key] of missing) artDetailPending.delete(key);
     if (changed && state.tab === 'items' && selectedBuild()) renderMain();
   }
 }
@@ -3812,7 +3768,6 @@ function renderMain() {
     <div class="pb-main-scroll" id="pb-main-scroll"><section class="pb-content" role="tabpanel">${content}</section></div>`;
   if (state.tab === 'items') {
     void hydrateArtIcons(build);
-    void hydrateArtDetails(build);
     void hydrateMobalyticsEquipment(build);
     void hydrateGemInfo(build);
   }
@@ -4291,8 +4246,8 @@ async function handleMenuAction(action) {
   else if (action === 'copy') await copyText(gemClipboardText(gem), 'Gem text copied.');
 }
 
-function artTooltipHtml(entry, baseDetail = null, authoritative = null) {
-  return gggListingDetailHtml(pobItemPreviewListing(entry, { baseDetail, authoritative }));
+function artTooltipHtml(entry, authoritative = null) {
+  return gggListingDetailHtml(pobItemPreviewListing(entry, { authoritative }));
 }
 
 const GEM_COLOR_LABELS = {
@@ -4360,11 +4315,7 @@ function showArtTip(art) {
     hideArtTip();
     return;
   }
-  tip.innerHTML = artTooltipHtml(
-    entry,
-    artDetailFor(entry.summary, build.data.game),
-    mobalyticsItemForSlot(build.data, entry.slotName)
-  );
+  tip.innerHTML = artTooltipHtml(entry, mobalyticsItemForSlot(build.data, entry.slotName));
   tip.className = `pb-item-tip pb-ggg-tip rarity-${esc(entry.summary.rarity)}`;
   tip.hidden = false;
   const rect = art.getBoundingClientRect();

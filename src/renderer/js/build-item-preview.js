@@ -80,45 +80,20 @@ function requirementValues(value) {
   return requirements;
 }
 
-function averageRange(value) {
-  const match = /(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)/.exec(String(value || '').replace(/,/g, ''));
-  return match ? (Number(match[1]) + Number(match[2])) / 2 : null;
-}
-
-function propertyNumber(properties, pattern) {
-  const property = properties.find((entry) => pattern.test(String(entry.name || '')));
-  if (!property) return null;
-  const number = /-?\d+(?:\.\d+)?/.exec(String(property.values?.[0] || '').replace(/,/g, ''));
-  return number ? Number(number[0]) : null;
-}
-
-function statsFromProperties(properties) {
-  const attacksPerSecond = propertyNumber(properties, /^Attacks per Second$/i);
-  if (!attacksPerSecond) return undefined;
-  const physical = properties.find((entry) => /^Physical Damage$/i.test(String(entry.name || '')));
-  const physicalAverage = physical ? averageRange(physical.values?.[0]) : null;
-  let elementalAverage = 0;
-  let hasElemental = false;
-  for (const property of properties) {
-    if (!/^(Elemental|Fire|Cold|Lightning|Chaos) Damage$/i.test(String(property.name || ''))) continue;
-    const value = averageRange(property.values?.[0]);
-    if (value === null) continue;
-    hasElemental = true;
-    elementalAverage += value;
-  }
-  const stats = {};
-  if (physicalAverage !== null) stats.pdps = Number((physicalAverage * attacksPerSecond).toFixed(1));
-  if (hasElemental) stats.edps = Number((elementalAverage * attacksPerSecond).toFixed(1));
-  if (stats.pdps || stats.edps) stats.dps = Number(((stats.pdps || 0) + (stats.edps || 0)).toFixed(1));
-  return Object.keys(stats).length ? stats : undefined;
-}
-
 function mobalyticsModifierType(modifiers) {
   const known = new Set(['rune', 'bonded', 'enchant', 'fractured', 'desecrated', 'crafted', 'forgemarked', 'sanctified']);
   const found = (Array.isArray(modifiers) ? modifiers : [])
     .map((value) => String(value || '').toLowerCase())
     .find((value) => known.has(value));
   return found || 'explicit';
+}
+
+function classLabelFromSlug(slug) {
+  return String(slug || '')
+    .split('-')
+    .filter(Boolean)
+    .map((part) => part[0].toUpperCase() + part.slice(1))
+    .join(' ');
 }
 
 /** Build the shared listing fields from Mobalytics' authoritative equipment data. */
@@ -174,10 +149,10 @@ function mobalyticsPreviewFields(item) {
  * Turn one PoB item into the listing view consumed by the shared Price Check
  * GGG item-detail renderer. `authoritative` is Mobalytics' equipment object
  * (final stats/requirements/descriptions); it is preferred over raw text.
- * `baseDetail` only contributes static type-label and base-implicit data.
- * Build-guide commentary after the actual mods is never item information.
+ * Nothing is calculated or inferred: without authoritative data only literal
+ * item-text values are shown. Build-guide commentary is never item information.
  */
-export function pobItemPreviewListing(entry, { baseDetail = null, authoritative = null } = {}) {
+export function pobItemPreviewListing(entry, { authoritative = null } = {}) {
   const summary = entry?.summary || summarizePobItem(entry?.raw || '');
   const lines = String(entry?.raw || '')
     .replace(/\r/g, '')
@@ -257,34 +232,24 @@ export function pobItemPreviewListing(entry, { baseDetail = null, authoritative 
   const properties = authoritativeMeta ? authoritativeMeta.properties : rawProperties;
   const requirements = authoritativeMeta ? authoritativeMeta.requirements : rawRequirements;
   const itemLevel = authoritativeMeta?.ilvl ?? rawItemLevel;
-  let displayMods = authoritativeMeta
+  const displayMods = authoritativeMeta
     ? [
         ...authoritativeMeta.implicitDescriptions,
         ...authoritativeMeta.explicitDescriptions
       ]
     : rawDisplayMods;
-  if (authoritativeMeta && !displayMods.some((mod) => mod.type === 'implicit')) {
-    const implicitText = Array.isArray(baseDetail?.implicitText) ? baseDetail.implicitText : [];
-    if (implicitText.length) {
-      displayMods = [
-        ...implicitText.map((text) => ({ text: plainPobItemText(text), type: 'implicit' })).filter((mod) => mod.text),
-        ...displayMods
-      ];
-    }
-  }
-  const className = baseDetail?.itemClass || reportedClass.replace(/s$/, '');
+  const metaClass = authoritative?.itemClassSlug ? classLabelFromSlug(authoritative.itemClassSlug) : '';
+  const className = metaClass || reportedClass.replace(/s$/, '');
   const tags = className && TYPE_TAG_CLASSES.has(className) ? [className] : [];
-  const stats = statsFromProperties(properties);
   return {
     rarity: summary.rarity,
     name: summary.name,
     typeLine: summary.baseType || summary.name,
     baseType: summary.baseType || summary.name,
-    itemClass: reportedClass,
+    itemClass: metaClass || reportedClass,
     ilvl: Number.isFinite(itemLevel) ? itemLevel : undefined,
     corrupted: flags.some((flag) => /corrupt/i.test(flag)),
     preview: { properties, requirements, tags },
-    displayMods,
-    ...(stats ? { stats } : {})
+    displayMods
   };
 }

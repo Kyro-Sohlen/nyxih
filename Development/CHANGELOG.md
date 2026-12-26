@@ -1,5 +1,12 @@
 # Changelog
 
+## Release 1.0.1251 — Builds previews show only source-provided data
+
+- **User trust rule:** everything provided must be 100% accurate and come from the supplied link; if a field cannot be sourced, do not show it. No made-up numbers, calculations or borrowed metadata.
+- **Removed remaining inferences from 1.0.1250:** deleted `statsFromProperties` (DPS/PDPS/EDPS arithmetic), base-data class-tag lookup, base implicit-text fallback, `artDetailCache`/`hydrateArtDetails`/`artDetailFor`, main `pobItemDetails` + `nyxih:pob:item-details` IPC/preload, generated `data/poe{1,2}/base-details.json`, and reverted `scripts/build-base-class-map.mjs` to class-only. `pobItemPreviewListing(entry,{authoritative})` now takes no baseDetail.
+- **What stays:** Mobalytics equipment metadata explicitly returned by the build link: stats (Evasion1433/ES435, Quality+20%, Item Level82, weapon damage/crit/APS, requirements), actual `explicitDescriptions` with their modifiers, and `itemClassSlug` → type tag. Items without that payload show only fields literally in their PoB item text. Fields not supplied are omitted: no calculated DPS, no inferred implicit (Tailwind line), no runes whose effect text wasn't returned, no price, no tiers.
+- **Tests:** focused provenance tests 11/11 passed; added assertions that authoritative preview has no `stats`/`ggg-stats`/`DPS:`, no `Tailwind` fallback, and no base-detail/IPC remnants. Full gates/source smoke/CI/installed smoke pending.
+
 ## Release 1.0.1250 — Authoritative Mobalytics item stats in Builds (fixes 1.0.1249)
 
 - **Reported with three screenshots:** user compared Mobalytics’ real Reckoner Jacket (**Evasion 1433, Energy Shield 435**, Quality +20%, Item Level 82) with 1.0.1249 Builds (**998 / 307**) and the complete Trade preview. 1.0.1249 had estimated missing stats from base data; those estimates could be wrong and are removed.

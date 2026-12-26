@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1250 (2026-12-26)
+**Status:** current as of 1.0.1251 (2026-12-26)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1251 highlights (2026-12-26)
+
+- **Hard provenance rule:** whatever Builds shows must come from the user's imported link. Removed the remaining inferred fields: `statsFromProperties` (computed DPS/PDPS/EDPS), class-tag lookup from `base-details`, base implicit fallback, `pobItemDetails` and `nyxih:pob:item-details` handler/preload. Deleted the non-source `base-details.json` files and reverted `build-base-class-map.mjs`. `pobItemPreviewListing(entry,{authoritative})` now uses only Mobalytics' direct payload for stats/descriptions/requirements and literal item text otherwise. Missing fields are omitted, not estimated. Weapon type tag comes from Mobalytics' own `itemClassSlug` (e.g. dagger → Dagger); without that, only an explicit Item Class line can supply it.
+- **1.0.1250 kept accurate real Reckoner defences (1433/435) and rolled modifiers**, but it still calculated DPS from damage and used local base data for the implicit line/class label. 1.0.1251 removes those to satisfy the user's trust rule: no arithmetic guesses, no borrowed metadata beyond what the supplied link returns.
 
 ## 1.0.1250 highlights (2026-12-26)
 

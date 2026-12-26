@@ -25,7 +25,6 @@ const {
   fetchMobalyticsEquipment,
   gemItemText,
   parseMobalyticsUrl,
-  pobItemDetails,
   preparePobItemText
 } = require('./pob');
 const { resolveBuildIcons } = require('./build-icons');
@@ -300,11 +299,6 @@ function registerIpc(ctx) {
     } catch {
       return { ok: true, icons: new Array(items.length).fill(null) };
     }
-  });
-
-  ipcMain.handle('nyxih:pob:item-details', (_event, payload = {}) => {
-    const game = payload.game === 'poe1' ? 'poe1' : 'poe2';
-    return { ok: true, details: pobItemDetails(payload.items, game) };
   });
 
   ipcMain.handle('nyxih:pob:mobalytics-equipment', async (_event, payload = {}) => {

@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1251
+
+Released 2026-12-26.
+
+- **Strict source-only item previews:** Builds shows only data provided by the imported source. For Mobalytics native builds that is the `equipment` payload (final properties, item level, requirements, actual rolled modifier descriptions and their supplied tags); otherwise it is only text literally present in the item block. Nothing is estimated or calculated — removed calculated DPS/PDPS/EDPS, base-data type labels and implicit-text fallback, along with the base-details data and its IPC.
+- **Missing stays missing:** if the source does not supply a field, the preview omits it. Trust over completeness.
+
 ## Status: 1.0.1250
 
 Released 2026-12-26.
