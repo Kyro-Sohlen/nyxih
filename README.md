@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1259
+
+Released 2026-12-26.
+
+- **Restored Exiled Exchange 2 behavior:** checked upstream Exiled Exchange 2 source at commit `a025aebee21c7cda8076186806df482bba791204`. Its `defaultAllSelected` is `false`; the PoE 2 pseudo preset auto-ticks only its enabled pseudo totals/option rows, and the exact preset auto-ticks explicit rows only at Tier 1–2. The invented “all valuable Tier 5-or-better” auto-check from 1.0.1257 was removed. 1.0.1258’s tick-everything and hidden-filter removals are reverted.
+- **Only intentional difference from Exiled Exchange 2:** individual added elemental damage rows are not consumed by the DPS property rows. Separate Fire, Cold and Lightning damage lines remain visible and selectable beside the DPS summary. They are not force-ticked; normal Exiled Exchange defaults apply. Non-elemental weapon stats (physical added damage, attack speed, crit) remain property-consumed as upstream.
+- **Restored deduplication and source styling:** secondary per-element resistance pseudos no longer duplicate the total Elemental Resistance row, and Unique fixed modifiers/rune rows, waystone mods, local defence and Spirit collisions, low-level granted skills and allocates follow the restored upstream parity rules. The existing ingame-colour source styling (including Desecrated) is unchanged. One-decimal fields and Rapid Buy drag fix remain.
+
 ## Status: 1.0.1257
 
 Released 2026-12-26.

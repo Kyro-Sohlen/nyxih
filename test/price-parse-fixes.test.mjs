@@ -168,7 +168,7 @@ test('post-fetch unique bands do not lower exact level or high-roll defaults', (
   assert.deepEqual(filters[2].bounds, { roll: 314, min: 250, max: 350 });
 });
 
-test('a PoE2 fractured suffix resolves to the explicit trade stat and default-ticks when its valuable roll beats Tier 5', async () => {
+test('a PoE2 fractured suffix resolves to the explicit trade stat but starts unticked in the pseudo preset', async () => {
   const result = await priceCheck({
     itemText: horrorLocket,
     league: 'Conquerors of Wraeclast',
@@ -181,16 +181,8 @@ test('a PoE2 fractured suffix resolves to the explicit trade stat and default-ti
   assert.ok(crit, 'the fractured suffix has a trade filter');
   assert.equal(crit.id, 'explicit.stat_587431675');
   assert.equal(crit.fractured, true, 'the UI can still mark the row as fractured');
-  assert.equal(crit.enabled, true);
+  assert.equal(crit.enabled, false);
   assert.equal(result.filters.some((filter) => String(filter.id).startsWith('fractured.')), false);
-  const rarity = result.filters.find((filter) => /Rarity of Items found/.test(filter.text || ''));
-  assert.equal(rarity.enabled, true, 'the aggregated Tier 1 + Tier 3 rarity roll is default-ticked');
-  assert.equal(rarity.pseudo, true, 'aggregated same-stat rolls keep their pseudo-style sum display');
-  assert.equal(rarity.tier, null);
-  const recouped = result.filters.find((filter) => /Recouped as Life/.test(filter.text || ''));
-  assert.equal(recouped.enabled, true, 'Tier 4 life recoup is a useful sustain stat');
-  const armour = result.filters.find((filter) => /increased Armour/.test(filter.text || ''));
-  assert.equal(armour.enabled, false, 'a Tier 7 valuable family stays unticked');
 });
 
 test('Doedre\'s Tenure hides fixed unique modifiers under the EE2 pseudo preset while keeping ranged rolls', async () => {

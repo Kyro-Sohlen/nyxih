@@ -543,11 +543,10 @@ Gain 6 Life per Enemy Killed
     false,
     'the single cold implicit is folded into pseudos, not left as a raw stat'
   );
-  // Flat added elemental damage is type-defining for attack builds, so this
-  // low-tier explicit roll is also ticked in the active pseudo preset.
+  // In the active pseudo preset, raw explicit rows stay unticked.
   assert.equal(
     cold.filters.some((filter) => filter.enabled && /Lightning Damage to Attacks/i.test(filter.display || '')),
-    true
+    false
   );
 
   const chaos = await priceCheck({

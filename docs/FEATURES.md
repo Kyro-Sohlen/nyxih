@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1257 (2026-12-26)
+**Status:** current as of 1.0.1259 (2026-12-26)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1259 highlights (2026-12-26)
+
+- **Upstream source check:** Exiled Exchange 2 at commit `a025aebee21c7cda8076186806df482bba791204`: `Config.ts` sets `defaultAllSelected=false`; `create-presets.ts` selects `initUiModFilters` (pseudo preset) for craftable rare/magic gear; `create-stat-filters.ts` initUi creates most stat filters disabled, only pseudo rules with `disabled:false` (total Elemental Resistance, total maximum Life, total Chaos unless sole augment, non-implicit-only Movement Speed), option rows and property defaults tick; exact preset auto-enables explicit sources only at tier<=2 (`finalFilterTweaks`/exact). Our 1.0.1257 “valuable Tier5 auto-check” was not upstream behavior and is removed from actual path (legacy helpers remain dead). 1.0.1258 all-tick and visibility removals fully reverted.
+- **Only difference requested by user:** do not `removeUsedStats(ctx, WEAPON_STATS)` equivalent for added elemental damage. After the normal EE2 property-consumption filter, remove only `EE2_WEAPON_PROPERTY_REFS.fireFlat/coldFlat/lightningFlat` from the consumed set. Fire/Cold/Lightning damage rows stay individually visible and selectable beside Total/Ele/Phys DPS, instead of only exposing the merged Ele.DPS summary. Physical added damage, attack speed, crit and other EE2-consumed weapon stats are still hidden by their properties. Default enabled/disabled states come from the Exiled Exchange rules above; raw explicit rows are not auto-ticked in the pseudo preset.
+- **Reverted 1.0.1258 damage:** secondary resistance pseudos no longer duplicate total Elemental Resistance; total Fire etc. return to upstream hidden state. Restored hide filters for unique fixed/constant rows, waystone explicit mods, low granted skills, low-value allocates, local defence/Spirit collisions and property-consumed physical/crit/attack-speed rows. Source colour CSS/badges were never changed and return with row labels.
+- **Retained verified fixes:** one-decimal number fields/roll labels from1.0.1257; exact `+level` groupMin ordering (so Relax/range math cannot lower level); Rapid Buy header drag.
 
 ## 1.0.1257 highlights (2026-12-26)
 
@@ -1715,18 +1722,23 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - Automatically picks the current challenge league; remembers a league per game.
 - Parses rare/magic/normal/unique items, maps, gems, currency, fragments, runes, soul cores, essences, omens and similar tradeable items.
 - Auto-selects useful stat filters, respects tiers and roll ranges, and lets every row be toggled or edited.
-- **Hybrid stats + default ticks (0.108.4):** PoE2 explicit mods that resolve
+- **Hybrid stats + Exiled Exchange 2 default ticks (0.108.4; 1.0.1259):** PoE2 explicit mods that resolve
   to the same stat id are summed into one pseudo-style row and one summed trade
   filter (pure + hybrid increased Physical Damage = 85%, searched as one
   filter the trade site sums itself); hybrid accuracy stays separate. Each
   row has a unique key so duplicate stat ids cannot overwrite each other's
-  input. Defaults now tick valuable explicit rolls at Tier 5 or better on the
-  actual PoE2 pseudo path, always include flat added damage and exact
-  skill/spell levels, keep eligible non-explicit stat families, and enable
-  only the always-on pseudo totals (elemental resistance, total life,
-  remaining uses); lower-tier explicit stats stay visible and editable when
-  not valuable. Flasks tick every modifier. The existing exclusions for
-  generic mana, stun, low accuracy and local defence rows remain. A lone 67%
+  input. Default ticks follow Exiled Exchange 2 at commit
+  `a025aebee21c7cda8076186806df482bba791204`: the PoE2 pseudo preset ticks
+  only its default pseudo totals (total Elemental Resistance, total maximum
+  Life, total Chaos unless sole augment, Movement Speed unless sole implicit),
+  option rows and applicable property defaults; raw explicit affixes remain
+  visible and unticked. The exact preset ticks eligible explicit rows only at
+  Tier 1–2 and disables desecrated/crafted rows, with its map/flask rules.
+  The only intentional difference: raw added damage rows are never consumed
+  by the DPS summary, so Fire, Cold, Lightning and Physical damage remain
+  visible and selectable individually; they are not force-ticked. Secondary
+  per-element resistance pseudos stay hidden to avoid duplicates. Old curated
+  valuable-roll heuristics are no longer used. A lone 67%
   inc-phys roll stays a normal
   explicit row; PoE1 uses its real total-inc-phys pseudo. Rate-limited preview
   toggles preserve the other defaults. Rare jewellery no longer pins exact
