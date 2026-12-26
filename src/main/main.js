@@ -10505,6 +10505,12 @@ let priceTrapOk = false;
           weaponSet3Edges: Number(document.getElementById('pb-tree-art')?.dataset.weaponSet3Edges || 0),
           weaponSetLegend: [...document.querySelectorAll('.pb-tree-art-legend .pb-tree-legend-weapon-sets span')]
             .map((node) => node.textContent.trim()).join('|'),
+          view: document.getElementById('pb-tree-art')?.dataset.view || '',
+          worldWidth: Number(document.getElementById('pb-tree-art')?.dataset.worldWidth || 0),
+          worldHeight: Number(document.getElementById('pb-tree-art')?.dataset.worldHeight || 0),
+          worldK: Number(document.getElementById('pb-tree-art')?.dataset.worldK || 0),
+          worldPixels: Number(document.getElementById('pb-tree-art')?.dataset.worldPixels || 0),
+          worldBuildMs: Number(document.getElementById('pb-tree-art')?.dataset.worldBuildMs || 0),
           iconSprites: Number(document.getElementById('pb-tree-art')?.dataset.iconSprites || 0),
           masteryArt: Number(document.getElementById('pb-tree-art')?.dataset.masteryArt || 0),
           background: document.getElementById('pb-tree-art')?.dataset.background || '',
@@ -10612,6 +10618,49 @@ let priceTrapOk = false;
           text: document.getElementById('pb-tip')?.innerText.replace(/\\s+/g, ' ').trim() || ''
         })`);
         await capture(buildsWindow, 'builds-tree-search');
+        // Reproduce the expensive case without relying on wall-clock timing:
+        // zoom past the old 4.001 cutoff, drag 24 pointer moves synchronously,
+        // and verify the full-tree bitmap previews every move without building
+        // a new viewport scene until pointer-up. Preview duration is recorded
+        // for diagnosis but not a hard gate (machine speed varies).
+        const buildsTreeDrag = await buildsWindow.webContents.executeJavaScript(`(async () => {
+          const canvas = document.getElementById('pb-tree-art');
+          if (!canvas) return { ok: false };
+          const rect = canvas.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          for (let i = 0; i < 5; i += 1) {
+            canvas.dispatchEvent(new WheelEvent('wheel', {
+              deltaY: -240, bubbles: true, cancelable: true, clientX: cx, clientY: cy
+            }));
+          }
+          await new Promise((resolve) => setTimeout(resolve, 650));
+          const snapshot = () => ({
+            view: canvas.dataset.view || '',
+            staticFrames: Number(canvas.dataset.staticFrames || 0),
+            previewFrames: Number(canvas.dataset.previewFrames || 0)
+          });
+          const before = snapshot();
+          canvas.dispatchEvent(new PointerEvent('pointerdown', {
+            bubbles: true, pointerId: 991, button: 0, buttons: 1, clientX: cx, clientY: cy
+          }));
+          const started = performance.now();
+          for (let i = 1; i <= 24; i += 1) {
+            canvas.dispatchEvent(new PointerEvent('pointermove', {
+              bubbles: true, pointerId: 991, buttons: 1, clientX: cx + i * 5, clientY: cy + i
+            }));
+          }
+          const previewMs = performance.now() - started;
+          const during = snapshot();
+          canvas.dispatchEvent(new PointerEvent('pointerup', {
+            bubbles: true, pointerId: 991, button: 0, buttons: 0, clientX: cx + 120, clientY: cy + 24
+          }));
+          const after = snapshot();
+          return {
+            ok: true, before, during, after, previewMs,
+            perMoveMs: Math.round((previewMs / 24) * 1000) / 1000
+          };
+        })()`);
         await buildsWindow.webContents.executeJavaScript(
           "document.querySelector('[data-build-tab=\"notes\"]')?.click(); true"
         );
@@ -10692,6 +10741,8 @@ let priceTrapOk = false;
           buildsTree.weaponSet1Edges > 0 &&
           buildsTree.weaponSet2Edges > 0 &&
           buildsTree.weaponSet3Edges > 0 &&
+          buildsTree.worldPixels > 20_000_000 &&
+          buildsTree.worldBuildMs > 0 &&
           buildsTree.weaponSetLegend === 'Weapon Set I|Weapon Set II|Weapon Set III' &&
           !buildsWeaponSetTip.hidden &&
           buildsWeaponSetTip.text.includes('Weapon Set II only') &&
@@ -10718,6 +10769,11 @@ let priceTrapOk = false;
           !buildsTreeTip.hidden &&
           buildsTreeTip.text.includes('Avatar of Fire') &&
           buildsTreeTip.text.includes('75% of Damage Converted to Fire Damage') &&
+          buildsTreeDrag.ok &&
+          Number(buildsTreeDrag.before.view.split(',')[0]) > 4 &&
+          buildsTreeDrag.during.previewFrames >= buildsTreeDrag.before.previewFrames + 24 &&
+          buildsTreeDrag.during.staticFrames === buildsTreeDrag.before.staticFrames &&
+          buildsTreeDrag.after.staticFrames === buildsTreeDrag.before.staticFrames + 1 &&
           buildsHotkeyOpened &&
           buildsHotkeyHidden &&
           buildsNotes.text.includes('Smoke build notes') &&
@@ -10738,6 +10794,7 @@ let priceTrapOk = false;
           buildsTreeHoverOn,
           buildsTreeSearch,
           buildsTreeTip,
+          buildsTreeDrag,
           buildsHotkeyOpened,
           buildsHotkeyHidden,
           buildsNotes: { length: buildsNotes.text.length },

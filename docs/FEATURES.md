@@ -1,10 +1,18 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1265 (2026-12-26)
+**Status:** current as of 1.0.1266 (2026-12-26)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1266 highlights (2026-12-26)
+
+- **Full-tree resolution:** `TREE_WORLD_PIXEL_BUDGET = 32_000_000` replaces the old8M cap. `buildTreeWorldCache` records pixel dimensions, effective k and build time. On smoke's2302×2043 canvas the cache is6003×5330 (31,995,990 px, worldK2.608, ~401ms). `treeWorldCaches` LRU max reduced from8 to1 because each raster is ~128MB.
+- **Sharper static view:** `drawTreeArt` builds/looks up the world cache at every zoom, but draws that bitmap as the final frame only when `treeView.k <= world.k +0.001`; above it, renders the viewport from source sprites at full quality. The old fixed `k<=4.001` cutoff that showed a2.6× enlarged world bitmap is gone. Cache/dataset metrics: `worldWidth/Height/K/Pixels/BuildMs`.
+- **Smooth pan/zoom:** `drawTreeArtPreview` always uses the full-tree bitmap at any zoom. It also overlays the previous crisp `sceneCache` viewport (when cached.k≥world.k) so visited pixels remain sharp while new areas come from the full-tree bitmap, avoiding blank bands. `scheduleTreeArtRefresh` is now a debounce (clears+resets timer) rather than throttle, so no expensive viewport scene is built during continuous drag/wheel. Pointer-up still clears the timer and builds the crisp scene once. Added counters `previewFrames`, `staticFrames`; smoke probes wheel zoom to4.22× then24 pointer moves synchronously: previews5→29, staticFrames2→2 during drag, pointer-up2→3; 1.3ms total dispatch (~0.054ms/move, indicative only).
+- **Subtle set styling:** `drawTreeWeaponSetRings` removed. `tintTreeArtSprite` caches alpha-preserving recolours of the actual active frame sprite; weapon-set allocated nodes draw that tinted frame instead of gold with thick neon rings. Connector overlay lineWidth0.46 vs1.05 and shadowBlur1.15 vs3.4. Colours/legend/tooltip unchanged.
+- **Tests:** new `test/builds-tree-cache.test.mjs` covers32M budget, single cache, always-world preview, crisp-window threshold, debounce and tinted sprites. Expected suite889. Preceding1.0.1265 weapon-set import fixes remain.
 
 ## 1.0.1265 highlights (2026-12-26)
 

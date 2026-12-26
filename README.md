@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1266
+
+Released 2026-12-26.
+
+- **Sharper zoomed-out Builds tree:** the full-tree bitmap budget increased from 8M to 32M pixels (about 128 MB on a maximized 2560-wide window). The old cache was only ~1.3× world resolution, so the ordinary 335% view enlarged a low-res bitmap. A normal zoomed-out view now uses that bitmap only when it is at least as sharp as the viewport; beyond that it renders the crisp viewport from the original art. The cache retains only the active build so these larger rasters do not multiply.
+- **Smooth zoomed-in panning without reloading the visible slice:** during any drag or wheel zoom the renderer draws the cached full-tree bitmap at every zoom (previously only up to4×), with the last crisp viewport overlaid where it overlaps. Newly revealed areas are filled from the full-tree cache instead of leaving blank patches. Viewport redraws are debounced—24 drag moves at4.22× produced24 previews and **zero** static viewport rebuilds; pointer-up produced one crisp frame. No mid-drag renderer; no blank-load stutter.
+- **Weapon-set style fixed:** removed the thick neon glow rings entirely. Weapon-set nodes now recolour their actual active frame sprite (red/green/blue), so adjacent nodes no longer produce huge overlapping donuts. Connector paths are much thinner/subtler (world line0.46 vs1.05, glow1.15 vs3.4). Legend and tooltip labels unchanged.
+
 ## Status: 1.0.1265
 
 Released 2026-12-26.

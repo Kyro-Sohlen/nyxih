@@ -1,5 +1,16 @@
 # Changelog
 
+## Release 1.0.1266 — Builds tree: sharper full-tree cache, smooth high-zoom panning, subtle weapon-set frames
+
+- **Reported:** zoomed-out tree looked soft; after zooming in, dragging was laggy and showed viewport-only patches while new areas rendered; weapon-set rings were huge glowing circles that overlapped.
+- **Resolution:** full-tree world bitmap budget raised8M→32M pixels. In the smoke window it is6003×5330 (31,995,990 pixels), vs the old ~1.3× effective world resolution at the initial3.35× zoom. World cache map LRU reduced8→1 (~128MB each) so switching builds cannot pile up giant canvases. Build measured ~401ms on the smoke machine.
+- **No more blur from a knowingly undersized cache:** static `drawTreeArt` now uses the full-tree bitmap only when `treeView.k <= world.k+0.001`; otherwise renders the viewport from source sprites at full quality. Removed hard `k<=4.001` usage cutoff. The world cache is still available for previews at every zoom.
+- **Smooth panning:** `drawTreeArtPreview` always draws the full-tree bitmap as its base (any zoom, not only≤4.001), then overlays the previous crisp `sceneCache` viewport aligned where it overlaps. Visited pixels stay sharp; new strips are filled from the cached world instead of blank background. `scheduleTreeArtRefresh` is now a resetting debounce rather than a throttle; continuous drag/wheel no longer burns the main thread rebuilding a viewport scene. Pointer-up still forces one crisp render. Instrumentation counts `previewFrames`/`staticFrames` and world metrics.
+- **Drag proof:** source smoke wheel-zooms to4.2207×, settles, then dispatches24 pointermoves. previewFrames5→29, staticFrames2→2 during drag, pointer-up draws one crisp frame (2→3), total preview dispatch1.3ms (indicative; hardware dependent), 0 renderer errors, Builds smoke true. Screenshot shows initial3.35× sharp.
+- **Ugly rings removed:** deleted `drawTreeWeaponSetRings`. Added cached alpha-preserving tint of the actual active node frame sprite (`tintTreeArtSprite`), used for weapon-set nodes. Adjacent set nodes now look like normally-sized colored frames, not giant overlapping glowing rings. Connector overlay lineWidth1.05→0.46 world units and shadowBlur3.4→1.15; PoB set colors/legend/tooltip statuses unchanged.
+- **Tests:** new `test/builds-tree-cache.test.mjs` (4 tests) guards budget, single-build cache, always-world preview + crisp overlay, crisp threshold above cache scale, debounce and tinted-frame style. Weapon-set tests updated from rings to tint. Full suite889/889, audit129, data validation and diff pass.
+- **Verification:** source smoke passes Builds/tree/world/drag assertions with 0 renderer errors; overall verdict remains `SMOKE_FAIL lens disappeared when the panel opened`, the known active-game timing flake. Installed smoke/CI/assets recorded after release.
+
 ## Release 1.0.1265 — Builds: weapon-set passives across every source with red/green/blue tree colors
 
 - **Reported gap:** the Builds tree colored every allocated passive gold. It imported PoB/Mobalytics/SolvedExile/Maxroll trees as one combined node list and ignored weapon-set membership, so a build using weapon-set points looked like an all-normal tree.

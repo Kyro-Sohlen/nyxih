@@ -143,6 +143,10 @@ const treeArtManifests = new Map();
 const treeArtManifestPending = new Map();
 const treeArtFailedGames = new Set();
 const treeWorldCaches = new Map();
+const treeTintedSpriteCache = new WeakMap();
+// A full-tree bitmap at 32M pixels costs ~128 MB and makes normal panning a
+// single GPU-backed drawImage instead of redrawing thousands of nodes.
+const TREE_WORLD_PIXEL_BUDGET = 32_000_000;
 let treeArtReadyKey = '';
 const treeArtLoading = new Set();
 const treeImageCache = new Map();
@@ -2513,6 +2517,36 @@ function drawTreeArtSized(ctx, image, rect, x, y, scale, width, height, alpha = 
   ctx.globalAlpha = 1;
 }
 
+function tintTreeArtSprite(image, rect, color) {
+  if (!image?.naturalWidth || !rect) return null;
+  let byColor = treeTintedSpriteCache.get(image);
+  if (!byColor) {
+    byColor = new Map();
+    treeTintedSpriteCache.set(image, byColor);
+  }
+  const [sx, sy, sw, sh] = rect;
+  const key = `${color}|${Math.round(sx)},${Math.round(sy)},${Math.round(sw)},${Math.round(sh)}`;
+  const cached = byColor.get(key);
+  if (cached) return cached;
+  const width = Math.max(1, Math.round(sw));
+  const height = Math.max(1, Math.round(sh));
+  const tinted = document.createElement('canvas');
+  tinted.width = width;
+  tinted.height = height;
+  const tintedCtx = tinted.getContext('2d');
+  if (!tintedCtx) return null;
+  tintedCtx.drawImage(image, sx, sy, sw, sh, 0, 0, width, height);
+  // Keep the sprite's alpha silhouette (so the node frame shape is unchanged)
+  // but replace its normal gold colour with the weapon-set colour. This is
+  // the canvas equivalent of PoB drawing its active node overlay tinted.
+  tintedCtx.globalCompositeOperation = 'source-in';
+  tintedCtx.fillStyle = color;
+  tintedCtx.fillRect(0, 0, width, height);
+  tintedCtx.globalCompositeOperation = 'source-over';
+  byColor.set(key, tinted);
+  return tinted;
+}
+
 function treeArtNodeAngle(tree, node) {
   const group = tree.groups?.[node[8]];
   if (!group) return 0;
@@ -2949,10 +2983,10 @@ function drawTreeArtProjectiveQuad(ctx, image, verts, c, sourceRect = null, step
 }
 
 function scheduleTreeArtRefresh(delay = 110) {
-  // Throttle (not per-event debounce): while the pointer is still moving,
-  // refresh the crisp scene periodically so newly revealed areas appear
-  // during the drag instead of staying blank until pointer-up.
-  if (treeArtRefreshTimer) return;
+  // Debounce, not a throttle: never rebuild the crisp viewport while the
+  // pointer/wheel is still moving. Only the cached full-tree bitmap is drawn
+  // during interaction; the crisp viewport is rendered once the view settles.
+  if (treeArtRefreshTimer) clearTimeout(treeArtRefreshTimer);
   treeArtRefreshTimer = setTimeout(() => {
     treeArtRefreshTimer = null;
     if (treeRuntime?.mode === 'art') drawTreeArt();
@@ -2963,9 +2997,11 @@ function drawTreeArtPreview() {
   const runtime = treeRuntime;
   const cached = runtime?.sceneCache;
   if (!runtime || runtime.mode !== 'art' || !runtime.canvas) return;
+  runtime.previewFrames = (runtime.previewFrames || 0) + 1;
+  runtime.canvas.dataset.previewFrames = String(runtime.previewFrames);
   const world = runtime.worldCache;
-  const useWorld = world?.canvas && treeView.k <= 4.001;
-  if (!useWorld && cached?.key === undefined) return;
+  const useWorld = Boolean(world?.canvas);
+  if (!useWorld && !cached?.canvas) return;
   const canvas = runtime.canvas;
   const ctx = canvas.getContext('2d');
   if (!ctx || !canvas.width || !canvas.height) return;
@@ -2986,6 +3022,26 @@ function drawTreeArtPreview() {
       world.cw * ratio,
       world.ch * ratio
     );
+    // The full-tree bitmap is intentionally cheap during movement. If a
+    // crisply rendered viewport from the same/higher zoom exists, lay it over
+    // the matching world area too: already-visited pixels stay sharp while
+    // newly revealed areas are filled from the full-tree bitmap instead of
+    // showing a radial background or waiting for another expensive redraw.
+    if (cached?.canvas && (cached.k || 1) >= (world.k || 1)) {
+      const crispRatio = treeView.k / (cached.k || 1);
+      const sx0 = cached.cw / (cached.width || runtime.width || 1);
+      const sy0 = cached.ch / (cached.height || runtime.height || 1);
+      const sx = cw / (runtime.width || 1);
+      const sy = ch / (runtime.height || 1);
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(
+        cached.canvas,
+        sx * (treeView.tx - cached.tx * crispRatio),
+        sy * (treeView.ty - cached.ty * crispRatio),
+        cached.cw * (sx / sx0) * crispRatio,
+        cached.ch * (sy / sy0) * crispRatio
+      );
+    }
     return;
   }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -3183,12 +3239,14 @@ function buildTreeWorldCache(cw, ch) {
   if (!runtime || runtime.mode !== 'art' || runtime._buildingWorld) return null;
   // Render the full tree once at a fixed high resolution (not once per wheel
   // step). Panning and zooming only transform this bitmap afterwards.
-  // The fitted canvas is large on a maximized window; multiplying its pixel
-  // dimensions by the initial PoE1 focus zoom can ask for a ~6000×6500 bitmap
-  // (150+ MB) and stall the first paint. Cap the cache at ~8M pixels and let
-  // the compositor scale that bitmap for deeper zoom steps.
+  // The old 8M-pixel cap only gave ~1.3× world resolution on a maximized
+  // window, so the normal zoomed-out view was enlarged from that bitmap and
+  // looked soft. Keep a 32M-pixel full-tree raster instead (~128 MB) and use
+  // it for panning at every zoom; crisp viewport renders still handle deeper
+  // zoom once movement stops.
+  const buildStarted = performance.now();
   const desiredK = treeView.k >= 2.6 && treeView.k <= 4.001 ? treeView.k : 2.6;
-  const areaK = Math.sqrt(8_000_000 / Math.max(1, cw * ch));
+  const areaK = Math.sqrt(TREE_WORLD_PIXEL_BUDGET / Math.max(1, cw * ch));
   const k = Math.max(1, Math.min(desiredK, areaK));
   const worldCanvas = document.createElement('canvas');
   worldCanvas.width = Math.max(1, Math.round(cw * k));
@@ -3227,7 +3285,15 @@ function buildTreeWorldCache(cw, ch) {
     runtime.searchMatches = saved.search;
     runtime.sceneCache = saved.scene;
   }
-  runtime.worldCache = { key, k, cw: worldCanvas.width, ch: worldCanvas.height, canvas: worldCanvas };
+  runtime.worldCache = {
+    key,
+    k,
+    cw: worldCanvas.width,
+    ch: worldCanvas.height,
+    pixels: worldCanvas.width * worldCanvas.height,
+    buildMs: performance.now() - buildStarted,
+    canvas: worldCanvas
+  };
   return runtime.worldCache;
 }
 
@@ -3260,30 +3326,6 @@ function drawPoe1JewelRings(ctx, runtime) {
   ctx.restore();
 }
 
-function drawTreeWeaponSetRings(ctx, runtime) {
-  if (runtime.game === 'poe1') return;
-  for (const entry of runtime.entries) {
-    if (!entry.allocated || !entry.weaponSet) continue;
-    const color = TREE_WEAPON_SET_COLORS[entry.weaponSet];
-    if (!color) continue;
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(entry.x, entry.y, entry.ringRadius * 1.06, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(4, 5, 8, 0.88)';
-    ctx.lineWidth = 1.8;
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(entry.x, entry.y, entry.ringRadius * 1.03, 0, Math.PI * 2);
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 0.95;
-    ctx.globalAlpha = 0.98;
-    ctx.shadowColor = color;
-    ctx.shadowBlur = 4.2;
-    ctx.stroke();
-    ctx.restore();
-  }
-}
-
 function drawTreeArt() {
   const runtime = treeRuntime;
   if (!runtime || runtime.mode !== 'art' || (!runtime._buildingWorld && !runtime.canvas?.isConnected)) return;
@@ -3294,7 +3336,7 @@ function drawTreeArt() {
   const cw = canvas.width;
   const ch = canvas.height;
   const isPoe1 = runtime.game === 'poe1';
-  if (!runtime._buildingWorld && treeView.k <= 4.001) {
+  if (!runtime._buildingWorld) {
     const worldKey = `${cw}x${ch}`;
     let world = runtime.worldCache;
     if (!world || world.key !== worldKey) {
@@ -3307,7 +3349,9 @@ function drawTreeArt() {
         world = buildTreeWorldCache(cw, ch);
         if (world) {
           treeWorldCaches.set(cacheKey, world);
-          while (treeWorldCaches.size > 8) {
+          // Each full-tree raster is now ~128 MB; keep only the active build
+          // so switching builds cannot accumulate huge retained canvases.
+          while (treeWorldCaches.size > 1) {
             treeWorldCaches.delete(treeWorldCaches.keys().next().value);
           }
         }
@@ -3315,30 +3359,39 @@ function drawTreeArt() {
       runtime.worldCache = world;
     }
     if (world && world.key === worldKey) {
-      // Full-tree world-space bitmap at the current zoom. Panning only shifts
-      // this complete tree image: no blank regions, no re-rendering while
-      // dragging. Zoom changes rebuild it once after the wheel settles.
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, cw, ch);
-      ctx.fillStyle = isPoe1 ? '#040404' : '#040507';
-      ctx.fillRect(0, 0, cw, ch);
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      const worldRatio = treeView.k / (world.k || 1);
-      ctx.drawImage(
-        world.canvas,
-        (cw / width) * treeView.tx,
-        (ch / height) * treeView.ty,
-        world.cw * worldRatio,
-        world.ch * worldRatio
-      );
-      ctx.setTransform(cw / width, 0, 0, ch / height, 0, 0);
-      ctx.save();
-      ctx.translate(treeView.tx, treeView.ty);
-      ctx.scale(treeView.k, treeView.k);
-      drawTreeArtHighlightOverlay(ctx, runtime, entries);
-      ctx.restore();
-      return;
+      canvas.dataset.worldWidth = String(world.cw);
+      canvas.dataset.worldHeight = String(world.ch);
+      canvas.dataset.worldK = Number(world.k || 1).toFixed(3);
+      canvas.dataset.worldPixels = String(world.pixels || world.cw * world.ch);
+      canvas.dataset.worldBuildMs = Number(world.buildMs || 0).toFixed(1);
+      // The full-tree bitmap is crisp up to its own pixel scale. Above that,
+      // render the visible viewport from the vector/sprite world instead of
+      // enlarging this raster. During drags the same full-tree bitmap remains
+      // the fast preview at every zoom, then a crisp frame replaces it when
+      // the view settles.
+      if (treeView.k <= (world.k || 1) + 0.001) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, cw, ch);
+        ctx.fillStyle = isPoe1 ? '#040404' : '#040507';
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        const worldRatio = treeView.k / (world.k || 1);
+        ctx.drawImage(
+          world.canvas,
+          (cw / width) * treeView.tx,
+          (ch / height) * treeView.ty,
+          world.cw * worldRatio,
+          world.ch * worldRatio
+        );
+        ctx.setTransform(cw / width, 0, 0, ch / height, 0, 0);
+        ctx.save();
+        ctx.translate(treeView.tx, treeView.ty);
+        ctx.scale(treeView.k, treeView.k);
+        drawTreeArtHighlightOverlay(ctx, runtime, entries);
+        ctx.restore();
+        return;
+      }
     }
   }
   const sceneKey = `${cw}x${ch}|${treeView.k.toFixed(5)}|${treeView.tx.toFixed(2)}|${treeView.ty.toFixed(2)}`;
@@ -3473,10 +3526,13 @@ function drawTreeArt() {
       if (!color) continue;
       ctx.save();
       ctx.strokeStyle = color;
-      ctx.lineWidth = 1.05;
-      ctx.globalAlpha = 0.96;
+      // Subtle set-colour connection like PoB's tinted connector art, not a
+      // thick neon highlight (canvas coordinates are in world units, so this
+      // scales with zoom).
+      ctx.lineWidth = 0.46;
+      ctx.globalAlpha = 0.94;
       ctx.shadowColor = color;
-      ctx.shadowBlur = 3.4;
+      ctx.shadowBlur = 1.15;
       ctx.stroke(path);
       ctx.restore();
     }
@@ -3517,10 +3573,25 @@ function drawTreeArt() {
     const dim = entry.allocated ? 1 : (isPoe1 ? 0.5 : 0.3);
     const frameDim = entry.allocated ? 1 : (isPoe1 ? 0.6 : 0.45);
     const poe2Frame = entry.allocated ? entry.frameAlloc : entry.frameNormal;
+    let poe2FrameImage = images.frame;
+    let poe2FrameRect = poe2Frame;
+    const weaponSetColor = !isPoe1 && entry.allocated
+      ? TREE_WEAPON_SET_COLORS[entry.weaponSet]
+      : '';
+    if (weaponSetColor && poe2Frame) {
+      // Two adjacent weapon-set notables used to get huge glowing circles
+      // that overlapped each other. Tint the actual active frame sprite
+      // instead; the shape, radius and z-order stay exactly like normal nodes.
+      const tinted = tintTreeArtSprite(images.frame, poe2Frame, weaponSetColor);
+      if (tinted) {
+        poe2FrameImage = tinted;
+        poe2FrameRect = [0, 0, tinted.width, tinted.height];
+      }
+    }
     // PoB2 draws solid quest-reward discs *below* the icon. Drawing the
     // overlay on top would hide the reward icon and leave an empty medallion.
     if (!isPoe1 && entry.isQuestReward && poe2Frame) {
-      drawTreeArtSized(ctx, images.frame, poe2Frame, entry.x, entry.y, scale, entry.frameWidth, entry.frameHeight, frameDim);
+      drawTreeArtSized(ctx, poe2FrameImage, poe2FrameRect, entry.x, entry.y, scale, entry.frameWidth, entry.frameHeight, frameDim);
     }
     if (entry.iconSprite) {
       if (isPoe1 && entry.iconImage) {
@@ -3582,8 +3653,8 @@ function drawTreeArt() {
       if (frame) {
         drawTreeArtSized(
           ctx,
-          images.frame,
-          frame,
+          poe2FrameImage,
+          poe2FrameRect,
           entry.x,
           entry.y,
           scale,
@@ -3594,10 +3665,13 @@ function drawTreeArt() {
       }
     }
   }
-  drawTreeWeaponSetRings(ctx, runtime);
   drawPoe1JewelRings(ctx, runtime);
   }
   if (!cachedScene) {
+    if (!runtime._buildingWorld) {
+      runtime.staticFrames = (runtime.staticFrames || 0) + 1;
+      canvas.dataset.staticFrames = String(runtime.staticFrames);
+    }
     const snapshot = document.createElement('canvas');
     snapshot.width = cw;
     snapshot.height = ch;

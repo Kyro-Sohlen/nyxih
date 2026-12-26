@@ -32,14 +32,18 @@ test('both passive-tree renderers color weapon-set nodes and connectors independ
   assert.match(source, /class="pb-tree-edges is-allocated is-weapon-set-\$\{mode\}" data-weapon-set="\$\{mode\}"/);
   assert.match(source, /treeWeaponSetLegendHtml\(weaponSetModes\)/);
 
-  // Canvas artwork renderer: coloured node rings are baked into the static
-  // scene/world cache, and connector paths get the same set palette.
+  // Canvas artwork renderer: active node frame sprites are recoloured to the
+  // set palette (not surrounded with huge glowing circles); connector paths
+  // get the same palette at a subtle line weight.
   assert.match(source, /weaponSet: weaponSetModes\.get\(hash\) \|\| 0/);
-  assert.match(source, /function drawTreeWeaponSetRings\(ctx, runtime\)/);
-  assert.match(source, /drawTreeWeaponSetRings\(ctx, runtime\);\s*\n\s*drawPoe1JewelRings/);
+  assert.match(source, /function tintTreeArtSprite\(image, rect, color\)/);
+  assert.match(source, /const tinted = tintTreeArtSprite\(images\.frame, poe2Frame, weaponSetColor\)/);
+  assert.match(source, /poe2FrameImage = tinted;\s*\n\s*poe2FrameRect = \[0, 0, tinted\.width, tinted\.height\]/);
+  assert.doesNotMatch(source, /drawTreeWeaponSetRings/);
   assert.match(source, /const weaponSetColor = !isPoe1 && TREE_WEAPON_SET_COLORS\[connector\.weaponSet\];/);
   assert.match(source, /for \(const \[mode, path\] of Object\.entries\(runtime\.weaponSetPaths \|\| \{\}\)\)/);
-  assert.match(source, /ctx\.shadowColor = color;\s*\n\s*ctx\.shadowBlur = 4\.2;/);
+  assert.match(source, /ctx\.lineWidth = 0\.46;/);
+  assert.match(source, /ctx\.shadowBlur = 1\.15;/);
   assert.match(source, /canvas\.dataset\.weaponSet1Nodes/);
   assert.match(source, /canvas\.dataset\.weaponSet2Nodes/);
   assert.match(source, /canvas\.dataset\.weaponSet3Nodes/);
