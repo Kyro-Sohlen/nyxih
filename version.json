@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1255",
+  "latestAppVersion": "1.0.1256",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-24",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1255 — Maxroll modifiers now format values with their correct units and placeholder positions — critical chance is 7.39%, not 739%.",
+  "notes": "Nyxih 1.0.1256 — Price Check weapon roll labels show concise numbers such as 353.1 Total DPS instead of long floating-point tails.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1255-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1255-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1256-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1256-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

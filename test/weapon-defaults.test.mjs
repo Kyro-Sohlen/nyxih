@@ -184,6 +184,21 @@ test('attack weapons default to DPS rows plus levels and extra projectiles only'
   }
 });
 
+test('Price Check property roll labels stay concise without changing computed range values', () => {
+  const base = poe2.base('Warmonger Bow');
+  const rows = Object.fromEntries(
+    propertyFilterRows(poe2WeaponItem(base), { game: 'poe2' }).map((row) => [row.id, row])
+  );
+  // These EE2 computations produce 104.39999999999999 / 86.39999999999999.
+  assert.equal(rows['weapon.dps'].rollText, '104.4');
+  assert.equal(rows['weapon.pdps'].rollText, '86.4');
+  assert.equal(rows['weapon.edps'].rollText, '18');
+  assert.equal(rows['weapon.aps'].rollText, '1.2');
+  assert.equal(rows['weapon.crit'].rollText, '5%');
+  assert.equal(rows['weapon.dps'].roll, 104.39999999999999, 'precise roll stays available for search bounds');
+  assert.equal(rows['weapon.dps'].min, 104, 'rounded default min is unchanged');
+});
+
 test('caster weapons default to spell offence, levels and extra projectiles; no attack rows', () => {
   const base = poe2.base('Withered Wand');
   const item = { itemClass: base.class_name, baseTags: base.tags };

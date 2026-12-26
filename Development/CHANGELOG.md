@@ -1,5 +1,11 @@
 # Changelog
 
+## Release 1.0.1256 — Concise Price Check DPS roll labels
+
+- **User screenshot:** Price Check displayed `Total DPS (353.1041379310345)` and `Phys. DPS (67.92413793103448)`. These labels come from `filter.rollText` produced by `src/main/trade/client.js`; EE2 property rows passed raw computed floats through `String(value)`.
+- **Fix:** added `concisePropertyRoll(value)` (two-decimal display, trim trailing zeros) and used it for `rollText` in both `poe2PropertyFilterRows` and PoE1 `propertyFilterRows`. Underlying `roll`, `min`, `max` remain unchanged. Repro via existing simple rare bow: roll104.39999999999999 → display104.4; 86.39999999999999 →86.4; 1.2→1.2; 5→5%. This applies to Total/Phys/Ele DPS and other computed weapon/property rolls; helps DPS view without changing search values.
+- **Verification so far:** focused weapon-defaults + price-defaults 32/32 including new regression. Full gates/smoke/CI/installed smoke pending.
+
 ## Release 1.0.1255 — Correct Maxroll fixed-point values and modifier template matching
 
 - **User screenshot of Belmund's Bane:** showed `+739% to Critical Hit Chance`. Maxroll's raw stat is `local_critical_strike_chance:739`, in hundredths of a percent; correct display is **+7.39% to Critical Hit Chance**. Root: `modText` replaced `(min-max)` by position only. A systematic audit over all 86 live Maxroll items found `local_critical_strike_chance:739` (4 copies) and `local_mana_leech_from_physical_damage_permyriad:652` (4) needing /100, plus ranged templates with a fixed minimum token (e.g AddedLightningDamage5: stats min1/max30, text `Adds 1 to (28-32)`) rendered as `Adds 1 to 1`. Negative reduced stat values also displayed double negatives.

@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1255 (2026-12-26)
+**Status:** current as of 1.0.1256 (2026-12-26)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1256 highlights (2026-12-26)
+
+- **Price Check DPS roll label cleanup:** user screenshot showed `Total DPS (353.1041379310345)` and `Phys. DPS (67.92413793103448)`. EE2's computed `roll.value` carries float tails; the `rollText` label used raw `String(value)`. Added `concisePropertyRoll` (round display to max2 decimals, trim zeros) used by both PoE2 EE2 and PoE1 property row rollText. Underlying `roll`, `min`, `max` stay precise. Regression test reproduces `104.39999999999999` / `86.39999999999999` from a simple PoE2 rare bow and expects `104.4`, `86.4`, `18`, `1.2`, `5%`; min stays104.
 
 ## 1.0.1255 highlights (2026-12-26)
 

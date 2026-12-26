@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1256
+
+Released 2026-12-26.
+
+- **Price Check roll labels:** computed weapon property values no longer expose floating-point tails. `Total DPS (353.1041379310345)` now displays as **353.1**, `Phys. DPS (67.92413793103448)` as **67.92**, and similar speed/crit values are trimmed the same way. Underlying numeric values and search bounds are unchanged.
+
 ## Status: 1.0.1255
 
 Released 2026-12-26.

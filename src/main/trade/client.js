@@ -811,6 +811,12 @@ function ee2Poe2PropertySumRolls(...rolls) {
   };
 }
 
+/** Keep computed rolls readable without changing the precise value used for ranges. */
+function concisePropertyRoll(value) {
+  const number = Number(value);
+  return Number.isFinite(number) ? String(Number(number.toFixed(2))) : String(value);
+}
+
 /**
  * PoE2 properties: EE2 computes quality-adjusted armour/weapon ranges from the
  * contributing local affix bounds, then converts them to trade-api bounds. It
@@ -845,7 +851,7 @@ function poe2PropertyFilterRows(
       text,
       display: text,
       roll: roll.value,
-      rollText: format(roll.value),
+      rollText: format(concisePropertyRoll(roll.value)),
       enabled,
       min: Number.isFinite(mins[id]) ? mins[id] : range.min,
       max: Number.isFinite(maxs[id]) ? maxs[id] : range.max,
@@ -1120,7 +1126,7 @@ function propertyFilterRows(
       text,
       display: text,
       roll: value,
-      rollText: format(value),
+      rollText: format(concisePropertyRoll(value)),
       enabled,
       min,
       max: Number.isFinite(maxs[id]) ? maxs[id] : null,
