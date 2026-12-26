@@ -97,6 +97,58 @@ test('Builds GGG preview conversion keeps item properties and annotated affix ty
   assert.match(html, /style="color:var\(--poe-mod-explicit\)">\+50 to maximum Life/);
 });
 
+test('PoB advanced-copy metadata prefixes stay real modifiers and canonical defense labels are shown', () => {
+  const advancedRaw = [
+    'Rarity: RARE',
+    'New Item',
+    'Hubris Circlet',
+    'Energy Shield: 192',
+    'EnergyShieldBasePercentile: 1',
+    'Crafted: true',
+    'Prefix: {range:0.134}IncreasedLife8',
+    'Quality: 20',
+    'Sockets: B-B-B-B',
+    'LevelReq: 69',
+    'Implicits: 0',
+    '+117 to maximum Life',
+    '{tags:defences,energy_shield}{crafted}{range:1}(56-74)% increased Energy Shield'
+  ].join('\n');
+  const listing = pobItemPreviewListing({ summary: summarizePobItem(advancedRaw), raw: advancedRaw });
+  assert.equal(listing.displayMods.length, 2, 'the crafted modifier after advanced metadata tags is not treated as commentary');
+  assert.deepEqual(listing.displayMods[1], {
+    text: '(56-74)% increased Energy Shield',
+    type: 'crafted',
+    key: 'pob-explicit-1'
+  });
+  assert.equal(listing.preview.properties.some((property) => property.name === 'Evasion Rating'), false);
+  const html = gggListingDetailHtml(listing);
+  assert.match(html, /Energy Shield:<\/span><strong class="ggg-val">192<\/strong>/);
+  assert.match(html, /color:var\(--poe-mod-explicit\)">\+117 to maximum Life/);
+  assert.match(html, /\(56-74\)%/, 'the source-provided advanced range/value stays visible');
+
+  const evasionRaw = [
+    'Rarity: UNIQUE',
+    "Zerphi's Serape",
+    'Reckoner Jacket',
+    'Evasion: 1168',
+    'Energy Shield: 919',
+    'Item Level: 80',
+    'Quality: 29',
+    'LevelReq: 61',
+    'Implicits: 1',
+    '+1 to Level of all Skills'
+  ].join('\n');
+  const evasion = pobItemPreviewListing({ summary: summarizePobItem(evasionRaw), raw: evasionRaw });
+  assert.deepEqual(evasion.preview.properties, [
+    { name: 'Evasion Rating', values: ['1168'] },
+    { name: 'Energy Shield', values: ['919'] },
+    { name: 'Quality', values: ['+29%'] }
+  ]);
+  const evasionHtml = gggListingDetailHtml(evasion);
+  assert.match(evasionHtml, /Evasion Rating:<\/span><strong class="ggg-val">1168<\/strong>/);
+  assert.match(evasionHtml, /Energy Shield:<\/span><strong class="ggg-val">919<\/strong>/);
+});
+
 test('Builds uses Mobalytics’ authoritative final defences, requirements and modifier descriptions', () => {
   const listing = pobItemPreviewListing(
     { summary: summarizePobItem(raw), raw },
@@ -223,6 +275,7 @@ test('Builds loads the shared GGG styles/helper and passes authoritative equipme
   assert.match(script, /function artTooltipHtml\(entry, authoritative = null\) \{\s*return gggListingDetailHtml\(pobItemPreviewListing\(entry, \{ authoritative \}\)\);/);
   assert.match(script, /mobalyticsItemForSlot\(build\.data, entry\.slotName\)/);
   assert.match(script, /hydrateMobalyticsEquipment\(build\)/);
+  assert.match(script, /hydrateMaxrollItems\(build\)/);
   assert.match(script, /mergeImportedItemMetadata\(data, decoded\)/);
   assert.doesNotMatch(script, /artDetailFor|hydrateArtDetails|pobItemDetails/);
   assert.doesNotMatch(script, /artDetailCache/);
@@ -233,4 +286,6 @@ test('Builds loads the shared GGG styles/helper and passes authoritative equipme
   assert.doesNotMatch(ipc, /nyxih:pob:item-details/);
   assert.match(preload, /pobMobalyticsEquipment: \(payload\) => ipcRenderer\.invoke\('nyxih:pob:mobalytics-equipment'/);
   assert.match(ipc, /nyxih:pob:mobalytics-equipment/);
+  assert.match(preload, /pobMaxrollItems: \(payload\) => ipcRenderer\.invoke\('nyxih:pob:maxroll-items'/);
+  assert.match(ipc, /nyxih:pob:maxroll-items/);
 });

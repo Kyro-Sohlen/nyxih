@@ -6,7 +6,7 @@ import { DOMParser } from '@xmldom/xmldom';
 globalThis.DOMParser = DOMParser;
 const require = createRequire(import.meta.url);
 const { parsePobBuild } = await import('../src/renderer/js/pob-parser.js');
-const { convertMaxrollPlanner } = require('../src/main/maxroll-native.js');
+const { convertMaxrollPlanner, maxrollDefenceStats } = require('../src/main/maxroll-native.js');
 const { parseMaxrollPlannerUrl, extractMobalyticsGuideNotes } = require('../src/main/pob.js');
 
 const text = (value) => ({ type: 'text', text: value });
@@ -83,4 +83,70 @@ test('Maxroll planner links are validated and Mobalytics rich-text guide notes a
   assert.match(notes, /Build Overview/);
   assert.match(notes, /A clear guide\./);
   assert.match(notes, /• First point/);
+});
+
+test('Maxroll structured item stats reconstruct exact final Evasion and Energy Shield from the item payload', () => {
+  const doomSkin = {
+    base: 'Metadata/Items/Armours/BodyArmours/FourBodyDexInt11',
+    rarity: 'rare', ilvl: 81, quality: 20, name: 'Doom Skin',
+    properties: { evasion: 234, energy_shield: 72 },
+    stats: {
+      implicit: { gain_X_tailwind_stacks_when_entering_stealth: 1 },
+      explicit: { 'base_chaos_damage_resistance_%': 26, 'local_evasion_and_energy_shield_+%': 105, base_spirit_from_equipment: 56 },
+      enchant: {},
+      crafted: { 'base_lightning_damage_resistance_%': 34 },
+      fractured: { 'base_fire_damage_resistance_%': 30, local_base_evasion_rating: 158, local_energy_shield: 48 },
+      rune: { 'local_armour_and_evasion_and_energy_shield_+%': 20, 'curse_effect_on_self_+%': -50 }
+    }
+  };
+  assert.deepEqual(maxrollDefenceStats(doomSkin), [
+    { name: 'Evasion Rating', value: '1058' },
+    { name: 'Energy Shield', value: '324' }
+  ]);
+  assert.deepEqual(maxrollDefenceStats({ ...doomSkin, quality: 0 }), [
+    { name: 'Evasion Rating', value: '882' },
+    { name: 'Energy Shield', value: '270' }
+  ]);
+  // Cross-check the same formula against a Mobalytics equipment payload whose
+  // planner-reported final totals were 1433 Evasion / 435 Energy Shield.
+  assert.deepEqual(maxrollDefenceStats({
+    properties: { evasion: 234, energy_shield: 72 }, quality: 20,
+    stats: {
+      explicit: { 'local_evasion_and_energy_shield_+%': 139 },
+      fractured: { local_base_evasion_rating: 194, local_energy_shield: 58 },
+      rune: { 'local_armour_and_evasion_and_energy_shield_+%': 40 }
+    }
+  }), [{ name: 'Evasion Rating', value: '1433' }, { name: 'Energy Shield', value: '435' }]);
+  assert.deepEqual(maxrollDefenceStats({ properties: { armour: 500 }, quality: 20, stats: { explicit: { 'local_physical_damage_reduction_rating_+%': 100 } } }), [
+    { name: 'Armour', value: '1200' }
+  ]);
+  assert.deepEqual(maxrollDefenceStats({ properties: { evasion: 100, energy_shield: 50 }, quality: 0, stats: {
+    explicit: { 'local_armour_and_evasion_and_energy_shield_+%': 20 },
+    rune: { 'local_armour_and_evasion_and_energy_shield_+%': 20 }
+  } }), [{ name: 'Evasion Rating', value: '140' }, { name: 'Energy Shield', value: '70' }]);
+});
+
+test('Maxroll planner conversion attaches source-backed equipment metadata for previews', () => {
+  const item = {
+    base: 'Metadata/Items/Armours/BodyArmours/FourBodyDexInt11',
+    rarity: 'rare', ilvl: 81, quality: 20, name: 'Doom Skin',
+    properties: { evasion: 234, energy_shield: 72 },
+    stats: { fractured: { local_base_evasion_rating: 158, local_energy_shield: 48 }, explicit: { 'local_evasion_and_energy_shield_+%': 105 } },
+    mods: { implicit: {}, fractured: { LocalBaseEvasionRatingAndEnergyShield8___: { local_base_evasion_rating: 158, local_energy_shield: 48 } }, explicit: { LocalIncreasedEvasionAndEnergyShield8: { 'local_evasion_and_energy_shield_+%': 105 } }, crafted: {}, desecrated: {}, enchant: {} }
+  };
+  const converted = convertMaxrollPlanner({
+    name: 'Defence test', data: {
+      items: { 1: item }, profiles: [{
+        name: 'Endgame', ascendancy: 'Shadow1', equipment: { variants: [{ items: { BodyArmour: 1 } }] },
+        skills: { steps: [{ skills: [] }] }, passives: { variants: [{ history: [] }] }
+      }]
+    }
+  });
+  const metadata = converted.itemMetadata.variants[0].slots['Body Armour'];
+  assert.deepEqual(metadata.stats, [
+    { name: 'Quality', value: '+20%' },
+    { name: 'Evasion Rating', value: '964' },
+    { name: 'Energy Shield', value: '295' },
+    { name: 'Item Level', value: '81' }
+  ]);
 });

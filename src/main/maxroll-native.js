@@ -78,6 +78,120 @@ function modsCategory(item, category) {
   return lines;
 }
 
+function modDescriptions(item, category) {
+  const rows = [];
+  for (const [modId, values] of Object.entries(item?.mods?.[category] || {})) {
+    const description = modText(modId, values || {});
+    if (!description) continue;
+    rows.push({
+      description,
+      modifiers: category === 'explicit' ? [] : [category]
+    });
+  }
+  return rows;
+}
+
+const MAXROLL_CLASS_BY_FOLDER = {
+  Daggers: 'dagger',
+  Bows: 'bow',
+  Claws: 'claw',
+  Crossbows: 'crossbow',
+  Flails: 'flail',
+  Foci: 'focus',
+  OneHandAxes: 'one-hand-axe',
+  OneHandMaces: 'one-hand-mace',
+  OneHandSwords: 'one-hand-sword',
+  Quivers: 'quiver',
+  Sceptres: 'sceptre',
+  Shields: 'shield',
+  Spears: 'spear',
+  Staves: 'staff',
+  Warstaves: 'warstaff',
+  TwoHandAxes: 'two-hand-axe',
+  TwoHandMaces: 'two-hand-mace',
+  TwoHandSwords: 'two-hand-sword',
+  Wands: 'wand',
+  BodyArmours: 'body-armour',
+  Helmets: 'helmet',
+  Gloves: 'gloves',
+  Boots: 'boots',
+  Amulets: 'amulet',
+  Belts: 'belt',
+  Rings: 'ring'
+};
+
+function maxrollClassSlug(item) {
+  const parts = String(item?.base || '').split('/');
+  return MAXROLL_CLASS_BY_FOLDER[parts[parts.length - 2]] || '';
+}
+
+/**
+ * Reconstruct the item's final defence lines from Maxroll's structured item
+ * data using Path of Building-PoE2 Item.lua's exact local-defence formula:
+ *   round((base + local flat) * (1 + local increased / 100) * (1 + quality / 100))
+ * Only stats the planner actually supplied are used; no base table is loaded.
+ */
+function maxrollDefenceStats(item) {
+  const base = item?.properties || {};
+  const flat = { armour: 0, evasion: 0, energy_shield: 0, ward: 0 };
+  const increased = { armour: 0, evasion: 0, energy_shield: 0, ward: 0 };
+  for (const group of Object.values(item?.stats || {})) {
+    for (const [key, rawValue] of Object.entries(group || {})) {
+      const value = Number(rawValue);
+      if (!Number.isFinite(value) || value === 0) continue;
+      if (key === 'local_base_physical_damage_reduction_rating') flat.armour += value;
+      else if (key === 'local_base_evasion_rating') flat.evasion += value;
+      else if (key === 'local_energy_shield' || key === 'local_base_energy_shield') flat.energy_shield += value;
+      else if (key === 'local_ward' || key === 'local_base_ward') flat.ward += value;
+      else if (key === 'local_physical_damage_reduction_rating_+%') increased.armour += value;
+      else if (key === 'local_evasion_rating_+%') increased.evasion += value;
+      else if (key === 'local_energy_shield_+%') increased.energy_shield += value;
+      else if (key === 'local_ward_+%') increased.ward += value;
+      else if (key === 'local_armour_and_evasion_+%') { increased.armour += value; increased.evasion += value; }
+      else if (key === 'local_armour_and_energy_shield_+%') { increased.armour += value; increased.energy_shield += value; }
+      else if (key === 'local_evasion_and_energy_shield_+%') { increased.evasion += value; increased.energy_shield += value; }
+      else if (key === 'local_armour_and_evasion_and_energy_shield_+%') {
+        increased.armour += value; increased.evasion += value; increased.energy_shield += value;
+      }
+    }
+  }
+  const quality = Number(item?.quality) || 0;
+  const qualityScale = 1 + quality / 100;
+  const labels = [
+    ['armour', 'Armour', 'armour'],
+    ['evasion', 'Evasion Rating', 'evasion'],
+    ['energy_shield', 'Energy Shield', 'energy_shield'],
+    ['ward', 'Runic Ward', 'ward']
+  ];
+  const stats = [];
+  for (const [propertyKey, label, sourceKey] of labels) {
+    const baseValue = Number(base[propertyKey]) || 0;
+    if (!baseValue && !flat[sourceKey]) continue;
+    const total = Math.round((baseValue + flat[sourceKey]) * (1 + increased[sourceKey] / 100) * qualityScale);
+    stats.push({ name: label, value: String(total) });
+  }
+  return stats;
+}
+
+/** Source-backed display fields for the Builds item preview. */
+function maxrollItemMetadata(item) {
+  if (!item || typeof item !== 'object') return null;
+  const stats = [];
+  const quality = Number(item.quality) || 0;
+  if (quality > 0) stats.push({ name: 'Quality', value: `+${quality}%` });
+  stats.push(...maxrollDefenceStats(item));
+  if (Number.isFinite(Number(item.ilvl))) stats.push({ name: 'Item Level', value: String(Number(item.ilvl)) });
+  if (!stats.length && !Object.keys(item.mods || {}).length) return null;
+  return {
+    itemClassSlug: maxrollClassSlug(item),
+    stats,
+    requirements: [],
+    implicitDescriptions: modDescriptions(item, 'implicit'),
+    explicitDescriptions: ['explicit', 'crafted', 'fractured', 'desecrated', 'enchant', 'rune']
+      .flatMap((category) => modDescriptions(item, category))
+  };
+}
+
 function uniqueName(unique) {
   const { uniques } = gameData();
   return uniques?.[unique] || '';
@@ -157,6 +271,7 @@ function convertMaxrollPlanner(profile) {
   const identity = meta.classes[String(active.ascendancy || profiles[0]?.ascendancy || '')] || {};
   const items = [];
   const itemSets = [];
+  const itemSetMetadata = [];
   const skillSets = [];
   const specs = [];
   let seq = 0;
@@ -167,13 +282,19 @@ function convertMaxrollPlanner(profile) {
     const equipment = profileData.equipment?.variants?.[profileData.equipment.active ?? 0]
       || profileData.equipment?.variants?.[0] || { items: {} };
     const slots = [];
+    const slotMetadata = {};
     for (const [slotKey, itemId] of Object.entries(equipment.items || {})) {
-      const text = itemText(raw.items?.[String(itemId)]);
+      const rawItem = raw.items?.[String(itemId)];
+      const text = itemText(rawItem);
       if (!text) continue;
       const id = `mr${seq += 1}`;
       items.push(`    <Item id="${id}">${xml(text)}</Item>`);
-      slots.push(`      <Slot name="${xml(slotName(slotKey))}" itemId="${id}" />`);
+      const name = slotName(slotKey);
+      slots.push(`      <Slot name="${xml(name)}" itemId="${id}" />`);
+      const metadata = maxrollItemMetadata(rawItem);
+      if (metadata) slotMetadata[name] = metadata;
     }
+    itemSetMetadata.push(slotMetadata);
     itemSets.push(`    <ItemSet id="${setNumber}" title="${xml(title)}" weaponSet="1" useSecondWeaponSet="false">\n${slots.join('\n')}\n    </ItemSet>`);
 
     const steps = profileData.skills?.steps || [];
@@ -224,7 +345,15 @@ function convertMaxrollPlanner(profile) {
     '  </Tree>',
     '</PathOfBuilding2>'
   ].join('\n');
-  return { xml: xmlString, activeIndex, notes, name: String(profile?.name || '') };
+  return {
+    xml: xmlString,
+    activeIndex,
+    notes,
+    name: String(profile?.name || ''),
+    itemMetadata: {
+      variants: itemSetMetadata.map((slots, index) => ({ id: String(index + 1), slots }))
+    }
+  };
 }
 
-module.exports = { convertMaxrollPlanner, decodeHistory, itemText, guideNotes };
+module.exports = { convertMaxrollPlanner, decodeHistory, itemText, guideNotes, maxrollDefenceStats, maxrollItemMetadata };

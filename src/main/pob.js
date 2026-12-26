@@ -151,7 +151,8 @@ async function fetchMaxrollPlanner(ref, { fetchImpl = globalThis.fetch } = {}) {
       source: 'maxroll',
       url: ref.url,
       name: String(profile.name || ''),
-      game: 'poe2'
+      game: 'poe2',
+      itemMetadata: converted.itemMetadata || null
     };
   } catch (error) {
     return { ok: false, message: `Could not fetch Maxroll planner: ${error?.message || 'network error'}` };

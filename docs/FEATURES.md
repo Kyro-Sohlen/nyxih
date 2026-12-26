@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1251 (2026-12-26)
+**Status:** current as of 1.0.1252 (2026-12-26)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1252 highlights (2026-12-26)
+
+- **Cross-source item preview audit:** Mobalytics already uses its native equipment GraphQL payload. Maxroll item JSON (`raw.items[id]`: `properties`, `stats` per modifier category, `mods`, `quality`, `ilvl`) now becomes slot metadata in `maxroll-native.js`: `maxrollDefenceStats` computes final Armour/Evasion/Energy Shield/Runic Ward with the exact Path of Building-PoE2 Item.lua formula — `round((base + local flat) * (1 + local increased/100) * (1 + quality/100))`, considering explicit, crafted, fractured, desecrated, enchant and rune stats. It reproduces Mobalytics-reported 1433/435 for the same inputs; Doom Skin is 1058/324. `maxrollItemMetadata` adds Quality, Item Level, implicit/explicit descriptions/types. The converter returns `itemMetadata.variants`, `fetchMaxrollPlanner` passes it through; `hydrateMaxrollItems` + new `nyxih:pob:maxroll-items` IPC/preload backfill existing saved Maxroll builds.
+- **PoB-family sources:** fixed `looksLikeNote`/`modDisplayText`/`modTypeFor` so PoB advanced-copy metadata groups are not treated as comments and their real modifiers survive (e.g. `{tags:…}{crafted}{range:1}(56-74)% increased Energy Shield` → crafted range row). Raw defence names canonicalized (`Evasion` → `Evasion Rating`, `Ward` → `Runic Ward`, plus `Runic Ward`/`Evasion` accepted). This covers Path of Building, poe.ninja (PoB XML export) and SolvedExile (its cleaned item blocks already contain `Evasion`/`Energy Shield`/`Armour` values). Mobalytics remains on its source-backed equipment metadata.
 
 ## 1.0.1251 highlights (2026-12-26)
 

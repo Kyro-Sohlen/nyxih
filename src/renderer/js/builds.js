@@ -914,6 +914,29 @@ async function hydrateMobalyticsEquipment(build) {
   }
 }
 
+async function hydrateMaxrollItems(build) {
+  const data = build?.data;
+  const plannerBuild = /^Imported from the Maxroll PoE2 Planner\b/m.test(String(data?.notes || ''));
+  if (!data || data.mobalyticsEquipment || build.source !== 'maxroll' || !plannerBuild) return;
+  if (mobalyticsEquipmentPending.has(build.id)) return;
+  const url = String(build.rawInput || build.url || '');
+  if (!/^https?:\/\//i.test(url) || !window.nyxih?.pobMaxrollItems) return;
+  mobalyticsEquipmentPending.add(build.id);
+  let changed = false;
+  try {
+    const result = await window.nyxih.pobMaxrollItems({ url });
+    if (result?.ok && result.itemMetadata) {
+      mergeImportedItemMetadata(data, result);
+      changed = persistBuilds();
+    }
+  } catch {
+    /* The raw item text still supplies the fields it actually contains. */
+  } finally {
+    mobalyticsEquipmentPending.delete(build.id);
+    if (changed && state.tab === 'items' && selectedBuild() === build) renderMain();
+  }
+}
+
 function gemClipboardText(gem) {
   const lines = [
     `Item Class: ${gem.support ? 'Support Gems' : 'Skill Gems'}`,
@@ -3769,6 +3792,7 @@ function renderMain() {
   if (state.tab === 'items') {
     void hydrateArtIcons(build);
     void hydrateMobalyticsEquipment(build);
+    void hydrateMaxrollItems(build);
     void hydrateGemInfo(build);
   }
   if (state.tab === 'tree') wireTree(build);

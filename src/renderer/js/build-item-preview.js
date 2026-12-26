@@ -2,7 +2,7 @@ import { stripPobFormatting, summarizePobItem } from './pob-parser.js';
 
 const FLAG_PATTERN = /^(Corrupted|Mirrored|Unidentified|Twice Corrupted|Split|Fractured Item|Synthesised Item)$/i;
 const PROPERTY_PATTERN =
-  /^(Quality|Armour|Evasion(?: Rating)?|Energy Shield|Ward|Physical Damage|Elemental Damage|Fire Damage|Cold Damage|Lightning Damage|Chaos Damage|Damage|Critical Strike Chance|Attacks per Second|Weapon Range|Stack Size|Spirit)$/i;
+  /^(Quality|Armour|Evasion(?: Rating)?|Energy Shield|Runic Ward|Ward|Physical Damage|Elemental Damage|Fire Damage|Cold Damage|Lightning Damage|Chaos Damage|Damage|Critical Strike Chance|Attacks per Second|Weapon Range|Stack Size|Spirit)$/i;
 const MOD_TAG_TYPES = {
   crafted: 'crafted',
   enchant: 'enchant',
@@ -39,21 +39,22 @@ export function plainPobItemText(value) {
 }
 
 function looksLikeNote(line) {
-  const withoutKnownTags = String(line || '').replace(/\{(?:crafted|enchant|enchanted|fractured|scourge|veiled|delve|rune|augment|soulcore|desecrated|sanctified|perfect)\}/gi, '');
+  // PoB's advanced copy format prefixes real modifier lines with metadata
+  // groups such as {tags:...}{crafted}{range:1}. They are not prose braces.
+  const withoutLeadingTags = String(line || '').replace(/^(?:\{[^{}]*\})+/, '');
+  const withoutKnownTags = withoutLeadingTags.replace(/\{(?:crafted|enchant|enchanted|fractured|scourge|veiled|delve|rune|augment|soulcore|desecrated|sanctified|perfect)\}/gi, '');
   return /<(?:b|u|i|em|strong|rgb)\b/i.test(line) || /[{}]/.test(withoutKnownTags) || String(line).length > 220;
 }
 
 function modTypeFor(line, fallback) {
   const tags = [...String(line).matchAll(/\{([^{}]+)\}/g)].map((match) => match[1].toLowerCase());
-  const suffix = (plainPobItemText(line).match(/\(([^()]+)\)\s*$/) || [])[1]?.toLowerCase() || '';
+  const display = plainPobItemText(String(line).replace(/\{[^{}]*\}/g, ''));
+  const suffix = (display.match(/\(([^()]+)\)\s*$/) || [])[1]?.toLowerCase() || '';
   return tags.map((tag) => MOD_TAG_TYPES[tag]).find(Boolean) || MOD_TAG_TYPES[suffix] || fallback;
 }
 
 function modDisplayText(line) {
-  const withoutTag = String(line).replace(
-    /\{\s*(?:crafted|enchant|enchanted|fractured|scourge|veiled|delve|rune|augment|soulcore|desecrated|sanctified|perfect)\s*\}/gi,
-    ''
-  );
+  const withoutTag = String(line).replace(/\{[^{}]*\}/g, '');
   return plainPobItemText(withoutTag).replace(/\s*\((?:crafted|enchant|enchanted|fractured|scourge|veiled|delve|rune|augment|soulcore|desecrated|sanctified|perfect)\)\s*$/i, '');
 }
 
@@ -61,6 +62,12 @@ function cleanPropertyValue(value) {
   return String(value || '')
     .replace(/\s*\((?:augmented|unveiled|fractured|crafted|implicit)\)\s*$/i, '')
     .trim();
+}
+
+function displayPropertyName(name) {
+  if (/^evasion$/i.test(name)) return 'Evasion Rating';
+  if (/^(?:runic )?ward$/i.test(name)) return 'Runic Ward';
+  return name;
 }
 
 function requirementValues(value) {
@@ -207,7 +214,7 @@ export function pobItemPreviewListing(entry, { authoritative = null } = {}) {
       if (colon > 0) {
         const name = line.slice(0, colon).trim();
         if (PROPERTY_PATTERN.test(name)) {
-          rawProperties.push({ name, values: [cleanPropertyValue(line.slice(colon + 1))] });
+          rawProperties.push({ name: displayPropertyName(name), values: [cleanPropertyValue(line.slice(colon + 1))] });
         }
       }
     }

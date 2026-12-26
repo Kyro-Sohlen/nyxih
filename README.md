@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1252
+
+Released 2026-12-26.
+
+- **Maxroll item previews restored with real defenses:** Maxroll planner items contain structured base `properties` and local modifier values. Builds now calculates final Evasion/Energy Shield/Armour using Path of Building 2's exact local-defence formula (quality is multiplicative; local flat/increased mods and runes included). Doom Skin resolves to Evasion Rating **1058** / Energy Shield **324**; the same formula reproduces Mobalytics' 1433/435 exactly. Existing saved Maxroll planner builds fetch this metadata once automatically.
+- **PoB, poe.ninja and SolvedExile item text parsing fixed:** advanced PoB copy tags such as `{tags:…}{crafted}{range:…}` are no longer mistaken for commentary (previously dropped real crafted modifiers). Defense labels are canonicalized (`Evasion` → `Evasion Rating`, `Ward` → `Runic Ward`) so all supported sources use the same trade-style terminology. Literal supplied values stay literal; nothing is fabricated.
+
 ## Status: 1.0.1251
 
 Released 2026-12-26.
