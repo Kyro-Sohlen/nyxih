@@ -150,8 +150,6 @@ contextBridge.exposeInMainWorld('nyxih', {
   pobDecode: (payload) => ipcRenderer.invoke('nyxih:pob:decode', payload || {}),
   pobTrade: (payload) => ipcRenderer.invoke('nyxih:pob:trade-item', payload || {}),
   pobIcons: (payload) => ipcRenderer.invoke('nyxih:pob:icons', payload || {}),
-  pobMobalyticsEquipment: (payload) => ipcRenderer.invoke('nyxih:pob:mobalytics-equipment', payload || {}),
-  pobMaxrollItems: (payload) => ipcRenderer.invoke('nyxih:pob:maxroll-items', payload || {}),
   pobGemInfo: (payload) => ipcRenderer.invoke('nyxih:pob:gem-info', payload || {}),
   pobPassiveTree: (payload) => ipcRenderer.invoke('nyxih:pob:passive-tree', payload || {}),
   pobTreeArt: (payload) => ipcRenderer.invoke('nyxih:pob:tree-art', payload || {}),

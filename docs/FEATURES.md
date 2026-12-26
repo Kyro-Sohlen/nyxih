@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1253 (2026-12-26)
+**Status:** current as of 1.0.1254 (2026-12-26)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1254 highlights (2026-12-26)
+
+- **Real Refresh/re-import:** top `data-pob-refresh` now invokes `updateBuildFromSource` for the selected remote build (full `pobDecode` + parse + replacement), falling back to folder rescanning only when no remote/file source exists. For stale metadata (`itemMetadataVersion !== 2`), both Mobalytics/Maxroll hydrators call that same full `updateBuildFromSource` instead of fetching a metadata-only patch; removed the unused `nyxih:pob:mobalytics-equipment` / `nyxih:pob:maxroll-items` IPC/preload handlers. `mergeImportedItemMetadata` records `data.itemMetadataVersion = 2`; pending/tried guards prevent concurrent or repeated auto attempts. Fixes Rage Spiral still missing implicit after 1.0.1253 and ensures source-updated items/tree/skills arrive together.
 
 ## 1.0.1253 highlights (2026-12-26)
 

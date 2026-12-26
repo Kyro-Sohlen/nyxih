@@ -1,5 +1,12 @@
 # Changelog
 
+## Release 1.0.1254 — Refresh does a real source re-import
+
+- **User screenshots after 1.0.1253:** Rage Spiral still looked identical with no implicit; user also directed that Refresh must perform a real re-import so nothing is missing when clicked. Cause: old saved Maxroll builds already had `data.mobalyticsEquipment` cached from 1.0.1252 (without the recovered implicit); both hydrators returned when any metadata existed, so the corrected 1.0.1253 fetch never ran for existing builds.
+- **Full re-import, not a patch:** top `data-pob-refresh` now uses `updateBuildFromSource` when the selected build has a remote source (or is a local PoB file via its existing branch), so the same full `pobDecode` → parse → replace path refreshes tree, skills, items and metadata together. Folder rescanning is only the fallback when there is no selected build source. Stale metadata hydration (`hydrateMobalyticsEquipment`, `hydrateMaxrollItems`) now calls the same full `updateBuildFromSource(null,{silent:true})` once, guarded by `itemMetadataRefreshPending`/`Tried`.
+- **Cache/version:** `ITEM_METADATA_VERSION = 2`; `mergeImportedItemMetadata` writes `data.itemMetadataVersion = 2`; cached metadata is accepted only when version matches. Removed unused metadata-only IPC/preload endpoints (`nyxih:pob:mobalytics-equipment`, `nyxih:pob:maxroll-items`; main fetchers remain for normal import). New imports/updates record v2 directly. Existing Rage Spiral build now gets `+11% to Chaos Resistance` implicit, real defense rows and recovered Hypnotic Essence-style explicit lines as part of a full re-import.
+- **Verification:** focused build/Maxroll tests 15/15 with cache-version and full-reimport assertions; full suite 866/866, overlay audit, data validation, diff clean; source smoke (pending after final refresh change), CI and installed smoke pending.
+
 ## Release 1.0.1253 — Recover Maxroll unresolved implicit/explicit modifier stats
 
 - **User screenshot of Rage Spiral Amethyst Ring:** after 1.0.1252 its implicit was missing. Live Maxroll item 50 has `stats.implicit:{}` but `__missing_explicit__1419__: {base_chaos_damage_resistance_%:11}`; base `FourRing6` has implicit `RingImplicitChaosResistance1` with +(7-13)% Chaos Resistance. So the value is present but Maxroll misclassified it as unresolved explicit. New `recoverBaseImplicit` matches the supplied base's implicit ids and actual supplied value; preview now shows **+11% to Chaos Resistance** as implicit. Another copy item79 had implicit13 directly.

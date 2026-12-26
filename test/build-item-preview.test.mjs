@@ -276,6 +276,11 @@ test('Builds loads the shared GGG styles/helper and passes authoritative equipme
   assert.match(script, /mobalyticsItemForSlot\(build\.data, entry\.slotName\)/);
   assert.match(script, /hydrateMobalyticsEquipment\(build\)/);
   assert.match(script, /hydrateMaxrollItems\(build\)/);
+  assert.match(script, /const ITEM_METADATA_VERSION = 2;/);
+  assert.ok((script.match(/data\?\.itemMetadataVersion === ITEM_METADATA_VERSION && data\.mobalyticsEquipment/g) || []).length >= 2);
+  assert.match(script, /data\.itemMetadataVersion = ITEM_METADATA_VERSION;/);
+  assert.ok((script.match(/await updateBuildFromSource\(null, \{ silent: true \}\);/g) || []).length >= 2);
+  assert.match(script, /data-pob-refresh[\s\S]{0,220}canReimport[\s\S]{0,220}updateBuildFromSource/);
   assert.match(script, /mergeImportedItemMetadata\(data, decoded\)/);
   assert.doesNotMatch(script, /artDetailFor|hydrateArtDetails|pobItemDetails/);
   assert.doesNotMatch(script, /artDetailCache/);
@@ -284,8 +289,6 @@ test('Builds loads the shared GGG styles/helper and passes authoritative equipme
   assert.doesNotMatch(preview, /addBaseProperties|derived properties|statsFromProperties|averageRange|baseDetail/);
   assert.doesNotMatch(preload, /pobItemDetails|nyxih:pob:item-details/);
   assert.doesNotMatch(ipc, /nyxih:pob:item-details/);
-  assert.match(preload, /pobMobalyticsEquipment: \(payload\) => ipcRenderer\.invoke\('nyxih:pob:mobalytics-equipment'/);
-  assert.match(ipc, /nyxih:pob:mobalytics-equipment/);
-  assert.match(preload, /pobMaxrollItems: \(payload\) => ipcRenderer\.invoke\('nyxih:pob:maxroll-items'/);
-  assert.match(ipc, /nyxih:pob:maxroll-items/);
+  assert.doesNotMatch(preload, /pobMobalyticsEquipment|pobMaxrollItems/);
+  assert.doesNotMatch(ipc, /nyxih:pob:mobalytics-equipment|nyxih:pob:maxroll-items/);
 });

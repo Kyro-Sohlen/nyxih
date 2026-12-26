@@ -22,11 +22,7 @@ const {
 const { getItemIntelligence } = require('./trade/intelligence');
 const {
   decodePobInput,
-  fetchMobalyticsEquipment,
-  fetchMaxrollPlanner,
   gemItemText,
-  parseMobalyticsUrl,
-  parseMaxrollPlannerUrl,
   preparePobItemText
 } = require('./pob');
 const { resolveBuildIcons } = require('./build-icons');
@@ -301,19 +297,6 @@ function registerIpc(ctx) {
     } catch {
       return { ok: true, icons: new Array(items.length).fill(null) };
     }
-  });
-
-  ipcMain.handle('nyxih:pob:mobalytics-equipment', async (_event, payload = {}) => {
-    const ref = parseMobalyticsUrl(payload.url);
-    if (!ref || ref.game !== 'poe2') return { ok: false };
-    return await fetchMobalyticsEquipment(ref);
-  });
-
-  ipcMain.handle('nyxih:pob:maxroll-items', async (_event, payload = {}) => {
-    const ref = parseMaxrollPlannerUrl(payload.url);
-    if (!ref) return { ok: false };
-    const result = await fetchMaxrollPlanner(ref);
-    return result?.ok ? { ok: true, itemMetadata: result.itemMetadata || null } : { ok: false };
   });
 
   ipcMain.handle('nyxih:pob:gem-info', (_event, payload = {}) => gemInfo(payload.game));

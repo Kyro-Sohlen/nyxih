@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1254
+
+Released 2026-12-26.
+
+- **Refresh is a real source re-import:** the Refresh button now re-imports the selected build from its original source (tree, skills, items and item metadata) instead of only rescanning folders or patching cached metadata. Local PoB files still reload from disk. Existing saved Maxroll/Mobalytics builds with old metadata are also re-imported in full once when their Items tab opens.
+- **Saved-build metadata refresh:** 1.0.1253 fixed Maxroll's recovered implicit/explicit modifiers, but already-saved builds still held the previous item metadata and hydration skipped the refresh. Item metadata is now versioned (`itemMetadataVersion: 2`); older unversioned cached metadata triggers the full re-import once and is then saved. Rage Spiral now displays its implicit **+11% to Chaos Resistance** in existing saved Maxroll builds as well as new imports.
+
 ## Status: 1.0.1253
 
 Released 2026-12-26.

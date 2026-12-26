@@ -132,7 +132,9 @@ const state = {
 
 const artIconCache = new Map();
 const artIconPending = new Set();
-const mobalyticsEquipmentPending = new Set();
+const itemMetadataRefreshPending = new Set();
+const itemMetadataRefreshTried = new Set();
+const ITEM_METADATA_VERSION = 2;
 const gemInfoCache = new Map();
 const gemInfoPending = new Map();
 const treeDataCache = new Map();
@@ -593,7 +595,7 @@ function renderSourceBar() {
         <span class="pb-select-chevron" aria-hidden="true">▾</span>
       </button>
     </div>
-    <button class="pb-btn" type="button" data-pob-refresh title="Rescan Path of Building folders">Refresh</button>
+    <button class="pb-btn" type="button" data-pob-refresh title="Refresh the selected build from its source, or rescan Path of Building folders">Refresh</button>
     <button class="pb-btn" type="button" data-pob-locate title="Choose the Path of Building Builds folder">Locate PoB ${currentGame === 'poe1' ? '1' : '2'} Folder</button>
     <button class="pb-btn" type="button" data-pob-auto title="Find the default Path of Building build folders again">Auto-detect</button>
     <span class="pb-pob-hint" title="Build folders for this game">${currentGame === 'poe1' ? 'Path of Building · PoE 1 builds only' : 'Path of Building (PoE2) · PoE 2 builds only'}</span>
@@ -894,46 +896,38 @@ async function hydrateArtIcons(build) {
 async function hydrateMobalyticsEquipment(build) {
   const data = build?.data;
   const nativePlannerBuild = /^Imported from Mobalytics Build Planner\b/m.test(String(data?.notes || ''));
-  if (!data || data.mobalyticsEquipment || build.source !== 'mobalytics' || !nativePlannerBuild) return;
-  if (mobalyticsEquipmentPending.has(build.id)) return;
+  const metadataCurrent = data?.itemMetadataVersion === ITEM_METADATA_VERSION && data.mobalyticsEquipment;
+  if (!data || metadataCurrent || build.source !== 'mobalytics' || !nativePlannerBuild) return;
+  if (itemMetadataRefreshPending.has(build.id) || itemMetadataRefreshTried.has(build.id)) return;
   const url = String(build.rawInput || build.url || '');
-  if (!/^https?:\/\//i.test(url) || !window.nyxih?.pobMobalyticsEquipment) return;
-  mobalyticsEquipmentPending.add(build.id);
-  let changed = false;
+  if (!/^https?:\/\//i.test(url)) return;
+  itemMetadataRefreshPending.add(build.id);
+  itemMetadataRefreshTried.add(build.id);
   try {
-    const result = await window.nyxih.pobMobalyticsEquipment({ url });
-    if (result?.ok && Array.isArray(result.variants)) {
-      mergeImportedItemMetadata(data, { itemMetadata: result });
-      changed = persistBuilds();
-    }
-  } catch {
-    /* The raw item text still supplies the fields it actually contains. */
+    // A metadata-only patch can miss new source fields. Use the same complete
+    // decode+parse path as manual refresh/import so the build is replaced as a whole.
+    await updateBuildFromSource(null, { silent: true });
   } finally {
-    mobalyticsEquipmentPending.delete(build.id);
-    if (changed && state.tab === 'items' && selectedBuild() === build) renderMain();
+    itemMetadataRefreshPending.delete(build.id);
   }
 }
 
 async function hydrateMaxrollItems(build) {
   const data = build?.data;
   const plannerBuild = /^Imported from the Maxroll PoE2 Planner\b/m.test(String(data?.notes || ''));
-  if (!data || data.mobalyticsEquipment || build.source !== 'maxroll' || !plannerBuild) return;
-  if (mobalyticsEquipmentPending.has(build.id)) return;
+  const metadataCurrent = data?.itemMetadataVersion === ITEM_METADATA_VERSION && data.mobalyticsEquipment;
+  if (!data || metadataCurrent || build.source !== 'maxroll' || !plannerBuild) return;
+  if (itemMetadataRefreshPending.has(build.id) || itemMetadataRefreshTried.has(build.id)) return;
   const url = String(build.rawInput || build.url || '');
-  if (!/^https?:\/\//i.test(url) || !window.nyxih?.pobMaxrollItems) return;
-  mobalyticsEquipmentPending.add(build.id);
-  let changed = false;
+  if (!/^https?:\/\//i.test(url)) return;
+  itemMetadataRefreshPending.add(build.id);
+  itemMetadataRefreshTried.add(build.id);
   try {
-    const result = await window.nyxih.pobMaxrollItems({ url });
-    if (result?.ok && result.itemMetadata) {
-      mergeImportedItemMetadata(data, result);
-      changed = persistBuilds();
-    }
-  } catch {
-    /* The raw item text still supplies the fields it actually contains. */
+    // Full source re-import: refresh the tree, skills, items and their metadata
+    // together, just like clicking Update / Refresh.
+    await updateBuildFromSource(null, { silent: true });
   } finally {
-    mobalyticsEquipmentPending.delete(build.id);
-    if (changed && state.tab === 'items' && selectedBuild() === build) renderMain();
+    itemMetadataRefreshPending.delete(build.id);
   }
 }
 
@@ -4405,6 +4399,7 @@ function mergeImportedItemMetadata(data, decoded) {
   data.mobalyticsEquipment = variants.map((variant) =>
     variant?.slots && typeof variant.slots === 'object' ? variant.slots : {}
   );
+  data.itemMetadataVersion = ITEM_METADATA_VERSION;
   return data;
 }
 
@@ -4643,7 +4638,13 @@ function bindEvents() {
     }
     if (event.target.closest?.('[data-pob-refresh]')) {
       hideMenu();
-      void refreshPobSources({ reloadCurrent: true });
+      const build = selectedBuild();
+      const canReimport =
+        build &&
+        ((build.rawInput && /^https?:\/\//i.test(build.rawInput)) ||
+          (build.source === 'pob-file' && build.pobBuildId));
+      if (canReimport) void updateBuildFromSource(event.target.closest('[data-pob-refresh]'));
+      else void refreshPobSources({ reloadCurrent: true });
       return;
     }
     if (event.target.closest?.('[data-pob-locate]')) {
