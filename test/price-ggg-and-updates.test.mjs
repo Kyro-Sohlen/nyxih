@@ -50,7 +50,7 @@ test('Obsidian Dagger base implicit is treated as base-guaranteed, not unfiltera
   assert.equal(result.item?.baseImplicit, 'Ambushing Hits with this weapon inflict Bleeding');
 });
 
-test('magic affixed weapon resolves its base and local/global crit twins, with every resolved stat visible and ticked', async () => {
+test('magic affixed weapon resolves its base before base implicit and local/global crit twins', async () => {
   // Real magic-item copy shape: the name line is "Wicked Obsidian Dagger of
   // Menace" with NO separate base-type line. The base must be resolved before
   // base implicits and identical stat twins are classified.
@@ -93,13 +93,15 @@ Ambushing Hits with this Weapon inflict Bleeding
   assert.ok(crit, 'the 15% increased Critical Hit Chance suffix resolves');
   assert.equal(crit.id, 'explicit.stat_2375316951', 'local weapon crit stat, not the global twin');
   assert.equal(crit.min, 13, 'EE2 pseudo preset: floor(15 * 0.9)');
-  assert.equal(crit.enabled, true);
-  // The raw explicit row stays visible alongside the property summary.
-  const increasedPhysical = result.filters.find((filter) => filter.id === 'explicit.stat_1509134228');
-  assert.ok(increasedPhysical);
-  assert.equal(increasedPhysical.enabled, true);
+  assert.equal(crit.enabled, false);
+  // EE2 folds increased Physical Damage into the physical-DPS property row,
+  // so the raw explicit row is consumed instead of shown as a duplicate.
+  assert.equal(
+    result.filters.some((filter) => filter.id === 'explicit.stat_1509134228'),
+    false
+  );
   const pdps = result.filters.find((filter) => filter.id === 'weapon.pdps');
-  assert.equal(pdps?.enabled, true, 'all-stats default ticks the physical DPS property too');
+  assert.equal(pdps?.enabled, false, 'EE2 physical-DPS allow-list omits daggers');
   assert.equal(pdps?.roll, 71.28, 'physical DPS with EE2 20% quality scaling');
   assert.equal(pdps?.min, 69);
   assert.equal(
@@ -108,7 +110,7 @@ Ambushing Hits with this Weapon inflict Bleeding
     'a pure-physical dagger has no Total DPS row'
   );
   for (const id of ['weapon.aps', 'weapon.crit']) {
-    assert.equal(result.filters.find((filter) => filter.id === id)?.enabled, true, id);
+    assert.equal(result.filters.find((filter) => filter.id === id)?.enabled, false, id);
   }
 });
 
@@ -524,24 +526,16 @@ Gain 6 Life per Enemy Killed
   assert.equal(pseudo.pseudoCount, 1);
   for (const id of [
     'pseudo.pseudo_total_fire_resistance',
+    'pseudo.pseudo_total_cold_resistance',
     'pseudo.pseudo_total_lightning_resistance',
     'pseudo.pseudo_total_all_elemental_resistances'
   ]) {
     assert.equal(
       cold.filters.some((filter) => filter.id === id),
       false,
-      `no unsourced resistance pseudo ${id} should be generated`
+      `EE2 hides the secondary resistance pseudo ${id}`
     );
   }
-  const coldPseudo = cold.filters.find((filter) => filter.id === 'pseudo.pseudo_total_cold_resistance');
-  assert.ok(coldPseudo, 'the cold-resistance pseudo stays visible under all-stats');
-  assert.equal(coldPseudo.enabled, true);
-  assert.equal(coldPseudo.roll, 22);
-  assert.deepEqual(
-    cold.filters.filter((filter) => filter.id.startsWith('pseudo.pseudo_total_') && !filter.enabled),
-    [],
-    'all generated pseudo totals are selected by default'
-  );
   assert.equal(
     cold.filters.some(
       (filter) => filter.id.startsWith('implicit.') && /Cold Resistance/i.test(filter.text || '')

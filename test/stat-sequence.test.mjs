@@ -362,7 +362,7 @@ const tributeItem = (uniqueName, firstLine, conquest, extra = []) =>
   ].join('\n');
 
 test(
-  'Undying Hate: all five Abyssal tributes resolve through the official index and the Historic constant stays shown',
+  'Undying Hate: all five Abyssal tributes resolve through the official index; Historic is a hidden fixedStats constant',
   needsPoe2,
   async () => {
     const variants = [
@@ -387,18 +387,17 @@ test(
       assert.equal(combined.roll, 9765);
       assert.deepEqual(
         preview.filters.map((filter) => filter.id),
-        [`explicit.stat_3418580811|${option}`, 'explicit.stat_3787436548'],
-        `${name}: the variant conquest row and the Historic constant both stay visible`
+        [`explicit.stat_3418580811|${option}`],
+        `${name}: the variant conquest row stays visible without bounds; Historic is hidden as a fixedStats constant`
       );
       assert.equal(combined.enabled, true, 'the only visible variant row is enabled by the small-window rule');
-      assert.equal(preview.filters.every((filter) => filter.enabled), true);
       assert.deepEqual(preview.unmatched, []);
     }
   }
 );
 
 test(
-  'Heroic Tragedy: all three Kalguur lines resolve through the official index and Historic stays shown',
+  'Heroic Tragedy: all three Kalguur lines resolve through the official index; Historic is hidden',
   needsPoe2,
   async () => {
     const variants = [
@@ -420,9 +419,8 @@ test(
       assert.equal(combined.roll, 6179);
       assert.deepEqual(
         preview.filters.map((filter) => filter.id),
-        [`explicit.stat_3418580811|${option}`, 'explicit.stat_3787436548']
+        [`explicit.stat_3418580811|${option}`]
       );
-      assert.equal(preview.filters.every((filter) => filter.enabled), true);
       assert.deepEqual(preview.unmatched, []);
       const body = buildQuery(preview.item, preview.filters, {
         game: 'poe2',
@@ -533,22 +531,21 @@ test(
 
     const preview = await previewPoe2(raw);
     assert.equal(preview.ok, true);
-    // The constant-roll unique row stays visible and selected alongside the
-    // three variable rows under the all-stats default.
+    // EE2 hides a constant-roll unique explicit row (no roll bounds); the
+    // three variable rows are then the only visible rows (<=3) and are ticked.
     assert.deepEqual(
       preview.filters.map((filter) => filter.id),
       [
         'explicit.stat_4015621042',
         'explicit.stat_328541901',
-        'explicit.stat_4220027924',
-        'explicit.stat_2894895028'
+        'explicit.stat_4220027924'
       ]
     );
     assert.ok(preview.filters.every((filter) => filter.enabled));
     assert.equal(
       preview.filters.some((filter) => filter.id === 'explicit.stat_2894895028'),
-      true,
-      'the resolved wrapped stat is visible as a non-variable unique row'
+      false,
+      'the resolved wrapped stat is hidden as a non-variable unique row'
     );
     assert.equal(
       preview.filters.some((filter) => filter.text === 'Damage over Time bypasses your Energy Shield'),
@@ -595,7 +592,11 @@ test(
       'EE2 remaps a desecrated row to its explicit twin when one exists'
     );
     assert.equal(previewDesecrated.filters[0].roll, 4);
-    assert.equal(previewDesecrated.filters[0].enabled, true, 'all-stats default ticks this row');
+    assert.equal(
+      previewDesecrated.filters[0].enabled,
+      false,
+      'the PoE2 pseudo preset leaves ordinary explicit rows unticked'
+    );
     assert.equal(previewDesecrated.filters[0].label, 'desecrated');
     assert.deepEqual(previewDesecrated.unmatched, []);
 
@@ -631,7 +632,7 @@ test(
     );
     assert.equal(previewCross.filters[0].label, 'desecrated');
     assert.equal(previewCross.filters[0].roll, 4);
-    assert.equal(previewCross.filters[0].enabled, true);
+    assert.equal(previewCross.filters[0].enabled, false);
     assert.deepEqual(previewCross.unmatched, []);
   }
 );
@@ -755,7 +756,7 @@ test(
     assert.equal(preview.ok, true);
     assert.deepEqual(
       preview.filters.map((filter) => filter.id),
-      ['explicit.stat_3418580811|25', 'explicit.stat_3787436548'],
+      ['explicit.stat_3418580811|25'],
       'a partial parser/layout family guess must not block the exact three-line official variant stat'
     );
     assert.equal(preview.filters[0].roll, 23566);
@@ -814,7 +815,8 @@ test(
     const preview = await previewPoe2(raw);
     assert.equal(preview.ok, true);
     assert.deepEqual(preview.unmatched, []);
-    // The joined Parried stat has no roll bounds but stays visible and selected.
+    // EE2 hides a constant-roll unique explicit row: the joined Parried stat
+    // has no roll bounds, so it is resolved but not part of the visible rows.
     assert.deepEqual(
       preview.filters.map((filter) => filter.id),
       [
@@ -823,18 +825,17 @@ test(
         'enchant.stat_1509134228',
         'explicit.stat_1940865751',
         'explicit.stat_210067635',
-        'explicit.stat_3261801346',
-        'explicit.stat_1811098987'
+        'explicit.stat_3261801346'
       ]
     );
     assert.equal(
       preview.filters.some((filter) => filter.id === 'explicit.stat_1811098987'),
-      true,
-      'the resolved three-line stat is visible as a non-variable unique row'
+      false,
+      'the resolved three-line stat is hidden as a non-variable unique row'
     );
     assert.ok(
-      preview.filters.every((filter) => filter.enabled === true),
-      'all resolved unique stat and property rows are default-selected'
+      preview.filters.filter((filter) => !filter.property).every((filter) => filter.enabled === false),
+      'EE2 leaves the visible unique stat rows unticked'
     );
     assert.equal(
       preview.filters.find((filter) => filter.id === 'socket.count')?.enabled,
@@ -849,7 +850,7 @@ test(
       assert.equal(preview.filters.some((filter) => filter.text === line), false);
     }
 
-    // The now-visible row is presence-only: selecting it must not invent a
+    // The hidden row is a presence-only stat: selecting it must not invent a
     // numeric threshold.
     const body = buildQuery(preview.item, [
       { id: 'explicit.stat_1811098987', min: null, max: null }

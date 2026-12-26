@@ -60,8 +60,8 @@ test('regression lab: Heart of the Well keeps all four desecrated identities thr
       'explicit.stat_2709367754'
     ]
   );
-  assert.ok(preview.filters.every((filter) => filter.enabled && filter.label === 'desecrated'));
-  assert.equal(preview.filters.filter((filter) => filter.enabled).length, preview.filters.length);
+  assert.ok(preview.filters.every((filter) => !filter.enabled && filter.label === 'desecrated'));
+  assert.equal(preview.filters.filter((filter) => filter.enabled).length, 0);
 
   const body = buildQuery(preview.item, preview.filters.filter((filter) => filter.enabled), {
     game: 'poe2',
@@ -69,11 +69,7 @@ test('regression lab: Heart of the Well keeps all four desecrated identities thr
     exactBase: preview.exactBase
   });
   const sent = body.query.stats.flatMap((group) => group.filters || []);
-  assert.deepEqual(
-    sent.map((entry) => entry.id),
-    preview.filters.map((filter) => filter.id),
-    'all four visible variant rows are default-selected and mapped to explicit trade ids'
-  );
+  assert.deepEqual(sent, [], 'all four variant rows start unticked in EE2');
 });
 
 test('regression lab: a five-mod Heart of the Well maps every annotated desecrated ID to an explicit variant', async () => {
@@ -100,7 +96,7 @@ test('regression lab: a five-mod Heart of the Well maps every annotated desecrat
       'explicit.stat_2709367754'
     ]
   );
-  assert.ok(preview.filters.every((filter) => filter.enabled && filter.label === 'desecrated'));
+  assert.ok(preview.filters.every((filter) => !filter.enabled && filter.label === 'desecrated'));
   assert.deepEqual(preview.unmatched, []);
 
   const body = buildQuery(preview.item, preview.filters, {

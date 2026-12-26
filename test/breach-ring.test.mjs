@@ -22,7 +22,7 @@ Cannot roll Modifiers of Non-Chaos Damage Types
 Regenerate 11.9 Life per second
 +36 to maximum Mana`;
 
-test('Breach ring base implicits are visible and default-selected under the all-stats rule', async () => {
+test('Breach ring base implicits are never auto-selected', async () => {
   const preview = await priceCheck({
     itemText: breachRing,
     league: 'Covens',
@@ -35,7 +35,7 @@ test('Breach ring base implicits are visible and default-selected under the all-
   const implicits = preview.filters.filter((filter) => filter.implicit && !filter.property);
   assert.equal(implicits.length, 2);
   assert.ok(implicits.some((filter) => /Cannot roll Modifiers of Non-Chaos/.test(filter.text)));
-  assert.equal(implicits.every((filter) => filter.enabled === true), true);
+  assert.equal(implicits.every((filter) => filter.enabled === false), true);
 });
 
 test('multi-implicit amulet bases are handled generically', async () => {
@@ -63,5 +63,5 @@ Implicit Modifiers Cannot Be Changed
   assert.equal(preview.ok, true);
   const implicits = preview.filters.filter((filter) => filter.implicit && !filter.property);
   assert.equal(implicits.length, 4);
-  assert.equal(implicits.every((filter) => filter.enabled === true), true);
+  assert.equal(implicits.every((filter) => filter.enabled === false), true);
 });

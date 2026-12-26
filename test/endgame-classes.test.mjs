@@ -361,7 +361,7 @@ Can be used in a personal Map Device to add modifiers to a Map.`;
   assert.equal(generic.min, 22);
 });
 
-test('unique tablets use the unique name and show every modifier including fixed-roll unique stats', async () => {
+test('unique tablets use the unique name, keep the uses filter, and hide fixed-roll unique modifiers', async () => {
   const raw = `Item Class: Tablet
 Rarity: Unique
 Clear Skies
@@ -382,11 +382,9 @@ Delirium Encounters in Map are 30% more likely to spawn Unique Bosses`;
   assert.deepEqual(result.unmatched, []);
   assert.equal(result.item.tabletUses, 10);
   assert.equal(result.filters.find((filter) => filter.id === 'pseudo.pseudo_number_of_uses_remaining')?.enabled, true);
-  assert.deepEqual(result.filters.map((filter) => filter.id), [
-    'pseudo.pseudo_number_of_uses_remaining',
-    'explicit.stat_3962960008'
-  ]);
-  assert.equal(result.filters.every((filter) => filter.enabled), true);
+  // EE2 hides unique modifiers whose roll is constant; the uses property is
+  // explicitly kept visible for tablets, including unique ones.
+  assert.deepEqual(result.filters.map((filter) => filter.id), ['pseudo.pseudo_number_of_uses_remaining']);
   const body = buildQuery(result.item, [], {
     game: 'poe2',
     category: result.category,
@@ -396,7 +394,7 @@ Delirium Encounters in Map are 30% more likely to spawn Unique Bosses`;
   assert.equal(body.query.type, 'Delirium Tablet');
 });
 
-test('Waystones pin tier and the all-stats default includes their explicit modifier in the query', async () => {
+test('Waystones pin tier and use the EE2 exact map preset: explicit mods are hidden and the query sends category + tier only', async () => {
   const result = await preview(WAYSTONE);
   assert.equal(result.ok, true);
   assert.equal(result.category, 'map.waystone');
@@ -406,17 +404,10 @@ test('Waystones pin tier and the all-stats default includes their explicit modif
   assert.equal(result.item.mapTier, 16);
   assert.equal(result.item.mapRevives, 2);
   assert.equal(result.item.mapBonus.map_packsize, 25);
-  assert.equal(result.filters.length, 1);
-  assert.equal(result.filters[0].id, 'explicit.stat_3909654181');
-  assert.equal(result.filters[0].enabled, true);
-  assert.match(result.filters[0].display, /Monsters have 20% increased Attack, Cast and Movement Speed/);
+  assert.deepEqual(result.filters, [], 'EE2 exact waystone hides every explicit stat row');
   const body = buildQuery(
     result.item,
-    result.filters.filter((filter) => filter.enabled).map((filter) => ({
-      id: filter.id,
-      min: filter.min,
-      max: filter.max
-    })),
+    [],
     {
       game: 'poe2',
       category: result.category,
@@ -431,10 +422,10 @@ test('Waystones pin tier and the all-stats default includes their explicit modif
     rarity: { option: 'nonunique' }
   });
   assert.deepEqual(body.query.filters.map_filters.filters, { map_tier: { min: 16, max: 16 } });
-  assert.ok(body.query.stats[0].filters.some((filter) => filter.id === 'explicit.stat_3909654181'));
+  assert.deepEqual(body.query.stats[0].filters, []);
 });
 
-test('Logbook biome implicit is base identity (not unfilterable) and explicit mods are shown and ticked', async () => {
+test('Logbook biome implicit is base identity (not unfilterable); explicit mods stay available but unticked', async () => {
   const result = await preview(LOG_BOOK);
   assert.equal(result.ok, true);
   assert.equal(result.category, 'map.logbook');
@@ -442,7 +433,7 @@ test('Logbook biome implicit is base identity (not unfilterable) and explicit mo
   assert.deepEqual(result.unmatched, []);
   const explicit = result.filters.filter((filter) => filter.id.startsWith('explicit.'));
   assert.equal(explicit.length, 1);
-  assert.equal(explicit[0].enabled, true);
+  assert.equal(explicit[0].enabled, false);
   // Biome lines are not trade stats; they must not appear as unmatched or
   // as a broken filter row.
   assert.equal(result.filters.some((filter) => /Biome/i.test(filter.display || '')), false);
@@ -506,8 +497,8 @@ test('PoE1 logbooks pin area/faction/Underground identity; blueprints pin level 
   assert.equal(logbook.exactBase, true);
   assert.deepEqual(logbook.unmatched, []);
   assert.ok(logbook.filters.some((filter) => filter.id.startsWith('explicit.') && filter.enabled));
-  // All-stats policy: rolled regional implicits are visible and selected too.
-  assert.ok(logbook.filters.some((filter) => filter.label === 'implicit' && filter.enabled === true));
+  // PoE1 multi-area rolled implicits stay available but unticked by default.
+  assert.ok(logbook.filters.some((filter) => filter.label === 'implicit' && filter.enabled === false));
   assert.ok(logbook.filters.some((filter) => filter.id === 'implicit.stat_1160596338' && filter.enabled));
   assert.ok(
     logbook.filters.some(
@@ -529,12 +520,12 @@ test('PoE1 logbooks pin area/faction/Underground identity; blueprints pin level 
       (filter) => filter.id === 'pseudo.pseudo_logbook_faction_order' && filter.enabled
     )
   );
-  // Plural "Chest Markers" now resolves to GGG's singular stat and is selected
-  // like every other resolved stat.
+  // Plural "Chest Markers" now resolves to GGG's singular stat; it is a rolled
+  // regional implicit, so it stays unticked like the other region rolls.
   const chestMarker = logbook.filters.find((filter) => filter.id === 'implicit.stat_4160330571');
   assert.ok(chestMarker);
   assert.equal(chestMarker.display, 'Area contains 8 additional Chest Marker');
-  assert.equal(chestMarker.enabled, true);
+  assert.equal(chestMarker.enabled, false);
   assert.equal(logbook.item.areaLevel, 69);
   const logbookQuery = buildQuery(
     logbook.item,
@@ -625,7 +616,7 @@ Item Level: 80
   assert.equal(graftResult.category, 'graft');
   assert.ok(graftResult.filters.some((filter) => filter.enabled));
 
-  // Fixed base implicits (Idols/Charts) are kept visible and selected too.
+  // Fixed base implicits (Idols/Charts) are not rolled; base pin covers them.
   const idol = `Item Class: Idols
 Rarity: Normal
 Minor Idol
@@ -640,7 +631,7 @@ Item Level: 80
   assert.equal(idolResult.exactBase, true);
   const idolImplicit = idolResult.filters.find((filter) => filter.id === 'implicit.stat_2777224821');
   assert.ok(idolImplicit);
-  assert.equal(idolImplicit.enabled, true);
+  assert.equal(idolImplicit.enabled, false);
 });
 
 test('PoE1 Relic random implicits default-tick and Sanctum Research pins the base', async () => {

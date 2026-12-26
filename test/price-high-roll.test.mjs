@@ -242,9 +242,9 @@ test('a real rare preview does not flag a high roll from a lower/unknown tier', 
   });
   assert.equal(result.ok, true);
   const physical = result.filters.find((filter) => filter.id === 'explicit.stat_1940865751');
-  // The raw added Physical Damage row stays visible alongside the DPS property.
-  assert.ok(physical);
-  assert.equal(physical.enabled, true);
+  // The added Physical Damage roll is folded into the EE2 physical-DPS
+  // property row instead of remaining a raw explicit stat row.
+  assert.equal(physical, undefined);
   const pdps = result.filters.find((filter) => filter.id === 'weapon.pdps');
   assert.ok(pdps, 'the physical-DPS property row is present');
   assert.equal(pdps.enabled, true);

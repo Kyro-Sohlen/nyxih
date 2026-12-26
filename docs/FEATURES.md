@@ -1,16 +1,10 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1258 (2026-12-26)
+**Status:** current as of 1.0.1257 (2026-12-26)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
-
-## 1.0.1258 highlights (2026-12-26)
-
-- **All-stats default supersedes curated selection:** user showed Corpse Razor Charged Dirk with added fire/cold/lightning damage rows still unticked after 1.0.1257 risk cutoffs. Directive: every item, every rarity, all stats on/visible/selectable. `priceCheck` now sets `defaultIds = grouped.map(groupKey)` when no explicit user selection is supplied (all game/rarities), and marks every `propertyRows` row enabled too. Legacy selectors remain exported/tested but no longer choose real defaults.
-- **Visibility heuristics removed:** no longer drop local defence rolls or `#% increased Spirit` from resolutions; no longer hide PoE2 unique fixed/constant rows/rune groups, waystone explicit mods, secondary resistance pseudos, lone rune chaos pseudo, low-level granted skills, low-value allocations, or property-consumed raw local damage/attack-speed/crit rows. Only non-searchable unresolved base-implicit/shared-grant bookkeeping remains filtered. All resolved rows are shown and ticked, including unique fixed constants and rare maps (map bonuses too); user may untick/edit.
-- **Tests:** 871/871 after revising old hide-by-default expectations across maps, uniques, waystones, jewels, implicits and endgame classes. Existing parser/range/identity assertions kept.
 
 ## 1.0.1257 highlights (2026-12-26)
 
@@ -1720,20 +1714,19 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   [PRICE-CHECK-REFUSALS.md](PRICE-CHECK-REFUSALS.md#quiet-budget-warning-01072).
 - Automatically picks the current challenge league; remembers a league per game.
 - Parses rare/magic/normal/unique items, maps, gems, currency, fragments, runes, soul cores, essences, omens and similar tradeable items.
-- Shows every resolved stat filter and summary property, defaults all of them to ticked for every item and rarity, respects roll ranges, and lets every row be toggled or edited.
+- Auto-selects useful stat filters, respects tiers and roll ranges, and lets every row be toggled or edited.
 - **Hybrid stats + default ticks (0.108.4):** PoE2 explicit mods that resolve
   to the same stat id are summed into one pseudo-style row and one summed trade
   filter (pure + hybrid increased Physical Damage = 85%, searched as one
   filter the trade site sums itself); hybrid accuracy stays separate. Each
   row has a unique key so duplicate stat ids cannot overwrite each other's
-  input. Since 1.0.1258 every resolved stat row and summary property defaults
-  to ticked for every item and rarity (rare/magic/normal/unique/relic, maps,
-  waystones, flasks, jewels): valuable rolls at any tier, added weapon damage
-  by type, exact skill/spell levels, implicits, local defence/Spirit rolls,
-  fixed unique modifiers, granted skills and pseudo totals all stay visible
-  and selectable. No curated valuable-roll, tier, rarity or kind cutoff is
-  applied, and rows are not hidden. The user can untick or edit every row.
-  A lone 67%
+  input. Defaults now tick valuable explicit rolls at Tier 5 or better on the
+  actual PoE2 pseudo path, always include flat added damage and exact
+  skill/spell levels, keep eligible non-explicit stat families, and enable
+  only the always-on pseudo totals (elemental resistance, total life,
+  remaining uses); lower-tier explicit stats stay visible and editable when
+  not valuable. Flasks tick every modifier. The existing exclusions for
+  generic mana, stun, low accuracy and local defence rows remain. A lone 67%
   inc-phys roll stays a normal
   explicit row; PoE1 uses its real total-inc-phys pseudo. Rate-limited preview
   toggles preserve the other defaults. Rare jewellery no longer pins exact
