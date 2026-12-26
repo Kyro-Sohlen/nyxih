@@ -10,6 +10,7 @@ const {
   normalSearchMod,
   augmentUniqueBounds
 } = require('../src/main/trade/client.js');
+const { buildQuery } = require('../src/main/trade/query.js');
 
 const cacheDir = process.env.APPDATA ? path.join(process.env.APPDATA, 'Nyxih', 'cache') : undefined;
 
@@ -72,9 +73,16 @@ test('PoE2 fractured, crafted and desecrated mods use the explicit stat family i
   assert.equal(stat.sourceType, 'fractured');
   assert.equal(stat.label, 'fractured');
 
-  const base = normalSearchMod(
+  const exactOnly = normalSearchMod(
     { type: 'fractured', label: 'fractured', text: '#% increased Critical Hit Chance' },
     { exactBase: true, game: 'poe2' }
+  );
+  assert.equal(exactOnly.type, 'explicit', 'Exact base-only checkbox alone does not change stat family');
+  assert.equal(exactOnly.sourceType, 'fractured');
+
+  const base = normalSearchMod(
+    { type: 'fractured', label: 'fractured', text: '#% increased Critical Hit Chance' },
+    { baseMode: true, game: 'poe2' }
   );
   assert.equal(base.type, 'fractured');
   assert.equal(base.sourceType, undefined);
@@ -92,7 +100,7 @@ test('PoE2 fractured, crafted and desecrated mods use the explicit stat family i
     assert.equal(statMode.label, family);
     const baseMode = normalSearchMod(
       { type: family, label: family, text: '#% increased Critical Hit Chance' },
-      { exactBase: true, game: 'poe2' }
+      { baseMode: true, game: 'poe2' }
     );
     assert.equal(baseMode.type, family);
     assert.equal(baseMode.sourceType, undefined);
@@ -102,6 +110,65 @@ test('PoE2 fractured, crafted and desecrated mods use the explicit stat family i
     { exactBase: false, game: 'poe2' }
   );
   assert.equal(essence.type, 'essence');
+});
+
+test('Base mode query locks the exact base and emits fractured-family stat ids for fractured modifiers', async () => {
+  const baseResult = await priceCheck({
+    itemText: horrorLocket,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir,
+    exactBase: true,
+    baseMode: true
+  });
+  assert.equal(baseResult.ok, true);
+  assert.equal(baseResult.exactBase, true);
+  const baseFractured = baseResult.filters.find((filter) => filter.fractured === true);
+  assert.ok(baseFractured);
+  assert.equal(baseFractured.id, 'fractured.stat_587431675');
+  assert.equal(baseFractured.enabled, true, 'every fractured row is always selected in Base mode');
+  assert.deepEqual(
+    baseResult.filters.filter((filter) => filter.enabled).map((filter) => filter.id),
+    ['fractured.stat_587431675']
+  );
+  const baseQuery = buildQuery(
+    baseResult.item,
+    baseResult.filters.filter((filter) => filter.enabled),
+    { game: 'poe2', category: baseResult.category, exactBase: baseResult.exactBase }
+  ).query;
+  assert.equal(baseQuery.type, 'Bloodstone Amulet', 'only the exact base type is searched');
+  assert.equal(baseQuery.stats[0].filters.length, 1);
+  assert.equal(baseQuery.stats[0].filters[0].id, 'fractured.stat_587431675');
+
+  const statsResult = await priceCheck({
+    itemText: horrorLocket,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir
+  });
+  const statsFractured = statsResult.filters.find((filter) => filter.fractured === true);
+  assert.equal(statsFractured.id, 'explicit.stat_587431675', 'Stats mode compares the roll with normal explicit rolls');
+  const statsQuery = buildQuery(statsResult.item, [statsFractured], {
+    game: 'poe2', category: statsResult.category, exactBase: statsResult.exactBase
+  }).query;
+  assert.equal(statsQuery.stats[0].filters[0].id, 'explicit.stat_587431675');
+
+  // Base mode wins even if the renderer's previous Stats selection/history is
+  // still supplied on the first search after flipping the switch.
+  const firstBase = await priceCheck({
+    itemText: horrorLocket,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir,
+    exactBase: true,
+    baseMode: true,
+    enabledIds: statsResult.filters.filter((filter) => filter.enabled).map((filter) => filter.key || filter.id)
+  });
+  assert.equal(firstBase.filters.find((filter) => filter.id === 'fractured.stat_587431675')?.enabled, true);
+  assert.equal(firstBase.filters.some((filter) => !filter.fractured && filter.enabled), false);
 });
 
 test('post-fetch unique bands do not lower exact level or high-roll defaults', () => {

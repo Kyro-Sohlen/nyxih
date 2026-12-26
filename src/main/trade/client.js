@@ -2247,13 +2247,14 @@ const SOURCE_SPECIFIC_SEARCH_TYPES = new Set([
  * their own stat ids (confirmed by trade2 listing hashes). Keep those sources
  * when building a PoE 2 search. Fractured is the exception in Stat mode: a
  * fractured affix is still a normal explicit roll for comparing a rare item's
- * stat values, so it must search the explicit family. Base mode sets
- * exactBase and keeps the fractured family, because there the fractured mod
- * is part of the base's identity. PoE 1's normal search uses the explicit
+ * stat values, so it must search the explicit family. Base mode keeps the
+ * fractured family, because there the fractured mod is part of the base's
+ * identity. The Exact base-only checkbox alone does not change stat families.
+ * PoE 1's normal search uses the explicit
  * family, as before.
  */
-function normalSearchMod(mod, { exactBase = false, game = 'poe1', mapFractured = true } = {}) {
-  if (exactBase === true || !SOURCE_SPECIFIC_SEARCH_TYPES.has(mod.type)) {
+function normalSearchMod(mod, { baseMode = false, game = 'poe1', mapFractured = true } = {}) {
+  if (baseMode === true || !SOURCE_SPECIFIC_SEARCH_TYPES.has(mod.type)) {
     return mod;
   }
   if (game === 'poe2') {
@@ -2838,7 +2839,7 @@ const DEFAULT_VALUE_ROLL_WORDS = [
 
 function isValuableDefaultRoll(group, item = {}) {
   const mods = Array.isArray(group?.mods) ? group.mods : [];
-  if (!mods.some((mod) => mod.type === 'explicit')) return false;
+  if (!mods.some((mod) => mod.type === 'explicit' || mod.type === 'fractured')) return false;
   if (mods.some((mod) => ['implicit', 'crafted', 'enchant', 'rune'].includes(mod.type))) return false;
   const text = String(group?.text || '');
   if (DEFAULT_VALUE_ROLL_WORDS.some((pattern) => pattern.test(text))) return true;
@@ -2846,6 +2847,16 @@ function isValuableDefaultRoll(group, item = {}) {
 }
 
 const DEFAULT_VALUE_MAX_TIER = 5;
+const DEFAULT_ALWAYS_VALUE_ROLL_WORDS = [/\breserv(?:ation|e|es)\b/i];
+
+function isAlwaysValuableDefaultRoll(group, item = {}) {
+  if (!group) return false;
+  const mods = Array.isArray(group.mods) ? group.mods : [];
+  if (!mods.some((mod) => mod.type === 'explicit' || mod.type === 'fractured')) return false;
+  if (mods.some((mod) => ['implicit', 'crafted', 'enchant', 'rune'].includes(mod.type))) return false;
+  if (defaultStatExcluded(group, item)) return false;
+  return DEFAULT_ALWAYS_VALUE_ROLL_WORDS.some((pattern) => pattern.test(String(group.text || '')));
+}
 
 function defaultValueTierAllowed(group) {
   const tiers = [];
@@ -2871,6 +2882,7 @@ function isDefaultValuableExplicit(group, item = {}) {
   if (!mods.length) return false;
   if (exactLevelRoll(group) !== null) return true;
   if (defaultStatExcluded(group, item)) return false;
+  if (isAlwaysValuableDefaultRoll(group, item)) return true;
   if (!isValuableDefaultRoll(group, item)) return false;
   return defaultValueTierAllowed(group);
 }
@@ -3124,6 +3136,7 @@ function selectPoe2PseudoDefaultIds(grouped, item = {}) {
       if (isDefaultValuableExplicit(group, item)) selected.add(id);
     } else if (
       exactLevelRoll(group) !== null ||
+      isAlwaysValuableDefaultRoll(group, item) ||
       (item.rarity === 'unique' && uniqueHighRollExactValue(group, item) !== null)
     ) {
       selected.add(id);
@@ -6012,6 +6025,7 @@ async function priceCheck({
   widenLevel = 0,
   mins = {},
   exactBase,
+  baseMode = false,
   fracturedOnly = false,
   corruptedOnly,
   gemLevelOverride,
@@ -6030,6 +6044,7 @@ async function priceCheck({
   allStats = false
 }) {
   game = normalizeGame(game);
+  if (baseMode === true) exactBase = true;
   const parsed = parseItem(itemText, { game });
   if (!parsed.ok) return { ok: false, reason: parsed.reason };
 
@@ -6782,7 +6797,7 @@ async function priceCheck({
 
   const resolveModEntry = (mod, { exactOnly = false } = {}) => {
     const mapFractured = game !== 'poe2' || ee2Poe2Preset(item) === 'pseudo';
-    let effective = normalSearchMod(mod, { exactBase, game, mapFractured });
+    let effective = normalSearchMod(mod, { baseMode, game, mapFractured });
     // Pale Sovereign's Demand prints its random affinity grants as plain
     // lines without an advanced-tooltip header. The parser can only guess
     // "implicit"; without a bundled unique layout the PoE2 rune fallback
@@ -7080,7 +7095,7 @@ async function priceCheck({
     fixedTexts,
     game
   });
-  if (game === 'poe2' && ee2Poe2Preset(item) === 'pseudo') {
+  if (game === 'poe2' && ee2Poe2Preset(item) === 'pseudo' && baseMode !== true) {
     // initUiModFilters converts Fractured/Desecrated/Crafted calculations to
     // the Explicit family whenever that family exists for the same stat. GGG's
     // trade site then sums them with ordinary explicit rolls of that stat.
@@ -7290,7 +7305,9 @@ async function priceCheck({
     if (emptyModifier) grouped.push(emptyModifier);
   }
   const propertyRows = propertyFilterRows(item, {
-    enabledIds,
+    // Base mode searches the fractured identity, never toggled property rows
+    // inherited from the stats-mode selection.
+    enabledIds: baseMode === true ? [] : enabledIds,
     mins,
     maxs,
     ocr: fromOcr,
@@ -7473,6 +7490,19 @@ async function priceCheck({
   const poe2PresetMode = game === 'poe2' ? ee2Poe2Preset(item) : null;
   const poe2DefaultCategory =
     game === 'poe2' ? categoryFor(item.itemClass, item.visceraSlot, 'poe2') || '' : '';
+  const baseModeFracturedKeys =
+    game === 'poe2' && baseMode === true
+      ? grouped
+          .filter(
+            (group) =>
+              !group.pseudo &&
+              (group.fractured === true ||
+                (group.mods || []).some(
+                  (mod) => mod.type === 'fractured' || mod.sourceType === 'fractured'
+                ))
+          )
+          .map(groupKey)
+      : [];
   let defaultIds =
     enabledIds === undefined
       ? allStats && item.rarity !== 'unique'
@@ -7505,6 +7535,11 @@ async function priceCheck({
             ? selectRareDefaultIds(grouped, item, { isMap, isBaseImplicit })
             : []
       : enabledIds;
+  // The renderer's Base switch asks for the base's permanently fractured
+  // identity. Always tick every real fractured stat row there, independent of
+  // the stats-mode selection/history. (Exact base-only in Stats mode is not
+  // baseMode and keeps its ordinary explicit-family selection.)
+  if (game === 'poe2' && baseMode === true) defaultIds = baseModeFracturedKeys;
   // Endgame items (waystones, logbooks, relics, tablets, ultimatums, …) are
   // priced by every explicit modifier, not just the top-scored affixes. Keep
   // them all ticked by default; users can still untick individual rows.
@@ -7881,6 +7916,12 @@ async function priceCheck({
       const roll = group.roll;
       const signedGroup = game === 'poe2' ? ee2Poe2SignedGroupRoll(group) : null;
       const exactRoll = exactLevelRoll(group);
+      // pseudo.* is the trade-site search family. Visually a pseudo label is
+      // only truthful when several real modifiers were combined into a total;
+      // a single printed stat merely searched through the pseudo family must
+      // keep its original text/source styling (e.g. +10 to Dexterity).
+      const pseudoContributorCount = group.pseudo ? new Set(group.mods || []).size : 0;
+      const printedPseudoMod = group.pseudo && pseudoContributorCount === 1 ? group.mods[0] : null;
       const tabletExactRoll =
         isTabletItem &&
         !attempt.rangeMin &&
@@ -7907,7 +7948,7 @@ async function priceCheck({
         id: group.id,
         key: groupKey(group),
         text: group.text,
-        display: group.display,
+        display: printedPseudoMod ? printedPseudoMod.display || printedPseudoMod.text : group.display,
         roll,
         ...(signedGroup
           ? {
@@ -7916,8 +7957,8 @@ async function priceCheck({
             }
           : {}),
         parts: group.parts,
-        tier: group.tier,
-        label: group.label || null,
+        tier: printedPseudoMod ? printedPseudoMod.tier ?? group.tier : group.tier,
+        label: printedPseudoMod ? printedPseudoMod.label || group.label || null : group.label || null,
         orIds: group.orIds || null,
         negated: Boolean(group.negated),
         fuzzy: Boolean(group.fuzzy),
@@ -7927,7 +7968,8 @@ async function priceCheck({
         variable: Boolean(group.variable),
         pseudo: group.pseudo,
         corrupted: Boolean(group.corrupted),
-        pseudoCount: group.pseudo ? group.mods.length : 0,
+        pseudoCount: pseudoContributorCount,
+        pseudoAggregated: Boolean(group.pseudo && pseudoContributorCount !== 1),
         implicit: group.heist ? false : group.mods.every((mod) => mod.type === 'implicit'),
         fractured: group.heist
           ? false

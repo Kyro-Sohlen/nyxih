@@ -1094,9 +1094,8 @@
 .price-exact-base-sep {
   margin: 4px 2px;
 }
-.stat-row-pseudo .stat-name {
-  color: var(--poe-tier-pseudo, #b0b8e8);
-}
+/* A true aggregate keeps normal modifier text colour; only its trailing
+   "pseudo" word is grey. */
 .price-base-implicit-sep {
   margin: 5px 2px;
 }
@@ -1948,9 +1947,15 @@
 }
 
 .stat-tier-pseudo {
-  color: var(--poe-tier-pseudo, #b8b8b8);
-  border-color: color-mix(in srgb, var(--poe-tier-pseudo, #b8b8b8) 35%, transparent);
+  color: var(--muted, #9aa1ab);
+  border-color: color-mix(in srgb, var(--muted, #9aa1ab) 35%, transparent);
   text-transform: uppercase;
+}
+
+.stat-tier-badge.stat-pseudo-suffix {
+  margin-left: 6px;
+  margin-right: 0;
+  color: var(--muted, #9aa1ab);
 }
 
 .stat-tier-scourge,
@@ -3685,7 +3690,7 @@
 .tier-implicit { --tier-color: var(--poe-tier-implicit, #a0a0a8); }
 .tier-rune { --tier-color: var(--poe-tier-rune, #b0d8e8); }
 .tier-bonded { --tier-color: var(--poe-tier-rune, #b0d8e8); }
-.tier-pseudo { --tier-color: var(--poe-tier-pseudo, #b0b8e8); }
+.tier-pseudo { --tier-color: var(--muted, #9aa1ab); }
 .tier-desecrated { --tier-color: var(--poe-mod-desecrated, #86c98c); }
 .tier-fractured { --tier-color: var(--poe-mod-fractured, #bfa76a); }
 .tier-crafted { --tier-color: var(--poe-tier-crafted, #b4b4ff); }

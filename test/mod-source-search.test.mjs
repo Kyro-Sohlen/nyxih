@@ -159,7 +159,8 @@ test('PoE2 pseudo-preset searches remap crafted, fractured and desecrated mods t
   assert.equal(remapped.type, 'explicit');
   assert.equal(remapped.sourceType, 'crafted');
   assert.equal(remapped.label, 'crafted');
-  assert.equal(normalSearchMod(source, { game: 'poe2', exactBase: true }).type, 'crafted');
+  assert.equal(normalSearchMod(source, { game: 'poe2', baseMode: true }).type, 'crafted');
+  assert.equal(normalSearchMod(source, { game: 'poe2', exactBase: true }).type, 'explicit');
   assert.equal(normalSearchMod(source, { game: 'poe1' }).type, 'explicit');
   for (const type of ['crafted', 'fractured', 'desecrated']) {
     const mapped = normalSearchMod({ type, label: type, text: source.text }, { game: 'poe2' });

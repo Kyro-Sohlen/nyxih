@@ -75,6 +75,15 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1262
+
+Released 2026-12-26.
+
+- **Reservation modifiers always tick:** any eligible explicit/fractured reservation modifier (`#% increased Reservation Efficiency of Skills`, Spirit/Meta/Companion variants, etc.) is ticked by default at every tier, including the F1 6(5–10)% Topaz Ring row. `DEFAULT_ALWAYS_VALUE_ROLL_WORDS` matches `reserv(ation|e|es)` separately from the T5 valuable-rule cutoff. Basic rune/enchant/crafted exclusions still apply.
+- **Base mode identifies fractured mods correctly:** the switch now sends an explicit `baseMode` signal through the renderer → IPC → priceCheck. In Base mode the query pins the exact base (`query.type = <base>`) and selects every fractured modifier using its `fractured.stat_…` trade ID (e.g. `fractured.stat_587431675`), never the ordinary `explicit.stat_…` family. This remains true on the very first Search after switching from stats, where the old stats-mode tick keys are still in UI state.
+- **Exact base-only in Stats mode stays separate:** toggling the checkbox without the Base switch keeps ordinary explicit-family queries; Stats mode still maps fractures to explicit IDs for comparing ordinary rolls. PoE1 behavior is unchanged.
+- **“pseudo” shown only when it really is an aggregate:** single printed modifiers that merely use a pseudo trade ID keep their original text, source colour and tier badge (e.g. `+10 to Dexterity`, `10% increased maximum Energy Shield`, `+8 to maximum Energy Shield`, `+21 to Strength`). A row gets the small trailing grey `pseudo` word only when it combines multiple contributing modifiers, such as cold + fire resistance → `+52% total Elemental Resistance pseudo` or pure + hybrid increased Physical Damage. Trade queries still use the pseudo stat IDs.
+
 ## Status: 1.0.1261
 
 Released 2026-12-26.

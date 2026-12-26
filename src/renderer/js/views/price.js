@@ -1011,15 +1011,20 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
           .join(' + ')
       : '';
     const fallbackBadgeClass = labelClass || (filter.fractured ? 'fractured' : filter.implicit ? 'implicit' : 'explicit');
-    const tierBadge = filter.pseudo
-      ? `<span class="stat-tier-badge tier-pseudo" title="pseudo total — ${filter.pseudoCount > 1 ? `sum of ${filter.pseudoCount} matching modifiers` : 'aggregated stat, not a single affix roll'}. The individual rolls are hidden.">pseudo</span>`
-      : tierCode
-      ? `<span class="stat-tier-badge tier-${esc(fallbackBadgeClass)} tier-level-${Math.max(1, Math.min(9, Number(filter.tier) || 9))}" title="${esc(badgeTitle)}">${esc(tierCode)}</span>`
-      : labelInfo && !['prefix', 'suffix', 'explicit'].includes(labelClass)
-        ? `<span class="stat-tier-badge tier-${esc(fallbackBadgeClass)}" title="${esc(badgeTitle)}">${esc(labelInfo[0])}</span>`
-        : !label && filter.implicit && !filter.property && !filter.pseudo
-          ? `<span class="stat-tier-badge tier-implicit" title="Implicit">I</span>`
-          : '';
+    // `filter.pseudo` describes the trade-site search family. Show the word
+    // "pseudo" only when several real modifiers were combined (the backend's
+    // pseudoAggregated flag); a single printed stat searched through pseudo.*
+    // keeps its original text, source badge and colour.
+    const isPseudo = Boolean(filter.pseudoAggregated);
+    const tierBadge = !isPseudo
+      ? tierCode
+        ? `<span class="stat-tier-badge tier-${esc(fallbackBadgeClass)} tier-level-${Math.max(1, Math.min(9, Number(filter.tier) || 9))}" title="${esc(badgeTitle)}">${esc(tierCode)}</span>`
+        : labelInfo && !['prefix', 'suffix', 'explicit'].includes(labelClass)
+          ? `<span class="stat-tier-badge tier-${esc(fallbackBadgeClass)}" title="${esc(badgeTitle)}">${esc(labelInfo[0])}</span>`
+          : !label && filter.implicit && !filter.property
+            ? `<span class="stat-tier-badge tier-implicit" title="Implicit">I</span>`
+            : ''
+      : '';
     const badges = [
       filter.mercenary === 'skill' ? '<span class="stat-tier" title="Skill">skill</span>' : '',
       filter.mercenary === 'support' ? '<span class="stat-tier" title="Support">support</span>' : '',
@@ -1029,6 +1034,9 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
     ]
       .filter(Boolean)
       .join(' ');
+    const pseudoSuffix = isPseudo
+      ? `<span class="stat-tier-badge tier-pseudo stat-pseudo-suffix" title="pseudo total — ${filter.pseudoCount > 1 ? `sum of ${filter.pseudoCount} matching modifiers` : 'derived aggregated stat'}. The individual rolls are hidden.">pseudo</span>`
+      : '';
 
     const isBusy = Boolean(busy && (busy.all || busy.id === fid));
     const spinner = isBusy ? '<span class="spinner stat-spinner" title="Updating…"></span>' : '';
@@ -1040,7 +1048,6 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
     const gameClass = result.item.game === 'poe2' ? 'game-poe2' : 'game-poe1';
     const b = filter.bounds;
     const uniqueRoll = result.item.rarity === 'unique';
-    const isPseudo = Boolean(filter.pseudo);
     const filterKind = String(filter.label || filter.type || '').toLowerCase();
     const isRuneRow = /rune|bonded|soulcore|augment|perfect/.test(filterKind);
     const tierNumber =
@@ -1085,7 +1092,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
           <svg class="icon"><use href="#i-check" /></svg>
         </button>
         <div class="stat-body ${uniqueSlider ? 'is-multipart' : ''}">
-          <div class="stat-label">${tierBadge}<span class="stat-name"><span class="stat-text" data-full-text="${esc(labelText)}">${esc(labelText)}</span><span class="stat-overlay">${badges}</span></span></div>
+          <div class="stat-label">${tierBadge}<span class="stat-name"><span class="stat-text" data-full-text="${esc(labelText)}">${esc(labelText)}</span><span class="stat-overlay">${badges}</span>${pseudoSuffix}</span></div>
           <div class="stat-controls">${perfectMark}${numberInput}${spinner}</div>
         </div>
       </div>`;

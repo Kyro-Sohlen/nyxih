@@ -1310,7 +1310,7 @@ check(
     read('src/renderer/styles/views.css').includes('.price-exact-base-row') &&
     read('src/renderer/styles/views.css').includes('.tier-rune') &&
     read('src/renderer/styles/views.css').includes('.tier-pseudo') &&
-    read('src/renderer/styles/views.css').includes('.stat-row-pseudo') &&
+    read('src/renderer/styles/views.css').includes('.stat-pseudo-suffix') &&
     read('src/renderer/styles/views.css').includes('.stat-overlay:empty') &&
     read('src/renderer/styles/views.css').includes('.stat-row:hover .stat-overlay') === false &&
     read('src/main/trade/client.js').includes('alwaysAggregate') &&

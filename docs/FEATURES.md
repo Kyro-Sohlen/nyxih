@@ -1,10 +1,18 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1261 (2026-12-26)
+**Status:** current as of 1.0.1262 (2026-12-26)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1262 highlights (2026-12-26)
+
+- **Reservation modifiers always ticked:** added `DEFAULT_ALWAYS_VALUE_ROLL_WORDS = [/reserv(?:ation|e|es)/i]` and `isAlwaysValuableDefaultRoll`. Any eligible explicit/fractured reservation text defaults on regardless of tier, bypassing only the T5 cutoff—not source-family exclusions. `isValuableDefaultRoll` now also accepts fractured mods. Covers `#% increased Reservation Efficiency of Skills`, Spirit reservation efficiency, Meta skills reservation, Companion/Herald/etc. warded wording. User screenshot F1 6(5-10)% Topaz Ring row now ticks at T8-equivalent while unrelated low-tier rows stay unticked.
+- **Base-mode fractured bug fixed end-to-end:** added `baseMode: ctx.mode === 'base'` to renderer priceCheck payload; main IPC reads `payload.baseMode===true` and forwards to priceCheckWithRarities. `priceCheck` forces `exactBase=true`, treats `baseMode` separately from Exact-base checkbox, and skips the PoE2 pseudo explicit-family remap only in real Base mode. `normalSearchMod` now keys on `baseMode`, not `exactBase`. Base mode defaultIds are exactly all non-pseudo fractured groups; property rows are disabled. First Search after switch ignores stale stats selection and uses new fractured keys.
+- **Verified actual query:** Horror Locket fractured T3 crit now produces `fractured.stat_587431675` in Base mode, enabled, only that stat filter, query type exact `Bloodstone Amulet`; Stats mode (and exact-base-only checkbox) still produces `explicit.stat_587431675`. Added regression for saved old enabledIds after switching, reservation-always unit tests, and normalSearchMod separation.
+- **User-visible pseudo wording:** `client.js` filter output adds `pseudoAggregated` (group.pseudo with distinct contributing source mods !=1) and uses distinct-contributor `pseudoCount`. For single-source pseudo conversions, `filter.display`/display tier+label are taken from the original printed mod while trade id stays pseudo.*; renderer no longer calls those rows pseudo. True aggregated rows render the small monospace `pseudo` word after stat text via `stat-pseudo-suffix`, grey via `--muted` instead of lavender; `.stat-row-pseudo .stat-name` lavender override removed. Example multi-source: cold+fire explicit → `+52% total Elemental Resistance` plus trailing pseudo; single cold implicit shows `+22% to Cold Resistance` with I badge and no pseudo word.
+- **Tests:** 878 expected. Prior unique-base-stat and T5/exact/Tier1/unique-high-roll fixes remain unchanged.
 
 ## 1.0.1261 highlights (2026-12-26)
 

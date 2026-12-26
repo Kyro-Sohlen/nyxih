@@ -855,3 +855,48 @@ test('valuable-roll defaults include Tier 5-or-better DoT rolls and tier-gated f
   assert.equal(new Set(selectPoe2PseudoDefaultIds([topAdded], armour)).has('added-fire-t5'), true,
     'Tier 5 added damage is default-ticked on armour');
 });
+
+test('reservation modifiers are always default-ticked, including low tiers and fractured rows', () => {
+  const ring = { itemClass: 'Rings', baseType: 'Topaz Ring', rarity: 'rare', game: 'poe2' };
+  const reservation = group(
+    'reservation.skills',
+    '#% increased Reservation Efficiency of Skills',
+    { tier: 8, roll: 6, bounds: { min: 5, max: 10 } }
+  );
+  const spirit = group(
+    'reservation.spirit',
+    '#% increased Spirit Reservation Efficiency of Skills',
+    { tier: 8, roll: 9, bounds: { min: 5, max: 12 } }
+  );
+  const meta = group(
+    'reservation.meta',
+    'Meta Skills have #% increased Reservation Efficiency',
+    { tier: 8, roll: 12 }
+  );
+  const fractured = group(
+    'fractured.stat_2587176568',
+    '#% increased Reservation Efficiency of Skills',
+    {
+      tier: 1,
+      roll: 6,
+      bounds: { min: 5, max: 10 },
+      mods: [{ type: 'fractured', label: 'fractured' }]
+    }
+  );
+  const selected = new Set(selectPoe2PseudoDefaultIds(
+    [reservation, spirit, meta, fractured],
+    ring
+  ));
+  for (const id of ['reservation.skills', 'reservation.spirit', 'reservation.meta']) {
+    assert.equal(selected.has(id), true, `${id} is a reservation modifier and must be ticked regardless of tier`);
+  }
+  assert.equal(selected.has('fractured.stat_2587176568'), true, 'fractured reservation rows are eligible too');
+
+  // The exception is only for reservation modifiers, not free rein for all
+  // other low-tier explicit rows.
+  const unrelatedLowTier = group('low.armour', '#% increased Armour', { tier: 8, roll: 20 });
+  assert.equal(
+    new Set(selectPoe2PseudoDefaultIds([unrelatedLowTier], ring)).has('low.armour'),
+    false
+  );
+});

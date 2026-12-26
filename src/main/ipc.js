@@ -776,6 +776,7 @@ function registerIpc(ctx) {
       const cacheDir = path.join(app.getPath('userData'), 'cache');
       const widenLevel = Math.max(0, Math.min(4, Number(payload.widenLevel) || 0));
       const exactBase = payload.exactBase === true ? true : payload.exactBase === false ? false : undefined;
+      const baseMode = payload.baseMode === true;
       const fracturedOnly = payload.fracturedOnly === true;
       // undefined = use the per-rarity default in priceCheck (corrupted
       // uniques/gems only); an explicit boolean is a user override.
@@ -842,6 +843,7 @@ function registerIpc(ctx) {
           maxs,
           listingLimit,
           exactBase,
+          baseMode,
           fracturedOnly,
           corruptedOnly,
           nonCorruptedOnly,

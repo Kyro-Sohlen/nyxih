@@ -336,13 +336,14 @@ Item Level: 33
         },
         {
           id: 'pseudo.pseudo_total_elemental_resistance',
-          label: 'base_implicit',
+          label: 'implicit',
           type: 'implicit',
           implicit: true,
           pseudo: true,
           pseudoCount: 1,
+          pseudoAggregated: false,
           property: false,
-          display: '+22% total Elemental Resistance',
+          display: '+22% to Cold Resistance',
           text: '+#% total Elemental Resistance',
           min: 19,
           enabled: true
@@ -375,10 +376,16 @@ Item Level: 33
   assert.match(html, /tier-rune[^>]*>R1</);
   const runeRow = html.slice(html.indexOf('stat-row-rune'), html.indexOf('price-base-implicit-sep'));
   assert.doesNotMatch(runeRow, /stat-perfect/);
-  // Pseudo total elemental resistance is a visible, checked row.
-  assert.match(html, /stat-row-pseudo/);
-  assert.match(html, /tier-pseudo[^>]*>pseudo</);
-  assert.match(html, /\+22% total Elemental Resistance/);
+  // A single cold-resistance implicit searches the pseudo trade family but is
+  // shown as its real printed modifier, not as a pseudo total.
+  const singleResRow = html.split('<div class="stat-row').find((part) =>
+    part.includes('data-filter="pseudo.pseudo_total_elemental_resistance"')
+  ) || '';
+  assert.match(singleResRow, /stat-row-implicit/);
+  assert.match(singleResRow, /\+22% to Cold Resistance/);
+  assert.doesNotMatch(singleResRow, /stat-row-pseudo/);
+  assert.doesNotMatch(singleResRow, />pseudo<\/span>/);
+  assert.doesNotMatch(singleResRow, /total Elemental Resistance/);
   assert.match(html, /data-filter="pseudo\.pseudo_total_elemental_resistance" aria-pressed="true"/);
 
   // Base implicit sits in the mod list after the rune mod, before explicit mods,
@@ -512,15 +519,16 @@ Gain 6 Life per Enemy Killed
     league: 'Conquerors of Wraeclast',
     game: 'poe2',
     previewOnly: true,
-    cacheDir
+    cacheDir: process.env.APPDATA ? `${process.env.APPDATA}/Nyxih/cache` : undefined
   });
   assert.equal(cold.ok, true);
   const pseudo = cold.filters.find((filter) => filter.id === 'pseudo.pseudo_total_elemental_resistance');
   assert.ok(pseudo, 'cold-resist ring gets a pseudo total elemental resistance row');
   assert.equal(pseudo.pseudo, true);
+  assert.equal(pseudo.pseudoAggregated, false, 'one printed resistance is not a pseudo aggregate');
   assert.equal(pseudo.enabled, true, 'pseudo resist is checked by default');
   assert.equal(pseudo.roll, 22);
-  assert.equal(pseudo.display, '+22% total Elemental Resistance');
+  assert.equal(pseudo.display, '+22% to Cold Resistance');
   assert.equal(pseudo.min, 22, 'EE2 clamps the 10% default minimum to the parsed roll bound (22)');
   assert.equal(pseudo.max, null);
   assert.equal(pseudo.pseudoCount, 1);
@@ -555,13 +563,110 @@ Gain 6 Life per Enemy Killed
     league: 'Conquerors of Wraeclast',
     game: 'poe2',
     previewOnly: true,
-    cacheDir
+    cacheDir: process.env.APPDATA ? `${process.env.APPDATA}/Nyxih/cache` : undefined
   });
   assert.equal(
     chaos.filters.some((filter) => filter.id === 'pseudo.pseudo_total_elemental_resistance'),
     false,
     'chaos resistance is not elemental resistance'
   );
+});
+
+test('single printed stats using pseudo search IDs look normal; only truly combined totals get a trailing pseudo word', async () => {
+  const jade = await priceCheck({
+    itemText: `Item Class: Amulets
+Rarity: Rare
+Doom Beads
+Jade Amulet
+--------
+Requirements:
+Level: 36
+--------
+Item Level: 61
+--------
++10 to Dexterity
+--------
+10% increased maximum Energy Shield
++8 to maximum Energy Shield
++45 to Spirit
++21 to Strength
+3.1(3.1-4) Life Regeneration per second`,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir: process.env.APPDATA ? `${process.env.APPDATA}/Nyxih/cache` : undefined
+  });
+  assert.equal(jade.ok, true);
+  const printedSingles = {
+    'pseudo.pseudo_total_dexterity': '+10 to Dexterity',
+    'pseudo.pseudo_increased_energy_shield': '10% increased maximum Energy Shield',
+    'pseudo.pseudo_total_energy_shield': '+8 to maximum Energy Shield',
+    'pseudo.pseudo_total_strength': '+21 to Strength'
+  };
+  for (const [id, printed] of Object.entries(printedSingles)) {
+    const filter = jade.filters.find((entry) => entry.id === id);
+    assert.equal(filter?.pseudo, true, 'the trade query still uses its pseudo stat family');
+    assert.equal(filter.pseudoAggregated, false, 'one printed modifier is not an aggregate');
+    assert.equal(filter.pseudoCount, 1);
+    assert.equal(filter.display, printed, 'the user sees the original modifier wording');
+    assert.doesNotMatch(filter.display, /^\+?\d+%? total/i);
+  }
+  const jadeHtml = renderPrice({
+    state: { settings: { hotkeys: { priceCheck: 'Alt+Q' } } },
+    compact: false,
+    openListings: new Set(),
+    tradeStatus: 'idle',
+    trade: jade
+  });
+  for (const [id, printed] of Object.entries(printedSingles)) {
+    const row = jadeHtml.split('<div class="stat-row').find((part) => part.includes(`data-filter="${id}"`)) || '';
+    assert.ok(row.includes(printed), `${id} renders its printed modifier text`);
+    assert.doesNotMatch(row, /stat-row-pseudo/, `${id} is not styled as pseudo`);
+    assert.doesNotMatch(row, />pseudo<\/span>/, `${id} has no pseudo word in the window`);
+  }
+
+  // Two real resistance modifiers combine into a genuine pseudo total. Only
+  // this row gets the suffix; it appears after the text, not before it.
+  const combined = await priceCheck({
+    itemText: `Item Class: Rings
+Rarity: Rare
+Test Loop
+Sapphire Ring
+--------
+Item Level: 12
+--------
++22% to Cold Resistance
++30% to Fire Resistance
+--------
++8 to Strength
+`,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir: process.env.APPDATA ? `${process.env.APPDATA}/Nyxih/cache` : undefined
+  });
+  const total = combined.filters.find((filter) => filter.id === 'pseudo.pseudo_total_elemental_resistance');
+  assert.ok(total);
+  assert.equal(total.pseudo, true);
+  assert.equal(total.pseudoCount, 2);
+  assert.equal(total.pseudoAggregated, true);
+  assert.equal(total.display, '+52% total Elemental Resistance');
+  const combinedHtml = renderPrice({
+    state: { settings: { hotkeys: { priceCheck: 'Alt+Q' } } },
+    compact: false,
+    openListings: new Set(),
+    tradeStatus: 'idle',
+    trade: combined
+  });
+  const row = combinedHtml.split('<div class="stat-row').find((part) =>
+    part.includes('data-filter="pseudo.pseudo_total_elemental_resistance"')
+  ) || '';
+  assert.match(row, /stat-row-pseudo/);
+  const textIndex = row.indexOf('+52% total Elemental Resistance');
+  const pseudoWordIndex = row.indexOf('>pseudo</span>');
+  assert.ok(textIndex >= 0);
+  assert.ok(pseudoWordIndex > textIndex, 'the pseudo word follows the modifier text, not the front');
+  assert.match(row, /stat-tier-badge tier-pseudo stat-pseudo-suffix/);
 });
 
 test('a desecrated added-physical mod searches the explicit stat family in the PoE2 pseudo preset', async () => {
@@ -774,8 +879,12 @@ test('price listings expand into GGG tooltips while the main body stays compact'
   assert.match(viewsCss, /:not\(\.price-detail-ggg\):not\(\.price-detail-ggg \*\)/);
   assert.match(viewsCss, /\.price-exact-base-row\s*\{/);
   assert.match(viewsCss, /\.tier-rune\s*\{\s*--tier-color:\s*var\(--poe-tier-rune/);
-  assert.match(viewsCss, /\.tier-pseudo\s*\{\s*--tier-color:\s*var\(--poe-tier-pseudo/);
-  assert.match(viewsCss, /\.stat-row-pseudo \.stat-name\s*\{/);
+  assert.match(viewsCss, /\.tier-pseudo\s*\{\s*--tier-color:\s*var\(--muted/);
+  assert.match(
+    viewsCss,
+    /\.stat-tier-badge\.stat-pseudo-suffix\s*\{[^}]*margin-left:\s*6px;[^}]*color:\s*var\(--muted/
+  );
+  assert.doesNotMatch(viewsCss, /\.stat-row-pseudo \.stat-name\s*\{/);
   assert.match(viewsCss, /\.price-base-implicit-row \.stat-name\s*\{\s*color:\s*var\(--poe-tier-implicit/);
   // Special rows must not add horizontal padding, otherwise their checkboxes
   // sit off the column shared by every other stat row.

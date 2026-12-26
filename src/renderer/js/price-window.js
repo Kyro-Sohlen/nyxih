@@ -1345,6 +1345,7 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
         maxs: ctx.maxs,
         listingLimit: ctx.listingLimit || 20,
         exactBase: ctx.exactBase,
+        baseMode: ctx.mode === 'base',
         fracturedOnly: ctx.fracturedOnly,
         corruptedOnly: ctx.corruptedOnly,
         uniqueName: ctx.uniqueName || undefined,
