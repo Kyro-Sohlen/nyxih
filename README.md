@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1253
+
+Released 2026-12-26.
+
+- **Maxroll unresolved modifiers restored:** some planner items contain unresolved entries such as `__missing_explicit__1419__` with real stat values. Rage Spiral's `+11% to Chaos Resistance` was stored that way despite being the Amethyst Ring's implicit. Builds now recovers it as the implicit using the supplied item base's implicit definition and resolves other missing modifier text from Maxroll's bundled stat definitions instead of dropping it. Hypnotic Essence's `3% increased Damage with Ambushing Skills` is restored the same way.
+- **Raw item imports improved too:** Maxroll raw item text now includes these recovered lines, and the shipped Maxroll metadata records each base's implicit modifier ids.
+
 ## Status: 1.0.1252
 
 Released 2026-12-26.

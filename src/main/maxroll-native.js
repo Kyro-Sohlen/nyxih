@@ -91,6 +91,48 @@ function modDescriptions(item, category) {
   return rows;
 }
 
+/** True when every range placeholder in a Maxroll definition contains the item's supplied value. */
+function modTextMatchesValues(id, definition, values) {
+  const keys = Object.keys(values || {}).filter((key) => values[key] !== undefined);
+  if (!definition?.text || !Array.isArray(definition.stats)) return false;
+  if (!keys.length || keys.some((key) => !definition.stats.includes(key))) return false;
+  if (definition.stats.length !== keys.length) return false;
+  let index = 0;
+  let ranges = 0;
+  for (const match of definition.text.matchAll(/\((-?\d+(?:\.\d+)?)\s*-\s*(-?\d+(?:\.\d+)?)\)/g)) {
+    const stat = definition.stats[index];
+    const value = Number(values[stat]);
+    if (!Number.isFinite(value) || value < Number(match[1]) || value > Number(match[2])) return false;
+    index += 1;
+    ranges += 1;
+  }
+  return ranges > 0 && index === definition.stats.length;
+}
+
+/** Recover display text for an unresolved planner stat instead of dropping it. */
+function unresolvedStatText(values) {
+  const keys = Object.keys(values || {}).filter((key) => values[key] !== undefined);
+  if (!keys.length || keys.every((key) => key === 'dummy_stat_display_nothing')) return '';
+  for (const [id, definition] of Object.entries(gameData().mods)) {
+    if (!modTextMatchesValues(id, definition, values)) continue;
+    const text = modText(id, values);
+    if (text) return text;
+  }
+  return '';
+}
+
+/** Maxroll sometimes records an unresolved base implicit in explicit mods. */
+function recoverBaseImplicit(item, values) {
+  const implicitIds = gameData().bases?.[item?.base]?.implicits || [];
+  for (const id of implicitIds) {
+    const definition = gameData().mods[id];
+    if (!modTextMatchesValues(id, definition, values)) continue;
+    const text = modText(id, values);
+    if (text) return text;
+  }
+  return '';
+}
+
 const MAXROLL_CLASS_BY_FOLDER = {
   Daggers: 'dagger',
   Bows: 'bow',
@@ -182,13 +224,25 @@ function maxrollItemMetadata(item) {
   stats.push(...maxrollDefenceStats(item));
   if (Number.isFinite(Number(item.ilvl))) stats.push({ name: 'Item Level', value: String(Number(item.ilvl)) });
   if (!stats.length && !Object.keys(item.mods || {}).length) return null;
+  const implicitDescriptions = modDescriptions(item, 'implicit');
+  const explicitDescriptions = ['explicit', 'crafted', 'fractured', 'desecrated', 'enchant', 'rune']
+    .flatMap((category) => modDescriptions(item, category));
+  for (const [modId, values] of Object.entries(item.mods?.explicit || {})) {
+    if (gameData().mods[modId]) continue;
+    const implicitText = recoverBaseImplicit(item, values);
+    if (implicitText) {
+      implicitDescriptions.push({ description: implicitText, modifiers: ['implicit'] });
+      continue;
+    }
+    const text = unresolvedStatText(values);
+    if (text) explicitDescriptions.push({ description: text, modifiers: [] });
+  }
   return {
     itemClassSlug: maxrollClassSlug(item),
     stats,
     requirements: [],
-    implicitDescriptions: modDescriptions(item, 'implicit'),
-    explicitDescriptions: ['explicit', 'crafted', 'fractured', 'desecrated', 'enchant', 'rune']
-      .flatMap((category) => modDescriptions(item, category))
+    implicitDescriptions,
+    explicitDescriptions
   };
 }
 
@@ -206,11 +260,13 @@ function itemText(item) {
     item.rarity === 'unique'
       ? item.name || uniqueName(item.unique) || baseName
       : item.name || baseName;
-  const implicit = modsCategory(item, 'implicit');
-  const body = [];
-  for (const category of ['explicit', 'crafted', 'fractured', 'desecrated', 'enchant', 'rune']) {
-    body.push(...modsCategory(item, category));
-  }
+  const metadata = maxrollItemMetadata(item);
+  const implicit = metadata
+    ? metadata.implicitDescriptions.map((entry) => entry.description)
+    : modsCategory(item, 'implicit');
+  const body = metadata
+    ? metadata.explicitDescriptions.map((entry) => entry.description)
+    : ['explicit', 'crafted', 'fractured', 'desecrated', 'enchant', 'rune'].flatMap((category) => modsCategory(item, category));
   const lines = [`Rarity: ${rarity}`, name, baseName];
   if (Number.isFinite(Number(item.ilvl))) lines.push(`Item Level: ${Number(item.ilvl)}`);
   if (Number.isFinite(Number(item.quality)) && Number(item.quality) > 0) {

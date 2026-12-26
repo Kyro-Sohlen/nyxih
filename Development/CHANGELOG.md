@@ -1,5 +1,12 @@
 # Changelog
 
+## Release 1.0.1253 — Recover Maxroll unresolved implicit/explicit modifier stats
+
+- **User screenshot of Rage Spiral Amethyst Ring:** after 1.0.1252 its implicit was missing. Live Maxroll item 50 has `stats.implicit:{}` but `__missing_explicit__1419__: {base_chaos_damage_resistance_%:11}`; base `FourRing6` has implicit `RingImplicitChaosResistance1` with +(7-13)% Chaos Resistance. So the value is present but Maxroll misclassified it as unresolved explicit. New `recoverBaseImplicit` matches the supplied base's implicit ids and actual supplied value; preview now shows **+11% to Chaos Resistance** as implicit. Another copy item79 had implicit13 directly.
+- **Also recovered:** Hypnotic Essence's unresolved explicit `ambushing_skill_damage_+%:3` now renders **3% increased Damage with Ambushing Skills** via `unresolvedStatText` (exact stat key/range match in Maxroll's bundled mod metadata). Mechanic-only dummy entries skipped. Unresolved entries no longer silently vanish.
+- **Data/build:** `scripts/build-poe2-maxroll-game-meta.mjs` now records each base's `implicits` ids; regenerated `data/poe2/maxroll-game-meta.json` (5500 bases, 3,286,116 bytes). `maxroll-native.js` helpers `modTextMatchesValues`, `unresolvedStatText`, `recoverBaseImplicit`; `maxrollItemMetadata` adds recovered implicit/explicit rows; `itemText` uses same descriptions so raw XML includes them. No changed preview outside Maxroll; no estimates.
+- **Verification so far:** focused Maxroll/build preview tests 15/15 (including RageSpiral implicit +11 and Hypnotic explicit 3% Ambushing). Full gates/source smoke/CI/installed smoke pending.
+
 ## Release 1.0.1252 — Authoritative armor in Maxroll previews; complete PoB-family modifiers
 
 - **User report with Doom Skin / Grim Coil screenshots:** after 1.0.1251 removed local estimates, a Maxroll-imported body armour lost its Evasion/Energy Shield rows. Root: `maxroll-native.js` read only simplified item text; Maxroll's planner JSON actually supplies structured `properties` (base defence), `stats` (all local modifiers including rune), `mods`, `quality` and `ilvl`.

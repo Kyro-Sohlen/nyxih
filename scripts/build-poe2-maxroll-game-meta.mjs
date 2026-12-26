@@ -15,7 +15,9 @@ const read = (file) => JSON.parse(fs.readFileSync(path.join(game, file), 'utf8')
 const baseItems = read('base_items.min.json');
 const bases = {};
 for (const [id, entry] of Object.entries(baseItems)) {
-  if (entry?.name) bases[id] = { name: String(entry.name) };
+  if (!entry?.name) continue;
+  const implicitIds = Array.isArray(entry.implicits) ? entry.implicits.map(String) : [];
+  bases[id] = { name: String(entry.name), ...(implicitIds.length ? { implicits: implicitIds } : {}) };
 }
 
 const gameMods = read('mods.min.json');

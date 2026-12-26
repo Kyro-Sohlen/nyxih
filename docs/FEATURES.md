@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1252 (2026-12-26)
+**Status:** current as of 1.0.1253 (2026-12-26)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1253 highlights (2026-12-26)
+
+- **Rage Spiral / Amethyst Ring implicit:** Maxroll item 50 has `stats.implicit:{}` but `stats.explicit.base_chaos_damage_resistance_%:11` under `__missing_explicit__1419__`. Its base `Metadata/Items/Rings/FourRing6` has implicit `RingImplicitChaosResistance1` (range7-13); recovery uses the supplied base identity and supplied value to restore **+11% to Chaos Resistance** as `.ggg-mods` implicit rather than dropping it. For comparison item79 already had implicit13 directly. This is matching actual source data, not inventing.
+- **Recovery, not omission:** `maxroll-game-meta.json` now includes each base's implicit mod ids (builder regenerated, 5500 bases). `maxroll-native.js` `modTextMatchesValues`, `unresolvedStatText`, `recoverBaseImplicit` resolve unresolved Maxroll `__missing_explicit__*` entries: an unresolved stat matching the base implicit becomes an implicit row; otherwise its text is recovered from Maxroll's bundled stat definition/range and shown as explicit. Hypnotic Essence recovers `3% increased Damage with Ambushing Skills`; dummy mechanic stats skipped. `itemText` also uses the recovered descriptions so raw XML has them.
 
 ## 1.0.1252 highlights (2026-12-26)
 

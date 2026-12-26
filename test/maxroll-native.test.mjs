@@ -6,7 +6,7 @@ import { DOMParser } from '@xmldom/xmldom';
 globalThis.DOMParser = DOMParser;
 const require = createRequire(import.meta.url);
 const { parsePobBuild } = await import('../src/renderer/js/pob-parser.js');
-const { convertMaxrollPlanner, maxrollDefenceStats } = require('../src/main/maxroll-native.js');
+const { convertMaxrollPlanner, maxrollDefenceStats, maxrollItemMetadata } = require('../src/main/maxroll-native.js');
 const { parseMaxrollPlannerUrl, extractMobalyticsGuideNotes } = require('../src/main/pob.js');
 
 const text = (value) => ({ type: 'text', text: value });
@@ -149,4 +149,31 @@ test('Maxroll planner conversion attaches source-backed equipment metadata for p
     { name: 'Energy Shield', value: '295' },
     { name: 'Item Level', value: '81' }
   ]);
+});
+
+test('Maxroll unresolved stat records are recovered as real implicit/explicit lines instead of dropped', () => {
+  const ring = maxrollItemMetadata({
+    base: 'Metadata/Items/Rings/FourRing6',
+    rarity: 'rare', ilvl: 83, quality: 0, name: 'Rage Spiral',
+    properties: {}, stats: { implicit: {}, explicit: { 'base_chaos_damage_resistance_%': 11 } },
+    mods: {
+      implicit: {},
+      explicit: { __missing_explicit__1419__: { 'base_chaos_damage_resistance_%': 11 } }
+    }
+  });
+  assert.deepEqual(ring.implicitDescriptions, [
+    { description: '+11% to Chaos Resistance', modifiers: ['implicit'] }
+  ]);
+  assert.equal(ring.explicitDescriptions.some((entry) => entry.description.includes('11%')), false);
+
+  const jewel = maxrollItemMetadata({
+    base: 'Metadata/Items/Jewels/JewelRadiusDex',
+    rarity: 'rare', ilvl: 80, quality: 0,
+    properties: {}, stats: { implicit: { local_jewel_effect_base_radius: 1000 }, explicit: { 'ambushing_skill_damage_+%': 3 } },
+    mods: {
+      implicit: {},
+      explicit: { __missing_explicit__4848__: { 'ambushing_skill_damage_+%': 3 } }
+    }
+  });
+  assert.match(jewel.explicitDescriptions.map((entry) => entry.description).join('\n'), /3% increased Damage with Ambushing Skills/);
 });
