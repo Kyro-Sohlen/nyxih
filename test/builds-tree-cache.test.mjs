@@ -43,3 +43,18 @@ test('weapon-set nodes use tinted active-frame sprites with thin connector paths
   assert.match(source, /ctx\.lineWidth = 0\.46;/);
   assert.match(source, /ctx\.shadowBlur = 1\.15;/);
 });
+
+test('inactive-tab tree/item resources are released and closing Builds destroys its renderer', () => {
+  const main = fs.readFileSync(new URL('../src/main/main.js', import.meta.url), 'utf8');
+  assert.match(source, /function releaseTreeArtMemory\(\)/);
+  assert.match(source, /canvas\.width = 1;\s*\n\s*canvas\.height = 1;/);
+  assert.match(source, /treeWorldCaches\.clear\(\);/);
+  assert.match(source, /runtime\.worldCache = null;\s*\n\s*runtime\.sceneCache = null;/);
+  assert.match(source, /treeRuntime = null;\s*\n\s*treeDrag = null;/);
+  assert.match(source, /if \(state\.tab !== 'tree'\) releaseTreeArtMemory\(\);/);
+  assert.match(source, /treeImageCache\.clear\(\);[\s\S]{0,120}treeArtReadyKey = '';/);
+  assert.match(source, /if \(state\.tab !== 'items'\) \{[\s\S]{0,120}artIconCache\.clear\(\);[\s\S]{0,100}gemInfoCache\.clear\(\);/);
+  const close = main.slice(main.indexOf('function closeBuildsWindow() {'), main.indexOf('async function openMarketFavorites()', main.indexOf('function closeBuildsWindow() {')));
+  assert.match(close, /buildsWindow\.destroy\(\);/);
+  assert.doesNotMatch(close, /buildsWindow\.hide\(\)/);
+});

@@ -889,6 +889,7 @@ async function hydrateArtIcons(build) {
     for (const [key] of missing) artIconCache.set(key, null);
   } finally {
     for (const [key] of missing) artIconPending.delete(key);
+    if (state.tab !== 'items' && !artIconPending.size) artIconCache.clear();
     // Icon keys are global (game + rarity + name/base). A previous build's
     // in-flight response can still be the one that fills the current build's
     // cache after a quick selection/import, so redraw the current window rather
@@ -981,6 +982,7 @@ function hydrateGemInfo(build) {
     } finally {
       gemInfoPending.delete(game);
       if (selectedBuild()?.data?.game === game && state.tab === 'items') renderMain();
+      else if (state.tab !== 'items' && !gemInfoPending.size) gemInfoCache.clear();
     }
   })();
   gemInfoPending.set(game, task);
@@ -1114,7 +1116,7 @@ function hydrateTreeData(build, treeVersion = String(currentTreeSpec(build?.data
         } else {
           renderMain();
         }
-      }
+      } else if (state.tab !== 'tree') releaseTreeArtMemory();
     }
   })();
   treeDataPending.set(cacheKey, task);
@@ -1374,6 +1376,7 @@ function hydrateTreeArt(build) {
     } finally {
       treeArtLoading.delete(key);
       if (selectedBuild() && treeArtKey(selectedBuild()) === key && state.tab === 'tree') renderMain();
+      else if (state.tab !== 'tree') releaseTreeArtMemory();
     }
   })();
 }
@@ -2993,6 +2996,59 @@ function scheduleTreeArtRefresh(delay = 110) {
   }, delay);
 }
 
+function releaseTreeArtMemory() {
+  if (treeArtRefreshTimer) {
+    clearTimeout(treeArtRefreshTimer);
+    treeArtRefreshTimer = null;
+  }
+  const released = new Set();
+  const releaseCanvas = (canvas) => {
+    if (!canvas || released.has(canvas)) return;
+    released.add(canvas);
+    // Setting either dimension resets the backing store. Explicitly shrink
+    // large canvases so hiding Builds/leaving the tree does not retain their
+    // CPU/GPU raster memory until a GC that may not run while idle.
+    canvas.width = 1;
+    canvas.height = 1;
+  };
+  for (const world of treeWorldCaches.values()) releaseCanvas(world?.canvas);
+  treeWorldCaches.clear();
+  const runtime = treeRuntime;
+  if (runtime) {
+    try {
+      runtime.resizeObserver?.disconnect?.();
+    } catch {
+      /* window is being hidden; observer cleanup is best effort */
+    }
+    releaseCanvas(runtime.worldCache?.canvas);
+    releaseCanvas(runtime.sceneCache?.canvas);
+    const canvas = runtime.canvas;
+    if (canvas) {
+      releaseCanvas(canvas);
+      canvas.dataset.memoryReleased = '1';
+    }
+    runtime.worldCache = null;
+    runtime.sceneCache = null;
+  }
+  // Once the in-flight loaders are done too, drop the decoded image sheets and
+  // parsed tree maps. They are only needed while the tree view itself is live;
+  // reopening the tab loads them again on demand.
+  if (!treeArtLoading.size && !treeDataPending.size && !treeArtManifestPending.size) {
+    treeImageCache.clear();
+    treeImagePromises.clear();
+    treeArtManifests.clear();
+    treeDataCache.clear();
+    treeArtReadyKey = '';
+  }
+  treeRuntime = null;
+  treeDrag = null;
+  if (released.size) {
+    document.documentElement.dataset.treeArtReleases = String(
+      (Number(document.documentElement.dataset.treeArtReleases) || 0) + 1
+    );
+  }
+}
+
 function drawTreeArtPreview() {
   const runtime = treeRuntime;
   const cached = runtime?.sceneCache;
@@ -3946,6 +4002,14 @@ function renderTabs(data) {
 }
 
 function renderMain() {
+  // The tree worlds are huge pre-rendered canvases. Leave them allocated only
+  // while the tree is actually on screen; tab switches and window hide free
+  // them explicitly (reopening the tree rebuilds from the kept art sources).
+  if (state.tab !== 'tree') releaseTreeArtMemory();
+  if (state.tab !== 'items') {
+    if (!artIconPending.size) artIconCache.clear();
+    if (!gemInfoPending.size) gemInfoCache.clear();
+  }
   const host = byId('pb-main');
   hideArtTip();
   const build = selectedBuild();

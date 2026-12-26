@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1267
+
+Released 2026-12-26.
+
+- **Builds unloads what it isn’t using:** switching away from the passive-tree tab immediately clears its full-tree raster, viewport snapshot and visible canvas (shrinking them to1×1), plus decoded tree artwork and parsed tree maps once pending loads finish. Returning to Tree reloads them on demand.
+- **Leaving Items/Gems unloads their caches:** item icon URLs and gem metadata caches are cleared when that tab is inactive, with the same in-flight-load guard.
+- **Closing Builds releases the renderer itself:** Builds used to be hidden for fast reopening, so its hidden renderer kept holding the large canvases and page state — this is why memory stayed high with “nothing open”. `closeBuildsWindow` now destroys the window, and reopening creates a fresh one. Smoke measured private memory across the app drop from1688 MB to1519 MB (**169 MB released**) after closing Builds while many other smoke windows were open; Builds reopened and rebuilt the tree successfully. Source smoke also verified the window was destroyed and that clearing/reloading the tree works;0 renderer errors.
+
 ## Status: 1.0.1266
 
 Released 2026-12-26.

@@ -4934,7 +4934,10 @@ async function openBuildsWindow() {
 
 function closeBuildsWindow() {
   if (!buildsWindow || buildsWindow.isDestroyed()) return;
-  buildsWindow.hide();
+  // Builds owns large canvas/page caches and is only needed while visible.
+  // Destroy it on close (instead of hiding it) so its renderer and GPU
+  // resources are actually released; reopening creates a fresh window.
+  buildsWindow.destroy();
   overlay.releaseHostFocus();
   if (gameRunning) {
     void returnFocusToGame();
@@ -6778,6 +6781,8 @@ let searchCardLightOk = false;
   let accountViewOk = false;
 let warAtlasOk = false;
     let buildsSmokeOk = false;
+    let buildsTreeReopenOk = false;
+    let buildsTreeReleaseOk = false;
     let buildsHotkeyOpened = false;
     let buildsHotkeyHidden = false;
 let rapidBuySmokeOk = false;
@@ -10668,6 +10673,33 @@ let priceTrapOk = false;
         const buildsNotes = await buildsWindow.webContents.executeJavaScript(`({
           text: document.querySelector('.pb-notes')?.textContent || ''
         })`);
+        // Switching away from the tree tab must release the large canvases;
+        // switching back must rebuild the tree cleanly.
+        await buildsWindow.webContents.executeJavaScript(
+          "document.querySelector('[data-build-tab=\"tree\"]')?.click(); true"
+        );
+        let buildsTreeReopened = null;
+        const reopenStarted = Date.now();
+        while (Date.now() - reopenStarted < 9000) {
+          try {
+            buildsTreeReopened = await buildsWindow.webContents.executeJavaScript(`({
+              width: Number(document.getElementById('pb-tree-art')?.dataset.worldWidth || 0),
+              pixels: Number(document.getElementById('pb-tree-art')?.dataset.worldPixels || 0),
+              releases: Number(document.documentElement.dataset.treeArtReleases || 0)
+            })`);
+            if (buildsTreeReopened.width > 5000 && buildsTreeReopened.pixels > 20_000_000) break;
+          } catch {
+            buildsTreeReopened = null;
+          }
+          await wait(100);
+        }
+        buildsTreeReopenOk = Boolean(
+          buildsTreeReopened &&
+          buildsTreeReopened.width > 5000 &&
+          buildsTreeReopened.pixels > 20_000_000 &&
+          buildsTreeReopened.releases >= 1
+        );
+        console.log('SMOKE_BUILDS_TREE_REOPEN', { buildsTreeReopenOk, buildsTreeReopened });
         buildsSmokeOk =
           buildsInitial.title === 'Shadow · Cluster Trap' &&
           buildsInitial.items === 6 &&
@@ -10824,8 +10856,23 @@ let priceTrapOk = false;
           /* restoring an optional pre-smoke build library must not fail smoke */
         }
       }
+      const metricsPrivateBytes = () =>
+        app.getAppMetrics().reduce(
+          (sum, metric) => sum + Number(metric.memory?.privateBytes || metric.memory?.workingSetSize || 0),
+          0
+        );
+      const buildsMemoryBeforeClose = metricsPrivateBytes();
       closeBuildsWindow();
-      await wait(300);
+      await wait(900);
+      const buildsMemoryAfterClose = metricsPrivateBytes();
+      console.log('SMOKE_BUILDS_MEMORY_RELEASE', {
+        beforeMB: Math.round(buildsMemoryBeforeClose / 1024),
+        afterMB: Math.round(buildsMemoryAfterClose / 1024),
+        releasedMB: Math.round((buildsMemoryBeforeClose - buildsMemoryAfterClose) / 1024)
+      });
+      buildsTreeReleaseOk = !buildsWindow || buildsWindow.isDestroyed();
+      console.log('SMOKE_BUILDS_WINDOW_DESTROYED', { buildsTreeReleaseOk });
+      buildsSmokeOk = buildsSmokeOk && buildsTreeReopenOk && buildsTreeReleaseOk;
     }
     if (savedBuildLibrary) {
       try {
@@ -12912,6 +12959,8 @@ let priceTrapOk = false;
       accountViewOk,
       warAtlasOk,
       buildsSmokeOk,
+      buildsTreeReopenOk,
+      buildsTreeReleaseOk,
       rapidBuySmokeOk,
       servicesLogoOk,
       servicesUnlinkedOk,

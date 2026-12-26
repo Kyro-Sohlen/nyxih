@@ -1,5 +1,13 @@
 # Changelog
 
+## Release 1.0.1267 — Builds unloads inactive caches and destroys its window on close
+
+- **Reported:** Task Manager showed Electron using ~622 MB with nothing open after1.0.1266. Root cause: `closeBuildsWindow()` only called `buildsWindow.hide()`. The hidden Builds renderer therefore kept the32M-pixel tree bitmap (~128 MB), crisp viewport snapshot, visible canvas and decoded artwork alive. Canvas2D GPU/CPU copies made the retained cost even larger.
+- **Close now unloads the whole renderer:** `closeBuildsWindow()` calls `buildsWindow.destroy()` instead of hide. Reopening creates a fresh window; no hidden Builds renderer/GPU resources remain. Smoke verifies `buildsTreeReleaseOk:true` (window destroyed). `app.getAppMetrics()` summed private memory dropped **1688 MB→1519 MB =169 MB released** when Builds closed during the full smoke session (other smoke windows remained open; baseline Electron/main/GPU/other windows is not zero).
+- **Tab-scoped unloading inside Builds:** new `releaseTreeArtMemory` shrinks the world canvas, viewport snapshot and visible canvas to1×1, clears `treeWorldCaches`, cancels refresh timers, disconnects resize observer and nulls tree runtime/drag state. If no loaders are pending it also clears tree image cache/promises, art manifests, parsed tree data cache and ready key. Called whenever `renderMain` is not showing Tree, and from hydration finally blocks if the user left while loading. Reopening Tree reloads data/artwork on demand — smoke switched to Notes (release1), returned to Tree (reloaded and rebuilt31,804,290px world, `buildsTreeReopenOk:true`), then closed.
+- **Other tab caches:** leaving Items/Gems clears `artIconCache` and `gemInfoCache` when no respective request is in flight; pending hydrate finally blocks clear them if the tab changed. Tree images/item icons are local data reloaded on demand, so no network regression.
+- **Tests:** extended `test/builds-tree-cache.test.mjs`: release helper shrinks canvases, clears worlds/tree data/images, inactive tab condition and item/gem cache clear, and main close path uses destroy not hide. Full suite890 expected. Source smoke: Builds reopen/release booleans true, measured memory drop169MB,0 renderer errors; overall still stops at known active-game lens-focus flake. Installed smoke/CI/assets recorded after release.
+
 ## Release 1.0.1266 — Builds tree: sharper full-tree cache, smooth high-zoom panning, subtle weapon-set frames
 
 - **Reported:** zoomed-out tree looked soft; after zooming in, dragging was laggy and showed viewport-only patches while new areas rendered; weapon-set rings were huge glowing circles that overlapped.

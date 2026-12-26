@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1266 (2026-12-26)
+**Status:** current as of 1.0.1267 (2026-12-26)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1267 highlights (2026-12-26)
+
+- **Idle memory fix:** `closeBuildsWindow()` now calls `buildsWindow.destroy()` rather than `.hide()`. The prior hidden renderer retained the 32M tree world bitmap, viewport snapshot/scene canvas and page caches, explaining high memory when no Builds UI was visible.
+- **Tab-scoped release:** `releaseTreeArtMemory` resets the full-tree world canvas, crisp viewport snapshot and visible canvas to1×1, clears `treeWorldCaches`, disconnects observers, clears refresh timers and nulls runtime. When no tree/image loaders are pending it also clears `treeImageCache`, `treeImagePromises`, `treeArtManifests`, `treeDataCache` and `treeArtReadyKey`. Leaving Tree calls it; A pending hydration that finishes after leaving also calls it. Reopening Tree reloads manifests/images/maps on demand and rebuilds the world bitmap. Item tab caches `artIconCache`/`gemInfoCache` also clear when Items/Gems becomes inactive and no loader is pending.
+- **Smoke proof:** tab switch releases, Tree tab relinks/reloads successfully (`buildsTreeReopenOk:true`, world rebuilt31804290px). After closing, builds window is destroyed (`buildsTreeReleaseOk:true`), not queryable/hidden. `app.getAppMetrics().memory` private sum dropped from1688MB to1519MB (169MB released) in the full smoke session. No renderer errors.
 
 ## 1.0.1266 highlights (2026-12-26)
 
