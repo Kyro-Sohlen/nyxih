@@ -4,7 +4,8 @@
 
 - **User screenshot:** Price Check displayed `Total DPS (353.1041379310345)` and `Phys. DPS (67.92413793103448)`. These labels come from `filter.rollText` produced by `src/main/trade/client.js`; EE2 property rows passed raw computed floats through `String(value)`.
 - **Fix:** added `concisePropertyRoll(value)` (two-decimal display, trim trailing zeros) and used it for `rollText` in both `poe2PropertyFilterRows` and PoE1 `propertyFilterRows`. Underlying `roll`, `min`, `max` remain unchanged. Repro via existing simple rare bow: roll104.39999999999999 → display104.4; 86.39999999999999 →86.4; 1.2→1.2; 5→5%. This applies to Total/Phys/Ele DPS and other computed weapon/property rolls; helps DPS view without changing search values.
-- **Verification so far:** focused weapon-defaults + price-defaults 32/32 including new regression. Full gates/smoke/CI/installed smoke pending.
+- **Verification:** focused weapon-defaults + price-defaults 32/32 including new regression; full suite **868/868**, overlay audit, data validation, diff clean. Source smoke `SMOKE_OK` (0 renderer errors, price 211/63 ms; library saved3/restored3); installed smoke `SMOKE_OK` (97 captures, 0 renderer errors, price 243/62 ms; library saved3/restored3). Snapshot restored. Installed 1.0.1256 verified with the simple PoE2 rare bow reproducing `104.4 | 18 | 86.4 | 1.2 | 5%` and two concise-roll call sites.
+- **Release record:** release commit **`a5c371c7`**; tag **`v1.0.1256`**; CI run [51952735058](https://github.com/Kyro-Sohlen/nyxih/actions/runs/51952735058) succeeded; <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1256>. Assets: setup **192,467,519 bytes** SHA-512 `SGCraMCCRSJZFvaX35m1TF6lCQwXtErSvlwZSKaz5Q+5DvWjg81UMvtoHWlevOk4bBNusXsLm1djpbHStjJLdw==` (matches latest.yml), portable **174,992,979 bytes**, blockmap **201,980**, latest.yml 348. Player-facing notes published.
 
 ## Release 1.0.1255 — Correct Maxroll fixed-point values and modifier template matching
 
