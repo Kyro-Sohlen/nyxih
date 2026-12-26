@@ -122,7 +122,7 @@ const { toggleSearchWindow } = require('./search-window-bounds');
 const { registerIpc } = require('./ipc');
 const { createWarAtlasClient } = require('./war-atlas');
 const searchService = require('./trade/search-service');
-const { warmPriceData, getLeagues, resolveLeague } = require('./trade/client');
+const { getLeagues, resolveLeague } = require('./trade/client');
 const {
   fetchAccountCharacters,
   mapSiteCacheCharacters,
@@ -274,13 +274,14 @@ let rapidBuyWindow = null;
 let rapidBuyState = null;
 
 // Hidden secondary windows keep a full Chromium renderer alive. Most panels
-// are hidden (not destroyed) when closed so they can reopen quickly; reap them
-// after a quiet period so a long-running session does not accumulate renderers.
+// may be hidden briefly by their own flow; destroy them almost immediately so
+// an idle session does not retain Chromium renderer/GPU memory. Core windows
+// (companion/lens), active logins and live searches remain protected below.
 const hiddenWindowSince = new WeakMap();
 const hiddenWindowHooked = new WeakSet();
-const HIDDEN_REAP_FAST_MS = 5 * 60 * 1000;
-const HIDDEN_REAP_FORM_MS = 20 * 60 * 1000;
-const HIDDEN_REAP_AUTH_MS = 2 * 60 * 1000;
+const HIDDEN_REAP_FAST_MS = 1000;
+const HIDDEN_REAP_FORM_MS = 1500;
+const HIDDEN_REAP_AUTH_MS = 3000;
 let hiddenWindowReaper = null;
 
 let nativeGameOwnerHwnd = '';
@@ -288,7 +289,6 @@ let nativeOwnershipTimer = null;
 let nativeOwnershipPaused = false;
 let overlayHostEnabled = false;
 const nativeOwnerWarnings = new Set();
-let keeperWindow = null;
 
 function windowHwndString(win) {
   try {
@@ -1706,59 +1706,6 @@ function ensureCoreWindows() {
   applyNativeThemeBackgrounds();
 }
 
-let priceWarmupScheduled = false;
-
-/**
- * Warm the price-check data in the background once the app is idle. The very
- * first hotkey after launch used to pay for SQLite matrix setup and any stale
- * trade stats/items download, which made it take several seconds.
- */
-function schedulePriceWarmup(delay = 2500) {
-  if (SMOKE || priceWarmupScheduled) return;
-  priceWarmupScheduled = true;
-  const timer = setTimeout(() => {
-    const game = settingsStore.get().gameProfile || 'poe2';
-    const cacheDir = path.join(app.getPath('userData'), 'cache');
-    const started = Date.now();
-    // Metadata only: pre-creating the price window here competed with the first
-    // Companion paint on cold launches, making the UI look unloaded for seconds.
-    Promise.allSettled([
-      warmPriceData({ game, cacheDir }),
-      searchService.loadMeta(game),
-      searchService.leagues(game)
-    ]).then((results) => {
-      writeHotkeyDebug({
-        event: 'price-warmup',
-        ms: Date.now() - started,
-        price: results[0].status,
-        meta: results[1].status,
-        leagues: results[2].status
-      });
-      // Create the hidden price window after data warm-up and first paint have
-      // settled. The first Alt+D then opens an already-loaded renderer instead
-      // of paying window creation + HTML/JS boot; scheduling it here (rather
-      // than during the initial 600 ms warm-up) keeps cold Companion paint clear.
-      schedulePriceWindowWarmup(4000);
-    });
-  }, delay);
-  timer.unref?.();
-}
-
-let priceWindowWarmupScheduled = false;
-
-function schedulePriceWindowWarmup(delay = 4000) {
-  if (SMOKE || priceWindowWarmupScheduled) return;
-  if (priceWindow && !priceWindow.isDestroyed()) return;
-  priceWindowWarmupScheduled = true;
-  const timer = setTimeout(() => {
-    if (priceWindow && !priceWindow.isDestroyed()) return;
-    void ensurePriceWindow()
-      .then(() => ensureNativeOwnership(priceWindow).catch(() => false))
-      .catch(() => {});
-  }, delay);
-  timer.unref?.();
-}
-
 function ensureTasksWindow() {  if (tasksWindow && !tasksWindow.isDestroyed()) return tasksWindow;
   tasksWindow = createTasksWindow({
     preloadPath: PRELOAD,
@@ -2132,6 +2079,7 @@ function hookHiddenWindow(win) {
   hiddenWindowHooked.add(win);
   win.on('show', () => hiddenWindowSince.delete(win));
   win.on('hide', () => hiddenWindowSince.set(win, Date.now()));
+  if (!win.isVisible()) hiddenWindowSince.set(win, Date.now());
 }
 
 function sweepHiddenWindows() {
@@ -2139,6 +2087,11 @@ function sweepHiddenWindows() {
   const now = Date.now();
   const liveActive = liveSearch.getState().length > 0;
   const candidates = [
+    // The full Companion and the lens are recreated on demand by
+    // showCompanion()/revealLens(). In mini mode the guide helper is the
+    // visible surface and the full Companion renderer is idle, so reap it too.
+    ['companion', companionWindow, HIDDEN_REAP_FAST_MS, null],
+    ['icon', iconWindow, HIDDEN_REAP_FAST_MS, null],
     ['price', priceWindow, HIDDEN_REAP_FAST_MS, null],
     ['search', searchWindow, HIDDEN_REAP_FORM_MS, () => !liveActive],
     ['market', marketWindow, HIDDEN_REAP_FAST_MS, null],
@@ -2165,7 +2118,7 @@ function sweepHiddenWindows() {
     }
     reapHiddenWindow(win, name, now, delay);
   }
-  for (const win of [keeperWindow, companionWindow, iconWindow, incomingRequestWindow, tradeLoginWindow]) {
+  for (const win of [incomingRequestWindow, tradeLoginWindow]) {
     if (win) known.add(win);
   }
   // Normal sign-in windows are closed when the login settles; a hidden
@@ -2188,7 +2141,7 @@ function sweepHiddenWindows() {
 
 function startHiddenWindowReaper() {
   if (SMOKE || hiddenWindowReaper) return;
-  hiddenWindowReaper = setInterval(sweepHiddenWindows, 60_000);
+  hiddenWindowReaper = setInterval(sweepHiddenWindows, 1000);
   hiddenWindowReaper.unref?.();
 }
 
@@ -2643,6 +2596,7 @@ function closeTradeLogin() {
   }
   if (tradeLoginWindow && !tradeLoginWindow.isDestroyed()) tradeLoginWindow.close();
   tradeLoginWindow = null;
+  scheduleGggSessionWindowClose();
 }
 
 function restoreAfterTradeLogin() {
@@ -2744,6 +2698,12 @@ async function flushGggSession() {
  * Account view refresh and Trade Search auth; it does not use Client.txt.
  */
 async function fetchGggAccountCharacters({ games = ['poe1', 'poe2'], refresh = false } = {}) {
+  gggAccountReadsInFlight += 1;
+  if (gggSessionCleanupTimer) {
+    clearTimeout(gggSessionCleanupTimer);
+    gggSessionCleanupTimer = null;
+  }
+  try {
   const unique = [...new Set((Array.isArray(games) ? games : [games]).map((game) => (game === 'poe1' ? 'poe1' : 'poe2')))];
   const results = [];
   for (const game of unique) {
@@ -2851,6 +2811,25 @@ async function fetchGggAccountCharacters({ games = ['poe1', 'poe2'], refresh = f
     errors: results.filter((result) => result.error).map((result) => ({ game: result.game, error: result.error })),
     source: 'ggg-site-session'
   };
+  } finally {
+    gggAccountReadsInFlight -= 1;
+    scheduleGggSessionWindowClose();
+  }
+}
+
+function scheduleGggSessionWindowClose() {
+  if (gggAccountReadsInFlight > 0) return;
+  if (gggSessionCleanupTimer) clearTimeout(gggSessionCleanupTimer);
+  // Hidden GGG reader windows are a fresh Chromium renderer. Close them as
+  // soon as an account read has finished; cookies live in the persistent
+  // default session and are unaffected, so the next read can recreate it.
+  gggSessionCleanupTimer = setTimeout(() => {
+    gggSessionCleanupTimer = null;
+    if (gggAccountReadsInFlight > 0) return;
+    if (tradeLoginWindow && !tradeLoginWindow.isDestroyed()) return;
+    gggSession.closeGggSessionWindows();
+  }, 750);
+  gggSessionCleanupTimer.unref?.();
 }
 
 async function tradeLoginSucceeded(game = tradeLoginGame) {
@@ -5537,6 +5516,8 @@ function shutdownCleanly() {
 }
 
 let quitRequested = false;
+let gggAccountReadsInFlight = 0;
+let gggSessionCleanupTimer = null;
 
 /** Tray/menu Exit: shutdown may race with game-owned windows; force exit as a fallback. */
 function quitNyxih(reason = 'tray', exitCode = 0) {
@@ -6446,18 +6427,6 @@ async function start() {
     mockPrice: SMOKE && !process.argv.includes('--live')
   });
 
-  // Unowned keeper window: game-owned panels can be destroyed with the game
-  // window; this keeps Nyxih's tray/hotkeys alive so the UI can be recreated on
-  // the next game launch.
-  keeperWindow = new BrowserWindow({
-    show: false,
-    width: 1,
-    height: 1,
-    skipTaskbar: true,
-    focusable: false,
-    webPreferences: { sandbox: true, contextIsolation: true }
-  });
-  keeperWindow.loadURL('about:blank').catch(() => {});
   ensureCompanionWindow();
 
   // Campaign tracking: Client.txt is watched for area/level lines, progress is per
@@ -6501,9 +6470,6 @@ async function start() {
   ensureLensPlacementMigration();
   ensureIconWindow();
   startHiddenWindowReaper();
-  // Start the metadata/league warm-up soon after the first paint so a price
-  // check or Trade Search opened shortly after launch does not wait for it.
-  schedulePriceWarmup(600);
   if (gameRunning && iconWindow && iconWindow.isVisible()) resolveLensGuideOverlap();
 
   if (!SMOKE) {
@@ -13157,10 +13123,9 @@ if (!app.requestSingleInstanceLock()) {
   });
 
   app.on('window-all-closed', () => {
-    // Game-owned panels are destroyed with the game window. The keeper window
-    // keeps the tray/hotkeys alive so they can be recreated on the next launch.
-    if (keeperWindow && !keeperWindow.isDestroyed()) return;
-    app.quit();
+    // Game-owned panels can disappear when the game window goes away. With no
+    // visible windows, stay alive for the tray/hotkeys and create panels on
+    // demand later; explicit Exit quits through quitNyxih().
   });
   app.on('will-quit', () => {
     globalShortcut.unregisterAll();

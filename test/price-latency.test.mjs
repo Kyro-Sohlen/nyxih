@@ -240,10 +240,11 @@ test('price popup shows the painted preview/result without a fixed readiness del
   assert.match(finallyBlock, /requestFit\(\{ immediate: true \}\)/);
 });
 
-test('price window warm-up hides creation cost and ownership overlaps the copy step', () => {
+test('price window is created on demand, with ownership overlapping the copy step', () => {
   const main = fs.readFileSync(new URL('../src/main/main.js', import.meta.url), 'utf8');
-  assert.match(main, /function schedulePriceWindowWarmup\(delay = 4000\)/);
-  assert.match(main, /schedulePriceWindowWarmup\(4000\)/);
+  assert.doesNotMatch(main, /schedulePriceWindowWarmup\(/);
+  assert.match(main, /async function openPriceCheck/);
+  assert.match(main.slice(main.indexOf('async function openPriceCheck')), /ensurePriceWindow\(\)/);
   const open = main.slice(main.indexOf('async function openPriceCheck'), main.indexOf('async function openSnipCheck'));
   const ownershipAt = open.indexOf('const ownershipReady');
   const copyAt = open.indexOf('copyHoveredItem(');

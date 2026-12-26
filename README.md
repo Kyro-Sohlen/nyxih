@@ -75,6 +75,15 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1268
+
+Released 2026-12-27.
+
+- **Startup no longer preloads things you aren’t using.** Removed the always-created blank keeper BrowserWindow, removed automatic price metadata warmup and its hidden Price Check window, and stopped the Companion boot from querying GGG login status. The hidden GGG reader is now closed ~750 ms after account reads complete (session cookies persist in the shared Electron session, so the next actual account/trade action reloads it).
+- **Hidden auxiliary windows are actually reaped:** hidden-window delay lowered from5/20/2 minutes to **1/1.5/3 seconds**, sweep runs every second, and hidden Companion/lens renderers join the candidates because both can be recreated on demand (`showCompanion`/`revealLens`). Visible Helper/lens are untouched.
+- **Measured cold launch:** before =9 processes (main,GPU,network+6 renderers),582 MB summed private memory,1.07 GB working set. After clean-snapshot normal source launch +20s =**4 processes** (main,GPU,network,visible Helper only), **325 MB private**, **501 MB working set**. Removed hidden index.html companion, hidden icon.html lens, hidden GGG/price/blank-keeper renderers. Further Electron main/GPU/visible-window floor remains.
+- **Builds 1.0.1267 behaviors retained:** closing Builds destroys its window; leaving its tabs frees tree canvases/images/tree data and item/gem caches.
+
 ## Status: 1.0.1267
 
 Released 2026-12-26.

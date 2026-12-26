@@ -1,10 +1,19 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1267 (2026-12-26)
+**Status:** current as of 1.0.1268 (2026-12-27)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1268 highlights (2026-12-27)
+
+- **Lazy startup:** removed `schedulePriceWarmup`/`schedulePriceWindowWarmup` and their call; no trade metadata/league preload or hidden Price Check renderer before use. `warmPriceData` import removed.
+- **No blank keeper:** removed `keeperWindow` BrowserWindow and references. `window-all-closed` now keeps the tray/hotkeys alive without a hidden renderer; explicit Exit still calls `quitNyxih`/app.quit.
+- **Hidden GGG readers are transient:** `fetchGggAccountCharacters` tracks reads, schedules `gggSession.closeGggSessionWindows()` 750ms after all reads finish and no visible login exists; cookies remain in defaultSession. Companion startup no longer calls `refreshGggAccount` (it runs when Account/Trade actually needs login status). `closeTradeLogin` also schedules reader cleanup.
+- **Immediate hidden reap:** `HIDDEN_REAP_FAST_MS=1000`, FORM=1500, AUTH=3000; sweep every1s; hook says hidden windows start timer immediately. Companion and icon are now candidates and recreated lazily on show. Protected only incoming popup/live-search/login windows.
+- **Cold-launch measurement (normal source run on clean snapshot, not smoke):** before9 processes/sumPrivate582MB/sumWS1.07GB → after20s4 processes/sumPrivate325MB/sumWS501MB. DevTools targets confirm only tasks.html(Helper) renderer; index.html companion, icon.html lens, GGG and price readers absent. 3 renderer processes removed; visible Helper is genuinely in use.
+- **Tests:** window-lifecycle now guards no keeper/warmup, fast reaper constants/1s timer, hidden companion/icon candidates, GGG read tracking/750ms close, no auto `refreshGggAccount` in app boot. price latency still verifies ownership overlaps copy. Preceding Builds memory release tests retained.
 
 ## 1.0.1267 highlights (2026-12-26)
 
