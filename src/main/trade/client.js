@@ -6859,38 +6859,6 @@ async function priceCheck({
       })
     : [];
   const propertyResolutions = resolutions.slice();
-  const poe2DefenceProps = item.defences || {};
-  const poe2WeaponProps = item.weapon || {};
-  const hasPoe2ParsedProperties =
-    ['armour', 'evasion', 'energyShield', 'ward', 'block'].some(
-      (key) => Number(poe2DefenceProps[key]) > 0
-    ) ||
-    (Array.isArray(poe2WeaponProps.physical) && poe2WeaponProps.physical.length > 0) ||
-    (Array.isArray(poe2WeaponProps.elemental) && poe2WeaponProps.elemental.length > 0) ||
-    Number(poe2WeaponProps.aps) > 0 ||
-    Number(poe2WeaponProps.crit) > 0;
-  // Local defence rolls are already baked into the armour/evasion/ES property
-  // values. Listing them again would double-count them and lets a low local
-  // percentage distort a high absolute defence roll.
-  resolutions = resolutions.filter(({ stat }) => {
-    if (!stat || !/\(Local\)/i.test(stat.text || '')) return true;
-    // Unique local defence lines are still searchable and are sometimes
-    // the only way to distinguish a high-roll copy. Keep them for uniques.
-    if (item.rarity === 'unique') return true;
-    // EE2 only removes these sources once filterItemProp has produced the
-    // corresponding property rows from parsed item property values. Synthetic
-    // or incomplete clipboards without property lines keep the stat row.
-    if (game === 'poe2' && !hasPoe2ParsedProperties) return true;
-    return !/(Armour|Evasion|Energy Shield|Ward)/i.test(stat.text);
-  });
-  if (game === 'poe2' && Number.isFinite(Number(item.defences?.spirit))) {
-    // The printed Spirit total is the property filter. Keeping the local
-    // "#% increased Spirit" roll as well would double-filter the same value.
-    resolutions = resolutions.filter(
-      ({ stat }) => !/^#% increased spirit$/i.test(String(stat?.text || ''))
-    );
-  }
-
   // A base implicit the trade stat table cannot express (e.g. Obsidian Dagger's
   // "Ambushing Hits with this weapon inflict Bleeding") is not "unfilterable":
   // it is guaranteed by the base type. Pin that base and report it separately
@@ -7055,28 +7023,6 @@ async function priceCheck({
       group.ee2SignedBounds = { ...vaalBounds };
     }
   }
-  if (game === 'poe2' && item.rarity === 'unique') {
-    const keepUniqueAugments = /^(?:Morior Invictus|Darkness Enthroned)$/i.test(
-      String(item.name || item.tradeName || '').trim()
-    );
-    grouped = grouped.filter((group) => {
-      if (
-        /^mageblood$/i.test(String(item.name || item.tradeName || '').trim()) &&
-        /^explicit\.stat_264262054(?:\||$)/.test(String(group.id || ''))
-      ) {
-        return true;
-      }
-      if (
-        !keepUniqueAugments &&
-        (group.rune ||
-          (group.mods || []).some((mod) => mod.type === 'rune' || mod.label === 'rune')) &&
-        !/^Destroys all Augment Sockets/i.test(String(group.text || ''))
-      ) {
-        return false;
-      }
-      return !ee2Poe2HiddenUniqueGroup(group, item);
-    });
-  }
   if (game === 'poe2') {
     const groupCategory = categoryFor(item.itemClass, item.visceraSlot, 'poe2') || '';
     if (groupCategory === 'map.waystone') {
@@ -7114,58 +7060,6 @@ async function priceCheck({
           zeroRange: true
         });
       }
-      grouped = grouped.filter((group) => {
-        if (group.id === 'pseudo.pseudo_number_of_affix_mods') return true;
-        return (group.mods || []).some((mod) => mod.type === 'desecrated');
-      });
-    } else {
-      const secondaryResistancePseudos = new Set([
-        'pseudo.pseudo_total_fire_resistance',
-        'pseudo.pseudo_total_cold_resistance',
-        'pseudo.pseudo_total_lightning_resistance',
-        'pseudo.pseudo_total_all_elemental_resistances'
-      ]);
-      if (!poe2TabletExact) {
-        grouped = grouped.filter((group) => !secondaryResistancePseudos.has(group.id));
-      }
-      // EE2 hides a lone rune/augment chaos-resistance pseudo row
-      // ("filters.hide_crafted_chaos"); it is only the socketed addition.
-      grouped = grouped.filter(
-        (group) =>
-          !(
-            group.id === 'pseudo.pseudo_total_chaos_resistance' &&
-            (group.mods || []).length === 1 &&
-            (group.mods || []).every(
-              (mod) =>
-                mod.type === 'rune' ||
-                mod.label === 'rune' ||
-                mod.type === 'augment' ||
-                mod.type === 'addedAugment'
-            )
-          )
-      );
-      if (ee2Poe2Preset(item) === 'pseudo') {
-        grouped = grouped.filter((group) => {
-          const mods = group.mods || [];
-          const allSkill = mods.length > 0 && mods.every((mod) => mod.type === 'skill');
-          if (allSkill && Number(group.roll) < 19) return false;
-          const allEnchant = mods.length > 0 && mods.every((mod) => mod.type === 'enchant');
-          if (
-            allEnchant &&
-            /Allocates\b/i.test(String(group.text || '')) &&
-            (groupCategory === 'accessory.amulet' || groupCategory === 'accessory.ring') &&
-            !item.corrupted &&
-            !item.mirrored &&
-            !item.sanctified
-          ) {
-            const highValue = mods.some((mod) =>
-              EE2_POE2_STAT_METADATA.highValueAnointmentWordings.includes(normalizeText(mod.text))
-            );
-            if (!highValue) return false;
-          }
-          return true;
-        });
-      }
     }
   }
   if (game === 'poe2' && ee2Poe2Preset(item) === 'exact') {
@@ -7180,48 +7074,10 @@ async function priceCheck({
     game,
     resolutions: propertyResolutions
   });
-  if (game === 'poe2' && propertyRows.length) {
-    const propertyIds = new Set(propertyRows.map((row) => row.id));
-    const refsFor = (objects) =>
-      new Set(
-        objects
-          .flatMap((object) => [...object.flat, ...object.incr])
-          .map(ee2Poe2PropertyRef)
-      );
-    const armourRefs = refsFor(Object.values(EE2_ARMOUR_PROPERTY_REFS));
-    const weaponRefs = refsFor([
-      {
-        flat: [
-          ...EE2_WEAPON_PROPERTY_REFS.physFlat,
-          ...EE2_WEAPON_PROPERTY_REFS.fireFlat,
-          ...EE2_WEAPON_PROPERTY_REFS.coldFlat,
-          ...EE2_WEAPON_PROPERTY_REFS.lightningFlat,
-          ...EE2_WEAPON_PROPERTY_REFS.critFlat
-        ],
-        incr: [
-          ...EE2_WEAPON_PROPERTY_REFS.physIncr,
-          ...EE2_WEAPON_PROPERTY_REFS.attackSpeed,
-          ...EE2_WEAPON_PROPERTY_REFS.spiritIncr
-        ]
-      }
-    ]);
-    const consumed = new Set();
-    if ([...propertyIds].some((id) => /^armour\.(?:ar|ev|es|ward|block)$/.test(id))) {
-      for (const ref of armourRefs) consumed.add(ref);
-    }
-    if ([...propertyIds].some((id) => /^weapon\./.test(id) || id === 'armour.spirit')) {
-      for (const ref of weaponRefs) consumed.add(ref);
-    }
-    if (consumed.size) {
-      const usesConsumedStats = (group) => {
-        if (group.pseudo) {
-          return (group.mods || []).length > 0 &&
-            group.mods.every((mod) => consumed.has(ee2Poe2PropertyRef(mod.text)));
-        }
-        return consumed.has(ee2Poe2PropertyRef(group.text));
-      };
-      grouped = grouped.filter((group) => !usesConsumedStats(group));
-    }
+  // All-stats default applies to summary properties as well (map bonuses,
+  // weapon DPS/speed/crit, defences, Spirit, etc.), not only resolved mods.
+  if (enabledIds === undefined) {
+    for (const row of propertyRows) row.enabled = true;
   }
   const heistGroups = blueprintGroups(item);
   grouped.push(...heistGroups);
@@ -7377,6 +7233,10 @@ async function priceCheck({
             ? selectRareDefaultIds(grouped, item, { isMap, isBaseImplicit })
             : []
       : enabledIds;
+  // Every resolved, searchable stat is enabled by default for every item and
+  // rarity. Keep all rows visible and selectable; the user decides what to
+  // constrain instead of a curated default hiding useful damage families.
+  if (enabledIds === undefined) defaultIds = grouped.map(groupKey);
   // Endgame items (waystones, logbooks, relics, tablets, ultimatums, …) are
   // priced by every explicit modifier, not just the top-scored affixes. Keep
   // them all ticked by default; users can still untick individual rows.
@@ -7442,9 +7302,6 @@ async function priceCheck({
   // Support gems follow their skill in the clipboard when it prints links, but the
   // order is not guaranteed; never drop a support from the query because its skill
   // is unticked — the user's ticks are the truth.
-  // Map defaults mirror the reference map branch: no explicit/pseudo stat is
-  // ticked on first view (Builds Trade's allStats mode keeps every row).
-  if (game !== 'poe2' && enabledIds === undefined && isMap && !allStats) defaultIds = [];
   const active = grouped.filter((group) => defaultIds.includes(groupKey(group)));
   // Endgame implicits that GGG does not index as stats (tablet mechanic/uses,
   // logbook biome, Inscribed Ultimatum/Trial Coin/Breachstone level lines) are

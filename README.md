@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1258
+
+Released 2026-12-26.
+
+- **All stats, always visible, all ticked by default:** no more curated valuable-roll selection by tier. Every resolved searchable stat and summary property is shown and checked when an item is first read — for rare, magic, normal, unique and relic items, weapons, armour, jewellery, flasks, maps and endgame items. That includes added fire/cold/lightning/physical weapon damage, fixed unique rolls, waystones, low-level granted skills, secondary pseudo resistances, local defence/Spirit rolls and map bonuses. Users remain free to untick or edit any row.
+- **Why:** previous 1.0.1257 filtering still left the user’s added elemental weapon modifiers unticked; the simplified rule removes the guesswork. Rows are no longer hidden by default heuristics and summary properties also default-enable.
+
 ## Status: 1.0.1257
 
 Released 2026-12-26.

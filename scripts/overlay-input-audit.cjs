@@ -827,7 +827,7 @@ check(
       // Tests pin the intent: every unique mod ticked (incl. numberless choice
       // pool), fallback keeps presence/stable rolls, hybrid aggregation, widened
       // rows stay visible without a warning paragraph.
-      poe1PricingTest.includes('unique price check hides the ordinary base implicit and ticks only fixedStats-excluded rows') &&
+      poe1PricingTest.includes('unique price check shows every resolved row and ticks all of them by default') &&
       poe1PricingTest.includes('twice-corrupted unique marks and selects its corruption implicits') &&
       poe1PricingTest.includes('unique fallback keeps presence and stable rolls, dropping random choice-pool rolls') &&
       modQueryTest.includes('PoE2 sums pure and hybrid increased Physical Damage into one explicit stat filter') &&
@@ -837,7 +837,7 @@ check(
       read('docs/FEATURES.md').includes('Hybrid stats + default ticks (0.108.4)')
     );
   })(),
-  'unique filters must use the reference <=3 visible-window default, classify variants, aggregate PoE2 pure+hybrid stats by key and preserve presence/stable/exact-level rows when widening'
+  'every resolved unique stat must be visible and ticked by default under all-stats; variants, hybrid aggregation by key, and presence/stable/exact-level rows survive widening'
 );
 check(
   'corruption states are labelled, auto-ticked and queried correctly',
@@ -1034,7 +1034,7 @@ check(
       read('test/poe2-stats.test.mjs').includes('duplicate "#% more Spell Damage"') &&
       read('test/price-defaults.test.mjs').includes('PoE2 pseudo defaults apply the Tier 5 cutoff and always tick exact skill/spell levels') &&
       read('test/price-defaults.test.mjs').includes('reference defaults enable only the always-on pseudo totals') &&
-      read('docs/FEATURES.md').includes('Defaults now tick valuable explicit rolls at Tier 5 or better on the')
+      read('docs/FEATURES.md').includes('Since 1.0.1258 every resolved stat row and summary property defaults')
     );
   })(),
   'explicit Search must supersede auto-checks; ticks, applied flags and default ticks use row keys (spec.key || spec.id / filter.key || filter.id); duplicate stats use item context; corruption fallback keeps Twice Corrupted consistent'

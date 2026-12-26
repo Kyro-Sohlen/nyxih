@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import path from 'node:path';
 import { oneDecimalDisplay } from '../src/renderer/js/views/price.js';
 
 const require = createRequire(import.meta.url);
@@ -8,6 +9,7 @@ const { getEngine } = require('../src/main/data/matrix/engine.js');
 const {
   defaultRuneAllowed,
   defaultEnabledIds,
+  priceCheck,
   selectRareDefaultIds,
   selectPoe2PseudoDefaultIds,
   selectPoe2ExactDefaultIds,
@@ -17,6 +19,52 @@ const {
 } = require('../src/main/trade/client.js');
 
 const engine = getEngine('poe2');
+
+test('all-stats default ticks every resolved row of a rare elemental weapon, including each added damage type', async () => {
+  const raw = `Item Class: Daggers
+Rarity: Rare
+Corpse Razor
+Charged Dirk
+--------
+Physical Damage: 10-57
+Elemental Damage: 24-35, 23-44, 8-157
+Critical Hit Chance: 15.00%
+Attacks per Second: 1.96
+--------
+Requires: Level 58, 66 Dex, 47 Int
+--------
+Item Level: 79
+--------
+{ Implicit Modifier — Damage, Physical, Attack }
+Impales Inflicted with this Weapon are Electrified
+--------
+{ Prefix Modifier "Flame" (Tier: 4) — Damage, Elemental, Fire }
+Adds 11(10-12) to 19(18-20) Fire Damage
+{ Prefix Modifier "Frost" (Tier: 4) — Damage, Elemental, Cold }
+Adds 23(22-25) to 44(42-47) Cold Damage
+{ Prefix Modifier "Storm" (Tier: 4) — Damage, Elemental, Lightning }
+Adds 5(4-6) to 136(130-145) Lightning Damage
+{ Suffix Modifier "of Skill" (Tier: 4) — Speed }
+15(14-17)% increased Attack Speed
+--------`;
+  const result = await priceCheck({
+    itemText: raw,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir: path.join(process.env.APPDATA || '', 'Nyxih', 'cache')
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.filters.some((filter) => filter.enabled === false), false, 'every resolved row is selected');
+  for (const damage of ['Fire', 'Cold', 'Lightning']) {
+    const row = result.filters.find((filter) => filter.id !== 'weapon.dps' && new RegExp(`Adds .* ${damage} Damage`).test(filter.display || ''));
+    assert.ok(row, `${damage} added damage is a real row`);
+    assert.equal(row.enabled, true, `${damage} added damage is ticked by default`);
+  }
+  for (const prop of ['weapon.dps', 'weapon.pdps', 'weapon.edps', 'weapon.aps', 'weapon.crit']) {
+    assert.equal(result.filters.find((filter) => filter.id === prop)?.enabled, true, `${prop} summary is ticked`);
+  }
+});
 
 function group(id, text, { tier = null, roll = 0, bounds = null, runeInfo = null, mods = null } = {}) {
   return {

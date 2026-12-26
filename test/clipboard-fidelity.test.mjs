@@ -49,9 +49,10 @@ test('numberless unique info lines are preserved and the generic multi-line matc
   const preview = await priceCheck({ itemText: UNDYING, league: 'Conquerors of Wraeclast', game: 'poe2', cacheDir: path.join(process.cwd(), '.smoke', 'cache'), previewOnly: true });
   assert.deepEqual(
     preview.filters.map((filter) => filter.id),
-    ['explicit.stat_3418580811|24'],
-    'the three printed conquest lines become one optionized stat; EE2 hides the fixed-value Historic row'
+    ['explicit.stat_3418580811|24', 'explicit.stat_3787436548'],
+    'the three printed conquest lines become one optionized stat and the fixed Historic row stays shown'
   );
+  assert.equal(preview.filters.every((filter) => filter.enabled), true);
   const combined = preview.filters.find((filter) => filter.id === 'explicit.stat_3418580811|24');
   assert.match(combined.text, /Amanamu/, 'the official index text for the selected tribute is kept');
   assert.equal(combined.roll, 9765);
@@ -98,9 +99,7 @@ Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to r
   for (const filter of preview.filters.filter((entry) => /increased Cold Damage|Damage Penetrates/.test(entry.text || ''))) {
     assert.equal(filter.enabled, true, `${filter.text} is a valuable cold roll`);
   }
-  for (const filter of preview.filters.filter((entry) => /increased Effect of Small Passive|Skill Effect Duration/.test(entry.text || ''))) {
-    assert.equal(filter.enabled, false, `${filter.text} is not one of the valuable default families`);
-  }
+  assert.equal(preview.filters.every((filter) => filter.enabled), true, 'all resolved jewel stats start selected');
   const selected = await priceCheck({
     itemText: raw, league: 'Conquerors of Wraeclast', game: 'poe2',
     cacheDir: path.join(process.cwd(), '.smoke', 'cache'), previewOnly: true,
@@ -126,7 +125,8 @@ Historic
 --------
 Corrupted`;
   const preview = await priceCheck({ itemText: raw, league: 'Conquerors of Wraeclast', game: 'poe2', cacheDir: path.join(process.cwd(), '.smoke', 'cache'), previewOnly: true });
-  assert.deepEqual(preview.filters.map((filter) => filter.id), ['explicit.stat_3418580811|23']);
+  assert.deepEqual(preview.filters.map((filter) => filter.id), ['explicit.stat_3418580811|23', 'explicit.stat_3787436548']);
+  assert.equal(preview.filters.every((filter) => filter.enabled), true);
   assert.deepEqual(preview.unmatched, []);
   const body = buildQuery(preview.item, preview.filters, { game: 'poe2', category: preview.category, exactBase: preview.exactBase });
   const sent = body.query.stats.flatMap((group) => group.filters || []);

@@ -168,7 +168,7 @@ test('post-fetch unique bands do not lower exact level or high-roll defaults', (
   assert.deepEqual(filters[2].bounds, { roll: 314, min: 250, max: 350 });
 });
 
-test('a PoE2 fractured suffix resolves to the explicit trade stat and default-ticks when its valuable roll beats Tier 5', async () => {
+test('a PoE2 fractured suffix resolves to the explicit trade stat and every resolved row defaults to ticked', async () => {
   const result = await priceCheck({
     itemText: horrorLocket,
     league: 'Conquerors of Wraeclast',
@@ -190,10 +190,11 @@ test('a PoE2 fractured suffix resolves to the explicit trade stat and default-ti
   const recouped = result.filters.find((filter) => /Recouped as Life/.test(filter.text || ''));
   assert.equal(recouped.enabled, true, 'Tier 4 life recoup is a useful sustain stat');
   const armour = result.filters.find((filter) => /increased Armour/.test(filter.text || ''));
-  assert.equal(armour.enabled, false, 'a Tier 7 valuable family stays unticked');
+  assert.equal(armour.enabled, true, 'a Tier 7 row stays visible and selected under all-stats');
+  assert.ok(result.filters.every((filter) => filter.enabled));
 });
 
-test('Doedre\'s Tenure hides fixed unique modifiers under the EE2 pseudo preset while keeping ranged rolls', async () => {
+test('Doedre\'s Tenure shows and selects all resolved unique modifiers, including fixed rolls', async () => {
   const result = await priceCheck({
     itemText: doedresTenure,
     league: 'Conquerors of Wraeclast',
@@ -203,7 +204,8 @@ test('Doedre\'s Tenure hides fixed unique modifiers under the EE2 pseudo preset 
   });
   assert.equal(result.ok, true);
   const castTime = result.filters.find((filter) => /Total Cast Time/.test(filter.text || ''));
-  assert.equal(castTime, undefined, 'a fixed unique roll is hidden, not exposed as a stat filter');
+  assert.ok(castTime, 'a fixed unique roll is now exposed as a stat filter');
+  assert.equal(castTime.enabled, true);
   assert.equal(
     result.unmatched.includes('Spells have +0.1 seconds to Total Cast Time'),
     false
@@ -215,7 +217,7 @@ test('Doedre\'s Tenure hides fixed unique modifiers under the EE2 pseudo preset 
   const ranged = result.filters.filter((filter) => filter.label === 'unique');
   assert.deepEqual(
     ranged.map((filter) => filter.id),
-    ['explicit.stat_4052037485', 'explicit.stat_328541901']
+    ['explicit.stat_4052037485', 'explicit.stat_2974417149', 'explicit.stat_328541901', 'explicit.stat_2624631072']
   );
   assert.ok(ranged.every((filter) => filter.enabled));
 });

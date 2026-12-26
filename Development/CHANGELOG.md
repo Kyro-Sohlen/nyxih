@@ -1,5 +1,12 @@
 # Changelog
 
+## Release 1.0.1258 — All resolved stats visible and ticked by default, for every item and rarity
+
+- **User feedback after1.0.1257:** Corpse Razor Charged Dirk screenshot still showed added fire/cold/lightning weapon rows unticked; user directed that every item/rarity always show all stats and never hide or prevent selecting them. The curated tier/value system still made judgment calls and had exceptions.
+- **All-stats rule:** `priceCheck` now sets `defaultIds = grouped.map(groupKey)` whenever `enabledIds === undefined`, for all games/rarities/kinds; every `propertyRows` entry is also enabled by default (weapon DPS/speed/crit, defences, Spirit, map bonuses etc.). The old selectors remain for API/tests but no longer drive actual defaults. All rows remain editable and the user can untick any.
+- **Visibility heuristics removed:** no longer filter local defence rolls/#% increased Spirit; no longer hide PoE2 unique fixed/constant/rune rows, waystone explicit mods, secondary resistance pseudos, lone rune chaos pseudo, low-level granted skills, low-ish Allocates, or property-consumed raw local damage/attack-speed/crit rows. Still excluded from rows: non-searchable unresolved base-implicit/shared-grant lines (kept separately/unmatched). Thus unique fixed rows, waystones, Time-Lost/Timeless fixed Historic rows, rare map bonuses, breach-ring/base implicits and all added elemental/physical weapon rows are visible and ticked by default.
+- **Tests revised to new policy:** 871/871 green after updating old hide-by-default/unticked assertions across maps, uniques, waystones, jewels, implicits, property-consumed rows and endgame classes; parser/range/identity checks kept. Overlay audit update pending.
+
 ## Release 1.0.1257 — Actual PoE2 Price Check defaults, one-decimal fields, Rapid Buy drag
 
 - **User screenshots:** Refined Trap, Charged Dirk, Topaz Ring, Engraved Bracers, Ultimate Life Flask showed valuable explicit rows unticked and flasks only partly ticked. Root: the actual PoE2 rare/magic path is `selectPoe2PseudoDefaultIds`, which only ticked pseudo totals/options and granted skills; the valuable-roll tests were calling `selectRareDefaultIds`, a different path. Also aggregated-explicit groups (e.g. T1+T3 rarity) become pseudo-marked and exited early.

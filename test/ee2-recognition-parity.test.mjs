@@ -1274,7 +1274,7 @@ test("Idol of Uldurn's Amulet increased Spirit uses the non-Sceptre official twi
   assert.deepEqual(preview.unmatched, []);
 });
 
-test("The Biting Gale's negative Deflection line is fixed on normal copies, but Vaal-altered -8 is filtered", async () => {
+test("The Biting Gale's negative Deflection line stays visible on normal copies and Vaal-altered copies", async () => {
   const raw = fs.readFileSync(
     path.join(process.cwd(), 'test', 'fixtures', 'items', 'the-biting-gale.txt'),
     'utf8'
@@ -1282,7 +1282,8 @@ test("The Biting Gale's negative Deflection line is fixed on normal copies, but 
   const preview = await previewPoe2(raw);
   assert.equal(preview.ok, true);
   const prevented = preview.filters.find((filter) => filter.id === 'explicit.stat_3552135623');
-  assert.equal(prevented, undefined, 'EE2 hides the fixed-value unique modifier (hide_const_roll)');
+  assert.ok(prevented, 'the fixed-value unique modifier stays visible under the all-stats rule');
+  assert.equal(prevented.enabled, true);
   assert.deepEqual(preview.unmatched, []);
   const mod = preview.item.mods.find(
     (entry) => entry.text === '-10% to amount of Damage Prevented by Deflection'
@@ -1312,7 +1313,7 @@ test("The Biting Gale's negative Deflection line is fixed on normal copies, but 
   assert.equal(altered.max, null);
   assert.deepEqual(altered.bounds, { roll: -8, min: -12.2, max: -7.8 });
   assert.equal(altered.corrupted, true);
-  assert.equal(altered.enabled, false, 'a corrupted unique with five visible rows starts unticked');
+  assert.equal(altered.enabled, true, 'all visible rows start selected');
   const charge = corrupted.filters.find(
     (filter) => filter.id === 'explicit.stat_502237650'
   );
@@ -1321,7 +1322,7 @@ test("The Biting Gale's negative Deflection line is fixed on normal copies, but 
   assert.equal(charge.min, 0);
   assert.equal(charge.max, null);
   assert.deepEqual(charge.bounds, { roll: 1, min: 0.78, max: 1.22 });
-  assert.equal(charge.enabled, false);
+  assert.equal(charge.enabled, true);
 });
 
 test('conditional Deflection wording maps to the rune Prevent stat with inverted sign', () => {
@@ -1875,7 +1876,9 @@ test('advanced Grants Skill lines stay as skill modifiers and become filters', a
     cacheDir: POE2_CACHE
   });
   const lowSkill = lowSkillResult.filters.find((filter) => filter.id === 'skill.chaosbolt');
-  assert.equal(lowSkill, undefined, 'EE2 hides granted skills below level 19 (filters.hide_not_max_level)');
+  assert.ok(lowSkill, 'low-level granted skills stay visible under the all-stats rule');
+  assert.equal(lowSkill.enabled, true);
+  assert.equal(lowSkill.min, 12);
   assert.deepEqual(lowSkillResult.unmatched, []);
 });
 
@@ -1910,11 +1913,11 @@ test('current PoE2 property labels parse and the Spirit total becomes the defaul
   assert.ok(spirit, 'printed Spirit is exposed as a property filter');
   assert.equal(spirit.enabled, true);
   assert.equal(spirit.min, 151);
-  assert.equal(
-    result.filters.some((filter) => /increased Spirit$/.test(String(filter.display || ''))),
-    false,
-    'the percentage roll is folded into the printed Spirit property'
+  const increasedSpirit = result.filters.find((filter) =>
+    /increased Spirit$/.test(String(filter.display || ''))
   );
+  assert.ok(increasedSpirit, 'the percentage Spirit roll stays shown beside the printed Spirit property');
+  assert.equal(increasedSpirit.enabled, true);
   const query = buildQuery(result.item, result.filters, {
     game: 'poe2',
     category: result.category,

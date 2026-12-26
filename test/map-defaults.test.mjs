@@ -24,19 +24,23 @@ async function preview() {
   });
 }
 
-test('rare map preview starts with no mod ticks and exposes disabled map-bonus rows', async () => {
+test('rare map preview starts with every mod ticked, including map-bonus rows', async () => {
   const result = await preview();
   assert.equal(result.ok, true);
-  assert.deepEqual(result.filters.filter((filter) => filter.enabled).map((filter) => filter.id), []);
+  assert.deepEqual(
+    result.filters.filter((filter) => !filter.enabled).map((filter) => filter.id),
+    [],
+    'all-stats default leaves no supported filter unticked'
+  );
   const mapRows = Object.fromEntries(
     result.filters.filter((filter) => filter.id.startsWith('map.')).map((filter) => [filter.id, filter])
   );
   assert.equal(mapRows['map.map_iir']?.min, 26);
-  assert.equal(mapRows['map.map_iir']?.enabled, false);
+  assert.equal(mapRows['map.map_iir']?.enabled, true);
   assert.equal(mapRows['map.map_packsize']?.min, 17);
-  assert.equal(mapRows['map.map_packsize']?.enabled, false);
+  assert.equal(mapRows['map.map_packsize']?.enabled, true);
   assert.equal(mapRows['map.map_bonus']?.min, 43);
-  assert.equal(mapRows['map.map_bonus']?.enabled, false);
+  assert.equal(mapRows['map.map_bonus']?.enabled, true);
 });
 
 test('map bonuses are only sent when their map property row is ticked', async () => {
