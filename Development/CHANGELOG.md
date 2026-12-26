@@ -1,5 +1,11 @@
 # Changelog
 
+## Release 1.0.1255 — Correct Maxroll fixed-point values and modifier template matching
+
+- **User screenshot of Belmund's Bane:** showed `+739% to Critical Hit Chance`. Maxroll's raw stat is `local_critical_strike_chance:739`, in hundredths of a percent; correct display is **+7.39% to Critical Hit Chance**. Root: `modText` replaced `(min-max)` by position only. A systematic audit over all 86 live Maxroll items found `local_critical_strike_chance:739` (4 copies) and `local_mana_leech_from_physical_damage_permyriad:652` (4) needing /100, plus ranged templates with a fixed minimum token (e.g AddedLightningDamage5: stats min1/max30, text `Adds 1 to (28-32)`) rendered as `Adds 1 to 1`. Negative reduced stat values also displayed double negatives.
+- **Fix:** new `numberTokens`, `replacementForToken`, `renderModTemplate`; tokenise every numeric literal/range, match each supplied stat by value (supported scale 1/0.1/0.01/0.001/0.0001), and render reduced stats by positive magnitude. `modText` uses this resolver; `modTextMatchesValues` uses same matching. `ITEM_METADATA_VERSION` bumped to **3** so cached v2 descriptions trigger a full source re-import. Outputs now: `+7.39% to Critical Hit Chance`; `Adds 1 to 30 Lightning damage to Attacks`; `4% reduced Slowing Potency...`; `Adds ...` etc. All 361 range instances across the 86 live items have zero leftover `(min-max)` placeholders.
+- **Verification so far:** maxroll-native focused tests 6/6 including crit scaling, added lightning and reduced-stat cases. Full gates/smoke/CI/installed smoke pending.
+
 ## Release 1.0.1254 — Refresh does a real source re-import
 
 - **User screenshots after 1.0.1253:** Rage Spiral still looked identical with no implicit; user also directed that Refresh must perform a real re-import so nothing is missing when clicked. Cause: old saved Maxroll builds already had `data.mobalyticsEquipment` cached from 1.0.1252 (without the recovered implicit); both hydrators returned when any metadata existed, so the corrected 1.0.1253 fetch never ran for existing builds.

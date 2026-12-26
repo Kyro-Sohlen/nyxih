@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1255
+
+Released 2026-12-26.
+
+- **Maxroll modifier units fixed:** Maxroll stores some values as fixed-point numbers. Belmund's Bane's `local_critical_strike_chance: 739` now renders as **+7.39% to Critical Hit Chance**, not +739%. Local mana leech permyriad values are scaled to percentages the same way.
+- **Value-aware modifier templating:** fixed and ranged numeric parts now map to the correct stats (e.g. `Adds 1 to 30 Lightning damage to Attacks`, not `1 to 1`), and negative reduced-stat values render as positive “X% reduced …” text. All current Maxroll items now produce zero leftover `(min-max)` placeholders. Since formatting affects stored descriptions, metadata version increments so saved builds automatically refresh through a full re-import.
+
 ## Status: 1.0.1254
 
 Released 2026-12-26.

@@ -177,3 +177,22 @@ test('Maxroll unresolved stat records are recovered as real implicit/explicit li
   });
   assert.match(jewel.explicitDescriptions.map((entry) => entry.description).join('\n'), /3% increased Damage with Ambushing Skills/);
 });
+
+test('Maxroll stat text uses fixed-point scaling and value-aware placeholder matching', () => {
+  const metadata = maxrollItemMetadata({
+    base: 'Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDaggerUnique1',
+    rarity: 'unique', ilvl: 82, quality: 20, stats: {}, mods: {
+      explicit: {
+        UniqueLocalIncreasedPhysicalDamagePercent1: { 'local_physical_damage_+%': 299 },
+        UniqueLocalCriticalStrikeChance18: { local_critical_strike_chance: 739 },
+        AddedLightningDamage5: { attack_minimum_added_lightning_damage: 1, attack_maximum_added_lightning_damage: 30 }
+      },
+      fractured: { JewelRadiusSlowEffectOnSelf: { 'base_slow_potency_+%': -4 } }
+    }
+  });
+  const descriptions = metadata.explicitDescriptions.map((entry) => entry.description);
+  assert.ok(descriptions.includes('+7.39% to Critical Hit Chance'), 'Maxroll stores local crit in hundredths of a percent');
+  assert.ok(descriptions.includes('Adds 1 to 30 Lightning damage to Attacks'), 'fixed minimum plus ranged maximum must map to both stats');
+  assert.ok(descriptions.includes('4% reduced Slowing Potency of Debuffs on You'), 'negative reduced stat must render as a positive magnitude');
+  assert.equal(descriptions.some((line) => /739|\(5-7\.5\)|Adds 1 to 1|-\d+% reduced/.test(line)), false);
+});

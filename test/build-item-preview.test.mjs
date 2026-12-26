@@ -276,7 +276,7 @@ test('Builds loads the shared GGG styles/helper and passes authoritative equipme
   assert.match(script, /mobalyticsItemForSlot\(build\.data, entry\.slotName\)/);
   assert.match(script, /hydrateMobalyticsEquipment\(build\)/);
   assert.match(script, /hydrateMaxrollItems\(build\)/);
-  assert.match(script, /const ITEM_METADATA_VERSION = 2;/);
+  assert.match(script, /const ITEM_METADATA_VERSION = 3;/);
   assert.ok((script.match(/data\?\.itemMetadataVersion === ITEM_METADATA_VERSION && data\.mobalyticsEquipment/g) || []).length >= 2);
   assert.match(script, /data\.itemMetadataVersion = ITEM_METADATA_VERSION;/);
   assert.ok((script.match(/await updateBuildFromSource\(null, \{ silent: true \}\);/g) || []).length >= 2);

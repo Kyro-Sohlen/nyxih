@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1254 (2026-12-26)
+**Status:** current as of 1.0.1255 (2026-12-26)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1255 highlights (2026-12-26)
+
+- **Maxroll numeric formatting bug:** Belmund's Bane showed +739% crit. Maxroll `local_critical_strike_chance:739` is fixed-point hundredths → actual **+7.39% to Critical Hit Chance**; `local_mana_leech_from_physical_damage_permyriad:652` is 6.52%. Old `modText` mapped placeholders by position only, which also produced `Adds 1 to 1 Lightning damage to Attacks` instead of `Adds 1 to 30...` because the template has a fixed minimum token plus a ranged maximum. Negative reduced stats produced double-negative text.
+- **Fix:** `numberTokens`/`replacementForToken`/`renderModTemplate` now tokenize every numeric literal/range, sequentially match each supplied stat by value, normalize fixed-point scale when needed, and use the magnitude for positive `reduced` wording. `modTextMatchesValues` uses the same resolver. Audit over all 86 items in the live Maxroll plan: 361 range instances; zero leftover `(min-max)` placeholders after fix. `data.itemMetadataVersion` bump to3 so old descriptions trigger full source re-import.
 
 ## 1.0.1254 highlights (2026-12-26)
 

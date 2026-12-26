@@ -54,19 +54,84 @@ function cleanText(text) {
   return String(text || '').replace(/\[([^\]|]+)(?:\|([^\]]+))?\]/g, (_m, a, b) => b || a);
 }
 
+function numberTokens(text) {
+  const tokens = [];
+  const pattern = /\((-?\d+(?:\.\d+)?)\s*-\s*(-?\d+(?:\.\d+)?)\)|(?<![\w.])(-?\d+(?:\.\d+)?)(?![\w.])/g;
+  for (const match of text.matchAll(pattern)) {
+    tokens.push({
+      start: match.index,
+      end: match.index + match[0].length,
+      text: match[0],
+      range: match[1] !== undefined ? [Number(match[1]), Number(match[2])] : null,
+      value: match[3] !== undefined ? Number(match[3]) : null
+    });
+  }
+  return tokens;
+}
+
+function formatModNumber(value) {
+  return String(Number(value.toFixed(4)));
+}
+
+/** Match a supplied stat value to one numeric placeholder, including Maxroll's fixed-point units. */
+function replacementForToken(rawValue, token) {
+  const raw = Number(rawValue);
+  if (!Number.isFinite(raw)) return null;
+  if (token.range) {
+    const low = Math.min(token.range[0], token.range[1]);
+    const high = Math.max(token.range[0], token.range[1]);
+    const magnitude = Math.abs(raw);
+    for (const scale of [1, 0.1, 0.01, 0.001, 0.0001]) {
+      const value = magnitude * scale;
+      if (value >= low - 1e-9 && value <= high + 1e-9) return formatModNumber(value);
+    }
+    return null;
+  }
+  if (token.value === null) return null;
+  if (raw === token.value) return token.text;
+  const magnitude = Math.abs(raw);
+  for (const scale of [1, 0.1, 0.01, 0.001, 0.0001]) {
+    if (Number((magnitude * scale).toFixed(6)) !== Math.abs(token.value)) continue;
+    return token.text.startsWith('-') ? `-${formatModNumber(magnitude * scale)}` : formatModNumber(magnitude * scale);
+  }
+  return null;
+}
+
+function renderModTemplate(definition, values) {
+  if (!definition?.text) return { text: '', matched: 0 };
+  const source = cleanText(definition.text);
+  const tokens = numberTokens(source);
+  const stats = Array.isArray(definition.stats) ? definition.stats : [];
+  let cursor = 0;
+  let matched = 0;
+  for (const statId of stats) {
+    const rawValue = values?.[statId];
+    if (rawValue === undefined) continue;
+    for (let index = cursor; index < tokens.length; index += 1) {
+      const replacement = replacementForToken(rawValue, tokens[index]);
+      if (replacement === null) continue;
+      tokens[index].replacement = replacement;
+      cursor = index + 1;
+      matched += 1;
+      break;
+    }
+  }
+  let output = '';
+  let last = 0;
+  for (const token of tokens) {
+    if (token.replacement === undefined) continue;
+    output += source.slice(last, token.start) + token.replacement;
+    last = token.end;
+  }
+  output += source.slice(last);
+  return { text: output, matched };
+}
+
 function modText(modId, values) {
   const { mods } = gameData();
   const definition = mods[modId];
   if (!definition?.text) return '';
-  let text = cleanText(definition.text);
-  let index = 0;
-  text = text.replace(/\((-?\d+(?:\.\d+)?)\s*-\s*(-?\d+(?:\.\d+)?)\)/g, (_m, low, high) => {
-    const statId = definition.stats?.[index];
-    const value = statId ? values?.[statId] : undefined;
-    index += 1;
-    return value === undefined ? `(${low}-${high})` : String(value);
-  });
-  return text;
+  return renderModTemplate(definition, values).text;
 }
 
 function modsCategory(item, category) {
@@ -94,19 +159,10 @@ function modDescriptions(item, category) {
 /** True when every range placeholder in a Maxroll definition contains the item's supplied value. */
 function modTextMatchesValues(id, definition, values) {
   const keys = Object.keys(values || {}).filter((key) => values[key] !== undefined);
-  if (!definition?.text || !Array.isArray(definition.stats)) return false;
+  if (!definition?.text || !Array.isArray(definition.stats) || !definition.stats.length) return false;
   if (!keys.length || keys.some((key) => !definition.stats.includes(key))) return false;
   if (definition.stats.length !== keys.length) return false;
-  let index = 0;
-  let ranges = 0;
-  for (const match of definition.text.matchAll(/\((-?\d+(?:\.\d+)?)\s*-\s*(-?\d+(?:\.\d+)?)\)/g)) {
-    const stat = definition.stats[index];
-    const value = Number(values[stat]);
-    if (!Number.isFinite(value) || value < Number(match[1]) || value > Number(match[2])) return false;
-    index += 1;
-    ranges += 1;
-  }
-  return ranges > 0 && index === definition.stats.length;
+  return renderModTemplate(definition, values).matched === definition.stats.length;
 }
 
 /** Recover display text for an unresolved planner stat instead of dropping it. */
