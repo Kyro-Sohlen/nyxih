@@ -74,12 +74,18 @@ test('corrupted unique preview keeps Vaal rolls outside normal ranges as editabl
   for (const id of ['explicit.stat_3321629045', 'explicit.stat_3981240776', 'explicit.stat_2901986750']) {
     assert.equal(byId[id].corrupted, true, `${id} is marked corrupted`);
   }
-  // EE2 does not give identified uniques defence property rows. The parsed
-  // defence values stay on the item and the corrupted socket row is ticked.
+  // Identified uniques get the same normal base-stat rows as other items:
+  // Armour/EV/ES summaries stay visible and use the ordinary property range.
   assert.equal(result.item.defences.armour, 52);
   assert.equal(result.item.defences.energyShield, 34);
-  assert.equal(byId['armour.ar'], undefined);
-  assert.equal(byId['armour.es'], undefined);
+  assert.equal(byId['armour.ar'].roll, 52);
+  assert.equal(byId['armour.ar'].min, 46);
+  assert.equal(byId['armour.ar'].max, null);
+  assert.equal(byId['armour.ar'].enabled, true);
+  assert.equal(byId['armour.es'].roll, 34);
+  assert.equal(byId['armour.es'].min, 30);
+  assert.equal(byId['armour.es'].max, null);
+  assert.equal(byId['armour.es'].enabled, true);
   assert.equal(byId['socket.count'].min, 2);
   assert.equal(byId['socket.count'].enabled, true);
   // The +119(100) Spirit row must be a real numeric row, not a hidden presence.
@@ -112,7 +118,11 @@ test('corrupted unique preview keeps Vaal rolls outside normal ranges as editabl
     'the hidden numberless unique row is not sent'
   );
   assert.deepEqual(body.query.filters.equipment_filters, {
-    filters: { rune_sockets: { min: 2 } }
+    filters: {
+      ar: { min: 46 },
+      es: { min: 30 },
+      rune_sockets: { min: 2 }
+    }
   });
   assert.deepEqual(body.query.filters.misc_filters.filters.twice_corrupted, { option: 'false' });
 

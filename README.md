@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1261
+
+Released 2026-12-26.
+
+- **Unique base-stat fields restored:** identified PoE2 uniques no longer skip `poe2PropertyFilterRows`. Unique weapons now show the same normal property rows as other items: Phys./Ele. DPS when applicable, Atk. Speed and Crit. Chance; unique armour/jewellery shows its Armour/Evasion/Energy Shield (and any Spirit) rows. Values use the same quality/headroom calculation as non-unique items.
+- **Why it was missing:** upstream Exiled Exchange clears weapon fields on identified uniques in its parser, so Nyxih’s EE2-parity early return left only socket rows for this unique bow. That filter is removed. Nyxih continues to parse the printed values and now displays them.
+- **No lost modifiers:** property-consumption filtering is skipped for uniques, so newly added Phys. DPS/Atk. Speed/Crit. Chance rows do not consume the unique’s visible “Adds Physical Damage”, crit chance, leech, rune or other modifier rows. Their T5/default and unique-high-roll ticking is unchanged.
+
 ## Status: 1.0.1260
 
 Released 2026-12-26.

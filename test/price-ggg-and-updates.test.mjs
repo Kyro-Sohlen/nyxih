@@ -896,3 +896,57 @@ test('the updater accepts the controlled return from 1.1.x to the 1.0.x patch li
   assert.match(updaterSrc, /updater\.allowDowngrade = true/);
   assert.match(updaterSrc, /Versioning returns to the 1\.0\.x patch line/);
 });
+
+test('Silver Tongue-style unique bow shows normal base-stat rows while keeping its modifiers visible', async () => {
+  const result = await priceCheck({
+    itemText: `Item Class: Bows
+Rarity: Unique
+Silvertongue
+Runeforged Zealot Bow
+--------
+Quality: +20%
+Physical Damage: 166-260
+Chaos Damage: 7-19
+Critical Hit Chance: 15.55%
+Attacks per Second: 1.20
+--------
+Requires: Level 55, 97 Dex
+--------
+Item Level: 80
+--------
+21(15-25)% increased Physical Damage
+36% increased Physical Damage
+Adds 44(40-48) to 71(65-72) Physical Damage
++5.55(4-6)% to Critical Hit Chance
+Leeches 5.06(5-8)% of Physical Damage as Life
+Leeches 5.22(4-7)% of Physical Damage as Mana
+--------
+Corrupted
+--------
+Arrows Fork
+--------
+Arrows Pierce all Targets after Forking`,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir: process.env.APPDATA ? `${process.env.APPDATA}/Nyxih/cache` : undefined
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.item.rarity, 'unique');
+  assert.equal(result.item.itemClass, 'Bows');
+  const byId = Object.fromEntries(result.filters.map((filter) => [filter.id, filter]));
+  for (const id of ['weapon.pdps', 'weapon.aps', 'weapon.crit']) {
+    assert.equal(byId[id]?.property, true, `${id} is a normal base-stat property row on a unique`);
+  }
+  assert.equal(Number(byId['weapon.pdps'].roll.toFixed(1)), 255.6);
+  assert.equal(byId['weapon.pdps'].min, 234);
+  assert.equal(byId['weapon.pdps'].enabled, true, 'the physical bow baseline ticks Phys. DPS');
+  assert.equal(byId['weapon.aps'].roll, 1.2);
+  assert.equal(byId['weapon.aps'].min, 1);
+  assert.equal(byId['weapon.aps'].enabled, false);
+  assert.equal(byId['weapon.crit'].roll, 15.55);
+  assert.equal(byId['weapon.crit'].min, 15.3);
+  assert.equal(byId['weapon.crit'].enabled, false);
+  // Existing unique modifiers are not consumed now that the summaries exist.
+  assert.equal(byId['enchant.stat_1509134228']?.enabled, true);
+});

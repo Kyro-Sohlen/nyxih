@@ -914,7 +914,10 @@ function poe2PropertyFilterRows(
         };
       }
     }
-    if (preset !== 'pseudo' || item.rarity === 'unique') return rows;
+    // Exiled Exchange clears identified-unique weapon fields in its parser, so
+    // it never builds their armour/weapon summaries. Nyxih keeps those parsed
+    // fields and must show the same normal base-stat rows for uniques too.
+    if (preset !== 'pseudo' && item.rarity !== 'unique') return rows;
 
     if (category.startsWith('armour.')) {
       const fields = [
@@ -7294,7 +7297,9 @@ async function priceCheck({
     game,
     resolutions: propertyResolutions
   });
-  if (game === 'poe2' && propertyRows.length) {
+  // Identified uniques now gain property rows too, but their existing visible
+  // modifiers must stay available; do not consume those raw rows for uniques.
+  if (game === 'poe2' && propertyRows.length && item.rarity !== 'unique') {
     const propertyIds = new Set(propertyRows.map((row) => row.id));
     const refsFor = (objects) =>
       new Set(

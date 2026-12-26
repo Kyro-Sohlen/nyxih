@@ -531,11 +531,13 @@ test(
 
     const preview = await previewPoe2(raw);
     assert.equal(preview.ok, true);
-    // EE2 hides a constant-roll unique explicit row (no roll bounds); the
-    // three variable rows are then the only visible rows (<=3) and are ticked.
+    // The unique now exposes its Energy Shield base-stat row too. EE2 hides a
+    // constant-roll unique explicit row (no roll bounds); the three variable
+    // explicit rows remain visible and ticked in the small unique window.
     assert.deepEqual(
       preview.filters.map((filter) => filter.id),
       [
+        'armour.es',
         'explicit.stat_4015621042',
         'explicit.stat_328541901',
         'explicit.stat_4220027924'
@@ -821,6 +823,9 @@ test(
       preview.filters.map((filter) => filter.id),
       [
         'socket.count',
+        'weapon.pdps',
+        'weapon.aps',
+        'weapon.crit',
         'implicit.stat_2427429583',
         'enchant.stat_1509134228',
         'explicit.stat_1940865751',

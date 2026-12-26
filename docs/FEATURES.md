@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1260 (2026-12-26)
+**Status:** current as of 1.0.1261 (2026-12-26)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1261 highlights (2026-12-26)
+
+- **Identified uniques get normal base-stat property rows:** removed the `item.rarity === 'unique'` gate in `poe2PropertyFilterRows` (kept only the exact-preset gate for non-uniques). EE2 clears identified-unique weapon fields in `Parser.ts` (“undo everything”) so it never calls its weapon/armour property builder for them; our earlier parity early-return made unique cards show no DPS/speed/crit/defence rows. Nyxih’s parser retains those fields and now passes them through the same EE2 range/quality math and default enabling as normal items.
+- **Result for Silver Tongue-style bow:** `weapon.pdps` (Phys. DPS), `weapon.aps` (Atk. Speed), `weapon.crit` (Crit. Chance); with elemental damage the existing Total/Ele DPS rules also produce those rows. Unique armour gets its `armour.ar/ev/es/ward/block/spirit` rows; no more identified-unique property blind spot. Exact root cause confirmed by comparing EE2 `Parser.ts` unique clearing with Nyxih `item-parser.js`, which does not clear them.
+- **Retain visible unique modifiers:** in `priceCheck`, the post-property `usesConsumedStats` filter now runs only for non-uniques. Thus added physical damage, speed, crit, leech etc. that are visible on the unique remain visible/selectable next to the newly shown property rows instead of disappearing. Unique default selection (T5 defaults, exact levels, high-roll auto-check) is unchanged; property rows use normal rare defaults.
+- **Tests updated intentionally:** Enfolding Dawn now has Armour/ES property rows (46/30 defaults) and query sends ar/es/rune_sockets; The Black Doubt list begins `armour.es`; Greentusk list includes weapon.pdps/aps/crit. Added real Silver Tongue-style unique bow regression asserting Phys. DPS/Atk. Speed/Crit. Chance rows, values/min/enabled states, and preserved explicit modifier visibility. Full gates/smoke appended after run.
 
 ## 1.0.1260 highlights (2026-12-26)
 
