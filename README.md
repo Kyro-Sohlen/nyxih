@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1263
+
+Released 2026-12-26.
+
+- **Only one Rune Sockets control:** the price window already has the compact socket-count checkbox/input in the item header. The backend `socket.count` row is now filtered out of the lower property grid for **every PoE2 item** (weapons, armour, jewellery, rares, uniques); it is never rendered as a large “Rune Sockets” stat row.
+- **Header socket filter kept functional:** the header checkbox reflects the active `socket.count` row, and clicking it adds/removes `socket.count` from `enabledIds` (instead of only flipping an independent flag). The backend still receives the row for default-on corrupted/over-cap cases and the header minimum input continues to send the typed count. This preserves the old default where socketed/corrupted uniques started with the socket filter active.
+
 ## Status: 1.0.1262
 
 Released 2026-12-26.

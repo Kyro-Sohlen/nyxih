@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1262 (2026-12-26)
+**Status:** current as of 1.0.1263 (2026-12-26)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1263 highlights (2026-12-26)
+
+- **Duplicate lower Rune Sockets row removed globally:** `price.js` `propertyFilters` now always excludes `socket.count`; the small header `.inline-socket` control is the only socket-count UI in the window for every item class/rarity. Backend `poe2PropertyFilterRows` still yields the `socket.count` row so default-on corrupted/over-cap state and query semantics remain unchanged.
+- **Header checkbox made authoritative in renderer:** after each stats result, `ctx.socketEnabled` is synced from the returned `socket.count.enabled`; `toggleSocketFilter` now also adds/removes `'socket.count'` in `ctx.enabledIds`, so clicking the header both updates state and controls the search. Base/exceptional-base `socketEnabled` paths stay intact.
+- **Regression:** real Greentusk (corrupted unique sword, default socket row enabled) rendered under Bows/Body Armours/Helmets/Gloves/Boots/Rings item classes has zero `data-filter="socket.count"` rows and exactly one `data-action="socket-filter"` header control, checked with its input enabled; static assertions cover result sync and toggle owner. Expected suite879.
 
 ## 1.0.1262 highlights (2026-12-26)
 

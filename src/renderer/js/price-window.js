@@ -1385,6 +1385,13 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
     }
     if (result.ok && !result.needsUnique && Array.isArray(result.filters)) {
       ctx.enabledIds = result.filters.filter((filter) => filter.enabled).map((filter) => filter.key || filter.id);
+      if (ctx.mode !== 'base') {
+        // The socket control lives in the item header. Keep its checkbox synced
+        // with the backend socket.count row that controls the actual search.
+        ctx.socketEnabled = Boolean(
+          result.filters.find((filter) => filter.id === 'socket.count')?.enabled
+        );
+      }
       const qualityItem = result.item;
       const qualityValue = Number(qualityItem?.quality);
       const qualityCategory = String(result.category || '');
@@ -1581,7 +1588,12 @@ function toggleFilter(id) {
 }
 
 function toggleSocketFilter() {
-  ctx.socketEnabled = !ctx.socketEnabled;
+  const enabled = enabledFilterIds();
+  const next = !(ctx.socketEnabled || enabled.has('socket.count'));
+  ctx.socketEnabled = next;
+  if (next) enabled.add('socket.count');
+  else enabled.delete('socket.count');
+  ctx.enabledIds = [...enabled];
   markDirty();
 }
 

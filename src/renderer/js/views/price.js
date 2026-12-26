@@ -1107,6 +1107,10 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
     (filter) =>
       filter.property &&
       !filter.footer &&
+      // PoE2 already has the editable socket-count control in the item header.
+      // Never draw the backend's socket.count row a second time in stats for
+      // any item class (weapon, armour, jewellery, unique or rare).
+      filter.id !== 'socket.count' &&
       !(result.item?.game === 'poe1' && filter.id === 'socket.links')
   );
   const footerFilters = baseItemMode ? [] : shownFilters.filter((filter) => filter.footer);
@@ -1400,7 +1404,11 @@ const flags = [
   const socketValue = Number.isFinite(ctx.mins?.['socket.count'])
     ? ctx.mins['socket.count']
     : item.sockets?.length;
-  const socketOn = Boolean(ctx.socketEnabled);
+  // In stats mode the header checkbox mirrors the enabled socket.count row;
+  // base mode/exceptional bases can drive the same control via socketEnabled.
+  const socketOn = Boolean(
+    ctx.socketEnabled || (Array.isArray(ctx.enabledIds) && ctx.enabledIds.includes('socket.count'))
+  );
   const socketEditor = item.game === 'poe2' && Number.isFinite(socketValue)
     ? `<span class="inline-socket ${socketOn ? 'is-on' : ''}">
          <button class="socket-check" data-action="socket-filter" aria-pressed="${socketOn}" aria-label="Toggle socket filter" title="${socketOn ? 'Disable socket filter' : 'Enable socket filter'}">

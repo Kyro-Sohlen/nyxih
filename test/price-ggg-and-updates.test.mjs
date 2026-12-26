@@ -669,6 +669,53 @@ Item Level: 12
   assert.match(row, /stat-tier-badge tier-pseudo stat-pseudo-suffix/);
 });
 
+test('rune sockets render only in the header for every PoE2 item class; the lower property row is never duplicated', async () => {
+  const result = await priceCheck({
+    itemText: fs.readFileSync(new URL('./fixtures/items/greentusk.txt', import.meta.url), 'utf8'),
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir: process.env.APPDATA ? `${process.env.APPDATA}/Nyxih/cache` : undefined
+  });
+  assert.equal(result.ok, true);
+  const socketRow = result.filters.find((filter) => filter.id === 'socket.count');
+  assert.ok(socketRow, 'backend still produces the socket default state');
+  assert.equal(socketRow.property, true);
+  assert.equal(socketRow.enabled, true, 'the corrupted unique default still activates its socket filter');
+  const enabledIds = result.filters.filter((filter) => filter.enabled).map((filter) => filter.key || filter.id);
+  for (const itemClass of ['Bows', 'Body Armours', 'Helmets', 'Gloves', 'Boots', 'Rings']) {
+    const html = renderPrice({
+      state: { settings: { hotkeys: { priceCheck: 'Alt+Q' } } },
+      compact: false,
+      openListings: new Set(),
+      tradeStatus: 'idle',
+      enabledIds,
+      socketEnabled: true,
+      mins: {},
+      trade: { ...result, item: { ...result.item, itemClass } }
+    });
+    assert.equal(
+      (html.match(/data-filter="socket\.count"/g) || []).length,
+      0,
+      `${itemClass}: no second socket row among the stats`
+    );
+    assert.equal(
+      (html.match(/data-action="socket-filter"/g) || []).length,
+      1,
+      `${itemClass}: the small header socket control is the only socket control`
+    );
+    assert.match(html, /data-action="socket-filter" aria-pressed="true"/);
+    assert.match(html, /data-min="socket\.count"/);
+    assert.doesNotMatch(html, /Rune Sockets/, `${itemClass}: the large lower label is gone`);
+  }
+  const priceWindowSource = fs.readFileSync(new URL('../src/renderer/js/price-window.js', import.meta.url), 'utf8');
+  assert.match(priceWindowSource, /result\.filters\.find\(\(filter\) => filter\.id === 'socket\.count'\)\?\.enabled/);
+  assert.match(
+    priceWindowSource,
+    /function toggleSocketFilter\(\) \{[\s\S]*?const enabled = enabledFilterIds\(\);[\s\S]*?enabled\.add\('socket\.count'\);[\s\S]*?enabled\.delete\('socket\.count'\);[\s\S]*?ctx\.enabledIds = \[\.\.\.enabled\];/
+  );
+});
+
 test('a desecrated added-physical mod searches the explicit stat family in the PoE2 pseudo preset', async () => {
   const result = await priceCheck({
     itemText: `Item Class: Daggers
