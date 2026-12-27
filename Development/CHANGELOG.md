@@ -1,5 +1,11 @@
 # Changelog
 
+## Release 1.0.1277 — Atlas icon repaint after asynchronous load
+
+- Source CDP verification of1.0.1276 found icons initially rendered as rings because images finished loading after first canvas draw. Added `img.onload = () => scheduleDraw()`; reload confirmed current icons visible. Verified Gift of the Cleansed allocation shows3 options and Shrines text, per-tree counter Atlas10 and saved setup {master:Jado, T15 corrupted,3 Delirium Tablet,...} via atlasState. Planning screenshot inspected neutral Nyxih style. No leftover always-on labels. User snapshot restored.
+- Gates: focused tests16 pass prior; final docs update requires license test/full run in release verification.
+
+
 ## Release 1.0.1276 — Correct Atlas data, complete choice pickers, farming setup, cleaner presentation
 
 - User feedback: prototype descriptions merged lines, options incomplete, labels noisy, Planning visual inconsistent, strategy needs waystone/tablet setup. Retracted unreliable counts.

@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1276 (2026-12-27)
+**Status:** current as of 1.0.1277 (2026-12-27)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1277 highlights (2026-12-27)
+
+- Icon `onload` triggers canvas repaint. Verified in real Electron: current icons appear without interaction; Gift of the Cleansed shows three options after allocation; Jado/T15 corrupted/3 Delirium Tablets setup persisted to atlasState.
 
 ## 1.0.1276 highlights (2026-12-27)
 

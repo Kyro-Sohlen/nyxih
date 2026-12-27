@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1277
+
+Released 2026-12-27.
+
+- Atlas icons now repaint when their bundled WebP finishes loading; previously the first view showed only rings until an interaction.
+- Survived source verification: 1.0.1.2.2 descriptions, Gift of the Cleansed options, saved waystone/tablet setup, per-tree counters.
+
 ## Status: 1.0.1276
 
 Released 2026-12-27.

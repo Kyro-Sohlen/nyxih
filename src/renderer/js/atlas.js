@@ -6,7 +6,12 @@ const canvas = $('atlas-canvas'), ctx = canvas.getContext('2d'), stage = $('atla
 const iconCache = new Map();
 function nodeIcon(node) {
   if (!node.icon) return null;
-  if (!iconCache.has(node.icon)) { const img = new Image(); img.src = `./assets/${node.icon}`; iconCache.set(node.icon, img); }
+  if (!iconCache.has(node.icon)) {
+    const img = new Image();
+    img.onload = () => scheduleDraw();
+    img.src = `./assets/${node.icon}`;
+    iconCache.set(node.icon, img);
+  }
   const img = iconCache.get(node.icon); return img.complete && img.naturalWidth ? img : null;
 }
 let tree, graph, serverState = { plans: [], activePlanId: '' }, current = null;
