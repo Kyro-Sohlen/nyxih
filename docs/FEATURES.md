@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1271 (2026-12-27)
+**Status:** current as of 1.0.1272 (2026-12-27)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1272 highlights (2026-12-27)
+
+- **Official GGG listing rendering:** `buildPreview` in `src/main/trade/search-service.js` now evaluates templated `properties` such as `Recovers {0} Mana every {1} Seconds` using typed `values`; `preview.properties[i]` gains `inline:true`, `segments:[{text,style,value?}]`. Renderers (`price.js` and `search.js`) output literal blue text + highlighted value classes, preserving augmented style flag1. Legacy plain properties remain same shape.
+- **Correct listing blocks:** description now only `secDescrText` (gems); `descrText` stays `helpText` and is not shown as an effect. Added `preview.flavourText` from `item.flavourText` with cleaned line breaks. Both views render `.ggg-flavour` gold italic, move `.ggg-corrupt` after mods/description and before flavour/buyout. New CSS `.ggg-prop-line`, `.ggg-prop-text`, `.ggg-val-aug`, `.ggg-flavour`.
+- **Evidence:** live public PoE2 fetch saved to `test/fixtures/trade2-templated-lavianga-item.json`; `test/trade-templated-properties.test.mjs` verifies actual mapping + Price detail HTML incl quality row, no tokens/use hint, flavor, corrupt ordering; existing search-mods/gem/build preview tests pass. Source smoke with live-shaped listing in Trade Search `searchTemplatedCardOk:true` and visual capture `search-card-templated-flask` looks like official.
+- **Unchanged:** stable1.0.1270 window lifecycle/hotkey behavior, illustrated1.0.1271 unidentified picker.
 
 ## 1.0.1271 highlights (2026-12-27)
 

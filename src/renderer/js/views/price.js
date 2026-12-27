@@ -585,6 +585,17 @@ export function gggListingDetailHtml(listing) {
   const subtitle = typeLine && typeLine !== title ? typeLine : '';
   const propertyRows = (preview.properties || [])
     .map((property) => {
+      if (property.inline) {
+        const segments = Array.isArray(property.segments) ? property.segments : [];
+        const sentence = segments
+          .map((segment) =>
+            segment.value
+              ? `<strong class="${gggPropertyClass(property.name, 0)}${Number(segment.style) === 1 ? ' ggg-val-aug' : ''}">${esc(segment.text)}</strong>`
+              : `<span class="ggg-prop-text">${esc(segment.text)}</span>`
+          )
+          .join('');
+        return `<div class="ggg-prop ggg-prop-line">${sentence || esc(property.name)}</div>`;
+      }
       const values = (property.values || [])
         .map(
           (value, valueIndex) =>
@@ -620,6 +631,10 @@ export function gggListingDetailHtml(listing) {
   const descriptionHtml = description
     ? `<div class="ggg-description">${esc(description)}</div>`
     : '';
+  const flavourText = String(preview.flavourText || '');
+  const flavourHtml = flavourText
+    ? `<div class="ggg-flavour">${esc(flavourText)}</div>`
+    : '';
   const mods = gggModRowsHtml(listing.displayMods || []);
   const priceAmount = Number.isFinite(Number(listing.price?.amount))
     ? Number(listing.price.amount)
@@ -644,7 +659,6 @@ export function gggListingDetailHtml(listing) {
     <div class="ggg-head">
       <div class="ggg-title">${esc(title)}</div>
       ${subtitle ? `<div class="ggg-subtitle">${esc(subtitle)}</div>` : ''}
-      ${listing.corrupted ? '<div class="ggg-corrupt">Corrupted</div>' : ''}
     </div>
     ${socketsHtml}
     ${tagsHtml}
@@ -652,6 +666,8 @@ export function gggListingDetailHtml(listing) {
     ${metaLines.length ? `<div class="ggg-divider ggg-divider-props"></div><div class="ggg-meta">${metaLines.map((line) => `<div class="ggg-meta-line">${line}</div>`).join('')}</div>` : ''}
     ${mods ? `<div class="ggg-divider"></div><div class="ggg-mods">${mods}</div>` : ''}
     ${descriptionHtml}
+    ${listing.corrupted ? '<div class="ggg-corrupt">Corrupted</div>' : ''}
+    ${flavourHtml}
     ${buyout}
     ${stats ? `<div class="ggg-stats">${stats}</div>` : ''}
   </div>`;

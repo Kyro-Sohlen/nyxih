@@ -1,0 +1,135 @@
+{
+  "realm": "poe2",
+  "verified": true,
+  "w": 1,
+  "h": 2,
+  "icon": "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvVW5pcXVlcy9MYXZpYW5nYXNTcGlyaXQiLCJ3IjoxLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIiwibGV2ZWwiOjF9XQ/ef79cd6b0d/LaviangasSpirit.png",
+  "league": "Conquerors of Wraeclast",
+  "id": "7fc30eb6a7365f4caaaa0017a28f6996e1a8bec63c956a7ceb7dfd12f7d050d6",
+  "name": "Lavianga's Spirits",
+  "typeLine": "Gargantuan Mana Flask",
+  "baseType": "Gargantuan Mana Flask",
+  "rarity": "Unique",
+  "ilvl": 73,
+  "identified": true,
+  "note": "~price 25 chaos",
+  "corrupted": true,
+  "properties": [
+    {
+      "name": "[Flask]",
+      "values": [],
+      "displayMode": 0,
+      "type": 109
+    },
+    {
+      "name": "Recovers {0} Mana every {1} Seconds",
+      "values": [
+        [
+          "41",
+          1
+        ],
+        [
+          "2",
+          0
+        ]
+      ],
+      "displayMode": 3
+    },
+    {
+      "name": "Consumes {0} of {1} Charges on use",
+      "values": [
+        [
+          "10",
+          0
+        ],
+        [
+          "75",
+          0
+        ]
+      ],
+      "displayMode": 3
+    },
+    {
+      "name": "Currently has {0} Charges",
+      "values": [
+        [
+          "0",
+          0
+        ]
+      ],
+      "displayMode": 3
+    }
+  ],
+  "requirements": [
+    {
+      "name": "Level",
+      "values": [
+        [
+          "49",
+          0
+        ]
+      ],
+      "displayMode": 0,
+      "type": 62
+    }
+  ],
+  "explicitMods": [
+    {
+      "description": "This Flask cannot be Used but applies its Effect constantly",
+      "domain": "explicit",
+      "hash": "stat.explicit.stat_2980117882",
+      "mods": [
+        {
+          "level": 62,
+          "magnitudes": [
+            {
+              "min": "1",
+              "max": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "78% reduced Amount Recovered",
+      "domain": "explicit",
+      "hash": "stat.explicit.stat_700317374",
+      "mods": [
+        {
+          "magnitudes": [
+            {
+              "min": "-80",
+              "max": "-70"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "descrText": "Right click to drink. Can only hold charges while in belt. Refill at [Wells|Wells] or by killing monsters.",
+  "flavourText": [
+    "\"How do I cope with what I witnessed on Wraeclast?\r",
+    "Thank the Ancestors! My cup, it overflows.\"\r",
+    "- Lavianga, former advisor to Kaom"
+  ],
+  "frameType": 3,
+  "frameTypeId": "Unique",
+  "extended": {
+    "hashes": {
+      "explicit": [
+        [
+          "explicit.stat_2980117882",
+          [
+            0
+          ]
+        ],
+        [
+          "explicit.stat_700317374",
+          [
+            1
+          ]
+        ]
+      ]
+    }
+  }
+}

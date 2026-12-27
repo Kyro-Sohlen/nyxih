@@ -384,6 +384,18 @@ function buildPreview(item = {}) {
       .map((value) => (Array.isArray(value) ? value[0] : value))
       .filter((value) => value !== null && value !== undefined && value !== '')
       .map((value) => cleanTradeTokens(value));
+  // Newer trade fetches put these displayed stat lines in properties as a
+  // template ("Recovers {0} Mana every {1} Seconds") plus typed values. Keep
+  // the second value entry: 1 marks an augmented (blue) roll on GGG's card.
+  const valueParts = (entry) =>
+    (entry.values || [])
+      .map((value) => {
+        const text = Array.isArray(value) ? value[0] : value;
+        if (text === null || text === undefined || text === '') return null;
+        const style = Array.isArray(value) ? Number(value[1]) : 0;
+        return { text: cleanTradeTokens(text), style: Number.isFinite(style) ? style : 0 };
+      })
+      .filter(Boolean);
   const properties = [];
   const tags = [];
   let itemClass = '';
@@ -393,6 +405,7 @@ function buildPreview(item = {}) {
     const rawName = String(property.name || '');
     const name = cleanTradeTokens(rawName);
     const propertyValues = values(property);
+    const templated = /\{\d+\}/.test(rawName);
     if (!propertyValues.length) {
       // Gems put their keyword tags in a value-less property whose name is the
       // raw "[Attack], [Buff], [Trigger], [AoESkill|AoE], …" markup. Extract
@@ -410,7 +423,42 @@ function buildPreview(item = {}) {
         if (!itemClass && !gem && tagTokens.length === 1) itemClass = tagTokens[0];
         continue;
       }
-      if (!itemClass && name) itemClass = name;
+      if (!templated) {
+        if (!itemClass && name) itemClass = name;
+        continue;
+      }
+    }
+    if (templated) {
+      const parts = valueParts(property);
+      const segments = [];
+      let cursor = 0;
+      for (const match of rawName.matchAll(/\{(\d+)\}/g)) {
+        if (match.index > cursor) {
+          const literal = cleanTradeTokens(rawName.slice(cursor, match.index));
+          if (literal) segments.push({ text: literal });
+        }
+        const part = parts[Number(match[1])];
+        if (part) segments.push({ ...part, value: true });
+        else segments.push({ text: match[0] });
+        cursor = match.index + match[0].length;
+      }
+      if (cursor < rawName.length) {
+        const literal = cleanTradeTokens(rawName.slice(cursor));
+        if (literal) segments.push({ text: literal });
+      }
+      const evaluated = segments
+        .map((segment) => segment.text)
+        .join('')
+        .replace(/\s+/g, ' ')
+        .trim();
+      properties.push({
+        name: evaluated,
+        values: propertyValues,
+        key: propertySortKey(rawName),
+        value: propertyNumberValue(propertyValues),
+        inline: true,
+        segments
+      });
       continue;
     }
     properties.push({
@@ -429,8 +477,15 @@ function buildPreview(item = {}) {
           )
         : []
     : [];
-  const description = cleanTradeTokens(item.secDescrText || item.descrText || '');
-  const helpText = item.secDescrText ? cleanTradeTokens(item.descrText || '') : '';
+  // descrText is GGG's usage hint ("Right click to drink…") and is not part of
+  // the official listing preview. The real effect description is secDescrText
+  // (skill gems). Flavour text is a separate block shown after Corruption.
+  const description = cleanTradeTokens(item.secDescrText || '');
+  const helpText = cleanTradeTokens(item.descrText || '');
+  const flavourText = (Array.isArray(item.flavourText) ? item.flavourText : [])
+    .map((line) => cleanTradeTokens(String(line || '').replace(/\r/g, '')).trim())
+    .filter(Boolean)
+    .join('\n');
   return {
     itemClass: itemClass || (gem ? 'Gem' : ''),
     properties,
@@ -440,6 +495,7 @@ function buildPreview(item = {}) {
     tags: [...new Set(tags)],
     description,
     helpText,
+    flavourText,
     gem,
     gemSockets
   };

@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1272
+
+Released 2026-12-27.
+
+- **GGG trade listing formatting fixed:** newer trade fetches put stat lines in `properties` as templates such as `Recovers {0} Mana every {1} Seconds` with typed values. We were showing the raw `{0}` / `{1}` text plus an appended `: 43, 2`; now each placeholder is replaced inline with its real value (preserving GGG's blue augmented-value styling), so the card reads `Recovers 41 Mana every 2 Seconds`, `Consumes 10 of 75 Charges on use`, `Currently has 0 Charges`.
+- **Matches the official listing layout:** removed the incorrect “Right click to drink…” usage hint from listings, added the unique-item flavour text in its GGG gold italic style, and moved `Corrupted` below the modifiers (before flavour/buyout) as on the official trade site. Applied to both Trade Search cards and expanded Price Check listing details. Gem skill descriptions are unchanged.
+- **Tested with a real captured GGG item:** added the fetched Lavianga's Spirits / Gargantuan Mana Flask fixture and tests for template evaluation, new-format `[Quality]` rows, no remaining placeholders, flavour lines, and semantic order (mods → Corrupted → flavour → buyout). Source smoke renders the real-shaped listing in Trade Search and captures `search-card-templated-flask` with all checks true.
+
 ## Status: 1.0.1271
 
 Released 2026-12-27.

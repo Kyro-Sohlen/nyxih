@@ -6771,6 +6771,7 @@ let regexNarrowOk = false;
   let compareRuleOk = false;
   let searchSortOk = false;
 let searchCardOk = false;
+let searchTemplatedCardOk = false;
 let searchCardLightOk = false;
   let searchGemCardOk = false;
   let searchHoverOk = false;
@@ -9696,6 +9697,92 @@ let priceTrapOk = false;
         document.querySelectorAll('.is-demo-hover').forEach((el) => el.classList.remove('is-demo-hover'));
       })()`);
     }
+
+    // Live PoE2 fetch shape (saved response): GGG now puts stat lines such as
+    // "Recovers {0} Mana every {1} Seconds" in properties with typed values.
+    // Trade Search must evaluate them like the official site, omit the usage
+    // hint, and keep Corruption then flavour text after the mods.
+    {
+      const laviangaItem = JSON.parse(
+        fs.readFileSync(
+          path.join(app.getAppPath(), 'test', 'fixtures', 'trade2-templated-lavianga-item.json'),
+          'utf8'
+        )
+      );
+      const laviangaListings = await searchService.mapFetchedListings(
+        {
+          result: [
+            {
+              id: 'smoke-lavianga',
+              listing: {
+                price: { amount: 1, currency: 'divine', type: '~price' },
+                account: { name: 'SmokeSeller#1234' },
+                indexed: new Date().toISOString()
+              },
+              item: laviangaItem
+            }
+          ]
+        },
+        {
+          normalized: 'poe2',
+          league: 'Conquerors of Wraeclast',
+          cacheDir: path.join(app.getPath('userData'), 'cache')
+        }
+      );
+      const templatedState = await searchWindow.webContents.executeJavaScript(`(() => {
+        renderResults({
+          id: 'templated-flask-test',
+          total: 1,
+          url: 'https://example.test',
+          travelReady: 1,
+          listings: ${JSON.stringify(laviangaListings)}
+        });
+        const card = document.querySelector('.ggg-card');
+        if (!card) return { card: false };
+        const text = card.innerText;
+        const mods = card.querySelector('.ggg-mods');
+        const corrupt = card.querySelector('.ggg-corrupt');
+        const flavour = card.querySelector('.ggg-flavour');
+        const follows = (later, earlier) =>
+          Boolean(earlier && later && (earlier.compareDocumentPosition(later) & Node.DOCUMENT_POSITION_FOLLOWING));
+        return {
+          card: true,
+          props: [...card.querySelectorAll('.ggg-prop-line')].map((el) => el.textContent.trim()),
+          augmented: [...card.querySelectorAll('.ggg-prop-line .ggg-val-aug')].map((el) => el.textContent),
+          noTokens: !/\\{\\d+\\}/.test(text),
+          noUsageHint: !text.includes('Right click to drink'),
+          mods: Boolean(mods),
+          corrupted: corrupt?.textContent.trim() || '',
+          flavour: flavour?.textContent || '',
+          order: follows(corrupt, mods) && follows(flavour, corrupt) && follows(card.querySelector('.ggg-buyout'), flavour),
+          title: card.querySelector('.ggg-title')?.textContent.trim() || ''
+        };
+      })()`);
+      searchTemplatedCardOk = Boolean(
+        templatedState.card &&
+          templatedState.title === "Lavianga's Spirits" &&
+          JSON.stringify(templatedState.props) ===
+            JSON.stringify([
+              'Recovers 41 Mana every 2 Seconds',
+              'Consumes 10 of 75 Charges on use',
+              'Currently has 0 Charges'
+            ]) &&
+          JSON.stringify(templatedState.augmented) === JSON.stringify(['41']) &&
+          templatedState.noTokens &&
+          templatedState.noUsageHint &&
+          templatedState.mods &&
+          templatedState.corrupted === 'Corrupted' &&
+          templatedState.flavour.includes('How do I cope with what I witnessed on Wraeclast?') &&
+          templatedState.flavour.includes('former advisor to Kaom') &&
+          templatedState.order
+      );
+      if (!searchTemplatedCardOk) {
+        console.log('SMOKE_SEARCH_TEMPLATED_CARD ' + JSON.stringify(templatedState, null, 2));
+      }
+      await wait(350);
+      await capture(searchWindow, 'search-card-templated-flask');
+    }
+
     // Let the initial filter/leagues load finish before driving the busy UI.
     // The official filter/stat metadata is a network read on a cold process;
     // allow it to settle before driving the activity UI.
@@ -13049,6 +13136,7 @@ let priceTrapOk = false;
       dividerOk,
       searchSortOk,
       searchCardOk,
+      searchTemplatedCardOk,
       searchCardLightOk,
       searchGemCardOk,
       searchHoverOk,
@@ -13134,6 +13222,7 @@ let priceTrapOk = false;
     if (!stopwatchPageOk) throw new Error('Stopwatch sub-view inside Companion did not render');
     if (!searchSortOk) throw new Error('trade search sorting helpers failed to load');
     if (!searchCardOk) throw new Error('trade search listing cards did not render in the GGG-style layout');
+    if (!searchTemplatedCardOk) throw new Error('Trade Search left templated property placeholders, a usage hint, or misplaced Corruption/flavour on the Lavianga listing');
     if (!searchCardLightOk) throw new Error('trade search card colours changed with the light theme');
     if (!searchGemCardOk) throw new Error('gem listing card did not show sockets, tags, description and proper stats');
     if (!searchOtherHintOk) throw new Error('PoE1 item search did not point out that Rain of Blades exists in PoE2');

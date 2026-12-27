@@ -2112,6 +2112,19 @@ function renderResults(result) {
         const sortKey = property.key ? `prop:${property.key}` : '';
         const active = sortKey && state.sortKey === sortKey;
         const arrow = active ? (state.sortDir < 0 ? ' ↓' : ' ↑') : '';
+        if (property.inline) {
+          const segments = Array.isArray(property.segments) ? property.segments : [];
+          const sentence = segments
+            .map((segment) =>
+              segment.value
+                ? `<strong class="${propertyValueClass(property.name, 0)}${Number(segment.style) === 1 ? ' ggg-val-aug' : ''}">${esc(segment.text)}</strong>`
+                : `<span class="ggg-prop-text">${esc(segment.text)}</span>`
+            )
+            .join('');
+          const inner = `<span class="ggg-prop-sentence">${sentence || esc(property.name)}</span>${arrow}`;
+          if (!sortKey) return `<div class="ggg-prop ggg-prop-line">${inner}</div>`;
+          return `<button class="ggg-prop ggg-prop-line is-sortable ${active ? 'is-sorted' : ''}" type="button" data-sort-key="${esc(sortKey)}" title="Sort by ${esc(property.name)}">${inner}</button>`;
+        }
         const values = (property.values || [])
           .map(
             (value, valueIndex) =>
@@ -2186,7 +2199,6 @@ function renderResults(result) {
           <div class="ggg-head">
             <div class="ggg-title">${esc(title)}${isLiveNew ? '<span class="ggg-live-badge">NEW</span>' : ''}</div>
             ${subtitle ? `<div class="ggg-subtitle">${esc(subtitle)}</div>` : ''}
-            ${listing.corrupted ? `<div class="ggg-corrupt">${esc('Corrupted')}</div>` : ''}
           </div>
           ${socketsHtml}
           ${tagsHtml}
@@ -2206,6 +2218,8 @@ function renderResults(result) {
           }
           ${mods ? `<div class="ggg-divider"></div><div class="ggg-mods">${mods}</div>` : ''}
           ${descriptionHtml}
+          ${listing.corrupted ? `<div class="ggg-corrupt">${esc('Corrupted')}</div>` : ''}
+          ${preview.flavourText ? `<div class="ggg-flavour">${esc(preview.flavourText)}</div>` : ''}
           ${buyoutLine}
           ${statChips ? `<div class="ggg-stats">${statChips}</div>` : ''}
         </div>

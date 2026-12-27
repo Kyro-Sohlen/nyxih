@@ -418,8 +418,12 @@
   cursor: default;
 }
 .ggg-prop-label { color: var(--ggg-blue); }
+.ggg-prop-line { gap: 0; }
+.ggg-prop-line .ggg-prop-text { color: var(--ggg-blue); }
+.ggg-prop-line .ggg-prop-sentence { white-space: normal; }
 .ggg-prop strong { font-weight: 500; }
 .ggg-prop .ggg-val { color: var(--ggg-white); }
+.ggg-prop .ggg-val.ggg-val-aug { color: var(--ggg-blue); }
 .ggg-prop .ggg-val-fire { color: var(--poe-fire); }
 .ggg-prop .ggg-val-cold { color: var(--poe-cold); }
 .ggg-prop .ggg-val-lightning { color: var(--poe-lightning); }
@@ -1058,5 +1062,21 @@
 .ggg-gem-sockets:empty,
 .ggg-tags:empty,
 .ggg-description:empty {
+  display: none;
+}
+.ggg-flavour {
+  margin: 6px 4px 2px;
+  color: var(--ggg-gold);
+  font: italic 13px/1.5 var(--ggg-font);
+  letter-spacing: 0.01em;
+  text-align: center;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.price-detail-ggg .ggg-flavour {
+  margin: 6px 6px 3px;
+  font-size: 13px;
+}
+.ggg-flavour:empty {
   display: none;
 }
