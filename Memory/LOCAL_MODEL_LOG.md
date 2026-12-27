@@ -1261,3 +1261,6 @@ See `Development/CHANGELOG.md` (long history) and old `Memory/SESSION_LOG.md` / 
 
 ## 2026-12-27 — Released Nyxih 1.0.1285 (open-affix auto-count clarity)
 - Counts already0/0 were correct: Magic max1+1, helmet one hybrid prefix+one suffix. Visible rollText now `0 free · 1 of 1 used`, input auto count. Magic auto-tick only value>0; full Magic & Rare unticked. Regression sparse Magic one free suffix ticked/min1; full0 free unticked; Rare2/2 unticked.928 tests audit129 validate/build. Releasefe899e8f CI52164372764 installed1.0.1285. Full smoke not rerun.
+
+## 2026-12-27 — Released Nyxih 1.0.1286 (concise open-slot labels + prefilled fields)
+- Removed verbose free/used wording; labels simple `Open Prefixes (N)`, field prefilled N. Positive Magic ticked only; Rare shows2 label and value2 in render regression. Old0.70 count same0/0 for full Magic hybrid.928 tests audit129 validate/build. Release35247800 CI52165624498 installed1.0.1286.

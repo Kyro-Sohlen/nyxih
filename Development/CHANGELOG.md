@@ -2,7 +2,7 @@
 
 ## Release 1.0.1286 — Concise Open Prefix/Suffix counts and prefilled numeric fields
 
-- Reverted verbose free/used label to simple `Open Prefixes (N)` / `Open Suffixes (N)`, same automatic value prefilled in adjacent field. Positive checked counts sent; Magic positive auto-tick only. Supplied Magic helmet legitimately0/0: Maestro hybrid prefix (both stat lines) occupies1 of1 prefix plus suffix=full. Rare regression renders Open Prefixes (2)/Suffixes(2), fields value2 with data-min; sparse Magic free suffix1 auto-ticked.928 tests audit129 validate/build pass. Release pending.
+- Reverted verbose free/used label to simple `Open Prefixes (N)` / `Open Suffixes (N)`, same automatic value prefilled in adjacent field. Positive checked counts sent; Magic positive auto-tick only. Supplied Magic helmet legitimately0/0: Maestro hybrid prefix (both stat lines) occupies1 of1 prefix plus suffix=full. Rare regression renders Open Prefixes (2)/Suffixes(2), fields value2 with data-min; sparse Magic free suffix1 auto-ticked.928 tests audit129 validate/build pass. Release **`35247800`**,tagv1.0.1286,CI52165624498 success; setup **193,966,130** SHA512 `xDSbPt95iWVkyOz2eGg1TyR978Gt8O05q/E2OWBUOmaPqTQamc0iJMh/dyE7DlzlYA3vSfsRK1kmqcwEOvGOdA==` matches latest,portable **176,465,870**,block **203,824**. Installed1.0.1286. Full smoke not rerun.
 
 
 ## Release 1.0.1285 — Explain auto-filled open-affix counts and remove pointless zero ticks
