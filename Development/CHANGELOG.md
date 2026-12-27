@@ -1,5 +1,10 @@
 # Changelog
 
+## Release 1.0.1292 — Extend slim title chrome to utility windows
+
+- slim-window.css now also loaded in price/live-popup/timer/tasks/services/market-favorites/regex-palette with body slim-window. Specific quiet background/spacing rules for services-top, popup-head, timer/tasks/favorites heads, lp-head; compact overlays keep useful heights. Transient incoming request, ready toast and updater are not title-bar windows. Label regression pass; no visual runtime smoke.
+
+
 ## Release 1.0.1291 — Shared slim title bar for main secondary windows
 
 - New styles/slim-window.css loaded last in atlas/builds/compare/market/rapid-buy/regex-builder/search/war-atlas; body gets slim-window class. 44px strip, compact heading text, round22px brand marks, no border, same surface-panel-2; no-drag controls. Note remains base reference. Compact utility windows (live popup, price popup, timer, tasks, etc.) not yet migrated. Focused8/8 pass; no visual smoke.

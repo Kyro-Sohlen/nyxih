@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1292
+
+Released 2026-12-27.
+
+- Extended shared slim chrome to Services, Price Check, Live Search, Timer, Tasks, Market Favourites and Regex Palette, retaining compact overlay heights and controls.
+
 ## Status: 1.0.1291
 
 Released 2026-12-27.
