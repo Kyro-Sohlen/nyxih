@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1297
+
+Released 2026-12-27.
+
+- Planning: top title “Builds & Farming plans”; hero “Farming plans”, card “Build”, Quick Viewer retained; removed Separate plans information tile and duplicate wording.
+- Trade Search, Market and Regex Builder now use Note header hierarchy: gold uppercase eyebrow above white 13px title, 22px round badge with16px logo.
+
 ## Status: 1.0.1296
 
 Released 2026-12-27.
