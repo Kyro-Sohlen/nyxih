@@ -1,5 +1,10 @@
 # Changelog
 
+## Release 1.0.1293 — Keep Price Check header unchanged
+
+- Removed slim-window stylesheet/body class from price.html and popup-head rule. Price Check has functional item name/actions not decorative titlebar.
+
+
 ## Release 1.0.1292 — Extend slim title chrome to utility windows
 
 - slim-window.css now also loaded in price/live-popup/timer/tasks/services/market-favorites/regex-palette with body slim-window. Specific quiet background/spacing rules for services-top, popup-head, timer/tasks/favorites heads, lp-head; compact overlays keep useful heights. Transient incoming request, ready toast and updater are not title-bar windows. Label regression pass; no visual runtime smoke.

@@ -52,7 +52,6 @@
   -webkit-app-region: drag;
 }
 .slim-window .services-top :is(button, input, select, a, [role="button"]) { -webkit-app-region: no-drag; }
-.slim-window .popup-head { min-height: 44px; padding: 6px 10px; background: var(--surface-panel-2); }
 .slim-window :is(.timer-head, .tasks-head, .fav-head) {
   align-items: center;
   gap: 8px;

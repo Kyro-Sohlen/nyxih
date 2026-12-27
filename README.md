@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1293
+
+Released 2026-12-27.
+
+- Price Check excluded from slim window chrome: its functional item-name header stays exactly as before (no shared title bar, no popup-head override).
+
 ## Status: 1.0.1292
 
 Released 2026-12-27.
