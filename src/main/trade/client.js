@@ -7370,7 +7370,7 @@ async function priceCheck({
     }
   }
   if (game === 'poe2' && item.rarity === 'unique') {
-    const keepUniqueAugments = /^(?:Morior Invictus|Darkness Enthroned)$/i.test(
+    const keepUniqueRunes = /^(?:Morior Invictus|Darkness Enthroned)$/i.test(
       String(item.name || item.tradeName || '').trim()
     );
     grouped = grouped.filter((group) => {
@@ -7382,11 +7382,19 @@ async function priceCheck({
         return true;
       }
       if (
-        !keepUniqueAugments &&
+        !keepUniqueRunes &&
         (group.rune ||
           (group.mods || []).some((mod) => mod.type === 'rune' || mod.label === 'rune')) &&
-        !/^Destroys all Augment Sockets/i.test(String(group.text || ''))
+        !/^Destroys all Augment Sockets/i.test(String(group.text || '')) &&
+        !(group.mods || []).some(
+          (mod) =>
+            mod.annotated === true ||
+            /^(?:soulcore|augment|addedrune)$/i.test(String(mod.label || ''))
+        )
       ) {
+        // Keep actual socketed rune/soul-core rows (tagged by the clipboard or
+        // an advanced header). Runeforged unique powers are inherent rune-like
+        // stats, not socketed items, so they remain out of the unique price UI.
         return false;
       }
       return !ee2Poe2HiddenUniqueGroup(group, item);
@@ -8167,6 +8175,7 @@ async function priceCheck({
         choice: Boolean(group.choice),
         alwaysFixed: Boolean(group.alwaysFixed),
         variable: Boolean(group.variable),
+        runeName: group.runeInfo?.name || null,
         pseudo: group.pseudo,
         corrupted: Boolean(group.corrupted),
         pseudoCount: pseudoContributorCount,

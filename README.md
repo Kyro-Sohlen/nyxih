@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1300
+
+Released 2026-12-28.
+
+- Atlas farming strategies now use a saved-strategy dropdown with **+ New**, **Save**, and an editable **Strategy name** field; selecting a saved strategy loads it immediately, while Duplicate and Delete remain available.
+- **Tablet mods** now matches the Waystone mods heading style, and the **+ Add**, **Trade**, and **Regex** setup actions have visible button shapes.
+- Price Check no longer shows the redundant “no matching listings — not priced” header chip. Socketed runes and soul cores are listed as named, checkable filter rows while their damage still contributes to Total DPS.
+
 ## Status: 1.0.1299
 
 Released 2026-12-27.

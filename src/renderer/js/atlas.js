@@ -74,16 +74,18 @@ function renderPoints() {
   if (s.tabletType && s.tabletCount) bits.push(`${s.tabletCount}× ${s.tabletType}`);
   $('atlas-tree-counts').innerHTML = SUBTREES.map((name) => `<span><b>${name === 'General' ? 'Atlas' : name}</b> ${counts[name] || 0}</span>`).join('') + (bits.length ? `<span class="atlas-setup-summary">${bits.map(esc).join(' · ')}</span>` : '');
 }
-function renderPlanList() {
+function renderPlanSelect() {
   if (isViewer) return;
-  const list = $('atlas-plan-list'); list.innerHTML = '';
-  for (const plan of serverState.plans) {
-    const b = document.createElement('button'); b.type = 'button'; b.dataset.planId = plan.id;
-    b.className = `atlas-plan${plan.id === current.id ? ' is-active' : ''}`;
-    b.innerHTML = `<span><b>${esc(plan.name || 'Untitled strategy')}</b><small>${esc(plan.farming || 'General')}</small></span><em>${spent(graph, plan.id === current.id ? current : plan)} pts</em>`;
-    b.addEventListener('click', () => { if (plan.id !== current.id) void selectPlan(plan.id); });
-    list.appendChild(b);
-  }
+  const select = $('atlas-plan-select');
+  if (!select) return;
+  select.innerHTML = serverState.plans
+    .map((plan) => {
+      const name = plan.id === current.id ? current.name : plan.name;
+      return `<option value="${esc(plan.id)}">${esc(name || 'Untitled strategy')}</option>`;
+    })
+    .join('');
+  select.value = current.id;
+  select._nyxihSync?.();
 }
 function syncMeta() {
   if (isViewer) return;
@@ -95,7 +97,7 @@ function syncMeta() {
   $('atlas-waystone-tier').value = s.waystoneTier ?? ''; $('atlas-waystone-mods').value = s.waystoneMinMods ?? ''; $('atlas-waystone-corrupted').checked = Boolean(s.waystoneCorrupted);
   $('atlas-tablet-type').textContent = s.tabletType || 'Choose tablet…'; $('atlas-tablet-count').value = s.tabletCount || '';
   renderSetupLists();
-  renderPoints(); renderPlanList(); renderResults(); refreshButtons(); $('atlas-tree-title').textContent = (current.name || 'ATLAS TREE').toUpperCase();
+  renderPoints(); renderPlanSelect(); renderResults(); refreshButtons(); $('atlas-tree-title').textContent = (current.name || 'ATLAS TREE').toUpperCase();
 }
 function saveSetup(patch) {
   current.setup = { ...setupOf(), ...patch }; current.updatedAt = new Date().toISOString();
@@ -103,7 +105,7 @@ function saveSetup(patch) {
   const s = setupOf();
   renderMasterSelection();
   $('atlas-tablet-type').textContent = s.tabletType || 'Choose tablet…';
-  renderSetupLists(); renderPoints(); renderPlanList(); void persist();
+  renderSetupLists(); renderPoints(); renderPlanSelect(); void persist();
 }
 function renderSetupLists() {
   const s = setupOf();
@@ -246,12 +248,13 @@ async function createPlan(copyFrom = null) {
   serverState.plans.push(plan); await window.nyxih.atlasSavePlan(plan); await selectPlan(plan.id);
   toast(copyFrom ? 'Strategy duplicated — edit freely.' : 'New Atlas strategy created.');
 }
-async function saveStrategy() { await persist(true); toast('Strategy saved with allocation, bonuses and farming set-up.'); }
-function openLoadPicker() {
-  openPicker('Load saved strategy', 'Choose a saved Atlas strategy. Loading replaces the current working tree with that saved snapshot.', () => serverState.plans.map((p) => ({
-    label: p.name || 'Untitled strategy', sub: `${spent(graph, p)} points · ${p.farming || 'General mapping'}`, selected: p.id === current.id,
-    onPick: () => { closePicker(); void selectPlan(p.id); }
-  })));
+async function saveStrategy() {
+  const name = String(current.name || '').trim();
+  if (!name) { toast('Give this strategy a name before saving.'); $('atlas-name').focus(); return; }
+  current.name = name;
+  syncMeta();
+  await persist(true);
+  toast('Strategy saved with allocation, bonuses and farming set-up.');
 }
 async function deletePlan() {
   if (isViewer) return;
@@ -478,8 +481,9 @@ function bindChrome() {
   }
   $('atlas-close').addEventListener('click', () => window.nyxih.atlasClose?.()); $('atlas-open-viewer').addEventListener('click', () => window.nyxih.atlasViewerOpen?.());
   $('atlas-new').addEventListener('click', () => void createPlan()); $('atlas-duplicate').addEventListener('click', () => void createPlan(current)); $('atlas-delete').addEventListener('click', () => void deletePlan());
-  $('atlas-save').addEventListener('click', () => void saveStrategy()); $('atlas-load').addEventListener('click', openLoadPicker);
-  $('atlas-name').addEventListener('input', (e) => { current.name = e.target.value; syncTitleOnly(); void persist(); }); $('atlas-farming').addEventListener('input', (e) => { current.farming = e.target.value; void persist(); renderPlanList(); });
+  $('atlas-save').addEventListener('click', () => void saveStrategy());
+  $('atlas-plan-select').addEventListener('change', (e) => { if (e.target.value !== current.id) void selectPlan(e.target.value); });
+  $('atlas-name').addEventListener('input', (e) => { current.name = e.target.value; syncTitleOnly(); void persist(); }); $('atlas-farming').addEventListener('input', (e) => { current.farming = e.target.value; void persist(); renderPlanSelect(); });
   $('atlas-description').addEventListener('input', (e) => { current.description = e.target.value; void persist(); });
   $('atlas-master').addEventListener('change', (e) => { saveSetup({ master: e.target.value, masterPassives: [] }); syncMeta(); });
   $('atlas-master-passives').addEventListener('click', openMasterPassivesPicker);
@@ -525,7 +529,7 @@ document.querySelectorAll('[data-atlas-group-regex]').forEach((b) => b.addEventL
   $('atlas-choice-backdrop').addEventListener('mousedown', (event) => { if (event.target === $('atlas-choice-backdrop')) closeChoiceDialog(); });
   window.addEventListener('keydown', (e) => { if (!(e.ctrlKey || e.metaKey)) { if (e.key === 'Escape') { if (!$('atlas-picker-backdrop').hidden) closePicker(); else if (!$('atlas-choice-backdrop').hidden) closeChoiceDialog(); else { selected = null; renderDetail(); scheduleDraw(); } } return; } if (e.key.toLowerCase() === 'z' && !['INPUT','TEXTAREA'].includes(e.target.tagName)) { e.preventDefault(); if (e.shiftKey) redoOne(); else undoOne(); } else if (e.key.toLowerCase() === 'y' && !['INPUT','TEXTAREA'].includes(e.target.tagName)) { e.preventDefault(); redoOne(); } });
 }
-function syncTitleOnly() { $('atlas-tree-title').textContent = (current.name || 'ATLAS TREE').toUpperCase(); renderPlanList(); }
+function syncTitleOnly() { $('atlas-tree-title').textContent = (current.name || 'ATLAS TREE').toUpperCase(); renderPlanSelect(); }
 function undoOne() { if (!undo.length || isViewer) return; redo.push(snapshot()); const p = undo.pop(); current = { ...current, ...p }; syncMeta(); renderDetail(); scheduleDraw(); void persist(); }
 function redoOne() { if (!redo.length || isViewer) return; undo.push(snapshot()); const p = redo.pop(); current = { ...current, ...p }; syncMeta(); renderDetail(); scheduleDraw(); void persist(); }
 let codeMode = 'export';

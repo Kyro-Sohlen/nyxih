@@ -6983,6 +6983,8 @@ let searchCardLightOk = false;
   let accountViewOk = false;
 let warAtlasOk = false;
     let buildsSmokeOk = false;
+    let atlasStrategiesUiOk = false;
+    let atlasPlansRestoredOk = false;
     let buildsTreeReopenOk = false;
     let buildsTreeReleaseOk = false;
     let buildsHotkeyOpened = false;
@@ -7024,6 +7026,7 @@ let rapidBuySmokeOk = false;
 let priceTabletOk = false;
 let priceCorruptedOk = false;
 let priceTrapOk = false;
+  let priceAgnarRunesOk = false;
   let priceUniqueChooserOk = false;
   let lensHitTestOk = false;
   let lensStaleFocusClickOk = false;
@@ -9575,6 +9578,66 @@ let priceTrapOk = false;
     );
     if (!priceTrapOk) console.log('SMOKE_TRAP ' + JSON.stringify(trapState, null, 2));
     await capture(priceWin, 'price-trap-base');
+
+    // Unique PoE2 socketed rune/soul-core rows: the Agnar clipboard with
+    // "Adds 18 to 30 Cold Damage (rune)" must show Perfect Glacial Rune as a
+    // checkable Rune row while Total DPS keeps its 60 DPS calculation. The
+    // fixture also carries noComparableListings=true to prove the noisy
+    // "no matching listings — not priced" header chip is gone.
+    closePrice();
+    await wait(250);
+    await openPriceCheck({ itemText: 'SMOKE_FIXTURE=price-result-agnar-runes.json' });
+    await wait(1400);
+    const agnarBefore = await priceWin.webContents.executeJavaScript(`(() => {
+      const rows = [...document.querySelectorAll('.stat-row')];
+      const rune = rows.find((row) => row.querySelector('.stat-rune-name')?.textContent.trim() === 'Perfect Glacial Rune');
+      return {
+        runeRows: rows.filter((row) => row.querySelector('.stat-rune-name')?.textContent.trim() === 'Perfect Glacial Rune').length,
+        runeText: rune?.querySelector('.stat-text')?.textContent.trim() || '',
+        pressed: rune?.querySelector('.check')?.getAttribute('aria-pressed') || '',
+        disabled: rune?.querySelector('.stat-number')?.disabled ?? null,
+        min: rune?.querySelector('.stat-number')?.value || '',
+        dps: rows.some((row) => /Total DPS/.test(row.querySelector('.stat-text')?.textContent || '') && /\\(60\\)/.test(row.innerText)),
+        edps: rows.some((row) => /Ele\\. DPS/.test(row.querySelector('.stat-text')?.textContent || '') && /\\(30\\)/.test(row.innerText)),
+        noPricedChip: /no matching listings\\s*—\\s*not priced/i.test(document.body.innerText),
+        chipTitle: [...document.querySelectorAll('.filter-top-chips [title]')].some((node) => /No listing matched all checked modifiers/.test(node.getAttribute('title') || '')),
+        emptyListingText: document.body.innerText.includes('No priced listings came back.')
+      };
+    })()`);
+    if (agnarBefore.runeRows === 1 && agnarBefore.pressed === 'false') {
+      await priceWin.webContents.executeJavaScript(`(() => {
+        const row = [...document.querySelectorAll('.stat-row')].find((item) => item.querySelector('.stat-rune-name')?.textContent.trim() === 'Perfect Glacial Rune');
+        row?.querySelector('.check')?.click();
+        return Boolean(row);
+      })()`);
+      await wait(350);
+    }
+    const agnarAfter = await priceWin.webContents.executeJavaScript(`(() => {
+      const row = [...document.querySelectorAll('.stat-row')].find((item) => item.querySelector('.stat-rune-name')?.textContent.trim() === 'Perfect Glacial Rune');
+      return {
+        pressed: row?.querySelector('.check')?.getAttribute('aria-pressed') || '',
+        disabled: row?.querySelector('.stat-number')?.disabled ?? null,
+        min: row?.querySelector('.stat-number')?.value || ''
+      };
+    })()`);
+    priceAgnarRunesOk = Boolean(
+      agnarBefore.runeRows === 1 &&
+        agnarBefore.runeText === 'Adds 18 to 30 Cold Damage' &&
+        agnarBefore.pressed === 'false' &&
+        agnarBefore.disabled === true &&
+        agnarBefore.dps &&
+        agnarBefore.edps &&
+        !agnarBefore.noPricedChip &&
+        !agnarBefore.chipTitle &&
+        agnarBefore.emptyListingText &&
+        agnarAfter.pressed === 'true' &&
+        agnarAfter.disabled === false &&
+        agnarAfter.min === '24'
+    );
+    if (!priceAgnarRunesOk) {
+      console.log('SMOKE_AGNAR_RUNES ' + JSON.stringify({ agnarBefore, agnarAfter }, null, 2));
+    }
+    await capture(priceWin, 'price-agnar-runes');
 
     // Unidentified Diamond: every possible unique is an illustrated card, and
     // clicking one must immediately ask the backend for that exact unique name
@@ -12203,6 +12266,237 @@ let priceTrapOk = false;
       }
     }
 
+    // Atlas editor: saved strategies are one dropdown, with + New / Save,
+    // an editable name field, and secondary Duplicate / Delete actions.
+    // Also check the live computed styling of the tablet heading and the
+    // Add/Trade/Regex buttons that share the farming set-up.
+    const atlasPlansPath = path.join(app.getPath('userData'), 'atlas-plans.json');
+    const atlasOriginalBytes = fs.existsSync(atlasPlansPath) ? fs.readFileSync(atlasPlansPath) : null;
+    const atlasUiDetails = { error: null };
+    try {
+      if (!atlasWindow || atlasWindow.isDestroyed()) await openAtlasWindow();
+      const atlasEval = (expression) => atlasWindow.webContents.executeJavaScript(expression);
+      const atlasReady = await smokeWaitFor(
+        () =>
+          atlasEval(
+            "Boolean(document.getElementById('atlas-plan-select')?.options.length && document.getElementById('atlas-name')?.type === 'text' && document.querySelector('.nyxih-select-atlas-plan-select .nyxih-select-label')?.textContent.trim())"
+          ),
+        9000
+      );
+      if (!atlasReady) throw new Error('Atlas editor did not become ready');
+      const readActiveAtlas = () => {
+        const state = atlasStore.read(app.getPath('userData'));
+        return state.plans.find((plan) => plan.id === state.activePlanId) || null;
+      };
+      const initialPlan = readActiveAtlas();
+      const initialUi = await atlasEval(`(() => {
+        const select = document.getElementById('atlas-plan-select');
+        const name = document.getElementById('atlas-name');
+        const rect = name?.getBoundingClientRect();
+        return {
+          optionCount: select?.options.length || 0,
+          selectedId: select?.value || '',
+          selectedLabel: document.querySelector('.nyxih-select-atlas-plan-select .nyxih-select-label')?.textContent.trim() || '',
+          name: name?.value || '',
+          nameVisible: Boolean(rect && rect.width > 0 && rect.height > 0 && name?.type === 'text'),
+          oldList: Boolean(document.getElementById('atlas-plan-list') || document.getElementById('atlas-load')),
+          newLabel: document.getElementById('atlas-new')?.textContent.trim() || '',
+          saveLabel: document.getElementById('atlas-save')?.textContent.trim() || ''
+        };
+      })()`);
+      atlasUiDetails.initial = initialUi;
+      if (
+        !initialPlan ||
+        initialUi.optionCount < 1 ||
+        initialUi.selectedId !== initialPlan.id ||
+        initialUi.selectedLabel !== (initialPlan.name || 'Untitled strategy') ||
+        !initialUi.nameVisible ||
+        initialUi.oldList ||
+        initialUi.newLabel !== '+ New' ||
+        initialUi.saveLabel !== 'Save'
+      ) {
+        throw new Error('Atlas strategy selector did not match the saved active plan');
+      }
+      const readAtlasField = (name) =>
+        atlasEval(
+          `document.getElementById('atlas-name')?.value === ${JSON.stringify(name)} && document.querySelector('.nyxih-select-atlas-plan-select .nyxih-select-label')?.textContent.trim() === ${JSON.stringify(name)}`
+        );
+      const renameAtlas = async (name) => {
+        const changed = await atlasEval(`(() => {
+          const input = document.getElementById('atlas-name');
+          if (!input) return false;
+          input.value = ${JSON.stringify(name)};
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          return true;
+        })()`);
+        if (!changed) throw new Error('Atlas strategy name field missing');
+        return smokeWaitFor(() => readAtlasField(name), 3000);
+      };
+      const chooseAtlas = (name) =>
+        atlasEval(`(() => {
+          const wrap = document.querySelector('.nyxih-select-atlas-plan-select');
+          wrap?.querySelector('.nyxih-select-button')?.click();
+          const option = [...(wrap?.querySelectorAll('.nyxih-select-option') || [])]
+            .find((entry) => entry.textContent.trim() === ${JSON.stringify(name)});
+          if (!option) return { clicked: false, options: [...(wrap?.querySelectorAll('.nyxih-select-option') || [])].map((entry) => entry.textContent.trim()) };
+          option.click();
+          return { clicked: true };
+        })()`);
+      const saveAtlas = async (expectedName, expectedId) => {
+        await atlasEval("document.getElementById('atlas-save').click(); true");
+        return smokeWaitFor(() => {
+          const state = atlasStore.read(app.getPath('userData'));
+          const active = state.plans.find((plan) => plan.id === state.activePlanId);
+          return Boolean(active && active.id === expectedId && active.name === expectedName);
+        }, 4000);
+      };
+
+      await atlasEval("document.getElementById('atlas-new').click(); true");
+      await smokeWaitFor(() => {
+        const active = readActiveAtlas();
+        return Boolean(active && active.id !== initialPlan.id && active.name.startsWith('Strategy '));
+      }, 4000);
+      const planA = readActiveAtlas();
+      if (!planA || planA.id === initialPlan.id) throw new Error('Atlas + New did not create a saved strategy');
+      await smokeWaitFor(() => readAtlasField(planA.name), 3000);
+      const renamedA = await renameAtlas('Smoke Atlas Farm A');
+      const savedA = renamedA && (await saveAtlas('Smoke Atlas Farm A', planA.id));
+      if (!savedA) throw new Error('Atlas first strategy rename/Save did not persist');
+
+      await atlasEval("document.getElementById('atlas-new').click(); true");
+      await smokeWaitFor(() => {
+        const active = readActiveAtlas();
+        return Boolean(active && active.id !== planA.id && active.name.startsWith('Strategy '));
+      }, 4000);
+      const planB = readActiveAtlas();
+      if (!planB || planB.id === planA.id) throw new Error('Atlas second + New did not create a saved strategy');
+      await smokeWaitFor(() => readAtlasField(planB.name), 3000);
+      const renamedB = await renameAtlas('Smoke Atlas Farm B');
+      const savedB = renamedB && (await saveAtlas('Smoke Atlas Farm B', planB.id));
+      if (!savedB) throw new Error('Atlas second strategy rename/Save did not persist');
+
+      const pickA = await chooseAtlas('Smoke Atlas Farm A');
+      const loadedA = Boolean(pickA?.clicked) && await smokeWaitFor(async () => {
+        const active = readActiveAtlas();
+        return active?.id === planA.id && await readAtlasField('Smoke Atlas Farm A');
+      }, 5000);
+      if (!loadedA) throw new Error(`Atlas dropdown did not load strategy A: ${JSON.stringify(pickA)}`);
+      const pickB = await chooseAtlas('Smoke Atlas Farm B');
+      const loadedB = Boolean(pickB?.clicked) && await smokeWaitFor(async () => {
+        const active = readActiveAtlas();
+        return active?.id === planB.id && await readAtlasField('Smoke Atlas Farm B');
+      }, 5000);
+      if (!loadedB) throw new Error(`Atlas dropdown did not load strategy B: ${JSON.stringify(pickB)}`);
+
+      const renamedB2 = await renameAtlas('Smoke Atlas Farm B Updated');
+      const savedB2 = renamedB2 && (await saveAtlas('Smoke Atlas Farm B Updated', planB.id));
+      if (!savedB2) throw new Error('Atlas saved strategy name update did not persist');
+
+      await atlasEval("document.querySelector('.atlas-setup').open = true; document.getElementById('atlas-side').scrollTop = 0; true");
+      await atlasEval("document.querySelector('[data-atlas-add-mod=\"waystoneRolls\"]')?.click(); true");
+      const atlasModPickerOpen = await smokeWaitFor(
+        () => atlasEval("!document.getElementById('atlas-picker-backdrop')?.hidden"),
+        2000
+      );
+      if (atlasModPickerOpen) {
+        await atlasEval(
+          "document.querySelector('#atlas-picker-options .atlas-picker-option')?.click(); true"
+        );
+      }
+      const atlasWaystoneModAdded = await smokeWaitFor(
+        () => atlasEval("Boolean(document.querySelector('#atlas-waystone-rolls .atlas-mod-chip'))"),
+        3000
+      );
+      atlasUiDetails.waystoneModAdded = atlasWaystoneModAdded;
+      await wait(300);
+      const atlasStyles = await atlasEval(`(() => {
+        const way = document.querySelector('.atlas-mod-head .atlas-mod-heading');
+        const tablet = document.querySelector('.atlas-section-break > .atlas-mod-heading');
+        const ws = way ? getComputedStyle(way) : null;
+        const ts = tablet ? getComputedStyle(tablet) : null;
+        const lineCount = (node) => {
+          if (!node) return 0;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          return [...range.getClientRects()].filter((rect) => rect.width > 1).length;
+        };
+        const buttons = [...document.querySelectorAll('.atlas-head-actions button')].map((button) => {
+          const style = getComputedStyle(button);
+          return {
+            text: button.textContent.trim(),
+            borderWidth: parseFloat(style.borderTopWidth) || 0,
+            borderStyle: style.borderTopStyle,
+            background: style.backgroundColor,
+            radius: parseFloat(style.borderTopLeftRadius) || 0,
+            disabled: button.disabled
+          };
+        });
+        return {
+          wayText: way?.textContent.trim() || '',
+          tabletText: tablet?.textContent.trim() || '',
+          wayLines: lineCount(way),
+          tabletLines: lineCount(tablet),
+          tabletTransform: ts?.textTransform || '',
+          sameColor: Boolean(ws && ts && ws.color === ts.color),
+          sameFont: Boolean(ws && ts && ws.fontSize === ts.fontSize),
+          sameWeight: Boolean(ws && ts && ws.fontWeight === ts.fontWeight),
+          sameLetter: Boolean(ws && ts && ws.letterSpacing === ts.letterSpacing),
+          buttons
+        };
+      })()`);
+      atlasUiDetails.styles = atlasStyles;
+      const buttonsShaped =
+        atlasStyles.buttons.length >= 7 &&
+        atlasStyles.buttons.every(
+          (button) =>
+            button.borderWidth > 0 &&
+            button.borderStyle === 'solid' &&
+            !['transparent', 'rgba(0, 0, 0, 0)'].includes(button.background) &&
+            button.radius > 0
+        );
+      const activeWaystoneActions =
+        atlasStyles.buttons.length >= 3 &&
+        atlasStyles.buttons.slice(0, 3).every((button) => !button.disabled);
+      atlasStrategiesUiOk = Boolean(
+        loadedA &&
+          loadedB &&
+          savedB2 &&
+          atlasWaystoneModAdded &&
+          activeWaystoneActions &&
+          atlasStyles.tabletText === 'Tablet mods' &&
+          atlasStyles.wayText === 'Waystone mods' &&
+          atlasStyles.tabletTransform === 'uppercase' &&
+          atlasStyles.wayLines === 1 &&
+          atlasStyles.tabletLines === 1 &&
+          atlasStyles.sameColor &&
+          atlasStyles.sameFont &&
+          atlasStyles.sameWeight &&
+          atlasStyles.sameLetter &&
+          buttonsShaped
+      );
+      await capture(atlasWindow, 'atlas-strategies');
+      await atlasEval("document.querySelector('.atlas-section-break')?.scrollIntoView({ block: 'center' }); true");
+      await wait(250);
+      await capture(atlasWindow, 'atlas-setup-headings');
+    } catch (error) {
+      atlasUiDetails.error = error?.message || String(error);
+    } finally {
+      try { closeAtlasWindow(); } catch { /* best effort */ }
+      try {
+        if (atlasOriginalBytes) fs.writeFileSync(atlasPlansPath, atlasOriginalBytes);
+        else if (fs.existsSync(atlasPlansPath)) fs.unlinkSync(atlasPlansPath);
+        atlasPlansRestoredOk = atlasOriginalBytes
+          ? Buffer.compare(fs.readFileSync(atlasPlansPath), atlasOriginalBytes) === 0
+          : !fs.existsSync(atlasPlansPath);
+      } catch (error) {
+        atlasUiDetails.restoreError = error?.message || String(error);
+        atlasPlansRestoredOk = false;
+      }
+    }
+    if (!atlasStrategiesUiOk || !atlasPlansRestoredOk) {
+      console.log('SMOKE_ATLAS_UI ' + JSON.stringify(atlasUiDetails, null, 2));
+    }
+
     /* ---------------- Services: live wiring against the SMOKE transport ---------------- */
     // Everything here runs on the deterministic in-process smoke transport and a
     // recorded game adapter: no production network, no real game input and no
@@ -14245,6 +14539,7 @@ let priceTrapOk = false;
       priceTabletOk,
       priceCorruptedOk,
       priceTrapOk,
+      priceAgnarRunesOk,
       priceUniqueChooserOk,
       lensHitTestOk,
       lensStaleFocusClickOk,
@@ -14272,6 +14567,8 @@ let priceTrapOk = false;
       searchFeedbackOk,
       accountViewOk,
       warAtlasOk,
+      atlasStrategiesUiOk,
+      atlasPlansRestoredOk,
       buildsSmokeOk,
       buildsTreeReopenOk,
       buildsTreeReleaseOk,
@@ -14362,6 +14659,8 @@ let priceTrapOk = false;
     if (!searchProfileSwitchOk) throw new Error('Trade Search did not follow the game profile switch to PoE2 and back');
     if (!searchBuildsGameImportOk) throw new Error('Builds import did not switch the already-open Trade Search to the imported game');
     if (!warAtlasOk) throw new Error('War Atlas window did not render its map and ranking');
+    if (!atlasStrategiesUiOk) throw new Error('Atlas strategy selector, name/Save workflow or farming set-up styling failed');
+    if (!atlasPlansRestoredOk) throw new Error('smoke did not restore the saved Atlas strategies');
     if (!buildsSmokeOk) throw new Error('Builds window did not import a PoB2 build and render its presets, gear, gems, tree summary or notes');
     if (!rapidBuySmokeOk) throw new Error('Rapid Buy window did not render its live status strip, Home button, icon-only list, highlight regex or disabled travel row');
     if (!searchHoverOk) throw new Error('trade search mod hover changed the card layout');
@@ -14404,6 +14703,7 @@ let priceTrapOk = false;
     if (!priceTabletOk) throw new Error('Delirium Tablet did not pin its base and expose the Uses remaining filter');
     if (!priceCorruptedOk) throw new Error('Corrupted unique Vaal rolls were clamped or the +119(100) Spirit row was not editable');
     if (!priceTrapOk) throw new Error('Basket Trap auto-pinned its exact base or lost the granted-skill/category search');
+    if (!priceAgnarRunesOk) throw new Error('Agnar rune row was missing, uncheckable, or the not-priced chip remained');
     if (!priceUniqueChooserOk) throw new Error('Unidentified Diamond did not show eight loaded illustrated choices or clicking one did not start its exact-unique search');
     if (!rateBudgetOk) throw new Error('Price Check request-budget warning strip is missing or showing while comfortable');
     if (!lensHitTestOk) throw new Error('N lens WindowFromPoint did not resolve to the lens');

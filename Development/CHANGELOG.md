@@ -1,5 +1,15 @@
 # Changelog
 
+## Release 1.0.1300 — Atlas strategy dropdown and socketed rune Price Check rows
+
+- Atlas strategies: replaced the plain list with a dropdown, `+ New` / `Save` row, visible editable Strategy name field, and secondary Duplicate/Delete row. Strategy labels update live while typing and dropdown selection loads the saved strategy through the existing persistence flow.
+- Atlas farming set-up: removed the `.atlas-section-break > span` / generic span overrides so Tablet mods inherits `.atlas-mod-heading` like Waystone mods. Gave `.atlas-head-actions button` a bordered, rounded surfaced button style, compact enough that both headings stay single-line at the default side width.
+- Price Check: removed the `noComparableListings` header chip from the renderer. PoE2 unique items keep actual socketed rune/soul-core groups (clipboard `annotated` or advanced soulcore/augment labels) as filter rows, expose `runeName` from the matrix rune info, and render the resolved rune name under the checkable mod text. Inherent Runeforged unique powers remain filtered; DPS properties are untouched.
+- Tests/fixtures: added Agnar preview tests covering `Perfect Glacial Rune`, `weapon.dps` 60 / `weapon.edps` 30, rune trade-query ID/min, checkbox enablement, removed chip text, and a soul-core variant. Added `test/fixtures/price-result-agnar-runes.json` (allowlisted for smoke) and static Atlas UI/CSS assertions.
+- Smoke: added Atlas workflow/style checks (dropdown → two new named/saved strategies → select/load → rename/save → computed heading and button styles) with atlas-plans file restore, plus Agnar Price Check UI check for rune visibility/toggle, DPS values and chip absence. Source smoke `npm run smoke -- --skip-lens-focus`: actual `SMOKE_OK`, 106 captures, 0 renderer errors, `atlasStrategiesUiOk`/`atlasPlansRestoredOk`/`priceAgnarRunesOk` true; all other checks passed except explicitly skipped lens-dependent visibility/overlap checks.
+- Verification: `node --test test/*.test.mjs` 933/933 pass; overlay audit 130 checks; validate:data 2 valid / 31 warnings; `npm run build:overlay`; `git diff --check`; release-notes check. Inspected `nyxih-atlas-strategies.png`, `nyxih-atlas-setup-headings.png`, `nyxih-price-agnar-runes.png`.
+- Release record: pending tag/CI/assets/installed-build smoke.
+
 ## Release 1.0.1299 — Dedicated Companion Custom Hotkeys view
 
 - The Hotkeys card in Settings now contains only a clear **Change hotkeys** button, wired to `setView('custom-hotkeys')`. The embedded built-in shortcut list and `data-rebind` handlers were removed from the Settings view.

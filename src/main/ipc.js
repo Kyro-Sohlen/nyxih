@@ -765,7 +765,7 @@ function registerIpc(ctx) {
   // price-result-sanguar-thread.json, price-result-soul-core-of-tacati.json,
   // price-result-twisted-amulet.json, price-result-delirium-tablet.json,
   // price-result-corrupted-unique.json, price-result-basket-trap.json,
-  // price-result-unidentified-diamond.json.
+  // price-result-unidentified-diamond.json, price-result-agnar-runes.json.
         const smokeFixtures = new Set([
           'price-result.json',
           'price-result-runic-astrolabe.json',
@@ -776,7 +776,8 @@ function registerIpc(ctx) {
     'price-result-delirium-tablet.json',
     'price-result-corrupted-unique.json',
     'price-result-basket-trap.json',
-    'price-result-unidentified-diamond.json'
+    'price-result-unidentified-diamond.json',
+    'price-result-agnar-runes.json'
         ]);
         const fixtureName = marker && smokeFixtures.has(marker[1]) ? marker[1] : 'price-result.json';
         const fixturePath = path.join(app.getAppPath(), 'test', 'fixtures', fixtureName);

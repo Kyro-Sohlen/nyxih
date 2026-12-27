@@ -1,0 +1,866 @@
+{
+  "ok": true,
+  "previewOnly": false,
+  "item": {
+    "raw": "Item Class: Two Hand Swords\r\nRarity: Unique\r\nAgnar\r\nVampiric Longsword\r\n--------\r\nQuality: +20% (augmented)\r\nPhysical Damage: 18-30 (augmented)\r\nCold Damage: 18-30 (cold)\r\nCritical Hit Chance: 13.33% (augmented)\r\nAttacks per Second: 1.25\r\n--------\r\nRequires: Level 30, 14 Str, 11 Dex\r\n--------\r\nSockets: S S\r\n--------\r\nItem Level: 79\r\n--------\r\nAdds 18 to 30 Cold Damage (rune)\r\n--------\r\n{ Implicit Modifier — Life, Physical, Attack }\r\nLeeches 9.23(8-12)% of Physical Damage as Life\r\n--------\r\nGrants Skill: Level 10 Fangs of Agnar (Max Level 18)\r\n--------\r\n{ Unique Modifier — Damage, Elemental, Cold, Attack }\r\nHits with this Weapon have 3(2-4) to 4(5-7) Added Cold Damage per Player Level\r\n{ Unique Modifier — Attack, Critical }\r\n+8.33(5-8)% to Critical Hit Chance\r\n{ Unique Modifier — Damage, Attack, Critical }\r\n+19(10-20)% to Critical Damage Bonus\r\n{ Unique Modifier — Damage, Elemental, Cold, Attack }\r\nHits with this Weapon Penetrate 60(50)% Cold Resistance against Frozen Enemies\r\n{ Unique Modifier }\r\n73(50-100)% increased Immobilisation Buildup\r\n{ Unique Modifier — Elemental, Cold }\r\nLife Leech recovers based on your Cold damage as well as Physical damage — Unscalable Value\r\n--------\r\n\"We unite under magicks older than man! Those of the First Ones,\r\nand those of the Stars. With the Greatwolf's strength, blessed by\r\nAgnar's runes, we will rend man's Corruption from the very earth!\"\r\n- Varric, the First Thane\r\n--------\r\nCorrupted",
+    "itemClass": "Two Hand Swords",
+    "rarity": "unique",
+    "name": "Agnar",
+    "baseType": "Vampiric Longsword",
+    "typeLine": "Vampiric Longsword",
+    "itemLevel": 79,
+    "quality": 20,
+    "corrupted": true,
+    "mirrored": false,
+    "sanctified": false,
+    "sockets": [
+      "S",
+      "S"
+    ],
+    "socketGroups": [
+      [
+        "S"
+      ],
+      [
+        "S"
+      ]
+    ],
+    "links": 1,
+    "mods": [
+      {
+        "text": "Adds 18 to 30 Cold Damage",
+        "display": "Adds 18 to 30 Cold Damage",
+        "condition": null,
+        "type": "rune",
+        "annotated": true,
+        "values": [
+          18,
+          30
+        ],
+        "bounds": null,
+        "unscalable": false,
+        "tier": null,
+        "affix": null,
+        "affixType": null,
+        "affixId": null,
+        "label": "rune",
+        "matrix": {
+          "domain": "rune",
+          "origin": "ModRunes",
+          "confidence": "exact",
+          "multiRoll": false,
+          "tradeStatId": "rune.stat_1037193709",
+          "rune": {
+            "key": "ModRunes:Perfect Glacial Rune:weapon",
+            "name": "Perfect Glacial Rune",
+            "tier": "perfect"
+          }
+        },
+        "domains": [
+          "rune",
+          "ModRunes"
+        ]
+      },
+      {
+        "text": "Leeches 9.23% of Physical Damage as Life",
+        "display": "Leeches 9.23(8-12)% of Physical Damage as Life",
+        "condition": null,
+        "type": "implicit",
+        "annotated": false,
+        "values": [
+          9.23
+        ],
+        "bounds": {
+          "min": 8,
+          "max": 12
+        },
+        "unscalable": false,
+        "tier": null,
+        "affix": null,
+        "affixType": null,
+        "affixId": 0,
+        "label": "implicit",
+        "matrix": {
+          "domain": "base_implicit",
+          "origin": "BaseImplicit",
+          "confidence": "exact",
+          "multiRoll": false,
+          "tradeStatId": "implicit.stat_55876295",
+          "rune": null
+        },
+        "domains": [
+          "base_implicit",
+          "BaseImplicit"
+        ],
+        "unique": {
+          "choice": false,
+          "alwaysFixed": false,
+          "variable": true,
+          "appearsInAll": true,
+          "variantCount": 1
+        }
+      },
+      {
+        "text": "Grants Skill: Level 10 Fangs of Agnar (Max Level 18)",
+        "display": "Grants Skill: Level 10 Fangs of Agnar (Max Level 18)",
+        "condition": null,
+        "type": "skill",
+        "annotated": false,
+        "values": [
+          10,
+          18
+        ],
+        "bounds": null,
+        "unscalable": false,
+        "tier": null,
+        "affix": null,
+        "affixType": null,
+        "affixId": null,
+        "label": null,
+        "matrix": {
+          "domain": "unknown_unclassified",
+          "confidence": "none",
+          "tradeStatId": null,
+          "rune": null
+        },
+        "domains": [
+          "unknown_unclassified"
+        ]
+      },
+      {
+        "text": "Hits with this Weapon have 3 to 4 Added Cold Damage per Player Level",
+        "display": "Hits with this Weapon have 3(2-4) to 4(5-7) Added Cold Damage per Player Level",
+        "condition": null,
+        "type": "explicit",
+        "annotated": false,
+        "values": [
+          3,
+          4
+        ],
+        "bounds": {
+          "min": 3.5,
+          "max": 5.5
+        },
+        "unscalable": false,
+        "tier": null,
+        "affix": null,
+        "affixType": null,
+        "affixId": 1,
+        "label": "unique",
+        "matrix": {
+          "domain": "unique_explicit",
+          "origin": "ModItemExclusive",
+          "confidence": "exact",
+          "multiRoll": false,
+          "tradeStatId": "explicit.stat_1893592604",
+          "rune": null
+        },
+        "domains": [
+          "unique_explicit",
+          "ModItemExclusive"
+        ],
+        "unique": {
+          "choice": false,
+          "alwaysFixed": false,
+          "variable": true,
+          "appearsInAll": true,
+          "variantCount": 1
+        }
+      },
+      {
+        "text": "+8.33% to Critical Hit Chance",
+        "display": "+8.33(5-8)% to Critical Hit Chance",
+        "condition": null,
+        "type": "explicit",
+        "annotated": false,
+        "values": [
+          8.33
+        ],
+        "bounds": {
+          "min": 5,
+          "max": 8
+        },
+        "unscalable": false,
+        "tier": null,
+        "affix": null,
+        "affixType": null,
+        "affixId": 2,
+        "label": "unique",
+        "matrix": {
+          "domain": "explicit_suffix",
+          "origin": "ModItem",
+          "confidence": "exact",
+          "multiRoll": false,
+          "tradeStatId": "explicit.stat_518292764",
+          "rune": null
+        },
+        "domains": [
+          "explicit_suffix",
+          "ModItem"
+        ],
+        "unique": {
+          "choice": false,
+          "alwaysFixed": false,
+          "variable": true,
+          "appearsInAll": true,
+          "variantCount": 1
+        }
+      },
+      {
+        "text": "+19% to Critical Damage Bonus",
+        "display": "+19(10-20)% to Critical Damage Bonus",
+        "condition": null,
+        "type": "explicit",
+        "annotated": false,
+        "values": [
+          19
+        ],
+        "bounds": {
+          "min": 10,
+          "max": 20
+        },
+        "unscalable": false,
+        "tier": null,
+        "affix": null,
+        "affixType": null,
+        "affixId": 3,
+        "label": "unique",
+        "matrix": {
+          "domain": "explicit_suffix",
+          "origin": "ModItem",
+          "confidence": "exact",
+          "multiRoll": false,
+          "tradeStatId": "explicit.stat_2694482655",
+          "rune": null
+        },
+        "domains": [
+          "explicit_suffix",
+          "ModItem"
+        ],
+        "unique": {
+          "choice": false,
+          "alwaysFixed": false,
+          "variable": true,
+          "appearsInAll": true,
+          "variantCount": 1
+        }
+      },
+      {
+        "text": "Hits with this Weapon Penetrate 60% Cold Resistance against Frozen Enemies",
+        "display": "Hits with this Weapon Penetrate 60(50)% Cold Resistance against Frozen Enemies",
+        "condition": null,
+        "type": "explicit",
+        "annotated": false,
+        "values": [
+          60
+        ],
+        "bounds": {
+          "min": 50,
+          "max": 50
+        },
+        "unscalable": false,
+        "tier": null,
+        "affix": null,
+        "affixType": null,
+        "affixId": 4,
+        "label": "unique",
+        "matrix": {
+          "domain": "unique_explicit",
+          "origin": "ModItemExclusive",
+          "confidence": "exact",
+          "multiRoll": false,
+          "tradeStatId": "explicit.stat_4154621190",
+          "rune": null
+        },
+        "domains": [
+          "unique_explicit",
+          "ModItemExclusive"
+        ],
+        "unique": {
+          "choice": false,
+          "alwaysFixed": true,
+          "variable": false,
+          "appearsInAll": true,
+          "variantCount": 1
+        }
+      },
+      {
+        "text": "73% increased Immobilisation Buildup",
+        "display": "73(50-100)% increased Immobilisation Buildup",
+        "condition": null,
+        "type": "explicit",
+        "annotated": false,
+        "values": [
+          73
+        ],
+        "bounds": {
+          "min": 50,
+          "max": 100
+        },
+        "unscalable": false,
+        "tier": null,
+        "affix": null,
+        "affixType": null,
+        "affixId": 5,
+        "label": "unique",
+        "matrix": {
+          "domain": "unique_explicit",
+          "origin": "ModItemExclusive",
+          "confidence": "exact",
+          "multiRoll": false,
+          "tradeStatId": "explicit.stat_330530785",
+          "rune": null
+        },
+        "domains": [
+          "unique_explicit",
+          "ModItemExclusive"
+        ],
+        "unique": {
+          "choice": false,
+          "alwaysFixed": false,
+          "variable": true,
+          "appearsInAll": true,
+          "variantCount": 1
+        }
+      },
+      {
+        "text": "Life Leech recovers based on your Cold damage as well as Physical damage",
+        "display": "Life Leech recovers based on your Cold damage as well as Physical damage",
+        "condition": null,
+        "type": "explicit",
+        "annotated": false,
+        "values": [],
+        "bounds": null,
+        "unscalable": true,
+        "tier": null,
+        "affix": null,
+        "affixType": null,
+        "affixId": 6,
+        "label": "unique",
+        "matrix": {
+          "domain": "unique_explicit",
+          "origin": "ModItemExclusive",
+          "confidence": "exact",
+          "multiRoll": false,
+          "tradeStatId": "explicit.stat_2578739902",
+          "rune": null
+        },
+        "domains": [
+          "unique_explicit",
+          "ModItemExclusive"
+        ],
+        "unique": {
+          "choice": false,
+          "alwaysFixed": true,
+          "variable": false,
+          "appearsInAll": true,
+          "variantCount": 1
+        }
+      }
+    ],
+    "influences": [],
+    "flags": [],
+    "grantedSkills": [
+      {
+        "name": "Fangs of Agnar (Max Level 18)",
+        "level": 10
+      }
+    ],
+    "veiledMods": [],
+    "blueprint": null,
+    "defences": null,
+    "weapon": {
+      "physical": [
+        [
+          18,
+          30
+        ]
+      ],
+      "elemental": [
+        [
+          18,
+          30
+        ]
+      ],
+      "chaos": [],
+      "aps": 1.25,
+      "crit": 13.33,
+      "dps": 60,
+      "pdps": 30,
+      "edps": 30,
+      "cdps": 0
+    },
+    "fractured": false,
+    "isVeiled": false,
+    "advanced": true,
+    "rawText": "Item Class: Two Hand Swords\r\nRarity: Unique\r\nAgnar\r\nVampiric Longsword\r\n--------\r\nQuality: +20% (augmented)\r\nPhysical Damage: 18-30 (augmented)\r\nCold Damage: 18-30 (cold)\r\nCritical Hit Chance: 13.33% (augmented)\r\nAttacks per Second: 1.25\r\n--------\r\nRequires: Level 30, 14 Str, 11 Dex\r\n--------\r\nSockets: S S\r\n--------\r\nItem Level: 79\r\n--------\r\nAdds 18 to 30 Cold Damage (rune)\r\n--------\r\n{ Implicit Modifier — Life, Physical, Attack }\r\nLeeches 9.23(8-12)% of Physical Damage as Life\r\n--------\r\nGrants Skill: Level 10 Fangs of Agnar (Max Level 18)\r\n--------\r\n{ Unique Modifier — Damage, Elemental, Cold, Attack }\r\nHits with this Weapon have 3(2-4) to 4(5-7) Added Cold Damage per Player Level\r\n{ Unique Modifier — Attack, Critical }\r\n+8.33(5-8)% to Critical Hit Chance\r\n{ Unique Modifier — Damage, Attack, Critical }\r\n+19(10-20)% to Critical Damage Bonus\r\n{ Unique Modifier — Damage, Elemental, Cold, Attack }\r\nHits with this Weapon Penetrate 60(50)% Cold Resistance against Frozen Enemies\r\n{ Unique Modifier }\r\n73(50-100)% increased Immobilisation Buildup\r\n{ Unique Modifier — Elemental, Cold }\r\nLife Leech recovers based on your Cold damage as well as Physical damage — Unscalable Value\r\n--------\r\n\"We unite under magicks older than man! Those of the First Ones,\r\nand those of the Stars. With the Greatwolf's strength, blessed by\r\nAgnar's runes, we will rend man's Corruption from the very earth!\"\r\n- Varric, the First Thane\r\n--------\r\nCorrupted",
+    "game": "poe2",
+    "baseTags": {
+      "ezomyte_basetype": true,
+      "sword": true,
+      "two_hand_weapon": true,
+      "twohand": true,
+      "weapon": true,
+      "default": true
+    },
+    "matrixBase": {
+      "name": "Vampiric Longsword",
+      "class": "Two Hand Swords"
+    }
+  },
+  "league": "Conquerors of Wraeclast",
+  "category": null,
+  "isWarrant": false,
+  "dust": null,
+  "dustUnknown": false,
+  "rarityFilterable": false,
+  "raritySelection": null,
+  "ee2Exact": false,
+  "maxIlvlFilterable": true,
+  "listingLimit": 20,
+  "canLoadMore": false,
+  "nextListingCount": 0,
+  "reducedFrom": null,
+  "statusOption": "available",
+  "offlineFallback": false,
+  "exactBase": false,
+  "fractured": false,
+  "fracturedOnly": false,
+  "corruptedOnly": false,
+  "filters": [
+    {
+      "id": "socket.count",
+      "key": "socket.count",
+      "text": "Rune Sockets",
+      "display": "Rune Sockets",
+      "roll": 2,
+      "rollText": "2",
+      "enabled": true,
+      "min": 2,
+      "max": null,
+      "bounds": null,
+      "tier": null,
+      "pseudo": false,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "property": true,
+      "footer": false,
+      "minOnly": true,
+      "step": 1
+    },
+    {
+      "id": "weapon.dps",
+      "key": "weapon.dps",
+      "text": "Total DPS",
+      "display": "Total DPS",
+      "roll": 60,
+      "rollText": "60",
+      "enabled": true,
+      "min": 60,
+      "max": null,
+      "bounds": null,
+      "tier": null,
+      "pseudo": false,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "property": true,
+      "footer": false,
+      "minOnly": true,
+      "step": 0.01
+    },
+    {
+      "id": "weapon.edps",
+      "key": "weapon.edps",
+      "text": "Ele. DPS",
+      "display": "Ele. DPS",
+      "roll": 30,
+      "rollText": "30",
+      "enabled": true,
+      "min": 30,
+      "max": null,
+      "bounds": null,
+      "tier": null,
+      "pseudo": false,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "property": true,
+      "footer": false,
+      "minOnly": true,
+      "step": 0.01
+    },
+    {
+      "id": "weapon.pdps",
+      "key": "weapon.pdps",
+      "text": "Phys. DPS",
+      "display": "Phys. DPS",
+      "roll": 30,
+      "rollText": "30",
+      "enabled": false,
+      "min": 30,
+      "max": null,
+      "bounds": null,
+      "tier": null,
+      "pseudo": false,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "property": true,
+      "footer": false,
+      "minOnly": true,
+      "step": 0.01
+    },
+    {
+      "id": "weapon.aps",
+      "key": "weapon.aps",
+      "text": "Atk. Speed",
+      "display": "Atk. Speed",
+      "roll": 1.25,
+      "rollText": "1.3",
+      "enabled": false,
+      "min": 1,
+      "max": null,
+      "bounds": null,
+      "tier": null,
+      "pseudo": false,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "property": true,
+      "footer": false,
+      "minOnly": true,
+      "step": 0.01
+    },
+    {
+      "id": "weapon.crit",
+      "key": "weapon.crit",
+      "text": "Crit. Chance",
+      "display": "Crit. Chance",
+      "roll": 13.33,
+      "rollText": "13.3%",
+      "enabled": false,
+      "min": 13,
+      "max": null,
+      "bounds": null,
+      "tier": null,
+      "pseudo": false,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "property": true,
+      "footer": false,
+      "minOnly": true,
+      "step": 0.1
+    },
+    {
+      "id": "rune.stat_1037193709",
+      "key": "rune.stat_1037193709#0",
+      "text": "Adds # to # Cold Damage",
+      "display": "Adds 18 to 30 Cold Damage",
+      "roll": 24,
+      "signedRoll": 24,
+      "signedBounds": {
+        "min": 24,
+        "max": 24
+      },
+      "parts": [],
+      "tier": null,
+      "label": "rune",
+      "orIds": null,
+      "negated": false,
+      "fuzzy": false,
+      "presence": false,
+      "choice": false,
+      "alwaysFixed": false,
+      "variable": false,
+      "runeName": "Perfect Glacial Rune",
+      "pseudo": false,
+      "corrupted": true,
+      "pseudoCount": 0,
+      "pseudoAggregated": false,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "enabled": false,
+      "min": 24,
+      "max": null,
+      "exact": false,
+      "highRoll": false,
+      "bounds": null
+    },
+    {
+      "id": "implicit.stat_55876295",
+      "key": "implicit.stat_55876295#1",
+      "text": "Leeches #% of Physical Damage as Life",
+      "display": "Leeches 9.23(8-12)% of Physical Damage as Life",
+      "roll": 9.2,
+      "signedRoll": 9.2,
+      "signedBounds": {
+        "min": 8,
+        "max": 12
+      },
+      "parts": [],
+      "tier": null,
+      "label": "implicit",
+      "orIds": null,
+      "negated": false,
+      "fuzzy": false,
+      "presence": false,
+      "choice": false,
+      "alwaysFixed": false,
+      "variable": true,
+      "runeName": null,
+      "pseudo": false,
+      "corrupted": true,
+      "pseudoCount": 0,
+      "pseudoAggregated": false,
+      "implicit": true,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "enabled": false,
+      "min": 8.7,
+      "max": null,
+      "exact": false,
+      "highRoll": false,
+      "bounds": {
+        "roll": 9.2,
+        "min": 8,
+        "max": 12
+      }
+    },
+    {
+      "id": "explicit.stat_1893592604",
+      "key": "explicit.stat_1893592604#3",
+      "text": "Hits with this Weapon have # to # Added Cold Damage per Player Level",
+      "display": "Hits with this Weapon have 3(2-4) to 4(5-7) Added Cold Damage per Player Level",
+      "roll": 3,
+      "signedRoll": 3,
+      "signedBounds": {
+        "min": 3,
+        "max": 5.5
+      },
+      "parts": [],
+      "tier": null,
+      "label": "unique",
+      "orIds": null,
+      "negated": false,
+      "fuzzy": false,
+      "presence": false,
+      "choice": false,
+      "alwaysFixed": false,
+      "variable": true,
+      "runeName": null,
+      "pseudo": false,
+      "corrupted": true,
+      "pseudoCount": 0,
+      "pseudoAggregated": false,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "enabled": false,
+      "min": 3,
+      "max": null,
+      "exact": false,
+      "highRoll": false,
+      "bounds": {
+        "roll": 3,
+        "min": 3,
+        "max": 5.5
+      }
+    },
+    {
+      "id": "explicit.stat_518292764",
+      "key": "explicit.stat_518292764#4",
+      "text": "#% to Critical Hit Chance",
+      "display": "+8.33(5-8)% to Critical Hit Chance",
+      "roll": 8.33,
+      "signedRoll": 8.33,
+      "signedBounds": {
+        "min": 5,
+        "max": 8.33
+      },
+      "parts": [],
+      "tier": null,
+      "label": "unique",
+      "orIds": null,
+      "negated": false,
+      "fuzzy": false,
+      "presence": false,
+      "choice": false,
+      "alwaysFixed": false,
+      "variable": true,
+      "runeName": null,
+      "pseudo": false,
+      "corrupted": true,
+      "pseudoCount": 0,
+      "pseudoAggregated": false,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "enabled": true,
+      "min": 8.33,
+      "max": null,
+      "exact": false,
+      "highRoll": false,
+      "bounds": {
+        "roll": 8.33,
+        "min": 5,
+        "max": 8.33
+      }
+    },
+    {
+      "id": "explicit.stat_2694482655",
+      "key": "explicit.stat_2694482655#5",
+      "text": "#% to Critical Damage Bonus",
+      "display": "+19(10-20)% to Critical Damage Bonus",
+      "roll": 19,
+      "signedRoll": 19,
+      "signedBounds": {
+        "min": 10,
+        "max": 20
+      },
+      "parts": [],
+      "tier": null,
+      "label": "unique",
+      "orIds": null,
+      "negated": false,
+      "fuzzy": false,
+      "presence": false,
+      "choice": false,
+      "alwaysFixed": false,
+      "variable": true,
+      "runeName": null,
+      "pseudo": false,
+      "corrupted": true,
+      "pseudoCount": 0,
+      "pseudoAggregated": false,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "enabled": true,
+      "min": 19,
+      "max": null,
+      "exact": false,
+      "highRoll": false,
+      "bounds": {
+        "roll": 19,
+        "min": 10,
+        "max": 20
+      }
+    },
+    {
+      "id": "explicit.stat_4154621190",
+      "key": "explicit.stat_4154621190#6",
+      "text": "Hits with this Weapon Penetrate #% Cold Resistance against Frozen Enemies",
+      "display": "Hits with this Weapon Penetrate 60(50)% Cold Resistance against Frozen Enemies",
+      "roll": 60,
+      "signedRoll": 60,
+      "signedBounds": {
+        "min": 50,
+        "max": 60
+      },
+      "parts": [],
+      "tier": null,
+      "label": "unique",
+      "orIds": null,
+      "negated": false,
+      "fuzzy": false,
+      "presence": false,
+      "choice": false,
+      "alwaysFixed": true,
+      "variable": false,
+      "runeName": null,
+      "pseudo": false,
+      "corrupted": true,
+      "pseudoCount": 0,
+      "pseudoAggregated": false,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "enabled": true,
+      "min": 60,
+      "max": null,
+      "exact": false,
+      "highRoll": false,
+      "bounds": {
+        "roll": 60,
+        "min": 50,
+        "max": 60
+      }
+    },
+    {
+      "id": "explicit.stat_330530785",
+      "key": "explicit.stat_330530785#7",
+      "text": "#% increased Immobilisation Buildup",
+      "display": "73(50-100)% increased Immobilisation Buildup",
+      "roll": 73,
+      "signedRoll": 73,
+      "signedBounds": {
+        "min": 50,
+        "max": 100
+      },
+      "parts": [],
+      "tier": null,
+      "label": "unique",
+      "orIds": null,
+      "negated": false,
+      "fuzzy": false,
+      "presence": false,
+      "choice": false,
+      "alwaysFixed": false,
+      "variable": true,
+      "runeName": null,
+      "pseudo": false,
+      "corrupted": true,
+      "pseudoCount": 0,
+      "pseudoAggregated": false,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "enabled": false,
+      "min": 68,
+      "max": null,
+      "exact": false,
+      "highRoll": false,
+      "bounds": {
+        "roll": 73,
+        "min": 50,
+        "max": 100
+      }
+    }
+  ],
+  "unmatched": [],
+  "baseImplicit": "",
+  "baseImplicitBase": "",
+  "fromOcr": false,
+  "listings": [],
+  "total": 0,
+  "url": "",
+  "margin": 0.95,
+  "relaxed": false,
+  "mapRelaxed": false,
+  "mapRollsRelaxed": false,
+  "enchantRelaxed": false,
+  "widenLevel": 0,
+  "canWiden": false,
+  "statsCount": 9656,
+  "noComparableListings": true,
+  "queryBody": null,
+  "priceSummary": null,
+  "icon": null
+}

@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1299 (2026-12-27)
+**Status:** current as of 1.0.1300 (2026-12-28)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1300 highlights (2026-12-28)
+
+- **Atlas farming strategies:** replaced the plain saved-strategy list with one dropdown, **+ New** / **Save** on the next row, and an editable **Strategy name** field. Selecting a dropdown entry loads it immediately; Duplicate and Delete remain as secondary actions. Typing a name updates the dropdown label live and Save persists the renamed strategy.
+- **Farming set-up styling:** **Tablet mods** now uses the same uppercase brass heading style as **Waystone mods**, without wrapping. **+ Add**, **Trade** and **Regex** are compact bordered buttons with a visible background, radius and hover state.
+- **Price Check:** removed the redundant “no matching listings — not priced” item-header chip. Socketed rune and soul-core modifiers on uniques now remain in the filter list as checkable rows, showing the resolved rune name (for example **Perfect Glacial Rune**) while Total DPS continues to include their damage. Runeforged inherent powers remain filtered as before.
+- **Smoke coverage:** source smoke exercised New/rename/Save, dropdown loading of two strategies, name update persistence, computed heading/action styling, Agnar’s rune row toggle/DPS values and chip absence (`SMOKE_OK`, 106 captures, 0 renderer errors; lens-only checks skipped with `--skip-lens-focus`).
 
 ## 1.0.1299 highlights (2026-12-27)
 

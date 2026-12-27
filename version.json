@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1299",
+  "latestAppVersion": "1.0.1300",
   "dataVersion": "1.0-guide-nyxih-7",
-  "released": "2026-12-27",
+  "released": "2026-12-28",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1299 — Hotkeys now live in their own Companion view, opened from Settings with Change hotkeys; built-in shortcuts and custom commands stay together.",
+  "notes": "Nyxih 1.0.1300 — Atlas strategies use a saved-strategy dropdown with editable name/New/Save; Tablet mods and action buttons are styled clearly; Price Check shows socketed runes and soul cores as checkable filters.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1299-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1299-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1300-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1300-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

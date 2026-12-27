@@ -25,13 +25,6 @@ button { color: inherit; -webkit-tap-highlight-color: transparent; }
 .atlas-panel-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; color: var(--faint); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .atlas-mini-btn { padding: 3px 7px; border: 1px solid var(--stroke-strong); border-radius: 4px; background: var(--well-bg); color: var(--brass-bright); cursor: pointer; font-size: 13px; letter-spacing: 0; text-transform: none; }
 .atlas-mini-btn:hover { border-color: var(--brass-line); background: var(--brass-soft); }
-.atlas-plan-list { display: grid; gap: 4px; max-height: 167px; overflow-y: auto; }
-.atlas-plan { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 7px 8px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--text); text-align: left; cursor: pointer; }
-.atlas-plan:hover { border-color: var(--stroke); background: var(--hover-1); }
-.atlas-plan.is-active { border-color: var(--brass-line); background: var(--brass-soft); }
-.atlas-plan b { display: block; overflow: hidden; color: var(--title); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
-.atlas-plan small { display: block; color: var(--faint); font-size: 13px; margin-top: 2px; }
-.atlas-plan em { flex: none; font-size: 13px; font-style: normal; color: var(--brass); }
 .atlas-actions-row { display: flex; gap: 5px; margin-top: 8px; }
 .atlas-actions-row .atlas-btn { flex: 1; padding: 0 7px; }
 .atlas-meta { display: grid; gap: 7px; }
@@ -184,10 +177,11 @@ body.is-viewer .atlas-viewer-points { display: block !important; }
 .atlas-picker-check { display: grid; place-items: center; flex: none; width: 21px; height: 21px; border: 1px solid var(--stroke-strong); color: var(--brass-bright); font-size: 13px; }
 .atlas-picker-done { display: flex; justify-content: flex-end; margin-top: 11px; }
 
-.atlas-strategy-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 100%; }
-.atlas-strategies .atlas-panel-title { flex-wrap: wrap; gap: 6px; }
-.atlas-strategies .atlas-panel-title > span:first-child { min-width: 0; font-size: 13px; letter-spacing: .045em; white-space: nowrap; }
-.atlas-strategy-actions .atlas-mini-btn { padding: 3px 5px; white-space: nowrap; }
+.atlas-strategy-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; width: 100%; margin-top: 8px; }
+.atlas-strategy-actions .atlas-mini-btn { padding: 4px 7px; white-space: nowrap; }
+.atlas-strategy-name { display: grid; gap: 4px; margin-top: 8px; color: var(--muted); font-size: 13px; }
+.atlas-strategy-name input { width: 100%; min-width: 0; padding: 6px 7px; border: 1px solid var(--stroke-strong); border-radius: 4px; outline: none; background: var(--well-bg); color: var(--text); font-size: 13px; }
+.atlas-strategy-name input:focus { border-color: var(--brass-line); }
 .atlas-tree-search { position: absolute; z-index: 8; top: 14px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 7px; width: min(390px, calc(100% - 30px)); }
 .atlas-tree-search > span { position: absolute; left: 10px; color: var(--faint); font-size: 18px; pointer-events: none; }
 #atlas-search { flex: 1; min-width: 0; height: 32px; padding: 0 9px 0 30px; border: 1px solid var(--stroke-strong); border-radius: 7px; outline: none; background: #0c1117ed; color: var(--text); font-size: 13px; box-shadow: 0 4px 18px #0008; }
@@ -236,17 +230,15 @@ body.is-viewer .atlas-viewer-points { display: block !important; }
 .atlas-tip.options-only .atlas-tip-option small { margin-top: 1px; line-height: 1.3; }
 
 .atlas-section-break { display: flex; align-items: center; gap: 8px; margin: 5px 0 1px; padding-top: 10px; border-top: 1px solid var(--brass-line); }
-.atlas-section-break span { color: var(--brass-bright); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .atlas-group-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--stroke); }
 .atlas-group-actions button { flex: 1 1 auto; min-width: 115px; padding: 4px 7px; border-color: var(--brass-line); color: var(--brass-bright); }
 .atlas-group-actions button:disabled { opacity: .38; }
 
-.atlas-mod-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 22px; }
-.atlas-mod-heading { color: var(--brass-bright); font-size: 13px; font-weight: 600; letter-spacing: .055em; text-transform: uppercase; }
+.atlas-mod-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; width: 100%; min-height: 22px; }
+.atlas-mod-heading { flex: none; color: var(--brass-bright); font-size: 13px; font-weight: 600; letter-spacing: .055em; text-transform: uppercase; white-space: nowrap; }
 .atlas-mod-subhead { color: var(--muted); font-size: 13px; }
-.atlas-head-actions { display: inline-flex; align-items: center; gap: 3px; margin-left: auto; }
-.atlas-head-actions button { padding: 1px 4px; border: 0; border-radius: 3px; background: transparent; color: var(--text); font-size: 13px; line-height: 19px; cursor: pointer; }
-.atlas-head-actions button:hover:not(:disabled) { color: var(--brass-bright); background: var(--hover-1); }
-.atlas-head-actions button:disabled { opacity: .32; cursor: default; }
+.atlas-head-actions { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 3px; margin-left: auto; }
+.atlas-head-actions button { padding: 1px 4px; border: 1px solid var(--stroke-strong); border-radius: 4px; background: var(--well-bg); color: var(--text); font-size: 13px; font-weight: 500; line-height: 20px; cursor: pointer; }
+.atlas-head-actions button:hover:not(:disabled) { color: var(--brass-bright); border-color: var(--brass-line); background: var(--brass-soft); }
+.atlas-head-actions button:disabled { opacity: .38; cursor: default; }
 .atlas-section-break { justify-content: space-between; }
-.atlas-section-break > span { color: inherit; font-weight: inherit; letter-spacing: inherit; text-transform: none; }

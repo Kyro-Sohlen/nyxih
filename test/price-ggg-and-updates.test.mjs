@@ -1158,3 +1158,143 @@ Arrows Pierce all Targets after Forking`,
   // Existing unique modifiers are not consumed now that the summaries exist.
   assert.equal(byId['enchant.stat_1509134228']?.enabled, true);
 });
+
+const AGNAR_VAMPIRIC_LONGSWORD = `Item Class: Two Hand Swords
+Rarity: Unique
+Agnar
+Vampiric Longsword
+--------
+Quality: +20% (augmented)
+Physical Damage: 18-30 (augmented)
+Cold Damage: 18-30 (cold)
+Critical Hit Chance: 13.33% (augmented)
+Attacks per Second: 1.25
+--------
+Requires: Level 30, 14 Str, 11 Dex
+--------
+Sockets: S S
+--------
+Item Level: 79
+--------
+Adds 18 to 30 Cold Damage (rune)
+--------
+{ Implicit Modifier — Life, Physical, Attack }
+Leeches 9.23(8-12)% of Physical Damage as Life
+--------
+Grants Skill: Level 10 Fangs of Agnar (Max Level 18)
+--------
+{ Unique Modifier — Damage, Elemental, Cold, Attack }
+Hits with this Weapon have 3(2-4) to 4(5-7) Added Cold Damage per Player Level
+{ Unique Modifier — Attack, Critical }
++8.33(5-8)% to Critical Hit Chance
+{ Unique Modifier — Damage, Attack, Critical }
++19(10-20)% to Critical Damage Bonus
+{ Unique Modifier — Damage, Elemental, Cold, Attack }
+Hits with this Weapon Penetrate 60(50)% Cold Resistance against Frozen Enemies
+{ Unique Modifier }
+73(50-100)% increased Immobilisation Buildup
+{ Unique Modifier — Elemental, Cold }
+Life Leech recovers based on your Cold damage as well as Physical damage — Unscalable Value
+--------
+"We unite under magicks older than man! Those of the First Ones,
+and those of the Stars. With the Greatwolf's strength, blessed by
+Agnar's runes, we will rend man's Corruption from the very earth!"
+- Varric, the First Thane
+--------
+Corrupted`;
+
+test('PoE2 unique rune rows stay visible and checkable while Total DPS keeps the rune contribution', async () => {
+  const result = await priceCheck({
+    itemText: AGNAR_VAMPIRIC_LONGSWORD,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir: process.env.APPDATA ? `${process.env.APPDATA}/Nyxih/cache` : undefined
+  });
+  assert.equal(result.ok, true);
+  const byId = Object.fromEntries(result.filters.map((filter) => [filter.id, filter]));
+  const rune = byId['rune.stat_1037193709'];
+  assert.ok(rune, 'the socketed rune modifier is exposed as a trade-filter row');
+  assert.equal(rune.label, 'rune');
+  assert.equal(rune.display, 'Adds 18 to 30 Cold Damage');
+  assert.equal(rune.runeName, 'Perfect Glacial Rune');
+  assert.equal(rune.enabled, false, 'rune rows remain an explicit user check');
+  assert.equal(byId['weapon.dps']?.roll, 60, 'Total DPS still includes the rune damage');
+  assert.equal(byId['weapon.edps']?.roll, 30);
+  assert.equal(byId['weapon.dps']?.enabled, true);
+
+  const baseSpecs = result.filters
+    .filter((filter) => filter.enabled)
+    .map((filter) => ({ id: filter.id, key: filter.key, min: filter.min, max: filter.max }));
+  const body = buildQuery(
+    result.item,
+    [...baseSpecs, { id: rune.id, key: rune.key, min: rune.min, max: rune.max }],
+    { category: result.category, exactBase: result.exactBase, game: 'poe2' }
+  );
+  const runeQuery = body.query.stats
+    .flatMap((group) => group.filters || [])
+    .find((filter) => filter.id === 'rune.stat_1037193709');
+  assert.ok(runeQuery, 'checking the rune row adds its Rune-family trade filter');
+  assert.equal(runeQuery.value.min, 24);
+
+  const rendered = renderPrice({
+    state: { settings: { hotkeys: { priceCheck: 'Alt+Q' } } },
+    compact: false,
+    openListings: new Set(),
+    tradeStatus: 'idle',
+    enabledIds: [rune.key],
+    mins: { [rune.key]: rune.min },
+    trade: {
+      ...result,
+      previewOnly: false,
+      noComparableListings: true,
+      total: 0,
+      listings: []
+    }
+  });
+  const runeRow =
+    rendered
+      .split('<div class="stat-row')
+      .find((part) => part.includes(`data-filter="${rune.key}"`)) || '';
+  assert.match(runeRow, /stat-row-rune/);
+  assert.match(runeRow, /aria-pressed="true"/);
+  assert.doesNotMatch(runeRow, /is-off/);
+  assert.match(runeRow, /Adds 18 to 30 Cold Damage/);
+  assert.match(runeRow, /class="stat-rune-name"[^>]*>Perfect Glacial Rune<\/span>/);
+  assert.match(rendered, /Total DPS \(60\)/);
+  assert.match(rendered, /No priced listings came back\./);
+  assert.doesNotMatch(rendered, /no matching listings\s*—\s*not priced/i);
+  assert.doesNotMatch(rendered, /No listing matched all checked modifiers/);
+
+  const soulCoreText = AGNAR_VAMPIRIC_LONGSWORD.replace(
+    'Adds 18 to 30 Cold Damage (rune)',
+    "50% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge (soul core)"
+  );
+  const soulCoreResult = await priceCheck({
+    itemText: soulCoreText,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir: process.env.APPDATA ? `${process.env.APPDATA}/Nyxih/cache` : undefined
+  });
+  const soulCore = soulCoreResult.filters.find(
+    (filter) => filter.runeName === "Opiloti's Soul Core of Assault"
+  );
+  assert.ok(soulCore, 'a socketed soul core is also exposed as a checkable rune-family row');
+  assert.equal(soulCore.id, 'rune.stat_2916861134');
+  assert.equal(soulCore.label, 'rune');
+  const soulCoreHtml = renderPrice({
+    state: { settings: { hotkeys: { priceCheck: 'Alt+Q' } } },
+    compact: false,
+    openListings: new Set(),
+    tradeStatus: 'idle',
+    trade: {
+      ...soulCoreResult,
+      previewOnly: false,
+      noComparableListings: true,
+      total: 0,
+      listings: []
+    }
+  });
+  assert.match(soulCoreHtml, /class="stat-rune-name"[^>]*>Opiloti&#39;s Soul Core of Assault<\/span>/);
+});

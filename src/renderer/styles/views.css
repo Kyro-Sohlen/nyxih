@@ -1466,6 +1466,14 @@
 }
 .stat-overlay:empty { display: none; }
 
+.stat-rune-name {
+  display: block;
+  margin-top: 2px;
+  color: var(--poe-mod-rune, #b0d8e8);
+  font-size: 13px;
+  line-height: 1.25;
+}
+
 .stat-controls {
   flex: 0 0 auto;
   display: flex;

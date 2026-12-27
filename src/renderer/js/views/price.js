@@ -1060,6 +1060,10 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       filter.property && filter.text
         ? `${filter.text}${propertyRollText ? ` (${propertyRollText})` : ''}`
         : filter.display || filter.mod;
+    const runeName = String(filter.runeName || '').trim();
+    const runeNameHtml = runeName
+      ? `<span class="stat-rune-name" title="Socketed rune or soul core">${esc(runeName)}</span>`
+      : '';
 
     const gameClass = result.item.game === 'poe2' ? 'game-poe2' : 'game-poe1';
     const b = filter.bounds;
@@ -1108,7 +1112,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
           <svg class="icon"><use href="#i-check" /></svg>
         </button>
         <div class="stat-body ${uniqueSlider ? 'is-multipart' : ''}">
-          <div class="stat-label">${tierBadge}<span class="stat-name"><span class="stat-text" data-full-text="${esc(labelText)}">${esc(labelText)}</span><span class="stat-overlay">${badges}</span>${pseudoSuffix}</span></div>
+          <div class="stat-label">${tierBadge}<span class="stat-name"><span class="stat-text" data-full-text="${esc(labelText)}">${esc(labelText)}</span>${runeNameHtml}<span class="stat-overlay">${badges}</span>${pseudoSuffix}</span></div>
           <div class="stat-controls">${perfectMark}${numberInput}${spinner}</div>
         </div>
       </div>`;
@@ -1205,9 +1209,6 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       : '',
     result.uniqueStatsRelaxed
       ? '<span class="chip chip-warn" title="No listing matched every unique modifier; this check widened to the closest comparable market. Your ticks are unchanged. Corrupted unique rolls (including fixed values like +119(100) Spirit) stay in the editable boxes — edit the minimums and press Search, or untick stats to narrow it.">stats relaxed</span>'
-      : '',
-    result.noComparableListings
-      ? '<span class="chip chip-warn" title="No listing matched all checked modifiers. Nyxih did not drop recognized stats or show the generic name/base market as a price. Untick a modifier to broaden the search deliberately.">no matching listings — not priced</span>'
       : '',
     ctx.statsRelaxPercent
       ? `<span class="chip chip-warn" title="You lowered numeric minimums by ${esc(ctx.statsRelaxPercent)}%. Stat types and enabled rows were kept.">values relaxed −${esc(ctx.statsRelaxPercent)}%</span>`

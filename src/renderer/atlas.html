@@ -31,12 +31,17 @@
     <div class="atlas-layout">
       <aside class="atlas-side" id="atlas-side">
         <section class="atlas-panel atlas-strategies">
-          <div class="atlas-panel-title"><span>ATLAS STRATEGIES</span><span class="atlas-strategy-actions"><button class="atlas-mini-btn" id="atlas-new" type="button">+ New</button><button class="atlas-mini-btn" id="atlas-load" type="button">Load</button><button class="atlas-mini-btn" id="atlas-save" type="button">Save</button></span></div>
-          <div id="atlas-plan-list" class="atlas-plan-list"></div>
+          <div class="atlas-panel-title"><span>ATLAS STRATEGIES</span></div>
+          <select id="atlas-plan-select" aria-label="Saved Atlas strategy" title="Choose a saved Atlas strategy to load"></select>
+          <div class="atlas-strategy-actions">
+            <button class="atlas-mini-btn" id="atlas-new" type="button">+ New</button>
+            <button class="atlas-mini-btn" id="atlas-save" type="button">Save</button>
+          </div>
+          <label class="atlas-strategy-name" for="atlas-name"><span>Strategy name</span><input id="atlas-name" type="text" maxlength="70" placeholder="Strategy name" autocomplete="off" spellcheck="false" /></label>
           <div class="atlas-actions-row"><button class="atlas-btn" id="atlas-duplicate" type="button">Duplicate</button><button class="atlas-btn atlas-danger" id="atlas-delete" type="button">Delete</button></div>
         </section>
         <section class="atlas-panel atlas-meta">
-          <input id="atlas-name" type="hidden" /><input id="atlas-farming" type="hidden" /><textarea id="atlas-description" hidden></textarea>
+          <input id="atlas-farming" type="hidden" /><textarea id="atlas-description" hidden></textarea>
 <div class="atlas-budget"><span>Points spent</span><strong id="atlas-points">0 points</strong></div>
 <div id="atlas-tree-counts" class="atlas-tree-counts"></div>
         </section>
