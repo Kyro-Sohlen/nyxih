@@ -4,7 +4,7 @@
 
 - Import dialog now accepts plan codes or Cloudflare links, validates snapshot kind/version/patch, creates new editable local copy with setup/bonuses and no creator edit token. Plan-code import still replaces current allocation.
 - Numbered brass badge drawn at bottom-right of allocated choice nodes in shared renderer (editor/viewer); source screenshot confirms badge3 for The Journey Ahead Rarity.
-- Live real Electron verified Share created `ts_cc19f28e...`, Import produced My Atlas Plan (shared) nodes6 choices{16758:2}, then temporary DB row manually deleted. 927 tests/audit129/validate/build pass. Full smoke pending.
+- Live real Electron verified Share created `ts_cc19f28e...`, Import produced My Atlas Plan (shared) nodes6 choices{16758:2}, then temporary DB row manually deleted. 927 tests/audit129/validate/build pass. Release **`a9905026`**, tagv1.0.1280, CI52152986700 success; setup **193,589,675** SHA512 `zD3xFSJTGX08QKubDTqSrLVv7S2U5RowYwL5pGUZkUE34Yvr9e7GQAyBa/xFxV2w6aQfxjJLFF3OcrC3MY+nzw==` matches latest, portable **176,094,775**, block **203,442**. Installed1.0.1280 official smoke exit0,rendererErrors0,all reported booleans true; only known active-game lens-focus timing flake; snapshot restored.
 
 
 ## Release 1.0.1279 — Reference-polish Atlas: frames, blue hover/options, interactive setup pickers, resizable panel, Cloudflare share
