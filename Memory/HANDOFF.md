@@ -1,7 +1,7 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-27 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.1284** — hotfix commit `28b53aaa`,tagv1.0.1284,CI52162935496 success. Price-check checkbox/query consistency: omitted initial rarities defaults own Normal/Magic/Rare; explicit [] any; Magic auto-ticks actual open prefix/suffix counts, Rare unticked; checked zero counts not sent. Live initial helmet query rarity magic total76 only magic listings. Installed1.0.1284. 928 tests/audit129/validate/build pass. Full smoke not rerun.
+**Current published release:** **Nyxih 1.0.1285** — hotfix commit `fe899e8f`,tagv1.0.1285,CI52164372764 success. Price-check open-affix counts now explicit `N free · used of max used`, inputs prefilled. Magic auto-ticks only positive free counts; full Magic/Rare unticked. Supplied Magic helmet hybrid prefixes1/suffix1=>0 free both correct. Installed1.0.1285. 928 tests/audit129/validate/build pass. Full smoke not rerun.
 **Published assets:** setup **193,036,881 bytes**, portable **175,550,042 bytes**, blockmap **202,990**, latest.yml348; setup SHA-512 `w1riHmvrQoF4S8zSPIExZ4Zyvdey+UiaH5xeeif6YayLgBieWetwt4ej4YwGQ3oV5ByQCQU9qDBf94UEYHoDRw==` matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1275>.
 **Installed app:** **1.0.1280** installed and official smoke passed with0 renderer errors/all reported booleans true; only known lens-focus timing flake, user snapshot restored.
 **Post-release main:** clean after record commit; tests **925**. Known historical only: EE2 behavioral differential229 explained skips; do not run pre-tag installed smoke before remote latest catches up.

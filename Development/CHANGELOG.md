@@ -2,7 +2,7 @@
 
 ## Release 1.0.1285 — Explain auto-filled open-affix counts and remove pointless zero ticks
 
-- Root clarification: Magic max1 prefix+1 suffix; submitted helmet has one hybrid prefix (two P1 stat lines) + one suffix => 0 free both, already auto-filled. UI made explicit: rollText now `0 free · 1 of 1 used`, label and input prefilled. Magic auto-ticks only when actual open count positive; full Magic and all Rare counters unticked. Positive values sent. New sparse Magic regression one open suffix => checkbox enabled,min1,rollText `1 free · 0 of 1 used`; full gives0/0 unticked; Rare2/2 unticked. 928 tests/audit129/validate/build pass. Release pending.
+- Root clarification: Magic max1 prefix+1 suffix; submitted helmet has one hybrid prefix (two P1 stat lines) + one suffix => 0 free both, already auto-filled. UI made explicit: rollText now `0 free · 1 of 1 used`, label and input prefilled. Magic auto-ticks only when actual open count positive; full Magic and all Rare counters unticked. Positive values sent. New sparse Magic regression one open suffix => checkbox enabled,min1,rollText `1 free · 0 of 1 used`; full gives0/0 unticked; Rare2/2 unticked. 928 tests/audit129/validate/build pass. Release **`fe899e8f`**,tagv1.0.1285,CI52164372764 success; setup **193,965,982** SHA512 `AtJJpgdvbzYoMVC//ZbJl5ZljBtZx+L+LLxCV6SIVdclq3M4d4zCqZF1QKlm6yx4ql5+jwl50SePwk1cddSsdA==` matches latest,portable **176,465,031**,block **203,774**. Installed1.0.1285. Full smoke not rerun.
 
 
 ## Release 1.0.1284 — Price-check checkbox/query consistency and Magic open-slot defaults

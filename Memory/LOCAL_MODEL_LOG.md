@@ -1258,3 +1258,6 @@ See `Development/CHANGELOG.md` (long history) and old `Memory/SESSION_LOG.md` / 
 
 ## 2026-12-27 — Released Nyxih 1.0.1284 (price-check box/query consistency + Magic open slots)
 - Initial UI search sent rarities undefined; backend pseudo default nonunique while preview ticks own rarity. Wrapper now omitted rarities uses item text own rarity; explicit[] any. Magic open prefix/suffix enabledDefault true Rare false; queryablePropertyRows omits enabled zero min (GGG returned0) positive kept. Live no-rarity wrapper helmet result total76 only magic, query rarity magic, footers checked0 not sent. Tests928 audit129 validate/build. Release28b53aaa CI52162935496 installed1.0.1284. Full smoke not rerun.
+
+## 2026-12-27 — Released Nyxih 1.0.1285 (open-affix auto-count clarity)
+- Counts already0/0 were correct: Magic max1+1, helmet one hybrid prefix+one suffix. Visible rollText now `0 free · 1 of 1 used`, input auto count. Magic auto-tick only value>0; full Magic & Rare unticked. Regression sparse Magic one free suffix ticked/min1; full0 free unticked; Rare2/2 unticked.928 tests audit129 validate/build. Releasefe899e8f CI52164372764 installed1.0.1285. Full smoke not rerun.
