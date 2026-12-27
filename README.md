@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1282
+
+Released 2026-12-27.
+
+- Master passive picker is now a compact three-column graphical board using original normal/active icons for all three Masters; selected tiles glow orange and show a check. Hover/focus shows passive name and original flavour/lore text. Still capped at 4/4 and names shown beneath Master.
+- Chosen-bonus numbers are thin light-weight glyphs centred optically over the original node artwork; no dark fill hides the icon/frame.
+
 ## Status: 1.0.1281
 
 Released 2026-12-27.

@@ -8,51 +8,128 @@
       "passives": [
         {
           "id": "DoryaniKeystone1",
-          "name": "Stitch the Flesh"
+          "name": "Stitch the Flesh",
+          "flavour": "Did you think I would let a simple thing like dying interfere with our work?",
+          "stats": {
+            "map_contains_+_portals": 1
+          },
+          "icon": "atlas-masters/DoryaniKeystone1.webp",
+          "activeIcon": "atlas-masters/DoryaniKeystone1-active.webp"
         },
         {
           "id": "DoryaniKeystone2",
-          "name": "Archaic Corruption"
+          "name": "Archaic Corruption",
+          "flavour": "Trapped within, Corruption endlessly matured.",
+          "stats": {
+            "map_essence_rare_monsters_are_corrupt": 1
+          },
+          "icon": "atlas-masters/DoryaniKeystone2.webp",
+          "activeIcon": "atlas-masters/DoryaniKeystone2-active.webp"
         },
         {
           "id": "DoryaniKeystone3",
-          "name": "Evolutionary Pressure"
+          "name": "Evolutionary Pressure",
+          "flavour": "The leylines can affect more than just the terrain... curious...",
+          "stats": {
+            "map_monster_dropped_item_rarity_+%_per_explicit_map_mod_affecting_area": 1,
+            "map_monster_potency_+%_per_explicit_map_mod_affecting_area": 2,
+            "map_rare_monster_modifiers_chance_%_per_explicit_map_mod_affecting_area": 3
+          },
+          "icon": "atlas-masters/DoryaniKeystone3.webp",
+          "activeIcon": "atlas-masters/DoryaniKeystone3-active.webp"
         },
         {
           "id": "DoryaniKeystone4",
-          "name": "Improved Calibration"
+          "name": "Improved Calibration",
+          "flavour": "The more we work with these leylines, the more I feel I... understand them...",
+          "stats": {
+            "atlas_keystone_prefix_or_suffix_mod_effect_+%_final": 25
+          },
+          "icon": "atlas-masters/DoryaniKeystone4.webp",
+          "activeIcon": "atlas-masters/DoryaniKeystone4-active.webp"
         },
         {
           "id": "DoryaniKeystone5",
-          "name": "Disengaged Safeties"
+          "name": "Disengaged Safeties",
+          "flavour": "Our long-term survival no longer matters. We are already dead men walking.",
+          "stats": {
+            "map_opened_maps_are_irradiated": 1
+          },
+          "icon": "atlas-masters/DoryaniKeystone5.webp",
+          "activeIcon": "atlas-masters/DoryaniKeystone5-active.webp"
         },
         {
           "id": "DoryaniKeystone6",
-          "name": "Careful Procurement"
+          "name": "Careful Procurement",
+          "flavour": "We will need quite a few resources if we are to succeed. I will teach you.",
+          "stats": {
+            "map_magic_monster_additional_modifier_chance_%": 35
+          },
+          "icon": "atlas-masters/DoryaniKeystone6.webp",
+          "activeIcon": "atlas-masters/DoryaniKeystone6-active.webp"
         },
         {
           "id": "DoryaniKeystone7",
-          "name": "Volatile Connection"
+          "name": "Volatile Connection",
+          "flavour": "I need more data on a new process. Please, do what you do best.",
+          "stats": {
+            "map_additional_corrupt_or_cleansed_mod_chance_%": 15
+          },
+          "icon": "atlas-masters/DoryaniKeystone7.webp",
+          "activeIcon": "atlas-masters/DoryaniKeystone7-active.webp"
         },
         {
           "id": "DoryaniKeystone8",
-          "name": "Mechanical Guardians"
+          "name": "Mechanical Guardians",
+          "flavour": "Their creators are long since dust, but their duty remains.",
+          "stats": {
+            "map_strongbox_robot_rare_guard_enabled": 1,
+            "map_strongboxes_have_+%_quantity_per_mod": 2
+          },
+          "icon": "atlas-masters/DoryaniKeystone8.webp",
+          "activeIcon": "atlas-masters/DoryaniKeystone8-active.webp"
         },
         {
           "id": "DoryaniKeystone9",
-          "name": "Hidden Patterns"
+          "name": "Hidden Patterns",
+          "flavour": "It's all connected. The Grand Project... I can almost see its intent...",
+          "stats": {
+            "map_nearby_maps_accessible_on_completion_chance_%": 10
+          },
+          "icon": "atlas-masters/DoryaniKeystone9.webp",
+          "activeIcon": "atlas-masters/DoryaniKeystone9-active.webp"
         },
         {
           "id": "DoryaniKeystone10",
-          "name": "Dam the River"
+          "name": "Dam the River",
+          "flavour": "There's some sort of energy flow underneath reality. Could it be...?",
+          "stats": {
+            "map_azmeri_spirits_only_possess_at_full_power": 1
+          },
+          "icon": "atlas-masters/DoryaniKeystone10.webp",
+          "activeIcon": "atlas-masters/DoryaniKeystone10-active.webp"
         },
         {
           "id": "DoryaniKeystone11",
-          "name": "Remnants of Greatness"
+          "name": "Remnants of Greatness",
+          "flavour": "They are drawn to the power of the Grand Project. They know not why.",
+          "stats": {
+            "map_spawn_precursor_terraformer_chance_%": 20
+          },
+          "icon": "atlas-masters/DoryaniKeystone11.webp",
+          "activeIcon": "atlas-masters/DoryaniKeystone11-active.webp"
         },
         {
           "id": "DoryaniKeystone12",
-          "name": "Head of the Snake"
+          "name": "Head of the Snake",
+          "flavour": "We need a smarter strategy. We must aim for the top.",
+          "stats": {
+            "map_pinnacles_have_1_portal": 1,
+            "map_pinnacle_boss_additional_unique_drop_chance_%": 25,
+            "map_powerful_map_boss_chance_to_reveal_citadel_nearby_%": 5
+          },
+          "icon": "atlas-masters/DoryaniKeystone12.webp",
+          "activeIcon": "atlas-masters/DoryaniKeystone12-active.webp"
         }
       ]
     },
@@ -61,51 +138,127 @@
       "passives": [
         {
           "id": "HildaKeystone1",
-          "name": "Breeding Season"
+          "name": "Breeding Season",
+          "flavour": "What's gotten into this lot, I wonder?",
+          "stats": {
+            "map_rare_monster_modifiers_chance_%": 25,
+            "map_number_of_rare_packs_+%": 15
+          },
+          "icon": "atlas-masters/HildaKeystone1.webp",
+          "activeIcon": "atlas-masters/HildaKeystone1-active.webp"
         },
         {
           "id": "HildaKeystone2",
-          "name": "Mighty Prey"
+          "name": "Mighty Prey",
+          "flavour": "Some days you're the spear, some days you're the boar!",
+          "stats": {
+            "map_powerful_boss_chance_%": 25
+          },
+          "icon": "atlas-masters/HildaKeystone2.webp",
+          "activeIcon": "atlas-masters/HildaKeystone2-active.webp"
         },
         {
           "id": "HildaKeystone3",
-          "name": "Scarred Lands"
+          "name": "Scarred Lands",
+          "flavour": "Something terrible happened here long ago.",
+          "stats": {
+            "map_expedition_rare_monsters_+%": 20,
+            "map_expedition_elite_marker_count_+%": 15
+          },
+          "icon": "atlas-masters/HildaKeystone3.webp",
+          "activeIcon": "atlas-masters/HildaKeystone3-active.webp"
         },
         {
           "id": "HildaKeystone4",
-          "name": "Dangerous Game"
+          "name": "Dangerous Game",
+          "flavour": "They're not gonna make it easy.",
+          "stats": {
+            "map_rogue_exile_flee_to_adjacent_map_on_death_chance_%": 20
+          },
+          "icon": "atlas-masters/HildaKeystone4.webp",
+          "activeIcon": "atlas-masters/HildaKeystone4-active.webp"
         },
         {
           "id": "HildaKeystone5",
-          "name": "Soul Eaters"
+          "name": "Soul Eaters",
+          "flavour": "Some days, the hunt is thankless and brutal.",
+          "stats": {
+            "map_unique_monsters_gain_effectiveness_from_slain_power_+%": 2
+          },
+          "icon": "atlas-masters/HildaKeystone5.webp",
+          "activeIcon": "atlas-masters/HildaKeystone5-active.webp"
         },
         {
           "id": "HildaKeystone6",
-          "name": "Will of the Draíocht"
+          "name": "Will of the Draíocht",
+          "flavour": "Sometimes, they hold out for bigger prey. I ken there's a reason.",
+          "stats": {
+            "map_azmeri_spirit_cannot_possess_rare_monsters": 1
+          },
+          "icon": "atlas-masters/HildaKeystone6.webp",
+          "activeIcon": "atlas-masters/HildaKeystone6-active.webp"
         },
         {
           "id": "HildaKeystone7",
-          "name": "Call of the Spirits"
+          "name": "Call of the Spirits",
+          "flavour": "All you've got do is listen, aye, and they'll guide you on.",
+          "stats": {
+            "map_unique_tormented_spirit_release_chance_%": 100
+          },
+          "icon": "atlas-masters/HildaKeystone7.webp",
+          "activeIcon": "atlas-masters/HildaKeystone7-active.webp"
         },
         {
           "id": "HildaKeystone8",
-          "name": "Ancient Inscriptions"
+          "name": "Ancient Inscriptions",
+          "flavour": "Got no idea what they say, but they seem to fit together.",
+          "stats": {
+            "tablet_effect_+%_when_opening_a_map_per_different_tablet_affecting_area": 8
+          },
+          "icon": "atlas-masters/HildaKeystone8.webp",
+          "activeIcon": "atlas-masters/HildaKeystone8-active.webp"
         },
         {
           "id": "HildaKeystone9",
-          "name": "Lethal Adaptation"
+          "name": "Lethal Adaptation",
+          "flavour": "Something's changin' 'em. Be ready to get bloody.",
+          "stats": {
+            "map_unique_monster_potency_+%_if_modified": 40
+          },
+          "icon": "atlas-masters/HildaKeystone9.webp",
+          "activeIcon": "atlas-masters/HildaKeystone9-active.webp"
         },
         {
           "id": "HildaKeystone10",
-          "name": "Patient Battue"
+          "name": "Patient Battue",
+          "flavour": "I'll make some noise and holler. Let's see if I can drive them your way!",
+          "stats": {
+            "map_1_rare_monster_replaced_by_random_map_boss_chance_%": 25,
+            "map_3_rare_monster_replaced_by_random_map_boss_chance_%": 5
+          },
+          "icon": "atlas-masters/HildaKeystone10.webp",
+          "activeIcon": "atlas-masters/HildaKeystone10-active.webp"
         },
         {
           "id": "HildaKeystone11",
-          "name": "Gutting and Skinning"
+          "name": "Gutting and Skinning",
+          "flavour": "Use every part of what you kill. To do otherwise is disrespectful.",
+          "stats": {
+            "map_pinnacle_can_get_bonus_loot_from_corpse_chance_%": 5,
+            "map_unique_monster_can_get_guaranteed_unique_from_corpse_chance_%": 1
+          },
+          "icon": "atlas-masters/HildaKeystone11.webp",
+          "activeIcon": "atlas-masters/HildaKeystone11-active.webp"
         },
         {
           "id": "HildaKeystone12",
-          "name": "Claimed Territories"
+          "name": "Claimed Territories",
+          "flavour": "You really wanna challenge their claim? Alright then... let's see how this goes.",
+          "stats": {
+            "map_powerful_map_boss_added_content_adds_extra_content_+%": 45
+          },
+          "icon": "atlas-masters/HildaKeystone12.webp",
+          "activeIcon": "atlas-masters/HildaKeystone12-active.webp"
         }
       ]
     },
@@ -114,53 +267,131 @@
       "passives": [
         {
           "id": "JadoKeystone1",
-          "name": "Trove Seekers"
+          "name": "Trove Seekers",
+          "flavour": "The Order hunts and secures artefacts too powerful for the world to handle.",
+          "stats": {
+            "map_rare_chest_amount_+%": 100,
+            "map_strongboxes_chance_to_be_unique_+%": 100
+          },
+          "icon": "atlas-masters/JadoKeystone1.webp",
+          "activeIcon": "atlas-masters/JadoKeystone1-active.webp"
         },
         {
           "id": "JadoKeystone2",
-          "name": "In The Wrong Hands"
+          "name": "In The Wrong Hands",
+          "flavour": "...there is no telling what damage could be wrought by such relics.",
+          "stats": {
+            "map_powerful_boss_has_guaranteed_unique_item": 1
+          },
+          "icon": "atlas-masters/JadoKeystone2.webp",
+          "activeIcon": "atlas-masters/JadoKeystone2-active.webp"
         },
         {
           "id": "JadoKeystone3",
-          "name": "Unexpected Missions"
+          "name": "Unexpected Missions",
+          "flavour": "We go where our duty demands.",
+          "stats": {
+            "map_corrupted_waystone_world_area_is_random_map": 1,
+            "map_corrupted_waystone_additional_mods_+": 1
+          },
+          "icon": "atlas-masters/JadoKeystone3.webp",
+          "activeIcon": "atlas-masters/JadoKeystone3-active.webp"
         },
         {
           "id": "JadoKeystone4",
-          "name": "Unforeseen Threats"
+          "name": "Unforeseen Threats",
+          "flavour": "We must remain vigilant.",
+          "stats": {
+            "map_completion_reveal_hidden_map_type_chance_%": 5
+          },
+          "icon": "atlas-masters/JadoKeystone4.webp",
+          "activeIcon": "atlas-masters/JadoKeystone4-active.webp"
         },
         {
           "id": "JadoKeystone5",
-          "name": "Mysterious Gifts"
+          "name": "Mysterious Gifts",
+          "flavour": "I have no answers for you. Some things... simply exist.",
+          "stats": {
+            "map_strongbox_keys_drop_from_unique_monsters_chance_%": 1,
+            "map_strongbox_keys_drop_from_strongbox_rare_monsters_chance_%": 5
+          },
+          "icon": "atlas-masters/JadoKeystone5.webp",
+          "activeIcon": "atlas-masters/JadoKeystone5-active.webp"
         },
         {
           "id": "JadoKeystone6",
-          "name": "Eastern Knowledge"
+          "name": "Eastern Knowledge",
+          "flavour": "The Order has had Kalguuran members... at times.",
+          "stats": {
+            "map_expedition2_remnant_generation_has_additional_lucky_roll_chance_%": 10
+          },
+          "icon": "atlas-masters/JadoKeystone6.webp",
+          "activeIcon": "atlas-masters/JadoKeystone6-active.webp"
         },
         {
           "id": "JadoKeystone7",
-          "name": "Partial Translations"
+          "name": "Partial Translations",
+          "flavour": "We have spent centuries deciphering Precursor writings. We know... a little.",
+          "stats": {
+            "tablet_effect_+%_when_opening_a_map_random_chance_up_to_X": 40
+          },
+          "icon": "atlas-masters/JadoKeystone7.webp",
+          "activeIcon": "atlas-masters/JadoKeystone7-active.webp"
         },
         {
           "id": "JadoKeystone8",
-          "name": "Stolen Relics"
+          "name": "Stolen Relics",
+          "flavour": "Twenty years ago, the Order lost much. We will recover it.",
+          "stats": {
+            "map_strongbox_can_find_reliquary_box": 1
+          },
+          "icon": "atlas-masters/JadoKeystone8.webp",
+          "activeIcon": "atlas-masters/JadoKeystone8-active.webp"
         },
         {
           "id": "JadoKeystone9",
-          "name": "Long Days"
+          "name": "Long Days",
+          "flavour": "We do not have the benefit of rest. Our task is never complete.",
+          "stats": {
+            "atlas_keystone_extra_content_chance_+%_final": 20
+          },
+          "icon": "atlas-masters/JadoKeystone9.webp",
+          "activeIcon": "atlas-masters/JadoKeystone9-active.webp"
         },
         {
           "id": "JadoKeystone10",
-          "name": "Keen Appraisal"
+          "name": "Keen Appraisal",
+          "flavour": "As a seeker of powerful artefacts, I know how to spot master works.",
+          "stats": {
+            "map_items_drop_exceptional_chance_+%": 50
+          },
+          "icon": "atlas-masters/JadoKeystone10.webp",
+          "activeIcon": "atlas-masters/JadoKeystone10-active.webp"
         },
         {
           "id": "JadoKeystone11",
-          "name": "Untold Histories"
+          "name": "Untold Histories",
+          "flavour": "We are keepers of a world lost to the marches of time.",
+          "stats": {
+            "map_pinnacle_second_lineage_support_drop_chance_+%": 50,
+            "map_pinnacle_damage_taken_+%_final_from_master_keystone": -35,
+            "map_lineage_support_drop_chance_+%": 35
+          },
+          "icon": "atlas-masters/JadoKeystone11.webp",
+          "activeIcon": "atlas-masters/JadoKeystone11-active.webp"
         },
         {
           "id": "JadoKeystone12",
-          "name": "Ancient Activations"
+          "name": "Ancient Activations",
+          "flavour": "There is a great mystery all around us. Be careful what you disturb.",
+          "stats": {
+            "map_powerful_map_boss_chance_to_add_atlas_event_when_killed_%": 5
+          },
+          "icon": "atlas-masters/JadoKeystone12.webp",
+          "activeIcon": "atlas-masters/JadoKeystone12-active.webp"
         }
       ]
     }
-  }
+  },
+  "provenance": "Names, raw effect values, flavour text and original normal/active icons from Maxroll public planner tree405; GGG game data, GGG art not relicensed."
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## Release 1.0.1282 — Graphical Master passive board + thinner centered numbers over original art
+
+- Downloaded72 original normal/active Master passive icons from Maxroll assets; enriched masters.json with icon/activeIcon/flavour/raw stats. Picker is compact3x4 icon board, active icon when selected, check badge, hover/focus name+lore, 4/4 still enforced.
+- Number overlay no longer skips icon or draws dark disc; weight300 size1.36×radius, ink-bounds optical centering, thin dark outline/shadow, pale gold over original image/frame. Screenshot checked legibility.
+- 927 tests audit129 validate/build pass; source Electron verified12 tiles Jado original icon src and tooltip lore; screenshot. Full smoke pending.
+
+
 ## Release 1.0.1281 — Master 4/4 rule, compact modifier search, top live node search, Save/Load, centered bonus number
 
 - Master picker rejects fifth new passive with toast and 4/4 counter; selected names listed blue beneath Master, button shows n/4 selected. Verified Jado first4 picked,5th rejected, four names shown.

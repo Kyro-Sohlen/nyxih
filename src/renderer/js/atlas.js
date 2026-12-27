@@ -117,9 +117,10 @@ function renderSetupLists() {
     });
   }
 }
-let pickerRows = () => [], pickerCustom = null;
+let pickerRows = () => [], pickerCustom = null, pickerMode = '';
 function paintPicker(query = '') {
   const q = query.trim().toLowerCase(), box = $('atlas-picker-options'); box.innerHTML = '';
+  box.classList.toggle('is-master-grid', pickerMode === 'master');
   const rows = pickerRows().filter((row) => !q || `${row.label} ${row.sub || ''}`.toLowerCase().includes(q));
   if (!rows.length) {
     if (q && pickerCustom) { const b = document.createElement('button'); b.type = 'button'; b.className = 'atlas-picker-option'; b.innerHTML = `<span class="atlas-picker-check">+</span><span><strong class="atlas-mod">Use typed modifier: ${esc(query.trim())}</strong><small>Add your own roll text</small></span>`; b.addEventListener('click', () => pickerCustom(query.trim())); box.appendChild(b); return; }
@@ -128,27 +129,31 @@ function paintPicker(query = '') {
   const limited = $('atlas-picker-options').closest('.atlas-picker-dialog').classList.contains('is-modifier') ? rows.slice(0, q ? 24 : 12) : rows;
   for (const row of limited) {
     const b = document.createElement('button'); b.type = 'button'; b.className = `atlas-picker-option${row.selected ? ' is-picked' : ''}`;
-    b.innerHTML = `<span class="atlas-picker-check">${row.selected ? '✓' : '+'}</span><span><strong class="atlas-mod">${esc(row.label)}</strong>${row.sub ? `<small>${esc(row.sub)}</small>` : ''}</span>`;
+    if (pickerMode === 'master' && row.icon) {
+      b.className = `atlas-master-tile${row.selected ? ' is-picked' : ''}`;
+      b.innerHTML = `<span class="atlas-master-icon"><img src="./assets/${esc(row.selected ? row.activeIcon : row.icon)}" alt="" draggable="false" /><i>${row.selected ? '✓' : ''}</i></span><span class="atlas-master-tile-tip"><strong>${esc(row.label)}</strong>${row.flavour ? `<em>${esc(row.flavour)}</em>` : ''}<small>${row.selected ? 'Selected · click to remove' : 'Click to select'}</small></span>`;
+    } else b.innerHTML = `<span class="atlas-picker-check">${row.selected ? '✓' : '+'}</span><span><strong class="atlas-mod">${esc(row.label)}</strong>${row.sub ? `<small>${esc(row.sub)}</small>` : ''}</span>`;
     b.addEventListener('click', () => { row.onPick(); paintPicker($('atlas-picker-search').value); });
     box.appendChild(b);
   }
 }
-function openPicker(title, help, rows, compact = false) {
-  pickerRows = rows; pickerCustom = null; $('atlas-picker-title').textContent = title; $('atlas-picker-help').textContent = help;
+function openPicker(title, help, rows, compact = false, mode = '') {
+  pickerRows = rows; pickerCustom = null; pickerMode = mode; $('atlas-picker-title').textContent = title; $('atlas-picker-help').textContent = help;
   $('atlas-picker-backdrop').querySelector('.atlas-picker-dialog').classList.toggle('is-modifier', compact);
+  $('atlas-picker-backdrop').querySelector('.atlas-picker-dialog').classList.toggle('is-master-graphic', mode === 'master');
   $('atlas-picker-search').value = ''; paintPicker(''); $('atlas-picker-backdrop').hidden = false; $('atlas-picker-search').focus();
 }
 function closePicker() { $('atlas-picker-backdrop').hidden = true; }
 function openMasterPassivesPicker() {
   const s = setupOf(), master = mastersCatalog?.masters?.[s.master];
   if (!master) { toast('Choose an Atlas Master first.'); return; }
-  const rows = () => master.passives.map((p) => ({ label: p.name, sub: 'Atlas Master passive', selected: (setupOf().masterPassives || []).includes(p.name), onPick: () => {
+  const rows = () => master.passives.map((p) => ({ label: p.name, sub: `${p.name} ${p.flavour || 'Atlas Master passive'}`, icon: p.icon, activeIcon: p.activeIcon, flavour: p.flavour, selected: (setupOf().masterPassives || []).includes(p.name), onPick: () => {
     const list = setupOf().masterPassives || [];
     if (!list.includes(p.name) && list.length >= 4) { toast('A Master allows at most 4 selected passives. Remove one first.'); return; }
     saveSetup({ masterPassives: list.includes(p.name) ? list.filter((n) => n !== p.name) : [...list, p.name] });
     $('atlas-picker-help').textContent = `${master.name} · ${setupOf().masterPassives.length} / 4 selected. Select the passives that matter for this strategy.`;
   } }));
-  openPicker(`${master.name} passives`, `${master.name} · ${(s.masterPassives || []).length} / 4 selected. Select the passives that matter for this strategy.`, rows);
+  openPicker(`${master.name} passives`, `${master.name} · ${(s.masterPassives || []).length} / 4 selected. Click an icon to select up to four passives; hover for its name and description.`, rows, false, 'master');
 }
 function openTabletTypePicker() {
   openPicker('Tablet type', 'Choose the Precursor Tablet used by this farming strategy.', () => TABLET_TYPES.map(([, label]) => {
@@ -278,7 +283,7 @@ function draw() {
   for (const n of graph.nodes.values()) {
     const p = positions.get(n.hash), rad = radiusOf(n), on = allocated.has(n.hash), isHover = hover === n.hash || selected === n.hash;
     const img = nodeIcon(n), chosen = current.choices?.[n.hash], hasChosen = on && n.choices?.length && Number.isInteger(chosen);
-    if (img && view.zoom > .036 && !hasChosen) {
+    if (img && view.zoom > .036) {
       const size = rad * 1.72; ctx.save(); ctx.globalAlpha = on ? 1 : .94;
       if (!on) ctx.filter = 'grayscale(18%) brightness(92%)';
       ctx.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight, p.x - size / 2, p.y - size / 2, size, size);
@@ -299,12 +304,17 @@ function draw() {
       ctx.strokeStyle = '#7fdff5'; ctx.lineWidth = Math.max(1.8, view.zoom * 14); ctx.shadowColor = '#60d7f5'; ctx.shadowBlur = 10; ctx.stroke(); ctx.restore();
     }
     if (hasChosen) {
-      // Large chosen-option number sits in the middle of the node. It replaces
-      // the artwork, so it stays readable even at overview zoom and in the viewer.
+      // Thin chosen-option numeral directly over the original artwork. Optical
+      // centring uses the glyph's actual ink bounds instead of the font em box.
       ctx.save();
-      ctx.beginPath(); ctx.arc(p.x, p.y, rad * .74, 0, Math.PI * 2); ctx.fillStyle = '#171510'; ctx.fill();
-      ctx.fillStyle = '#f6d996'; ctx.font = `700 ${Math.max(15, Math.round(rad * 1.28))}px "Segoe UI Variable Display", "Segoe UI", sans-serif`;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = Math.max(2, rad * .16); ctx.strokeStyle = '#080a0d'; ctx.strokeText(String(chosen + 1), p.x, p.y + rad * .035); ctx.fillText(String(chosen + 1), p.x, p.y + rad * .035); ctx.restore();
+      const label = String(chosen + 1);
+      ctx.font = `300 ${Math.max(15, Math.round(rad * 1.36))}px "Segoe UI Variable Display", "Segoe UI", sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      const ink = ctx.measureText(label), midY = p.y + (ink.actualBoundingBoxAscent - ink.actualBoundingBoxDescent) / 2;
+      ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(1.1, rad * .075); ctx.strokeStyle = 'rgba(19,14,8,.76)';
+      ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = Math.max(2, rad * .16);
+      ctx.strokeText(label, p.x, midY);
+      ctx.shadowBlur = 0; ctx.fillStyle = '#f6dc9e'; ctx.fillText(label, p.x, midY); ctx.restore();
     }
     if (isHover) {
       ctx.beginPath(); ctx.arc(p.x, p.y, rad * 1.1, 0, Math.PI * 2);

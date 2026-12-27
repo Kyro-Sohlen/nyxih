@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1281 (2026-12-27)
+**Status:** current as of 1.0.1282 (2026-12-27)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1282 highlights (2026-12-27)
+
+- Graphical Master board from `masters.json` enriched with original normal/active icons72 files and flavour text; 3x4 grid, active art when picked, hover lore, max4 persists. Enemy: effect texts not yet rendered from raw stat ids; only flavour shown.
+- Numeral overlay restored original artwork visible, weight300/ink-bounds centring/thin dark contour. Screenshot inspected.
 
 ## 1.0.1281 highlights (2026-12-27)
 

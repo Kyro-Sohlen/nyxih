@@ -60,6 +60,9 @@ test('Atlas editor exposes structured farming setup, per-tree counters, hover-on
   assert.match(js, /function renderSetupLists\(\)/);
   assert.match(js, /id="atlas-side-resizer"|atlas-side-resizer/);
   assert.match(html, /id="atlas-picker-backdrop"/);
+  assert.match(js, /A Master allows at most 4 selected passives/);
+  assert.match(js, /atlas-master-tile/);
+  const masters=require('../data/poe2/atlas/masters.json'); for(const id of ['Doryani','Hilda','Jado']) { assert.equal(masters.masters[id].passives.length,12); for(const p of masters.masters[id].passives) for(const field of ['icon','activeIcon']) assert.ok(fs.statSync(new URL(`../src/renderer/assets/${p[field]}`,import.meta.url)).size>0,p[field]); }
   assert.match(js, /spentByTree\(graph, current\)/);
   assert.match(js, /Names live in the tooltip and selected-node panel/);
   assert.match(html, /id="atlas-choice-backdrop"/);
