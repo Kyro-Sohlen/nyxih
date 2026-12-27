@@ -1,0 +1,126 @@
+// Shared, DOM-free Atlas allocation model used by the editor, viewer and tests.
+export const SUBTREES = ['General', 'Breach', 'Ritual', 'Delirium', 'Abyss', 'Incursion', 'Expedition'];
+
+export function buildGraph(tree) {
+  const nodes = new Map(Object.values(tree.nodes).map((node) => [Number(node.hash), node]));
+  const adjacency = new Map([...nodes.keys()].map((hash) => [hash, []]));
+  for (const edge of tree.edges) {
+    const a = Number(edge.from), b = Number(edge.to);
+    if (!nodes.has(a) || !nodes.has(b)) throw new Error(`Atlas edge endpoint missing: ${a} → ${b}`);
+    adjacency.get(a).push(b); adjacency.get(b).push(a);
+  }
+  const roots = new Set(tree.roots.map(Number));
+  return { tree, nodes, adjacency, roots };
+}
+
+export const emptyPlan = (patch = '') => ({ schema: 1, patch, nodes: [], choices: {}, budget: 123 });
+
+// Roots are always available for zero points. Everything left must remain
+// connected to a root, otherwise the game would not allow the allocation.
+export function cleanPlan(graph, plan) {
+  const choices = {};
+  for (const [key, value] of Object.entries(plan?.choices || {})) {
+    const hash = Number(key), node = graph.nodes.get(hash);
+    if (node?.choices?.length && Number.isInteger(value) && value >= 0 && value < node.choices.length) choices[hash] = value;
+  }
+  const candidates = new Set();
+  for (const value of plan?.nodes || []) {
+    const hash = Number(value);
+    if (graph.nodes.has(hash) && !graph.roots.has(hash)) candidates.add(hash);
+  }
+  const reachable = new Set(graph.roots);
+  const queue = [...graph.roots];
+  while (queue.length) {
+    for (const next of graph.adjacency.get(queue.shift()) || []) {
+      if (next !== undefined && candidates.has(next) && !reachable.has(next)) { reachable.add(next); queue.push(next); }
+    }
+  }
+  const nodes = [...candidates].filter((hash) => reachable.has(hash)).sort((a, b) => a - b);
+  for (const hash of Object.keys(choices)) if (!reachable.has(Number(hash))) delete choices[hash];
+  return { schema: 1, patch: String(plan?.patch || graph.tree.patch || ''), nodes, choices, budget: Math.max(1, Math.min(999, Number(plan?.budget) || graph.tree.pointBudget || 123)) };
+}
+
+export function allocatedSet(graph, plan) {
+  const cleaned = cleanPlan(graph, plan);
+  return new Set([...graph.roots, ...cleaned.nodes]);
+}
+export const nodeCost = (graph, hash) => graph.roots.has(hash) || graph.nodes.get(hash)?.free ? 0 : 1;
+export const spent = (graph, plan) => cleanPlan(graph, plan).nodes.reduce((sum, hash) => sum + (graph.nodes.get(hash)?.free ? 0 : 1), 0);
+
+// Multi-source Dijkstra by POINT COST (not edge count): existing allocated
+// paths cost zero, so new routes attach to the closest owned branch.
+export function pathTo(graph, plan, targetHash) {
+  const target = Number(targetHash);
+  if (!graph.nodes.has(target)) return null;
+  const allocated = allocatedSet(graph, plan);
+  if (allocated.has(target)) return [target];
+  const dist = new Map(), prev = new Map(), done = new Set();
+  for (const hash of allocated) { dist.set(hash, 0); prev.set(hash, null); }
+  const all = [...allocated];
+  while (all.length) {
+    all.sort((a, b) => (dist.get(a) ?? Infinity) - (dist.get(b) ?? Infinity));
+    const at = all.shift();
+    if (done.has(at)) continue;
+    done.add(at);
+    if (at === target) break;
+    for (const next of graph.adjacency.get(at) || []) {
+      if (done.has(next)) continue;
+      const cost = (dist.get(at) || 0) + nodeCost(graph, next);
+      if (cost < (dist.get(next) ?? Infinity)) { dist.set(next, cost); prev.set(next, at); all.push(next); }
+    }
+  }
+  if (!prev.has(target)) return null;
+  const path = [];
+  for (let at = target; at !== null; at = prev.get(at)) path.push(at);
+  return path.reverse();
+}
+
+export function toggleNode(graph, inputPlan, targetHash) {
+  const hash = Number(targetHash), plan = cleanPlan(graph, inputPlan);
+  if (graph.roots.has(hash)) return { ok: false, reason: 'root', plan };
+  const allocated = allocatedSet(graph, plan);
+  if (allocated.has(hash)) {
+    const keep = new Set(plan.nodes); keep.delete(hash);
+    // Cascade refund: anything whose only routes went through this node is removed.
+    const next = cleanPlan(graph, { ...plan, nodes: [...keep] });
+    return { ok: true, action: 'refunded', plan: next, removed: plan.nodes.filter((h) => !next.nodes.includes(h)) };
+  }
+  const path = pathTo(graph, plan, hash);
+  if (!path) return { ok: false, reason: 'unreachable', plan };
+  const added = path.filter((h) => !allocated.has(h) && !graph.roots.has(h));
+  const next = cleanPlan(graph, { ...plan, nodes: [...plan.nodes, ...added] });
+  if (spent(graph, next) > plan.budget) return { ok: false, reason: 'budget', plan };
+  return { ok: true, action: 'allocated', plan: next, added, path };
+}
+
+export function setChoice(plan, hash, index) {
+  const choices = { ...(plan.choices || {}) };
+  if (index === null || index === undefined || index < 0) delete choices[hash];
+  else choices[hash] = index;
+  return { ...plan, choices };
+}
+
+export function shareEncode(graph, plan) {
+  const cleaned = cleanPlan(graph, plan);
+  const payload = JSON.stringify({ v: 1, p: graph.tree.patch, n: cleaned.nodes, c: cleaned.choices, b: cleaned.budget });
+  const b64 = typeof Buffer !== 'undefined' ? Buffer.from(payload).toString('base64url') : btoa(payload).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return `NYXATLAS1.${b64}`;
+}
+export function shareDecode(graph, text) {
+  const match = String(text || '').trim().match(/^NYXATLAS1\.([A-Za-z0-9_-]+)$/);
+  if (!match) return { ok: false, reason: 'That is not a Nyxih Atlas plan code.' };
+  try {
+    const json = typeof Buffer !== 'undefined' ? Buffer.from(match[1], 'base64url').toString('utf8') : atob(match[1].replace(/-/g, '+').replace(/_/g, '/'));
+    const obj = JSON.parse(json);
+    if (obj.v !== 1 || !Array.isArray(obj.n)) return { ok: false, reason: 'Unsupported Atlas code version.' };
+    const plan = cleanPlan(graph, { nodes: obj.n, choices: obj.c || {}, budget: obj.b, patch: obj.p });
+    if (obj.p && obj.p !== graph.tree.patch) return { ok: false, reason: `Code is for patch ${obj.p}; this editor has ${graph.tree.patch}.` };
+    return { ok: true, plan };
+  } catch { return { ok: false, reason: 'That Atlas code is damaged.' }; }
+}
+export function searchNodes(graph, term, subtree = 'All') {
+  const q = String(term || '').trim().toLowerCase();
+  if (!q) return [];
+  return [...graph.nodes.values()].filter((n) => n.name && (subtree === 'All' || n.subTree === subtree) &&
+    `${n.name} ${n.stats.join(' ')} ${n.subTree}`.toLowerCase().includes(q));
+}

@@ -4847,6 +4847,7 @@ function removeBuild(id) {
 function bindEvents() {
   byId('pb-import-open')?.addEventListener('click', openImportModal);
   byId('pb-close')?.addEventListener('click', () => window.nyxih?.closeBuilds?.());
+  byId('pb-open-atlas')?.addEventListener('click', () => window.nyxih?.openAtlas?.());
   byId('pb-import-x')?.addEventListener('click', closeImportModal);
   byId('pb-import-cancel')?.addEventListener('click', closeImportModal);
   byId('pb-import-submit')?.addEventListener('click', submitImport);

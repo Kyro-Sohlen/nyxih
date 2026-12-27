@@ -26,7 +26,11 @@ test('Builds is a real Companion rail window with bounded settings and overlay b
       index.indexOf('id="rail-builds"') < index.indexOf('data-view="regex"'),
     'Builds sits directly under the Companion rail icon'
   );
-  assert.match(app, /rail-builds[\s\S]*?openBuilds/);
+  // The rail now opens the in-Companion Planning hub; the hub's Builds card
+  // launches the full Builds window and its Atlas card opens the Atlas editor.
+  assert.match(app, /rail-builds[\s\S]*?setView\('planning'\)/);
+  assert.match(app, /data-planning-open="builds"[\s\S]*?openBuilds/);
+  assert.match(app, /data-planning-open="atlas"[\s\S]*?openAtlas/);
   assert.match(windowSource, /function createBuildsWindow/);
   assert.match(windowSource, /surface\('builds\.html', preloadPath, \{ \.\.\.position, width, height \}, 'builds'\)/);
   assert.match(main, /let buildsWindow = null/);

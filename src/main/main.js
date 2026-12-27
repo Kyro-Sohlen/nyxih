@@ -99,6 +99,7 @@ const {
   createServicesWindow,
   createWarAtlasWindow,
   createBuildsWindow,
+  createAtlasWindow,
   createIncomingRequestWindow,
   createMarketFavoritesWindow,
   createRegexBuilderWindow,  createPriceWindow,
@@ -122,6 +123,7 @@ const { toggleSearchWindow } = require('./search-window-bounds');
 const { registerIpc } = require('./ipc');
 const { createWarAtlasClient } = require('./war-atlas');
 const searchService = require('./trade/search-service');
+const atlasStore = require('./atlas-store');
 const tradeShares = require('./trade/shares');
 const { warmPriceData, getLeagues, resolveLeague } = require('./trade/client');
 const {
@@ -254,6 +256,8 @@ let marketWindow = null;
 let servicesWindow = null;
 let warAtlasWindow = null;
 let buildsWindow = null;
+let atlasWindow = null;
+let atlasViewerWindow = null;
 let warAtlasClient = null;
 let servicesLogBridge = null;
 let servicesMetaCache = null;
@@ -4993,6 +4997,43 @@ function closeBuildsWindow() {
   syncLensVisibility();
 }
 
+function atlasStateNow() {
+  const state = atlasStore.read(app.getPath('userData'));
+  return { ok: true, ...state, patch: atlasStore.tree.patch };
+}
+function broadcastAtlasState(state = atlasStateNow()) {
+  for (const win of [atlasWindow, atlasViewerWindow]) {
+    if (win && !win.isDestroyed()) win.webContents.send('nyxih:atlas:changed', state);
+  }
+}
+async function openAtlasWindow() {
+  if (!atlasWindow || atlasWindow.isDestroyed()) {
+    atlasWindow = createAtlasWindow({ preloadPath: PRELOAD, settings: settingsStore.get(), onBoundsChange: (bounds) => settingsStore.update({ atlasWindow: bounds }) });
+    watchRenderer(atlasWindow, 'atlas');
+    atlasWindow.on('closed', () => { atlasWindow = null; });
+  }
+  await showNativeGameWindow(atlasWindow);
+  sendWhenReady(atlasWindow, 'nyxih:atlas:open');
+  overlay.armActivationClick();
+}
+function closeAtlasWindow() {
+  if (!atlasWindow || atlasWindow.isDestroyed()) return;
+  atlasWindow.hide(); overlay.releaseHostFocus(); if (gameRunning) void returnFocusToGame(); syncLensVisibility();
+}
+async function openAtlasViewerWindow() {
+  if (!atlasViewerWindow || atlasViewerWindow.isDestroyed()) {
+    atlasViewerWindow = createAtlasWindow({ preloadPath: PRELOAD, settings: settingsStore.get(), viewer: true, onBoundsChange: (bounds) => settingsStore.update({ atlasViewerWindow: bounds }) });
+    watchRenderer(atlasViewerWindow, 'atlas-viewer');
+    atlasViewerWindow.on('closed', () => { atlasViewerWindow = null; });
+  }
+  await showNativeGameWindow(atlasViewerWindow);
+  overlay.armActivationClick();
+}
+function closeAtlasViewerWindow() {
+  if (!atlasViewerWindow || atlasViewerWindow.isDestroyed()) return;
+  atlasViewerWindow.hide(); overlay.releaseHostFocus(); if (gameRunning) void returnFocusToGame(); syncLensVisibility();
+}
+
 async function openMarketFavorites() {
   if (!marketFavoritesWindow || marketFavoritesWindow.isDestroyed()) {
     marketFavoritesWindow = createMarketFavoritesWindow({
@@ -5187,6 +5228,11 @@ const HOTKEY_ACTIONS = {
     writeHotkeyDebug({ event: 'fired', action: 'openBuilds' });
     if (buildsWindow && !buildsWindow.isDestroyed() && buildsWindow.isVisible()) closeBuildsWindow();
     else openBuildsWindow().catch((error) => writeHotkeyDebug({ event: 'fired-error', error: error.message }));
+  },
+  openAtlas: () => { openAtlasWindow().catch((error) => writeHotkeyDebug({ event: 'fired-error', action: 'openAtlas', error: error.message })); },
+  atlasViewer: () => {
+    if (atlasViewerWindow && !atlasViewerWindow.isDestroyed() && atlasViewerWindow.isVisible()) closeAtlasViewerWindow();
+    else openAtlasViewerWindow().catch((error) => writeHotkeyDebug({ event: 'fired-error', action: 'atlasViewer', error: error.message }));
   },
   toggleGuide: () => {
     writeHotkeyDebug({ event: 'fired', action: 'toggleGuide' });
@@ -6214,7 +6260,16 @@ async function start() {
     closeServices: () => closeServicesWindow(),
     openWarAtlas: () => openWarAtlasWindow(),
     closeWarAtlas: () => closeWarAtlasWindow(),
-    openBuilds: () => openBuildsWindow(),
+  openBuilds: () => openBuildsWindow(),
+  openAtlas: () => openAtlasWindow(),
+  closeAtlas: () => closeAtlasWindow(),
+  atlasViewerOpen: () => openAtlasViewerWindow(),
+  closeAtlasViewer: () => closeAtlasViewerWindow(),
+  atlasTree: () => atlasStore.tree,
+  atlasState: () => atlasStateNow(),
+  atlasSavePlan: (payload) => { const result = atlasStore.save(app.getPath('userData'), payload); if (result.ok) broadcastAtlasState({ ok: true, activePlanId: result.plan.id, plans: result.state.plans }); return { ok: true, plan: result.plan }; },
+  atlasDeletePlan: (id) => { const result = atlasStore.remove(app.getPath('userData'), String(id || '')); if (result.ok) broadcastAtlasState({ ok: true, activePlanId: result.activePlanId, plans: result.plans }); return result; },
+  atlasSetActive: (id) => { const next = atlasStore.setActive(app.getPath('userData'), String(id || '')); broadcastAtlasState({ ok: true, ...next }); return { ok: true }; },
     closeBuilds: () => closeBuildsWindow(),
     warAtlasLeagues: () => warAtlasApi().leagues(),
     warAtlasView: (payload = {}) => warAtlasApi().view(payload.variant, payload),
@@ -10986,11 +11041,17 @@ let priceTrapOk = false;
     } catch (error) {
       console.log('SMOKE_BUILDS fixture setup failed', error?.message || String(error));
     }
-    const railBuildsClicked = await companionWindow.webContents.executeJavaScript(`(() => {
+    const railBuildsClicked = await companionWindow.webContents.executeJavaScript(`(async () => {
       const button = document.getElementById('rail-builds');
       if (!button) return false;
       button.click();
-      return true;
+      await new Promise((resolve) => setTimeout(resolve, 180));
+      const planning = document.getElementById('view-planning');
+      const builds = planning?.querySelector('[data-planning-open="builds"]');
+      const atlas = planning?.querySelector('[data-planning-open="atlas"]');
+      const result = { planning: Boolean(planning && !planning.hidden), builds: Boolean(builds), atlas: Boolean(atlas) };
+      builds?.click();
+      return result;
     })()`);
     if (railBuildsClicked) {
       const started = Date.now();

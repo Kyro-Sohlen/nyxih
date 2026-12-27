@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Nyxih — Atlas Tree</title>
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/atlas.css" />
+  </head>
+  <body class="atlas-body">
+    <header class="atlas-top">
+      <div class="atlas-brand"><span class="atlas-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z" /><path d="M9 4v13.5M15 6.5V20" /></svg></span><div class="atlas-brand-copy"><span class="atlas-eyebrow">Planning</span><h1 id="atlas-heading">Atlas Tree</h1></div></div>
+      <div class="atlas-top-actions" id="atlas-editor-actions">
+        <button class="atlas-btn" id="atlas-undo" type="button" title="Undo (Ctrl+Z)">↶ Undo</button>
+        <button class="atlas-btn" id="atlas-redo" type="button" title="Redo (Ctrl+Y)">↷ Redo</button>
+        <button class="atlas-btn" id="atlas-reset" type="button">Reset</button>
+        <button class="atlas-btn" id="atlas-export" type="button">Export</button>
+        <button class="atlas-btn" id="atlas-import" type="button">Import</button>
+        <button class="atlas-btn atlas-btn-accent" id="atlas-open-viewer" type="button">Quick Viewer</button>
+        <button class="atlas-btn" id="atlas-close" type="button" title="Close" aria-label="Close">✕</button>
+      </div>
+      <div class="atlas-viewer-actions" id="atlas-viewer-actions" hidden>
+        <select id="atlas-viewer-plan" title="Strategy shown in the viewer"></select>
+        <button class="atlas-btn" id="atlas-viewer-close" type="button" title="Close viewer" aria-label="Close viewer">✕</button>
+      </div>
+    </header>
+    <div class="atlas-layout">
+      <aside class="atlas-side" id="atlas-side">
+        <section class="atlas-panel atlas-strategies">
+          <div class="atlas-panel-title"><span>ATLAS STRATEGIES</span><button class="atlas-mini-btn" id="atlas-new" type="button">+ New tree</button></div>
+          <div id="atlas-plan-list" class="atlas-plan-list"></div>
+          <div class="atlas-actions-row"><button class="atlas-btn" id="atlas-duplicate" type="button">Duplicate</button><button class="atlas-btn atlas-danger" id="atlas-delete" type="button">Delete</button></div>
+        </section>
+        <section class="atlas-panel atlas-meta">
+          <label>Tree name<input id="atlas-name" type="text" maxlength="70" placeholder="Breach farming" /></label>
+          <label>Farming strategy<input id="atlas-farming" type="text" maxlength="40" list="atlas-farming-options" placeholder="Breach, Ritual, bossing…" /><datalist id="atlas-farming-options"><option value="General mapping"></option><option value="Breach"></option><option value="Ritual"></option><option value="Delirium"></option><option value="Expedition"></option><option value="Abyss"></option><option value="Incursion"></option><option value="Bossing"></option></datalist></label>
+          <label>Description<textarea id="atlas-description" rows="2" maxlength="400" placeholder="What is this allocation for?"></textarea></label>
+          <label class="atlas-budget">Atlas points<input id="atlas-budget" type="number" min="1" max="999" value="123" /><span id="atlas-points">0 / 123 spent</span></label>
+          <div class="atlas-budget-bar"><span id="atlas-budget-fill"></span></div>
+        </section>
+        <section class="atlas-panel atlas-search">
+          <div class="atlas-panel-title"><span>SEARCH NODES</span><span id="atlas-search-count"></span></div>
+          <div class="atlas-search-row"><select id="atlas-subtree" aria-label="Atlas tree filter"></select><input id="atlas-search" type="search" placeholder="Mechanic, node or stat…" /></div>
+          <div id="atlas-results" class="atlas-results"><p class="atlas-hint">Search to find nodes, then click one to jump to it.</p></div>
+        </section>
+      </aside>
+      <main class="atlas-stage" id="atlas-stage">
+        <canvas id="atlas-canvas" aria-label="Interactive Path of Exile 2 Atlas passive tree"></canvas>
+        <div class="atlas-stage-brand"><span>PATH OF EXILE 2</span><strong id="atlas-tree-title">ATLAS TREE</strong><small id="atlas-patch-label"></small></div>
+        <div class="atlas-legend"><span><i class="is-gold"></i> allocated</span><span><i class="is-dim"></i> available</span><span>Scroll to zoom · drag to pan · click a node</span></div>
+        <aside class="atlas-detail" id="atlas-detail" hidden></aside>
+        <div class="atlas-tip" id="atlas-tip" hidden></div>
+        <div class="atlas-toast" id="atlas-toast" role="status" hidden></div>
+        <div class="atlas-viewer-points" id="atlas-viewer-points" hidden></div>
+      </main>
+    </div>
+    <dialog class="atlas-dialog" id="atlas-code-dialog"><h2 id="atlas-code-title">Atlas plan code</h2><p id="atlas-code-copy">Copy this code to share this tree with another Nyxih user. Codes are tied to this Atlas patch.</p><textarea id="atlas-code-text" rows="6" spellcheck="false"></textarea><div class="atlas-dialog-actions"><button class="atlas-btn" id="atlas-code-cancel" type="button">Close</button><button class="atlas-btn atlas-btn-accent" id="atlas-code-apply" type="button">Copy code</button></div></dialog>
+    <script type="module" src="./js/atlas.js"></script>
+  </body>
+</html>

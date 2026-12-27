@@ -4195,3 +4195,19 @@
 }
 .generic-ref-result strong { color: var(--text); }
 .generic-ref-error { color: var(--bad, #e07a7a); }
+.planning-hub { padding: 27px 24px; max-width: 520px; }
+.planning-kicker { color: var(--brass, #c5a35e); font-size: 13px; font-weight: 700; letter-spacing: 1.7px; }
+.planning-hub h2 { margin: 6px 0 5px; color: var(--text, #ede5d5); font: 600 25px Georgia, serif; }
+.planning-lead { margin: 0 0 19px; color: var(--muted, #9da7ad); font-size: 13px; line-height: 1.55; }
+.planning-cards { display: grid; gap: 13px; }
+.planning-card { display: flex; gap: 13px; width: 100%; padding: 15px; border: 1px solid var(--stroke, #3b4650); border-radius: 8px; background: linear-gradient(135deg, #18242d, #111a21); color: var(--text, #e6e4dc); text-align: left; cursor: pointer; }
+.planning-card:hover { border-color: var(--brass-line, #b69a60); background: linear-gradient(135deg, #272a25, #151e24); }
+.planning-card.is-atlas .planning-card-icon { color: #e6c780; background: #372f20; border-color: #806a40; }
+.planning-card-icon { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border: 1px solid #3e5968; border-radius: 8px; background: #152833; color: #8dccd9; }
+.planning-card-icon .icon { width: 23px; height: 23px; }
+.planning-card-copy { display: grid; gap: 4px; min-width: 0; }
+.planning-card-copy strong { color: #f0dfba; font: 600 19px Georgia, serif; }
+.planning-card-copy span { color: #9aa9b1; font-size: 13px; line-height: 1.45; }
+.planning-card-copy small { margin-top: 4px; color: #c7a967; font-size: 13px; font-weight: 700; letter-spacing: .13px; }
+.planning-foot { display: grid; gap: 7px; margin-top: 17px; color: #778994; font-size: 13px; }
+.planning-foot kbd { padding: 1px 4px; border: 1px solid #45545d; border-radius: 3px; background: #172129; color: #c4b68f; font: 13px Consolas, monospace; }

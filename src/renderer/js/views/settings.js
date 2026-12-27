@@ -18,6 +18,8 @@ const HOTKEY_LABELS = {
   regexSearch: 'Regex palette',
   tradeSearch: 'Trade search',
   openBuilds: 'Open / hide Builds',
+  openAtlas: 'Open Atlas Tree editor',
+  atlasViewer: 'Open / hide Atlas Quick Viewer',
   toggleGuide: 'Toggle Helper / area guide',
   timerInstant: 'Start instant timer (default category)',
   timerOpen: 'Open in-progress timers (paused too)'

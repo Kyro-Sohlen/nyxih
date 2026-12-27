@@ -1053,6 +1053,29 @@ function createBuildsWindow({ preloadPath, settings = {}, onBoundsChange = null 
   return win;
 }
 
+/* ---------------- Atlas tree editor / quick viewer ---------------- */
+function createAtlasWindow({ preloadPath, settings = {}, viewer = false, onBoundsChange = null }) {
+  const key = viewer ? 'atlasViewerWindow' : 'atlasWindow';
+  const base = viewer ? { width: 430, height: 560, minWidth: 320, minHeight: 340 } : { width: 1360, height: 880, minWidth: 980, minHeight: 640 };
+  const stored = settings[key] || {};
+  const width = clamp(Math.round(stored.width || base.width), base.minWidth, viewer ? 900 : 2600);
+  const height = clamp(Math.round(stored.height || base.height), base.minHeight, viewer ? 1100 : 1800);
+  const position = placeOnDisplay({ x: stored.x, y: stored.y, width, height, fallback: (area) => viewer
+    ? { x: area.width - width - 24, y: 24 }
+    : { x: Math.round((area.width - width) / 2), y: Math.round((area.height - height) / 2) } });
+  const win = nativeWindow({
+    ...position, width, height, frame: false, show: false, alwaysOnTop: viewer, skipTaskbar: true,
+    resizable: true, maximizable: !viewer, fullscreenable: false, backgroundColor: '#0b1117',
+    title: viewer ? 'Nyxih — Atlas Quick Viewer' : 'Nyxih — Atlas Tree', webPreferences: webPreferences(preloadPath)
+  });
+  win.loadFile(path.join(__dirname, '..', 'renderer', 'atlas.html'), viewer ? { query: { viewer: '1' } } : undefined);
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.on('will-navigate', (event) => event.preventDefault());
+  win.webContents.setVisualZoomLevelLimits(1, 1).catch(() => {});
+  if (onBoundsChange) rememberPosition(win, onBoundsChange);
+  return win;
+}
+
 /* ---------------- incoming request popup ---------------- */
 
 const INCOMING_REQUEST = { width: 468, height: 188, bottomGap: 18 };
@@ -1253,6 +1276,7 @@ module.exports = {
   createServicesWindow,
   createWarAtlasWindow,
   createBuildsWindow,
+  createAtlasWindow,
   createIncomingRequestWindow,
   createMarketFavoritesWindow,
   createRegexBuilderWindow,

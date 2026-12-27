@@ -36,7 +36,9 @@ const DEFAULTS = {
   toggleGuide: 'Control+Shift+G',
   timerInstant: 'Alt+T',
   timerOpen: 'Control+Shift+T',
-  openBuilds: 'Alt+B'
+  openBuilds: 'Alt+B',
+  openAtlas: 'Alt+A',
+  atlasViewer: 'Alt+Shift+A'
   },
   // User-defined global hotkeys that send a chat command to the game.
   // Seeded examples: users can edit or remove them, and add their own.
@@ -58,6 +60,8 @@ const DEFAULTS = {
   servicesWindow: { x: null, y: null, width: 1180, height: 820 },
   warAtlasWindow: { x: null, y: null, width: 1280, height: 860 },
   buildsWindow: { x: null, y: null, width: 1180, height: 800 },
+  atlasWindow: { x: null, y: null, width: 1360, height: 880 },
+  atlasViewerWindow: { x: null, y: null, width: 430, height: 560 },
   marketFavorites: { x: null, y: null, width: 250, height: 260 },
   regexBuilder: { x: null, y: null, width: 980, height: 700 },
   compare: { x: null, y: null, width: 940, height: 760 },
@@ -270,7 +274,7 @@ function sanitize(patch) {
   if (patch.ui && typeof patch.ui === 'object') {
     const ui = {};
     if (typeof patch.ui.notes === 'string') ui.notes = patch.ui.notes.slice(0, 200_000);
-    if (['feed', 'regex', 'notes', 'mini', 'stopwatch', 'mini-categories', 'mini-runs', 'market', 'custom-hotkeys', 'settings'].includes(patch.ui.lastView)) {
+    if (['feed', 'regex', 'notes', 'mini', 'planning', 'stopwatch', 'mini-categories', 'mini-runs', 'market', 'custom-hotkeys', 'settings'].includes(patch.ui.lastView)) {
       ui.lastView = patch.ui.lastView;
     }
     if (ThemeKit.THEME_IDS.includes(patch.ui.theme)) {

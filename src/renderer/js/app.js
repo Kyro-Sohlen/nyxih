@@ -23,6 +23,7 @@ const VIEWS = {
   regex: regexView,
   notes: notesView,
   mini: { render: renderMini, bind: bindMini },
+  planning: { render: renderPlanning, bind: bindPlanning },
   stopwatch: { render: renderStopwatch, bind: bindStopwatch },
   'mini-categories': { render: renderMiniCategories, bind: bindMiniCategories },
   'mini-runs': { render: renderMiniRuns, bind: bindMiniRuns },
@@ -37,6 +38,7 @@ const TITLES = {
   regex: 'Regex',
   notes: 'Notes',
   mini: 'Companion',
+  planning: 'Planning',
   stopwatch: 'Stopwatch',
   'mini-categories': 'Timer categories',
   'mini-runs': 'Saved timers',
@@ -54,6 +56,8 @@ const HOTKEY_NAMES = {
   screenCheck: 'screen check',
   regexSearch: 'regex palette',
   openBuilds: 'Builds',
+  openAtlas: 'Atlas Tree',
+  atlasViewer: 'Atlas Quick Viewer',
   toggleGuide: 'Helper / area guide',
   timerInstant: 'instant timer',
   timerOpen: 'open timers'
@@ -64,6 +68,7 @@ const panels = {
   regex: document.getElementById('view-regex'),
   notes: document.getElementById('view-notes'),
   mini: document.getElementById('view-mini'),
+  planning: document.getElementById('view-planning'),
   stopwatch: document.getElementById('view-stopwatch'),
   'mini-categories': document.getElementById('view-mini-categories'),
   'mini-runs': document.getElementById('view-mini-runs'),
@@ -600,6 +605,29 @@ function bindGggAccount() {
 
 /* ---------- boot ---------- */
 
+function renderPlanning() {
+  return `<div class="planning-hub">
+    <div class="planning-kicker">PATH OF EXILE 2 · PLANNING</div>
+    <h2>Choose a planner</h2>
+    <p class="planning-lead">Builds and Atlas strategies are separate plans. The same Atlas renderer powers both the full editor and the compact in-game viewer.</p>
+    <div class="planning-cards">
+      <button class="planning-card" type="button" data-planning-open="builds">
+        <span class="planning-card-icon"><svg class="icon"><use href="#i-build" /></svg></span>
+        <span class="planning-card-copy"><strong>Builds</strong><span>Path of Building characters, gear, gems and calculations.</span><small>OPEN BUILDS WINDOW ↗</small></span>
+      </button>
+      <button class="planning-card is-atlas" type="button" data-planning-open="atlas">
+        <span class="planning-card-icon"><svg class="icon"><use href="#i-atlas" /></svg></span>
+        <span class="planning-card-copy"><strong>Atlas Tree</strong><span>Interactive passive tree editor with saved farming strategies.</span><small>OPEN ATLAS EDITOR ↗</small></span>
+      </button>
+    </div>
+    <div class="planning-foot"><span><kbd>Alt</kbd>+<kbd>A</kbd> Atlas editor</span><span><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> Quick Viewer</span><span>Atlas plans stay independent of character builds.</span></div>
+  </div>`;
+}
+function bindPlanning(panel) {
+  panel.querySelector('[data-planning-open="builds"]')?.addEventListener('click', () => window.nyxih.openBuilds?.());
+  panel.querySelector('[data-planning-open="atlas"]')?.addEventListener('click', () => window.nyxih.openAtlas?.());
+}
+
 function bindChrome() {
   document.querySelectorAll('[data-view]').forEach((button) => {
     button.addEventListener('click', () => setView(button.dataset.view));
@@ -608,7 +636,7 @@ function bindChrome() {
     window.nyxih.openWarAtlas?.();
   });
   document.getElementById('rail-builds')?.addEventListener('click', () => {
-    window.nyxih.openBuilds?.();
+    setView('planning');
   });
 
   const clickThroughButton = document.getElementById('btn-clickthrough');

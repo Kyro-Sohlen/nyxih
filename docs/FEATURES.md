@@ -1,10 +1,20 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1274 (2026-12-27)
+**Status:** current as of 1.0.1275 (2026-12-27)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1275 highlights (2026-12-27)
+
+- **Planning hub:** Companion rail second icon now switches to an in-Companion view with two cards Builds and Atlas Tree. Builds window action also opens Atlas. `rail-builds` no longer direct-launches Builds.
+- **Atlas data:** `data/poe2/atlas/tree.json` built from ExileData's pinned PoE2 **1.0.1.2.2** Atlas export. Verified 281 nodes, 300 edges, seven roots, 44 choice nodes with labels from MIT reference. `scripts/build-atlas-dataset.mjs` resolves PoB orbit positions and emits normalized compact graph; assets `atlas-icons.webp/json` used with fallback dots for missing icon art (five empty-icon free nodes).
+- **Allocation:** `atlas-core.js` DOM-free tests; roots free, ordinary passive=1 point, free nodes=0; Dijkstra by point cost at click attaches shortest path; refund cascades disconnected allocations; budget default123 editable1..999; undo/redo snapshots; choices bound to allocated nodes.
+- **Atlas window:** separate `atlas.html`, `atlas.js`, `atlas.css`; canvas node-link viewer with current Nyxih theme fonts/variables, pan, wheel zoom, click path allocation/refund, search by name/stat/mechanic and tree filter, details/stat/choice panel, point bar. Adaptive LOD: small passives render as refined dots at fit zoom, major nodes as muted grayscale icons; icons expand at higher zoom; radii sized below half minimum node spacing to eliminate overlap.
+- **Strategies:** `atlas-store.js` atomic local `atlas-plans.json` separate from builds; names, descriptions, farming tags, duplicate/delete, active plan, undo/redo, reset, export/import `NYXATLAS1.` base64url codes. `atlasWindow`/`atlasViewerWindow` bounds in settings; preload/IPC allowlist for state/tree/save/delete/active.
+- **Quick Viewer:** compact read-only always-on-top Atlas renderer reuses same graph/renderer/saved plans; frames active strategy; dropdown selection; `Alt+Shift+A` toggles viewer, `Alt+A` editor, configurable in Settings.
+- **Verification/tests:** 925-test suite (Atlas model/store + updated intended rail Planning assertions), live source renderer via real Electron canvas click: allocated notable, persisted plan, rename, duplicate, undo/redo, opened viewer; inspected screenshots after theme correction. Release evidence appended below after final gates/smoke.
 
 ## 1.0.1274 highlights (2026-12-27)
 

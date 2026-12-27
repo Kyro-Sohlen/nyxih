@@ -75,6 +75,16 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1275
+
+Released 2026-12-27.
+
+- **Planning hub:** the second Companion rail icon now opens a Companion view with separate **Builds** and **Atlas Tree** cards. Builds remains the full Path of Building window and now also has an Atlas Tree button.
+- **Interactive Atlas Tree editor:** real 281-node / 300-connection PvE Atlas graph for patch **1.0.1.2.2**, with all seven trees (Core, Breach, Ritual, Delirium, Abyss, Incursion, Expedition). Pan, zoom, drag, click-to-allocate point-cost paths, refund with cascade, hover/node details, live point budget, search and tree filter. Icons use the current extracted atlas geometry with an original Nyxih-themed renderer. Includes selectable bonus pickers for 44 known choice masters.
+- **Saved farming strategies:** local named Atlas plans, description and farming tag, duplicate, delete, undo/redo, reset, editable point budget, versioned `NYXATLAS1.` export/import codes. Plans live independently in `atlas-plans.json`, never inside character build data.
+- **Quick Atlas Viewer:** hotkey **Alt+Shift+A** (or Quick Viewer button) opens a compact always-on-top read-only window framing the active saved strategy; choose another saved strategy from its selector. Editor hotkey **Alt+A**. Both hotkeys are configurable in Settings.
+- **Provenance:** current ExileData patch-pinned graph + MIT poe2-build-converter icon/choice reference. See `NOTICE.md`; rebuild data with `node scripts/build-atlas-dataset.mjs`.
+
 ## Status: 1.0.1274
 
 Released 2026-12-27.

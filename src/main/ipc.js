@@ -433,6 +433,15 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:war-atlas:close', () => { ctx.closeWarAtlas?.(); return true; });
   ipcMain.handle('nyxih:builds:open', () => { ctx.openBuilds?.(); return true; });
   ipcMain.handle('nyxih:builds:close', () => { ctx.closeBuilds?.(); return true; });
+  ipcMain.handle('nyxih:atlas:open', () => { void ctx.openAtlas?.(); return true; });
+  ipcMain.handle('nyxih:atlas:close', () => { ctx.closeAtlas?.(); return true; });
+  ipcMain.handle('nyxih:atlas:viewer-open', () => { void ctx.atlasViewerOpen?.(); return true; });
+  ipcMain.handle('nyxih:atlas:viewer-close', () => { ctx.closeAtlasViewer?.(); return true; });
+  ipcMain.handle('nyxih:atlas:tree', () => ctx.atlasTree?.() || null);
+  ipcMain.handle('nyxih:atlas:state', () => ctx.atlasState?.() || { ok: false });
+  ipcMain.handle('nyxih:atlas:save-plan', (_event, payload) => ctx.atlasSavePlan?.(payload) || { ok: false });
+  ipcMain.handle('nyxih:atlas:delete-plan', (_event, id) => ctx.atlasDeletePlan?.(id) || { ok: false });
+  ipcMain.handle('nyxih:atlas:set-active', (_event, id) => ctx.atlasSetActive?.(id) || { ok: false });
   ipcMain.handle('nyxih:war-atlas:leagues', () => callServices(ctx.warAtlasLeagues));
   ipcMain.handle('nyxih:war-atlas:view', (_event, payload) =>
     callServices(ctx.warAtlasView, payload && typeof payload === 'object' ? payload : {})
