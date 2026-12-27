@@ -1264,3 +1264,6 @@ See `Development/CHANGELOG.md` (long history) and old `Memory/SESSION_LOG.md` / 
 
 ## 2026-12-27 — Released Nyxih 1.0.1286 (concise open-slot labels + prefilled fields)
 - Removed verbose free/used wording; labels simple `Open Prefixes (N)`, field prefilled N. Positive Magic ticked only; Rare shows2 label and value2 in render regression. Old0.70 count same0/0 for full Magic hybrid.928 tests audit129 validate/build. Release35247800 CI52165624498 installed1.0.1286.
+
+## 2026-12-27 — Released Nyxih 1.0.1287 (Magic boxes always ticked; game-valid counts retained)
+- Restored enabled default true both Magic open counters incl zero; exact grouped-header clipboard fixture. Tested temporary max3 for Magic (showing2 each) but live GGG query Magic min2 prefix+min2 suffix returned total0, so reverted; game-valid0 rows return76 only magic. User screenshot confirms UI PREFIX bracket spans hybrid stats. 928 tests audit129 validate/build, focused rerun11/11 after wait. Release d3ae01fb CI52166829441 installed1.0.1287. Full smoke not rerun.

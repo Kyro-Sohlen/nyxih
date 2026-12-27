@@ -3,7 +3,7 @@
 ## Release 1.0.1287 — Magic open-prefix/suffix boxes always auto-ticked
 
 - Restored1.0.1284 behavior: enabled default true for both open-slot rows on all Magic items, including real count0. Exact grouped-header fixture checks both aria-pressedtrue prefilled0. Rare stays unticked. Positive counts sent; checked zero omitted.
-- User asserted item has2 open each; inspected exact grouped-header text one prefix header + two hybrid stats =1 prefix used,1 suffix used. Temporary max3 for Magic gave expected2 rows but live GGG query min2 both+magic total0, reverted to valid max1. 928 tests/audit129/validate/build pass. Release pending.
+- User asserted item has2 open each; inspected exact grouped-header text one prefix header + two hybrid stats =1 prefix used,1 suffix used. Temporary max3 for Magic gave expected2 rows but live GGG query min2 both+magic total0, reverted to valid max1. 928 tests/audit129/validate/build pass (focused rerun after GGG temporary rate limit:11/11). Release **`d3ae01fb`**,tagv1.0.1287,CI52166829441 success; setup **193,966,226** SHA512 `CIOQ4c7YrQgXnxY1xkyej/yaSX8aMeXcLxVmqfDLyxW/x0Iq7k1nWLMvIqvaNyla9cpKFrHhWW8npNpOYYNxOw==` matches latest,portable **176,465,113**,block **203,819**. Installed1.0.1287. Full smoke not rerun.
 
 
 ## Release 1.0.1286 — Concise Open Prefix/Suffix counts and prefilled numeric fields
