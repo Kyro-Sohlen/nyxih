@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1279",
+  "latestAppVersion": "1.0.1280",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-24",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1279 — Atlas interaction polish: ornate frames and larger nodes, blue modifiers, rich hover with selected bonus/options, searchable pickers, removable modifier chips, resizable sidebar and Cloudflare share links.",
+  "notes": "Nyxih 1.0.1280 — Atlas Import accepts Cloudflare share links and creates an editable local copy; numbered bonus badges visible in editor and Quick Viewer.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1279-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1279-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1280-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1280-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

@@ -1,5 +1,12 @@
 # Changelog
 
+## Release 1.0.1280 — Shared-link import for Atlas strategies + numbered selected-bonus badges
+
+- Import dialog now accepts plan codes or Cloudflare links, validates snapshot kind/version/patch, creates new editable local copy with setup/bonuses and no creator edit token. Plan-code import still replaces current allocation.
+- Numbered brass badge drawn at bottom-right of allocated choice nodes in shared renderer (editor/viewer); source screenshot confirms badge3 for The Journey Ahead Rarity.
+- Live real Electron verified Share created `ts_cc19f28e...`, Import produced My Atlas Plan (shared) nodes6 choices{16758:2}, then temporary DB row manually deleted. 927 tests/audit129/validate/build pass. Full smoke pending.
+
+
 ## Release 1.0.1279 — Reference-polish Atlas: frames, blue hover/options, interactive setup pickers, resizable panel, Cloudflare share
 
 - Visual: bundled6 current normal/active atlas frames; enlarged radii [50 small,76 notable,96 keystone,72 root]; frames drawn2.2× and icons1.72×; hover tooltip now full current-version with blue modifiers, numbered options, chosen highlight, action/path cost; details selected-bonus card blue and Change button removed.

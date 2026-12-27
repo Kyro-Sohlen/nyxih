@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1279 (2026-12-27)
+**Status:** current as of 1.0.1280 (2026-12-27)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1280 highlights (2026-12-27)
+
+- Recipient import UI: Import dialog text updated for plan code or Cloudflare link; applyCode detects http(s), atlasShareFetch, validates kind/version/patch, cleanPlan, creates editable copy named "(shared)" with no share token, saves/selects. Verified live created link imported as second plan nodes6 choices16758=2.
+- Canvas numbered badge on allocated choice nodes (brass dark circle, bright numeral); visible in shared screenshot editor and same renderer Quick Viewer.
 
 ## 1.0.1279 highlights (2026-12-27)
 

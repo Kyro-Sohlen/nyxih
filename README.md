@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1280
+
+Released 2026-12-27.
+
+- **Import shared Atlas strategies:** paste a Cloudflare share link into Import; validates kind/patch, downloads allocation, selected bonuses and setup, then creates a new editable local copy. Plan codes still work. The dialog explains both input types.
+- **Bonus badges:** allocated choice nodes show a clear numbered circular badge for the selected option in both editor and Quick Viewer.
+- Verified real Electron create→share→Import: new copy got nodes6, selected Rarity index2, editable local plan without creator token. Live test row removed.
+
 ## Status: 1.0.1279
 
 Released 2026-12-27.

@@ -455,8 +455,8 @@ function redoOne() { if (!redo.length || isViewer) return; undo.push(snapshot())
 let codeMode = 'export';
 function openCode(mode) {
   codeMode = mode; const d = $('atlas-code-dialog'); $('atlas-code-title').textContent = mode === 'export' ? 'Export Atlas plan code' : 'Import Atlas plan code';
-  $('atlas-code-copy').textContent = mode === 'export' ? 'Copy this code to share this tree with another Nyxih user. It includes allocated nodes, selected bonuses and the farming set-up.' : 'Paste a Nyxih Atlas plan code. It replaces allocations in the current strategy after checking this Atlas patch.';
-  $('atlas-code-text').value = mode === 'export' ? shareEncode(graph, current) : ''; $('atlas-code-apply').textContent = mode === 'export' ? 'Copy code' : 'Import & replace'; d.showModal();
+  $('atlas-code-copy').textContent = mode === 'export' ? 'Copy this code to share this tree with another Nyxih user. It includes allocated nodes, selected bonuses and the farming set-up.' : 'Paste a Nyxih Atlas plan code or a Cloudflare share link. A shared link is imported as a new editable strategy after checking the Atlas patch.';
+  $('atlas-code-text').value = mode === 'export' ? shareEncode(graph, current) : ''; $('atlas-code-apply').textContent = mode === 'export' ? 'Copy code' : 'Import strategy'; d.showModal();
   if (mode === 'export') { $('atlas-code-text').select(); }
   else $('atlas-code-text').focus();
 }
@@ -464,7 +464,24 @@ async function applyCode() {
   const d = $('atlas-code-dialog');
   if (codeMode === 'share') { const text = $('atlas-code-text').value; try { await navigator.clipboard.writeText(text); toast('Atlas share link copied.'); } catch { $('atlas-code-text').select(); document.execCommand('copy'); toast('Atlas share link copied.'); } d.close(); return; }
   if (codeMode === 'export') { const text = $('atlas-code-text').value; try { await navigator.clipboard.writeText(text); toast('Atlas plan code copied.'); } catch { $('atlas-code-text').select(); document.execCommand('copy'); toast('Atlas plan code copied.'); } d.close(); return; }
-  const decoded = shareDecode(graph, $('atlas-code-text').value); if (!decoded.ok) { toast(decoded.reason); return; }
+  const input = $('atlas-code-text').value.trim();
+  let decoded, isSharedLink = false, sharedSource = null;
+  if (/^https?:\/\//i.test(input)) {
+    isSharedLink = true;
+    const result = await window.nyxih.atlasShareFetch(input);
+    if (!result?.ok) { toast(result?.error?.message || 'Could not download that Atlas strategy.'); return; }
+    if (result.payload?.kind !== 'nyxih.atlas.plan' || Number(result.payload?.version) !== 1 || !result.payload.plan) { toast('That link is not a shared Nyxih Atlas strategy.'); return; }
+    const shared = sharedSource = result.payload.plan;
+    if (shared.patch !== graph.tree.patch) { toast(`That strategy is for Atlas ${shared.patch || 'unknown'}; this editor has ${graph.tree.patch}.`); return; }
+    decoded = { ok: true, plan: cleanPlan(graph, { nodes: shared.nodes, choices: shared.choices || {}, setup: shared.setup || {}, patch: shared.patch }) };
+  } else decoded = shareDecode(graph, input);
+  if (!decoded.ok) { toast(decoded.reason); return; }
+  if (isSharedLink) {
+    await persist(true);
+    const source = sharedSource;
+    const now = new Date().toISOString(), plan = { ...decoded.plan, id: newId(), name: `${source.name || 'Shared strategy'} (shared)`.slice(0, 70), description: source.description || '', farming: source.farming || '', createdAt: now, updatedAt: now };
+    serverState.plans.push(plan); await window.nyxih.atlasSavePlan(plan); d.close(); await selectPlan(plan.id); toast('Shared strategy imported as an editable copy.'); return;
+  }
   pushUndo(); current = { ...current, ...decoded.plan, updatedAt: new Date().toISOString() }; selected = null; d.close(); syncMeta(); renderDetail(); scheduleDraw(); void persist(); toast('Atlas plan imported.');
 }
 async function sharePlan() {
