@@ -595,8 +595,7 @@ function bindGggAccount() {
   window.nyxih.onCompanionView?.((payload) => {
     if (payload?.view) setView(payload.view, { force: true });
   });
-  // Login status is fetched lazily when an account/trade view needs it. The
-  // startup paint must not create a hidden GGG browser just to fill a label.
+  void refreshGggAccount();
 }
 
 /* ---------- boot ---------- */
@@ -695,6 +694,7 @@ window.nyxih.onState((next) => {
   const gameChanged = !ctx.state || ctx.state.settings.gameProfile !== next.settings.gameProfile;
   applyState(next, { renderView: gameChanged });
   if (gameChanged) {
+    void refreshGggAccount();
     loadTracker().then(() => {
       renderActive();
     });

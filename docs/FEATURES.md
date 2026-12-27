@@ -1,26 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1269 (2026-12-27)
+**Status:** current as of 1.0.1270 (2026-12-27)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
 
-## 1.0.1269 highlights (2026-12-27)
+## 1.0.1270 highlights (2026-12-27)
 
-- **Correction from user:** lens was turned off, so creating/reaping it at startup still violated “only load what’s used”. `start` no longer unconditionally calls ensureCompanionWindow/ensureIconWindow; only `if (SMOKE)` pre-creates both for tests.
-- **ensureCoreWindows:** only ensures icon when `ui.showLens !== false`; never creates Companion. Full Companion created only by explicit showCompanion; lens by revealLens when enabled. Hidden reaper stays as cleanup for after-use.
-- **Cold normal launch measurement with lens off:**4 processes only(main,GPU,network,visible tasks.html Helper), sumWS464.2MB, sumPrivate313.5MB; no hidden-window-reaped events logged (because unused windows were never created). Better than1.0.1268's325MB/501MB by removing transient work/GPU allocations.
-- All1.0.1268 lazy pricing/GGG/hidden-reap fixes retained.
-
-## 1.0.1268 highlights (2026-12-27)
-
-- **Lazy startup:** removed `schedulePriceWarmup`/`schedulePriceWindowWarmup` and their call; no trade metadata/league preload or hidden Price Check renderer before use. `warmPriceData` import removed.
-- **No blank keeper:** removed `keeperWindow` BrowserWindow and references. `window-all-closed` now keeps the tray/hotkeys alive without a hidden renderer; explicit Exit still calls `quitNyxih`/app.quit.
-- **Hidden GGG readers are transient:** `fetchGggAccountCharacters` tracks reads, schedules `gggSession.closeGggSessionWindows()` 750ms after all reads finish and no visible login exists; cookies remain in defaultSession. Companion startup no longer calls `refreshGggAccount` (it runs when Account/Trade actually needs login status). `closeTradeLogin` also schedules reader cleanup.
-- **Immediate hidden reap:** `HIDDEN_REAP_FAST_MS=1000`, FORM=1500, AUTH=3000; sweep every1s; hook says hidden windows start timer immediately. Companion and icon are now candidates and recreated lazily on show. Protected only incoming popup/live-search/login windows.
-- **Cold-launch measurement (normal source run on clean snapshot, not smoke):** before9 processes/sumPrivate582MB/sumWS1.07GB → after20s4 processes/sumPrivate325MB/sumWS501MB. DevTools targets confirm only tasks.html(Helper) renderer; index.html companion, icon.html lens, GGG and price readers absent. 3 renderer processes removed; visible Helper is genuinely in use.
-- **Tests:** window-lifecycle now guards no keeper/warmup, fast reaper constants/1s timer, hidden companion/icon candidates, GGG read tracking/750ms close, no auto `refreshGggAccount` in app boot. price latency still verifies ownership overlaps copy. Preceding Builds memory release tests retained.
+- **Rollback:** runtime code, preload, renderer boot, lifecycle/audit tests restored to the stable1.0.1267 state (`9f4e2562`) after the aggressive hidden-window unload from1.0.1268/1269 broke the Companion hotkey (F4). No hotkey-on-reaped-window patch is shipped.
+- Restored: unconditional companion availability, enabled lens lifecycle, old reaper timings5/20min and protected companion/icon, GGG account auto-refresh, price warmup, keeper window.
+- Kept: Builds destroy-on-close/tab cache unloading (1.0.1267), 1.0.1266 full-tree cache and frame-tint styling, earlier1.0.1265 weapon-set import and UI fixes.
 
 ## 1.0.1267 highlights (2026-12-26)
 

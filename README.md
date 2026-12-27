@@ -75,22 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 1.0.1269
+## Status: 1.0.1270
 
 Released 2026-12-27.
 
-- **“Visible interface” now literally means visible:** startup no longer calls `ensureIconWindow()` unconditionally. If the lens is turned off, no lens renderer is created at all. The game watcher creates it only when `ui.showLens !== false`; changing the setting back on calls `revealLens()` which creates it on demand.
-- **Hidden Companion is never pre-created:** removed unconditional `ensureCompanionWindow()` from startup and `ensureCoreWindows()`. The full Companion is created only by `showCompanion()` (hotkey/button/navigation); in mini/helper mode only the actually visible Helper window is loaded. Smoke still explicitly pre-creates its required fixtures; real behavior is lazy.
-- **Measured source cold launch with lens off, real app:** after the no-hide-load changes,12s after launch:4 Electron processes (main,GPU,network,visible Helper renderer), **sumWS464.2 MB / sumPrivate313.5 MB**; no hidden companion/icon/GGG/price renderers were created (no reaper events needed). This refines1.0.1268's325MB/501MB by not even transiently loading disabled surfaces.
-
-## Status: 1.0.1268
-
-Released 2026-12-27.
-
-- **Startup no longer preloads things you aren’t using.** Removed the always-created blank keeper BrowserWindow, removed automatic price metadata warmup and its hidden Price Check window, and stopped the Companion boot from querying GGG login status. The hidden GGG reader is now closed ~750 ms after account reads complete (session cookies persist in the shared Electron session, so the next actual account/trade action reloads it).
-- **Hidden auxiliary windows are actually reaped:** hidden-window delay lowered from5/20/2 minutes to **1/1.5/3 seconds**, sweep runs every second, and hidden Companion/lens renderers join the candidates because both can be recreated on demand (`showCompanion`/`revealLens`). Visible Helper/lens are untouched.
-- **Measured cold launch:** before =9 processes (main,GPU,network+6 renderers),582 MB summed private memory,1.07 GB working set. After clean-snapshot normal source launch +20s =**4 processes** (main,GPU,network,visible Helper only), **325 MB private**, **501 MB working set**. Removed hidden index.html companion, hidden icon.html lens, hidden GGG/price/blank-keeper renderers. Further Electron main/GPU/visible-window floor remains.
-- **Builds 1.0.1267 behaviors retained:** closing Builds destroys its window; leaving its tabs frees tree canvases/images/tree data and item/gem caches.
+- **Rollback of aggressive hidden-window unloading:** the 1.0.1268–1.0.1269 memory experiments broke the normal Companion workflow — a hidden Companion was reaped and the configured hotkey (e.g. F4) stopped opening it. We reverted the app code to the stable **1.0.1267** behaviour rather than layering more fixes on an unstable lifecycle.
+- **What is restored:** the Companion and lens windows stay available in the normal way (the hotkey toggles the existing Companion window); the hidden-window reaper returns to its previous 5/20 minute timings and protections; the background GGG-account status check and price warmup are back; the blank keeper window is restored.
+- **What is kept:** 1.0.1267 Builds fixes (destroy its window on close and release its inactive tab caches), 1.0.1266 tree rendering/memory-speed work and subtle weapon-set colours, plus all earlier price/default/weapon-set fixes. There is no hotkey patch built on the unstable lifecycle.
+- **Tradeoff:** idle memory is higher again, as it was in 1.0.1267. Stability and a working Companion hotkey take priority.
 
 ## Status: 1.0.1267
 

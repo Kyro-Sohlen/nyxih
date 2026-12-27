@@ -1,5 +1,13 @@
 # Changelog
 
+## Release 1.0.1270 — Roll back unstable hidden-window unloading to stable 1.0.1267
+
+- **User decision:** after the Companion hotkey (F4) stopped opening the Companion, rolled the application back to the last stable behaviour instead of continuing to patch the aggressive memory lifecycle. Stability and normal hotkey/lens operation take priority over the lower idle memory numbers.
+- **Rollback target:** runtime files restored from release record `9f4e2562` (1.0.1267). `src/main/main.js`, `src/renderer/js/app.js`, `test/window-lifecycle.test.mjs`, `test/price-latency.test.mjs`, `test/price-ggg-and-updates.test.mjs` and `scripts/overlay-input-audit.cjs` match1.0.1267 again.
+- **Restored stable behaviour:** Companion stays alive for the configured hotkey; lens lifecycle as before; old hidden-window reaper timings (5/20 minutes) and protected companion/icon; background GGG status check and price warmup; keeper window. No hotkey patch on top of reaped windows is shipped; the uncommitted1.0.1270 hotkey-patch direction was discarded.
+- **Kept prior stable improvements:** 1.0.1267 Builds destroy-on-close and tab-scoped cache release; 1.0.1266 full-tree cache/pan performance and tinted set frames; 1.0.1265 weapon-set imports and all earlier fixes. Idle memory returns to the higher1.0.1267 level as the accepted tradeoff.
+- **Tests/verification:** full suite **890/890** (same as1.0.1267), audit129, data validation, notes, overlay build and diff pass. Source smoke after restore passes Builds/tree/world/drag/release/reopen checks, `buildsSmokeOk:true`, price223/43, memory release198MB on closing Builds,0 renderer errors; overall still stops at the known active-game lens-focus flake. Installed smoke/CI/assets recorded after release.
+
 ## Release 1.0.1269 — Disabled lens / hidden Companion are not created at startup at all
 
 - **User correction:** 1.0.1268 still unconditionally called `ensureCompanionWindow()` and `ensureIconWindow()` at startup, then relied on the reaper to unload the hidden lens after1s. With the lens turned off, that still transiently loaded a feature the user never uses.

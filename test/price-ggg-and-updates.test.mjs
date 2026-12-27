@@ -1030,10 +1030,7 @@ test('update check runs automatically on startup behind a small progress window'
   // Startup must not pay for a full cache clear or the update network check on
   // every launch; both are now conditional/background work.
   assert.match(mainSrc, /renderer-cache-version/);
-  // Startup must stay lazy: no background price metadata load or hidden
-  // price renderer until the user actually invokes price check / search.
-  assert.doesNotMatch(mainSrc, /schedulePriceWarmup\(/);
-  assert.doesNotMatch(mainSrc, /schedulePriceWindowWarmup\(/);
+  assert.match(mainSrc, /schedulePriceWarmup\(600\)/);
   assert.match(mainSrc, /Promise\.all\(\[painted, ownershipReady\]\)/);
   assert.match(html, /Updating Nyxih/);
   assert.match(html, /Nyxih will start shortly after the update/i);

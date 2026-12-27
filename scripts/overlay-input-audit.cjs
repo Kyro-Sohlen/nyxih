@@ -399,11 +399,11 @@ check(
   );
 }
 check(
-  'app survives game-owned window destruction without a blank keeper renderer',
-  main.includes('keeperWindow') === false &&
+  'app survives game-owned window destruction',
+  main.includes('keeperWindow') &&
     main.includes('window-all-closed') &&
     main.includes('ensureCoreWindows()'),
-  'keep tray/hotkeys alive through window-all-closed and recreate core panels on demand without an empty hidden renderer'
+  'keep an unowned window and recreate core panels after game exit'
 );
 check(
   'mini guide and S cannot overlap',
@@ -530,12 +530,11 @@ check(
   'the S lens must open at the middle-left edge, not over the mana bar'
 );
 check(
-  'price check stays lazy until used instead of prewarming at startup',
-  read('src/main/main.js').includes('schedulePriceWarmup') === false &&
-    read('src/main/main.js').includes('schedulePriceWindowWarmup') === false &&
+  'price check warms metadata at startup',
+  read('src/main/main.js').includes('schedulePriceWarmup') &&
     read('src/main/trade/client.js').includes('warmPriceData') &&
     read('src/main/trade/client.js').includes("parallel: true"),
-  'do not load trade metadata or a hidden price renderer at launch; keep listing chunks parallel when a real search runs'
+  'prewarm trade stats/items/matrix and fetch listing chunks together'
 );
 check(
   'market tool is named Market Info',
@@ -1333,8 +1332,7 @@ check(
     read('src/main/main.js').includes('void autoUpdateOnStartup()') &&
     read('src/main/main.js').includes('await autoUpdateOnStartup()') === false &&
     read('src/main/main.js').includes('renderer-cache-version') &&
-    read('src/main/main.js').includes('schedulePriceWarmup(600)') === false &&
-    read('src/main/main.js').includes('schedulePriceWindowWarmup(4000)') === false &&
+    read('src/main/main.js').includes('schedulePriceWarmup(600)') &&
     read('src/main/main.js').includes('Promise.all([painted, ownershipReady])') &&
     read('src/renderer/update.html').includes('Updating Nyxih') &&
     read('test/price-ggg-and-updates.test.mjs').includes('Obsidian Dagger base implicit is treated as base-guaranteed') &&
