@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1277 (2026-12-27)
+**Status:** current as of 1.0.1278 (2026-12-27)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1278 highlights (2026-12-27)
+
+- Current artwork: `tree.art.background` + six subtree paintings downloaded from ExileDB to `src/renderer/assets/atlas-art/`; canvas paints art beneath graph; icons show colour at all zoom levels (small brightness only).
+- Choice popup: `atlas-choice-backdrop/dialog`, `openChoiceDialog(hash)`, full description per option (stats lines), selected highlight, hint, close/backdrop/Escape. Allocation of choice node opens it immediately; allocated node click reopens. Detail shows selected-bonus card with Change button; native select removed.
+- Planning markup switched to Services classes `services-menu-view`, `services-menu-head`, `services-open-card` twice, `services-menu-note`, `services-menu-help`.
+- Source Electron verified artwork screenshot and Essence Dowsing 8-option full descriptions; test assertions for modal, no native select, art files.
 
 ## 1.0.1277 highlights (2026-12-27)
 

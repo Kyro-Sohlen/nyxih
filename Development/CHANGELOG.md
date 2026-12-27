@@ -1,5 +1,13 @@
 # Changelog
 
+## Release 1.0.1278 — Current Atlas art/colors, full-description bonus popup, Services-identical Planning screen
+
+- User: reference current tree art colored; ours muddy dark; native select white/grey unreadable. Implemented bundled ExileDB current8 background images total731,722bytes, art painter layering main/subtree at exported world bounds; all current node icons visible in colour at overview (`grayscale18% brightness92%`, no hiding until.27), fixed overlap radii remain.
+- Replaced native select with modal: numbered options, option name + full effect text; selection stored only when user chooses; choice nodes on allocation immediately open modal; clicking allocated choice node reopens modal; refund available in details; selected-bonus summary card; Escape/backdrop/close dismissal. Verified Essence Dowsing displays8 options full effects; art screenshot inspected.
+- Planning now literally uses Services menu classes/markup rather than custom gold promotional heading/cards. Hard reload showed class services-menu-view planning-hub, headline Plan your character or farming strategy,2 services-open-card.
+- Full gates927/927 tests,audit129,validate/build/diff; release CI/assets recorded below after upload.
+
+
 ## Release 1.0.1277 — Atlas icon repaint after asynchronous load
 
 - Source CDP verification of1.0.1276 found icons initially rendered as rings because images finished loading after first canvas draw. Added `img.onload = () => scheduleDraw()`; reload confirmed current icons visible. Verified Gift of the Cleansed allocation shows3 options and Shrines text, per-tree counter Atlas10 and saved setup {master:Jado, T15 corrupted,3 Delirium Tablet,...} via atlasState. Planning screenshot inspected neutral Nyxih style. No leftover always-on labels. User snapshot restored.

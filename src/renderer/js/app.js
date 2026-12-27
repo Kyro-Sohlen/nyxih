@@ -606,22 +606,27 @@ function bindGggAccount() {
 /* ---------- boot ---------- */
 
 function renderPlanning() {
-  return `<div class="planning-hub">
-    <div class="planning-kicker">PATH OF EXILE 2 · PLANNING</div>
-    <h2>Choose a planner</h2>
-    <p class="planning-lead">Builds and Atlas strategies are separate plans. The same Atlas renderer powers both the full editor and the compact in-game viewer.</p>
-    <div class="planning-cards">
-      <button class="planning-card" type="button" data-planning-open="builds">
-        <span class="planning-card-icon"><svg class="icon"><use href="#i-build" /></svg></span>
-        <span class="planning-card-copy"><strong>Builds</strong><span>Path of Building characters, gear, gems and calculations.</span><small>OPEN BUILDS WINDOW ↗</small></span>
-      </button>
-      <button class="planning-card is-atlas" type="button" data-planning-open="atlas">
-        <span class="planning-card-icon"><svg class="icon"><use href="#i-atlas" /></svg></span>
-        <span class="planning-card-copy"><strong>Atlas Tree</strong><span>Interactive passive tree editor with saved farming strategies.</span><small>OPEN ATLAS EDITOR ↗</small></span>
-      </button>
+  return `<section class="services-menu-view planning-hub">
+    <div class="services-menu-head">
+      <div class="services-menu-head-row"><div>
+        <span class="eyebrow">Planning</span>
+        <h2>Plan your character or farming strategy</h2>
+      </div></div>
+      <p class="muted small">Builds and Atlas strategies are separate plans. Open the full Path of Building viewer, or design an Atlas tree and save the Waystone and Tablet setup alongside it.</p>
     </div>
-    <div class="planning-foot"><span><kbd>Alt</kbd>+<kbd>A</kbd> Atlas editor</span><span><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> Quick Viewer</span><span>Atlas plans stay independent of character builds.</span></div>
-  </div>`;
+    <button class="services-open-card" type="button" data-planning-open="builds">
+      <span class="services-open-icon"><svg class="icon"><use href="#i-build" /></svg></span>
+      <span class="services-open-copy"><strong>Open Builds</strong><span>Browse characters, gear, gems and calculations.</span></span>
+      <span class="services-open-arrow">›</span>
+    </button>
+    <button class="services-open-card" type="button" data-planning-open="atlas">
+      <span class="services-open-icon"><svg class="icon"><use href="#i-atlas" /></svg></span>
+      <span class="services-open-copy"><strong>Open Atlas Tree</strong><span>Edit the current Atlas, choose bonuses and save farming strategies.</span></span>
+      <span class="services-open-arrow">›</span>
+    </button>
+    <div class="services-menu-note"><strong>Separate plans.</strong> Atlas allocations and farming setups stay independent of character builds. The Quick Viewer is read-only and reuses your saved strategies.</div>
+    <p class="services-menu-help">Atlas editor: Alt+A · Quick Viewer: Alt+Shift+A</p>
+  </section>`;
 }
 function bindPlanning(panel) {
   panel.querySelector('[data-planning-open="builds"]')?.addEventListener('click', () => window.nyxih.openBuilds?.());

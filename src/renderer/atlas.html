@@ -71,6 +71,12 @@
       </main>
     </div>
     <dialog class="atlas-dialog" id="atlas-code-dialog"><h2 id="atlas-code-title">Atlas plan code</h2><p id="atlas-code-copy">Copy this code to share this tree with another Nyxih user. Codes are tied to this Atlas patch.</p><textarea id="atlas-code-text" rows="6" spellcheck="false"></textarea><div class="atlas-dialog-actions"><button class="atlas-btn" id="atlas-code-cancel" type="button">Close</button><button class="atlas-btn atlas-btn-accent" id="atlas-code-apply" type="button">Copy code</button></div></dialog>
+    <div class="atlas-choice-backdrop" id="atlas-choice-backdrop" hidden>
+      <section class="atlas-choice-dialog" role="dialog" aria-modal="true" aria-labelledby="atlas-choice-title">
+        <button class="atlas-choice-x" id="atlas-choice-close" type="button" aria-label="Close bonus picker">✕</button>
+        <div id="atlas-choice-content"></div>
+      </section>
+    </div>
     <script type="module" src="./js/atlas.js"></script>
   </body>
 </html>

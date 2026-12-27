@@ -85,7 +85,11 @@ const out = {
   source: { url: URL_PAGE, dataset: 'Atlas Tree Planner serialized payload', attribution: 'ExileDB (exiledb.com/atlas/tree), read from GGG client files 1.0.1.2.2, captured 2026-12-27', sha256: crypto.createHash('sha256').update(JSON.stringify(raw)).digest('hex') },
   attribution: 'Atlas names, descriptions, options, geometry and icons © Grinding Gear Games. Extracted by ExileDB; not affiliated with or endorsed by GGG. No per-tree point caps are invented: the game files do not state them.',
   bounds: { minX, minY, maxX, maxY }, roots: [...new Set(roots)], nodes, edges,
-  subtrees: raw.subtrees.map((s) => ({ name: s.name === 'Atlas' ? 'Core Atlas' : s.name, sourceName: s.name, budget: null }))
+  subtrees: raw.subtrees.map((s) => ({ name: s.name === 'Atlas' ? 'Core Atlas' : s.name, sourceName: s.name, budget: null })),
+  art: {
+    background: { ...raw.background, file: `atlas-art/${raw.background.src.split('/').pop()}` },
+    subtrees: raw.subtrees.map((s) => s.background ? { name: s.name, ...s.background, file: `atlas-art/${s.background.src.split('/').pop()}` } : null).filter(Boolean)
+  }
 };
 const target = path.join(root, 'data', 'poe2', 'atlas', 'tree.json');
 fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, JSON.stringify(out));

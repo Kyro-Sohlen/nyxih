@@ -4,6 +4,18 @@ const $ = (id) => document.getElementById(id);
 const isViewer = new URLSearchParams(location.search).get('viewer') === '1';
 const canvas = $('atlas-canvas'), ctx = canvas.getContext('2d'), stage = $('atlas-stage'), tip = $('atlas-tip');
 const iconCache = new Map();
+const artCache = new Map();
+function artImage(file) {
+  if (!file) return null;
+  if (!artCache.has(file)) {
+    const img = new Image();
+    img.onload = () => scheduleDraw();
+    img.src = `./assets/${file}`;
+    artCache.set(file, img);
+  }
+  const img = artCache.get(file);
+  return img.complete && img.naturalWidth ? img : null;
+}
 function nodeIcon(node) {
   if (!node.icon) return null;
   if (!iconCache.has(node.icon)) {
@@ -157,6 +169,17 @@ function draw() {
   if (!current) return;
   const allocated = allocatedSet(graph, current), positions = new Map();
   for (const n of graph.nodes.values()) positions.set(n.hash, toScreen(n.x, n.y));
+  // Current game artwork sits beneath the graph: one central Atlas painting
+  // plus the six league-subtree paintings at their exported world bounds.
+  if (tree.art?.background) {
+    const b = tree.art.background, bg = artImage(b.file);
+    if (bg) { const tl = toScreen(b.x, b.y); ctx.save(); ctx.globalAlpha = .82; ctx.drawImage(bg, tl.x, tl.y, b.w * view.zoom, b.h * view.zoom); ctx.restore(); }
+  }
+  for (const sub of tree.art?.subtrees || []) {
+    const bg = artImage(sub.file); if (!bg) continue;
+    const tl = toScreen(sub.x, sub.y); ctx.save(); ctx.globalAlpha = .88;
+    ctx.drawImage(bg, tl.x, tl.y, sub.w * view.zoom, sub.h * view.zoom); ctx.restore();
+  }
   // Delicate in-world grid rings add depth without obscuring the graph.
   ctx.save(); ctx.globalAlpha = .13; ctx.strokeStyle = '#a99c80'; ctx.lineWidth = 1;
   for (const radius of [850, 1700, 2550, 3400]) { const c = toScreen(2.1, -2950); ctx.beginPath(); ctx.ellipse(c.x, c.y, radius * view.zoom, radius * view.zoom, 0, 0, Math.PI * 2); ctx.stroke(); }
@@ -171,9 +194,9 @@ function draw() {
   for (const n of graph.nodes.values()) {
     const p = positions.get(n.hash), rad = radiusOf(n), on = allocated.has(n.hash), isHover = hover === n.hash || selected === n.hash;
     const img = nodeIcon(n), major = n.keystone || n.notable || n.atlasRoot;
-    if (img && view.zoom > .036 && (major || view.zoom >= .27)) {
-      const size = rad * 2.05; ctx.save(); ctx.globalAlpha = on ? 1 : major ? .86 : .64;
-      if (!on) ctx.filter = 'grayscale(78%) brightness(80%)';
+    if (img && view.zoom > .036) {
+      const size = rad * 2.05; ctx.save(); ctx.globalAlpha = on ? 1 : .94;
+      if (!on) ctx.filter = 'grayscale(18%) brightness(92%)';
       ctx.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight, p.x - size / 2, p.y - size / 2, size, size);
       ctx.restore();
     } else {
@@ -207,15 +230,29 @@ function renderDetail() {
   const box = $('atlas-detail'), n = selected ? graph.nodes.get(selected) : null;
   if (!n) { box.hidden = true; return; }
   const allocated = allocatedSet(graph, current).has(n.hash), root = graph.roots.has(n.hash);
-  const choices = n.choices?.length && allocated ? `<label>Selected bonus<select id="atlas-choice">${n.choices.map((c, i) => `<option value="${i}" ${(current.choices?.[n.hash] ?? 0) === i ? 'selected' : ''}>${esc(c.name || `Option ${i + 1}`)}</option>`).join('')}</select></label>${n.choices[(current.choices?.[n.hash] ?? 0)]?.stats?.length ? `<ul>${n.choices[(current.choices?.[n.hash] ?? 0)].stats.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}` : '';
+  const picked = current.choices?.[n.hash], bonus = Number.isInteger(picked) ? n.choices?.[picked] : null;
+  const choices = n.choices?.length && allocated ? `<div class="atlas-picked-bonus"><div class="atlas-picked-label">Selected bonus</div>${bonus ? `<strong>${esc(bonus.name)}</strong><p>${esc(bonus.stats.join(' ') || 'This option has no additional effect text.')}</p>` : '<p>No bonus selected yet.</p>'}<button class="atlas-btn atlas-btn-accent" id="atlas-choose-option" type="button">${bonus ? 'Change selected bonus…' : 'Choose bonus…'}</button></div>` : '';
   box.innerHTML = `<button class="atlas-detail-close" id="atlas-detail-close" type="button" aria-label="Close details">✕</button><span class="atlas-detail-type">${esc(kindOf(n))}${allocated ? ' · ALLOCATED' : ''}</span><h2>${esc(n.name || `${subtreeLabel(n.subTree)} start`)}</h2><div class="atlas-detail-sub">${esc(subtreeLabel(n.subTree))} · ${root || n.free ? 'No point cost' : '1 Atlas point'}</div>${n.stats.length ? `<ul>${n.stats.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : '<p class="atlas-hint">Starting point for this Atlas passive tree.</p>'}${choices}${root ? '' : `<button class="atlas-btn ${allocated ? 'atlas-danger' : 'atlas-btn-accent'}" id="atlas-toggle-node" type="button">${allocated ? 'Refund node' : 'Allocate path'}</button>`}`;
   box.hidden = false;
   $('atlas-detail-close').addEventListener('click', () => { selected = null; renderDetail(); scheduleDraw(); });
   $('atlas-toggle-node')?.addEventListener('click', () => toggleSelected(n.hash));
-  $('atlas-choice')?.addEventListener('change', (event) => {
-    pushUndo(); current = { ...current, choices: setChoice(current, n.hash, Number(event.target.value)).choices, updatedAt: new Date().toISOString() };
-    renderPoints(); renderDetail(); scheduleDraw(); void persist(); toast('Choice saved with this strategy.');
-  });
+  $('atlas-choose-option')?.addEventListener('click', () => openChoiceDialog(n.hash));
+}
+function closeChoiceDialog() { $('atlas-choice-backdrop').hidden = true; }
+function openChoiceDialog(hash) {
+  if (isViewer) return;
+  const n = graph.nodes.get(Number(hash)), backdrop = $('atlas-choice-backdrop'), content = $('atlas-choice-content');
+  if (!n?.choices?.length) return;
+  const picked = current.choices?.[n.hash];
+  content.innerHTML = `<h2 id="atlas-choice-title">${esc(n.name)}</h2><p class="atlas-choice-base">${n.stats.map(esc).join('<br>')}</p><p class="atlas-choice-hint">Selected option can be reallocated at any time</p><div class="atlas-choice-options">${n.choices.map((c, i) => `<button type="button" class="atlas-choice-option${picked === i ? ' is-picked' : ''}" data-choice-index="${i}"><span class="atlas-choice-num">${i + 1}</span><span class="atlas-choice-copy"><strong>${esc(c.name || `Option ${i + 1}`)}</strong>${c.stats.map((s) => `<small>${esc(s)}</small>`).join('')}</span></button>`).join('')}</div>`;
+  backdrop.hidden = false;
+  content.querySelectorAll('[data-choice-index]').forEach((button) => button.addEventListener('click', () => {
+    const index = Number(button.dataset.choiceIndex), before = snapshot();
+    pushUndo(before); current = { ...current, choices: setChoice(current, n.hash, index).choices, updatedAt: new Date().toISOString() };
+    closeChoiceDialog(); syncMeta(); renderDetail(); scheduleDraw(); void persist();
+    toast(`Selected bonus: ${n.choices[index].name}.`);
+  }));
+  content.querySelector('[data-choice-index]')?.focus();
 }
 function toggleSelected(hash) {
   if (isViewer) return;
@@ -224,6 +261,7 @@ function toggleSelected(hash) {
   pushUndo(before); current = { ...current, ...result.plan, updatedAt: new Date().toISOString() };
   syncMeta(); renderDetail(); scheduleDraw(); void persist();
   if (result.action === 'allocated') toast(`Allocated ${result.added.length} node${result.added.length === 1 ? '' : 's'}${result.added.length > 1 ? ` (+${result.added.length - 1} path)` : ''}.`);
+  if (result.action === 'allocated' && graph.nodes.get(hash)?.choices?.length) openChoiceDialog(hash);
 }
 function renderResults() {
   if (isViewer) return;
@@ -260,7 +298,7 @@ function bindCanvas() {
   canvas.addEventListener('pointerup', (event) => {
     if (!drag) return; const wasClick = !drag.moved; drag = null; canvas.classList.remove('is-dragging');
     try { canvas.releasePointerCapture(event.pointerId); } catch { /* already released */ }
-    if (wasClick) { const n = findNodeAt(event.clientX, event.clientY); if (!n) { selected = null; renderDetail(); scheduleDraw(); } else if (isViewer) { showTip(n, event.clientX, event.clientY); } else { selected = n.hash; renderDetail(); scheduleDraw(); if (!graph.roots.has(n.hash) && !(event.shiftKey || event.ctrlKey)) toggleSelected(n.hash); } }
+    if (wasClick) { const n = findNodeAt(event.clientX, event.clientY); if (!n) { selected = null; renderDetail(); scheduleDraw(); } else if (isViewer) { showTip(n, event.clientX, event.clientY); } else { selected = n.hash; renderDetail(); scheduleDraw(); if (!graph.roots.has(n.hash) && !(event.shiftKey || event.ctrlKey)) { if (allocatedSet(graph, current).has(n.hash) && n.choices?.length) openChoiceDialog(n.hash); else toggleSelected(n.hash); } } }
   });
   canvas.addEventListener('pointerleave', () => { if (!drag) { hover = null; showTip(null); scheduleDraw(); } });
   canvas.addEventListener('pointercancel', () => { drag = null; canvas.classList.remove('is-dragging'); });
@@ -296,7 +334,9 @@ function bindChrome() {
   $('atlas-search').addEventListener('keydown', (e) => { if (e.key === 'Enter') { $('atlas-results').querySelector('button')?.click(); e.preventDefault(); } });
   $('atlas-export').addEventListener('click', () => openCode('export')); $('atlas-import').addEventListener('click', () => openCode('import'));
   $('atlas-code-cancel').addEventListener('click', () => $('atlas-code-dialog').close()); $('atlas-code-apply').addEventListener('click', () => applyCode());
-  window.addEventListener('keydown', (e) => { if (!(e.ctrlKey || e.metaKey)) { if (e.key === 'Escape') { selected = null; renderDetail(); scheduleDraw(); } return; } if (e.key.toLowerCase() === 'z' && !['INPUT','TEXTAREA'].includes(e.target.tagName)) { e.preventDefault(); if (e.shiftKey) redoOne(); else undoOne(); } else if (e.key.toLowerCase() === 'y' && !['INPUT','TEXTAREA'].includes(e.target.tagName)) { e.preventDefault(); redoOne(); } });
+  $('atlas-choice-close').addEventListener('click', closeChoiceDialog);
+  $('atlas-choice-backdrop').addEventListener('mousedown', (event) => { if (event.target === $('atlas-choice-backdrop')) closeChoiceDialog(); });
+  window.addEventListener('keydown', (e) => { if (!(e.ctrlKey || e.metaKey)) { if (e.key === 'Escape') { if (!$('atlas-choice-backdrop').hidden) closeChoiceDialog(); else { selected = null; renderDetail(); scheduleDraw(); } } return; } if (e.key.toLowerCase() === 'z' && !['INPUT','TEXTAREA'].includes(e.target.tagName)) { e.preventDefault(); if (e.shiftKey) redoOne(); else undoOne(); } else if (e.key.toLowerCase() === 'y' && !['INPUT','TEXTAREA'].includes(e.target.tagName)) { e.preventDefault(); redoOne(); } });
 }
 function syncTitleOnly() { $('atlas-tree-title').textContent = (current.name || 'ATLAS TREE').toUpperCase(); renderPlanList(); }
 function undoOne() { if (!undo.length || isViewer) return; redo.push(snapshot()); const p = undo.pop(); current = { ...current, ...p }; syncMeta(); renderDetail(); scheduleDraw(); void persist(); }

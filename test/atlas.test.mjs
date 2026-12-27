@@ -56,9 +56,17 @@ test('Atlas editor exposes structured farming setup, per-tree counters, hover-on
   }
   assert.match(js, /spentByTree\(graph, current\)/);
   assert.match(js, /Names live in the tooltip and selected-node panel/);
+  assert.match(html, /id="atlas-choice-backdrop"/);
+  assert.match(js, /function openChoiceDialog\(hash\)/);
+  assert.match(js, /Selected option can be reallocated at any time/);
+  assert.match(js, /c\.stats\.map\(\(s\) => `<small>/);
+  assert.doesNotMatch(js, /<select id="atlas-choice"/);
   assert.match(js, /img\.onload = \(\) => scheduleDraw\(\)/);
   assert.match(js, /function saveSetup\(patch\)/);
   assert.equal(Object.values(tree.nodes).filter((n) => n.icon).length, 281);
+  assert.ok(tree.art.background.file.startsWith('atlas-art/'));
+  assert.equal(tree.art.subtrees.length, 6);
+  for (const file of [tree.art.background.file, ...tree.art.subtrees.map((s) => s.file)]) assert.ok(fs.statSync(new URL(`../src/renderer/assets/${file}`, import.meta.url)).size > 0, file);
   for (const icon of new Set(Object.values(tree.nodes).map((n) => n.icon))) {
     assert.ok(fs.statSync(new URL(`../src/renderer/assets/${icon}`, import.meta.url)).size > 0, icon);
   }
