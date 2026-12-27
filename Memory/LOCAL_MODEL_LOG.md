@@ -1252,3 +1252,6 @@ See `Development/CHANGELOG.md` (long history) and old `Memory/SESSION_LOG.md` / 
 
 ## 2026-12-27 — Released Nyxih 1.0.1282 (graphical Master board, thin centered number)
 - Downloaded72 icons normal/active from Maxroll, enriched masters.json with flavor/raw stats. 3x4 graphical board, active art/check selection, hover name+lore, max4. Number weight300 over original art with ink-center and outline. CDP verified12 tiles/icons/tooltip, screenshot.927 tests audit129 validate/build. Release79f4ea7e CI52157522197 success installed1.0.1282 setup193964601 portable176464095 block203772. Full smoke not rerun. Master effect text not rendered, lore only; goal complete.
+
+## 2026-12-27 — Released Nyxih 1.0.1283 (price-check hotfix)
+- Fixed Magic rarity final result omitted raritySelection; hybrid explicit increased Evasion and Energy Shield was removed as consumed property and disabled; now isHybridExplicitGroup preserves/enables in PoE2 pseudo + rare defaults. Restored PoE2 Open Prefixes/Suffixes footer rows; advanced hybrid headers share one slot only when hybrid wording (keeps synthetic cluster test). Added regression supplied helmet Magic/Rare; 928 tests audit129 validate/build. Live query only magic total76 enabled hybrid explicit40,Life,fire+defences. Release51014ff1 CI52160324339 success installed1.0.1283 checksum matched. Full smoke not rerun.
