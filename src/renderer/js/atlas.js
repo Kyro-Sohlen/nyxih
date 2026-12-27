@@ -33,6 +33,7 @@ let tree, graph, serverState = { plans: [], activePlanId: '' }, current = null;
 let mastersCatalog = null, pickerKind = '';
 let view = { x: 0, y: 0, zoom: 1 }, selected = null, hover = null, undo = [], redo = [], dirtyTimer = null, toastTimer = null;
 let drag = null;
+let searchMatchSet = new Set();
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const kindOf = (n) => n.keystone ? 'Keystone' : n.notable ? 'Notable' : n.atlasRoot ? 'Tree start' : n.free ? 'Free passive' : 'Passive';
@@ -40,6 +41,12 @@ const subtreeLabel = (s) => s === 'General' ? 'Core Atlas' : s;
 const planCost = () => spent(graph, current);
 const lines = (v) => String(v || '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
 const setupOf = (p = current) => ({ master: '', masterPassives: [], waystoneTier: null, waystoneMinMods: null, waystoneCorrupted: false, waystoneRolls: [], tabletType: '', tabletCount: 0, tabletMust: [], tabletOptional: [], ...(p?.setup || {}) });
+function renderMasterSelection() {
+  if (isViewer || !current) return;
+  const s = setupOf(), names = s.masterPassives || [];
+  $('atlas-master-passives').textContent = names.length ? `${names.length} / 4 selected` : 'Choose passives…';
+  $('atlas-master-selected').innerHTML = names.length ? names.map((name) => `<span><b class="atlas-mod">${esc(name)}</b></span>`).join('') : (s.master ? '<small>No passives selected</small>' : '');
+}
 const newId = () => `atlas-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
 function toast(message) {
@@ -83,7 +90,7 @@ function syncMeta() {
   $('atlas-description').value = current.description || '';
   const s = setupOf();
   $('atlas-master').value = s.master || ''; $('atlas-master')._nyxihSync?.();
-  $('atlas-master-passives').textContent = s.masterPassives?.length ? `${s.masterPassives.length} passives selected` : 'Choose passives…';
+  renderMasterSelection();
   $('atlas-waystone-tier').value = s.waystoneTier ?? ''; $('atlas-waystone-mods').value = s.waystoneMinMods ?? ''; $('atlas-waystone-corrupted').checked = Boolean(s.waystoneCorrupted);
   $('atlas-tablet-type').textContent = s.tabletType || 'Choose tablet…'; $('atlas-tablet-count').value = s.tabletCount || '';
   renderSetupLists();
@@ -93,7 +100,7 @@ function saveSetup(patch) {
   current.setup = { ...setupOf(), ...patch }; current.updatedAt = new Date().toISOString();
   serverState.plans = serverState.plans.map((p) => p.id === current.id ? current : p);
   const s = setupOf();
-  $('atlas-master-passives').textContent = s.masterPassives?.length ? `${s.masterPassives.length} passives selected` : 'Choose passives…';
+  renderMasterSelection();
   $('atlas-tablet-type').textContent = s.tabletType || 'Choose tablet…';
   renderSetupLists(); renderPoints(); renderPlanList(); void persist();
 }
@@ -118,15 +125,17 @@ function paintPicker(query = '') {
     if (q && pickerCustom) { const b = document.createElement('button'); b.type = 'button'; b.className = 'atlas-picker-option'; b.innerHTML = `<span class="atlas-picker-check">+</span><span><strong class="atlas-mod">Use typed modifier: ${esc(query.trim())}</strong><small>Add your own roll text</small></span>`; b.addEventListener('click', () => pickerCustom(query.trim())); box.appendChild(b); return; }
     box.innerHTML = '<p class="atlas-hint">No matching choices.</p>'; return;
   }
-  for (const row of rows) {
+  const limited = $('atlas-picker-options').closest('.atlas-picker-dialog').classList.contains('is-modifier') ? rows.slice(0, q ? 24 : 12) : rows;
+  for (const row of limited) {
     const b = document.createElement('button'); b.type = 'button'; b.className = `atlas-picker-option${row.selected ? ' is-picked' : ''}`;
     b.innerHTML = `<span class="atlas-picker-check">${row.selected ? '✓' : '+'}</span><span><strong class="atlas-mod">${esc(row.label)}</strong>${row.sub ? `<small>${esc(row.sub)}</small>` : ''}</span>`;
     b.addEventListener('click', () => { row.onPick(); paintPicker($('atlas-picker-search').value); });
     box.appendChild(b);
   }
 }
-function openPicker(title, help, rows) {
+function openPicker(title, help, rows, compact = false) {
   pickerRows = rows; pickerCustom = null; $('atlas-picker-title').textContent = title; $('atlas-picker-help').textContent = help;
+  $('atlas-picker-backdrop').querySelector('.atlas-picker-dialog').classList.toggle('is-modifier', compact);
   $('atlas-picker-search').value = ''; paintPicker(''); $('atlas-picker-backdrop').hidden = false; $('atlas-picker-search').focus();
 }
 function closePicker() { $('atlas-picker-backdrop').hidden = true; }
@@ -135,9 +144,11 @@ function openMasterPassivesPicker() {
   if (!master) { toast('Choose an Atlas Master first.'); return; }
   const rows = () => master.passives.map((p) => ({ label: p.name, sub: 'Atlas Master passive', selected: (setupOf().masterPassives || []).includes(p.name), onPick: () => {
     const list = setupOf().masterPassives || [];
+    if (!list.includes(p.name) && list.length >= 4) { toast('A Master allows at most 4 selected passives. Remove one first.'); return; }
     saveSetup({ masterPassives: list.includes(p.name) ? list.filter((n) => n !== p.name) : [...list, p.name] });
+    $('atlas-picker-help').textContent = `${master.name} · ${setupOf().masterPassives.length} / 4 selected. Select the passives that matter for this strategy.`;
   } }));
-  openPicker(`${master.name} passives`, 'Select the passives that matter for this strategy.', rows);
+  openPicker(`${master.name} passives`, `${master.name} · ${(s.masterPassives || []).length} / 4 selected. Select the passives that matter for this strategy.`, rows);
 }
 function openTabletTypePicker() {
   openPicker('Tablet type', 'Choose the Precursor Tablet used by this farming strategy.', () => TABLET_TYPES.map(([, label]) => {
@@ -151,8 +162,9 @@ function openModifierPicker(field) {
   const titles = { waystoneRolls: ['Waystone modifiers', 'Search and add the waystone rolls required for this strategy.'], tabletMust: ['Mandatory tablet modifiers', 'Add the modifiers every listed tablet should have.'], tabletOptional: ['Optional tablet modifiers', 'Add luxury or recommended modifiers.' ] };
   openPicker(titles[field][0], titles[field][1], () => tokens.map((t) => ({ label: t.text, sub: 'Modifier', selected: (setupOf()[field] || []).includes(t.text), onPick: () => {
     const list = setupOf()[field] || []; if (!list.includes(t.text)) saveSetup({ [field]: [...list, t.text] }); closePicker();
-  } })));
+  } })), true);
   pickerCustom = (text) => { const list = setupOf()[field] || []; if (!list.includes(text)) saveSetup({ [field]: [...list, text] }); closePicker(); };
+  $('atlas-picker-backdrop').querySelector('.atlas-picker-dialog').classList.add('is-modifier');
 }
 async function persist(immediate = false) {
   if (isViewer || !current) return;
@@ -190,6 +202,13 @@ async function createPlan(copyFrom = null) {
     : { ...emptyPlan(tree.patch), id: newId(), name: `Strategy ${serverState.plans.length + 1}`, description: '', farming: '', createdAt: now, updatedAt: now };
   serverState.plans.push(plan); await window.nyxih.atlasSavePlan(plan); await selectPlan(plan.id);
   toast(copyFrom ? 'Strategy duplicated — edit freely.' : 'New Atlas strategy created.');
+}
+async function saveStrategy() { await persist(true); toast('Strategy saved with allocation, bonuses and farming set-up.'); }
+function openLoadPicker() {
+  openPicker('Load saved strategy', 'Choose a saved Atlas strategy. Loading replaces the current working tree with that saved snapshot.', () => serverState.plans.map((p) => ({
+    label: p.name || 'Untitled strategy', sub: `${spent(graph, p)} points · ${p.farming || 'General mapping'}`, selected: p.id === current.id,
+    onPick: () => { closePicker(); void selectPlan(p.id); }
+  })));
 }
 async function deletePlan() {
   if (isViewer) return;
@@ -258,8 +277,8 @@ function draw() {
   ctx.globalAlpha = 1;
   for (const n of graph.nodes.values()) {
     const p = positions.get(n.hash), rad = radiusOf(n), on = allocated.has(n.hash), isHover = hover === n.hash || selected === n.hash;
-    const img = nodeIcon(n), major = n.keystone || n.notable || n.atlasRoot;
-    if (img && view.zoom > .036) {
+    const img = nodeIcon(n), chosen = current.choices?.[n.hash], hasChosen = on && n.choices?.length && Number.isInteger(chosen);
+    if (img && view.zoom > .036 && !hasChosen) {
       const size = rad * 1.72; ctx.save(); ctx.globalAlpha = on ? 1 : .94;
       if (!on) ctx.filter = 'grayscale(18%) brightness(92%)';
       ctx.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight, p.x - size / 2, p.y - size / 2, size, size);
@@ -275,15 +294,17 @@ function draw() {
       ctx.drawImage(frame, 0, 0, frame.naturalWidth, frame.naturalHeight, p.x - size / 2, p.y - size / 2, size, size);
       ctx.restore();
     }
-    const chosen = current.choices?.[n.hash];
-    if (on && n.choices?.length && Number.isInteger(chosen)) {
-      // PoE-style numbered badge: which option was chosen is visible directly
-      // on the node, in both the editor and the read-only Quick Viewer.
-      const bx = p.x + rad * .57, by = p.y + rad * .57, br = Math.max(7, Math.min(14, rad * .5));
-      ctx.save(); ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2);
-      ctx.fillStyle = '#201a10'; ctx.fill(); ctx.strokeStyle = '#e6c98e'; ctx.lineWidth = Math.max(1.25, br * .15); ctx.stroke();
-      ctx.fillStyle = '#f5dfb0'; ctx.font = `700 ${Math.max(13, Math.round(br * 1.45))}px "Segoe UI Variable Display", "Segoe UI", sans-serif`;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(chosen + 1), bx, by + .5); ctx.restore();
+    if (searchMatchSet.has(n.hash)) {
+      ctx.save(); ctx.beginPath(); ctx.arc(p.x, p.y, rad * 1.28, 0, Math.PI * 2);
+      ctx.strokeStyle = '#7fdff5'; ctx.lineWidth = Math.max(1.8, view.zoom * 14); ctx.shadowColor = '#60d7f5'; ctx.shadowBlur = 10; ctx.stroke(); ctx.restore();
+    }
+    if (hasChosen) {
+      // Large chosen-option number sits in the middle of the node. It replaces
+      // the artwork, so it stays readable even at overview zoom and in the viewer.
+      ctx.save();
+      ctx.beginPath(); ctx.arc(p.x, p.y, rad * .74, 0, Math.PI * 2); ctx.fillStyle = '#171510'; ctx.fill();
+      ctx.fillStyle = '#f6d996'; ctx.font = `700 ${Math.max(15, Math.round(rad * 1.28))}px "Segoe UI Variable Display", "Segoe UI", sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = Math.max(2, rad * .16); ctx.strokeStyle = '#080a0d'; ctx.strokeText(String(chosen + 1), p.x, p.y + rad * .035); ctx.fillText(String(chosen + 1), p.x, p.y + rad * .035); ctx.restore();
     }
     if (isHover) {
       ctx.beginPath(); ctx.arc(p.x, p.y, rad * 1.1, 0, Math.PI * 2);
@@ -353,12 +374,14 @@ function toggleSelected(hash) {
 }
 function renderResults() {
   if (isViewer) return;
-  const query = $('atlas-search').value, subtree = $('atlas-subtree').value, results = searchNodes(graph, query, subtree), box = $('atlas-results');
+  const query = $('atlas-search').value.trim(), results = searchNodes(graph, query, 'All'), box = $('atlas-results');
+  searchMatchSet = new Set(results.map((n) => n.hash)); scheduleDraw();
   $('atlas-search-count').textContent = query ? `${results.length} found` : '';
-  if (!query) { box.innerHTML = '<p class="atlas-hint">Search by mechanic, node name or stat. Click a result to jump to it.</p>'; return; }
+  box.hidden = !query;
+  if (!query) { box.innerHTML = ''; return; }
   if (!results.length) { box.innerHTML = '<p class="atlas-hint">No matching Atlas nodes.</p>'; return; }
   const allocated = allocatedSet(graph, current); box.innerHTML = '';
-  for (const n of results.slice(0, 80)) {
+  for (const n of results.slice(0, 8)) {
     const b = document.createElement('button'); b.type = 'button'; b.className = `atlas-result${allocated.has(n.hash) ? ' is-allocated' : ''}`;
     b.innerHTML = `${esc(n.name || 'Tree start')}<small>${esc(kindOf(n))} · ${esc(subtreeLabel(n.subTree))}${allocated.has(n.hash) ? ' · allocated' : ''}</small>`;
     b.addEventListener('click', () => { selected = n.hash; view.x = n.x; view.y = n.y; view.zoom = Math.max(view.zoom, .3); renderDetail(); scheduleDraw(); showTip(null); });
@@ -405,6 +428,7 @@ function bindChrome() {
   }
   $('atlas-close').addEventListener('click', () => window.nyxih.atlasClose?.()); $('atlas-open-viewer').addEventListener('click', () => window.nyxih.atlasViewerOpen?.());
   $('atlas-new').addEventListener('click', () => void createPlan()); $('atlas-duplicate').addEventListener('click', () => void createPlan(current)); $('atlas-delete').addEventListener('click', () => void deletePlan());
+  $('atlas-save').addEventListener('click', () => void saveStrategy()); $('atlas-load').addEventListener('click', openLoadPicker);
   $('atlas-name').addEventListener('input', (e) => { current.name = e.target.value; syncTitleOnly(); void persist(); }); $('atlas-farming').addEventListener('input', (e) => { current.farming = e.target.value; void persist(); renderPlanList(); });
   $('atlas-description').addEventListener('input', (e) => { current.description = e.target.value; void persist(); });
   $('atlas-master').addEventListener('change', (e) => { saveSetup({ master: e.target.value, masterPassives: [] }); syncMeta(); });
@@ -419,7 +443,7 @@ function bindChrome() {
   $('atlas-waystone-corrupted').addEventListener('change', (e) => saveSetup({ waystoneCorrupted: e.target.checked }));
   $('atlas-undo').addEventListener('click', () => undoOne()); $('atlas-redo').addEventListener('click', () => redoOne());
   $('atlas-reset').addEventListener('click', () => { if (spent(graph,current)===0) return; pushUndo(); current={...current,nodes:[],choices:{}}; selected=null; syncMeta(); renderDetail(); scheduleDraw(); void persist(); toast('Allocation cleared. Undo is available.'); });
-  $('atlas-search').addEventListener('input', renderResults); $('atlas-subtree').addEventListener('change', renderResults);
+  $('atlas-search').addEventListener('input', renderResults);
   $('atlas-search').addEventListener('keydown', (e) => { if (e.key === 'Enter') { $('atlas-results').querySelector('button')?.click(); e.preventDefault(); } });
   $('atlas-export').addEventListener('click', () => openCode('export')); $('atlas-import').addEventListener('click', () => openCode('import'));
   $('atlas-share').addEventListener('click', () => void sharePlan());
@@ -502,7 +526,6 @@ async function boot() {
     [tree, serverState, mastersCatalog] = await Promise.all([window.nyxih.atlasTree(), window.nyxih.atlasState(), window.nyxih.atlasMasters?.() || null]); graph = buildGraph(tree); tree = graph.tree;
     if (!serverState?.plans?.length) { toast('No saved Atlas strategies found.'); return; }
     $('atlas-patch-label').textContent = `PATCH ${tree.patch} · ${graph.nodes.size} NODES · ${tree.edges.length} CONNECTIONS`;
-    $('atlas-subtree').innerHTML = `<option value="All">All trees</option>${SUBTREES.map((s) => `<option value="${s}">${esc(subtreeLabel(s))}</option>`).join('')}`;
     document.title = isViewer ? 'Nyxih — Atlas Quick Viewer' : 'Nyxih — Atlas Tree';
     if (isViewer) { $('atlas-viewer-plan').innerHTML = serverState.plans.map((p) => `<option value="${esc(p.id)}">${esc(p.name || 'Untitled')}</option>`).join(''); $('atlas-viewer-plan').value = serverState.activePlanId || serverState.plans[0].id; }
     enhanceSelects(document);

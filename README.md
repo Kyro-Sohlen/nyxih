@@ -75,6 +75,15 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1281
+
+Released 2026-12-27.
+
+- Master passives enforce the in-game maximum 4/4; chosen passives are listed in blue beneath the Master picker.
+- Waystone/tablet modifier chooser is a compact searchable window; removed redundant name/farming/description fields and added explicit New, Load and Save buttons beside the strategy heading.
+- Node search moved into a small overlay at the top of the tree; typing highlights every matching node.
+- Chosen bonus numbers are now large and centred inside the node, replacing its artwork.
+
 ## Status: 1.0.1280
 
 Released 2026-12-27.

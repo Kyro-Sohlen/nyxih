@@ -179,3 +179,24 @@ body.is-viewer .atlas-viewer-points { display: block !important; }
 .atlas-picker-option small { color: var(--faint); font-size: 13px; }
 .atlas-picker-check { display: grid; place-items: center; flex: none; width: 21px; height: 21px; border: 1px solid var(--stroke-strong); color: var(--brass-bright); font-size: 13px; }
 .atlas-picker-done { display: flex; justify-content: flex-end; margin-top: 11px; }
+
+.atlas-strategy-actions { display: flex; gap: 4px; }
+.atlas-strategies .atlas-panel-title { flex-wrap: nowrap; gap: 4px; }
+.atlas-strategies .atlas-panel-title > span:first-child { min-width: 0; font-size: 13px; letter-spacing: .045em; white-space: nowrap; }
+.atlas-strategy-actions .atlas-mini-btn { padding: 3px 5px; white-space: nowrap; }
+.atlas-tree-search { position: absolute; z-index: 8; top: 14px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 7px; width: min(390px, calc(100% - 30px)); }
+.atlas-tree-search > span { position: absolute; left: 10px; color: var(--faint); font-size: 18px; pointer-events: none; }
+#atlas-search { flex: 1; min-width: 0; height: 32px; padding: 0 9px 0 30px; border: 1px solid var(--stroke-strong); border-radius: 7px; outline: none; background: #0c1117ed; color: var(--text); font-size: 13px; box-shadow: 0 4px 18px #0008; }
+#atlas-search:focus { border-color: var(--brass-line); }
+#atlas-search-count { flex: none; color: var(--brass-bright); font-size: 13px; }
+.atlas-tree-search .atlas-results { position: absolute; left: 0; right: 0; top: 36px; max-height: 300px; margin: 0; padding: 5px; border: 1px solid var(--brass-line); border-radius: 5px; background: #0d1014f7; overflow-y: auto; box-shadow: 0 8px 28px #000b; }
+.atlas-master-selected { display: flex; flex-wrap: wrap; gap: 4px; }
+.atlas-master-selected:empty { display: none; }
+.atlas-master-selected span { padding: 3px 6px; border: 1px solid var(--stroke-strong); border-radius: 4px; background: var(--well-bg); }
+.atlas-master-selected b { font-size: 13px; font-weight: 500; }
+.atlas-master-selected small { color: var(--faint); font-size: 13px; }
+.atlas-picker-dialog.is-modifier { width: min(390px, 94vw); max-height: 440px; padding: 16px 17px; }
+.atlas-picker-dialog.is-modifier h2 { font-size: 18px; }
+.atlas-picker-dialog.is-modifier .atlas-picker-options { max-height: 235px; }
+.atlas-picker-dialog.is-modifier .atlas-picker-option { padding: 5px 6px; }
+.atlas-picker-dialog.is-modifier .atlas-picker-option small { display: none; }

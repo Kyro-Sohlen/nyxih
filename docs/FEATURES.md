@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1280 (2026-12-27)
+**Status:** current as of 1.0.1281 (2026-12-27)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1281 highlights (2026-12-27)
+
+- Master max4 enforced and selected names shown below; compact modifier picker; global top search live highlights; Save/Load controls; centered bonus numbers.
 
 ## 1.0.1280 highlights (2026-12-27)
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## Release 1.0.1281 — Master 4/4 rule, compact modifier search, top live node search, Save/Load, centered bonus number
+
+- Master picker rejects fifth new passive with toast and 4/4 counter; selected names listed blue beneath Master, button shows n/4 selected. Verified Jado first4 picked,5th rejected, four names shown.
+- Modifier picker compact390px window max235 list, initial12 items, search up to24 or typed custom. Removed visible tree name/farming/description fields (kept hidden metadata for share); strategy header now +New/Load/Save; Load strategy picker, Save immediate feedback.
+- Node search removed from sidebar, placed in top overlay above canvas; typing sets searchMatchSet and draws cyan glow around matching nodes; dropdown max8 results. Verified Essence13 found and highlighted screenshot.
+- Chosen bonus number now large centred numeral replaces node artwork inside frame, shared editor/viewer.
+- 927 tests audit129 validate/build pass. Source Electron verified limits/names/search/highlight. Full smoke pending.
+
+
 ## Release 1.0.1280 — Shared-link import for Atlas strategies + numbered selected-bonus badges
 
 - Import dialog now accepts plan codes or Cloudflare links, validates snapshot kind/version/patch, creates new editable local copy with setup/bonuses and no creator edit token. Plan-code import still replaces current allocation.

@@ -30,14 +30,12 @@
     <div class="atlas-layout">
       <aside class="atlas-side" id="atlas-side">
         <section class="atlas-panel atlas-strategies">
-          <div class="atlas-panel-title"><span>ATLAS STRATEGIES</span><button class="atlas-mini-btn" id="atlas-new" type="button">+ New tree</button></div>
+          <div class="atlas-panel-title"><span>ATLAS STRATEGIES</span><span class="atlas-strategy-actions"><button class="atlas-mini-btn" id="atlas-new" type="button">+ New</button><button class="atlas-mini-btn" id="atlas-load" type="button">Load</button><button class="atlas-mini-btn" id="atlas-save" type="button">Save</button></span></div>
           <div id="atlas-plan-list" class="atlas-plan-list"></div>
           <div class="atlas-actions-row"><button class="atlas-btn" id="atlas-duplicate" type="button">Duplicate</button><button class="atlas-btn atlas-danger" id="atlas-delete" type="button">Delete</button></div>
         </section>
         <section class="atlas-panel atlas-meta">
-          <label>Tree name<input id="atlas-name" type="text" maxlength="70" placeholder="Breach farming" /></label>
-          <label>Farming strategy<input id="atlas-farming" type="text" maxlength="40" list="atlas-farming-options" placeholder="Breach, Ritual, bossing…" /><datalist id="atlas-farming-options"><option value="General mapping"></option><option value="Breach"></option><option value="Ritual"></option><option value="Delirium"></option><option value="Expedition"></option><option value="Abyss"></option><option value="Incursion"></option><option value="Bossing"></option></datalist></label>
-          <label>Description<textarea id="atlas-description" rows="2" maxlength="400" placeholder="What is this allocation for?"></textarea></label>
+          <input id="atlas-name" type="hidden" /><input id="atlas-farming" type="hidden" /><textarea id="atlas-description" hidden></textarea>
 <div class="atlas-budget"><span>Points spent</span><strong id="atlas-points">0 points</strong></div>
 <div id="atlas-tree-counts" class="atlas-tree-counts"></div>
         </section>
@@ -46,6 +44,7 @@
           <div class="atlas-setup-grid">
             <label>Atlas Master<select id="atlas-master"><option value="">None</option><option>Doryani</option><option>Hilda</option><option>Jado</option></select></label>
             <div class="atlas-field"><span>Master passives</span><button id="atlas-master-passives" class="atlas-pick-field" type="button">Choose passives…</button></div>
+            <div id="atlas-master-selected" class="atlas-master-selected atlas-span"></div>
             <label>Waystone tier<input id="atlas-waystone-tier" type="number" min="1" max="16" placeholder="15" /></label>
             <label>Minimum modifiers<input id="atlas-waystone-mods" type="number" min="0" max="6" placeholder="6" /></label>
             <label class="atlas-check"><input id="atlas-waystone-corrupted" type="checkbox" /> Corrupted waystone</label>
@@ -56,16 +55,12 @@
             <div class="atlas-field atlas-span"><span>Optional / luxury modifiers</span><div id="atlas-tablet-optional" class="atlas-chip-list"></div><button class="atlas-mini-btn atlas-add-mod" type="button" data-atlas-add-mod="tabletOptional">+ Add optional modifier</button></div>
           </div>
         </details>
-        <section class="atlas-panel atlas-search">
-          <div class="atlas-panel-title"><span>SEARCH NODES</span><span id="atlas-search-count"></span></div>
-          <div class="atlas-search-row"><select id="atlas-subtree" aria-label="Atlas tree filter"></select><input id="atlas-search" type="search" placeholder="Mechanic, node or stat…" /></div>
-          <div id="atlas-results" class="atlas-results"><p class="atlas-hint">Search to find nodes, then click one to jump to it.</p></div>
-        </section>
       </aside>
       <div class="atlas-resizer" id="atlas-side-resizer" role="separator" aria-orientation="vertical" aria-label="Resize Atlas side panel" title="Drag to resize the side panel"></div>
       <main class="atlas-stage" id="atlas-stage">
         <canvas id="atlas-canvas" aria-label="Interactive Path of Exile 2 Atlas passive tree"></canvas>
         <div class="atlas-stage-brand"><span>PATH OF EXILE 2</span><strong id="atlas-tree-title">ATLAS TREE</strong><small id="atlas-patch-label"></small></div>
+        <div class="atlas-tree-search"><span aria-hidden="true">⌕</span><input id="atlas-search" type="search" placeholder="Search nodes…" autocomplete="off" /><small id="atlas-search-count"></small><div id="atlas-results" class="atlas-results" hidden></div></div>
         <div class="atlas-legend"><span><i class="is-gold"></i> allocated</span><span><i class="is-dim"></i> available</span><span>Scroll to zoom · drag to pan · click a node</span></div>
         <aside class="atlas-detail" id="atlas-detail" hidden></aside>
         <div class="atlas-tip" id="atlas-tip" hidden></div>
