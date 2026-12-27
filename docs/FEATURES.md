@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1286 (2026-12-27)
+**Status:** current as of 1.0.1287 (2026-12-27)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1287 highlights (2026-12-27)
+
+- Magic always auto-ticks both open-prefix and open-suffix rows including actual0; grouped-header exact fixture verifies both aria-pressed true and prefilled0. Rare unticked. Positive checked counts sent; checked0 omitted from query. Temporary max3 attempt gave live total0 and was reverted.
 
 ## 1.0.1286 highlights (2026-12-27)
 

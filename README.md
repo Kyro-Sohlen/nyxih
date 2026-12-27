@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1287
+
+Released 2026-12-27.
+
+- Restored the requested Magic rule: both Open Prefixes and Open Suffixes checkboxes start ticked for every Magic item, even when the actual prefilled count is 0. Rare counters start unticked. Positive counts are sent; checked zero counts are informational and not sent as restrictive min-0 filters.
+- Verified the exact grouped-header clipboard: one prefix + one suffix used. Attempting to force a count of 2 on this Magic item produced 0 live trade listings; the game-valid 0 counts return 76 Magic listings.
+
 ## Status: 1.0.1286
 
 Released 2026-12-27.

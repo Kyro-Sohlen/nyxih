@@ -866,10 +866,11 @@ function poe2PropertyFilterRows(
       rows.push({
         id, text, display: text, roll: value,
         rollText: String(value),
-        // Magic items have one prefix and suffix: positive actual empty slots
-        // are auto-ticked. A full Magic item (0 free) and every Rare counter
-        // start unticked; all counts are still filled and shown automatically.
-        enabled: enabledIds === undefined ? (item.rarity === 'magic' && value > 0) : enabledIds.includes(id),
+        // Every Magic item starts with both open-slot boxes ticked, including
+        // zero counts. Rare items start unticked. The counts and prefilled
+        // fields are always automatic; zero Magic constraints are omitted
+        // from the sent query so they do not filter the result to nothing.
+        enabled: enabledIds === undefined ? item.rarity === 'magic' : enabledIds.includes(id),
         min: Number.isFinite(mins[id]) ? mins[id] : value,
         max: Number.isFinite(maxs[id]) ? maxs[id] : null,
         bounds: null, tier: null, pseudo: false, implicit: false, fractured: false,

@@ -54,13 +54,14 @@ test('Magic hybrid helmet keeps Magic rarity and enables the hybrid Evasion/Ener
   const openSuffix = preview.filters.find((filter) => filter.id === 'pseudo.pseudo_number_of_empty_suffix_mods');
   assert.equal(openPrefix.footer, true);
   assert.equal(openPrefix.roll, 0);
-  assert.equal(openPrefix.enabled, false, 'a full Magic item has no open prefixes to tick');
+  assert.equal(openPrefix.enabled, true, 'Magic auto-ticks both open-slot boxes even when the count is zero');
   assert.equal(openPrefix.rollText, '0');
   assert.equal(openSuffix.footer, true);
   assert.equal(openSuffix.roll, 0);
-  assert.equal(openSuffix.enabled, false, 'a full Magic item has no open suffixes to tick');
+  assert.equal(openSuffix.enabled, true, 'Magic auto-ticks both open-slot boxes even when the count is zero');
   assert.equal(openSuffix.rollText, '0');
   assert.equal(queryablePropertyRows([openPrefix]).length, 0, 'checked zero-count slots stay informational and are not sent as min 0');
+  assert.equal(queryablePropertyRows([{ ...openPrefix, enabled: true, min: 1 }]).length, 1, 'a positive open-slot requirement is sent');
   assert.equal(queryablePropertyRows([{ ...openPrefix, enabled: true, min: 1 }]).length, 1, 'a positive open-slot requirement is sent');
   const initial = await priceCheckWithRarities({ itemText: magicHybridHelmet, game: 'poe2', league: 'Standard', previewOnly: true });
   assert.equal(initial.raritySelection, 'magic', 'first UI search without an explicit rarities array uses the ticked own rarity');
@@ -73,19 +74,20 @@ test('Magic hybrid helmet keeps Magic rarity and enables the hybrid Evasion/Ener
   assert.match(html, /Open Suffixes/);
   assert.match(html, /Open Prefixes \(0\)/);
   assert.match(html, /Open Suffixes \(0\)/);
-  assert.match(html, /data-filter="pseudo\.pseudo_number_of_empty_prefix_mods" aria-pressed="false"/);
-  assert.match(html, /data-filter="pseudo\.pseudo_number_of_empty_suffix_mods" aria-pressed="false"/);
+  assert.match(html, /data-filter="pseudo\.pseudo_number_of_empty_prefix_mods" aria-pressed="true"/);
+  assert.match(html, /data-filter="pseudo\.pseudo_number_of_empty_suffix_mods" aria-pressed="true"/);
 
   // A Magic item with one actual free suffix auto-ticks that counter at 1.
   const sparseMagic = magicHybridHelmet.replace(/\n--------\n\{ Suffix Modifier[^\n]*\}\n\+42[^\n]*/, '');
   const sparse = await priceCheckWithRarities({ itemText: sparseMagic, game: 'poe2', league: 'Standard', previewOnly: true });
   const freePrefix = sparse.filters.find((filter) => filter.id === 'pseudo.pseudo_number_of_empty_prefix_mods');
   const freeSuffix = sparse.filters.find((filter) => filter.id === 'pseudo.pseudo_number_of_empty_suffix_mods');
-  assert.equal(freePrefix.enabled, false);
+  assert.equal(freePrefix.enabled, true, 'both Magic counters are ticked even when one is zero');
   assert.equal(freeSuffix.enabled, true);
   assert.equal(freeSuffix.min, 1);
   assert.equal(freeSuffix.rollText, '1');
   assert.equal(queryablePropertyRows([freeSuffix]).length, 1, 'the auto-ticked positive count is sent');
+  assert.equal(queryablePropertyRows([freePrefix]).length, 0, 'the ticked zero counter is informational and omitted from the query');
 
   // The same stat is part of a hybrid modifier on rares; do not reduce it to
   // total Life there either. Two of three prefix/suffix slots remain open.
@@ -104,6 +106,39 @@ test('Magic hybrid helmet keeps Magic rarity and enables the hybrid Evasion/Ener
   assert.match(rareHtml, /value="2"\s+data-min="pseudo\.pseudo_number_of_empty_prefix_mods"/);
   assert.match(rareHtml, /value="2"\s+data-min="pseudo\.pseudo_number_of_empty_suffix_mods"/);
   assert.equal((await priceCheckWithRarities({ itemText: magicHybridHelmet.replace('Rarity: Magic', 'Rarity: Rare'), game: 'poe2', league: 'Standard', previewOnly: true })).raritySelection, 'rare');
+
+  // The actual game clipboard groups both hybrid stat lines under ONE header.
+  const groupedHeader = await priceCheckWithRarities({
+    itemText: `Item Class: Helmets
+Rarity: Magic
+Maestro's Faridun Mask of Tzteosh
+--------
+Evasion Rating: 239 (augmented)
+Energy Shield: 73 (augmented)
+--------
+Requires: Level 70 (unmet), 54 Dex, 54 (unmet) Int
+--------
+Item Level: 83
+--------
+{ Prefix Modifier "Maestro's" (Tier: 1) — Life, Evasion, Energy Shield }
+40(39-42)% increased Evasion and Energy Shield
++45(42-49) to maximum Life
+{ Suffix Modifier "of Tzteosh" (Tier: 1) — Elemental, Fire, Resistance }
++42(41-45)% to Fire Resistance`,
+    game: 'poe2', league: 'Standard', previewOnly: true
+  });
+  assert.equal(groupedHeader.item.affixes.prefixes, 1);
+  assert.equal(groupedHeader.item.affixes.suffixes, 1);
+  assert.equal(groupedHeader.item.affixes.emptyPrefixes, 0);
+  assert.equal(groupedHeader.item.affixes.emptySuffixes, 0);
+  assert.equal(groupedHeader.raritySelection, 'magic');
+  for (const id of ['pseudo.pseudo_number_of_empty_prefix_mods', 'pseudo.pseudo_number_of_empty_suffix_mods']) {
+    const row = groupedHeader.filters.find((filter) => filter.id === id);
+    assert.equal(row.enabled, true, 'Magic auto-ticks both boxes');
+    assert.equal(row.min, 0);
+    assert.equal(row.rollText, '0');
+  }
+  assert.equal(queryablePropertyRows(groupedHeader.filters.filter((filter) => /empty_(?:prefix|suffix)_mods$/.test(filter.id))).length, 0, 'checked zero counters do not become restrictive min-0 trade stats');
 });
 const { buildQuery } = require('../src/main/trade/query.js');
 
