@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1297",
+  "latestAppVersion": "1.0.1298",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-24",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1297 — Planning now presents Build, Farming plans and Quick Viewer without the Separate plans tile; Trade Search/Market/Regex title stacks match Note colours, order and logo badge.",
+  "notes": "Nyxih 1.0.1298 — Fixed planner Trade Search queries for Waystones and Tablets; compact colored Waystone mods/Tablet mods headers with small white actions.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1297-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1297-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1298-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1298-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

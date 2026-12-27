@@ -240,3 +240,13 @@ body.is-viewer .atlas-viewer-points { display: block !important; }
 .atlas-group-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--stroke); }
 .atlas-group-actions button { flex: 1 1 auto; min-width: 115px; padding: 4px 7px; border-color: var(--brass-line); color: var(--brass-bright); }
 .atlas-group-actions button:disabled { opacity: .38; }
+
+.atlas-mod-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 22px; }
+.atlas-mod-heading { color: var(--brass-bright); font-size: 13px; font-weight: 600; letter-spacing: .055em; text-transform: uppercase; }
+.atlas-mod-subhead { color: var(--muted); font-size: 13px; }
+.atlas-head-actions { display: inline-flex; align-items: center; gap: 3px; margin-left: auto; }
+.atlas-head-actions button { padding: 1px 4px; border: 0; border-radius: 3px; background: transparent; color: var(--text); font-size: 13px; line-height: 19px; cursor: pointer; }
+.atlas-head-actions button:hover:not(:disabled) { color: var(--brass-bright); background: var(--hover-1); }
+.atlas-head-actions button:disabled { opacity: .32; cursor: default; }
+.atlas-section-break { justify-content: space-between; }
+.atlas-section-break > span { color: inherit; font-weight: inherit; letter-spacing: inherit; text-transform: none; }

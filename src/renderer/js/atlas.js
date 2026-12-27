@@ -119,7 +119,7 @@ function renderSetupLists() {
   }
   for (const kind of ['waystone', 'tablet']) {
     const mods = kind === 'waystone' ? (s.waystoneRolls || []) : [...(s.tabletMust || []), ...(s.tabletOptional || [])];
-    for (const button of document.querySelectorAll(`[data-atlas-group="${kind}"] button`)) button.disabled = !mods.length;
+    for (const button of document.querySelectorAll(`[data-atlas-group-trade="${kind}"], [data-atlas-group-regex="${kind}"]`)) button.disabled = !mods.length;
   }
 }
 function atlasBuildMods(kind) {
@@ -130,9 +130,16 @@ function atlasBuildMods(kind) {
 async function openAtlasGroupTrade(kind) {
   const mods = atlasBuildMods(kind), mapped = mods.filter((m) => m.statId), skipped = mods.length - mapped.length;
   if (!mapped.length) { toast('No selected modifier has a matching GGG trade stat.'); return; }
-  const query = { status: { option: 'available' }, stats: [{ type: 'and', filters: mapped.map((m) => ({ id: m.statId, disabled: false, hide: false, value: { min: 1 } })) }], type: kind === 'waystone' ? 'Waystone' : 'Precursor Tablet' };
-  if (kind === 'waystone' && Number.isFinite(Number(setupOf().waystoneTier)) && Number(setupOf().waystoneTier) > 0) {
-    query.filters = { map_filters: { filters: { map_tier: { min: Number(setupOf().waystoneTier), max: Number(setupOf().waystoneTier) } } } };
+  const query = { status: { option: 'available' }, stats: [{ type: 'and', filters: mapped.map((m) => ({ id: m.statId, disabled: false, hide: false, value: { min: 1 } })) }] };
+  if (kind === 'waystone') {
+    // GGG has no item type called "Waystone". Use the same map category and
+    // non-unique rarity that Nyxih's validated waystone price query uses.
+    const tier = Number(setupOf().waystoneTier);
+    query.filters = { type_filters: { filters: { category: { option: 'map' }, rarity: { option: 'nonunique' } } } };
+    if (Number.isFinite(tier) && tier > 0) query.filters.map_filters = { filters: { map_tier: { min: tier, max: tier } } };
+  } else {
+    // Precursor Tablet is a category with many named types; never set query.type.
+    query.filters = { type_filters: { filters: { category: { option: 'map.tablet' } } } };
   }
   const statLabels = Object.fromEntries(mapped.map((m) => [m.statId, m.text]));
   const result = await window.nyxih.openInTrade?.({ kind: 'item', queryBody: { query, sort: { price: 'asc' } }, label: `${kind === 'waystone' ? 'Waystone' : 'Tablet'} · ${current.name || 'Atlas strategy'}`, statLabels });

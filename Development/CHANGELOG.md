@@ -1,5 +1,11 @@
 # Changelog
 
+## Release 1.0.1298 — Fix planner Trade queries and compact modifier headers
+
+- openAtlasGroupTrade no longer sets invalid type. Uses GGG waystone pattern category map, rarity nonunique, map tier; tablet category map.tablet. All mapped selected mods min1.
+- HTML headings now Waystone mods / Tablet mods colored brass inline with tiny white Add/Trade/Regex buttons. Mandatory/Optional subtitles with Add. renderSetupLists only disables trade/regex, not Add. Removed inline per-section group action blocks.
+
+
 ## Release 1.0.1295 — Whole-build Waystone/Tablet actions and single companion titles
 
 - Removed per-chip Trade/Regex. Added group buttons under Waystone and Tablet sections; trade includes all mapped selected modifiers, regex joins unique fragments. Tablet combines mandatory+optional. Disabled empty groups. Added tablet setup divider. Picker h2 uses var(--font-display)/var(--title), not Georgia.

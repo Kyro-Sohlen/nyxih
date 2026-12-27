@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1298
+
+Released 2026-12-27.
+
+- Fixed planner Trade Search invalid base type: Waystone now sends category map + rarity nonunique + map_tier; Tablet sends category map.tablet. No query.type.
+- Renamed to Waystone mods and Tablet mods. Brass headings share one line with tiny white + Add / Trade / Regex actions. Add stays enabled when list empty.
+
 ## Status: 1.0.1297
 
 Released 2026-12-27.
