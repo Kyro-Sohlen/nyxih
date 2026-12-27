@@ -6,7 +6,7 @@
 - Modifier picker compact390px window max235 list, initial12 items, search up to24 or typed custom. Removed visible tree name/farming/description fields (kept hidden metadata for share); strategy header now +New/Load/Save; Load strategy picker, Save immediate feedback.
 - Node search removed from sidebar, placed in top overlay above canvas; typing sets searchMatchSet and draws cyan glow around matching nodes; dropdown max8 results. Verified Essence13 found and highlighted screenshot.
 - Chosen bonus number now large centred numeral replaces node artwork inside frame, shared editor/viewer.
-- 927 tests audit129 validate/build pass. Source Electron verified limits/names/search/highlight. Full smoke pending.
+- 927 tests audit129 validate/build pass. Source Electron verified limits/names/search/highlight. Release **`13b75da5`**, tagv1.0.1281, CI52155775208 success; setup **193,590,239** SHA512 `QvEvbh5LFhRqLGGBSzor4ocXY1oSg5sfN0ErWlWt122DQQxM7GCEciwTrgdsJVUTihM3k6+vCLsXWT+0wnWXfA==` matches latest,portable **176,094,225**,block **203,423**. Installed1.0.1281 confirmed. Full official smoke not rerun for this small UI release.
 
 
 ## Release 1.0.1280 — Shared-link import for Atlas strategies + numbered selected-bonus badges

@@ -1246,3 +1246,6 @@ See `Development/CHANGELOG.md` (long history) and old `Memory/SESSION_LOG.md` / 
 
 ## 2026-12-27 — Released Nyxih 1.0.1280 (Atlas shared-link import + numbered bonus badges)
 - Import dialog accepts code or Cloudflare link (atlasShareFetch validates kind/version/patch, creates editable `(shared)` copy no creator token). Numbered brass badge on allocated choice nodes shared editor/viewer. CDP live verified share→import state nodes6 choice Rarity index2; screenshot badge. 927 tests audit129 validate/build. Release a9905026 CI52152986700 success installed1.0.1280 official smoke all reported booleans true0 renderer errors only known lens flake restored. Backend a7714fa worker d75ab957... live shares verified rows deleted. Goal complete.
+
+## 2026-12-27 — Released Nyxih 1.0.1281 (master4 rule, compact modifier picker, top search, Save/Load, centered number)
+- Verified CDP Jado5th passive rejected,4/4 help and4 names below master; Essence search13 found/highlight screenshot. 927 tests audit129 validate/build; release13b75da5 CI52155775208 success installed1.0.1281 assets setup193590239 portable176094225 block203423. Full official smoke not rerun this small UI release. Goal complete.
