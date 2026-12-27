@@ -23,6 +23,47 @@ test('current Atlas snapshot is complete, positioned and connected to all seven 
   assert.ok(Object.values(tree.nodes).filter((n) => n.choices).length >= 40);
 });
 
+test('ExileDB 1.0.1.2.2 wording, ordering and all 159 choose-one options are preserved', () => {
+  const nodes = Object.values(tree.nodes);
+  const choices = nodes.filter((n) => n.choices);
+  assert.equal(choices.length, 49);
+  assert.equal(choices.reduce((sum, n) => sum + n.choices.length, 0), 159);
+  for (const node of choices) {
+    assert.ok(node.choices.length >= 2, node.name);
+    for (const option of node.choices) assert.ok(option.name && Array.isArray(option.stats), `${node.name}: ${option.name}`);
+  }
+  // The former prototype collapsed newlines and mixed stale July numbers.
+  assert.deepEqual(nodes.find((n) => n.name === 'Mutating Monsters').stats, [
+    '10% increased Quantity of Waystones dropped by Map Bosses',
+    '+1 to maximum Monster Modifiers on Rare Monsters',
+    'Each Monster Modifier grants at least 100% increased Rarity of Items Dropped',
+    'Rare Monsters have 65% increased chance of Monster Modifiers',
+    '10% increased Quantity of Tablets found'
+  ]);
+  assert.deepEqual(nodes.find((n) => n.name === 'Gift of the Cleansed').choices.map((c) => c.name), ['Shrines', 'Summoning Stones', 'Azmeri Spirits']);
+  assert.deepEqual(nodes.find((n) => n.name === 'Recurring Nightmares').choices.map((c) => c.name), ['Always Different', 'Always the Same']);
+  assert.deepEqual(nodes.find((n) => n.name === 'Nemesis Rising').choices.map((c) => c.name), ['Effectiveness', 'Monster Modifiers', 'Additional Rare Monster', 'Rarity']);
+  assert.match(nodes.find((n) => n.name === 'Gift of the Cleansed').choices[2].stats[0], /100% increased chance to contain Azmeri Spirits/);
+  assert.equal(nodes.find((n) => n.name === 'Mutating Monsters').choices, undefined, 'fixed-effect notables are not falsely turned into choice pickers');
+});
+
+test('Atlas editor exposes structured farming setup, per-tree counters, hover-only names and current icon assets', () => {
+  const html = fs.readFileSync(new URL('../src/renderer/atlas.html', import.meta.url), 'utf8');
+  const js = fs.readFileSync(new URL('../src/renderer/js/atlas.js', import.meta.url), 'utf8');
+  for (const id of ['atlas-master', 'atlas-master-passives', 'atlas-waystone-tier', 'atlas-waystone-mods', 'atlas-waystone-corrupted', 'atlas-waystone-rolls', 'atlas-tablet-type', 'atlas-tablet-count', 'atlas-tablet-must', 'atlas-tablet-optional']) {
+    assert.match(html, new RegExp(`id="${id}"`), id);
+    assert.match(js, new RegExp(`['"]${id}['"]`), `wired ${id}`);
+  }
+  assert.match(js, /spentByTree\(graph, current\)/);
+  assert.match(js, /Names live in the tooltip and selected-node panel/);
+  assert.match(js, /img\.onload = \(\) => scheduleDraw\(\)/);
+  assert.match(js, /function saveSetup\(patch\)/);
+  assert.equal(Object.values(tree.nodes).filter((n) => n.icon).length, 281);
+  for (const icon of new Set(Object.values(tree.nodes).map((n) => n.icon))) {
+    assert.ok(fs.statSync(new URL(`../src/renderer/assets/${icon}`, import.meta.url)).size > 0, icon);
+  }
+});
+
 test('click-to-allocate finds a path, charges points and reports counts per tree without inventing a cap', () => {
   const start = [...graph.roots].find((r) => graph.adjacency.get(r).some((n) => !graph.roots.has(n) && !graph.nodes.get(n).free));
   const first = graph.adjacency.get(start).find((n) => !graph.roots.has(n) && !graph.nodes.get(n).free);

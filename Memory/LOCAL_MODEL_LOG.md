@@ -1234,3 +1234,6 @@ See `Development/CHANGELOG.md` (long history) and old `Memory/SESSION_LOG.md` / 
 
 ## 2026-12-27 — Released Nyxih 1.0.1277 (verified Atlas UI icon repaint)
 - Goal round verified 1.0.1276 source via CDP: Planning restyle, current icons, Gift of the Cleansed options, Jado/T15/3 Delirium Tablet setup persisted/counters. Found icons did not repaint on async load; fixed img.onload scheduleDraw. Committed/tagged/CI success, installed1.0.1277 88icons packaged. Full official smoke still not rerun; goal remains active for further reference-quality/master work.
+
+## 2026-12-27 — Atlas final verification (927 tests + official source/installed smoke)
+- Added exact wording/option regression assertions. 927/927 tests,audit129,validate/build pass. Source official smoke all boolean flags true0errors100shots price214/43 release155MB; installed1.0.1277 official smoke all true0errors price286/55. Only known lens-focus timing flake; snapshots restored. Goal objective closed on released1.0.1277; optional future improvements are validated master/mod catalogs and setup comparison.
