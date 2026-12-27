@@ -40,8 +40,8 @@
 }
 .slim-window .brand-rule { height: 2px; opacity: .72; }
 
-/* Compact utility and tool windows keep their existing working heights where
- * they are already smaller; only the quiet surface and spacing are unified. */
+/* Real tool windows use the quiet panel strip. In-game overlays (Helper,
+ * Timer, Live Search, Regex Palette, Price Check) are deliberately excluded. */
 .slim-window .services-top {
   height: 44px;
   min-height: 44px;
@@ -52,11 +52,10 @@
   -webkit-app-region: drag;
 }
 .slim-window .services-top :is(button, input, select, a, [role="button"]) { -webkit-app-region: no-drag; }
-.slim-window :is(.timer-head, .tasks-head, .fav-head) {
+.slim-window .fav-head {
   align-items: center;
   gap: 8px;
   padding: 6px 10px;
   background: var(--surface-panel-2);
 }
-.slim-window .lp-head { background: var(--surface-panel-2); padding-inline: 8px; }
-.slim-window :is(.timer-label, .tasks-title-label, .fav-head strong) { font-size: 13px; color: var(--text); letter-spacing: 0; text-transform: none; }
+.slim-window .fav-head strong { font-size: 13px; color: var(--text); letter-spacing: 0; text-transform: none; }

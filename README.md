@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1294
+
+Released 2026-12-27.
+
+- Slim title chrome is limited to real tool windows. Helper guide, Timer, Live Search, Regex Palette and Price Check overlays keep their original functional headers and compact/transparent surfaces. This fixes the accidental boxed Nyxih Helper title added in 1.0.1292.
+
 ## Status: 1.0.1293
 
 Released 2026-12-27.

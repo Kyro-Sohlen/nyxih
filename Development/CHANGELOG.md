@@ -1,5 +1,11 @@
 # Changelog
 
+## Release 1.0.1294 — Slim chrome only on real tool windows; overlay titles restored
+
+- Reverted tasks.html slim-window stylesheet/class and removed tasks selectors: Helper guide returns original transparent overlay header without boxed title bar. Also excluded timer/live-popup/regex-palette from slim chrome to respect functional overlays; removed lp-head/timer CSS. Price Check already excluded.
+- Source Electron screenshot inventory measured44px headers on Builds, Atlas, Services, Regex Builder, War Atlas, Market Info; inspected Builds capture. User reported Helper regression; reverted. Final1.0.1294 restores overlays.
+
+
 ## Release 1.0.1293 — Keep Price Check header unchanged
 
 - Removed slim-window stylesheet/body class from price.html and popup-head rule. Price Check has functional item name/actions not decorative titlebar.
