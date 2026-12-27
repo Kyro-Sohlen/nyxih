@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1296
+
+Released 2026-12-27.
+
+- Fixed CI overlay audit after Services top-bar title became its descriptive page title. Same application changes as 1.0.1295; 1.0.1295 CI failed before building.
+
 ## Status: 1.0.1295
 
 Released 2026-12-27.

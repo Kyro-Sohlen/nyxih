@@ -1389,7 +1389,7 @@ check(
     read('src/renderer/js/views/services.js').includes('No active request right now') &&
     !read('src/renderer/js/views/services.js').includes('Preview incoming request') &&
     !read('src/renderer/js/views/services.js').includes('data-open-incoming="1"') &&
-    read('src/renderer/js/app.js').includes("services: 'Services'") &&
+    read('src/renderer/js/app.js').includes("services: 'Find players for in-game services'") &&
     read('src/main/window.js').includes('function createServicesWindow') &&
     read('src/main/window.js').includes('function createIncomingRequestWindow') &&
     read('src/main/main.js').includes('async function openServicesWindow') &&
