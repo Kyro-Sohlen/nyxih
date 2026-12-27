@@ -1,9 +1,9 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-27 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.1275** — release commit **`66c2590e`**, tag **`v1.0.1275`**; CI **52140332140** succeeded. Companion rail now opens Planning hub (Builds + Atlas Tree), Builds has Atlas button, new interactive current-patch Atlas editor with saved farming strategies and Alt+Shift+A compact viewer. Includes all1.0.1274 features.
+**Current published release:** **Nyxih 1.0.1276** — commit **`0e59613f`**, tagv1.0.1276, CI52143944662 success. Authoritative ExileDB Atlas 1.0.1.2.2 data, full descriptions/options, setup fields, no invented budgets. Installed1.0.1276 verified tree+88icons packaged. Tests925/925 audit129; UI smoke not rerun after rapid data/UI correction.
 **Published assets:** setup **193,036,881 bytes**, portable **175,550,042 bytes**, blockmap **202,990**, latest.yml348; setup SHA-512 `w1riHmvrQoF4S8zSPIExZ4Zyvdey+UiaH5xeeif6YayLgBieWetwt4ej4YwGQ3oV5ByQCQU9qDBf94UEYHoDRw==` matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1275>.
-**Installed app:** **1.0.1275** at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe`, Atlas data verified packaged. Public tests925/925, audit129, validate/build/diff pass. Source smoke100 captures,0 renderer errors, all reported boolean flags true including Planning→Builds,price220/44,release365MB; installed smoke same flags0err,price268/64; overall only known lens-focus flake; user snapshots restored.
+**Installed app:** **1.0.1276** verified. Tests925/925, audit129, validate/build/diff pass. Installed package contains Atlas tree and88icons. Full smoke pending; do not assume refreshed setup UI visually verified.
 **Post-release main:** clean after record commit; tests **925**. Known historical only: EE2 behavioral differential229 explained skips; do not run pre-tag installed smoke before remote latest catches up.
 **Current backend:** `C:\AI\Projects\nyxih-services` commit **`96838f9`** pushed; Worker **0.3.0** version `9b9d652d-3d3f-472b-97b4-fd39a9e27c0a`; D1 migration **`0003_trade_shares.sql`** applied remote. Endpoints POST `/trade-shares`, GET `/s/:id` or `/trade-shares/:id`, PUT `/trade-shares/:id` with creator edit token; table trade_shares; private tests16/16; live verified and temp row cleaned.
 
