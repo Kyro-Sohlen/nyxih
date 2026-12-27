@@ -4,7 +4,7 @@
 
 - Downloaded72 original normal/active Master passive icons from Maxroll assets; enriched masters.json with icon/activeIcon/flavour/raw stats. Picker is compact3x4 icon board, active icon when selected, check badge, hover/focus name+lore, 4/4 still enforced.
 - Number overlay no longer skips icon or draws dark disc; weight300 size1.36×radius, ink-bounds optical centering, thin dark outline/shadow, pale gold over original image/frame. Screenshot checked legibility.
-- 927 tests audit129 validate/build pass; source Electron verified12 tiles Jado original icon src and tooltip lore; screenshot. Full smoke pending.
+- 927 tests audit129 validate/build pass; source Electron verified12 tiles Jado original icon src and tooltip lore; screenshots. Release **`79f4ea7e`**, tagv1.0.1282, CI52157522197 success; setup **193,964,601** SHA512 `6MG/YrAUAv7YNgV/KzRrjdX4MEZ3xGnOU6JcS2gC0xlk0yVAfCX2oZ5RlhfHu1GO3XWIuXqsabjvb3t533VDYQ==` matches latest,portable **176,464,095**,block **203,772**. Installed1.0.1282. Full smoke not rerun for visual update.
 
 
 ## Release 1.0.1281 — Master 4/4 rule, compact modifier search, top live node search, Save/Load, centered bonus number

@@ -1,7 +1,7 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-27 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.1281** — commit `13b75da5`,tagv1.0.1281,CI52155775208 success. Master max4/4 selected names below; compact modifier search; top live node search/highlight; Save/Load/New; large centered chosen numbers. Installed1.0.1281. 927 tests audit129 validate/build; CDP verified4-of4 rejection+names, Essence search13 highlight screenshot. Full smoke last1.0.1280, not rerun.
+**Current published release:** **Nyxih 1.0.1282** — commit `79f4ea7e`,tagv1.0.1282,CI52157522197 success. Graphical Master icon board (72 original normal/active icons+flavour hover); 4/4 limit; thin centred bonus digits over original art. Installed1.0.1282. 927 tests/audit129/validate/build; CDP verified12 tiles/lore and screenshot. Master effect-line text still absent from data catalog (lore only). Full smoke last1.0.1280, not rerun.
 **Published assets:** setup **193,036,881 bytes**, portable **175,550,042 bytes**, blockmap **202,990**, latest.yml348; setup SHA-512 `w1riHmvrQoF4S8zSPIExZ4Zyvdey+UiaH5xeeif6YayLgBieWetwt4ej4YwGQ3oV5ByQCQU9qDBf94UEYHoDRw==` matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1275>.
 **Installed app:** **1.0.1280** installed and official smoke passed with0 renderer errors/all reported booleans true; only known lens-focus timing flake, user snapshot restored.
 **Post-release main:** clean after record commit; tests **925**. Known historical only: EE2 behavioral differential229 explained skips; do not run pre-tag installed smoke before remote latest catches up.

@@ -1249,3 +1249,6 @@ See `Development/CHANGELOG.md` (long history) and old `Memory/SESSION_LOG.md` / 
 
 ## 2026-12-27 — Released Nyxih 1.0.1281 (master4 rule, compact modifier picker, top search, Save/Load, centered number)
 - Verified CDP Jado5th passive rejected,4/4 help and4 names below master; Essence search13 found/highlight screenshot. 927 tests audit129 validate/build; release13b75da5 CI52155775208 success installed1.0.1281 assets setup193590239 portable176094225 block203423. Full official smoke not rerun this small UI release. Goal complete.
+
+## 2026-12-27 — Released Nyxih 1.0.1282 (graphical Master board, thin centered number)
+- Downloaded72 icons normal/active from Maxroll, enriched masters.json with flavor/raw stats. 3x4 graphical board, active art/check selection, hover name+lore, max4. Number weight300 over original art with ink-center and outline. CDP verified12 tiles/icons/tooltip, screenshot.927 tests audit129 validate/build. Release79f4ea7e CI52157522197 success installed1.0.1282 setup193964601 portable176464095 block203772. Full smoke not rerun. Master effect text not rendered, lore only; goal complete.
