@@ -50,6 +50,9 @@
               <button class="icon-btn" id="new-folder" type="button" title="New folder" aria-label="New folder">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M12 11v6M9 14h6" /></svg>
               </button>
+              <button class="icon-btn" id="import-shared-folder" type="button" title="Add shared folder link" aria-label="Add shared folder link">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1" /><path d="M14 11a5 5 0 0 0-7.1 0l-2 2A5 5 0 0 0 12 20.1l1.1-1.1" /></svg>
+              </button>
               <button class="icon-btn" id="manage-categories" type="button" title="New category" aria-label="New category">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
               </button>
@@ -64,6 +67,12 @@
               <button class="icon-btn" id="folder-new-category" type="button" title="New category in this folder" aria-label="New category in this folder">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
               </button>
+              <button class="icon-btn" id="folder-share" type="button" title="Share folder" aria-label="Share folder">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="19" r="2.5" /><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5" /></svg>
+              </button>
+              <button class="icon-btn" id="folder-note" type="button" title="Folder note" aria-label="Edit folder note">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l3 3v13H5z" /><path d="M8 10h7M8 14h5" /></svg>
+              </button>
               <button class="icon-btn" id="folder-rename" type="button" title="Rename folder" aria-label="Rename folder">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z" /><path d="m13.5 7.5 3 3" /></svg>
               </button>
@@ -74,6 +83,7 @@
           </div>
           <div class="saved-folder-title-row" id="saved-folder-title-row" hidden>
             <span class="saved-folder-title" id="saved-folder-title"></span>
+            <span class="saved-folder-note" id="saved-folder-note" hidden></span>
           </div>
         </div>
         <div class="saved-new-category" id="saved-new-category" hidden>
@@ -189,6 +199,12 @@
           <input id="save-dialog-name" maxlength="100" placeholder="Search name" />
         </label>
         <div class="save-field">
+          <span>Folder</span>
+          <select id="save-dialog-folder">
+            <option value="">No folder</option>
+          </select>
+        </div>
+        <div class="save-field">
           <span>Category</span>
           <div class="save-category-row">
             <select id="save-dialog-category">
@@ -250,6 +266,81 @@
           <button class="btn small primary" id="category-dialog-add" type="button">Add</button>
         </div>
         <p class="muted small" style="margin:10px 14px 14px">Renaming a category updates all its saved searches. Deleting it moves those searches to Uncategorized.</p>
+      </div>
+    </div>
+    <div class="modal-backdrop" id="saved-move-dialog" hidden>
+      <div class="save-dialog saved-move-dialog" role="dialog" aria-modal="true" aria-labelledby="saved-move-title">
+        <div class="save-dialog-head">
+          <span class="eyebrow" id="saved-move-title">Move saved search</span>
+          <button class="dialog-close" id="saved-move-close" type="button" title="Close">×</button>
+        </div>
+        <label class="save-field">
+          <span>Folder</span>
+          <select id="saved-move-folder"></select>
+        </label>
+        <label class="save-field">
+          <span>Category</span>
+          <select id="saved-move-category"></select>
+        </label>
+        <div class="save-dialog-actions">
+          <button class="btn" id="saved-move-cancel" type="button">Cancel</button>
+          <button class="btn primary" id="saved-move-save" type="button">Move here</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-backdrop" id="saved-note-dialog" hidden>
+      <div class="save-dialog saved-note-dialog" role="dialog" aria-modal="true" aria-labelledby="saved-note-title">
+        <div class="save-dialog-head">
+          <span class="eyebrow" id="saved-note-title">Folder note</span>
+          <button class="dialog-close" id="saved-note-close" type="button" title="Close">×</button>
+        </div>
+        <label class="save-field">
+          <span>Note (included when this folder is shared)</span>
+          <textarea id="saved-note-text" maxlength="1000" rows="5" placeholder="Write a note…"></textarea>
+        </label>
+        <div class="save-dialog-actions">
+          <button class="btn" id="saved-note-cancel" type="button">Cancel</button>
+          <button class="btn primary" id="saved-note-save" type="button">Save note</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-backdrop" id="share-import-dialog" hidden>
+      <div class="save-dialog share-link-dialog" role="dialog" aria-modal="true" aria-labelledby="share-import-title">
+        <div class="save-dialog-head">
+          <span class="eyebrow" id="share-import-title">Add shared folder</span>
+          <button class="dialog-close" id="share-import-close" type="button" title="Close">×</button>
+        </div>
+        <p class="muted small share-dialog-help">Paste a Nyxih saved-folder link. The folder and all its searches and notes are downloaded into your own editable saved searches.</p>
+        <label class="save-field">
+          <span>Share link</span>
+          <input id="share-import-url" type="text" maxlength="500" placeholder="https://services.nyxih.com/s/…" autocomplete="off" spellcheck="false" />
+        </label>
+        <div class="share-dialog-status" id="share-import-status" role="status" aria-live="polite"></div>
+        <div class="save-dialog-actions">
+          <button class="btn" id="share-import-cancel" type="button">Cancel</button>
+          <button class="btn primary" id="share-import-confirm" type="button">Add folder</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-backdrop" id="folder-share-dialog" hidden>
+      <div class="save-dialog share-link-dialog folder-share-dialog" role="dialog" aria-modal="true" aria-labelledby="folder-share-title">
+        <div class="save-dialog-head">
+          <span class="eyebrow" id="folder-share-title">Share folder</span>
+          <button class="dialog-close" id="folder-share-close" type="button" title="Close">×</button>
+        </div>
+        <p class="muted small share-dialog-help" id="folder-share-help"></p>
+        <label class="save-field">
+          <span>Share link</span>
+          <div class="share-url-row">
+            <input id="folder-share-url" type="text" readonly placeholder="Not shared yet" />
+            <button class="btn small" id="folder-share-copy" type="button">Copy link</button>
+          </div>
+        </label>
+        <div class="share-dialog-status" id="folder-share-status" role="status" aria-live="polite"></div>
+        <div class="save-dialog-actions">
+          <button class="btn" id="folder-share-cancel" type="button">Close</button>
+          <button class="btn primary" id="folder-share-action" type="button">Create share link</button>
+        </div>
       </div>
     </div>
     <div class="stat-group-menu" id="stat-group-menu" role="menu" hidden></div>

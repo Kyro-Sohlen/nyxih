@@ -184,6 +184,12 @@ button, input, select { font-family: var(--font); }
   color: var(--text); font: 600 13px var(--font);
   text-overflow: ellipsis; white-space: nowrap;
 }
+.saved-folder-note {
+  display: block; margin-top: 2px; overflow: hidden; max-width: 100%;
+  color: var(--faint); font: 13px/1.35 var(--font);
+  text-overflow: ellipsis; white-space: nowrap;
+}
+.saved-folder-note[hidden] { display: none; }
 .saved-folder-row {
   display: flex; align-items: center; gap: 5px; width: 100%;
   padding: 6px 4px; border: 1px solid transparent; border-radius: 5px;
@@ -191,6 +197,9 @@ button, input, select { font-family: var(--font); }
   font: 600 13px var(--font); cursor: pointer; white-space: nowrap;
 }
 .saved-folder-row:hover { color: var(--text); background: color-mix(in srgb, var(--text) 5%, transparent); }
+.saved-folder-row.is-drop-target {
+  color: var(--brass-bright); border-color: var(--brass-line); background: var(--brass-soft);
+}
 .saved-folder-icon { display: grid; place-items: center; width: 20px; height: 20px; flex: none; color: var(--faint); }
 .saved-folder-icon svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .saved-folder-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -326,6 +335,10 @@ button, input, select { font-family: var(--font); }
 .saved-group-head:hover { color: var(--text); background: color-mix(in srgb, var(--text) 4%, transparent); }
 .saved-group-chevron { width: 10px; color: var(--faint); font-size: 13px; }
 .saved-group-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.saved-category-note {
+  margin: -3px 7px 3px 17px; overflow: hidden; color: var(--faint);
+  font: 13px/1.35 var(--font); text-overflow: ellipsis; white-space: nowrap;
+}
 .saved-group-count {
   min-width: 17px; padding: 0 4px; border-radius: 8px; background: color-mix(in srgb, var(--text) 6%, transparent);
   color: var(--faint); font: 13px var(--mono); text-align: center;
@@ -664,11 +677,12 @@ html, body { font-size: 14px; }
   color: var(--faint); font-size: 13px; font-weight: 400;
 }
 .saved-item-run {
-  display: grid; place-items: center; width: 22px; height: 22px; margin-right: 3px;
-  border: 1px solid transparent; border-radius: 4px; background: transparent;
-  color: var(--faint); cursor: pointer; flex: none;
+  display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px;
+  padding: 0; margin-right: 3px; line-height: 0; vertical-align: middle;
+  border: 1px solid var(--stroke); border-radius: 5px; background: transparent;
+  color: var(--muted); cursor: pointer; flex: none;
 }
-.saved-item-run svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.saved-item-run svg { display: block; width: 16px; height: 16px; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
 .saved-item-run:hover { color: var(--brass-bright); border-color: var(--brass-line); background: var(--brass-soft); }
 .saved-item-menu-btn {
   display: grid; place-items: center; width: 22px; height: 22px; margin-right: 3px;
@@ -1774,3 +1788,21 @@ html, body { font-size: 14px; }
   min-width: 82px;
   margin-left: 0;
 }
+
+/* Saved-folder sharing and folder/category notes. */
+.share-dialog-help { margin: 0 0 10px; line-height: 1.45; }
+.share-url-row { display: flex; align-items: center; gap: 6px; }
+.share-url-row input { flex: 1; min-width: 0; }
+.share-url-row .btn { flex: none; }
+.share-dialog-status {
+  min-height: 20px; margin: 2px 0 6px; color: var(--muted);
+  font-size: 13px; line-height: 1.4; overflow-wrap: anywhere;
+}
+.share-dialog-status.is-error { color: var(--danger); }
+.saved-move-dialog select, .save-field #save-dialog-folder {
+  height: 30px; padding: 0 8px; border: 1px solid var(--stroke); border-radius: 5px;
+  background: var(--surface-input); color: var(--text); font: 13px var(--font); outline: none;
+}
+.saved-move-dialog select:focus, .save-field #save-dialog-folder:focus { border-color: var(--brass-line); }
+.saved-note-dialog textarea { width: 100%; box-sizing: border-box; }
+button.saved-item-run:focus-visible { outline: 2px solid var(--brass-line); outline-offset: 1px; }

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 
 const root = path.resolve(import.meta.dirname, '..');
 const read = (relative) => fs.readFileSync(path.join(root, relative), 'utf8');
@@ -95,4 +96,235 @@ test('Rapid Buy is freely resizable and becomes an action-only strip when narrow
   assert.match(rapidCss, /\.rb-name, \.rb-price \{ display: none; \}/);
   assert.match(rapidCss, /@media \(max-width: 130px\)/);
   assert.match(rapidCss, /@media \(max-width: 76px\)/);
+});
+
+test('Rapid Buy replaces the static search label with a reserved live status strip', () => {
+  const rapidHtml = read('src/renderer/rapid-buy.html');
+  const rapidCss = read('src/renderer/styles/rapid-buy.css');
+  const rapidJs = read('src/renderer/js/rapid-buy.js');
+
+  assert.doesNotMatch(rapidHtml, /Search:/i);
+  assert.doesNotMatch(rapidJs, /Search:/);
+  assert.doesNotMatch(rapidJs, /state\.label\b/);
+  assert.match(
+    rapidHtml,
+    /<div class="rb-sub" id="rb-sub" role="status" aria-live="polite" aria-atomic="true"><\/div>/
+  );
+  assert.doesNotMatch(rapidHtml, /id="rb-status"/);
+  assert.match(rapidJs, /subEl\.textContent = state\.statusMessage \|\| 'Ready'/);
+  assert.match(rapidJs, /setStatus\('Refreshing listings…', 'loading'\)/);
+  assert.match(rapidJs, /setStatus\('Listings refreshed\.', 'success'\)/);
+  assert.match(rapidJs, /setStatus\('Item is already sold — travel disabled\.', 'warning'\)/);
+  assert.doesNotMatch(rapidJs, /statusTimer|setTimeout/, 'status messages persist instead of timing out');
+  const subRule = rapidCss.match(/\.rb-sub\s*\{([^}]*)\}/)?.[1] || '';
+  assert.match(subRule, /height:\s*27px/);
+  assert.doesNotMatch(rapidCss, /\.rb-sub:empty/);
+  for (const tone of ['info', 'success', 'warning', 'error', 'loading']) {
+    assert.match(rapidCss, new RegExp(`\\.rb-sub\\.is-${tone}`));
+  }
+});
+
+test('Rapid Buy Home sits before Refresh and runs one explicit /hideout command', () => {
+  const rapidHtml = read('src/renderer/rapid-buy.html');
+  const rapidJs = read('src/renderer/js/rapid-buy.js');
+  const preload = read('src/preload/preload.js');
+  const main = read('src/main/main.js').replace(/\r\n/g, '\n');
+
+  const homeButton = rapidHtml.match(/<button[^>]*id="rb-home"[^>]*>[\s\S]*?<\/button>/)?.[0] || '';
+  assert.match(homeButton, /aria-label="Return Home to Hideout"/);
+  assert.match(homeButton, /<svg /);
+  assert.doesNotMatch(homeButton, /<span|<strong|>[^<\s]/, 'Home stays an icon-only header button');
+  const headerOrder = [...rapidHtml.matchAll(/<button[^>]*id="(rb-[^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(headerOrder.slice(0, 2), ['rb-home', 'rb-refresh']);
+  assert.match(rapidJs, /window\.nyxih\?\.rapidBuyHome|window\.nyxih\.rapidBuyHome/);
+  assert.match(preload, /rapidBuyHome: \(\) => ipcRenderer\.invoke\('nyxih:rapid-buy:home'\)/);
+  assert.match(main, /ipcMain\.handle\('nyxih:rapid-buy:home', \(\) => goHomeFromRapidBuy\(\)\)/);
+
+  const helperStart = main.indexOf('async function goHomeFromRapidBuy()');
+  const helperEnd = main.indexOf('\n}\n', helperStart);
+  assert.ok(helperStart >= 0 && helperEnd > helperStart, 'goHomeFromRapidBuy is defined');
+  const helper = main.slice(helperStart, helperEnd + 3);
+  assert.match(helper, /if \(rapidBuyHomePending\)/);
+  assert.match(helper, /rapidBuyWindow\.isVisible\(\)/);
+  assert.match(helper, /closeRapidBuyWindow\(\{ focusGame: false \}\)/);
+  assert.match(helper, /runCustomHotkey\(\{ name: 'Rapid Buy Home', command: '\/hideout' \}\)/);
+  assert.equal((helper.match(/runCustomHotkey\(/g) || []).length, 1);
+  assert.doesNotMatch(helper, /sendChatCommand|sendCtrl|for\s*\(|while\s*\(/, 'no extra chat commands, retries or loops');
+  assert.match(helper, /if \(SMOKE\)[\s\S]*?rapidBuyHomeSmokeAttempts \+= 1[\s\S]*?return/);
+
+  assert.match(main, /statusText: document\.getElementById\('rb-sub'\)/);
+  assert.match(main, /const rapidHomeClicked = rapidBuyWindow/);
+  assert.match(main, /rapidBuyHomeSmokeAttempts !== 1/);
+});
+
+function makeElement() {
+  const listeners = new Map();
+  const classes = new Set();
+  const attributes = new Map();
+  return {
+    innerHTML: '',
+    textContent: '',
+    title: '',
+    disabled: false,
+    dataset: {},
+    className: '',
+    classList: {
+      add: (...names) => names.forEach((name) => classes.add(name)),
+      remove: (...names) => names.forEach((name) => classes.delete(name)),
+      contains: (name) => classes.has(name)
+    },
+    addEventListener(type, handler) {
+      if (!listeners.has(type)) listeners.set(type, []);
+      listeners.get(type).push(handler);
+    },
+    dispatch(type, event = {}) {
+      for (const handler of listeners.get(type) || []) handler(event);
+    },
+    setAttribute(name, value) {
+      attributes.set(name, String(value));
+    },
+    getAttribute(name) {
+      return attributes.get(name) ?? null;
+    },
+    querySelectorAll() {
+      return [];
+    }
+  };
+}
+
+function bootRapidBuy() {
+  const rapidJs = read('src/renderer/js/rapid-buy.js');
+  const elements = {
+    '#rb-list': makeElement(),
+    '#rb-count': makeElement(),
+    '#rb-sub': makeElement(),
+    '#rb-refresh': makeElement(),
+    '#rb-home': makeElement()
+  };
+  const byId = {
+    'rb-home': elements['#rb-home'],
+    'rb-open-trade': makeElement(),
+    'rb-close': makeElement()
+  };
+  let showHandler = null;
+  let resolveRefresh = null;
+  const calls = { refresh: 0, home: 0 };
+  const nyxih = {
+    onRapidBuyShow(handler) {
+      showHandler = handler;
+    },
+    rapidBuyState: async () => null,
+    rapidBuyRefresh() {
+      calls.refresh += 1;
+      return new Promise((resolve) => {
+        resolveRefresh = resolve;
+      });
+    },
+    rapidBuyHome: async () => {
+      calls.home += 1;
+      return { ok: true };
+    },
+    rapidBuyHighlight: async () => ({ ok: true }),
+    tradeSearchTravel: async () => ({ ok: false, status: 404, message: 'not found' }),
+    rapidBuyFocusGame: async () => ({ ok: true }),
+    rapidBuyOpenTrade: async () => ({ ok: true }),
+    rapidBuyClose: async () => ({ ok: true })
+  };
+  const document = {
+    querySelector: (selector) => elements[selector] || null,
+    getElementById: (id) => byId[id] || elements[`#${id}`] || null
+  };
+  const window = { nyxih, NyxihRapidBuyRegex: { buildHighlightRegex: () => ({ regex: '"Smoke"' }) } };
+  vm.runInNewContext(rapidJs, { window, document, console }, { filename: 'rapid-buy.js' });
+  return {
+    elements,
+    calls,
+    nyxih,
+    show(payload) {
+      showHandler(payload);
+    },
+    resolveRefresh(result) {
+      resolveRefresh(result);
+    }
+  };
+}
+
+const flush = () => new Promise((resolve) => setImmediate(resolve));
+
+test('Rapid Buy status updates show refreshing, persist the result and surface sold warnings', async () => {
+  const harness = bootRapidBuy();
+  const sub = harness.elements['#rb-sub'];
+  const refresh = harness.elements['#rb-refresh'];
+  const listing = {
+    id: 'smoke-listing',
+    name: 'Smoke Breach Tablet',
+    account: 'SmokeSeller',
+    hideoutToken: 'smoke-token'
+  };
+  const payload = { listings: [listing], stats: [], label: 'Hidden League', total: 1, ignoredAccounts: [] };
+
+  assert.equal(sub.textContent, 'Ready');
+  harness.show(payload);
+  assert.equal(sub.textContent, 'Ready');
+  assert.doesNotMatch(sub.textContent, /Search:|Hidden League/);
+
+  refresh.dispatch('click');
+  assert.equal(refresh.disabled, true);
+  assert.equal(sub.textContent, 'Refreshing listings…');
+  assert.match(sub.className, /\bis-loading\b/);
+  assert.equal(sub.getAttribute('aria-busy'), 'true');
+  harness.resolveRefresh({ ok: true, listings: [listing], stats: [], total: 2, ignoredAccounts: [] });
+  await flush();
+  assert.equal(sub.textContent, 'Listings refreshed.');
+  assert.match(sub.className, /\bis-success\b/);
+  assert.equal(sub.getAttribute('aria-busy'), 'false');
+  assert.equal(refresh.disabled, false);
+  await new Promise((resolve) => setTimeout(resolve, 25));
+  assert.equal(sub.textContent, 'Listings refreshed.', 'the status persists until the next action');
+
+  harness.elements['#rb-list'].dispatch('click', {
+    target: {
+      closest: (selector) =>
+        selector === '[data-rb-travel]'
+          ? { dataset: { rbTravel: '0' }, classList: { add() {}, remove() {} } }
+          : null
+    }
+  });
+  await flush();
+  assert.equal(sub.textContent, 'Item is already sold — travel disabled.');
+  assert.match(sub.className, /\bis-warning\b/);
+  assert.match(harness.elements['#rb-list'].innerHTML, /is-sold/);
+});
+
+test('Rapid Buy Home calls the preload API once per click and recovers after a rejected click', async () => {
+  const harness = bootRapidBuy();
+  const home = harness.elements['#rb-home'];
+  const sub = harness.elements['#rb-sub'];
+  const payload = { listings: [], stats: [], total: 0, ignoredAccounts: [] };
+  harness.show(payload);
+
+  let resolveHome;
+  harness.nyxih.rapidBuyHome = () => {
+    harness.calls.home += 1;
+    return new Promise((resolve) => {
+      resolveHome = resolve;
+    });
+  };
+  home.dispatch('click');
+  home.dispatch('click');
+  assert.equal(harness.calls.home, 1);
+  assert.equal(home.disabled, true);
+  resolveHome({ ok: true });
+  await flush();
+  assert.equal(harness.calls.home, 1);
+  assert.equal(home.disabled, true);
+
+  harness.show(payload);
+  assert.equal(home.disabled, false, 'showing Rapid Buy again restores the Home button');
+  harness.nyxih.rapidBuyHome = async () => ({ ok: false, message: 'Rapid Buy is not open.' });
+  home.dispatch('click');
+  await flush();
+  assert.equal(sub.textContent, 'Rapid Buy is not open.');
+  assert.match(sub.className, /\bis-error\b/);
+  assert.equal(home.disabled, false);
 });

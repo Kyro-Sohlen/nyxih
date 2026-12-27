@@ -1,10 +1,19 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1272 (2026-12-27)
+**Status:** current as of 1.0.1273 (2026-12-27)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1273 highlights (2026-12-27)
+
+- **Charm Slots exact:** `isCharmSlotText/isCharmSlotGroup/charmSlotExactRoll/isExactPinnedGroup/withCharmSlotDefaults` in trade client cover printed/synthetic wordings across item types. Every default selector includes them; `priceCheck` force-enables and groupMin/groupMax pin exact current roll before overrides; widening, unique relaxation/fallback and complexity shrink keep them. Canonical stat IDs: implicit `implicit.stat_1416292992`, rune/fractured global `*.stat_554899692`, belt/explicit Has `explicit.stat_2582079000`, other Has `explicit.stat_1416292992`, plain global `explicit.stat_554899692`. Tests `test/charm-slots-exact.test.mjs` cover Pragmatism +2(1-3), no-range +2, implicit Headhunter, rune, variants.
+- **Saved-search tree/notes:** folders/categories state was present but incomplete. Added folder-aware Save dialog (`save-dialog-folder`, filtered categories, new category inherits chosen folder), direct `folderId` persistence for folder-only searches, moved/dragged entries carry both category+folderId. Added Move to folder… dialog, drag onto folder row/category, folder/category notes dialogs and localStorage `nyxih.trade.categoryNotes`. Notes renamed/deleted with categories, shown in tree, included in share snapshots. Saved search run button 28×28 with 16px centered SVG (border visible), line-height0, margin auto.
+- **Cloudflare shared folders:** backend private repo migration0003 `trade_shares(id,edit_hash,payload,created_at,updated_at)`, module `trade-shares.js` validates exact snapshot schema/bounds (100 cats,300 searches,512KB); anonymous create rate-limited30/IP/hour; public `GET /s/id`; `PUT /trade-shares/id` requires64hex edit token compared to SHA256 hash. Worker0.3.0 deployed version `9b9d652d-3d3f-472b-97b4-fd39a9e27c0a`. Live API check created/fetched/updated and row cleanup succeeded.
+- **Desktop share client:** main `src/main/trade/shares.js` (only known HTTPS service hosts, 15s timeout, clear errors); IPC/preload `tradeSearchShareCreate/Fetch/Update`, `tradeSearchImportShared`; main smoke in-memory Cloudflare stub. Renderer builds snapshot with folder + all notes + search states; normalizes/sanitizes incoming; unique-name collision suffix; imports as ordinary editable searches via one `importSharedSearches` write. Stores per-folder `{url,id,editToken?,updatedAt}` in localStorage only for creator. `Update shared link` PUTs current local folder; recipient `Update from link` fetches, confirms overwrite, removes old folder searches and imports latest mapped contents while original stays.
+- **Rapid Buy:** agent changed `rapid-buy.html/js/css`, main `goHomeFromRapidBuy`, preload `rapidBuyHome`, IPC channel direct in main. Fixed `rb-sub`27px live status strip (`role=status`, aria-live polite; loading/success/warning/error tones; persistent text), no Search label. Home before Refresh; one click guarded/hides window and calls existing `runCustomHotkey` once with `/hideout` (SMOKE only counts attempt, no input). Our follow-up: compact @media max320 hides only decorative lightning icon and tightens spacing so 239px screenshot no longer overlaps count; smoke asserts headerFits.
+- **Tests/UI smoke:** full918/918, audit129; backend16/16. Source smoke100 captures,0 renderer errors, `searchSavedFoldersOk:true`, `searchSavedFoldersShareOk:true`, `rapidBuySmokeOk:true` (Home attempts1, status strip Ready, header fits), prior flags true. Overall still only known active-game lens-focus flake. Screenshots `.smoke/nyxih-saved-folders.png`, `.smoke/nyxih-rapid-buy.png`.
 
 ## 1.0.1272 highlights (2026-12-27)
 

@@ -755,6 +755,16 @@ function listSaved(userDataDir) {
   return readSaved(userDataDir);
 }
 
+function cleanFolderId(value) {
+  const id = String(value || '').trim();
+  return /^[A-Za-z0-9_-]{1,48}$/.test(id) ? id : '';
+}
+
+function cleanCategory(value) {
+  const category = String(value || '').trim().slice(0, 60);
+  return category === 'Uncategorized' ? '' : category;
+}
+
 async function suggestItems({ game = 'poe2', cacheDir, userDataDir, term }) {
   const query = String(term || '').trim().toLowerCase();
   if (query.length < 2) return [];
@@ -800,7 +810,8 @@ function saveSearch(userDataDir, payload = {}) {
     state: queryState,
     icon: String(payload.icon || ''),
     color: /^#[0-9a-f]{6}$/i.test(String(payload.color || '')) ? String(payload.color) : '#c9ccd1',
-    category: String(payload.category || '').trim().slice(0, 60),
+    category: cleanCategory(payload.category),
+    folderId: cleanFolderId(payload.folderId),
     note: String(payload.note || '').trim().slice(0, 1000),
     createdAt: new Date().toISOString()
   };
@@ -832,6 +843,12 @@ function updateSearch(userDataDir, payload = {}) {
   if (Object.prototype.hasOwnProperty.call(payload, 'note')) {
     item.note = String(payload.note || '').trim().slice(0, 1000);
   }
+  if (Object.prototype.hasOwnProperty.call(payload, 'category')) {
+    item.category = cleanCategory(payload.category);
+  }
+  if (Object.prototype.hasOwnProperty.call(payload, 'folderId')) {
+    item.folderId = cleanFolderId(payload.folderId);
+  }
   if (Object.prototype.hasOwnProperty.call(payload, 'state')) {
     if (!payload.state || typeof payload.state !== 'object') return { ok: false, reason: 'state' };
     item.state = payload.state;
@@ -855,8 +872,10 @@ function arrangeSaved(userDataDir, payload = {}) {
     const item = byId.get(id);
     if (!item || seen.has(id)) continue;
     if (Object.prototype.hasOwnProperty.call(entry, 'category')) {
-      const category = String(entry.category || '').trim().slice(0, 60);
-      item.category = category === 'Uncategorized' ? '' : category;
+      item.category = cleanCategory(entry.category);
+    }
+    if (Object.prototype.hasOwnProperty.call(entry, 'folderId')) {
+      item.folderId = cleanFolderId(entry.folderId);
     }
     seen.add(id);
     arranged.push(item);
@@ -866,6 +885,48 @@ function arrangeSaved(userDataDir, payload = {}) {
   }
   writeSaved(userDataDir, arranged);
   return { ok: true, items: arranged };
+}
+
+/**
+ * Import a validated folder snapshot as fresh, normal local saved searches.
+ * removeIds is used by the recipient's explicit Update action to replace the
+ * previously imported searches in that local folder. One write means a failed
+ * import cannot leave half a shared folder behind.
+ */
+function importSharedSearches(userDataDir, payload = {}) {
+  const remove = new Set(
+    Array.isArray(payload.removeIds) ? payload.removeIds.map((id) => String(id || '')) : []
+  );
+  const existing = readSaved(userDataDir).filter((item) => !remove.has(item.id));
+  const taken = new Set(existing.map((item) => String(item.name || '').toLowerCase()));
+  const incoming = Array.isArray(payload.items) ? payload.items : [];
+  if (incoming.length > 300) return { ok: false, reason: 'too_many' };
+  const added = [];
+  for (const entry of incoming) {
+    if (!entry || typeof entry !== 'object') return { ok: false, reason: 'item' };
+    const name = String(entry.name || '').trim().slice(0, 100);
+    if (!name || taken.has(name.toLowerCase())) return { ok: false, reason: 'duplicate' };
+    if (!entry.state || typeof entry.state !== 'object' || Array.isArray(entry.state)) {
+      return { ok: false, reason: 'state' };
+    }
+    taken.add(name.toLowerCase());
+    added.push({
+      id: `search-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+      name,
+      game: normalizeGame(entry.game || entry.state.game),
+      league: String(entry.league || entry.state.league || 'Standard').slice(0, 80),
+      state: JSON.parse(JSON.stringify(entry.state)),
+      icon: String(entry.icon || '').slice(0, 2048),
+      color: /^#[0-9a-f]{6}$/i.test(String(entry.color || '')) ? String(entry.color) : '#c9ccd1',
+      category: cleanCategory(entry.category),
+      folderId: cleanFolderId(entry.folderId),
+      note: String(entry.note || '').trim().slice(0, 1000),
+      createdAt: new Date().toISOString()
+    });
+  }
+  const items = [...added, ...existing];
+  writeSaved(userDataDir, items);
+  return { ok: true, items: added, saved: items };
 }
 
 /** Rename a category across all saved searches (to='' = Uncategorized). */
@@ -893,6 +954,8 @@ module.exports = {
   searchMore,
   suggestItems,
   listSaved,
+  cleanFolderId,
+  importSharedSearches,
   saveSearch,
   deleteSearch,
   updateSearch,

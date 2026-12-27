@@ -4,15 +4,14 @@
   const listEl = document.querySelector('#rb-list');
   const countEl = document.querySelector('#rb-count');
   const subEl = document.querySelector('#rb-sub');
-  const statusEl = document.querySelector('#rb-status');
   const refreshBtn = document.querySelector('#rb-refresh');
-  let statusTimer = null;
+  const homeBtn = document.querySelector('#rb-home');
   let shown = false;
+  let homePending = false;
 
   const state = {
     listings: [],
     stats: [],
-    label: '',
     total: 0,
     ignoredAccounts: new Set(),
     visited: new Set(),
@@ -82,34 +81,22 @@
     }
   }
 
-  function setStatus(message, tone = '', timeout = 0) {
-    if (statusTimer) clearTimeout(statusTimer);
-    statusTimer = null;
-    state.statusMessage = String(message || '');
-    state.statusTone = tone || '';
+  // The strip below the header always shows the latest update. Messages stay
+  // visible until the next action replaces them (no timer-driven layout jump).
+  function setStatus(message, tone = 'info') {
+    state.statusMessage = String(message ?? '').trim().slice(0, 240);
+    state.statusTone = state.statusMessage
+      ? String(tone || 'info').replace(/[^a-z-]/gi, '') || 'info'
+      : '';
     updateSub();
-    if (statusEl) {
-      // Announce to assistive tech without creating a layout row that pushes
-      // the Rapid Buy listing list down while the user is clicking.
-      statusEl.textContent = state.statusMessage;
-      statusEl.className = `rb-status${tone ? ` is-${tone}` : ''}`;
-      statusEl.hidden = true;
-    }
-    if (message && timeout > 0) {
-      statusTimer = setTimeout(() => {
-        state.statusMessage = '';
-        state.statusTone = '';
-        if (statusEl) statusEl.textContent = '';
-        updateSub();
-        statusTimer = null;
-      }, timeout);
-    }
   }
 
   function updateSub() {
     if (!subEl) return;
-    const base = state.label ? `Search: ${state.label}` : '';
-    subEl.innerHTML = `${esc(base)}${state.statusMessage ? `${base ? ' · ' : ''}<span class="rb-sub-status${state.statusTone ? ` is-${state.statusTone}` : ''}">${esc(state.statusMessage)}</span>` : ''}`;
+    subEl.textContent = state.statusMessage || 'Ready';
+    subEl.title = state.statusMessage;
+    subEl.className = `rb-sub${state.statusTone ? ` is-${state.statusTone}` : ''}`;
+    subEl.setAttribute('aria-busy', state.statusTone === 'loading' ? 'true' : 'false');
   }
 
   function render() {
@@ -187,7 +174,6 @@
   function applyPayload(payload, { preserveVisited = false } = {}) {
     state.listings = Array.isArray(payload?.listings) ? payload.listings.slice(0, 20) : [];
     state.stats = Array.isArray(payload?.stats) ? payload.stats : [];
-    state.label = String(payload?.label || '');
     state.total = Number(payload?.total) || 0;
     state.ignoredAccounts = new Set(
       Array.isArray(payload?.ignoredAccounts) ? payload.ignoredAccounts : []
@@ -205,16 +191,17 @@
     if (!refreshBtn || refreshBtn.disabled) return;
     refreshBtn.disabled = true;
     refreshBtn.classList.add('is-spinning');
+    setStatus('Refreshing listings…', 'loading');
     try {
       const result = await window.nyxih.rapidBuyRefresh();
       if (result?.ok) {
         applyPayload(result, { preserveVisited: true });
-        setStatus('Listings refreshed.', 'success', 2200);
+        setStatus('Listings refreshed.', 'success');
       } else {
-        setStatus(result?.message || 'Could not refresh the search.', 'error', 5000);
+        setStatus(result?.message || 'Could not refresh the search.', 'error');
       }
     } catch (error) {
-      setStatus(error?.message || 'Could not refresh the search.', 'error', 5000);
+      setStatus(error?.message || 'Could not refresh the search.', 'error');
     } finally {
       refreshBtn.disabled = false;
       refreshBtn.classList.remove('is-spinning');
@@ -227,17 +214,18 @@
     const listing = entry.listing;
     const token = String(listing?.hideoutToken || '');
     if (!token) {
-      setStatus('This listing has no hideout portal.', 'error', 3000);
+      setStatus('This listing has no hideout portal.', 'warning');
       return;
     }
     const key = rowKey(listing);
     if (state.sold.has(key)) {
-      setStatus('Item is already sold — travel disabled.', 'error', 3000);
+      setStatus('Item is already sold — travel disabled.', 'warning');
       return;
     }
     if (state.pending.has(key)) return;
     state.pending.add(key);
     if (button) button.classList.add('is-busy');
+    setStatus('Requesting hideout travel…', 'loading');
     let result;
     try {
       result = await window.nyxih.tradeSearchTravel({ token });
@@ -253,12 +241,12 @@
           message
         ));
     if (result?.login) {
-      setStatus('Log in to pathofexile.com in Trade Search first.', 'error', 5000);
+      setStatus('Log in to pathofexile.com in Trade Search first.', 'warning');
     } else if (result?.ok) {
       state.visited.add(key);
       state.sold.delete(key);
       render();
-      setStatus('Travel request sent.', 'success', 2500);
+      setStatus('Travel request sent.', 'success');
       try {
         await window.nyxih.rapidBuyFocusGame?.();
       } catch {
@@ -269,10 +257,10 @@
       state.sold.add(key);
       state.visited.delete(key);
       render();
-      setStatus('Item is already sold — travel disabled.', 'error', 4000);
+      setStatus('Item is already sold — travel disabled.', 'warning');
       return;
     } else {
-      setStatus(message || 'Travel failed.', 'error', 5000);
+      setStatus(message || 'Travel failed.', 'error');
     }
     render();
   }
@@ -280,21 +268,44 @@
   async function highlight(index, button) {
     const entry = state.rendered[index];
     if (!entry?.regex) {
-      setStatus('No highlight regex is available for this listing.', 'error', 3000);
+      setStatus('No highlight regex is available for this listing.', 'warning');
       return;
     }
+    setStatus('Pasting highlight into the game search…', 'loading');
     try {
       const result = await window.nyxih.rapidBuyHighlight({ regex: entry.regex });
       if (result?.ok) {
         state.usedHighlights ??= new Set();
         state.usedHighlights.add(entry.listing?.id);
         if (button) button.classList.add('is-used');
-        setStatus('Highlight pasted into the game search.', 'success', 2600);
+        setStatus('Highlight pasted into the game search.', 'success');
       } else {
-        setStatus(result?.message || 'Could not paste the highlight regex.', 'error', 4500);
+        setStatus(result?.message || 'Could not paste the highlight regex.', 'error');
       }
     } catch (error) {
-      setStatus(error?.message || 'Could not paste the highlight regex.', 'error', 4500);
+      setStatus(error?.message || 'Could not paste the highlight regex.', 'error');
+    }
+  }
+
+  async function goHome(button) {
+    if (homePending) return;
+    if (!window.nyxih?.rapidBuyHome) {
+      setStatus('The Home button is not available.', 'error');
+      return;
+    }
+    homePending = true;
+    if (button) button.disabled = true;
+    try {
+      const result = await window.nyxih.rapidBuyHome();
+      if (result?.ok === false) {
+        homePending = false;
+        if (button) button.disabled = false;
+        setStatus(result?.message || 'Could not return home.', 'error');
+      }
+    } catch (error) {
+      homePending = false;
+      if (button) button.disabled = false;
+      setStatus(error?.message || 'Could not return home.', 'error');
     }
   }
 
@@ -312,6 +323,9 @@
   refreshBtn?.addEventListener('click', () => {
     void refresh();
   });
+  homeBtn?.addEventListener('click', () => {
+    void goHome(homeBtn);
+  });
   byId('rb-open-trade')?.addEventListener('click', () => {
     void window.nyxih.rapidBuyOpenTrade?.();
   });
@@ -321,6 +335,8 @@
 
   window.nyxih?.onRapidBuyShow?.((payload) => {
     shown = true;
+    homePending = false;
+    if (homeBtn) homeBtn.disabled = false;
     applyPayload(payload);
     setStatus('');
   });
@@ -332,4 +348,5 @@
       })
       .catch(() => {});
   }
+  updateSub();
 })();

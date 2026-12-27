@@ -87,6 +87,7 @@ const savedHeadRoot = document.getElementById('saved-head-root');
 const savedHeadFolder = document.getElementById('saved-head-folder');
 const savedFolderTitleRow = document.getElementById('saved-folder-title-row');
 const savedFolderTitle = document.getElementById('saved-folder-title');
+const savedFolderNote = document.getElementById('saved-folder-note');
 const savedNewCategory = document.getElementById('saved-new-category');
 const savedNewCategoryName = document.getElementById('saved-new-category-name');
 const savedNewFolder = document.getElementById('saved-new-folder');
@@ -98,6 +99,7 @@ const itemSuggestionsEl = document.getElementById('item-suggestions');
 const queryNameEl = document.getElementById('query-name');
 const saveDialog = document.getElementById('save-dialog');
 const saveDialogName = document.getElementById('save-dialog-name');
+const saveDialogFolder = document.getElementById('save-dialog-folder');
 const saveDialogCategory = document.getElementById('save-dialog-category');
 const saveIconPicker = document.getElementById('save-icon-picker');
 const saveColorPresets = document.getElementById('save-color-presets');
@@ -111,6 +113,23 @@ const savedEditTitle = document.getElementById('saved-edit-title');
 const savedEditNameField = document.getElementById('saved-edit-name-field');
 const savedEditName = document.getElementById('saved-edit-name');
 const savedEditSave = document.getElementById('saved-edit-save');
+const savedMoveDialog = document.getElementById('saved-move-dialog');
+const savedMoveFolder = document.getElementById('saved-move-folder');
+const savedMoveCategory = document.getElementById('saved-move-category');
+const savedNoteDialog = document.getElementById('saved-note-dialog');
+const savedNoteTitle = document.getElementById('saved-note-title');
+const savedNoteText = document.getElementById('saved-note-text');
+const shareImportDialog = document.getElementById('share-import-dialog');
+const shareImportUrl = document.getElementById('share-import-url');
+const shareImportStatus = document.getElementById('share-import-status');
+const shareImportConfirm = document.getElementById('share-import-confirm');
+const folderShareDialog = document.getElementById('folder-share-dialog');
+const folderShareTitle = document.getElementById('folder-share-title');
+const folderShareHelp = document.getElementById('folder-share-help');
+const folderShareUrl = document.getElementById('folder-share-url');
+const folderShareCopy = document.getElementById('folder-share-copy');
+const folderShareStatus = document.getElementById('folder-share-status');
+const folderShareAction = document.getElementById('folder-share-action');
 const MATTE_COLORS = ['#c9ccd1', '#93a8e0', '#8fbf9f', '#e0b46a', '#d08a4a', '#c98a8a', '#b18ad0', '#7fb7b3'];
 // Explicit and basic implicit mods use PoE item blue. Mods that come from
 // socketed runes / soul cores (and other non-base sources) use the cyan tone
@@ -289,6 +308,8 @@ const state = {
   categories: [],
   folders: [],
   categoryFolders: {},
+  categoryNotes: {},
+  folderShares: {},
   currentFolderId: '',
   suppressCategoryToggle: false,
   collapsedCategories: new Set(),
@@ -329,6 +350,9 @@ const state = {
 let savedItemMenuState = null;
 let categoryMoveMenuState = null;
 let savedEditState = null;
+let savedMoveState = null;
+let savedNoteState = null;
+let folderShareState = null;
 
 try {
   const stored = JSON.parse(window.localStorage?.getItem('nyxih.trade.collapsedCategories') || '[]');
@@ -353,7 +377,11 @@ try {
       ) {
         continue;
       }
-      state.folders.push({ id, name });
+      state.folders.push({
+        id,
+        name,
+        note: String(entry.note || '').trim().slice(0, 1000)
+      });
     }
   }
   const storedCategoryFolders = JSON.parse(
@@ -369,6 +397,31 @@ try {
       const id = String(folderId || '').trim();
       if (name && state.folders.some((folder) => folder.id === id)) {
         state.categoryFolders[name] = id;
+      }
+    }
+  }
+  const storedCategoryNotes = JSON.parse(
+    window.localStorage?.getItem('nyxih.trade.categoryNotes') || '{}'
+  );
+  if (storedCategoryNotes && typeof storedCategoryNotes === 'object' && !Array.isArray(storedCategoryNotes)) {
+    for (const [category, note] of Object.entries(storedCategoryNotes)) {
+      const name = String(category || '').trim().slice(0, 60);
+      if (name && typeof note === 'string') state.categoryNotes[name] = note.slice(0, 1000);
+    }
+  }
+  const storedFolderShares = JSON.parse(
+    window.localStorage?.getItem('nyxih.trade.folderShares') || '{}'
+  );
+  if (storedFolderShares && typeof storedFolderShares === 'object' && !Array.isArray(storedFolderShares)) {
+    for (const [folderId, share] of Object.entries(storedFolderShares)) {
+      if (!state.folders.some((folder) => folder.id === folderId) || !share || typeof share !== 'object') continue;
+      const url = String(share.url || '').trim();
+      const id = String(share.id || '').trim();
+      const editToken = typeof share.editToken === 'string' && /^[a-f0-9]{64}$/.test(share.editToken)
+        ? share.editToken
+        : '';
+      if (/^https?:\/\//i.test(url) && /^ts_[a-f0-9]{24}$/.test(id)) {
+        state.folderShares[folderId] = { url, id, editToken, updatedAt: String(share.updatedAt || '') };
       }
     }
   }
@@ -404,6 +457,8 @@ function saveFolderState() {
       'nyxih.trade.categoryFolders',
       JSON.stringify(state.categoryFolders)
     );
+    window.localStorage?.setItem('nyxih.trade.categoryNotes', JSON.stringify(state.categoryNotes));
+    window.localStorage?.setItem('nyxih.trade.folderShares', JSON.stringify(state.folderShares));
   } catch {
     /* storage is optional */
   }
@@ -428,6 +483,14 @@ function categoryFolderId(category) {
 
 function categoriesInFolder(folderId) {
   return categoryNames().filter((category) => categoryFolderId(category) === folderId);
+}
+
+/** A category determines its folder; folderId carries searches with no category. */
+function savedFolderId(item) {
+  if (!item) return '';
+  const category = savedDisplayCategory(item);
+  if (category !== 'Uncategorized') return categoryFolderId(category);
+  return validFolderId(item.folderId) ? item.folderId : '';
 }
 
 function rootCategories() {
@@ -472,12 +535,15 @@ async function applyCategoryChange(from, to) {
     return false;
   }
   const fromFolderId = state.categoryFolders[from];
+  const fromNote = state.categoryNotes[from] || '';
   state.categories = state.categories.filter((name) => name !== from);
   if (to && to !== 'Uncategorized' && !state.categories.includes(to)) state.categories.push(to);
   if (to && to !== 'Uncategorized' && fromFolderId && !state.categoryFolders[to]) {
     state.categoryFolders[to] = fromFolderId;
   }
   delete state.categoryFolders[from];
+  delete state.categoryNotes[from];
+  if (to && to !== 'Uncategorized' && fromNote) state.categoryNotes[to] = fromNote;
   saveCategories();
   saveFolderState();
   await refreshSaved();
@@ -2521,11 +2587,16 @@ function openSavedItemMenu(anchor, item) {
   closeStatGroupMenu();
   closeCategoryMoveMenu();
   const noteLabel = String(item.note || '').trim() ? 'Open Note' : 'Add Note';
+  const shared = sharedFolderForItem(item);
   savedItemMenu.innerHTML = `
     <div class="saved-item-menu-head">${esc(item.name)}</div>
     <button class="saved-menu-item" type="button" role="menuitem" data-saved-action="update" title="Save the current filters into this search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></svg>
       <span>Update</span>
+    </button>
+    <button class="saved-menu-item" type="button" role="menuitem" data-saved-action="move" title="Move to a folder or category">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M10 13h7M14 10l3 3-3 3" /></svg>
+      <span>Move to folder…</span>
     </button>
     <button class="saved-menu-item" type="button" role="menuitem" data-saved-action="rename">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z" /><path d="m13.5 7.5 3 3" /></svg>
@@ -2535,6 +2606,10 @@ function openSavedItemMenu(anchor, item) {
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l3 3v13H5z" /><path d="M8 10h7M8 14h5" /></svg>
       <span>${noteLabel}</span>
     </button>
+    ${shared ? `<button class="saved-menu-item" type="button" role="menuitem" data-saved-action="shared" title="Shared folder actions">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="19" r="2.5" /><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5" /></svg>
+      <span>${shared.share.editToken ? 'Share folder…' : 'Update from shared link'}</span>
+    </button>` : ''}
     <button class="saved-menu-item is-danger" type="button" role="menuitem" data-saved-action="delete">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13" /><path d="M10 11v6M14 11v6" /></svg>
       <span>Delete</span>
@@ -2558,11 +2633,16 @@ function openSavedItemMenu(anchor, item) {
       const action = button.dataset.savedAction;
       closeSavedItemMenu();
       if (action === 'update') void updateSavedSearch(item);
+      else if (action === 'move') openSavedMoveDialog(item.id);
       else if (action === 'rename') openSavedRenameDialog(item.id);
       else if (action === 'note') {
         void window.nyxih.tradeSearchNoteOpen?.(item.id).then((result) => {
           if (result?.ok === false) note('Could not open note.');
         });
+      }
+      else if (action === 'shared') {
+        const sharedInfo = sharedFolderForItem(item);
+        if (sharedInfo) openFolderShareDialog(sharedInfo.folderId);
       }
       else if (action === 'delete') void deleteSavedSearch(item);
     });
@@ -2696,6 +2776,10 @@ function renderSaved() {
     savedFolderTitle.textContent = folder.name;
     savedFolderTitle.title = folder.name;
   }
+  const folderNote = String(folder?.note || '').trim();
+  savedFolderNote.textContent = folderNote;
+  savedFolderNote.title = folderNote;
+  savedFolderNote.hidden = !folderNote;
   const folderDeleteButton = document.getElementById('folder-delete');
   if (folderDeleteButton) {
     folderDeleteButton.dataset.armed = '';
@@ -2704,7 +2788,9 @@ function renderSaved() {
   }
   const groups = new Map();
   for (const category of state.categories) groups.set(category, []);
+  const viewingFolderId = folder ? folder.id : '';
   for (const item of state.saved) {
+    if (savedFolderId(item) !== viewingFolderId) continue;
     const category = String(item.category || '').trim() || 'Uncategorized';
     if (!groups.has(category)) groups.set(category, []);
     groups.get(category).push(item);
@@ -2716,7 +2802,7 @@ function renderSaved() {
       ordered.push(category);
     }
   }
-  if (!folder) ordered.push('Uncategorized');
+  if (!folder || groups.has('Uncategorized')) ordered.push('Uncategorized');
   const visibleOrdered = ordered.filter((category) => groups.has(category));
   const folderRows = folder
     ? ''
@@ -2739,6 +2825,7 @@ function renderSaved() {
   }
   const html = visibleOrdered.map((category) => {
     const items = groups.get(category);
+    const categoryNote = category === 'Uncategorized' ? '' : String(state.categoryNotes[category] || '').trim();
     const collapsed = state.collapsedCategories.has(category);
     const rows = items.map((item) => {
       const color = item.color || '#c9ccd1';
@@ -2765,6 +2852,9 @@ function renderSaved() {
           <span class="saved-group-count">${items.length}</span>
         </button>
         ${category === 'Uncategorized' ? '' : `<span class="saved-group-actions">
+          <button class="saved-group-action${categoryNote ? ' has-note' : ''}" data-category-note="${esc(category)}" type="button" title="${categoryNote ? 'Open category note' : 'Add category note'}" aria-label="${categoryNote ? 'Open' : 'Add'} note for ${esc(category)}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l3 3v13H5z" /><path d="M8 10h7M8 14h5" /></svg>
+          </button>
           <button class="saved-group-action" data-category-rename="${esc(category)}" type="button" title="Rename category" aria-label="Rename ${esc(category)}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z" /><path d="m13.5 7.5 3 3" /></svg>
           </button>
@@ -2776,6 +2866,7 @@ function renderSaved() {
           </button>
         </span>`}
       </div>
+      ${categoryNote ? `<div class="saved-category-note" title="${esc(categoryNote)}">${esc(categoryNote)}</div>` : ''}
       ${collapsed ? '' : `<div class="saved-group-items">${rows || '<div class="saved-empty">No saved searches in this category.</div>'}</div>`}
     </div>`;
   }).join('');
@@ -2867,6 +2958,12 @@ function renderSaved() {
       startCategoryRename(button.dataset.categoryRename);
     });
   });
+  savedList.querySelectorAll('[data-category-note]').forEach((button) => {
+    button.addEventListener('click', (event) => {
+      event.stopPropagation();
+      openSavedNoteDialog('category', button.dataset.categoryNote, button.dataset.categoryNote);
+    });
+  });
   savedList.querySelectorAll('[data-category-move]').forEach((button) => {
     button.addEventListener('click', (event) => {
       event.stopPropagation();
@@ -2944,24 +3041,37 @@ async function moveSavedItem(id, target = {}) {
   if (fromIndex < 0) return;
   const [item] = items.splice(fromIndex, 1);
   let targetDisplay = 'Uncategorized';
+  let targetFolderId = '';
   let insertAt = items.length;
 
   if (target.targetId) {
     const targetItem = items.find((entry) => entry.id === target.targetId);
     if (!targetItem) return;
     targetDisplay = savedDisplayCategory(targetItem);
+    targetFolderId = savedFolderId(targetItem);
     const targetIndex = items.indexOf(targetItem);
     insertAt = targetIndex + (target.after ? 1 : 0);
   } else {
     targetDisplay = target.category || 'Uncategorized';
-    const lastIndex = items.findLastIndex((entry) => savedDisplayCategory(entry) === targetDisplay);
+    targetFolderId = targetDisplay === 'Uncategorized'
+      ? (validFolderId(target.folderId) ? target.folderId : '')
+      : categoryFolderId(targetDisplay);
+    const lastIndex = items.findLastIndex((entry) =>
+      savedDisplayCategory(entry) === targetDisplay &&
+      (targetDisplay !== 'Uncategorized' || savedFolderId(entry) === targetFolderId)
+    );
     insertAt = lastIndex >= 0 ? lastIndex + 1 : items.length;
   }
 
   item.category = targetDisplay === 'Uncategorized' ? '' : targetDisplay;
+  item.folderId = targetDisplay === 'Uncategorized' ? targetFolderId : '';
   items.splice(Math.max(0, Math.min(insertAt, items.length)), 0, item);
   const result = await window.nyxih.tradeSearchArrange({
-    items: items.map((entry) => ({ id: entry.id, category: entry.category || '' }))
+    items: items.map((entry) => ({
+      id: entry.id,
+      category: entry.category || '',
+      folderId: entry.folderId || ''
+    }))
   });
   if (!result?.ok) {
     note('Could not move saved search.');
@@ -2975,6 +3085,409 @@ async function moveSavedItem(id, target = {}) {
   }
   renderSaved();
   note(target.targetId ? 'Saved searches reordered.' : 'Saved search moved.');
+}
+
+/* ---------------- saved-search folders, notes and share snapshots ---------------- */
+
+function openSavedNoteDialog(kind, id, title) {
+  if (!['folder', 'category'].includes(kind) || !id) return;
+  let current = '';
+  if (kind === 'folder') current = folderById(id)?.note || '';
+  else current = state.categoryNotes[id] || '';
+  savedNoteState = { kind, id };
+  savedNoteTitle.textContent = `${kind === 'folder' ? 'Folder' : 'Category'} note — ${title || id}`;
+  savedNoteText.value = current;
+  savedNoteDialog.hidden = false;
+  savedNoteText.focus();
+  savedNoteText.setSelectionRange(savedNoteText.value.length, savedNoteText.value.length);
+}
+
+function closeSavedNoteDialog() {
+  savedNoteDialog.hidden = true;
+  savedNoteState = null;
+}
+
+function saveSavedNoteDialog() {
+  if (!savedNoteState) return;
+  const { kind, id } = savedNoteState;
+  const value = savedNoteText.value.trim().slice(0, 1000);
+  if (kind === 'folder') {
+    const folder = folderById(id);
+    if (!folder) {
+      closeSavedNoteDialog();
+      return;
+    }
+    folder.note = value;
+  } else {
+    if (value) state.categoryNotes[id] = value;
+    else delete state.categoryNotes[id];
+  }
+  saveFolderState();
+  closeSavedNoteDialog();
+  renderSaved();
+  note('Note saved.');
+}
+
+function renderSavedMoveCategories(desired = '') {
+  const folderId = validFolderId(savedMoveFolder.value) ? savedMoveFolder.value : '';
+  const categories = saveCategoriesForFolder(folderId);
+  savedMoveCategory.innerHTML = '<option value="">Uncategorized</option>' +
+    categories.map((category) => `<option value="${esc(category)}">${esc(category)}</option>`).join('');
+  savedMoveCategory.value = categories.includes(desired) ? desired : '';
+}
+
+function openSavedMoveDialog(id) {
+  const item = state.saved.find((entry) => entry.id === id);
+  if (!item) return;
+  savedMoveState = { id };
+  savedMoveFolder.innerHTML = '<option value="">No folder</option>' +
+    state.folders.map((folder) => `<option value="${esc(folder.id)}">${esc(folder.name)}</option>`).join('');
+  savedMoveFolder.value = savedFolderId(item);
+  renderSavedMoveCategories(item.category || '');
+  savedMoveDialog.hidden = false;
+}
+
+function closeSavedMoveDialog() {
+  savedMoveDialog.hidden = true;
+  savedMoveState = null;
+}
+
+async function confirmSavedMoveDialog() {
+  if (!savedMoveState) return;
+  const { id } = savedMoveState;
+  const folderId = validFolderId(savedMoveFolder.value) ? savedMoveFolder.value : '';
+  const category = savedMoveCategory.value.trim();
+  const result = await window.nyxih.tradeSearchUpdate({ id, category, folderId });
+  if (!result?.ok) {
+    note('Could not move saved search.');
+    return;
+  }
+  const folder = folderById(folderId);
+  closeSavedMoveDialog();
+  await refreshSaved();
+  note(folder ? `Saved search moved to ${folder.name}.` : 'Saved search moved.');
+}
+
+function safeShareText(value, max) {
+  return String(value == null ? '' : value).trim().slice(0, max);
+}
+
+function buildFolderSharePayload(folderId) {
+  const folder = folderById(folderId);
+  if (!folder) return null;
+  const categories = categoriesInFolder(folderId).map((name) => ({
+    name,
+    note: safeShareText(state.categoryNotes[name], 1000)
+  }));
+  const searches = state.saved
+    .filter((item) => savedFolderId(item) === folderId)
+    .map((item) => ({
+      name: item.name,
+      category: item.category || '',
+      note: safeShareText(item.note, 1000),
+      icon: safeShareText(item.icon, 2048),
+      color: item.color || '#c9ccd1',
+      game: item.game === 'poe1' ? 'poe1' : 'poe2',
+      league: safeShareText(item.league, 80),
+      state: JSON.parse(JSON.stringify(item.state || {}))
+    }));
+  return {
+    kind: 'nyxih.trade.folder',
+    version: 1,
+    folder: { name: safeShareText(folder.name, 60), note: safeShareText(folder.note, 1000) },
+    categories,
+    searches
+  };
+}
+
+function normalizeSharedSnapshot(input) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
+  if (input.kind !== 'nyxih.trade.folder' || Number(input.version) !== 1) return null;
+  const folderName = safeShareText(input.folder?.name, 60);
+  if (!folderName || !Array.isArray(input.categories) || !Array.isArray(input.searches)) return null;
+  if (input.categories.length > 100 || input.searches.length > 300) return null;
+  const categories = [];
+  const categoryNamesLower = new Set();
+  for (const entry of input.categories) {
+    if (!entry || typeof entry !== 'object') return null;
+    const name = safeShareText(entry.name, 60);
+    if (!name || name.toLowerCase() === 'uncategorized' || categoryNamesLower.has(name.toLowerCase())) return null;
+    categoryNamesLower.add(name.toLowerCase());
+    categories.push({ name, note: safeShareText(entry.note, 1000) });
+  }
+  const searches = [];
+  const searchNames = new Set();
+  for (const entry of input.searches) {
+    if (!entry || typeof entry !== 'object' || !entry.state || typeof entry.state !== 'object' || Array.isArray(entry.state)) return null;
+    const name = safeShareText(entry.name, 100);
+    const category = safeShareText(entry.category, 60);
+    if (!name || searchNames.has(name.toLowerCase())) return null;
+    if (category && !categoryNamesLower.has(category.toLowerCase())) return null;
+    searchNames.add(name.toLowerCase());
+    searches.push({
+      name,
+      category,
+      note: safeShareText(entry.note, 1000),
+      icon: safeShareText(entry.icon, 2048),
+      color: /^#[0-9a-f]{6}$/i.test(String(entry.color || '')) ? entry.color : '#c9ccd1',
+      game: entry.game === 'poe1' ? 'poe1' : 'poe2',
+      league: safeShareText(entry.league, 80),
+      state: JSON.parse(JSON.stringify(entry.state))
+    });
+  }
+  return {
+    kind: 'nyxih.trade.folder',
+    version: 1,
+    folder: { name: folderName, note: safeShareText(input.folder?.note, 1000) },
+    categories,
+    searches
+  };
+}
+
+function uniqueShareName(base, taken, max) {
+  let candidate = String(base || '').slice(0, max);
+  let number = 2;
+  while (taken.has(candidate.toLowerCase())) {
+    const suffix = ` (${number})`;
+    candidate = `${String(base || '').slice(0, max - suffix.length)}${suffix}`;
+    number += 1;
+  }
+  taken.add(candidate.toLowerCase());
+  return candidate;
+}
+
+function mappedSharedSearches(snapshot, folderId, { takenFolders, takenCategories, takenSearches }) {
+  const folderName = uniqueShareName(snapshot.folder.name, takenFolders, 60);
+  const categoryMap = new Map();
+  const categoryNotes = {};
+  for (const category of snapshot.categories) {
+    const name = uniqueShareName(category.name, takenCategories, 60);
+    categoryMap.set(category.name.toLowerCase(), name);
+    if (category.note) categoryNotes[name] = category.note;
+  }
+  const items = snapshot.searches.map((search) => ({
+    name: uniqueShareName(search.name, takenSearches, 100),
+    category: search.category ? categoryMap.get(search.category.toLowerCase()) || '' : '',
+    folderId: search.category ? '' : folderId,
+    note: search.note,
+    icon: search.icon,
+    color: search.color,
+    game: search.game,
+    league: search.league,
+    state: search.state
+  }));
+  return { folderName, categoryMap, categoryNotes, items };
+}
+
+async function importSharedSnapshot(snapshotInput, shareInfo) {
+  const snapshot = normalizeSharedSnapshot(snapshotInput);
+  if (!snapshot) throw new Error('That link does not contain a valid Nyxih saved folder.');
+  const folderId = newFolderId();
+  const mapped = mappedSharedSearches(snapshot, folderId, {
+    takenFolders: new Set(state.folders.map((folder) => folder.name.toLowerCase())),
+    takenCategories: new Set(categoryNames().map((name) => name.toLowerCase())),
+    takenSearches: new Set(state.saved.map((item) => String(item.name || '').toLowerCase()))
+  });
+  const result = await window.nyxih.tradeSearchImportShared({ items: mapped.items, removeIds: [] });
+  if (!result?.ok) throw new Error('Could not add the shared folder to saved searches.');
+  state.folders.push({ id: folderId, name: mapped.folderName, note: snapshot.folder.note });
+  for (const [oldName, newName] of mapped.categoryMap) {
+    state.categories.push(newName);
+    state.categoryFolders[newName] = folderId;
+  }
+  Object.assign(state.categoryNotes, mapped.categoryNotes);
+  state.folderShares[folderId] = {
+    url: shareInfo.url,
+    id: shareInfo.id,
+    editToken: '',
+    updatedAt: shareInfo.updatedAt || ''
+  };
+  state.currentFolderId = folderId;
+  saveCategories();
+  saveFolderState();
+  await refreshSaved();
+  return { folderId, name: mapped.folderName, count: mapped.items.length };
+}
+
+async function resyncSharedFolder(folderId) {
+  const folder = folderById(folderId);
+  const share = state.folderShares[folderId];
+  if (!folder || !share) throw new Error('This folder has no shared link to update from.');
+  const result = await window.nyxih.tradeSearchShareFetch(share.url);
+  if (!result?.ok) throw new Error(result?.error?.message || 'Could not download the shared folder.');
+  const snapshot = normalizeSharedSnapshot(result.payload);
+  if (!snapshot) throw new Error('The creator shared an invalid saved folder.');
+  const oldCategories = categoriesInFolder(folderId);
+  const oldCategorySet = new Set(oldCategories);
+  const oldItems = state.saved.filter((item) => savedFolderId(item) === folderId);
+  const mapped = mappedSharedSearches(snapshot, folderId, {
+    takenFolders: new Set(state.folders.filter((entry) => entry.id !== folderId).map((entry) => entry.name.toLowerCase())),
+    takenCategories: new Set(categoryNames().filter((name) => !oldCategorySet.has(name)).map((name) => name.toLowerCase())),
+    takenSearches: new Set(state.saved.filter((item) => savedFolderId(item) !== folderId).map((item) => item.name.toLowerCase()))
+  });
+  const imported = await window.nyxih.tradeSearchImportShared({
+    items: mapped.items,
+    removeIds: oldItems.map((item) => item.id)
+  });
+  if (!imported?.ok) throw new Error('Could not replace this local folder with the shared update.');
+  state.categories = state.categories.filter((name) => !oldCategorySet.has(name));
+  for (const name of oldCategories) {
+    delete state.categoryFolders[name];
+    delete state.categoryNotes[name];
+  }
+  for (const [oldName, newName] of mapped.categoryMap) {
+    state.categories.push(newName);
+    state.categoryFolders[newName] = folderId;
+  }
+  Object.assign(state.categoryNotes, mapped.categoryNotes);
+  folder.name = mapped.folderName;
+  folder.note = snapshot.folder.note;
+  share.updatedAt = result.updatedAt || '';
+  if (state.selectedSavedId && oldItems.some((item) => item.id === state.selectedSavedId)) {
+    state.selectedSavedId = null;
+  }
+  saveCategories();
+  saveFolderState();
+  await refreshSaved();
+  renderSaved();
+  return { folderId, name: mapped.folderName, count: mapped.items.length };
+}
+
+function sharedFolderForItem(item) {
+  const folderId = savedFolderId(item);
+  return folderId && state.folderShares[folderId] ? { folderId, share: state.folderShares[folderId] } : null;
+}
+
+function refreshFolderShareDialog() {
+  if (!folderShareState) return;
+  const folder = folderById(folderShareState.folderId);
+  if (!folder) {
+    closeFolderShareDialog();
+    return;
+  }
+  const share = state.folderShares[folder.id] || null;
+  folderShareTitle.textContent = `Share “${folder.name}”`;
+  folderShareUrl.value = share?.url || '';
+  folderShareCopy.disabled = !share;
+  folderShareDialog.dataset.folderId = folder.id;
+  if (!share) {
+    folderShareHelp.textContent = 'Create a public Cloudflare link to this folder. Anyone who pastes it into Add shared folder gets their own editable copy, including folder/category/search notes.';
+    folderShareAction.textContent = 'Create share link';
+  } else if (share.editToken) {
+    folderShareHelp.textContent = 'This is your shared link. Update shared link pushes your latest folder structure, searches and notes. Recipients can then use Update from link.';
+    folderShareAction.textContent = 'Update shared link';
+  } else {
+    folderShareHelp.textContent = 'This folder was added from a shared link. Update from link downloads the creator’s latest version and replaces local changes in this folder.';
+    folderShareAction.textContent = 'Update from link';
+  }
+  folderShareAction.disabled = Boolean(folderShareState.busy);
+}
+
+function openFolderShareDialog(folderId) {
+  if (!folderById(folderId)) return;
+  folderShareState = { folderId, busy: false };
+  folderShareStatus.textContent = '';
+  folderShareStatus.classList.remove('is-error');
+  refreshFolderShareDialog();
+  folderShareDialog.hidden = false;
+}
+
+function closeFolderShareDialog() {
+  folderShareDialog.hidden = true;
+  folderShareState = null;
+}
+
+async function runFolderShareAction() {
+  if (!folderShareState || folderShareState.busy) return;
+  const folder = folderById(folderShareState.folderId);
+  if (!folder) return;
+  const share = state.folderShares[folder.id] || null;
+  folderShareStatus.classList.remove('is-error');
+  folderShareState.busy = true;
+  folderShareAction.disabled = true;
+  try {
+    if (!share) {
+      folderShareStatus.textContent = 'Uploading folder to Cloudflare…';
+      const created = await window.nyxih.tradeSearchShareCreate(buildFolderSharePayload(folder.id));
+      if (!created?.ok) throw new Error(created?.error?.message || 'Could not create the share link.');
+      state.folderShares[folder.id] = {
+        url: created.url,
+        id: created.id,
+        editToken: created.editToken,
+        updatedAt: created.updatedAt || new Date().toISOString()
+      };
+      saveFolderState();
+      folderShareStatus.textContent = 'Share link created. Copy it and send it to anyone.';
+      note('Share link created.');
+    } else if (share.editToken) {
+      folderShareStatus.textContent = 'Updating shared link…';
+      const updated = await window.nyxih.tradeSearchShareUpdate({
+        link: share.url,
+        editToken: share.editToken,
+        payload: buildFolderSharePayload(folder.id)
+      });
+      if (!updated?.ok) throw new Error(updated?.error?.message || 'Could not update the share link.');
+      share.updatedAt = updated.updatedAt || new Date().toISOString();
+      saveFolderState();
+      folderShareStatus.textContent = 'Shared link updated. Recipients can use Update from link to get your changes.';
+      note('Shared link updated.');
+    } else {
+      if (!window.confirm('Update this folder from its shared link? Local changes in this folder will be replaced by the creator’s latest version.')) {
+        return;
+      }
+      folderShareStatus.textContent = 'Downloading latest shared folder…';
+      const synced = await resyncSharedFolder(folder.id);
+      folderShareStatus.textContent = `Folder updated from shared link — ${synced.count} search${synced.count === 1 ? '' : 'es'}.`;
+      note('Shared folder updated.');
+    }
+  } catch (error) {
+    folderShareStatus.textContent = String(error?.message || 'Saved-folder share failed.').replace(/^Error invoking remote method '[^']+':\s*(?:Error:\s*)?/i, '');
+    folderShareStatus.classList.add('is-error');
+  } finally {
+    folderShareState.busy = false;
+    if (folderShareState) refreshFolderShareDialog();
+  }
+}
+
+function openShareImportDialog() {
+  shareImportUrl.value = '';
+  shareImportStatus.textContent = '';
+  shareImportStatus.classList.remove('is-error');
+  shareImportConfirm.disabled = false;
+  shareImportDialog.hidden = false;
+  shareImportUrl.focus();
+}
+
+function closeShareImportDialog() {
+  shareImportDialog.hidden = true;
+}
+
+async function confirmAddSharedFolder() {
+  const url = shareImportUrl.value.trim();
+  if (!url) {
+    shareImportStatus.textContent = 'Paste a shared-folder link first.';
+    shareImportStatus.classList.add('is-error');
+    shareImportUrl.focus();
+    return;
+  }
+  shareImportConfirm.disabled = true;
+  shareImportStatus.classList.remove('is-error');
+  shareImportStatus.textContent = 'Downloading shared folder from Cloudflare…';
+  try {
+    const fetched = await window.nyxih.tradeSearchShareFetch(url);
+    if (!fetched?.ok) throw new Error(fetched?.error?.message || 'Could not download that shared folder.');
+    const added = await importSharedSnapshot(fetched.payload, {
+      url,
+      id: fetched.id,
+      updatedAt: fetched.updatedAt || ''
+    });
+    closeShareImportDialog();
+    note(`Added shared folder “${added.name}” — ${added.count} search${added.count === 1 ? '' : 'es'}.`);
+  } catch (error) {
+    shareImportStatus.textContent = String(error?.message || 'Could not add the shared folder.').replace(/^Error invoking remote method '[^']+':\s*(?:Error:\s*)?/i, '');
+    shareImportStatus.classList.add('is-error');
+    shareImportConfirm.disabled = false;
+  }
 }
 
 async function loadLeagues(game = state.game) {
@@ -3028,25 +3541,36 @@ function renderSaveColors() {
   });
 }
 
+function saveCategoriesForFolder(folderId) {
+  return categoryNames().filter((category) =>
+    folderId ? categoryFolderId(category) === folderId : !categoryFolderId(category)
+  );
+}
+
+function renderSaveCategoryOptions(desired = '') {
+  const folderId = validFolderId(saveDialogFolder.value) ? saveDialogFolder.value : '';
+  const categories = saveCategoriesForFolder(folderId);
+  saveDialogCategory.innerHTML = '<option value="">Uncategorized</option>' +
+    categories.map((category) => `<option value="${esc(category)}">${esc(category)}</option>`).join('');
+  const value = categories.includes(desired) ? desired : '';
+  saveDialogCategory.value = value;
+  if (saveDialogCategory.dataset.nyxihSelect === '1') saveDialogCategory._nyxihSync?.();
+  else enhanceSelect(saveDialogCategory);
+}
+
 async function openSaveDialog() {
   await loadIconChoices();
   state.saveDraft.color = state.saveDraft.color || '#c9ccd1';
   state.saveDraft.icon = state.lastListings.find((listing) => listing.icon)?.icon || '';
   saveDialogName.value = document.getElementById('save-name')?.value.trim() || '';
-  const categories = categoryNames();
-  saveDialogCategory.innerHTML = '<option value="">Uncategorized</option>' +
-    categories.map((category) => `<option value="${esc(category)}">${esc(category)}</option>`).join('');
+  saveDialogFolder.innerHTML = '<option value="">No folder</option>' +
+    state.folders.map((folder) => `<option value="${esc(folder.id)}">${esc(folder.name)}</option>`).join('');
   const selected = state.saved.find((item) => item.id === state.selectedSavedId);
-  const desiredCategory = selected?.category || state.lastCategory || '';
-  if (desiredCategory && !categories.includes(desiredCategory)) {
-    const option = document.createElement('option');
-    option.value = desiredCategory;
-    option.textContent = desiredCategory;
-    saveDialogCategory.appendChild(option);
-  }
-  saveDialogCategory.value = desiredCategory;
-  if (saveDialogCategory.dataset.nyxihSelect === '1') saveDialogCategory._nyxihSync?.();
-  else enhanceSelect(saveDialogCategory);
+  const desiredFolder = selected ? savedFolderId(selected) : (validFolderId(state.currentFolderId) ? state.currentFolderId : '');
+  saveDialogFolder.value = validFolderId(desiredFolder) ? desiredFolder : '';
+  if (saveDialogFolder.dataset.nyxihSelect === '1') saveDialogFolder._nyxihSync?.();
+  else enhanceSelect(saveDialogFolder);
+  renderSaveCategoryOptions(selected?.category || state.lastCategory || '');
   document.getElementById('save-category-new').hidden = true;
   renderSaveIcons();
   renderSaveColors();
@@ -3070,6 +3594,7 @@ async function confirmSaveDialog() {
     icon: state.saveDraft.icon,
     color: state.saveDraft.color,
     category: saveDialogCategory.value.trim(),
+    folderId: validFolderId(saveDialogFolder.value) ? saveDialogFolder.value : '',
     state: payloadState()
   });
   if (!result?.ok) {
@@ -3078,6 +3603,7 @@ async function confirmSaveDialog() {
   }
   state.selectedSavedId = result.item?.id || null;
   state.lastCategory = saveDialogCategory.value.trim();
+  state.saveDraft.folderId = saveDialogFolder.value;
   saveDialogCategory._nyxihSync?.();
   const savedName = document.getElementById('save-name');
   if (savedName) savedName.value = name;
@@ -3734,6 +4260,15 @@ function showNewFolder() {
 document.getElementById('manage-categories').addEventListener('click', showNewCategory);
 document.getElementById('folder-new-category').addEventListener('click', showNewCategory);
 document.getElementById('new-folder').addEventListener('click', showNewFolder);
+document.getElementById('import-shared-folder').addEventListener('click', openShareImportDialog);
+document.getElementById('folder-share').addEventListener('click', () => {
+  const folder = currentFolder();
+  if (folder) openFolderShareDialog(folder.id);
+});
+document.getElementById('folder-note').addEventListener('click', () => {
+  const folder = currentFolder();
+  if (folder) openSavedNoteDialog('folder', folder.id, folder.name);
+});
 document.getElementById('saved-new-category-cancel').addEventListener('click', () => {
   savedNewCategory.hidden = true;
 });
@@ -3778,7 +4313,7 @@ document.getElementById('saved-new-folder-add').addEventListener('click', () => 
     savedNewFolderName.focus();
     return;
   }
-  state.folders.push({ id: newFolderId(), name });
+  state.folders.push({ id: newFolderId(), name, note: '' });
   saveFolderState();
   savedNewFolder.hidden = true;
   renderSaved();
@@ -3852,11 +4387,59 @@ document.getElementById('folder-delete').addEventListener('click', () => {
     if (folderId === folder.id) delete state.categoryFolders[category];
   }
   state.folders = state.folders.filter((entry) => entry.id !== folder.id);
+  delete state.folderShares[folder.id];
   state.currentFolderId = '';
   saveFolderState();
   closeSavedForms();
   renderSaved();
   note('Folder deleted. Its categories are now at the top level.');
+});
+
+document.getElementById('saved-move-close').addEventListener('click', closeSavedMoveDialog);
+document.getElementById('saved-move-cancel').addEventListener('click', closeSavedMoveDialog);
+document.getElementById('saved-move-save').addEventListener('click', () => void confirmSavedMoveDialog());
+savedMoveFolder.addEventListener('change', () => renderSavedMoveCategories(''));
+savedMoveDialog.addEventListener('mousedown', (event) => {
+  if (event.target === savedMoveDialog) closeSavedMoveDialog();
+});
+
+document.getElementById('saved-note-close').addEventListener('click', closeSavedNoteDialog);
+document.getElementById('saved-note-cancel').addEventListener('click', closeSavedNoteDialog);
+document.getElementById('saved-note-save').addEventListener('click', saveSavedNoteDialog);
+savedNoteDialog.addEventListener('mousedown', (event) => {
+  if (event.target === savedNoteDialog) closeSavedNoteDialog();
+});
+
+document.getElementById('share-import-close').addEventListener('click', closeShareImportDialog);
+document.getElementById('share-import-cancel').addEventListener('click', closeShareImportDialog);
+shareImportConfirm.addEventListener('click', () => void confirmAddSharedFolder());
+shareImportUrl.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    void confirmAddSharedFolder();
+  }
+});
+shareImportDialog.addEventListener('mousedown', (event) => {
+  if (event.target === shareImportDialog) closeShareImportDialog();
+});
+
+document.getElementById('folder-share-close').addEventListener('click', closeFolderShareDialog);
+document.getElementById('folder-share-cancel').addEventListener('click', closeFolderShareDialog);
+folderShareAction.addEventListener('click', () => void runFolderShareAction());
+folderShareCopy.addEventListener('click', async () => {
+  if (!folderShareUrl.value) return;
+  try {
+    await window.nyxih.libraryCopy(folderShareUrl.value);
+    folderShareStatus.classList.remove('is-error');
+    folderShareStatus.textContent = 'Share link copied.';
+  } catch {
+    folderShareUrl.focus();
+    folderShareUrl.select();
+    folderShareStatus.textContent = 'Could not copy automatically — the link is selected, press Ctrl+C.';
+  }
+});
+folderShareDialog.addEventListener('mousedown', (event) => {
+  if (event.target === folderShareDialog) closeFolderShareDialog();
 });
 document.getElementById('saved-edit-close').addEventListener('click', closeSavedEditDialog);
 document.getElementById('saved-edit-cancel').addEventListener('click', closeSavedEditDialog);
@@ -3905,6 +4488,14 @@ savedList.addEventListener('dragstart', (event) => {
 });
 savedList.addEventListener('dragover', (event) => {
   if (!state.draggingSavedId) return;
+  const folderRow = event.target.closest?.('.saved-folder-row[data-open-folder]');
+  if (folderRow) {
+    clearSavedDropIndicators();
+    event.preventDefault();
+    if (event.dataTransfer) event.dataTransfer.dropEffect = 'move';
+    folderRow.classList.add('is-drop-target');
+    return;
+  }
   const group = event.target.closest?.('.saved-group');
   if (!group) return;
   const row = event.target.closest?.('.saved-item');
@@ -3921,6 +4512,15 @@ savedList.addEventListener('dragover', (event) => {
 savedList.addEventListener('drop', (event) => {
   const draggedId = state.draggingSavedId;
   if (!draggedId) return;
+  const folderRow = event.target.closest?.('.saved-folder-row[data-open-folder]');
+  if (folderRow) {
+    event.preventDefault();
+    clearSavedDropIndicators();
+    state.draggingSavedId = null;
+    savedList.querySelectorAll('.is-dragging').forEach((node) => node.classList.remove('is-dragging'));
+    void moveSavedItem(draggedId, { folderId: folderRow.dataset.openFolder, category: 'Uncategorized' });
+    return;
+  }
   const group = event.target.closest?.('.saved-group');
   if (!group) return;
   event.preventDefault();
@@ -3934,7 +4534,12 @@ savedList.addEventListener('drop', (event) => {
       after: savedDropAfter(row, event.clientY)
     });
   } else if (!row) {
-    void moveSavedItem(draggedId, { category: group.dataset.groupCategory || 'Uncategorized' });
+    const targetCategory = group.dataset.groupCategory || 'Uncategorized';
+    const viewingFolder = currentFolder();
+    void moveSavedItem(draggedId, {
+      category: targetCategory,
+      folderId: targetCategory === 'Uncategorized' ? (viewingFolder?.id || '') : categoryFolderId(targetCategory)
+    });
   }
 });
 savedList.addEventListener('dragend', () => {
@@ -3969,6 +4574,10 @@ categoryDialogNew.addEventListener('keydown', (event) => {
 document.getElementById('save-dialog-close').addEventListener('click', closeSaveDialog);
 document.getElementById('save-dialog-cancel').addEventListener('click', closeSaveDialog);
 document.getElementById('save-dialog-confirm').addEventListener('click', confirmSaveDialog);
+saveDialogFolder.addEventListener('change', () => {
+  renderSaveCategoryOptions('');
+  saveDialogFolder._nyxihSync?.();
+});
 const newCategoryRow = document.getElementById('save-category-new');
 const newCategoryName = document.getElementById('save-new-category-name');
 document.getElementById('save-new-category').addEventListener('click', () => {
@@ -3985,18 +4594,17 @@ document.getElementById('save-new-category-add').addEventListener('click', () =>
     newCategoryName.focus();
     return;
   }
-  let option = [...saveDialogCategory.options].find((entry) => entry.value === name);
-  if (!option) {
-    option = document.createElement('option');
-    option.value = name;
-    option.textContent = name;
-    saveDialogCategory.appendChild(option);
+  if (name === 'Uncategorized' || categoryNames().some((category) => category.toLowerCase() === name.toLowerCase())) {
+    note('A category with that name already exists.');
+    newCategoryName.focus();
+    return;
   }
-  if (!state.categories.includes(name)) {
-    state.categories.push(name);
-    saveCategories();
-  }
-  saveDialogCategory.value = name;
+  const folderId = validFolderId(saveDialogFolder.value) ? saveDialogFolder.value : '';
+  state.categories.push(name);
+  if (folderId) state.categoryFolders[name] = folderId;
+  saveCategories();
+  saveFolderState();
+  renderSaveCategoryOptions(name);
   saveDialogCategory._nyxihSync?.();
   newCategoryRow.hidden = true;
 });

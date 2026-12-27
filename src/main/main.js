@@ -122,6 +122,7 @@ const { toggleSearchWindow } = require('./search-window-bounds');
 const { registerIpc } = require('./ipc');
 const { createWarAtlasClient } = require('./war-atlas');
 const searchService = require('./trade/search-service');
+const tradeShares = require('./trade/shares');
 const { warmPriceData, getLeagues, resolveLeague } = require('./trade/client');
 const {
   fetchAccountCharacters,
@@ -161,6 +162,10 @@ const { mergeBeastBulkItems } = require('./services/bulk-beasts');
 const { loadStaticData, loadCurrencyIcons } = require('./trade/items-data');
 
 const SMOKE = process.argv.includes('--smoke');
+// Smoke never contacts Cloudflare for saved-folder sharing: these in-memory
+// records exercise create → link paste → update exactly through the renderer.
+const smokeTradeShares = new Map();
+let smokeTradeShareSequence = 0;
 
 // Inside a packaged app the code lives in a read-only asar, so smoke output has
 // to go somewhere writable. Keeping this working means the shipped binary can be
@@ -272,6 +277,8 @@ let priceWindow = null;
 let regexPaletteWindow = null;
 let rapidBuyWindow = null;
 let rapidBuyState = null;
+let rapidBuyHomePending = false;
+let rapidBuyHomeSmokeAttempts = 0;
 
 // Hidden secondary windows keep a full Chromium renderer alive. Most panels
 // are hidden (not destroyed) when closed so they can reopen quickly; reap them
@@ -3835,6 +3842,46 @@ function closeRapidBuyWindow({ focusGame = true } = {}) {
   }
 }
 
+/**
+ * Rapid Buy's Home button: dismiss the popup and send the game's built-in
+ * /hideout chat command once. runCustomHotkey owns the exact same
+ * focus -> settle -> single sendChatCommand sequence as the custom Hideout
+ * hotkey; focusGame:false avoids a second focus restore before that command.
+ * The pending guard and visibility check keep extra clicks/IPC calls from
+ * queueing another command until the popup is shown again.
+ */
+async function goHomeFromRapidBuy() {
+  if (rapidBuyHomePending) {
+    return { ok: false, reason: 'busy', message: 'Already returning home. Try again in a moment.' };
+  }
+  if (!rapidBuyWindow || rapidBuyWindow.isDestroyed() || !rapidBuyWindow.isVisible()) {
+    return { ok: false, message: 'Rapid Buy is not open.' };
+  }
+  rapidBuyHomePending = true;
+  try {
+    closeRapidBuyWindow({ focusGame: false });
+    syncLensVisibility();
+    applyMiniSurfaces();
+    if (SMOKE) {
+      // The source smoke clicks the real button and preload path, but must not
+      // send focus keystrokes or a real /hideout chat command.
+      rapidBuyHomeSmokeAttempts += 1;
+      return { ok: true, sent: false, smoke: true };
+    }
+    await runCustomHotkey({ name: 'Rapid Buy Home', command: '/hideout' });
+    return { ok: true, sent: true, command: '/hideout' };
+  } catch (error) {
+    return { ok: false, message: error?.message || 'Could not return home.' };
+  } finally {
+    rapidBuyHomePending = false;
+  }
+}
+
+// Registered here (not in ipc.js) because it uses the Rapid Buy window/state
+// above; the channel accepts no renderer payload and is exposed only through
+// the narrow preload allowlist.
+ipcMain.handle('nyxih:rapid-buy:home', () => goHomeFromRapidBuy());
+
 async function openRapidBuyWindow(payload = {}) {
   const listings = Array.isArray(payload.listings) ? payload.listings.slice(0, 20) : [];
   const stats = Array.isArray(payload.stats) ? payload.stats.slice(0, 100) : [];
@@ -6337,6 +6384,56 @@ async function start() {
   tradeSearchDelete: (id) => searchService.deleteSearch(app.getPath('userData'), id),
   tradeSearchUpdate: (payload) => searchService.updateSearch(app.getPath('userData'), payload),
   tradeSearchArrange: (payload) => searchService.arrangeSaved(app.getPath('userData'), payload),
+  tradeSearchImportShared: (payload) => searchService.importSharedSearches(app.getPath('userData'), payload),
+  tradeSearchShareCreate: async (payload) => {
+    if (SMOKE) {
+      smokeTradeShareSequence += 1;
+      const id = `ts_${smokeTradeShareSequence.toString(16).padStart(24, '0')}`;
+      const editToken = (`${smokeTradeShareSequence.toString(16)}` + 'e'.repeat(64)).slice(0, 64);
+      const updatedAt = new Date().toISOString();
+      const stored = JSON.parse(JSON.stringify(payload));
+      const url = `https://services.nyxih.com/s/${id}`;
+      smokeTradeShares.set(id, { payload: stored, editToken, updatedAt, url });
+      return { ok: true, id, url, editToken, updatedAt };
+    }
+    try {
+      return await tradeShares.createShare(payload, { baseUrlValue: servicesBaseUrlPreview() });
+    } catch (error) {
+      return { ok: false, error: { code: error?.code || 'share_failed', message: error?.message || 'Could not create the share link.' } };
+    }
+  },
+  tradeSearchShareFetch: async (link) => {
+    if (SMOKE) {
+      const match = /ts_[a-f0-9]{24}/.exec(String(link || ''));
+      const stored = match ? smokeTradeShares.get(match[0]) : null;
+      if (!stored) return { ok: false, error: { code: 'not_found', message: 'Shared folder was not found.' } };
+      return { ok: true, id: match[0], payload: JSON.parse(JSON.stringify(stored.payload)), updatedAt: stored.updatedAt };
+    }
+    try {
+      return await tradeShares.fetchShare(link);
+    } catch (error) {
+      return { ok: false, error: { code: error?.code || 'share_fetch_failed', message: error?.message || 'Could not download that shared folder.' } };
+    }
+  },
+  tradeSearchShareUpdate: async (payload = {}) => {
+    if (SMOKE) {
+      const match = /ts_[a-f0-9]{24}/.exec(String(payload.link || ''));
+      const id = match?.[0] || '';
+      const stored = smokeTradeShares.get(id);
+      if (!stored) return { ok: false, error: { code: 'not_found', message: 'Shared folder was not found.' } };
+      if (String(payload.editToken || '') !== stored.editToken) {
+        return { ok: false, error: { code: 'forbidden', message: 'Only the creator can update this shared folder.' } };
+      }
+      stored.payload = JSON.parse(JSON.stringify(payload.payload));
+      stored.updatedAt = new Date().toISOString();
+      return { ok: true, id, url: stored.url, updatedAt: stored.updatedAt };
+    }
+    try {
+      return await tradeShares.updateShare(payload);
+    } catch (error) {
+      return { ok: false, error: { code: error?.code || 'share_update_failed', message: error?.message || 'Could not update the shared link.' } };
+    }
+  },
   tradeSearchNoteOpen: (id) => {
     const item = searchService.listSaved(app.getPath('userData')).find((entry) => entry.id === String(id || ''));
     if (!item) return { ok: false, reason: 'missing' };
@@ -6770,6 +6867,8 @@ let regexNarrowOk = false;
   let dividerOk = false;
   let compareRuleOk = false;
   let searchSortOk = false;
+  let searchSavedFoldersOk = false;
+  let searchSavedFoldersShareOk = false;
 let searchCardOk = false;
 let searchTemplatedCardOk = false;
 let searchCardLightOk = false;
@@ -9482,6 +9581,285 @@ let priceTrapOk = false;
       );
       return sorted[0]?.id === 'b' && statId === 'explicit.stat_test';
     })()`);
+
+    // Saved-search folders: create a folder, save into it from the dialog,
+    // add notes to folder/category, then move ordinary searches with both the
+    // later-edit dialog and actual drag/drop events. The button must be large
+    // enough and its magnifier centered.
+    const savedFoldersState = await searchWindow.webContents.executeJavaScript(`(async () => {
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      const stamp = Date.now().toString(36);
+      const debug = {};
+      const folderName = 'Smoke Build ' + stamp;
+      const categoryName = 'Smoke Gear ' + stamp;
+      const searchName = 'Smoke Gear search ' + stamp;
+      document.getElementById('new-folder').click();
+      document.getElementById('saved-new-folder-name').value = folderName;
+      document.getElementById('saved-new-folder-add').click();
+      const folder = state.folders.find((entry) => entry.name === folderName);
+      debug.folderCreated = Boolean(folder);
+
+      await openSaveDialog();
+      document.getElementById('save-dialog-name').value = searchName;
+      document.getElementById('save-dialog-folder').value = folder.id;
+      document.getElementById('save-dialog-folder').dispatchEvent(new Event('change', { bubbles: true }));
+      document.getElementById('save-new-category').click();
+      document.getElementById('save-new-category-name').value = categoryName;
+      document.getElementById('save-new-category-add').click();
+      debug.dialogSelection = saveDialogFolder.value === folder.id && saveDialogCategory.value === categoryName;
+      await confirmSaveDialog();
+      await wait(60);
+      const item = state.saved.find((entry) => entry.name === searchName);
+      debug.savedInFolder = Boolean(item && savedFolderId(item) === folder.id && item.category === categoryName);
+      debug.hiddenAtRoot = !document.querySelector('[data-saved-row="' + (item && item.id) + '"]');
+
+      state.currentFolderId = folder.id;
+      renderSaved();
+      await wait(30);
+      debug.visibleInFolder = Boolean(item && document.querySelector('[data-saved-row="' + item.id + '"]'));
+      const run = item ? document.querySelector('[data-saved-run="' + item.id + '"]') : null;
+      const rr = run && run.getBoundingClientRect();
+      const sr = run && run.querySelector('svg').getBoundingClientRect();
+      debug.runSize = rr ? [Math.round(rr.width), Math.round(rr.height)] : [0, 0];
+      debug.runCenterDelta = rr && sr
+        ? [
+            Math.round(((sr.left + sr.width / 2) - (rr.left + rr.width / 2)) * 100) / 100,
+            Math.round(((sr.top + sr.height / 2) - (rr.top + rr.height / 2)) * 100) / 100
+          ]
+        : null;
+      debug.runCentered = Boolean(
+        rr && sr &&
+        Math.abs((sr.left + sr.width / 2) - (rr.left + rr.width / 2)) <= 1.1 &&
+        Math.abs((sr.top + sr.height / 2) - (rr.top + rr.height / 2)) <= 1.1 &&
+        rr.width >= 28 && rr.height >= 28 &&
+        ['inline-flex', 'flex'].includes(getComputedStyle(run).display)
+      );
+
+      document.getElementById('folder-note').click();
+      savedNoteText.value = 'Folder note ' + stamp;
+      document.getElementById('saved-note-save').click();
+      const categoryNoteButton = [...document.querySelectorAll('[data-category-note]')]
+        .find((button) => button.dataset.categoryNote === categoryName);
+      categoryNoteButton && categoryNoteButton.click();
+      savedNoteText.value = 'Category note ' + stamp;
+      document.getElementById('saved-note-save').click();
+      debug.folderNote = folderById(folder.id)?.note === 'Folder note ' + stamp && savedFolderNote.textContent.includes(stamp);
+      debug.categoryNote = state.categoryNotes[categoryName] === 'Category note ' + stamp &&
+        [...document.querySelectorAll('.saved-category-note')].some((el) => el.textContent.includes('Category note ' + stamp));
+
+      const stateForSave = payloadState();
+      const moveTarget = await window.nyxih.tradeSearchSave({ name: 'Smoke Move ' + stamp, state: stateForSave });
+      const dragTarget = await window.nyxih.tradeSearchSave({ name: 'Smoke Drag ' + stamp, state: stateForSave });
+      await refreshSaved();
+      state.currentFolderId = '';
+      renderSaved();
+      await wait(30);
+      document.querySelector('[data-saved-row="' + moveTarget.item.id + '"] [data-saved-menu]').click();
+      const moveMenuChoice = [...document.querySelectorAll('#saved-item-menu [data-saved-action]')]
+        .find((button) => button.dataset.savedAction === 'move');
+      debug.menuHasMove = Boolean(moveMenuChoice);
+      if (moveMenuChoice) moveMenuChoice.click();
+      debug.moveDialogOpen = !savedMoveDialog.hidden;
+      savedMoveFolder.value = folder.id;
+      savedMoveFolder.dispatchEvent(new Event('change', { bubbles: true }));
+      savedMoveCategory.value = categoryName;
+      document.getElementById('saved-move-save').click();
+      for (let attempt = 0; attempt < 80; attempt += 1) {
+        await wait(25);
+        const entry = state.saved.find((candidate) => candidate.id === moveTarget.item.id);
+        if (entry && entry.category === categoryName && savedFolderId(entry) === folder.id) break;
+      }
+      let moved = state.saved.find((candidate) => candidate.id === moveTarget.item.id);
+      debug.menuMove = Boolean(moved && moved.category === categoryName && savedFolderId(moved) === folder.id);
+
+      // Drag the second search onto a closed folder row (moves into the folder
+      // without a category), then inside the folder onto the category group.
+      const dragMain = document.querySelector('[data-saved-row="' + dragTarget.item.id + '"] .saved-item-main');
+      const folderRow = document.querySelector('[data-open-folder="' + folder.id + '"]');
+      let transfer = new DataTransfer();
+      dragMain.dispatchEvent(new DragEvent('dragstart', { bubbles: true, cancelable: true, dataTransfer: transfer }));
+      folderRow.dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: transfer }));
+      folderRow.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: transfer }));
+      dragMain.dispatchEvent(new DragEvent('dragend', { bubbles: true, cancelable: true, dataTransfer: transfer }));
+      for (let attempt = 0; attempt < 80; attempt += 1) {
+        await wait(25);
+        const entry = state.saved.find((candidate) => candidate.id === dragTarget.item.id);
+        if (entry && !entry.category && savedFolderId(entry) === folder.id) break;
+      }
+      let dragged = state.saved.find((candidate) => candidate.id === dragTarget.item.id);
+      debug.dragToFolder = Boolean(dragged && !dragged.category && savedFolderId(dragged) === folder.id);
+      state.currentFolderId = folder.id;
+      renderSaved();
+      await wait(30);
+      const categoryGroup = [...document.querySelectorAll('.saved-group')]
+        .find((group) => group.dataset.groupCategory === categoryName);
+      const dragMainAgain = document.querySelector('[data-saved-row="' + dragTarget.item.id + '"] .saved-item-main');
+      transfer = new DataTransfer();
+      dragMainAgain.dispatchEvent(new DragEvent('dragstart', { bubbles: true, cancelable: true, dataTransfer: transfer }));
+      categoryGroup.querySelector('.saved-group-head').dispatchEvent(
+        new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: transfer })
+      );
+      categoryGroup.querySelector('.saved-group-head').dispatchEvent(
+        new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: transfer })
+      );
+      dragMainAgain.dispatchEvent(new DragEvent('dragend', { bubbles: true, cancelable: true, dataTransfer: transfer }));
+      for (let attempt = 0; attempt < 80; attempt += 1) {
+        await wait(25);
+        const entry = state.saved.find((candidate) => candidate.id === dragTarget.item.id);
+        if (entry && entry.category === categoryName) break;
+      }
+      dragged = state.saved.find((candidate) => candidate.id === dragTarget.item.id);
+      debug.dragToCategory = Boolean(dragged && dragged.category === categoryName && savedFolderId(dragged) === folder.id);
+      debug.folderId = folder.id;
+      debug.categoryName = categoryName;
+      debug.searchName = searchName;
+      debug.stamp = stamp;
+      debug.ok = Boolean(
+        debug.folderCreated && debug.dialogSelection && debug.savedInFolder && debug.hiddenAtRoot &&
+        debug.visibleInFolder && debug.runCentered && debug.folderNote && debug.categoryNote &&
+        debug.menuHasMove && debug.moveDialogOpen && debug.menuMove && debug.dragToFolder && debug.dragToCategory
+      );
+      return debug;
+    })()`);
+    searchSavedFoldersOk = Boolean(savedFoldersState.ok);
+    if (!searchSavedFoldersOk) console.log('SMOKE_SAVED_FOLDERS ' + JSON.stringify(savedFoldersState, null, 2));
+    await capture(searchWindow, 'saved-folders');
+
+    // Shared folders: creator upload gets a link; folder/category/search notes
+    // travel with it; importing makes an editable local copy; creator republish
+    // changes the same link; recipient's explicit Update replaces local edits.
+    const savedFolderShareState = await searchWindow.webContents.executeJavaScript(`(async () => {
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      const originalFolderId = ${JSON.stringify(savedFoldersState.folderId)};
+      const categoryName = ${JSON.stringify(savedFoldersState.categoryName)};
+      const stamp = ${JSON.stringify(savedFoldersState.stamp)};
+      const debug = {};
+      let folder = folderById(originalFolderId);
+      let originalSearch = state.saved.find((entry) => savedFolderId(entry) === originalFolderId);
+      state.currentFolderId = originalFolderId;
+      renderSaved();
+      await wait(30);
+      document.getElementById('folder-share').click();
+      debug.dialogOpen = !folderShareDialog.hidden && folderShareTitle.textContent.includes(folder.name);
+      document.getElementById('folder-share-action').click();
+      for (let attempt = 0; attempt < 120; attempt += 1) {
+        await wait(25);
+        if (state.folderShares[originalFolderId]) break;
+      }
+      let share = state.folderShares[originalFolderId];
+      debug.created = Boolean(share && /^https:\\/\\/services\\.nyxih\\.com\\/s\\/ts_[a-f0-9]{24}$/.test(share.url) && share.editToken.length === 64);
+      debug.shareUrlShown = Boolean(share && folderShareUrl.value === share.url && !folderShareCopy.disabled);
+      let fetched = share ? await window.nyxih.tradeSearchShareFetch(share.url) : null;
+      debug.initialSnapshot = Boolean(
+        fetched && fetched.ok && fetched.payload.folder.name === folder.name &&
+        fetched.payload.folder.note === 'Folder note ' + stamp &&
+        fetched.payload.categories[0].note === 'Category note ' + stamp &&
+        fetched.payload.searches[0].note === '' && fetched.payload.searches.length === 3
+      );
+
+      // Creator changes all three note kinds and republishes the same link.
+      folder.note = 'Creator note ' + stamp + ' v2';
+      state.categoryNotes[categoryName] = 'Creator category ' + stamp + ' v2';
+      saveFolderState();
+      await window.nyxih.tradeSearchUpdate({ id: originalSearch.id, note: 'Creator search ' + stamp + ' v2' });
+      await refreshSaved();
+      folder = folderById(originalFolderId);
+      renderSaved();
+      await wait(25);
+      await runFolderShareAction();
+      for (let attempt = 0; attempt < 120; attempt += 1) {
+        fetched = await window.nyxih.tradeSearchShareFetch(share.url);
+        if (fetched.payload?.folder?.note === 'Creator note ' + stamp + ' v2') break;
+        await wait(25);
+      }
+      debug.creatorUpdated = Boolean(
+        fetched?.payload?.folder?.note === 'Creator note ' + stamp + ' v2' &&
+        fetched.payload.categories[0].note === 'Creator category ' + stamp + ' v2' &&
+        fetched.payload.searches.some((entry) => entry.note === 'Creator search ' + stamp + ' v2') &&
+        state.folderShares[originalFolderId].url === share.url
+      );
+      closeFolderShareDialog();
+
+      // Recipient pastes the link: a new editable folder + searches are added.
+      openShareImportDialog();
+      shareImportUrl.value = share.url;
+      await confirmAddSharedFolder();
+      await wait(50);
+      const importedFolder = state.folders.find((entry) =>
+        entry.id !== originalFolderId &&
+        state.folderShares[entry.id]?.url === share.url
+      );
+      debug.imported = Boolean(importedFolder && state.currentFolderId === importedFolder.id);
+      debug.noEditKey = Boolean(importedFolder && state.folderShares[importedFolder.id].editToken === '');
+      const importedCategory = importedFolder ? categoriesInFolder(importedFolder.id)[0] : '';
+      let importedSearch = importedFolder
+        ? state.saved.find((entry) => savedFolderId(entry) === importedFolder.id)
+        : null;
+      debug.notesCopied = Boolean(
+        importedFolder && importedFolder.note === 'Creator note ' + stamp + ' v2' &&
+        state.categoryNotes[importedCategory] === 'Creator category ' + stamp + ' v2' &&
+        importedSearch && importedSearch.note === 'Creator search ' + stamp + ' v2'
+      );
+      debug.importedEditable = Boolean(importedSearch && importedSearch.name !== originalSearch.name);
+      if (importedSearch) {
+        await window.nyxih.tradeSearchUpdate({ id: importedSearch.id, name: 'Recipient own ' + stamp });
+        await refreshSaved();
+      }
+      debug.localEditSaved = state.saved.some((entry) => entry.name === 'Recipient own ' + stamp);
+
+      // Creator publishes a final change to the same link.
+      folder = folderById(originalFolderId);
+      folder.note = 'Creator final note';
+      state.categoryNotes[categoryName] = 'Creator final category';
+      saveFolderState();
+      await window.nyxih.tradeSearchUpdate({ id: originalSearch.id, note: 'Creator search final' });
+      await refreshSaved();
+      state.currentFolderId = originalFolderId;
+      renderSaved();
+      openFolderShareDialog(originalFolderId);
+      await runFolderShareAction();
+      for (let attempt = 0; attempt < 120; attempt += 1) {
+        fetched = await window.nyxih.tradeSearchShareFetch(share.url);
+        if (fetched.payload?.folder?.note === 'Creator final note') break;
+        await wait(25);
+      }
+
+      // Recipient explicitly updates: latest structure/notes replace their copy.
+      state.currentFolderId = importedFolder.id;
+      renderSaved();
+      openFolderShareDialog(importedFolder.id);
+      const previousConfirm = window.confirm;
+      window.confirm = () => true;
+      await runFolderShareAction();
+      window.confirm = previousConfirm;
+      await wait(40);
+      const afterFolder = folderById(importedFolder.id);
+      const afterCategory = categoriesInFolder(importedFolder.id)[0];
+      const afterSearch = state.saved.find((entry) => savedFolderId(entry) === importedFolder.id);
+      debug.recipientUpdated = Boolean(
+        afterFolder && afterFolder.note === 'Creator final note' &&
+        state.categoryNotes[afterCategory] === 'Creator final category' &&
+        afterSearch && afterSearch.note === 'Creator search final'
+      );
+      debug.localEditReplaced = !state.saved.some((entry) => entry.name === 'Recipient own ' + stamp);
+      debug.originalKept = Boolean(
+        folderById(originalFolderId)?.note === 'Creator final note' &&
+        state.saved.some((entry) => entry.id === originalSearch.id && entry.note === 'Creator search final')
+      );
+      debug.status = folderShareStatus.textContent;
+      debug.updatedTimestamp = Boolean(state.folderShares[importedFolder.id].updatedAt);
+      debug.ok = Boolean(
+        debug.dialogOpen && debug.created && debug.shareUrlShown && debug.initialSnapshot &&
+        debug.creatorUpdated && debug.imported && debug.noEditKey && debug.notesCopied &&
+        debug.importedEditable && debug.localEditSaved && debug.recipientUpdated &&
+        debug.localEditReplaced && debug.originalKept && debug.updatedTimestamp
+      );
+      closeFolderShareDialog();
+      return debug;
+    })()`);
+    searchSavedFoldersShareOk = Boolean(savedFolderShareState.ok);
+    if (!searchSavedFoldersShareOk) console.log('SMOKE_SAVED_FOLDER_SHARE ' + JSON.stringify(savedFolderShareState, null, 2));
+
     searchCardOk = await searchWindow.webContents.executeJavaScript(`(async () => {
       const sortCalls = [];
       window.serverSortByKey = async (key) => { sortCalls.push(key); return false; };
@@ -10101,7 +10479,26 @@ let priceTrapOk = false;
             .map((node) => node.textContent.trim())
             .filter(Boolean),
           regexPresent: Boolean(document.querySelector('.rb-row .rb-highlight')?.dataset.rbRegex),
-          disabledTravel: document.querySelectorAll('.rb-travel:disabled').length
+          disabledTravel: document.querySelectorAll('.rb-travel:disabled').length,
+          statusText: document.getElementById('rb-sub')?.textContent.trim() || '',
+          statusRole: document.getElementById('rb-sub')?.getAttribute('role') || '',
+          statusHeight: Math.round(document.getElementById('rb-sub')?.getBoundingClientRect().height || 0),
+          homeBeforeRefresh: (() => {
+            const ids = [...document.querySelectorAll('.rb-head-actions button')].map((node) => node.id);
+            const home = ids.indexOf('rb-home');
+            return home >= 0 && ids[home + 1] === 'rb-refresh';
+          })(),
+          headerFits: (() => {
+            const title = document.querySelector('.rb-title');
+            const actions = document.querySelector('.rb-head-actions');
+            const head = document.querySelector('.rb-head');
+            return Boolean(
+              title && actions && head &&
+              title.scrollWidth <= title.clientWidth + 1 &&
+              title.getBoundingClientRect().right <= actions.getBoundingClientRect().left + 0.5 &&
+              actions.getBoundingClientRect().right <= head.getBoundingClientRect().right + 0.5
+            );
+          })()
         })`)
       : { rows: 0 };
     rapidBuySmokeOk =
@@ -10114,11 +10511,41 @@ let priceTrapOk = false;
       rapidState.headerLabels.includes('Close Rapid Buy') &&
       rapidState.visibleButtonText.length === 0 &&
       rapidState.regexPresent &&
-      rapidState.disabledTravel === 1;
+      rapidState.disabledTravel === 1 &&
+      rapidState.statusText.length > 0 &&
+      !/Search:/i.test(rapidState.statusText) &&
+      !rapidState.statusText.includes('Smoke Rapid Buy') &&
+      rapidState.statusRole === 'status' &&
+      rapidState.statusHeight > 0 &&
+      rapidState.homeBeforeRefresh &&
+      rapidState.headerFits === true;
     if (rapidBuyWindow && !rapidBuyWindow.isDestroyed()) {
       await capture(rapidBuyWindow, 'rapid-buy');
     }
     console.log('SMOKE_RAPID_BUY', rapidState);
+    // Exercise the real Home click through the renderer/preload IPC. SMOKE
+    // short-circuits the native focus/chat input in main and counts the one
+    // /hideout dispatch instead, so no game input is sent by the smoke.
+    rapidBuyHomeSmokeAttempts = 0;
+    const rapidHomeClicked = rapidBuyWindow && !rapidBuyWindow.isDestroyed()
+      ? await rapidBuyWindow.webContents.executeJavaScript(
+          "(() => { const button = document.getElementById('rb-home'); if (!button) return false; button.click(); return true; })()"
+        )
+      : false;
+    let rapidHomeHidden = false;
+    for (let attempt = 0; attempt < 40 && !rapidHomeHidden; attempt += 1) {
+      rapidHomeHidden =
+        !rapidBuyWindow || rapidBuyWindow.isDestroyed() || !rapidBuyWindow.isVisible();
+      if (!rapidHomeHidden) await wait(25);
+    }
+    if (!rapidHomeClicked || !rapidHomeHidden || rapidBuyHomeSmokeAttempts !== 1) {
+      rapidBuySmokeOk = false;
+    }
+    console.log('SMOKE_RAPID_BUY_HOME', {
+      clicked: rapidHomeClicked,
+      hidden: rapidHomeHidden,
+      attempts: rapidBuyHomeSmokeAttempts
+    });
     closeRapidBuyWindow({ focusGame: false });
     await wait(200);
 
@@ -13135,6 +13562,8 @@ let priceTrapOk = false;
       brandLogosOk,
       dividerOk,
       searchSortOk,
+      searchSavedFoldersOk,
+      searchSavedFoldersShareOk,
       searchCardOk,
       searchTemplatedCardOk,
       searchCardLightOk,
@@ -13221,6 +13650,8 @@ let priceTrapOk = false;
     if (!hotkeyRegistrationOk) throw new Error('new guide/timer hotkeys were not registered');
     if (!stopwatchPageOk) throw new Error('Stopwatch sub-view inside Companion did not render');
     if (!searchSortOk) throw new Error('trade search sorting helpers failed to load');
+    if (!searchSavedFoldersOk) throw new Error('saved-search folder save/notes/move/drag-drop or enlarged centered search button failed');
+    if (!searchSavedFoldersShareOk) throw new Error('saved-folder create/link import/creator update/recipient resync failed');
     if (!searchCardOk) throw new Error('trade search listing cards did not render in the GGG-style layout');
     if (!searchTemplatedCardOk) throw new Error('Trade Search left templated property placeholders, a usage hint, or misplaced Corruption/flavour on the Lavianga listing');
     if (!searchCardLightOk) throw new Error('trade search card colours changed with the light theme');
@@ -13230,7 +13661,7 @@ let priceTrapOk = false;
     if (!searchBuildsGameImportOk) throw new Error('Builds import did not switch the already-open Trade Search to the imported game');
     if (!warAtlasOk) throw new Error('War Atlas window did not render its map and ranking');
     if (!buildsSmokeOk) throw new Error('Builds window did not import a PoB2 build and render its presets, gear, gems, tree summary or notes');
-    if (!rapidBuySmokeOk) throw new Error('Rapid Buy window did not render its icon-only list, highlight regex or disabled travel row');
+    if (!rapidBuySmokeOk) throw new Error('Rapid Buy window did not render its live status strip, Home button, icon-only list, highlight regex or disabled travel row');
     if (!searchHoverOk) throw new Error('trade search mod hover changed the card layout');
     if (!searchFeedbackOk) throw new Error('trade search activity feedback did not render');
     if (!accountViewOk) throw new Error('Companion GGG account view is missing the top-bar character label, Refresh/Log out, character dropdown or Locate Client.txt');

@@ -539,6 +539,10 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:trade-search:delete', (_event, id) => ctx.tradeSearchDelete?.(id) || false);
   ipcMain.handle('nyxih:trade-search:update', (_event, payload) => ctx.tradeSearchUpdate?.(payload || {}) || { ok: false });
   ipcMain.handle('nyxih:trade-search:arrange', (_event, payload) => ctx.tradeSearchArrange?.(payload || {}) || { ok: false });
+  ipcMain.handle('nyxih:trade-search:import-shared', (_event, payload) => ctx.tradeSearchImportShared?.(payload || {}) || { ok: false });
+  ipcMain.handle('nyxih:trade-search:share-create', (_event, payload) => ctx.tradeSearchShareCreate?.(payload) || { ok: false });
+  ipcMain.handle('nyxih:trade-search:share-fetch', (_event, link) => ctx.tradeSearchShareFetch?.(String(link || '')) || { ok: false });
+  ipcMain.handle('nyxih:trade-search:share-update', (_event, payload) => ctx.tradeSearchShareUpdate?.(payload || {}) || { ok: false });
   ipcMain.handle('nyxih:trade-search:note-open', (_event, id) => ctx.tradeSearchNoteOpen?.(id) || { ok: false });
   ipcMain.handle('nyxih:trade-search:note-save', (_event, payload) => ctx.tradeSearchNoteSave?.(payload || {}) || { ok: false });
   ipcMain.handle('nyxih:trade-search:category', (_event, payload) => ctx.tradeSearchSetCategory?.(payload) || { ok: false });

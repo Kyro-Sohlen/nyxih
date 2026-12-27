@@ -22,6 +22,9 @@
           <span class="rb-count" id="rb-count"></span>
         </div>
         <div class="rb-head-actions">
+          <button class="rb-icon-btn" id="rb-home" type="button" title="Return Home to Hideout (closes Rapid Buy)" aria-label="Return Home to Hideout">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10.5V20h13v-9.5" /><path d="M10 20v-5h4v5" /></svg>
+          </button>
           <button class="rb-icon-btn" id="rb-refresh" type="button" title="Refresh listings (rerun search)" aria-label="Refresh listings">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 8.5A8 8 0 1 0 20 15" /><path d="M19.5 3.5v5h-5" /></svg>
           </button>
@@ -33,8 +36,7 @@
           </button>
         </div>
       </header>
-      <div class="rb-sub" id="rb-sub"></div>
-      <div class="rb-status" id="rb-status" role="status" aria-live="polite" hidden></div>
+      <div class="rb-sub" id="rb-sub" role="status" aria-live="polite" aria-atomic="true"></div>
       <main class="rb-list" id="rb-list" aria-label="Found listings"></main>
     </div>
     <script src="./js/rapid-buy-regex.js"></script>

@@ -2927,11 +2927,14 @@ function defaultEnabledIds(grouped, item = {}, limit = 4) {
     .sort((a, b) => b.score - a.score);
 
   const chosen = scored.slice(0, limit).filter((entry) => entry.score >= 0.45).map((entry) => entry.id);
-  if (chosen.length) return chosen;
+  if (chosen.length) return withCharmSlotDefaults(chosen, grouped);
   // A valid item must never open with every stat unchecked merely because its
   // unusual/Time-Lost wording is absent from the archetype weight table.
   // Fall back to the top-ranked parsed stats, never to an empty selection.
-  return scored.slice(0, Math.min(limit, scored.length)).map((entry) => entry.id);
+  return withCharmSlotDefaults(
+    scored.slice(0, Math.min(limit, scored.length)).map((entry) => entry.id),
+    grouped
+  );
 }
 
 /**
@@ -3037,7 +3040,7 @@ function selectRareDefaultIds(
   if (/jewel|flask|charm|relic/i.test(String(item.itemClass || ''))) {
     for (const id of grouped.map(groupKey)) selected.add(id);
   }
-  return [...selected];
+  return withCharmSlotDefaults([...selected], grouped);
 }
 
 /** Unique-window default: the same exact filter rules as rares, but when the
@@ -3056,7 +3059,7 @@ function selectUniqueDefaultIds(grouped, item = {}, { isBaseImplicit = () => fal
             !((group.mods || []).length && (group.mods || []).every((mod) => mod.type === 'implicit'))
         )
       : grouped;
-    if (visible.length <= 3) return visible.map(groupKey);
+    if (visible.length <= 3) return withCharmSlotDefaults(visible.map(groupKey), grouped);
     const selected = new Set(
       selectRareDefaultIds(visible, item, { isBaseImplicit, includeImplicit: false })
     );
@@ -3090,9 +3093,9 @@ function selectUniqueDefaultIds(grouped, item = {}, { isBaseImplicit = () => fal
         else selected.add(key);
       }
     }
-    return [...selected];
+    return withCharmSlotDefaults([...selected], grouped);
   }
-  if (grouped.length <= 3) return grouped.map(groupKey);
+  if (grouped.length <= 3) return withCharmSlotDefaults(grouped.map(groupKey), grouped);
   return selectRareDefaultIds(grouped, item, { isBaseImplicit, includeImplicit: true });
 }
 
@@ -3165,9 +3168,9 @@ function selectPoe2PseudoDefaultIds(grouped, item = {}) {
     (item.rarity === 'unique' || item.rarity === 'relic') &&
     grouped.length <= 3
   ) {
-    return grouped.map(groupKey);
+    return withCharmSlotDefaults(grouped.map(groupKey), grouped);
   }
-  return [...selected];
+  return withCharmSlotDefaults([...selected], grouped);
 }
 
 /**
@@ -3180,19 +3183,25 @@ function selectPoe2ExactDefaultIds(grouped, item = {}, { category = '' } = {}) {
   const flaskItem =
     /^flask\.(?!charm$)/.test(category) ||
     (/flask/i.test(String(item.itemClass || '')) && !/charm/i.test(String(item.itemClass || '')));
-  if (flaskItem) return grouped.map(groupKey);
+  if (flaskItem) return withCharmSlotDefaults(grouped.map(groupKey), grouped);
   if (item.unidentified && item.rarity === 'unique') {
-    return grouped
-      .filter((group) => (group.mods || []).length && (group.mods || []).every((mod) => mod.type === 'implicit'))
-      .map(groupKey);
+    return withCharmSlotDefaults(
+      grouped
+        .filter((group) => (group.mods || []).length && (group.mods || []).every((mod) => mod.type === 'implicit'))
+        .map(groupKey),
+      grouped
+    );
   }
   if (category === 'map.waystone') {
-    return grouped
-      .filter((group) => group.id === 'pseudo.pseudo_number_of_affix_mods')
-      .map(groupKey);
+    return withCharmSlotDefaults(
+      grouped
+        .filter((group) => group.id === 'pseudo.pseudo_number_of_affix_mods')
+        .map(groupKey),
+      grouped
+    );
   }
   if (category === 'sanctum.relic') {
-    return grouped.map(groupKey);
+    return withCharmSlotDefaults(grouped.map(groupKey), grouped);
   }
   const selected = new Set();
   for (const group of grouped) {
@@ -3236,11 +3245,12 @@ function selectPoe2ExactDefaultIds(grouped, item = {}, { category = '' } = {}) {
     }
     selected.add(groupKey(group));
   }
-  return [...selected];
+  return withCharmSlotDefaults([...selected], grouped);
 }
 
 function ee2Poe2HiddenUniqueGroup(group, item = {}) {
   if (item.rarity !== 'unique') return false;
+  if (isCharmSlotGroup(group)) return false;
   const mods = group.mods || [];
   const tag = group.pseudo
     ? 'pseudo'
@@ -4102,6 +4112,88 @@ function exactLevelRoll(group) {
 }
 
 /**
+ * True for every printed or official Charm Slot grant: "+2 Charm Slots",
+ * "Has +2 Charm Slots", "2 Charm Slot", "Has # Charm Slot" and the
+ * "(Global)" trade template. Other stats that merely mention charms do not
+ * match. Ranges are tolerated so both parsed and raw clipboard text work.
+ */
+function isCharmSlotText(text) {
+  // Remove printed roll ranges before normalizeText strips the minus sign
+  // out of "(1-3)" (which would leave "(##)" and hide the wording).
+  const raw = String(text || '')
+    .replace(/\(\s*-?\d+(?:\.\d+)?\s*[-\u2013]\s*-?\d+(?:\.\d+)?\s*\)/g, '#')
+    .replace(/\(\s*-?\d+(?:\.\d+)?\s*\)/g, '');
+  const normalized = normalizeText(raw)
+    .replace(/^(?:has|grants?)\s+/, '')
+    .replace(/\s*\(global\)\s*$/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return /^#\s+charm\s+slots?$/.test(normalized);
+}
+
+function isCharmSlotGroup(group) {
+  if (!group) return false;
+  if (isCharmSlotText(group.text)) return true;
+  return (Array.isArray(group.mods) ? group.mods : []).some((mod) =>
+    isCharmSlotText(mod?.text)
+  );
+}
+
+/**
+ * Charm Slots are exact price buckets, not a variable roll: +2 and +3 are
+ * different items even when the mod's roll band is 1-3. This is consumed by
+ * filter values, widening, unique fallback and complexity reduction so the
+ * row can never become optional or range-widened.
+ */
+function charmSlotExactRoll(group) {
+  if (!isCharmSlotGroup(group)) return null;
+  const roll = Number(group.roll);
+  return Number.isFinite(roll) ? roll : null;
+}
+
+function isExactPinnedGroup(group) {
+  return charmSlotExactRoll(group) !== null || exactLevelRoll(group) !== null;
+}
+
+function withCharmSlotDefaults(ids, grouped) {
+  const charmIds = (Array.isArray(grouped) ? grouped : [])
+    .filter(isCharmSlotGroup)
+    .map(groupKey);
+  if (!charmIds.length) return ids;
+  return [...new Set([...ids, ...charmIds])];
+}
+
+/**
+ * Canonical official stat id for a PoE2 Charm Slot modifier. Preserve the
+ * source family when the trade table has one (implicit, rune, fractured
+ * global); crafted/desecrated and other explicit-like sources use the
+ * official explicit "Has # Charm Slot" or global template. Layout-provided
+ * stat ids are handled before this fallback in resolveModEntry.
+ */
+function poe2CharmSlotTarget(mod, item = {}) {
+  if (!isCharmSlotText(mod?.text)) return null;
+  const type = String(mod.type || 'explicit');
+  if (type === 'implicit') {
+    return { id: 'implicit.stat_1416292992', text: 'Has # Charm Slot', type: 'implicit' };
+  }
+  if (type === 'rune') {
+    return { id: 'rune.stat_554899692', text: '# Charm Slot (Global)', type: 'rune' };
+  }
+  if (type === 'enchant') return null;
+  const hasWording = /^\s*(?:has|grants?)\b/i.test(String(mod.text || ''));
+  if (type === 'fractured' && !hasWording) {
+    return { id: 'fractured.stat_554899692', text: '# Charm Slot (Global)', type: 'fractured' };
+  }
+  if (hasWording) {
+    const belt = /^belts?$/i.test(String(item.itemClass || '').trim());
+    return belt
+      ? { id: 'explicit.stat_2582079000', text: 'Has # Charm Slot', type: 'explicit' }
+      : { id: 'explicit.stat_1416292992', text: 'Has # Charm Slot', type: 'explicit' };
+  }
+  return { id: 'explicit.stat_554899692', text: '# Charm Slot (Global)', type: 'explicit' };
+}
+
+/**
  * A Tier-1 (or better) explicit roll is a distinct price bucket even when the
  * printed value sits at the low end of its range. Use that exact printed value
  * as the default minimum, never the usual 2%/10%/5% headroom.
@@ -4232,6 +4324,9 @@ function uniqueHighRollExactValue(group, item = {}) {
 }
 
 function groupMin(group, item, mins, margin, rangeMin) {
+  if (!group) return null;
+  const charmSlot = charmSlotExactRoll(group);
+  if (charmSlot !== null) return charmSlot;
   if (group.text && !/#/.test(String(group.text)) && !(item?.game === 'poe2' && (group.roll || group.bounds))) return null;
   if (group.optionOnly) return null;
   const override = mins && mins[groupKey(group)];
@@ -4375,6 +4470,8 @@ function groupMin(group, item, mins, margin, rangeMin) {
  */
 function groupMax(group, maxs = {}, item = {}, { rangeMin = false } = {}) {
   if (!group) return null;
+  const charmSlot = charmSlotExactRoll(group);
+  if (charmSlot !== null) return charmSlot;
   if (group.text && !/#/.test(String(group.text)) && !(item?.game === 'poe2' && (group.roll || group.bounds))) return null;
   if (group.optionOnly) return null;
   const key = groupKey(group);
@@ -4409,16 +4506,17 @@ function groupMax(group, maxs = {}, item = {}, { rangeMin = false } = {}) {
  * least significant mods → base/category market.
  */
 function widenSteps(item, active) {
-  const exact = active.filter((group) => exactLevelRoll(group) !== null);
-  const others = active.filter((group) => exactLevelRoll(group) === null);
+  const exact = active.filter((group) => isExactPinnedGroup(group));
+  const others = active.filter((group) => !isExactPinnedGroup(group));
   const keep = (count) => {
   const ids = new Set(others.slice(0, count).map(groupKey));
-  return active.filter((group) => exactLevelRoll(group) !== null || ids.has(groupKey(group)));
+  return active.filter((group) => isExactPinnedGroup(group) || ids.has(groupKey(group)));
   };
   const ranged = active.some((group) => group.bounds);
   // First (default) pass: at most 5% below the item's rolls. Later steps are
   // user-driven widening and can use the wider margins.
   const steps = [{ margin: 0.95, mods: active, rangeMin: false }];
+  if (!others.length) return steps;
 
   if (ranged) {
     steps.push({ margin: 0.9, mods: active, rangeMin: true });
@@ -4503,7 +4601,7 @@ function shrinkSpecsForComplexity(specs) {
  */
 function uniqueRelaxationGroups(groups) {
   const isPresence = (group) => Boolean(group.presence) || (!group.roll && !group.bounds);
-  const exact = groups.filter((group) => exactLevelRoll(group) !== null);
+  const exact = groups.filter((group) => isExactPinnedGroup(group));
   const presence = groups.filter(isPresence);
   const numeric = groups.filter((group) => !isPresence(group));
   if (!numeric.length) return [];
@@ -5849,13 +5947,17 @@ function repairUniqueName(item, game, baseName = '') {
  * Normalize a printed implicit line so ranges/variants compare across bases.
  * Shared with the base-grant heuristic below and the price-check matching.
  */
-const baseImplicitKey = (text) =>
-  String(text || '')
+const baseImplicitKey = (text) => {
+  const key = String(text || '')
     .toLowerCase()
     .replace(/\(?-?\d+(?:\.\d+)?\s*[-\u2013]\s*-?\d+(?:\.\d+)?\)?/g, '#')
     .replace(/-?\d+(?:\.\d+)?/g, '#')
     .replace(/[^a-z#]+/g, ' ')
     .trim();
+  // Belts print "2 Charm Slot" while the base data says "Has (1-3) Charm
+  // Slot". They name the same guaranteed implicit.
+  return isCharmSlotText(text) ? '# charm slot' : key;
+};
 
 // A base implicit granted by at least three quarters of the class (every Trap
 // grants Shrapnel Trap, most shields grant Raise Shield/Parry, every belt has
@@ -6874,7 +6976,8 @@ async function priceCheck({
       effective.type === 'implicit' &&
       !effective.statId &&
       !effective.label &&
-      !(baseImplicitText && baseImplicitKey(effective.text) === baseImplicitText)
+      !(baseImplicitText && baseImplicitKey(effective.text) === baseImplicitText) &&
+      !baseImplicitKeys.includes(baseImplicitKey(effective.text))
     ) {
       const runeStat = resolveMod(effective, stats.index, 'rune', {
         preferLocal: preferLocalStat(item.itemClass, effective.text, 'rune', game),
@@ -6919,6 +7022,21 @@ async function priceCheck({
               confidence: 'exact'
             }
       };
+    }
+    if (game === 'poe2') {
+      const charmSlot = poe2CharmSlotTarget(effective, item);
+      if (charmSlot) {
+        const stat = stats.byId.get(charmSlot.id);
+        return {
+          mod: effective,
+          stat: {
+            id: charmSlot.id,
+            text: stat?.text || charmSlot.text,
+            type: stat?.type || charmSlot.type,
+            confidence: 'exact'
+          }
+        };
+      }
     }
     return {
       mod: effective,
@@ -7212,6 +7330,7 @@ async function priceCheck({
       String(item.name || item.tradeName || '').trim()
     );
     grouped = grouped.filter((group) => {
+      if (isCharmSlotGroup(group)) return true;
       if (
         /^mageblood$/i.test(String(item.name || item.tradeName || '').trim()) &&
         /^explicit\.stat_264262054(?:\||$)/.test(String(group.id || ''))
@@ -7267,6 +7386,7 @@ async function priceCheck({
         });
       }
       grouped = grouped.filter((group) => {
+        if (isCharmSlotGroup(group)) return true;
         if (group.id === 'pseudo.pseudo_number_of_affix_mods') return true;
         return (group.mods || []).some((mod) => mod.type === 'desecrated');
       });
@@ -7628,6 +7748,15 @@ async function priceCheck({
   // Map defaults mirror the reference map branch: no explicit/pseudo stat is
   // ticked on first view (Builds Trade's allStats mode keeps every row).
   if (game !== 'poe2' && enabledIds === undefined && isMap && !allStats) defaultIds = [];
+  // Charm Slots are an identity stat: always ticked and exact at the item's
+  // printed count, even if a caller's selection omitted the row or a preset
+  // (base mode, Builds Trade, a small unique window) would not pick it.
+  const charmSlotKeys = new Set(
+    grouped.filter(isCharmSlotGroup).map(groupKey)
+  );
+  if (charmSlotKeys.size) {
+    defaultIds = [...new Set([...defaultIds, ...charmSlotKeys])];
+  }
   const active = grouped.filter((group) => defaultIds.includes(groupKey(group)));
   // Endgame implicits that GGG does not index as stats (tablet mechanic/uses,
   // logbook biome, Inscribed Ultimatum/Trial Coin/Breachstone level lines) are
@@ -7761,7 +7890,7 @@ async function priceCheck({
   const groupSpecsFor = (groups, { margin = attempt.margin, rangeMin = attempt.rangeMin } = {}) =>
     groups.map((group) => {
       const key = groupKey(group);
-      const exact = exactLevelRoll(group);
+      const exact = isExactPinnedGroup(group);
       const exactTabletRoll =
         isTabletItem &&
         !rangeMin &&
@@ -7798,7 +7927,7 @@ async function priceCheck({
         max,
         negated: Boolean(group.negated),
         orIds: group.orIds || null,
-        ...(exact !== null ? { exact: true } : {})
+        ...(exact ? { exact: true } : {})
       };
     });
   const specs = [
@@ -7843,6 +7972,11 @@ async function priceCheck({
       .map((row) => ({ id: row.id, min: row.min, max: row.max })),
     ...groupSpecsFor(attempt.mods)
   ];
+  // Hard-pinned rows must survive every zero-result fallback, not just the
+  // default widening ladder.
+  const charmSlotSpecs = specs.filter((spec) =>
+    charmSlotKeys.has(spec.key || spec.id)
+  );
   // Property/ilvl/socket/heist filters are part of the item's identity even
   // when a unique's roll filters have to widen. Unique fallbacks below keep
   // these base specs instead of dropping to name/base only.
@@ -7861,7 +7995,7 @@ async function priceCheck({
   };
   const uniqueFallbackCandidates = () => {
     const all = attempt.mods || [];
-    const exactGroups = all.filter((group) => exactLevelRoll(group) !== null);
+    const exactGroups = all.filter((group) => isExactPinnedGroup(group));
     const keepExact = (groups) => {
       if (!exactGroups.length) return groups;
       const ids = new Set([...groups, ...exactGroups].map(groupKey));
@@ -7874,20 +8008,19 @@ async function priceCheck({
       const modSpecs = presence
         ? groups.map((group) => {
             const key = groupKey(group);
-            const exact = exactLevelRoll(group);
+            const exact = isExactPinnedGroup(group);
             // Presence-only relaxes numeric rows to no minimum, but +level rows
-            // keep their default/edited minimum and user max, and a corrupted
-            // unique keeps its smart cap (or user max) so the cap survives the
-            // fallback.
-            const keepMax = exact !== null || group.corrupted;
+            // and Charm Slots keep their pinned value, and a corrupted unique
+            // keeps its smart cap (or user max) so the cap survives the fallback.
+            const keepMax = exact || group.corrupted;
             return {
               id: group.id,
               key,
-              min: exact !== null ? groupMin(group, item, mins, 0.9, true) : null,
+              min: exact ? groupMin(group, item, mins, 0.9, true) : null,
               max: keepMax ? groupMax(group, maxs, item, { rangeMin: true }) : null,
               negated: Boolean(group.negated),
               orIds: group.orIds || null,
-              ...(exact !== null ? { exact: true } : {})
+              ...(exact ? { exact: true } : {})
             };
           })
         : groupSpecsFor(groups, { margin: 0.9, rangeMin: true });
@@ -7935,7 +8068,7 @@ async function priceCheck({
     ...grouped.map((group) => {
       const roll = group.roll;
       const signedGroup = game === 'poe2' ? ee2Poe2SignedGroupRoll(group) : null;
-      const exactRoll = exactLevelRoll(group);
+      const exactPinned = isExactPinnedGroup(group);
       // pseudo.* is the trade-site search family. Visually a pseudo label is
       // only truthful when several real modifiers were combined into a total;
       // a single printed stat merely searched through the pseudo family must
@@ -8020,7 +8153,7 @@ async function priceCheck({
                 ? tabletExactRoll
                 : groupMax(group, maxs, item, { rangeMin: attempt.rangeMin })
             : groupMax(group, maxs, item, { rangeMin: attempt.rangeMin }),
-        exact: exactRoll !== null,
+        exact: exactPinned,
         highRoll: highRollExactRoll(group, item) !== null,
         bounds
       };
@@ -8239,11 +8372,18 @@ async function priceCheck({
         complexityReducedFrom = null;
       }
       if (!search) {
-        // Last resort: name/base only (retry once for a transient 502).
+        // Last resort: name/base plus the hard-pinned Charm Slot rows (retry
+        // once for a transient 502).
         for (let attempt = 0; attempt < 2 && !search; attempt += 1) {
           try {
-            search = await runSearch(item, [], league, category, searchOptionsForSpecs([]));
-            appliedSpecs = [];
+            search = await runSearch(
+              item,
+              charmSlotSpecs,
+              league,
+              category,
+              searchOptionsForSpecs(charmSlotSpecs)
+            );
+            appliedSpecs = charmSlotSpecs;
             uniqueStatsRelaxed = true;
           } catch (retryError) {
             if (retryError.code === 'rate-limited') return rateLimitPreview(retryError);
@@ -8281,13 +8421,13 @@ async function priceCheck({
   // market so the item can be priced at all.
   let mapRollsRelaxed = false;
   if (!exactSelection && (search.total || 0) === 0 && isMap && appliedSpecs.length) {
-    search = await runSearch(item, [], league, category, {
-      ...searchOptions,
+    search = await runSearch(item, charmSlotSpecs, league, category, {
+      ...searchOptionsForSpecs(charmSlotSpecs),
       mapBonuses: false
     });
     mapRollsRelaxed = true;
     mapRelaxed = true;
-    appliedSpecs = [];
+    appliedSpecs = charmSlotSpecs;
   }
 
   // A normal/rare base with two Enhancement allocations (Twisted/Distorted
@@ -8349,7 +8489,9 @@ async function priceCheck({
     const isPropertySpec = (spec) =>
       /^(?:weapon\.|armour\.|misc\.|socket\.|heist_|map\.)/.test(String(spec.id || ''));
     const presenceSpecs = appliedSpecs.map((spec) =>
-      isPropertySpec(spec) || (!Number.isFinite(spec.min) && !Number.isFinite(spec.max))
+      isPropertySpec(spec) ||
+      charmSlotKeys.has(spec.key || spec.id) ||
+      (!Number.isFinite(spec.min) && !Number.isFinite(spec.max))
         ? spec
         : { ...spec, min: null, max: null }
     );
@@ -8727,6 +8869,8 @@ module.exports = {
   groupMax,
   isExactLevelRollText,
   exactLevelRoll,
+  isCharmSlotText,
+  charmSlotExactRoll,
   highRollExactRoll,
   shrinkSpecsForComplexity,
   mercenaryMods,

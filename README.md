@@ -75,6 +75,18 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1273
+
+Released 2026-12-27.
+
+- **Charm Slots are always exact.** Any PoE2 item with a `+N Charm Slots` / `Has +N Charm Slots` / `N Charm Slot (Global)` modifier keeps that stat enabled and pinned to the item’s current value (`min = N`, `max = N`), regardless of item class, modifier source, default-filter limits, explicit overrides or widening/fallback steps. Example: Pragmatism with `+2(1-3) Charm Slots` searches **Charm Slots = 2 exactly**.
+- **Saved searches: folders are the main grouping.** The Save Search dialog now has a Folder selector and filters its Category choices to that folder. A search can be saved directly to a folder without a category. Later, use **Move to folder…** in the saved-search menu or drag/drop a search onto a closed folder row or inside a folder’s category.
+- **Notes at every level.** Folders and categories now have notes alongside saved-search notes. Notes are shown in the saved tree and travel with shared folders.
+- **Share folders by Cloudflare link (PoB-link style).** Open a folder → Share. The folder name, categories, searches, icons/colours and all notes are stored as a public read-only snapshot on Nyxih Services (`services.nyxih.com`) and a short link is returned. **Add shared folder** lets anyone paste that link; they receive a normal, editable local copy. No account, permission or sync relationship is required. The link can be copied from the share dialog.
+- **Creator update + recipient resync.** The creator’s folder remembers its link/edit key. **Update shared link** publishes their latest changes to the same link. An imported folder’s **Update from link** (also in a shared search’s menu) downloads the latest snapshot and replaces that folder’s local structure, searches and notes after confirmation. Copies remain fully editable between updates.
+- **Rapid Buy:** removed the static `Search: <league>` label. That strip is now a reserved live status line for Ready/searching/refreshing/sold/travel warnings/highlight results, with stable height. Added a small **Home** button immediately before Refresh: one click hides Rapid Buy and sends the game’s `/hideout` chat command once through the existing explicit custom-command flow. The compact header hides only its decorative lightning icon at narrow widths so the count and four buttons do not overlap.
+- **Backend:** Nyxih Services Worker **0.3.0**, migration `0003_trade_shares.sql` (`trade_shares` table), endpoints `POST /trade-shares`, `GET /s/:id` (or `/trade-shares/:id`), `PUT /trade-shares/:id` with creator edit token (stored hashed) and a 512 KB snapshot cap. Free Cloudflare Worker + D1.
+
 ## Status: 1.0.1272
 
 Released 2026-12-27.

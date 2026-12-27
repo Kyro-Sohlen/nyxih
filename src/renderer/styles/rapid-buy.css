@@ -87,31 +87,21 @@ button { font-family: var(--font); }
 @keyframes rb-spin { to { transform: rotate(360deg); } }
 .rb-sub {
   flex: none;
+  height: 27px;
   overflow: hidden;
   padding: 4px 10px 5px;
   border-bottom: 1px solid var(--stroke);
   color: var(--faint);
   font-size: 13px;
+  line-height: 17px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.rb-sub:empty { display: none; }
-.rb-sub-status {
-  color: var(--muted);
-  font-weight: 500;
-}
-.rb-sub-status.is-success { color: var(--brass-bright); }
-.rb-sub-status.is-error { color: var(--danger); }
-.rb-status {
-  flex: none;
-  padding: 5px 10px;
-  border-bottom: 1px solid var(--stroke);
-  background: var(--well-bg);
-  color: var(--muted);
-  font-size: 13px;
-}
-.rb-status.is-error { color: var(--danger); border-color: var(--danger-line, var(--danger)); }
-.rb-status.is-success { color: var(--brass-bright); }
+.rb-sub.is-info { color: var(--muted); }
+.rb-sub.is-success { color: var(--brass-bright); }
+.rb-sub.is-warning { color: var(--warn); }
+.rb-sub.is-error { color: var(--danger); }
+.rb-sub.is-loading { color: var(--muted); }
 .rb-list {
   display: flex;
   flex: 1;
@@ -222,6 +212,15 @@ button { font-family: var(--font); }
   text-align: center;
 }
 
+@media (max-width: 320px) {
+  /* At the user's compact width the extra Home action must not cover the
+     count/label: drop only the decorative lightning icon and tighten spacing. */
+  .rb-head { gap: 4px; padding: 6px 4px 6px 8px; }
+  .rb-title { gap: 4px; overflow: hidden; }
+  .rb-title-icon { display: none; }
+  .rb-count { flex: none; }
+  .rb-head-actions { gap: 1px; }
+}
 /* At extreme widths the list becomes an icon-only action strip. The two row
    buttons remain visible and centered; name and price simply stop rendering
    once there is no honest room left for them. */
@@ -230,7 +229,6 @@ button { font-family: var(--font); }
   .rb-row { justify-content: center; gap: 0; padding: 3px 4px; }
   .rb-name, .rb-price { display: none; }
   .rb-actions { margin-left: auto; margin-right: auto; }
-  .rb-sub { display: none; }
 }
 @media (max-width: 130px) {
   .rb-head { justify-content: flex-end; padding: 4px 5px; }

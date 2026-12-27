@@ -791,7 +791,7 @@ check(
       client.includes('grouped.map((group) => group.id)') === false &&
       client.includes("item.rarity === 'unique'") &&
       client.includes('function selectUniqueDefaultIds') &&
-      client.includes('if (grouped.length <= 3) return grouped.map(groupKey);') &&
+      client.includes('if (grouped.length <= 3) return withCharmSlotDefaults(grouped.map(groupKey), grouped);') &&
       client.includes('selectUniqueDefaultIds(grouped, item, { isBaseImplicit })') &&
       client.includes('const fixed = () => false;') &&
       client.includes('fixedUnique') === false &&
@@ -811,7 +811,7 @@ check(
       // and stop forcing Twice Corrupted when a corruption implicit is dropped.
       client.includes('function uniqueRelaxationGroups(groups)') &&
       client.includes('const stableNumeric = numeric.filter((group) => !group.choice);') &&
-      client.includes('const exact = groups.filter((group) => exactLevelRoll(group) !== null);') &&
+      client.includes('const exact = groups.filter((group) => isExactPinnedGroup(group));') &&
       client.includes('const ids = new Set([...list, ...exact].map(groupKey));') &&
       client.includes('uniqueStatsRelaxed = true') &&
       client.includes('const uniqueFallbackCandidates = () => {') &&
@@ -1368,7 +1368,7 @@ check(
   read('src/main/trade/client.js').includes('function isExactLevelRollText') &&
     read('src/main/trade/client.js').includes('function exactLevelRoll') &&
     read('src/main/trade/client.js').includes('function shrinkSpecsForComplexity') &&
-    read('src/main/trade/client.js').includes('const exact = active.filter((group) => exactLevelRoll(group) !== null)') &&
+    read('src/main/trade/client.js').includes('const exact = active.filter((group) => isExactPinnedGroup(group))') &&
     read('src/main/trade/client.js').includes('keepExact(groups)') &&
     read('src/main/trade/client.js').includes('function groupMax') &&
     read('src/main/trade/client.js').includes('function corruptedUniqueDefaultMax') &&

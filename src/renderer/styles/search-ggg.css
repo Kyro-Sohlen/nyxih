@@ -206,7 +206,7 @@
 .results-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; flex-wrap: wrap; }
 /* The results header stays in place; only the top stat filters collapse. */
 /* Saved-search row actions: run and the overflow menu. */
-.saved-item-run { margin-right: 0; }
+.saved-item-run { margin-right: 3px; }
 /* Price-checker listing cards reuse the GGG card styles at popup width. */
 /* ---- Price Checker: expanded listing detail in the GGG item-tooltip style ---- */
 .price-detail-ggg {
