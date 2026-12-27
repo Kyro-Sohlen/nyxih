@@ -1,8 +1,6 @@
 export function render() {
   return `<section class="market-menu-view">
     <div class="market-menu-head">
-      <span class="eyebrow">Market</span>
-      <h2>Choose a market tool</h2>
       <p class="muted small">Both open in their own Nyxih window.</p>
     </div>
     <div class="market-menu-grid">

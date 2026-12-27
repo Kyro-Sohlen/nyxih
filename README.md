@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1295
+
+Released 2026-12-27.
+
+- Moved Trade/Regex from individual modifier chips to whole-build actions: Trade waystone, Save waystone regex, Trade tablet, Save tablet regex. Tablet combines mandatory + optional selections. Waystone and Tablet setup separated by a brass section rule. Picker heading uses Nyxih display font.
+- Companion duplicate titles removed on Planning, Services, Market and Custom Hotkeys; their descriptive titles now live in the top bar only, while the explanatory paragraphs remain.
+
 ## Status: 1.0.1294
 
 Released 2026-12-27.

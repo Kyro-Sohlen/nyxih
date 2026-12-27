@@ -1,5 +1,11 @@
 # Changelog
 
+## Release 1.0.1295 — Whole-build Waystone/Tablet actions and single companion titles
+
+- Removed per-chip Trade/Regex. Added group buttons under Waystone and Tablet sections; trade includes all mapped selected modifiers, regex joins unique fragments. Tablet combines mandatory+optional. Disabled empty groups. Added tablet setup divider. Picker h2 uses var(--font-display)/var(--title), not Georgia.
+- TITLES planning/services/market descriptive; removed duplicate eyebrow/h2 in planning renderer, services view, market view, custom hotkeys eyebrow. Paragraphs remain. Focused8/8 pass.
+
+
 ## Release 1.0.1294 — Slim chrome only on real tool windows; overlay titles restored
 
 - Reverted tasks.html slim-window stylesheet/class and removed tasks selectors: Helper guide returns original transparent overlay header without boxed title bar. Also excluded timer/live-popup/regex-palette from slim chrome to respect functional overlays; removed lp-head/timer CSS. Price Check already excluded.

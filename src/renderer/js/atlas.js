@@ -111,35 +111,41 @@ function renderSetupLists() {
     const box = $({ waystoneRolls: 'atlas-waystone-rolls', tabletMust: 'atlas-tablet-must', tabletOptional: 'atlas-tablet-optional' }[field]); box.innerHTML = '';
     if (!s[field]?.length) { box.innerHTML = '<span class="atlas-empty-mods">None added yet</span>'; continue; }
     s[field].forEach((text, index) => {
-      const kind = field === 'waystoneRolls' ? 'waystone' : 'tablet';
-      const token = (POE2_AFFIXES.find((entry) => entry.name === kind)?.tokens || []).find((entry) => entry.name === text || entry.text === text);
-      const tradeId = MODIFIER_TRADE_STATS[kind]?.[text];
       const chip = document.createElement('span'); chip.className = 'atlas-mod-chip';
-      chip.innerHTML = `<span class="atlas-mod">${esc(text)}</span><span class="atlas-chip-actions"><button type="button" class="atlas-mod-action" data-mod-action="trade" ${tradeId ? '' : 'disabled'} title="${tradeId ? 'Open Nyxih Trade Search with this modifier preloaded' : 'GGG has no matching trade stat for this custom wording'}">Trade</button><button type="button" class="atlas-mod-action" data-mod-action="regex" ${token?.regex ? '' : 'disabled'} title="${token?.regex ? 'Save a regex for this modifier in the Nyxih regex library' : 'Pick this modifier from the catalog to generate its regex'}">Regex</button><button type="button" class="atlas-mod-remove" data-mod-action="remove" title="Remove modifier" aria-label="Remove modifier">×</button></span>`;
-      chip.querySelector('[data-mod-action="remove"]').addEventListener('click', () => { const next = setupOf()[field].filter((_, i) => i !== index); saveSetup({ [field]: next }); });
-      chip.querySelector('[data-mod-action="trade"]').addEventListener('click', () => void openModifierTrade(field, text, tradeId));
-      chip.querySelector('[data-mod-action="regex"]').addEventListener('click', () => void saveModifierRegex(field, text, token));
+      chip.innerHTML = `<span class="atlas-mod">${esc(text)}</span><button type="button" title="Remove modifier" aria-label="Remove modifier">×</button>`;
+      chip.querySelector('button').addEventListener('click', () => { const next = setupOf()[field].filter((_, i) => i !== index); saveSetup({ [field]: next }); });
       box.appendChild(chip);
     });
   }
+  for (const kind of ['waystone', 'tablet']) {
+    const mods = kind === 'waystone' ? (s.waystoneRolls || []) : [...(s.tabletMust || []), ...(s.tabletOptional || [])];
+    for (const button of document.querySelectorAll(`[data-atlas-group="${kind}"] button`)) button.disabled = !mods.length;
+  }
 }
-async function openModifierTrade(field, text, statId) {
-  if (!statId) return;
-  const kind = field === 'waystoneRolls' ? 'waystone' : 'tablet';
-  const query = { status: { option: 'available' }, stats: [{ type: 'and', filters: [{ id: statId, disabled: false, hide: false, value: { min: 1 } }] }], type: kind === 'waystone' ? 'Waystone' : 'Precursor Tablet' };
+function atlasBuildMods(kind) {
+  const s = setupOf(), texts = kind === 'waystone' ? (s.waystoneRolls || []) : [...(s.tabletMust || []), ...(s.tabletOptional || [])];
+  const tokens = POE2_AFFIXES.find((entry) => entry.name === kind)?.tokens || [];
+  return texts.map((text) => ({ text, token: tokens.find((entry) => entry.name === text || entry.text === text), statId: MODIFIER_TRADE_STATS[kind]?.[text] }));
+}
+async function openAtlasGroupTrade(kind) {
+  const mods = atlasBuildMods(kind), mapped = mods.filter((m) => m.statId), skipped = mods.length - mapped.length;
+  if (!mapped.length) { toast('No selected modifier has a matching GGG trade stat.'); return; }
+  const query = { status: { option: 'available' }, stats: [{ type: 'and', filters: mapped.map((m) => ({ id: m.statId, disabled: false, hide: false, value: { min: 1 } })) }], type: kind === 'waystone' ? 'Waystone' : 'Precursor Tablet' };
   if (kind === 'waystone' && Number.isFinite(Number(setupOf().waystoneTier)) && Number(setupOf().waystoneTier) > 0) {
     query.filters = { map_filters: { filters: { map_tier: { min: Number(setupOf().waystoneTier), max: Number(setupOf().waystoneTier) } } } };
   }
-  const result = await window.nyxih.openInTrade?.({ kind: 'item', queryBody: { query, sort: { price: 'asc' } }, label: `${kind === 'waystone' ? 'Waystone' : 'Tablet'} · ${text}`, statLabels: { [statId]: text } });
-  toast(result?.ok ? 'Trade Search opened with this modifier preloaded.' : (result?.message || 'Could not open Trade Search.'));
+  const statLabels = Object.fromEntries(mapped.map((m) => [m.statId, m.text]));
+  const result = await window.nyxih.openInTrade?.({ kind: 'item', queryBody: { query, sort: { price: 'asc' } }, label: `${kind === 'waystone' ? 'Waystone' : 'Tablet'} · ${current.name || 'Atlas strategy'}`, statLabels });
+  toast(result?.ok ? `Trade Search opened with all ${mapped.length} ${kind} modifier${mapped.length === 1 ? '' : 's'}${skipped ? ` (${skipped} without a GGG stat skipped)` : ''}.` : (result?.message || 'Could not open Trade Search.'));
 }
-async function saveModifierRegex(field, text, token) {
-  if (!token?.regex) return;
-  const kind = field === 'waystoneRolls' ? 'Waystone' : 'Tablet';
-  const name = `Atlas ${kind} — ${text}`.slice(0, 150);
+async function saveAtlasGroupRegex(kind) {
+  const mods = atlasBuildMods(kind), fragments = [...new Set(mods.map((m) => m.token?.regex).filter(Boolean))];
+  if (!fragments.length) { toast('Pick catalog modifiers first to generate a regex.'); return; }
+  const body = fragments.join('|');
+  const name = `Atlas ${kind} — ${current.name || 'Strategy'}`.slice(0, 150);
   try {
-    await window.nyxih.librarySave({ kind: 'regex', name, body: token.regex, category: 'Atlas' });
-    toast(`Regex saved to Atlas: ${token.regex}`);
+    await window.nyxih.librarySave({ kind: 'regex', name, body, category: 'Atlas' });
+    toast(`${kind === 'waystone' ? 'Waystone' : 'Tablet'} regex saved to Atlas: ${body}`);
   } catch (error) { toast(error?.message || 'Could not save the regex.'); }
 }
 let pickerRows = () => [], pickerCustom = null, pickerMode = '';
@@ -471,7 +477,9 @@ function bindChrome() {
   $('atlas-master').addEventListener('change', (e) => { saveSetup({ master: e.target.value, masterPassives: [] }); syncMeta(); });
   $('atlas-master-passives').addEventListener('click', openMasterPassivesPicker);
   $('atlas-tablet-type').addEventListener('click', openTabletTypePicker);
-  document.querySelectorAll('[data-atlas-add-mod]').forEach((b) => b.addEventListener('click', () => openModifierPicker(b.dataset.atlasAddMod)));
+document.querySelectorAll('[data-atlas-add-mod]').forEach((b) => b.addEventListener('click', () => openModifierPicker(b.dataset.atlasAddMod)));
+document.querySelectorAll('[data-atlas-group-trade]').forEach((b) => b.addEventListener('click', () => void openAtlasGroupTrade(b.dataset.atlasGroupTrade)));
+document.querySelectorAll('[data-atlas-group-regex]').forEach((b) => b.addEventListener('click', () => void saveAtlasGroupRegex(b.dataset.atlasGroupRegex)));
   $('atlas-picker-search').addEventListener('input', (e) => paintPicker(e.target.value));
   $('atlas-picker-close').addEventListener('click', closePicker); $('atlas-picker-done').addEventListener('click', closePicker);
   $('atlas-picker-backdrop').addEventListener('mousedown', (e) => { if (e.target === $('atlas-picker-backdrop')) closePicker(); });

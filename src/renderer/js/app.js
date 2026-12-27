@@ -38,12 +38,12 @@ const TITLES = {
   regex: 'Regex',
   notes: 'Notes',
   mini: 'Companion',
-  planning: 'Planning',
+  planning: 'Plan your builds and Atlas strategy',
   stopwatch: 'Stopwatch',
   'mini-categories': 'Timer categories',
   'mini-runs': 'Saved timers',
-  market: 'Market',
-  services: 'Services',
+  market: 'Choose a market tool',
+  services: 'Find players for in-game services',
   account: 'GGG account',
   'custom-hotkeys': 'Custom hotkeys',
   settings: 'Settings'
@@ -608,10 +608,6 @@ function bindGggAccount() {
 function renderPlanning() {
   return `<section class="services-menu-view planning-hub">
     <div class="services-menu-head">
-      <div class="services-menu-head-row"><div>
-        <span class="eyebrow">Planning</span>
-        <h2>Plan your builds and Atlas strategy</h2>
-      </div></div>
       <p class="muted small">Builds and Atlas strategies are separate plans. Open the full Path of Building viewer, or design an Atlas tree and save the Waystone and Tablet setup alongside it.</p>
     </div>
     <button class="services-open-card" type="button" data-planning-open="atlas">

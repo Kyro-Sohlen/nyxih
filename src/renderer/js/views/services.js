@@ -25,12 +25,6 @@ function openPayload(button) {
 export function render() {
   return `<section class="services-menu-view">
     <div class="services-menu-head">
-      <div class="services-menu-head-row">
-        <div>
-          <span class="eyebrow">Services</span>
-          <h2>Find players for in-game services</h2>
-        </div>
-      </div>
       <p class="muted small">Carries, crafting help and bulk exchange — with live in-game presence. The board, posting and request desk open in the Services window; incoming requests pop up while Nyxih is running.</p>
     </div>
 

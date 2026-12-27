@@ -36,7 +36,6 @@ export function render(ctx) {
     <div class="stack settings-group">
       <section class="card">
         <div class="card-head">
-          <span class="eyebrow">Custom hotkeys</span>
           <span class="chip">${entries.length}/20</span>
         </div>
         <p class="muted small" style="margin:8px 0 12px">
