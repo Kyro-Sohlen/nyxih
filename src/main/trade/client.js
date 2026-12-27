@@ -863,10 +863,9 @@ function poe2PropertyFilterRows(
       ['pseudo.pseudo_number_of_empty_suffix_mods', 'Open Suffixes', affixes.emptySuffixes]
     ]) {
       if (!Number.isFinite(value) || value < 0) continue;
-      const slotMax = id.includes('prefix') ? affixes.maxPrefixes : affixes.maxSuffixes;
       rows.push({
         id, text, display: text, roll: value,
-        rollText: `${value} free · ${slotMax - value} of ${slotMax} used`,
+        rollText: String(value),
         // Magic items have one prefix and suffix: positive actual empty slots
         // are auto-ticked. A full Magic item (0 free) and every Rare counter
         // start unticked; all counts are still filled and shown automatically.

@@ -1,5 +1,10 @@
 # Changelog
 
+## Release 1.0.1286 — Concise Open Prefix/Suffix counts and prefilled numeric fields
+
+- Reverted verbose free/used label to simple `Open Prefixes (N)` / `Open Suffixes (N)`, same automatic value prefilled in adjacent field. Positive checked counts sent; Magic positive auto-tick only. Supplied Magic helmet legitimately0/0: Maestro hybrid prefix (both stat lines) occupies1 of1 prefix plus suffix=full. Rare regression renders Open Prefixes (2)/Suffixes(2), fields value2 with data-min; sparse Magic free suffix1 auto-ticked.928 tests audit129 validate/build pass. Release pending.
+
+
 ## Release 1.0.1285 — Explain auto-filled open-affix counts and remove pointless zero ticks
 
 - Root clarification: Magic max1 prefix+1 suffix; submitted helmet has one hybrid prefix (two P1 stat lines) + one suffix => 0 free both, already auto-filled. UI made explicit: rollText now `0 free · 1 of 1 used`, label and input prefilled. Magic auto-ticks only when actual open count positive; full Magic and all Rare counters unticked. Positive values sent. New sparse Magic regression one open suffix => checkbox enabled,min1,rollText `1 free · 0 of 1 used`; full gives0/0 unticked; Rare2/2 unticked. 928 tests/audit129/validate/build pass. Release **`fe899e8f`**,tagv1.0.1285,CI52164372764 success; setup **193,965,982** SHA512 `AtJJpgdvbzYoMVC//ZbJl5ZljBtZx+L+LLxCV6SIVdclq3M4d4zCqZF1QKlm6yx4ql5+jwl50SePwk1cddSsdA==` matches latest,portable **176,465,031**,block **203,774**. Installed1.0.1285. Full smoke not rerun.

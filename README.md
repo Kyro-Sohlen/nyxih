@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1286
+
+Released 2026-12-27.
+
+- Open Prefix/Suffix labels use concise automatic counts again: `Open Prefixes (2)` / `Open Suffixes (2)`, with the same value prefilled in each adjacent numeric field.
+- Positive Magic open slots auto-tick; full Magic items and Rare items show their actual counts with boxes unticked. Positive checked counts are sent to GGG.
+- Note: a Magic item with one hybrid prefix and one suffix has no open slots (0). The two stat lines of one hybrid affix are not two prefixes.
+
 ## Status: 1.0.1285
 
 Released 2026-12-27.
