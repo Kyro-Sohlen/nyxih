@@ -2544,6 +2544,7 @@ check(
     const main = read('src/main/main.js');
     const settings = read('src/main/settings.js');
     const settingsView = read('src/renderer/js/views/settings.js');
+    const customHotkeysView = read('src/renderer/js/views/custom-hotkeys.js');
     const mini = read('src/main/mini.js');
     const stopwatch = read('src/renderer/js/views/stopwatch.js');
     const windowSource = read('src/main/window.js');
@@ -2552,9 +2553,14 @@ check(
       settings.includes("toggleGuide: 'Control+Shift+G'") &&
       settings.includes("timerInstant: 'Alt+T'") &&
       settings.includes("timerOpen: 'Control+Shift+T'") &&
-      settingsView.includes("toggleGuide: 'Toggle Helper / area guide'") &&
-      settingsView.includes("timerInstant: 'Start instant timer (default category)'") &&
-      settingsView.includes("timerOpen: 'Open in-progress timers (paused too)'") &&
+      customHotkeysView.includes("toggleGuide: 'Toggle Helper / area guide'") &&
+      customHotkeysView.includes("timerInstant: 'Start instant timer (default category)'") &&
+      customHotkeysView.includes("timerOpen: 'Open in-progress timers (paused too)'") &&
+      settingsView.includes('Change hotkeys') &&
+      settingsView.includes("ctx.setView?.('custom-hotkeys')") &&
+      !settingsView.includes('data-rebind=') &&
+      customHotkeysView.includes('data-rebind=') &&
+      customHotkeysView.includes('ctx.startCapture(button.dataset.rebind)') &&
       main.includes('const HOTKEY_ACTIONS = {') &&
       main.includes('function runHotkeyAction(action)') &&
       main.includes('toggleGuide: () => {') &&
@@ -2587,7 +2593,42 @@ check(
       read('docs/FEATURES.md').includes('Open in-progress timers')
     );
   })(),
-  'The i button must be removed; helper toggle, instant timer and open-timers hotkeys must be wired through shared actions, and smoke must restore the user timer/guide state'
+  'The i button must be removed; helper toggle, instant timer and open-timers hotkeys must be wired through shared actions and the dedicated hotkeys view, and smoke must restore the user timer/guide state'
+);
+check(
+  'Custom hotkeys live in their own Companion rail view, reached from a single Settings handoff',
+  (() => {
+    const index = read('src/renderer/index.html');
+    const app = read('src/renderer/js/app.js');
+    const main = read('src/main/main.js');
+    const settingsView = read('src/renderer/js/views/settings.js');
+    const customHotkeysView = read('src/renderer/js/views/custom-hotkeys.js');
+    return (
+      index.includes('data-view="custom-hotkeys"') &&
+      index.includes('data-view-panel="custom-hotkeys" id="view-custom-hotkeys"') &&
+      index.indexOf('data-view="custom-hotkeys"') < index.indexOf('data-view="settings"') &&
+      app.includes("'custom-hotkeys': customHotkeysView") &&
+      app.includes("'custom-hotkeys': 'Custom hotkeys'") &&
+      app.includes("'custom-hotkeys': document.getElementById('view-custom-hotkeys')") &&
+      settingsView.includes('id="open-hotkeys"') &&
+      settingsView.includes('>Change hotkeys</button>') &&
+      settingsView.includes("ctx.setView?.('custom-hotkeys')") &&
+      !settingsView.includes('data-rebind=') &&
+      !settingsView.includes('data-custom-capture=') &&
+      !settingsView.includes('class="hotkey-list"') &&
+      customHotkeysView.includes('Built-in hotkeys') &&
+      customHotkeysView.includes('Custom chat commands') &&
+      customHotkeysView.includes('data-rebind=') &&
+      customHotkeysView.includes('data-custom-capture=') &&
+      customHotkeysView.includes('data-custom-edit=') &&
+      customHotkeysView.includes('data-custom-remove=') &&
+      customHotkeysView.includes('CUSTOM_HOTKEY_LIMIT = 20') &&
+      main.includes('hotkeysViewOk') &&
+      main.includes('customHotkeysUiOk') &&
+      read('test/custom-hotkeys-ui.test.mjs').includes('Settings embeds only a Change hotkeys handoff')
+    );
+  })(),
+  'Settings must not embed built-in or custom hotkey controls; its Change hotkeys button must open the rail-backed dedicated view, and smoke must cover the handoff and custom UI'
 );
 check(
   'GGG 405/403 refusals fail fast, pause every trade policy, stop old fallback ladders and enforce conservative search pacing',

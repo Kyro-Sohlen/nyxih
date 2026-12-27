@@ -1,5 +1,38 @@
 import { esc, kbdHtml } from '../lib.js';
 
+const CUSTOM_HOTKEY_LIMIT = 20;
+
+const HOTKEY_LABELS = {
+  toggleClickThrough: 'Toggle click-through',
+  toggleVisibility: 'Open / hide Companion',
+  refresh: 'Refresh log',
+  priceCheck: 'Price check item',
+  compareItems: 'Compare two items',
+  screenCheck: 'Screen check (select area)',
+  regexSearch: 'Regex palette',
+  tradeSearch: 'Trade search',
+  openBuilds: 'Open / hide Builds',
+  openAtlas: 'Open Atlas Tree editor',
+  atlasViewer: 'Open / hide Atlas Quick Viewer',
+  toggleGuide: 'Toggle Helper / area guide',
+  timerInstant: 'Start instant timer (default category)',
+  timerOpen: 'Open in-progress timers (paused too)'
+};
+
+function builtInRow(action, accelerator, failures, capturing) {
+  const failure = failures.find((item) => item.action === action);
+  const isCapturing = capturing === action;
+  const keyHtml = accelerator ? kbdHtml(accelerator) : '<span class="faint small">Not set</span>';
+  return `
+    <div class="hotkey-row" data-builtin-hotkey="${esc(action)}">
+      <span>${esc(HOTKEY_LABELS[action] || action)}${failure ? ` <span class="chip chip-warn">${esc(failure.error)}</span>` : ''}</span>
+      <span class="kbd-row">
+        ${isCapturing ? `<span class="chip chip-brass">press keys…</span>` : keyHtml}
+        <button class="btn btn-ghost" type="button" data-rebind="${esc(action)}" title="Set a new shortcut">Change</button>
+      </span>
+    </div>`;
+}
+
 function entryRow(entry, ctx) {
   const failures = ctx.state.hotkeyFailures || [];
   const failure = failures.find((item) => item.action === `custom:${entry.id}`);
@@ -31,12 +64,16 @@ function entryRow(entry, ctx) {
 }
 
 export function render(ctx) {
-  const entries = ctx.state.settings.customHotkeys || [];
+  const settings = ctx.state.settings || {};
+  const entries = settings.customHotkeys || [];
+  const failures = ctx.state.hotkeyFailures || [];
+  const builtIns = Object.entries(settings.hotkeys || {});
   return `
     <div class="stack settings-group">
-      <section class="card">
+      <section class="card" id="custom-hotkeys-card">
         <div class="card-head">
-          <span class="chip">${entries.length}/20</span>
+          <span class="eyebrow">Custom chat commands</span>
+          <span class="chip">${entries.length}/${CUSTOM_HOTKEY_LIMIT}</span>
         </div>
         <p class="muted small" style="margin:8px 0 12px">
           Press a global hotkey to send one chat command or message to Path of Exile.
@@ -49,12 +86,22 @@ export function render(ctx) {
         <div class="custom-hotkey-add">
           <input class="input" id="custom-name" maxlength="40" placeholder="Name, e.g. Hideout" />
           <input class="input" id="custom-command" maxlength="240" placeholder="Command or chat message, e.g. /hideout" />
-          <button class="btn btn-brass" type="button" id="custom-add">Add</button>
+          <button class="btn btn-brass" type="button" id="custom-add"${entries.length >= CUSTOM_HOTKEY_LIMIT ? ' disabled' : ''}>Add</button>
         </div>
         <p class="muted small" style="margin:8px 0 0">
           The command is sent through the game chat. Nyxih temporarily uses the clipboard,
           then restores whatever was there before.
         </p>
+      </section>
+      <section class="card" id="built-in-hotkeys-card">
+        <div class="card-head">
+          <span class="eyebrow">Built-in hotkeys</span>
+          <span class="chip">global</span>
+        </div>
+        <div class="hotkey-list">
+          ${builtIns.map(([action, accel]) => builtInRow(action, accel, failures, ctx.capturing)).join('')}
+        </div>
+        <p class="muted small" style="margin:8px 0 0">Press Change, then the keys. Home, End, PageUp, PageDown, Insert, Delete and arrow keys work without a modifier. If another Nyxih action already uses the combo, you will be asked to confirm; that action will be left "Not set". If another app owns it, it shows "already in use" — pick another.</p>
       </section>
     </div>`;
 }
@@ -64,6 +111,10 @@ export function bind(panel, ctx) {
     await ctx.save({ customHotkeys: entries });
     ctx.render();
   };
+
+  panel.querySelectorAll('[data-rebind]').forEach((button) => {
+    button.addEventListener('click', () => ctx.startCapture(button.dataset.rebind));
+  });
 
   panel.querySelectorAll('[data-custom-capture]').forEach((button) => {
     button.addEventListener('click', () => ctx.startCustomCapture(button.dataset.customCapture));
@@ -128,7 +179,12 @@ export function bind(panel, ctx) {
         ctx.toast?.('Give the custom hotkey a name and a command.', 'error');
         return;
       }
-      const entries = [...(ctx.state.settings.customHotkeys || [])].slice(0, 19);
+      const current = ctx.state.settings.customHotkeys || [];
+      if (current.length >= CUSTOM_HOTKEY_LIMIT) {
+        ctx.toast?.(`You can have up to ${CUSTOM_HOTKEY_LIMIT} custom hotkeys. Remove one first.`, 'error');
+        return;
+      }
+      const entries = [...current];
       const id = `ch_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
       entries.push({ id, name, command, accelerator: '' });
       await saveEntries(entries);

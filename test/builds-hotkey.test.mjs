@@ -8,13 +8,15 @@ test('Builds has a default, configurable global hotkey (Alt+B)', () => {
   const settings = read('src/main/settings.js');
   const main = read('src/main/main.js');
   const settingsView = read('src/renderer/js/views/settings.js');
+  const customView = read('src/renderer/js/views/custom-hotkeys.js');
   const app = read('src/renderer/js/app.js');
   assert.match(settings, /timerOpen: 'Control\+Shift\+T',\s*openBuilds: 'Alt\+B'/);
   assert.match(main, /openBuilds: \(\) => \{\s*writeHotkeyDebug\(\{ event: 'fired', action: 'openBuilds' \}\);/);
   assert.match(main, /buildsWindow && !buildsWindow\.isDestroyed\(\) && buildsWindow\.isVisible\(\)\) closeBuildsWindow\(\)/);
   assert.match(main, /else openBuildsWindow\(\)\.catch/);
   assert.match(main, /openBuilds: 'Open \/ hide Builds'/);
-  assert.match(settingsView, /openBuilds: 'Open \/ hide Builds'/);
+  assert.match(customView, /openBuilds: 'Open \/ hide Builds'/);
+  assert.doesNotMatch(settingsView, /openBuilds: 'Open \/ hide Builds'/);
   assert.match(app, /openBuilds: 'Builds'/);
   const accelerators = [...settings.matchAll(/\b(?:toggleClickThrough|toggleVisibility|refresh|priceCheck|compareItems|screenCheck|regexSearch|tradeSearch|toggleGuide|timerInstant|timerOpen|openBuilds): '([^']+)'/g)]
     .map((match) => match[1]);

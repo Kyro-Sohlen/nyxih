@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1289 (2026-12-27)
+**Status:** current as of 1.0.1299 (2026-12-27)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1299 highlights (2026-12-27)
+
+- **Dedicated Companion Hotkeys view:** built-in shortcut controls and custom chat-command hotkeys now live together in the existing rail-backed `custom-hotkeys` view. Settings no longer embeds the built-in list or any editor; its Hotkeys card has a single **Change hotkeys** button that calls `setView('custom-hotkeys')`.
+- **Preserved custom editing:** add, edit, remove, key capture, toasts, saved bindings and the 20-command limit remain. The Add button is disabled at 20 and the editor refuses to replace the last saved command.
+- **Navigation and runtime checks:** the rail entry highlights correctly, Settings returns normally, and source Electron smoke exercised the full handoff, add/edit/capture/remove path, persistence and state restoration with `SMOKE_OK` and zero renderer errors.
 
 ## 1.0.1289 highlights (2026-12-27)
 

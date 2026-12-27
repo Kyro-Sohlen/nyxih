@@ -3053,7 +3053,7 @@ test('Services main, IPC, preload, tray and overlay wiring are present', () => {
   assert.match(index, /id="i-services"/);
   const app = read('src/renderer/js/app.js');
   assert.match(app, /servicesView/);
-  assert.match(app, /services: 'Services'/);
+  assert.match(app, /services: 'Find players for in-game services'/);
   const overlay = read('scripts/build-overlay-bundles.mjs');
   assert.match(overlay, /\['services', 'services\.html'\]/);
   const host = read('src/renderer/js/overlay-host.js');

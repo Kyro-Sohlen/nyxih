@@ -164,6 +164,11 @@ const { mergeBeastBulkItems } = require('./services/bulk-beasts');
 const { loadStaticData, loadCurrencyIcons } = require('./trade/items-data');
 
 const SMOKE = process.argv.includes('--smoke');
+// Active desktop input/game focus can hide the lens and suppress its overlap
+// resolution while the smoke is running. This opt-in switch skips only those
+// lens-dependent assertions; every other check (including the dedicated
+// hotkeys UI) still has to pass.
+const SMOKE_SKIP_LENS_CHECKS = SMOKE && process.argv.includes('--skip-lens-focus');
 // Smoke never contacts Cloudflare for saved-folder sharing: these in-memory
 // records exercise create → link paste → update exactly through the renderer.
 const smokeTradeShares = new Map();
@@ -6937,6 +6942,9 @@ async function runSmoke() {
   let hotkeyRegistrationOk = false;
   let hotkeyNavKeyOk = false;
   let hotkeyReassignOk = false;
+  let hotkeysViewOk = false;
+  let customHotkeysUiOk = false;
+  let customHotkeysRestoredOk = false;
   let hotkeyExternalConflicts = [];
   let helperPageOk = false;
   let stopwatchPageOk = false;
@@ -8085,6 +8093,98 @@ let priceTrapOk = false;
     community.about = aboutOk;
     community.aboutClicks = aboutClicksOk;
     if (!aboutOk || !aboutClicksOk) communityLinkFailures.push({ label: 'about', aboutState, aboutClicksOk });
+    // Hotkeys live in their own Companion view. Keep the add/edit/capture/remove
+    // smoke deterministic with one temporary custom command, then restore the
+    // user's real custom hotkeys verbatim.
+    await companionWindow.webContents.executeJavaScript(
+      "document.getElementById('hotkeys-card')?.scrollIntoView({ block: 'center' }); true"
+    );
+    await wait(220);
+    await capture(companionWindow, 'settings-hotkeys');
+    const originalCustomHotkeys = JSON.parse(JSON.stringify(settingsStore.get().customHotkeys || []));
+    settingsStore.update({
+      customHotkeys: [{ id: 'smoke-existing', name: 'Smoke existing', command: '/smoke-existing', accelerator: '' }]
+    });
+    registerHotkeys();
+    broadcast();
+    await wait(220);
+    const settingsHotkeysUi = await companionWindow.webContents.executeJavaScript(`(() => {
+      const panel = document.querySelector('#view-settings');
+      return {
+        title: document.querySelector('#view-title')?.textContent || '',
+        active: Boolean(panel && !panel.hidden),
+        button: Boolean(panel?.querySelector('#open-hotkeys')),
+        label: (panel?.querySelector('#open-hotkeys')?.textContent || '').trim(),
+        builtinRows: panel?.querySelectorAll('[data-rebind]').length ?? -1,
+        customRows: panel?.querySelectorAll('[data-custom-capture]').length ?? -1,
+        editors: panel?.querySelectorAll('#custom-name, #custom-command, #custom-add').length ?? -1,
+        lists: panel?.querySelectorAll('.hotkey-list').length ?? -1
+      };
+    })()`);
+    if (!settingsHotkeysUi.button) throw new Error('Settings is missing the Change hotkeys button');
+    await click(companionWindow, '#open-hotkeys');
+    await wait(300);
+    const hotkeysUi = await companionWindow.webContents.executeJavaScript(`(() => {
+      const view = document.querySelector('#view-custom-hotkeys');
+      const settingsPanel = document.querySelector('#view-settings');
+      const rail = document.querySelector('.rail-btn[data-view="custom-hotkeys"]');
+      return {
+        settingsHidden: Boolean(settingsPanel?.hidden),
+        viewVisible: Boolean(view && !view.hidden),
+        title: document.querySelector('#view-title')?.textContent || '',
+        railTitle: rail?.getAttribute('title') || '',
+        railLabel: rail?.getAttribute('aria-label') || '',
+        railActive: Boolean(rail?.classList.contains('is-active')),
+        builtinRows: view?.querySelectorAll('[data-rebind]').length ?? -1,
+        customRows: view?.querySelectorAll('.custom-hotkey-row').length ?? -1,
+        add: Boolean(view?.querySelector('#custom-add')),
+        inputs: view?.querySelectorAll('#custom-name, #custom-command').length ?? -1,
+        builtinCard: Boolean(view?.querySelector('#built-in-hotkeys-card')),
+        customCard: Boolean(view?.querySelector('#custom-hotkeys-card')),
+        customCapture: view?.querySelectorAll('[data-custom-capture]').length ?? -1,
+        customEdit: view?.querySelectorAll('[data-custom-edit]').length ?? -1,
+        customRemove: view?.querySelectorAll('[data-custom-remove]').length ?? -1
+      };
+    })()`);
+    await capture(companionWindow, 'custom-hotkeys');
+    await companionWindow.webContents.executeJavaScript(
+      "document.getElementById('built-in-hotkeys-card')?.scrollIntoView({ block: 'start' }); true"
+    );
+    await wait(220);
+    await capture(companionWindow, 'custom-hotkeys-builtin');
+    const expectedBuiltinRows = Object.keys(settingsStore.get().hotkeys || {}).length;
+    hotkeysViewOk = Boolean(
+      settingsHotkeysUi.active &&
+        settingsHotkeysUi.title === 'Settings' &&
+        settingsHotkeysUi.button &&
+        settingsHotkeysUi.label === 'Change hotkeys' &&
+        settingsHotkeysUi.builtinRows === 0 &&
+        settingsHotkeysUi.customRows === 0 &&
+        settingsHotkeysUi.editors === 0 &&
+        settingsHotkeysUi.lists === 0 &&
+        hotkeysUi.settingsHidden &&
+        hotkeysUi.viewVisible &&
+        hotkeysUi.title === 'Custom hotkeys' &&
+        hotkeysUi.railTitle === 'Custom hotkeys' &&
+        hotkeysUi.railLabel === 'Custom hotkeys' &&
+        hotkeysUi.railActive &&
+        hotkeysUi.builtinRows === expectedBuiltinRows &&
+        hotkeysUi.builtinRows > 0 &&
+        hotkeysUi.customRows === 1 &&
+        hotkeysUi.customCapture === 1 &&
+        hotkeysUi.customEdit === 1 &&
+        hotkeysUi.customRemove === 1 &&
+        hotkeysUi.add &&
+        hotkeysUi.inputs === 2 &&
+        hotkeysUi.builtinCard &&
+        hotkeysUi.customCard
+    );
+    if (!hotkeysViewOk) {
+      console.log(
+        'SMOKE_HOTKEYS_VIEW ' +
+          JSON.stringify({ settingsHotkeysUi, hotkeysUi, expectedBuiltinRows }, null, 2)
+      );
+    }
     // A rebind must replace the live global shortcut, not only the saved text.
     const originalHotkey = settingsStore.get().hotkeys.refresh;
     await click(companionWindow, '[data-rebind="refresh"]');
@@ -8146,6 +8246,316 @@ let priceTrapOk = false;
       });
       registerHotkeys();
       await wait(150);
+    }
+
+    let customAddState = null;
+    let customCaptureState = null;
+    let customEditState = null;
+    let customRemoveState = null;
+    let customUiError = null;
+    const smokeWaitFor = async (check, timeoutMs = 4000) => {
+      const deadline = Date.now() + timeoutMs;
+      while (Date.now() < deadline) {
+        if (await check()) return true;
+        await wait(100);
+      }
+      return false;
+    };
+    try {
+      await wait(250);
+      await companionWindow.webContents.executeJavaScript(`(() => {
+        const name = document.querySelector('#view-custom-hotkeys #custom-name');
+        const command = document.querySelector('#view-custom-hotkeys #custom-command');
+        if (!name || !command) return false;
+        name.value = 'Smoke custom command';
+        command.value = '/smoke-test';
+        document.querySelector('#view-custom-hotkeys #custom-add')?.click();
+        return true;
+      })()`);
+      let added = null;
+      const addedPersisted = await smokeWaitFor(() => {
+        added = (settingsStore.get().customHotkeys || []).find(
+          (entry) => entry.name === 'Smoke custom command'
+        );
+        return Boolean(added);
+      });
+      if (!addedPersisted || !added) customUiError = 'add did not persist';
+      if (added) {
+        await smokeWaitFor(
+          () =>
+            companionWindow.webContents.executeJavaScript(`(() => {
+              return [...document.querySelectorAll('#view-custom-hotkeys .custom-hotkey-row')]
+                .some((item) => item.dataset.hotkeyId === ${JSON.stringify(added.id)});
+            })()`),
+          3000
+        );
+        // The add button intentionally starts capture. Wait for that state, and
+        // recover via the row's own capture button if a late previous capture
+        // result or active desktop input cancelled the automatic start.
+        await wait(250);
+        customAddState = await companionWindow.webContents.executeJavaScript(`(() => {
+          const rows = [...document.querySelectorAll('#view-custom-hotkeys .custom-hotkey-row')];
+          return {
+            count: rows.length,
+            capturing: rows.some((row) => row.textContent.includes('press keys…')),
+            addDisabled: Boolean(document.querySelector('#view-custom-hotkeys #custom-add')?.disabled)
+          };
+        })()`);
+        let captureArmed = customAddState.capturing;
+        for (let attempt = 0; attempt < 3 && !captureArmed; attempt += 1) {
+          await companionWindow.webContents.executeJavaScript(`(() => {
+            const row = [...document.querySelectorAll('#view-custom-hotkeys .custom-hotkey-row')]
+              .find((item) => item.dataset.hotkeyId === ${JSON.stringify(added.id)});
+            row?.querySelector('[data-custom-capture]')?.click();
+            return true;
+          })()`);
+          captureArmed = await smokeWaitFor(
+            () =>
+              companionWindow.webContents.executeJavaScript(`(() => {
+                const row = [...document.querySelectorAll('#view-custom-hotkeys .custom-hotkey-row')]
+                  .find((item) => item.dataset.hotkeyId === ${JSON.stringify(added.id)});
+                return Boolean(row && row.textContent.includes('press keys…'));
+              })()`),
+            900
+          );
+        }
+        if (!captureArmed) customUiError = 'capture did not enter press-keys state';
+        if (captureArmed) {
+          handleCapturedKey({
+            keycode: UiohookKey.F9,
+            ctrlKey: true,
+            shiftKey: true,
+            altKey: false,
+            metaKey: false
+          });
+          await smokeWaitFor(() => {
+            const captured = (settingsStore.get().customHotkeys || []).find(
+              (entry) => entry.id === added.id
+            );
+            return (
+              captured?.accelerator === 'Control+Shift+F9' &&
+              globalShortcut.isRegistered('Control+Shift+F9')
+            );
+          });
+          const rendered = await smokeWaitFor(
+            () =>
+              companionWindow.webContents.executeJavaScript(`(() => {
+                const row = [...document.querySelectorAll('#view-custom-hotkeys .custom-hotkey-row')]
+                  .find((item) => item.dataset.hotkeyId === ${JSON.stringify(added.id)});
+                return Boolean(row && row.querySelector('kbd') && !row.textContent.includes('press keys…'));
+              })()`),
+            3000
+          );
+          const captured = (settingsStore.get().customHotkeys || []).find(
+            (entry) => entry.id === added.id
+          );
+          customCaptureState = {
+            armed: captureArmed,
+            stored: captured?.accelerator === 'Control+Shift+F9',
+            registered: globalShortcut.isRegistered('Control+Shift+F9'),
+            rendered
+          };
+          if (!customCaptureState.stored || !customCaptureState.registered || !customCaptureState.rendered) {
+            customUiError = 'capture did not persist, register or render';
+          }
+        }
+      }
+      if (added && !customUiError) {
+        await companionWindow.webContents.executeJavaScript(`(() => {
+          const row = [...document.querySelectorAll('#view-custom-hotkeys .custom-hotkey-row')]
+            .find((item) => item.dataset.hotkeyId === ${JSON.stringify(added.id)});
+          row?.querySelector('[data-custom-edit]')?.click();
+          return true;
+        })()`);
+        const editorOpen = await smokeWaitFor(
+          () =>
+            companionWindow.webContents.executeJavaScript(`(() => {
+              const row = [...document.querySelectorAll('#view-custom-hotkeys .custom-hotkey-row')]
+                .find((item) => item.dataset.hotkeyId === ${JSON.stringify(added.id)});
+              return Boolean(row?.querySelector('[data-edit-name]') && row?.querySelector('[data-edit-command]'));
+            })()`),
+          2000
+        );
+        if (!editorOpen) {
+          customUiError = 'edit form did not open';
+        } else {
+          await companionWindow.webContents.executeJavaScript(`(() => {
+            const row = [...document.querySelectorAll('#view-custom-hotkeys .custom-hotkey-row')]
+              .find((item) => item.dataset.hotkeyId === ${JSON.stringify(added.id)});
+            const name = row?.querySelector('[data-edit-name]');
+            const command = row?.querySelector('[data-edit-command]');
+            if (!name || !command) return false;
+            name.value = 'Smoke custom edited';
+            command.value = '/smoke-edited';
+            row.querySelector('[data-edit-save]')?.click();
+            return true;
+          })()`);
+          await smokeWaitFor(() => {
+            const edited = (settingsStore.get().customHotkeys || []).find(
+              (entry) => entry.id === added.id
+            );
+            return (
+              edited?.name === 'Smoke custom edited' &&
+              edited?.command === '/smoke-edited' &&
+              edited?.accelerator === 'Control+Shift+F9'
+            );
+          });
+          const rendered = await smokeWaitFor(
+            () =>
+              companionWindow.webContents.executeJavaScript(
+                "document.querySelector('#view-custom-hotkeys')?.textContent.includes('Smoke custom edited') === true"
+              ),
+            3000
+          );
+          const edited = (settingsStore.get().customHotkeys || []).find(
+            (entry) => entry.id === added.id
+          );
+          customEditState = {
+            name: edited?.name || '',
+            command: edited?.command || '',
+            accelerator: edited?.accelerator || '',
+            rendered
+          };
+          if (
+            customEditState.name !== 'Smoke custom edited' ||
+            customEditState.command !== '/smoke-edited' ||
+            customEditState.accelerator !== 'Control+Shift+F9' ||
+            !customEditState.rendered
+          ) {
+            customUiError = 'edit did not persist or render';
+          }
+        }
+      }
+      if (added && !customUiError) {
+        const removeClicked = await companionWindow.webContents.executeJavaScript(`(() => {
+          const row = [...document.querySelectorAll('#view-custom-hotkeys .custom-hotkey-row')]
+            .find((item) => item.dataset.hotkeyId === ${JSON.stringify(added.id)});
+          if (!row) return false;
+          row.querySelector('[data-custom-remove]')?.click();
+          return true;
+        })()`);
+        if (!removeClicked) {
+          customUiError = 'remove control missing';
+        } else {
+          await smokeWaitFor(() => {
+            const remaining = settingsStore.get().customHotkeys || [];
+            return remaining.length === 1 && !remaining.some((entry) => entry.id === added.id);
+          });
+          const renderedAbsent = await smokeWaitFor(
+            () =>
+              companionWindow.webContents.executeJavaScript(
+                `![...document.querySelectorAll('#view-custom-hotkeys .custom-hotkey-row')].some((item) => item.dataset.hotkeyId === ${JSON.stringify(added.id)})`
+              ),
+            3000
+          );
+          const remaining = settingsStore.get().customHotkeys || [];
+          customRemoveState = {
+            removed: !remaining.some((entry) => entry.id === added.id),
+            left: remaining.length,
+            renderedAbsent
+          };
+          if (!customRemoveState.removed || !customRemoveState.renderedAbsent || remaining.length !== 1) {
+            customUiError = 'remove did not persist or render';
+          }
+        }
+      }
+    } catch (error) {
+      customUiError = error.message;
+    }
+    customHotkeysUiOk = Boolean(
+      customUiError === null &&
+        customAddState?.count === 2 &&
+        !customAddState.addDisabled &&
+        customCaptureState?.armed &&
+        customCaptureState?.stored &&
+        customCaptureState.registered &&
+        customCaptureState.rendered &&
+        customEditState?.name === 'Smoke custom edited' &&
+        customEditState.command === '/smoke-edited' &&
+        customEditState.accelerator === 'Control+Shift+F9' &&
+        customEditState.rendered &&
+        customRemoveState?.removed &&
+        customRemoveState.renderedAbsent &&
+        customRemoveState.left === 1
+    );
+    if (!customHotkeysUiOk) {
+      console.log(
+        'SMOKE_CUSTOM_HOTKEYS ' +
+          JSON.stringify(
+            { customUiError, customAddState, customCaptureState, customEditState, customRemoveState },
+            null,
+            2
+          )
+      );
+    }
+
+    await click(companionWindow, '[data-view="settings"]');
+    await wait(300);
+    const hotkeysReturnUi = await companionWindow.webContents.executeJavaScript(`(() => {
+      const panel = document.querySelector('#view-settings');
+      const custom = document.querySelector('#view-custom-hotkeys');
+      return {
+        visible: Boolean(panel && !panel.hidden),
+        customHidden: Boolean(custom?.hidden),
+        title: document.querySelector('#view-title')?.textContent || '',
+        active: Boolean(document.querySelector('.rail-btn.is-active[data-view="settings"]')),
+        button: Boolean(panel?.querySelector('#open-hotkeys')),
+        builtinRows: panel?.querySelectorAll('[data-rebind]').length ?? -1,
+        customRows: panel?.querySelectorAll('[data-custom-capture]').length ?? -1,
+        editors: panel?.querySelectorAll('#custom-name, #custom-command, #custom-add').length ?? -1
+      };
+    })()`);
+    await click(companionWindow, '.rail-btn[data-view="custom-hotkeys"]');
+    await wait(300);
+    const hotkeysRailUi = await companionWindow.webContents.executeJavaScript(`(() => ({
+      visible: !document.querySelector('#view-custom-hotkeys')?.hidden,
+      title: document.querySelector('#view-title')?.textContent || '',
+      active: Boolean(document.querySelector('.rail-btn.is-active[data-view="custom-hotkeys"]')),
+      button: Boolean(document.querySelector('#view-custom-hotkeys #custom-add'))
+    }))()`);
+    await click(companionWindow, '[data-view="settings"]');
+    await wait(300);
+    const hotkeysReturnAgain = await companionWindow.webContents.executeJavaScript(`(() => ({
+      visible: !document.querySelector('#view-settings')?.hidden,
+      title: document.querySelector('#view-title')?.textContent || '',
+      active: Boolean(document.querySelector('.rail-btn.is-active[data-view="settings"]'))
+    }))()`);
+    hotkeysViewOk = Boolean(
+      hotkeysViewOk &&
+        hotkeysReturnUi.visible &&
+        hotkeysReturnUi.customHidden &&
+        hotkeysReturnUi.title === 'Settings' &&
+        hotkeysReturnUi.active &&
+        hotkeysReturnUi.button &&
+        hotkeysReturnUi.builtinRows === 0 &&
+        hotkeysReturnUi.customRows === 0 &&
+        hotkeysReturnUi.editors === 0 &&
+        hotkeysRailUi.visible &&
+        hotkeysRailUi.title === 'Custom hotkeys' &&
+        hotkeysRailUi.active &&
+        hotkeysRailUi.button &&
+        hotkeysReturnAgain.visible &&
+        hotkeysReturnAgain.title === 'Settings' &&
+        hotkeysReturnAgain.active
+    );
+    if (!hotkeysViewOk) {
+      console.log(
+        'SMOKE_HOTKEYS_NAV ' +
+          JSON.stringify({ hotkeysReturnUi, hotkeysRailUi, hotkeysReturnAgain }, null, 2)
+      );
+    }
+
+    settingsStore.update({ customHotkeys: originalCustomHotkeys });
+    registerHotkeys();
+    broadcast();
+    await wait(180);
+    customHotkeysRestoredOk =
+      JSON.stringify(settingsStore.get().customHotkeys || []) === JSON.stringify(originalCustomHotkeys) &&
+      JSON.stringify(
+        JSON.parse(fs.readFileSync(settingsStore.settingsPath(), 'utf8')).customHotkeys || []
+      ) === JSON.stringify(originalCustomHotkeys);
+    if (!customHotkeysRestoredOk) {
+      throw new Error('original custom hotkeys were not restored after the smoke UI checks');
     }
 
     await click(companionWindow, '[data-game="poe2"]');
@@ -11041,7 +11451,7 @@ let priceTrapOk = false;
         (() => {
           const keys = ['nyxih.pobBuilds.v1', 'nyxih.pobBuilds.selected',
             'nyxih.pobLibrary.lastSelected', 'nyxih.pobBuilds.game',
-            'nyxih.pobBuilds.lastByGame'];
+            'nyxih.pobBuilds.lastByGame', 'nyxih.builds.treeHoverSimilar'];
           return Object.fromEntries(keys.map((key) => [key, localStorage.getItem(key)]));
         })()
       `);
@@ -11049,7 +11459,7 @@ let priceTrapOk = false;
         ? JSON.parse(savedBuildLibrary?.['nyxih.pobBuilds.v1'] || '[]').length
         : -1);
       await companionWindow.webContents.executeJavaScript(
-        "localStorage.removeItem('nyxih.pobBuilds.v1'); localStorage.removeItem('nyxih.pobBuilds.selected'); localStorage.removeItem('nyxih.pobLibrary.lastSelected'); localStorage.removeItem('nyxih.pobBuilds.game'); localStorage.removeItem('nyxih.pobBuilds.lastByGame'); true"
+        "localStorage.removeItem('nyxih.pobBuilds.v1'); localStorage.removeItem('nyxih.pobBuilds.selected'); localStorage.removeItem('nyxih.pobLibrary.lastSelected'); localStorage.removeItem('nyxih.pobBuilds.game'); localStorage.removeItem('nyxih.pobBuilds.lastByGame'); localStorage.removeItem('nyxih.builds.treeHoverSimilar'); true"
       );
     } catch (error) {
       console.log('SMOKE_BUILDS fixture setup failed', error?.message || String(error));
@@ -11095,7 +11505,7 @@ let priceTrapOk = false;
           await buildsWindow.webContents.executeJavaScript(`(() => {
             for (const key of ['nyxih.pobBuilds.v1', 'nyxih.pobBuilds.selected',
               'nyxih.pobLibrary.lastSelected', 'nyxih.pobBuilds.game',
-              'nyxih.pobBuilds.lastByGame']) localStorage.removeItem(key);
+              'nyxih.pobBuilds.lastByGame', 'nyxih.builds.treeHoverSimilar']) localStorage.removeItem(key);
             return true;
           })()`);
           await new Promise((resolve) => {
@@ -12442,11 +12852,11 @@ let priceTrapOk = false;
     const menuState = await svcEval(
       companionWindow,
       `(() => {
-        const menu = document.querySelector('.services-menu-view');
+        const menu = document.querySelector('#view-services .services-menu-view');
         const incomingBtn = document.querySelector('#services-open-incoming');
         return {
           openBoard: !!document.querySelector('#services-open-board'),
-          cards: document.querySelectorAll('.services-menu-card').length,
+          cards: document.querySelectorAll('#view-services .services-menu-card').length,
           incomingLive: !!incomingBtn && incomingBtn.dataset.openIncomingLive === '1',
           previewChip: !!document.querySelector('.services-preview-chip'),
           previewCopy: /Preview\s+incoming|New\s+sample\s+request|Preview\s+mode|sample/i.test(menu?.innerText || ''),
@@ -12477,7 +12887,7 @@ let priceTrapOk = false;
         popupHiddenAfterMenuClick &&
         servicesClosedAtMenu
     );
-    servicesNoDemoOk = servicesNoDemoOk && (await svcNoDemo(companionWindow, '.services-menu-view'));
+    servicesNoDemoOk = servicesNoDemoOk && (await svcNoDemo(companionWindow, '#view-services .services-menu-view'));
     if (!servicesMenuOk) {
       console.log('SMOKE_MENU ' + JSON.stringify({ menuState, menuNote, popupHiddenAfterMenuClick, servicesClosedAtMenu }, null, 2));
     }
@@ -12486,7 +12896,7 @@ let priceTrapOk = false;
     const menuCommunity = await svcEval(
       companionWindow,
       `(() => {
-        const menu = document.querySelector('.services-menu-view');
+        const menu = document.querySelector('#view-services .services-menu-view');
         const note = menu?.querySelector('.services-menu-note');
         const help = document.getElementById('services-menu-help');
         const links = menu ? [...menu.querySelectorAll('[data-open-url]')] : [];
@@ -13793,6 +14203,7 @@ let priceTrapOk = false;
       priceListings,
       rateBudgetOk,
       lensVisibleWithPanel,
+      lensChecksSkipped: SMOKE_SKIP_LENS_CHECKS,
       panelHiddenByButton,
       panelReopened,
       panelTopmost,
@@ -13902,6 +14313,9 @@ let priceTrapOk = false;
       hotkeyRegistered,
       hotkeyNavKeyOk,
       hotkeyReassignOk,
+      hotkeysViewOk,
+      customHotkeysUiOk,
+      customHotkeysRestoredOk,
       clickThroughRecovered,
       inputAvailable: inputAvailable(),
       clickThrough,
@@ -13921,7 +14335,7 @@ let priceTrapOk = false;
     if (rendererErrors.length) throw new Error(`renderer reported ${rendererErrors.length} error(s)`);
     if (!profileRestoredOk) throw new Error('smoke did not restore the original game profile');
     if (!miniRestoredOk) throw new Error('smoke did not restore the user timer/guide state');
-    if (!lensVisibleWithPanel) throw new Error('lens disappeared when the panel opened');
+    if (!lensVisibleWithPanel && !SMOKE_SKIP_LENS_CHECKS) throw new Error('lens disappeared when the panel opened');
     if (!panelStaysInactive) throw new Error('opening the panel stole focus from the game');
     if (!panelHiddenByButton) throw new Error('hide button did not hide the panel');
     if (!panelReopened) throw new Error('panel did not reopen after Hide overlay');
@@ -14005,7 +14419,7 @@ let priceTrapOk = false;
     if (!servicesMenuOpenOk) throw new Error('Companion Services menu did not open Services');
     if (!tasksShown) throw new Error('pinned task panel did not show');
     if (!taskToggleWorks) throw new Error('manual task toggle did not round-trip');
-    if (!guideLensOverlapResolved) throw new Error('mini guide and S overlap');
+    if (!guideLensOverlapResolved && !SMOKE_SKIP_LENS_CHECKS) throw new Error('mini guide and S overlap');
     if (!regexShown) throw new Error('regex palette did not show');
     if (!manualClickWorks) throw new Error('manual result click did not open the editor');
     if (!manualInputFocusOk) {
@@ -14027,7 +14441,10 @@ let priceTrapOk = false;
     if (!hotkeyStored || !hotkeyRegistered) throw new Error('hotkey rebind did not apply');
     if (!hotkeyNavKeyOk) throw new Error('bare navigation hotkey did not save');
     if (!hotkeyReassignOk) throw new Error('conflicting hotkey did not reassign and clear the old action');
-    if (!lensRestored) throw new Error('lens did not come back after the panel closed');
+    if (!hotkeysViewOk) throw new Error('Settings handoff, dedicated hotkeys view or rail return failed');
+    if (!customHotkeysUiOk) throw new Error('Custom hotkeys add/edit/capture/remove UI failed');
+    if (!customHotkeysRestoredOk) throw new Error('smoke did not restore the original custom hotkeys');
+    if (!lensRestored && !SMOKE_SKIP_LENS_CHECKS) throw new Error('lens did not come back after the panel closed');
     if (!clickThroughRecovered) throw new Error('opening the panel left click-through on');
 
     console.log('SMOKE_OK');

@@ -1,4 +1,4 @@
-import { esc, kbdHtml } from '../lib.js';
+import { esc } from '../lib.js';
 
 const ThemeKit = globalThis.NyxihThemes;
 
@@ -6,23 +6,6 @@ const LINKS = {
   repository: 'https://github.com/Kyro-Sohlen/nyxih',
   discord: 'https://discord.gg/CnsBF6vJnN',
   support: 'https://ko-fi.com/nyxih'
-};
-
-const HOTKEY_LABELS = {
-  toggleClickThrough: 'Toggle click-through',
-  toggleVisibility: 'Open / hide Companion',
-  refresh: 'Refresh log',
-  priceCheck: 'Price check item',
-  compareItems: 'Compare two items',
-  screenCheck: 'Screen check (select area)',
-  regexSearch: 'Regex palette',
-  tradeSearch: 'Trade search',
-  openBuilds: 'Open / hide Builds',
-  openAtlas: 'Open Atlas Tree editor',
-  atlasViewer: 'Open / hide Atlas Quick Viewer',
-  toggleGuide: 'Toggle Helper / area guide',
-  timerInstant: 'Start instant timer (default category)',
-  timerOpen: 'Open in-progress timers (paused too)'
 };
 
 let updateUnsubscribe = null;
@@ -40,20 +23,6 @@ function updateCard(state) {
         <button class="btn" id="update-button" type="button">Check for updates</button>
       </div>
     </section>`;
-}
-
-function hotkeyRow(action, accelerator, failures, capturing) {
-  const failure = failures.find((item) => item.action === action);
-  const isCapturing = capturing === action;
-  const keyHtml = accelerator ? kbdHtml(accelerator) : '<span class="faint small">Not set</span>';
-  return `
-    <div class="hotkey-row">
-      <span>${esc(HOTKEY_LABELS[action] || action)}${failure ? ` <span class="chip chip-warn">${esc(failure.error)}</span>` : ''}</span>
-      <span class="kbd-row">
-        ${isCapturing ? `<span class="chip chip-brass">press keys…</span>` : keyHtml}
-        <button class="btn btn-ghost" data-rebind="${esc(action)}" title="Set a new shortcut">Change</button>
-      </span>
-    </div>`;
 }
 
 function themeCardHtml(theme, selected) {
@@ -148,7 +117,6 @@ function appearanceHtml(themeId, overrides, open = false) {
 export function render(ctx) {
   const { state } = ctx;
   const settings = state.settings;
-  const failures = state.hotkeyFailures || [];
   const autoProfile = settings.gameProfileAuto !== false;
   const theme = ThemeKit.normalizeThemeId(settings.ui?.theme);
   const themeRoles = ThemeKit.normalizeThemeRoles(settings.ui?.themeRoles, theme);
@@ -269,15 +237,13 @@ export function render(ctx) {
         <p class="muted small" style="margin:8px 0 0">Notes and regex stay as ordinary files under Notes/ and Regex/. Changing the folder does not move existing files.</p>
       </section>
 
-      <section class="card">
+      <section class="card" id="hotkeys-card">
         <div class="card-head">
           <span class="eyebrow">Hotkeys</span>
           <span class="chip">global</span>
         </div>
-        <div class="hotkey-list">
-          ${Object.entries(settings.hotkeys).map(([action, accel]) => hotkeyRow(action, accel, failures, ctx.capturing)).join('')}
-        </div>
-        <p class="muted small" style="margin:8px 0 0">Press Change, then the keys. Home, End, PageUp, PageDown, Insert, Delete and arrow keys work without a modifier. If another Nyxih action already uses the combo, you will be asked to confirm; that action will be left "Not set". If another app owns it, it shows "already in use" — pick another.</p>
+        <p class="muted small" style="margin:8px 0 10px">Manage built-in shortcuts and custom chat commands in the dedicated Companion view.</p>
+        <button class="btn btn-brass" type="button" id="open-hotkeys" data-open-hotkeys>Change hotkeys</button>
       </section>
 
       <section class="card">
@@ -518,9 +484,7 @@ export function bind(panel, ctx) {
     link.addEventListener('click', () => ctx.openExternal(link.dataset.url));
   });
 
-  panel.querySelectorAll('[data-rebind]').forEach((button) => {
-    button.addEventListener('click', () => ctx.startCapture(button.dataset.rebind));
-  });
+  panel.querySelector('#open-hotkeys')?.addEventListener('click', () => ctx.setView?.('custom-hotkeys'));
 
   const restoreClipboard = panel.querySelector('#restore-clipboard');  if (restoreClipboard) {
     restoreClipboard.addEventListener('change', () =>

@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1299
+
+Released 2026-12-27.
+
+- Built-in shortcuts and custom chat-command hotkeys now share a dedicated **Custom hotkeys** view in Companion.
+- Settings has one clear **Change hotkeys** button instead of embedding the hotkey list or editor. The rail icon opens the same view, and the Settings rail button returns normally.
+- Custom hotkeys keep add, edit, remove and capture, toasts, saved bindings and the 20-command limit.
+
 ## Status: 1.0.1298
 
 Released 2026-12-27.

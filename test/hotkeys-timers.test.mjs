@@ -8,13 +8,15 @@ const exists = (file) => fs.existsSync(new URL(`../${file}`, import.meta.url));
 test('new default hotkeys: Helper toggle, instant timer, open timers', () => {
   const settings = read('src/main/settings.js');
   const settingsView = read('src/renderer/js/views/settings.js');
+  const customView = read('src/renderer/js/views/custom-hotkeys.js');
   const app = read('src/renderer/js/app.js');
   assert.match(settings, /toggleGuide: 'Control\+Shift\+G'/);
   assert.match(settings, /timerInstant: 'Alt\+T'/);
   assert.match(settings, /timerOpen: 'Control\+Shift\+T'/);
-  assert.match(settingsView, /toggleGuide: 'Toggle Helper \/ area guide'/);
-  assert.match(settingsView, /timerInstant: 'Start instant timer \(default category\)'/);
-  assert.match(settingsView, /timerOpen: 'Open in-progress timers \(paused too\)'/);
+  assert.match(customView, /toggleGuide: 'Toggle Helper \/ area guide'/);
+  assert.match(customView, /timerInstant: 'Start instant timer \(default category\)'/);
+  assert.match(customView, /timerOpen: 'Open in-progress timers \(paused too\)'/);
+  assert.doesNotMatch(settingsView, /Toggle Helper \/ area guide|Start instant timer/);
   assert.match(app, /toggleGuide: 'Helper \/ area guide'/);
   assert.match(app, /timerInstant: 'instant timer'/);
   assert.match(app, /timerOpen: 'open timers'/);
@@ -85,7 +87,7 @@ test('hotkey reassignment warns, clears the old action, and shows Not set', () =
   assert.match(app, /Array\.isArray\(result\.reassigned\)/);
   assert.match(app, /result\.reassigned\.length === 1 \? 'is' : 'are'/);
   assert.match(app, /now not set/);
-  assert.match(settingsView, /Not set/);
+  assert.doesNotMatch(settingsView, /Not set|data-rebind/);
   assert.match(customView, /Not set/);
   assert.match(read('src/main/settings.js'), /value === '' \|\| \/\^\[A-Za-z0-9\+\]\{1,64\}\$\//);
 });
@@ -93,13 +95,15 @@ test('hotkey reassignment warns, clears the old action, and shows Not set', () =
 test('the N lens is hideable and the Companion hotkey still opens Companion', () => {
   const settings = read('src/main/settings.js');
   const settingsView = read('src/renderer/js/views/settings.js');
+  const customView = read('src/renderer/js/views/custom-hotkeys.js');
   const app = read('src/renderer/js/app.js');
   const main = read('src/main/main.js');
   assert.match(settings, /lensPlacement: 1, showLens: true/);
   assert.match(settings, /typeof patch\.ui\.showLens === 'boolean'/);
   assert.match(settingsView, /id="show-lens"/);
   assert.match(settingsView, /ctx\.save\(\{ ui: \{ showLens: showLens\.checked \} \}\)/);
-  assert.match(settingsView, /toggleVisibility: 'Open \/ hide Companion'/);
+  assert.match(customView, /toggleVisibility: 'Open \/ hide Companion'/);
+  assert.doesNotMatch(settingsView, /toggleVisibility: 'Open \/ hide Companion'/);
   assert.match(app, /toggleVisibility: 'open \/ hide Companion'/);
   // The hotkey action is the existing Companion toggle, independent of the lens.
   assert.match(main, /toggleVisibility: toggleCompanion/);

@@ -1,5 +1,15 @@
 # Changelog
 
+## Release 1.0.1299 — Dedicated Companion Custom Hotkeys view
+
+- The Hotkeys card in Settings now contains only a clear **Change hotkeys** button, wired to `setView('custom-hotkeys')`. The embedded built-in shortcut list and `data-rebind` handlers were removed from the Settings view.
+- The existing `custom-hotkeys` Companion view now owns both the built-in shortcut controls (including modifier validation, conflict confirmation and "Not set"/failure display) and the existing custom hotkey add/edit/remove/capture controls. The rail entry and Settings return path are the same Companion navigation controls as before; no native window or backend work was added.
+- Custom hotkey behavior is preserved: adding immediately opens capture, editing keeps the saved accelerator, removal re-registers shortcuts, capture uses the existing main-process flow, and bindings persist through `updateSettings`. At the 20-entry limit the Add button is disabled and the handler refuses to overwrite an entry.
+- Tests: added `test/custom-hotkeys-ui.test.mjs` (render contracts for Settings handoff, dedicated view controls/failures/escaping, 20-limit guard, rail/title wiring); moved legacy hotkey-label assertions in `hotkeys-timers`/`builds-hotkey` to the dedicated view and fixed the stale 1.0.1295 Services descriptive-title assertion in `services-ui`. Overlay input audit updated to 130 checks.
+- Smoke harness: added an opt-in `--skip-lens-focus` mode that skips only lens-dependent visibility/overlap assertions when desktop activity hides the lens, and fixed pre-existing stale smoke setup (Services menu selectors now scoped to `#view-services` so the Planning hub cannot match; Builds “similar nodes” localStorage is snapshotted/reset/restored).
+- Verification: `node --test test/*.test.mjs` 932/932 pass; overlay input audit 130 checks; `npm run validate:data` 2 valid / 31 warnings; `npm run build:overlay`; `git diff --check`. Source smoke `npm run smoke -- --skip-lens-focus` produced `SMOKE_OK`, 103 captures, 0 renderer errors, `hotkeysViewOk: true`, `customHotkeysUiOk: true`, `customHotkeysRestoredOk: true`; lens visibility/overlap checks were skipped by the explicit switch per user instruction. Inspected `nyxih-settings-hotkeys.png`, `nyxih-custom-hotkeys.png` and `nyxih-custom-hotkeys-builtin.png`.
+- Release record: pending tag/CI/asset checks and installed-build smoke.
+
 ## Release 1.0.1298 — Fix planner Trade queries and compact modifier headers
 
 - openAtlasGroupTrade no longer sets invalid type. Uses GGG waystone pattern category map, rarity nonunique, map tier; tablet category map.tablet. All mapped selected mods min1.
