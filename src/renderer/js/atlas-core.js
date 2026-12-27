@@ -13,7 +13,7 @@ export function buildGraph(tree) {
   return { tree, nodes, adjacency, roots };
 }
 
-export const emptyPlan = (patch = '') => ({ schema: 1, patch, nodes: [], choices: {}, budget: 123 });
+export const emptyPlan = (patch = '') => ({ schema: 1, patch, nodes: [], choices: {} });
 
 // Roots are always available for zero points. Everything left must remain
 // connected to a root, otherwise the game would not allow the allocation.
@@ -37,7 +37,7 @@ export function cleanPlan(graph, plan) {
   }
   const nodes = [...candidates].filter((hash) => reachable.has(hash)).sort((a, b) => a - b);
   for (const hash of Object.keys(choices)) if (!reachable.has(Number(hash))) delete choices[hash];
-  return { schema: 1, patch: String(plan?.patch || graph.tree.patch || ''), nodes, choices, budget: Math.max(1, Math.min(999, Number(plan?.budget) || graph.tree.pointBudget || 123)) };
+  return { schema: 1, patch: String(plan?.patch || graph.tree.patch || ''), nodes, choices, ...(plan?.setup && typeof plan.setup === 'object' ? { setup: plan.setup } : {}) };
 }
 
 export function allocatedSet(graph, plan) {
@@ -46,6 +46,11 @@ export function allocatedSet(graph, plan) {
 }
 export const nodeCost = (graph, hash) => graph.roots.has(hash) || graph.nodes.get(hash)?.free ? 0 : 1;
 export const spent = (graph, plan) => cleanPlan(graph, plan).nodes.reduce((sum, hash) => sum + (graph.nodes.get(hash)?.free ? 0 : 1), 0);
+export function spentByTree(graph, plan) {
+  const counts = Object.fromEntries(SUBTREES.map((s) => [s, 0]));
+  for (const hash of cleanPlan(graph, plan).nodes) { const n = graph.nodes.get(hash); if (!n.free) counts[n.subTree] = (counts[n.subTree] || 0) + 1; }
+  return counts;
+}
 
 // Multi-source Dijkstra by POINT COST (not edge count): existing allocated
 // paths cost zero, so new routes attach to the closest owned branch.
@@ -88,8 +93,9 @@ export function toggleNode(graph, inputPlan, targetHash) {
   const path = pathTo(graph, plan, hash);
   if (!path) return { ok: false, reason: 'unreachable', plan };
   const added = path.filter((h) => !allocated.has(h) && !graph.roots.has(h));
+  // GGG's files do not state per-tree point caps. The planner therefore counts
+  // spent points honestly and never invents a limit that could block a valid build.
   const next = cleanPlan(graph, { ...plan, nodes: [...plan.nodes, ...added] });
-  if (spent(graph, next) > plan.budget) return { ok: false, reason: 'budget', plan };
   return { ok: true, action: 'allocated', plan: next, added, path };
 }
 
@@ -102,7 +108,7 @@ export function setChoice(plan, hash, index) {
 
 export function shareEncode(graph, plan) {
   const cleaned = cleanPlan(graph, plan);
-  const payload = JSON.stringify({ v: 1, p: graph.tree.patch, n: cleaned.nodes, c: cleaned.choices, b: cleaned.budget });
+  const payload = JSON.stringify({ v: 1, p: graph.tree.patch, n: cleaned.nodes, c: cleaned.choices, s: cleaned.setup || {} });
   const b64 = typeof Buffer !== 'undefined' ? Buffer.from(payload).toString('base64url') : btoa(payload).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   return `NYXATLAS1.${b64}`;
 }
@@ -113,7 +119,7 @@ export function shareDecode(graph, text) {
     const json = typeof Buffer !== 'undefined' ? Buffer.from(match[1], 'base64url').toString('utf8') : atob(match[1].replace(/-/g, '+').replace(/_/g, '/'));
     const obj = JSON.parse(json);
     if (obj.v !== 1 || !Array.isArray(obj.n)) return { ok: false, reason: 'Unsupported Atlas code version.' };
-    const plan = cleanPlan(graph, { nodes: obj.n, choices: obj.c || {}, budget: obj.b, patch: obj.p });
+    const plan = cleanPlan(graph, { nodes: obj.n, choices: obj.c || {}, patch: obj.p, setup: obj.s || {} });
     if (obj.p && obj.p !== graph.tree.patch) return { ok: false, reason: `Code is for patch ${obj.p}; this editor has ${graph.tree.patch}.` };
     return { ok: true, plan };
   } catch { return { ok: false, reason: 'That Atlas code is damaged.' }; }

@@ -1,5 +1,14 @@
 # Changelog
 
+## Release 1.0.1276 — Correct Atlas data, complete choice pickers, farming setup, cleaner presentation
+
+- User feedback: prototype descriptions merged lines, options incomplete, labels noisy, Planning visual inconsistent, strategy needs waystone/tablet setup. Retracted unreliable counts.
+- Authoritative ExileDB `/atlas/tree` payload for client1.0.1.2.2 (captured2026-12-27): exact 281 game nodes,300 links, names/full multi-line wording/order, complete choice descriptions; heuristic decodes49 choose-one nodes/159 options including previously missing Gift of the Cleansed, History of the Precursors, Heart of Corruption. 88 current per-node icons bundled. Old July/ExileData prototype references removed. Record exact source/attribution in NOTICE; source SHA in dataset.
+- Removed invented shared budget/caps: point counter reports total spent and per-tree spent separately; all valid reachable nodes can be allocated because files do not state per-tree caps. Small dots overview + muted real current icons high zoom, no always-on text labels—hover/select only.
+- Structured farming setup saved per plan: master, master passives, waystone tier/min modifiers/corrupted/rolls, tablet type/count/mandatory/optional modifiers. Store persists setup; undo snapshot and NYXATLAS1 share codes include it; quick summary/counter displayed. Planning cards restyled with Nyxih Services-like neutral surfaces/fonts.
+- Verification: focused16 tests pass; full gates below after rerun. Prior1.0.1275 retained as historical prototype.
+
+
 ## Release 1.0.1275 — Planning hub and interactive Atlas Tree editor + Quick Viewer
 
 - **Scope:** User approved building the roadmap from the Atlas research discussion: real editable Atlas passive tree, saved farming strategies, Companion Planning hub with Builds/Atlas entries, plus a lightweight hotkey viewer. Atlas plans deliberately separate from character `.build` data.

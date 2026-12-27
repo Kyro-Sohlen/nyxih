@@ -36,9 +36,24 @@
           <label>Tree name<input id="atlas-name" type="text" maxlength="70" placeholder="Breach farming" /></label>
           <label>Farming strategy<input id="atlas-farming" type="text" maxlength="40" list="atlas-farming-options" placeholder="Breach, Ritual, bossing…" /><datalist id="atlas-farming-options"><option value="General mapping"></option><option value="Breach"></option><option value="Ritual"></option><option value="Delirium"></option><option value="Expedition"></option><option value="Abyss"></option><option value="Incursion"></option><option value="Bossing"></option></datalist></label>
           <label>Description<textarea id="atlas-description" rows="2" maxlength="400" placeholder="What is this allocation for?"></textarea></label>
-          <label class="atlas-budget">Atlas points<input id="atlas-budget" type="number" min="1" max="999" value="123" /><span id="atlas-points">0 / 123 spent</span></label>
-          <div class="atlas-budget-bar"><span id="atlas-budget-fill"></span></div>
+<div class="atlas-budget"><span>Points spent</span><strong id="atlas-points">0 points</strong></div>
+<div id="atlas-tree-counts" class="atlas-tree-counts"></div>
         </section>
+        <details class="atlas-panel atlas-setup">
+          <summary>FARMING SET-UP</summary>
+          <div class="atlas-setup-grid">
+            <label>Atlas Master<select id="atlas-master"><option value="">None</option><option>Doryani</option><option>Hilda</option><option>Jado</option></select></label>
+            <label>Master passives<input id="atlas-master-passives" type="text" placeholder="Partial Translations, Unexpected Missions" /></label>
+            <label>Waystone tier<input id="atlas-waystone-tier" type="number" min="1" max="16" placeholder="15" /></label>
+            <label>Minimum modifiers<input id="atlas-waystone-mods" type="number" min="0" max="6" placeholder="6" /></label>
+            <label class="atlas-check"><input id="atlas-waystone-corrupted" type="checkbox" /> Corrupted waystone</label>
+            <label class="atlas-span">Waystone rolls — one per line<textarea id="atlas-waystone-rolls" rows="2" placeholder="67% increased Monster Rarity"></textarea></label>
+            <label>Tablet type<input id="atlas-tablet-type" type="text" placeholder="Delirium Tablet" /></label>
+            <label>Tablet count<input id="atlas-tablet-count" type="number" min="0" max="5" placeholder="3" /></label>
+            <label class="atlas-span">Mandatory tablet modifiers — one per line<textarea id="atlas-tablet-must" rows="3"></textarea></label>
+            <label class="atlas-span">Optional / luxury modifiers — one per line<textarea id="atlas-tablet-optional" rows="3"></textarea></label>
+          </div>
+        </details>
         <section class="atlas-panel atlas-search">
           <div class="atlas-panel-title"><span>SEARCH NODES</span><span id="atlas-search-count"></span></div>
           <div class="atlas-search-row"><select id="atlas-subtree" aria-label="Atlas tree filter"></select><input id="atlas-search" type="search" placeholder="Mechanic, node or stat…" /></div>

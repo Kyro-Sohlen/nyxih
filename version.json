@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1275",
+  "latestAppVersion": "1.0.1276",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-24",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1275 — Planning hub with Builds and a new interactive Atlas Tree editor: current-patch 281-node graph, allocation paths and refunds, search, saved farming strategies, undo/redo, share codes and a compact Alt+Shift+A Atlas Quick Viewer.",
+  "notes": "Nyxih 1.0.1276 — Planning hub with Builds and a new interactive Atlas Tree editor: current-patch 281-node graph, allocation paths and refunds, search, saved farming strategies, undo/redo, share codes and a compact Alt+Shift+A Atlas Quick Viewer.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1275-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1275-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1276-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1276-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

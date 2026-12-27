@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { buildGraph, cleanPlan, emptyPlan, allocatedSet, spent, pathTo, toggleNode, setChoice, shareEncode, shareDecode, searchNodes, SUBTREES } from '../src/renderer/js/atlas-core.js';
+import { buildGraph, cleanPlan, emptyPlan, allocatedSet, spent, spentByTree, pathTo, toggleNode, setChoice, shareEncode, shareDecode, searchNodes, SUBTREES } from '../src/renderer/js/atlas-core.js';
 
 const require = createRequire(import.meta.url);
 const tree = JSON.parse(fs.readFileSync(new URL('../data/poe2/atlas/tree.json', import.meta.url), 'utf8'));
@@ -23,14 +23,14 @@ test('current Atlas snapshot is complete, positioned and connected to all seven 
   assert.ok(Object.values(tree.nodes).filter((n) => n.choices).length >= 40);
 });
 
-test('click-to-allocate finds a path, charges points and budget rejects over-spending', () => {
+test('click-to-allocate finds a path, charges points and reports counts per tree without inventing a cap', () => {
   const start = [...graph.roots].find((r) => graph.adjacency.get(r).some((n) => !graph.roots.has(n) && !graph.nodes.get(n).free));
   const first = graph.adjacency.get(start).find((n) => !graph.roots.has(n) && !graph.nodes.get(n).free);
   let result = toggleNode(graph, emptyPlan(tree.patch), first);
   assert.equal(result.ok, true); assert.ok(allocatedSet(graph, result.plan).has(first)); assert.ok(spent(graph, result.plan) >= 1);
-  const tiny = { ...result.plan, budget: 1 };
-  const far = [...graph.nodes.keys()].find((h) => !allocatedSet(graph, tiny).has(h) && (pathTo(graph, tiny, h)?.reduce((s, x) => s + (allocatedSet(graph, tiny).has(x) ? 0 : graph.nodes.get(x).free ? 0 : 1), 0) > 1));
-  result = toggleNode(graph, tiny, far); assert.equal(result.ok, false); assert.equal(result.reason, 'budget');
+  const counts = spentByTree(graph, result.plan); assert.equal(Object.values(counts).reduce((a, b) => a + b, 0), spent(graph, result.plan));
+  const far = [...graph.nodes.keys()].find((h) => !allocatedSet(graph, result.plan).has(h));
+  const next = toggleNode(graph, result.plan, far); assert.equal(next.ok, true, 'game files provide no caps, so valid paths must not be blocked');
 });
 
 test('refund cascades disconnected nodes back to the root and undo-compatible plan stays clean', () => {
@@ -58,8 +58,8 @@ test('Atlas strategies persist independently in userData with validation and act
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nyxih-atlas-'));
   try {
     let state = store.read(dir); assert.equal(state.plans.length, 1); assert.equal(state.plans[0].name, 'My Atlas Plan');
-    const plan = { ...state.plans[0], id: 'breach-test', name: 'Breach farming', description: 'Scarab strategy', farming: 'Breach', nodes: [Object.values(tree.nodes).find((n) => !n.atlasRoot).hash, 999999999, tree.roots[0]], budget: 80, choices: { [Object.values(tree.nodes).find((n) => n.choices).hash]: 1 } };
-    let saved = store.save(dir, plan); assert.equal(saved.ok, true); assert.equal(saved.plan.name, 'Breach farming'); assert.equal(saved.plan.nodes.length, 1); assert.equal(saved.plan.budget, 80);
+    const plan = { ...state.plans[0], id: 'breach-test', name: 'Breach farming', description: 'Scarab strategy', farming: 'Breach', nodes: [Object.values(tree.nodes).find((n) => !n.atlasRoot).hash, 999999999, tree.roots[0]], choices: { [Object.values(tree.nodes).find((n) => n.choices).hash]: 1 }, setup: { master: 'Jado', waystoneTier: 15, waystoneCorrupted: true, tabletCount: 3, tabletMust: ['Unique Bosses'] } };
+    let saved = store.save(dir, plan); assert.equal(saved.ok, true); assert.equal(saved.plan.name, 'Breach farming'); assert.equal(saved.plan.nodes.length, 1); assert.equal(saved.plan.setup.master, 'Jado'); assert.equal(saved.plan.setup.tabletCount, 3);
     assert.equal(saved.state.activePlanId, 'breach-test');
     const dup = store.save(dir, { ...plan, id: 'breach-two', name: 'Breach experimental' }); assert.equal(dup.state.plans.length, 3);
     store.setActive(dir, 'atlas-default'); assert.equal(store.read(dir).activePlanId, 'atlas-default');

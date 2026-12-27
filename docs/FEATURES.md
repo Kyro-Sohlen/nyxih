@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1275 (2026-12-27)
+**Status:** current as of 1.0.1276 (2026-12-27)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1276 highlights (2026-12-27)
+
+- Replaced inaccurate prototype Atlas merge with ExileDB 1.0.1.2.2 game-file verified payload: exact description order/newlines; 281 nodes/300 edges; 49 choice nodes and 159 options; 88 current icons. Old July references removed from generation.
+- Removed always-on canvas names; current icons loaded individually; per-tree point counters replace invented budget; Planning hub restyled to Services-like neutral cards/fonts.
+- Per-strategy structured farming setup persisted by atlas-store and core share codes; undo/redo snapshots include setup. Fields for master/passives, waystone tier/minimum mods/corruption/rolls, tablet type/count/must/optional lists.
 
 ## 1.0.1275 highlights (2026-12-27)
 

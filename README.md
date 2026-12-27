@@ -75,6 +75,15 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1276
+
+Released 2026-12-27.
+
+- **Atlas data corrected:** replaced the prototype feed with ExileDB’s game-file-verified patch1.0.1.2.2 payload. Exact game wording/order is preserved (including multi-line descriptions); **49 choose-one nodes have complete option lists (159 options)**, including Gift of the Cleansed, History of the Precursors and Heart of Corruption. 88 current icons are bundled.
+- **Farming set-up per strategy:** Atlas Master + passives, waystone tier/minimum modifiers/corruption/rolls, tablet type/count, mandatory and optional tablet modifiers. Saved locally and included in `NYXATLAS1.` plan codes. Undo/redo also restores setup.
+- **Honest point counters:** no invented shared budget. Shows points spent overall and for each of Atlas, Ritual, Breach, Delirium, Abyss, Incursion and Expedition; GGG files do not state per-tree caps.
+- **Cleaner tree/Planning:** node names removed from canvas (hover tooltip/selected panel only); actual current node icons restored; Planning cards restyled to match Services instead of a separate promotional design.
+
 ## Status: 1.0.1275
 
 Released 2026-12-27.

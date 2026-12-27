@@ -8,7 +8,7 @@ const VALID = new Set(Object.keys(tree.nodes).map(Number));
 const MAX_PLANS = 200;
 
 function defaultPlan(now = new Date().toISOString()) {
-  return { schema: 1, patch: tree.patch, id: 'atlas-default', name: 'My Atlas Plan', description: '', farming: 'General mapping', nodes: [], choices: {}, budget: tree.pointBudget, createdAt: now, updatedAt: now };
+  return { schema: 1, patch: tree.patch, id: 'atlas-default', name: 'My Atlas Plan', description: '', farming: 'General mapping', nodes: [], choices: {}, setup: {}, createdAt: now, updatedAt: now };
 }
 function normalizePlan(raw, existing = null) {
   if (!raw || typeof raw !== 'object') return null;
@@ -25,7 +25,7 @@ function normalizePlan(raw, existing = null) {
     name: String(raw.name || 'Untitled strategy').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 70) || 'Untitled strategy',
     description: String(raw.description || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, 400),
     farming: String(raw.farming || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 40),
-    nodes, choices, budget: Math.max(1, Math.min(999, Number.isFinite(Number(raw.budget)) ? Math.round(Number(raw.budget)) : tree.pointBudget)),
+    nodes, choices, setup: raw.setup && typeof raw.setup === 'object' ? raw.setup : {},
     createdAt: existing?.createdAt || (typeof raw.createdAt === 'string' ? raw.createdAt : now), updatedAt: now
   };
 }
