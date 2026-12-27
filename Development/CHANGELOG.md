@@ -1,5 +1,10 @@
 # Changelog
 
+## Release 1.0.1290 — Slimmer Note header (window family pending)
+
+- note.css .note-head padding9px→6px, brand badge24→22. Other window headers unchanged; broad shared shell still to implement.
+
+
 ## Release 1.0.1289 — Compact option-only choice hover and stronger numerals
 
 - showTip for choice nodes now renders only numbered option list; no title/kind/subtree/allocated line, no base effect block, no footer action hint. Compact CSS gap2, padding 7x8, option padding3x5. Selected remains highlighted.

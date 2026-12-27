@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1290
+
+Released 2026-12-27.
+
+- Slightly reduced Note title bar height and brand badge size. The shared slim title bar for other secondary windows remains pending.
+
 ## Status: 1.0.1289
 
 Released 2026-12-27.
