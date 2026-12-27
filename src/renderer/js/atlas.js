@@ -2,6 +2,7 @@ import { buildGraph, cleanPlan, emptyPlan, allocatedSet, spent, spentByTree, tog
 import { enhanceSelects } from './select-menu.js';
 import { TABLET_TYPES } from './regex-core.js';
 import POE2_AFFIXES from './regex-affixes-poe2.js';
+import { MODIFIER_TRADE_STATS } from './atlas-modifier-trade.js';
 
 const $ = (id) => document.getElementById(id);
 const isViewer = new URLSearchParams(location.search).get('viewer') === '1';
@@ -110,12 +111,36 @@ function renderSetupLists() {
     const box = $({ waystoneRolls: 'atlas-waystone-rolls', tabletMust: 'atlas-tablet-must', tabletOptional: 'atlas-tablet-optional' }[field]); box.innerHTML = '';
     if (!s[field]?.length) { box.innerHTML = '<span class="atlas-empty-mods">None added yet</span>'; continue; }
     s[field].forEach((text, index) => {
+      const kind = field === 'waystoneRolls' ? 'waystone' : 'tablet';
+      const token = (POE2_AFFIXES.find((entry) => entry.name === kind)?.tokens || []).find((entry) => entry.name === text || entry.text === text);
+      const tradeId = MODIFIER_TRADE_STATS[kind]?.[text];
       const chip = document.createElement('span'); chip.className = 'atlas-mod-chip';
-      chip.innerHTML = `<span class="atlas-mod">${esc(text)}</span><button type="button" title="Remove modifier" aria-label="Remove modifier">×</button>`;
-      chip.querySelector('button').addEventListener('click', () => { const next = setupOf()[field].filter((_, i) => i !== index); saveSetup({ [field]: next }); });
+      chip.innerHTML = `<span class="atlas-mod">${esc(text)}</span><span class="atlas-chip-actions"><button type="button" class="atlas-mod-action" data-mod-action="trade" ${tradeId ? '' : 'disabled'} title="${tradeId ? 'Open Nyxih Trade Search with this modifier preloaded' : 'GGG has no matching trade stat for this custom wording'}">Trade</button><button type="button" class="atlas-mod-action" data-mod-action="regex" ${token?.regex ? '' : 'disabled'} title="${token?.regex ? 'Save a regex for this modifier in the Nyxih regex library' : 'Pick this modifier from the catalog to generate its regex'}">Regex</button><button type="button" class="atlas-mod-remove" data-mod-action="remove" title="Remove modifier" aria-label="Remove modifier">×</button></span>`;
+      chip.querySelector('[data-mod-action="remove"]').addEventListener('click', () => { const next = setupOf()[field].filter((_, i) => i !== index); saveSetup({ [field]: next }); });
+      chip.querySelector('[data-mod-action="trade"]').addEventListener('click', () => void openModifierTrade(field, text, tradeId));
+      chip.querySelector('[data-mod-action="regex"]').addEventListener('click', () => void saveModifierRegex(field, text, token));
       box.appendChild(chip);
     });
   }
+}
+async function openModifierTrade(field, text, statId) {
+  if (!statId) return;
+  const kind = field === 'waystoneRolls' ? 'waystone' : 'tablet';
+  const query = { status: { option: 'available' }, stats: [{ type: 'and', filters: [{ id: statId, disabled: false, hide: false, value: { min: 1 } }] }], type: kind === 'waystone' ? 'Waystone' : 'Precursor Tablet' };
+  if (kind === 'waystone' && Number.isFinite(Number(setupOf().waystoneTier)) && Number(setupOf().waystoneTier) > 0) {
+    query.filters = { map_filters: { filters: { map_tier: { min: Number(setupOf().waystoneTier), max: Number(setupOf().waystoneTier) } } } };
+  }
+  const result = await window.nyxih.openInTrade?.({ kind: 'item', queryBody: { query, sort: { price: 'asc' } }, label: `${kind === 'waystone' ? 'Waystone' : 'Tablet'} · ${text}`, statLabels: { [statId]: text } });
+  toast(result?.ok ? 'Trade Search opened with this modifier preloaded.' : (result?.message || 'Could not open Trade Search.'));
+}
+async function saveModifierRegex(field, text, token) {
+  if (!token?.regex) return;
+  const kind = field === 'waystoneRolls' ? 'Waystone' : 'Tablet';
+  const name = `Atlas ${kind} — ${text}`.slice(0, 150);
+  try {
+    await window.nyxih.librarySave({ kind: 'regex', name, body: token.regex, category: 'Atlas' });
+    toast(`Regex saved to Atlas: ${token.regex}`);
+  } catch (error) { toast(error?.message || 'Could not save the regex.'); }
 }
 let pickerRows = () => [], pickerCustom = null, pickerMode = '';
 function paintPicker(query = '') {
@@ -131,7 +156,7 @@ function paintPicker(query = '') {
     const b = document.createElement('button'); b.type = 'button'; b.className = `atlas-picker-option${row.selected ? ' is-picked' : ''}`;
     if (pickerMode === 'master' && row.icon) {
       b.className = `atlas-master-tile${row.selected ? ' is-picked' : ''}`;
-      b.innerHTML = `<span class="atlas-master-icon"><img src="./assets/${esc(row.selected ? row.activeIcon : row.icon)}" alt="" draggable="false" /><i>${row.selected ? '✓' : ''}</i></span><span class="atlas-master-tile-tip"><strong>${esc(row.label)}</strong>${row.flavour ? `<em>${esc(row.flavour)}</em>` : ''}<small>${row.selected ? 'Selected · click to remove' : 'Click to select'}</small></span>`;
+      b.innerHTML = `<span class="atlas-master-icon"><img src="./assets/${esc(row.selected ? row.activeIcon : row.icon)}" alt="" draggable="false" /><i>${row.selected ? '✓' : ''}</i></span><span class="atlas-master-name">${esc(row.label)}</span><span class="atlas-master-tile-tip"><strong>${esc(row.label)}</strong>${(row.effects || []).map((line) => `<b class="atlas-master-effect">${esc(line)}</b>`).join('')}${row.flavour ? `<em>${esc(row.flavour)}</em>` : ''}<small>${row.selected ? 'Selected · click to remove' : 'Click to select'}</small></span>`;
     } else b.innerHTML = `<span class="atlas-picker-check">${row.selected ? '✓' : '+'}</span><span><strong class="atlas-mod">${esc(row.label)}</strong>${row.sub ? `<small>${esc(row.sub)}</small>` : ''}</span>`;
     b.addEventListener('click', () => { row.onPick(); paintPicker($('atlas-picker-search').value); });
     box.appendChild(b);
@@ -147,7 +172,7 @@ function closePicker() { $('atlas-picker-backdrop').hidden = true; }
 function openMasterPassivesPicker() {
   const s = setupOf(), master = mastersCatalog?.masters?.[s.master];
   if (!master) { toast('Choose an Atlas Master first.'); return; }
-  const rows = () => master.passives.map((p) => ({ label: p.name, sub: `${p.name} ${p.flavour || 'Atlas Master passive'}`, icon: p.icon, activeIcon: p.activeIcon, flavour: p.flavour, selected: (setupOf().masterPassives || []).includes(p.name), onPick: () => {
+  const rows = () => master.passives.map((p) => ({ label: p.name, sub: `${p.name} ${(p.effects || []).join(' ')} ${p.flavour || ''}`, icon: p.icon, activeIcon: p.activeIcon, flavour: p.flavour, effects: p.effects || [], selected: (setupOf().masterPassives || []).includes(p.name), onPick: () => {
     const list = setupOf().masterPassives || [];
     if (!list.includes(p.name) && list.length >= 4) { toast('A Master allows at most 4 selected passives. Remove one first.'); return; }
     saveSetup({ masterPassives: list.includes(p.name) ? list.filter((n) => n !== p.name) : [...list, p.name] });
@@ -226,9 +251,10 @@ async function deletePlan() {
 function fitTree() {
   const r = canvas.getBoundingClientRect();
   let b = tree.bounds;
-  // The compact viewer opens framed on the ACTIVE strategy, not on empty
-  // corners of the whole Atlas. An empty plan still shows the whole tree.
-  const picked = isViewer && current?.nodes?.length ? current.nodes.map((h) => graph.nodes.get(h)).filter(Boolean) : [];
+  // Quick Viewer frames the complete Atlas symmetrically. Framing only the
+  // allocated nodes made minimax strategies bunch toward the right and look
+  // lower on that side because the unused left subtrees were outside the fit.
+  const picked = [];
   if (picked.length) {
     b = { minX: Math.min(...picked.map((n) => n.x)), maxX: Math.max(...picked.map((n) => n.x)), minY: Math.min(...picked.map((n) => n.y)), maxY: Math.max(...picked.map((n) => n.y)) };
     const padX = Math.max(380, (b.maxX - b.minX) * .22), padY = Math.max(300, (b.maxY - b.minY) * .22);
@@ -535,6 +561,17 @@ async function boot() {
   try {
     [tree, serverState, mastersCatalog] = await Promise.all([window.nyxih.atlasTree(), window.nyxih.atlasState(), window.nyxih.atlasMasters?.() || null]); graph = buildGraph(tree); tree = graph.tree;
     if (!serverState?.plans?.length) { toast('No saved Atlas strategies found.'); return; }
+    const renamedMasterPassives = { 'Eastern Knowledge': 'Secrets of the Azmeri', 'Careful Procurement': "Doryani's Procurement" };
+    for (const plan of serverState.plans) {
+      const names = plan.setup?.masterPassives;
+      if (!Array.isArray(names)) continue;
+      const valid = new Set((mastersCatalog?.masters?.[plan.setup.master]?.passives || []).map((p) => p.name));
+      const migrated = names.map((name) => renamedMasterPassives[name] || name).filter((name, index, all) => (!valid.size || valid.has(name)) && all.indexOf(name) === index);
+      if (migrated.length !== names.length || migrated.some((name, index) => name !== names[index])) {
+        plan.setup = { ...plan.setup, masterPassives: migrated };
+        await window.nyxih.atlasSavePlan?.(plan);
+      }
+    }
     $('atlas-patch-label').textContent = `PATCH ${tree.patch} · ${graph.nodes.size} NODES · ${tree.edges.length} CONNECTIONS`;
     document.title = isViewer ? 'Nyxih — Atlas Quick Viewer' : 'Nyxih — Atlas Tree';
     if (isViewer) { $('atlas-viewer-plan').innerHTML = serverState.plans.map((p) => `<option value="${esc(p.id)}">${esc(p.name || 'Untitled')}</option>`).join(''); $('atlas-viewer-plan').value = serverState.activePlanId || serverState.plans[0].id; }

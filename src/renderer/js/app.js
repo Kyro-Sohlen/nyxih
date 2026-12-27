@@ -610,27 +610,36 @@ function renderPlanning() {
     <div class="services-menu-head">
       <div class="services-menu-head-row"><div>
         <span class="eyebrow">Planning</span>
-        <h2>Plan your character or farming strategy</h2>
+        <h2>Plan your builds and Atlas strategy</h2>
       </div></div>
       <p class="muted small">Builds and Atlas strategies are separate plans. Open the full Path of Building viewer, or design an Atlas tree and save the Waystone and Tablet setup alongside it.</p>
     </div>
-    <button class="services-open-card" type="button" data-planning-open="builds">
-      <span class="services-open-icon"><svg class="icon"><use href="#i-build" /></svg></span>
-      <span class="services-open-copy"><strong>Open Builds</strong><span>Browse characters, gear, gems and calculations.</span></span>
-      <span class="services-open-arrow">›</span>
-    </button>
     <button class="services-open-card" type="button" data-planning-open="atlas">
       <span class="services-open-icon"><svg class="icon"><use href="#i-atlas" /></svg></span>
       <span class="services-open-copy"><strong>Open Atlas Tree</strong><span>Edit the current Atlas, choose bonuses and save farming strategies.</span></span>
       <span class="services-open-arrow">›</span>
     </button>
-    <div class="services-menu-note"><strong>Separate plans.</strong> Atlas allocations and farming setups stay independent of character builds. The Quick Viewer is read-only and reuses your saved strategies.</div>
-    <p class="services-menu-help">Atlas editor: Alt+A · Quick Viewer: Alt+Shift+A</p>
+    <div class="services-menu-grid">
+      <button class="services-menu-card" type="button" data-planning-open="builds">
+        <span class="services-menu-card-icon"><svg class="icon"><use href="#i-build" /></svg></span>
+        <span class="services-menu-card-copy"><strong>Open Builds</strong><span>Browse characters, gear, gems and calculations.</span></span>
+      </button>
+      <button class="services-menu-card" type="button" data-planning-open="viewer">
+        <span class="services-menu-card-icon"><svg class="icon"><use href="#i-atlas" /></svg></span>
+        <span class="services-menu-card-copy"><strong>Quick Viewer</strong><span>Read-only view of your saved Atlas strategies.</span></span>
+      </button>
+      <div class="services-menu-card services-menu-card-wide planning-info-tile">
+        <span class="services-menu-card-icon"><svg class="icon"><use href="#i-notes" /></svg></span>
+        <span class="services-menu-card-copy"><strong>Separate plans</strong><span>Atlas allocations and farming setups stay independent of character builds. The Quick Viewer reuses your saved strategies without changing them.</span></span>
+      </div>
+    </div>
+    <p class="services-menu-help">Atlas editor: <kbd>Alt+A</kbd> · Quick Viewer: <kbd>Alt+Shift+A</kbd></p>
   </section>`;
 }
 function bindPlanning(panel) {
   panel.querySelector('[data-planning-open="builds"]')?.addEventListener('click', () => window.nyxih.openBuilds?.());
   panel.querySelector('[data-planning-open="atlas"]')?.addEventListener('click', () => window.nyxih.openAtlas?.());
+  panel.querySelector('[data-planning-open="viewer"]')?.addEventListener('click', () => window.nyxih.atlasViewerOpen?.());
 }
 
 function bindChrome() {

@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1287 (2026-12-27)
+**Status:** current as of 1.0.1288 (2026-12-27)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1288 highlights (2026-12-27)
+
+- Current wiki catalog rebuilt: names/effects/flavour/36 icons, 4x3 ordered, selected names migration. Named labels and effect hover. Planning styling aligned. Modifier chip Trade/Regex actions with GGG stat map65/82 waystones,104/109 tablets; unsupported/custom disabled. Viewer full-tree fit.
 
 ## 1.0.1287 highlights (2026-12-27)
 

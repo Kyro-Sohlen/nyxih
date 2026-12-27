@@ -1,135 +1,149 @@
 {
-  "version": "maxroll-tree405",
-  "source": "https://assets-ng.maxroll.gg/poe2planner/game/tree405.json",
-  "attribution": "Atlas master class and passive names from Maxroll public planner data; Path of Exile 2 game data © Grinding Gear Games. Names only; no calculation imported.",
+  "version": "poe2wiki-2026-12-27",
+  "source": "https://www.poe2wiki.net/wiki/Atlas_Master",
+  "attribution": "Current master passive names, row order, effect text, flavour text and original icons from Path of Exile 2 Wiki (CC BY-NC-SA 3.0; underlying GGG game data/art).",
   "masters": {
     "Doryani": {
       "name": "Doryani's Science",
       "passives": [
         {
+          "id": "DoryaniKeystone3",
+          "name": "Evolutionary Pressure",
+          "tier": 1,
+          "effects": [
+            "1% increased Rarity of Items Dropped by Monsters per Explicit Modifier on the Map",
+            "2% increased Effectiveness of Monsters per Explicit Modifier on the Map",
+            "Rare Monsters have a 3% increased chance of Monster Modifiers per Explicit Modifier on the Map"
+          ],
+          "flavour": "The leylines can affect more than just the terrain... curious...",
+          "icon": "atlas-masters/DoryaniKeystone3.webp",
+          "activeIcon": "atlas-masters/DoryaniKeystone3.webp"
+        },
+        {
           "id": "DoryaniKeystone1",
           "name": "Stitch the Flesh",
-          "flavour": "Did you think I would let a simple thing like dying interfere with our work?",
-          "stats": {
-            "map_contains_+_portals": 1
-          },
+          "tier": 1,
+          "effects": [
+            "Your Maps have an additional Revival"
+          ],
+          "flavour": "Do you think I would let a simple thing like dying interfere with our work?",
           "icon": "atlas-masters/DoryaniKeystone1.webp",
-          "activeIcon": "atlas-masters/DoryaniKeystone1-active.webp"
+          "activeIcon": "atlas-masters/DoryaniKeystone1.webp"
         },
         {
           "id": "DoryaniKeystone2",
           "name": "Archaic Corruption",
+          "tier": 1,
+          "effects": [
+            "Monsters released from Essences become Corrupted"
+          ],
           "flavour": "Trapped within, Corruption endlessly matured.",
-          "stats": {
-            "map_essence_rare_monsters_are_corrupt": 1
-          },
           "icon": "atlas-masters/DoryaniKeystone2.webp",
-          "activeIcon": "atlas-masters/DoryaniKeystone2-active.webp"
-        },
-        {
-          "id": "DoryaniKeystone3",
-          "name": "Evolutionary Pressure",
-          "flavour": "The leylines can affect more than just the terrain... curious...",
-          "stats": {
-            "map_monster_dropped_item_rarity_+%_per_explicit_map_mod_affecting_area": 1,
-            "map_monster_potency_+%_per_explicit_map_mod_affecting_area": 2,
-            "map_rare_monster_modifiers_chance_%_per_explicit_map_mod_affecting_area": 3
-          },
-          "icon": "atlas-masters/DoryaniKeystone3.webp",
-          "activeIcon": "atlas-masters/DoryaniKeystone3-active.webp"
-        },
-        {
-          "id": "DoryaniKeystone4",
-          "name": "Improved Calibration",
-          "flavour": "The more we work with these leylines, the more I feel I... understand them...",
-          "stats": {
-            "atlas_keystone_prefix_or_suffix_mod_effect_+%_final": 25
-          },
-          "icon": "atlas-masters/DoryaniKeystone4.webp",
-          "activeIcon": "atlas-masters/DoryaniKeystone4-active.webp"
+          "activeIcon": "atlas-masters/DoryaniKeystone2.webp"
         },
         {
           "id": "DoryaniKeystone5",
           "name": "Disengaged Safeties",
+          "tier": 2,
+          "effects": [
+            "Map Areas are Irradiated"
+          ],
           "flavour": "Our long-term survival no longer matters. We are already dead men walking.",
-          "stats": {
-            "map_opened_maps_are_irradiated": 1
-          },
           "icon": "atlas-masters/DoryaniKeystone5.webp",
-          "activeIcon": "atlas-masters/DoryaniKeystone5-active.webp"
+          "activeIcon": "atlas-masters/DoryaniKeystone5.webp"
+        },
+        {
+          "id": "DoryaniKeystone4",
+          "name": "Improved Calibration",
+          "tier": 2,
+          "effects": [
+            "Waystones have 25% more effect of Prefix Modifiers or 25% more effect of Suffix Modifiers when opening Maps"
+          ],
+          "flavour": "The more we work with these leylines, the more I feel I... understand them...",
+          "icon": "atlas-masters/DoryaniKeystone4.webp",
+          "activeIcon": "atlas-masters/DoryaniKeystone4.webp"
         },
         {
           "id": "DoryaniKeystone6",
-          "name": "Careful Procurement",
+          "name": "Doryani's Procurement",
+          "tier": 2,
+          "effects": [
+            "Magic Monster Packs have 35% chance to have an additional Modifier"
+          ],
           "flavour": "We will need quite a few resources if we are to succeed. I will teach you.",
-          "stats": {
-            "map_magic_monster_additional_modifier_chance_%": 35
-          },
           "icon": "atlas-masters/DoryaniKeystone6.webp",
-          "activeIcon": "atlas-masters/DoryaniKeystone6-active.webp"
-        },
-        {
-          "id": "DoryaniKeystone7",
-          "name": "Volatile Connection",
-          "flavour": "I need more data on a new process. Please, do what you do best.",
-          "stats": {
-            "map_additional_corrupt_or_cleansed_mod_chance_%": 15
-          },
-          "icon": "atlas-masters/DoryaniKeystone7.webp",
-          "activeIcon": "atlas-masters/DoryaniKeystone7-active.webp"
+          "activeIcon": "atlas-masters/DoryaniKeystone6.webp"
         },
         {
           "id": "DoryaniKeystone8",
           "name": "Mechanical Guardians",
+          "tier": 3,
+          "effects": [
+            "Non-Unique Strongboxes are guarded by a dormant Construct",
+            "These Strongboxes only roll Modifiers which apply to the Construct",
+            "Opening the Strongbox activates the Construct",
+            "Strongboxes have 2% increased Item Quantity per Modifier"
+          ],
           "flavour": "Their creators are long since dust, but their duty remains.",
-          "stats": {
-            "map_strongbox_robot_rare_guard_enabled": 1,
-            "map_strongboxes_have_+%_quantity_per_mod": 2
-          },
           "icon": "atlas-masters/DoryaniKeystone8.webp",
-          "activeIcon": "atlas-masters/DoryaniKeystone8-active.webp"
+          "activeIcon": "atlas-masters/DoryaniKeystone8.webp"
         },
         {
           "id": "DoryaniKeystone9",
           "name": "Hidden Patterns",
+          "tier": 3,
+          "effects": [
+            "10% chance when completing a Map to make nearby Maps accessible"
+          ],
           "flavour": "It's all connected. The Grand Project... I can almost see its intent...",
-          "stats": {
-            "map_nearby_maps_accessible_on_completion_chance_%": 10
-          },
           "icon": "atlas-masters/DoryaniKeystone9.webp",
-          "activeIcon": "atlas-masters/DoryaniKeystone9-active.webp"
+          "activeIcon": "atlas-masters/DoryaniKeystone9.webp"
         },
         {
-          "id": "DoryaniKeystone10",
-          "name": "Dam the River",
-          "flavour": "There's some sort of energy flow underneath reality. Could it be...?",
-          "stats": {
-            "map_azmeri_spirits_only_possess_at_full_power": 1
-          },
-          "icon": "atlas-masters/DoryaniKeystone10.webp",
-          "activeIcon": "atlas-masters/DoryaniKeystone10-active.webp"
-        },
-        {
-          "id": "DoryaniKeystone11",
-          "name": "Remnants of Greatness",
-          "flavour": "They are drawn to the power of the Grand Project. They know not why.",
-          "stats": {
-            "map_spawn_precursor_terraformer_chance_%": 20
-          },
-          "icon": "atlas-masters/DoryaniKeystone11.webp",
-          "activeIcon": "atlas-masters/DoryaniKeystone11-active.webp"
+          "id": "DoryaniKeystone7",
+          "name": "Volatile Connection",
+          "tier": 3,
+          "effects": [
+            "15% chance areas are Cleansed or Corrupted"
+          ],
+          "flavour": "I need more data on a new process. Please, do what you do best.",
+          "icon": "atlas-masters/DoryaniKeystone7.webp",
+          "activeIcon": "atlas-masters/DoryaniKeystone7.webp"
         },
         {
           "id": "DoryaniKeystone12",
           "name": "Head of the Snake",
+          "tier": 4,
+          "effects": [
+            "Pinnacle Bosses have 25% chance to drop an additional Unique item",
+            "Pinnacle Bosses have a single Revive",
+            "Powerful Map Bosses have 5% chance when defeated to reveal a nearby Citadel"
+          ],
           "flavour": "We need a smarter strategy. We must aim for the top.",
-          "stats": {
-            "map_pinnacles_have_1_portal": 1,
-            "map_pinnacle_boss_additional_unique_drop_chance_%": 25,
-            "map_powerful_map_boss_chance_to_reveal_citadel_nearby_%": 5
-          },
           "icon": "atlas-masters/DoryaniKeystone12.webp",
-          "activeIcon": "atlas-masters/DoryaniKeystone12-active.webp"
+          "activeIcon": "atlas-masters/DoryaniKeystone12.webp"
+        },
+        {
+          "id": "DoryaniKeystone10",
+          "name": "Dam the River",
+          "tier": 4,
+          "effects": [
+            "Azmeri Spirits only Possess monsters after reaching maximum empowerment"
+          ],
+          "flavour": "There's some sort of energy flow underneath reality. Could it be...?",
+          "icon": "atlas-masters/DoryaniKeystone10.webp",
+          "activeIcon": "atlas-masters/DoryaniKeystone10.webp"
+        },
+        {
+          "id": "DoryaniKeystone11",
+          "name": "Remnants of Greatness",
+          "tier": 4,
+          "effects": [
+            "Map Bosses have 20% chance to be guarding a Precursor Terraformer which can be used to change the biome of a group of maps nearby"
+          ],
+          "flavour": "They are drawn to the power of the Grand Project. They know not why.",
+          "icon": "atlas-masters/DoryaniKeystone11.webp",
+          "activeIcon": "atlas-masters/DoryaniKeystone11.webp"
         }
       ]
     },
@@ -139,126 +153,138 @@
         {
           "id": "HildaKeystone1",
           "name": "Breeding Season",
+          "tier": 1,
+          "effects": [
+            "15% increased Rare Monsters",
+            "Rare Monsters have 25% increased chance of Monster Modifiers"
+          ],
           "flavour": "What's gotten into this lot, I wonder?",
-          "stats": {
-            "map_rare_monster_modifiers_chance_%": 25,
-            "map_number_of_rare_packs_+%": 15
-          },
           "icon": "atlas-masters/HildaKeystone1.webp",
-          "activeIcon": "atlas-masters/HildaKeystone1-active.webp"
+          "activeIcon": "atlas-masters/HildaKeystone1.webp"
         },
         {
           "id": "HildaKeystone2",
           "name": "Mighty Prey",
+          "tier": 1,
+          "effects": [
+            "25% chance to upgrade Map Bosses to Powerful Map Bosses"
+          ],
           "flavour": "Some days you're the spear, some days you're the boar!",
-          "stats": {
-            "map_powerful_boss_chance_%": 25
-          },
           "icon": "atlas-masters/HildaKeystone2.webp",
-          "activeIcon": "atlas-masters/HildaKeystone2-active.webp"
+          "activeIcon": "atlas-masters/HildaKeystone2.webp"
         },
         {
           "id": "HildaKeystone3",
           "name": "Scarred Lands",
+          "tier": 1,
+          "effects": [
+            "15% increased number of Runic Monster Markers",
+            "20% increased number of Rare Expedition Monsters"
+          ],
           "flavour": "Something terrible happened here long ago.",
-          "stats": {
-            "map_expedition_rare_monsters_+%": 20,
-            "map_expedition_elite_marker_count_+%": 15
-          },
           "icon": "atlas-masters/HildaKeystone3.webp",
-          "activeIcon": "atlas-masters/HildaKeystone3-active.webp"
-        },
-        {
-          "id": "HildaKeystone4",
-          "name": "Dangerous Game",
-          "flavour": "They're not gonna make it easy.",
-          "stats": {
-            "map_rogue_exile_flee_to_adjacent_map_on_death_chance_%": 20
-          },
-          "icon": "atlas-masters/HildaKeystone4.webp",
-          "activeIcon": "atlas-masters/HildaKeystone4-active.webp"
+          "activeIcon": "atlas-masters/HildaKeystone3.webp"
         },
         {
           "id": "HildaKeystone5",
           "name": "Soul Eaters",
+          "tier": 2,
+          "effects": [
+            "Map Bosses have 2% increased Effectiveness per 100 Power of Monsters slain in the Area"
+          ],
           "flavour": "Some days, the hunt is thankless and brutal.",
-          "stats": {
-            "map_unique_monsters_gain_effectiveness_from_slain_power_+%": 2
-          },
           "icon": "atlas-masters/HildaKeystone5.webp",
-          "activeIcon": "atlas-masters/HildaKeystone5-active.webp"
+          "activeIcon": "atlas-masters/HildaKeystone5.webp"
+        },
+        {
+          "id": "HildaKeystone4",
+          "name": "Dangerous Game",
+          "tier": 2,
+          "effects": [
+            "Rogue Exiles have 20% chance to Flee to an adjacent Map and upgrade their Equipment"
+          ],
+          "flavour": "They're not gonna make it easy.",
+          "icon": "atlas-masters/HildaKeystone4.webp",
+          "activeIcon": "atlas-masters/HildaKeystone4.webp"
         },
         {
           "id": "HildaKeystone6",
           "name": "Will of the Draíocht",
+          "tier": 2,
+          "effects": [
+            "Azmeri Spirits cannot Possess Rare Monsters"
+          ],
           "flavour": "Sometimes, they hold out for bigger prey. I ken there's a reason.",
-          "stats": {
-            "map_azmeri_spirit_cannot_possess_rare_monsters": 1
-          },
           "icon": "atlas-masters/HildaKeystone6.webp",
-          "activeIcon": "atlas-masters/HildaKeystone6-active.webp"
-        },
-        {
-          "id": "HildaKeystone7",
-          "name": "Call of the Spirits",
-          "flavour": "All you've got do is listen, aye, and they'll guide you on.",
-          "stats": {
-            "map_unique_tormented_spirit_release_chance_%": 100
-          },
-          "icon": "atlas-masters/HildaKeystone7.webp",
-          "activeIcon": "atlas-masters/HildaKeystone7-active.webp"
-        },
-        {
-          "id": "HildaKeystone8",
-          "name": "Ancient Inscriptions",
-          "flavour": "Got no idea what they say, but they seem to fit together.",
-          "stats": {
-            "tablet_effect_+%_when_opening_a_map_per_different_tablet_affecting_area": 8
-          },
-          "icon": "atlas-masters/HildaKeystone8.webp",
-          "activeIcon": "atlas-masters/HildaKeystone8-active.webp"
+          "activeIcon": "atlas-masters/HildaKeystone6.webp"
         },
         {
           "id": "HildaKeystone9",
           "name": "Lethal Adaptation",
+          "tier": 3,
+          "effects": [
+            "40% increased Effectiveness of Unique Monsters with Modifiers"
+          ],
           "flavour": "Something's changin' 'em. Be ready to get bloody.",
-          "stats": {
-            "map_unique_monster_potency_+%_if_modified": 40
-          },
           "icon": "atlas-masters/HildaKeystone9.webp",
-          "activeIcon": "atlas-masters/HildaKeystone9-active.webp"
+          "activeIcon": "atlas-masters/HildaKeystone9.webp"
         },
         {
-          "id": "HildaKeystone10",
-          "name": "Patient Battue",
-          "flavour": "I'll make some noise and holler. Let's see if I can drive them your way!",
-          "stats": {
-            "map_1_rare_monster_replaced_by_random_map_boss_chance_%": 25,
-            "map_3_rare_monster_replaced_by_random_map_boss_chance_%": 5
-          },
-          "icon": "atlas-masters/HildaKeystone10.webp",
-          "activeIcon": "atlas-masters/HildaKeystone10-active.webp"
+          "id": "HildaKeystone7",
+          "name": "Call of the Spirits",
+          "tier": 3,
+          "effects": [
+            "Possessed Unique Monsters release Spirits on death"
+          ],
+          "flavour": "All you've got to do is listen, aye, and they'll guide you on.",
+          "icon": "atlas-masters/HildaKeystone7.webp",
+          "activeIcon": "atlas-masters/HildaKeystone7.webp"
+        },
+        {
+          "id": "HildaKeystone8",
+          "name": "Ancient Inscriptions",
+          "tier": 3,
+          "effects": [
+            "8% increased effect of Explicit Modifiers on Tablets for each type of Tablet affecting Map area"
+          ],
+          "flavour": "Got no idea what they say, but they seem to fit together.",
+          "icon": "atlas-masters/HildaKeystone8.webp",
+          "activeIcon": "atlas-masters/HildaKeystone8.webp"
         },
         {
           "id": "HildaKeystone11",
           "name": "Gutting and Skinning",
+          "tier": 4,
+          "effects": [
+            "Pinnacle Bosses may be scavenged for 5% chance to drop an additional Unique item",
+            "1% chance Unique Monsters may be scavenged for a Unique item"
+          ],
           "flavour": "Use every part of what you kill. To do otherwise is disrespectful.",
-          "stats": {
-            "map_pinnacle_can_get_bonus_loot_from_corpse_chance_%": 5,
-            "map_unique_monster_can_get_guaranteed_unique_from_corpse_chance_%": 1
-          },
           "icon": "atlas-masters/HildaKeystone11.webp",
-          "activeIcon": "atlas-masters/HildaKeystone11-active.webp"
+          "activeIcon": "atlas-masters/HildaKeystone11.webp"
         },
         {
           "id": "HildaKeystone12",
           "name": "Claimed Territories",
+          "tier": 4,
+          "effects": [
+            "Overlord's Influence and Overlord's Domain Atlas Passive Skills have 45% chance to add twice as much content"
+          ],
           "flavour": "You really wanna challenge their claim? Alright then... let's see how this goes.",
-          "stats": {
-            "map_powerful_map_boss_added_content_adds_extra_content_+%": 45
-          },
           "icon": "atlas-masters/HildaKeystone12.webp",
-          "activeIcon": "atlas-masters/HildaKeystone12-active.webp"
+          "activeIcon": "atlas-masters/HildaKeystone12.webp"
+        },
+        {
+          "id": "HildaKeystone10",
+          "name": "Patient Battue",
+          "tier": 4,
+          "effects": [
+            "5% chance 3 additional Rare Monsters are replaced by a random Map Boss",
+            "25% chance 1 Rare Monster is replaced by a random Map Boss"
+          ],
+          "flavour": "I'll make some noise and holler. Let's see if I can drive them your way!",
+          "icon": "atlas-masters/HildaKeystone10.webp",
+          "activeIcon": "atlas-masters/HildaKeystone10.webp"
         }
       ]
     },
@@ -266,132 +292,146 @@
       "name": "Jado's Spycraft",
       "passives": [
         {
-          "id": "JadoKeystone1",
-          "name": "Trove Seekers",
-          "flavour": "The Order hunts and secures artefacts too powerful for the world to handle.",
-          "stats": {
-            "map_rare_chest_amount_+%": 100,
-            "map_strongboxes_chance_to_be_unique_+%": 100
-          },
-          "icon": "atlas-masters/JadoKeystone1.webp",
-          "activeIcon": "atlas-masters/JadoKeystone1-active.webp"
+          "id": "JadoKeystone3",
+          "name": "Unexpected Missions",
+          "tier": 1,
+          "effects": [
+            "Corrupted Waystones open a Random Map Area when used on Basic Maps",
+            "Corrupted Waystones open Maps with 1 additional random Modifier"
+          ],
+          "flavour": "We go where our duty demands.",
+          "icon": "atlas-masters/JadoKeystone3.webp",
+          "activeIcon": "atlas-masters/JadoKeystone3.webp"
         },
         {
           "id": "JadoKeystone2",
           "name": "In The Wrong Hands",
+          "tier": 1,
+          "effects": [
+            "Powerful Map Bosses drop an additional unique item"
+          ],
           "flavour": "...there is no telling what damage could be wrought by such relics.",
-          "stats": {
-            "map_powerful_boss_has_guaranteed_unique_item": 1
-          },
           "icon": "atlas-masters/JadoKeystone2.webp",
-          "activeIcon": "atlas-masters/JadoKeystone2-active.webp"
+          "activeIcon": "atlas-masters/JadoKeystone2.webp"
         },
         {
-          "id": "JadoKeystone3",
-          "name": "Unexpected Missions",
-          "flavour": "We go where our duty demands.",
-          "stats": {
-            "map_corrupted_waystone_world_area_is_random_map": 1,
-            "map_corrupted_waystone_additional_mods_+": 1
-          },
-          "icon": "atlas-masters/JadoKeystone3.webp",
-          "activeIcon": "atlas-masters/JadoKeystone3-active.webp"
-        },
-        {
-          "id": "JadoKeystone4",
-          "name": "Unforeseen Threats",
-          "flavour": "We must remain vigilant.",
-          "stats": {
-            "map_completion_reveal_hidden_map_type_chance_%": 5
-          },
-          "icon": "atlas-masters/JadoKeystone4.webp",
-          "activeIcon": "atlas-masters/JadoKeystone4-active.webp"
+          "id": "JadoKeystone1",
+          "name": "Trove Seekers",
+          "tier": 1,
+          "effects": [
+            "100% increased amount of Rare Chests",
+            "Strongboxes have 100% increased chance to be Unique"
+          ],
+          "flavour": "The Order hunts and secures artefacts too powerful for the world to handle.",
+          "icon": "atlas-masters/JadoKeystone1.webp",
+          "activeIcon": "atlas-masters/JadoKeystone1.webp"
         },
         {
           "id": "JadoKeystone5",
           "name": "Mysterious Gifts",
+          "tier": 2,
+          "effects": [
+            "Rare Strongbox Monsters have 5% chance to drop a Cryptic Key",
+            "Unique Monsters have 1% chance to drop a Cryptic Key"
+          ],
           "flavour": "I have no answers for you. Some things... simply exist.",
-          "stats": {
-            "map_strongbox_keys_drop_from_unique_monsters_chance_%": 1,
-            "map_strongbox_keys_drop_from_strongbox_rare_monsters_chance_%": 5
-          },
           "icon": "atlas-masters/JadoKeystone5.webp",
-          "activeIcon": "atlas-masters/JadoKeystone5-active.webp"
+          "activeIcon": "atlas-masters/JadoKeystone5.webp"
         },
         {
           "id": "JadoKeystone6",
-          "name": "Eastern Knowledge",
-          "flavour": "The Order has had Kalguuran members... at times.",
-          "stats": {
-            "map_expedition2_remnant_generation_has_additional_lucky_roll_chance_%": 10
-          },
+          "name": "Secrets of the Azmeri",
+          "tier": 2,
+          "effects": [
+            "Players that kill Possessed monsters are Possessed by one Non-Released Spirit for 2 seconds per 10 empowerment of the Azmeri Spirit",
+            "Players may only be Possessed by one Azmeri Spirit this way",
+            "50% reduced maximum empowerment of Azmeri Spirits"
+          ],
+          "flavour": "They have failed the test of strength, and now we claim their spirit.",
           "icon": "atlas-masters/JadoKeystone6.webp",
-          "activeIcon": "atlas-masters/JadoKeystone6-active.webp"
+          "activeIcon": "atlas-masters/JadoKeystone6.webp"
+        },
+        {
+          "id": "JadoKeystone4",
+          "name": "Unforeseen Threats",
+          "tier": 2,
+          "effects": [
+            "5% chance on completing Maps for a nearby Anomaly Map to be revealed"
+          ],
+          "flavour": "We must remain vigilant.",
+          "icon": "atlas-masters/JadoKeystone4.webp",
+          "activeIcon": "atlas-masters/JadoKeystone4.webp"
         },
         {
           "id": "JadoKeystone7",
           "name": "Partial Translations",
+          "tier": 3,
+          "effects": [
+            "Randomly gain between 0 and 40% increased effect of Explict Modifiers on Tablets"
+          ],
           "flavour": "We have spent centuries deciphering Precursor writings. We know... a little.",
-          "stats": {
-            "tablet_effect_+%_when_opening_a_map_random_chance_up_to_X": 40
-          },
           "icon": "atlas-masters/JadoKeystone7.webp",
-          "activeIcon": "atlas-masters/JadoKeystone7-active.webp"
-        },
-        {
-          "id": "JadoKeystone8",
-          "name": "Stolen Relics",
-          "flavour": "Twenty years ago, the Order lost much. We will recover it.",
-          "stats": {
-            "map_strongbox_can_find_reliquary_box": 1
-          },
-          "icon": "atlas-masters/JadoKeystone8.webp",
-          "activeIcon": "atlas-masters/JadoKeystone8-active.webp"
+          "activeIcon": "atlas-masters/JadoKeystone7.webp"
         },
         {
           "id": "JadoKeystone9",
           "name": "Long Days",
+          "tier": 3,
+          "effects": [
+            "20% more chance of Random Extra Content"
+          ],
           "flavour": "We do not have the benefit of rest. Our task is never complete.",
-          "stats": {
-            "atlas_keystone_extra_content_chance_+%_final": 20
-          },
           "icon": "atlas-masters/JadoKeystone9.webp",
-          "activeIcon": "atlas-masters/JadoKeystone9-active.webp"
+          "activeIcon": "atlas-masters/JadoKeystone9.webp"
         },
         {
-          "id": "JadoKeystone10",
-          "name": "Keen Appraisal",
-          "flavour": "As a seeker of powerful artefacts, I know how to spot master works.",
-          "stats": {
-            "map_items_drop_exceptional_chance_+%": 50
-          },
-          "icon": "atlas-masters/JadoKeystone10.webp",
-          "activeIcon": "atlas-masters/JadoKeystone10-active.webp"
-        },
-        {
-          "id": "JadoKeystone11",
-          "name": "Untold Histories",
-          "flavour": "We are keepers of a world lost to the marches of time.",
-          "stats": {
-            "map_pinnacle_second_lineage_support_drop_chance_+%": 50,
-            "map_pinnacle_damage_taken_+%_final_from_master_keystone": -35,
-            "map_lineage_support_drop_chance_+%": 35
-          },
-          "icon": "atlas-masters/JadoKeystone11.webp",
-          "activeIcon": "atlas-masters/JadoKeystone11-active.webp"
+          "id": "JadoKeystone8",
+          "name": "Stolen Relics",
+          "tier": 3,
+          "effects": [
+            "Unique Strongboxes may be the Legacy of the Order, dropping a Twilight Reliquary Key"
+          ],
+          "flavour": "Twenty years ago, the Order lost much. We will recover it.",
+          "icon": "atlas-masters/JadoKeystone8.webp",
+          "activeIcon": "atlas-masters/JadoKeystone8.webp"
         },
         {
           "id": "JadoKeystone12",
           "name": "Ancient Activations",
+          "tier": 4,
+          "effects": [
+            "Powerful Map Bosses have 5% chance to add a Ancient Modifiers to a nearby Map"
+          ],
           "flavour": "There is a great mystery all around us. Be careful what you disturb.",
-          "stats": {
-            "map_powerful_map_boss_chance_to_add_atlas_event_when_killed_%": 5
-          },
           "icon": "atlas-masters/JadoKeystone12.webp",
-          "activeIcon": "atlas-masters/JadoKeystone12-active.webp"
+          "activeIcon": "atlas-masters/JadoKeystone12.webp"
+        },
+        {
+          "id": "JadoKeystone10",
+          "name": "Keen Appraisal",
+          "tier": 4,
+          "effects": [
+            "50% increased Exceptional Items found"
+          ],
+          "flavour": "As a seeker of powerful artefacts, I know how to spot master works.",
+          "icon": "atlas-masters/JadoKeystone10.webp",
+          "activeIcon": "atlas-masters/JadoKeystone10.webp"
+        },
+        {
+          "id": "JadoKeystone11",
+          "name": "Untold Histories",
+          "tier": 4,
+          "effects": [
+            "35% increased chance to find Lineage Supports",
+            "Pinnacle Bosses take 35% less Damage",
+            "Pinnacle Bosses have an 50% increased chance to drop Lineage Supports"
+          ],
+          "flavour": "We are keepers of a world lost to the marches of time.",
+          "icon": "atlas-masters/JadoKeystone11.webp",
+          "activeIcon": "atlas-masters/JadoKeystone11.webp"
         }
       ]
     }
   },
-  "provenance": "Names, raw effect values, flavour text and original normal/active icons from Maxroll public planner tree405; GGG game data, GGG art not relicensed."
+  "provenance": "Rebuilt from current Doryani's Science, Hilda's Hunting and Jado's Spycraft tables; replaces stale Maxroll tree405 names/icons."
 }

@@ -1,5 +1,14 @@
 # Changelog
 
+## Release 1.0.1288 — Current Master catalog, Services-aligned Planning, modifier Trade/Regex actions, balanced viewer
+
+- Rebuilt data/poe2/atlas/masters.json from current poe2wiki pages (oldid Doryani141464/Hilda132406/Jado141466): names,4 rows×3 order, effects, flavour. Downloaded36 original wiki icons into atlas-masters replacing stale Maxroll art. Master board now width470, visible names under icons, hover blue effects+orange lore; old names Eastern Knowledge/Careful Procurement migrated.
+- Planning render matches Services: hero Open Atlas Tree, two-column Open Builds/Quick Viewer tiles, wide Separate plans tile, same heading typography. Quick Viewer API wired.
+- Per-chip Trade/Regex buttons: generated atlas-modifier-trade.js mapping explicit GGG IDs65 waystone/104 tablet; disabled for unmapped/custom wording. Trade opens ctx.tradeSearchOpenImported raw query stats min1 with Waystone tier or Precursor Tablet type; Regex saves token.regex to regex library category Atlas.
+- Viewer fit always full tree bounds for symmetric centering.
+- 928 tests audit129 validate/build pass. UI runtime/visual not verified before this release.
+
+
 ## Release 1.0.1287 — Magic open-prefix/suffix boxes always auto-ticked
 
 - Restored1.0.1284 behavior: enabled default true for both open-slot rows on all Magic items, including real count0. Exact grouped-header fixture checks both aria-pressedtrue prefilled0. Rare stays unticked. Positive counts sent; checked zero omitted.

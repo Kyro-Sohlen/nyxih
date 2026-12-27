@@ -75,6 +75,15 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1288
+
+Released 2026-12-27.
+
+- Replaced stale Maxroll Master catalog with current Atlas Master data: correct names, 4×3 order by row, current icons (36), blue mechanical effects and original flavour text in hover cards. Visible names now appear beneath every icon. Saved legacy passive names migrate.
+- Planning landing shares Services layout: concise heading, Atlas hero card, Builds/Quick Viewer two-column tiles and wide guidance tile.
+- Waystone/Tablet modifier chips have Trade and Regex actions. Trade opens Nyxih Trade Search preloaded with the modifier stat and Waystone tier; Regex saves that modifier regex into the Regex library Atlas category. Modifiers without a GGG stat/custom text show disabled actions.
+- Quick Viewer fits the complete Atlas symmetrically instead of fitting only allocated nodes, fixing right-side sag.
+
 ## Status: 1.0.1287
 
 Released 2026-12-27.
