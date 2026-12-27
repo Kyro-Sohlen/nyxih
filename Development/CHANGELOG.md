@@ -3,7 +3,7 @@
 ## Release 1.0.1277 — Atlas icon repaint after asynchronous load
 
 - Source CDP verification of1.0.1276 found icons initially rendered as rings because images finished loading after first canvas draw. Added `img.onload = () => scheduleDraw()`; reload confirmed current icons visible. Verified Gift of the Cleansed allocation shows3 options and Shrines text, per-tree counter Atlas10 and saved setup {master:Jado, T15 corrupted,3 Delirium Tablet,...} via atlasState. Planning screenshot inspected neutral Nyxih style. No leftover always-on labels. User snapshot restored.
-- Gates: focused tests16 pass prior; final docs update requires license test/full run in release verification.
+- Verification: source Electron (CDP) confirmed Planning neutral restyle screenshot, icons visible after hard reload, Gift of the Cleansed allocated→10 points→three choices including Shrines description, Jado/T15 corrupted/3 Delirium Tablets/passives/modifier lists persisted through atlasState, per-tree counter Atlas10. User snapshot restored. Focused Atlas+licensing tests6 pass (full925 pass before icon one-line fix); syntax/diff pass. Release **`d2871843`**, tagv1.0.1277, CI52145153772 success; setup **192,807,880** SHA512 `GWIFD77q057OBKjvbQAWocqIGbe6914NrpzQ+wT3tgt46xqiY0SyH/Fc0BFIdSYqam/gK4/Khfb/WwrL6/MO9Q==` matches latest, portable **175,313,323**, block **202,590**. Installed1.0.1277 confirmed88icons+data packaged. Full official smoke not rerun.
 
 
 ## Release 1.0.1276 — Correct Atlas data, complete choice pickers, farming setup, cleaner presentation

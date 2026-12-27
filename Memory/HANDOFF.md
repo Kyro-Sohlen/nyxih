@@ -1,9 +1,9 @@
 # Nyxih — current handoff (for the next session)
 
 **Last updated:** 2026-12-27 (Europe/Budapest)
-**Current published release:** **Nyxih 1.0.1276** — commit **`0e59613f`**, tagv1.0.1276, CI52143944662 success. Authoritative ExileDB Atlas 1.0.1.2.2 data, full descriptions/options, setup fields, no invented budgets. Installed1.0.1276 verified tree+88icons packaged. Tests925/925 audit129; UI smoke not rerun after rapid data/UI correction.
+**Current published release:** **Nyxih 1.0.1277** — commit `d2871843`, tagv1.0.1277, CI52145153772 success. Atlas icon repaint fix; installed verified. 1.0.1276 corrected ExileDB data/full choices/setup. Source Electron CDP verified choices/setup/counters/icons; full official smoke not rerun.
 **Published assets:** setup **193,036,881 bytes**, portable **175,550,042 bytes**, blockmap **202,990**, latest.yml348; setup SHA-512 `w1riHmvrQoF4S8zSPIExZ4Zyvdey+UiaH5xeeif6YayLgBieWetwt4ej4YwGQ3oV5ByQCQU9qDBf94UEYHoDRw==` matches latest.yml. Release: <https://github.com/Kyro-Sohlen/nyxih/releases/tag/v1.0.1275>.
-**Installed app:** **1.0.1276** verified. Tests925/925, audit129, validate/build/diff pass. Installed package contains Atlas tree and88icons. Full smoke pending; do not assume refreshed setup UI visually verified.
+**Installed app:** **1.0.1277** at `%LOCALAPPDATA%\Programs\nyxih\Nyxih.exe`,88 Atlas icons/data packaged. Final checks: focused Atlas+licensing6 pass after one-line fix; full925 pass prior; overlay audit129; validate/build/diff pass. Source CDP verification of final UI passed. Official full smoke remains pending.
 **Post-release main:** clean after record commit; tests **925**. Known historical only: EE2 behavioral differential229 explained skips; do not run pre-tag installed smoke before remote latest catches up.
 **Current backend:** `C:\AI\Projects\nyxih-services` commit **`96838f9`** pushed; Worker **0.3.0** version `9b9d652d-3d3f-472b-97b4-fd39a9e27c0a`; D1 migration **`0003_trade_shares.sql`** applied remote. Endpoints POST `/trade-shares`, GET `/s/:id` or `/trade-shares/:id`, PUT `/trade-shares/:id` with creator edit token; table trade_shares; private tests16/16; live verified and temp row cleaned.
 

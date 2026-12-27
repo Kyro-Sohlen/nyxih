@@ -1231,3 +1231,6 @@ See `Development/CHANGELOG.md` (long history) and old `Memory/SESSION_LOG.md` / 
 
 ## 2026-12-27 — Released Nyxih 1.0.1276 (ExileDB verified data + setups, smoke not rerun)
 - Replaced prototype references with ExileDB page decoded RSC graph: exact281 nodes,300 edges,49 choice nodes159 options,88 downloaded icons. Fixed multiline/order/value accuracy. Removed canvas labels. Planning restyled. Added per-tree spent counts and editable structured farm setup fields persisted/share/undo. Store/core shape removed budgets. 925 tests audit129 validate/build pass. No complete UI smoke after final edits; installed1.0.1276 packaged data/icons verified. Release0e59613f CI52143944662 success setup192807811 portable175312838 block202538.
+
+## 2026-12-27 — Released Nyxih 1.0.1277 (verified Atlas UI icon repaint)
+- Goal round verified 1.0.1276 source via CDP: Planning restyle, current icons, Gift of the Cleansed options, Jado/T15/3 Delirium Tablet setup persisted/counters. Found icons did not repaint on async load; fixed img.onload scheduleDraw. Committed/tagged/CI success, installed1.0.1277 88icons packaged. Full official smoke still not rerun; goal remains active for further reference-quality/master work.
