@@ -1,5 +1,10 @@
 # Changelog
 
+## Release 1.0.1291 — Shared slim title bar for main secondary windows
+
+- New styles/slim-window.css loaded last in atlas/builds/compare/market/rapid-buy/regex-builder/search/war-atlas; body gets slim-window class. 44px strip, compact heading text, round22px brand marks, no border, same surface-panel-2; no-drag controls. Note remains base reference. Compact utility windows (live popup, price popup, timer, tasks, etc.) not yet migrated. Focused8/8 pass; no visual smoke.
+
+
 ## Release 1.0.1290 — Slimmer Note header (window family pending)
 
 - note.css .note-head padding9px→6px, brand badge24→22. Other window headers unchanged; broad shared shell still to implement.

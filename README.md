@@ -75,6 +75,12 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1291
+
+Released 2026-12-27.
+
+- Added shared slim-window title bar styling to Atlas, Builds, Compare, Market, Rapid Buy, Regex Builder, Trade Search and War Atlas: 44px quiet strip, compact title/eyebrow and round 22px logo while preserving controls and drag regions. Compact utility popups still need migration.
+
 ## Status: 1.0.1290
 
 Released 2026-12-27.

@@ -102,6 +102,7 @@ test('Nyxih 1.0 licence, notices, privacy, security and release docs are present
   }
 
 const readme = read('README.md');
+assert.match(readme, /^## Status: 1\.0\.1291$/m);
 assert.match(readme, /^## Status: 1\.0\.1290$/m);
 assert.match(readme, /^## Status: 1\.0\.1289$/m);
 assert.match(readme, /^## Status: 1\.0\.1288$/m);

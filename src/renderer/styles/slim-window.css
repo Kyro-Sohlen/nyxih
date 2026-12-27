@@ -1,0 +1,41 @@
+/*
+ * Shared slim window chrome, based on the Note window header: one quiet
+ * surface-panel strip, a small brand mark, compact title and right-aligned
+ * actions. Loaded last so each window keeps its own buttons/drag regions.
+ */
+.slim-window :is(.atlas-top, .pb-top, .market-top, .rb-top, .search-top, .wa-top, .compare-head) {
+  height: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  gap: 8px;
+  border-bottom: 0;
+  background: var(--surface-panel-2);
+  box-shadow: none;
+  -webkit-app-region: drag;
+}
+.slim-window :is(.atlas-top, .pb-top, .market-top, .rb-top, .search-top, .wa-top, .compare-head) :is(button, select, input, a, label, [role="button"]) {
+  -webkit-app-region: no-drag;
+}
+.slim-window :is(.atlas-top, .pb-top, .market-top, .rb-top, .search-top, .wa-top, .compare-head) :is(h1, strong) {
+  font-size: 13px;
+  line-height: 1.15;
+  font-weight: 600;
+}
+.slim-window :is(.atlas-top, .pb-top, .market-top, .rb-top, .search-top, .wa-top, .compare-head) :is(.atlas-eyebrow, .pb-eyebrow, .wa-eyebrow, .eyebrow) {
+  font-size: 13px;
+  line-height: 1.1;
+}
+.slim-window :is(.atlas-brand-mark, .pb-brand-mark, .market-brand-mark, .rb-brand-mark, .search-brand-mark, .wa-brand-mark) {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border-color: var(--brass-line);
+  background: var(--surface-brand-well);
+}
+.slim-window :is(.atlas-brand, .pb-brand, .market-brand, .rb-brand, .search-brand, .wa-brand, .wa-top-controls, .search-fields, .pb-top-actions, .wa-top-tabs) {
+  gap: 6px;
+}
+.slim-window :is(.atlas-top, .pb-top, .market-top, .rb-top, .search-top, .wa-top) :is(button, select, input) {
+  min-height: 26px;
+}
+.slim-window .brand-rule { height: 2px; opacity: .72; }
