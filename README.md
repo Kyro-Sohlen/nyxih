@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1285
+
+Released 2026-12-27.
+
+- **Open Prefix/Suffix counters now show their automatic counts explicitly**, e.g. `Open Prefixes (0 free · 1 of 1 used)` and the numeric field is prefilled with the free count. A Magic item with an actual free suffix (1) starts with that box ticked; a full Magic item with zero free slots does not show a pointless tick. Rare counters stay unticked but show their real counts.
+- The supplied Magic helmet is full: its two P1 stat lines are one hybrid prefix, plus one suffix. Magic allows 1 + 1, so both open counts really are zero.
+
 ## Status: 1.0.1284
 
 Released 2026-12-27.

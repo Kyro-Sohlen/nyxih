@@ -863,12 +863,14 @@ function poe2PropertyFilterRows(
       ['pseudo.pseudo_number_of_empty_suffix_mods', 'Open Suffixes', affixes.emptySuffixes]
     ]) {
       if (!Number.isFinite(value) || value < 0) continue;
+      const slotMax = id.includes('prefix') ? affixes.maxPrefixes : affixes.maxSuffixes;
       rows.push({
-        id, text, display: text, roll: value, rollText: String(value),
-        // Magic items have a single prefix and suffix. Their actual empty
-        // slots are part of the default Magic price check. Rare items show
-        // the same counters but start unticked, as those are optional.
-        enabled: enabledIds === undefined ? item.rarity === 'magic' : enabledIds.includes(id),
+        id, text, display: text, roll: value,
+        rollText: `${value} free · ${slotMax - value} of ${slotMax} used`,
+        // Magic items have one prefix and suffix: positive actual empty slots
+        // are auto-ticked. A full Magic item (0 free) and every Rare counter
+        // start unticked; all counts are still filled and shown automatically.
+        enabled: enabledIds === undefined ? (item.rarity === 'magic' && value > 0) : enabledIds.includes(id),
         min: Number.isFinite(mins[id]) ? mins[id] : value,
         max: Number.isFinite(maxs[id]) ? maxs[id] : null,
         bounds: null, tier: null, pseudo: false, implicit: false, fractured: false,
@@ -2927,8 +2929,8 @@ function isHybridExplicitGroup(group) {
 }
 
 function queryablePropertyRows(rows) {
-  // Open Prefixes/Open Suffixes at zero are informational defaults (and
-  // checked on Magic). Sending min:0 as a trade stat filters everything out on
+  // Open Prefixes/Open Suffixes at zero are informational defaults. Sending
+  // min:0 as a trade stat filters everything out on
   // GGG, so omit that zero-value constraint; positive counts or a user-entered
   // minimum still apply normally.
   return rows.filter((row) => row.enabled && !(

@@ -1,5 +1,10 @@
 # Changelog
 
+## Release 1.0.1285 — Explain auto-filled open-affix counts and remove pointless zero ticks
+
+- Root clarification: Magic max1 prefix+1 suffix; submitted helmet has one hybrid prefix (two P1 stat lines) + one suffix => 0 free both, already auto-filled. UI made explicit: rollText now `0 free · 1 of 1 used`, label and input prefilled. Magic auto-ticks only when actual open count positive; full Magic and all Rare counters unticked. Positive values sent. New sparse Magic regression one open suffix => checkbox enabled,min1,rollText `1 free · 0 of 1 used`; full gives0/0 unticked; Rare2/2 unticked. 928 tests/audit129/validate/build pass. Release pending.
+
+
 ## Release 1.0.1284 — Price-check checkbox/query consistency and Magic open-slot defaults
 
 - Root cause: initial renderer search sent rarities undefined before preview seeded [magic]; priceCheck default pseudo gave nonunique, so ticked Magic queried any and final raritySelection nonunique. Fix wrapper priceCheckWithRarities: omitted/null rarities uses item text own Normal/Magic/Rare override; explicit [] any and explicit lists unchanged. Direct priceCheck legacy default tests preserved.
