@@ -1237,3 +1237,6 @@ See `Development/CHANGELOG.md` (long history) and old `Memory/SESSION_LOG.md` / 
 
 ## 2026-12-27 — Atlas final verification (927 tests + official source/installed smoke)
 - Added exact wording/option regression assertions. 927/927 tests,audit129,validate/build pass. Source official smoke all boolean flags true0errors100shots price214/43 release155MB; installed1.0.1277 official smoke all true0errors price286/55. Only known lens-focus timing flake; snapshots restored. Goal objective closed on released1.0.1277; optional future improvements are validated master/mod catalogs and setup comparison.
+
+## 2026-12-27 — Released Nyxih 1.0.1278 (Atlas art/colors, full bonus popup, Services-style Planning)
+- User screenshot feedback: need rich game art/colors and readable selector with full descriptions. Added7 downloaded current ExileDB background paintings, colored icons all zoom, modal chooser with numbered options/full stats, allocated choice click reopen; Planning now exact Services classes. Verified source CDP art screenshot and Essence Dowsing8 options full text; tests927/927 audit129 validate/build. Releaseefbcae04 tagv1.0.1278 CI52148314870 success assets setup193540506 portable176046165 block203427 installed verified. Full smoke last passed1.0.1277, not rerun after this visual release.

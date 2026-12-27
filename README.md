@@ -79,7 +79,7 @@ Updates** also lets you check and install manually at any time.
 
 Released 2026-12-27.
 
-- **Atlas presentation:** bundled the current eight Atlas/subtree background paintings from ExileDB; all node icons now render in colour from the overview zoom (no grayscale wash or empty rings). No names drawn on the canvas.
+- **Atlas presentation:** bundled the current seven Atlas/subtree background paintings from ExileDB; all node icons now render in colour from the overview zoom (no grayscale wash or empty rings). No names drawn on the canvas.
 - **Bonus picker:** choosing a node with multiple options opens a centred dark modal with numbered choices and every option’s full effect text. Allocated choice nodes reopen the picker for reallocation rather than refunding; a clear selected-bonus card and button replace the unreadable native dropdown.
 - **Companion Planning:** now uses the actual Services menu components and spacing: eyebrow/headline, brass accent card rows, neutral note and help text. No separate promotional styling.
 - Verified in real Electron with artwork screenshot and Essence Dowsing showing all eight full option descriptions. 927/927 tests, audit129, validate/build pass; current assets/icons bundled.

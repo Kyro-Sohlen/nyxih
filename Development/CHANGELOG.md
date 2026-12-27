@@ -2,10 +2,10 @@
 
 ## Release 1.0.1278 — Current Atlas art/colors, full-description bonus popup, Services-identical Planning screen
 
-- User: reference current tree art colored; ours muddy dark; native select white/grey unreadable. Implemented bundled ExileDB current8 background images total731,722bytes, art painter layering main/subtree at exported world bounds; all current node icons visible in colour at overview (`grayscale18% brightness92%`, no hiding until.27), fixed overlap radii remain.
+- User: reference current tree art colored; ours muddy dark; native select white/grey unreadable. Implemented bundled ExileDB current7 background images total731,722bytes, art painter layering main/subtree at exported world bounds; all current node icons visible in colour at overview (`grayscale18% brightness92%`, no hiding until.27), fixed overlap radii remain.
 - Replaced native select with modal: numbered options, option name + full effect text; selection stored only when user chooses; choice nodes on allocation immediately open modal; clicking allocated choice node reopens modal; refund available in details; selected-bonus summary card; Escape/backdrop/close dismissal. Verified Essence Dowsing displays8 options full effects; art screenshot inspected.
 - Planning now literally uses Services menu classes/markup rather than custom gold promotional heading/cards. Hard reload showed class services-menu-view planning-hub, headline Plan your character or farming strategy,2 services-open-card.
-- Full gates927/927 tests,audit129,validate/build/diff; release CI/assets recorded below after upload.
+- Verification: **927/927 tests**, audit129, validate/build/diff pass. Source Electron CDP verified actual artwork screenshot, Essence Dowsing allocated opens modal showing all8 options with full effect text and hint; hard reload confirmed Planning uses Services classes and2 open cards. User snapshot restored. Release **`efbcae04`**, tagv1.0.1278, CI **52148314870 success**. Assets: setup **193,540,506** SHA512 `HbeHLlp4BgbWNP0tNpdlTQSn/D7P8sPD3qLv2ZFKjFKpSpW+WPOV5VjJ9XU6Zx1x+QhrrTkwY7P8FxfQnz6sug==` matches latest, portable **176,046,165**, block **203,427**. Installed1.0.1278 verified packaged7 art images and popup markup. Official full smoke not rerun after this visual release; last full source/installed smoke was1.0.1277.
 
 
 ## Release 1.0.1277 — Atlas icon repaint after asynchronous load
