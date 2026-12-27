@@ -88,7 +88,8 @@ const out = {
   subtrees: raw.subtrees.map((s) => ({ name: s.name === 'Atlas' ? 'Core Atlas' : s.name, sourceName: s.name, budget: null })),
   art: {
     background: { ...raw.background, file: `atlas-art/${raw.background.src.split('/').pop()}` },
-    subtrees: raw.subtrees.map((s) => s.background ? { name: s.name, ...s.background, file: `atlas-art/${s.background.src.split('/').pop()}` } : null).filter(Boolean)
+    subtrees: raw.subtrees.map((s) => s.background ? { name: s.name, ...s.background, file: `atlas-art/${s.background.src.split('/').pop()}` } : null).filter(Boolean),
+    frames: raw.frames.map((pair) => pair.map((src) => `atlas-art/${src.split('/').pop()}`))
   }
 };
 const target = path.join(root, 'data', 'poe2', 'atlas', 'tree.json');

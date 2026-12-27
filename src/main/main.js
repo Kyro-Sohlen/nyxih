@@ -6266,10 +6266,23 @@ async function start() {
   atlasViewerOpen: () => openAtlasViewerWindow(),
   closeAtlasViewer: () => closeAtlasViewerWindow(),
   atlasTree: () => atlasStore.tree,
+  atlasMasters: () => atlasStore.masters,
   atlasState: () => atlasStateNow(),
   atlasSavePlan: (payload) => { const result = atlasStore.save(app.getPath('userData'), payload); if (result.ok) broadcastAtlasState({ ok: true, activePlanId: result.plan.id, plans: result.state.plans }); return { ok: true, plan: result.plan }; },
   atlasDeletePlan: (id) => { const result = atlasStore.remove(app.getPath('userData'), String(id || '')); if (result.ok) broadcastAtlasState({ ok: true, activePlanId: result.activePlanId, plans: result.plans }); return result; },
   atlasSetActive: (id) => { const next = atlasStore.setActive(app.getPath('userData'), String(id || '')); broadcastAtlasState({ ok: true, ...next }); return { ok: true }; },
+  atlasShareCreate: async (payload) => {
+    if (SMOKE) return { ok: false, error: { message: 'Atlas share creation is unavailable in smoke.' } };
+    try { return await tradeShares.createShare(payload, { baseUrlValue: servicesBaseUrlPreview() }); } catch (error) { return { ok: false, error: { code: error?.code || 'share_failed', message: error?.message || 'Could not create the Atlas share link.' } }; }
+  },
+  atlasShareFetch: async (link) => {
+    if (SMOKE) return { ok: false, error: { message: 'Atlas share fetch is unavailable in smoke.' } };
+    try { return await tradeShares.fetchShare(link); } catch (error) { return { ok: false, error: { code: error?.code || 'share_fetch_failed', message: error?.message || 'Could not download that Atlas strategy.' } }; }
+  },
+  atlasShareUpdate: async (payload) => {
+    if (SMOKE) return { ok: false, error: { message: 'Atlas share update is unavailable in smoke.' } };
+    try { return await tradeShares.updateShare(payload); } catch (error) { return { ok: false, error: { code: error?.code || 'share_update_failed', message: error?.message || 'Could not update the shared Atlas strategy.' } }; }
+  },
     closeBuilds: () => closeBuildsWindow(),
     warAtlasLeagues: () => warAtlasApi().leagues(),
     warAtlasView: (payload = {}) => warAtlasApi().view(payload.variant, payload),

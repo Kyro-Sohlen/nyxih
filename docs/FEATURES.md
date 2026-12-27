@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1278 (2026-12-27)
+**Status:** current as of 1.0.1279 (2026-12-27)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1279 highlights (2026-12-27)
+
+- Frames/enlarged nodes, Nyxih blue modifiers, hover selected/options, no change button, custom pickers, chips, resizable sidebar, Cloudflare shares.
 
 ## 1.0.1278 highlights (2026-12-27)
 

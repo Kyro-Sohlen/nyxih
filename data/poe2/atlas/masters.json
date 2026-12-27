@@ -1,0 +1,166 @@
+{
+  "version": "maxroll-tree405",
+  "source": "https://assets-ng.maxroll.gg/poe2planner/game/tree405.json",
+  "attribution": "Atlas master class and passive names from Maxroll public planner data; Path of Exile 2 game data © Grinding Gear Games. Names only; no calculation imported.",
+  "masters": {
+    "Doryani": {
+      "name": "Doryani's Science",
+      "passives": [
+        {
+          "id": "DoryaniKeystone1",
+          "name": "Stitch the Flesh"
+        },
+        {
+          "id": "DoryaniKeystone2",
+          "name": "Archaic Corruption"
+        },
+        {
+          "id": "DoryaniKeystone3",
+          "name": "Evolutionary Pressure"
+        },
+        {
+          "id": "DoryaniKeystone4",
+          "name": "Improved Calibration"
+        },
+        {
+          "id": "DoryaniKeystone5",
+          "name": "Disengaged Safeties"
+        },
+        {
+          "id": "DoryaniKeystone6",
+          "name": "Careful Procurement"
+        },
+        {
+          "id": "DoryaniKeystone7",
+          "name": "Volatile Connection"
+        },
+        {
+          "id": "DoryaniKeystone8",
+          "name": "Mechanical Guardians"
+        },
+        {
+          "id": "DoryaniKeystone9",
+          "name": "Hidden Patterns"
+        },
+        {
+          "id": "DoryaniKeystone10",
+          "name": "Dam the River"
+        },
+        {
+          "id": "DoryaniKeystone11",
+          "name": "Remnants of Greatness"
+        },
+        {
+          "id": "DoryaniKeystone12",
+          "name": "Head of the Snake"
+        }
+      ]
+    },
+    "Hilda": {
+      "name": "Hilda's Hunting",
+      "passives": [
+        {
+          "id": "HildaKeystone1",
+          "name": "Breeding Season"
+        },
+        {
+          "id": "HildaKeystone2",
+          "name": "Mighty Prey"
+        },
+        {
+          "id": "HildaKeystone3",
+          "name": "Scarred Lands"
+        },
+        {
+          "id": "HildaKeystone4",
+          "name": "Dangerous Game"
+        },
+        {
+          "id": "HildaKeystone5",
+          "name": "Soul Eaters"
+        },
+        {
+          "id": "HildaKeystone6",
+          "name": "Will of the Draíocht"
+        },
+        {
+          "id": "HildaKeystone7",
+          "name": "Call of the Spirits"
+        },
+        {
+          "id": "HildaKeystone8",
+          "name": "Ancient Inscriptions"
+        },
+        {
+          "id": "HildaKeystone9",
+          "name": "Lethal Adaptation"
+        },
+        {
+          "id": "HildaKeystone10",
+          "name": "Patient Battue"
+        },
+        {
+          "id": "HildaKeystone11",
+          "name": "Gutting and Skinning"
+        },
+        {
+          "id": "HildaKeystone12",
+          "name": "Claimed Territories"
+        }
+      ]
+    },
+    "Jado": {
+      "name": "Jado's Spycraft",
+      "passives": [
+        {
+          "id": "JadoKeystone1",
+          "name": "Trove Seekers"
+        },
+        {
+          "id": "JadoKeystone2",
+          "name": "In The Wrong Hands"
+        },
+        {
+          "id": "JadoKeystone3",
+          "name": "Unexpected Missions"
+        },
+        {
+          "id": "JadoKeystone4",
+          "name": "Unforeseen Threats"
+        },
+        {
+          "id": "JadoKeystone5",
+          "name": "Mysterious Gifts"
+        },
+        {
+          "id": "JadoKeystone6",
+          "name": "Eastern Knowledge"
+        },
+        {
+          "id": "JadoKeystone7",
+          "name": "Partial Translations"
+        },
+        {
+          "id": "JadoKeystone8",
+          "name": "Stolen Relics"
+        },
+        {
+          "id": "JadoKeystone9",
+          "name": "Long Days"
+        },
+        {
+          "id": "JadoKeystone10",
+          "name": "Keen Appraisal"
+        },
+        {
+          "id": "JadoKeystone11",
+          "name": "Untold Histories"
+        },
+        {
+          "id": "JadoKeystone12",
+          "name": "Ancient Activations"
+        }
+      ]
+    }
+  }
+}

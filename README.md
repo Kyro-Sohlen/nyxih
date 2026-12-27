@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1279
+
+Released 2026-12-27.
+
+- Atlas: ornate current node frames, larger major nodes; rich hover shows selected bonus and every option; modifiers use Nyxih blue. Removed redundant Change button—click allocated choice to reopen.
+- Farming setup: custom themed pickers for Atlas Master, master passives (catalog per master), tablet type; searchable waystone/tablet modifier picker with add/remove blue chips and typed fallback. Side panel horizontally resizable220–600 and persists.
+- Cloudflare Share button creates/updates public Atlas strategy link (same backend snapshot mechanism as trade shares).
+
 ## Status: 1.0.1278
 
 Released 2026-12-27.

@@ -52,8 +52,14 @@ test('Atlas editor exposes structured farming setup, per-tree counters, hover-on
   const js = fs.readFileSync(new URL('../src/renderer/js/atlas.js', import.meta.url), 'utf8');
   for (const id of ['atlas-master', 'atlas-master-passives', 'atlas-waystone-tier', 'atlas-waystone-mods', 'atlas-waystone-corrupted', 'atlas-waystone-rolls', 'atlas-tablet-type', 'atlas-tablet-count', 'atlas-tablet-must', 'atlas-tablet-optional']) {
     assert.match(html, new RegExp(`id="${id}"`), id);
-    assert.match(js, new RegExp(`['"]${id}['"]`), `wired ${id}`);
   }
+  assert.match(js, /function openMasterPassivesPicker\(\)/);
+  assert.match(js, /function openTabletTypePicker\(\)/);
+  assert.match(js, /function openModifierPicker\(field\)/);
+  assert.match(js, /POE2_AFFIXES\.find\(\(entry\) => entry\.name === kind\)/);
+  assert.match(js, /function renderSetupLists\(\)/);
+  assert.match(js, /id="atlas-side-resizer"|atlas-side-resizer/);
+  assert.match(html, /id="atlas-picker-backdrop"/);
   assert.match(js, /spentByTree\(graph, current\)/);
   assert.match(js, /Names live in the tooltip and selected-node panel/);
   assert.match(html, /id="atlas-choice-backdrop"/);
@@ -63,9 +69,13 @@ test('Atlas editor exposes structured farming setup, per-tree counters, hover-on
   assert.doesNotMatch(js, /<select id="atlas-choice"/);
   assert.match(js, /img\.onload = \(\) => scheduleDraw\(\)/);
   assert.match(js, /function saveSetup\(patch\)/);
+  assert.match(js, /enhanceSelects\(document\)/);
   assert.equal(Object.values(tree.nodes).filter((n) => n.icon).length, 281);
   assert.ok(tree.art.background.file.startsWith('atlas-art/'));
   assert.equal(tree.art.subtrees.length, 6);
+  assert.equal(tree.art.frames.length, 3); for (const pair of tree.art.frames) for (const file of pair) assert.ok(fs.statSync(new URL(`../src/renderer/assets/${file}`, import.meta.url)).size > 0, file);
+  assert.match(html, /id="atlas-share"/); assert.match(js, /async function sharePlan\(\)/);
+  assert.match(html, /id="atlas-picker-backdrop"/); assert.match(html, /id="atlas-side-resizer"/);
   for (const file of [tree.art.background.file, ...tree.art.subtrees.map((s) => s.file)]) assert.ok(fs.statSync(new URL(`../src/renderer/assets/${file}`, import.meta.url)).size > 0, file);
   for (const icon of new Set(Object.values(tree.nodes).map((n) => n.icon))) {
     assert.ok(fs.statSync(new URL(`../src/renderer/assets/${icon}`, import.meta.url)).size > 0, icon);

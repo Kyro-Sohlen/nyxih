@@ -4,6 +4,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const tree = require('../../data/poe2/atlas/tree.json');
+const masters = require('../../data/poe2/atlas/masters.json');
 const VALID = new Set(Object.keys(tree.nodes).map(Number));
 const MAX_PLANS = 200;
 
@@ -26,6 +27,7 @@ function normalizePlan(raw, existing = null) {
     description: String(raw.description || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, 400),
     farming: String(raw.farming || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 40),
     nodes, choices, setup: raw.setup && typeof raw.setup === 'object' ? raw.setup : {},
+    ...(raw.share && typeof raw.share === 'object' && typeof raw.share.url === 'string' ? { share: { url: raw.share.url.slice(0, 500), editToken: /^[a-f0-9]{64}$/.test(String(raw.share.editToken || '')) ? raw.share.editToken : '', updatedAt: String(raw.share.updatedAt || '').slice(0, 40) } } : {}),
     createdAt: existing?.createdAt || (typeof raw.createdAt === 'string' ? raw.createdAt : now), updatedAt: now
   };
 }
@@ -62,4 +64,4 @@ function remove(userData, id) {
   write(userData, state); return { ok: true, ...state };
 }
 function setActive(userData, id) { const state = read(userData); if (state.plans.some((p) => p.id === id)) { state.activePlanId = id; write(userData, state); } return { ok: true, ...state }; }
-module.exports = { tree, defaultPlan, normalizePlan, read, save, remove, setActive };
+module.exports = { tree, masters, defaultPlan, normalizePlan, read, save, remove, setActive };

@@ -1,5 +1,13 @@
 # Changelog
 
+## Release 1.0.1279 — Reference-polish Atlas: frames, blue hover/options, interactive setup pickers, resizable panel, Cloudflare share
+
+- Visual: bundled6 current normal/active atlas frames; enlarged radii [50 small,76 notable,96 keystone,72 root]; frames drawn2.2× and icons1.72×; hover tooltip now full current-version with blue modifiers, numbered options, chosen highlight, action/path cost; details selected-bonus card blue and Change button removed.
+- Setup: native selects enhanced with Nyxih select-menu; master passive multi-picker from `data/poe2/atlas/masters.json` (Doryani/Hilda/Jado12 each); tablet type8-option picker; waystone82/tablet109 modifier catalog from existing regex data searchable picker; user-typed custom fallback; removable blue modifier chips; resizable sidebar250–600 persisted localStorage.
+- Share: backend validator accepts nyxih.atlas.plan bounded normalized snapshots same D1 endpoints; Worker deployed d75ab957..., backend commit a7714fa tests17/17; live create/fetch/update verified temp row removed. Client Share button creates link then updates same link on later clicks, stores share metadata locally, modal copy link. No recipient paste-link import UI yet.
+- Verified real Electron: frames/art screenshot; The Journey Ahead allocated->Rarity selected->hover shows Rarity·Selected and all options blue rgb(140,140,232), no Change button; master passives12, tablet8, modifier search/add/remove; resizable width398 stored; live share created and updated, fetched payload contained nodes6 choices1 Jado/setup then deleted. 927 tests,audit129,validate/build pass. Full smoke pending.
+
+
 ## Release 1.0.1278 — Current Atlas art/colors, full-description bonus popup, Services-identical Planning screen
 
 - User: reference current tree art colored; ours muddy dark; native select white/grey unreadable. Implemented bundled ExileDB current7 background images total731,722bytes, art painter layering main/subtree at exported world bounds; all current node icons visible in colour at overview (`grayscale18% brightness92%`, no hiding until.27), fixed overlap radii remain.
