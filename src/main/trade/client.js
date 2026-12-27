@@ -852,6 +852,27 @@ function poe2PropertyFilterRows(
   const weapon = item.weapon || null;
   const defences = item.defences || {};
   const rows = [];
+  const affixes = item.affixes || {};
+  const showOpenAffixes =
+    (item.rarity === 'rare' || item.rarity === 'magic') &&
+    Boolean(category) &&
+    !category.startsWith('map.');
+  if (affixes.maxPrefixes && showOpenAffixes) {
+    for (const [id, text, value] of [
+      ['pseudo.pseudo_number_of_empty_prefix_mods', 'Open Prefixes', affixes.emptyPrefixes],
+      ['pseudo.pseudo_number_of_empty_suffix_mods', 'Open Suffixes', affixes.emptySuffixes]
+    ]) {
+      if (!Number.isFinite(value) || value < 0) continue;
+      rows.push({
+        id, text, display: text, roll: value, rollText: String(value),
+        enabled: enabledIds === undefined ? false : enabledIds.includes(id),
+        min: Number.isFinite(mins[id]) ? mins[id] : value,
+        max: Number.isFinite(maxs[id]) ? maxs[id] : null,
+        bounds: null, tier: null, pseudo: false, implicit: false, fractured: false,
+        mercenary: null, linkGroup: null, property: true, footer: true, minOnly: true, step: 1
+      });
+    }
+  }
 
   const add = (
     id,
@@ -2896,6 +2917,12 @@ function defaultValueTierAllowed(group) {
  * lower-numbered T4–T0). +Skill/+Spell levels are always included at their
  * exact printed value, regardless of tier.
  */
+function isHybridExplicitGroup(group) {
+  if (!group || group.pseudo) return false;
+  const mods = (group.mods || []).filter((mod) => mod?.type === 'explicit');
+  return mods.length > 0 && /\bincreased\b.*\band\b/i.test(String(group.text || mods[0].text || ''));
+}
+
 function isDefaultValuableExplicit(group, item = {}) {
   const mods = Array.isArray(group?.mods) ? group.mods : [];
   if (!mods.length) return false;
@@ -2994,6 +3021,7 @@ function selectRareDefaultIds(
     if (item.rarity !== 'unique') {
       // EE2 optionized stats (tradeId|N) stay enabled in the pseudo preset.
       if (String(group.id || '').includes('|')) selected.add(id);
+      else if (isHybridExplicitGroup(group)) selected.add(id);
       else if (isDefaultValuableExplicit(group, item)) selected.add(id);
       continue;
     }
@@ -3155,7 +3183,7 @@ function selectPoe2PseudoDefaultIds(grouped, item = {}) {
       continue;
     }
     if (item.rarity !== 'unique' && item.rarity !== 'relic') {
-      if (isDefaultValuableExplicit(group, item)) selected.add(id);
+      if (isHybridExplicitGroup(group) || isDefaultValuableExplicit(group, item)) selected.add(id);
     } else if (
       exactLevelRoll(group) !== null ||
       isAlwaysValuableDefaultRoll(group, item) ||
@@ -7499,6 +7527,11 @@ async function priceCheck({
     }
     if (consumed.size) {
       const usesConsumedStats = (group) => {
+        // A hybrid affix's increased-defence line is only one half of the
+        // modifier (for example Maestro's: Evasion/Energy Shield + maximum
+        // Life). Keep it as an explicit stat row; hiding it because its
+        // values feed the defence property would reduce the search to Life.
+        if (isHybridExplicitGroup(group)) return false;
         if (group.pseudo) {
           return (group.mods || []).length > 0 &&
             group.mods.every((mod) => consumed.has(ee2Poe2PropertyRef(mod.text)));
@@ -8198,6 +8231,7 @@ async function priceCheck({
     dust,
     dustUnknown,
     rarityFilterable,
+    raritySelection: rarityFilterable ? raritySelection : null,
     maxIlvlFilterable,
     filters
   };
@@ -8581,6 +8615,7 @@ async function priceCheck({
     category,
     isWarrant,
     rarityFilterable,
+    raritySelection: rarityFilterable ? raritySelection : null,
     maxIlvlFilterable,
     listingLimit: limit,
     canLoadMore: (search.result || []).length > limit && limit < LISTING_MAX,

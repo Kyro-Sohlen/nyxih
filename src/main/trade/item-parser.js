@@ -871,9 +871,27 @@ function parseItem(raw, { game = 'poe1' } = {}) {
   // prefix/suffix, so leave this unknown when the copy has no affix metadata.
   if (item.rarity === 'rare' || item.rarity === 'magic') {
     const known = new Map();
+    const hybridKeys = new Set();
+    for (const mod of item.mods) {
+      if (
+        (mod.affixType === 'prefix' || mod.affixType === 'suffix') &&
+        mod.affix &&
+        /\bincreased\b.*\band\b/i.test(String(mod.text || ''))
+      ) {
+        hybridKeys.add(`${mod.affixType}:${mod.affix}:${mod.tier ?? ''}`);
+      }
+    }
     for (const mod of item.mods) {
       if ((mod.affixType !== 'prefix' && mod.affixType !== 'suffix') || mod.affixId === null) continue;
-      known.set(`${mod.affixType}:${mod.affixId}`, mod.affixType);
+      // Advanced-format hybrid modifiers print one header per stat line, with
+      // the same affix name and tier. They occupy ONE prefix/suffix slot, not
+      // one slot per printed line. Group those headers by their affix identity
+      // instead of counting each line's header id separately.
+      const candidateKey = `${mod.affixType}:${mod.affix}:${mod.tier ?? ''}`;
+      const affixKey = hybridKeys.has(candidateKey)
+        ? candidateKey
+        : `${mod.affixType}:${mod.affixId}`;
+      known.set(affixKey, mod.affixType);
     }
     if (known.size) {
       const isJewel = /jewel/i.test(item.itemClass || '') || /cluster jewel/i.test(item.baseType || '');

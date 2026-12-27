@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1282 (2026-12-27)
+**Status:** current as of 1.0.1283 (2026-12-27)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1283 highlights (2026-12-27)
+
+- Price-check hotfix: final result carries raritySelection; live Magic Maestro Faridun helmet query returned76 total and only magic listings, enabled actual hybrid explicit stat40 plus pseudo Life and fire res. Open Prefix/Suffix footer rows restored in PoE2 property rows; hybrid advanced headers counted as one affix (Magic0/0, Rare2/2).
 
 ## 1.0.1282 highlights (2026-12-27)
 

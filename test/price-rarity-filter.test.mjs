@@ -8,11 +8,69 @@ import { render as renderPrice, itemDisplayTitle } from '../src/renderer/js/view
 
 const require = createRequire(import.meta.url);
 const {
+  priceCheck,
   priceCheckWithRarities,
   mergeRarityResults,
   normalizeRarityOption,
   normalizeRaritySelection
 } = require('../src/main/trade/client.js');
+
+const magicHybridHelmet = `Item Class: Helmets
+Rarity: Magic
+Maestro's Faridun Mask of Tzteosh
+--------
+Evasion Rating: 239 (augmented)
+Energy Shield: 73 (augmented)
+--------
+Requires: Level 70 (unmet), 54 Dex, 54 (unmet) Int
+--------
+Item Level: 83
+--------
+{ Prefix Modifier "Maestro's" (Tier: 1) — Life, Evasion, Energy Shield }
+40(39-42)% increased Evasion and Energy Shield
+--------
+{ Suffix Modifier "of Tzteosh" (Tier: 1) — Elemental, Fire, Resistance }
++42(41-45)% to Fire Resistance
+--------
+{ Prefix Modifier "Maestro's" (Tier: 1) — Life, Evasion, Energy Shield }
++45(42-49) to maximum Life`;
+
+test('Magic hybrid helmet keeps Magic rarity and enables the hybrid Evasion/Energy Shield stat', async () => {
+  const preview = await priceCheck({ itemText: magicHybridHelmet, game: 'poe2', league: 'Standard', previewOnly: true, rarityOverride: 'magic' });
+  assert.equal(preview.ok, true);
+  assert.equal(preview.item.rarity, 'magic');
+  assert.equal(preview.raritySelection, 'magic');
+  const hybrid = preview.filters.find((filter) => filter.id === 'explicit.stat_1999113824');
+  assert.ok(hybrid, 'hybrid explicit stat is present in the price filters');
+  assert.equal(hybrid.enabled, true, 'hybrid explicit is ticked by default instead of life alone');
+  assert.equal(hybrid.min, 40, 'minimum uses the printed roll');
+  assert.equal(preview.filters.find((filter) => filter.id === 'pseudo.pseudo_total_life').enabled, true);
+  assert.equal(preview.filters.find((filter) => filter.id === 'pseudo.pseudo_total_elemental_resistance').enabled, true);
+  assert.deepEqual(preview.item.affixes, {
+    prefixes: 1, suffixes: 1, maxPrefixes: 1, maxSuffixes: 1, emptyPrefixes: 0, emptySuffixes: 0
+  });
+  const openPrefix = preview.filters.find((filter) => filter.id === 'pseudo.pseudo_number_of_empty_prefix_mods');
+  const openSuffix = preview.filters.find((filter) => filter.id === 'pseudo.pseudo_number_of_empty_suffix_mods');
+  assert.equal(openPrefix.footer, true);
+  assert.equal(openPrefix.roll, 0);
+  assert.equal(openSuffix.footer, true);
+  assert.equal(openSuffix.roll, 0);
+  const query = buildQuery(preview.item, [], { category: preview.category, rarityOverride: 'magic' });
+  assert.equal(query.query.filters.type_filters.filters.rarity.option, 'magic');
+  const html = renderPrice(renderCtx(preview, { rarities: ['magic'], mode: 'stats', mins: {} }));
+  assert.match(html, /Open Prefixes/);
+  assert.match(html, /Open Suffixes/);
+
+  // The same stat is part of a hybrid modifier on rares; do not reduce it to
+  // total Life there either. Two of three prefix/suffix slots remain open.
+  const rare = await priceCheck({ itemText: magicHybridHelmet.replace('Rarity: Magic', 'Rarity: Rare'), game: 'poe2', league: 'Standard', previewOnly: true, rarityOverride: 'rare' });
+  const rareHybrid = rare.filters.find((filter) => filter.id === 'explicit.stat_1999113824');
+  assert.equal(rareHybrid?.enabled, true);
+  assert.equal(rare.raritySelection, 'rare');
+  assert.equal(rare.item.affixes.emptyPrefixes, 2);
+  assert.equal(rare.item.affixes.emptySuffixes, 2);
+  assert.equal(rare.filters.find((filter) => filter.id === 'pseudo.pseudo_number_of_empty_prefix_mods').roll, 2);
+});
 const { buildQuery } = require('../src/main/trade/query.js');
 
 const exceptionalArmour = `Item Class: Body Armours

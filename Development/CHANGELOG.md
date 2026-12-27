@@ -1,5 +1,13 @@
 # Changelog
 
+## Release 1.0.1283 — Price-check hotfix: Magic rarity, hybrid defence stat, open prefix/suffix counters
+
+- Magic bug: final price result now includes `raritySelection`; live priceCheckWithRarities rarities[magic] on supplied helmet returned ok total76, raritySelection magic, listing rarities only [magic], enabled armour.ev/es, explicit.stat_1999113824 min40, pseudo total life min42, pseudo total elemental res min41.
+- Hybrid: `isHybridExplicitGroup` detects explicit increased ... and ... stats; property consumption no longer drops them; PoE2 pseudo defaults and rare defaults auto-enable them. Actual Magic/Rare preview tick explicit Evasion and Energy Shield alongside Life and Fire Resistance.
+- Restored PoE2 open prefix/suffix footer rows (pseudo empty prefix/suffix) for magic/rare non-map items, default unticked with current empty count/min and rendered in stats mode. Advanced hybrid headers with same affix+tier now share one slot; rare helmet2/2 open, Magic0/0; synthetic cluster and waystone tests preserved.
+- Regression appended to price-rarity-filter: exact supplied Magic helmet parses magic, hybrid explicit enabled40, life/fire enabled, affixes1/1 max empty0, footer rows roll0 and rendered Open Prefixes/Suffixes; rare version hybrid enabled and empty2/2. 928/928 tests,audit129,validate/build pass. Full smoke not rerun. Release pending.
+
+
 ## Release 1.0.1282 — Graphical Master passive board + thinner centered numbers over original art
 
 - Downloaded72 original normal/active Master passive icons from Maxroll assets; enriched masters.json with icon/activeIcon/flavour/raw stats. Picker is compact3x4 icon board, active icon when selected, check badge, hover/focus name+lore, 4/4 still enforced.

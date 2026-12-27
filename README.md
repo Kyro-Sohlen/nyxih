@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1283
+
+Released 2026-12-27.
+
+- **Price-check hotfix:** Magic-selected searches keep the Magic rarity on the final result and return Magic listings only.
+- Hybrid explicit defence modifiers such as “increased Evasion and Energy Shield” stay as their real trade stat and are ticked alongside total Life for Magic and Rare items, rather than being hidden by defence-property calculation.
+- **Open Prefixes / Open Suffixes** counter rows are restored above search results, unchecked by default and ready to apply. Advanced hybrid stat lines now count as one affix slot instead of several.
+
 ## Status: 1.0.1282
 
 Released 2026-12-27.
