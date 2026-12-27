@@ -1225,3 +1225,6 @@
 
 ## Historical entries before 1.0.0
 See `Development/CHANGELOG.md` (long history) and old `Memory/SESSION_LOG.md` / `Memory/DECISIONS.md` (historical, pre-2026-12-15). Do not treat old session logs as current.
+
+## 2026-12-27 — Released Nyxih 1.0.1275 (Planning hub, real Atlas editor, strategies, Quick Viewer)
+- New current patch Atlas snapshot281/300/7/44 from ExileData pinned1.0.1.2.2 plus scripts/build-atlas-dataset.mjs, atlas-core model/tests, atlas-store independent plans, atlas.html/css/js editor+viewer. Nyxih tokens/fonts restyle, node radius/LOD anti-overlap after user screenshot feedback. Companion planning view rail→cards Builds/Atlas; Builds button; main IPC/preload/window/hotkeys Alt+A/Alt+Shift+A. Live Electron CDP real allocation/persist/rename/duplicate/undo/redo/viewer checked and user snapshot restored. 925 tests,audit129,validate/build/diff; source smoke100shots0err all flags true price220/44 release365MB; installed1.0.1275 packaged data present smoke flags true price268/64 only known lens timing flake. Release66c2590e tagv1.0.1275 CI52140332140 success; setup193,036,881 SHA512w1ri... matches latest; portable175,550,042 block202,990. No backend changes.
