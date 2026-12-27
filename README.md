@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1284
+
+Released 2026-12-27.
+
+- **Rarity checkbox semantics fixed end-to-end:** the initial price search now uses the item’s own rarity before the preview seeds checkbox state. Ticked Magic searches only Magic; unticked sends an explicit any-rarity query.
+- **Open Prefixes / Open Suffixes** counters show their actual numbers. They start checked for Magic items and unchecked for Rares. Checked zero-count slots stay informational and do not send a restrictive min-0 trade stat; positive counts/user-entered minimums apply.
+- Live initial UI-equivalent helmet query: `rarityQuery=magic`, total 76, listing rarities only `magic`.
+
 ## Status: 1.0.1283
 
 Released 2026-12-27.

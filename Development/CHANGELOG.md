@@ -1,5 +1,12 @@
 # Changelog
 
+## Release 1.0.1284 — Price-check checkbox/query consistency and Magic open-slot defaults
+
+- Root cause: initial renderer search sent rarities undefined before preview seeded [magic]; priceCheck default pseudo gave nonunique, so ticked Magic queried any and final raritySelection nonunique. Fix wrapper priceCheckWithRarities: omitted/null rarities uses item text own Normal/Magic/Rare override; explicit [] any and explicit lists unchanged. Direct priceCheck legacy default tests preserved.
+- PoE2 open slot property rows enabled default true only Magic, false Rare. queryablePropertyRows drops enabled zero-count open-slot rows from sent specs (GGG min0 returned zero); positive min still applies.
+- Regression supplied Magic helmet: wrapper without rarities preview=magic; explicit[]=any; Magic footer enabledtrue roll0; Rare roll2 enabledfalse; rendered both Magic buttons aria-pressedtrue; helper excludes zero includes positive. Live UI-equivalent initial wrapper no rarities: rarityQuery magic total76 only magic listings, enabled open prefix/suffix0 plus real hybrid40&amp;Life42/fire41. 928 tests audit129 validate/build pass. Release pending.
+
+
 ## Release 1.0.1283 — Price-check hotfix: Magic rarity, hybrid defence stat, open prefix/suffix counters
 
 - Magic bug: final price result now includes `raritySelection`; live priceCheckWithRarities rarities[magic] on supplied helmet returned ok total76, raritySelection magic, listing rarities only [magic], enabled armour.ev/es, explicit.stat_1999113824 min40, pseudo total life min42, pseudo total elemental res min41.

@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1283 (2026-12-27)
+**Status:** current as of 1.0.1284 (2026-12-27)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1284 highlights (2026-12-27)
+
+- Initial UI priceCheck with omitted rarities defaults own rarity in priceCheckWithRarities wrapper; explicit [] stays any, explicit selections unchanged. Magic/Rare auto tick own box and query matches. Open slot rows enabledDefault magic only; queryablePropertyRows omits checked zero min to avoid GGG zero result, positive applies. Live omitted-rarities helmet query total76 magic only, checked0 footers.
 
 ## 1.0.1283 highlights (2026-12-27)
 

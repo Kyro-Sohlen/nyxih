@@ -865,7 +865,10 @@ function poe2PropertyFilterRows(
       if (!Number.isFinite(value) || value < 0) continue;
       rows.push({
         id, text, display: text, roll: value, rollText: String(value),
-        enabled: enabledIds === undefined ? false : enabledIds.includes(id),
+        // Magic items have a single prefix and suffix. Their actual empty
+        // slots are part of the default Magic price check. Rare items show
+        // the same counters but start unticked, as those are optional.
+        enabled: enabledIds === undefined ? item.rarity === 'magic' : enabledIds.includes(id),
         min: Number.isFinite(mins[id]) ? mins[id] : value,
         max: Number.isFinite(maxs[id]) ? maxs[id] : null,
         bounds: null, tier: null, pseudo: false, implicit: false, fractured: false,
@@ -2921,6 +2924,17 @@ function isHybridExplicitGroup(group) {
   if (!group || group.pseudo) return false;
   const mods = (group.mods || []).filter((mod) => mod?.type === 'explicit');
   return mods.length > 0 && /\bincreased\b.*\band\b/i.test(String(group.text || mods[0].text || ''));
+}
+
+function queryablePropertyRows(rows) {
+  // Open Prefixes/Open Suffixes at zero are informational defaults (and
+  // checked on Magic). Sending min:0 as a trade stat filters everything out on
+  // GGG, so omit that zero-value constraint; positive counts or a user-entered
+  // minimum still apply normally.
+  return rows.filter((row) => row.enabled && !(
+    /^pseudo\.pseudo_number_of_empty_(?:prefix|suffix)_mods$/.test(row.id) &&
+    Number(row.min) <= 0
+  ));
 }
 
 function isDefaultValuableExplicit(group, item = {}) {
@@ -8000,8 +8014,7 @@ async function priceCheck({
         min: Number.isFinite(mins[groupKey(group)]) ? Math.round(mins[groupKey(group)]) : group.roll,
         max: null
       })),
-    ...propertyRows
-      .filter((row) => row.enabled)
+    ...queryablePropertyRows(propertyRows)
       .map((row) => ({ id: row.id, min: row.min, max: row.max })),
     ...groupSpecsFor(attempt.mods)
   ];
@@ -8726,6 +8739,14 @@ async function priceCheckWithRarities(options = {}) {
   if (Array.isArray(rarities) && rarities.length === 0) {
     return priceCheck({ ...priceOptions, rarityOverride: 'any' });
   }
+  // The renderer initially calls before its preview can seed the checkbox
+  // state. Treat an omitted selection as the item's own rarity so the ticked
+  // Magic/Rare box and the first query always agree. An explicit [] above
+  // means "any"; an explicit [rarity] means that rarity.
+  if (rarities == null) {
+    const own = /\bRarity:\s*(Normal|Magic|Rare)\b/i.exec(String(priceOptions.itemText || ''));
+    if (own) return priceCheck({ ...priceOptions, rarityOverride: own[1].toLowerCase() });
+  }
   const selected = normalizeRaritySelection(rarities);
   if (!selected) return priceCheck(priceOptions);
   if (selected.length === 1) {
@@ -8879,6 +8900,7 @@ module.exports = {
   matrixEntryAllowed,
   tradeStatRolls,
   propertyFilterRows,
+  queryablePropertyRows,
   mapListing,
   widenSteps,
   uniqueRelaxationGroups,

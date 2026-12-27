@@ -10,6 +10,7 @@ const require = createRequire(import.meta.url);
 const {
   priceCheck,
   priceCheckWithRarities,
+  queryablePropertyRows,
   mergeRarityResults,
   normalizeRarityOption,
   normalizeRaritySelection
@@ -53,13 +54,23 @@ test('Magic hybrid helmet keeps Magic rarity and enables the hybrid Evasion/Ener
   const openSuffix = preview.filters.find((filter) => filter.id === 'pseudo.pseudo_number_of_empty_suffix_mods');
   assert.equal(openPrefix.footer, true);
   assert.equal(openPrefix.roll, 0);
+  assert.equal(openPrefix.enabled, true, 'Magic defaults to its actual open-prefix count checked');
   assert.equal(openSuffix.footer, true);
   assert.equal(openSuffix.roll, 0);
+  assert.equal(openSuffix.enabled, true, 'Magic defaults to its actual open-suffix count checked');
+  assert.equal(queryablePropertyRows([openPrefix]).length, 0, 'checked zero-count slots stay informational and are not sent as min 0');
+  assert.equal(queryablePropertyRows([{ ...openPrefix, min: 1 }]).length, 1, 'a positive open-slot requirement is sent');
+  const initial = await priceCheckWithRarities({ itemText: magicHybridHelmet, game: 'poe2', league: 'Standard', previewOnly: true });
+  assert.equal(initial.raritySelection, 'magic', 'first UI search without an explicit rarities array uses the ticked own rarity');
+  const explicitlyAny = await priceCheckWithRarities({ itemText: magicHybridHelmet, game: 'poe2', league: 'Standard', previewOnly: true, rarities: [] });
+  assert.equal(explicitlyAny.raritySelection, 'any', 'unticked rarity boxes mean any rarity');
   const query = buildQuery(preview.item, [], { category: preview.category, rarityOverride: 'magic' });
   assert.equal(query.query.filters.type_filters.filters.rarity.option, 'magic');
   const html = renderPrice(renderCtx(preview, { rarities: ['magic'], mode: 'stats', mins: {} }));
   assert.match(html, /Open Prefixes/);
   assert.match(html, /Open Suffixes/);
+  assert.match(html, /data-filter="pseudo\.pseudo_number_of_empty_prefix_mods" aria-pressed="true"/);
+  assert.match(html, /data-filter="pseudo\.pseudo_number_of_empty_suffix_mods" aria-pressed="true"/);
 
   // The same stat is part of a hybrid modifier on rares; do not reduce it to
   // total Life there either. Two of three prefix/suffix slots remain open.
@@ -70,6 +81,9 @@ test('Magic hybrid helmet keeps Magic rarity and enables the hybrid Evasion/Ener
   assert.equal(rare.item.affixes.emptyPrefixes, 2);
   assert.equal(rare.item.affixes.emptySuffixes, 2);
   assert.equal(rare.filters.find((filter) => filter.id === 'pseudo.pseudo_number_of_empty_prefix_mods').roll, 2);
+  assert.equal(rare.filters.find((filter) => filter.id === 'pseudo.pseudo_number_of_empty_prefix_mods').enabled, false);
+  assert.equal(rare.filters.find((filter) => filter.id === 'pseudo.pseudo_number_of_empty_suffix_mods').enabled, false);
+  assert.equal((await priceCheckWithRarities({ itemText: magicHybridHelmet.replace('Rarity: Magic', 'Rarity: Rare'), game: 'poe2', league: 'Standard', previewOnly: true })).raritySelection, 'rare');
 });
 const { buildQuery } = require('../src/main/trade/query.js');
 
