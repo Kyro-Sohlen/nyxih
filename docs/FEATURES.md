@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1270 (2026-12-27)
+**Status:** current as of 1.0.1271 (2026-12-27)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1271 highlights (2026-12-27)
+
+- **Illustrated unidentified unique picker:** `uniqueChooserHtml` renders a 3-column image card per candidate (art, name, Diamond base). Backend `priceCheck` now includes `uniqueCandidateCards` with `icon` from bundled unique art while keeping `uniqueCandidates` names. Added missing `data/poe2/base-icons/pale-sovereigns-demand.png` + manifest entry (source highres webp converted to32px RGBA). All eight Diamond candidate icons exist/distinct.
+- **Click flow:** each card retains `data-action="pick-unique" data-name="..."`; existing handler calls `pickUnique`, sets `ctx.uniqueName`, marks dirty and `runCheck({exactSelection:true})`. Smoke fixture `price-result-unidentified-diamond.json` + ipc mock acknowledgement verifies clicking Pale Sovereign’s Demand causes a follow-up request with exactSelection/uniqueName and closes chooser. Captured `nyxih-price-unidentified-diamond.png`.
+- **Tests:** `guide-tips`: cards render img/name/base + click source; `price-quality-jewels`: actual priceCheck returns8 cards/icons and all8 files resolve. Full suite893 expected. Source smoke `priceUniqueChooserOk:true`,0 renderer errors; overall known lens-focus flake.
+- **Not changed:** window lifecycle stays stable1.0.1267/rollback1.0.1270 behavior.
 
 ## 1.0.1270 highlights (2026-12-27)
 

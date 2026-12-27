@@ -6822,6 +6822,7 @@ let rapidBuySmokeOk = false;
 let priceTabletOk = false;
 let priceCorruptedOk = false;
 let priceTrapOk = false;
+  let priceUniqueChooserOk = false;
   let lensHitTestOk = false;
   let lensStaleFocusClickOk = false;
   let livePopupExpandOk = false;
@@ -8970,6 +8971,103 @@ let priceTrapOk = false;
     );
     if (!priceTrapOk) console.log('SMOKE_TRAP ' + JSON.stringify(trapState, null, 2));
     await capture(priceWin, 'price-trap-base');
+
+    // Unidentified Diamond: every possible unique is an illustrated card, and
+    // clicking one must immediately ask the backend for that exact unique name
+    // with exactSelection so the follow-up is its unidentified listing search.
+    closePrice();
+    await wait(250);
+    await openPriceCheck({
+      itemText: [
+        'Item Class: Jewels',
+        'Rarity: Unique',
+        'Diamond',
+        '--------',
+        'Item Level: 81',
+        '--------',
+        'Unidentified',
+        '--------',
+        'Corrupted',
+        'SMOKE_FIXTURE=price-result-unidentified-diamond.json'
+      ].join('\n')
+    });
+    await wait(1600);
+    const uniqueChooserState = await priceWin.webContents.executeJavaScript(`(() => {
+      const cards = [...document.querySelectorAll('.unique-choice-btn')];
+      const imgs = [...document.querySelectorAll('.unique-choice-img')];
+      const grid = document.querySelector('.unique-choice-grid');
+      return {
+        cards: cards.length,
+        images: imgs.length,
+        loaded: imgs.filter((img) => img.complete && img.naturalWidth > 0).length,
+        labels: cards.map((card) => card.querySelector('.unique-choice-name')?.textContent?.trim() || ''),
+        bases: cards.map((card) => card.querySelector('.unique-choice-base')?.textContent?.trim() || ''),
+        sizes: cards.map((card) => {
+          const rect = card.getBoundingClientRect();
+          return [Math.round(rect.width), Math.round(rect.height)];
+        }),
+        sized: cards.every((card) => {
+          const rect = card.getBoundingClientRect();
+          return rect.width >= 120 && rect.height >= 110;
+        }),
+        cols: grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').length : 0,
+        paleIcon: imgs.some((img) => img.src.includes('pale-sovereigns-demand.png'))
+      };
+    })()`);
+    await capture(priceWin, 'price-unidentified-diamond');
+    const expectedUniqueLabels = [
+      'Controlled Metamorphosis',
+      'Flesh Crucible',
+      'From Nothing',
+      'Heart of the Well',
+      'Megalomaniac',
+      "Pale Sovereign's Demand",
+      'Prism of Belief',
+      'The Adorned'
+    ];
+    const uniqueChooserRendered = Boolean(
+      uniqueChooserState.cards === 8 &&
+        uniqueChooserState.images === 8 &&
+        uniqueChooserState.loaded === 8 &&
+        uniqueChooserState.cols === 3 &&
+        uniqueChooserState.sized &&
+        uniqueChooserState.paleIcon &&
+        uniqueChooserState.bases.every((base) => base === 'Diamond') &&
+        JSON.stringify(uniqueChooserState.labels) === JSON.stringify(expectedUniqueLabels)
+    );
+    let uniqueChoiceSettled = false;
+    let uniqueChoiceState = null;
+    if (uniqueChooserRendered) {
+      const clickedUnique = await priceWin.webContents.executeJavaScript(`(() => {
+        const card = [...document.querySelectorAll('[data-action="pick-unique"]')].find(
+          (button) => button.dataset.name === "Pale Sovereign's Demand"
+        );
+        card?.click();
+        return Boolean(card);
+      })()`);
+      if (clickedUnique) {
+        for (let attempt = 0; attempt < 30; attempt += 1) {
+          await wait(100);
+          uniqueChoiceState = await priceWin.webContents.executeJavaScript(`({
+            chooser: Boolean(document.querySelector('.unique-choice-card')),
+            title: document.querySelector('#price-item-name')?.textContent?.trim() || ''
+          })`);
+          if (!uniqueChoiceState.chooser) {
+            uniqueChoiceSettled = true;
+            break;
+          }
+        }
+      }
+    }
+    priceUniqueChooserOk = Boolean(uniqueChooserRendered && uniqueChoiceSettled);
+    if (!priceUniqueChooserOk) {
+      console.log(
+        'SMOKE_UNIQUE_CHOOSER ' +
+          JSON.stringify({ rendered: uniqueChooserState, choice: uniqueChoiceState }, null, 2)
+      );
+    }
+    closePrice();
+    await wait(250);
 
     // Quick Search fallback: Back and Reset on the picker and item pages, then
     // Price Check -> New search returns to the compact, empty Quick Search.
@@ -12936,6 +13034,7 @@ let priceTrapOk = false;
       priceTabletOk,
       priceCorruptedOk,
       priceTrapOk,
+      priceUniqueChooserOk,
       lensHitTestOk,
       lensStaleFocusClickOk,
       livePopupExpandOk,
@@ -13083,6 +13182,7 @@ let priceTrapOk = false;
     if (!priceTabletOk) throw new Error('Delirium Tablet did not pin its base and expose the Uses remaining filter');
     if (!priceCorruptedOk) throw new Error('Corrupted unique Vaal rolls were clamped or the +119(100) Spirit row was not editable');
     if (!priceTrapOk) throw new Error('Basket Trap auto-pinned its exact base or lost the granted-skill/category search');
+    if (!priceUniqueChooserOk) throw new Error('Unidentified Diamond did not show eight loaded illustrated choices or clicking one did not start its exact-unique search');
     if (!rateBudgetOk) throw new Error('Price Check request-budget warning strip is missing or showing while comfortable');
     if (!lensHitTestOk) throw new Error('N lens WindowFromPoint did not resolve to the lens');
     if (!lensStaleFocusClickOk) throw new Error('N lens ignored a real click while the focus poll was stale');

@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1271
+
+Released 2026-12-27.
+
+- **Unidentified unique chooser is illustrated now:** when an unidentified Diamond jewel can be any of several uniques, the Price Check picker shows a 3-column card grid with each unique’s actual item artwork, name and base type — instead of text-only buttons. The eight Diamond possibilities (Controlled Metamorphosis, Flesh Crucible, From Nothing, Heart of the Well, Megalomaniac, Pale Sovereign's Demand, Prism of Belief, The Adorned) each have distinct bundled art. Pale Sovereign's Demand was missing from the local icon manifest and is now included.
+- **Click a card to search:** clicking anywhere on the image/name card sets that exact unique name and immediately re-runs Price Check with `exactSelection`, searching unidentified copies of that unique on the Diamond base. Backend `uniqueCandidateCards` carries `{name, base, icon}`; the existing `uniqueCandidates` string list stays compatible.
+- **Verified:** new unit/integration coverage for all eight candidate names/icons and chooser markup; real source smoke renders eight loaded local images in a 3-column grid, captures `price-unidentified-diamond`, clicks Pale Sovereign's Demand and confirms its exact follow-up search. Stable 1.0.1267 window/hotkey behaviour from the 1.0.1270 rollback is unchanged.
+
 ## Status: 1.0.1270
 
 Released 2026-12-27.

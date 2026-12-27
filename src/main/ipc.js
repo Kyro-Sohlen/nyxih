@@ -746,7 +746,8 @@ function registerIpc(ctx) {
   // price-result-runic-astrolabe.json, price-result-sanguar-resin.json,
   // price-result-sanguar-thread.json, price-result-soul-core-of-tacati.json,
   // price-result-twisted-amulet.json, price-result-delirium-tablet.json,
-  // price-result-corrupted-unique.json, price-result-basket-trap.json.
+  // price-result-corrupted-unique.json, price-result-basket-trap.json,
+  // price-result-unidentified-diamond.json.
         const smokeFixtures = new Set([
           'price-result.json',
           'price-result-runic-astrolabe.json',
@@ -756,11 +757,37 @@ function registerIpc(ctx) {
           'price-result-twisted-amulet.json',
     'price-result-delirium-tablet.json',
     'price-result-corrupted-unique.json',
-    'price-result-basket-trap.json'
+    'price-result-basket-trap.json',
+    'price-result-unidentified-diamond.json'
         ]);
         const fixtureName = marker && smokeFixtures.has(marker[1]) ? marker[1] : 'price-result.json';
-        const fixture = path.join(app.getAppPath(), 'test', 'fixtures', fixtureName);
-        return JSON.parse(fs.readFileSync(fixture, 'utf8'));
+        const fixturePath = path.join(app.getAppPath(), 'test', 'fixtures', fixtureName);
+        const fixture = JSON.parse(fs.readFileSync(fixturePath, 'utf8'));
+        if (
+          fixtureName === 'price-result-unidentified-diamond.json' &&
+          fixture.needsUnique === true &&
+          payload.exactSelection === true &&
+          typeof payload.uniqueName === 'string' &&
+          fixture.uniqueCandidates?.includes(payload.uniqueName)
+        ) {
+          // Let smoke click an illustrated card and prove the follow-up request
+          // carries that exact unique name. A real search continues into the
+          // normal listings flow; this acknowledgement makes the chooser close.
+          return {
+            ...fixture,
+            needsUnique: false,
+            previewOnly: true,
+            uniqueName: payload.uniqueName,
+            uniqueCandidates: [],
+            uniqueCandidateCards: [],
+            item: {
+              ...fixture.item,
+              name: payload.uniqueName,
+              uniqueNameKnown: true
+            }
+          };
+        }
+        return fixture;
       } catch (error) {
         return { ok: false, reason: 'mock-missing', message: error.message };
       }

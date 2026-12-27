@@ -452,6 +452,25 @@ function bundledIcon(kind, name, game = 'poe1') {
   return file ? `nyxih-icon://base/${encodeURIComponent(file)}` : null;
 }
 
+/**
+ * Presentation for the "which unidentified unique is this?" chooser. Keep the
+ * established uniqueCandidates name list for search/API compatibility and add
+ * local artwork/base labels so the player can recognise the dropped jewel
+ * visually instead of reading a wall of button labels.
+ */
+function unidentifiedUniqueCandidateCards(candidates, game = 'poe1') {
+  return (Array.isArray(candidates) ? candidates : [])
+    .map((candidate) => {
+      const name = String(candidate?.name || '').trim();
+      return {
+        name,
+        base: String(candidate?.base || '').trim(),
+        icon: bundledIcon('unique', name, game)
+      };
+    })
+    .filter((candidate) => candidate.name);
+}
+
 function bundledBaseSuffixIcon(name, game = 'poe1') {
   const key = String(name || '').trim().toLowerCase();
   if (!key) return null;
@@ -6310,6 +6329,7 @@ async function priceCheck({
         ok: true,
         needsUnique: true,
         uniqueCandidates: item.unidentifiedUniqueCandidates,
+        uniqueCandidateCards: unidentifiedUniqueCandidateCards(unidentifiedUniqueCandidates, game),
         uniqueName: null,
         previewOnly: Boolean(previewOnly),
         item,
@@ -8653,6 +8673,7 @@ async function warmPriceData({ game = 'poe2', cacheDir } = {}) {
 
 module.exports = {
   priceCheck,
+  unidentifiedUniqueCandidateCards,
   priceCheckWithRarities,
   mergeRarityResults,
   normalizeRaritySelection,

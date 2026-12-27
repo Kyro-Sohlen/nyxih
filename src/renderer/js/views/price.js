@@ -1560,19 +1560,31 @@ const flags = [
 function uniqueChooserHtml(result) {
   const item = result.item || {};
   const names = Array.isArray(result.uniqueCandidates) ? result.uniqueCandidates : [];
+  const cards =
+    Array.isArray(result.uniqueCandidateCards) && result.uniqueCandidateCards.length
+      ? result.uniqueCandidateCards
+      : names.map((name) => ({ name, base: item.baseType || '', icon: null }));
   return `<section class="card unique-choice-card">
     <div class="card-head">
       <span class="eyebrow">Unidentified ${esc(item.baseType || 'unique')}</span>
       <span class="chip">choose unique</span>
     </div>
     <p class="muted small" style="margin:0 0 10px">
-      Pick which unique this is. Nyxih searches unidentified copies by that unique's name + base type, so the price is for the correct item.
+      Pick which unique this is. Click its image or name to search unidentified copies by that unique's name and base type.
     </p>
     <div class="unique-choice-grid">
-      ${names
+      ${cards
         .map(
-          (name) =>
-            `<button class="btn unique-choice-btn" data-action="pick-unique" data-name="${esc(name)}">${esc(name)}</button>`
+          (card) =>
+            `<button type="button" class="btn unique-choice-btn" data-action="pick-unique" data-name="${esc(card.name)}" title="Price unidentified ${esc(card.name)}">
+              <span class="unique-choice-art">${
+                card.icon
+                  ? `<img class="unique-choice-img" src="${esc(card.icon)}" alt="" draggable="false" decoding="async" />`
+                  : `<span class="unique-choice-placeholder" aria-hidden="true">${esc(String(card.name || '?').slice(0, 1))}</span>`
+              }</span>
+              <span class="unique-choice-name">${esc(card.name)}</span>
+              <span class="unique-choice-base">${esc(card.base || item.baseType || 'Unique')}</span>
+            </button>`
         )
         .join('')}
     </div>

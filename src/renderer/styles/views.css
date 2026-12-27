@@ -1815,15 +1815,70 @@
 
 .unique-choice-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .unique-choice-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: flex-start;
-  text-align: left;
+  gap: 0;
+  height: auto;
+  min-height: 126px;
+  padding: 10px 6px 9px;
+  border-radius: 8px;
+  text-align: center;
+  white-space: normal;
+}
+
+.unique-choice-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 6px;
+}
+
+.unique-choice-img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+}
+
+.unique-choice-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--stroke);
+  border-radius: 50%;
+  color: var(--brass-bright);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.unique-choice-name {
+  color: var(--text);
   font-size: 13px;
-  padding: 7px 10px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.unique-choice-base {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.15;
 }
 
 .stat-tier-eldritch {

@@ -6,7 +6,12 @@ import { render as renderPrice } from '../src/renderer/js/views/price.js';
 
 const require = createRequire(import.meta.url);
 const { buildQuery } = require('../src/main/trade/query.js');
-const { repairUniqueName, defaultFlaskQualityMins } = require('../src/main/trade/client.js');
+const {
+  priceCheck,
+  repairUniqueName,
+  defaultFlaskQualityMins,
+  unidentifiedUniqueCandidateCards
+} = require('../src/main/trade/client.js');
 const { getEngine } = require('../src/main/data/matrix/engine.js');
 const { parseItem } = require('../src/main/trade/item-parser.js');
 const { norm } = require('../src/main/ocr/item-text.js');
@@ -171,6 +176,69 @@ test('the PoE2 unique jewel list is mapped to Jewel bases and searchable', () =>
   assert.ok(
     engine.searchUniques('Pale Sovereigns Demand', 30).some((hit) => hit.name === "Pale Sovereign's Demand"),
     'manual search should ignore a missing apostrophe'
+  );
+});
+
+test('unidentified Diamond choices carry distinct bundled artwork and their base name', () => {
+  const candidates = getEngine('poe2').unidentifiedUniqueCandidates('Diamond');
+  assert.deepEqual(
+    candidates.map((candidate) => candidate.name),
+    [
+      'Controlled Metamorphosis',
+      'Flesh Crucible',
+      'From Nothing',
+      'Heart of the Well',
+      'Megalomaniac',
+      "Pale Sovereign's Demand",
+      'Prism of Belief',
+      'The Adorned'
+    ]
+  );
+  const cards = unidentifiedUniqueCandidateCards(candidates, 'poe2');
+  assert.equal(cards.length, 8);
+  for (const card of cards) {
+    assert.equal(card.base, 'Diamond');
+    assert.match(card.icon, /^nyxih-icon:\/\/base\/[a-z0-9-]+\.png$/);
+    const file = decodeURIComponent(card.icon.slice('nyxih-icon://base/'.length));
+    assert.equal(
+      fs.existsSync(new URL(`../data/poe2/base-icons/${file}`, import.meta.url)),
+      true,
+      `${card.name} should have a bundled local image`
+    );
+  }
+  assert.equal(new Set(cards.map((card) => card.icon)).size, 8, 'each possible unique needs its own art');
+  assert.equal(
+    cards.find((card) => card.name === "Pale Sovereign's Demand").icon,
+    'nyxih-icon://base/pale-sovereigns-demand.png'
+  );
+});
+
+test('pricing an unidentified Diamond returns the eight illustrated chooser cards', async () => {
+  const result = await priceCheck({
+    itemText: [
+      'Item Class: Jewels',
+      'Rarity: Unique',
+      'Diamond',
+      '--------',
+      'Item Level: 81',
+      '--------',
+      'Unidentified',
+      '--------',
+      'Corrupted'
+    ].join('\n'),
+    league: 'Standard',
+    game: 'poe2'
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.needsUnique, true);
+  assert.equal(result.uniqueCandidates.length, 8);
+  assert.equal(result.uniqueCandidateCards.length, 8);
+  assert.equal(result.uniqueCandidateCards[0].name, 'Controlled Metamorphosis');
+  assert.equal(result.uniqueCandidateCards[0].base, 'Diamond');
+  assert.match(result.uniqueCandidateCards[0].icon, /^nyxih-icon:\/\/base\/controlled-metamorphosis\.png$/);
+  assert.equal(
+    result.uniqueCandidateCards.find((card) => card.name === "Pale Sovereign's Demand").icon,
+    'nyxih-icon://base/pale-sovereigns-demand.png'
   );
 });
 

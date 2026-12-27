@@ -1,0 +1,133 @@
+{
+  "ok": true,
+  "needsUnique": true,
+  "uniqueCandidates": [
+    "Controlled Metamorphosis",
+    "Flesh Crucible",
+    "From Nothing",
+    "Heart of the Well",
+    "Megalomaniac",
+    "Pale Sovereign's Demand",
+    "Prism of Belief",
+    "The Adorned"
+  ],
+  "uniqueCandidateCards": [
+    {
+      "name": "Controlled Metamorphosis",
+      "base": "Diamond",
+      "icon": "nyxih-icon://base/controlled-metamorphosis.png"
+    },
+    {
+      "name": "Flesh Crucible",
+      "base": "Diamond",
+      "icon": "nyxih-icon://base/flesh-crucible.png"
+    },
+    {
+      "name": "From Nothing",
+      "base": "Diamond",
+      "icon": "nyxih-icon://base/from-nothing.png"
+    },
+    {
+      "name": "Heart of the Well",
+      "base": "Diamond",
+      "icon": "nyxih-icon://base/heart-of-the-well.png"
+    },
+    {
+      "name": "Megalomaniac",
+      "base": "Diamond",
+      "icon": "nyxih-icon://base/megalomaniac.png"
+    },
+    {
+      "name": "Pale Sovereign's Demand",
+      "base": "Diamond",
+      "icon": "nyxih-icon://base/pale-sovereigns-demand.png"
+    },
+    {
+      "name": "Prism of Belief",
+      "base": "Diamond",
+      "icon": "nyxih-icon://base/prism-of-belief.png"
+    },
+    {
+      "name": "The Adorned",
+      "base": "Diamond",
+      "icon": "nyxih-icon://base/the-adorned.png"
+    }
+  ],
+  "uniqueName": null,
+  "previewOnly": false,
+  "item": {
+    "raw": "Item Class: Jewels\nRarity: Unique\nDiamond\n--------\nItem Level: 81\n--------\nUnidentified\n--------\nCorrupted",
+    "itemClass": "Jewels",
+    "rarity": "unique",
+    "name": "Diamond",
+    "baseType": "Diamond",
+    "typeLine": "Diamond",
+    "itemLevel": 81,
+    "quality": null,
+    "corrupted": true,
+    "mirrored": false,
+    "sanctified": false,
+    "sockets": [],
+    "socketGroups": [],
+    "links": 0,
+    "mods": [],
+    "influences": [],
+    "flags": [
+      "Unidentified"
+    ],
+    "grantedSkills": [],
+    "veiledMods": [],
+    "blueprint": null,
+    "defences": null,
+    "weapon": null,
+    "unidentified": true,
+    "fractured": false,
+    "isVeiled": false,
+    "advanced": false,
+    "rawText": "Item Class: Jewels\nRarity: Unique\nDiamond\n--------\nItem Level: 81\n--------\nUnidentified\n--------\nCorrupted",
+    "game": "poe2",
+    "tradeBase": "Diamond",
+    "baseTags": {
+      "jewel": true,
+      "not_for_sale": true,
+      "strjewel": true,
+      "dexjewel": true,
+      "intjewel": true,
+      "default": true
+    },
+    "unidentifiedUniqueCandidates": [
+      "Controlled Metamorphosis",
+      "Flesh Crucible",
+      "From Nothing",
+      "Heart of the Well",
+      "Megalomaniac",
+      "Pale Sovereign's Demand",
+      "Prism of Belief",
+      "The Adorned"
+    ]
+  },
+  "league": "Standard",
+  "category": "item",
+  "isWarrant": false,
+  "dust": null,
+  "dustUnknown": false,
+  "corruptedOnly": false,
+  "exactBase": false,
+  "fractured": false,
+  "fracturedOnly": false,
+  "filters": [],
+  "unmatched": [],
+  "fromOcr": false,
+  "listings": [],
+  "total": null,
+  "listingLimit": 20,
+  "canLoadMore": false,
+  "nextListingCount": 0,
+  "reducedFrom": null,
+  "url": "",
+  "margin": 1,
+  "relaxed": false,
+  "widenLevel": 0,
+  "canWiden": false,
+  "statsCount": 0
+}

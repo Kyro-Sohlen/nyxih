@@ -358,3 +358,54 @@ test('unidentified unique chooser renders one button per candidate', () => {
   }
   assert.doesNotMatch(html, /No priced listings/);
 });
+
+test('unidentified unique chooser shows artwork cards and clicking one starts its search', () => {
+  const cards = [
+    {
+      name: 'Controlled Metamorphosis',
+      base: 'Diamond',
+      icon: 'nyxih-icon://base/controlled-metamorphosis.png'
+    },
+    {
+      name: "Pale Sovereign's Demand",
+      base: 'Diamond',
+      icon: 'nyxih-icon://base/pale-sovereigns-demand.png'
+    }
+  ];
+  const html = renderPrice({
+    state: { settings: { hotkeys: { priceCheck: 'Alt+Q' } } },
+    compact: false,
+    openListings: new Set(),
+    tradeStatus: 'idle',
+    trade: {
+      ok: true,
+      needsUnique: true,
+      uniqueCandidates: cards.map((card) => card.name),
+      uniqueCandidateCards: cards,
+      item: {
+        rarity: 'unique',
+        name: 'Diamond',
+        baseType: 'Diamond',
+        unidentified: true,
+        game: 'poe2'
+      },
+      filters: [],
+      listings: [],
+      total: null
+    }
+  });
+  for (const card of cards) {
+    const safeName = card.name.replace(/'/g, '&#39;');
+    assert.ok(html.includes(`src="${card.icon}"`), `${card.name} artwork should be rendered`);
+    assert.ok(html.includes(`>${safeName}</span>`), `${card.name} label should be rendered`);
+    assert.ok(html.includes(`data-action="pick-unique" data-name="${safeName}"`));
+  }
+  assert.match(html, /class="unique-choice-img"[^>]*alt=""/);
+  assert.match(html, /class="unique-choice-base">Diamond<\/span>/);
+  const source = fs.readFileSync(new URL('../src/renderer/js/price-window.js', import.meta.url), 'utf8');
+  assert.match(
+    source,
+    /function pickUnique\(name\)[\s\S]{0,260}ctx\.uniqueName = value;[\s\S]{0,160}void runCheck\(\{ exactSelection: true \}\);/,
+    'choosing a card must price that exact unidentified unique immediately'
+  );
+});
