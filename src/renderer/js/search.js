@@ -108,6 +108,7 @@ const categoryDialog = document.getElementById('category-dialog');
 const categoryDialogList = document.getElementById('category-dialog-list');
 const categoryDialogNew = document.getElementById('category-dialog-new-name');
 const savedItemMenu = document.getElementById('saved-item-menu');
+const savedContextMenu = document.getElementById('saved-context-menu');
 const savedEditDialog = document.getElementById('saved-edit-dialog');
 const savedEditTitle = document.getElementById('saved-edit-title');
 const savedEditNameField = document.getElementById('saved-edit-name-field');
@@ -116,9 +117,6 @@ const savedEditSave = document.getElementById('saved-edit-save');
 const savedMoveDialog = document.getElementById('saved-move-dialog');
 const savedMoveFolder = document.getElementById('saved-move-folder');
 const savedMoveCategory = document.getElementById('saved-move-category');
-const savedNoteDialog = document.getElementById('saved-note-dialog');
-const savedNoteTitle = document.getElementById('saved-note-title');
-const savedNoteText = document.getElementById('saved-note-text');
 const shareImportDialog = document.getElementById('share-import-dialog');
 const shareImportUrl = document.getElementById('share-import-url');
 const shareImportStatus = document.getElementById('share-import-status');
@@ -351,7 +349,7 @@ let savedItemMenuState = null;
 let categoryMoveMenuState = null;
 let savedEditState = null;
 let savedMoveState = null;
-let savedNoteState = null;
+let savedContextMenuState = null;
 let folderShareState = null;
 
 try {
@@ -2569,6 +2567,105 @@ function applyState(saved) {
   resultsCount.textContent = 'No search yet';
 }
 
+function closeSavedContextMenu() {
+  if (!savedContextMenu) return;
+  savedContextMenu.hidden = true;
+  savedContextMenuState = null;
+}
+
+function openSavedContextMenu(event) {
+  if (!savedContextMenu) return;
+  if (event.target.closest?.('input, textarea, select')) return;
+  event.preventDefault();
+  closeSavedItemMenu();
+  closeCategoryMoveMenu();
+  closeStatGroupMenu();
+  const folderRow = event.target.closest?.('.saved-folder-row[data-open-folder]');
+  const group = event.target.closest?.('.saved-group');
+  const itemRow = event.target.closest?.('.saved-item');
+  const item = itemRow ? state.saved.find((entry) => entry.id === itemRow.dataset.savedRow) : null;
+  const category = group?.dataset.groupCategory && group.dataset.groupCategory !== 'Uncategorized'
+    ? group.dataset.groupCategory
+    : '';
+  let folderId = '';
+  if (folderRow) folderId = folderRow.dataset.openFolder || '';
+  else if (item) folderId = savedFolderId(item);
+  else if (category) folderId = categoryFolderId(category);
+  else if (group?.dataset.groupCategory === 'Uncategorized') folderId = currentFolder()?.id || '';
+  else folderId = currentFolder()?.id || '';
+  const folder = folderById(folderId);
+  const folderHasNote = Boolean(String(folder?.note || '').trim());
+  const categoryHasNote = Boolean(category && String(state.categoryNotes[category] || '').trim());
+  const actions = [
+    `<button class="saved-menu-item" type="button" role="menuitem" data-context-action="new-category">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l3 3v13H5z" /><path d="M12 10v6M9 13h6" /></svg>
+      <span>Add new Category</span>
+    </button>`,
+    `<button class="saved-menu-item" type="button" role="menuitem" data-context-action="new-folder">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M12 11v6M9 14h6" /></svg>
+      <span>Add new folder</span>
+    </button>`
+  ];
+  if (folder) {
+    actions.push(`<button class="saved-menu-item" type="button" role="menuitem" data-context-action="folder-note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l3 3v13H5z" /><path d="M8 10h7M8 14h5" /></svg>
+      <span>${folderHasNote ? 'Open folder note' : 'Add note to this folder'}</span>
+    </button>`);
+  }
+  if (category) {
+    actions.push(`<button class="saved-menu-item" type="button" role="menuitem" data-context-action="category-note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l3 3v13H5z" /><path d="M8 10h7M8 14h5" /></svg>
+      <span>${categoryHasNote ? 'Open category note' : 'Add note to category'}</span>
+    </button>`);
+  }
+  const title = category || (folder ? folder.name : 'Saved searches');
+  savedContextMenu.innerHTML = `
+    <div class="saved-item-menu-head">${esc(title)}</div>
+    ${actions.join('')}`;
+  savedContextMenu.hidden = false;
+  const menuRect = savedContextMenu.getBoundingClientRect();
+  const left = Math.max(8, Math.min(event.clientX, window.innerWidth - menuRect.width - 8));
+  const top = Math.max(8, Math.min(event.clientY, window.innerHeight - menuRect.height - 8));
+  savedContextMenu.style.left = `${Math.round(left)}px`;
+  savedContextMenu.style.top = `${Math.round(top)}px`;
+  savedContextMenuState = { folderId, category };
+  savedContextMenu.querySelectorAll('[data-context-action]').forEach((button) => {
+    button.addEventListener('click', (clickEvent) => {
+      clickEvent.preventDefault();
+      clickEvent.stopPropagation();
+      const action = button.dataset.contextAction;
+      const contextFolderId = savedContextMenuState?.folderId || '';
+      const contextFolder = folderById(contextFolderId);
+      const contextCategory = savedContextMenuState?.category || '';
+      closeSavedContextMenu();
+      if (action === 'new-category') {
+        if (contextFolder) {
+          if (state.currentFolderId !== contextFolder.id) {
+            closeSavedForms();
+            state.currentFolderId = contextFolder.id;
+            renderSaved();
+          }
+        } else if (state.currentFolderId) {
+          state.currentFolderId = '';
+          renderSaved();
+        }
+        showNewCategory();
+      } else if (action === 'new-folder') {
+        if (currentFolder()) {
+          closeSavedForms();
+          state.currentFolderId = '';
+          renderSaved();
+        }
+        showNewFolder();
+      } else if (action === 'folder-note' && contextFolder) {
+        openSavedNoteDialog('folder', contextFolder.id, contextFolder.name);
+      } else if (action === 'category-note' && contextCategory) {
+        openSavedNoteDialog('category', contextCategory, contextCategory);
+      }
+    });
+  });
+}
+
 function closeSavedItemMenu() {
   if (!savedItemMenu) return;
   if (savedItemMenuState?.anchor?.isConnected) {
@@ -2777,8 +2874,7 @@ function renderSaved() {
     savedFolderTitle.title = folder.name;
   }
   const folderNote = String(folder?.note || '').trim();
-  savedFolderNote.textContent = folderNote;
-  savedFolderNote.title = folderNote;
+  savedFolderNote.title = folderNote ? `Open folder note: ${folderNote}` : '';
   savedFolderNote.hidden = !folderNote;
   const folderDeleteButton = document.getElementById('folder-delete');
   if (folderDeleteButton) {
@@ -2833,9 +2929,8 @@ function renderSaved() {
         ? `<span class="saved-item-icon"><img src="${esc(item.icon)}" alt="" /></span>`
         : `<span class="saved-item-icon"><span class="saved-item-dot" style="--saved-color:${esc(color)}"></span></span>`;
       const savedNote = String(item.note || '').trim();
-      const mainTitle = savedNote ? `${item.name}\n${savedNote}` : item.name;
       return `<div class="saved-item ${state.selectedSavedId === item.id ? 'is-selected' : ''}" data-saved-row="${esc(item.id)}" style="--saved-color:${esc(color)}">
-        <button class="saved-item-main" data-saved-id="${esc(item.id)}" type="button" draggable="true" title="${esc(mainTitle)}">${icon}<span class="saved-item-labels"><span class="saved-item-name" title="${esc(item.name)}">${esc(item.name)}</span>${savedNote ? `<span class="saved-item-note" title="${esc(savedNote)}">${esc(savedNote)}</span>` : ''}</span></button>
+        <div class="saved-item-main" data-saved-id="${esc(item.id)}" role="button" tabindex="0" draggable="true" title="${esc(item.name)}">${icon}<span class="saved-item-labels"><span class="saved-item-name" title="${esc(item.name)}">${esc(item.name)}</span>${savedNote ? `<button class="saved-note-chip saved-item-note-btn" type="button" data-saved-open-note="${esc(item.id)}" title="${esc(savedNote)}">Open Note</button>` : ''}</span></div>
         <button class="saved-item-run" data-saved-run="${esc(item.id)}" type="button" title="Run this search" aria-label="Run ${esc(item.name)}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5 5" /></svg>
         </button>
@@ -2866,7 +2961,7 @@ function renderSaved() {
           </button>
         </span>`}
       </div>
-      ${categoryNote ? `<div class="saved-category-note" title="${esc(categoryNote)}">${esc(categoryNote)}</div>` : ''}
+      ${categoryNote ? `<button class="saved-note-chip saved-category-note-btn" type="button" data-category-open-note="${esc(category)}" title="${esc(categoryNote)}">Open Note</button>` : ''}
       ${collapsed ? '' : `<div class="saved-group-items">${rows || '<div class="saved-empty">No saved searches in this category.</div>'}</div>`}
     </div>`;
   }).join('');
@@ -2964,6 +3059,12 @@ function renderSaved() {
       openSavedNoteDialog('category', button.dataset.categoryNote, button.dataset.categoryNote);
     });
   });
+  savedList.querySelectorAll('[data-category-open-note]').forEach((button) => {
+    button.addEventListener('click', (event) => {
+      event.stopPropagation();
+      openSavedNoteDialog('category', button.dataset.categoryOpenNote, button.dataset.categoryOpenNote);
+    });
+  });
   savedList.querySelectorAll('[data-category-move]').forEach((button) => {
     button.addEventListener('click', (event) => {
       event.stopPropagation();
@@ -2998,6 +3099,19 @@ function renderSaved() {
       renderSaved();
       applyState(item.state);
       note('Loaded.');
+    });
+    button.addEventListener('keydown', (event) => {
+      if (event.target !== button || !['Enter', ' '].includes(event.key)) return;
+      event.preventDefault();
+      button.click();
+    });
+  });
+  savedList.querySelectorAll('[data-saved-open-note]').forEach((button) => {
+    button.addEventListener('click', (event) => {
+      event.stopPropagation();
+      void window.nyxih.tradeSearchNoteOpen?.(button.dataset.savedOpenNote).then((result) => {
+        if (result?.ok === false) note('Could not open note.');
+      });
     });
   });
   savedList.querySelectorAll('[data-saved-run]').forEach((button) => {
@@ -3091,42 +3205,41 @@ async function moveSavedItem(id, target = {}) {
 
 function openSavedNoteDialog(kind, id, title) {
   if (!['folder', 'category'].includes(kind) || !id) return;
-  let current = '';
-  if (kind === 'folder') current = folderById(id)?.note || '';
-  else current = state.categoryNotes[id] || '';
-  savedNoteState = { kind, id };
-  savedNoteTitle.textContent = `${kind === 'folder' ? 'Folder' : 'Category'} note — ${title || id}`;
-  savedNoteText.value = current;
-  savedNoteDialog.hidden = false;
-  savedNoteText.focus();
-  savedNoteText.setSelectionRange(savedNoteText.value.length, savedNoteText.value.length);
+  const folder = kind === 'folder' ? folderById(id) : null;
+  if (kind === 'folder' && !folder) return;
+  const current = kind === 'folder' ? folder.note || '' : state.categoryNotes[id] || '';
+  const targetName = kind === 'folder' ? folder.name : title || id;
+  Promise.resolve(
+    window.nyxih.tradeSearchContainerNoteOpen?.({
+      kind,
+      id,
+      name: targetName,
+      note: current
+    })
+  ).then((result) => {
+    if (result?.ok === false) note('Could not open note.');
+  }).catch(() => note('Could not open note.'));
 }
 
-function closeSavedNoteDialog() {
-  savedNoteDialog.hidden = true;
-  savedNoteState = null;
-}
-
-function saveSavedNoteDialog() {
-  if (!savedNoteState) return;
-  const { kind, id } = savedNoteState;
-  const value = savedNoteText.value.trim().slice(0, 1000);
+// Called by main after the dedicated note window saves. The notes remain part
+// of this renderer's folder state and therefore travel in folder snapshots.
+window.nyxihApplyContainerNote = (kind, id, noteText) => {
+  const value = String(noteText || '').trim().slice(0, 1000);
   if (kind === 'folder') {
     const folder = folderById(id);
-    if (!folder) {
-      closeSavedNoteDialog();
-      return;
-    }
+    if (!folder) return { ok: false, reason: 'missing' };
     folder.note = value;
-  } else {
+  } else if (kind === 'category') {
+    if (!categoryNames().includes(id)) return { ok: false, reason: 'missing' };
     if (value) state.categoryNotes[id] = value;
     else delete state.categoryNotes[id];
+  } else {
+    return { ok: false, reason: 'kind' };
   }
   saveFolderState();
-  closeSavedNoteDialog();
   renderSaved();
-  note('Note saved.');
-}
+  return { ok: true, item: { id, note: value } };
+};
 
 function renderSavedMoveCategories(desired = '') {
   const folderId = validFolderId(savedMoveFolder.value) ? savedMoveFolder.value : '';
@@ -4211,6 +4324,9 @@ document.addEventListener('mousedown', (event) => {
   if (categoryMoveMenuState && !event.target.closest?.('#category-move-menu, [data-category-move]')) {
     closeCategoryMoveMenu();
   }
+  if (savedContextMenuState && !event.target.closest?.('#saved-context-menu')) {
+    closeSavedContextMenu();
+  }
 }, true);
 document.addEventListener('click', (event) => {
   if (!event.target.closest('.stat-search, [data-group-add-filter]')) suggestionsEl.hidden = true;
@@ -4230,7 +4346,11 @@ document.addEventListener('click', (event) => {
   if (categoryMoveMenuState && !event.target.closest?.('#category-move-menu, [data-category-move]')) {
     closeCategoryMoveMenu();
   }
+  if (savedContextMenuState && !event.target.closest?.('#saved-context-menu')) {
+    closeSavedContextMenu();
+  }
 });
+document.querySelector('.saved-pane').addEventListener('contextmenu', openSavedContextMenu);
 
 document.getElementById('save-search').addEventListener('click', () => {
   openSaveDialog();
@@ -4266,6 +4386,10 @@ document.getElementById('folder-share').addEventListener('click', () => {
   if (folder) openFolderShareDialog(folder.id);
 });
 document.getElementById('folder-note').addEventListener('click', () => {
+  const folder = currentFolder();
+  if (folder) openSavedNoteDialog('folder', folder.id, folder.name);
+});
+savedFolderNote.addEventListener('click', () => {
   const folder = currentFolder();
   if (folder) openSavedNoteDialog('folder', folder.id, folder.name);
 });
@@ -4403,13 +4527,6 @@ savedMoveDialog.addEventListener('mousedown', (event) => {
   if (event.target === savedMoveDialog) closeSavedMoveDialog();
 });
 
-document.getElementById('saved-note-close').addEventListener('click', closeSavedNoteDialog);
-document.getElementById('saved-note-cancel').addEventListener('click', closeSavedNoteDialog);
-document.getElementById('saved-note-save').addEventListener('click', saveSavedNoteDialog);
-savedNoteDialog.addEventListener('mousedown', (event) => {
-  if (event.target === savedNoteDialog) closeSavedNoteDialog();
-});
-
 document.getElementById('share-import-close').addEventListener('click', closeShareImportDialog);
 document.getElementById('share-import-cancel').addEventListener('click', closeShareImportDialog);
 shareImportConfirm.addEventListener('click', () => void confirmAddSharedFolder());
@@ -4469,10 +4586,12 @@ if (window.nyxih.onTradeSearchNoteSaved) {
 window.addEventListener('resize', () => {
   closeSavedItemMenu();
   closeCategoryMoveMenu();
+  closeSavedContextMenu();
 });
 savedList.addEventListener('scroll', () => {
   closeSavedItemMenu();
   closeCategoryMoveMenu();
+  closeSavedContextMenu();
 }, { passive: true });
 savedList.addEventListener('dragstart', (event) => {
   const main = event.target.closest?.('.saved-item-main[data-saved-id]');

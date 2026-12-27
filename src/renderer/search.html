@@ -83,7 +83,7 @@
           </div>
           <div class="saved-folder-title-row" id="saved-folder-title-row" hidden>
             <span class="saved-folder-title" id="saved-folder-title"></span>
-            <span class="saved-folder-note" id="saved-folder-note" hidden></span>
+            <button class="saved-note-chip" id="saved-folder-note" type="button" hidden>Open Note</button>
           </div>
         </div>
         <div class="saved-new-category" id="saved-new-category" hidden>
@@ -288,22 +288,6 @@
         </div>
       </div>
     </div>
-    <div class="modal-backdrop" id="saved-note-dialog" hidden>
-      <div class="save-dialog saved-note-dialog" role="dialog" aria-modal="true" aria-labelledby="saved-note-title">
-        <div class="save-dialog-head">
-          <span class="eyebrow" id="saved-note-title">Folder note</span>
-          <button class="dialog-close" id="saved-note-close" type="button" title="Close">×</button>
-        </div>
-        <label class="save-field">
-          <span>Note (included when this folder is shared)</span>
-          <textarea id="saved-note-text" maxlength="1000" rows="5" placeholder="Write a note…"></textarea>
-        </label>
-        <div class="save-dialog-actions">
-          <button class="btn" id="saved-note-cancel" type="button">Cancel</button>
-          <button class="btn primary" id="saved-note-save" type="button">Save note</button>
-        </div>
-      </div>
-    </div>
     <div class="modal-backdrop" id="share-import-dialog" hidden>
       <div class="save-dialog share-link-dialog" role="dialog" aria-modal="true" aria-labelledby="share-import-title">
         <div class="save-dialog-head">
@@ -346,6 +330,7 @@
     <div class="stat-group-menu" id="stat-group-menu" role="menu" hidden></div>
     <div class="saved-item-menu" id="saved-item-menu" role="menu" hidden></div>
     <div class="saved-item-menu" id="category-move-menu" role="menu" hidden></div>
+    <div class="saved-item-menu saved-context-menu" id="saved-context-menu" role="menu" hidden></div>
     <div class="stat-suggestions stat-row-suggestions" id="stat-row-suggestions" hidden></div>
   <script src="./js/search-sort.js"></script>
   <script src="./js/search-card.js"></script>

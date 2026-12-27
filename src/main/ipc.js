@@ -544,6 +544,7 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:trade-search:share-fetch', (_event, link) => ctx.tradeSearchShareFetch?.(String(link || '')) || { ok: false });
   ipcMain.handle('nyxih:trade-search:share-update', (_event, payload) => ctx.tradeSearchShareUpdate?.(payload || {}) || { ok: false });
   ipcMain.handle('nyxih:trade-search:note-open', (_event, id) => ctx.tradeSearchNoteOpen?.(id) || { ok: false });
+  ipcMain.handle('nyxih:trade-search:container-note-open', (_event, payload) => ctx.tradeSearchContainerNoteOpen?.(payload || {}) || { ok: false });
   ipcMain.handle('nyxih:trade-search:note-save', (_event, payload) => ctx.tradeSearchNoteSave?.(payload || {}) || { ok: false });
   ipcMain.handle('nyxih:trade-search:category', (_event, payload) => ctx.tradeSearchSetCategory?.(payload) || { ok: false });
   ipcMain.handle('nyxih:trade-search:suggest', (_event, term, game) =>

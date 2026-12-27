@@ -1,5 +1,10 @@
 let note = { mode: 'note', id: null, searchId: null, name: '', body: '' };
 let dirty = false;
+const SAVED_NOTE_LABELS = {
+  search: 'Saved search note',
+  'search-folder': 'Folder note',
+  'search-category': 'Category note'
+};
 
 const title = document.getElementById('note-title');
 const eyebrow = document.getElementById('note-eyebrow');
@@ -8,36 +13,37 @@ const text = document.getElementById('note-text');
 const status = document.getElementById('note-status');
 
 function paint() {
-  const searchMode = note.mode === 'search';
-  document.body.classList.toggle('is-search-note', searchMode);
-  eyebrow.textContent = searchMode ? 'Saved search note' : 'Note';
+  const savedMode = Boolean(SAVED_NOTE_LABELS[note.mode]);
+  const savedLabel = SAVED_NOTE_LABELS[note.mode] || '';
+  document.body.classList.toggle('is-search-note', savedMode);
+  eyebrow.textContent = savedMode ? savedLabel : 'Note';
   nameInput.value = note.name;
   text.value = note.body;
   title.textContent = note.name || 'Untitled';
-  text.placeholder = searchMode
-    ? 'Write a note for this saved search…'
+  text.placeholder = savedMode
+    ? `Write a note for this ${note.mode === 'search-folder' ? 'folder' : note.mode === 'search-category' ? 'category' : 'saved search'}…`
     : 'Write anything — builds, shopping lists, reminders…';
-  document.title = searchMode
-    ? `Nyxih — Saved search note${note.name ? ` — ${note.name}` : ''}`
+  document.title = savedMode
+    ? `Nyxih — ${savedLabel}${note.name ? ` — ${note.name}` : ''}`
     : 'Nyxih — Note';
   dirty = false;
-  status.textContent = searchMode
+  status.textContent = savedMode
     ? (note.searchId ? 'saved' : 'no saved search')
     : (note.id ? 'saved' : 'new note');
 }
 
 function markDirty() {
   dirty = true;
-  if (note.mode !== 'search') title.textContent = nameInput.value || 'Untitled';
+  if (!SAVED_NOTE_LABELS[note.mode]) title.textContent = nameInput.value || 'Untitled';
   status.textContent = 'unsaved';
 }
 
 function setNote(next) {
-  const searchMode = next?.mode === 'search';
+  const savedMode = Boolean(next && SAVED_NOTE_LABELS[next.mode]);
   note = {
-    mode: searchMode ? 'search' : 'note',
-    id: !searchMode && next && typeof next.id === 'string' ? next.id : null,
-    searchId: searchMode && next && typeof next.searchId === 'string' ? next.searchId : null,
+    mode: savedMode ? next.mode : 'note',
+    id: !savedMode && next && typeof next.id === 'string' ? next.id : null,
+    searchId: savedMode && next && typeof next.searchId === 'string' ? next.searchId : null,
     name: next && typeof next.name === 'string' ? next.name : '',
     body: next && typeof next.body === 'string' ? next.body : ''
   };
@@ -45,7 +51,7 @@ function setNote(next) {
 }
 
 async function save() {
-  if (note.mode === 'search') {
+  if (SAVED_NOTE_LABELS[note.mode]) {
     if (!note.searchId) {
       status.textContent = 'no saved search';
       return;
@@ -53,11 +59,12 @@ async function save() {
     try {
       const saved = await window.nyxih.tradeSearchNoteSave({
         id: note.searchId,
-        note: text.value
+        note: text.value,
+        ...(note.mode === 'search' ? {} : { kind: note.mode === 'search-folder' ? 'folder' : 'category' })
       });
       if (!saved?.ok) {
         status.textContent = saved?.reason === 'missing'
-          ? 'saved search no longer exists'
+          ? (note.mode === 'search-folder' ? 'folder no longer exists' : note.mode === 'search-category' ? 'category no longer exists' : 'saved search no longer exists')
           : 'save failed';
         return;
       }

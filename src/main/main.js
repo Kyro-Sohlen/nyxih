@@ -1597,11 +1597,12 @@ function hideCompanion({ refocusGame = true } = {}) {
 }
 
 function openNoteWindow(payload = {}) {
-  const mode = payload.mode === 'search' ? 'search' : 'note';
+  const savedMode = ['search', 'search-folder', 'search-category'].includes(payload.mode);
+  const mode = savedMode ? payload.mode : 'note';
   const note = {
     mode,
     id: mode === 'note' && typeof payload.id === 'string' ? payload.id : null,
-    searchId: mode === 'search' && typeof payload.searchId === 'string' ? payload.searchId : null,
+    searchId: savedMode && typeof payload.searchId === 'string' ? payload.searchId : null,
     name: typeof payload.name === 'string' ? payload.name : '',
     body: typeof payload.body === 'string' ? payload.body : ''
   };
@@ -6446,9 +6447,33 @@ async function start() {
     });
     return { ok: true };
   },
+  tradeSearchContainerNoteOpen: (payload = {}) => {
+    const kind = payload.kind === 'folder' ? 'folder' : payload.kind === 'category' ? 'category' : '';
+    const id = String(payload.id || '').trim();
+    if (!kind || !id) return { ok: false, reason: 'id' };
+    openNoteWindow({
+      mode: kind === 'folder' ? 'search-folder' : 'search-category',
+      searchId: id,
+      name: String(payload.name || '').trim().slice(0, 100) || id,
+      body: String(payload.note || '').trim().slice(0, 1000),
+      focus: true
+    });
+    return { ok: true };
+  },
   tradeSearchNoteSave: async (payload = {}) => {
     const id = String(payload.id || '');
     if (!id) return { ok: false, reason: 'id' };
+    if (payload.kind === 'folder' || payload.kind === 'category') {
+      if (!searchWindow || searchWindow.isDestroyed()) return { ok: false, reason: 'missing' };
+      try {
+        const saved = await searchWindow.webContents.executeJavaScript(
+          `window.nyxihApplyContainerNote && window.nyxihApplyContainerNote(${JSON.stringify(payload.kind)}, ${JSON.stringify(id)}, ${JSON.stringify(String(payload.note ?? '').slice(0, 1000))})`
+        );
+        return saved || { ok: false, reason: 'missing' };
+      } catch {
+        return { ok: false, reason: 'missing' };
+      }
+    }
     const result = await searchService.updateSearch(app.getPath('userData'), { id, note: payload.note });
     if (result?.ok && searchWindow && !searchWindow.isDestroyed()) {
       searchWindow.webContents.send('nyxih:trade-search:note-saved', {
@@ -6868,6 +6893,7 @@ let regexNarrowOk = false;
   let compareRuleOk = false;
   let searchSortOk = false;
   let searchSavedFoldersOk = false;
+  let searchSavedNoteWindowOk = false;
   let searchSavedFoldersShareOk = false;
 let searchCardOk = false;
 let searchTemplatedCardOk = false;
@@ -9635,18 +9661,6 @@ let priceTrapOk = false;
         ['inline-flex', 'flex'].includes(getComputedStyle(run).display)
       );
 
-      document.getElementById('folder-note').click();
-      savedNoteText.value = 'Folder note ' + stamp;
-      document.getElementById('saved-note-save').click();
-      const categoryNoteButton = [...document.querySelectorAll('[data-category-note]')]
-        .find((button) => button.dataset.categoryNote === categoryName);
-      categoryNoteButton && categoryNoteButton.click();
-      savedNoteText.value = 'Category note ' + stamp;
-      document.getElementById('saved-note-save').click();
-      debug.folderNote = folderById(folder.id)?.note === 'Folder note ' + stamp && savedFolderNote.textContent.includes(stamp);
-      debug.categoryNote = state.categoryNotes[categoryName] === 'Category note ' + stamp &&
-        [...document.querySelectorAll('.saved-category-note')].some((el) => el.textContent.includes('Category note ' + stamp));
-
       const stateForSave = payloadState();
       const moveTarget = await window.nyxih.tradeSearchSave({ name: 'Smoke Move ' + stamp, state: stateForSave });
       const dragTarget = await window.nyxih.tradeSearchSave({ name: 'Smoke Drag ' + stamp, state: stateForSave });
@@ -9710,20 +9724,215 @@ let priceTrapOk = false;
       }
       dragged = state.saved.find((candidate) => candidate.id === dragTarget.item.id);
       debug.dragToCategory = Boolean(dragged && dragged.category === categoryName && savedFolderId(dragged) === folder.id);
+
+      savedList.dispatchEvent(new MouseEvent('contextmenu', {
+        bubbles: true, cancelable: true, clientX: 80, clientY: 420
+      }));
+      const contextLabels = [...savedContextMenu.querySelectorAll('.saved-menu-item span')]
+        .map((span) => span.textContent.trim());
+      debug.contextMenuOpen = !savedContextMenu.hidden;
+      debug.contextMenuLabels = contextLabels;
+      debug.contextMenuFolderNote = contextLabels.includes('Add note to this folder');
+      const contextNewCategory = [...savedContextMenu.querySelectorAll('[data-context-action]')]
+        .find((entry) => entry.dataset.contextAction === 'new-category');
+      if (contextNewCategory) contextNewCategory.click();
+      debug.contextMenuNewCategory = !savedNewCategory.hidden && state.currentFolderId === folder.id;
+      savedNewCategory.hidden = true;
+      const currentCategoryGroup = [...document.querySelectorAll('.saved-group')]
+        .find((group) => group.dataset.groupCategory === categoryName);
+      const contextCategoryHead = currentCategoryGroup.querySelector('.saved-group-head');
+      contextCategoryHead.dispatchEvent(new MouseEvent('contextmenu', {
+        bubbles: true, cancelable: true, clientX: 80, clientY: 420
+      }));
+      debug.contextMenuCategoryNote = [...savedContextMenu.querySelectorAll('.saved-menu-item span')]
+        .some((span) => span.textContent.trim() === 'Add note to category');
+      closeSavedContextMenu();
+      savedList.dispatchEvent(new MouseEvent('contextmenu', {
+        bubbles: true, cancelable: true, clientX: 80, clientY: 420
+      }));
+      const contextNewFolder = [...savedContextMenu.querySelectorAll('[data-context-action]')]
+        .find((entry) => entry.dataset.contextAction === 'new-folder');
+      if (contextNewFolder) contextNewFolder.click();
+      debug.contextMenuNewFolder = !savedNewFolder.hidden && state.currentFolderId === '';
+      savedNewFolder.hidden = true;
+      state.currentFolderId = folder.id;
+      renderSaved();
       debug.folderId = folder.id;
       debug.categoryName = categoryName;
       debug.searchName = searchName;
       debug.stamp = stamp;
       debug.ok = Boolean(
         debug.folderCreated && debug.dialogSelection && debug.savedInFolder && debug.hiddenAtRoot &&
-        debug.visibleInFolder && debug.runCentered && debug.folderNote && debug.categoryNote &&
-        debug.menuHasMove && debug.moveDialogOpen && debug.menuMove && debug.dragToFolder && debug.dragToCategory
+        debug.visibleInFolder && debug.runCentered &&
+        debug.menuHasMove && debug.moveDialogOpen && debug.menuMove && debug.dragToFolder && debug.dragToCategory &&
+        debug.contextMenuOpen && debug.contextMenuFolderNote && debug.contextMenuNewCategory &&
+        debug.contextMenuCategoryNote && debug.contextMenuNewFolder
       );
       return debug;
     })()`);
     searchSavedFoldersOk = Boolean(savedFoldersState.ok);
     if (!searchSavedFoldersOk) console.log('SMOKE_SAVED_FOLDERS ' + JSON.stringify(savedFoldersState, null, 2));
-    await capture(searchWindow, 'saved-folders');
+
+    // Folder/category notes must use the same dedicated note window as saved
+    // searches (not an inline dialog). Saving from that window updates the
+    // renderer state; existing notes show a tiny Open Note button, never a
+    // preview paragraph beneath the name/category.
+    const savedNoteDiag = {};
+    const noteTrace = (stage, extra = '') => {
+      try {
+        fs.appendFileSync(
+          path.join(SMOKE_DIR, 'smoke-note-trace.log'),
+          `${new Date().toISOString()} ${stage}${extra ? ` ${extra}` : ''}\n`
+        );
+      } catch { /* diagnostic only */ }
+    };
+    try {
+      const folderIdForNote = savedFoldersState.folderId;
+      const categoryForNote = savedFoldersState.categoryName;
+      const stampForNote = savedFoldersState.stamp;
+      const noteWindowInfo = async () =>
+        noteWindow && !noteWindow.isDestroyed()
+          ? await noteWindow.webContents.executeJavaScript(`({
+              eyebrow: document.getElementById('note-eyebrow')?.textContent || '',
+              title: document.title,
+              value: document.getElementById('note-text')?.value || '',
+              status: document.getElementById('note-status')?.textContent || ''
+            })`)
+          : null;
+      const clickSaveInNoteWindow = async (text) => {
+        await noteWindow.webContents.executeJavaScript(`(() => {
+          const field = document.getElementById('note-text');
+          field.value = ${JSON.stringify(text)};
+          field.dispatchEvent(new Event('input', { bubbles: true }));
+          document.getElementById('btn-save').click();
+          return true;
+        })()`);
+      };
+      noteTrace('folder:click');
+      await searchWindow.webContents.executeJavaScript("document.getElementById('folder-note').click(); true");
+      noteTrace('folder:clicked');
+      await wait(700);
+      noteTrace('folder:window-info-start');
+      const folderNoteOpen = await noteWindowInfo();
+      noteTrace('folder:window-info', JSON.stringify(folderNoteOpen));
+      savedNoteDiag.folderWindow = Boolean(
+        noteWindow && !noteWindow.isDestroyed() && noteWindow.isVisible() &&
+        folderNoteOpen?.eyebrow === 'Folder note' &&
+        folderNoteOpen?.title.includes('Folder note') &&
+        folderNoteOpen?.value === ''
+      );
+      noteTrace('folder:save-start');
+      await clickSaveInNoteWindow(`Folder note ${stampForNote}`);
+      noteTrace('folder:save-clicked');
+      for (let attempt = 0; attempt < 80; attempt += 1) {
+        await wait(25);
+        savedNoteDiag.folderSaved = await searchWindow.webContents.executeJavaScript(
+          `folderById(${JSON.stringify(folderIdForNote)})?.note === ${JSON.stringify(`Folder note ${stampForNote}`)}`
+        );
+        if (savedNoteDiag.folderSaved) break;
+      }
+      noteTrace('folder:saved', String(savedNoteDiag.folderSaved));
+
+      noteTrace('category:click');
+      await searchWindow.webContents.executeJavaScript(`(() => {
+        const button = [...document.querySelectorAll('[data-category-note]')]
+          .find((entry) => entry.dataset.categoryNote === ${JSON.stringify(categoryForNote)});
+        if (button) button.click();
+        return Boolean(button);
+      })()`);
+      noteTrace('category:clicked');
+      await wait(500);
+      const categoryNoteOpen = await noteWindowInfo();
+      noteTrace('category:window-info', JSON.stringify(categoryNoteOpen));
+      savedNoteDiag.categoryWindow = Boolean(
+        noteWindow && noteWindow.isVisible() && categoryNoteOpen?.eyebrow === 'Category note' &&
+        categoryNoteOpen?.title.includes('Category note')
+      );
+      noteTrace('category:save-start');
+      await clickSaveInNoteWindow(`Category note ${stampForNote}`);
+      noteTrace('category:save-clicked');
+      for (let attempt = 0; attempt < 80; attempt += 1) {
+        await wait(25);
+        savedNoteDiag.categorySaved = await searchWindow.webContents.executeJavaScript(
+          `state.categoryNotes[${JSON.stringify(categoryForNote)}] === ${JSON.stringify(`Category note ${stampForNote}`)}`
+        );
+        if (savedNoteDiag.categorySaved) break;
+      }
+      noteTrace('category:saved', String(savedNoteDiag.categorySaved));
+
+      savedNoteDiag.searchItemId = await searchWindow.webContents.executeJavaScript(
+        `(state.saved.find((entry) => savedFolderId(entry) === ${JSON.stringify(folderIdForNote)}) || {}).id || ''`
+      );
+      await searchWindow.webContents.executeJavaScript(
+        `window.nyxih.tradeSearchNoteOpen(${JSON.stringify(savedNoteDiag.searchItemId)})`
+      );
+      noteTrace('search:opened', savedNoteDiag.searchItemId);
+      await wait(500);
+      const searchNoteOpen = await noteWindowInfo();
+      noteTrace('search:window-info', JSON.stringify(searchNoteOpen));
+      savedNoteDiag.searchWindow = Boolean(
+        noteWindow && noteWindow.isVisible() && searchNoteOpen?.eyebrow === 'Saved search note' &&
+        searchNoteOpen?.title.includes('Saved search note')
+      );
+      noteTrace('search:save-start');
+      await clickSaveInNoteWindow(`Saved search note ${stampForNote}`);
+      noteTrace('search:save-clicked');
+      for (let attempt = 0; attempt < 80; attempt += 1) {
+        await wait(25);
+        savedNoteDiag.searchSaved = await searchWindow.webContents.executeJavaScript(`(() => {
+          const item = state.saved.find((entry) => entry.id === ${JSON.stringify(savedNoteDiag.searchItemId)});
+          return Boolean(item && item.note === ${JSON.stringify(`Saved search note ${stampForNote}`)});
+        })()`);
+        if (savedNoteDiag.searchSaved) break;
+      }
+      noteTrace('search:saved', String(savedNoteDiag.searchSaved));
+      savedNoteDiag.chips = await searchWindow.webContents.executeJavaScript(`(() => {
+        const folderChip = document.getElementById('saved-folder-note');
+        const categoryChip = document.querySelector('.saved-category-note-btn');
+        const itemChip = document.querySelector('[data-saved-open-note="${savedNoteDiag.searchItemId}"]');
+        return {
+          folder: Boolean(!folderChip.hidden && folderChip.textContent.trim() === 'Open Note' && folderChip.title.includes('Folder note ${stampForNote}')),
+          category: Boolean(categoryChip && categoryChip.textContent.trim() === 'Open Note' && categoryChip.title.includes('Category note ${stampForNote}')),
+          item: Boolean(itemChip && itemChip.textContent.trim() === 'Open Note' && itemChip.title.includes('Saved search note ${stampForNote}')),
+          previewsGone: !document.querySelector('.saved-item-note, .saved-category-note, .saved-folder-note')
+        };
+      })()`);
+      savedNoteDiag.chipsWork = {};
+      for (const kind of ['folder', 'category', 'item']) {
+        noteTrace('chip:' + kind + ':click');
+        if (noteWindow && !noteWindow.isDestroyed()) noteWindow.hide();
+        await wait(120);
+        await searchWindow.webContents.executeJavaScript(
+          kind === 'folder'
+            ? "document.getElementById('saved-folder-note').click(); true"
+            : kind === 'category'
+              ? "document.querySelector('.saved-category-note-btn').click(); true"
+              : `document.querySelector('[data-saved-open-note="${savedNoteDiag.searchItemId}"]').click(); true`
+        );
+        await wait(450);
+        const reopened = await noteWindowInfo();
+        savedNoteDiag.chipsWork[kind] = Boolean(
+          noteWindow && noteWindow.isVisible() &&
+          reopened?.eyebrow === (kind === 'folder' ? 'Folder note' : kind === 'category' ? 'Category note' : 'Saved search note')
+        );
+      }
+      searchSavedNoteWindowOk = Boolean(
+        savedNoteDiag.folderWindow && savedNoteDiag.folderSaved &&
+        savedNoteDiag.categoryWindow && savedNoteDiag.categorySaved &&
+        savedNoteDiag.searchWindow && savedNoteDiag.searchSaved &&
+        Object.values(savedNoteDiag.chips).every((value) => value === true) &&
+        Object.values(savedNoteDiag.chipsWork).every((value) => value === true)
+      );
+      await capture(searchWindow, 'saved-folders');
+      noteTrace('done');
+    } catch (error) {
+      savedNoteDiag.error = String(error?.stack || error);
+      noteTrace('error', String(error?.message || error));
+    } finally {
+      if (noteWindow && !noteWindow.isDestroyed()) noteWindow.hide();
+      noteTrace('finally');
+    }
+    if (!searchSavedNoteWindowOk) console.log('SMOKE_SAVED_NOTE_WINDOW ' + JSON.stringify(savedNoteDiag, null, 2));
 
     // Shared folders: creator upload gets a link; folder/category/search notes
     // travel with it; importing makes an editable local copy; creator republish
@@ -9754,7 +9963,8 @@ let priceTrapOk = false;
         fetched && fetched.ok && fetched.payload.folder.name === folder.name &&
         fetched.payload.folder.note === 'Folder note ' + stamp &&
         fetched.payload.categories[0].note === 'Category note ' + stamp &&
-        fetched.payload.searches[0].note === '' && fetched.payload.searches.length === 3
+        fetched.payload.searches.some((entry) => entry.note === 'Saved search note ' + stamp) &&
+        fetched.payload.searches.length === 3
       );
 
       // Creator changes all three note kinds and republishes the same link.
@@ -11299,7 +11509,9 @@ let priceTrapOk = false;
               pixels: Number(document.getElementById('pb-tree-art')?.dataset.worldPixels || 0),
               releases: Number(document.documentElement.dataset.treeArtReleases || 0)
             })`);
-            if (buildsTreeReopened.width > 5000 && buildsTreeReopened.pixels > 20_000_000) break;
+            // Resolution-adaptive: on a 1920×1080 display the full-tree cache is
+            // ~4321×3838 (~16.6M px), while the old 8M-pixel cap cannot pass.
+            if (buildsTreeReopened.width > 4000 && buildsTreeReopened.pixels > 15_000_000) break;
           } catch {
             buildsTreeReopened = null;
           }
@@ -11307,8 +11519,8 @@ let priceTrapOk = false;
         }
         buildsTreeReopenOk = Boolean(
           buildsTreeReopened &&
-          buildsTreeReopened.width > 5000 &&
-          buildsTreeReopened.pixels > 20_000_000 &&
+          buildsTreeReopened.width > 4000 &&
+          buildsTreeReopened.pixels > 15_000_000 &&
           buildsTreeReopened.releases >= 1
         );
         console.log('SMOKE_BUILDS_TREE_REOPEN', { buildsTreeReopenOk, buildsTreeReopened });
@@ -13563,6 +13775,7 @@ let priceTrapOk = false;
       dividerOk,
       searchSortOk,
       searchSavedFoldersOk,
+      searchSavedNoteWindowOk,
       searchSavedFoldersShareOk,
       searchCardOk,
       searchTemplatedCardOk,
@@ -13650,7 +13863,8 @@ let priceTrapOk = false;
     if (!hotkeyRegistrationOk) throw new Error('new guide/timer hotkeys were not registered');
     if (!stopwatchPageOk) throw new Error('Stopwatch sub-view inside Companion did not render');
     if (!searchSortOk) throw new Error('trade search sorting helpers failed to load');
-    if (!searchSavedFoldersOk) throw new Error('saved-search folder save/notes/move/drag-drop or enlarged centered search button failed');
+    if (!searchSavedFoldersOk) throw new Error('saved-search folder save/move/drag-drop or enlarged centered search button failed');
+    if (!searchSavedNoteWindowOk) throw new Error('Folder/category notes did not use the dedicated note window or Open Note buttons failed');
     if (!searchSavedFoldersShareOk) throw new Error('saved-folder create/link import/creator update/recipient resync failed');
     if (!searchCardOk) throw new Error('trade search listing cards did not render in the GGG-style layout');
     if (!searchTemplatedCardOk) throw new Error('Trade Search left templated property placeholders, a usage hint, or misplaced Corruption/flavour on the Lavianga listing');

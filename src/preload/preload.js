@@ -228,6 +228,7 @@ contextBridge.exposeInMainWorld('nyxih', {
   tradeSearchShareFetch: (link) => ipcRenderer.invoke('nyxih:trade-search:share-fetch', String(link || '')),
   tradeSearchShareUpdate: (payload) => ipcRenderer.invoke('nyxih:trade-search:share-update', payload || {}),
   tradeSearchNoteOpen: (id) => ipcRenderer.invoke('nyxih:trade-search:note-open', id),
+  tradeSearchContainerNoteOpen: (payload) => ipcRenderer.invoke('nyxih:trade-search:container-note-open', payload || {}),
   tradeSearchNoteSave: (payload) => ipcRenderer.invoke('nyxih:trade-search:note-save', payload || {}),
   tradeSearchSetCategory: (payload) => ipcRenderer.invoke('nyxih:trade-search:category', payload),
   tradeSearchSuggest: (term, game) =>

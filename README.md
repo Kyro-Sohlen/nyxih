@@ -75,6 +75,15 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1274
+
+Released 2026-12-27.
+
+- **Folder and category notes now use the proper note window:** the same dedicated resizable note editor as saved-search notes, with `Folder note` / `Category note` headings, names, save status and Ctrl+S. Saving updates the folder/category state and shared snapshots immediately. The interim inline note dialog is removed.
+- **No note preview paragraphs:** a saved search, folder or category that has a note now shows a small **Open Note** chip/button instead of printing the note beneath its name. Clicking it reopens the dedicated note window in the right mode (saved search, folder or category). Saved search rows remain draggable/clickable, with keyboard activation.
+- **Right-click saved-searches column:** context menu anywhere in the full saved pane offers **Add new Category**, **Add new folder**, and, when over/in a folder, **Add note to this folder** or **Open folder note** if one already exists. Right-clicking a category also offers **Add note to category** / **Open category note**. Actions use the existing inline new-category/new-folder forms and dedicated note window.
+- **Smoke maintenance:** Builds reopen-size assertion made resolution-adaptive (16M+ px full cache on1920×1080; old8M cap still rejected) after active-game secondary display made the previous>20M threshold fail without a regression.
+
 ## Status: 1.0.1273
 
 Released 2026-12-27.

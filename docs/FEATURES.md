@@ -1,10 +1,18 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1273 (2026-12-27)
+**Status:** current as of 1.0.1274 (2026-12-27)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1274 highlights (2026-12-27)
+
+- **Dedicated note-window modes:** `openNoteWindow` now preserves `search-folder` and `search-category` (was normalizing any non-`search` to generic `note`). `note-window.js` recognizes mode labels Folder note/Category note, placeholder/title/status, and sends `{kind:'folder'|'category'}` to `tradeSearchNoteSave`.
+- **Persistence bridge:** new `tradeSearchContainerNoteOpen` IPC/preload. Container note save main invokes renderer `window.nyxihApplyContainerNote(kind,id,noteText)` to update state, saveFolderState, render; returns `{ok,item}`. Search notes unchanged.
+- **Open Note chips:** removed inline saved-note dialog and all preview text (`.saved-item-note`, `.saved-category-note`, folder note preview). Folder `#saved-folder-note`, category `.saved-category-note-btn`, saved search `.saved-item-note-btn` are tiny19px-high13px-font buttons labelled Open Note; tooltip carries full note. Saved main row converted button→div role=button tabindex=0 with keyboard support so nested Open Note can be a real button. Handlers reopen proper window; folder chip listener added.
+- **Right-click saved column:** new `saved-context-menu`; `openSavedContextMenu(event)` on `.saved-pane contextmenu`, ignoring form inputs; derives folder/category from row/group/current view; offers Add new Category, Add new folder, add/open folder note and category note. Actions open existing forms/note window; global mousedown/click/resize/scroll dismiss.
+- **Smoke:** tests actual dedicated note window for folder/category/saved search open→save→state update; all three chips reopen correct window mode; no old preview elements; right-click menu actions New Category/New Folder/Category note/Folder note labels verified. Builds tree threshold now>4000 width/>15m pixels (secondary display4321×3838=16.58m is valid against32M cap). Full suite/audit/source+installed smoke recorded after release.
 
 ## 1.0.1273 highlights (2026-12-27)
 
