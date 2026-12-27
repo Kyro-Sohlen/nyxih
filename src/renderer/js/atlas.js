@@ -334,13 +334,13 @@ function draw() {
       // centring uses the glyph's actual ink bounds instead of the font em box.
       ctx.save();
       const label = String(chosen + 1);
-      ctx.font = `300 ${Math.max(15, Math.round(rad * 1.36))}px "Segoe UI Variable Display", "Segoe UI", sans-serif`;
+      ctx.font = `500 ${Math.max(16, Math.round(rad * 1.48))}px "Segoe UI Variable Display", "Segoe UI", sans-serif`;
       ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
       const ink = ctx.measureText(label), midY = p.y + (ink.actualBoundingBoxAscent - ink.actualBoundingBoxDescent) / 2;
-      ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(1.1, rad * .075); ctx.strokeStyle = 'rgba(19,14,8,.76)';
-      ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = Math.max(2, rad * .16);
+      ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(1.6, rad * .125); ctx.strokeStyle = 'rgba(12,8,4,.92)';
+      ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = Math.max(3, rad * .3);
       ctx.strokeText(label, p.x, midY);
-      ctx.shadowBlur = 0; ctx.fillStyle = '#f6dc9e'; ctx.fillText(label, p.x, midY); ctx.restore();
+      ctx.shadowColor = 'rgba(255,211,123,.55)'; ctx.shadowBlur = Math.max(2, rad * .16); ctx.fillStyle = '#fff1c4'; ctx.fillText(label, p.x, midY); ctx.restore();
     }
     if (isHover) {
       ctx.beginPath(); ctx.arc(p.x, p.y, rad * 1.1, 0, Math.PI * 2);
@@ -364,8 +364,9 @@ function showTip(n, clientX, clientY) {
   const picked = current.choices?.[n.hash];
   const options = n.choices?.length ? `<div class="atlas-tip-options">${n.choices.map((c, i) => `<div class="atlas-tip-option${picked === i ? ' is-picked' : ''}"><span>${i + 1}</span><div><strong>${esc(c.name)}${picked === i ? ' · Selected' : ''}</strong>${c.stats.map((s) => `<small class="atlas-mod">${esc(s)}</small>`).join('')}</div></div>`).join('')}</div>` : '';
   const action = graph.roots.has(n.hash) ? 'Tree starting point' : on ? (n.choices?.length ? 'Click to change selected bonus' : 'Click to refund this branch') : `Click to allocate · ${cost} point${cost === 1 ? '' : 's'}`;
-  tip.className = `atlas-tip${n.choices?.length ? ' has-options' : ''}`;
-  tip.innerHTML = `<header><b>${esc(n.name || `${subtreeLabel(n.subTree)} start`)}</b><small>${esc(kindOf(n))} · ${esc(subtreeLabel(n.subTree))}${on ? ' · Allocated' : ''}</small></header><div class="atlas-tip-body">${n.stats.map((s) => `<p class="atlas-mod">${esc(s)}</p>`).join('')}${options}</div><footer>${action}</footer>`;
+  const optionsOnly = Boolean(n.choices?.length);
+  tip.className = `atlas-tip${optionsOnly ? ' has-options options-only' : ''}`;
+  tip.innerHTML = optionsOnly ? options : `<header><b>${esc(n.name || `${subtreeLabel(n.subTree)} start`)}</b><small>${esc(kindOf(n))} · ${esc(subtreeLabel(n.subTree))}${on ? ' · Allocated' : ''}</small></header><div class="atlas-tip-body">${n.stats.map((s) => `<p class="atlas-mod">${esc(s)}</p>`).join('')}</div><footer>${action}</footer>`;
   tip.hidden = false; const tw = tip.offsetWidth || 330, th = tip.offsetHeight || 160;
   let left = clientX - r.left + 16; if (left + tw > r.width - 8) left = clientX - r.left - tw - 16;
   let top = clientY - r.top + 16; if (top + th > r.height - 8) top = r.height - th - 8;

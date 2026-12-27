@@ -75,6 +75,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1289
+
+Released 2026-12-27.
+
+- Choice-node hover previews show only numbered options and which is selected. Removed title/type panel, base effect text, footer hint and excess spacing for a compact card.
+- Centered chosen-bonus numerals are larger, brighter cream-gold, heavier, with stronger dark contour and dark/light glow for visibility over detailed artwork.
+
 ## Status: 1.0.1288
 
 Released 2026-12-27.

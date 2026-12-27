@@ -228,3 +228,9 @@ body.is-viewer .atlas-viewer-points { display: block !important; }
 .atlas-master-tile-tip .atlas-master-effect { display: block; margin: 0 0 5px; color: var(--poe-mod-explicit, #8888ff); font-size: 13px; font-weight: 400; line-height: 1.35; }
 .atlas-master-tile-tip em { margin-top: 8px; }
 .atlas-master-tile-tip small { display: block; margin-top: 7px; color: var(--muted); font-size: 13px; }
+
+.atlas-tip.options-only { max-width: 430px; padding: 7px 8px; }
+.atlas-tip.options-only .atlas-tip-options { margin-top: 0; padding-top: 0; border-top: 0; gap: 2px; }
+.atlas-tip.options-only .atlas-tip-option { gap: 7px; padding: 3px 5px; }
+.atlas-tip.options-only .atlas-tip-option > span { width: 19px; height: 19px; }
+.atlas-tip.options-only .atlas-tip-option small { margin-top: 1px; line-height: 1.3; }

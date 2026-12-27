@@ -1,5 +1,12 @@
 # Changelog
 
+## Release 1.0.1289 — Compact option-only choice hover and stronger numerals
+
+- showTip for choice nodes now renders only numbered option list; no title/kind/subtree/allocated line, no base effect block, no footer action hint. Compact CSS gap2, padding 7x8, option padding3x5. Selected remains highlighted.
+- Numeral weight500, size1.48×radius (min16), bright cream #fff1c4, thicker dark contour .125×radius, dark shadow plus warm glow; no dark disc so artwork stays visible.
+- Atlas/licensing focused8/8 pass. Release pending.
+
+
 ## Release 1.0.1288 — Current Master catalog, Services-aligned Planning, modifier Trade/Regex actions, balanced viewer
 
 - Rebuilt data/poe2/atlas/masters.json from current poe2wiki pages (oldid Doryani141464/Hilda132406/Jado141466): names,4 rows×3 order, effects, flavour. Downloaded36 original wiki icons into atlas-masters replacing stale Maxroll art. Master board now width470, visible names under icons, hover blue effects+orange lore; old names Eastern Knowledge/Careful Procurement migrated.
