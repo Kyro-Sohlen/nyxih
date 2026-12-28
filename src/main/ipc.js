@@ -441,6 +441,7 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:atlas:masters', () => ctx.atlasMasters?.() || null);
   ipcMain.handle('nyxih:atlas:state', () => ctx.atlasState?.() || { ok: false });
   ipcMain.handle('nyxih:atlas:save-plan', (_event, payload) => ctx.atlasSavePlan?.(payload) || { ok: false });
+  ipcMain.handle('nyxih:atlas:guide-note:save', (_event, payload) => ctx.atlasGuideNoteSave?.(payload || {}) || { ok: false });
   ipcMain.handle('nyxih:atlas:delete-plan', (_event, id) => ctx.atlasDeletePlan?.(id) || { ok: false });
   ipcMain.handle('nyxih:atlas:set-active', (_event, id) => ctx.atlasSetActive?.(id) || { ok: false });
   ipcMain.handle('nyxih:atlas:share-create', (_event, payload) => ctx.atlasShareCreate?.(payload) || { ok: false });

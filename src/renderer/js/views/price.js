@@ -1120,9 +1120,14 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
 
   // Base mode exposes the same filter set as stats mode. Stat filters start
   // unchecked unless they are fractured; only properties keep their defaults.
-  const shownFilters = result.filters.map((filter) =>
-    baseItemMode && !filter.property ? { ...filter, enabled: Boolean(filter.fractured) } : filter
-  );
+  // Granted skills are printed in the item header, like the game's tooltip.
+  // Keep their backend rows for the query/default logic, but never repeat
+  // them as ordinary stat-filter rows in the Price Check list.
+  const shownFilters = result.filters
+    .filter((filter) => !String(filter.id || '').startsWith('skill.'))
+    .map((filter) =>
+      baseItemMode && !filter.property ? { ...filter, enabled: Boolean(filter.fractured) } : filter
+    );
   const propertyFilters = shownFilters.filter(
     (filter) =>
       filter.property &&
@@ -1519,7 +1524,7 @@ const flags = [
     .join(', ');
   const grantedSkillHtml = grantedSkills.length
     ? `<div class="granted-skill" title="Granted skill — use Exact base only to pin this base; otherwise other bases with the same skill are included">
-         <span class="granted-skill-label">Grants</span>
+         <span class="granted-skill-label">Grants Skill:</span>
          <strong>${esc(grantedLabel)}</strong>
        </div>`
     : '';

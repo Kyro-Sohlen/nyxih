@@ -881,7 +881,7 @@ function ee2Poe2ActivePropertyTotal(
 function poe2PropertyFilterRows(
   item,
   resolutions = [],
-  { enabledIds, mins = {}, maxs = {}, game = 'poe2', excludedMods = null } = {}
+  { enabledIds, mins = {}, maxs = {}, game = 'poe2', excludedMods = null, socketEnabled = false } = {}
 ) {
   const preset = ee2Poe2Preset(item);
   const category = categoryFor(item.itemClass, item.visceraSlot, 'poe2') || '';
@@ -978,7 +978,10 @@ function poe2PropertyFilterRows(
 
   if (game === 'poe2') {
     const socketCount = Array.isArray(item.sockets) ? item.sockets.length : 0;
-    if (socketCount > 0) {
+    const manualSocketMinimum = socketEnabled
+      ? (Number.isFinite(mins['socket.count']) ? Math.max(0, Math.round(mins['socket.count'])) : socketCount)
+      : null;
+    if (socketCount > 0 || (manualSocketMinimum !== null && manualSocketMinimum > 0)) {
       let socketLimit = 2;
       try {
         const base = getMatrixEngine('poe2').base(
@@ -990,11 +993,12 @@ function poe2PropertyFilterRows(
       } catch {
         /* default capacity */
       }
+      const socketValue = manualSocketMinimum !== null ? manualSocketMinimum : socketCount;
       add(
         'socket.count',
         'Rune Sockets',
-        { value: socketCount, min: socketCount, max: socketCount },
-        socketCount > socketLimit || Boolean(item.corrupted),
+        { value: socketValue, min: socketValue, max: socketValue },
+        socketEnabled || socketCount > socketLimit || Boolean(item.corrupted),
         { step: 1 }
       );
     }
@@ -1263,10 +1267,10 @@ function poe2PropertyFilterRows(
 /** Defence/weapon properties are trade filters, not stat ids. */
 function propertyFilterRows(
   item,
-  { enabledIds, mins = {}, maxs = {}, ocr = false, game = 'poe1', resolutions = [], excludedMods = null } = {}
+  { enabledIds, mins = {}, maxs = {}, ocr = false, game = 'poe1', resolutions = [], excludedMods = null, socketEnabled = false } = {}
 ) {
   if (game === 'poe2') {
-    return poe2PropertyFilterRows(item, resolutions, { enabledIds, mins, maxs, game, excludedMods });
+    return poe2PropertyFilterRows(item, resolutions, { enabledIds, mins, maxs, game, excludedMods, socketEnabled });
   }
   const rows = [];
   // PoE2 Vaal corruption rerolls unique values (including defence totals), so a
@@ -4067,7 +4071,13 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
     if (!group.rune) {
       group.rune = group.mods.some((mod) => mod.type === 'rune' || mod.label === 'rune');
     }
-    group.runeInfo = group.mods.map((mod) => mod.matrix?.rune).find(Boolean) || null;
+    // A printed explicit prefix/suffix can share its wording with a socketed
+    // rune (for example "Allies in your Presence have ... Resistances" is an
+    // Ox Idol rune line too). It is not socketed unless the group itself is a
+    // rune, so never leak the matrix's rune name onto an ordinary explicit row.
+    group.runeInfo = group.rune
+      ? group.mods.map((mod) => mod.matrix?.rune).find(Boolean) || null
+      : null;
     group.fractured = group.mods.length > 0 && group.mods.every((mod) => mod.type === 'fractured');
     group.implicitOnly = group.mods.length > 0 && group.mods.every((mod) => mod.type === 'implicit');
     group.choice = group.mods.some((mod) => Boolean(mod.unique?.choice));
@@ -7372,37 +7382,10 @@ async function priceCheck({
       })
     : [];
   const propertyResolutions = resolutions.slice();
-  const poe2DefenceProps = item.defences || {};
-  const poe2WeaponProps = item.weapon || {};
-  const hasPoe2ParsedProperties =
-    ['armour', 'evasion', 'energyShield', 'ward', 'block'].some(
-      (key) => Number(poe2DefenceProps[key]) > 0
-    ) ||
-    (Array.isArray(poe2WeaponProps.physical) && poe2WeaponProps.physical.length > 0) ||
-    (Array.isArray(poe2WeaponProps.elemental) && poe2WeaponProps.elemental.length > 0) ||
-    Number(poe2WeaponProps.aps) > 0 ||
-    Number(poe2WeaponProps.crit) > 0;
-  // Local defence rolls are already baked into the armour/evasion/ES property
-  // values. Listing them again would double-count them and lets a low local
-  // percentage distort a high absolute defence roll.
-  resolutions = resolutions.filter(({ stat }) => {
-    if (!stat || !/\(Local\)/i.test(stat.text || '')) return true;
-    // Unique local defence lines are still searchable and are sometimes
-    // the only way to distinguish a high-roll copy. Keep them for uniques.
-    if (item.rarity === 'unique') return true;
-    // EE2 only removes these sources once filterItemProp has produced the
-    // corresponding property rows from parsed item property values. Synthetic
-    // or incomplete clipboards without property lines keep the stat row.
-    if (game === 'poe2' && !hasPoe2ParsedProperties) return true;
-    return !/(Armour|Evasion|Energy Shield|Ward)/i.test(stat.text);
-  });
-  if (game === 'poe2' && Number.isFinite(Number(item.defences?.spirit))) {
-    // The printed Spirit total is the property filter. Keeping the local
-    // "#% increased Spirit" roll as well would double-filter the same value.
-    resolutions = resolutions.filter(
-      ({ stat }) => !/^#% increased spirit$/i.test(String(stat?.text || ''))
-    );
-  }
+  // Every printed affix remains a visible, independently toggleable row beside
+  // the derived property totals (Spirit, defence, DPS). The totals are useful
+  // shortcuts, but hiding the actual local defence/Spirit rolls behind them
+  // made it impossible to search or inspect those rolls directly.
 
   // A base implicit the trade stat table cannot express (e.g. Obsidian Dagger's
   // "Ambushing Hits with this weapon inflict Bleeding") is not "unfilterable":
@@ -7720,7 +7703,8 @@ async function priceCheck({
     ocr: fromOcr,
     game,
     resolutions: propertyResolutions,
-    excludedMods: excludedPropertyMods
+    excludedMods: excludedPropertyMods,
+    socketEnabled: baseMode === true ? false : Boolean(socketEnabled)
   });
   // Every actual affix stays visible beside the property rows it feeds.
   // DPS/defence totals are aggregates and must never hide the real roll the
@@ -8168,6 +8152,12 @@ async function priceCheck({
         ...(exact ? { exact: true } : {})
       };
     });
+  const poe2SocketMinimum =
+    game === 'poe2' && socketEnabled
+      ? Number.isFinite(mins['socket.count'])
+        ? Math.max(0, Math.round(mins['socket.count']))
+        : (Array.isArray(item.sockets) ? item.sockets.length : 0)
+      : 0;
   const specs = [
     ...(Number.isFinite(mins['misc.ilvl']) || Number.isFinite(maxs['misc.ilvl'])
       ? [{
@@ -8186,10 +8176,10 @@ async function priceCheck({
           max: Number.isFinite(maxs['misc.quality']) ? Math.round(maxs['misc.quality']) : null
         }]
       : []),
-    ...(game === 'poe2' && socketEnabled && item.sockets?.length
+    ...(poe2SocketMinimum > 0
       ? [{
           id: 'socket.count',
-          min: Number.isFinite(mins['socket.count']) ? Math.round(mins['socket.count']) : item.sockets.length,
+          min: poe2SocketMinimum,
           max: null
         }]
       : []),

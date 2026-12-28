@@ -1,10 +1,19 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1311 (2026-12-28)
+**Status:** current as of 1.0.1312 (2026-12-28)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1312 highlights (2026-12-28)
+
+- **Price Check — every item stat stays visible:** removed the two remaining property-consumption passes after the DPS and Spirit totals were built. Rare/magic local defence rolls and `#% increased Spirit` now remain as normal individually tickable rows alongside the derived totals instead of disappearing behind them. The reported Stoic Sceptre shows all four printed explicit rolls: Arcing's added lightning, Duke's `53(51-55)% increased Spirit`, the all-Elemental-Resistances suffix and Euphoria's mana regeneration. The existing default-selection logic is unchanged: valuable rolls and the DPS total's contributing rolls still start ticked automatically, and players can freely untick or overwrite any visible row.
+- **Granted skill is header-only:** `Grants Skill: Level 19 Discipline` now appears at the top in the same order as the game's item tooltip. The backend `skill.discipline` row remains available to the default query but is no longer repeated as an ordinary stat row in the middle of the prefixes/suffixes. Actual prefix and suffix rows stay in their printed order.
+- **No stray rune label:** matrix rune metadata was attached unconditionally to groups even when the matched group was an ordinary explicit suffix. It is now shown only for real rune groups, so the All-Elemental-Resistances suffix no longer shows **Ox Idol** or behaves like a socketed rune.
+- **Socket count is really searched:** an enabled socket count produced no filter when the clipboard omitted a Sockets line and the player typed the count into the header. The property row is now created for an enabled manual count, and the query carries it as `equipment_filters.filters.rune_sockets` (verified sent as `min: 2`). Socket count remains owned only by the header control.
+- **Farming Plans — clearer set-up:** Master, Waystones and Tablets are three distinct bordered blocks with headings. Endgame-filter Min/Max labels are now placeholders inside their inputs until typed, reducing row height; new filters start with empty bounds. Tablet tabs are styled like stash tabs, fill the strip with top-radius active/selected styling, and are named for the chosen tablet type (for example **Expedition**) with the slot number only in the tooltip/accessible name.
+- **Written guide note per Farming Plan:** the old patch label under the strategy title is replaced by **Add guide note / Open guide note**, showing whether the plan has a guide. It opens a dedicated resizable note window headed by the plan name, with a large writing area, Save/Ctrl+S and status. The note is stored with the plan's setup, persists through reload, follows Duplicate/import, and is carried by private links, code export, public Plans and shared plan details. The public detail shows a separate **Strategy guide** section with preserved line breaks.
 
 ## 1.0.1311 highlights (2026-12-28)
 

@@ -49,29 +49,37 @@
         <details class="atlas-panel atlas-setup">
           <summary>FARMING SET-UP</summary>
           <div class="atlas-setup-grid">
-            <label>Atlas Master<select id="atlas-master"><option value="">None</option><option>Doryani</option><option>Hilda</option><option>Jado</option></select></label>
-            <div class="atlas-field"><span>Master passives</span><button id="atlas-master-passives" class="atlas-pick-field" type="button">Choose passives…</button></div>
-            <div id="atlas-master-selected" class="atlas-master-selected atlas-span"></div>
-            <label>Waystone tier<input id="atlas-waystone-tier" type="number" min="1" max="16" placeholder="15" /></label>
-            <label>Minimum modifiers<input id="atlas-waystone-mods" type="number" min="0" max="6" placeholder="6" /></label>
-            <label class="atlas-check"><input id="atlas-waystone-corrupted" type="checkbox" /> Corrupted waystone</label>
-            <div class="atlas-field atlas-span"><div class="atlas-mod-head"><span class="atlas-mod-heading">Endgame filters</span><span class="atlas-head-actions"><button type="button" id="atlas-waystone-filter-add">+ Add</button></span></div><div id="atlas-waystone-filters" class="atlas-endgame-filters"></div></div>
-<div class="atlas-field atlas-span"><div class="atlas-mod-head"><span class="atlas-mod-heading">Waystone mods</span><span class="atlas-head-actions" data-atlas-group="waystone"><button type="button" data-atlas-add-mod="waystoneRolls">+ Add</button><button type="button" data-atlas-add-mod="waystoneAvoid" title="Add a modifier that must NOT appear on the Waystone">+ Add NOT</button><button type="button" data-atlas-group-trade="waystone" title="Open Trade Search for this Waystone setup">Trade</button><button type="button" data-atlas-group-regex="waystone" title="Save regex for this Waystone setup">Regex</button></span></div><div id="atlas-waystone-rolls" class="atlas-chip-list"></div></div>
-<div class="atlas-field atlas-span"><div class="atlas-mod-head"><span class="atlas-mod-subhead">Avoid · NOT</span><span class="atlas-head-actions"><button type="button" data-atlas-add-mod="waystoneAvoid">+ Add</button></span></div><div id="atlas-waystone-avoid" class="atlas-chip-list"></div></div>
-            <div class="atlas-section-break atlas-span"><span class="atlas-mod-heading">Tablets</span><span class="atlas-head-actions" data-atlas-group="tablet"><button type="button" id="atlas-tablet-add">+ Add tablet</button><button type="button" data-atlas-group-trade="tablet" title="Open Trade Search for this tablet's setup">Trade</button><button type="button" data-atlas-group-regex="tablet" title="Save regex for this tablet's setup">Regex</button></span></div>
-            <div class="atlas-tablet-tabs" id="atlas-tablet-tabs" role="tablist" aria-label="Placed tablets"></div>
-            <small id="atlas-tablet-total" class="atlas-tablet-total"></small>
-            <div class="atlas-field"><span>Tablet type</span><button id="atlas-tablet-type" class="atlas-pick-field" type="button">Choose tablet…</button></div>
-            <div class="atlas-field"><span>Tablet slot</span><button id="atlas-tablet-remove" class="atlas-btn atlas-danger" type="button">Remove tablet</button></div>
-            <div class="atlas-field atlas-span"><div class="atlas-mod-head"><span class="atlas-mod-subhead">Mandatory</span><span class="atlas-head-actions"><button type="button" data-atlas-add-mod="tabletMust">+ Add</button></span></div><div id="atlas-tablet-must" class="atlas-chip-list"></div></div>
-<div class="atlas-field atlas-span"><div class="atlas-mod-head"><span class="atlas-mod-subhead">Optional / luxury</span><span class="atlas-head-actions"><button type="button" data-atlas-add-mod="tabletOptional">+ Add</button></span></div><div id="atlas-tablet-optional" class="atlas-chip-list"></div></div>
+            <div class="atlas-setup-group atlas-setup-master">
+              <div class="atlas-setup-group-title">Master</div>
+              <label>Atlas Master<select id="atlas-master"><option value="">None</option><option>Doryani</option><option>Hilda</option><option>Jado</option></select></label>
+              <div class="atlas-field"><span>Master passives</span><button id="atlas-master-passives" class="atlas-pick-field" type="button">Choose passives…</button></div>
+              <div id="atlas-master-selected" class="atlas-master-selected atlas-span"></div>
+            </div>
+            <div class="atlas-setup-group atlas-setup-waystone">
+              <div class="atlas-setup-group-title">Waystones</div>
+              <label>Waystone tier<input id="atlas-waystone-tier" type="number" min="1" max="16" placeholder="15" /></label>
+              <label>Minimum modifiers<input id="atlas-waystone-mods" type="number" min="0" max="6" placeholder="6" /></label>
+              <label class="atlas-check"><input id="atlas-waystone-corrupted" type="checkbox" /> Corrupted waystone</label>
+              <div class="atlas-field atlas-span"><div class="atlas-mod-head"><span class="atlas-mod-heading">Endgame filters</span><span class="atlas-head-actions"><button type="button" id="atlas-waystone-filter-add">+ Add</button></span></div><div id="atlas-waystone-filters" class="atlas-endgame-filters"></div></div>
+              <div class="atlas-field atlas-span"><div class="atlas-mod-head"><span class="atlas-mod-heading">Waystone mods</span><span class="atlas-head-actions" data-atlas-group="waystone"><button type="button" data-atlas-add-mod="waystoneRolls">+ Add</button><button type="button" data-atlas-add-mod="waystoneAvoid" title="Add a modifier that must NOT appear on the Waystone">+ Add NOT</button><button type="button" data-atlas-group-trade="waystone" title="Open Trade Search for this Waystone setup">Trade</button><button type="button" data-atlas-group-regex="waystone" title="Save regex for this Waystone setup">Regex</button></span></div><div id="atlas-waystone-rolls" class="atlas-chip-list"></div></div>
+              <div class="atlas-field atlas-span"><div class="atlas-mod-head"><span class="atlas-mod-subhead">Avoid · NOT</span><span class="atlas-head-actions"><button type="button" data-atlas-add-mod="waystoneAvoid">+ Add</button></span></div><div id="atlas-waystone-avoid" class="atlas-chip-list"></div></div>
+            </div>
+            <div class="atlas-setup-group atlas-setup-tablets">
+              <div class="atlas-setup-group-head"><span class="atlas-setup-group-title">Tablets</span><span class="atlas-head-actions" data-atlas-group="tablet"><button type="button" id="atlas-tablet-add">+ Add tablet</button><button type="button" data-atlas-group-trade="tablet" title="Open Trade Search for this tablet's setup">Trade</button><button type="button" data-atlas-group-regex="tablet" title="Save regex for this tablet's setup">Regex</button></span></div>
+              <div class="atlas-tablet-tabs" id="atlas-tablet-tabs" role="tablist" aria-label="Placed tablets"></div>
+              <small id="atlas-tablet-total" class="atlas-tablet-total"></small>
+              <div class="atlas-field"><span>Tablet type</span><button id="atlas-tablet-type" class="atlas-pick-field" type="button">Choose tablet…</button></div>
+              <div class="atlas-field"><span>Tablet slot</span><button id="atlas-tablet-remove" class="atlas-btn atlas-danger" type="button">Remove tablet</button></div>
+              <div class="atlas-field atlas-span"><div class="atlas-mod-head"><span class="atlas-mod-subhead">Mandatory</span><span class="atlas-head-actions"><button type="button" data-atlas-add-mod="tabletMust">+ Add</button></span></div><div id="atlas-tablet-must" class="atlas-chip-list"></div></div>
+              <div class="atlas-field atlas-span"><div class="atlas-mod-head"><span class="atlas-mod-subhead">Optional / luxury</span><span class="atlas-head-actions"><button type="button" data-atlas-add-mod="tabletOptional">+ Add</button></span></div><div id="atlas-tablet-optional" class="atlas-chip-list"></div></div>
+            </div>
           </div>
         </details>
       </aside>
       <div class="atlas-resizer" id="atlas-side-resizer" role="separator" aria-orientation="vertical" aria-label="Resize Atlas side panel" title="Drag to resize the side panel"></div>
       <main class="atlas-stage" id="atlas-stage">
         <canvas id="atlas-canvas" aria-label="Interactive Path of Exile 2 Atlas passive tree"></canvas>
-        <div class="atlas-stage-brand"><span>PATH OF EXILE 2</span><strong id="atlas-tree-title">FARMING PLAN</strong><small id="atlas-patch-label"></small></div>
+        <div class="atlas-stage-brand"><span>PATH OF EXILE 2</span><strong id="atlas-tree-title">FARMING PLAN</strong><button id="atlas-guide-open" class="atlas-guide-open" type="button" title="Open the strategy guide note">Add guide note</button></div>
         <div class="atlas-tree-search"><span aria-hidden="true">⌕</span><input id="atlas-search" type="search" placeholder="Search nodes…" autocomplete="off" /><small id="atlas-search-count"></small><div id="atlas-results" class="atlas-results" hidden></div></div>
         <div class="atlas-legend"><span><i class="is-gold"></i> allocated</span><span><i class="is-dim"></i> available</span><span>Scroll to zoom · drag to pan · click a node</span></div>
         <aside class="atlas-detail" id="atlas-detail" hidden></aside>

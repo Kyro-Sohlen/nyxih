@@ -115,6 +115,7 @@
 }
 .note-body.is-search-note .note-name,
 .note-body.is-search-note .note-title { display: none; }
+.note-body.is-guide-note .note-name { display: none; }
 
 .note-text {
   flex: 1;

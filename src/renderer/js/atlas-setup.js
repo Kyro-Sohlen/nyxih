@@ -73,6 +73,7 @@ export function normalizeSetup(raw) {
   const { tabletType: _type, tabletCount: _count, tabletMust: _must, tabletOptional: _optional, ...rest } = source;
   return {
     ...rest,
+    guide: typeof source.guide === 'string' ? source.guide.replace(/\u0000/g, '').slice(0, 20000) : '',
     waystoneAvoid: listOfStrings(source.waystoneAvoid),
     waystoneFilters: normalizeWaystoneFilters(source.waystoneFilters),
     tablets: normalizeTablets(source)

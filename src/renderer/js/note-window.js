@@ -1,9 +1,10 @@
-let note = { mode: 'note', id: null, searchId: null, name: '', body: '' };
+let note = { mode: 'note', id: null, planId: null, searchId: null, name: '', body: '' };
 let dirty = false;
 const SAVED_NOTE_LABELS = {
   search: 'Saved search note',
   'search-folder': 'Folder note',
-  'search-category': 'Category note'
+  'search-category': 'Category note',
+  'atlas-guide': 'Farming Plan guide'
 };
 
 const title = document.getElementById('note-title');
@@ -15,19 +16,25 @@ const status = document.getElementById('note-status');
 function paint() {
   const savedMode = Boolean(SAVED_NOTE_LABELS[note.mode]);
   const savedLabel = SAVED_NOTE_LABELS[note.mode] || '';
-  document.body.classList.toggle('is-search-note', savedMode);
+  document.body.classList.toggle('is-search-note', savedMode && note.mode !== 'atlas-guide');
+  document.body.classList.toggle('is-guide-note', note.mode === 'atlas-guide');
   eyebrow.textContent = savedMode ? savedLabel : 'Note';
   nameInput.value = note.name;
+  nameInput.readOnly = note.mode === 'atlas-guide';
   text.value = note.body;
   title.textContent = note.name || 'Untitled';
-  text.placeholder = savedMode
-    ? `Write a note for this ${note.mode === 'search-folder' ? 'folder' : note.mode === 'search-category' ? 'category' : 'saved search'}…`
-    : 'Write anything — builds, shopping lists, reminders…';
+  text.placeholder = note.mode === 'atlas-guide'
+    ? 'Write your farming guide — map prep, tablet order, rotations, boss notes…'
+    : savedMode
+      ? `Write a note for this ${note.mode === 'search-folder' ? 'folder' : note.mode === 'search-category' ? 'category' : 'saved search'}…`
+      : 'Write anything — builds, shopping lists, reminders…';
   document.title = savedMode
     ? `Nyxih — ${savedLabel}${note.name ? ` — ${note.name}` : ''}`
     : 'Nyxih — Note';
   dirty = false;
-  status.textContent = savedMode
+  status.textContent = note.mode === 'atlas-guide'
+    ? (note.planId ? 'saved' : 'no plan')
+    : savedMode
     ? (note.searchId ? 'saved' : 'no saved search')
     : (note.id ? 'saved' : 'new note');
 }
@@ -43,7 +50,8 @@ function setNote(next) {
   note = {
     mode: savedMode ? next.mode : 'note',
     id: !savedMode && next && typeof next.id === 'string' ? next.id : null,
-    searchId: savedMode && next && typeof next.searchId === 'string' ? next.searchId : null,
+    planId: next?.mode === 'atlas-guide' && typeof next.planId === 'string' ? next.planId : null,
+    searchId: ['search', 'search-folder', 'search-category'].includes(next?.mode) && typeof next.searchId === 'string' ? next.searchId : null,
     name: next && typeof next.name === 'string' ? next.name : '',
     body: next && typeof next.body === 'string' ? next.body : ''
   };
@@ -51,6 +59,25 @@ function setNote(next) {
 }
 
 async function save() {
+  if (note.mode === 'atlas-guide') {
+    if (!note.planId) {
+      status.textContent = 'no plan';
+      return;
+    }
+    try {
+      const saved = await window.nyxih.atlasGuideNoteSave({ id: note.planId, note: text.value });
+      if (!saved?.ok) {
+        status.textContent = saved?.reason === 'missing' ? 'plan no longer exists' : 'save failed';
+        return;
+      }
+      note.body = saved.note ?? text.value;
+      dirty = false;
+      status.textContent = 'saved';
+    } catch (error) {
+      status.textContent = `save failed: ${error.message}`;
+    }
+    return;
+  }
   if (SAVED_NOTE_LABELS[note.mode]) {
     if (!note.searchId) {
       status.textContent = 'no saved search';

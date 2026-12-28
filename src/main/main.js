@@ -1651,12 +1651,15 @@ function hideCompanion({ refocusGame = true } = {}) {
 }
 
 function openNoteWindow(payload = {}) {
-  const savedMode = ['search', 'search-folder', 'search-category'].includes(payload.mode);
+  const savedModes = ['search', 'search-folder', 'search-category', 'atlas-guide'];
+  const savedMode = savedModes.includes(payload.mode);
+  const searchMode = ['search', 'search-folder', 'search-category'].includes(payload.mode);
   const mode = savedMode ? payload.mode : 'note';
   const note = {
     mode,
     id: mode === 'note' && typeof payload.id === 'string' ? payload.id : null,
-    searchId: savedMode && typeof payload.searchId === 'string' ? payload.searchId : null,
+    planId: mode === 'atlas-guide' && typeof payload.id === 'string' ? payload.id : null,
+    searchId: searchMode && typeof payload.searchId === 'string' ? payload.searchId : null,
     name: typeof payload.name === 'string' ? payload.name : '',
     body: typeof payload.body === 'string' ? payload.body : ''
   };
@@ -6325,6 +6328,19 @@ async function start() {
   atlasMasters: () => atlasStore.masters,
   atlasState: () => atlasStateNow(),
   atlasSavePlan: (payload) => { const result = atlasStore.save(app.getPath('userData'), payload); if (result.ok) broadcastAtlasState({ ok: true, activePlanId: result.plan.id, plans: result.state.plans }); return { ok: true, plan: result.plan }; },
+  atlasGuideNoteSave: (payload = {}) => {
+    const userData = app.getPath('userData');
+    const state = atlasStore.read(userData);
+    const id = String(payload.id || '').slice(0, 90);
+    const existing = state.plans.find((plan) => plan.id === id);
+    if (!existing) return { ok: false, reason: 'missing' };
+    const guide = String(payload.note ?? '').replace(/\u0000/g, '').slice(0, 20000);
+    const result = atlasStore.save(userData, { ...existing, setup: { ...(existing.setup || {}), guide } });
+    if (result.ok) broadcastAtlasState({ ok: true, activePlanId: result.plan.id, plans: result.state.plans });
+    return result.ok
+      ? { ok: true, note: result.plan.setup?.guide || '', plan: result.plan }
+      : { ok: false, reason: result.reason || 'Could not save the guide note.' };
+  },
   atlasDeletePlan: (id) => { const result = atlasStore.remove(app.getPath('userData'), String(id || '')); if (result.ok) broadcastAtlasState({ ok: true, activePlanId: result.activePlanId, plans: result.plans }); return result; },
   atlasSetActive: (id) => { const next = atlasStore.setActive(app.getPath('userData'), String(id || '')); broadcastAtlasState({ ok: true, ...next }); return { ok: true }; },
   atlasShareCreate: async (payload) => {
@@ -12530,7 +12546,7 @@ let priceTrapOk = false;
       await wait(300);
       const atlasStyles = await atlasEval(`(() => {
         const way = [...document.querySelectorAll('.atlas-mod-head .atlas-mod-heading')].find((node) => node.textContent.trim() === 'Waystone mods');
-        const tablet = document.querySelector('.atlas-section-break > .atlas-mod-heading');
+        const tablet = document.querySelector('.atlas-setup-tablets .atlas-setup-group-title');
         const ws = way ? getComputedStyle(way) : null;
         const ts = tablet ? getComputedStyle(tablet) : null;
         const lineCount = (node) => {
@@ -12589,16 +12605,26 @@ let priceTrapOk = false;
         () => atlasEval("document.querySelector('#atlas-tablet-tabs .is-active')?.dataset.atlasTabletIndex === '1' && document.querySelectorAll('#atlas-tablet-must .atlas-mod-chip').length === 1"),
         3000
       );
+      await atlasEval("document.getElementById('atlas-tablet-type').click(); true");
+      const atlasTabletTypePickerOpen = await smokeWaitFor(
+        () => atlasEval("!document.getElementById('atlas-picker-backdrop')?.hidden && [...document.querySelectorAll('#atlas-picker-options .atlas-picker-option')].some((option) => option.textContent.includes('Expedition Tablet'))"),
+        2000
+      );
+      if (atlasTabletTypePickerOpen) await atlasEval("[...document.querySelectorAll('#atlas-picker-options .atlas-picker-option')].find((option) => option.textContent.includes('Expedition Tablet'))?.click(); true");
+      const atlasTabletTypeNamed = await smokeWaitFor(
+        () => atlasEval("document.querySelector('#atlas-tablet-tabs .is-active .atlas-tablet-tab-label')?.textContent === 'Expedition' && document.getElementById('atlas-tablet-type')?.textContent.trim() === 'Expedition Tablet'"),
+        3000
+      );
       const atlasTabletPersisted = await smokeWaitFor(() => {
         const active = readActiveAtlas();
-        return Boolean(active?.setup?.tablets?.length === 2 && active.setup.tablets[0].must.length === 0 && active.setup.tablets[1].must.length === 1);
+        return Boolean(active?.setup?.tablets?.length === 2 && active.setup.tablets[0].must.length === 0 && active.setup.tablets[1].must.length === 1 && active.setup.tablets[1].type === 'Expedition Tablet');
       }, 3000);
-      const atlasMultiTabletOk = Boolean(atlasTabletAdded && atlasTabletModAdded && atlasTabletOneSeparate && atlasTabletTwoSeparate && atlasTabletPersisted);
-      atlasUiDetails.multiTablet = { atlasTabletAdded, atlasTabletModAdded, atlasTabletOneSeparate, atlasTabletTwoSeparate, atlasTabletPersisted };
+      const atlasMultiTabletOk = Boolean(atlasTabletAdded && atlasTabletModAdded && atlasTabletOneSeparate && atlasTabletTwoSeparate && atlasTabletTypePickerOpen && atlasTabletTypeNamed && atlasTabletPersisted);
+      atlasUiDetails.multiTablet = { atlasTabletAdded, atlasTabletModAdded, atlasTabletOneSeparate, atlasTabletTwoSeparate, atlasTabletTypePickerOpen, atlasTabletTypeNamed, atlasTabletPersisted };
       await atlasEval("document.getElementById('atlas-waystone-filter-add').click(); true");
       const atlasEndgamePickerOpen = await smokeWaitFor(() => atlasEval("!document.getElementById('atlas-picker-backdrop')?.hidden && document.querySelectorAll('#atlas-picker-options .atlas-picker-option').length === 6"), 2500);
       if (atlasEndgamePickerOpen) await atlasEval("document.querySelector('#atlas-picker-options .atlas-picker-option')?.click(); true");
-      const atlasEndgameAdded = await smokeWaitFor(() => atlasEval("document.querySelectorAll('#atlas-waystone-filters .atlas-endgame-row').length === 1 && document.querySelector('#atlas-waystone-filters input[data-atlas-waystone-filter-field=\"min\"]')?.value === '1'"), 3000);
+      const atlasEndgameAdded = await smokeWaitFor(() => atlasEval("document.querySelectorAll('#atlas-waystone-filters .atlas-endgame-row').length === 1 && document.querySelector('#atlas-waystone-filters input[data-atlas-waystone-filter-field=\"min\"]')?.value === '' && document.querySelector('#atlas-waystone-filters input[data-atlas-waystone-filter-field=\"min\"]')?.placeholder === 'Min' && document.querySelector('#atlas-waystone-filters input[data-atlas-waystone-filter-field=\"max\"]')?.placeholder === 'Max'"), 3000);
       await atlasEval("(() => { const input = document.querySelector('#atlas-waystone-filters input[data-atlas-waystone-filter-field=\"min\"]'); if (!input) return false; input.value = '30'; input.dispatchEvent(new Event('change', { bubbles: true })); return true; })()");
       const atlasEndgameValue = await smokeWaitFor(() => {
         const active = readActiveAtlas();
@@ -12610,6 +12636,22 @@ let priceTrapOk = false;
       const atlasAvoidAdded = await smokeWaitFor(() => atlasEval("document.querySelectorAll('#atlas-waystone-avoid .atlas-mod-chip').length === 1"), 3000);
       const atlasEndgameUiOk = Boolean(atlasEndgamePickerOpen && atlasEndgameAdded && atlasEndgameValue && atlasAvoidPickerOpen && atlasAvoidAdded);
       atlasUiDetails.endgame = { atlasEndgamePickerOpen, atlasEndgameAdded, atlasEndgameValue, atlasAvoidPickerOpen, atlasAvoidAdded };
+      const smokeAtlasGuide = 'Smoke guide line 1\nSmoke guide line 2';
+      await atlasEval("document.getElementById('atlas-guide-open').click(); true");
+      const atlasGuideOpened = await smokeWaitFor(async () => {
+        if (!noteWindow || noteWindow.isDestroyed() || !noteWindow.isVisible()) return false;
+        return noteWindow.webContents.executeJavaScript("document.getElementById('note-eyebrow')?.textContent === 'Farming Plan guide' && document.getElementById('note-name')?.value === 'Smoke Atlas Farm B Updated' && document.getElementById('note-text')?.value === ''");
+      }, 3000);
+      let atlasGuideSaved = false;
+      let atlasGuideUiOk = false;
+      if (atlasGuideOpened) {
+        await capture(noteWindow, 'atlas-guide-note');
+        await noteWindow.webContents.executeJavaScript(`(() => { const field = document.getElementById('note-text'); field.value = ${JSON.stringify(smokeAtlasGuide)}; field.dispatchEvent(new Event('input', { bubbles: true })); document.getElementById('btn-save').click(); return true; })()`);
+        atlasGuideSaved = await smokeWaitFor(() => readActiveAtlas()?.setup?.guide === smokeAtlasGuide, 3000);
+        atlasGuideUiOk = Boolean(atlasGuideSaved) && await smokeWaitFor(() => atlasEval("document.getElementById('atlas-guide-open')?.classList.contains('has-note') && document.getElementById('atlas-guide-open')?.textContent === 'Open guide note'"), 3000);
+        noteWindow.hide();
+      }
+      atlasUiDetails.guide = { atlasGuideOpened, atlasGuideSaved, atlasGuideUiOk };
       const buttonsShaped =
         atlasStyles.buttons.length >= 7 &&
         atlasStyles.buttons.every(
@@ -12629,6 +12671,7 @@ let priceTrapOk = false;
           atlasWaystoneModAdded &&
           atlasMultiTabletOk &&
           atlasEndgameUiOk &&
+          atlasGuideUiOk &&
           activeWaystoneActions &&
           atlasStyles.tabletText === 'Tablets' &&
           atlasStyles.wayText === 'Waystone mods' &&
@@ -12642,7 +12685,7 @@ let priceTrapOk = false;
           buttonsShaped
       );
       await capture(atlasWindow, 'atlas-strategies');
-      await atlasEval("document.querySelector('.atlas-section-break')?.scrollIntoView({ block: 'center' }); true");
+      await atlasEval("document.querySelector('.atlas-setup-tablets')?.scrollIntoView({ block: 'center' }); true");
       await wait(250);
       await capture(atlasWindow, 'atlas-setup-headings');
 

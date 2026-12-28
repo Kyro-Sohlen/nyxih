@@ -156,6 +156,7 @@ contextBridge.exposeInMainWorld('nyxih', {
   atlasMasters: () => ipcRenderer.invoke('nyxih:atlas:masters'),
   atlasState: () => ipcRenderer.invoke('nyxih:atlas:state'),
   atlasSavePlan: (plan) => ipcRenderer.invoke('nyxih:atlas:save-plan', plan || {}),
+  atlasGuideNoteSave: (payload) => ipcRenderer.invoke('nyxih:atlas:guide-note:save', payload || {}),
   atlasDeletePlan: (id) => ipcRenderer.invoke('nyxih:atlas:delete-plan', id),
   atlasSetActive: (id) => ipcRenderer.invoke('nyxih:atlas:set-active', id),
   atlasShareCreate: (payload) => ipcRenderer.invoke('nyxih:atlas:share-create', payload || {}),

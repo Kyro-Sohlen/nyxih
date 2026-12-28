@@ -83,7 +83,17 @@ test('Atlas editor exposes structured farming setup, per-tree counters, hover-on
   assert.match(js, /async function saveStrategy\(\)/);
   assert.match(js, /Give this strategy a name before saving/);
   assert.doesNotMatch(js, /openLoadPicker|renderPlanList/);
-  assert.match(html, /<div class="atlas-section-break atlas-span"><span class="atlas-mod-heading">Tablets<\/span>/);
+  assert.match(html, /<div class="atlas-setup-group atlas-setup-master">[\s\S]*?<div class="atlas-setup-group-title">Master<\/div>/);
+  assert.match(html, /<div class="atlas-setup-group atlas-setup-waystone">[\s\S]*?<div class="atlas-setup-group-title">Waystones<\/div>/);
+  assert.match(html, /<div class="atlas-setup-group atlas-setup-tablets">[\s\S]*?<span class="atlas-setup-group-title">Tablets<\/span>/);
+  assert.match(html, /id="atlas-guide-open"[^>]*type="button"/);
+  assert.doesNotMatch(html, /atlas-patch-label/);
+  assert.match(js, /mode: 'atlas-guide'/);
+  assert.match(js, /plan\.setup\?\.guide/);
+  assert.match(js, /window\.nyxih\.openNote\?\.\(\{/);
+  const noteWindowSource = fs.readFileSync(new URL('../src/renderer/js/note-window.js', import.meta.url), 'utf8');
+  assert.match(noteWindowSource, /'atlas-guide': 'Farming Plan guide'/);
+  assert.match(noteWindowSource, /window\.nyxih\.atlasGuideNoteSave/);
   assert.match(html, /<small id="atlas-tablet-total"/);
   const css = fs.readFileSync(new URL('../src/renderer/styles/atlas.css', import.meta.url), 'utf8');
   assert.match(css, /\.atlas-head-actions button \{[^}]*border: 1px solid var\(--stroke-strong\);[^}]*border-radius: 4px;[^}]*background: var\(--well-bg\);/s);
@@ -277,6 +287,7 @@ test('tablet setup supports up to four separate tablets and migrates the old cou
   assert.equal(multi[3].type, 'Tablet 4');
   assert.equal(new Set(multi.map((entry) => entry.must)).size, 4);
   assert.equal(normalizeTablets({}).length, 1);
+  assert.equal(normalizeSetup({ guide: 'Line one\nLine two', tablets: [] }).guide, 'Line one\nLine two');
 });
 
 test('Waystone picker contains only current live modifiers with value/signed semantics; Endgame Filters and NOT are query-aware', () => {

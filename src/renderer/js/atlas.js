@@ -91,6 +91,27 @@ function renderPoints() {
   if (tablets.length) bits.push(`Tablets: ${tablets.map((tablet) => tablet.type ? tablet.type.replace(/ Tablet$/i, '') : 'custom').join(', ')}`);
   $('atlas-tree-counts').innerHTML = SUBTREES.map((name) => `<span><b>${name === 'General' ? 'Atlas' : name}</b> ${counts[name] || 0}</span>`).join('') + (bits.length ? `<span class="atlas-setup-summary">${bits.map(esc).join(' · ')}</span>` : '');
 }
+function renderGuideButton() {
+  const button = $('atlas-guide-open');
+  if (!button) return;
+  const guide = String(setupOf().guide || '');
+  const hasNote = Boolean(guide.trim());
+  button.textContent = hasNote ? 'Open guide note' : 'Add guide note';
+  button.classList.toggle('has-note', hasNote);
+  button.title = hasNote ? `Open strategy guide note (${guide.length} characters)` : 'Open strategy guide note';
+  button.setAttribute('aria-label', hasNote ? 'Open strategy guide note' : 'Add strategy guide note');
+}
+async function openGuideNote() {
+  if (!current || isViewer) return;
+  await persist(true);
+  window.nyxih.openNote?.({
+    mode: 'atlas-guide',
+    id: current.id,
+    name: current.name || 'Untitled strategy',
+    body: String(setupOf().guide || ''),
+    focus: true
+  });
+}
 function renderPlanSelect() {
   if (isViewer) return;
   const select = $('atlas-plan-select');
@@ -112,6 +133,7 @@ function syncMeta() {
   $('atlas-master').value = s.master || ''; $('atlas-master')._nyxihSync?.();
   renderMasterSelection();
   $('atlas-waystone-tier').value = s.waystoneTier ?? ''; $('atlas-waystone-mods').value = s.waystoneMinMods ?? ''; $('atlas-waystone-corrupted').checked = Boolean(s.waystoneCorrupted);
+  renderGuideButton();
   renderTabletEditor();
   renderSetupLists();
   renderPoints(); renderPlanSelect(); renderResults(); refreshButtons(); $('atlas-tree-title').textContent = (current.name || 'FARMING PLAN').toUpperCase();
@@ -120,7 +142,12 @@ function renderTabletEditor() {
   const s = setupOf(), tablets = s.tablets;
   clampTabletIndex(tablets);
   const active = tablets[activeTabletIndex];
-  $('atlas-tablet-tabs').innerHTML = tablets.map((tablet, index) => `<button type="button" role="tab" aria-selected="${index === activeTabletIndex}" class="atlas-tablet-tab${index === activeTabletIndex ? ' is-active' : ''}${tabletIsConfigured(tablet) ? '' : ' is-empty'}" data-atlas-tablet-index="${index}"><b>Tablet ${index + 1}</b><small>${esc(tablet.type || (tabletIsConfigured(tablet) ? 'Modifiers only' : 'Empty'))}</small></button>`).join('');
+  $('atlas-tablet-tabs').innerHTML = tablets.map((tablet, index) => {
+    const typeLabel = String(tablet.type || '').replace(/\s+Tablet$/i, '').trim();
+    const label = typeLabel || (tabletIsConfigured(tablet) ? 'Modifiers only' : 'New tablet');
+    const title = `Tablet ${index + 1}${tablet.type ? ` · ${tablet.type}` : ' · no type selected'}`;
+    return `<button type="button" role="tab" aria-selected="${index === activeTabletIndex}" aria-label="${esc(title)}" title="${esc(title)}" class="atlas-tablet-tab${index === activeTabletIndex ? ' is-active' : ''}${tabletIsConfigured(tablet) ? '' : ' is-empty'}" data-atlas-tablet-index="${index}"><span class="atlas-tablet-tab-label">${esc(label)}</span></button>`;
+  }).join('');
   $('atlas-tablet-total').textContent = `${tablets.length} / ${MAX_TABLETS} placed`;
   $('atlas-tablet-type').textContent = active.type || 'Choose tablet…';
   $('atlas-tablet-add').disabled = tablets.length >= MAX_TABLETS;
@@ -147,7 +174,7 @@ function renderWaystoneFilters() {
   box.innerHTML = filters.map((filter, index) => {
     const def = WAYSTONE_ENDGAME_FILTERS.find((entry) => entry.key === filter.key);
     if (!def) return '';
-    return `<div class="atlas-endgame-row" data-atlas-waystone-filter="${index}"><span class="atlas-endgame-name">${esc(def.label)}</span><label>Min<input type="number" placeholder="Any" data-atlas-waystone-filter-field="min" value="${filter.min ?? ''}" /></label><label>Max<input type="number" placeholder="Any" data-atlas-waystone-filter-field="max" value="${filter.max ?? ''}" /></label><button type="button" class="atlas-endgame-remove" data-atlas-waystone-filter-remove title="Remove endgame filter" aria-label="Remove endgame filter">×</button></div>`;
+    return `<div class="atlas-endgame-row" data-atlas-waystone-filter="${index}"><span class="atlas-endgame-name">${esc(def.label)}</span><input type="number" placeholder="Min" aria-label="${esc(def.label)} minimum" data-atlas-waystone-filter-field="min" value="${filter.min ?? ''}" /><input type="number" placeholder="Max" aria-label="${esc(def.label)} maximum" data-atlas-waystone-filter-field="max" value="${filter.max ?? ''}" /><button type="button" class="atlas-endgame-remove" data-atlas-waystone-filter-remove title="Remove endgame filter" aria-label="Remove endgame filter">×</button></div>`;
   }).join('');
 }
 function renderSetupLists() {
@@ -266,7 +293,7 @@ function openWaystoneFilterPicker() {
     selected: existing.has(def.key),
     onPick: () => {
       if (existing.has(def.key)) return;
-      saveSetup({ waystoneFilters: [...setupOf().waystoneFilters, { key: def.key, min: 1, max: null }] });
+      saveSetup({ waystoneFilters: [...setupOf().waystoneFilters, { key: def.key, min: null, max: null }] });
       closePicker();
     }
   })), true);
@@ -576,15 +603,27 @@ function bindChrome() {
       await window.nyxih.atlasSetActive(e.target.value); const found = serverState.plans.find((p) => p.id === e.target.value); if (found) { current = { ...cleanPlan(graph, found), setup: clone(found.setup || {}), share: found.share ? clone(found.share) : null, id: found.id, name: found.name }; renderPoints(); scheduleDraw(); }
     });
     $('atlas-viewer-close').addEventListener('click', () => window.nyxih.atlasViewerClose?.());
-    window.nyxih.onAtlasChanged?.((next) => { if (!next?.plans) return; serverState = next; const found = serverState.plans.find((p) => p.id === serverState.activePlanId) || serverState.plans[0]; if (!found) return; const changed=found.id!==current.id||JSON.stringify(found.nodes)!==JSON.stringify(current.nodes)||JSON.stringify(found.choices)!==JSON.stringify(current.choices)||found.budget!==current.budget; current = { ...cleanPlan(graph, found), setup: clone(found.setup || {}), share: found.share ? clone(found.share) : null, id: found.id, name: found.name }; $('atlas-viewer-plan').value = found.id; $('atlas-viewer-plan')._nyxihSync?.(); $('atlas-heading').textContent = current.name || 'Farming Plans Quick Viewer'; renderPoints(); if(changed) scheduleDraw(); });
+    window.nyxih.onAtlasChanged?.((next) => { if (!next?.plans) return; serverState = next; const found = serverState.plans.find((p) => p.id === serverState.activePlanId) || serverState.plans[0]; if (!found) return; const changed=found.id!==current.id||JSON.stringify(found.nodes)!==JSON.stringify(current.nodes)||JSON.stringify(found.choices)!==JSON.stringify(current.choices)||found.budget!==current.budget; current = { ...cleanPlan(graph, found), setup: clone(found.setup || {}), share: found.share ? clone(found.share) : null, id: found.id, name: found.name }; $('atlas-viewer-plan').value = found.id; $('atlas-viewer-plan')._nyxihSync?.(); $('atlas-heading').textContent = current.name || 'Farming Plans Quick Viewer'; renderGuideButton(); renderPoints(); if(changed) scheduleDraw(); });
     return;
   }
+  window.nyxih.onAtlasChanged?.((next) => {
+    if (!next?.plans || !current) return;
+    serverState = next;
+    const found = serverState.plans.find((plan) => plan.id === current.id);
+    if (!found) return;
+    const guide = String(found.setup?.guide || '');
+    if (guide !== String(setupOf().guide || '')) {
+      current.setup = { ...(current.setup || {}), guide };
+      renderGuideButton();
+    }
+  });
   $('atlas-close').addEventListener('click', () => window.nyxih.atlasClose?.()); $('atlas-open-viewer').addEventListener('click', () => window.nyxih.atlasViewerOpen?.());
   $('atlas-new').addEventListener('click', () => void createPlan()); $('atlas-duplicate').addEventListener('click', () => void createPlan(current)); $('atlas-delete').addEventListener('click', () => void deletePlan());
   $('atlas-save').addEventListener('click', () => void saveStrategy());
   $('atlas-plan-select').addEventListener('change', (e) => { if (e.target.value !== current.id) void selectPlan(e.target.value); });
   $('atlas-name').addEventListener('input', (e) => { current.name = e.target.value; syncTitleOnly(); void persist(); }); $('atlas-farming').addEventListener('input', (e) => { current.farming = e.target.value; void persist(); renderPlanSelect(); });
   $('atlas-description').addEventListener('input', (e) => { current.description = e.target.value; void persist(); });
+  $('atlas-guide-open').addEventListener('click', () => void openGuideNote());
   $('atlas-master').addEventListener('change', (e) => { saveSetup({ master: e.target.value, masterPassives: [] }); syncMeta(); });
   $('atlas-master-passives').addEventListener('click', openMasterPassivesPicker);
   $('atlas-tablet-type').addEventListener('click', openTabletTypePicker);
@@ -849,6 +888,7 @@ function publicDetailMarkup(item) {
       <div class="atlas-public-score">${publicVoteMarkup(item, true)}<span class="atlas-public-score-label"><strong>${score}</strong>score</span></div>
     </div>
     <p class="atlas-public-description${plan.description ? '' : ' is-empty'}">${esc(plan.description || 'No description was added.')}</p>
+    ${String(plan.setup?.guide || '').trim() ? `<div class="atlas-public-guide"><h4>Strategy guide</h4><p>${esc(plan.setup.guide)}</p></div>` : ''}
     <div class="atlas-public-chips">
       <span class="atlas-public-chip is-gold"><b>${points}</b> point${points === 1 ? '' : 's'} spent</span>
       <span class="atlas-public-chip"><b>${Array.isArray(plan.nodes) ? plan.nodes.length : 0}</b> nodes</span>
@@ -1006,7 +1046,6 @@ async function boot() {
         await window.nyxih.atlasSavePlan?.(plan);
       }
     }
-    $('atlas-patch-label').textContent = `PATCH ${tree.patch} · ${graph.nodes.size} NODES · ${tree.edges.length} CONNECTIONS`;
     document.title = isViewer ? 'Nyxih — Farming Plans Quick Viewer' : 'Nyxih — Farming Plans';
     if (isViewer) { $('atlas-viewer-plan').innerHTML = serverState.plans.map((p) => `<option value="${esc(p.id)}">${esc(p.name || 'Untitled')}</option>`).join(''); $('atlas-viewer-plan').value = serverState.activePlanId || serverState.plans[0].id; }
     enhanceSelects(document);

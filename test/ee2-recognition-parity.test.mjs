@@ -1910,11 +1910,11 @@ test('current PoE2 property labels parse and the Spirit total becomes the defaul
   assert.ok(spirit, 'printed Spirit is exposed as a property filter');
   assert.equal(spirit.enabled, true);
   assert.equal(spirit.min, 151);
-  assert.equal(
-    result.filters.some((filter) => /increased Spirit$/.test(String(filter.display || ''))),
-    false,
-    'the percentage roll is folded into the printed Spirit property'
-  );
+  const spiritRoll = result.filters.find((filter) => filter.id === 'explicit.stat_3984865854');
+  assert.ok(spiritRoll, 'the actual percentage increased Spirit roll stays visible beside the printed total');
+  assert.equal(spiritRoll.display, '52(51-55)% increased Spirit');
+  assert.equal(spiritRoll.tier, 3);
+  assert.equal(spiritRoll.enabled, true, 'existing default-value selection still applies to the visible roll');
   const query = buildQuery(result.item, result.filters, {
     game: 'poe2',
     category: result.category,
