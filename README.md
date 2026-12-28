@@ -57,6 +57,22 @@ again while Nyxih is running, but it does not repeat on every alt-tab. If there 
 update, or the check/install fails, the current build starts normally. **Settings →
 Updates** also lets you check and install manually at any time.
 
+## Verifying release builds
+
+Every release built by GitHub Actions is covered by GitHub artifact attestations
+(Sigstore-backed SLSA build provenance). After downloading a release asset, you can
+check that its digest matches the attestation issued by this repository's release
+workflow using the [GitHub CLI](https://cli.github.com/):
+
+```powershell
+gh attestation verify .\Nyxih-1.0.1304-setup.exe --repo Kyro-Sohlen/nyxih
+gh attestation verify .\Nyxih-1.0.1304-portable.exe --repo Kyro-Sohlen/nyxih
+```
+
+The attestation covers the installer, portable executable, installer blockmap and
+`latest.yml`. Authentic GitHub provenance is independent of code signing: the
+installers remain unsigned until a code-signing certificate is added.
+
 ## Current architecture
 
 - **Two completely separate databases:** `data/poe1/db/nyxih-poe1.sqlite` and
@@ -74,6 +90,14 @@ Updates** also lets you check and install manually at any time.
   corruption implicits resolve as implicits, PoE2 corruption enhancements as enchants.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
+
+## Status: 1.0.1304
+
+Released 2026-12-28.
+
+- **Release artifacts are now attested by GitHub.** The tag-triggered release workflow runs `actions/attest@v4` after building and before publishing the GitHub Release. This creates Sigstore-backed SLSA build-provenance attestations for the setup, portable executable, installer blockmap and `latest.yml`.
+- You can verify a downloaded release with GitHub CLI, for example `gh attestation verify .\Nyxih-1.0.1304-setup.exe --repo Kyro-Sohlen/nyxih`.
+- Code signing remains deferred; Windows SmartScreen warnings are unchanged.
 
 ## Status: 1.0.1303
 

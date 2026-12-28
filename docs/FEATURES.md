@@ -1,10 +1,14 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1303 (2026-12-28)
+**Status:** current as of 1.0.1304 (2026-12-28)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1304 highlights (2026-12-28)
+
+- **GitHub build-provenance attestations:** `.github/workflows/release.yml` now grants `id-token: write` and `attestations: write`, and runs `actions/attest@v4` after the Windows build and updater-metadata check but before attaching the release. Subject paths cover `dist/Nyxih-*-portable.exe`, `dist/Nyxih-*-setup.exe`, `dist/Nyxih-*-setup.exe.blockmap`, and `dist/latest.yml`. Each tag release gets Sigstore-backed SLSA provenance verifiable with `gh attestation verify <asset> --repo Kyro-Sohlen/nyxih`. README documents verification. Code signing/certificate intentionally not added yet.
 
 ## 1.0.1303 highlights (2026-12-28)
 

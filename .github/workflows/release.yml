@@ -8,6 +8,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   windows:
@@ -39,6 +41,15 @@ jobs:
         run: |
           if (-not (Test-Path dist/latest.yml)) { throw "latest.yml missing" }
           if (-not (Get-ChildItem dist -Filter "Nyxih-*-setup.exe.blockmap")) { throw "installer blockmap missing" }
+
+      - name: Attest build provenance
+        uses: actions/attest@v4
+        with:
+          subject-path: |
+            dist/Nyxih-*-portable.exe
+            dist/Nyxih-*-setup.exe
+            dist/Nyxih-*-setup.exe.blockmap
+            dist/latest.yml
 
       - name: Attach to release
         uses: softprops/action-gh-release@v2

@@ -1,5 +1,12 @@
 # Changelog
 
+## Release 1.0.1304 — GitHub build-provenance attestations
+
+- **Workflow:** `.github/workflows/release.yml` now grants `id-token: write` and `attestations: write` alongside `contents: write`. After building and verifying updater metadata, and before attaching the GitHub Release, it runs the current GitHub-recommended `actions/attest@v4` with subject paths for `dist/Nyxih-*-portable.exe`, `dist/Nyxih-*-setup.exe`, `dist/Nyxih-*-setup.exe.blockmap`, and `dist/latest.yml`. This creates Sigstore-backed SLSA build-provenance attestations for the GitHub-built artifacts. Code signing/certificate was intentionally deferred per user.
+- **Docs/tests:** README has a **Verifying release builds** section with `gh attestation verify .\Nyxih-1.0.1304-setup.exe --repo Kyro-Sohlen/nyxih` and portable verification commands. Added `test/release-provenance.test.mjs` asserting the required permissions, attestation action/order, and all four subject paths. No application code changed.
+- **Verification:** pending CI publication; then confirm GitHub attestation records for all four subjects and `gh attestation verify` results, install CI setup, run installed smoke, restore state.
+- **Release record:** pending publication.
+
 ## Release 1.0.1303 — Open in Trade keeps worded listing values
 
 - **User report / root cause:** Price Check found 46 listings for Slivertongue, but clicking a found listing and choosing Open in Trade showed 0 results. The clicked listing's real API payload included the rune line `Bow Attacks fire an additional Arrow`. `mapListing`/`compareMods` correctly stored `value: null` because GGG's description has no digits. `listingQueryFilters` then did `Number(mod.value)` → `0`, supplied `[0]` to `resolveMod` so its worded-value inference was skipped, and emitted `rune.stat_3885405204` with `{min:0,max:0}`. No listing has that stat at zero, so the entire imported query returned zero.
