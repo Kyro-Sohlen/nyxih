@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1306",
+  "latestAppVersion": "1.0.1307",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-28",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1306 — Fixes cross-game Builds imports being reverted by unrelated state updates, refreshes Electron and replaces vulnerable updater/build dependencies with patched versions.",
+  "notes": "Nyxih 1.0.1307 — Documentation update: GGG third-party policy notes, notices and security wording now reflect the current published rules and API documentation. Application behavior is unchanged from 1.0.1306.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1306-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1306-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1307-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1307-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

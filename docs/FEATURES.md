@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1306 (2026-12-28)
+**Status:** current as of 1.0.1307 (2026-12-28)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1307 highlights (2026-12-28)
+
+- **GGG policy documentation audit/recheck:** re-read the live third-party policy, API Reference and Changelog on 2026-12-28. `Documentation/TOS-NOTES.md` now quotes the full independent-executable permission including the public-OAuth-client requirement, records GGG's warning about account termination for user and developer, and notes GGG can withdraw access at discretion. It corrects stale endpoint claims: Endgame Castles was added to the API Reference/changelog on 2026-12-18 (used by the War Atlas Worker) and Currency Exchange is documented (used by Market Info). The remaining compliance gap is narrowed to Nyxih's website-session account-character paths (GGG's documented Account Characters API uses OAuth, registration closed) and trade website search/fetch/live endpoints absent from the API Reference.
+- **Consistency/docs/tests:** corrected NOTICE (policy summary, documented endpoints, Electron45.8.2), SECURITY OAuth/no-client wording, WAR-ATLAS and SERVICES endpoint notes. New `test/policy-notes.test.mjs` guards the current policy/endpoint wording and the NOTICE Electron version. Documentation-only; no app code changed from1.0.1306.
 
 ## 1.0.1306 highlights (2026-12-28)
 
@@ -2585,10 +2590,11 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - **PoE2 guide:** Acts 1–6 and the leveling tips are verified through 1.0.0c +
   Hotfix/Hotfix 2; boss tactics remain community-sourced (`[C]`), not
   client-verified. PoE1 Labyrinth readiness numbers are likewise `[C]`.
-- **War Atlas:** the upstream castle endpoint is undocumented, so fetch/schema
-  handling remains defensive and can change; the league-end raw-history purge
-  and compact-summary policy is not implemented yet. Hourly history starts from
-  the first stored reading, so a full 7-day window fills as readings accumulate.
+- **War Atlas:** GGG added the upstream Endgame Castles endpoint to its API
+  Reference on 2026-12-18; fetch/schema handling remains defensive because API
+  availability and payloads can change. The league-end raw-history purge and
+  compact-summary policy is not implemented yet. Hourly history starts from the
+  first stored reading, so a full 7-day window fills as readings accumulate.
 - **Other:** live **Soul Core** pricing still needs verification; 2,782
   modifiers are unmapped; `npm run validate:data` reports pre-existing PoE1
   campaign JSON shape warnings (`act9`/`act10`).

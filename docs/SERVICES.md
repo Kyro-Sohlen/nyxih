@@ -33,7 +33,7 @@ Presence-aware listing board for in-game services: boss carries, trials, group
 runs, and bulk exchanges. Nyxih is a **listing board only** — no payments,
 escrow, chat, account access, or real-money trading.
 
-## 1. External constraints (checked 2026-12-15)
+## 1. External constraints (checked 2026-12-15; GGG policy re-checked 2026-12-28)
 
 - **GGG OAuth registration is currently closed.** Path of Exile's developer docs
   say: *"We are currently unable to process new applications."*
@@ -58,9 +58,11 @@ escrow, chat, account access, or real-money trading.
     never itself trigger game input;
   - keep Copy as the fallback for every direct action, and only send when the
     user explicitly clicks.
-  Independent executables using GGG APIs must use a public OAuth client;
-  Services itself does not call GGG APIs. See
-  [GGG API policies](https://www.pathofexile.com/developer/docs/index).
+  Independent executables using GGG APIs must use a public OAuth client. The Services
+  listing backend does not call GGG APIs on behalf of users; the separate War Atlas
+  backend reads GGG's documented public Endgame Castles endpoint. See
+  [GGG API policies](https://www.pathofexile.com/developer/docs/index) and
+  [TOS notes](../Documentation/TOS-NOTES.md).
 - Our current trade login is a local website session: PoE 1 `/api/profile`
   gives the account name; the PoE 2 new-site login currently exposes only the
   session cookie. We will use that only to **link** the seller locally; we will

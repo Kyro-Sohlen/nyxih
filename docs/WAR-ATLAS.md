@@ -109,8 +109,9 @@ uncached; no Nyxih Services identity is needed.
 ## Data rules
 
 - Upstream is the public PoE 2 castle endpoint under `web.poecdn.com`; it
-  currently supplies the four Conquerors variants and is not documented as a
-  stable API. The backend validates and normalises every reading defensively.
+  supplies the four Conquerors variants. GGG added it to its API Reference on
+  2026-12-18 but still makes no guarantee that API endpoints remain available
+  indefinitely. The backend validates and normalises every reading defensively.
 - A reading keeps the full upstream castle payload for that five-minute slot.
   Captures are derived when an owner/faction changes; flag changes are recorded
   as events too.
