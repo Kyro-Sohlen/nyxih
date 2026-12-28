@@ -26,8 +26,8 @@ Use **Ctrl+Shift+H** to show or hide the Companion. All shortcuts can be changed
 
 ## Install on Windows
 
-1. Download **`Nyxih-1.0.1312-setup.exe`** from [Releases](https://github.com/Kyro-Sohlen/nyxih/releases/latest) and run it.
-2. A **`Nyxih-1.0.1312-portable.exe`** is on the same release page if you prefer no installation.
+1. Download **`Nyxih-1.0.1313-setup.exe`** from [Releases](https://github.com/Kyro-Sohlen/nyxih/releases/latest) and run it.
+2. A **`Nyxih-1.0.1313-portable.exe`** is on the same release page if you prefer no installation.
 3. Installed builds check for updates automatically.
 
 Nyxih is currently **unsigned**, so Windows SmartScreen may show “Windows protected your PC”. Choose **More info → Run anyway** after verifying the download below. Code signing may be added later.
@@ -49,8 +49,8 @@ See [PRIVACY.md](PRIVACY.md) for exactly what is stored and sent, and [SECURITY.
 Releases are built by **GitHub Actions** from the tagged source; current releases also carry GitHub artifact attestations (Sigstore-backed SLSA build provenance). With the [GitHub CLI](https://cli.github.com/) installed, verify a downloaded file:
 
 ```powershell
-gh attestation verify .\Nyxih-1.0.1312-setup.exe --repo Kyro-Sohlen/nyxih
-gh attestation verify .\Nyxih-1.0.1312-portable.exe --repo Kyro-Sohlen/nyxih
+gh attestation verify .\Nyxih-1.0.1313-setup.exe --repo Kyro-Sohlen/nyxih
+gh attestation verify .\Nyxih-1.0.1313-portable.exe --repo Kyro-Sohlen/nyxih
 ```
 
 The attestations cover the installer, portable executable, installer blockmap and `latest.yml`. The installer's SHA-512 digest is also recorded in `latest.yml` on the release page.
@@ -68,6 +68,6 @@ Feedback or bugs: [GitHub Issues](https://github.com/Kyro-Sohlen/nyxih/issues) �
 
 Nyxih is free software under [GPL-3.0-only](LICENSE). It is an unofficial fan project and is **not affiliated with, endorsed by, or sponsored by Grinding Gear Games**. Path of Exile, Path of Exile 2 and their associated assets belong to GGG; third-party components and attributions are listed in [NOTICE.md](NOTICE.md). See [docs/1.0.0.md](docs/1.0.0.md) and [Documentation/TOS-NOTES.md](Documentation/TOS-NOTES.md) for notices and safety notes, [PRIVACY.md](PRIVACY.md) for data practices, and [SECURITY.md](SECURITY.md) for private vulnerability reporting.
 
-## Status: 1.0.1312
+## Status: 1.0.1313
 
-Released 2026-12-28. Price Check now leaves every real item stat visible, restores the full Stoic Sceptre roll list and its granted-skill header, removes the stray Ox Idol rune label, and applies an enabled socket count to the Trade query. Farming Plans separates Master, Waystone and Tablet blocks, moves Min/Max into placeholders, uses type-named stash tabs and adds a written guide note per plan. See the [changelog](Development/CHANGELOG.md) for full release history.
+Released 2026-12-28. Farming Plans now follows every theme live, including its tree view: its sidebar uses theme-aware layered cards, softer controls, restrained accent rules, compact pill actions and tidy stat tiles while keeping the same layout and workflows. See the [changelog](Development/CHANGELOG.md) for full release history.

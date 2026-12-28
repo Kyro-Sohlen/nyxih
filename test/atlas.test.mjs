@@ -96,12 +96,18 @@ test('Atlas editor exposes structured farming setup, per-tree counters, hover-on
   assert.match(noteWindowSource, /window\.nyxih\.atlasGuideNoteSave/);
   assert.match(html, /<small id="atlas-tablet-total"/);
   const css = fs.readFileSync(new URL('../src/renderer/styles/atlas.css', import.meta.url), 'utf8');
-  assert.match(css, /\.atlas-head-actions button \{[^}]*border: 1px solid var\(--stroke-strong\);[^}]*border-radius: 4px;[^}]*background: var\(--well-bg\);/s);
+  assert.match(css, /\.atlas-head-actions button \{[^}]*border: 1px solid var\(--atlas-line-soft\);[^}]*border-radius: 999px;[^}]*background: var\(--atlas-card-deep\);/s);
   assert.match(css, /\.atlas-head-actions button:hover:not\(:disabled\) \{/);
   assert.match(css, /\.atlas-mod-heading \{[^}]*white-space: nowrap;/);
   assert.doesNotMatch(css, /\.atlas-section-break > span\s*\{/);
   assert.match(css, /\.atlas-section-break \{ justify-content: space-between; \}/);
   assert.match(css, /\.atlas-strategy-actions \{ display: grid; grid-template-columns: repeat\(2, 1fr\);/);
+  assert.match(css, /body\.atlas-body \{[\s\S]*?--atlas-field: color-mix\(in srgb, var\(--surface-input\)/);
+  const themeLiterals = css.replace(/var\(--poe-mod-explicit, #8888ff\)/g, 'var(--poe-mod-explicit)');
+  assert.doesNotMatch(themeLiterals, /#[0-9a-f]{3,8}|rgba?\(/i, 'Farming Plans chrome uses theme tokens, not fixed dark colours');
+  assert.match(js, /function atlasCanvasTheme\(\) \{/);
+  assert.match(js, /getComputedStyle\(document\.body\)/);
+  assert.match(js, /window\.nyxih\.onState\?\.\(\(\) => scheduleDraw\(\)\)/);
   const masters=require('../data/poe2/atlas/masters.json'); for(const id of ['Doryani','Hilda','Jado']) { assert.equal(masters.masters[id].passives.length,12); for(const p of masters.masters[id].passives) for(const field of ['icon','activeIcon']) assert.ok(fs.statSync(new URL(`../src/renderer/assets/${p[field]}`,import.meta.url)).size>0,p[field]); }
   assert.match(js, /spentByTree\(graph, current\)/);
   assert.match(js, /Names live in the tooltip and selected-node panel/);

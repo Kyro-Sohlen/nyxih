@@ -341,10 +341,33 @@ test('theme source contract: one shared resolver, no custom colour picker, light
   for (const file of [
     'index.html', 'compare.html', 'services.html', 'search.html', 'regex-builder.html',
     'regex-palette.html', 'price.html', 'tasks.html', 'timer.html', 'note.html',
-    'market.html', 'market-favorites.html', 'icon.html', 'live-popup.html', 'incoming-request.html'
+    'market.html', 'market-favorites.html', 'icon.html', 'live-popup.html', 'incoming-request.html',
+    'atlas.html'
   ]) {
     assert.match(read(`src/renderer/${file}`), /styles\/tokens\.css/, `${file} loads shared tokens`);
   }
+});
+
+test('Farming Plans and its Quick Viewer receive live theme broadcasts and repaint their chrome and canvas', () => {
+  const main = read('src/main/main.js');
+  const atlasCss = read('src/renderer/styles/atlas.css');
+  const atlasJs = read('src/renderer/js/atlas.js');
+  const live = main.match(/function liveWindows\(\) \{[\s\S]*?\n\}/)?.[0] || '';
+  assert.ok(live, 'live window list exists');
+  assert.match(live, /\batlasWindow\b/, 'editor receives shared state/theme broadcasts');
+  assert.match(live, /\batlasViewerWindow\b/, 'Quick Viewer receives shared state/theme broadcasts');
+  const nativeBackgrounds = main.match(/function applyNativeThemeBackgrounds\(\) \{[\s\S]*?\n\}/)?.[0] || '';
+  assert.ok(nativeBackgrounds, 'native theme background updater exists');
+  assert.match(nativeBackgrounds, /\batlasWindow\b/);
+  assert.match(nativeBackgrounds, /\batlasViewerWindow\b/);
+  assert.match(main, /const sent = new Set\(\);/);
+  assert.match(main, /sent\.has\(win\.webContents\.id\)/);
+  assert.match(atlasCss, /--atlas-sheet: color-mix\(in srgb, var\(--surface-panel\) 84%, var\(--surface-bottom\)\);/);
+  assert.match(atlasCss, /body\.atlas-body\.theme-light \{/);
+  assert.match(atlasJs, /getComputedStyle\(document\.body\)/);
+  assert.match(atlasJs, /bg\.addColorStop\(0, colors\.top\)/);
+  assert.match(atlasJs, /ctx\.strokeStyle = colors\.info/);
+  assert.match(atlasJs, /window\.nyxih\.onState\?\.\(\(\) => scheduleDraw\(\)\)/);
 });
 
 test('opaque panel shells use one square outer edge; transparent panels keep rounded shells', () => {

@@ -1,10 +1,18 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1312 (2026-12-28)
+**Status:** current as of 1.0.1313 (2026-12-28)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1313 highlights (2026-12-28)
+
+- **Farming Plans now follows every theme live:** the editor and its Quick Viewer were missing from the shared live-window broadcasts and the native background updater, so an open window did not react when the theme changed in Settings. Both are included now; state broadcasts are deduplicated by web contents so overlay-hosted surfaces do not redraw twice while native windows still receive the theme. Switching from a dark to a light theme updates the open Farming Plans window in place.
+- **Theme-aware tree viewport:** the Atlas canvas previously painted a fixed dark radial background and fixed brown/grey edges. It now reads the active theme tokens on every draw: background, grid rings, allocated/unallocated edges, fallback node circles, search and hover rings all follow the theme. Light themes use lower artwork opacity so the chart becomes a pale inked-paper background with the original game art still visible; dark themes keep the full atmospheric artwork. Theme changes schedule a redraw automatically.
+- **No fixed dark palette left in the window:** all remaining hard-coded dark surfaces in `atlas.css` were replaced with derived theme tokens: dialogs, pickers, tooltips, toasts, mod chips, master portrait chrome, share/public panels, vote states and forms. A regression test strips the one intentional PoE explicit-stat fallback and rejects any remaining raw colour literal in the Atlas stylesheet.
+- **Softer, more crafted sidebar without moving anything:** panels became quiet layered sheets with larger rounded corners, thin highlight edges and a faint themed accent glow instead of flat outlined boxes. Section headings are small tracked labels with fading accent rules; Master/Waystones/Tablets get a short accent dash and subtle inset cards. Point allocations are now three even stat tiles rather than ragged text chips; chips and inputs use soft inset fields; the many tiny heading actions are compact theme-tinted pills instead of raw rectangular buttons. Save and Quick Viewer use the theme's real button colours (with theme bevel tokens), while New/Public Plans use a restrained accent wash. Button hierarchy, hover/focus states, tablet tabs and zero-change layout widths stay intact.
+- **Verification:** full suite, overlay input audit, validate:data, npm audit, release-notes and diff checks pass. Source smoke **SMOKE_OK**, **112 captures**, **0 renderer errors**, with a new live-theme assertion: while Farming Plans is open it switches to Samaritan light, checks the computed sidebar and header surfaces against the resolved theme, confirms the canvas redraws, captures `nyxih-atlas-theme-samaritan.png` and `nyxih-atlas-theme-samaritan-setup.png`, then restores the original dark theme and checks identical computed styles. Captures were visually inspected for dark and light layouts at the default sidebar width. Installed published-build smoke and release details are recorded below.
 
 ## 1.0.1312 highlights (2026-12-28)
 

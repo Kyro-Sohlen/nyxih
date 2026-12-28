@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1312",
+  "latestAppVersion": "1.0.1313",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-28",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1312 — Price Check shows every item stat and the complete sceptre rolls, keeps granted skills in the item header, fixes socket-count searches and the stray rune name; Farming Plans separates Master, Waystone and Tablet blocks, uses type-named stash tabs, placeholder Min/Max bounds and per-plan written guide notes.",
+  "notes": "Nyxih 1.0.1313 — Farming Plans now follows every Nyxih theme live, including its tree view, and the sidebar has a softer theme-aware look with clearer typography, layered cards, pill actions and tidy stat tiles. No layout or workflow changes.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1312-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1312-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1313-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1313-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

@@ -554,7 +554,7 @@ function applyNativeThemeBackgrounds() {
   const background = ThemeKit.resolveTheme(ui.theme, ui.themeRoles).vars['--bg'] || '#0b0e13';
   const windows = [
     companionWindow, searchWindow, marketWindow, servicesWindow, warAtlasWindow, buildsWindow, marketFavoritesWindow,
-    regexBuilderWindow, compareWindow, noteWindow, priceWindow,
+    regexBuilderWindow, compareWindow, noteWindow, priceWindow, atlasWindow, atlasViewerWindow,
     regexPaletteWindow, rapidBuyWindow, timerWindow
   ];
   for (const win of windows) {
@@ -624,20 +624,21 @@ function liveWindows() {
   return [
     companionWindow, iconWindow, priceWindow, tasksWindow, timerWindow,
     noteWindow, searchWindow, marketWindow, servicesWindow, warAtlasWindow, buildsWindow, marketFavoritesWindow,
-    regexBuilderWindow, compareWindow, regexPaletteWindow, rapidBuyWindow
+    regexBuilderWindow, compareWindow, regexPaletteWindow, rapidBuyWindow,
+    atlasWindow, atlasViewerWindow
   ].filter((win) => win && !win.isDestroyed());
 }
 
 function broadcast() {
   const state = snapshot();
-  // In overlay mode every surface shares one host webContents. Sending once is
-  // enough and avoids five identical state renders per change.
-  if (overlay.isAttached()) {
-    const first = liveWindows()[0];
-    if (first) first.webContents.send('nyxih:state', state);
-    return;
-  }
+  // In overlay mode several surfaces can share one host webContents. Send once
+  // per document so those surfaces do not rerender repeatedly, while native
+  // windows such as Farming Plans and its Quick Viewer still receive the same
+  // state (notably the live theme palette).
+  const sent = new Set();
   for (const win of liveWindows()) {
+    if (sent.has(win.webContents.id)) continue;
+    sent.add(win.webContents.id);
     win.webContents.send('nyxih:state', state);
   }
 }
@@ -12452,6 +12453,50 @@ let priceTrapOk = false;
       ) {
         throw new Error('Atlas strategy selector did not match the saved active plan');
       }
+      let atlasThemeOk = false;
+      let atlasThemeDetails = null;
+      {
+        const atlasLook = () => atlasEval(`(() => {
+          const side = document.getElementById('atlas-side');
+          const header = document.querySelector('.atlas-top');
+          const s = getComputedStyle(side), h = getComputedStyle(header);
+          return {
+            theme: document.documentElement.dataset.theme || '',
+            mode: document.documentElement.dataset.mode || '',
+            bodyClass: document.body.className,
+            sideBg: s.backgroundImage,
+            headerColor: h.backgroundColor,
+            sideColor: s.color
+          };
+        })()`);
+        const before = await atlasLook();
+        await atlasEval("window.nyxih.updateSettings({ ui: { theme: 'samaritan', themeRoles: {} } })");
+        let light = null;
+        const lightApplied = await smokeWaitFor(async () => {
+          light = await atlasLook();
+          return light.theme === 'samaritan' && light.mode === 'light' && light.bodyClass.split(/\s+/).includes('theme-light') && light.sideBg.includes('rgb(244, 243, 239)') && light.headerColor === 'rgb(241, 240, 235)';
+        }, 3000);
+        if (lightApplied) {
+          await wait(450);
+          await capture(atlasWindow, 'atlas-theme-samaritan');
+          await atlasEval("document.querySelector('.atlas-setup').open = true; document.querySelector('.atlas-setup').scrollIntoView({ block: 'start' }); true");
+          await wait(300);
+          await capture(atlasWindow, 'atlas-theme-samaritan-setup');
+          await atlasEval("document.getElementById('atlas-side').scrollTop = 0; true");
+          await wait(200);
+        }
+        await atlasEval(`window.nyxih.updateSettings({ ui: { theme: ${JSON.stringify(before.theme || 'blue')}, themeRoles: {} } })`);
+        let restored = null;
+        const restoredTheme = await smokeWaitFor(async () => {
+          restored = await atlasLook();
+          const restoredClasses = restored.bodyClass.split(/\s+/);
+          return restored.theme === before.theme && restored.mode === before.mode && restored.sideBg === before.sideBg && restored.headerColor === before.headerColor && restoredClasses.includes('theme-light') === (before.mode === 'light');
+        }, 3000);
+        if (restoredTheme) await wait(300);
+        atlasThemeOk = Boolean(lightApplied && restoredTheme);
+        atlasThemeDetails = { before, light, restored, lightApplied, restoredTheme };
+        if (!atlasThemeOk) console.log('SMOKE_ATLAS_THEME ' + JSON.stringify(atlasThemeDetails, null, 2));
+      }
       const readAtlasField = (name) =>
         atlasEval(
           `document.getElementById('atlas-name')?.value === ${JSON.stringify(name)} && document.querySelector('.nyxih-select-atlas-plan-select .nyxih-select-label')?.textContent.trim() === ${JSON.stringify(name)}`
@@ -12671,6 +12716,7 @@ let priceTrapOk = false;
           atlasWaystoneModAdded &&
           atlasMultiTabletOk &&
           atlasEndgameUiOk &&
+          atlasThemeOk &&
           atlasGuideUiOk &&
           activeWaystoneActions &&
           atlasStyles.tabletText === 'Tablets' &&

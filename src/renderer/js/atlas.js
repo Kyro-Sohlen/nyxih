@@ -415,12 +415,30 @@ const radiusOf = (n) => Math.max(2.6, Math.min(44, (n.keystone ? 96 : n.notable 
 let drawQueued = false;
 function scheduleDraw() { if (drawQueued) return; drawQueued = true; requestAnimationFrame(() => { drawQueued = false; draw(); }); }
 
+function atlasCanvasTheme() {
+  const style = getComputedStyle(document.body);
+  const read = (name, fallback) => style.getPropertyValue(name).trim() || fallback;
+  return {
+    top: read('--surface-panel-2', '#181b20'),
+    middle: read('--surface-panel', '#101216'),
+    bottom: read('--surface-bottom', '#090b0e'),
+    brass: read('--brass', '#a99c80'),
+    brassBright: read('--brass-bright', '#b7a98a'),
+    muted: read('--muted', '#9aa1ab'),
+    title: read('--title', '#d5e2e4'),
+    info: read('--info', '#7fdff5'),
+    artAlpha: Number.parseFloat(read('--atlas-art-alpha', '.82')) || .82,
+    subtreeAlpha: Number.parseFloat(read('--atlas-subtree-alpha', '.88')) || .88
+  };
+}
+
 function draw() {
   const r = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
   if (canvas.width !== Math.round(r.width * dpr) || canvas.height !== Math.round(r.height * dpr)) { canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr); }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, r.width, r.height);
+  const colors = atlasCanvasTheme();
   const bg = ctx.createRadialGradient(r.width * .5, r.height * .42, 0, r.width * .5, r.height * .42, Math.max(r.width, r.height) * .78);
-  bg.addColorStop(0, '#181b20'); bg.addColorStop(.5, '#101216'); bg.addColorStop(1, '#090b0e'); ctx.fillStyle = bg; ctx.fillRect(0, 0, r.width, r.height);
+  bg.addColorStop(0, colors.top); bg.addColorStop(.5, colors.middle); bg.addColorStop(1, colors.bottom); ctx.fillStyle = bg; ctx.fillRect(0, 0, r.width, r.height);
   if (!current) return;
   const allocated = allocatedSet(graph, current), positions = new Map();
   for (const n of graph.nodes.values()) positions.set(n.hash, toScreen(n.x, n.y));
@@ -428,22 +446,22 @@ function draw() {
   // plus the six league-subtree paintings at their exported world bounds.
   if (tree.art?.background) {
     const b = tree.art.background, bg = artImage(b.file);
-    if (bg) { const tl = toScreen(b.x, b.y); ctx.save(); ctx.globalAlpha = .82; ctx.drawImage(bg, tl.x, tl.y, b.w * view.zoom, b.h * view.zoom); ctx.restore(); }
+    if (bg) { const tl = toScreen(b.x, b.y); ctx.save(); ctx.globalAlpha = colors.artAlpha; ctx.drawImage(bg, tl.x, tl.y, b.w * view.zoom, b.h * view.zoom); ctx.restore(); }
   }
   for (const sub of tree.art?.subtrees || []) {
     const bg = artImage(sub.file); if (!bg) continue;
-    const tl = toScreen(sub.x, sub.y); ctx.save(); ctx.globalAlpha = .88;
+    const tl = toScreen(sub.x, sub.y); ctx.save(); ctx.globalAlpha = colors.subtreeAlpha;
     ctx.drawImage(bg, tl.x, tl.y, sub.w * view.zoom, sub.h * view.zoom); ctx.restore();
   }
   // Delicate in-world grid rings add depth without obscuring the graph.
-  ctx.save(); ctx.globalAlpha = .13; ctx.strokeStyle = '#a99c80'; ctx.lineWidth = 1;
+  ctx.save(); ctx.globalAlpha = .13; ctx.strokeStyle = colors.brass; ctx.lineWidth = 1;
   for (const radius of [850, 1700, 2550, 3400]) { const c = toScreen(2.1, -2950); ctx.beginPath(); ctx.ellipse(c.x, c.y, radius * view.zoom, radius * view.zoom, 0, 0, Math.PI * 2); ctx.stroke(); }
   ctx.restore();
   for (const edge of tree.edges) {
     const a = positions.get(Number(edge.from)), b = positions.get(Number(edge.to)); if (!a || !b) continue;
     const on = allocated.has(Number(edge.from)) && allocated.has(Number(edge.to));
     ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-    ctx.strokeStyle = on ? '#b7a98a' : '#313943'; ctx.lineWidth = on ? Math.max(1.25, view.zoom * 12) : Math.max(.65, view.zoom * 5); ctx.globalAlpha = on ? .82 : .66; ctx.stroke();
+    ctx.strokeStyle = on ? colors.brassBright : colors.muted; ctx.lineWidth = on ? Math.max(1.25, view.zoom * 12) : Math.max(.65, view.zoom * 5); ctx.globalAlpha = on ? .82 : .44; ctx.stroke();
   }
   ctx.globalAlpha = 1;
   for (const n of graph.nodes.values()) {
@@ -456,7 +474,7 @@ function draw() {
       ctx.restore();
     } else {
       ctx.beginPath(); ctx.arc(p.x, p.y, rad * .74, 0, Math.PI * 2);
-      ctx.fillStyle = on ? '#a99c80' : '#252c34'; ctx.fill(); ctx.strokeStyle = on ? '#e0d4b8' : '#58636d'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.save(); ctx.globalAlpha = on ? 1 : .26; ctx.fillStyle = on ? colors.brass : colors.muted; ctx.fill(); ctx.restore(); ctx.strokeStyle = on ? colors.brassBright : colors.muted; ctx.globalAlpha = on ? 1 : .34; ctx.lineWidth = 1; ctx.stroke(); ctx.globalAlpha = 1;
     }
     const frameFile = tree.art?.frames?.[n.keystone ? 2 : n.notable ? 1 : 0]?.[on ? 1 : 0];
     const frame = artImage(frameFile);
@@ -467,7 +485,7 @@ function draw() {
     }
     if (searchMatchSet.has(n.hash)) {
       ctx.save(); ctx.beginPath(); ctx.arc(p.x, p.y, rad * 1.28, 0, Math.PI * 2);
-      ctx.strokeStyle = '#7fdff5'; ctx.lineWidth = Math.max(1.8, view.zoom * 14); ctx.shadowColor = '#60d7f5'; ctx.shadowBlur = 10; ctx.stroke(); ctx.restore();
+      ctx.strokeStyle = colors.info; ctx.lineWidth = Math.max(1.8, view.zoom * 14); ctx.shadowColor = colors.info; ctx.shadowBlur = 10; ctx.stroke(); ctx.restore();
     }
     if (hasChosen) {
       // Thin chosen-option numeral directly over the original artwork. Optical
@@ -484,7 +502,7 @@ function draw() {
     }
     if (isHover) {
       ctx.beginPath(); ctx.arc(p.x, p.y, rad * 1.1, 0, Math.PI * 2);
-      ctx.strokeStyle = '#d5e2e4'; ctx.lineWidth = Math.max(1.4, view.zoom * 10); ctx.stroke();
+      ctx.strokeStyle = colors.title; ctx.lineWidth = Math.max(1.4, view.zoom * 10); ctx.stroke();
     }
     // Names live in the tooltip and selected-node panel; no always-on label soup.
   }
@@ -1056,4 +1074,5 @@ async function boot() {
     requestAnimationFrame(() => { fitTree(); scheduleDraw(); });
   } catch (error) { console.error(error); document.body.innerHTML = `<div style="padding:30px;color:#ffb8aa;font:15px Segoe UI"><h2>Atlas editor could not load</h2><p>${esc(error?.message || error)}</p></div>`; }
 }
+window.nyxih.onState?.(() => scheduleDraw());
 void boot();
