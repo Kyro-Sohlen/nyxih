@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1310",
+  "latestAppVersion": "1.0.1311",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-28",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1310 — Price Check now recognizes From Nothing Diamond and all of its rolled passive variants. Empty parentheses shown by the game no longer prevent the official trade stat from matching.",
+  "notes": "Nyxih 1.0.1311 — Price Check keeps real rolls visible beside DPS totals, unidentified unique listing links keep the chosen unique, Farming Plans supports four separate Tablets plus Endgame and NOT filters, and Atlas search finds option stats.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1310-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1310-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1311-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1311-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

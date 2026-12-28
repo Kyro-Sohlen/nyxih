@@ -94,12 +94,12 @@ Ambushing Hits with this Weapon inflict Bleeding
   assert.equal(crit.id, 'explicit.stat_2375316951', 'local weapon crit stat, not the global twin');
   assert.equal(crit.min, 13, 'EE2 pseudo preset: floor(15 * 0.9)');
   assert.equal(crit.enabled, false);
-  // EE2 folds increased Physical Damage into the physical-DPS property row,
-  // so the raw explicit row is consumed instead of shown as a duplicate.
-  assert.equal(
-    result.filters.some((filter) => filter.id === 'explicit.stat_1509134228'),
-    false
-  );
+  // DPS properties are aggregates; the actual increased Physical Damage roll
+  // remains visible as its own row so the player can search that roll too.
+  const rawPhysical = result.filters.find((filter) => filter.id === 'explicit.stat_1509134228');
+  assert.ok(rawPhysical, 'the actual physical-damage affix is not consumed by the DPS property');
+  assert.equal(rawPhysical.enabled, false, 'this dagger DPS property is disabled, so its raw roll stays optional');
+  assert.equal(rawPhysical.min, 65);
   const pdps = result.filters.find((filter) => filter.id === 'weapon.pdps');
   assert.equal(pdps?.enabled, false, 'EE2 physical-DPS allow-list omits daggers');
   assert.equal(pdps?.roll, 71.28, 'physical DPS with EE2 20% quality scaling');

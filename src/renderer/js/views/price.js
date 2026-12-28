@@ -1774,6 +1774,35 @@ function listingOrderTitle(listingOrder) {
     : 'Official trade-site order';
 }
 
+/**
+ * The row's own `name`/`rarity` are enough for identified listings. An
+ * unidentified unique has no name on the trade result, so the chosen unique
+ * from the active Price Check (the row belongs to that search) must travel
+ * with Open in Trade / Open in browser or the query falls back to every
+ * Diamond. Keep the chosen identity and the unidentified-market flag intact.
+ */
+export function listingActionPayload(listing, trade) {
+  const searchItem = trade?.item || {};
+  const chosenUnidentifiedUnique =
+    listing?.unidentified &&
+    searchItem.rarity === 'unique' &&
+    searchItem.uniqueNameKnown &&
+    searchItem.name
+      ? String(searchItem.name)
+      : '';
+  return {
+    baseType: listing?.baseType,
+    typeLine: listing?.typeLine,
+    name: listing?.name || chosenUnidentifiedUnique,
+    itemClass: listing?.itemClass,
+    rarity: listing?.rarity || (chosenUnidentifiedUnique ? 'unique' : undefined),
+    mods: listing?.mods,
+    ...(chosenUnidentifiedUnique
+      ? { unidentified: true, uniqueNameKnown: true }
+      : {})
+  };
+}
+
 /** The "N shown" chip label. */
 export function listingsChipText(shown, listingOrder) {
   return `${shown} shown${listingOrder === 'chaos-value' ? ' · chaos value' : ''}`;
@@ -1800,16 +1829,9 @@ export function bindListingRows(scope, ctx) {
         try {
           const result = await window.nyxih.openInTrade({
             kind: 'listing',
-            listing: {
-              baseType: listing.baseType,
-              typeLine: listing.typeLine,
-              name: listing.name,
-              itemClass: listing.itemClass,
-              rarity: listing.rarity,
-              mods: listing.mods
-            },
+            listing: listingActionPayload(listing, ctx.trade),
             league: ctx.league || ctx.trade?.league || ctx.state?.settings?.trade?.league || undefined,
-            label: [listing.name, listing.baseType || listing.typeLine].filter(Boolean).join(' ')
+            label: [listing.name || (listing.unidentified && ctx.trade?.item?.uniqueNameKnown ? ctx.trade.item.name : ''), listing.baseType || listing.typeLine].filter(Boolean).join(' ')
           });
           if (!result?.ok) {
             ctx.toast?.(result?.message || 'Could not open in Trade Search.', 'error');
@@ -1836,14 +1858,7 @@ export function bindListingRows(scope, ctx) {
         if (label) label.textContent = 'Opening…';
         try {
           const result = await window.nyxih.listingUrl({
-            listing: {
-              baseType: listing.baseType,
-              typeLine: listing.typeLine,
-              name: listing.name,
-              itemClass: listing.itemClass,
-              rarity: listing.rarity,
-              mods: listing.mods
-            },
+            listing: listingActionPayload(listing, ctx.trade),
             league: ctx.league || ctx.trade?.league || ctx.state?.settings?.trade?.league || undefined
           });
           if (result?.ok && result.url) {

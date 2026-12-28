@@ -6,6 +6,7 @@ import { oneDecimalDisplay } from '../src/renderer/js/views/price.js';
 
 const require = createRequire(import.meta.url);
 const { getEngine } = require('../src/main/data/matrix/engine.js');
+const { buildQuery } = require('../src/main/trade/query.js');
 const {
   defaultRuneAllowed,
   defaultEnabledIds,
@@ -20,7 +21,7 @@ const {
 
 const engine = getEngine('poe2');
 
-test('raw added elemental weapon rows stay visible individually and follow the Tier 5-or-better default cutoff', async () => {
+test('raw added elemental weapon rows stay visible individually and every roll feeding a default DPS total is ticked', async () => {
   const raw = `Item Class: Daggers
 Rarity: Rare
 Corpse Razor
@@ -68,7 +69,7 @@ Adds 5(4-6) to 136(130-145) Lightning Damage
     damageRows[damage] = row;
   }
   assert.equal(new Set(Object.values(damageRows).map((row) => row.id)).size, 3);
-  assert.equal(damageRows.Fire.enabled, false, 'Tier 8 Fire stays visible but under the T5 cutoff');
+  assert.equal(damageRows.Fire.enabled, true, 'the Fire roll feeding Ele. DPS is ticked with the default aggregate');
   assert.equal(damageRows.Cold.enabled, true, 'Tier 5 Cold is auto-ticked');
   assert.equal(damageRows.Lightning.enabled, true, 'Tier 3 Lightning is auto-ticked');
   const critChance = result.filters.find((filter) => /increased Critical Hit Chance/.test(filter.display || ''));
@@ -78,11 +79,61 @@ Adds 5(4-6) to 136(130-145) Lightning Damage
   assert.ok(critBonus, 'the explicit critical damage bonus roll is visible');
   assert.equal(critBonus.enabled, false, 'Tier 6 critical damage bonus stays visible but unticked');
   assert.equal(result.filters.find((filter) => filter.id === 'weapon.edps')?.enabled, true);
-  assert.equal(
-    result.filters.some((filter) => /increased Attack Speed/.test(filter.display || '')),
-    false,
-    'non-elemental weapon stats still follow the Exiled Exchange property-consumption layout'
+  const attackSpeed = result.filters.find((filter) => /increased Attack Speed/.test(filter.display || ''));
+  assert.ok(attackSpeed, 'the explicit attack-speed roll stays visible beside the DPS totals');
+  assert.equal(attackSpeed.enabled, true, 'the contributing Tier 5 attack-speed roll is auto-ticked');
+});
+
+test('a magic weapon keeps its actual added Physical Damage roll visible and combines it with the default Phys. DPS filter', async () => {
+  const result = await priceCheck({
+    itemText: `Item Class: Two Hand Swords
+Rarity: Magic
+Flaring Tyrant Blade of Legend
+--------
+Physical Damage: 104-222 (augmented)
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.20
+--------
+Requires: Level 78 (unmet), 102 (unmet) Str, 73 Dex
+--------
+Item Level: 82
+--------
+{ Implicit Modifier }
+Intimidate enemies in your Presence on kill
+--------
+{ Prefix Modifier "Flaring" (Tier: 1) — Damage, Physical, Attack }
+Adds 38(34-51) to 84(58-86) Physical Damage
+{ Suffix Modifier "of Legend" (Tier: 1) — Life }
+Gain 78(69-84) Life per enemy killed
+`,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir: path.join(process.env.APPDATA || '', 'Nyxih', 'cache')
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.category, 'weapon.twosword');
+  const pdps = result.filters.find((filter) => filter.id === 'weapon.pdps');
+  assert.ok(pdps, 'the DPS aggregate is still available');
+  assert.equal(pdps.enabled, true);
+  assert.equal(pdps.min, 213);
+  const addedPhysical = result.filters.find((filter) => filter.id === 'explicit.stat_1940865751');
+  assert.ok(addedPhysical, 'the actual T1 Adds Physical Damage prefix is visible, not hidden behind DPS');
+  assert.match(addedPhysical.display, /38\(34-51\) to 84\(58-86\) Physical Damage/);
+  assert.equal(addedPhysical.enabled, true, 'the roll feeding the default DPS total is also searched by default');
+  assert.equal(addedPhysical.min, 61);
+  assert.equal(addedPhysical.tier, 1);
+  const body = buildQuery(
+    result.item,
+    result.filters.filter((filter) => filter.enabled).map((filter) => ({
+      id: filter.id, key: filter.key, min: filter.min, max: filter.max
+    })),
+    { category: result.category, exactBase: result.exactBase, game: 'poe2' }
   );
+  assert.deepEqual(body.query.filters.equipment_filters.filters.pdps, { min: 213 });
+  const explicitFilters = body.query.stats.flatMap((group) => group.filters || []);
+  assert.deepEqual(explicitFilters.find((filter) => filter.id === 'explicit.stat_1940865751')?.value, { min: 61 });
+  assert.ok(explicitFilters.some((filter) => filter.id === 'explicit.stat_3695891184'), 'the other real suffix roll remains present');
 });
 
 function group(id, text, { tier = null, roll = 0, bounds = null, runeInfo = null, mods = null } = {}) {

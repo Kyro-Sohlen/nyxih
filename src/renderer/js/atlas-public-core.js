@@ -1,5 +1,6 @@
 // Pure helpers for the public Farming Plans browser. Everything here works on
 // untrusted snapshot JSON and returns plain text for the renderer to escape.
+import { normalizeTablets, tabletIsConfigured, normalizeWaystoneFilters, waystoneFilterIsActive, WAYSTONE_ENDGAME_FILTERS } from './atlas-setup.js';
 
 const hasValue = (value) => value !== undefined && value !== null && String(value).trim() !== '';
 const textList = (value) =>
@@ -49,12 +50,24 @@ export function publicPlanFacts(plan) {
   if (hasValue(setup.waystoneMinMods)) add('Minimum modifiers', String(setup.waystoneMinMods));
   const waystoneRolls = textList(setup.waystoneRolls);
   if (waystoneRolls.length) add('Waystone modifiers', waystoneRolls.join('\n'), true);
-  add('Tablet type', setup.tabletType);
-  if (hasValue(setup.tabletCount) && Number(setup.tabletCount) > 0) add('Tablet count', String(setup.tabletCount));
-  const tabletMust = textList(setup.tabletMust);
-  if (tabletMust.length) add('Mandatory tablet modifiers', tabletMust.join('\n'), true);
-  const tabletOptional = textList(setup.tabletOptional);
-  if (tabletOptional.length) add('Optional / luxury tablet modifiers', tabletOptional.join('\n'), true);
+  const waystoneAvoid = textList(setup.waystoneAvoid);
+  if (waystoneAvoid.length) add('Waystone modifiers to avoid (NOT)', waystoneAvoid.join('\n'), true);
+  const endgameFilters = normalizeWaystoneFilters(setup.waystoneFilters).filter(waystoneFilterIsActive);
+  if (endgameFilters.length) {
+    add('Endgame filters', endgameFilters.map((filter) => {
+      const label = WAYSTONE_ENDGAME_FILTERS.find((entry) => entry.key === filter.key)?.label || filter.key;
+      const min = Number.isFinite(filter.min) ? filter.min : 'Any';
+      const max = Number.isFinite(filter.max) ? filter.max : 'Any';
+      return `${label}: ${min}–${max}`;
+    }).join('\n'), true);
+  }
+  const tablets = normalizeTablets(setup).filter(tabletIsConfigured);
+  tablets.forEach((tablet, index) => {
+    const multi = tablets.length > 1;
+    add(multi ? `Tablet ${index + 1} type` : 'Tablet type', tablet.type);
+    if (tablet.must.length) add(multi ? `Tablet ${index + 1} mandatory modifiers` : 'Mandatory tablet modifiers', tablet.must.join('\n'), true);
+    if (tablet.optional.length) add(multi ? `Tablet ${index + 1} optional / luxury modifiers` : 'Optional / luxury tablet modifiers', tablet.optional.join('\n'), true);
+  });
   return facts;
 }
 

@@ -46,6 +46,8 @@ button { color: inherit; -webkit-tap-highlight-color: transparent; }
 .atlas-result:hover { border-color: var(--brass-line); background: var(--hover-1); color: var(--title); }
 .atlas-result small { display: block; color: var(--faint); font-size: 13px; margin-top: 2px; }
 .atlas-result.is-allocated { color: var(--brass-bright); }
+.atlas-result-hit, .atlas-result-unlock { display: block; margin-top: 3px; color: #9ed7e6; font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
+.atlas-result-unlock { color: var(--brass-bright); }
 .atlas-hint { margin: 3px 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
 .atlas-stage { position: relative; flex: 1; min-width: 0; height: 100%; overflow: hidden; background: var(--surface-bottom); }
 #atlas-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
@@ -242,6 +244,21 @@ body.is-viewer .atlas-viewer-points { display: block !important; }
 .atlas-head-actions button:hover:not(:disabled) { color: var(--brass-bright); border-color: var(--brass-line); background: var(--brass-soft); }
 .atlas-head-actions button:disabled { opacity: .38; cursor: default; }
 .atlas-section-break { justify-content: space-between; }
+.atlas-tablet-total { grid-column: 1 / -1; color: var(--muted); font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.atlas-tablet-tabs { display: flex; flex-wrap: wrap; grid-column: 1 / -1; gap: 4px; }
+.atlas-tablet-tab { min-width: 72px; padding: 5px 8px; border: 1px solid var(--stroke-strong); border-radius: 4px; background: var(--well-bg); color: var(--muted); font-size: 13px; text-align: left; cursor: pointer; }
+.atlas-tablet-tab:hover { color: var(--brass-bright); border-color: var(--brass-line); }
+.atlas-tablet-tab.is-active { color: var(--brass-bright); border-color: var(--brass); background: var(--brass-soft); }
+.atlas-tablet-tab small { display: block; max-width: 120px; overflow: hidden; text-overflow: ellipsis; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.atlas-tablet-tab.is-empty small { font-style: italic; opacity: .75; }
+.atlas-endgame-filters { display: grid; gap: 5px; }
+.atlas-endgame-row { display: grid; grid-template-columns: minmax(72px, 1fr) 64px 64px 22px; align-items: end; gap: 4px; padding: 4px; border: 1px solid var(--stroke-strong); border-radius: 4px; background: var(--well-bg); }
+.atlas-endgame-name { min-width: 0; padding-bottom: 6px; color: var(--text); font-size: 13px; line-height: 1.3; overflow-wrap: anywhere; }
+.atlas-endgame-row label { display: grid; gap: 3px; color: var(--muted); font-size: 13px; }
+.atlas-endgame-row input { width: 100%; min-width: 0; padding: 5px; border: 1px solid var(--stroke-strong); border-radius: 4px; background: var(--well-bg); color: var(--text); font-size: 13px; }
+.atlas-endgame-row input::placeholder { color: var(--faint); opacity: 1; }
+.atlas-endgame-remove { width: 24px; height: 28px; padding: 0; border: 1px solid var(--stroke-strong); border-radius: 4px; background: transparent; color: var(--muted); font-size: 15px; cursor: pointer; }
+.atlas-endgame-remove:hover { color: var(--danger); border-color: var(--danger); background: var(--hover-1); }
 
 /* ---------------- Farming Plans sharing ---------------- */
 .atlas-btn-public { color: var(--brass-bright); border-color: var(--brass-line); background: var(--brass-soft); }

@@ -124,9 +124,35 @@ export function shareDecode(graph, text) {
     return { ok: true, plan };
   } catch { return { ok: false, reason: 'That Atlas code is damaged.' }; }
 }
-export function searchNodes(graph, term, subtree = 'All') {
+/**
+ * Every printed passage that can match a node search, including each
+ * multi-choice option's name and effect text. A hidden node can opt into
+ * extra searchable unlock text without inventing conditions in the bundled
+ * snapshot (which currently has no hidden entries).
+ */
+export function searchNodeHits(node, term) {
   const q = String(term || '').trim().toLowerCase();
   if (!q) return [];
-  return [...graph.nodes.values()].filter((n) => n.name && (subtree === 'All' || n.subTree === subtree) &&
-    `${n.name} ${n.stats.join(' ')} ${n.subTree}`.toLowerCase().includes(q));
+  const hits = [];
+  const add = (kind, text, option = '') => {
+    const value = String(text || '');
+    if (value && value.toLowerCase().includes(q)) hits.push({ kind, text: value, option });
+  };
+  add('name', node?.name);
+  for (const stat of node?.stats || []) add('stat', stat);
+  for (const choice of node?.choices || []) {
+    add('option', choice?.name);
+    for (const stat of choice?.stats || []) add('optionStat', stat, choice?.name || '');
+  }
+  if (node?.hidden || node?.locked) {
+    for (const field of ['unlock', 'unlockText', 'unlockRequirement', 'requirement']) add('unlock', node[field]);
+  }
+  return hits;
+}
+
+export function searchNodes(graph, term, subtree = 'All') {
+  const q = String(term || '').trim();
+  if (!q) return [];
+  return [...graph.nodes.values()].filter((node) => node.name && (subtree === 'All' || node.subTree === subtree) &&
+    searchNodeHits(node, q).length > 0);
 }

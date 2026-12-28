@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { render as renderPrice } from '../src/renderer/js/views/price.js';
+import { render as renderPrice, listingActionPayload } from '../src/renderer/js/views/price.js';
 
 const require = createRequire(import.meta.url);
 const { buildQuery } = require('../src/main/trade/query.js');
 const {
   priceCheck,
+  listingSearchQuery,
   repairUniqueName,
   defaultFlaskQualityMins,
   unidentifiedUniqueCandidateCards
@@ -388,4 +389,34 @@ test('From Nothing matches the official rolled passive-name stat with or without
       }
     }
   }
+});
+
+test('Open in Trade / Open in browser for an unidentified unique listing keeps the chosen unique and base', async () => {
+  const trade = {
+    item: { rarity: 'unique', unidentified: true, uniqueNameKnown: true, name: "Pale Sovereign's Demand", baseType: 'Diamond' }
+  };
+  const listing = { id: 'listing-1', rarity: 'unique', unidentified: true, name: '', typeLine: 'Diamond', baseType: 'Diamond', itemClass: 'Jewels', mods: [] };
+  const payload = listingActionPayload(listing, trade);
+  assert.equal(payload.name, "Pale Sovereign's Demand");
+  assert.equal(payload.baseType, 'Diamond');
+  assert.equal(payload.rarity, 'unique');
+  assert.equal(payload.unidentified, true);
+  assert.equal(payload.uniqueNameKnown, true);
+
+  const cacheDir = path.join(process.cwd(), '.smoke', 'cache');
+  if (fs.existsSync(path.join(cacheDir, 'trade-stats-poe2.json'))) {
+    const prepared = await listingSearchQuery(payload, { league: 'Conquerors of Wraeclast', cacheDir, game: 'poe2' });
+    assert.equal(prepared.query.name, "Pale Sovereign's Demand");
+    assert.equal(prepared.query.type, 'Diamond');
+    assert.equal(prepared.query.filters.misc_filters.filters.identified.option, 'false');
+  }
+
+  // An identified listing uses its own name; ordinary base-only listings are
+  // never given the active search's chosen unique name by accident.
+  const identified = listingActionPayload({ ...listing, unidentified: false, name: 'Another Unique' }, trade);
+  assert.equal(identified.name, 'Another Unique');
+  assert.equal('unidentified' in identified, false);
+  const plain = listingActionPayload({ ...listing, rarity: 'rare', unidentified: false, name: '' }, trade);
+  assert.equal(plain.name, '');
+  assert.equal('unidentified' in plain, false);
 });

@@ -4,13 +4,17 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { buildGraph, cleanPlan, emptyPlan, allocatedSet, spent, spentByTree, pathTo, toggleNode, setChoice, shareEncode, shareDecode, searchNodes, SUBTREES } from '../src/renderer/js/atlas-core.js';
+import { buildGraph, cleanPlan, emptyPlan, allocatedSet, spent, spentByTree, pathTo, toggleNode, setChoice, shareEncode, shareDecode, searchNodes, searchNodeHits, SUBTREES } from '../src/renderer/js/atlas-core.js';
 import { sortPublicPlans, publicPlanFacts, publicPlanNodeGroups } from '../src/renderer/js/atlas-public-core.js';
+import { normalizeSetup, normalizeTablets, normalizeWaystoneFilters, waystoneFilterIsActive, WAYSTONE_ENDGAME_FILTERS, MAX_TABLETS } from '../src/renderer/js/atlas-setup.js';
+import { atlasBuildMods, buildAtlasGroupQuery } from '../src/renderer/js/atlas-trade-core.js';
+import { MODIFIER_TRADE_STATS } from '../src/renderer/js/atlas-modifier-trade.js';
 
 const require = createRequire(import.meta.url);
 const tree = JSON.parse(fs.readFileSync(new URL('../data/poe2/atlas/tree.json', import.meta.url), 'utf8'));
 const store = require('../src/main/atlas-store.js');
 const graph = buildGraph(tree);
+const read = (file) => fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 
 test('current Atlas snapshot is complete, positioned and connected to all seven roots', () => {
   assert.equal(tree.patch, '1.0.1.2.2');
@@ -51,13 +55,14 @@ test('ExileDB 1.0.1.2.2 wording, ordering and all 159 choose-one options are pre
 test('Atlas editor exposes structured farming setup, per-tree counters, hover-only names and current icon assets', () => {
   const html = fs.readFileSync(new URL('../src/renderer/atlas.html', import.meta.url), 'utf8');
   const js = fs.readFileSync(new URL('../src/renderer/js/atlas.js', import.meta.url), 'utf8');
-  for (const id of ['atlas-master', 'atlas-master-passives', 'atlas-waystone-tier', 'atlas-waystone-mods', 'atlas-waystone-corrupted', 'atlas-waystone-rolls', 'atlas-tablet-type', 'atlas-tablet-count', 'atlas-tablet-must', 'atlas-tablet-optional']) {
+  for (const id of ['atlas-master', 'atlas-master-passives', 'atlas-waystone-tier', 'atlas-waystone-mods', 'atlas-waystone-corrupted', 'atlas-waystone-rolls', 'atlas-tablet-type', 'atlas-tablet-tabs', 'atlas-tablet-add', 'atlas-tablet-remove', 'atlas-tablet-must', 'atlas-tablet-optional']) {
     assert.match(html, new RegExp(`id="${id}"`), id);
   }
   assert.match(js, /function openMasterPassivesPicker\(\)/);
   assert.match(js, /function openTabletTypePicker\(\)/);
   assert.match(js, /function openModifierPicker\(field\)/);
-  assert.match(js, /POE2_AFFIXES\.find\(\(entry\) => entry\.name === kind\)/);
+  const tradeCore = fs.readFileSync(new URL('../src/renderer/js/atlas-trade-core.js', import.meta.url), 'utf8');
+  assert.match(tradeCore, /POE2_AFFIXES\.find\(\(entry\) => entry\.name === kind\)/);
   assert.match(js, /function renderSetupLists\(\)/);
   assert.match(js, /id="atlas-side-resizer"|atlas-side-resizer/);
   assert.match(html, /id="atlas-picker-backdrop"/);
@@ -78,7 +83,8 @@ test('Atlas editor exposes structured farming setup, per-tree counters, hover-on
   assert.match(js, /async function saveStrategy\(\)/);
   assert.match(js, /Give this strategy a name before saving/);
   assert.doesNotMatch(js, /openLoadPicker|renderPlanList/);
-  assert.match(html, /<div class="atlas-section-break atlas-span"><span class="atlas-mod-heading">Tablet mods<\/span>/);
+  assert.match(html, /<div class="atlas-section-break atlas-span"><span class="atlas-mod-heading">Tablets<\/span>/);
+  assert.match(html, /<small id="atlas-tablet-total"/);
   const css = fs.readFileSync(new URL('../src/renderer/styles/atlas.css', import.meta.url), 'utf8');
   assert.match(css, /\.atlas-head-actions button \{[^}]*border: 1px solid var\(--stroke-strong\);[^}]*border-radius: 4px;[^}]*background: var\(--well-bg\);/s);
   assert.match(css, /\.atlas-head-actions button:hover:not\(:disabled\) \{/);
@@ -238,11 +244,14 @@ test('public Farming Plan helpers sort, expose every farming detail and resolve 
   assert.deepEqual(sortPublicPlans(items, 'voted').map((x) => x.id), ['b', 'a', 'c']);
   assert.notEqual(sortPublicPlans(items, 'new'), items, 'sorting never mutates the loaded list');
 
-  const facts = publicPlanFacts({ setup: { master: 'Jado', masterPassives: ['A', 'B'], waystoneTier: 15, waystoneCorrupted: true, waystoneMinMods: 3, waystoneRolls: ['Roll one', 'Roll two'], tabletType: 'Precursor Tablet', tabletCount: 3, tabletMust: ['Must one'], tabletOptional: ['Luxury one'] } });
-  assert.deepEqual(facts.map((x) => x.label), ['Atlas Master', 'Master passives', 'Waystone tier', 'Minimum modifiers', 'Waystone modifiers', 'Tablet type', 'Tablet count', 'Mandatory tablet modifiers', 'Optional / luxury tablet modifiers']);
+  const facts = publicPlanFacts({ setup: { master: 'Jado', masterPassives: ['A', 'B'], waystoneTier: 15, waystoneCorrupted: true, waystoneMinMods: 3, waystoneRolls: ['Roll one', 'Roll two'], tablets: [{ type: 'Breach Tablet', must: ['Must one'], optional: ['Luxury one'] }, { type: 'Abyss Tablet', must: ['Must two'], optional: [] }] } });
+  assert.deepEqual(facts.map((x) => x.label), ['Atlas Master', 'Master passives', 'Waystone tier', 'Minimum modifiers', 'Waystone modifiers', 'Tablet 1 type', 'Tablet 1 mandatory modifiers', 'Tablet 1 optional / luxury modifiers', 'Tablet 2 type', 'Tablet 2 mandatory modifiers']);
   assert.equal(facts.find((x) => x.label === 'Waystone tier').value, 'Tier 15 · Corrupted');
   assert.equal(facts.find((x) => x.label === 'Waystone modifiers').value, 'Roll one\nRoll two');
-  assert.equal(facts.find((x) => x.label === 'Mandatory tablet modifiers').wide, true);
+  assert.equal(facts.find((x) => x.label === 'Tablet 1 mandatory modifiers').wide, true);
+  const filterFacts = publicPlanFacts({ setup: { waystoneAvoid: ['Monsters are Armoured'], waystoneFilters: [{ key: 'map_packsize', min: 30, max: null }, { key: 'map_bonus', min: 100, max: 200 }] } });
+  assert.deepEqual(filterFacts.map((x) => x.label), ['Waystone modifiers to avoid (NOT)', 'Endgame filters']);
+  assert.equal(filterFacts[1].value, 'Waystone Packsize: 30–Any\nWaystone Drop Chance: 100–200');
   assert.deepEqual(publicPlanFacts({ setup: {} }), []);
 
   const normal = [...graph.nodes.values()].find((node) => !node.atlasRoot && !node.choices?.length);
@@ -252,6 +261,87 @@ test('public Farming Plan helpers sort, expose every farming detail and resolve 
   assert.equal(flat.length, 2);
   assert.equal(flat.find((node) => node.name === normal.name).choice, '');
   assert.equal(flat.find((node) => node.name === choiceNode.name).choice, choiceNode.choices[1].name);
+});
+
+test('tablet setup supports up to four separate tablets and migrates the old count-based plan shape', () => {
+  const legacy = normalizeSetup({ master: 'Jado', tabletType: 'Breach Tablet', tabletCount: 3, tabletMust: ['Old must'], tabletOptional: ['Old option'] });
+  assert.equal(legacy.master, 'Jado');
+  assert.equal(legacy.tabletCount, undefined);
+  assert.equal(legacy.tablets.length, 3);
+  assert.equal(legacy.tablets[1].type, 'Breach Tablet');
+  assert.deepEqual(legacy.tablets[2].must, ['Old must']);
+  assert.deepEqual(legacy.tablets[2].optional, ['Old option']);
+  assert.equal(legacy.tablets[2].must === legacy.tablets[1].must, false, 'legacy migration gives each tablet separate arrays');
+  const multi = normalizeTablets({ tablets: Array.from({ length: 9 }, (_, i) => ({ type: `Tablet ${i + 1}`, must: [`M${i}`], optional: [] })) });
+  assert.equal(multi.length, MAX_TABLETS);
+  assert.equal(multi[3].type, 'Tablet 4');
+  assert.equal(new Set(multi.map((entry) => entry.must)).size, 4);
+  assert.equal(normalizeTablets({}).length, 1);
+});
+
+test('Waystone picker contains only current live modifiers with value/signed semantics; Endgame Filters and NOT are query-aware', () => {
+  const aff = read('src/renderer/js/regex-affixes-poe2.js');
+  const mapping = read('src/renderer/js/atlas-modifier-trade.js');
+  assert.match(aff, /34 current Waystone explicit modifiers and 97 current Tablet modifiers/);
+  assert.equal(Object.keys(MODIFIER_TRADE_STATS.waystone).length, 34);
+  assert.equal(Object.keys(MODIFIER_TRADE_STATS.tablet).length, 97);
+  assert.equal(MODIFIER_TRADE_STATS.waystone['#% increased Pack Size'], undefined);
+  assert.equal(MODIFIER_TRADE_STATS.waystone['Abysses lead to an Abyssal Boss'], undefined);
+  assert.match(mapping, /"Monsters are Armoured": \{\s*"id": "explicit\.stat_2539290279",\s*"value": false/);
+  const presence = atlasBuildMods('waystone', ['Monsters are Armoured'])[0];
+  assert.equal(presence.tradeValue, false);
+  assert.equal(atlasBuildMods('waystone', ['-#% maximum Player Resistances'])[0].tradeNegative, true);
+  assert.equal(atlasBuildMods('waystone', ['Players have #% less Recovery Rate of Life and Energy Shield'])[0].statId, 'explicit.stat_4181072906');
+  const explicitNumeric = atlasBuildMods('waystone', ['#% increased Monster Damage'])[0];
+  assert.equal(explicitNumeric.statId, 'explicit.stat_1890519597');
+  assert.equal(explicitNumeric.tradeValue, true);
+  assert.equal(atlasBuildMods('tablet', ['Areas with Map Powerful Map Bosses contain an additional Shrine'])[0].statId, 'explicit.stat_3042527515');
+  const filters = [{ key: 'map_packsize', min: 30, max: 100 }, { key: 'map_iir', min: 50, max: null }];
+  const query = buildAtlasGroupQuery('waystone', [explicitNumeric, presence], { waystoneTier: 16, waystoneFilters: filters, waystoneCorrupted: true });
+  assert.equal(query.filters.type_filters.filters.category.option, 'map.waystone');
+  assert.deepEqual(query.stats[0].filters, [
+    { id: 'explicit.stat_1890519597', disabled: false, hide: false, value: { min: 1 } },
+    { id: 'explicit.stat_2539290279', disabled: false, hide: false }
+  ]);
+  assert.deepEqual(query.filters.map_filters.filters, { map_tier: { min: 16, max: 16 }, map_packsize: { min: 30, max: 100 }, map_iir: { min: 50 } });
+  assert.deepEqual(query.filters.misc_filters.filters.corrupted, { option: 'true' });
+  const negativeQuery = buildAtlasGroupQuery('waystone', [atlasBuildMods('waystone', ['-#% maximum Player Resistances'])[0]], { waystoneTier: 16 });
+  assert.deepEqual(negativeQuery.stats[0].filters, [{ id: 'explicit.stat_3376488707', disabled: false, hide: false, value: { max: -1 } }]);
+  const avoid = atlasBuildMods('waystone', ['Monsters are Armoured', 'Area has patches of Shocked Ground']);
+  const notQuery = buildAtlasGroupQuery('waystone', [explicitNumeric], { waystoneTier: 15, avoidMods: avoid });
+  assert.deepEqual(notQuery.stats[1], { type: 'not', disabled: false, filters: [
+    { id: 'explicit.stat_2539290279', disabled: false, hide: false },
+    { id: 'explicit.stat_3477720557', disabled: false, hide: false }
+  ] });
+  const endgameOnly = buildAtlasGroupQuery('waystone', [], { waystoneTier: 15, waystoneFilters: [{ key: 'map_bonus', min: 100, max: null }] });
+  assert.deepEqual(endgameOnly.stats, [{ type: 'and', filters: [] }]);
+  assert.deepEqual(endgameOnly.filters.map_filters.filters, { map_tier: { min: 15, max: 15 }, map_bonus: { min: 100 } });
+  assert.equal(buildAtlasGroupQuery('waystone', [explicitNumeric], { waystoneFilters: [{ key: 'map_bonus', min: null, max: null }] }).filters.map_filters, undefined);
+  assert.equal(buildAtlasGroupQuery('waystone', [{ text: 'custom', statId: '', tradeValue: false }]), null);
+  assert.equal(WAYSTONE_ENDGAME_FILTERS.length, 6);
+  assert.equal(WAYSTONE_ENDGAME_FILTERS.map((entry) => entry.key).join(','), 'map_packsize,map_magic_monsters,map_iir,map_rare_monsters,map_revives,map_bonus');
+  assert.equal(waystoneFilterIsActive({ key: 'map_iir', min: null, max: null }), false);
+  assert.deepEqual(normalizeWaystoneFilters([{ key: 'map_packsize', min: '30', max: '' }, { key: 'invalid', min: 1 }, { key: 'map_packsize', min: 5 }]), [{ key: 'map_packsize', min: 30, max: null }]);
+  assert.deepEqual(normalizeSetup({ waystoneFilters: [{ key: 'map_bonus', min: 50, max: 200 }], waystoneAvoid: ['Monsters are Armoured'] }).waystoneFilters, [{ key: 'map_bonus', min: 50, max: 200 }]);
+  assert.equal(buildAtlasGroupQuery('tablet', [explicitNumeric]).filters.type_filters.filters.category.option, 'map.tablet');
+
+  const officialCache = path.join(process.cwd(), '.smoke', 'cache', 'trade-stats-poe2.json');
+  if (fs.existsSync(officialCache)) {
+    const cached = JSON.parse(fs.readFileSync(officialCache, 'utf8'));
+    const official = new Map();
+    for (const group of cached.groups) for (const entry of group.entries || []) if (!official.has(entry.id)) official.set(entry.id, entry.text);
+    for (const kind of ['waystone', 'tablet']) {
+      for (const entry of Object.values(MODIFIER_TRADE_STATS[kind])) {
+        if (entry.unsupported) continue;
+        assert.equal(typeof entry.id, 'string');
+        assert.equal(official.has(entry.id), true, `${kind}: ${entry.id} must exist in the current official table`);
+        assert.equal(typeof entry.value, 'boolean');
+        if (kind === 'waystone') {
+          assert.equal(String(official.get(entry.id)).includes('#'), entry.value, `${kind}: ${entry.id} value/presence flag must match its official text`);
+        }
+      }
+    }
+  }
 });
 
 test('publication state persists beside the creator edit key without changing private sharing', () => {
@@ -267,4 +357,17 @@ test('publication state persists beside the creator edit key without changing pr
     assert.equal(saved.plan.share.authorName, 'Alice');
     assert.equal(store.read(dir).plans.find((plan) => plan.id === saved.plan.id).share.editToken, 'a'.repeat(64));
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('Atlas search includes every multi-choice option name and stat and can surface hidden-node unlock text', () => {
+  assert.ok(searchNodes(graph, 'Renowned Weapons').some((node) => node.name === 'Legendary Duels'));
+  assert.ok(searchNodes(graph, 'Unique Jewellery').some((node) => node.name === 'Legendary Duels'));
+  assert.ok(searchNodes(graph, 'equipped Unique Armour').some((node) => node.name === 'Legendary Duels'));
+  const hits = searchNodeHits(graph.nodes.get(64253), 'Renowned Weapons');
+  assert.ok(hits.some((hit) => hit.kind === 'option' && hit.text === 'Renowned Weapons'));
+  assert.ok(searchNodeHits(graph.nodes.get(64253), 'Unique Weapons').some((hit) => hit.kind === 'optionStat' && hit.option === 'Renowned Weapons'));
+  const hidden = { name: 'Hidden Trial', stats: [], choices: [], hidden: true, unlockRequirement: 'Complete the Western Gateway' };
+  const hiddenGraph = { nodes: new Map([[1, hidden]]) };
+  assert.equal(searchNodes(hiddenGraph, 'Western Gateway')[0], hidden);
+  assert.ok(searchNodeHits(hidden, 'Western Gateway').some((hit) => hit.kind === 'unlock' && hit.text === 'Complete the Western Gateway'));
 });

@@ -59,8 +59,8 @@ test('online parity: full modifier lists are loaded', () => {
   assert.equal(mapTokens.filter((token) => token.t17).length, 30);
   assert.equal(logbookTokens.length, 78);
   assert.equal(heistTokens.length, 97);
-  assert.equal(waystoneTokens.length, 82);
-  assert.equal(tabletTokens.length, 109);
+  assert.equal(waystoneTokens.length, 34);
+  assert.equal(tabletTokens.length, 97);
   for (const list of [mapTokens, logbookTokens, heistTokens, waystoneTokens, tabletTokens]) {
     assert.ok(list.every((token) => Number.isFinite(token.id) && token.regex && token.text));
     assert.equal(new Set(list.map((token) => token.id)).size, list.length);

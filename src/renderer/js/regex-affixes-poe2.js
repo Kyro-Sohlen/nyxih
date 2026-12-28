@@ -1,50 +1,17 @@
-// PoE2 regex-builder modifier data generated from https://poepricecheck.eu/tools/poe2-regex/ (snapshot 2026-12-14).
-// waystone: 82 lines; tablet: 109 lines. Fragments are the shortest unique regex pieces from that tool.
+// PoE2 regex/picker token catalogs refreshed 2026-12-28 against live GGG trade
+// listings: 34 current Waystone explicit modifiers and 97 current Tablet modifiers.
+// Legacy stat ids still linger in GGG's index but return no current listings and
+// are not offered. Current wording and value semantics drive the Atlas queries.
 
 const POE2_AFFIXES = [
   {
     "name": "waystone",
     "tokens": [
       {
-        "id": 940000,
-        "name": "# additional Rare Monsters are spawned from Abysses",
-        "text": "# additional Rare Monsters are spawned from Abysses",
-        "regex": "are s",
-        "avoidable": true
-      },
-      {
-        "id": 940001,
-        "name": "#% increased amount of Magic Chests",
-        "text": "#% increased amount of Magic Chests",
-        "regex": "f mag",
-        "avoidable": true
-      },
-      {
-        "id": 940002,
-        "name": "#% increased amount of Rare Chests",
-        "text": "#% increased amount of Rare Chests",
-        "regex": "of ra",
-        "avoidable": true
-      },
-      {
-        "id": 940003,
-        "name": "#% increased Gold found in Map",
-        "text": "#% increased Gold found in Map",
-        "regex": "sed g",
-        "avoidable": true
-      },
-      {
-        "id": 940004,
-        "name": "#% increased Magic Monsters",
-        "text": "#% increased Magic Monsters",
-        "regex": "gic m",
-        "avoidable": true
-      },
-      {
-        "id": 940005,
-        "name": "#% increased Magic Pack Size",
-        "text": "#% increased Magic Pack Size",
-        "regex": "gic p",
+        "id": 940012,
+        "name": "-#% maximum Player Resistances",
+        "text": "-#% maximum Player Resistances",
+        "regex": "mum p",
         "avoidable": true
       },
       {
@@ -55,58 +22,9 @@ const POE2_AFFIXES = [
         "avoidable": true
       },
       {
-        "id": 940007,
-        "name": "#% increased number of Monster Packs",
-        "text": "#% increased number of Monster Packs",
-        "regex": "numbe",
-        "avoidable": true
-      },
-      {
-        "id": 940008,
-        "name": "#% increased Pack Size",
-        "text": "#% increased Pack Size",
-        "regex": "ed pa",
-        "avoidable": true
-      },
-      {
-        "id": 940009,
-        "name": "#% increased Quantity of Items found",
-        "text": "#% increased Quantity of Items found",
-        "regex": "of it",
-        "avoidable": true
-      },
-      {
-        "id": 940010,
-        "name": "#% increased Quantity of Waystones found",
-        "text": "#% increased Quantity of Waystones found",
-        "regex": "of wa",
-        "avoidable": true
-      },
-      {
-        "id": 940011,
-        "name": "#% increased Rare Monsters",
-        "text": "#% increased Rare Monsters",
-        "regex": "sed r",
-        "avoidable": true
-      },
-      {
-        "id": 940012,
-        "name": "#% maximum Player Resistances",
-        "text": "#% maximum Player Resistances",
-        "regex": "mum p",
-        "avoidable": true
-      },
-      {
-        "id": 940013,
-        "name": "#% Monster Elemental Resistances",
-        "text": "#% Monster Elemental Resistances",
-        "regex": "er el",
-        "avoidable": true
-      },
-      {
         "id": 940014,
-        "name": "#% more effect of Curses on Monsters",
-        "text": "#% more effect of Curses on Monsters",
+        "name": "#% less effect of Curses on Monsters",
+        "text": "#% less effect of Curses on Monsters",
         "regex": "of cu",
         "avoidable": true
       },
@@ -118,136 +36,10 @@ const POE2_AFFIXES = [
         "avoidable": true
       },
       {
-        "id": 940016,
-        "name": "Abyss Cracks have #% chance to spawn all Monsters as at least Magic",
-        "text": "Abyss Cracks have #% chance to spawn all Monsters as at least Magic",
-        "regex": "crack",
-        "avoidable": true
-      },
-      {
-        "id": 940017,
-        "name": "Abyss Pits have #% chance to spawn all Monsters as at least Magic",
-        "text": "Abyss Pits have #% chance to spawn all Monsters as at least Magic",
-        "regex": "its h",
-        "avoidable": true
-      },
-      {
-        "id": 940018,
-        "name": "Abyss Pits in Map are #% less likely to have no Rewards",
-        "text": "Abyss Pits in Map are #% less likely to have no Rewards",
-        "regex": "map a",
-        "avoidable": true
-      },
-      {
-        "id": 940019,
-        "name": "Abyssal Monsters grant #% increased Experience",
-        "text": "Abyssal Monsters grant #% increased Experience",
-        "regex": "grant",
-        "avoidable": true
-      },
-      {
-        "id": 940020,
-        "name": "Abyssal Monsters have increased Difficulty and Reward for each closed Pit",
-        "text": "Abyssal Monsters have increased Difficulty and Reward for each closed Pit",
-        "regex": "diffi",
-        "avoidable": true
-      },
-      {
-        "id": 940021,
-        "name": "Abysses lead to an Abyssal Boss",
-        "text": "Abysses lead to an Abyssal Boss",
-        "regex": "sal b",
-        "avoidable": true
-      },
-      {
-        "id": 940022,
-        "name": "Abysses lead to an Abyssal Depths",
-        "text": "Abysses lead to an Abyssal Depths",
-        "regex": "depth",
-        "avoidable": true
-      },
-      {
-        "id": 940023,
-        "name": "Abysses spawn #% increased Monsters",
-        "text": "Abysses spawn #% increased Monsters",
-        "regex": "ses s",
-        "avoidable": true
-      },
-      {
-        "id": 940024,
-        "name": "Area contains # additional Incubator Queens",
-        "text": "Area contains # additional Incubator Queens",
-        "regex": "incub",
-        "avoidable": true
-      },
-      {
-        "id": 940025,
-        "name": "Area contains # additional Magic Chests",
-        "text": "Area contains # additional Magic Chests",
-        "regex": "al ma",
-        "avoidable": true
-      },
-      {
-        "id": 940026,
-        "name": "Area contains # additional packs of Beasts",
-        "text": "Area contains # additional packs of Beasts",
-        "regex": "of be",
-        "avoidable": true
-      },
-      {
-        "id": 940027,
-        "name": "Area contains # additional packs of Bramble Monsters",
-        "text": "Area contains # additional packs of Bramble Monsters",
-        "regex": "of br",
-        "avoidable": true
-      },
-      {
-        "id": 940028,
-        "name": "Area contains # additional packs of Ezomyte Monsters",
-        "text": "Area contains # additional packs of Ezomyte Monsters",
-        "regex": "of ez",
-        "avoidable": true
-      },
-      {
-        "id": 940029,
-        "name": "Area contains # additional packs of Faridun Monsters",
-        "text": "Area contains # additional packs of Faridun Monsters",
-        "regex": "of fa",
-        "avoidable": true
-      },
-      {
-        "id": 940030,
-        "name": "Area contains # additional packs of Iron Guards",
-        "text": "Area contains # additional packs of Iron Guards",
-        "regex": "of ir",
-        "avoidable": true
-      },
-      {
-        "id": 940031,
-        "name": "Area contains # additional packs of Plagued Monsters",
-        "text": "Area contains # additional packs of Plagued Monsters",
-        "regex": "of pl",
-        "avoidable": true
-      },
-      {
-        "id": 940032,
-        "name": "Area contains # additional packs of Transcended Monsters",
-        "text": "Area contains # additional packs of Transcended Monsters",
-        "regex": "of tr",
-        "avoidable": true
-      },
-      {
-        "id": 940033,
-        "name": "Area contains # additional packs of Undead",
-        "text": "Area contains # additional packs of Undead",
-        "regex": "of un",
-        "avoidable": true
-      },
-      {
-        "id": 940034,
-        "name": "Area contains # additional packs of Vaal Monsters",
-        "text": "Area contains # additional packs of Vaal Monsters",
-        "regex": "of va",
+        "id": 940013,
+        "name": "+#% Monster Elemental Resistances",
+        "text": "+#% Monster Elemental Resistances",
+        "regex": "er el",
         "avoidable": true
       },
       {
@@ -265,59 +57,10 @@ const POE2_AFFIXES = [
         "avoidable": true
       },
       {
-        "id": 940037,
-        "name": "Area has patches of Mana Siphoning Ground",
-        "text": "Area has patches of Mana Siphoning Ground",
-        "regex": "sipho",
-        "avoidable": true
-      },
-      {
         "id": 940038,
         "name": "Area has patches of Shocked Ground",
         "text": "Area has patches of Shocked Ground",
         "regex": "of sh",
-        "avoidable": true
-      },
-      {
-        "id": 940039,
-        "name": "Map contains # additional Abysses",
-        "text": "Map contains # additional Abysses",
-        "regex": "nal a",
-        "avoidable": true
-      },
-      {
-        "id": 940040,
-        "name": "Map contains # additional Essences",
-        "text": "Map contains # additional Essences",
-        "regex": "essen",
-        "avoidable": true
-      },
-      {
-        "id": 940041,
-        "name": "Map contains # additional Rare Chests",
-        "text": "Map contains # additional Rare Chests",
-        "regex": "l rare c",
-        "avoidable": true
-      },
-      {
-        "id": 940042,
-        "name": "Map contains # additional Shrines",
-        "text": "Map contains # additional Shrines",
-        "regex": "shrin",
-        "avoidable": true
-      },
-      {
-        "id": 940043,
-        "name": "Map contains # additional Strongboxes",
-        "text": "Map contains # additional Strongboxes",
-        "regex": "stron",
-        "avoidable": true
-      },
-      {
-        "id": 940044,
-        "name": "Map is overrun by the Abyssal",
-        "text": "Map is overrun by the Abyssal",
-        "regex": "map i",
         "avoidable": true
       },
       {
@@ -384,13 +127,6 @@ const POE2_AFFIXES = [
         "avoidable": true
       },
       {
-        "id": 940054,
-        "name": "Monsters fire # additional Projectiles",
-        "text": "Monsters fire # additional Projectiles",
-        "regex": "proje",
-        "avoidable": true
-      },
-      {
         "id": 940055,
         "name": "Monsters gain #% of maximum Life as Extra maximum Energy Shield",
         "text": "Monsters gain #% of maximum Life as Extra maximum Energy Shield",
@@ -412,20 +148,6 @@ const POE2_AFFIXES = [
         "avoidable": true
       },
       {
-        "id": 940058,
-        "name": "Monsters have #% chance to steal Power, Frenzy and Endurance charges on Hit",
-        "text": "Monsters have #% chance to steal Power, Frenzy and Endurance charges on Hit",
-        "regex": "to st",
-        "avoidable": true
-      },
-      {
-        "id": 940059,
-        "name": "Monsters have #% Critical Damage Bonus",
-        "text": "Monsters have #% Critical Damage Bonus",
-        "regex": "bonus",
-        "avoidable": true
-      },
-      {
         "id": 940060,
         "name": "Monsters have #% increased Accuracy Rating",
         "text": "Monsters have #% increased Accuracy Rating",
@@ -437,13 +159,6 @@ const POE2_AFFIXES = [
         "name": "Monsters have #% increased Ailment Threshold",
         "text": "Monsters have #% increased Ailment Threshold",
         "regex": "ed ai",
-        "avoidable": true
-      },
-      {
-        "id": 940062,
-        "name": "Monsters have #% increased Area of Effect",
-        "text": "Monsters have #% increased Area of Effect",
-        "regex": "of ef",
         "avoidable": true
       },
       {
@@ -475,10 +190,10 @@ const POE2_AFFIXES = [
         "avoidable": true
       },
       {
-        "id": 940067,
-        "name": "Monsters inflict # Grasping Vines on Hit",
-        "text": "Monsters inflict # Grasping Vines on Hit",
-        "regex": "grasp",
+        "id": 940059,
+        "name": "Monsters have +#% Critical Damage Bonus",
+        "text": "Monsters have +#% Critical Damage Bonus",
+        "regex": "bonus",
         "avoidable": true
       },
       {
@@ -486,34 +201,6 @@ const POE2_AFFIXES = [
         "name": "Monsters take #% reduced Extra Damage from Critical Hits",
         "text": "Monsters take #% reduced Extra Damage from Critical Hits",
         "regex": "reduc",
-        "avoidable": true
-      },
-      {
-        "id": 940069,
-        "name": "Natural Rare Monsters in Area Eat the Souls of slain Monsters in their Presence",
-        "text": "Natural Rare Monsters in Area Eat the Souls of slain Monsters in their Presence",
-        "regex": "eat t",
-        "avoidable": true
-      },
-      {
-        "id": 940070,
-        "name": "Natural Rare Monsters in Area have # extra Abyssal Modifiers",
-        "text": "Natural Rare Monsters in Area have # extra Abyssal Modifiers",
-        "regex": "a hav",
-        "avoidable": true
-      },
-      {
-        "id": 940071,
-        "name": "Players and their Minions deal no damage for 3 out of every 10 seconds",
-        "text": "Players and their Minions deal no damage for 3 out of every 10 seconds",
-        "regex": "and t",
-        "avoidable": true
-      },
-      {
-        "id": 940072,
-        "name": "Players are Marked for Death for # seconds after killing a Rare or Unique monster",
-        "text": "Players are Marked for Death for # seconds after killing a Rare or Unique monster",
-        "regex": "marke",
         "avoidable": true
       },
       {
@@ -539,44 +226,23 @@ const POE2_AFFIXES = [
       },
       {
         "id": 940076,
-        "name": "Players gain #% increased Flask Charges",
-        "text": "Players gain #% increased Flask Charges",
+        "name": "Players gain #% reduced Flask Charges",
+        "text": "Players gain #% reduced Flask Charges",
         "regex": "flask",
         "avoidable": true
       },
       {
         "id": 940077,
-        "name": "Players have #% more Cooldown Recovery Rate",
-        "text": "Players have #% more Cooldown Recovery Rate",
+        "name": "Players have #% less Cooldown Recovery Rate",
+        "text": "Players have #% less Cooldown Recovery Rate",
         "regex": "coold",
         "avoidable": true
       },
       {
-        "id": 940078,
-        "name": "Players have #% more Movement and Skill Speed for each time they've used a Skill Recently",
-        "text": "Players have #% more Movement and Skill Speed for each time they've used a Skill Recently",
-        "regex": "and s",
-        "avoidable": true
-      },
-      {
         "id": 940079,
-        "name": "Players have #% more Recovery Rate of Life and Energy Shield",
-        "text": "Players have #% more Recovery Rate of Life and Energy Shield",
+        "name": "Players have #% less Recovery Rate of Life and Energy Shield",
+        "text": "Players have #% less Recovery Rate of Life and Energy Shield",
         "regex": "of li",
-        "avoidable": true
-      },
-      {
-        "id": 940080,
-        "name": "Players steal the Eaten Souls of Slain Rare Monsters in Area",
-        "text": "Players steal the Eaten Souls of Slain Rare Monsters in Area",
-        "regex": "the e",
-        "avoidable": true
-      },
-      {
-        "id": 940081,
-        "name": "Rare Monsters have # additional Modifiers",
-        "text": "Rare Monsters have # additional Modifiers",
-        "regex": "nal mo",
         "avoidable": true
       }
     ]
@@ -603,6 +269,13 @@ const POE2_AFFIXES = [
         "name": "#% chance for an extra packs of Monsters around Vaal Beacons in Map",
         "text": "#% chance for an extra packs of Monsters around Vaal Beacons in Map",
         "regex": "an ex",
+        "avoidable": true
+      },
+      {
+        "id": 941109,
+        "name": "#% chance to add a Vaal Beacon Unique Monster to the Map",
+        "text": "#% chance to add a Vaal Beacon Unique Monster to the Map",
+        "regex": "vaal beacon unique",
         "avoidable": true
       },
       {
@@ -641,13 +314,6 @@ const POE2_AFFIXES = [
         "avoidable": true
       },
       {
-        "id": 941008,
-        "name": "#% increased Effect of Expedition Remnants in Map",
-        "text": "#% increased Effect of Expedition Remnants in Map",
-        "regex": "ect o",
-        "avoidable": true
-      },
-      {
         "id": 941009,
         "name": "#% increased Effectiveness of Rare Breach Monsters in Map",
         "text": "#% increased Effectiveness of Rare Breach Monsters in Map",
@@ -659,13 +325,6 @@ const POE2_AFFIXES = [
         "name": "#% increased Expedition Explosive Area of Effect in Map",
         "text": "#% increased Expedition Explosive Area of Effect in Map",
         "regex": "of ef",
-        "avoidable": true
-      },
-      {
-        "id": 941011,
-        "name": "#% increased Expedition Explosive Placement Range in Map",
-        "text": "#% increased Expedition Explosive Placement Range in Map",
-        "regex": "range",
         "avoidable": true
       },
       {
@@ -684,16 +343,9 @@ const POE2_AFFIXES = [
       },
       {
         "id": 941014,
-        "name": "#% increased Gold found in Map (Gold Piles)",
-        "text": "#% increased Gold found in Map (Gold Piles)",
-        "regex": "piles",
-        "avoidable": true
-      },
-      {
-        "id": 941015,
-        "name": "#% increased number of Rare Expedition Monsters in Map",
-        "text": "#% increased number of Rare Expedition Monsters in Map",
-        "regex": "are e",
+        "name": "#% increased Gold found in Map",
+        "text": "#% increased Gold found in Map",
+        "regex": "gold found",
         "avoidable": true
       },
       {
@@ -708,20 +360,6 @@ const POE2_AFFIXES = [
         "name": "#% increased Pack Size in Map",
         "text": "#% increased Pack Size in Map",
         "regex": "ize i",
-        "avoidable": true
-      },
-      {
-        "id": 941018,
-        "name": "#% increased Quantity of Breach Splinters dropped by Breach Monsters in Map",
-        "text": "#% increased Quantity of Breach Splinters dropped by Breach Monsters in Map",
-        "regex": "of br",
-        "avoidable": true
-      },
-      {
-        "id": 941019,
-        "name": "#% increased quantity of Expedition Artifacts dropped by Monsters in Map",
-        "text": "#% increased quantity of Expedition Artifacts dropped by Monsters in Map",
-        "regex": "artif",
         "avoidable": true
       },
       {
@@ -743,13 +381,6 @@ const POE2_AFFIXES = [
         "name": "#% increased Quantity of Items dropped by Map Bosses",
         "text": "#% increased Quantity of Items dropped by Map Bosses",
         "regex": "tity of items d",
-        "avoidable": true
-      },
-      {
-        "id": 941023,
-        "name": "#% increased Quantity of Items found in Map",
-        "text": "#% increased Quantity of Items found in Map",
-        "regex": "tity of items f",
         "avoidable": true
       },
       {
@@ -802,10 +433,10 @@ const POE2_AFFIXES = [
         "avoidable": true
       },
       {
-        "id": 941031,
-        "name": "Abyssal Monsters in Map have increased Difficulty and Reward for each closed Pit",
-        "text": "Abyssal Monsters in Map have increased Difficulty and Reward for each closed Pit",
-        "regex": "diffi",
+        "id": 941110,
+        "name": "Abyssal Monsters have #% increased Effectiveness for each closed Pit, up to 100%",
+        "text": "Abyssal Monsters have #% increased Effectiveness for each closed Pit, up to 100%",
+        "regex": "closed pit",
         "avoidable": true
       },
       {
@@ -858,24 +489,10 @@ const POE2_AFFIXES = [
         "avoidable": true
       },
       {
-        "id": 941039,
-        "name": "Breaches in Map contain # additional Clasped Hand",
-        "text": "Breaches in Map contain # additional Clasped Hand",
-        "regex": "clasp",
-        "avoidable": true
-      },
-      {
-        "id": 941040,
-        "name": "Breaches in Map open and close #% faster",
-        "text": "Breaches in Map open and close #% faster",
-        "regex": "map o",
-        "avoidable": true
-      },
-      {
-        "id": 941041,
-        "name": "Breaches in Map spawn an additional Rare Monster +1",
-        "text": "Breaches in Map spawn an additional Rare Monster +1",
-        "regex": "awn a",
+        "id": 941111,
+        "name": "Breaches in Map have #% increased Pack Size",
+        "text": "Breaches in Map have #% increased Pack Size",
+        "regex": "breaches in map have",
         "avoidable": true
       },
       {
@@ -894,16 +511,9 @@ const POE2_AFFIXES = [
       },
       {
         "id": 941044,
-        "name": "Deferring Favours at Ritual Altars in Map costs #% increased Tribute",
-        "text": "Deferring Favours at Ritual Altars in Map costs #% increased Tribute",
+        "name": "Deferring Favours at Ritual Altars in Map costs #% reduced Tribute",
+        "text": "Deferring Favours at Ritual Altars in Map costs #% reduced Tribute",
         "regex": "ferri",
-        "avoidable": true
-      },
-      {
-        "id": 941045,
-        "name": "Delirious Monsters Killed in Map provide #% increased Reward Progress",
-        "text": "Delirious Monsters Killed in Map provide #% increased Reward Progress",
-        "regex": "kille",
         "avoidable": true
       },
       {
@@ -922,8 +532,8 @@ const POE2_AFFIXES = [
       },
       {
         "id": 941048,
-        "name": "Delirium Fog in Map dissipates #% faster",
-        "text": "Delirium Fog in Map dissipates #% faster",
+        "name": "Delirium Fog in Map dissipates #% slower",
+        "text": "Delirium Fog in Map dissipates #% slower",
         "regex": "map d",
         "avoidable": true
       },
@@ -963,24 +573,24 @@ const POE2_AFFIXES = [
         "avoidable": true
       },
       {
-        "id": 941054,
-        "name": "Expedition Monsters in your Maps spawn with half of their Life missing",
-        "text": "Expedition Monsters in your Maps spawn with half of their Life missing",
-        "regex": "their",
-        "avoidable": true
-      },
-      {
         "id": 941055,
-        "name": "Expeditions contain 1 Additional Boss encased in ice in Map",
-        "text": "Expeditions contain 1 Additional Boss encased in ice in Map",
+        "name": "Expeditions contain # Additional Boss encased in ice in Map",
+        "text": "Expeditions contain # Additional Boss encased in ice in Map",
         "regex": "encas",
         "avoidable": true
       },
       {
         "id": 941056,
-        "name": "Expeditions contain 1 Additional Verisium Sentry in Map",
-        "text": "Expeditions contain 1 Additional Verisium Sentry in Map",
+        "name": "Expeditions contain # Additional Verisium Sentries in Map",
+        "text": "Expeditions contain # Additional Verisium Sentries in Map",
         "regex": "sentr",
+        "avoidable": true
+      },
+      {
+        "id": 941058,
+        "name": "Expeditions contain # Vaal Relic in Map",
+        "text": "Expeditions contain # Vaal Relic in Map",
+        "regex": "relic",
         "avoidable": true
       },
       {
@@ -991,24 +601,10 @@ const POE2_AFFIXES = [
         "avoidable": true
       },
       {
-        "id": 941058,
-        "name": "Expeditions contain 1 Vaal Relic in Map",
-        "text": "Expeditions contain 1 Vaal Relic in Map",
-        "regex": "relic",
-        "avoidable": true
-      },
-      {
         "id": 941059,
         "name": "Expeditions have +#% Surpassing chance to Duplicate Runic Monsters in Map",
         "text": "Expeditions have +#% Surpassing chance to Duplicate Runic Monsters in Map",
         "regex": "to du",
-        "avoidable": true
-      },
-      {
-        "id": 941060,
-        "name": "Expeditions in Map have # Remnant",
-        "text": "Expeditions in Map have # Remnant",
-        "regex": "ions i",
         "avoidable": true
       },
       {
@@ -1068,13 +664,6 @@ const POE2_AFFIXES = [
         "avoidable": true
       },
       {
-        "id": 941069,
-        "name": "Map Boss has +#% chance to drop a Waystone of the current tier or higher",
-        "text": "Map Boss has +#% chance to drop a Waystone of the current tier or higher",
-        "regex": "a way",
-        "avoidable": true
-      },
-      {
         "id": 941070,
         "name": "Map Bosses are Hunted by Azmeri Spirits",
         "text": "Map Bosses are Hunted by Azmeri Spirits",
@@ -1096,6 +685,20 @@ const POE2_AFFIXES = [
         "avoidable": true
       },
       {
+        "id": 941112,
+        "name": "Map contains # additional Azmeri Spirit",
+        "text": "Map contains # additional Azmeri Spirit",
+        "regex": "additional azmeri",
+        "avoidable": true
+      },
+      {
+        "id": 941077,
+        "name": "Map contains # additional Rare Chests",
+        "text": "Map contains # additional Rare Chests",
+        "regex": "re ch",
+        "avoidable": true
+      },
+      {
         "id": 941073,
         "name": "Map contains #% increased number of Runic Monster Markers",
         "text": "Map contains #% increased number of Runic Monster Markers",
@@ -1110,13 +713,6 @@ const POE2_AFFIXES = [
         "avoidable": true
       },
       {
-        "id": 941075,
-        "name": "Map contains an additional Azmeri Spirit",
-        "text": "Map contains an additional Azmeri Spirit",
-        "regex": "s an additional az",
-        "avoidable": true
-      },
-      {
         "id": 941076,
         "name": "Map contains an additional Essence",
         "text": "Map contains an additional Essence",
@@ -1124,24 +720,10 @@ const POE2_AFFIXES = [
         "avoidable": true
       },
       {
-        "id": 941077,
-        "name": "Map contains an additional Rare Chest",
-        "text": "Map contains an additional Rare Chest",
-        "regex": "re ch",
-        "avoidable": true
-      },
-      {
         "id": 941078,
         "name": "Map contains an additional Shrine",
         "text": "Map contains an additional Shrine",
         "regex": "s an additional sh",
-        "avoidable": true
-      },
-      {
-        "id": 941079,
-        "name": "Map contains an additional Strongbox",
-        "text": "Map contains an additional Strongbox",
-        "regex": "s an additional st",
         "avoidable": true
       },
       {
@@ -1159,24 +741,10 @@ const POE2_AFFIXES = [
         "avoidable": true
       },
       {
-        "id": 941082,
-        "name": "Map has #% chance to contain an additional Breach",
-        "text": "Map has #% chance to contain an additional Breach",
-        "regex": "o contain an",
-        "avoidable": true
-      },
-      {
         "id": 941083,
         "name": "Map has #% chance to contain four additional Abysses",
         "text": "Map has #% chance to contain four additional Abysses",
         "regex": "ain f",
-        "avoidable": true
-      },
-      {
-        "id": 941084,
-        "name": "Map has #% chance to contain three additional Breaches",
-        "text": "Map has #% chance to contain three additional Breaches",
-        "regex": "three",
         "avoidable": true
       },
       {
@@ -1222,6 +790,13 @@ const POE2_AFFIXES = [
         "avoidable": true
       },
       {
+        "id": 941113,
+        "name": "Map has #% increased Magic Monsters",
+        "text": "Map has #% increased Magic Monsters",
+        "regex": "magic monsters",
+        "avoidable": true
+      },
+      {
         "id": 941091,
         "name": "Map has #% increased Monster Rarity",
         "text": "Map has #% increased Monster Rarity",
@@ -1243,6 +818,20 @@ const POE2_AFFIXES = [
         "avoidable": true
       },
       {
+        "id": 941114,
+        "name": "Monsters from Verisium Remnants drop #% increased Verisium",
+        "text": "Monsters from Verisium Remnants drop #% increased Verisium",
+        "regex": "remnants drop",
+        "avoidable": true
+      },
+      {
+        "id": 941115,
+        "name": "Monsters have #% increased Effectiveness",
+        "text": "Monsters have #% increased Effectiveness",
+        "regex": "effectiven",
+        "avoidable": true
+      },
+      {
         "id": 941094,
         "name": "Monsters Sacrificed at Ritual Altars in Map grant #% increased Tribute",
         "text": "Monsters Sacrificed at Ritual Altars in Map grant #% increased Tribute",
@@ -1250,16 +839,9 @@ const POE2_AFFIXES = [
         "avoidable": true
       },
       {
-        "id": 941095,
-        "name": "Rare Monsters in Map have a #% Surpassing chance to have an additional Modifier",
-        "text": "Rare Monsters in Map have a #% Surpassing chance to have an additional Modifier",
-        "regex": "e to h",
-        "avoidable": true
-      },
-      {
         "id": 941096,
-        "name": "Rerolling Favours at Ritual Altars in Map costs #% increased Tribute",
-        "text": "Rerolling Favours at Ritual Altars in Map costs #% increased Tribute",
+        "name": "Rerolling Favours at Ritual Altars in Map costs #% reduced Tribute",
+        "text": "Rerolling Favours at Ritual Altars in Map costs #% reduced Tribute",
         "regex": "ling favours at",
         "avoidable": true
       },
@@ -1292,16 +874,9 @@ const POE2_AFFIXES = [
         "avoidable": true
       },
       {
-        "id": 941101,
-        "name": "Runic Monsters in your Maps are Duplicated",
-        "text": "Runic Monsters in your Maps are Duplicated",
-        "regex": "are d",
-        "avoidable": true
-      },
-      {
         "id": 941102,
-        "name": "Slaying Rare Monsters in Map pauses the Delirium Mirror Timer for 1 second",
-        "text": "Slaying Rare Monsters in Map pauses the Delirium Mirror Timer for 1 second",
+        "name": "Slaying Rare Monsters in Map pauses the Delirium Mirror Timer for # seconds",
+        "text": "Slaying Rare Monsters in Map pauses the Delirium Mirror Timer for # seconds",
         "regex": "slayi",
         "avoidable": true
       },
@@ -1313,6 +888,13 @@ const POE2_AFFIXES = [
         "avoidable": true
       },
       {
+        "id": 941116,
+        "name": "Unique Monsters have # additional Rare Modifier",
+        "text": "Unique Monsters have # additional Rare Modifier",
+        "regex": "unique monsters have",
+        "avoidable": true
+      },
+      {
         "id": 941104,
         "name": "Unstable Breaches in Map have #% increased chance to contain Vruun, Marshal of Xesht",
         "text": "Unstable Breaches in Map have #% increased chance to contain Vruun, Marshal of Xesht",
@@ -1321,8 +903,8 @@ const POE2_AFFIXES = [
       },
       {
         "id": 941105,
-        "name": "Unstable Breaches in Map spawn an additional Rare Monster when Stabilised",
-        "text": "Unstable Breaches in Map spawn an additional Rare Monster when Stabilised",
+        "name": "Unstable Breaches in Map spawn # additional Rare Monsters when Stabilised",
+        "text": "Unstable Breaches in Map spawn # additional Rare Monsters when Stabilised",
         "regex": "stabi",
         "avoidable": true
       },
@@ -1350,4 +932,5 @@ const POE2_AFFIXES = [
     ]
   }
 ];
+
 export default POE2_AFFIXES;

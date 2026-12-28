@@ -1,10 +1,20 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1310 (2026-12-28)
+**Status:** current as of 1.0.1311 (2026-12-28)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1311 highlights (2026-12-28)
+
+- **Unidentified unique listing actions fixed:** the per-listing **Open in Trade** and **Open in browser** buttons now keep the unique chosen in the unidentified chooser (for example Pale Sovereign's Demand) instead of reducing the search to every Diamond. The row payload carries the chosen name and unresolved-market flag, and the generated query restricts `identified` to false while retaining the base type. Identified listing actions still use each listing's own item.
+- **Price Check — real rolls stay visible beside DPS totals:** PoE2 weapons no longer hide contributing explicit affixes behind a derived Phys./Ele./Total DPS row. The Flaring Tyrant Blade of Legend report now shows **Adds 38(34-51) to 84(58-86) Physical Damage** as its own T1 explicit row. Whenever a default-enabled DPS total depends on printed affixes, those contributing rolls are ticked too: the default query contains both `weapon.pdps` (`min:213`) and `explicit.stat_1940865751` (`min:61`), plus the other real suffix rolls — never just the aggregate. Players can untick or edit either side.
+- **Farming Plans gets real multi-tablet support:** replace the single tablet type/count with one to four tablet slots. Each slot stores its own type and separate mandatory/optional modifier lists, shows in the public plan details, survives save/share/load, and has its own Trade and Regex actions. Legacy plans with a count are migrated into separate entries; no data is discarded.
+- **Waystone Trade picker rebuilt from live listings:** GGG's stat index still contains old map modifiers that no current Waystone rolls. Of the old 82-entry picker, 48 were retired and returned zero live listings; the picker now offers only the **34 explicit modifiers** confirmed on current Waystones. Each uses its current official stat id and actual wording, distinguishes numeric rolls from fixed/presence effects, and handles negative rolls (maximum Player Resistances and cooldown recovery use `max:-1`). The query now targets the `map.waystone` category.
+- **Waystone Endgame Filters and NOT/Avoid:** a new **+ Add filter** button adds the live GGG Endgame Filters — Waystone Packsize, Monster Effectiveness, Waystone IIR, Monster Rarity, Waystone Revives and Waystone Drop Chance — with editable Min/Max bounds. **+ Add NOT** puts chosen explicit Waystone mods into a GGG `not` stat group, while normal **+ Add** mods stay in the AND group. Waystone tier and the corrupted checkbox are also carried into the query. Plans with only endgame filters still open a search, and the old explicit-stat Packsize/IIR etc. entries are no longer offered.
+- **Tablet modifiers re-audited too:** 150 live Precursor Tablets plus targeted probes replaced the old 109-entry picker with **97 current unique modifiers**. The eight new live modifiers were added (for example `Monsters have #% increased Effectiveness`, Verisium drop, Vaal Beacon unique, Breach Pack Size and Magic Monsters), while 20 retired entries were removed. Current Tablet wording and numeric/presence/negative-roll semantics are used for queries; for example `Map contains # additional Rare Chests` and the three negative Delirium/Ritual Tribute penalties now send the correct value direction.
+- **Atlas search reaches multi-choice option text:** searching an option name or effect such as **Renowned Weapons**, **Unique Jewellery**, or **Rogue Exiles** finds and highlights the owning choice node (for example Legendary Duels), and the result explains which option matched. Hidden nodes with unlock text are supported in the data model and would be searchable with their unlock requirement; the bundled 281-node snapshot contains no hidden entries. Existing name/base-stat/subtree search still works.
 
 ## 1.0.1310 highlights (2026-12-28)
 

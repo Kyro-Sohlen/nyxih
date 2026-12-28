@@ -2376,6 +2376,8 @@ async function listingSearchQuery(listing, { league, cacheDir, game = 'poe1' } =
     rarity: listing.rarity || 'rare',
     baseType: listing.baseType || listing.typeLine,
     name: listing.name || '',
+    unidentified: Boolean(listing.unidentified),
+    uniqueNameKnown: Boolean(listing.uniqueNameKnown),
     tradeBase: listing.baseType || listing.typeLine,
     game
   };
@@ -2395,6 +2397,9 @@ async function listingSearchQuery(listing, { league, cacheDir, game = 'poe1' } =
     stats: [{ type: 'and', filters }]
   };
   if (item.rarity === 'unique' && item.name) query.name = item.name;
+  if (item.unidentified) {
+    query.filters = { misc_filters: { filters: { identified: { option: 'false' } } } };
+  }
   if (!query.type) throw new Error('This listing has no base type to search.');
   return { query, sort: { price: 'asc' }, item, league, game };
 }
@@ -7717,79 +7722,10 @@ async function priceCheck({
     resolutions: propertyResolutions,
     excludedMods: excludedPropertyMods
   });
-  // Identified uniques now gain property rows too, but their existing visible
-  // modifiers must stay available; do not consume those raw rows for uniques.
-  if (game === 'poe2' && propertyRows.length && item.rarity !== 'unique') {
-    const propertyIds = new Set(propertyRows.map((row) => row.id));
-    const refsFor = (objects) =>
-      new Set(
-        objects
-          .flatMap((object) => [...object.flat, ...object.incr])
-          .map(ee2Poe2PropertyRef)
-      );
-    const armourRefs = refsFor(Object.values(EE2_ARMOUR_PROPERTY_REFS));
-    const weaponRefs = refsFor([
-      {
-        flat: [
-          ...EE2_WEAPON_PROPERTY_REFS.physFlat,
-          ...EE2_WEAPON_PROPERTY_REFS.fireFlat,
-          ...EE2_WEAPON_PROPERTY_REFS.coldFlat,
-          ...EE2_WEAPON_PROPERTY_REFS.lightningFlat,
-          ...EE2_WEAPON_PROPERTY_REFS.critFlat
-        ],
-        incr: [
-          ...EE2_WEAPON_PROPERTY_REFS.physIncr,
-          ...EE2_WEAPON_PROPERTY_REFS.attackSpeed,
-          ...EE2_WEAPON_PROPERTY_REFS.spiritIncr
-        ]
-      }
-    ]);
-    const consumed = new Set();
-    if ([...propertyIds].some((id) => /^armour\.(?:ar|ev|es|ward|block)$/.test(id))) {
-      for (const ref of armourRefs) consumed.add(ref);
-    }
-    if ([...propertyIds].some((id) => /^weapon\./.test(id) || id === 'armour.spirit')) {
-      for (const ref of weaponRefs) consumed.add(ref);
-    }
-    // Nyxih exception: keep each added elemental damage type visible beside
-    // the combined Elemental DPS property. Exiled Exchange removes these too.
-    for (const ref of [
-      ...EE2_WEAPON_PROPERTY_REFS.fireFlat,
-      ...EE2_WEAPON_PROPERTY_REFS.coldFlat,
-      ...EE2_WEAPON_PROPERTY_REFS.lightningFlat
-    ]) {
-      consumed.delete(ee2Poe2PropertyRef(ref));
-    }
-    if (consumed.size) {
-      const usesConsumedStats = (group) => {
-        // Real socketed rune/soul-core rows drive these properties too, so
-        // keep them visible and individually toggleable for rare/magic items.
-        // The property rows then subtract an unticked rune's contribution.
-        if (
-          group.rune ||
-          (group.mods || []).some(
-            (mod) =>
-              mod.type === 'rune' ||
-              mod.label === 'rune' ||
-              String(mod.matrix?.domain || '') === 'rune'
-          )
-        ) {
-          return false;
-        }
-        // A hybrid affix's increased-defence line is only one half of the
-        // modifier (for example Maestro's: Evasion/Energy Shield + maximum
-        // Life). Keep it as an explicit stat row; hiding it because its
-        // values feed the defence property would reduce the search to Life.
-        if (isHybridExplicitGroup(group)) return false;
-        if (group.pseudo) {
-          return (group.mods || []).length > 0 &&
-            group.mods.every((mod) => consumed.has(ee2Poe2PropertyRef(mod.text)));
-        }
-        return consumed.has(ee2Poe2PropertyRef(group.text));
-      };
-      grouped = grouped.filter((group) => !usesConsumedStats(group));
-    }
-  }
+  // Every actual affix stays visible beside the property rows it feeds.
+  // DPS/defence totals are aggregates and must never hide the real roll the
+  // player needs to search (for example a T1 "Adds # to # Physical Damage"
+  // prefix must remain an individually enable-able row beside Phys. DPS).
   const heistGroups = blueprintGroups(item);
   grouped.push(...heistGroups);
   const logbookGroups = game === 'poe1' ? poe1LogbookGroups(item, stats) : [];
@@ -8038,6 +7974,26 @@ async function priceCheck({
   );
   if (charmSlotKeys.size) {
     defaultIds = [...new Set([...defaultIds, ...charmSlotKeys])];
+  }
+  // DPS totals are derived. When one is ticked by default, also tick every
+  // printed affix that feeds it so the initial query combines the total with
+  // its real rolls instead of constraining only the DPS sum.
+  if (game === 'poe2' && enabledIds === undefined && baseMode !== true) {
+    const enabledProperties = new Set(propertyRows.filter((row) => row.enabled).map((row) => row.id));
+    if (['weapon.dps', 'weapon.pdps', 'weapon.edps'].some((id) => enabledProperties.has(id))) {
+      const dpsRefs = new Set([
+        ...EE2_WEAPON_PROPERTY_REFS.physFlat,
+        ...EE2_WEAPON_PROPERTY_REFS.physIncr,
+        ...EE2_WEAPON_PROPERTY_REFS.attackSpeed,
+        ...EE2_WEAPON_PROPERTY_REFS.fireFlat,
+        ...EE2_WEAPON_PROPERTY_REFS.coldFlat,
+        ...EE2_WEAPON_PROPERTY_REFS.lightningFlat
+      ].map(ee2Poe2PropertyRef));
+      const contributors = grouped
+        .filter((group) => !group.pseudo && (group.mods || []).length && dpsRefs.has(ee2Poe2PropertyRef(group.text)))
+        .map(groupKey);
+      defaultIds = [...new Set([...defaultIds, ...contributors])];
+    }
   }
   const active = grouped.filter((group) => defaultIds.includes(groupKey(group)));
   // Endgame implicits that GGG does not index as stats (tablet mechanic/uses,

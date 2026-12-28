@@ -12529,7 +12529,7 @@ let priceTrapOk = false;
       atlasUiDetails.waystoneModAdded = atlasWaystoneModAdded;
       await wait(300);
       const atlasStyles = await atlasEval(`(() => {
-        const way = document.querySelector('.atlas-mod-head .atlas-mod-heading');
+        const way = [...document.querySelectorAll('.atlas-mod-head .atlas-mod-heading')].find((node) => node.textContent.trim() === 'Waystone mods');
         const tablet = document.querySelector('.atlas-section-break > .atlas-mod-heading');
         const ws = way ? getComputedStyle(way) : null;
         const ts = tablet ? getComputedStyle(tablet) : null;
@@ -12564,6 +12564,52 @@ let priceTrapOk = false;
         };
       })()`);
       atlasUiDetails.styles = atlasStyles;
+      await atlasEval("document.getElementById('atlas-tablet-add').click(); true");
+      const atlasTabletAdded = await smokeWaitFor(
+        () => atlasEval("document.querySelectorAll('#atlas-tablet-tabs [data-atlas-tablet-index]').length === 2 && document.querySelector('#atlas-tablet-tabs .is-active')?.dataset.atlasTabletIndex === '1'"),
+        3000
+      );
+      await atlasEval("document.querySelector('[data-atlas-add-mod=\"tabletMust\"]')?.click(); true");
+      const atlasTabletPickerOpen = await smokeWaitFor(
+        () => atlasEval("!document.getElementById('atlas-picker-backdrop')?.hidden"),
+        2000
+      );
+      if (atlasTabletPickerOpen) await atlasEval("document.querySelector('#atlas-picker-options .atlas-picker-option')?.click(); true");
+      const atlasTabletModAdded = await smokeWaitFor(
+        () => atlasEval("document.querySelectorAll('#atlas-tablet-must .atlas-mod-chip').length === 1"),
+        3000
+      );
+      await atlasEval("document.querySelector('#atlas-tablet-tabs [data-atlas-tablet-index=\"0\"]')?.click(); true");
+      const atlasTabletOneSeparate = await smokeWaitFor(
+        () => atlasEval("document.querySelector('#atlas-tablet-tabs .is-active')?.dataset.atlasTabletIndex === '0' && document.querySelectorAll('#atlas-tablet-must .atlas-mod-chip').length === 0"),
+        3000
+      );
+      await atlasEval("document.querySelector('#atlas-tablet-tabs [data-atlas-tablet-index=\"1\"]')?.click(); true");
+      const atlasTabletTwoSeparate = await smokeWaitFor(
+        () => atlasEval("document.querySelector('#atlas-tablet-tabs .is-active')?.dataset.atlasTabletIndex === '1' && document.querySelectorAll('#atlas-tablet-must .atlas-mod-chip').length === 1"),
+        3000
+      );
+      const atlasTabletPersisted = await smokeWaitFor(() => {
+        const active = readActiveAtlas();
+        return Boolean(active?.setup?.tablets?.length === 2 && active.setup.tablets[0].must.length === 0 && active.setup.tablets[1].must.length === 1);
+      }, 3000);
+      const atlasMultiTabletOk = Boolean(atlasTabletAdded && atlasTabletModAdded && atlasTabletOneSeparate && atlasTabletTwoSeparate && atlasTabletPersisted);
+      atlasUiDetails.multiTablet = { atlasTabletAdded, atlasTabletModAdded, atlasTabletOneSeparate, atlasTabletTwoSeparate, atlasTabletPersisted };
+      await atlasEval("document.getElementById('atlas-waystone-filter-add').click(); true");
+      const atlasEndgamePickerOpen = await smokeWaitFor(() => atlasEval("!document.getElementById('atlas-picker-backdrop')?.hidden && document.querySelectorAll('#atlas-picker-options .atlas-picker-option').length === 6"), 2500);
+      if (atlasEndgamePickerOpen) await atlasEval("document.querySelector('#atlas-picker-options .atlas-picker-option')?.click(); true");
+      const atlasEndgameAdded = await smokeWaitFor(() => atlasEval("document.querySelectorAll('#atlas-waystone-filters .atlas-endgame-row').length === 1 && document.querySelector('#atlas-waystone-filters input[data-atlas-waystone-filter-field=\"min\"]')?.value === '1'"), 3000);
+      await atlasEval("(() => { const input = document.querySelector('#atlas-waystone-filters input[data-atlas-waystone-filter-field=\"min\"]'); if (!input) return false; input.value = '30'; input.dispatchEvent(new Event('change', { bubbles: true })); return true; })()");
+      const atlasEndgameValue = await smokeWaitFor(() => {
+        const active = readActiveAtlas();
+        return active?.setup?.waystoneFilters?.length === 1 && active.setup.waystoneFilters[0].min === 30 && active.setup.waystoneFilters[0].max === null;
+      }, 3000);
+      await atlasEval("document.querySelector('[data-atlas-add-mod=\"waystoneAvoid\"]')?.click(); true");
+      const atlasAvoidPickerOpen = await smokeWaitFor(() => atlasEval("!document.getElementById('atlas-picker-backdrop')?.hidden"), 2000);
+      if (atlasAvoidPickerOpen) await atlasEval("document.querySelector('#atlas-picker-options .atlas-picker-option')?.click(); true");
+      const atlasAvoidAdded = await smokeWaitFor(() => atlasEval("document.querySelectorAll('#atlas-waystone-avoid .atlas-mod-chip').length === 1"), 3000);
+      const atlasEndgameUiOk = Boolean(atlasEndgamePickerOpen && atlasEndgameAdded && atlasEndgameValue && atlasAvoidPickerOpen && atlasAvoidAdded);
+      atlasUiDetails.endgame = { atlasEndgamePickerOpen, atlasEndgameAdded, atlasEndgameValue, atlasAvoidPickerOpen, atlasAvoidAdded };
       const buttonsShaped =
         atlasStyles.buttons.length >= 7 &&
         atlasStyles.buttons.every(
@@ -12581,8 +12627,10 @@ let priceTrapOk = false;
           loadedB &&
           savedB2 &&
           atlasWaystoneModAdded &&
+          atlasMultiTabletOk &&
+          atlasEndgameUiOk &&
           activeWaystoneActions &&
-          atlasStyles.tabletText === 'Tablet mods' &&
+          atlasStyles.tabletText === 'Tablets' &&
           atlasStyles.wayText === 'Waystone mods' &&
           atlasStyles.tabletTransform === 'uppercase' &&
           atlasStyles.wayLines === 1 &&

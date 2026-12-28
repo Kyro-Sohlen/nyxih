@@ -1,9 +1,10 @@
-import { buildGraph, cleanPlan, emptyPlan, allocatedSet, spent, spentByTree, toggleNode, setChoice, shareEncode, shareDecode, searchNodes, pathTo, SUBTREES } from './atlas-core.js';
+import { buildGraph, cleanPlan, emptyPlan, allocatedSet, spent, spentByTree, toggleNode, setChoice, shareEncode, shareDecode, searchNodes, searchNodeHits, pathTo, SUBTREES } from './atlas-core.js';
 import { enhanceSelects } from './select-menu.js';
 import { TABLET_TYPES } from './regex-core.js';
 import POE2_AFFIXES from './regex-affixes-poe2.js';
-import { MODIFIER_TRADE_STATS } from './atlas-modifier-trade.js';
 import { sortPublicPlans, publicPlanFacts, publicPlanNodeGroups } from './atlas-public-core.js';
+import { normalizeSetup, normalizeTablets, emptyTablet, tabletIsConfigured, MAX_TABLETS, WAYSTONE_ENDGAME_FILTERS, waystoneFilterIsActive } from './atlas-setup.js';
+import { atlasBuildMods as buildAtlasMods, buildAtlasGroupQuery } from './atlas-trade-core.js';
 
 const $ = (id) => document.getElementById(id);
 const isViewer = new URLSearchParams(location.search).get('viewer') === '1';
@@ -36,6 +37,7 @@ let mastersCatalog = null, pickerKind = '';
 let view = { x: 0, y: 0, zoom: 1 }, selected = null, hover = null, undo = [], redo = [], dirtyTimer = null, toastTimer = null;
 let drag = null;
 let searchMatchSet = new Set();
+let activeTabletIndex = 0;
 const publicState = { sort: 'new', query: '', items: [], total: 0, selectedId: '', linked: false, loading: false, error: '', sequence: 0, votingId: '', searchTimer: null };
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -43,7 +45,19 @@ const kindOf = (n) => n.keystone ? 'Keystone' : n.notable ? 'Notable' : n.atlasR
 const subtreeLabel = (s) => s === 'General' ? 'Core Atlas' : s;
 const planCost = () => spent(graph, current);
 const lines = (v) => String(v || '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
-const setupOf = (p = current) => ({ master: '', masterPassives: [], waystoneTier: null, waystoneMinMods: null, waystoneCorrupted: false, waystoneRolls: [], tabletType: '', tabletCount: 0, tabletMust: [], tabletOptional: [], ...(p?.setup || {}) });
+const setupOf = (p = current) => normalizeSetup({
+  master: '', masterPassives: [], waystoneTier: null, waystoneMinMods: null,
+  waystoneCorrupted: false, waystoneRolls: [], waystoneAvoid: [], waystoneFilters: [], ...(p?.setup || {})
+});
+const clampTabletIndex = (tablets) => {
+  activeTabletIndex = Math.max(0, Math.min(Math.max(0, tablets.length - 1), Number(activeTabletIndex) || 0));
+  return activeTabletIndex;
+};
+const activeTablet = (s = setupOf()) => s.tablets[clampTabletIndex(s.tablets)];
+const tabletModList = (field, s = setupOf()) => {
+  const tablet = activeTablet(s);
+  return tablet[field === 'tabletMust' ? 'must' : 'optional'] || [];
+};
 function renderMasterSelection() {
   if (isViewer || !current) return;
   const s = setupOf(), names = s.masterPassives || [];
@@ -73,7 +87,8 @@ function renderPoints() {
   const counts = spentByTree(graph, current), s = setupOf(), bits = [];
   if (s.master) bits.push(`Master: ${s.master}`);
   if (s.waystoneTier) bits.push(`T${s.waystoneTier}${s.waystoneCorrupted ? ' corrupted' : ''} waystone`);
-  if (s.tabletType && s.tabletCount) bits.push(`${s.tabletCount}× ${s.tabletType}`);
+  const tablets = s.tablets.filter(tabletIsConfigured);
+  if (tablets.length) bits.push(`Tablets: ${tablets.map((tablet) => tablet.type ? tablet.type.replace(/ Tablet$/i, '') : 'custom').join(', ')}`);
   $('atlas-tree-counts').innerHTML = SUBTREES.map((name) => `<span><b>${name === 'General' ? 'Atlas' : name}</b> ${counts[name] || 0}</span>`).join('') + (bits.length ? `<span class="atlas-setup-summary">${bits.map(esc).join(' · ')}</span>` : '');
 }
 function renderPlanSelect() {
@@ -97,63 +112,103 @@ function syncMeta() {
   $('atlas-master').value = s.master || ''; $('atlas-master')._nyxihSync?.();
   renderMasterSelection();
   $('atlas-waystone-tier').value = s.waystoneTier ?? ''; $('atlas-waystone-mods').value = s.waystoneMinMods ?? ''; $('atlas-waystone-corrupted').checked = Boolean(s.waystoneCorrupted);
-  $('atlas-tablet-type').textContent = s.tabletType || 'Choose tablet…'; $('atlas-tablet-count').value = s.tabletCount || '';
+  renderTabletEditor();
   renderSetupLists();
   renderPoints(); renderPlanSelect(); renderResults(); refreshButtons(); $('atlas-tree-title').textContent = (current.name || 'FARMING PLAN').toUpperCase();
 }
+function renderTabletEditor() {
+  const s = setupOf(), tablets = s.tablets;
+  clampTabletIndex(tablets);
+  const active = tablets[activeTabletIndex];
+  $('atlas-tablet-tabs').innerHTML = tablets.map((tablet, index) => `<button type="button" role="tab" aria-selected="${index === activeTabletIndex}" class="atlas-tablet-tab${index === activeTabletIndex ? ' is-active' : ''}${tabletIsConfigured(tablet) ? '' : ' is-empty'}" data-atlas-tablet-index="${index}"><b>Tablet ${index + 1}</b><small>${esc(tablet.type || (tabletIsConfigured(tablet) ? 'Modifiers only' : 'Empty'))}</small></button>`).join('');
+  $('atlas-tablet-total').textContent = `${tablets.length} / ${MAX_TABLETS} placed`;
+  $('atlas-tablet-type').textContent = active.type || 'Choose tablet…';
+  $('atlas-tablet-add').disabled = tablets.length >= MAX_TABLETS;
+  $('atlas-tablet-remove').disabled = tablets.length <= 1;
+}
 function saveSetup(patch) {
-  current.setup = { ...setupOf(), ...patch }; current.updatedAt = new Date().toISOString();
+  current.setup = normalizeSetup({ ...setupOf(), ...patch }); current.updatedAt = new Date().toISOString();
   serverState.plans = serverState.plans.map((p) => p.id === current.id ? current : p);
-  const s = setupOf();
   renderMasterSelection();
-  $('atlas-tablet-type').textContent = s.tabletType || 'Choose tablet…';
+  renderTabletEditor();
   renderSetupLists(); renderPoints(); renderPlanSelect(); void persist();
+}
+function saveActiveTablet(patch) {
+  const s = setupOf();
+  const tablets = s.tablets.map((tablet) => ({ ...tablet, must: [...tablet.must], optional: [...tablet.optional] }));
+  clampTabletIndex(tablets);
+  tablets[activeTabletIndex] = { ...tablets[activeTabletIndex], ...patch };
+  saveSetup({ tablets });
+}
+function renderWaystoneFilters() {
+  const box = $('atlas-waystone-filters'), filters = setupOf().waystoneFilters;
+  $('atlas-waystone-filter-add').disabled = filters.length >= WAYSTONE_ENDGAME_FILTERS.length;
+  if (!filters.length) { box.innerHTML = '<span class="atlas-empty-mods">No endgame filters added</span>'; return; }
+  box.innerHTML = filters.map((filter, index) => {
+    const def = WAYSTONE_ENDGAME_FILTERS.find((entry) => entry.key === filter.key);
+    if (!def) return '';
+    return `<div class="atlas-endgame-row" data-atlas-waystone-filter="${index}"><span class="atlas-endgame-name">${esc(def.label)}</span><label>Min<input type="number" placeholder="Any" data-atlas-waystone-filter-field="min" value="${filter.min ?? ''}" /></label><label>Max<input type="number" placeholder="Any" data-atlas-waystone-filter-field="max" value="${filter.max ?? ''}" /></label><button type="button" class="atlas-endgame-remove" data-atlas-waystone-filter-remove title="Remove endgame filter" aria-label="Remove endgame filter">×</button></div>`;
+  }).join('');
 }
 function renderSetupLists() {
   const s = setupOf();
-  for (const field of ['waystoneRolls', 'tabletMust', 'tabletOptional']) {
-    const box = $({ waystoneRolls: 'atlas-waystone-rolls', tabletMust: 'atlas-tablet-must', tabletOptional: 'atlas-tablet-optional' }[field]); box.innerHTML = '';
-    if (!s[field]?.length) { box.innerHTML = '<span class="atlas-empty-mods">None added yet</span>'; continue; }
-    s[field].forEach((text, index) => {
+  renderWaystoneFilters();
+  for (const field of ['waystoneRolls', 'waystoneAvoid', 'tabletMust', 'tabletOptional']) {
+    const box = $({ waystoneRolls: 'atlas-waystone-rolls', waystoneAvoid: 'atlas-waystone-avoid', tabletMust: 'atlas-tablet-must', tabletOptional: 'atlas-tablet-optional' }[field]); box.innerHTML = '';
+    const list = field === 'waystoneRolls' || field === 'waystoneAvoid' ? (s[field] || []) : tabletModList(field, s);
+    if (!list.length) { box.innerHTML = '<span class="atlas-empty-mods">None added yet</span>'; continue; }
+    list.forEach((text, index) => {
       const chip = document.createElement('span'); chip.className = 'atlas-mod-chip';
-      chip.innerHTML = `<span class="atlas-mod">${esc(text)}</span><button type="button" title="Remove modifier" aria-label="Remove modifier">×</button>`;
-      chip.querySelector('button').addEventListener('click', () => { const next = setupOf()[field].filter((_, i) => i !== index); saveSetup({ [field]: next }); });
+      const trade = field.startsWith('waystone') ? buildAtlasMods('waystone', [text])[0] : buildAtlasMods('tablet', [text])[0];
+      chip.innerHTML = `<span class="atlas-mod">${esc(text)}${trade?.statId ? '' : ' <small class="atlas-mod-unmatched">not on GGG trade</small>'}</span><button type="button" title="Remove modifier" aria-label="Remove modifier">×</button>`;
+      chip.querySelector('button').addEventListener('click', () => {
+        const next = list.filter((_, i) => i !== index);
+        if (field === 'waystoneRolls' || field === 'waystoneAvoid') saveSetup({ [field]: next });
+        else saveActiveTablet(field === 'tabletMust' ? { must: next } : { optional: next });
+      });
       box.appendChild(chip);
     });
   }
   for (const kind of ['waystone', 'tablet']) {
-    const mods = kind === 'waystone' ? (s.waystoneRolls || []) : [...(s.tabletMust || []), ...(s.tabletOptional || [])];
-    for (const button of document.querySelectorAll(`[data-atlas-group-trade="${kind}"], [data-atlas-group-regex="${kind}"]`)) button.disabled = !mods.length;
+    const mods = atlasBuildMods(kind), mapped = mods.filter((mod) => mod.statId);
+    const endgame = kind === 'waystone' && s.waystoneFilters.some(waystoneFilterIsActive);
+    for (const button of document.querySelectorAll(`[data-atlas-group-trade="${kind}"]`)) button.disabled = !mapped.length && !endgame;
+    for (const button of document.querySelectorAll(`[data-atlas-group-regex="${kind}"]`)) button.disabled = !mods.some((mod) => mod.token?.regex);
   }
 }
 function atlasBuildMods(kind) {
-  const s = setupOf(), texts = kind === 'waystone' ? (s.waystoneRolls || []) : [...(s.tabletMust || []), ...(s.tabletOptional || [])];
-  const tokens = POE2_AFFIXES.find((entry) => entry.name === kind)?.tokens || [];
-  return texts.map((text) => ({ text, token: tokens.find((entry) => entry.name === text || entry.text === text), statId: MODIFIER_TRADE_STATS[kind]?.[text] }));
+  const s = setupOf();
+  const texts = kind === 'waystone'
+    ? [...(s.waystoneRolls || []), ...(s.waystoneAvoid || [])]
+    : (() => { const tablet = activeTablet(s); return [...(tablet?.must || []), ...(tablet?.optional || [])]; })();
+  return buildAtlasMods(kind, texts);
 }
 async function openAtlasGroupTrade(kind) {
-  const mods = atlasBuildMods(kind), mapped = mods.filter((m) => m.statId), skipped = mods.length - mapped.length;
-  if (!mapped.length) { toast('No selected modifier has a matching GGG trade stat.'); return; }
-  const query = { status: { option: 'available' }, stats: [{ type: 'and', filters: mapped.map((m) => ({ id: m.statId, disabled: false, hide: false, value: { min: 1 } })) }] };
-  if (kind === 'waystone') {
-    // GGG has no item type called "Waystone". Use the same map category and
-    // non-unique rarity that Nyxih's validated waystone price query uses.
-    const tier = Number(setupOf().waystoneTier);
-    query.filters = { type_filters: { filters: { category: { option: 'map' }, rarity: { option: 'nonunique' } } } };
-    if (Number.isFinite(tier) && tier > 0) query.filters.map_filters = { filters: { map_tier: { min: tier, max: tier } } };
-  } else {
-    // Precursor Tablet is a category with many named types; never set query.type.
-    query.filters = { type_filters: { filters: { category: { option: 'map.tablet' } } } };
-  }
-  const statLabels = Object.fromEntries(mapped.map((m) => [m.statId, m.text]));
-  const result = await window.nyxih.openInTrade?.({ kind: 'item', queryBody: { query, sort: { price: 'asc' } }, label: `${kind === 'waystone' ? 'Waystone' : 'Tablet'} · ${current.name || 'Atlas strategy'}`, statLabels });
-  toast(result?.ok ? `Trade Search opened with all ${mapped.length} ${kind} modifier${mapped.length === 1 ? '' : 's'}${skipped ? ` (${skipped} without a GGG stat skipped)` : ''}.` : (result?.message || 'Could not open Trade Search.'));
+  const s = setupOf();
+  const positive = kind === 'waystone' ? buildAtlasMods('waystone', s.waystoneRolls || []) : atlasBuildMods(kind);
+  const avoid = kind === 'waystone' ? buildAtlasMods('waystone', s.waystoneAvoid || []) : [];
+  const mods = [...positive, ...avoid], mapped = mods.filter((m) => m.statId), skipped = mods.length - mapped.length;
+  const activeFilters = kind === 'waystone' ? s.waystoneFilters.filter(waystoneFilterIsActive).length : 0;
+  if (!mapped.length && !activeFilters) { toast('No selected modifier has a matching GGG trade stat.'); return; }
+  const query = buildAtlasGroupQuery(kind, positive, {
+    waystoneTier: s.waystoneTier,
+    waystoneFilters: s.waystoneFilters,
+    avoidMods: avoid,
+    waystoneCorrupted: Boolean(s.waystoneCorrupted)
+  });
+  if (!query) { toast('No selected modifier has a matching GGG trade stat.'); return; }
+  const active = kind === 'tablet' ? activeTablet() : null;
+  const statLabels = Object.fromEntries(mapped.filter((m) => m.statId).map((m) => [m.statId, m.text]));
+  const label = kind === 'waystone' ? 'Waystone' : `Tablet ${activeTabletIndex + 1}${active?.type ? ` · ${active.type}` : ''}`;
+  const result = await window.nyxih.openInTrade?.({ kind: 'item', queryBody: { query, sort: { price: 'asc' } }, label: `${label} · ${current.name || 'Atlas strategy'}`, statLabels });
+  const included = [mapped.length ? `${mapped.length} ${kind} modifier${mapped.length === 1 ? '' : 's'}` : '', activeFilters ? `${activeFilters} endgame filter${activeFilters === 1 ? '' : 's'}` : ''].filter(Boolean).join(' + ');
+  toast(result?.ok ? `Trade Search opened with ${included}${skipped ? ` (${skipped} without a GGG stat skipped)` : ''}.` : (result?.message || 'Could not open Trade Search.'));
 }
 async function saveAtlasGroupRegex(kind) {
   const mods = atlasBuildMods(kind), fragments = [...new Set(mods.map((m) => m.token?.regex).filter(Boolean))];
   if (!fragments.length) { toast('Pick catalog modifiers first to generate a regex.'); return; }
   const body = fragments.join('|');
-  const name = `Atlas ${kind} — ${current.name || 'Strategy'}`.slice(0, 150);
+  const name = `Atlas ${kind}${kind === 'tablet' ? ` ${activeTabletIndex + 1}` : ''} — ${current.name || 'Strategy'}`.slice(0, 150);
   try {
     await window.nyxih.librarySave({ kind: 'regex', name, body, category: 'Atlas' });
     toast(`${kind === 'waystone' ? 'Waystone' : 'Tablet'} regex saved to Atlas: ${body}`);
@@ -198,19 +253,35 @@ function openMasterPassivesPicker() {
   openPicker(`${master.name} passives`, `${master.name} · ${(s.masterPassives || []).length} / 4 selected. Click an icon to select up to four passives; hover for its name and description.`, rows, false, 'master');
 }
 function openTabletTypePicker() {
-  openPicker('Tablet type', 'Choose the Precursor Tablet used by this farming strategy.', () => TABLET_TYPES.map(([, label]) => {
+  openPicker(`Tablet ${activeTabletIndex + 1} type`, 'Choose the Precursor Tablet placed in this slot.', () => TABLET_TYPES.map(([, label]) => {
     const value = `${label} Tablet`;
-    return { label: value, selected: setupOf().tabletType === value, onPick: () => { saveSetup({ tabletType: value }); closePicker(); } };
+    return { label: value, selected: activeTablet().type === value, onPick: () => { saveActiveTablet({ type: value }); closePicker(); } };
   }));
 }
+function openWaystoneFilterPicker() {
+  const existing = new Set(setupOf().waystoneFilters.map((filter) => filter.key));
+  openPicker('Waystone endgame filters', 'Choose a current GGG Endgame Filter, then set its minimum and/or maximum roll. Pack Size, IIR, Effectiveness, Rarity, Revives and Drop Chance are live endgame properties — not retired explicit stats.', () => WAYSTONE_ENDGAME_FILTERS.map((def) => ({
+    label: def.label,
+    sub: existing.has(def.key) ? 'Already added' : 'Endgame filter',
+    selected: existing.has(def.key),
+    onPick: () => {
+      if (existing.has(def.key)) return;
+      saveSetup({ waystoneFilters: [...setupOf().waystoneFilters, { key: def.key, min: 1, max: null }] });
+      closePicker();
+    }
+  })), true);
+}
 function openModifierPicker(field) {
-  const kind = field === 'waystoneRolls' ? 'waystone' : 'tablet';
+  const isWaystone = field === 'waystoneRolls' || field === 'waystoneAvoid';
+  const kind = isWaystone ? 'waystone' : 'tablet';
   const tokens = POE2_AFFIXES.find((entry) => entry.name === kind)?.tokens || [];
-  const titles = { waystoneRolls: ['Waystone modifiers', 'Search and add the waystone rolls required for this strategy.'], tabletMust: ['Mandatory tablet modifiers', 'Add the modifiers every listed tablet should have.'], tabletOptional: ['Optional tablet modifiers', 'Add luxury or recommended modifiers.' ] };
-  openPicker(titles[field][0], titles[field][1], () => tokens.map((t) => ({ label: t.text, sub: 'Modifier', selected: (setupOf()[field] || []).includes(t.text), onPick: () => {
-    const list = setupOf()[field] || []; if (!list.includes(t.text)) saveSetup({ [field]: [...list, t.text] }); closePicker();
+  const titles = { waystoneRolls: ['Waystone modifiers — must match', 'Current Waystone explicit modifiers. These are added to the AND group.'], waystoneAvoid: ['Waystone modifiers — NOT / avoid', 'Current Waystone explicit modifiers to exclude in a NOT group.'], tabletMust: ['Mandatory tablet modifiers', `Add modifiers that Tablet ${activeTabletIndex + 1} must have.`], tabletOptional: ['Optional tablet modifiers', `Add luxury or recommended modifiers for Tablet ${activeTabletIndex + 1}.` ] };
+  const listOf = () => isWaystone ? (setupOf()[field] || []) : tabletModList(field);
+  const store = (next) => { if (isWaystone) saveSetup({ [field]: next }); else saveActiveTablet(field === 'tabletMust' ? { must: next } : { optional: next }); };
+  openPicker(titles[field][0], titles[field][1], () => tokens.map((t) => ({ label: t.text, sub: field === 'waystoneAvoid' ? 'NOT · must not appear' : 'Modifier', selected: listOf().includes(t.text), onPick: () => {
+    const list = listOf(); if (!list.includes(t.text)) store([...list, t.text]); closePicker();
   } })), true);
-  pickerCustom = (text) => { const list = setupOf()[field] || []; if (!list.includes(text)) saveSetup({ [field]: [...list, text] }); closePicker(); };
+  pickerCustom = (text) => { const list = listOf(); if (!list.includes(text)) store([...list, text]); closePicker(); };
   $('atlas-picker-backdrop').querySelector('.atlas-picker-dialog').classList.add('is-modifier');
 }
 async function persist(immediate = false) {
@@ -234,6 +305,7 @@ function commit(next, { history = true, message = '' } = {}) {
 }
 
 function adoptPlan(found) {
+  activeTabletIndex = 0;
   current = { ...cleanPlan(graph, found), setup: clone(found.setup || {}), share: found.share ? clone(found.share) : null, id: found.id, name: found.name, description: found.description || '', farming: found.farming || '', createdAt: found.createdAt, updatedAt: found.updatedAt };
   serverState.activePlanId = current.id; selected = null; undo = []; redo = []; $('atlas-detail').hidden = true;
   syncMeta(); scheduleDraw(); fitTree();
@@ -461,7 +533,10 @@ function renderResults() {
   const allocated = allocatedSet(graph, current); box.innerHTML = '';
   for (const n of results.slice(0, 8)) {
     const b = document.createElement('button'); b.type = 'button'; b.className = `atlas-result${allocated.has(n.hash) ? ' is-allocated' : ''}`;
-    b.innerHTML = `${esc(n.name || 'Tree start')}<small>${esc(kindOf(n))} · ${esc(subtreeLabel(n.subTree))}${allocated.has(n.hash) ? ' · allocated' : ''}</small>`;
+    const hit = searchNodeHits(n, query).find((entry) => entry.kind !== 'name');
+    const hitText = hit ? (hit.kind === 'optionStat' ? `${hit.option} · ${hit.text}` : hit.kind === 'unlock' ? `Unlock: ${hit.text}` : hit.kind === 'option' ? `Option: ${hit.text}` : hit.text) : '';
+    const unlock = n.hidden || n.locked ? (n.unlockRequirement || n.unlockText || n.unlock || n.requirement || 'Hidden node') : '';
+    b.innerHTML = `${esc(n.name || 'Tree start')}<small>${esc(kindOf(n))} · ${esc(subtreeLabel(n.subTree))}${allocated.has(n.hash) ? ' · allocated' : ''}</small>${hitText ? `<span class="atlas-result-hit">${esc(hitText)}</span>` : ''}${unlock ? `<span class="atlas-result-unlock">Unlock: ${esc(unlock)}</span>` : ''}`;
     b.addEventListener('click', () => { selected = n.hash; view.x = n.x; view.y = n.y; view.zoom = Math.max(view.zoom, .3); renderDetail(); scheduleDraw(); showTip(null); });
     box.appendChild(b);
   }
@@ -513,6 +588,43 @@ function bindChrome() {
   $('atlas-master').addEventListener('change', (e) => { saveSetup({ master: e.target.value, masterPassives: [] }); syncMeta(); });
   $('atlas-master-passives').addEventListener('click', openMasterPassivesPicker);
   $('atlas-tablet-type').addEventListener('click', openTabletTypePicker);
+  $('atlas-tablet-add').addEventListener('click', () => {
+    const tablets = setupOf().tablets;
+    if (tablets.length >= MAX_TABLETS) { toast(`A map can only hold ${MAX_TABLETS} tablets.`); return; }
+    activeTabletIndex = tablets.length;
+    saveSetup({ tablets: [...tablets, emptyTablet()] });
+  });
+  $('atlas-tablet-remove').addEventListener('click', () => {
+    const tablets = setupOf().tablets;
+    if (tablets.length <= 1) { toast('At least one tablet slot is kept for editing.'); return; }
+    const index = activeTabletIndex;
+    activeTabletIndex = Math.max(0, index - 1);
+    saveSetup({ tablets: tablets.filter((_, i) => i !== index) });
+  });
+  $('atlas-tablet-tabs').addEventListener('click', (event) => {
+    const button = event.target.closest('[data-atlas-tablet-index]');
+    if (!button) return;
+    activeTabletIndex = Number(button.dataset.atlasTabletIndex) || 0;
+    renderTabletEditor(); renderSetupLists();
+  });
+  $('atlas-waystone-filter-add').addEventListener('click', openWaystoneFilterPicker);
+  $('atlas-waystone-filters').addEventListener('change', (event) => {
+    const input = event.target.closest('[data-atlas-waystone-filter-field]');
+    const row = input?.closest('[data-atlas-waystone-filter]');
+    if (!input || !row) return;
+    const index = Number(row.dataset.atlasWaystoneFilter);
+    const filters = setupOf().waystoneFilters.map((filter) => ({ ...filter }));
+    if (!filters[index]) return;
+    filters[index][input.dataset.atlasWaystoneFilterField] = input.value === '' ? null : Number(input.value);
+    saveSetup({ waystoneFilters: filters });
+  });
+  $('atlas-waystone-filters').addEventListener('click', (event) => {
+    const button = event.target.closest('[data-atlas-waystone-filter-remove]');
+    const row = button?.closest('[data-atlas-waystone-filter]');
+    if (!button || !row) return;
+    const index = Number(row.dataset.atlasWaystoneFilter);
+    saveSetup({ waystoneFilters: setupOf().waystoneFilters.filter((_, i) => i !== index) });
+  });
 document.querySelectorAll('[data-atlas-add-mod]').forEach((b) => b.addEventListener('click', () => openModifierPicker(b.dataset.atlasAddMod)));
 document.querySelectorAll('[data-atlas-group-trade]').forEach((b) => b.addEventListener('click', () => void openAtlasGroupTrade(b.dataset.atlasGroupTrade)));
 document.querySelectorAll('[data-atlas-group-regex]').forEach((b) => b.addEventListener('click', () => void saveAtlasGroupRegex(b.dataset.atlasGroupRegex)));
@@ -520,7 +632,7 @@ document.querySelectorAll('[data-atlas-group-regex]').forEach((b) => b.addEventL
   $('atlas-picker-close').addEventListener('click', closePicker); $('atlas-picker-done').addEventListener('click', closePicker);
   $('atlas-picker-backdrop').addEventListener('mousedown', (e) => { if (e.target === $('atlas-picker-backdrop')) closePicker(); });
   const num = (id, key) => $(id).addEventListener('input', (e) => saveSetup({ [key]: e.target.value === '' ? null : Math.max(0, Math.min(99, Number(e.target.value) || 0)) }));
-  num('atlas-waystone-tier', 'waystoneTier'); num('atlas-waystone-mods', 'waystoneMinMods'); num('atlas-tablet-count', 'tabletCount');
+  num('atlas-waystone-tier', 'waystoneTier'); num('atlas-waystone-mods', 'waystoneMinMods');
   $('atlas-waystone-corrupted').addEventListener('change', (e) => saveSetup({ waystoneCorrupted: e.target.checked }));
   $('atlas-undo').addEventListener('click', () => undoOne()); $('atlas-redo').addEventListener('click', () => redoOne());
   $('atlas-reset').addEventListener('click', () => { if (spent(graph,current)===0) return; pushUndo(); current={...current,nodes:[],choices:{}}; selected=null; syncMeta(); renderDetail(); scheduleDraw(); void persist(); toast('Allocation cleared. Undo is available.'); });
