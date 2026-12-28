@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1305 (2026-12-28)
+**Status:** current as of 1.0.1306 (2026-12-28)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1306 highlights (2026-12-28)
+
+- **Fixed intermittent cross-game Builds import:** importing a build from the other game could switch Trade Search back to the previous game seconds later, depending on unrelated state broadcasts among windows. The renderer now tracks the last observed Settings game profile and only reacts when that profile actually changes; a view switched by a Builds import stays on the imported game even while generic broadcasts repeat the unchanged Settings value. New pure helper `src/renderer/js/search-game-profile.js` (loaded before search.js, unit-tested) implements the tracker; initialization seeds it from saved state. Source smoke now deterministically replays `nyxih:state` broadcasts every100ms during the cross-game import, making the race reproducible in every smoke run; the new code passes with108 captures/0 renderer errors.
+- **Dependency security refresh:** added scoped npm overrides for vulnerable transitive versions: electron-updater's semver7.7.4→7.8.6; build tooling semver7.7.4→7.8.6, minimatch9.0.9 and10.2.6→11.0.28, tar7.5.24→8.2.3; direct devDependency minimatch11.0.28 so npm resolves the tree. Fresh `npm ci` succeeds and **`npm audit` reports 0 vulnerabilities across production and development dependencies**. Electron resolves to45.8.2 (from45.6.1) within the existing range. Local NSIS builder succeeds with the overrides; source smoke with Electron45.8.2 passes.
 
 ## 1.0.1305 highlights (2026-12-28)
 

@@ -105,6 +105,8 @@ test('Trade Search follows the active game profile, labels the game, and hints a
   const price = fs.readFileSync(new URL('../src/renderer/js/views/price.js', import.meta.url), 'utf8');
   const css = fs.readFileSync(new URL('../src/renderer/styles/search.css', import.meta.url), 'utf8');
   assert.match(html, /id="search-game-label"/);
+  assert.ok(html.indexOf('js/search-game-profile.js') > 0);
+  assert.ok(html.indexOf('js/search-game-profile.js') < html.indexOf('js/search.js'));
   assert.match(search, /function gameDisplayName/);
   assert.match(search, /function syncGameBranding/);
   assert.match(search, /function switchSearchGame/);
@@ -119,6 +121,9 @@ test('Trade Search follows the active game profile, labels the game, and hints a
   assert.match(preload, /tradeSearchLeagues: \(payload\) => ipcRenderer\.invoke\('nyxih:trade-search:leagues', payload \|\| \{\}\)/);
   assert.match(search, /syncGameBranding\(\)/);
   assert.match(search, /window\.nyxih\.onState/);
+  assert.match(search, /const profileTracker = window\.NyxihSearchGameProfile\.createProfileTracker\(\);/);
+  assert.match(search, /profileTracker\.observe\(settings\.gameProfile\)/);
+  assert.match(search, /if \(!profileTracker\.observe\(next\)\) return;/);
   assert.match(search, /void switchSearchGame\(next\)/);
   assert.match(search, /No match in \$\{esc\(gameDisplayName\(state\.game\)\)\}/);
   assert.match(search, /Found in \$\{esc\(gameDisplayName\(other\)\)\}/);
@@ -132,5 +137,7 @@ test('Trade Search follows the active game profile, labels the game, and hints a
   assert.match(main, /smoke-restore-profile/);
   assert.match(main, /searchOtherHintOk/);
   assert.match(main, /searchProfileSwitchOk/);
+  assert.match(main, /Replaying the\s+unchanged Settings profile|State broadcasts also happen for unrelated changes/);
+  assert.match(main, /searchWindow\.webContents\.send\('nyxih:state', snapshot\(\)\)/);
   assert.match(price, /'unsupported-kind': result\.message \|\|/);
 });

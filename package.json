@@ -1,7 +1,7 @@
 {
   "name": "nyxih",
   "productName": "Nyxih",
-  "version": "1.0.1305",
+  "version": "1.0.1306",
   "private": true,
   "description": "Campaign companion & price lens for Path of Exile 1 & 2",
   "license": "GPL-3.0-only",
@@ -123,12 +123,22 @@
   "devDependencies": {
     "electron": "^45.6.1",
     "electron-builder": "^26.18.0",
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "minimatch": "^11.0.28"
   },
   "dependencies": {
     "electron-overlay-window": "^5.0.1",
     "electron-updater": "^6.8.11",
     "uiohook-napi": "^1.5.5",
     "ws": "^8.23.2"
+  },
+  "overrides": {
+    "electron-updater": {
+      "semver": "7.8.6"
+    },
+    "minimatch@9.0.9": "11.0.28",
+    "minimatch@10.2.6": "11.0.28",
+    "semver@7.7.4": "7.8.6",
+    "tar@7.5.24": "8.2.3"
   }
 }

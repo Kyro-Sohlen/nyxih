@@ -11067,6 +11067,7 @@ let priceTrapOk = false;
     {
       const originalSearch = searchService.search;
       let captured = null;
+      let stateReplay = null;
       searchService.search = async (params) => {
         captured = params;
         return {
@@ -11083,6 +11084,14 @@ let priceTrapOk = false;
         };
       };
       try {
+        // State broadcasts also happen for unrelated changes. Replaying the
+        // unchanged Settings profile here used to pull the imported search back
+        // to PoE2 depending on broadcast timing; keep that race under test.
+        stateReplay = setInterval(() => {
+          if (searchWindow && !searchWindow.isDestroyed()) {
+            searchWindow.webContents.send('nyxih:state', snapshot());
+          }
+        }, 100);
         searchWindow.webContents.send('nyxih:trade-search:open', {
           queryBody: {
             query: {
@@ -11118,6 +11127,7 @@ let priceTrapOk = false;
             noListings: document.getElementById('results')?.textContent || ''
           };
         })()`);
+        clearInterval(stateReplay);
         searchBuildsGameImportOk = Boolean(
           view.label === 'Path of Exile 1' &&
             view.title.includes('Path of Exile 1') &&
@@ -11131,6 +11141,7 @@ let priceTrapOk = false;
           console.log('SMOKE_SEARCH_BUILDS_IMPORT ' + JSON.stringify({ view, capturedGame: captured?.game, capturedLeague: captured?.league }));
         }
       } finally {
+        if (stateReplay) clearInterval(stateReplay);
         searchService.search = originalSearch;
       }
     }

@@ -5181,6 +5181,7 @@ async function handleTradeOpen(payload) {
   await syncLiveFromBackend();
 }
 
+const profileTracker = window.NyxihSearchGameProfile.createProfileTracker();
 let pendingGameSwitch = null;
 function gameDisplayName(game) {
   return game === 'poe2' ? 'Path of Exile 2' : 'Path of Exile 1';
@@ -5252,6 +5253,7 @@ async function initializeSearch(payload = null) {
     syncGameBranding();
     const saved = await window.nyxih.getState();
     const settings = saved?.settings || {};
+    profileTracker.observe(settings.gameProfile);
     // No saved choice yet -> loadLeagues picks the first (current challenge)
     // league instead of silently searching Standard.
     state.league =
@@ -5328,6 +5330,9 @@ if (window.nyxih.onState) {
   window.nyxih.onState((snapshot) => {
     const next = snapshot?.settings?.gameProfile;
     if (next !== 'poe1' && next !== 'poe2') return;
+    // Broadcasts also fire for unrelated state (hotkeys, presence, timers).
+    // Only a real change of the Settings profile may override an imported search.
+    if (!profileTracker.observe(next)) return;
     if (next === state.game) return;
     if (!searchInitialized || state.searchInitializing) {
       pendingGameSwitch = next;
